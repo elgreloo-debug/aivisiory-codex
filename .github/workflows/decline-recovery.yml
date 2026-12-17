@@ -1,0 +1,81 @@
+name: Decline load, contention and job recovery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  p05-disposable-mysql:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: local_only_test
+          MYSQL_DATABASE: aivisiory_integration_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -plocal_only_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, mbstring, dom
+          coverage: none
+      - name: Prepare disposable P05 relational schema
+        run: |
+          set -e
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/001_foundation.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/028_service_runs.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/029_offline_analysis_jobs.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/030_offline_analysis_job_results.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/031_offline_analysis_job_inputs.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/046_large_job_inputs.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/005_wallet_ledger.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/013_seo_jobs.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/055_groq_execution_jobs.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/032_offline_job_billing_links.sql
+          # The shared LargeDatasetFixture cleanup references these unrelated tables.
+          # Empty placeholders are fixture-only; this job does NOT certify lifecycle/large-dataset migrations.
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test -e "CREATE TABLE large_datasets(id BIGINT PRIMARY KEY,project_id BIGINT); CREATE TABLE data_legal_holds(id BIGINT PRIMARY KEY,tenant_id BIGINT); CREATE TABLE data_deletion_events(id BIGINT PRIMARY KEY,tenant_id BIGINT);"
+      - name: Provision authenticated HTTP session fields for disposable P05 fixture
+        run: |
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test -e "ALTER TABLE users ADD COLUMN credentials_version BIGINT UNSIGNED NOT NULL DEFAULT 1, ADD COLUMN deleted_at DATETIME NULL;"
+      - name: Check limits, independent clients and supervised recovery
+        env:
+          AIVISIORY_DISPOSABLE_DB: 'YES'
+          AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
+          AIVISIORY_DB_USER: root
+          AIVISIORY_DB_PASSWORD: local_only_test
+        run: |
+          set -eu
+          # Historical runners refuse to overwrite evidence. Only the output tree is fresh.
+          tmp=$(mktemp -d)
+          mkdir -p "$tmp/tests/integration"
+          ln -s "$PWD/tests/support" "$tmp/tests/support"
+          cp tests/integration/decline{,_content}_{bounded_load,concurrency}_*.py "$tmp/tests/integration/"
+          php tests/integration/decline_boundaries_20261117.php
+          php tests/integration/decline_recovery.php
+          for test in "$tmp"/tests/integration/decline*.py; do
+            echo "Running $(basename "$test")"
+            python3 "$test"
+          done
+          python3 - "$tmp" <<'PY'
+          import json, pathlib, sys
+          files = sorted(pathlib.Path(sys.argv[1]).glob('verification/*/results.json'))
+          if len(files) != 4:
+              raise RuntimeError('Missing decline evidence')
+          for path in files:
+              data = json.loads(path.read_text())
+              if data['status'] != 'PASS' or not all(row['pass'] for row in data['checks']):
+                  raise RuntimeError(path.parent.name)
+              if 'profiles' in data:
+                  for profile in data['profiles']:
+                      print('peak_bytes', path.parent.name, profile['origin'],
+                            max(w['php_peak_bytes'] for w in profile['workers']))
+          PY
