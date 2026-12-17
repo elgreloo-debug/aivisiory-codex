@@ -81,7 +81,41 @@ $bad=dataset();$bad['_input_origin']='PROVIDER_VERIFIED';
 check('invalid_origin',$bad,'INVALID_HISTORY');
 $bad=dataset();$bad['unexpected']='ignored?';
 check('unknown_input_key',$bad,'INVALID_HISTORY');
-$total=18;
+// Literal expectations independent of the implementation. Full calendar including DST.
+$windows=[
+ [[100,90,80,70,60],true],[[100,90,95,80,70],true],[[100,90,90,80,70],true],
+ [[100,90,95,85,80],true],[[100,90,95,85,81],false],[[100,90,95,75,80],false],
+ [[100,90,80,70],false],[[0,4,3,2,0],false],[[4,3,2,1,0],true],
+ [[300,100,90,95,85,81],false],[[1,100,90,95,85,80],true],
+ [[100,90,80,70,60,110],false],[[100,90,80,70,80],true],
+ [[9007199254740990,8900000000000000,8800000000000000,8700000000000000,7205759403792792],true],
+ [[9007199254740990,8900000000000000,8800000000000000,8700000000000000,7205759403792793],false],
+ [array_merge(array_fill(0,360,1),[100,90,95,80,70]),true],
+];
+foreach($windows as $i=>[$values,$expected]){
+    $input=dataset($values);
+    $input['history']=points($values,'2026-03-27');
+    $input['_source_context']=['sampled'=>false];
+    check("p05_window_$i",$input,null,static function($r)use($expected,$values){
+        $s=$r['result']['sustained_decline']??null;
+        return $expected?($s['values']??null)===array_slice($values,-5):$s===null;
+    });
+}
+$trend=dataset([100,90,95,85,80]);
+$absent=static fn($r)=>!isset($r['result']['sustained_decline']);
+check('p05_unknown_sampling',$trend,null,$absent);
+check('p05_sampled',$trend+['_source_context'=>['sampled'=>true]],null,$absent);
+$trend['_source_context']=['sampled'=>false];
+check('p05_import',$trend+['_input_origin'=>'USER_IMPORTED'],null,static fn($r)=>
+    $r['result']['alerts']===[]&&$r['result']['sustained_decline']===['method'=>'p05-five-days-v1',
+    'start'=>'2026-01-01','end'=>'2026-01-05','values'=>[100,90,95,85,80]]);
+$generic=$trend;unset($generic['content_context']);
+check('p05_generic',$generic,null,$absent);
+$gap=$trend;$gap['history'][4]['date']='2026-01-06';
+check('p05_gap',$gap,'INVALID_HISTORY');
+$trend['content_context']['complete']=false;
+check('p05_incomplete',$trend,'INVALID_CONTENT_CONTEXT');
+$total=18+count($windows)+6;
 foreach($failures as $failure)fwrite(STDERR,"FAIL $failure\n");
 echo "decline_content_daily_oracles: $passed/$total PASS\n";
 exit($failures ? 1 : 0);

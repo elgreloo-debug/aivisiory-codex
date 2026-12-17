@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/MetricText.php';require_once __DIR__.'/GroqExecutionPresentation.php';
 require_once __DIR__.'/DailyDecrease.php';
+require_once __DIR__.'/SustainedDecline.php';
 require_once __DIR__.'/ImportedNextChecks.php';
 /** Presentation of persisted evidence only; never promotes source trust or changes results. */
 final class SupplementalEvidence {
@@ -13,6 +14,8 @@ final class SupplementalEvidence {
   if($service==='decline_detection'){
    $series=DailyDecrease::section($detail,$lang);
    if($series!==null)$sections[]=$series;
+   $trend=SustainedDecline::section($detail,$lang);
+   if($trend!==null)$sections[]=$trend;
   }
   if(in_array($service,['gsc','ga4'],true)&&is_array($detail['imported_metric_evidence']??null)){
    foreach($detail['imported_metric_evidence'] as $observation){

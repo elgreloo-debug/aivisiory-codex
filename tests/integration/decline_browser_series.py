@@ -15,15 +15,21 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-r',fixture],stdin=subprocess.PIPE
         p.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
         p.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
         locales=[('en','Consecutive daily decreases'),('ru','Снижение день за днём'),('ua','Зниження день за днем')]
+        titles={'en':'Sustained decline over 5 days','ru':'Длительный спад за 5 дней','ua':'Тривалий спад за 5 днів'}
+        actions={'en':'Verify dates and values','ru':'Сверьте даты и значения','ua':'Звірте дати та значення'}
         failures=[]
+        ids=set()
         for lang,label in locales:
             assert p.goto(f'{base}/aivisiory/analysis-workspace?project_id={project}&lang={lang}').ok
             p.click('#service-workbench > details > summary')
             p.click('#service-data-label')
             p.select_option('#service-select','decline_detection')
             p.locator('#service-profile-fields select').first.select_option('1')
-            for values,sampled,show in [([100,90,80,70,60],False,True),([100,90,90,80,70],False,False),
-                                        ([100,90,95,80,70],False,False),([100,90,80,70,60],True,False)]:
+            for values,sampled,show,trend in [([100,90,80,70,60],False,True,True),([100,90,90,80,70],False,False,True),
+                                        ([100,90,95,80,70],False,False,True),([100,90,95,85,80],False,False,True),
+                                        ([100,90,95,85,81],False,False,False),([100,85,95,70,80],False,False,False),
+                                        ([100,90,80,70,60],True,False,False),([100,90,95,80,70],False,False,True),
+                                        ([100,90,95,100,110],False,False,False)]:
                 data=dict(history=[dict(date=f'2026-01-0{i+1}',value=v) for i,v in enumerate(values)],
                     content_context=dict(page_url='https://large.example/a',metric='clicks',unit='count',
                     timezone='UTC',period='day',complete=True,source='USER_DECLARED'),_source_context=dict(sampled=sampled))
@@ -37,8 +43,15 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-r',fixture],stdin=subprocess.PIPE
                 if show:
                     assert label in note.inner_text() and '100 → 60' in note.inner_text()
                     assert saved.value.json()['saved']['result']['detail']['alerts']==[]
+                block=p.locator('#service-content .sustained-decline')
+                assert bool(block.count())==trend,(lang,values,block.count())
+                sequence=' → '.join(map(str,values))
+                if trend:
+                    assert all(part in block.inner_text() for part in [titles[lang],actions[lang],sequence])
                 report=saved.value.json()['report_id']
-                for target,title in (locales if show else [(lang,label)]):
+                assert report not in ids
+                ids.add(report)
+                for target,title in (locales if show or trend else [(lang,label)]):
                     page=p.context.new_page()
                     page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
                     url=f'{base}/aivisiory/analysis-workspace?project_id={project}&service_report_id={report}&lang={target}'
@@ -50,6 +63,9 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-r',fixture],stdin=subprocess.PIPE
                     raw=subprocess.check_output(['pdftotext','-raw','-','-'],input=pdf.body()).decode()
                     for surface,text in [('history',' '.join(history)),('pdf',raw)]:
                         text=' '.join(text.split())
+                        for part in [titles[target],actions[target]]+([sequence] if trend else []):
+                            if (part in text)!=trend:
+                                failures.append((lang,target,surface,values,sampled,part))
                         if (title in text)!=show or (show and '100 → 60' not in text):
                             failures.append((lang,target,surface,values,sampled))
             print(lang,'checked')

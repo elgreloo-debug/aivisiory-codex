@@ -195,6 +195,16 @@
  function serviceTitle(id){const definition=c.service_catalog?.[id]||{},locale=['uk','ua'].includes(c.lang)?'uk':(c.lang==='ru'?'ru':'en');for(const key of ['title_'+locale,'title_en','title_ru'])if(typeof definition[key]==='string'&&definition[key].trim())return definition[key];return id;}
  function showDailySequence(root,result){
   const detail=result.detail,series=detail?.daily_decrease;
+  const trend=detail?.sustained_decline;
+  if(result.service==='decline_detection'&&trend?.method==='p05-five-days-v1'&&c.service_sustained_decline){
+   const [title,rule,next]=c.service_sustained_decline;
+   const section=add(root,'section','','sustained-decline');
+   add(section,'h4',title);
+   add(section,'p',trend.start+' → '+trend.end);
+   add(section,'p',trend.values.join(' → '));
+   add(section,'p',rule);
+   add(section,'p',next);
+  }
   if(result.service!=='decline_detection'||!series||!detail.period)return;
   if(!c.service_daily_decrease)return;
   const [title,scope]=c.service_daily_decrease;

@@ -28,7 +28,7 @@ dailyCheck($long['detail']['points_checked']===365&&$long['detail']['daily_decre
 foreach(['en','ru','ua','uk'] as $lang){
  $section=DailyDecrease::section($slow['detail'],$lang);
  dailyCheck($section['lines'][0]==='2024-02-28 → 2024-03-03 · 100 → 60','Leap day');
- dailyCheck(SupplementalEvidence::sections('decline_detection',$slow['detail'],$lang)===[$section],'Missing report section');
+ dailyCheck(SupplementalEvidence::sections('decline_detection',$slow['detail'],$lang)===[$section,\AIVisiory\ServiceWorkbench\SustainedDecline::section($slow['detail'],$lang)],'Missing report section');
  dailyCheck(SupplementalEvidence::sections('gsc',$slow['detail'],$lang)===[],'Unrelated service');
 }
 foreach([['daily_decrease'=>null],['daily_decrease'=>['first'=>40,'last'=>60]],['points_checked'=>3],
