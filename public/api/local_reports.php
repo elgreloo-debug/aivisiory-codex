@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../../src/HistoryNumberPrecision.php';
 require_once __DIR__.'/../../src/Http/AnalysisMemoryGuard.php';
 \AIVisiory\Http\AnalysisMemoryGuard::install();
 require_once __DIR__.'/../../src/Json.php';
@@ -30,7 +31,7 @@ try {
  $kind=$request['report_kind']??'local';if(!is_string($kind)||!in_array($kind,['local','network','page_set','service'],true)||($method==='POST'&&$kind==='network'))throw new InvalidArgumentException('INVALID_REPORT_KIND');
  if(\AIVisiory\LocalAnalysis\SynchronousAnalysisGate::applies($method,$kind,$request))$syncAdmission=\AIVisiory\LocalAnalysis\SynchronousAnalysisGate::acquire($db,$tenant,$user,$project);
  if($kind==='service'){
-  if($method==='POST'&&($request['service']??null)==='decline_detection')\AIVisiory\Serialization\Json::requireRoundTripNumbers($raw);
+  if($method==='POST'&&($request['service']??null)==='decline_detection')\AIVisiory\Serialization\HistoryNumberPrecision::requireRoundTripNumbers($raw);
   if(array_key_exists('groq_action',$request)){
    if($method!=='POST')throw new InvalidArgumentException('INVALID_GROQ_IMPORT');
    require_once __DIR__.'/../../src/AI/GroqImportRequest.php';

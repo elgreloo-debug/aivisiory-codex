@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../../src/HistoryNumberPrecision.php';
 require_once __DIR__.'/../../src/Http/HttpWallDeadline.php';\AIVisiory\Http\HttpWallDeadline::beginForRequest();
 require_once __DIR__.'/../../src/Security.php';
 require_once __DIR__.'/../../src/SessionGuard.php';
@@ -35,6 +36,7 @@ try {
   require_once __DIR__.'/../../src/ServiceWorkbench/JobBridge.php';
   $report=filter_var($request['report_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
   if(!$report||!is_array($request['data']??null)||!is_string($request['lang']??null))throw new InvalidArgumentException('INVALID_REPORT_INPUT');
+  if(isset($request['data']['history']))\AIVisiory\Serialization\HistoryNumberPrecision::requireRoundTripNumbers($raw);
   $record=\AIVisiory\ServiceWorkbench\JobBridge::prepare($db,$identity['tenant_id'],$identity['user_id'],$project,$report,$request['data'],$request['lang']);
   echo json_encode(['job'=>$record,'billing_status'=>'NOT_BILLABLE','charged_cents'=>0],JSON_THROW_ON_ERROR);exit;
  }
@@ -71,6 +73,7 @@ try {
    http_response_code(201);
   }else{
    if(array_key_exists('service',$request)||!is_array($request['input']??null))throw new InvalidArgumentException('INVALID_ENQUEUE');
+   if(isset($request['input']['history']))\AIVisiory\Serialization\HistoryNumberPrecision::requireRoundTripNumbers($raw);
    $record=\AIVisiory\Services\OfflineJobQueue::enqueue($db,$identity['user_id'],$project,$jobId,$request['input']);
   }
  }

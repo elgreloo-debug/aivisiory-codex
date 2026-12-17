@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../../src/HistoryNumberPrecision.php';
 require_once __DIR__.'/../../src/Http/AnalysisMemoryGuard.php';
 \AIVisiory\Http\AnalysisMemoryGuard::install();
 require_once __DIR__.'/../../src/Json.php';
@@ -40,7 +41,7 @@ try {
  $service=$request['service']??null;$input=$request['input']??null;
  if(!is_string($service)||!is_array($input))throw new InvalidArgumentException('INVALID_INPUT');
  if(isset($input['html'])&&is_string($input['html'])&&strlen($input['html'])>1048576)throw new InvalidArgumentException('HTML_TOO_LARGE');
- if($service==='decline_detection')\AIVisiory\Serialization\Json::requireRoundTripNumbers($raw);
+ if($service==='decline_detection')\AIVisiory\Serialization\HistoryNumberPrecision::requireRoundTripNumbers($raw);
  $gateway=new OfflineServiceGateway(__DIR__.'/../../config/services.json');
  if($service==='page_bundle'&&isset($input['diagnostic_version'])){
   $scope=\AIVisiory\LocalAnalysis\LocalReportStore::project($db,$identity['tenant_id'],$identity['user_id'],$project);

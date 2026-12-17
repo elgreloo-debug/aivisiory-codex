@@ -131,6 +131,38 @@ try{
  $persisted=\AIVisiory\ServiceWorkbench\Store::get($db,$f->tenant,$u,$p,(int)$savedReply['report_id']);
  protocolHttpCheck(($persisted['result']['service']??null)==='decline_detection','HTTP saved report is readable from MySQL');
  protocolHttpCheck(($persisted['result']['metrics']['alerts']??null)===1,'HTTP saved result has expected numeric oracle');
+ // An over-precise value must not bind to a report for a different number.
+ $jobPost=static function(array $params,bool $lossy=false)use($address,$sid,$csrf,$p):array{
+  $body=json_encode(['csrf'=>$csrf,'project_id'=>$p]+$params,JSON_THROW_ON_ERROR);
+  if($lossy)$body=str_replace('"value":80','"value":80.000000000000001',$body);
+  $http=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\r\nCookie: PHPSESSID=$sid\r\nConnection: close\r\n",'content'=>$body,'ignore_errors'=>true,'timeout'=>10]]);
+  $reply=file_get_contents('http://'.$address.'/aivisiory/api/offline-jobs',false,$http);
+  preg_match('~HTTP/\S+ (\d+)~',$http_response_header[0]??'',$match);
+  return [(int)($match[1]??0),json_decode($reply,true,64,JSON_THROW_ON_ERROR)];
+ };
+ $direct='precision-'.bin2hex(random_bytes(8));$linked='report-'.$savedReply['report_id'];
+ $jobStatus=$db->prepare('SELECT status FROM offline_analysis_jobs WHERE user_id=? AND project_id=? AND job_id=?');
+ try{
+  $bind=['action'=>'from_report','report_id'=>$savedReply['report_id'],'data'=>$base,'lang'=>'en'];
+  [$status]=$jobPost($bind,true);
+  protocolHttpCheck($status===422,'rounded report input accepted HTTP '.$status);
+  $jobStatus->execute([$u,$p,$linked]);
+  protocolHttpCheck($jobStatus->fetchColumn()===false,'lossy report job persisted');
+  [$status,$body]=$jobPost($bind);
+  protocolHttpCheck($status===200&&$body['job']['status']==='VALIDATED','exact report job rejected');
+  [$status]=$jobPost(['action'=>'create','job_id'=>$direct,'service'=>'decline_detection']);
+  protocolHttpCheck($status===201,'create test job');
+  $enqueue=['action'=>'enqueue','job_id'=>$direct,'input'=>$base];
+  [$status]=$jobPost($enqueue,true);
+  protocolHttpCheck($status===422,'rounded queue input accepted HTTP '.$status);
+  $jobStatus->execute([$u,$p,$direct]);
+  protocolHttpCheck($jobStatus->fetchColumn()==='CREATED','lossy enqueue advanced job');
+  [$status,$body]=$jobPost($enqueue);
+  protocolHttpCheck($status===200&&$body['job']['status']==='VALIDATED','exact queue input rejected');
+ }finally{
+  surfaceClear($db,$u,$p,$direct);
+  surfaceClear($db,$u,$p,$linked);
+ }
  // Real HTTP GET must enforce the same report owner boundary as the persistence layer.
  $reportUrl='http://'.$address.'/aivisiory/api/local-reports?'.http_build_query(['project_id'=>$p,'report_kind'=>'service','report_id'=>(int)$savedReply['report_id']]);
  $readHttp=function(?string $cookie)use($reportUrl):array{
