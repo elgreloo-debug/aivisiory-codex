@@ -73,6 +73,8 @@ final class LocalPageAnalyzer {
     if($node->hasAttribute('hidden')||$ariaHidden||$inlineHidden)$node->parentNode->removeChild($node);
    }
    $textEvidence=\AIVisiory\Seo\HtmlTextEvidence::fromDocument($doc);$body=$textEvidence['text'];
+   // Keep Page SEO preview within the same heading budget as saved ContentEvidence.
+   if($service==='page_seo'&&count($metadata['heading_sequence'])>2000)throw new \InvalidArgumentException('CONTENT_LIMIT_EXCEEDED');
    $queryAlignment=null;
    if($service==='search_intent'){
     $fields=['title'=>$title,'description'=>$description,'h1'=>trim(implode(' ',array_map(static fn($node):string=>trim((string)$node->textContent),iterator_to_array($xp->query('//body//h1'))))),'body'=>$body];

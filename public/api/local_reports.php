@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../../src/Http/AnalysisMemoryGuard.php';
+\AIVisiory\Http\AnalysisMemoryGuard::install();
 require_once __DIR__.'/../../src/Json.php';
 require_once __DIR__.'/../../src/Http/HttpWallDeadline.php';\AIVisiory\Http\HttpWallDeadline::beginForRequest();
 require_once __DIR__.'/../../src/Security.php';require_once __DIR__.'/../../src/SessionGuard.php';require_once __DIR__.'/../../src/Db.php';require_once __DIR__.'/../../src/LocalAnalysis/LocalReportStore.php';require_once __DIR__.'/../../src/LocalAnalysis/WorkspaceText.php';
@@ -66,7 +68,7 @@ try {
  }else{
   $page=filter_var($request['page']??1,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>100000]]);$q=$request['q']??'';$state=$request['state']??'all';$sort=$request['sort']??'newest';if(!$page||!is_string($q)||!is_string($state)||!is_string($sort))throw new InvalidArgumentException('INVALID_FILTER');echo \AIVisiory\Serialization\Json::encode(LocalReportStore::page($db,$tenant,$user,$project,'reports',$page,$q,$state,$sort),JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
  }
-}catch(InvalidArgumentException|JsonException $e){http_response_code($e->getMessage()==='UNSUPPORTED_CONTENT_TYPE'?415:422);echo \AIVisiory\Serialization\Json::encode(['error'=>in_array($e->getMessage(),['INVALID_HISTORY','INVALID_CONTENT_CONTEXT','INVALID_SOURCE_CONTEXT','INVALID_SOURCE_TIMEZONE','INVALID_SOURCE_FILTERS','INVALID_GROQ_IMPORT','GROQ_INPUT_BINDING_MISMATCH','NATIVE_EVENT_METRIC_CONFLICT','INVALID_HTML','INVALID_HTML_INPUT','HTML_COMPLEXITY_LIMIT','INPUT_TOO_LARGE'],true)?$e->getMessage():'INVALID_REQUEST']);}
+}catch(InvalidArgumentException|JsonException $e){http_response_code($e->getMessage()==='UNSUPPORTED_CONTENT_TYPE'?415:422);echo \AIVisiory\Serialization\Json::encode(['error'=>in_array($e->getMessage(),['INVALID_HISTORY','INVALID_CONTENT_CONTEXT','INVALID_SOURCE_CONTEXT','INVALID_SOURCE_TIMEZONE','INVALID_SOURCE_FILTERS','INVALID_GROQ_IMPORT','GROQ_INPUT_BINDING_MISMATCH','NATIVE_EVENT_METRIC_CONFLICT','INVALID_HTML','INVALID_HTML_INPUT','HTML_COMPLEXITY_LIMIT','CONTENT_LIMIT_EXCEEDED','INPUT_TOO_LARGE'],true)?$e->getMessage():'INVALID_REQUEST']);}
 catch(DomainException $e){http_response_code(409);$known=['GROQ_CONSENT_INVALID','GROQ_CONSENT_MISMATCH_OR_EXPIRED','GROQ_QUOTE_EXPIRED','GROQ_QUOTE_EXPIRED_OR_CANCELLED','GROQ_EXECUTION_ALREADY_STARTED','INSUFFICIENT_FUNDS'];echo \AIVisiory\Serialization\Json::encode(['error'=>in_array($e->getMessage(),$known,true)?$e->getMessage():'IDEMPOTENCY_CONFLICT']);}
 catch(Throwable $e){
  $busy=$e->getMessage()==='SYNCHRONOUS_ANALYSIS_BUSY';
