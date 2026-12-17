@@ -1,0 +1,156 @@
+{
+  "snapshots": {
+    "before": {
+      "B01": [
+        "NEEDS_REVIEW",
+        "title_count",
+        0
+      ],
+      "B02": [
+        "NEEDS_REVIEW",
+        "description_count",
+        0
+      ],
+      "B03": [
+        "NEEDS_REVIEW",
+        "empty_h1_count",
+        1
+      ],
+      "B04": [
+        "NEEDS_REVIEW",
+        "heading_level_jumps",
+        1
+      ],
+      "A03": [
+        "NEEDS_REVIEW",
+        "meta_noindex",
+        true
+      ],
+      "A07": [
+        "NEEDS_REVIEW",
+        "canonical_link_count",
+        0
+      ],
+      "A11": [
+        "NEEDS_REVIEW",
+        "http_on_https_candidates",
+        1
+      ],
+      "A23": [
+        "NEEDS_REVIEW",
+        "next_count",
+        2
+      ],
+      "N11": [
+        "NEEDS_REVIEW",
+        "html_lang",
+        null
+      ]
+    },
+    "after": {
+      "B01": [
+        "OBSERVED",
+        "title_count",
+        1
+      ],
+      "B02": [
+        "OBSERVED",
+        "description_count",
+        1
+      ],
+      "B03": [
+        "OBSERVED",
+        "empty_h1_count",
+        0
+      ],
+      "B04": [
+        "OBSERVED",
+        "heading_level_jumps",
+        0
+      ],
+      "A03": [
+        "OBSERVED",
+        "meta_noindex",
+        false
+      ],
+      "A07": [
+        "OBSERVED",
+        "canonical_link_count",
+        1
+      ],
+      "A11": [
+        "OBSERVED",
+        "http_on_https_candidates",
+        0
+      ],
+      "A23": [
+        "OBSERVED",
+        "next_count",
+        1
+      ],
+      "N11": [
+        "OBSERVED",
+        "html_lang",
+        "en"
+      ]
+    }
+  },
+  "view_widths": [
+    390,
+    1366
+  ],
+  "languages": [
+    "en",
+    "ru",
+    "uk"
+  ],
+  "pdf_ua1_machine_pass": 6,
+  "replay_and_revocation": "PASS",
+  "sha": "597de99b2b7a56c375bee4a8f90ce7f530e8c68e",
+  "schema": {
+    "migrations": 51,
+    "integrity": "VERIFIED"
+  },
+  "counterexamples": {
+    "A03": 4,
+    "A07": 4,
+    "A11": 4,
+    "A23": 5,
+    "N11": 3,
+    "B01": 4,
+    "B02": 4,
+    "B03": 4,
+    "B04": 5
+  },
+  "a01_repeat": {
+    "browser": [
+      "en 0 PASS",
+      "en 1 PASS",
+      "en 2 PASS",
+      "en 3 PASS",
+      "ru 0 PASS",
+      "ru 1 PASS",
+      "ru 2 PASS",
+      "ru 3 PASS",
+      "ua 0 PASS",
+      "ua 1 PASS",
+      "ua 2 PASS",
+      "ua 3 PASS",
+      "PDF/UA-1 machine checks PASS 21"
+    ],
+    "mysql": {
+      "a01_reanalysis_404_to_200": true,
+      "a01_scope_isolation": true,
+      "a01_corrupt_write_rejected": true,
+      "canonical_rows_preserved": true,
+      "wrong_url_rejected": true,
+      "oversize_rejected": true,
+      "revoked_writer_rejected": true,
+      "rerun_history_pair": true,
+      "snapshot_order": true,
+      "unknown_report_rejected": true
+    }
+  },
+  "concurrency": "PASS URL binding, rollback, concurrent writes, conflict, retry and revoked replay",
+  "url_guard": "14 HTML services, 4 mismatches each, implicit target, equivalent URL and direct Page SEO with and without HTTP capture"
+}

@@ -1,0 +1,50 @@
+{
+  "tested_runtime": "597de99b2b7a56c375bee4a8f90ce7f530e8c68e",
+  "scope": "MySQL 8.4, disposable, synthetic input only, no deployment or provider calls",
+  "integration_check_counts": {
+    "local_monitoring_signals_20261117": 59,
+    "generic_job_revocation_20261117": 32,
+    "linked_report_revocation_20261117": 28,
+    "seo_claim_revocation_20261117": 14,
+    "retention_atomicity_20261117": 17,
+    "retention_preview_scope_20261116": 7,
+    "report_result_revocation_20261117": 18,
+    "data_lifecycle": 67,
+    "report_job_revocation_20261117": 16,
+    "paid_workflow_v516": 35,
+    "running_job_access_stop_20261117": 38,
+    "offline_db_loss_20261115": 10,
+    "own_worker_loss_20261116": 16,
+    "db_recovery_20261115": 10
+  },
+  "queue_drain_jobs": 50,
+  "registry": {
+    "total": 31,
+    "completed": 21,
+    "partial": 10,
+    "open": 0,
+    "registry_only": true,
+    "existing_evidence_references": 53,
+    "evidence_scope": "EXISTENCE_ONLY_NOT_CURRENT_RUNTIME_ACCEPTANCE"
+  },
+  "historical_receipt_counts": {
+    "REVIEW_REQUIRED": 16,
+    "UNBOUND": 35,
+    "BOUND_HASHES_MATCH": 2
+  },
+  "historical_binding_counts": {
+    "MATCH": 83,
+    "DRIFT": 56,
+    "UNAVAILABLE": 8
+  },
+  "unavailable_paths": [
+    "tests/integration/native_event_atomicity_20261110.php",
+    "tests/integration/native_large_cli_20261110.php",
+    "tests/native_event_metrics_20261110.php",
+    "tests/native_large_file_20261110.php"
+  ],
+  "snapshot_test": [
+    "Rejected altered archive: BACKUP_AUTHENTICATION_FAILED",
+    "PASS encrypted snapshot and isolated restore: 78 tables, 104 rows"
+  ]
+}
