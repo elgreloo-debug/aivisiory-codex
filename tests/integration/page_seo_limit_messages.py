@@ -90,6 +90,26 @@ with sync_playwright() as pw:
    window.claim=()=>client.keyFor('private-content-for-recovery');
   }''')
   return tab
+ # A late refusal in the first tab cannot disprove a save in another tab.
+ for status in [403,422,429,0]:
+  owner,peer=new_tab(),new_tab()
+  key=owner.evaluate('claim()')
+  assert peer.evaluate('claim()')==key
+  owner.evaluate('([key,status])=>client.rejected(key,status)',[key,status])
+  owner.close()
+  peer.close()
+  reopened=new_tab()
+  assert reopened.evaluate('claim()')==key,('lost shared key after refusal',status)
+  reopened.evaluate('key=>client.complete(key)',key)
+  reopened.close()
+ # A definitive refusal without another claimant still frees the slot.
+ solo=new_tab()
+ key=solo.evaluate('claim()')
+ solo.evaluate('key=>client.rejected(key,422)',key)
+ assert solo.evaluate('claim()')!=key
+ solo.evaluate('async()=>client.complete(await claim())')
+ solo.close()
+ print('PASS shared refusal and single-tab refusal')
  one,two=new_tab(),new_tab()
  one.evaluate('void (window.first=claim())')
  two.evaluate('void (window.second=claim())')

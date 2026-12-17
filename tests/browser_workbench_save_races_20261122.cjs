@@ -30,6 +30,24 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
  for(const lang of ['en','ru','uk','ua']){
   await send('Page.navigate',{url:base+'/__history-fixture?component=save&project_id='+ids.project+'&lang='+lang});
   await until(()=>evaluate("document.readyState==='complete'&&!!window.AIVPendingRequests"));
+  // Isolate per-tab state while sharing the browser's real recovery store.
+  check(await evaluate(`(async()=>{
+   const controller=()=>{
+    const session=new Map();
+    return AIVPendingRequests.create({name:'race-test',crypto,recovery:()=>localStorage,
+     storage:()=>({getItem:k=>session.get(k)??null,setItem:(k,v)=>session.set(k,v),removeItem:k=>session.delete(k)}),
+     confirmReset:()=>false});
+   };
+   const first=controller(),peer=controller(),retry=controller();
+   const key=await first.keyFor('same');
+   if(await peer.keyFor('same')!==key)return false;
+   first.rejected(key,403);
+   if(await retry.keyFor('same')!==key)return false;
+   retry.complete(key);
+   const fresh=controller(),next=await fresh.keyFor('same');
+   fresh.complete(next);
+   return next!==key;
+  })()`),'shared recovery survives late refusal '+lang);
   await evaluate("window.__saved=[];document.addEventListener('workbench-saved',e=>window.__saved.push(e.detail.report_id));document.getElementById('service-select').add(new Option('Action plan','action_plan'))");
   await send('Fetch.enable',{patterns:[{urlPattern:'*/aivisiory/api/local-reports*',requestStage:'Response'}]});
   const data={history:[{date:'2026-01-01',value:100},{date:'2026-01-02',value:80}]},changed={history:[{date:'2026-02-01',value:100},{date:'2026-02-02',value:50}]};

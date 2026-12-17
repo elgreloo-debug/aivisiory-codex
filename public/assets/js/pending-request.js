@@ -66,14 +66,30 @@
     store.setItem(slot,JSON.stringify({key,until:Date.now()+ttl}));
    }catch(_){/* The tab still holds its own retry key. */}
   }
-  function forget(key){
+  function markShared(slot,key){
+   if(!slot)return;
+   try{
+    const store=recovery(),entry=JSON.parse(store.getItem(slot));
+    if(entry?.key===key&&!entry.shared){
+     // Another tab may have committed even if the original sender gets a refusal.
+     store.setItem(slot,JSON.stringify({key,until:entry.until,shared:true}));
+    }
+   }catch(_){/* Keep the tab's own key if shared storage is unavailable. */}
+  }
+  function forget(key,refused){
    const slot=slots.get(key);
    if(!slot)return;
    slots.delete(key);
-   try{
-    const store=recovery();
-    if(JSON.parse(store.getItem(slot))?.key===key)store.removeItem(slot);
-   }catch(_){}
+   const remove=()=>{
+    try{
+     const store=recovery(),entry=JSON.parse(store.getItem(slot));
+     if(entry?.key===key&&!(refused&&entry.shared))store.removeItem(slot);
+    }catch(_){}
+   };
+   // Serialize a refusal with another tab's read and claim of the same key.
+   if(refused&&root.navigator?.locks?.request){
+    root.navigator.locks.request(slot,remove).catch(()=>{});
+   }else remove();
   }
   async function keyFor(fingerprint){
    let digest=fingerprint,slot=null;
@@ -103,7 +119,7 @@
    const existing=rows.find(row=>row.digest===digest);
    if(existing?.version===1){
     fresh.delete(existing.key);
-    if(slot)slots.set(existing.key,slot);
+    if(slot){slots.set(existing.key,slot);markShared(slot,existing.key);}
     return existing.key;
    }
    if(existing){
@@ -115,13 +131,13 @@
    const recovered=existing?null:recover(slot);
    const key=recovered||randomKey();
    try{write([...rows,{version:1,key,digest}]);}catch(_){throw Error('PENDING_STATE_UNAVAILABLE');}
-   if(recovered)slots.set(key,slot);
+   if(recovered){slots.set(key,slot);markShared(slot,key);}
    else{fresh.add(key);backup(slot,key);}
    return key;
   }
-  function settle(key,conflicted){
+  function settle(key,conflicted,refused=false){
    fresh.delete(key);
-   forget(key);
+   forget(key,refused);
    let rows;
    try{rows=read();}catch(_){rows=[...memory.values()];}
    if(!rows?.some(row=>row.key===key))return;
@@ -133,7 +149,7 @@
   }
   function rejected(key,status){
    // A refusal on a retry cannot rule out a prior successful commit.
-   if(fresh.has(key)&&[0,400,401,403,413,415,422,429].includes(status))settle(key,false);
+   if(fresh.has(key)&&[0,400,401,403,413,415,422,429].includes(status))settle(key,false,true);
   }
   return Object.freeze({keyFor,rejected,complete:key=>settle(key,false),conflict:key=>settle(key,true),persistent});
  }
