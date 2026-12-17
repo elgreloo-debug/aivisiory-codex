@@ -37,7 +37,7 @@ jobs:
                 echo "::warning::Firefox pointer recovery is unverified. Only keyboard recovery requested."
                 continue
               fi
-              DECLINE_HEADED=1 xvfb-run -a python tests/browser_decline_source_builder_20261117.py
+              DECLINE_HEADED=1 timeout --kill-after=5s 90s xvfb-run -a python tests/browser_decline_source_builder_20261117.py
               continue
             fi
             python tests/browser_decline_source_builder_20261117.py
