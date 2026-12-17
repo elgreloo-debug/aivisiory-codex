@@ -1,0 +1,30 @@
+name: Decline source forms
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated-forms:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring
+          coverage: none
+      - name: Install browser engines
+        run: |
+          python3 -m venv "$RUNNER_TEMP/browser"
+          source "$RUNNER_TEMP/browser/bin/activate"
+          pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium firefox webkit
+      - name: Test both source forms at two widths in three languages
+        run: |
+          source "$RUNNER_TEMP/browser/bin/activate"
+          for engine in chromium firefox webkit; do
+            export DECLINE_BROWSER="$engine"
+            python tests/browser_decline_source_form_20261117.py
+            python tests/browser_decline_source_builder_20261117.py
+          done
