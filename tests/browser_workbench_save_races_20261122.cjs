@@ -38,7 +38,7 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
   const original=JSON.parse(pause.request.postData);
   await send('Fetch.failRequest',{requestId:pause.requestId,errorReason:'Failed'});
   await until(()=>evaluate("!document.getElementById('service-run').disabled"));
-  if(lang==='uk'){
+  if(lang==='uk'||lang==='en'){
    await evaluate('sessionStorage.clear()');
    check(await evaluate('sessionStorage.length===0'),'storage cleared between commit and retry');
   }

@@ -77,4 +77,46 @@ with sync_playwright() as pw:
     !api.confirmed(201,{...receipt,report_id:undefined})&&!api.confirmed(201,{...receipt,report_id:2})&&
     !api.confirmed(201,{...receipt,charged_cents:1})&&!api.confirmed(200,receipt);
  }''')
+ # Claim the same pending save in two tabs, then close both before delivery.
+ context=b.new_context(viewport={'width':390,'height':820})
+ def new_tab():
+  tab=context.new_page()
+  tab.route('**/*',lambda r:r.fulfill(body='<main></main>',content_type='text/html'))
+  tab.goto('http://localhost/retry')
+  tab.add_script_tag(path='public/assets/js/pending-request.js')
+  tab.evaluate('''() => {
+   window.create=(identity_user=71,project=19)=>AIVPendingRequests.forWorkspace({identity_user,project},'service');
+   window.client=create();
+   window.claim=()=>client.keyFor('private-content-for-recovery');
+  }''')
+  return tab
+ one,two=new_tab(),new_tab()
+ one.evaluate('void (window.first=claim())')
+ two.evaluate('void (window.second=claim())')
+ original=one.evaluate('first')
+ assert two.evaluate('second')==original
+ assert 'private-content-for-recovery' not in one.evaluate('JSON.stringify(localStorage)')
+ one.close()
+ two.close()
+ next_tab=new_tab()
+ assert next_tab.evaluate('claim()')==original
+ for args in ['72,19','71,20']:
+  assert next_tab.evaluate('create('+args+").keyFor('private-content-for-recovery')")!=original
+ next_tab.evaluate('key=>client.complete(key)',original)
+ assert original not in next_tab.evaluate('JSON.stringify(localStorage)')
+ assert next_tab.evaluate('claim()')!=original
+ next_tab.evaluate('''() => {
+  for(const slot of Object.keys(localStorage)){
+   if(slot.startsWith('aivisiory:recovery:v1:')){
+    const record=JSON.parse(localStorage[slot]);
+    localStorage[slot]=JSON.stringify({...record,until:Date.now()-1});
+   }
+  }
+  localStorage.setItem('other-app','keep');
+ }''')
+ next_tab.close()
+ after_expiry=new_tab()
+ assert after_expiry.evaluate("Object.keys(localStorage).every(k=>!k.startsWith('aivisiory:recovery:v1:'))")
+ assert after_expiry.evaluate("localStorage.getItem('other-app')")=='keep'
+ print('PASS cross-tab, reopen, isolation, completion, expiry, unrelated storage')
  b.close()

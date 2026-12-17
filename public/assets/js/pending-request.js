@@ -1,7 +1,9 @@
 'use strict';
 /* Session storage contains only random keys, SHA-256 digests and conflict flags. */
 ((root)=>{
- function create({name,crypto,storage,confirmReset}){
+ const prefix='aivisiory:recovery:v1:',ttl=24*60*60*1000;
+ const hex=bytes=>[...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join('');
+ function create({name,crypto,storage,confirmReset,recovery}){
   const persistent=Boolean(crypto?.subtle&&typeof TextEncoder!=='undefined');
   const memory=new Map(),limit=16;
   // One controller per form. Keep only digests and keys in the live page when Web Crypto is available.
@@ -41,11 +43,53 @@
    remember(rows);
    needsSync=false;
   }
-  async function keyFor(fingerprint){
-   let digest=fingerprint,rows;
+  const slots=new Map();
+  function recover(slot){
+   if(!slot)return null;
+   let raw;
+   try{raw=recovery().getItem(slot);}catch(_){return null;}
+   if(raw===null)return null;
+   let entry;
+   try{if(raw.length<256)entry=JSON.parse(raw);}catch(_){}
+   if(!entry||typeof entry.key!=='string'||!/^[a-f0-9]{32}$/.test(entry.key)||
+      !Number.isSafeInteger(entry.until)||entry.until>Date.now()+ttl){
+    if(!confirmReset())throw Error('PENDING_STATE_INVALID');
+    return null;
+   }
+   return entry.until>Date.now()?entry.key:null;
+  }
+  function backup(slot,key){
+   if(!slot)return;
+   slots.set(key,slot);
    try{
-    if(persistent)digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(fingerprint)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+    const store=recovery();
+    store.setItem(slot,JSON.stringify({key,until:Date.now()+ttl}));
+   }catch(_){/* The tab still holds its own retry key. */}
+  }
+  function forget(key){
+   const slot=slots.get(key);
+   if(!slot)return;
+   slots.delete(key);
+   try{
+    const store=recovery();
+    if(JSON.parse(store.getItem(slot))?.key===key)store.removeItem(slot);
+   }catch(_){}
+  }
+  async function keyFor(fingerprint){
+   let digest=fingerprint,slot=null;
+   try{
+    if(persistent){
+     const hash=async value=>hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)));
+     digest=await hash(fingerprint);
+     // Hash the scope too. No user IDs, input, cookies or CSRF values are stored here.
+     if(recovery)slot=prefix+await hash(name+'|'+digest);
+    }
    }catch(_){throw Error('PENDING_STATE_UNAVAILABLE');}
+   const claim=()=>claimKey(digest,slot);
+   return slot&&root.navigator?.locks?.request?root.navigator.locks.request(slot,claim):claim();
+  }
+  function claimKey(digest,slot){
+   let rows;
    try{rows=read();}catch(_){
     const known=memory.get(digest);
     if(known?.version!==1)throw Error('PENDING_STATE_UNAVAILABLE');
@@ -57,20 +101,27 @@
     rows=[];
    }
    const existing=rows.find(row=>row.digest===digest);
-   if(existing?.version===1){fresh.delete(existing.key);return existing.key;}
+   if(existing?.version===1){
+    fresh.delete(existing.key);
+    if(slot)slots.set(existing.key,slot);
+    return existing.key;
+   }
    if(existing){
     if(!confirmReset())throw Error('PENDING_STATE_INVALID');
     rows=rows.filter(row=>row!==existing);
    }
    // Never silently discard another request whose server outcome is unknown.
    if(rows.length>=limit)throw Error('PENDING_STATE_UNAVAILABLE');
-   const key=randomKey();
+   const recovered=existing?null:recover(slot);
+   const key=recovered||randomKey();
    try{write([...rows,{version:1,key,digest}]);}catch(_){throw Error('PENDING_STATE_UNAVAILABLE');}
-   fresh.add(key);
+   if(recovered)slots.set(key,slot);
+   else{fresh.add(key);backup(slot,key);}
    return key;
   }
   function settle(key,conflicted){
    fresh.delete(key);
+   forget(key);
    let rows;
    try{rows=read();}catch(_){rows=[...memory.values()];}
    if(!rows?.some(row=>row.key===key))return;
@@ -88,9 +139,22 @@
  }
  function forWorkspace(c,scope){
   if(!c.identity_user||!c.project)throw Error('PENDING_STATE_UNAVAILABLE');
+  // Remove expired entries on workspace startup, without touching unrelated storage.
+  try{
+   const store=root.localStorage;
+   for(let i=store.length-1;i>=0;i--){
+    const slot=store.key(i);
+    if(!slot?.startsWith(prefix))continue;
+    const raw=store.getItem(slot);
+    try{
+     const entry=JSON.parse(raw);
+     if(entry?.until<=Date.now()&&store.getItem(slot)===raw)store.removeItem(slot);
+    }catch(_){}
+   }
+  }catch(_){}
   return create({
    name:['aivisiory','pending','v2',c.identity_user,c.project,scope].join(':'),
-   crypto:root.crypto,storage:()=>root.sessionStorage,
+   crypto:root.crypto,storage:()=>root.sessionStorage,recovery:()=>root.localStorage,
    confirmReset:()=>root.confirm(c.service_errors?.pending_reset_confirmation||'Check report history before starting a separate analysis. Continue?')
   });
  }
