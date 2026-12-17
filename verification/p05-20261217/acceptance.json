@@ -1,0 +1,468 @@
+{
+  "ci": {
+    "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
+    "status": "PASS",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50087483252",
+    "jobs": [
+      {
+        "name": "import-mysql-integration",
+        "id": 154424425784,
+        "conclusion": "success",
+        "steps": 10,
+        "skipped": 0
+      },
+      {
+        "name": "immutable-evidence-gate",
+        "id": 154424426326,
+        "conclusion": "success",
+        "steps": 5,
+        "skipped": 0
+      },
+      {
+        "name": "tenant-scope-mysql",
+        "id": 154424426344,
+        "conclusion": "success",
+        "steps": 9,
+        "skipped": 0
+      },
+      {
+        "name": "wallet-mysql-integration",
+        "id": 154424426371,
+        "conclusion": "success",
+        "steps": 9,
+        "skipped": 0
+      },
+      {
+        "name": "p05-disposable-mysql",
+        "id": 154424426566,
+        "conclusion": "success",
+        "steps": 16,
+        "skipped": 0
+      },
+      {
+        "name": "offline-regression",
+        "id": 154424426703,
+        "conclusion": "success",
+        "steps": 26,
+        "skipped": 0
+      }
+    ]
+  },
+  "scope": "Technical review of P05 Declining Content for supplied complete daily page counts only. No claim of service-wide, provider, manual accessibility or production approval.",
+  "specification": "See docs/DECLINE_CANONICAL_CONTRACT_RU.md. Strict daily sequence, adjacent drop >=20% and latest-five sustained decline are independent. A positive start, final <=80% of start and at least three strict decreases over four transitions are required for p05-five-days-v1. One flat day or one rebound is allowed.",
+  "source_contract": "USER_SUPPLIED_DATA or USER_IMPORTED, single page, count metric, valid timezone and continuous complete calendar. Require explicit sampled=false for the sustained observation. Data origin and freshness are unverified. Check source dates and values, compare like weekdays, rerun. No attribution or statistical inference.",
+  "algorithm_and_counterexamples": "Literal expected cases in decline_content_daily_oracles.php include equal-day and rebound positives, 20% vs 19%, two drops, zero baseline, 4/5/365 points, DST, large integers one unit apart, recovery, gaps, unknown sampling, sampled, incomplete and generic input. Separate exact daily numeric tests and strict sequence controls.",
+  "recommendation_ui_pdf_reanalysis": "tests/integration/decline_browser_series.py against loopback Apache, PHP 8.4, disposable MySQL 8.4 and Chromium. EN/RU/UA each saved nine distinct reports. Five positive cases per locale read in all three locales and four controls in the submitting locale: 57 history views and 57 HTTP PDFs extracted with pdftotext. Checked five values and localized source-verification recommendation. Repeated 100/90/95/80/70 and then 100/90/95/100/110 removed the sustained observation on recovery. No additional daily alert for a slow decline.",
+  "grid": "Independent Python Fraction oracle on all 8^5 ordered windows with counts 0..7. Positive start, relative loss >= 1/5, at most one nondecrease. 3472 positives, 29296 negatives, zero mismatches.",
+  "local_checks": {
+    "tests/decline_daily_decrease.php": "PASS daily decrease controls",
+    "tests/decline_content_daily_oracles.php": "decline_content_daily_oracles: 40/40 PASS",
+    "tests/decline_numeric_oracles.php": "decline_numeric_oracles: 20/20 PASS",
+    "tests/decline_content_quality_20261115.php": {
+      "status": "PASS",
+      "checks": 52,
+      "scope": "Conflicting completeness/timezone rejected,sampled advice suppressed,absence not provider verification"
+    },
+    "tests/decline_recommendation_identity_20261123.php": {
+      "status": "PASS",
+      "checks": 432,
+      "clock": "fixed unit clock",
+      "scope": "Both decline branches,origins,4locales;distinct nearby observations and identity invariance at serialize_precision -1,3,17;not HTTP/worker/full acceptance"
+    },
+    "tests/decline_recommendation_scope_20261123.php": {
+      "status": "PASS",
+      "checks": 728,
+      "clock": "fixed unit clock",
+      "maximum_scope_report_bytes": {
+        "generic-en": 1304311,
+        "generic-ru": 1592308,
+        "generic-uk": 1597297,
+        "generic-ua": 1597297,
+        "content-en": 4514679,
+        "content-ru": 4939432,
+        "content-uk": 4930459,
+        "content-ua": 4930459
+      },
+      "scope": "Both decline branches/origins,4locales,precision-1/3;declared scope digest link to exact report provenance,different resource/filter identities,key-order invariance;not source authentication/full acceptance"
+    },
+    "tests/integration/decline_content_chain_20261115.php": {
+      "status": "PASS",
+      "checks": 60,
+      "scope": "Actual isolated MySQL content context,method,evidence,replay,immutable saved report,invalid rejection"
+    },
+    "tests/integration/decline_acl_mysql_20261120.php": {
+      "status": "PASS",
+      "checks": 37,
+      "scope": "Real disposable MySQL P05 report owner isolation, cross-project isolation, revoked project access, history, rollback; not all ACL roles"
+    },
+    "tests/integration/decline_content_calendar_20261115.php": {
+      "status": "PASS",
+      "checks": 20,
+      "scope": "Own disposable fixtures only;reject/rollback,no poisoned key,DST roundtrip, replay and real unlinked CLI worker"
+    },
+    "tests/integration/decline_content_maximum_20261115.php": {
+      "status": "PASS",
+      "checks": 47,
+      "report_bytes": {
+        "en": 4489364,
+        "ru": 4914119,
+        "uk": 4905146,
+        "ua": 4905146
+      },
+      "peak_bytes": 55791616,
+      "scope": "Actual disposable MySQL:365 integer points/358 alerts with2047byteURL fully saved andPDF EN/RU/UA,replay,ACL,366 rejected; other service512KiB unchanged"
+    }
+  },
+  "browser": [
+    "en checked",
+    "ru checked",
+    "ua checked"
+  ],
+  "regression": "Reviewed shared diff from 63ba1cd. New evidence and UI guarded by decline_detection. Repeated growth_pair.py, imported_eleven.py and imported_browser.py on unchanged product tree. Literal cases, invalid and reanalysis outcomes, 24 + 39 automated PDF/UA checks and 18 submissions match verification/imported-eleven-20261217/acceptance.json. Existing specification and source contracts for these 13 IDs remain applicable.",
+  "growth_results": {
+    "cases": {
+      "P01-before": [
+        "NEEDS_REVIEW",
+        1
+      ],
+      "P01-after": [
+        "OBSERVED",
+        0
+      ],
+      "P01-sampled": [
+        "NOT_MEASURED",
+        1
+      ],
+      "P01-incomplete": [
+        "NOT_MEASURED",
+        1
+      ],
+      "P02-before": [
+        "NEEDS_REVIEW",
+        1
+      ],
+      "P02-after": [
+        "OBSERVED",
+        0
+      ],
+      "P02-sampled": [
+        "NOT_MEASURED",
+        1
+      ],
+      "P02-incomplete": [
+        "NOT_MEASURED",
+        1
+      ]
+    },
+    "locales": [
+      "en",
+      "ru",
+      "uk"
+    ],
+    "widths": [
+      360,
+      1366
+    ],
+    "pdf_ua1": 24,
+    "history_replay_revocation": "PASS"
+  },
+  "imported_results": {
+    "cases": {
+      "backlinks-before": {
+        "F01": [
+          "OBSERVED",
+          {
+            "backlinks": 4,
+            "follow_links": 1,
+            "nofollow_links": 1,
+            "unknown_relation_links": 2
+          }
+        ],
+        "F02": [
+          "OBSERVED",
+          {
+            "referring_hosts": {
+              "news.example": 2,
+              "shop.news.example": 2
+            },
+            "distinct_referring_hosts": 2
+          }
+        ],
+        "F05": [
+          "OBSERVED",
+          {
+            "anchor_counts": {
+              "": 1,
+              "blue chair": 2
+            },
+            "distinct_anchor_labels": 2,
+            "unknown_anchor_links": 1
+          }
+        ]
+      },
+      "backlinks-after": {
+        "F01": [
+          "OBSERVED",
+          {
+            "backlinks": 1,
+            "follow_links": 0,
+            "nofollow_links": 0,
+            "unknown_relation_links": 1
+          }
+        ],
+        "F02": [
+          "OBSERVED",
+          {
+            "distinct_referring_hosts": 1
+          }
+        ],
+        "F05": [
+          "NOT_MEASURED",
+          {
+            "distinct_anchor_labels": 0,
+            "unknown_anchor_links": 1
+          }
+        ]
+      },
+      "backlinks-empty": [],
+      "keyword_recommendations-before": {
+        "J15": [
+          "OBSERVED",
+          {
+            "keyword_volumes": {
+              "Blue chair": 450,
+              "Green chair": null,
+              "Red chair": 0
+            }
+          }
+        ],
+        "J18": [
+          "OBSERVED",
+          {
+            "keyword_difficulties": {
+              "Blue chair": 72,
+              "Green chair": 0,
+              "Red chair": null
+            }
+          }
+        ]
+      },
+      "keyword_recommendations-after": {
+        "J15": [
+          "OBSERVED",
+          {
+            "keyword_volumes": {
+              "Blue chair": 0
+            }
+          }
+        ],
+        "J18": [
+          "OBSERVED",
+          {
+            "keyword_difficulties": {
+              "Blue chair": 100
+            }
+          }
+        ]
+      },
+      "keyword_recommendations-empty": [],
+      "ai_mentions-before": {
+        "G20": [
+          "OBSERVED",
+          {
+            "observations": 2,
+            "entity_matches": 1,
+            "entity_match_rate_percent": 50
+          }
+        ],
+        "G21": [
+          "OBSERVED",
+          {
+            "listed_citations": 1,
+            "responses_with_citations": 1
+          }
+        ]
+      },
+      "ai_mentions-after": {
+        "G20": [
+          "OBSERVED",
+          {
+            "entity_matches": 0,
+            "entity_match_rate_percent": 0
+          }
+        ],
+        "G21": [
+          "OBSERVED",
+          {
+            "listed_citations": 0,
+            "responses_with_citations": 0
+          }
+        ]
+      },
+      "ai_mentions-empty": [],
+      "cannibalization-before": {
+        "B26": [
+          "NEEDS_REVIEW",
+          {
+            "overlap_contexts": 1,
+            "queries_with_multiple_pages": 1
+          }
+        ],
+        "E12": [
+          "NEEDS_REVIEW",
+          {
+            "overlap_contexts": 1,
+            "queries_with_multiple_pages": 1
+          }
+        ],
+        "P07": [
+          "NEEDS_REVIEW",
+          {
+            "overlap_contexts": 1,
+            "queries_with_multiple_pages": 1
+          }
+        ]
+      },
+      "cannibalization-after": {
+        "B26": [
+          "OBSERVED",
+          {
+            "overlap_contexts": 0,
+            "queries_with_multiple_pages": 1
+          }
+        ],
+        "E12": [
+          "OBSERVED",
+          {
+            "overlap_contexts": 0,
+            "queries_with_multiple_pages": 1
+          }
+        ],
+        "P07": [
+          "OBSERVED",
+          {
+            "overlap_contexts": 0,
+            "queries_with_multiple_pages": 1
+          }
+        ]
+      },
+      "cannibalization-empty": {
+        "B26": [
+          "NOT_MEASURED",
+          {
+            "overlap_contexts": 0,
+            "queries_with_multiple_pages": 0
+          }
+        ],
+        "E12": [
+          "NOT_MEASURED",
+          {
+            "overlap_contexts": 0,
+            "queries_with_multiple_pages": 0
+          }
+        ],
+        "P07": [
+          "NOT_MEASURED",
+          {
+            "overlap_contexts": 0,
+            "queries_with_multiple_pages": 0
+          }
+        ]
+      },
+      "mobile-before": {
+        "I01": [
+          "NEEDS_REVIEW",
+          {
+            "horizontal_overflow": true,
+            "viewport_width": 360,
+            "content_width": 410
+          }
+        ]
+      },
+      "mobile-after": {
+        "I01": [
+          "OBSERVED",
+          {
+            "horizontal_overflow": false,
+            "viewport_width": 360,
+            "content_width": 360
+          }
+        ]
+      },
+      "keyword_research-before": {
+        "J15": [
+          "OBSERVED",
+          {
+            "keyword_volumes": {
+              "Blue chair": 450,
+              "Green chair": null,
+              "Red chair": 0
+            }
+          }
+        ],
+        "J18": [
+          "OBSERVED",
+          {
+            "keyword_difficulties": {
+              "Blue chair": 72,
+              "Green chair": 0,
+              "Red chair": null
+            }
+          }
+        ]
+      },
+      "keyword_research-after": {
+        "J15": [
+          "OBSERVED",
+          {
+            "keyword_volumes": {
+              "Blue chair": 0
+            }
+          }
+        ],
+        "J18": [
+          "OBSERVED",
+          {
+            "keyword_difficulties": {
+              "Blue chair": 100
+            }
+          }
+        ]
+      },
+      "keyword_research-empty": []
+    },
+    "checks": 87,
+    "pdf_ua1": 39,
+    "languages": [
+      "en",
+      "ru",
+      "uk"
+    ],
+    "widths": [
+      360,
+      1366
+    ],
+    "replay_revocation": "PASS"
+  },
+  "imported_browser": [
+    "en backlinks",
+    "en keyword_recommendations",
+    "en ai_mentions",
+    "en cannibalization",
+    "en mobile",
+    "en keyword_research",
+    "ru backlinks",
+    "ru keyword_recommendations",
+    "ru ai_mentions",
+    "ru cannibalization",
+    "ru mobile",
+    "ru keyword_research",
+    "ua backlinks",
+    "ua keyword_recommendations",
+    "ua ai_mentions",
+    "ua cannibalization",
+    "ua mobile",
+    "ua keyword_research",
+    "PASS 18 submissions and 39 localized checks"
+  ]
+}

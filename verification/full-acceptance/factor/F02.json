@@ -1,11 +1,11 @@
 {
   "object": "factor/F02",
-  "sha": "f9ea8f394bad71a110bb3ea0b085acdffcd6a989",
+  "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
   "reviewer": "Codex (technical review, no human attestation)",
   "ci": {
-    "sha": "f9ea8f394bad71a110bb3ea0b085acdffcd6a989",
+    "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
     "status": "PASS",
-    "evidence": "verification/imported-eleven-20261217/acceptance.json"
+    "evidence": "verification/p05-20261217/acceptance.json"
   },
   "sources": {
     ".github/workflows/offline-audit-regression.yml": "2dd65e2a322c9bd1c24887af51d171af965ad1a447736972a3199f97ff0a2132",
@@ -14,9 +14,9 @@
     "config/service_io_contracts_v511.json": "5d2d6ec0b1693ad35e4807696aa072cbfece076dd7be9d946603e381f33fcc36",
     "config/service_p0_contracts_20261106.json": "fc267aabb118357a8536d63ccc8d632b4aee2906065d10a52eed4f827f11954e",
     "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
-    "public/analysis_workspace.php": "a227ba9f141780de241c82c49e29c4636330b72a1c5b9eb10cb21ac1c610b729",
+    "public/analysis_workspace.php": "fdd79601f5a4167743163e83a3feebcc9c4d3b7157324cc6ad6e4147a850d82b",
     "public/api/local_reports.php": "a1c78e04ca5888ede0ef8e910f8def11e3bef2b3789342d36405e9cb490d8acf",
-    "public/assets/js/service-workbench.js": "2bcf282916ce09760206377f8dd97d8d2ee139a15c711843182ab67d2e9e7972",
+    "public/assets/js/service-workbench.js": "a5196566470d03a2e83833711d3ba50479cb6b023fae5dd79f0d53ecef5e3b5f",
     "src/Audit/DiagnosticReport.php": "5bb569e2683cd94b19e7599faee4e0d9dbfb6b47d8dd0aa4777e0298c8e0c7f4",
     "src/Crawl/UrlReference.php": "5ffa1eb5968077529cc24cdf096d1c4bce5c670e82aa103f91a53417ccbc1700",
     "src/Db.php": "d4906ec42f10cf1e404ac0449fdc89e720bcdbf92bad7425d6cbd405214e84b0",
@@ -32,6 +32,7 @@
     "src/ServiceWorkbench/Catalog.php": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
     "src/ServiceWorkbench/DailyDecrease.php": "df40de4d35c40af3c5eaa573dcff9eb35ceb0ce13fcad28f7f1ad01997669f2c",
     "src/ServiceWorkbench/DeclaredQuality.php": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+    "src/ServiceWorkbench/DeclineContentContext.php": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
     "src/ServiceWorkbench/DeclineMethods.php": "871c5802dbad87d4c80d45e2be14c39d4a74863e0c5fc1051040f80664f0767d",
     "src/ServiceWorkbench/DeclinePdfSections.php": "defb7335761b8e02039b08e3537a2699ecdc7adcb0593c1c176dbbb71f192284",
     "src/ServiceWorkbench/DeclineRecommendations.php": "ba63953398f0a75e761c62acbaa809c721432e57bb1d001b4b75754274dfe614",
@@ -54,10 +55,11 @@
     "src/ServiceWorkbench/ServiceBranchContracts.php": "68b88c4a0c347d2adc6e7bca5d2ccb5498492f2564a5f0e168bd379eab2b08e2",
     "src/ServiceWorkbench/ServiceInputProtocol.php": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
     "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
-    "src/ServiceWorkbench/SupplementalEvidence.php": "8e628372974c979eddcc960b77a70950e6d82ba2cd1aeaeb3802b1cbd629db41",
+    "src/ServiceWorkbench/SupplementalEvidence.php": "25e84777d6cb4e6ca235b0fa9c97a9546fb0e628a9eb0179f15f085adbd65ccc",
+    "src/ServiceWorkbench/SustainedDecline.php": "d6c83255e5924b3b83afe6d38e575c3878a4dbf5e80403e4d20879b0f5b546c8",
     "src/ServiceWorkbench/Text.php": "fe8b3d794908570eed6feaaf8d5023e6cd9a0b33b2f09cc8d317535885743ac4",
     "src/ServiceWorkbench/View.php": "b930d1b5cc7104d9baf2d32499123f0013ea2acde6024bbe2a2645626dd923d2",
-    "src/Services/LocalDataProcessors.php": "55b85ed38eb527dfdbf3b68a1eee1e68e684369384ded665c5dc96ec3bdc9e34",
+    "src/Services/LocalDataProcessors.php": "04d5f5187fdea2b398e0ecfa608ca2ea9047743cdfc136f4c7e94244bf6474f2",
     "tests/integration/imported_browser.py": "7f97927550805eea621abdf2893668d93a1b00d82cdc938b8301ed5266329292",
     "tests/integration/imported_eleven.php": "f0bbd79c33695cecafcab3427c7d49583a1176aa88e6e74b70596c50064b48f5",
     "tests/integration/imported_eleven.py": "787d4c8f51d4c227011f965e1dd6ea0c65ce2e525fa83c248fee8f54ae969d21",
@@ -65,24 +67,25 @@
     "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5"
   },
   "evidence": {
-    "verification/imported-eleven-20261217/acceptance.json": "715b17ab054d5423fd862b1a1c624b547f31233252abff15e2449bac15a99cdd"
+    "verification/imported-eleven-20261217/acceptance.json": "715b17ab054d5423fd862b1a1c624b547f31233252abff15e2449bac15a99cdd",
+    "verification/p05-20261217/acceptance.json": "0767e7aec36b458aef013285492f091f62f9fdf3fe744f70741235efb5cf22b6"
   },
   "gates": {
     "specification": {
       "status": "PASS",
-      "evidence": "verification/imported-eleven-20261217/acceptance.json"
+      "evidence": "verification/p05-20261217/acceptance.json"
     },
     "source_contract": {
       "status": "PASS",
-      "evidence": "verification/imported-eleven-20261217/acceptance.json"
+      "evidence": "verification/p05-20261217/acceptance.json"
     },
     "algorithm_and_counterexamples": {
       "status": "PASS",
-      "evidence": "verification/imported-eleven-20261217/acceptance.json"
+      "evidence": "verification/p05-20261217/acceptance.json"
     },
     "recommendation_ui_pdf_reanalysis": {
       "status": "PASS",
-      "evidence": "verification/imported-eleven-20261217/acceptance.json"
+      "evidence": "verification/p05-20261217/acceptance.json"
     }
   }
 }
