@@ -1,6 +1,11 @@
 name: Decline load, contention and job recovery
 on:
   workflow_dispatch:
+    inputs:
+      advice_only:
+        description: Run only the recommendation chain when load and recovery inputs are unchanged
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -21,7 +26,7 @@ jobs:
           --health-timeout=5s
           --health-retries=10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
@@ -46,7 +51,22 @@ jobs:
       - name: Provision authenticated HTTP session fields for disposable P05 fixture
         run: |
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test -e "ALTER TABLE users ADD COLUMN credentials_version BIGINT UNSIGNED NOT NULL DEFAULT 1, ADD COLUMN deleted_at DATETIME NULL;"
+      - name: Exercise saved recommendations through reanalysis
+        env:
+          AIVISIORY_DISPOSABLE_DB: 'YES'
+          AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
+          AIVISIORY_DB_USER: root
+          AIVISIORY_DB_PASSWORD: local_only_test
+        run: |
+          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+          php tests/decline_recommendation_identity_20261123.php
+          php tests/decline_recommendation_scope_20261123.php
+          php tests/decline_specific_advice_20261113.php
+          php tests/decline_content_advice_calendar_20261115.php
+          php tests/decline_content_chain_bounded.php
+          php tests/integration/decline_advice_reanalysis.php
       - name: Check limits, independent clients and supervised recovery
+        if: ${{ !inputs.advice_only }}
         env:
           AIVISIORY_DISPOSABLE_DB: 'YES'
           AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
