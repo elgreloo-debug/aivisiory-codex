@@ -24,6 +24,8 @@ try{
             'unit'=>'count','timezone'=>'UTC','period'=>'day','complete'=>true,'source'=>'USER_DECLARED'];
         if($imported)$data['_input_origin']='USER_IMPORTED';
         $base=null;
+        // The first 15 profiles exercise the 60-report cap. Keep the last chain on its own project.
+        if($f)$project=$f->projects[(int)($lang==='ua' && $daily && $imported)];
         foreach(['initial'=>[100,80,40],'sampled'=>[100,80,40],'corrected'=>[100,99,98],'repeat'=>[100,80,40]] as $stage=>$values){
             $data['_source_context']['sampled']=$stage==='sampled';
             $data['history']=[];
@@ -31,9 +33,22 @@ try{
             if($local){
                 $saved=['id'=>2,'created_at'=>'2026-01-04 00:00:00','result'=>Executor::run('decline_detection',$data,7,$lang)];
             }else{
-                $id=Store::save($f->db,$f->tenant,$f->user,$f->projects[0],'decline_detection',$data,bin2hex(random_bytes(16)),$lang)['report_id'];
-                $saved=Store::get($f->db,$f->tenant,$f->user,$f->projects[0],$id);
-                if($base)adviceCheck($id!==(int)$base['id'] && Store::get($f->db,$f->tenant,$f->user,$f->projects[0],$base['id'])===$base,'immutable source');
+                $save=static fn(string $key)=>Store::save($f->db,$f->tenant,$f->user,$project,'decline_detection',$data,$key,$lang);
+                $key=bin2hex(random_bytes(16));
+                $id=$save($key)['report_id'];
+                if($lang==='ua' && $daily && !$imported && $stage==='repeat'){
+                    try{
+                        $save(bin2hex(random_bytes(16)));
+                        throw new LogicException('unexpected 61st save');
+                    }catch(RuntimeException $e){
+                        adviceCheck($e->getMessage()==='LOCAL_ANALYSIS_RATE_LIMIT','rate limit');
+                    }
+                    adviceCheck(!$f->db->inTransaction() && Store::page($f->db,$f->tenant,$f->user,$project)['total']===60,'atomic refusal');
+                    $retry=$save($key);
+                    adviceCheck($retry['replayed'] && $retry['report_id']===$id,'retry at capacity');
+                }
+                $saved=Store::get($f->db,$f->tenant,$f->user,$project,$id);
+                if($base)adviceCheck($id!==(int)$base['id'] && Store::get($f->db,$f->tenant,$f->user,$project,$base['id'])===$base,'immutable source');
             }
             if($stage==='initial')$base=$saved;
             $r=$saved['result'];
