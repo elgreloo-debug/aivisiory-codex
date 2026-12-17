@@ -1,11 +1,11 @@
 {
   "object": "factor/F02",
-  "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
+  "sha": "3fd704cef424305245a1c44ce87b39c4a412caf9",
   "reviewer": "Codex (technical review, no human attestation)",
   "ci": {
-    "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
+    "sha": "3fd704cef424305245a1c44ce87b39c4a412caf9",
     "status": "PASS",
-    "evidence": "verification/p05-20261217/acceptance.json"
+    "evidence": "verification/decline-contract-20261217/review.json"
   },
   "sources": {
     ".github/workflows/offline-audit-regression.yml": "2dd65e2a322c9bd1c24887af51d171af965ad1a447736972a3199f97ff0a2132",
@@ -37,7 +37,7 @@
     "src/ServiceWorkbench/DeclinePdfSections.php": "defb7335761b8e02039b08e3537a2699ecdc7adcb0593c1c176dbbb71f192284",
     "src/ServiceWorkbench/DeclineRecommendations.php": "ba63953398f0a75e761c62acbaa809c721432e57bb1d001b4b75754274dfe614",
     "src/ServiceWorkbench/Executor.php": "51bcc167473deca3abee9287da61685cddd9b32f0f2d057a135a813badd8df3a",
-    "src/ServiceWorkbench/FormSchemas.php": "0586346f2d796778f66ddbcf73ff8a18a18e8f7ce0340b6f1126d727a61a01e0",
+    "src/ServiceWorkbench/FormSchemas.php": "2cfffe881fb14a7d663f29e7949a7e9eede976863850b9003b21e933eb7f123e",
     "src/ServiceWorkbench/GroqExecutionPresentation.php": "e2b75e71e638b834918ae9f07fe3139bb98e6158dc49d1af5907fc9254e6ef48",
     "src/ServiceWorkbench/GrowthPresentation.php": "ca6a104b6edaf9a20249a32b54caf19f0eddc29960093a12fc95d6b87afc5a47",
     "src/ServiceWorkbench/ImportedNextChecks.php": "7ff4f72a3d11400731b3aecd315e22f354a2060b5cfa0ceef98db18df5b90ad7",
@@ -64,11 +64,13 @@
     "tests/integration/imported_eleven.php": "f0bbd79c33695cecafcab3427c7d49583a1176aa88e6e74b70596c50064b48f5",
     "tests/integration/imported_eleven.py": "787d4c8f51d4c227011f965e1dd6ea0c65ce2e525fa83c248fee8f54ae969d21",
     "tests/integration/local_browser_fixture.py": "efb93aa6b1358ae42d3915b063fe4e096d9d921b56b28d385ee6d021ea89d419",
-    "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5"
+    "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5",
+    ".github/workflows/decline-acceptance.yml": "f8c4bc3325c461bae29755727ae9d4c67361d8957cf93a83ed95115789a4d34f"
   },
   "evidence": {
     "verification/imported-eleven-20261217/acceptance.json": "715b17ab054d5423fd862b1a1c624b547f31233252abff15e2449bac15a99cdd",
-    "verification/p05-20261217/acceptance.json": "0767e7aec36b458aef013285492f091f62f9fdf3fe744f70741235efb5cf22b6"
+    "verification/p05-20261217/acceptance.json": "0767e7aec36b458aef013285492f091f62f9fdf3fe744f70741235efb5cf22b6",
+    "verification/decline-contract-20261217/review.json": "7c895eb4e58bdddf13550b122d68bf6b292546d98aace380d58d42be5b53b348"
   },
   "gates": {
     "specification": {

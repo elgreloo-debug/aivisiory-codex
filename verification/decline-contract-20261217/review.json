@@ -1,0 +1,785 @@
+{
+  "ci": {
+    "conclusion": "success",
+    "headSha": "3fd704cef424305245a1c44ce87b39c4a412caf9",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "name": "p05-disposable-mysql",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job"
+          },
+          {
+            "conclusion": "success",
+            "name": "Initialize containers"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run shivammathur/setup-php@v2"
+          },
+          {
+            "conclusion": "success",
+            "name": "Prepare disposable P05 relational schema"
+          },
+          {
+            "conclusion": "success",
+            "name": "Provision authenticated HTTP session fields for disposable P05 fixture"
+          },
+          {
+            "conclusion": "success",
+            "name": "Install PDF extraction utility for P05"
+          },
+          {
+            "conclusion": "success",
+            "name": "Local decline contract and numeric oracles"
+          },
+          {
+            "conclusion": "success",
+            "name": "P05 content save, evidence, replay, invalid rejection and source quality"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4"
+          },
+          {
+            "conclusion": "success",
+            "name": "Stop containers"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job"
+          }
+        ]
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50138307753"
+  },
+  "baseline": "9461a69796ff210df6428b70e7eb5a8e6442b0a8",
+  "local_pass": [
+    "tests/decline_compact_pdf_20261113.php",
+    "tests/decline_comparison_semantics_20261117.php",
+    "tests/decline_content_advice_calendar_20261115.php",
+    "tests/decline_content_budgets_20261115.php",
+    "tests/decline_content_calendar_20261115.php",
+    "tests/decline_content_chain_20261115.php",
+    "tests/decline_content_chain_bounded.php",
+    "tests/decline_content_comparison_20261115.php",
+    "tests/decline_content_context_20261115.php",
+    "tests/decline_content_daily_oracles.php",
+    "tests/decline_content_numeric_20261115.php",
+    "tests/decline_content_pdf_compact_20261115.php",
+    "tests/decline_content_quality_20261115.php",
+    "tests/decline_content_semantics_20261115.php",
+    "tests/decline_content_url_20261115.php",
+    "tests/decline_daily_decrease.php",
+    "tests/decline_display_precision_20261117.php",
+    "tests/decline_gateway_validation_20261117.php",
+    "tests/decline_input_calendar_20261113.php",
+    "tests/decline_integer_precision_20261113.php",
+    "tests/decline_missing_scope_20261117.php",
+    "tests/decline_numeric_oracles.php",
+    "tests/decline_origin_parity_20261113.php",
+    "tests/decline_pdf_labels_20261115.php",
+    "tests/decline_pdf_shared_steps_20261117.php",
+    "tests/decline_quality_20261110.php",
+    "tests/decline_quality_truth_table_20261113.php",
+    "tests/decline_recommendation_identity_20261123.php",
+    "tests/decline_recommendation_scope_20261123.php",
+    "tests/decline_result_interpretation_20261117.php",
+    "tests/decline_semantic_extension_20261116.php",
+    "tests/decline_semantic_presentation_20261116.php",
+    "tests/decline_source_scope_20261116.php",
+    "tests/decline_specific_advice_20261113.php",
+    "tests/decline_visible_observations_20261117.php",
+    "tests/decline_numeric_oracle_20261117.py",
+    "tests/decline_percent_presentation_20261122.py",
+    "tests/decline_semantic_oracle_20261116.py",
+    "tests/decline_import_identity_20261216.cjs"
+  ],
+  "browser": {
+    "status": "PASS",
+    "checks": 496,
+    "scope": "Actual isolated production renderer EN/RU/UK/UA, both branches, visible described scope, label/focus/empty initial values; not HTTP/browser-family/manual/PDF or full service acceptance"
+  },
+  "ci_pass": [
+    {
+      "checks": 1569,
+      "scope": "decline examples, quality, both modes and origins, EN/RU/UK/UA"
+    },
+    {
+      "checks": 334,
+      "profiles": 36,
+      "scope": "Literal no-alert cumulative decline/positive/sampled cases across2branches2origins3locales;result+HTML and3actualPDFtext exports;not visual/PDFUA/fullP05 acceptance"
+    },
+    {
+      "checks": 432,
+      "scope": "Both decline branches,origins,4locales;distinct nearby observations and identity invariance at serialize_precision -1,3,17;not HTTP/worker/full acceptance"
+    },
+    {
+      "checks": 728,
+      "scope": "Both decline branches/origins,4locales,precision-1/3;declared scope digest link to exact report provenance,different resource/filter identities,key-order invariance;not source authentication/full acceptance"
+    },
+    {
+      "checks": 108,
+      "profiles": [
+        {
+          "locale": "en",
+          "base_identity": "USER_DECLARED",
+          "verified_source": false
+        },
+        {
+          "locale": "ru",
+          "base_identity": "USER_DECLARED",
+          "verified_source": false
+        },
+        {
+          "locale": "ua",
+          "base_identity": "USER_DECLARED",
+          "verified_source": false
+        }
+      ],
+      "scope": "Supplied source/filter metadata;not provider authentication or full factor acceptance"
+    },
+    {
+      "checks": 76,
+      "scope": "Shared size/depth/secret guards on workbench and stateless decline;literal valid generic/content metrics retained;no API/provider/financial calls"
+    },
+    {
+      "checks": 1376,
+      "scope": "Literal independent semantic oracles;synthetic declared data;not external-source/full/manual acceptance"
+    },
+    {
+      "checks": 16,
+      "scope": "Content count safe-integer maximum includes float/exponent forms;legacy descriptive floats unchanged"
+    },
+    {
+      "checks": 52,
+      "scope": "Conflicting completeness/timezone rejected,sampled advice suppressed,absence not provider verification"
+    },
+    {
+      "checks": 116,
+      "scope": "URI syntax and exact identity; no reachability or source authenticity claim"
+    },
+    {
+      "checks": 92,
+      "scope": "Literal DST/leap/skipped-day examples;Gregorian generic path preserved;no provider authentication"
+    },
+    {
+      "checks": 30
+    },
+    {
+      "checks": 1504,
+      "valid_cases": 12,
+      "invalid_cases": 22,
+      "scope": "Independent declared-quality truth table both local origins EN/RU/UA;observations,reason codes,unverified provenance,UI and malformed types"
+    },
+    {
+      "checks": 46,
+      "scope": "Host timezone independent Gregorian dates,DST,strict root/point keys,origin types,quality;no mutation"
+    },
+    {
+      "checks": 80,
+      "scope": "Unsafe supplied integers rejected; exact safe-integer/decimal/float boundaries preserved EN/RU/UA"
+    },
+    {
+      "checks": 60,
+      "scope": "Actual isolated MySQL content context,method,evidence,replay,immutable saved report,invalid rejection"
+    },
+    {
+      "checks": 1050,
+      "profiles": [
+        {
+          "branch": "observations",
+          "origin": "USER_SUPPLIED_DATA",
+          "locale": "en"
+        },
+        {
+          "branch": "observations",
+          "origin": "USER_SUPPLIED_DATA",
+          "locale": "ru"
+        },
+        {
+          "branch": "observations",
+          "origin": "USER_SUPPLIED_DATA",
+          "locale": "ua"
+        },
+        {
+          "branch": "observations",
+          "origin": "USER_IMPORTED",
+          "locale": "en"
+        },
+        {
+          "branch": "observations",
+          "origin": "USER_IMPORTED",
+          "locale": "ru"
+        },
+        {
+          "branch": "observations",
+          "origin": "USER_IMPORTED",
+          "locale": "ua"
+        },
+        {
+          "branch": "content_daily",
+          "origin": "USER_SUPPLIED_DATA",
+          "locale": "en"
+        },
+        {
+          "branch": "content_daily",
+          "origin": "USER_SUPPLIED_DATA",
+          "locale": "ru"
+        },
+        {
+          "branch": "content_daily",
+          "origin": "USER_SUPPLIED_DATA",
+          "locale": "ua"
+        },
+        {
+          "branch": "content_daily",
+          "origin": "USER_IMPORTED",
+          "locale": "en"
+        },
+        {
+          "branch": "content_daily",
+          "origin": "USER_IMPORTED",
+          "locale": "ru"
+        },
+        {
+          "branch": "content_daily",
+          "origin": "USER_IMPORTED",
+          "locale": "ua"
+        }
+      ],
+      "scope": "Selected explicit invalid/empty/quality cases across4branch-origin combinations EN/RU/UA;not all resource/semantic predicates or full acceptance"
+    },
+    {
+      "checks": 505,
+      "profiles": [
+        {
+          "branch": "observations",
+          "origin": "USER_SUPPLIED_DATA",
+          "locale": "en"
+        },
+        {
+          "branch": "observations",
+          "origin": "USER_IMPORTED",
+          "locale": "en"
+        },
+        {
+          "branch": "observations",
+          "origin": "USER_SUPPLIED_DATA",
+          "locale": "ru"
+        },
+        {
+          "branch": "observations",
+          "origin": "USER_IMPORTED",
+          "locale": "ru"
+        },
+        {
+          "branch": "observations",
+          "origin": "USER_SUPPLIED_DATA",
+          "locale": "ua"
+        },
+        {
+          "branch": "observations",
+          "origin": "USER_IMPORTED",
+          "locale": "ua"
+        },
+        {
+          "branch": "content_daily",
+          "origin": "USER_SUPPLIED_DATA",
+          "locale": "en"
+        },
+        {
+          "branch": "content_daily",
+          "origin": "USER_IMPORTED",
+          "locale": "en"
+        },
+        {
+          "branch": "content_daily",
+          "origin": "USER_SUPPLIED_DATA",
+          "locale": "ru"
+        },
+        {
+          "branch": "content_daily",
+          "origin": "USER_IMPORTED",
+          "locale": "ru"
+        },
+        {
+          "branch": "content_daily",
+          "origin": "USER_SUPPLIED_DATA",
+          "locale": "ua"
+        },
+        {
+          "branch": "content_daily",
+          "origin": "USER_IMPORTED",
+          "locale": "ua"
+        }
+      ],
+      "scope": "Registered literal fixtures,EN/RU/UA,provenance parity,replay,cross-origin conflict,invalid-origin atomic rejection;not all predicates or full acceptance"
+    },
+    {
+      "checks": 37,
+      "scope": "Real disposable MySQL P05 report owner isolation, cross-project isolation, revoked project access, history, rollback; not all ACL roles"
+    },
+    {
+      "checks": 47,
+      "scope": "Actual disposable MySQL:365 integer points/358 alerts with2047byteURL fully saved andPDF EN/RU/UA,replay,ACL,366 rejected; other service512KiB unchanged"
+    },
+    {
+      "checks": 28,
+      "profiles": [
+        {
+          "branch": "observations",
+          "origin": "USER_SUPPLIED_DATA"
+        },
+        {
+          "branch": "observations",
+          "origin": "USER_IMPORTED"
+        },
+        {
+          "branch": "content_daily",
+          "origin": "USER_SUPPLIED_DATA"
+        },
+        {
+          "branch": "content_daily",
+          "origin": "USER_IMPORTED"
+        }
+      ],
+      "scope": "Own durable preparation/version/origin binding and trusted execute function with synthetic RUNNING copy;not dispatched worker/provider/financial acceptance"
+    },
+    {
+      "checks": 315,
+      "scope": "Real HTTP stateless and saved decline EN/RU/UA anonymous401, authenticated forged-CSRF403 and revoked-project403 with positive/recovery controls;size/depth/secret rejection and no invalid persistence;numeric/nocharge unchanged;P05 saved PDF language, structure, content and source limitation EN/RU/UA"
+    },
+    {
+      "checks": 1453,
+      "case_set": "shape-extended-365-366",
+      "profiles": [
+        {
+          "content": false,
+          "imported": false,
+          "lang": "en",
+          "variant": 0,
+          "invalid_cases": 22,
+          "case_ids": [
+            "duplicate-date",
+            "numeric-string",
+            "null-history",
+            "empty-history",
+            "singleton-history",
+            "object-history",
+            "missing-history",
+            "missing-date",
+            "missing-value",
+            "null-value",
+            "invalid-gregorian",
+            "reverse-date",
+            "whitespace-date",
+            "list-point",
+            "unknown-input-key",
+            "null-quality-complete",
+            "negative-value",
+            "boolean-value",
+            "unsafe-integer",
+            "sampled-type",
+            "unknown-point-key",
+            "history-366"
+          ]
+        },
+        {
+          "content": false,
+          "imported": true,
+          "lang": "en",
+          "variant": 0,
+          "invalid_cases": 22,
+          "case_ids": [
+            "duplicate-date",
+            "numeric-string",
+            "null-history",
+            "empty-history",
+            "singleton-history",
+            "object-history",
+            "missing-history",
+            "missing-date",
+            "missing-value",
+            "null-value",
+            "invalid-gregorian",
+            "reverse-date",
+            "whitespace-date",
+            "list-point",
+            "unknown-input-key",
+            "null-quality-complete",
+            "negative-value",
+            "boolean-value",
+            "unsafe-integer",
+            "sampled-type",
+            "unknown-point-key",
+            "history-366"
+          ]
+        },
+        {
+          "content": true,
+          "imported": false,
+          "lang": "en",
+          "variant": 0,
+          "invalid_cases": 42,
+          "case_ids": [
+            "duplicate-date",
+            "numeric-string",
+            "null-content",
+            "timezone-conflict",
+            "null-history",
+            "empty-history",
+            "singleton-history",
+            "object-history",
+            "missing-history",
+            "missing-date",
+            "missing-value",
+            "null-value",
+            "invalid-gregorian",
+            "reverse-date",
+            "whitespace-date",
+            "list-point",
+            "unknown-input-key",
+            "null-quality-complete",
+            "unknown-content-key",
+            "null-content-complete",
+            "negative-value",
+            "boolean-value",
+            "unsafe-integer",
+            "sampled-type",
+            "unknown-point-key",
+            "url-0",
+            "url-1",
+            "url-2",
+            "url-3",
+            "daily-gap",
+            "skipped-local-day",
+            "invalid-timezone",
+            "fractional-count",
+            "unsafe-float-count",
+            "incomplete-conflict",
+            "context-metric",
+            "context-unit",
+            "context-period",
+            "context-source",
+            "context-complete",
+            "missing-context-key",
+            "history-366"
+          ]
+        },
+        {
+          "content": true,
+          "imported": true,
+          "lang": "en",
+          "variant": 0,
+          "invalid_cases": 42,
+          "case_ids": [
+            "duplicate-date",
+            "numeric-string",
+            "null-content",
+            "timezone-conflict",
+            "null-history",
+            "empty-history",
+            "singleton-history",
+            "object-history",
+            "missing-history",
+            "missing-date",
+            "missing-value",
+            "null-value",
+            "invalid-gregorian",
+            "reverse-date",
+            "whitespace-date",
+            "list-point",
+            "unknown-input-key",
+            "null-quality-complete",
+            "unknown-content-key",
+            "null-content-complete",
+            "negative-value",
+            "boolean-value",
+            "unsafe-integer",
+            "sampled-type",
+            "unknown-point-key",
+            "url-0",
+            "url-1",
+            "url-2",
+            "url-3",
+            "daily-gap",
+            "skipped-local-day",
+            "invalid-timezone",
+            "fractional-count",
+            "unsafe-float-count",
+            "incomplete-conflict",
+            "context-metric",
+            "context-unit",
+            "context-period",
+            "context-source",
+            "context-complete",
+            "missing-context-key",
+            "history-366"
+          ]
+        }
+      ],
+      "scope": "Shape, type, calendar, count, URL and limit controls through Executor/stateless and saved HTTP/Store/actual CLI worker,EN both branches and origins;own durable-input corruption is not a public exploit;sampled suppression and recovery;not exhaustive/full service acceptance"
+    },
+    {
+      "checks": 572,
+      "profiles": 24,
+      "scope": "Literal numeric predicates through executor/statelessHTTP/Store/savedHTTP/real child;both origins;not full P05/all numbers/UI/PDF/production"
+    },
+    {
+      "checks": 468,
+      "profiles": 12,
+      "scope": "Literal quality/advice controls through executor/statelessHTTP/Store/savedHTTP/real child;both origins,EN;not full P05"
+    },
+    {
+      "checks": 602,
+      "profiles": 24,
+      "scope": "Actual PHP/MySQL/HTTP low serialize_precision3 round-trip,idempotency and report binding controls plus real child worker;both origins;not full P05/deployment"
+    },
+    {
+      "checks": 304,
+      "profiles": 8,
+      "scope": "Actual low-precision PHP HTTP/Store/real child advice evidence and identity fields;8profiles both branches/origins,EN;independent identity invariance tested separately;not full P05"
+    },
+    {
+      "checks": 400,
+      "profiles": 8,
+      "scope": "Actual precision3 HTTP/Store/real child;8EN profiles,both branches/origins;literal declared-scope digest and exact report provenance,no source verification;not full acceptance"
+    },
+    {
+      "checks": 355,
+      "profiles": 8,
+      "scope": "Actual precision3 server/HTTP/Store/CSV exports/real child;8EN profiles,both branches/origins;literal CSV values,immutable source,wrong-project and revocation/recovery;not full export acceptance"
+    },
+    {
+      "checks": 241,
+      "profiles": 8,
+      "scope": "Actual authenticated PHP/HTTP/MySQL/Store/real child,GSC+GA4 EN/RU/UK/UA;malformed quotes422/no writes,corrected key recovery,valid quoted Unicode metrics and unchanged currency units/replay/source;worker receives normalized canonical input;not raw malformed worker input/provider/customer CSV acceptance"
+    },
+    {
+      "checks": 48,
+      "scope": "real HTTP/MySQL historical method snapshot, job rejection, comparison boundary, legacy/current budget/PDF support and actual new-method child; no user history rewrites"
+    },
+    {
+      "checks": 116,
+      "profiles": 16,
+      "scope": "Actual MySQL/authenticated HTTP scalar comparison, literal Gregorian durations/alerts, foreign/revoked denial/recovery and immutable saved history;not full P05/UI/PDF or host acceptance"
+    },
+    {
+      "checks": 160,
+      "profiles": [
+        {
+          "membership": "project_memberships",
+          "daily": false,
+          "origin": "USER_SUPPLIED_DATA"
+        },
+        {
+          "membership": "tenant_memberships",
+          "daily": false,
+          "origin": "USER_SUPPLIED_DATA"
+        },
+        {
+          "membership": "project_memberships",
+          "daily": false,
+          "origin": "USER_IMPORTED"
+        },
+        {
+          "membership": "tenant_memberships",
+          "daily": false,
+          "origin": "USER_IMPORTED"
+        },
+        {
+          "membership": "project_memberships",
+          "daily": true,
+          "origin": "USER_SUPPLIED_DATA"
+        },
+        {
+          "membership": "tenant_memberships",
+          "daily": true,
+          "origin": "USER_SUPPLIED_DATA"
+        },
+        {
+          "membership": "project_memberships",
+          "daily": true,
+          "origin": "USER_IMPORTED"
+        },
+        {
+          "membership": "tenant_memberships",
+          "daily": true,
+          "origin": "USER_IMPORTED"
+        }
+      ],
+      "scope": "Unlinked report job revocation before claim,unchanged state/no child result,real CLI after restoring access;not running cancellation or linked finance acceptance"
+    },
+    {
+      "checks": 88,
+      "profiles": [
+        {
+          "branch": "observations",
+          "origin": "USER_SUPPLIED_DATA"
+        },
+        {
+          "branch": "observations",
+          "origin": "USER_IMPORTED"
+        },
+        {
+          "branch": "content_daily",
+          "origin": "USER_SUPPLIED_DATA"
+        },
+        {
+          "branch": "content_daily",
+          "origin": "USER_IMPORTED"
+        }
+      ],
+      "scope": "365rows one-alert stored,366reject,safe-integer literals,input overflow,synthetic report byte/line policy boundaries;not peak364alerts/PDF rendering/load/host SLA"
+    }
+  ],
+  "numeric_comparisons": 9308,
+  "mismatches": 0,
+  "imported_report_fixtures": 17,
+  "unchanged_profiles": 36,
+  "serialized_sha256": "f3ae4f9a4c3885537e5547ae36a174892404f70608359acde5f960827c971231",
+  "comparison": "FormSchemas::all() except decline_detection, json_encode JSON_THROW_ON_ERROR, byte-identical before and after",
+  "limits": "Previous unaffected factor evidence retained for unchanged implementations and rendered schemas. Targeted checks only. No new manual, external, production, visual PDF or full-service acceptance.",
+  "contract": "verification/decline-contract-20261217/contract.md",
+  "objects": {
+    "factor/B26": {
+      "previous_ci": {
+        "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
+        "status": "PASS",
+        "evidence": "verification/p05-20261217/acceptance.json"
+      },
+      "changed_bound_files": [
+        "src/ServiceWorkbench/FormSchemas.php"
+      ],
+      "verified": "Unchanged factor schema and logic, imported reports and replay on disposable MySQL"
+    },
+    "factor/E12": {
+      "previous_ci": {
+        "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
+        "status": "PASS",
+        "evidence": "verification/p05-20261217/acceptance.json"
+      },
+      "changed_bound_files": [
+        "src/ServiceWorkbench/FormSchemas.php"
+      ],
+      "verified": "Unchanged factor schema and logic, imported reports and replay on disposable MySQL"
+    },
+    "factor/F01": {
+      "previous_ci": {
+        "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
+        "status": "PASS",
+        "evidence": "verification/p05-20261217/acceptance.json"
+      },
+      "changed_bound_files": [
+        "src/ServiceWorkbench/FormSchemas.php"
+      ],
+      "verified": "Unchanged factor schema and logic, imported reports and replay on disposable MySQL"
+    },
+    "factor/F02": {
+      "previous_ci": {
+        "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
+        "status": "PASS",
+        "evidence": "verification/p05-20261217/acceptance.json"
+      },
+      "changed_bound_files": [
+        "src/ServiceWorkbench/FormSchemas.php"
+      ],
+      "verified": "Unchanged factor schema and logic, imported reports and replay on disposable MySQL"
+    },
+    "factor/F05": {
+      "previous_ci": {
+        "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
+        "status": "PASS",
+        "evidence": "verification/p05-20261217/acceptance.json"
+      },
+      "changed_bound_files": [
+        "src/ServiceWorkbench/FormSchemas.php"
+      ],
+      "verified": "Unchanged factor schema and logic, imported reports and replay on disposable MySQL"
+    },
+    "factor/G20": {
+      "previous_ci": {
+        "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
+        "status": "PASS",
+        "evidence": "verification/p05-20261217/acceptance.json"
+      },
+      "changed_bound_files": [
+        "src/ServiceWorkbench/FormSchemas.php"
+      ],
+      "verified": "Unchanged factor schema and logic, imported reports and replay on disposable MySQL"
+    },
+    "factor/G21": {
+      "previous_ci": {
+        "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
+        "status": "PASS",
+        "evidence": "verification/p05-20261217/acceptance.json"
+      },
+      "changed_bound_files": [
+        "src/ServiceWorkbench/FormSchemas.php"
+      ],
+      "verified": "Unchanged factor schema and logic, imported reports and replay on disposable MySQL"
+    },
+    "factor/I01": {
+      "previous_ci": {
+        "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
+        "status": "PASS",
+        "evidence": "verification/p05-20261217/acceptance.json"
+      },
+      "changed_bound_files": [
+        "src/ServiceWorkbench/FormSchemas.php"
+      ],
+      "verified": "Unchanged factor schema and logic, imported reports and replay on disposable MySQL"
+    },
+    "factor/J15": {
+      "previous_ci": {
+        "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
+        "status": "PASS",
+        "evidence": "verification/p05-20261217/acceptance.json"
+      },
+      "changed_bound_files": [
+        "src/ServiceWorkbench/FormSchemas.php"
+      ],
+      "verified": "Unchanged factor schema and logic, imported reports and replay on disposable MySQL"
+    },
+    "factor/J18": {
+      "previous_ci": {
+        "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
+        "status": "PASS",
+        "evidence": "verification/p05-20261217/acceptance.json"
+      },
+      "changed_bound_files": [
+        "src/ServiceWorkbench/FormSchemas.php"
+      ],
+      "verified": "Unchanged factor schema and logic, imported reports and replay on disposable MySQL"
+    },
+    "factor/P07": {
+      "previous_ci": {
+        "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
+        "status": "PASS",
+        "evidence": "verification/p05-20261217/acceptance.json"
+      },
+      "changed_bound_files": [
+        "src/ServiceWorkbench/FormSchemas.php"
+      ],
+      "verified": "Unchanged factor schema and logic, imported reports and replay on disposable MySQL"
+    },
+    "service/decline_detection": {
+      "previous_ci": {
+        "sha": "ae8ffa28d1e0d76c4046d6f086095fea7e810496",
+        "status": "PASS",
+        "evidence": "verification/decline-inputs-20261217/review.json"
+      },
+      "changed_bound_files": [],
+      "verified": "Both modes and origins, thresholds, quality flags, invalid input, save, history, project isolation and revocation at project and tenant levels"
+    }
+  }
+}
