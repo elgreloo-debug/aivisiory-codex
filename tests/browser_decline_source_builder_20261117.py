@@ -72,8 +72,20 @@ with sync_playwright() as p:
    assert apply.evaluate('(e)=>document.activeElement===e')
    page.keyboard.press('Enter')
   elif recovery=='pointer':
-   apply.hover()
-   apply.click(delay=80)
+   # Move out of the native validation bubble, then follow a real pointer path.
+   apply.evaluate("(e)=>e.scrollIntoView({block:'center',behavior:'instant'})")
+   box=apply.bounding_box()
+   assert box and apply.is_enabled()
+   x,y=box['x']+box['width']/2,box['y']+box['height']/2
+   assert 0<x<width and 0<y<844
+   assert apply.evaluate('(e,[x,y])=>document.elementFromPoint(x,y)===e',[x,y])
+   print('pointer',engine,lang,width,x,y,flush=True)
+   apply.evaluate("(e)=>e.addEventListener('click',ev=>e.dataset.pointer=String(ev.isTrusted && ev.detail>0),{once:true})")
+   page.mouse.move(5,5)
+   page.mouse.move(x,y,steps=8)
+   page.mouse.down()
+   page.mouse.up()
+   assert apply.get_attribute("data-pointer")=="true"
   else:
    raise ValueError(recovery)
   assert filters.evaluate('(e)=>e.checkValidity()');checks+=1
