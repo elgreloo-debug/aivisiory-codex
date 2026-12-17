@@ -10,11 +10,11 @@ const BASE = 'http://127.0.0.1:8123/aivisiory';
 function driver(string $path, ?array $body = null, string $method = 'POST'): mixed {
     $ch=curl_init('http://127.0.0.1:9515'.$path);
     curl_setopt_array($ch,[CURLOPT_CUSTOMREQUEST=>$method, CURLOPT_RETURNTRANSFER=>true,
-        CURLOPT_PROXY=>'', CURLOPT_TIMEOUT=>12,CURLOPT_CONNECTTIMEOUT=>2,
+        CURLOPT_PROXY=>'', CURLOPT_TIMEOUT=>($path==='/session'?60:15),CURLOPT_CONNECTTIMEOUT=>2,
         CURLOPT_HTTPHEADER=>['Content-Type: application/json']]);
     if ($body!==null) curl_setopt($ch,CURLOPT_POSTFIELDS,json_encode((object)$body,JSON_THROW_ON_ERROR));
     $response=curl_exec($ch);
-    if ($response===false) throw new RuntimeException('WebDriver unavailable '.curl_error($ch));
+    if ($response===false) throw new RuntimeException('WebDriver unavailable '.$path.' '.curl_error($ch));
     $value=json_decode($response,true,512,JSON_THROW_ON_ERROR)['value'];
     if (is_array($value) && isset($value['error'])) throw new RuntimeException($path.' '.$value['error'].' '.substr($value['message'],0,170));
     return $value;
@@ -95,9 +95,8 @@ try {
     }
     $result=json_encode(['status'=>'PASS','profiles'=>count($ids),'scope'=>'Chrome, invalid input and correction, save and reopen']).PHP_EOL;
 } catch (Throwable $e) {
-    if (isset($sid)) {session_id($sid);session_start(Security::sessionOptions(false));session_destroy();unset($sid);}
     if (isset($js)) {
-        try {echo json_encode($js('return [location.pathname,innerWidth,document.documentElement.scrollWidth,document.activeElement.id,Array.from(document.querySelectorAll("#service-form :invalid")).map(e=>e.id),document.getElementById("service-message")?.textContent?.slice(0,100)]')).PHP_EOL;} catch (Throwable) {}
+        try {fwrite(STDERR,json_encode($js('return [location.pathname,innerWidth,document.documentElement.scrollWidth,document.activeElement.id,Array.from(document.querySelectorAll("#service-form :invalid")).map(e=>e.id),document.getElementById("service-message")?.textContent?.slice(0,100)]')).PHP_EOL);} catch (Throwable) {}
     }
     throw $e;
 } finally {
