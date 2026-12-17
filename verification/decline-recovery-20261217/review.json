@@ -1,0 +1,362 @@
+{
+  "ci": {
+    "conclusion": "success",
+    "headSha": "64e2cb669f6f85c72b72eb1239211e321bdc9a06",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "name": "p05-disposable-mysql",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job"
+          },
+          {
+            "conclusion": "success",
+            "name": "Initialize containers"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v6"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run shivammathur/setup-php@v2"
+          },
+          {
+            "conclusion": "success",
+            "name": "Prepare disposable P05 relational schema"
+          },
+          {
+            "conclusion": "success",
+            "name": "Provision authenticated HTTP session fields for disposable P05 fixture"
+          },
+          {
+            "conclusion": "success",
+            "name": "Exercise saved recommendations through reanalysis"
+          },
+          {
+            "conclusion": "skipped",
+            "name": "Check limits, independent clients and supervised recovery"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v6"
+          },
+          {
+            "conclusion": "success",
+            "name": "Stop containers"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job"
+          }
+        ]
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50142162517"
+  },
+  "load_ci": {
+    "conclusion": "success",
+    "headSha": "6f9748bcc2fc451318f6670ddce26f5ddb5aac26",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "name": "p05-disposable-mysql",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job"
+          },
+          {
+            "conclusion": "success",
+            "name": "Initialize containers"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run shivammathur/setup-php@v2"
+          },
+          {
+            "conclusion": "success",
+            "name": "Prepare disposable P05 relational schema"
+          },
+          {
+            "conclusion": "success",
+            "name": "Provision authenticated HTTP session fields for disposable P05 fixture"
+          },
+          {
+            "conclusion": "success",
+            "name": "Check limits, independent clients and supervised recovery"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4"
+          },
+          {
+            "conclusion": "success",
+            "name": "Stop containers"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job"
+          }
+        ]
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50141100940"
+  },
+  "previous": {
+    "sha": "3fd704cef424305245a1c44ce87b39c4a412caf9",
+    "status": "PASS",
+    "evidence": "verification/decline-contract-20261217/review.json"
+  },
+  "scope": "Local PHP and disposable MySQL only. Prior proofs retained for unchanged inputs. No product code change. Load tests unchanged at advice revision. Final combined rerun required on evidence commit.",
+  "load_and_recovery": [
+    {
+      "status": "PASS",
+      "checks": 88,
+      "profiles": [
+        {
+          "branch": "observations",
+          "origin": "USER_SUPPLIED_DATA"
+        },
+        {
+          "branch": "observations",
+          "origin": "USER_IMPORTED"
+        },
+        {
+          "branch": "content_daily",
+          "origin": "USER_SUPPLIED_DATA"
+        },
+        {
+          "branch": "content_daily",
+          "origin": "USER_IMPORTED"
+        }
+      ],
+      "scope": "365rows one-alert stored,366reject,safe-integer literals,input overflow,synthetic report byte/line policy boundaries;not peak364alerts/PDF rendering/load/host SLA",
+      "provider_calls": 0,
+      "customer_charges": 0
+    },
+    {
+      "status": "PASS",
+      "checks": 172,
+      "cases": [
+        {
+          "daily": false,
+          "imported": false,
+          "action": "cancel"
+        },
+        {
+          "daily": false,
+          "imported": false,
+          "action": "stop"
+        },
+        {
+          "daily": false,
+          "imported": false,
+          "action": "timeout"
+        },
+        {
+          "daily": false,
+          "imported": true,
+          "action": "cancel"
+        },
+        {
+          "daily": false,
+          "imported": true,
+          "action": "stop"
+        },
+        {
+          "daily": false,
+          "imported": true,
+          "action": "timeout"
+        },
+        {
+          "daily": true,
+          "imported": false,
+          "action": "cancel"
+        },
+        {
+          "daily": true,
+          "imported": false,
+          "action": "stop"
+        },
+        {
+          "daily": true,
+          "imported": false,
+          "action": "timeout"
+        },
+        {
+          "daily": true,
+          "imported": true,
+          "action": "cancel"
+        },
+        {
+          "daily": true,
+          "imported": true,
+          "action": "stop"
+        },
+        {
+          "daily": true,
+          "imported": true,
+          "action": "timeout"
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "parent_checks": 10,
+      "worker_checks": 512,
+      "profiles": [
+        {
+          "origin": "USER_SUPPLIED_DATA",
+          "wall_seconds": 4.074,
+          "save_ms": {
+            "min": 92.804,
+            "p95": 304.739,
+            "max": 403.493
+          },
+          "report_bytes": {
+            "min": 1324056,
+            "max": 1621946,
+            "total": 49478568
+          }
+        },
+        {
+          "origin": "USER_IMPORTED",
+          "wall_seconds": 4.179,
+          "save_ms": {
+            "min": 75.575,
+            "p95": 282.964,
+            "max": 404.076
+          },
+          "report_bytes": {
+            "min": 1318576,
+            "max": 1616466,
+            "total": 49303208
+          }
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "checks": 408,
+      "batches": 48,
+      "fixtures_cleaned": 8
+    },
+    {
+      "status": "PASS",
+      "parent_checks": 10,
+      "worker_checks": 512,
+      "profiles": [
+        {
+          "origin": "USER_SUPPLIED_DATA",
+          "wall_seconds": 7.218,
+          "save_ms": {
+            "min": 155.442,
+            "p95": 417.168,
+            "max": 711.356
+          },
+          "report_bytes": {
+            "min": 4489364,
+            "max": 4914119,
+            "total": 153710200
+          }
+        },
+        {
+          "origin": "USER_IMPORTED",
+          "wall_seconds": 7.948,
+          "save_ms": {
+            "min": 165.984,
+            "p95": 597.916,
+            "max": 762.031
+          },
+          "report_bytes": {
+            "min": 4483974,
+            "max": 4908729,
+            "total": 153537720
+          }
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "checks": 408,
+      "batches": 48,
+      "fixtures_cleaned": 8
+    }
+  ],
+  "peak_php_bytes": [
+    "decline-bounded-load-2026-11-13 USER_SUPPLIED_DATA 27262976",
+    "decline-bounded-load-2026-11-13 USER_IMPORTED 27262976",
+    "decline-content-bounded-load-2026-11-15 USER_SUPPLIED_DATA 42008576",
+    "decline-content-bounded-load-2026-11-15 USER_IMPORTED 41996288"
+  ],
+  "advice": [
+    {
+      "status": "PASS",
+      "checks": 432,
+      "clock": "fixed unit clock",
+      "scope": "Both decline branches,origins,4locales;distinct nearby observations and identity invariance at serialize_precision -1,3,17;not HTTP/worker/full acceptance"
+    },
+    {
+      "status": "PASS",
+      "checks": 728,
+      "clock": "fixed unit clock",
+      "maximum_scope_report_bytes": {
+        "generic-en": 1304311,
+        "generic-ru": 1592308,
+        "generic-uk": 1597297,
+        "generic-ua": 1597297,
+        "content-en": 4514679,
+        "content-ru": 4939432,
+        "content-uk": 4930459,
+        "content-ua": 4930459
+      },
+      "scope": "Both decline branches/origins,4locales,precision-1/3;declared scope digest link to exact report provenance,different resource/filter identities,key-order invariance;not source authentication/full acceptance"
+    },
+    {
+      "status": "PASS",
+      "checks": 106,
+      "scope": "Observed dates/values/gaps,no causal claim,quality and zero-base counterexamples EN/RU/UA"
+    },
+    {
+      "status": "PASS",
+      "checks": 40,
+      "scope": "Content-specific calendar advice EN/RU/UK/UA,both origins,actual HTML/PDF text;generic wording and stored input preserved"
+    },
+    {
+      "status": "PASS",
+      "checks": 2963,
+      "profiles": 16,
+      "render_only": false
+    }
+  ],
+  "local": {
+    "render_only": 2912,
+    "shared_steps": 126,
+    "maximum_ru": {
+      "pages": 193,
+      "alerts": 358,
+      "points": 365,
+      "url_bytes": 2048,
+      "selected_pages": [
+        1,
+        97,
+        193
+      ],
+      "out_of_page_words": 0
+    }
+  },
+  "limits": [
+    "Four concurrent PHP processes, 90 seconds per profile and 128 MiB per worker. Short workload only. Synthetic report byte limits. No production SLA or container memory claim.",
+    "Delayed child for controlled stop and timeout. Real analysis worker for new explicit attempt. Unlinked billing only. Logical lost response, no physical network fault.",
+    "PDF text checked after removing page boundary headers. Selected RU pages visually inspected. All-locale visual review, reading order, browser families and PDF/UA remain open."
+  ]
+}
