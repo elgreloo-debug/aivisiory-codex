@@ -6,7 +6,36 @@ const old=document.getElementById('offline-job-result'),out=document.createEleme
 const input=document.getElementById('offline-job-id'),button=form.querySelector('button');let timer=null,controller=null,generation=0,attempts=0,failures=0,last='';
 const add=(parent,tag,text)=>{const n=document.createElement(tag);n.textContent=String(text);parent.append(n);return n;};
 const money=n=>new Intl.NumberFormat(lang==='ru'?'ru-RU':lang==='uk'?'uk-UA':'en-US',{style:'currency',currency:'USD'}).format(n/100);
-function render(data){out.replaceChildren();const job=data.job,state=job.status;add(out,'h3',({CREATED:t.queued,VALIDATED:t.queued,RUNNING:t.running,SUCCEEDED:t.done,FAILED:t.failed,REJECTED:t.cancelled})[state]||t.error);
+const stopText={
+ en:['Request stop','Stop this analysis? Funds stay reserved until the worker confirms it has stopped.','Stop requested. Waiting for confirmation.','Analysis stopped','Unable to confirm the request. Refresh the status.'],
+ ru:['Запросить остановку','Остановить анализ? Средства останутся в резерве до подтверждения остановки процесса.','Запрос принят. Ожидаем подтверждения остановки.','Анализ остановлен','Запрос не подтверждён. Обновите статус.'],
+ uk:['Запросити зупинку','Зупинити аналіз? Кошти залишаться в резерві до підтвердження зупинки процесу.','Запит прийнято. Очікуємо підтвердження зупинки.','Аналіз зупинено','Запит не підтверджено. Оновіть статус.']
+}[lang]||[];
+function offerStop(job){
+ const stop=add(out,'button',stopText[0]);
+ stop.type='button';
+ stop.addEventListener('click',async()=>{
+  if(stop.disabled||!window.confirm(stopText[1]))return;
+  const g=generation;
+  stop.disabled=true;
+  const request=new AbortController(),limit=setTimeout(()=>request.abort(),15000);
+  try{
+   const response=await fetch('/aivisiory/api/offline-jobs',{
+    method:'POST',credentials:'same-origin',signal:request.signal,headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({action:'request_stop',confirm:true,csrf:c.csrf,project_id:c.project,job_id:job.job_id})
+   });
+   if(g!==generation)return;
+   if(response.status!==202&&response.status!==409)throw Error('STOP_FAILED');
+   watch(job.job_id);
+  }catch{
+   if(g===generation&&stop.isConnected){stop.disabled=false;add(out,'p',stopText[4]);}
+  }finally{clearTimeout(limit);}
+ });
+}
+function render(data){out.replaceChildren();const job=data.job,state=job.status;add(out,'h3',job.stop_state==='CONFIRMED'?stopText[3]:({CREATED:t.queued,VALIDATED:t.queued,RUNNING:t.running,SUCCEEDED:t.done,FAILED:t.failed,REJECTED:t.cancelled})[state]||t.error);
+ if(state==='RUNNING'&&job.stop_state==='AVAILABLE'&&c.csrf&&stopText.length)offerStop(job);
+ if(state==='RUNNING'&&job.stop_state==='REQUESTED')add(out,'p',stopText[2]);
+ if(state==='RUNNING'&&job.stop_state==='REVIEW')add(out,'p',t.manual);
  const stages=add(out,'ol','');for(const [i,label] of [t.prepare,t.execute,t.complete].entries()){const li=add(stages,'li',label);if(i===({CREATED:0,VALIDATED:0,RUNNING:1,SUCCEEDED:2,FAILED:1,REJECTED:0})[state])li.setAttribute('aria-current','step');}
  const error=job.events?.at(-1)?.error;if(error==='EXECUTION_TIMEOUT')add(out,'p',t.timeout);else if(error==='WORKER_EXITED_WITHOUT_RESULT')add(out,'p',t.crash);else if(data.billing_status==='REVIEW_REQUIRED')add(out,'p',t.manual);
  if(['RESERVED','RUNNING','REVIEW_REQUIRED'].includes(data.billing_status))add(out,'p',t.reserved);if(['FAILED','REJECTED','SUCCEEDED'].includes(state)&&['RESERVED','RUNNING','REVIEW_REQUIRED'].includes(data.billing_status))add(out,'p',t.pending);

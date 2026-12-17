@@ -26,6 +26,22 @@ if(in_array($mode,['--fault','--gated','--supervise-gated'],true)){
  $q=$db->prepare('SELECT GET_LOCK(?,3)');$q->execute([$lock]);if((int)$q->fetchColumn()!==1)exit(41);$db->prepare('SELECT RELEASE_LOCK(?)')->execute([$lock]);
  $result=OfflineJobRunner::runStored($db,new OfflineServiceGateway(dirname(__DIR__,2).'/config/services.json'),$u,$p,$job,Queue::readInput($db,$u,$p,$job));exit($result['status']==='SUCCEEDED'?0:42);
 }
+// The CI checkout and the disposable PHP HTTP server run under the same account.
+if(PHP_OS_FAMILY==='Linux' && $mode===''){
+ $root=dirname(__DIR__,2);
+ $checks=[
+  ['python3','-B',$root.'/scripts/check_runtime_source_permissions.py','--current-user'],
+  [PHP_BINARY,__DIR__.'/cancel_acl_http_20261217.php'],
+  [PHP_BINARY,__DIR__.'/running_job_access_stop_20261117.php'],
+ ];
+ foreach($checks as $command){
+  $run=ProcessDeadline::run($command,60);
+  $result=json_decode($run['stdout'],true);
+  if(!$run['stop_confirmed']||$run['timed_out']||$run['exit_code']!==0||($result['status']??null)!=='PASS')
+   throw new RuntimeException('WORKER_SECURITY_CHECK_FAILED '.basename($command[2]??$command[1]));
+  fwrite(STDERR,basename($command[2]??$command[1]).' PASS '.($result['checked_sources']??$result['checks']).PHP_EOL);
+ }
+}
 $f=new LargeDatasetFixture();$db=$f->db;$u=$f->user;$p=$f->projects[0];$n=0;$done=[];$errors=[];$lock=null;$dir=null;$oldPilot=getenv('AIVISIORY_PILOT_LIMITS');putenv('AIVISIORY_PILOT_LIMITS=YES');
 function wk(bool $ok,string $label):void{global $n;if(!$ok)throw new RuntimeException($label);$n++;}
 function wkFail(callable $fn,string $error):void{try{$fn();throw new LogicException('UNEXPECTED_WORKER_ACCEPT');}catch(DomainException $e){wk($e->getMessage()===$error,'expected '.$error.' got '.$e->getMessage());}}

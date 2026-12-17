@@ -55,6 +55,13 @@ try {
   if(in_array($request['action']??null,['run_mock','review_mock'],true)){
    session_write_close();echo json_encode(\AIVisiory\Finance\MockWorkflow::execute($db,$identity['user_id'],$project,$jobId,$request['action']==='review_mock'),JSON_THROW_ON_ERROR);exit;
   }
+  if(($request['action']??null)==='request_stop'){
+   if(($request['confirm']??null)!==true)throw new InvalidArgumentException('CONFIRMATION_REQUIRED');
+   require_once __DIR__.'/../../src/Services/OfflineJobStop.php';
+   \AIVisiory\Services\OfflineJobStop::request($db,$identity['user_id'],$project,$jobId);
+   http_response_code(202);
+   echo '{"stop_state":"REQUESTED"}';exit;
+  }
   if(($request['action']??null)==='cancel'){
    require_once __DIR__.'/../../src/Services/OfflineJobCancellation.php';
    echo json_encode(\AIVisiory\Services\OfflineJobCancellation::cancel($db,$identity['user_id'],$project,$jobId),JSON_THROW_ON_ERROR);exit;
@@ -84,6 +91,7 @@ try {
   $q=$db->prepare("SELECT available_delta_cents AS amount_cents,created_at FROM wallet_ledger WHERE wallet_id=? AND operation_id=? AND event_type='REFUND' ORDER BY id DESC LIMIT 100");$q->execute([$operation['wallet_id'],$operation['id']]);$refunds=$q->fetchAll(PDO::FETCH_ASSOC);foreach($refunds as &$refund)$refund['amount_cents']=(int)$refund['amount_cents'];unset($refund);
   $billing=['billing_status'=>$operation['state'],'charged_cents'=>(int)$operation['charged_cents'],'refunded_cents'=>$refunded,'net_charged_cents'=>(int)$operation['charged_cents']-$refunded,'refund_history'=>$refunds,'refund_history_limit'=>100];
  }
+ if(($record['stop_state']??null)==='AVAILABLE'&&($record['stop_until']??0)<=time())$record['stop_state']='REVIEW';
  echo json_encode(['job'=>$record,'mock_enabled'=>\AIVisiory\Finance\MockWorkflow::enabled($db)]+$billing+(isset($result)?['result'=>$result]:[]),JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
 }catch(LengthException $e){http_response_code(413);echo '{"error":"REQUEST_TOO_LARGE"}';}
 catch(InvalidArgumentException|JsonException $e){http_response_code($e->getMessage()==='UNSUPPORTED_CONTENT_TYPE'?415:422);echo '{"error":"INVALID_REQUEST"}';}

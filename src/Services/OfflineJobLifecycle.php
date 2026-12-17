@@ -40,6 +40,8 @@ final class OfflineJobLifecycle {
   if(!is_string($status)||!isset(self::TRANSITIONS[$status])||!in_array($next,self::TRANSITIONS[$status],true))throw new \DomainException('INVALID_JOB_TRANSITION');
   if(!is_int($record['revision']??null)||$record['revision']<0||!is_array($record['events']??null)||($record['billable']??null)!==false)throw new \InvalidArgumentException('INVALID_JOB_RECORD');
   if($error!==null && (!in_array($next,['FAILED','REJECTED'],true)||!preg_match('/^[A-Z_]{1,80}$/D',$error)))throw new \InvalidArgumentException('INVALID_JOB_ERROR');
+  if(($record['stop_state']??null)==='REQUESTED')throw new \DomainException('STOP_REQUESTED');
+  unset($record['stop_state'],$record['stop_until']);
   $record['revision']++;
   $record['status']=$next;
   $event=['revision'=>$record['revision'],'status'=>$next];

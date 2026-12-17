@@ -1,5 +1,7 @@
 """Read-only permission check for tracked PHP/JS. Does not read file contents."""
 import json
+import os
+import sys
 from pathlib import Path, PurePosixPath
 import stat
 import subprocess
@@ -7,7 +9,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def check(root, names):
+def check(root, names, *, current_user=False):
     root = Path(root)
     issues = []
     checked = 0
@@ -33,6 +35,9 @@ def check(root, names):
             if path == root:
                 reason = "RUNTIME_ROOT_NOT_SEARCHABLE"
             issues.append(dict(path=relative, mode=oct(stat.S_IMODE(mode)), reason=reason))
+        if current_user and not os.access(path, os.X_OK if directory else os.R_OK):
+            issues.append(dict(path=relative, reason="RUNTIME_ACCOUNT_DENIED"))
+            return False
         return True
 
     # Check the parent before touching the child, including a symlinked directory.
@@ -56,14 +61,14 @@ def check(root, names):
     if not checked and not issues:
         issues.append(dict(path=".", reason="NO_RUNTIME_SOURCES"))
     return dict(status="FAIL" if issues else "PASS", checked_sources=checked, issues=issues,
-                mode_only=True, modifies_permissions=False)
+                mode_only=not current_user, modifies_permissions=False)
 
 
 def main():
     try:
         raw = subprocess.check_output(["git", "ls-files", "-z", "--", "src", "public"],
                                       cwd=ROOT, stderr=subprocess.DEVNULL, timeout=30)
-        result = check(ROOT, raw.decode().split("\0"))
+        result = check(ROOT, raw.decode().split("\0"), current_user="--current-user" in sys.argv)
     except (OSError, subprocess.SubprocessError, UnicodeError):
         result = dict(status="FAIL", checked_sources=0, mode_only=True, modifies_permissions=False,
                       issues=[dict(path=".", reason="GIT_INVENTORY_UNAVAILABLE")])
