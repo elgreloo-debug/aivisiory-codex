@@ -28,13 +28,13 @@
     "evidence_scope": "EXISTENCE_ONLY_NOT_CURRENT_RUNTIME_ACCEPTANCE"
   },
   "historical_receipt_counts": {
-    "REVIEW_REQUIRED": 16,
+    "REVIEW_REQUIRED": 17,
     "UNBOUND": 35,
-    "BOUND_HASHES_MATCH": 2
+    "BOUND_HASHES_MATCH": 1
   },
   "historical_binding_counts": {
-    "MATCH": 83,
-    "DRIFT": 56,
+    "MATCH": 79,
+    "DRIFT": 60,
     "UNAVAILABLE": 8
   },
   "unavailable_paths": [
@@ -46,5 +46,34 @@
   "snapshot_test": [
     "Rejected altered archive: BACKUP_AUTHENTICATION_FAILED",
     "PASS encrypted snapshot and isolated restore: 78 tables, 104 rows"
+  ],
+  "session_revision": "44df280acafd121742697525e42c5727d2e1c836",
+  "maximum_import": {
+    "rows": 1000000,
+    "overflow_rejected": true,
+    "finish_replay": true,
+    "cleanup": true,
+    "seconds": 43.344667417,
+    "maxrss_linux_kib": 22024
+  },
+  "additional_checks": {
+    "pilot_row_limits_20261112": 30,
+    "login_history_http": 24,
+    "native_csv_quotes_20261123": 241,
+    "local_worker_acceptance_20261117": 88,
+    "decline_comparison_semantics_20261117": 108,
+    "decline_content_semantics_20261115": 1376,
+    "decline_gateway_validation_20261117": 76,
+    "decline_specific_advice_20261113": 106,
+    "data_lifecycle_ui": 17,
+    "process_deadline_health_20261115": 12,
+    "local_gateway_common_guard_20261117": 12,
+    "retention_inventory_20261109": 86
+  },
+  "repeated_after_session_change": [
+    "generic_job_revocation_20261117",
+    "report_job_revocation_20261117",
+    "report_result_revocation_20261117",
+    "running_job_access_stop_20261117"
   ]
 }

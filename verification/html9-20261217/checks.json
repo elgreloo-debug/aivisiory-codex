@@ -106,7 +106,7 @@
   ],
   "pdf_ua1_machine_pass": 6,
   "replay_and_revocation": "PASS",
-  "sha": "597de99b2b7a56c375bee4a8f90ce7f530e8c68e",
+  "sha": "44df280acafd121742697525e42c5727d2e1c836",
   "schema": {
     "migrations": 51,
     "integrity": "VERIFIED"
