@@ -39,6 +39,15 @@ try{
     $check=$db->prepare("SELECT COUNT(*),SUM(status='PLANNED') FROM growth_actions WHERE tenant_id=?");
     $check->execute([$f->tenant]);
     if(array_map('intval',$check->fetch(PDO::FETCH_NUM))!==[60,6])throw new RuntimeException('Unexpected writes after growth scenarios');
+    $db->prepare('UPDATE projects SET archived_at=UTC_TIMESTAMP() WHERE id=?')->execute([$f->projects[0]]);
+    foreach([fn()=>$save(61),fn()=>AIVisiory\Growth\ActionTracker::changeStatus(
+        $db,$f->tenant,$f->user,$f->projects[0],$saved['id'],'PLANNED','DISMISSED')] as $write){
+        try{$write();throw new LogicException('Archive accepted a write');}
+        catch(RuntimeException $error){
+            if($error->getMessage()!=='FORBIDDEN'||$db->inTransaction())throw $error;
+        }
+    }
+    echo "PASS archived project rejects save and transition, no pending transaction\n";
 }finally{
     $db->prepare("DELETE FROM growth_actions WHERE tenant_id=?")->execute([$f->tenant]);
     if(session_id()!==''){session_start(Security::sessionOptions(false));session_destroy();}

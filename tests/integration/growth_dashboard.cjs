@@ -35,7 +35,7 @@ const payload={status:'VERIFIED',start:'2026-10-01',end:'2026-10-07',sampled_pag
      if(!body.includes('name="'+key+'"\r\n\r\n'+value+'\r\n'))wrong=true;
     return r.fulfill({json:{status:'OK',action:{id:1}}});
    }
-   if(url===api+'impact')return r.fulfill({json:{status:'OBSERVED_COMPARISON',before:{clicks:1,ctr:0.01},after:{clicks:3,ctr:0.03},verified_fix:false}});
+   if(url===api+'impact')return r.fulfill({json:{status:'OBSERVED_COMPARISON',before:{clicks:1,ctr:0.01},after:{clicks:3,ctr:0.03},delta:{clicks:2,ctr_percentage_points:2},verified_fix:false}});
    return r.continue();
   });
   let i=0;
@@ -64,6 +64,7 @@ const payload={status:'VERIFIED',start:'2026-10-01',end:'2026-10-07',sampled_pag
     const impact=out.locator('td table');
     await impact.waitFor();
     assert.ok((await impact.innerText()).includes(before));
+    assert.ok((await impact.innerText()).includes("+2"));
     assert.ok(!(await impact.innerText()).includes('verified_fix'));
     await p.selectOption('#actions-project',other);
     assert.equal(await rows.count(),0);
@@ -72,6 +73,9 @@ const payload={status:'VERIFIED',start:'2026-10-01',end:'2026-10-07',sampled_pag
     await p.waitForFunction(()=>document.querySelector('#growth-actions-results').getAttribute('aria-busy')==='false');
     assert.equal(await rows.count(),0);
     const csrf=await p.locator('#growth-form [name=csrf]').inputValue();
+    const guest=await browser.newContext();
+    for(const url of [action,opportunity,api+"impact"])assert.equal((await guest.request.post(url,{form:{project_id:project}})).status(),401);
+    await guest.close();
     const post=async params=>p.request.post(action,{form:{csrf,project_id:project,...params}});
     assert.equal((await post({operation:'list',project_id:revoked})).status(),403);
     assert.equal((await post({operation:'save',action_key:'bad',days:7})).status(),422);

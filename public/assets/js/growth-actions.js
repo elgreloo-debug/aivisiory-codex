@@ -11,9 +11,9 @@ const responseError=(response,fallback)=>localizedError(response.status===401?t.
 const displayError=(error,fallback)=>error?.displayMessage||fallback;
 const statuses=['SUGGESTED','PLANNED','IN_PROGRESS','IMPLEMENTED','DISMISSED'];const transitions={SUGGESTED:['PLANNED','DISMISSED'],PLANNED:['IN_PROGRESS','DISMISSED'],IN_PROGRESS:['IMPLEMENTED','PLANNED','DISMISSED'],IMPLEMENTED:['IN_PROGRESS'],DISMISSED:['PLANNED']};
 const labels=({
- en:['Saved tasks','Metric','Before','After','Clicks','Impressions','Average position','Project changed. Load tasks again.','Connect Google Search Console for this project.'],
- ru:['Сохранённые задачи','Показатель','До','После','Клики','Показы','Средняя позиция','Проект изменился. Загрузите задачи заново.','Подключите Google Search Console для этого проекта.'],
- uk:['Збережені завдання','Показник','До','Після','Кліки','Покази','Середня позиція','Проєкт змінився. Завантажте завдання знову.','Підключіть Google Search Console для цього проєкту.']
+ en:['Saved tasks','Metric','Before','After','Clicks','Impressions','Average position','Project changed. Load tasks again.','Connect Google Search Console for this project.','Change','pp'],
+ ru:['Сохранённые задачи','Показатель','До','После','Клики','Показы','Средняя позиция','Проект изменился. Загрузите задачи заново.','Подключите Google Search Console для этого проекта.','Изменение','п. п.'],
+ uk:['Збережені завдання','Показник','До','Після','Кліки','Покази','Середня позиція','Проєкт змінився. Завантажте завдання знову.','Підключіть Google Search Console для цього проєкту.','Зміна','в. п.']
 })[['ru','uk'].includes(lang)?lang:'en'];
 const el=(tag,content)=>{const n=document.createElement(tag);if(content!==undefined)n.textContent=String(content);return n;};
 const project=form.querySelector('[name=project_id]');
@@ -41,7 +41,7 @@ function comparison(data){
  const table=el('table'),head=el('thead'),header=el('tr'),body=el('tbody');
  const periods=data.periods;
  const dates=key=>periods?' · '+periods[key+'_start']+' – '+periods[key+'_end']:'';
- for(const name of [labels[1],labels[2]+dates('before'),labels[3]+dates('after')]){
+ for(const name of [labels[1],labels[2]+dates('before'),labels[3]+dates('after'),labels[9]]){
   const th=el('th',name);th.setAttribute('scope','col');header.append(th);
  }
  head.append(header);
@@ -51,6 +51,8 @@ function comparison(data){
    const v=side?.[key],rate=key==='ctr';
    tr.append(el('td',Number.isFinite(v)?(rate?v*100:v).toLocaleString(lang,{maximumFractionDigits:2})+(rate?'%':''):'—'));
   }
+  const delta=data.delta?.[key==='ctr'?'ctr_percentage_points':key];
+  tr.append(el('td',Number.isFinite(delta)?delta.toLocaleString(lang,{maximumFractionDigits:4,signDisplay:'exceptZero'})+(key==='ctr'?' '+labels[10]:''):'—'));
   body.append(tr);
  }
  table.append(el('caption',t.comparison),head,body);
