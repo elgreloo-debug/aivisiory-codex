@@ -36,6 +36,7 @@ const base='http://'+DASHBOARD_ADDRESS;
     const details=p.locator('#service-workbench > details').first();
     if(!await details.evaluate(n=>n.open))await details.locator('summary').first().press('Enter');
     await p.selectOption('#service-select',id);
+    if(['mobile','keyword_recommendations'].includes(id))await p.selectOption('#service-input-branch','1');
     const data=inputs[id+(id==='search_intent'?'/html':'/base')];
     if('report_id' in data)data.report_id=Number(process.env.BASE32);
     const raw=p.locator('#service-data');
@@ -43,8 +44,18 @@ const base='http://'+DASHBOARD_ADDRESS;
     await raw.fill(JSON.stringify(Array.isArray(data)?{}:data));
     await raw.blur();
     if(id==='search_intent')await p.fill('#service-query',data.query);
+    await p.context().setOffline(true);
+    try{
+     await p.locator('#service-run').press('Enter');
+     const alert=p.locator('#service-message[role=alert]');
+     await alert.waitFor({state:'visible'});
+     assert.ok((await alert.innerText()).trim());
+     assert.ok(await p.locator('#service-run').isEnabled());
+     assert.ok(!await p.locator('#service-permalink').isVisible());
+     assert.deepEqual(JSON.parse(await raw.inputValue()),Array.isArray(data)?{}:data);
+    }finally{await p.context().setOffline(false);}
     await p.locator('#service-run').press('Enter');
-    await p.waitForSelector('#service-permalink:visible,#service-message[role=alert]:visible',{timeout:2500});
+    await p.waitForSelector('#service-permalink:visible',{timeout:4000});
     const link=p.locator('#service-permalink');
     assert.ok(await link.isVisible(),await p.innerText('#service-message'));
     const href=await link.evaluate(n=>n.href);

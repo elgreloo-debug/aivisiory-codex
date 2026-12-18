@@ -9,7 +9,8 @@ use AIVisiory\Security\Security;
 $f=new LargeDatasetFixture();
 $db=$f->db;
 try{
-    $url="https://large.example/new";
+    $db->prepare("UPDATE projects SET hostname=? WHERE id=? AND tenant_id=?")->execute(["example.org",$f->projects[0],$f->tenant]);
+    $url="https://example.org/page";
     $db->prepare("INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)")->execute([$f->tenant,$f->projects[0],$url,hash("sha256",$url,true)]);
     require_once __DIR__."/../../src/ServiceWorkbench/Store.php";
     require_once __DIR__."/../support/ServiceCases32.php";
