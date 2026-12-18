@@ -7,6 +7,10 @@ require_once __DIR__.'/LargeDatasetFixture.php';
 require_once __DIR__.'/../../src/Auth.php';
 $f=new LargeDatasetFixture();
 try{
+    if(getenv("ARCHIVE_FIXTURE")==="1"){
+        require_once __DIR__."/NetworkArchiveFixture.php";
+        NetworkArchiveFixture::seed($f);
+    }
     $password=bin2hex(random_bytes(16));
     $f->db->prepare('UPDATE users SET password_hash=?,email_verified_at=UTC_TIMESTAMP() WHERE id=?')
         ->execute([AIVisiory\Auth\Auth::passwordHash($password),$f->user]);
@@ -20,6 +24,7 @@ try{
         echo $counts->fetchColumn()."\n";
     }
 }finally{
+    if(getenv("ARCHIVE_FIXTURE")==="1")NetworkArchiveFixture::cleanup($f);
     $f->db->prepare('DELETE FROM service_runs WHERE tenant_id=?')->execute([$f->tenant]);
     $f->cleanup();
 }

@@ -24,6 +24,12 @@ try{
     putenv('REVOKED='.$revoked);
     passthru('node tests/integration/google_dashboard.cjs',$exit);
     if($exit!==0)throw new RuntimeException("metrics test failed");
+    require_once __DIR__."/../support/NetworkArchiveFixture.php";
+    try{
+        NetworkArchiveFixture::seed($f);
+        passthru("node tests/integration/network_archive.cjs",$exit);
+        if($exit!==0)throw new RuntimeException("archive test failed");
+    }finally{NetworkArchiveFixture::cleanup($f);}
     require_once __DIR__.'/../../src/Growth/ActionTracker.php';
     $save=static function(int $n)use($db,$f){
         $url='https://large.example/task/'.$n;
