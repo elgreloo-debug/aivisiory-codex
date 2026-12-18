@@ -1,0 +1,61 @@
+{
+  "object": "factor/E06",
+  "reviewer": "Codex technical review of supplied site graphs",
+  "sha": "d2319b8b41099b54a1c95f9c683a8c131749572e",
+  "ci": {
+    "sha": "d2319b8b41099b54a1c95f9c683a8c131749572e",
+    "status": "PASS",
+    "evidence": "verification/graph-20261218/review.json"
+  },
+  "sources": {
+    ".github/workflows/keyboard.yml": "39946cb45127d9258e3fd1298e75ba59b0f2dd2fb6045a473bb38ffeccb9d7df",
+    "public/assets/js/service-workbench.js": "337dbbc28d44490d97f6223e62cde0ade8753e916379be30b68169f58b3f8c59",
+    "src/Seo/FactorPresentation.php": "7c1a80400ef35a141da3b894568a312dc2c5bb5b2e40c2b10345f2451a79285e",
+    "src/Seo/GraphAdvice.php": "8dcc37a989efa940f0d741470afb7b83c065c8f607ccd0eeecdc32e480f1e238",
+    "tests/graph33.php": "141d9dfa73d15bac25e59b443dd3801d50124cdeb67cd9305babb6521b95d925",
+    "tests/integration/keyboard.cjs": "1bf4acf6fc8f2eb9f65781fc9496938f49a441ec34acf235550a553b2dd316f8",
+    "tests/integration/keyboard_fixture.php": "0fc5df2ab51e08c27cb2805439fd48808037b1286002dd46e4f0171af8de0077",
+    "tests/support/Graph33.php": "d744904701b6223f782db0fa968eae0916aaf32ac0d011ea78b9a99e22a07367",
+    "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
+    "config/site_graph_display_20261105.json": "2a5e9025422260417dbcdf07843368a0186b3a7782bf9677a6d6dbc119a199f2",
+    "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
+    "src/Seo/CanonicalFactorCatalog.php": "2d41c5b047f60016e3a5e03b2f11e7baf4a5ab6ebce58ff5ca620f438516438e",
+    "src/Seo/SiteGraphEvidence.php": "9ec7823454ba471470cba49dc82f503baf99bf82a0b9279027e22aed22d4f8a1",
+    "src/Crawl/UrlReference.php": "5ffa1eb5968077529cc24cdf096d1c4bce5c670e82aa103f91a53417ccbc1700",
+    "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
+    "src/ServiceWorkbench/Executor.php": "cfc11766e739719afc82886f80bb8efbbbd84f1d948e73e735d5fc9226390af6",
+    "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
+    "src/ServiceWorkbench/View.php": "0f73a07ddffaf3d4cbfda7e3d3295d522bf98ba5511735c4b1b9a5c1c1be51c7",
+    "src/ServiceWorkbench/Pdf.php": "bb31b117931250b04294338038948855115fca1aaf6f1d642c1ea34a967c9ad7",
+    "src/ServiceWorkbench/PdfText.php": "935ce89fba1c802cf68e46173d13dd27ca28fb0616af95bbdf46e168f09cf495",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "2923681a9cb8ab0148ce16232eb7fedfd43b7e361f0beb6bfc5aa518160fabd6",
+    "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
+    "public/analysis_workspace.php": "16d059ea1bd1bb87eaaf6aa5761e2c57de8fe315d49ec016a07e24794b1479ae"
+  },
+  "evidence": {
+    "verification/graph-20261218/acceptance.md": "be51daf49a89afde76eb59e91e28473ed98a267fcf0f70a6768a402ae75a0934",
+    "verification/graph-20261218/browser.txt": "f65633d75c60b16de94e04f18eac1fd9dc0a2ab3c4e2565bbeba720e847b54f5",
+    "verification/graph-20261218/device.md": "dbca75bd7e3a99a0454fe3a493cb8da0e55d29689498a54c508a18e16a3964f0",
+    "verification/graph-20261218/pdf.php": "264074d07527544cef412eca9b426afd1a509d32da3f09e9fd4881e52878a657",
+    "verification/graph-20261218/pdf.txt": "9b2ebfd358ea04d49f101461e20676da2f9744c7da515862512b3475684443f6",
+    "verification/graph-20261218/review.json": "1738fae4d98a4c8f44b633399ee74d549e8516e95780d5e14909078d90326782"
+  },
+  "gates": {
+    "specification": {
+      "status": "PASS",
+      "evidence": "verification/graph-20261218/acceptance.md"
+    },
+    "source_contract": {
+      "status": "PASS",
+      "evidence": "verification/graph-20261218/acceptance.md"
+    },
+    "algorithm_and_counterexamples": {
+      "status": "PASS",
+      "evidence": "verification/graph-20261218/review.json"
+    },
+    "recommendation_ui_pdf_reanalysis": {
+      "status": "PASS",
+      "evidence": "verification/graph-20261218/review.json"
+    }
+  }
+}

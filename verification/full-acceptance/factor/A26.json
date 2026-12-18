@@ -1,11 +1,11 @@
 {
   "object": "factor/A26",
   "reviewer": "Codex technical review",
-  "sha": "5c3090497a34ad8648ee73a6da5815a5a28ac4ea",
+  "sha": "d2319b8b41099b54a1c95f9c683a8c131749572e",
   "ci": {
-    "sha": "5c3090497a34ad8648ee73a6da5815a5a28ac4ea",
+    "sha": "d2319b8b41099b54a1c95f9c683a8c131749572e",
     "status": "PASS",
-    "evidence": "verification/journeys-20261218/review.json"
+    "evidence": "verification/graph-20261218/review.json"
   },
   "sources": {
     ".github/workflows/decline-pdf.yml": "8ba58d4e3841ba3cfda6f9227c72ab68a465d182cd08a2e88b31bb311a52f7b4",
@@ -14,7 +14,7 @@
     "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
     "public/analysis_workspace.php": "16d059ea1bd1bb87eaaf6aa5761e2c57de8fe315d49ec016a07e24794b1479ae",
     "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
-    "public/assets/js/service-workbench.js": "9258437e55ca4b90016805f726ec6ef4c0d17b74dc00d5649a06a2a4b62d9120",
+    "public/assets/js/service-workbench.js": "337dbbc28d44490d97f6223e62cde0ade8753e916379be30b68169f58b3f8c59",
     "public/assets/js/session-tabs.js": "939967fc187d897777d476e445cf7e373a1e688c25532b3ebf8c08c8ae399eda",
     "public/login.php": "db13856187be08ef9a9f4a63f03d09cd2b63f731eccf6c07afb455ba5e2847e9",
     "src/Account/SessionTabs.php": "2090ded5fb8e4e10fadf29333c56fb2bdab55a0c48e5ec6cea4c3287f540d159",
@@ -31,7 +31,7 @@
     "src/DataLifecycle/ReviewPolicy.php": "5992a74aa69c82a2b37e4350dc2584d5db4a21195856b5626fe38e8ca0b0f080",
     "src/Seo/CanonicalFactorCatalog.php": "2d41c5b047f60016e3a5e03b2f11e7baf4a5ab6ebce58ff5ca620f438516438e",
     "src/Seo/DeclarationFactorEvidence.php": "98a11d808577d05f7271ea99e420f541a8b849cdf0da2875b52c1abc58d74fcd",
-    "src/Seo/FactorPresentation.php": "6005546c1d2690d679f6c71d889d19467d34156dffb38377feffdc966ce32c7b",
+    "src/Seo/FactorPresentation.php": "7c1a80400ef35a141da3b894568a312dc2c5bb5b2e40c2b10345f2451a79285e",
     "src/Seo/FactorRecommendationRules.php": "a3330a9ae1298e47a2c5b5e078556f6396cac140986d1865f916b8cc50c3ea93",
     "src/Seo/HtmlSignals.php": "9d02825918f51c2788d41daecfcd3e6a510cc176a89860ff4b475e1c0d2a98e1",
     "src/Seo/ResponseChain.php": "4360f42f491e282e8b9866e5751fc9457f05b8f3d89b39a9245ad461504fe32e",
@@ -76,7 +76,8 @@
     "verification/resilience-20261218/review.json": "8596a867e6705335ea68428a7da4316ccbc5a22dd3b4600201428f74758da2da",
     "verification/resilience-20261218/acceptance.md": "f4bcd9f19891f4c3d12168300e963015a2a9246711eb36a64d7f795160f5f0be",
     "verification/rules-20261218/review.json": "26b546a834f4453548a120f4fd244bbd7037521098450b0de98789eae9995dca",
-    "verification/journeys-20261218/review.json": "ac6fbf0032b37ea57cf255cf5359c32701b88549696993045245cbfe11879fbb"
+    "verification/journeys-20261218/review.json": "ac6fbf0032b37ea57cf255cf5359c32701b88549696993045245cbfe11879fbb",
+    "verification/graph-20261218/review.json": "1738fae4d98a4c8f44b633399ee74d549e8516e95780d5e14909078d90326782"
   },
   "gates": {
     "specification": {
