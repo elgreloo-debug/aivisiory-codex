@@ -1,0 +1,67 @@
+{
+  "object": "factor/A12",
+  "reviewer": "Codex technical review",
+  "sha": "0e59e0563d6a80438152d450d11df3343bb56ac1",
+  "ci": {
+    "sha": "0e59e0563d6a80438152d450d11df3343bb56ac1",
+    "status": "PASS",
+    "evidence": "verification/address-return-20261218/review.json"
+  },
+  "sources": {
+    ".github/workflows/decline-pdf.yml": "fa30ad2607ae673281e36d00bcd9e9f3cc4fc5ee7f46e82bd0a1b279b590f67d",
+    ".github/workflows/mobile-webkit.yml": "c7ceed3bb07e13399e61f5e47bb94c1400f1b44728f9e5a1e11a5274cbaf5d2e",
+    "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
+    "public/analysis_workspace.php": "25dba692f15e347cc539ded5e8914f7d913659c1a5c66cfd0a39b946dc4cb4af",
+    "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
+    "public/assets/js/analysis-workspace.js": "6e7524d675a237c6eedfb91a2599b54967888961fe3f492a5f11a44d20d2c76c",
+    "public/assets/js/page-set.js": "7309c47e856a23fc48ac202aba409c5e865f765f5e4c53cf9826a88cfd5c2463",
+    "public/assets/js/pending-request.js": "a0dc11121816c85e13c543eb029683e7b137e9cd8dac97b8edf79e8957807820",
+    "public/assets/js/service-workbench.js": "a88dd4098bb00a3f7175a35ea8d6b7a9a56686248776929a3b9e2b2e5ae7bfab",
+    "public/login.php": "4ad2f17c80b370f78761c68f58d298dfc4e8c43af8800f73c393b1818132d544",
+    "src/Account/AccountPage.php": "a9fbe85c8fdda7d2eba692fb3aa636545b0831854075d5c5cc42261d8cb0e3ff",
+    "src/Account/WorkspaceReturn.php": "8906bfc959eaffd3b344461ccc4a0db7aa2a95014b0b4e7b6d9355359936b9f4",
+    "src/Auth.php": "fb1b18498ec94f2a8042a23c5f7376f75f81fea2904a92939a9912db2a4c80c6",
+    "src/Crawl/UrlReference.php": "5ffa1eb5968077529cc24cdf096d1c4bce5c670e82aa103f91a53417ccbc1700",
+    "src/Dashboard/ProjectRepository.php": "c010b9ae6c545fbd8cff81e6ac88c69ca6d5ac0b89dfd312d0af3bf683804225",
+    "src/Seo/CanonicalFactorCatalog.php": "2d41c5b047f60016e3a5e03b2f11e7baf4a5ab6ebce58ff5ca620f438516438e",
+    "src/Seo/FactorEvidence.php": "021875f0ef81ca1772fd6c8c5a20c1cac5a9277d9d312d5c794237132b5ef5c3",
+    "src/Seo/FactorPresentation.php": "cac436b39ac9f8df36fd565045122dfefadcbd80d1a98651778f4f51f20bb435",
+    "src/Seo/FactorRecommendationRules.php": "a3330a9ae1298e47a2c5b5e078556f6396cac140986d1865f916b8cc50c3ea93",
+    "src/Seo/HtmlSignals.php": "9d02825918f51c2788d41daecfcd3e6a510cc176a89860ff4b475e1c0d2a98e1",
+    "src/Seo/UrlFactorText.php": "e216afad7c8fe8479cc227c05a829aa74f2a470c08722efa80406e91e4a6ec94",
+    "src/ServiceWorkbench/Executor.php": "f00e5370d27f63df2c8c8fdc679be1d032d04347a7a5df21aa3199f83d7cffcb",
+    "src/ServiceWorkbench/HtmlServiceInput.php": "3b86dd77b7fe352c7d27f157f1a8fdc8352e4ede528f046b8a8f132e8f806e69",
+    "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
+    "src/ServiceWorkbench/Pdf.php": "3bcb9fcd22ddf12b7c7c80672a33bb7e39a2d1976e0e22ca1aafa4a3e0be01f7",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "5dc459298e7d9aa4384ce9c822a495d1d0b170f6e3a0dd23e31663ad58dfc005",
+    "src/ServiceWorkbench/PdfText.php": "13f766220323515f254667daf8190fae1da64e3ad9cc0f6bd2461f94d82b1a29",
+    "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
+    "src/ServiceWorkbench/View.php": "009d81324ff683f7dbb79ae97955c09c4784fe790b08706f905d7a13fe821e39",
+    "tests/address_factors.php": "8cabb8b89b9b8d3a2bf38386fedecb0a688934a87f1c2f5079cebac323d95ae2",
+    "tests/integration/iphone15.cjs": "187d26736bc4da4a3bc285bbfd9cc480286dff92e2a36656ee2894be8bedeb6b",
+    "tests/support/iphone_session.php": "f6405666838718ea4553970f4831ad6d07fff50a05a298a3415b0d4467d7bfd6",
+    "tests/workspace_return.php": "51fe4ded69115c42538034cfff6fd1e03631359e42443bed6d96cf549e68791f"
+  },
+  "evidence": {
+    "verification/address-return-20261218/acceptance.md": "5f18e161b9096f07d69f975f0cba491a17d593fd2250bbfcb6002ebe49febf80",
+    "verification/address-return-20261218/review.json": "4e0d72e54e02570c52d13d980000555059f968acc72cd1dc02ce6428aa54700d"
+  },
+  "gates": {
+    "specification": {
+      "status": "PASS",
+      "evidence": "verification/address-return-20261218/acceptance.md"
+    },
+    "source_contract": {
+      "status": "PASS",
+      "evidence": "verification/address-return-20261218/acceptance.md"
+    },
+    "algorithm_and_counterexamples": {
+      "status": "PASS",
+      "evidence": "verification/address-return-20261218/review.json"
+    },
+    "recommendation_ui_pdf_reanalysis": {
+      "status": "PASS",
+      "evidence": "verification/address-return-20261218/review.json"
+    }
+  }
+}
