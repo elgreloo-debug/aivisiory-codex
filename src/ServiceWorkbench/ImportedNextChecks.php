@@ -77,6 +77,18 @@ final class ImportedNextChecks {
   foreach($rules as $id=>$row){
    $dict[$row[0]][$id][$row[1]]=$row[$index+2];
   }
+  $dict['backlinks']['F09']['NEEDS_REVIEW']=[
+   'Compare pages on each host with the same anchor. Check for a shared footer or navigation.',
+   'Сравните страницы одного хоста с одинаковым анкором. Проверьте общий подвал и меню.',
+   'Порівняйте сторінки одного хоста з однаковим анкором. Перевірте спільний футер і меню.'][$index];
+  $dict['backlinks']['F15']['NEEDS_REVIEW']=[
+   'Compare the surrounding text on different hosts. A brand name or syndicated article may explain the match.',
+   'Сравните контекст на разных хостах. Повтор может объясняться названием бренда или перепечаткой.',
+   'Порівняйте контекст на різних хостах. Повтор може пояснюватися назвою бренду або передруком.'][$index];
+  foreach(['F09','F15'] as $id)$dict['backlinks'][$id]['OBSERVED']=[
+   'No such repetition in this sample. Check omitted anchors before expanding the comparison.',
+   'В выборке таких повторов нет. Перед расширением сравнения проверьте пропущенные анкоры.',
+   'У вибірці таких повторів немає. Перед розширенням порівняння перевірте пропущені анкори.'][$index];
   $dict['backlinks']['F04']['OBSERVED']=[
    'No listed flags. Verify the placement and context on each source page.',
    'Указанные признаки не обнаружены. Проверьте размещение и контекст на страницах источников.',

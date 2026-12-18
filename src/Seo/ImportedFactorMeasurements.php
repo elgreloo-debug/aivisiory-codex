@@ -84,6 +84,28 @@ final class ImportedFactorMeasurements {
    $add('F04',$scope+['review_pairs'=>$reviewed]+$reasons,$present,
     'Review indicators may overlap. No quality score, toxicity, authority or live link verification.',$reviewed>0);
    $add('F05',$scope+['anchor_counts'=>$anchors,'distinct_anchor_labels'=>count($anchors),'unknown_anchor_links'=>$g['metrics']['unknown_anchor_links']],$present&&count($anchors)>0,$limit.' Case/whitespace-normalized known anchors only; explicit empty labels differ from missing/null anchors; no naturalness or relevance score.');
+   // The same pair may contribute to both signals, never twice to one signal.
+   $byAnchor=[];$byHost=[];$eligible=0;
+   foreach($g['links'] as $link){
+    $source=strtolower(parse_url($link['source_url'],PHP_URL_HOST));
+    if($source===$host||$link['anchor_status']!=='PROVIDED')continue;
+    $key=Input::key($link['anchor']);
+    $byAnchor[$key][$source]=($byAnchor[$key][$source]??0)+1;
+    $byHost[$source]=($byHost[$source]??0)+1;
+    $eligible++;
+   }
+   $within=0;$across=0;
+   foreach($byAnchor as $counts){
+    foreach($counts as $count)if($count>=2)$within+=$count;
+    if(count($counts)>=2)$across+=array_sum($counts);
+   }
+   $sample=$scope+['eligible_pairs'=>$eligible,'eligible_hosts'=>count($byHost)];
+   $comparable=$eligible>count($byHost);
+   $add('F09',$sample+['within_host_pairs'=>$comparable?$within:null],$comparable,
+    $limit.' Nonempty normalized anchors repeated on the same external hostname only.',$within>0);
+   $comparable=count($byHost)>=2;
+   $add('F15',$sample+['cross_host_pairs'=>$comparable?$across:null],$comparable,
+    $limit.' Nonempty normalized anchors shared across external hostnames only.',$across>0);
    if(array_key_exists('link_history',$data)){require_once __DIR__.'/BacklinkHistory.php';BacklinkHistory::measure($data,$g,$add);}
   }elseif(in_array($service,['keyword_research','keyword_recommendations'],true)){
    if(!array_key_exists('rows',$data))return [];

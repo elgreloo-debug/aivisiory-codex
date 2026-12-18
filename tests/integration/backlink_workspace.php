@@ -58,11 +58,11 @@ try {
     };
     $post('/url',['url'=>BASE.'/assets/js/service-workbench.js']);
     $post('/cookie',['cookie'=>['name'=>session_name(),'value'=>$sid,'path'=>'/','httpOnly'=>true]]);
-    require_once __DIR__.'/../backlink_quality.php';
+    require_once __DIR__.'/../backlink_patterns.php';
     $ids=[];
     foreach(['en'=>'Matching topics','ru'=>'Темы совпадают','ua'=>'Теми збігаються'] as $lang=>$label)
-    foreach(['mixed','unknown','corrected','changed','partialHistory','again','flags','reviewed'] as $name){
-        $case=(linkCases()+historyCases()+qualityCases())[$name];
+    foreach(['mixed','unknown','corrected','changed','partialHistory','again','flags','reviewed','patternHit','patternFixed','patternUnknown'] as $name){
+        $case=(linkCases()+historyCases()+qualityCases()+patternCases())[$name];
         $before=$reports();
         $url=BASE.'/analysis-workspace?project_id='.$f->projects[0].'&lang='.$lang;
         $post('/url',['url'=>$url]);
@@ -82,7 +82,13 @@ try {
         foreach(['live','saved'] as $stage){
             if($stage==='saved')$post('/url',['url'=>$link]);
             $text=$js('return document.getElementById("service-content").textContent');
-            if(isset(qualityCases()[$name])){
+            if(isset(patternCases()[$name])){
+                $t=patternLabels($lang);
+                foreach(["F09","F15"] as $i=>$id){
+                    $n=$case[3+$i];
+                    checkPage(str_contains($text," · ".$id)&&($n===null?!str_contains($text,$t[$i].":"):str_contains($text,$t[$i].": ".$n)),"$lang $stage $name $id");
+                }
+            }elseif(isset(qualityCases()[$name])){
                 $review=['en'=>'Pairs to review','ru'=>'Пар для проверки','ua'=>'Пар для перевірки'][$lang];
                 checkPage(str_contains($text,' · F04')&&str_contains($text,$review.': '.$case[1][0]),"$lang $stage quality");
             }elseif(isset(historyCases()[$name])){
@@ -92,7 +98,7 @@ try {
             }else checkPage(str_contains($text,' · F03')&&str_contains($text,$label.': '.$case[2]),"$lang $name $stage missing topic result");
         }
     }
-    $result="PASS Backlinks 24 Chrome reports, EN RU UA, live and reopened\n";
+    $result="PASS Backlinks 33 Chrome reports, EN RU UA, live and reopened\n";
 } catch (Throwable $e) {
     if (isset($js)) {
         try {fwrite(STDERR,json_encode($js('return [location.pathname,innerWidth,document.documentElement.scrollWidth,document.activeElement.id,Array.from(document.querySelectorAll("#service-form :invalid")).map(e=>e.id),document.getElementById("service-message")?.textContent?.slice(0,100)]')).PHP_EOL);} catch (Throwable) {}

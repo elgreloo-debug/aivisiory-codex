@@ -13,6 +13,10 @@ final class MetricText {
    'ru'=>['Клики GSC','Показы GSC','Сеансы GA4','События конверсии GA4','Доля сеансов с конверсией','Интервал доли сеансов с конверсией'],
    'uk','ua'=>['Кліки GSC','Покази GSC','Сеанси GA4','Події конверсії GA4','Частка сеансів з конверсією','Інтервал частки сеансів з конверсією'],
    default=>['GSC clicks','GSC impressions','GA4 sessions','GA4 conversion events','Converted-session rate','Converted-session rate interval']});
+  $labels+=array_combine(['eligible_pairs','eligible_hosts','within_host_pairs','cross_host_pairs'],match($lang){
+   'ru'=>['Пар для сравнения','Хостов для сравнения','Пар с повтором внутри хоста','Пар с повтором на разных хостах'],
+   'ua','uk'=>['Пар для порівняння','Хостів для порівняння','Пар із повтором у межах хоста','Пар із повтором на різних хостах'],
+   default=>['Eligible pairs','Eligible hosts','Pairs repeating within a host','Pairs repeating across hosts']});
   $labels+=array_combine(['review_pairs','same_host_links','blank_anchor','missing_anchor','missing_relation'],match($lang){
    'ru'=>['Пар для проверки','Совпадает хост источника и цели','Пустой анкор','Анкор не указан','Не указан nofollow'],
    'uk','ua'=>['Пар для перевірки','Збігається хост джерела та цілі','Порожній анкор','Анкор не вказано','Не вказано nofollow'],
