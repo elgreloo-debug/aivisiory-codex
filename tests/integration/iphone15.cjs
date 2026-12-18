@@ -128,7 +128,7 @@ async function run(){
         await expect(page.locator('#service-permalink')).toBeVisible();
         for(const stage of ['live','saved']){
           if(stage==='saved')await page.goto(await page.locator('#service-permalink').evaluate(el=>el.href),{waitUntil:'networkidle'});
-          for(const phrase of required)await expect(page.locator('#service-content')).toContainText(phrase);
+          for(const phrase of required)await expect(page.locator('#service-content'),lang+" "+stage+" "+index+" "+required.indexOf(phrase)).toContainText(phrase);
         }
         const pdf=await ctx.request.get(await page.locator('#service-pdf').evaluate(el=>el.href));
         assert.equal(pdf.status(),200);
