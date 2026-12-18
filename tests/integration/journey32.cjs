@@ -77,6 +77,16 @@ const base='http://'+DASHBOARD_ADDRESS;
     const heading=p.locator('#service-content h3').first();
     assert.ok((await heading.textContent()).includes('#'+number));
     await audit('saved');
+    assert.ok(await heading.evaluate(n=>document.activeElement===n),'missing keyboard focus on report');
+    const tab=engine==='webkit'?'Alt+Tab':'Tab';
+    await link.focus();
+    for(const key of ['service-pdf','service-csv']){
+     await p.keyboard.press(tab);
+     assert.equal(await p.evaluate(()=>document.activeElement.id),key);
+     assert.ok(await p.evaluate(()=>document.activeElement.matches(':focus-visible')));
+    }
+    await p.keyboard.press('Shift+'+tab);
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'service-pdf');
     const pdf=new URL(await p.locator('#service-pdf').evaluate(n=>n.href));
     assert.equal(pdf.origin,base);
     assert.equal(pdf.searchParams.get('report_id'),number);

@@ -12669,12 +12669,24 @@
     },
     "workspace_data_schema": {
       "properties": {
+        "page_review": {
+          "type":"object","additionalProperties":false,"minProperties":1,
+          "title":{"en":"Page review (optional JSON)","ru":"Проверка страницы (необязательный JSON)","uk":"Перевірка сторінки (необов’язковий JSON)"},
+          "description":{"en":"Enter a sentence word limit, section names, category path or priority pages and phrases.","ru":"Укажите лимит слов в предложении, названия разделов, путь категорий или цели и фразы.","uk":"Укажіть ліміт слів у реченні, назви розділів, шлях категорій або цілі й фрази."},
+          "example":{"sentence_limit":20,"sections":["Delivery"],"category_path":["Shop","Tea"],"landings":[{"url":"https://example.org/tea","phrase":"Tea"}]},
+          "properties":{
+            "sentence_limit":{"type":"integer","minimum":1,"maximum":200},
+            "sections":{"type":"array","minItems":1,"maxItems":20,"items":{"type":"string","maxLength":120}},
+            "category_path":{"type":"array","minItems":1,"maxItems":20,"items":{"type":"string","maxLength":120}},
+            "landings":{"type":"array","minItems":1,"maxItems":20,"items":{"type":"object","additionalProperties":false,"required":["url","phrase"],"properties":{"url":{"type":"string","format":"uri"},"phrase":{"type":"string","maxLength":120}}}}
+          }
+        },
         "target_titles": {
           "type": "array",
           "title": {"en":"Linked page titles (optional JSON)","ru":"Заголовки целевых страниц (необязательный JSON)","uk":"Заголовки цільових сторінок (необов’язковий JSON)"},
           "example": [{"url":"https://example.org/shop","title":"Shop"}],
           "maxItems": 200,
-          "items": {"type":"object","required":["url","title"],"additionalProperties":false,"properties":{"url":{"type":"string","format":"uri"},"title":{"type":"string","maxLength":300}}}
+          "items": {"type":"object","required":["url","title"],"additionalProperties":false,"properties":{"approved_labels":{"type":"array","minItems":1,"maxItems":10,"items":{"type":"string","maxLength":120}},"url":{"type":"string","format":"uri"},"title":{"type":"string","maxLength":300}}}
         },
         "internal_link_limit": {
           "type":"integer","minimum":1,"maximum":10000,

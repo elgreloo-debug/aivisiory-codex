@@ -18,8 +18,8 @@ foreach(['ru','en','ua'] as $lang)foreach($cases as $name=>$input){
  [$states,$counts]=match($name){
   'images_problem'=>['RR',[3,1,1,2,1]],'images_fixed'=>['OO',[2,0,1,2,0]],
   'images_absent'=>['NN',[0,0,0,0,0]],'images_inline'=>['ON',[1,0,0,0,0]],
-  'links_problem'=>['ROROR',[3,1,1,1,1,0,2,2,2]],
-  'links_fixed'=>['OOOOO',[1,0,0,0,1,1,1,1,1]],
+  'links_problem'=>['ROROR',[3,1,1,1,0,1,1,0,2,2,2]],
+  'links_fixed'=>['OOOOO',[1,0,0,0,0,0,1,1,1,1,1]],
   'links_absent'=>['NONNN',[0,0,0,0,0,0,0,null,0]],
   'links_base'=>['OONON',[1,0,0,2,0,0,0,null,1]]
  };

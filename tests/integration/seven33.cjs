@@ -19,7 +19,7 @@ const base='http://'+DASHBOARD_ADDRESS;
   const seen=new Set(),compact=s=>s.replace(/[\s\u00ad]/gu,'');
   for(const lang of ['en','ru','ua']){
    for(const [name,data] of Object.entries(cases)){
-    const images=name.startsWith('images'),ids=images?['B14','B15']:['B16','B17','E09','E14','E16'];
+    const images=name.startsWith('images'),brief=name.startsWith('brief_'),ids=brief?['E09','E11','E13','E15','B19','B22','B25']:images?['B14','B15']:['B16','B17','E09','E14','E16'];
     await p.setViewportSize({width:360,height:800});
     await p.goto(base+'/aivisiory/analysis-workspace?project_id='+PROJECT+'&lang='+lang);
     const details=p.locator('#service-workbench > details').first();
@@ -61,7 +61,15 @@ const base='http://'+DASHBOARD_ADDRESS;
       if(id==='B15')assert.equal(evidence.opaque_names,name==='images_problem'?1:0);
       if(id==='B16')assert.equal(evidence.blank_anchors,name==='links_problem'?1:0);
       if(id==='B17')assert.equal(evidence.external_count,name==='links_base'?2:name==='links_problem'?1:0);
-      if(id==='E09')assert.equal(evidence.common_word_count,name==='links_fixed'?1:0);
+      if(brief){
+       const keys=['review_anchors','missing_landings','first_difference','candidate_links','faq_answers','over_budget','missing_sections'];
+       const expected={
+        brief_before:[1,1,1,1,0,1,1],brief_after:[0,0,null,0,1,0,0],
+        brief_unknown:[null,null,null,null,0,null,null],brief_boundary:[1,1,null,0,0,0,1]
+       };
+       const i=ids.indexOf(id);
+       assert.equal(evidence[keys[i]]??null,expected[name][i],name+' '+id);
+      }else if(id==='E09')assert.equal(evidence.common_word_count,name==='links_fixed'?1:0);
       if(id==='E14')assert.equal(evidence.in_body_paragraphs,name==='links_fixed'?1:name==='links_problem'?2:0);
       if(id==='E16')assert.equal(evidence.declared_link_limit,name==='links_problem'?2:name==='links_fixed'?1:null);
       const advice=(await row.locator('p:not(.muted):not(.factor-limitation)').last().innerText()).replace(/^[^:]+:\s*/,'');
@@ -73,7 +81,7 @@ const base='http://'+DASHBOARD_ADDRESS;
     console.log('SEVEN',lang,name,ids.join(','),'PASS');
    }
   }
-  assert.equal(seen.size,24);
+  assert.equal(seen.size,36);
   assert.equal(issues.size,0,[...issues].join(','));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

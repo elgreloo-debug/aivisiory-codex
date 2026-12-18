@@ -4,6 +4,7 @@ namespace AIVisiory\Seo;
 use AIVisiory\Crawl\UrlReference as Url;
 use AIVisiory\ServiceWorkbench\Input;
 
+require_once __DIR__.'/PageBrief.php';
 final class PageElements {
  public const VERSION='page-elements-20261218';
  private static function words(string $s):array {
@@ -54,30 +55,46 @@ final class PageElements {
    $add('B15',$names?$generic>0:null,['image_count'=>$images->length,'names_checked'=>$names,'opaque_names'=>$generic]);
    return $out;
   }
-  $titles=[];$origin=Url::origin($url);
+  $approved=[];$titles=[];$origin=Url::origin($url);
   $rows=array_key_exists('target_titles',$data)?Input::rows($data['target_titles'],200,true):[];
   foreach($rows as $row){
    $target=Input::url($row['url']??null);
    $title=Input::text($row['title']??null,300);
-   if(array_diff(array_keys($row),['url','title'])||Url::origin($target)!==$origin||isset($titles[$target])||!self::words($title))
+   if(array_diff(array_keys($row),['url','title','approved_labels'])||Url::origin($target)!==$origin||isset($titles[$target])||!self::words($title))
     throw new \InvalidArgumentException('INVALID_HTML_INPUT');
    $titles[$target]=$title;
+   if(array_key_exists('approved_labels',$row)){
+    $labels=$row['approved_labels'];
+    if(!is_array($labels)||!array_is_list($labels)||!$labels||count($labels)>10)throw new \InvalidArgumentException('INVALID_HTML_INPUT');
+    foreach($labels as $label){
+     $key=Input::key(Input::text($label,120));
+     if(!self::words($key)||isset($approved[$target][$key]))throw new \InvalidArgumentException('INVALID_HTML_INPUT');
+     $approved[$target][$key]=true;
+    }
+   }
   }
   $limit=array_key_exists('internal_link_limit',$data)?Input::integer($data['internal_link_limit'],1,10000):null;
+  $stop=explode(' ','a an the and in on of at to for with or by is в и на о а с по для из от к у или за до про та й з із у від чи');
+  $review=$confirmed=0;
   $inside=$outside=$empty=$generic=$matched=$compared=$context=$invalid=0;
-  $seen=[];
+  $seen=[];$visible=[];
   foreach($xp->query('//a[@href and not(ancestor::template)]') as $link){
    $ref=trim($link->getAttribute('href'));
    if($ref===''||$ref[0]==='#'||preg_match('~^(?!https?:)[a-z][a-z0-9+.\-]*:~i',$ref))continue;
    try{$target=Url::resolve($base,$ref);}catch(\InvalidArgumentException){$invalid++;continue;}
    if(Url::origin($target)!==$origin){$outside++;continue;}
    $inside++;$seen[$target]=true;
-   $words=self::words(self::linkText($link));
+   if(isset($data["page_review"])&&!$xp->evaluate("boolean(ancestor-or-self::*[@hidden or self::noscript])",$link))$visible[$target]=true;
+   $label=self::linkText($link);$words=self::words($label);
    if(!$words)$empty++;
    elseif(in_array(implode(' ',$words),['click here','read more','learn more','here','more','подробнее','читать далее','здесь','детальніше','читати далі'],true))$generic++;
    if(isset($titles[$target])&&$words){
     $compared++;
-    if(array_intersect($words,self::words($titles[$target])))$matched++;
+    $titleWords=self::words($titles[$target]);
+    if(array_intersect($words,$titleWords))$matched++;
+    $meaningful=array_diff($words,$stop);
+    if(isset($approved[$target][Input::key($label)]))$confirmed++;
+    elseif(isset($approved[$target])||!$meaningful||array_diff($meaningful,$titleWords))$review++;
    }
    if($xp->evaluate('boolean(ancestor::p and (ancestor::article or ancestor::main) and not(ancestor::nav or ancestor::footer or ancestor::header or ancestor::aside))',$link))$context++;
   }
@@ -85,9 +102,11 @@ final class PageElements {
   $common=['internal_count'=>$inside,'unresolved_hrefs'=>$invalid];
   $add('B16',$inside?($empty+$generic)>0:null,$common+['blank_anchors'=>$empty,'generic_count'=>$generic]);
   $add('B17',$invalid&&!$outside?null:false,['external_count'=>$outside,'unresolved_hrefs'=>$invalid]);
-  $add('E09',$compared?$matched<$compared:null,$common+['compared_anchors'=>$compared,'common_word_count'=>$matched,'title_input_sha256'=>hash('sha256',json_encode($titles,JSON_THROW_ON_ERROR))]);
+  $extra=$compared?['approved_matches'=>$confirmed,'review_anchors'=>$review]:[];
+  $add('E09',$compared?$review>0:null,$common+$extra+['compared_anchors'=>$compared,'common_word_count'=>$matched,'title_input_sha256'=>hash('sha256',json_encode($approved?[$titles,$approved]:$titles,JSON_THROW_ON_ERROR))]);
   $add('E14',$inside?false:null,$common+['in_body_paragraphs'=>$context]);
   $add('E16',$limit===null||($invalid&&$inside<=$limit)?null:$inside>$limit,$common+['declared_link_limit'=>$limit,'unique_link_count'=>count($seen)]);
+  if(array_key_exists('page_review',$data))PageBrief::analyze($xp,$url,$data["page_review"],$visible,$invalid,$add);
   return $out;
  }
  public static function labels(string $lang):array {
@@ -96,7 +115,8 @@ final class PageElements {
   return array_intersect_key($all,array_flip([
    'image_count','missing_alt_attribute','empty_alt_count','names_checked','opaque_names',
    'internal_count','external_count','unresolved_hrefs','blank_anchors','generic_count',
-   'compared_anchors','common_word_count','in_body_paragraphs','declared_link_limit','unique_link_count'
+   'compared_anchors','common_word_count','in_body_paragraphs','declared_link_limit','unique_link_count',
+   'landing_total','missing_landings','landing_rows','ordered_trails','expected_levels','observed_levels','first_difference','candidate_links','candidate_rows','faq_questions','faq_answers','sentence_total','prose_words','longest_sentence','sentence_budget','over_budget','section_total','missing_sections','section_rows','approved_matches','review_anchors'
   ]));
  }
  public static function texts(string $lang):array {
@@ -117,9 +137,15 @@ final class PageElements {
    'B17'=>['Check external references against the original sources. Counts do not establish reliability or availability.',
     'Сверьте внешние ссылки с первоисточниками. Число ссылок не подтверждает достоверность и доступность.',
     'Звірте зовнішні посилання з першоджерелами. Кількість посилань не підтверджує достовірність і доступність.'][$i],
-   'E09'=>['Supply the linked page titles. Compare anchors with no shared words manually. Word overlap alone cannot establish relevance.',
-    'Передайте заголовки целевых страниц. Вручную сравните анкоры без общих слов с заголовками. Совпадение слов не доказывает смысловую связь.',
-    'Надайте заголовки цільових сторінок. Вручну зіставте анкори без спільних слів із заголовками. Збіг слів не доводить змістовий зв’язок.'][$i],
+   'E09'=>['Supply the linked page titles. Check flagged labels or supply approved labels per target. Word overlap alone cannot establish relevance.',
+    'Передайте заголовки целевых страниц. Проверьте отмеченные подписи или задайте допустимые варианты для каждой цели. Совпадение слов не доказывает смысловую связь.',
+    'Надайте заголовки цільових сторінок. Перевірте позначені підписи або задайте допустимі варіанти для кожної цілі. Збіг слів не доводить змістовий зв’язок.'][$i],
+   'E11'=>['Check missing priority links against the landing list in input order, starting at 1. Add only useful paths.','Сверьте пропуски со списком целей по порядку с 1. Добавьте полезные переходы.','Звірте пропуски зі списком цілей за порядком від 1. Додайте корисні переходи.'][$i],
+   'E13'=>['Compare one ordered navigation list with the expected category path. Verify the labels and their order.','Сверьте один нумерованный список навигации с путём категорий. Проверьте подписи и порядок.','Звірте один нумерований список навігації зі шляхом категорій. Перевірте підписи та порядок.'][$i],
+   'E15'=>['Review unlinked phrases in main paragraphs. Numbers refer to the landing list starting at 1. Check intent before linking.','Проверьте фразы без ссылок в основных абзацах. Номера целей идут с 1. Перед добавлением ссылки проверьте смысл.','Перевірте фрази без посилань в основних абзацах. Номери цілей починаються з 1. Перед додаванням посилання перевірте зміст.'][$i],
+   'B19'=>['Check expandable questions ending in a question mark. Add missing answers and verify accuracy manually.','Проверьте раскрывающиеся вопросы с вопросительным знаком. Добавьте пропущенные ответы и сверьте факты.','Перевірте розгортні питання зі знаком питання. Додайте пропущені відповіді й звірте факти.'][$i],
+   'B22'=>['Review long passages against your word limit. Punctuation splits are approximate. Length alone does not measure comprehension.','Проверьте длинные фразы по своему лимиту слов. Деление по пунктуации приблизительное. Длина не определяет понятность.','Перевірте довгі фрази за своїм лімітом слів. Поділ за пунктуацією приблизний. Довжина не визначає зрозумілість.'][$i],
+   'B25'=>['Check missing H2 or H3 labels against the section list starting at 1. Verify the actual content before adding a section.','Сверьте пропущенные H2 или H3 со списком разделов с 1. Перед добавлением проверьте содержание.','Звірте пропущені H2 або H3 зі списком розділів від 1. Перед додаванням перевірте зміст.'][$i],
    'E14'=>['Review links in paragraphs within main or article outside navigation. Check whether each one helps readers.',
     'Проверьте ссылки в абзацах main или article вне навигации. Убедитесь, что каждая помогает читателю.',
     'Перевірте посилання в абзацах main або article поза навігацією. Переконайтеся, що кожне допомагає читачеві.'][$i],
