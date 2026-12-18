@@ -5,6 +5,10 @@ permissions:
   contents: read
 jobs:
   backlinks:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox]
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     services:
@@ -28,6 +32,7 @@ jobs:
           extensions: pdo_mysql, mbstring, dom, curl
       - name: Check backlink evidence and saved reports
         env:
+          WORKSPACE_BROWSER: ${{ matrix.browser }}
           AIVISIORY_ENV: test
           AIVISIORY_DISPOSABLE_DB: 'YES'
           AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
@@ -54,10 +59,14 @@ jobs:
           php -d memory_limit=128M tests/backlink_limits.php
           AIVISIORY_PILOT_LIMITS=YES timeout 100s php -d memory_limit=128M tests/integration/backlink_recovery.php
           php tests/integration/decline_queue_input_limits.php
-          chromedriver --port=9515 > "$RUNNER_TEMP/driver.log" 2>&1 &
+          if [[ "$WORKSPACE_BROWSER" == firefox ]]; then
+            geckodriver --port 9515 > "$RUNNER_TEMP/driver.log" 2>&1 &
+          else
+            chromedriver --port=9515 > "$RUNNER_TEMP/driver.log" 2>&1 &
+          fi
           driver=$!
           php -S 127.0.0.1:8123 -t public scripts/dev_router.php > "$RUNNER_TEMP/web.log" 2>&1 &
           web=$!
           trap 'kill "$web" "$driver" 2>/dev/null || true' EXIT
           curl --retry 8 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:9515/status > /dev/null
-          timeout 120s php tests/integration/backlink_workspace.php
+          timeout 240s php tests/integration/backlink_workspace.php

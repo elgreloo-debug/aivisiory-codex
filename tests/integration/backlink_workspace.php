@@ -61,7 +61,7 @@ try {
     require_once __DIR__.'/../backlink_chain.php';
     $ids=[];
     $mobile=static function(bool $enabled)use($post,$engine):void{
-        if($engine!=='chrome')return;
+        if($engine==="firefox"){$post("/window/rect",["width"=>$enabled?500:1280,"height"=>844]);return;}
         $post('/goog/cdp/execute',['cmd'=>$enabled?'Emulation.setDeviceMetricsOverride':'Emulation.clearDeviceMetricsOverride',
             'params'=>$enabled?['width'=>390,'height'=>844,'deviceScaleFactor'=>2,'mobile'=>true]:(object)[]]);
     };
@@ -74,7 +74,7 @@ try {
         $case=(linkCases()+historyCases()+qualityCases()+patternCases()+publicationCases()+chainCases())[$name];
         $before=$reports();
         $narrow=$engine==="chrome"&&isset(chainCases()[$name]);
-        if($narrow)$mobile(true);
+        if(isset(chainCases()[$name]))$mobile(true);
         $url=BASE.'/analysis-workspace?project_id='.$f->projects[0].'&lang='.$lang;
         $post('/url',['url'=>$url]);
         $click('#service-workbench > details > summary');
@@ -91,6 +91,30 @@ try {
         if($name==='resolved'){
             $js('const field=document.getElementById("service-field-complete");field.value="true";field.dispatchEvent(new Event("change",{bubbles:true}))');
         }
+        if($name==='resolved'){
+            // Lose one request before sending and one response after a real commit.
+            $js(<<<'JS'
+const realFetch=window.fetch.bind(window);
+window.attempts=[];
+window.fetch=async (url,opts)=>{
+    if(opts?.method!=="POST" || !String(url).includes("local-reports"))return realFetch(url,opts);
+    attempts.push(JSON.parse(opts.body).request_key);
+    if(attempts.length===1)throw new TypeError("Test disconnect");
+    const response=await realFetch(url,opts);
+    if(attempts.length===2){
+        window.committed=(await response.json()).report_id;
+        throw new TypeError("Test lost reply");
+    }
+    return response;
+};
+JS);
+            foreach([1,2] as $attempt){
+                $click('#service-run');
+                until(fn()=>$js('return attempts.length===arguments[0] && !!document.querySelector("#service-message[role=alert]") && !document.getElementById("service-run").disabled',$attempt));
+                checkPage($reports()===$before+$attempt-1,"$lang unexpected writes");
+                checkPage($js('return document.getElementById("service-data").value')===json_encode($case[0],JSON_THROW_ON_ERROR),"$lang input lost");
+            }
+        }
         $click('#service-run');
         until(fn()=>$js('return !document.getElementById("service-permalink").hidden && document.getElementById("service-form").getAttribute("aria-busy")==="false"'));
         $link=$js('return document.getElementById("service-permalink").href');
@@ -100,6 +124,7 @@ try {
         $id=(int)$query['service_report_id'];
         checkPage($id>0 && !isset($ids[$id]) && $reports()===$before+1,'expected exactly one new report');
         $ids[$id]=true;
+        if($name==="resolved")checkPage($js('return attempts.length===3 && new Set(attempts).size===1 && Number(window.committed)===arguments[0]',$id),"$lang replay mismatch");
         foreach(['live','saved'] as $stage){
             if($stage==='saved')$post('/url',['url'=>$link]);
             $text=$js('return document.getElementById("service-content").textContent');
@@ -130,9 +155,9 @@ try {
                 if($case[1]!==null)checkPage(str_contains($text,$lost.': '.$case[1]),"$lang $stage lost");
             }else checkPage(str_contains($text,' · F03')&&str_contains($text,$label.': '.$case[2]),"$lang $name $stage missing topic result");
         }
-        if($narrow)$mobile(false);
+        if(isset(chainCases()[$name]))$mobile(false);
     }
-    $result="PASS Backlinks 51 $engine reports, EN RU UA, live and reopened".($engine==="chrome"?", 9 at 390 px":"")."\n";
+    $result="PASS Backlinks 51 $engine reports, EN RU UA, live and reopened".($engine==="chrome"?", 9 at 390 px":", 9 narrow windows").", offline and lost response replay"."\n";
 } catch (Throwable $e) {
     if (isset($js)) {
         try {fwrite(STDERR,json_encode($js('return [location.pathname,innerWidth,document.documentElement.scrollWidth,document.activeElement.id,Array.from(document.querySelectorAll("#service-form :invalid")).map(e=>e.id),document.getElementById("service-message")?.textContent?.slice(0,100)]')).PHP_EOL);} catch (Throwable) {}
