@@ -2,6 +2,8 @@
 
 ## Актуальная точка продолжения
 
+- 18.12.2026. Л14 и Л15, панель Google. [Chrome 360 и 1280 px на трёх языках](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50244147595). Исправлены устаревшие данные после смены проекта, пустой период, локализация ошибок, таблица и график. Для итоговой ревизии сверить dashboard-metrics.yml и launch-report.yml. Реальный OAuth и iPhone не проверены. Далее проверить Growth Actions и Opportunities, архив и оставшиеся состояния кабинета. KPI 208/1779, 50/349, 0/35, локально 26/31. NO-GO.
+
 - 18.12.2026. [Аудит целостности](AUDIT_INTEGRITY_RU.md). На 24ae677 исправлены охват, сравнение и сохранение Backlinks. На e3f0dfd исправлены демоцена PageSpeed, округление маржи и контроль доступа к предварительному расчёту. [Общая проверка](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50241945184) · [Backlinks](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50241378731). KPI не изменился, 208/1779, 50/349, 0/35, первый сервис 8/10, локально 26/31. NO-GO. После пересчёта KPI проверять Launch report consistency. Следующая очередь по команде владельца — F10–F14 и сквозные ограничения Backlinks. Физический iPhone — MANUAL_REQUIRED.
 
 - 18.12.2026. [Backlinks F09 и F15](BACKLINK_PATTERNS_RU.md) на a3e18b6. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50239570537) — 15 отчётов MySQL, 15 повторов, 45 пар HTML/PDF и 33 отчёта Chrome. Проверены повторы внутри хоста и между хостами, без оценки спама. 208/1779, 50/349, 0/35, первый сервис 8/10, локально 26/31. NO-GO. Safari на iPhone — MANUAL_REQUIRED, blocked: manual-device-required. Сверить итоговый CI backlinks, продолжать доступные проверки Backlinks, включая F10–F14 и источники данных.

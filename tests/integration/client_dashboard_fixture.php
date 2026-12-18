@@ -68,7 +68,7 @@ try{
  }
  if(!$probe)throw new RuntimeException('SERVER_NOT_READY');
  putenv("DASHBOARD_ADDRESS=$address");
- exec(($argv[1]??'')==='--google'?'node tests/integration/google_dashboard.cjs':'python3 tests/integration/client_dashboard_browser.py',$lines,$exit);
+ exec('python3 tests/integration/client_dashboard_browser.py',$lines,$exit);
  $snapshot->execute([$check,$t]);
  if(!$before||$before!==$snapshot->fetchColumn())throw new RuntimeException('REPORT_CHANGED');
 }finally{

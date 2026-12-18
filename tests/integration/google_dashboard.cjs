@@ -46,6 +46,10 @@ const base='http://'+address, api=base+'/aivisiory/api/google/metrics';
    await page.waitForFunction(()=>document.querySelector('#google-analytics-result').getAttribute('aria-busy')==='false');
    assert.match(await live.innerText(),/Google/);
    const csrf=await form.locator('[name=csrf]').inputValue();
+   const guest=await browser.newContext();
+   const anonymous=await guest.request.post(api,{form:{source:"GSC",project_id:project}});
+   assert.equal(anonymous.status(),401);
+   await guest.close();
    const response=await page.request.post(api,{form:{csrf,source:'GSC',project_id:revoked}});
    assert.equal(response.status(),403);
    const payload={status:'VERIFIED',source:'GA4',start:'2026-10-01',end:'2026-10-07',fetched_at:'2026-10-08',
@@ -64,6 +68,21 @@ const base='http://'+address, api=base+'/aivisiory/api/google/metrics';
    const ax=await cdp.send('Accessibility.getFullAXTree');
    assert.ok(ax.nodes.some(n=>n.role?.value==='table'&&n.name?.value.includes(caption)));
    await cdp.detach();
+   const ratio=await out.locator('svg').evaluate(svg=>{
+    const luminance=color=>color.match(/\d+/g).slice(0,3).map(c=>Number(c)/255)
+      .map(c=>c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4)
+      .reduce((sum,c,i)=>sum+c*[0.2126,0.7152,0.0722][i],0);
+    const dot=svg.querySelector('circle');
+    if(!dot||dot.getBoundingClientRect().width<=0)return 0;
+    const a=luminance(getComputedStyle(svg).backgroundColor),b=luminance(getComputedStyle(dot).fill);
+    return (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
+   });
+   assert.ok(ratio>=3,'single-day chart contrast '+ratio);
+   mock=r=>r.fulfill({json:{...payload,rows:[]}});
+   await submit();await status(empty);
+   assert.equal(await out.locator('table').count(),0);
+   mock=r=>r.fulfill({json:payload});
+   await submit();await status(ready);
    await form.locator('#metrics-project').selectOption(other);
    await status(changed);assert.equal(await out.innerText(),'');
    let release,started;
