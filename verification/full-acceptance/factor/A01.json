@@ -1,11 +1,11 @@
 {
   "object": "factor/A01",
   "reviewer": "Codex (technical review, no human attestation)",
-  "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+  "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
   "ci": {
-    "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+    "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
     "status": "PASS",
-    "evidence": "verification/crawl-access-20261218/review.json"
+    "evidence": "verification/p0-20261218/review.json"
   },
   "sources": {
     "config/factor_display_20261103.json": "865b9bcfce105c82985eed4c2adf9b29447fc9cb15102598d0ae2dc9b3a82f82",
@@ -36,7 +36,7 @@
     "src/Seo/ContentEvidence.php": "47e81100af339900405bd8a268cf1491973018ceaf7b04c723579ec8e10ed537",
     "src/Seo/FactorCoverageSummary.php": "0a9149dc28130cc6fe12a890090323ecdf9f3a41b83a87c111634cb2f3a08f72",
     "src/Seo/FactorEvidence.php": "021875f0ef81ca1772fd6c8c5a20c1cac5a9277d9d312d5c794237132b5ef5c3",
-    "src/Seo/FactorPresentation.php": "be2b3a14a1d9f933d99da6c05ec21c963afad0186d8b655d229feabdca69ac7b",
+    "src/Seo/FactorPresentation.php": "6005546c1d2690d679f6c71d889d19467d34156dffb38377feffdc966ce32c7b",
     "src/Seo/FactorRecommendationRules.php": "a3330a9ae1298e47a2c5b5e078556f6396cac140986d1865f916b8cc50c3ea93",
     "src/Seo/FactorReportAssembler.php": "006d645f5d98dae4938da791f43568f8aec13349b3ecbfddd1144695d3a88176",
     "src/Seo/FixVerification.php": "02b6bdc499809bf0508623eeb437b66711debcaa79d0fa22a0e11af7e9413fbf",
@@ -63,7 +63,7 @@
     "src/Seo/SafePageFetcher.php": "9a5a33a11b79536a9e41283edea38bf33972797272e053279b41ab72df28d4be",
     "src/Seo/SeoJobQueue.php": "d8181ab9263fdfdf39cf048e8ffa9a1e520adcc9d771a1cb69481b406d58fffd",
     "src/Seo/SeoRuntimeGate.php": "f6ad4997b3c9fb5f6f432d42878e01901af716cb41b489f4eb0dde3ca3d7e7f1",
-    "src/ServiceWorkbench/Executor.php": "fded92fe51425ee89aa47c4c00c7054bca35d128f467b7d50d9f170760da21d9",
+    "src/ServiceWorkbench/Executor.php": "58f12b3b4f03f2e2dfba29d34aab90d3a6265e1f95c0a97383995eb9c5142ebb",
     "src/ServiceWorkbench/HtmlServiceInput.php": "3b86dd77b7fe352c7d27f157f1a8fdc8352e4ede528f046b8a8f132e8f806e69",
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
     "src/ServiceWorkbench/Pdf.php": "3bcb9fcd22ddf12b7c7c80672a33bb7e39a2d1976e0e22ca1aafa4a3e0be01f7",
@@ -100,10 +100,11 @@
     "src/ServiceWorkbench/GrowthPresentation.php": "ca6a104b6edaf9a20249a32b54caf19f0eddc29960093a12fc95d6b87afc5a47",
     "src/ServiceWorkbench/RecommendationValueText.php": "55dbe2937a94c7c2a2aea2a54e00e7c60c9baac643bf64e42037d61a4b0c4d60",
     "tests/integration/archive_write_race.php": "cbf42b1260925e61d5b587987a9e42bd70d5899a08388e868321ff329f7c2f1a",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "6d951467bc158687795ca51a348675d605055723c5a90959a200fecb29b97580",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "fecedcc62a8370772c485c6222c91fec390f838d9681026d5078646ca8e7b9e0",
     "src/Seo/UrlFactorText.php": "e216afad7c8fe8479cc227c05a829aa74f2a470c08722efa80406e91e4a6ec94",
     "src/Seo/RobotsCaptureText.php": "2b567e4f6cd557fb78676070ce1ba4e763304710e215a2a1674629fa559ed435",
-    "src/Seo/CrawlCaptureText.php": "5ff35885a1d1f13afb08be99d63d645f9c6ba3ce26dfb88dd1d7c2190a2fd687"
+    "src/Seo/CrawlCaptureText.php": "5ff35885a1d1f13afb08be99d63d645f9c6ba3ce26dfb88dd1d7c2190a2fd687",
+    "src/Seo/ResponseChain.php": "4360f42f491e282e8b9866e5751fc9457f05b8f3d89b39a9245ad461504fe32e"
   },
   "evidence": {
     "verification/a01-20261217/acceptance.md": "211aef84ebedfe75b7c8832a4735541d659d5bd0146a0b6704ba1b21cef766ce",
@@ -127,7 +128,8 @@
     "verification/pdf-browser-batch-20261218/review.json": "8c0fcefea16e0101d115cb96c4272c2eb203dbfdf65c859cab2b23ece2034018",
     "verification/address-return-20261218/review.json": "4e0d72e54e02570c52d13d980000555059f968acc72cd1dc02ce6428aa54700d",
     "verification/robots-return-20261218/review.json": "b7442ff6f092c1c9c43ea352f500d27f75d67e069936234178947cba485979ae",
-    "verification/crawl-access-20261218/review.json": "ed97ee6a35a31a1c809dbbebd4d2380a4833b1486396ea328a5e13810829b6e0"
+    "verification/crawl-access-20261218/review.json": "ed97ee6a35a31a1c809dbbebd4d2380a4833b1486396ea328a5e13810829b6e0",
+    "verification/p0-20261218/review.json": "c7cc40f688c6fdf9d4f9487566cc94fa5a28ad1755ae469f3e673db86a4db9cc"
   },
   "gates": {
     "specification": {

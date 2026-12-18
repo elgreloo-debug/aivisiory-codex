@@ -1,0 +1,1495 @@
+{
+  "baseline": "2c3720cafc3a083b1261636eda906bfe2356cfe0",
+  "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+  "scope": "A08 A09 A26 supplied HTTP responses, Backlinks PDF, session isolation and disposable CI only.",
+  "reviewer": "Codex technical review",
+  "ci": {
+    "backlinks": {
+      "conclusion": "success",
+      "headSha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "backlinks (chrome)",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify shared retry and refusal handling"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check backlink evidence and saved reports"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "success",
+          "name": "backlinks (firefox)",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "skipped",
+              "name": "Verify shared retry and refusal handling"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check backlink evidence and saved reports"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50303695460"
+    },
+    "decline": {
+      "conclusion": "success",
+      "headSha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "p0-restore",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Restore encrypted snapshot into a clean disposable schema"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "success",
+          "name": "decline-workspace (chrome)",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check full workspace on loopback"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "success",
+          "name": "decline-workspace (firefox)",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check full workspace on loopback"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "success",
+          "name": "p0-drills",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Exercise access limits retention and restore on isolated MySQL"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check full storage and recovery in private 16 MiB tmpfs"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50303679106"
+    },
+    "mobile": {
+      "conclusion": "success",
+      "headSha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "webkit",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Install isolated browser driver"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check mobile workspace on loopback"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check private proxy backend and session flags (loopback HTTP only)"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50303688589"
+    },
+    "pdf": {
+      "conclusion": "success",
+      "headSha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "decline-pdf",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check PHP reports with Poppler"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50303684300"
+    },
+    "worker": {
+      "conclusion": "success",
+      "headSha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "container-crash-recovery",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Prepare isolated wallet and worker schema"
+            },
+            {
+              "conclusion": "success",
+              "name": "Build isolated PHP worker container"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify real container SIGKILL and OOM recovery"
+            },
+            {
+              "conclusion": "success",
+              "name": "Publish disposable recovery evidence"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50303700876"
+    },
+    "load": {
+      "conclusion": "success",
+      "headSha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "p05-disposable-mysql",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Prepare disposable P05 relational schema"
+            },
+            {
+              "conclusion": "success",
+              "name": "Provision authenticated HTTP session fields for disposable P05 fixture"
+            },
+            {
+              "conclusion": "success",
+              "name": "Exercise saved recommendations through reanalysis"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check limits, independent clients and supervised recovery"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50303706277"
+    }
+  },
+  "checks": {
+    "backlinks": [
+      "{\"status\":\"PASS\",\"checks\":90,\"scope\":\"Tab-local pending key,digest privacy,reload reuse,edited input,concurrency,corruption consent,storage failure,fallback, conflict consent and matched cleanup\"}",
+      "PASS chrome EN RU UA session, stale form in service, page and set, proxy 401/403/429, focus, preserved input and zero writes",
+      "PASS firefox EN RU UA session, stale form in service, page and set, proxy 401/403/429, focus, preserved input and zero writes",
+      "PASS Backlinks 51 firefox reports, EN RU UA, live and reopened, 9 at 500 px, offline, HTTP 503, incomplete success and lost response replay",
+      "PASS Backlinks 51 chrome reports, EN RU UA, live and reopened, 9 at 390 px, offline, HTTP 503, incomplete success and lost response replay",
+      "PASS Backlinks F01-F15: 64 combinations x 2 origins, changed, resolved and sampled advice EN RU UA HTML PDF"
+    ],
+    "decline": [
+      "{\"status\":\"PASS\",\"checks\":21,\"scope\":\"Own isolated16MiBtmpfs:unavailable\\/unwritable\\/corrupt\\/full storage,sanitizedCLI and recovery;no actual operator spool or user data touched\"}",
+      "PASS P0 integration/raw_import_http_20261217",
+      "PASS P0 integration/batch_import_http_20261112",
+      "PASS P0 integration/retention_atomicity_20261117",
+      "PASS P0 integration/pilot_row_limits_20261112",
+      "PASS P0 integration/page_seo_http_limits",
+      "PASS P0 integration/project_queue_limits_20261113",
+      "PASS P0 integration/decline_queue_input_limits",
+      "PASS P0 integration/stream_backup_rotation_20261106",
+      "PASS P0 p0_policy",
+      "PASS P0 integration/data_lifecycle",
+      "PASS P0 integration/p0_role_refresh",
+      "{\"status\":\"PASS\",\"assertions\":13,\"fixture_rows\":1000000,\"archive_bytes\":338105164,\"tables\":79,\"total_restored_rows\":1000105,\"duration_seconds\":220.926,\"peak_php_bytes\":26226688,\"scope\":\"Actual full-schema local export\\/isolated restore beyond64MiB, one-million binary\\/generated\\/timestamp rows, wrong-key and oversized-row guards. No offsite\\/PITR\\/failover certification.\",\"local_drill\":{\"rpo_hours\":24,\"rto_hours\":4,\"within_rpo\":null,\"within_rto\":true}}",
+      "{\"status\":\"PASS\",\"checks\":32,\"scope\":\"Generic durable enqueue\\/claim\\/result commit;both tenant\\/project revocation,rollback,no input\\/result side effects,explicit restoration;no billing\\/provider\"}",
+      "{\"status\":\"PASS\",\"checks\":160,\"profiles\":[{\"membership\":\"project_memberships\",\"daily\":false,\"origin\":\"USER_SUPPLIED_DATA\"},{\"membership\":\"tenant_memberships\",\"daily\":false,\"origin\":\"USER_SUPPLIED_DATA\"},{\"membership\":\"project_memberships\",\"daily\":false,\"origin\":\"USER_IMPORTED\"},{\"membership\":\"tenant_memberships\",\"daily\":false,\"origin\":\"USER_IMPORTED\"},{\"membership\":\"project_memberships\",\"daily\":true,\"origin\":\"USER_SUPPLIED_DATA\"},{\"membership\":\"tenant_memberships\",\"daily\":true,\"origin\":\"USER_SUPPLIED_DATA\"},{\"membership\":\"project_memberships\",\"daily\":true,\"origin\":\"USER_IMPORTED\"},{\"membership\":\"tenant_memberships\",\"daily\":true,\"origin\":\"USER_IMPORTED\"}],\"scope\":\"Unlinked report job revocation before claim,unchanged state\\/no child result,real CLI after restoring access;not running cancellation or linked finance acceptance\"}",
+      "{\"status\":\"PASS\",\"checks\":18,\"profiles\":[\"project_memberships\",\"tenant_memberships\"],\"scope\":\"Report job membership revocation between claim and commit;no result\\/unchanged RUNNING state;explicit retry after restoration;not cancellation or linked finance acceptance\"}",
+      "{\"status\":\"PASS\",\"checks\":28,\"profiles\":[\"project_memberships\",\"tenant_memberships\"],\"scope\":\"Disposable DEMO wallet only;linked report start revocation and unchanged reserve,restoration,settlement replay;no production prices or customer charges\"}",
+      "{\"status\":\"PASS\",\"checks\":70,\"scope\":\"PHP worker and SIGTERM-resistant TCP helper termination on project\\/tenant revocation,unlinked and DEMO-linked;revocation holds reserve,confirmed owner stop releases once\"}",
+      "{\"status\":\"PASS\",\"profiles\":36,\"engine\":\"chrome\",\"widths\":[390,1280],\"scope\":\"manual, imports, empty and malformed files, simulated disconnect and lost reply, no-alert, save and reopen\"}",
+      "{\"status\":\"PASS\",\"profiles\":36,\"engine\":\"firefox\",\"widths\":[500,1280],\"scope\":\"manual, imports, empty and malformed files, simulated disconnect and lost reply, no-alert, save and reopen\"}"
+    ],
+    "mobile": [
+      "PASS workspace return, identity, organization, membership, languages, bounded targets and stale tokens",
+      "{\"ok\":true,\"engine\":\"WebKit\",\"device\":\"iPhone 15 emulation\",\"viewport\":{\"width\":393,\"height\":659},\"screen\":{\"width\":393,\"height\":852},\"checks\":[{\"lang\":\"ru\",\"invalidJson\":true,\"offlineRetry\":true,\"savedOnce\":true,\"reopened\":true},{\"lang\":\"en\",\"invalidJson\":true,\"offlineRetry\":true,\"savedOnce\":true,\"reopened\":true},{\"lang\":\"ua\",\"invalidJson\":true,\"offlineRetry\":true,\"savedOnce\":true,\"reopened\":true}],\"reauth\":true,\"isolatedFormats\":4,\"addressReports\":6,\"historyIsolation\":true,\"expiredPage\":true,\"revoked\":true,\"languageReturn\":true,\"crawlReports\":6,\"twoTabs\":true,\"redirectReports\":6}",
+      "\u001b[36;1mecho 'PASS local PHP login and secure session flags'\u001b[0m"
+    ],
+    "pdf": [
+      "PASS A08 A09 A26, 12 chains, six invalid captures, four single responses, six EN RU UA HTML and PDF reports",
+      "PASS Backlinks PDF 75 reports 323 pages",
+      "PASS A05 A06 A32, 17 cases, two invalid captures, reanalysis, six HTML and PDF reports EN RU UA",
+      "PASS A04 A35, 14 cases, reanalysis, six HTML and PDF reports EN RU UA",
+      "PASS A10 A12 A13, 9 addresses, 11 invalid inputs, wrong source, URL mismatch, six HTML and PDF reports EN RU UA",
+      "PASS PDF catalog 125 exports, 317 pages, tagged order, bounds, localized footers and content",
+      "PASS 24 reports 42 pages + 1 maximum report 194 pages",
+      "{\"status\":\"PASS\",\"checks\":43879,\"profiles\":[{\"origin\":\"USER_SUPPLIED_DATA\",\"lang\":\"en\",\"pages\":163,\"generic_control_pages\":268,\"pdf_bytes\":3021951,\"file\":\"compact-supplied-en.pdf\"},{\"origin\":\"USER_SUPPLIED_DATA\",\"lang\":\"ru\",\"pages\":183,\"generic_control_pages\":310,\"pdf_bytes\":3194750,\"file\":\"compact-supplied-ru.pdf\"},{\"origin\":\"USER_SUPPLIED_DATA\",\"lang\":\"uk\",\"pages\":173,\"generic_control_pages\":284,\"pdf_bytes\":3150897,\"file\":\"compact-supplied-uk.pdf\"},{\"origin\":\"USER_SUPPLIED_DATA\",\"lang\":\"ua\",\"pages\":173,\"generic_control_pages\":284,\"pdf_bytes\":3150897,\"file\":\"compact-supplied-ua.pdf\"},{\"origin\":\"USER_IMPORTED\",\"lang\":\"en\",\"pages\":163,\"generic_control_pages\":268,\"pdf_bytes\":3021967,\"file\":\"compact-imported-en.pdf\"},{\"origin\":\"USER_IMPORTED\",\"lang\":\"ru\",\"pages\":183,\"generic_control_pages\":303,\"pdf_bytes\":3194670,\"file\":\"compact-imported-ru.pdf\"},{\"origin\":\"USER_IMPORTED\",\"lang\":\"uk\",\"pages\":173,\"generic_control_pages\":284,\"pdf_bytes\":3150913,\"file\":\"compact-imported-uk.pdf\"},{\"origin\":\"USER_IMPORTED\",\"lang\":\"ua\",\"pages\":173,\"generic_control_pages\":284,\"pdf_bytes\":3150913,\"file\":\"compact-imported-ua.pdf\"}]}"
+    ],
+    "worker": [
+      "PASS 13 kill worker recovery checks",
+      "PASS 13 oom worker recovery checks"
+    ],
+    "load": [
+      "{\"status\":\"PASS\",\"checks\":172,\"cases\":[{\"daily\":false,\"imported\":false,\"action\":\"cancel\"},{\"daily\":false,\"imported\":false,\"action\":\"stop\"},{\"daily\":false,\"imported\":false,\"action\":\"timeout\"},{\"daily\":false,\"imported\":true,\"action\":\"cancel\"},{\"daily\":false,\"imported\":true,\"action\":\"stop\"},{\"daily\":false,\"imported\":true,\"action\":\"timeout\"},{\"daily\":true,\"imported\":false,\"action\":\"cancel\"},{\"daily\":true,\"imported\":false,\"action\":\"stop\"},{\"daily\":true,\"imported\":false,\"action\":\"timeout\"},{\"daily\":true,\"imported\":true,\"action\":\"cancel\"},{\"daily\":true,\"imported\":true,\"action\":\"stop\"},{\"daily\":true,\"imported\":true,\"action\":\"timeout\"}]}"
+    ]
+  },
+  "files": {
+    ".github/workflows/decline-pdf.yml": "d0ceceb009942895c2d6ef537881afb45616879c0435a92281a6ba474c8cf0f2",
+    ".github/workflows/decline-workspace.yml": "7d86586e18f6a8f1df4a4d43d3bd7e6e96319e081eb3a362734966e4c75a68cb",
+    "config/data_lifecycle_policy.json": "c213a286840901af069b7230061e6aa76cd1519394a194632bb2c83b86d272e9",
+    "public/analysis_workspace.php": "2e4693ef7d963def8ce9682a84a4603765dd37b8fa76aa7dda31991c3584910d",
+    "public/assets/js/session-tabs.js": "939967fc187d897777d476e445cf7e373a1e688c25532b3ebf8c08c8ae399eda",
+    "public/login.php": "db13856187be08ef9a9f4a63f03d09cd2b63f731eccf6c07afb455ba5e2847e9",
+    "src/Account/SessionTabs.php": "2090ded5fb8e4e10fadf29333c56fb2bdab55a0c48e5ec6cea4c3287f540d159",
+    "src/Audit/CrawlEvidence.php": "018b11fcd12a426fa0f448914762e7723eafe4898a3de48dfd50d7999a8d0514",
+    "src/Dashboard/DashboardView.php": "f3f95a1c74563a09614dd382992f5502461534f1bd13cfd0b37dd35dedb8315d",
+    "src/DataLifecycle/ReviewPolicy.php": "5992a74aa69c82a2b37e4350dc2584d5db4a21195856b5626fe38e8ca0b0f080",
+    "src/Seo/FactorPresentation.php": "6005546c1d2690d679f6c71d889d19467d34156dffb38377feffdc966ce32c7b",
+    "src/Seo/ResponseChain.php": "4360f42f491e282e8b9866e5751fc9457f05b8f3d89b39a9245ad461504fe32e",
+    "src/ServiceWorkbench/Executor.php": "58f12b3b4f03f2e2dfba29d34aab90d3a6265e1f95c0a97383995eb9c5142ebb",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "fecedcc62a8370772c485c6222c91fec390f838d9681026d5078646ca8e7b9e0",
+    "tests/backlink_pdf_order.php": "716c3187b0fa3264d31daf7fd7203ac5752c29eef363391f441e089a84ac037e",
+    "tests/integration/data_lifecycle.php": "96c1400b739ae5c6f4c02158ab15596bead89a0fa08074629cec8e9a1158c4ab",
+    "tests/integration/iphone15.cjs": "9bebd45cf654c078fedbfd7678963adfb48508505eab598da007c5d9efd02dfd",
+    "tests/integration/p0_role_refresh.php": "ef3b471d81b1f746c1ed270a9e589470a685551adb99b22537e1914aa6dbd668",
+    "tests/integration/stream_snapshot_restore_20261106.php": "62b5373eec8df6de03ebe9841e80f19ede0f5d722a6b95de0c578a096c06063b",
+    "tests/p0_policy.php": "b0b697fc8dbafabbe0bab7a5805b1428879cf038d81c6537a000a25cd849f69f",
+    "tests/pdf_catalog_order.php": "14bfabc05a3aa4a59b25bc0ed37c9a81ecbfe2c16be4a231c773e1abdf9d47a8",
+    "tests/response_chain.php": "caf09892911b43dee78b7119d696c555d79053b321d61dbe6717398a56fd65c1",
+    "tests/storage_alert_faults_20261116.php": "51dc139e7c352d579aaa3376c298f527152e55aabac6d9b652b4b87a2816ceab",
+    "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc"
+  },
+  "local": {
+    "p0_policy": [
+      "PASS retention and recovery boundaries"
+    ],
+    "response_chain": [
+      "PASS A08 A09 A26, 12 chains, six invalid captures, four single responses, six EN RU UA HTML and PDF reports"
+    ],
+    "factor_boundaries_v517": [
+      "PASS18 threshold boundaries and7 zero/unknown/duplicate checks"
+    ],
+    "test_factor_evidence_boundary_v418": [
+      "PASS factor evidence boundary v418"
+    ],
+    "test_factor_evidence_guard_v431": [
+      "PASS factor evidence guard v431 (8 cases)"
+    ],
+    "test_factor_recommendations_v318": [
+      "PASS factor recommendations v318"
+    ],
+    "test_factor_recommendations_v319": [
+      "PASS factor recommendations v319"
+    ],
+    "test_factor_source_boundary_v320": [
+      "PASS factor source boundary v320"
+    ],
+    "workspace_return": [
+      "PASS workspace return, identity, organization, membership, languages, bounded targets and stale tokens"
+    ],
+    "account_policy_v269": [
+      "PASS account policy: trusted URLs, ciphertext validation, password limits, long-password integrity and localized safe forms"
+    ],
+    "account_unavailable_view_20261116": [
+      "{\"status\":\"PASS\",\"checks\":52}"
+    ],
+    "crawl_capture": [
+      "PASS A05 A06 A32, 17 cases, two invalid captures, reanalysis, six HTML and PDF reports EN RU UA"
+    ],
+    "crawl_policies_v273": [
+      "PASS crawl policies v273: 40 assertions (controlled component tests, no live HTTP)"
+    ],
+    "robots_capture": [
+      "PASS A04 A35, 14 cases, reanalysis, six HTML and PDF reports EN RU UA"
+    ],
+    "robots_meta_policy_v165": [
+      "PASS 11 robots meta policy and report integration checks"
+    ],
+    "robots_consistency_v166": [
+      "PASS robots consistency DOM integration"
+    ],
+    "http_evidence_v272": [
+      "PASS 29 HTTP evidence assertions: scoped headers, 404/500, redirect review, source, dates, units, no secrets and invalid captures"
+    ],
+    "diagnostic_report_v272": [
+      "PASS 724 assertions: local rules, 23 recommendation fields, schemas, escaping, localization, history and bounded input"
+    ],
+    "captured_page_report_v274": [
+      "PASS captured report v274: 60 assertions; component captures only"
+    ],
+    "address_factors": [
+      "PASS A10 A12 A13, 9 addresses, 11 invalid inputs, wrong source, URL mismatch, six HTML and PDF reports EN RU UA"
+    ],
+    "session_expiry_http_status_v262": [
+      "PASS: 10 session/status assertions"
+    ],
+    "session_options": [
+      "PASS clean session start, cookie options and CSRF"
+    ],
+    "workbench_error_dictionary_20261116": [
+      "{\"status\":\"PASS\",\"checks\":118,\"keys_per_locale\":38,\"scope\":\"Complete ServiceWorkbench client error dictionary EN\\/RU\\/UA anduk alias;not all site translations\"}"
+    ],
+    "page_set_v275": [
+      "PASS page set v275: 49 assertions; static supplied pages only"
+    ],
+    "workbench_source_labels": [
+      "PASS en: report, metrics and evidence source labels; saved evidence unchanged",
+      "PASS ru: report, metrics and evidence source labels; saved evidence unchanged",
+      "PASS ua: report, metrics and evidence source labels; saved evidence unchanged",
+      "PASS en: all four canonical metric reliability labels",
+      "PASS ru: all four canonical metric reliability labels",
+      "PASS ua: all four canonical metric reliability labels",
+      "PASS en: explanations for all three local billing states",
+      "PASS ru: explanations for all three local billing states",
+      "PASS ua: explanations for all three local billing states"
+    ],
+    "backlink_chain": [
+      "PASS Backlinks F01-F15: 64 combinations x 2 origins, changed, resolved and sampled advice EN RU UA HTML PDF",
+      "PASS Backlinks shared and distinct report periods EN RU UA"
+    ]
+  },
+  "retained": {
+    "factor/A01": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A03": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A04": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A05": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A06": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A07": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A10": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A11": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A12": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A13": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A23": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A32": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A35": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B01": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B02": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B03": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B04": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B26": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C01": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C02": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C03": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C04": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C05": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C06": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E12": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F01": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F02": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F03": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F04": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F05": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F06": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F07": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F08": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F09": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F10": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F11": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F12": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F13": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F14": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F15": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/G20": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/G21": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H25": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H27": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H31": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/I01": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/J15": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/J18": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K01": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K02": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K03": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K04": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K05": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K06": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K07": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K08": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/N11": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/O11": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/O13": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P01": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P02": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P05": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P07": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "service/backlinks": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "invalid_empty_boundary",
+        "persistence_and_access",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain"
+      ]
+    },
+    "service/decline_detection": {
+      "previous": {
+        "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
+        "status": "PASS",
+        "evidence": "verification/crawl-access-20261218/review.json"
+      },
+      "gates": [
+        "all_branch_oracles",
+        "invalid_empty_boundary",
+        "complete_specification",
+        "persistence_and_access",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    }
+  }
+}
