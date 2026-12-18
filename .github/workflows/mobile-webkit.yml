@@ -46,3 +46,18 @@ jobs:
           trap 'kill "$web" 2>/dev/null || true' EXIT
           curl --retry 8 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:8123/aivisiory/login > /dev/null
           NODE_PATH="$RUNNER_TEMP/driver/node_modules" timeout 150s node tests/integration/iphone_webkit.cjs
+      - name: Check private proxy backend and session flags (loopback HTTP only)
+        env:
+          AIVISIORY_ENV: test
+          AIVISIORY_DISPOSABLE_DB: 'YES'
+          AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
+        run: |
+          set -eu
+          sessions=$(mktemp -d)
+          php -d session.save_path="$sessions" -d display_errors=0 -S 127.0.0.1:8123 -t public tests/support/iphone_router.php > "$sessions/web.log" 2>&1 &
+          web=$!
+          trap 'kill "$web" 2>/dev/null || true' EXIT
+          curl --retry 8 --retry-delay 1 --retry-connrefused -fsS -D "$sessions/headers" -o "$sessions/page" 'http://127.0.0.1:8123/aivisiory/login?lang=ru'
+          grep -qi '^Set-Cookie: PHPSESSID=.*; secure; HttpOnly; SameSite=Lax' "$sessions/headers"
+          grep -q 'name="password"' "$sessions/page"
+          echo 'PASS local PHP login and secure session flags'
