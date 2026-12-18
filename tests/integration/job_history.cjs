@@ -44,6 +44,61 @@ const words={
    await p.goto('about:blank');
    await p.setViewportSize({width,height:800});
    await p.goto(base+'/aivisiory/analysis-workspace?project_id='+project+'&lang='+lang+'#job-history');
+   const [label,missing,invalid,first,second]={
+    en:['Job ID','Enter a job ID.','Use 1 to 64','Job created','Job validated'],
+    ru:['ID задания','Введите ID задания.','Используйте от 1 до 64','Задание создано','Задание проверено'],
+    ua:['ID завдання','Введіть ID завдання.','Використовуйте від 1 до 64','Завдання створено','Завдання перевірено']
+   }[lang];
+   const api=[];
+   const capture=req=>{
+    if(/\/api\/(job-billing|offline-jobs)(\?|$)/.test(req.url())&&!req.url().includes('action=list'))api.push(req.url());
+   };
+   p.on('request',capture);
+   for(const id of ['offline-job-id','billing-job-id']){
+    const input=p.locator('#'+id),alert=p.locator('#'+id+'-error');
+    assert.equal(await p.locator('label[for="'+id+'"]').textContent(),label);
+    for(const value of ['','x y','а','a'.repeat(65)]){
+     await input.fill(value);
+     await input.press('Enter');
+     await alert.waitFor({state:'visible'});
+     assert.ok((await alert.textContent()).startsWith(value?invalid:missing));
+     assert.equal(await input.getAttribute('aria-invalid'),'true');
+     assert.ok(await input.evaluate(n=>n===document.activeElement));
+     assert.equal(await input.inputValue(),value);
+    }
+    await input.fill('A_9-'+'y'.repeat(60));
+    assert.ok(await input.evaluate(n=>n.checkValidity()));
+    assert.equal(await alert.textContent(),'');
+    assert.equal(await input.getAttribute('aria-invalid'),null);
+   }
+   await p.fill('#billing-job-id','bad id');
+   await p.click('#billing-cancel');
+   await p.locator('#billing-job-id-error').waitFor({state:'visible'});
+   p.off('request',capture);
+   assert.deepEqual(api,[]);
+   const lookup=p.locator('#offline-job-id'),result=p.locator('#offline-job-result');
+   for(const [id,heading] of [['history-1',first],['history-2',second]]){
+    await lookup.fill(id);
+    await lookup.press('Enter');
+    await result.getByText(heading,{exact:true}).waitFor();
+    await lookup.fill('editing');
+    assert.equal(await result.textContent(),'');
+   }
+   let resume;
+   const delayed=new Promise(resolve=>{resume=resolve;});
+   const pattern='**/offline-jobs?*job_id=history-3&*';
+   await p.route(pattern,async route=>{await delayed;await route.abort().catch(()=>{});});
+   const sent=p.waitForRequest(pattern);
+   await lookup.fill('history-3');
+   await lookup.press('Enter');
+   await sent;
+   await lookup.fill('history-4');
+   resume();
+   await p.unroute(pattern);
+   assert.equal(await result.getAttribute('aria-busy'),null);
+   assert.equal(await result.textContent(),'');
+   assert.ok(await p.locator('#offline-job-form button').isEnabled());
+   console.log('PASS job IDs',lang,width,'labels, empty, malformed, 64/65, invalid cancel, two MySQL states, stale request');
    await check('1 / 3 · 41');
    assert.equal(await select.locator('[value=CREATED]').textContent(),created);
    assert.equal(await select.locator('[value=VALIDATED]').textContent(),validated);
