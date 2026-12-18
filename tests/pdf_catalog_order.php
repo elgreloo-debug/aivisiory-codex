@@ -37,6 +37,7 @@ function inspectCatalog(string $file,string $lang,array $fields):int{
         pdfCheck($body!==''&&$footer===$label.($index+1).'/'.$pages->length,"$file $index empty or footer");
         $visible.=$body;
     }
+    pdfCheck(!preg_match("/(?:Status|Состояние|Стан):(?:PASS|ISSUE|NOT_APPLICABLE|SAMPLE_ONLY)/u",$visible),"$file untranslated status");
     $tree=pdfRead('pdfinfo -struct-text',$file);
     preg_match_all('/^\s*"(.*)"$/mu',$tree,$parts);
     pdfCheck(substr_count($tree,'H1 (block)')===1&&pdfCompact(implode('',$parts[1]))===$visible,"$file reading order");

@@ -15,6 +15,12 @@ final class PdfText {
   return MetricText::value($metric,$t);
  }
  public static function state(string $value,string $lang):string {
+  $extra=match($lang){
+   'ru'=>['PASS'=>'Проверка пройдена','ISSUE'=>'Обнаружена проблема','NOT_APPLICABLE'=>'Неприменимо','SAMPLE_ONLY'=>'Только по выборке'],
+   'uk','ua'=>['PASS'=>'Перевірку пройдено','ISSUE'=>'Виявлено проблему','NOT_APPLICABLE'=>'Не застосовується','SAMPLE_ONLY'=>'Лише за вибіркою'],
+   default=>['PASS'=>'Passed','ISSUE'=>'Issue detected','NOT_APPLICABLE'=>'Not applicable','SAMPLE_ONLY'=>'Sample only']
+  };
+  if(isset($extra[$value]))return $extra[$value];
   $states=match($lang){'ru'=>['OBSERVED'=>'Наблюдение','NOT_MEASURED'=>'Не измерено','NEEDS_REVIEW'=>'Требует проверки','low'=>'низкая','medium'=>'средняя','high'=>'высокая','critical'=>'критическая'],'uk','ua'=>['OBSERVED'=>'Спостереження','NOT_MEASURED'=>'Не виміряно','NEEDS_REVIEW'=>'Потребує перевірки','low'=>'низька','medium'=>'середня','high'=>'висока','critical'=>'критична'],default=>['OBSERVED'=>'Observed','NOT_MEASURED'=>'Not measured','NEEDS_REVIEW'=>'Needs review']};return $states[$value]??$value;
  }
  public static function evidence(array $e,string $lang,bool $backlinks=false):array {
