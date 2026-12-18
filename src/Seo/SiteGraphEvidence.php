@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Seo;
+require_once __DIR__.'/TextOverlap.php';
 require_once __DIR__.'/../ServiceWorkbench/Input.php';
 require_once __DIR__.'/CanonicalFactorCatalog.php';
 use AIVisiory\ServiceWorkbench\Input;
@@ -22,11 +23,12 @@ final class SiteGraphEvidence {
   if(!is_bool($complete))throw new \InvalidArgumentException('INVALID_GRAPH_COMPLETENESS');
   $pages=Input::rows($input['pages']??null,self::MAX_PAGES,true);
   $edges=Input::rows($input['edges']??null,self::MAX_EDGES,true);
-  $nodes=[];$incoming=[];$outgoing=[];$hashes=[];$missingHashes=0;
+  $texts=[];$nodes=[];$incoming=[];$outgoing=[];$hashes=[];$missingHashes=0;
   foreach($pages as $page){
-   self::keys($page,['url','content_sha256']);$url=Input::url($page['url']??null);
+   self::keys($page,['url','content_sha256','content_text']);$url=Input::url($page['url']??null);
    if(UrlReference::origin($url)!==$origin)throw new \InvalidArgumentException('GRAPH_ORIGIN_MISMATCH');
    if(isset($nodes[$url]))throw new \InvalidArgumentException('DUPLICATE_GRAPH_PAGE');
+   if(array_key_exists("content_text",$page))$texts[$url]=$page["content_text"];
    $nodes[$url]=true;$incoming[$url]=0;$outgoing[$url]=[];
    if(array_key_exists('content_sha256',$page)){
     $hash=$page['content_sha256'];if(!is_string($hash)||!preg_match('/^[a-f0-9]{64}$/D',$hash))throw new \InvalidArgumentException('INVALID_GRAPH_HASH');
@@ -66,7 +68,13 @@ final class SiteGraphEvidence {
   foreach(['A19','E06'] as $id)$add($id,!$closed?'NOT_MEASURED':($orphans?'NEEDS_REVIEW':'OBSERVED'),['zero_inlink_nonroot_urls'=>$closed?$orphans:null,'unreachable_urls'=>$unreachable]);
   $add('E10',!$nodes?'NOT_MEASURED':'OBSERVED',['link_distribution'=>$distribution]);
   $hashMeasured=count($nodes)>0&&$missingHashes===0;
-  foreach(['A30','B20'] as $id)$add($id,!$hashMeasured?'NOT_MEASURED':($groups?'NEEDS_REVIEW':'OBSERVED'),['hash_coverage_pages'=>count($nodes)-$missingHashes,'equal_hash_groups'=>$hashMeasured?$groups:null]);
+  $overlap=TextOverlap::compare($texts);
+  $hashEvidence=['hash_coverage_pages'=>count($nodes)-$missingHashes,'equal_hash_groups'=>$hashMeasured?$groups:null];
+  $status=!$hashMeasured?'NOT_MEASURED':($groups?'NEEDS_REVIEW':'OBSERVED');
+  $textStatus=($overlap['similar_pairs']??0)>0?'NEEDS_REVIEW':(($overlap['pairs_compared']??0)>0?'OBSERVED':'NOT_MEASURED');
+  $combined=$status==='NEEDS_REVIEW'||$textStatus==='NEEDS_REVIEW'?'NEEDS_REVIEW':($status==='OBSERVED'?$status:$textStatus);
+  $add('A30',$combined,$overlap+$hashEvidence);
+  $add('B20',$status,$hashEvidence);
   $catalog=CanonicalFactorCatalog::load(dirname(__DIR__,2).'/config/factors.json');
   $report=CanonicalFactorCatalog::report($catalog,['factors'=>$items]);
   return ['observed_at'=>$time,'method'=>self::VERSION,'scope'=>'SUPPLIED_SITE_GRAPH','metrics'=>['provided_pages'=>count($nodes),'unique_edges'=>count($seen),'reachable_pages'=>count($depth),'unreachable_pages'=>count($unreachable),'zero_inlink_pages'=>$closed?count($orphans):null,'equal_hash_groups'=>$hashMeasured?count($groups):null],'site_graph_factor_observations'=>array_intersect_key($report['factors'],array_flip(self::FACTORS)),'inventory'=>$basis];

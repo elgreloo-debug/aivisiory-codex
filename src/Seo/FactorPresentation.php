@@ -23,7 +23,33 @@ final class FactorPresentation {
   static $html=null;$html??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/html_factor_display_20261105.json'),true,512,JSON_THROW_ON_ERROR);
   static $graph=null;$graph??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/site_graph_display_20261105.json'),true,512,JSON_THROW_ON_ERROR);$graphLimits=[];foreach($graph as $id=>$locales)$graphLimits[$id]=$locales[$lang];
   static $dates=null;$dates??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/modified_date_display_20261110.json'),true,32,JSON_THROW_ON_ERROR);
-  return ['robotsCapture'=>RobotsCaptureText::dictionary($lang),'address'=>UrlFactorText::dictionary($lang),'html_modified_dates'=>$dates[$lang],'site_graph'=>['advice'=>GraphAdvice::dictionary($lang),'limitations'=>$graphLimits,'recommendations'=>$recommendations],'html_local'=>$html[$lang],'html_schema'=>$schema[$lang],'limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
+  static $inventory=null,$http=null;
+  $inventory??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/url_inventory_display_20261106.json'),true,32,JSON_THROW_ON_ERROR);
+  $http??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/link_response_factor_display_20261109.json'),true,32,JSON_THROW_ON_ERROR);
+  $overlap=match($lang){
+   'ru'=>[
+    'hint'=>'Для A30 добавьте content_text в объект каждой сравниваемой страницы. До 32 текстов по 8192 байта UTF-8. Нужно минимум 20 слов и 10 разных троек слов.',
+    'limit'=>'Сравниваются только пригодные тексты. Лексическое сходство по Жаккару для троек слов не доказывает совпадение смысла.',
+    'unknown'=>'Недостаточно текстов для сравнения. Передайте минимум два пригодных текста.',
+    'result'=>'Сравнено пар: {pairs}. Сходство от 80%: {hits}.',
+    'review'=>'Сверьте совпавшие фрагменты и общие шаблоны перед объединением страниц. Повторите сравнение после правок.',
+    'clear'=>'Проверьте полноту выборки перед выводами о других страницах.'],
+   'uk'=>[
+    'hint'=>'Для A30 додайте content_text до об’єкта кожної порівнюваної сторінки. До 32 текстів по 8192 байти UTF-8. Потрібно щонайменше 20 слів і 10 різних трійок слів.',
+    'limit'=>'Порівнюються лише придатні тексти. Лексична схожість за Жаккаром для трійок слів не доводить збігу змісту.',
+    'unknown'=>'Недостатньо текстів для порівняння. Надайте щонайменше два придатні тексти.',
+    'result'=>'Порівняно пар: {pairs}. Схожість від 80%: {hits}.',
+    'review'=>'Звірте збіги та спільні шаблони перед об’єднанням сторінок. Повторіть порівняння після змін.',
+    'clear'=>'Перевірте повноту вибірки перед висновками щодо інших сторінок.'],
+   default=>[
+    'hint'=>'For A30 add content_text to each page to compare. Up to 32 texts of 8192 UTF-8 bytes each. Include at least 20 words and 10 distinct word triples.',
+    'limit'=>'Only eligible texts are compared. Jaccard similarity of word triples does not prove semantic equivalence.',
+    'unknown'=>'Insufficient text for comparison. Supply at least two eligible texts.',
+    'result'=>'Pairs compared: {pairs}. Similarity of 80% or higher: {hits}.',
+    'review'=>'Check matching passages and common templates before merging pages. Repeat the comparison after editing.',
+    'clear'=>'Check sample coverage before drawing conclusions about other pages.']
+  };
+  return ['inventory'=>$inventory[$lang],'httpLinks'=>$http[$lang],'overlap'=>$overlap,'robotsCapture'=>RobotsCaptureText::dictionary($lang),'address'=>UrlFactorText::dictionary($lang),'html_modified_dates'=>$dates[$lang],'site_graph'=>['advice'=>GraphAdvice::dictionary($lang),'limitations'=>$graphLimits,'recommendations'=>$recommendations],'html_local'=>$html[$lang],'html_schema'=>$schema[$lang],'limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
  }
  public static function check(array $check,string $lang):array {
   if(($check['evidence']['measurement_version']??null)===ResponseChain::VERSION)return ResponseChain::display($check,$lang);
@@ -96,6 +122,14 @@ final class FactorPresentation {
   if(($check['evidence']['measurement_version']??null)==='site-graph-20261105'){
    static $graph=null;$graph??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/site_graph_display_20261105.json'),true,512,JSON_THROW_ON_ERROR);
    $locale=$lang==='ua'?'uk':$lang;if(!in_array($locale,['en','ru','uk'],true))$locale='en';
+   if($id==='A30'&&($check['evidence']['overlap_method']??null)==='Jaccard/3/v1'){
+    $e=$check['evidence'];$t=$dictionary['overlap'];
+    $advice=$e['pairs_compared']===0?$t['unknown']:strtr($t['result'],['{pairs}'=>$e['pairs_compared'],'{hits}'=>$e['similar_pairs']]);
+    $check['recommendation']=$advice.' '.$t[$status==='NEEDS_REVIEW'?'review':'clear'];
+    $check['limitation']=$graph[$id][$locale].' '.$t['limit'];
+    $check['display_status']=$dictionary['states'][$status];
+    return $check;
+   }
    if(isset($graph[$id][$locale],$dictionary['states'][$status])){$check['limitation']=$graph[$id][$locale];$check['recommendation']=$dictionary['site_graph']['advice'][$id][$status]??$dictionary['recommendations'][$status];$check['display_status']=$dictionary['states'][$status];}return $check;
   }
   if(!isset($dictionary['limitations'][$id],$dictionary['states'][$status]))return $check;

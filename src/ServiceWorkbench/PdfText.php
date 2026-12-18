@@ -11,6 +11,14 @@ final class PdfText {
  public static function field(string $key,string $value,string $lang):string {
   $i=match($lang){'ru'=>1,'ua','uk'=>2,default=>0};
   $labels=match($key){
+   'classification'=>match($value){
+    'AVAILABLE'=>['Available','Доступно','Доступно'],
+    'NOT_FOUND'=>['Not found','Не найдено','Не знайдено'],
+    'ACCESS_RESTRICTED'=>['Access restricted','Доступ ограничен','Доступ обмежено'],
+    'RATE_LIMITED'=>['Request limit reached','Достигнут лимит запросов','Досягнуто ліміту запитів'],
+    'SERVER_ERROR'=>['Server error','Ошибка сервера','Помилка сервера'],
+    'REDIRECT_UNVERIFIED'=>['Redirect not followed','Перенаправление не проверено','Переспрямування не перевірено'],
+    'HTTP_UNRESOLVED'=>['Inconclusive response','Неоднозначный ответ','Неоднозначна відповідь'],default=>null},
    'dimension'=>match($value){
     'url'=>['URL','URL','URL'],'country'=>['Country','Страна','Країна'],
     'query'=>['Query','Запрос','Запит'],'device'=>['Device','Устройство','Пристрій'],default=>null},
@@ -138,6 +146,8 @@ final class PdfText {
    if(mb_strlen($label)>512){$label=mb_substr($label,0,512);$omitted=true;}
    if(is_array($value)){self::nestedEvidence($value,$label,$lang,$out,$remaining,$omitted,$depth+1,$literal?"":(string)$key);continue;}
    $text=$value===null?$t['missing']:(is_bool($value)?$t[$value?'true':'false']:(string)$value);
+   if(!$literal&&$key==="classification")$text=self::field("classification",$text,$lang);
+   if($parent==="capture_period"&&$key==="kind"&&$text==="SUPPLIED_OBSERVATION_RANGE")$text=match($lang){"ru"=>"Интервал наблюдений","ua","uk"=>"Інтервал спостережень",default=>"Observation range"};
    if(!$literal&&$parent==="assessment"&&$key==="band")$text=self::field("band",$text,$lang);
    if(mb_strlen($text)>2000){$text=mb_substr($text,0,2000);$omitted=true;}
    $out[]=$label.': '.$text;$remaining--;

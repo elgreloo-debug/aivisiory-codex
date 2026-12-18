@@ -297,6 +297,10 @@
                       "content_sha256": {
                         "type": "string",
                         "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "content_text": {
+                        "type": "string",
+                        "maxLength": 8192
                       }
                     },
                     "required": [

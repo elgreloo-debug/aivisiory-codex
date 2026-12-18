@@ -32,6 +32,19 @@ final class PdfEvidenceLabels {
  }
 
  private const FIELDS=[
+  'overlap_method'=>['Text comparison','Сравнение текстов','Порівняння текстів'],
+  'threshold_percent'=>['Threshold, %','Порог, %','Поріг, %'],
+  'texts_supplied'=>['Texts supplied','Передано текстов','Надано текстів'],
+  'texts_eligible'=>['Eligible texts','Пригодно текстов','Придатних текстів'],
+  'pairs_compared'=>['Pairs compared','Сравнено пар','Порівняно пар'],
+  'similar_pairs'=>['Pairs at or above threshold','Пар на пороге или выше','Пар на порозі або вище'],
+  'pairs_truncated'=>['Examples shortened','Примеры сокращены','Приклади скорочено'],
+  'pair_examples'=>['Example pairs','Примеры пар','Приклади пар'],
+  'first_url'=>['First URL','Первый URL','Перша URL-адреса'],
+  'second_url'=>['Second URL','Второй URL','Друга URL-адреса'],
+  'shared_trigrams'=>['Shared word triples','Общие тройки слов','Спільні трійки слів'],
+  'union_trigrams'=>['Distinct triples in both texts combined','Различных троек в объединении','Різних трійок в об’єднанні'],
+  'similarity_percent'=>['Similarity, %','Сходство, %','Схожість, %'],
   'examples_truncated'=>['Example list shortened','Список примеров сокращён','Список прикладів скорочено'],
   'source_authenticity_verified'=>['Source authenticity verified','Подлинность источника проверена','Справжність джерела перевірено'],
   'hash_coverage_pages'=>['Pages with hashes','Страницы с хешем','Сторінки з хешем'],
