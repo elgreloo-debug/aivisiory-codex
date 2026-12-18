@@ -1,13 +1,14 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/BacklinkScope.php';
 require_once __DIR__.'/DeclineMethods.php';require_once __DIR__.'/../Json.php';
 require_once __DIR__.'/MetadataCanonical.php';require_once __DIR__.'/DeclineRecommendations.php';require_once __DIR__.'/ServiceInputProtocol.php';require_once __DIR__.'/ServiceBranchContracts.php';require_once __DIR__.'/FixVerificationComparison.php';require_once __DIR__.'/../Seo/UrlInventoryEvidence.php';require_once __DIR__.'/../Seo/SiteGraphEvidence.php';require_once __DIR__.'/LinkResponses.php';require_once __DIR__.'/../Seo/LinkResponseFactorEvidence.php';require_once __DIR__.'/NativeImport.php';require_once __DIR__.'/../Seo/MetadataFactorPresentation.php';require_once __DIR__.'/../Seo/HtmlSignals.php';require_once __DIR__.'/../Seo/FactorEvidence.php';require_once __DIR__.'/../Seo/CanonicalFactorCatalog.php';require_once __DIR__.'/../Seo/CrawlFactorEvidence.php';
 require_once __DIR__.'/Catalog.php';require_once __DIR__.'/MetricContract.php';require_once __DIR__.'/RecommendationPolicy.php';require_once __DIR__.'/ReportComparison.php';require_once __DIR__.'/BillingPolicy.php';require_once __DIR__.'/../Services/LocalOperationalProcessors.php';require_once __DIR__.'/Analyses.php';require_once __DIR__.'/../Services/LocalPageBundle.php';require_once __DIR__.'/../PageSet/PageSetReport.php';
 /** Full registry dispatch of bounded supplied-data processing. Capability gaps never become fabricated success. */
 final class Executor {
  public const VERSION='service-workbench-20261105-html';
- public static function version(string $service,?array $data=null):string {if($data!==null&&array_key_exists('_groq_import',$data))return 'groq-imported-review-20261111-all';return match($service){'search_intent','ai_page_analysis'=>'ai-workbench-evidence-20261111','decline_detection'=>is_array($data)&&array_key_exists('content_context',$data)?DeclineMethods::CONTENT:\AIVisiory\Services\LocalDataProcessors::DECLINE_VERSION,'revenue_attribution'=>Analytics::ATTRIBUTION_VERSION,'metadata'=>MetadataCanonical::VERSION,'page_seo'=>!empty($data['http_evidence'])?'page-seo-http-20261217':\AIVisiory\Seo\ModifiedDateEvidence::PAGE_VERSION,'mobile'=>'mobile-20261106-input-modes','broken_links'=>LinkResponses::VERSION,'technical_seo','keyword_recommendations','fix_verification'=>ServiceBranchContracts::profiles()['services'][$service]['method_version'],default=>self::VERSION};}
+ public static function version(string $service,?array $data=null):string {if($data!==null&&array_key_exists('_groq_import',$data))return 'groq-imported-review-20261111-all';return match($service){'backlinks'=>BacklinkScope::VERSION,'search_intent','ai_page_analysis'=>'ai-workbench-evidence-20261111','decline_detection'=>is_array($data)&&array_key_exists('content_context',$data)?DeclineMethods::CONTENT:\AIVisiory\Services\LocalDataProcessors::DECLINE_VERSION,'revenue_attribution'=>Analytics::ATTRIBUTION_VERSION,'metadata'=>MetadataCanonical::VERSION,'page_seo'=>!empty($data['http_evidence'])?'page-seo-http-20261217':\AIVisiory\Seo\ModifiedDateEvidence::PAGE_VERSION,'mobile'=>'mobile-20261106-input-modes','broken_links'=>LinkResponses::VERSION,'technical_seo','keyword_recommendations','fix_verification'=>ServiceBranchContracts::profiles()['services'][$service]['method_version'],default=>self::VERSION};}
  public static function run(string $service,array $data,int $project,string $lang='en',array $context=[]):array {
   $version=self::version($service,$data);$definition=Catalog::get($service);if($project<1)throw new \InvalidArgumentException('INVALID_PROJECT');$data=ServiceInputProtocol::normalize($service,$data);
   if(array_key_exists('url_inventory',$data)&&($service!=='technical_seo'||array_diff(array_keys($data),['url_inventory','_input_origin'])))throw new \InvalidArgumentException('URL_INVENTORY_BRANCH_CONFLICT');
@@ -97,7 +98,13 @@ final class Executor {
   }else{
    $detail=Analyses::run($service,$data,$context);$metrics=$detail['metrics']??[];if($service==='conversion_opportunities'&&isset($metrics['converted_session_rate_interval'])){unset($metrics['converted_session_rate_interval']);/* Structured interval with a method label belongs in detail, not numeric metric provenance. */}if(isset($detail['observed_at']))$now=$detail['observed_at'];if(isset($detail['status']))$status=$detail['status'];
    if((isset($detail['links'])&&$detail['links']===[]&&!($service==='backlinks'&&array_key_exists('link_history',$data)))||(isset($detail['metrics']['orders'])&&$detail['metrics']['orders']===0)||(isset($detail['rows'])&&$detail['rows']===[])||(isset($detail['observations'])&&$detail['observations']===[])||(isset($detail['keywords'])&&$detail['keywords']===[])){$status='NEEDS_DATA';foreach($metrics as $k=>$v)$metrics[$k]=null;$detail['reason']='No source observations were provided; global zero metrics are not established.';}
-   if($service==='backlinks'&&$detail['links']===[]&&isset($data['link_history']))foreach($metrics as $key=>$value)$metrics[$key]=null;
+   if($service==='backlinks'){
+    $detail['backlink_scope']=BacklinkScope::fromInput($data,$detail['target_url']);
+    if($detail['links']===[]){
+     $metrics=array_fill_keys(array_keys($metrics),null);
+     $detail['metrics']=$metrics;
+    }
+   }
    if(in_array($service,['history','reports','seo_copilot'],true))$source='PROJECT_STORED_REPORTS';
    if(array_key_exists('_groq_import',$data)||in_array($service,['ai_page_analysis','search_intent','ai_mentions'],true))$source='USER_IMPORTED_AI_OBSERVATIONS';
   }
@@ -119,6 +126,8 @@ final class Executor {
   foreach($recommendations as &$r)$r['service']=$definition['parent_id']??$service;unset($r);usort($recommendations,static fn($a,$b)=>strcmp($a['priority'],$b['priority'])?:strcmp($a['recommendation_id'],$b['recommendation_id']));
   if(isset($detail['link_response_analysis'])){$metrics['checks']=count($checks);$metrics['issues']=count($recommendations);}
   $provenance=MetricContract::build($metrics,$detail,$data,$source,$analyzedAt);
+  if(isset($detail['backlink_scope']))foreach(array_keys($provenance) as $name)
+   $provenance[$name]['sample_scope']['backlinks']=$detail['backlink_scope'];
   if(isset($detail['link_response_analysis']))foreach(['provided_link_responses','available_link_observations','broken_observations','unresolved_link_responses'] as $metric){$provenance[$metric]['source']='USER_IMPORTED_DATA';$provenance[$metric]['sample_scope']['html_link_targets_sha256']=$detail['link_response_analysis']['targets_sha256'];$provenance[$metric]['sample_scope']['http_observed_targets_sha256']=$detail['link_response_analysis']['observed_targets_sha256'];$provenance[$metric]['period']=$detail['link_response_analysis']['period']??['kind'=>'ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD','start'=>$analyzedAt,'end'=>$analyzedAt];$provenance[$metric]['reliability']=$metrics[$metric]===null?'NOT_MEASURED':($detail['link_response_analysis']['period']===null?'SOURCE_PERIOD_NOT_PROVIDED':'USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED');}
   if($service==='fix_verification'&&is_array($context['report']['result']??null)){$comparison=FixVerificationComparison::build($context['report']['result'],$data,$project,$lang,$context);$detail['metric_comparison']=$comparison['comparison'];$detail['metric_comparison_provenance']=$comparison['provenance'];}
   $billing=BillingPolicy::describe($service);

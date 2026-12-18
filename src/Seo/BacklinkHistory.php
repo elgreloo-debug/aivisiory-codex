@@ -2,7 +2,8 @@
 declare(strict_types=1);
 namespace AIVisiory\Seo;
 
-use AIVisiory\ServiceWorkbench\{Analyses,Input};
+require_once __DIR__.'/../ServiceWorkbench/BacklinkScope.php';
+use AIVisiory\ServiceWorkbench\{Analyses,Input,BacklinkScope};
 
 /** Exact differences between user-declared snapshots. No page fetch or event-time inference. */
 final class BacklinkHistory {
@@ -28,10 +29,8 @@ final class BacklinkHistory {
         $previous=self::snapshot($h['previous']??null,$current);
         $ok=self::comparable($h,$scope);
         $ok=self::comparable($h['previous'],$scope)&&$ok;
-        $ctx=$data['_source_context']??[];
-        if(!is_array($ctx))throw new \InvalidArgumentException('INVALID_SOURCE_CONTEXT');
-        if((array_key_exists('sampled',$ctx)&&$ctx['sampled']!==false)||
-            (array_key_exists('complete',$ctx)&&$ctx['complete']!==true))$ok=false;
+        $coverage=BacklinkScope::fromInput($data,$current['target_url']);
+        $ok=$ok&&$coverage['complete']&&!($coverage['sampled']??false);
         $now=strtotime($current['observed_at']);
         $then=strtotime($previous['observed_at']);
         if($now<=$then)throw new \InvalidArgumentException('INVALID_DATE');

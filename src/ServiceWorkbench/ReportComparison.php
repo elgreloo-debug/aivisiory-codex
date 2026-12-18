@@ -13,6 +13,17 @@ final class ReportComparison {
   $a=self::identity($baseline);$b=self::identity($current);$mismatches=[];
   foreach(['service','url','scope','source','version','project_id'] as $field)if($a[$field]!==$b[$field])$mismatches[]=$field;
   if(!is_int($a['project_id'])||$a['project_id']<1||!is_int($b['project_id'])||$b['project_id']<1)return ['status'=>'INCOMPARABLE','reason'=>'MISSING_PROJECT_SCOPE','mismatched_fields'=>['project_id'],'changes'=>[],'not_measured'=>[]];
+  if($a['service']==='backlinks'&&$b['service']==='backlinks'){
+   foreach([$baseline,$current] as $report){
+    $scope=$report['detail']['backlink_scope']??null;
+    if(!is_array($scope)||!is_string($scope['target_url']??null)||$scope['target_url']===''
+       ||$scope['target_url']!==($report['detail']['target_url']??null))
+     return ['status'=>'INCOMPARABLE','reason'=>'MISSING_SOURCE_CONTEXT','mismatched_fields'=>['target_url'],'changes'=>[],'not_measured'=>[]];
+    if(($scope['complete']??true)!==true||($scope['sampled']??false)!==false)
+     return ['status'=>'INCOMPARABLE','reason'=>'SOURCE_CONTEXT_INCOMPLETE_OR_SAMPLED','mismatched_fields'=>['backlink_scope'],'changes'=>[],'not_measured'=>[]];
+   }
+   if(!self::sameStructure($baseline['detail']['backlink_scope'],$current['detail']['backlink_scope']))$mismatches[]='backlink_scope';
+  }
   if($a['service']==='decline_detection'&&$b['service']==='decline_detection'){
    if($a['project_id']===$b['project_id']){
     foreach([$baseline,$current] as $report){

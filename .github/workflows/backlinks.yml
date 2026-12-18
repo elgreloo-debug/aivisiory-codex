@@ -46,6 +46,7 @@ jobs:
           php tests/backlink_history_sets.php
           php tests/backlink_quality.php
           php tests/backlink_patterns.php
+          php -d memory_limit=128M tests/backlink_integrity.php
           php tests/integration/backlink_topics.php
           chromedriver --port=9515 > "$RUNNER_TEMP/driver.log" 2>&1 &
           driver=$!
