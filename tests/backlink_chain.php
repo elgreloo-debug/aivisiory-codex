@@ -101,3 +101,16 @@ for($mask=0;$mask<64;$mask++)foreach([[],['_input_origin'=>'USER_IMPORTED']] as 
 }
 foreach(chainCases() as $case)checkSavedChain(['id'=>7,'created_at'=>'2026-10-03 00:00:00','result'=>Executor::run('backlinks',$case[0],7)],$case);
 echo "PASS Backlinks F01-F15: 64 combinations x 2 origins, changed, resolved and sampled advice EN RU UA HTML PDF\n";
+
+foreach(['en'=>'Observation time','ru'=>'Время наблюдения','ua'=>'Час спостереження'] as $lang=>$label){
+    $result=Executor::run('backlinks',linkChain(0),7);
+    $saved=['id'=>5,'created_at'=>'2026-10-03 00:00:00','result'=>$result];
+    $text=PdfUnicodeText::extract(Pdf::render($saved,$lang));
+    verifyLink(substr_count($text,$label.': 2026-10-03T00:00:00Z')>=1,"$lang shared timestamp");
+    verifyLink(!str_contains($text,'2026-10-03T00:00:00Z - 2026-10-03T00:00:00Z'),"$lang duplicate timestamp");
+    $key=array_key_first($result['metric_provenance']);
+    $saved['result']['metric_provenance'][$key]['period']['start']='2026-09-01T00:00:00Z';
+    $text=PdfUnicodeText::extract(Pdf::render($saved,$lang));
+    verifyLink(str_contains($text,'2026-09-01T00:00:00Z - 2026-10-03T00:00:00Z'),"$lang distinct period lost");
+}
+echo "PASS Backlinks shared and distinct report periods EN RU UA\n";

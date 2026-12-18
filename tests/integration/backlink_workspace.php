@@ -60,10 +60,21 @@ try {
     $post('/cookie',['cookie'=>['name'=>session_name(),'value'=>$sid,'path'=>'/','httpOnly'=>true]]);
     require_once __DIR__.'/../backlink_chain.php';
     $ids=[];
+    $mobile=static function(bool $enabled)use($post,$engine):void{
+        if($engine!=='chrome')return;
+        $post('/goog/cdp/execute',['cmd'=>$enabled?'Emulation.setDeviceMetricsOverride':'Emulation.clearDeviceMetricsOverride',
+            'params'=>$enabled?['width'=>390,'height'=>844,'deviceScaleFactor'=>2,'mobile'=>true]:(object)[]]);
+    };
+    $checkWidth=static function(string $case)use($js):void{
+        $bounds=$js('const el=document.getElementById("service-content");return [innerWidth,document.documentElement.scrollWidth,el.clientWidth,el.scrollWidth]');
+        checkPage($bounds[0]===390&&$bounds[1]<=391&&$bounds[2]>0&&$bounds[3]<=$bounds[2]+1,$case.' overflow '.json_encode($bounds));
+    };
     foreach(['en'=>'Matching topics','ru'=>'Темы совпадают','ua'=>'Теми збігаються'] as $lang=>$label)
     foreach(['mixed','unknown','corrected','changed','partialHistory','again','flags','reviewed','patternHit','patternFixed','patternUnknown','press','pressFixed','pressUnknown','combined','resolved','sampled'] as $name){
         $case=(linkCases()+historyCases()+qualityCases()+patternCases()+publicationCases()+chainCases())[$name];
         $before=$reports();
+        $narrow=$engine==="chrome"&&isset(chainCases()[$name]);
+        if($narrow)$mobile(true);
         $url=BASE.'/analysis-workspace?project_id='.$f->projects[0].'&lang='.$lang;
         $post('/url',['url'=>$url]);
         $click('#service-workbench > details > summary');
@@ -84,6 +95,7 @@ try {
         until(fn()=>$js('return !document.getElementById("service-permalink").hidden && document.getElementById("service-form").getAttribute("aria-busy")==="false"'));
         $link=$js('return document.getElementById("service-permalink").href');
         checkPage(str_starts_with($link,BASE.'/analysis-workspace?'),'unexpected report link');
+        if($narrow)$checkWidth("$lang $name live");
         parse_str(parse_url($link,PHP_URL_QUERY),$query);
         $id=(int)$query['service_report_id'];
         checkPage($id>0 && !isset($ids[$id]) && $reports()===$before+1,'expected exactly one new report');
@@ -91,6 +103,10 @@ try {
         foreach(['live','saved'] as $stage){
             if($stage==='saved')$post('/url',['url'=>$link]);
             $text=$js('return document.getElementById("service-content").textContent');
+            if($narrow&&$stage==="saved"){
+                $js('document.querySelector("#service-workbench > details").open=true');
+                $checkWidth("$lang $name saved");
+            }
             if(isset(chainCases()[$name])){
                 checkChainText($text,$case[1],$lang);
             }elseif(isset(publicationCases()[$name])){
@@ -114,8 +130,9 @@ try {
                 if($case[1]!==null)checkPage(str_contains($text,$lost.': '.$case[1]),"$lang $stage lost");
             }else checkPage(str_contains($text,' · F03')&&str_contains($text,$label.': '.$case[2]),"$lang $name $stage missing topic result");
         }
+        if($narrow)$mobile(false);
     }
-    $result="PASS Backlinks 51 Chrome reports, EN RU UA, live and reopened\n";
+    $result="PASS Backlinks 51 $engine reports, EN RU UA, live and reopened".($engine==="chrome"?", 9 at 390 px":"")."\n";
 } catch (Throwable $e) {
     if (isset($js)) {
         try {fwrite(STDERR,json_encode($js('return [location.pathname,innerWidth,document.documentElement.scrollWidth,document.activeElement.id,Array.from(document.querySelectorAll("#service-form :invalid")).map(e=>e.id),document.getElementById("service-message")?.textContent?.slice(0,100)]')).PHP_EOL);} catch (Throwable) {}

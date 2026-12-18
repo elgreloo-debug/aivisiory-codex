@@ -64,3 +64,15 @@ foreach(['en','ru','uk','ua'] as $lang){
 $pages=0;
 foreach($manifest as $key=>$expected)$pages+=inspectCatalog("$dir/$key.pdf",explode('-',$key)[0],$expected);
 echo 'PASS PDF catalog '.count($manifest)." exports, $pages pages, tagged order, bounds, localized footers and content\n";
+
+foreach(['en'=>'Canonical conflicts','ru'=>'Конфликт canonical','uk'=>'Конфлікт canonical'] as $lang=>$title){
+    $text=pdfRead('pdftotext',"$dir/$lang-page_seo.pdf");
+    pdfCheck(str_contains($text,$title)&&!str_contains($text,'CANONICAL_CONFLICT'),"canonical $lang");
+    foreach(\AIVisiory\Audit\RuleBook::codes() as $code){
+        $name=\AIVisiory\ServiceWorkbench\PdfText::checkTitle($code,$lang);
+        pdfCheck($name!==''&&$name!==$code,"$code $lang");
+    }
+    foreach(['A01','F04','LEGACY_UNKNOWN'] as $code)
+        pdfCheck(\AIVisiory\ServiceWorkbench\PdfText::checkTitle($code,$lang)===$code,"missing $code");
+}
+echo "PASS localized PDF audit titles and unknown code fallback\n";

@@ -2,8 +2,21 @@
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/MetricText.php';
+require_once __DIR__."/../Audit/SchemaAudit.php";
+require_once __DIR__."/../Audit/RuleBook.php";
 /** Human-readable summaries; full immutable evidence remains in the report/export. */
 final class PdfText {
+ public static function checkTitle(string $code,string $lang):string{
+  static $known=null;
+  $known??=array_fill_keys(\AIVisiory\Audit\RuleBook::codes(),true);
+  if(!isset($known[$code]))return $code;
+  if($code==='SCHEMA_SYNTAX')return match($lang){
+   'ru'=>'Синтаксис структурированных данных',
+   'uk','ua'=>'Синтаксис структурованих даних',
+   default=>'Structured data syntax'
+  };
+  return \AIVisiory\Audit\RuleBook::rule($code,$lang)['title'];
+ }
  public static function source(string $source,string $lang):string{
   $html=str_contains($source,'HTML');return match($lang){'ru'=>$html?'Предоставленный HTML; внешний источник не проверен':'Предоставленные данные; внешний источник не проверен','uk','ua'=>$html?'Наданий HTML; зовнішнє джерело не перевірено':'Надані дані; зовнішнє джерело не перевірено',default=>$html?'Supplied HTML; source not independently verified':'Supplied data; source not independently verified'};
  }
