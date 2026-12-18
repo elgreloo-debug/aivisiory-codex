@@ -5,6 +5,12 @@ permissions:
   contents: read
 jobs:
   dashboard:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      UI_ENGINE: ${{ matrix.engine }}
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     services:
@@ -26,7 +32,7 @@ jobs:
         with:
           php-version: '8.3'
           extensions: pdo_mysql, mbstring, dom, curl
-      - name: Check dashboard on MySQL and Chrome
+      - name: Check dashboard and service forms on MySQL
         env:
           AIVISIORY_ENV: test
           AIVISIORY_DISPOSABLE_DB: 'YES'
@@ -43,6 +49,9 @@ jobs:
           npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/ui" playwright-core@1.56.1 axe-core@4.10.3
           export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
           export CHROME_BIN="$(command -v google-chrome)"
+          if [[ "$UI_ENGINE" != chromium ]]; then
+            "$RUNNER_TEMP/ui/node_modules/.bin/playwright-core" install --with-deps "$UI_ENGINE"
+          fi
           export DASHBOARD_ADDRESS=127.0.0.1:8123
           sessions=$(mktemp -d)
           php -d session.save_path="$sessions" -S "$DASHBOARD_ADDRESS" -t public scripts/dev_router.php > "$RUNNER_TEMP/dashboard.log" 2>&1 &

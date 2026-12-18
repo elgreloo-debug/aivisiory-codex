@@ -1,11 +1,14 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright-core');
+const engines=require("playwright-core");
+const engine=process.env.UI_ENGINE||"chromium";
+assert.ok(["chromium","firefox","webkit"].includes(engine));
 const {SID,PROJECT,DASHBOARD_ADDRESS}=process.env;
 assert.equal(DASHBOARD_ADDRESS,'127.0.0.1:8123');
 const base='http://'+DASHBOARD_ADDRESS;
 (async()=>{
- const browser=await chromium.launch({executablePath:process.env.CHROME_BIN});
+ const browser=await engines[engine].launch(engine==="chromium"?{executablePath:process.env.CHROME_BIN}:{});
+ console.log("BROWSER",engine,browser.version());
  try{
   const issues=new Set();
   const p=await browser.newPage();p.setDefaultTimeout(6000);
