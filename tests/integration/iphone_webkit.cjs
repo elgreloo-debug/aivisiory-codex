@@ -17,6 +17,8 @@ async function run(){
     await ctx.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
     const page=await ctx.newPage();
     page.setDefaultTimeout(8000);
+    page.on("pageerror",e=>console.log("WebKit error",e.name,e.message.slice(0,120)));
+    page.on("console",m=>{if(m.text().startsWith("event:"))console.log(m.text())});
     await page.goto(origin+'/aivisiory/login?lang=ru');
     await page.fill('[name=email]',user.email);
     await page.fill('[name=password]',user.password);
@@ -32,12 +34,17 @@ async function run(){
       const field=page.locator('#service-data');
       const submit=page.locator('#service-run');
       await field.fill('{');
+      await field.blur();
+      await expect(field).toHaveValue("{");
+      await page.evaluate(()=>{for(const type of ["invalid","submit","click","change","touchend"])document.addEventListener(type,e=>console.log("event:",type,e.target.id),true)});
       await submit.tap();
       await expect(field).toHaveAttribute('aria-invalid','true');
       await expect(page.locator('#service-message[role=alert]')).toHaveText(/\S/);
       assert.equal(await count(),total);
       const data=JSON.stringify({history:[{date:'2026-01-01',value:100},{date:'2026-01-02',value:80}]});
       await field.fill(data);
+      await field.blur();
+      await expect(field).not.toHaveAttribute("aria-invalid","true");
       await ctx.setOffline(true);
       try{
         await submit.tap();
@@ -62,6 +69,7 @@ async function run(){
       console.log('PASS WebKit iPhone 13 profile',lang,'invalid JSON, simulated offline, retry, save, reopen');
     }
   }finally{
+    if(browser){const p=browser.contexts()[0]?.pages()[0];if(p)await p.evaluate(()=>({path:location.pathname,focus:document.activeElement.id,state:document.querySelector("#service-message")?.getAttribute("role"),invalid:[...document.querySelectorAll("#service-form :invalid")].map(el=>el.id)})).then(console.log).catch(()=>{});}
     fixture.stdin.end('stop\n');
     if(browser)await browser.close();
     assert.equal(await ended,0);
