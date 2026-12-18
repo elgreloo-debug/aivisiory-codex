@@ -43,6 +43,9 @@ jobs:
           set -eu
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
           command -v pdftotext || sudo apt-get install -y poppler-utils
+          php tests/graph33.php
+          php tests/p0_services_20261106.php
+          command -v pdftotext || sudo apt-get install -y poppler-utils
           npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/ui" playwright-core@1.56.1 axe-core@4.10.3
           export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
           export CHROME_BIN="$(command -v google-chrome)"

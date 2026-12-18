@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Seo;
+require_once __DIR__.'/GraphAdvice.php';
 require_once __DIR__.'/CrawlCaptureText.php';
 require_once __DIR__.'/ResponseChain.php';
 require_once __DIR__.'/MetadataFactorPresentation.php';
@@ -22,7 +23,7 @@ final class FactorPresentation {
   static $html=null;$html??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/html_factor_display_20261105.json'),true,512,JSON_THROW_ON_ERROR);
   static $graph=null;$graph??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/site_graph_display_20261105.json'),true,512,JSON_THROW_ON_ERROR);$graphLimits=[];foreach($graph as $id=>$locales)$graphLimits[$id]=$locales[$lang];
   static $dates=null;$dates??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/modified_date_display_20261110.json'),true,32,JSON_THROW_ON_ERROR);
-  return ['robotsCapture'=>RobotsCaptureText::dictionary($lang),'address'=>UrlFactorText::dictionary($lang),'html_modified_dates'=>$dates[$lang],'site_graph'=>['limitations'=>$graphLimits,'recommendations'=>$recommendations],'html_local'=>$html[$lang],'html_schema'=>$schema[$lang],'limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
+  return ['robotsCapture'=>RobotsCaptureText::dictionary($lang),'address'=>UrlFactorText::dictionary($lang),'html_modified_dates'=>$dates[$lang],'site_graph'=>['advice'=>GraphAdvice::dictionary($lang),'limitations'=>$graphLimits,'recommendations'=>$recommendations],'html_local'=>$html[$lang],'html_schema'=>$schema[$lang],'limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
  }
  public static function check(array $check,string $lang):array {
   if(($check['evidence']['measurement_version']??null)===ResponseChain::VERSION)return ResponseChain::display($check,$lang);
@@ -95,7 +96,7 @@ final class FactorPresentation {
   if(($check['evidence']['measurement_version']??null)==='site-graph-20261105'){
    static $graph=null;$graph??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/site_graph_display_20261105.json'),true,512,JSON_THROW_ON_ERROR);
    $locale=$lang==='ua'?'uk':$lang;if(!in_array($locale,['en','ru','uk'],true))$locale='en';
-   if(isset($graph[$id][$locale],$dictionary['states'][$status])){$check['limitation']=$graph[$id][$locale];$check['recommendation']=$dictionary['recommendations'][$status];$check['display_status']=$dictionary['states'][$status];}return $check;
+   if(isset($graph[$id][$locale],$dictionary['states'][$status])){$check['limitation']=$graph[$id][$locale];$check['recommendation']=$dictionary['site_graph']['advice'][$id][$status]??$dictionary['recommendations'][$status];$check['display_status']=$dictionary['states'][$status];}return $check;
   }
   if(!isset($dictionary['limitations'][$id],$dictionary['states'][$status]))return $check;
   $check['limitation']=$dictionary['limitations'][$id];$check['recommendation']=$dictionary['recommendations'][$status];$check['display_status']=$dictionary['states'][$status];

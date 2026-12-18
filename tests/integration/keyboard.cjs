@@ -37,7 +37,12 @@ const base='http://'+DASHBOARD_ADDRESS;
       .filter(n=>n.getClientRects().length&&!n.disabled&&n.tabIndex>=0).map(n=>n.id));
      assert.ok(fields.includes('service-data')&&fields.at(-1)==='service-run');
      for(const field of fields){
+      // Native date controls expose multiple segments under one DOM focus target.
+      const previous=await p.evaluate(()=>[document.activeElement.id,document.activeElement.type]);
       await p.keyboard.press(tab);
+      if(["date","datetime-local","time"].includes(previous[1])){
+       for(let step=0;step<8&&await active()===previous[0];step++)await p.keyboard.press(tab);
+      }
       assert.equal(await active(),field,lang+'/'+id+'/'+k+' expected '+field);
       const visible=await p.evaluate(()=>{
        const n=document.activeElement,s=getComputedStyle(n);
@@ -55,5 +60,49 @@ const base='http://'+DASHBOARD_ADDRESS;
   console.log('FINDINGS',[...issues].join(','));
   assert.equal(issues.size,0);
   assert.equal(checked,138);
+  const [cases,texts]=JSON.parse(process.env.GRAPH33);
+  const seen=new Set();
+  const compact=s=>s.replace(/[\s\u00ad]/gu,'');
+  for(const lang of ['en','ru','ua']){
+   for(const [name,graph] of Object.entries(cases)){
+    await p.goto(base+'/aivisiory/analysis-workspace?project_id='+PROJECT+'&lang='+lang);
+    const details=p.locator('#service-workbench > details').first();
+    if(!await details.evaluate(n=>n.open))await details.locator('summary').first().press('Enter');
+    await p.selectOption('#service-select','technical_seo');
+    await p.selectOption('#service-input-branch','2');
+    if(!await p.locator('#service-data').isVisible())await p.locator('#service-data-label').press('Enter');
+    await p.fill('#service-data',JSON.stringify({site_graph:graph}));
+    await p.locator('#service-data').blur();
+    await p.locator('#service-run').press('Enter');
+    const link=p.locator('#service-permalink');
+    await link.waitFor({state:'visible'});
+    const href=await link.evaluate(n=>n.href);
+    assert.ok(!seen.has(href)); seen.add(href);
+    const pdf=await p.locator('#service-pdf').evaluate(n=>n.href);
+    assert.equal(new URL(pdf).origin,base);
+    const res=await p.request.get(pdf,{maxRedirects:0});
+    assert.equal(res.status(),200);
+    const extracted=require('node:child_process').execFileSync('pdftotext',['-','-'],{input:await res.body(),encoding:'utf8'});
+    await res.dispose();
+    for(const stage of ['live','reopened']){
+     if(stage==='reopened')await p.goto(href);
+     const articles=p.locator('#service-content .evidence-item');
+     for(const [id,advice] of Object.entries(texts[lang])){
+      const conditional=['A19','E06','A30','B20'].includes(id);
+      const status=name==='empty'||(conditional&&name==='open')?'NOT_MEASURED':
+       conditional&&name==='base'?'NEEDS_REVIEW':'OBSERVED';
+      const row=articles.filter({has:p.locator('h5',{hasText:new RegExp('^'+id+'$')})});
+      assert.equal(await row.count(),1,id+' '+stage);
+      assert.ok((await row.innerText()).includes(advice[status]),id+' '+name+' '+stage);
+      assert.ok(compact(extracted).includes(compact(advice[status])),id+' PDF');
+      const data=JSON.parse(await row.locator('pre').textContent());
+      assert.equal(data.observed_at,graph.observed_at);
+      if(id==='E07'&&name!=='empty')assert.equal(data.shortest_depth_by_url[graph.root+'b'],name==='fixed'?1:2);
+     }
+    }
+    console.log('GRAPH',lang,name,'PASS');
+   }
+  }
+  assert.equal(issues.size,0);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

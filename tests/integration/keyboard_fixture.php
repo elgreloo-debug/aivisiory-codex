@@ -9,7 +9,13 @@ use AIVisiory\Security\Security;
 $f=new LargeDatasetFixture();
 $db=$f->db;
 try{
-    $url="https://large.example/new";
+    require_once __DIR__."/../support/Graph33.php";
+    require_once __DIR__."/../../src/Seo/GraphAdvice.php";
+    $texts=[];
+    foreach(["en","ru","ua"] as $lang)$texts[$lang]=AIVisiory\Seo\GraphAdvice::dictionary($lang);
+    putenv("GRAPH33=".json_encode([graph33(),$texts],JSON_THROW_ON_ERROR));
+    $db->prepare("UPDATE projects SET hostname=? WHERE id=? AND tenant_id=?")->execute(["example.org",$f->projects[0],$f->tenant]);
+    $url="https://example.org/page";
     $db->prepare("INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)")->execute([$f->tenant,$f->projects[0],$url,hash("sha256",$url,true)]);
     ob_start();
     session_start(Security::sessionOptions(false));
@@ -22,6 +28,7 @@ try{
     if($exit!==0)throw new RuntimeException('browser checks');
 }finally{
     if(session_id()!==''){session_start(Security::sessionOptions(false));$_SESSION=[];session_destroy();}
+    $db->prepare("DELETE FROM service_runs WHERE tenant_id=?")->execute([$f->tenant]);
     $db->prepare("DELETE FROM project_urls WHERE tenant_id=?")->execute([$f->tenant]);
     $f->cleanup();
 }
