@@ -1,0 +1,49 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright-core');
+const {SID,PROJECT,DASHBOARD_ADDRESS}=process.env;
+assert.equal(DASHBOARD_ADDRESS,'127.0.0.1:8123');
+const base='http://'+DASHBOARD_ADDRESS;
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROME_BIN});
+ try{
+  const p=await browser.newPage();
+  await p.context().addCookies([{name:'PHPSESSID',value:SID,url:base}]);
+  await p.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
+  await p.addInitScript({path:require.resolve('axe-core/axe.min.js')});
+  const issues=new Set();
+  for(const lang of ['en','ru','ua'])for(const width of [360,1280]){
+   await p.setViewportSize({width,height:840});
+   for(const route of ['dashboard','analysis-workspace']){
+    await p.goto(base+'/aivisiory/'+route+'?project_id='+PROJECT+'&lang='+lang,{waitUntil:'networkidle'});
+    assert.equal(await p.locator('html').getAttribute('lang'),lang==='ua'?'uk':lang);
+    const audit=async state=>{
+     const result=await p.evaluate(async()=>{
+      const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
+      return {failed:r.violations.flatMap(v=>v.nodes.map(n=>v.id+' '+n.target.join(' '))),passed:r.passes.length};
+     });
+     assert.ok(result.passed>5);
+     for(const issue of result.failed)issues.add(route+' '+issue);
+     console.log('AUDIT',route,state,lang,width,result.passed,result.failed.length);
+    };
+    if(route==='dashboard'){await p.locator('main').first().waitFor();await audit('loaded');continue;}
+    const summary=p.locator('#service-workbench > details > summary').first();
+    if(!await p.locator('#service-workbench > details').evaluate(el=>el.open)){
+     await summary.focus();await p.keyboard.press('Enter');
+    }
+    for(const service of ['backlinks','decline_detection']){
+     await p.selectOption('#service-select',service);
+     await p.fill('#service-data','{');
+     await p.locator('#service-run').focus();await p.keyboard.press('Enter');
+     await p.locator('#service-message[role=alert]').waitFor({timeout:4000});
+     const msg=await p.locator('#service-message').innerText();
+     assert.ok(msg.trim()&&!/^[A-Z_]+$/.test(msg));
+     await audit(service);
+    }
+   }
+  }
+  console.log('VIOLATIONS',issues.size);
+  for(const issue of issues)console.log('AXE',issue);
+  assert.equal(issues.size,0);
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
