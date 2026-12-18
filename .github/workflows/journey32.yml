@@ -14,7 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         engine: [chromium, firefox, webkit]
+        language: [en, ru, ua]
     env:
+      LANG32: ${{ matrix.language }}
       UI_ENGINE: ${{ matrix.engine }}
       EXTRA_ONLY: ${{ inputs.extra_only }}
     runs-on: ubuntu-24.04
@@ -61,4 +63,4 @@ jobs:
           web=$!
           trap 'kill "$web" 2>/dev/null || true' EXIT
           curl --retry 5 --retry-connrefused -sS -o /dev/null "http://$DASHBOARD_ADDRESS/aivisiory/login"
-          for lang in en ru ua; do LANG32="$lang" timeout 300s php -d session.save_path="$sessions" tests/integration/journey32.php; done
+          timeout 480s php -d session.save_path="$sessions" tests/integration/journey32.php

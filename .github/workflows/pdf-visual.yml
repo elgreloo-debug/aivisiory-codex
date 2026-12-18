@@ -21,6 +21,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           root="$RUNNER_TEMP/pdf-review"
           mkdir -p "$root/catalog" "$root/extra"
+          php tests/pdf_tail32.php
           php tests/pdf_catalog_order.php "$root/catalog"
           php tests/pdf_other_modes.php "$root/extra"
           php tests/pdf_visible_words.php "$root/catalog" > "$root/catalog.txt"

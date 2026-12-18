@@ -79,7 +79,17 @@ const base='http://'+DASHBOARD_ADDRESS;
     await audit('saved');
     assert.ok(await heading.evaluate(n=>document.activeElement===n),'missing keyboard focus on report');
     const tab=engine==='webkit'?'Alt+Tab':'Tab';
-    await link.focus();
+    const jump=p.locator('#service-jump');
+    const verifyJump=async()=>{
+     const title=await heading.innerText();
+     assert.equal(await p.getByRole('region',{name:title,exact:true}).count(),1);
+     await p.keyboard.press(tab);
+     assert.ok(await jump.evaluate(n=>n===document.activeElement&&n.matches(':focus-visible')));
+     assert.ok((await jump.innerText()).includes('PDF'));
+     await p.keyboard.press('Enter');
+     assert.equal(await p.evaluate(()=>document.activeElement.id),'service-permalink');
+    };
+    await verifyJump();
     for(const key of ['service-pdf','service-csv']){
      await p.keyboard.press(tab);
      assert.equal(await p.evaluate(()=>document.activeElement.id),key);
@@ -102,6 +112,8 @@ const base='http://'+DASHBOARD_ADDRESS;
     await p.goto(href);
     assert.ok((await heading.textContent()).includes('#'+number));
     await audit('reopened');
+    await heading.focus();
+    await verifyJump();
     console.log('PASS',lang,name,bytes.length);
    }catch(e){
     console.log('FAIL',lang,name,e.message.slice(0,300),await p.evaluate(()=>[...document.querySelectorAll('#service-form :invalid')].map(n=>n.id)));

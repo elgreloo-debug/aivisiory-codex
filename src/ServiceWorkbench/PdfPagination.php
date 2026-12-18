@@ -33,6 +33,31 @@ final class PdfPagination {
    while($end>$start+1&&trim($lines[$end-1])==='')$end--;
    $pages[]=array_slice($lines,$start,$end-$start);$pageGroups[]=array_slice($groups,$start,$end-$start);
   }
+  // Rebalance only the last pair. Never introduce another break inside a paragraph.
+  $last=count($pages)-1;
+  if($last>0&&$capacity>=20&&count($pages[$last])<8){
+   $prev=$last-1;
+   $ids=$pageGroups[$prev];
+   $tail=count($pages[$last]);
+   $count=count($ids);
+   if(end($ids)!==$pageGroups[$last][0]){
+    $context=0;
+    $cut=null;
+    for($i=0;$i<$count;$i++){
+     $nonempty=trim($pages[$prev][$i])!=='';
+     $remaining=$count-$i+$tail;
+     if($context===0&&$i>=intdiv($capacity,2)&&$nonempty&&$ids[$i]!==$ids[$i-1]
+        &&$remaining>=8&&$remaining<=$capacity)$cut=$i;
+     if($nonempty)$context=max(0,$context-1);
+     if(($ids[$i+1]??null)!==$ids[$i])$context=max($context,$keep[$ids[$i]]??0);
+    }
+    if($cut!==null){
+     $pages[$last]=array_merge(array_splice($pages[$prev],$cut),$pages[$last]);
+     $pageGroups[$last]=array_merge(array_splice($pageGroups[$prev],$cut),$pageGroups[$last]);
+     while(trim(end($pages[$prev]))===''){array_pop($pages[$prev]);array_pop($pageGroups[$prev]);}
+    }
+   }
+  }
   return [$pages,$pageGroups];
  }
 }
