@@ -134,7 +134,7 @@ final class Executor {
   foreach($detail['suggestions']??[] as $r){$evidence=$r+['provider'=>$detail['provider']??null,'model'=>$detail['model']??null];if(is_array($detail['groq_import_receipt']??null))$evidence['import_receipt']=$detail['groq_import_receipt'];$signal('IMPORTED_AI_SUGGESTION',$evidence);}
   foreach($signals as $i=>$c){$generated=\AIVisiory\Audit\DiagnosticReport::recommendationsForChecks([$c],$context['url']??'',$project,$lang,$version,hash('sha256',\AIVisiory\Serialization\Json::encode([$service,$i,$c],JSON_THROW_ON_ERROR)),$now);foreach($generated as $rec){$rec=RecommendationPolicy::apply($rec,$c,$lang);if($service==='decline_detection'&&$c['code']==='SERVICE_OPPORTUNITY')$rec=DeclineRecommendations::apply($rec,$c['evidence'],$lang);$rec['url']=isset($data['html'])?($context['url']??null):null;if($c['code']==='IMPORTED_AI_SUGGESTION'){$rec['problem']=$c['evidence']['problem'];$rec['suggested_code_or_content']=$c['evidence']['suggested_content'];}$recommendations[]=$rec;}}$checks=array_merge($checks,$signals);
   foreach($recommendations as &$r)$r['service']=$definition['parent_id']??$service;unset($r);usort($recommendations,static fn($a,$b)=>strcmp($a['priority'],$b['priority'])?:strcmp($a['recommendation_id'],$b['recommendation_id']));
-  if(isset($detail['link_response_analysis'])){$metrics['checks']=count($checks);$metrics['issues']=count($recommendations);}
+  if(isset($metrics["checks"],$metrics["issues"])){$metrics['checks']=count($checks);$metrics['issues']=count($recommendations);}
   $provenance=MetricContract::build($metrics,$detail,$data,$source,$analyzedAt);
   if(isset($detail['backlink_scope']))foreach(array_keys($provenance) as $name)
    $provenance[$name]['sample_scope']['backlinks']=$detail['backlink_scope'];

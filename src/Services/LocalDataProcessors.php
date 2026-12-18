@@ -86,6 +86,16 @@ final class LocalDataProcessors {
     foreach(['clicks','impressions','position'] as $key){if(!array_key_exists($key,$row))throw new \InvalidArgumentException('INVALID_GSC_METRICS');}
     $clicks=self::countMetric($row['clicks']);$impressions=self::countMetric($row['impressions']);$position=self::numeric($row['position']);
     if($clicks>$impressions||$position<1||$position>1000||($impressions===0.0&&$clicks!==0.0))throw new \InvalidArgumentException('INVALID_GSC_METRICS');
+    // Preserve the dimensions that distinguish two rows for the same query.
+    $segment=[];
+    foreach(['date','url','device','country'] as $key){
+     if(!isset($row[$key]))continue;
+     $segment[$key]=match($key){
+      'date'=>$date,
+      'url'=>\AIVisiory\ServiceWorkbench\Input::url($row[$key]),
+      default=>\AIVisiory\ServiceWorkbench\Input::text($row[$key],64)
+     };
+    }
     $fingerprint=json_encode([mb_strtolower(trim($row['query']),'UTF-8'),$clicks,$impressions,$position,$row['url']??null,$row['device']??null,$row['country']??null,$row['date']??null],JSON_THROW_ON_ERROR);
     if(isset($seen[$fingerprint]))throw new \InvalidArgumentException('DUPLICATE_GSC_METRIC');$seen[$fingerprint]=true;
     $ctr=$impressions>0?$clicks/$impressions:0;
@@ -99,7 +109,7 @@ final class LocalDataProcessors {
     $ctrInterval=['lower_percent'=>round(max(0,$center-$half)*100,3),'upper_percent'=>round(min(1,$center+$half)*100,3),'method'=>'WILSON_95_DESCRIPTIVE'];
    }
     $match=$service==='ctr_opportunities'?($impressions>=100&&$position<=10&&$ctr<0.03):($impressions>=50&&$position>=4&&$position<=20);
-    if($match)$opportunities[]=['query'=>$row['query'],'clicks'=>$clicks,'impressions'=>$impressions,'position'=>$position,'ctr_percent'=>round($ctr*100,2),'ctr_interval'=>$ctrInterval,'source_index'=>$i,'priority_score'=>round($impressions*($service==='ctr_opportunities'?(0.03-$ctr):1/$position),3)];
+    if($match)$opportunities[]=$segment+['query'=>$row['query'],'clicks'=>$clicks,'impressions'=>$impressions,'position'=>$position,'ctr_percent'=>round($ctr*100,2),'ctr_interval'=>$ctrInterval,'source_index'=>$i,'priority_score'=>round($impressions*($service==='ctr_opportunities'?(0.03-$ctr):1/$position),3)];
    }
    usort($opportunities,static fn($a,$b)=>($b['priority_score']<=>$a['priority_score'])?:($a['source_index']<=>$b['source_index']));
    $suppressed=$quality['recommendations_suppressed']?$opportunities:[];

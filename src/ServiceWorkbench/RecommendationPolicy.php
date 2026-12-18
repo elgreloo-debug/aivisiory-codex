@@ -34,6 +34,39 @@ final class RecommendationPolicy {
     default=>[['Review the named observations, source, units and period.','Test the factor-specific change while retaining the baseline evidence.','Collect new evidence from the same source and comparable period; compare the metric and limitations.'],'Repeat this check using the same source and a comparable period. Missing data does not mean resolved.']};
    $rec['implementation_steps']=$steps;$rec['verification_method']=$verify;
   }
+  // Imported evidence cannot establish a defect in a live page or a causal effect.
+  if($check['source']!=='USER_SUPPLIED_HTML'){
+   $locale=match($lang){'ru'=>1,'uk','ua'=>2,default=>0};
+   $rec['expected_outcome']['text']=[
+    'Recheck the supplied observations after the change. They do not establish a cause or guarantee improvement.',
+    'После изменения повторите проверку по тем же показателям. Наблюдения не доказывают причину и не гарантируют улучшения.',
+    'Після зміни повторіть перевірку за тими самими показниками. Спостереження не доводять причину й не гарантують поліпшення.'
+   ][$locale];
+   if($check['code']==='SERVICE_OPPORTUNITY'){
+    $action=match($check['factors'][0]??null){
+     'P01'=>[
+      'Compare the title and snippet with the query. Test one change and compare CTR at similar positions for the same segment.',
+      'Сопоставьте заголовок и сниппет с запросом. Измените один элемент и сравните CTR при близких позициях в том же сегменте.',
+      'Зіставте заголовок і сніпет із запитом. Змініть один елемент і порівняйте CTR за близьких позицій у тому самому сегменті.'
+     ],
+     'P02'=>[
+      'Check which page ranks for the query and whether it meets the search intent. Compare position and impressions in the same segment.',
+      'Проверьте, какая страница показывается по запросу и отвечает ли она намерению пользователя. Сравните позицию и показы в том же сегменте.',
+      'Перевірте, яка сторінка показується за запитом і чи відповідає вона наміру користувача. Порівняйте позицію й покази в тому самому сегменті.'
+     ],
+     'P03'=>[
+      'Verify GA4 event collection with a test conversion before changing the landing page. Separate event counts from sessions with a conversion.',
+      'До изменения страницы проверьте регистрацию события тестовой конверсией в GA4. Считайте отдельно события и сеансы с конверсией.',
+      'До зміни сторінки перевірте реєстрацію події тестовою конверсією в GA4. Рахуйте окремо події та сеанси з конверсією.'
+     ],
+     default=>null
+    };
+    if($action!==null){
+     $rec['recommended_fix']=$action[$locale];
+     $rec['implementation_steps'][1]=$action[$locale];
+    }
+   }
+  }
   // Normalize the producer output to the shared evidence-first contract.
   // Unknown impact, effort, confidence or cost stays explicitly unassessed.
   $rec['business_impact']??=['traffic'=>null,'conversion'=>null,'revenue'=>null,'status'=>'NOT_ESTIMATED'];
