@@ -1,11 +1,11 @@
 {
   "object": "factor/A08",
   "reviewer": "Codex technical review",
-  "sha": "f7df4b8abbcf3ba10cea9552543ec621bb7ebdb6",
+  "sha": "695640431470a8cbe64f4c58042ff8ea5005e99b",
   "ci": {
-    "sha": "f7df4b8abbcf3ba10cea9552543ec621bb7ebdb6",
+    "sha": "695640431470a8cbe64f4c58042ff8ea5005e99b",
     "status": "PASS",
-    "evidence": "verification/job-id-20261218/review.json"
+    "evidence": "verification/local-pack-20261218/review.json"
   },
   "sources": {
     ".github/workflows/decline-pdf.yml": "d0ceceb009942895c2d6ef537881afb45616879c0435a92281a6ba474c8cf0f2",
@@ -14,7 +14,7 @@
     "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
     "public/analysis_workspace.php": "16d059ea1bd1bb87eaaf6aa5761e2c57de8fe315d49ec016a07e24794b1479ae",
     "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
-    "public/assets/js/service-workbench.js": "233967992092672da2751e52397642ae0613a80e0d0192a43aac1830da351ad7",
+    "public/assets/js/service-workbench.js": "9258437e55ca4b90016805f726ec6ef4c0d17b74dc00d5649a06a2a4b62d9120",
     "public/assets/js/session-tabs.js": "939967fc187d897777d476e445cf7e373a1e688c25532b3ebf8c08c8ae399eda",
     "public/login.php": "db13856187be08ef9a9f4a63f03d09cd2b63f731eccf6c07afb455ba5e2847e9",
     "src/Account/SessionTabs.php": "2090ded5fb8e4e10fadf29333c56fb2bdab55a0c48e5ec6cea4c3287f540d159",
@@ -67,7 +67,8 @@
   "evidence": {
     "verification/p0-20261218/acceptance.md": "78142bb9bff7fe16dd31fadb704a02bba59db9a73dda60799abfb99bc6f51f13",
     "verification/p0-20261218/review.json": "c7cc40f688c6fdf9d4f9487566cc94fa5a28ad1755ae469f3e673db86a4db9cc",
-    "verification/job-id-20261218/review.json": "af8c5096e080268377eccb7ce8545c89c81bf1fc85cfe9a91dbc6c99bd624919"
+    "verification/job-id-20261218/review.json": "af8c5096e080268377eccb7ce8545c89c81bf1fc85cfe9a91dbc6c99bd624919",
+    "verification/local-pack-20261218/review.json": "efad374131a70d6a8cfc6432577e77a89e646876b62db93f7eda6e116cdd6420"
   },
   "gates": {
     "specification": {

@@ -1,11 +1,11 @@
 {
   "object": "factor/A01",
   "reviewer": "Codex (technical review, no human attestation)",
-  "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+  "sha": "695640431470a8cbe64f4c58042ff8ea5005e99b",
   "ci": {
-    "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+    "sha": "695640431470a8cbe64f4c58042ff8ea5005e99b",
     "status": "PASS",
-    "evidence": "verification/p0-20261218/review.json"
+    "evidence": "verification/local-pack-20261218/review.json"
   },
   "sources": {
     "config/factor_display_20261103.json": "865b9bcfce105c82985eed4c2adf9b29447fc9cb15102598d0ae2dc9b3a82f82",
@@ -41,7 +41,7 @@
     "src/Seo/FactorReportAssembler.php": "006d645f5d98dae4938da791f43568f8aec13349b3ecbfddd1144695d3a88176",
     "src/Seo/FixVerification.php": "02b6bdc499809bf0508623eeb437b66711debcaa79d0fa22a0e11af7e9413fbf",
     "src/Seo/HtmlSignals.php": "9d02825918f51c2788d41daecfcd3e6a510cc176a89860ff4b475e1c0d2a98e1",
-    "src/Seo/HtmlSnapshotText.php": "a6d50091e762a3f195532c56dcba4617f48eaf6bb2d37a390438da087f0e747c",
+    "src/Seo/HtmlSnapshotText.php": "6ac1b0dc82bd662160e9e64754f5e09472cb88bfd0d516ef3c78a5efd3912d02",
     "src/Seo/HttpCaptureBinding.php": "2dd717e70a4d1385f6884e48e7f547dd997492227920b1dcc30dc94f22161185",
     "src/Seo/HttpFactorEvidence.php": "f8e0e3862c3b3442a853a8885669c72dae6f9daa50f9ffd640ab6dfacac14546",
     "src/Seo/InternationalSeoEvidence.php": "5d4e22eca22aa4bbe0a4879c5f1e4448a8c427846d1e1d017006bc9999fc84a8",
@@ -129,7 +129,8 @@
     "verification/address-return-20261218/review.json": "4e0d72e54e02570c52d13d980000555059f968acc72cd1dc02ce6428aa54700d",
     "verification/robots-return-20261218/review.json": "b7442ff6f092c1c9c43ea352f500d27f75d67e069936234178947cba485979ae",
     "verification/crawl-access-20261218/review.json": "ed97ee6a35a31a1c809dbbebd4d2380a4833b1486396ea328a5e13810829b6e0",
-    "verification/p0-20261218/review.json": "c7cc40f688c6fdf9d4f9487566cc94fa5a28ad1755ae469f3e673db86a4db9cc"
+    "verification/p0-20261218/review.json": "c7cc40f688c6fdf9d4f9487566cc94fa5a28ad1755ae469f3e673db86a4db9cc",
+    "verification/local-pack-20261218/review.json": "efad374131a70d6a8cfc6432577e77a89e646876b62db93f7eda6e116cdd6420"
   },
   "gates": {
     "specification": {

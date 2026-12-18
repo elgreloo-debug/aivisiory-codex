@@ -45,6 +45,23 @@ if($complete){
     }
     echo "PASS local backup evidence and source hashes\n";
 }
+foreach(['imports:million-json'=>['import'],'resilience:faults'=>['worker','wallet']] as $id=>$suites){
+    $entry=$overlay['overrides'][$id]??[];
+    $accepted=($entry['status']??null)==='COMPLETE_LOCAL';
+    if($current[$id][1]!==($accepted?100:0))throw new RuntimeException("Report mismatch $id");
+    if(!$accepted)continue;
+    $proof=json_decode(file_get_contents($root.'/'.$entry['evidence']),true,512,JSON_THROW_ON_ERROR);
+    foreach($suites as $suite){
+        if(($proof['ci'][$suite]['conclusion']??null)!=='success'||empty($proof['checks'][$suite]))
+            throw new RuntimeException("Missing CI results $suite");
+    }
+    if(empty($proof['general'][$id]))throw new RuntimeException("No source hashes $id");
+    foreach($proof['general'][$id] as $file=>$digest){
+        if(!is_file("$root/$file")||!hash_equals($digest,hash_file('sha256',"$root/$file")))
+            throw new RuntimeException("Stale evidence $id $file");
+    }
+    echo "PASS $id CI and source hashes\n";
+}
 if(isset($argv[1])){
     $old=auditRows(file_get_contents($argv[1]));
     foreach($current as $id=>[$previous])if(($old[$id][1]??null)!==$previous)

@@ -1,5 +1,5 @@
 {
-  "version": "local-acceptance-overlay-20261218-v18",
+  "version": "local-acceptance-overlay-20261218-v19",
   "baseline": "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json",
   "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
   "overrides": {
@@ -91,8 +91,11 @@
       "latest_review": "2026-11-17-after-registered-origin-quality-boundaries-chain"
     },
     "resilience:faults": {
-      "evidence": "docs/EXECUTION_QUEUE_RU.md; verification/http-before-write-disconnect-2026-11-16/receipt.json; verification/http-precommit-disconnect-2026-11-16/receipt.json; verification/http-commit-ack-loss-2026-11-16/receipt.json",
-      "scoped_note": "New bounded evidence only;full criterion status remains OPEN and all untested modes/manual/external requirements remain."
+      "status": "COMPLETE_LOCAL",
+      "execution": "LOCAL",
+      "evidence": "verification/local-pack-20261218/review.json",
+      "next_action": "Повторить при изменении условий или исходников.",
+      "previous_evidence": "docs/EXECUTION_QUEUE_RU.md; verification/http-before-write-disconnect-2026-11-16/receipt.json; verification/http-precommit-disconnect-2026-11-16/receipt.json; verification/http-commit-ack-loss-2026-11-16/receipt.json"
     },
     "resilience:observability": {
       "evidence": "docs/EXECUTION_QUEUE_RU.md; verification/local-storage-alerts-2026-11-16/receipt.json",
@@ -204,6 +207,12 @@
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",
       "remaining_full_gate_ru": "ImportedStore/HTMLPDFtextchain, actualclientfile/reopen/reanalysis и actualunlinkedworker подтверждены selectedscope; остаются manualPDFUA и полный факторный смысл/production гейты.",
       "latest_review": "2026-11-17-selected-pdf-visual-compaction-precision"
+    },
+    "imports:million-json": {
+      "status": "COMPLETE_LOCAL",
+      "execution": "LOCAL",
+      "evidence": "verification/local-pack-20261218/review.json",
+      "next_action": "Повторить при изменении условий или исходников."
     }
   },
   "latest_local_scope": "config/local_completion_six_tasks_20261116.json",
