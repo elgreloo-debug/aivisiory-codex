@@ -43,6 +43,7 @@ jobs:
           php tests/backlink_evidence_v280.php
           php tests/backlink_topics.php
           php tests/backlink_history.php
+          php tests/backlink_history_sets.php
           php tests/integration/backlink_topics.php
           chromedriver --port=9515 > "$RUNNER_TEMP/driver.log" 2>&1 &
           driver=$!

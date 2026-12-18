@@ -13,6 +13,7 @@ $f=new LargeDatasetFixture();$db=$f->db;$p=$f->projects[0];$ids=[];
 try{
     $save=static fn($data,$key)=>Store::save($db,$f->tenant,$f->user,$p,'backlinks',$data+['_input_origin'=>'USER_IMPORTED'],$key);
     $cases=linkCases()+historyCases();
+    verifyLink(count($cases)===10,"case identifier collision");
     $input=$cases['mixed'][0];$row=$input['rows'][0];
     foreach([[$row,$row],[['nofollow'=>'false']+$row],[['target_url'=>'https://wrong.example/']+$row],
         [['source_topic'=>[]]+$row],[$row,['target_topic'=>'cars']+$input['rows'][1]]] as $bad){

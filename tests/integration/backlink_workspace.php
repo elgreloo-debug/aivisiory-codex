@@ -61,7 +61,7 @@ try {
     require_once __DIR__.'/../backlink_history.php';
     $ids=[];
     foreach(['en'=>'Matching topics','ru'=>'Темы совпадают','ua'=>'Теми збігаються'] as $lang=>$label)
-    foreach(['mixed','unknown','corrected','changed','partial','again'] as $name){
+    foreach(['mixed','unknown','corrected','changed','partialHistory','again'] as $name){
         $case=(linkCases()+historyCases())[$name];
         $before=$reports();
         $url=BASE.'/analysis-workspace?project_id='.$f->projects[0].'&lang='.$lang;

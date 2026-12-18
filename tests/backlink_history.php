@@ -17,7 +17,7 @@ function historyCases():array{
     $empty['rows']=[];
     $unequal['observed_at']='2026-10-04T12:00:00Z';
     $again['rows']=array_reverse($input['link_history']['previous']['rows']);
-    return ['changed'=>[$input,2,2,1],'empty'=>[$empty,3,0,-1],'partial'=>[$partial,null,null,null],
+    return ['changed'=>[$input,2,2,1],'empty'=>[$empty,3,0,-1],'partialHistory'=>[$partial,null,null,null],
         'unequal'=>[$unequal,2,2,null],'again'=>[$again,0,0,-1]];
 }
 function checkHistoryLinks(array $saved,array $case,bool $render=true):void{
