@@ -1,0 +1,13 @@
+{
+  "input": {
+    "root": "https://example.org/",
+    "observed_at": "2026-11-06T12:00:00Z",
+    "inventory_complete": false,
+    "pages": [{"url":"https://example.org/"},{"url":"https://example.org/a"}],
+    "edges": [
+      {"from":"https://example.org/","to":"https://example.org/a"},
+      {"from":"https://example.org/","to":"https://example.org/a"},
+      {"from":"https://example.org/a","to":"https://example.org/b"}
+    ]
+  }
+}
