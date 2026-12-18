@@ -14,16 +14,17 @@
     "verification/pdf-titles-mobile-20261218/review.json": "29a8dd095714ec3dd7df8b28e335318babb50619b5b9a09a57a445d62d433c90",
     "verification/pdf-browser-batch-20261218/review.json": "8c0fcefea16e0101d115cb96c4272c2eb203dbfdf65c859cab2b23ece2034018",
     "verification/save-errors-20261218/review.json": "6f8359ff9d6d0ed86bf5f4f54abda0c72e9f4a816f38137dc12488609b108163",
-    "verification/address-return-20261218/review.json": "4e0d72e54e02570c52d13d980000555059f968acc72cd1dc02ce6428aa54700d"
+    "verification/address-return-20261218/review.json": "4e0d72e54e02570c52d13d980000555059f968acc72cd1dc02ce6428aa54700d",
+    "verification/robots-return-20261218/review.json": "b7442ff6f092c1c9c43ea352f500d27f75d67e069936234178947cba485979ae"
   },
   "sources": {
     ".github/workflows/offline-audit-regression.yml": "ffc7f0e73725790878d7d919566072c74f15a1a4c0191700feaae75f1fb674e3",
     "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
     "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
     "docs/DECLINE_CANONICAL_CONTRACT_RU.md": "9abfa32d750d54450d4624331484ade8f9912a50b12e41a6742b12c7b3ed5289",
-    "public/analysis_workspace.php": "25dba692f15e347cc539ded5e8914f7d913659c1a5c66cfd0a39b946dc4cb4af",
+    "public/analysis_workspace.php": "14c9fae4dd0ba0d1085bfd019480549d518a14413faef7351fd9907eaa420a3f",
     "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
-    "public/assets/js/service-workbench.js": "a88dd4098bb00a3f7175a35ea8d6b7a9a56686248776929a3b9e2b2e5ae7bfab",
+    "public/assets/js/service-workbench.js": "da7231fc87785609e1abfb52493627953fb1cd1b902526c94e91efafd1628959",
     "src/Audit/DiagnosticReport.php": "5bb569e2683cd94b19e7599faee4e0d9dbfb6b47d8dd0aa4777e0298c8e0c7f4",
     "src/Db.php": "d4906ec42f10cf1e404ac0449fdc89e720bcdbf92bad7425d6cbd405214e84b0",
     "src/HistoryNumberPrecision.php": "4d43d47c13929f3bd2b39517faa154441eb4638dea7511f0b5c680a2b73b086b",
@@ -73,16 +74,16 @@
     "tests/selenium_decline_source.py": "7dc63dcf729b05dbea664940b79224358f5de4bbeecb45f4f061d4b8650cc16e",
     "tests/browser_decline_source_form_20261117.py": "eb69cddfbf3dd0e7c867e76adc16905625d8850079c99d6e080eca368a345017",
     "tests/browser_decline_source_builder_20261117.py": "4168cc47e1b7d38ff588f489ca8b05b07af85a2e38772f844640fea60dce3ad1",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "5dc459298e7d9aa4384ce9c822a495d1d0b170f6e3a0dd23e31663ad58dfc005",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "ebb00bb2c90f6ae51109f18a32ddc85528fd3901d6e3e093a9600ea3177116e9",
     "public/assets/js/pending-request.js": "a0dc11121816c85e13c543eb029683e7b137e9cd8dac97b8edf79e8957807820",
     "src/Account/WorkspaceReturn.php": "8906bfc959eaffd3b344461ccc4a0db7aa2a95014b0b4e7b6d9355359936b9f4"
   },
-  "sha": "0e59e0563d6a80438152d450d11df3343bb56ac1",
+  "sha": "df0f1e31f874660a7e0bd3aa01d8d1d27df4d749",
   "reviewer": "Codex (technical review, no human attestation)",
   "ci": {
-    "sha": "0e59e0563d6a80438152d450d11df3343bb56ac1",
+    "sha": "df0f1e31f874660a7e0bd3aa01d8d1d27df4d749",
     "status": "PASS",
-    "evidence": "verification/address-return-20261218/review.json"
+    "evidence": "verification/robots-return-20261218/review.json"
   },
   "gates": {
     "specification": {

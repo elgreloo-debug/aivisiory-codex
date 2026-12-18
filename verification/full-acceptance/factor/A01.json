@@ -1,11 +1,11 @@
 {
   "object": "factor/A01",
   "reviewer": "Codex (technical review, no human attestation)",
-  "sha": "0e59e0563d6a80438152d450d11df3343bb56ac1",
+  "sha": "df0f1e31f874660a7e0bd3aa01d8d1d27df4d749",
   "ci": {
-    "sha": "0e59e0563d6a80438152d450d11df3343bb56ac1",
+    "sha": "df0f1e31f874660a7e0bd3aa01d8d1d27df4d749",
     "status": "PASS",
-    "evidence": "verification/address-return-20261218/review.json"
+    "evidence": "verification/robots-return-20261218/review.json"
   },
   "sources": {
     "config/factor_display_20261103.json": "865b9bcfce105c82985eed4c2adf9b29447fc9cb15102598d0ae2dc9b3a82f82",
@@ -21,7 +21,7 @@
     "resources/fonts/DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
     "scripts/seo_worker.php": "2343db50a5f20ec822aa57347df1917f5ce7a6daf99c2633895e340c255a1d2c",
     "src/Audit/DiagnosticReport.php": "5bb569e2683cd94b19e7599faee4e0d9dbfb6b47d8dd0aa4777e0298c8e0c7f4",
-    "src/Audit/HttpEvidence.php": "6441751583082415d2454401859f7bc34c83cbe0a692f4f6c99e9615cebdda5d",
+    "src/Audit/HttpEvidence.php": "48a262d0715a7a886bfd54887a527a615bd318e750ceb49e907df02727484533",
     "src/Crawl/HttpInspector.php": "4972814a5d842ccf76c21b846764f22483cfb64b0401cfb0ff2876d18e0d1f86",
     "src/Crawl/SafeHttpTransport.php": "1f6a4d8b65ebba8438b6faca1b5583ef6e809c123f861832fb850164f9439383",
     "src/Crawl/UrlReference.php": "5ffa1eb5968077529cc24cdf096d1c4bce5c670e82aa103f91a53417ccbc1700",
@@ -36,7 +36,7 @@
     "src/Seo/ContentEvidence.php": "47e81100af339900405bd8a268cf1491973018ceaf7b04c723579ec8e10ed537",
     "src/Seo/FactorCoverageSummary.php": "0a9149dc28130cc6fe12a890090323ecdf9f3a41b83a87c111634cb2f3a08f72",
     "src/Seo/FactorEvidence.php": "021875f0ef81ca1772fd6c8c5a20c1cac5a9277d9d312d5c794237132b5ef5c3",
-    "src/Seo/FactorPresentation.php": "cac436b39ac9f8df36fd565045122dfefadcbd80d1a98651778f4f51f20bb435",
+    "src/Seo/FactorPresentation.php": "8e3b323c000789085884150e31dfefc2d41d4357e6e5062d3727ca805ae60664",
     "src/Seo/FactorRecommendationRules.php": "a3330a9ae1298e47a2c5b5e078556f6396cac140986d1865f916b8cc50c3ea93",
     "src/Seo/FactorReportAssembler.php": "006d645f5d98dae4938da791f43568f8aec13349b3ecbfddd1144695d3a88176",
     "src/Seo/FixVerification.php": "02b6bdc499809bf0508623eeb437b66711debcaa79d0fa22a0e11af7e9413fbf",
@@ -100,8 +100,9 @@
     "src/ServiceWorkbench/GrowthPresentation.php": "ca6a104b6edaf9a20249a32b54caf19f0eddc29960093a12fc95d6b87afc5a47",
     "src/ServiceWorkbench/RecommendationValueText.php": "55dbe2937a94c7c2a2aea2a54e00e7c60c9baac643bf64e42037d61a4b0c4d60",
     "tests/integration/archive_write_race.php": "cbf42b1260925e61d5b587987a9e42bd70d5899a08388e868321ff329f7c2f1a",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "5dc459298e7d9aa4384ce9c822a495d1d0b170f6e3a0dd23e31663ad58dfc005",
-    "src/Seo/UrlFactorText.php": "e216afad7c8fe8479cc227c05a829aa74f2a470c08722efa80406e91e4a6ec94"
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "ebb00bb2c90f6ae51109f18a32ddc85528fd3901d6e3e093a9600ea3177116e9",
+    "src/Seo/UrlFactorText.php": "e216afad7c8fe8479cc227c05a829aa74f2a470c08722efa80406e91e4a6ec94",
+    "src/Seo/RobotsCaptureText.php": "2b567e4f6cd557fb78676070ce1ba4e763304710e215a2a1674629fa559ed435"
   },
   "evidence": {
     "verification/a01-20261217/acceptance.md": "211aef84ebedfe75b7c8832a4735541d659d5bd0146a0b6704ba1b21cef766ce",
@@ -123,7 +124,8 @@
     "verification/pdf-catalog-20261218/review.json": "0e968288c4d900d47cab8afbbb2f7a2d48751fb1cb598fc1fbbb89cabd913f00",
     "verification/pdf-titles-mobile-20261218/review.json": "29a8dd095714ec3dd7df8b28e335318babb50619b5b9a09a57a445d62d433c90",
     "verification/pdf-browser-batch-20261218/review.json": "8c0fcefea16e0101d115cb96c4272c2eb203dbfdf65c859cab2b23ece2034018",
-    "verification/address-return-20261218/review.json": "4e0d72e54e02570c52d13d980000555059f968acc72cd1dc02ce6428aa54700d"
+    "verification/address-return-20261218/review.json": "4e0d72e54e02570c52d13d980000555059f968acc72cd1dc02ce6428aa54700d",
+    "verification/robots-return-20261218/review.json": "b7442ff6f092c1c9c43ea352f500d27f75d67e069936234178947cba485979ae"
   },
   "gates": {
     "specification": {
