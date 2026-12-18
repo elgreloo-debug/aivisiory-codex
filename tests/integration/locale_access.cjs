@@ -7,12 +7,12 @@ const base='http://'+DASHBOARD_ADDRESS;
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN});
  try{
+  const issues=new Set();
   const p=await browser.newPage();p.setDefaultTimeout(6000);
   p.on("pageerror",err=>issues.add("PAGE ERROR "+err.message));
   await p.context().addCookies([{name:'PHPSESSID',value:SID,url:base}]);
   await p.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
   await p.addInitScript({path:require.resolve('axe-core/axe.min.js')});
-  const issues=new Set();
   for(const lang of ['en','ru','ua'])for(const width of [360,1280]){
    await p.setViewportSize({width,height:840});
    for(const route of ['dashboard','analysis-workspace']){
@@ -33,7 +33,7 @@ const base='http://'+DASHBOARD_ADDRESS;
      await summary.focus();await p.keyboard.press('Enter');
     }
     const services=await p.locator('#service-select option').evaluateAll(nodes=>nodes.map(n=>n.value));
-    const expected=require('../../config/services.json').map(s=>s.id);
+    const expected=require('../../config/services.json').flatMap(s=>[s.id,...(s.features??[]).map(f=>f.id)]);
     assert.deepEqual([...services].sort(),expected.sort());
     for(const service of services){
      await p.selectOption('#service-select',service);
