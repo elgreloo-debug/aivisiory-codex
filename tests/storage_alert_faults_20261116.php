@@ -3,6 +3,7 @@ declare(strict_types=1);
 require_once __DIR__.'/../src/Operations/StorageAlert.php';
 use AIVisiory\Operations\StorageAlert as A;
 if(getenv('AIVISIORY_OWN_ALERT_FAULT')!=='YES')exit(77);
+if(disk_total_space('/tmp')!==16777216.0||!preg_match('~^[^ ]+ /tmp tmpfs ~m',(string)file_get_contents('/proc/mounts')))exit(77);
 $dir='/tmp/own-alert-'.bin2hex(random_bytes(8));mkdir($dir,0700);$filler='/tmp/own-alert-full-'.bin2hex(random_bytes(8));$n=0;
 function af(bool $b,string $why):void{global $n;if(!$b)throw new RuntimeException($why);$n++;}
 function cliAlert(string $dir):array{

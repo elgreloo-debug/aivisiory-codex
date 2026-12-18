@@ -84,7 +84,6 @@ jobs:
         env:
           AIVISIORY_ENV: test
           AIVISIORY_DISPOSABLE_DB: 'YES'
-          AIVISIORY_STREAM_RESTORE_DRILL: 'YES'
           AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
           AIVISIORY_DB_USER: root
           AIVISIORY_DB_PASSWORD: local_only_test
@@ -93,7 +92,7 @@ jobs:
           export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
           failed=0
-          for test in integration/{p0_role_refresh,project_queue_limits_20261113,decline_queue_input_limits,pilot_row_limits_20261112,page_seo_http_limits,batch_import_http_20261112,raw_import_http_20261217,retention_preview_scope_20261116,retention_atomicity_20261117,import_retention_v521,data_lifecycle,stream_backup_rotation_20261106,stream_snapshot_restore_20261106} retention_inventory_20261109 backup_cli_preflight_20261115 backup_notifications_20261106 storage_alert_faults_20261116; do
+          for test in integration/{p0_role_refresh,project_queue_limits_20261113,decline_queue_input_limits,pilot_row_limits_20261112,page_seo_http_limits,batch_import_http_20261112,raw_import_http_20261217,retention_preview_scope_20261116,retention_atomicity_20261117,import_retention_v521,data_lifecycle,stream_backup_rotation_20261106} retention_inventory_20261109 backup_cli_preflight_20261115 backup_notifications_20261106; do
             echo "Checking $test"
             if timeout 240s php "tests/$test.php"; then
               echo "PASS P0 $test"
@@ -103,3 +102,41 @@ jobs:
             fi
           done
           exit "$failed"
+      - name: Check full storage and recovery in private 16 MiB tmpfs
+        run: |
+          docker run --rm --network none --user 65534:65534 --read-only --tmpfs /tmp:rw,nosuid,nodev,noexec,size=16m,mode=1777 \
+            -e AIVISIORY_OWN_ALERT_FAULT=YES -v "$PWD:/app:ro" -w /app php:8.3-cli php tests/storage_alert_faults_20261116.php
+  p0-restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: local_only_test
+          MYSQL_DATABASE: aivisiory_integration_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -plocal_only_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, mbstring, dom, curl
+      - name: Restore encrypted snapshot into a clean disposable schema
+        env:
+          AIVISIORY_ENV: test
+          AIVISIORY_DISPOSABLE_DB: 'YES'
+          AIVISIORY_STREAM_RESTORE_DRILL: 'YES'
+          AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
+          AIVISIORY_DB_USER: root
+          AIVISIORY_DB_PASSWORD: local_only_test
+        run: |
+          set -eu
+          php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
+          timeout 480s php tests/integration/stream_snapshot_restore_20261106.php
