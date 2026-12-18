@@ -1,0 +1,33 @@
+{
+    "html": "<nav><ol><li>Home</li><li>Shop</li></ol></nav><main><h2>Delivery</h2><h3>Price</h3><p><a href=\"/tea\">Tea</a> for everyone.</p><details><summary>Price?</summary>5 EUR</details></main><a href=\"/shop\">Автомобиль</a>",
+    "page_review": {
+        "landings": [
+            {
+                "url": "https://large.example/tea",
+                "phrase": "Tea"
+            },
+            {
+                "url": "https://large.example/shop",
+                "phrase": "Coffee"
+            }
+        ],
+        "category_path": [
+            "Home",
+            "Shop"
+        ],
+        "sections": [
+            "Delivery",
+            "Price"
+        ],
+        "sentence_limit": 3
+    },
+    "target_titles": [
+        {
+            "url": "https://large.example/shop",
+            "title": "Машина",
+            "approved_labels": [
+                "Автомобиль"
+            ]
+        }
+    ]
+}

@@ -8,22 +8,22 @@
 
 | 🔴 Не подтверждено | 🟢 Подтверждено |
 |:---|---:|
-| **66,16 %** · 1 177 критериев | **33,84 %** · 602 критерия |
-| −1,46 п. п. | +1,46 п. п. |
+| **64,42 %** · 1 146 критериев | **35,58 %** · 633 критерия |
+| −1,74 п. п. | +1,74 п. п. |
 
-**NO-GO** · [Бесплатный пилот](../config/first_pilot_scope_20261115.json) закрыт для клиентов. **Фактический процент готовности к запуску не установлен.** Изменение относительно [предыдущего отчёта](https://github.com/elgreloo-debug/aivisiory-codex/blob/f559a3ecc9ad509dcfee0a898752d7d632d14501/docs/LAUNCH_REPORT_RU.md) рассчитано до округления. Добавлено 26 критериев №33.
+**NO-GO** · [Бесплатный пилот](../config/first_pilot_scope_20261115.json) закрыт для клиентов. **Фактический процент готовности к запуску не установлен.** Изменение относительно [предыдущего отчёта](https://github.com/elgreloo-debug/aivisiory-codex/blob/3a0ea7e4c1580fbb708f7c5fc38265046e68c9e2/docs/LAUNCH_REPORT_RU.md) рассчитано до округления. Добавлено 6 критериев №32 и 25 критериев №33.
 
 | Объём | Было → стало | Готово | Δ, п. п. | Осталось |
 |---|---:|---:|---:|---:|
 | Сквозная приёмка сервисов | 0 → 0 из 35 | 0 % | 0 | 100 % |
-| Критерии сервисов | 247 → 247 из 350 | 70,57 % | 0 | 29,43 % |
-| Приёмка факторов | 81 → 87 из 349 | 24,93 % | +1,72 | 75,07 % |
+| Критерии сервисов | 247 → 253 из 350 | 72,29 % | +1,71 | 27,71 % |
+| Приёмка факторов | 87 → 93 из 349 | 26,65 % | +1,72 | 73,35 % |
 | Общие критерии с подтверждённой полной приёмкой | 5 → 5 из 33 | 15,15 % | 0 | 84,85 % |
 | Локальные задачи отдельно | 26 → 26 из 31 | 83,87 % | 0 | 16,13 % |
 
-Индекс показывает долю доказанных критериев в [матрице](../verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json). Каждый весит одинаково. Из 350 критериев сервисов зачтено 247, из 1 396 критериев факторов — 350. Из 33 общих условий приняты пять в [реестре уточнений](../config/local_acceptance_overlay_20261116.json). Локальные результаты не суммируются с ними. Индекс не измеряет затраты времени или вероятность запуска. Даже при 100 % требуется решение владельца.
+Индекс показывает долю доказанных критериев в [матрице](../verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json). Каждый весит одинаково. Из 350 критериев сервисов зачтено 253, из 1 396 критериев факторов — 375. Из 33 общих условий приняты пять в [реестре уточнений](../config/local_acceptance_overlay_20261116.json). Локальные результаты не суммируются с ними. Индекс не измеряет затраты времени или вероятность запуска. Даже при 100 % требуется решение владельца.
 
-**Охват текущего аудита.** [Изображения и ссылки](../verification/seven-20261218/acceptance.md). Приняты шесть факторов предоставленного HTML. E09 требует проверки смысловой релевантности. По №32 остаётся 103 условия. Другие показатели перенесены с проверкой затронутых зависимостей.
+**Охват текущего аудита.** [Задание для страницы, фокус и PDF](../verification/brief-20261218/acceptance.md). Приняты 6 проверок снимка и сквозная выдача E09. Подтверждён вид PDF на трёх языках для 6 сервисов. Осталось 97 условий №32. Сторонние показатели сохранены с проверкой затронутых зависимостей.
 
 **Предыдущая проверка.** [125 файлов PDF](PDF_CATALOG_RU.md), [Backlinks в Chrome и Firefox](BACKLINK_SERVICE_RU.md), [эмуляция iPhone 15 в WebKit](IPHONE_SAFARI_RU.md), [отмена и восстановление P05](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50279493390) на временной MySQL. Проверки относятся к указанным сценариям. Нужны реальный Safari и диктор.
 
@@ -95,8 +95,8 @@
 
 | Порядок | Задача | Было / сейчас / Δ / осталось | Что проверить или исправить |
 |---|---|---|---|
-| 1 | №32 — сервисы | 0 % / 0 % / 0 / 100 % | [247/350 условий](SERVICE_ACCEPTANCE_RU.md). Проверить управление без мыши за пределами форм, настольный диктор, PDF и [iPhone](../verification/graph-20261218/device.md). |
-| 2 | №33 — факторы | 23,21 % / 24,93 % / +1,72 / 75,07 % | [Изображения и ссылки](../verification/seven-20261218/acceptance.md). Осталось 262 фактора, включая E09. |
+| 1 | №32 — сервисы | 0 % / 0 % / 0 / 100 % | [253/350 условий](SERVICE_ACCEPTANCE_RU.md). Проверить диктор, оставшиеся многостраничные PDF, Safari и поворот экрана на [iPhone](../verification/brief-20261218/acceptance.md). |
+| 2 | №33 — факторы | 24,93 % / 26,65 % / +1,72 / 73,35 % | [Задание для страницы](../verification/brief-20261218/acceptance.md). Осталось 256 факторов. Для E09 проверить отрицания, омонимы и смысловые перефразировки. |
 | 3 | №29 — безопасность | н/д / н/д / н/д / н/д | Смена роли и две вкладки проверены в CI. Проверить восстановление вкладки при заблокированном хранилище и возврате из фона на iPhone. |
 | 4 | №21,22,26 — ограничения и устойчивость | н/д / н/д / н/д / н/д | [Локальная проверка](../verification/resilience-20261218/operations.md) пройдена. На целевом сервере измерить пиковую нагрузку и постоянное хранилище, проверить доставку оповещений дежурному. |
 | 5 | №15,1 — загрузки | н/д / н/д / н/д / н/д | Приняты пределы CLI. Сверить остальные точки загрузки и ограничения веб-сервера. |
@@ -200,7 +200,7 @@
 | data:cleanup | Полный retention apply/holds/audit/restore/scheduled cleanup проверен. | 0 % | 0 % | 0 | 100 % | Проверить охват инвентаризации, ручное подтверждение и восстановление. Автоудаление отключено. |
 | data:account | Все применимые account/project data категории имеют завершённый lifecycle. | 0 % | 0 % | 0 | 100 % | Сопоставить локальные результаты с полным условием и проверить отказ. |
 | resilience:faults | Пройдены изолированные worker/MySQL/network/container fault scenarios. | 100 % | 100 % | 0 | 0 % | [Аварии MySQL, разрыв соединения и остановка контейнера](../verification/resilience-20261218/operations.md). Рабочее окружение не проверялось. |
-| resilience:soak | Пройдена длительная нагрузка и CPU/memory/disk ограничения. | 100 % | 100 % | 0 | 0 % | [Нагрузка PHP 300 секунд, CPU, память и временный диск](../verification/seven-20261218/operations.json). Рабочее окружение не проверялось. |
+| resilience:soak | Пройдена длительная нагрузка и CPU/memory/disk ограничения. | 100 % | 100 % | 0 | 0 % | [Нагрузка PHP 300 секунд, CPU, память и временный диск](../verification/brief-20261218/operations.json). Рабочее окружение не проверялось. |
 | resilience:observability | Health/logs/локальные alerts охватывают обязательные отказы. | 100 % | 100 % | 0 | 0 % | [Локальные сигналы, журнал и восстановление](../verification/resilience-20261218/operations.md). Рабочее окружение не проверялось. |
 | backup:local | Локальные rotation/schedule/integrity/notifications/restore drills приняты. | 100 % | 100 % | 0 | 0 % | [Протокол](../verification/backup-local-20261218/README.md) · Повторять при изменениях. |
 | backup:objectives | RPO/RTO, ключи и сроки архивов утверждены. | 0 % | 0 % | 0 | 100 % | RPO 24 ч и RTO 4 ч зафиксированы. Согласовать хранение ключей и срок жизни самих архивов. |
@@ -245,7 +245,7 @@
 | content | Анализ контента | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/content.json) · Проверить браузеры, доступность и вид PDF. Независимая смысловая оценка качества; внешняя модель только при заявленной функции. |
 | keyword_recommendations | Рекомендации по ключевым словам | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/keyword_recommendations.json) · Проверить браузеры, доступность и вид PDF. Keyword/GSC/SERP источник; AI только для функций, заявленных как генерация. |
 | gsc_queries | Текущие запросы Google | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/gsc_queries.json) · Проверить браузеры, доступность и вид PDF. GSC и подтверждённые реальные query/page разрезы. |
-| rank_tracking | Проверка позиций | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/rank_tracking.json) · Проверить браузеры, доступность и вид PDF. SERP provider, реальные локации/устройства, свежесть и квоты. |
+| rank_tracking | Проверка позиций | 70 % | 80 % | +10 | 20 % | [8/10](../verification/full-acceptance/service/rank_tracking.json) · [Вид PDF](../verification/brief-20261218/acceptance.md) проверен. Нужны Safari, диктор и PDF/UA. SERP provider, реальные локации/устройства, свежесть и квоты. |
 | competitor_analysis | Анализ конкурентов | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/competitor_analysis.json) · Проверить браузеры, доступность и вид PDF. Разрешённые реальные competitor/SERP/keyword данные. |
 | content_gaps | Контентные пробелы | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/content_gaps.json) · Проверить браузеры, доступность и вид PDF. Реальные конкурентные источники и смысловая проверка применимости. |
 | search_intent | Поисковое намерение | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/search_intent.json) · Проверить браузеры, доступность и вид PDF. Реальный модельный/SERP источник, если функция заявлена как AI intent. |
@@ -258,18 +258,18 @@
 | images | Изображения | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/images.json) · Проверить браузеры, доступность и вид PDF. Реальная загрузка изображений, размеры и браузерное поведение. |
 | internal_links | Внутренние ссылки | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/internal_links.json) · Проверить браузеры, доступность и вид PDF. Обход целей и реальный граф сайта, если заявлена проверка доступности. |
 | broken_links | Битые ссылки и редиректы | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/broken_links.json) · Проверить браузеры, доступность и вид PDF. Реальные HTTP-проверки целей, retry/timeout и разрешение сети. |
-| indexability | Индексируемость | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/indexability.json) · Проверить браузеры, доступность и вид PDF. Реальные robots/HTTP и при необходимости GSC; HTML не подтверждает индексацию. |
-| robots_sitemap | Robots и Sitemap | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/robots_sitemap.json) · Проверить браузеры, доступность и вид PDF. Реальные robots.txt/sitemap/HTTP и разрешённый crawl. |
+| indexability | Индексируемость | 70 % | 80 % | +10 | 20 % | [8/10](../verification/full-acceptance/service/indexability.json) · [Вид PDF](../verification/brief-20261218/acceptance.md) проверен. Нужны Safari, диктор и PDF/UA. Реальные robots/HTTP и при необходимости GSC; HTML не подтверждает индексацию. |
+| robots_sitemap | Robots и Sitemap | 70 % | 80 % | +10 | 20 % | [8/10](../verification/full-acceptance/service/robots_sitemap.json) · [Вид PDF](../verification/brief-20261218/acceptance.md) проверен. Нужны Safari, диктор и PDF/UA. Реальные robots.txt/sitemap/HTTP и разрешённый crawl. |
 | gsc | Google Search Console | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/gsc.json) · Проверить браузеры, доступность и вид PDF. GSC OAuth, scopes/ownership, реальные ресурсы, квоты и свежесть. |
 | ga4 | Google Analytics 4 | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/ga4.json) · Проверить браузеры, доступность и вид PDF. GA4 OAuth, ownership, реальные dimensions/metrics, квоты и свежесть. |
 | ctr_opportunities | Возможности CTR | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/ctr_opportunities.json) · Проверить браузеры, доступность и вид PDF. GSC для подтверждения реальных исходных наблюдений. |
 | ranking_opportunities | Возможности позиций | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/ranking_opportunities.json) · Проверить браузеры, доступность и вид PDF. GSC/разрешённый SERP источник для реальных позиций. |
 | conversion_opportunities | Трафик без результата | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/conversion_opportunities.json) · Проверить браузеры, доступность и вид PDF. GSC+GA4 с сопоставимыми реальными ресурсами и определениями метрик. |
-| growth_opportunities | Новые возможности роста | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/growth_opportunities.json) · Проверить браузеры, доступность и вид PDF. Подтверждённые аналитические/keyword источники для бизнес-выводов. |
+| growth_opportunities | Новые возможности роста | 70 % | 80 % | +10 | 20 % | [8/10](../verification/full-acceptance/service/growth_opportunities.json) · [Вид PDF](../verification/brief-20261218/acceptance.md) проверен. Нужны Safari, диктор и PDF/UA. Подтверждённые аналитические/keyword источники для бизнес-выводов. |
 | action_plan | План рекомендаций | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/action_plan.json) · Проверить браузеры, доступность и вид PDF. Внешний API не нужен для плана по supplied findings; реальные исходные findings принимаются отдельно. |
 | fix_verification | Проверка исправлений | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/fix_verification.json) · Проверить браузеры, доступность и вид PDF. Свежие реальные источники только для проверки фактически опубликованного исправления. |
-| post_fix_impact | Результаты оптимизации | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/post_fix_impact.json) · Проверить браузеры, доступность и вид PDF. Реальные сопоставимые GSC/GA4 данные после опубликованного изменения. |
-| history | История анализов | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/history.json) · Проверить браузеры, доступность и вид PDF. API не нужен для локального хранения/сравнения; свежесть первичных источников принимается отдельно. |
+| post_fix_impact | Результаты оптимизации | 70 % | 80 % | +10 | 20 % | [8/10](../verification/full-acceptance/service/post_fix_impact.json) · [Вид PDF](../verification/brief-20261218/acceptance.md) проверен. Нужны Safari, диктор и PDF/UA. Реальные сопоставимые GSC/GA4 данные после опубликованного изменения. |
+| history | История анализов | 70 % | 80 % | +10 | 20 % | [8/10](../verification/full-acceptance/service/history.json) · [Вид PDF](../verification/brief-20261218/acceptance.md) проверен. Нужны Safari, диктор и PDF/UA. API не нужен для локального хранения/сравнения; свежесть первичных источников принимается отдельно. |
 | monitoring | Мониторинг и уведомления | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/monitoring.json) · Проверить браузеры, доступность и вид PDF. SMTP/внешняя доставка, а также реальные источники readings при их подключении. |
 | reports | Отчёты и PDF | 70 % | 70 % | 0 | 30 % | [7/10](../verification/full-acceptance/service/reports.json) · Проверить браузеры, доступность и вид PDF. Для локального экспорта API не нужен; экспорт не подтверждает исходные данные. |
 
@@ -334,17 +334,17 @@
 | B11 | Content Freshness | 0 % | 0 % | 0 | 100 % | 0/4 · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
 | B12 | Keyword Placement | 0 % | 0 % | 0 | 100 % | 0/4 · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
 | B13 | Keyword Stuffing | 0 % | 0 % | 0 | 100 % | 0/4 · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
-| B14 | Image Alt | 0 % | 100 % | +100 | 0 % | [4/4](../verification/seven-20261218/acceptance.md) · Пропуск alt и пустой alt. |
-| B15 | Image Filename | 0 % | 100 % | +100 | 0 % | [4/4](../verification/seven-20261218/acceptance.md) · Имена из src. |
-| B16 | Internal Anchor Text | 0 % | 100 % | +100 | 0 % | [4/4](../verification/seven-20261218/acceptance.md) · Слова и alt в анкорах. |
-| B17 | External References | 0 % | 100 % | +100 | 0 % | [4/4](../verification/seven-20261218/acceptance.md) · Внешние ссылки с учётом base. |
-| B19 | FAQ Content | 0 % | 0 % | 0 | 100 % | 0/4 · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
+| B14 | Image Alt | 100 % | 100 % | 0 | 0 % | [4/4](../verification/seven-20261218/acceptance.md) · Пропуск alt и пустой alt. |
+| B15 | Image Filename | 100 % | 100 % | 0 | 0 % | [4/4](../verification/seven-20261218/acceptance.md) · Имена из src. |
+| B16 | Internal Anchor Text | 100 % | 100 % | 0 | 0 % | [4/4](../verification/seven-20261218/acceptance.md) · Слова и alt в анкорах. |
+| B17 | External References | 100 % | 100 % | 0 | 0 % | [4/4](../verification/seven-20261218/acceptance.md) · Внешние ссылки с учётом base. |
+| B19 | FAQ Content | 0 % | 100 % | +100 | 0 % | [4/4](../verification/brief-20261218/acceptance.md) · Вопросы и ответы в раскрывающихся блоках. |
 | B20 | Duplicate Content | 100 % | 100 % | 0 | 0 % | [4/4](../verification/graph-20261218/acceptance.md) · Импорт графа. При изменении методики повторить тесты. |
 | B21 | Topical Relevance | 0 % | 0 % | 0 | 100 % | 0/4 · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
-| B22 | Content Readability | 0 % | 0 % | 0 | 100 % | 0/4 · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
+| B22 | Content Readability | 0 % | 100 % | +100 | 0 % | [4/4](../verification/brief-20261218/acceptance.md) · Длина фрагментов в словах и предел редактора. |
 | B23 | Content Accuracy | 0 % | 0 % | 0 | 100 % | 0/4 · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
 | B24 | Search Intent Alignment | 0 % | 0 % | 0 | 100 % | 0/4 · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
-| B25 | Missing Important Sections | 0 % | 0 % | 0 | 100 % | 0/4 · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
+| B25 | Missing Important Sections | 0 % | 100 % | +100 | 0 % | [4/4](../verification/brief-20261218/acceptance.md) · Пропущенные H2/H3 из задания. |
 | B27 | Content Gap | 0 % | 0 % | 0 | 100 % | 0/4 · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
 | B28 | Topical Clusters | 0 % | 0 % | 0 | 100 % | 0/4 · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
 | B29 | Entity Coverage | 0 % | 0 % | 0 | 100 % | 0/4 · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
@@ -358,13 +358,13 @@
 | E06 | Orphan pages | 100 % | 100 % | 0 | 0 % | [4/4](../verification/graph-20261218/acceptance.md) · Импорт графа. При изменении методики повторить тесты. |
 | E07 | Crawl depth | 100 % | 100 % | 0 | 0 % | [4/4](../verification/graph-20261218/acceptance.md) · Импорт графа. При изменении методики повторить тесты. |
 | E08 | Broken internal links | 100 % | 100 % | 0 | 0 % | [4/4](../verification/four-20261218/acceptance.md) · Внутренние HTTP-наблюдения. |
-| E09 | Anchor relevance | 0 % | 50 % | +50 | 50 % | [2/4](../verification/seven-20261218/acceptance.md) · Проверить на размеченных примерах синонимы и ложные совпадения. |
+| E09 | Anchor relevance | 50 % | 75 % | +25 | 25 % | [3/4](../verification/brief-20261218/acceptance.md) · Проверены утверждённые подписи и вывод. Для смысловой оценки проверить ложные совпадения и синонимы без подсказки. |
 | E10 | Internal link distribution | 100 % | 100 % | 0 | 0 % | [4/4](../verification/graph-20261218/acceptance.md) · Импорт графа. При изменении методики повторить тесты. |
-| E11 | Important landing pages | 0 % | 0 % | 0 | 100 % | 0/4 · Сравнить ожидаемое значение на графе с дублем ребра и разорванным путём. |
-| E13 | Category hierarchy | 0 % | 0 % | 0 | 100 % | 0/4 · Сравнить ожидаемое значение на графе с дублем ребра и разорванным путём. |
-| E14 | Contextual links | 0 % | 100 % | +100 | 0 % | [4/4](../verification/seven-20261218/acceptance.md) · Размещение в абзацах основного текста. |
-| E15 | Link opportunities | 0 % | 0 % | 0 | 100 % | 0/4 · Сравнить ожидаемое значение на графе с дублем ребра и разорванным путём. |
-| E16 | Excessive internal links | 0 % | 100 % | +100 | 0 % | [4/4](../verification/seven-20261218/acceptance.md) · Сопоставление с заданным лимитом. |
+| E11 | Important landing pages | 0 % | 100 % | +100 | 0 % | [4/4](../verification/brief-20261218/acceptance.md) · Прямые ссылки на заданные цели. |
+| E13 | Category hierarchy | 0 % | 100 % | +100 | 0 % | [4/4](../verification/brief-20261218/acceptance.md) · Порядок уровней одного списка категорий. |
+| E14 | Contextual links | 100 % | 100 % | 0 | 0 % | [4/4](../verification/seven-20261218/acceptance.md) · Размещение в абзацах основного текста. |
+| E15 | Link opportunities | 0 % | 100 % | +100 | 0 % | [4/4](../verification/brief-20261218/acceptance.md) · Фразы в абзацах для ещё не связанных целей. |
+| E16 | Excessive internal links | 100 % | 100 % | 0 | 0 % | [4/4](../verification/seven-20261218/acceptance.md) · Сопоставление с заданным лимитом. |
 | E17 | Pagination links | 0 % | 0 % | 0 | 100 % | 0/4 · Сравнить ожидаемое значение на графе с дублем ребра и разорванным путём. |
 | C07 | Render-blocking resources | 0 % | 0 % | 0 | 100 % | 0/4 · Проверить единицы, p75, пустую выборку и различие полевых и лабораторных данных. |
 | C08 | CSS optimization | 0 % | 0 % | 0 | 100 % | 0/4 · Проверить единицы, p75, пустую выборку и различие полевых и лабораторных данных. |
