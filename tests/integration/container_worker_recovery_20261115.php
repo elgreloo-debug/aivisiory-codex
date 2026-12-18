@@ -22,8 +22,31 @@ if($argv[1]!=='verify'){
  $data=json_decode(file_get_contents(__DIR__.'/../fixtures/service_inputs_v276.json'),true)['inputs']['keyword_research'];$saved=Store::save($db,$f->tenant,$f->user,$p,'keyword_research',$data,bin2hex(random_bytes(16)));$job=JobBridge::prepare($db,$f->tenant,$f->user,$p,$saved['report_id'],$data);
  $quote=['service_id'=>'keyword_research','currency'=>'USD','price_status'=>'ESTIMATE_VERIFIED_INPUTS','billing_model'=>'FIXED_PRICE','client_price_cents'=>125];$secret=random_bytes(32);$now=time();$token=QuoteConfirmation::issue($f->user,$p,$job['job_id'],$quote,$now+600,$secret);$reserve=ConfirmedJobReservation::execute($db,$f->user,$p,$job['job_id'],$quote,$token,$now,$secret);OfflineJobStart::claim($db,$f->user,$p,$job['job_id']);
  $db->beginTransaction();$db->prepare('UPDATE wallet_accounts SET available_cents=available_cents-1 WHERE id=?')->execute([$wallet]);
+ if(getenv('AIVISIORY_TEST_SCRATCH')==='YES'){
+  // This probe must never fill a host filesystem.
+  if(disk_total_space('/scratch')!==8388608.0||!preg_match('~ /scratch tmpfs ~',file_get_contents('/proc/mounts')))
+   throw new RuntimeException('EXPECTED_ISOLATED_TMPFS');
+  [$quota,$period]=explode(' ',trim(file_get_contents('/sys/fs/cgroup/cpu.max')));
+  if((int)$quota<=0||(int)$quota!==(int)$period)throw new RuntimeException('EXPECTED_ONE_CPU');
+  $path='/scratch/probe';
+  $bytes=@file_put_contents($path,str_repeat('x',9*1024*1024));
+  if($bytes===9437184||disk_free_space('/scratch')!==0.0)throw new RuntimeException('EXPECTED_SCRATCH_LIMIT');
+  unlink($path);
+  if(file_put_contents($path,'ok')!==2||file_get_contents($path)!=='ok')throw new RuntimeException('SCRATCH_NOT_RECOVERED');
+  unlink($path);
+ }
  file_put_contents($dir.'/ready.json',json_encode(['tenant'=>$f->tenant,'user'=>$f->user,'other'=>$f->other,'projects'=>$f->projects,'wallet'=>$wallet,'job'=>$job['job_id'],'operation'=>$reserve['operation_id'],'hostname'=>gethostname(),'mode'=>$argv[1]]));
- if($argv[1]==='oom'){sleep(2);ini_set('memory_limit','-1');$block=str_repeat('x',768*1024*1024);throw new RuntimeException('EXPECTED_CONTAINER_OOM');}
+ if($argv[1]==='oom'){
+  sleep(2);
+  ini_set('memory_limit','-1');
+  $blocks=[];
+  // Exercise sustained pressure within this disposable container only.
+  for($i=0;$i<96;$i++){
+   $blocks[]=str_repeat('x',4*1024*1024);
+   usleep(20000);
+  }
+  throw new RuntimeException('EXPECTED_CONTAINER_OOM');
+ }
  sleep(120);throw new RuntimeException('EXPECTED_EXTERNAL_KILL');
 }
 $meta=json_decode(file_get_contents($dir.'/ready.json'),true,32,JSON_THROW_ON_ERROR);$stop=json_decode(file_get_contents($dir.'/stopped.json'),true,32,JSON_THROW_ON_ERROR);

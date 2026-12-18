@@ -46,7 +46,7 @@ jobs:
             proof="verification/worker-recovery-2026-11-15/$mode"
             mkdir -p "$proof"
             rm -f "$proof/ready.json" "$proof/stopped.json" "$proof/recovery.json"
-            cid=$(docker run -d --hostname "aivisiory-worker-$mode" --network host --memory 256m --memory-swap 256m --mount "type=bind,src=$PWD,dst=/app" -w /app \
+            cid=$(docker run -d --hostname "aivisiory-worker-$mode" --network host --cpus 1 -e AIVISIORY_TEST_SCRATCH=YES --tmpfs /scratch:rw,noexec,nosuid,size=8m --memory 256m --memory-swap 256m --mount "type=bind,src=$PWD,dst=/app" -w /app \
               -e AIVISIORY_DISPOSABLE_DB -e AIVISIORY_DSN -e AIVISIORY_DB_USER -e AIVISIORY_DB_PASSWORD \
               aivisiory-recovery-php php tests/integration/container_worker_recovery_20261115.php "$mode" "$proof")
             ready=0
@@ -69,6 +69,14 @@ jobs:
             exit_code=$(docker wait "$cid")
             running=$(docker inspect -f '{{.State.Running}}' "$cid")
             oom=$(docker inspect -f '{{.State.OOMKilled}}' "$cid")
+            # Docker can report the exit before its OOM event is recorded. Never infer OOM from exit 137.
+            if [ "$mode" = oom ]; then
+              for i in $(seq 1 25); do
+                [ "$oom" = true ] && break
+                sleep 0.2
+                oom=$(docker inspect -f "{{.State.OOMKilled}}" "$cid")
+              done
+            fi
             container_hostname=$(docker inspect -f '{{.Config.Hostname}}' "$cid")
             python3 - "$proof/stopped.json" "$cid" "$exit_code" "$running" "$oom" "$container_hostname" <<'PY'
           import json,sys
