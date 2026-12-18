@@ -37,6 +37,8 @@ jobs:
           set -eu
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
           php tests/locale_inventory.php
+          command -v pdftotext || sudo apt-get install -y poppler-utils
+          php tests/snapshot_batch.php --mysql
           php tests/seo_workspace_csp_v223.php
           npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/ui" playwright-core@1.56.1 axe-core@4.10.3
           export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
