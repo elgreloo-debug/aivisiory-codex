@@ -1,0 +1,37 @@
+name: Local service contracts, calculations and recommendation evidence
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-rules:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, dom, pdo_mysql, curl
+          coverage: none
+      - name: Check report surfaces and local calculations
+        run: |
+          set -eu
+          command -v pdftotext || sudo apt-get install -y poppler-utils
+          while read -r suite; do
+            for name in $suite; do
+              php -d memory_limit=256M "tests/$name.php"
+              echo "PASS suite $name"
+            done
+          done <<'SUITES'
+          service_calculations32 service_advice32 service_signal_regression service_cases32 service_oracles32 service_semantics_v516 service_adverse_v517 feature_service_contracts p0_services_20261106
+          a01_page_report html_url_binding page_seo_html9 captured_page_report_v274 http_evidence_v272 robots_capture crawl_capture response_chain address_factors metadata_canonical_syntax_20261112
+          dataset_factors_v516 factor_boundaries_v517 keyword_cluster_v283 keyword_recommendations_v513 ai_entity_boundaries_v279 test_conversion_metrics_v284 content_gap_evidence_v292
+          decline_specific_advice_20261113 decline_content_daily_oracles decline_content_quality_20261115 decline_daily_decrease decline_numeric_oracles decline_recommendation_identity_20261123 decline_recommendation_scope_20261123
+          backlink_integrity backlink_evidence_v280 backlink_topics backlink_history backlink_history_sets backlink_quality backlink_patterns backlink_publications
+          ga4_five gsc_k08 pagespeed_c06 pagespeed_lab_v282 pagespeed_evidence_v281
+          url_inventory_chain_20261106 test_graph_input_contract_v447 test_graph_paths_v403 test_graph_unselected_targets_v405 test_site_graph_diagnostics_v401 test_site_internal_link_graph_v396 test_graph_gap_intent_v399
+          test_internal_link_evidence_v366 test_jsonld_factor_v368 test_structured_data_diagnostics_v359 modern_image_factor_v516 html_jsonld_mime_v253 html_jsonld_visibility_v252
+          native_import_v516 import_comparison_v515 test_monitoring_evaluation_v332 test_analytics_evidence_v293 test_html_recommendation_bridge_v304
+          diagnostic_report_v272
+          SUITES
