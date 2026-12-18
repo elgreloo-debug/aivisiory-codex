@@ -1,0 +1,868 @@
+{
+  "baseline": "530772f895a6d94c484ff319e312d487f2e5ef0b",
+  "sha": "f7df4b8abbcf3ba10cea9552543ec621bb7ebdb6",
+  "scope": "Recheck shared workspace dependency after isolated changes to job ID forms. No newly accepted service or factor gates.",
+  "reviewer": "Codex technical review",
+  "ci": [
+    {
+      "conclusion": "success",
+      "headSha": "f7df4b8abbcf3ba10cea9552543ec621bb7ebdb6",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "dashboard",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check dashboard on MySQL and Chrome"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50310212327"
+    },
+    {
+      "conclusion": "success",
+      "headSha": "f7df4b8abbcf3ba10cea9552543ec621bb7ebdb6",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "webkit",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Install isolated browser driver"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check mobile workspace on loopback"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check private proxy backend and session flags (loopback HTTP only)"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50310216368"
+    },
+    {
+      "conclusion": "success",
+      "headSha": "f7df4b8abbcf3ba10cea9552543ec621bb7ebdb6",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "backlinks (firefox)",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "skipped",
+              "name": "Verify shared retry and refusal handling"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check backlink evidence and saved reports"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "success",
+          "name": "backlinks (chrome)",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify shared retry and refusal handling"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check backlink evidence and saved reports"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50310220344"
+    },
+    {
+      "conclusion": "success",
+      "headSha": "f7df4b8abbcf3ba10cea9552543ec621bb7ebdb6",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "p0-restore",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Restore encrypted snapshot into a clean disposable schema"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "success",
+          "name": "decline-workspace (chrome)",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check full workspace on loopback"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "success",
+          "name": "decline-workspace (firefox)",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check full workspace on loopback"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "success",
+          "name": "p0-drills",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Exercise access limits retention and restore on isolated MySQL"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check full storage and recovery in private 16 MiB tmpfs"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50310224286"
+    }
+  ],
+  "billing_checks": [
+    16,
+    62,
+    96,
+    40
+  ],
+  "profiles": [
+    "PASS job IDs ru 360",
+    "PASS history ru 360",
+    "PASS job IDs ru 1280",
+    "PASS history ru 1280",
+    "PASS job IDs ua 360",
+    "PASS history ua 360",
+    "PASS job IDs ua 1280",
+    "PASS history ua 1280",
+    "PASS job IDs en 360",
+    "PASS history en 360",
+    "PASS job IDs en 1280",
+    "PASS history en 1280"
+  ],
+  "local": {
+    "test_billing_workspace_v364": [
+      "PASS v364 billing workspace contract"
+    ],
+    "test_job_billing_api_v363": [
+      "PASS v363 fixed-price fail-closed registry and API contract"
+    ],
+    "test_job_billing_policy_v352": [
+      "PASS job billing policy v352"
+    ],
+    "test_job_billing_policy_v386": [
+      "PASS billing policy v386"
+    ],
+    "test_job_billing_policy_v387": [
+      "PASS billing strict replay and scope v387"
+    ],
+    "workspace_return": [
+      "PASS workspace return, identity, organization, membership, languages, bounded targets and stale tokens"
+    ],
+    "workbench_error_dictionary_20261116": [
+      "{\"status\":\"PASS\",\"checks\":118,\"keys_per_locale\":38,\"scope\":\"Complete ServiceWorkbench client error dictionary EN\\/RU\\/UA anduk alias;not all site translations\"}"
+    ]
+  },
+  "files": {
+    ".github/workflows/dashboard-metrics.yml": "26951265d002f70e544b7b81c6ca74c7d5104c0f06dcbfabaed029834e92f498",
+    "public/analysis_workspace.php": "16d059ea1bd1bb87eaaf6aa5761e2c57de8fe315d49ec016a07e24794b1479ae",
+    "public/assets/js/job-id-fields.js": "b8c877b6228f59f7c9e4ce2c77c18ad333cc1acb968ed345b116bb8406b9d511",
+    "public/assets/js/offline-billing.js": "283f29410881f5aed803256aa87334a9bb7dc380bb37e040f72c19c0c1cd3f49",
+    "public/assets/js/offline-job-status.js": "345d7b29052a8d3429f65b2c464b154754cbecb4bc56315b218a3a1c0b235b3e",
+    "src/ServiceWorkbench/JobIdField.php": "067c2f53a8bdae3dec24ce0b284a25c86e89f38b0993ee1a0b283af89e022a80",
+    "tests/integration/job_history.cjs": "f3a4cb4b8aa89e430d0a8c40dc7f55904a6c4ee63b38a8e47e08777dc02d3e53"
+  },
+  "retained": {
+    "factor/A04": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A08": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A09": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A10": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A12": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A13": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A26": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A35": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B26": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E12": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F01": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F02": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F03": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F04": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F05": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F06": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F07": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F08": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F09": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F10": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F11": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F12": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F13": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F14": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F15": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/G20": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/G21": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/I01": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/J15": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/J18": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P05": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P07": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "service/backlinks": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "invalid_empty_boundary",
+        "persistence_and_access",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/decline_detection": {
+      "previous": {
+        "sha": "a2b8cb899f097b184f4457374abcffbfee72a30e",
+        "status": "PASS",
+        "evidence": "verification/p0-20261218/review.json"
+      },
+      "gates": [
+        "all_branch_oracles",
+        "invalid_empty_boundary",
+        "complete_specification",
+        "persistence_and_access",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    }
+  }
+}
