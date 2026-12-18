@@ -40,6 +40,7 @@ jobs:
           php tests/service_cases32.php
           php -d memory_limit=128M tests/service_oracles32.php
           php tests/content_gap_evidence_v292.php
+          php -d memory_limit=128M tests/integration/service_resilience32.php
           php tests/integration/service_matrix32.php
           php tests/service_semantics_v516.php
           php tests/service_adverse_v517.php
