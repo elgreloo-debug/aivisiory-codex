@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/../Seo/PageElements.php';
 require_once __DIR__.'/../Seo/CrawlCaptureText.php';
 require_once __DIR__.'/../Seo/ResponseChain.php';
 require_once __DIR__.'/BacklinkScope.php';
@@ -10,7 +11,7 @@ require_once __DIR__.'/Catalog.php';require_once __DIR__.'/MetricContract.php';r
 /** Full registry dispatch of bounded supplied-data processing. Capability gaps never become fabricated success. */
 final class Executor {
  public const VERSION='service-workbench-20261105-html';
- public static function version(string $service,?array $data=null):string {if($data!==null&&array_key_exists('_groq_import',$data))return 'groq-imported-review-20261111-all';return match($service){'backlinks'=>BacklinkScope::VERSION,'search_intent','ai_page_analysis'=>'ai-workbench-evidence-20261111','decline_detection'=>is_array($data)&&array_key_exists('content_context',$data)?DeclineMethods::CONTENT:\AIVisiory\Services\LocalDataProcessors::DECLINE_VERSION,'revenue_attribution'=>Analytics::ATTRIBUTION_VERSION,'metadata'=>MetadataCanonical::VERSION,'page_seo'=>!empty($data['http_evidence'])?'page-seo-http-20261217':\AIVisiory\Seo\ModifiedDateEvidence::PAGE_VERSION,'mobile'=>'mobile-20261106-input-modes','broken_links'=>LinkResponses::VERSION,'technical_seo','keyword_recommendations','fix_verification'=>ServiceBranchContracts::profiles()['services'][$service]['method_version'],default=>self::VERSION};}
+ public static function version(string $service,?array $data=null):string {if($data!==null&&array_key_exists('_groq_import',$data))return 'groq-imported-review-20261111-all';return match($service){'images','internal_links'=>\AIVisiory\Seo\PageElements::VERSION,'backlinks'=>BacklinkScope::VERSION,'search_intent','ai_page_analysis'=>'ai-workbench-evidence-20261111','decline_detection'=>is_array($data)&&array_key_exists('content_context',$data)?DeclineMethods::CONTENT:\AIVisiory\Services\LocalDataProcessors::DECLINE_VERSION,'revenue_attribution'=>Analytics::ATTRIBUTION_VERSION,'metadata'=>MetadataCanonical::VERSION,'page_seo'=>!empty($data['http_evidence'])?'page-seo-http-20261217':\AIVisiory\Seo\ModifiedDateEvidence::PAGE_VERSION,'mobile'=>'mobile-20261106-input-modes','broken_links'=>LinkResponses::VERSION,'technical_seo','keyword_recommendations','fix_verification'=>ServiceBranchContracts::profiles()['services'][$service]['method_version'],default=>self::VERSION};}
  public static function run(string $service,array $data,int $project,string $lang='en',array $context=[]):array {
   $version=self::version($service,$data);$definition=Catalog::get($service);if($project<1)throw new \InvalidArgumentException('INVALID_PROJECT');$data=ServiceInputProtocol::normalize($service,$data);
   if(array_key_exists('url_inventory',$data)&&($service!=='technical_seo'||array_diff(array_keys($data),['url_inventory','_input_origin'])))throw new \InvalidArgumentException('URL_INVENTORY_BRANCH_CONFLICT');
@@ -89,6 +90,9 @@ final class Executor {
    }
    if($service==='search_intent'){$alignment=\AIVisiory\Services\LocalPageAnalyzer::run('search_intent',['url'=>$url,'html'=>$data['html'],'query'=>$data['query']??null]);$detail['query_alignment']=$alignment['query_alignment'];$detail['search_intent_scope']='EXACT_TOKEN_OVERLAP_ONLY';$metrics=['query_terms'=>count($alignment['query_alignment']['terms']),'body_coverage_percent'=>$alignment['query_alignment']['fields']['body']['coverage_percent'],'title_coverage_percent'=>$alignment['query_alignment']['fields']['title']['coverage_percent'],'description_coverage_percent'=>$alignment['query_alignment']['fields']['description']['coverage_percent'],'h1_coverage_percent'=>$alignment['query_alignment']['fields']['h1']['coverage_percent'],'checks'=>0,'issues'=>0];}
    if($service==='fix_verification'){$baseline=$context['report']['result']['detail']['diagnostics']??null;if(!$baseline)throw new \InvalidArgumentException('BASELINE_REPORT_REQUIRED');$detail['comparison']=\AIVisiory\Audit\DiagnosticReport::compare($baseline,$bundle['diagnostics']);}
+   if(in_array($service,['images','internal_links'],true)){
+    $checks=array_merge($checks,\AIVisiory\Seo\PageElements::checks($service,$url,$data,$lang));
+   }
    if($service==='broken_links'){
     $linkFactors=\AIVisiory\Seo\LinkResponseFactorEvidence::build($data['html'],$url,array_key_exists('link_responses',$data)?$data['link_responses']:[]);$links=$linkFactors['analysis'];$detail['link_response_factor_observations']=$linkFactors['factors'];
     foreach($linkFactors['factors'] as $factor)$checks[]=['code'=>$factor['factor_id'],'status'=>$factor['status'],'severity'=>'low','source'=>$factor['source'],'evidence'=>$factor['evidence'],'limitation'=>$factor['limitation'],'recommendation'=>$factor['recommendation']['text'],'verification_method'=>$factor['recommendation']['verification_method']];

@@ -32,6 +32,22 @@ final class PdfEvidenceLabels {
  }
 
  private const FIELDS=[
+  'image_count'=>['Images','Изображения','Зображення'],
+  'missing_alt_attribute'=>['Missing alt','Без атрибута alt','Без атрибута alt'],
+  'empty_alt_count'=>['Empty alt','Пустой alt','Порожній alt'],
+  'names_checked'=>['Image names checked','Проверено имён файлов','Перевірено назв файлів'],
+  'opaque_names'=>['Generic or opaque names','Шаблонные или непрозрачные имена','Шаблонні або непрозорі назви'],
+  'internal_count'=>['Internal links','Внутренние ссылки','Внутрішні посилання'],
+  'external_count'=>['External links','Внешние ссылки','Зовнішні посилання'],
+  'unresolved_hrefs'=>['Invalid addresses','Некорректные адреса','Некоректні адреси'],
+  'blank_anchors'=>['Links without words','Ссылки без слов','Посилання без слів'],
+  'generic_count'=>['Generic link labels','Общие подписи ссылок','Загальні підписи посилань'],
+  'compared_anchors'=>['Link labels compared','Сопоставлено подписей','Зіставлено підписів'],
+  'common_word_count'=>['Labels sharing a word with the title','Подписи с общим словом с заголовком','Підписи зі спільним словом із заголовком'],
+  'in_body_paragraphs'=>['Links in content paragraphs','Ссылки в абзацах основного текста','Посилання в абзацах основного тексту'],
+  'declared_link_limit'=>['User limit','Лимит пользователя','Ліміт користувача'],
+  'unique_link_count'=>['Unique destinations','Уникальные цели','Унікальні цілі'],
+  'title_input_sha256'=>['Title input SHA-256','SHA-256 заголовков','SHA-256 заголовків'],
   'overlap_method'=>['Text comparison','Сравнение текстов','Порівняння текстів'],
   'threshold_percent'=>['Threshold, %','Порог, %','Поріг, %'],
   'texts_supplied'=>['Texts supplied','Передано текстов','Надано текстів'],

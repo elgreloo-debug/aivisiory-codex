@@ -12669,6 +12669,17 @@
     },
     "workspace_data_schema": {
       "properties": {
+        "target_titles": {
+          "type": "array",
+          "title": {"en":"Linked page titles (optional JSON)","ru":"Заголовки целевых страниц (необязательный JSON)","uk":"Заголовки цільових сторінок (необов’язковий JSON)"},
+          "example": [{"url":"https://example.org/shop","title":"Shop"}],
+          "maxItems": 200,
+          "items": {"type":"object","required":["url","title"],"additionalProperties":false,"properties":{"url":{"type":"string","format":"uri"},"title":{"type":"string","maxLength":300}}}
+        },
+        "internal_link_limit": {
+          "type":"integer","minimum":1,"maximum":10000,
+          "title":{"en":"Internal link limit (optional)","ru":"Лимит внутренних ссылок (необязательно)","uk":"Ліміт внутрішніх посилань (необов’язково)"}
+        },
         "html": {
           "type": "string",
           "maxLength": 1048576

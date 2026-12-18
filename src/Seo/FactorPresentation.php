@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Seo;
+require_once __DIR__.'/PageElements.php';
 require_once __DIR__.'/GraphAdvice.php';
 require_once __DIR__.'/CrawlCaptureText.php';
 require_once __DIR__.'/ResponseChain.php';
@@ -49,9 +50,16 @@ final class FactorPresentation {
     'review'=>'Check matching passages and common templates before merging pages. Repeat the comparison after editing.',
     'clear'=>'Check sample coverage before drawing conclusions about other pages.']
   };
-  return ['inventory'=>$inventory[$lang],'httpLinks'=>$http[$lang],'overlap'=>$overlap,'robotsCapture'=>RobotsCaptureText::dictionary($lang),'address'=>UrlFactorText::dictionary($lang),'html_modified_dates'=>$dates[$lang],'site_graph'=>['advice'=>GraphAdvice::dictionary($lang),'limitations'=>$graphLimits,'recommendations'=>$recommendations],'html_local'=>$html[$lang],'html_schema'=>$schema[$lang],'limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
+  return ['elementLabels'=>PageElements::labels($lang),'elements'=>PageElements::texts($lang),'inventory'=>$inventory[$lang],'httpLinks'=>$http[$lang],'overlap'=>$overlap,'robotsCapture'=>RobotsCaptureText::dictionary($lang),'address'=>UrlFactorText::dictionary($lang),'html_modified_dates'=>$dates[$lang],'site_graph'=>['advice'=>GraphAdvice::dictionary($lang),'limitations'=>$graphLimits,'recommendations'=>$recommendations],'html_local'=>$html[$lang],'html_schema'=>$schema[$lang],'limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
  }
  public static function check(array $check,string $lang):array {
+  if(($check['evidence']['measurement_version']??null)===PageElements::VERSION){
+   $d=self::dictionary($lang);
+   $check['recommendation']=$d['elements'][$check['code']];
+   $check['limitation']=$d['elements']['limit'];
+   $check['display_status']=$d['states'][$check['status']];
+   return $check;
+  }
   if(($check['evidence']['measurement_version']??null)===ResponseChain::VERSION)return ResponseChain::display($check,$lang);
   if(($check['evidence']['measurement_version']??null)==='crawl-factor-evidence-20261218')return CrawlCaptureText::apply($check,$lang);
   if(($check['source']??null)==='USER_SUPPLIED_HTTP_CAPTURE'&&isset($check['evidence']['header_directives'])

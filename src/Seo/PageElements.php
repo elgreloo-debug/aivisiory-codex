@@ -1,0 +1,131 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\Seo;
+use AIVisiory\Crawl\UrlReference as Url;
+use AIVisiory\ServiceWorkbench\Input;
+
+final class PageElements {
+ public const VERSION='page-elements-20261218';
+ private static function words(string $s):array {
+  preg_match_all('/[\p{L}\p{M}\p{N}]+/u',mb_strtolower($s,'UTF-8'),$matches);
+  return $matches[0];
+ }
+ private static function linkText(\DOMNode $node):string {
+  if($node instanceof \DOMText)return $node->textContent;
+  if(!$node instanceof \DOMElement||$node->hasAttribute('hidden')||in_array($node->tagName,['script','style','template'],true))return '';
+  if($node->tagName==='img')return $node->getAttribute('alt');
+  $text='';
+  foreach($node->childNodes as $child)$text.=' '.self::linkText($child);
+  return $text;
+ }
+ public static function checks(string $service,string $url,array $data,string $lang):array {
+  $doc=new \DOMDocument();
+  $prior=libxml_use_internal_errors(true);
+  try{$doc->loadHTML('<?xml encoding="UTF-8">'.$data['html'],LIBXML_NONET|LIBXML_NOERROR|LIBXML_NOWARNING);}
+  finally{libxml_clear_errors();libxml_use_internal_errors($prior);}
+  $xp=new \DOMXPath($doc);
+  $base=$url;
+  $element=$xp->query('//base[@href]')->item(0);
+  if($element&&trim($element->getAttribute('href'))!=='')$base=Url::resolve($url,trim($element->getAttribute('href')));
+  $basis=['measurement_version'=>self::VERSION,'page_url'=>$url,'html_sha256'=>hash('sha256',$data['html'])];
+  $texts=self::texts($lang);
+  $out=[];
+  $add=static function(string $id,?bool $flag,array $facts)use(&$out,$basis,$texts){
+   $status=$flag===null?'NOT_MEASURED':($flag?'NEEDS_REVIEW':'OBSERVED');
+   $out[]=['code'=>$id,'status'=>$status,'source'=>'HTML_ONLY','severity'=>'low','evidence'=>$basis+$facts,
+    'recommendation'=>$texts[$id],'limitation'=>$texts['limit']];
+  };
+  if($service==='images'){
+   $images=$xp->query('//img[not(ancestor::template)]');
+   $missing=$empty=$names=$generic=0;
+   foreach($images as $img){
+    if(!$img->hasAttribute('alt'))$missing++;
+    elseif(!preg_match('/[^\s\p{Z}]/u',$img->getAttribute('alt')))$empty++;
+    $src=trim($img->getAttribute('src'));
+    if($src===''||$src[0]==='#'||$src[0]==='?')continue;
+    try{$path=parse_url(Url::resolve($base,$src),PHP_URL_PATH);}catch(\InvalidArgumentException){continue;}
+    if(!$path||str_ends_with($path,'/'))continue;
+    $stem=pathinfo(rawurldecode(basename($path)),PATHINFO_FILENAME);
+    if($stem==='')continue;
+    $names++;
+    if(preg_match('/^(?:image|img|photo|picture|banner|download|untitled|(?:img|image|photo)[-_]?\d+|[a-f0-9]{16,})$/iD',$stem))$generic++;
+   }
+   $add('B14',$images->length?$missing>0:null,['image_count'=>$images->length,'missing_alt_attribute'=>$missing,'empty_alt_count'=>$empty]);
+   $add('B15',$names?$generic>0:null,['image_count'=>$images->length,'names_checked'=>$names,'opaque_names'=>$generic]);
+   return $out;
+  }
+  $titles=[];$origin=Url::origin($url);
+  $rows=array_key_exists('target_titles',$data)?Input::rows($data['target_titles'],200,true):[];
+  foreach($rows as $row){
+   $target=Input::url($row['url']??null);
+   $title=Input::text($row['title']??null,300);
+   if(array_diff(array_keys($row),['url','title'])||Url::origin($target)!==$origin||isset($titles[$target])||!self::words($title))
+    throw new \InvalidArgumentException('INVALID_HTML_INPUT');
+   $titles[$target]=$title;
+  }
+  $limit=array_key_exists('internal_link_limit',$data)?Input::integer($data['internal_link_limit'],1,10000):null;
+  $inside=$outside=$empty=$generic=$matched=$compared=$context=$invalid=0;
+  $seen=[];
+  foreach($xp->query('//a[@href and not(ancestor::template)]') as $link){
+   $ref=trim($link->getAttribute('href'));
+   if($ref===''||$ref[0]==='#'||preg_match('~^(?!https?:)[a-z][a-z0-9+.\-]*:~i',$ref))continue;
+   try{$target=Url::resolve($base,$ref);}catch(\InvalidArgumentException){$invalid++;continue;}
+   if(Url::origin($target)!==$origin){$outside++;continue;}
+   $inside++;$seen[$target]=true;
+   $words=self::words(self::linkText($link));
+   if(!$words)$empty++;
+   elseif(in_array(implode(' ',$words),['click here','read more','learn more','here','more','подробнее','читать далее','здесь','детальніше','читати далі'],true))$generic++;
+   if(isset($titles[$target])&&$words){
+    $compared++;
+    if(array_intersect($words,self::words($titles[$target])))$matched++;
+   }
+   if($xp->evaluate('boolean(ancestor::p and (ancestor::article or ancestor::main) and not(ancestor::nav or ancestor::footer or ancestor::header or ancestor::aside))',$link))$context++;
+  }
+  if(array_diff_key($titles,$seen))throw new \InvalidArgumentException('INVALID_HTML_INPUT');
+  $common=['internal_count'=>$inside,'unresolved_hrefs'=>$invalid];
+  $add('B16',$inside?($empty+$generic)>0:null,$common+['blank_anchors'=>$empty,'generic_count'=>$generic]);
+  $add('B17',$invalid&&!$outside?null:false,['external_count'=>$outside,'unresolved_hrefs'=>$invalid]);
+  $add('E09',$compared?$matched<$compared:null,$common+['compared_anchors'=>$compared,'common_word_count'=>$matched,'title_input_sha256'=>hash('sha256',json_encode($titles,JSON_THROW_ON_ERROR))]);
+  $add('E14',$inside?false:null,$common+['in_body_paragraphs'=>$context]);
+  $add('E16',$limit===null||($invalid&&$inside<=$limit)?null:$inside>$limit,$common+['declared_link_limit'=>$limit,'unique_link_count'=>count($seen)]);
+  return $out;
+ }
+ public static function labels(string $lang):array {
+  require_once __DIR__.'/../ServiceWorkbench/PdfEvidenceLabels.php';
+  $all=\AIVisiory\ServiceWorkbench\PdfEvidenceLabels::labels($lang);
+  return array_intersect_key($all,array_flip([
+   'image_count','missing_alt_attribute','empty_alt_count','names_checked','opaque_names',
+   'internal_count','external_count','unresolved_hrefs','blank_anchors','generic_count',
+   'compared_anchors','common_word_count','in_body_paragraphs','declared_link_limit','unique_link_count'
+  ]));
+ }
+ public static function texts(string $lang):array {
+  $i=match($lang){'ru'=>1,'ua','uk'=>2,default=>0};
+  return [
+   'limit'=>['Supplied HTML only. No rendering or requests. Target titles and link budgets are user inputs. No ranking impact inferred.',
+    'Проверен переданный HTML без загрузки страниц и отрисовки. Заголовки целей и лимит задаёт пользователь. Влияние на позиции не измерено.',
+    'Перевірено наданий HTML без завантаження сторінок і відтворення. Заголовки цілей і ліміт задає користувач. Вплив на позиції не виміряно.'][$i],
+   'B14'=>['Describe informative images. Use empty alt for decoration. Check the purpose of each empty description.',
+    'Опишите информативные изображения. Для декоративных используйте пустой alt. Проверьте назначение каждого изображения с пустым описанием.',
+    'Опишіть інформативні зображення. Для декоративних використовуйте порожній alt. Перевірте призначення кожного зображення з порожнім описом.'][$i],
+   'B15'=>['Review generic image names. Keep generated asset hashes when required by the delivery system.',
+    'Проверьте шаблонные имена изображений. Сохраните хеши файлов, если они нужны системе доставки.',
+    'Перевірте шаблонні назви зображень. Збережіть хеші файлів, якщо вони потрібні системі доставки.'][$i],
+   'B16'=>['Review empty and generic link text. Make the destination clear from the text or image alt.',
+    'Проверьте пустые и общие подписи ссылок. Уточните назначение ссылки в тексте или alt изображения.',
+    'Перевірте порожні й загальні підписи посилань. Уточніть призначення в тексті або alt зображення.'][$i],
+   'B17'=>['Check external references against the original sources. Counts do not establish reliability or availability.',
+    'Сверьте внешние ссылки с первоисточниками. Число ссылок не подтверждает достоверность и доступность.',
+    'Звірте зовнішні посилання з першоджерелами. Кількість посилань не підтверджує достовірність і доступність.'][$i],
+   'E09'=>['Supply the linked page titles. Compare anchors with no shared words manually. Word overlap alone cannot establish relevance.',
+    'Передайте заголовки целевых страниц. Вручную сравните анкоры без общих слов с заголовками. Совпадение слов не доказывает смысловую связь.',
+    'Надайте заголовки цільових сторінок. Вручну зіставте анкори без спільних слів із заголовками. Збіг слів не доводить змістовий зв’язок.'][$i],
+   'E14'=>['Review links in paragraphs within main or article outside navigation. Check whether each one helps readers.',
+    'Проверьте ссылки в абзацах main или article вне навигации. Убедитесь, что каждая помогает читателю.',
+    'Перевірте посилання в абзацах main або article поза навігацією. Переконайтеся, що кожне допомагає читачеві.'][$i],
+   'E16'=>['Set a page-specific limit. Review repeated destinations before removing links. No universal SEO limit applies.',
+    'Задайте лимит для страницы. Перед удалением ссылок проверьте повторные переходы к одному адресу. Универсального SEO-лимита нет.',
+    'Задайте ліміт для сторінки. Перед видаленням посилань перевірте повторні переходи до однієї адреси. Універсального SEO-ліміту немає.'][$i]
+  ];
+ }
+}
