@@ -1,0 +1,212 @@
+{
+  "sha": "2e52d79386bbfff22e8172652a130a5784a52bc2",
+  "ci": {
+    "conclusion": "success",
+    "headSha": "2e52d79386bbfff22e8172652a130a5784a52bc2",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "name": "backlinks (chrome)",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job"
+          },
+          {
+            "conclusion": "success",
+            "name": "Initialize containers"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v6"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run shivammathur/setup-php@v2"
+          },
+          {
+            "conclusion": "success",
+            "name": "Verify shared retry and refusal handling"
+          },
+          {
+            "conclusion": "success",
+            "name": "Check backlink evidence and saved reports"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v6"
+          },
+          {
+            "conclusion": "success",
+            "name": "Stop containers"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job"
+          }
+        ]
+      },
+      {
+        "conclusion": "success",
+        "name": "backlinks (firefox)",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job"
+          },
+          {
+            "conclusion": "success",
+            "name": "Initialize containers"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v6"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run shivammathur/setup-php@v2"
+          },
+          {
+            "conclusion": "skipped",
+            "name": "Verify shared retry and refusal handling"
+          },
+          {
+            "conclusion": "success",
+            "name": "Check backlink evidence and saved reports"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v6"
+          },
+          {
+            "conclusion": "success",
+            "name": "Stop containers"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job"
+          }
+        ]
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50285839883"
+  },
+  "scope": "Follow-up adding six loopback expiry POSTs to the verified workflow. Same gates. No product changes since 6c3f552.",
+  "reviewer": "Codex",
+  "previous": "verification/save-errors-20261218/review.json",
+  "results": [
+    "PASS 6 loopback POSTs, idle and absolute expiry, three report kinds, HTTP 401 before DB",
+    "{\"status\":\"PASS\",\"checks\":90,\"scope\":\"Tab-local pending key,digest privacy,reload reuse,edited input,concurrency,corruption consent,storage failure,fallback, conflict consent and matched cleanup\"}",
+    "PASS chrome EN RU UA session, stale form in service, page and set, proxy 401/403/429, focus, preserved input and zero writes",
+    "PASS firefox EN RU UA session, stale form in service, page and set, proxy 401/403/429, focus, preserved input and zero writes",
+    "PASS Backlinks 51 firefox reports, EN RU UA, live and reopened, 9 at 500 px, offline, HTTP 503, incomplete success and lost response replay",
+    "PASS Backlinks 51 chrome reports, EN RU UA, live and reopened, 9 at 390 px, offline, HTTP 503, incomplete success and lost response replay",
+    "PASS Backlinks F01-F15: 64 combinations x 2 origins, changed, resolved and sampled advice EN RU UA HTML PDF"
+  ],
+  "files": {
+    ".github/workflows/backlinks.yml": "53fb4fad393e3e00dddcc16bed485048e3d921be24000fe66de19f533ec03a49",
+    "tests/save_expiry_http.php": "0bff3196cb359e12904812c9ce69866e61bec4b3a8b4a7c79492f06467dfc8f4"
+  },
+  "retained": {
+    "factor/F01": [
+      "specification",
+      "source_contract",
+      "algorithm_and_counterexamples",
+      "recommendation_ui_pdf_reanalysis"
+    ],
+    "factor/F02": [
+      "specification",
+      "source_contract",
+      "algorithm_and_counterexamples",
+      "recommendation_ui_pdf_reanalysis"
+    ],
+    "factor/F03": [
+      "specification",
+      "source_contract",
+      "algorithm_and_counterexamples",
+      "recommendation_ui_pdf_reanalysis"
+    ],
+    "factor/F04": [
+      "specification",
+      "source_contract",
+      "algorithm_and_counterexamples",
+      "recommendation_ui_pdf_reanalysis"
+    ],
+    "factor/F05": [
+      "specification",
+      "source_contract",
+      "algorithm_and_counterexamples",
+      "recommendation_ui_pdf_reanalysis"
+    ],
+    "factor/F06": [
+      "specification",
+      "source_contract",
+      "algorithm_and_counterexamples",
+      "recommendation_ui_pdf_reanalysis"
+    ],
+    "factor/F07": [
+      "specification",
+      "source_contract",
+      "algorithm_and_counterexamples",
+      "recommendation_ui_pdf_reanalysis"
+    ],
+    "factor/F08": [
+      "specification",
+      "source_contract",
+      "algorithm_and_counterexamples",
+      "recommendation_ui_pdf_reanalysis"
+    ],
+    "factor/F09": [
+      "specification",
+      "source_contract",
+      "algorithm_and_counterexamples",
+      "recommendation_ui_pdf_reanalysis"
+    ],
+    "factor/F10": [
+      "specification",
+      "source_contract",
+      "algorithm_and_counterexamples",
+      "recommendation_ui_pdf_reanalysis"
+    ],
+    "factor/F11": [
+      "specification",
+      "source_contract",
+      "algorithm_and_counterexamples",
+      "recommendation_ui_pdf_reanalysis"
+    ],
+    "factor/F12": [
+      "specification",
+      "source_contract",
+      "algorithm_and_counterexamples",
+      "recommendation_ui_pdf_reanalysis"
+    ],
+    "factor/F13": [
+      "specification",
+      "source_contract",
+      "algorithm_and_counterexamples",
+      "recommendation_ui_pdf_reanalysis"
+    ],
+    "factor/F14": [
+      "specification",
+      "source_contract",
+      "algorithm_and_counterexamples",
+      "recommendation_ui_pdf_reanalysis"
+    ],
+    "factor/F15": [
+      "specification",
+      "source_contract",
+      "algorithm_and_counterexamples",
+      "recommendation_ui_pdf_reanalysis"
+    ],
+    "service/backlinks": [
+      "invalid_empty_boundary",
+      "persistence_and_access",
+      "row_size_time_limits",
+      "repeat_cancel_retry",
+      "complete_specification",
+      "all_branch_oracles",
+      "recommendation_chain"
+    ]
+  }
+}
