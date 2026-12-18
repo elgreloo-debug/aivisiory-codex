@@ -1,0 +1,1406 @@
+{
+  "baseline": "f8d508951b57b41f25632100063eb9253c7b02f8",
+  "sha": "f4e609889f0d31aa0da477c1d966fe8f8b6884fd",
+  "scope": "Local service inputs, history and access on disposable MySQL. No browser or human acceptance.",
+  "reviewer": "Codex technical review",
+  "files": {
+    ".github/workflows/services32.yml": "b4f61c215fd0d044d9278dda4ef63cfbac16027ba5302094cf99de375226d930",
+    "src/ServiceWorkbench/Analyses.php": "68ebd9390a31d5b055f652e426dc489a3c5e36053ea7f0552a1feea828b8bf08",
+    "tests/fixtures/site_graph_20261105/graph.json": "088673ae17141d5aaa5d8c137fe7a35795df0e3099e92e32a1067eeea6291f1c",
+    "tests/fixtures/url_inventory_20261106/case.json": "6394066311ec9bdc7c45234e7c5609178b5fe842e8da81dc060987563c5aa102",
+    "tests/integration/service_matrix32.php": "b4f4f061651cd74792454ca75b4b1f19629a38e9ad422d0ac4013f7b6491ad40",
+    "tests/service_cases32.php": "bd52bf0fc929680b979916ad529a5feb9f21c56dc97d0bcce8304dfaad26b528",
+    "tests/service_oracles32.php": "8195a8f9f71d5d38e56538b7d9f540637f6b0b422caef156bfefa4abc461b445",
+    "tests/support/ServiceCases32.php": "c64cd98f6075cd230cf5bbd68a567c5633b4a20d4a6eb91aee26ef51cab06a39"
+  },
+  "local": {
+    "content_gap_unicode_20261115": [
+      "{\"status\":\"PASS\",\"checks\":24,\"scope\":\"Independent EN\\/RU\\/UA\\/accented Latin case examples,unique support,no false target absence;not semantic\\/SEO acceptance\"}"
+    ],
+    "test_local_content_gap_v334": [
+      "PASS content gap evaluator v334"
+    ],
+    "pagespeed_lab_v282": [
+      "PASS pagespeed lab score bands and invalid inputs"
+    ],
+    "content_gap_evidence_v292": [
+      "PASS content_gap_evidence_v292"
+    ],
+    "pagespeed_c06": [
+      "{\"status\":\"PASS\",\"checks\":183}"
+    ],
+    "pagespeed_evidence_v281": [
+      "PASS performance evidence boundaries and validation"
+    ],
+    "ai_entity_boundaries_v279": [
+      "PASS 7 Unicode entity boundary cases"
+    ],
+    "factor_boundaries_v517": [
+      "PASS18 threshold boundaries and7 zero/unknown/duplicate checks"
+    ],
+    "test_factor_evidence_boundary_v418": [
+      "PASS factor evidence boundary v418"
+    ],
+    "test_factor_evidence_guard_v431": [
+      "PASS factor evidence guard v431 (8 cases)"
+    ],
+    "test_factor_recommendations_v318": [
+      "PASS factor recommendations v318"
+    ],
+    "test_factor_recommendations_v319": [
+      "PASS factor recommendations v319"
+    ],
+    "test_factor_source_boundary_v320": [
+      "PASS factor source boundary v320"
+    ],
+    "test_factor_count_consistency_v432": [
+      "PASS factor count consistency v432 (8 cases)"
+    ],
+    "test_factor_integrity_v414": [
+      "PASS factor integrity v414"
+    ],
+    "backlink_chain": [
+      "PASS Backlinks F01-F15: 64 combinations x 2 origins, changed, resolved and sampled advice EN RU UA HTML PDF",
+      "PASS Backlinks shared and distinct report periods EN RU UA"
+    ],
+    "snapshot_batch": [
+      "PASS snapshot en case 0 A27 A28 B18 D05 E01 HTML PDF",
+      "PASS snapshot en case 1 A27 A28 B18 D05 E01 HTML PDF",
+      "PASS snapshot ru case 0 A27 A28 B18 D05 E01 HTML PDF",
+      "PASS snapshot ru case 1 A27 A28 B18 D05 E01 HTML PDF",
+      "PASS snapshot ua case 0 A27 A28 B18 D05 E01 HTML PDF",
+      "PASS snapshot ua case 1 A27 A28 B18 D05 E01 HTML PDF"
+    ]
+  },
+  "ci": {
+    "matrix": {
+      "conclusion": "success",
+      "headSha": "f4e609889f0d31aa0da477c1d966fe8f8b6884fd",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "services32",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify service branches and access on MySQL"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50345604233"
+    },
+    "backlinks": {
+      "conclusion": "success",
+      "headSha": "f4e609889f0d31aa0da477c1d966fe8f8b6884fd",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "backlinks (chrome)",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify shared retry and refusal handling"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check backlink evidence and saved reports"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "success",
+          "name": "backlinks (firefox)",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "skipped",
+              "name": "Verify shared retry and refusal handling"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check backlink evidence and saved reports"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50345637828"
+    }
+  },
+  "checks": {
+    "matrix": [
+      "PASS en page_seo/base",
+      "PASS en technical_seo/base",
+      "PASS en metadata/base",
+      "PASS en content/base",
+      "PASS en keyword_recommendations/base",
+      "PASS en keyword_research/base",
+      "PASS en gsc_queries/base",
+      "PASS en rank_tracking/base",
+      "PASS en competitor_analysis/base",
+      "PASS en content_gaps/base",
+      "PASS en search_intent/base",
+      "PASS en ai_page_analysis/base",
+      "PASS en seo_copilot/base",
+      "PASS en geo_readiness/base",
+      "PASS en ai_mentions/base",
+      "PASS en pagespeed/base",
+      "PASS en mobile/base",
+      "PASS en schema/base",
+      "PASS en images/base",
+      "PASS en internal_links/base",
+      "PASS en cannibalization/base",
+      "PASS en broken_links/base",
+      "PASS en indexability/base",
+      "PASS en robots_sitemap/base",
+      "PASS en backlinks/base",
+      "PASS en gsc/base",
+      "PASS en ga4/base",
+      "PASS en ctr_opportunities/base",
+      "PASS en ranking_opportunities/base",
+      "PASS en conversion_opportunities/base",
+      "PASS en decline_detection/base",
+      "PASS en growth_opportunities/base",
+      "PASS en action_plan/base",
+      "PASS en fix_verification/base",
+      "PASS en post_fix_impact/base",
+      "PASS en revenue_attribution/base",
+      "PASS en history/base",
+      "PASS en monitoring/base",
+      "PASS en reports/base",
+      "PASS en mobile/html",
+      "PASS en search_intent/html",
+      "PASS en technical_seo/site_graph",
+      "PASS en technical_seo/url_inventory",
+      "PASS en pagespeed/lab",
+      "PASS en keyword_recommendations/topic",
+      "PASS en monitoring/schedule",
+      "PASS en gsc/native_envelope",
+      "PASS en ga4/native_envelope",
+      "PASS en decline_detection/content_daily",
+      "PASS en competitor_analysis/numeric",
+      "PASS en content_gaps/numeric",
+      "PASS ru page_seo/base",
+      "PASS ru technical_seo/base",
+      "PASS ru metadata/base",
+      "PASS ru content/base",
+      "PASS ru keyword_recommendations/base",
+      "PASS ru keyword_research/base",
+      "PASS ru gsc_queries/base",
+      "PASS ru rank_tracking/base",
+      "PASS ru competitor_analysis/base",
+      "PASS ru content_gaps/base",
+      "PASS ru search_intent/base",
+      "PASS ru ai_page_analysis/base",
+      "PASS ru seo_copilot/base",
+      "PASS ru geo_readiness/base",
+      "PASS ru ai_mentions/base",
+      "PASS ru pagespeed/base",
+      "PASS ru mobile/base",
+      "PASS ru schema/base",
+      "PASS ru images/base",
+      "PASS ru internal_links/base",
+      "PASS ru cannibalization/base",
+      "PASS ru broken_links/base",
+      "PASS ru indexability/base",
+      "PASS ru robots_sitemap/base",
+      "PASS ru backlinks/base",
+      "PASS ru gsc/base",
+      "PASS ru ga4/base",
+      "PASS ru ctr_opportunities/base",
+      "PASS ru ranking_opportunities/base",
+      "PASS ru conversion_opportunities/base",
+      "PASS ru decline_detection/base",
+      "PASS ru growth_opportunities/base",
+      "PASS ru action_plan/base",
+      "PASS ru fix_verification/base",
+      "PASS ru post_fix_impact/base",
+      "PASS ru revenue_attribution/base",
+      "PASS ru history/base",
+      "PASS ru monitoring/base",
+      "PASS ru reports/base",
+      "PASS ru mobile/html",
+      "PASS ru search_intent/html",
+      "PASS ru technical_seo/site_graph",
+      "PASS ru technical_seo/url_inventory",
+      "PASS ru pagespeed/lab",
+      "PASS ru keyword_recommendations/topic",
+      "PASS ru monitoring/schedule",
+      "PASS ru gsc/native_envelope",
+      "PASS ru ga4/native_envelope",
+      "PASS ru decline_detection/content_daily",
+      "PASS ru competitor_analysis/numeric",
+      "PASS ru content_gaps/numeric",
+      "PASS ua page_seo/base",
+      "PASS ua technical_seo/base",
+      "PASS ua metadata/base",
+      "PASS ua content/base",
+      "PASS ua keyword_recommendations/base",
+      "PASS ua keyword_research/base",
+      "PASS ua gsc_queries/base",
+      "PASS ua rank_tracking/base",
+      "PASS ua competitor_analysis/base",
+      "PASS ua content_gaps/base",
+      "PASS ua search_intent/base",
+      "PASS ua ai_page_analysis/base",
+      "PASS ua seo_copilot/base",
+      "PASS ua geo_readiness/base",
+      "PASS ua ai_mentions/base",
+      "PASS ua pagespeed/base",
+      "PASS ua mobile/base",
+      "PASS ua schema/base",
+      "PASS ua images/base",
+      "PASS ua internal_links/base",
+      "PASS ua cannibalization/base",
+      "PASS ua broken_links/base",
+      "PASS ua indexability/base",
+      "PASS ua robots_sitemap/base",
+      "PASS ua backlinks/base",
+      "PASS ua gsc/base",
+      "PASS ua ga4/base",
+      "PASS ua ctr_opportunities/base",
+      "PASS ua ranking_opportunities/base",
+      "PASS ua conversion_opportunities/base",
+      "PASS ua decline_detection/base",
+      "PASS ua growth_opportunities/base",
+      "PASS ua action_plan/base",
+      "PASS ua fix_verification/base",
+      "PASS ua post_fix_impact/base",
+      "PASS ua revenue_attribution/base",
+      "PASS ua history/base",
+      "PASS ua monitoring/base",
+      "PASS ua reports/base",
+      "PASS ua mobile/html",
+      "PASS ua search_intent/html",
+      "PASS ua technical_seo/site_graph",
+      "PASS ua technical_seo/url_inventory",
+      "PASS ua pagespeed/lab",
+      "PASS ua keyword_recommendations/topic",
+      "PASS ua monitoring/schedule",
+      "PASS ua gsc/native_envelope",
+      "PASS ua ga4/native_envelope",
+      "PASS ua decline_detection/content_daily",
+      "PASS ua competitor_analysis/numeric",
+      "PASS ua content_gaps/numeric",
+      "PASS boundaries page_seo/base",
+      "PASS boundaries technical_seo/base",
+      "PASS boundaries metadata/base",
+      "PASS boundaries content/base",
+      "PASS boundaries keyword_recommendations/base",
+      "PASS boundaries keyword_research/base",
+      "PASS boundaries gsc_queries/base",
+      "PASS boundaries rank_tracking/base",
+      "PASS boundaries competitor_analysis/base",
+      "PASS boundaries content_gaps/base",
+      "PASS boundaries search_intent/base",
+      "PASS boundaries ai_page_analysis/base",
+      "PASS boundaries seo_copilot/base",
+      "PASS boundaries geo_readiness/base",
+      "PASS boundaries ai_mentions/base",
+      "PASS boundaries pagespeed/base",
+      "PASS boundaries mobile/base",
+      "PASS boundaries schema/base",
+      "PASS boundaries images/base",
+      "PASS boundaries internal_links/base",
+      "PASS boundaries cannibalization/base",
+      "PASS boundaries broken_links/base",
+      "PASS boundaries indexability/base",
+      "PASS boundaries robots_sitemap/base",
+      "PASS boundaries backlinks/base",
+      "PASS boundaries gsc/base",
+      "PASS boundaries ga4/base",
+      "PASS boundaries ctr_opportunities/base",
+      "PASS boundaries ranking_opportunities/base",
+      "PASS boundaries conversion_opportunities/base",
+      "PASS boundaries decline_detection/base",
+      "PASS boundaries growth_opportunities/base",
+      "PASS boundaries action_plan/base",
+      "PASS boundaries fix_verification/base",
+      "PASS boundaries post_fix_impact/base",
+      "PASS boundaries revenue_attribution/base",
+      "PASS boundaries history/base",
+      "PASS boundaries monitoring/base",
+      "PASS boundaries reports/base",
+      "PASS boundaries mobile/html",
+      "PASS boundaries search_intent/html",
+      "PASS boundaries technical_seo/site_graph",
+      "PASS boundaries technical_seo/url_inventory",
+      "PASS boundaries pagespeed/lab",
+      "PASS boundaries keyword_recommendations/topic",
+      "PASS boundaries monitoring/schedule",
+      "PASS boundaries gsc/native_envelope",
+      "PASS boundaries ga4/native_envelope",
+      "PASS boundaries decline_detection/content_daily",
+      "PASS boundaries competitor_analysis/numeric",
+      "PASS boundaries content_gaps/numeric",
+      "PASS competitor_analysis independent gap calculations and limits",
+      "PASS content_gaps independent gap calculations and limits",
+      "PASS PageSpeed lab and field thresholds, p75 and limits",
+      "PASS content_gap_evidence_v292",
+      "PASS rollback and contention page_seo/base",
+      "PASS persistence en page_seo/base",
+      "PASS rollback and contention technical_seo/base",
+      "PASS persistence en technical_seo/base",
+      "PASS rollback and contention metadata/base",
+      "PASS persistence en metadata/base",
+      "PASS rollback and contention content/base",
+      "PASS persistence en content/base",
+      "PASS rollback and contention keyword_recommendations/base",
+      "PASS persistence en keyword_recommendations/base",
+      "PASS rollback and contention keyword_research/base",
+      "PASS persistence en keyword_research/base",
+      "PASS rollback and contention gsc_queries/base",
+      "PASS persistence en gsc_queries/base",
+      "PASS rollback and contention rank_tracking/base",
+      "PASS persistence en rank_tracking/base",
+      "PASS rollback and contention competitor_analysis/base",
+      "PASS persistence en competitor_analysis/base",
+      "PASS rollback and contention content_gaps/base",
+      "PASS persistence en content_gaps/base",
+      "PASS rollback and contention search_intent/base",
+      "PASS persistence en search_intent/base",
+      "PASS rollback and contention ai_page_analysis/base",
+      "PASS persistence en ai_page_analysis/base",
+      "PASS rollback and contention seo_copilot/base",
+      "PASS persistence en seo_copilot/base",
+      "PASS rollback and contention geo_readiness/base",
+      "PASS persistence en geo_readiness/base",
+      "PASS rollback and contention ai_mentions/base",
+      "PASS persistence en ai_mentions/base",
+      "PASS rollback and contention pagespeed/base",
+      "PASS persistence en pagespeed/base",
+      "PASS rollback and contention mobile/base",
+      "PASS persistence en mobile/base",
+      "PASS rollback and contention schema/base",
+      "PASS persistence en schema/base",
+      "PASS rollback and contention images/base",
+      "PASS persistence en images/base",
+      "PASS rollback and contention internal_links/base",
+      "PASS persistence en internal_links/base",
+      "PASS rollback and contention cannibalization/base",
+      "PASS persistence en cannibalization/base",
+      "PASS rollback and contention broken_links/base",
+      "PASS persistence en broken_links/base",
+      "PASS rollback and contention indexability/base",
+      "PASS persistence en indexability/base",
+      "PASS rollback and contention robots_sitemap/base",
+      "PASS persistence en robots_sitemap/base",
+      "PASS rollback and contention backlinks/base",
+      "PASS persistence en backlinks/base",
+      "PASS rollback and contention gsc/base",
+      "PASS persistence en gsc/base",
+      "PASS rollback and contention ga4/base",
+      "PASS persistence en ga4/base",
+      "PASS rollback and contention ctr_opportunities/base",
+      "PASS persistence en ctr_opportunities/base",
+      "PASS rollback and contention ranking_opportunities/base",
+      "PASS persistence en ranking_opportunities/base",
+      "PASS rollback and contention conversion_opportunities/base",
+      "PASS persistence en conversion_opportunities/base",
+      "PASS rollback and contention decline_detection/base",
+      "PASS persistence en decline_detection/base",
+      "PASS rollback and contention growth_opportunities/base",
+      "PASS persistence en growth_opportunities/base",
+      "PASS rollback and contention action_plan/base",
+      "PASS persistence en action_plan/base",
+      "PASS rollback and contention fix_verification/base",
+      "PASS persistence en fix_verification/base",
+      "PASS rollback and contention post_fix_impact/base",
+      "PASS persistence en post_fix_impact/base",
+      "PASS rollback and contention revenue_attribution/base",
+      "PASS persistence en revenue_attribution/base",
+      "PASS rollback and contention history/base",
+      "PASS persistence en history/base",
+      "PASS rollback and contention monitoring/base",
+      "PASS persistence en monitoring/base",
+      "PASS rollback and contention reports/base",
+      "PASS persistence en reports/base",
+      "PASS rollback and contention mobile/html",
+      "PASS persistence en mobile/html",
+      "PASS rollback and contention search_intent/html",
+      "PASS persistence en search_intent/html",
+      "PASS rollback and contention technical_seo/site_graph",
+      "PASS persistence en technical_seo/site_graph",
+      "PASS rollback and contention technical_seo/url_inventory",
+      "PASS persistence en technical_seo/url_inventory",
+      "PASS rollback and contention pagespeed/lab",
+      "PASS persistence en pagespeed/lab",
+      "PASS rollback and contention keyword_recommendations/topic",
+      "PASS persistence en keyword_recommendations/topic",
+      "PASS rollback and contention monitoring/schedule",
+      "PASS persistence en monitoring/schedule",
+      "PASS rollback and contention gsc/native_envelope",
+      "PASS persistence en gsc/native_envelope",
+      "PASS rollback and contention ga4/native_envelope",
+      "PASS persistence en ga4/native_envelope",
+      "PASS rollback and contention decline_detection/content_daily",
+      "PASS persistence en decline_detection/content_daily",
+      "PASS rollback and contention competitor_analysis/numeric",
+      "PASS persistence en competitor_analysis/numeric",
+      "PASS rollback and contention content_gaps/numeric",
+      "PASS persistence en content_gaps/numeric",
+      "PASS en 60 accepted, 61 rejected, replay preserved",
+      "PASS persistence ru page_seo/base",
+      "PASS persistence ru technical_seo/base",
+      "PASS persistence ru metadata/base",
+      "PASS persistence ru content/base",
+      "PASS persistence ru keyword_recommendations/base",
+      "PASS persistence ru keyword_research/base",
+      "PASS persistence ru gsc_queries/base",
+      "PASS persistence ru rank_tracking/base",
+      "PASS persistence ru competitor_analysis/base",
+      "PASS persistence ru content_gaps/base",
+      "PASS persistence ru search_intent/base",
+      "PASS persistence ru ai_page_analysis/base",
+      "PASS persistence ru seo_copilot/base",
+      "PASS persistence ru geo_readiness/base",
+      "PASS persistence ru ai_mentions/base",
+      "PASS persistence ru pagespeed/base",
+      "PASS persistence ru mobile/base",
+      "PASS persistence ru schema/base",
+      "PASS persistence ru images/base",
+      "PASS persistence ru internal_links/base",
+      "PASS persistence ru cannibalization/base",
+      "PASS persistence ru broken_links/base",
+      "PASS persistence ru indexability/base",
+      "PASS persistence ru robots_sitemap/base",
+      "PASS persistence ru backlinks/base",
+      "PASS persistence ru gsc/base",
+      "PASS persistence ru ga4/base",
+      "PASS persistence ru ctr_opportunities/base",
+      "PASS persistence ru ranking_opportunities/base",
+      "PASS persistence ru conversion_opportunities/base",
+      "PASS persistence ru decline_detection/base",
+      "PASS persistence ru growth_opportunities/base",
+      "PASS persistence ru action_plan/base",
+      "PASS persistence ru fix_verification/base",
+      "PASS persistence ru post_fix_impact/base",
+      "PASS persistence ru revenue_attribution/base",
+      "PASS persistence ru history/base",
+      "PASS persistence ru monitoring/base",
+      "PASS persistence ru reports/base",
+      "PASS persistence ru mobile/html",
+      "PASS persistence ru search_intent/html",
+      "PASS persistence ru technical_seo/site_graph",
+      "PASS persistence ru technical_seo/url_inventory",
+      "PASS persistence ru pagespeed/lab",
+      "PASS persistence ru keyword_recommendations/topic",
+      "PASS persistence ru monitoring/schedule",
+      "PASS persistence ru gsc/native_envelope",
+      "PASS persistence ru ga4/native_envelope",
+      "PASS persistence ru decline_detection/content_daily",
+      "PASS persistence ru competitor_analysis/numeric",
+      "PASS persistence ru content_gaps/numeric",
+      "PASS ru 60 accepted, 61 rejected, replay preserved",
+      "PASS persistence ua page_seo/base",
+      "PASS persistence ua technical_seo/base",
+      "PASS persistence ua metadata/base",
+      "PASS persistence ua content/base",
+      "PASS persistence ua keyword_recommendations/base",
+      "PASS persistence ua keyword_research/base",
+      "PASS persistence ua gsc_queries/base",
+      "PASS persistence ua rank_tracking/base",
+      "PASS persistence ua competitor_analysis/base",
+      "PASS persistence ua content_gaps/base",
+      "PASS persistence ua search_intent/base",
+      "PASS persistence ua ai_page_analysis/base",
+      "PASS persistence ua seo_copilot/base",
+      "PASS persistence ua geo_readiness/base",
+      "PASS persistence ua ai_mentions/base",
+      "PASS persistence ua pagespeed/base",
+      "PASS persistence ua mobile/base",
+      "PASS persistence ua schema/base",
+      "PASS persistence ua images/base",
+      "PASS persistence ua internal_links/base",
+      "PASS persistence ua cannibalization/base",
+      "PASS persistence ua broken_links/base",
+      "PASS persistence ua indexability/base",
+      "PASS persistence ua robots_sitemap/base",
+      "PASS persistence ua backlinks/base",
+      "PASS persistence ua gsc/base",
+      "PASS persistence ua ga4/base",
+      "PASS persistence ua ctr_opportunities/base",
+      "PASS persistence ua ranking_opportunities/base",
+      "PASS persistence ua conversion_opportunities/base",
+      "PASS persistence ua decline_detection/base",
+      "PASS persistence ua growth_opportunities/base",
+      "PASS persistence ua action_plan/base",
+      "PASS persistence ua fix_verification/base",
+      "PASS persistence ua post_fix_impact/base",
+      "PASS persistence ua revenue_attribution/base",
+      "PASS persistence ua history/base",
+      "PASS persistence ua monitoring/base",
+      "PASS persistence ua reports/base",
+      "PASS persistence ua mobile/html",
+      "PASS persistence ua search_intent/html",
+      "PASS persistence ua technical_seo/site_graph",
+      "PASS persistence ua technical_seo/url_inventory",
+      "PASS persistence ua pagespeed/lab",
+      "PASS persistence ua keyword_recommendations/topic",
+      "PASS persistence ua monitoring/schedule",
+      "PASS persistence ua gsc/native_envelope",
+      "PASS persistence ua ga4/native_envelope",
+      "PASS persistence ua decline_detection/content_daily",
+      "PASS persistence ua competitor_analysis/numeric",
+      "PASS persistence ua content_gaps/numeric",
+      "PASS ua 60 accepted, 61 rejected, replay preserved",
+      "PASS 35 bounded service semantic oracles",
+      "PASS 35 service-specific adverse branches and35 oversized inputs",
+      "PASS 27 nested service-feature contracts",
+      "{\"status\":\"PASS\",\"assertions\":87,\"scope\":\"P0 producer comparison, current branch contracts, independent lexical oracles and negative\\/mixed inputs.\"}",
+      "{\"status\":\"PASS\",\"assertions\":86,\"pdfs\":9,\"scope\":\"A14 inventory-only observations; localized recommendation\\/HTML\\/PDF, replay and method\\/source comparison.\"}",
+      "{\"status\":\"PASS\",\"checks\":32,\"scope\":\"Generic durable enqueue\\/claim\\/result commit;both tenant\\/project revocation,rollback,no input\\/result side effects,explicit restoration;no billing\\/provider\"}",
+      "{\"status\":\"PASS\",\"checks\":18,\"profiles\":[\"project_memberships\",\"tenant_memberships\"],\"scope\":\"Report job membership revocation between claim and commit;no result\\/unchanged RUNNING state;explicit retry after restoration;not cancellation or linked finance acceptance\"}",
+      "{\"status\":\"PASS\",\"checks\":160,\"profiles\":[{\"membership\":\"project_memberships\",\"daily\":false,\"origin\":\"USER_SUPPLIED_DATA\"},{\"membership\":\"tenant_memberships\",\"daily\":false,\"origin\":\"USER_SUPPLIED_DATA\"},{\"membership\":\"project_memberships\",\"daily\":false,\"origin\":\"USER_IMPORTED\"},{\"membership\":\"tenant_memberships\",\"daily\":false,\"origin\":\"USER_IMPORTED\"},{\"membership\":\"project_memberships\",\"daily\":true,\"origin\":\"USER_SUPPLIED_DATA\"},{\"membership\":\"tenant_memberships\",\"daily\":true,\"origin\":\"USER_SUPPLIED_DATA\"},{\"membership\":\"project_memberships\",\"daily\":true,\"origin\":\"USER_IMPORTED\"},{\"membership\":\"tenant_memberships\",\"daily\":true,\"origin\":\"USER_IMPORTED\"}],\"scope\":\"Unlinked report job revocation before claim,unchanged state\\/no child result,real CLI after restoring access;not running cancellation or linked finance acceptance\"}",
+      "{\"status\":\"PASS\",\"checks\":28,\"profiles\":[\"project_memberships\",\"tenant_memberships\"],\"scope\":\"Disposable DEMO wallet only;linked report start revocation and unchanged reserve,restoration,settlement replay;no production prices or customer charges\"}"
+    ],
+    "backlinks": [
+      "{\"status\":\"PASS\",\"checks\":90,\"scope\":\"Tab-local pending key,digest privacy,reload reuse,edited input,concurrency,corruption consent,storage failure,fallback, conflict consent and matched cleanup\"}",
+      "PASS 6 loopback POSTs, idle and absolute expiry, three report kinds, HTTP 401 before DB",
+      "PASS backlink evidence metrics and strict boolean validation",
+      "PASS F03 five cases, three locales, eight rejections, 1000 rows and empty",
+      "PASS legacy F01 F02 F05, no invented F03",
+      "PASS F06 F07 F08 snapshots, partial and empty, exact sets, dates, coverage, retries and three locales",
+      "PASS 512 three-pair snapshot histories against bitmask oracle",
+      "PASS F04 overlapping reasons, no score, explicit nofollow, 1000 unverified links",
+      "PASS F09 F15 overlapping, corrected, insufficient, EN RU UA HTML PDF, 1000 hosts and 1001 rejection",
+      "PASS F10-F14 independent counts, revisions, partial inputs, 7 rejections, 100 pages, Unicode, EN RU UA HTML PDF",
+      "PASS Backlinks F01-F15: 64 combinations x 2 origins, changed, resolved and sampled advice EN RU UA HTML PDF",
+      "PASS Backlinks shared and distinct report periods EN RU UA",
+      "PASS Backlinks contract 23 inputs x 2 origins, envelope, states, billing, storage and nested fields",
+      "PASS backlink target and scope identity, partial coverage, empty snapshot and bounded local storage",
+      "PASS MySQL 1000 unique long anchors, replay, reload, PDF and rollback on conflicting coverage",
+      "PASS MySQL 21 reports, 21 retries, 5 invalid inputs, 63 HTML and PDF pairs, project isolation and revocation",
+      "PASS Backlinks input 1048576 and +1, missing/invalid/empty, two origins and scoped worker caps",
+      "PASS Backlinks 4 concurrent saves, conflicting key, user and tenant isolation, empty history, two revocations after claim and restored commit",
+      "PASS Backlinks USER_SUPPLIED_DATA input=597819 result=1731698 elapsed cumulative=0.511s parent peak=29360128",
+      "PASS Backlinks USER_IMPORTED input=1048576 result=2185318 elapsed cumulative=0.974s parent peak=33886208",
+      "PASS Backlinks 18 cancellation, stop and timeout cases with terminal retry, real recovery, immutable history and no billing",
+      "{\"status\":\"PASS\",\"checks\":94,\"profiles\":2}",
+      "PASS chrome EN RU UA session, stale form in service, page and set, proxy 401/403/429, focus, preserved input and zero writes",
+      "PASS Backlinks 51 chrome reports, EN RU UA, live and reopened, 9 at 390 px, offline, HTTP 503, incomplete success and lost response replay",
+      "PASS backlink evidence metrics and strict boolean validation",
+      "PASS F03 five cases, three locales, eight rejections, 1000 rows and empty",
+      "PASS legacy F01 F02 F05, no invented F03",
+      "PASS F06 F07 F08 snapshots, partial and empty, exact sets, dates, coverage, retries and three locales",
+      "PASS 512 three-pair snapshot histories against bitmask oracle",
+      "PASS F04 overlapping reasons, no score, explicit nofollow, 1000 unverified links",
+      "PASS F09 F15 overlapping, corrected, insufficient, EN RU UA HTML PDF, 1000 hosts and 1001 rejection",
+      "PASS F10-F14 independent counts, revisions, partial inputs, 7 rejections, 100 pages, Unicode, EN RU UA HTML PDF",
+      "PASS Backlinks F01-F15: 64 combinations x 2 origins, changed, resolved and sampled advice EN RU UA HTML PDF",
+      "PASS Backlinks shared and distinct report periods EN RU UA",
+      "PASS Backlinks contract 23 inputs x 2 origins, envelope, states, billing, storage and nested fields",
+      "PASS backlink target and scope identity, partial coverage, empty snapshot and bounded local storage",
+      "PASS MySQL 1000 unique long anchors, replay, reload, PDF and rollback on conflicting coverage",
+      "PASS MySQL 21 reports, 21 retries, 5 invalid inputs, 63 HTML and PDF pairs, project isolation and revocation",
+      "PASS Backlinks input 1048576 and +1, missing/invalid/empty, two origins and scoped worker caps",
+      "PASS Backlinks 4 concurrent saves, conflicting key, user and tenant isolation, empty history, two revocations after claim and restored commit",
+      "PASS Backlinks USER_SUPPLIED_DATA input=597819 result=1731698 elapsed cumulative=0.389s parent peak=29360128",
+      "PASS Backlinks USER_IMPORTED input=1048576 result=2185318 elapsed cumulative=0.766s parent peak=33886208",
+      "PASS Backlinks 18 cancellation, stop and timeout cases with terminal retry, real recovery, immutable history and no billing",
+      "{\"status\":\"PASS\",\"checks\":94,\"profiles\":2}",
+      "PASS firefox EN RU UA session, stale form in service, page and set, proxy 401/403/429, focus, preserved input and zero writes",
+      "PASS Backlinks 51 firefox reports, EN RU UA, live and reopened, 9 at 500 px, offline, HTTP 503, incomplete success and lost response replay"
+    ]
+  },
+  "retained": {
+    "factor/B26": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C01": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C02": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C03": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C04": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C05": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C06": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E12": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F01": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F02": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F03": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F04": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F05": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F06": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F07": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F08": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F09": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F10": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F11": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F12": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F13": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F14": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F15": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/G20": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/G21": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H25": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H27": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H31": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/I01": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/J15": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/J18": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K01": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K02": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K03": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K04": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K05": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K06": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K07": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K08": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/O11": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/O13": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P01": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P02": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P07": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "service/backlinks": {
+      "previous": {
+        "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "status": "PASS",
+        "evidence": "verification/pdf-review-20261218/review.json"
+      },
+      "gates": [
+        "invalid_empty_boundary",
+        "persistence_and_access",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    }
+  },
+  "evidence": {
+    "verification/services32-20261218/acceptance.md": "2a85a1e05667c42cf3f9273fac984c6336878042671f065591fd612d668b1098",
+    "verification/services32-20261218/limits.php": "31b10ee79a7783b66ff9642e5d1af5ba82e8526312f19b3415274f8305147d82",
+    "verification/services32-20261218/limits.txt": "f0a808881b61392c13612811cff7638b048a5ff3ccd312ee750a5ab7c7652a2e"
+  },
+  "cases": {
+    "action_plan": [
+      "action_plan/base"
+    ],
+    "ai_mentions": [
+      "ai_mentions/base"
+    ],
+    "ai_page_analysis": [
+      "ai_page_analysis/base"
+    ],
+    "backlinks": [
+      "backlinks/base"
+    ],
+    "broken_links": [
+      "broken_links/base"
+    ],
+    "competitor_analysis": [
+      "competitor_analysis/base",
+      "competitor_analysis/numeric"
+    ],
+    "content": [
+      "content/base"
+    ],
+    "content_gaps": [
+      "content_gaps/base",
+      "content_gaps/numeric"
+    ],
+    "conversion_opportunities": [
+      "conversion_opportunities/base"
+    ],
+    "ctr_opportunities": [
+      "ctr_opportunities/base"
+    ],
+    "decline_detection": [
+      "decline_detection/base",
+      "decline_detection/content_daily"
+    ],
+    "fix_verification": [
+      "fix_verification/base"
+    ],
+    "ga4": [
+      "ga4/base",
+      "ga4/native_envelope"
+    ],
+    "geo_readiness": [
+      "geo_readiness/base"
+    ],
+    "growth_opportunities": [
+      "growth_opportunities/base"
+    ],
+    "gsc": [
+      "gsc/base",
+      "gsc/native_envelope"
+    ],
+    "gsc_queries": [
+      "gsc_queries/base"
+    ],
+    "history": [
+      "history/base"
+    ],
+    "images": [
+      "images/base"
+    ],
+    "indexability": [
+      "indexability/base"
+    ],
+    "internal_links": [
+      "internal_links/base"
+    ],
+    "keyword_recommendations": [
+      "keyword_recommendations/base",
+      "keyword_recommendations/topic"
+    ],
+    "metadata": [
+      "metadata/base"
+    ],
+    "mobile": [
+      "mobile/base",
+      "mobile/html"
+    ],
+    "monitoring": [
+      "monitoring/base",
+      "monitoring/schedule"
+    ],
+    "page_seo": [
+      "page_seo/base"
+    ],
+    "pagespeed": [
+      "pagespeed/base",
+      "pagespeed/lab"
+    ],
+    "post_fix_impact": [
+      "post_fix_impact/base"
+    ],
+    "rank_tracking": [
+      "rank_tracking/base"
+    ],
+    "ranking_opportunities": [
+      "ranking_opportunities/base"
+    ],
+    "reports": [
+      "reports/base"
+    ],
+    "robots_sitemap": [
+      "robots_sitemap/base"
+    ],
+    "schema": [
+      "schema/base"
+    ],
+    "search_intent": [
+      "search_intent/base",
+      "search_intent/html"
+    ],
+    "technical_seo": [
+      "technical_seo/base",
+      "technical_seo/site_graph",
+      "technical_seo/url_inventory"
+    ]
+  }
+}

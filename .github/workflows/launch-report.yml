@@ -22,3 +22,5 @@ jobs:
           python3 scripts/acceptance_kpi.py > "$RUNNER_TEMP/kpi.json"
           git show "$previous:docs/LAUNCH_REPORT_RU.md" > "$RUNNER_TEMP/previous.md"
           php tests/launch_report_consistency.php "$RUNNER_TEMP/previous.md" < "$RUNNER_TEMP/kpi.json"
+          php scripts/service_acceptance_matrix.php < "$RUNNER_TEMP/kpi.json" > "$RUNNER_TEMP/services.md"
+          diff -u docs/SERVICE_ACCEPTANCE_RU.md "$RUNNER_TEMP/services.md"
