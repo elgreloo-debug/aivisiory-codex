@@ -65,15 +65,16 @@ try {
         $post('/goog/cdp/execute',['cmd'=>$enabled?'Emulation.setDeviceMetricsOverride':'Emulation.clearDeviceMetricsOverride',
             'params'=>$enabled?['width'=>390,'height'=>844,'deviceScaleFactor'=>2,'mobile'=>true]:(object)[]]);
     };
-    $checkWidth=static function(string $case)use($js):void{
+    $checkWidth=static function(string $case)use($js,$engine):void{
         $bounds=$js('const el=document.getElementById("service-content");return [innerWidth,document.documentElement.scrollWidth,el.clientWidth,el.scrollWidth]');
-        checkPage($bounds[0]===390&&$bounds[1]<=391&&$bounds[2]>0&&$bounds[3]<=$bounds[2]+1,$case.' overflow '.json_encode($bounds));
+        $expected=$engine==="chrome"?390:500;
+        checkPage($bounds[0]===$expected&&$bounds[1]<=$expected+1&&$bounds[2]>0&&$bounds[3]<=$bounds[2]+1,$case.' overflow '.json_encode($bounds));
     };
     foreach(['en'=>'Matching topics','ru'=>'Темы совпадают','ua'=>'Теми збігаються'] as $lang=>$label)
     foreach(['mixed','unknown','corrected','changed','partialHistory','again','flags','reviewed','patternHit','patternFixed','patternUnknown','press','pressFixed','pressUnknown','combined','resolved','sampled'] as $name){
         $case=(linkCases()+historyCases()+qualityCases()+patternCases()+publicationCases()+chainCases())[$name];
         $before=$reports();
-        $narrow=$engine==="chrome"&&isset(chainCases()[$name]);
+        $narrow=isset(chainCases()[$name]);
         if(isset(chainCases()[$name]))$mobile(true);
         $url=BASE.'/analysis-workspace?project_id='.$f->projects[0].'&lang='.$lang;
         $post('/url',['url'=>$url]);
@@ -100,18 +101,20 @@ window.fetch=async (url,opts)=>{
     if(opts?.method!=="POST" || !String(url).includes("local-reports"))return realFetch(url,opts);
     attempts.push(JSON.parse(opts.body).request_key);
     if(attempts.length===1)throw new TypeError("Test disconnect");
+    if(attempts.length===2)return new Response("unavailable",{status:503});
+    if(attempts.length===3)return new Response("{}",{status:200});
     const response=await realFetch(url,opts);
-    if(attempts.length===2){
+    if(attempts.length===4){
         window.committed=(await response.json()).report_id;
         throw new TypeError("Test lost reply");
     }
     return response;
 };
 JS);
-            foreach([1,2] as $attempt){
+            foreach([1,2,3,4] as $attempt){
                 $click('#service-run');
                 until(fn()=>$js('return attempts.length===arguments[0] && !!document.querySelector("#service-message[role=alert]") && !document.getElementById("service-run").disabled',$attempt));
-                checkPage($reports()===$before+$attempt-1,"$lang unexpected writes");
+                checkPage($reports()===$before+($attempt===4?1:0),"$lang unexpected writes");
                 checkPage($js('return document.getElementById("service-data").value')===json_encode($case[0],JSON_THROW_ON_ERROR),"$lang input lost");
             }
         }
@@ -124,7 +127,7 @@ JS);
         $id=(int)$query['service_report_id'];
         checkPage($id>0 && !isset($ids[$id]) && $reports()===$before+1,'expected exactly one new report');
         $ids[$id]=true;
-        if($name==="resolved")checkPage($js('return attempts.length===3 && new Set(attempts).size===1 && Number(window.committed)===arguments[0]',$id),"$lang replay mismatch");
+        if($name==="resolved")checkPage($js('return attempts.length===5 && new Set(attempts).size===1 && Number(window.committed)===arguments[0]',$id),"$lang replay mismatch");
         foreach(['live','saved'] as $stage){
             if($stage==='saved')$post('/url',['url'=>$link]);
             $text=$js('return document.getElementById("service-content").textContent');
@@ -157,7 +160,7 @@ JS);
         }
         if(isset(chainCases()[$name]))$mobile(false);
     }
-    $result="PASS Backlinks 51 $engine reports, EN RU UA, live and reopened".($engine==="chrome"?", 9 at 390 px":", 9 narrow windows").", offline and lost response replay"."\n";
+    $result="PASS Backlinks 51 $engine reports, EN RU UA, live and reopened".($engine==="chrome"?", 9 at 390 px":", 9 at 500 px").", offline, HTTP 503, incomplete success and lost response replay"."\n";
 } catch (Throwable $e) {
     if (isset($js)) {
         try {fwrite(STDERR,json_encode($js('return [location.pathname,innerWidth,document.documentElement.scrollWidth,document.activeElement.id,Array.from(document.querySelectorAll("#service-form :invalid")).map(e=>e.id),document.getElementById("service-message")?.textContent?.slice(0,100)]')).PHP_EOL);} catch (Throwable) {}
