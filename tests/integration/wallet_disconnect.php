@@ -41,8 +41,10 @@ try{
         }
     }
     if($mode==='network'){
+        stream_socket_shutdown($listener,STREAM_SHUT_RDWR);
         fclose($client);fclose($server);fclose($listener);
-        $probe=proc_open([PHP_BINARY,'scripts/db_ready.php'],[['file','/dev/null','r'],['file','/dev/null','w'],['pipe','w']],$probePipes,null,$env);
+        echo "Private relay closed before commit\n";
+        $probe=proc_open(["timeout","12",PHP_BINARY,"scripts/db_ready.php"],[['file','/dev/null','r'],['file','/dev/null','w'],['pipe','w']],$probePipes,null,$env);
         $error=trim(stream_get_contents($probePipes[2]));fclose($probePipes[2]);
         if(proc_close($probe)!==1||$error!=='DB_NOT_READY')throw new RuntimeException('outage not detected');
     }else{
@@ -59,6 +61,7 @@ try{
         }while(microtime(true)<$deadline);
         if(!isset($fresh))throw new RuntimeException('restart timeout');
     }
+    echo "Resuming fixture after $mode interruption\n";
     file_put_contents("$dir/continue","resume");
     stream_set_blocking($pipes[1],true);
     $result=json_decode(trim(stream_get_contents($pipes[1])),true,16,JSON_THROW_ON_ERROR);
