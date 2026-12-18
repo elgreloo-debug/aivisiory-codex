@@ -1,18 +1,18 @@
 {
   "object": "service/decline_detection",
-  "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+  "sha": "e3f0dfd9533704a5b7a002f7ff86381f84109a5a",
   "reviewer": "Codex",
   "ci": {
-    "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+    "sha": "e3f0dfd9533704a5b7a002f7ff86381f84109a5a",
     "status": "PASS",
-    "evidence": "verification/backlink-patterns-20261218/review.json"
+    "evidence": "verification/integrity-audit-20261218/review.json"
   },
   "sources": {
     "src/Services/LocalDataProcessors.php": "04d5f5187fdea2b398e0ecfa608ca2ea9047743cdfc136f4c7e94244bf6474f2",
     "config/decline_branch_inventory_20261117.json": "ed0151532096e0fbac00bd5b42f0d95a8fec2fe459b612e42a89413bf24dba2d",
     "docs/DECLINE_CANONICAL_CONTRACT_RU.md": "9abfa32d750d54450d4624331484ade8f9912a50b12e41a6742b12c7b3ed5289",
     "config/service_input_modes_20261106.json": "f8646eca18d14b43b8e78dfe455e56067d75077b2c02e286102272aa99d7b1d1",
-    "src/ServiceWorkbench/Executor.php": "99c3a6b51517b4143b1503e907eab4bdac103444fc3fbc9d1523db897849b10c",
+    "src/ServiceWorkbench/Executor.php": "bbc962d5b65f35e3ade9250fb7fefbf45abac5ec52d74b9f34d0bd75999c179f",
     "src/ServiceWorkbench/DeclineMethods.php": "871c5802dbad87d4c80d45e2be14c39d4a74863e0c5fc1051040f80664f0767d",
     "src/ServiceWorkbench/DailyDecrease.php": "df40de4d35c40af3c5eaa573dcff9eb35ceb0ce13fcad28f7f1ad01997669f2c",
     "src/ServiceWorkbench/SustainedDecline.php": "d6c83255e5924b3b83afe6d38e575c3878a4dbf5e80403e4d20879b0f5b546c8",
@@ -75,12 +75,12 @@
     "public/api/local_reports.php": "a1c78e04ca5888ede0ef8e910f8def11e3bef2b3789342d36405e9cb490d8acf",
     "src/Services/JobSupervisor.php": "6fcdab05f208c2baca4fa112320d3cbfd757bb16ce69cdaacce1e37161e1155d",
     "tests/pilot_gate_integrity_ci.py": "eba918e0da64ea72fba981ada4158c9121dfdefd764835bcd307a6ba5ac76f6c",
-    ".github/workflows/offline-audit-regression.yml": "2dd65e2a322c9bd1c24887af51d171af965ad1a447736972a3199f97ff0a2132",
+    ".github/workflows/offline-audit-regression.yml": "ffc7f0e73725790878d7d919566072c74f15a1a4c0191700feaae75f1fb674e3",
     "src/ServiceWorkbench/FormSchemas.php": "2cfffe881fb14a7d663f29e7949a7e9eede976863850b9003b21e933eb7f123e",
     ".github/workflows/decline-acceptance.yml": "f8c4bc3325c461bae29755727ae9d4c67361d8957cf93a83ed95115789a4d34f",
     "src/ServiceWorkbench/View.php": "4c795fa2d9e74d545d224f4dd3dc671a8fdf30d03187f489589d9134b3f44111",
     "src/ServiceWorkbench/Pdf.php": "0acbc65d096dcea6c6bd6300fb84bea23850508922e618254854a99872ac8898",
-    "src/ServiceWorkbench/ReportComparison.php": "fc45a32a4aeeb1335c539662e1dc622902d726087b7b11d133977ebcbb1f56bf",
+    "src/ServiceWorkbench/ReportComparison.php": "fe687da3515e61fcbf7af90943ca6a1820245e2a49032c67c4de70b13249dfd6",
     "src/ServiceWorkbench/DeclineRecommendations.php": "ba63953398f0a75e761c62acbaa809c721432e57bb1d001b4b75754274dfe614",
     "src/Services/ReportJobAccess.php": "5d4f35162bb5fe08902caa033bbd3daaca49080d27474aeb62de23cf9982843e",
     "src/Services/MySqlOfflineJobRepository.php": "ca14f6004ca635b702c22fe5b40d65129535ba543877b1daaeca8c0e06b4b383",
@@ -116,7 +116,7 @@
     "src/Services/ProcessDeadline.php": "32218257425c1f45183ab92fc8784e8ca90d5db2e77fafd1a5bc9327598b83d8",
     "src/Services/OfflineJobQueue.php": "63ae00c722ff3fd454066b584eb3ed82b6b2d60a666ec95634a0dac2d3a35cf5",
     "src/Services/ProjectQueueLimits.php": "ad44343cf2f969000bdcb77b50fddca31fa3f449fe5ec30de9dff08359bb6e52",
-    "src/ServiceWorkbench/ReportBudget.php": "cf82e826c8616b2dbb764f298a2c269cfed9a857249db6ae2c70ff76b496b8e0",
+    "src/ServiceWorkbench/ReportBudget.php": "74d52088eff8365f5419a989e613d49584858511062b2fc23e772330bd59fdae",
     "src/ServiceWorkbench/PdfBudget.php": "a51fa4bcc4393ddce724761a69a16ab5859b363993bf318aab21457958286cfe",
     "src/ServiceWorkbench/DeclinePdfSections.php": "6cbee0e0864ae53d918ad6feee040bd97e93b0d3d295f0fb6087bc99b05eba20",
     "tests/decline_pdf_visual_fixture_20261117.php": "b3dd8910fb859c087ee0667cd61c7e92b80fc3f8093af2a1b590075f1feb25ba",
@@ -146,7 +146,8 @@
     "verification/decline-pdf-20261218/review.json": "17b10b3e10177769399a0ba0d502634a8497761e19db6dbc8c1701cc1b027d8a",
     "verification/backlink-topics-20261218/review.json": "fd674afb4e3d0a98b2b54bc408d3a633f0abaac066d54c2ff94ea03c1429805e",
     "verification/backlink-history-20261218/review.json": "080c188772fd58c25d2edd53f35bdb06e6ccb277d9812e533b9841e9486c185a",
-    "verification/backlink-patterns-20261218/review.json": "04aa1a287742ed2bb227638fb925e6bf278ff02b2653f7beb59c2e6cdadf08af"
+    "verification/backlink-patterns-20261218/review.json": "04aa1a287742ed2bb227638fb925e6bf278ff02b2653f7beb59c2e6cdadf08af",
+    "verification/integrity-audit-20261218/review.json": "16edf25f12355abdfe9d8b2cec5308cbb58491028b9843808b67f79634546b8a"
   },
   "gates": {
     "all_branch_oracles": {

@@ -1,0 +1,23 @@
+name: Launch report consistency
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - name: Verify source hashes and compare reported percentages with the preceding report
+        run: |
+          python3 scripts/acceptance_kpi.py > "$RUNNER_TEMP/kpi.json"
+          previous=$(sed -nE 's@.*github.com/elgreloo-debug/aivisiory-codex/blob/([a-f0-9]{40})/docs/LAUNCH_REPORT_RU.md.*@\1@p' docs/LAUNCH_REPORT_RU.md)
+          [[ "$previous" =~ ^[a-f0-9]{40}$ ]]
+          git fetch --no-tags --depth=1 origin "$previous"
+          git show "$previous:docs/LAUNCH_REPORT_RU.md" > "$RUNNER_TEMP/previous.md"
+          php tests/launch_report_consistency.php "$RUNNER_TEMP/previous.md" < "$RUNNER_TEMP/kpi.json"

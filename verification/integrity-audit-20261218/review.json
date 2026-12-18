@@ -1,0 +1,1448 @@
+{
+  "baseline": "ea5559b97c87e538a6e75f5e0d4d579c8cd690a3",
+  "revision": "e3f0dfd9533704a5b7a002f7ff86381f84109a5a",
+  "reviewer": "Codex, no human attestation",
+  "scope": "No new accepted gates. Backlinks local storage, scope and missing-data consistency. Demo pricing and access control only. No paid operations.",
+  "retention": "Reviewed shared changes: Executor version, metrics and provenance apply only to backlinks. ReportBudget requires the exact new local service version and source; ReportComparison new branch requires two backlink reports. Existing gates and proofs retained. The offline workflow only appends isolated preview tests. No client pilot, Safari, or external source certification.",
+  "counterexamples": "Different target and declared scope, missing legacy context, contradictory and sampled coverage, empty snapshot, 1000 distinct 500-byte anchors, cap + 1, revoked and archived projects, demo-only zero revenue, very small loss and 90 target boundaries.",
+  "runs": [
+    {
+      "conclusion": "success",
+      "headSha": "24ae6779c24d3b273b6b62bbfbf937b10f9652bc",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "backlinks",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check backlink evidence and saved reports"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50241378731"
+    },
+    {
+      "conclusion": "success",
+      "headSha": "24ae6779c24d3b273b6b62bbfbf937b10f9652bc",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "import-mysql-integration",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Create disposable import schema and lifecycle guards"
+            },
+            {
+              "conclusion": "success",
+              "name": "Import persistence, replay, atomic rollback and membership revocation"
+            },
+            {
+              "conclusion": "success",
+              "name": "Raw source HTTP security and boundaries on the complete schema"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "success",
+          "name": "immutable-evidence-gate",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Validate immutable pilot baseline and traceability (fail closed)"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "success",
+          "name": "offline-regression",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Checkout branch"
+            },
+            {
+              "conclusion": "success",
+              "name": "Set up PHP and required local extensions"
+            },
+            {
+              "conclusion": "success",
+              "name": "Install offline PDF text utility"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify PHP environment"
+            },
+            {
+              "conclusion": "success",
+              "name": "Lint all tracked PHP source, scripts and tests"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/setup-node@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Chrome DevTools startup readiness contract"
+            },
+            {
+              "conclusion": "success",
+              "name": "Localized history comparison in real Chrome (no provider APIs)"
+            },
+            {
+              "conclusion": "success",
+              "name": "Method-change guidance in real Chrome (response doubles)"
+            },
+            {
+              "conclusion": "success",
+              "name": "Quote selection race in real Chrome (response doubles)"
+            },
+            {
+              "conclusion": "success",
+              "name": "Confirmation selection race in real Chrome (response doubles)"
+            },
+            {
+              "conclusion": "success",
+              "name": "Lossless JSON and precision restoration"
+            },
+            {
+              "conclusion": "success",
+              "name": "PHP syntax and independent P05 oracle tests"
+            },
+            {
+              "conclusion": "success",
+              "name": "Existing P05 recommendation and quality chain regressions"
+            },
+            {
+              "conclusion": "success",
+              "name": "Offline blog SEO, translations and AI contract regressions"
+            },
+            {
+              "conclusion": "success",
+              "name": "Imports, history, operators, routes, blog and analytics offline contracts"
+            },
+            {
+              "conclusion": "success",
+              "name": "Import metadata, comparison language, admin locale and hreflang regression"
+            },
+            {
+              "conclusion": "success",
+              "name": "Offline 35-service paths and 349-factor dataset regression"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify immutable service/factor inventory counts (not certification)"
+            },
+            {
+              "conclusion": "success",
+              "name": "Imported autonomous contract regressions (main branch preserved)"
+            },
+            {
+              "conclusion": "success",
+              "name": "Pilot P05 acceptance gates and current bounded numeric oracles"
+            },
+            {
+              "conclusion": "success",
+              "name": "Registry validator and regression tests"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/setup-node@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Checkout branch"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "success",
+          "name": "wallet-mysql-integration",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Prepare disposable wallet schema"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run wallet reservation and idempotency MySQL integration"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "success",
+          "name": "p05-disposable-mysql",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Prepare disposable P05 relational schema"
+            },
+            {
+              "conclusion": "success",
+              "name": "Provision authenticated HTTP session fields for disposable P05 fixture"
+            },
+            {
+              "conclusion": "success",
+              "name": "Install PDF extraction utility for P05"
+            },
+            {
+              "conclusion": "success",
+              "name": "P05 content save, evidence, replay, invalid rejection and source quality"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify migration-integrity SQL batch rollback and hash guards"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify real migration CLI integrity and cross-connection exclusion"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/setup-node@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Authenticated Chrome Fetch history with real disposable MySQL"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/setup-node@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "success",
+          "name": "tenant-scope-mysql",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Prepare isolated tenant/project schema"
+            },
+            {
+              "conclusion": "success",
+              "name": "Assert tenant/project isolation and membership revocation"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50241381765"
+    },
+    {
+      "conclusion": "success",
+      "headSha": "e3f0dfd9533704a5b7a002f7ff86381f84109a5a",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "import-mysql-integration",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Create disposable import schema and lifecycle guards"
+            },
+            {
+              "conclusion": "success",
+              "name": "Import persistence, replay, atomic rollback and membership revocation"
+            },
+            {
+              "conclusion": "success",
+              "name": "Raw source HTTP security and boundaries on the complete schema"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "success",
+          "name": "tenant-scope-mysql",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Prepare isolated tenant/project schema"
+            },
+            {
+              "conclusion": "success",
+              "name": "Assert tenant/project isolation and membership revocation"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "success",
+          "name": "offline-regression",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Checkout branch"
+            },
+            {
+              "conclusion": "success",
+              "name": "Set up PHP and required local extensions"
+            },
+            {
+              "conclusion": "success",
+              "name": "Install offline PDF text utility"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify PHP environment"
+            },
+            {
+              "conclusion": "success",
+              "name": "Lint all tracked PHP source, scripts and tests"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/setup-node@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Chrome DevTools startup readiness contract"
+            },
+            {
+              "conclusion": "success",
+              "name": "Localized history comparison in real Chrome (no provider APIs)"
+            },
+            {
+              "conclusion": "success",
+              "name": "Method-change guidance in real Chrome (response doubles)"
+            },
+            {
+              "conclusion": "success",
+              "name": "Quote selection race in real Chrome (response doubles)"
+            },
+            {
+              "conclusion": "success",
+              "name": "Confirmation selection race in real Chrome (response doubles)"
+            },
+            {
+              "conclusion": "success",
+              "name": "Lossless JSON and precision restoration"
+            },
+            {
+              "conclusion": "success",
+              "name": "PHP syntax and independent P05 oracle tests"
+            },
+            {
+              "conclusion": "success",
+              "name": "Existing P05 recommendation and quality chain regressions"
+            },
+            {
+              "conclusion": "success",
+              "name": "Offline blog SEO, translations and AI contract regressions"
+            },
+            {
+              "conclusion": "success",
+              "name": "Imports, history, operators, routes, blog and analytics offline contracts"
+            },
+            {
+              "conclusion": "success",
+              "name": "Import metadata, comparison language, admin locale and hreflang regression"
+            },
+            {
+              "conclusion": "success",
+              "name": "Offline 35-service paths and 349-factor dataset regression"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify immutable service/factor inventory counts (not certification)"
+            },
+            {
+              "conclusion": "success",
+              "name": "Imported autonomous contract regressions (main branch preserved)"
+            },
+            {
+              "conclusion": "success",
+              "name": "Pilot P05 acceptance gates and current bounded numeric oracles"
+            },
+            {
+              "conclusion": "success",
+              "name": "Registry validator and regression tests"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/setup-node@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Checkout branch"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "success",
+          "name": "wallet-mysql-integration",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Prepare disposable wallet schema"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run wallet reservation and idempotency MySQL integration"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "success",
+          "name": "p05-disposable-mysql",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Initialize containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run shivammathur/setup-php@v2"
+            },
+            {
+              "conclusion": "success",
+              "name": "Prepare disposable P05 relational schema"
+            },
+            {
+              "conclusion": "success",
+              "name": "Provision authenticated HTTP session fields for disposable P05 fixture"
+            },
+            {
+              "conclusion": "success",
+              "name": "Install PDF extraction utility for P05"
+            },
+            {
+              "conclusion": "success",
+              "name": "P05 content save, evidence, replay, invalid rejection and source quality"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify migration-integrity SQL batch rollback and hash guards"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify real migration CLI integrity and cross-connection exclusion"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/setup-node@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Authenticated Chrome Fetch history with real disposable MySQL"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify non-payable quote preview on isolated MySQL"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/setup-node@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Stop containers"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "success",
+          "name": "immutable-evidence-gate",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Validate immutable pilot baseline and traceability (fail closed)"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50241945184"
+    }
+  ],
+  "results": [
+    "PASS backlink evidence metrics and strict boolean validation",
+    "PASS F03 five cases, three locales, eight rejections, 1000 rows and empty",
+    "PASS legacy F01 F02 F05, no invented F03",
+    "PASS F06 F07 F08 snapshots, partial and empty, exact sets, dates, coverage, retries and three locales",
+    "PASS 512 three-pair snapshot histories against bitmask oracle",
+    "PASS F04 overlapping reasons, no score, explicit nofollow, 1000 unverified links",
+    "PASS F09 F15 overlapping, corrected, insufficient, EN RU UA HTML PDF, 1000 hosts and 1001 rejection",
+    "PASS backlink target and scope identity, partial coverage, empty snapshot and bounded local storage",
+    "PASS MySQL 1000 unique long anchors, replay, reload, PDF and rollback on conflicting coverage",
+    "PASS MySQL 15 reports, 15 retries, 5 invalid inputs, 45 HTML and PDF pairs, project isolation and revocation",
+    "PASS Backlinks 33 Chrome reports, EN RU UA, live and reopened",
+    "PASS zero-cost PageSpeed, 90 margin boundaries, maximum input and invalid selections",
+    "PASS quote HTTP and MySQL: zero, priced, bad selection, empty project, guest, CSRF, archive, revocation"
+  ],
+  "files": {
+    ".github/workflows/backlinks.yml": "63c55866587af03e16becf0c6cb73211dcfdb95c4cbd832120e7d58336da566f",
+    ".github/workflows/offline-audit-regression.yml": "ffc7f0e73725790878d7d919566072c74f15a1a4c0191700feaae75f1fb674e3",
+    "public/quote_preview.php": "9ae4019130884eb39395e2895a7bd72dc1f0ccecf1c068021c4fe8f7c55678b4",
+    "src/Finance/DemoQuote.php": "cf304bed73d5bea54fa6658468f0043264c32af6b12e40fd7a21339233ff9ecc",
+    "src/Finance/TargetMarginPolicy.php": "6a13e9ff4c1c5e06c50875a4cda03e1f4cb3dd64c61a62dc225143b5656f752e",
+    "src/Seo/BacklinkHistory.php": "049098f112fece80e3665dae898f194c30ed068b40c4796b63d73aefb336ba21",
+    "src/ServiceWorkbench/BacklinkScope.php": "2ea2a5e14918acda85384547963df0bed7ea09de9582e75a60d8d38eedc36cb8",
+    "src/ServiceWorkbench/Executor.php": "bbc962d5b65f35e3ade9250fb7fefbf45abac5ec52d74b9f34d0bd75999c179f",
+    "src/ServiceWorkbench/ReportBudget.php": "74d52088eff8365f5419a989e613d49584858511062b2fc23e772330bd59fdae",
+    "src/ServiceWorkbench/ReportComparison.php": "fe687da3515e61fcbf7af90943ca6a1820245e2a49032c67c4de70b13249dfd6",
+    "tests/backlink_integrity.php": "8452d52ada527ecbf50e96da849faf7d2b87b0d08561aa91157dab6eb836fcb9",
+    "tests/integration/backlink_topics.php": "5cfc31a78da39ad816ea9581ee18aedd4bf9dd98a317176d3039956969c576dc",
+    "tests/integration/quote_preview.php": "b29d8e731b0e8c4aa2e396c72a146029068c3070595b45590834c56d4512ace6",
+    "tests/quote_boundaries.php": "8e6995437a42d8bd8386e06c1172778354ad2fe8aa5a47241c994db25cde2455"
+  },
+  "retained": {
+    "factor/A01": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A03": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A07": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A11": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A23": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B01": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B02": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B03": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B04": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B26": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C01": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C02": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C03": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C04": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C05": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C06": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E12": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F01": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F02": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F03": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F04": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F05": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F06": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F07": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F08": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F09": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F15": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/G20": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/G21": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H25": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H27": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H31": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/I01": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/J15": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/J18": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K01": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K02": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K03": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K04": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K05": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K06": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K07": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K08": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/N11": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/O11": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/O13": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P01": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P02": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P05": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P07": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "service/decline_detection": {
+      "previous": {
+        "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+        "status": "PASS",
+        "evidence": "verification/backlink-patterns-20261218/review.json"
+      },
+      "gates": [
+        "all_branch_oracles",
+        "invalid_empty_boundary",
+        "complete_specification",
+        "persistence_and_access",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    }
+  }
+}

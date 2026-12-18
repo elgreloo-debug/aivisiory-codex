@@ -1,11 +1,11 @@
 {
   "object": "factor/F07",
-  "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+  "sha": "e3f0dfd9533704a5b7a002f7ff86381f84109a5a",
   "reviewer": "Codex (technical review, no human attestation)",
   "ci": {
-    "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+    "sha": "e3f0dfd9533704a5b7a002f7ff86381f84109a5a",
     "status": "PASS",
-    "evidence": "verification/backlink-patterns-20261218/review.json"
+    "evidence": "verification/integrity-audit-20261218/review.json"
   },
   "sources": {
     "config/factor_display_20261103.json": "d508cae113e830fb1ce57b1948a14db9c2acd0c5b899ed4f799f6d3694951931",
@@ -35,7 +35,7 @@
     "src/ServiceWorkbench/DeclineMethods.php": "871c5802dbad87d4c80d45e2be14c39d4a74863e0c5fc1051040f80664f0767d",
     "src/ServiceWorkbench/DeclinePdfSections.php": "6cbee0e0864ae53d918ad6feee040bd97e93b0d3d295f0fb6087bc99b05eba20",
     "src/ServiceWorkbench/DeclineRecommendations.php": "ba63953398f0a75e761c62acbaa809c721432e57bb1d001b4b75754274dfe614",
-    "src/ServiceWorkbench/Executor.php": "99c3a6b51517b4143b1503e907eab4bdac103444fc3fbc9d1523db897849b10c",
+    "src/ServiceWorkbench/Executor.php": "bbc962d5b65f35e3ade9250fb7fefbf45abac5ec52d74b9f34d0bd75999c179f",
     "src/ServiceWorkbench/FormSchemas.php": "2cfffe881fb14a7d663f29e7949a7e9eede976863850b9003b21e933eb7f123e",
     "src/ServiceWorkbench/GroqExecutionPresentation.php": "e2b75e71e638b834918ae9f07fe3139bb98e6158dc49d1af5907fc9254e6ef48",
     "src/ServiceWorkbench/GrowthPresentation.php": "ca6a104b6edaf9a20249a32b54caf19f0eddc29960093a12fc95d6b87afc5a47",
@@ -50,7 +50,7 @@
     "src/ServiceWorkbench/PdfUnicodeFont.php": "19f0bc91648bf185bb4d7522eb6022aa05763eae4af47250da276d7ca2bb2bbc",
     "src/ServiceWorkbench/RecommendationPolicy.php": "86e77ac272f60f338b827a2c9cbc8a68a463b0ab9eaeacedc404aec22b19b341",
     "src/ServiceWorkbench/RecommendationValueText.php": "f6078b40581cb32b03469300615f4fb044d4adb977f02500d586541f8bb58b73",
-    "src/ServiceWorkbench/ReportBudget.php": "cf82e826c8616b2dbb764f298a2c269cfed9a857249db6ae2c70ff76b496b8e0",
+    "src/ServiceWorkbench/ReportBudget.php": "74d52088eff8365f5419a989e613d49584858511062b2fc23e772330bd59fdae",
     "src/ServiceWorkbench/ServiceBranchContracts.php": "68b88c4a0c347d2adc6e7bca5d2ccb5498492f2564a5f0e168bd379eab2b08e2",
     "src/ServiceWorkbench/ServiceInputProtocol.php": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
     "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
@@ -59,20 +59,24 @@
     "src/ServiceWorkbench/Text.php": "fe8b3d794908570eed6feaaf8d5023e6cd9a0b33b2f09cc8d317535885743ac4",
     "src/ServiceWorkbench/View.php": "4c795fa2d9e74d545d224f4dd3dc671a8fdf30d03187f489589d9134b3f44111",
     "src/Services/LocalDataProcessors.php": "04d5f5187fdea2b398e0ecfa608ca2ea9047743cdfc136f4c7e94244bf6474f2",
-    ".github/workflows/backlinks.yml": "c972611bb495eb9c1c1ab5119df05cc61d0dee8e08bf356a632acbf688deaa59",
+    ".github/workflows/backlinks.yml": "63c55866587af03e16becf0c6cb73211dcfdb95c4cbd832120e7d58336da566f",
     "docs/BACKLINK_HISTORY_RU.md": "5cebe844f814052b598fff1926e42de728d7a3818808688f0123d8f8801a4881",
-    "src/Seo/BacklinkHistory.php": "d283a2ed9062a9175285212384d42daa9f2dc714ce1d338f5fee252424e8d9e3",
+    "src/Seo/BacklinkHistory.php": "049098f112fece80e3665dae898f194c30ed068b40c4796b63d73aefb336ba21",
     "tests/backlink_history.php": "9c482f4e15a736cd2c1e7a884261b81436e1303e1fdb5e69db06d3b6bdbe1580",
     "tests/backlink_history_sets.php": "1cd953e4e4672a5f887f5c963868304064cdba7f71a779cfb2638a7256eb25f4",
     "tests/backlink_quality.php": "c4486a32de5c1888068785b0c5665c837a92fb646ac07f8784e93bedd06e2fe5",
-    "tests/integration/backlink_topics.php": "3408cd0b217a4c8100eedbae74cc12924fc14348077704e300e4c163577642f2",
+    "tests/integration/backlink_topics.php": "5cfc31a78da39ad816ea9581ee18aedd4bf9dd98a317176d3039956969c576dc",
     "tests/integration/backlink_workspace.php": "1805da8f55abe9ecd5fba455a7d465dc010332d6326c3df73038faefd4c64dee",
     "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5",
-    "tests/support/PdfUnicodeText.php": "0c6895cda455a7bb5cf096e7ceb08b6ab0deaacf7705ce6e156221ca1176786f"
+    "tests/support/PdfUnicodeText.php": "0c6895cda455a7bb5cf096e7ceb08b6ab0deaacf7705ce6e156221ca1176786f",
+    "src/ServiceWorkbench/BacklinkScope.php": "2ea2a5e14918acda85384547963df0bed7ea09de9582e75a60d8d38eedc36cb8",
+    "src/ServiceWorkbench/ReportComparison.php": "fe687da3515e61fcbf7af90943ca6a1820245e2a49032c67c4de70b13249dfd6",
+    "tests/backlink_integrity.php": "8452d52ada527ecbf50e96da849faf7d2b87b0d08561aa91157dab6eb836fcb9"
   },
   "evidence": {
     "verification/backlink-history-20261218/review.json": "080c188772fd58c25d2edd53f35bdb06e6ccb277d9812e533b9841e9486c185a",
-    "verification/backlink-patterns-20261218/review.json": "04aa1a287742ed2bb227638fb925e6bf278ff02b2653f7beb59c2e6cdadf08af"
+    "verification/backlink-patterns-20261218/review.json": "04aa1a287742ed2bb227638fb925e6bf278ff02b2653f7beb59c2e6cdadf08af",
+    "verification/integrity-audit-20261218/review.json": "16edf25f12355abdfe9d8b2cec5308cbb58491028b9843808b67f79634546b8a"
   },
   "gates": {
     "specification": {

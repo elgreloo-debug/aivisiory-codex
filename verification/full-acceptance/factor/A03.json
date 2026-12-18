@@ -1,11 +1,11 @@
 {
   "object": "factor/A03",
   "reviewer": "Codex (technical review, no human attestation)",
-  "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+  "sha": "e3f0dfd9533704a5b7a002f7ff86381f84109a5a",
   "ci": {
-    "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+    "sha": "e3f0dfd9533704a5b7a002f7ff86381f84109a5a",
     "status": "PASS",
-    "evidence": "verification/backlink-patterns-20261218/review.json"
+    "evidence": "verification/integrity-audit-20261218/review.json"
   },
   "sources": {
     "config/factor_display_20261103.json": "d508cae113e830fb1ce57b1948a14db9c2acd0c5b899ed4f799f6d3694951931",
@@ -26,7 +26,7 @@
     "src/Seo/MetadataFactorPresentation.php": "c042afd371b66529c2cc730837eb0a46fb71b5cd76537ec04096a2105bc1aa72",
     "src/Seo/OnPageMetadata.php": "c8c446ae14268e0e97a0eec45e63b598cf0058dfd55c4d9c717881132e326f18",
     "src/Seo/RobotsMetaPolicy.php": "858acd2c202329ddf498490361d044cd5c5af674f9073eca8ae9507b75058b94",
-    "src/ServiceWorkbench/Executor.php": "99c3a6b51517b4143b1503e907eab4bdac103444fc3fbc9d1523db897849b10c",
+    "src/ServiceWorkbench/Executor.php": "bbc962d5b65f35e3ade9250fb7fefbf45abac5ec52d74b9f34d0bd75999c179f",
     "src/ServiceWorkbench/HtmlServiceInput.php": "3b86dd77b7fe352c7d27f157f1a8fdc8352e4ede528f046b8a8f132e8f806e69",
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
     "src/ServiceWorkbench/Pdf.php": "0acbc65d096dcea6c6bd6300fb84bea23850508922e618254854a99872ac8898",
@@ -56,7 +56,8 @@
     "verification/decline-pdf-20261218/review.json": "17b10b3e10177769399a0ba0d502634a8497761e19db6dbc8c1701cc1b027d8a",
     "verification/backlink-topics-20261218/review.json": "fd674afb4e3d0a98b2b54bc408d3a633f0abaac066d54c2ff94ea03c1429805e",
     "verification/backlink-history-20261218/review.json": "080c188772fd58c25d2edd53f35bdb06e6ccb277d9812e533b9841e9486c185a",
-    "verification/backlink-patterns-20261218/review.json": "04aa1a287742ed2bb227638fb925e6bf278ff02b2653f7beb59c2e6cdadf08af"
+    "verification/backlink-patterns-20261218/review.json": "04aa1a287742ed2bb227638fb925e6bf278ff02b2653f7beb59c2e6cdadf08af",
+    "verification/integrity-audit-20261218/review.json": "16edf25f12355abdfe9d8b2cec5308cbb58491028b9843808b67f79634546b8a"
   },
   "gates": {
     "specification": {

@@ -1,11 +1,11 @@
 {
   "object": "factor/O13",
   "reviewer": "Codex (technical review, no human attestation)",
-  "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+  "sha": "e3f0dfd9533704a5b7a002f7ff86381f84109a5a",
   "ci": {
-    "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
+    "sha": "e3f0dfd9533704a5b7a002f7ff86381f84109a5a",
     "status": "PASS",
-    "evidence": "verification/backlink-patterns-20261218/review.json"
+    "evidence": "verification/integrity-audit-20261218/review.json"
   },
   "sources": {
     "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
@@ -20,7 +20,7 @@
     "src/Seo/CanonicalFactorCatalog.php": "2d41c5b047f60016e3a5e03b2f11e7baf4a5ab6ebce58ff5ca620f438516438e",
     "src/Seo/FactorRecommendationRules.php": "a3330a9ae1298e47a2c5b5e078556f6396cac140986d1865f916b8cc50c3ea93",
     "src/Seo/ImportedFactorMeasurements.php": "a830f337ba9837a7f74b58ce13c5153d08822d668adaf69e722d4239d89d2271",
-    "src/ServiceWorkbench/Executor.php": "99c3a6b51517b4143b1503e907eab4bdac103444fc3fbc9d1523db897849b10c",
+    "src/ServiceWorkbench/Executor.php": "bbc962d5b65f35e3ade9250fb7fefbf45abac5ec52d74b9f34d0bd75999c179f",
     "src/ServiceWorkbench/RecommendationPolicy.php": "86e77ac272f60f338b827a2c9cbc8a68a463b0ab9eaeacedc404aec22b19b341",
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
     "src/ServiceWorkbench/Analyses.php": "f86c8d1463911117756c5ec6c8771e1a01a7177ae5a2824096c6e85c9a8f2f8d",
@@ -39,12 +39,12 @@
     "src/ServiceWorkbench/RecommendationValueText.php": "f6078b40581cb32b03469300615f4fb044d4adb977f02500d586541f8bb58b73",
     "src/ServiceWorkbench/MetricText.php": "4073d4554eb19d435e96c198ed53a0655fdbf79bf8dd88acb972b169f3ef446a",
     "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5",
-    ".github/workflows/offline-audit-regression.yml": "2dd65e2a322c9bd1c24887af51d171af965ad1a447736972a3199f97ff0a2132",
+    ".github/workflows/offline-audit-regression.yml": "ffc7f0e73725790878d7d919566072c74f15a1a4c0191700feaae75f1fb674e3",
     "src/ServiceWorkbench/Analytics.php": "18440b37325fc61b3aca95f85d9db29e29fc85c7e2b42e161f4920b174832108",
     "src/ServiceWorkbench/GroqExecutionPresentation.php": "e2b75e71e638b834918ae9f07fe3139bb98e6158dc49d1af5907fc9254e6ef48",
     "src/Crawl/UrlReference.php": "5ffa1eb5968077529cc24cdf096d1c4bce5c670e82aa103f91a53417ccbc1700",
     "tests/integration/gsc_k08.py": "cbf653ffd86e140d90b976535723aac0f9fb339a9f9d8ec5ae8d95dc2b36c952",
-    "src/ServiceWorkbench/ReportBudget.php": "cf82e826c8616b2dbb764f298a2c269cfed9a857249db6ae2c70ff76b496b8e0",
+    "src/ServiceWorkbench/ReportBudget.php": "74d52088eff8365f5419a989e613d49584858511062b2fc23e772330bd59fdae",
     "src/ServiceWorkbench/AttributedCount.php": "8d541caea5609675d09ed77fff7e55fb68b3f9f8130eacd05c2655d0076f6bd4",
     "tests/ga4_five.php": "85032437acf97f24a6da600dabd7a43ec3c5b40d73cf6d240d88e97e869698f7",
     "tests/integration/ga4_five.php": "f7ce1f0d3af9c1ce5fe6933090dd35193b4c9615206d1e8c9be5b0c21401e005",
@@ -65,7 +65,8 @@
     "verification/decline-pdf-20261218/review.json": "17b10b3e10177769399a0ba0d502634a8497761e19db6dbc8c1701cc1b027d8a",
     "verification/backlink-topics-20261218/review.json": "fd674afb4e3d0a98b2b54bc408d3a633f0abaac066d54c2ff94ea03c1429805e",
     "verification/backlink-history-20261218/review.json": "080c188772fd58c25d2edd53f35bdb06e6ccb277d9812e533b9841e9486c185a",
-    "verification/backlink-patterns-20261218/review.json": "04aa1a287742ed2bb227638fb925e6bf278ff02b2653f7beb59c2e6cdadf08af"
+    "verification/backlink-patterns-20261218/review.json": "04aa1a287742ed2bb227638fb925e6bf278ff02b2653f7beb59c2e6cdadf08af",
+    "verification/integrity-audit-20261218/review.json": "16edf25f12355abdfe9d8b2cec5308cbb58491028b9843808b67f79634546b8a"
   },
   "gates": {
     "specification": {

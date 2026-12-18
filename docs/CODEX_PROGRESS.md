@@ -2,6 +2,8 @@
 
 ## Актуальная точка продолжения
 
+- 18.12.2026. [Аудит целостности](AUDIT_INTEGRITY_RU.md). На 24ae677 исправлены охват, сравнение и сохранение Backlinks. На e3f0dfd исправлены демоцена PageSpeed, округление маржи и контроль доступа к предварительному расчёту. [Общая проверка](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50241945184) · [Backlinks](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50241378731). KPI не изменился, 208/1779, 50/349, 0/35, первый сервис 8/10, локально 26/31. NO-GO. После пересчёта KPI проверять Launch report consistency. Следующая очередь по команде владельца — F10–F14 и сквозные ограничения Backlinks. Физический iPhone — MANUAL_REQUIRED.
+
 - 18.12.2026. [Backlinks F09 и F15](BACKLINK_PATTERNS_RU.md) на a3e18b6. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50239570537) — 15 отчётов MySQL, 15 повторов, 45 пар HTML/PDF и 33 отчёта Chrome. Проверены повторы внутри хоста и между хостами, без оценки спама. 208/1779, 50/349, 0/35, первый сервис 8/10, локально 26/31. NO-GO. Safari на iPhone — MANUAL_REQUIRED, blocked: manual-device-required. Сверить итоговый CI backlinks, продолжать доступные проверки Backlinks, включая F10–F14 и источники данных.
 
 - 18.12.2026. [Backlinks F04, F06, F07, F08](BACKLINK_HISTORY_RU.md) на dd940bc. [MySQL, Chrome, 512 наборов](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50229023238). По решению владельца F04 показывает признаки и причины без балла. Safari и физические устройства остаются открытыми, продолжать доступные задачи. 200/1779, 48/349, 0/35, первый сервис 8/10, локально 26/31. NO-GO. Далее Backlinks — полная проверка входов, ограничений и F09. Сверить итоговый CI backlinks.
