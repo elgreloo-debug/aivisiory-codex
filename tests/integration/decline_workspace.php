@@ -43,8 +43,13 @@ try {
         $count->execute([$f->tenant,$f->projects[0]]);
         return (int)$count->fetchColumn();
     };
-    $session='/session/'.driver('/session',['capabilities'=>['alwaysMatch'=>['browserName'=>'chrome',
-        'goog:chromeOptions'=>['args'=>['--headless=new','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']]]]])['sessionId'];
+    $engine=getenv('WORKSPACE_BROWSER')?:'chrome';
+    $cap=match($engine){
+        'chrome'=>['browserName'=>'chrome','goog:chromeOptions'=>['args'=>['--headless=new','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']]],
+        'firefox'=>['browserName'=>'firefox','moz:firefoxOptions'=>['args'=>['-headless']]],
+        default=>throw new InvalidArgumentException('Unknown test browser'),
+    };
+    $session='/session/'.driver('/session',['capabilities'=>['alwaysMatch'=>$cap]])['sessionId'];
     $post=static fn(string $path,array $args)=>driver($session.$path,$args);
     $js=static fn(string $script,...$args)=>$post('/execute/sync',compact('script','args'));
     $click=static function(string $selector)use($post):void{
@@ -53,11 +58,29 @@ try {
     };
     $post('/url',['url'=>BASE.'/assets/js/service-workbench.js']);
     $post('/cookie',['cookie'=>['name'=>session_name(),'value'=>$sid,'path'=>'/','httpOnly'=>true]]);
+    $upload=static function(string $ext,string $contents)use($post):void{
+        $file=sys_get_temp_dir().'/decline-'.bin2hex(random_bytes(12)).'.'.$ext;
+        try {
+            file_put_contents($file,$contents);
+            $element=$post('/element',['using'=>'css selector','value'=>'#service-data-file']);
+            $post('/element/'.reset($element).'/value',['text'=>$file,'value'=>str_split($file)]);
+            until(static function()use($post){
+                return $post('/execute/sync',['script'=>'return !document.getElementById("service-run").disabled','args'=>[]]);
+            });
+        }finally{if(is_file($file))unlink($file);}
+    };
+    $saved=$f->db->prepare('SELECT source,report_json FROM service_runs WHERE tenant_id=? AND project_id=? AND id=?');
     $ids=[];
-    foreach ([390,1280] as $width) foreach (['en','ru','ua'] as $lang) foreach ([0,1] as $daily) {
-        fwrite(STDERR,"Testing $lang width=$width daily=$daily\n");
-        $post('/goog/cdp/execute',['cmd'=>'Emulation.setDeviceMetricsOverride',
-            'params'=>['width'=>$width,'height'=>844,'deviceScaleFactor'=>1,'mobile'=>$width===390]]);
+    $widths=$engine==='chrome'?[390,1280]:[500,1280];
+    foreach ($widths as $width) foreach (['en','ru','ua'] as $lang) foreach ([0,1] as $daily)
+    foreach (['manual','lost-response','no-alert'] as $scenario) {
+        fwrite(STDERR,"Testing $engine $lang width=$width daily=$daily $scenario\n");
+        if($engine==='chrome'){
+            $post('/goog/cdp/execute',['cmd'=>'Emulation.setDeviceMetricsOverride',
+                'params'=>['width'=>$width,'height'=>844,'deviceScaleFactor'=>1,'mobile'=>$width===390]]);
+        }else{
+            $post('/window/rect',['width'=>$width,'height'=>940]);
+        }
         $url=BASE.'/analysis-workspace?project_id='.$f->projects[0].'&lang='.$lang;
         $post('/url',['url'=>$url]);
         checkPage($js('return innerWidth')===$width,'viewport mismatch');
@@ -70,11 +93,51 @@ try {
         $data=['history'=>[['date'=>'2026-01-01','value'=>100],['date'=>'2026-01-02','value'=>80]]];
         if ($daily) $data['content_context']=['page_url'=>'https://large.example/a','metric'=>'clicks','unit'=>'count',
             'timezone'=>'UTC','period'=>'day','complete'=>true,'source'=>'USER_DECLARED'];
-        $enter(json_encode($data,JSON_THROW_ON_ERROR));
-        $enter('{');
-        $click('#service-run');
-        checkPage($js('const e=document.getElementById("service-message");return e.role==="alert" && !!e.textContent') && $reports()===$before,'invalid JSON accepted or no error');
-        $enter(json_encode($data,JSON_THROW_ON_ERROR));
+        $alert=static fn()=>$js('const e=document.getElementById("service-message");return e.getAttribute("role")==="alert" && !!e.textContent');
+        if($scenario==='manual'){
+            $enter(json_encode($data,JSON_THROW_ON_ERROR));
+            $enter('{');
+            $click('#service-run');
+            checkPage($alert() && $reports()===$before,'invalid JSON accepted or no error');
+            $enter(json_encode($data,JSON_THROW_ON_ERROR));
+        }else{
+            $upload('json','{"history":[]}');
+            checkPage($alert() && $reports()===$before,'empty history not rejected');
+            $upload('json','{');
+            checkPage($alert() && $reports()===$before,'malformed file not rejected');
+            if($scenario==='no-alert')$data['history'][1]['value']=81;
+            if (!$daily && $scenario==='lost-response'){
+                $upload('csv',"date,value\n2026-01-01,100\n2026-01-02,80\n");
+            }else{
+                $upload('json',json_encode($data,JSON_THROW_ON_ERROR));
+            }
+            $preview=$js('return document.getElementById("service-data").value');
+            checkPage(!$alert() && json_decode($preview,true,512,JSON_THROW_ON_ERROR)==$data,'file preview mismatch');
+            if($scenario==='lost-response'){
+                // Inject transport failures only for this page. The second POST really commits.
+                $js(<<<'JS'
+const realFetch=window.fetch.bind(window);
+window.attempts=[];
+window.fetch=async (url,opts)=>{
+    if(opts?.method!=="POST" || !String(url).includes("local-reports"))return realFetch(url,opts);
+    attempts.push(JSON.parse(opts.body).request_key);
+    if(attempts.length===1)throw new TypeError("Simulated disconnect before send");
+    const response=await realFetch(url,opts);
+    if(attempts.length===2){
+        window.committed=(await response.json()).report_id;
+        throw new TypeError("Simulated lost reply");
+    }
+    return response;
+};
+JS);
+                foreach([1,2] as $attempt){
+                    $click('#service-run');
+                    until(fn()=>$alert() && $js('return attempts.length===arguments[0] && !document.getElementById("service-run").disabled',$attempt));
+                    checkPage($reports()===$before+$attempt-1,'unexpected writes during disconnect');
+                    checkPage($js('return document.getElementById("service-data").value')===$preview,'retry lost input');
+                }
+            }
+        }
         $click('#service-run');
         until(fn()=>$js('return !document.getElementById("service-permalink").hidden && document.getElementById("service-form").getAttribute("aria-busy")==="false"'));
         $link=$js('return document.getElementById("service-permalink").href');
@@ -83,17 +146,28 @@ try {
         $id=(int)$query['service_report_id'];
         checkPage($id>0 && !isset($ids[$id]) && $reports()===$before+1,'expected exactly one new report');
         $ids[$id]=true;
+        if($scenario==='lost-response'){
+            checkPage($js('return attempts.length===3 && !!attempts[0] && new Set(attempts).size===1 && Number(window.committed)===arguments[0]',$id),'lost reply created a different report');
+        }
+        $saved->execute([$f->tenant,$f->projects[0],$id]);
+        $row=$saved->fetch(PDO::FETCH_ASSOC);
+        checkPage($row['source']===($scenario==='manual'?'USER_SUPPLIED_DATA':'USER_IMPORTED'),'incorrect provenance');
+        $report=json_decode($row['report_json'],true,512,JSON_THROW_ON_ERROR);
+        $signals=$scenario==='no-alert'?0:1;
+        checkPage($report['metrics']['alerts']===$signals && count($report['recommendations'])===$signals,'incorrect saved signals');
+        checkPage(isset($report['detail']['content_context'])===(bool)$daily,'wrong analysis mode');
         foreach (['live','reopened'] as $stage) {
             if ($stage==='reopened') $post('/url',['url'=>$link]);
             $text=$js('return document.getElementById("service-content").textContent');
-            foreach (['2026-01-01','2026-01-02','100','80','-20'] as $token)
+            checkPage(trim($text)!=='' && $js('return document.querySelectorAll("#service-content .decline-observations tbody tr").length')===$signals,"$stage observation count");
+            if($signals)foreach (['2026-01-01','2026-01-02','100','80','-20'] as $token)
                 checkPage(str_contains($text,$token),"$stage missing $token");
             checkPage($js('return !document.getElementById("service-pdf").hidden'),'PDF link absent');
             checkPage($js('return document.documentElement.scrollWidth<=innerWidth+1'),"$stage page overflows");
         }
         checkPage($reports()===$before+1,'reopening wrote another report');
     }
-    $result=json_encode(['status'=>'PASS','profiles'=>count($ids),'scope'=>'Chrome, invalid input and correction, save and reopen']).PHP_EOL;
+    $result=json_encode(['status'=>'PASS','profiles'=>count($ids),'engine'=>$engine,'widths'=>$widths,'scope'=>'manual, imports, empty and malformed files, simulated disconnect and lost reply, no-alert, save and reopen']).PHP_EOL;
 } catch (Throwable $e) {
     if (isset($js)) {
         try {fwrite(STDERR,json_encode($js('return [location.pathname,innerWidth,document.documentElement.scrollWidth,document.activeElement.id,Array.from(document.querySelectorAll("#service-form :invalid")).map(e=>e.id),document.getElementById("service-message")?.textContent?.slice(0,100)]')).PHP_EOL);} catch (Throwable) {}

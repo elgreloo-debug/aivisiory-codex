@@ -6,6 +6,10 @@ permissions:
 jobs:
   decline-workspace:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox]
     timeout-minutes: 12
     services:
       mysql:
@@ -29,6 +33,7 @@ jobs:
       - name: Check full workspace on loopback
         env:
           AIVISIORY_ENV: test
+          WORKSPACE_BROWSER: ${{ matrix.browser }}
           AIVISIORY_DISPOSABLE_DB: 'YES'
           AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
           AIVISIORY_DB_USER: root
@@ -37,10 +42,14 @@ jobs:
           set -eu
           php -l tests/integration/decline_workspace.php
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
-          chromedriver --port=9515 > "$RUNNER_TEMP/driver.log" 2>&1 &
+          if [[ "$WORKSPACE_BROWSER" == firefox ]]; then
+            geckodriver --port 9515 > "$RUNNER_TEMP/driver.log" 2>&1 &
+          else
+            chromedriver --port=9515 > "$RUNNER_TEMP/driver.log" 2>&1 &
+          fi
           driver=$!
           php -S 127.0.0.1:8123 -t public scripts/dev_router.php > "$RUNNER_TEMP/web.log" 2>&1 &
           web=$!
           trap 'kill "$web" "$driver" 2>/dev/null || true' EXIT
           curl --retry 8 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:9515/status > /dev/null
-          timeout 180s php tests/integration/decline_workspace.php || { tail -n 5 "$RUNNER_TEMP/driver.log"; exit 1; }
+          timeout 360s php tests/integration/decline_workspace.php || { tail -n 5 "$RUNNER_TEMP/driver.log"; exit 1; }
