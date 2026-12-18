@@ -70,6 +70,19 @@ final class ImportedFactorMeasurements {
    if($declared)$add('F03',$scope+['topic_matches'=>$same,'topic_differences'=>$different,'topic_unknown'=>$missing],
     $same+$different>0,'Exact declared topic labels only. Page content, relevance and ranking impact are unverified.',
     $different>0||$missing>0);
+   // Independent review reasons may overlap. Neither follow nor nofollow implies quality.
+   $reasons=['same_host_links'=>0,'blank_anchor'=>0,'missing_anchor'=>0,'missing_relation'=>0];
+   $reviewed=0;
+   $host=strtolower(parse_url($g['target_url'],PHP_URL_HOST));
+   foreach($g['links'] as $link){
+    $flags=['same_host_links'=>strtolower(parse_url($link['source_url'],PHP_URL_HOST))===$host,
+     'blank_anchor'=>$link['anchor_status']==='EMPTY','missing_anchor'=>$link['anchor_status']==='UNKNOWN',
+     'missing_relation'=>$link['relation_status']==='UNKNOWN'];
+    if(in_array(true,$flags,true))$reviewed++;
+    foreach($flags as $flag=>$on)if($on)$reasons[$flag]++;
+   }
+   $add('F04',$scope+['review_pairs'=>$reviewed]+$reasons,$present,
+    'Review indicators may overlap. No quality score, toxicity, authority or live link verification.',$reviewed>0);
    $add('F05',$scope+['anchor_counts'=>$anchors,'distinct_anchor_labels'=>count($anchors),'unknown_anchor_links'=>$g['metrics']['unknown_anchor_links']],$present&&count($anchors)>0,$limit.' Case/whitespace-normalized known anchors only; explicit empty labels differ from missing/null anchors; no naturalness or relevance score.');
    if(array_key_exists('link_history',$data)){require_once __DIR__.'/BacklinkHistory.php';BacklinkHistory::measure($data,$g,$add);}
   }elseif(in_array($service,['keyword_research','keyword_recommendations'],true)){

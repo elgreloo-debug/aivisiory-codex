@@ -8,12 +8,12 @@ require_once __DIR__.'/../../src/ServiceWorkbench/GroqExecutionPresentation.php'
 use AIVisiory\ServiceWorkbench\{Store,View,Pdf};
 if(PHP_SAPI!=='cli'||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES')exit(77);
 if(getenv('AIVISIORY_ENV')!=='test')exit(77);
-require_once __DIR__.'/../backlink_history.php';
+require_once __DIR__.'/../backlink_quality.php';
 $f=new LargeDatasetFixture();$db=$f->db;$p=$f->projects[0];$ids=[];
 try{
     $save=static fn($data,$key)=>Store::save($db,$f->tenant,$f->user,$p,'backlinks',$data+['_input_origin'=>'USER_IMPORTED'],$key);
-    $cases=linkCases()+historyCases();
-    verifyLink(count($cases)===10,"case identifier collision");
+    $cases=linkCases()+historyCases()+qualityCases();
+    verifyLink(count($cases)===12,"case identifier collision");
     $input=$cases['mixed'][0];$row=$input['rows'][0];
     foreach([[$row,$row],[['nofollow'=>'false']+$row],[['target_url'=>'https://wrong.example/']+$row],
         [['source_topic'=>[]]+$row],[$row,['target_topic'=>'cars']+$input['rows'][1]]] as $bad){
@@ -30,7 +30,8 @@ try{
     verifyLink((int)$count->fetchColumn()===count($cases),'unexpected writes');
     foreach($ids as $name=>$id){
         $saved=Store::get($db,$f->tenant,$f->user,$p,$id);
-        if(isset(historyCases()[$name]))checkHistoryLinks($saved,$cases[$name]);
+        if(isset(qualityCases()[$name]))checkQualityLinks($saved,$cases[$name]);
+        elseif(isset(historyCases()[$name]))checkHistoryLinks($saved,$cases[$name]);
         else checkTopics($saved,$cases[$name]);
         try{Store::get($db,$f->tenant,$f->user,$f->projects[1],$id);throw new LogicException('project isolation');}
         catch(RuntimeException $error){verifyLink(in_array($error->getMessage(),['FORBIDDEN','LOCAL_REPORT_NOT_FOUND'],true),$error->getMessage());}
@@ -40,7 +41,7 @@ try{
         try{Store::get($db,$f->tenant,$f->user,$p,$id);throw new LogicException('revoked access');}
         catch(RuntimeException $error){verifyLink($error->getMessage()==='FORBIDDEN','revocation');}
     }
-    echo "PASS MySQL 10 reports, 10 retries, 5 invalid inputs, 30 HTML and PDF pairs, project isolation and revocation\n";
+    echo "PASS MySQL 12 reports, 12 retries, 5 invalid inputs, 36 HTML and PDF pairs, project isolation and revocation\n";
 }finally{
     $db->prepare('DELETE FROM service_runs WHERE project_id=?')->execute([$p]);$f->cleanup();
 }

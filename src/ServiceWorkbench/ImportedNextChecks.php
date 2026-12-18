@@ -20,6 +20,10 @@ final class ImportedNextChecks {
     'Read both pages and verify the link in context. Matching topic labels alone cannot establish relevance.',
     'Прочитайте обе страницы и проверьте ссылку в контексте. Совпадение меток темы не доказывает релевантность.',
     'Прочитайте обидві сторінки й перевірте посилання в контексті. Збіг міток теми не доводить релевантність.'],
+   'F04'=>['backlinks','NEEDS_REVIEW',
+    'Check same-host links for internal navigation. Inspect missing or blank anchor text and the rel attribute on the source page.',
+    'Проверьте, не ведут ли ссылки одного хоста на внутренние страницы. Уточните пустые или неизвестные анкоры и атрибут rel на странице источника.',
+    'Перевірте, чи не ведуть посилання одного хоста на внутрішні сторінки. Уточніть порожні або невідомі анкори й атрибут rel на сторінці джерела.'],
    'F06'=>['backlinks','OBSERVED',
     'Check missing URLs on the source pages before treating links as lost.',
     'Проверьте отсутствующие ссылки на страницах источников до вывода об их потере.',
@@ -73,6 +77,10 @@ final class ImportedNextChecks {
   foreach($rules as $id=>$row){
    $dict[$row[0]][$id][$row[1]]=$row[$index+2];
   }
+  $dict['backlinks']['F04']['OBSERVED']=[
+   'No listed flags. Verify the placement and context on each source page.',
+   'Указанные признаки не обнаружены. Проверьте размещение и контекст на страницах источников.',
+   'Вказаних ознак не виявлено. Перевірте розміщення та контекст на сторінках джерел.'][$index];
   $dict['backlinks']['F03']['NEEDS_REVIEW']=[
    'Review missing or different topics on both pages. Check the link context before taking any action.',
    'Сверьте пропущенные или разные темы обеих страниц. Перед изменениями проверьте контекст ссылки.',
