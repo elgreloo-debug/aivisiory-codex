@@ -29,27 +29,40 @@ const base='http://'+DASHBOARD_ADDRESS;
   };
   const services=require('../../config/services.json').flatMap(s=>[s.id,...(s.features??[]).map(f=>f.id)]);
   assert.equal(new Set(services).size,39);
-  for(const id of services){
+  const primary=new Set(services.map(id=>id+(id==='search_intent'?'/html':'/base')));
+  const cases=Object.keys(inputs);
+  assert.equal(cases.length,51);
+  for(const name of primary)assert.ok(cases.includes(name));
+  const branch={
+   'mobile/base':1,'keyword_recommendations/base':1,'search_intent/base':1,
+   'technical_seo/url_inventory':1,'technical_seo/site_graph':2,
+   'decline_detection/content_daily':1,'monitoring/schedule':1
+  };
+  for(const name of cases){
+   if(process.env.EXTRA_ONLY==='true'&&primary.has(name))continue;
+   const [id]=name.split('/');
    try{
     await p.setViewportSize({width:360,height:840});
     await p.goto(url);
     const details=p.locator('#service-workbench > details').first();
     if(!await details.evaluate(n=>n.open))await details.locator('summary').first().press('Enter');
     await p.selectOption('#service-select',id);
-    if(['mobile','keyword_recommendations'].includes(id))await p.selectOption('#service-input-branch','1');
-    const data=inputs[id+(id==='search_intent'?'/html':'/base')];
+    if(branch[name])await p.selectOption('#service-input-branch',String(branch[name]));
+    const data=inputs[name];
     if('report_id' in data)data.report_id=Number(process.env.BASE32);
     const raw=p.locator('#service-data');
     if(!await raw.isVisible())await p.locator('#service-data-label').press('Enter');
     await raw.fill(JSON.stringify(Array.isArray(data)?{}:data));
     await raw.blur();
-    if(id==='search_intent')await p.fill('#service-query',data.query);
+    if(name==='search_intent/html')await p.fill('#service-query',data.query);
     await p.context().setOffline(true);
     try{
      await p.locator('#service-run').press('Enter');
      const alert=p.locator('#service-message[role=alert]');
      await alert.waitFor({state:'visible'});
      assert.ok((await alert.innerText()).trim());
+     assert.equal(await alert.getAttribute('aria-live'),'assertive');
+     await audit('offline');
      assert.ok(await p.locator('#service-run').isEnabled());
      assert.ok(!await p.locator('#service-permalink').isVisible());
      assert.deepEqual(JSON.parse(await raw.inputValue()),Array.isArray(data)?{}:data);
@@ -79,10 +92,10 @@ const base='http://'+DASHBOARD_ADDRESS;
     await p.goto(href);
     assert.ok((await heading.textContent()).includes('#'+number));
     await audit('reopened');
-    console.log('PASS',lang,id,bytes.length);
+    console.log('PASS',lang,name,bytes.length);
    }catch(e){
-    console.log('FAIL',lang,id,e.message.slice(0,300),await p.evaluate(()=>[...document.querySelectorAll('#service-form :invalid')].map(n=>n.id)));
-    issues.add(id);
+    console.log('FAIL',lang,name,e.message.slice(0,300),await p.evaluate(()=>[...document.querySelectorAll('#service-form :invalid')].map(n=>n.id)));
+    issues.add(name);
    }
   }
   console.log('ISSUES',[...issues]);
