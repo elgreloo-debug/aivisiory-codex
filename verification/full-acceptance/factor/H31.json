@@ -1,11 +1,11 @@
 {
   "object": "factor/H31",
   "reviewer": "Codex (technical review, no human attestation)",
-  "sha": "f06704be2c877ea5230f4340cd4bf7dd2ff30cbb",
+  "sha": "aa3f323c229c9bf3cef33ea53b22e8874b666e88",
   "ci": {
-    "sha": "f06704be2c877ea5230f4340cd4bf7dd2ff30cbb",
+    "sha": "aa3f323c229c9bf3cef33ea53b22e8874b666e88",
     "status": "PASS",
-    "evidence": "verification/pdf-catalog-20261218/review.json"
+    "evidence": "verification/pdf-titles-mobile-20261218/review.json"
   },
   "sources": {
     "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
@@ -26,8 +26,8 @@
     "src/ServiceWorkbench/Analyses.php": "f86c8d1463911117756c5ec6c8771e1a01a7177ae5a2824096c6e85c9a8f2f8d",
     "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
     "src/ServiceWorkbench/View.php": "009d81324ff683f7dbb79ae97955c09c4784fe790b08706f905d7a13fe821e39",
-    "src/ServiceWorkbench/Pdf.php": "d9042e245905ba80ca2c3901397ef04f3374c5c2cf77fb8332dca0ae151ff32e",
-    "src/ServiceWorkbench/PdfText.php": "0eac687fd159fd5ec942767b24651624121abce00de34ddea605a1331d78300b",
+    "src/ServiceWorkbench/Pdf.php": "1ef14643d3fced5892c7139fdc914dbd7bf3cf00248d5d8a0d8afc65ca984f9e",
+    "src/ServiceWorkbench/PdfText.php": "62f1a461cbf298cbb48d5ef4e9ad29449b2b3511d126e78138d7c1c2a65dbce9",
     "src/ServiceWorkbench/Text.php": "fe8b3d794908570eed6feaaf8d5023e6cd9a0b33b2f09cc8d317535885743ac4",
     "src/ServiceWorkbench/Catalog.php": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
     "src/ServiceWorkbench/ServiceInputProtocol.php": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
@@ -69,7 +69,8 @@
     "verification/integrity-audit-20261218/review.json": "16edf25f12355abdfe9d8b2cec5308cbb58491028b9843808b67f79634546b8a",
     "verification/publications-20261218/review.json": "b88ed00a910a6c9f9ee3fce965ae70253d0954d47284a49f688b88d88fc1c0a1",
     "verification/backlinks-chain-20261218/review.json": "e4bc20f82c161c70be5c0c6f49d3f09fafa8e35b89b12195de2702e90f17e53d",
-    "verification/pdf-catalog-20261218/review.json": "0e968288c4d900d47cab8afbbb2f7a2d48751fb1cb598fc1fbbb89cabd913f00"
+    "verification/pdf-catalog-20261218/review.json": "0e968288c4d900d47cab8afbbb2f7a2d48751fb1cb598fc1fbbb89cabd913f00",
+    "verification/pdf-titles-mobile-20261218/review.json": "29a8dd095714ec3dd7df8b28e335318babb50619b5b9a09a57a445d62d433c90"
   },
   "gates": {
     "specification": {
