@@ -10,21 +10,30 @@ final class OfflineJobQueue {
  public const MAX_INPUT_BYTES=2097152;
  public static function encodeInput(array $input):string {
   if(!array_is_list($input) && count($input)>100)throw new \InvalidArgumentException('INPUT_TOO_COMPLEX');
-  self::check($input,0);
+  self::check($input,0,[]);
   $json=\AIVisiory\Serialization\Json::encode($input,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
   if(strlen($json)>self::MAX_INPUT_BYTES)throw new \LengthException('INPUT_TOO_LARGE');
   return $json;
  }
- private static function check(mixed $value,int $depth):void {
+ private static function check(mixed $value,int $depth,array $path):void {
   if($depth>24)throw new \InvalidArgumentException('INPUT_TOO_DEEP');
   if(is_array($value)){
    if(count($value)>1000)throw new \InvalidArgumentException('INPUT_TOO_COMPLEX');
    foreach($value as $key=>$v){
+    // Only the analyzer's numeric evidence in a frozen report is a count.
+    // Never exempt user data, arbitrary password fields or string values.
+    if($key==='password_forms_without_post' && is_int($v) && $v>=0
+       && self::reportCheckEvidence($path))continue;
     if(is_string($key)&&preg_match('/(?:password|secret|api[_-]?key|access[_-]?token|refresh[_-]?token|authorization|cookie)/i',$key))throw new \InvalidArgumentException('INPUT_CONTAINS_SECRET');
-    self::check($v,$depth+1);
+    self::check($v,$depth+1,is_array($v)?[...$path,$key]:[]);
    }
   }elseif(is_float($value)&&!is_finite($value))throw new \InvalidArgumentException('INPUT_NONFINITE');
   elseif(!is_scalar($value)&&$value!==null)throw new \InvalidArgumentException('INPUT_UNSUPPORTED_TYPE');
+ }
+ private static function reportCheckEvidence(array $path):bool {
+  if(array_pop($path)!=='evidence'||!is_int(array_pop($path)))return false;
+  return $path===['context','report','result','checks']
+      || $path===['context','report','result','detail','diagnostics','checks'];
  }
  public static function decodeInput(string $json):array {
   if(strlen($json)>self::MAX_INPUT_BYTES)throw new \LengthException('INPUT_TOO_LARGE');

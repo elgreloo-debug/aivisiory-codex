@@ -41,6 +41,7 @@ if(($argv[1]??'')==='--child'){
         $db->prepare('UPDATE service_runs SET issues=issues+1 WHERE project_id=? AND user_id=? AND id=?')
             ->execute([$p,$u,$input['report_id']]);
         if($argv[6]==='crash')exit(37);
+        if($argv[6]==='memory'){str_repeat('x',257*1024*1024);exit(39);}
     }
     sleep(20);
     exit(38);
@@ -70,7 +71,7 @@ foreach(cases32() as $name=>$data){
             &&Results::read($db,$u,$p,$a)===null,'cancel');
         rejectJob32(fn()=>Queue::claim($db,$u,$p,$a),'JOB_NOT_CLAIMABLE');
         $next=$prepare($third)['job_id'];
-        foreach(['stop','crash','timeout'] as $fault){
+        foreach(['stop','crash','memory','timeout'] as $fault){
             $before=Store::get($db,$t,$u,$p,$second);
             $issues=$db->prepare('SELECT issues FROM service_runs WHERE project_id=? AND id=? FOR UPDATE NOWAIT');
             $issues->execute([$p,$second]);$old=$issues->fetchColumn();
@@ -79,6 +80,7 @@ foreach(cases32() as $name=>$data){
             $record=Jobs::read($db,$u,$p,$b);
             checkJob32($run['stop_confirmed']&&$run['status']==='FAILED'&&$run['timed_out']===($fault==='timeout')
                 &&($fault!=='stop'||($record['stop_state']??null)==='CONFIRMED')
+                &&($fault!=='memory'||$run['exit_code']===255)
                 &&($fault!=='crash'||$run['exit_code']===37),$fault.' '.json_encode($run));
             $issues->execute([$p,$second]);
             checkJob32($issues->fetchColumn()===$old&&Store::get($db,$t,$u,$p,$second)===$before
@@ -95,7 +97,7 @@ foreach(cases32() as $name=>$data){
             &&Results::read($reader,$u,$p,$next)['service']===$id,'reconnect');
         rejectJob32(fn()=>Cancel::cancel($reader,$u,$p,$next),'JOB_NOT_CANCELLABLE');
         rejectJob32(fn()=>Queue::claim($reader,$u,$p,$next),'JOB_NOT_CLAIMABLE');
-        foreach(['offline_analysis_jobs'=>5,'offline_analysis_job_results'=>1,'offline_job_billing_links'=>0] as $table=>$count){
+        foreach(['offline_analysis_jobs'=>6,'offline_analysis_job_results'=>1,'offline_job_billing_links'=>0] as $table=>$count){
             $q=$reader->prepare("SELECT COUNT(*) FROM $table WHERE user_id=?");
             $q->execute([$u]);checkJob32((int)$q->fetchColumn()===$count,$table);
         }
