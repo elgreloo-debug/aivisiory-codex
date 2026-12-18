@@ -4,7 +4,8 @@ if(PHP_SAPI!=='cli'||!isset($argv[1])||!is_dir($argv[1]))exit(77);
 require_once __DIR__.'/support/PdfOrder.php';
 $dir=realpath($argv[1]);
 $files=glob($dir.'/*.pdf');
-pdfCheck(count($files)===125 && count(scandir($dir))===127,'expected isolated catalog directory');
+$expected=($argv[2]??"")==="--extra"?36:125;
+pdfCheck(count($files)===$expected && count(scandir($dir))===$expected+2,'expected isolated catalog directory');
 $rows=[];
 foreach($files as $file){
     $name=basename($file);
@@ -27,4 +28,4 @@ $guide=<<<'GUIDE'
 4. На iPhone дополнительно откройте экспорт из Safari и в «Файлах» с VoiceOver. Повторите для каждого языка. Проверка скачивания в кабинете проводится отдельно.
 GUIDE;
 pdfCheck(file_put_contents($dir.'/README.txt',$guide)===strlen($guide),'instructions');
-echo "PASS 125 synthetic reports indexed for visual and screen reader checks\n";
+echo "PASS $expected synthetic reports indexed for visual and screen reader checks\n";

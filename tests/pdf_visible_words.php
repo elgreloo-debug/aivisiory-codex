@@ -3,7 +3,7 @@ declare(strict_types=1);
 require_once __DIR__.'/support/PdfOrder.php';
 if(PHP_SAPI!=='cli'||!isset($argv[1])||!is_dir($argv[1]))exit(77);
 $files=glob(realpath($argv[1]).'/*.pdf');
-pdfCheck(count($files)===125,'generate the catalog first');
+pdfCheck(count($files)===(($argv[2]??"")==="--extra"?36:125),'generate the catalog first');
 $pages=$words=0;
 $tmp=sys_get_temp_dir().'/render-'.bin2hex(random_bytes(10));
 pdfCheck(mkdir($tmp,0700),'temporary directory');
@@ -46,7 +46,7 @@ try{
         $words+=$count;
         echo basename($file).' '.hash_file('sha256',$file)." $count\n";
     }
-    echo "PASS 125 files, $pages rendered pages, $words word regions with ink at 72 and 144 dpi combined\n";
+    echo "PASS ".count($files)." files, $pages rendered pages, $words word regions with ink at 72 and 144 dpi combined\n";
 }finally{
     foreach(glob("$tmp/*.pgm") as $imageFile)unlink($imageFile);
     rmdir($tmp);

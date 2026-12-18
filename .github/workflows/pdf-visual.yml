@@ -1,0 +1,37 @@
+name: PDF visual review by input mode
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, dom, curl
+      - name: Render all input modes and verify text and visible regions
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils ghostscript
+          cd "$GITHUB_WORKSPACE"
+          root="$RUNNER_TEMP/pdf-review"
+          mkdir -p "$root/catalog" "$root/extra"
+          php tests/pdf_catalog_order.php "$root/catalog"
+          php tests/pdf_other_modes.php "$root/extra"
+          php tests/pdf_visible_words.php "$root/catalog" > "$root/catalog.txt"
+          php tests/pdf_visible_words.php "$root/extra" --extra > "$root/extra.txt"
+          tail -n1 "$root/catalog.txt" "$root/extra.txt"
+          php tests/pdf_review_packet.php "$root/catalog"
+          php tests/pdf_review_packet.php "$root/extra" --extra
+      - name: Keep synthetic reports and manual review form
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pdf-review
+          path: ${{ runner.temp }}/pdf-review/
+          if-no-files-found: error
+          retention-days: 14
