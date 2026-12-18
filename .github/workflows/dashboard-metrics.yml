@@ -38,6 +38,9 @@ jobs:
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
           for f in tests/{google_daily_integrity,google_metrics_v63,test_google_comparison_v69,test_google_dashboard_v68,google_metrics_revocation_v89}.php; do php "$f"; done
           node tests/google_dashboard_localization_20261216.js
+          for test in tests/growth_*.php; do php "$test"; done
+          node tests/growth_actions_localization_20261216.js
+          node tests/growth_opportunities_localization_20261216.js
           npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/ui" playwright-core@1.56.1
           export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
           export CHROME_BIN="$(command -v google-chrome)"

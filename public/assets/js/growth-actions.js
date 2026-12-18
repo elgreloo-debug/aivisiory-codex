@@ -10,10 +10,139 @@ const localizedError=message=>Object.assign(new Error(message),{displayMessage:m
 const responseError=(response,fallback)=>localizedError(response.status===401?t.session:response.status===403?t.denied:fallback);
 const displayError=(error,fallback)=>error?.displayMessage||fallback;
 const statuses=['SUGGESTED','PLANNED','IN_PROGRESS','IMPLEMENTED','DISMISSED'];const transitions={SUGGESTED:['PLANNED','DISMISSED'],PLANNED:['IN_PROGRESS','DISMISSED'],IN_PROGRESS:['IMPLEMENTED','PLANNED','DISMISSED'],IMPLEMENTED:['IN_PROGRESS'],DISMISSED:['PLANNED']};
-const el=(tag,content)=>{const n=document.createElement(tag);if(content!==undefined)n.textContent=String(content);return n;};let cursor=null,busy=false;
-async function request(fields){const body=new FormData(form);for(const [key,value]of Object.entries(fields))body.set(key,String(value));const response=await fetch(form.action,{method:'POST',credentials:'same-origin',body,headers:{Accept:'application/json'},redirect:'error'});const json=await response.json();if(!response.ok||json.status!=='OK')throw responseError(response,t.request);return json;}
-function row(item){const r=el('tr');for(const value of [item.url,(Object.hasOwn(t.types,item.kind)?t.types[item.kind]:t.unknown),t.states[item.status],item.updated_at])r.append(el('td',value));const cell=el('td'),select=el('select');for(const status of transitions[item.status]||[]){const opt=el('option',t.states[status]);opt.value=status;select.append(opt);}if(!select.options.length){cell.append(el('span',t.noTransitions));}else{const btn=el('button',t.change);btn.type='button';select.setAttribute('aria-label',t.columns[2]+' · '+item.url);btn.setAttribute('aria-label',t.change+' · '+item.url);btn.addEventListener('click',async()=>{const next=select.value,hadFocus=document.activeElement===btn||document.activeElement===select;btn.disabled=true;select.disabled=true;try{const data=await request({operation:'status',action_id:item.id,expected:item.status,next});if(!data.changed)throw localizedError(t.conflict);item.status=next;const replacement=row(item);r.replaceWith(replacement);if(hadFocus&&(document.activeElement===btn||document.activeElement===select||document.activeElement===document.body)){const target=replacement.querySelector('select')||replacement;if(target===replacement)target.tabIndex=-1;target.focus();}}catch(e){const error=el('p',displayError(e,t.request));error.setAttribute('role','alert');out.prepend(error);btn.disabled=false;select.disabled=false;if(hadFocus&&document.activeElement===document.body)btn.focus();}finally{btn.disabled=false;select.disabled=false;}});cell.append(select,btn);}r.append(cell);if(item.status==='IMPLEMENTED'){const impact=el('td'),btn=el('button',t.review);btn.type='button';btn.setAttribute('aria-label',t.review+' · '+item.url);btn.addEventListener('click',async()=>{const date=prompt(t.datePrompt);if(date===null)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){impact.append(el('p',t.dateInvalid));return;}const hadFocus=document.activeElement===btn;btn.disabled=true;try{const body=new FormData(form);body.set('action_id',String(item.id));body.set('after_start',date);body.set('days','14');const response=await fetch('/aivisiory/api/growth/impact',{method:'POST',body,credentials:'same-origin',headers:{Accept:'application/json'},redirect:'error'});const data=await response.json();if(!response.ok||data.status==='ERROR')throw responseError(response,t.reviewError);impact.replaceChildren(btn);if(data.status==='INSUFFICIENT_DATA'){impact.append(el('p',t.insufficient));return;}const summary=el('details'),label=el('summary',t.comparison);summary.append(label);const pre=el('pre',JSON.stringify(data,null,2));summary.append(pre);impact.append(summary);}catch(e){impact.replaceChildren(btn,el('p',displayError(e,t.reviewError)));}finally{btn.disabled=false;if(hadFocus&&document.activeElement===document.body)btn.focus();}});impact.append(btn);r.append(impact);}else{r.append(el('td','—'));}return r;}
-async function load(append){if(busy)return;busy=true;more.disabled=true;if(!append){cursor=null;out.replaceChildren(el('p',t.loading));}try{const data=await request({operation:'list',before_id:append?cursor||0:0});let table=out.querySelector('table'),tbody=table?.querySelector('tbody');if(!append){table=el('table');const head=el('thead'),hrow=el('tr');for(const name of t.columns){const heading=el('th',name);heading.setAttribute('scope','col');hrow.append(heading);}head.append(hrow);tbody=el('tbody');table.append(head,tbody);const wrap=el('div');wrap.className='table-scroll';wrap.append(table);out.replaceChildren(wrap);}for(const item of data.actions)if(statuses.includes(item.status))tbody.append(row(item));if(!append&&!data.actions.length)out.append(el('p',t.empty));cursor=data.next_before_id;more.hidden=!cursor;}catch(e){out.replaceChildren(el('p',displayError(e,t.request)));more.hidden=true;}finally{busy=false;more.disabled=false;}}
-form.addEventListener('submit',event=>{event.preventDefault();load(false);});more.addEventListener('click',()=>load(true));
-window.AIVisioryGrowthSave=async (actionKey,days)=>{if(!/^[a-f0-9]{20}$/.test(actionKey)||![7,28,90].includes(Number(days)))throw localizedError(t.invalid);const data=await request({operation:'save',action_key:actionKey,days:days});await load(false);return data.action;};
+const labels=({
+ en:['Saved tasks','Metric','Before','After','Clicks','Impressions','Average position','Project changed. Load tasks again.','Connect Google Search Console for this project.'],
+ ru:['Сохранённые задачи','Показатель','До','После','Клики','Показы','Средняя позиция','Проект изменился. Загрузите задачи заново.','Подключите Google Search Console для этого проекта.'],
+ uk:['Збережені завдання','Показник','До','Після','Кліки','Покази','Середня позиція','Проєкт змінився. Завантажте завдання знову.','Підключіть Google Search Console для цього проєкту.']
+})[['ru','uk'].includes(lang)?lang:'en'];
+const el=(tag,content)=>{const n=document.createElement(tag);if(content!==undefined)n.textContent=String(content);return n;};
+const project=form.querySelector('[name=project_id]');
+let cursor=null,busy=false,revision=0;
+function reset(){
+ ++revision;cursor=null;busy=false;more.hidden=true;more.disabled=false;
+ out.setAttribute('aria-busy','false');
+ out.replaceChildren(el('p',labels[7]));
+}
+form.addEventListener('change',reset);
+async function request(fields,impact=false){
+ const body=new FormData(form);
+ for(const [key,value] of Object.entries(fields))body.set(key,String(value));
+ const response=await fetch(impact?'/aivisiory/api/growth/impact':form.action,{
+  method:'POST',credentials:'same-origin',body,headers:{Accept:'application/json'},redirect:'error'
+ });
+ const fallback=impact?t.reviewError:t.request;
+ if(!response.ok&&response.status!==409)throw responseError(response,fallback);
+ const json=await response.json();
+ if(response.status===409)throw localizedError(json.error==='NEEDS_CONNECTION'?labels[8]:t.conflict);
+ if(!response.ok||!(impact?['OBSERVED_COMPARISON','INSUFFICIENT_DATA']:['OK']).includes(json.status))throw responseError(response,fallback);
+ return json;
+}
+function comparison(data){
+ const table=el('table'),head=el('thead'),header=el('tr'),body=el('tbody');
+ const periods=data.periods;
+ const dates=key=>periods?' · '+periods[key+'_start']+' – '+periods[key+'_end']:'';
+ for(const name of [labels[1],labels[2]+dates('before'),labels[3]+dates('after')]){
+  const th=el('th',name);th.setAttribute('scope','col');header.append(th);
+ }
+ head.append(header);
+ for(const [key,label] of [['clicks',labels[4]],['impressions',labels[5]],['ctr','CTR'],['average_position',labels[6]]]){
+  const tr=el('tr'),th=el('th',label);th.setAttribute('scope','row');tr.append(th);
+  for(const side of [data.before,data.after]){
+   const v=side?.[key],rate=key==='ctr';
+   tr.append(el('td',Number.isFinite(v)?(rate?v*100:v).toLocaleString(lang,{maximumFractionDigits:2})+(rate?'%':''):'—'));
+  }
+  body.append(tr);
+ }
+ table.append(el('caption',t.comparison),head,body);
+ return table;
+}
+function row(item,token){
+ const r=el('tr');
+ for(const value of [item.url,(Object.hasOwn(t.types,item.kind)?t.types[item.kind]:t.unknown),t.states[item.status],item.updated_at])r.append(el('td',value));
+ const cell=el('td'),select=el('select');
+ for(const status of transitions[item.status]||[]){const opt=el('option',t.states[status]);opt.value=status;select.append(opt);}
+ const btn=el('button',t.change);btn.type='button';
+ select.setAttribute('aria-label',t.columns[2]+' · '+item.url);
+ btn.setAttribute('aria-label',t.change+' · '+item.url);
+ btn.addEventListener('click',async()=>{
+  if(token!==revision||btn.disabled)return;
+  const next=select.value,hadFocus=document.activeElement===btn||document.activeElement===select;
+  btn.disabled=true;select.disabled=true;
+  try{
+   const data=await request({operation:'status',action_id:item.id,expected:item.status,next});
+   if(token!==revision)return;
+   if(!data.changed)throw localizedError(t.conflict);
+   item.status=next;item.updated_at=data.updated_at||'—';
+   const replacement=row(item,token);r.replaceWith(replacement);
+   if(hadFocus&&[btn,select,document.body].includes(document.activeElement))replacement.querySelector('select').focus();
+  }catch(e){
+   if(token!==revision)return;
+   const error=el('p',displayError(e,t.request));error.setAttribute('role','alert');out.prepend(error);
+   btn.disabled=false;
+   if(hadFocus&&document.activeElement===document.body)btn.focus();
+  }finally{btn.disabled=false;select.disabled=false;}
+ });
+ cell.append(select,btn);r.append(cell);
+ const impact=el('td');r.append(impact);
+ if(item.status!=='IMPLEMENTED'){impact.textContent='—';return r;}
+ const review=el('button',t.review);review.type='button';
+ review.setAttribute('aria-label',t.review+' · '+item.url);
+ review.addEventListener('click',async()=>{
+  if(token!==revision||review.disabled)return;
+  const date=prompt(t.datePrompt);
+  if(date===null)return;
+  const parsed=new Date(date+'T00:00:00Z');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(parsed.getTime())||parsed.toISOString().slice(0,10)!==date){
+   const error=el('p',t.dateInvalid);error.setAttribute('role','alert');impact.replaceChildren(review,error);review.focus();return;
+  }
+  const hadFocus=document.activeElement===review;review.disabled=true;
+  try{
+   const data=await request({action_id:item.id,after_start:date,days:14},true);
+   if(token!==revision)return;
+   impact.replaceChildren(review,data.status==='INSUFFICIENT_DATA'?el('p',t.insufficient):comparison(data));
+  }catch(e){impact.replaceChildren(review,el('p',displayError(e,t.reviewError)));}
+  finally{review.disabled=false;if(token===revision&&hadFocus&&document.activeElement===document.body)review.focus();}
+ });
+ impact.append(review);return r;
+}
+async function load(append){
+ if(busy||append&&!cursor)return;
+ const token=append?revision:++revision;
+ busy=true;more.disabled=true;out.setAttribute('aria-busy','true');
+ if(!append){cursor=null;more.hidden=true;out.replaceChildren(el('p',t.loading));}
+ try{
+  const data=await request({operation:'list',before_id:append?cursor:0});
+  if(token!==revision)return;
+  let tbody=out.querySelector('tbody');
+  if(!append){
+   const table=el('table'),head=el('thead'),hrow=el('tr');
+   for(const name of t.columns){const heading=el('th',name);heading.setAttribute('scope','col');hrow.append(heading);}
+   head.append(hrow);tbody=el('tbody');table.append(el('caption',labels[0]),head,tbody);
+   const wrap=el('div');wrap.className='table-scroll';wrap.append(table);out.replaceChildren(wrap);
+  }
+  let first;
+  for(const item of data.actions)if(statuses.includes(item.status)){
+   const tr=row(item,token);first??=tr;tbody.append(tr);
+  }
+  if(!append&&!data.actions.length)out.replaceChildren(el('p',t.empty));
+  cursor=data.next_before_id;more.hidden=!cursor;
+  if(append&&first&&[document.body,more].includes(document.activeElement)){first.tabIndex=-1;first.focus();}
+ }catch(e){
+  if(token!==revision)return;
+  const error=el('p',displayError(e,t.request));error.setAttribute('role','alert');
+  if(append&&e.displayMessage!==t.session&&e.displayMessage!==t.denied)out.append(error);
+  else{out.replaceChildren(error);more.hidden=true;cursor=null;}
+ }finally{if(token===revision){busy=false;more.disabled=false;out.setAttribute('aria-busy','false');}}
+}
+form.addEventListener('submit',event=>{event.preventDefault();load(false);});
+more.addEventListener('click',()=>load(true));
+window.AIVisioryGrowthSave=async(actionKey,days,projectId)=>{
+ if(!/^[a-f0-9]{20}$/.test(actionKey)||![7,28,90].includes(Number(days))||!/^\d+$/.test(projectId))throw localizedError(t.invalid);
+ if(project.value!==projectId){project.value=projectId;reset();}
+ if(project.value!==projectId)throw localizedError(t.invalid);
+ const token=revision;
+ const data=await request({operation:'save',action_key:actionKey,days,project_id:projectId});
+ if(token===revision&&project.value===projectId){reset();await load(false);}
+ return data.action;
+};
 })();

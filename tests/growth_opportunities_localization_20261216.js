@@ -23,7 +23,7 @@ function fixture(locale){
  const form=new E('form'),out=new E('div'),tracker=new E('form'),submit=new E('button'),project=new E('select'),trackerProject=new E('select'),days=new E('select'),queue=[],saves=[];
  form.action='/aivisiory/api/growth/opportunities';submit.disabled=false;project.value='5';days.value='28';form.querySelector=q=>({'button[type=submit]':submit,'[name=project_id]':project,'[name=days]':days})[q];tracker.querySelector=q=>q==='[name=project_id]'?trackerProject:null;
  const document={documentElement:{lang:locale},getElementById:id=>({'growth-form':form,'growth-results':out,'growth-actions-form':tracker})[id],createElement:tag=>new E(tag)};
- const window={AIVisioryGrowthSave:async(id,d)=>{saves.push([id,d,trackerProject.value]);}};
+ const window={AIVisioryGrowthSave:async(id,d,projectId)=>{saves.push([id,d,projectId]);}};
  vm.runInNewContext(source,{document,window,FormData:class{},fetch:async(url,init)=>{assert.equal(url,form.action);assert.equal(init.credentials,'same-origin');const p=queue.shift();assert.ok(p);return {ok:p.status<400,status:p.status,json:async()=>structuredClone(p.body)};},Number,String,Object,Array,JSON,Error});
  return{form,out,queue,saves,submit};
 }

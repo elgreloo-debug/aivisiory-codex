@@ -23,7 +23,24 @@ try{
     putenv('OTHER='.$f->projects[1]);
     putenv('REVOKED='.$revoked);
     passthru('node tests/integration/google_dashboard.cjs',$exit);
+    if($exit!==0)throw new RuntimeException("metrics test failed");
+    require_once __DIR__.'/../../src/Growth/ActionTracker.php';
+    $save=static function(int $n)use($db,$f){
+        $url='https://large.example/task/'.$n;
+        return AIVisiory\Growth\ActionTracker::save($db,$f->tenant,$f->user,$f->projects[0],[
+            'id'=>substr(hash('sha256','CTR_REVIEW|'.$url),0,20),'kind'=>'CTR_REVIEW','url'=>$url,
+            'verification'=>['baseline'=>['source'=>'GSC','clicks'=>2,'impressions'=>200,'average_position'=>5]]]);
+    };
+    for($i=1;$i<=60;$i++)$saved=$save($i);
+    if($save(60)['id']!==$saved['id'])throw new RuntimeException('Duplicate action');
+    $db->prepare("UPDATE growth_actions SET status='IMPLEMENTED' WHERE tenant_id=? AND url=?")->execute([$f->tenant,"https://large.example/task/1"]);
+    putenv('LAST_ACTION='.$saved['id']);
+    passthru('node tests/integration/growth_dashboard.cjs',$exit);
+    $check=$db->prepare("SELECT COUNT(*),SUM(status='PLANNED') FROM growth_actions WHERE tenant_id=?");
+    $check->execute([$f->tenant]);
+    if(array_map('intval',$check->fetch(PDO::FETCH_NUM))!==[60,6])throw new RuntimeException('Unexpected writes after growth scenarios');
 }finally{
+    $db->prepare("DELETE FROM growth_actions WHERE tenant_id=?")->execute([$f->tenant]);
     if(session_id()!==''){session_start(Security::sessionOptions(false));session_destroy();}
     $f->cleanup();
 }

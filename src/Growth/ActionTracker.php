@@ -21,7 +21,7 @@ final class ActionTracker {
   $e=$action['verification']['baseline']??null;
   if(!is_array($e)||($e['source']??null)!=='GSC'||!isset($e['impressions'],$e['clicks'],$e['average_position'])||!is_numeric($e['impressions'])||!is_numeric($e['clicks'])||!is_numeric($e['average_position'])||!is_finite((float)$e['impressions'])||!is_finite((float)$e['clicks'])||!is_finite((float)$e['average_position'])||(float)$e['impressions']<0||(float)$e['clicks']<0||(float)$e['clicks']>(float)$e['impressions']||(float)$e['average_position']<1)throw new \InvalidArgumentException('INVALID_BASELINE');
   $db->beginTransaction();try {
-   Security::lockProjectAccess($db,$tenant,$user,$project);
+   Security::lockProjectAccess($db,$tenant,$user,$project,activeOnly:true);
    $q=$db->prepare('INSERT INTO growth_actions (tenant_id,project_id,action_key,url,kind,baseline_json,created_by) VALUES (?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE action_key=action_key');
    $q->execute([$tenant,$project,$id,$url,$kind,json_encode($e,JSON_THROW_ON_ERROR),$user]);
    $q=$db->prepare('SELECT id,status FROM growth_actions WHERE tenant_id=? AND project_id=? AND action_key=? FOR UPDATE');$q->execute([$tenant,$project,$id]);$row=$q->fetch(\PDO::FETCH_ASSOC);
@@ -29,12 +29,17 @@ final class ActionTracker {
    $db->commit();return ['id'=>(int)$row['id'],'status'=>(string)$row['status'],'action_key'=>$id];
   }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
  }
- public static function changeStatus(\PDO $db,int $tenant,int $user,int $project,int $actionId,string $expected,string $next):bool {
+ public static function changeStatus(\PDO $db,int $tenant,int $user,int $project,int $actionId,string $expected,string $next,?string &$updatedAt=null):bool {
   if($actionId<1||!in_array($expected,self::STATUSES,true)||!self::transition($expected,$next))throw new \InvalidArgumentException('INVALID_TRANSITION');
   $db->beginTransaction();try {
-   Security::lockProjectAccess($db,$tenant,$user,$project);
+   Security::lockProjectAccess($db,$tenant,$user,$project,activeOnly:true);
    $q=$db->prepare('UPDATE growth_actions SET status=?,updated_by=? WHERE id=? AND tenant_id=? AND project_id=? AND status=?');
    $q->execute([$next,$user,$actionId,$tenant,$project,$expected]);$changed=$q->rowCount()===1;
+   $updatedAt=null;
+   if($changed){
+    $time=$db->prepare("SELECT updated_at FROM growth_actions WHERE id=? AND tenant_id=? AND project_id=?");
+    $time->execute([$actionId,$tenant,$project]);$updatedAt=(string)$time->fetchColumn();
+   }
    $db->commit();return $changed;
   }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
  }
