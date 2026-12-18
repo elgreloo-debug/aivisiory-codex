@@ -13,6 +13,10 @@ final class MetricText {
    'ru'=>['Клики GSC','Показы GSC','Сеансы GA4','События конверсии GA4','Доля сеансов с конверсией','Интервал доли сеансов с конверсией'],
    'uk','ua'=>['Кліки GSC','Покази GSC','Сеанси GA4','Події конверсії GA4','Частка сеансів з конверсією','Інтервал частки сеансів з конверсією'],
    default=>['GSC clicks','GSC impressions','GA4 sessions','GA4 conversion events','Converted-session rate','Converted-session rate interval']});
+  $labels+=array_combine(['publication_pages','brand_pages','linked_mentions','unknown_mentions','classified_mentions','editorial_mentions','competitor_checked','competitor_links','checked_mentions','unlinked_mentions','attributed_pages','attributed_hosts'],match($lang){
+   'ru'=>['Страниц в выборке','Страниц с названием','Со ссылкой','Ссылка не проверена','С известным типом','Редакционных упоминаний','Проверено для конкурента','Страниц со ссылкой на конкурента','Проверено на ссылку','Упоминаний без ссылки','Редакционных ссылок с автором','Хостов публикаций с автором'],
+   'ua','uk'=>['Сторінок у вибірці','Сторінок із назвою','З посиланням','Посилання не перевірено','З відомим типом','Редакційних згадок','Перевірено для конкурента','Сторінок із посиланням на конкурента','Перевірено на посилання','Згадок без посилання','Редакційних посилань з автором','Хостів публікацій з автором'],
+   default=>['Sample pages','Pages naming brand','With target link','Link unchecked','Known publication type','Editorial mentions','Checked for competitor','Pages linking to competitor','Target link checked','Unlinked mentions','Bylined editorial links','Bylined source hosts']});
   $labels+=array_combine(['eligible_pairs','eligible_hosts','within_host_pairs','cross_host_pairs'],match($lang){
    'ru'=>['Пар для сравнения','Хостов для сравнения','Пар с повтором внутри хоста','Пар с повтором на разных хостах'],
    'ua','uk'=>['Пар для порівняння','Хостів для порівняння','Пар із повтором у межах хоста','Пар із повтором на різних хостах'],

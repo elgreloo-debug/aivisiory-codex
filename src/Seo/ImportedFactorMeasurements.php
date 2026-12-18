@@ -106,6 +106,7 @@ final class ImportedFactorMeasurements {
    $comparable=count($byHost)>=2;
    $add('F15',$sample+['cross_host_pairs'=>$comparable?$across:null],$comparable,
     $limit.' Nonempty normalized anchors shared across external hostnames only.',$across>0);
+   if(array_key_exists('publications',$data)){require_once __DIR__.'/PublicationEvidence.php';PublicationEvidence::measure($data['publications'],$g,$add);}
    if(array_key_exists('link_history',$data)){require_once __DIR__.'/BacklinkHistory.php';BacklinkHistory::measure($data,$g,$add);}
   }elseif(in_array($service,['keyword_research','keyword_recommendations'],true)){
    if(!array_key_exists('rows',$data))return [];

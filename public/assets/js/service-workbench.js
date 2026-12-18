@@ -221,8 +221,8 @@
   const text=factor.status==='NOT_MEASURED'?guide.missing:rules[factor.status];
   if(typeof text==="string"){
    const lines=[text];
-   if(r.service==="backlinks"&&["F03","F04","F06","F07","F08","F09","F15"].includes(factor.factor_id)){
-    for(const key of ["topic_matches","topic_differences","topic_unknown","review_pairs","same_host_links","blank_anchor","missing_anchor","missing_relation","lost_links","added_links","previous_added","added_delta","interval_seconds","eligible_pairs","eligible_hosts","within_host_pairs","cross_host_pairs"]){
+   if(r.service==="backlinks"&&["F03","F04","F06","F07","F08","F09","F10","F11","F12","F13","F14","F15"].includes(factor.factor_id)){
+    for(const key of ["topic_matches","topic_differences","topic_unknown","review_pairs","same_host_links","blank_anchor","missing_anchor","missing_relation","lost_links","added_links","previous_added","added_delta","interval_seconds","eligible_pairs","eligible_hosts","within_host_pairs","cross_host_pairs","publication_pages","brand_pages","linked_mentions","unknown_mentions","classified_mentions","editorial_mentions","competitor_checked","competitor_links","checked_mentions","unlinked_mentions","attributed_pages","attributed_hosts"]){
      if(mt[key]&&Number.isInteger(factor.evidence?.[key]))lines.push(mt[key]+": "+factor.evidence[key]);
     }
    }

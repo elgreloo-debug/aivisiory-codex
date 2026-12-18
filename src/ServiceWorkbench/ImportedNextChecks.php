@@ -77,6 +77,17 @@ final class ImportedNextChecks {
   foreach($rules as $id=>$row){
    $dict[$row[0]][$id][$row[1]]=$row[$index+2];
   }
+  foreach([
+   'F10'=>['Check each excerpt for namesakes. Only supplied pages were counted.','Исключите совпадения с чужими названиями. Учтены только переданные страницы.','Виключіть збіги з чужими назвами. Враховано лише надані сторінки.'],
+   'F11'=>['Check the declared editorial placements for syndication and sponsorship.','Проверьте заявленные редакционные материалы на перепечатки и рекламу.','Перевірте заявлені редакційні матеріали на передруки й рекламу.'],
+   'F12'=>['Verify the reported competitor links against the specified URL.','Сверьте заявленные ссылки конкурента с указанным адресом.','Звірте заявлені посилання конкурента із вказаною адресою.'],
+   'F13'=>['Review unchecked pages before ruling out opportunities.','Проверьте страницы с неизвестным статусом ссылки.','Перевірте сторінки з невідомим статусом посилання.'],
+   'F14'=>['Verify bylines and publisher independence. Host counts do not measure authority.','Сверьте авторство и независимость изданий. Число хостов не измеряет авторитет.','Звірте авторство й незалежність видань. Кількість хостів не вимірює авторитет.']
+  ] as $id=>$lines)$dict['backlinks'][$id]['OBSERVED']=$lines[$index];
+  $dict['backlinks']['F13']['NEEDS_REVIEW']=[
+   'Check whether linking to the original would help readers before contacting the publisher.',
+   'До обращения к редакции проверьте, полезна ли читателям ссылка на первоисточник.',
+   'До звернення до редакції перевірте, чи корисне читачам посилання на першоджерело.'][$index];
   $dict['backlinks']['F09']['NEEDS_REVIEW']=[
    'Compare pages on each host with the same anchor. Check for a shared footer or navigation.',
    'Сравните страницы одного хоста с одинаковым анкором. Проверьте общий подвал и меню.',
