@@ -99,6 +99,8 @@ const words={
    assert.equal(await result.textContent(),'');
    assert.ok(await p.locator('#offline-job-form button').isEnabled());
    console.log('PASS job IDs',lang,width,'labels, empty, malformed, 64/65, invalid cancel, two MySQL states, stale request');
+   // Isolate pagination from the delayed background refresh triggered by the status checks.
+   await p.reload();
    await check('1 / 3 · 41');
    assert.equal(await select.locator('[value=CREATED]').textContent(),created);
    assert.equal(await select.locator('[value=VALIDATED]').textContent(),validated);

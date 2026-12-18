@@ -51,3 +51,7 @@ jobs:
           trap 'kill "$web" 2>/dev/null || true' EXIT
           curl --retry 5 --retry-connrefused -sS -o /dev/null "http://$DASHBOARD_ADDRESS/aivisiory/login"
           timeout 100s php -d session.save_path="$sessions" tests/integration/google_dashboard_fixture.php
+          export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
+          for check in method_changed_message report_preparation_races stale_confirmation stale_quote; do
+            timeout 100s node "tests/browser_${check}_20261122.cjs"
+          done
