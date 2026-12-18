@@ -36,13 +36,10 @@ async function run(){
       await field.blur();
       await expect(field).toHaveValue("{");
       await submit.tap();
-      // On an empty form native required-field validation can precede the JSON handler.
       const history=page.locator("#service-field-history");
-      await expect(page.locator("#service-field-history:invalid, #service-data[aria-invalid=true]").first()).toBeVisible();
-      if(await history.evaluate(el=>el.validity.valueMissing)){
-        await expect(history).toBeFocused();
-        console.log("Native history validation on first invalid input",lang);
-      }
+      await expect(field).toHaveAttribute("aria-invalid","true");
+      await expect(field).toBeFocused();
+      await expect(page.locator("#service-message[role=alert]")).toHaveText(/\S/);
       assert.equal(await count(),total);
       const data=JSON.stringify({history:[{date:"2026-01-01",value:100},{date:"2026-01-02",value:80}]});
       await field.fill(data);
