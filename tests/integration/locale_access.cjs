@@ -23,7 +23,7 @@ const base='http://'+DASHBOARD_ADDRESS;
       return {failed:r.violations.flatMap(v=>v.nodes.map(n=>v.id+' '+n.target.join(' '))),passed:r.passes.length};
      });
      assert.ok(result.passed>5);
-     for(const issue of result.failed)issues.add(route+' '+issue);
+     for(const issue of result.failed){if(!issues.has(route+' '+issue))console.log('FINDING',route,issue);issues.add(route+' '+issue);}
      console.log('AUDIT',route,state,lang,width,result.passed,result.failed.length);
     };
     if(route==='dashboard'){await p.locator('main').first().waitFor();await audit('loaded');continue;}
@@ -33,11 +33,13 @@ const base='http://'+DASHBOARD_ADDRESS;
     }
     for(const service of ['backlinks','decline_detection']){
      await p.selectOption('#service-select',service);
+     if(!await p.locator('#service-data').isVisible()){await p.locator('#service-data-label').focus();await p.keyboard.press('Enter');}
      await p.fill('#service-data','{');
      await p.locator('#service-run').focus();await p.keyboard.press('Enter');
      await p.locator('#service-message[role=alert]').waitFor({timeout:4000});
      const msg=await p.locator('#service-message').innerText();
      assert.ok(msg.trim()&&!/^[A-Z_]+$/.test(msg));
+     assert.ok(await p.locator('#service-data').evaluate(el=>el===document.activeElement&&el.getAttribute('aria-invalid')==='true'));
      await audit(service);
     }
    }
