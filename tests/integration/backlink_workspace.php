@@ -79,6 +79,35 @@ try {
         if(isset(chainCases()[$name]))$mobile(true);
         $url=BASE.'/analysis-workspace?project_id='.$f->projects[0].'&lang='.$lang;
         $post('/url',['url'=>$url]);
+        if($name==='combined'){
+            // Exercise both other consumers of the shared save handler with a stale form.
+            // Only local synthetic DOM selections. The endpoint rejects before looking up URLs.
+            $js(<<<'JS'
+const orig=window.fetch.bind(window);
+window.stale=[];
+window.fetch=async(url,opts)=>{
+    if(opts?.method!=="POST"||!String(url).includes("local-reports"))return orig(url,opts);
+    const response=await orig(url,{...opts,body:JSON.stringify({...JSON.parse(opts.body),csrf:""})});
+    stale.push(response.status);
+    return response;
+};
+document.querySelectorAll('details').forEach(el=>el.open=true);
+for(const id of [1,2]){
+    document.querySelector('#selected-url-id').value=id;
+    document.querySelector('#set-add-page').click();
+}
+document.querySelector('#analyze-save').disabled=false;
+for(const area of document.querySelectorAll('#analysis-html,#page-set-inputs textarea'))area.value='<p>Keep me</p>';
+JS);
+            foreach(['analyze-save'=>'workflow-message','set-run'=>'set-message'] as $btn=>$msg){
+                $js('const b=document.getElementById(arguments[0]);b.focus();b.form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));',$btn);
+                until(fn()=>$js('return !document.getElementById(arguments[0]).disabled && document.getElementById(arguments[1]).getAttribute("role")==="alert"',$btn,$msg));
+                $ui=$js('const msg=document.getElementById(arguments[0]);return [msg.textContent,document.activeElement===msg,stale,Array.from(document.querySelectorAll("#analysis-html,#page-set-inputs textarea"),el=>el.value)]',$msg);
+                $prefix=['en'=>'This form has expired.','ru'=>'Форма устарела.','ua'=>'Форма застаріла.'][$lang];
+                checkPage(str_starts_with($ui[0],$prefix)&&$ui[1]&&$ui[2]===($btn==='set-run'?[403,403]:[403])&&$ui[3]===array_fill(0,3,'<p>Keep me</p>'),"$lang $btn ".json_encode($ui));
+            }
+            $post('/url',['url'=>$url]);
+        }
         $click('#service-workbench > details > summary');
         $click('#service-data-label');
         $js('const select=document.getElementById("service-select"); select.value="backlinks";select.dispatchEvent(new Event("change",{bubbles:true}))');
@@ -192,7 +221,7 @@ JS);
         }
         if(isset(chainCases()[$name]))$mobile(false);
     }
-    echo "PASS $engine EN RU UA session, stale form, proxy 401/403/429, focus, preserved input and zero writes\n";
+    echo "PASS $engine EN RU UA session, stale form in service, page and set, proxy 401/403/429, focus, preserved input and zero writes\n";
     $result="PASS Backlinks 51 $engine reports, EN RU UA, live and reopened".($engine==="chrome"?", 9 at 390 px":", 9 at 500 px").", offline, HTTP 503, incomplete success and lost response replay"."\n";
 } catch (Throwable $e) {
     if (isset($js)) {

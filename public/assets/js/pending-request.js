@@ -182,5 +182,35 @@
    data.billing_status==='NOT_BILLABLE'&&data.charged_cents===0&&
    !!result&&typeof result==='object'&&!Array.isArray(result)&&Object.keys(result).length>0;
  }
- const exported=Object.freeze({create,forWorkspace,confirmed});if(typeof module!=='undefined'&&module.exports)module.exports=exported;else root.AIVPendingRequests=exported;
+ function reportFailure(status,body){
+  if(status===401)return 'UNAUTHENTICATED';
+  if(status===403)return body?.reason==='FORM_EXPIRED'?'FORM_EXPIRED':'FORBIDDEN';
+  if(status===429)return body?.error==='SYNCHRONOUS_ANALYSIS_BUSY'?'SYNCHRONOUS_ANALYSIS_BUSY':'RATE_LIMIT';
+  if(status===413)return 'REQUEST_TOO_LARGE';
+  return typeof body?.error==='string'&&body.error?body.error:'SERVICE_UNAVAILABLE';
+ }
+ const expiredForm={
+   en:'This form has expired. Copy your input before refreshing the page. Check report history before submitting again.',
+   ru:'Форма устарела. Скопируйте введённые данные перед обновлением страницы. Перед повторной отправкой проверьте историю отчётов.',
+   uk:'Форма застаріла. Скопіюйте введені дані перед оновленням сторінки. Перед повторним надсиланням перевірте історію звітів.'
+ };
+ async function refusal(response,retry,key){
+  const body=await response.json().catch(()=>null);
+  retry.rejected(key,response.status);
+  if(response.status===409&&body?.error==='IDEMPOTENCY_CONFLICT')retry.conflict(key);
+  return reportFailure(response.status,body);
+ }
+ function refusalText(c,code){
+  const e=c.service_errors||{};
+  switch(code){
+   case 'FORM_EXPIRED':return expiredForm[c.lang==='ua'?'uk':c.lang]||expiredForm.en;
+   case 'UNAUTHENTICATED':return e.unauthenticated;
+   case 'FORBIDDEN':return e.forbidden;
+   case 'RATE_LIMIT':return e.rate_limit;
+   case 'SYNCHRONOUS_ANALYSIS_BUSY':return e.analysis_busy;
+   case 'REQUEST_TOO_LARGE':return e.request_size;
+   default:return null;
+  }
+ }
+ const exported=Object.freeze({create,forWorkspace,confirmed,refusal,refusalText});if(typeof module!=='undefined'&&module.exports)module.exports=exported;else root.AIVPendingRequests=exported;
 })(globalThis);

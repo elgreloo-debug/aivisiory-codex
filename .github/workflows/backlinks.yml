@@ -30,6 +30,9 @@ jobs:
         with:
           php-version: '8.3'
           extensions: pdo_mysql, mbstring, dom, curl
+      - name: Verify shared retry and refusal handling
+        if: matrix.browser == 'chrome'
+        run: node tests/pending_request_20261116.js
       - name: Check backlink evidence and saved reports
         env:
           WORKSPACE_BROWSER: ${{ matrix.browser }}

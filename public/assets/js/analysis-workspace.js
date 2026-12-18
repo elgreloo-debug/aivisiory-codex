@@ -107,13 +107,16 @@
    const payload={project_id:c.project,url_id:urlId,html,lang:c.lang,http_evidence:httpRaw.trim()?JSON.parse(httpRaw):[],crawl_evidence:crawlRaw.trim()?JSON.parse(crawlRaw):[]};
    const key=await retry.keyFor(JSON.stringify(payload));
    const response=await fetch('/aivisiory/api/local-reports',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,csrf:c.csrf,request_key:key})});
+   if(!response.ok){
+    const pending=globalThis.AIVPendingRequests;
+    const code=await pending.refusal(response,retry,key);
+    show(pending.refusalText(c,code)||(response.status===409?t.conflict:t.save_failed),true,origin);
+    return;
+   }
    const data=await response.json();
-   if(!response.ok)retry.rejected(key,response.status);
-   if(response.status===409&&data.error==='IDEMPOTENCY_CONFLICT')retry.conflict(key);
-   if(!response.ok){if(response.status===401)throw Error('SESSION_EXPIRED');if(response.status===403)throw Error('FORBIDDEN');if(response.status===409)throw Error('CONFLICT');if(response.status===429)throw Error('RATE_LIMIT');throw Error('REQUEST_FAILED');}
    if(!globalThis.AIVPendingRequests.confirmed(response.status,data)||data.saved.result.source!=='USER_SUPPLIED_HTML')throw Error('REQUEST_FAILED');
    retry.complete(key);renderReport(data.saved);show(t.saved);await load('reports');
-  }catch(error){const failure={CONFLICT:t.conflict,RATE_LIMIT:t.rate,SESSION_EXPIRED:c.report_errors?.unauthenticated,FORBIDDEN:c.report_errors?.denied}[error.message];show(failure||t.save_failed,true,origin);}finally{button.disabled=false;}
+  }catch(_){show(t.save_failed,true,origin);}finally{button.disabled=false;}
  });
  byId('copy-saved-plan').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(plan);show(t.copied);}catch(_){show(t.copy_error,true);}});
 })();
