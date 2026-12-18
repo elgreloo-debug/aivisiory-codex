@@ -32,6 +32,15 @@ final class PdfEvidenceLabels {
  }
 
  private const FIELDS=[
+  'state'=>['State','Состояние','Стан'],
+  'status_chain'=>['HTTP responses','Ответы HTTP','Відповіді HTTP'],
+  'redirects'=>['Redirects','Перенаправления','Перенаправлення'],
+  'redirect_hops'=>['Redirect count','Число переходов','Кількість переходів'],
+  'hops'=>['Responses','Ответы','Відповіді'],
+  'complete_capture'=>['Final response supplied','Получен конечный ответ','Надано кінцеву відповідь'],
+  'loop_detected'=>['Repeated URL','Повтор адреса','Повтор адреси'],
+  'final_status'=>['Final HTTP status','Конечный статус HTTP','Кінцевий статус HTTP'],
+  'error_response_count'=>['HTTP errors','Ошибки HTTP','Помилки HTTP'],
   'capture_url'=>['File URL','Адрес файла','Адреса файлу'],
   'http_status'=>['HTTP status','Статус HTTP','Статус HTTP'],
   'content_sha256'=>['File SHA-256','SHA-256 файла','SHA-256 файлу'],

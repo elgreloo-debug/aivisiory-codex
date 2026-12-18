@@ -96,7 +96,13 @@ async function run(){
         const capture={status:200,observed_at:'2025-01-01T12:00:00Z',headers:{'X-Robots-Tag':['bingbot: noindex',index?'index, follow':'Googlebot: none']}};
         const file={status:200,observed_at:capture.observed_at};
         const loc=index?'https://large.example/new':'http://large.example/offer?tag=a&amp;tag=b';
+        const start=loc.replace('&amp;','&');
+        capture.status=index?200:503;
         const crawl_evidence={
+          redirects:{observed_at:capture.observed_at,hops:[
+            {url:start,status:302,location:index?'/done':start},
+            {url:index?'https://large.example/done':start,status:capture.status}
+          ]},
           robots:{...file,body:'User-agent: Googlebot\n'+(index?'Allow':'Disallow')+': /'},
           sitemap:{...file,body:'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+loc+'</loc></url></urlset>'}
         };
@@ -120,7 +126,14 @@ async function run(){
           ru:['Адрес в карте заблокирован','Адрес в карте доступен для обхода','XML прочитан'],
           ua:['Адресу в карті заблоковано','Адреса в карті доступна для обходу','XML прочитано']
         }[lang];
-        const required=[...phrases,advice[index],advice[2]];
+        for(const key of ['A08','A09','A26'])assert.equal(checks[key]?.status,index?'OBSERVED':'NEEDS_REVIEW',key);
+        assert.deepEqual(checks.A26.evidence.status_chain,[302,capture.status]);
+        const redirectText={
+          en:['Repeated URL. Check for a loop','No repeated URL in this capture','Server error','No 4xx or 5xx'],
+          ru:['Повтор адреса. Проверьте наличие цикла','В снимке нет повторов адреса','Ошибка сервера','В переданных ответах нет 4xx'],
+          ua:['Повтор адреси. Перевірте наявність циклу','У знімку немає повторів адреси','Помилка сервера','У наданих відповідях немає 4xx']
+        }[lang];
+        const required=[...phrases,advice[index],advice[2],redirectText[index],redirectText[index+2],checks.A08.recommendation];
         assert.equal(checks.A10.status,index?'OBSERVED':'NEEDS_REVIEW');
         assert.equal(checks.A10.evidence.declared_url_scheme,index?'https':'http');
         assert.deepEqual(checks.A12.evidence,index?{url_path:'/new',path_length:4}:{url_path:'/offer',path_length:6});
@@ -140,6 +153,10 @@ async function run(){
     }
     const savedCount=await count();
     for(const switched of [false,true]){
+      const previous=await ctx.newPage();
+      await previous.goto(report.href,{waitUntil:"networkidle"});
+      await expect(previous.locator("#service-content")).toBeVisible();
+      await page.bringToFront();
       await page.goto(origin+user.path,{waitUntil:'networkidle'});
       await page.locator('#service-workbench > details').evaluate(el=>el.open=true);
       await page.selectOption('#service-select','backlinks');
@@ -172,6 +189,12 @@ async function run(){
       await page.waitForURL(switched?'**/dashboard?*':'**/analysis-workspace?*');
       if(switched)assert.equal(new URL(page.url()).searchParams.has('project_id'),false);
       else assert.equal(page.url(),origin+user.path);
+      await previous.bringToFront();
+      await previous.waitForURL("**/dashboard?*",{timeout:12000});
+      assert.equal(await previous.locator("#workspace-config,#service-content").count(),0);
+      if(switched)assert.equal(await previous.locator('a[href*="service_report_id='+rid+'"]').count(),0);
+      await previous.close();
+      await page.bringToFront();
       assert.equal(await count(),savedCount);
       const historyUrl=new URL(api);
       historyUrl.searchParams.delete('report_id');
@@ -209,7 +232,7 @@ async function run(){
       }
     }
     assert.deepEqual(errors,[]);
-    return {ok:true,engine:'WebKit',device:'iPhone 15 emulation',viewport:profile.viewport,screen:profile.screen,checks,reauth:true,isolatedFormats:4,addressReports,historyIsolation:true,expiredPage:true,revoked:true,languageReturn:true,crawlReports:addressReports};
+    return {ok:true,engine:'WebKit',device:'iPhone 15 emulation',viewport:profile.viewport,screen:profile.screen,checks,reauth:true,isolatedFormats:4,addressReports,historyIsolation:true,expiredPage:true,revoked:true,languageReturn:true,crawlReports:addressReports,twoTabs:true,redirectReports:addressReports};
   }finally{
     fixture.stdin.end('stop\n');
     if(browser)await browser.close();

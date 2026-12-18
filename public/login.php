@@ -38,7 +38,7 @@ if($method==='POST'){
   $preference=$db->prepare('SELECT locale FROM user_preferences WHERE user_id=?');$preference->execute([$identity['user_id']]);$savedLocale=$preference->fetchColumn();$activeLocale=is_string($savedLocale)&&in_array($savedLocale,['en','ru','uk'],true)?$savedLocale:$lang;
   $destination=WorkspaceReturn::destination($_SESSION,$resume,$identity,$activeLocale,
       static fn($org,$user,$project)=>ProjectRepository::activeProject($db,$org,$user,$project)!==null);
-  Auth::establish($identity);$_SESSION['locale']=$activeLocale;
+  Auth::establish($identity);$_SESSION['notify_signin']=true;$_SESSION['locale']=$activeLocale;
   header('Location: '.$destination,true,303);exit;
  }catch(Throwable $e){$error=true;$message=$t['login_error'];if($e->getMessage()==='CSRF_INVALID'){http_response_code(403);$message=$t['csrf'];}}
 }

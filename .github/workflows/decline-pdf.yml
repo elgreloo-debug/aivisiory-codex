@@ -25,6 +25,7 @@ jobs:
           php tests/address_factors.php
           php tests/robots_capture.php
           php tests/crawl_capture.php
+          php tests/response_chain.php
           php tests/crawl_policies_v273.php
           php tests/http_evidence_v272.php
           php tests/captured_page_report_v274.php

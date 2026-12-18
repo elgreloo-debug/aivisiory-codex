@@ -15,6 +15,7 @@ use AIVisiory\PageSet\{PageSetStore,PageSetView,PageSetText};
 use AIVisiory\NetworkAnalysis\NetworkReportStore as NetworkStore;use AIVisiory\NetworkAnalysis\NetworkText as NetworkText;
 use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Infrastructure\Db;use AIVisiory\LocalAnalysis\LocalReportStore as Store;use AIVisiory\LocalAnalysis\WorkspaceText as Text;use AIVisiory\LocalAnalysis\WorkspaceView as View;
 require_once __DIR__.'/../src/Account/WorkspaceReturn.php';
+require_once __DIR__.'/../src/Account/SessionTabs.php';
 use AIVisiory\Account\WorkspaceReturn;
 Security::headers();header('Content-Type: text/html; charset=UTF-8');header('Cache-Control: no-store');
 if(($_SERVER['REQUEST_METHOD']??'')!=='GET'){http_response_code(405);header('Allow: GET');exit;}
@@ -74,7 +75,7 @@ $filters=$serviceSaved?HistoryReturn::filters($_GET):[];
 $dashboard='/aivisiory/dashboard?'.http_build_query(['lang'=>$lang]+($project?['project_id'=>$project]:[])+$filters).($serviceSaved?'#service-history':'');
 $context=$serviceSaved?(($filters?'&'.http_build_query($filters):'').'#service-content'):'';
 $e=static fn(mixed $v):string=>View::e($v);
-?><!doctype html><html lang="<?=$e($lang)?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=$e($t['title'])?> | AIVisiory</title><link rel="stylesheet" href="/aivisiory/assets/css/analysis-workspace.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/approved-workspace-v813.css"></head><body><main>
+?><!doctype html><html lang="<?=$e($lang)?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=$e($t['title'])?> | AIVisiory</title><link rel="stylesheet" href="/aivisiory/assets/css/analysis-workspace.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/approved-workspace-v813.css"><?=\AIVisiory\Account\SessionTabs::script()?></head><body><main>
 <a id="workspace-sign-in" hidden href="/aivisiory/login?lang=<?=$e($lang)?>&amp;resume=<?=$e($resume)?>"><?=$e(WorkspaceReturn::label($lang))?></a>
 <header><a class="brand" href="/aivisiory/dashboard">AIVisiory<span>.com</span></a><nav><a href="<?=$e($dashboard)?>"><?=$e($t['dashboard'])?></a><?php foreach(['en'=>'EN','ru'=>'RU','uk'=>'UA'] as $l=>$name):?><a href="<?=$e($project?$savedLink($l).$context:'/aivisiory/analysis-workspace?lang='.$l)?>"><?=$e($name)?></a><?php endforeach;?></nav></header>
 <h1><?=$e($t['title'])?></h1><p class="lead"><?=$e($t['intro'])?></p>

@@ -24,11 +24,13 @@ final class CrawlEvidence {
   }
   if(isset($input['redirects'])){
    $v=$input['redirects'];if(!is_array($v)||array_is_list($v)||array_diff(array_keys($v),['observed_at','hops'])||!is_array($v['hops']??null)||!array_is_list($v['hops'])||!$v['hops']||count($v['hops'])>6)throw new \InvalidArgumentException('INVALID_REDIRECT_CAPTURE');
-   HttpEvidence::normalize(['status'=>200,'observed_at'=>$v['observed_at']??null]);$hops=[];$expected=$url;
+   HttpEvidence::normalize(['status'=>200,'observed_at'=>$v['observed_at']??null]);
+   if($v['observed_at']>gmdate('Y-m-d\TH:i:s\Z'))throw new \InvalidArgumentException('INVALID_REDIRECT_CAPTURE');
+   $hops=[];$expected=$url;
    foreach($v['hops'] as $i=>$hop){if(!is_array($hop)||array_diff(array_keys($hop),['url','status','location'])||!is_string($hop['url']??null)||!is_int($hop['status']??null)||$hop['status']<100||$hop['status']>599)throw new \InvalidArgumentException('INVALID_REDIRECT_HOP');
     $current=UrlReference::absolute($hop['url']);if($current!==$expected)throw new \InvalidArgumentException('REDIRECT_CHAIN_MISMATCH');
     $h=['url'=>$current,'status'=>$hop['status']];$redirect=in_array($hop['status'],[301,302,303,307,308],true);
-    if(isset($hop['location'])){if(!$redirect||!is_string($hop['location']))throw new \InvalidArgumentException('INVALID_REDIRECT_LOCATION');$h['location']=UrlReference::resolve($current,$hop['location']);}
+    if(array_key_exists('location',$hop)){if(!$redirect||!is_string($hop['location'])||trim($hop['location'])==='')throw new \InvalidArgumentException('INVALID_REDIRECT_LOCATION');$h['location']=UrlReference::resolve($current,$hop['location']);}
     if($i<count($v['hops'])-1){if(!$redirect||!isset($h['location']))throw new \InvalidArgumentException('REDIRECT_CHAIN_MISMATCH');$expected=$h['location'];}
     $hops[]=$h;
    }
@@ -66,10 +68,10 @@ final class CrawlEvidence {
   if(isset($input['redirects'])){
    $v=$input['redirects'];$seen=[];$loop=false;$invalid=false;$redirects=0;
    foreach($v['hops'] as $h){if(isset($seen[$h['url']]))$loop=true;$seen[$h['url']]=true;if(in_array($h['status'],[301,302,303,307,308],true)){$redirects++;if(!isset($h['location']))$invalid=true;elseif(isset($seen[$h['location']]))$loop=true;}}
-   $last=$v['hops'][array_key_last($v['hops'])];$complete=!in_array($last['status'],[301,302,303,307,308],true);$state=$loop?'LOOP':($invalid?'INVALID_LOCATION':($complete?'COMPLETE':'INCOMPLETE'));
-   $summaries['redirects']=['state'=>$state,'redirects'=>$redirects,'hops'=>count($v['hops']),'final_status'=>$last['status']];
-   $add('REDIRECT_CHAIN',['A08'],$invalid?'ISSUE':($complete?'PASS':'REVIEW'),$summaries['redirects'],'medium',$v['observed_at']);
-   $add('REDIRECT_LOOP',['A09'],$loop?($complete?'REVIEW':'ISSUE'):($complete?'PASS':'NOT_MEASURED'),['loop_detected'=>$loop,'complete_capture'=>$complete],'high',$v['observed_at']);
+   $last=$v['hops'][array_key_last($v['hops'])];$complete=$last['status']>=200&&!in_array($last['status'],[301,302,303,307,308],true);$state=$loop?'LOOP':($invalid?'INVALID_LOCATION':($complete?'COMPLETE':'INCOMPLETE'));
+   $summaries['redirects']=['state'=>$state,'redirects'=>$redirects,'hops'=>count($v['hops']),'final_status'=>$complete?$last['status']:null,'status_chain'=>array_column($v['hops'],'status'),'complete_capture'=>$complete];
+   $add('REDIRECT_CHAIN',['A08'],$invalid?'ISSUE':($complete&&!$loop&&$redirects<=2?'PASS':'REVIEW'),$summaries['redirects'],'medium',$v['observed_at']);
+   $add('REDIRECT_LOOP',['A09'],$loop?($complete?'REVIEW':'ISSUE'):($complete?'PASS':'NOT_MEASURED'),['loop_detected'=>$loop||$complete?$loop:null,'complete_capture'=>$complete],'high',$v['observed_at']);
   }
   return ['checks'=>$checks,'summaries'=>$summaries];
  }
