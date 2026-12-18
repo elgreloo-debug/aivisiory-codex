@@ -9,7 +9,8 @@
     "verification/backlink-patterns-20261218/review.json": "04aa1a287742ed2bb227638fb925e6bf278ff02b2653f7beb59c2e6cdadf08af",
     "verification/integrity-audit-20261218/review.json": "16edf25f12355abdfe9d8b2cec5308cbb58491028b9843808b67f79634546b8a",
     "verification/publications-20261218/review.json": "b88ed00a910a6c9f9ee3fce965ae70253d0954d47284a49f688b88d88fc1c0a1",
-    "verification/backlinks-chain-20261218/review.json": "e4bc20f82c161c70be5c0c6f49d3f09fafa8e35b89b12195de2702e90f17e53d"
+    "verification/backlinks-chain-20261218/review.json": "e4bc20f82c161c70be5c0c6f49d3f09fafa8e35b89b12195de2702e90f17e53d",
+    "verification/pdf-catalog-20261218/review.json": "0e968288c4d900d47cab8afbbb2f7a2d48751fb1cb598fc1fbbb89cabd913f00"
   },
   "sources": {
     ".github/workflows/offline-audit-regression.yml": "ffc7f0e73725790878d7d919566072c74f15a1a4c0191700feaae75f1fb674e3",
@@ -35,10 +36,10 @@
     "src/ServiceWorkbench/ImportedNextChecks.php": "36b981a11aafa5c290f05c4dcf66e4fe396e3b20b17334884f4fa36d4c97f02c",
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
     "src/ServiceWorkbench/MetricText.php": "84824119655988fee364185699f4d5748aabb4441f4b0a6a617b47f31946d9c8",
-    "src/ServiceWorkbench/Pdf.php": "fb8d45c5e7e064a608998aa00ec7613d534c738246a7553074b40cebd939c84d",
+    "src/ServiceWorkbench/Pdf.php": "d9042e245905ba80ca2c3901397ef04f3374c5c2cf77fb8332dca0ae151ff32e",
     "src/ServiceWorkbench/PdfBudget.php": "a51fa4bcc4393ddce724761a69a16ab5859b363993bf318aab21457958286cfe",
-    "src/ServiceWorkbench/PdfPagination.php": "ec06e2aaa7dec549a6b21316b15bb5a599c2d47f8cb66ad69f30357d4b809663",
-    "src/ServiceWorkbench/PdfText.php": "306bc415fd507cecee156edfb47c028a479e01b843f606968a07ad81f7d990ca",
+    "src/ServiceWorkbench/PdfPagination.php": "7dd7b6fb04d4d355da274f6834001531b2759c685c8c50f62923f5d29a5c306d",
+    "src/ServiceWorkbench/PdfText.php": "0eac687fd159fd5ec942767b24651624121abce00de34ddea605a1331d78300b",
     "src/ServiceWorkbench/PdfUnicodeFont.php": "19f0bc91648bf185bb4d7522eb6022aa05763eae4af47250da276d7ca2bb2bbc",
     "src/ServiceWorkbench/RecommendationPolicy.php": "86e77ac272f60f338b827a2c9cbc8a68a463b0ab9eaeacedc404aec22b19b341",
     "src/ServiceWorkbench/ReportBudget.php": "74d52088eff8365f5419a989e613d49584858511062b2fc23e772330bd59fdae",
@@ -69,12 +70,12 @@
     "tests/browser_decline_source_form_20261117.py": "eb69cddfbf3dd0e7c867e76adc16905625d8850079c99d6e080eca368a345017",
     "tests/browser_decline_source_builder_20261117.py": "4168cc47e1b7d38ff588f489ca8b05b07af85a2e38772f844640fea60dce3ad1"
   },
-  "sha": "10fb5f1ddc0c04514f206100fc8cd99289c98cde",
+  "sha": "f06704be2c877ea5230f4340cd4bf7dd2ff30cbb",
   "reviewer": "Codex (technical review, no human attestation)",
   "ci": {
-    "sha": "10fb5f1ddc0c04514f206100fc8cd99289c98cde",
+    "sha": "f06704be2c877ea5230f4340cd4bf7dd2ff30cbb",
     "status": "PASS",
-    "evidence": "verification/backlinks-chain-20261218/review.json"
+    "evidence": "verification/pdf-catalog-20261218/review.json"
   },
   "gates": {
     "specification": {
