@@ -47,7 +47,23 @@ try {
  $config=['identity_user'=>$id['user_id'],'mock_enabled'=>\AIVisiory\Finance\MockWorkflow::enabled($db),'diagnostic_rules'=>$diagRules,'diagnostic_text'=>\AIVisiory\Audit\RuleBook::text($lang),'diagnostic_labels'=>\AIVisiory\Audit\RuleBook::labels($lang),'project'=>$project,'lang'=>$lang,'csrf'=>$csrf,'text'=>$t,'report_errors'=>Text::reportErrors($lang),'actions'=>$actions,'metrics'=>$metricLabels,'recommendation_text'=>Text::recommendationDetails($lang),'urls'=>array_diff_key($urls,['items'=>true]),'reports'=>array_diff_key($reports,['items'=>true]),'network_reports'=>array_diff_key($networkReports,['items'=>true]),'network_text'=>$nt,'metric_text'=>\AIVisiory\ServiceWorkbench\MetricText::labels($lang),'monitor_text'=>\AIVisiory\ServiceWorkbench\MonitoringView::text($lang),'factor_presentation'=>\AIVisiory\Seo\FactorPresentation::dictionary($lang),'service_text'=>$wt,'service_import_checks'=>\AIVisiory\ServiceWorkbench\ImportedNextChecks::dictionary($lang),'service_daily_decrease'=>\AIVisiory\ServiceWorkbench\DailyDecrease::labels($lang),'service_sustained_decline'=>\AIVisiory\ServiceWorkbench\SustainedDecline::labels($lang),'service_decline_labels'=>\AIVisiory\ServiceWorkbench\DeclineObservations::labels($lang),'service_errors'=>ServiceText::errors($lang),'service_form_labels'=>ServiceText::formLabels($lang),'service_rec_labels'=>ServiceText::recommendationLabels($lang),'service_form_schemas'=>\AIVisiory\ServiceWorkbench\FormSchemas::all(),'service_catalog'=>$catalog,'service_template_text'=>$csvTemplateText,'set_text'=>$st,'set_graph_text'=>\AIVisiory\PageSet\PageSetText::graphLabels($lang),'set_reports'=>array_diff_key($setReports,['items'=>true]),'initialPlan'=>$saved&&!isset($saved['result']['diagnostics'])?implode("\n",array_map(static fn(array $r):string=>$r['priority'].' — '.($actions[$r['action_code']]??$r['action_code']),$saved['result']['recommendations'])):''];
  if($saved&&isset($saved['result']['diagnostics']))$config['initialPlan']=\AIVisiory\Audit\DiagnosticView::plan($saved['result']['diagnostics']+['recommendations'=>$saved['result']['recommendations']],$lang);
 }catch(InvalidArgumentException $e){http_response_code(422);exit('Invalid request');}
-catch(Throwable $e){$code=$e->getMessage()==='LOCAL_REPORT_NOT_FOUND'?404:Security::errorCode($e);http_response_code($code===500?503:$code);exit($code===401?'Sign in required':($code===403?'Access denied':($code===404?'Report not found':'Workspace unavailable')));}
+catch(Throwable $e){
+ $code=$e->getMessage()==='LOCAL_REPORT_NOT_FOUND'?404:Security::errorCode($e);
+ http_response_code($code===500?503:$code);
+ if($code===401){
+  $locale=Text::locale(is_string($_GET['lang']??null)?$_GET['lang']:'en');
+  $projectId=filter_var($_GET['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+  $token='';
+  if($projectId&&isset($_SESSION['user_id'],$_SESSION['tenant_id'])){
+   $token=array_search([$_SESSION['user_id'],$_SESSION['tenant_id'],$projectId],$_SESSION['workspace_returns']??[],true)?:'';
+  }
+  $login='/aivisiory/login?'.http_build_query(['lang'=>$locale]+($token!==''?['resume'=>$token]:[]));
+  $title=ServiceText::errors($locale)['unauthenticated'];
+  echo '<!doctype html><html lang="'.View::e($locale).'"><meta charset="utf-8"><title>'.View::e($title).'</title><main><a id="workspace-sign-in" href="'.View::e($login).'">'.View::e($title).'</a></main></html>';
+  exit;
+ }
+ exit($code===403?'Access denied':($code===404?'Report not found':'Workspace unavailable'));
+}
 $resume=WorkspaceReturn::issue($_SESSION,$project);
 $filters=$serviceSaved?HistoryReturn::filters($_GET):[];
 $dashboard='/aivisiory/dashboard?'.http_build_query(['lang'=>$lang]+($project?['project_id'=>$project]:[])+$filters).($serviceSaved?'#service-history':'');

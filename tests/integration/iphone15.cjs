@@ -130,6 +130,11 @@ async function run(){
       await page.tap('#service-run');
       await expect(page.locator('#service-message[role=alert]')).toHaveText(/Сеанс/);
       await expect(page.locator('#workspace-sign-in')).toBeVisible();
+      const expired=await ctx.request.get(origin+user.path,{maxRedirects:0});
+      assert.equal(expired.status(),401);
+      const expiredText=await expired.text();
+      assert(expiredText.includes('id="workspace-sign-in"')&&expiredText.includes('resume=')&&!expiredText.includes('workspace-config'));
+      await expired.dispose();
       await page.tap('#workspace-sign-in');
       await page.waitForURL('**/login?*');
       const who=switched?JSON.parse(await command('second')):user;
@@ -141,6 +146,14 @@ async function run(){
       if(switched)assert.equal(new URL(page.url()).searchParams.has('project_id'),false);
       else assert.equal(page.url(),origin+user.path);
       assert.equal(await count(),savedCount);
+      const historyUrl=new URL(api);
+      historyUrl.searchParams.delete('report_id');
+      const listResponse=await ctx.request.get(historyUrl.href);
+      assert.equal(listResponse.status(),200);
+      const history=await listResponse.json();
+      assert.equal(history.total,switched?0:savedCount);
+      assert.equal(history.items.some(row=>Number(row.id)===Number(rid)),!switched);
+      await listResponse.dispose();
       for(const url of [report.href,api.href,api.href+'&format=pdf',api.href+'&format=csv']){
         const result=await ctx.request.get(url,{maxRedirects:0});
         assert.equal(result.status(),switched?404:200);
@@ -149,7 +162,7 @@ async function run(){
       }
     }
     assert.deepEqual(errors,[]);
-    return {ok:true,engine:'WebKit',device:'iPhone 15 emulation',viewport:profile.viewport,screen:profile.screen,checks,reauth:true,isolatedFormats:4,addressReports};
+    return {ok:true,engine:'WebKit',device:'iPhone 15 emulation',viewport:profile.viewport,screen:profile.screen,checks,reauth:true,isolatedFormats:4,addressReports,historyIsolation:true,expiredPage:true};
   }finally{
     fixture.stdin.end('stop\n');
     if(browser)await browser.close();
