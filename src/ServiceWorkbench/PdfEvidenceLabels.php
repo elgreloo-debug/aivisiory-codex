@@ -6,6 +6,10 @@ namespace AIVisiory\ServiceWorkbench;
 final class PdfEvidenceLabels {
  public static function scope(string $text,string $lang):string {
   $labels=[
+   'robots_rules_not_actual_crawler_access_or_indexing'=>['Rules only, no live crawl','Только правила без проверки обхода','Лише правила без перевірки обходу'],
+   'single_provided_XML_no_index_recursion_or_index_coverage'=>['One XML file, no recursion','Один XML-файл без рекурсивного обхода','Один XML-файл без рекурсивного обходу'],
+   'one_file_not_complete_sitemap_index_or_Google_index'=>['One file, no index coverage','Один файл без проверки индексации','Один файл без перевірки індексації'],
+   'single_file_no_remote_target_fetch'=>['One file, no live requests','Один файл без сетевых запросов','Один файл без мережевих запитів'],
    'HTML_attributes_only_not_measured_CLS'=>['HTML attributes only, CLS not measured','Только атрибуты HTML, CLS не измерялся','Лише атрибути HTML, CLS не вимірювався'],
    'HTML_meta_only'=>['HTML meta tags only','Только метатеги HTML','Лише метатеги HTML'],
    'SUPPLIED_ALL_LINKED_TARGETS'=>['All supplied link targets','Все переданные адреса ссылок','Усі надані адреси посилань'],
@@ -28,6 +32,29 @@ final class PdfEvidenceLabels {
  }
 
  private const FIELDS=[
+  'capture_url'=>['File URL','Адрес файла','Адреса файлу'],
+  'http_status'=>['HTTP status','Статус HTTP','Статус HTTP'],
+  'content_sha256'=>['File SHA-256','SHA-256 файла','SHA-256 файлу'],
+  'robots_sha256'=>['robots.txt SHA-256','SHA-256 robots.txt','SHA-256 robots.txt'],
+  'robots_observed_at'=>['robots.txt capture time','Дата снимка robots.txt','Дата знімка robots.txt'],
+  'listed_but_blocked'=>['Listed but blocked by robots.txt','Адрес из карты закрыт в robots.txt','Адресу з карти закрито в robots.txt'],
+  'crawler'=>['Crawler','Робот','Робот'],
+  'decision'=>['Decision','Решение','Рішення'],
+  'matched_rule'=>['Matching rule','Применённое правило','Застосоване правило'],
+  'pattern'=>['Pattern','Шаблон','Шаблон'],
+  'matched_group'=>['Rule group','Группа правил','Група правил'],
+  'warnings'=>['Warnings','Предупреждения','Попередження'],
+  'file_kind'=>['File type','Тип файла','Тип файлу'],
+  'listed_in_provided_file'=>['Listed in supplied file','Адрес в переданном файле','Адреса в наданому файлі'],
+  'listed'=>['URL listed','Адрес найден','Адресу знайдено'],
+  'child_sitemaps'=>['Child sitemaps','Вложенные карты','Вкладені карти'],
+  'entries'=>['Entries','Записи','Записи'],
+  'invalid_entries'=>['Invalid entries','Ошибочные записи','Помилкові записи'],
+  'invalid_lastmod'=>['Invalid modification dates','Ошибочные даты изменения','Помилкові дати зміни'],
+  'duplicate_entries'=>['Duplicate entries','Повторы записей','Повтори записів'],
+  'foreign_host_entries'=>['Other hosts','Другие хосты','Інші хости'],
+  'foreign_hosts'=>['Other hosts','Другие хосты','Інші хости'],
+  'duplicates'=>['Duplicates','Повторы','Повтори'],
   'header_directives'=>['X-Robots-Tag for Googlebot','X-Robots-Tag для Googlebot','X-Robots-Tag для Googlebot'],
   'google_or_global_noindex'=>['Indexing prohibited','Индексация запрещена','Індексацію заборонено'],
   'meta_directives'=>['HTML directives','Правила HTML','Правила HTML'],

@@ -94,7 +94,13 @@ async function run(){
         await page.locator('#service-workbench > details').evaluate(el=>el.open=true);
         await page.selectOption('#service-select','page_seo');
         const capture={status:200,observed_at:'2025-01-01T12:00:00Z',headers:{'X-Robots-Tag':['bingbot: noindex',index?'index, follow':'Googlebot: none']}};
-        await page.locator('#service-data').evaluate((el,value)=>{el.value=value},JSON.stringify({http_evidence:capture}));
+        const file={status:200,observed_at:capture.observed_at};
+        const loc=index?'https://large.example/new':'http://large.example/offer?tag=a&amp;tag=b';
+        const crawl_evidence={
+          robots:{...file,body:'User-agent: Googlebot\n'+(index?'Allow':'Disallow')+': /'},
+          sitemap:{...file,body:'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+loc+'</loc></url></urlset>'}
+        };
+        await page.locator('#service-data').evaluate((el,value)=>{el.value=value},JSON.stringify({http_evidence:capture,crawl_evidence}));
         await page.fill('#service-html','<html><head><meta name="robots" content="index, follow"><title>Example</title></head><body><h1>Example</h1></body></html>');
         await page.locator('#service-html').blur();
         const pending=page.waitForResponse(r=>r.url().includes('local-reports')&&r.request().method()==='POST');
@@ -106,6 +112,15 @@ async function run(){
         for(const key of ['HTTP_ROBOTS','HTTP_META_CONFLICT'])assert.equal(checks[key]?.status,index?'PASS':'ISSUE',key);
         assert.equal(checks.HTTP_META_CONFLICT.evidence.opposing_rules,index?'':'index/noindex, follow/nofollow');
         if(index===0)phrases.push('A04 · X-Robots-Tag',{en:'A35 · HTTP and HTML rules',ru:'A35 · Правила HTTP и HTML',ua:'A35 · Правила HTTP та HTML'}[lang]);
+        for(const key of ['A05','A32'])assert.equal(checks[key]?.status,index?'OBSERVED':'NEEDS_REVIEW',key);
+        assert.equal(checks.A06.status,'OBSERVED');
+        assert.equal(checks.A32.evidence.listed_but_blocked,!index);
+        const advice={
+          en:['Listed but blocked','URL listed and allowed','XML parsed'],
+          ru:['Адрес в карте заблокирован','Адрес в карте доступен для обхода','XML прочитан'],
+          ua:['Адресу в карті заблоковано','Адреса в карті доступна для обходу','XML прочитано']
+        }[lang];
+        const required=[...phrases,advice[index],advice[2]];
         assert.equal(checks.A10.status,index?'OBSERVED':'NEEDS_REVIEW');
         assert.equal(checks.A10.evidence.declared_url_scheme,index?'https':'http');
         assert.deepEqual(checks.A12.evidence,index?{url_path:'/new',path_length:4}:{url_path:'/offer',path_length:6});
@@ -113,12 +128,12 @@ async function run(){
         await expect(page.locator('#service-permalink')).toBeVisible();
         for(const stage of ['live','saved']){
           if(stage==='saved')await page.goto(await page.locator('#service-permalink').evaluate(el=>el.href),{waitUntil:'networkidle'});
-          for(const phrase of phrases)await expect(page.locator('#service-content')).toContainText(phrase);
+          for(const phrase of required)await expect(page.locator('#service-content')).toContainText(phrase);
         }
         const pdf=await ctx.request.get(await page.locator('#service-pdf').evaluate(el=>el.href));
         assert.equal(pdf.status(),200);
         const text=require('node:child_process').execFileSync('pdftotext',['-','-'],{input:await pdf.body(),encoding:'utf8'}).replace(/\s+/g,' ');
-        for(const phrase of phrases)assert(text.includes(phrase));
+        for(const phrase of required)assert(text.includes(phrase));
         await pdf.dispose();
         addressReports++;
       }
@@ -194,7 +209,7 @@ async function run(){
       }
     }
     assert.deepEqual(errors,[]);
-    return {ok:true,engine:'WebKit',device:'iPhone 15 emulation',viewport:profile.viewport,screen:profile.screen,checks,reauth:true,isolatedFormats:4,addressReports,historyIsolation:true,expiredPage:true,revoked:true,languageReturn:true};
+    return {ok:true,engine:'WebKit',device:'iPhone 15 emulation',viewport:profile.viewport,screen:profile.screen,checks,reauth:true,isolatedFormats:4,addressReports,historyIsolation:true,expiredPage:true,revoked:true,languageReturn:true,crawlReports:addressReports};
   }finally{
     fixture.stdin.end('stop\n');
     if(browser)await browser.close();

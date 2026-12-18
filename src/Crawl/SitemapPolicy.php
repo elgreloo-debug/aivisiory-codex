@@ -14,6 +14,7 @@ final class SitemapPolicy {
   if(!$ok||!$doc->documentElement)return $base;
   $root=$doc->documentElement;if(!in_array($root->localName,['urlset','sitemapindex'],true)||$root->namespaceURI!=='http://www.sitemaps.org/schemas/sitemap/0.9')return $base;
   $xp=new \DOMXPath($doc);$xp->registerNamespace('sm','http://www.sitemaps.org/schemas/sitemap/0.9');$kind=$root->localName;$nodes=$xp->query($kind==='urlset'?'/sm:urlset/sm:url':'/sm:sitemapindex/sm:sitemap');
+  if(!$nodes->length||$nodes->length!==$xp->query('/*/*')->length)return $base;
   if($nodes->length>5000)throw new \InvalidArgumentException('SITEMAP_ENTRY_LIMIT');
   $out=$base;$out['status']='PARSED';$out['kind']=$kind;$out['listed']=$kind==='urlset'?false:null;$seen=[];$host=strtolower((string)parse_url($pageUrl,PHP_URL_HOST));
   foreach($nodes as $n){$out['entries']++;$locs=$xp->query('./sm:loc',$n);if($locs->length!==1){$out['invalid_entries']++;continue;}

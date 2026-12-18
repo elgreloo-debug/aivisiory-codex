@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/../Seo/CrawlCaptureText.php';
 require_once __DIR__.'/BacklinkScope.php';
 require_once __DIR__.'/DeclineMethods.php';require_once __DIR__.'/../Json.php';
 require_once __DIR__.'/MetadataCanonical.php';require_once __DIR__.'/DeclineRecommendations.php';require_once __DIR__.'/ServiceInputProtocol.php';require_once __DIR__.'/ServiceBranchContracts.php';require_once __DIR__.'/FixVerificationComparison.php';require_once __DIR__.'/../Seo/UrlInventoryEvidence.php';require_once __DIR__.'/../Seo/SiteGraphEvidence.php';require_once __DIR__.'/LinkResponses.php';require_once __DIR__.'/../Seo/LinkResponseFactorEvidence.php';require_once __DIR__.'/NativeImport.php';require_once __DIR__.'/../Seo/MetadataFactorPresentation.php';require_once __DIR__.'/../Seo/HtmlSignals.php';require_once __DIR__.'/../Seo/FactorEvidence.php';require_once __DIR__.'/../Seo/CanonicalFactorCatalog.php';require_once __DIR__.'/../Seo/CrawlFactorEvidence.php';
@@ -74,7 +75,7 @@ final class Executor {
    if(!empty($data['crawl_evidence'])&&in_array($service,['page_seo','technical_seo','robots_sitemap','indexability','fix_verification'],true)){
     $crawl=\AIVisiory\Seo\CrawlFactorEvidence::build($data['crawl_evidence'],$url);
     $detail['crawl_factor_observations']=array_filter($crawl['factors'],static fn($f)=>$f['source']==='USER_IMPORTED_DATA'&&($service!=='indexability'||$f['factor_id']==='A05'));
-    foreach($detail['crawl_factor_observations'] as $factor)$checks[]=['code'=>$factor['factor_id'],'status'=>$factor['status'],'severity'=>'low','source'=>$factor['source'],'evidence'=>$factor['evidence'],'limitation'=>$factor['limitation'],'recommendation'=>$factor['recommendation']['text'],'verification_method'=>$factor['recommendation']['verification_method']];
+    foreach($detail['crawl_factor_observations'] as $factor)$checks[]=\AIVisiory\Seo\CrawlCaptureText::apply(['code'=>$factor['factor_id'],'status'=>$factor['status'],'severity'=>'low','source'=>$factor['source'],'evidence'=>$factor['evidence'],'limitation'=>$factor['limitation'],'recommendation'=>$factor['recommendation']['text'],'verification_method'=>$factor['recommendation']['verification_method']],$lang);
     $metrics['checks']=count($checks);
    }
    if($service==='search_intent'){$alignment=\AIVisiory\Services\LocalPageAnalyzer::run('search_intent',['url'=>$url,'html'=>$data['html'],'query'=>$data['query']??null]);$detail['query_alignment']=$alignment['query_alignment'];$detail['search_intent_scope']='EXACT_TOKEN_OVERLAP_ONLY';$metrics=['query_terms'=>count($alignment['query_alignment']['terms']),'body_coverage_percent'=>$alignment['query_alignment']['fields']['body']['coverage_percent'],'title_coverage_percent'=>$alignment['query_alignment']['fields']['title']['coverage_percent'],'description_coverage_percent'=>$alignment['query_alignment']['fields']['description']['coverage_percent'],'h1_coverage_percent'=>$alignment['query_alignment']['fields']['h1']['coverage_percent'],'checks'=>0,'issues'=>0];}

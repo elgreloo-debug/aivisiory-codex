@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Seo;
+require_once __DIR__.'/CrawlCaptureText.php';
 require_once __DIR__.'/MetadataFactorPresentation.php';
 require_once __DIR__.'/HtmlSnapshotText.php';
 require_once __DIR__.'/UrlFactorText.php';
@@ -23,6 +24,7 @@ final class FactorPresentation {
   return ['robotsCapture'=>RobotsCaptureText::dictionary($lang),'address'=>UrlFactorText::dictionary($lang),'html_modified_dates'=>$dates[$lang],'site_graph'=>['limitations'=>$graphLimits,'recommendations'=>$recommendations],'html_local'=>$html[$lang],'html_schema'=>$schema[$lang],'limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
  }
  public static function check(array $check,string $lang):array {
+  if(($check['evidence']['measurement_version']??null)==='crawl-factor-evidence-20261218')return CrawlCaptureText::apply($check,$lang);
   if(($check['source']??null)==='USER_SUPPLIED_HTTP_CAPTURE'&&isset($check['evidence']['header_directives'])
      &&in_array($check['code']??null,['HTTP_ROBOTS','HTTP_META_CONFLICT'],true)){
    $text=RobotsCaptureText::dictionary($lang);
