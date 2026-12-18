@@ -32,7 +32,9 @@ jobs:
           extensions: pdo_mysql, mbstring, dom, curl
       - name: Verify shared retry and refusal handling
         if: matrix.browser == 'chrome'
-        run: node tests/pending_request_20261116.js
+        run: |
+          node tests/pending_request_20261116.js
+          php tests/save_expiry_http.php
       - name: Check backlink evidence and saved reports
         env:
           WORKSPACE_BROWSER: ${{ matrix.browser }}

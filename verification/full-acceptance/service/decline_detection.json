@@ -1,11 +1,11 @@
 {
   "object": "service/decline_detection",
-  "sha": "0ab615461fac1095e72f95a5c7ee8beef5044e0b",
+  "sha": "6c3f552b3f9fbd198c5f9f7db140ebaf9b195442",
   "reviewer": "Codex",
   "ci": {
-    "sha": "0ab615461fac1095e72f95a5c7ee8beef5044e0b",
+    "sha": "6c3f552b3f9fbd198c5f9f7db140ebaf9b195442",
     "status": "PASS",
-    "evidence": "verification/pdf-browser-batch-20261218/review.json"
+    "evidence": "verification/save-errors-20261218/review.json"
   },
   "sources": {
     "src/Services/LocalDataProcessors.php": "04d5f5187fdea2b398e0ecfa608ca2ea9047743cdfc136f4c7e94244bf6474f2",
@@ -72,7 +72,7 @@
     "src/ServiceWorkbench/JobBridge.php": "cb411f0daeb08c907a89efe31f1a8161691961ea805551a948d47dfff28e72d4",
     "src/ServiceWorkbench/ServiceInputProtocol.php": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
     "public/api/local_analyze.php": "f962f99bd69ba7e47cdfaa908f163ec00a76c20cf1f666a24f722b6bb9e522f0",
-    "public/api/local_reports.php": "a1c78e04ca5888ede0ef8e910f8def11e3bef2b3789342d36405e9cb490d8acf",
+    "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
     "src/Services/JobSupervisor.php": "6fcdab05f208c2baca4fa112320d3cbfd757bb16ce69cdaacce1e37161e1155d",
     "tests/pilot_gate_integrity_ci.py": "eba918e0da64ea72fba981ada4158c9121dfdefd764835bcd307a6ba5ac76f6c",
     ".github/workflows/offline-audit-regression.yml": "ffc7f0e73725790878d7d919566072c74f15a1a4c0191700feaae75f1fb674e3",
@@ -88,7 +88,7 @@
     "src/LocalAnalysis/LocalReportStore.php": "52bfe808115b1a68a89d9d52bb8473b1d919403fe17bc00ccdb8789a34c9c90e",
     "src/Security.php": "6796cfb1d24f05f6bd34e036902d75b6a4f3c0a4f6968a7cd6fb8080fadc87b5",
     "public/analysis_workspace.php": "fdd79601f5a4167743163e83a3feebcc9c4d3b7157324cc6ad6e4147a850d82b",
-    "public/assets/js/service-workbench.js": "164fab9188a2dc6ed38fdd72055318225080b2153feb53b660920b5166dcce30",
+    "public/assets/js/service-workbench.js": "fd643c6ff441e102c3532c7cf4c61085e55ad288fbfa6a710a8fc915b8c72448",
     "tests/decline_form_examples.php": "f8e06f0d0f4d5de44332740ae6a3e12319456673ed519e62049b17e7d9f63b56",
     "tests/browser_decline_form_contract_20261117.py": "47cfbd073103602818489d7dad63683bd422c14ffb9a159233bde81abbfc5e4b",
     "tests/integration/report_job_revocation_20261117.php": "4124016872255fb6a31f7548db4f9d4dce8699a23afce6ade8692122c890aa31",
@@ -127,7 +127,8 @@
     "tests/browser_decline_source_form_20261117.py": "eb69cddfbf3dd0e7c867e76adc16905625d8850079c99d6e080eca368a345017",
     "tests/browser_decline_source_builder_20261117.py": "4168cc47e1b7d38ff588f489ca8b05b07af85a2e38772f844640fea60dce3ad1",
     "tests/decline_pdf_order.php": "caa9516851803b4b0798222dc1ec0165276238f607bad058a51b1788606c6aba",
-    ".github/workflows/decline-pdf.yml": "ab4f09017812b65ce69da35f4a0f59c791042618f7d5e3aec2da023bd4f7253d"
+    ".github/workflows/decline-pdf.yml": "ab4f09017812b65ce69da35f4a0f59c791042618f7d5e3aec2da023bd4f7253d",
+    "public/assets/js/pending-request.js": "aa6b5076041b63f0624d710e00e9fda3de0e9df990c373ac87aa02df078bc022"
   },
   "evidence": {
     "verification/decline-modes-20261217/review.json": "b955f0441956036cf559f6de23cb55716036493d2cba67deb23badad6dde3108",
@@ -153,7 +154,8 @@
     "verification/backlinks-chain-20261218/review.json": "e4bc20f82c161c70be5c0c6f49d3f09fafa8e35b89b12195de2702e90f17e53d",
     "verification/pdf-catalog-20261218/review.json": "0e968288c4d900d47cab8afbbb2f7a2d48751fb1cb598fc1fbbb89cabd913f00",
     "verification/pdf-titles-mobile-20261218/review.json": "29a8dd095714ec3dd7df8b28e335318babb50619b5b9a09a57a445d62d433c90",
-    "verification/pdf-browser-batch-20261218/review.json": "8c0fcefea16e0101d115cb96c4272c2eb203dbfdf65c859cab2b23ece2034018"
+    "verification/pdf-browser-batch-20261218/review.json": "8c0fcefea16e0101d115cb96c4272c2eb203dbfdf65c859cab2b23ece2034018",
+    "verification/save-errors-20261218/review.json": "6f8359ff9d6d0ed86bf5f4f54abda0c72e9f4a816f38137dc12488609b108163"
   },
   "gates": {
     "all_branch_oracles": {
