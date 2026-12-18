@@ -13,6 +13,10 @@ final class MetricText {
    'ru'=>['Клики GSC','Показы GSC','Сеансы GA4','События конверсии GA4','Доля сеансов с конверсией','Интервал доли сеансов с конверсией'],
    'uk','ua'=>['Кліки GSC','Покази GSC','Сеанси GA4','Події конверсії GA4','Частка сеансів з конверсією','Інтервал частки сеансів з конверсією'],
    default=>['GSC clicks','GSC impressions','GA4 sessions','GA4 conversion events','Converted-session rate','Converted-session rate interval']});
+  $labels+=array_combine(['lost_links','added_links','previous_added','added_delta','interval_seconds','previous_at','baseline_at','snapshot_scope'],match($lang){
+   'ru'=>['Исчезло из выгрузки','Появилось в выгрузке','Появилось за прошлый интервал','Изменение числа появлений','Интервал в секундах','Прошлый снимок','Начальный снимок','Охват'],
+   'ua','uk'=>['Зникло з вибірки','З’явилося у вибірці','З’явилося за минулий інтервал','Зміна кількості появ','Інтервал у секундах','Попередній знімок','Початковий знімок','Охоплення'],
+   default=>['Missing from export','Added to export','Added in prior interval','Change in additions','Interval in seconds','Previous snapshot','Initial snapshot','Scope']});
   $labels+=array_combine(["target_url","topic_matches","topic_differences","topic_unknown"],match($lang){
    "ru"=>["Целевая страница","Темы совпадают","Темы различаются","Недостаточно данных о темах"],
    "uk","ua"=>["Цільова сторінка","Теми збігаються","Теми різняться","Недостатньо даних про теми"],

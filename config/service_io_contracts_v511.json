@@ -15934,6 +15934,12 @@
             "additionalPropertiesNote": "Current PHP row validators accept unknown keys; consumers may ignore them. This is not an allowlist or exact rejection contract."
           },
           "maxItems": 1000
+        },
+        "link_history": {
+          "type": "object",
+          "required": ["scope","complete","previous"],
+          "description": "Optional JSON comparison. Each previous and optional baseline snapshot requires observed_at, target_url, rows, scope and complete. See docs/BACKLINK_HISTORY_RU.md.",
+          "properties": {"scope":{"type":"string"},"complete":{"type":"boolean"},"previous":{"type":"object"},"baseline":{"type":"object"}}
         }
       },
       "required": [

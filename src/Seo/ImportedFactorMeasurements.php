@@ -71,6 +71,7 @@ final class ImportedFactorMeasurements {
     $same+$different>0,'Exact declared topic labels only. Page content, relevance and ranking impact are unverified.',
     $different>0||$missing>0);
    $add('F05',$scope+['anchor_counts'=>$anchors,'distinct_anchor_labels'=>count($anchors),'unknown_anchor_links'=>$g['metrics']['unknown_anchor_links']],$present&&count($anchors)>0,$limit.' Case/whitespace-normalized known anchors only; explicit empty labels differ from missing/null anchors; no naturalness or relevance score.');
+   if(array_key_exists('link_history',$data)){require_once __DIR__.'/BacklinkHistory.php';BacklinkHistory::measure($data,$g,$add);}
   }elseif(in_array($service,['keyword_research','keyword_recommendations'],true)){
    if(!array_key_exists('rows',$data))return [];
    $g=Analytics::keywords($data);$volume=[];$difficulty=[];
