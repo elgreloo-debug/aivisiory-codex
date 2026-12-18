@@ -43,3 +43,16 @@ foreach(['service'=>10,'factor'=>4] as $group=>$total){
     if($expected!==$kpi[$group]['total'])throw new RuntimeException("Incomplete $group inventory");
 }
 echo "PASS 448 report rows, changes, remaining percentages and service/factor KPI agreement\n";
+
+// The detailed registry and the priority queue must enumerate the same work once.
+foreach(['LAUNCH_PRIORITY_PLAN_RU.md','LAUNCH_REPORT_RU.md'] as $document){
+    $body=file_get_contents(__DIR__.'/../docs/'.$document);
+    preg_match_all('/^\| *(\d+) *\| *№([0-9,]+) +—/m',$body,$rows);
+    $ids=array_map('intval',explode(',',implode(',',$rows[2])));
+    sort($ids);
+    if(array_map('intval',$rows[1])!==range(1,34)||$ids!==range(1,45))
+        throw new RuntimeException("Missing, duplicated or misnumbered tasks in $document");
+    if(isset($groups)&&$groups!==$rows[2])throw new RuntimeException('Plan and report priorities diverged');
+    $groups=$rows[2];
+}
+echo "PASS 45 tasks in 34 matching priority groups\n";

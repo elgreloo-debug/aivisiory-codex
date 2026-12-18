@@ -1,0 +1,44 @@
+0ab615461fac1095e72f95a5c7ee8beef5044e0b
+php tests/test_service_run_user_isolation_v385.php
+PASS service run user isolation static contracts
+
+php tests/backup_cli_arguments_20261115.php
+{"status":"PASS","checks":16,"scope":"Strict CLI keep1..365,no implicit casts"}
+
+php tests/backup_cli_preflight_20261115.php
+{"status":"PASS","checks":13,"scope":"Actual CLI children,invalid keep rejected before secret\/DB;no export\/rotate performed"}
+
+php tests/test_autonomous_finance_regression_v437.php
+PASS autonomous finance regression v437: 17 assertions
+
+php tests/test_offline_job_recovery_v356.php
+PASS: 8 recovery decisions + static transaction guards
+
+php tests/bounded_retry_20261105.php
+PASS 16 bounded read-only retry assertions
+
+php tests/dashboard_sort_v211.php
+PASS dashboard report sorting
+php tests/funnel_analytics_local.php
+{"status":"PASS","checks":135,"events":["article_view","tool_open","registration_completed","analysis_completed","payment_completed"]}
+
+php tests/blog_package_20261112.php
+{"status":"PASS","checks":106,"scope":"Blog locale completeness, public URLs, input allowlists"}
+
+php tests/blog_related_contract_20261112.php
+{"status":"PASS","checks":18,"scope":"Related article empty\/mixed candidates, six-card bound, links and semantics EN\/RU\/UA"}
+
+php tests/blog_seo_20261112.php
+{"status":"PASS","checks":19,"scope":"Independent sitemap\/header\/pagination and draft validation contracts; no writes\/API"}
+
+php tests/groq_quote_consent_20261111.php
+{"status":"PASS","assertions":12,"scope":"HMAC identity,full quote\/facts\/request binding,expiry,MySQL-style object key reordering"}
+
+php tests/google_oauth_hardening_v86.php
+Google OAuth v86 checks passed
+
+php tests/pilot_row_limits_20261112.php
+{"status":"PASS","checks":27,"scope":"Opt-in row ceiling, strict flag, GSC\/GA4 native boundaries, localized errors"}
+
+php tests/comparison_calendar_20261122.php
+{"status":"PASS","checks":980,"zones":4,"cases":3,"nested_range_controls":3,"locales":4,"branches":2,"origins":2,"comparison_version":"report-comparison-20261122-utc-date-ranges","scope":"Literal date-only comparison invariance, DST\/leap\/skipped-host-day, unequal\/invalid periods and declared source-calendar rejection;no full P05\/host acceptance"}

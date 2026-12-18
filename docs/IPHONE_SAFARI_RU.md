@@ -79,3 +79,28 @@ curl -fsS -D - -o /dev/null "$BASE/aivisiory/login?lang=ru" |
 ### Завершение
 
 Выйдите из аккаунта. В окне Serve нажмите Ctrl+C и проверьте `tailscale serve status`. В первом окне введите `stop` для удаления тестовых отчётов и аккаунта, затем выполните `kill "$web"`. Удалите созданный временный каталог с тестовыми сессиями и журналом после остановки сервера. Закройте тестовый терминал. При аварийном прерывании утилизируйте выделенную временную базу согласно правилам стенда.
+
+## Backlinks · дополнительный профиль iPhone 15
+
+[Автотест](../tests/integration/iphone15.php) работает только через PHP CLI на одноразовой тестовой MySQL. Последовательность запуска базы, подготовки тестового входа и запуска PHP через scripts/dev_router.php задана в [задании CI](../.github/workflows/mobile-webkit.yml). При работающем тестовом сервере с теми же переменными окружения выполните в Linux следующее.
+
+```bash
+driver=$(mktemp -d)
+npm install --prefix "$driver" --no-audit --no-fund @playwright/test@1.56.0
+"$driver/node_modules/.bin/playwright" install-deps webkit
+"$driver/node_modules/.bin/playwright" install webkit
+NODE_PATH="$driver/node_modules" timeout 150s php tests/integration/iphone15.php 'http://127.0.0.1:8123/aivisiory/login?lang=ru'
+```
+
+Ожидается JSON с ok=true, engine=WebKit, device=iPhone 15 emulation и тремя записями checks. Это тестовый инструмент. Клиентский PHP не вызывает Node. Произвольные URL запрещены.
+
+**MANUAL_REQUIRED** · Реальный Safari. На отдельном тестовом стенде с HTTPS из инструкции выше войдите в Safari и выберите Backlinks. Подготовьте три отдельных набора данных.
+
+```bash
+php -r 'require "tests/backlink_chain.php"; foreach([0,31,32] as $mask) echo json_encode(linkChain($mask)),PHP_EOL;'
+```
+
+1. На EN/RU/UA введите незавершённый JSON в #service-data и нажмите #service-run. Ожидается озвученная ошибка #service-message[role=alert] без записи отчёта.
+2. Вставьте первую строку. Отключите сеть, отправьте, восстановите соединение и повторите. Проверьте через count, что записан ровно один отчёт. Откройте #service-permalink повторно.
+3. Для трёх строк по очереди проверьте в #service-content значения F06/F07 — 1/3, 0/0 и отсутствие измерения. Ошибкой считается сохранение старых значений, дубликат, недоступность кнопки или горизонтальная прокрутка всей страницы.
+4. Откройте #service-pdf, проверьте увеличение, заголовки и чтение VoiceOver. Зафиксируйте версию iOS, модель, язык, ориентацию и результат. Завершите временную сессию и отключите прокси по инструкции выше.

@@ -1,11 +1,11 @@
 {
   "object": "factor/C01",
   "reviewer": "Codex (technical review, no human attestation)",
-  "sha": "aa3f323c229c9bf3cef33ea53b22e8874b666e88",
+  "sha": "0ab615461fac1095e72f95a5c7ee8beef5044e0b",
   "ci": {
-    "sha": "aa3f323c229c9bf3cef33ea53b22e8874b666e88",
+    "sha": "0ab615461fac1095e72f95a5c7ee8beef5044e0b",
     "status": "PASS",
-    "evidence": "verification/pdf-titles-mobile-20261218/review.json"
+    "evidence": "verification/pdf-browser-batch-20261218/review.json"
   },
   "sources": {
     "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
@@ -26,8 +26,8 @@
     "src/ServiceWorkbench/Analyses.php": "f86c8d1463911117756c5ec6c8771e1a01a7177ae5a2824096c6e85c9a8f2f8d",
     "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
     "src/ServiceWorkbench/View.php": "009d81324ff683f7dbb79ae97955c09c4784fe790b08706f905d7a13fe821e39",
-    "src/ServiceWorkbench/Pdf.php": "1ef14643d3fced5892c7139fdc914dbd7bf3cf00248d5d8a0d8afc65ca984f9e",
-    "src/ServiceWorkbench/PdfText.php": "62f1a461cbf298cbb48d5ef4e9ad29449b2b3511d126e78138d7c1c2a65dbce9",
+    "src/ServiceWorkbench/Pdf.php": "3bcb9fcd22ddf12b7c7c80672a33bb7e39a2d1976e0e22ca1aafa4a3e0be01f7",
+    "src/ServiceWorkbench/PdfText.php": "13f766220323515f254667daf8190fae1da64e3ad9cc0f6bd2461f94d82b1a29",
     "src/ServiceWorkbench/Text.php": "fe8b3d794908570eed6feaaf8d5023e6cd9a0b33b2f09cc8d317535885743ac4",
     "src/ServiceWorkbench/Catalog.php": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
     "src/ServiceWorkbench/ServiceInputProtocol.php": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
@@ -36,7 +36,7 @@
     "src/ServiceWorkbench/PdfUnicodeFont.php": "19f0bc91648bf185bb4d7522eb6022aa05763eae4af47250da276d7ca2bb2bbc",
     "src/ServiceWorkbench/PdfPagination.php": "7dd7b6fb04d4d355da274f6834001531b2759c685c8c50f62923f5d29a5c306d",
     "src/ServiceWorkbench/PdfBudget.php": "a51fa4bcc4393ddce724761a69a16ab5859b363993bf318aab21457958286cfe",
-    "src/ServiceWorkbench/RecommendationValueText.php": "f6078b40581cb32b03469300615f4fb044d4adb977f02500d586541f8bb58b73",
+    "src/ServiceWorkbench/RecommendationValueText.php": "55dbe2937a94c7c2a2aea2a54e00e7c60c9baac643bf64e42037d61a4b0c4d60",
     "src/ServiceWorkbench/MetricText.php": "84824119655988fee364185699f4d5748aabb4441f4b0a6a617b47f31946d9c8",
     "tests/pagespeed_c06.php": "b38448f923d14f7cf9495226378528c6cb4fc520616e249cb528f6464f68e628",
     "tests/integration/pagespeed_c06.php": "de597f0170096c8f888e9953ba3d65fa354448cb30440a4822c03c0c1f38dc25",
@@ -47,7 +47,8 @@
     "src/ServiceWorkbench/DeclinePdfSections.php": "6cbee0e0864ae53d918ad6feee040bd97e93b0d3d295f0fb6087bc99b05eba20",
     "src/ServiceWorkbench/DeclineRecommendations.php": "ba63953398f0a75e761c62acbaa809c721432e57bb1d001b4b75754274dfe614",
     "src/ServiceWorkbench/GrowthPresentation.php": "ca6a104b6edaf9a20249a32b54caf19f0eddc29960093a12fc95d6b87afc5a47",
-    "tests/integration/archive_write_race.php": "cbf42b1260925e61d5b587987a9e42bd70d5899a08388e868321ff329f7c2f1a"
+    "tests/integration/archive_write_race.php": "cbf42b1260925e61d5b587987a9e42bd70d5899a08388e868321ff329f7c2f1a",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "5dc459298e7d9aa4384ce9c822a495d1d0b170f6e3a0dd23e31663ad58dfc005"
   },
   "evidence": {
     "verification/pagespeed-20261217/acceptance.md": "4c6fd188299618e5df95cf32cf6b072130a5c91925bb83fe1187d7a1fdae20ef",
@@ -62,7 +63,8 @@
     "verification/publications-20261218/review.json": "b88ed00a910a6c9f9ee3fce965ae70253d0954d47284a49f688b88d88fc1c0a1",
     "verification/backlinks-chain-20261218/review.json": "e4bc20f82c161c70be5c0c6f49d3f09fafa8e35b89b12195de2702e90f17e53d",
     "verification/pdf-catalog-20261218/review.json": "0e968288c4d900d47cab8afbbb2f7a2d48751fb1cb598fc1fbbb89cabd913f00",
-    "verification/pdf-titles-mobile-20261218/review.json": "29a8dd095714ec3dd7df8b28e335318babb50619b5b9a09a57a445d62d433c90"
+    "verification/pdf-titles-mobile-20261218/review.json": "29a8dd095714ec3dd7df8b28e335318babb50619b5b9a09a57a445d62d433c90",
+    "verification/pdf-browser-batch-20261218/review.json": "8c0fcefea16e0101d115cb96c4272c2eb203dbfdf65c859cab2b23ece2034018"
   },
   "gates": {
     "specification": {
