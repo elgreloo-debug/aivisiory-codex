@@ -46,6 +46,15 @@ jobs:
           php tests/p0_export_chain_20261106.php
           php tests/backlink_chain.php
           php tests/decline_compact_pdf_20261113.php
-          php tests/pdf_catalog_order.php "$(mktemp -d)"
+          mkdir "$RUNNER_TEMP/pdf-review"
+          php tests/pdf_catalog_order.php "$RUNNER_TEMP/pdf-review"
+          php tests/pdf_review_packet.php "$RUNNER_TEMP/pdf-review"
           php tests/decline_pdf_order.php "$(mktemp -d)"
           php tests/backlink_pdf_order.php "$(mktemp -d)"
+      - name: Keep synthetic reports and manual review form
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pdf-review
+          path: ${{ runner.temp }}/pdf-review/
+          if-no-files-found: error
+          retention-days: 14

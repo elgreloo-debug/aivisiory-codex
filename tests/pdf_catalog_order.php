@@ -67,6 +67,8 @@ foreach(['en','ru','uk'] as $locale){
             pdfCheck(!str_contains($visible,$key),"$locale $service exposed $key");
         }
         if($service==='rank_tracking'){
+            $heading=\AIVisiory\ServiceWorkbench\Text::get($locale)["evidence"];
+            pdfCheck(!str_contains($visible,$heading),"empty evidence heading $locale");
             pdfCheck(substr_count($visible,'https://example.org/page')===1&&!str_contains($visible,'· ·'),"duplicate URL or empty separator $locale");
         }
     }
