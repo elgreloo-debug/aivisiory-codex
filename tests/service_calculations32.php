@@ -202,3 +202,50 @@ foreach(['history','reports'] as $id){
     try{Executor::run($id,$cases["$id/base"],7,'en',$bad);throw new RuntimeException("Missing $id context");}
     catch(LogicException $e){expect32(str_contains($e->getMessage(),'REQUIRED'),"missing $id context");}
 }
+$old=$ctx;$old['report']['result']['version']='different-method';
+$comparison=Executor::run('fix_verification',$cases['fix_verification/base'],7,'en',$old)['detail']['metric_comparison'];
+expect32($comparison['status']==='INCOMPARABLE'&&$comparison['changes']===[]&&in_array('version',$comparison['mismatched_fields'],true),'method changed');
+$d=$cases['post_fix_impact/base'];
+$d['baseline_period']=['start'=>'2026-01-01','end'=>'2026-01-31'];
+invalid32(fn()=>$run('post_fix_impact',$d),'one missing period');
+$d['current_period']=['start'=>'2026-01-31','end'=>'2026-02-28'];
+invalid32(fn()=>$run('post_fix_impact',$d),'overlap on last day');
+$d['current_period']['start']='2026-02-01';
+expect32($run('post_fix_impact',$d)['detail']['attribution']==='NOT_ESTABLISHED','adjacent periods describe totals only');
+$d=$cases['conversion_opportunities/base'];
+$d['ga4']['period']=['start'=>'2026-01-01','end'=>'2026-01-31'];
+invalid32(fn()=>$run('conversion_opportunities',$d),'nonmatching sources');
+foreach(['competitor_analysis','content_gaps'] as $id){
+    $d=$cases["$id/base"];
+    $r=$run($id,$d);
+    expect32($r['detail']['gap_evidence'][0]['evidence_urls']===[$d['pages'][1]['url']]
+        &&$r['recommendations'][0]['evidence']['observations']['missing_terms']===['brake pads'],"$id source URL and term");
+    $d['pages'][0]['keywords'][]='BRAKE PADS';
+    $r=$run($id,$d);
+    expect32(!$r['recommendations']&&$r['metrics']['missing_terms']===0,"$id corrected");
+    array_pop($d['pages']);
+    invalid32(fn()=>$run($id,$d),"$id missing comparison page");
+}
+$d=$cases['rank_tracking/base'];
+$d['rows'][]=['url'=>'https://example.org/b','position'=>8];
+foreach(['Kyiv','London'] as $place){
+    $d['location']=$place;
+    $r=$run('rank_tracking',$d);
+    expect32($r['detail']['location']===$place&&$r['metrics']['ranked_urls']===2,"tied SERP $place");
+}
+foreach(['gsc_queries','gsc'] as $id){
+    $d=$cases["$id/base"];$row=$d['rows'][0];
+    $d['rows']=[['device'=>'mobile','country'=>'ukr']+$row,['device'=>'desktop','country'=>'ukr']+$row,['device'=>'mobile','country'=>'pol']+$row];
+    $r=$run($id,$d);
+    expect32($r['metrics']['clicks']===6&&$r['metrics']['position']==8&&array_column($r['detail']['rows'],'country')===['ukr','ukr','pol'],"$id split dimensions");
+}
+$d=$cases['images/base'];
+foreach([''=>'MISSING_ALT_ATTRIBUTE',' alt=""'=>null,' alt="Wheel"'=>null] as $attrs=>$code){
+    $d['html']='<img src="/wheel.jpg" width="10" height="10"'.$attrs.'>';
+    $r=$run('images',$d);
+    expect32(array_column(array_column($r['recommendations'],'evidence'),'rule')===($code?[$code]:[]),"image alt $attrs");
+}
+$d=['html'=>'<a href="#frag">Jump</a><a href="#frag">Again</a><a href="https://other.example/">Other</a>'];
+expect32(!$run('internal_links',$d)['recommendations'],'fragments and repeated named links');
+$d['html'].='<a>Missing target</a>';
+expect32(in_array('EMPTY_ANCHORS',array_column(array_column($run('internal_links',$d)['recommendations'],'evidence'),'rule'),true),'missing link target');

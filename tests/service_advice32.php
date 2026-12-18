@@ -62,6 +62,24 @@ $expected=[
  'broken_links'=>'BROKEN_LINK_TARGET','mobile'=>'MISSING_VIEWPORT FORM_LABELS','search_intent'=>'CONTENT_GAP'
 ];
 $rules=fn($r)=>array_column(array_column($r['recommendations'],'evidence'),'rule');
+$counts=[
+    'page_seo/base'=>3,'metadata/base'=>1,'content/base'=>1,'competitor_analysis/base'=>1,'content_gaps/base'=>1,
+    'search_intent/base'=>1,'ai_page_analysis/base'=>1,'pagespeed/base'=>1,'mobile/base'=>1,'images/base'=>2,
+    'cannibalization/base'=>1,'broken_links/base'=>1,'ctr_opportunities/base'=>1,'ranking_opportunities/base'=>1,
+    'conversion_opportunities/base'=>1,'decline_detection/base'=>1,'action_plan/base'=>1,'fix_verification/base'=>3,
+    'monitoring/base'=>1,'search_intent/html'=>1,'pagespeed/lab'=>1,'decline_detection/content_daily'=>1,
+    'competitor_analysis/numeric'=>1,'content_gaps/numeric'=>1
+];
+// Timestamps and IDs can change after reanalysis. Compare evidence by value, independently of presentation order.
+$signature=static function(array $result):array{
+    $out=[];
+    foreach($result['recommendations'] as $rec){
+        $out[]=serialize([$rec['factor'],$rec['evidence']['rule'],$rec['evidence']['observations'],$rec['data_source'],
+            $rec['priority'],$rec['expected_outcome'],$rec['verification_method']]);
+    }
+    sort($out);
+    return $out;
+};
 foreach(['en','ru','ua'] as $lang){
     $ctx=['url'=>'https://example.org/page','records'=>[]];
     $ctx['report']=['id'=>1,'created_at'=>'2026-10-26 10:00:00','result'=>Executor::run('page_seo',$cases['page_seo/base'],7,$lang,$ctx)];
@@ -71,6 +89,8 @@ foreach(['en','ru','ua'] as $lang){
         $r=$run($data);
         advice32($r['source']===$spec[$name]&&$r['status']==='PARTIAL'&&$r['limits']!==[],"$name contract");
         $again=$run($data);
+        advice32(count($r['recommendations'])===($counts[$name]??0),"$name unexpected recommendation count");
+        advice32($signature($r)===$signature($again),"$name evidence drift");
         advice32($r['metrics']===$again['metrics']&&$r['limits']===$again['limits']&&$rules($r)===$rules($again),"$name replay");
         deliver32($r,$lang,$name);
         if(isset($data['html'])){

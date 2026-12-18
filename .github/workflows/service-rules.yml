@@ -20,7 +20,7 @@ jobs:
           command -v pdftotext || sudo apt-get install -y poppler-utils
           while read -r suite; do
             for name in $suite; do
-              php -d memory_limit=256M "tests/$name.php"
+              php -d zend.assertions=1 -d assert.exception=1 -d memory_limit=256M "tests/$name.php"
               echo "PASS suite $name"
             done
           done <<'SUITES'
