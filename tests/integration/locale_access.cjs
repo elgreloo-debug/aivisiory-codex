@@ -7,8 +7,8 @@ const base='http://'+DASHBOARD_ADDRESS;
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN});
  try{
-  const p=await browser.newPage();
-  p.on("pageerror",err=>console.log("PAGE ERROR",err.message));
+  const p=await browser.newPage();p.setDefaultTimeout(6000);
+  p.on("pageerror",err=>issues.add("PAGE ERROR "+err.message));
   await p.context().addCookies([{name:'PHPSESSID',value:SID,url:base}]);
   await p.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
   await p.addInitScript({path:require.resolve('axe-core/axe.min.js')});
@@ -31,6 +31,24 @@ const base='http://'+DASHBOARD_ADDRESS;
     const summary=p.locator('#service-workbench > details > summary').first();
     if(!await p.locator('#service-workbench > details').evaluate(el=>el.open)){
      await summary.focus();await p.keyboard.press('Enter');
+    }
+    const services=await p.locator('#service-select option').evaluateAll(nodes=>nodes.map(n=>n.value));
+    const expected=require('../../config/services.json').map(s=>s.id);
+    assert.deepEqual([...services].sort(),expected.sort());
+    for(const service of services){
+     await p.selectOption('#service-select',service);
+     const selector=p.locator('#service-input-branch');
+     const count=await selector.count()?await selector.locator('option').count():1;
+     for(let branch=0;branch<count;branch++){
+      if(count>1)await selector.selectOption({index:branch});
+      const label=service+'/'+branch;
+      const layout=await p.evaluate(()=>({
+       width:document.documentElement.scrollWidth,viewport:window.innerWidth,
+       fields:[...document.querySelectorAll('#service-form input,#service-form textarea,#service-form select')].filter(el=>el.getClientRects().length&&el.disabled===false&&!el.labels?.length&&!el.getAttribute('aria-labelledby')&&!el.getAttribute('aria-label')).map(el=>el.id)
+      }));
+      if(layout.width>layout.viewport+1||layout.fields.length)issues.add(JSON.stringify({label,lang,width,layout}));
+      if(!['backlinks','decline_detection'].includes(service))await audit(label);
+     }
     }
     for(const service of ['backlinks','decline_detection']){
      await p.selectOption('#service-select',service);
