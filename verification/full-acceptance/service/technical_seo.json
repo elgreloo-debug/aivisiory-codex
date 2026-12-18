@@ -1,11 +1,11 @@
 {
   "object": "service/technical_seo",
-  "sha": "032f62718b5a4ec29607c977cf942d65827e0af6",
+  "sha": "639c15720e556583c2f715eb25a52fac7099ec2d",
   "reviewer": "Codex technical review, no human attestation",
   "ci": {
+    "sha": "639c15720e556583c2f715eb25a52fac7099ec2d",
     "status": "PASS",
-    "sha": "032f62718b5a4ec29607c977cf942d65827e0af6",
-    "evidence": "verification/rules-20261218/review.json"
+    "evidence": "verification/four-20261218/review.json"
   },
   "sources": {
     "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
@@ -16,7 +16,7 @@
     "src/LocalAnalysis/LocalReportStore.php": "52bfe808115b1a68a89d9d52bb8473b1d919403fe17bc00ccdb8789a34c9c90e",
     "src/Security.php": "6796cfb1d24f05f6bd34e036902d75b6a4f3c0a4f6968a7cd6fb8080fadc87b5",
     "src/Seo/HtmlEvidenceInput.php": "11cf6fd298065d37d1516d5c580f12e12cb434988ebd59ea1085ea1c7319dfc9",
-    "src/Seo/SiteGraphEvidence.php": "9ec7823454ba471470cba49dc82f503baf99bf82a0b9279027e22aed22d4f8a1",
+    "src/Seo/SiteGraphEvidence.php": "5a0bb77d011f0079b30a52a3ee0b79cffcfd7d4448afd7dbb3dffde591c005aa",
     "src/Seo/UrlInventoryEvidence.php": "296a77273d3c394ce88f169d272745ea5119924e4a49d9b0bcde4048022863ba",
     "src/ServiceWorkbench/Analyses.php": "68ebd9390a31d5b055f652e426dc489a3c5e36053ea7f0552a1feea828b8bf08",
     "src/ServiceWorkbench/Catalog.php": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
@@ -76,7 +76,8 @@
     "verification/resilience-20261218/boundaries.txt": "62a50cb1f57843190e0f4e924e6fa429ae21b13e3cc93a7b551df0b99e75a988",
     "docs/SERVICE_RULES_RU.md": "879f88d5d3fa3b7e7f96b7472c82eb4a9853b67a89f08a95474ed63c37695b69",
     "verification/rules-20261218/acceptance.md": "cd90955d3ba0892cc2ff2bf6028b62bc4f7875054bae34e7ffccd511780e89b6",
-    "verification/rules-20261218/review.json": "26b546a834f4453548a120f4fd244bbd7037521098450b0de98789eae9995dca"
+    "verification/rules-20261218/review.json": "26b546a834f4453548a120f4fd244bbd7037521098450b0de98789eae9995dca",
+    "verification/four-20261218/review.json": "da72ad51414ab667398e6d6918a583be724e8238033b5226b050a02b494f05c2"
   },
   "gates": {
     "persistence_and_access": {
