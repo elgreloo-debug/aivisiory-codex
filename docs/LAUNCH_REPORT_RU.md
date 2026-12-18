@@ -8,22 +8,22 @@
 
 | 🔴 Не подтверждено | 🟢 Подтверждено |
 |:---|---:|
-| **75,27 %** · 1 339 критериев | **24,73 %** · 440 критериев |
-| −3,82 п. п. | +3,82 п. п. |
+| **69,87 %** · 1 243 критерия | **30,13 %** · 536 критериев |
+| −5,40 п. п. | +5,40 п. п. |
 
-**NO-GO** · [Бесплатный пилот](../config/first_pilot_scope_20261115.json) закрыт для клиентов. **Фактический процент готовности к запуску не установлен.** Изменение относительно [предыдущего отчёта](https://github.com/elgreloo-debug/aivisiory-codex/blob/22f843f76b20997b3dcabc36e11de89a1ef59c6e/docs/LAUNCH_REPORT_RU.md) рассчитано до округления. Добавлено 66 критериев №32 и два общих условия.
+**NO-GO** · [Бесплатный пилот](../config/first_pilot_scope_20261115.json) закрыт для клиентов. **Фактический процент готовности к запуску не установлен.** Изменение относительно [предыдущего отчёта](https://github.com/elgreloo-debug/aivisiory-codex/blob/16501a60591dc8727ff5b2a3ad4bcc9e1006dfd3/docs/LAUNCH_REPORT_RU.md) рассчитано до округления. Добавлено 96 критериев №32.
 
 | Объём | Было → стало | Готово | Δ, п. п. | Осталось |
 |---|---:|---:|---:|---:|
 | Сквозная приёмка сервисов | 0 → 0 из 35 | 0 % | 0 | 100 % |
-| Критерии сервисов | 85 → 151 из 350 | 43,14 % | +18,86 | 56,86 % |
+| Критерии сервисов | 151 → 247 из 350 | 70,57 % | +27,43 | 29,43 % |
 | Приёмка факторов | 71 → 71 из 349 | 20,34 % | 0 | 79,66 % |
-| Общие критерии с подтверждённой полной приёмкой | 3 → 5 из 33 | 15,15 % | +6,06 | 84,85 % |
+| Общие критерии с подтверждённой полной приёмкой | 5 → 5 из 33 | 15,15 % | 0 | 84,85 % |
 | Локальные задачи отдельно | 26 → 26 из 31 | 83,87 % | 0 | 16,13 % |
 
-Индекс показывает долю доказанных критериев в [матрице](../verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json). Каждый весит одинаково. Из 350 критериев сервисов зачтено 151, из 1 396 критериев факторов — 284. Из 33 общих условий приняты пять в [реестре уточнений](../config/local_acceptance_overlay_20261116.json). Локальные результаты не суммируются с ними. Индекс не измеряет затраты времени или вероятность запуска. Даже при 100 % требуется решение владельца.
+Индекс показывает долю доказанных критериев в [матрице](../verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json). Каждый весит одинаково. Из 350 критериев сервисов зачтено 247, из 1 396 критериев факторов — 284. Из 33 общих условий приняты пять в [реестре уточнений](../config/local_acceptance_overlay_20261116.json). Локальные результаты не суммируются с ними. Индекс не измеряет затраты времени или вероятность запуска. Даже при 100 % требуется решение владельца.
 
-**Охват текущего аудита.** [№21, 22, 26 и №32](../verification/resilience-20261218/acceptance.md). 51 сценарий на одноразовой MySQL. Исправлена постановка в очередь трёх сценариев с исходным SEO-отчётом. Историю и доступ проверили на EN, RU, UA, сбои фоновых заданий — на EN. Для остальных задач перенесены ранее подтверждённые результаты.
+**Охват текущего аудита.** [№32, правила и результаты](../verification/rules-20261218/acceptance.md). Проверены 51 ветвь локального анализа и три языка, исправлены счётчики намерения, контекст поисковых запросов и формулировки советов. Сохранены 71 ранее принятый фактор и результаты неизменённых задач. Осталось 103 условия сервисов. Для 35 сервисов нужны браузеры и доступность, для 33 также визуальная проверка PDF.
 
 **Предыдущая проверка.** [125 файлов PDF](PDF_CATALOG_RU.md), [Backlinks в Chrome и Firefox](BACKLINK_SERVICE_RU.md), [эмуляция iPhone 15 в WebKit](IPHONE_SAFARI_RU.md), [отмена и восстановление P05](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50279493390) на временной MySQL. Проверки относятся к указанным сценариям. Нужны реальный Safari и диктор.
 
@@ -95,7 +95,7 @@
 
 | Порядок | Задача | Было / сейчас / Δ / осталось | Что проверить или исправить |
 |---|---|---|---|
-| 1 | №32 — сервисы | 0 % / 0 % / 0 / 100 % | [151/350 критериев](SERVICE_ACCEPTANCE_RU.md). Для двух пилотов остаются целевые браузеры и доступность. [Проверки и ограничения](../verification/resilience-20261218/acceptance.md). |
+| 1 | №32 — сервисы | 0 % / 0 % / 0 / 100 % | [247/350 критериев](SERVICE_ACCEPTANCE_RU.md). [Требования и источники](SERVICE_RULES_RU.md). Два пилота требуют проверки Safari и доступности. Для остальных проверить также вид PDF. |
 | 2 | №33 — факторы | 20,34 % / 20,34 % / 0 / 79,66 % | Приняты A27, A28, B18, D05 и E01 для HTML. Осталось 278 факторов. |
 | 3 | №29 — безопасность | н/д / н/д / н/д / н/д | Смена роли и две вкладки проверены в CI. Проверить восстановление вкладки при заблокированном хранилище и возврате из фона на iPhone. |
 | 4 | №21,22,26 — ограничения и устойчивость | н/д / н/д / н/д / н/д | [Локальная проверка](../verification/resilience-20261218/operations.md) пройдена. На целевом сервере измерить пиковую нагрузку и постоянное хранилище, проверить доставку оповещений дежурному. |
@@ -200,8 +200,8 @@
 | data:cleanup | Полный retention apply/holds/audit/restore/scheduled cleanup проверен. | 0 % | 0 % | 0 | 100 % | Проверить охват инвентаризации, ручное подтверждение и восстановление. Автоудаление отключено. |
 | data:account | Все применимые account/project data категории имеют завершённый lifecycle. | 0 % | 0 % | 0 | 100 % | Сопоставить локальные результаты с полным условием и проверить отказ. |
 | resilience:faults | Пройдены изолированные worker/MySQL/network/container fault scenarios. | 100 % | 100 % | 0 | 0 % | [Аварии MySQL, разрыв соединения и остановка контейнера](../verification/resilience-20261218/operations.md). Рабочее окружение не проверялось. |
-| resilience:soak | Пройдена длительная нагрузка и CPU/memory/disk ограничения. | 0 % | 100 % | +100 | 0 % | [Нагрузка PHP 300 секунд, CPU, память и временный диск](../verification/resilience-20261218/operations.md). Рабочее окружение не проверялось. |
-| resilience:observability | Health/logs/локальные alerts охватывают обязательные отказы. | 0 % | 100 % | +100 | 0 % | [Локальные сигналы, журнал и восстановление](../verification/resilience-20261218/operations.md). Рабочее окружение не проверялось. |
+| resilience:soak | Пройдена длительная нагрузка и CPU/memory/disk ограничения. | 100 % | 100 % | 0 | 0 % | [Нагрузка PHP 300 секунд, CPU, память и временный диск](../verification/resilience-20261218/operations.md). Рабочее окружение не проверялось. |
+| resilience:observability | Health/logs/локальные alerts охватывают обязательные отказы. | 100 % | 100 % | 0 | 0 % | [Локальные сигналы, журнал и восстановление](../verification/resilience-20261218/operations.md). Рабочее окружение не проверялось. |
 | backup:local | Локальные rotation/schedule/integrity/notifications/restore drills приняты. | 100 % | 100 % | 0 | 0 % | [Протокол](../verification/backup-local-20261218/README.md) · Повторять при изменениях. |
 | backup:objectives | RPO/RTO, ключи и сроки архивов утверждены. | 0 % | 0 % | 0 | 100 % | RPO 24 ч и RTO 4 ч зафиксированы. Согласовать хранение ключей и срок жизни самих архивов. |
 | backup:recovery | PITR/failover и production-like restore приняты локально в согласованном профиле. | 0 % | 0 % | 0 | 100 % | Сопоставить локальные результаты с полным условием и проверить отказ. |
@@ -233,45 +233,45 @@
 <a id="services"></a>
 ## 35 сервисов
 
-[Контракты](../config/services.json) · [ограничения](../config/service_gap_plan_20261106.json). Здесь процент показывает число подтверждённых критериев из десяти. Для приёмки сервиса требуются все десять на одной проверенной ревизии. Проверять контракт, расчёты, ошибочные входы, рекомендации, лимиты, хранение и права, отмену и повтор, три локали, внешний вид PDF и доступность. Последний столбец уточняет границы проверки.
+[Локальные правила](SERVICE_RULES_RU.md) · [Каталог](../config/services.json) · [ограничения](../config/service_gap_plan_20261106.json). Здесь процент показывает число подтверждённых критериев из десяти. Для приёмки сервиса требуются все десять на одной проверенной ревизии. Проверять контракт, расчёты, ошибочные входы, рекомендации, лимиты, хранение и права, отмену и повтор, три локали, внешний вид PDF и доступность. Последний столбец уточняет границы проверки.
 
 | ID | Задача | Было | Сейчас | Δ | Осталось | Результат аудита и контроль |
 |---|---|---|---|---|---|---|
 | decline_detection | Обнаружение падений | 80 % | 80 % | 0 | 20 % | [Приняты восемь критериев](#decline). Проверить браузеры и доступность, включая PDF/UA. |
 | backlinks | Backlinks | 80 % | 80 % | 0 | 20 % | [8 из 10](BACKLINK_SERVICE_RU.md) · Проверить Safari на устройстве и доступность. |
-| page_seo | SEO-анализ страницы | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/page_seo.json) · Сопоставить данные HTML, HTTP и обхода при разных адресах. Реальная страница, HTTP/рендеринг и поведение поисковой системы вне HTML-снимка. |
-| technical_seo | Технический SEO | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/technical_seo.json) · Сверить неполный граф, циклы и внешние вершины. Реальный crawl/HTTP и полнота сайта; источник снимка должен быть подтверждён. |
-| metadata | Мета-теги и сниппеты | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/metadata.json) · Проверить конфликт канонических адресов и дубли метатегов. Реальный HTML/рендеринг, если приёмка включает живую страницу. |
-| content | Анализ контента | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/content.json) · Отделить структуру текста от смысловой оценки. Независимая смысловая оценка качества; внешняя модель только при заявленной функции. |
-| keyword_recommendations | Рекомендации по ключевым словам | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/keyword_recommendations.json) · Сравнить подсказки по теме и по загруженным строкам. Keyword/GSC/SERP источник; AI только для функций, заявленных как генерация. |
-| gsc_queries | Текущие запросы Google | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/gsc_queries.json) · Проверить группировку запросов при разных странах и устройствах. GSC и подтверждённые реальные query/page разрезы. |
-| rank_tracking | Проверка позиций | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/rank_tracking.json) · Сверить одинаковые позиции, разные регионы и неполные снимки. SERP provider, реальные локации/устройства, свежесть и квоты. |
-| competitor_analysis | Анализ конкурентов | 30 % | 50 % | +20 | 50 % | [5/10](../verification/full-acceptance/service/competitor_analysis.json) · Проверить сохранение источников в рекомендациях при повторе. Разрешённые реальные competitor/SERP/keyword данные. |
-| content_gaps | Контентные пробелы | 30 % | 50 % | +20 | 50 % | [5/10](../verification/full-acceptance/service/content_gaps.json) · Сверить исчезновение пробела после исправления и частичной загрузки. Реальные конкурентные источники и смысловая проверка применимости. |
-| search_intent | Поисковое намерение | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/search_intent.json) · Разделить лексические совпадения и импортированные предложения. Реальный модельный/SERP источник, если функция заявлена как AI intent. |
-| ai_page_analysis | AI-анализ страницы | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/ai_page_analysis.json) · Проверить потерю ссылок на факты при повторном анализе. Реальная модель, параметры, стоимость, timeout и независимая оценка ответов. |
-| geo_readiness | AI Visibility / GEO | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/geo_readiness.json) · Проверить рекомендации без заявлений о видимости в ИИ. Реальные AI/поисковые ответы для выводов о внешней видимости. |
-| ai_mentions | Мониторинг AI-упоминаний | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/ai_mentions.json) · Сверить омонимы, цитаты и дубли ответов. Реальные AI providers, версия модели, fresh responses и стоимость. |
-| pagespeed | PageSpeed / CWV | 30 % | 50 % | +20 | 50 % | [5/10](../verification/full-acceptance/service/pagespeed.json) · Проверить сохранение единиц и границ применимости в рекомендациях. PageSpeed/CrUX/Lighthouse или иной явно разрешённый измерительный источник. |
-| mobile | Мобильная оптимизация | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/mobile.json) · Сравнить геометрию и предоставленный HTML при переполнении. Реальная отрисовка Chromium/Firefox/Safari и устройства; продуктовый API для неё не обязателен. |
-| schema | Schema.org | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/schema.json) · Проверить вложенные графы, повреждённый JSON-LD и дубли. Provider eligibility/rich results и реальный опубликованный markup. |
-| images | Изображения | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/images.json) · Сверить отсутствующий и пустой alt, декоративные изображения. Реальная загрузка изображений, размеры и браузерное поведение. |
-| internal_links | Внутренние ссылки | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/internal_links.json) · Сверить фрагменты, повторы и ссылки на другие домены. Обход целей и реальный граф сайта, если заявлена проверка доступности. |
-| broken_links | Битые ссылки и редиректы | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/broken_links.json) · Разделить отсутствие наблюдения и ошибку целевой страницы. Реальные HTTP-проверки целей, retry/timeout и разрешение сети. |
-| indexability | Индексируемость | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/indexability.json) · Сопоставить метатеги, HTTP-заголовки и правила обхода. Реальные robots/HTTP и при необходимости GSC; HTML не подтверждает индексацию. |
-| robots_sitemap | Robots и Sitemap | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/robots_sitemap.json) · Сверить приоритет правил, отсутствующие и неполные карты. Реальные robots.txt/sitemap/HTTP и разрешённый crawl. |
-| gsc | Google Search Console | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/gsc.json) · Сверить агрегацию по устройствам и неполную выборку. GSC OAuth, scopes/ownership, реальные ресурсы, квоты и свежесть. |
-| ga4 | Google Analytics 4 | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/ga4.json) · Сверить валюты, возвраты и отсутствующие конверсии. GA4 OAuth, ownership, реальные dimensions/metrics, квоты и свежесть. |
-| ctr_opportunities | Возможности CTR | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/ctr_opportunities.json) · Сверить порядок при равном приоритете и неполной выборке. GSC для подтверждения реальных исходных наблюдений. |
-| ranking_opportunities | Возможности позиций | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/ranking_opportunities.json) · Сверить округления, сортировку и подавление слабых рекомендаций. GSC/разрешённый SERP источник для реальных позиций. |
-| conversion_opportunities | Трафик без результата | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/conversion_opportunities.json) · Проверить несовместимые периоды и отсутствие событий. GSC+GA4 с сопоставимыми реальными ресурсами и определениями метрик. |
-| growth_opportunities | Новые возможности роста | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/growth_opportunities.json) · Сравнить неполные периоды и смену базы расчёта. Подтверждённые аналитические/keyword источники для бизнес-выводов. |
-| action_plan | План рекомендаций | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/action_plan.json) · Сверить зависимости и одинаковый приоритет нескольких действий. Внешний API не нужен для плана по supplied findings; реальные исходные findings принимаются отдельно. |
-| fix_verification | Проверка исправлений | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/fix_verification.json) · Проверить смену версии анализа и недоступный исходный отчёт. Свежие реальные источники только для проверки фактически опубликованного исправления. |
-| post_fix_impact | Результаты оптимизации | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/post_fix_impact.json) · Проверить нулевую базу и различия периодов. Реальные сопоставимые GSC/GA4 данные после опубликованного изменения. |
-| history | История анализов | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/history.json) · Проверить сравнение неполной истории и смену валют. API не нужен для локального хранения/сравнения; свежесть первичных источников принимается отдельно. |
-| monitoring | Мониторинг и уведомления | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/monitoring.json) · Сверить пропущенные замеры, перезапуск расписания и повтор уведомления. SMTP/внешняя доставка, а также реальные источники readings при их подключении. |
-| reports | Отчёты и PDF | 20 % | 40 % | +20 | 60 % | [4/10](../verification/full-acceptance/service/reports.json) · Проверить недоступный исходный отчёт и отмену экспорта. Для локального экспорта API не нужен; экспорт не подтверждает исходные данные. |
+| page_seo | SEO-анализ страницы | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/page_seo.json) · Проверить браузеры, доступность и вид PDF. Реальная страница, HTTP/рендеринг и поведение поисковой системы вне HTML-снимка. |
+| technical_seo | Технический SEO | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/technical_seo.json) · Проверить браузеры, доступность и вид PDF. Реальный crawl/HTTP и полнота сайта; источник снимка должен быть подтверждён. |
+| metadata | Мета-теги и сниппеты | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/metadata.json) · Проверить браузеры, доступность и вид PDF. Реальный HTML/рендеринг, если приёмка включает живую страницу. |
+| content | Анализ контента | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/content.json) · Проверить браузеры, доступность и вид PDF. Независимая смысловая оценка качества; внешняя модель только при заявленной функции. |
+| keyword_recommendations | Рекомендации по ключевым словам | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/keyword_recommendations.json) · Проверить браузеры, доступность и вид PDF. Keyword/GSC/SERP источник; AI только для функций, заявленных как генерация. |
+| gsc_queries | Текущие запросы Google | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/gsc_queries.json) · Проверить браузеры, доступность и вид PDF. GSC и подтверждённые реальные query/page разрезы. |
+| rank_tracking | Проверка позиций | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/rank_tracking.json) · Проверить браузеры, доступность и вид PDF. SERP provider, реальные локации/устройства, свежесть и квоты. |
+| competitor_analysis | Анализ конкурентов | 50 % | 70 % | +20 | 30 % | [7/10](../verification/full-acceptance/service/competitor_analysis.json) · Проверить браузеры, доступность и вид PDF. Разрешённые реальные competitor/SERP/keyword данные. |
+| content_gaps | Контентные пробелы | 50 % | 70 % | +20 | 30 % | [7/10](../verification/full-acceptance/service/content_gaps.json) · Проверить браузеры, доступность и вид PDF. Реальные конкурентные источники и смысловая проверка применимости. |
+| search_intent | Поисковое намерение | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/search_intent.json) · Проверить браузеры, доступность и вид PDF. Реальный модельный/SERP источник, если функция заявлена как AI intent. |
+| ai_page_analysis | AI-анализ страницы | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/ai_page_analysis.json) · Проверить браузеры, доступность и вид PDF. Реальная модель, параметры, стоимость, timeout и независимая оценка ответов. |
+| geo_readiness | AI Visibility / GEO | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/geo_readiness.json) · Проверить браузеры, доступность и вид PDF. Реальные AI/поисковые ответы для выводов о внешней видимости. |
+| ai_mentions | Мониторинг AI-упоминаний | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/ai_mentions.json) · Проверить браузеры, доступность и вид PDF. Реальные AI providers, версия модели, fresh responses и стоимость. |
+| pagespeed | PageSpeed / CWV | 50 % | 70 % | +20 | 30 % | [7/10](../verification/full-acceptance/service/pagespeed.json) · Проверить браузеры, доступность и вид PDF. PageSpeed/CrUX/Lighthouse или иной явно разрешённый измерительный источник. |
+| mobile | Мобильная оптимизация | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/mobile.json) · Проверить браузеры, доступность и вид PDF. Реальная отрисовка Chromium/Firefox/Safari и устройства; продуктовый API для неё не обязателен. |
+| schema | Schema.org | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/schema.json) · Проверить браузеры, доступность и вид PDF. Provider eligibility/rich results и реальный опубликованный markup. |
+| images | Изображения | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/images.json) · Проверить браузеры, доступность и вид PDF. Реальная загрузка изображений, размеры и браузерное поведение. |
+| internal_links | Внутренние ссылки | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/internal_links.json) · Проверить браузеры, доступность и вид PDF. Обход целей и реальный граф сайта, если заявлена проверка доступности. |
+| broken_links | Битые ссылки и редиректы | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/broken_links.json) · Проверить браузеры, доступность и вид PDF. Реальные HTTP-проверки целей, retry/timeout и разрешение сети. |
+| indexability | Индексируемость | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/indexability.json) · Проверить браузеры, доступность и вид PDF. Реальные robots/HTTP и при необходимости GSC; HTML не подтверждает индексацию. |
+| robots_sitemap | Robots и Sitemap | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/robots_sitemap.json) · Проверить браузеры, доступность и вид PDF. Реальные robots.txt/sitemap/HTTP и разрешённый crawl. |
+| gsc | Google Search Console | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/gsc.json) · Проверить браузеры, доступность и вид PDF. GSC OAuth, scopes/ownership, реальные ресурсы, квоты и свежесть. |
+| ga4 | Google Analytics 4 | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/ga4.json) · Проверить браузеры, доступность и вид PDF. GA4 OAuth, ownership, реальные dimensions/metrics, квоты и свежесть. |
+| ctr_opportunities | Возможности CTR | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/ctr_opportunities.json) · Проверить браузеры, доступность и вид PDF. GSC для подтверждения реальных исходных наблюдений. |
+| ranking_opportunities | Возможности позиций | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/ranking_opportunities.json) · Проверить браузеры, доступность и вид PDF. GSC/разрешённый SERP источник для реальных позиций. |
+| conversion_opportunities | Трафик без результата | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/conversion_opportunities.json) · Проверить браузеры, доступность и вид PDF. GSC+GA4 с сопоставимыми реальными ресурсами и определениями метрик. |
+| growth_opportunities | Новые возможности роста | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/growth_opportunities.json) · Проверить браузеры, доступность и вид PDF. Подтверждённые аналитические/keyword источники для бизнес-выводов. |
+| action_plan | План рекомендаций | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/action_plan.json) · Проверить браузеры, доступность и вид PDF. Внешний API не нужен для плана по supplied findings; реальные исходные findings принимаются отдельно. |
+| fix_verification | Проверка исправлений | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/fix_verification.json) · Проверить браузеры, доступность и вид PDF. Свежие реальные источники только для проверки фактически опубликованного исправления. |
+| post_fix_impact | Результаты оптимизации | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/post_fix_impact.json) · Проверить браузеры, доступность и вид PDF. Реальные сопоставимые GSC/GA4 данные после опубликованного изменения. |
+| history | История анализов | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/history.json) · Проверить браузеры, доступность и вид PDF. API не нужен для локального хранения/сравнения; свежесть первичных источников принимается отдельно. |
+| monitoring | Мониторинг и уведомления | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/monitoring.json) · Проверить браузеры, доступность и вид PDF. SMTP/внешняя доставка, а также реальные источники readings при их подключении. |
+| reports | Отчёты и PDF | 40 % | 70 % | +30 | 30 % | [7/10](../verification/full-acceptance/service/reports.json) · Проверить браузеры, доступность и вид PDF. Для локального экспорта API не нужен; экспорт не подтверждает исходные данные. |
 
 <a id="factors"></a>
 ## 349 факторов и функций анализа

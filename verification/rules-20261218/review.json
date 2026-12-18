@@ -1,0 +1,885 @@
+{
+  "baseline": "16501a60591dc8727ff5b2a3ad4bcc9e1006dfd3",
+  "sha": "032f62718b5a4ec29607c977cf942d65827e0af6",
+  "scope": "Local contracts, computations, recommendations and repeat analysis. No external provider, manual or accessibility attestation.",
+  "ci": {
+    "conclusion": "success",
+    "headSha": "032f62718b5a4ec29607c977cf942d65827e0af6",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50363449492"
+  },
+  "mysql": {
+    "conclusion": "success",
+    "headSha": "10ab516889aae6b6e3db6282ef9a02a97781494a",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50361965989"
+  },
+  "suites": {
+    "tests/service_calculations32.php": "81fad8e44cc7649a5dccb88b26ce00a51a99e7c588ef2f8307682eb27b2b1700",
+    "tests/service_advice32.php": "13b3c8ac9f62adc49df1c83f07af3e4b8cfb888acca6226f65bcb27a334a8294",
+    "tests/service_signal_regression.php": "1ac292bee382c05fb872bc7dde893fb4610a8e6d579aeea0efe60aa5030e4d1b",
+    "tests/service_cases32.php": "bd52bf0fc929680b979916ad529a5feb9f21c56dc97d0bcce8304dfaad26b528",
+    "tests/service_oracles32.php": "8195a8f9f71d5d38e56538b7d9f540637f6b0b422caef156bfefa4abc461b445",
+    "tests/service_semantics_v516.php": "57ff2dfd25317ffa1fa25c79af9b890a3a7f24a4712e74f227f059f7b08368cb",
+    "tests/service_adverse_v517.php": "f3e937478c64cdc2f82f4df10f92f4d55fda05ff793c877034c109ef8947a7dd",
+    "tests/feature_service_contracts.php": "2b209185d00c428af9cf78650887ebb8d2ce9f88187d26c2688b6b9622dee840",
+    "tests/p0_services_20261106.php": "4236e41dff9822cd6420d29d5e1673745098651e0221a99a980bd91cd8409c75",
+    "tests/a01_page_report.php": "ff6ee9f940d4bf201f9b41991982cd449a778f607be9e76da27987c5cf004db3",
+    "tests/html_url_binding.php": "8c5688cb22f6d2881e547385ec45a6491b9887f3c4de91d99307198933112a10",
+    "tests/page_seo_html9.php": "99447a15975fa1e82a0e16d41d76a5ad60539e2a007725de516a836fcefcf62c",
+    "tests/captured_page_report_v274.php": "ecf9df154d5997c3492924eca7c45f8be6e54be1ee839ea648a2cb46286e9290",
+    "tests/http_evidence_v272.php": "3ef9618efed9a792d0d42e900fb0d76f0d6b35ad2a9319b098eba86ff11e1443",
+    "tests/robots_capture.php": "67fa4f31ae0ee1c3f9f563943c5e52e8c957689f5044351797351057276acdc9",
+    "tests/crawl_capture.php": "e9135b1049c52c605ebdc9728bcc57767867d7cb00498b943eb81b2f95944efb",
+    "tests/response_chain.php": "caf09892911b43dee78b7119d696c555d79053b321d61dbe6717398a56fd65c1",
+    "tests/address_factors.php": "8cabb8b89b9b8d3a2bf38386fedecb0a688934a87f1c2f5079cebac323d95ae2",
+    "tests/metadata_canonical_syntax_20261112.php": "8b7c279164376b741f2ce065edb2d2e976d0a9ff56cc00a68d4b1216d0154a31",
+    "tests/dataset_factors_v516.php": "99d4d5542a60544dd737ef3901f190209c025f6c36a2e9dc9acba429255e22d2",
+    "tests/factor_boundaries_v517.php": "d8a0a758c6580d6dcc0c9acca40850840129839deef710aa392d26284c50068b",
+    "tests/keyword_cluster_v283.php": "d73218f251415b43b0ae18d80ea7a2ae6ddb1dcf6c47ac7bd0f9f4c5149f1f9b",
+    "tests/keyword_recommendations_v513.php": "93821a877866ebc1a7981cedbb2e76eedb0832772922b70b895d0fdfec1e5228",
+    "tests/ai_entity_boundaries_v279.php": "22417615cce064644428296ca138563f9df8780dae9564b9a3c5e5f5061e610e",
+    "tests/test_conversion_metrics_v284.php": "38faa10efa538879407d9f210ae627bb6eeaf194fc82a7dc1cb1cee8e7b7b04f",
+    "tests/content_gap_evidence_v292.php": "3d9c17e074196271fdef18dc8a41d57e45cc25539721ff5e2f5c31b708edafb4",
+    "tests/decline_specific_advice_20261113.php": "81143ed3a3454a6d8b29b309d0d2db6d0a72ee2939cdc5fa99d04ac3560cf276",
+    "tests/decline_content_daily_oracles.php": "fa50b41bc23b06247de95371c1b86de5f1887c30cd647041f4573cb548df4515",
+    "tests/decline_content_quality_20261115.php": "cff80fdff18ca4c0cfd9620738ce58f38154191f68042c3a11ee11f8dfaf62c7",
+    "tests/decline_daily_decrease.php": "8465889886f90cf6fe83e105f3687839844f14349f2c21dfa934ea7871b2d7ff",
+    "tests/decline_numeric_oracles.php": "6cbb9eef4ec9eed978ee6fca9ef2567de31fc40616749f8a445983988dd7c24a",
+    "tests/decline_recommendation_identity_20261123.php": "325735b0ec2d559d9805c231e64b831f190f0f44e5561da63b448b3cb7da897f",
+    "tests/decline_recommendation_scope_20261123.php": "80038f641469933117d8e9511c33563f93c9406da14743ed16552900ff62ee74",
+    "tests/backlink_integrity.php": "8452d52ada527ecbf50e96da849faf7d2b87b0d08561aa91157dab6eb836fcb9",
+    "tests/backlink_evidence_v280.php": "9fe7145af4f41fcfd012bb51dbde5f1ab86975165bff8b9b39e9fc4e47115ae7",
+    "tests/backlink_topics.php": "ed9b8c35510555540f4813dbd13a2e3ba7ac13f829c39e6ce33761b302492c85",
+    "tests/backlink_history.php": "9c482f4e15a736cd2c1e7a884261b81436e1303e1fdb5e69db06d3b6bdbe1580",
+    "tests/backlink_history_sets.php": "1cd953e4e4672a5f887f5c963868304064cdba7f71a779cfb2638a7256eb25f4",
+    "tests/backlink_quality.php": "c4486a32de5c1888068785b0c5665c837a92fb646ac07f8784e93bedd06e2fe5",
+    "tests/backlink_patterns.php": "30aedfbf72773c4d258dec6f521d278d29fad2046f7b4b2dc605f57dfaaf2214",
+    "tests/backlink_publications.php": "03bbe4e28aec566af46d4cfc61f687051782e634a9c81109a91c433d249d609e",
+    "tests/ga4_five.php": "85032437acf97f24a6da600dabd7a43ec3c5b40d73cf6d240d88e97e869698f7",
+    "tests/gsc_k08.php": "391a60dec7bfaaeaa07bc3c08a75f9791514142e2e928ccfc07f730f0c859539",
+    "tests/pagespeed_c06.php": "b38448f923d14f7cf9495226378528c6cb4fc520616e249cb528f6464f68e628",
+    "tests/pagespeed_lab_v282.php": "8f4478355c5c19cb9e594470e7945660143a8c3e6eb8989376062aeeb4e24260",
+    "tests/pagespeed_evidence_v281.php": "8a66d087c653c2a2d223103ca940177f05aed6cc76e8199d2fa238fb69463efa",
+    "tests/url_inventory_chain_20261106.php": "5d3276f797cd6e5ce483f99159cc9e2926a6b77e947415bb66b0449856b3009d",
+    "tests/test_graph_input_contract_v447.php": "76cba5a3ad80ccbfa876721194d483d5253fcfc31787062a115ca53b25286f13",
+    "tests/test_graph_paths_v403.php": "614130b3ecf2bfdb3b0485ae9f943993944043b9714e39ddcac18dddc4e9973a",
+    "tests/test_graph_unselected_targets_v405.php": "6413d10d0b0d0b78ae9f320698406e248b3cdb903e21ef3d98ff84f7cfee764b",
+    "tests/test_site_graph_diagnostics_v401.php": "630be13311ba9c7759c8be6b19fcc85b0cd6a3eea11e64604c187b48d2c6b836",
+    "tests/test_site_internal_link_graph_v396.php": "63faf00e3f5b3362447470e7cf4416a0aa0697dbedf60c0a6fcbe283d4423736",
+    "tests/test_graph_gap_intent_v399.php": "f1aa9d958f6cf54107c8641c0559f4b6465c4727ddcc172d836ae48134afc6c5",
+    "tests/test_internal_link_evidence_v366.php": "9e56c13e709d897d061f9deede152961f03da897f71483478023563d2bf7ec97",
+    "tests/test_jsonld_factor_v368.php": "72eeeeb69401415a0cf4e229929d1c6713e658a4eb0aa91c861e07a30cb281de",
+    "tests/test_structured_data_diagnostics_v359.php": "f3a5e989492fcd84ff87ab02aceb98665b455a4e1371b0846681c0cfcefe907b",
+    "tests/modern_image_factor_v516.php": "c96a55830e8d1c70e13e66802790d06bb9a8f62f7b81a4d40c7642dff9104618",
+    "tests/html_jsonld_mime_v253.php": "d82ea632a0c26b8239f62f8ee7c056e25d0271f820173f1e76144c0e4e1e1f16",
+    "tests/html_jsonld_visibility_v252.php": "a797d25f86e13ced137432598cd66ba7e23b36b8a335c612e02df893d2ed956e",
+    "tests/native_import_v516.php": "ae30188c5c8fb0a25628fdcea8338d2dc4b778eaa5193d6c4b7c3820b2e6f959",
+    "tests/import_comparison_v515.php": "6ddd4d4b3c081d9593511219beaa872bc6713ba64045c0df6b2f7a7558546fb6",
+    "tests/test_monitoring_evaluation_v332.php": "10080a2accebcbb5cb41dcd3e508c626155c35dbf514891dcdb839f4fe7195c9",
+    "tests/test_analytics_evidence_v293.php": "4844114759b01ffdf6e928e57b6df6ea98a9b070de51e33eae99102b492abdf5",
+    "tests/test_html_recommendation_bridge_v304.php": "3afe1fcb47182f57d639c458fedf6c88529d01bcc3938ba0eb38d8ecd62be6d1",
+    "tests/diagnostic_report_v272.php": "f6e67a791c4bee054ade1a098c7f712e27fd3f3d7ed421e31ff4f0b05bd20411"
+  },
+  "cases": [
+    "gsc weighted",
+    "gsc permutation",
+    "gsc undefined denominators",
+    "gsc position without impressions",
+    "gsc_queries weighted",
+    "gsc_queries permutation",
+    "gsc_queries undefined denominators",
+    "gsc_queries position without impressions",
+    "GSC provider envelope",
+    "KWD three decimals",
+    "GA4 weighted unique sessions",
+    "GA4 partial coverage",
+    "rank two positions one URL",
+    "repeated rank",
+    "keyword_recommendations transitive and disjoint",
+    "keyword_recommendations duplicate",
+    "keyword_research transitive and disjoint",
+    "keyword_research duplicate",
+    "topic is not demand",
+    "ctr_opportunities 2/100 @10",
+    "ctr_opportunities 3/100 @10",
+    "ctr_opportunities 0/99 @9",
+    "ctr_opportunities 0/100 @10.1",
+    "ctr_opportunities 1/1000 @8",
+    "ctr_opportunities Wilson interval",
+    "ctr_opportunities invalid segment URL",
+    "ranking_opportunities 0/50 @4",
+    "ranking_opportunities 0/50 @20",
+    "ranking_opportunities 0/50 @3.99",
+    "ranking_opportunities 0/50 @20.01",
+    "ranking_opportunities 0/49 @4",
+    "ranking_opportunities 1/1000 @8",
+    "ranking_opportunities Wilson interval",
+    "ranking_opportunities invalid segment URL",
+    "events 0 / 99",
+    "events 0 / 100",
+    "events 1 / 100",
+    "events 1 / 101",
+    "events 0 / 0",
+    "events 115 / 100",
+    "Wilson only on binary sessions",
+    "growth 0 50",
+    "growth 25 50",
+    "growth 50 50",
+    "growth 100 50",
+    "impact no attribution",
+    "plan stable ordering",
+    "monitor lt 19",
+    "monitor lt 20",
+    "monitor gt 21",
+    "monitor gt 20",
+    "missing reading",
+    "schedule",
+    "recursive schedule",
+    "AI boundaries and duplicate citation",
+    "ai_page_analysis fact binding",
+    "ai_page_analysis unknown fact",
+    "ai_page_analysis no suggestions",
+    "search_intent fact binding",
+    "search_intent unknown fact",
+    "search_intent no suggestions",
+    "lexical coverage",
+    "width 374",
+    "width 375",
+    "width 376",
+    "HTTP 101",
+    "HTTP 200",
+    "HTTP 204",
+    "HTTP 301",
+    "HTTP 304",
+    "HTTP 401",
+    "HTTP 403",
+    "HTTP 404",
+    "HTTP 407",
+    "HTTP 410",
+    "HTTP 429",
+    "HTTP 500",
+    "HTTP 599",
+    "missing HTTP",
+    "partial graph",
+    "isolated page",
+    "duplicate groups",
+    "fixed and persistent",
+    "authorized references",
+    "first_touch",
+    "last_touch",
+    "linear",
+    "schema Organization absent",
+    "schema Organization present",
+    "schema LocalBusiness absent",
+    "schema LocalBusiness present",
+    "schema Product absent",
+    "schema Product present",
+    "schema Offer absent",
+    "schema Offer present",
+    "schema AggregateRating absent",
+    "schema AggregateRating present",
+    "schema BreadcrumbList absent",
+    "schema BreadcrumbList present",
+    "schema Article absent",
+    "schema Article present",
+    "schema BlogPosting absent",
+    "schema BlogPosting present",
+    "schema VideoObject absent",
+    "schema VideoObject present",
+    "schema Recipe absent",
+    "schema Recipe present",
+    "schema Event absent",
+    "schema Event present",
+    "schema JobPosting absent",
+    "schema JobPosting present",
+    "schema SoftwareApplication absent",
+    "schema SoftwareApplication present",
+    "schema FAQPage absent",
+    "schema FAQPage present",
+    "empty rank_tracking not zero",
+    "empty ga4 not zero",
+    "empty gsc not zero",
+    "empty gsc_queries not zero",
+    "empty keyword_recommendations not zero",
+    "empty ai_mentions not zero",
+    "priority order ctr_opportunities",
+    "no stale advice ctr_opportunities",
+    "priority order ranking_opportunities",
+    "no stale advice ranking_opportunities",
+    "missing history context",
+    "missing reports context",
+    "method changed",
+    "one missing period",
+    "overlap on last day",
+    "adjacent periods describe totals only",
+    "nonmatching sources",
+    "competitor_analysis source URL and term",
+    "competitor_analysis corrected",
+    "competitor_analysis missing comparison page",
+    "content_gaps source URL and term",
+    "content_gaps corrected",
+    "content_gaps missing comparison page",
+    "tied SERP Kyiv",
+    "tied SERP London",
+    "gsc_queries split dimensions",
+    "gsc split dimensions",
+    "image alt",
+    "image alt  alt=\"\"",
+    "image alt  alt=\"Wheel\"",
+    "fragments and repeated named links",
+    "missing link target"
+  ],
+  "verified_modes": {
+    "page_seo": [
+      "page_seo/base"
+    ],
+    "technical_seo": [
+      "technical_seo/base",
+      "technical_seo/site_graph",
+      "technical_seo/url_inventory"
+    ],
+    "metadata": [
+      "metadata/base"
+    ],
+    "content": [
+      "content/base"
+    ],
+    "keyword_recommendations": [
+      "keyword_recommendations/base",
+      "keyword_recommendations/topic"
+    ],
+    "keyword_research": [
+      "keyword_research/base"
+    ],
+    "gsc_queries": [
+      "gsc_queries/base"
+    ],
+    "rank_tracking": [
+      "rank_tracking/base"
+    ],
+    "competitor_analysis": [
+      "competitor_analysis/base",
+      "competitor_analysis/numeric"
+    ],
+    "content_gaps": [
+      "content_gaps/base",
+      "content_gaps/numeric"
+    ],
+    "search_intent": [
+      "search_intent/base",
+      "search_intent/html"
+    ],
+    "ai_page_analysis": [
+      "ai_page_analysis/base"
+    ],
+    "seo_copilot": [
+      "seo_copilot/base"
+    ],
+    "geo_readiness": [
+      "geo_readiness/base"
+    ],
+    "ai_mentions": [
+      "ai_mentions/base"
+    ],
+    "pagespeed": [
+      "pagespeed/base",
+      "pagespeed/lab"
+    ],
+    "mobile": [
+      "mobile/base",
+      "mobile/html"
+    ],
+    "schema": [
+      "schema/base"
+    ],
+    "images": [
+      "images/base"
+    ],
+    "internal_links": [
+      "internal_links/base"
+    ],
+    "cannibalization": [
+      "cannibalization/base"
+    ],
+    "broken_links": [
+      "broken_links/base"
+    ],
+    "indexability": [
+      "indexability/base"
+    ],
+    "robots_sitemap": [
+      "robots_sitemap/base"
+    ],
+    "backlinks": [
+      "backlinks/base"
+    ],
+    "gsc": [
+      "gsc/base",
+      "gsc/native_envelope"
+    ],
+    "ga4": [
+      "ga4/base",
+      "ga4/native_envelope"
+    ],
+    "ctr_opportunities": [
+      "ctr_opportunities/base"
+    ],
+    "ranking_opportunities": [
+      "ranking_opportunities/base"
+    ],
+    "conversion_opportunities": [
+      "conversion_opportunities/base"
+    ],
+    "decline_detection": [
+      "decline_detection/base",
+      "decline_detection/content_daily"
+    ],
+    "growth_opportunities": [
+      "growth_opportunities/base"
+    ],
+    "action_plan": [
+      "action_plan/base"
+    ],
+    "fix_verification": [
+      "fix_verification/base"
+    ],
+    "post_fix_impact": [
+      "post_fix_impact/base"
+    ],
+    "revenue_attribution": [
+      "revenue_attribution/base"
+    ],
+    "history": [
+      "history/base"
+    ],
+    "monitoring": [
+      "monitoring/base",
+      "monitoring/schedule"
+    ],
+    "reports": [
+      "reports/base"
+    ]
+  },
+  "changed": {
+    "src/ServiceWorkbench/Executor.php": {
+      "before": "58f12b3b4f03f2e2dfba29d34aab90d3a6265e1f95c0a97383995eb9c5142ebb",
+      "after": "cfc11766e739719afc82886f80bb8efbbbd84f1d948e73e735d5fc9226390af6"
+    },
+    "src/ServiceWorkbench/RecommendationPolicy.php": {
+      "before": "86e77ac272f60f338b827a2c9cbc8a68a463b0ab9eaeacedc404aec22b19b341",
+      "after": "7cdc3f06557e9bf565f993f1a06f7fc1b3bd3f7d6beefbfd341846371eb32857"
+    },
+    "src/Services/LocalDataProcessors.php": {
+      "before": "04d5f5187fdea2b398e0ecfa608ca2ea9047743cdfc136f4c7e94244bf6474f2",
+      "after": "88d45bc0dac0511cce9b574a58be924f0c4b5666fe8e1449e24e18fff8061f9b"
+    }
+  },
+  "documents": {
+    "docs/SERVICE_RULES_RU.md": "879f88d5d3fa3b7e7f96b7472c82eb4a9853b67a89f08a95474ed63c37695b69",
+    ".github/workflows/service-rules.yml": "024e07eca632bd369d173f3e197dbddc63de2341152249373c9e6914eb3e1312",
+    ".github/workflows/services32.yml": "2249cddc87dbaf22a0b997fb42a9fa4990ab98ea475ea7ff08f8bd1a7ef80f5e",
+    "verification/rules-20261218/acceptance.md": "cd90955d3ba0892cc2ff2bf6028b62bc4f7875054bae34e7ffccd511780e89b6"
+  },
+  "dependencies": {
+    "factor/A01": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/A03": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/A04": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/A05": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/A06": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/A07": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/A08": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/A09": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/A10": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/A11": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/A12": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/A13": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/A23": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/A26": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/A27": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/A28": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/A32": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/A35": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/B01": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/B02": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/B03": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/B04": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/B18": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/B26": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/C01": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php"
+    ],
+    "factor/C02": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php"
+    ],
+    "factor/C03": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php"
+    ],
+    "factor/C04": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php"
+    ],
+    "factor/C05": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php"
+    ],
+    "factor/C06": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php"
+    ],
+    "factor/D05": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/E01": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/E12": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/F01": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/F02": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/F03": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/F04": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/F05": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/F06": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/F07": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/F08": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/F09": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/F10": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/F11": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/F12": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/F13": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/F14": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/F15": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/G20": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/G21": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/H25": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php"
+    ],
+    "factor/H27": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php"
+    ],
+    "factor/H31": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php"
+    ],
+    "factor/I01": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/J15": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/J18": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/K01": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php"
+    ],
+    "factor/K02": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php"
+    ],
+    "factor/K03": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php"
+    ],
+    "factor/K04": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php"
+    ],
+    "factor/K05": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php"
+    ],
+    "factor/K06": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php"
+    ],
+    "factor/K07": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php"
+    ],
+    "factor/K08": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php"
+    ],
+    "factor/N11": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "factor/O11": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php"
+    ],
+    "factor/O13": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php"
+    ],
+    "factor/P01": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/P02": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/P05": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "factor/P07": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "service/action_plan": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "service/ai_mentions": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/ai_page_analysis": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/backlinks": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/RecommendationPolicy.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "service/broken_links": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/competitor_analysis": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/content": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/content_gaps": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/conversion_opportunities": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/ctr_opportunities": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "service/decline_detection": [
+      "src/Services/LocalDataProcessors.php",
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/fix_verification": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/ga4": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/geo_readiness": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/growth_opportunities": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "service/gsc": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/gsc_queries": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/history": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/images": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/indexability": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/internal_links": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/keyword_recommendations": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/metadata": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/mobile": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/monitoring": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/page_seo": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/pagespeed": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/post_fix_impact": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "service/rank_tracking": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/ranking_opportunities": [
+      "src/ServiceWorkbench/Executor.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "service/reports": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/robots_sitemap": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/schema": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/search_intent": [
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "service/technical_seo": [
+      "src/ServiceWorkbench/Executor.php"
+    ]
+  },
+  "added": {
+    "complete_specification": [
+      "action_plan",
+      "ai_mentions",
+      "ai_page_analysis",
+      "broken_links",
+      "competitor_analysis",
+      "content",
+      "content_gaps",
+      "conversion_opportunities",
+      "ctr_opportunities",
+      "fix_verification",
+      "ga4",
+      "geo_readiness",
+      "growth_opportunities",
+      "gsc",
+      "gsc_queries",
+      "history",
+      "images",
+      "indexability",
+      "internal_links",
+      "keyword_recommendations",
+      "metadata",
+      "mobile",
+      "monitoring",
+      "page_seo",
+      "pagespeed",
+      "post_fix_impact",
+      "rank_tracking",
+      "ranking_opportunities",
+      "reports",
+      "robots_sitemap",
+      "schema",
+      "search_intent",
+      "technical_seo"
+    ],
+    "all_branch_oracles": [
+      "action_plan",
+      "ai_mentions",
+      "ai_page_analysis",
+      "broken_links",
+      "content",
+      "conversion_opportunities",
+      "ctr_opportunities",
+      "fix_verification",
+      "ga4",
+      "geo_readiness",
+      "growth_opportunities",
+      "gsc",
+      "gsc_queries",
+      "history",
+      "images",
+      "indexability",
+      "internal_links",
+      "keyword_recommendations",
+      "metadata",
+      "mobile",
+      "monitoring",
+      "page_seo",
+      "post_fix_impact",
+      "rank_tracking",
+      "ranking_opportunities",
+      "reports",
+      "robots_sitemap",
+      "schema",
+      "search_intent",
+      "technical_seo"
+    ],
+    "recommendation_chain": [
+      "action_plan",
+      "ai_mentions",
+      "ai_page_analysis",
+      "broken_links",
+      "competitor_analysis",
+      "content",
+      "content_gaps",
+      "conversion_opportunities",
+      "ctr_opportunities",
+      "fix_verification",
+      "ga4",
+      "geo_readiness",
+      "growth_opportunities",
+      "gsc",
+      "gsc_queries",
+      "history",
+      "images",
+      "indexability",
+      "internal_links",
+      "keyword_recommendations",
+      "metadata",
+      "mobile",
+      "monitoring",
+      "page_seo",
+      "pagespeed",
+      "post_fix_impact",
+      "rank_tracking",
+      "ranking_opportunities",
+      "reports",
+      "robots_sitemap",
+      "schema",
+      "search_intent",
+      "technical_seo"
+    ]
+  }
+}

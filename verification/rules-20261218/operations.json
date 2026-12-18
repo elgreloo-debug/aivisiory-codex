@@ -1,0 +1,135 @@
+{
+  "scope": "Local disposable CI and one 300s PHP profile. No production SLA or external delivery.",
+  "reviewer": "Codex technical review",
+  "ci": {
+    "worker": {
+      "conclusion": "success",
+      "headSha": "9fb9db192b0f156093acff7ff9277704f4d68964",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50354111984"
+    },
+    "wallet": {
+      "conclusion": "success",
+      "headSha": "280ccee806ce8519481d602e6430887b85c6e0d3",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50354867450"
+    },
+    "alerts": {
+      "conclusion": "success",
+      "headSha": "280ccee806ce8519481d602e6430887b85c6e0d3",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50354781248"
+    },
+    "services": {
+      "conclusion": "success",
+      "headSha": "10ab516889aae6b6e3db6282ef9a02a97781494a",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50361965989"
+    }
+  },
+  "checks": {
+    "worker": {
+      "kill": 13,
+      "oom": 13,
+      "cpu": 1,
+      "memory_mib": 256,
+      "scratch_mib": 8,
+      "invalid_attestations_rejected": 5
+    },
+    "wallet": {
+      "mysql": 8,
+      "network": 8
+    },
+    "alerts": {
+      "disk": 15,
+      "storage": 15,
+      "web_temp": 39,
+      "schedule": 29,
+      "deadline": 12,
+      "review": 8,
+      "seo": 13,
+      "isolated_full_tmpfs": 21,
+      "queue_races": [
+        47,
+        99,
+        63
+      ],
+      "rename_rotation_redaction_recovery": true
+    },
+    "services": {
+      "variants": 51,
+      "persistence": 153,
+      "timeouts": 51,
+      "memory_failures": 51
+    }
+  },
+  "soak": {
+    "seconds": 300.082537415,
+    "cycles": 3004,
+    "cases": 51,
+    "executions": 153204,
+    "peak_bytes": 14680064,
+    "samples_bytes": [
+      8388608,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064
+    ],
+    "slowest_seconds": 0.186100916
+  },
+  "general": {
+    "resilience:faults": {
+      "tests/integration/container_worker_recovery_20261115.php": "eff55e5cd1601d1103108c3def28b6ab240a780a0b8ab08f133522d1116a0f1a",
+      "tests/integration/db_fault_wallet_20261115.php": "253121f28c0cdb3d6589dbe2bac6117577b864be0aafdfa5314f92b5582da79d",
+      "tests/integration/wallet_disconnect.php": "c430fc395fe20b77bf448eb4d91814c56f4e3ec73b7e7985581753e4c4c2d4f4",
+      ".github/workflows/container-worker-recovery.yml": "7e2a5b378abb75ea4102784de624839c17a035e5c43ee7b24a8d1384be8578f9",
+      ".github/workflows/wallet-recovery.yml": "1712d14ac4a8f9ae292f3c70422bea276462932694a37acac6d717049482a70f",
+      "src/Finance/WalletReservationRepository.php": "ceea6f1ef3b9635175515dfcb4608fae1f0ec5d73ba04a83e33f4e09519bcee4",
+      "src/Services/OfflineJobQueue.php": "0dddec60c6a13bc5d260fb485abd58fb27fefa99e4199876107ca6ac559bf6f9"
+    },
+    "resilience:soak": {
+      "verification/resilience-20261218/soak.php": "a9efee1594003eb3412cdb2e1a2fa8e3adde6cd65d639b072850780c8a153180",
+      "verification/resilience-20261218/review.json": "8596a867e6705335ea68428a7da4316ccbc5a22dd3b4600201428f74758da2da",
+      "src/ServiceWorkbench/Executor.php": "cfc11766e739719afc82886f80bb8efbbbd84f1d948e73e735d5fc9226390af6",
+      "src/ServiceWorkbench/ServiceInputProtocol.php": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+      "src/ServiceWorkbench/ReportBudget.php": "74d52088eff8365f5419a989e613d49584858511062b2fc23e772330bd59fdae",
+      "tests/fixtures/service_inputs_v276.json": "93f20a2ca5f47ced161174527d5eb30cb75db9c2262bbe2bc6660b4a7ba15352",
+      "tests/support/ServiceCases32.php": "c64cd98f6075cd230cf5bbd68a567c5633b4a20d4a6eb91aee26ef51cab06a39",
+      "tests/integration/service_resilience32.php": "e1043c1629ed528be8cc2b7adafa30f310bc4d069812b4a780f0c1a4c0494cd3",
+      "tests/integration/container_worker_recovery_20261115.php": "eff55e5cd1601d1103108c3def28b6ab240a780a0b8ab08f133522d1116a0f1a",
+      ".github/workflows/container-worker-recovery.yml": "7e2a5b378abb75ea4102784de624839c17a035e5c43ee7b24a8d1384be8578f9",
+      "src/ServiceWorkbench/RecommendationPolicy.php": "7cdc3f06557e9bf565f993f1a06f7fc1b3bd3f7d6beefbfd341846371eb32857",
+      "src/Services/LocalDataProcessors.php": "88d45bc0dac0511cce9b574a58be924f0c4b5666fe8e1449e24e18fff8061f9b",
+      "verification/rules-20261218/review.json": "26b546a834f4453548a120f4fd244bbd7037521098450b0de98789eae9995dca"
+    },
+    "resilience:observability": {
+      ".github/workflows/queue-alerts.yml": "02cc8ea11bd89f9aa7227c625261f35c132174d8a7009fa4c7a31e567429699e",
+      "src/Operations/AlertSpool.php": "e9096dd18cd621dc0c9b791e495472595dc60c9fc231508e83a834c1be5259cd",
+      "src/Services/QueueHealth.php": "60f660de3c5e9db68374acaebb678337d546e4e834b3f349be05069177d8ae69",
+      "src/Operations/DiskHealth.php": "5e6b4925672f349f88dcf51441770fed2a217dedfa3f8f364929c18154dd2fc5",
+      "src/Operations/StorageAlert.php": "e7bf4ab9c1eabd01819d4790ed1e50e6b52f7c52d75f52a9d9fc012c53416732",
+      "src/Operations/WebTemporaryStorageHealth.php": "040792fc994a20a24a552d670efef7e2f33dd99dd3608caa774112f27b0ec604",
+      "src/Operations/ScheduleHealth.php": "deebb975500296f09e3dd99c58b911e74cc42a026d3ffd33f2c566188899e9af",
+      "scripts/operations_schedule.php": "02ce6584a1e457743de07762ff4ca84ba6e9e1eed5337bd725bb1a0a58a381bc",
+      "scripts/operations_health.php": "36d7d6a45fb841dc15987981546f78f0421e762104503e170f4b6c4acf763a5b",
+      "scripts/web_storage_health.php": "3e4fb0ed16c06a625ba2690fee55727fcc0d15bca57d33e064793914ed7c03ed",
+      "src/Services/ProcessDeadline.php": "32218257425c1f45183ab92fc8784e8ca90d5db2e77fafd1a5bc9327598b83d8",
+      "tests/queue_alert_integrity.php": "ec32dd662886eb246d3c7179324150a772893dcea3d9c7ca715ffc880f679aa6",
+      "tests/disk_health_20261115.php": "4b53ad773e3984e4066d8fa03be023e3c6c14df8d0b05ddfb82fdbab771ccda9",
+      "tests/storage_alert_20261116.php": "6f7e2685da0b5308ad7d885197719004690615f64eab42ba4218427e2d6261f4",
+      "tests/web_temporary_storage_health_20261116.php": "63f55c1733576332885aa936a8909371cc28614816ce1df0e3402fcd2fae865c",
+      "tests/schedule_health_20261115.php": "693d98fb3abeec7f73ca631510b45d6bc73576a7a767a357bb2ed056860b9e5c",
+      "tests/process_deadline_health_20261115.php": "22d27b74c2ba6f9eca9a5a5255b60028e4a782e391981ffbf7342764389187c1",
+      "tests/integration/queue_health_review_20261115.php": "0be92d4510833bf5ace75499bc8cb287dc0f2a122d3bc7728a03c9cef2a17a5c",
+      "tests/integration/queue_health_seo_20261115.php": "a4e4ca2c6013b04e4a5ba01a376434866b7804a5da30c7802873940a40d07ad6",
+      "tests/integration/project_queue_limits_20261113.php": "101c6c73e47636d54cd5c03d8d9f22530186b6954eb84de63dac8e7200acf470",
+      "tests/integration/shared_queue_budget_20261115.php": "43ad109fdc1952e2db20d1bfe7ff3036de58ae2cdd880c213b84582dab114dbe",
+      "tests/integration/queue_selection_contention_20261115.php": "db9ac5118cb9238d7e6ecd52bdaaf949917063eb590816ea2437762f9f128306",
+      "tests/storage_alert_faults_20261116.php": "51dc139e7c352d579aaa3376c298f527152e55aabac6d9b652b4b87a2816ceab"
+    }
+  },
+  "previous": "verification/resilience-20261218/operations.json"
+}

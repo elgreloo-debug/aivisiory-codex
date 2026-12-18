@@ -1,5 +1,5 @@
 {
-  "version": "local-acceptance-overlay-20261218-v20",
+  "version": "local-acceptance-overlay-20261218-v21",
   "baseline": "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json",
   "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
   "overrides": {
@@ -108,7 +108,7 @@
     "resilience:soak": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/resilience-20261218/operations.json",
+      "evidence": "verification/rules-20261218/operations.json",
       "next_action": "Повторить при изменении профиля или исходников. Рабочий сервер и внешние оповещения проверяются отдельно.",
       "previous_evidence": "docs/EXECUTION_QUEUE_RU.md; verification/pilot-apache-sustained-2026-11-16/receipt.json"
     },

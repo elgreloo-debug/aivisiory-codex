@@ -1,11 +1,11 @@
 {
   "object": "service/conversion_opportunities",
-  "sha": "cdd8377bd2cb4cd79626a95550cabb7eb167e30d",
+  "sha": "032f62718b5a4ec29607c977cf942d65827e0af6",
   "reviewer": "Codex technical review, no human attestation",
   "ci": {
     "status": "PASS",
-    "sha": "cdd8377bd2cb4cd79626a95550cabb7eb167e30d",
-    "evidence": "verification/resilience-20261218/review.json"
+    "sha": "032f62718b5a4ec29607c977cf942d65827e0af6",
+    "evidence": "verification/rules-20261218/review.json"
   },
   "sources": {
     "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
@@ -17,17 +17,22 @@
     "src/Security.php": "6796cfb1d24f05f6bd34e036902d75b6a4f3c0a4f6968a7cd6fb8080fadc87b5",
     "src/ServiceWorkbench/Analyses.php": "68ebd9390a31d5b055f652e426dc489a3c5e36053ea7f0552a1feea828b8bf08",
     "src/ServiceWorkbench/Catalog.php": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
-    "src/ServiceWorkbench/Executor.php": "58f12b3b4f03f2e2dfba29d34aab90d3a6265e1f95c0a97383995eb9c5142ebb",
+    "src/ServiceWorkbench/Executor.php": "cfc11766e739719afc82886f80bb8efbbbd84f1d948e73e735d5fc9226390af6",
+    "src/ServiceWorkbench/GrowthPresentation.php": "ca6a104b6edaf9a20249a32b54caf19f0eddc29960093a12fc95d6b87afc5a47",
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
     "src/ServiceWorkbench/JobBridge.php": "cb411f0daeb08c907a89efe31f1a8161691961ea805551a948d47dfff28e72d4",
     "src/ServiceWorkbench/NativeImport.php": "c4d98535b7d82f2e6f8e4d43726e6032fc57d9b698b4e818ed0634024b3a57b3",
+    "src/ServiceWorkbench/Pdf.php": "bb31b117931250b04294338038948855115fca1aaf6f1d642c1ea34a967c9ad7",
     "src/ServiceWorkbench/PilotLimits.php": "f212c5a0929ee759bfbfc3c0f4ef60729659817397377b75a956ebc6d3815bf2",
+    "src/ServiceWorkbench/RecommendationPolicy.php": "7cdc3f06557e9bf565f993f1a06f7fc1b3bd3f7d6beefbfd341846371eb32857",
     "src/ServiceWorkbench/ReportBudget.php": "74d52088eff8365f5419a989e613d49584858511062b2fc23e772330bd59fdae",
     "src/ServiceWorkbench/ServiceBranchContracts.php": "68b88c4a0c347d2adc6e7bca5d2ccb5498492f2564a5f0e168bd379eab2b08e2",
     "src/ServiceWorkbench/ServiceInputProtocol.php": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
     "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
+    "src/ServiceWorkbench/View.php": "0f73a07ddffaf3d4cbfda7e3d3295d522bf98ba5511735c4b1b9a5c1c1be51c7",
     "src/Services/JobSupervisor.php": "6fcdab05f208c2baca4fa112320d3cbfd757bb16ce69cdaacce1e37161e1155d",
     "src/Services/LocalAdditionalProcessors.php": "406adf3805865567e0fca3941687812e24da4c31a91152cf73d087473ec82aac",
+    "src/Services/LocalDataProcessors.php": "88d45bc0dac0511cce9b574a58be924f0c4b5666fe8e1449e24e18fff8061f9b",
     "src/Services/MySqlOfflineJobRepository.php": "ca14f6004ca635b702c22fe5b40d65129535ba543877b1daaeca8c0e06b4b383",
     "src/Services/OfflineJobCancellation.php": "0d4ccc20e2b6b345d96ee67d09626aae08e1aef469595c5949355a6646a3eb5b",
     "src/Services/OfflineJobLifecycle.php": "b37181329e5c9a687223231c060d7e10dd7fd66b01e808b0c77e4ed00781119d",
@@ -44,9 +49,12 @@
     "tests/integration/service_resilience32.php": "e1043c1629ed528be8cc2b7adafa30f310bc4d069812b4a780f0c1a4c0494cd3",
     "tests/queue_report_metric32.php": "c241ec98564427f0fdfc7674583b9d105526a9f74091d88cc45d308811d8fd0f",
     "tests/service_adverse_v517.php": "f3e937478c64cdc2f82f4df10f92f4d55fda05ff793c877034c109ef8947a7dd",
+    "tests/service_advice32.php": "13b3c8ac9f62adc49df1c83f07af3e4b8cfb888acca6226f65bcb27a334a8294",
+    "tests/service_calculations32.php": "81fad8e44cc7649a5dccb88b26ce00a51a99e7c588ef2f8307682eb27b2b1700",
     "tests/service_cases32.php": "bd52bf0fc929680b979916ad529a5feb9f21c56dc97d0bcce8304dfaad26b528",
     "tests/service_oracles32.php": "8195a8f9f71d5d38e56538b7d9f540637f6b0b422caef156bfefa4abc461b445",
     "tests/service_semantics_v516.php": "57ff2dfd25317ffa1fa25c79af9b890a3a7f24a4712e74f227f059f7b08368cb",
+    "tests/service_signal_regression.php": "1ac292bee382c05fb872bc7dde893fb4610a8e6d579aeea0efe60aa5030e4d1b",
     "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5",
     "tests/support/ServiceCases32.php": "c64cd98f6075cd230cf5bbd68a567c5633b4a20d4a6eb91aee26ef51cab06a39",
     "tests/test_offline_job_queue_v348.php": "1ac21f705d4a2b2b9a869481e65a2618b8433dbabf1321e3c2a6bf68f5a532a9"
@@ -59,7 +67,10 @@
     "verification/resilience-20261218/review.json": "8596a867e6705335ea68428a7da4316ccbc5a22dd3b4600201428f74758da2da",
     "verification/resilience-20261218/acceptance.md": "f4bcd9f19891f4c3d12168300e963015a2a9246711eb36a64d7f795160f5f0be",
     "verification/resilience-20261218/boundaries.php": "e9591a2b849213f639f88c5a86fcdc8c27941861f2a73eed094bb70f8b2939fc",
-    "verification/resilience-20261218/boundaries.txt": "62a50cb1f57843190e0f4e924e6fa429ae21b13e3cc93a7b551df0b99e75a988"
+    "verification/resilience-20261218/boundaries.txt": "62a50cb1f57843190e0f4e924e6fa429ae21b13e3cc93a7b551df0b99e75a988",
+    "docs/SERVICE_RULES_RU.md": "879f88d5d3fa3b7e7f96b7472c82eb4a9853b67a89f08a95474ed63c37695b69",
+    "verification/rules-20261218/acceptance.md": "cd90955d3ba0892cc2ff2bf6028b62bc4f7875054bae34e7ffccd511780e89b6",
+    "verification/rules-20261218/review.json": "26b546a834f4453548a120f4fd244bbd7037521098450b0de98789eae9995dca"
   },
   "gates": {
     "persistence_and_access": {
@@ -77,6 +88,18 @@
     "repeat_cancel_retry": {
       "status": "PASS",
       "evidence": "verification/resilience-20261218/review.json"
+    },
+    "complete_specification": {
+      "status": "PASS",
+      "evidence": "verification/rules-20261218/review.json"
+    },
+    "all_branch_oracles": {
+      "status": "PASS",
+      "evidence": "verification/rules-20261218/review.json"
+    },
+    "recommendation_chain": {
+      "status": "PASS",
+      "evidence": "verification/rules-20261218/review.json"
     }
   }
 }

@@ -20,7 +20,8 @@
     "verification/p0-20261218/review.json": "c7cc40f688c6fdf9d4f9487566cc94fa5a28ad1755ae469f3e673db86a4db9cc",
     "verification/job-id-20261218/review.json": "af8c5096e080268377eccb7ce8545c89c81bf1fc85cfe9a91dbc6c99bd624919",
     "verification/local-pack-20261218/review.json": "efad374131a70d6a8cfc6432577e77a89e646876b62db93f7eda6e116cdd6420",
-    "verification/pdf-review-20261218/review.json": "5dfedf748c5dbe09e13dd9024c480c0265af3c595171b8bc3efe5132e59d8d18"
+    "verification/pdf-review-20261218/review.json": "5dfedf748c5dbe09e13dd9024c480c0265af3c595171b8bc3efe5132e59d8d18",
+    "verification/rules-20261218/review.json": "26b546a834f4453548a120f4fd244bbd7037521098450b0de98789eae9995dca"
   },
   "sources": {
     ".github/workflows/offline-audit-regression.yml": "ffc7f0e73725790878d7d919566072c74f15a1a4c0191700feaae75f1fb674e3",
@@ -42,7 +43,7 @@
     "src/ServiceWorkbench/DeclineObservations.php": "ad8f0bec2adc9e9c31be1533f97e9242af48317c5167e93b904d71b9ec042779",
     "src/ServiceWorkbench/DeclinePdfSections.php": "6cbee0e0864ae53d918ad6feee040bd97e93b0d3d295f0fb6087bc99b05eba20",
     "src/ServiceWorkbench/DeclineRecommendations.php": "ba63953398f0a75e761c62acbaa809c721432e57bb1d001b4b75754274dfe614",
-    "src/ServiceWorkbench/Executor.php": "58f12b3b4f03f2e2dfba29d34aab90d3a6265e1f95c0a97383995eb9c5142ebb",
+    "src/ServiceWorkbench/Executor.php": "cfc11766e739719afc82886f80bb8efbbbd84f1d948e73e735d5fc9226390af6",
     "src/ServiceWorkbench/ImportedNextChecks.php": "36b981a11aafa5c290f05c4dcf66e4fe396e3b20b17334884f4fa36d4c97f02c",
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
     "src/ServiceWorkbench/MetricText.php": "305c37454c6d92a830772667e3686e25e80a973b76e2d95e9df5e6023af257a8",
@@ -51,14 +52,14 @@
     "src/ServiceWorkbench/PdfPagination.php": "7dd7b6fb04d4d355da274f6834001531b2759c685c8c50f62923f5d29a5c306d",
     "src/ServiceWorkbench/PdfText.php": "4fb577fe6d1b4ec7807d014b967bff92fe28745a28fdfb10693dfaa21d2825b1",
     "src/ServiceWorkbench/PdfUnicodeFont.php": "19f0bc91648bf185bb4d7522eb6022aa05763eae4af47250da276d7ca2bb2bbc",
-    "src/ServiceWorkbench/RecommendationPolicy.php": "86e77ac272f60f338b827a2c9cbc8a68a463b0ab9eaeacedc404aec22b19b341",
+    "src/ServiceWorkbench/RecommendationPolicy.php": "7cdc3f06557e9bf565f993f1a06f7fc1b3bd3f7d6beefbfd341846371eb32857",
     "src/ServiceWorkbench/ReportBudget.php": "74d52088eff8365f5419a989e613d49584858511062b2fc23e772330bd59fdae",
     "src/ServiceWorkbench/ServiceInputProtocol.php": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
     "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
     "src/ServiceWorkbench/SupplementalEvidence.php": "25e84777d6cb4e6ca235b0fa9c97a9546fb0e628a9eb0179f15f085adbd65ccc",
     "src/ServiceWorkbench/SustainedDecline.php": "d6c83255e5924b3b83afe6d38e575c3878a4dbf5e80403e4d20879b0f5b546c8",
     "src/ServiceWorkbench/View.php": "0f73a07ddffaf3d4cbfda7e3d3295d522bf98ba5511735c4b1b9a5c1c1be51c7",
-    "src/Services/LocalDataProcessors.php": "04d5f5187fdea2b398e0ecfa608ca2ea9047743cdfc136f4c7e94244bf6474f2",
+    "src/Services/LocalDataProcessors.php": "88d45bc0dac0511cce9b574a58be924f0c4b5666fe8e1449e24e18fff8061f9b",
     "tests/decline_content_daily_oracles.php": "fa50b41bc23b06247de95371c1b86de5f1887c30cd647041f4573cb548df4515",
     "tests/decline_content_quality_20261115.php": "cff80fdff18ca4c0cfd9620738ce58f38154191f68042c3a11ee11f8dfaf62c7",
     "tests/decline_daily_decrease.php": "8465889886f90cf6fe83e105f3687839844f14349f2c21dfa934ea7871b2d7ff",
@@ -86,12 +87,12 @@
     "public/assets/js/session-tabs.js": "939967fc187d897777d476e445cf7e373a1e688c25532b3ebf8c08c8ae399eda",
     "src/ServiceWorkbench/ComparisonPresentation.php": "c2bb8f21c151f9107e6d807749a12a2335e4cdb1167fb90383ebacf30ef742f6"
   },
-  "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+  "sha": "032f62718b5a4ec29607c977cf942d65827e0af6",
   "reviewer": "Codex (technical review, no human attestation)",
   "ci": {
-    "sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+    "sha": "032f62718b5a4ec29607c977cf942d65827e0af6",
     "status": "PASS",
-    "evidence": "verification/pdf-review-20261218/review.json"
+    "evidence": "verification/rules-20261218/review.json"
   },
   "gates": {
     "specification": {
