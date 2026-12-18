@@ -15784,9 +15784,9 @@
   },
   {
     "service_id": "backlinks",
-    "contract_version": "service-io-v507-static",
-    "schema_state": "STATIC_INPUT_BRANCH_MAP_NOT_EXECUTED",
-    "runtime_executor_version": "service-workbench-v281",
+    "contract_version": "backlinks-local-20261218",
+    "schema_state": "LOCAL_OBSERVATIONS_WITH_OPTIONAL_HISTORY_AND_PUBLICATIONS",
+    "runtime_executor_version": "backlinks-snapshot-20261218",
     "registry": {
       "id": "backlinks",
       "title_ru": "Backlinks",
@@ -15882,7 +15882,8 @@
         "target_url": {
           "type": "string",
           "format": "uri",
-          "maxLength": 2048
+          "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://",
+          "x-maxUtf8Bytes": 2048
         },
         "rows": {
           "type": "array",
@@ -15892,12 +15893,14 @@
               "source_url": {
                 "type": "string",
                 "format": "uri",
-                "maxLength": 2048
+                "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://",
+                "x-maxUtf8Bytes": 2048
               },
               "target_url": {
                 "type": "string",
                 "format": "uri",
-                "maxLength": 2048
+                "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://",
+                "x-maxUtf8Bytes": 2048
               },
               "anchor": {
                 "type": [
@@ -15909,12 +15912,18 @@
                 "description": "Known anchor text, max500 UTF-8 bytes. Missing/null is unknown; explicit whitespace-only text is empty."
               },
               "source_topic": {
-                "type": ["string", "null"],
+                "type": [
+                  "string",
+                  "null"
+                ],
                 "x-maxUtf8Bytes": 120,
                 "description": "Optional user-declared source page topic for exact label comparison in F03."
               },
               "target_topic": {
-                "type": ["string", "null"],
+                "type": [
+                  "string",
+                  "null"
+                ],
                 "x-maxUtf8Bytes": 120,
                 "description": "Optional target page topic in the same vocabulary. Must agree across rows. Blank or missing labels are unknown."
               },
@@ -15937,9 +15946,315 @@
         },
         "link_history": {
           "type": "object",
-          "required": ["scope","complete","previous"],
-          "description": "Optional JSON comparison. Each previous and optional baseline snapshot requires observed_at, target_url, rows, scope and complete. See docs/BACKLINK_HISTORY_RU.md.",
-          "properties": {"scope":{"type":"string"},"complete":{"type":"boolean"},"previous":{"type":"object"},"baseline":{"type":"object"}}
+          "required": [
+            "scope",
+            "complete",
+            "previous"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "scope": {
+              "type": "string",
+              "minLength": 1,
+              "x-maxUtf8Bytes": 120
+            },
+            "complete": {
+              "type": "boolean"
+            },
+            "previous": {
+              "type": "object",
+              "required": [
+                "scope",
+                "complete",
+                "observed_at",
+                "target_url",
+                "rows"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "scope": {
+                  "type": "string",
+                  "minLength": 1,
+                  "x-maxUtf8Bytes": 120
+                },
+                "complete": {
+                  "type": "boolean"
+                },
+                "observed_at": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+                  "format": "date-time"
+                },
+                "target_url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://",
+                  "x-maxUtf8Bytes": 2048
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "source_url": {
+                        "type": "string",
+                        "format": "uri",
+                        "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://",
+                        "x-maxUtf8Bytes": 2048
+                      },
+                      "target_url": {
+                        "type": "string",
+                        "format": "uri",
+                        "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://",
+                        "x-maxUtf8Bytes": 2048
+                      },
+                      "anchor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 500,
+                        "x-maxUtf8Bytes": 500,
+                        "description": "Known anchor text, max500 UTF-8 bytes. Missing/null is unknown; explicit whitespace-only text is empty."
+                      },
+                      "source_topic": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "x-maxUtf8Bytes": 120,
+                        "description": "Optional user-declared source page topic for exact label comparison in F03."
+                      },
+                      "target_topic": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "x-maxUtf8Bytes": 120,
+                        "description": "Optional target page topic in the same vocabulary. Must agree across rows. Blank or missing labels are unknown."
+                      },
+                      "nofollow": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ],
+                        "description": "Only explicit true/false classifies the supplied relation; missing/null is unknown, not follow."
+                      }
+                    },
+                    "required": [
+                      "source_url",
+                      "target_url"
+                    ],
+                    "additionalProperties": true,
+                    "additionalPropertiesNote": "Current PHP row validators accept unknown keys; consumers may ignore them. This is not an allowlist or exact rejection contract."
+                  },
+                  "maxItems": 1000
+                }
+              }
+            },
+            "baseline": {
+              "type": "object",
+              "required": [
+                "scope",
+                "complete",
+                "observed_at",
+                "target_url",
+                "rows"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "scope": {
+                  "type": "string",
+                  "minLength": 1,
+                  "x-maxUtf8Bytes": 120
+                },
+                "complete": {
+                  "type": "boolean"
+                },
+                "observed_at": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+                  "format": "date-time"
+                },
+                "target_url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://",
+                  "x-maxUtf8Bytes": 2048
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "source_url": {
+                        "type": "string",
+                        "format": "uri",
+                        "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://",
+                        "x-maxUtf8Bytes": 2048
+                      },
+                      "target_url": {
+                        "type": "string",
+                        "format": "uri",
+                        "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://",
+                        "x-maxUtf8Bytes": 2048
+                      },
+                      "anchor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 500,
+                        "x-maxUtf8Bytes": 500,
+                        "description": "Known anchor text, max500 UTF-8 bytes. Missing/null is unknown; explicit whitespace-only text is empty."
+                      },
+                      "source_topic": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "x-maxUtf8Bytes": 120,
+                        "description": "Optional user-declared source page topic for exact label comparison in F03."
+                      },
+                      "target_topic": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "x-maxUtf8Bytes": 120,
+                        "description": "Optional target page topic in the same vocabulary. Must agree across rows. Blank or missing labels are unknown."
+                      },
+                      "nofollow": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ],
+                        "description": "Only explicit true/false classifies the supplied relation; missing/null is unknown, not follow."
+                      }
+                    },
+                    "required": [
+                      "source_url",
+                      "target_url"
+                    ],
+                    "additionalProperties": true,
+                    "additionalPropertiesNote": "Current PHP row validators accept unknown keys; consumers may ignore them. This is not an allowlist or exact rejection contract."
+                  },
+                  "maxItems": 1000
+                }
+              }
+            }
+          }
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "x-maxUtf8Bytes": 120
+        },
+        "sampled": {
+          "type": "boolean"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "_input_origin": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "USER_IMPORTED",
+            null
+          ]
+        },
+        "_source_context": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "complete": {
+              "type": "boolean"
+            },
+            "sampled": {
+              "type": "boolean"
+            }
+          }
+        },
+        "publications": {
+          "type": "object",
+          "required": [
+            "brand",
+            "pages"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "brand": {
+              "type": "string",
+              "minLength": 1,
+              "x-maxUtf8Bytes": 120
+            },
+            "competitor_url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri",
+              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://",
+              "x-maxUtf8Bytes": 2048
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100,
+              "items": {
+                "type": "object",
+                "required": [
+                  "source_url",
+                  "excerpt"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://",
+                    "x-maxUtf8Bytes": 2048
+                  },
+                  "excerpt": {
+                    "x-maxUtf8Bytes": 1000,
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "editorial": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "author": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "x-maxUtf8Bytes": 120
+                  },
+                  "target_link": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "competitor_link": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
         }
       },
       "required": [
@@ -15971,7 +16286,10 @@
       "required": [
         "version",
         "service",
+        "parent_service",
         "project_id",
+        "url",
+        "scope",
         "source",
         "input_provenance",
         "status",
@@ -15983,37 +16301,81 @@
         "recommendations",
         "detail",
         "billing_status",
-        "limits"
+        "limits",
+        "billing"
       ]
     },
     "service_specific_detail_output_schema": {
-      "type": "object",
-      "properties": {
-        "observed_at": {
-          "type": "string"
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "reason"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "type": "string"
+            }
+          }
         },
-        "target_url": {
-          "type": "string"
-        },
-        "links": {
-          "type": "array"
-        },
-        "metrics": {
-          "type": "object"
-        },
-        "method": {
-          "type": "string"
+        {
+          "type": "object",
+          "properties": {
+            "observed_at": {
+              "type": "string"
+            },
+            "target_url": {
+              "type": "string"
+            },
+            "links": {
+              "type": "array",
+              "maxItems": 1000,
+              "items": {
+                "type": "object",
+                "required": [
+                  "source_url",
+                  "target_url",
+                  "anchor",
+                  "nofollow",
+                  "anchor_status",
+                  "relation_status"
+                ]
+              }
+            },
+            "metrics": {
+              "type": "object"
+            },
+            "method": {
+              "type": "string"
+            },
+            "backlink_scope": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ]
+            },
+            "dataset_factor_observations": {
+              "type": "object"
+            },
+            "dataset_factor_counts": {
+              "type": "object"
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "observed_at",
+            "target_url",
+            "links",
+            "metrics",
+            "method",
+            "backlink_scope"
+          ],
+          "additionalProperties": true
         }
-      },
-      "required": [
-        "observed_at",
-        "target_url",
-        "links",
-        "metrics",
-        "method"
-      ],
-      "additionalProperties": true,
-      "schema_state": "CODE_DERIVED_TOP_LEVEL_DETAIL_KEYS; NESTED_MEMBER_RULES_REQUIRE_DEEP_REVIEW_AND_ACCEPTANCE"
+      ]
     },
     "failure_shape": {
       "validation": {
@@ -16035,21 +16397,22 @@
         "retry": "No automatic paid retry."
       },
       "output_limit": {
-        "condition": "report_json > 524288 bytes",
+        "condition": "local report_json > 4194304 bytes",
         "action": "reject before persistence"
       }
     },
     "source_provenance": {
-      "local": "USER_SUPPLIED_HTML or USER_SUPPLIED_DATA",
+      "local": "USER_SUPPLIED_DATA",
       "imported": "USER_IMPORTED when uploaded in Service Workbench; not independently verified",
       "fixture": "DEMO only and must not be interpreted as real measurements",
       "provider": "blocked until separate owner approval"
     },
     "bounded_processing": {
       "request_bytes": 1048576,
-      "saved_report_bytes": 524288,
+      "saved_report_bytes": 4194304,
       "reports_per_user_per_10_minutes": 60,
-      "idempotency": "request_key + canonical input digest"
+      "idempotency": "request_key + canonical input digest",
+      "worker_result_bytes": 4194304
     },
     "output_example": {
       "service": "backlinks",
@@ -16079,9 +16442,9 @@
       "type": "object",
       "properties": {},
       "required": [],
-      "additionalProperties": true,
-      "result": "NEEDS_DATA or NEEDS_CONNECTION; no analysis performed",
-      "acceptance_status": "NOT_RUN"
+      "additionalProperties": false,
+      "result": "NEEDS_CONNECTION",
+      "acceptance_status": "LOCAL_TEST"
     },
     "runtime_context_schema": {
       "type": "object",
@@ -16089,8 +16452,8 @@
       "required": [],
       "schema_state": "NO_EXTRA_CONTEXT_REQUIREMENT_IDENTIFIED_STATICALLY"
     },
-    "runtime_input_schema_ref": "config/service_io_contracts_v507.json#/service_id=backlinks/workspace_data_schema",
-    "runtime_output_schema_ref": "config/service_io_contracts_v507.json#/service_id=backlinks/service_specific_detail_output_schema",
+    "runtime_input_schema_ref": "config/service_io_contracts_v511.json#/service_id=backlinks/workspace_data_schema",
+    "runtime_output_schema_ref": "config/service_io_contracts_v511.json#/service_id=backlinks/service_result_envelope_schema",
     "service_result_envelope_schema": {
       "type": "object",
       "required": [
@@ -16111,11 +16474,12 @@
         "recommendations",
         "detail",
         "billing_status",
-        "limits"
+        "limits",
+        "billing"
       ],
       "properties": {
         "version": {
-          "type": "string"
+          "const": "backlinks-snapshot-20261218"
         },
         "service": {
           "const": "backlinks"
@@ -16135,14 +16499,13 @@
           "format": "uri"
         },
         "scope": {
-          "type": "string",
-          "enum": [
-            "SELECTED_SUPPLIED_PAGE",
-            "SUPPLIED_DATASET"
-          ]
+          "const": "SUPPLIED_DATASET"
         },
         "source": {
-          "type": "string"
+          "enum": [
+            "USER_SUPPLIED_DATA",
+            "USER_IMPORTED"
+          ]
         },
         "input_provenance": {
           "type": "object",
@@ -16166,8 +16529,11 @@
           "additionalPropertiesNote": "Current PHP row validators accept unknown keys; consumers may ignore them. This is not an allowlist or exact rejection contract."
         },
         "status": {
-          "type": "string",
-          "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+          "enum": [
+            "PARTIAL",
+            "NEEDS_CONNECTION",
+            "NEEDS_DATA"
+          ]
         },
         "observed_at": {
           "type": "string",
@@ -16180,155 +16546,191 @@
           "format": "date-time"
         },
         "metric_provenance": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "object",
-            "properties": {
-              "value": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": [
+                      "number",
+                      "integer",
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "unit": {
+                    "type": "string"
+                  },
+                  "currency": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "period": {
+                    "type": "object"
+                  },
+                  "reliability": {
+                    "type": "string"
+                  },
+                  "analyzed_at": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "value",
+                  "unit",
+                  "currency",
+                  "source",
+                  "period",
+                  "reliability",
+                  "analyzed_at"
+                ],
+                "additionalProperties": true,
+                "additionalPropertiesNote": "Current PHP row validators accept unknown keys; consumers may ignore them. This is not an allowlist or exact rejection contract."
+              }
+            },
+            {
+              "type": "array",
+              "maxItems": 0
+            }
+          ]
+        },
+        "metrics": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": {
                 "type": [
                   "number",
                   "integer",
                   "boolean",
                   "null"
                 ]
-              },
-              "unit": {
-                "type": "string"
-              },
-              "currency": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "source": {
-                "type": "string"
-              },
-              "period": {
-                "type": "object"
-              },
-              "reliability": {
-                "type": "string"
-              },
-              "analyzed_at": {
-                "type": "string",
-                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
-                "format": "date-time"
               }
             },
-            "required": [
-              "value",
-              "unit",
-              "currency",
-              "source",
-              "period",
-              "reliability",
-              "analyzed_at"
-            ],
-            "additionalProperties": true,
-            "additionalPropertiesNote": "Current PHP row validators accept unknown keys; consumers may ignore them. This is not an allowlist or exact rejection contract."
-          }
-        },
-        "metrics": {
-          "type": "object",
-          "additionalProperties": {
-            "type": [
-              "number",
-              "integer",
-              "boolean",
-              "null"
-            ]
-          }
+            {
+              "type": "array",
+              "maxItems": 0
+            }
+          ]
         },
         "checks": {
           "type": "array",
           "items": {
             "type": "object",
+            "required": [
+              "code",
+              "source",
+              "status",
+              "severity",
+              "evidence",
+              "limitation",
+              "recommendation",
+              "verification_method"
+            ],
             "properties": {
               "code": {
-                "type": "string"
-              },
-              "factors": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "maxItems": 20
-              },
-              "status": {
-                "type": "string"
-              },
-              "severity": {
-                "type": "string"
+                "pattern": "^F(0[1-9]|1[0-5])$"
               },
               "source": {
-                "type": "string"
+                "const": "USER_IMPORTED_DATA"
               },
-              "observed_at": {
-                "type": "string",
-                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
-                "format": "date-time"
+              "status": {
+                "enum": [
+                  "OBSERVED",
+                  "NOT_MEASURED",
+                  "NEEDS_REVIEW"
+                ]
               },
               "evidence": {
                 "type": "object"
               }
-            },
-            "additionalProperties": true
-          },
-          "maxItems": 1000
+            }
+          }
         },
         "recommendations": {
           "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "recommendation_id": {
-                "type": "string"
-              },
-              "problem": {
-                "type": "string"
-              },
-              "recommended_fix": {
-                "type": "string"
-              },
-              "priority": {
-                "type": "string"
-              },
-              "evidence": {
-                "type": "object"
-              }
-            },
-            "additionalProperties": true
-          },
-          "maxItems": 1000
+          "maxItems": 0,
+          "description": "Review guidance is attached to checks and localized next checks. No automatic remediation."
         },
         "detail": {
-          "properties": {
-            "observed_at": {
-              "type": "string",
-              "format": "date-time-utc"
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "reason"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "type": "string"
+                }
+              }
             },
-            "target_url": {
-              "type": "string",
-              "format": "uri"
-            },
-            "links": {
-              "type": "array",
-              "maxItems": 1000
-            },
-            "metrics": {
-              "type": "object"
-            },
-            "method": {
-              "type": "string"
+            {
+              "type": "object",
+              "properties": {
+                "observed_at": {
+                  "type": "string"
+                },
+                "target_url": {
+                  "type": "string"
+                },
+                "links": {
+                  "type": "array",
+                  "maxItems": 1000,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "source_url",
+                      "target_url",
+                      "anchor",
+                      "nofollow",
+                      "anchor_status",
+                      "relation_status"
+                    ]
+                  }
+                },
+                "metrics": {
+                  "type": "object"
+                },
+                "method": {
+                  "type": "string"
+                },
+                "backlink_scope": {
+                  "type": "object",
+                  "required": [
+                    "target_url"
+                  ]
+                },
+                "dataset_factor_observations": {
+                  "type": "object"
+                },
+                "dataset_factor_counts": {
+                  "type": "object"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "observed_at",
+                "target_url",
+                "links",
+                "metrics",
+                "method",
+                "backlink_scope"
+              ],
+              "additionalProperties": true
             }
-          },
-          "required": [
-            "observed_at",
-            "target_url",
-            "links",
-            "metrics",
-            "method"
           ]
         },
         "billing_status": {
@@ -16340,10 +16742,25 @@
             "type": "string"
           },
           "maxItems": 100
+        },
+        "billing": {
+          "type": "object",
+          "required": [
+            "billable",
+            "charged_cents"
+          ],
+          "properties": {
+            "billable": {
+              "const": false
+            },
+            "charged_cents": {
+              "const": 0
+            }
+          }
         }
       },
       "additionalProperties": false,
-      "schema_state": "COMMON_EXECUTOR_ENVELOPE_STATICALLY_MAPPED; DETAILS_AND_RUNTIME_ACCEPTANCE_INCOMPLETE"
+      "schema_state": "LOCAL_OBSERVATIONS"
     },
     "service_route_error_schema": {
       "type": "object",
@@ -16371,7 +16788,7 @@
       "http_status_mapping": "400/405/409/413/415/422/429/401/403/404/503 in public/api/local_reports.php; exact branches must be accepted in target runtime",
       "acceptance_status": "NOT_RUN"
     },
-    "acceptance_status": "NOT_RUN",
+    "acceptance_status": "LOCAL_PARTIAL",
     "actual_user_result_example": {
       "state": "NOT_AVAILABLE_WITHOUT_ACCEPTED_EXECUTION",
       "status": "NOT_RUN",
@@ -16387,25 +16804,23 @@
       "input": {},
       "status": "NEEDS_CONNECTION",
       "analysis_performed": false,
-      "status_acceptance": "NOT_RUN"
+      "status_acceptance": "LOCAL_TEST"
     },
-    "service_contract_status": "STATIC_CODE_DERIVED_TOP_LEVEL_KEYS_NESTED_REVIEW_INCOMPLETE",
+    "service_contract_status": "LOCAL_OBSERVATIONS_ONLY",
     "producer_path_static": "src/ServiceWorkbench/Analyses.php::backlinks",
     "v511_static_contract": {
       "contract_version": "service-io-v511-static",
       "schema_state": "CODE_DERIVED_STATIC_NOT_RUNTIME_ACCEPTED",
       "service_id": "backlinks",
-      "runtime_executor_version": "service-workbench-v282",
+      "runtime_executor_version": "backlinks-snapshot-20261218",
       "input": {
         "required_from_current_static_inventory": "observed_at | target_url | rows",
-        "documented_fields": "observed_at | rows | target_url",
-        "nested_fields": "observed_at:string | target_url:string | rows:array | rows[].source_url:string | rows[].target_url:string | rows[].anchor:string | rows[].nofollow:boolean",
-        "bounds": "Per-field bounds must be checked in Input/processor; no runtime acceptance",
+        "documented_fields": "observed_at | target_url | rows | link_history | scope | sampled | complete | _input_origin | _source_context | publications",
+        "nested_fields": "See workspace_data_schema, link_history and publications. Cross-field rules in docs/BACKLINK_CONTRACT_RU.md.",
+        "bounds": "1048576 encoded input bytes, 1000 pairs per snapshot, 100 publication excerpts",
         "provenance": [
-          "USER_SUPPLIED_HTML",
           "USER_SUPPLIED_DATA",
-          "USER_IMPORTED",
-          "PROJECT_STORED_REPORTS"
+          "USER_IMPORTED"
         ],
         "fixture_label": "DEMO only; fixture values are not customer observations"
       },
@@ -16460,12 +16875,16 @@
           "target_url",
           "links",
           "metrics",
-          "method"
+          "method",
+          "backlink_scope",
+          "dataset_factor_observations",
+          "dataset_factor_counts",
+          "reason"
         ],
-        "detail_nested_state": "TOP_LEVEL_KEYS_STATIC_ONLY_NESTED_TYPES_NOT_ACCEPTED"
+        "detail_nested_state": "See service_specific_detail_output_schema"
       },
       "failure_empty_timeout": {
-        "empty": "NEEDS_DATA or NEEDS_CONNECTION; no analysis performed",
+        "empty": "NEEDS_CONNECTION without data, NEEDS_DATA for an empty snapshot without history or publications",
         "failure": "HTTP wrapper maps invalid input/access/not-found/rate-limit/service errors; branch-specific code list is in reconciliation matrix",
         "timeout": "SYNCHRONOUS_LOCAL_PATH; explicit per-service runtime timeout not established; no timeout acceptance claimed"
       },
@@ -16474,7 +16893,8 @@
         "demo_policy": "A later example must be labeled DEMO and use conspicuously synthetic fixture data; no actual result asserted"
       },
       "acceptance_status": "NOT_RUN"
-    }
+    },
+    "local_rules": "docs/BACKLINK_CONTRACT_RU.md"
   },
   {
     "service_id": "gsc",

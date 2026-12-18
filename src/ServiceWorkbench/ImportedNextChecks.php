@@ -77,11 +77,19 @@ final class ImportedNextChecks {
   foreach($rules as $id=>$row){
    $dict[$row[0]][$id][$row[1]]=$row[$index+2];
   }
+  $dict['backlinks']['F06']['ZERO']=[
+   'No links disappeared between these snapshots. Keep the same coverage for the next comparison.',
+   'Между этими снимками ссылки не исчезали из выборки. Сохраните охват для следующего сравнения.',
+   'Між цими знімками посилання не зникали з вибірки. Збережіть охоплення для наступного порівняння.'][$index];
+  $dict['backlinks']['F07']['ZERO']=[
+   'No additional links in this snapshot. Keep the same coverage for the next comparison.',
+   'В этом снимке нет дополнительных ссылок. Сохраните охват для следующего сравнения.',
+   'У цьому знімку немає додаткових посилань. Збережіть охоплення для наступного порівняння.'][$index];
   foreach([
    'F10'=>['Check each excerpt for namesakes. Only supplied pages were counted.','Исключите совпадения с чужими названиями. Учтены только переданные страницы.','Виключіть збіги з чужими назвами. Враховано лише надані сторінки.'],
    'F11'=>['Check the declared editorial placements for syndication and sponsorship.','Проверьте заявленные редакционные материалы на перепечатки и рекламу.','Перевірте заявлені редакційні матеріали на передруки й рекламу.'],
    'F12'=>['Verify the reported competitor links against the specified URL.','Сверьте заявленные ссылки конкурента с указанным адресом.','Звірте заявлені посилання конкурента із вказаною адресою.'],
-   'F13'=>['Review unchecked pages before ruling out opportunities.','Проверьте страницы с неизвестным статусом ссылки.','Перевірте сторінки з невідомим статусом посилання.'],
+   'F13'=>['No unlinked mentions among checked pages. Review any remaining pages separately.','Среди проверенных упоминаний нет страниц без ссылки. Остальные страницы проверьте отдельно.','Серед перевірених згадок немає сторінок без посилання. Решту сторінок перевірте окремо.'],
    'F14'=>['Verify bylines and publisher independence. Host counts do not measure authority.','Сверьте авторство и независимость изданий. Число хостов не измеряет авторитет.','Звірте авторство й незалежність видань. Кількість хостів не вимірює авторитет.']
   ] as $id=>$lines)$dict['backlinks'][$id]['OBSERVED']=$lines[$index];
   $dict['backlinks']['F13']['NEEDS_REVIEW']=[
@@ -128,6 +136,10 @@ final class ImportedNextChecks {
   foreach($factors as $factor){
    $id=$factor['factor_id']??'';$state=$factor['status']??'';
    if(!isset($d['rules'][$service][$id])||($factor['source']??null)!=='USER_IMPORTED_DATA')continue;
+   if($service==="backlinks"&&$state==="OBSERVED"&&isset($d["rules"][$service][$id]["ZERO"])){
+    $metric=$id==="F06"?"lost_links":"added_links";
+    if(($factor["evidence"][$metric]??null)===0)$state="ZERO";
+   }
    $text=$state==='NOT_MEASURED'?$d['missing']:($d['rules'][$service][$id][$state]??null);
    if($text!==null)$out[]=['title'=>$d['title'].' · '.$id,'lines'=>[$text]];
   }

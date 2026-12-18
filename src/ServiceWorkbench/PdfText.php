@@ -17,13 +17,34 @@ final class PdfText {
  public static function state(string $value,string $lang):string {
   $states=match($lang){'ru'=>['OBSERVED'=>'Наблюдение','NOT_MEASURED'=>'Не измерено','NEEDS_REVIEW'=>'Требует проверки','low'=>'низкая','medium'=>'средняя','high'=>'высокая','critical'=>'критическая'],'uk','ua'=>['OBSERVED'=>'Спостереження','NOT_MEASURED'=>'Не виміряно','NEEDS_REVIEW'=>'Потребує перевірки','low'=>'низька','medium'=>'середня','high'=>'висока','critical'=>'критична'],default=>['OBSERVED'=>'Observed','NOT_MEASURED'=>'Not measured','NEEDS_REVIEW'=>'Needs review']};return $states[$value]??$value;
  }
- public static function evidence(array $e,string $lang):array {
+ public static function evidence(array $e,string $lang,bool $backlinks=false):array {
   $t=MetricText::labels($lang);$out=[];$remaining=100;$omitted=false;
+  // Report one publication at a time. Preserve the input excerpts, never translate user content.
+  if($backlinks){
+  $publicationLabels=array_combine(['brand','competitor_url','distinct_anchor_labels','distinct_referring_hosts','referring_hosts','anchor_counts','source_examples','urls','sources','excerpt','author','editorial','target_link','competitor_link'],match($lang){
+   'ru'=>['Бренд','Адрес конкурента','Разных анкоров','Разных хостов','Хосты источников','Частота анкоров','Примеры источников','Адреса','Источник','Фрагмент','Автор','Редакционная публикация','Ссылка на целевую страницу','Ссылка на конкурента'],
+   'ua','uk'=>['Бренд','Адреса конкурента','Різних анкорів','Різних хостів','Хости джерел','Частота анкорів','Приклади джерел','Адреси','Джерело','Фрагмент','Автор','Редакційна публікація','Посилання на цільову сторінку','Посилання на конкурента'],
+   default=>['Brand','Competitor URL','Distinct anchors','Distinct hosts','Referring hosts','Anchor counts','Source examples','URLs','Source','Excerpt','Author','Editorial publication','Target link','Competitor link']});
+  $t=$publicationLabels+$t;
+  }
   foreach($e as $key=>$value){
+   if($backlinks&&$key==='sources'&&is_array($value)){
+    foreach($value as $url=>$row){
+     if(!is_array($row)||$remaining<1+count($row)){$omitted=true;break;}
+     $out[]=$t['sources'].': '.$url;
+     $remaining--;
+     foreach($row as $field=>$raw){
+      $v=$raw===null?$t['missing']:(is_bool($raw)?$t[$raw?'true':'false']:(string)$raw);
+      $out[]=($t[$field]??$field).': '.$v;
+      $remaining--;
+     }
+    }
+    continue;
+   }
    if($key==='status'&&is_int($value)&&isset($e['observed_at'])){$out[]=match($lang){'ru'=>'Код HTTP','uk','ua'=>'Код HTTP',default=>'HTTP status'}.' '.$value;continue;}
    if($key==='period'&&is_array($value)){$out[]=($value['start']??'').' — '.($value['end']??'');continue;}
    if($key==='groups'&&is_array($value)){foreach(array_slice($value,0,25,true) as $name=>$group){$parts=[];foreach($group as $metric=>$v){$m=['value'=>$v,'unit'=>in_array($metric,['ctr','position'],true)?'ratio':'count'];$parts[]=($metric==='ctr'?'CTR':($t[$metric]??$metric)).': '.self::metric($metric,$m,$lang);}$out[]=$name.' — '.implode('; ',$parts);}if(count($value)>25)$out[]=match($lang){'ru'=>'Показаны 25 групп из '.count($value).'; полный набор доступен в исходном отчёте.','uk','ua'=>'Показано 25 груп із '.count($value).'; повний набір доступний у вихідному звіті.',default=>'Showing 25 of '.count($value).' groups; full evidence is available in the original report.'};continue;}
-   if(is_array($value)){self::nestedEvidence($value,str_replace('_',' ',$key),$lang,$out,$remaining,$omitted);continue;}
+   if(is_array($value)){self::nestedEvidence($value,$backlinks&&isset($t[$key])?$t[$key]:str_replace('_',' ',$key),$lang,$out,$remaining,$omitted);continue;}
    $label=$key==='ctr'?'CTR':($key==='revenue_cents'?match($lang){'ru'=>'Выручка (в минимальных денежных единицах)','uk','ua'=>'Дохід (у мінімальних грошових одиницях)',default=>'Revenue (minor units)'}:($t[$key]??str_replace('_',' ',$key)));$formatted=$value===null?$t['missing']:(is_bool($value)?$t[$value?'true':'false']:(string)$value);
    if($key==='ctr'&&is_numeric($value))$formatted=self::number($value*100).'%';if($key==='position'&&is_numeric($value))$formatted=self::number($value);$out[]=$label.': '.$formatted;
   }
