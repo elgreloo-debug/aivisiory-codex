@@ -4,6 +4,7 @@ namespace AIVisiory\Seo;
 require_once __DIR__.'/MetadataFactorPresentation.php';
 require_once __DIR__.'/HtmlSnapshotText.php';
 require_once __DIR__.'/UrlFactorText.php';
+require_once __DIR__.'/RobotsCaptureText.php';
 /** Translate the rendered explanation; keep stored evidence and technical limits intact. */
 final class FactorPresentation {
  public static function dictionary(string $lang):array {
@@ -19,9 +20,19 @@ final class FactorPresentation {
   static $html=null;$html??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/html_factor_display_20261105.json'),true,512,JSON_THROW_ON_ERROR);
   static $graph=null;$graph??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/site_graph_display_20261105.json'),true,512,JSON_THROW_ON_ERROR);$graphLimits=[];foreach($graph as $id=>$locales)$graphLimits[$id]=$locales[$lang];
   static $dates=null;$dates??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/modified_date_display_20261110.json'),true,32,JSON_THROW_ON_ERROR);
-  return ['address'=>UrlFactorText::dictionary($lang),'html_modified_dates'=>$dates[$lang],'site_graph'=>['limitations'=>$graphLimits,'recommendations'=>$recommendations],'html_local'=>$html[$lang],'html_schema'=>$schema[$lang],'limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
+  return ['robotsCapture'=>RobotsCaptureText::dictionary($lang),'address'=>UrlFactorText::dictionary($lang),'html_modified_dates'=>$dates[$lang],'site_graph'=>['limitations'=>$graphLimits,'recommendations'=>$recommendations],'html_local'=>$html[$lang],'html_schema'=>$schema[$lang],'limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
  }
  public static function check(array $check,string $lang):array {
+  if(($check['source']??null)==='USER_SUPPLIED_HTTP_CAPTURE'&&isset($check['evidence']['header_directives'])
+     &&in_array($check['code']??null,['HTTP_ROBOTS','HTTP_META_CONFLICT'],true)){
+   $text=RobotsCaptureText::dictionary($lang);
+   $row=$text[$check['code']];
+   $check['observed_at']=$check['evidence']['observed_at'];
+   $check['recommendation']=$row[$check['status']];
+   $check['limitation']=$text['limit'];
+   $check['code']=$row['title'];
+   return $check;
+  }
   if(($check['code']??null)==='HTTP_STATUS'&&($check['source']??null)==='USER_SUPPLIED_HTTP_CAPTURE'
      &&in_array('A01',$check['factors']??[],true)&&is_int($check['evidence']['status']??null)){
    $status=$check['evidence']['status'];

@@ -7,7 +7,7 @@ final class AccountPage {
   $t=AccountText::get($locale);$e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
   $paths=['login'=>'login','register'=>'register','forgot'=>'forgot-password','verify'=>'verify-email','reset'=>'reset-password','resend'=>'resend-verification'];
   $nav='';foreach(['login','register','forgot','resend'] as $key)$nav.='<a href="/aivisiory/'.$paths[$key].'?lang='.$locale.'">'.$e($t[$key]).'</a>';
-  $languages='';foreach(['en'=>'EN','ru'=>'RU','uk'=>'UA'] as $lang=>$label)$languages.='<a href="/aivisiory/'.$paths[$mode].'?'.$e(http_build_query(['lang'=>$lang]+($token!==''?['token'=>$token]:[]))).'" lang="'.$lang.'">'.$label.'</a>';
+  $languages='';foreach(['en'=>'EN','ru'=>'RU','uk'=>'UA'] as $lang=>$label)$languages.='<a href="/aivisiory/'.$paths[$mode].'?'.$e(http_build_query(['lang'=>$lang]+($token!==''?['token'=>$token]:[])+($mode==='login'&&$resume!==''?['resume'=>$resume]:[]))).'" lang="'.$lang.'">'.$label.'</a>';
   $fields='<input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="lang" value="'.$locale.'">';
   if($mode==='login'&&$resume!=='')$fields.='<input type="hidden" name="resume" value="'.$e($resume).'">';
   if(in_array($mode,['login','register','forgot','resend'],true))$fields.='<label>'.$e($t['email']).'<input name="email" type="email" required maxlength="254" autocomplete="username"></label>';

@@ -23,6 +23,9 @@ jobs:
           fi
           php -l src/ServiceWorkbench/Pdf.php
           php tests/address_factors.php
+          php tests/robots_capture.php
+          php tests/http_evidence_v272.php
+          php tests/captured_page_report_v274.php
           php tests/decline_pdf_labels_20261115.php
           php tests/decline_pdf_shared_steps_20261117.php
           php tests/decline_content_pdf_compact_20261115.php

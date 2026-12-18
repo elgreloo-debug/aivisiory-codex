@@ -25,19 +25,50 @@ final class HttpEvidence {
  }
  public static function checks(array $evidence,array $htmlChecks):array {
   if(!$evidence)return [];
-  $headers=$evidence['headers'];$raw=implode(', ',$headers['x-robots-tag']??[]);
-  // Parse only unscoped or Googlebot directives. Do not apply other crawlers' restrictions to Google.
-  $noindex=false;
-  foreach($headers['x-robots-tag']??[] as $line){$scoped=false;foreach(preg_split('/[,;]/',$line) as $part){$part=strtolower(trim($part));
-   if(preg_match('/^([a-z0-9_-]+)\s*:\s*(.*)$/D',$part,$m)){if(!in_array($m[1],['unavailable_after','max-snippet','max-image-preview','max-video-preview'],true))$scoped=!in_array($m[1],['googlebot'],true);$part=$m[2];}
-   if(!$scoped&&preg_match('/(?:^|\s)(?:noindex|none)(?:\s|$)/',$part))$noindex=true;
-  }}
-  $metaNoindex=false;$metaMeasured=false;foreach($htmlChecks as $c)if($c['code']==='NOINDEX_META'){$metaMeasured=true;if($c['status']==='ISSUE')$metaNoindex=true;}
+  // Each repeated header starts with a global scope. Never copy raw header data into a report.
+  $headers=$evidence['headers'];
+  $tokens=[];
+  foreach($evidence['headers']['x-robots-tag']??[] as $line){
+   $applies=true;
+   foreach(preg_split('/[,;]/',strtolower($line)) as $part){
+    $part=trim($part);
+    if(preg_match('/^([^\s:]+)\s*:\s*(.*)$/D',$part,$match)){
+     if(in_array($match[1],['unavailable_after','max-snippet','max-image-preview','max-video-preview'],true))continue;
+     $applies=$match[1]==='googlebot';
+     $part=$match[2];
+    }
+    if(!$applies)continue;
+    foreach(preg_split('/\s+/',$part) as $word){
+     if(in_array($word,['index','noindex','follow','nofollow','all','none'],true))$tokens[$word]=true;
+    }
+   }
+  }
+  $meta=[];
+  foreach($htmlChecks as $row){
+   if($row['code']==='ROBOTS_CONFLICT')$meta=array_filter(explode(',',$row['evidence']['directives']??''));
+  }
+  $expand=static function(array $words):array{
+   $set=array_fill_keys($words,true);
+   if(isset($set['none']))$set+=['noindex'=>true,'nofollow'=>true];
+   if(isset($set['all']))$set+=['index'=>true,'follow'=>true];
+   return $set;
+  };
+  $header=$expand(array_keys($tokens));
+  $html=$expand($meta);
+  $conflicts=[];$comparable=false;
+  foreach(['index'=>'noindex','follow'=>'nofollow'] as $allow=>$deny){
+   if((isset($header[$allow])||isset($header[$deny]))&&(isset($html[$allow])||isset($html[$deny])))$comparable=true;
+   if(isset($header[$allow],$html[$deny])||isset($header[$deny],$html[$allow])||isset($header[$allow],$header[$deny]))$conflicts[]="$allow/$deny";
+  }
+  $noindex=isset($header['noindex']);
+  $indexStatus=$noindex?'ISSUE':(isset($header['index'])?'PASS':'NOT_MEASURED');
+  $comparison=$conflicts?'ISSUE':($comparable?'PASS':'NOT_MEASURED');
+  $common=['observed_at'=>$evidence['observed_at'],'header_directives'=>implode(', ',array_keys($tokens))];
   $make=static fn($code,$factors,$status,$data,$severity)=>['code'=>$code,'factors'=>$factors,'status'=>$status,'evidence'=>$data,'severity'=>$severity,'source'=>'USER_SUPPLIED_HTTP_CAPTURE'];
   return [
    $make('HTTP_STATUS',['A01','A26'],$evidence['status']>=200&&$evidence['status']<300?'PASS':($evidence['status']>=400?'ISSUE':'REVIEW'),['status'=>$evidence['status'],'observed_at'=>$evidence['observed_at']],'high'),
-   $make('HTTP_ROBOTS',['A04'],!isset($headers['x-robots-tag'])?'NOT_MEASURED':($noindex?'ISSUE':'PASS'),['google_or_global_noindex'=>$noindex,'scope'=>'provided_headers_only'],'high'),
-   $make('HTTP_META_CONFLICT',['A35'],(!$metaMeasured||!isset($headers['x-robots-tag']))?'NOT_MEASURED':($noindex!==$metaNoindex?'ISSUE':'PASS'),['header_noindex'=>$noindex,'meta_noindex'=>$metaNoindex,'scope'=>'restrictions_are_combined_not_overridden'],'high'),
+   $make('HTTP_ROBOTS',['A04'],$indexStatus,$common+['google_or_global_noindex'=>$indexStatus==='NOT_MEASURED'?null:$noindex],'high'),
+   $make('HTTP_META_CONFLICT',['A35'],$comparison,$common+['meta_directives'=>implode(', ',$meta),'opposing_rules'=>implode(', ',$conflicts)],'high'),
    $make('HTTP_REDIRECT',['A08'],$evidence['status']>=300&&$evidence['status']<400?'REVIEW':'NOT_APPLICABLE',['status'=>$evidence['status'],'location_present'=>isset($headers['location']),'scope'=>'single_response_not_chain_or_loop_validation'],'medium'),
   ];
  }

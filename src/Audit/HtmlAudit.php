@@ -20,7 +20,8 @@ final class HtmlAudit {
   $invalidCanonical=0;foreach($canon as $value)if($value===''||preg_match('~^(?:javascript|data|file):~i',$value)||str_contains($value,'#'))$invalidCanonical++;
   $add('CANONICAL_TARGET',['A07','A31'],!$canon?'NOT_MEASURED':($invalidCanonical?'ISSUE':'PASS'),['invalid_targets'=>$invalidCanonical,'scope'=>'syntax_only_no_target_fetch'],'high');
   $robots=\AIVisiory\Seo\RobotsMetaPolicy::inspect(\AIVisiory\Seo\RobotsMetaPolicy::fromDom($xp));
-  $conflict=count(array_intersect($robots['directives'],['index','all']))>0&&$robots['noindex'];
+  $conflict=count(array_intersect($robots['directives'],['index','all']))>0&&$robots['noindex']
+   ||count(array_intersect($robots['directives'],['follow','all']))>0&&$robots['nofollow'];
   $add('ROBOTS_CONFLICT',['A03','A35'],$conflict?'ISSUE':'PASS',['directives'=>implode(',',$robots['directives']),'scope'=>'HTML_meta_only'],'high');
   $metadata=\AIVisiory\Seo\OnPageMetadata::fromDom($xp);$title=$metadata['title_texts'];$description=$metadata['description_texts'];
   $add('DUPLICATE_TITLE',['B01'],count($title)>1?'ISSUE':'PASS',['elements'=>count($title)]);

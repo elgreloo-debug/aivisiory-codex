@@ -28,6 +28,10 @@ final class PdfEvidenceLabels {
  }
 
  private const FIELDS=[
+  'header_directives'=>['X-Robots-Tag for Googlebot','X-Robots-Tag для Googlebot','X-Robots-Tag для Googlebot'],
+  'google_or_global_noindex'=>['Indexing prohibited','Индексация запрещена','Індексацію заборонено'],
+  'meta_directives'=>['HTML directives','Правила HTML','Правила HTML'],
+  'opposing_rules'=>['Opposing rules','Противоположные правила','Протилежні правила'],
   'action_code'=>["Action code","Код действия","Код дії"],
   'actual_update_verified'=>["Actual update verified","Обновление подтверждено","Оновлення підтверджено"],
   'address_property_declarations'=>["Address property declarations","Указания адреса","Зазначення адреси"],

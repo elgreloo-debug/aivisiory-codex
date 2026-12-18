@@ -10,7 +10,7 @@ foreach([
  ['X-Robots-Tag'=>['googlebot: noindex']],
  ['x-robots-tag'=>['max-snippet: 20, noindex']],
 ] as $headers){$h=H::normalize(array_replace($base,['headers'=>$headers]));$r=H::checks($h,[]);$check($r[1]['status']==='ISSUE','restrictive global/Googlebot header');}
-$r=H::checks(H::normalize(array_replace($base,['headers'=>['X-Robots-Tag'=>'otherbot: noindex']])),[]);$check($r[1]['status']==='PASS','other crawler does not impose Google directive');
+$r=H::checks(H::normalize(array_replace($base,['headers'=>['X-Robots-Tag'=>'otherbot: noindex']])),[]);$check($r[1]['status']==='NOT_MEASURED'&&$r[1]['evidence']['google_or_global_noindex']===null,'other crawler does not impose Google directive');
 $r=H::checks(H::normalize(array_replace($base,['status'=>301,'headers'=>['Location'=>'https://example.org/next']])),[]);$check($r[0]['status']==='REVIEW'&&$r[3]['status']==='REVIEW','redirect not automatically an SEO failure');
 foreach([
  ['status'=>200.0],['status'=>600],['observed_at'=>'2026-02-30T12:00:00Z'],['observed_at'=>'yesterday'],['project_id'=>8],

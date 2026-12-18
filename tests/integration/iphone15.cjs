@@ -93,7 +93,9 @@ async function run(){
         await page.locator('.select-url[data-url-id="'+id+'"]').evaluate(button=>button.click());
         await page.locator('#service-workbench > details').evaluate(el=>el.open=true);
         await page.selectOption('#service-select','page_seo');
-        await page.fill('#service-html','<html><head><title>Example</title></head><body><h1>Example</h1></body></html>');
+        const capture={status:200,observed_at:'2025-01-01T12:00:00Z',headers:{'X-Robots-Tag':['bingbot: noindex',index?'index, follow':'Googlebot: none']}};
+        await page.locator('#service-data').evaluate((el,value)=>{el.value=value},JSON.stringify({http_evidence:capture}));
+        await page.fill('#service-html','<html><head><meta name="robots" content="index, follow"><title>Example</title></head><body><h1>Example</h1></body></html>');
         await page.locator('#service-html').blur();
         const pending=page.waitForResponse(r=>r.url().includes('local-reports')&&r.request().method()==='POST');
         await page.tap('#service-run');
@@ -101,6 +103,9 @@ async function run(){
         assert.equal(reply.status(),201);
         const {saved}=await reply.json();
         const checks=Object.fromEntries(saved.result.checks.map(row=>[row.code,row]));
+        for(const key of ['HTTP_ROBOTS','HTTP_META_CONFLICT'])assert.equal(checks[key]?.status,index?'PASS':'ISSUE',key);
+        assert.equal(checks.HTTP_META_CONFLICT.evidence.opposing_rules,index?'':'index/noindex, follow/nofollow');
+        if(index===0)phrases.push('A04 · X-Robots-Tag',{en:'A35 · HTTP and HTML rules',ru:'A35 · Правила HTTP и HTML',ua:'A35 · Правила HTTP та HTML'}[lang]);
         assert.equal(checks.A10.status,index?'OBSERVED':'NEEDS_REVIEW');
         assert.equal(checks.A10.evidence.declared_url_scheme,index?'https':'http');
         assert.deepEqual(checks.A12.evidence,index?{url_path:'/new',path_length:4}:{url_path:'/offer',path_length:6});
@@ -137,6 +142,13 @@ async function run(){
       await expired.dispose();
       await page.tap('#workspace-sign-in');
       await page.waitForURL('**/login?*');
+      const resume=new URL(page.url()).searchParams.get('resume');
+      assert(resume);
+      for(const language of ['en','ru']){
+        await page.locator('a[lang="'+language+'"]').click();
+        await page.waitForURL('**/login?lang='+language+'&resume=*');
+        assert.equal(await page.inputValue('input[name=resume]'),resume);
+      }
       const who=switched?JSON.parse(await command('second')):user;
       await page.fill('[name=email]',who.email);
       await page.fill('[name=password]',who.password);
@@ -160,9 +172,25 @@ async function run(){
         if(switched)assert(!result.headers()['content-disposition']);
         await result.dispose();
       }
+      if(switched){
+        await page.goto(origin+user.path,{waitUntil:'networkidle'});
+        assert.equal(await command('revoke'),'1');
+        assert.equal((await page.goto(origin+user.path)).status(),401);
+        await page.tap('#workspace-sign-in');
+        await page.waitForURL('**/login?*');
+        await page.fill('[name=email]',who.email);
+        await page.fill('[name=password]',who.password);
+        await page.fill('[name=tenant_id]',String(who.tenant));
+        await page.locator('form:has(input[name=password]) button').first().click();
+        await page.waitForURL('**/dashboard?*');
+        const forbidden=await ctx.request.get(origin+user.path,{maxRedirects:0});
+        assert.equal(forbidden.status(),403);
+        assert(!(await forbidden.text()).includes('workspace-config'));
+        assert.equal(await count(),savedCount);
+      }
     }
     assert.deepEqual(errors,[]);
-    return {ok:true,engine:'WebKit',device:'iPhone 15 emulation',viewport:profile.viewport,screen:profile.screen,checks,reauth:true,isolatedFormats:4,addressReports,historyIsolation:true,expiredPage:true};
+    return {ok:true,engine:'WebKit',device:'iPhone 15 emulation',viewport:profile.viewport,screen:profile.screen,checks,reauth:true,isolatedFormats:4,addressReports,historyIsolation:true,expiredPage:true,revoked:true,languageReturn:true};
   }finally{
     fixture.stdin.end('stop\n');
     if(browser)await browser.close();

@@ -38,6 +38,12 @@ try{
                 $f->db->prepare('UPDATE users SET credentials_version=credentials_version+1 WHERE id=?')->execute([$f->user]);
                 echo "invalidated\n";continue;
             }
+            if(trim($line)==='revoke'){
+                $f->db->prepare('UPDATE users SET credentials_version=credentials_version+1 WHERE id=?')->execute([$f->other]);
+                $revoke=$f->db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND project_id=? AND user_id=? AND revoked_at IS NULL');
+                $revoke->execute([$f->tenant,$f->projects[0],$f->other]);
+                echo $revoke->rowCount()."\n";continue;
+            }
             if(trim($line)==='second'){
                 $other=bin2hex(random_bytes(16));
                 $f->db->prepare('UPDATE users SET password_hash=?,email_verified_at=UTC_TIMESTAMP() WHERE id=?')

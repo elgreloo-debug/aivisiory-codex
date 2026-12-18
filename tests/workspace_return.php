@@ -4,6 +4,11 @@ require_once __DIR__.'/../src/Account/WorkspaceReturn.php';
 use AIVisiory\Account\WorkspaceReturn as R;
 $identity=['user_id'=>7,'tenant_id'=>1];$session=$identity;
 $key=R::issue($session,42);
+require_once __DIR__.'/../src/Account/AccountPage.php';
+foreach(['login'=>3,'register'=>0] as $mode=>$expected){
+    $form=AIVisiory\Account\AccountPage::render($mode,'ru','csrf',resume:$key);
+    if(substr_count($form,'&amp;resume='.$key)!==$expected)throw new RuntimeException('Language navigation');
+}
 $yes=static fn($t,$u,$p)=>[$t,$u,$p]===[1,7,42];
 $deny=static fn()=>false;
 $dashboard='/aivisiory/dashboard?lang=ru';
