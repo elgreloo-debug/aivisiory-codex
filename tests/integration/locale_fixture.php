@@ -9,6 +9,9 @@ use AIVisiory\Security\Security;
 $f=new LargeDatasetFixture();
 $db=$f->db;
 try{
+    $url="https://large.example/new";
+    $db->prepare("INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)")->execute([$f->tenant,$f->projects[0],$url,hash("sha256",$url,true)]);
+    ob_start();
     session_start(Security::sessionOptions(false));
     $_SESSION=['tenant_id'=>$f->tenant,'user_id'=>$f->user,'authenticated_at'=>time(),
         'last_seen_at'=>time(),'credentials_version'=>1,'csrf'=>bin2hex(random_bytes(32))];
@@ -19,5 +22,6 @@ try{
     if($exit!==0)throw new RuntimeException('browser checks');
 }finally{
     if(session_id()!==''){session_start(Security::sessionOptions(false));$_SESSION=[];session_destroy();}
+    $db->prepare("DELETE FROM project_urls WHERE tenant_id=?")->execute([$f->tenant]);
     $f->cleanup();
 }

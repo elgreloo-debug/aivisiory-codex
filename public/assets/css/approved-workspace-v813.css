@@ -3,3 +3,8 @@
 
 #groq-job-create{display:grid;gap:.75rem;border:0;padding:0;margin:0;min-width:0}
 #groq-job-create[hidden]{display:none}
+
+/* Shared light workspace surfaces. Keep inline links identifiable without color. */
+.brand span { color: #00639a; }
+.footnote { color: #465871; }
+p a[href] { text-decoration: underline; text-underline-offset: .16em; }

@@ -8,6 +8,7 @@ const base='http://'+DASHBOARD_ADDRESS;
  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN});
  try{
   const p=await browser.newPage();
+  p.on("pageerror",err=>console.log("PAGE ERROR",err.message));
   await p.context().addCookies([{name:'PHPSESSID',value:SID,url:base}]);
   await p.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
   await p.addInitScript({path:require.resolve('axe-core/axe.min.js')});
@@ -34,13 +35,15 @@ const base='http://'+DASHBOARD_ADDRESS;
     for(const service of ['backlinks','decline_detection']){
      await p.selectOption('#service-select',service);
      if(!await p.locator('#service-data').isVisible()){await p.locator('#service-data-label').focus();await p.keyboard.press('Enter');}
+     await p.fill('#service-data','{}');
      await p.fill('#service-data','{');
-     await p.locator('#service-run').focus();await p.keyboard.press('Enter');
+     await p.locator('#service-data').blur();await p.locator('#service-run').press('Enter');
+     console.log('FORM',service,await p.evaluate(()=>[document.activeElement.id,document.querySelector('#service-message').getAttribute('role'),document.querySelector('#service-data').value,Array.from(document.querySelectorAll('#service-form :invalid'),n=>n.id)]));
+     await audit(service);
      await p.locator('#service-message[role=alert]').waitFor({timeout:4000});
      const msg=await p.locator('#service-message').innerText();
      assert.ok(msg.trim()&&!/^[A-Z_]+$/.test(msg));
      assert.ok(await p.locator('#service-data').evaluate(el=>el===document.activeElement&&el.getAttribute('aria-invalid')==='true'));
-     await audit(service);
     }
    }
   }
