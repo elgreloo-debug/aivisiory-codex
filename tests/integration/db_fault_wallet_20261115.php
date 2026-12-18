@@ -5,6 +5,11 @@ use AIVisiory\Infrastructure\Db;use AIVisiory\Finance\{WalletReservationReposito
 if(getenv('AIVISIORY_DISPOSABLE_DB')!=='YES'||getenv('AIVISIORY_ISOLATED_FAULT_DB')!=='YES'||!str_contains((string)getenv('AIVISIORY_DSN'),'dbname=aivisiory_integration_test;'))exit(77);
 if($argc!==3||!in_array($argv[1],['mysql','network','soak','soak-child'],true)||!preg_match('~^verification/db-network-soak-2026-11-15/(mysql|network|soak)$~D',$argv[2]))exit(2);
 $mode=$argv[1];$dir=dirname(__DIR__,2).'/'.$argv[2];$snapshot=['currency'=>'USD','service_id'=>'seo_audit','client_price_cents'=>1,'price_status'=>'ESTIMATE_VERIFIED_INPUTS'];
+if(getenv("AIVISIORY_FAULT_TMP")==="YES"){
+ $dir=sys_get_temp_dir()."/aiv-fault-".getmypid();
+ if(!mkdir($dir,0700))throw new RuntimeException("FAULT_TMP");
+ echo $dir,PHP_EOL;flush();
+}
 if($mode==='soak-child'){
  $meta=json_decode(file_get_contents($dir.'/fixture.json'),true);$db=Db::connect();$end=microtime(true)+60;$cycles=0;$maximum=0.;
  while(microtime(true)<$end){$start=microtime(true);$op=W::reserve($db,$meta['user'],'seo_audit',bin2hex(random_bytes(16)),1,$snapshot);W::cancel($db,$meta['user'],$op['operation_id']);$cycles++;$maximum=max($maximum,microtime(true)-$start);usleep(250000);}
