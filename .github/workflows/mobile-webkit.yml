@@ -1,0 +1,48 @@
+name: Mobile WebKit workspace
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: local_only_test
+          MYSQL_DATABASE: aivisiory_integration_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -plocal_only_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, mbstring, dom, curl
+      - name: Install isolated browser driver
+        run: |
+          npm install --prefix "$RUNNER_TEMP/driver" --no-audit --no-fund @playwright/test@1.56.0
+          "$RUNNER_TEMP/driver/node_modules/.bin/playwright" install --with-deps webkit
+      - name: Check mobile workspace on loopback
+        env:
+          AIVISIORY_ENV: test
+          AIVISIORY_DISPOSABLE_DB: 'YES'
+          AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
+          AIVISIORY_DB_USER: root
+          AIVISIORY_DB_PASSWORD: local_only_test
+        run: |
+          set -eu
+          export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
+          php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
+          php -S 127.0.0.1:8123 -t public scripts/dev_router.php > "$RUNNER_TEMP/web.log" 2>&1 &
+          web=$!
+          trap 'kill "$web" 2>/dev/null || true' EXIT
+          curl --retry 8 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:8123/aivisiory/login > /dev/null
+          NODE_PATH="$RUNNER_TEMP/driver/node_modules" timeout 150s node tests/integration/iphone_webkit.cjs
