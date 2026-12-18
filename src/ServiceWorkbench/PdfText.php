@@ -7,6 +7,46 @@ require_once __DIR__."/../Audit/SchemaAudit.php";
 require_once __DIR__."/../Audit/RuleBook.php";
 /** Human-readable summaries; full immutable evidence remains in the report/export. */
 final class PdfText {
+ // Translate known system fields only. Imported queries, snippets and unknown methods stay verbatim.
+ public static function field(string $key,string $value,string $lang):string {
+  $i=match($lang){'ru'=>1,'ua','uk'=>2,default=>0};
+  $labels=match($key){
+   'method'=>match($value){
+    'USER_IMPORTED SERP snapshot; positions, titles, snippets and listed features are user-supplied, not fetched or independently verified; observations count supplied unique position-URL pairs; ranked_urls counts distinct normalized URLs; empty result is not evidence of universal absence'=>[
+     'Imported positions, titles, snippets and features were not independently verified. Observations count unique position and URL pairs. URL totals count distinct normalized addresses. An empty sample does not establish absence from all results.',
+     'Позиции, заголовки, описания и элементы выдачи взяты из импорта без независимой проверки. Наблюдения считают уникальные пары позиции и URL. Адреса подсчитаны после нормализации без повторов. Пустой снимок не доказывает отсутствие сайта во всей выдаче.',
+     'Позиції, заголовки, описи й елементи видачі взято з імпорту без незалежної перевірки. Спостереження враховують унікальні пари позиції та URL. Адреси пораховано після нормалізації без повторів. Порожній знімок не доводить відсутності сайту в усій видачі.'],
+    'Set difference of supplied keyword evidence; gap_evidence counts distinct competitor pages only; no inferred demand, relevance or semantic completeness'=>[
+     'Supplied keyword sets were compared. Only distinct competitor pages count as evidence of a gap. Demand, relevance and topic coverage were not assessed.',
+     'Сопоставлены переданные наборы ключевых слов. Для каждого пробела учитываются только разные страницы конкурентов. Спрос, релевантность и полнота охвата темы не оценивались.',
+     'Зіставлено надані набори ключових слів. Для кожної прогалини враховано лише різні сторінки конкурентів. Попит, релевантність і повноту охоплення теми не оцінювали.'],
+    default=>null},
+   'kind'=>$value==='field_samples'?['Field samples','Полевые замеры','Польові вимірювання']:null,
+   'band'=>match($value){
+    'poor'=>['Poor','Плохо','Погано'],'good'=>['Good','Хорошо','Добре'],
+    'needs_improvement'=>['Needs improvement','Нужно улучшить','Потрібно поліпшити'],default=>null},
+   'metric'=>match($value){
+    'lcp_ms'=>['LCP, ms','LCP, мс','LCP, мс'],'inp_ms'=>['INP, ms','INP, мс','INP, мс'],
+    'clicks'=>['Clicks','Клики','Кліки'],default=>null},
+   'operator'=>$value==='lt'?['Less than','Меньше','Менше']:null,
+   default=>null
+  };
+  return $labels[$i]??$value;
+ }
+ public static function rankLines(array $rank,array $labels,string $lang):array {
+  $fallback=match($lang){'ru'=>'Импорт без независимой проверки','uk','ua'=>'Імпорт без незалежної перевірки',default=>'Unverified import'};
+  $lines=[$labels[0],$labels[1].': '.(($rank['source_label']??'')!==''?$rank['source_label']:$fallback)];
+  foreach($rank['observations'] as $row){
+   if(!is_array($row))continue;
+   $url=$row['url']??'';
+   $title=$row['title']??'';
+   $features=is_array($row['features']??null)?implode(', ',$row['features']):'';
+   $parts=array_filter([$title===$url?'':$title,$url,$row['snippet']??'',$features],static fn($part)=>trim($part)!=='');
+   $lines[]=$labels[2].' '.($row['position']??'—').' — '.($parts?implode(' · ',$parts):'—');
+  }
+  if(isset($rank['method']))$lines[]=self::field('method',$rank['method'],$lang);
+  return $lines;
+ }
  public static function checkTitle(string $code,string $lang):string{
   static $known=null;
   $known??=array_fill_keys(\AIVisiory\Audit\RuleBook::codes(),true);
@@ -66,6 +106,7 @@ final class PdfText {
    if($key==='groups'&&is_array($value)){foreach(array_slice($value,0,25,true) as $name=>$group){$parts=[];foreach($group as $metric=>$v){$m=['value'=>$v,'unit'=>in_array($metric,['ctr','position'],true)?'ratio':'count'];$parts[]=($metric==='ctr'?'CTR':($t[$metric]??$metric)).': '.self::metric($metric,$m,$lang);}$out[]=$name.' — '.implode('; ',$parts);}if(count($value)>25)$out[]=match($lang){'ru'=>'Показаны 25 групп из '.count($value).'; полный набор доступен в исходном отчёте.','uk','ua'=>'Показано 25 груп із '.count($value).'; повний набір доступний у вихідному звіті.',default=>'Showing 25 of '.count($value).' groups; full evidence is available in the original report.'};continue;}
    if(is_array($value)){self::nestedEvidence($value,$t[$key]??ucfirst(str_replace('_',' ',(string)$key)),$lang,$out,$remaining,$omitted,0,(string)$key);continue;}
    $label=$key==='ctr'?'CTR':($key==='revenue_cents'?match($lang){'ru'=>'Выручка (в минимальных денежных единицах)','uk','ua'=>'Дохід (у мінімальних грошових одиницях)',default=>'Revenue (minor units)'}:($t[$key]??str_replace('_',' ',$key)));$formatted=$value===null?$t['missing']:(is_bool($value)?$t[$value?'true':'false']:(string)$value);
+   if(is_string($value))$formatted=self::field((string)$key,$value,$lang);
    if($key==="scope"&&is_string($value)&&!$backlinks)$formatted=PdfEvidenceLabels::scope($value,$lang);
    if($value==="")$formatted=match($lang){"ru"=>"Пустая строка","uk","ua"=>"Порожній рядок",default=>"Empty string"};
    if($key==='ctr'&&is_numeric($value))$formatted=self::number($value*100).'%';if($key==='position'&&is_numeric($value))$formatted=self::number($value);$out[]=$label.': '.$formatted;
@@ -90,6 +131,7 @@ final class PdfText {
    if(mb_strlen($label)>512){$label=mb_substr($label,0,512);$omitted=true;}
    if(is_array($value)){self::nestedEvidence($value,$label,$lang,$out,$remaining,$omitted,$depth+1,$literal?"":(string)$key);continue;}
    $text=$value===null?$t['missing']:(is_bool($value)?$t[$value?'true':'false']:(string)$value);
+   if(!$literal&&$parent==="assessment"&&$key==="band")$text=self::field("band",$text,$lang);
    if(mb_strlen($text)>2000){$text=mb_substr($text,0,2000);$omitted=true;}
    $out[]=$label.': '.$text;$remaining--;
   }

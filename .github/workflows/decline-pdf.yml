@@ -33,6 +33,16 @@ jobs:
           php tests/decline_pdf_shared_steps_20261117.php
           php tests/decline_content_pdf_compact_20261115.php
           php tests/pdf_budget_20261113.php
+          php tests/comparison_display_labels_20261115.php
+          php tests/report_comparison_reason_text_v522.php
+          php tests/comparison_source_context_20261110.php
+          php tests/comparison_calendar_20261122.php
+          php tests/decline_comparison_semantics_20261117.php
+          php tests/decline_content_comparison_20261115.php
+          php tests/dataset_comparison_20261105.php
+          php tests/report_comparison_v514.php
+          php tests/pdf_render_v516.php
+          php tests/groq_execution_pdf_20261112.php
           php tests/p0_export_chain_20261106.php
           php tests/backlink_chain.php
           php tests/decline_compact_pdf_20261113.php

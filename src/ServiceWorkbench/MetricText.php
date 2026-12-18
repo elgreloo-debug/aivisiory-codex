@@ -33,6 +33,11 @@ final class MetricText {
    "ru"=>["Целевая страница","Темы совпадают","Темы различаются","Недостаточно данных о темах"],
    "uk","ua"=>["Цільова сторінка","Теми збігаються","Теми різняться","Недостатньо даних про теми"],
    default=>["Target page","Matching topics","Different topics","Missing topic information"]});
+  $labels+=array_combine(['queries_with_same_context_overlap','reviewable_suggestions','referenced_actions'],match($lang){
+   'ru'=>['Запросы с пересечением в одинаковых условиях','Предложения для проверки','Действия, на которые ссылается отчёт'],
+   'uk','ua'=>['Запити з перетином за однакових умов','Пропозиції для перевірки','Дії, на які посилається звіт'],
+   default=>['Queries overlapping in the same context','Suggestions for review','Referenced actions']
+  });
   return $labels+match($lang){
    'ru'=>['linked_targets'=>'Уникальные HTTP-цели ссылок','provided_link_responses'=>'Предоставленные HTTP-ответы','available_link_observations'=>'Наблюдения доступных целей','broken_observations'=>'Наблюдения отсутствующих целей404/410','unresolved_link_responses'=>'Неподтверждённые HTTP-ответы','unmeasured_links'=>'Цели без HTTP-наблюдений'],
    'uk','ua'=>['linked_targets'=>'Унікальні HTTP-цілі посилань','provided_link_responses'=>'Надані HTTP-відповіді','available_link_observations'=>'Спостереження доступних цілей','broken_observations'=>'Спостереження відсутніх цілей404/410','unresolved_link_responses'=>'Непідтверджені HTTP-відповіді','unmeasured_links'=>'Цілі без HTTP-спостережень'],

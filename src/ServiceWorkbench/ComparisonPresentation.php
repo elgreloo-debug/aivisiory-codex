@@ -4,6 +4,22 @@ namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/DatasetComparisonText.php';
 /** Translate display text only. Persisted status codes and report evidence stay immutable. */
 final class ComparisonPresentation {
+ public static function measurement(array $row,string $lang):string{
+  $labels=MetricText::labels($lang);
+  $metric=MetricText::name((string)($row['metric']??'—'),$labels);
+  $unit=(string)($row['unit']??'');
+  $source=(string)($row['source']??'—');
+  if($source==='USER_SUPPLIED_DATA'){
+   $source=match($lang){'ru'=>'Данные пользователя','uk','ua'=>'Дані користувача',default=>'User-supplied data'};
+  }
+  $value=static fn($v)=>$v===null?($labels['missing']??'—'):json_encode($v,JSON_UNESCAPED_UNICODE);
+  return $metric.' · '.$value($row['before']??null).' → '.$value($row['after']??null)
+   .' '.($labels[$unit]??$unit).' · '.$source.' · '.self::change((string)($row['change']??''),$lang);
+ }
+ public static function missing(array $row,string $lang):string{
+  $metric=MetricText::name((string)($row['metric']??'—'),MetricText::labels($lang));
+  return $metric.': '.ReportComparison::reasonText((string)($row['reason']??'NOT_MEASURED'),$lang);
+ }
  public static function state(string $code,string $lang):string{return DatasetComparisonText::get($lang)['states'][$code]??$code;}
  public static function change(string $code,string $lang):string{
   $t=match($lang){'ru'=>['UNCHANGED'=>'Без изменений','CHANGED'=>'Изменилось'],'uk','ua'=>['UNCHANGED'=>'Без змін','CHANGED'=>'Змінилося'],default=>['UNCHANGED'=>'Unchanged','CHANGED'=>'Changed']};return $t[$code]??$code;

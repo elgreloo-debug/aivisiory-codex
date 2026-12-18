@@ -59,3 +59,19 @@ foreach([0,99] as $amount){
     $actual=\AIVisiory\ServiceWorkbench\RecommendationValueText::value($rec,'cost',$cost,'ru',true);
     pdfCheck(str_contains($actual,"Сумма: $amount")&&str_contains($actual,"EUR")&&str_contains($actual,"supplier"),'preserve supplied costs and source');
 }
+
+foreach(['en','ru','uk'] as $locale){
+    foreach(['rank_tracking','competitor_analysis','content_gaps','cannibalization','search_intent','seo_copilot','pagespeed'] as $service){
+        $visible=pdfRead('pdftotext -raw',"$dir/$locale-$service.pdf");
+        foreach(['queries_with_same_context_overlap','referenced_actions','reviewable_suggestions','gap_evidence','USER_IMPORTED','ranked_urls','field_samples','lcp_ms'] as $key){
+            pdfCheck(!str_contains($visible,$key),"$locale $service exposed $key");
+        }
+        if($service==='rank_tracking'){
+            pdfCheck(substr_count($visible,'https://example.org/page')===1&&!str_contains($visible,'· ·'),"duplicate URL or empty separator $locale");
+        }
+    }
+    $row=['position'=>1,'url'=>'https://example.org/','title'=>'0','snippet'=>'field_samples','features'=>['reviewable_suggestions']];
+    $rank=\AIVisiory\ServiceWorkbench\PdfText::rankLines(['observations'=>[$row],'method'=>'Custom method'],['SERP','Source','Position'],$locale);
+    pdfCheck($rank[2]==='Position 1 — 0 · https://example.org/ · field_samples · reviewable_suggestions'&&$rank[3]==='Custom method','literal SERP input');
+}
+echo "PASS system labels in 21 exports and literal SERP inputs\n";
