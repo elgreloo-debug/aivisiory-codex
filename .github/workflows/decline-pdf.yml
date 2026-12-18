@@ -26,4 +26,8 @@ jobs:
           php tests/decline_pdf_shared_steps_20261117.php
           php tests/decline_content_pdf_compact_20261115.php
           php tests/pdf_budget_20261113.php
+          php tests/p0_export_chain_20261106.php
+          php tests/backlink_chain.php
+          php tests/decline_compact_pdf_20261113.php
+          php tests/pdf_catalog_order.php "$(mktemp -d)"
           php tests/decline_pdf_order.php "$(mktemp -d)"

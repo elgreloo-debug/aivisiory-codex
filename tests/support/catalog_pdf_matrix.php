@@ -16,7 +16,7 @@ foreach(['en','ru','uk'] as $lang){
         $saved=['id'=>516,'created_at'=>'2026-10-29 00:00:00','result'=>$result];
         $pdf=Pdf::render($saved,$lang);
         if($id==='reports')$saved=$context['report'];
-        $r=$saved['result'];
+        $r=\AIVisiory\ServiceWorkbench\GrowthPresentation::localize($saved['result'],$lang);
         $expected=['#'.$saved['id'],Catalog::title($r['service'],$lang),$saved['created_at']];
         if($r['url'])$expected[]=$r['url'];
         foreach($r['metric_provenance'] as $key=>$metric){

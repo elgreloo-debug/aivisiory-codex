@@ -36,11 +36,21 @@ foreach(['USER_SUPPLIED_DATA','USER_IMPORTED'] as $origin)foreach(['en','ru','uk
   // Compare the exported evidence to its original numbers, independently of the
   // production formatter and PHP's precision for casting floats to strings.
   $evidence=$r['checks'][$i]['evidence'];
-  foreach(['previous','current','change_percent','comparison_days'] as $field){
-   [$label]=PdfText::evidence([$field=>''],$lang);
-   $pattern='~(?:^| )'.preg_quote(rtrim($label),'~').' (-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)(?= |$)~';
+  $labels=match($lang){
+   'ru'=>['Предыдущее значение','Текущее значение','Изменение','Интервал в календарных днях','Предыдущая дата','Текущая дата','Важность'],
+   'uk','ua'=>['Попереднє значення','Поточне значення','Зміна','Інтервал у календарних днях','Попередня дата','Поточна дата','Важливість'],
+   default=>['Previous value','Current value','Change','Calendar-day interval','Previous date','Current date','Severity']
+  };
+  foreach(['previous','current','change_percent','comparison_days'] as $index=>$field){
+   $suffix=$field==='change_percent'?'%':'';
+   $pattern='~(?:^| )'.preg_quote($labels[$index],'~').': (-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)'.$suffix.'(?= |$)~';
    $matched=preg_match($pattern,$finding,$matches);
    dpc($matched===1&&(float)json_decode($matches[1],true,512,JSON_THROW_ON_ERROR)===(float)$evidence[$field],'exact finding number '.$field);
+   unset($evidence[$field]);
+  }
+  foreach(['previous_date','date','severity'] as $index=>$field){
+   $value=$field==='severity'?PdfText::state($evidence[$field],$lang):$evidence[$field];
+   dpc(str_contains($finding,$labels[4+$index].': '.$value),'localized '.$field);
    unset($evidence[$field]);
   }
   foreach(PdfText::evidence($evidence,$lang) as $line)dpc(str_contains($finding,$norm($line)),'all nonnumeric finding evidence');
