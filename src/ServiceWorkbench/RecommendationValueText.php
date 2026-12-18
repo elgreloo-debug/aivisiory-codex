@@ -16,8 +16,27 @@ final class RecommendationValueText {
   foreach($expected as $key=>$v)if(!array_key_exists($key,$value)||$value[$key]!==$v)return false;
   return true;
  }
- public static function value(array $rec,string $field,mixed $value,string $lang):string{
+ public static function value(array $rec,string $field,mixed $value,string $lang,bool $pdf=false):string{
   $eligible=in_array($rec['service']??null,['decline_detection','ctr_opportunities','ranking_opportunities'],true)&&in_array($rec['data_source']??null,['USER_SUPPLIED_DATA','USER_IMPORTED'],true);
+  if($pdf&&in_array($rec['data_source']??null,['USER_SUPPLIED_HTML','USER_SUPPLIED_DATA','USER_IMPORTED_DATA','USER_IMPORTED','USER_IMPORTED_AI_OBSERVATIONS'],true)){
+   $eligible=true;
+   if($field==='source'&&$value===$rec['data_source']){
+    if($value==='USER_SUPPLIED_HTML')return PdfText::source($value,$lang);
+    if($value==='USER_IMPORTED_DATA')return self::text('source_imported',$lang);
+    if($value==='USER_IMPORTED_AI_OBSERVATIONS')return match($lang){
+     'ru'=>'Импортированные наблюдения об ответах ИИ без независимой проверки',
+     'uk','ua'=>'Імпортовані спостереження щодо відповідей ШІ без незалежної перевірки',
+     default=>'Imported AI response observations, not independently verified'
+    };
+   }
+   if($field==='confidence'&&is_array($value)&&self::shape($value,['level'=>'MARKUP_OBSERVATION_ONLY','data_quality'=>'USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED'])){
+    return match($lang){
+     'ru'=>'Только наблюдение по предоставленной разметке без независимой проверки.',
+     'uk','ua'=>'Лише спостереження за наданою розміткою без незалежної перевірки.',
+     default=>'Observation based only on supplied markup, not independently verified.'
+    };
+   }
+  }
   if($eligible){
    $known=match($field){
     'impact'=>is_array($value)&&self::shape($value,['traffic'=>null,'conversion'=>null,'revenue'=>null,'status'=>'NOT_ESTIMATED']),
@@ -27,6 +46,14 @@ final class RecommendationValueText {
     'cost'=>is_array($value)&&self::shape($value,['status'=>'UNKNOWN_NOT_ZERO','currency'=>null,'amount'=>null,'source'=>null]),
     'status'=>$value==='OPEN','source'=>in_array($value,['USER_SUPPLIED_DATA','USER_IMPORTED'],true),default=>false
    };if($known)return self::text($field==='source'&&$value==='USER_IMPORTED'?'source_imported':$field,$lang);
+  }
+  if($pdf&&$field==='cost'&&is_array($value)&&isset($value['amount'])&&is_numeric($value['amount'])&&!array_diff(array_keys($value),['status','amount','currency','source'])){
+   if(($value["status"]??null)==="UNKNOWN_NOT_ZERO")$value["status"]=match($lang){
+    "ru"=>"Стоимость неизвестна. Проверьте указанную сумму.",
+    "uk","ua"=>"Вартість невідома. Перевірте зазначену суму.",
+    default=>"Cost unknown. Verify the supplied amount."
+   };
+   return implode(' · ',PdfText::evidence($value,$lang));
   }
   return is_scalar($value)?(string)$value:(string)json_encode($value,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
  }

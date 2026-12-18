@@ -37,6 +37,7 @@ function inspectCatalog(string $file,string $lang,array $fields):int{
         pdfCheck($body!==''&&$footer===$label.($index+1).'/'.$pages->length,"$file $index empty or footer");
         $visible.=$body;
     }
+    pdfCheck(!str_contains($visible,'{"'),"$file raw recommendation object");
     pdfCheck(!preg_match("/(?:Status|Состояние|Стан):(?:PASS|ISSUE|NOT_APPLICABLE|SAMPLE_ONLY)/u",$visible),"$file untranslated status");
     $tree=pdfRead('pdfinfo -struct-text',$file);
     preg_match_all('/^\s*"(.*)"$/mu',$tree,$parts);
@@ -91,3 +92,9 @@ foreach(['en'=>'Upper limit for good results','ru'=>'Верхняя границ
     pdfCheck(preg_match('/^Pages:\s+(\d+)/m',pdfRead('pdfinfo',$file),$match)&&$match[1]<=12,"compact SEO $lang");
 }
 echo "PASS nested labels, literal search terms, SEO page budget and 86 headings per language\n";
+$rec=['service'=>'page_seo','data_source'=>'USER_SUPPLIED_HTML'];
+foreach([0,99] as $amount){
+    $cost=['status'=>'UNKNOWN_NOT_ZERO','currency'=>'EUR','amount'=>$amount,'source'=>'supplier'];
+    $actual=\AIVisiory\ServiceWorkbench\RecommendationValueText::value($rec,'cost',$cost,'ru',true);
+    pdfCheck(str_contains($actual,"Сумма: $amount")&&str_contains($actual,"EUR")&&str_contains($actual,"supplier"),'preserve supplied costs and source');
+}

@@ -72,6 +72,7 @@ final class PdfEvidenceLabels {
   'ctr_interval'=>["Ctr interval","Интервал CTR","Інтервал CTR"],
   'ctr_percent'=>["CTR, %","CTR, %","CTR, %"],
   'currency'=>["Currency","Валюта","Валюта"],
+  'amount'=>["Amount","Сумма","Сума"],
   'currency_declarations'=>["Currency declarations","Указания валюты","Зазначення валюти"],
   'data_quality'=>["Data quality","Качество данных","Якість даних"],
   'date'=>["Date","Дата","Дата"],
