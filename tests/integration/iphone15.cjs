@@ -81,6 +81,43 @@ async function run(){
     assert(Number(rid)>0);
     const api=new URL('/aivisiory/api/local-reports',origin);
     api.search=new URLSearchParams({project_id:report.searchParams.get('project_id'),report_kind:'service',report_id:rid});
+    const addresses=JSON.parse(await command('addressFixtures'));
+    let addressReports=0;
+    for(const [lang,phrases] of Object.entries({
+      en:['Address only','Path length in bytes','Query length in bytes'],
+      ru:['Проверен только адрес','Длина пути в байтах','Длина строки запроса в байтах'],
+      ua:['Перевірено лише адресу','Довжина шляху в байтах','Довжина рядка запиту в байтах']
+    })){
+      for(const [index,id] of addresses.entries()){
+        await page.goto(origin+user.path.replace('lang=ru','lang='+lang),{waitUntil:'networkidle'});
+        await page.locator('.select-url[data-url-id="'+id+'"]').evaluate(button=>button.click());
+        await page.locator('#service-workbench > details').evaluate(el=>el.open=true);
+        await page.selectOption('#service-select','page_seo');
+        await page.fill('#service-html','<html><head><title>Example</title></head><body><h1>Example</h1></body></html>');
+        await page.locator('#service-html').blur();
+        const pending=page.waitForResponse(r=>r.url().includes('local-reports')&&r.request().method()==='POST');
+        await page.tap('#service-run');
+        const reply=await pending;
+        assert.equal(reply.status(),201);
+        const {saved}=await reply.json();
+        const checks=Object.fromEntries(saved.result.checks.map(row=>[row.code,row]));
+        assert.equal(checks.A10.status,index?'OBSERVED':'NEEDS_REVIEW');
+        assert.equal(checks.A10.evidence.declared_url_scheme,index?'https':'http');
+        assert.deepEqual(checks.A12.evidence,index?{url_path:'/new',path_length:4}:{url_path:'/offer',path_length:6});
+        assert.deepEqual(checks.A13.evidence,{has_query:!index,query_length:index?0:11});
+        await expect(page.locator('#service-permalink')).toBeVisible();
+        for(const stage of ['live','saved']){
+          if(stage==='saved')await page.goto(await page.locator('#service-permalink').evaluate(el=>el.href),{waitUntil:'networkidle'});
+          for(const phrase of phrases)await expect(page.locator('#service-content')).toContainText(phrase);
+        }
+        const pdf=await ctx.request.get(await page.locator('#service-pdf').evaluate(el=>el.href));
+        assert.equal(pdf.status(),200);
+        const text=require('node:child_process').execFileSync('pdftotext',['-','-'],{input:await pdf.body(),encoding:'utf8'}).replace(/\s+/g,' ');
+        for(const phrase of phrases)assert(text.includes(phrase));
+        await pdf.dispose();
+        addressReports++;
+      }
+    }
     const savedCount=await count();
     for(const switched of [false,true]){
       await page.goto(origin+user.path,{waitUntil:'networkidle'});
@@ -112,7 +149,7 @@ async function run(){
       }
     }
     assert.deepEqual(errors,[]);
-    return {ok:true,engine:'WebKit',device:'iPhone 15 emulation',viewport:profile.viewport,screen:profile.screen,checks,reauth:true,isolatedFormats:4};
+    return {ok:true,engine:'WebKit',device:'iPhone 15 emulation',viewport:profile.viewport,screen:profile.screen,checks,reauth:true,isolatedFormats:4,addressReports};
   }finally{
     fixture.stdin.end('stop\n');
     if(browser)await browser.close();

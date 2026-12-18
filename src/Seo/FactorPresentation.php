@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace AIVisiory\Seo;
 require_once __DIR__.'/MetadataFactorPresentation.php';
 require_once __DIR__.'/HtmlSnapshotText.php';
+require_once __DIR__.'/UrlFactorText.php';
 /** Translate the rendered explanation; keep stored evidence and technical limits intact. */
 final class FactorPresentation {
  public static function dictionary(string $lang):array {
@@ -18,7 +19,7 @@ final class FactorPresentation {
   static $html=null;$html??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/html_factor_display_20261105.json'),true,512,JSON_THROW_ON_ERROR);
   static $graph=null;$graph??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/site_graph_display_20261105.json'),true,512,JSON_THROW_ON_ERROR);$graphLimits=[];foreach($graph as $id=>$locales)$graphLimits[$id]=$locales[$lang];
   static $dates=null;$dates??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/modified_date_display_20261110.json'),true,32,JSON_THROW_ON_ERROR);
-  return ['html_modified_dates'=>$dates[$lang],'site_graph'=>['limitations'=>$graphLimits,'recommendations'=>$recommendations],'html_local'=>$html[$lang],'html_schema'=>$schema[$lang],'limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
+  return ['address'=>UrlFactorText::dictionary($lang),'html_modified_dates'=>$dates[$lang],'site_graph'=>['limitations'=>$graphLimits,'recommendations'=>$recommendations],'html_local'=>$html[$lang],'html_schema'=>$schema[$lang],'limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
  }
  public static function check(array $check,string $lang):array {
   if(($check['code']??null)==='HTTP_STATUS'&&($check['source']??null)==='USER_SUPPLIED_HTTP_CAPTURE'
@@ -57,6 +58,14 @@ final class FactorPresentation {
   }
   if(($check['source']??null)==='HTML_ONLY'){
    $dictionary=self::dictionary($lang);$id=$check['code']??'';$status=$check['status']??'';
+   if(isset($dictionary['address'][$id],$dictionary['states'][$status])){
+    $text=$dictionary['address'][$id];
+    $key=$id==='A13'&&$status==='OBSERVED'&&($check['evidence']['has_query']??null)===true?'query':$status;
+    $check['limitation']=$text['limitation'];
+    $check['recommendation']=$text[$key];
+    $check['display_status']=$dictionary['states'][$status];
+    return $check;
+   }
    if(isset($dictionary["states"][$status])&&HtmlSnapshotText::supports($id))return HtmlSnapshotText::translate($check,$lang,$dictionary);
    $texts=isset($dictionary['html_local']['limitations'][$id])?$dictionary['html_local']:$dictionary['html_schema'];
    if(isset($texts['limitations'][$id],$dictionary['states'][$status])){

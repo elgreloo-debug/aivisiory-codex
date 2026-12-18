@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Seo;
+require_once __DIR__.'/../Crawl/UrlReference.php';
 require_once __DIR__.'/ModifiedDateEvidence.php';require_once __DIR__.'/DeclarationFactorEvidence.php';require_once __DIR__.'/MarkupFactorEvidence.php';
 /** Typed page-local evidence for the bounded HTML-observable subset of canonical factors.
  * No Google ranking, uniqueness, page speed or live target claims.
@@ -214,8 +215,15 @@ final class FactorEvidence {
   foreach(array_merge($prev,$next) as $href){if(!is_string($href)||trim($href)==='')$broken=true;}
   $add('A23',!$valid?'NOT_MEASURED':($broken||count($prev)>1||count($next)>1?'NEEDS_REVIEW':'OBSERVED'),['prev_count'=>count($prev),'next_count'=>count($next)],'HTML link rel prev/next only; pagination traversal, crawl and indexing not verified.');
   // URL-only and HTML-declared transport evidence: not a live HTTP audit.
-  $url=$signals['url']??null;$parts=is_string($url)?parse_url($url):false;
-  $validUrl=is_array($parts)&&isset($parts['scheme'],$parts['host'])&&in_array(strtolower((string)$parts['scheme']),['http','https'],true);
+  $url=$signals['url']??null;
+  $parts=false;
+  if(is_string($url)){
+   try{
+    $normalized=\AIVisiory\Crawl\UrlReference::absolute($url);
+    if(!preg_match('/%(?![0-9a-f]{2})/i',$normalized))$parts=parse_url($normalized);
+   }catch(\InvalidArgumentException){/* An invalid address is not a zero-length measurement. */}
+  }
+  $validUrl=is_array($parts)&&($parts['port']??1)>0;
   $scheme=$validUrl?strtolower((string)$parts['scheme']):null;
   $add('A10',!$validUrl?'NOT_MEASURED':($scheme==='https'?'OBSERVED':'NEEDS_REVIEW'),['declared_url_scheme'=>$scheme],'Only the input URL scheme is observed; TLS, redirects and final response are not checked.');
   $path=$validUrl?(string)($parts['path']??'/'):null;

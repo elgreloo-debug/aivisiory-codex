@@ -25,6 +25,15 @@ try{
     $counts=$f->db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=? AND project_id=?');
     while(($line=fgets(STDIN))!==false && trim($line)!=='stop'){
         if(getenv('REAUTH_TEST')==='YES'){
+            if(trim($line)==='addressFixtures'){
+                $ids=[];
+                foreach(['http://large.example/offer?tag=a&tag=b','https://large.example/new'] as $url){
+                    $f->db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')
+                        ->execute([$f->tenant,$f->projects[0],$url,hash('sha256',$url,true)]);
+                    $ids[]=(int)$f->db->lastInsertId();
+                }
+                echo json_encode($ids)."\n";continue;
+            }
             if(trim($line)==='invalidate'){
                 $f->db->prepare('UPDATE users SET credentials_version=credentials_version+1 WHERE id=?')->execute([$f->user]);
                 echo "invalidated\n";continue;
@@ -44,5 +53,6 @@ try{
     if(getenv("JOB_FIXTURE")==="1")JobHistoryFixture::cleanup($f);
     if(getenv("ARCHIVE_FIXTURE")==="1")NetworkArchiveFixture::cleanup($f);
     $f->db->prepare('DELETE FROM service_runs WHERE tenant_id=?')->execute([$f->tenant]);
+    if(isset($ids))$f->db->prepare("DELETE FROM project_urls WHERE tenant_id=?")->execute([$f->tenant]);
     $f->cleanup();
 }

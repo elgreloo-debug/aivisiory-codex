@@ -22,6 +22,7 @@ jobs:
             sudo apt-get install -y poppler-utils
           fi
           php -l src/ServiceWorkbench/Pdf.php
+          php tests/address_factors.php
           php tests/decline_pdf_labels_20261115.php
           php tests/decline_pdf_shared_steps_20261117.php
           php tests/decline_content_pdf_compact_20261115.php
