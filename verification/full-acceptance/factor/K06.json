@@ -1,11 +1,11 @@
 {
   "object": "factor/K06",
   "reviewer": "Codex (technical review, no human attestation)",
-  "sha": "df0f1e31f874660a7e0bd3aa01d8d1d27df4d749",
+  "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
   "ci": {
-    "sha": "df0f1e31f874660a7e0bd3aa01d8d1d27df4d749",
+    "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
     "status": "PASS",
-    "evidence": "verification/robots-return-20261218/review.json"
+    "evidence": "verification/crawl-access-20261218/review.json"
   },
   "sources": {
     "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
@@ -16,11 +16,11 @@
     "src/Json.php": "41ad785873b82b7f5ec44164cf0bc83d452c6ed1d8967c6419d9094d11bbf8d9",
     "src/Audit/DiagnosticReport.php": "5bb569e2683cd94b19e7599faee4e0d9dbfb6b47d8dd0aa4777e0298c8e0c7f4",
     "src/Seo/DatasetFactorEvidence.php": "b561be25b48fb956ad89eb13415a41a4791bab368d0aec55c7d5fd5f46f30595",
-    "src/Seo/FactorPresentation.php": "8e3b323c000789085884150e31dfefc2d41d4357e6e5062d3727ca805ae60664",
+    "src/Seo/FactorPresentation.php": "be2b3a14a1d9f933d99da6c05ec21c963afad0186d8b655d229feabdca69ac7b",
     "src/Seo/CanonicalFactorCatalog.php": "2d41c5b047f60016e3a5e03b2f11e7baf4a5ab6ebce58ff5ca620f438516438e",
     "src/Seo/FactorRecommendationRules.php": "a3330a9ae1298e47a2c5b5e078556f6396cac140986d1865f916b8cc50c3ea93",
     "src/Seo/ImportedFactorMeasurements.php": "f08d6e21f708b9ac6a85e43d35b2fabaa9f95bf17edd271869667a608a1972ba",
-    "src/ServiceWorkbench/Executor.php": "f00e5370d27f63df2c8c8fdc679be1d032d04347a7a5df21aa3199f83d7cffcb",
+    "src/ServiceWorkbench/Executor.php": "fded92fe51425ee89aa47c4c00c7054bca35d128f467b7d50d9f170760da21d9",
     "src/ServiceWorkbench/RecommendationPolicy.php": "86e77ac272f60f338b827a2c9cbc8a68a463b0ab9eaeacedc404aec22b19b341",
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
     "src/ServiceWorkbench/Analyses.php": "f86c8d1463911117756c5ec6c8771e1a01a7177ae5a2824096c6e85c9a8f2f8d",
@@ -53,9 +53,10 @@
     "src/ServiceWorkbench/DeclineRecommendations.php": "ba63953398f0a75e761c62acbaa809c721432e57bb1d001b4b75754274dfe614",
     "src/ServiceWorkbench/GrowthPresentation.php": "ca6a104b6edaf9a20249a32b54caf19f0eddc29960093a12fc95d6b87afc5a47",
     "tests/integration/archive_write_race.php": "cbf42b1260925e61d5b587987a9e42bd70d5899a08388e868321ff329f7c2f1a",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "ebb00bb2c90f6ae51109f18a32ddc85528fd3901d6e3e093a9600ea3177116e9",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "6d951467bc158687795ca51a348675d605055723c5a90959a200fecb29b97580",
     "src/Seo/UrlFactorText.php": "e216afad7c8fe8479cc227c05a829aa74f2a470c08722efa80406e91e4a6ec94",
-    "src/Seo/RobotsCaptureText.php": "2b567e4f6cd557fb78676070ce1ba4e763304710e215a2a1674629fa559ed435"
+    "src/Seo/RobotsCaptureText.php": "2b567e4f6cd557fb78676070ce1ba4e763304710e215a2a1674629fa559ed435",
+    "src/Seo/CrawlCaptureText.php": "5ff35885a1d1f13afb08be99d63d645f9c6ba3ce26dfb88dd1d7c2190a2fd687"
   },
   "evidence": {
     "verification/gsc-20261217/acceptance.md": "328fbab3067ac7ee7d01a6e47aef8b2525499292490e449f9418aa0b369d8131",
@@ -73,7 +74,8 @@
     "verification/pdf-titles-mobile-20261218/review.json": "29a8dd095714ec3dd7df8b28e335318babb50619b5b9a09a57a445d62d433c90",
     "verification/pdf-browser-batch-20261218/review.json": "8c0fcefea16e0101d115cb96c4272c2eb203dbfdf65c859cab2b23ece2034018",
     "verification/address-return-20261218/review.json": "4e0d72e54e02570c52d13d980000555059f968acc72cd1dc02ce6428aa54700d",
-    "verification/robots-return-20261218/review.json": "b7442ff6f092c1c9c43ea352f500d27f75d67e069936234178947cba485979ae"
+    "verification/robots-return-20261218/review.json": "b7442ff6f092c1c9c43ea352f500d27f75d67e069936234178947cba485979ae",
+    "verification/crawl-access-20261218/review.json": "ed97ee6a35a31a1c809dbbebd4d2380a4833b1486396ea328a5e13810829b6e0"
   },
   "gates": {
     "specification": {

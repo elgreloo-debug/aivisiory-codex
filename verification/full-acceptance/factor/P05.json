@@ -15,7 +15,8 @@
     "verification/pdf-browser-batch-20261218/review.json": "8c0fcefea16e0101d115cb96c4272c2eb203dbfdf65c859cab2b23ece2034018",
     "verification/save-errors-20261218/review.json": "6f8359ff9d6d0ed86bf5f4f54abda0c72e9f4a816f38137dc12488609b108163",
     "verification/address-return-20261218/review.json": "4e0d72e54e02570c52d13d980000555059f968acc72cd1dc02ce6428aa54700d",
-    "verification/robots-return-20261218/review.json": "b7442ff6f092c1c9c43ea352f500d27f75d67e069936234178947cba485979ae"
+    "verification/robots-return-20261218/review.json": "b7442ff6f092c1c9c43ea352f500d27f75d67e069936234178947cba485979ae",
+    "verification/crawl-access-20261218/review.json": "ed97ee6a35a31a1c809dbbebd4d2380a4833b1486396ea328a5e13810829b6e0"
   },
   "sources": {
     ".github/workflows/offline-audit-regression.yml": "ffc7f0e73725790878d7d919566072c74f15a1a4c0191700feaae75f1fb674e3",
@@ -24,7 +25,7 @@
     "docs/DECLINE_CANONICAL_CONTRACT_RU.md": "9abfa32d750d54450d4624331484ade8f9912a50b12e41a6742b12c7b3ed5289",
     "public/analysis_workspace.php": "14c9fae4dd0ba0d1085bfd019480549d518a14413faef7351fd9907eaa420a3f",
     "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
-    "public/assets/js/service-workbench.js": "da7231fc87785609e1abfb52493627953fb1cd1b902526c94e91efafd1628959",
+    "public/assets/js/service-workbench.js": "233967992092672da2751e52397642ae0613a80e0d0192a43aac1830da351ad7",
     "src/Audit/DiagnosticReport.php": "5bb569e2683cd94b19e7599faee4e0d9dbfb6b47d8dd0aa4777e0298c8e0c7f4",
     "src/Db.php": "d4906ec42f10cf1e404ac0449fdc89e720bcdbf92bad7425d6cbd405214e84b0",
     "src/HistoryNumberPrecision.php": "4d43d47c13929f3bd2b39517faa154441eb4638dea7511f0b5c680a2b73b086b",
@@ -37,7 +38,7 @@
     "src/ServiceWorkbench/DeclineObservations.php": "ad8f0bec2adc9e9c31be1533f97e9242af48317c5167e93b904d71b9ec042779",
     "src/ServiceWorkbench/DeclinePdfSections.php": "6cbee0e0864ae53d918ad6feee040bd97e93b0d3d295f0fb6087bc99b05eba20",
     "src/ServiceWorkbench/DeclineRecommendations.php": "ba63953398f0a75e761c62acbaa809c721432e57bb1d001b4b75754274dfe614",
-    "src/ServiceWorkbench/Executor.php": "f00e5370d27f63df2c8c8fdc679be1d032d04347a7a5df21aa3199f83d7cffcb",
+    "src/ServiceWorkbench/Executor.php": "fded92fe51425ee89aa47c4c00c7054bca35d128f467b7d50d9f170760da21d9",
     "src/ServiceWorkbench/ImportedNextChecks.php": "36b981a11aafa5c290f05c4dcf66e4fe396e3b20b17334884f4fa36d4c97f02c",
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
     "src/ServiceWorkbench/MetricText.php": "84824119655988fee364185699f4d5748aabb4441f4b0a6a617b47f31946d9c8",
@@ -74,16 +75,16 @@
     "tests/selenium_decline_source.py": "7dc63dcf729b05dbea664940b79224358f5de4bbeecb45f4f061d4b8650cc16e",
     "tests/browser_decline_source_form_20261117.py": "eb69cddfbf3dd0e7c867e76adc16905625d8850079c99d6e080eca368a345017",
     "tests/browser_decline_source_builder_20261117.py": "4168cc47e1b7d38ff588f489ca8b05b07af85a2e38772f844640fea60dce3ad1",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "ebb00bb2c90f6ae51109f18a32ddc85528fd3901d6e3e093a9600ea3177116e9",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "6d951467bc158687795ca51a348675d605055723c5a90959a200fecb29b97580",
     "public/assets/js/pending-request.js": "a0dc11121816c85e13c543eb029683e7b137e9cd8dac97b8edf79e8957807820",
     "src/Account/WorkspaceReturn.php": "8906bfc959eaffd3b344461ccc4a0db7aa2a95014b0b4e7b6d9355359936b9f4"
   },
-  "sha": "df0f1e31f874660a7e0bd3aa01d8d1d27df4d749",
+  "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
   "reviewer": "Codex (technical review, no human attestation)",
   "ci": {
-    "sha": "df0f1e31f874660a7e0bd3aa01d8d1d27df4d749",
+    "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
     "status": "PASS",
-    "evidence": "verification/robots-return-20261218/review.json"
+    "evidence": "verification/crawl-access-20261218/review.json"
   },
   "gates": {
     "specification": {

@@ -1,18 +1,18 @@
 {
   "object": "service/decline_detection",
-  "sha": "df0f1e31f874660a7e0bd3aa01d8d1d27df4d749",
+  "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
   "reviewer": "Codex",
   "ci": {
-    "sha": "df0f1e31f874660a7e0bd3aa01d8d1d27df4d749",
+    "sha": "5eab2162ffbda6988f1d87ac7905794ad27d13a1",
     "status": "PASS",
-    "evidence": "verification/robots-return-20261218/review.json"
+    "evidence": "verification/crawl-access-20261218/review.json"
   },
   "sources": {
     "src/Services/LocalDataProcessors.php": "04d5f5187fdea2b398e0ecfa608ca2ea9047743cdfc136f4c7e94244bf6474f2",
     "config/decline_branch_inventory_20261117.json": "ed0151532096e0fbac00bd5b42f0d95a8fec2fe459b612e42a89413bf24dba2d",
     "docs/DECLINE_CANONICAL_CONTRACT_RU.md": "9abfa32d750d54450d4624331484ade8f9912a50b12e41a6742b12c7b3ed5289",
     "config/service_input_modes_20261106.json": "f8646eca18d14b43b8e78dfe455e56067d75077b2c02e286102272aa99d7b1d1",
-    "src/ServiceWorkbench/Executor.php": "f00e5370d27f63df2c8c8fdc679be1d032d04347a7a5df21aa3199f83d7cffcb",
+    "src/ServiceWorkbench/Executor.php": "fded92fe51425ee89aa47c4c00c7054bca35d128f467b7d50d9f170760da21d9",
     "src/ServiceWorkbench/DeclineMethods.php": "871c5802dbad87d4c80d45e2be14c39d4a74863e0c5fc1051040f80664f0767d",
     "src/ServiceWorkbench/DailyDecrease.php": "df40de4d35c40af3c5eaa573dcff9eb35ceb0ce13fcad28f7f1ad01997669f2c",
     "src/ServiceWorkbench/SustainedDecline.php": "d6c83255e5924b3b83afe6d38e575c3878a4dbf5e80403e4d20879b0f5b546c8",
@@ -88,7 +88,7 @@
     "src/LocalAnalysis/LocalReportStore.php": "52bfe808115b1a68a89d9d52bb8473b1d919403fe17bc00ccdb8789a34c9c90e",
     "src/Security.php": "6796cfb1d24f05f6bd34e036902d75b6a4f3c0a4f6968a7cd6fb8080fadc87b5",
     "public/analysis_workspace.php": "14c9fae4dd0ba0d1085bfd019480549d518a14413faef7351fd9907eaa420a3f",
-    "public/assets/js/service-workbench.js": "da7231fc87785609e1abfb52493627953fb1cd1b902526c94e91efafd1628959",
+    "public/assets/js/service-workbench.js": "233967992092672da2751e52397642ae0613a80e0d0192a43aac1830da351ad7",
     "tests/decline_form_examples.php": "f8e06f0d0f4d5de44332740ae6a3e12319456673ed519e62049b17e7d9f63b56",
     "tests/browser_decline_form_contract_20261117.py": "47cfbd073103602818489d7dad63683bd422c14ffb9a159233bde81abbfc5e4b",
     "tests/integration/report_job_revocation_20261117.php": "4124016872255fb6a31f7548db4f9d4dce8699a23afce6ade8692122c890aa31",
@@ -127,7 +127,7 @@
     "tests/browser_decline_source_form_20261117.py": "eb69cddfbf3dd0e7c867e76adc16905625d8850079c99d6e080eca368a345017",
     "tests/browser_decline_source_builder_20261117.py": "4168cc47e1b7d38ff588f489ca8b05b07af85a2e38772f844640fea60dce3ad1",
     "tests/decline_pdf_order.php": "caa9516851803b4b0798222dc1ec0165276238f607bad058a51b1788606c6aba",
-    ".github/workflows/decline-pdf.yml": "1fca29e9b9d3bc609a5ffae964f1de19c1fa393a04612c2762850fbfe98d0119",
+    ".github/workflows/decline-pdf.yml": "b8d17581b5cd7f6abc92f33d320b0f071b57ee954e70ec4e876f7f690080f826",
     "public/assets/js/pending-request.js": "a0dc11121816c85e13c543eb029683e7b137e9cd8dac97b8edf79e8957807820",
     "src/Account/WorkspaceReturn.php": "8906bfc959eaffd3b344461ccc4a0db7aa2a95014b0b4e7b6d9355359936b9f4"
   },
@@ -158,7 +158,8 @@
     "verification/pdf-browser-batch-20261218/review.json": "8c0fcefea16e0101d115cb96c4272c2eb203dbfdf65c859cab2b23ece2034018",
     "verification/save-errors-20261218/review.json": "6f8359ff9d6d0ed86bf5f4f54abda0c72e9f4a816f38137dc12488609b108163",
     "verification/address-return-20261218/review.json": "4e0d72e54e02570c52d13d980000555059f968acc72cd1dc02ce6428aa54700d",
-    "verification/robots-return-20261218/review.json": "b7442ff6f092c1c9c43ea352f500d27f75d67e069936234178947cba485979ae"
+    "verification/robots-return-20261218/review.json": "b7442ff6f092c1c9c43ea352f500d27f75d67e069936234178947cba485979ae",
+    "verification/crawl-access-20261218/review.json": "ed97ee6a35a31a1c809dbbebd4d2380a4833b1486396ea328a5e13810829b6e0"
   },
   "gates": {
     "all_branch_oracles": {
