@@ -20,6 +20,31 @@ function auditRows(string $text):array{
 $kpi=json_decode(stream_get_contents(STDIN),true,512,JSON_THROW_ON_ERROR);
 if(($kpi['errors']??null)!==[])throw new RuntimeException('Stale or missing KPI proof');
 $current=auditRows(file_get_contents(__DIR__.'/../docs/LAUNCH_REPORT_RU.md'));
+// A local backup pass must stay tied to the exact scheduler and restore drill.
+$root=dirname(__DIR__);
+$overlay=json_decode(file_get_contents($root.'/config/local_acceptance_overlay_20261116.json'),true,512,JSON_THROW_ON_ERROR);
+$local=$overlay['overrides']['backup:local']??[];
+$complete=($local['status']??null)==='COMPLETE_LOCAL';
+if($current['backup:local'][1]!==($complete?100:0))throw new RuntimeException('Local backup status mismatch');
+if($complete){
+    $path=$local['evidence']??'';
+    if(!preg_match('~^verification/backup-local-[0-9]+/review\.json$~D',$path))throw new RuntimeException('Missing local backup review');
+    $proof=json_decode(file_get_contents("$root/$path"),true,512,JSON_THROW_ON_ERROR);
+    if(($proof['ci']['conclusion']??null)!=='success'||!preg_match('/^[a-f0-9]{40}$/D',$proof['ci']['headSha']??'')
+        ||($proof['restore']['fixture_rows']??0)!==1000000||($proof['restore']['local_drill']['within_rto']??null)!==true)
+        throw new RuntimeException('Missing backup drill');
+    foreach(['src/Operations/LocalSchedule.php','src/Operations/ScheduleHealth.php','src/Operations/StreamSnapshot.php',
+        'src/Operations/StreamBackupRotation.php','src/Operations/BackupAlert.php','tests/integration/backup_local.php',
+        'tests/integration/stream_snapshot_restore_20261106.php','tests/integration/stream_backup_rotation_20261106.php',
+        'scripts/operations_schedule.php','scripts/operations_health.php'] as $file){
+        if(!isset($proof['sources'][$file]))throw new RuntimeException("Missing backup source $file");
+    }
+    foreach($proof['sources'] as $file=>$digest){
+        if(!preg_match('~^(?:config|scripts|src|tests)/[a-zA-Z0-9_/]+\.(?:php|json)$~D',$file)
+            ||!hash_equals($digest,hash_file('sha256',"$root/$file")))throw new RuntimeException("Stale backup evidence $file");
+    }
+    echo "PASS local backup evidence and source hashes\n";
+}
 if(isset($argv[1])){
     $old=auditRows(file_get_contents($argv[1]));
     foreach($current as $id=>[$previous])if(($old[$id][1]??null)!==$previous)

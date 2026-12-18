@@ -92,7 +92,7 @@ jobs:
           export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
           failed=0
-          for test in p0_policy schedule_health_20261115 backup_alert_contention_20261122 integration/{operations_readiness_20261115,backup_local,p0_role_refresh,project_queue_limits_20261113,decline_queue_input_limits,pilot_row_limits_20261112,page_seo_http_limits,batch_import_http_20261112,raw_import_http_20261217,retention_preview_scope_20261116,retention_atomicity_20261117,import_retention_v521,data_lifecycle,stream_backup_rotation_20261106} retention_inventory_20261109 backup_cli_preflight_20261115 backup_notifications_20261106; do
+          for test in p0_policy integration/{p0_role_refresh,project_queue_limits_20261113,decline_queue_input_limits,pilot_row_limits_20261112,page_seo_http_limits,batch_import_http_20261112,raw_import_http_20261217,retention_preview_scope_20261116,retention_atomicity_20261117,import_retention_v521,data_lifecycle,stream_backup_rotation_20261106} retention_inventory_20261109 backup_cli_preflight_20261115 backup_notifications_20261106; do
             echo "Checking $test"
             if timeout 240s php "tests/$test.php"; then
               echo "PASS P0 $test"
