@@ -49,6 +49,9 @@ jobs:
           php tests/backlink_publications.php
           php -d memory_limit=128M tests/backlink_integrity.php
           php tests/integration/backlink_topics.php
+          php -d memory_limit=128M tests/backlink_limits.php
+          AIVISIORY_PILOT_LIMITS=YES timeout 100s php -d memory_limit=128M tests/integration/backlink_recovery.php
+          php tests/integration/decline_queue_input_limits.php
           chromedriver --port=9515 > "$RUNNER_TEMP/driver.log" 2>&1 &
           driver=$!
           php -S 127.0.0.1:8123 -t public scripts/dev_router.php > "$RUNNER_TEMP/web.log" 2>&1 &
