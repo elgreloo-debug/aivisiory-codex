@@ -1,8 +1,14 @@
 {
-  "version": "local-acceptance-overlay-20261117-v17",
+  "version": "local-acceptance-overlay-20261218-v18",
   "baseline": "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json",
   "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
   "overrides": {
+    "backup:local": {
+      "status": "COMPLETE_LOCAL",
+      "execution": "LOCAL",
+      "evidence": "verification/backup-local-20261218/review.json",
+      "next_action": "Повторить локальную проверку при изменении зависимостей. Внешняя копия и переключение проверяются отдельно."
+    },
     "data:retention-approval": {
       "status": "PARTIAL",
       "execution": "LOCAL_REVIEW",
