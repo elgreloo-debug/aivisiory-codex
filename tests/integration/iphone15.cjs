@@ -176,6 +176,10 @@ async function run(){
         await page.goto(origin+user.path,{waitUntil:'networkidle'});
         assert.equal(await command('revoke'),'1');
         assert.equal((await page.goto(origin+user.path)).status(),401);
+        const entry=page.locator("#workspace-sign-in");
+        await expect(entry).toBeVisible();
+        assert((await entry.boundingBox()).height>=44);
+        assert(new URL(await entry.getAttribute("href"),origin).searchParams.has("resume"));
         await page.tap('#workspace-sign-in');
         await page.waitForURL('**/login?*');
         await page.fill('[name=email]',who.email);
@@ -198,5 +202,6 @@ async function run(){
   }
 }
 run().then(report=>console.log(JSON.stringify(report))).catch(e=>{
+  console.error("WebKit failure",String(e.message).split("\n")[0].split("http")[0].slice(0,65));
   console.error(e.name,e.stack?.split('\n').filter(l=>l.includes('iphone15.cjs:')));process.exitCode=1;
 });

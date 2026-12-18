@@ -59,7 +59,12 @@ catch(Throwable $e){
   }
   $login='/aivisiory/login?'.http_build_query(['lang'=>$locale]+($token!==''?['resume'=>$token]:[]));
   $title=ServiceText::errors($locale)['unauthenticated'];
-  echo '<!doctype html><html lang="'.View::e($locale).'"><meta charset="utf-8"><title>'.View::e($title).'</title><main><a id="workspace-sign-in" href="'.View::e($login).'">'.View::e($title).'</a></main></html>';
+  $label=match($locale){'ru'=>'Войти снова','ua','uk'=>'Увійти знову',default=>'Sign in again'};
+  echo '<!doctype html><html lang="'.View::e($locale).'"><head><meta charset="utf-8">'
+   .'<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">'
+   .'<title>'.View::e($label).' | AIVisiory</title><link rel="stylesheet" href="/aivisiory/assets/css/account.css"></head>'
+   .'<body><main class="card"><h1>AIVisiory</h1><p>'.View::e($title).'</p>'
+   .'<a id="workspace-sign-in" class="button" href="'.View::e($login).'">'.View::e($label).'</a></main></body></html>';
   exit;
  }
  exit($code===403?'Access denied':($code===404?'Report not found':'Workspace unavailable'));
