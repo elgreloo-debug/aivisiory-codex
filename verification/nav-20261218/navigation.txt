@@ -1,0 +1,13 @@
+PASS nav_before en HTML PDF
+PASS nav_after en HTML PDF
+PASS nav_unknown en HTML PDF
+PASS nav_boundary en HTML PDF
+PASS nav_before ru HTML PDF
+PASS nav_after ru HTML PDF
+PASS nav_unknown ru HTML PDF
+PASS nav_boundary ru HTML PDF
+PASS nav_before ua HTML PDF
+PASS nav_after ua HTML PDF
+PASS nav_unknown ua HTML PDF
+PASS nav_boundary ua HTML PDF
+PASS 36 PDF pages and navigation counterexamples

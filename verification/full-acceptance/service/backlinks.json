@@ -1,11 +1,11 @@
 {
   "object": "service/backlinks",
-  "sha": "e7d9789d0af1358c937535bd40f5c3ce24b55cfa",
+  "sha": "2df99802af3bbff55ff7266730e246d318e3a2f0",
   "reviewer": "Codex (technical review, no human attestation)",
   "ci": {
-    "sha": "e7d9789d0af1358c937535bd40f5c3ce24b55cfa",
+    "sha": "2df99802af3bbff55ff7266730e246d318e3a2f0",
     "status": "PASS",
-    "evidence": "verification/tri-20261218/review.json"
+    "evidence": "verification/nav-20261218/review.json"
   },
   "sources": {
     ".github/workflows/backlinks.yml": "53fb4fad393e3e00dddcc16bed485048e3d921be24000fe66de19f533ec03a49",
@@ -62,7 +62,7 @@
     "src/ServiceWorkbench/NativeImport.php": "c4d98535b7d82f2e6f8e4d43726e6032fc57d9b698b4e818ed0634024b3a57b3",
     "src/ServiceWorkbench/Pdf.php": "67fae2907d951a809422fd52b4baa9e210e8198af9c37c72773e021cb13e0b62",
     "src/ServiceWorkbench/PdfBudget.php": "a51fa4bcc4393ddce724761a69a16ab5859b363993bf318aab21457958286cfe",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "a6bf2c1ff7986c069fc7bc54f37a20838f30a62750dd344eab920afcf567aad1",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "524cc8b1187b366dbd931491f397e58518edef13be7d1ae9d3dedcb533417458",
     "src/ServiceWorkbench/PdfPagination.php": "6d0da8477cf2d3004a733654b453764b95c122d5e9a76f9af0d8b652da43763c",
     "src/ServiceWorkbench/PdfText.php": "10f7526e78dece5e16b4094001f84ea94ebd1477ee38ccda2eaa3966e3517a7b",
     "src/ServiceWorkbench/PdfUnicodeFont.php": "19f0bc91648bf185bb4d7522eb6022aa05763eae4af47250da276d7ca2bb2bbc",
@@ -146,7 +146,8 @@
     "verification/four-20261218/review.json": "da72ad51414ab667398e6d6918a583be724e8238033b5226b050a02b494f05c2",
     "verification/seven-20261218/review.json": "d8d6936f47ed54a2511e397094199aca3d6f9fee6c7ce77fd01477262b0c2492",
     "verification/brief-20261218/review.json": "732da50dd5b94e35982e1e8d52821c64476e4b588358b7a64c1f42ec6bd21848",
-    "verification/tri-20261218/review.json": "490549efeabf381cde26acfddeb06457b022bb04b5f4232fa310975a197e9668"
+    "verification/tri-20261218/review.json": "490549efeabf381cde26acfddeb06457b022bb04b5f4232fa310975a197e9668",
+    "verification/nav-20261218/review.json": "418ec1c05de0c9acc37155c16fb68a0227049fe568e844ed77e85a43e5169774"
   },
   "gates": {
     "invalid_empty_boundary": {

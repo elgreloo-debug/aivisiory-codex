@@ -1,11 +1,11 @@
 {
   "object": "service/ga4",
-  "sha": "e7d9789d0af1358c937535bd40f5c3ce24b55cfa",
+  "sha": "2df99802af3bbff55ff7266730e246d318e3a2f0",
   "reviewer": "Codex visual review of Poppler page sheets, selected 144 dpi lines and tagged order. No human attestation.",
   "ci": {
-    "sha": "e7d9789d0af1358c937535bd40f5c3ce24b55cfa",
+    "sha": "2df99802af3bbff55ff7266730e246d318e3a2f0",
     "status": "PASS",
-    "evidence": "verification/tri-20261218/review.json"
+    "evidence": "verification/nav-20261218/review.json"
   },
   "sources": {
     "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
@@ -63,7 +63,7 @@
     "tests/pdf_catalog_order.php": "fefbcb1b27c51e11956447e67be8c465e9c31c618a31848ee8e1c812e2b3c437",
     "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
     "src/ServiceWorkbench/PdfText.php": "10f7526e78dece5e16b4094001f84ea94ebd1477ee38ccda2eaa3966e3517a7b",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "a6bf2c1ff7986c069fc7bc54f37a20838f30a62750dd344eab920afcf567aad1",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "524cc8b1187b366dbd931491f397e58518edef13be7d1ae9d3dedcb533417458",
     "tests/integration/journey32.cjs": "bd30e27c4c218750882ee6e6e645ab1b9bcd79c530127ab29d10877c86f32123",
     "src/ServiceWorkbench/PdfPagination.php": "6d0da8477cf2d3004a733654b453764b95c122d5e9a76f9af0d8b652da43763c",
     "public/assets/js/service-workbench.js": "ee49a5b933b350bbccf036917d00615db6a5b9615cbcdafe96cdb2146fefa063",
@@ -89,7 +89,8 @@
     "verification/tri-20261218/ga4.jpg": "18f4fe3fa02898b4dcf6ff24b2a78a37ce186eca70c9ee352b25c0eb37e1db51",
     "verification/tri-20261218/ga4-wrap.jpg": "41d45f8431b39bcef01967fd25b837af19043ea57a2b534cc09e57c1769e4ea1",
     "verification/tri-20261218/pages.txt": "c99d87c3356056a388a48c9c40ff13231998a1e3b02994e966b4c43f2f6383df",
-    "verification/tri-20261218/review.json": "490549efeabf381cde26acfddeb06457b022bb04b5f4232fa310975a197e9668"
+    "verification/tri-20261218/review.json": "490549efeabf381cde26acfddeb06457b022bb04b5f4232fa310975a197e9668",
+    "verification/nav-20261218/review.json": "418ec1c05de0c9acc37155c16fb68a0227049fe568e844ed77e85a43e5169774"
   },
   "gates": {
     "persistence_and_access": {
