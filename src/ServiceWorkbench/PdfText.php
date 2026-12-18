@@ -11,7 +11,13 @@ final class PdfText {
  public static function field(string $key,string $value,string $lang):string {
   $i=match($lang){'ru'=>1,'ua','uk'=>2,default=>0};
   $labels=match($key){
+   'dimension'=>match($value){
+    'url'=>['URL','URL','URL'],'country'=>['Country','Страна','Країна'],
+    'query'=>['Query','Запрос','Запит'],'device'=>['Device','Устройство','Пристрій'],default=>null},
    'method'=>match($value){
+    'Exact token comparison against supplied visible page text; lexical evidence only.'=>[
+     $value,'Проверены только точные совпадения слов в переданном видимом тексте страницы.',
+     'Перевірено лише точні збіги слів у наданому видимому тексті сторінки.'],
     'USER_IMPORTED SERP snapshot; positions, titles, snippets and listed features are user-supplied, not fetched or independently verified; observations count supplied unique position-URL pairs; ranked_urls counts distinct normalized URLs; empty result is not evidence of universal absence'=>[
      'Imported positions, titles, snippets and features were not independently verified. Observations count unique position and URL pairs. URL totals count distinct normalized addresses. An empty sample does not establish absence from all results.',
      'Позиции, заголовки, описания и элементы выдачи взяты из импорта без независимой проверки. Наблюдения считают уникальные пары позиции и URL. Адреса подсчитаны после нормализации без повторов. Пустой снимок не доказывает отсутствие сайта во всей выдаче.',
@@ -21,11 +27,12 @@ final class PdfText {
      'Сопоставлены переданные наборы ключевых слов. Для каждого пробела учитываются только разные страницы конкурентов. Спрос, релевантность и полнота охвата темы не оценивались.',
      'Зіставлено надані набори ключових слів. Для кожної прогалини враховано лише різні сторінки конкурентів. Попит, релевантність і повноту охоплення теми не оцінювали.'],
     default=>null},
-   'kind'=>$value==='field_samples'?['Field samples','Полевые замеры','Польові вимірювання']:null,
+   'kind'=>$value==='lab'?['Lab measurement','Лабораторный замер','Лабораторний вимір']:($value==='field_samples'?['Field samples','Полевые замеры','Польові вимірювання']:null),
    'band'=>match($value){
     'poor'=>['Poor','Плохо','Погано'],'good'=>['Good','Хорошо','Добре'],
     'needs_improvement'=>['Needs improvement','Нужно улучшить','Потрібно поліпшити'],default=>null},
    'metric'=>match($value){
+    'lighthouse_performance'=>['Lighthouse performance','Производительность Lighthouse','Продуктивність Lighthouse'],
     'lcp_ms'=>['LCP, ms','LCP, мс','LCP, мс'],'inp_ms'=>['INP, ms','INP, мс','INP, мс'],
     'clicks'=>['Clicks','Клики','Кліки'],default=>null},
    'operator'=>$value==='lt'?['Less than','Меньше','Менше']:null,

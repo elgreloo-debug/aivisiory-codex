@@ -19,6 +19,15 @@ foreach(['en','ru','ua'] as $lang){
         $bytes=Pdf::render($saved,$lang);
         pdfCheck(file_put_contents($file,$bytes)===strlen($bytes),$name);
         $pages+=inspectCatalog($file,$lang,['#2',$saved['created_at']]);
+        $text=pdfRead('pdftotext',$file);
+        pdfCheck(!preg_match('/\b[a-z]+(?:_[a-z]+)+\b/',$text),"$name $lang raw field in controlled fixture");
+        $labels=[
+            'monitoring/schedule'=>['Configured rules','Настроенные правила','Налаштовані правила'],
+            'technical_seo/site_graph'=>['Minimum depth','Минимальная глубина','Мінімальна глибина'],
+            'technical_seo/url_inventory'=>['Record numbers','Номера записей','Номери записів'],
+            'pagespeed/lab'=>['Lighthouse performance','Производительность Lighthouse','Продуктивність Lighthouse']
+        ];
+        if(isset($labels[$name]))pdfCheck(str_contains(pdfCompact($text),pdfCompact($labels[$name][array_search($lang,['en','ru','ua'],true)])),"$name $lang label");
         $files++;
     }
 }
