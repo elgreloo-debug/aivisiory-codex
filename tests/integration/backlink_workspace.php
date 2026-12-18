@@ -70,7 +70,16 @@ try {
         $click('#service-data-label');
         $js('const select=document.getElementById("service-select"); select.value="backlinks";select.dispatchEvent(new Event("change",{bubbles:true}))');
         $enter=static fn(string $s)=>$js('const e=document.getElementById("service-data"); e.value=arguments[0];e.dispatchEvent(new Event("input",{bubbles:true}))',$s);
+        if($name==='combined'){
+            $enter(json_encode(['sampled'=>'false']+$case[0],JSON_THROW_ON_ERROR));
+            $click('#service-run');
+            until(fn()=>$js('return document.getElementById("service-message").getAttribute("role")==="alert" && document.getElementById("service-form").getAttribute("aria-busy")!=="true"'));
+            checkPage($reports()===$before,'invalid sampled string saved');
+        }
         $enter(json_encode($case[0],JSON_THROW_ON_ERROR));
+        if($name==='resolved'){
+            $js('const field=document.getElementById("service-field-complete");field.value="true";field.dispatchEvent(new Event("change",{bubbles:true}))');
+        }
         $click('#service-run');
         until(fn()=>$js('return !document.getElementById("service-permalink").hidden && document.getElementById("service-form").getAttribute("aria-busy")==="false"'));
         $link=$js('return document.getElementById("service-permalink").href');
