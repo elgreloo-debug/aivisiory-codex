@@ -2,6 +2,8 @@
 
 ## Актуальная точка продолжения
 
+- 18.12.2026. [Backlinks F09 и F15](BACKLINK_PATTERNS_RU.md) на a3e18b6. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50239570537) — 15 отчётов MySQL, 15 повторов, 45 пар HTML/PDF и 33 отчёта Chrome. Проверены повторы внутри хоста и между хостами, без оценки спама. 208/1779, 50/349, 0/35, первый сервис 8/10, локально 26/31. NO-GO. Safari на iPhone — MANUAL_REQUIRED, blocked: manual-device-required. Сверить итоговый CI backlinks, продолжать доступные проверки Backlinks, включая F10–F14 и источники данных.
+
 - 18.12.2026. [Backlinks F04, F06, F07, F08](BACKLINK_HISTORY_RU.md) на dd940bc. [MySQL, Chrome, 512 наборов](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50229023238). По решению владельца F04 показывает признаки и причины без балла. Safari и физические устройства остаются открытыми, продолжать доступные задачи. 200/1779, 48/349, 0/35, первый сервис 8/10, локально 26/31. NO-GO. Далее Backlinks — полная проверка входов, ограничений и F09. Сверить итоговый CI backlinks.
 
 - 18.12.2026. [F03](BACKLINK_TOPICS_RU.md) на d326208. [MySQL и Chrome](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50227348043). Принята сверка меток тем в JSON, без вывода о реальной релевантности страниц. Проверены также контрпримеры F01/F02/F05. 184/1779, 44/349, 0/35, первый сервис 8/10, локально 26/31. NO-GO. Далее Backlinks — завершить матрицу проверок входных данных, F04, F06 и F07. Для первого сервиса остаются Safari, устройства, экранный диктор, PDF/UA. Сверить итоговый CI backlinks.

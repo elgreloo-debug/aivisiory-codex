@@ -1,14 +1,14 @@
 {
   "object": "factor/B03",
   "reviewer": "Codex (technical review, no human attestation)",
-  "sha": "dd940bc0cd1fe4c93c0e224dc6d1fd338c10cb57",
+  "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
   "ci": {
-    "sha": "dd940bc0cd1fe4c93c0e224dc6d1fd338c10cb57",
+    "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
     "status": "PASS",
-    "evidence": "verification/backlink-history-20261218/review.json"
+    "evidence": "verification/backlink-patterns-20261218/review.json"
   },
   "sources": {
-    "config/factor_display_20261103.json": "20ed332fefe7dac0894704e70c537d93e014e225c5edf04086e2f46c134ee3dc",
+    "config/factor_display_20261103.json": "d508cae113e830fb1ce57b1948a14db9c2acd0c5b899ed4f799f6d3694951931",
     "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
     "config/metadata_display_20261103.json": "f1d62650e43d78903decddd6c2416944c90f0bc6f78419ad50d8adc516e5abaa",
     "resources/fonts/DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
@@ -33,7 +33,7 @@
     "src/ServiceWorkbench/PdfText.php": "5f34a8cbf5ce1241308b0301b8e3bb1caecd7a2e3984cec20126caa47fa925b5",
     "src/ServiceWorkbench/ServiceInputProtocol.php": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
     "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
-    "src/ServiceWorkbench/View.php": "859f0c36143182e32120f755f3bfda4f2fa8cb5ff4c5664106821cdf8703447b",
+    "src/ServiceWorkbench/View.php": "4c795fa2d9e74d545d224f4dd3dc671a8fdf30d03187f489589d9134b3f44111",
     "src/Services/LocalPageBundle.php": "2ee5bd9025f57e6e6a6beb16fac1a4c79be0aa98398e1a5d7fb53a11ec2846b6",
     "tests/html_url_binding.php": "8c5688cb22f6d2881e547385ec45a6491b9887f3c4de91d99307198933112a10",
     "tests/integration/page_seo_html9.php": "e7d953058afedac8b49e911259eb8e12707a1560b1abad563e4708475f06ce28",
@@ -55,7 +55,8 @@
     "verification/growth-20261217/acceptance.json": "e293b85bb27422764cb02dd8f9bd4c4654ad981483dea049adbcc41b5629acdc",
     "verification/decline-pdf-20261218/review.json": "17b10b3e10177769399a0ba0d502634a8497761e19db6dbc8c1701cc1b027d8a",
     "verification/backlink-topics-20261218/review.json": "fd674afb4e3d0a98b2b54bc408d3a633f0abaac066d54c2ff94ea03c1429805e",
-    "verification/backlink-history-20261218/review.json": "080c188772fd58c25d2edd53f35bdb06e6ccb277d9812e533b9841e9486c185a"
+    "verification/backlink-history-20261218/review.json": "080c188772fd58c25d2edd53f35bdb06e6ccb277d9812e533b9841e9486c185a",
+    "verification/backlink-patterns-20261218/review.json": "04aa1a287742ed2bb227638fb925e6bf278ff02b2653f7beb59c2e6cdadf08af"
   },
   "gates": {
     "specification": {

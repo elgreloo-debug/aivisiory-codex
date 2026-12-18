@@ -5,7 +5,8 @@
     "verification/decline-firefox-20261217/review.json": "5d413e1e01e1785035384db3cb40d905ee54e47866105e91ee732e3a0c9f16e7",
     "verification/decline-pdf-20261218/review.json": "17b10b3e10177769399a0ba0d502634a8497761e19db6dbc8c1701cc1b027d8a",
     "verification/backlink-topics-20261218/review.json": "fd674afb4e3d0a98b2b54bc408d3a633f0abaac066d54c2ff94ea03c1429805e",
-    "verification/backlink-history-20261218/review.json": "080c188772fd58c25d2edd53f35bdb06e6ccb277d9812e533b9841e9486c185a"
+    "verification/backlink-history-20261218/review.json": "080c188772fd58c25d2edd53f35bdb06e6ccb277d9812e533b9841e9486c185a",
+    "verification/backlink-patterns-20261218/review.json": "04aa1a287742ed2bb227638fb925e6bf278ff02b2653f7beb59c2e6cdadf08af"
   },
   "sources": {
     ".github/workflows/offline-audit-regression.yml": "2dd65e2a322c9bd1c24887af51d171af965ad1a447736972a3199f97ff0a2132",
@@ -14,7 +15,7 @@
     "docs/DECLINE_CANONICAL_CONTRACT_RU.md": "9abfa32d750d54450d4624331484ade8f9912a50b12e41a6742b12c7b3ed5289",
     "public/analysis_workspace.php": "fdd79601f5a4167743163e83a3feebcc9c4d3b7157324cc6ad6e4147a850d82b",
     "public/api/local_reports.php": "a1c78e04ca5888ede0ef8e910f8def11e3bef2b3789342d36405e9cb490d8acf",
-    "public/assets/js/service-workbench.js": "b599bfdb0d4351aa5be688298302bf81ae4b4d0a9e6336f9bef0b1b90ad5b9bb",
+    "public/assets/js/service-workbench.js": "048c3b40d459c6bee504c0029565668306f3a5a6e523840bf089635491c9e832",
     "src/Audit/DiagnosticReport.php": "5bb569e2683cd94b19e7599faee4e0d9dbfb6b47d8dd0aa4777e0298c8e0c7f4",
     "src/Db.php": "d4906ec42f10cf1e404ac0449fdc89e720bcdbf92bad7425d6cbd405214e84b0",
     "src/HistoryNumberPrecision.php": "4d43d47c13929f3bd2b39517faa154441eb4638dea7511f0b5c680a2b73b086b",
@@ -28,9 +29,9 @@
     "src/ServiceWorkbench/DeclinePdfSections.php": "6cbee0e0864ae53d918ad6feee040bd97e93b0d3d295f0fb6087bc99b05eba20",
     "src/ServiceWorkbench/DeclineRecommendations.php": "ba63953398f0a75e761c62acbaa809c721432e57bb1d001b4b75754274dfe614",
     "src/ServiceWorkbench/Executor.php": "99c3a6b51517b4143b1503e907eab4bdac103444fc3fbc9d1523db897849b10c",
-    "src/ServiceWorkbench/ImportedNextChecks.php": "7b84cbca7e0d07f03aeb6d3d2b5364b382d59c0fd18b0bab10b4dc542dd0ef85",
+    "src/ServiceWorkbench/ImportedNextChecks.php": "f4bbfe3cc0ca8adc968ba10d4158e2d9d79be7a80a79b2dbee2f40093759512b",
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
-    "src/ServiceWorkbench/MetricText.php": "bd921965198f14dd2f91838a4799a2abb773e845d64cec8b590861b256d0f4b6",
+    "src/ServiceWorkbench/MetricText.php": "4073d4554eb19d435e96c198ed53a0655fdbf79bf8dd88acb972b169f3ef446a",
     "src/ServiceWorkbench/Pdf.php": "0acbc65d096dcea6c6bd6300fb84bea23850508922e618254854a99872ac8898",
     "src/ServiceWorkbench/PdfBudget.php": "a51fa4bcc4393ddce724761a69a16ab5859b363993bf318aab21457958286cfe",
     "src/ServiceWorkbench/PdfPagination.php": "ec06e2aaa7dec549a6b21316b15bb5a599c2d47f8cb66ad69f30357d4b809663",
@@ -42,7 +43,7 @@
     "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
     "src/ServiceWorkbench/SupplementalEvidence.php": "25e84777d6cb4e6ca235b0fa9c97a9546fb0e628a9eb0179f15f085adbd65ccc",
     "src/ServiceWorkbench/SustainedDecline.php": "d6c83255e5924b3b83afe6d38e575c3878a4dbf5e80403e4d20879b0f5b546c8",
-    "src/ServiceWorkbench/View.php": "859f0c36143182e32120f755f3bfda4f2fa8cb5ff4c5664106821cdf8703447b",
+    "src/ServiceWorkbench/View.php": "4c795fa2d9e74d545d224f4dd3dc671a8fdf30d03187f489589d9134b3f44111",
     "src/Services/LocalDataProcessors.php": "04d5f5187fdea2b398e0ecfa608ca2ea9047743cdfc136f4c7e94244bf6474f2",
     "tests/decline_content_daily_oracles.php": "fa50b41bc23b06247de95371c1b86de5f1887c30cd647041f4573cb548df4515",
     "tests/decline_content_quality_20261115.php": "cff80fdff18ca4c0cfd9620738ce58f38154191f68042c3a11ee11f8dfaf62c7",
@@ -65,12 +66,12 @@
     "tests/browser_decline_source_form_20261117.py": "eb69cddfbf3dd0e7c867e76adc16905625d8850079c99d6e080eca368a345017",
     "tests/browser_decline_source_builder_20261117.py": "4168cc47e1b7d38ff588f489ca8b05b07af85a2e38772f844640fea60dce3ad1"
   },
-  "sha": "dd940bc0cd1fe4c93c0e224dc6d1fd338c10cb57",
+  "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
   "reviewer": "Codex (technical review, no human attestation)",
   "ci": {
-    "sha": "dd940bc0cd1fe4c93c0e224dc6d1fd338c10cb57",
+    "sha": "a3e18b6a7d3e91cd54f34d8cf27c7a79a34c313c",
     "status": "PASS",
-    "evidence": "verification/backlink-history-20261218/review.json"
+    "evidence": "verification/backlink-patterns-20261218/review.json"
   },
   "gates": {
     "specification": {
