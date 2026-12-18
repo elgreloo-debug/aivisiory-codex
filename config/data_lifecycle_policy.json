@@ -1,6 +1,8 @@
 {
   "version": "data-lifecycle-groq-20261111",
-  "scope": "Explicit confirmed manual removal; no automatic retention period is implied",
+  "scope": "Review only after 180 days. Explicit confirmation required for any erasure. Protected categories and legal holds take precedence.",
+  "retention_days": {"reports":180,"source_files":180,"logs":180,"financial_records":180},
+  "recovery_objectives": {"rpo_hours":24,"rto_hours":4},
   "project_delete_order": [
     "groq_execution_jobs",
     "service_alerts",

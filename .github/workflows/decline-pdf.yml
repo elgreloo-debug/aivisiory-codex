@@ -38,3 +38,4 @@ jobs:
           php tests/decline_compact_pdf_20261113.php
           php tests/pdf_catalog_order.php "$(mktemp -d)"
           php tests/decline_pdf_order.php "$(mktemp -d)"
+          php tests/backlink_pdf_order.php "$(mktemp -d)"

@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__."/../../src/DataLifecycle/ReviewPolicy.php";
 require_once __DIR__.'/../../src/Db.php';
 require_once __DIR__.'/../../src/Operations/StreamSnapshot.php';
 use AIVisiory\Operations\StreamSnapshot as S;
@@ -26,7 +27,10 @@ try{
  foreach($records as $i=>$r){$c=sodium_crypto_secretstream_xchacha20poly1305_push($state,json_encode($r),"AIVSS1\0",$i===2?SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_FINAL:0);$tiny.=pack('N',strlen($c)).$c;}file_put_contents($dir.'/tiny.aivs',$tiny);
  try{S::restore($db,$connector,$name,$dir.'/tiny.aivs',$key);throw new LogicException('existing schema overwritten');}catch(DomainException $e){sd($e->getMessage()==='REFUSE_EXISTING_RESTORE_SCHEMA','existing schema protected');}
  sd((int)$target->query('SELECT COUNT(*) FROM `'.$table.'`')->fetchColumn()===1000000,'existing restored rows preserved');
- $report=['status'=>'PASS','assertions'=>$n,'fixture_rows'=>1000000,'archive_bytes'=>$metadata['bytes'],'tables'=>$metadata['tables'],'total_restored_rows'=>$restored['rows'],'duration_seconds'=>round((hrtime(true)-$start)/1e9,3),'peak_php_bytes'=>memory_get_peak_usage(true),'scope'=>'Actual full-schema local export/isolated restore beyond64MiB, one-million binary/generated/timestamp rows, wrong-key and oversized-row guards. No offsite/PITR/failover certification.'];$out=getenv('AIVISIORY_STREAM_OUT');if($out){if(!preg_match('~^verification/[a-zA-Z0-9_/-]+$~D',$out)||str_contains($out,'..')||is_file($out.'/receipt.json')||is_file($out.'/restore-drill.json'))throw new RuntimeException('INVALID_OUTPUT');file_put_contents($out.'/restore-drill.json',json_encode($report,JSON_PRETTY_PRINT)."\n");}echo json_encode($report)."\n";
+ $report=['status'=>'PASS','assertions'=>$n,'fixture_rows'=>1000000,'archive_bytes'=>$metadata['bytes'],'tables'=>$metadata['tables'],'total_restored_rows'=>$restored['rows'],'duration_seconds'=>round((hrtime(true)-$start)/1e9,3),'peak_php_bytes'=>memory_get_peak_usage(true),'scope'=>'Actual full-schema local export/isolated restore beyond64MiB, one-million binary/generated/timestamp rows, wrong-key and oversized-row guards. No offsite/PITR/failover certification.'];
+ $report["local_drill"]=\AIVisiory\DataLifecycle\ReviewPolicy::recovery(null,$report["duration_seconds"]);
+ if (!$report["local_drill"]["within_rto"]) throw new RuntimeException("RTO_EXCEEDED");
+ $out=getenv('AIVISIORY_STREAM_OUT');if($out){if(!preg_match('~^verification/[a-zA-Z0-9_/-]+$~D',$out)||str_contains($out,'..')||is_file($out.'/receipt.json')||is_file($out.'/restore-drill.json'))throw new RuntimeException('INVALID_OUTPUT');file_put_contents($out.'/restore-drill.json',json_encode($report,JSON_PRETTY_PRINT)."\n");}echo json_encode($report)."\n";
 }finally{
  if($db->inTransaction())$db->rollBack();$target=null;if($ownsRestore)$db->exec('DROP DATABASE `'.$name.'`');$db->exec('DROP TABLE IF EXISTS `'.$huge.'`');$db->exec('DROP TABLE IF EXISTS `'.$table.'`');$db->prepare('SET SESSION sql_mode=?')->execute([$mode]);foreach(glob($dir.'/*') as $file)unlink($file);rmdir($dir);
 }
