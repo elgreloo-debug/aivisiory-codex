@@ -29,6 +29,8 @@ const words={ru:['Всего','Запрос не выполнен.','Запис�
   const turn=n=>nav.locator('button[data-page="'+n+'"]:not([data-append])');
   const enter=async el=>{await el.focus();await el.press('Enter');};
   for(const [lang,[total,error,empty]] of Object.entries(words))for(const width of [360,1280]){
+   // A same-document fragment navigation retains the preceding search.
+   await p.goto("about:blank");
    await p.setViewportSize({width,height:800});
    await p.goto(base+'/aivisiory/analysis-workspace?project_id='+project+'&lang='+lang+'#network-history');
    await message.waitFor({state:'attached'});
