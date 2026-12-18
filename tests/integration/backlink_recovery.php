@@ -107,8 +107,14 @@ try{
         verifyLink($run['status']==='SUCCEEDED'&&$run['billing']['decision']==='NO_BILLING_LINK','large worker');
         $result=Results::read($db,$u,$p,$job);
         $source=Store::get($db,$t,$u,$p,$id)['result'];
-        verifyLink($result['metrics']['backlinks']===1000&&$result['detail']['links']===$source['detail']['links']
-            &&$result['detail']['links'][999]['anchor']===$data['rows'][999]['anchor'],'result truncated');
+        // MySQL JSON normalizes object keys, the worker LONGTEXT retains insertion order.
+        verifyLink($result["metrics"]["backlinks"]===1000&&count($result["detail"]["links"])===1000&&count($source["detail"]["links"])===1000,"row count");
+        foreach($result["detail"]["links"] as $i=>$row){
+            $stored=$source["detail"]["links"][$i];
+            ksort($row);ksort($stored);
+            verifyLink($row===$stored,"stored link mismatch ".$i);
+            foreach(["anchor","source_url","target_url"] as $field)verifyLink($row[$field]===$data["rows"][$i][$field],"input mismatch ".$field." ".$i);
+        }
         $seconds=(hrtime(true)-$start)/1e9;
         verifyLink($seconds<60&&memory_get_peak_usage(true)<=134217728,'resource budget');
         printf("PASS Backlinks %s input=%d result=%d elapsed cumulative=%.3fs parent peak=%d\n",$result['source'],strlen(json_encode($data)),strlen(json_encode($result,JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE)),$seconds,memory_get_peak_usage(true));
