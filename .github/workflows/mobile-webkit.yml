@@ -46,6 +46,7 @@ jobs:
           trap 'kill "$web" 2>/dev/null || true' EXIT
           curl --retry 8 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:8123/aivisiory/login > /dev/null
           NODE_PATH="$RUNNER_TEMP/driver/node_modules" timeout 150s node tests/integration/iphone_webkit.cjs
+          php tests/workspace_return.php
           NODE_PATH="$RUNNER_TEMP/driver/node_modules" timeout 150s php tests/integration/iphone15.php http://127.0.0.1:8123/aivisiory/login?lang=ru
       - name: Check private proxy backend and session flags (loopback HTTP only)
         env:

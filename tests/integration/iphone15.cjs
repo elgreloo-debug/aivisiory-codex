@@ -8,7 +8,7 @@ const origin='http://127.0.0.1:8123';
 async function run(){
   assert(/^http:\/\/127\.0\.0\.1:8123\/aivisiory\/login(?:\?lang=(?:en|ru|ua))?$/.test(url));
   const data=require('node:fs').readFileSync(0,'utf8');
-  const fixture=spawn('php',['tests/support/iphone_session.php'],{stdio:['pipe','pipe','inherit']});
+  const fixture=spawn('php',['tests/support/iphone_session.php'],{env:{...process.env,REAUTH_TEST:'YES'},stdio:['pipe','pipe','inherit']});
   const ended=new Promise(resolve=>fixture.once('exit',resolve));
   const output=createInterface({input:fixture.stdout})[Symbol.asyncIterator]();
   let browser;
@@ -74,8 +74,45 @@ async function run(){
       }
       checks.push({lang,invalidJson:true,offlineRetry:true,savedOnce:true,reopened:true});
     }
+    // Exercise a real login after invalidating the current credentials version.
+    const command=async name=>{fixture.stdin.write(name+'\n');return (await output.next()).value};
+    const report=new URL(page.url());
+    const rid=report.searchParams.get('service_report_id');
+    assert(Number(rid)>0);
+    const api=new URL('/aivisiory/api/local-reports',origin);
+    api.search=new URLSearchParams({project_id:report.searchParams.get('project_id'),report_kind:'service',report_id:rid});
+    const savedCount=await count();
+    for(const switched of [false,true]){
+      await page.goto(origin+user.path,{waitUntil:'networkidle'});
+      await page.locator('#service-workbench > details').evaluate(el=>el.open=true);
+      await page.selectOption('#service-select','backlinks');
+      await page.tap('#service-data-label');
+      await page.fill('#service-data',data);
+      await page.locator('#service-data').blur();
+      assert.equal(await command('invalidate'),'invalidated');
+      await page.tap('#service-run');
+      await expect(page.locator('#service-message[role=alert]')).toHaveText(/Сеанс/);
+      await expect(page.locator('#workspace-sign-in')).toBeVisible();
+      await page.tap('#workspace-sign-in');
+      await page.waitForURL('**/login?*');
+      const who=switched?JSON.parse(await command('second')):user;
+      await page.fill('[name=email]',who.email);
+      await page.fill('[name=password]',who.password);
+      await page.fill('[name=tenant_id]',String(who.tenant));
+      await page.locator('form:has(input[name=password]) button').first().click();
+      await page.waitForURL(switched?'**/dashboard?*':'**/analysis-workspace?*');
+      if(switched)assert.equal(new URL(page.url()).searchParams.has('project_id'),false);
+      else assert.equal(page.url(),origin+user.path);
+      assert.equal(await count(),savedCount);
+      for(const url of [report.href,api.href,api.href+'&format=pdf',api.href+'&format=csv']){
+        const result=await ctx.request.get(url,{maxRedirects:0});
+        assert.equal(result.status(),switched?404:200);
+        if(switched)assert(!result.headers()['content-disposition']);
+        await result.dispose();
+      }
+    }
     assert.deepEqual(errors,[]);
-    return {ok:true,engine:'WebKit',device:'iPhone 15 emulation',viewport:profile.viewport,screen:profile.screen,checks};
+    return {ok:true,engine:'WebKit',device:'iPhone 15 emulation',viewport:profile.viewport,screen:profile.screen,checks,reauth:true,isolatedFormats:4};
   }finally{
     fixture.stdin.end('stop\n');
     if(browser)await browser.close();

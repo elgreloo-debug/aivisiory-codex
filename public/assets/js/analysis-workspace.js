@@ -109,7 +109,7 @@
    const response=await fetch('/aivisiory/api/local-reports',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,csrf:c.csrf,request_key:key})});
    if(!response.ok){
     const pending=globalThis.AIVPendingRequests;
-    const code=await pending.refusal(response,retry,key);
+    const code=await pending.refusal(response,retry,key,'workflow-message');
     show(pending.refusalText(c,code)||(response.status===409?t.conflict:t.save_failed),true,origin);
     return;
    }

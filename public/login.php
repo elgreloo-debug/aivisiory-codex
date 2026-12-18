@@ -2,6 +2,9 @@
 declare(strict_types=1);
 require_once __DIR__.'/../src/Security.php';require_once __DIR__.'/../src/Auth.php';require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/LoginGuard.php';require_once __DIR__.'/../src/Account/AccountPage.php';
 use AIVisiory\Security\Security;use AIVisiory\Auth\Auth;use AIVisiory\Infrastructure\Db;use AIVisiory\Security\LoginGuard;use AIVisiory\Account\AccountPage;use AIVisiory\Account\AccountText;
+require_once __DIR__.'/../src/Account/WorkspaceReturn.php';
+use AIVisiory\Account\WorkspaceReturn;
+use AIVisiory\Dashboard\ProjectRepository;
 Security::headers();header('Referrer-Policy: no-referrer');header('Cache-Control: no-store');header('Content-Type: text/html; charset=UTF-8');
 $method=$_SERVER['REQUEST_METHOD']??'';
 if(!in_array($method,['GET','POST'],true)){http_response_code(405);header('Allow: GET, POST');exit;}
@@ -15,6 +18,7 @@ if(getenv('AIVISIORY_PILOT_LIMITS')==='YES'){
  }
 }
 session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
+$resume=WorkspaceReturn::token($_SESSION,($method==='POST'?$_POST:$_GET)['resume']??null);
 $t=AccountText::get($lang);$error=false;$message='';
 if($method==='POST'&&($_POST['action']??null)==='health_session_cleanup'){
  require_once __DIR__.'/../src/Account/AnonymousSessionCleanup.php';
@@ -32,7 +36,10 @@ if($method==='POST'){
   $db=Db::connect();$digest=LoginGuard::digest($email,(int)$tenant,(string)($_SERVER['REMOTE_ADDR']??''),(string)(getenv('AIVISIORY_RATE_SECRET')?:''));
   $identity=LoginGuard::attempt($db,$digest,static fn():array=>Auth::login($db,$email,$password,(int)$tenant));
   $preference=$db->prepare('SELECT locale FROM user_preferences WHERE user_id=?');$preference->execute([$identity['user_id']]);$savedLocale=$preference->fetchColumn();$activeLocale=is_string($savedLocale)&&in_array($savedLocale,['en','ru','uk'],true)?$savedLocale:$lang;
-  Auth::establish($identity);$_SESSION['locale']=$activeLocale;header('Location: /aivisiory/dashboard?lang='.$activeLocale,true,303);exit;
+  $destination=WorkspaceReturn::destination($_SESSION,$resume,$identity,$activeLocale,
+      static fn($org,$user,$project)=>ProjectRepository::activeProject($db,$org,$user,$project)!==null);
+  Auth::establish($identity);$_SESSION['locale']=$activeLocale;
+  header('Location: '.$destination,true,303);exit;
  }catch(Throwable $e){$error=true;$message=$t['login_error'];if($e->getMessage()==='CSRF_INVALID'){http_response_code(403);$message=$t['csrf'];}}
 }
-echo AccountPage::render('login',$lang,Security::csrfToken(),$message,$error);
+echo AccountPage::render('login',$lang,Security::csrfToken(),$message,$error,'',true,$resume);

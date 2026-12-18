@@ -194,11 +194,20 @@
    ru:'Форма устарела. Скопируйте введённые данные перед обновлением страницы. Перед повторной отправкой проверьте историю отчётов.',
    uk:'Форма застаріла. Скопіюйте введені дані перед оновленням сторінки. Перед повторним надсиланням перевірте історію звітів.'
  };
- async function refusal(response,retry,key){
+ async function refusal(response,retry,key,messageId){
   const body=await response.json().catch(()=>null);
   retry.rejected(key,response.status);
   if(response.status===409&&body?.error==='IDEMPOTENCY_CONFLICT')retry.conflict(key);
-  return reportFailure(response.status,body);
+  const code=reportFailure(response.status,body);
+  if(code==='UNAUTHENTICATED'&&root.document){
+   const link=root.document.getElementById('workspace-sign-in');
+   if(link){
+    const target=root.document.getElementById(messageId);
+    if(target)target.after(link);
+    link.hidden=false;
+   }
+  }
+  return code;
  }
  function refusalText(c,code){
   const e=c.service_errors||{};
@@ -211,6 +220,11 @@
    case 'REQUEST_TOO_LARGE':return e.request_size;
    default:return null;
   }
+ }
+ if(root.document?.getElementById('workspace-sign-in')){
+  // Never restore a cached workspace under a different signed-in account.
+  root.addEventListener('pagehide',event=>{if(event.persisted)root.document.body.hidden=true;});
+  root.addEventListener('pageshow',event=>{if(event.persisted)root.location.reload();});
  }
  const exported=Object.freeze({create,forWorkspace,confirmed,refusal,refusalText});if(typeof module!=='undefined'&&module.exports)module.exports=exported;else root.AIVPendingRequests=exported;
 })(globalThis);

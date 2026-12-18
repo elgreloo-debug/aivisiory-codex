@@ -3,12 +3,13 @@ declare(strict_types=1);
 namespace AIVisiory\Account;
 require_once __DIR__.'/AccountText.php';
 final class AccountPage {
- public static function render(string $mode,string $locale,string $csrf,string $message='',bool $error=false,string $token='',bool $available=true):string {
+ public static function render(string $mode,string $locale,string $csrf,string $message='',bool $error=false,string $token='',bool $available=true,string $resume=''):string {
   $t=AccountText::get($locale);$e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
   $paths=['login'=>'login','register'=>'register','forgot'=>'forgot-password','verify'=>'verify-email','reset'=>'reset-password','resend'=>'resend-verification'];
   $nav='';foreach(['login','register','forgot','resend'] as $key)$nav.='<a href="/aivisiory/'.$paths[$key].'?lang='.$locale.'">'.$e($t[$key]).'</a>';
   $languages='';foreach(['en'=>'EN','ru'=>'RU','uk'=>'UA'] as $lang=>$label)$languages.='<a href="/aivisiory/'.$paths[$mode].'?'.$e(http_build_query(['lang'=>$lang]+($token!==''?['token'=>$token]:[]))).'" lang="'.$lang.'">'.$label.'</a>';
   $fields='<input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="lang" value="'.$locale.'">';
+  if($mode==='login'&&$resume!=='')$fields.='<input type="hidden" name="resume" value="'.$e($resume).'">';
   if(in_array($mode,['login','register','forgot','resend'],true))$fields.='<label>'.$e($t['email']).'<input name="email" type="email" required maxlength="254" autocomplete="username"></label>';
   if(in_array($mode,['login','register','reset'],true)){
    $new=$mode!=='login';$fields.='<label>'.$e($t['password']).'<input name="password" type="password" required '.($new?'minlength="12" ':'').'maxlength="1024" autocomplete="'.($new?'new-password':'current-password').'"></label>';

@@ -24,6 +24,19 @@ try{
     echo json_encode(['email'=>$email->fetchColumn(),'password'=>$password,'tenant'=>$f->tenant,'path'=>$path],JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n";
     $counts=$f->db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=? AND project_id=?');
     while(($line=fgets(STDIN))!==false && trim($line)!=='stop'){
+        if(getenv('REAUTH_TEST')==='YES'){
+            if(trim($line)==='invalidate'){
+                $f->db->prepare('UPDATE users SET credentials_version=credentials_version+1 WHERE id=?')->execute([$f->user]);
+                echo "invalidated\n";continue;
+            }
+            if(trim($line)==='second'){
+                $other=bin2hex(random_bytes(16));
+                $f->db->prepare('UPDATE users SET password_hash=?,email_verified_at=UTC_TIMESTAMP() WHERE id=?')
+                    ->execute([AIVisiory\Auth\Auth::passwordHash($other),$f->other]);
+                $email->execute([$f->other]);
+                echo json_encode(['email'=>$email->fetchColumn(),'password'=>$other,'tenant'=>$f->tenant])."\n";continue;
+            }
+        }
         $counts->execute([$f->tenant,$f->projects[0]]);
         echo $counts->fetchColumn()."\n";
     }

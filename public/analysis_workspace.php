@@ -14,6 +14,8 @@ use AIVisiory\ServiceWorkbench\{Store as ServiceStore,View as ServiceView,Text a
 use AIVisiory\PageSet\{PageSetStore,PageSetView,PageSetText};
 use AIVisiory\NetworkAnalysis\NetworkReportStore as NetworkStore;use AIVisiory\NetworkAnalysis\NetworkText as NetworkText;
 use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Infrastructure\Db;use AIVisiory\LocalAnalysis\LocalReportStore as Store;use AIVisiory\LocalAnalysis\WorkspaceText as Text;use AIVisiory\LocalAnalysis\WorkspaceView as View;
+require_once __DIR__.'/../src/Account/WorkspaceReturn.php';
+use AIVisiory\Account\WorkspaceReturn;
 Security::headers();header('Content-Type: text/html; charset=UTF-8');header('Cache-Control: no-store');
 if(($_SERVER['REQUEST_METHOD']??'')!=='GET'){http_response_code(405);header('Allow: GET');exit;}
 session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
@@ -46,11 +48,13 @@ try {
  if($saved&&isset($saved['result']['diagnostics']))$config['initialPlan']=\AIVisiory\Audit\DiagnosticView::plan($saved['result']['diagnostics']+['recommendations'=>$saved['result']['recommendations']],$lang);
 }catch(InvalidArgumentException $e){http_response_code(422);exit('Invalid request');}
 catch(Throwable $e){$code=$e->getMessage()==='LOCAL_REPORT_NOT_FOUND'?404:Security::errorCode($e);http_response_code($code===500?503:$code);exit($code===401?'Sign in required':($code===403?'Access denied':($code===404?'Report not found':'Workspace unavailable')));}
+$resume=WorkspaceReturn::issue($_SESSION,$project);
 $filters=$serviceSaved?HistoryReturn::filters($_GET):[];
 $dashboard='/aivisiory/dashboard?'.http_build_query(['lang'=>$lang]+($project?['project_id'=>$project]:[])+$filters).($serviceSaved?'#service-history':'');
 $context=$serviceSaved?(($filters?'&'.http_build_query($filters):'').'#service-content'):'';
 $e=static fn(mixed $v):string=>View::e($v);
 ?><!doctype html><html lang="<?=$e($lang)?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=$e($t['title'])?> | AIVisiory</title><link rel="stylesheet" href="/aivisiory/assets/css/analysis-workspace.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/approved-workspace-v813.css"></head><body><main>
+<a id="workspace-sign-in" hidden href="/aivisiory/login?lang=<?=$e($lang)?>&amp;resume=<?=$e($resume)?>"><?=$e(WorkspaceReturn::label($lang))?></a>
 <header><a class="brand" href="/aivisiory/dashboard">AIVisiory<span>.com</span></a><nav><a href="<?=$e($dashboard)?>"><?=$e($t['dashboard'])?></a><?php foreach(['en'=>'EN','ru'=>'RU','uk'=>'UA'] as $l=>$name):?><a href="<?=$e($project?$savedLink($l).$context:'/aivisiory/analysis-workspace?lang='.$l)?>"><?=$e($name)?></a><?php endforeach;?></nav></header>
 <h1><?=$e($t['title'])?></h1><p class="lead"><?=$e($t['intro'])?></p>
 <section class="panel"><form method="get" action="/aivisiory/analysis-workspace"><input type="hidden" name="lang" value="<?=$e($lang)?>"><label for="project-selector"><?=$e($t['project'])?></label><div class="line"><select id="project-selector" name="project_id" required><?php foreach($projectPage['items'] as $p):?><option value="<?=(int)$p['id']?>"<?=(int)$p['id']===$project?' selected':''?>><?=$e($p['hostname'])?></option><?php endforeach;?></select><button type="submit"<?=$projectPage['items']?'':' disabled'?>><?=$e($t['choose'])?></button></div></form>

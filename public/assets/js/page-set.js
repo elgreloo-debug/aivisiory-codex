@@ -47,7 +47,7 @@
    const response=await fetch(api,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,csrf:c.csrf,request_key:key})});
    if(!response.ok){
     const pending=globalThis.AIVPendingRequests;
-    const code=await pending.refusal(response,retry,key);
+    const code=await pending.refusal(response,retry,key,'set-message');
     show(pending.refusalText(c,code)||t.retry,true);
     return;
    }
