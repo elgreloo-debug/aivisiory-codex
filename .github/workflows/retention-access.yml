@@ -1,0 +1,45 @@
+name: Local retention and access
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retention:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: local_only_test
+          MYSQL_DATABASE: aivisiory_integration_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -plocal_only_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, mbstring, dom, curl
+      - name: Read-only inventory and access boundaries
+        env:
+          AIVISIORY_ENV: test
+          AIVISIORY_DISPOSABLE_DB: 'YES'
+          AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
+          AIVISIORY_DB_USER: root
+          AIVISIORY_DB_PASSWORD: local_only_test
+        run: |
+          set -eu
+          php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
+          export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
+          php tests/integration/review_inventory.php
+          php scripts/retention_review.php
+          for test in retention_inventory_20261109 integration/{p0_role_refresh,retention_preview_scope_20261116,retention_atomicity_20261117,import_retention_v521,data_lifecycle,pilot_row_limits_20261112,batch_import_http_20261112,raw_import_http_20261217}; do
+            timeout 180s php "tests/$test.php"
+            echo "PASS scope $test"
+          done
