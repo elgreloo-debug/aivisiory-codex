@@ -1,0 +1,633 @@
+{
+  "baseline": "695d18960e2b35f7605497e2f635832b92128ac2",
+  "ci": {
+    "conclusion": "success",
+    "headSha": "c5819073d1e979fe9fd6bdb947a691feb610f2f1",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "name": "decline-pdf",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v6"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run shivammathur/setup-php@v2"
+          },
+          {
+            "conclusion": "success",
+            "name": "Check PHP reports with Poppler"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v6"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job"
+          }
+        ]
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50225913959"
+  },
+  "reviewer": "Codex, visual inspection of Poppler renders and source diff, no independent human attestation",
+  "regressions": [
+    "Before b7c805c, ru-daily-sequence page 1 ended with the first date range alone. After the fix page 2 starts with heading, date and explanation.",
+    "Before c581907 general history exposed raw codes and English keys. Same localized observation renderer now covers daily, general and suppressed recommendations."
+  ],
+  "scope": "Both branches x EN RU UA x quiet, sampled import, threshold and sequence. Reviewed 42 raster previews including wraps and page breaks. Additional 365-day RU maximum: visual sample 1,96,193. All 235 pages checked for bounding boxes, order of visible text against tagged text ignoring whitespace and artifacts, and dates with recommendation IDs. No screen-reader, PDF/UA, other service or commercial claim.",
+  "retention": "Only decline_detection content inserts context and only supported decline_detection uses changed PDF lines. Other exports and HTML localized() unchanged. P05 and service retain calculations, history and recommendations, with export rechecked. No other factor gate added or re-tested. Prior evidence and CI retained below.",
+  "artifacts": {
+    "verification/decline-pdf-20261218/date.png": "699612e131aa0478f016ea496427ff4368008d719a4827dcdd22511956aeed93",
+    "verification/decline-pdf-20261218/en.jpg": "23accd8995519ebc98aecdb2fb27b9507b1d2bbb5f979641968324aa7085817f",
+    "verification/decline-pdf-20261218/maximum.jpg": "83fc709464d9c74cccf5755ce7158613ef38d0017b699f73e96096785c4faa27",
+    "verification/decline-pdf-20261218/reports.txt": "55ffd32ce9ffbcec64b95e1de328a8366ed761e4493ea5eadff4a5130f575c64",
+    "verification/decline-pdf-20261218/ru.jpg": "6e93421d1c5cfe2d53e27129d63f225e7696edd051af3f82616bae3a96d7b308",
+    "verification/decline-pdf-20261218/ua.jpg": "4e391480da8d24c70bd16489f1ecfbe09c8c324abb744b4e903f4bbc3259189c"
+  },
+  "retained": {
+    "factor/A01": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A03": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A07": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A11": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A23": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B01": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B02": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B03": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B04": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B26": {
+      "previous": {
+        "sha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
+        "status": "PASS",
+        "evidence": "verification/decline-firefox-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C01": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C02": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C03": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C04": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C05": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C06": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E12": {
+      "previous": {
+        "sha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
+        "status": "PASS",
+        "evidence": "verification/decline-firefox-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F01": {
+      "previous": {
+        "sha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
+        "status": "PASS",
+        "evidence": "verification/decline-firefox-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F02": {
+      "previous": {
+        "sha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
+        "status": "PASS",
+        "evidence": "verification/decline-firefox-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F05": {
+      "previous": {
+        "sha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
+        "status": "PASS",
+        "evidence": "verification/decline-firefox-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/G20": {
+      "previous": {
+        "sha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
+        "status": "PASS",
+        "evidence": "verification/decline-firefox-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/G21": {
+      "previous": {
+        "sha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
+        "status": "PASS",
+        "evidence": "verification/decline-firefox-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H25": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H27": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H31": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/I01": {
+      "previous": {
+        "sha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
+        "status": "PASS",
+        "evidence": "verification/decline-firefox-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/J15": {
+      "previous": {
+        "sha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
+        "status": "PASS",
+        "evidence": "verification/decline-firefox-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/J18": {
+      "previous": {
+        "sha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
+        "status": "PASS",
+        "evidence": "verification/decline-firefox-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K01": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K02": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K03": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K04": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K05": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K06": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K07": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K08": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/N11": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/O11": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/O13": {
+      "previous": {
+        "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+        "status": "PASS",
+        "evidence": "verification/growth-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P01": {
+      "previous": {
+        "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
+        "status": "PASS",
+        "evidence": "verification/p05-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P02": {
+      "previous": {
+        "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
+        "status": "PASS",
+        "evidence": "verification/p05-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P05": {
+      "previous": {
+        "sha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
+        "status": "PASS",
+        "evidence": "verification/decline-firefox-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P07": {
+      "previous": {
+        "sha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
+        "status": "PASS",
+        "evidence": "verification/decline-firefox-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "service/decline_detection": {
+      "previous": {
+        "sha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
+        "status": "PASS",
+        "evidence": "verification/decline-firefox-20261217/review.json"
+      },
+      "gates": [
+        "all_branch_oracles",
+        "invalid_empty_boundary",
+        "complete_specification",
+        "persistence_and_access",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "recommendation_chain"
+      ]
+    }
+  }
+}

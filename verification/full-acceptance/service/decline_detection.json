@@ -1,11 +1,11 @@
 {
   "object": "service/decline_detection",
-  "sha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
+  "sha": "c5819073d1e979fe9fd6bdb947a691feb610f2f1",
   "reviewer": "Codex",
   "ci": {
-    "sha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
+    "sha": "c5819073d1e979fe9fd6bdb947a691feb610f2f1",
     "status": "PASS",
-    "evidence": "verification/decline-firefox-20261217/review.json"
+    "evidence": "verification/decline-pdf-20261218/review.json"
   },
   "sources": {
     "src/Services/LocalDataProcessors.php": "04d5f5187fdea2b398e0ecfa608ca2ea9047743cdfc136f4c7e94244bf6474f2",
@@ -79,7 +79,7 @@
     "src/ServiceWorkbench/FormSchemas.php": "2cfffe881fb14a7d663f29e7949a7e9eede976863850b9003b21e933eb7f123e",
     ".github/workflows/decline-acceptance.yml": "f8c4bc3325c461bae29755727ae9d4c67361d8957cf93a83ed95115789a4d34f",
     "src/ServiceWorkbench/View.php": "b930d1b5cc7104d9baf2d32499123f0013ea2acde6024bbe2a2645626dd923d2",
-    "src/ServiceWorkbench/Pdf.php": "5ecc259f6c21e36464f50cd2199c490c807242d28b2b3aa1a9c972d51ad8da92",
+    "src/ServiceWorkbench/Pdf.php": "0acbc65d096dcea6c6bd6300fb84bea23850508922e618254854a99872ac8898",
     "src/ServiceWorkbench/ReportComparison.php": "fc45a32a4aeeb1335c539662e1dc622902d726087b7b11d133977ebcbb1f56bf",
     "src/ServiceWorkbench/DeclineRecommendations.php": "ba63953398f0a75e761c62acbaa809c721432e57bb1d001b4b75754274dfe614",
     "src/Services/ReportJobAccess.php": "5d4f35162bb5fe08902caa033bbd3daaca49080d27474aeb62de23cf9982843e",
@@ -118,14 +118,16 @@
     "src/Services/ProjectQueueLimits.php": "ad44343cf2f969000bdcb77b50fddca31fa3f449fe5ec30de9dff08359bb6e52",
     "src/ServiceWorkbench/ReportBudget.php": "cf82e826c8616b2dbb764f298a2c269cfed9a857249db6ae2c70ff76b496b8e0",
     "src/ServiceWorkbench/PdfBudget.php": "a51fa4bcc4393ddce724761a69a16ab5859b363993bf318aab21457958286cfe",
-    "src/ServiceWorkbench/DeclinePdfSections.php": "defb7335761b8e02039b08e3537a2699ecdc7adcb0593c1c176dbbb71f192284",
+    "src/ServiceWorkbench/DeclinePdfSections.php": "6cbee0e0864ae53d918ad6feee040bd97e93b0d3d295f0fb6087bc99b05eba20",
     "tests/decline_pdf_visual_fixture_20261117.php": "b3dd8910fb859c087ee0667cd61c7e92b80fc3f8093af2a1b590075f1feb25ba",
     ".github/workflows/decline-source-ui.yml": "2945bcc2e3302bb7f149daa8fc4507ec57ad57ffb4d63fd4ee5da59715914285",
     "tests/requirements-decline-ui.txt": "697de263e50c7708b43e8180721d1d78e8ffc92be825ecb01fa234112bad5eec",
     "tests/decline_source_fixture.py": "61f2b4aafa1aa7d96fcfdd76059402cb7eb92ea7b9bffe15bc201cb2f13ad53e",
     "tests/selenium_decline_source.py": "7dc63dcf729b05dbea664940b79224358f5de4bbeecb45f4f061d4b8650cc16e",
     "tests/browser_decline_source_form_20261117.py": "eb69cddfbf3dd0e7c867e76adc16905625d8850079c99d6e080eca368a345017",
-    "tests/browser_decline_source_builder_20261117.py": "4168cc47e1b7d38ff588f489ca8b05b07af85a2e38772f844640fea60dce3ad1"
+    "tests/browser_decline_source_builder_20261117.py": "4168cc47e1b7d38ff588f489ca8b05b07af85a2e38772f844640fea60dce3ad1",
+    "tests/decline_pdf_order.php": "caa9516851803b4b0798222dc1ec0165276238f607bad058a51b1788606c6aba",
+    ".github/workflows/decline-pdf.yml": "f6526331ed716de29d02bc6f8ca0e5eec499796adcbe7e9565466facb23aea75"
   },
   "evidence": {
     "verification/decline-modes-20261217/review.json": "b955f0441956036cf559f6de23cb55716036493d2cba67deb23badad6dde3108",
@@ -134,7 +136,14 @@
     "verification/decline-contract-20261217/contract.md": "3f20b37489df8e62d513467042be3b8a10b27f7d876645f0155b062c48ca3cbe",
     "verification/decline-contract-20261217/review.json": "7c895eb4e58bdddf13550b122d68bf6b292546d98aace380d58d42be5b53b348",
     "verification/decline-recovery-20261217/review.json": "6496777a51720a9e9207205b4c984f08ea842b32a60474a9dbbc75294a11d752",
-    "verification/decline-firefox-20261217/review.json": "5d413e1e01e1785035384db3cb40d905ee54e47866105e91ee732e3a0c9f16e7"
+    "verification/decline-firefox-20261217/review.json": "5d413e1e01e1785035384db3cb40d905ee54e47866105e91ee732e3a0c9f16e7",
+    "verification/decline-pdf-20261218/date.png": "699612e131aa0478f016ea496427ff4368008d719a4827dcdd22511956aeed93",
+    "verification/decline-pdf-20261218/en.jpg": "23accd8995519ebc98aecdb2fb27b9507b1d2bbb5f979641968324aa7085817f",
+    "verification/decline-pdf-20261218/maximum.jpg": "83fc709464d9c74cccf5755ce7158613ef38d0017b699f73e96096785c4faa27",
+    "verification/decline-pdf-20261218/reports.txt": "55ffd32ce9ffbcec64b95e1de328a8366ed761e4493ea5eadff4a5130f575c64",
+    "verification/decline-pdf-20261218/ru.jpg": "6e93421d1c5cfe2d53e27129d63f225e7696edd051af3f82616bae3a96d7b308",
+    "verification/decline-pdf-20261218/ua.jpg": "4e391480da8d24c70bd16489f1ecfbe09c8c324abb744b4e903f4bbc3259189c",
+    "verification/decline-pdf-20261218/review.json": "17b10b3e10177769399a0ba0d502634a8497761e19db6dbc8c1701cc1b027d8a"
   },
   "gates": {
     "all_branch_oracles": {
@@ -164,6 +173,10 @@
     "recommendation_chain": {
       "status": "PASS",
       "evidence": "verification/decline-recovery-20261217/review.json"
+    },
+    "visual_pdf_and_reading_order": {
+      "status": "PASS",
+      "evidence": "verification/decline-pdf-20261218/review.json"
     }
   }
 }
