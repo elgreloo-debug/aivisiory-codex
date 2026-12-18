@@ -15,5 +15,10 @@ function cases32():array{
     $cases['monitoring/schedule']=['schedule'=>['rule_key'=>'check32','source_service'=>'gsc','interval_seconds'=>60],'rules'=>$inputs['monitoring']['rules']];
     foreach($read('p1_input_modes_20261106/extra')['cases'] as $name=>$value)$cases[$name]=$value['input'];
     foreach($read('decline_registered_modes_20261117')['cases'] as $name=>$value)$cases['decline_detection/'.$name]=$value['input'];
+    foreach(['competitor_analysis','content_gaps'] as $id){
+        $numeric=$inputs[$id];
+        $numeric['pages'][1]['keywords']=['123','0','07','7','123'];
+        $cases[$id.'/numeric']=$numeric;
+    }
     return $cases;
 }

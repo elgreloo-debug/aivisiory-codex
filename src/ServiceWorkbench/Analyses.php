@@ -54,8 +54,15 @@ final class Analyses {
     $at=Input::stamp($d['observed_at']??null);$w=Input::number($d['viewport_width']??null,10000);$body=Input::number($d['content_width']??null,100000);if($w<1)throw new \InvalidArgumentException('INVALID_VIEWPORT');return ['observed_at'=>$at,'metrics'=>['viewport_width'=>$w,'content_width'=>$body,'horizontal_overflow'=>$body>$w],'method'=>'Provided rendered width observation only; no browser executed by server'];
    case 'competitor_analysis':case 'content_gaps':
     $period=Input::period($d);$sets=Input::rows($d['pages']??null,25);$out=[];$seen=[];$own=null;$union=[];
-    foreach($sets as $p){$url=Input::url($p['url']??null);if(isset($seen[$url]))throw new \InvalidArgumentException('DUPLICATE_COMPETITOR');$seen[$url]=true;$terms=$p['keywords']??null;if(!is_array($terms)||!array_is_list($terms)||count($terms)>500)throw new \InvalidArgumentException('INVALID_KEYWORDS');$map=[];foreach($terms as $q)$map[Input::key(Input::text($q))]=true;$out[$url]=array_keys($map);if($url===($context['url']??null))$own=$map;else$union+=$map;}
-    if($own===null||count($sets)<2)throw new \InvalidArgumentException('OWN_AND_COMPETITOR_EVIDENCE_REQUIRED');$gaps=array_values(array_diff(array_keys($union),array_keys($own)));
+    foreach($sets as $p){$url=Input::url($p['url']??null);if(isset($seen[$url]))throw new \InvalidArgumentException('DUPLICATE_COMPETITOR');$seen[$url]=true;$terms=$p['keywords']??null;if(!is_array($terms)||!array_is_list($terms)||count($terms)>500)throw new \InvalidArgumentException('INVALID_KEYWORDS');
+      // Numeric search terms are strings. PHP casts numeric array keys to integers.
+      $map=[];
+      foreach($terms as $q){
+       $term=Input::key(Input::text($q));
+       $map["q:".$term]=$term;
+      }
+      $out[$url]=array_values($map);if($url===($context['url']??null))$own=$map;else$union+=$map;}
+    if($own===null||count($sets)<2)throw new \InvalidArgumentException('OWN_AND_COMPETITOR_EVIDENCE_REQUIRED');$gaps=array_values(array_diff_key($union,$own));
     // Rank only by occurrence across independently supplied competitor pages.
     // This is evidence coverage, not keyword volume, ranking difficulty or demand.
     $evidence=[];$competitorCount=count($out)-1;

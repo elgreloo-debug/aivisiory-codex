@@ -38,9 +38,15 @@ jobs:
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
           command -v pdftotext || sudo apt-get install -y poppler-utils
           php tests/service_cases32.php
+          php -d memory_limit=128M tests/service_oracles32.php
+          php tests/content_gap_evidence_v292.php
           php tests/integration/service_matrix32.php
           php tests/service_semantics_v516.php
           php tests/service_adverse_v517.php
           php tests/feature_service_contracts.php
           php tests/p0_services_20261106.php
           php tests/url_inventory_chain_20261106.php
+          php tests/integration/generic_job_revocation_20261117.php
+          php tests/integration/report_result_revocation_20261117.php
+          php tests/integration/report_job_revocation_20261117.php
+          php tests/integration/linked_report_revocation_20261117.php
