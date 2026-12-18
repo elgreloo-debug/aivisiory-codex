@@ -15908,6 +15908,16 @@
                 "x-maxUtf8Bytes": 500,
                 "description": "Known anchor text, max500 UTF-8 bytes. Missing/null is unknown; explicit whitespace-only text is empty."
               },
+              "source_topic": {
+                "type": ["string", "null"],
+                "x-maxUtf8Bytes": 120,
+                "description": "Optional user-declared source page topic for exact label comparison in F03."
+              },
+              "target_topic": {
+                "type": ["string", "null"],
+                "x-maxUtf8Bytes": 120,
+                "description": "Optional target page topic in the same vocabulary. Must agree across rows. Blank or missing labels are unknown."
+              },
               "nofollow": {
                 "type": [
                   "boolean",

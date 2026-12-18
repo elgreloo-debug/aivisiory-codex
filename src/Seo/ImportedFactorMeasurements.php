@@ -47,6 +47,29 @@ final class ImportedFactorMeasurements {
    $limit='Supplied unique source-target pairs only; links are not fetched. Hostnames, including subdomains, are counted separately; no registrable-domain, authority, toxicity or quality inference.';
    $add('F01',$scope+['backlinks'=>$g['metrics']['backlinks'],'follow_links'=>$g['metrics']['follow_links'],'nofollow_links'=>$g['metrics']['nofollow_links'],'unknown_relation_links'=>$g['metrics']['unknown_relation_links']],$present,$limit.' Missing/null nofollow remains explicitly unknown and is not counted as follow.');
    $add('F02',$scope+['referring_hosts'=>$hosts,'distinct_referring_hosts'=>count($hosts)],$present,$limit);
+   // Compare user-declared labels in one vocabulary only. Never infer a topic from a URL or anchor.
+   $same=0;$different=0;$missing=0;$declared=false;$targetTopic=null;
+   foreach($data['rows'] as $row){
+    $topics=[];
+    foreach(['source_topic','target_topic'] as $field){
+     if(array_key_exists($field,$row))$declared=true;
+     $label=$row[$field]??null;
+     $key=$label===null?'':Input::key(Input::text($label,120,true));
+     if($key!==''&&(!preg_match('/[\p{L}\p{N}]/u',$key)||preg_match('/[\p{Cc}\p{Cf}]/u',$key)))throw new \InvalidArgumentException('INVALID_TEXT');
+     $topics[]=$key;
+    }
+    [$from,$to]=$topics;
+    if($to!==''){
+     if($targetTopic!==null&&$targetTopic!==$to)throw new \InvalidArgumentException('INVALID_REQUEST');
+     $targetTopic=$to;
+    }
+    if($from===''||$to==='')$missing++;
+    elseif($from===$to)$same++;
+    else $different++;
+   }
+   if($declared)$add('F03',$scope+['topic_matches'=>$same,'topic_differences'=>$different,'topic_unknown'=>$missing],
+    $same+$different>0,'Exact declared topic labels only. Page content, relevance and ranking impact are unverified.',
+    $different>0||$missing>0);
    $add('F05',$scope+['anchor_counts'=>$anchors,'distinct_anchor_labels'=>count($anchors),'unknown_anchor_links'=>$g['metrics']['unknown_anchor_links']],$present&&count($anchors)>0,$limit.' Case/whitespace-normalized known anchors only; explicit empty labels differ from missing/null anchors; no naturalness or relevance score.');
   }elseif(in_array($service,['keyword_research','keyword_recommendations'],true)){
    if(!array_key_exists('rows',$data))return [];

@@ -13,6 +13,10 @@ final class MetricText {
    'ru'=>['Клики GSC','Показы GSC','Сеансы GA4','События конверсии GA4','Доля сеансов с конверсией','Интервал доли сеансов с конверсией'],
    'uk','ua'=>['Кліки GSC','Покази GSC','Сеанси GA4','Події конверсії GA4','Частка сеансів з конверсією','Інтервал частки сеансів з конверсією'],
    default=>['GSC clicks','GSC impressions','GA4 sessions','GA4 conversion events','Converted-session rate','Converted-session rate interval']});
+  $labels+=array_combine(["target_url","topic_matches","topic_differences","topic_unknown"],match($lang){
+   "ru"=>["Целевая страница","Темы совпадают","Темы различаются","Недостаточно данных о темах"],
+   "uk","ua"=>["Цільова сторінка","Теми збігаються","Теми різняться","Недостатньо даних про теми"],
+   default=>["Target page","Matching topics","Different topics","Missing topic information"]});
   return $labels+match($lang){
    'ru'=>['linked_targets'=>'Уникальные HTTP-цели ссылок','provided_link_responses'=>'Предоставленные HTTP-ответы','available_link_observations'=>'Наблюдения доступных целей','broken_observations'=>'Наблюдения отсутствующих целей404/410','unresolved_link_responses'=>'Неподтверждённые HTTP-ответы','unmeasured_links'=>'Цели без HTTP-наблюдений'],
    'uk','ua'=>['linked_targets'=>'Унікальні HTTP-цілі посилань','provided_link_responses'=>'Надані HTTP-відповіді','available_link_observations'=>'Спостереження доступних цілей','broken_observations'=>'Спостереження відсутніх цілей404/410','unresolved_link_responses'=>'Непідтверджені HTTP-відповіді','unmeasured_links'=>'Цілі без HTTP-спостережень'],

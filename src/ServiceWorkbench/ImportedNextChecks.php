@@ -16,6 +16,10 @@ final class ImportedNextChecks {
     'Review the most frequent hosts and group subdomains by owner before estimating source diversity.',
     'Проверьте частые источники и сгруппируйте поддомены по владельцу перед оценкой разнообразия сайтов.',
     'Перевірте часті джерела й згрупуйте піддомени за власником перед оцінюванням різноманітності сайтів.'],
+   'F03'=>['backlinks','OBSERVED',
+    'Read both pages and verify the link in context. Matching topic labels alone cannot establish relevance.',
+    'Прочитайте обе страницы и проверьте ссылку в контексте. Совпадение меток темы не доказывает релевантность.',
+    'Прочитайте обидві сторінки й перевірте посилання в контексті. Збіг міток теми не доводить релевантність.'],
    'F05'=>['backlinks','OBSERVED',
     'Compare repeated anchors with the target page. Check empty labels separately from missing export fields.',
     'Сопоставьте повторяющиеся анкоры с целевой страницей. Отличайте пустой текст ссылки от пропуска в выгрузке.',
@@ -57,6 +61,10 @@ final class ImportedNextChecks {
   foreach($rules as $id=>$row){
    $dict[$row[0]][$id][$row[1]]=$row[$index+2];
   }
+  $dict['backlinks']['F03']['NEEDS_REVIEW']=[
+   'Review missing or different topics on both pages. Check the link context before taking any action.',
+   'Сверьте пропущенные или разные темы обеих страниц. Перед изменениями проверьте контекст ссылки.',
+   'Звірте пропущені або різні теми обох сторінок. Перед змінами перевірте контекст посилання.'][$index];
   $dict['keyword_research']=$dict['keyword_recommendations'];
   foreach(['B26','E12','P07'] as $id)$dict['cannibalization'][$id]['OBSERVED']=[
    'No same-context overlap in this sample. Compare another period with matching dimensions before changing pages.',

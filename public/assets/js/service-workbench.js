@@ -219,7 +219,15 @@
   const rules=guide?.rules?.[r.service]?.[factor.factor_id];
   if(!rules||factor.source!=='USER_IMPORTED_DATA')continue;
   const text=factor.status==='NOT_MEASURED'?guide.missing:rules[factor.status];
-  if(typeof text==='string')sections.push({title:guide.title+' · '+factor.factor_id,lines:[text]});
+  if(typeof text==="string"){
+   const lines=[text];
+   if(r.service==="backlinks"&&factor.factor_id==="F03"){
+    for(const key of ["topic_matches","topic_differences","topic_unknown"]){
+     if(mt[key]&&Number.isInteger(factor.evidence?.[key]))lines.push(mt[key]+": "+factor.evidence[key]);
+    }
+   }
+   sections.push({title:guide.title+" · "+factor.factor_id,lines});
+  }
  }
  if(['gsc','ga4'].includes(r.service)&&Array.isArray(detail.imported_metric_evidence)){
   const code=r.service==='gsc'?'IMPORTED_GSC_CTR':'IMPORTED_GA4_CONVERSION_RATE';
