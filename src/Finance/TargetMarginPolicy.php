@@ -5,15 +5,26 @@ namespace AIVisiory\Finance;
 /** Estimate-only margin arithmetic; it cannot authorize a customer charge. */
 final class TargetMarginPolicy {
  public static function calculate(int $estimatedCostMicroUsd,int $clientPriceCents,int $targetMarginBps=7000):array {
-  if($estimatedCostMicroUsd<0||$estimatedCostMicroUsd>900000000000000||$clientPriceCents<1||$clientPriceCents>100000000||$targetMarginBps<0||$targetMarginBps>=10000)throw new \InvalidArgumentException('INVALID_MARGIN_INPUT');
+  if($clientPriceCents<1||$clientPriceCents>100000000)throw new \InvalidArgumentException('INVALID_MARGIN_INPUT');
+  return self::estimate($estimatedCostMicroUsd,$clientPriceCents,$targetMarginBps);
+ }
+ public static function demoAtTarget(int $cost,int $target):array {
+  return self::estimate($cost,null,$target);
+ }
+ private static function estimate(int $estimatedCostMicroUsd,?int $clientPriceCents,int $targetMarginBps):array {
+  if($estimatedCostMicroUsd<0||$estimatedCostMicroUsd>900000000000000||$targetMarginBps<0||$targetMarginBps>=10000)
+   throw new \InvalidArgumentException('INVALID_MARGIN_INPUT');
   $denominator=10000-$targetMarginBps;
   $minimumPriceCents=intdiv($estimatedCostMicroUsd,$denominator)+(($estimatedCostMicroUsd%$denominator)!==0?1:0);
-  $revenueMicroUsd=$clientPriceCents*10000;
-  $marginBps=$revenueMicroUsd>0?intdiv(($revenueMicroUsd-$estimatedCostMicroUsd)*10000,$revenueMicroUsd):null;
+  $clientPriceCents??=$minimumPriceCents;
+  // One cent is 10,000 micro-USD. Divide first to avoid overflow and
+  // round the margin down, including a loss smaller than one basis point.
+  $marginBps=$clientPriceCents===0?null:10000-intdiv($estimatedCostMicroUsd,$clientPriceCents)
+      -(($estimatedCostMicroUsd%$clientPriceCents)!==0?1:0);
   return [
    'status'=>'ESTIMATE_ONLY','estimated_cost_microusd'=>$estimatedCostMicroUsd,
    'client_price_cents'=>$clientPriceCents,'estimated_margin_bps'=>$marginBps,
-   'target_margin_bps'=>$targetMarginBps,'target_met'=>$marginBps!==null&&$marginBps>=$targetMarginBps,
+   'target_margin_bps'=>$targetMarginBps,'target_met'=>$marginBps===null?null:$clientPriceCents>=$minimumPriceCents,
    'minimum_price_cents_for_target'=>$minimumPriceCents,
    'product_target_70_percent'=>$targetMarginBps===7000,
    'can_confirm'=>false,'can_reserve'=>false,'can_charge'=>false,
