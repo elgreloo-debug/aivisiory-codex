@@ -218,6 +218,21 @@
  const edited=()=>{selectionGeneration++;if(busy)show('');};for(const event of ['input','change']){by('service-form').addEventListener(event,edited);by('selected-url-id').addEventListener(event,edited);}
  window.addEventListener('pagehide',()=>{selectionGeneration++;});window.addEventListener('pageshow',e=>{if(e.persisted)selectionGeneration++;});
  const fail=(code,field=null)=>{clearFieldErrors();show(errorMessage(code),true);if(!field){if(code==='INVALID_CONTENT_CONTEXT')field=by('service-content-page_url')||by('service-data');else if(code==='INVALID_SOURCE_TIMEZONE'&&by('service-content-timezone'))field=by('service-content-timezone');else if(code==='HISTORY_PRECISION_LOSS')field=by('service-data');else if(code==='INVALID_HISTORY')field=by('service-field-history')||by('service-data');else if(['INVALID_SOURCE_CONTEXT','INVALID_SOURCE_TIMEZONE','INVALID_SOURCE_FILTERS'].includes(code))field=by('service-data');else if(['INVALID_JSON','INVALID_HTML_INPUT','NATIVE_EVENT_METRIC_CONFLICT'].includes(code))field=by('service-data');else if(['REQUIRED_HTML','INVALID_HTML','HTML_COMPLEXITY_LIMIT','CONTENT_LIMIT_EXCEEDED'].includes(code))field=by('service-html');else if(code.startsWith('INVALID_JSON_'))field=by('service-field-'+code.slice(13));else if(code.startsWith('INVALID_NUMBER_'))field=by('service-field-'+code.slice(15));else if(code.startsWith('REQUIRED_'))field=by('service-field-'+code.slice(9));else if(code.startsWith('CSV_')||['CSV_SIZE','FILE_SIZE'].includes(code))field=by('service-data-file');}if(field&&!field.disabled){field.setAttribute('aria-invalid','true');const ids=new Set((field.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean));ids.add('service-message');field.setAttribute('aria-describedby',[...ids].join(' '));for(let panel=field.closest('details');panel;panel=panel.parentElement?.closest('details'))panel.open=true;field.focus();}else{const message=by('service-message');message.tabIndex=-1;message.focus();}};
+ // Native required controls fire before submit. Report malformed advanced input
+ // first, once per validation pass, without bypassing the required controls.
+ let reportingJson=false;
+ by('service-form').addEventListener('invalid',event=>{
+  if(!event.target.closest('#service-profile-fields'))return;
+  const input=by('service-data');
+  if(!input.value.trim())return;
+  if(reportingJson){event.preventDefault();return;}
+  try{JSON.parse(input.value);}catch{
+   event.preventDefault();
+   reportingJson=true;
+   queueMicrotask(()=>{reportingJson=false;});
+   fail('INVALID_JSON',input);
+  }
+ },true);
 
  function renderEvidence(root,r){const checks=Array.isArray(r.checks)?r.checks:[],section=add(root,'section','','service-evidence');add(section,'h4',t.evidence);if(!checks.length)add(section,'p',t.no_findings,'muted');for(const rawCheck of checks){if(!rawCheck||typeof rawCheck!=='object')continue;const check={...rawCheck},fp=c.factor_presentation;if(check.source==='HTML_ONLY'&&fp?.html_metadata?.limitations?.[check.code]&&fp.states?.[check.status]){const texts=fp.html_metadata;check.limitation=texts.limitations[check.code];check.recommendation=texts.recommendations[check.presentation_key]||texts.recommendations.review;check.display_status=fp.states[check.status];}if(check.source==='HTML_ONLY'&&fp?.html_schema?.limitations?.[check.code]&&fp.states?.[check.status]){const texts=fp.html_schema;check.limitation=texts.limitations[check.code];let key=check.recommendation_type==='REVIEW_APPLICABILITY'?'REVIEW_APPLICABILITY':check.status;
  if(check.code==='M06'&&check.status==='NEEDS_REVIEW'&&check.recommendation_type==='EVIDENCE_BASED_REVIEW')key='M06_MISSING_IMAGE';
