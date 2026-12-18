@@ -1,11 +1,11 @@
 {
   "object": "factor/A12",
   "reviewer": "Codex technical review",
-  "sha": "639c15720e556583c2f715eb25a52fac7099ec2d",
+  "sha": "7757e1f872d0d7cb9a73c0ac4a66e7646ed21d95",
   "ci": {
-    "sha": "639c15720e556583c2f715eb25a52fac7099ec2d",
+    "sha": "7757e1f872d0d7cb9a73c0ac4a66e7646ed21d95",
     "status": "PASS",
-    "evidence": "verification/four-20261218/review.json"
+    "evidence": "verification/seven-20261218/review.json"
   },
   "sources": {
     ".github/workflows/decline-pdf.yml": "8ba58d4e3841ba3cfda6f9227c72ab68a465d182cd08a2e88b31bb311a52f7b4",
@@ -16,7 +16,7 @@
     "public/assets/js/analysis-workspace.js": "6e7524d675a237c6eedfb91a2599b54967888961fe3f492a5f11a44d20d2c76c",
     "public/assets/js/page-set.js": "7309c47e856a23fc48ac202aba409c5e865f765f5e4c53cf9826a88cfd5c2463",
     "public/assets/js/pending-request.js": "a0dc11121816c85e13c543eb029683e7b137e9cd8dac97b8edf79e8957807820",
-    "public/assets/js/service-workbench.js": "5e219efef8c4b6beeaa8df0f5ef3507f03b90e7cf179bae1bef9109ea0fb3899",
+    "public/assets/js/service-workbench.js": "f3913cd031d911cebb9dc177318f4154775e67b9113bd9b41fa1a2daff687996",
     "public/login.php": "db13856187be08ef9a9f4a63f03d09cd2b63f731eccf6c07afb455ba5e2847e9",
     "src/Account/AccountPage.php": "b3a965a962e40c9c02410d322493712d55632c10105285443c3666789e4d472e",
     "src/Account/WorkspaceReturn.php": "8906bfc959eaffd3b344461ccc4a0db7aa2a95014b0b4e7b6d9355359936b9f4",
@@ -25,18 +25,18 @@
     "src/Dashboard/ProjectRepository.php": "c010b9ae6c545fbd8cff81e6ac88c69ca6d5ac0b89dfd312d0af3bf683804225",
     "src/Seo/CanonicalFactorCatalog.php": "2d41c5b047f60016e3a5e03b2f11e7baf4a5ab6ebce58ff5ca620f438516438e",
     "src/Seo/FactorEvidence.php": "021875f0ef81ca1772fd6c8c5a20c1cac5a9277d9d312d5c794237132b5ef5c3",
-    "src/Seo/FactorPresentation.php": "0f7a63393df4beb69a53185d864541584c8f9b43d1530c910129d437d471cdeb",
+    "src/Seo/FactorPresentation.php": "4193cf5a59dbe6610c693336614b2a333855c4972f805d139966ac9c02d34b7c",
     "src/Seo/FactorRecommendationRules.php": "a3330a9ae1298e47a2c5b5e078556f6396cac140986d1865f916b8cc50c3ea93",
     "src/Seo/HtmlSignals.php": "9d02825918f51c2788d41daecfcd3e6a510cc176a89860ff4b475e1c0d2a98e1",
     "src/Seo/UrlFactorText.php": "e216afad7c8fe8479cc227c05a829aa74f2a470c08722efa80406e91e4a6ec94",
-    "src/ServiceWorkbench/Executor.php": "cfc11766e739719afc82886f80bb8efbbbd84f1d948e73e735d5fc9226390af6",
+    "src/ServiceWorkbench/Executor.php": "dc09c7f283175bda9c2b4a16ddd9c8b53c9e133dc905cfb0cd9db914dc1992c1",
     "src/ServiceWorkbench/HtmlServiceInput.php": "3b86dd77b7fe352c7d27f157f1a8fdc8352e4ede528f046b8a8f132e8f806e69",
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
     "src/ServiceWorkbench/Pdf.php": "bb31b117931250b04294338038948855115fca1aaf6f1d642c1ea34a967c9ad7",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "24f14c7c87c4ba2a0dda46c72bc4b370b8e3faef5b4cdc332400ab6135de52a8",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "7c7050a98f4420c6ffd0fea65fcebe584397c79253035a6f47138a93e75edb1f",
     "src/ServiceWorkbench/PdfText.php": "10f7526e78dece5e16b4094001f84ea94ebd1477ee38ccda2eaa3966e3517a7b",
     "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
-    "src/ServiceWorkbench/View.php": "0f73a07ddffaf3d4cbfda7e3d3295d522bf98ba5511735c4b1b9a5c1c1be51c7",
+    "src/ServiceWorkbench/View.php": "986d371cd366cf667a8f6c9167c0f48ac12d8a214ca3f7d5f2f2f572b882013f",
     "tests/address_factors.php": "8cabb8b89b9b8d3a2bf38386fedecb0a688934a87f1c2f5079cebac323d95ae2",
     "tests/integration/iphone15.cjs": "9bebd45cf654c078fedbfd7678963adfb48508505eab598da007c5d9efd02dfd",
     "tests/support/iphone_session.php": "d53ac62bd6015479f2aa21b68f69d21d4b46074a7801457904c50e335ab2221c",
@@ -46,7 +46,7 @@
     "src/Seo/ResponseChain.php": "4360f42f491e282e8b9866e5751fc9457f05b8f3d89b39a9245ad461504fe32e",
     "src/Account/SessionTabs.php": "2090ded5fb8e4e10fadf29333c56fb2bdab55a0c48e5ec6cea4c3287f540d159",
     "public/assets/js/session-tabs.js": "939967fc187d897777d476e445cf7e373a1e688c25532b3ebf8c08c8ae399eda",
-    "src/ServiceWorkbench/MetricText.php": "305c37454c6d92a830772667e3686e25e80a973b76e2d95e9df5e6023af257a8",
+    "src/ServiceWorkbench/MetricText.php": "2a864553d5922911886531cb18bc0c265bec560ea6a23aebb6ba48649a8e4c97",
     "src/ServiceWorkbench/ComparisonPresentation.php": "c2bb8f21c151f9107e6d807749a12a2335e4cdb1167fb90383ebacf30ef742f6"
   },
   "evidence": {
@@ -61,7 +61,8 @@
     "verification/rules-20261218/review.json": "26b546a834f4453548a120f4fd244bbd7037521098450b0de98789eae9995dca",
     "verification/journeys-20261218/review.json": "ac6fbf0032b37ea57cf255cf5359c32701b88549696993045245cbfe11879fbb",
     "verification/graph-20261218/review.json": "1738fae4d98a4c8f44b633399ee74d549e8516e95780d5e14909078d90326782",
-    "verification/four-20261218/review.json": "da72ad51414ab667398e6d6918a583be724e8238033b5226b050a02b494f05c2"
+    "verification/four-20261218/review.json": "da72ad51414ab667398e6d6918a583be724e8238033b5226b050a02b494f05c2",
+    "verification/seven-20261218/review.json": "d8d6936f47ed54a2511e397094199aca3d6f9fee6c7ce77fd01477262b0c2492"
   },
   "gates": {
     "specification": {

@@ -1,11 +1,11 @@
 {
   "object": "service/ai_page_analysis",
-  "sha": "032f62718b5a4ec29607c977cf942d65827e0af6",
+  "sha": "7757e1f872d0d7cb9a73c0ac4a66e7646ed21d95",
   "reviewer": "Codex technical review, no human attestation",
   "ci": {
+    "sha": "7757e1f872d0d7cb9a73c0ac4a66e7646ed21d95",
     "status": "PASS",
-    "sha": "032f62718b5a4ec29607c977cf942d65827e0af6",
-    "evidence": "verification/rules-20261218/review.json"
+    "evidence": "verification/seven-20261218/review.json"
   },
   "sources": {
     "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
@@ -17,7 +17,7 @@
     "src/Security.php": "6796cfb1d24f05f6bd34e036902d75b6a4f3c0a4f6968a7cd6fb8080fadc87b5",
     "src/ServiceWorkbench/Analyses.php": "68ebd9390a31d5b055f652e426dc489a3c5e36053ea7f0552a1feea828b8bf08",
     "src/ServiceWorkbench/Catalog.php": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
-    "src/ServiceWorkbench/Executor.php": "cfc11766e739719afc82886f80bb8efbbbd84f1d948e73e735d5fc9226390af6",
+    "src/ServiceWorkbench/Executor.php": "dc09c7f283175bda9c2b4a16ddd9c8b53c9e133dc905cfb0cd9db914dc1992c1",
     "src/ServiceWorkbench/GrowthPresentation.php": "ca6a104b6edaf9a20249a32b54caf19f0eddc29960093a12fc95d6b87afc5a47",
     "src/ServiceWorkbench/ImportedAIAnalysis.php": "01b43804fd2d0ab6998b5a494f55d7cfd1bb723add798ef3f2b222adc1e9bd02",
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
@@ -30,7 +30,7 @@
     "src/ServiceWorkbench/ServiceBranchContracts.php": "68b88c4a0c347d2adc6e7bca5d2ccb5498492f2564a5f0e168bd379eab2b08e2",
     "src/ServiceWorkbench/ServiceInputProtocol.php": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
     "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
-    "src/ServiceWorkbench/View.php": "0f73a07ddffaf3d4cbfda7e3d3295d522bf98ba5511735c4b1b9a5c1c1be51c7",
+    "src/ServiceWorkbench/View.php": "986d371cd366cf667a8f6c9167c0f48ac12d8a214ca3f7d5f2f2f572b882013f",
     "src/Services/JobSupervisor.php": "6fcdab05f208c2baca4fa112320d3cbfd757bb16ce69cdaacce1e37161e1155d",
     "src/Services/LocalDataProcessors.php": "88d45bc0dac0511cce9b574a58be924f0c4b5666fe8e1449e24e18fff8061f9b",
     "src/Services/MySqlOfflineJobRepository.php": "ca14f6004ca635b702c22fe5b40d65129535ba543877b1daaeca8c0e06b4b383",
@@ -70,7 +70,8 @@
     "verification/resilience-20261218/boundaries.txt": "62a50cb1f57843190e0f4e924e6fa429ae21b13e3cc93a7b551df0b99e75a988",
     "docs/SERVICE_RULES_RU.md": "879f88d5d3fa3b7e7f96b7472c82eb4a9853b67a89f08a95474ed63c37695b69",
     "verification/rules-20261218/acceptance.md": "cd90955d3ba0892cc2ff2bf6028b62bc4f7875054bae34e7ffccd511780e89b6",
-    "verification/rules-20261218/review.json": "26b546a834f4453548a120f4fd244bbd7037521098450b0de98789eae9995dca"
+    "verification/rules-20261218/review.json": "26b546a834f4453548a120f4fd244bbd7037521098450b0de98789eae9995dca",
+    "verification/seven-20261218/review.json": "d8d6936f47ed54a2511e397094199aca3d6f9fee6c7ce77fd01477262b0c2492"
   },
   "gates": {
     "persistence_and_access": {

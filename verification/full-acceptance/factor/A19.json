@@ -1,16 +1,16 @@
 {
   "object": "factor/A19",
   "reviewer": "Codex technical review of supplied site graphs",
-  "sha": "639c15720e556583c2f715eb25a52fac7099ec2d",
+  "sha": "7757e1f872d0d7cb9a73c0ac4a66e7646ed21d95",
   "ci": {
-    "sha": "639c15720e556583c2f715eb25a52fac7099ec2d",
+    "sha": "7757e1f872d0d7cb9a73c0ac4a66e7646ed21d95",
     "status": "PASS",
-    "evidence": "verification/four-20261218/review.json"
+    "evidence": "verification/seven-20261218/review.json"
   },
   "sources": {
     ".github/workflows/keyboard.yml": "39946cb45127d9258e3fd1298e75ba59b0f2dd2fb6045a473bb38ffeccb9d7df",
-    "public/assets/js/service-workbench.js": "5e219efef8c4b6beeaa8df0f5ef3507f03b90e7cf179bae1bef9109ea0fb3899",
-    "src/Seo/FactorPresentation.php": "0f7a63393df4beb69a53185d864541584c8f9b43d1530c910129d437d471cdeb",
+    "public/assets/js/service-workbench.js": "f3913cd031d911cebb9dc177318f4154775e67b9113bd9b41fa1a2daff687996",
+    "src/Seo/FactorPresentation.php": "4193cf5a59dbe6610c693336614b2a333855c4972f805d139966ac9c02d34b7c",
     "src/Seo/GraphAdvice.php": "8dcc37a989efa940f0d741470afb7b83c065c8f607ccd0eeecdc32e480f1e238",
     "tests/graph33.php": "141d9dfa73d15bac25e59b443dd3801d50124cdeb67cd9305babb6521b95d925",
     "tests/integration/keyboard.cjs": "1bf4acf6fc8f2eb9f65781fc9496938f49a441ec34acf235550a553b2dd316f8",
@@ -23,12 +23,12 @@
     "src/Seo/SiteGraphEvidence.php": "5a0bb77d011f0079b30a52a3ee0b79cffcfd7d4448afd7dbb3dffde591c005aa",
     "src/Crawl/UrlReference.php": "5ffa1eb5968077529cc24cdf096d1c4bce5c670e82aa103f91a53417ccbc1700",
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
-    "src/ServiceWorkbench/Executor.php": "cfc11766e739719afc82886f80bb8efbbbd84f1d948e73e735d5fc9226390af6",
+    "src/ServiceWorkbench/Executor.php": "dc09c7f283175bda9c2b4a16ddd9c8b53c9e133dc905cfb0cd9db914dc1992c1",
     "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
-    "src/ServiceWorkbench/View.php": "0f73a07ddffaf3d4cbfda7e3d3295d522bf98ba5511735c4b1b9a5c1c1be51c7",
+    "src/ServiceWorkbench/View.php": "986d371cd366cf667a8f6c9167c0f48ac12d8a214ca3f7d5f2f2f572b882013f",
     "src/ServiceWorkbench/Pdf.php": "bb31b117931250b04294338038948855115fca1aaf6f1d642c1ea34a967c9ad7",
     "src/ServiceWorkbench/PdfText.php": "10f7526e78dece5e16b4094001f84ea94ebd1477ee38ccda2eaa3966e3517a7b",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "24f14c7c87c4ba2a0dda46c72bc4b370b8e3faef5b4cdc332400ab6135de52a8",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "7c7050a98f4420c6ffd0fea65fcebe584397c79253035a6f47138a93e75edb1f",
     "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
     "public/analysis_workspace.php": "16d059ea1bd1bb87eaaf6aa5761e2c57de8fe315d49ec016a07e24794b1479ae"
   },
@@ -39,7 +39,8 @@
     "verification/graph-20261218/pdf.php": "264074d07527544cef412eca9b426afd1a509d32da3f09e9fd4881e52878a657",
     "verification/graph-20261218/pdf.txt": "9b2ebfd358ea04d49f101461e20676da2f9744c7da515862512b3475684443f6",
     "verification/graph-20261218/review.json": "1738fae4d98a4c8f44b633399ee74d549e8516e95780d5e14909078d90326782",
-    "verification/four-20261218/review.json": "da72ad51414ab667398e6d6918a583be724e8238033b5226b050a02b494f05c2"
+    "verification/four-20261218/review.json": "da72ad51414ab667398e6d6918a583be724e8238033b5226b050a02b494f05c2",
+    "verification/seven-20261218/review.json": "d8d6936f47ed54a2511e397094199aca3d6f9fee6c7ce77fd01477262b0c2492"
   },
   "gates": {
     "specification": {
