@@ -1,18 +1,18 @@
 {
   "object": "service/decline_detection",
-  "sha": "e3f0dfd9533704a5b7a002f7ff86381f84109a5a",
+  "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
   "reviewer": "Codex",
   "ci": {
-    "sha": "e3f0dfd9533704a5b7a002f7ff86381f84109a5a",
+    "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
     "status": "PASS",
-    "evidence": "verification/integrity-audit-20261218/review.json"
+    "evidence": "verification/publications-20261218/review.json"
   },
   "sources": {
     "src/Services/LocalDataProcessors.php": "04d5f5187fdea2b398e0ecfa608ca2ea9047743cdfc136f4c7e94244bf6474f2",
     "config/decline_branch_inventory_20261117.json": "ed0151532096e0fbac00bd5b42f0d95a8fec2fe459b612e42a89413bf24dba2d",
     "docs/DECLINE_CANONICAL_CONTRACT_RU.md": "9abfa32d750d54450d4624331484ade8f9912a50b12e41a6742b12c7b3ed5289",
     "config/service_input_modes_20261106.json": "f8646eca18d14b43b8e78dfe455e56067d75077b2c02e286102272aa99d7b1d1",
-    "src/ServiceWorkbench/Executor.php": "bbc962d5b65f35e3ade9250fb7fefbf45abac5ec52d74b9f34d0bd75999c179f",
+    "src/ServiceWorkbench/Executor.php": "f00e5370d27f63df2c8c8fdc679be1d032d04347a7a5df21aa3199f83d7cffcb",
     "src/ServiceWorkbench/DeclineMethods.php": "871c5802dbad87d4c80d45e2be14c39d4a74863e0c5fc1051040f80664f0767d",
     "src/ServiceWorkbench/DailyDecrease.php": "df40de4d35c40af3c5eaa573dcff9eb35ceb0ce13fcad28f7f1ad01997669f2c",
     "src/ServiceWorkbench/SustainedDecline.php": "d6c83255e5924b3b83afe6d38e575c3878a4dbf5e80403e4d20879b0f5b546c8",
@@ -78,7 +78,7 @@
     ".github/workflows/offline-audit-regression.yml": "ffc7f0e73725790878d7d919566072c74f15a1a4c0191700feaae75f1fb674e3",
     "src/ServiceWorkbench/FormSchemas.php": "2cfffe881fb14a7d663f29e7949a7e9eede976863850b9003b21e933eb7f123e",
     ".github/workflows/decline-acceptance.yml": "f8c4bc3325c461bae29755727ae9d4c67361d8957cf93a83ed95115789a4d34f",
-    "src/ServiceWorkbench/View.php": "4c795fa2d9e74d545d224f4dd3dc671a8fdf30d03187f489589d9134b3f44111",
+    "src/ServiceWorkbench/View.php": "1009e1812dd24d009cb27c8b38359d7b35ee8db774cf70acc481dc4d1615f66f",
     "src/ServiceWorkbench/Pdf.php": "0acbc65d096dcea6c6bd6300fb84bea23850508922e618254854a99872ac8898",
     "src/ServiceWorkbench/ReportComparison.php": "fe687da3515e61fcbf7af90943ca6a1820245e2a49032c67c4de70b13249dfd6",
     "src/ServiceWorkbench/DeclineRecommendations.php": "ba63953398f0a75e761c62acbaa809c721432e57bb1d001b4b75754274dfe614",
@@ -88,7 +88,7 @@
     "src/LocalAnalysis/LocalReportStore.php": "52bfe808115b1a68a89d9d52bb8473b1d919403fe17bc00ccdb8789a34c9c90e",
     "src/Security.php": "6796cfb1d24f05f6bd34e036902d75b6a4f3c0a4f6968a7cd6fb8080fadc87b5",
     "public/analysis_workspace.php": "fdd79601f5a4167743163e83a3feebcc9c4d3b7157324cc6ad6e4147a850d82b",
-    "public/assets/js/service-workbench.js": "048c3b40d459c6bee504c0029565668306f3a5a6e523840bf089635491c9e832",
+    "public/assets/js/service-workbench.js": "2f2c6a439581dcc494a21fb2d807d57ff1863e1bf9ef80edd852a1fc61920cd7",
     "tests/decline_form_examples.php": "f8e06f0d0f4d5de44332740ae6a3e12319456673ed519e62049b17e7d9f63b56",
     "tests/browser_decline_form_contract_20261117.py": "47cfbd073103602818489d7dad63683bd422c14ffb9a159233bde81abbfc5e4b",
     "tests/integration/report_job_revocation_20261117.php": "4124016872255fb6a31f7548db4f9d4dce8699a23afce6ade8692122c890aa31",
@@ -147,7 +147,8 @@
     "verification/backlink-topics-20261218/review.json": "fd674afb4e3d0a98b2b54bc408d3a633f0abaac066d54c2ff94ea03c1429805e",
     "verification/backlink-history-20261218/review.json": "080c188772fd58c25d2edd53f35bdb06e6ccb277d9812e533b9841e9486c185a",
     "verification/backlink-patterns-20261218/review.json": "04aa1a287742ed2bb227638fb925e6bf278ff02b2653f7beb59c2e6cdadf08af",
-    "verification/integrity-audit-20261218/review.json": "16edf25f12355abdfe9d8b2cec5308cbb58491028b9843808b67f79634546b8a"
+    "verification/integrity-audit-20261218/review.json": "16edf25f12355abdfe9d8b2cec5308cbb58491028b9843808b67f79634546b8a",
+    "verification/publications-20261218/review.json": "b88ed00a910a6c9f9ee3fce965ae70253d0954d47284a49f688b88d88fc1c0a1"
   },
   "gates": {
     "all_branch_oracles": {
