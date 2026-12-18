@@ -7,6 +7,10 @@ require_once __DIR__.'/LargeDatasetFixture.php';
 require_once __DIR__.'/../../src/Auth.php';
 $f=new LargeDatasetFixture();
 try{
+    if(getenv("JOB_FIXTURE")==="1"){
+        require_once __DIR__."/JobHistoryFixture.php";
+        JobHistoryFixture::seed($f);
+    }
     if(getenv("ARCHIVE_FIXTURE")==="1"){
         require_once __DIR__."/NetworkArchiveFixture.php";
         NetworkArchiveFixture::seed($f);
@@ -24,6 +28,7 @@ try{
         echo $counts->fetchColumn()."\n";
     }
 }finally{
+    if(getenv("JOB_FIXTURE")==="1")JobHistoryFixture::cleanup($f);
     if(getenv("ARCHIVE_FIXTURE")==="1")NetworkArchiveFixture::cleanup($f);
     $f->db->prepare('DELETE FROM service_runs WHERE tenant_id=?')->execute([$f->tenant]);
     $f->cleanup();

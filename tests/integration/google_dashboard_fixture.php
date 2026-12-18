@@ -30,6 +30,12 @@ try{
         passthru("node tests/integration/network_archive.cjs",$exit);
         if($exit!==0)throw new RuntimeException("archive test failed");
     }finally{NetworkArchiveFixture::cleanup($f);}
+    require_once __DIR__."/../support/JobHistoryFixture.php";
+    try{
+        JobHistoryFixture::seed($f);
+        passthru("node tests/integration/job_history.cjs",$exit);
+        if($exit!==0)throw new RuntimeException("job history test failed");
+    }finally{JobHistoryFixture::cleanup($f);}
     require_once __DIR__.'/../../src/Growth/ActionTracker.php';
     $save=static function(int $n)use($db,$f){
         $url='https://large.example/task/'.$n;

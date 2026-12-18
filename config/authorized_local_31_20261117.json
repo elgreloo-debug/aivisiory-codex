@@ -175,6 +175,7 @@
       "evidence": [
         "docs/GROWTH_CHECK_RU.md",
         "docs/ARCHIVE_CHECK_RU.md",
+        "docs/JOB_HISTORY_CHECK_RU.md",
         "verification/service-display-names-2026-11-17/receipt.json",
         "verification/local-continuation-2026-12-16/growth-dashboard-locale/README.md",
         "verification/local-continuation-2026-12-16/import-history/README.md",
@@ -196,6 +197,7 @@
       "evidence": [
         "docs/GROWTH_CHECK_RU.md",
         "docs/ARCHIVE_CHECK_RU.md",
+        "docs/JOB_HISTORY_CHECK_RU.md",
         "verification/local-continuation-2026-12-16/growth-dashboard-accessibility/README.md",
         "verification/local-continuation-2026-12-16/import-history/README.md",
         "verification/local-continuation-2026-12-16/multi-project/README.md",
