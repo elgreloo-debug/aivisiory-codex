@@ -42,6 +42,7 @@ function inspectOrder(string $file,array $recommendations):int {
     $normalize=static fn($s)=>preg_replace('/\s+/u','',$s);
     $tagged=$normalize(implode('',$parts[1]));
     if(!$tagged || $tagged!==$normalize($visible))throw new RuntimeException("$file reading order mismatch");
+    if(preg_match("/SERVICE_OPPORTUNITY|ISSUE|changepercent:|previousdate:/",$tagged))throw new RuntimeException("$file technical label");
     $position=0;
     // The PDF groups advice chronologically, independently of dashboard priority.
     usort($recommendations,static fn($a,$b)=>strcmp($a["evidence"]["observations"]["date"],$b["evidence"]["observations"]["date"]));
