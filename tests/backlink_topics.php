@@ -61,3 +61,9 @@ verifyLink($r['metrics']['backlinks']===1000&&$r['metrics']['unknown_relation_li
 $r=Executor::run('backlinks',['rows'=>[]]+$input,7,'en');
 verifyLink($r['status']==='NEEDS_DATA'&&!$r['checks'],'empty');
 echo "PASS F03 five cases, three locales, eight rejections, 1000 rows and empty\n";
+$plain=array_diff_key($row,array_flip(['source_topic','target_topic','anchor']));
+$legacy=Executor::run('backlinks',['rows'=>[$plain,['source_url'=>'https://second.example/b','nofollow'=>true,'anchor'=>'']+$plain]]+$input,7,'ru');
+$byId=array_column($legacy['checks'],null,'code');
+verifyLink(!isset($byId['F03'])&&$byId['F01']['evidence']['unknown_relation_links']===1
+    &&$byId['F02']['evidence']['distinct_referring_hosts']===2&&$byId['F05']['evidence']['unknown_anchor_links']===1,'legacy');
+echo "PASS legacy F01 F02 F05, no invented F03\n";

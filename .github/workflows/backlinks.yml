@@ -43,3 +43,10 @@ jobs:
           php tests/backlink_evidence_v280.php
           php tests/backlink_topics.php
           php tests/integration/backlink_topics.php
+          chromedriver --port=9515 > "$RUNNER_TEMP/driver.log" 2>&1 &
+          driver=$!
+          php -S 127.0.0.1:8123 -t public scripts/dev_router.php > "$RUNNER_TEMP/web.log" 2>&1 &
+          web=$!
+          trap 'kill "$web" "$driver" 2>/dev/null || true' EXIT
+          curl --retry 8 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:9515/status > /dev/null
+          timeout 120s php tests/integration/backlink_workspace.php

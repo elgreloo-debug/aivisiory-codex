@@ -1,0 +1,100 @@
+<?php
+declare(strict_types=1);
+// Only a disposable MySQL fixture and the two loopback test processes.
+if (PHP_SAPI !== 'cli' || getenv('AIVISIORY_ENV') !== 'test' || getenv('AIVISIORY_DISPOSABLE_DB') !== 'YES') exit(77);
+require_once __DIR__.'/../support/LargeDatasetFixture.php';
+require_once __DIR__.'/../../src/Security.php';
+use AIVisiory\Security\Security;
+
+const BASE = 'http://127.0.0.1:8123/aivisiory';
+function driver(string $path, ?array $body = null, string $method = 'POST'): mixed {
+    $ch=curl_init('http://127.0.0.1:9515'.$path);
+    curl_setopt_array($ch,[CURLOPT_CUSTOMREQUEST=>$method, CURLOPT_RETURNTRANSFER=>true,
+        CURLOPT_PROXY=>'', CURLOPT_TIMEOUT=>($path==='/session'?60:15),CURLOPT_CONNECTTIMEOUT=>2,
+        CURLOPT_HTTPHEADER=>['Content-Type: application/json']]);
+    if ($body!==null) curl_setopt($ch,CURLOPT_POSTFIELDS,json_encode((object)$body,JSON_THROW_ON_ERROR));
+    $response=curl_exec($ch);
+    if ($response===false) throw new RuntimeException('WebDriver unavailable '.$path.' '.curl_error($ch));
+    $value=json_decode($response,true,512,JSON_THROW_ON_ERROR)['value'];
+    if (is_array($value) && isset($value['error'])) throw new RuntimeException($path.' '.$value['error'].' '.substr($value['message'],0,170));
+    return $value;
+}
+function checkPage(bool $ok,string $message): void {
+    if (!$ok) throw new RuntimeException($message);
+}
+function until(callable $read): void {
+    $deadline=microtime(true)+8;
+    do {
+        if ($read()) return;
+        usleep(100000);
+    } while(microtime(true)<$deadline);
+    throw new RuntimeException('Expected workspace state not reached');
+}
+$f=new LargeDatasetFixture();
+$session=null;
+try {
+    session_start(Security::sessionOptions(false));
+    $sid=session_id();
+    $_SESSION=['tenant_id'=>$f->tenant,'user_id'=>$f->user,'credentials_version'=>1,
+        'authenticated_at'=>time(),'last_seen_at'=>time(),'csrf'=>bin2hex(random_bytes(32))];
+    session_write_close();
+    $count=$f->db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=? AND project_id=?');
+    $reports=static function()use($count,$f):int{
+        $count->execute([$f->tenant,$f->projects[0]]);
+        return (int)$count->fetchColumn();
+    };
+    $engine=getenv('WORKSPACE_BROWSER')?:'chrome';
+    $cap=match($engine){
+        'chrome'=>['browserName'=>'chrome','goog:chromeOptions'=>['args'=>['--headless=new','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']]],
+        'firefox'=>['browserName'=>'firefox','moz:firefoxOptions'=>['args'=>['-headless']]],
+        default=>throw new InvalidArgumentException('Unknown test browser'),
+    };
+    $session='/session/'.driver('/session',['capabilities'=>['alwaysMatch'=>$cap]])['sessionId'];
+    $post=static fn(string $path,array $args)=>driver($session.$path,$args);
+    $js=static fn(string $script,...$args)=>$post('/execute/sync',compact('script','args'));
+    $click=static function(string $selector)use($post):void{
+        $element=$post('/element',['using'=>'css selector','value'=>$selector]);
+        $post('/element/'.reset($element).'/click',[]);
+    };
+    $post('/url',['url'=>BASE.'/assets/js/service-workbench.js']);
+    $post('/cookie',['cookie'=>['name'=>session_name(),'value'=>$sid,'path'=>'/','httpOnly'=>true]]);
+    require_once __DIR__.'/../backlink_topics.php';
+    $ids=[];
+    foreach(['en'=>'Matching topics','ru'=>'Темы совпадают','ua'=>'Теми збігаються'] as $lang=>$label)
+    foreach(['mixed','unknown','corrected'] as $name){
+        $case=linkCases()[$name];
+        $before=$reports();
+        $url=BASE.'/analysis-workspace?project_id='.$f->projects[0].'&lang='.$lang;
+        $post('/url',['url'=>$url]);
+        $click('#service-workbench > details > summary');
+        $click('#service-data-label');
+        $js('const select=document.getElementById("service-select"); select.value="backlinks";select.dispatchEvent(new Event("change",{bubbles:true}))');
+        $enter=static fn(string $s)=>$js('const e=document.getElementById("service-data"); e.value=arguments[0];e.dispatchEvent(new Event("input",{bubbles:true}))',$s);
+        $enter(json_encode($case[0],JSON_THROW_ON_ERROR));
+        $click('#service-run');
+        until(fn()=>$js('return !document.getElementById("service-permalink").hidden && document.getElementById("service-form").getAttribute("aria-busy")==="false"'));
+        $link=$js('return document.getElementById("service-permalink").href');
+        checkPage(str_starts_with($link,BASE.'/analysis-workspace?'),'unexpected report link');
+        parse_str(parse_url($link,PHP_URL_QUERY),$query);
+        $id=(int)$query['service_report_id'];
+        checkPage($id>0 && !isset($ids[$id]) && $reports()===$before+1,'expected exactly one new report');
+        $ids[$id]=true;
+        foreach(['live','saved'] as $stage){
+            if($stage==='saved')$post('/url',['url'=>$link]);
+            $text=$js('return document.getElementById("service-content").textContent');
+            checkPage(str_contains($text,' · F03')&&str_contains($text,$label.': '.$case[2]),"$lang $name $stage missing topic result");
+        }
+    }
+    $result="PASS Backlinks 9 Chrome reports, EN RU UA, live and reopened\n";
+} catch (Throwable $e) {
+    if (isset($js)) {
+        try {fwrite(STDERR,json_encode($js('return [location.pathname,innerWidth,document.documentElement.scrollWidth,document.activeElement.id,Array.from(document.querySelectorAll("#service-form :invalid")).map(e=>e.id),document.getElementById("service-message")?.textContent?.slice(0,100)]')).PHP_EOL);} catch (Throwable) {}
+    }
+    throw $e;
+} finally {
+    if ($session) {try {driver($session,null,'DELETE');} catch (Throwable) {}}
+    if (isset($sid)) {session_id($sid);session_start(Security::sessionOptions(false));session_destroy();}
+    $f->db->prepare('DELETE FROM service_runs WHERE tenant_id=?')->execute([$f->tenant]);
+    $f->cleanup();
+}
+echo $result;
