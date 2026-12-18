@@ -43,6 +43,8 @@ foreach(['en','ru','ua'] as $lang)foreach($cases as $name=>$data){
  try{
   file_put_contents($file,Pdf::render($saved,$lang));
   $pages+=inspectCatalog($file,$lang,$expected);
+  $empty=match($lang){'ru'=>'По измеренным данным рекомендации не сформированы.','ua'=>'За виміряними даними рекомендації не сформовані.',default=>'No recommendation was generated from the measured evidence.'};
+  ok7(!str_contains(pdfCompact(pdfRead('pdftotext',$file)),pdfCompact($empty)),'contradictory advice');
  }finally{unlink($file);}
  echo "PASS $name $lang $states HTML PDF\n";
 }
@@ -57,3 +59,20 @@ $more=['html'=>'<nav><ol></ol><ol></ol></nav><main><p>Tea</p><a hidden href="/te
 $rows=array_column($run($more)['checks'],null,'code');
 ok7($rows['E13']['status']==='NOT_MEASURED'&&$rows['E15']['evidence']['candidate_rows']==='1'&&$rows['B25']['evidence']['missing_sections']===2,'ambiguous path or hidden content');
 echo "PASS 12 PDFs $pages pages, hidden nodes, ambiguous lists and 16 invalid inputs\n";
+// One source page with duplicate edges to the shop, no direct edge to tea.
+// Repeating headings/questions does not satisfy a different section or hide a missing answer.
+$dup=$base;
+$dup['html'].='<main><a href="/shop#two">Дом на море</a><h2>Delivery</h2><details><summary>Price?</summary>10 EUR</details><p>Tea for every day.</p></main>';
+$checks=array_column($run($dup)['checks'],'evidence','code');
+foreach(['E11'=>['missing_landings',1],'E15'=>['candidate_links',1],'B19'=>['faq_questions',2],'B22'=>['over_budget',2],'B25'=>['missing_sections',1],'E09'=>['review_anchors',2]] as $code=>[$field,$count])
+ ok7($checks[$code][$field]===$count,"duplicate $code");
+ok7($checks['B19']['faq_answers']===1,'one answer');
+$broken=$base;
+$broken['html'].='<a href="https://[">Malformed</a>';
+$checks=array_column($run($broken)['checks'],null,'code');
+ok7($checks['E11']['status']==='NOT_MEASURED'&&$checks['E15']['status']==='NOT_MEASURED','invalid edges');
+$plain=$cases['brief_after'];
+unset($plain['target_titles'][0]['approved_labels']);
+$checks=array_column($run($plain)['checks'],null,'code');
+ok7($checks['E09']['status']==='NEEDS_REVIEW','synonym requires confirmation');
+echo "PASS duplicate anchors, headings, questions and paragraphs, unresolved edge and unconfirmed synonym\n";
