@@ -45,6 +45,7 @@ jobs:
           command -v pdftotext || sudo apt-get install -y poppler-utils
           php tests/seven33.php
           php tests/brief33.php
+          php tests/navigation33.php
           php tests/service_calculations32.php
           npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/ui" playwright-core@1.56.1 axe-core@4.10.3
           export NODE_PATH="$RUNNER_TEMP/ui/node_modules"

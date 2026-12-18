@@ -12,6 +12,7 @@ const base='http://'+DASHBOARD_ADDRESS;
  try{
   const issues=new Set();
   const p=await browser.newPage();p.setDefaultTimeout(6000);
+  await p.addInitScript({path:require.resolve('axe-core/axe.min.js')});
   p.on("pageerror",err=>issues.add("PAGE ERROR "+err.message));
   await p.context().addCookies([{name:'PHPSESSID',value:SID,url:base}]);
   await p.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
@@ -19,7 +20,7 @@ const base='http://'+DASHBOARD_ADDRESS;
   const seen=new Set(),compact=s=>s.replace(/[\s\u00ad]/gu,'');
   for(const lang of ['en','ru','ua']){
    for(const [name,data] of Object.entries(cases)){
-    const images=name.startsWith('images'),brief=name.startsWith('brief_'),ids=brief?['E09','E11','E13','E15','B19','B22','B25']:images?['B14','B15']:['B16','B17','E09','E14','E16'];
+    const images=name.startsWith('images'),brief=name.startsWith('brief_'),nav=name.startsWith('nav_'),ids=nav?['E03','E04','E17']:brief?['E09','E11','E13','E15','B19','B22','B25']:images?['B14','B15']:['B16','B17','E09','E14','E16'];
     await p.setViewportSize({width:360,height:800});
     await p.goto(base+'/aivisiory/analysis-workspace?project_id='+PROJECT+'&lang='+lang);
     const details=p.locator('#service-workbench > details').first();
@@ -48,6 +49,25 @@ const base='http://'+DASHBOARD_ADDRESS;
       await p.goto(href);
      }
      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+     if(nav){
+      const heading=p.locator('#service-heading');
+      const title=await heading.innerText();
+      assert.equal(await p.getByRole('region',{name:title,exact:true}).count(),1);
+      const audit=await p.evaluate(async()=>{
+       const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
+       return {passed:r.passes.length,violations:r.violations.map(v=>v.id)};
+      });
+      assert.ok(audit.passed>5);
+      assert.deepEqual(audit.violations,[]);
+      if(stage==='reopened')await heading.focus();
+      assert.equal(await p.evaluate(()=>document.activeElement.id),'service-heading');
+      const tab=engine==='webkit'?'Alt+Tab':'Tab';
+      for(const [key,target] of [[tab,'service-jump'],['Enter','service-permalink'],[tab,'service-pdf'],[tab,'service-csv'],['Shift+'+tab,'service-pdf']]){
+       await p.keyboard.press(key);
+       assert.equal(await p.evaluate(()=>document.activeElement.id),target);
+       assert.ok(await p.evaluate(()=>document.activeElement.matches(':focus-visible')));
+      }
+     }
      const reviewLabel={ru:'Факторы для ручной проверки',ua:'Фактори для ручної перевірки',en:'Factors for manual review'}[lang];
      assert.ok((await p.innerText('#service-content')).includes(reviewLabel),name+' '+stage+' label');
      assert.ok(compact(text).includes(compact(reviewLabel)),name+' PDF label');
@@ -61,6 +81,10 @@ const base='http://'+DASHBOARD_ADDRESS;
       if(id==='B15')assert.equal(evidence.opaque_names,name==='images_problem'?1:0);
       if(id==='B16')assert.equal(evidence.blank_anchors,name==='links_problem'?1:0);
       if(id==='B17')assert.equal(evidence.external_count,name==='links_base'?2:name==='links_problem'?1:0);
+      if(nav){
+       const key={E03:'trail_issues',E04:'menu_issues',E17:'pager_issues'}[id];
+       assert.equal(evidence[key]??null,name==='nav_unknown'?null:name==='nav_before'?1:0);
+      }
       if(brief){
        const keys=['review_anchors','missing_landings','first_difference','candidate_links','faq_answers','over_budget','missing_sections'];
        const expected={
@@ -81,7 +105,7 @@ const base='http://'+DASHBOARD_ADDRESS;
     console.log('SEVEN',lang,name,ids.join(','),'PASS');
    }
   }
-  assert.equal(seen.size,36);
+  assert.equal(seen.size,48);
   assert.equal(issues.size,0,[...issues].join(','));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

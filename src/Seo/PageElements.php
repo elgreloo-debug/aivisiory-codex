@@ -5,6 +5,7 @@ use AIVisiory\Crawl\UrlReference as Url;
 use AIVisiory\ServiceWorkbench\Input;
 
 require_once __DIR__.'/PageBrief.php';
+require_once __DIR__.'/NavigationEvidence.php';
 final class PageElements {
  public const VERSION='page-elements-20261218';
  private static function words(string $s):array {
@@ -107,12 +108,14 @@ final class PageElements {
   $add('E14',$inside?false:null,$common+['in_body_paragraphs'=>$context]);
   $add('E16',$limit===null||($invalid&&$inside<=$limit)?null:$inside>$limit,$common+['declared_link_limit'=>$limit,'unique_link_count'=>count($seen)]);
   if(array_key_exists('page_review',$data))PageBrief::analyze($xp,$url,$data["page_review"],$visible,$invalid,$add);
+  NavigationEvidence::analyze($xp,$url,$base,self::linkText(...),$add);
   return $out;
  }
  public static function labels(string $lang):array {
   require_once __DIR__.'/../ServiceWorkbench/PdfEvidenceLabels.php';
   $all=\AIVisiory\ServiceWorkbench\PdfEvidenceLabels::labels($lang);
   return array_intersect_key($all,array_flip([
+   'trail_candidates','trail_levels','trail_issues','menu_entries','menu_depth','menu_issues','pager_directions','pager_issues',
    'image_count','missing_alt_attribute','empty_alt_count','names_checked','opaque_names',
    'internal_count','external_count','unresolved_hrefs','blank_anchors','generic_count',
    'compared_anchors','common_word_count','in_body_paragraphs','declared_link_limit','unique_link_count',
@@ -122,6 +125,9 @@ final class PageElements {
  public static function texts(string $lang):array {
   $i=match($lang){'ru'=>1,'ua','uk'=>2,default=>0};
   return [
+   'E03'=>['Check the ordered trail. Link each parent once and mark only the final item as the current page.','Сверьте путь. Дайте по одной ссылке на каждого родителя и отметьте текущей только последнюю страницу.','Звірте шлях. Дайте по одному посиланню на кожного предка й позначте поточною лише останню сторінку.'][$i],
+   'E04'=>['Check nested menu lists for unnamed or repeated internal links and paths back to a parent.','Проверьте вложенные меню на пустые подписи, повторы внутренних ссылок и возвраты к родителю.','Перевірте вкладені меню на порожні підписи, повтори внутрішніх посилань і повернення до предка.'][$i],
+   'E17'=>['Compare each prev or next declaration with a labelled page link. Check duplicate and self links.','Сверьте prev и next со ссылками на странице. Проверьте подписи, дубли и ссылки на саму страницу.','Звірте prev і next з посиланнями на сторінці. Перевірте підписи, дублікати й посилання на саму сторінку.'][$i],
    'limit'=>['Supplied HTML only. No rendering or requests. Target titles and link budgets are user inputs. No ranking impact inferred.',
     'Проверен переданный HTML без загрузки страниц и отрисовки. Заголовки целей и лимит задаёт пользователь. Влияние на позиции не измерено.',
     'Перевірено наданий HTML без завантаження сторінок і відтворення. Заголовки цілей і ліміт задає користувач. Вплив на позиції не виміряно.'][$i],
