@@ -1,11 +1,11 @@
 {
   "object": "factor/O11",
   "reviewer": "Codex (technical review, no human attestation)",
-  "sha": "032f62718b5a4ec29607c977cf942d65827e0af6",
+  "sha": "5c3090497a34ad8648ee73a6da5815a5a28ac4ea",
   "ci": {
-    "sha": "032f62718b5a4ec29607c977cf942d65827e0af6",
+    "sha": "5c3090497a34ad8648ee73a6da5815a5a28ac4ea",
     "status": "PASS",
-    "evidence": "verification/rules-20261218/review.json"
+    "evidence": "verification/journeys-20261218/review.json"
   },
   "sources": {
     "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
@@ -27,7 +27,7 @@
     "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
     "src/ServiceWorkbench/View.php": "0f73a07ddffaf3d4cbfda7e3d3295d522bf98ba5511735c4b1b9a5c1c1be51c7",
     "src/ServiceWorkbench/Pdf.php": "bb31b117931250b04294338038948855115fca1aaf6f1d642c1ea34a967c9ad7",
-    "src/ServiceWorkbench/PdfText.php": "4fb577fe6d1b4ec7807d014b967bff92fe28745a28fdfb10693dfaa21d2825b1",
+    "src/ServiceWorkbench/PdfText.php": "935ce89fba1c802cf68e46173d13dd27ca28fb0616af95bbdf46e168f09cf495",
     "src/ServiceWorkbench/Text.php": "fe8b3d794908570eed6feaaf8d5023e6cd9a0b33b2f09cc8d317535885743ac4",
     "src/ServiceWorkbench/Catalog.php": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
     "src/ServiceWorkbench/ServiceInputProtocol.php": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
@@ -55,7 +55,7 @@
     "src/ServiceWorkbench/DeclineRecommendations.php": "ba63953398f0a75e761c62acbaa809c721432e57bb1d001b4b75754274dfe614",
     "src/ServiceWorkbench/GrowthPresentation.php": "ca6a104b6edaf9a20249a32b54caf19f0eddc29960093a12fc95d6b87afc5a47",
     "tests/integration/archive_write_race.php": "cbf42b1260925e61d5b587987a9e42bd70d5899a08388e868321ff329f7c2f1a",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "fecedcc62a8370772c485c6222c91fec390f838d9681026d5078646ca8e7b9e0",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "2923681a9cb8ab0148ce16232eb7fedfd43b7e361f0beb6bfc5aa518160fabd6",
     "src/Seo/UrlFactorText.php": "e216afad7c8fe8479cc227c05a829aa74f2a470c08722efa80406e91e4a6ec94",
     "src/Seo/RobotsCaptureText.php": "2b567e4f6cd557fb78676070ce1ba4e763304710e215a2a1674629fa559ed435",
     "src/Seo/CrawlCaptureText.php": "5ff35885a1d1f13afb08be99d63d645f9c6ba3ce26dfb88dd1d7c2190a2fd687",
@@ -84,7 +84,8 @@
     "verification/p0-20261218/review.json": "c7cc40f688c6fdf9d4f9487566cc94fa5a28ad1755ae469f3e673db86a4db9cc",
     "verification/pdf-review-20261218/review.json": "5dfedf748c5dbe09e13dd9024c480c0265af3c595171b8bc3efe5132e59d8d18",
     "verification/services32-20261218/review.json": "8b20814f4e11572764722dda5bda71c733551b7fddf1dbd7d08801924311e554",
-    "verification/rules-20261218/review.json": "26b546a834f4453548a120f4fd244bbd7037521098450b0de98789eae9995dca"
+    "verification/rules-20261218/review.json": "26b546a834f4453548a120f4fd244bbd7037521098450b0de98789eae9995dca",
+    "verification/journeys-20261218/review.json": "ac6fbf0032b37ea57cf255cf5359c32701b88549696993045245cbfe11879fbb"
   },
   "gates": {
     "specification": {
