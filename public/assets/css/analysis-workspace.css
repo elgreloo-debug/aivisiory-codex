@@ -19,3 +19,8 @@
 
 /* WCAG large-text contrast on the workspace background. */
 header .brand > span { color: #0078a9; }
+
+/* Long source names and evidence must wrap inside the narrow report column. */
+#service-content { min-width: 0; overflow-wrap: anywhere; }
+#service-content .service-evidence small { max-width: 100%; }
+#service-content .metrics { grid-template-columns: repeat(auto-fit,minmax(min(220px,100%),1fr)); }

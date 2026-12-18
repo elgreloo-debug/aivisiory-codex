@@ -34,7 +34,9 @@ async function run(){
     for(const lang of ['ru','en','ua']){
       const before=await count();
       await page.goto(origin+user.path.replace('lang=ru','lang='+lang),{waitUntil:'networkidle'});
+      await page.evaluate(()=>{window.touchSeen=false;document.addEventListener("touchstart",e=>{if(e.isTrusted)window.touchSeen=true},{once:true})});
       await page.tap('#service-workbench > details > summary');
+      assert(await page.evaluate(()=>window.touchSeen),"trusted touch event missing");
       await page.selectOption('#service-select','backlinks');
       await page.tap('#service-data-label');
       const field=page.locator('#service-data'),submit=page.locator('#service-run');
@@ -65,8 +67,9 @@ async function run(){
         await expect(content).toBeVisible();
         for(const id of ['F01','F06','F07','F15'])await expect(content).toContainText(id);
         await expect(page.locator('#service-pdf')).toBeVisible();
-        assert(await content.evaluate(el=>navigator.maxTouchPoints>0 && /iPhone/.test(navigator.userAgent)
-          && document.documentElement.scrollWidth<=innerWidth+1 && el.scrollWidth<=el.clientWidth+1));
+        const bounds=await content.evaluate(el=>({iphone:/iPhone/.test(navigator.userAgent),viewport:innerWidth,doc:document.documentElement.scrollWidth,content:el.clientWidth,scroll:el.scrollWidth}));
+        console.error(lang,stage,JSON.stringify(bounds));
+        assert(bounds.iphone && bounds.viewport===profile.viewport.width && bounds.doc<=bounds.viewport+1 && bounds.content>0 && bounds.scroll<=bounds.content+1);
         assert.equal(await count(),before+1);
       }
       checks.push({lang,invalidJson:true,offlineRetry:true,savedOnce:true,reopened:true});
