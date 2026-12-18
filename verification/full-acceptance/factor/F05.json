@@ -1,11 +1,11 @@
 {
   "object": "factor/F05",
-  "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+  "sha": "f5310c2fd3bf713e2cbcfbaac00ec98e305ddc6e",
   "reviewer": "Codex (technical review, no human attestation)",
   "ci": {
-    "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+    "sha": "f5310c2fd3bf713e2cbcfbaac00ec98e305ddc6e",
     "status": "PASS",
-    "evidence": "verification/publications-20261218/review.json"
+    "evidence": "verification/backlinks-service-20261218/review.json"
   },
   "sources": {
     ".github/workflows/offline-audit-regression.yml": "ffc7f0e73725790878d7d919566072c74f15a1a4c0191700feaae75f1fb674e3",
@@ -71,7 +71,7 @@
     "src/Seo/BacklinkHistory.php": "049098f112fece80e3665dae898f194c30ed068b40c4796b63d73aefb336ba21",
     "tests/backlink_integrity.php": "8452d52ada527ecbf50e96da849faf7d2b87b0d08561aa91157dab6eb836fcb9",
     "tests/integration/backlink_topics.php": "5a048d5db828de48324ec29af04639fb76d5353171780282ec1153228edcece1",
-    ".github/workflows/backlinks.yml": "4e84133d48ae05b29efe13c0dddb6e78ad2e4e3b60147e56410f5fa2448fabf2"
+    ".github/workflows/backlinks.yml": "41cf0913421c7850313b02557e9b9fca315ad63f9ecbfd5871f8cc658850cc88"
   },
   "evidence": {
     "verification/imported-eleven-20261217/acceptance.json": "715b17ab054d5423fd862b1a1c624b547f31233252abff15e2449bac15a99cdd",
@@ -83,7 +83,8 @@
     "verification/backlink-history-20261218/review.json": "080c188772fd58c25d2edd53f35bdb06e6ccb277d9812e533b9841e9486c185a",
     "verification/backlink-patterns-20261218/review.json": "04aa1a287742ed2bb227638fb925e6bf278ff02b2653f7beb59c2e6cdadf08af",
     "verification/integrity-audit-20261218/review.json": "16edf25f12355abdfe9d8b2cec5308cbb58491028b9843808b67f79634546b8a",
-    "verification/publications-20261218/review.json": "b88ed00a910a6c9f9ee3fce965ae70253d0954d47284a49f688b88d88fc1c0a1"
+    "verification/publications-20261218/review.json": "b88ed00a910a6c9f9ee3fce965ae70253d0954d47284a49f688b88d88fc1c0a1",
+    "verification/backlinks-service-20261218/review.json": "9b595d02a427f1e330f3d4216e59d5da4a42df1be4ae376752e55158a59b4cb0"
   },
   "gates": {
     "specification": {

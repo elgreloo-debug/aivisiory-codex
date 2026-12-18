@@ -1,11 +1,11 @@
 {
   "object": "factor/F06",
-  "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+  "sha": "f5310c2fd3bf713e2cbcfbaac00ec98e305ddc6e",
   "reviewer": "Codex (technical review, no human attestation)",
   "ci": {
-    "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+    "sha": "f5310c2fd3bf713e2cbcfbaac00ec98e305ddc6e",
     "status": "PASS",
-    "evidence": "verification/publications-20261218/review.json"
+    "evidence": "verification/backlinks-service-20261218/review.json"
   },
   "sources": {
     "config/factor_display_20261103.json": "d508cae113e830fb1ce57b1948a14db9c2acd0c5b899ed4f799f6d3694951931",
@@ -59,7 +59,7 @@
     "src/ServiceWorkbench/Text.php": "fe8b3d794908570eed6feaaf8d5023e6cd9a0b33b2f09cc8d317535885743ac4",
     "src/ServiceWorkbench/View.php": "1009e1812dd24d009cb27c8b38359d7b35ee8db774cf70acc481dc4d1615f66f",
     "src/Services/LocalDataProcessors.php": "04d5f5187fdea2b398e0ecfa608ca2ea9047743cdfc136f4c7e94244bf6474f2",
-    ".github/workflows/backlinks.yml": "4e84133d48ae05b29efe13c0dddb6e78ad2e4e3b60147e56410f5fa2448fabf2",
+    ".github/workflows/backlinks.yml": "41cf0913421c7850313b02557e9b9fca315ad63f9ecbfd5871f8cc658850cc88",
     "docs/BACKLINK_HISTORY_RU.md": "5cebe844f814052b598fff1926e42de728d7a3818808688f0123d8f8801a4881",
     "src/Seo/BacklinkHistory.php": "049098f112fece80e3665dae898f194c30ed068b40c4796b63d73aefb336ba21",
     "tests/backlink_history.php": "9c482f4e15a736cd2c1e7a884261b81436e1303e1fdb5e69db06d3b6bdbe1580",
@@ -77,7 +77,8 @@
     "verification/backlink-history-20261218/review.json": "080c188772fd58c25d2edd53f35bdb06e6ccb277d9812e533b9841e9486c185a",
     "verification/backlink-patterns-20261218/review.json": "04aa1a287742ed2bb227638fb925e6bf278ff02b2653f7beb59c2e6cdadf08af",
     "verification/integrity-audit-20261218/review.json": "16edf25f12355abdfe9d8b2cec5308cbb58491028b9843808b67f79634546b8a",
-    "verification/publications-20261218/review.json": "b88ed00a910a6c9f9ee3fce965ae70253d0954d47284a49f688b88d88fc1c0a1"
+    "verification/publications-20261218/review.json": "b88ed00a910a6c9f9ee3fce965ae70253d0954d47284a49f688b88d88fc1c0a1",
+    "verification/backlinks-service-20261218/review.json": "9b595d02a427f1e330f3d4216e59d5da4a42df1be4ae376752e55158a59b4cb0"
   },
   "gates": {
     "specification": {

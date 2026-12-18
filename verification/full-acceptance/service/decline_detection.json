@@ -1,11 +1,11 @@
 {
   "object": "service/decline_detection",
-  "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+  "sha": "f5310c2fd3bf713e2cbcfbaac00ec98e305ddc6e",
   "reviewer": "Codex",
   "ci": {
-    "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+    "sha": "f5310c2fd3bf713e2cbcfbaac00ec98e305ddc6e",
     "status": "PASS",
-    "evidence": "verification/publications-20261218/review.json"
+    "evidence": "verification/backlinks-service-20261218/review.json"
   },
   "sources": {
     "src/Services/LocalDataProcessors.php": "04d5f5187fdea2b398e0ecfa608ca2ea9047743cdfc136f4c7e94244bf6474f2",
@@ -84,7 +84,7 @@
     "src/ServiceWorkbench/DeclineRecommendations.php": "ba63953398f0a75e761c62acbaa809c721432e57bb1d001b4b75754274dfe614",
     "src/Services/ReportJobAccess.php": "5d4f35162bb5fe08902caa033bbd3daaca49080d27474aeb62de23cf9982843e",
     "src/Services/MySqlOfflineJobRepository.php": "ca14f6004ca635b702c22fe5b40d65129535ba543877b1daaeca8c0e06b4b383",
-    "src/Services/OfflineJobResultStore.php": "be2b2493ae5f9f2f1ab652fecc6b71938c5c77142c4f343f334bae7173a82f65",
+    "src/Services/OfflineJobResultStore.php": "d0ddf338ea2095de259d7de187e0914e60edffb92866bfbe3332400a61c4b15a",
     "src/LocalAnalysis/LocalReportStore.php": "52bfe808115b1a68a89d9d52bb8473b1d919403fe17bc00ccdb8789a34c9c90e",
     "src/Security.php": "6796cfb1d24f05f6bd34e036902d75b6a4f3c0a4f6968a7cd6fb8080fadc87b5",
     "public/analysis_workspace.php": "fdd79601f5a4167743163e83a3feebcc9c4d3b7157324cc6ad6e4147a850d82b",
@@ -148,7 +148,8 @@
     "verification/backlink-history-20261218/review.json": "080c188772fd58c25d2edd53f35bdb06e6ccb277d9812e533b9841e9486c185a",
     "verification/backlink-patterns-20261218/review.json": "04aa1a287742ed2bb227638fb925e6bf278ff02b2653f7beb59c2e6cdadf08af",
     "verification/integrity-audit-20261218/review.json": "16edf25f12355abdfe9d8b2cec5308cbb58491028b9843808b67f79634546b8a",
-    "verification/publications-20261218/review.json": "b88ed00a910a6c9f9ee3fce965ae70253d0954d47284a49f688b88d88fc1c0a1"
+    "verification/publications-20261218/review.json": "b88ed00a910a6c9f9ee3fce965ae70253d0954d47284a49f688b88d88fc1c0a1",
+    "verification/backlinks-service-20261218/review.json": "9b595d02a427f1e330f3d4216e59d5da4a42df1be4ae376752e55158a59b4cb0"
   },
   "gates": {
     "all_branch_oracles": {

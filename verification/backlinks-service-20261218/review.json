@@ -1,0 +1,297 @@
+{
+  "baseline": "d700d9fb45b6f3ef1b15aa8aff86787d8bbaaf5f",
+  "ci": {
+    "conclusion": "success",
+    "headSha": "f5310c2fd3bf713e2cbcfbaac00ec98e305ddc6e",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "name": "backlinks",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job"
+          },
+          {
+            "conclusion": "success",
+            "name": "Initialize containers"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v6"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run shivammathur/setup-php@v2"
+          },
+          {
+            "conclusion": "success",
+            "name": "Check backlink evidence and saved reports"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v6"
+          },
+          {
+            "conclusion": "success",
+            "name": "Stop containers"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job"
+          }
+        ]
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50259931789"
+  },
+  "results": [
+    "PASS backlink evidence metrics and strict boolean validation",
+    "PASS F03 five cases, three locales, eight rejections, 1000 rows and empty",
+    "PASS legacy F01 F02 F05, no invented F03",
+    "PASS F06 F07 F08 snapshots, partial and empty, exact sets, dates, coverage, retries and three locales",
+    "PASS 512 three-pair snapshot histories against bitmask oracle",
+    "PASS F04 overlapping reasons, no score, explicit nofollow, 1000 unverified links",
+    "PASS F09 F15 overlapping, corrected, insufficient, EN RU UA HTML PDF, 1000 hosts and 1001 rejection",
+    "PASS F10-F14 independent counts, revisions, partial inputs, 7 rejections, 100 pages, Unicode, EN RU UA HTML PDF",
+    "PASS backlink target and scope identity, partial coverage, empty snapshot and bounded local storage",
+    "PASS MySQL 1000 unique long anchors, replay, reload, PDF and rollback on conflicting coverage",
+    "PASS MySQL 18 reports, 18 retries, 5 invalid inputs, 54 HTML and PDF pairs, project isolation and revocation",
+    "PASS Backlinks input 1048576 and +1, missing/invalid/empty, two origins and scoped worker caps",
+    "PASS Backlinks 4 concurrent saves, conflicting key, user and tenant isolation, empty history, two revocations after claim and restored commit",
+    "PASS Backlinks USER_SUPPLIED_DATA input=597819 result=1731698 elapsed cumulative=0.572s parent peak=27262976",
+    "PASS Backlinks USER_IMPORTED input=1048576 result=2185318 elapsed cumulative=1.133s parent peak=33886208",
+    "PASS Backlinks 18 cancellation, stop and timeout cases with terminal retry, real recovery, immutable history and no billing",
+    "PASS Backlinks 42 Chrome reports, EN RU UA, live and reopened"
+  ],
+  "reviewer": "Codex technical review, no human attestation",
+  "scope": "Local workspace observations only, supplied and imported JSON. Standard links, topics, history and publication samples. No live provider, financial operation or browser completeness claim.",
+  "coverage": {
+    "invalid_empty_boundary": "Absent connection, empty rows with and without history/publications, malformed time and URL, conflicting scope and declarations, missing fields, invalid types, duplicates, limits 100/101 publications and 1000/1001 links. Legacy input and imported origin.",
+    "persistence_and_access": "Stored analyses, both empty states, search, pagination, immutable originals, member, tenant and project isolation, two revocations during processing with rollback, restore and duplicate commit denial.",
+    "row_size_time_limits": "1 MiB encoded data and overflow, 4 MiB local report cap, 128 MiB PHP parent, pilot worker deadline, refusal without new rows or partial output. Not a server capacity benchmark.",
+    "repeat_cancel_retry": "Four independent PDO writers, conflicting input, cancellation twice, stop, timeout, no terminal restart, lost response replay, real worker recovery with distinct request and unchanged original. Stop and timeout use a controlled holding process."
+  },
+  "retention": "Previously accepted F01-F15 tests rerun with additive workflow steps. Only Backlinks report job budget changed. Decline path unchanged and queue limits rerun. Original proofs retained.",
+  "files": {
+    ".github/workflows/backlinks.yml": "41cf0913421c7850313b02557e9b9fca315ad63f9ecbfd5871f8cc658850cc88",
+    "src/Services/OfflineJobResultStore.php": "d0ddf338ea2095de259d7de187e0914e60edffb92866bfbe3332400a61c4b15a",
+    "tests/backlink_limits.php": "f75a7d41fc7560267b133cb0411387a829be5d16646914cb9f6f5de53597cec8",
+    "tests/integration/backlink_recovery.php": "40ef8d0b93f414f341ad7573d4e03a38c6650ce45738e7a34ea88643cb82d860"
+  },
+  "retained": {
+    "factor/F01": {
+      "previous": {
+        "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+        "status": "PASS",
+        "evidence": "verification/publications-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F02": {
+      "previous": {
+        "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+        "status": "PASS",
+        "evidence": "verification/publications-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F03": {
+      "previous": {
+        "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+        "status": "PASS",
+        "evidence": "verification/publications-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F04": {
+      "previous": {
+        "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+        "status": "PASS",
+        "evidence": "verification/publications-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F05": {
+      "previous": {
+        "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+        "status": "PASS",
+        "evidence": "verification/publications-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F06": {
+      "previous": {
+        "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+        "status": "PASS",
+        "evidence": "verification/publications-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F07": {
+      "previous": {
+        "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+        "status": "PASS",
+        "evidence": "verification/publications-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F08": {
+      "previous": {
+        "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+        "status": "PASS",
+        "evidence": "verification/publications-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F09": {
+      "previous": {
+        "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+        "status": "PASS",
+        "evidence": "verification/publications-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F10": {
+      "previous": {
+        "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+        "status": "PASS",
+        "evidence": "verification/publications-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F11": {
+      "previous": {
+        "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+        "status": "PASS",
+        "evidence": "verification/publications-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F12": {
+      "previous": {
+        "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+        "status": "PASS",
+        "evidence": "verification/publications-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F13": {
+      "previous": {
+        "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+        "status": "PASS",
+        "evidence": "verification/publications-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F14": {
+      "previous": {
+        "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+        "status": "PASS",
+        "evidence": "verification/publications-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F15": {
+      "previous": {
+        "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+        "status": "PASS",
+        "evidence": "verification/publications-20261218/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "service/decline_detection": {
+      "previous": {
+        "sha": "1b17dea9686a5533c5ba1e13eadbcdd4c63939fd",
+        "status": "PASS",
+        "evidence": "verification/publications-20261218/review.json"
+      },
+      "gates": [
+        "all_branch_oracles",
+        "invalid_empty_boundary",
+        "complete_specification",
+        "persistence_and_access",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    }
+  }
+}
