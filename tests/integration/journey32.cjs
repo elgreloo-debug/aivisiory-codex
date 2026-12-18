@@ -80,10 +80,14 @@ const base='http://'+DASHBOARD_ADDRESS;
     assert.ok(await heading.evaluate(n=>document.activeElement===n),'missing keyboard focus on report');
     const tab=engine==='webkit'?'Alt+Tab':'Tab';
     const jump=p.locator('#service-jump');
-    const verifyJump=async()=>{
+    const verifyJump=async(reopened=false)=>{
      const title=await heading.innerText();
      assert.equal(await p.getByRole('region',{name:title,exact:true}).count(),1);
      await p.keyboard.press(tab);
+     if(reopened&&id==="decline_detection"){
+      assert.equal(await p.evaluate(()=>document.activeElement.id),"service-return-to-form");
+      await p.keyboard.press(tab);
+     }
      assert.ok(await jump.evaluate(n=>n===document.activeElement&&n.matches(':focus-visible')));
      assert.ok((await jump.innerText()).includes('PDF'));
      await p.keyboard.press('Enter');
@@ -113,7 +117,7 @@ const base='http://'+DASHBOARD_ADDRESS;
     assert.ok((await heading.textContent()).includes('#'+number));
     await audit('reopened');
     await heading.focus();
-    await verifyJump();
+    await verifyJump(true);
     console.log('PASS',lang,name,bytes.length);
    }catch(e){
     console.log('FAIL',lang,name,e.message.slice(0,300),await p.evaluate(()=>[...document.querySelectorAll('#service-form :invalid')].map(n=>n.id)));
