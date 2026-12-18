@@ -94,17 +94,27 @@ try {
         if ($daily) $data['content_context']=['page_url'=>'https://large.example/a','metric'=>'clicks','unit'=>'count',
             'timezone'=>'UTC','period'=>'day','complete'=>true,'source'=>'USER_DECLARED'];
         $alert=static fn()=>$js('const e=document.getElementById("service-message");return e.getAttribute("role")==="alert" && !!e.textContent');
+        $checkErrorFocus=static function(string $target)use($js):void{
+            checkPage($js(<<<'JS'
+const field=document.activeElement;
+return field.id===arguments[0] && field.getAttribute("aria-invalid")==="true"
+    && (field.getAttribute("aria-describedby")||"").split(/\s+/).includes("service-message");
+JS,$target),'missing error focus or accessible description for '.$target);
+        };
         if($scenario==='manual'){
             $enter(json_encode($data,JSON_THROW_ON_ERROR));
             $enter('{');
             $click('#service-run');
             checkPage($alert() && $reports()===$before,'invalid JSON accepted or no error');
+            $checkErrorFocus('service-data');
             $enter(json_encode($data,JSON_THROW_ON_ERROR));
         }else{
             $upload('json','{"history":[]}');
             checkPage($alert() && $reports()===$before,'empty history not rejected');
+            $checkErrorFocus('service-data-file');
             $upload('json','{');
             checkPage($alert() && $reports()===$before,'malformed file not rejected');
+            $checkErrorFocus('service-data-file');
             if($scenario==='no-alert')$data['history'][1]['value']=81;
             if (!$daily && $scenario==='lost-response'){
                 $upload('csv',"date,value\n2026-01-01,100\n2026-01-02,80\n");
@@ -138,7 +148,13 @@ JS);
                 }
             }
         }
-        $click('#service-run');
+        checkPage($js('return !document.querySelector("#service-form [aria-invalid=true]")'),'stale field error after correction');
+        if($scenario==='manual'){
+            $button=$post('/element',['using'=>'css selector','value'=>'#service-run']);
+            $post('/element/'.reset($button).'/value',['text'=>"\u{E007}",'value'=>["\u{E007}"]]);
+        }else{
+            $click('#service-run');
+        }
         until(fn()=>$js('return !document.getElementById("service-permalink").hidden && document.getElementById("service-form").getAttribute("aria-busy")==="false"'));
         $link=$js('return document.getElementById("service-permalink").href');
         checkPage(str_starts_with($link,BASE.'/analysis-workspace?'),'unexpected report link');
