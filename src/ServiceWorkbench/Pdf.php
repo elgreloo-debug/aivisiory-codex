@@ -21,7 +21,7 @@ final class Pdf {
    'uk','ua'=>'У цьому звіті немає окремих числових показників.',
    default=>'This report has no separate numeric metrics.'
   };
-  $mt=MetricText::labels($lang);
+  $mt=MetricText::labels($lang)+PdfEvidenceLabels::labels($lang);
   $metrics=$r['metric_provenance'];
   $period=reset($metrics)['period']??null;
   $shared=$r['service']==='backlinks'&&count($metrics)>1&&isset($period['start'],$period['end']);
@@ -47,7 +47,37 @@ $serviceText=Text::get($lang);$alignment=$r['detail']['query_alignment']??null;i
   foreach($sections as $section){
    $raw[]='';
    if(!empty($section["lines"]))$checkStarts[count($raw)]=1;
-   $raw[]=$section['title'];foreach($section['lines'] as $line)$raw[]=$line;}$comparison=$r['detail']['metric_comparison']??null;if(is_array($comparison)){$comparisonLabels=match($lang){'ru'=>['Сравнение с базовым отчётом','Статус','Изменение','Не измерено'], 'uk','ua'=>['Порівняння з базовим звітом','Стан','Зміна','Не виміряно'],default=>['Baseline comparison','Status','Change','Not measured']};$raw[]='';$raw[]=$comparisonLabels[0];$raw[]=$comparisonLabels[1].': '.ComparisonPresentation::state((string)($comparison['status']??'INCOMPARABLE'),$lang);if(is_string($comparison['reason']??null)&&$comparison['reason']!=='')$raw[]=ReportComparison::reasonText($comparison['reason'],$lang);foreach(($comparison['changes']??[]) as $change){if(!is_array($change))continue;$raw[]=$comparisonLabels[2].': '.($change['metric']??'—').' · '.json_encode($change['before']??null,JSON_UNESCAPED_UNICODE).' → '.json_encode($change['after']??null,JSON_UNESCAPED_UNICODE).' '.($change['unit']??'').' · '.($change['source']??'—').' · '.ComparisonPresentation::change((string)($change['change']??''),$lang);}foreach(($comparison['not_measured']??[]) as $missing)if(is_array($missing))$raw[]=$comparisonLabels[3].': '.($missing['metric']??'—').' · '.($missing['reason']??'NOT_MEASURED');foreach(($comparison['limitations']??[]) as $limit)$raw[]=ComparisonPresentation::limitation((string)$limit,$lang);}if(DeclinePdfSections::supports($r)){foreach(DeclinePdfSections::lines($r,$lang) as $line){if(preg_match('/^\d+\. \d{4}-\d{2}-\d{2} → /u',$line))$checkStarts[count($raw)]=true;$raw[]=$line;}}else{$raw[]='';$raw[]=$serviceText['evidence'];foreach(($r['checks']??[]) as $check){if(!is_array($check))continue;$check=\AIVisiory\Seo\FactorPresentation::check($check,$lang);$checkStarts[count($raw)]=true;$raw[]=PdfText::checkTitle($check['code']??$check['id']??$serviceText['finding'],$lang).' — '.$serviceText['status_label'].': '.(str_starts_with($check['code']??'','A01 · HTTP ')?$check['display_status']:PdfText::state($check['status']??'NOT_MEASURED',$lang)).(($check['severity']??'—')==='—'||preg_match('/^[A-P][0-9]{2}$/D',$check['code']??'')?'':' — '.$serviceText['severity'].': '.PdfText::state($check['severity']??'—',$lang));if(isset($check['source'])||isset($check['observed_at']))$raw[]=$serviceText['source'].': '.PdfText::source($check['source']??$r['source']??'—',$lang).(($when=$check['observed_at']??$r['observed_at']??null)?' · '.$when:'');if(isset($check['evidence'])&&is_array($check['evidence']))foreach(PdfText::evidence($check["evidence"],$lang,$r["service"]==="backlinks") as $line)$raw[]=$line;if(isset($check['recommended_fix'])||isset($check['recommendation']))$raw[]=$serviceText['recommendation_label'].': '.($check['recommended_fix']??$check['recommendation']);if(is_string($check['limitation']??null)&&$check['limitation']!=='')$raw[]=$serviceText['limitation'].': '.$check['limitation'];}if(!empty($r['detail']['allocations'])&&is_array($r['detail']['allocations'])){$raw[]='';$raw[]=$mt['allocation_breakdown'];$model=$r['detail']['model']??'';$raw[]=$mt['attribution_model'].': '.($mt[$model]??$model);foreach($r['detail']['allocations'] as $allocation){$raw[]=$mt['url'].': '.$allocation['url'];$raw[]=$mt['channel'].': '.$allocation['channel'];$raw[]=$mt['attributed_revenue'].': '.$allocation['revenue_cents'].' '.$mt['minor_currency_units'].' '.($r['detail']['currency']??'');}}$raw[]='';if($r["service"]!=="backlinks"||$r["recommendations"])$raw[]=$labels[1];foreach($r['recommendations'] as $rec){$raw[]=$rec['priority'].' - '.$rec['problem'];$raw[]=$rec['recommended_fix'];$recLabels=Text::recommendationLabels($lang);$contract=['business_impact'=>'impact','estimated_effort'=>'effort','confidence'=>'confidence','verification_method'=>'verification','current_status'=>'status','created_at'=>'created','updated_at'=>'updated','analysis_version'=>'version','data_source'=>'source'];foreach($contract as $field=>$label)if(isset($rec[$field]))$raw[]=$recLabels[$label].': '.RecommendationValueText::value($rec,$label,$rec[$field],$lang);if(isset($rec['priority_inputs']['dependencies']))$raw[]=$recLabels['dependencies'].': '.RecommendationValueText::value($rec,'dependencies',$rec['priority_inputs']['dependencies'],$lang);$cost=$rec['priority_inputs']['estimated_cost']??$rec['cost_basis']??null;if($cost!==null)$raw[]=$recLabels['cost'].': '.RecommendationValueText::value($rec,'cost',$cost,$lang);foreach($rec['implementation_steps'] as $i=>$step)$raw[]=($i+1).'. '.$step;if($rec['suggested_code_or_content']!==null)$raw[]=$rec['suggested_code_or_content'];$raw[]='';}if(!$r['recommendations']&&$r["service"]!=="backlinks")$raw[]=match($lang){'ru'=>'По измеренным данным рекомендации не сформированы.','uk','ua'=>'За виміряними даними рекомендації не сформовані.',default=>'No recommendation was generated from the measured evidence.'};foreach($r['limits'] as $limit)$raw[]=$limit;}
+   $raw[]=$section['title'];foreach($section['lines'] as $line)$raw[]=$line;}$comparison=$r['detail']['metric_comparison']??null;if(is_array($comparison)){$comparisonLabels=match($lang){'ru'=>['Сравнение с базовым отчётом','Статус','Изменение','Не измерено'], 'uk','ua'=>['Порівняння з базовим звітом','Стан','Зміна','Не виміряно'],default=>['Baseline comparison','Status','Change','Not measured']};$raw[]='';$raw[]=$comparisonLabels[0];$raw[]=$comparisonLabels[1].': '.ComparisonPresentation::state((string)($comparison['status']??'INCOMPARABLE'),$lang);if(is_string($comparison['reason']??null)&&$comparison['reason']!=='')$raw[]=ReportComparison::reasonText($comparison['reason'],$lang);foreach(($comparison['changes']??[]) as $change){if(!is_array($change))continue;$raw[]=$comparisonLabels[2].': '.($change['metric']??'—').' · '.json_encode($change['before']??null,JSON_UNESCAPED_UNICODE).' → '.json_encode($change['after']??null,JSON_UNESCAPED_UNICODE).' '.($change['unit']??'').' · '.($change['source']??'—').' · '.ComparisonPresentation::change((string)($change['change']??''),$lang);}foreach(($comparison['not_measured']??[]) as $missing)if(is_array($missing))$raw[]=$comparisonLabels[3].': '.($missing['metric']??'—').' · '.($missing['reason']??'NOT_MEASURED');foreach(($comparison['limitations']??[]) as $limit)$raw[]=ComparisonPresentation::limitation((string)$limit,$lang);}if(DeclinePdfSections::supports($r)){foreach(DeclinePdfSections::lines($r,$lang) as $line){if(preg_match('/^\d+\. \d{4}-\d{2}-\d{2} → /u',$line))$checkStarts[count($raw)]=true;$raw[]=$line;}}else{$raw[]='';$raw[]=$serviceText['evidence'];
+  $compact=in_array($r["service"],["page_seo","technical_seo","metadata","content","mobile","images","schema","internal_links","indexability"],true);
+  $checks=[];$sources=[];$tips=[];
+  foreach(($r['checks']??[]) as $check){
+   if(!is_array($check))continue;
+   $check=\AIVisiory\Seo\FactorPresentation::check($check,$lang);
+   $checks[]=$check;
+   $when=$check['observed_at']??$r['observed_at']??null;
+   $sources[]=isset($check['source'])||isset($check['observed_at'])
+    ?$serviceText['source'].': '.PdfText::source($check['source']??$r['source']??'—',$lang).($when?' · '.$when:''):null;
+   if($compact&&isset($check['code'])&&preg_match('/^[A-P][0-9]{2}$/D',$check['code'])&&isset($check['recommendation'])&&!isset($check['recommended_fix'])){
+    $tips[$check['recommendation']][]=$check['code'];
+   }
+  }
+  $common=$compact&&count($sources)>1&&!in_array(null,$sources,true)&&count(array_unique($sources))===1;
+  if($common)$raw[]=$sources[0];
+  foreach($tips as $tip=>$ids)if(count($ids)>1)$raw[]=$serviceText['recommendation_label'].' ('.implode(', ',$ids).'): '.$tip;
+  foreach($checks as $index=>$check){
+   $checkStarts[count($raw)]=3;$raw[]=PdfText::checkTitle($check['code']??$check['id']??$serviceText['finding'],$lang).' — '.$serviceText['status_label'].': '.(str_starts_with($check['code']??'','A01 · HTTP ')?$check['display_status']:PdfText::state($check['status']??'NOT_MEASURED',$lang)).(($check['severity']??'—')==='—'||preg_match('/^[A-P][0-9]{2}$/D',$check['code']??'')?'':' — '.$serviceText['severity'].': '.PdfText::state($check['severity']??'—',$lang));
+   if(!$common&&$sources[$index]!==null)$raw[]=$sources[$index];
+   if(isset($check['evidence'])&&is_array($check['evidence'])){
+    $lines=PdfText::evidence($check['evidence'],$lang,$r['service']==='backlinks');
+    if($compact)$lines=self::compactFields($lines);
+    foreach($lines as $line)$raw[]=$line;
+   }
+   $advice=$check['recommended_fix']??$check['recommendation']??null;
+   $sharedTip=!isset($check['recommended_fix'])&&isset($tips[$advice])&&count($tips[$advice])>1&&in_array($check['code']??null,$tips[$advice],true);
+   if($advice!==null&&!$sharedTip)$raw[]=$serviceText['recommendation_label'].': '.$advice;
+   if(is_string($check['limitation']??null)&&$check['limitation']!=='')$raw[]=$serviceText['limitation'].': '.$check['limitation'];
+  }
+if(!empty($r['detail']['allocations'])&&is_array($r['detail']['allocations'])){$raw[]='';$raw[]=$mt['allocation_breakdown'];$model=$r['detail']['model']??'';$raw[]=$mt['attribution_model'].': '.($mt[$model]??$model);foreach($r['detail']['allocations'] as $allocation){$raw[]=$mt['url'].': '.$allocation['url'];$raw[]=$mt['channel'].': '.$allocation['channel'];$raw[]=$mt['attributed_revenue'].': '.$allocation['revenue_cents'].' '.$mt['minor_currency_units'].' '.($r['detail']['currency']??'');}}$raw[]='';if($r["service"]!=="backlinks"||$r["recommendations"])$raw[]=$labels[1];foreach($r['recommendations'] as $rec){$raw[]=$rec['priority'].' - '.$rec['problem'];$raw[]=$rec['recommended_fix'];$recLabels=Text::recommendationLabels($lang);$contract=['business_impact'=>'impact','estimated_effort'=>'effort','confidence'=>'confidence','verification_method'=>'verification','current_status'=>'status','created_at'=>'created','updated_at'=>'updated','analysis_version'=>'version','data_source'=>'source'];foreach($contract as $field=>$label)if(isset($rec[$field]))$raw[]=$recLabels[$label].': '.RecommendationValueText::value($rec,$label,$rec[$field],$lang);if(isset($rec['priority_inputs']['dependencies']))$raw[]=$recLabels['dependencies'].': '.RecommendationValueText::value($rec,'dependencies',$rec['priority_inputs']['dependencies'],$lang);$cost=$rec['priority_inputs']['estimated_cost']??$rec['cost_basis']??null;if($cost!==null)$raw[]=$recLabels['cost'].': '.RecommendationValueText::value($rec,'cost',$cost,$lang);foreach($rec['implementation_steps'] as $i=>$step)$raw[]=($i+1).'. '.$step;if($rec['suggested_code_or_content']!==null)$raw[]=$rec['suggested_code_or_content'];$raw[]='';}if(!$r['recommendations']&&$r["service"]!=="backlinks")$raw[]=match($lang){'ru'=>'По измеренным данным рекомендации не сформированы.','uk','ua'=>'За виміряними даними рекомендації не сформовані.',default=>'No recommendation was generated from the measured evidence.'};foreach($r['limits'] as $limit)$raw[]=$limit;}
   if(($r['service']??null)==='decline_detection'&&isset($r['detail']['content_context'])){
    $context=DeclineContentContext::lines($r['detail']['content_context'],$lang);
    array_splice($raw,4,0,$context);
@@ -59,6 +89,18 @@ $serviceText=Text::get($lang);$alignment=$r['detail']['query_alignment']??null;i
   $headingTexts=[$labels[2],$labels[1],$serviceText['evidence'],$serviceText['query_evidence'],$mt['ai_observations'],$mt['trend_summary'],$mt['allocation_breakdown']];
   $headingTexts=array_merge($headingTexts,array_slice(DeclinePdfSections::headings($lang),0,2),[DeclinePdfSections::observationsHeading($lang)]);
   return self::document($font,$pdfFont,$raw,$headingTexts,$checkStarts,$labels,$lang,$r,$saved,$name);
+ }
+ /** Pack adjacent short measurements only. Leave long text, citations and URLs intact. */
+ private static function compactFields(array $lines):array {
+  $out=[];
+  foreach($lines as $line){
+   $last=array_key_last($out);
+   if($last!==null&&!str_contains($line,"\n")&&!str_contains($out[$last],"\n")
+     &&mb_strlen($out[$last])+mb_strlen($line)<=76&&!str_contains($line,'://')&&!str_contains($out[$last],'://')){
+    $out[$last].='   ·   '.$line;
+   }else $out[]=$line;
+  }
+  return $out;
  }
  public static function a01(array $view,int $id,string $lang):string {
   $font=(string)file_get_contents(__DIR__.'/../../resources/fonts/DejaVuSans.ttf');
@@ -73,7 +115,7 @@ $serviceText=Text::get($lang);$alignment=$r['detail']['query_alignment']??null;i
   $missing=$pdfFont->missingCodepoints();
   if($missing){$raw[]='';$raw[]=match($lang){'ru'=>'Некоторые символы отсутствуют во встроенном шрифте и показаны знаком замены. Исходный Unicode сохраняется при копировании текста.','uk','ua'=>'Деякі символи відсутні у вбудованому шрифті та показані знаком заміни. Початковий Unicode зберігається під час копіювання тексту.',default=>'Some characters are unavailable in the embedded font and use a replacement glyph. Original Unicode is preserved when copying text.'};$raw[]='Unicode: '.implode(', ',array_map(static fn($cp)=>sprintf('U+%04X',$cp),array_slice($missing,0,32))).(count($missing)>32?' … ('.count($missing).')':'');}
   $groupRoles=[];
-  $lines=[];$lineGroups=[];$keep=[];$group=-1;foreach($raw as $rawIndex=>$text){$text=$prepare((string)$text);foreach(explode("\n",$text) as $part){$group++;$groupRoles[$group]=$group===0?'H1':(in_array(trim($part),$headingTexts,true)?'H2':'P');if(isset($checkStarts[$rawIndex]))$keep[$group]=$checkStarts[$rawIndex]===true?2:1;elseif($groupRoles[$group]!=='P')$keep[$group]=1;
+  $lines=[];$lineGroups=[];$keep=[];$group=-1;foreach($raw as $rawIndex=>$text){$text=$prepare((string)$text);foreach(explode("\n",$text) as $part){$group++;$groupRoles[$group]=$group===0?'H1':(in_array(trim($part),$headingTexts,true)?'H2':'P');if(($checkStarts[$rawIndex]??null)===3)$groupRoles[$group]="H3";if(isset($checkStarts[$rawIndex]))$keep[$group]=$checkStarts[$rawIndex]===1?1:2;elseif($groupRoles[$group]!=='P')$keep[$group]=1;
   elseif(trim($part)!=="")$keep[$group]=0;
 
   $line='';$measure=0;foreach(preg_split('//u',$part,-1,PREG_SPLIT_NO_EMPTY) as $ch){$cp=mb_ord($ch,'UTF-8');$w=$pdfFont->width($cp)*10/1000;if($measure+$w>495&&$line!==''){$cut=mb_strrpos($line,' ',0,'UTF-8');if($cut!==false&&$cut>0){$lines[]=mb_substr($line,0,$cut,'UTF-8');$lineGroups[]=$group;$line=mb_substr($line,$cut+1,null,'UTF-8');$measure=0;foreach(preg_split('//u',$line,-1,PREG_SPLIT_NO_EMPTY) as $lc)$measure+=$pdfFont->width(mb_ord($lc,'UTF-8'))*10/1000;}else{$lines[]=$line;$lineGroups[]=$group;$line='';$measure=0;}}$line.=$ch;$measure+=$w;}$lines[]=$line;$lineGroups[]=$group;}}PdfBudget::assertFits($r,count($lines));
@@ -117,6 +159,10 @@ $serviceText=Text::get($lang);$alignment=$r['detail']['query_alignment']??null;i
    '<dc:title><rdf:Alt><rdf:li xml:lang="x-default">'.$xml($documentTitle).'</rdf:li></rdf:Alt></dc:title>' .
    '<dc:language><rdf:Bag><rdf:li>'.$pdfLanguage.'</rdf:li></rdf:Bag></dc:language>' .
    '</rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>';
+  // Allow conformance checks on isolated CLI specimens only. No claim on customer files.
+  if(PHP_SAPI==='cli'&&defined('AIVISIORY_PDF_UA_TEST_SPECIMEN')&&AIVISIORY_PDF_UA_TEST_SPECIMEN===true){
+   $xmp=str_replace('</rdf:Description>','<pdfuaid:part xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/">1</pdfuaid:part></rdf:Description>',$xmp);
+  }
   $metadata=$put($stream($xmp,'/Type /Metadata /Subtype /XML'));
   $info=$put('<< /Title <FEFF'.$unicodeHex($labels[0].' #'.$saved['id'].' — '.$name).'> /Creator (AIVisiory) >>');
   $objs[$catalog-1]='<< /Type /Catalog /Pages '.$pageTree.' 0 R /StructTreeRoot '.$structRoot.' 0 R /MarkInfo << /Marked true >> /Lang ('.$pdfLanguage.') /Metadata '.$metadata.' 0 R /ViewerPreferences << /DisplayDocTitle true >> >>';$objs[$pageTree-1]='<< /Type /Pages /Kids ['.implode(' ',array_map(static fn($id)=>$id.' 0 R',$kids)).'] /Count '.count($kids).' >>';$pdf="%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";$offsets=[0];foreach($objs as $i=>$obj){$offsets[]=strlen($pdf);$pdf.=($i+1)." 0 obj\n".$obj."\nendobj\n";}$start=strlen($pdf);$pdf.="xref\n0 ".(count($objs)+1)."\n0000000000 65535 f \n";foreach(array_slice($offsets,1) as $off)$pdf.=sprintf('%010d 00000 n ',$off)."\n";$pdf.='trailer << /Size '.(count($objs)+1).' /Root '.$catalog.' 0 R /Info '.$info." 0 R >>\nstartxref\n".$start."\n%%EOF\n";return $pdf;

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/MetricText.php';
+require_once __DIR__.'/PdfEvidenceLabels.php';
 require_once __DIR__."/../Audit/SchemaAudit.php";
 require_once __DIR__."/../Audit/RuleBook.php";
 /** Human-readable summaries; full immutable evidence remains in the report/export. */
@@ -37,7 +38,7 @@ final class PdfText {
   $states=match($lang){'ru'=>['OBSERVED'=>'Наблюдение','NOT_MEASURED'=>'Не измерено','NEEDS_REVIEW'=>'Требует проверки','low'=>'низкая','medium'=>'средняя','high'=>'высокая','critical'=>'критическая'],'uk','ua'=>['OBSERVED'=>'Спостереження','NOT_MEASURED'=>'Не виміряно','NEEDS_REVIEW'=>'Потребує перевірки','low'=>'низька','medium'=>'середня','high'=>'висока','critical'=>'критична'],default=>['OBSERVED'=>'Observed','NOT_MEASURED'=>'Not measured','NEEDS_REVIEW'=>'Needs review']};return $states[$value]??$value;
  }
  public static function evidence(array $e,string $lang,bool $backlinks=false):array {
-  $t=MetricText::labels($lang);$out=[];$remaining=100;$omitted=false;
+  $t=PdfEvidenceLabels::labels($lang)+MetricText::labels($lang);$out=[];$remaining=100;$omitted=false;
   // Report one publication at a time. Preserve the input excerpts, never translate user content.
   if($backlinks){
   $publicationLabels=array_combine(['brand','competitor_url','distinct_anchor_labels','distinct_referring_hosts','referring_hosts','anchor_counts','source_examples','urls','sources','excerpt','author','editorial','target_link','competitor_link'],match($lang){
@@ -63,8 +64,10 @@ final class PdfText {
    if($key==='status'&&is_int($value)&&isset($e['observed_at'])){$out[]=match($lang){'ru'=>'Код HTTP','uk','ua'=>'Код HTTP',default=>'HTTP status'}.' '.$value;continue;}
    if($key==='period'&&is_array($value)){$out[]=($value['start']??'').' — '.($value['end']??'');continue;}
    if($key==='groups'&&is_array($value)){foreach(array_slice($value,0,25,true) as $name=>$group){$parts=[];foreach($group as $metric=>$v){$m=['value'=>$v,'unit'=>in_array($metric,['ctr','position'],true)?'ratio':'count'];$parts[]=($metric==='ctr'?'CTR':($t[$metric]??$metric)).': '.self::metric($metric,$m,$lang);}$out[]=$name.' — '.implode('; ',$parts);}if(count($value)>25)$out[]=match($lang){'ru'=>'Показаны 25 групп из '.count($value).'; полный набор доступен в исходном отчёте.','uk','ua'=>'Показано 25 груп із '.count($value).'; повний набір доступний у вихідному звіті.',default=>'Showing 25 of '.count($value).' groups; full evidence is available in the original report.'};continue;}
-   if(is_array($value)){self::nestedEvidence($value,$backlinks&&isset($t[$key])?$t[$key]:str_replace('_',' ',$key),$lang,$out,$remaining,$omitted);continue;}
+   if(is_array($value)){self::nestedEvidence($value,$t[$key]??ucfirst(str_replace('_',' ',(string)$key)),$lang,$out,$remaining,$omitted,0,(string)$key);continue;}
    $label=$key==='ctr'?'CTR':($key==='revenue_cents'?match($lang){'ru'=>'Выручка (в минимальных денежных единицах)','uk','ua'=>'Дохід (у мінімальних грошових одиницях)',default=>'Revenue (minor units)'}:($t[$key]??str_replace('_',' ',$key)));$formatted=$value===null?$t['missing']:(is_bool($value)?$t[$value?'true':'false']:(string)$value);
+   if($key==="scope"&&is_string($value)&&!$backlinks)$formatted=PdfEvidenceLabels::scope($value,$lang);
+   if($value==="")$formatted=match($lang){"ru"=>"Пустая строка","uk","ua"=>"Порожній рядок",default=>"Empty string"};
    if($key==='ctr'&&is_numeric($value))$formatted=self::number($value*100).'%';if($key==='position'&&is_numeric($value))$formatted=self::number($value);$out[]=$label.': '.$formatted;
   }
   if($omitted)$out[]=self::omission($lang);
@@ -73,16 +76,19 @@ final class PdfText {
  private static function omission(string $lang):string {
   return match($lang){'ru'=>'Часть вложенных данных сокращена из-за лимита PDF; полные данные сохранены в исходном отчёте.','uk','ua'=>'Частину вкладених даних скорочено через ліміт PDF; повні дані збережено у вихідному звіті.',default=>'Some nested evidence is omitted by the PDF limit; complete data remains in the original report.'};
  }
- private static function nestedEvidence(array $values,string $path,string $lang,array &$out,int &$remaining,bool &$omitted,int $depth=0):void {
+ private static function nestedEvidence(array $values,string $path,string $lang,array &$out,int &$remaining,bool &$omitted,int $depth=0,string $parent=""):void {
   if($depth>6||$remaining<=0){$omitted=true;return;}
-  if($values===[]){$out[]=$path.': []';$remaining--;return;}
-  $t=MetricText::labels($lang);
+  if($values===[]){$out[]=$path.': '.match($lang){"ru"=>"Пустой список","uk","ua"=>"Порожній список",default=>"Empty list"};$remaining--;return;}
+    $t=PdfEvidenceLabels::labels($lang)+MetricText::labels($lang);
+  $literal=in_array($parent,['keyword_difficulties','keyword_volumes','anchor_counts','referring_hosts','source_examples','parsed_directive_scopes','declared_contexts'],true);
+  $list=!$literal&&array_is_list($values);
   if(count($values)>25)$omitted=true;
   foreach(array_slice($values,0,25,true) as $key=>$value){
    if($remaining<=0){$omitted=true;break;}
-   $label=$path.'['.json_encode((string)$key,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES).']';
+   // Associative keys may be actual search terms or URLs, including words such as "date".
+   $label=$list?$path.' #'.($key+1):$path.' · '.($literal?(string)$key:($t[$key]??(string)$key));
    if(mb_strlen($label)>512){$label=mb_substr($label,0,512);$omitted=true;}
-   if(is_array($value)){self::nestedEvidence($value,$label,$lang,$out,$remaining,$omitted,$depth+1);continue;}
+   if(is_array($value)){self::nestedEvidence($value,$label,$lang,$out,$remaining,$omitted,$depth+1,$literal?"":(string)$key);continue;}
    $text=$value===null?$t['missing']:(is_bool($value)?$t[$value?'true':'false']:(string)$value);
    if(mb_strlen($text)>2000){$text=mb_substr($text,0,2000);$omitted=true;}
    $out[]=$label.': '.$text;$remaining--;

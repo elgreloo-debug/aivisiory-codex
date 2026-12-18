@@ -76,3 +76,18 @@ foreach(['en'=>'Canonical conflicts','ru'=>'Конфликт canonical','uk'=>'�
         pdfCheck(\AIVisiory\ServiceWorkbench\PdfText::checkTitle($code,$lang)===$code,"missing $code");
 }
 echo "PASS localized PDF audit titles and unknown code fallback\n";
+
+foreach(['en'=>'Upper limit for good results','ru'=>'Верхняя граница хорошего результата','uk'=>'Верхня межа доброго результату'] as $lang=>$label){
+    $input=['assessment'=>['thresholds'=>['good_max'=>0.1]],'keyword_volumes'=>['date'=>50,'some_query'=>200],
+        'candidates'=>[['source_index'=>0,'query'=>'my_date']],'distinct'=>2,'invalid_targets'=>0];
+    $before=$input;
+    $lines=\AIVisiory\ServiceWorkbench\PdfText::evidence($input,$lang);
+    pdfCheck($input===$before&&count($lines)===7&&str_ends_with($lines[0],"$label: 0.1"),"nested labels $lang");
+    pdfCheck(str_ends_with($lines[1],' · date: 50')&&str_ends_with($lines[2],' · some_query: 200'),"literal terms $lang");
+    pdfCheck(str_contains($lines[3],' #1 · ')&&str_ends_with($lines[3],': 0')&&str_ends_with($lines[4],': my_date'),"list values $lang");
+    pdfCheck(!preg_match('/good_max|source_index|invalid_targets|\[0\]/',implode("\n",$lines)),"raw keys $lang");
+    $file="$dir/$lang-page_seo.pdf";
+    pdfCheck(substr_count(pdfRead('pdfinfo -struct',$file),'H3')===86,"check headings $lang");
+    pdfCheck(preg_match('/^Pages:\s+(\d+)/m',pdfRead('pdfinfo',$file),$match)&&$match[1]<=12,"compact SEO $lang");
+}
+echo "PASS nested labels, literal search terms, SEO page budget and 86 headings per language\n";

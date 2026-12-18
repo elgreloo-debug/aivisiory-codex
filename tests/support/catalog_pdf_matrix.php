@@ -20,7 +20,7 @@ foreach(['en','ru','uk'] as $lang){
         $expected=['#'.$saved['id'],Catalog::title($r['service'],$lang),$saved['created_at']];
         if($r['url'])$expected[]=$r['url'];
         foreach($r['metric_provenance'] as $key=>$metric){
-            $name=$key==='ctr'?'CTR':MetricText::name($key,MetricText::labels($lang));
+            $name=$key==='ctr'?'CTR':MetricText::name($key,MetricText::labels($lang)+\AIVisiory\ServiceWorkbench\PdfEvidenceLabels::labels($lang));
             $expected[]=$name.': '.PdfText::metric($key,$metric,$lang);
         }
         foreach($r['recommendations'] as $rec){
