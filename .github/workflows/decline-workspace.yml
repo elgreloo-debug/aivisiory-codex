@@ -42,6 +42,11 @@ jobs:
           set -eu
           php -l tests/integration/decline_workspace.php
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
+          if [[ "$WORKSPACE_BROWSER" == chrome ]]; then
+            for scenario in generic_job_revocation report_job_revocation report_result_revocation linked_report_revocation running_job_access_stop; do
+              timeout 90s php "tests/integration/${scenario}_20261117.php"
+            done
+          fi
           if [[ "$WORKSPACE_BROWSER" == firefox ]]; then
             geckodriver --port 9515 > "$RUNNER_TEMP/driver.log" 2>&1 &
           else
