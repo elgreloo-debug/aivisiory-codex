@@ -3,6 +3,7 @@ declare(strict_types=1);
 // Only a disposable MySQL fixture and the two loopback test processes.
 if (PHP_SAPI !== 'cli' || getenv('AIVISIORY_ENV') !== 'test' || getenv('AIVISIORY_DISPOSABLE_DB') !== 'YES') exit(77);
 require_once __DIR__.'/../support/LargeDatasetFixture.php';
+require_once __DIR__.'/../../src/ServiceWorkbench/Text.php';
 require_once __DIR__.'/../../src/Security.php';
 use AIVisiory\Security\Security;
 
@@ -92,6 +93,37 @@ try {
         if($name==='resolved'){
             $js('const field=document.getElementById("service-field-complete");field.value="true";field.dispatchEvent(new Event("change",{bubbles:true}))');
         }
+        if($name==='combined'){
+            // Send two real rejected requests to the disposable server. Then test proxy responses.
+            $js(<<<'JS'
+const send=window.fetch.bind(window);
+window.refusals=[];
+window.fetch=async (url,opts)=>{
+    if(opts?.method!=="POST" || !String(url).includes("local-reports"))return send(url,opts);
+    let response;
+    switch(refusals.length){
+        case 0: response=await send(url,{...opts,credentials:"omit"});break;
+        case 1: response=await send(url,{...opts,body:JSON.stringify({...JSON.parse(opts.body),csrf:""})});break;
+        case 2: response=new Response("expired",{status:401});break;
+        case 3: response=new Response("denied",{status:403});break;
+        case 4: response=new Response("slow down",{status:429});break;
+        default:return send(url,opts);
+    }
+    refusals.push(response.status);
+    return response;
+};
+JS);
+            $labels=\AIVisiory\ServiceWorkbench\Text::errors($lang==='ua'?'uk':$lang);
+            $expired=['en'=>'This form has expired.','ru'=>'Форма устарела.','ua'=>'Форма застаріла.'];
+            $expected=[$labels['unauthenticated'],$expired[$lang],$labels['unauthenticated'],$labels['forbidden'],$labels['rate_limit']];
+            foreach($expected as $i=>$label){
+                $click('#service-run');
+                until(fn()=>$js('return refusals.length===arguments[0] && !document.querySelector("#service-run").disabled',$i+1));
+                $state=$js('const m=document.querySelector("#service-message");return [refusals.at(-1),m.textContent,m.getAttribute("role"),m===document.activeElement,document.querySelector("#service-data").value]');
+                checkPage($state[0]===[401,403,401,403,429][$i]&&str_starts_with($state[1],$label)&&$state[2]==='alert'&&$state[3],"$lang refusal $i ".json_encode(array_slice($state,0,4)));
+                checkPage($reports()===$before && $state[4]===json_encode($case[0],JSON_THROW_ON_ERROR),"$lang rejected submission changed data");
+            }
+        }
         if($name==='resolved'){
             // Lose one request before sending and one response after a real commit.
             $js(<<<'JS'
@@ -160,6 +192,7 @@ JS);
         }
         if(isset(chainCases()[$name]))$mobile(false);
     }
+    echo "PASS $engine EN RU UA session, stale form, proxy 401/403/429, focus, preserved input and zero writes\n";
     $result="PASS Backlinks 51 $engine reports, EN RU UA, live and reopened".($engine==="chrome"?", 9 at 390 px":", 9 at 500 px").", offline, HTTP 503, incomplete success and lost response replay"."\n";
 } catch (Throwable $e) {
     if (isset($js)) {

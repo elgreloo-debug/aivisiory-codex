@@ -78,6 +78,8 @@ catch(Throwable $e){
  if($code===429)header('Retry-After: '.($busy?'1':'600'));
  http_response_code($code===500?503:$code);
  $body=['error'=>match($code){401=>'UNAUTHENTICATED',403=>'FORBIDDEN',404=>'NOT_FOUND',429=>$busy?'SYNCHRONOUS_ANALYSIS_BUSY':'RATE_LIMIT',default=>in_array($e->getMessage(),['GROQ_PRODUCTION_DISABLED','EXTERNAL_INTEGRATION_NOT_APPROVED','GROQ_TEST_DATABASE_REQUIRED'],true)?'GROQ_PRODUCTION_DISABLED':'SERVICE_UNAVAILABLE'}];
+ // Preserve the existing error code for older clients.
+ if($method==='POST'&&$code===403&&$e->getMessage()==='CSRF_INVALID')$body['reason']='FORM_EXPIRED';
  if($busy)$body['message']=\AIVisiory\ServiceWorkbench\Text::errors(\AIVisiory\LocalAnalysis\WorkspaceText::locale(is_string($request['lang']??null)?$request['lang']:'en'))['analysis_busy'];
  if($busy&&$method==='GET'&&($_SERVER['HTTP_SEC_FETCH_MODE']??'')==='navigate'){
   // Navigation errors must be readable without exposing internal codes or reflecting the URL.
