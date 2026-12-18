@@ -13,7 +13,11 @@ final class LocalSchedule {
    foreach($normalized as $id=>$task){if(!$task['enabled'])continue;$previous=$state['tasks'][$id]??[];
     if(in_array($previous['state']??null,['RUNNING','NEEDS_REVIEW'],true)){$state['tasks'][$id]['state']='NEEDS_REVIEW';if($observe&&in_array($id,['backup','health'],true)){try{$state['tasks'][$id]['notification']=$observe($id,['state'=>'NEEDS_REVIEW','error'=>($id==='backup'?'BACKUP_NEEDS_REVIEW':'HEALTH_NEEDS_REVIEW')]);}catch(\Throwable $e){$state['tasks'][$id]['notification']=['emitted'=>false,'error'=>'LOCAL_ALERT_WRITE_FAILED'];}}$runs[]=['task'=>$id,'state'=>'NEEDS_REVIEW'];continue;}
     if(isset($previous['next_at'])&&!is_int($previous['next_at']))throw new \RuntimeException('INVALID_SCHEDULE_STATE');if(($previous['next_at']??0)>$now)continue;
-    $state['tasks'][$id]=['state'=>'RUNNING','started_at'=>$now];self::save($stateFile,$state);
+    $state['tasks'][$id]=['state'=>'RUNNING','started_at'=>$now];
+    if($id==='backup' && self::verifiedAt($previous)!==null){
+     $state['tasks'][$id]['last_verified_at']=$previous['completed_at'];
+    }
+    self::save($stateFile,$state);
     try{$result=$execute($id);$entry=['state'=>'SUCCEEDED','completed_at'=>$now,'next_at'=>$now+$task['interval_seconds'],'result'=>$result];}
     catch(\Throwable $e){$code=$id==='backup'?BackupAlert::safeCode($e->getMessage()):(preg_match('/^[A-Z][A-Z0-9_]{2,79}$/D',$e->getMessage())?$e->getMessage():'TASK_FAILED');$entry=['state'=>'FAILED','completed_at'=>$now,'next_at'=>$now+max(60,min(3600,$task['interval_seconds'])),'error'=>$code];}
     if($observe){try{$entry['notification']=$observe($id,$entry);}catch(\Throwable $e){$entry['notification']=['emitted'=>false,'error'=>'LOCAL_ALERT_WRITE_FAILED'];$entry['result']['requires_attention']=true;}}
@@ -21,6 +25,13 @@ final class LocalSchedule {
    }
    self::save($stateFile,$state);return ['state'=>count(array_filter($runs,fn($x)=>$x['state']!=='SUCCEEDED'||!empty($x['requires_attention'])))?'ATTENTION':'OK','runs'=>$runs];
   }finally{flock($lock,LOCK_UN);fclose($lock);}
+ }
+ /** A successful task without an authenticated snapshot is not a recovery point. */
+ public static function verifiedAt(array $entry):?int {
+  if(($entry['state']??null)!=='SUCCEEDED'||($entry['result']['verified']??null)!==true
+    ||!empty($entry['result']['requires_attention'])||!empty($entry['notification']['error']))return null;
+  $at=$entry['completed_at']??null;
+  return is_int($at)&&$at>=0?$at:null;
  }
  public static function validateTasks(array $tasks):array {
   if(!array_is_list($tasks)||count($tasks)>8)throw new \InvalidArgumentException('INVALID_SCHEDULE');$normalized=[];

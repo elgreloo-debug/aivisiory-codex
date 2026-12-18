@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Operations;
+require_once __DIR__.'/LocalSchedule.php';
+require_once __DIR__.'/../DataLifecycle/ReviewPolicy.php';
 /** Read-only readiness. A successful queue probe cannot hide a failed enabled task. */
 final class ScheduleHealth {
  public static function ready(array $state,array $tasks,int $now):bool {
@@ -13,7 +15,16 @@ final class ScheduleHealth {
    if(!is_int($timestamp)||$timestamp>$now+5)return false;
    if($id==='health')continue;
    $interval=$task['interval_seconds'];$grace=max(60,min(3600,(int)ceil($interval/4)));
-   if($now-$timestamp>$interval+$grace)return false;
+   $limit=$interval+$grace;
+   if($id==='backup'){
+    // Starting a new backup cannot reset the age of the previous good snapshot.
+    $verified=$entry['state']==='RUNNING'?($entry['last_verified_at']??null):LocalSchedule::verifiedAt($entry);
+    if(!is_int($verified)||$verified<0||$verified>$timestamp||$verified>$now+5)return false;
+    $age=max(0,$now-$verified);
+    $objectives=\AIVisiory\DataLifecycle\ReviewPolicy::recovery($age,0);
+    if(!$objectives['within_rpo']||$age>$limit)return false;
+   }
+   if($now-$timestamp>$limit)return false;
   }
   return true;
  }
