@@ -1,0 +1,29 @@
+name: Decline PDF layout and reading order
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  decline-pdf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, dom
+          coverage: none
+      - name: Check PHP reports with Poppler
+        run: |
+          set -eu
+          if ! command -v pdfinfo >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y poppler-utils
+          fi
+          php -l src/ServiceWorkbench/Pdf.php
+          php tests/decline_pdf_labels_20261115.php
+          php tests/decline_pdf_shared_steps_20261117.php
+          php tests/decline_content_pdf_compact_20261115.php
+          php tests/pdf_budget_20261113.php
+          php tests/decline_pdf_order.php "$(mktemp -d)"
