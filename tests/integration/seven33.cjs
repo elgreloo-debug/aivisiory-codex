@@ -48,6 +48,9 @@ const base='http://'+DASHBOARD_ADDRESS;
       await p.goto(href);
      }
      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+     const reviewLabel={ru:'Факторы для ручной проверки',ua:'Фактори для ручної перевірки',en:'Factors for manual review'}[lang];
+     assert.ok((await p.innerText('#service-content')).includes(reviewLabel),name+' '+stage+' label');
+     assert.ok(compact(text).includes(compact(reviewLabel)),name+' PDF label');
      for(const id of ids){
       const row=p.locator('#service-content .evidence-item').filter({has:p.locator('h5',{hasText:new RegExp('^'+id+'$')})});
       assert.equal(await row.count(),1,id+' '+stage);

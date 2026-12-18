@@ -91,7 +91,9 @@ final class Executor {
    if($service==='search_intent'){$alignment=\AIVisiory\Services\LocalPageAnalyzer::run('search_intent',['url'=>$url,'html'=>$data['html'],'query'=>$data['query']??null]);$detail['query_alignment']=$alignment['query_alignment'];$detail['search_intent_scope']='EXACT_TOKEN_OVERLAP_ONLY';$metrics=['query_terms'=>count($alignment['query_alignment']['terms']),'body_coverage_percent'=>$alignment['query_alignment']['fields']['body']['coverage_percent'],'title_coverage_percent'=>$alignment['query_alignment']['fields']['title']['coverage_percent'],'description_coverage_percent'=>$alignment['query_alignment']['fields']['description']['coverage_percent'],'h1_coverage_percent'=>$alignment['query_alignment']['fields']['h1']['coverage_percent'],'checks'=>0,'issues'=>0];}
    if($service==='fix_verification'){$baseline=$context['report']['result']['detail']['diagnostics']??null;if(!$baseline)throw new \InvalidArgumentException('BASELINE_REPORT_REQUIRED');$detail['comparison']=\AIVisiory\Audit\DiagnosticReport::compare($baseline,$bundle['diagnostics']);}
    if(in_array($service,['images','internal_links'],true)){
-    $checks=array_merge($checks,\AIVisiory\Seo\PageElements::checks($service,$url,$data,$lang));
+    $elements=\AIVisiory\Seo\PageElements::checks($service,$url,$data,$lang);
+    $metrics["elements_to_review"]=count(array_filter($elements,static fn($c)=>$c["status"]==="NEEDS_REVIEW"));
+    $checks=array_merge($checks,$elements);
    }
    if($service==='broken_links'){
     $linkFactors=\AIVisiory\Seo\LinkResponseFactorEvidence::build($data['html'],$url,array_key_exists('link_responses',$data)?$data['link_responses']:[]);$links=$linkFactors['analysis'];$detail['link_response_factor_observations']=$linkFactors['factors'];

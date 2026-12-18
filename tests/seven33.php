@@ -24,6 +24,7 @@ foreach(['ru','en','ua'] as $lang)foreach($cases as $name=>$input){
   'links_base'=>['OONON',[1,0,0,2,0,0,0,null,1]]
  };
  $ids=$service==='images'?['B14','B15']:['B16','B17','E09','E14','E16'];
+ ok7($r["metrics"]["elements_to_review"]===substr_count($states,"R"),"$name review count");
  $facts=[];
  foreach($ids as $i=>$id){
   $c=$checks[$id];
@@ -39,6 +40,7 @@ foreach(['ru','en','ua'] as $lang)foreach($cases as $name=>$input){
  try{
   file_put_contents($path,Pdf::render($saved,$lang));
   $expected=$ids;
+  $expected[]=match($lang){"ru"=>"Факторы для ручной проверки","ua"=>"Фактори для ручної перевірки",default=>"Factors for manual review"};
   foreach($ids as $id){
    $tip=PageElements::texts($lang)[$id];
    ok7(str_contains($html,$tip),"$name $id HTML");
