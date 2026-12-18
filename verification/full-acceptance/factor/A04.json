@@ -1,11 +1,11 @@
 {
   "object": "factor/A04",
   "reviewer": "Codex technical review",
-  "sha": "48e00868eb6d341425a24800dc12eee6ad145e7b",
+  "sha": "e7d9789d0af1358c937535bd40f5c3ce24b55cfa",
   "ci": {
-    "sha": "48e00868eb6d341425a24800dc12eee6ad145e7b",
+    "sha": "e7d9789d0af1358c937535bd40f5c3ce24b55cfa",
     "status": "PASS",
-    "evidence": "verification/brief-20261218/review.json"
+    "evidence": "verification/tri-20261218/review.json"
   },
   "sources": {
     ".github/workflows/decline-pdf.yml": "8ba58d4e3841ba3cfda6f9227c72ab68a465d182cd08a2e88b31bb311a52f7b4",
@@ -13,7 +13,7 @@
     "public/analysis_workspace.php": "16d059ea1bd1bb87eaaf6aa5761e2c57de8fe315d49ec016a07e24794b1479ae",
     "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
     "public/assets/css/account.css": "d8a8a2e880c0ef62e9ccbac9ad1ecbf2a4845f0c94d257e83bd874967a81e205",
-    "public/assets/js/service-workbench.js": "b70b968718bad924d14fcbea3884517c91fa72b1ea71a00e803748c70d9c8b92",
+    "public/assets/js/service-workbench.js": "ee49a5b933b350bbccf036917d00615db6a5b9615cbcdafe96cdb2146fefa063",
     "public/login.php": "db13856187be08ef9a9f4a63f03d09cd2b63f731eccf6c07afb455ba5e2847e9",
     "src/Account/AccountPage.php": "b3a965a962e40c9c02410d322493712d55632c10105285443c3666789e4d472e",
     "src/Account/WorkspaceReturn.php": "8906bfc959eaffd3b344461ccc4a0db7aa2a95014b0b4e7b6d9355359936b9f4",
@@ -67,7 +67,8 @@
     "verification/graph-20261218/review.json": "1738fae4d98a4c8f44b633399ee74d549e8516e95780d5e14909078d90326782",
     "verification/four-20261218/review.json": "da72ad51414ab667398e6d6918a583be724e8238033b5226b050a02b494f05c2",
     "verification/seven-20261218/review.json": "d8d6936f47ed54a2511e397094199aca3d6f9fee6c7ce77fd01477262b0c2492",
-    "verification/brief-20261218/review.json": "732da50dd5b94e35982e1e8d52821c64476e4b588358b7a64c1f42ec6bd21848"
+    "verification/brief-20261218/review.json": "732da50dd5b94e35982e1e8d52821c64476e4b588358b7a64c1f42ec6bd21848",
+    "verification/tri-20261218/review.json": "490549efeabf381cde26acfddeb06457b022bb04b5f4232fa310975a197e9668"
   },
   "gates": {
     "specification": {

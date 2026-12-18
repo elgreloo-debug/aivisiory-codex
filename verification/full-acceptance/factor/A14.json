@@ -1,16 +1,16 @@
 {
   "object": "factor/A14",
   "reviewer": "Codex technical review of supplied URL, text and HTTP evidence",
-  "sha": "48e00868eb6d341425a24800dc12eee6ad145e7b",
+  "sha": "e7d9789d0af1358c937535bd40f5c3ce24b55cfa",
   "ci": {
-    "sha": "48e00868eb6d341425a24800dc12eee6ad145e7b",
+    "sha": "e7d9789d0af1358c937535bd40f5c3ce24b55cfa",
     "status": "PASS",
-    "evidence": "verification/brief-20261218/review.json"
+    "evidence": "verification/tri-20261218/review.json"
   },
   "sources": {
     ".github/workflows/four33.yml": "3ac10422baae860294f5e1a2d1b7ebd8034399940be2dee88afca67880269cd4",
     "config/service_p0_contracts_20261106.json": "251c9aa9d80828524adf4e4baa2551be1eb7883a8c5cedf3b64ce27c38ff4761",
-    "public/assets/js/service-workbench.js": "b70b968718bad924d14fcbea3884517c91fa72b1ea71a00e803748c70d9c8b92",
+    "public/assets/js/service-workbench.js": "ee49a5b933b350bbccf036917d00615db6a5b9615cbcdafe96cdb2146fefa063",
     "src/Seo/FactorPresentation.php": "4193cf5a59dbe6610c693336614b2a333855c4972f805d139966ac9c02d34b7c",
     "src/Seo/LinkResponseFactorEvidence.php": "1c271344bf224ff5626f1301b2ea4217b168da72f97359c1b1021806fdb8ac7b",
     "src/Seo/SiteGraphEvidence.php": "5a0bb77d011f0079b30a52a3ee0b79cffcfd7d4448afd7dbb3dffde591c005aa",
@@ -46,7 +46,8 @@
     "verification/four-20261218/pdf.txt": "61a84863288bff8efc1b07590e9bbb45060a7a328e5fd2c60749305ec0578415",
     "verification/four-20261218/review.json": "da72ad51414ab667398e6d6918a583be724e8238033b5226b050a02b494f05c2",
     "verification/seven-20261218/review.json": "d8d6936f47ed54a2511e397094199aca3d6f9fee6c7ce77fd01477262b0c2492",
-    "verification/brief-20261218/review.json": "732da50dd5b94e35982e1e8d52821c64476e4b588358b7a64c1f42ec6bd21848"
+    "verification/brief-20261218/review.json": "732da50dd5b94e35982e1e8d52821c64476e4b588358b7a64c1f42ec6bd21848",
+    "verification/tri-20261218/review.json": "490549efeabf381cde26acfddeb06457b022bb04b5f4232fa310975a197e9668"
   },
   "gates": {
     "specification": {

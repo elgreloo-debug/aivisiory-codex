@@ -1,11 +1,11 @@
 {
   "object": "service/rank_tracking",
-  "sha": "48e00868eb6d341425a24800dc12eee6ad145e7b",
+  "sha": "e7d9789d0af1358c937535bd40f5c3ce24b55cfa",
   "reviewer": "Codex visual review of Poppler renders and tagged order for registered base mode in three locales. No human attestation.",
   "ci": {
-    "sha": "48e00868eb6d341425a24800dc12eee6ad145e7b",
+    "sha": "e7d9789d0af1358c937535bd40f5c3ce24b55cfa",
     "status": "PASS",
-    "evidence": "verification/brief-20261218/review.json"
+    "evidence": "verification/tri-20261218/review.json"
   },
   "sources": {
     "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
@@ -62,7 +62,12 @@
     "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
     "src/ServiceWorkbench/PdfText.php": "10f7526e78dece5e16b4094001f84ea94ebd1477ee38ccda2eaa3966e3517a7b",
     "src/ServiceWorkbench/PdfEvidenceLabels.php": "a6bf2c1ff7986c069fc7bc54f37a20838f30a62750dd344eab920afcf567aad1",
-    "tests/integration/journey32.cjs": "afe9a4816b0d18e9cd99935c9aeb03d4d56f9d6050d5c18cfbb496198b91b493"
+    "tests/integration/journey32.cjs": "bd30e27c4c218750882ee6e6e645ab1b9bcd79c530127ab29d10877c86f32123",
+    "src/ServiceWorkbench/PdfPagination.php": "6d0da8477cf2d3004a733654b453764b95c122d5e9a76f9af0d8b652da43763c",
+    "public/assets/js/service-workbench.js": "ee49a5b933b350bbccf036917d00615db6a5b9615cbcdafe96cdb2146fefa063",
+    "tests/pdf_tail32.php": "ab6eaffd8fb9d4ed936d4b9fa5fc58f27b32f718d6673c9e4bfcbfb3243cca8f",
+    "tests/pdf_other_modes.php": "5a74b57205d8d2db5cea137c3d9eb7dff4a5778c159ed4a0d3b5293a0cdf7710",
+    "tests/pdf_visible_words.php": "86055d5f4f8d4c321dba96a634bc26ebc02dbac9dedd561dd31523760ea952f7"
   },
   "evidence": {
     "verification/services32-20261218/acceptance.md": "2a85a1e05667c42cf3f9273fac984c6336878042671f065591fd612d668b1098",
@@ -78,7 +83,8 @@
     "verification/rules-20261218/review.json": "26b546a834f4453548a120f4fd244bbd7037521098450b0de98789eae9995dca",
     "verification/seven-20261218/review.json": "d8d6936f47ed54a2511e397094199aca3d6f9fee6c7ce77fd01477262b0c2492",
     "verification/brief-20261218/acceptance.md": "0a8c19fa47da87e90ba04a0139749fd91f46b0b464ef146612eaa6513215e1b8",
-    "verification/brief-20261218/review.json": "732da50dd5b94e35982e1e8d52821c64476e4b588358b7a64c1f42ec6bd21848"
+    "verification/brief-20261218/review.json": "732da50dd5b94e35982e1e8d52821c64476e4b588358b7a64c1f42ec6bd21848",
+    "verification/tri-20261218/review.json": "490549efeabf381cde26acfddeb06457b022bb04b5f4232fa310975a197e9668"
   },
   "gates": {
     "persistence_and_access": {

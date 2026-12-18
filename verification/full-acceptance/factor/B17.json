@@ -1,16 +1,16 @@
 {
   "object": "factor/B17",
   "reviewer": "Codex technical review of supplied image and anchor evidence",
-  "sha": "48e00868eb6d341425a24800dc12eee6ad145e7b",
+  "sha": "e7d9789d0af1358c937535bd40f5c3ce24b55cfa",
   "ci": {
-    "sha": "48e00868eb6d341425a24800dc12eee6ad145e7b",
+    "sha": "e7d9789d0af1358c937535bd40f5c3ce24b55cfa",
     "status": "PASS",
-    "evidence": "verification/brief-20261218/review.json"
+    "evidence": "verification/tri-20261218/review.json"
   },
   "sources": {
     ".github/workflows/seven33.yml": "b19afa5ba265bf1e9cfdb805bee7dd708c19258b40ff19b1a2f3778e7fa9a282",
     "config/service_io_contracts_v511.json": "9331723cb1e713aede55af3b7e4f0ccbdb07154a82cbb76c08917d24e80e2a91",
-    "public/assets/js/service-workbench.js": "b70b968718bad924d14fcbea3884517c91fa72b1ea71a00e803748c70d9c8b92",
+    "public/assets/js/service-workbench.js": "ee49a5b933b350bbccf036917d00615db6a5b9615cbcdafe96cdb2146fefa063",
     "src/Seo/FactorPresentation.php": "4193cf5a59dbe6610c693336614b2a333855c4972f805d139966ac9c02d34b7c",
     "src/Seo/PageElements.php": "0c7e60df5070862b9670f3ef42a5ecc48d2a51061a48d0d9a6df9b42f06be0c2",
     "src/ServiceWorkbench/Executor.php": "07445d82840fc2ac2147aaf18a87b571082eb00207787245ef0e8fa50eecdcbd",
@@ -38,7 +38,8 @@
     "verification/seven-20261218/pdf.txt": "3a3c407ab47d52bc61aedfb6519a335a837eb1a21a6a53adcffddfe9fcdf7ae1",
     "verification/seven-20261218/relevance.php": "e1c1c87c34c41349f230f275f8109819916d0e6adffaef80d0e5d9a724f868b6",
     "verification/seven-20261218/review.json": "d8d6936f47ed54a2511e397094199aca3d6f9fee6c7ce77fd01477262b0c2492",
-    "verification/brief-20261218/review.json": "732da50dd5b94e35982e1e8d52821c64476e4b588358b7a64c1f42ec6bd21848"
+    "verification/brief-20261218/review.json": "732da50dd5b94e35982e1e8d52821c64476e4b588358b7a64c1f42ec6bd21848",
+    "verification/tri-20261218/review.json": "490549efeabf381cde26acfddeb06457b022bb04b5f4232fa310975a197e9668"
   },
   "gates": {
     "specification": {

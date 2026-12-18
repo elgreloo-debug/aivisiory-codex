@@ -1,0 +1,4 @@
+nextCatalog2 4
+nextCatalog2 80 26 {"en-cannibalization.pdf":7,"en-geo_readiness.pdf":5,"en-gsc.pdf":6,"en-gsc_queries.pdf":6,"en-mobile.pdf":7,"en-monitoring.pdf":3,"ru-action_plan.pdf":4,"ru-ai_page_analysis.pdf":4,"ru-broken_links.pdf":4,"ru-competitor_analysis.pdf":6,"ru-content_gaps.pdf":6,"ru-fix_verification.pdf":2,"ru-ga4.pdf":4,"ru-geo_readiness.pdf":7,"ru-keyword_recommendations.pdf":4,"ru-keyword_research.pdf":4,"ru-monitoring.pdf":6,"ru-search_intent.pdf":4,"uk-ai_page_analysis.pdf":2,"uk-competitor_analysis.pdf":2,"uk-content_gaps.pdf":2,"uk-geo_readiness.pdf":7,"uk-gsc.pdf":7,"uk-gsc_queries.pdf":7,"uk-monitoring.pdf":4,"uk-search_intent.pdf":2}
+triBase 8
+triBase 80 10 {"en-cannibalization.pdf":7,"en-geo_readiness.pdf":7,"en-mobile.pdf":7,"ru-fix_verification.pdf":7,"ru-geo_readiness.pdf":7,"uk-ai_page_analysis.pdf":7,"uk-geo_readiness.pdf":7,"uk-gsc.pdf":7,"uk-gsc_queries.pdf":7,"uk-search_intent.pdf":7}
