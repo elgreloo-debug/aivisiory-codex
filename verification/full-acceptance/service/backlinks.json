@@ -1,11 +1,11 @@
 {
   "object": "service/backlinks",
-  "sha": "f4e609889f0d31aa0da477c1d966fe8f8b6884fd",
+  "sha": "cdd8377bd2cb4cd79626a95550cabb7eb167e30d",
   "reviewer": "Codex (technical review, no human attestation)",
   "ci": {
-    "sha": "f4e609889f0d31aa0da477c1d966fe8f8b6884fd",
+    "sha": "cdd8377bd2cb4cd79626a95550cabb7eb167e30d",
     "status": "PASS",
-    "evidence": "verification/services32-20261218/review.json"
+    "evidence": "verification/resilience-20261218/review.json"
   },
   "sources": {
     "config/factor_display_20261103.json": "865b9bcfce105c82985eed4c2adf9b29447fc9cb15102598d0ae2dc9b3a82f82",
@@ -80,7 +80,7 @@
     "tests/backlink_limits.php": "f75a7d41fc7560267b133cb0411387a829be5d16646914cb9f6f5de53597cec8",
     "tests/integration/backlink_recovery.php": "40ef8d0b93f414f341ad7573d4e03a38c6650ce45738e7a34ea88643cb82d860",
     "src/ServiceWorkbench/JobBridge.php": "cb411f0daeb08c907a89efe31f1a8161691961ea805551a948d47dfff28e72d4",
-    "src/Services/OfflineJobQueue.php": "63ae00c722ff3fd454066b584eb3ed82b6b2d60a666ec95634a0dac2d3a35cf5",
+    "src/Services/OfflineJobQueue.php": "0dddec60c6a13bc5d260fb485abd58fb27fefa99e4199876107ca6ac559bf6f9",
     "src/Services/OfflineJobRunner.php": "957f9d78d40e81ac61b9387ace95dedd84864d65db78d1cbedc4f02e7d475f65",
     "src/Services/JobSupervisor.php": "6fcdab05f208c2baca4fa112320d3cbfd757bb16ce69cdaacce1e37161e1155d",
     "src/Services/OfflineJobCancellation.php": "0d4ccc20e2b6b345d96ee67d09626aae08e1aef469595c5949355a6646a3eb5b",
@@ -104,7 +104,8 @@
     "public/assets/js/session-tabs.js": "939967fc187d897777d476e445cf7e373a1e688c25532b3ebf8c08c8ae399eda",
     "tests/backlink_pdf_order.php": "716c3187b0fa3264d31daf7fd7203ac5752c29eef363391f441e089a84ac037e",
     "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
-    "src/ServiceWorkbench/ComparisonPresentation.php": "c2bb8f21c151f9107e6d807749a12a2335e4cdb1167fb90383ebacf30ef742f6"
+    "src/ServiceWorkbench/ComparisonPresentation.php": "c2bb8f21c151f9107e6d807749a12a2335e4cdb1167fb90383ebacf30ef742f6",
+    "tests/queue_report_metric32.php": "c241ec98564427f0fdfc7674583b9d105526a9f74091d88cc45d308811d8fd0f"
   },
   "evidence": {
     "verification/backlinks-service-20261218/review.json": "9b595d02a427f1e330f3d4216e59d5da4a42df1be4ae376752e55158a59b4cb0",
@@ -123,7 +124,9 @@
     "verification/job-id-20261218/review.json": "af8c5096e080268377eccb7ce8545c89c81bf1fc85cfe9a91dbc6c99bd624919",
     "verification/local-pack-20261218/review.json": "efad374131a70d6a8cfc6432577e77a89e646876b62db93f7eda6e116cdd6420",
     "verification/pdf-review-20261218/review.json": "5dfedf748c5dbe09e13dd9024c480c0265af3c595171b8bc3efe5132e59d8d18",
-    "verification/services32-20261218/review.json": "8b20814f4e11572764722dda5bda71c733551b7fddf1dbd7d08801924311e554"
+    "verification/services32-20261218/review.json": "8b20814f4e11572764722dda5bda71c733551b7fddf1dbd7d08801924311e554",
+    "verification/resilience-20261218/review.json": "8596a867e6705335ea68428a7da4316ccbc5a22dd3b4600201428f74758da2da",
+    "verification/resilience-20261218/acceptance.md": "f4bcd9f19891f4c3d12168300e963015a2a9246711eb36a64d7f795160f5f0be"
   },
   "gates": {
     "invalid_empty_boundary": {

@@ -1,0 +1,128 @@
+PASS boundaries page_seo/base
+PASS boundaries technical_seo/base
+PASS boundaries metadata/base
+PASS boundaries content/base
+PASS boundaries keyword_recommendations/base
+PASS boundaries keyword_research/base
+PASS boundaries gsc_queries/base
+PASS boundaries rank_tracking/base
+PASS boundaries competitor_analysis/base
+PASS boundaries content_gaps/base
+PASS boundaries search_intent/base
+PASS boundaries ai_page_analysis/base
+PASS boundaries seo_copilot/base
+PASS boundaries geo_readiness/base
+PASS boundaries ai_mentions/base
+PASS boundaries pagespeed/base
+PASS boundaries mobile/base
+PASS boundaries schema/base
+PASS boundaries images/base
+PASS boundaries internal_links/base
+PASS boundaries cannibalization/base
+PASS boundaries broken_links/base
+PASS boundaries indexability/base
+PASS boundaries robots_sitemap/base
+PASS boundaries backlinks/base
+PASS boundaries gsc/base
+PASS boundaries ga4/base
+PASS boundaries ctr_opportunities/base
+PASS boundaries ranking_opportunities/base
+PASS boundaries conversion_opportunities/base
+PASS boundaries decline_detection/base
+PASS boundaries growth_opportunities/base
+PASS boundaries action_plan/base
+PASS boundaries fix_verification/base
+PASS boundaries post_fix_impact/base
+PASS boundaries revenue_attribution/base
+PASS boundaries history/base
+PASS boundaries monitoring/base
+PASS boundaries reports/base
+PASS boundaries mobile/html
+PASS boundaries search_intent/html
+PASS boundaries technical_seo/site_graph
+PASS boundaries technical_seo/url_inventory
+PASS boundaries pagespeed/lab
+PASS boundaries keyword_recommendations/topic
+PASS boundaries monitoring/schedule
+PASS boundaries gsc/native_envelope
+PASS boundaries ga4/native_envelope
+PASS boundaries decline_detection/content_daily
+PASS boundaries competitor_analysis/numeric
+PASS boundaries content_gaps/numeric
+PASS competitor_analysis independent gap calculations and limits
+PASS content_gaps independent gap calculations and limits
+PASS PageSpeed lab and field thresholds, p75 and limits
+PASS edge search_intent/base model
+PASS edge search_intent/base facts.0.id
+PASS edge ai_page_analysis/base model
+PASS edge ai_page_analysis/base facts.0.id
+PASS edge search_intent/html query
+PASS edge ai_mentions/base entity
+PASS edge mobile/base viewport_width
+PASS edge mobile/base viewport_width
+PASS edge mobile/base content_width
+PASS edge rank_tracking/base rows.0.position
+PASS edge rank_tracking/base rows.0.position
+PASS edge keyword_recommendations/topic topic
+PASS edge keyword_recommendations/base rows.0.volume
+PASS edge keyword_research/base rows.0.volume
+PASS edge monitoring/schedule schedule.interval_seconds
+PASS edge monitoring/schedule schedule.interval_seconds
+PASS edge monitoring/base rules.0.id
+PASS edge gsc/base rows.0.clicks
+PASS edge gsc_queries/base rows.0.clicks
+PASS edge cannibalization/base rows.0.clicks
+PASS edge gsc/native_envelope period.end
+PASS edge ga4/native_envelope period.end
+PASS edge revenue_attribution/base orders.0.revenue_cents
+PASS edge ga4/base rows.0.sessions
+PASS edge ctr_opportunities/base gsc_metrics.0.clicks
+PASS edge ranking_opportunities/base gsc_metrics.0.clicks
+PASS edge conversion_opportunities/base ga4.sessions
+PASS edge post_fix_impact/base ga4.sessions
+PASS edge action_plan/base findings.0.severity
+PASS edge growth_opportunities/base history.0.date
+PASS edge technical_seo/site_graph site_graph.edges.0.to
+PASS edge technical_seo/url_inventory url_inventory.records.0.url
+PASS edge metadata/base html
+PASS edge content/base html
+PASS absent server context and transport boundary
+PASS ctr_opportunities threshold and row ceiling
+PASS ranking_opportunities threshold and row ceiling
+PASS monitoring thresholds and missing data
+PASS empty SERP, multiple positions and duplicate pair
+PASS competitor_analysis missing owner, lexical and Unicode normalization
+PASS content_gaps missing owner, lexical and Unicode normalization
+PASS lab versus field source boundary
+PASS queue 2 MiB and overflow
+PASS rows keyword_recommendations/base rows 300 +1 rejected
+PASS rows keyword_research/base rows 300 +1 rejected
+PASS rows gsc_queries/base rows 1000 +1 rejected
+PASS rows rank_tracking/base rows 1000 +1 rejected
+PASS rows competitor_analysis/base pages 25 +1 rejected
+PASS rows content_gaps/base pages 25 +1 rejected
+PASS rows search_intent/base facts 100 +1 rejected
+PASS rows search_intent/base suggestions 100 +1 rejected
+PASS rows ai_page_analysis/base facts 100 +1 rejected
+PASS rows ai_page_analysis/base suggestions 100 +1 rejected
+PASS rows ai_mentions/base responses 100 +1 rejected
+PASS rows pagespeed/base lcp_ms 1000 +1 rejected
+PASS rows pagespeed/base inp_ms 1000 +1 rejected
+PASS rows pagespeed/base cls 1000 +1 rejected
+PASS rows cannibalization/base rows 1000 +1 rejected
+PASS rows broken_links/base link_responses 200 +1 rejected
+PASS rows backlinks/base rows 1000 +1 rejected
+PASS rows gsc/base rows 1000 +1 rejected
+PASS rows ga4/base rows 1000 +1 rejected
+PASS rows ctr_opportunities/base gsc_metrics 1000 +1 rejected
+PASS rows ranking_opportunities/base gsc_metrics 1000 +1 rejected
+PASS rows decline_detection/base history 365 +1 rejected
+PASS rows growth_opportunities/base history 365 +1 rejected
+PASS rows growth_opportunities/base keywords 500 +1 rejected
+PASS rows action_plan/base findings 500 +1 rejected
+PASS rows revenue_attribution/base orders 500 +1 rejected
+PASS rows monitoring/base rules 100 +1 rejected
+PASS rows monitoring/schedule rules 100 +1 rejected
+PASS rows decline_detection/content_daily history 365 +1 rejected
+PASS rows competitor_analysis/numeric pages 25 +1 rejected
+PASS rows content_gaps/numeric pages 25 +1 rejected

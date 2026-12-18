@@ -1,0 +1,183 @@
+{
+  "sha": "cdd8377bd2cb4cd79626a95550cabb7eb167e30d",
+  "ci": {
+    "conclusion": "success",
+    "headSha": "cdd8377bd2cb4cd79626a95550cabb7eb167e30d",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50353982115"
+  },
+  "review": "Codex technical review, local unlinked jobs only. No human acceptance.",
+  "sources": {
+    "tests/queue_report_metric32.php": "c241ec98564427f0fdfc7674583b9d105526a9f74091d88cc45d308811d8fd0f",
+    "tests/test_offline_job_queue_v348.php": "1ac21f705d4a2b2b9a869481e65a2618b8433dbabf1321e3c2a6bf68f5a532a9",
+    "tests/integration/service_resilience32.php": "e1043c1629ed528be8cc2b7adafa30f310bc4d069812b4a780f0c1a4c0494cd3",
+    "src/ServiceWorkbench/JobBridge.php": "cb411f0daeb08c907a89efe31f1a8161691961ea805551a948d47dfff28e72d4",
+    "src/ServiceWorkbench/PilotLimits.php": "f212c5a0929ee759bfbfc3c0f4ef60729659817397377b75a956ebc6d3815bf2",
+    "scripts/run_claimed_job.php": "40db6324758c6390064a7fce3bbff046506513ec78d9d84fad333f38c8b6bddc",
+    "scripts/probe_mysql_connection.php": "abae52a3870b36f972c3d43bc637e6ae68621a07fbcd6030634abec328d1ffb4",
+    "src/Db.php": "d4906ec42f10cf1e404ac0449fdc89e720bcdbf92bad7425d6cbd405214e84b0",
+    "src/Finance/OfflineJobPostRun.php": "33f7fb80dd44a11492670d517c9c4d6bc1e9cece43bd5b76d57c24c74b669397",
+    "src/Services/ProjectQueueLimits.php": "ad44343cf2f969000bdcb77b50fddca31fa3f449fe5ec30de9dff08359bb6e52",
+    "src/Services/OfflineJobQueue.php": "0dddec60c6a13bc5d260fb485abd58fb27fefa99e4199876107ca6ac559bf6f9",
+    "src/Services/OfflineJobLifecycle.php": "b37181329e5c9a687223231c060d7e10dd7fd66b01e808b0c77e4ed00781119d",
+    "src/Services/OfflineJobRunner.php": "957f9d78d40e81ac61b9387ace95dedd84864d65db78d1cbedc4f02e7d475f65",
+    "src/Services/OfflineJobResultStore.php": "d0ddf338ea2095de259d7de187e0914e60edffb92866bfbe3332400a61c4b15a",
+    "src/Services/OfflineJobStop.php": "218bc28dc2a506f61b459f8cc9140e23b90284003677d9e7012872bcb9c8fe0e",
+    "src/Services/OfflineJobCancellation.php": "0d4ccc20e2b6b345d96ee67d09626aae08e1aef469595c5949355a6646a3eb5b",
+    "src/Services/OfflineWorkerLimits.php": "89b425ca3f4c9b1fdcb4bb3117fa8e73075bb6f4cefe778e1812df1900788a40",
+    "src/Services/JobSupervisor.php": "6fcdab05f208c2baca4fa112320d3cbfd757bb16ce69cdaacce1e37161e1155d",
+    "src/Services/ProcessDeadline.php": "32218257425c1f45183ab92fc8784e8ca90d5db2e77fafd1a5bc9327598b83d8",
+    "src/Services/MySqlOfflineJobRepository.php": "ca14f6004ca635b702c22fe5b40d65129535ba543877b1daaeca8c0e06b4b383",
+    "src/Services/ReportJobAccess.php": "5d4f35162bb5fe08902caa033bbd3daaca49080d27474aeb62de23cf9982843e"
+  },
+  "branches": {
+    "page_seo": [
+      "page_seo/base"
+    ],
+    "technical_seo": [
+      "technical_seo/base",
+      "technical_seo/site_graph",
+      "technical_seo/url_inventory"
+    ],
+    "metadata": [
+      "metadata/base"
+    ],
+    "content": [
+      "content/base"
+    ],
+    "keyword_recommendations": [
+      "keyword_recommendations/base",
+      "keyword_recommendations/topic"
+    ],
+    "keyword_research": [
+      "keyword_research/base"
+    ],
+    "gsc_queries": [
+      "gsc_queries/base"
+    ],
+    "rank_tracking": [
+      "rank_tracking/base"
+    ],
+    "competitor_analysis": [
+      "competitor_analysis/base",
+      "competitor_analysis/numeric"
+    ],
+    "content_gaps": [
+      "content_gaps/base",
+      "content_gaps/numeric"
+    ],
+    "search_intent": [
+      "search_intent/base",
+      "search_intent/html"
+    ],
+    "ai_page_analysis": [
+      "ai_page_analysis/base"
+    ],
+    "seo_copilot": [
+      "seo_copilot/base"
+    ],
+    "geo_readiness": [
+      "geo_readiness/base"
+    ],
+    "ai_mentions": [
+      "ai_mentions/base"
+    ],
+    "pagespeed": [
+      "pagespeed/base",
+      "pagespeed/lab"
+    ],
+    "mobile": [
+      "mobile/base",
+      "mobile/html"
+    ],
+    "schema": [
+      "schema/base"
+    ],
+    "images": [
+      "images/base"
+    ],
+    "internal_links": [
+      "internal_links/base"
+    ],
+    "cannibalization": [
+      "cannibalization/base"
+    ],
+    "broken_links": [
+      "broken_links/base"
+    ],
+    "indexability": [
+      "indexability/base"
+    ],
+    "robots_sitemap": [
+      "robots_sitemap/base"
+    ],
+    "backlinks": [
+      "backlinks/base"
+    ],
+    "gsc": [
+      "gsc/base",
+      "gsc/native_envelope"
+    ],
+    "ga4": [
+      "ga4/base",
+      "ga4/native_envelope"
+    ],
+    "ctr_opportunities": [
+      "ctr_opportunities/base"
+    ],
+    "ranking_opportunities": [
+      "ranking_opportunities/base"
+    ],
+    "conversion_opportunities": [
+      "conversion_opportunities/base"
+    ],
+    "decline_detection": [
+      "decline_detection/base",
+      "decline_detection/content_daily"
+    ],
+    "growth_opportunities": [
+      "growth_opportunities/base"
+    ],
+    "action_plan": [
+      "action_plan/base"
+    ],
+    "fix_verification": [
+      "fix_verification/base"
+    ],
+    "post_fix_impact": [
+      "post_fix_impact/base"
+    ],
+    "revenue_attribution": [
+      "revenue_attribution/base"
+    ],
+    "history": [
+      "history/base"
+    ],
+    "monitoring": [
+      "monitoring/base",
+      "monitoring/schedule"
+    ],
+    "reports": [
+      "reports/base"
+    ]
+  },
+  "workflow_sha256": "b80a058832215e84af672f4057e8a8b0f16c4b63ab2a94a0827361de4259ed29",
+  "previous_queue_hash": "63ae00c722ff3fd454066b584eb3ed82b6b2d60a666ec95634a0dac2d3a35cf5",
+  "impact": "Only numeric password_forms_without_post under two frozen result paths now accepted. Six factor analyses and both pilot services retain prior evidence for unchanged consumers. No additional factor or pilot gate credited.",
+  "related": [
+    {
+      "conclusion": "success",
+      "headSha": "9fb9db192b0f156093acff7ff9277704f4d68964",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50354111984"
+    },
+    {
+      "conclusion": "success",
+      "headSha": "9fb9db192b0f156093acff7ff9277704f4d68964",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50354116161"
+    },
+    {
+      "conclusion": "success",
+      "headSha": "9fb9db192b0f156093acff7ff9277704f4d68964",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50354120539"
+    }
+  ]
+}

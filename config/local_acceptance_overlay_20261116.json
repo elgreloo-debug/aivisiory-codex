@@ -1,5 +1,5 @@
 {
-  "version": "local-acceptance-overlay-20261218-v19",
+  "version": "local-acceptance-overlay-20261218-v20",
   "baseline": "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json",
   "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
   "overrides": {
@@ -93,17 +93,24 @@
     "resilience:faults": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/local-pack-20261218/review.json",
-      "next_action": "Повторить при изменении условий или исходников.",
-      "previous_evidence": "docs/EXECUTION_QUEUE_RU.md; verification/http-before-write-disconnect-2026-11-16/receipt.json; verification/http-precommit-disconnect-2026-11-16/receipt.json; verification/http-commit-ack-loss-2026-11-16/receipt.json"
+      "evidence": "verification/resilience-20261218/operations.json",
+      "next_action": "Повторить при изменении профиля или исходников. Рабочий сервер и внешние оповещения проверяются отдельно.",
+      "previous_evidence": "verification/local-pack-20261218/review.json",
+      "earlier_evidence": "docs/EXECUTION_QUEUE_RU.md; verification/http-before-write-disconnect-2026-11-16/receipt.json; verification/http-precommit-disconnect-2026-11-16/receipt.json; verification/http-commit-ack-loss-2026-11-16/receipt.json"
     },
     "resilience:observability": {
-      "evidence": "docs/EXECUTION_QUEUE_RU.md; verification/local-storage-alerts-2026-11-16/receipt.json",
-      "scoped_note": "New bounded evidence only;full criterion status remains OPEN and all untested modes/manual/external requirements remain."
+      "status": "COMPLETE_LOCAL",
+      "execution": "LOCAL",
+      "evidence": "verification/resilience-20261218/operations.json",
+      "next_action": "Повторить при изменении профиля или исходников. Рабочий сервер и внешние оповещения проверяются отдельно.",
+      "previous_evidence": "docs/EXECUTION_QUEUE_RU.md; verification/local-storage-alerts-2026-11-16/receipt.json"
     },
     "resilience:soak": {
-      "evidence": "docs/EXECUTION_QUEUE_RU.md; verification/pilot-apache-sustained-2026-11-16/receipt.json",
-      "scoped_note": "New bounded evidence only;full criterion status remains OPEN and all untested modes/manual/external requirements remain."
+      "status": "COMPLETE_LOCAL",
+      "execution": "LOCAL",
+      "evidence": "verification/resilience-20261218/operations.json",
+      "next_action": "Повторить при изменении профиля или исходников. Рабочий сервер и внешние оповещения проверяются отдельно.",
+      "previous_evidence": "docs/EXECUTION_QUEUE_RU.md; verification/pilot-apache-sustained-2026-11-16/receipt.json"
     },
     "ui:states": {
       "evidence": "docs/EXECUTION_QUEUE_RU.md; verification/browser-pending-recovery-2026-11-16/receipt.json; verification/health-session-cleanup-2026-11-16/receipt.json",

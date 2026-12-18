@@ -45,7 +45,7 @@ if($complete){
     }
     echo "PASS local backup evidence and source hashes\n";
 }
-foreach(['imports:million-json'=>['import'],'resilience:faults'=>['worker','wallet']] as $id=>$suites){
+foreach(['imports:million-json'=>['import'],'resilience:faults'=>['worker','wallet'],'resilience:observability'=>['alerts'],'resilience:soak'=>['worker','services']] as $id=>$suites){
     $entry=$overlay['overrides'][$id]??[];
     $accepted=($entry['status']??null)==='COMPLETE_LOCAL';
     if($current[$id][1]!==($accepted?100:0))throw new RuntimeException("Report mismatch $id");
@@ -56,6 +56,14 @@ foreach(['imports:million-json'=>['import'],'resilience:faults'=>['worker','wall
             throw new RuntimeException("Missing CI results $suite");
     }
     if(empty($proof['general'][$id]))throw new RuntimeException("No source hashes $id");
+    if($id==='resilience:soak'){
+        $run=$proof['soak']??[];
+        $samples=$run['samples_bytes']??[];
+        if(($run['seconds']??0)<300||($run['cases']??0)!==51||($run['cycles']??0)<30
+            ||($run['executions']??0)!==51*$run['cycles']||($run['peak_bytes']??INF)>128*1048576
+            ||($run['slowest_seconds']??INF)>60||count($samples)<11||end($samples)-$samples[1]>8*1048576)
+            throw new RuntimeException('Missing or failed 300 second local load profile');
+    }
     foreach($proof['general'][$id] as $file=>$digest){
         if(!is_file("$root/$file")||!hash_equals($digest,hash_file('sha256',"$root/$file")))
             throw new RuntimeException("Stale evidence $id $file");
