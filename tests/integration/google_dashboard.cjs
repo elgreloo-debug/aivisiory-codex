@@ -1,0 +1,88 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright-core');
+const {DASHBOARD_ADDRESS:address,PROJECT:project,SID:sid,REVOKED:revoked,OTHER:other}=process.env;
+assert.match(address,/^127\.0\.0\.1:\d+$/);
+const base='http://'+address, api=base+'/aivisiory/api/google/metrics';
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROME_BIN});
+ try{
+ const page=await browser.newPage();
+ page.setDefaultTimeout(6000);
+ const errors=[];
+ page.on('pageerror',e=>errors.push(e.name));
+ await page.context().addCookies([{name:'PHPSESSID',value:sid,url:base}]);
+ let mock=null;
+ await page.route('**/*',route=>{
+  const url=route.request().url();
+  if(!url.startsWith(base+'/'))return route.abort();
+  return url===api&&mock?mock(route):route.continue();
+ });
+ const localized={
+  en:['Show metrics','Daily metrics','Metrics loaded','There is no data for this period.','Selection changed','Access to this project is denied.','Your session has ended.'],
+  ru:['Показать показатели','Показатели по дням','Показатели загружены','Данных за этот период нет.','Параметры изменились','Доступ к этому проекту запрещён.','Сеанс завершён.'],
+  ua:['Показати показники','Показники за днями','Показники завантажено','Даних за цей період немає.','Параметри змінилися','Доступ до цього проєкту заборонено.','Сеанс завершено.']
+ };
+ const form=page.locator('form[action="/aivisiory/api/google/metrics"]'),button=form.locator('button');
+ const out=page.locator('#google-analytics-result'),live=page.locator('#google-metrics-status');
+ const status=async text=>live.filter({hasText:text}).waitFor({state:'visible'});
+ const submit=async()=>{
+  await button.focus();
+  await page.keyboard.press('Enter');
+ };
+ for(const [lang,words] of Object.entries(localized)){
+  const [label,caption,ready,empty,changed,denied,session]=words;
+  for(const width of [360,1280]){
+   mock=null;
+   await page.setViewportSize({width,height:800});
+   const nav=await page.goto(base+'/aivisiory/dashboard?lang='+lang+'&project_id='+project);
+   assert.equal(nav.status(),200);
+   assert.equal(await button.innerText(),label);
+   assert.equal(await live.getAttribute('role'),'status');
+   assert.equal(await form.locator('#metrics-project').inputValue(),project);
+   const request=page.waitForResponse(api);
+   await submit();
+   assert.equal((await request).status(),409);
+   await page.waitForFunction(()=>document.querySelector('#google-analytics-result').getAttribute('aria-busy')==='false');
+   assert.match(await live.innerText(),/Google/);
+   const csrf=await form.locator('[name=csrf]').inputValue();
+   const response=await page.request.post(api,{form:{csrf,source:'GSC',project_id:revoked}});
+   assert.equal(response.status(),403);
+   const payload={status:'VERIFIED',source:'GA4',start:'2026-10-01',end:'2026-10-07',fetched_at:'2026-10-08',
+    rows:[{date:'2026-10-01',sessions:12,active_users:8,key_events:1.5}],
+    previous:{start:'2026-09-24',end:'2026-09-30',row_count:0,summary:{sessions:0}}};
+   await form.locator('#metrics-source').selectOption('GA4');
+   await form.locator('#metrics-days').selectOption('7');
+   mock=r=>r.fulfill({json:payload});
+   await submit();await status(ready);
+   assert.equal(await button.evaluate(b=>document.activeElement===b),true);
+   assert.ok((await out.locator('caption').innerText()).includes(caption));
+   assert.equal(await out.getByRole('rowheader').innerText(),'2026-10-01');
+   assert.ok((await out.locator('.analytics-comparison').innerText()).includes(empty));
+   assert.equal(await out.locator('.analytics-comparison .metric').count(),0);
+   const cdp=await page.context().newCDPSession(page);
+   const ax=await cdp.send('Accessibility.getFullAXTree');
+   assert.ok(ax.nodes.some(n=>n.role?.value==='table'&&n.name?.value.includes(caption)));
+   await cdp.detach();
+   await form.locator('#metrics-project').selectOption(other);
+   await status(changed);assert.equal(await out.innerText(),'');
+   let release,started;
+   const wait=new Promise(resolve=>{release=resolve;});
+   const seen=new Promise(resolve=>{started=resolve;});
+   mock=async r=>{started();await wait;await r.fulfill({json:payload}).catch(()=>{});};
+   await submit();await seen;
+   assert.equal(await out.getAttribute('aria-busy'),'true');
+   await form.locator('#metrics-project').selectOption(project);
+   await status(changed);release();
+   for(const [code,text] of [[403,denied],[401,session]]){
+    mock=r=>r.fulfill({status:code,body:'not JSON'});
+    await submit();await status(text);
+    assert.equal(await out.innerText(),'');
+    assert.equal(await button.getAttribute('aria-disabled'),'false');
+   }
+   console.log('PASS dashboard',lang,width,'HTTP, keyboard, table AX, comparison, stale response, session');
+  }
+ }
+ assert.deepEqual(errors,[]);
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

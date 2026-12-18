@@ -5,5 +5,50 @@ const copy={
  uk:{numberLocale:'uk-UA',loading:'Завантаження даних із Google…',unavailable:'Дані недоступні. Перевірте підключення Google та спробуйте ще раз.',session:'Сеанс завершено. Увійдіть знову.',denied:'Доступ до цього проєкту заборонено.',daily:'за днями',maximum:'Максимум за день',tableNote:'Детальні значення наведено в таблиці.',empty:'Google повернув 0 рядків за період',noData:'Даних за цей період немає.',clicks:'Кліки',impressions:'Покази',ctr:'CTR, %',position:'Середня позиція',sessions:'Сеанси',activeUsers:'Активні користувачі',activeDaily:'Активні користувачі (сума за днями)',keyEvents:'Ключові події',previous:'Попередній період',priorNote:'Порівняння надано Google API. Дані можуть уточнюватися.',date:'Дата',updated:'Оновлено',source:'Джерело: Google API',unknown:'Невідома метрика',note:'Google може не повертати дні без даних. GA4: сума щоденних активних користувачів не дорівнює кількості унікальних користувачів за весь період. Середня позиція GSC не агрегується у зведенні поточного періоду.'}
 };
 const t=Object.hasOwn(copy,lang)?copy[lang]:copy.en,metricLabels={clicks:t.clicks,impressions:t.impressions,ctr:t.ctr,position:t.position,sessions:t.sessions,active_users:t.activeUsers,active_users_daily_sum:t.activeDaily,key_events:t.keyEvents};
-const responseError=response=>Object.assign(new Error(t.unavailable),{displayMessage:response.status===401?t.session:response.status===403?t.denied:t.unavailable});
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const num=(v,d=0)=>(v===null||v===undefined||v===''||!Number.isFinite(Number(v))?'—':Number(v).toLocaleString(t.numberLocale,{maximumFractionDigits:d}));function chart(rows,key,label){const values=rows.map(r=>Number(r[key]||0));const observedMax=Math.max(...values,0),max=Math.max(observedMax,1);const w=680,h=170,p=16;const coords=values.map((v,i)=>`${p+(values.length===1?0:i*(w-2*p)/(values.length-1))},${h-p-v/max*(h-2*p)}`).join(' ');return `<section class="metric-chart"><h3>${esc(label)}</h3><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)} ${esc(t.daily)}"><polyline points="${coords}" fill="none" stroke="#009FE3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><small>${esc(t.maximum)}: ${num(observedMax,2)}. ${esc(t.tableNote)}</small></section>`}form.addEventListener('submit',async e=>{e.preventDefault();out.replaceChildren();const msg=document.createElement('p');msg.textContent=t.loading;out.append(msg);const button=form.querySelector('button[type="submit"]');button.disabled=true;try{const response=await fetch(form.action,{method:'POST',body:new FormData(form),credentials:'same-origin',headers:{Accept:'application/json'},redirect:'error'});const data=await response.json();if(!response.ok||data.status!=='VERIFIED')throw responseError(response);const rows=Array.isArray(data.rows)?data.rows:[];if(!rows.length){msg.textContent=`${t.empty} ${data.start} — ${data.end}. ${t.noData}`;return;}const gsc=data.source==='GSC';const fields=gsc?[['clicks',t.clicks],['impressions',t.impressions],['ctr',t.ctr],['position',t.position]]:[['sessions',t.sessions],['active_users',t.activeUsers],['key_events',t.keyEvents]];const total=(key)=>rows.reduce((sum,r)=>sum+Number(r[key]||0),0);const summary=gsc?[[t.clicks,num(total('clicks'))],[t.impressions,num(total('impressions'))],['CTR',total('impressions')?num(total('clicks')/total('impressions')*100,2)+' %':'—']]:[[t.sessions,num(total('sessions'))],[t.activeDaily,num(total('active_users'))],[t.keyEvents,num(total('key_events'),2)]];const prev=data.previous;const comparison=prev?`<section class="analytics-comparison"><h3>${esc(t.previous)}: ${esc(prev.start)} — ${esc(prev.end)}</h3><div class="analytics-summary">${Object.entries(prev.summary||{}).map(([k,v])=>`<div class="metric"><span>${esc(Object.hasOwn(metricLabels,k)?metricLabels[k]:t.unknown)}</span><strong>${v===null?'—':num(v,2)}</strong></div>`).join('')}</div><p>${esc(t.priorNote)}</p></section>`:'';const table=`<div class="table-scroll"><table><thead><tr><th scope="col">${esc(t.date)}</th>${fields.map(f=>`<th scope="col">${esc(f[1])}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.date)}</td>${fields.map(([k])=>`<td>${num(r[k],['ctr','position','key_events'].includes(k)?2:0)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;out.innerHTML=`<p><strong>${esc(data.source)}</strong> · ${esc(data.start)} — ${esc(data.end)} · ${esc(t.updated)} ${esc(data.fetched_at)} · ${esc(t.source)}</p><div class="analytics-summary">${summary.map(([k,v])=>`<div class="metric"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join('')}</div>${comparison}${chart(rows,gsc?'clicks':'sessions',gsc?t.clicks:t.sessions)}${table}<p class="analytics-note">${esc(t.note)}</p>`;}catch(err){msg.textContent=err.displayMessage||t.unavailable;}finally{button.disabled=false;}})})();
+const ui={
+ en:{change:'Selection changed. Request metrics again.',ready:'Metrics loaded',table:'Daily metrics',invalid:'Check the selected project, source and period.',retry:'Unable to load data. Try again later.'},
+ ru:{change:'Параметры изменились. Запросите показатели заново.',ready:'Показатели загружены',table:'Показатели по дням',invalid:'Проверьте проект, источник и период.',retry:'Не удалось загрузить данные. Повторите попытку позже.'},
+ uk:{change:'Параметри змінилися. Запитайте показники знову.',ready:'Показники завантажено',table:'Показники за днями',invalid:'Перевірте проєкт, джерело й період.',retry:'Не вдалося завантажити дані. Повторіть спробу пізніше.'}
+};
+const labels=Object.hasOwn(ui,lang)?ui[lang]:ui.en;
+const live=document.getElementById('google-metrics-status');
+const button=form.querySelector('button[type="submit"]');
+let revision=0, pending=null;
+function announce(text){live.textContent=text;}
+function busy(state){
+ out.setAttribute('aria-busy',String(state));
+ button.setAttribute("aria-disabled",String(button.disabled||state));
+}
+form.addEventListener('change',()=>{
+ ++revision;
+ pending?.abort();
+ pending=null;
+ out.replaceChildren();
+ busy(false);
+ announce(labels.change);
+});
+const responseError=response=>Object.assign(new Error(t.unavailable),{displayMessage:response.status===401?t.session:response.status===403?t.denied:response.status===400?labels.invalid:response.status===409?t.unavailable:labels.retry});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const num=(v,d=0)=>(v===null||v===undefined||v===''||!Number.isFinite(Number(v))?'—':Number(v).toLocaleString(t.numberLocale,{maximumFractionDigits:d}));function chart(rows,key,label){const values=rows.map(r=>Number(r[key]||0));const observedMax=Math.max(...values,0),max=Math.max(observedMax,1);const w=680,h=170,p=16;const coords=values.map((v,i)=>`${p+(values.length===1?0:i*(w-2*p)/(values.length-1))},${h-p-v/max*(h-2*p)}`).join(' ');return `<section class="metric-chart"><h3>${esc(label)}</h3><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)} ${esc(t.daily)}"><polyline points="${coords}" fill="none" stroke="#009FE3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><small>${esc(t.maximum)}: ${num(observedMax,2)}. ${esc(t.tableNote)}</small></section>`}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(pending||button.disabled)return;
+ const token=++revision;
+ pending=new AbortController();
+ out.replaceChildren();
+ announce(t.loading);
+ busy(true);
+ try{const response=await fetch(form.action,{method:'POST',body:new FormData(form),credentials:'same-origin',headers:{Accept:'application/json'},redirect:'error',signal:pending.signal});
+ if(token!==revision)return;
+ if(!response.ok)throw responseError(response);
+ const data=await response.json();
+ if(token!==revision)return;
+ if(data.status!=='VERIFIED'||!Array.isArray(data.rows)||data.source!==form.elements.source.value)throw responseError(response);
+ const rows=data.rows;if(!rows.length){announce(`${t.empty} ${data.start} — ${data.end}. ${t.noData}`);return;}const gsc=data.source==='GSC';const fields=gsc?[['clicks',t.clicks],['impressions',t.impressions],['ctr',t.ctr],['position',t.position]]:[['sessions',t.sessions],['active_users',t.activeUsers],['key_events',t.keyEvents]];const total=(key)=>rows.reduce((sum,r)=>sum+Number(r[key]||0),0);const summary=gsc?[[t.clicks,num(total('clicks'))],[t.impressions,num(total('impressions'))],['CTR',total('impressions')?num(total('clicks')/total('impressions')*100,2)+' %':'—']]:[[t.sessions,num(total('sessions'))],[t.activeDaily,num(total('active_users'))],[t.keyEvents,num(total('key_events'),2)]];const prev=data.previous;const comparison=prev?.row_count===0?`<section class="analytics-comparison"><h3>${esc(t.previous)}: ${esc(prev.start)} — ${esc(prev.end)}</h3><p>${esc(t.noData)}</p></section>`:prev?`<section class="analytics-comparison"><h3>${esc(t.previous)}: ${esc(prev.start)} — ${esc(prev.end)}</h3><div class="analytics-summary">${Object.entries(prev.summary||{}).map(([k,v])=>`<div class="metric"><span>${esc(Object.hasOwn(metricLabels,k)?metricLabels[k]:t.unknown)}</span><strong>${v===null?'—':num(v,2)}</strong></div>`).join('')}</div><p>${esc(t.priorNote)}</p></section>`:'';const table=`<div class="table-scroll"><table><caption>${esc(labels.table)} · ${esc(data.source)} · ${esc(data.start)} — ${esc(data.end)}</caption><thead><tr><th scope="col">${esc(t.date)}</th>${fields.map(f=>`<th scope="col">${esc(f[1])}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${esc(r.date)}</th>${fields.map(([k])=>`<td>${num(r[k],['ctr','position','key_events'].includes(k)?2:0)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;out.innerHTML=`<p><strong>${esc(data.source)}</strong> · ${esc(data.start)} — ${esc(data.end)} · ${esc(t.updated)} ${esc(data.fetched_at)} · ${esc(t.source)}</p><div class="analytics-summary">${summary.map(([k,v])=>`<div class="metric"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join('')}</div>${comparison}${chart(rows,gsc?'clicks':'sessions',gsc?t.clicks:t.sessions)}${table}<p class="analytics-note">${esc(t.note)}</p>`;
+ announce(`${labels.ready}: ${data.source}, ${data.start} — ${data.end}.`);
+ }catch(err){
+  if(token===revision)announce(err.displayMessage||labels.retry);
+ }finally{
+  if(token===revision){pending=null;busy(false);}
+ }
+});
+})();

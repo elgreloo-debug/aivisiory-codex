@@ -30,15 +30,55 @@ final class GoogleMetrics {
  }
  public static function gscPayload(string $start,string $end):array {return ['startDate'=>$start,'endDate'=>$end,'dimensions'=>['date'],'rowLimit'=>90,'dataState'=>'final'];}
  public static function ga4Payload(string $start,string $end):array {return ['dateRanges'=>[['startDate'=>$start,'endDate'=>$end]],'dimensions'=>[['name'=>'date']],'metrics'=>[['name'=>'sessions'],['name'=>'activeUsers'],['name'=>'keyEvents']],'limit'=>'90'];}
+ private static function dailyRows(array $response):array {
+  if(!array_key_exists('rows',$response))return [];
+  $rows=$response['rows'];
+  if(!is_array($rows)||!array_is_list($rows)||count($rows)>90)throw new \UnexpectedValueException('INVALID_METRIC_ROWS');
+  return $rows;
+ }
+ private static function amount(mixed $value,bool $count=false):float|int {
+  if(!is_numeric($value)||!is_finite((float)$value)||$value<0||$value>9007199254740991
+    ||($count&&floor((float)$value)!==(float)$value))throw new \UnexpectedValueException('INVALID_METRIC_VALUE');
+  return $count?(int)$value:(float)$value;
+ }
  public static function normalizeGsc(array $response):array {
-  $out=[];foreach($response['rows']??[] as $row){$date=$row['keys'][0]??null;if(!is_string($date)||!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$date))continue;
-   $out[]=['date'=>$date,'clicks'=>max(0,(int)($row['clicks']??0)),'impressions'=>max(0,(int)($row['impressions']??0)),'ctr'=>round((float)($row['ctr']??0)*100,2),'position'=>round((float)($row['position']??0),2)];}
-  return $out;
+  $out=[];
+  foreach(self::dailyRows($response) as $row){
+   $date=$row['keys'][0]??null;
+   if(!is_string($date)||!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$date)||!checkdate((int)substr($date,5,2),(int)substr($date,8),(int)$date))continue;
+   if(isset($out[$date]))throw new \UnexpectedValueException('DUPLICATE_METRIC_DAY');
+   $clicks=self::amount($row['clicks']??null,true);
+   $impressions=self::amount($row['impressions']??null,true);
+   $ctr=self::amount($row['ctr']??null);
+   $position=self::amount($row['position']??null);
+   if($ctr>1||$clicks>$impressions)throw new \UnexpectedValueException('INVALID_METRIC_VALUE');
+   $out[$date]=['date'=>$date,'clicks'=>$clicks,'impressions'=>$impressions,
+    'ctr'=>$impressions?round($ctr*100,2):null,'position'=>$impressions?round($position,2):null];
+  }
+  ksort($out);
+  return array_values($out);
  }
  public static function normalizeGa4(array $response):array {
-  $out=[];foreach($response['rows']??[] as $row){$d=$row['dimensionValues'][0]['value']??null;if(!is_string($d)||!preg_match('/^\d{8}$/D',$d))continue;
-   $out[]=['date'=>substr($d,0,4).'-'.substr($d,4,2).'-'.substr($d,6,2),'sessions'=>max(0,(int)($row['metricValues'][0]['value']??0)),'active_users'=>max(0,(int)($row['metricValues'][1]['value']??0)),'key_events'=>max(0,(float)($row['metricValues'][2]['value']??0))];}
-  return $out;
+  $out=[];
+  if(isset($response['metricHeaders'])&&array_column($response['metricHeaders'],'name')!==['sessions','activeUsers','keyEvents'])
+   throw new \UnexpectedValueException('INVALID_METRIC_ORDER');
+  foreach(self::dailyRows($response) as $row){
+   $d=$row['dimensionValues'][0]['value']??null;
+   if(!is_string($d)||!preg_match('/^\d{8}$/D',$d)||!checkdate((int)substr($d,4,2),(int)substr($d,6),(int)substr($d,0,4)))continue;
+   $date=substr($d,0,4).'-'.substr($d,4,2).'-'.substr($d,6,2);
+   if(isset($out[$date]))throw new \UnexpectedValueException('DUPLICATE_METRIC_DAY');
+   $metrics=$row['metricValues']??null;
+   $out[$date]=['date'=>$date,'sessions'=>self::amount($metrics[0]['value']??null,true),
+    'active_users'=>self::amount($metrics[1]['value']??null,true),'key_events'=>self::amount($metrics[2]['value']??null)];
+  }
+  ksort($out);
+  return array_values($out);
+ }
+ private static function verifiedRows(string $type,array $response,string $start,string $end):array {
+  $rows=$type==='GSC'?self::normalizeGsc($response):self::normalizeGa4($response);
+  if(count($rows)!==count(self::dailyRows($response)))throw new \UnexpectedValueException('INVALID_METRIC_DATE');
+  foreach($rows as $row)if($row['date']<$start||$row['date']>$end)throw new \UnexpectedValueException('INVALID_METRIC_DATE');
+  return $rows;
  }
  /** Verified, page-scoped Google measurements. GA4 sessions are landing-page sessions, not organic-only sessions. */
  public static function fetchPage(\PDO $db,int $tenant,int $user,int $project,int $urlId,string $type,int $days=28,bool $compare=true,bool $organicOnly=false):array {
@@ -56,17 +96,17 @@ final class GoogleMetrics {
     if(!str_starts_with($resource,'sc-domain:')&&!preg_match('~^https?://~',$resource))throw new \RuntimeException('INVALID_GSC_RESOURCE');
     $endpoint='https://searchconsole.googleapis.com/webmasters/v3/sites/'.rawurlencode($resource).'/searchAnalytics/query';
     $response=GoogleOAuth::requestJson($endpoint,PageMetricsScope::gsc($page,$from,$to),$token);
-    return self::normalizeGsc($response);
+    return self::verifiedRows($type,$response,$from,$to);
    }
    $resource=(string)$binding['resource_id'];
    if(!preg_match('~^properties/[0-9]+$~D',$resource))throw new \RuntimeException('INVALID_GA4_RESOURCE');
    $endpoint='https://analyticsdata.googleapis.com/v1beta/'.$resource.':runReport';
    $response=GoogleOAuth::requestJson($endpoint,PageMetricsScope::ga4($page,$from,$to,$organicOnly),$token);
-   return self::normalizeGa4($response);
+   return self::verifiedRows($type,$response,$from,$to);
   };
   $rows=$fetch($start,$end);
   $result=['source'=>$type,'scope'=>'PAGE','url_id'=>$urlId,'page_url'=>$page,'metric_scope'=>$type==='GSC'?'gsc_page_exact_filter':($organicOnly?'ga4_landing_page_sessions_organic_search':'ga4_landing_page_sessions_all_channels'),'status'=>'VERIFIED','start'=>$start,'end'=>$end,'rows'=>$rows,'summary'=>self::summarize($type,$rows),'row_count'=>count($rows),'fetched_at'=>gmdate('c'),'limitations'=>['Google may attribute Search Console data to canonical URLs. GA4 reports landing-page sessions (not page views); Organic Search is a channel classification. Period changes do not establish causality.']];
-  if($compare){[$from,$to]=self::priorDates($start,$days);$previous=$fetch($from,$to);$result['previous']=['start'=>$from,'end'=>$to,'summary'=>self::summarize($type,$previous),'row_count'=>count($previous)];}
+  if($compare){[$from,$to]=self::priorDates($start,$days);$previous=$fetch($from,$to);$result['previous']=['start'=>$from,'end'=>$to,'summary'=>$previous?self::summarize($type,$previous):null,'row_count'=>count($previous)];}
   // Revalidate membership, URL ownership and unchanged provider binding after external requests.
   if(!Security::projectAccess($db,$tenant,$user,$project)||!Security::urlAccess($db,$tenant,$project,$urlId))throw new \RuntimeException('FORBIDDEN');
   $q=$db->prepare('SELECT url FROM project_urls WHERE id=? AND tenant_id=? AND project_id=? LIMIT 1');$q->execute([$urlId,$tenant,$project]);
@@ -79,14 +119,14 @@ final class GoogleMetrics {
   $binding=self::binding($db,$tenant,$user,$project,$type);$token=GoogleConnections::accessToken($db,$tenant,$user,$project,(int)$binding['connection_id']);[$start,$end]=self::dates($days);
   $getRows=static function(string $start,string $end)use($type,$binding,$token):array {
   if($type==='GSC'){$resource=(string)$binding['resource_id'];if(!str_starts_with($resource,'sc-domain:')&&!preg_match('~^https?://~',$resource))throw new \RuntimeException('INVALID_GSC_RESOURCE');
-   $url='https://searchconsole.googleapis.com/webmasters/v3/sites/'.rawurlencode($resource).'/searchAnalytics/query';$data=GoogleOAuth::requestJson($url,self::gscPayload($start,$end),$token);$rows=self::normalizeGsc($data);
+   $url='https://searchconsole.googleapis.com/webmasters/v3/sites/'.rawurlencode($resource).'/searchAnalytics/query';$data=GoogleOAuth::requestJson($url,self::gscPayload($start,$end),$token);$rows=self::verifiedRows($type,$data,$start,$end);
   }else{$resource=(string)$binding['resource_id'];if(!preg_match('~^properties/[0-9]+$~D',$resource))throw new \RuntimeException('INVALID_GA4_RESOURCE');
-   $url='https://analyticsdata.googleapis.com/v1beta/'.$resource.':runReport';$data=GoogleOAuth::requestJson($url,self::ga4Payload($start,$end),$token);$rows=self::normalizeGa4($data);
+   $url='https://analyticsdata.googleapis.com/v1beta/'.$resource.':runReport';$data=GoogleOAuth::requestJson($url,self::ga4Payload($start,$end),$token);$rows=self::verifiedRows($type,$data,$start,$end);
   }
   return $rows;
   };
   $rows=$getRows($start,$end);$result=['source'=>$type,'status'=>'VERIFIED','start'=>$start,'end'=>$end,'rows'=>$rows,'summary'=>self::summarize($type,$rows),'row_count'=>count($rows),'fetched_at'=>gmdate('c')];
-  if($compare){[$priorStart,$priorEnd]=self::priorDates($start,$days);$previous=$getRows($priorStart,$priorEnd);$result['previous']=['start'=>$priorStart,'end'=>$priorEnd,'summary'=>self::summarize($type,$previous),'row_count'=>count($previous)];}
+  if($compare){[$priorStart,$priorEnd]=self::priorDates($start,$days);$previous=$getRows($priorStart,$priorEnd);$result['previous']=['start'=>$priorStart,'end'=>$priorEnd,'summary'=>$previous?self::summarize($type,$previous):null,'row_count'=>count($previous)];}
   // Google requests are external and may take seconds. A user's membership,
   // connection, or resource binding may be revoked while the requests run.
   // Revalidate immediately before returning tenant data to the caller.
