@@ -1,10 +1,12 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Google;
+require_once __DIR__."/../Dashboard/ProjectRepository.php";
+use AIVisiory\Dashboard\ProjectRepository;
 use AIVisiory\Security\Security;
 final class GoogleMetrics {
  public static function binding(\PDO $db,int $tenant,int $user,int $project,string $type):array {
-  if(!in_array($type,['GSC','GA4'],true)||!Security::projectAccess($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
+  if(!in_array($type,['GSC','GA4'],true)||!ProjectRepository::activeProject($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
   $q=$db->prepare('SELECT b.resource_id,b.connection_id FROM google_resource_bindings b INNER JOIN google_connections c ON c.id=b.connection_id AND c.tenant_id=b.tenant_id AND c.project_id=b.project_id AND c.disconnected_at IS NULL AND (c.consent_source=b.resource_type OR c.consent_source=\'LEGACY\') WHERE b.tenant_id=? AND b.project_id=? AND b.resource_type=? LIMIT 1');
   $q->execute([$tenant,$project,$type]);$r=$q->fetch(\PDO::FETCH_ASSOC);if(!$r)throw new \RuntimeException('GOOGLE_RESOURCE_NOT_CONNECTED');return $r;
  }

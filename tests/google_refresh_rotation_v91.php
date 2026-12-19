@@ -8,7 +8,7 @@ $checks=[
 $rotated===null?$row['refresh_token_enc']
 NEEDLE
 ),
- 'successful CAS rechecks authorization'=>str_contains($src,'if($q->rowCount()===1){')&&str_contains($src,'if(!Security::projectAccess($db,$tenant,$user,$project))'),
+ 'successful CAS rechecks authorization'=>str_contains($src,'if($q->rowCount()===1){')&&str_contains($src,'if(!ProjectRepository::activeProject($db,$tenant,$user,$project))'),
  'revocation is checked after CAS'=>str_contains($src,"GOOGLE_CONNECTION_REVOKED")&&str_contains($src,'$verify->fetchColumn()')
 ];
 foreach($checks as $name=>$pass){if(!$pass){fwrite(STDERR,"FAIL: $name\n");exit(1);}echo "PASS: $name\n";}

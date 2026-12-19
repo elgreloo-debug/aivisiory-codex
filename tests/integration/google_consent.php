@@ -105,9 +105,23 @@ try {
     Connections::save(...[...$args,$noRefresh,$who,'GSC']);
     verifyGoogle(count(Connections::list(...$args))===2,'reconnect');
     verifyGoogle(Connections::accessToken(...[...$args,(int)$ids['GA4'],'GA4'])===$tokens['GA4']['access_token'],'sibling token');
+    $archive=$db->prepare('UPDATE projects SET archived_at=? WHERE tenant_id=? AND id=?');
+    $archive->execute([gmdate('Y-m-d H:i:s'),$f->tenant,$f->projects[0]]);
+    foreach (['GSC','GA4'] as $type) {
+        $connection=(int)$ids[$type];
+        expectGoogle('FORBIDDEN',fn()=>Connections::accessToken(...[...$args,$connection,$type]));
+        expectGoogle('FORBIDDEN',fn()=>Connections::assertCurrent(...[...$args,$connection,$type]));
+        expectGoogle('FORBIDDEN',fn()=>Connections::save(...[...$args,$tokens[$type],$who,$type]));
+        expectGoogle('FORBIDDEN',fn()=>Metrics::binding(...[...$args,$type]));
+    }
+    // Revocation must remain available even when new analysis is disabled.
+    Connections::disconnect(...[...$args,(int)$ids['GA4']]);
+    $archive->execute([null,$f->tenant,$f->projects[0]]);
+    expectGoogle('GOOGLE_CONNECTION_REVOKED',fn()=>Connections::assertCurrent(...[...$args,(int)$ids['GA4'],'GA4']));
+    verifyGoogle(Connections::accessToken(...[...$args,$id,'GSC'])===$tokens['GSC']['access_token'],'restored project');
     $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE project_id=? AND user_id=?')->execute([$f->projects[0],$f->user]);
     expectGoogle('FORBIDDEN',fn()=>Connections::accessToken(...[...$args,$id,'GSC']));
-    echo "PASS independent sources, tabs, scopes, token isolation, bindings, disconnect, reconnect, revoked membership\n";
+    echo "PASS independent sources, tabs, scopes, token isolation, bindings, disconnect, reconnect, archive, restore, revoked membership\n";
 } finally {
     foreach (['google_resource_bindings','google_connections'] as $table)
         $db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$f->tenant]);
