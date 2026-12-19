@@ -112,7 +112,7 @@ final class PageCapture {
   $emit=static function(string $id,?int $count,array $facts)use(&$out,$basis,$texts){
    $out[]=['code'=>$id,'status'=>$count===null?'NOT_MEASURED':($count?'NEEDS_REVIEW':'OBSERVED'),
     'severity'=>'medium','source'=>'USER_IMPORTED_DATA','evidence'=>$basis+['capture_issues'=>$count]+$facts,
-    'recommendation'=>$texts[$id],'limitation'=>$texts['capture_limit']];
+    'recommendation'=>$texts[$id],'limitation'=>$texts['limit_'.$id]??$texts['capture_limit']];
   };
   $canon=(int)($raw['canonical']&&$raw['canonical']!==[$url]);
   $block=(int)($status!==null&&$status!==200)+(int)$header+(int)$raw['noindex']+$canon+($policy??0);
@@ -137,14 +137,22 @@ final class PageCapture {
   if(array_key_exists('observations',$capture)){
    $series=$capture['observations'];
    self::check(is_array($series)&&array_is_list($series)&&count($series)<=100);
+   $durations=['lab'=>[],'field'=>[]];
    $previous=null;$last=null;$changes=$errors=$timeouts=$denials=0;
    foreach($series as $row){
-    self::check(is_array($row)&&!array_diff(array_keys($row),['url','at','status'])&&($row['url']??null)===$url&&is_string($row['at']??null)&&preg_match('~^[1-9][0-9]{3}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$~D',$row['at']));
+    self::check(is_array($row)&&!array_diff(array_keys($row),['url','at','status','response_ms','sample_kind'])&&($row['url']??null)===$url&&is_string($row['at']??null)&&preg_match('~^[1-9][0-9]{3}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$~D',$row['at']));
     $at=$row['at'];
     $date=\DateTimeImmutable::createFromFormat('!Y-m-d\TH:i:s\Z',$at,new \DateTimeZone('UTC'));
     self::check($date&&$date->format('Y-m-d\TH:i:s\Z')===$at&&($previous===null||$previous<$at));
     $code=$row['status']??null;
     self::check($code==='timeout'||(is_int($code)&&$code>=200&&$code<=599));
+    if(array_key_exists('response_ms',$row)||array_key_exists('sample_kind',$row)){
+     $ms=$row['response_ms']??null;
+     $kind=$row['sample_kind']??null;
+     self::check(is_int($code)&&$code===200&&in_array($kind,['lab','field'],true)
+       &&(is_int($ms)||is_float($ms))&&is_finite($ms)&&$ms>=0&&$ms<=3600000);
+     $durations[$kind][]=$ms;
+    }
     if($last!==null&&$code!==$last)$changes++;
     if($code==='timeout')$timeouts++;
     elseif($code>=500||in_array($code,[408,429],true))$errors++;
@@ -152,6 +160,16 @@ final class PageCapture {
     $last=$code;$previous=$at;
    }
    $n=count($series);
+   $timing=['request_samples'=>$n,'request_timeouts'=>$timeouts];
+   foreach($durations as $kind=>$times){
+    sort($times,SORT_NUMERIC);
+    $size=count($times);
+    $timing[$kind.'_samples']=$size;
+    if($size===1)$timing[$kind.'_single_ms']=$times[0];
+    if($size>1)$timing[$kind.'_p75_ms']=$times[(int)ceil(.75*$size)-1];
+   }
+   if(isset($http['response_ms']))$timing['single_response_ms']=$http['response_ms'];
+   $emit('C22',($durations['field']||$durations['lab']||isset($http['response_ms']))?0:null,$timing);
    $facts=['request_samples'=>$n,'request_timeouts'=>$timeouts];
    // Supplied GETs using a Googlebot user agent do not establish crawler identity.
    $concerns=($policy??0)+$denials+$timeouts;
@@ -160,6 +178,7 @@ final class PageCapture {
    $emit('A25',$n<2?null:$changes+$errors+$timeouts,
     $facts+['status_changes'=>$changes,'server_failures'=>$errors]);
   }
+  if(!isset($capture['observations'])&&isset($http['response_ms']))$emit('C22',0,['single_response_ms'=>$http['response_ms']]);
   if(array_key_exists('network',$capture)){
    // One sanitized HTTP log. Repeated requests remain separate, even at the same URL.
    $rows=$capture['network'];

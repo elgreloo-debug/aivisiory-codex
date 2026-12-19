@@ -16,6 +16,11 @@ try{
     require_once __DIR__."/../support/FormsGeo33.php";
     require_once __DIR__."/../support/Access33.php";
     putenv("PAIR33=".json_encode(pair33()+resources33()+focus33()+signals33()+formsGeo33()+access33(),JSON_THROW_ON_ERROR));
+    if(getenv('BATCH10')==='1'){
+        require_once __DIR__.'/../support/Batch10.php';
+        putenv('PAIR33='.json_encode(batchCases(),JSON_THROW_ON_ERROR));
+        putenv('BATCH_IDS='.json_encode(batchIds(),JSON_THROW_ON_ERROR));
+    }
     $db->prepare("UPDATE projects SET hostname=? WHERE id=? AND tenant_id=?")->execute(["example.org",$f->projects[0],$f->tenant]);
     $url="https://example.org/page";
     $db->prepare("INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)")->execute([$f->tenant,$f->projects[0],$url,hash("sha256",$url,true)]);

@@ -5,8 +5,8 @@ if (PHP_SAPI !== 'cli') exit(77);
 chdir(dirname(__DIR__));
 umask(0077);
 $profile = $argv[1] ?? '';
-if (!in_array($profile, ['rules','pdf','services','ui','chromium','firefox','webkit','report'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php rules|pdf|services|ui|chromium|firefox|webkit|report\n");
+if (!in_array($profile, ['rules','pdf','services','ui','chromium','firefox','webkit','batch10','report'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php rules|pdf|services|ui|chromium|firefox|webkit|batch10|report\n");
     exit(64);
 }
 
@@ -82,7 +82,13 @@ function browserLocal(string $engine, string $dir, &$web): void {
         if ($s) { fclose($s); break; }
     }
     if (!$s || !proc_get_status($web)['running']) throw new RuntimeException('Local server unavailable');
-    foreach (['six33'=>9,'pair33'=>48] as $test=>$expected) {
+    $batch=$engine==='batch10';
+    if ($batch) {
+        $engine='chromium';
+        putenv('UI_ENGINE=chromium');
+        putenv('BATCH10=1');
+    } else putenv('BATCH10');
+    foreach (($batch?['pair33'=>24]:['six33'=>9,'pair33'=>48]) as $test=>$expected) {
         $out="$dir/$test.log";
         launchLocal(['timeout','900s',...$php,"tests/integration/$test.php"],$out);
         $prefix=$test==='six33'?'SIX':'PAIR';
@@ -125,6 +131,11 @@ try {
                 launchLocal(['php',"tests/$check.php","$dir/$mode",...$args],$log);
         }
     } else {
+        if ($profile==='batch10') {
+            require_once __DIR__.'/batch10_evidence.php';
+            $revision=batchRevision();
+            runLocalTests(['tests/batch10.php'],$log);
+        }
         disposableMysql($dir,$server);
         if ($profile==='services') {
             $yaml=file_get_contents('.github/workflows/services32.yml');
@@ -150,6 +161,7 @@ try {
                 'tests/decline_content_daily_oracles.php','tests/locale_inventory.php',
                 'tests/diagnostic_report_v272.php','tests/service_calculations32.php'],$log);
         } else browserLocal($profile,$dir,$web);
+        if ($profile==='batch10') batchDraft($dir,$revision);
     }
     $status=0;
 } catch (Throwable $e) {

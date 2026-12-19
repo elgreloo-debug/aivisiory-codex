@@ -131,6 +131,7 @@ final class PageElements {
    'locale_pages','missing_snapshots','flagged_languages','alternate_errors','outside_cluster','return_errors','canonical_errors','translation_canonical_errors','nodes','invalid_values','missing_advisory_fields','profile_issues',
    'reference_rows','seller_conflicts','unknown_pairs','model_conflicts','topic_count','hub_errors','unreachable_pages','missing_hub_links',
    'journey_records','rejection_errors','delivery_errors','retry_errors','binding_errors','payload_errors','path_errors',
+   'product_name_errors','product_description_errors','product_image_errors','syntax_faults','profile_faults','value_faults','single_response_ms','lab_samples','field_samples','lab_single_ms','field_single_ms','lab_p75_ms','field_p75_ms','own_phrases','rival_pages','gap_phrases','matched_phrases','pages_with_gaps','shared_gaps','universal_gaps',
    'checked_items','review_errors','absent_types','unprofiled_types','bad_profiles','label_conflicts','cart_loss','checkout_loss','order_loss',
    'image_count','missing_alt_attribute','empty_alt_count','names_checked','opaque_names',
    'internal_count','external_count','unresolved_hrefs','blank_anchors','generic_count',
@@ -151,7 +152,22 @@ final class PageElements {
     "$type. Звірте поля $list зі сторінкою. Виправте пропуски й помилки, повторіть перевірку."
    ][$i];
   }
+  $gapLimit=['Only imported phrases. Confirm matching language, region and intent. Demand and page contents are unverified.','Только импортированные фразы. Сверьте язык, регион и намерение. Спрос и текст страниц не проверены.','Лише імпортовані фрази. Звірте мову, регіон і намір. Попит і текст сторінок не перевірено.'][$i];
   return $profiles+[
+   'limit_B27'=>$gapLimit,'limit_J07'=>$gapLimit,'limit_J08'=>$gapLimit,
+   'N12'=>["Check the offer currency code against the target market.","Сверьте код валюты предложения с целевым рынком.","Звірте код валюти пропозиції з цільовим ринком."][$i],
+   'N04'=>["Check the street or locality against the contact page.","Сверьте улицу или населённый пункт с контактами.","Звірте вулицю або населений пункт із контактами."][$i],
+   'N06'=>["Verify the business category or its URL in additionalType.","Проверьте категорию компании или её URL в additionalType.","Перевірте категорію компанії або її URL в additionalType."][$i],
+   'N05'=>["Verify days and local opening and closing times.","Сверьте дни работы и местное время открытия и закрытия.","Звірте дні роботи та місцевий час відкриття й закриття."][$i],
+   'H13'=>["Check the name, description and image for each product.","Проверьте название, описание и изображение каждого товара.","Перевірте назву, опис і зображення кожного товару."][$i],
+   'G30'=>["Check JSON syntax, entity types and flagged fields separately.","Проверьте синтаксис JSON, типы объектов и отмеченные поля по отдельности.","Перевірте синтаксис JSON, типи об’єктів і позначені поля окремо."][$i],
+   'C22'=>["Compare response times for the same URL under similar conditions.","Сравнивайте время ответа одного URL в сходных условиях.","Порівнюйте час відповіді однієї URL-адреси за подібних умов."][$i],
+   'name_C22'=>["Response time","Время ответа","Час відповіді"][$i],
+   'limit_C22'=>["Imported durations in ms. Separate lab and field p75 from two samples onward. Neither TTFB nor server CPU time.","Импорт в мс. p75 отдельно для лабораторных и полевых данных от двух замеров. Время до первого байта и работа процессора не оцениваются.","Імпорт у мс. p75 окремо для лабораторних і польових даних від двох вимірів. Час до першого байта й робота процесора не оцінюються."][$i],
+   'limit_N12'=>["Local currency list only. Market fit is unverified.","Сверка с локальным справочником. Соответствие рынку не подтверждено.","Звірка з локальним довідником. Відповідність ринку не підтверджена."][$i],
+   'B27'=>["Compare missing phrases with your page before editing.","Сверьте отсутствующие фразы с текстом страницы перед правкой.","Звірте відсутні фрази з текстом сторінки перед змінами."][$i],
+   'J07'=>["Check topics shared by several competing pages first.","Сначала проверьте темы, общие для нескольких страниц конкурентов.","Спочатку перевірте теми, спільні для кількох сторінок конкурентів."][$i],
+   'J08'=>["Compare missing queries by the number of distinct competing pages.","Сравните пропущенные запросы по числу разных страниц конкурентов.","Порівняйте пропущені запити за кількістю різних сторінок конкурентів."][$i],
    'name_B06'=>["Secondary phrases","Дополнительные фразы","Додаткові фрази"][$i],
    'name_B13'=>["Consecutive repeats","Повторы фразы подряд","Повтори фрази поспіль"][$i],
    'name_B11'=>["Editorial review period","Срок проверки материала","Строк перевірки матеріалу"][$i],

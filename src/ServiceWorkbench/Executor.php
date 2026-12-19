@@ -112,6 +112,12 @@ final class Executor {
    }
    if($service==='search_intent'){$alignment=\AIVisiory\Services\LocalPageAnalyzer::run('search_intent',['url'=>$url,'html'=>$data['html'],'query'=>$data['query']??null]);$detail['query_alignment']=$alignment['query_alignment'];$detail['search_intent_scope']='EXACT_TOKEN_OVERLAP_ONLY';$metrics=['query_terms'=>count($alignment['query_alignment']['terms']),'body_coverage_percent'=>$alignment['query_alignment']['fields']['body']['coverage_percent'],'title_coverage_percent'=>$alignment['query_alignment']['fields']['title']['coverage_percent'],'description_coverage_percent'=>$alignment['query_alignment']['fields']['description']['coverage_percent'],'h1_coverage_percent'=>$alignment['query_alignment']['fields']['h1']['coverage_percent'],'checks'=>0,'issues'=>0];}
    if($service==='fix_verification'){$baseline=$context['report']['result']['detail']['diagnostics']??null;if(!$baseline)throw new \InvalidArgumentException('BASELINE_REPORT_REQUIRED');$detail['comparison']=\AIVisiory\Audit\DiagnosticReport::compare($baseline,$bundle['diagnostics']);}
+   if($service==='page_seo'&&!array_key_exists('page_capture',$data)&&isset($http['response_ms'])){
+    $texts=\AIVisiory\Seo\PageElements::texts($lang);
+    $checks[]=['code'=>'C22','status'=>'OBSERVED','severity'=>'low','source'=>'USER_IMPORTED_DATA',
+     'evidence'=>['measurement_version'=>\AIVisiory\Seo\PageElements::VERSION,'single_response_ms'=>$http['response_ms'],'observed_at'=>$http['observed_at']],
+     'recommendation'=>$texts['C22'],'limitation'=>$texts['limit_C22']];
+   }
    if($service==='page_seo'&&array_key_exists('page_capture',$data)){
     $captured=\AIVisiory\Seo\PageCapture::analyze($url,$data,$http??[],$lang);
     $checks=array_merge($checks,$captured);
@@ -149,6 +155,10 @@ final class Executor {
      $detail['metrics']=$metrics;
     }
    }
+   if(in_array($service,['content_gaps','competitor_analysis'],true)){
+    require_once __DIR__.'/../Seo/GapReview.php';
+    $checks=array_merge($checks,\AIVisiory\Seo\GapReview::checks($service,$detail,$context['url'],$lang));
+   }
    if(in_array($service,['history','reports','seo_copilot'],true))$source='PROJECT_STORED_REPORTS';
    if(array_key_exists('_groq_import',$data)||in_array($service,['ai_page_analysis','search_intent','ai_mentions'],true))$source='USER_IMPORTED_AI_OBSERVATIONS';
   }
@@ -160,7 +170,7 @@ final class Executor {
   foreach($detail['broken_links']??[] as $r)$signals[]=RecommendationPolicy::signal($service,'BROKEN_LINK_TARGET',$r,'USER_IMPORTED_DATA',$r['observed_at']);
   if($service==='search_intent'&&!empty($detail['query_alignment']['fields']['body']['missing_terms']))$signal('CONTENT_GAP',['missing_terms'=>$detail['query_alignment']['fields']['body']['missing_terms'],'method'=>'Exact token comparison against supplied visible page text; lexical evidence only.']);
   foreach($detail['overlaps']??[] as $r)$signal('QUERY_OVERLAP',$r);
-  if(!empty($detail['gaps']))$signal('CONTENT_GAP',['missing_terms'=>$detail['gaps'],'method'=>$detail['method']]);
+  if(!empty($detail['gaps'])&&!in_array([],$detail['pages']??[],true))$signal('CONTENT_GAP',['missing_terms'=>$detail['gaps'],'method'=>$detail['method']]);
   foreach($detail['assessments']??[] as $metric=>$r)if($r['band']!=='good')$signal('POOR_CWV',['metric'=>$metric]+$r);
   if(($metrics['horizontal_overflow']??false)===true)$signal('HORIZONTAL_OVERFLOW',$metrics);
   foreach(($service==='decline_detection'&&($detail['data_quality']['recommendations_suppressed']??false)?[]:($detail['alerts']??[])) as $r){if($declineScopeDigest!==null)$r['declared_source_context_sha256']=$declineScopeDigest;$signal($service==='monitoring'?'MONITOR_THRESHOLD':'SERVICE_OPPORTUNITY',$r);}

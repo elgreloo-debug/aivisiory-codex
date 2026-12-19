@@ -283,7 +283,7 @@
  }
  if(check.evidence?.measurement_version==='page-elements-20261218'&&fp?.elements?.[check.code]){
   check.recommendation=fp.elements[check.code];
-  check.limitation=check.evidence.capture_sha256?fp.elements.capture_limit:check.evidence.review_version&&check.code.startsWith('M')?fp.elements.store_limit:(check.code.startsWith('L')||check.code==='A24'?fp.elements.schema_limit:fp.elements.limit);
+  check.limitation=fp.elements['limit_'+check.code]??(check.evidence.capture_sha256?fp.elements.capture_limit:check.evidence.review_version&&check.code.startsWith('M')?fp.elements.store_limit:(check.evidence.review_version||check.code.startsWith('L')||check.code==='A24'?fp.elements.schema_limit:fp.elements.limit));
   check.display_status=fp.states[check.status];
  }
  const item=add(section,'article','','evidence-item');const caption=check.evidence?.capture_sha256?fp.elements['name_'+check.code]:null;add(item,'h5',caption?check.code+' · '+caption:check.code||check.id||t.finding);add(item,'p',t.status_label+': '+(check.display_status||check.status||'NOT_MEASURED')+' · '+t.severity+': '+(check.severity||'—'));if(check.source||check.observed_at)add(item,'p',t.source+': '+sourceName(check.source||r.source||'—')+' · '+(check.observed_at||r.observed_at||'—'),'muted');

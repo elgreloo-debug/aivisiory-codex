@@ -3,10 +3,11 @@ declare(strict_types=1);
 namespace AIVisiory\Seo;
 use AIVisiory\Audit\SchemaAudit;
 require_once __DIR__.'/StoreJourney.php';
+require_once __DIR__.'/SchemaValueReview.php';
 
 require_once __DIR__.'/StoreReferences.php';
 final class SchemaReview {
- public const VERSION='schema-review-20261219-references';
+ public const VERSION='schema-review-values-v1';
  public const EXTRA=[
   'Service'=>['name','provider'],'WebPage'=>['name','url'],'CollectionPage'=>['name','url'],
   'ItemList'=>['itemListElement'],'ProductGroup'=>['name','hasVariant','variesBy'],
@@ -93,12 +94,13 @@ final class SchemaReview {
    $factor['evidence']=['measurement_version'=>PageElements::VERSION,'review_version'=>self::VERSION,
     'html_sha256'=>hash('sha256',$data['html']),'review_sha256'=>hash('sha256',json_encode($r,JSON_THROW_ON_ERROR)),
     'checked_items'=>$count,'review_errors'=>$errors]+$more;
-   $factor['limitation']=$texts[str_starts_with($id,'M')?'store_limit':'schema_limit'];
+   $factor['limitation']=$texts['limit_'.$id]??$texts[str_starts_with($id,'M')?'store_limit':'schema_limit'];
    $factor['recommendation']['type']=$errors===null?'COLLECT_EVIDENCE':($errors?'REVIEW':'MONITOR');
    $factor['recommendation']['text']=$texts[$id];
    $factor['recommendation']['verification_method']=$texts[$id];
    $out[$id]=$factor;
   };
+  SchemaValueReview::apply($groups,$syntax,$checks,$emit);
   $extra=array_intersect_key($groups,self::EXTRA);
   $absent=array_diff($r['expected_types']??[],array_keys($extra));
   $fields=[];$issues=count($absent);$seen=0;
