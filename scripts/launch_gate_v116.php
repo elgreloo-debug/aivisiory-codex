@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__."/../src/MigrationInventory.php";
+use AIVisiory\Infrastructure\MigrationInventory;
 // CLI-only, read-only. No provider calls, database mutations, or secret output.
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 $root = dirname(__DIR__);
@@ -21,7 +23,7 @@ foreach (['routes.json','service_readiness_v100.json','ai_model_registry.example
 $migrations = glob($root.'/sql/[0-9][0-9][0-9]_*.sql') ?: [];
 sort($migrations, SORT_STRING);
 $numbers = array_map(static fn(string $path):int => (int)substr(basename($path), 0, 3), $migrations);
-$add('migration_sequence_001_to_019', $numbers === range(1, 19), implode(',', $numbers));
+$add('migration_inventory_reviewed', MigrationInventory::matches($migrations), implode(',', $numbers));
 $add('registry_migration', is_file($root.'/sql/015_ai_registry_review.sql'));
 $add('model_review_store', is_file($root.'/src/AI/ModelRegistryReviewStore.php'));
 $add('db_configured', (string)getenv('AIVISIORY_DSN')!=='' && str_starts_with((string)getenv('AIVISIORY_DSN'),'mysql:'));

@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__."/../../src/MigrationInventory.php";
+use AIVisiory\Infrastructure\MigrationInventory;
 require_once __DIR__.'/../../src/Db.php';
 use AIVisiory\Infrastructure\Db;
 $dsn=(string)getenv('AIVISIORY_DSN');
@@ -10,8 +12,8 @@ try{
  $db->exec('CREATE DATABASE aivisiory_integration_restore_test CHARACTER SET utf8mb4');$created=true;
  putenv('AIVISIORY_DSN='.str_replace('dbname=aivisiory_integration_test;','dbname=aivisiory_integration_restore_test;',$dsn));
  $files=array_map('basename',glob(__DIR__.'/../../sql/[0-9][0-9][0-9]_*.sql'));
- $numbers=array_map(static fn($file)=>(int)substr($file,0,3),$files);
- if($numbers!==array_values(array_diff(range(1,max(60,...$numbers)),range(33,38))))throw new RuntimeException('MIGRATION_SEQUENCE');
+
+ if(!MigrationInventory::matches($files))throw new RuntimeException('MIGRATION_SEQUENCE');
  foreach(['clean-apply'=>'--apply','repeat'=>'--apply','status'=>'--status'] as $name=>$arg){
   $cmd=escapeshellarg(PHP_BINARY).' '.escapeshellarg(__DIR__.'/../../scripts/migrate.php').' '.$arg;
   $lines=[];exec($cmd.' 2>&1',$lines,$code);

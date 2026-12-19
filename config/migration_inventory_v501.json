@@ -39,7 +39,22 @@
     "042_project_comparison_reports.sql",
     "043_support_tickets.sql",
     "044_user_notifications.sql",
-    "045_notification_membership_cascade.sql"
+    "045_notification_membership_cascade.sql",
+    "046_large_job_inputs.sql",
+    "047_operator_wallet_actions.sql",
+    "048_batch_imports.sql",
+    "049_project_archive.sql",
+    "050_project_lifecycle_events.sql",
+    "051_data_lifecycle.sql",
+    "052_migration_integrity.sql",
+    "053_import_retention_audit.sql",
+    "054_large_datasets.sql",
+    "055_groq_execution_jobs.sql",
+    "056_groq_provider_request_identity.sql",
+    "057_shared_queue_budget_indexes.sql",
+    "058_admin_archive_indexes.sql",
+    "059_operator_project_access.sql",
+    "060_google_source_consent.sql"
   ],
   "missing_versions_033_038": {
     "state": "ABSENT_NOT_FABRICATED",
