@@ -1,0 +1,357 @@
+{
+    "scope": "Synthetic local regression cases. Not historical evidence.",
+    "cases": {
+        "technical_seo/site_graph": {
+            "input": {
+                "site_graph": {
+                    "root": "https://example.org/",
+                    "observed_at": "2026-11-06T12:00:00Z",
+                    "inventory_complete": false,
+                    "pages": [
+                        {
+                            "url": "https://example.org/"
+                        },
+                        {
+                            "url": "https://example.org/a"
+                        }
+                    ],
+                    "edges": [
+                        {
+                            "from": "https://example.org/",
+                            "to": "https://example.org/a"
+                        },
+                        {
+                            "from": "https://example.org/",
+                            "to": "https://example.org/a"
+                        },
+                        {
+                            "from": "https://example.org/a",
+                            "to": "https://example.org/b"
+                        }
+                    ]
+                }
+            },
+            "expected_paths": {
+                "metrics.reachable_pages": 2
+            },
+            "counterexample_input": {
+                "site_graph": {
+                    "root": "https://example.org/",
+                    "observed_at": "2026-11-06T12:00:00Z",
+                    "inventory_complete": false,
+                    "pages": [
+                        {
+                            "url": "https://example.org/"
+                        },
+                        {
+                            "url": "https://example.org/a"
+                        }
+                    ],
+                    "edges": []
+                }
+            },
+            "counterexample_expected_paths": {
+                "metrics.reachable_pages": 1
+            }
+        },
+        "technical_seo/url_inventory": {
+            "input": {
+                "url_inventory": {
+                    "root": "https://example.org/",
+                    "observed_at": "2026-11-06T12:00:00Z",
+                    "inventory_complete": true,
+                    "records": [
+                        {
+                            "url": "https://example.org/a"
+                        },
+                        {
+                            "url": "https://example.org/a"
+                        },
+                        {
+                            "url": "https://example.org/b"
+                        },
+                        {
+                            "url": "https://example.org/b"
+                        }
+                    ]
+                }
+            },
+            "expected_paths": {
+                "metrics.observed_duplicate_occurrences": 2
+            },
+            "counterexample_input": {
+                "url_inventory": {
+                    "root": "https://example.org/",
+                    "observed_at": "2026-11-06T12:00:00Z",
+                    "inventory_complete": true,
+                    "records": [
+                        {
+                            "url": "https://example.org/a"
+                        }
+                    ]
+                }
+            },
+            "counterexample_expected_paths": {
+                "metrics.observed_duplicate_occurrences": 0
+            }
+        },
+        "keyword_recommendations/url_topic": {
+            "input": {
+                "topic": "brake parts"
+            },
+            "expected_paths": {
+                "detail.topic": "brake parts"
+            },
+            "counterexample_input": {
+                "topic": "engine oil"
+            },
+            "counterexample_expected_paths": {
+                "detail.topic": "engine oil"
+            }
+        },
+        "keyword_research/canonical_feature": {
+            "input": {
+                "start": "2026-10-01",
+                "end": "2026-10-26",
+                "rows": [
+                    {
+                        "keyword": "brake parts",
+                        "volume": 100,
+                        "difficulty": 20,
+                        "intent": "commercial",
+                        "target_url": "https://example.org/page"
+                    },
+                    {
+                        "keyword": "brake parts online",
+                        "volume": 50,
+                        "difficulty": null,
+                        "intent": "transactional"
+                    }
+                ]
+            },
+            "expected_paths": {
+                "metrics.keywords": 2
+            },
+            "counterexample_input": {
+                "start": "2026-10-01",
+                "end": "2026-10-26",
+                "rows": [
+                    {
+                        "keyword": "brake parts",
+                        "volume": 100,
+                        "difficulty": 20,
+                        "intent": "commercial",
+                        "target_url": "https://example.org/page"
+                    }
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.keywords": 1
+            }
+        },
+        "search_intent/html": {
+            "input": {
+                "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>",
+                "query": "Page title"
+            },
+            "expected_paths": {
+                "metrics.title_coverage_percent": 100
+            },
+            "counterexample_input": {
+                "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>",
+                "query": "unrelated"
+            },
+            "counterexample_expected_paths": {
+                "metrics.title_coverage_percent": 0
+            }
+        },
+        "cannibalization/canonical_feature": {
+            "input": {
+                "start": "2026-10-01",
+                "end": "2026-10-26",
+                "rows": [
+                    {
+                        "date": "2026-10-20",
+                        "query": "brake parts",
+                        "url": "https://example.org/page",
+                        "clicks": 2,
+                        "impressions": 100,
+                        "position": 8
+                    },
+                    {
+                        "date": "2026-10-20",
+                        "query": "brake parts",
+                        "url": "https://example.org/other",
+                        "clicks": 1,
+                        "impressions": 50,
+                        "position": 12
+                    }
+                ]
+            },
+            "expected_paths": {
+                "metrics.queries_with_multiple_pages": 1
+            },
+            "counterexample_input": {
+                "start": "2026-10-01",
+                "end": "2026-10-26",
+                "rows": [
+                    {
+                        "date": "2026-10-20",
+                        "query": "brake parts",
+                        "url": "https://example.org/page",
+                        "clicks": 2,
+                        "impressions": 100,
+                        "position": 8
+                    }
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.queries_with_multiple_pages": 0
+            }
+        },
+        "cannibalization/native_envelope": {
+            "input": {
+                "provider": "google_gsc",
+                "period": {
+                    "start": "2026-10-01",
+                    "end": "2026-10-31"
+                },
+                "request_context": {
+                    "property": "sc-domain:example.org",
+                    "timezone": "America/Los_Angeles",
+                    "dimensions": [
+                        "query",
+                        "page",
+                        "date"
+                    ],
+                    "filters": [],
+                    "sampled": false,
+                    "complete": true
+                },
+                "response": {
+                    "rows": [
+                        {
+                            "keys": [
+                                "parts",
+                                "https://example.org/a",
+                                "2026-10-20"
+                            ],
+                            "clicks": 2,
+                            "impressions": 100,
+                            "position": 4
+                        },
+                        {
+                            "keys": [
+                                "parts",
+                                "https://example.org/b",
+                                "2026-10-20"
+                            ],
+                            "clicks": 2,
+                            "impressions": 100,
+                            "position": 4
+                        }
+                    ]
+                }
+            },
+            "expected_paths": {
+                "metrics.queries_with_multiple_pages": 1
+            },
+            "counterexample_input": {
+                "provider": "google_gsc",
+                "period": {
+                    "start": "2026-10-01",
+                    "end": "2026-10-31"
+                },
+                "request_context": {
+                    "property": "sc-domain:example.org",
+                    "timezone": "America/Los_Angeles",
+                    "dimensions": [
+                        "query",
+                        "page",
+                        "date"
+                    ],
+                    "filters": [],
+                    "sampled": false,
+                    "complete": true
+                },
+                "response": {
+                    "rows": [
+                        {
+                            "keys": [
+                                "parts",
+                                "https://example.org/a",
+                                "2026-10-20"
+                            ],
+                            "clicks": 2,
+                            "impressions": 100,
+                            "position": 4
+                        }
+                    ]
+                }
+            },
+            "counterexample_expected_paths": {
+                "metrics.queries_with_multiple_pages": 0
+            }
+        },
+        "cannibalization/csv_envelope": {
+            "input": {
+                "_csv": "Date,Query,Page,Clicks,Impressions,Position\n2026-10-20,parts,https://example.org/a,2,100,4\n2026-10-20,parts,https://example.org/b,1,40,8\n",
+                "_csv_context": []
+            },
+            "expected_paths": {
+                "metrics.queries_with_multiple_pages": 1
+            },
+            "counterexample_input": {
+                "_csv": "Date,Query,Page,Clicks,Impressions,Position\n2026-10-20,parts,https://example.org/a,2,100,4\n",
+                "_csv_context": []
+            },
+            "counterexample_expected_paths": {
+                "metrics.queries_with_multiple_pages": 0
+            }
+        },
+        "monitoring/schedule": {
+            "input": {
+                "schedule": {
+                    "rule_key": "check32",
+                    "source_service": "gsc",
+                    "interval_seconds": 60
+                },
+                "rules": [
+                    {
+                        "id": "low-clicks",
+                        "metric": "clicks",
+                        "operator": "lt",
+                        "threshold": 20
+                    }
+                ]
+            },
+            "expected_paths": {
+                "metrics.configured_rules": 1
+            },
+            "counterexample_input": {
+                "schedule": {
+                    "rule_key": "check32",
+                    "source_service": "gsc",
+                    "interval_seconds": 60
+                },
+                "rules": [
+                    {
+                        "id": "low-clicks",
+                        "metric": "clicks",
+                        "operator": "lt",
+                        "threshold": 20
+                    },
+                    {
+                        "id": "high-clicks",
+                        "metric": "clicks",
+                        "operator": "gt",
+                        "threshold": 100
+                    }
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.configured_rules": 2
+            }
+        }
+    }
+}

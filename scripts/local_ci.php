@@ -184,13 +184,15 @@ try {
         disposableMysql($dir,$server,$profile==='google');
         if ($profile==='pilot-store') {
             require_once 'tests/support/P2ServiceFixture_20261109.php';
-            putenv('AIVISIORY_P2_MODES='.implode(',',P2ServiceFixture::PILOT_MODES));
+            $manifest=json_decode(file_get_contents('config/service_input_modes_20261106.json'),true,64,JSON_THROW_ON_ERROR);
+            $expected=P2ServiceFixture::selectedModes($manifest,null);
+            putenv('AIVISIORY_P2_MODES');
             launchLocal(['php',"-d","sys_temp_dir=$dir","tests/service_p2_store_20261109.php","--local"],$log);
             $files=glob("$dir/p2-*/store.json");
             if(count($files)!==1)throw new RuntimeException('Missing pilot storage result');
             $report=json_decode(file_get_contents($files[0]),true,64,JSON_THROW_ON_ERROR);
-            if ($report['status']!=='PASS'||$report['failures']!==[]||$report['selected_modes']!==P2ServiceFixture::PILOT_MODES||
-                count($report['modes'])!==count(P2ServiceFixture::PILOT_MODES)||preg_match('/Warning:|Notice:|Fatal error:/',file_get_contents($log)))
+            if ($report['status']!=='PASS'||$report['failures']!==[]||$report['selected_modes']!==$expected||
+                count($report['modes'])!==count($expected)||preg_match('/Warning:|Notice:|Fatal error:/',file_get_contents($log)))
                 throw new RuntimeException('Incomplete pilot storage tests');
         } elseif ($profile==='wallet') {
             foreach (["wallet_integrity_v144","wallet_integrity_hardening_v145","wallet_audit_strict_v260","wallet_ledger_order","wallet_reservation_v137","wallet_settlement_v140"] as $test)

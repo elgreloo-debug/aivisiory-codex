@@ -71,6 +71,9 @@ def execute(file, directory):
 batches = {}
 with tempfile.TemporaryDirectory() as directory:
     for file in sorted((root/'tests').glob('*.php')):
+        if file.name=='service_p2_store_20261109.php' and os.getenv('AIVISIORY_P2_INTEGRATION_STAGE')=='YES':
+            print('Scheduled separately with disposable MySQL:', file.name)
+            continue
         try:
             run = execute(file, pathlib.Path(directory))
         except subprocess.TimeoutExpired as error:

@@ -5,9 +5,13 @@ r=pathlib.Path(__file__).resolve().parents[1];out=r/'verification/v513/final';ou
 original={p:p.read_bytes() for parent in ['verification','audit'] for p in (r/parent).rglob('*') if p.is_file() and 'verification/v513/' not in str(p) and p.suffix not in ['.pyc']}
 env=os.environ.copy();env['AIVISIORY_AUDIT_DIR']='verification/v513/final';env['AIVISIORY_PHP_TEST_REPORT']='verification/v513/php-tests-final.json';results=[]
 commands=[['python3','scripts/run_php_unit_with_environment_report.py'],['python3','scripts/offline_gate_v453.py'],['php','scripts/mysql_only_gate_v176.php'],['python3','scripts/integration_gate_v453.py'],['php','tests/integration/factor_persistence_v513.php'],['php','tests/integration/schema_audit_v513.php'],['php','tests/integration/migration_recovery_v513.php']]
+# Run the saved-report matrix with the integration database, never in the DSN-free phase.
+commands.append(['php','tests/service_p2_store_20261109.php','--local'])
 try:
  for i,cmd in enumerate(commands):
   e=env.copy()
+  e.pop('AIVISIORY_P2_MODES',None)
+  if i==0: e['AIVISIORY_P2_INTEGRATION_STAGE']='YES'
   if i<2:
    for k in ['AIVISIORY_DSN','AIVISIORY_DB_USER','AIVISIORY_DB_PASSWORD']:e.pop(k,None)
   start=time.monotonic();p=subprocess.run(cmd,cwd=r,env=e,capture_output=True,text=True,timeout=900)

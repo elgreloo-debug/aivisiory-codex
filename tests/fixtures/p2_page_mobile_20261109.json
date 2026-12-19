@@ -1,0 +1,55 @@
+{
+    "scope": "Synthetic saved-mode HTML checks only, not historical evidence",
+    "cases": {
+        "page_seo": {
+            "input": {
+                "url": "https://large.example/a",
+                "html": "<html><head><title>Local example</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"robots\" content=\"index\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Example\"}</script></head><body><h1>Example</h1><h2>Products</h2><img src=\"/x.png\" alt=\"Example\"><a href=\"/a\">Local link</a></body></html>"
+            },
+            "expected_paths": {
+                "detail.diagnostics.checks.@MISSING_TITLE.status": "PASS"
+            },
+            "counterexample_input": {
+                "url": "https://large.example/a",
+                "html": "<html><head><meta name=\"robots\" content=\"noindex\"><script type=\"application/ld+json\">{bad}</script></head><body><h1>First</h1><h1>Second</h1><h4>Products</h4><img src=\"/x.png\"><a href=\"/a\"></a></body></html>"
+            },
+            "counterexample_expected_paths": {
+                "detail.diagnostics.checks.@MISSING_TITLE.status": "ISSUE"
+            }
+        },
+        "mobile/html": {
+            "input": {
+                "url": "https://large.example/a",
+                "html": "<html><head><title>Local example</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"robots\" content=\"index\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Example\"}</script></head><body><h1>Example</h1><h2>Products</h2><img src=\"/x.png\" alt=\"Example\"><a href=\"/a\">Local link</a></body></html>"
+            },
+            "expected_paths": {
+                "detail.diagnostics.checks.@MISSING_VIEWPORT.status": "PASS"
+            },
+            "counterexample_input": {
+                "url": "https://large.example/a",
+                "html": "<html><head><meta name=\"robots\" content=\"noindex\"><script type=\"application/ld+json\">{bad}</script></head><body><h1>First</h1><h1>Second</h1><h4>Products</h4><img src=\"/x.png\"><a href=\"/a\"></a></body></html>"
+            },
+            "counterexample_expected_paths": {
+                "detail.diagnostics.checks.@MISSING_VIEWPORT.status": "ISSUE"
+            }
+        },
+        "mobile/observations": {
+            "input": {
+                "observed_at": "2026-10-02T12:00:00Z",
+                "viewport_width": 390,
+                "content_width": 391
+            },
+            "expected_paths": {
+                "metrics.horizontal_overflow": true
+            },
+            "counterexample_input": {
+                "observed_at": "2026-10-02T12:00:00Z",
+                "viewport_width": 390,
+                "content_width": 390
+            },
+            "counterexample_expected_paths": {
+                "metrics.horizontal_overflow": false
+            }
+        }
+    }
+}

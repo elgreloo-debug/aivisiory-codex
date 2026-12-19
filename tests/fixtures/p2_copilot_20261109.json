@@ -1,0 +1,100 @@
+{
+    "scope": "Synthetic local regression cases. Not historical evidence.",
+    "cases": {
+        "seo_copilot/priorities": {
+            "input": {
+                "intent": "priorities"
+            },
+            "expected_paths": {
+                "status": "PARTIAL",
+                "metrics.referenced_actions": 3
+            },
+            "counterexample_input": {
+                "intent": "freeform"
+            },
+            "counterexample_expected_paths": {
+                "status": "NEEDS_CONNECTION"
+            },
+            "saved_producer": {
+                "service": "page_seo",
+                "input": {
+                    "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>"
+                },
+                "expected_paths": {
+                    "detail.diagnostics.checks.@MISSING_TITLE.status": "PASS"
+                }
+            }
+        },
+        "seo_copilot/critical": {
+            "input": {
+                "intent": "critical"
+            },
+            "expected_paths": {
+                "status": "PARTIAL",
+                "metrics.referenced_actions": 0
+            },
+            "counterexample_input": {
+                "intent": "freeform"
+            },
+            "counterexample_expected_paths": {
+                "status": "NEEDS_CONNECTION"
+            },
+            "saved_producer": {
+                "service": "page_seo",
+                "input": {
+                    "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>"
+                },
+                "expected_paths": {
+                    "detail.diagnostics.checks.@MISSING_TITLE.status": "PASS"
+                }
+            }
+        },
+        "seo_copilot/summary": {
+            "input": {
+                "intent": "summary"
+            },
+            "expected_paths": {
+                "status": "PARTIAL",
+                "metrics.referenced_actions": 3
+            },
+            "counterexample_input": {
+                "intent": "freeform"
+            },
+            "counterexample_expected_paths": {
+                "status": "NEEDS_CONNECTION"
+            },
+            "saved_producer": {
+                "service": "page_seo",
+                "input": {
+                    "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>"
+                },
+                "expected_paths": {
+                    "detail.diagnostics.checks.@MISSING_TITLE.status": "PASS"
+                }
+            }
+        },
+        "seo_copilot/freeform": {
+            "input": {
+                "intent": "freeform"
+            },
+            "expected_paths": {
+                "status": "NEEDS_CONNECTION"
+            },
+            "counterexample_input": {
+                "intent": "summary"
+            },
+            "counterexample_expected_paths": {
+                "status": "PARTIAL"
+            },
+            "saved_producer": {
+                "service": "page_seo",
+                "input": {
+                    "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>"
+                },
+                "expected_paths": {
+                    "detail.diagnostics.checks.@MISSING_TITLE.status": "PASS"
+                }
+            }
+        }
+    }
+}

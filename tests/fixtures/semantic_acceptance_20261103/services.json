@@ -1,0 +1,648 @@
+{
+    "scope": "Synthetic local regression cases. Not historical evidence.",
+    "cases": {
+        "technical_seo": {
+            "input": {
+                "url": "https://large.example/a",
+                "html": "<html><head><title>Local example</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"robots\" content=\"index\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Example\"}</script></head><body><h1>Example</h1><h2>Products</h2><img src=\"/x.png\" alt=\"Example\"><a href=\"/a\">Local link</a></body></html>"
+            },
+            "expected_paths": {
+                "detail.diagnostics.checks.@NOINDEX_META.status": "PASS"
+            },
+            "counterexample_input": {
+                "url": "https://large.example/a",
+                "html": "<html><head><meta name=\"robots\" content=\"noindex\"><script type=\"application/ld+json\">{bad}</script></head><body><h1>First</h1><h1>Second</h1><h4>Products</h4><img src=\"/x.png\"><a href=\"/a\"></a></body></html>"
+            },
+            "counterexample_expected_paths": {
+                "detail.diagnostics.checks.@NOINDEX_META.status": "ISSUE"
+            }
+        },
+        "metadata": {
+            "input": {
+                "url": "https://large.example/a",
+                "html": "<html><head><title>Local example</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"robots\" content=\"index\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Example\"}</script></head><body><h1>Example</h1><h2>Products</h2><img src=\"/x.png\" alt=\"Example\"><a href=\"/a\">Local link</a></body></html>"
+            },
+            "expected_paths": {
+                "detail.diagnostics.checks.@DUPLICATE_TITLE.status": "PASS"
+            },
+            "counterexample_input": {
+                "url": "https://large.example/a",
+                "html": "<html><head><title>Local example</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"robots\" content=\"index\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Example\"}</script><title>Duplicate</title></head><body><h1>Example</h1><h2>Products</h2><img src=\"/x.png\" alt=\"Example\"><a href=\"/a\">Local link</a></body></html>"
+            },
+            "counterexample_expected_paths": {
+                "detail.diagnostics.checks.@DUPLICATE_TITLE.status": "ISSUE"
+            }
+        },
+        "content": {
+            "input": {
+                "url": "https://large.example/a",
+                "html": "<html><head><title>Local example</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"robots\" content=\"index\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Example\"}</script></head><body><h1>Example</h1><h2>Products</h2><img src=\"/x.png\" alt=\"Example\"><a href=\"/a\">Local link</a></body></html>"
+            },
+            "expected_paths": {
+                "detail.diagnostics.checks.@H1_COUNT.status": "PASS"
+            },
+            "counterexample_input": {
+                "url": "https://large.example/a",
+                "html": "<html><head><meta name=\"robots\" content=\"noindex\"><script type=\"application/ld+json\">{bad}</script></head><body><h1>First</h1><h1>Second</h1><h4>Products</h4><img src=\"/x.png\"><a href=\"/a\"></a></body></html>"
+            },
+            "counterexample_expected_paths": {
+                "detail.diagnostics.checks.@H1_COUNT.status": "REVIEW",
+                "detail.diagnostics.checks.@H1_COUNT.evidence.h1_count": 2
+            }
+        },
+        "geo_readiness": {
+            "input": {
+                "url": "https://large.example/a",
+                "html": "<html><head><title>Local example</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"robots\" content=\"index\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Example\"}</script></head><body><h1>Example</h1><h2>Products</h2><img src=\"/x.png\" alt=\"Example\"><a href=\"/a\">Local link</a></body></html>"
+            },
+            "expected_paths": {
+                "detail.diagnostics.checks.@HEADING_STRUCTURE.status": "PASS"
+            },
+            "counterexample_input": {
+                "url": "https://large.example/a",
+                "html": "<html><head><meta name=\"robots\" content=\"noindex\"><script type=\"application/ld+json\">{bad}</script></head><body><h1>First</h1><h1>Second</h1><h4>Products</h4><img src=\"/x.png\"><a href=\"/a\"></a></body></html>"
+            },
+            "counterexample_expected_paths": {
+                "detail.diagnostics.checks.@HEADING_STRUCTURE.status": "ISSUE"
+            }
+        },
+        "schema": {
+            "input": {
+                "url": "https://large.example/a",
+                "html": "<html><head><title>Local example</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"robots\" content=\"index\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Example\"}</script></head><body><h1>Example</h1><h2>Products</h2><img src=\"/x.png\" alt=\"Example\"><a href=\"/a\">Local link</a></body></html>"
+            },
+            "expected_paths": {
+                "detail.diagnostics.checks.@SCHEMA_SYNTAX.status": "PASS"
+            },
+            "counterexample_input": {
+                "url": "https://large.example/a",
+                "html": "<html><head><meta name=\"robots\" content=\"noindex\"><script type=\"application/ld+json\">{bad}</script></head><body><h1>First</h1><h1>Second</h1><h4>Products</h4><img src=\"/x.png\"><a href=\"/a\"></a></body></html>"
+            },
+            "counterexample_expected_paths": {
+                "detail.diagnostics.checks.@SCHEMA_SYNTAX.status": "ISSUE"
+            }
+        },
+        "images": {
+            "input": {
+                "url": "https://large.example/a",
+                "html": "<html><head><title>Local example</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"robots\" content=\"index\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Example\"}</script></head><body><h1>Example</h1><h2>Products</h2><img src=\"/x.png\" alt=\"Example\"><a href=\"/a\">Local link</a></body></html>"
+            },
+            "expected_paths": {
+                "detail.diagnostics.checks.@MISSING_ALT_ATTRIBUTE.status": "PASS"
+            },
+            "counterexample_input": {
+                "url": "https://large.example/a",
+                "html": "<html><head><meta name=\"robots\" content=\"noindex\"><script type=\"application/ld+json\">{bad}</script></head><body><h1>First</h1><h1>Second</h1><h4>Products</h4><img src=\"/x.png\"><a href=\"/a\"></a></body></html>"
+            },
+            "counterexample_expected_paths": {
+                "detail.diagnostics.checks.@MISSING_ALT_ATTRIBUTE.status": "ISSUE"
+            }
+        },
+        "internal_links": {
+            "input": {
+                "url": "https://large.example/a",
+                "html": "<html><head><title>Local example</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"robots\" content=\"index\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Example\"}</script></head><body><h1>Example</h1><h2>Products</h2><img src=\"/x.png\" alt=\"Example\"><a href=\"/a\">Local link</a></body></html>"
+            },
+            "expected_paths": {
+                "detail.diagnostics.checks.@EMPTY_ANCHORS.status": "PASS"
+            },
+            "counterexample_input": {
+                "url": "https://large.example/a",
+                "html": "<html><head><meta name=\"robots\" content=\"noindex\"><script type=\"application/ld+json\">{bad}</script></head><body><h1>First</h1><h1>Second</h1><h4>Products</h4><img src=\"/x.png\"><a href=\"#\">Example</a></body></html>"
+            },
+            "counterexample_expected_paths": {
+                "detail.diagnostics.checks.@EMPTY_ANCHORS.status": "ISSUE",
+                "detail.diagnostics.checks.@EMPTY_ANCHORS.evidence.empty_targets": 1
+            }
+        },
+        "rank_tracking": {
+            "input": {
+                "observed_at": "2026-10-02T12:00:00Z",
+                "keyword": "seo audit",
+                "location": "Kyiv",
+                "rows": [
+                    {
+                        "url": "https://example.org/a",
+                        "position": 4
+                    }
+                ]
+            },
+            "expected_paths": {
+                "metrics.observations": 1
+            },
+            "counterexample_input": {
+                "observed_at": "2026-10-02T12:00:00Z",
+                "keyword": "seo audit",
+                "location": "Kyiv",
+                "rows": [
+                    {
+                        "url": "https://example.org/a",
+                        "position": 4
+                    },
+                    {
+                        "url": "https://example.org/b",
+                        "position": 7
+                    }
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.observations": 2
+            }
+        },
+        "backlinks": {
+            "input": {
+                "observed_at": "2026-10-02T12:00:00Z",
+                "target_url": "https://example.org/a",
+                "rows": [
+                    {
+                        "source_url": "https://external.org/a",
+                        "target_url": "https://example.org/a",
+                        "anchor": "example",
+                        "nofollow": false
+                    }
+                ]
+            },
+            "expected_paths": {
+                "metrics.referring_domains": 1
+            },
+            "counterexample_input": {
+                "observed_at": "2026-10-02T12:00:00Z",
+                "target_url": "https://example.org/a",
+                "rows": [
+                    {
+                        "source_url": "https://external.org/a",
+                        "target_url": "https://example.org/a",
+                        "anchor": "example",
+                        "nofollow": false
+                    },
+                    {
+                        "source_url": "https://second.example/b",
+                        "target_url": "https://example.org/a",
+                        "anchor": "another",
+                        "nofollow": true
+                    }
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.referring_domains": 2
+            }
+        },
+        "keyword_recommendations": {
+            "input": {
+                "start": "2026-10-01",
+                "end": "2026-10-07",
+                "rows": [
+                    {
+                        "keyword": "seo audit",
+                        "volume": 120,
+                        "difficulty": 32,
+                        "intent": "informational"
+                    }
+                ]
+            },
+            "expected_paths": {
+                "metrics.keywords": 1
+            },
+            "counterexample_input": {
+                "start": "2026-10-01",
+                "end": "2026-10-07",
+                "rows": [
+                    {
+                        "keyword": "seo audit",
+                        "volume": 120,
+                        "difficulty": 32,
+                        "intent": "informational"
+                    },
+                    {
+                        "keyword": "local analysis",
+                        "volume": 10,
+                        "difficulty": 20,
+                        "intent": "informational"
+                    }
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.keywords": 2
+            }
+        },
+        "competitor_analysis": {
+            "input": {
+                "start": "2026-10-01",
+                "end": "2026-10-07",
+                "pages": [
+                    {
+                        "url": "https://large.example/a",
+                        "keywords": [
+                            "seo"
+                        ]
+                    },
+                    {
+                        "url": "https://example.org/b",
+                        "keywords": [
+                            "seo",
+                            "audit"
+                        ]
+                    }
+                ]
+            },
+            "expected_paths": {
+                "metrics.missing_terms": 1
+            },
+            "counterexample_input": {
+                "start": "2026-10-01",
+                "end": "2026-10-07",
+                "pages": [
+                    {
+                        "url": "https://large.example/a",
+                        "keywords": [
+                            "seo",
+                            "audit"
+                        ]
+                    },
+                    {
+                        "url": "https://example.org/b",
+                        "keywords": [
+                            "seo",
+                            "audit"
+                        ]
+                    }
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.missing_terms": 0
+            }
+        },
+        "content_gaps": {
+            "input": {
+                "start": "2026-10-01",
+                "end": "2026-10-07",
+                "pages": [
+                    {
+                        "url": "https://large.example/a",
+                        "keywords": [
+                            "seo"
+                        ]
+                    },
+                    {
+                        "url": "https://example.org/b",
+                        "keywords": [
+                            "seo",
+                            "audit"
+                        ]
+                    }
+                ]
+            },
+            "expected_paths": {
+                "metrics.missing_terms": 1
+            },
+            "counterexample_input": {
+                "start": "2026-10-01",
+                "end": "2026-10-07",
+                "pages": [
+                    {
+                        "url": "https://large.example/a",
+                        "keywords": [
+                            "seo",
+                            "audit"
+                        ]
+                    },
+                    {
+                        "url": "https://example.org/b",
+                        "keywords": [
+                            "seo",
+                            "audit"
+                        ]
+                    }
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.missing_terms": 0
+            }
+        },
+        "ai_mentions": {
+            "input": {
+                "entity": "Example Brand",
+                "responses": [
+                    {
+                        "provider": "import",
+                        "model": "sample",
+                        "observed_at": "2026-10-02T12:00:00Z",
+                        "prompt": "example brand",
+                        "answer": "Example Brand is cited.",
+                        "citations": [
+                            "https://example.org/a"
+                        ]
+                    }
+                ]
+            },
+            "expected_paths": {
+                "metrics.entity_matches": 1
+            },
+            "counterexample_input": {
+                "entity": "Example Brand",
+                "responses": [
+                    {
+                        "provider": "import",
+                        "model": "sample",
+                        "observed_at": "2026-10-02T12:00:00Z",
+                        "prompt": "example brand",
+                        "answer": "Other tools are available.",
+                        "citations": [
+                            "https://example.org/a"
+                        ]
+                    }
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.entity_matches": 0
+            }
+        },
+        "search_intent": {
+            "input": {
+                "observed_at": "2026-10-02T12:00:00Z",
+                "provider": "import",
+                "model": "sample",
+                "facts": [
+                    {
+                        "id": "f1",
+                        "observation": "User-provided fact"
+                    }
+                ],
+                "suggestions": [
+                    {
+                        "problem": "Missing information",
+                        "suggested_content": "Provide details",
+                        "fact_ids": [
+                            "f1"
+                        ]
+                    }
+                ]
+            },
+            "expected_paths": {
+                "metrics.reviewable_suggestions": 1
+            },
+            "counterexample_input": {
+                "observed_at": "2026-10-02T12:00:00Z",
+                "provider": "import",
+                "model": "sample",
+                "facts": [
+                    {
+                        "id": "f1",
+                        "observation": "User-provided fact"
+                    }
+                ],
+                "suggestions": [
+                    {
+                        "problem": "Missing information",
+                        "suggested_content": "Provide details",
+                        "fact_ids": [
+                            "f1"
+                        ]
+                    },
+                    {
+                        "problem": "Missing reference",
+                        "suggested_content": "Cite the source",
+                        "fact_ids": [
+                            "f1"
+                        ]
+                    }
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.reviewable_suggestions": 2
+            }
+        },
+        "ai_page_analysis": {
+            "input": {
+                "observed_at": "2026-10-02T12:00:00Z",
+                "provider": "import",
+                "model": "sample",
+                "facts": [
+                    {
+                        "id": "f1",
+                        "observation": "User-provided fact"
+                    }
+                ],
+                "suggestions": [
+                    {
+                        "problem": "Missing information",
+                        "suggested_content": "Provide details",
+                        "fact_ids": [
+                            "f1"
+                        ]
+                    }
+                ]
+            },
+            "expected_paths": {
+                "metrics.reviewable_suggestions": 1
+            },
+            "counterexample_input": {
+                "observed_at": "2026-10-02T12:00:00Z",
+                "provider": "import",
+                "model": "sample",
+                "facts": [
+                    {
+                        "id": "f1",
+                        "observation": "User-provided fact"
+                    }
+                ],
+                "suggestions": [
+                    {
+                        "problem": "Missing information",
+                        "suggested_content": "Provide details",
+                        "fact_ids": [
+                            "f1"
+                        ]
+                    },
+                    {
+                        "problem": "Missing reference",
+                        "suggested_content": "Cite the source",
+                        "fact_ids": [
+                            "f1"
+                        ]
+                    }
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.reviewable_suggestions": 2
+            }
+        },
+        "action_plan": {
+            "input": {
+                "findings": [
+                    {
+                        "code": "MISSING_TITLE",
+                        "severity": "critical"
+                    }
+                ]
+            },
+            "expected_paths": {
+                "metrics.actions_count": 1,
+                "metrics.findings_count": 1
+            },
+            "counterexample_input": {
+                "findings": [
+                    {
+                        "code": "MISSING_TITLE",
+                        "severity": "critical"
+                    },
+                    {
+                        "code": "MISSING_DESCRIPTION",
+                        "severity": "low"
+                    }
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.actions_count": 2,
+                "metrics.findings_count": 2
+            }
+        },
+        "post_fix_impact": {
+            "input": {
+                "baseline": {
+                    "gsc": {
+                        "clicks": 10,
+                        "impressions": 100
+                    },
+                    "ga4": {
+                        "sessions": 20,
+                        "conversions": 2
+                    }
+                },
+                "gsc": {
+                    "clicks": 12,
+                    "impressions": 110
+                },
+                "ga4": {
+                    "sessions": 25,
+                    "conversions": 3
+                }
+            },
+            "expected_paths": {
+                "metrics.gsc.clicks.percent_change": 20
+            },
+            "counterexample_input": {
+                "baseline": {
+                    "gsc": {
+                        "clicks": 10,
+                        "impressions": 100
+                    },
+                    "ga4": {
+                        "sessions": 20,
+                        "conversions": 2
+                    }
+                },
+                "gsc": {
+                    "clicks": 8,
+                    "impressions": 110
+                },
+                "ga4": {
+                    "sessions": 25,
+                    "conversions": 3
+                }
+            },
+            "counterexample_expected_paths": {
+                "metrics.gsc.clicks.percent_change": -20
+            }
+        },
+        "monitoring": {
+            "input": {
+                "observed_at": "2026-10-26T10:00:00Z",
+                "readings": {
+                    "clicks": 10
+                },
+                "rules": [
+                    {
+                        "id": "low-clicks",
+                        "metric": "clicks",
+                        "operator": "lt",
+                        "threshold": 20
+                    }
+                ]
+            },
+            "expected_paths": {
+                "metrics.alerts": 1
+            },
+            "counterexample_input": {
+                "observed_at": "2026-10-26T10:00:00Z",
+                "readings": {
+                    "clicks": 20
+                },
+                "rules": [
+                    {
+                        "id": "low-clicks",
+                        "metric": "clicks",
+                        "operator": "lt",
+                        "threshold": 20
+                    }
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.alerts": 0
+            }
+        },
+        "history": {
+            "input": [],
+            "expected_paths": {
+                "metrics.records": 1
+            },
+            "counterexample_input": [],
+            "counterexample_expected_paths": {
+                "metrics.records": 0
+            },
+            "saved_producer": {
+                "service": "page_seo",
+                "input": {
+                    "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>"
+                },
+                "expected_paths": {
+                    "detail.diagnostics.checks.@MISSING_TITLE.status": "PASS"
+                }
+            }
+        },
+        "fix_verification": {
+            "input": {
+                "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>"
+            },
+            "expected_paths": {
+                "detail.diagnostics.checks.@MISSING_TITLE.status": "PASS"
+            },
+            "counterexample_input": {
+                "html": "<html><body>Missing title</body></html>"
+            },
+            "counterexample_expected_paths": {
+                "detail.diagnostics.checks.@MISSING_TITLE.status": "ISSUE"
+            },
+            "saved_producer": {
+                "service": "page_seo",
+                "input": {
+                    "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>"
+                },
+                "expected_paths": {
+                    "detail.diagnostics.checks.@MISSING_TITLE.status": "PASS"
+                }
+            }
+        },
+        "reports": {
+            "input": {
+                "report_id": 1
+            },
+            "expected_paths": {
+                "metrics.exported_reports": 1
+            },
+            "counterexample_input": {
+                "report_id": 999999999
+            },
+            "counterexample_error": "LOCAL_REPORT_NOT_FOUND",
+            "saved_producer": {
+                "service": "page_seo",
+                "input": {
+                    "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>"
+                },
+                "expected_paths": {
+                    "detail.diagnostics.checks.@MISSING_TITLE.status": "PASS"
+                }
+            }
+        }
+    }
+}

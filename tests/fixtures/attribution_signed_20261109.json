@@ -1,0 +1,197 @@
+{
+    "scope": "Synthetic local regression cases. Not historical evidence.",
+    "cases": {
+        "revenue_attribution/canonical_feature": {
+            "input": {
+                "start": "2026-10-01",
+                "end": "2026-10-26",
+                "currency": "USD",
+                "model": "linear",
+                "orders": [
+                    {
+                        "id": "order1",
+                        "occurred_at": "2026-10-26T10:00:00Z",
+                        "revenue_cents": 101,
+                        "touchpoints": [
+                            {
+                                "id": "t1",
+                                "occurred_at": "2026-10-25T10:00:00Z",
+                                "url": "https://example.org/page",
+                                "channel": "organic_search"
+                            },
+                            {
+                                "id": "t2",
+                                "occurred_at": "2026-10-26T09:00:00Z",
+                                "url": "https://example.org/buy",
+                                "channel": "direct"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "expected_paths": {
+                "metrics.revenue_cents": 101,
+                "detail.allocations.0.channel": "organic_search"
+            },
+            "counterexample_input": {
+                "start": "2026-10-01",
+                "end": "2026-10-26",
+                "currency": "USD",
+                "model": "linear",
+                "orders": [
+                    {
+                        "id": "order1",
+                        "occurred_at": "2026-10-26T10:00:00Z",
+                        "revenue_cents": -101,
+                        "touchpoints": [
+                            {
+                                "id": "t1",
+                                "occurred_at": "2026-10-25T10:00:00Z",
+                                "url": "https://example.org/page",
+                                "channel": "organic_search"
+                            },
+                            {
+                                "id": "t2",
+                                "occurred_at": "2026-10-26T09:00:00Z",
+                                "url": "https://example.org/buy",
+                                "channel": "direct"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.revenue_cents": -101,
+                "detail.allocations.0.revenue_cents": -51
+            }
+        },
+        "revenue_attribution/first_touch": {
+            "input": {
+                "start": "2026-10-01",
+                "end": "2026-10-26",
+                "currency": "USD",
+                "model": "first_touch",
+                "orders": [
+                    {
+                        "id": "order1",
+                        "occurred_at": "2026-10-26T10:00:00Z",
+                        "revenue_cents": 101,
+                        "touchpoints": [
+                            {
+                                "id": "t1",
+                                "occurred_at": "2026-10-25T10:00:00Z",
+                                "url": "https://example.org/page",
+                                "channel": "organic_search"
+                            },
+                            {
+                                "id": "t2",
+                                "occurred_at": "2026-10-26T09:00:00Z",
+                                "url": "https://example.org/buy",
+                                "channel": "direct"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "expected_paths": {
+                "metrics.revenue_cents": 101,
+                "detail.allocations.0.channel": "organic_search"
+            },
+            "counterexample_input": {
+                "start": "2026-10-01",
+                "end": "2026-10-26",
+                "currency": "USD",
+                "model": "first_touch",
+                "orders": [
+                    {
+                        "id": "order1",
+                        "occurred_at": "2026-10-26T10:00:00Z",
+                        "revenue_cents": -101,
+                        "touchpoints": [
+                            {
+                                "id": "t1",
+                                "occurred_at": "2026-10-25T10:00:00Z",
+                                "url": "https://example.org/page",
+                                "channel": "organic_search"
+                            },
+                            {
+                                "id": "t2",
+                                "occurred_at": "2026-10-26T09:00:00Z",
+                                "url": "https://example.org/buy",
+                                "channel": "direct"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.revenue_cents": -101,
+                "detail.allocations.0.revenue_cents": -101
+            }
+        },
+        "revenue_attribution/last_touch": {
+            "input": {
+                "start": "2026-10-01",
+                "end": "2026-10-26",
+                "currency": "USD",
+                "model": "last_touch",
+                "orders": [
+                    {
+                        "id": "order1",
+                        "occurred_at": "2026-10-26T10:00:00Z",
+                        "revenue_cents": 101,
+                        "touchpoints": [
+                            {
+                                "id": "t1",
+                                "occurred_at": "2026-10-25T10:00:00Z",
+                                "url": "https://example.org/page",
+                                "channel": "organic_search"
+                            },
+                            {
+                                "id": "t2",
+                                "occurred_at": "2026-10-26T09:00:00Z",
+                                "url": "https://example.org/buy",
+                                "channel": "direct"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "expected_paths": {
+                "metrics.revenue_cents": 101,
+                "detail.allocations.0.channel": "direct"
+            },
+            "counterexample_input": {
+                "start": "2026-10-01",
+                "end": "2026-10-26",
+                "currency": "USD",
+                "model": "last_touch",
+                "orders": [
+                    {
+                        "id": "order1",
+                        "occurred_at": "2026-10-26T10:00:00Z",
+                        "revenue_cents": -101,
+                        "touchpoints": [
+                            {
+                                "id": "t1",
+                                "occurred_at": "2026-10-25T10:00:00Z",
+                                "url": "https://example.org/page",
+                                "channel": "organic_search"
+                            },
+                            {
+                                "id": "t2",
+                                "occurred_at": "2026-10-26T09:00:00Z",
+                                "url": "https://example.org/buy",
+                                "channel": "direct"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.revenue_cents": -101,
+                "detail.allocations.0.revenue_cents": -101
+            }
+        }
+    }
+}
