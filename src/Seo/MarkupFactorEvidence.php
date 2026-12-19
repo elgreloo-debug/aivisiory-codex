@@ -71,8 +71,8 @@ final class MarkupFactorEvidence {
    'Reference counts only; execution cost, bundle size, long tasks, errors and behavior were not measured.');
   $legacyFormats=$markupAvailable?$n($markup,'legacy_image_format_count'):null;
   $add('C11',$legacyFormats===null?'NOT_MEASURED':($legacyFormats>0?'NEEDS_REVIEW':'OBSERVED'),
-   ['bmp_or_tiff_references'=>$legacyFormats,'webp_src_references'=>$markupAvailable?$n($markup,'webp_src_count'):null,'avif_src_references'=>$markupAvailable?$n($markup,'avif_src_count'):null,'modern_picture_type_declarations'=>$markupAvailable?$n($markup,'modern_picture_type_count'):null],
-   'Supplied src extensions and picture source MIME declarations only; no content negotiation, full srcset parsing, actual media type, bytes, compression or visual quality verification.');
+   ['modern_srcset_count'=>$markupAvailable?$n($markup,'modern_srcset_count'):null,'bmp_or_tiff_references'=>$legacyFormats,'webp_src_references'=>$markupAvailable?$n($markup,'webp_src_count'):null,'avif_src_references'=>$markupAvailable?$n($markup,'avif_src_count'):null,'modern_picture_type_declarations'=>$markupAvailable?$n($markup,'modern_picture_type_count'):null],
+   'Supplied src extensions, simple srcset candidates and picture MIME declarations only; no content negotiation, full srcset parsing, actual media type, bytes, compression or visual quality verification.');
   $lazy=$n($images,'lazy_loaded');
   $add('C12',$imageTotal===null||$lazy===null?'NOT_MEASURED':($imageTotal===0?'NOT_MEASURED':'OBSERVED'),
    ['image_count'=>$imageTotal,'lazy_loading_attribute_count'=>$lazy],
@@ -81,8 +81,8 @@ final class MarkupFactorEvidence {
   $add('C16',$htmlBytes===null?'NOT_MEASURED':'OBSERVED',['supplied_html_bytes'=>$htmlBytes],
    'Supplied document bytes only; transferred/compressed HTML, CSS, JavaScript, images and total page weight are not measured.');
   $thirdParty=$markupAvailable?$n($markup,'third_party_script_count'):null;
-  $add('C19',$thirdParty===null?'NOT_MEASURED':($thirdParty>0?'NEEDS_REVIEW':'OBSERVED'),
-   ['third_party_script_references'=>$thirdParty],
+  $add('C19',$thirdParty===null?'NOT_MEASURED':($thirdParty>0||($markup['unresolved_script_count']??0)>0?'NEEDS_REVIEW':'OBSERVED'),
+   ['unresolved_script_count'=>$markupAvailable?$n($markup,'unresolved_script_count'):null,'third_party_script_references'=>$thirdParty],
    'Host comparison for script URLs in supplied HTML only; privacy, runtime calls, dependencies and actual third-party behavior were not reviewed.');
   $requestRefs=$markupAvailable?$n($markup,'resource_reference_count'):null;
   $add('C20',$requestRefs===null?'NOT_MEASURED':'OBSERVED',['selected_resource_url_references_in_markup'=>$requestRefs],

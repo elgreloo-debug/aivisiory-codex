@@ -33,6 +33,20 @@ final class PdfEvidenceLabels {
  }
 
  private const FIELDS=[
+   'modern_srcset_count'=>["WebP/AVIF candidates","Варианты WebP/AVIF","Варіанти WebP/AVIF"],
+   'webp_src_references'=>["WebP images","Изображения WebP","Зображення WebP"],
+   'avif_src_references'=>["AVIF images","Изображения AVIF","Зображення AVIF"],
+   'bmp_or_tiff_references'=>["BMP/TIFF images","Изображения BMP/TIFF","Зображення BMP/TIFF"],
+   'modern_picture_type_declarations'=>["Modern picture formats","Современные форматы picture","Сучасні формати picture"],
+   'lazy_loading_attribute_count'=>["Lazy images","С отложенной загрузкой","З відкладеним завантаженням"],
+   'unresolved_script_count'=>["Unresolved scripts","Не разобрано адресов скриптов","Нерозпізнані адреси скриптів"],
+   'third_party_script_references'=>["Scripts on other hosts","Скрипты на других хостах","Скрипти на інших хостах"],
+   'net_html_bytes'=>["HTML bytes","HTML в байтах","HTML у байтах"],
+   'net_css_bytes'=>["CSS bytes","CSS в байтах","CSS у байтах"],
+   'net_js_bytes'=>["JavaScript bytes","JavaScript в байтах","JavaScript у байтах"],
+   'net_code_bytes'=>["Combined bytes","Всего байт кода","Усього байтів коду"],
+   'net_requests'=>["Logged requests","Запросов в журнале","Запитів у журналі"],
+   'net_failures'=>["Failed requests","Ошибки запросов","Помилки запитів"],
   'reference_rows'=>['Reference rows','Строк для сверки','Рядків для звірки'],
   'seller_conflicts'=>['Conflicting seller pages','Расхождения по продавцу','Розбіжності щодо продавця'],
   'unknown_pairs'=>['Unknown pairs','Неизвестные пары','Невідомі пари'],

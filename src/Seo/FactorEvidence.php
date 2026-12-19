@@ -7,8 +7,8 @@ require_once __DIR__.'/ModifiedDateEvidence.php';require_once __DIR__.'/Declarat
  * No Google ranking, uniqueness, page speed or live target claims.
  */
 final class FactorEvidence {
- public const VERSION='factor-evidence-20261110-dates';
- public const WORKBENCH_PAGE_FACTORS=['D18','A22','B19','D05','D06','G09','G14','G15','G16','G18','D07','H10','D08','D09','E03','E04','E17','H02','H05','H18','B18','I01','I06','I07','N10','A03','A07','A10','A12','A11','A13','A23','N15','N11','A24','A28','G27','H16','I05','A27','E01'];
+ public const VERSION='factor-evidence-20261219-resources';
+ public const WORKBENCH_PAGE_FACTORS=['C11','C12','C19','D18','A22','B19','D05','D06','G09','G14','G15','G16','G18','D07','H10','D08','D09','E03','E04','E17','H02','H05','H18','B18','I01','I06','I07','N10','A03','A07','A10','A12','A11','A13','A23','N15','N11','A24','A28','G27','H16','I05','A27','E01'];
  public static function fromSignals(array $signals):array {
   if(($signals['source']??null)!=='HTML_ONLY')throw new \InvalidArgumentException('HTML_EVIDENCE_REQUIRED');
   $on=self::obj($signals,'on_page');$head=self::obj($signals,'headings');
@@ -235,6 +235,7 @@ final class FactorEvidence {
   $add('A11',$mixed===null?'NOT_MEASURED':($mixed>0?'NEEDS_REVIEW':'OBSERVED'),['http_on_https_candidates'=>$mixed],'Only literal http:// resource references in HTML; browser mixed-content behavior not tested.');
   foreach(MarkupFactorEvidence::fromSignals($signals) as $id=>$observation){
    if(isset($items[$id]))throw new \DomainException('DUPLICATE_HTML_FACTOR_EVIDENCE');
+   if(in_array($id,['C11','C12','C19','D07','D08','D09'],true))$observation['evidence']['measurement_version']='page-elements-20261218';
    $items[$id]=$observation;
   }
   foreach(DeclarationFactorEvidence::fromSignals($signals) as $id=>$observation){if(isset($items[$id]))throw new \DomainException('DUPLICATE_HTML_FACTOR_EVIDENCE');$items[$id]=$observation;}

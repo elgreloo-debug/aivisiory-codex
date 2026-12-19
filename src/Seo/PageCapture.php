@@ -8,7 +8,7 @@ require_once __DIR__.'/RobotsMetaPolicy.php';
 
 /** Compare bounded observations. Never execute client HTML or fetch a URL here. */
 final class PageCapture {
- public const VERSION='page-capture-series-20261219';
+ public const VERSION='page-capture-network-20261219';
  private static function check(bool $ok):void {
   if(!$ok)throw new \InvalidArgumentException('INVALID_HTML_INPUT');
  }
@@ -68,7 +68,7 @@ final class PageCapture {
  }
  public static function analyze(string $url,array $data,array $http,string $lang):array {
   $capture=$data['page_capture'];
-  self::check(is_array($capture)&&!array_diff(array_keys($capture),['url','robots','observations','desktop','mobile','disabled'])&&($capture['url']??null)===$url);
+  self::check(is_array($capture)&&!array_diff(array_keys($capture),['url','network','robots','observations','desktop','mobile','disabled'])&&($capture['url']??null)===$url);
   $raw=self::snapshot($data['html'],$url);
   $views=[];
   foreach(['desktop','mobile','disabled'] as $view){
@@ -142,6 +142,22 @@ final class PageCapture {
     $facts+['robots_denial'=>$policy,'http_failures'=>$denials,'last_http_status'=>is_int($last)?$last:null]);
    $emit('A25',$n<2?null:$changes+$errors+$timeouts,
     $facts+['status_changes'=>$changes,'server_failures'=>$errors]);
+  }
+  if(array_key_exists('network',$capture)){
+   // One sanitized HTTP log. Repeated requests remain separate, even at the same URL.
+   $rows=$capture['network'];
+   self::check(is_array($rows)&&array_is_list($rows)&&count($rows)<=1000);
+   $bytes=['html'=>0,'css'=>0,'js'=>0];
+   $failed=0;
+   foreach($rows as $row){
+    self::check(is_array($row)&&count($row)===3&&in_array($row['type']??null,['html','css','js','other'],true)
+     &&is_int($row['bytes']??null)&&$row['bytes']>=0&&$row['bytes']<=1000000000
+     &&is_int($row['status']??null)&&($row['status']===0||($row['status']>=100&&$row['status']<=599)));
+    if(isset($bytes[$row['type']]))$bytes[$row['type']]+=$row['bytes'];
+    if(!$row['status']||$row['status']>=400)$failed++;
+   }
+   $emit('C16',$rows?0:null,$rows?['net_html_bytes'=>$bytes['html'],'net_css_bytes'=>$bytes['css'],'net_js_bytes'=>$bytes['js'],'net_code_bytes'=>array_sum($bytes)]:[]);
+   $emit('C20',$rows?$failed:null,$rows?['net_requests'=>count($rows),'net_failures'=>$failed]:[]);
   }
   return $out;
  }

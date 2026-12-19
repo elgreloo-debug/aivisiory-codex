@@ -20,7 +20,8 @@ const base='http://'+DASHBOARD_ADDRESS;
   const seen=new Set(),compact=s=>s.replace(/[\s\u00ad]/gu,'');
   for(const lang of ['en','ru','ua']){
    for(const [name,data] of Object.entries(cases)){
-    const pilot=name==='pilot',ids=pilot?['P05']:['A17','A25'];
+    const resources=Array.isArray(data.page_capture?.network);
+    const pilot=name==='pilot',ids=resources?['D07','D08','D09','C11','C12','C19','C16','C20']:pilot?['P05']:['A17','A25'];
     await p.setViewportSize({width:360,height:800});
     await p.goto(base+'/aivisiory/analysis-workspace?project_id='+PROJECT+'&lang='+lang);
     const details=p.locator('#service-workbench > details').first();
@@ -97,11 +98,15 @@ const base='http://'+DASHBOARD_ADDRESS;
       continue;
      }
      for(const id of ids){
-      const row=p.locator('#service-content .evidence-item').filter({has:p.locator('h5',{hasText:new RegExp('^'+id+' · ')})});
+      const row=p.locator('#service-content .evidence-item').filter({has:p.locator('h5',{hasText:new RegExp('^'+id+'(?: · |$)')})});
       assert.equal(await row.count(),1,id+' '+stage);
       const evidence=JSON.parse(await row.locator('pre').textContent());
       const expected=name==='failed'?(id==='A17'?3:5):name==='stable'?0:null;
-      assert.equal(evidence.capture_issues,expected,name+' '+id);
+      if(resources){
+       const fixed=name==='corrected';
+       const key={D07:'contact_link_candidates',D08:'privacy_link_count',D09:'terms_link_count',C11:'webp_src_references',C12:'lazy_loading_attribute_count',C19:'third_party_script_references',C16:'net_code_bytes',C20:'net_requests'}[id];
+       assert.equal(evidence[key],({C16:fixed?150:175,C20:fixed?4:7,C19:fixed?0:1})[id]??Number(fixed),id);
+      }else assert.equal(evidence.capture_issues,expected,name+' '+id);
       const summary=await row.locator(".element-counts").innerText();
       assert.ok(summary.length>4&&!summary.includes('_'),summary);
       const advice=(await row.locator('p:not(.muted):not(.factor-limitation)').last().innerText()).replace(/^[^:]+:\s*/,'');
@@ -113,7 +118,7 @@ const base='http://'+DASHBOARD_ADDRESS;
     console.log('PAIR',lang,name,ids.join(','),'PASS');
    }
   }
-  assert.equal(seen.size,12);
+  assert.equal(seen.size,18);
   assert.equal(issues.size,0,[...issues].join(','));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

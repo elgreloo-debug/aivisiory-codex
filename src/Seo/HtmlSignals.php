@@ -75,7 +75,7 @@ final class HtmlSignals {
   $alternates=[];foreach($xp->query('//link[@hreflang]') as $node){$language=trim($node->getAttribute('hreflang'));$href=trim($node->getAttribute('href'));if($language!==''&&$href!=='')$alternates[]=['lang'=>$language,'href'=>$href];}
   $canonical=[];foreach($xp->query('//link[@rel]') as $node){if(preg_match('/(?:^|\s)canonical(?:$|\s)/i',$node->getAttribute('rel')))$canonical[]=trim($node->getAttribute('href'));}
   $images=['total'=>0,'missing_alt_attribute'=>0,'empty_alt'=>0,'lazy_loaded'=>0,'missing_dimensions'=>0];
-  foreach($xp->query('//img') as $img){$images['total']++;if(!$img->hasAttribute('alt'))$images['missing_alt_attribute']++;elseif(trim($img->getAttribute('alt'))==='')$images['empty_alt']++;if(strtolower($img->getAttribute('loading'))==='lazy')$images['lazy_loaded']++;if(!$img->hasAttribute('width')||!$img->hasAttribute('height'))$images['missing_dimensions']++;}
+  foreach($xp->query('//img') as $img){$images['total']++;if(!$img->hasAttribute('alt'))$images['missing_alt_attribute']++;elseif(trim($img->getAttribute('alt'))==='')$images['empty_alt']++;if(strtolower(trim($img->getAttribute('loading')))==='lazy')$images['lazy_loaded']++;if(!$img->hasAttribute('width')||!$img->hasAttribute('height'))$images['missing_dimensions']++;}
   $sharedText=HtmlTextEvidence::fromDocument($doc);$joined=$sharedText['text'];$wordCount=$sharedText['word_count'];
   // On-page diagnostics are observations, not universal ranking thresholds.
   $metadataEvidence=OnPageMetadata::fromDom($xp);$headings=array_fill_keys(['h1','h2','h3','h4','h5','h6'],0);foreach($metadataEvidence['heading_sequence'] as $heading)$headings['h'.$heading['level']]++;$headings['total']=count($metadataEvidence['heading_sequence']);$titleTexts=$metadataEvidence['title_texts'];$descriptions=$metadataEvidence['description_texts'];$h1Texts=$metadataEvidence['h1_texts'];
@@ -153,15 +153,32 @@ final class HtmlSignals {
    if(is_string($path)&&preg_match('/\.avif$/i',$path))$markup['avif_src_count']++;
    if(is_string($path)&&preg_match('/\.(?:bmp|tiff?)$/i',$path))$markup['legacy_image_format_count']++;
   }
+  $markup['modern_srcset_count']=0;
+  foreach($xp->query('//picture/source[@srcset]|//img[@srcset]') as $node){
+   // Count explicit candidates only, excluding inline data URLs.
+   $srcset=trim($node->getAttribute('srcset'));
+   if(preg_match('~(?:^|,\\s*)data:~i',$srcset))continue;
+   foreach(preg_split('/\\s*,\\s*/',$srcset) as $candidate){
+    if(preg_match('~^([^\s]+)(?:\s+(?:[1-9]\d*w|\d+(?:\.\d+)?x))?$~D',$candidate,$m)
+      &&preg_match('~\.(?:webp|avif)$~i',(string)parse_url($m[1],PHP_URL_PATH)))$markup['modern_srcset_count']++;
+   }
+  }
   foreach($xp->query('//picture/source[@type]') as $node)if(in_array(strtolower(trim($node->getAttribute('type'))),['image/webp','image/avif'],true))$markup['modern_picture_type_count']++;
+  require_once __DIR__.'/../Crawl/UrlReference.php';
+  $scriptBase=$baseUrl;
+  $markup['unresolved_script_count']=0;
+  $ref=trim($xp->evaluate('string(//base[@href]/@href)'));
+  if($ref!=='')try{$scriptBase=\AIVisiory\Crawl\UrlReference::resolve($baseUrl,$ref);}catch(\InvalidArgumentException){}
   foreach($xp->query('//script') as $node){
    $src=trim($node->getAttribute('src'));
    if(str_starts_with(strtolower(trim($node->getAttribute('type'))),'application/ld+json'))continue;
    if($src===''){$markup['script_inline_count']++;continue;}
    $markup['script_external_count']++;$markup['resource_reference_count']++;
    if($xp->query('ancestor::head',$node)->length>0&&!$node->hasAttribute('async')&&!$node->hasAttribute('defer')&&strtolower(trim($node->getAttribute('type')))!=='module')$markup['head_blocking_script_count']++;
-   $candidate=str_starts_with($src,'//')?$base['scheme'].':'.$src:$src;$resourceParts=parse_url($candidate);
-   if(is_array($resourceParts)&&isset($resourceParts['host'])&&strtolower(rtrim((string)$resourceParts['host'],'.'))!==$origin)$markup['third_party_script_count']++;
+   try{
+    $absolute=\AIVisiory\Crawl\UrlReference::resolve($scriptBase,$src);
+    if(strtolower(rtrim((string)parse_url($absolute,PHP_URL_HOST),'.'))!==$origin)$markup['third_party_script_count']++;
+   }catch(\InvalidArgumentException){$markup['unresolved_script_count']++;}
   }
   foreach($xp->query('//link[@href]') as $node){
    $rel=strtolower(trim($node->getAttribute('rel')));$href=trim($node->getAttribute('href'));
@@ -177,14 +194,30 @@ final class HtmlSignals {
   foreach($xp->query('//a[@href]') as $node){
    $href=strtolower(trim($node->getAttribute('href')));$label=function_exists('mb_strtolower')?mb_strtolower(trim($node->textContent),'UTF-8'):strtolower(trim($node->textContent));
    if($href===''||$href==='#'||strlen($href)>2048||preg_match('/[\x00-\x20\x7f]/',$href)||str_contains($href,'\\'))continue;
+   if(str_starts_with($href,'tel:')){
+    if(preg_match('~^tel:\+?[0-9().-]*[0-9][0-9().-]*(?:;ext=\d+)?$~D',$href))$markup['contact_link_count']++;
+    continue;
+   }
+   if(str_starts_with($href,'mailto:')){
+    if(filter_var(rawurldecode(explode('?',substr($href,7),2)[0]),FILTER_VALIDATE_EMAIL))$markup['contact_link_count']++;
+    continue;
+   }
    $linkParts=parse_url($href);if($linkParts===false||isset($linkParts['user'])||isset($linkParts['pass']))continue;
    $scheme=$linkParts['scheme']??'';
-   if(in_array($scheme,['mailto','tel'],true)){if(trim($linkParts['path']??'')!=='')$markup['contact_link_count']++;continue;}
    if($scheme!==''&&!in_array($scheme,['http','https'],true))continue;
    if(($scheme!==''||str_starts_with($href,'//'))&&empty($linkParts['host']))continue;
-   if(preg_match('~(?:^|/)contacts?(?:/|$|[?#])~',$href)||str_contains($label,'contact')||str_contains($label,'контакт'))$markup['contact_link_count']++;
-   if(str_contains($href,'privacy')||str_contains($label,'privacy')||str_contains($label,'конфиденциаль')||str_contains($label,'конфіденц'))$markup['privacy_link_count']++;
-   if(str_contains($href,'terms')||str_contains($label,'terms')||str_contains($label,'условия')||str_contains($label,'умови'))$markup['terms_link_count']++;
+   // Match a destination leaf or a whole caption, never search terms in a query.
+   $leaf=rawurldecode(basename(rtrim($linkParts['path']??'','/')));
+   $leaf=preg_replace('/\.(?:html?|php)$/i','',$leaf);
+   $label=preg_replace('/\s+/u',' ',trim($label));
+   foreach([
+    'contact'=>'contacts?|contact us|get in touch|контакты|контакти|связаться с нами|зв’язатися з нами',
+    'privacy'=>'privacy(?: policy| notice)?|(?:политика )?конфиденциальности|(?:політика )?конфіденційності',
+    'terms'=>'terms(?: (?:of (?:use|service)|and conditions|& conditions))?|условия(?: использования| обслуживания)?|умови(?: використання| обслуговування)?',
+   ] as $type=>$pattern){
+    $match='~^(?:'.$pattern.')$~iuD';
+    if(preg_match($match,str_replace(['-','_'],' ',$leaf))||preg_match($match,$label))$markup[$type.'_link_count']++;
+   }
   }
   $knownLabels=[];foreach($xp->query('//label[@for]') as $node)if(trim($node->textContent)!=='')$knownLabels[$node->getAttribute('for')]=true;
   foreach($xp->query('//input|//textarea|//select') as $node){
