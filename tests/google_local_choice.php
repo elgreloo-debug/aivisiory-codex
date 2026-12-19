@@ -1,0 +1,71 @@
+<?php
+declare(strict_types=1);
+use AIVisiory\Google\{GoogleOAuth,ResourceChoice,LocalGoogleRead};
+require_once __DIR__.'/../src/Google/GoogleOAuth.php';
+require_once __DIR__.'/../src/Google/ResourceChoice.php';
+
+function choiceCheck(bool $value,string $label):void {
+    if(!$value)throw new RuntimeException($label);
+}
+if(PHP_SAPI==='cli-server'){
+    if(getenv('AIVISIORY_GOOGLE_CLIENT_ID')!=='fixture-only')exit;
+    if(!LocalGoogleRead::enabled()){echo 'disabled';exit;}
+    $state=[];
+    foreach(['GSC','GA4'] as $type){
+        $url=GoogleOAuth::begin($state,1,1,1,$type);
+        parse_str(parse_url($url,PHP_URL_QUERY),$params);
+        $read=$type==='GSC'?'webmasters.readonly':'analytics.readonly';
+        choiceCheck($params['scope']==="https://www.googleapis.com/auth/$read openid email",'Incorrect scope');
+        choiceCheck($params['redirect_uri']===getenv('AIVISIORY_GOOGLE_REDIRECT_URI'),'Callback mismatch');
+    }
+    foreach(['https://www.googleapis.com/webmasters/v3/sites','https://analyticsadmin.googleapis.com/v1beta/accountSummaries?pageSize=200'] as $list)
+        LocalGoogleRead::checkEndpoint($list,null);
+    foreach(['https://analyticsdata.googleapis.com/v1beta/properties/123:runReport','https://searchconsole.googleapis.com/webmasters/v3/sites/sc-domain%3Aaivisiory.com/searchAnalytics/query'] as $report)
+        LocalGoogleRead::checkEndpoint($report,null,true);
+    foreach(['https://www.googleapis.com/webmasters/v3/sites/new','https://oauth2.googleapis.com/revoke','https://analyticsadmin.googleapis.com/v1beta/properties/12'] as $write){
+        try{LocalGoogleRead::checkEndpoint($write,[]);throw new LogicException('Unexpected endpoint allowed');}
+        catch(RuntimeException $e){choiceCheck($e->getMessage()==='GOOGLE_ENDPOINT_INVALID','Endpoint status');}
+    }
+    foreach(['en','ru','uk'] as $lang)foreach(['GSC','GA4'] as $type)foreach([false,true] as $found){
+        $rows=[['id'=>'other','name'=>'<script>bad</script>']];
+        if($found&&$type==='GSC')$rows[]=['id'=>'sc-domain:aivisiory.com','name'=>'sc-domain:aivisiory.com'];
+        $html=ResourceChoice::render($rows,$type,$lang,'sample','label','save');
+        choiceCheck(substr_count($html,' selected')===1&&str_contains($html,'value="" selected disabled')&&!str_contains($html,'<script>'),'Implicit choice or markup');
+        choiceCheck(str_contains($html,'★')===($type==='GSC'&&$found),'Wrong suggestion');
+        choiceCheck(str_contains($html,'sc-domain:aivisiory.com')===($type==='GSC'),'Unexpected domain');
+    }
+    echo 'verified';exit;
+}
+if(PHP_SAPI!=='cli')exit;
+choiceCheck(!LocalGoogleRead::enabled(),'CLI access');
+$session=[];$scope=[1,2,3,4,'GSC'];$site='sc-domain:aivisiory.com';
+$issue=static function()use(&$session,$scope,$site){return ResourceChoice::issue($session,$scope,[['id'=>$site]],100);};
+$key=$issue();
+ResourceChoice::consume($session,$scope,$key,$site,101);
+foreach([[$scope,$site,101,true],[$scope,"other",101,false],[$scope,$site,400,false],
+    [[1,2,4,4,"GSC"],$site,101,false],[[1,2,3,4,"GA4"],$site,101,false],[[1,2,3,5,"GSC"],$site,101,false]] as [$bound,$input,$time,$replay]){
+    $nonce=$replay?$key:$issue();
+    try{ResourceChoice::consume($session,$bound,$nonce,$input,$time);throw new LogicException('Bad choice');}
+    catch(RuntimeException $e){choiceCheck($e->getMessage()==='RESOURCE_LIST_EXPIRED','Refusal reason');}
+}
+$socket=stream_socket_server('tcp://127.0.0.1:0');
+$port=explode(':',stream_socket_get_name($socket,false))[1];
+fclose($socket);
+$env=['AIVISIORY_ENV'=>'test','AIVISIORY_DISPOSABLE_DB'=>'YES','AIVISIORY_LOCAL_GOOGLE_READ'=>'YES',
+    'AIVISIORY_GOOGLE_CLIENT_ID'=>'fixture-only','AIVISIORY_GOOGLE_CLIENT_SECRET'=>'test',
+    'AIVISIORY_TOKEN_ENCRYPTION_KEY'=>base64_encode(random_bytes(32)),
+    'AIVISIORY_GOOGLE_REDIRECT_URI'=>"http://localhost:$port/aivisiory/oauth/google/callback"];
+foreach(['PHPRC','LD_LIBRARY_PATH','PHP_INI_SCAN_DIR','PATH'] as $k)if(getenv($k)!==false)$env[$k]=getenv($k);
+$p=proc_open([PHP_BINARY,'-S',"127.0.0.1:$port",__FILE__],[['file','/dev/null','r'],['file','/dev/null','w'],STDERR],$pipes,null,$env);
+try{
+    $read=static function($headers)use($port){
+        $context=stream_context_create(['http'=>['header'=>$headers,'timeout'=>3,'follow_location'=>0]]);
+        return @file_get_contents("http://127.0.0.1:$port/",false,$context);
+    };
+    $host="Host: localhost:$port\r\n";
+    for($i=0;$i<50;$i++){usleep(20000);$body=$read($host);if($body!==false)break;}
+    choiceCheck($body==='verified','Loopback server validation');
+    choiceCheck($read($host."X-Forwarded-For: 127.0.0.1\r\n")==='disabled','Proxy accepted');
+    choiceCheck($read("Host: example.org\r\n")==='disabled','Other host accepted');
+}finally{proc_terminate($p);proc_close($p);}
+echo "PASS local OAuth scopes, 12 selector states, endpoint limits, host and choice isolation\n";

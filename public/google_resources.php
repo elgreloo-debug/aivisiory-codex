@@ -6,6 +6,8 @@ require_once __DIR__.'/../src/SessionGuard.php';
 require_once __DIR__.'/../src/Db.php';
 require_once __DIR__.'/../src/Google/GoogleConnections.php';
 require_once __DIR__."/../src/Google/GoogleOAuth.php";
+require_once __DIR__."/../src/Google/ResourceChoice.php";
+use AIVisiory\Google\ResourceChoice;
 
 use AIVisiory\Navigation\Breadcrumbs;
 use AIVisiory\Security\Security;
@@ -30,7 +32,7 @@ if (!is_string($lang) || !isset($copy[$lang])) $lang = 'en';
 $t = $copy[$lang];
 $enabled = false;
 try {
-    \AIVisiory\Integration\ExternalIntegrationPolicy::assertApproved('google');
+    \AIVisiory\Google\LocalGoogleRead::assertEnabled();
     $enabled = true;
 } catch (RuntimeException $error) {
     if ($error->getMessage() !== 'EXTERNAL_INTEGRATION_NOT_APPROVED') throw $error;
@@ -76,6 +78,7 @@ try {
                 $message=$archived?'':$t['paused'];
             } else {
                 $args=[$db,$identity['tenant_id'],$identity['user_id'],$project,$connection];
+                $scope=[$identity["tenant_id"],$identity["user_id"],$project,$connection,$source];
                 try {
                     if ($action==='choose') {
                         $token=GoogleConnections::accessToken(...[...$args,$source]);
@@ -83,10 +86,11 @@ try {
                         unset($token);
                         // Do not render a provider response after revocation.
                         GoogleConnections::assertCurrent(...[...$args,$source]);
-                        $selection=[$connection,$source,$resources];
+                        $selection=[$connection,$source,$resources,ResourceChoice::issue($_SESSION,$scope,$resources,time())];
                     } else {
                         $resource=$_POST['resource']??null;
                         if (!is_string($resource)) throw new InvalidArgumentException('INVALID_RESOURCE');
+                        ResourceChoice::consume($_SESSION,$scope,$_POST["choice"]??null,$resource,time());
                         GoogleConnections::bind(...[...$args,$source,$resource]);
                         header('Location: /aivisiory/google-resources?project_id='.$project.'&lang='.$lang,true,303);
                         exit;
@@ -161,13 +165,7 @@ $crumbs = Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$t['dashboard'
 <button type="submit" name="action" value="choose"><?=$e($choose.' · '.$label)?></button>
 <?php elseif (!$selection[2]): ?><p role="status"><?=$e($noResources)?></p>
 <?php else: ?>
-<label><?=$e($choose.' · '.$label)?>
-<select name="resource" required><option value="">—</option>
-<?php foreach ($selection[2] as $resource): ?>
-<option value="<?=$e($resource['id'])?>"><?=$e($resource['name'])?></option>
-<?php endforeach; ?>
-</select></label>
-<button type="submit" name="action" value="bind"><?=$e($attach)?></button>
+<?=ResourceChoice::render($selection[2],$source,$lang,$selection[3],$choose." · ".$label,$attach)?>
 <?php endif; ?>
 </form>
 <?php endforeach; endif; ?>

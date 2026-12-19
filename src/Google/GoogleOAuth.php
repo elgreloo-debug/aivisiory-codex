@@ -1,8 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Google;
-use AIVisiory\Integration\ExternalIntegrationPolicy;
-require_once __DIR__.'/../Integration/ExternalIntegrationPolicy.php';
+require_once __DIR__.'/LocalGoogleRead.php';
 require_once __DIR__.'/../Http/BoundedResponse.php';
 
 final class GoogleOAuth {
@@ -32,7 +31,7 @@ final class GoogleOAuth {
   return [$id,$secret,$redirect];
  }
  public static function begin(array &$session,int $tenant,int $user,int $project,string $source="",string $lang="en"):string {
-  ExternalIntegrationPolicy::assertApproved('google');
+  LocalGoogleRead::assertEnabled();
   return self::prepareAuthorization($session,$tenant,$user,$project,$source,$lang);
  }
  /** Build local PKCE state only. Never redirects or sends a request. */
@@ -75,7 +74,7 @@ final class GoogleOAuth {
   // Fixed Google hosts only; no user-controlled URL or redirects.
   $parts=parse_url($url);$host=$parts['host']??'';
   if(($parts['scheme']??'')!=='https'||!in_array($host,['oauth2.googleapis.com','www.googleapis.com','analyticsadmin.googleapis.com','openidconnect.googleapis.com'],true)||isset($parts['user'])||isset($parts['pass'])||isset($parts['port'])||isset($parts['fragment']))throw new \RuntimeException('GOOGLE_ENDPOINT_INVALID');
-  ExternalIntegrationPolicy::assertApproved('google');
+  LocalGoogleRead::checkEndpoint($url,$form);
   $headers=['Accept: application/json'];if($token!==null)$headers[]='Authorization: Bearer '.$token;
   if($form!==null)$headers[]='Content-Type: application/x-www-form-urlencoded';
   if(!function_exists('curl_init'))throw new \RuntimeException('PHP_CURL_REQUIRED');
@@ -86,7 +85,7 @@ final class GoogleOAuth {
   $data=json_decode($raw,true,64,JSON_THROW_ON_ERROR);if(!is_array($data))throw new \RuntimeException('GOOGLE_RESPONSE_INVALID');return $data;
  }
  public static function requestJson(string $url,array $payload,string $token):array {
-  ExternalIntegrationPolicy::assertApproved('google');
+  LocalGoogleRead::checkEndpoint($url,null,true);
   $parts=parse_url($url);
   if(($parts['scheme']??'')!=='https'||!in_array($parts['host']??'',['searchconsole.googleapis.com','analyticsdata.googleapis.com'],true)||isset($parts['user'])||isset($parts['pass'])||isset($parts['fragment'])||isset($parts['port']))throw new \RuntimeException('GOOGLE_ENDPOINT_INVALID');
   if(!function_exists('curl_init'))throw new \RuntimeException('PHP_CURL_REQUIRED');
