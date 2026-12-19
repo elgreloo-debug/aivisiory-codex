@@ -20,12 +20,13 @@ const base='http://'+DASHBOARD_ADDRESS;
   const seen=new Set(),compact=s=>s.replace(/[\s\u00ad]/gu,'');
   for(const lang of ['en','ru','ua']){
    for(const [name,data] of Object.entries(cases)){
-    const images=name.startsWith('images'),brief=name.startsWith('brief_'),nav=name.startsWith('nav_'),ids=nav?['E03','E04','E17']:brief?['E09','E11','E13','E15','B19','B22','B25']:images?['B14','B15']:['B16','B17','E09','E14','E16'];
+    const profile=name.startsWith('profile_'),locale=name.startsWith('locale_');
+    const images=name.startsWith('images'),brief=name.startsWith('brief_'),nav=name.startsWith('nav_'),ids=profile?Array.from({length:14},(_,i)=>'L'+String(i+1).padStart(2,'0')):locale?['A22','N10','A31','N15']:nav?['E03','E04','E17']:brief?['E09','E11','E13','E15','B19','B22','B25']:images?['B14','B15']:['B16','B17','E09','E14','E16'];
     await p.setViewportSize({width:360,height:800});
     await p.goto(base+'/aivisiory/analysis-workspace?project_id='+PROJECT+'&lang='+lang);
     const details=p.locator('#service-workbench > details').first();
     if(!await details.evaluate(n=>n.open))await details.locator('summary').first().press('Enter');
-    await p.selectOption('#service-select',images?'images':'internal_links');
+    await p.selectOption('#service-select',profile?'schema':images?'images':'internal_links');
     if(!await p.locator('#service-data').isVisible())await p.locator('#service-data-label').press('Enter');
     await p.fill('#service-data',JSON.stringify(data));
     await p.locator('#service-data').blur();
@@ -49,7 +50,7 @@ const base='http://'+DASHBOARD_ADDRESS;
       await p.goto(href);
      }
      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-     if(nav){
+     if(nav||profile||locale){
       const heading=p.locator('#service-heading');
       const title=await heading.innerText();
       assert.equal(await p.getByRole('region',{name:title,exact:true}).count(),1);
@@ -75,6 +76,16 @@ const base='http://'+DASHBOARD_ADDRESS;
       const row=p.locator('#service-content .evidence-item').filter({has:p.locator('h5',{hasText:new RegExp('^'+id+'$')})});
       assert.equal(await row.count(),1,id+' '+stage);
       const evidence=JSON.parse(await row.locator('pre').textContent());
+      if(profile||locale){
+       const key=profile?'profile_issues':{A22:'alternate_errors',N10:'return_errors',A31:'canonical_errors',N15:'translation_canonical_errors'}[id];
+       const expected=name.endsWith('before')?1:name.endsWith('after')||id==='A31'?0:null;
+       assert.equal(evidence[key]??null,expected,name+' '+id);
+       if(profile&&expected===null){
+        assert.equal(await row.locator('.element-counts').count(),0);
+        assert.ok(compact(text).includes(id));
+        continue;
+       }
+      }
       const summary=await row.locator('.element-counts').innerText();
       assert.ok(summary.length>4&&!summary.includes('_'),summary);
       if(id==='B14')assert.equal(evidence.missing_alt_attribute,name==='images_problem'?1:0);
@@ -105,7 +116,7 @@ const base='http://'+DASHBOARD_ADDRESS;
     console.log('SEVEN',lang,name,ids.join(','),'PASS');
    }
   }
-  assert.equal(seen.size,48);
+  assert.equal(seen.size,69);
   assert.equal(issues.size,0,[...issues].join(','));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -29,7 +29,7 @@ final class PageBrief {
   return self::normalized($s);
  }
  public static function analyze(\DOMXPath $xp,string $url,mixed $brief,array $seen,int $invalid,callable $add):void {
-  self::requireValid(is_array($brief)&&!array_is_list($brief)&&!array_diff(array_keys($brief),['landings','category_path','sections','sentence_limit']));
+  self::requireValid(is_array($brief)&&!array_is_list($brief)&&!array_diff(array_keys($brief),['landings','category_path','sections','sentence_limit','locale_cluster']));
   $hash=['brief_sha256'=>hash('sha256',json_encode($brief,JSON_THROW_ON_ERROR))];
   $numbers=static fn(array $indexes)=>implode(', ',array_map(static fn($i)=>$i+1,$indexes));
   $main='(ancestor::main or ancestor::article) and not(ancestor::nav or ancestor::aside or ancestor::header or ancestor::footer) and '.self::EXCLUDE;

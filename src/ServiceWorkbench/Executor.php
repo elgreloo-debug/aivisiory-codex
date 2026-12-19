@@ -43,6 +43,25 @@ final class Executor {
      $detail['schema_factor_observations']=array_intersect_key($canonical['factors'],array_flip($schemaIds));
      $detail['schema_factor_version']=\AIVisiory\Seo\MarkupFactorEvidence::VERSION;
      $detail['schema_input_sha256']=hash('sha256',$data['html']);
+     // Keep declaration evidence and attach the separate local field profile for the same HTML.
+     $syntax=array_column($checks,'status','code')['SCHEMA_SYNTAX']??null;
+     foreach($checks as $profile){
+      $id=$profile['factors'][0]??'';
+      if(!isset($detail['schema_factor_observations'][$id])||!str_starts_with($id,'L')||$id==='L15')continue;
+      $values=$profile['evidence'];
+      if(!$values["nodes"])continue;
+      $factor=&$detail['schema_factor_observations'][$id];
+      $issues=$values['invalid_values']+($values['missing_advisory_fields']===''?0:count(explode(', ',$values['missing_advisory_fields'])));
+      $known=$values['nodes']>0&&$syntax==='PASS';
+      $factor['status']=$issues?'NEEDS_REVIEW':($known?'OBSERVED':'NOT_MEASURED');
+      $factor['evidence']+=['measurement_version'=>\AIVisiory\Seo\PageElements::VERSION,'profile_issues'=>$known||$issues?$issues:null,
+       'nodes'=>$values['nodes'],'invalid_values'=>$values['invalid_values']];
+      if($values['missing_advisory_fields']!=='')$factor['evidence']['missing_advisory_fields']=$values['missing_advisory_fields'];
+      $texts=\AIVisiory\Seo\PageElements::texts($lang);
+      $factor['recommendation']['text']=$texts[$id];
+      $factor['limitation']=$texts['schema_limit'];
+      unset($factor);
+     }
      foreach($detail['schema_factor_observations'] as $factor)$checks[]=['code'=>$factor['factor_id'],'status'=>$factor['status'],'severity'=>'low','source'=>$factor['source'],'evidence'=>$factor['evidence'],'limitation'=>$factor['limitation'],'recommendation_type'=>$factor['recommendation']['type'],'recommendation'=>$factor['recommendation']['text'],'verification_method'=>$factor['recommendation']['verification_method']];
     }
     if($htmlIds){

@@ -10,27 +10,35 @@ final class SchemaAudit {
   'Event'=>['name','startDate','location'],'JobPosting'=>['title','description','datePosted','hiringOrganization'],'SoftwareApplication'=>['name','applicationCategory','operatingSystem'],
   'FAQPage'=>['mainEntity']
  ];
+ private static function blank(mixed $v):bool {
+  if(is_string($v))return !preg_match('/[^\s\p{Z}]/u',$v);
+  if(is_array($v)){
+   foreach($v as $value)if(!self::blank($value))return false;
+   return true;
+  }
+  return $v===null||is_bool($v);
+ }
  public static function run(\DOMXPath $xp):array {
   $invalid=0;$blocks=0;$nodes=[];$tooDeep=false;
   $visit=static function(mixed $v,int $depth)use(&$visit,&$nodes,&$tooDeep):void {
    if(!is_array($v))return;if($depth>20||count($nodes)>=1000){$tooDeep=true;return;}
-   if(isset($v['@type']))$nodes[]=$v;
+   if(array_key_exists('@type',$v))$nodes[]=$v;
    foreach($v as $key=>$child)if(is_array($child))$visit($child,$depth+1);
   };
-  foreach($xp->query('//script[@type]') as $n){if(!preg_match('~^application/ld\+json(?:\s*;|\s*$)~i',trim($n->getAttribute('type'))))continue;$blocks++;if($blocks>100){$tooDeep=true;break;}
+  foreach($xp->query('//script[@type and not(ancestor::template or ancestor::noscript)]') as $n){if(!preg_match('~^application/ld\+json(?:\s*;|\s*$)~i',trim($n->getAttribute('type'))))continue;$blocks++;if($blocks>100){$tooDeep=true;break;}
    try{$data=json_decode($n->textContent,true,32,JSON_THROW_ON_ERROR);if(!is_array($data)||$data===[])$invalid++;else $visit($data,0);}catch(\JsonException $e){$invalid++;}
   }
   $types=[];$profiles=[];$invalidValues=0;
   foreach($nodes as $node){
-   $ts=$node['@type'];if(is_string($ts))$ts=[$ts];if(!is_array($ts)||!array_is_list($ts)){$invalidValues++;continue;}
-   foreach($ts as $type){if(!is_string($type)||!preg_match('~^(?:(?:https?://schema\.org)/)?([A-Za-z][A-Za-z0-9]{0,119})$~D',$type,$m)){$invalidValues++;continue;}$type=$m[1];$types[$type]=true;
+   $ts=$node['@type'];if(is_string($ts))$ts=[$ts];if(!is_array($ts)||!array_is_list($ts)||!$ts){$invalidValues++;continue;}
+   $seen=[];foreach($ts as $type){if(!is_string($type)||!preg_match('~^(?:(?:https?://schema\.org)/)?([A-Za-z][A-Za-z0-9]{0,119})$~D',$type,$m)){$invalidValues++;continue;}$type=$m[1];if(isset($seen[$type]))continue;$seen[$type]=true;$types[$type]=true;
     if(!isset(self::PROFILES[$type]))continue;$profiles[$type]??=['nodes'=>0,'missing'=>[],'invalid_values'=>0];$profiles[$type]['nodes']++;
     foreach(self::PROFILES[$type] as $property){
      // AggregateRating can express either count; do not require both.
-     if($type==='AggregateRating'&&$property==='ratingCount'&&isset($node['reviewCount']))continue;
-     if(!isset($node[$property])||$node[$property]===''||$node[$property]===[])$profiles[$type]['missing'][$property]=true;
+     if($type==='AggregateRating'&&$property==='ratingCount'&&!self::blank($node['reviewCount']??null))continue;
+     if(self::blank($node[$property]??null))$profiles[$type]['missing'][$property]=true;
     }
-    foreach(['price','ratingValue','ratingCount','reviewCount'] as $property)if(isset($node[$property])&&(!is_numeric($node[$property])||!is_finite((float)$node[$property])||(float)$node[$property]<0))$profiles[$type]['invalid_values']++;
+    foreach(['price','ratingValue','ratingCount','reviewCount'] as $property)if(isset($node[$property])&&(!is_numeric($node[$property])||!is_finite((float)$node[$property])||(float)$node[$property]<0||(str_ends_with($property,"Count")&&floor((float)$node[$property])!==(float)$node[$property])))$profiles[$type]['invalid_values']++;
     if(isset($node['priceCurrency'])&&(!is_string($node['priceCurrency'])||!preg_match('/^[A-Z]{3}$/D',$node['priceCurrency'])))$profiles[$type]['invalid_values']++;
    }
   }

@@ -57,7 +57,11 @@ final class HtmlSignals {
   $internalLinking['repeated_raw_internal_hrefs']=$internalLinking['internal_links']-count($internalHrefs);
   $linkEntries=[];foreach($xp->query('//a[@href]') as $node)$linkEntries[]=['href'=>$node->getAttribute('href'),'text'=>$node->textContent,'rel'=>$node->getAttribute('rel')];
   $normalizedInternalLinks=InternalLinkEvidence::inspect($baseUrl,$linkEntries);
-  $scripts=$xp->query('//script[translate(@type,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="application/ld+json"]');$schema=['blocks'=>0,'valid_json'=>0,'invalid_json'=>0,'types'=>[]];
+  $scripts=[];
+  foreach($xp->query('//script[@type and not(ancestor::template or ancestor::noscript)]') as $node){
+   if(preg_match('~^application/ld\+json(?:\s*;|\s*$)~i',trim($node->getAttribute('type'))))$scripts[]=$node;
+  }
+  $schema=['blocks'=>0,'valid_json'=>0,'invalid_json'=>0,'types'=>[]];
   foreach($scripts as $node){$schema['blocks']++;$data=json_decode($node->textContent,true);if(json_last_error()!==JSON_ERROR_NONE||!is_array($data)){$schema['invalid_json']++;continue;}$schema['valid_json']++;self::collectTypes($data,$schema['types'],0);}
   $schema['types']=array_values(array_unique($schema['types']));sort($schema['types']);
   $jsonLdBlocks=[];foreach($scripts as $node)$jsonLdBlocks[]=$node->textContent;

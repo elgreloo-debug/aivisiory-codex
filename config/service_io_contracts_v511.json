@@ -12673,8 +12673,12 @@
           "type":"object","additionalProperties":false,"minProperties":1,
           "title":{"en":"Page review (optional JSON)","ru":"Проверка страницы (необязательный JSON)","uk":"Перевірка сторінки (необов’язковий JSON)"},
           "description":{"en":"Enter a sentence word limit, section names, category path or priority pages and phrases.","ru":"Укажите лимит слов в предложении, названия разделов, путь категорий или цели и фразы.","uk":"Укажіть ліміт слів у реченні, назви розділів, шлях категорій або цілі й фрази."},
-          "example":{"sentence_limit":20,"sections":["Delivery"],"category_path":["Shop","Tea"],"landings":[{"url":"https://example.org/tea","phrase":"Tea"}]},
+          "example":{"locale_cluster":{"language":"en","translations":[{"language":"uk","url":"https://example.org/uk"}]},"sentence_limit":20,"sections":["Delivery"],"category_path":["Shop","Tea"],"landings":[{"url":"https://example.org/tea","phrase":"Tea"}]},
           "properties":{
+            "locale_cluster":{"type":"object","additionalProperties":false,"required":["language","translations"],"properties":{
+              "language":{"type":"string","maxLength":16},
+              "translations":{"type":"array","minItems":1,"maxItems":8,"items":{"type":"object","additionalProperties":false,"required":["language","url"],"properties":{"language":{"type":"string","maxLength":16},"url":{"type":"string","format":"uri"},"html":{"type":"string","maxLength":50000}}}}
+            }},
             "sentence_limit":{"type":"integer","minimum":1,"maximum":200},
             "sections":{"type":"array","minItems":1,"maxItems":20,"items":{"type":"string","maxLength":120}},
             "category_path":{"type":"array","minItems":1,"maxItems":20,"items":{"type":"string","maxLength":120}},

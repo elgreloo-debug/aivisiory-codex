@@ -269,7 +269,7 @@
  }
  if(check.evidence?.measurement_version==='page-elements-20261218'&&fp?.elements?.[check.code]){
   check.recommendation=fp.elements[check.code];
-  check.limitation=fp.elements.limit;
+  check.limitation=check.code.startsWith('L')?fp.elements.schema_limit:fp.elements.limit;
   check.display_status=fp.states[check.status];
  }
  const item=add(section,'article','','evidence-item');add(item,'h5',check.code||check.id||t.finding);add(item,'p',t.status_label+': '+(check.display_status||check.status||'NOT_MEASURED')+' · '+t.severity+': '+(check.severity||'—'));if(check.source||check.observed_at)add(item,'p',t.source+': '+(check.source||r.source||'—')+' · '+(check.observed_at||r.observed_at||'—'),'muted');

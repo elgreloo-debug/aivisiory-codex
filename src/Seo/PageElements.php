@@ -5,6 +5,8 @@ use AIVisiory\Crawl\UrlReference as Url;
 use AIVisiory\ServiceWorkbench\Input;
 
 require_once __DIR__.'/PageBrief.php';
+require_once __DIR__.'/../Audit/SchemaAudit.php';
+require_once __DIR__.'/LocaleCluster.php';
 require_once __DIR__.'/NavigationEvidence.php';
 final class PageElements {
  public const VERSION='page-elements-20261218';
@@ -108,6 +110,7 @@ final class PageElements {
   $add('E14',$inside?false:null,$common+['in_body_paragraphs'=>$context]);
   $add('E16',$limit===null||($invalid&&$inside<=$limit)?null:$inside>$limit,$common+['declared_link_limit'=>$limit,'unique_link_count'=>count($seen)]);
   if(array_key_exists('page_review',$data))PageBrief::analyze($xp,$url,$data["page_review"],$visible,$invalid,$add);
+  if(array_key_exists("locale_cluster",$data["page_review"]??[]))LocaleCluster::check($url,$data["html"],$data["page_review"]["locale_cluster"],$add);
   NavigationEvidence::analyze($xp,$url,$base,self::linkText(...),$add);
   return $out;
  }
@@ -116,6 +119,7 @@ final class PageElements {
   $all=\AIVisiory\ServiceWorkbench\PdfEvidenceLabels::labels($lang);
   return array_intersect_key($all,array_flip([
    'trail_candidates','trail_levels','trail_issues','menu_entries','menu_depth','menu_issues','pager_directions','pager_issues',
+   'locale_pages','missing_snapshots','flagged_languages','alternate_errors','outside_cluster','return_errors','canonical_errors','translation_canonical_errors','nodes','invalid_values','missing_advisory_fields','profile_issues',
    'image_count','missing_alt_attribute','empty_alt_count','names_checked','opaque_names',
    'internal_count','external_count','unresolved_hrefs','blank_anchors','generic_count',
    'compared_anchors','common_word_count','in_body_paragraphs','declared_link_limit','unique_link_count',
@@ -124,7 +128,23 @@ final class PageElements {
  }
  public static function texts(string $lang):array {
   $i=match($lang){'ru'=>1,'ua','uk'=>2,default=>0};
-  return [
+  $profiles=[];
+  foreach(\AIVisiory\Audit\SchemaAudit::PROFILES as $type=>$fields){
+   $id='L'.sprintf('%02d',count($profiles)+1);
+   $list=implode(', ',$fields);
+   if($type==='AggregateRating')$list.=' / reviewCount';
+   $profiles[$id]=[
+    "$type. Check $list against the page. Correct missing or invalid values and retest.",
+    "$type. Сверьте поля $list со страницей. Исправьте пропуски и ошибки, повторите проверку.",
+    "$type. Звірте поля $list зі сторінкою. Виправте пропуски й помилки, повторіть перевірку."
+   ][$i];
+  }
+  return $profiles+[
+   'schema_limit'=>['Local JSON-LD field checks only. Rich results and factual accuracy are unverified.','Проверены поля JSON-LD. Достоверность и расширенная выдача не подтверждены.','Перевірено поля JSON-LD. Достовірність і розширену видачу не підтверджено.'][$i],
+   'A22'=>['Compare the main hreflang set and each self link with the supplied absolute URLs.','Сверьте hreflang основной страницы и ссылки версий на себя с заданными абсолютными URL.','Звірте hreflang основної сторінки й посилання версій на себе із заданими абсолютними URL.'][$i],
+   'N10'=>['Check return links from every translation to the other languages. Supply missing HTML.','Проверьте обратные ссылки каждого перевода на остальные языки. Добавьте недостающий HTML.','Перевірте зворотні посилання кожного перекладу на решту мов. Додайте відсутній HTML.'][$i],
+   'A31'=>['Check that the primary page declares one canonical matching its intended URL.','Сверьте единственный canonical основной страницы с её ожидаемым URL.','Звірте єдиний canonical основної сторінки з її очікуваним URL.'][$i],
+   'N15'=>['Check that each localized page points to its own intended canonical URL.','Сверьте canonical каждого перевода с ожидаемым адресом этой версии.','Звірте canonical кожного перекладу з очікуваною адресою цієї версії.'][$i],
    'E03'=>['Check the ordered trail. Link each parent once and mark only the final item as the current page.','Сверьте путь. Дайте по одной ссылке на каждого родителя и отметьте текущей только последнюю страницу.','Звірте шлях. Дайте по одному посиланню на кожного предка й позначте поточною лише останню сторінку.'][$i],
    'E04'=>['Check nested menu lists for unnamed or repeated internal links and paths back to a parent.','Проверьте вложенные меню на пустые подписи, повторы внутренних ссылок и возвраты к родителю.','Перевірте вкладені меню на порожні підписи, повтори внутрішніх посилань і повернення до предка.'][$i],
    'E17'=>['Compare each prev or next declaration with a labelled page link. Check duplicate and self links.','Сверьте prev и next со ссылками на странице. Проверьте подписи, дубли и ссылки на саму страницу.','Звірте prev і next з посиланнями на сторінці. Перевірте підписи, дублікати й посилання на саму сторінку.'][$i],
