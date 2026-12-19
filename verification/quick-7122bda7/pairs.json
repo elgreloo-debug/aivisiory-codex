@@ -1,0 +1,1400 @@
+{
+    "main": {
+        "scope": "LOCAL_SYNTHETIC",
+        "accepted": false,
+        "ci_verified": false,
+        "catalog_sha256": "ebaed839c235e2f421a1d3ead572b2d16e9658c6f9db040824989d9c68a9db1f",
+        "checks": {
+            "PASS": 324
+        },
+        "application": {
+            "PASS": 30,
+            "BLOCKED": 294
+        },
+        "catalog": {
+            "PASS": 324
+        },
+        "workbench_sha": "7122bda74c8ee14f8864539fe2c3ca34869cd264",
+        "workbench_dirty": false,
+        "runner_sha": "7122bda74c8ee14f8864539fe2c3ca34869cd264",
+        "runner_dirty": false,
+        "inputs_sha256": "7e30369f27f53c2b4780304f4c8894717fa853d880f236accdf8fdfd052906ef",
+        "php": "8.4.28",
+        "exit": 0,
+        "passed": {
+            "P03.A": {
+                "status": "PASS",
+                "source": "GA4 session rate",
+                "actual": 0.1,
+                "evidence": {
+                    "sessions": 10000,
+                    "converted_sessions": 10,
+                    "conversions": 10,
+                    "conversion_rate": 0.001,
+                    "revenue_cents": 0
+                }
+            },
+            "P03.B": {
+                "status": "PASS",
+                "source": "GA4 session rate",
+                "actual": null,
+                "evidence": {
+                    "sessions": 0,
+                    "converted_sessions": 0,
+                    "conversions": 0,
+                    "conversion_rate": null,
+                    "revenue_cents": 0
+                }
+            },
+            "H20.A": {
+                "status": "PASS",
+                "source": "GA4 session rate",
+                "actual": 5,
+                "evidence": {
+                    "sessions": 300,
+                    "converted_sessions": 15,
+                    "conversions": 15,
+                    "conversion_rate": 0.05,
+                    "revenue_cents": 0
+                }
+            },
+            "H20.B": {
+                "status": "PASS",
+                "source": "GA4 session rate",
+                "actual": null,
+                "evidence": {
+                    "sessions": 300,
+                    "converted_sessions": null,
+                    "conversions": 0,
+                    "conversion_rate": null,
+                    "revenue_cents": 0
+                }
+            },
+            "H26.A": {
+                "status": "PASS",
+                "source": "GA4 session rate",
+                "actual": 4,
+                "evidence": {
+                    "sessions": 200,
+                    "converted_sessions": 8,
+                    "conversions": 8,
+                    "conversion_rate": 0.04,
+                    "revenue_cents": 0
+                }
+            },
+            "H26.B": {
+                "status": "PASS",
+                "source": "GA4 session rate",
+                "actual": null,
+                "evidence": {
+                    "sessions": 0,
+                    "converted_sessions": 0,
+                    "conversions": 0,
+                    "conversion_rate": null,
+                    "revenue_cents": 0
+                }
+            },
+            "J13.A": {
+                "status": "PASS",
+                "source": "Backlink domains",
+                "actual": 2,
+                "evidence": {
+                    "backlinks": 2,
+                    "referring_domains": 2,
+                    "follow_links": 0,
+                    "nofollow_links": 0,
+                    "unknown_relation_links": 2,
+                    "empty_anchor_links": 0,
+                    "unknown_anchor_links": 2
+                }
+            },
+            "J13.B": {
+                "status": "PASS",
+                "source": "Backlink domains",
+                "actual": 1,
+                "evidence": {
+                    "backlinks": 2,
+                    "referring_domains": 1,
+                    "follow_links": 0,
+                    "nofollow_links": 0,
+                    "unknown_relation_links": 2,
+                    "empty_anchor_links": 0,
+                    "unknown_anchor_links": 2
+                }
+            },
+            "J19.A": {
+                "status": "PASS",
+                "source": "GSC ranking opportunity",
+                "actual": true,
+                "evidence": {
+                    "source": "GSC",
+                    "impressions": 400,
+                    "clicks": 40,
+                    "ctr": 0.1,
+                    "average_position": 11
+                }
+            },
+            "J19.B": {
+                "status": "PASS",
+                "source": "GSC ranking opportunity",
+                "actual": null,
+                "evidence": "no_suggestion"
+            },
+            "K15.A": {
+                "status": "PASS",
+                "source": "GSC CTR comparison",
+                "actual": 1,
+                "evidence": [
+                    0.02,
+                    0.01
+                ]
+            },
+            "K15.B": {
+                "status": "PASS",
+                "source": "GSC CTR comparison",
+                "actual": null,
+                "evidence": "missing_impressions"
+            },
+            "K16.A": {
+                "status": "PASS",
+                "source": "GSC position comparison",
+                "actual": 5,
+                "evidence": [
+                    3,
+                    8
+                ]
+            },
+            "K16.B": {
+                "status": "PASS",
+                "source": "GSC position comparison",
+                "actual": -5,
+                "evidence": [
+                    8,
+                    3
+                ]
+            },
+            "K18.A": {
+                "status": "PASS",
+                "source": "GSC CTR opportunity",
+                "actual": 0.05,
+                "evidence": {
+                    "source": "GSC",
+                    "impressions": 10000,
+                    "clicks": 5,
+                    "ctr": 0.0005,
+                    "average_position": 6
+                }
+            },
+            "K18.B": {
+                "status": "PASS",
+                "source": "GSC CTR opportunity",
+                "actual": null,
+                "evidence": "no_suggestion"
+            },
+            "O05.A": {
+                "status": "PASS",
+                "source": "Backlink target",
+                "actual": true,
+                "evidence": {
+                    "backlinks": 1,
+                    "referring_domains": 1,
+                    "follow_links": 0,
+                    "nofollow_links": 0,
+                    "unknown_relation_links": 1,
+                    "empty_anchor_links": 0,
+                    "unknown_anchor_links": 1
+                }
+            },
+            "O05.B": {
+                "status": "PASS",
+                "source": "Backlink target",
+                "actual": false,
+                "evidence": "BACKLINK_TARGET_MISMATCH"
+            },
+            "O15.A": {
+                "status": "PASS",
+                "source": "Export freshness",
+                "actual": true,
+                "evidence": "consistent"
+            },
+            "O15.B": {
+                "status": "PASS",
+                "source": "Export freshness",
+                "actual": false,
+                "evidence": "freshness"
+            },
+            "O16.A": {
+                "status": "PASS",
+                "source": "Export row count",
+                "actual": 0,
+                "evidence": "consistent"
+            },
+            "O16.B": {
+                "status": "PASS",
+                "source": "Export row count",
+                "actual": 2,
+                "evidence": "incomplete"
+            },
+            "O18.A": {
+                "status": "PASS",
+                "source": "GA4 missing values",
+                "actual": 0,
+                "evidence": {
+                    "sessions": 1,
+                    "converted_sessions": 0,
+                    "conversions": 0,
+                    "conversion_rate": 0,
+                    "revenue_cents": 0
+                }
+            },
+            "O18.B": {
+                "status": "PASS",
+                "source": "GA4 missing values",
+                "actual": null,
+                "evidence": {
+                    "sessions": 1,
+                    "converted_sessions": null,
+                    "conversions": 0,
+                    "conversion_rate": null,
+                    "revenue_cents": 0
+                }
+            },
+            "M11.A": {
+                "status": "PASS",
+                "source": "export_preflight"
+            },
+            "M11.B": {
+                "status": "PASS",
+                "source": "export_preflight"
+            },
+            "M18.A": {
+                "status": "PASS",
+                "source": "export_preflight"
+            },
+            "M18.B": {
+                "status": "PASS",
+                "source": "export_preflight"
+            },
+            "M22.A": {
+                "status": "PASS",
+                "source": "export_preflight"
+            },
+            "M22.B": {
+                "status": "PASS",
+                "source": "export_preflight"
+            }
+        },
+        "blocked": {
+            "no_adapter": [
+                "P04.A",
+                "P04.B",
+                "P06.A",
+                "P06.B",
+                "P08.A",
+                "P08.B",
+                "P09.A",
+                "P09.B",
+                "P10.A",
+                "P10.B",
+                "P11.A",
+                "P11.B",
+                "P12.A",
+                "P12.B",
+                "P13.A",
+                "P13.B",
+                "P14.A",
+                "P14.B",
+                "P15.A",
+                "P15.B",
+                "P16.A",
+                "P16.B",
+                "P17.A",
+                "P17.B",
+                "P18.A",
+                "P18.B",
+                "P19.A",
+                "P19.B",
+                "P20.A",
+                "P20.B",
+                "A33.A",
+                "A33.B",
+                "B07.A",
+                "B07.B",
+                "B08.A",
+                "B08.B",
+                "B09.A",
+                "B09.B",
+                "B21.A",
+                "B21.B",
+                "B23.A",
+                "B23.B",
+                "B24.A",
+                "B24.B",
+                "B28.A",
+                "B28.B",
+                "B29.A",
+                "B29.B",
+                "B30.A",
+                "B30.B",
+                "B31.A",
+                "B31.B",
+                "B32.A",
+                "B32.B",
+                "C10.A",
+                "C10.B",
+                "C14.A",
+                "C14.B",
+                "C17.A",
+                "C17.B",
+                "C18.A",
+                "C18.B",
+                "C21.A",
+                "C21.B",
+                "G02.A",
+                "G02.B",
+                "G03.A",
+                "G03.B",
+                "G04.A",
+                "G04.B",
+                "G05.A",
+                "G05.B",
+                "G06.A",
+                "G06.B",
+                "G07.A",
+                "G07.B",
+                "G08.A",
+                "G08.B",
+                "G10.A",
+                "G10.B",
+                "G11.A",
+                "G11.B",
+                "G12.A",
+                "G12.B",
+                "G13.A",
+                "G13.B",
+                "G17.A",
+                "G17.B",
+                "G19.A",
+                "G19.B",
+                "G22.A",
+                "G22.B",
+                "G23.A",
+                "G23.B",
+                "G24.A",
+                "G24.B",
+                "G25.A",
+                "G25.B",
+                "G26.A",
+                "G26.B",
+                "G28.A",
+                "G28.B",
+                "G29.A",
+                "G29.B",
+                "H01.A",
+                "H01.B",
+                "H03.A",
+                "H03.B",
+                "H04.A",
+                "H04.B",
+                "H06.A",
+                "H06.B",
+                "H07.A",
+                "H07.B",
+                "H08.A",
+                "H08.B",
+                "H09.A",
+                "H09.B",
+                "H12.A",
+                "H12.B",
+                "H14.A",
+                "H14.B",
+                "H15.A",
+                "H15.B",
+                "H17.A",
+                "H17.B",
+                "H19.A",
+                "H19.B",
+                "H21.A",
+                "H21.B",
+                "H22.A",
+                "H22.B",
+                "H23.A",
+                "H23.B",
+                "H24.A",
+                "H24.B",
+                "H28.A",
+                "H28.B",
+                "H29.A",
+                "H29.B",
+                "H30.A",
+                "H30.B",
+                "H32.A",
+                "H32.B",
+                "I08.A",
+                "I08.B",
+                "I09.A",
+                "I09.B",
+                "I10.A",
+                "I10.B",
+                "I11.A",
+                "I11.B",
+                "I12.A",
+                "I12.B",
+                "I13.A",
+                "I13.B",
+                "I14.A",
+                "I14.B",
+                "I15.A",
+                "I15.B",
+                "I16.A",
+                "I16.B",
+                "I17.A",
+                "I17.B",
+                "I18.A",
+                "I18.B",
+                "J01.A",
+                "J01.B",
+                "J02.A",
+                "J02.B",
+                "J03.A",
+                "J03.B",
+                "J04.A",
+                "J04.B",
+                "J05.A",
+                "J05.B",
+                "J06.A",
+                "J06.B",
+                "J09.A",
+                "J09.B",
+                "J10.A",
+                "J10.B",
+                "J11.A",
+                "J11.B",
+                "J12.A",
+                "J12.B",
+                "J14.A",
+                "J14.B",
+                "J16.A",
+                "J16.B",
+                "J17.A",
+                "J17.B",
+                "K09.A",
+                "K09.B",
+                "K10.A",
+                "K10.B",
+                "K11.A",
+                "K11.B",
+                "K12.A",
+                "K12.B",
+                "K13.A",
+                "K13.B",
+                "K14.A",
+                "K14.B",
+                "K17.A",
+                "K17.B",
+                "N01.A",
+                "N01.B",
+                "N02.A",
+                "N02.B",
+                "N03.A",
+                "N03.B",
+                "N07.A",
+                "N07.B",
+                "N08.A",
+                "N08.B",
+                "N09.A",
+                "N09.B",
+                "N13.A",
+                "N13.B",
+                "N14.A",
+                "N14.B",
+                "O01.A",
+                "O01.B",
+                "O02.A",
+                "O02.B",
+                "O03.A",
+                "O03.B",
+                "O04.A",
+                "O04.B",
+                "O06.A",
+                "O06.B",
+                "O07.A",
+                "O07.B",
+                "O08.A",
+                "O08.B",
+                "O09.A",
+                "O09.B",
+                "O10.A",
+                "O10.B",
+                "O12.A",
+                "O12.B",
+                "O14.A",
+                "O14.B",
+                "O17.A",
+                "O17.B",
+                "D01.A",
+                "D01.B",
+                "D02.A",
+                "D02.B",
+                "D03.A",
+                "D03.B",
+                "D04.A",
+                "D04.B",
+                "D10.A",
+                "D10.B",
+                "D11.A",
+                "D11.B",
+                "D13.A",
+                "D13.B",
+                "D14.A",
+                "D14.B",
+                "D15.A",
+                "D15.B",
+                "D16.A",
+                "D16.B",
+                "D17.A",
+                "D17.B",
+                "D19.A",
+                "D19.B",
+                "D20.A",
+                "D20.B",
+                "D21.A",
+                "D21.B"
+            ],
+            "factor_missing": [
+                "B27.A",
+                "B27.B",
+                "J07.A",
+                "J07.B",
+                "J08.A",
+                "J08.B"
+            ],
+            "page_capture_unsupported": [
+                "C22.A",
+                "C22.B"
+            ],
+            "field_missing": [
+                "G30.A",
+                "G30.B",
+                "H13.A",
+                "H13.B",
+                "N04.A",
+                "N04.B",
+                "N05.A",
+                "N05.B",
+                "N06.A",
+                "N06.B",
+                "N12.A",
+                "N12.B"
+            ]
+        }
+    },
+    "cand": {
+        "scope": "LOCAL_SYNTHETIC",
+        "accepted": false,
+        "ci_verified": false,
+        "catalog_sha256": "ebaed839c235e2f421a1d3ead572b2d16e9658c6f9db040824989d9c68a9db1f",
+        "checks": {
+            "PASS": 324
+        },
+        "application": {
+            "PASS": 50,
+            "BLOCKED": 274
+        },
+        "catalog": {
+            "PASS": 324
+        },
+        "workbench_sha": "7cf15c92ebb536ac104d0c3743289a95bd860115",
+        "workbench_dirty": false,
+        "runner_sha": "7122bda74c8ee14f8864539fe2c3ca34869cd264",
+        "runner_dirty": false,
+        "inputs_sha256": "7e30369f27f53c2b4780304f4c8894717fa853d880f236accdf8fdfd052906ef",
+        "php": "8.4.28",
+        "exit": 0,
+        "passed": {
+            "P03.A": {
+                "status": "PASS",
+                "source": "GA4 session rate",
+                "actual": 0.1,
+                "evidence": {
+                    "sessions": 10000,
+                    "converted_sessions": 10,
+                    "conversions": 10,
+                    "conversion_rate": 0.001,
+                    "revenue_cents": 0
+                }
+            },
+            "P03.B": {
+                "status": "PASS",
+                "source": "GA4 session rate",
+                "actual": null,
+                "evidence": {
+                    "sessions": 0,
+                    "converted_sessions": 0,
+                    "conversions": 0,
+                    "conversion_rate": null,
+                    "revenue_cents": 0
+                }
+            },
+            "B27.A": {
+                "status": "PASS",
+                "expected": {
+                    "gap_phrases": 1,
+                    "state": "NEEDS_REVIEW"
+                },
+                "actual": {
+                    "gap_phrases": 1,
+                    "state": "NEEDS_REVIEW"
+                }
+            },
+            "B27.B": {
+                "status": "PASS",
+                "expected": {
+                    "gap_phrases": 0,
+                    "state": "OBSERVED"
+                },
+                "actual": {
+                    "gap_phrases": 0,
+                    "state": "OBSERVED"
+                }
+            },
+            "C22.A": {
+                "status": "PASS",
+                "expected": {
+                    "lab_p75_ms": 90,
+                    "field_single_ms": null,
+                    "field_p75_ms": null,
+                    "state": "OBSERVED"
+                },
+                "actual": {
+                    "lab_p75_ms": 90,
+                    "field_single_ms": null,
+                    "field_p75_ms": null,
+                    "state": "OBSERVED"
+                }
+            },
+            "C22.B": {
+                "status": "PASS",
+                "expected": {
+                    "lab_p75_ms": null,
+                    "field_single_ms": 5,
+                    "field_p75_ms": null,
+                    "state": "OBSERVED"
+                },
+                "actual": {
+                    "lab_p75_ms": null,
+                    "field_single_ms": 5,
+                    "field_p75_ms": null,
+                    "state": "OBSERVED"
+                }
+            },
+            "G30.A": {
+                "status": "PASS",
+                "expected": {
+                    "review_errors": 0,
+                    "profile_faults": 0,
+                    "value_faults": 0,
+                    "syntax_faults": 0,
+                    "state": "OBSERVED"
+                },
+                "actual": {
+                    "review_errors": 0,
+                    "profile_faults": 0,
+                    "value_faults": 0,
+                    "syntax_faults": 0,
+                    "state": "OBSERVED"
+                }
+            },
+            "G30.B": {
+                "status": "PASS",
+                "expected": {
+                    "review_errors": 2,
+                    "profile_faults": 1,
+                    "value_faults": 1,
+                    "syntax_faults": 0,
+                    "state": "NEEDS_REVIEW"
+                },
+                "actual": {
+                    "review_errors": 2,
+                    "profile_faults": 1,
+                    "value_faults": 1,
+                    "syntax_faults": 0,
+                    "state": "NEEDS_REVIEW"
+                }
+            },
+            "H13.A": {
+                "status": "PASS",
+                "expected": {
+                    "review_errors": 0,
+                    "state": "OBSERVED"
+                },
+                "actual": {
+                    "review_errors": 0,
+                    "state": "OBSERVED"
+                }
+            },
+            "H13.B": {
+                "status": "PASS",
+                "expected": {
+                    "review_errors": 1,
+                    "state": "NEEDS_REVIEW"
+                },
+                "actual": {
+                    "review_errors": 1,
+                    "state": "NEEDS_REVIEW"
+                }
+            },
+            "H20.A": {
+                "status": "PASS",
+                "source": "GA4 session rate",
+                "actual": 5,
+                "evidence": {
+                    "sessions": 300,
+                    "converted_sessions": 15,
+                    "conversions": 15,
+                    "conversion_rate": 0.05,
+                    "revenue_cents": 0
+                }
+            },
+            "H20.B": {
+                "status": "PASS",
+                "source": "GA4 session rate",
+                "actual": null,
+                "evidence": {
+                    "sessions": 300,
+                    "converted_sessions": null,
+                    "conversions": 0,
+                    "conversion_rate": null,
+                    "revenue_cents": 0
+                }
+            },
+            "H26.A": {
+                "status": "PASS",
+                "source": "GA4 session rate",
+                "actual": 4,
+                "evidence": {
+                    "sessions": 200,
+                    "converted_sessions": 8,
+                    "conversions": 8,
+                    "conversion_rate": 0.04,
+                    "revenue_cents": 0
+                }
+            },
+            "H26.B": {
+                "status": "PASS",
+                "source": "GA4 session rate",
+                "actual": null,
+                "evidence": {
+                    "sessions": 0,
+                    "converted_sessions": 0,
+                    "conversions": 0,
+                    "conversion_rate": null,
+                    "revenue_cents": 0
+                }
+            },
+            "J07.A": {
+                "status": "PASS",
+                "expected": {
+                    "gap_phrases": 1,
+                    "shared_gaps": 1,
+                    "state": "NEEDS_REVIEW"
+                },
+                "actual": {
+                    "gap_phrases": 1,
+                    "shared_gaps": 1,
+                    "state": "NEEDS_REVIEW"
+                }
+            },
+            "J07.B": {
+                "status": "PASS",
+                "expected": {
+                    "gap_phrases": 2,
+                    "shared_gaps": 0,
+                    "state": "NEEDS_REVIEW"
+                },
+                "actual": {
+                    "gap_phrases": 2,
+                    "shared_gaps": 0,
+                    "state": "NEEDS_REVIEW"
+                }
+            },
+            "J08.A": {
+                "status": "PASS",
+                "expected": {
+                    "gap_phrases": 2,
+                    "state": "NEEDS_REVIEW"
+                },
+                "actual": {
+                    "gap_phrases": 2,
+                    "state": "NEEDS_REVIEW"
+                }
+            },
+            "J08.B": {
+                "status": "PASS",
+                "expected": {
+                    "gap_phrases": 1,
+                    "state": "NEEDS_REVIEW"
+                },
+                "actual": {
+                    "gap_phrases": 1,
+                    "state": "NEEDS_REVIEW"
+                }
+            },
+            "J13.A": {
+                "status": "PASS",
+                "source": "Backlink domains",
+                "actual": 2,
+                "evidence": {
+                    "backlinks": 2,
+                    "referring_domains": 2,
+                    "follow_links": 0,
+                    "nofollow_links": 0,
+                    "unknown_relation_links": 2,
+                    "empty_anchor_links": 0,
+                    "unknown_anchor_links": 2
+                }
+            },
+            "J13.B": {
+                "status": "PASS",
+                "source": "Backlink domains",
+                "actual": 1,
+                "evidence": {
+                    "backlinks": 2,
+                    "referring_domains": 1,
+                    "follow_links": 0,
+                    "nofollow_links": 0,
+                    "unknown_relation_links": 2,
+                    "empty_anchor_links": 0,
+                    "unknown_anchor_links": 2
+                }
+            },
+            "J19.A": {
+                "status": "PASS",
+                "source": "GSC ranking opportunity",
+                "actual": true,
+                "evidence": {
+                    "source": "GSC",
+                    "impressions": 400,
+                    "clicks": 40,
+                    "ctr": 0.1,
+                    "average_position": 11
+                }
+            },
+            "J19.B": {
+                "status": "PASS",
+                "source": "GSC ranking opportunity",
+                "actual": null,
+                "evidence": "no_suggestion"
+            },
+            "K15.A": {
+                "status": "PASS",
+                "source": "GSC CTR comparison",
+                "actual": 1,
+                "evidence": [
+                    0.02,
+                    0.01
+                ]
+            },
+            "K15.B": {
+                "status": "PASS",
+                "source": "GSC CTR comparison",
+                "actual": null,
+                "evidence": "missing_impressions"
+            },
+            "K16.A": {
+                "status": "PASS",
+                "source": "GSC position comparison",
+                "actual": 5,
+                "evidence": [
+                    3,
+                    8
+                ]
+            },
+            "K16.B": {
+                "status": "PASS",
+                "source": "GSC position comparison",
+                "actual": -5,
+                "evidence": [
+                    8,
+                    3
+                ]
+            },
+            "K18.A": {
+                "status": "PASS",
+                "source": "GSC CTR opportunity",
+                "actual": 0.05,
+                "evidence": {
+                    "source": "GSC",
+                    "impressions": 10000,
+                    "clicks": 5,
+                    "ctr": 0.0005,
+                    "average_position": 6
+                }
+            },
+            "K18.B": {
+                "status": "PASS",
+                "source": "GSC CTR opportunity",
+                "actual": null,
+                "evidence": "no_suggestion"
+            },
+            "N04.A": {
+                "status": "PASS",
+                "expected": {
+                    "review_errors": 0,
+                    "state": "OBSERVED"
+                },
+                "actual": {
+                    "review_errors": 0,
+                    "state": "OBSERVED"
+                }
+            },
+            "N04.B": {
+                "status": "PASS",
+                "expected": {
+                    "review_errors": 1,
+                    "state": "NEEDS_REVIEW"
+                },
+                "actual": {
+                    "review_errors": 1,
+                    "state": "NEEDS_REVIEW"
+                }
+            },
+            "N05.A": {
+                "status": "PASS",
+                "expected": {
+                    "review_errors": 0,
+                    "state": "OBSERVED"
+                },
+                "actual": {
+                    "review_errors": 0,
+                    "state": "OBSERVED"
+                }
+            },
+            "N05.B": {
+                "status": "PASS",
+                "expected": {
+                    "review_errors": 1,
+                    "state": "NEEDS_REVIEW"
+                },
+                "actual": {
+                    "review_errors": 1,
+                    "state": "NEEDS_REVIEW"
+                }
+            },
+            "N06.A": {
+                "status": "PASS",
+                "expected": {
+                    "review_errors": 0,
+                    "state": "OBSERVED"
+                },
+                "actual": {
+                    "review_errors": 0,
+                    "state": "OBSERVED"
+                }
+            },
+            "N06.B": {
+                "status": "PASS",
+                "expected": {
+                    "review_errors": 1,
+                    "state": "NEEDS_REVIEW"
+                },
+                "actual": {
+                    "review_errors": 1,
+                    "state": "NEEDS_REVIEW"
+                }
+            },
+            "N12.A": {
+                "status": "PASS",
+                "expected": {
+                    "review_errors": 0,
+                    "state": "OBSERVED"
+                },
+                "actual": {
+                    "review_errors": 0,
+                    "state": "OBSERVED"
+                }
+            },
+            "N12.B": {
+                "status": "PASS",
+                "expected": {
+                    "review_errors": 1,
+                    "state": "NEEDS_REVIEW"
+                },
+                "actual": {
+                    "review_errors": 1,
+                    "state": "NEEDS_REVIEW"
+                }
+            },
+            "O05.A": {
+                "status": "PASS",
+                "source": "Backlink target",
+                "actual": true,
+                "evidence": {
+                    "backlinks": 1,
+                    "referring_domains": 1,
+                    "follow_links": 0,
+                    "nofollow_links": 0,
+                    "unknown_relation_links": 1,
+                    "empty_anchor_links": 0,
+                    "unknown_anchor_links": 1
+                }
+            },
+            "O05.B": {
+                "status": "PASS",
+                "source": "Backlink target",
+                "actual": false,
+                "evidence": "BACKLINK_TARGET_MISMATCH"
+            },
+            "O15.A": {
+                "status": "PASS",
+                "source": "Export freshness",
+                "actual": true,
+                "evidence": "consistent"
+            },
+            "O15.B": {
+                "status": "PASS",
+                "source": "Export freshness",
+                "actual": false,
+                "evidence": "freshness"
+            },
+            "O16.A": {
+                "status": "PASS",
+                "source": "Export row count",
+                "actual": 0,
+                "evidence": "consistent"
+            },
+            "O16.B": {
+                "status": "PASS",
+                "source": "Export row count",
+                "actual": 2,
+                "evidence": "incomplete"
+            },
+            "O18.A": {
+                "status": "PASS",
+                "source": "GA4 missing values",
+                "actual": 0,
+                "evidence": {
+                    "sessions": 1,
+                    "converted_sessions": 0,
+                    "conversions": 0,
+                    "conversion_rate": 0,
+                    "revenue_cents": 0
+                }
+            },
+            "O18.B": {
+                "status": "PASS",
+                "source": "GA4 missing values",
+                "actual": null,
+                "evidence": {
+                    "sessions": 1,
+                    "converted_sessions": null,
+                    "conversions": 0,
+                    "conversion_rate": null,
+                    "revenue_cents": 0
+                }
+            },
+            "M11.A": {
+                "status": "PASS",
+                "source": "export_preflight"
+            },
+            "M11.B": {
+                "status": "PASS",
+                "source": "export_preflight"
+            },
+            "M18.A": {
+                "status": "PASS",
+                "source": "export_preflight"
+            },
+            "M18.B": {
+                "status": "PASS",
+                "source": "export_preflight"
+            },
+            "M22.A": {
+                "status": "PASS",
+                "source": "export_preflight"
+            },
+            "M22.B": {
+                "status": "PASS",
+                "source": "export_preflight"
+            }
+        },
+        "blocked": {
+            "no_adapter": [
+                "P04.A",
+                "P04.B",
+                "P06.A",
+                "P06.B",
+                "P08.A",
+                "P08.B",
+                "P09.A",
+                "P09.B",
+                "P10.A",
+                "P10.B",
+                "P11.A",
+                "P11.B",
+                "P12.A",
+                "P12.B",
+                "P13.A",
+                "P13.B",
+                "P14.A",
+                "P14.B",
+                "P15.A",
+                "P15.B",
+                "P16.A",
+                "P16.B",
+                "P17.A",
+                "P17.B",
+                "P18.A",
+                "P18.B",
+                "P19.A",
+                "P19.B",
+                "P20.A",
+                "P20.B",
+                "A33.A",
+                "A33.B",
+                "B07.A",
+                "B07.B",
+                "B08.A",
+                "B08.B",
+                "B09.A",
+                "B09.B",
+                "B21.A",
+                "B21.B",
+                "B23.A",
+                "B23.B",
+                "B24.A",
+                "B24.B",
+                "B28.A",
+                "B28.B",
+                "B29.A",
+                "B29.B",
+                "B30.A",
+                "B30.B",
+                "B31.A",
+                "B31.B",
+                "B32.A",
+                "B32.B",
+                "C10.A",
+                "C10.B",
+                "C14.A",
+                "C14.B",
+                "C17.A",
+                "C17.B",
+                "C18.A",
+                "C18.B",
+                "C21.A",
+                "C21.B",
+                "G02.A",
+                "G02.B",
+                "G03.A",
+                "G03.B",
+                "G04.A",
+                "G04.B",
+                "G05.A",
+                "G05.B",
+                "G06.A",
+                "G06.B",
+                "G07.A",
+                "G07.B",
+                "G08.A",
+                "G08.B",
+                "G10.A",
+                "G10.B",
+                "G11.A",
+                "G11.B",
+                "G12.A",
+                "G12.B",
+                "G13.A",
+                "G13.B",
+                "G17.A",
+                "G17.B",
+                "G19.A",
+                "G19.B",
+                "G22.A",
+                "G22.B",
+                "G23.A",
+                "G23.B",
+                "G24.A",
+                "G24.B",
+                "G25.A",
+                "G25.B",
+                "G26.A",
+                "G26.B",
+                "G28.A",
+                "G28.B",
+                "G29.A",
+                "G29.B",
+                "H01.A",
+                "H01.B",
+                "H03.A",
+                "H03.B",
+                "H04.A",
+                "H04.B",
+                "H06.A",
+                "H06.B",
+                "H07.A",
+                "H07.B",
+                "H08.A",
+                "H08.B",
+                "H09.A",
+                "H09.B",
+                "H12.A",
+                "H12.B",
+                "H14.A",
+                "H14.B",
+                "H15.A",
+                "H15.B",
+                "H17.A",
+                "H17.B",
+                "H19.A",
+                "H19.B",
+                "H21.A",
+                "H21.B",
+                "H22.A",
+                "H22.B",
+                "H23.A",
+                "H23.B",
+                "H24.A",
+                "H24.B",
+                "H28.A",
+                "H28.B",
+                "H29.A",
+                "H29.B",
+                "H30.A",
+                "H30.B",
+                "H32.A",
+                "H32.B",
+                "I08.A",
+                "I08.B",
+                "I09.A",
+                "I09.B",
+                "I10.A",
+                "I10.B",
+                "I11.A",
+                "I11.B",
+                "I12.A",
+                "I12.B",
+                "I13.A",
+                "I13.B",
+                "I14.A",
+                "I14.B",
+                "I15.A",
+                "I15.B",
+                "I16.A",
+                "I16.B",
+                "I17.A",
+                "I17.B",
+                "I18.A",
+                "I18.B",
+                "J01.A",
+                "J01.B",
+                "J02.A",
+                "J02.B",
+                "J03.A",
+                "J03.B",
+                "J04.A",
+                "J04.B",
+                "J05.A",
+                "J05.B",
+                "J06.A",
+                "J06.B",
+                "J09.A",
+                "J09.B",
+                "J10.A",
+                "J10.B",
+                "J11.A",
+                "J11.B",
+                "J12.A",
+                "J12.B",
+                "J14.A",
+                "J14.B",
+                "J16.A",
+                "J16.B",
+                "J17.A",
+                "J17.B",
+                "K09.A",
+                "K09.B",
+                "K10.A",
+                "K10.B",
+                "K11.A",
+                "K11.B",
+                "K12.A",
+                "K12.B",
+                "K13.A",
+                "K13.B",
+                "K14.A",
+                "K14.B",
+                "K17.A",
+                "K17.B",
+                "N01.A",
+                "N01.B",
+                "N02.A",
+                "N02.B",
+                "N03.A",
+                "N03.B",
+                "N07.A",
+                "N07.B",
+                "N08.A",
+                "N08.B",
+                "N09.A",
+                "N09.B",
+                "N13.A",
+                "N13.B",
+                "N14.A",
+                "N14.B",
+                "O01.A",
+                "O01.B",
+                "O02.A",
+                "O02.B",
+                "O03.A",
+                "O03.B",
+                "O04.A",
+                "O04.B",
+                "O06.A",
+                "O06.B",
+                "O07.A",
+                "O07.B",
+                "O08.A",
+                "O08.B",
+                "O09.A",
+                "O09.B",
+                "O10.A",
+                "O10.B",
+                "O12.A",
+                "O12.B",
+                "O14.A",
+                "O14.B",
+                "O17.A",
+                "O17.B",
+                "D01.A",
+                "D01.B",
+                "D02.A",
+                "D02.B",
+                "D03.A",
+                "D03.B",
+                "D04.A",
+                "D04.B",
+                "D10.A",
+                "D10.B",
+                "D11.A",
+                "D11.B",
+                "D13.A",
+                "D13.B",
+                "D14.A",
+                "D14.B",
+                "D15.A",
+                "D15.B",
+                "D16.A",
+                "D16.B",
+                "D17.A",
+                "D17.B",
+                "D19.A",
+                "D19.B",
+                "D20.A",
+                "D20.B",
+                "D21.A",
+                "D21.B"
+            ]
+        }
+    }
+}

@@ -1,0 +1,131 @@
+{
+    "rows": 36,
+    "internal_paths": 45,
+    "characters": {
+        "seo-page-audit": {
+            "ru": 11101,
+            "uk": 13967,
+            "en": 10472
+        },
+        "search-console-ctr": {
+            "ru": 11521,
+            "uk": 14366,
+            "en": 14725
+        },
+        "content-search-intent": {
+            "ru": 11076,
+            "uk": 13898,
+            "en": 14281
+        },
+        "keyword-optimization": {
+            "ru": 11029,
+            "uk": 13940,
+            "en": 14087
+        },
+        "technical-seo-errors": {
+            "ru": 10511,
+            "uk": 13546,
+            "en": 13643
+        },
+        "measure-seo-impact": {
+            "ru": 15412,
+            "uk": 14051,
+            "en": 14248
+        },
+        "seo-audit-tool-cost": {
+            "en": 12995,
+            "ru": 12890,
+            "uk": 13221
+        },
+        "content-gap-analysis": {
+            "en": 13954,
+            "ru": 13920,
+            "uk": 15303
+        },
+        "keyword-cannibalization": {
+            "en": 13374,
+            "ru": 12216,
+            "uk": 13298
+        },
+        "ai-seo-tool-limits": {
+            "en": 14655,
+            "ru": 14165,
+            "uk": 14457
+        },
+        "seo-audit-checklist": {
+            "en": 14189,
+            "ru": 16059,
+            "uk": 16094
+        },
+        "internal-linking-strategy": {
+            "en": 13628,
+            "ru": 13866,
+            "uk": 15177
+        }
+    },
+    "characters_outside_details_tables": {
+        "seo-page-audit": {
+            "ru": 10477,
+            "uk": 13391,
+            "en": 9901
+        },
+        "search-console-ctr": {
+            "ru": 10897,
+            "uk": 13790,
+            "en": 14154
+        },
+        "content-search-intent": {
+            "ru": 10452,
+            "uk": 13322,
+            "en": 13710
+        },
+        "keyword-optimization": {
+            "ru": 10405,
+            "uk": 13364,
+            "en": 13516
+        },
+        "technical-seo-errors": {
+            "ru": 9887,
+            "uk": 12970,
+            "en": 13072
+        },
+        "measure-seo-impact": {
+            "ru": 14788,
+            "uk": 13475,
+            "en": 13677
+        },
+        "seo-audit-tool-cost": {
+            "en": 2388,
+            "ru": 2509,
+            "uk": 2470
+        },
+        "content-gap-analysis": {
+            "en": 2361,
+            "ru": 2380,
+            "uk": 2379
+        },
+        "keyword-cannibalization": {
+            "en": 2284,
+            "ru": 2325,
+            "uk": 2366
+        },
+        "ai-seo-tool-limits": {
+            "en": 2290,
+            "ru": 2375,
+            "uk": 2364
+        },
+        "seo-audit-checklist": {
+            "en": 3063,
+            "ru": 3168,
+            "uk": 3186
+        },
+        "internal-linking-strategy": {
+            "en": 2017,
+            "ru": 1962,
+            "uk": 2050
+        }
+    },
+    "characters_needed": [],
+    "missing_candidates": [],
+    "editorial_review": "required"
+}

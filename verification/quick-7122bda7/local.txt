@@ -1,0 +1,28 @@
+PASS PDF catalog 125 exports, 325 pages, tagged order, bounds, localized footers and content
+PASS localized PDF audit titles and unknown code fallback
+PASS nested labels, literal search terms, SEO page budget and 89 headings per language
+PASS system labels in 21 exports and literal SERP inputs
+PASS 125 files, 650 rendered pages, 153444 word regions with ink at 72 and 144 dpi combined
+PASS 36 additional PDF files, 74 pages, bounds, localized footers, content and tagged order
+PASS 36 files, 148 rendered pages, 28528 word regions with ink at 72 and 144 dpi combined
+{"files":125,"known_tokens":{"NOINDEX_META":3,"REVIEW_NOINDEX_META":3,"USER_IMPORTED_DATA":3,"NO_RECORDED_CONVERSIONS":3,"WILSON_95_DESCRIPTIVE":12,"USER_SUPPLIED_HTML":6,"organic_search":3},"new_occurrences_by_file":[]}
+{"files":36,"known_tokens":{"0_to_1":6},"new_occurrences_by_file":[]}
+PASS en 1197 form, error, factor and PDF labels
+PASS ru 1197 form, error, factor and PDF labels
+PASS ua 1197 form, error, factor and PDF labels
+PASS en 41 messages, 8 field and 7 meaning checks
+PASS ru 41 messages, 8 field and 7 meaning checks
+PASS ua 41 messages, 8 field and 7 meaning checks
+22 dictionaries, 830 keys, 0 issues
+PASS locale inventory
+{"status":"PASS","checks":127,"keys_per_locale":41,"scope":"Complete ServiceWorkbench client error dictionary EN\/RU\/UA anduk alias;not all site translations"}
+{"status":"PASS","checks":13,"scope":"New error messages EN\/RU\/UK\/UA nonempty,UA alias"}
+PASS 177 dataset comparison assertions
+PASS 432 monthly examples, 1296 localized rows, arithmetic and draft status
+PASS 162 open IDs, 324 independent case descriptions, inventory only
+PASS 324 controls and catalog round trips, application {"PASS":30,"BLOCKED":294}
+PASS mismatch, exception, continuation, blocked strict status and no automatic acceptance
+    117 different-project INCOMPARABLE
+    102 same COMPARABLE
+     12 same INCOMPARABLE
+      3 same PARTIAL_COMPARISON
