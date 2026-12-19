@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__."/../src/Dashboard/ProjectRepository.php";
+use AIVisiory\Dashboard\ProjectRepository;
 require_once __DIR__.'/../src/Security.php';require_once __DIR__.'/../src/SessionGuard.php';require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/Google/GoogleOAuth.php';
 use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Infrastructure\Db;use AIVisiory\Google\GoogleOAuth;
 Security::headers();header('Cache-Control: no-store');if(($_SERVER['REQUEST_METHOD']??'')!=='POST'){http_response_code(405);exit;}
@@ -10,7 +12,7 @@ try {
     $id=Security::requireIdentity($_SESSION);
     Security::requireCsrf($_POST['csrf']??null);
     $project=filter_var($_POST['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
-    if(!$project||!Security::projectAccess(Db::connect(),$id['tenant_id'],$id['user_id'],$project))throw new RuntimeException('FORBIDDEN');
+    if(!$project||!ProjectRepository::activeProject(Db::connect(),$id['tenant_id'],$id['user_id'],$project))throw new RuntimeException('FORBIDDEN');
     $url=isset($_POST['source'])
         ?GoogleOAuth::begin($_SESSION,$id['tenant_id'],$id['user_id'],$project,$_POST['source'],$lang)
         :'/aivisiory/google-resources?project_id='.$project.'&lang='.$lang;

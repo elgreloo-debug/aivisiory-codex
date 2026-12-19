@@ -12,6 +12,7 @@ use AIVisiory\Security\Security;
 use AIVisiory\Security\SessionGuard;
 use AIVisiory\Infrastructure\Db;
 use AIVisiory\Google\GoogleConnections;
+use AIVisiory\Dashboard\ProjectRepository;
 
 Security::headers();
 header('Cache-Control: no-store');
@@ -51,6 +52,13 @@ try {
     if (!$project) throw new RuntimeException('FORBIDDEN');
     $db = Db::connect();
     if (!Security::projectAccess($db, $identity['tenant_id'], $identity['user_id'], $project)) throw new RuntimeException('FORBIDDEN');
+    $archived = !ProjectRepository::activeProject($db, $identity['tenant_id'], $identity['user_id'], $project);
+    $enabled = $enabled && !$archived;
+    $archiveNotice = match($lang) {
+        'ru'=>'Проект в архиве. Чтобы подключить или выбрать ресурс Google, восстановите проект. Отключение доступно.',
+        'uk'=>'Проєкт в архіві. Щоб підключити або вибрати ресурс Google, відновіть проєкт. Відключення доступне.',
+        default=>'This project is archived. Restore it to connect or choose a Google resource. You can still disconnect.',
+    };
     if ($requestMethod === 'POST') {
         Security::requireCsrf($_POST['csrf'] ?? null);
         $connection = filter_var($_POST['connection_id'] ?? null, FILTER_VALIDATE_INT, ['options'=>['min_range'=>1]]);
@@ -65,7 +73,7 @@ try {
             $source=$_POST['source']??'';
             if (!is_string($source) || !isset($services[$source])) throw new InvalidArgumentException('INVALID_RESOURCE_TYPE');
             if (!$enabled) {
-                $message=$t['paused'];
+                $message=$archived?'':$t['paused'];
             } else {
                 $args=[$db,$identity['tenant_id'],$identity['user_id'],$project,$connection];
                 try {
@@ -110,7 +118,9 @@ $crumbs = Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$t['dashboard'
 <?=$crumbs?><nav class="locale-switch" aria-label="<?=$e($t['language'])?>"><a href="?project_id=<?=$project?>&lang=en" lang="en">EN</a> · <a href="?project_id=<?=$project?>&lang=ru" lang="ru">RU</a> · <a href="?project_id=<?=$project?>&lang=uk" lang="uk">UA</a></nav>
 <p><a href="/aivisiory/dashboard?lang=<?=$e($lang)?>">← <?=$e($t['dashboard'])?></a></p>
 <h1><?=$e($t['title'])?></h1>
-<?php if (!$enabled): ?>
+<?php if ($archived): ?>
+<p class="notice" role="status"><?=$e($archiveNotice)?></p>
+<?php elseif (!$enabled): ?>
 <p><?=$e($t['intro'])?></p><p class="notice" role="status"><?=$e($t['paused'])?></p>
 <?php endif; ?>
 <p><?=$e($t['access'])?></p>

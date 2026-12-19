@@ -79,6 +79,17 @@ try {
             str_contains($html,$label.' Google Search Console') && str_contains($html,$label.' Google Analytics 4')
             && !str_contains($html,$tokens['GSC']['access_token']) && !str_contains($html,$tokens['GA4']['access_token']),"settings $lang");
     }
+    $archiveUi=$db->prepare('UPDATE projects SET archived_at=? WHERE tenant_id=? AND id=?');
+    $archiveUi->execute([gmdate('Y-m-d H:i:s'),$f->tenant,$f->projects[0]]);
+    foreach(['en'=>'This project is archived','ru'=>'Проект в архиве','ua'=>'Проєкт в архіві'] as $lang=>$notice){
+        $_GET=['project_id'=>$f->projects[0],'lang'=>$lang];
+        ob_start();
+        (static function(){require __DIR__.'/../../public/google_resources.php';})();
+        $html=ob_get_clean();
+        verifyGoogle(str_contains($html,$notice)&&substr_count($html,' disabled>')===2
+            &&substr_count($html,'value="disconnect"')===2&&!str_contains($html,'value="choose"'),"archive controls $lang");
+    }
+    $archiveUi->execute([null,$f->tenant,$f->projects[0]]);
     session_destroy();
     foreach (['GA4'=>'GSC','GSC'=>'GA4'] as $type=>$other) {
         $id=(int)$ids[$type];

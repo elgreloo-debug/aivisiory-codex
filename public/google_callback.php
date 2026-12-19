@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__."/../src/Dashboard/ProjectRepository.php";
+use AIVisiory\Dashboard\ProjectRepository;
 require_once __DIR__.'/../src/Security.php';require_once __DIR__.'/../src/SessionGuard.php';require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/Google/GoogleOAuth.php';require_once __DIR__.'/../src/Google/GoogleConnections.php';
 use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Infrastructure\Db;use AIVisiory\Google\GoogleOAuth;use AIVisiory\Google\GoogleConnections;
 Security::headers();header('Cache-Control: no-store');if(($_SERVER['REQUEST_METHOD']??'')!=='GET'){http_response_code(405);exit;}
@@ -16,7 +18,7 @@ try {
     $code=$_GET['code']??null;
     if(!is_string($code)||strlen($code)>4096||$code==='')throw new RuntimeException('OAUTH_CODE_INVALID');
     $db=Db::connect();
-    if(!Security::projectAccess($db,$id['tenant_id'],$id['user_id'],$pending['project']))throw new RuntimeException('FORBIDDEN');
+    if(!ProjectRepository::activeProject($db,$id['tenant_id'],$id['user_id'],$pending['project']))throw new RuntimeException('FORBIDDEN');
     $tokens=GoogleOAuth::exchange($code,$pending['verifier']);
     GoogleOAuth::validateTokens($tokens,$pending['source']);
     $googleIdentity=GoogleOAuth::identity($tokens['access_token']);
