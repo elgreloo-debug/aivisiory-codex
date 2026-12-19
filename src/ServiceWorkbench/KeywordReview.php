@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/Analytics.php';
 require_once __DIR__.'/KeywordDemand.php';
+require_once __DIR__.'/Analyses.php';
 
 /** Textual cues for editorial review only. Never overwrite an imported classification. */
 final class KeywordReview
@@ -34,15 +35,37 @@ final class KeywordReview
         ],
     ];
 
+    private static function observation(mixed $sample,string $keyword,array $period):array
+    {
+        if(!is_array($sample)||array_diff(array_keys($sample),['observed_at','location','description','result']))
+            throw new \InvalidArgumentException('INVALID_OBSERVATION');
+        $row=$sample['result']??null;
+        if(!is_array($row)||array_diff(array_keys($row),['url','position','features','snippet']))
+            throw new \InvalidArgumentException('INVALID_SEARCH_RESULT');
+        $snapshot=Analyses::run('rank_tracking',['keyword'=>$keyword,'location'=>$sample['location']??null,
+            'observed_at'=>$sample['observed_at']??null,'rows'=>[$row]]);
+        $date=substr($snapshot['observed_at'],0,10);
+        if($date<$period['start']||$date>$period['end'])throw new \InvalidArgumentException('OBSERVATION_OUTSIDE_PERIOD');
+        $result=$snapshot['observations'][0];
+        $description=array_key_exists('description',$sample)?Input::text($sample['description'],3000):null;
+        $snippet=$result['snippet']??'';
+        return ['observed_at'=>$snapshot['observed_at'],'location'=>$snapshot['location'],'position'=>$result['position'],
+            'snippet_observed'=>$snippet!=='','description_match'=>$description===null||$snippet===''?null:$description===$snippet,
+            'product_result_reported'=>isset($result['features'])?in_array('product-result',$result['features'],true):null];
+    }
+
     public static function review(array $input,string $locale):array
     {
         $rules=self::CUES[$locale==='uk'?'ua':$locale]??throw new \InvalidArgumentException('INVALID_LOCALE');
         $analysis=Analytics::keywords($input);
         $rows=[];
         $demand=[];
+        $observations=[];
         $end=$analysis['period']['end'];
         $lastYear=(int)substr($end,0,4)-(substr($end,5)==='12-31'?0:1);
         foreach($input['rows'] as $original){
+            if(array_key_exists('observation',$original))
+                $observations[Input::key($original['keyword'])]=self::observation($original['observation'],$original['keyword'],$analysis['period']);
             if(!array_key_exists('demand',$original))continue;
             if(!is_array($original['demand']))throw new \InvalidArgumentException('INVALID_DEMAND');
             $demand[Input::key($original['keyword'])]=KeywordDemand::analyze($original['demand'],$lastYear);
@@ -71,8 +94,9 @@ final class KeywordReview
                 'local_cue'=>$local&&!$negative,'cues'=>$hits,'negation'=>$negative,
                 'conflict'=>$suggestion!=='unknown'&&$item['intent']!=='unknown'&&$suggestion!==$item['intent']];
             if(isset($demand[$query]))$entry['demand']=$demand[$query];
+            if(isset($observations[$query]))$entry['observation']=$observations[$query];
             $rows[]=$entry;
         }
-        return ['scope'=>$demand?'IMPORTED_DEMAND_AND_LEXICAL_REVIEW':'LEXICAL_REVIEW_ONLY','provider_verified'=>false,'period'=>$analysis['period'],'rows'=>$rows];
+        return ['scope'=>$observations?'IMPORTED_KEYWORD_REVIEW':($demand?'IMPORTED_DEMAND_AND_LEXICAL_REVIEW':'LEXICAL_REVIEW_ONLY'),'provider_verified'=>false,'period'=>$analysis['period'],'rows'=>$rows];
     }
 }

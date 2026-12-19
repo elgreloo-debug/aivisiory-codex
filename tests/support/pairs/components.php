@@ -27,6 +27,7 @@ const PAIR_COMPONENTS=PAIR_INTENT+PAIR_FUNNEL+PAIR_VISIBILITY+PAIR_PERFORMANCE+P
     'H24'=>'Order retry','H28'=>'Single currency average','O08'=>'Net revenue after refunds',
     'P06'=>'Shared missing attributes','J09'=>'Shared missing topics',
     'J12'=>'Rival heading structure','O04'=>'Scoped SERP task','J06'=>'Organic hosts','J10'=>'Organic position',
+    'K10'=>'Displayed description','K11'=>'Reported product appearance',
     'P17'=>'Observed snippet','J14'=>'Observed local pack','K12'=>'Dated carousel',
     'G02'=>'AI crawler and index rules','G23'=>'Distinct responses citing competitor','G24'=>'Entity in supplied answer',
     'P08'=>'Graph E06 evidence','P11'=>'HTTP and robots meta diagnostics',
@@ -136,6 +137,19 @@ function pairComponentValue(string $id,array $args):array {
     if(isset(PAIR_BRIEFS[$id]))return pairChecklist($args);
     if($id==='P06'||$id==='J09')return pairSharedGap($args);
     if(isset(PAIR_PERFORMANCE[$id]))return pairPerformance($id,$args);
+    if($id==='K10'||$id==='K11'){
+        $row=['url'=>'https://shop.test/p','position'=>3];
+        $sample=['observed_at'=>'2026-01-01T12:00:00Z','location'=>'Kyiv'];
+        if($id==='K10'){
+            $sample['description']=$args[0];
+            if($args[1]!==null)$row['snippet']=$args[1];
+        }else $row['features']=[$args[0]];
+        $sample['result']=$row;
+        $r=\AIVisiory\ServiceWorkbench\KeywordReview::review(['start'=>'2026-01-01','end'=>'2026-01-01',
+            'rows'=>[['keyword'=>'tea','intent'=>'commercial','observation'=>$sample]]],'en');
+        $obs=$r['rows'][0]['observation'];
+        return [$obs[$id==='K10'?'description_match':'product_result_reported']===true,$obs];
+    }
     if($id==='J12'){
         $h=\AIVisiory\Seo\HtmlSignals::inspect($args[0],'https://rival.test/p')['headings'];
         return [[$h['h1'],$h['h2']],$h];

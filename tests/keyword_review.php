@@ -47,3 +47,24 @@ foreach([['market'=>'FR'],['language'=>'en'],['source'=>'new'],['metric'=>'visit
     catch(InvalidArgumentException $e){}
 }
 echo "PASS annual comparison, stable keyword identity, ties, gaps and 8 invalid series\n";
+
+$observation=['observed_at'=>'2026-01-02T23:59:59Z','location'=>'Kyiv','description'=>'Чай'];
+$rank=['url'=>'https://shop.test/tea','position'=>2];
+$check=static function(array $row,array $change=[])use($observation,$rank){
+    $sample=$change+$observation+['result'=>$row+$rank];
+    $r=KeywordReview::review(['start'=>'2026-01-01','end'=>'2026-01-02',
+        'rows'=>[['keyword'=>'Чай','intent'=>'commercial','observation'=>$sample]]],'ua');
+    return $r['rows'][0]['observation'];
+};
+$r=$check([]);
+if($r['description_match']!==null||$r['product_result_reported']!==null||$r['snippet_observed'])
+    throw new RuntimeException('Missing evidence');
+$r=$check(['snippet'=>'Чай для дому','features'=>['markup']]);
+if($r['description_match']!==false||$r['product_result_reported']!==false||!$r['snippet_observed'])
+    throw new RuntimeException('Markup or partial text credited');
+foreach([[[],['observed_at'=>'2026-01-03T00:00:00Z']],[['position'=>0],[]],[['features'=>'product-result'],[]],
+    [['schema'=>'Product'],[]],[[],['location'=>'']]] as [$row,$change]){
+    try{$check($row,$change);throw new RuntimeException('Invalid observation accepted');}
+    catch(InvalidArgumentException){}
+}
+echo "PASS observed snippet, missing evidence, markup and observation bounds\n";
