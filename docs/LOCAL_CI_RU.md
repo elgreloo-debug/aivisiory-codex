@@ -6,6 +6,8 @@
 
 | Команда | Когда запускать |
 |---|---|
+| `php scripts/local_ci.php native` | [Повтор GSC и GA4](../verification/native-cli-replay/README.md), ошибки и 50 000 строк GSC |
+| `php scripts/local_ci.php canonical` | Проверка общего JSON на 1 000 000 строк в отдельной MySQL |
 | `php scripts/local_ci.php history` | Сравнение разрезов, фильтры, причины отказов и сохранение в изолированной MySQL. [Границы проверки](../verification/history-review/README.md) |
 | `php scripts/local_ci.php report` | Изменились реестр, расчёт процентов или доказательства. Требуется предыдущая ревизия из ссылки в отчёте |
 | `php scripts/local_ci.php rules` | Изменились вычисления, схемы или рекомендации. Перечень берётся из service-rules.yml |

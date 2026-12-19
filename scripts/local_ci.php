@@ -15,8 +15,8 @@ if ($batch) {
 }
 $extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !in_array($profile, ['rules','pdf','services','drafts','history','recovery','ui','chromium','firefox','webkit','report'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php rules|pdf|services|drafts|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !in_array($profile, ['rules','pdf','services','drafts','canonical','native','history','recovery','ui','chromium','firefox','webkit','report'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php rules|pdf|services|drafts|canonical|native|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -168,7 +168,17 @@ try {
         }
     } else {
         disposableMysql($dir,$server);
-        if ($profile==='history') {
+        if (in_array($profile,['native','canonical'],true)) {
+            putenv('AIVISIORY_RATE_SECRET='.bin2hex(random_bytes(32)));
+            putenv('AIVISIORY_LARGE_DATASET_ENABLED=YES');
+            if ($profile==='native') {
+                putenv('AIVISIORY_PILOT_LIMITS=YES');
+                launchLocal(['php','tests/integration/native_cli_replay.php'],$log);
+                launchLocal(["php","tests/integration/server_file_preflight_20261115.php"],$log);
+            }
+            putenv('AIVISIORY_PILOT_LIMITS=NO');
+            launchLocal(['php','-d','memory_limit=128M','tests/integration/import_scale.php',$profile],$log);
+        } elseif ($profile==='history') {
             foreach (['dataset_comparison_20261105','comparison_source_context_20261110','comparison_calendar_20261122',
                 'report_comparison_v514','report_comparison_reason_text_v522','comparison_display_labels_20261115',
                 'decline_comparison_semantics_20261117','decline_content_comparison_20261115',

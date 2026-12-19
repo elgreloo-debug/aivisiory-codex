@@ -1,5 +1,5 @@
 {
-  "version": "local-acceptance-overlay-20261219-v36",
+  "version": "local-acceptance-overlay-20261219-v37",
   "baseline": "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json",
   "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
   "overrides": {
@@ -34,46 +34,10 @@
       "next_action": "Baseline выбран по делегированию владельца; правовые категории/применение retention и измеренный restore/RPO/RTO не доказаны. Не просить повторно выбрать тот же baseline."
     },
     "imports:native-cli": {
-      "status": "REVIEW_REQUIRED",
-      "next_action": "Исторический native CLI PASS сохранён; текущие runtime hashes изменились. Проверить применимость новых proofs до возврата COMPLETE_LOCAL.",
-      "proof_check": {
-        "state": "REVIEW_REQUIRED",
-        "changed_or_missing": [
-          "scripts/import_large_dataset.php",
-          "src/ServiceWorkbench/LargeDataset.php",
-          "src/ServiceWorkbench/NativeBatchImport.php",
-          "src/ServiceWorkbench/NativeLargeImportFile.php"
-        ],
-        "documentation_drift": [],
-        "observed_source_sha256": {
-          "docs/NATIVE_EVENT_METRICS_2026_11_10_RU.md": "7ecda7fdb0493b828b2c7e49346017100eefec2a71a84b510e9bd714ef93c24c",
-          "scripts/import_large_dataset.php": "3244bdab01bc6eb7c1a6d28d683cd7b05f39496e80494ade74b98d006c642f47",
-          "src/ServiceWorkbench/LargeDataset.php": "ef2552aed7a2e9b8ded1b6665ad88544b5a4b06f92af7baf107c3eec1938860b",
-          "src/ServiceWorkbench/NativeBatchImport.php": "f0896961853523ececf065447122205388222a9c6793eba677575640d21c14b2",
-          "src/ServiceWorkbench/NativeImport.php": "6063bf88813ebf57ff1650ca23cc5ab8de02e3ee1bcac3afc7124ab24b67c738",
-          "src/ServiceWorkbench/NativeLargeImportFile.php": "198b5a72bbfe9a3728b1ec53353e8fa0523b9b1fadfc8f3c27e9462fc9ebeb0a",
-          "tests/fixtures/native_event_metrics_20261110.json": "a2d132cbc125e8fa81b6a3db4804ab586abb00336477f87b17dde5deff70b80f",
-          "tests/integration/native_event_atomicity_20261110.php": "915c405c7d5da9bed0244b6f50cc9fbef430f3e298e5eb9ac4f2c0ed5f256e76",
-          "tests/native_event_metrics_20261110.php": "3f20d49fafa113402ea85fc9b40cddb9c8796153ed14a1c3b5decc4ac5ca3446",
-          "tests/native_large_file_20261110.php": "779a38fb3c1f4b59dedb25f5d6770d0c05483b50dd12b1a7de96547e061a3337",
-          "verification/native-cli-2026-11-10/cli/integration.json": "64373e4e4bc2f81e8fafc17e15dbf2540e215fb4b491a42a8f41dd8caae667de",
-          "verification/native-event-metrics-2026-11-10/browser/browser.json": "69cf2f0713e4ff395eada6494406a14825426b074361190a1ec952ab45953922",
-          "verification/native-event-metrics-2026-11-10/cli-final-logs/0-native_event_atomicity_20261110.log": "3ec14dd363340f6a4fe78adae210003a679c1a486e7fb62b642c0fa5cd119791",
-          "verification/native-event-metrics-2026-11-10/cli-final-logs/1-native_large_file_20261110.log": "8de1b31a01773bf683ebeab58b5aac4c9afe7d58321d8c1ca2c356a810ade620",
-          "verification/native-event-metrics-2026-11-10/cli-final-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
-          "verification/native-event-metrics-2026-11-10/cli-final.json": "53cb134cf9a185c356df8027dfe11dc2d1f4b18e31ef5dd4e8933c20b1d166a8",
-          "verification/native-event-metrics-2026-11-10/cli-verification.json": "476724e43e738a17f21854705b592e46a75817378d790068f945d4348dfa3366",
-          "verification/native-event-metrics-2026-11-10/runner-logs/0-native_event_metrics_20261110.log": "29c40d637984c06715d740bce6fe19c4a0c5ef058378fed386dbead62060efdd",
-          "verification/native-event-metrics-2026-11-10/runner-logs/1-native_event_atomicity_20261110.log": "fe5a719f3f2c2e4136f93463aff729cbee9ed1816898609475c56cd35748f11a",
-          "verification/native-event-metrics-2026-11-10/runner-logs/2-native_import_v516.log": "da3b7de1835bdf0fabe773418bac982ebfacd1824e009bbbe6c7573ed5780135",
-          "verification/native-event-metrics-2026-11-10/runner-logs/3-large_native_dataset_20261110.log": "1760f2d2da37ae6670a60c3f665a2158ec48771e598b9521a70293f27ffafe5b",
-          "verification/native-event-metrics-2026-11-10/runner-logs/4-csv_formats_v517.log": "369eb882bbbc0a2268263311a6e5ae7607d44e7da4deaed6637bb29970495f82",
-          "verification/native-event-metrics-2026-11-10/runner-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
-          "verification/native-event-metrics-2026-11-10/runner.json": "ede9b3b057f5cccdd4cd9aa364c8244f71fa6596df8f17573151283f60031e15"
-        },
-        "full_acceptance": false
-      },
-      "evidence": "verification/native-cli-current-review-2026-11-17/receipt.json; verification/native-cli-current-acceptance-2026-11-17/receipt.json"
+      "status": "COMPLETE_LOCAL",
+      "execution": "LOCAL",
+      "evidence": "verification/native-cli-replay/review.json",
+      "next_action": "Повторить локальные профили native и canonical при изменении зависимостей. Облачный запуск на новой ревизии отдельно."
     },
     "service:decline_detection:repeat_cancel_retry": {
       "evidence": "verification/decline-source-http-2026-11-17/receipt.json; verification/decline-concurrency-2026-11-13/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-input-quality-matrix-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json; verification/decline-file-http-2026-11-17/receipt.json; verification/local-worker-stage-2026-11-17/receipt.json; verification/decline-surface-predicates-2026-11-17/receipt.json; verification/decline-surface-extended-2026-11-17/receipt.json; verification/decline-surface-extended-2026-11-17/r2/receipt.json; verification/decline-surface-positive-2026-11-17/r2/receipt.json; verification/report-job-revocation-2026-11-17/receipt.json",
@@ -230,8 +194,8 @@
     "imports:million-json": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/local-pack-20261218/review.json",
-      "next_action": "Повторить при изменении условий или исходников."
+      "evidence": "verification/native-cli-replay/review.json",
+      "next_action": "Повторить локальные профили native и canonical при изменении зависимостей. Облачный запуск на новой ревизии отдельно."
     }
   },
   "latest_local_scope": "config/local_completion_six_tasks_20261116.json",

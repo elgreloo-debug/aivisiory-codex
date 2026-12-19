@@ -91,12 +91,39 @@ if($complete){
     }
     echo "PASS local backup evidence and source hashes\n";
 }
-foreach(['imports:million-json'=>['import'],'resilience:faults'=>['worker','wallet'],'resilience:observability'=>['alerts'],'resilience:soak'=>['worker','services']] as $id=>$suites){
+foreach(['imports:native-cli'=>[],'imports:million-json'=>[],'resilience:faults'=>['worker','wallet'],'resilience:observability'=>['alerts'],'resilience:soak'=>['worker','services']] as $id=>$suites){
     $entry=$overlay['overrides'][$id]??[];
     $accepted=($entry['status']??null)==='COMPLETE_LOCAL';
     if($current[$id][1]!==($accepted?100:0))throw new RuntimeException("Report mismatch $id");
     if(!$accepted)continue;
     $proof=json_decode(file_get_contents($root.'/'.$entry['evidence']),true,512,JSON_THROW_ON_ERROR);
+    if ($id==='imports:million-json' || $id==='imports:native-cli') {
+        $archive='verification/local-pack-20261218/review.json';
+        if (($proof['historical_only']??null)!==$archive || !hash_equals(hash_file('sha256',"$root/$archive"),$proof['historical_sha256'])
+            || $proof['cloud_on_new_revision']!==false) throw new RuntimeException('Missing historical import evidence');
+        $old=json_decode(file_get_contents("$root/$archive"),true,512,JSON_THROW_ON_ERROR);
+        if ($old['ci']['import']['conclusion']!=='success' || empty($old['checks']['import']))
+            throw new RuntimeException('Missing original scale checks');
+        $sources=$proof['general']['imports:million-json'];
+        foreach ([...array_keys($old['general']['imports:million-json']),'src/ServiceWorkbench/NativeCliPreflight.php',
+            'tests/integration/native_cli_replay.php','tests/integration/server_file_preflight_20261115.php'] as $file) {
+            if (!isset($sources[$file])) throw new RuntimeException("Missing import dependency $file");
+        }
+        $runs=$proof['checks']['import'];
+        foreach (['native'=>50000,'canonical'=>1000000] as $format=>$rows) {
+            $lines=$runs[$format];
+            if (!str_starts_with(array_pop($lines),"PASS $format $rows and limit+1, input bytes ")
+                || !str_starts_with(array_pop($lines),"PASS stored $rows rows, total clicks and impressions,"))
+                throw new RuntimeException("Missing local scale test $format");
+        }
+        foreach (['gsc preflight (INVALID_NATIVE_INTEGER)','ga4 preflight (MONEY_PRECISION_LOSS)'] as $index=>$label) {
+            if ($runs['native'][$index]!=="PASS $label, resume, replay, conflict, 1101 unique rows, 4 factors, zero denominators, quotas and revocation")
+                throw new RuntimeException("Missing replay test $label");
+        }
+        $boundary=json_decode($runs['native'][2],true,512,JSON_THROW_ON_ERROR);
+        if ($boundary['status']!=='PASS' || $boundary['checks']!==16) throw new RuntimeException('Missing pilot limits');
+        $proof['general'][$id]=$sources;
+    }
     foreach($suites as $suite){
         if(($proof['ci'][$suite]['conclusion']??null)!=='success'||empty($proof['checks'][$suite]))
             throw new RuntimeException("Missing CI results $suite");
@@ -114,7 +141,7 @@ foreach(['imports:million-json'=>['import'],'resilience:faults'=>['worker','wall
         if(!is_file("$root/$file")||!hash_equals($digest,hash_file('sha256',"$root/$file")))
             throw new RuntimeException("Stale evidence $id $file");
     }
-    echo "PASS $id CI and source hashes\n";
+    echo "PASS $id evidence and source hashes\n";
 }
 if(isset($argv[1])){
     $old=auditRows(file_get_contents($argv[1]));

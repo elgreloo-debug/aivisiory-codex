@@ -1,0 +1,50 @@
+{
+    "base": "13e51929160724526cc397be8c3cd74727989c2f",
+    "scope": "Local PHP 8.4.28 and disposable MySQL 8.0.46, synthetic inputs only",
+    "historical_only": "verification/local-pack-20261218/review.json",
+    "historical_sha256": "efad374131a70d6a8cfc6432577e77a89e646876b62db93f7eda6e116cdd6420",
+    "cloud_on_new_revision": false,
+    "checks": {
+        "import": {
+            "native": [
+                "PASS gsc preflight (INVALID_NATIVE_INTEGER), resume, replay, conflict, 1101 unique rows, 4 factors, zero denominators, quotas and revocation",
+                "PASS ga4 preflight (MONEY_PRECISION_LOSS), resume, replay, conflict, 1101 unique rows, 4 factors, zero denominators, quotas and revocation",
+                "{\"status\":\"PASS\",\"checks\":16,\"scope\":\"Actual CLI+MySQL, four raw source oversize formats and native\\/canonical overrows create no database state,10000-row valid completion and own cleanup\"}",
+                "PASS stored 50000 rows, total clicks and impressions, estimated table bytes 1949696",
+                "PASS native 50000 and limit+1, input bytes 5139142"
+            ],
+            "canonical": [
+                "PASS stored 1000000 rows, total clicks and impressions, estimated table bytes 352583680",
+                "PASS canonical 1000000 and limit+1, input bytes 146888891"
+            ]
+        }
+    },
+    "general": {
+        "imports:million-json": {
+            "scripts/import_large_dataset.php": "fe30d93852e9d4db17717bb092bcbc80e7e025a33372ac739e6e366a2073f2c2",
+            "src/ServiceWorkbench/LargeDataset.php": "446ab971e7b335ed3fee1323fa634f8addeae996773e456c3c33f4c39d5078ac",
+            "src/ServiceWorkbench/LargeImportFile.php": "71a35bb8c91f5f8ca02e9f70ed0bd9f74da4981888d3518d4dd9dea0c3280ccd",
+            "src/ServiceWorkbench/NativeLargeImportFile.php": "5c8593d3ee8276e1f45515cbe700537016d92799214a1bd3e1e0189e65821447",
+            "tests/integration/import_scale.php": "7b85503333d455227829e5494bebd302cfbf329f1e50b41b8dde7432819786f8",
+            ".github/workflows/import-scale.yml": "b93d640ab994139e7eca4145c8ff47bf489a4dd6c21aefcf5f9c792d5474cb8a",
+            "tests/integration/native_cli_replay.php": "899283faf1c960ec70896463e947e5bb9f6bb81f02223051d7a3735e7fccb74c",
+            "tests/integration/server_file_preflight_20261115.php": "c1a4502ffb3a9f325c1ea29a10f1e1e4875990c96d44c7725dbe164ad6f76cc3",
+            "tests/fixtures/p1_input_modes_20261106/extra.json": "e10039a1b45e887baf738c52b87afe117d1332655f700b7ba8e76e168c375ca8",
+            "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5",
+            "src/Security.php": "6796cfb1d24f05f6bd34e036902d75b6a4f3c0a4f6968a7cd6fb8080fadc87b5",
+            "src/Json.php": "41ad785873b82b7f5ec44164cf0bc83d452c6ed1d8967c6419d9094d11bbf8d9",
+            "src/Seo/CanonicalFactorCatalog.php": "2d41c5b047f60016e3a5e03b2f11e7baf4a5ab6ebce58ff5ca620f438516438e",
+            "src/Seo/FactorRecommendationRules.php": "a3330a9ae1298e47a2c5b5e078556f6396cac140986d1865f916b8cc50c3ea93",
+            "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
+            "src/ServiceWorkbench/NativeCliPreflight.php": "c4c110cb96f57815ee6b5c71d10372a8790ff2562115e2b3503bb537d5ec0d5b",
+            "src/ServiceWorkbench/NativeImport.php": "c4d98535b7d82f2e6f8e4d43726e6032fc57d9b698b4e818ed0634024b3a57b3",
+            "src/ServiceWorkbench/NativeBatchImport.php": "3bea8ae5c2e0eb2161dab686cb5624893dbe88b0ae3333cf63bb684c64e31a2a",
+            "src/ServiceWorkbench/PilotLimits.php": "f212c5a0929ee759bfbfc3c0f4ef60729659817397377b75a956ebc6d3815bf2",
+            "src/ServiceWorkbench/BatchImport.php": "0988af1b2e87498d754561670b4b639b042b3d5959e9f8893a4ae8f201a470be",
+            "src/ServiceWorkbench/Analytics.php": "18440b37325fc61b3aca95f85d9db29e29fc85c7e2b42e161f4920b174832108",
+            "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
+            "src/ServiceWorkbench/AttributedCount.php": "8d541caea5609675d09ed77fff7e55fb68b3f9f8130eacd05c2655d0076f6bd4",
+            "src/ServiceWorkbench/SourceFileReceipt.php": "a998ce8cbd0c41d403dcc9dacbd62f354b4ffd14d9b75e55bc8754245ca6b434"
+        }
+    }
+}
