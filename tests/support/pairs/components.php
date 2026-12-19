@@ -20,6 +20,7 @@ require_once __DIR__.'/funnel.php';
 const PAIR_INTENT=['B07'=>'Intent review','J01'=>'Information cues','J02'=>'Comparison cues',
     'J03'=>'Purchase cues','J04'=>'Navigation cues','J05'=>'Location cues'];
 const PAIR_COMPONENTS=PAIR_INTENT+PAIR_FUNNEL+PAIR_VISIBILITY+PAIR_PERFORMANCE+PAIR_BRIEFS+[
+    'G19'=>'AI referral sessions','O10'=>'Explicit paid medium',
     'O09'=>'Completed registration events','O12'=>'Request-local event deduplication',
     'H24'=>'Order retry','H28'=>'Single currency average','O08'=>'Net revenue after refunds',
     'P06'=>'Shared missing attributes','J09'=>'Shared missing topics',
@@ -90,6 +91,22 @@ function pairExportBoundary(string $id,array $args):array {
 }
 
 function pairComponentValue(string $id,array $args):array {
+    if($id==='G19'||$id==='O10'){
+        $groups=[];
+        foreach($id==='G19'?$args[0]:['example.org'] as $host){
+            $source=$host??'(direct)';
+            $medium=$id==='O10'?($args[0]??'(not set)'):($host===null?'(none)':'referral');
+            $groups[$source][$medium]=($groups[$source][$medium]??0)+1;
+        }
+        $rows=[];
+        foreach($groups as $source=>$media)foreach($media as $medium=>$n)$rows[]=['dimensionValues'=>[['value'=>$source],['value'=>$medium]],
+            'metricValues'=>[['value'=>(string)$n]]];
+        $report=\AIVisiory\Google\SessionTraffic::read(json_encode([
+            'dimensionHeaders'=>[['name'=>'sessionSource'],['name'=>'sessionMedium']],
+            'metricHeaders'=>[['name'=>'sessions']],'rowCount'=>count($rows),'rows'=>$rows],JSON_THROW_ON_ERROR));
+        $channels=$report['channels'];
+        return [$id==='G19'?$channels['ai_referral']:($channels['paid']===1?'paid':null),$report];
+    }
     if(isset(PAIR_INTENT[$id])){
         $report=\AIVisiory\ServiceWorkbench\KeywordReview::review(['start'=>'2026-01-01','end'=>'2026-01-01',
             'rows'=>[['keyword'=>$args[0]]]],'en');

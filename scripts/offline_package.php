@@ -21,7 +21,7 @@ $dir=sys_get_temp_dir().'/offline-'.bin2hex(random_bytes(8));
 if(!mkdir($dir,0700))exit(1);
 echo "LOCAL ONLY $sha logs $dir\n";
 $jobs=[];
-$imports=['tests/ai_visibility_sample.php','tests/serp_fixture_scope.php','tests/provider_shapes.php',
+$imports=['tests/ga4_session_traffic.php','tests/ai_visibility_sample.php','tests/serp_fixture_scope.php','tests/provider_shapes.php',
  'tests/provider_response_normalizer_v155.php','tests/offline_pagespeed.php','tests/native_response_guard.php',
  'tests/native_manifest_precision_20261123.php','tests/order_snapshot.php','tests/funnel_analytics_local.php',
  'tests/funnel_sample.php','tests/keyword_review.php','tests/sample_commands.php','tests/factor_pairs.php'];
