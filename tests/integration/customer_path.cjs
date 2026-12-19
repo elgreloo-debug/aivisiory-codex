@@ -1,0 +1,174 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {spawn}=require('node:child_process');
+const {createInterface}=require('node:readline');
+const engines=require('playwright-core');
+const engine=process.env.UI_ENGINE;
+const base='http://127.0.0.1:8123';
+assert.equal(process.env.DASHBOARD_ADDRESS,'127.0.0.1:8123');
+function fixture(file){
+ const child=spawn('php',[file],{stdio:['pipe','pipe','inherit']});
+ const ended=new Promise(resolve=>child.once('exit',resolve));
+ const lines=createInterface({input:child.stdout})[Symbol.asyncIterator]();
+ async function command(cmd){
+  if(cmd)child.stdin.write(cmd+'\n');
+  const result=await lines.next();assert.ok(!result.done,file);return result.value;
+ }
+ return {command,async stop(){child.stdin.end('stop\n');assert.equal(await ended,0);}};
+}
+const {execFileSync}=require('node:child_process');
+const app=base+'/aivisiory',api=app+'/api/local-reports';
+async function context(browser,errors){
+ const ctx=await browser.newContext({serviceWorkers:'block'});
+ ctx.setDefaultTimeout(10000);
+ ctx.on('page',p=>p.on('pageerror',err=>errors.push(err.name)));
+ await ctx.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+ return ctx;
+}
+async function submit(p,selector){
+ const [response]=await Promise.all([p.waitForNavigation({waitUntil:'domcontentloaded'}),p.locator(selector).click()]);
+ assert.equal(response.status(),200,'form response');
+}
+async function login(p,person,op=null){
+ await p.fill('[name=email]',person.email);
+ await p.fill('[name=password]',person.password);
+ if(op)await p.fill('[name=totp]',await op.command('code'));
+ await submit(p,'form:has(input[name=password]) button');
+}
+async function workspace(p,project){
+ const links=p.locator('a[href*="/analysis-workspace?"][href*="project_id='+project+'"]');
+ const target=await links.first().evaluate(el=>el.href);
+ assert.equal(new URL(target).searchParams.get('project_id'),project);
+ await p.goto(target,{waitUntil:'networkidle'});
+ await p.locator('#workspace-config').waitFor({state:'attached'});
+}
+async function upload(p){
+ const details=p.locator('#service-workbench > details').first();
+ if(!await details.evaluate(n=>n.open))await details.locator('summary').first().press('Enter');
+ await p.selectOption('#service-select','decline_detection');
+ const draft=p.locator('#service-data');
+ if(!await draft.isVisible())await p.locator('#service-data-label').press('Enter');
+ await p.setInputFiles('#service-data-file',{name:'pilot.csv',mimeType:'text/csv',
+  buffer:Buffer.from('date,value\n2026-01-01,100\n2026-01-02,80\n')});
+ await p.waitForFunction(()=>!document.querySelector('#service-run').disabled);
+ assert.deepEqual(JSON.parse(await draft.inputValue()).history.map(d=>d.value),[100,80]);
+}
+async function analyze(p){
+ const [r]=await Promise.all([p.waitForResponse(res=>res.url()===api&&res.request().method()==='POST'),
+  p.locator('#service-run').press('Enter')]);
+ return r;
+}
+async function pdfText(ctx,url,id){
+ const r=await ctx.request.get(url,{maxRedirects:0});
+ assert.equal(r.status(),200);assert.match(r.headers()['content-type'],/^application\/pdf/);
+ const text=execFileSync('pdftotext',['-','-'],{input:await r.body(),encoding:'utf8'});
+ assert.ok(text.includes('#'+id)&&text.trim().length>50,'PDF identity');
+ await r.dispose();return text;
+}
+async function journey(browser,lang){
+ const errors=[],customer=await context(browser,errors),staff=await context(browser,errors);
+ const op=fixture('tests/integration/tab_operator.php'),client=fixture('tests/integration/customer_path.php');
+ const status=step=>console.log(engine,lang,step);
+ try{
+  const person=JSON.parse(await client.command()),operator=JSON.parse(await op.command());
+  const p=await customer.newPage(),admin=await staff.newPage();
+  let posts=0;
+  customer.on('request',r=>{if(r.url()===api&&r.method()==='POST')posts++;});
+  status('register');
+  await p.goto(app+'/register?lang='+lang);
+  await p.fill('[name=email]',person.email);await p.fill('[name=password]',person.password);
+  await p.fill('[name=password_confirm]',person.password);
+  await submit(p,'form:has([name=password_confirm]) button');
+  await p.locator('[role=status]').first().waitFor();
+  const verify=await client.command('mail');
+  assert.ok(verify.startsWith(app+'/verify-email?'));
+  await p.goto(verify);
+  await submit(p,'form:has(input[name=token]) button');
+  assert.equal(await client.command('verified'),'yes');
+  await p.goto(app+'/login?lang='+lang);await login(p,person);
+  assert.equal(new URL(p.url()).pathname,'/aivisiory/dashboard');
+  status('create project');
+  await p.fill('#hostname',person.host);await submit(p,'form.create-project button');
+  const project=await client.command('project');
+  assert.equal(new URL(p.url()).searchParams.get('project_id'),project);
+  await workspace(p,project);
+  status('operator read and role limits');
+  await admin.goto(app+'/admin/login?lang='+lang);await login(admin,operator,op);
+  assert.equal(await op.command('audit'),'1');
+  const registry=app+'/admin/projects?lang='+lang;
+  assert.equal((await admin.goto(registry)).status(),200);
+  assert.ok((await admin.locator('main').innerText()).includes(person.host),'registered project missing');
+  assert.equal((await staff.request.get(app+'/admin/users',{maxRedirects:0})).status(),403);
+  assert.equal((await staff.request.post(registry,{form:{},maxRedirects:0})).status(),405);
+  assert.notEqual((await customer.request.get(registry,{maxRedirects:0})).status(),200);
+  status('CSV and idle expiry');
+  await p.bringToFront();await upload(p);
+  const session=(await customer.cookies(app)).find(c=>c.name==='PHPSESSID');
+  assert.ok(session);
+  assert.equal(await client.command('expire '+session.value),'expired');
+  assert.equal((await analyze(p)).status(),401);
+  await p.locator('#workspace-sign-in:visible').waitFor();
+  assert.equal(await p.locator('#workspace-restore:visible').count(),0);
+  assert.equal(await client.command('reports'),'[]');
+  await p.click('#workspace-sign-in');
+  await p.waitForURL('**/login?*');
+  await login(p,person);
+  assert.equal(new URL(p.url()).searchParams.get('project_id'),project);
+  assert.equal(await p.locator('#service-data-file').evaluate(el=>el.files.length),0);
+  assert.equal(posts,1);
+  status('reselect CSV and save');
+  await upload(p);
+  const result=await analyze(p);
+  assert.equal(result.status(),201);
+  const body=await result.json(),id=String(body.report_id);
+  assert.match(id,/^[1-9]\d*$/);
+  assert.equal(body.charged_cents,0);
+  assert.equal(body.saved.result.source,'USER_IMPORTED');
+  assert.equal(body.saved.result.detail.alerts[0].current,80);
+  await p.waitForSelector('#service-permalink:visible');
+  const pdf=await p.locator('#service-pdf').evaluate(n=>n.href);
+  assert.equal(new URL(pdf).searchParams.get('report_id'),id);
+  const original=await pdfText(customer,pdf,id);
+  const expected=await client.command('reports');
+  const rows=JSON.parse(expected);
+  assert.equal(rows.length,1);assert.equal(String(rows[0].id),id);
+  assert.equal(rows[0].source,'USER_IMPORTED');assert.equal(rows[0].service_id,'decline_detection');
+  status('private PDF, lost cookie and history');
+  await customer.clearCookies();
+  for(const ctx of [staff,customer]){
+   const rejected=await ctx.request.get(pdf,{maxRedirects:0});
+   assert.equal(rejected.status(),401);
+   assert.ok(!rejected.headers()['content-disposition']);
+   assert.ok(!(await rejected.body()).toString('ascii',0,5).startsWith('%PDF-'));
+  }
+  await p.goto(app+'/login?lang='+lang);await login(p,person);
+  await workspace(p,project);
+  const history=p.locator('#service-report-list li[data-row="'+id+'"] a').first();
+  await history.evaluate(a=>{for(let el=a.parentElement;el;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true;});
+  await history.click();await p.waitForSelector('#service-content h3');
+  assert.ok((await p.locator('#service-content h3').first().innerText()).includes('#'+id));
+  const reopened=await p.locator('#service-pdf').evaluate(el=>el.href);
+  assert.equal(new URL(reopened).searchParams.get('report_id'),id);
+  assert.ok(await pdfText(customer,reopened,id)===original,'reopened PDF text differs');
+  assert.equal(await client.command('reports'),expected);
+  assert.equal(posts,2,'unexpected analysis request');
+  assert.equal(await op.command('disable'),'1');
+  assert.ok([401,403].includes((await staff.request.get(registry,{maxRedirects:0})).status()));
+  assert.equal(await client.command('project'),project);
+  assert.deepEqual(errors,[]);
+  status('PASS registered, verified, project, operator limits, expired, reselected, one imported report, same PDF');
+ }finally{
+  await Promise.all([staff.close(),customer.close()]);
+  await Promise.all([op.stop(),client.stop()]);
+ }
+}
+(async()=>{
+ const browser=await engines[engine].launch(engine==='chromium'?{executablePath:process.env.CHROME_BIN}:{});
+ try{for(const lang of ['ru','en','ua'])await journey(browser,lang);}
+ finally{await browser.close();}
+})().catch(err=>{
+ // Avoid logging URLs with verification tokens or form secrets.
+ console.error(err.name,err.code||'',String(err.stack).split('\n').filter(s=>s.includes('customer_path.cjs:')).join('\n'),
+  typeof err.actual==='number'?[err.actual,err.expected]:'');
+ process.exitCode=1;
+});
