@@ -19,9 +19,45 @@ final class FunnelSample
         'cta'=>['exposures','activation_ids'],
     ];
 
+    /** Aggregate only explicitly consented, anonymized events. No identifiers in output. */
+    private static function events(array $data,string $name):array
+    {
+        $fields=['transition','start','end','closed','start_cohort','end_cohort','consented','events'];
+        if(array_diff(array_keys($data),$fields)||($data['consented']??null)!==true||!is_bool($data['closed']??null))
+            throw new \InvalidArgumentException('INVALID_EVENT_WINDOW');
+        $period=Input::period($data);
+        $same=Input::text($data['start_cohort']??null,100)===Input::text($data['end_cohort']??null,100);
+        $seen=$visits=$reached=[];
+        $rejected=$done=0;
+        foreach(Input::rows($data['events']??null,10000) as $row){
+            $field=$name==='scroll_depth'?'percent':'action';
+            if(array_diff(array_keys($row),['event','visit',$field]))throw new \InvalidArgumentException('INVALID_FIELDS');
+            $id='e:'.Input::text($row['event']??null,100);
+            $visit='v:'.Input::text($row['visit']??null,100);
+            $value=$row[$field]??null;
+            if($name==='scroll_depth')Input::integer($value,0,100);
+            elseif(!in_array($value,['rejected','done','compare'],true))throw new \InvalidArgumentException('INVALID_ACTION');
+            if(isset($seen[$id])){
+                if($seen[$id]!==[$visit,$value])throw new \InvalidArgumentException('EVENT_CONFLICT');
+                continue;
+            }
+            $seen[$id]=[$visit,$value];
+            $visits[$visit]=true;
+            if($name==='scroll_depth'&&$value>=75)$reached[$visit]=true;
+            if($value==='rejected')++$rejected;
+            if($value==='done')++$done;
+        }
+        $result=['scope'=>'IMPORTED_EVENTS_ONLY','provider_verified'=>false,'transition'=>$name,'period'=>$period];
+        $reason=!$data['closed']?'OPEN_WINDOW':(!$same?'COHORT_MISMATCH':null);
+        $metrics=$name==='scroll_depth'?['visits_reaching_75'=>count($reached)]:['rejected'=>$rejected,'submissions'=>$rejected+$done];
+        $metrics['observed_visits']=count($visits);
+        return $result+['reason'=>$reason]+($reason===null?$metrics:array_fill_keys(array_keys($metrics),null));
+    }
+
     public static function transition(array $data):array
     {
         $name=Input::text($data['transition']??null,40);
+        if(in_array($name,['scroll_depth','form_attempts'],true))return self::events($data,$name);
         [$start,$finish]=self::STEPS[$name]??throw new \InvalidArgumentException('INVALID_TRANSITION');
         $fields=['transition','start','end','closed','start_cohort','end_cohort',$start,$finish];
         if($name==='purchase_path')array_push($fields,'carts','checkouts');

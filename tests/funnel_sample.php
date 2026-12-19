@@ -49,3 +49,22 @@ foreach([['carts'=>101],['checkouts'=>31],['purchases'=>16],['closed'=>false],['
         ||isset($r['drop_counts'])||$r['completed_percent']!==null)throw new RuntimeException('Invalid path confidence');
 }
 echo "PASS purchase path, inconsistent counts, open window and mixed cohorts\n";
+
+$event=['event'=>'DO_NOT_ECHO','visit'=>'07','percent'=>75];
+$scroll=['transition'=>'scroll_depth','consented'=>true,'events'=>[$event,$event,
+    ['event'=>'2','visit'=>'7','percent'=>74],['event'=>'3','visit'=>'07','percent'=>100]]]
+    +array_diff_key($sample,array_flip(['exposures','activation_ids']));
+$r=FunnelSample::transition($scroll);
+if($r['visits_reaching_75']!==1||$r['observed_visits']!==2||str_contains(json_encode($r),'DO_NOT_ECHO'))
+    throw new RuntimeException('Repeated depth or disclosure');
+$form=['event'=>'try','visit'=>'07','action'=>'rejected'];
+$attempts=['transition'=>'form_attempts','events'=>[$form,$form,['event'=>'b','action'=>'compare']+$form]]+$scroll;
+$r=FunnelSample::transition($attempts);
+if($r['rejected']!==1||$r['submissions']!==1||FunnelSample::transition(['closed'=>false]+$attempts)['rejected']!==null)
+    throw new RuntimeException('Repeated or incomplete submissions');
+foreach([['consented'=>false],['events'=>[$event,['percent'=>80]+$event]],['events'=>[['percent'=>101]+$event]],
+    ['events'=>[['email'=>'private']+$event]],['transition'=>'form_attempts']] as $change){
+    try{FunnelSample::transition($change+$scroll);throw new RuntimeException('Invalid event accepted');}
+    catch(InvalidArgumentException){}
+}
+echo "PASS event privacy, repeated scroll depth, retries, invalid fields and consent\n";
