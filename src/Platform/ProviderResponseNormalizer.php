@@ -12,21 +12,38 @@ final class ProviderResponseNormalizer {
    $message=$data['error']['message']??$data['error_description']??$data['message']??'PROVIDER_HTTP_ERROR';
    return ['ok'=>false,'http_status'=>$httpStatus,'error'=>is_string($message)?substr($message,0,500):'PROVIDER_HTTP_ERROR','retryable'=>ProviderProtocolContracts::retryDecision($provider,$httpStatus,$isReadOnly,false)];
   }
-  if(isset($data['error']))return ['ok'=>false,'http_status'=>$httpStatus,'error'=>'PROVIDER_ERROR_IN_SUCCESS_RESPONSE','retryable'=>false];
+  if(array_key_exists('error',$data))return ['ok'=>false,'http_status'=>$httpStatus,'error'=>'PROVIDER_ERROR_IN_SUCCESS_RESPONSE','retryable'=>false];
+  // Associative decoding loses the distinction between an empty object and list.
+  if(in_array($provider,['google_gsc','google_ga4','pagespeed','dataforseo'],true)){
+   $shape=json_decode($json);
+   if(!is_object($shape))throw new \UnexpectedValueException('INVALID_PROVIDER_OBJECT');
+   if($provider==='pagespeed'&&property_exists($shape,'lighthouseResult')&&!is_object($shape->lighthouseResult))
+    throw new \UnexpectedValueException('INVALID_LIGHTHOUSE_RESULT');
+   if($provider==='dataforseo'&&(!is_array($shape->tasks??null)||!is_int($shape->status_code??null)
+      ||($shape->status_code===20000&&!$shape->tasks)))throw new \UnexpectedValueException('INVALID_TASKS');
+   if(in_array($provider,['google_gsc','google_ga4'],true)){
+    if(property_exists($shape,'rows')){
+     if(!is_array($shape->rows))throw new \UnexpectedValueException('INVALID_ROWS');
+     foreach($shape->rows as $row)if(!is_object($row))throw new \UnexpectedValueException('INVALID_ROW');
+    }
+    if($provider==='google_ga4'&&property_exists($shape,'rowCount')
+       &&(!is_int($shape->rowCount)||$shape->rowCount<count($shape->rows??[])))
+     throw new \UnexpectedValueException('INVALID_ROW_COUNT');
+   }
+   unset($shape);
+  }
   ProviderProtocolContracts::validateResponse($provider,$data);
   if(in_array($provider,['google_gsc','google_ga4'],true)){
-   if(isset($data['rows']) && !is_array($data['rows']))throw new \UnexpectedValueException('INVALID_ROWS');
    $data['rows']=$data['rows']??[];
    return ['ok'=>true,'http_status'=>$httpStatus,'empty'=>$data['rows']===[],'data'=>$data];
   }
   if($provider==='dataforseo'){
-   if(!is_array($data['tasks']))throw new \UnexpectedValueException('INVALID_TASKS');
    $taskErrors=[];
    foreach($data['tasks'] as $index=>$task){
-    if(!is_array($task) || !isset($task['status_code']))throw new \UnexpectedValueException('INVALID_TASK_STATUS');
-    if((int)$task['status_code']!==20000)$taskErrors[]=['index'=>$index,'status_code'=>$task['status_code'],'message'=>$task['status_message']??null];
+    if(!is_array($task) || !is_int($task['status_code']??null))throw new \UnexpectedValueException('INVALID_TASK_STATUS');
+    if($task['status_code']!==20000)$taskErrors[]=['index'=>$index,'status_code'=>$task['status_code'],'message'=>$task['status_message']??null];
    }
-   $topOk=(int)$data['status_code']===20000;
+   $topOk=$data['status_code']===20000;
    return ['ok'=>$topOk && $taskErrors===[],'http_status'=>$httpStatus,'task_errors'=>$taskErrors,'data'=>$data];
   }
   return ['ok'=>true,'http_status'=>$httpStatus,'data'=>$data];
