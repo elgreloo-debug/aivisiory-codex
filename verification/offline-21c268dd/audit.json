@@ -1,0 +1,570 @@
+{
+    "scope": "STRUCTURE_ONLY",
+    "ci_verified": false,
+    "target": "7cf15c92ebb536ac104d0c3743289a95bd860115",
+    "groups": 62,
+    "criteria": 1037,
+    "status_counts": {
+        "PENDING": 62
+    },
+    "jobs": {
+        "verification/access-20261219/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/access-20261219/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/address-return-20261218/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/address-return-20261218/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/backlink-history-20261218/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/backlink-patterns-20261218/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/backlink-topics-20261218/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/backlinks-chain-20261218/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/backlinks-service-20261218/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/brief-20261218/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/brief-20261218/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/cluster-20261219/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/cluster-20261219/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/crawl-access-20261218/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/crawl-access-20261218/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/decline-contract-20261217/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/decline-inputs-20261217/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/decline-pdf-20261218/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/decline-recovery-20261217/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/eight-20261219/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/eight-20261219/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/flows-20261219/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/flows-20261219/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/focus-20261219/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/focus-20261219/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/formsgeo-20261219/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/formsgeo-20261219/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/four-20261218/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/four-20261218/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/ga4-20261217/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/graph-20261218/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/graph-20261218/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/growth-20261217/acceptance.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/gsc-20261217/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/html9-20261217/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/local-pack-20261218/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/local-pack-20261218/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/nav-20261218/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/nav-20261218/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/p0-20261218/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/p0-20261218/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/p05-20261217/acceptance.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/pagespeed-20261217/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/pair-20261219/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/pair-20261219/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/publications-20261218/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/resilience-20261218/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/resources-20261219/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/resources-20261219/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/robots-return-20261218/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/robots-return-20261218/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/rules-20261218/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/services32-20261218/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/seven-20261218/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/seven-20261218/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/shop-20261219/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/shop-20261219/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/signals-20261219/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/signals-20261219/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/six-20261219/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/six-20261219/review.json": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        },
+        "verification/tri-20261218/acceptance.md": {
+            "status": "PENDING",
+            "missing": [
+                "positive",
+                "negative",
+                "integration",
+                "workflow"
+            ]
+        }
+    }
+}

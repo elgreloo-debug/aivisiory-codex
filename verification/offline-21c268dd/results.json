@@ -1,0 +1,516 @@
+{
+    "sha": "21c268ddd8db467776c67e48f3880973a8b04f72",
+    "candidate": "7cf15c92ebb536ac104d0c3743289a95bd860115",
+    "scope": "LOCAL_ONLY",
+    "profiles": {
+        "check_offline_plan": {
+            "lines": [
+                "PASS original",
+                "PASS missing",
+                "PASS coverage",
+                "PASS unsupported",
+                "PASS misbound"
+            ]
+        },
+        "recheck_acceptance": {
+            "lines": [
+                "PASS isolated recheck, staged index, CI rejection, patch, scope, provenance and tamper detection"
+            ]
+        },
+        "locale_inventory": {
+            "lines": [
+                "22 dictionaries, 830 keys, 0 issues",
+                "PASS locale inventory"
+            ]
+        },
+        "local_language": {
+            "lines": [
+                "PASS en 1197 form, error, factor and PDF labels",
+                "PASS ru 1197 form, error, factor and PDF labels",
+                "PASS ua 1197 form, error, factor and PDF labels"
+            ]
+        },
+        "mail": {
+            "lines": [
+                "PASS 6 mail templates, subject and expiry text, UA alias, no delivery"
+            ]
+        },
+        "factor_pairs": {
+            "lines": [
+                "PASS 162 open IDs, 324 independent case descriptions, inventory only"
+            ]
+        },
+        "eight33": {
+            "lines": [
+                "PASS en reference_before HTML PDF",
+                "PASS en topic_before HTML PDF",
+                "PASS en reference_after HTML PDF",
+                "PASS en topic_after HTML PDF",
+                "PASS en topic_unknown HTML PDF",
+                "PASS ru reference_before HTML PDF",
+                "PASS ru topic_before HTML PDF",
+                "PASS ru reference_after HTML PDF",
+                "PASS ru topic_after HTML PDF",
+                "PASS ru topic_unknown HTML PDF",
+                "PASS ua reference_before HTML PDF",
+                "PASS ua topic_before HTML PDF",
+                "PASS ua reference_after HTML PDF",
+                "PASS ua topic_after HTML PDF",
+                "PASS ua topic_unknown HTML PDF",
+                "PASS 99 pages",
+                "PASS 53 focused boundaries"
+            ]
+        },
+        "store_exports_local": {
+            "lines": [
+                "PASS M11 M18 M22 synthetic exports, missing, integrity, project separation, no provider attestation"
+            ]
+        },
+        "backlink_chain": {
+            "lines": [
+                "PASS Backlinks F01-F15: 64 combinations x 2 origins, changed, resolved and sampled advice EN RU UA HTML PDF",
+                "PASS Backlinks shared and distinct report periods EN RU UA"
+            ]
+        },
+        "test_blog": {
+            "lines": [
+                "PASS 9 blog checks"
+            ]
+        },
+        "blog_seo_20261112": {
+            "lines": []
+        },
+        "blog_workbook": {
+            "lines": [
+                "PASS 432 monthly examples, 1296 localized rows, arithmetic and draft status"
+            ]
+        },
+        "blog_readiness": {
+            "lines": []
+        },
+        "verify_launch_report": {
+            "lines": [
+                "PASS staged acceptance references (16095 checked)",
+                "PASS local backup evidence and source hashes",
+                "PASS imports:million-json CI and source hashes",
+                "PASS resilience:faults CI and source hashes",
+                "PASS resilience:observability CI and source hashes",
+                "PASS resilience:soak CI and source hashes",
+                "PASS 448 report rows, changes, remaining percentages and service/factor KPI agreement",
+                "PASS 45 tasks in 34 matching priority groups",
+                "PASS LOCAL service matrix and launch report for 21c268ddd8db467776c67e48f3880973a8b04f72"
+            ]
+        },
+        "recovery": {
+            "inner_sha256": "3b883e02f5ff9f36f3a0898b4cbef63db1410eaa0d86f1d01b583399d603036b",
+            "tests": [
+                {
+                    "status": "PASS",
+                    "checks": 172
+                },
+                {
+                    "status": "PASS",
+                    "checks": 1067,
+                    "pdf_text_checks": 80,
+                    "scope": "Actual disposable MySQL reanalysis and scalar comparisons both origins/four locale aliases; legacy snapshots are in-memory; actual HTML/PDF text, not browser/visual/PDF-UA"
+                }
+            ],
+            "lines": [
+                "PASS Backlinks 4 concurrent saves, conflicting key, user and tenant isolation, empty history, two revocations after claim and restored commit",
+                "PASS Backlinks USER_SUPPLIED_DATA input=597819 result=1731698 elapsed cumulative=0.328s parent peak=27262976",
+                "PASS Backlinks USER_IMPORTED input=1048576 result=2185318 elapsed cumulative=0.613s parent peak=33886208",
+                "PASS Backlinks 18 cancellation, stop and timeout cases with terminal retry, real recovery, immutable history and no billing"
+            ]
+        },
+        "drafts": {
+            "inner_sha256": "e62aed458887e141816288cc1a607fef5fe793032e3bec6f7a5349905b4e6fc0",
+            "blog": {
+                "rows": 36,
+                "internal_paths": 45,
+                "characters": {
+                    "seo-page-audit": {
+                        "ru": 11101,
+                        "uk": 13967,
+                        "en": 10472
+                    },
+                    "search-console-ctr": {
+                        "ru": 11521,
+                        "uk": 14366,
+                        "en": 14725
+                    },
+                    "content-search-intent": {
+                        "ru": 11076,
+                        "uk": 13898,
+                        "en": 14281
+                    },
+                    "keyword-optimization": {
+                        "ru": 11029,
+                        "uk": 13940,
+                        "en": 14087
+                    },
+                    "technical-seo-errors": {
+                        "ru": 10511,
+                        "uk": 13546,
+                        "en": 13643
+                    },
+                    "measure-seo-impact": {
+                        "ru": 15412,
+                        "uk": 14051,
+                        "en": 14248
+                    },
+                    "seo-audit-tool-cost": {
+                        "en": 12995,
+                        "ru": 12890,
+                        "uk": 13221
+                    },
+                    "content-gap-analysis": {
+                        "en": 13954,
+                        "ru": 13920,
+                        "uk": 15303
+                    },
+                    "keyword-cannibalization": {
+                        "en": 13374,
+                        "ru": 12216,
+                        "uk": 13298
+                    },
+                    "ai-seo-tool-limits": {
+                        "en": 14655,
+                        "ru": 14165,
+                        "uk": 14457
+                    },
+                    "seo-audit-checklist": {
+                        "en": 14189,
+                        "ru": 16059,
+                        "uk": 16094
+                    },
+                    "internal-linking-strategy": {
+                        "en": 13628,
+                        "ru": 13866,
+                        "uk": 15177
+                    }
+                },
+                "characters_needed": [],
+                "missing_candidates": [],
+                "editorial_review": "required"
+            },
+            "imports": {
+                "seed_18_drafts-inserted.json": "{\"inserted\":18,\"updated\":0,\"preserved\":0}; none published.",
+                "seed_18_drafts-updated.json": "{\"inserted\":0,\"updated\":18,\"preserved\":0}; none published.",
+                "topic_drafts-inserted.json": "{\"inserted\":18,\"updated\":0,\"preserved\":0}; none published.",
+                "topic_drafts-updated.json": "{\"inserted\":0,\"updated\":18,\"preserved\":0}; none published."
+            },
+            "tests": [
+                {
+                    "status": "PASS",
+                    "checks": 263,
+                    "scope": "Disposable MySQL blog keyset/filter/sort and projects all columns/revocation; own fixtures removed"
+                },
+                {
+                    "status": "PASS",
+                    "checks": 37,
+                    "scope": "Disposable MySQL EN/RU/UA recommendations; 125 invalid candidates per locale; no retained writes/API"
+                },
+                {
+                    "status": "PASS",
+                    "checks": 15,
+                    "scope": "Disposable MySQL atomic draft import/identity conflicts and published translation/sitemap filtering; own fixtures removed"
+                }
+            ],
+            "lines": [
+                "PASS 432 monthly examples, 1296 localized rows, arithmetic and draft status"
+            ]
+        },
+        "journey-chromium": {
+            "inner_sha256": "8646fd7e004932b5eaf68566ed2b43eee476fc3b69e2a124f8d97136d4d9f1d0",
+            "lines": [
+                "BROWSER chromium 156.0.8078.79",
+                "MAIL ru verify 320 PASS",
+                "MAIL ru verify 1024 PASS",
+                "MAIL ru reset 320 PASS",
+                "MAIL ru reset 1024 PASS",
+                "MAIL en verify 320 PASS",
+                "MAIL en verify 1024 PASS",
+                "MAIL en reset 320 PASS",
+                "MAIL en reset 1024 PASS",
+                "MAIL ua verify 320 PASS",
+                "MAIL ua verify 1024 PASS",
+                "MAIL ua reset 320 PASS",
+                "MAIL ua reset 1024 PASS",
+                "JOURNEY ru decline_detection PASS",
+                "JOURNEY ru backlinks PASS",
+                "JOURNEY ua decline_detection PASS",
+                "JOURNEY ua backlinks PASS",
+                "JOURNEY en decline_detection PASS",
+                "JOURNEY en backlinks PASS"
+            ]
+        },
+        "journey-firefox": {
+            "inner_sha256": "859faefe8b2eec96943c5424db78f181eeb52833ef7866e1d5e56f95a2bce16e",
+            "lines": [
+                "BROWSER firefox 142.0.1",
+                "MAIL ru verify 320 PASS",
+                "MAIL ru verify 1024 PASS",
+                "MAIL ru reset 320 PASS",
+                "MAIL ru reset 1024 PASS",
+                "MAIL en verify 320 PASS",
+                "MAIL en verify 1024 PASS",
+                "MAIL en reset 320 PASS",
+                "MAIL en reset 1024 PASS",
+                "MAIL ua verify 320 PASS",
+                "MAIL ua verify 1024 PASS",
+                "MAIL ua reset 320 PASS",
+                "MAIL ua reset 1024 PASS",
+                "JOURNEY ru decline_detection PASS",
+                "JOURNEY ru backlinks PASS",
+                "JOURNEY ua decline_detection PASS",
+                "JOURNEY ua backlinks PASS",
+                "JOURNEY en decline_detection PASS",
+                "JOURNEY en backlinks PASS"
+            ]
+        },
+        "journey-webkit": {
+            "inner_sha256": "8606ebec9a50fb295e13f320c5fba2ac25769fa9da66874aaf99736fc2ddd29d",
+            "lines": [
+                "BROWSER webkit 26.0",
+                "MAIL ru verify 320 PASS",
+                "MAIL ru verify 1024 PASS",
+                "MAIL ru reset 320 PASS",
+                "MAIL ru reset 1024 PASS",
+                "MAIL en verify 320 PASS",
+                "MAIL en verify 1024 PASS",
+                "MAIL en reset 320 PASS",
+                "MAIL en reset 1024 PASS",
+                "MAIL ua verify 320 PASS",
+                "MAIL ua verify 1024 PASS",
+                "MAIL ua reset 320 PASS",
+                "MAIL ua reset 1024 PASS",
+                "JOURNEY ru decline_detection PASS",
+                "JOURNEY ru backlinks PASS",
+                "JOURNEY ua decline_detection PASS",
+                "JOURNEY ua backlinks PASS",
+                "JOURNEY en decline_detection PASS",
+                "JOURNEY en backlinks PASS"
+            ]
+        },
+        "iphone-webkit": {
+            "inner_sha256": "b5f47a7408002cb9da2e3fbbb83dc57ae0605deb7f4c68f22ddf85c3fcab5fc4",
+            "lines": [
+                "BROWSER webkit 26.0",
+                "EMULATION iPhone 15",
+                "MAIL ru verify 320 PASS",
+                "MAIL ru verify 1024 PASS",
+                "MAIL ru reset 320 PASS",
+                "MAIL ru reset 1024 PASS",
+                "MAIL en verify 320 PASS",
+                "MAIL en verify 1024 PASS",
+                "MAIL en reset 320 PASS",
+                "MAIL en reset 1024 PASS",
+                "MAIL ua verify 320 PASS",
+                "MAIL ua verify 1024 PASS",
+                "MAIL ua reset 320 PASS",
+                "MAIL ua reset 1024 PASS",
+                "JOURNEY ru decline_detection PASS",
+                "JOURNEY ru backlinks PASS",
+                "JOURNEY ua decline_detection PASS",
+                "JOURNEY ua backlinks PASS",
+                "JOURNEY en decline_detection PASS",
+                "JOURNEY en backlinks PASS"
+            ]
+        },
+        "coverage-chromium": {
+            "inner_sha256": "37aff1f32601f588714e77a8ed2a6ff1802827a3efdfafa8441290ea876ec499",
+            "audits": 276,
+            "lines": [
+                "BROWSER chromium 156.0.8078.79",
+                "VIOLATIONS 0",
+                "BROWSER chromium 156.0.8078.79",
+                "FEEDBACK en 7 rejections, boundary, stale read, imported and edited origins PASS",
+                "FEEDBACK ru 7 rejections, boundary, stale read, imported and edited origins PASS",
+                "FEEDBACK ua 7 rejections, boundary, stale read, imported and edited origins PASS"
+            ]
+        },
+        "coverage-firefox": {
+            "inner_sha256": "a4bae9931f3fca0d6445561fd799c47caf4ef0ee01e0c17afe57ee8436d1dcd2",
+            "audits": 276,
+            "lines": [
+                "BROWSER firefox 142.0.1",
+                "VIOLATIONS 0",
+                "BROWSER firefox 142.0.1",
+                "FEEDBACK en 7 rejections, boundary, stale read, imported and edited origins PASS",
+                "FEEDBACK ru 7 rejections, boundary, stale read, imported and edited origins PASS",
+                "FEEDBACK ua 7 rejections, boundary, stale read, imported and edited origins PASS"
+            ]
+        },
+        "coverage-webkit": {
+            "inner_sha256": "035fa2b0c5865c41e23688a8b163d8039627c537d88f456731e8350969cc5e0c",
+            "audits": 276,
+            "lines": [
+                "BROWSER webkit 26.0",
+                "VIOLATIONS 0",
+                "BROWSER webkit 26.0",
+                "FEEDBACK en 7 rejections, boundary, stale read, imported and edited origins PASS",
+                "FEEDBACK ru 7 rejections, boundary, stale read, imported and edited origins PASS",
+                "FEEDBACK ua 7 rejections, boundary, stale read, imported and edited origins PASS"
+            ]
+        },
+        "preview-chromium": {
+            "lines": [
+                "BROWSER chromium 156.0.8078.79",
+                "DRAFT seo-audit-tool-cost en PASS",
+                "DRAFT seo-audit-tool-cost ru PASS",
+                "DRAFT seo-audit-tool-cost uk PASS",
+                "DRAFT content-gap-analysis en PASS",
+                "DRAFT content-gap-analysis ru PASS",
+                "DRAFT content-gap-analysis uk PASS",
+                "DRAFT keyword-cannibalization en PASS",
+                "DRAFT keyword-cannibalization ru PASS",
+                "DRAFT keyword-cannibalization uk PASS",
+                "DRAFT ai-seo-tool-limits en PASS",
+                "DRAFT ai-seo-tool-limits ru PASS",
+                "DRAFT ai-seo-tool-limits uk PASS",
+                "DRAFT seo-audit-checklist en PASS",
+                "DRAFT internal-linking-strategy en PASS",
+                "DRAFT seo-audit-checklist ru PASS",
+                "DRAFT internal-linking-strategy ru PASS",
+                "DRAFT seo-audit-checklist uk PASS",
+                "DRAFT internal-linking-strategy uk PASS"
+            ]
+        },
+        "batch10-chromium": {
+            "inner_sha256": "3fafb5bb29138b4937005e7c150cbea70756d04f2c9d32c4f989e42ea0f6e952",
+            "lines": [
+                "BROWSER chromium 156.0.8078.79",
+                "PAIR en schema/before N12,N04,N06,N05,H13,G30 PASS",
+                "PAIR en page_seo/before C22 PASS",
+                "PAIR en content_gaps/before B27,J07 PASS",
+                "PAIR en competitor_analysis/before J08 PASS",
+                "PAIR en schema/after N12,N04,N06,N05,H13,G30 PASS",
+                "PAIR en page_seo/after C22 PASS",
+                "PAIR en content_gaps/after B27,J07 PASS",
+                "PAIR en competitor_analysis/after J08 PASS",
+                "PAIR ru schema/before N12,N04,N06,N05,H13,G30 PASS",
+                "PAIR ru page_seo/before C22 PASS",
+                "PAIR ru content_gaps/before B27,J07 PASS",
+                "PAIR ru competitor_analysis/before J08 PASS",
+                "PAIR ru schema/after N12,N04,N06,N05,H13,G30 PASS",
+                "PAIR ru page_seo/after C22 PASS",
+                "PAIR ru content_gaps/after B27,J07 PASS",
+                "PAIR ru competitor_analysis/after J08 PASS",
+                "PAIR ua schema/before N12,N04,N06,N05,H13,G30 PASS",
+                "PAIR ua page_seo/before C22 PASS",
+                "PAIR ua content_gaps/before B27,J07 PASS",
+                "PAIR ua competitor_analysis/before J08 PASS",
+                "PAIR ua schema/after N12,N04,N06,N05,H13,G30 PASS",
+                "PAIR ua page_seo/after C22 PASS",
+                "PAIR ua content_gaps/after B27,J07 PASS",
+                "PAIR ua competitor_analysis/after J08 PASS"
+            ]
+        },
+        "preview-firefox": {
+            "lines": [
+                "BROWSER firefox 142.0.1",
+                "DRAFT seo-audit-tool-cost en PASS",
+                "DRAFT seo-audit-tool-cost ru PASS",
+                "DRAFT seo-audit-tool-cost uk PASS",
+                "DRAFT content-gap-analysis en PASS",
+                "DRAFT content-gap-analysis ru PASS",
+                "DRAFT content-gap-analysis uk PASS",
+                "DRAFT keyword-cannibalization en PASS",
+                "DRAFT keyword-cannibalization ru PASS",
+                "DRAFT keyword-cannibalization uk PASS",
+                "DRAFT ai-seo-tool-limits en PASS",
+                "DRAFT ai-seo-tool-limits ru PASS",
+                "DRAFT ai-seo-tool-limits uk PASS",
+                "DRAFT seo-audit-checklist en PASS",
+                "DRAFT internal-linking-strategy en PASS",
+                "DRAFT seo-audit-checklist ru PASS",
+                "DRAFT internal-linking-strategy ru PASS",
+                "DRAFT seo-audit-checklist uk PASS",
+                "DRAFT internal-linking-strategy uk PASS"
+            ]
+        },
+        "batch10-firefox": {
+            "inner_sha256": "bf913e5e0d8a2037f0d5f26b30d7ac09bf88b97a30859341614c774bb7e3bdfa",
+            "lines": [
+                "BROWSER firefox 142.0.1",
+                "PAIR en schema/before N12,N04,N06,N05,H13,G30 PASS",
+                "PAIR en page_seo/before C22 PASS",
+                "PAIR en content_gaps/before B27,J07 PASS",
+                "PAIR en competitor_analysis/before J08 PASS",
+                "PAIR en schema/after N12,N04,N06,N05,H13,G30 PASS",
+                "PAIR en page_seo/after C22 PASS",
+                "PAIR en content_gaps/after B27,J07 PASS",
+                "PAIR en competitor_analysis/after J08 PASS",
+                "PAIR ru schema/before N12,N04,N06,N05,H13,G30 PASS",
+                "PAIR ru page_seo/before C22 PASS",
+                "PAIR ru content_gaps/before B27,J07 PASS",
+                "PAIR ru competitor_analysis/before J08 PASS",
+                "PAIR ru schema/after N12,N04,N06,N05,H13,G30 PASS",
+                "PAIR ru page_seo/after C22 PASS",
+                "PAIR ru content_gaps/after B27,J07 PASS",
+                "PAIR ru competitor_analysis/after J08 PASS",
+                "PAIR ua schema/before N12,N04,N06,N05,H13,G30 PASS",
+                "PAIR ua page_seo/before C22 PASS",
+                "PAIR ua content_gaps/before B27,J07 PASS",
+                "PAIR ua competitor_analysis/before J08 PASS",
+                "PAIR ua schema/after N12,N04,N06,N05,H13,G30 PASS",
+                "PAIR ua page_seo/after C22 PASS",
+                "PAIR ua content_gaps/after B27,J07 PASS",
+                "PAIR ua competitor_analysis/after J08 PASS"
+            ]
+        },
+        "preview-webkit": {
+            "lines": [
+                "BROWSER webkit 26.0",
+                "DRAFT seo-audit-tool-cost en PASS",
+                "DRAFT seo-audit-tool-cost ru PASS",
+                "DRAFT seo-audit-tool-cost uk PASS",
+                "DRAFT content-gap-analysis en PASS",
+                "DRAFT content-gap-analysis ru PASS",
+                "DRAFT content-gap-analysis uk PASS",
+                "DRAFT keyword-cannibalization en PASS",
+                "DRAFT keyword-cannibalization ru PASS",
+                "DRAFT keyword-cannibalization uk PASS",
+                "DRAFT ai-seo-tool-limits en PASS",
+                "DRAFT ai-seo-tool-limits ru PASS",
+                "DRAFT ai-seo-tool-limits uk PASS",
+                "DRAFT seo-audit-checklist en PASS",
+                "DRAFT internal-linking-strategy en PASS",
+                "DRAFT seo-audit-checklist ru PASS",
+                "DRAFT internal-linking-strategy ru PASS",
+                "DRAFT seo-audit-checklist uk PASS",
+                "DRAFT internal-linking-strategy uk PASS"
+            ]
+        },
+        "batch10-webkit": {
+            "inner_sha256": "925e503cbf33ad8a8c3276047c32bfccc8d9b6164d48e88a5f32b8b331b73d34",
+            "lines": [
+                "BROWSER webkit 26.0",
+                "PAIR en schema/before N12,N04,N06,N05,H13,G30 PASS",
+                "PAIR en page_seo/before C22 PASS",
+                "PAIR en content_gaps/before B27,J07 PASS",
+                "PAIR en competitor_analysis/before J08 PASS",
+                "PAIR en schema/after N12,N04,N06,N05,H13,G30 PASS",
+                "PAIR en page_seo/after C22 PASS",
+                "PAIR en content_gaps/after B27,J07 PASS",
+                "PAIR en competitor_analysis/after J08 PASS",
+                "PAIR ru schema/before N12,N04,N06,N05,H13,G30 PASS",
+                "PAIR ru page_seo/before C22 PASS",
+                "PAIR ru content_gaps/before B27,J07 PASS",
+                "PAIR ru competitor_analysis/before J08 PASS",
+                "PAIR ru schema/after N12,N04,N06,N05,H13,G30 PASS",
+                "PAIR ru page_seo/after C22 PASS",
+                "PAIR ru content_gaps/after B27,J07 PASS",
+                "PAIR ru competitor_analysis/after J08 PASS",
+                "PAIR ua schema/before N12,N04,N06,N05,H13,G30 PASS",
+                "PAIR ua page_seo/before C22 PASS",
+                "PAIR ua content_gaps/before B27,J07 PASS",
+                "PAIR ua competitor_analysis/before J08 PASS",
+                "PAIR ua schema/after N12,N04,N06,N05,H13,G30 PASS",
+                "PAIR ua page_seo/after C22 PASS",
+                "PAIR ua content_gaps/after B27,J07 PASS",
+                "PAIR ua competitor_analysis/after J08 PASS"
+            ]
+        }
+    }
+}
