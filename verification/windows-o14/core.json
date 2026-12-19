@@ -1,0 +1,91 @@
+{
+    "scope": "LOCAL_ONLY",
+    "sha": "26a5fb83f8c728e3bcdf269be4b1ba010a47cd01",
+    "candidate": null,
+    "unchanged": true,
+    "php": "8.4.28",
+    "accepted": false,
+    "ci_verified": false,
+    "jobs": {
+        "check_offline_plan": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "d783f18ae7b403ce8ff4b06c0a525379ba613ea9a0b5a025bc3052075e8e03fb"
+        },
+        "recheck_acceptance": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "37af233f5137e0a66654e4092d53749fad625b80fa53eb653cda656623af78f7"
+        },
+        "locale_inventory": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "44c3f979a074c22a666608143178be689c6c7bbf6aae9827b3cf114496c9f2ea"
+        },
+        "local_language": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "03b12898876c77a6a4fcfcc4991e407483a4bf644790b45df337cfc87f888f79"
+        },
+        "mail": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "a41aaf3f571f46f07dfd75853b005e13225f2064543add17b9fdc4bd10054600"
+        },
+        "factor_pairs": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "eadc1e08b318c9e7d28f7ccb7a8e8b51f33509fd2403c539e36dde094f263287"
+        },
+        "eight33": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "91ff34e5c97ebb2c7af4cef3ffe9797041f1d286790e490528135af6b16bf5de"
+        },
+        "store_exports_local": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "f7e4e542cf6ae888af9b0764f251b7481a2bfdb7b6bd5b24fc92587a4f09bb6b"
+        },
+        "comparison_windows": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "5a23a3c259b910e072b4f27448e34d5abc711b2e2f807ac34771673959732550"
+        },
+        "pilot_window_boundary": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "1e659e7e71e8073e249de8ca2862ce00ceb7550e1979e0df14b1e838e17ebec3"
+        },
+        "backlink_chain": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "0b450b8baddb3106dcfbcb0d981efb55eb65849f7cb8c583426da3fb8182c7e8"
+        },
+        "test_blog": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "2c7c735f233839fd8e46692a23a3b9c68f9d45aa8f57289d097a5c8b2b38b9ca"
+        },
+        "blog_seo_20261112": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "eca80f029327a61278a8d03646bc4ef1995ffae74b003bac2ddeb0bd243764d0"
+        },
+        "blog_workbook": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "321fca90ec7afb2e51d1c7dc92a564ceca82c331c99f923ec106c7ac0886b92b"
+        },
+        "blog_readiness": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "d7624431069decfcdfc6e1ad8b06004f86cf19d1356183c098222cc5b7d14d02"
+        },
+        "verify_launch_report": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "d079519d35ded901edc7c2d2f4163f40f72f129250bac986bb868e8aa16c08ba"
+        }
+    }
+}

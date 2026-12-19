@@ -1,0 +1,140 @@
+[
+    {
+        "scope": "LOCAL_SYNTHETIC",
+        "accepted": false,
+        "ci_verified": false,
+        "catalog_sha256": "ebaed839c235e2f421a1d3ead572b2d16e9658c6f9db040824989d9c68a9db1f",
+        "checks": {
+            "PASS": 324
+        },
+        "application": {
+            "PASS": 36,
+            "BLOCKED": 288
+        },
+        "catalog": {
+            "PASS": 324
+        },
+        "workbench_sha": "26a5fb83f8c728e3bcdf269be4b1ba010a47cd01",
+        "workbench_dirty": false,
+        "runner_sha": "26a5fb83f8c728e3bcdf269be4b1ba010a47cd01",
+        "runner_dirty": false,
+        "inputs_sha256": "7e30369f27f53c2b4780304f4c8894717fa853d880f236accdf8fdfd052906ef",
+        "php": "8.4.28",
+        "exit": 0,
+        "selected": {
+            "O01.A": {
+                "status": "PASS",
+                "source": "GSC property scope",
+                "actual": true,
+                "evidence": "COMPARABLE"
+            },
+            "O01.B": {
+                "status": "PASS",
+                "source": "GSC property scope",
+                "actual": false,
+                "evidence": "SAMPLE_SCOPE_MISMATCH"
+            },
+            "O02.A": {
+                "status": "PASS",
+                "source": "GA4 sessions and timezone",
+                "actual": 42,
+                "evidence": {
+                    "complete": true,
+                    "filters": [],
+                    "property": "properties\/7",
+                    "provider": "google_ga4",
+                    "sampled": false,
+                    "search_type": null,
+                    "timezone": "UTC"
+                }
+            },
+            "O02.B": {
+                "status": "PASS",
+                "source": "GA4 sessions and timezone",
+                "actual": null,
+                "evidence": "sessions_required"
+            },
+            "O14.A": {
+                "status": "PASS",
+                "source": "Historical windows",
+                "actual": true,
+                "evidence": "COMPARABLE"
+            },
+            "O14.B": {
+                "status": "PASS",
+                "source": "Historical windows",
+                "actual": false,
+                "evidence": "SOURCE_CONTEXT_INCOMPLETE_OR_SAMPLED"
+            }
+        }
+    },
+    {
+        "scope": "LOCAL_SYNTHETIC",
+        "accepted": false,
+        "ci_verified": false,
+        "catalog_sha256": "ebaed839c235e2f421a1d3ead572b2d16e9658c6f9db040824989d9c68a9db1f",
+        "checks": {
+            "PASS": 324
+        },
+        "application": {
+            "PASS": 56,
+            "BLOCKED": 268
+        },
+        "catalog": {
+            "PASS": 324
+        },
+        "workbench_sha": "7cf15c92ebb536ac104d0c3743289a95bd860115",
+        "workbench_dirty": false,
+        "runner_sha": "26a5fb83f8c728e3bcdf269be4b1ba010a47cd01",
+        "runner_dirty": false,
+        "inputs_sha256": "7e30369f27f53c2b4780304f4c8894717fa853d880f236accdf8fdfd052906ef",
+        "php": "8.4.28",
+        "exit": 0,
+        "selected": {
+            "O01.A": {
+                "status": "PASS",
+                "source": "GSC property scope",
+                "actual": true,
+                "evidence": "COMPARABLE"
+            },
+            "O01.B": {
+                "status": "PASS",
+                "source": "GSC property scope",
+                "actual": false,
+                "evidence": "SAMPLE_SCOPE_MISMATCH"
+            },
+            "O02.A": {
+                "status": "PASS",
+                "source": "GA4 sessions and timezone",
+                "actual": 42,
+                "evidence": {
+                    "complete": true,
+                    "filters": [],
+                    "property": "properties\/7",
+                    "provider": "google_ga4",
+                    "sampled": false,
+                    "search_type": null,
+                    "timezone": "UTC"
+                }
+            },
+            "O02.B": {
+                "status": "PASS",
+                "source": "GA4 sessions and timezone",
+                "actual": null,
+                "evidence": "sessions_required"
+            },
+            "O14.A": {
+                "status": "PASS",
+                "source": "Historical windows",
+                "actual": true,
+                "evidence": "COMPARABLE"
+            },
+            "O14.B": {
+                "status": "PASS",
+                "source": "Historical windows",
+                "actual": false,
+                "evidence": "SOURCE_CONTEXT_INCOMPLETE_OR_SAMPLED"
+            }
+        }
+    }
+]

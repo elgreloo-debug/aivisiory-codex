@@ -1,0 +1,23 @@
+PASS en gsc INCOMPARABLE -> COMPARABLE HTML PDF
+PASS en gsc_queries INCOMPARABLE -> COMPARABLE HTML PDF
+PASS en cannibalization INCOMPARABLE -> COMPARABLE HTML PDF
+PASS en ga4 INCOMPARABLE -> COMPARABLE HTML PDF
+PASS en conversion_opportunities PARTIAL_COMPARISON -> COMPARABLE HTML PDF
+PASS ru gsc INCOMPARABLE -> COMPARABLE HTML PDF
+PASS ru gsc_queries INCOMPARABLE -> COMPARABLE HTML PDF
+PASS ru cannibalization INCOMPARABLE -> COMPARABLE HTML PDF
+PASS ru ga4 INCOMPARABLE -> COMPARABLE HTML PDF
+PASS ru conversion_opportunities PARTIAL_COMPARISON -> COMPARABLE HTML PDF
+PASS ua gsc INCOMPARABLE -> COMPARABLE HTML PDF
+PASS ua gsc_queries INCOMPARABLE -> COMPARABLE HTML PDF
+PASS ua cannibalization INCOMPARABLE -> COMPARABLE HTML PDF
+PASS ua ga4 INCOMPARABLE -> COMPARABLE HTML PDF
+PASS ua conversion_opportunities PARTIAL_COMPARISON -> COMPARABLE HTML PDF
+Legacy null interval occurrences: 3
+PASS 6 legacy/new comparisons in both directions, immutable reports
+PASS en USER_SUPPLIED_DATA 100 to 80/81 and different property
+PASS en USER_IMPORTED 100 to 80/81 and different property
+PASS ru USER_SUPPLIED_DATA 100 to 80/81 and different property
+PASS ru USER_IMPORTED 100 to 80/81 and different property
+PASS ua USER_SUPPLIED_DATA 100 to 80/81 and different property
+PASS ua USER_IMPORTED 100 to 80/81 and different property

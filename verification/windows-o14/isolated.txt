@@ -1,0 +1,171 @@
+PASS en gsc INCOMPARABLE -> COMPARABLE HTML PDF
+PASS en gsc_queries INCOMPARABLE -> COMPARABLE HTML PDF
+PASS en cannibalization INCOMPARABLE -> COMPARABLE HTML PDF
+PASS en ga4 INCOMPARABLE -> COMPARABLE HTML PDF
+PASS en conversion_opportunities PARTIAL_COMPARISON -> COMPARABLE HTML PDF
+PASS ru gsc INCOMPARABLE -> COMPARABLE HTML PDF
+PASS ru gsc_queries INCOMPARABLE -> COMPARABLE HTML PDF
+PASS ru cannibalization INCOMPARABLE -> COMPARABLE HTML PDF
+PASS ru ga4 INCOMPARABLE -> COMPARABLE HTML PDF
+PASS ru conversion_opportunities PARTIAL_COMPARISON -> COMPARABLE HTML PDF
+PASS ua gsc INCOMPARABLE -> COMPARABLE HTML PDF
+PASS ua gsc_queries INCOMPARABLE -> COMPARABLE HTML PDF
+PASS ua cannibalization INCOMPARABLE -> COMPARABLE HTML PDF
+PASS ua ga4 INCOMPARABLE -> COMPARABLE HTML PDF
+PASS ua conversion_opportunities PARTIAL_COMPARISON -> COMPARABLE HTML PDF
+Legacy null interval occurrences: 0
+PASS 6 legacy/new comparisons in both directions, immutable reports
+PASS en USER_SUPPLIED_DATA 100 to 80/81 and different property
+PASS en USER_IMPORTED 100 to 80/81 and different property
+PASS ru USER_SUPPLIED_DATA 100 to 80/81 and different property
+PASS ru USER_IMPORTED 100 to 80/81 and different property
+PASS ua USER_SUPPLIED_DATA 100 to 80/81 and different property
+PASS ua USER_IMPORTED 100 to 80/81 and different property
+PASS conversion metrics v284
+PASS calculation gsc weighted
+PASS calculation gsc permutation
+PASS calculation gsc undefined denominators
+PASS counterexample gsc position without impressions
+PASS calculation gsc_queries weighted
+PASS calculation gsc_queries permutation
+PASS calculation gsc_queries undefined denominators
+PASS counterexample gsc_queries position without impressions
+PASS calculation GSC provider envelope
+PASS calculation KWD three decimals
+PASS calculation GA4 weighted unique sessions
+PASS calculation GA4 partial coverage
+PASS calculation rank two positions one URL
+PASS counterexample repeated rank
+PASS calculation keyword_recommendations transitive and disjoint
+PASS counterexample keyword_recommendations duplicate
+PASS calculation keyword_research transitive and disjoint
+PASS counterexample keyword_research duplicate
+PASS calculation topic is not demand
+PASS calculation ctr_opportunities 2/100 @10
+PASS calculation ctr_opportunities 3/100 @10
+PASS calculation ctr_opportunities 0/99 @9
+PASS calculation ctr_opportunities 0/100 @10.1
+PASS calculation ctr_opportunities 1/1000 @8
+PASS calculation ctr_opportunities Wilson interval
+PASS counterexample ctr_opportunities invalid segment URL
+PASS calculation ranking_opportunities 0/50 @4
+PASS calculation ranking_opportunities 0/50 @20
+PASS calculation ranking_opportunities 0/50 @3.99
+PASS calculation ranking_opportunities 0/50 @20.01
+PASS calculation ranking_opportunities 0/49 @4
+PASS calculation ranking_opportunities 1/1000 @8
+PASS calculation ranking_opportunities Wilson interval
+PASS counterexample ranking_opportunities invalid segment URL
+PASS calculation events 0 / 99
+PASS calculation events 0 / 100
+PASS calculation events 1 / 100
+PASS calculation events 1 / 101
+PASS calculation events 0 / 0
+PASS calculation events 115 / 100
+PASS calculation Wilson only on binary sessions
+PASS calculation growth 0 50
+PASS calculation growth 25 50
+PASS calculation growth 50 50
+PASS calculation growth 100 50
+PASS calculation impact no attribution
+PASS calculation plan stable ordering
+PASS calculation monitor lt 19
+PASS calculation monitor lt 20
+PASS calculation monitor gt 21
+PASS calculation monitor gt 20
+PASS calculation missing reading
+PASS calculation schedule
+PASS counterexample recursive schedule
+PASS calculation AI boundaries and duplicate citation
+PASS calculation ai_page_analysis fact binding
+PASS counterexample ai_page_analysis unknown fact
+PASS calculation ai_page_analysis no suggestions
+PASS calculation search_intent fact binding
+PASS counterexample search_intent unknown fact
+PASS calculation search_intent no suggestions
+PASS calculation lexical coverage
+PASS calculation width 374
+PASS calculation width 375
+PASS calculation width 376
+PASS calculation HTTP 101
+PASS calculation HTTP 200
+PASS calculation HTTP 204
+PASS calculation HTTP 301
+PASS calculation HTTP 304
+PASS calculation HTTP 401
+PASS calculation HTTP 403
+PASS calculation HTTP 404
+PASS calculation HTTP 407
+PASS calculation HTTP 410
+PASS calculation HTTP 429
+PASS calculation HTTP 500
+PASS calculation HTTP 599
+PASS calculation missing HTTP
+PASS calculation partial graph
+PASS calculation isolated page
+PASS calculation duplicate groups
+PASS calculation fixed and persistent
+PASS calculation authorized references
+PASS calculation first_touch
+PASS calculation last_touch
+PASS calculation linear
+PASS calculation schema Organization absent
+PASS calculation schema Organization present
+PASS calculation schema LocalBusiness absent
+PASS calculation schema LocalBusiness present
+PASS calculation schema Product absent
+PASS calculation schema Product present
+PASS calculation schema Offer absent
+PASS calculation schema Offer present
+PASS calculation schema AggregateRating absent
+PASS calculation schema AggregateRating present
+PASS calculation schema BreadcrumbList absent
+PASS calculation schema BreadcrumbList present
+PASS calculation schema Article absent
+PASS calculation schema Article present
+PASS calculation schema BlogPosting absent
+PASS calculation schema BlogPosting present
+PASS calculation schema VideoObject absent
+PASS calculation schema VideoObject present
+PASS calculation schema Recipe absent
+PASS calculation schema Recipe present
+PASS calculation schema Event absent
+PASS calculation schema Event present
+PASS calculation schema JobPosting absent
+PASS calculation schema JobPosting present
+PASS calculation schema SoftwareApplication absent
+PASS calculation schema SoftwareApplication present
+PASS calculation schema FAQPage absent
+PASS calculation schema FAQPage present
+PASS calculation empty rank_tracking not zero
+PASS calculation empty ga4 not zero
+PASS calculation empty gsc not zero
+PASS calculation empty gsc_queries not zero
+PASS calculation empty keyword_recommendations not zero
+PASS calculation empty ai_mentions not zero
+PASS calculation priority order ctr_opportunities
+PASS calculation no stale advice ctr_opportunities
+PASS calculation priority order ranking_opportunities
+PASS calculation no stale advice ranking_opportunities
+PASS calculation missing history context
+PASS calculation missing reports context
+PASS calculation method changed
+PASS counterexample one missing period
+PASS counterexample overlap on last day
+PASS calculation adjacent periods describe totals only
+PASS counterexample nonmatching sources
+PASS calculation competitor_analysis source URL and term
+PASS calculation competitor_analysis corrected
+PASS counterexample competitor_analysis missing comparison page
+PASS calculation content_gaps source URL and term
+PASS calculation content_gaps corrected
+PASS counterexample content_gaps missing comparison page
+PASS calculation tied SERP Kyiv
+PASS calculation tied SERP London
+PASS calculation gsc_queries split dimensions
+PASS calculation gsc split dimensions
+PASS calculation image alt
+PASS calculation image alt  alt=""
+PASS calculation image alt  alt="Wheel"
+PASS calculation fragments and repeated named links
+PASS calculation missing link target
