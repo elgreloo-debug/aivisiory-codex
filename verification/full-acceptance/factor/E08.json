@@ -1,11 +1,11 @@
 {
   "object": "factor/E08",
   "reviewer": "Codex technical review of supplied URL, text and HTTP evidence",
-  "sha": "cc4ddcabddc928ab3008516a02bee3332c4a0f30",
+  "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
   "ci": {
-    "sha": "cc4ddcabddc928ab3008516a02bee3332c4a0f30",
+    "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
     "status": "PASS",
-    "evidence": "verification/signals-20261219/review.json"
+    "evidence": "verification/formsgeo-20261219/review.json"
   },
   "sources": {
     ".github/workflows/four33.yml": "3ac10422baae860294f5e1a2d1b7ebd8034399940be2dee88afca67880269cd4",
@@ -15,7 +15,7 @@
     "src/Seo/LinkResponseFactorEvidence.php": "1c271344bf224ff5626f1301b2ea4217b168da72f97359c1b1021806fdb8ac7b",
     "src/Seo/SiteGraphEvidence.php": "5a0bb77d011f0079b30a52a3ee0b79cffcfd7d4448afd7dbb3dffde591c005aa",
     "src/Seo/TextOverlap.php": "a5756f0a2c6679496fe0c7f513462994b31ae8eb536fe38743aefbd3ce793a73",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "aa5b9fa438ead10309ae8c1f64f7e08dd9acee8e90ff23d3a912508b6c2f38ae",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "dde214a901610e071745402ad46d3a88f646c58121571045d6f972921dd220a0",
     "src/ServiceWorkbench/PdfText.php": "46af6abec85f882a37f9843b1487070d4322f1aefe524ae44d4acc65a22e1104",
     "tests/four33.php": "5654e07a67805e219f78f2d7670f0b41eb223489532c8d7f0f2e877c42c0358c",
     "tests/integration/four33.cjs": "33450cbd23ef282786771938892a6555eee05ff1f558a70495aaf8d78b162eff",
@@ -59,7 +59,8 @@
     "verification/reauth-20261219/review.json": "61bd8ef6577f268725875a6ddbc0c8cba9e10dbea3642b1c132d8b3ee33f0027",
     "verification/resources-20261219/review.json": "34dcd0d822cf908fdfdbbfd9cc424e5382993e40e1c96c71aaa6d6cf1a7a1658",
     "verification/focus-20261219/review.json": "9b3a740c7ee53ea578c2ef9ebd648a183f2b563aba86d143e2f427876dcff4f3",
-    "verification/signals-20261219/review.json": "236e683224378a209ace167f22916b519bbabc0954d5331018c7889844cea025"
+    "verification/signals-20261219/review.json": "236e683224378a209ace167f22916b519bbabc0954d5331018c7889844cea025",
+    "verification/formsgeo-20261219/review.json": "0854fbfbc68470c6f81849fbdd0ff61a744ebf72b0e9b2c79284dbf7192ce9f8"
   },
   "gates": {
     "specification": {

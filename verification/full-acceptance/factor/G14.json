@@ -1,0 +1,66 @@
+{
+  "object": "factor/G14",
+  "reviewer": "Codex Page SEO markup review",
+  "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+  "ci": {
+    "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+    "status": "PASS",
+    "evidence": "verification/formsgeo-20261219/review.json"
+  },
+  "sources": {
+    ".github/workflows/six33.yml": "4deb5f62e8b67e0537831779a6a866cf2acb1dbacb2fc01d7b709d8dc60aab60",
+    "src/Seo/FactorEvidence.php": "fb5a9a9bae2d412e7d5099da5898b67dee51d2ef33e095a7a436d95ea6dc2b74",
+    "src/Seo/HtmlSignals.php": "9209fd7a3b5cc59539733741218405678c4e172dff5f7fd501d2283d97f12206",
+    "src/Seo/MarkupFactorEvidence.php": "ec30f93f420402f10dfd8b09ad28cba3f17f6cbd54f3ceeda9f43cc0365ff941",
+    "src/Seo/PageElements.php": "9e9c3e4375fd5462eb26acf98c8ab8589de4992a67f8aeed9e381a8322c21ba5",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "dde214a901610e071745402ad46d3a88f646c58121571045d6f972921dd220a0",
+    "tests/formsgeo33.php": "eb3794e0246db441a635e409feb30594cc2ce4ad24bbd3dcb351c1c52ff44f00",
+    "tests/integration/pair33.cjs": "3f4b9f4ac80fc924a43ba6ef9e1145308cc157b7ccbd02ba110061a986923c06",
+    "tests/integration/pair33.php": "6a08303d5d410ee2e6ff984d34c30e201b78785bdd8921eff68159bff82a520a",
+    "tests/support/FormsGeo33.php": "87b543c0b9ee4ac2b6fe740d3e782e7692e04e28ff787ddc17f92ea79ce48a25",
+    "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
+    "src/ServiceWorkbench/View.php": "12669583b0a8cbd8e96f67d9ba9876cab427c6fbdf410d5c7c4ab624d4e66079",
+    "src/ServiceWorkbench/Pdf.php": "7fe70972b44fa6e2559f7c62bd61dfec0fa307777e446daab64bf6f525b37734",
+    "src/ServiceWorkbench/PdfText.php": "46af6abec85f882a37f9843b1487070d4322f1aefe524ae44d4acc65a22e1104",
+    "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
+    "src/Crawl/UrlReference.php": "5ffa1eb5968077529cc24cdf096d1c4bce5c670e82aa103f91a53417ccbc1700",
+    "src/ServiceWorkbench/Executor.php": "e365287be8c76ace4cfaa2c051dcf66e77ee04c2ffdb60805951b4237f2a942a",
+    "src/Seo/FactorPresentation.php": "709e2fd29ecab91eff0739747a8a24811161f25a0f528941df0efbb1ee378616",
+    "public/assets/js/service-workbench.js": "b4d5048576dfe9b9d306c00be0b12ad8ab1f29e45f0dad358cafd84351027358",
+    "public/analysis_workspace.php": "568877f42ebdac720561e19649f04f94d534ad9726a2083be21eca429ba0c464",
+    "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
+    "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
+    "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
+    "src/Seo/EntityEvidence.php": "38d4fce6b3d230d9f470059eda590cbca36dcbe5267c89b8440c73d06cfbb932",
+    "src/Seo/BrandConsistencyEvidence.php": "dd050427fb7a6c307a11eea904e1fd03c29943b7247cd57d979b30d7283bcc95",
+    "src/Seo/ContentEvidence.php": "47e81100af339900405bd8a268cf1491973018ceaf7b04c723579ec8e10ed537"
+  },
+  "evidence": {
+    "verification/formsgeo-20261219/acceptance.md": "994d215661ce5b89e084357298b7e83ab8f8187639dcb17724221fbb5affe9f6",
+    "verification/formsgeo-20261219/boundaries.php": "e312d9e666d6f138a87b99b5694fa652137f6f3a74947a07ae9966a2be654a96",
+    "verification/formsgeo-20261219/browser.txt": "686f7fcded8805f0c017e98a610eb7cdb6e0bbc80780836cdfaff139c97391a4",
+    "verification/formsgeo-20261219/compatibility.php": "254b578273d651f611d11b281c829eb53a1050d1fe73131b95e7388ea726ccfa",
+    "verification/formsgeo-20261219/compatibility.txt": "ae5b4f2368cdac67ba853b7c0638264692ac82f3f345244e9ab7859cf34c1aad",
+    "verification/formsgeo-20261219/local.txt": "d38b02accf4f716e3eb9c90f227a39cd31839ab995f98f6f3b3b4754ab59d009",
+    "verification/formsgeo-20261219/regression.txt": "e4ba753a8810c760ead7b3f9cc32cf8f173c9fc1c9aeba1a253691174775e0cb",
+    "verification/formsgeo-20261219/review.json": "0854fbfbc68470c6f81849fbdd0ff61a744ebf72b0e9b2c79284dbf7192ce9f8"
+  },
+  "gates": {
+    "specification": {
+      "status": "PASS",
+      "evidence": "verification/formsgeo-20261219/acceptance.md"
+    },
+    "source_contract": {
+      "status": "PASS",
+      "evidence": "verification/formsgeo-20261219/acceptance.md"
+    },
+    "algorithm_and_counterexamples": {
+      "status": "PASS",
+      "evidence": "verification/formsgeo-20261219/acceptance.md"
+    },
+    "recommendation_ui_pdf_reanalysis": {
+      "status": "PASS",
+      "evidence": "verification/formsgeo-20261219/review.json"
+    }
+  }
+}

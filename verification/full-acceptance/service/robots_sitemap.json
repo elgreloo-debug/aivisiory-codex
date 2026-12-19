@@ -1,11 +1,11 @@
 {
   "object": "service/robots_sitemap",
-  "sha": "cc4ddcabddc928ab3008516a02bee3332c4a0f30",
+  "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
   "reviewer": "Codex visual review of Poppler renders and tagged order for registered base mode in three locales. No human attestation.",
   "ci": {
-    "sha": "cc4ddcabddc928ab3008516a02bee3332c4a0f30",
+    "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
     "status": "PASS",
-    "evidence": "verification/signals-20261219/review.json"
+    "evidence": "verification/formsgeo-20261219/review.json"
   },
   "sources": {
     "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
@@ -64,7 +64,7 @@
     "tests/pdf_catalog_order.php": "584a5ae52d0feef7664630b3ac2ec8b843a83952e42fa10174e239735822466f",
     "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
     "src/ServiceWorkbench/PdfText.php": "46af6abec85f882a37f9843b1487070d4322f1aefe524ae44d4acc65a22e1104",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "aa5b9fa438ead10309ae8c1f64f7e08dd9acee8e90ff23d3a912508b6c2f38ae",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "dde214a901610e071745402ad46d3a88f646c58121571045d6f972921dd220a0",
     "tests/integration/journey32.cjs": "bd30e27c4c218750882ee6e6e645ab1b9bcd79c530127ab29d10877c86f32123",
     "src/ServiceWorkbench/PdfPagination.php": "6d0da8477cf2d3004a733654b453764b95c122d5e9a76f9af0d8b652da43763c",
     "public/assets/js/service-workbench.js": "b4d5048576dfe9b9d306c00be0b12ad8ab1f29e45f0dad358cafd84351027358",
@@ -98,7 +98,8 @@
     "verification/quick-20261219/review.json": "0f928c984acaf7a22c3509b8013873a9b091a3b17e8b42f50f1a6eb007bfd7c3",
     "verification/resources-20261219/review.json": "34dcd0d822cf908fdfdbbfd9cc424e5382993e40e1c96c71aaa6d6cf1a7a1658",
     "verification/focus-20261219/review.json": "9b3a740c7ee53ea578c2ef9ebd648a183f2b563aba86d143e2f427876dcff4f3",
-    "verification/signals-20261219/review.json": "236e683224378a209ace167f22916b519bbabc0954d5331018c7889844cea025"
+    "verification/signals-20261219/review.json": "236e683224378a209ace167f22916b519bbabc0954d5331018c7889844cea025",
+    "verification/formsgeo-20261219/review.json": "0854fbfbc68470c6f81849fbdd0ff61a744ebf72b0e9b2c79284dbf7192ce9f8"
   },
   "gates": {
     "persistence_and_access": {

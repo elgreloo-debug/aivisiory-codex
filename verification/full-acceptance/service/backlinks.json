@@ -1,11 +1,11 @@
 {
   "object": "service/backlinks",
-  "sha": "cc4ddcabddc928ab3008516a02bee3332c4a0f30",
+  "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
   "reviewer": "Codex (technical review, no human attestation)",
   "ci": {
-    "sha": "cc4ddcabddc928ab3008516a02bee3332c4a0f30",
+    "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
     "status": "PASS",
-    "evidence": "verification/signals-20261219/review.json"
+    "evidence": "verification/formsgeo-20261219/review.json"
   },
   "sources": {
     ".github/workflows/backlinks.yml": "53fb4fad393e3e00dddcc16bed485048e3d921be24000fe66de19f533ec03a49",
@@ -62,7 +62,7 @@
     "src/ServiceWorkbench/NativeImport.php": "c4d98535b7d82f2e6f8e4d43726e6032fc57d9b698b4e818ed0634024b3a57b3",
     "src/ServiceWorkbench/Pdf.php": "7fe70972b44fa6e2559f7c62bd61dfec0fa307777e446daab64bf6f525b37734",
     "src/ServiceWorkbench/PdfBudget.php": "a51fa4bcc4393ddce724761a69a16ab5859b363993bf318aab21457958286cfe",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "aa5b9fa438ead10309ae8c1f64f7e08dd9acee8e90ff23d3a912508b6c2f38ae",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "dde214a901610e071745402ad46d3a88f646c58121571045d6f972921dd220a0",
     "src/ServiceWorkbench/PdfPagination.php": "6d0da8477cf2d3004a733654b453764b95c122d5e9a76f9af0d8b652da43763c",
     "src/ServiceWorkbench/PdfText.php": "46af6abec85f882a37f9843b1487070d4322f1aefe524ae44d4acc65a22e1104",
     "src/ServiceWorkbench/PdfUnicodeFont.php": "19f0bc91648bf185bb4d7522eb6022aa05763eae4af47250da276d7ca2bb2bbc",
@@ -158,7 +158,8 @@
     "verification/reauth-20261219/review.json": "61bd8ef6577f268725875a6ddbc0c8cba9e10dbea3642b1c132d8b3ee33f0027",
     "verification/resources-20261219/review.json": "34dcd0d822cf908fdfdbbfd9cc424e5382993e40e1c96c71aaa6d6cf1a7a1658",
     "verification/focus-20261219/review.json": "9b3a740c7ee53ea578c2ef9ebd648a183f2b563aba86d143e2f427876dcff4f3",
-    "verification/signals-20261219/review.json": "236e683224378a209ace167f22916b519bbabc0954d5331018c7889844cea025"
+    "verification/signals-20261219/review.json": "236e683224378a209ace167f22916b519bbabc0954d5331018c7889844cea025",
+    "verification/formsgeo-20261219/review.json": "0854fbfbc68470c6f81849fbdd0ff61a744ebf72b0e9b2c79284dbf7192ce9f8"
   },
   "gates": {
     "invalid_empty_boundary": {

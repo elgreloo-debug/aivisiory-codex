@@ -1,25 +1,25 @@
 {
   "object": "factor/A25",
   "reviewer": "Codex supplied series and robots policy review",
-  "sha": "cc4ddcabddc928ab3008516a02bee3332c4a0f30",
+  "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
   "ci": {
-    "sha": "cc4ddcabddc928ab3008516a02bee3332c4a0f30",
+    "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
     "status": "PASS",
-    "evidence": "verification/signals-20261219/review.json"
+    "evidence": "verification/formsgeo-20261219/review.json"
   },
   "sources": {
-    ".github/workflows/six33.yml": "7005076476e8a670ec961cc9111b7628f46ef008f2c44af880309b289b25e919",
+    ".github/workflows/six33.yml": "4deb5f62e8b67e0537831779a6a866cf2acb1dbacb2fc01d7b709d8dc60aab60",
     "config/service_io_contracts_v511.json": "6c047176ff7af2c4c1b7632f80ac4adf8ac8641d3dd9cc650649f66aafecc3e0",
     "public/analysis_workspace.php": "568877f42ebdac720561e19649f04f94d534ad9726a2083be21eca429ba0c464",
     "public/assets/js/service-workbench.js": "b4d5048576dfe9b9d306c00be0b12ad8ab1f29e45f0dad358cafd84351027358",
     "src/Seo/PageCapture.php": "789f846c2014d1a4f34cd82db5f7f79d522df7b1f2c766ebe79f46b30ab4d46e",
-    "src/Seo/PageElements.php": "cd1339100d5c91d475a1db146b97c00c05ce3db3ec090c62edbad500e081b4b6",
+    "src/Seo/PageElements.php": "9e9c3e4375fd5462eb26acf98c8ab8589de4992a67f8aeed9e381a8322c21ba5",
     "src/ServiceWorkbench/DeclineContentContext.php": "74760d7994cc0646b9f10b4fd5c3a38312a80f6c5b5d0aa6c6ac202c85e04f49",
     "src/ServiceWorkbench/Pdf.php": "7fe70972b44fa6e2559f7c62bd61dfec0fa307777e446daab64bf6f525b37734",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "aa5b9fa438ead10309ae8c1f64f7e08dd9acee8e90ff23d3a912508b6c2f38ae",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "dde214a901610e071745402ad46d3a88f646c58121571045d6f972921dd220a0",
     "tests/decline_display_precision_20261117.php": "fe00a8078c4f2d9718f08619b17afcb61250ebc3a8124ea0f287c45b2e7b90c5",
-    "tests/integration/pair33.cjs": "18bbcee8246ab97496b2b891a83aa796c59c0153b6fe86456973f98bf5199bca",
-    "tests/integration/pair33.php": "a6468fcdf104ecd9670a01bec9dedcc055066167d311725cc31eae88b8fa4a74",
+    "tests/integration/pair33.cjs": "3f4b9f4ac80fc924a43ba6ef9e1145308cc157b7ccbd02ba110061a986923c06",
+    "tests/integration/pair33.php": "6a08303d5d410ee2e6ff984d34c30e201b78785bdd8921eff68159bff82a520a",
     "tests/pair33.php": "b11d179c27a80b0a9ca9a53ddc8c3175740a1f01c0b5c3a6fcf12e219aa183b3",
     "tests/support/Pair33.php": "6daf477bf426e8b32ab362cce659d005a965f18c391ded2230b8ac3242853a3e",
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
@@ -56,7 +56,8 @@
     "verification/reauth-20261219/review.json": "61bd8ef6577f268725875a6ddbc0c8cba9e10dbea3642b1c132d8b3ee33f0027",
     "verification/resources-20261219/review.json": "34dcd0d822cf908fdfdbbfd9cc424e5382993e40e1c96c71aaa6d6cf1a7a1658",
     "verification/focus-20261219/review.json": "9b3a740c7ee53ea578c2ef9ebd648a183f2b563aba86d143e2f427876dcff4f3",
-    "verification/signals-20261219/review.json": "236e683224378a209ace167f22916b519bbabc0954d5331018c7889844cea025"
+    "verification/signals-20261219/review.json": "236e683224378a209ace167f22916b519bbabc0954d5331018c7889844cea025",
+    "verification/formsgeo-20261219/review.json": "0854fbfbc68470c6f81849fbdd0ff61a744ebf72b0e9b2c79284dbf7192ce9f8"
   },
   "gates": {
     "specification": {

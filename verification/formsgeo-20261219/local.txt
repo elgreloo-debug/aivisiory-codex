@@ -1,0 +1,74 @@
+tests/test_brand_consistency_v377.php
+PASS brand consistency explicit-reference measurement, factor and recommendation
+tests/test_brand_pipeline_input_v378.php
+PASS brand input contract, mismatch, recommendations, unverified fallback
+tests/test_entity_evidence_v369.php
+PASS entity evidence v369
+tests/test_evidence_integrity_v436.php
+PASS evidence integrity v436: 9 assertions
+tests/test_g14_evidence_integrity_v433.php
+PASS G14 evidence integrity v433 cases=7
+tests/test_markup_factor_evidence_v472.php
+PASS markup factor evidence v472 (24 assertions)
+tests/formsgeo33.php
+PASS formsgeo en formsgeo_before 8 factors HTML PDF
+PASS formsgeo en formsgeo_after 8 factors HTML PDF
+PASS formsgeo ru formsgeo_before 8 factors HTML PDF
+PASS formsgeo ru formsgeo_after 8 factors HTML PDF
+PASS formsgeo ua formsgeo_before 8 factors HTML PDF
+PASS formsgeo ua formsgeo_after 8 factors HTML PDF
+PASS 72 pages, tagged order, bounds, localized text and numbering
+PASS exclusions, missing inputs and external form owner
+tests/signals33.php
+PASS signals en signals_before 8 factors HTML PDF
+PASS signals en signals_after 8 factors HTML PDF
+PASS signals ru signals_before 8 factors HTML PDF
+PASS signals ru signals_after 8 factors HTML PDF
+PASS signals ua signals_before 8 factors HTML PDF
+PASS signals ua signals_after 8 factors HTML PDF
+PASS 113 pages, tagged order, bounds, localized text and numbering
+PASS signal boundaries, absent data, date, privacy, bot rules, invalid input and hidden content
+tests/focus33.php
+PASS focus en focus_before 8 factors HTML PDF
+PASS focus en focus_after 8 factors HTML PDF
+PASS focus ru focus_before 8 factors HTML PDF
+PASS focus ru focus_after 8 factors HTML PDF
+PASS focus ua focus_before 8 factors HTML PDF
+PASS focus ua focus_after 8 factors HTML PDF
+PASS 104 pages, tagged order, bounds, localized text and numbering
+PASS missing input, invalid phrases, visible text, contact barriers, CSS and script edge cases
+tests/resources33.php
+PASS resources en misleading 8 factors HTML PDF
+PASS resources en corrected 8 factors HTML PDF
+PASS resources ru misleading 8 factors HTML PDF
+PASS resources ru corrected 8 factors HTML PDF
+PASS resources ua misleading 8 factors HTML PDF
+PASS resources ua corrected 8 factors HTML PDF
+PASS negative, boundary, localization, missing data and duplicate request checks
+tests/locale_inventory.php
+22 dictionaries, 830 keys, 0 issues
+PASS locale inventory
+PASS PDF catalog 125 exports, 323 pages, tagged order, bounds, localized footers and content
+PASS localized PDF audit titles and unknown code fallback
+PASS nested labels, literal search terms, SEO page budget and 89 headings per language
+PASS system labels in 21 exports and literal SERP inputs
+PASS G14 NEEDS_REVIEW empty_headings=1
+PASS G15 NEEDS_REVIEW matching_title_declarations=2
+PASS G09 NEEDS_REVIEW declared_unnamed_entities=1
+PASS G09 NOT_MEASURED declared_typed_entities=0
+PASS H18 NEEDS_REVIEW lead_issues=1
+PASS I06 NEEDS_REVIEW unlabelled_form_controls=1
+PASS I07 OBSERVED search_control_candidates=1
+PASS H05 OBSERVED required_unlabelled=0
+PASS H02 NEEDS_REVIEW inactive_ctas=1
+PASS H18 NEEDS_REVIEW lead_issues=1
+PASS I06 OBSERVED form_control_count=1
+PASS A28 OBSERVED unlabelled_form_controls=0
+PASS G27 OBSERVED unlabelled_form_controls=0
+PASS I05 OBSERVED unlabelled_form_controls=0
+PASS H16 OBSERVED unlabelled_form_controls=0
+PASS I06 OBSERVED form_control_count=1
+PASS A28 NEEDS_REVIEW unlabelled_form_controls=1
+PASS G27 NEEDS_REVIEW unlabelled_form_controls=1
+PASS I05 NEEDS_REVIEW unlabelled_form_controls=1
+PASS H16 NEEDS_REVIEW unlabelled_form_controls=1
