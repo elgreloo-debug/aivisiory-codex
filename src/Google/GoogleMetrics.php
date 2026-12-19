@@ -43,6 +43,19 @@ final class GoogleMetrics {
     ||($count&&floor((float)$value)!==(float)$value))throw new \UnexpectedValueException('INVALID_METRIC_VALUE');
   return $count?(int)$value:(float)$value;
  }
+ /** Same denominator and precision for both daily and query-level observations. */
+ public static function gscValues(array $row):array {
+   $clicks=self::amount($row['clicks']??null,true);
+   $impressions=self::amount($row['impressions']??null,true);
+   $ctr=self::amount($row['ctr']??null);
+   $position=self::amount($row['position']??null);
+   // Row and period values must agree at the precision shown in the report.
+   $dailyCtr=$impressions?round(100*$clicks/$impressions,2):null;
+   if($ctr>1||$clicks>$impressions||($impressions>0&&($position<1||round($ctr*100,2)!==$dailyCtr))||
+      ($impressions===0&&$ctr!=0))throw new \UnexpectedValueException('INVALID_METRIC_VALUE');
+   return ['clicks'=>$clicks,'impressions'=>$impressions,
+    'ctr'=>$dailyCtr,'position'=>$impressions?$position:null];
+ }
  public static function normalizeGsc(array $response):array {
   $out=[];
   foreach(self::dailyRows($response) as $row){
@@ -50,16 +63,7 @@ final class GoogleMetrics {
    if(!is_array($row["keys"]??null)||count($row["keys"])!==1)throw new \UnexpectedValueException("INVALID_GSC_DIMENSIONS");
    if(!is_string($date)||!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$date)||!checkdate((int)substr($date,5,2),(int)substr($date,8),(int)$date))continue;
    if(isset($out[$date]))throw new \UnexpectedValueException('DUPLICATE_METRIC_DAY');
-   $clicks=self::amount($row['clicks']??null,true);
-   $impressions=self::amount($row['impressions']??null,true);
-   $ctr=self::amount($row['ctr']??null);
-   $position=self::amount($row['position']??null);
-   // Daily and period values must agree at the precision shown in the report.
-   $dailyCtr=$impressions?round(100*$clicks/$impressions,2):null;
-   if($ctr>1||$clicks>$impressions||($impressions>0&&($position<1||round($ctr*100,2)!==$dailyCtr))||
-      ($impressions===0&&$ctr!=0))throw new \UnexpectedValueException('INVALID_METRIC_VALUE');
-   $out[$date]=['date'=>$date,'clicks'=>$clicks,'impressions'=>$impressions,
-    'ctr'=>$dailyCtr,'position'=>$impressions?$position:null];
+   $out[$date]=['date'=>$date]+self::gscValues($row);
   }
   ksort($out);
   return array_values($out);
@@ -127,7 +131,7 @@ final class GoogleMetrics {
     'active_users'=>self::amount($values[1]['value']??null,true),
     'key_events'=>self::amount($values[2]['value']??null)]];
  }
- private static function checkCoverage(array $response):void {
+ public static function checkCoverage(array $response):void {
   $meta=$response['metadata']??[];
   if(!$response||!is_array($meta)||(isset($meta["samplingMetadatas"])&&!is_array($meta["samplingMetadatas"])))
    throw new \UnexpectedValueException("INCOMPLETE_GA4_RESPONSE");

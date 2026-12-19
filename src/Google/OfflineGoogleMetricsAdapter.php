@@ -13,19 +13,27 @@ final class OfflineGoogleMetricsAdapter {
  public static function normalizeQueries(array $response,string $requestedUrl):array {
   $fixture=$response['_fixture']??null;
   if(!is_array($fixture)||($fixture['status']??null)!=='DEMO'||($fixture['provider']??null)!=='google_gsc'||($fixture['live']??null)!==false)throw new \DomainException('GOOGLE_FIXTURE_REQUIRED');
-  if(isset($response['error']))return ['ok'=>false,'status'=>'DEMO_ERROR','error'=>['code'=>$response['error']['code']??null,'message'=>'Synthetic provider error'],'billing_eligible'=>false];
+  if(array_key_exists('error',$response))return ['ok'=>false,'status'=>'DEMO_ERROR','error'=>['code'=>$response['error']['code']??null,'message'=>'Synthetic provider error'],'billing_eligible'=>false];
   $start=$fixture['start_date']??null;$end=$fixture['end_date']??null;
   if(!is_string($start)||!is_string($end))throw new \UnexpectedValueException('GSC_FIXTURE_PERIOD_REQUIRED');
   self::date($start);self::date($end);if($start>$end)throw new \UnexpectedValueException('INVALID_GSC_FIXTURE_PERIOD');
-  $rows=$response['rows']??[];if(!is_array($rows)||!array_is_list($rows))throw new \UnexpectedValueException('INVALID_GSC_QUERY_ROWS');
+  self::prepareQueryRequest($requestedUrl,$start,$end);
+  $seen=[];
+  $rows=array_key_exists('rows',$response)?$response['rows']:[];if(!is_array($rows)||!array_is_list($rows)||count($rows)>25000)throw new \UnexpectedValueException('INVALID_GSC_QUERY_ROWS');
   $items=[];$clicks=0.0;$impressions=0.0;$weightedPosition=0.0;
   foreach($rows as $row){
    if(!is_array($row)||!is_array($row['keys']??null)||!is_string($row['keys'][0]??null)||!is_string($row['keys'][1]??null))throw new \UnexpectedValueException('INVALID_GSC_QUERY_ROW');
    if(!hash_equals($requestedUrl,$row['keys'][1]))throw new \DomainException('GSC_FIXTURE_PAGE_MISMATCH');
-   $c=$row['clicks']??null;$im=$row['impressions']??null;$ctr=$row['ctr']??null;$pos=$row['position']??null;
-   foreach([$c,$im,$ctr,$pos] as $v)if((!is_int($v)&&!is_float($v))||!is_finite((float)$v)||$v<0)throw new \UnexpectedValueException('INVALID_GSC_QUERY_METRIC');
-   if($im<0||$ctr>1||$c>$im)throw new \UnexpectedValueException('INCONSISTENT_GSC_QUERY_METRIC');
-   $items[]=['query'=>substr($row['keys'][0],0,500),'clicks'=>(float)$c,'impressions'=>(float)$im,'ctr_percent'=>round((float)$ctr*100,2),'position'=>round((float)$pos,2),'source'=>'Google Search Console'];
+   $query=$row['keys'][0];
+   if(!array_is_list($row['keys'])||count($row['keys'])!==2||!preg_match('/\S/u',$query)||isset($seen[$query]))
+    throw new \UnexpectedValueException('INVALID_GSC_QUERY_ROW');
+   $seen[$query]=true;
+   foreach(['clicks','impressions','ctr','position'] as $key)
+    if(!is_int($row[$key]??null)&&!is_float($row[$key]??null))throw new \UnexpectedValueException('INVALID_GSC_QUERY_METRIC');
+   $values=GoogleMetrics::gscValues($row);
+   $c=$values['clicks'];$im=$values['impressions'];$pos=$values['position'];
+   $items[]=['query'=>mb_strcut($query,0,500,'UTF-8'),'clicks'=>(float)$c,'impressions'=>(float)$im,
+    'ctr_percent'=>$values['ctr'],'position'=>$pos===null?null:round($pos,2),'source'=>'Google Search Console'];
    $clicks+=(float)$c;$impressions+=(float)$im;$weightedPosition+=(float)$pos*(float)$im;
   }
   return ['ok'=>true,'status'=>'DEMO','source'=>'GSC_QUERY_FIXTURE','url'=>$requestedUrl,'period'=>['start'=>$start,'end'=>$end],'clicks'=>$clicks,'impressions'=>$impressions,'ctr_percent'=>$impressions>0?round(100*$clicks/$impressions,2):null,'position'=>$impressions>0?round($weightedPosition/$impressions,2):null,'queries'=>$items,'query_count'=>count($items),'empty'=>$items===[],'fixture_only'=>true,'provider_called'=>false,'billing_eligible'=>false,'limits'=>['Search Analytics returns top query rows and does not guarantee a complete query inventory; zero rows are not proof of zero demand.']];
@@ -35,14 +43,17 @@ final class OfflineGoogleMetricsAdapter {
   $fixture=$response['_fixture']??null;
   $expectedProvider=$type==='GSC'?'google_gsc':'google_ga4';
   if(!is_array($fixture)||($fixture['status']??null)!=='DEMO'||($fixture['provider']??null)!==$expectedProvider||($fixture['live']??null)!==false)throw new \DomainException('GOOGLE_FIXTURE_REQUIRED');
-  if(isset($response['error']))return ['ok'=>false,'status'=>'DEMO_ERROR','provider'=>$type,'error'=>['code'=>$response['error']['code']??null,'message'=>'Synthetic provider error'],'billing_eligible'=>false];
+  if(array_key_exists('error',$response))return ['ok'=>false,'status'=>'DEMO_ERROR','provider'=>$type,'error'=>['code'=>$response['error']['code']??null,'message'=>'Synthetic provider error'],'billing_eligible'=>false];
   $rows=$response['rows']??[];
   if(!is_array($rows)||!array_is_list($rows))throw new \UnexpectedValueException('INVALID_GOOGLE_ROWS');
-  if($rows!==[]){
-   if($type==='GSC')self::validateGsc($rows);
-   else self::validateGa4($response,$rows);
+  if($type==='GSC')self::validateGsc($rows);
+  else{
+   GoogleMetrics::checkCoverage($response);
+   if($rows||array_key_exists('dimensionHeaders',$response)||array_key_exists('metricHeaders',$response))
+    self::validateGa4($response,$rows);
   }
   $normalized=$type==='GSC'?GoogleMetrics::normalizeGsc($response):GoogleMetrics::normalizeGa4($response);
+  if(count($normalized)!==count($rows))throw new \UnexpectedValueException('INVALID_METRIC_DATE');
   return [
    'ok'=>true,'status'=>'DEMO','source'=>$type,'rows'=>$normalized,
    'summary'=>GoogleMetrics::summarize($type,$normalized),
@@ -61,6 +72,10 @@ final class OfflineGoogleMetricsAdapter {
   }
  }
  private static function validateGa4(array $response,array $rows):void {
+  foreach(['dimensionHeaders','metricHeaders'] as $field){
+   if(!is_array($response[$field]??null)||!array_is_list($response[$field]))throw new \UnexpectedValueException('GA4_HEADER_ORDER_MISMATCH');
+   foreach($response[$field] as $header)if(!is_string($header['name']??null))throw new \UnexpectedValueException('GA4_HEADER_ORDER_MISMATCH');
+  }
   $dimensions=array_column($response['dimensionHeaders']??[],'name');
   $metrics=array_column($response['metricHeaders']??[],'name');
   if($dimensions!==['date']||$metrics!==['sessions','activeUsers','keyEvents'])throw new \UnexpectedValueException('GA4_HEADER_ORDER_MISMATCH');

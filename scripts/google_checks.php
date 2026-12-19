@@ -4,7 +4,7 @@ declare(strict_types=1);
 if (PHP_SAPI !== 'cli' || getenv('AIVISIORY_ENV') !== 'test' || getenv('AIVISIORY_DISPOSABLE_DB') !== 'YES') exit(77);
 chdir(dirname(__DIR__));
 $tests = [
-    'google_oauth_v62','google_oauth_hardening_v86','google_metrics_v63','google_daily_integrity',
+    'google_oauth_v62','google_oauth_hardening_v86','google_metrics_v63','google_daily_integrity','google_query_integrity',
     'google_signin_v64','google_link_v65','google_unlink_v66','google_binding_race_v87',
     'google_membership_lock_v88','google_metrics_revocation_v89','google_refresh_race_v90',
     'google_refresh_rotation_v91','google_period','page_google_metrics_wiring_v189',
