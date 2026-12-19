@@ -7,7 +7,9 @@ if php.returncode != 0:
     raise SystemExit('PHP executable unavailable')
 mods = {line.strip().lower() for line in php.stdout.splitlines()}
 missing = sorted({'dom','mbstring'} - mods)
+from regression_stages import MYSQL_CASES, STORAGE_CASES
 results = []
+
 # A review packet adds files to its catalog, so it must be built last.
 catalogs = ('pdf_catalog_order.php', 'pdf_other_modes.php')
 consumers = ('pdf_visible_words.php', 'pdf_technical_values.php', 'pdf_review_packet.php')
@@ -71,7 +73,10 @@ def execute(file, directory):
 batches = {}
 with tempfile.TemporaryDirectory() as directory:
     for file in sorted((root/'tests').glob('*.php')):
-        if file.name=='service_p2_store_20261109.php' and os.getenv('AIVISIORY_P2_INTEGRATION_STAGE')=='YES':
+        if file.name in STORAGE_CASES and '--separate-storage' in sys.argv:
+            print('Scheduled separately on private tmpfs:',file.name)
+            continue
+        if file.name in MYSQL_CASES and '--separate-mysql' in sys.argv:
             print('Scheduled separately with disposable MySQL:', file.name)
             continue
         try:

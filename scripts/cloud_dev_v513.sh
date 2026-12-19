@@ -30,7 +30,20 @@ case "${1:-up}" in
   compose exec -T web php -r '$s=file_get_contents("http://127.0.0.1/aivisiory/en/");if(!str_contains($s,"AIVisiory")||str_contains($s,"Fatal error"))exit(1);echo "Apache HTML verified\n";'
   compose exec -T web php tests/integration/apache_public_urls.php
   ;;
- test) compose run --rm runner python3 scripts/run_regression_v513.py ;;
+ test|storage-test)
+  # Never fill the host filesystem or run permission checks as root.
+  storage=$(docker_local run --rm --network none --user 33:33 \
+    --tmpfs /tmp:rw,size=16m,mode=1777 \
+    --tmpfs /run/aivisiory-http-deadlines:rw,size=2m,uid=33,gid=33,mode=0700 \
+    -e AIVISIORY_OWN_ALERT_FAULT=YES -v "$project_root:/var/www/html:ro" \
+    -w /var/www/html aivisiory-dev:php83 sh -ec \
+    'php tests/http_wall_deadline_guards_20261116.php; php tests/storage_alert_faults_20261116.php')
+  if [[ "$1" == storage-test ]]; then
+   printf '%s\n' "$storage"
+  else
+   compose run --rm -T -e "AIVISIORY_STORAGE_CHECKS=$storage" runner python3 scripts/run_regression_v513.py
+  fi
+  ;;
  browser-install)
   if [[ "${AIVISIORY_REBUILD_IMAGES:-NO}" == YES ]] || ! docker_local image inspect aivisiory-browser:v513 >/dev/null 2>&1; then
    docker_local build --secret "id=proxy_ca,src=${CLOUD_CA_BUNDLE:-/etc/ssl/certs/ca-certificates.crt}" -f infra/cloud-browser.Dockerfile -t aivisiory-browser:v513 .
@@ -53,5 +66,5 @@ case "${1:-up}" in
   docker_local compose -p "$project" --env-file "$project_root/.local/cloud-test.env" -f "$project_root/infra/compose.cloud.yml" -f "$project_root/infra/compose.browser-runner.yml" run --rm runner python3 tests/browser_authenticated_v513.py
   ;;
  down) compose down ;; # Keeps the disposable database volume. Never drop it implicitly.
- *) echo 'Usage: bash scripts/cloud_dev_v513.sh install|up|test|browser-install|browser|phpmyadmin|down' >&2;exit 2 ;;
+ *) echo 'Usage: bash scripts/cloud_dev_v513.sh install|up|test|storage-test|browser-install|browser|phpmyadmin|down' >&2;exit 2 ;;
 esac
