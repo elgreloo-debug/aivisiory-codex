@@ -1,23 +1,23 @@
 {
   "object": "factor/C19",
   "reviewer": "Codex HTML and network log review",
-  "sha": "848e0c19953121992180959fb9e8aafbcbc5cc6f",
+  "sha": "cc4ddcabddc928ab3008516a02bee3332c4a0f30",
   "ci": {
-    "sha": "848e0c19953121992180959fb9e8aafbcbc5cc6f",
+    "sha": "cc4ddcabddc928ab3008516a02bee3332c4a0f30",
     "status": "PASS",
-    "evidence": "verification/focus-20261219/review.json"
+    "evidence": "verification/signals-20261219/review.json"
   },
   "sources": {
-    ".github/workflows/six33.yml": "78c57d3d17b3e426752d09cda004a6266158e68011fe90810eb480e387dc4dc9",
-    "config/service_io_contracts_v511.json": "f170aeda2719b72b40629a912bef0f626102cfe3dc5926b3cd9e2d5a564cf26a",
+    ".github/workflows/six33.yml": "7005076476e8a670ec961cc9111b7628f46ef008f2c44af880309b289b25e919",
+    "config/service_io_contracts_v511.json": "6c047176ff7af2c4c1b7632f80ac4adf8ac8641d3dd9cc650649f66aafecc3e0",
     "src/Seo/FactorEvidence.php": "ab7276ad65d46996ea35a5ec0656d543792fff7b7d98fb775fddc4d66b30f830",
     "src/Seo/HtmlSignals.php": "5403422065deed0f12e21dc1f43b3f228b98378e93179ed9a67422aa608c1094",
     "src/Seo/MarkupFactorEvidence.php": "a74caaac5bb66eadd3fa751347ce102d7da1926ce6d450de1a4a7cd8e350c2a6",
-    "src/Seo/PageCapture.php": "928e0058be3933a09f47330a74be5d650cf5b46bf8a81c931ae9078041d29d95",
-    "src/Seo/PageElements.php": "5cccd55a1c9b605b89c82d2ef5cec838559d78340d9bc24f23e21e3a3416cd7d",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "249c44e849110eb414c01fc0673e686fb0f89ccea92bef6df0913ca088ed9a6c",
-    "tests/integration/pair33.cjs": "64a3e10876a995adac553b659f53a80ae08532c4645efee4b75ec1855e1366cf",
-    "tests/integration/pair33.php": "56e596b383a4848aed0f07440e9a55a12b22cbea712130c947830a6059f0124d",
+    "src/Seo/PageCapture.php": "789f846c2014d1a4f34cd82db5f7f79d522df7b1f2c766ebe79f46b30ab4d46e",
+    "src/Seo/PageElements.php": "cd1339100d5c91d475a1db146b97c00c05ce3db3ec090c62edbad500e081b4b6",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "aa5b9fa438ead10309ae8c1f64f7e08dd9acee8e90ff23d3a912508b6c2f38ae",
+    "tests/integration/pair33.cjs": "18bbcee8246ab97496b2b891a83aa796c59c0153b6fe86456973f98bf5199bca",
+    "tests/integration/pair33.php": "a6468fcdf104ecd9670a01bec9dedcc055066167d311725cc31eae88b8fa4a74",
     "tests/resources33.php": "d79b099b90f319ac370476d9b2e2667ffef63cb2947a0e616505aa1d4e186735",
     "tests/support/Resources33.php": "f0a0e8d1bcc20ebfa634fcea2fe118fac6f0b8d2270e5ae79d993dcda93c42c8",
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
@@ -33,7 +33,8 @@
     "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
     "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
     "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
-    "src/Seo/PageFocus.php": "6bf3c27d020b8a87c53ce286b502dca8c90532640fd4bb9e6e9f440282ed3bfa"
+    "src/Seo/PageFocus.php": "eca2bafe12af8e40c65033b7540f1744eea031c65e50365a285571c8fcce9167",
+    "src/Seo/CaptureSignals.php": "56c1bad466f2d862781ead8994b08f9f58d136f3199d84373042198af0891788"
   },
   "evidence": {
     "verification/resources-20261219/acceptance.md": "0ccd1ffe12c1cfe70785411c16c817464fe2628775c6d9fddb3ce3c377f440fb",
@@ -45,7 +46,8 @@
     "verification/resources-20261219/layout.txt": "2dd4eec5bee41c605ffbacd37876a05cf295a606b0bf03b34b965c44ee347331",
     "verification/resources-20261219/local.txt": "6c7c8e43e289a798b52bcd5051cf63b853620ec79826f2fd6eacb7229ce63888",
     "verification/resources-20261219/review.json": "34dcd0d822cf908fdfdbbfd9cc424e5382993e40e1c96c71aaa6d6cf1a7a1658",
-    "verification/focus-20261219/review.json": "9b3a740c7ee53ea578c2ef9ebd648a183f2b563aba86d143e2f427876dcff4f3"
+    "verification/focus-20261219/review.json": "9b3a740c7ee53ea578c2ef9ebd648a183f2b563aba86d143e2f427876dcff4f3",
+    "verification/signals-20261219/review.json": "236e683224378a209ace167f22916b519bbabc0954d5331018c7889844cea025"
   },
   "gates": {
     "specification": {

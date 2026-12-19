@@ -1,11 +1,11 @@
 {
   "object": "service/decline_detection",
-  "sha": "848e0c19953121992180959fb9e8aafbcbc5cc6f",
+  "sha": "cc4ddcabddc928ab3008516a02bee3332c4a0f30",
   "reviewer": "Codex",
   "ci": {
-    "sha": "848e0c19953121992180959fb9e8aafbcbc5cc6f",
+    "sha": "cc4ddcabddc928ab3008516a02bee3332c4a0f30",
     "status": "PASS",
-    "evidence": "verification/focus-20261219/review.json"
+    "evidence": "verification/signals-20261219/review.json"
   },
   "sources": {
     ".github/workflows/decline-acceptance.yml": "f8c4bc3325c461bae29755727ae9d4c67361d8957cf93a83ed95115789a4d34f",
@@ -147,7 +147,7 @@
     "tests/pdf_catalog_order.php": "584a5ae52d0feef7664630b3ac2ec8b843a83952e42fa10174e239735822466f",
     "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
     "tests/fixtures/service_inputs_v276.json": "93f20a2ca5f47ced161174527d5eb30cb75db9c2262bbe2bc6660b4a7ba15352",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "249c44e849110eb414c01fc0673e686fb0f89ccea92bef6df0913ca088ed9a6c",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "aa5b9fa438ead10309ae8c1f64f7e08dd9acee8e90ff23d3a912508b6c2f38ae",
     "tests/integration/journey32.cjs": "bd30e27c4c218750882ee6e6e645ab1b9bcd79c530127ab29d10877c86f32123",
     "src/ServiceWorkbench/PdfPagination.php": "6d0da8477cf2d3004a733654b453764b95c122d5e9a76f9af0d8b652da43763c",
     "tests/pdf_tail32.php": "ab6eaffd8fb9d4ed936d4b9fa5fc58f27b32f718d6673c9e4bfcbfb3243cca8f",
@@ -208,7 +208,8 @@
     "verification/quick-20261219/review.json": "0f928c984acaf7a22c3509b8013873a9b091a3b17e8b42f50f1a6eb007bfd7c3",
     "verification/reauth-20261219/review.json": "61bd8ef6577f268725875a6ddbc0c8cba9e10dbea3642b1c132d8b3ee33f0027",
     "verification/resources-20261219/review.json": "34dcd0d822cf908fdfdbbfd9cc424e5382993e40e1c96c71aaa6d6cf1a7a1658",
-    "verification/focus-20261219/review.json": "9b3a740c7ee53ea578c2ef9ebd648a183f2b563aba86d143e2f427876dcff4f3"
+    "verification/focus-20261219/review.json": "9b3a740c7ee53ea578c2ef9ebd648a183f2b563aba86d143e2f427876dcff4f3",
+    "verification/signals-20261219/review.json": "236e683224378a209ace167f22916b519bbabc0954d5331018c7889844cea025"
   },
   "gates": {
     "all_branch_oracles": {

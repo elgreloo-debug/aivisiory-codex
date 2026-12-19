@@ -1,0 +1,64 @@
+tests/signals33.php
+PASS signals en signals_before 8 factors HTML PDF
+PASS signals en signals_after 8 factors HTML PDF
+PASS signals ru signals_before 8 factors HTML PDF
+PASS signals ru signals_after 8 factors HTML PDF
+PASS signals ua signals_before 8 factors HTML PDF
+PASS signals ua signals_after 8 factors HTML PDF
+PASS 114 pages, tagged order, bounds, localized text and numbering
+PASS signal boundaries, absent data, date, privacy, bot rules, invalid input and hidden content
+tests/focus33.php
+PASS focus en focus_before 8 factors HTML PDF
+PASS focus en focus_after 8 factors HTML PDF
+PASS focus ru focus_before 8 factors HTML PDF
+PASS focus ru focus_after 8 factors HTML PDF
+PASS focus ua focus_before 8 factors HTML PDF
+PASS focus ua focus_after 8 factors HTML PDF
+PASS 104 pages, tagged order, bounds, localized text and numbering
+PASS missing input, invalid phrases, visible text, contact barriers, CSS and script edge cases
+tests/resources33.php
+PASS resources en misleading 8 factors HTML PDF
+PASS resources en corrected 8 factors HTML PDF
+PASS resources ru misleading 8 factors HTML PDF
+PASS resources ru corrected 8 factors HTML PDF
+PASS resources ua misleading 8 factors HTML PDF
+PASS resources ua corrected 8 factors HTML PDF
+PASS negative, boundary, localization, missing data and duplicate request checks
+tests/six33.php
+PASS en 37 form profiles
+PASS en capture_before HTML PDF
+PASS en capture_after HTML PDF
+PASS en capture_partial HTML PDF
+PASS ru 37 form profiles
+PASS ru capture_before HTML PDF
+PASS ru capture_after HTML PDF
+PASS ru capture_partial HTML PDF
+PASS ua 37 form profiles
+PASS ua capture_before HTML PDF
+PASS ua capture_after HTML PDF
+PASS ua capture_partial HTML PDF
+PASS 156 pages
+PASS boundaries, HTTP, robots and DOM differences
+tests/pair33.php
+PASS en failed HTML PDF
+PASS en stable HTML PDF
+PASS en unknown HTML PDF
+PASS en pilot HTML PDF
+PASS ru failed HTML PDF
+PASS ru stable HTML PDF
+PASS ru unknown HTML PDF
+PASS ru pilot HTML PDF
+PASS ua failed HTML PDF
+PASS ua stable HTML PDF
+PASS ua unknown HTML PDF
+PASS ua pilot HTML PDF
+PASS 165 pages
+PASS HTTP boundaries and missing data
+tests/locale_inventory.php
+22 dictionaries, 830 keys, 0 issues
+PASS locale inventory
+PASS guide example 0 all eight factors
+PASS guide example 1 all eight factors
+PASS 20 phrases of 120 characters, 3650 days, 1000 network entries and one-based missing positions
+PASS cache directives including no-cache, zero lifetime and shared cache scope
+PASS no agent access inferred from a redirect, 403, 404, 429 or server failure

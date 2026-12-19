@@ -1,26 +1,26 @@
 {
   "object": "factor/H10",
   "reviewer": "Codex Page SEO focus review",
-  "sha": "848e0c19953121992180959fb9e8aafbcbc5cc6f",
+  "sha": "cc4ddcabddc928ab3008516a02bee3332c4a0f30",
   "ci": {
-    "sha": "848e0c19953121992180959fb9e8aafbcbc5cc6f",
+    "sha": "cc4ddcabddc928ab3008516a02bee3332c4a0f30",
     "status": "PASS",
-    "evidence": "verification/focus-20261219/review.json"
+    "evidence": "verification/signals-20261219/review.json"
   },
   "sources": {
-    ".github/workflows/six33.yml": "78c57d3d17b3e426752d09cda004a6266158e68011fe90810eb480e387dc4dc9",
-    "config/service_io_contracts_v511.json": "f170aeda2719b72b40629a912bef0f626102cfe3dc5926b3cd9e2d5a564cf26a",
+    ".github/workflows/six33.yml": "7005076476e8a670ec961cc9111b7628f46ef008f2c44af880309b289b25e919",
+    "config/service_io_contracts_v511.json": "6c047176ff7af2c4c1b7632f80ac4adf8ac8641d3dd9cc650649f66aafecc3e0",
     "src/Seo/EntityEvidence.php": "38d4fce6b3d230d9f470059eda590cbca36dcbe5267c89b8440c73d06cfbb932",
     "src/Seo/FactorEvidence.php": "ab7276ad65d46996ea35a5ec0656d543792fff7b7d98fb775fddc4d66b30f830",
     "src/Seo/HtmlSignals.php": "5403422065deed0f12e21dc1f43b3f228b98378e93179ed9a67422aa608c1094",
     "src/Seo/MarkupFactorEvidence.php": "a74caaac5bb66eadd3fa751347ce102d7da1926ce6d450de1a4a7cd8e350c2a6",
-    "src/Seo/PageCapture.php": "928e0058be3933a09f47330a74be5d650cf5b46bf8a81c931ae9078041d29d95",
-    "src/Seo/PageElements.php": "5cccd55a1c9b605b89c82d2ef5cec838559d78340d9bc24f23e21e3a3416cd7d",
-    "src/Seo/PageFocus.php": "6bf3c27d020b8a87c53ce286b502dca8c90532640fd4bb9e6e9f440282ed3bfa",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "249c44e849110eb414c01fc0673e686fb0f89ccea92bef6df0913ca088ed9a6c",
+    "src/Seo/PageCapture.php": "789f846c2014d1a4f34cd82db5f7f79d522df7b1f2c766ebe79f46b30ab4d46e",
+    "src/Seo/PageElements.php": "cd1339100d5c91d475a1db146b97c00c05ce3db3ec090c62edbad500e081b4b6",
+    "src/Seo/PageFocus.php": "eca2bafe12af8e40c65033b7540f1744eea031c65e50365a285571c8fcce9167",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "aa5b9fa438ead10309ae8c1f64f7e08dd9acee8e90ff23d3a912508b6c2f38ae",
     "tests/focus33.php": "62b5f358163d17c32ff07c079e9abacdce2a8815bf2b0639bf386723b464e766",
-    "tests/integration/pair33.cjs": "64a3e10876a995adac553b659f53a80ae08532c4645efee4b75ec1855e1366cf",
-    "tests/integration/pair33.php": "56e596b383a4848aed0f07440e9a55a12b22cbea712130c947830a6059f0124d",
+    "tests/integration/pair33.cjs": "18bbcee8246ab97496b2b891a83aa796c59c0153b6fe86456973f98bf5199bca",
+    "tests/integration/pair33.php": "a6468fcdf104ecd9670a01bec9dedcc055066167d311725cc31eae88b8fa4a74",
     "tests/support/Focus33.php": "d0cd0a2ced35807e9a2f4d39b95f1ef471d522ea2258265a81ae9d0418a3572f",
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
     "src/ServiceWorkbench/View.php": "12669583b0a8cbd8e96f67d9ba9876cab427c6fbdf410d5c7c4ab624d4e66079",
@@ -38,7 +38,8 @@
     "src/Seo/ModifiedDateEvidence.php": "f35b531454ce6758ee2bc740493305643782d8d62974e3931c64dd757fd7c7fc",
     "config/modified_date_display_20261110.json": "0b48feacc17e6c7021c098adec602cdcd68ea1be97d67515dc5fd1058f7db57b",
     "tests/modified_date_factor_20261110.php": "cfcd531a02a9a033fa573e9938bb7931120f8100a3d9a8d1c3045911bbd2500c",
-    "tests/fixtures/modified_dates_20261110.json": "7b78a7fbb97e96a194def45417898ac476c9ce1d21845e507f29cb94263cf8f6"
+    "tests/fixtures/modified_dates_20261110.json": "7b78a7fbb97e96a194def45417898ac476c9ce1d21845e507f29cb94263cf8f6",
+    "src/Seo/CaptureSignals.php": "56c1bad466f2d862781ead8994b08f9f58d136f3199d84373042198af0891788"
   },
   "evidence": {
     "verification/focus-20261219/acceptance.md": "b6eb612d294d740768041e08d4f8a172812dce1864b2f6634bf30383ab6197ff",
@@ -49,7 +50,8 @@
     "verification/focus-20261219/example.php": "21014ee107afa1e4a5770618a332ed50371f8f18bf3ddd2ba388797f3105385e",
     "verification/focus-20261219/local.txt": "7c519e27dc211fd50704c4eaf997762d07a471d09cbf4e144d3761843be777b5",
     "verification/focus-20261219/regression.txt": "27b1091c7768549d4702458cbcb162b1f097fd306caf395a6dfe1465c45ace76",
-    "verification/focus-20261219/review.json": "9b3a740c7ee53ea578c2ef9ebd648a183f2b563aba86d143e2f427876dcff4f3"
+    "verification/focus-20261219/review.json": "9b3a740c7ee53ea578c2ef9ebd648a183f2b563aba86d143e2f427876dcff4f3",
+    "verification/signals-20261219/review.json": "236e683224378a209ace167f22916b519bbabc0954d5331018c7889844cea025"
   },
   "gates": {
     "specification": {

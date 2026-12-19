@@ -1,0 +1,4 @@
+PASS only optional page_capture.secondary_keywords and review_days with help added
+PASS en 499 previous labels retained, 31 new labels
+PASS ru 499 previous labels retained, 31 new labels
+PASS ua 499 previous labels retained, 31 new labels
