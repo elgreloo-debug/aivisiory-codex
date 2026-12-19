@@ -29,7 +29,7 @@ function storeReceipt33(PDO $db,array $d):array {
    $log['received_quantity']=(int)$rows[0]['quantity'];
   }
   unset($log);
-  echo "PASS MySQL $key rollback insert replay\n";
+  fwrite(STDERR,"PASS MySQL $key rollback insert replay\n");
  }
  $db->exec('DROP TEMPORARY TABLE store_flow33');
  return $d;
