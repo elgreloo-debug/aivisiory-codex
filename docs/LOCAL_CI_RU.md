@@ -6,6 +6,7 @@
 
 | Команда | Когда запускать |
 |---|---|
+| `php tests/google_control.php --example` | [Дневные ряды GSC/GA4, два формата GSC и P05](../verification/google-control/README.md). Тестовые данные без сети |
 | `php scripts/local_ci.php native` | [Повтор GSC и GA4](../verification/native-cli-replay/README.md), ошибки и 50 000 строк GSC |
 | `php scripts/local_ci.php canonical` | Проверка общего JSON на 1 000 000 строк в отдельной MySQL |
 | `php scripts/local_ci.php history` | Сравнение разрезов, фильтры, причины отказов и сохранение в изолированной MySQL. [Границы проверки](../verification/history-review/README.md) |
