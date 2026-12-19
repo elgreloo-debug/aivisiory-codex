@@ -54,9 +54,12 @@ final class GoogleMetrics {
    $impressions=self::amount($row['impressions']??null,true);
    $ctr=self::amount($row['ctr']??null);
    $position=self::amount($row['position']??null);
-   if($ctr>1||$clicks>$impressions)throw new \UnexpectedValueException('INVALID_METRIC_VALUE');
+   // Daily and period values must agree at the precision shown in the report.
+   $dailyCtr=$impressions?round(100*$clicks/$impressions,2):null;
+   if($ctr>1||$clicks>$impressions||($impressions>0&&($position<1||round($ctr*100,2)!==$dailyCtr))||
+      ($impressions===0&&$ctr!=0))throw new \UnexpectedValueException('INVALID_METRIC_VALUE');
    $out[$date]=['date'=>$date,'clicks'=>$clicks,'impressions'=>$impressions,
-    'ctr'=>$impressions?round($ctr*100,2):null,'position'=>$impressions?$position:null];
+    'ctr'=>$dailyCtr,'position'=>$impressions?$position:null];
   }
   ksort($out);
   return array_values($out);
@@ -96,7 +99,16 @@ final class GoogleMetrics {
   $daily=$read($payload);
   self::checkCoverage($daily);
   $rows=self::verifiedRows('GA4',$daily,$range['startDate'],$range['endDate']);
-  if(!$rows)return [[],null];
+  if(!$rows){
+   // GA4 can omit the rows array on an empty report. Do not treat arbitrary JSON as a zero.
+   if(!array_key_exists('rows',$daily)&&($daily['rowCount']??null)!==0&&
+      !(isset($daily['dimensionHeaders'])&&isset($daily['metricHeaders'])))
+    throw new \UnexpectedValueException('INCOMPLETE_GA4_RESPONSE');
+   if((array_key_exists('dimensionHeaders',$daily)&&!self::headersMatch($daily['dimensionHeaders'],['date']))||
+      (array_key_exists('metricHeaders',$daily)&&!self::headersMatch($daily['metricHeaders'],['sessions','activeUsers','keyEvents'])))
+    throw new \UnexpectedValueException('INVALID_GA4_DAY');
+   return [[],null];
+  }
   if(!self::headersMatch($daily["metricHeaders"]??null,["sessions","activeUsers","keyEvents"]) ||
      !self::headersMatch($daily["dimensionHeaders"]??null,["date"]))throw new \UnexpectedValueException("INVALID_GA4_DAY");
   // Retain the identical date, page, host and channel filters.

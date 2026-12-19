@@ -16,3 +16,12 @@ foreach([['GSC',[$g,$g]],['GSC',[['clicks'=>-1]+$g]],['GSC',[['keys'=>['2026-02-
  try{$read($type,$rows);throw new RuntimeException('bad row accepted');}catch(UnexpectedValueException $e){$n++;}
 }
 echo "PASS Google daily dates, ordering, zero impressions, fractional events and $n rejections\n";
+
+$third=['keys'=>['2026-02-03'],'clicks'=>1,'impressions'=>3,'ctr'=>1/3,'position'=>1.01];
+$r=$read('GSC',[$third]);
+if($r[0]['ctr']!==33.33||M::summarize('GSC',$r)['ctr']!==$r[0]['ctr'])throw new LogicException('CTR precision');
+foreach([['ctr'=>0.9]+$third,['position'=>0]+$third,['ctr'=>0.1]+$g] as $invalid){
+    try{$read('GSC',[$invalid]);throw new LogicException('Contradictory daily metric accepted');}
+    catch(UnexpectedValueException $e){if($e->getMessage()!=='INVALID_METRIC_VALUE')throw $e;}
+}
+echo "PASS daily CTR consistency, zero denominator and position bounds\n";

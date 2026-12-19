@@ -16,6 +16,9 @@ $gsc=static fn($keys)=>$verified->invoke(null,'GSC',['rows'=>[[
 if ($read($daily,$period)[1]['sessions']!==2 || count($gsc(['2026-11-01']))!==1) throw new LogicException('valid reports rejected');
 $cases=[
     'GSC extra dimension'=>fn()=>$gsc(['2026-11-01','unexpected']),
+    'GA4 unknown envelope'=>fn()=>$read(['message'=>'failed'],$period),
+    'GA4 wrong empty dimensions'=>fn()=>$read(['rowCount'=>0,'dimensionHeaders'=>[['name'=>'city']]],$period),
+    'GA4 null empty metric headers'=>fn()=>$read(['rows'=>[],'metricHeaders'=>null],$period),
     'GA4 empty malformed'=>fn()=>$read([], $period),
     'GA4 extra unnamed field'=>fn()=>$read(['metricHeaders'=>[...$request['metrics'],[]]]+$daily,$period),
     'GA4 period shifted'=>fn()=>$read($daily,['metricHeaders'=>[[],...$request['metrics']]]+$period),
