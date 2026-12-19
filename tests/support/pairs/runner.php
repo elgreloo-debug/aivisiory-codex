@@ -106,8 +106,8 @@ function pairExit(array $report,bool $strict):int {
 // Required controls in the immutable 7cf15c92 snapshot, including its ten service adapters.
 // Keep these independent of newer components added to the main checkout.
 const BATCH10_REQUIRED=[
-    'P03','P06','P08','P11','P17','B08','B31','G02','G08','G13','G23','G24',
-    'H01','H15','H20','H26','J09','J11','J12','J13','J14','J19','K12','K15','K16','K18',
+    'P03','P06','P08','P11','P14','P17','B08','B31','G02','G08','G13','G23','G24',
+    'H01','H15','H20','H26','J09','J11','J12','J13','J14','J19','K09','K12','K15','K16','K18',
     'O01','O02','O05','O09','O12','O14','O15','O16','O18',
 ];
 function pairRequiredFailures(array $report,bool $batch10):array {

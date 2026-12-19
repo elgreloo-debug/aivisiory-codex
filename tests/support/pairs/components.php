@@ -32,6 +32,7 @@ const PAIR_COMPONENTS=PAIR_INTENT+PAIR_FUNNEL+PAIR_VISIBILITY+PAIR_PERFORMANCE+P
     'P03'=>'GA4 session rate','H20'=>'GA4 session rate','H26'=>'GA4 session rate',
     'O18'=>'GA4 missing values','J13'=>'Backlink domains','O05'=>'Backlink target',
     'J19'=>'GSC ranking opportunity','K18'=>'GSC CTR opportunity',
+    'K09'=>'CTR at stable position','P14'=>'Landing conversion within campaign',
     'K15'=>'GSC CTR comparison','K16'=>'GSC position comparison',
     'O15'=>'Export freshness','O16'=>'Export row count',
 ];
@@ -208,6 +209,7 @@ function pairComponentValue(string $id,array $args):array {
     if(in_array($id,["O01","O02","O14"],true))return pairSourceScope($id,$args);
     $url='https://example.org/page';
     if(in_array($id,['O15','O16'],true))return pairExportBoundary($id,$args);
+    if(in_array($id,['K09','P14'],true))return pairMatchedRate($id,$args);
     if(in_array($id,['K15','K16'],true))return pairChange($id,$args);
     if(in_array($id,['P03','H20','H26','O18'],true)){
         $date='2026-01-04';
@@ -298,4 +300,35 @@ function pairSerp(string $id,array $args):array {
     if(!$r['ok'])throw new RuntimeException('Unexpected provider failure');
     $hosts=array_map(static fn($row)=>strtolower(parse_url($row['url'],PHP_URL_HOST)),$r['items']);
     return [$id==='J06'?count(array_unique($hosts)):($r['items'][0]['position']??null),[$r['source_freshness'],$r['items']]];
+}
+
+function pairMatchedRate(string $id,array $args):array
+{
+    $fixtures=json_decode(file_get_contents(__DIR__.'/../../fixtures/dataset_comparison_20261105/cases.json'),true,64,JSON_THROW_ON_ERROR);
+    $service=$id==='P14'?'ga4':'gsc';
+    $reports=[];
+    foreach(['baseline','current'] as $index=>$name){
+        $data=$fixtures[$service][$name];
+        $row=['date'=>$data['start'],'url'=>'https://example.org/landing'];
+        if($service==='ga4'){
+            $data['_source_context']['filters']=['campaign'=>$args[$index+2]];
+            $row+=['channel'=>'Email','sessions'=>100,'converted_sessions'=>$args[$index],
+                'conversions'=>$args[$index],'revenue_cents'=>0];
+        }else{
+            $row+=['query'=>'tea','clicks'=>$args[$index],'impressions'=>100,'position'=>$args[$index+2]];
+        }
+        $data['rows']=[$row];
+        $reports[]=Executor::run($service,$data,7)+['id'=>$index+1];
+    }
+    $comp=DatasetComparison::compare($reports[0],$reports[1],$service==='gsc'?['url','query']:['url']);
+    if($comp['status']!=='COMPARABLE'){
+        $reasons=array_unique(array_column($comp['aggregate_comparison']['not_measured'],'reason'));
+        if($id==='P14'&&in_array('SAMPLE_SCOPE_MISMATCH',$reasons,true))return [null,'SAMPLE_SCOPE_MISMATCH'];
+        throw new RuntimeException('Unexpected rate context');
+    }
+    $metrics=array_column($comp['groups'][0]['changes'],null,'metric');
+    $change=$metrics[$service==='ga4'?'conversion_rate':'ctr'];
+    if($id==='K09'&&$metrics['position']['change']!=='UNCHANGED')return [null,'POSITION_CHANGED'];
+    return [round(100*($change['after']-$change['before']),8),['unit'=>'percentage_points',
+        'before'=>$change['before'],'after'=>$change['after'],'causality_verified'=>false]];
 }

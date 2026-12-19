@@ -40,6 +40,9 @@ foreach(PAIR_COMPONENTS as $id=>$source)foreach(["A","B"] as $side){
     requirePair($a["status"]==="PASS"&&$a["source"]===$source,"$id.$side component");
 }
 $proof=static fn(string $key)=>$r['cases'][$key]['application']['evidence'];
+requirePair($proof('P14.B')==='SAMPLE_SCOPE_MISMATCH'&&$proof('P14.A')['unit']==='percentage_points','campaign boundaries');
+requirePair($proof('K09.B')==='POSITION_CHANGED'&&!$proof('K09.A')['causality_verified'],'no title causality');
+requirePair($proof('O10.B')['channels']['unknown']===1&&$proof('G19.B')['channels']['direct']===1,'no inferred paid or AI traffic');
 requirePair($proof('B08.B')['missing_terms']===['capacity'],'hidden keyword must not fill a gap');
 requirePair($proof('P06.B')['support']===[1,1],'distinct language terms');
 requirePair($proof('G05.B')['cited']===null&&$proof('G06.B')['cited']===false,'unobserved versus wrong domain');
