@@ -1,27 +1,27 @@
 {
   "object": "factor/B18",
   "reviewer": "Codex technical review",
-  "sha": "6c2563579ba14d1b29113b23f69ec0577285e62a",
+  "sha": "bf128386d2bdf1d67d4a2f9fcfba8b2ae51c1a52",
   "ci": {
-    "sha": "6c2563579ba14d1b29113b23f69ec0577285e62a",
+    "sha": "bf128386d2bdf1d67d4a2f9fcfba8b2ae51c1a52",
     "status": "PASS",
-    "evidence": "verification/eight-20261219/review.json"
+    "evidence": "verification/six-20261219/review.json"
   },
   "sources": {
     "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
     "tests/snapshot_batch.php": "0bacb36dab94b1f9af0edc1acf3e743e5eb517b404e096bff7397286e68dc74d",
     "src/Seo/FactorEvidence.php": "021875f0ef81ca1772fd6c8c5a20c1cac5a9277d9d312d5c794237132b5ef5c3",
-    "src/Seo/FactorPresentation.php": "c4d78d683ac439758b8b7e7c311b97dc6c5049b544c3b5c60d7bd35ffc9db340",
+    "src/Seo/FactorPresentation.php": "709e2fd29ecab91eff0739747a8a24811161f25a0f528941df0efbb1ee378616",
     "src/Seo/MarkupFactorEvidence.php": "751d85e860fb5268b077befbfdc8a74ea4d5df40554fe5d66bca457aec21d61f",
     "src/Seo/HtmlSignals.php": "0f3148e46834e17d457e89826086a77142cdefde77d67ac4891471db9195e69a",
     "src/Seo/HtmlSnapshotText.php": "6ac1b0dc82bd662160e9e64754f5e09472cb88bfd0d516ef3c78a5efd3912d02",
     "src/Seo/FactorRecommendationRules.php": "a3330a9ae1298e47a2c5b5e078556f6396cac140986d1865f916b8cc50c3ea93",
-    "src/ServiceWorkbench/Executor.php": "e25d79b0aea25ebdf932b803e642fb36c629301b75b9c075c80049d7d9116904",
+    "src/ServiceWorkbench/Executor.php": "e365287be8c76ace4cfaa2c051dcf66e77ee04c2ffdb60805951b4237f2a942a",
     "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
-    "src/ServiceWorkbench/View.php": "c1999792246e05e0ccbc8f8c9beb7dc28882a9b188cd8fe19c773cb723acbf3b",
-    "src/ServiceWorkbench/Pdf.php": "67fae2907d951a809422fd52b4baa9e210e8198af9c37c72773e021cb13e0b62",
-    "src/ServiceWorkbench/PdfText.php": "10f7526e78dece5e16b4094001f84ea94ebd1477ee38ccda2eaa3966e3517a7b",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "7b8ec7c3e15c8d27e7a6a7f88fd0883bc90535e6da929a4db8c669a2de294faf",
+    "src/ServiceWorkbench/View.php": "12669583b0a8cbd8e96f67d9ba9876cab427c6fbdf410d5c7c4ab624d4e66079",
+    "src/ServiceWorkbench/Pdf.php": "d927abf07039a7622b07374962f5910515b7e0f735a64b32259aaf32ff140c3f",
+    "src/ServiceWorkbench/PdfText.php": "46af6abec85f882a37f9843b1487070d4322f1aefe524ae44d4acc65a22e1104",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "e0864a8102d43a742aebcd16a783fa85871b3e31b079d19844d896d3532d1fa1",
     "src/ServiceWorkbench/HtmlServiceInput.php": "3b86dd77b7fe352c7d27f157f1a8fdc8352e4ede528f046b8a8f132e8f806e69",
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
     "src/ServiceWorkbench/MetricText.php": "2a864553d5922911886531cb18bc0c265bec560ea6a23aebb6ba48649a8e4c97",
@@ -41,7 +41,8 @@
     "verification/cluster-20261219/review.json": "3342826ac769d775bbd79e956f6876e4e59e4af9ec78bf71c2a5b56cdb7ce25a",
     "verification/shop-20261219/review.json": "5742f9996f36701a8387385f4163bbbf277a1346c31ad42d1ecd51d7a9c9a54a",
     "verification/flows-20261219/review.json": "70176f2462eea66b3f34121cb499b764c1a1e0ec7989a96e407201f5ab820264",
-    "verification/eight-20261219/review.json": "c40b414dc4c81d81465c81cfa8cb64cea3d4e0643f2b5bb0279d0cf60b43e8b0"
+    "verification/eight-20261219/review.json": "c40b414dc4c81d81465c81cfa8cb64cea3d4e0643f2b5bb0279d0cf60b43e8b0",
+    "verification/six-20261219/review.json": "263fbd003bc1ab9707c893ae2a6ee72e33fc0baa2dd8b4e334a20c30432d258c"
   },
   "gates": {
     "specification": {

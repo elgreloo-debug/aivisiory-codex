@@ -1,0 +1,2 @@
+22 dictionaries, 827 keys, 0 issues
+PASS locale inventory

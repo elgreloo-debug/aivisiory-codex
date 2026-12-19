@@ -1,0 +1,11 @@
+sixPdf
+      9           <rule specification="ISO 14289-1:2014" clause="5" testNumber="1" status="failed" failedChecks="1" tags="metadata">
+      1     <validationReports compliant="0" nonCompliant="9" failedJobs="0">9</validationReports>
+sixSpec
+      1     <validationReports compliant="9" nonCompliant="0" failedJobs="0">9</validationReports>
+gsc en 1 sections, 1 additional H2
+ga4 en 1 sections, 1 additional H2
+gsc ru 1 sections, 1 additional H2
+ga4 ru 1 sections, 1 additional H2
+gsc ua 1 sections, 1 additional H2
+ga4 ua 1 sections, 1 additional H2

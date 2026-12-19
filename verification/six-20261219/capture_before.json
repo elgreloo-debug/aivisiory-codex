@@ -1,0 +1,37 @@
+{
+    "url": "https://example.org/page",
+    "html": "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Page not found</title></head><body><main><h1>Page not found</h1><form action=\"http://example.org/order\"></form></main><script>if(innerWidth>600)document.querySelector(\"main\").append(\"Tea\");</script></body></html>",
+    "http_evidence": {
+        "status": 200,
+        "observed_at": "2026-01-01T00:00:00Z",
+        "headers": {
+            "x-robots-tag": "noindex"
+        }
+    },
+    "page_capture": {
+        "url": "https://example.org/page",
+        "robots": {
+            "url": "https://example.org/robots.txt",
+            "status": 200,
+            "body": "User-agent: *\nAllow: /"
+        },
+        "disabled": {
+            "url": "https://example.org/page",
+            "html": "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Page not found</title></head><body><main><h1>Page not found</h1><form action=\"http://example.org/order\"></form></main><script>if(innerWidth>600)document.querySelector(\"main\").append(\"Tea\");</script></body></html>",
+            "width": 1280,
+            "scroll_width": 1280
+        },
+        "desktop": {
+            "url": "https://example.org/page",
+            "html": "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Page not found</title></head><body><main><h1>Page not found</h1><form action=\"http://example.org/order\"></form>Tea</main><script>if(innerWidth>600)document.querySelector(\"main\").append(\"Tea\");</script></body></html>",
+            "width": 1280,
+            "scroll_width": 1280
+        },
+        "mobile": {
+            "url": "https://example.org/page",
+            "html": "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Page not found</title></head><body><main><h1>Page not found</h1><form action=\"http://example.org/order\"></form></main><script>if(innerWidth>600)document.querySelector(\"main\").append(\"Tea\");</script></body></html>",
+            "width": 360,
+            "scroll_width": 360
+        }
+    }
+}

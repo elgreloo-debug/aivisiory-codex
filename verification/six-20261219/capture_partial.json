@@ -1,0 +1,7 @@
+{
+    "url": "https://example.org/page",
+    "html": "<h1>Tea</h1>",
+    "page_capture": {
+        "url": "https://example.org/page"
+    }
+}

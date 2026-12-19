@@ -1,22 +1,22 @@
 {
   "object": "factor/M19",
   "reviewer": "Codex local comparisons and counterexamples, external data not certified",
-  "sha": "6c2563579ba14d1b29113b23f69ec0577285e62a",
+  "sha": "bf128386d2bdf1d67d4a2f9fcfba8b2ae51c1a52",
   "ci": {
-    "sha": "6c2563579ba14d1b29113b23f69ec0577285e62a",
+    "sha": "bf128386d2bdf1d67d4a2f9fcfba8b2ae51c1a52",
     "status": "PASS",
-    "evidence": "verification/eight-20261219/review.json"
+    "evidence": "verification/six-20261219/review.json"
   },
   "sources": {
     ".github/workflows/shop33.yml": "2bdbbc482fb4efd0e4a68308e536a60a38d9fc0dceaeb486faeca39e3679c0f6",
-    "config/service_io_contracts_v511.json": "0291455285ddbef5872c460b664c17e5d2d5ba25ea43d87d721999ad4fce55f1",
-    "public/assets/js/service-workbench.js": "d2ba98dc49e40c8f981d329af6b05da22d0598d76cac7aaf0a701f19eb37a4c7",
+    "config/service_io_contracts_v511.json": "81b692bb8fe0d93e5e4eab5b4f30bdb20baf917d78d05453ec6c02a85596f83a",
+    "public/assets/js/service-workbench.js": "293735e2314ab86a79888065e965b6b6ac54d4de5d02cf9a7bb5351074d4071a",
     "src/Audit/SchemaAudit.php": "b2c3360a08e1aa96e01fff9b9a919fcc0b08679526f4b380dcebbfa94b4e69a6",
-    "src/Seo/FactorPresentation.php": "c4d78d683ac439758b8b7e7c311b97dc6c5049b544c3b5c60d7bd35ffc9db340",
-    "src/Seo/PageElements.php": "e1f72e66534a5bf30ec20f6491630b2c7e1abe673454bd4ba61060610cc2b38a",
+    "src/Seo/FactorPresentation.php": "709e2fd29ecab91eff0739747a8a24811161f25a0f528941df0efbb1ee378616",
+    "src/Seo/PageElements.php": "2e4d21cbb5ef6af8dfc255766a0f100311c9ee120c7e234b527850a15ce1d9e5",
     "src/Seo/SchemaReview.php": "25694e97174e0be2652b32c18fe241f9ae4a79c5622c79783d65e57b11626aeb",
-    "src/ServiceWorkbench/Executor.php": "e25d79b0aea25ebdf932b803e642fb36c629301b75b9c075c80049d7d9116904",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "7b8ec7c3e15c8d27e7a6a7f88fd0883bc90535e6da929a4db8c669a2de294faf",
+    "src/ServiceWorkbench/Executor.php": "e365287be8c76ace4cfaa2c051dcf66e77ee04c2ffdb60805951b4237f2a942a",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "e0864a8102d43a742aebcd16a783fa85871b3e31b079d19844d896d3532d1fa1",
     "tests/integration/shop33.cjs": "06f174eeaa6eea8addc251a822129d6b0e42342943c55294738a72f657963868",
     "tests/integration/shop33.php": "04095d323aeb7f7310c5e100d4184f9760337262609f4350e69ea722654ee3a7",
     "tests/shop33.php": "5abd99b68b4b55f73930c8d398119c1a4bfca0fc5c19548cfc810b3492878717",
@@ -26,7 +26,7 @@
     "src/Audit/HtmlAudit.php": "9270dc73fd40fcb95356e80f47e75acc614449ab62dd31a37b655678cb49da3c",
     "src/Seo/MarkupFactorEvidence.php": "751d85e860fb5268b077befbfdc8a74ea4d5df40554fe5d66bca457aec21d61f",
     "src/Seo/FactorEvidence.php": "021875f0ef81ca1772fd6c8c5a20c1cac5a9277d9d312d5c794237132b5ef5c3",
-    "src/ServiceWorkbench/View.php": "c1999792246e05e0ccbc8f8c9beb7dc28882a9b188cd8fe19c773cb723acbf3b",
+    "src/ServiceWorkbench/View.php": "12669583b0a8cbd8e96f67d9ba9876cab427c6fbdf410d5c7c4ab624d4e66079",
     "src/Seo/PageBrief.php": "aab9ad1df277df70532c052c7c5a81e118d9b9dc527e695417993423d93d10f6",
     "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
     "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
@@ -34,8 +34,8 @@
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
     "src/ServiceWorkbench/FormSchemas.php": "2cfffe881fb14a7d663f29e7949a7e9eede976863850b9003b21e933eb7f123e",
     "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
-    "src/ServiceWorkbench/Pdf.php": "67fae2907d951a809422fd52b4baa9e210e8198af9c37c72773e021cb13e0b62",
-    "src/ServiceWorkbench/PdfText.php": "10f7526e78dece5e16b4094001f84ea94ebd1477ee38ccda2eaa3966e3517a7b",
+    "src/ServiceWorkbench/Pdf.php": "d927abf07039a7622b07374962f5910515b7e0f735a64b32259aaf32ff140c3f",
+    "src/ServiceWorkbench/PdfText.php": "46af6abec85f882a37f9843b1487070d4322f1aefe524ae44d4acc65a22e1104",
     "public/analysis_workspace.php": "16d059ea1bd1bb87eaaf6aa5761e2c57de8fe315d49ec016a07e24794b1479ae",
     "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
     "src/Seo/StoreJourney.php": "d92a7f290012b199bf2a5f67521c0d65e6bf6840a7e4b7a9c6117c8d9ac751ba",
@@ -70,7 +70,8 @@
     "verification/eight-20261219/shop.txt": "f7577d3f8645eeb9b05d10e5b1a9162ef730f6a22bc2ce29d97ddda1cdc6dfc3",
     "verification/eight-20261219/topic_after.json": "17c5d7561343b9e78714c5364e02a1951f69ed59044857d254ad0bbb70a1af08",
     "verification/eight-20261219/topic_before.json": "c6aa7567dcfae004591e5f8b0fc837fb58d96b03bd83739f5d649f9c1e8680fe",
-    "verification/eight-20261219/topic_unknown.json": "194abd5c27e2636dcf8fc2e8fd121faca580c31ed041e779327eea63106bc03b"
+    "verification/eight-20261219/topic_unknown.json": "194abd5c27e2636dcf8fc2e8fd121faca580c31ed041e779327eea63106bc03b",
+    "verification/six-20261219/review.json": "263fbd003bc1ab9707c893ae2a6ee72e33fc0baa2dd8b4e334a20c30432d258c"
   },
   "gates": {
     "specification": {

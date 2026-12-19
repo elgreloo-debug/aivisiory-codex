@@ -1,0 +1,22 @@
+PASS en 37 form profiles
+PASS en capture_before HTML PDF
+PASS en capture_after HTML PDF
+PASS en capture_partial HTML PDF
+PASS ru 37 form profiles
+PASS ru capture_before HTML PDF
+PASS ru capture_after HTML PDF
+PASS ru capture_partial HTML PDF
+PASS ua 37 form profiles
+PASS ua capture_before HTML PDF
+PASS ua capture_after HTML PDF
+PASS ua capture_partial HTML PDF
+PASS 134 pages
+PASS boundaries, HTTP, robots and DOM differences
+PASS A02 header_denial 0
+PASS A02 header_denial 1
+PASS A02 header_denial 1
+PASS A02 robots_denial 0
+PASS A20 capture_issues 0
+PASS A29 capture_issues 2
+PASS A29 capture_issues null
+PASS A16 mobile_overflow 0
