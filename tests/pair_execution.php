@@ -44,6 +44,16 @@ requirePair($proof('P14.B')==='SAMPLE_SCOPE_MISMATCH'&&$proof('P14.A')['unit']==
 requirePair($proof('K09.B')==='POSITION_CHANGED'&&!$proof('K09.A')['causality_verified'],'no title causality');
 requirePair($proof('O10.B')['channels']['unknown']===1&&$proof('G19.B')['channels']['direct']===1,'no inferred paid or AI traffic');
 requirePair($proof('B08.B')['missing_terms']===['capacity'],'hidden keyword must not fill a gap');
+foreach(['D01','D04','D10','D16','D17','B24','G11','N08'] as $id){
+    foreach(['A','B'] as $side)
+        requirePair($proof("$id.$side")['scope']==='VISIBLE_TOKEN_OVERLAP_ONLY',"$id limited to terms");
+    requirePair($proof("$id.A")['missing_terms']===[]&&$proof("$id.B")['missing_terms']!==[],"$id hidden terms excluded");
+}
+requirePair($proof('B21.B')['missing_terms']===['x2']&&$proof('B32.B')['matched_terms']===[],'footer and navigation isolation');
+requirePair($proof('K10.B')['description_match']===null&&$proof('K11.B')['product_result_reported']===false,'missing snippet and markup');
+requirePair($proof('H30.B')['pending']===10&&$proof('H30.B')['reviewed']===30,'pending leads');
+requirePair($proof('H32.B')['net_less_costs_cents']===null&&$proof('H07.B')['price_incomplete']===1,'unknown fees and expenses');
+requirePair($proof('I16.B')['form_without_horizontal_scroll']===null&&$proof('P18.B')['narrow_button_overflow']===null,'missing mobile evidence');
 requirePair($proof('P06.B')['support']===[1,1],'distinct language terms');
 requirePair($proof('G05.B')['cited']===null&&$proof('G06.B')['cited']===false,'unobserved versus wrong domain');
 requirePair($proof('G28.B')['percent']===null,'timeout has no answer denominator');

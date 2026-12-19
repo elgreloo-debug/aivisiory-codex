@@ -4,6 +4,9 @@ use AIVisiory\Services\{LocalContentGapEvaluator,LocalPageAnalyzer};
 
 // Match only the literal checklist represented in these controls. No semantic inference.
 const PAIR_BRIEFS=[
+    'B24'=>'Offer and terms tokens','N08'=>'Address and hours tokens',
+    'D01'=>'Setup and measurement tokens','D04'=>'Correction tokens','D10'=>'Source and method tokens',
+    'D16'=>'Editorial attribution tokens','D17'=>'Correction history tokens','G11'=>'Manufacturer and method tokens',
     'G17'=>'Supplied topic tokens',
     'B08'=>'Required attribute tokens','B31'=>'Parts and steps tokens',
     'G08'=>'Answer constraint tokens','G13'=>'Price and stock tokens',
