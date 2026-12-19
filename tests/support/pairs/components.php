@@ -7,6 +7,8 @@ require_once __DIR__."/windows.php";
 
 // Exercise existing application components only. This does not certify a factor.
 const PAIR_COMPONENTS=[
+    'G02'=>'AI crawler and index rules','G23'=>'Distinct responses citing competitor','G24'=>'Entity in supplied answer',
+    'P08'=>'Graph E06 evidence','P11'=>'HTTP and robots meta diagnostics',
     "O01"=>"GSC property scope","O02"=>"GA4 sessions and timezone","O14"=>"Historical windows",
     'P03'=>'GA4 session rate','H20'=>'GA4 session rate','H26'=>'GA4 session rate',
     'O18'=>'GA4 missing values','J13'=>'Backlink domains','O05'=>'Backlink target',
@@ -70,6 +72,68 @@ function pairExportBoundary(string $id,array $args):array {
 }
 
 function pairComponentValue(string $id,array $args):array {
+    if($id==='G02'){
+        [$allowed,$indexable]=$args;
+        $url='https://example.org/page';
+        $body="User-agent: *\nDisallow: /\n";
+        foreach($allowed as $agent)$body.="\nUser-agent: $agent\nAllow: /\n";
+        [, $bots]=\AIVisiory\Seo\CaptureSignals::robots(['body'=>$body,'status'=>200],$url);
+        $meta=$indexable?'index':'noindex';
+        $html='<html><head><meta name="robots" content="'.$meta.'"></head><body>Example</body></html>';
+        $result=Executor::run('indexability',['html'=>$html],7,'en',['url'=>$url]);
+        $index=array_column($result['detail']['diagnostics']['checks'],null,'code')['NOINDEX_META']['status'];
+        if($bots['deny_oaisearchbot']===null||!in_array($index,['PASS','ISSUE'],true))
+            throw new RuntimeException('Unknown search access');
+        return [$bots['deny_oaisearchbot']===0&&$index==='PASS',$bots+['index'=>$index]];
+    }
+    if($id==='G23'||$id==='G24'){
+        $sample=['provider'=>'import','model'=>'synthetic','observed_at'=>'2026-01-01T00:00:00Z'];
+        $responses=[];
+        if($id==='G23'){
+            foreach($args[0] as $i=>$refs){
+                $urls=[];
+                foreach($refs as $j=>$host)$urls[]="https://$host.example/article-$j";
+                $responses[]=$sample+['prompt'=>"Question $i",'answer'=>'Sample answer','citations'=>$urls];
+            }
+        }else{
+            $responses[]=$sample+['prompt'=>$args[0],'answer'=>$args[1],'citations'=>[]];
+        }
+        $result=Executor::run('ai_mentions',['entity'=>'Acme','responses'=>$responses],7,'en');
+        $metrics=$result['metrics'];
+        if($metrics['observations']!==count($responses))throw new RuntimeException('Missing imported response');
+        if($id==='G24')return [$metrics['entity_matches']>0,$metrics];
+        $hosts=array_column($result['detail']['observations'],'citation_hosts');
+        $rivalResponses=count(array_filter($hosts,static fn($row)=>in_array('rival.example',$row,true)));
+        return [$rivalResponses,$metrics+['hosts'=>$hosts]];
+    }
+    if($id==='P08'){
+        [$complete,$links]=$args;
+        $root='https://example.org/';
+        $page=$root.'page';
+        $graph=['root'=>$root,'observed_at'=>'2026-01-01T00:00:00Z','inventory_complete'=>$complete,
+            'pages'=>[['url'=>$root],['url'=>$page]],'edges'=>$links];
+        $result=Executor::run('technical_seo',['site_graph'=>$graph],7,'en',['url'=>$root]);
+        $check=array_column($result['checks'],null,'code')['E06'];
+        $proof=$check['evidence'];
+        if(!array_key_exists('zero_inlink_nonroot_urls',$proof)||$proof['closed_inventory']!==$complete)
+            throw new RuntimeException('Incomplete graph evidence');
+        $orphans=$proof['zero_inlink_nonroot_urls'];
+        if($orphans===null&&$check['status']!=='NOT_MEASURED')throw new RuntimeException('Unexpected graph verdict');
+        return [$orphans===null?null:in_array($page,$orphans,true),['status'=>$check['status'],'urls'=>$orphans]];
+    }
+    if($id==='P11'){
+        [$status,$directives,$title]=$args;
+        $html='<html><head><title>'.htmlspecialchars($title,ENT_QUOTES).'</title>';
+        if($directives)$html.='<meta name="robots" content="'.htmlspecialchars(implode(',',$directives),ENT_QUOTES).'">';
+        $input=['html'=>$html.'</head><body>Example</body></html>',
+            'http_evidence'=>['status'=>$status,'observed_at'=>'2026-01-01T00:00:00Z']];
+        $result=Executor::run('page_seo',$input,7,'en',['url'=>'https://example.org/page']);
+        $checks=array_column($result['detail']['diagnostics']['checks'],null,'code');
+        $robots=$checks['NOINDEX_META']['status'];
+        if($checks['HTTP_STATUS']['evidence']['status']!==$status||!in_array($robots,['ISSUE','PASS'],true))
+            throw new RuntimeException('Incomplete indexing evidence');
+        return [$robots==='ISSUE',['http'=>$checks['HTTP_STATUS']['status'],'robots'=>$robots,'title'=>$checks['MISSING_TITLE']['status']]];
+    }
     if(in_array($id,["O01","O02","O14"],true))return pairSourceScope($id,$args);
     $url='https://example.org/page';
     if(in_array($id,['O15','O16'],true))return pairExportBoundary($id,$args);

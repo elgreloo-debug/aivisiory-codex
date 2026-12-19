@@ -29,6 +29,10 @@ foreach(PAIR_COMPONENTS as $id=>$source)foreach(["A","B"] as $side){
     $a=$r["cases"]["$id.$side"]["application"];
     requirePair($a["status"]==="PASS"&&$a["source"]===$source,"$id.$side component");
 }
+requirePair($r["cases"]["G02.B"]["application"]["evidence"]["deny_gptbot"]===0 && $r["cases"]["G02.B"]["application"]["evidence"]["deny_oaisearchbot"]===1,"training is not search");
+requirePair($r["cases"]["G23.B"]["application"]["evidence"]["listed_citations"]===2 && $r["cases"]["G23.B"]["application"]["evidence"]["responses_with_citations"]===1,"two links in one response");
+requirePair($r["cases"]["P08.B"]["application"]["evidence"]===["status"=>"NOT_MEASURED","urls"=>null],"partial graph cannot show isolation");
+requirePair($r["cases"]["P11.B"]["application"]["evidence"]===["http"=>"PASS","robots"=>"PASS","title"=>"ISSUE"],"empty title does not prohibit indexing");
 requirePair($r["cases"]["O05.B"]["application"]["evidence"]==="BACKLINK_TARGET_MISMATCH","wrong backlink target");
 requirePair($r["cases"]["O15.B"]["application"]["evidence"]==="freshness","future export");
 requirePair($r["cases"]["O16.B"]["application"]["evidence"]==="incomplete","row loss");
