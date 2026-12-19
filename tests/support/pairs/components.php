@@ -17,7 +17,9 @@ const PAIR_PERFORMANCE=['C17'=>'Mobile lab LCP','C18'=>'Desktop field p75','C21'
 require_once __DIR__.'/content.php';
 require_once __DIR__.'/orders.php';
 require_once __DIR__.'/funnel.php';
-const PAIR_COMPONENTS=PAIR_FUNNEL+PAIR_VISIBILITY+PAIR_PERFORMANCE+PAIR_BRIEFS+[
+const PAIR_INTENT=['B07'=>'Intent review','J01'=>'Information cues','J02'=>'Comparison cues',
+    'J03'=>'Purchase cues','J04'=>'Navigation cues','J05'=>'Location cues'];
+const PAIR_COMPONENTS=PAIR_INTENT+PAIR_FUNNEL+PAIR_VISIBILITY+PAIR_PERFORMANCE+PAIR_BRIEFS+[
     'O09'=>'Completed registration events','O12'=>'Request-local event deduplication',
     'H24'=>'Order retry','H28'=>'Single currency average','O08'=>'Net revenue after refunds',
     'P06'=>'Shared missing attributes','J09'=>'Shared missing topics',
@@ -88,6 +90,16 @@ function pairExportBoundary(string $id,array $args):array {
 }
 
 function pairComponentValue(string $id,array $args):array {
+    if(isset(PAIR_INTENT[$id])){
+        $report=\AIVisiory\ServiceWorkbench\KeywordReview::review(['start'=>'2026-01-01','end'=>'2026-01-01',
+            'rows'=>[['keyword'=>$args[0]]]],'en');
+        $row=$report['rows'][0];
+        $value=$id==='J05'?$row['local_cue']:match($row['suggestion']){
+            'informational'=>'information','commercial'=>'compare','transactional'=>'purchase','navigational'=>'navigate',
+            default=>null,
+        };
+        return [$value,$row];
+    }
     if(isset(PAIR_FUNNEL[$id]))return pairFunnel($id,$args);
     if(in_array($id,['H24','H28','O08'],true))return pairOrders($id,$args);
     if($id==='O09'||$id==='O12')return pairRegistration($id,$args);
