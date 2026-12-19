@@ -1,0 +1,21 @@
+webkit workspace return, identity, organization, membership, languages, bounded targets and stale tokens
+webkit role refresh on two MySQL connections, four transitions, independent manager
+webkit two tenant dashboards rechecked owner to reader and back
+webkit same account restored manual draft, no auto-submit, one explicit report
+webkit different owner isolated and revoked project denied after login
+webkit project-only revocation retires two workspaces with valid session
+webkit operator login and audit, two tabs revoked, auditor login, stale tab isolation, disabled account webkit
+firefox workspace return, identity, organization, membership, languages, bounded targets and stale tokens
+firefox role refresh on two MySQL connections, four transitions, independent manager
+firefox two tenant dashboards rechecked owner to reader and back
+firefox same account restored manual draft, no auto-submit, one explicit report
+firefox different owner isolated and revoked project denied after login
+firefox project-only revocation retires two workspaces with valid session
+firefox operator login and audit, two tabs revoked, auditor login, stale tab isolation, disabled account firefox
+chromium workspace return, identity, organization, membership, languages, bounded targets and stale tokens
+chromium role refresh on two MySQL connections, four transitions, independent manager
+chromium two tenant dashboards rechecked owner to reader and back
+chromium same account restored manual draft, no auto-submit, one explicit report
+chromium different owner isolated and revoked project denied after login
+chromium project-only revocation retires two workspaces with valid session
+chromium operator login and audit, two tabs revoked, auditor login, stale tab isolation, disabled account chromium

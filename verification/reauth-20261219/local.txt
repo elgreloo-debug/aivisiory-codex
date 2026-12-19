@@ -1,0 +1,17 @@
+PASS workspace return, identity, organization, membership, languages, bounded targets and stale tokens
+PASS clean session start, cookie options and CSRF
+PASS account policy: trusted URLs, ciphertext validation, password limits, long-password integrity and localized safe forms
+platform auth v117 OK
+platform session expiry v384 OK
+PASS: 10 session/status assertions
+PASS: 32 autonomous CSRF/session/status checks (no DB)
+Dashboard navigation and locale tests passed
+Dashboard empty state and project action guard passed
+Dashboard strict project identifiers, deduplication, escaping and logout locales passed
+PASS dashboard localization v206
+PASS dashboard project switcher v207
+PASS dashboard recent reports v208
+PASS dashboard report filters v209
+PASS dashboard pagination/date filters{"status":"PASS","checks":90,"scope":"Tab-local pending key,digest privacy,reload reuse,edited input,concurrency,corruption consent,storage failure,fallback, conflict consent and matched cleanup"}
+
+PASS separate projects, single-use handoff, login requirement, eight target bound and eviction
