@@ -5,7 +5,7 @@ set -Eeuo pipefail
 : "${AIVISIORY_TEST_ADMIN_PASSWORD:?missing disposable integration-admin password}"
 [[ "$AIVISIORY_TEST_ADMIN_PASSWORD" =~ ^[a-fA-F0-9]{32,128}$ ]] || { echo 'integration-admin password must be generated hex' >&2; exit 1; }
 
-MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql --protocol=TCP -h 127.0.0.1 -u root <<SQL
+MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql --protocol=SOCKET -u root <<SQL
 CREATE USER 'aivisiory_test_admin'@'%' IDENTIFIED BY '${AIVISIORY_TEST_ADMIN_PASSWORD}';
 GRANT ALL PRIVILEGES ON aivisiory_integration_test.* TO 'aivisiory_test_admin'@'%';
 GRANT ALL PRIVILEGES ON aivisiory_integration_restore_test.* TO 'aivisiory_test_admin'@'%';

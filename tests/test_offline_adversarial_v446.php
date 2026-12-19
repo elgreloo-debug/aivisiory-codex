@@ -28,5 +28,5 @@ $p=$pages;$p[0]['links']=[str_repeat('x',2049)];reject446(fn()=>G::analyze($p),'
 $p=$pages;$p[1]['url']='https://example.com/a/';reject446(fn()=>G::analyze($p),'reject duplicate normalized page');
 $repo=file_get_contents(__DIR__.'/../src/Seo/ProjectLinkSnapshotRepository.php');
 foreach(['tm.revoked_at IS NULL','pm.revoked_at IS NULL','pu.tenant_id=?','pu.project_id=?','pu.id IN (','count($found)!==count($urlIds)'] as $token)ok446(str_contains($repo,$token),'repo guard '.$token);
-foreach(['public/page_check.php','public/project_seo_comparison.php'] as $endpoint){$source=file_get_contents(__DIR__.'/../'.$endpoint);ok446(str_contains($source,'Security::requireCsrf'),'csrf '.$endpoint);ok446(str_contains($source,'Security::projectAccess'),'project access '.$endpoint);}
+foreach(['public/page_check.php','public/project_seo_comparison.php'] as $endpoint){$source=file_get_contents(__DIR__.'/../'.$endpoint);ok446(str_contains($source,'Security::requireCsrf'),'csrf '.$endpoint);ok446(str_contains($source,'ProjectRepository::activeProject($db,$identity[\'tenant_id\'],$identity[\'user_id\'],$project)')&&str_contains($source,'Security::urlAccess('),'project access '.$endpoint);}
 echo "PASS v446 adversarial factor, graph, and ACL contracts: $n assertions\n";

@@ -18,12 +18,13 @@ $base='/aivisiory';
 $uri=(string)($_SERVER['REQUEST_URI']??'/');
 $requestPath=(string)parse_url($uri,PHP_URL_PATH);
 $root=!str_starts_with($requestPath,$base.'/')&&$requestPath!==$base;
-if($root){
- $uri=$base.(preg_match('~^/(ru|ua)(?:/|$)~D',$requestPath)?'':'/en').$requestPath;
-}
+// Accept legacy English paths as well as the canonical root paths.
+// Only the public registry is rendered below. Private handlers remain separate.
+$relative=$root?$requestPath:substr($requestPath,strlen($base));
+if($relative==='')$relative='/';
+$localized=preg_match('~^/(en|ru|ua)(?:/|$)~D',$relative);
+$resolveUri=$base.($localized?'':'/en').$relative;
 $publicHtml=static fn(string $html):string=>$root?\AIVisiory\PublicSite\PublicUrls::rootLinks($html):$html;
-$resolveUri=$uri;$publicPath=(string)parse_url($uri,PHP_URL_PATH);
-if(preg_match('~^'.preg_quote($base,'~').'/blog(?:/[a-z0-9-]+)?/?$~D',$publicPath))$resolveUri=$base.'/en'.substr($publicPath,strlen($base));
 $route=RouteResolver::resolve($resolveUri,Registry::read('routes'),$base);
 if(!$route||($route['zone']??'')!=='public'){http_response_code(404);echo 'Not found';exit;}
 $lang=(string)($route['language']??'ru');

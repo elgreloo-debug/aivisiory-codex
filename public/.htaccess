@@ -3,6 +3,7 @@ Options -Indexes -MultiViews
 DirectoryIndex router.php
 RewriteEngine On
 RewriteBase /aivisiory/
+RewriteRule ^$ router.php [END,QSA]
 # No direct access to PHP handlers; clean URLs internally dispatch to them.
 RewriteRule (^|/)\. - [F,END]
 RewriteRule ^robots\.txt$ site_sitemap.php [END]

@@ -28,5 +28,7 @@ $repo=file_get_contents(__DIR__.'/../src/Seo/ProjectLinkSnapshotRepository.php')
 check445(str_contains($repo,'tm.revoked_at IS NULL')&&str_contains($repo,'pm.revoked_at IS NULL'),'revocation predicates');
 check445(str_contains($repo,'pu.project_id=?'),'project scoped query');
 $endpoint=file_get_contents(__DIR__.'/../public/project_seo_comparison.php');
-check445(str_contains($endpoint,'Security::requireCsrf')&&str_contains($endpoint,'Security::projectAccess'),'endpoint access controls');
+check445(str_contains($endpoint,'Security::requireCsrf')&&str_contains($endpoint,'ProjectRepository::activeProject($db,$identity[\'tenant_id\'],$identity[\'user_id\'],$project)'),'endpoint access controls');
+$active=explode("public static function activeProject(",file_get_contents(__DIR__."/../src/Dashboard/ProjectRepository.php"),2)[1]??"";
+foreach(["pm.user_id=?","pm.revoked_at IS NULL","tm.revoked_at IS NULL","tm.user_id=pm.user_id","p.tenant_id=? AND p.id=? AND p.archived_at IS NULL"] as $guard)check445(str_contains(explode("return ",$active,2)[0],$guard),"project scope ".$guard);
 echo "PASS v445 recommendations and ACL source contracts: $n assertions\n";

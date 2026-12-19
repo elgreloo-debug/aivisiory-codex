@@ -86,7 +86,7 @@ try:
  status,body,_=request(a,'/api/local-reports',payload,True);data=json.loads(body);check('analysis persisted via real HTTP',status==201 and data['saved']['result']['metrics']['title']=='Real supplied page');rid=int(data['report_id'])
  result=data['saved']['result'];diag=result['diagnostics']
  fields={'recommendation_id','project_id','url','service','category','factor','problem','evidence','data_source','severity','priority','business_impact','recommended_fix','implementation_steps','suggested_code_or_content','estimated_effort','expected_outcome','confidence','verification_method','current_status','created_at','updated_at','analysis_version'}
- check('39 explicit checks persisted and returned',len(diag['checks'])==39 and diag['version']=='diagnostic-report-v272')
+ check('39 explicit checks persisted and returned',len(diag['checks'])==39 and diag['version']=='diagnostic-report-20261103-metadata')
  check('23 recommendation fields persisted with real project scope',all(fields<=set(x) and x['project_id']==pid and x['url']==url for x in result['recommendations']))
  check('recommendation summary and stored issue filter agree',result['summary']['findings']==len(result['findings'])==len(result['recommendations'])==diag['summary']['issues'])
  check('no fabricated business impact or diagnostic score',all(x['score'] is None for x in diag['dimensions']) and all(x['business_impact']['revenue'] is None for x in result['recommendations']))
@@ -100,7 +100,7 @@ try:
  fr=fixed_result['saved']['result'];delta=fr['diagnostics']['comparison'];check('baseline points to actual previous snapshot',delta['status']=='COMPARABLE' and delta['baseline_report_id']==rid)
  check('actual resolved issues recorded',{'HTML_LANGUAGE','MISSING_DESCRIPTION','MISSING_VIEWPORT','MISSING_ALT_ATTRIBUTE','IMAGE_DIMENSIONS'}<=set(delta['resolved_issues']) and len(delta['new_issues'])==0)
  check('decorative alt is not incorrectly flagged',fr['summary']['findings']==0 and fr['metrics']['images_missing_alt']==0)
- check('UA alias normalized without losing schema version',fr['diagnostics']['language']=='uk' and fr['diagnostics']['version']=='diagnostic-report-v272')
+ check('UA alias normalized without losing schema version',fr['diagnostics']['language']=='uk' and fr['diagnostics']['version']=='diagnostic-report-20261103-metadata')
  malicious=clean.replace('</head>','<link rel="canonical" href="https://a.invalid/"><link rel="canonical" href="https://b.invalid/"><meta name="robots" content="index"><meta name="googlebot" content="noindex"></head>').replace('lang="en"','lang="&lt;script&gt;alert(1)&lt;/script&gt;"')
  status,body,_=request(a,'/api/local-reports',dict(payload,html=malicious,request_key=secrets.token_hex(16)),True);bad=json.loads(body);br=bad['saved']['result'];check('canonical and restrictive robots findings survive persistence',{'CANONICAL_CONFLICT','ROBOTS_CONFLICT','NOINDEX_META'}<=set(x['code'] for x in br['findings']))
  check('index restrictions outrank cosmetic findings',br['recommendations'][0]['priority']=='P0')
@@ -136,7 +136,7 @@ try:
  # Supplemental crawl captures travel through actual authenticated HTTP and MySQL.
  crawl={'robots':{'status':200,'observed_at':'2026-10-23T12:00:00Z','body':'# crawl-secret-marker\nUser-agent: *\nDisallow: /'},'sitemap':{'status':200,'observed_at':'2026-10-23T12:00:00Z','body':'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+url+'</loc></url></urlset>'},'redirects':{'observed_at':'2026-10-23T12:00:00Z','hops':[{'url':url,'status':302,'location':url}]}}
  cp=dict(fixed,request_key=secrets.token_hex(16),crawl_evidence=crawl)
- status,body,_=request(a,'/api/local-reports',cp,True);saved_crawl=json.loads(body);check('crawl capture saved with v273 and 46 checks',status==201 and saved_crawl['saved']['result']['diagnostics']['version']=='diagnostic-report-v273' and len(saved_crawl['saved']['result']['diagnostics']['checks'])==46)
+ status,body,_=request(a,'/api/local-reports',cp,True);saved_crawl=json.loads(body);check('crawl capture saved with v273 and 46 checks',status==201 and saved_crawl['saved']['result']['diagnostics']['version']=='diagnostic-report-20261103-metadata-crawl' and len(saved_crawl['saved']['result']['diagnostics']['checks'])==46)
  crawl_rid=int(saved_crawl['report_id']);recs=saved_crawl['saved']['result']['recommendations']
  check('blocking robots and redirect loop yield P0 recommendations',{'ROBOTS_ACCESS','REDIRECT_LOOP'}<=set(x['evidence']['rule'] for x in recs if x['priority']=='P0'))
  check('new recommendations preserve required fields and supplied source',all(fields<=set(x) for x in recs) and all(x['data_source']=='USER_SUPPLIED_CRAWL_CAPTURE' for x in recs if x['evidence']['rule'] in ['ROBOTS_ACCESS','REDIRECT_LOOP']))
@@ -162,7 +162,7 @@ try:
   code='require "src/NetworkAnalysis/NetworkReportStore.php";require "tests/support/loopback_transport_v273.php";echo json_encode(\\AIVisiory\\NetworkAnalysis\\NetworkReportStore::run($db,'+str(created[0]['tenant'])+','+str(created[0]['user'])+','+str(project_id or pid)+','+str(url_id)+',"'+(key or secrets.token_hex(16))+'","ru",new LoopbackTransport273((int)getenv("AIV_CAPTURE_TEST_PORT"),getenv("AIV_CAPTURE_TEST_HOST"))));'
   return php(code)
  network_key=secrets.token_hex(16);nr=network_run(uid,network_key);check('network capture actually completed',nr['state']=='COMPLETE');nid=nr['run_id']
- status,body,_=request(a,f'/api/local-reports?project_id={pid}&report_kind=network&report_id={nid}');net=json.loads(body);check('separate network report readable through authenticated HTTP',status==200 and net['result']['source']=='CONTROLLED_HTTP_TEST' and net['result']['diagnostics']['version']=='controlled-diagnostics-v274')
+ status,body,_=request(a,f'/api/local-reports?project_id={pid}&report_kind=network&report_id={nid}');net=json.loads(body);check('separate network report readable through authenticated HTTP',status==200 and net['result']['source']=='CONTROLLED_HTTP_TEST' and net['result']['diagnostics']['version']=='controlled-diag-20261103-meta')
  check('capture is not mislabeled as user HTML or live public site','USER_SUPPLIED_HTML' not in body and 'NETWORK_HTTP' not in body)
  check('captured robots actually produces P0',any(x['evidence']['rule']=='ROBOTS_ACCESS' and x['priority']=='P0' for x in net['result']['recommendations']))
  count_before=len(CaptureHandler274.calls);replay=network_run(uid,network_key);check('replay performs no additional HTTP requests',replay['replayed'] and replay['run_id']==nid and len(CaptureHandler274.calls)==count_before)

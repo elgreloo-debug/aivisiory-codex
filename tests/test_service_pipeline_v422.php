@@ -85,10 +85,34 @@ foreach($services as $s){
    if(($result['billing_status']??null)!=='NOT_BILLABLE'||($result['project_id']??null)!==1)throw new RuntimeException('CONTRACT_MISMATCH');
    $pipelineErrors=verifyPipeline($result,$id);
    if($pipelineErrors)throw new RuntimeException('PIPELINE_'.implode(',',$pipelineErrors));
-   $rendered=View::render(['id'=>1,'result'=>$result],'en');
-   foreach(['Report #1','Recommendations',htmlspecialchars((string)$result['source'],ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8')] as $marker)if(!str_contains($rendered,$marker))throw new RuntimeException('CLIENT_REPORT_RENDER_MISSING_'.$marker);
-   foreach($result['recommendations'] as $recommendation)if(!str_contains($rendered,htmlspecialchars((string)$recommendation['problem'],ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8')))throw new RuntimeException('CLIENT_RECOMMENDATION_NOT_RENDERED');
-   foreach($result['limits'] as $limit)if(!str_contains($rendered,htmlspecialchars($limit,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8')))throw new RuntimeException('CLIENT_LIMIT_NOT_RENDERED');
+   foreach(['en','ru','ua'] as $lang){
+    $translated=$lang==='ru'?$result:Executor::run($id,$input,1,$lang,$ctx);
+    $rendered=View::render(['id'=>1,'result'=>$translated],$lang);
+    $labels=\AIVisiory\ServiceWorkbench\Text::get($lang);
+    $source=\AIVisiory\ServiceWorkbench\Text::source($translated['source'],$lang);
+    $escape=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+    foreach([$labels['report'].' #1',$labels['source'].': '.$source,$labels['recheck']] as $marker)
+     if($marker===''||!str_contains($rendered,$escape($marker)))throw new RuntimeException('CLIENT_REPORT_RENDER_MISSING_'.$lang.'_'.$marker);
+    $expectedCount=count($translated['recommendations']);
+    if(substr_count($rendered,'<details class="recommendation">')!==$expectedCount
+       ||str_contains($rendered,'<h4>'.$escape($labels['recommendations']).'</h4>')!==($expectedCount>0))
+     throw new RuntimeException('CLIENT_RECOMMENDATION_COUNT_'.$lang);
+    $presented=\AIVisiory\ServiceWorkbench\GrowthPresentation::localize($translated,$lang);
+    if(in_array($id,['ctr_opportunities','ranking_opportunities'],true)){
+     $heading=match($lang){
+      'ru'=>$id==='ctr_opportunities'?'Низкий CTR':'Диапазон позиций',
+      'ua'=>$id==='ctr_opportunities'?'Низький CTR':'Діапазон позицій',
+      default=>$id==='ctr_opportunities'?'Low CTR':'Ranking range',
+     };
+     if($expectedCount!==1||!str_contains($rendered,$heading)||!str_contains($rendered,'seo audit · CTR 0.5% · #7'))
+      throw new RuntimeException('GROWTH_QUERY_EVIDENCE_'.$lang);
+    }
+    foreach($presented['recommendations'] as $recommendation)
+     foreach(['problem','recommended_fix'] as $field)
+      if(!str_contains($rendered,$escape($recommendation[$field])))throw new RuntimeException('CLIENT_RECOMMENDATION_NOT_RENDERED_'.$lang.'_'.$field);
+    foreach($translated['limits'] as $limit)
+     if(!str_contains($rendered,$escape($limit)))throw new RuntimeException('CLIENT_LIMIT_NOT_RENDERED_'.$lang);
+   }
    $row['pipeline']=['input'=>'CURATED_FIXTURE','analysis'=>'EXECUTED','metric_provenance'=>'VALIDATED','checks'=>count($result['checks']),'recommendations'=>count($result['recommendations']),'report'=>'EXECUTOR_RESULT_VALIDATED','php_client_report_render'=>'PASS','browser_e2e'=>'NOT_TESTED','report_export'=>'NOT_TESTED'];
    $row['positive']='PASS';$row['method']=isset($input['html'])?'CURATED_SUPPLIED_HTML':'CURATED_SUPPLIED_DATA';$row['observed_value']=$actual;$row['result_status']=$result['status'];
   }catch(Throwable $e){$row['positive']=((!function_exists('mb_strtolower')&&str_contains($e->getMessage(),'mb_strtolower'))||(!class_exists('DOMDocument')&&(str_contains($e->getMessage(),'DOMDocument')||str_contains($e->getMessage(),'DOMXPath')||str_contains($e->getMessage(),'PHP_DOM_EXTENSION_REQUIRED'))))?'BLOCKED_ENV':'FAIL';$row['error']=get_class($e).': '.$e->getMessage();if($row['positive']==='BLOCKED_ENV')$row['method']=isset($input['html'])?'HTML_FIXTURE_BLOCKED_ENV':'DATA_FIXTURE_BLOCKED_ENV';if($row['positive']==='FAIL')$fail[]=$id.':positive';}
@@ -107,5 +131,5 @@ foreach($services as $s){
  $report[]=$row;
 }
 $summary=['services'=>count($report),'pipeline_validated'=>count(array_filter($report,fn($r)=>isset($r['pipeline']))),'positive_pass'=>count(array_filter($report,fn($r)=>$r['positive']==='PASS')),'positive_uncovered'=>count(array_filter($report,fn($r)=>$r['positive']==='NOT_COVERED')),'positive_failed'=>count(array_filter($report,fn($r)=>$r['positive']==='FAIL')),'positive_blocked_env'=>count(array_filter($report,fn($r)=>$r['positive']==='BLOCKED_ENV')),'negative_pass'=>count(array_filter($report,fn($r)=>$r['negative']==='PASS')),'negative_failed'=>count(array_filter($report,fn($r)=>$r['negative']==='FAIL')),'oversize_pass'=>count(array_filter($report,fn($r)=>($r['oversize']??null)==='PASS')),'oversize_failed'=>count(array_filter($report,fn($r)=>($r['oversize']??null)==='FAIL'))];
-file_put_contents($root.'/verification/v422/service_pipeline.json',json_encode(['summary'=>$summary,'services'=>$report,'failures'=>$fail],JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES));
+if (in_array("--report",$argv,true)) {echo json_encode(["summary"=>$summary,"services"=>$report,"failures"=>$fail],JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n"; exit($fail?1:0);}
 echo json_encode($summary,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)."\n";if($fail)exit(1);
