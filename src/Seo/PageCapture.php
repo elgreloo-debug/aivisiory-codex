@@ -5,17 +5,18 @@ use AIVisiory\Audit\HttpEvidence;
 use AIVisiory\Crawl\{RobotsPolicy,UrlReference as Url};
 require_once __DIR__.'/../Crawl/RobotsPolicy.php';
 require_once __DIR__.'/RobotsMetaPolicy.php';
+require_once __DIR__.'/PageFocus.php';
 
 /** Compare bounded observations. Never execute client HTML or fetch a URL here. */
 final class PageCapture {
- public const VERSION='page-capture-network-20261219';
+ public const VERSION='page-capture-focus-20261219';
  private static function check(bool $ok):void {
   if(!$ok)throw new \InvalidArgumentException('INVALID_HTML_INPUT');
  }
  private static function text(string $s):string {
   return trim(preg_replace('/[\s\p{Z}]+/u',' ',$s));
  }
- private static function snapshot(string $html,string $url):array {
+ private static function snapshot(string $html,string $url,?array $focus=null):array {
   self::check(trim($html)!==''&&!str_contains($html,"\0")&&substr_count($html,'<')<=10000);
   $doc=new \DOMDocument();
   $old=libxml_use_internal_errors(true);
@@ -50,8 +51,11 @@ final class PageCapture {
   $noindex=RobotsMetaPolicy::inspect(RobotsMetaPolicy::fromDom($xp))['noindex'];
   foreach($xp->query('//head/meta[@name]') as $el)
    if(strtolower(trim($el->getAttribute('name')))==='viewport'&&preg_match('/(?:^|[,;\s])width\s*=\s*device-width(?:[,;\s]|$)/i',$el->getAttribute('content')))$viewport=true;
+  $assets=$focus===null?[]:PageFocus::assets($xp,$base);
   $title=self::text($xp->evaluate('string(//head/title)'));
   foreach(iterator_to_array($xp->query('//script|//style|//*[@hidden or @aria-hidden="true"]')) as $el)$el->parentNode?->removeChild($el);
+  $placement=$focus!==null&&array_key_exists('primary_keyword',$focus)
+    ?PageFocus::placement($xp,PageFocus::keyword($focus['primary_keyword'])):null;
   $h=[];$links=[];
   foreach($xp->query('//body//h1') as $el)$h[]=self::text($el->textContent);
   foreach($xp->query('//body//a[@href]') as $el){
@@ -64,12 +68,12 @@ final class PageCapture {
   $signal=false;
   foreach(array_merge([$title],$h,[$text]) as $label)
    if(preg_match('~^(?:(?:error|ошибка|помилка)\s*)?(?:404|(?:404\s*[:|–—-]?\s*)?(?:page not found|not found|страница не найдена|страницу не нашли|сторінку не знайдено|сторінка не знайдена))(?:\s*[.!]?|\s*[|–—-]\s*[^\n]{1,80})$~iuD',$label))$signal=true;
-  return compact('title','h','text','links','canonical','noindex','mixed','forms','malformed','signal','viewport');
+  return compact('placement','assets','title','h','text','links','canonical','noindex','mixed','forms','malformed','signal','viewport');
  }
  public static function analyze(string $url,array $data,array $http,string $lang):array {
   $capture=$data['page_capture'];
-  self::check(is_array($capture)&&!array_diff(array_keys($capture),['url','network','robots','observations','desktop','mobile','disabled'])&&($capture['url']??null)===$url);
-  $raw=self::snapshot($data['html'],$url);
+  self::check(is_array($capture)&&!array_diff(array_keys($capture),['url','primary_keyword','network','robots','observations','desktop','mobile','disabled'])&&($capture['url']??null)===$url);
+  $raw=self::snapshot($data['html'],$url,$capture);
   $views=[];
   foreach(['desktop','mobile','disabled'] as $view){
    if(!array_key_exists($view,$capture))continue;
@@ -158,6 +162,12 @@ final class PageCapture {
    }
    $emit('C16',$rows?0:null,$rows?['net_html_bytes'=>$bytes['html'],'net_css_bytes'=>$bytes['css'],'net_js_bytes'=>$bytes['js'],'net_code_bytes'=>array_sum($bytes)]:[]);
    $emit('C20',$rows?$failed:null,$rows?['net_requests'=>count($rows),'net_failures'=>$failed]:[]);
+  }
+  foreach($raw['assets'] as $id=>[$issues,$facts])$emit($id,$issues,$facts);
+  if(($placement=$raw['placement'])!==null){
+   $matched=array_sum($placement);
+   $emit('B05',(int)($matched===0),['keyword_matches'=>$matched]);
+   $emit('B12',(int)!$placement['keyword_titles']+(int)!$placement['keyword_h1'],$placement);
   }
   return $out;
  }

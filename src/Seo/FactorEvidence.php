@@ -7,7 +7,7 @@ require_once __DIR__.'/ModifiedDateEvidence.php';require_once __DIR__.'/Declarat
  * No Google ranking, uniqueness, page speed or live target claims.
  */
 final class FactorEvidence {
- public const VERSION='factor-evidence-20261219-resources';
+ public const VERSION='factor-evidence-20261219-focus';
  public const WORKBENCH_PAGE_FACTORS=['C11','C12','C19','D18','A22','B19','D05','D06','G09','G14','G15','G16','G18','D07','H10','D08','D09','E03','E04','E17','H02','H05','H18','B18','I01','I06','I07','N10','A03','A07','A10','A12','A11','A13','A23','N15','N11','A24','A28','G27','H16','I05','A27','E01'];
  public static function fromSignals(array $signals):array {
   if(($signals['source']??null)!=='HTML_ONLY')throw new \InvalidArgumentException('HTML_EVIDENCE_REQUIRED');
@@ -167,8 +167,15 @@ final class FactorEvidence {
   $declaredTypes=$entity['declared_types']??null;
   $hasOrg=is_array($declaredTypes)&&count(array_intersect($declaredTypes,['Organization','Corporation','LocalBusiness']))>0;
   $orgEvidenceConsistent=$typed!==null&&$typed>0&&$validBlocks!==null&&$validBlocks>0&&!$entityInconsistent;
-  $add('D06',!is_array($declaredTypes)||!$orgEvidenceConsistent?'NOT_MEASURED':($hasOrg?'OBSERVED':'NOT_MEASURED'),
-   ['organization_type_declared'=>$hasOrg,'declared_types'=>is_array($declaredTypes)?array_slice($declaredTypes,0,20):[]],
+  $orgs=self::number($entityCounts,'organizations');
+  $orgNames=self::number($entityCounts,'named_organizations');
+  if($orgs!==null){
+   $orgEvidenceConsistent=$orgEvidenceConsistent&&!($entity['truncated']??false)&&$orgs<=$typed
+    &&$orgNames!==null&&$orgNames<=$orgs&&$orgNames<=$named;
+   $hasOrg=$orgs>0;
+  }
+  $add('D06',!is_array($declaredTypes)||!$orgEvidenceConsistent?'NOT_MEASURED':($hasOrg?($orgNames<$orgs?'NEEDS_REVIEW':'OBSERVED'):'NOT_MEASURED'),
+   ['organization_type_declared'=>$hasOrg,'organizations'=>$orgs,'named_organizations'=>$orgNames,'measurement_version'=>'page-elements-20261218'],
    'Only JSON-LD organization type declarations; real company identity and contact details are not verified.');
   $trust=self::obj($signals,'trust_provenance_evidence');
   $authors=self::number($trust,'author_declarations');
@@ -235,7 +242,7 @@ final class FactorEvidence {
   $add('A11',$mixed===null?'NOT_MEASURED':($mixed>0?'NEEDS_REVIEW':'OBSERVED'),['http_on_https_candidates'=>$mixed],'Only literal http:// resource references in HTML; browser mixed-content behavior not tested.');
   foreach(MarkupFactorEvidence::fromSignals($signals) as $id=>$observation){
    if(isset($items[$id]))throw new \DomainException('DUPLICATE_HTML_FACTOR_EVIDENCE');
-   if(in_array($id,['C11','C12','C19','D07','D08','D09'],true))$observation['evidence']['measurement_version']='page-elements-20261218';
+   if(in_array($id,['H10','C11','C12','C19','D07','D08','D09'],true))$observation['evidence']['measurement_version']='page-elements-20261218';
    $items[$id]=$observation;
   }
   foreach(DeclarationFactorEvidence::fromSignals($signals) as $id=>$observation){if(isset($items[$id]))throw new \DomainException('DUPLICATE_HTML_FACTOR_EVIDENCE');$items[$id]=$observation;}

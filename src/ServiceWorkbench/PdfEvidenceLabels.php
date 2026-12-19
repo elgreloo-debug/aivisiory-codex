@@ -33,6 +33,23 @@ final class PdfEvidenceLabels {
  }
 
  private const FIELDS=[
+   'organizations'=>["Organizations","Организации","Організації"],
+   'named_organizations'=>["Named organizations","С названием","З назвою"],
+   'contact_barriers'=>["Contact links to review","Ссылки для проверки","Посилання для перевірки"],
+   'keyword_matches'=>["Matching elements","Элементы с фразой","Елементи з фразою"],
+   'keyword_titles'=>["Titles with phrase","Фраза в title","Фраза в title"],
+   'keyword_h1'=>["H1 with phrase","Фраза в H1","Фраза в H1"],
+   'keyword_descriptions'=>["Descriptions with phrase","Фраза в описании","Фраза в описі"],
+   'keyword_paragraphs'=>["Paragraphs with phrase","Абзацы с фразой","Абзаци з фразою"],
+   'focus_head_css'=>["Head stylesheets","Стили в head","Стилі в head"],
+   'focus_sync_js'=>["Synchronous head scripts","Синхронные скрипты в head","Синхронні скрипти в head"],
+   'focus_css'=>["CSS references","Ссылки CSS","Посилання CSS"],
+   'focus_css_repeats'=>["Repeated CSS","Повторы CSS","Повтори CSS"],
+   'focus_css_bad'=>["Unresolved CSS","Неразобранные CSS","Нерозпізнані CSS"],
+   'focus_js'=>["Script references","Ссылки JS","Посилання JS"],
+   'focus_js_repeats'=>["Repeated scripts","Повторы JS","Повтори JS"],
+   'focus_js_bad'=>["Unresolved scripts","Неразобранные JS","Нерозпізнані JS"],
+   'focus_async'=>["Async, deferred or modules","Асинхронные, отложенные или модули","Асинхронні, відкладені або модулі"],
    'modern_srcset_count'=>["WebP/AVIF candidates","Варианты WebP/AVIF","Варіанти WebP/AVIF"],
    'webp_src_references'=>["WebP images","Изображения WebP","Зображення WebP"],
    'avif_src_references'=>["AVIF images","Изображения AVIF","Зображення AVIF"],

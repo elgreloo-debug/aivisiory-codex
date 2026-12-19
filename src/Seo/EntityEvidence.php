@@ -5,7 +5,7 @@ namespace AIVisiory\Seo;
 final class EntityEvidence {
  public static function inspect(array $blocks):array {
   if(count($blocks)>100)throw new \InvalidArgumentException('TOO_MANY_JSONLD_BLOCKS');
-  $counts=['blocks'=>count($blocks),'valid_blocks'=>0,'typed_entities'=>0,'named_entities'=>0,'unnamed_entities'=>0,'entities_with_id'=>0,'publisher_declarations'=>0,'author_declarations'=>0];
+  $counts=['organizations'=>0,'named_organizations'=>0,'blocks'=>count($blocks),'valid_blocks'=>0,'typed_entities'=>0,'named_entities'=>0,'unnamed_entities'=>0,'entities_with_id'=>0,'publisher_declarations'=>0,'author_declarations'=>0];
   $types=[];$visited=0;
   foreach($blocks as $raw){
    if(!is_string($raw)||strlen($raw)>262144)throw new \InvalidArgumentException('JSONLD_BLOCK_TOO_LARGE');
@@ -23,6 +23,12 @@ final class EntityEvidence {
      $counts['typed_entities']++;
      foreach($declared as $t)$types[$t]=true;
      $name=$value['name']??null;
+     foreach($declared as $typeName){
+      if(!preg_match('~^(?:https?://schema\.org/)?(?:Organization|LocalBusiness|Corporation)$~D',trim($typeName)))continue;
+      $counts['organizations']++;
+      if(is_string($name)&&preg_match('/[\p{L}\p{N}]/u',$name))$counts['named_organizations']++;
+      break;
+     }
      if(is_string($name)&&trim($name)!=='')$counts['named_entities']++;else $counts['unnamed_entities']++;
      if(is_string($value['@id']??null)&&trim($value['@id'])!=='')$counts['entities_with_id']++;
     }

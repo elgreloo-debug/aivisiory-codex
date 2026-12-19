@@ -19,9 +19,11 @@ const base='http://'+DASHBOARD_ADDRESS;
   const cases=JSON.parse(process.env.PAIR33);
   const seen=new Set(),compact=s=>s.replace(/[\s\u00ad]/gu,'');
   for(const lang of ['en','ru','ua']){
+   let original;
    for(const [name,data] of Object.entries(cases)){
+    const focus=name.startsWith('focus_');
     const resources=Array.isArray(data.page_capture?.network);
-    const pilot=name==='pilot',ids=resources?['D07','D08','D09','C11','C12','C19','C16','C20']:pilot?['P05']:['A17','A25'];
+    const pilot=name==='pilot',ids=focus?['D06','D18','H10','B05','B12','C07','C08','C09']:resources?['D07','D08','D09','C11','C12','C19','C16','C20']:pilot?['P05']:['A17','A25'];
     await p.setViewportSize({width:360,height:800});
     await p.goto(base+'/aivisiory/analysis-workspace?project_id='+PROJECT+'&lang='+lang);
     const details=p.locator('#service-workbench > details').first();
@@ -102,12 +104,17 @@ const base='http://'+DASHBOARD_ADDRESS;
       assert.equal(await row.count(),1,id+' '+stage);
       const evidence=JSON.parse(await row.locator('pre').textContent());
       const expected=name==='failed'?(id==='A17'?3:5):name==='stable'?0:null;
-      if(resources){
+      if(focus){
+       const n=Number(name==='focus_after');
+       const keys={D06:'named_organizations',D18:'valid_declarations',H10:'contact_barriers',B05:'keyword_matches',B12:'keyword_h1',C07:'focus_head_css',C08:'focus_css_repeats',C09:'focus_js_repeats'};
+       const expected={D06:n,D18:n,H10:1-n,B05:3*n,B12:n,C07:2*(1-n),C08:1-n,C09:1-n};
+       assert.equal(evidence[keys[id]],expected[id],id);
+      }else if(resources){
        const fixed=name==='corrected';
        const key={D07:'contact_link_candidates',D08:'privacy_link_count',D09:'terms_link_count',C11:'webp_src_references',C12:'lazy_loading_attribute_count',C19:'third_party_script_references',C16:'net_code_bytes',C20:'net_requests'}[id];
        assert.equal(evidence[key],({C16:fixed?150:175,C20:fixed?4:7,C19:fixed?0:1})[id]??Number(fixed),id);
       }else assert.equal(evidence.capture_issues,expected,name+' '+id);
-      const summary=await row.locator(".element-counts").innerText();
+      const summary=id==='D18'?await row.locator('p').first().innerText():await row.locator(".element-counts").innerText();
       assert.ok(summary.length>4&&!summary.includes('_'),summary);
       const advice=(await row.locator('p:not(.muted):not(.factor-limitation)').last().innerText()).replace(/^[^:]+:\s*/,'');
       assert.ok(advice.length>15&&compact(text).includes(compact(advice)),id+' '+name+' '+stage+' '+advice);
@@ -115,10 +122,18 @@ const base='http://'+DASHBOARD_ADDRESS;
       else assert.deepEqual({advice,evidence,summary},saved[id]);
      }
     }
+    if(name==='focus_before')original={href,saved};
+    if(name==='focus_after'){
+     await p.goto(original.href);
+     for(const id of ids){
+      const row=p.locator('#service-content .evidence-item').filter({has:p.locator('h5',{hasText:new RegExp('^'+id+'(?: · |$)')})});
+      assert.deepEqual(JSON.parse(await row.locator('pre').textContent()),original.saved[id].evidence,id+' prior report changed');
+     }
+    }
     console.log('PAIR',lang,name,ids.join(','),'PASS');
    }
   }
-  assert.equal(seen.size,18);
+  assert.equal(seen.size,24);
   assert.equal(issues.size,0,[...issues].join(','));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

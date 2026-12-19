@@ -121,6 +121,7 @@ final class PageElements {
   $all=\AIVisiory\ServiceWorkbench\PdfEvidenceLabels::labels($lang);
   return array_intersect_key($all,array_flip([
    'modern_srcset_count','webp_src_references','avif_src_references','bmp_or_tiff_references','modern_picture_type_declarations','lazy_loading_attribute_count','unresolved_script_count','third_party_script_references','net_html_bytes','net_css_bytes','net_js_bytes','net_code_bytes','net_requests','net_failures','contact_link_candidates','privacy_link_count','terms_link_count',
+   'organizations','named_organizations','contact_barriers','keyword_matches','keyword_titles','keyword_h1','keyword_descriptions','keyword_paragraphs','focus_head_css','focus_sync_js','focus_css','focus_css_repeats','focus_css_bad','focus_js','focus_js_repeats','focus_js_bad','focus_async',
    'request_samples','request_timeouts','http_failures','last_http_status','status_changes','server_failures',
    'snapshots','capture_issues','response_code','robots_denial','meta_denial','header_denial','canonical_difference','mixed_resources','insecure_forms','unparsed_resources','changed_title','changed_h','changed_text','changed_links','changed_canonical','changed_noindex','script_text_change','script_links','empty_render','script_metadata','viewport_missing','mobile_overflow','mobile_links_lost','mobile_content_change','mobile_metadata',
    'trail_candidates','trail_levels','trail_issues','menu_entries','menu_depth','menu_issues','pager_directions','pager_issues',
@@ -148,6 +149,18 @@ final class PageElements {
    ][$i];
   }
   return $profiles+[
+   'name_B05'=>["Primary phrase","Целевая фраза","Цільова фраза"][$i],
+   'name_B12'=>["Phrase placement","Размещение фразы","Розміщення фрази"][$i],
+   'name_C07'=>["Potential render blockers","Возможные задержки отрисовки","Можливі затримки відтворення"][$i],
+   'name_C08'=>["CSS references","Подключение CSS","Підключення CSS"][$i],
+   'name_C09'=>["Script loading","Загрузка скриптов","Завантаження скриптів"][$i],
+   'D06'=>["Check the organization name in JSON-LD against the company details.","Сверьте название организации в JSON-LD с реквизитами.","Звірте назву організації в JSON-LD з реквізитами."][$i],
+   'H10'=>["Check the contact link name, visibility and keyboard access.","Проверьте подпись и видимость ссылки на контакты и доступ с клавиатуры.","Перевірте підпис і видимість контактного посилання та доступ із клавіатури."][$i],
+   'B05'=>["Compare the supplied phrase with the page topic. Use it naturally if relevant.","Сверьте заданную фразу с темой страницы. Добавляйте её только по смыслу.","Звірте задану фразу з темою сторінки. Додавайте її лише за змістом."][$i],
+   'B12'=>["Review title and H1 first. Avoid forcing repetitions into descriptions and paragraphs.","Сначала проверьте title и H1. Избегайте лишних повторов в описании и абзацах.","Спершу перевірте title і H1. Уникайте зайвих повторів в описі й абзацах."][$i],
+   'C07'=>["Verify head stylesheets and synchronous scripts in a browser trace before deferring noncritical resources.","До переноса некритичных ресурсов проверьте стили и синхронные скрипты в head по записи браузера.","До перенесення некритичних ресурсів перевірте стилі й синхронні скрипти в head за записом браузера."][$i],
+   'C08'=>["Check repeated stylesheet addresses and media conditions before merging CSS.","Перед объединением CSS проверьте повторные адреса стилей и условия media.","Перед об’єднанням CSS перевірте повторні адреси стилів та умови media."][$i],
+   'C09'=>["Check duplicate script URLs and execution order before using async or defer.","Проверьте повторы адресов скриптов и порядок исполнения перед применением async или defer.","Перевірте повтори адрес скриптів і порядок виконання перед застосуванням async або defer."][$i],
    'name_C16'=>["HTML, CSS and JS payload","Объём HTML, CSS и JS","Обсяг HTML, CSS і JS"][$i],
    'name_C20'=>["Network requests","Сетевые запросы","Мережеві запити"][$i],
    'C16'=>["Compare encoded body bytes in two logs with identical cache settings. Exclude headers and other files.","Сравните байты тел ответов до распаковки в двух журналах с одинаковым режимом кеша. Заголовки и прочие файлы исключены.","Порівняйте байти тіл відповідей до розпакування у двох журналах з однаковим режимом кешу. Заголовки й інші файли виключено."][$i],

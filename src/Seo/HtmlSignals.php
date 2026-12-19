@@ -191,15 +191,31 @@ final class HtmlSignals {
   foreach($xp->query('//iframe[@src]|//video[@src]|//audio[@src]|//source[@src]') as $node)if(trim($node->getAttribute('src'))!=='')$markup['resource_reference_count']++;
   $markup['breadcrumb_markup_count']=$xp->query('//nav[contains(translate(@aria-label,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz"),"breadcrumb")] | //*[@typeof and contains(translate(@typeof,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz"),"breadcrumblist")]')->length;
   $markup['breadcrumb_markup_count']+=count(array_filter($schema['types'],static fn(string $type):bool=>preg_match('~^(?:https?://schema\.org/)?BreadcrumbList$~iD',trim($type))===1));
+  $markup['contact_barriers']=0;
+  $recordContact=static function(\DOMElement $node)use(&$markup,$xp):void{
+   $markup['contact_link_count']++;
+   $blocked=$xp->evaluate('boolean(ancestor-or-self::*[@hidden or @inert or @aria-hidden="true" or self::template or self::noscript])',$node);
+   $name=trim($node->getAttribute('aria-label'));
+   foreach(preg_split('/\s+/',trim($node->getAttribute('aria-labelledby')),-1,PREG_SPLIT_NO_EMPTY) as $id){
+    if(preg_match('/\S/u',$node->ownerDocument->getElementById($id)?->textContent??'')){$name='label';break;}
+   }
+   if($name===''){
+    foreach($xp->query('.//text() | .//img/@alt',$node) as $part){
+     if(!$xp->evaluate('boolean(ancestor::*[@hidden or @inert or @aria-hidden="true" or self::script or self::style])',$part)
+      &&preg_match('/\S/u',$part->textContent)){$name='content';break;}
+    }
+   }
+   if($blocked||preg_match('/^-\d+$/D',trim($node->getAttribute('tabindex')))||!preg_match('/\S/u',$name))$markup['contact_barriers']++;
+  };
   foreach($xp->query('//a[@href]') as $node){
    $href=strtolower(trim($node->getAttribute('href')));$label=function_exists('mb_strtolower')?mb_strtolower(trim($node->textContent),'UTF-8'):strtolower(trim($node->textContent));
    if($href===''||$href==='#'||strlen($href)>2048||preg_match('/[\x00-\x20\x7f]/',$href)||str_contains($href,'\\'))continue;
    if(str_starts_with($href,'tel:')){
-    if(preg_match('~^tel:\+?[0-9().-]*[0-9][0-9().-]*(?:;ext=\d+)?$~D',$href))$markup['contact_link_count']++;
+    if(preg_match('~^tel:\+?[0-9().-]*[0-9][0-9().-]*(?:;ext=\d+)?$~D',$href))$recordContact($node);
     continue;
    }
    if(str_starts_with($href,'mailto:')){
-    if(filter_var(rawurldecode(explode('?',substr($href,7),2)[0]),FILTER_VALIDATE_EMAIL))$markup['contact_link_count']++;
+    if(filter_var(rawurldecode(explode('?',substr($href,7),2)[0]),FILTER_VALIDATE_EMAIL))$recordContact($node);
     continue;
    }
    $linkParts=parse_url($href);if($linkParts===false||isset($linkParts['user'])||isset($linkParts['pass']))continue;
@@ -216,7 +232,9 @@ final class HtmlSignals {
     'terms'=>'terms(?: (?:of (?:use|service)|and conditions|& conditions))?|условия(?: использования| обслуживания)?|умови(?: використання| обслуговування)?',
    ] as $type=>$pattern){
     $match='~^(?:'.$pattern.')$~iuD';
-    if(preg_match($match,str_replace(['-','_'],' ',$leaf))||preg_match($match,$label))$markup[$type.'_link_count']++;
+    if(preg_match($match,str_replace(['-','_'],' ',$leaf))||preg_match($match,$label)){
+     if($type==='contact')$recordContact($node);else $markup[$type.'_link_count']++;
+    }
    }
   }
   $knownLabels=[];foreach($xp->query('//label[@for]') as $node)if(trim($node->textContent)!=='')$knownLabels[$node->getAttribute('for')]=true;

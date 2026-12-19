@@ -113,7 +113,9 @@ final class MarkupFactorEvidence {
   $add('H05',$formCount===null||$controlCount===null||$required===null?'NOT_MEASURED':($formCount>0?'OBSERVED':'NOT_MEASURED'),
    ['form_count'=>$formCount,'visible_control_count'=>$controlCount,'required_control_count'=>$required],
    'Form field counts only; completion friction, validation behavior, abandonment and conversion were not measured.');
-  $add('H10',$contact===null?'NOT_MEASURED':($contact>0?'OBSERVED':'NOT_MEASURED'),['contact_link_candidates'=>$contact],
+  $barriers=$markupAvailable?$n($markup,'contact_barriers'):null;
+  $add('H10',!$contact||$barriers===null||$barriers>$contact?'NOT_MEASURED':($barriers?'NEEDS_REVIEW':'OBSERVED'),
+   ['contact_link_candidates'=>$contact,'contact_barriers'=>$barriers],
    'Contact links only; availability, accessibility in rendered layouts and response time are not verified.');
   $add('I06',$formCount===null||$controlCount===null||$unlabelled===null?'NOT_MEASURED':($formCount===0?'NOT_MEASURED':($unlabelled>0?'NEEDS_REVIEW':'OBSERVED')),
    ['form_count'=>$formCount,'form_control_count'=>$controlCount,'unlabelled_form_controls'=>$unlabelled],
