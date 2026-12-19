@@ -49,10 +49,14 @@ foreach(['en'=>'Upper limit for good results','ru'=>'Верхняя границ
     pdfCheck(str_contains($lines[3],' #1 · ')&&str_ends_with($lines[3],': 0')&&str_ends_with($lines[4],': my_date'),"list values $lang");
     pdfCheck(!preg_match('/good_max|source_index|invalid_targets|\[0\]/',implode("\n",$lines)),"raw keys $lang");
     $file="$dir/$lang-page_seo.pdf";
-    pdfCheck(substr_count(pdfRead('pdfinfo -struct',$file),'H3')===86,"check headings $lang");
+    $tree=pdfRead('pdfinfo -struct-text',$file);
+    pdfCheck(substr_count($tree,'H3 (block)')===89,"check headings $lang");
+    foreach(['C11','C12','C19'] as $id){
+        pdfCheck(preg_match_all('~H3 \(block\)\s+"'.$id.' — ~u',$tree)===1,"$id heading $lang");
+    }
     pdfCheck(preg_match('/^Pages:\s+(\d+)/m',pdfRead('pdfinfo',$file),$match)&&$match[1]<=12,"compact SEO $lang");
 }
-echo "PASS nested labels, literal search terms, SEO page budget and 86 headings per language\n";
+echo "PASS nested labels, literal search terms, SEO page budget and 89 headings per language\n";
 $rec=['service'=>'page_seo','data_source'=>'USER_SUPPLIED_HTML'];
 foreach([0,99] as $amount){
     $cost=['status'=>'UNKNOWN_NOT_ZERO','currency'=>'EUR','amount'=>$amount,'source'=>'supplier'];
