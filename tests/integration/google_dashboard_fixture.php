@@ -15,6 +15,13 @@ try{
     $f->projects[]=$revoked;
     $db->prepare('INSERT INTO project_memberships(tenant_id,project_id,user_id,revoked_at) VALUES(?,?,?,UTC_TIMESTAMP())')
         ->execute([$f->tenant,$revoked,$f->user]);
+    $db->prepare('INSERT INTO projects(tenant_id,hostname,archived_at) VALUES(?,?,UTC_TIMESTAMP())')
+        ->execute([$f->tenant,'archived.example']);
+    $archived=(int)$db->lastInsertId();
+    $f->projects[]=$archived;
+    $db->prepare('INSERT INTO project_memberships(tenant_id,project_id,user_id) VALUES(?,?,?)')
+        ->execute([$f->tenant,$archived,$f->user]);
+    putenv('ARCHIVED_PROJECT='.$archived);
     session_start(Security::sessionOptions(false));
     $_SESSION=['tenant_id'=>$f->tenant,'user_id'=>$f->user,'authenticated_at'=>time(),
         'last_seen_at'=>time(),'credentials_version'=>1,'csrf'=>bin2hex(random_bytes(32))];

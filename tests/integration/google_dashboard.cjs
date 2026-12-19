@@ -121,6 +121,25 @@ const base='http://'+address, api=base+'/aivisiory/api/google/metrics';
     assert.ok((await deniedStart.text()).includes({en:'Cannot connect',ru:'Не удалось',ua:'Не вдалося'}[lang]));
    }
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'settings overflow');
+   // Without source the active project returns to resource settings without starting OAuth.
+   // An archived project must fail before redirect, even with valid membership and CSRF.
+   const archived=process.env.ARCHIVED_PROJECT;
+   assert.match(archived,/^[1-9][0-9]*$/);
+   const start=id=>page.request.post(base+'/aivisiory/google-connect',{
+    form:{csrf,project_id:id,lang},maxRedirects:0
+   });
+   const activeStart=await start(project);
+   assert.equal(activeStart.status(),303);
+   assert.ok(activeStart.headers().location.startsWith('/aivisiory/google-resources?project_id='+project+'&'));
+   const archivedStart=await start(archived);
+   assert.equal(archivedStart.status(),403);
+   assert.equal(archivedStart.headers().location,undefined);
+   const archivedPage=await page.goto(base+'/aivisiory/google-resources?lang='+lang+'&project_id='+archived);
+   assert.equal(archivedPage.status(),200);
+   const notice={en:'This project is archived',ru:'Проект в архиве',ua:'Проєкт в архіві'}[lang];
+   assert.ok((await page.locator('[role=status]').first().innerText()).includes(notice));
+   assert.equal(await page.locator('button[name=source]:disabled').count(),2);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'archive overflow');
    console.log('GOOGLE',engine,lang,width,'PASS');
    console.log('PASS dashboard',lang,width,'HTTP, keyboard, table, comparison, stale response, session');
   }
