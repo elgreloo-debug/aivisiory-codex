@@ -1,0 +1,162 @@
+P03	10000 visits and 10 sales = 0.1%	No traffic denominator is unknown
+P04	2 of 10 target terms matched = 20%	10 copies of one term count once
+P06	Two rivals list X2 fit, own list omits it	One alias in another language is inconclusive
+P08	No incoming internal links in complete graph	A partial crawl cannot prove isolation
+P09	2 of 100 visits labelled transactional	Unlabelled visits cannot be classified as informational
+P10	Answer quotes a dated rival source for price	Suggestion alone proves no citation
+P11	Page returns 200 and noindex	An empty title alone cannot block indexing
+P12	10000 revenue with 5% checkout loss	No order value means impact unknown
+P13	Three related pages lack a hub in supplied map	Unrelated URLs do not form a cluster
+P14	Matched landing page conversion falls 5% to 2%	Mixed campaigns need separate analysis
+P15	High-margin term ranks 12 with verified demand	Volume alone cannot establish value
+P16	Current page cites a superseded specification	An old evergreen definition needs no automatic rewrite
+P17	Observed competitors occupy a featured snippet	Schema markup does not guarantee a snippet
+P18	Buy button overflows at 320 px	Desktop screenshot cannot confirm mobile state
+P19	100 checkout starts and 40 orders give 60 losses	Events from separate cohorts cannot be subtracted
+P20	Rival omits warranty terms for the same model	Missing rival crawl is not a weakness
+A33	Inspection export says indexed for canonical URL	Sitemap membership alone is insufficient
+B07	How to install asks for instructions	Buy installation service requests a transaction
+B08	Brief requires voltage and capacity and both appear	Repeated voltage misses capacity
+B09	Exact paragraph matches identified source	Same short product name is inconclusive
+B21	Guide compares filters for the specified X2	Boilerplate mentions X2 only in footer
+B23	Manual and article agree on 12 V	Manual specifies 24 V for another variant
+B24	Price query leads to current offer and terms	History article with price keyword misses intent
+B27	Own terms A and B vs rival B and C gives C	Case-folded duplicate b adds no gap
+B28	Hub links to two related guides and both link back	Similar titles do not prove graph links
+B29	Brief lists two brands and both are named	One brand named twice covers only one
+B30	Original measured charge time with test method	Paraphrasing a rival adds no measurement
+B31	Guide gives compatible parts and fitting steps	Generic benefits omit the requested steps
+B32	Body answers battery life for exact model	Matching query only in navigation is weak evidence
+C10	Equivalent AVIF saves 60 KB over 100 KB JPEG	Smaller image with unreadable text fails quality
+C14	Edge response carries a verified cache hit record	DNS alias alone does not confirm a hit
+C17	Phone lab trace shows LCP 3700 ms	Desktop trace cannot populate mobile field data
+C18	Desktop field p75 2100 ms	One lab sample cannot establish field p75
+C21	One 120 ms main-thread task contributes 70 ms blocking	Two 40 ms tasks contribute zero
+C22	Lab 20 50 90 100 gives p75 90 ms	Single field sample 5 must stay separate
+G02	Bot rules allow search and page is indexable	Training bot access alone proves no search eligibility
+G03	Dated AI Overview links the exact URL	Organic result outside Overview is excluded
+G04	AI Mode response contains domain citation	Standard search tab is a different surface
+G05	Saved ChatGPT answer cites target domain	A user prompt naming it is not an answer
+G06	Perplexity source list includes canonical page	Lookalike domain is excluded
+G07	Copilot reference links to target page	A Bing organic result cannot substitute
+G08	Answer addresses both specified constraints	Unrelated sponsored passage misses question
+G10	Claim matches identified dated source	Citation contradicts stated price
+G11	Manufacturer manual documents test conditions	Unattributed repost has no traceable origin
+G12	Original experiment supplies a new result	Copied table supplies no new information
+G13	Price and availability both answered	Price alone leaves stock unanswered
+G17	Expert sources cover all supplied subtopics	Page count alone cannot prove authority
+G19	Two sessions have a verified AI referral host	Direct traffic is not automatically AI traffic
+G22	8 distinct prompts tested out of 10 = 80%	One prompt repeated eight times covers one
+G23	Three of five eligible answers cite a rival	Two citations within one answer count once
+G24	Brand appears in generated text	Brand in prompt only is excluded
+G25	Assistant explicitly recommends the product	A warning against the product is not a recommendation
+G26	Inline reference supports the specific claim	Link points to unrelated category
+G28	Four of six prompts receive substantive replies	Timeout is not a negative answer
+G29	Same business ID and address across answers	Shared brand name in another country needs disambiguation
+G30	Typed Product includes name image and description	Valid JSON with an empty image requires review
+H01	Lead states who benefits and what problem is solved	Generic slogan has no concrete benefit
+H03	Button says Download PDF	Button labelled More gives no destination
+H04	At 360x800 key offer is visible before scrolling	Offscreen text in DOM is not visible evidence
+H06	Verified registry link matches seller	Unlinked badge does not establish trust
+H07	Total 120 includes 20 tax and delivery	Unspecified recurring fee obscures price
+H08	5 orders per 100 mobile visits = 5%	Mixed-device visits cannot yield mobile rate
+H09	Guest order can be reviewed before payment	Unexplained redirect loses cart
+H12	Rejected file identifies the reason and preserves form	Success message on HTTP 500 is invalid
+H13	Two products have separate images and descriptions	Image on first item cannot fill second
+H14	Review is connected to verified purchase	Anonymous star icon is not a purchase
+H15	Returns policy explains deadline and exclusions	FAQ heading alone answers nothing
+H17	Randomized variant and one predefined outcome	Before and after traffic is not randomized
+H19	One cohort has 100 views 30 carts 10 purchases	Purchase before checkout requires review
+H20	15 qualified actions from 300 landings = 5%	Page views alone do not measure outcomes
+H21	Same visit flows from guide to order	Mixing user identities creates false path
+H22	80 form starts 50 completions gives 30 abandoned	Unfinished observation window is censored
+H23	Required second login blocks payment	Optional account creation is not a forced step
+H24	One order ID maps to one purchase event	Retry with same ID must not double count
+H26	8 leads per 200 visits = 4%	Zero visits gives no rate
+H28	Three orders totalling 150 USD give 50 USD average	Mixed currencies need an exchange rate
+H29	40 carts and 30 checkouts = 25% drop	No carts means undefined drop
+H30	12 of 30 reviewed leads qualified = 40%	Pending leads cannot be silently rejected
+H32	Revenue 100 minus all costs 70 gives 30	Revenue alone does not establish profit
+I08	Modal closes with Escape and restores focus	Invisible overlay traps clicks
+I09	Reserved image slot holds text in place	Screenshot alone cannot measure CLS
+I10	Alert announces invalid date and field	Color alone does not identify cause
+I11	20 of 50 sessions match defined engagement criteria	Missing criteria prevents rate calculation
+I12	Visit reaches 75% once on long page	Repeated scroll events must not multiply visits
+I13	10 distinct CTA activations from 100 exposures	Impressions do not count as activations
+I14	Same consented visitor returns next day	Two events in one visit are not a return
+I15	Ordered events show home to guide to cart	Events without timestamps have unknown order
+I16	320 px form is operable without lateral scroll	Viewport tag alone cannot establish usability
+I17	Five failed submits before completion	Deliberate comparison clicks are ambiguous
+I18	Named navigation controls explain destination	Three unlabeled icons need review
+J01	How to measure an opening asks for guidance	Order a measuring service is transactional
+J02	Compare X2 and X3 expresses evaluation	Download X2 manual is informational
+J03	Buy X2 now signals purchase	X2 history is informational
+J04	Acme customer login seeks known destination	Login software comparison seeks alternatives
+J05	Repair near Lviv targets a location	Generic repair tutorial has no local modifier
+J06	Two unique hosts rank in same dated SERP	Two URLs on one host are one domain
+J07	One missing phrase on two rival pages is shared	Duplicate phrase on one page is not shared
+J08	07 and 7 are distinct query strings	Repeated 07 adds no extra gap
+J09	Two rival guides cover installation omitted by own map	Missing synonym is not necessarily missing topic
+J10	Rival appears at organic position 4	Ad placement is not organic position
+J11	Rival includes model-specific tests with dates	Word count alone cannot prove quality
+J12	Rival has one H1 and grouped H2 headings	Footer links are not headings
+J13	Two referring domains for competitor	Multiple backlinks on one domain count once per host
+J14	Local pack present on captured query	Business markup alone is not a local pack
+J16	Two annual series show repeated winter peaks	One spike cannot establish seasonality
+J17	Query asks for bulk price and delivery	High volume alone is not commercial relevance
+J19	Relevant term at 11 with measurable impressions	Missing ranking data is not rank 0
+K09	Matched periods show higher CTR for revised title	Rank shift confounds title effect
+K10	Shown snippet matches revised description	Meta text alone cannot confirm displayed snippet
+K11	Search appearance reports product result	Valid markup alone cannot establish visibility
+K12	Dated SERP contains image carousel	Image tag cannot prove carousel presence
+K13	Impressions split by supplied appearance type	Overlapping groups cannot be summed blindly
+K14	Recorded Overview mentions target brand	Unsupported locale yields unknown presence
+K15	20 of 1000 to 10 of 1000 loses 1 percentage point	Clicks alone cannot establish CTR
+K16	Average position 3 to 8 deteriorates by 5	Position 8 to 3 is improvement
+K17	Matched annual search volume falls from 500 to 400	Site traffic alone cannot measure market demand
+K18	High impressions and weak CTR at stable rank	No impressions provides no snippet evidence
+N01	Confirmed profile ID belongs to location	Map embed alone is not verified ownership
+N02	Service area matches supplied city	Footer city list alone is insufficient
+N03	Phone matches after country code normalization	Different branch needs its own comparison
+N04	PostalAddress includes a city	Empty object gives no address
+N05	Mo-Fr 09:30-17:30 is parseable	Monday 28:00 is invalid
+N06	Store category given as schema URL	Placeholder question marks are invalid
+N07	Dated review matches branch ID	Another branch cannot supply local reviews
+N08	Branch page includes pickup address and hours	City name substitution alone lacks local evidence
+N09	Query and SERP both refer to Kyiv	Language alone cannot identify region
+N12	Offer with EUR has a recognized code	ZZZ is not a supported currency
+N13	Delivery terms specify the region	Translated navigation alone is inconclusive
+N14	Translation preserves model and tax rate	Dropped negation reverses return policy
+O01	Search Console rows include property query and date	Other property must be rejected
+O02	GA4 sessions are scoped to property and time zone	Event counts are not sessions
+O03	Successful PSI response includes strategy and score	Quota error is not score zero
+O04	SERP import includes location language and device	Task accepted is not task completed
+O05	Backlink row binds source and target	Unrelated target must not contaminate project
+O06	Prompt answer engine and date are recorded	Simulated answer is not live monitoring
+O07	CRM lead joins via stable campaign identifier	Shared name is insufficient to join records
+O08	Refund-adjusted order is counted once	Duplicate transaction inflates attributed revenue
+O09	One configured signup event per completed account	Button click alone cannot confirm signup
+O10	Recognized paid campaign has explicit medium	Unknown referrer stays unknown
+O12	Event includes type time and deduplication key	Same key on retry must not count twice
+O14	Two complete equal windows use same time zone	Partial current week is not comparable
+O15	Snapshot age 59 s within declared 60 s limit	Future capture time is invalid
+O16	Independent control total matches imported rows	Two missing rows require review
+O17	Completed authorized endpoint returns expected schema	HTTP 429 indicates unavailable data
+O18	Explicit zero remains zero	Missing field must remain null
+D01	First-hand test shows setup and measurements	Restated vendor claims do not prove experience
+D02	Author qualification matches medical topic	Unrelated credential is insufficient
+D03	Independent professional body references author	Self-description alone does not prove authority
+D04	Published correction names source and date	Untraceable guarantee needs review
+D10	Primary report identifies method and sample	Anonymous screenshot lacks provenance
+D11	Model number matches the dated specification	Variant mismatch invalidates comparison
+D13	Case shows baseline change period and result	Hypothetical example cannot be called a real case
+D14	Attributed testimonial has documented consent	Stock portrait is not customer verification
+D15	Rating count and distribution agree	One review copied twice overstates count
+D16	Publisher and responsible editor identified	Copyright year alone does not establish ownership
+D17	Review policy explains corrections and dates	Last updated label without history is weak evidence
+D19	Independent sources identify same entity	Namesake review is not attributable
+D20	Legal seller matches checkout and return address	Unverified trust badge cannot replace terms
+D21	Discount calculation uses disclosed reference price	Guaranteed first position lacks support
+M11	SKU and variant match USD 12.00 export	Price from another variant is rejected
+M18	SKU and warehouse match dated InStock row	Same SKU at another warehouse is insufficient
+M22	One visit reaches all stages with unique order	Duplicate purchase must not inflate totals

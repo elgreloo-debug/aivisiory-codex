@@ -5,8 +5,18 @@ if (PHP_SAPI !== 'cli') exit(77);
 chdir(dirname(__DIR__));
 umask(0077);
 $profile = $argv[1] ?? '';
-if (!in_array($profile, ['rules','pdf','services','ui','chromium','firefox','webkit','report'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php rules|pdf|services|ui|chromium|firefox|webkit|report\n");
+$batch=in_array($profile,['batch10-firefox','batch10-webkit','batch10-chromium'],true);
+if ($batch) {
+    $target=realpath($argv[2]??'.');
+    if (!$target || !chdir($target) || !is_file('tests/support/Batch10.php')) {
+        fwrite(STDERR,"Expected a trusted batch10 worktree\n");
+        exit(64);
+    }
+}
+$extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
+if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
+if (!$batch && !$extended && !in_array($profile, ['rules','pdf','services','drafts','recovery','ui','chromium','firefox','webkit','report'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php rules|pdf|services|drafts|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -68,7 +78,7 @@ function disposableMysql(string $dir, &$server): void {
     launchLocal(['php','scripts/migrate.php','--apply'], "$dir/migrate.log");
 }
 
-function browserLocal(string $engine, string $dir, &$web): void {
+function browserLocal(string $engine, string $dir, &$web, bool $batch=false, string $suite=""): void {
     $address='127.0.0.1:8123';
     putenv("DASHBOARD_ADDRESS=$address");
     putenv("UI_ENGINE=$engine");
@@ -82,12 +92,44 @@ function browserLocal(string $engine, string $dir, &$web): void {
         if ($s) { fclose($s); break; }
     }
     if (!$s || !proc_get_status($web)['running']) throw new RuntimeException('Local server unavailable');
-    foreach (['six33'=>9,'pair33'=>48] as $test=>$expected) {
+    putenv($batch?'BATCH10=1':'BATCH10');
+    putenv('LOCAL_SUITE');
+    if ($suite!=='') {
+        putenv("LOCAL_SUITE=$suite");
+        $out="$dir/$suite.log";
+        launchLocal(['timeout','900s',...$php,'tests/integration/locale_fixture.php'],$out);
+        $lines=file($out,FILE_IGNORE_NEW_LINES);
+        if (!preg_grep("/^BROWSER $engine /",$lines)) throw new RuntimeException("Wrong engine in $out");
+        foreach (['en','ru','ua'] as $lang) {
+            if (in_array($suite,['journey','iphone'],true)) {
+                foreach (['verify','reset'] as $type) foreach ([320,1024] as $width)
+                    if (!in_array("MAIL $lang $type $width PASS",$lines,true)) throw new RuntimeException("Missing mail check in $out");
+                foreach (['backlinks','decline_detection'] as $service)
+                    if (!in_array("JOURNEY $lang $service PASS",$lines,true)) throw new RuntimeException("Missing journey in $out");
+            } else {
+                if (!in_array('VIOLATIONS 0',$lines,true) || !preg_grep("/^FEEDBACK $lang .* PASS$/D",$lines))
+                    throw new RuntimeException("Incomplete coverage in $out");
+                foreach ([360,1280] as $width) {
+                    $states=preg_grep("/^AUDIT .+ $lang $width [0-9]+ 0$/D",$lines);
+                    if (count(array_unique($states))<46) throw new RuntimeException("Missing $lang $width states in $out");
+                }
+            }
+        }
+        return;
+    }
+    foreach (($batch?['pair33'=>24]:['six33'=>9,'pair33'=>48]) as $test=>$expected) {
         $out="$dir/$test.log";
         launchLocal(['timeout','900s',...$php,"tests/integration/$test.php"],$out);
         $prefix=$test==='six33'?'SIX':'PAIR';
         $rows=file($out,FILE_IGNORE_NEW_LINES);
         $passes=preg_grep("/^$prefix (en|ru|ua) .+ PASS$/D",$rows);
+        if ($batch) {
+            require_once getcwd().'/tests/support/Batch10.php';
+            foreach (['en','ru','ua'] as $lang) foreach (batchCases() as $name=>$data) {
+                $ids=implode(',',batchIds()[explode('/',$name)[0]]);
+                if (!in_array("PAIR $lang $name $ids PASS",$passes,true)) throw new RuntimeException("Missing $lang $name");
+            }
+        }
         if (count(array_unique($passes))!==$expected || !preg_grep("/^BROWSER $engine /",$rows))
             throw new RuntimeException("Incomplete browser results in $out");
     }
@@ -126,7 +168,25 @@ try {
         }
     } else {
         disposableMysql($dir,$server);
-        if ($profile==='services') {
+        if ($profile==='recovery') {
+            putenv('AIVISIORY_RATE_SECRET='.bin2hex(random_bytes(32)));
+            foreach (['backlink_recovery','decline_recovery','decline_comparison_20261113'] as $test)
+                launchLocal(['php','-d','zend.assertions=1','-d','assert.exception=1',"tests/integration/$test.php"],$log);
+        } elseif ($profile==='drafts') {
+            foreach (['blog_package_20261112','blog_related_contract_20261112','blog_seo_import_20261112'] as $test)
+                launchLocal(['php','-d','zend.assertions=1','-d','assert.exception=1',"tests/integration/$test.php"],$log);
+            foreach (['seed_18_drafts','topic_drafts'] as $source) foreach (['inserted','updated'] as $action) {
+                $result="$dir/$source-$action.json";
+                launchLocal(['php','scripts/seed_blog_drafts.php','--file',"content/blog/$source.json"],$result);
+                if ((json_decode(explode(";",file_get_contents($result),2)[0],true,32,JSON_THROW_ON_ERROR)[$action]??0)!==18)
+                    throw new RuntimeException("Unexpected import $action");
+            }
+            $web=launchLocal(['php','-S','127.0.0.1:8123','-t','public','public/router.php'],"$dir/http.log",true);
+            usleep(300000);
+            if (!proc_get_status($web)['running']) throw new RuntimeException('Local HTTP unavailable');
+            launchLocal(['php','tests/blog_workbook.php'],$log);
+            launchLocal(['php','scripts/blog_readiness.php','--http','--strict'],"$dir/blog.json");
+        } elseif ($profile==='services') {
             $yaml=file_get_contents('.github/workflows/services32.yml');
             $marker="          php tests/service_cases32.php";
             if (!str_contains($yaml,$marker)) throw new RuntimeException('Check services workflow');
@@ -149,7 +209,8 @@ try {
             runLocalTests(['tests/snapshot_batch.php --mysql','tests/decline_display_precision_20261117.php',
                 'tests/decline_content_daily_oracles.php','tests/locale_inventory.php',
                 'tests/diagnostic_report_v272.php','tests/service_calculations32.php'],$log);
-        } else browserLocal($profile,$dir,$web);
+        } elseif ($extended) browserLocal($parts[2],$dir,$web,false,$parts[1]);
+        else browserLocal($batch?substr($profile,8):$profile,$dir,$web,$batch);
     }
     $status=0;
 } catch (Throwable $e) {

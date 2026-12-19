@@ -18,6 +18,10 @@ try{
     putenv('SID='.session_id());
     session_write_close();
     putenv('PROJECT='.$f->projects[0]);
+    if (in_array(getenv('LOCAL_SUITE'),['journey','iphone'],true)) {
+        require __DIR__."/local_journey.php";
+        return;
+    }
     passthru('node tests/integration/locale_access.cjs',$exit);
     if($exit!==0)throw new RuntimeException('browser checks');
     passthru('node tests/integration/import_feedback.cjs',$exit);
