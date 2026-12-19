@@ -13,7 +13,7 @@ try{
     require_once __DIR__."/../support/Brief33.php";
     require_once __DIR__."/../support/Navigation33.php";
     require_once __DIR__."/../support/Cluster33.php";
-    putenv("SEVEN33=".json_encode(seven33()+brief33()+navigation33()+cluster33(),JSON_THROW_ON_ERROR));
+    putenv("SEVEN33=".json_encode(getenv("CLUSTER33")==="1"?cluster33():seven33()+brief33()+navigation33(),JSON_THROW_ON_ERROR));
     $db->prepare("UPDATE projects SET hostname=? WHERE id=? AND tenant_id=?")->execute(["example.org",$f->projects[0],$f->tenant]);
     $url="https://example.org/page";
     $db->prepare("INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)")->execute([$f->tenant,$f->projects[0],$url,hash("sha256",$url,true)]);

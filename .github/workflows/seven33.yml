@@ -61,4 +61,5 @@ jobs:
           web=$!
           trap 'kill "$web" 2>/dev/null || true' EXIT
           curl --retry 5 --retry-connrefused -sS -o /dev/null "http://$DASHBOARD_ADDRESS/aivisiory/login"
+          CLUSTER33=1 timeout 420s php -d session.save_path="$sessions" tests/integration/seven33.php
           timeout 420s php -d session.save_path="$sessions" tests/integration/seven33.php
