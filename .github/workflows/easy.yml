@@ -88,10 +88,22 @@ jobs:
         run: |
           set -eu
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
+          command -v pdftotext || sudo apt-get install -y poppler-utils
+          export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
           export AIVISIORY_ENABLE_MOCK_WORKFLOW=YES
           failed=0
           for test in p0_role_refresh decline_recovery backlink_recovery comparison_calendar_20261122 dataset_comparison_20261105 decline_comparison_20261113 operator_query_v518 mock_operator_v517 blog_package_20261112 blog_related_contract_20261112 blog_seo_import_20261112; do
             echo "Running $test"
             php -d zend.assertions=1 -d assert.exception=1 "tests/integration/$test.php" || failed=1
+          done
+          php -S 127.0.0.1:8123 -t public public/router.php > "$RUNNER_TEMP/public.log" 2>&1 &
+          web=$!
+          trap 'kill "$web" 2>/dev/null || true' EXIT
+          curl --retry 5 --retry-connrefused -fsS -o /dev/null http://127.0.0.1:8123/aivisiory/en/features
+          php scripts/blog_readiness.php --http
+          for action in inserted updated; do
+            result=$(php scripts/seed_blog_drafts.php --file content/blog/topic_drafts.json)
+            echo "$result"
+            grep -Fq "\"$action\":18," <<< "$result"
           done
           exit "$failed"

@@ -1,0 +1,200 @@
+[
+    {
+        "slug": "seo-audit-tool-cost",
+        "locale": "en",
+        "title": "How to compare SEO audit tools on a fixed budget",
+        "meta_description": "Price two audit workflows for the same site, including repeat crawls, exports and time spent verifying findings.",
+        "body_html": "<section><h2>Define a billable unit</h2><p>For 8,000 pages crawled weekly, four full runs require 32,000 page visits. Rechecking 500 URLs after each release adds 2,000. Ask whether redirects and JavaScript rendering consume extra credits. Count one environment and one region in both quotes.</p><h3>What can change the winner?</h3><p>Consider fictional monthly quotes of €60 and €90. If the first requires two extra hours of manual export work at €25 per hour, it costs €110. The second saves €20 only if the included export really carries the URL, evidence and crawl date. In AIVisiory, inspect the page report for a known broken link before counting it as a useful finding.</p><h2>Verify the result</h2><ul><li>Run the same 20 URLs through each trial.</li><li>Record missed issues and false alarms separately.</li><li>Confirm the cost of one additional crawl in writing.</li></ul><a class=\"article-cta-primary\" href=\"/en/features\">Explore AIVisiory tools</a> <a href=\"/en/about\">About the platform</a></section>",
+        "translation_group": "seo-audit-tool-cost",
+        "source_version": "20261219-1",
+        "status": "draft",
+        "editorial_status": "draft"
+    },
+    {
+        "slug": "seo-audit-tool-cost",
+        "locale": "ru",
+        "title": "Как сравнить стоимость инструментов SEO-аудита",
+        "meta_description": "Рассчитайте цену проверки одного сайта с повторными обходами, экспортом и временем специалиста.",
+        "body_html": "<section><h2>Что списывается за один обход</h2><p>Четыре обхода по 8 000 страниц требуют 32 000 посещений. Если после каждого релиза перепроверять по 500 URL, за четыре релиза добавится ещё 2 000. Уточните, как учитываются редиректы и выполнение JavaScript. Сравнивайте одинаковые регионы и версии сайта.</p><h3>Когда дорогой тариф выгоднее?</h3><p>Возьмём условные цены 60 и 90 евро в месяц. Если при первом тарифе сотрудник два часа переносит данные вручную по ставке 25 евро в час, итог составит 110 евро. Экономия второго тарифа в 20 евро возможна, только если в выгрузке есть URL, основание замечания и дата проверки. В отчёте AIVisiory проверьте, можно ли воспроизвести пример с известной битой ссылкой.</p><h2>Проверка результата</h2><ul><li>Проверьте одни и те же 20 URL.</li><li>Раздельно посчитайте пропуски и ложные тревоги.</li><li>Попросите письменно подтвердить цену дополнительного обхода.</li></ul><a class=\"article-cta-primary\" href=\"/ru/features\">Инструменты AIVisiory</a> <a href=\"/ru/about\">О платформе</a></section>",
+        "translation_group": "seo-audit-tool-cost",
+        "source_version": "20261219-1",
+        "status": "draft",
+        "editorial_status": "draft"
+    },
+    {
+        "slug": "seo-audit-tool-cost",
+        "locale": "uk",
+        "title": "Як порівняти витрати на інструменти SEO-аудиту",
+        "meta_description": "Розрахуйте ціну перевірки сайту з повторними обходами, експортом і часом фахівця.",
+        "body_html": "<section><h2>За що списують кредити</h2><p>Чотири обходи по 8 000 сторінок потребують 32 000 відвідувань. Якщо після кожного з чотирьох релізів повторити перевірку 500 URL, додасться ще 2 000. Уточніть, як тарифікують переспрямування та виконання JavaScript. Порівнюйте ті самі регіони й версії сайту.</p><h3>Коли дорожчий тариф вигідніший?</h3><p>За умовних цін 60 і 90 євро на місяць врахуйте ручну роботу. Дві години перенесення даних за ставкою 25 євро піднімають першу ціну до 110. Другий тариф заощадить 20 євро, лише якщо експорт містить URL, підставу зауваження та дату перевірки. У звіті AIVisiory перевірте, чи можна відтворити приклад із відомим неробочим посиланням.</p><h2>Перевірка результату</h2><ul><li>Перевірте однакові 20 URL.</li><li>Окремо порахуйте пропуски й хибні спрацювання.</li><li>Отримайте письмове підтвердження ціни додаткового обходу.</li></ul><a class=\"article-cta-primary\" href=\"/ua/features\">Інструменти AIVisiory</a> <a href=\"/ua/about\">Про платформу</a></section>",
+        "translation_group": "seo-audit-tool-cost",
+        "source_version": "20261219-1",
+        "status": "draft",
+        "editorial_status": "draft"
+    },
+    {
+        "slug": "content-gap-analysis",
+        "locale": "en",
+        "title": "How to find missing search topics in your catalog",
+        "meta_description": "Map real queries to pages and decide when an existing page needs a better answer.",
+        "body_html": "<section><h2>Start with a customer question</h2><p>A shop sells filters but gets support questions about fit. Group “filter for X2” and “does X1 fit X2” separately. The first visitor wants a product and the second needs compatibility evidence. Export queries and landing pages for one country and device over 28 days.</p><h3>Does a missing query justify a new URL?</h3><p>Rare queries may be absent from Search Console. Check support logs and site search before inferring demand. Use AIVisiory page analysis to inspect the heading and visible compatibility text. If the product fits only X2, add a verified model table beside the selector. Create a guide only when the answer covers several products.</p><h2>Verify the result</h2><ul><li>Record the source of each model number.</li><li>Link compatible products from the table.</li><li>Compare qualified clicks and return requests after 28 days.</li></ul><a class=\"article-cta-primary\" href=\"/en/features\">Explore AIVisiory tools</a> <a href=\"/en/about\">About the platform</a></section>",
+        "translation_group": "content-gap-analysis",
+        "source_version": "20261219-1",
+        "status": "draft",
+        "editorial_status": "draft"
+    },
+    {
+        "slug": "content-gap-analysis",
+        "locale": "ru",
+        "title": "Как найти пробелы в содержании каталога по запросам клиентов",
+        "meta_description": "Сопоставьте вопросы покупателей со страницами и решите, когда достаточно дополнить карточку товара.",
+        "body_html": "<section><h2>Начните с вопроса в поддержку</h2><p>Магазин продаёт фильтры. Запрос «фильтр для X2» ведёт к покупке, а «подходит ли X1 к X2» требует доказательства совместимости. Разделите их. Выгрузите запросы и посадочные страницы за 28 дней для одной страны и одного типа устройства.</p><h3>Нужна ли страница для отсутствующего запроса?</h3><p>Редкие фразы могут отсутствовать в Search Console. Сверьте их с поиском по сайту и обращениями в поддержку. Через анализ страницы в AIVisiory проверьте заголовок и текст о совместимости. Если фильтр подходит только к X2, рядом с выбором модели укажите таблицу из документации производителя. Отдельное руководство полезно для выбора между несколькими товарами.</p><h2>Проверка результата</h2><ul><li>Сохраните источник для каждого номера модели.</li><li>Свяжите строки таблицы с подходящими товарами.</li><li>Через 28 дней сравните целевые переходы и обращения о возврате.</li></ul><a class=\"article-cta-primary\" href=\"/ru/features\">Инструменты AIVisiory</a> <a href=\"/ru/about\">О платформе</a></section>",
+        "translation_group": "content-gap-analysis",
+        "source_version": "20261219-1",
+        "status": "draft",
+        "editorial_status": "draft"
+    },
+    {
+        "slug": "content-gap-analysis",
+        "locale": "uk",
+        "title": "Як знайти прогалини в описах каталогу за запитами покупців",
+        "meta_description": "Зіставте питання клієнтів зі сторінками й вирішіть, коли досить доповнити картку товару.",
+        "body_html": "<section><h2>Почніть зі звернення до підтримки</h2><p>Магазин продає фільтри. Запит «фільтр для X2» веде до купівлі, а «чи підходить X1 до X2» вимагає доказів сумісності. Розділіть ці групи. Вивантажте запити та цільові сторінки за 28 днів для однієї країни й одного типу пристрою.</p><h3>Чи потрібна сторінка для відсутнього запиту?</h3><p>Рідкісні фрази можуть не з’являтися в Search Console. Звірте їх із пошуком на сайті та зверненнями до підтримки. В аналізі сторінки AIVisiory перевірте заголовок і текст про сумісність. Якщо фільтр підходить тільки до X2, поруч із вибором моделі додайте таблицю з документації виробника. Окремий посібник доречний для вибору між кількома товарами.</p><h2>Перевірка результату</h2><ul><li>Збережіть джерело кожного номера моделі.</li><li>Додайте до таблиці посилання на сумісні товари.</li><li>Через 28 днів порівняйте цільові переходи та запити на повернення.</li></ul><a class=\"article-cta-primary\" href=\"/ua/features\">Інструменти AIVisiory</a> <a href=\"/ua/about\">Про платформу</a></section>",
+        "translation_group": "content-gap-analysis",
+        "source_version": "20261219-1",
+        "status": "draft",
+        "editorial_status": "draft"
+    },
+    {
+        "slug": "keyword-cannibalization",
+        "locale": "en",
+        "title": "When two pages compete for the same search query",
+        "meta_description": "Use weekly landing page changes and orders to distinguish harmful overlap from complementary pages.",
+        "body_html": "<section><h2>Trace the switch</h2><p>For “buy trail shoes”, a category earned 90 clicks and a guide 10 in week one. A week later the split was 30 and 55. Total clicks fell from 100 to 85. Check stock, device mix and demand before blaming the guide. Inspect both headings and internal anchors in AIVisiory.</p><h3>Should you redirect the guide?</h3><p>Keep it if it answers sizing questions. Link from sizing advice to the in-stock category and label that link clearly. Redirect only equivalent retired pages after checking inbound links and preserving unique material. A redirect to a different intent can lose valuable traffic.</p><h2>Verify the result</h2><ul><li>Save the original URLs and weekly totals.</li><li>Change one link pattern at a time.</li><li>Check orders and informational queries separately.</li></ul><a class=\"article-cta-primary\" href=\"/en/features\">Explore AIVisiory tools</a> <a href=\"/en/about\">About the platform</a></section>",
+        "translation_group": "keyword-cannibalization",
+        "source_version": "20261219-1",
+        "status": "draft",
+        "editorial_status": "draft"
+    },
+    {
+        "slug": "keyword-cannibalization",
+        "locale": "ru",
+        "title": "Как отличить конкуренцию страниц от полезного пересечения запросов",
+        "meta_description": "Проверьте смену посадочной страницы по неделям и заказы до объединения материалов.",
+        "body_html": "<section><h2>Проследите смену страницы</h2><p>По запросу «купить кроссовки для трейла» категория получила 90 кликов, а руководство 10. Через неделю распределение стало 30 и 55. Суммарные клики упали со 100 до 85. Проверьте остатки, спрос и состав устройств. В AIVisiory сравните заголовки и тексты внутренних ссылок обеих страниц.</p><h3>Перенаправлять ли руководство?</h3><p>Сохраните его, если оно объясняет подбор размера. Из инструкции дайте понятную ссылку на доступные модели. Постоянное перенаправление подходит для снятой с публикации равноценной копии после проверки входящих ссылок и переноса уникальных сведений. При разных целях поиска можно потерять полезный трафик.</p><h2>Проверка результата</h2><ul><li>Запишите исходные URL и недельные итоги.</li><li>Меняйте по одному шаблону ссылок.</li><li>Проверяйте заказы и информационные запросы отдельно.</li></ul><a class=\"article-cta-primary\" href=\"/ru/features\">Инструменты AIVisiory</a> <a href=\"/ru/about\">О платформе</a></section>",
+        "translation_group": "keyword-cannibalization",
+        "source_version": "20261219-1",
+        "status": "draft",
+        "editorial_status": "draft"
+    },
+    {
+        "slug": "keyword-cannibalization",
+        "locale": "uk",
+        "title": "Як відрізнити конкуренцію сторінок від корисного перетину запитів",
+        "meta_description": "Перевірте зміну цільової сторінки за тижнями та замовлення до об’єднання матеріалів.",
+        "body_html": "<section><h2>Простежте зміну сторінки</h2><p>За запитом «купити кросівки для трейлу» категорія отримала 90 кліків, а посібник 10. За тиждень розподіл став 30 і 55. Загальна кількість кліків знизилася зі 100 до 85. Перевірте запаси, попит і склад пристроїв. В AIVisiory зіставте заголовки та тексти внутрішніх посилань обох сторінок.</p><h3>Чи варто переспрямовувати посібник?</h3><p>Збережіть його, якщо він пояснює вибір розміру. З інструкції дайте зрозуміле посилання на доступні моделі. Постійне переспрямування доречне для знятої з публікації рівноцінної копії після перевірки вхідних посилань і перенесення унікальних даних. Різні цілі пошуку створюють ризик втрати цінного трафіку.</p><h2>Перевірка результату</h2><ul><li>Запишіть початкові URL і тижневі підсумки.</li><li>Змінюйте по одному шаблону посилань.</li><li>Перевіряйте замовлення та інформаційні запити окремо.</li></ul><a class=\"article-cta-primary\" href=\"/ua/features\">Інструменти AIVisiory</a> <a href=\"/ua/about\">Про платформу</a></section>",
+        "translation_group": "keyword-cannibalization",
+        "source_version": "20261219-1",
+        "status": "draft",
+        "editorial_status": "draft"
+    },
+    {
+        "slug": "ai-seo-tool-limits",
+        "locale": "en",
+        "title": "How to verify an AI SEO recommendation before publishing",
+        "meta_description": "Check a suggested title against stock, delivery rules and the evidence available in a page report.",
+        "body_html": "<section><h2>Separate a suggested claim from its source</h2><p>An assistant adds “free next-day delivery” to a title. The shipping table actually promises free delivery over €80 in two cities and excludes weekends. Find the source sentence and region, then compare the proposed wording with the title shown in AIVisiory. Remove unsupported promises.</p><h3>Can you automate approval?</h3><p>A script can flag a missing title or a changed price. It cannot confirm warehouse capacity from the page alone. Ask the shipping owner to approve conditions and record an expiry date. Test one category first and save the old title so the change can be reversed.</p><h2>Verify the result</h2><ul><li>Remove customer details before sharing examples.</li><li>Attach evidence for each price or deadline.</li><li>Review cancellations alongside organic clicks.</li></ul><a class=\"article-cta-primary\" href=\"/en/features\">Explore AIVisiory tools</a> <a href=\"/en/about\">About the platform</a></section>",
+        "translation_group": "ai-seo-tool-limits",
+        "source_version": "20261219-1",
+        "status": "draft",
+        "editorial_status": "draft"
+    },
+    {
+        "slug": "ai-seo-tool-limits",
+        "locale": "ru",
+        "title": "Как проверить SEO-рекомендацию ИИ перед публикацией",
+        "meta_description": "Сверьте предложенный заголовок с наличием, правилами доставки и данными отчёта страницы.",
+        "body_html": "<section><h2>Отделите обещание от его источника</h2><p>Помощник добавил в заголовок «бесплатная доставка завтра». По условиям магазина доставка бесплатна при заказе от 80 евро в двух городах и недоступна в выходные. Найдите исходную формулировку и регион. Сравните предложение с заголовком в отчёте AIVisiory и уберите неподтверждённые обещания.</p><h3>Можно ли автоматизировать согласование?</h3><p>Программа может выявить пустой заголовок или изменение цены. По одной странице нельзя подтвердить загрузку склада. Попросите ответственного за доставку проверить условия и укажите срок их действия. Начните с одной категории и сохраните прежний заголовок для отката.</p><h2>Проверка результата</h2><ul><li>Уберите данные покупателей из примеров.</li><li>Подкрепите каждую цену и срок источником.</li><li>Сопоставьте отмены заказов с переходами из поиска.</li></ul><a class=\"article-cta-primary\" href=\"/ru/features\">Инструменты AIVisiory</a> <a href=\"/ru/about\">О платформе</a></section>",
+        "translation_group": "ai-seo-tool-limits",
+        "source_version": "20261219-1",
+        "status": "draft",
+        "editorial_status": "draft"
+    },
+    {
+        "slug": "ai-seo-tool-limits",
+        "locale": "uk",
+        "title": "Як перевірити SEO-рекомендацію ШІ перед публікацією",
+        "meta_description": "Звірте запропонований заголовок із наявністю, правилами доставки й даними звіту сторінки.",
+        "body_html": "<section><h2>Відокремте обіцянку від її джерела</h2><p>Помічник додав до заголовка «безкоштовна доставка завтра». За правилами магазину доставка безкоштовна для замовлень від 80 євро у двох містах і недоступна у вихідні. Знайдіть початкове формулювання й регіон. Порівняйте пропозицію із заголовком у звіті AIVisiory та приберіть непідтверджені обіцянки.</p><h3>Чи можна автоматизувати погодження?</h3><p>Програма може виявити порожній заголовок або зміну ціни. За однією сторінкою неможливо підтвердити завантаженість складу. Попросіть відповідального за доставку перевірити умови й зазначте термін їх дії. Почніть з однієї категорії та збережіть старий заголовок для відновлення.</p><h2>Перевірка результату</h2><ul><li>Вилучіть дані покупців із прикладів.</li><li>Підкріпіть кожну ціну й термін джерелом.</li><li>Зіставте скасування замовлень із переходами з пошуку.</li></ul><a class=\"article-cta-primary\" href=\"/ua/features\">Інструменти AIVisiory</a> <a href=\"/ua/about\">Про платформу</a></section>",
+        "translation_group": "ai-seo-tool-limits",
+        "source_version": "20261219-1",
+        "status": "draft",
+        "editorial_status": "draft"
+    },
+    {
+        "slug": "seo-audit-checklist",
+        "locale": "en",
+        "title": "SEO audit checklist with 50 practical checks",
+        "meta_description": "Record one URL, expected result and observation for each check. Mark unavailable evidence explicitly.",
+        "body_html": "<section><h2>Sample by template</h2><p>Choose a category, product and article. If a discontinued product returns 200, check whether the page still offers a useful manual or alternatives before requesting removal.</p><h3>Checks</h3><ol><li>Check HTTP to HTTPS redirects</li><li>Compare www and bare host</li><li>Trace redirect chains</li><li>Request a nonexistent URL</li><li>Check expired product responses</li><li>Inspect robots.txt for the target path</li><li>Look for noindex in the HTML</li><li>Read the X-Robots-Tag header</li><li>Request the sitemap</li><li>Compare sitemap URLs with canonical URLs</li><li>Check each canonical target returns 200</li><li>Test sorting parameters</li><li>Follow the next category page</li><li>Compare trailing slash variants</li><li>Verify reciprocal hreflang links</li><li>Check the document language</li><li>Read the search title</li><li>Find duplicate titles</li><li>Match the description to the offer</li><li>Check the main heading</li><li>Inspect subheading order</li><li>Locate the answer to the main question</li><li>Verify cited statistics</li><li>Check for expired offers</li><li>Review image alternatives</li><li>Compare mobile and desktop text</li><li>Open the page without JavaScript</li><li>Validate structured data syntax</li><li>Compare marked prices to visible prices</li><li>Check stock data consistency</li><li>Find broken internal links</li><li>Follow breadcrumb links</li><li>Count clicks from the home page</li><li>List pages without incoming links</li><li>Read anchors out of context</li><li>Check links in the mobile menu</li><li>Inspect blocked stylesheets</li><li>Identify the largest visible element</li><li>Watch layout shifts during loading</li><li>Measure interaction latency</li><li>Inspect mobile image sizes</li><li>Check field data availability</li><li>Test keyboard navigation</li><li>Check the primary button target</li><li>Trigger an invalid form submission</li><li>Verify test conversion event count</li><li>Check consent settings before tracking</li><li>Compare equivalent search periods</li><li>Assign each confirmed defect</li><li>Repeat the failing request after release</li></ol><a class=\"article-cta-primary\" href=\"/en/features/seo-page-analysis\">Inspect a page in AIVisiory</a> <a href=\"/en/about\">About the platform</a></section>",
+        "translation_group": "seo-audit-checklist",
+        "source_version": "20261219-1",
+        "status": "draft",
+        "editorial_status": "draft"
+    },
+    {
+        "slug": "internal-linking-strategy",
+        "locale": "en",
+        "title": "Plan internal links from guides to products",
+        "meta_description": "Identify a missing route, test a contextual link and measure useful visits.",
+        "body_html": "<section><h2>Map the next decision</h2><p>A reader who measured a 60 cm opening needs a list of suitable appliances. Link the final measurement step to a stable category with verified dimensions. Avoid a temporary filter URL tied to a session.</p><h3>How will you verify the link?</h3><ul><li>Open the target signed out on mobile.</li><li>Verify the language and clearance requirements.</li><li>Compare orders per 100 guide visits before and after the change.</li></ul><a class=\"article-cta-primary\" href=\"/en/features/seo-page-analysis\">Inspect a page in AIVisiory</a> <a href=\"/en/about\">About the platform</a></section>",
+        "translation_group": "internal-linking-strategy",
+        "source_version": "20261219-1",
+        "status": "draft",
+        "editorial_status": "draft"
+    },
+    {
+        "slug": "seo-audit-checklist",
+        "locale": "ru",
+        "title": "Чек-лист SEO-аудита из 50 проверок",
+        "meta_description": "Для каждой проверки запишите адрес, ожидание и результат. Отдельно отметьте недоступные данные.",
+        "body_html": "<section><h2>Выборка по шаблонам</h2><p>Возьмите категорию, товар и статью. Если снятый товар отвечает кодом 200, перед удалением проверьте, есть ли полезная инструкция или аналоги.</p><h3>Проверки</h3><ol><li>Проверьте переход с HTTP на HTTPS</li><li>Сравните версии с www и без него</li><li>Проследите цепочки редиректов</li><li>Запросите несуществующий адрес</li><li>Проверьте ответ снятого товара</li><li>Сверьте путь с robots.txt</li><li>Найдите noindex в HTML</li><li>Прочитайте заголовок X-Robots-Tag</li><li>Загрузите карту сайта</li><li>Сверьте карту с каноническими адресами</li><li>Проверьте код 200 у цели canonical</li><li>Проверьте параметры сортировки</li><li>Откройте следующую страницу категории</li><li>Сравните варианты с конечным слешем</li><li>Проверьте обратные ссылки hreflang</li><li>Сверьте язык документа</li><li>Прочитайте title в выдаче</li><li>Найдите дубли title</li><li>Сравните описание с предложением</li><li>Проверьте основной заголовок</li><li>Проверьте порядок подзаголовков</li><li>Найдите ответ на главный вопрос</li><li>Сверьте статистику с источником</li><li>Найдите просроченные акции</li><li>Прочитайте описания изображений</li><li>Сравните текст на телефоне и компьютере</li><li>Откройте страницу без JavaScript</li><li>Проверьте синтаксис микроразметки</li><li>Сверьте цены в разметке и на экране</li><li>Сверьте данные об остатках</li><li>Найдите битые внутренние ссылки</li><li>Пройдите по навигационной цепочке</li><li>Посчитайте клики от главной</li><li>Найдите страницы без входящих ссылок</li><li>Прочитайте тексты ссылок вне контекста</li><li>Проверьте ссылки мобильного меню</li><li>Найдите заблокированные стили</li><li>Определите главный элемент загрузки LCP</li><li>Отследите сдвиги при загрузке</li><li>Замерьте задержку реакции</li><li>Сверьте размеры мобильных изображений</li><li>Проверьте наличие полевых данных</li><li>Пройдите путь с клавиатурой</li><li>Проверьте адрес основной кнопки</li><li>Отправьте форму с ошибкой на стенде</li><li>Сверьте число тестовых конверсий</li><li>Проверьте согласие до сбора данных</li><li>Сравните равные периоды поиска</li><li>Назначьте ответственного за каждый дефект</li><li>Повторите запрос после исправления</li></ol><a class=\"article-cta-primary\" href=\"/ru/features/seo-page-analysis\">Анализ страницы в AIVisiory</a> <a href=\"/ru/about\">О платформе</a></section>",
+        "translation_group": "seo-audit-checklist",
+        "source_version": "20261219-1",
+        "status": "draft",
+        "editorial_status": "draft"
+    },
+    {
+        "slug": "internal-linking-strategy",
+        "locale": "ru",
+        "title": "План внутренних ссылок от руководств к товарам",
+        "meta_description": "Найдите разрыв в пути покупателя, проверьте контекстную ссылку и измерьте полезные переходы.",
+        "body_html": "<section><h2>Определите следующий шаг</h2><p>Читатель измерил проём шириной 60 см. Из последнего шага инструкции дайте ссылку на постоянную подборку техники с проверенными габаритами. Временная ссылка фильтра с номером сессии может перестать работать.</p><h3>Как проверить ссылку?</h3><ul><li>Откройте цель на телефоне без входа.</li><li>Сверьте язык и монтажные зазоры.</li><li>Сравните заказы на 100 посещений инструкции до и после правки.</li></ul><a class=\"article-cta-primary\" href=\"/ru/features/seo-page-analysis\">Анализ страницы в AIVisiory</a> <a href=\"/ru/about\">О платформе</a></section>",
+        "translation_group": "internal-linking-strategy",
+        "source_version": "20261219-1",
+        "status": "draft",
+        "editorial_status": "draft"
+    },
+    {
+        "slug": "seo-audit-checklist",
+        "locale": "uk",
+        "title": "Контрольний список SEO-аудиту з 50 перевірок",
+        "meta_description": "Для кожної перевірки запишіть адресу, очікування й результат. Окремо позначте недоступні дані.",
+        "body_html": "<section><h2>Вибірка за шаблонами</h2><p>Виберіть категорію, товар і статтю. Якщо знятий товар відповідає кодом 200, перед видаленням перевірте наявність корисної інструкції чи аналогів.</p><h3>Перевірки</h3><ol><li>Перевірте перехід з HTTP на HTTPS</li><li>Зіставте версії з www та без нього</li><li>Простежте ланцюжки переспрямувань</li><li>Запитайте неіснуючу адресу</li><li>Перевірте відповідь для знятого товару</li><li>Звірте шлях із robots.txt</li><li>Знайдіть noindex у HTML</li><li>Прочитайте заголовок X-Robots-Tag</li><li>Завантажте мапу сайту</li><li>Звірте мапу з канонічними адресами</li><li>Перевірте код 200 у цілі canonical</li><li>Перевірте параметри сортування</li><li>Відкрийте наступну сторінку категорії</li><li>Зіставте варіанти з кінцевою косою рискою</li><li>Перевірте зворотні посилання hreflang</li><li>Звірте мову документа</li><li>Прочитайте title у видачі</li><li>Знайдіть дублікати title</li><li>Звірте опис із пропозицією</li><li>Перевірте головний заголовок</li><li>Перевірте порядок підзаголовків</li><li>Знайдіть відповідь на головне питання</li><li>Звірте статистику з джерелом</li><li>Знайдіть прострочені акції</li><li>Прочитайте описи зображень</li><li>Зіставте текст на телефоні й комп’ютері</li><li>Відкрийте сторінку без JavaScript</li><li>Перевірте синтаксис мікророзмітки</li><li>Звірте ціни в розмітці й на екрані</li><li>Звірте дані про залишки</li><li>Знайдіть неробочі внутрішні посилання</li><li>Пройдіть навігаційним ланцюжком</li><li>Порахуйте переходи з головної</li><li>Знайдіть сторінки без вхідних посилань</li><li>Прочитайте тексти посилань поза контекстом</li><li>Перевірте посилання мобільного меню</li><li>Знайдіть заблоковані стилі</li><li>Визначте головний елемент завантаження LCP</li><li>Простежте зміщення під час завантаження</li><li>Виміряйте затримку реакції</li><li>Звірте розміри мобільних зображень</li><li>Перевірте наявність польових даних</li><li>Пройдіть шлях клавіатурою</li><li>Перевірте адресу головної кнопки</li><li>Надішліть форму з помилкою на стенді</li><li>Звірте кількість тестових конверсій</li><li>Перевірте згоду до збору даних</li><li>Порівняйте рівні періоди пошуку</li><li>Призначте відповідального за кожен дефект</li><li>Повторіть запит після виправлення</li></ol><a class=\"article-cta-primary\" href=\"/ua/features/seo-page-analysis\">Аналіз сторінки в AIVisiory</a> <a href=\"/ua/about\">Про платформу</a></section>",
+        "translation_group": "seo-audit-checklist",
+        "source_version": "20261219-1",
+        "status": "draft",
+        "editorial_status": "draft"
+    },
+    {
+        "slug": "internal-linking-strategy",
+        "locale": "uk",
+        "title": "План внутрішніх посилань від посібників до товарів",
+        "meta_description": "Знайдіть розрив у шляху покупця, перевірте контекстне посилання й виміряйте корисні переходи.",
+        "body_html": "<section><h2>Визначте наступний крок</h2><p>Читач виміряв отвір завширшки 60 см. З останнього кроку інструкції дайте посилання на постійну добірку техніки з перевіреними розмірами. Тимчасове посилання фільтра з номером сесії може перестати працювати.</p><h3>Як перевірити посилання?</h3><ul><li>Відкрийте сторінку на телефоні без авторизації.</li><li>Звірте мову й монтажні проміжки.</li><li>Порівняйте замовлення на 100 відвідувань інструкції до й після зміни.</li></ul><a class=\"article-cta-primary\" href=\"/ua/features/seo-page-analysis\">Аналіз сторінки в AIVisiory</a> <a href=\"/ua/about\">Про платформу</a></section>",
+        "translation_group": "internal-linking-strategy",
+        "source_version": "20261219-1",
+        "status": "draft",
+        "editorial_status": "draft"
+    }
+]
