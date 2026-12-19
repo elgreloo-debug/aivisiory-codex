@@ -6,8 +6,8 @@ require_once __DIR__.'/AcceptanceBatch.php';
 umask(0077);
 $mode=$argv[1]??'core';
 $target=isset($argv[2])?realpath($argv[2]):false;
-if(!in_array($mode,['core','all'],true)||$argc>3||($mode==='core'&&$argc>2)){
-    fwrite(STDERR,"Usage: php scripts/offline_package.php core | all /trusted/batch10/worktree\n");
+if(!in_array($mode,['core','imports','all'],true)||$argc>3||($mode!=='all'&&$argc>2)){
+    fwrite(STDERR,"Usage: php scripts/offline_package.php core | imports | all /trusted/batch10/worktree\n");
     exit(64);
 }
 chdir(dirname(__DIR__));
@@ -21,11 +21,16 @@ $dir=sys_get_temp_dir().'/offline-'.bin2hex(random_bytes(8));
 if(!mkdir($dir,0700))exit(1);
 echo "LOCAL ONLY $sha logs $dir\n";
 $jobs=[];
-foreach(['tests/check_offline_plan.php','tests/recheck_acceptance.php','tests/locale_inventory.php','tests/local_language.php',
- 'verification/easy-20261219/mail.php','tests/factor_pairs.php','tests/eight33.php','tests/store_exports_local.php',
+$imports=['tests/ai_visibility_sample.php','tests/serp_fixture_scope.php','tests/provider_shapes.php',
+ 'tests/provider_response_normalizer_v155.php','tests/offline_pagespeed.php','tests/native_response_guard.php',
+ 'tests/native_manifest_precision_20261123.php','tests/order_snapshot.php','tests/funnel_analytics_local.php',
+ 'tests/sample_commands.php','tests/factor_pairs.php'];
+$core=['tests/check_offline_plan.php','tests/recheck_acceptance.php','tests/locale_inventory.php','tests/local_language.php',
+ 'verification/easy-20261219/mail.php','tests/eight33.php','tests/store_exports_local.php',
  'tests/comparison_windows.php','tests/pilot_window_boundary.php',
  'tests/backlink_chain.php','tests/test_blog.php','tests/blog_seo_20261112.php','tests/blog_workbook.php',
- 'scripts/blog_readiness.php','scripts/verify_launch_report.php'] as $path){
+ 'scripts/blog_readiness.php','scripts/verify_launch_report.php'];
+foreach($mode==='imports'?$imports:array_merge($imports,$core) as $path){
     $args=$path==='scripts/blog_readiness.php'?['--strict']:[];
     $jobs[basename($path,'.php')]=['timeout','240s',PHP_BINARY,$path,...$args];
 }
