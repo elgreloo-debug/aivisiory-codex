@@ -5,6 +5,7 @@ use AIVisiory\ServiceWorkbench\{Store,JobBridge};use AIVisiory\Finance\{MockWork
 if(getenv('AIVISIORY_DISPOSABLE_DB')!=='YES'||!str_contains((string)getenv('AIVISIORY_DSN'),'dbname=aivisiory_integration_test;'))exit(77);
 $proofPath=__DIR__.'/../../verification/v517/mock-operator.json';
 if(getenv('AIVISIORY_OPERATOR_CURRENT_PROOF')==='YES')$proofPath=__DIR__.'/../../verification/local-twelve-tasks-2026-11-16/operator.json';
+if(getenv('GITHUB_ACTIONS')==='true')$proofPath=getenv('RUNNER_TEMP').'/mock-operator-'.bin2hex(random_bytes(6)).'.json';
 if(file_exists($proofPath)||is_link($proofPath))throw new RuntimeException('NEW_PROOF_REQUIRED');
 $db=\AIVisiory\Infrastructure\Db::connect();$tag=bin2hex(random_bytes(8));$tenant=$user=$project=$wallet=0;$admins=[];$checks=[];
 function check517(string $name,bool $ok):void{global $checks;if(!$ok)throw new RuntimeException($name);$checks[]=$name;}

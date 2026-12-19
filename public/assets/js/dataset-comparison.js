@@ -15,7 +15,7 @@
  async function load(page=1){
   if(busy)return;busy=true;const origin=document.activeElement;
   const mayMoveFocus=()=>document.activeElement===origin||document.activeElement===document.body;
-  showMessage(t.loading);root.setAttribute('aria-busy','true');pdf.hidden=true;nav.replaceChildren();
+  showMessage(t.loading);root.setAttribute('aria-busy','true');pdf.hidden=true;pdf.removeAttribute("href");root.replaceChildren();nav.replaceChildren();
   const controls=[...form.querySelectorAll('input,select,button')];controls.forEach(n=>n.disabled=true);
   try{
    const p=new URLSearchParams(selection);p.set('comparison_page',String(page));
@@ -38,7 +38,19 @@
  function selectReports(){if(!list)return;for(const row of list.querySelectorAll('[data-row]')){const service=row.dataset.service;if(row.dataset.comparisonBound||!['gsc','gsc_queries','ga4','post_fix_impact','growth_opportunities','decline_detection'].includes(service))continue;row.dataset.comparisonBound='true';for(const side of ['baseline','current']){const button=add(row,'button',t[side]);button.type='button';button.setAttribute('aria-label',t[side]+' '+row.dataset.row);button.addEventListener('click',()=>{if(busy)return;const field=form.elements.namedItem('compare_'+side);field.value=row.dataset.row;if(['post_fix_impact','growth_opportunities','decline_detection'].includes(service)){form.elements.namedItem('group_by').value='__metrics';syncMode();}else if(form.elements.namedItem('group_by').value==='__metrics'){form.elements.namedItem('group_by').value=service==='ga4'?'channel':'query';syncMode();}field.dispatchEvent(new Event('input',{bubbles:true}));field.focus();});}}}
  selectReports();if(list)new MutationObserver(selectReports).observe(list,{childList:true,subtree:true});
  function syncMode(){const scalar=form.elements.namedItem('group_by').value==='__metrics';for(const key of ['query','url','device','country','channel'])form.elements.namedItem('filter_'+key).closest('label').hidden=scalar;document.getElementById('dataset-metric-filter').hidden=!scalar;}form.elements.namedItem('group_by').addEventListener('change',syncMode);syncMode();
- form.addEventListener('submit',event=>{event.preventDefault();selection=parameters();load();});
+ const current=form.elements.namedItem('compare_current'),hint=current.getAttribute('aria-describedby');
+ form.addEventListener('submit',event=>{
+  event.preventDefault();if(busy)return;
+  invalidate();selection=parameters();
+  if(Number(selection.get('compare_baseline'))===Number(selection.get('compare_current'))){
+   showMessage(({ru:'Выберите два разных отчёта.',uk:'Виберіть два різні звіти.'})[c.lang]||'Choose two different reports.',true);
+   current.setAttribute('aria-invalid','true');
+   current.setAttribute('aria-describedby',[(hint||''),message.id].join(' ').trim());current.focus();return;
+  }
+  load();
+ });
  // Editing makes the previous output explicitly stale; it cannot retain an old export link.
- const invalidate=()=>{if(!busy){pdf.hidden=true;nav.replaceChildren();root.replaceChildren();showMessage('');}};form.addEventListener('input',invalidate);form.addEventListener('change',invalidate);
+ const invalidate=()=>{if(!busy){current.removeAttribute('aria-invalid');
+ if(hint===null)current.removeAttribute('aria-describedby');else current.setAttribute('aria-describedby',hint);
+ pdf.hidden=true;pdf.removeAttribute('href');nav.replaceChildren();root.replaceChildren();showMessage('');}};form.addEventListener('input',invalidate);form.addEventListener('change',invalidate);
 })();
