@@ -37,3 +37,15 @@ foreach([['qualified'=>31],['pending'=>41],['pending'=>null],['pending'=>-1]] as
     catch(InvalidArgumentException){}
 }
 echo "PASS qualification denominator and unresolved leads\n";
+
+$path=['transition'=>'purchase_path','views'=>100,'carts'=>30,'checkouts'=>15,'purchases'=>10]
+    +array_diff_key($sample,array_flip(['exposures','activation_ids']));
+$r=FunnelSample::transition($path);
+if(!$r['consistent']||array_values($r['drop_counts'])!==[70,15,5]||$r['completed_percent']!==10.0)
+    throw new RuntimeException('Purchase path losses');
+foreach([['carts'=>101],['checkouts'=>31],['purchases'=>16],['closed'=>false],['end_cohort'=>'different']] as $change){
+    $r=FunnelSample::transition($change+$path);
+    if($r['consistent']!==(isset($change['closed'])||isset($change['end_cohort'])?null:false)
+        ||isset($r['drop_counts'])||$r['completed_percent']!==null)throw new RuntimeException('Invalid path confidence');
+}
+echo "PASS purchase path, inconsistent counts, open window and mixed cohorts\n";

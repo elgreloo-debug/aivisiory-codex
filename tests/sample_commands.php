@@ -38,4 +38,12 @@ $orders=['start'=>'2026-01-01','end'=>'2026-01-01','currency'=>'USD','orders'=>[
     'touchpoints'=>[['id'=>'first','occurred_at'=>'2026-01-01T00:00:00Z','url'=>$url,'channel'=>'organic']]]]];
 if(sampleCommand('review_orders',[],$orders)['net_cents']!==1050)throw new RuntimeException('Order output');
 sampleCommand('review_orders',[],['currency'=>'EUR']+$orders,1);
-echo "PASS seven CLI paths including safe errors and aggregate-only output\n";
+$orders['orders'][0]+=['price_parts_cents'=>[1000,200],'costs_cents'=>[1100]];
+$r=sampleCommand('review_orders',[],$orders);
+if($r['price_reconciled']!==1||$r['net_less_costs_cents']!==-50)throw new RuntimeException('Order reconciliation');
+$traffic=['dimensionHeaders'=>[['name'=>'sessionSource'],['name'=>'sessionMedium']],
+    'metricHeaders'=>[['name'=>'sessions','type'=>'TYPE_INTEGER']],'rowCount'=>1,
+    'rows'=>[['dimensionValues'=>[['value'=>'DO_NOT_ECHO'],['value'=>'cpc']],'metricValues'=>[['value'=>'8']]]]];
+if(sampleCommand('review_traffic',[],$traffic)['channels']['paid']!==8)throw new RuntimeException('Traffic output');
+sampleCommand('review_traffic',[],['rowCount'=>2]+$traffic,1);
+echo "PASS CLI paths including traffic, safe errors and aggregate-only output\n";

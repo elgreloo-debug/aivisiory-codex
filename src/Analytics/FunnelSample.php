@@ -10,6 +10,7 @@ final class FunnelSample
 {
     private const STEPS=[
         'lead_qualification'=>['leads','qualified'],
+        'purchase_path'=>['views','purchases'],
         'cart_checkout'=>['carts','checkouts'],
         'checkout_purchase'=>['checkouts','purchases'],
         'form_completion'=>['starts','completions'],
@@ -23,6 +24,7 @@ final class FunnelSample
         $name=Input::text($data['transition']??null,40);
         [$start,$finish]=self::STEPS[$name]??throw new \InvalidArgumentException('INVALID_TRANSITION');
         $fields=['transition','start','end','closed','start_cohort','end_cohort',$start,$finish];
+        if($name==='purchase_path')array_push($fields,'carts','checkouts');
         if($name==='lead_qualification')$fields[]='pending';
         if($name==='mobile_purchase')$fields[]='device';
         if($name==='engagement')$fields[]='criterion';
@@ -43,6 +45,11 @@ final class FunnelSample
         }
         $result=['scope'=>'IMPORTED_SAMPLE_ONLY','provider_verified'=>false,'transition'=>$name,'period'=>$period,
             'completed_percent'=>null,'not_completed'=>null,'not_completed_percent'=>null];
+        if($name==='purchase_path'){
+            $cart=Input::integer($data['carts']??null);
+            $checkout=Input::integer($data['checkouts']??null);
+            $result['consistent']=null;
+        }
         if($name==='lead_qualification'){
             $pending=Input::integer($data['pending']??null,0,$n);
             $result+=['leads'=>$n,'pending'=>$pending,'reviewed'=>$n-$pending];
@@ -51,6 +58,12 @@ final class FunnelSample
         }
         if(!$data['closed'])return $result+['reason'=>'OPEN_WINDOW'];
         if($a!==$b)return $result+['reason'=>'COHORT_MISMATCH'];
+        if($name==='purchase_path'){
+            $result['consistent']=$n>=$cart&&$cart>=$checkout&&$checkout>=$m;
+            if(!$result['consistent'])return $result+['reason'=>'STAGE_COUNTS_OUT_OF_ORDER'];
+            $result['drop_counts']=['view_to_cart'=>$n-$cart,'cart_to_checkout'=>$cart-$checkout,
+                'checkout_to_purchase'=>$checkout-$m];
+        }
         if($name==='mobile_purchase'&&($data['device']??null)!=='mobile')return $result+['reason'=>'MOBILE_SCOPE_REQUIRED'];
         if($name==='engagement'){
             if(($data['criterion']??null)===null)return $result+['reason'=>'ENGAGEMENT_CRITERION_REQUIRED'];
