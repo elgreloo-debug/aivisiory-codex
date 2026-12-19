@@ -1,0 +1,27 @@
+{
+    "html": "<html><head><title>Tea shop</title><script type=\"application/ld+json; charset=UTF-8\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":[\"Service\",\"https:\\/\\/schema.org\\/Service\"],\"name\":\"Shipping\",\"provider\":\" \"},{\"@type\":\"Organization\",\"name\":\"ABC\",\"url\":\"https:\\/\\/example.org\\/\",\"email\":\"help@example.org\"},{\"@type\":\"Product\",\"sku\":\"T1\",\"name\":\"Tea\",\"description\":\"Green leaves\",\"image\":\"https:\\/\\/example.org\\/tea.jpg\",\"additionalProperty\":{\"name\":\"Sugar\",\"value\":false},\"offers\":{\"@type\":\"Offer\",\"price\":-1,\"priceCurrency\":\"EUR\",\"availability\":\"Unavailable\",\"shippingDetails\":{\"shippingDestination\":{\"addressCountry\":\"US\"},\"shippingRate\":{\"currency\":\"USD\",\"value\":0}},\"hasMerchantReturnPolicy\":{\"merchantReturnLink\":\"https:\\/\\/example.org\\/return\"},\"warranty\":{\"url\":\"#\"}},\"review\":{\"author\":\"Sam\",\"reviewBody\":\" \"},\"isAccessoryOrSparePartFor\":{\"sku\":\"T1\"}},{\"@type\":\"ProductGroup\",\"name\":\"Tea\",\"variesBy\":\"size\",\"hasVariant\":[{\"name\":\"Small\",\"sku\":\"A\"},{\"name\":\"Large\",\"sku\":\"A\"}]},{\"@type\":\"ItemList\",\"itemListElement\":[{\"item\":\"https:\\/\\/example.org\\/page\"}]}]}</script></head><body><h1>Shop</h1><p>Shipping ABC Tea</p><p hidden>help@example.org Green leaves</p><template><a href=\"https://example.org/buy\">Buy</a></template><form id=\"register\"><input type=\"email\" name=\"contact\"><button disabled>Send</button></form><form id=\"quote\"><input type=\"email\" name=\"contact\"><button disabled>Send</button></form><form id=\"lead\"><input type=\"email\" name=\"contact\"><button disabled>Send</button></form></body></html>",
+    "schema_review": {
+        "expected_types": [
+            "Service"
+        ],
+        "store": true,
+        "registration": "register",
+        "quote": "quote",
+        "lead": "lead",
+        "feed_sku": "T1",
+        "feed_currency": "USD",
+        "feed_price": "0.00",
+        "stock_sku": "T1",
+        "stock_status": "InStock",
+        "funnel": [
+            40,
+            10,
+            20,
+            5
+        ],
+        "category": "Tea",
+        "facet_canonical": "https://example.org/page",
+        "catalog": "https://example.org/catalog",
+        "checkout": "https://example.org/buy"
+    }
+}

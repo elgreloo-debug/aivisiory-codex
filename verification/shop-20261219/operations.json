@@ -1,0 +1,86 @@
+{
+  "scope": "Local PHP 8.4 CLI 128 MiB for 300 seconds. Disposable MySQL 8 CI for service failure paths and container recovery. No production SLA. Worker proof reused from previous receipt with unchanged worker and workflow. Service matrix and local profile on d669d68. Separate store and JSON-LD cases in boundary.php.",
+  "reviewer": "Codex technical review",
+  "previous": "verification/cluster-20261219/operations.json",
+  "ci": {
+    "worker": {
+      "conclusion": "success",
+      "headSha": "7757e1f872d0d7cb9a73c0ac4a66e7646ed21d95",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50381694134"
+    },
+    "services": {
+      "conclusion": "success",
+      "databaseId": 50419305205,
+      "headSha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50419305205"
+    }
+  },
+  "checks": {
+    "worker": {
+      "kill": 13,
+      "oom": 13,
+      "cpu": 1,
+      "memory_mib": 256,
+      "scratch_mib": 8,
+      "invalid_attestations_rejected": 5
+    },
+    "services": {
+      "variants": 51,
+      "persistence": 153,
+      "timeouts": 51,
+      "memory_failures": 51
+    }
+  },
+  "soak": {
+    "seconds": 300.011316704,
+    "cycles": 2924,
+    "cases": 51,
+    "executions": 149124,
+    "peak_bytes": 14680064,
+    "samples_bytes": [
+      10485760,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064
+    ],
+    "slowest_seconds": 0.076976229
+  },
+  "general": {
+    "resilience:soak": {
+      "verification/resilience-20261218/soak.php": "a9efee1594003eb3412cdb2e1a2fa8e3adde6cd65d639b072850780c8a153180",
+      "verification/resilience-20261218/review.json": "8596a867e6705335ea68428a7da4316ccbc5a22dd3b4600201428f74758da2da",
+      "src/ServiceWorkbench/Executor.php": "287fb40b60ea6e284fc62b5da9fe417932fec82de67cd4cfe51c31882f8665a3",
+      "src/ServiceWorkbench/ServiceInputProtocol.php": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+      "src/ServiceWorkbench/ReportBudget.php": "74d52088eff8365f5419a989e613d49584858511062b2fc23e772330bd59fdae",
+      "tests/fixtures/service_inputs_v276.json": "93f20a2ca5f47ced161174527d5eb30cb75db9c2262bbe2bc6660b4a7ba15352",
+      "tests/support/ServiceCases32.php": "c64cd98f6075cd230cf5bbd68a567c5633b4a20d4a6eb91aee26ef51cab06a39",
+      "tests/integration/service_resilience32.php": "e1043c1629ed528be8cc2b7adafa30f310bc4d069812b4a780f0c1a4c0494cd3",
+      "tests/integration/container_worker_recovery_20261115.php": "eff55e5cd1601d1103108c3def28b6ab240a780a0b8ab08f133522d1116a0f1a",
+      ".github/workflows/container-worker-recovery.yml": "7e2a5b378abb75ea4102784de624839c17a035e5c43ee7b24a8d1384be8578f9",
+      "src/ServiceWorkbench/RecommendationPolicy.php": "7cdc3f06557e9bf565f993f1a06f7fc1b3bd3f7d6beefbfd341846371eb32857",
+      "src/Services/LocalDataProcessors.php": "88d45bc0dac0511cce9b574a58be924f0c4b5666fe8e1449e24e18fff8061f9b",
+      "verification/rules-20261218/review.json": "26b546a834f4453548a120f4fd244bbd7037521098450b0de98789eae9995dca",
+      "src/Seo/PageElements.php": "dd1faef50e84f8835d791cd4bea331e3352582907db96e5d6237062227964d58",
+      "verification/seven-20261218/review.json": "d8d6936f47ed54a2511e397094199aca3d6f9fee6c7ce77fd01477262b0c2492",
+      "src/Seo/PageBrief.php": "aab9ad1df277df70532c052c7c5a81e118d9b9dc527e695417993423d93d10f6",
+      "src/Seo/NavigationEvidence.php": "2e9c9c15ea51543d1cf70c45d77c15d108d87cd15060f8e2bb3a8813f8997d68",
+      "verification/nav-20261218/menu-load.php": "177ea1bf1bbc1a3478b89371d7bb473edf9a85d3d47445817e9ccc222aa78490",
+      "verification/nav-20261218/menu-load.txt": "a09f5027231c1de59909220e48d1ed252d4ae1e8c34700a0f2940edaeab6e15c",
+      "src/Seo/LocaleCluster.php": "65aced653e270c739460a5884bb313fdbe05f035889f111d2ce97c9d97182577",
+      "src/Seo/HtmlSignals.php": "0f3148e46834e17d457e89826086a77142cdefde77d67ac4891471db9195e69a",
+      "src/Audit/SchemaAudit.php": "b2c3360a08e1aa96e01fff9b9a919fcc0b08679526f4b380dcebbfa94b4e69a6",
+      "verification/cluster-20261219/boundary.php": "5a196fc9e5590f0800efee6d61a5c02c7d30598213498426bbb5db03405961d9",
+      "verification/cluster-20261219/boundary.txt": "84e3a03b777ec7e4b8d7ef3b95118754b85619372d22448f6f7ef97018e15c56",
+      "src/Seo/SchemaReview.php": "ff5748d2b77c63b9f4cbcbc6df497a6f4c61bca582055bada10a66f99b6a6efd",
+      "verification/shop-20261219/boundary.php": "62a6bbeee6d43b795bd49de40caa55fbf540ff228bbf058c5682fc75c9c8785f",
+      "verification/shop-20261219/boundary.txt": "30b4724c735665ed7de7195bcf54704763c83579dc1f81800e9216f571df0144"
+    }
+  }
+}
