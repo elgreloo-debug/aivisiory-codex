@@ -51,6 +51,13 @@ try {
             return $success ? json_decode($out,true,64,JSON_THROW_ON_ERROR) : $err;
         };
         $valid=json_encode($source,JSON_THROW_ON_ERROR);
+        // Provider errors may follow otherwise valid rows at the end of a streamed file.
+        $failed=$source;
+        $failed['response']['error']=['code'=>429,'message'=>'private marker'];
+        ensureImport($run(json_encode($failed,JSON_THROW_ON_ERROR),false)==='INVALID_NATIVE_RESPONSE',
+            "$service provider failure must reject the entire file");
+        unset($failed);
+        ensureImport(Dataset::listing(...$args)['items']===[],"$service failed response persisted");
         $run(substr($valid,0,-2),false);
         $duplicate=$source;
         $duplicate['response']['rows'][1100]=$duplicate['response']['rows'][0];

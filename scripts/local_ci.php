@@ -15,8 +15,8 @@ if ($batch) {
 }
 $extended=preg_match("/^(google|coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !in_array($profile, ['pilot-store','wallet','rules','pdf','services','drafts','canonical','google','native','history','recovery','ui','chromium','firefox','webkit','report'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php pilot-store|wallet|rules|pdf|services|drafts|canonical|google|native|history|recovery|ui|chromium|firefox|webkit|report|google-ENGINE|coverage-ENGINE|journey-ENGINE|iphone-webkit|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !in_array($profile, ['pilot-store','wallet','rules','pdf','services','drafts','canonical','google','native','native-http','history','recovery','ui','chromium','firefox','webkit','report'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php pilot-store|wallet|rules|pdf|services|drafts|canonical|google|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|google-ENGINE|coverage-ENGINE|journey-ENGINE|iphone-webkit|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -212,9 +212,13 @@ try {
             launchLocal(["php","-d","session.save_path=$dir","scripts/google_checks.php"],$log);
             if (!str_contains(file_get_contents($log),"PASS Google checks "))
                 throw new RuntimeException("Incomplete Google integration output");
-        } elseif (in_array($profile,['native','canonical'],true)) {
+        } elseif (in_array($profile,['native','native-http','canonical'],true)) {
             putenv('AIVISIORY_RATE_SECRET='.bin2hex(random_bytes(32)));
             putenv('AIVISIORY_LARGE_DATASET_ENABLED=YES');
+            if ($profile!=='canonical') {
+                putenv('AIVISIORY_PILOT_LIMITS=YES');
+                launchLocal(["php","-d","session.save_path=$dir","tests/integration/import_json_precision_20261123.php","--provider-controls"],$log);
+            }
             if ($profile==='native') {
                 putenv('AIVISIORY_PILOT_LIMITS=YES');
                 launchLocal(["php","tests/raw_source_header_20261115.php"],$log);
@@ -223,7 +227,7 @@ try {
                 launchLocal(["php","tests/integration/server_file_preflight_20261115.php"],$log);
             }
             putenv('AIVISIORY_PILOT_LIMITS=NO');
-            launchLocal(['php','-d','memory_limit=128M','tests/integration/import_scale.php',$profile],$log);
+            if ($profile!=='native-http') launchLocal(['php','-d','memory_limit=128M','tests/integration/import_scale.php',$profile],$log);
         } elseif ($profile==='history') {
             foreach (['dataset_comparison_20261105','comparison_source_context_20261110','comparison_calendar_20261122',
                 'report_comparison_v514','report_comparison_reason_text_v522','comparison_display_labels_20261115',
