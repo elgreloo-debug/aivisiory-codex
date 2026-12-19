@@ -26,7 +26,7 @@ async function context(browser,errors){
  return ctx;
 }
 async function submit(p,selector){
- const [response]=await Promise.all([p.waitForNavigation({waitUntil:'domcontentloaded'}),p.locator(selector).click()]);
+ const [response]=await Promise.all([p.waitForNavigation({waitUntil:'networkidle'}),p.locator(selector).click()]);
  assert.equal(response.status(),200,'form response');
 }
 async function login(p,person,op=null){
@@ -67,6 +67,7 @@ async function pdfText(ctx,url,id){
 }
 async function journey(browser,lang){
  const errors=[],customer=await context(browser,errors),staff=await context(browser,errors);
+ const outsider=fixture('tests/support/iphone_session.php');
  const op=fixture('tests/integration/tab_operator.php'),client=fixture('tests/integration/customer_path.php');
  const status=step=>console.log(engine,lang,step);
  try{
@@ -105,7 +106,7 @@ async function journey(browser,lang){
   await p.bringToFront();await upload(p);
   const session=(await customer.cookies(app)).find(c=>c.name==='PHPSESSID');
   assert.ok(session);
-  assert.equal(await client.command('expire '+session.value),'expired');
+  assert.equal(await client.command('expire '+decodeURIComponent(session.value)),'expired');
   assert.equal((await analyze(p)).status(),401);
   await p.locator('#workspace-sign-in:visible').waitFor();
   assert.equal(await p.locator('#workspace-restore:visible').count(),0);
@@ -141,6 +142,16 @@ async function journey(browser,lang){
    assert.ok(!rejected.headers()['content-disposition']);
    assert.ok(!(await rejected.body()).toString('ascii',0,5).startsWith('%PDF-'));
   }
+  // Operator access does not confer membership on an unrelated customer account.
+  const other=JSON.parse(await outsider.command());
+  await admin.goto(app+'/login?lang='+lang);
+  await login(admin,other);
+  assert.equal(new URL(admin.url()).pathname,'/aivisiory/dashboard');
+  assert.equal((await staff.request.get(registry,{maxRedirects:0})).status(),200);
+  assert.equal((await staff.request.get(app+'/analysis-workspace?project_id='+project)).status(),403);
+  const foreign=await staff.request.get(pdf,{maxRedirects:0});
+  assert.equal(foreign.status(),403);assert.ok(!foreign.headers()['content-disposition']);
+  status('operator and unrelated signed-in account denied client report');
   await p.goto(app+'/login?lang='+lang);await login(p,person);
   await workspace(p,project);
   const history=p.locator('#service-report-list li[data-row="'+id+'"] a').first();
@@ -159,7 +170,7 @@ async function journey(browser,lang){
   status('PASS registered, verified, project, operator limits, expired, reselected, one imported report, same PDF');
  }finally{
   await Promise.all([staff.close(),customer.close()]);
-  await Promise.all([op.stop(),client.stop()]);
+  await Promise.all([op.stop(),client.stop(),outsider.stop()]);
  }
 }
 (async()=>{

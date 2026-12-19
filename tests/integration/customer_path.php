@@ -23,7 +23,7 @@ $db=Db::connect();
 $tag=bin2hex(random_bytes(8));
 $email="client-$tag@example.invalid";
 $host="site-$tag.example";
-echo json_encode(['email'=>$email,'password'=>bin2hex(random_bytes(20)),'host'=>$host],JSON_THROW_ON_ERROR)."\n";
+fwrite(STDOUT,json_encode(['email'=>$email,'password'=>bin2hex(random_bytes(20)),'host'=>$host],JSON_THROW_ON_ERROR)."\n");
 while(($line=fgets(STDIN))!==false&&trim($line)!=='stop'){
  [$action,$value]=array_pad(explode(' ',trim($line),2),2,'');
  $q=$db->prepare('SELECT u.id, u.email_verified_at, m.tenant_id FROM users u JOIN tenant_memberships m ON u.id=m.user_id WHERE u.email=? AND m.revoked_at IS NULL');
@@ -39,29 +39,29 @@ while(($line=fgets(STDIN))!==false&&trim($line)!=='stop'){
   $message=MailOutbox::decode($messages[0]);
   $url=trim(substr($message['text'],strrpos($message['text'],"\n")+1));
   ensurePath($message['to']===$email&&str_starts_with($url,getenv('AIVISIORY_PUBLIC_URL').'/verify-email?'),'verification URL');
-  echo $url."\n";continue;
+  fwrite(STDOUT,$url."\n");continue;
  }
  ensurePath($rows[0]['email_verified_at']!==null,'missing verification');
- if($action==='verified'){echo "yes\n";continue;}
+ if($action==='verified'){fwrite(STDOUT,"yes\n");continue;}
  $q=$db->prepare('SELECT p.id FROM projects p JOIN project_memberships m ON m.tenant_id=p.tenant_id AND m.project_id=p.id WHERE p.tenant_id=? AND p.hostname=? AND m.user_id=? AND m.revoked_at IS NULL');
  $q->execute([$tenant,$host,$user]);$projects=$q->fetchAll(PDO::FETCH_COLUMN);
  ensurePath(count($projects)===1,'project ownership');
  $project=(int)$projects[0];
  switch($action){
-  case 'project':echo $project."\n";break;
+  case 'project':fwrite(STDOUT,$project."\n");break;
   case 'expire':
    ensurePath(preg_match('/^[a-zA-Z0-9,-]{22,128}$/D',$value)===1,'test session format');
    session_id($value);
-   ensurePath(session_start(array_replace(Security::sessionOptions(false),['use_cookies'=>0,'use_only_cookies'=>0])),'session start');
+   ensurePath(session_start(Security::sessionOptions(false)),'session start');
    ensurePath(($_SESSION['user_id']??0)===$user&&($_SESSION['tenant_id']??0)===$tenant,'session ownership');
    $_SESSION['authenticated_at']=time()-1900;
    $_SESSION['last_seen_at']=time()-1801;
    ensurePath(session_write_close(),'session expiry');
-   echo "expired\n";break;
+   fwrite(STDOUT,"expired\n");break;
   case 'reports':
    $q=$db->prepare('SELECT id,source,service_id FROM service_runs WHERE tenant_id=? AND user_id=? AND project_id=? ORDER BY id');
    $q->execute([$tenant,$user,$project]);
-   echo json_encode($q->fetchAll(PDO::FETCH_ASSOC),JSON_THROW_ON_ERROR)."\n";break;
+   fwrite(STDOUT,json_encode($q->fetchAll(PDO::FETCH_ASSOC),JSON_THROW_ON_ERROR)."\n");break;
   default:throw new LogicException('Unexpected command');
  }
 }
