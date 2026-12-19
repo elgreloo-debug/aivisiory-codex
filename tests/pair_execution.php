@@ -23,6 +23,14 @@ function runPairProcess(array $options,int $expected):array {
 }
 
 $r=runPairProcess([],0);
+foreach(PAIR_COMPONENTS as $id=>$source)foreach(["A","B"] as $side){
+    $a=$r["cases"]["$id.$side"]["application"];
+    requirePair($a["status"]==="PASS"&&$a["source"]===$source,"$id.$side component");
+}
+requirePair($r["cases"]["O05.B"]["application"]["evidence"]==="BACKLINK_TARGET_MISMATCH","wrong backlink target");
+requirePair($r["cases"]["O15.B"]["application"]["evidence"]==="freshness","future export");
+requirePair($r["cases"]["O16.B"]["application"]["evidence"]==="incomplete","row loss");
+requirePair($r["cases"]["K15.B"]["application"]["evidence"]==="missing_impressions","missing impressions");
 requirePair(($r['application']['BLOCKED']??0)>0,'missing adapters stay blocked');
 requirePair(pairExit($r,true)===2,'strict gating');
 requirePair($r['cases']['O18.A']['actual']===0&&$r['cases']['O18.B']['actual']===null,'null vs zero');

@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/service.php';
+require_once __DIR__."/components.php";
 
 const PAIR_SERVICES=['H13','N04','N05','N06','N12','G30','C22','B27','J07','J08'];
 const PAIR_EXPORTS=['M11','M18','M22'];
@@ -51,6 +52,12 @@ function runPairChecks(array $descriptions,array $inputs,array $rules,bool $with
             $app=['status'=>'BLOCKED','reason'=>'no_adapter'];
             if($export){
                 $app=['status'=>$row['status'],'source'=>'export_preflight'];
+            }elseif(isset(PAIR_COMPONENTS[$id])&&$withServices){
+                try{
+                    $app=probeComponent($id,$args,$expected);
+                }catch(Throwable $e){
+                    $app=["status"=>"ERROR","reason"=>$e::class];
+                }
             }elseif(in_array($id,PAIR_SERVICES,true)){
                 try{
                     $app=$withServices?probeService($id,$side,$args):['status'=>'BLOCKED','reason'=>'workbench_unavailable'];

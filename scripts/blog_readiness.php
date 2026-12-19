@@ -15,6 +15,7 @@ foreach(['seed_18_drafts','topic_drafts'] as $name){
  $file=__DIR__.'/../content/blog/'.$name.'.json';
  $rows=array_merge($rows,json_decode(file_get_contents($file),true,64,JSON_THROW_ON_ERROR));
 }
+$outsideExercises=[];
 $seen=$links=$groups=$short=$missing=[];
 foreach(BlogDraftImporter::normalize($rows) as $a){
  $group=$a['translation_group'];
@@ -45,6 +46,9 @@ foreach(BlogDraftImporter::normalize($rows) as $a){
  }
  if(count($paths)<2)throw new RuntimeException("$key internal links");
  if($group==='seo-audit-checklist'&&$xpath->query('//ol/li[normalize-space()]')->length!==50)throw new RuntimeException("$key expected 50 checks");
+ // Secondary measurement only. Workbook rows can dominate the technical count.
+ foreach(iterator_to_array($xpath->query("//details|//table")) as $panel)$panel->parentNode->removeChild($panel);
+ $outsideExercises[$group][$lang]=mb_strlen(preg_replace("/[\\s\\p{Z}]+/u","",$doc->getElementsByTagName("body")->item(0)->textContent));
  $length=mb_strlen($plain);
  $groups[$group][$lang]=$length;
  if($length<10000)$short[$key]=10000-$length;
@@ -60,5 +64,5 @@ if(in_array('--http',$argv,true)){
  }
 }
 if($missing)throw new RuntimeException('Missing candidates: '.implode(',',$missing));
-echo json_encode(['rows'=>count($rows),'internal_paths'=>count($links),'characters'=>$groups,'characters_needed'=>$short,'missing_candidates'=>$missing,'editorial_review'=>'required'],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR),"\n";
+echo json_encode(['rows'=>count($rows),'internal_paths'=>count($links),'characters'=>$groups,'characters_outside_details_tables'=>$outsideExercises,'characters_needed'=>$short,'missing_candidates'=>$missing,'editorial_review'=>'required'],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR),"\n";
 if(in_array('--strict',$argv,true)&&($short||$missing))exit(1);

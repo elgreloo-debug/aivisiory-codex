@@ -163,7 +163,7 @@ try {
             mkdir("$dir/$mode",0700);
             launchLocal(['php',"tests/$test.php","$dir/$mode"],$log);
             $args=$mode==='catalog'?[]:['--extra'];
-            foreach (['pdf_visible_words','pdf_review_packet'] as $check)
+            foreach (['pdf_visible_words','pdf_technical_values','pdf_review_packet'] as $check)
                 launchLocal(['php',"tests/$check.php","$dir/$mode",...$args],$log);
         }
     } else {

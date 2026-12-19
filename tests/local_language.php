@@ -33,3 +33,4 @@ foreach(['en','ru','ua'] as $lang){
     }
     echo "PASS $lang ".count($maps[$lang])." form, error, factor and PDF labels\n";
 }
+require __DIR__.'/quick_messages.php';

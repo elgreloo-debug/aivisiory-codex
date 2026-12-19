@@ -41,6 +41,8 @@ try{
     $ready=false;
     try{
         require_once $target.'/src/ServiceWorkbench/Store.php';
+        require_once $target."/src/Growth/OpportunityEngine.php";
+        require_once $target."/src/ServiceWorkbench/DatasetComparison.php";
         $ready=true;
     }catch(Throwable $e){
         fwrite(STDERR,"Workbench unavailable: ".$e::class."\n");
@@ -56,6 +58,9 @@ try{
     $exit=pairExit($report,$strict);
     if(count($report['cases'])!==324||($report['catalog']['PASS']??0)!==324)$exit=1;
     if(!$ready)$exit=1;
+    foreach(PAIR_COMPONENTS as $id=>$source)foreach(["A","B"] as $side){
+        if(($report["cases"]["$id.$side"]["application"]["status"]??null)!=="PASS")$exit=1;
+    }
     if($target!==$root){
         foreach(PAIR_SERVICES as $id)foreach(["A","B"] as $side){
             if($report["cases"]["$id.$side"]["application"]["status"]!=="PASS")$exit=1;
