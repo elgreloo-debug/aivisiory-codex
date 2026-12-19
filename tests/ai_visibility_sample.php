@@ -35,3 +35,18 @@ foreach([
     catch(InvalidArgumentException $e){checkSample($e->getMessage()===$code,$code);}
 }
 echo "PASS visibility sample, 6 result checks and 9 rejected imports\n";
+$mixed=['attempts'=>[
+    ['origin'=>'simulation','answer'=>'Чай']+$row,
+    ['origin'=>'live','surface'=>'chatgpt','answer'=>'Чай']+$row,
+    ['locale_supported'=>false,'answer'=>'Чай']+$row,
+    $row,
+]]+$base;
+$s=Sample::report($mixed);
+checkSample($s['declared_live_replies']===1&&$s['unlabelled_replies']===1&&!$s['provider_verified'],'declaration only');
+checkSample($s['excluded_simulations']===1&&$s['excluded_unsupported_locales']===1&&$s['G28']['completed']===2,'exclude unobserved');
+checkSample($s['sources']['G03']['entity_mentioned']===false&&$s['sources']['G05']['entity_mentioned']===true,'separate surfaces');
+foreach([['origin'=>null],['origin'=>'LIVE?'],['locale_supported'=>'false'],['origin'=>'live','observed_at'=>null]] as $bad){
+    try{Sample::report(['attempts'=>[$bad+$row]]+$base);throw new RuntimeException('Invalid origin accepted');}
+    catch(InvalidArgumentException $e){}
+}
+echo "PASS declared, simulated, unsupported and unattributed observations\n";

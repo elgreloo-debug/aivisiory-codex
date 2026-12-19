@@ -8,6 +8,7 @@ require_once __DIR__."/windows.php";
 // Exercise existing application components only. This does not certify a factor.
 require_once __DIR__.'/visibility.php';
 const PAIR_VISIBILITY=[
+    'O06'=>'Declared observation origin','K14'=>'Overview entity by supported locale',
     'G03'=>'Overview page citation','G04'=>'AI Mode host citation','G05'=>'ChatGPT host citation',
     'G06'=>'Perplexity page citation','G07'=>'Copilot page citation',
     'G22'=>'Distinct planned prompts','G28'=>'Completed answer coverage',

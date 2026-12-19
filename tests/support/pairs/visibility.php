@@ -6,6 +6,28 @@ use AIVisiory\ServiceWorkbench\AIVisibilitySample;
 function pairVisibility(string $id,array $args):array
 {
     $input=['target'=>'https://shop.test/p','entity'=>'Acme','prompts'=>[],'attempts'=>[]];
+    if($id==='O06'||$id==='K14'){
+        $input['prompts']=['Question'];
+        $row=['state'=>'reply','model'=>'synthetic','citations'=>[]];
+        if($id==='O06'){
+            $row['origin']=$args[0];
+            foreach($args[1] as $field){
+                [$name,$value]=match($field){
+                    'engine'=>['surface','chatgpt'],'date'=>['observed_at','2026-01-01T00:00:00Z'],
+                    'answer'=>['answer','Sample answer'],'prompt'=>['prompt','Question'],
+                };
+                $row[$name]=$value;
+            }
+        }else{
+            $row+=['surface'=>'overview','prompt'=>'Question','answer'=>$args[0],
+                'observed_at'=>'2026-01-01T00:00:00Z','locale_supported'=>$args[1]];
+        }
+        $input['attempts'][]=$row;
+        $report=AIVisibilitySample::report($input);
+        if($id==='K14')return [$report['sources']['G03']['entity_mentioned'],$report['sources']['G03']];
+        return [$report['declared_live_replies']>0,['declared'=>$report['declared_live_replies'],
+            'excluded'=>$report['excluded_simulations'],'verified'=>$report['provider_verified']]];
+    }
     if($id==='G22'||$id==='G28'){
         $size=$id==='G22'?$args[1]:count($args[0]);
         foreach(range(1,$size) as $n)$input['prompts'][]="Question $n";
