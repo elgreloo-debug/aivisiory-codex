@@ -175,15 +175,17 @@
 
 14 декабря №24 пополнен [G09 и D06](../verification/local-continuation-2026-12-11/G09-D06). Ограниченные квитанции 55/349 → 57/349. Следующий пакет — D18 и G18 по датам создания и обновления.
 
-## Текущий этап: точность SQL-группировок retained datasets
+## Текущий этап: ошибки JSON source против header
 
-От canonical `8607e484`: сохранены новые owner/anonymous HTTP GET/CSV проверки владельца. В LargeDataset::groups GSC CTR делился как integer DECIMAL (малые ненулевые значения округлялись до0),position сначала CAST DECIMAL(24,6). Теперь CTR numerator DECIMAL(50,30),position input DECIMAL(38,30): исходная binary64 точность position сохраняется,ratio выводится decimal string до30fraction digits независимо от div_precision_increment. Integer totals/GA4 currency and six-decimal attribution SQL прежние; summary/retained data не переписываются. Это конечная decimal approximation ratios,не математически точная запись бесконечной дроби.
+От canonical `7eb21ff6`: сохранены новые проверки владельца HTTP/CSV иwallet. Повреждённый NDJSON давал503 INVALID_SOURCE_HEADER приправильномheader: JsonException изстроки файла доходил дообщегоendpointcatch. Теперь LargeImportFile оборачивает source decode какInvalidArgumentException LARGE_JSON_SYNTAX,какexisting JSON-array reader;RawSourceImport::header отдельно переводитmalformedheader JSON/UTF8 вINVALID_SOURCE_HEADER. Оба клиентских отказа422;runtime/storage failures не перемаппированы. Source guard,лимиты,данные/финансы прежние.
 
-[Receipt](../verification/retained-group-precision-20261123/local-checks.json): actual isolated MySQL before FAIL rare CTR;after70 PASS,2profiles×3rows. GSC query/url/device/country at division increments0/4/12,independent literal CTR/weighted oracle,zero group null,exact integer strings. Real authenticated HTTP(serverserialize_precision3),cursor/invaliddimension/revocation/recovery/immutable rows;GA4 signed minor units,attributed counts,unknown converted sessions unchanged. Existing import precision172 иsyntax/diff PASS. CI новогоSHA PENDING. Неload/customer/provider/fullservice acceptance. Decline7/8(+0),очередь8/31(+0),полная0/35,0/349,NO_GO.
+[Receipt](../verification/source-json-errors-20261123/local-checks.json):actual before503 INVALID_SOURCE_HEADER наmalformed NDJSON. After50 MySQL/HTTP checks PASS,8profiles:large JSON/NDJSON/JSONL иbatch JSON ×syntax/UTF8;no invalid state,corrected same-key recovery,actual original SHA/bytes. Отдельно2badheaders422. Headerunit11 теперьпроверяетконкретныйкод;reader320/native26/CSV217/existing import172,syntax/diff PASS. CI новогоSHA PENDING. Неnative/customer/provider/load/fullservice acceptance. Decline7/8(+0),очередь8/31(+0),полная0/35,0/349,NO_GO.
 
-Следующее: оставшиеся P0 import/result boundaries;manual browsers/PDF-UA,real exports,restore/host открыты. Production/API/payments off.
+Следующее:оставшиеся P0 import/result boundaries;manual browsers/PDF-UA,real exports,restore/host открыты. Production/API/payments off.
 
 ## Подтверждённые канонические этапы
+
+- PR54:`0e14282f`,7/7 head+merge:GSC grouped CTR/position precision;70actual checks PASS,GA4 financial contracts preserved. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45130478923),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/54#issuecomment-7094294445).
 
 - PR53:`3b77ecdd`,7/7 head+merge:stable source chunk budgets,320reader/42actual resume checks PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45123051702),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/53#issuecomment-7093236208).
 

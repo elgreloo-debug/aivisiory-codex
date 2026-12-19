@@ -252,6 +252,7 @@ jobs:
           php tests/integration/import_json_precision_20261123.php
           php tests/integration/import_json_precision_20261123.php --chunk-controls
           php tests/integration/import_json_precision_20261123.php --group-controls
+          php tests/integration/import_json_precision_20261123.php --source-syntax-controls
 
       - name: Raw source HTTP security and boundaries on the complete schema
         env:

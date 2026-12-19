@@ -30,7 +30,7 @@ final class LargeImportFile {
      if($service==='ga4'&&$parsed['currency']!==($metadata['currency']??null))throw new \InvalidArgumentException('MIXED_CSV_CURRENCIES');
      if(count($parsed['rows'])!==1)throw new \InvalidArgumentException('LARGE_CSV_RECORD');return $parsed['rows'][0];
     }
-    $row=json_decode($text,true,16,JSON_THROW_ON_ERROR|JSON_BIGINT_AS_STRING);if(!is_array($row)||array_is_list($row))throw new \InvalidArgumentException('LARGE_JSON_ROW');return $row;
+    try{$row=json_decode($text,true,16,JSON_THROW_ON_ERROR|JSON_BIGINT_AS_STRING);}catch(\JsonException $e){throw new \InvalidArgumentException('LARGE_JSON_SYNTAX',0,$e);}if(!is_array($row)||array_is_list($row))throw new \InvalidArgumentException('LARGE_JSON_ROW');return $row;
    };
    while(!feof($stream)){
     $raw=fread($stream,65536);if($raw===false)throw new \RuntimeException('LARGE_FILE_READ_FAILED');if($raw===''&&!feof($stream))throw new \RuntimeException('LARGE_FILE_READ_STALLED');$bytes+=strlen($raw);if($bytes>LargeDataset::MAX_BYTES)throw new \InvalidArgumentException('LARGE_FILE_SIZE');PilotLimits::sourceBytes($bytes);hash_update($hash,$raw);
