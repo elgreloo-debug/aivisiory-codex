@@ -1,0 +1,132 @@
+LOCAL PHP 8.4.28 MySQL 8.0.46
+PASS LOCAL services 152476dd1340ec6d685900151817baa6bd810b2f
+PASS LOCAL ui 152476dd1340ec6d685900151817baa6bd810b2f
+PASS LOCAL pdf 152476dd1340ec6d685900151817baa6bd810b2f
+PASS LOCAL rules 152476dd1340ec6d685900151817baa6bd810b2f
+PASS resilience page_seo/base
+PASS resilience technical_seo/base
+PASS resilience metadata/base
+PASS resilience content/base
+PASS resilience keyword_recommendations/base
+PASS resilience keyword_research/base
+PASS resilience gsc_queries/base
+PASS resilience rank_tracking/base
+PASS resilience competitor_analysis/base
+PASS resilience content_gaps/base
+PASS resilience search_intent/base
+PASS resilience ai_page_analysis/base
+PASS resilience seo_copilot/base
+PASS resilience geo_readiness/base
+PASS resilience ai_mentions/base
+PASS resilience pagespeed/base
+PASS resilience mobile/base
+PASS resilience schema/base
+PASS resilience images/base
+PASS resilience internal_links/base
+PASS resilience cannibalization/base
+PASS resilience broken_links/base
+PASS resilience indexability/base
+PASS resilience robots_sitemap/base
+PASS resilience backlinks/base
+PASS resilience gsc/base
+PASS resilience ga4/base
+PASS resilience ctr_opportunities/base
+PASS resilience ranking_opportunities/base
+PASS resilience conversion_opportunities/base
+PASS resilience decline_detection/base
+PASS resilience growth_opportunities/base
+PASS resilience action_plan/base
+PASS resilience fix_verification/base
+PASS resilience post_fix_impact/base
+PASS resilience revenue_attribution/base
+PASS resilience history/base
+PASS resilience monitoring/base
+PASS resilience reports/base
+PASS resilience mobile/html
+PASS resilience search_intent/html
+PASS resilience technical_seo/site_graph
+PASS resilience technical_seo/url_inventory
+PASS resilience pagespeed/lab
+PASS resilience keyword_recommendations/topic
+PASS resilience monitoring/schedule
+PASS resilience gsc/native_envelope
+PASS resilience ga4/native_envelope
+PASS resilience decline_detection/content_daily
+PASS resilience competitor_analysis/numeric
+PASS resilience content_gaps/numeric
+PASS en 60 accepted, 61 rejected, replay preserved
+PASS ru 60 accepted, 61 rejected, replay preserved
+PASS ua 60 accepted, 61 rejected, replay preserved
+PASS 35 bounded service semantic oracles
+PASS 35 service-specific adverse branches and35 oversized inputs
+PASS 27 nested service-feature contracts
+PASS 125 files, 650 rendered pages, 153444 word regions with ink at 72 and 144 dpi combined
+PASS 125 synthetic reports indexed for visual and screen reader checks
+PASS 36 files, 148 rendered pages, 28528 word regions with ink at 72 and 144 dpi combined
+PASS 36 synthetic reports indexed for visual and screen reader checks
+PASS suite service_calculations32
+PASS suite service_advice32
+PASS suite service_signal_regression
+PASS suite service_cases32
+PASS suite service_oracles32
+PASS suite service_semantics_v516
+PASS suite service_adverse_v517
+PASS suite feature_service_contracts
+PASS suite p0_services_20261106
+PASS suite a01_page_report
+PASS suite html_url_binding
+PASS suite page_seo_html9
+PASS suite captured_page_report_v274
+PASS suite http_evidence_v272
+PASS suite robots_capture
+PASS suite crawl_capture
+PASS suite response_chain
+PASS suite address_factors
+PASS suite metadata_canonical_syntax_20261112
+PASS suite dataset_factors_v516
+PASS suite factor_boundaries_v517
+PASS suite keyword_cluster_v283
+PASS suite keyword_recommendations_v513
+PASS suite ai_entity_boundaries_v279
+PASS suite test_conversion_metrics_v284
+PASS suite content_gap_evidence_v292
+PASS suite decline_specific_advice_20261113
+PASS suite decline_content_daily_oracles
+PASS suite decline_content_quality_20261115
+PASS suite decline_daily_decrease
+PASS suite decline_numeric_oracles
+PASS suite decline_recommendation_identity_20261123
+PASS suite decline_recommendation_scope_20261123
+PASS suite backlink_integrity
+PASS suite backlink_evidence_v280
+PASS suite backlink_topics
+PASS suite backlink_history
+PASS suite backlink_history_sets
+PASS suite backlink_quality
+PASS suite backlink_patterns
+PASS suite backlink_publications
+PASS suite ga4_five
+PASS suite gsc_k08
+PASS suite pagespeed_c06
+PASS suite pagespeed_lab_v282
+PASS suite pagespeed_evidence_v281
+PASS suite url_inventory_chain_20261106
+PASS suite test_graph_input_contract_v447
+PASS suite test_graph_paths_v403
+PASS suite test_graph_unselected_targets_v405
+PASS suite test_site_graph_diagnostics_v401
+PASS suite test_site_internal_link_graph_v396
+PASS suite test_graph_gap_intent_v399
+PASS suite test_internal_link_evidence_v366
+PASS suite test_jsonld_factor_v368
+PASS suite test_structured_data_diagnostics_v359
+PASS suite modern_image_factor_v516
+PASS suite html_jsonld_mime_v253
+PASS suite html_jsonld_visibility_v252
+PASS suite native_import_v516
+PASS suite import_comparison_v515
+PASS suite test_monitoring_evaluation_v332
+PASS suite test_analytics_evidence_v293
+PASS suite test_html_recommendation_bridge_v304
+PASS suite diagnostic_report_v272
+PASS LOCAL firefox 152476dd1340ec6d685900151817baa6bd810b2f
