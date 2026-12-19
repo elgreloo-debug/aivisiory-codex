@@ -12,7 +12,8 @@ try{
     require_once __DIR__."/../support/Pair33.php";
     require_once __DIR__."/../support/Resources33.php";
     require_once __DIR__."/../support/Focus33.php";
-    putenv("PAIR33=".json_encode(pair33()+resources33()+focus33(),JSON_THROW_ON_ERROR));
+    require_once __DIR__."/../support/Signals33.php";
+    putenv("PAIR33=".json_encode(pair33()+resources33()+focus33()+signals33(),JSON_THROW_ON_ERROR));
     $db->prepare("UPDATE projects SET hostname=? WHERE id=? AND tenant_id=?")->execute(["example.org",$f->projects[0],$f->tenant]);
     $url="https://example.org/page";
     $db->prepare("INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)")->execute([$f->tenant,$f->projects[0],$url,hash("sha256",$url,true)]);

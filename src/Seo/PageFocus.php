@@ -5,7 +5,7 @@ use AIVisiory\Crawl\UrlReference;
 
 /** Local HTML observations only. Never execute CSS or script bodies. */
 final class PageFocus {
- private static function words(string $s):string {
+ public static function words(string $s):string {
   return trim(preg_replace('/[^\p{L}\p{N}\p{M}]+/u',' ',mb_strtolower($s,'UTF-8')));
  }
 

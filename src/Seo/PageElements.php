@@ -122,6 +122,7 @@ final class PageElements {
   return array_intersect_key($all,array_flip([
    'modern_srcset_count','webp_src_references','avif_src_references','bmp_or_tiff_references','modern_picture_type_declarations','lazy_loading_attribute_count','unresolved_script_count','third_party_script_references','net_html_bytes','net_css_bytes','net_js_bytes','net_code_bytes','net_requests','net_failures','contact_link_candidates','privacy_link_count','terms_link_count',
    'organizations','named_organizations','contact_barriers','keyword_matches','keyword_titles','keyword_h1','keyword_descriptions','keyword_paragraphs','focus_head_css','focus_sync_js','focus_css','focus_css_repeats','focus_css_bad','focus_js','focus_js_repeats','focus_js_bad','focus_async',
+   'secondary_total','secondary_found','secondary_missing','phrase_paragraphs','phrase_hits','phrase_repeats','review_interval_days','date_review_errors','declared_age_days','future_change','cache_fields','cache_no_store','cache_revalidate','cache_invalid','cache_ttl_seconds','font_preloads','font_cors_review','font_duplicates','font_bad_urls','citation_refs','citation_targets','citation_unlinked','menu_links_checked','menu_missing_names','menu_vague','menu_conflicts','bot_unknown','deny_oaisearchbot','deny_gptbot','deny_claudebot','deny_perplexitybot',
    'request_samples','request_timeouts','http_failures','last_http_status','status_changes','server_failures',
    'snapshots','capture_issues','response_code','robots_denial','meta_denial','header_denial','canonical_difference','mixed_resources','insecure_forms','unparsed_resources','changed_title','changed_h','changed_text','changed_links','changed_canonical','changed_noindex','script_text_change','script_links','empty_render','script_metadata','viewport_missing','mobile_overflow','mobile_links_lost','mobile_content_change','mobile_metadata',
    'trail_candidates','trail_levels','trail_issues','menu_entries','menu_depth','menu_issues','pager_directions','pager_issues',
@@ -149,6 +150,22 @@ final class PageElements {
    ][$i];
   }
   return $profiles+[
+   'name_B06'=>["Secondary phrases","Дополнительные фразы","Додаткові фрази"][$i],
+   'name_B13'=>["Consecutive repeats","Повторы фразы подряд","Повтори фрази поспіль"][$i],
+   'name_B11'=>["Editorial review period","Срок проверки материала","Строк перевірки матеріалу"][$i],
+   'name_C13'=>["Browser cache policy","Кеш браузера","Кеш браузера"][$i],
+   'name_C15'=>["Font preloads","Предзагрузка шрифтов","Попереднє завантаження шрифтів"][$i],
+   'name_D12'=>["Citation links","Адреса источников","Адреси джерел"][$i],
+   'name_H11'=>["Navigation labels","Названия пунктов меню","Назви пунктів меню"][$i],
+   'name_G01'=>["AI crawler rules","Правила для ИИ-ботов","Правила для ШІ-ботів"][$i],
+   'B06'=>["Review missing phrases by their positions in your list. Add only relevant terms.","Сверьте пропуски по номерам в вашем списке. Добавляйте фразы только по смыслу.","Звірте пропуски за номерами у списку. Додавайте фрази лише за змістом."][$i],
+   'B13'=>["Read consecutive repeats in context. They do not prove spam.","Перечитайте повторы подряд в контексте. Сами по себе они не доказывают спам.","Перечитайте повтори поспіль у контексті. Самі по собі вони не доводять спам."][$i],
+   'B11'=>["Compare the stated date with the HTTP snapshot and review period. Verify the facts before changing the date.","Сверьте дату с HTTP-снимком и сроком проверки. До изменения даты проверьте факты.","Звірте дату зі знімком HTTP та строком перевірки. Перед зміною дати перевірте факти."][$i],
+   'C13'=>["Check max-age against the page update cycle. Keep private content protected.","Сверьте max-age с частотой обновления страницы. Сохраните защиту личных данных.","Звірте max-age із частотою оновлення сторінки. Збережіть захист особистих даних."][$i],
+   'C15'=>["Preload critical fonts only. Check duplicate URLs and anonymous crossorigin in a browser.","Предзагружайте только важные шрифты. Проверьте повторы и анонимный режим crossorigin в браузере.","Завантажуйте завчасно лише важливі шрифти. Перевірте повтори й анонімний режим crossorigin у браузері."][$i],
+   'D12'=>["Check each cited URL and whether its content supports the claim.","Проверьте адреса источников и подтверждение каждого утверждения в их тексте.","Перевірте адреси джерел і підтвердження кожного твердження в їхньому тексті."][$i],
+   'H11'=>["Name each menu link by its destination. Distinguish identical labels that open different pages.","Укажите цель каждого пункта меню. Различайте подписи ссылок на разные страницы.","Укажіть мету кожного пункту меню. Розрізняйте підписи посилань на різні сторінки."][$i],
+   'G01'=>["1 means blocked and 0 means no matching ban. Check search and training policies separately. Verify actual access in logs.","1 означает запрет, 0 означает отсутствие запрета. Разделяйте поиск и обучение. Проверьте фактический доступ по журналам.","1 означає заборону, 0 означає відсутність заборони. Розділяйте пошук і навчання. Перевірте фактичний доступ за журналами."][$i],
    'name_B05'=>["Primary phrase","Целевая фраза","Цільова фраза"][$i],
    'name_B12'=>["Phrase placement","Размещение фразы","Розміщення фрази"][$i],
    'name_C07'=>["Potential render blockers","Возможные задержки отрисовки","Можливі затримки відтворення"][$i],

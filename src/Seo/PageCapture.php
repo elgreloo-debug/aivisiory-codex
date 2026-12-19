@@ -5,18 +5,18 @@ use AIVisiory\Audit\HttpEvidence;
 use AIVisiory\Crawl\{RobotsPolicy,UrlReference as Url};
 require_once __DIR__.'/../Crawl/RobotsPolicy.php';
 require_once __DIR__.'/RobotsMetaPolicy.php';
-require_once __DIR__.'/PageFocus.php';
+require_once __DIR__.'/CaptureSignals.php';
 
 /** Compare bounded observations. Never execute client HTML or fetch a URL here. */
 final class PageCapture {
- public const VERSION='page-capture-focus-20261219';
+ public const VERSION='page-capture-signals-20261219';
  private static function check(bool $ok):void {
   if(!$ok)throw new \InvalidArgumentException('INVALID_HTML_INPUT');
  }
  private static function text(string $s):string {
   return trim(preg_replace('/[\s\p{Z}]+/u',' ',$s));
  }
- private static function snapshot(string $html,string $url,?array $focus=null):array {
+ private static function snapshot(string $html,string $url,?array $focus=null,?string $observed=null):array {
   self::check(trim($html)!==''&&!str_contains($html,"\0")&&substr_count($html,'<')<=10000);
   $doc=new \DOMDocument();
   $old=libxml_use_internal_errors(true);
@@ -52,10 +52,22 @@ final class PageCapture {
   foreach($xp->query('//head/meta[@name]') as $el)
    if(strtolower(trim($el->getAttribute('name')))==='viewport'&&preg_match('/(?:^|[,;\s])width\s*=\s*device-width(?:[,;\s]|$)/i',$el->getAttribute('content')))$viewport=true;
   $assets=$focus===null?[]:PageFocus::assets($xp,$base);
+  if($focus!==null){
+   $assets['C15']=CaptureSignals::fonts($xp,$base);
+   if(array_key_exists('review_days',$focus)){
+    self::check(is_int($focus['review_days']));
+    $assets['B11']=CaptureSignals::freshness($xp,$focus['review_days'],$observed);
+   }
+  }
   $title=self::text($xp->evaluate('string(//head/title)'));
   foreach(iterator_to_array($xp->query('//script|//style|//*[@hidden or @aria-hidden="true"]')) as $el)$el->parentNode?->removeChild($el);
   $placement=$focus!==null&&array_key_exists('primary_keyword',$focus)
     ?PageFocus::placement($xp,PageFocus::keyword($focus['primary_keyword'])):null;
+  if($focus!==null){
+   $assets+=CaptureSignals::phrases($xp,$focus);
+   $assets['D12']=CaptureSignals::citations($xp,$base);
+   $assets['H11']=CaptureSignals::navigation($xp,$base);
+  }
   $h=[];$links=[];
   foreach($xp->query('//body//h1') as $el)$h[]=self::text($el->textContent);
   foreach($xp->query('//body//a[@href]') as $el){
@@ -72,8 +84,8 @@ final class PageCapture {
  }
  public static function analyze(string $url,array $data,array $http,string $lang):array {
   $capture=$data['page_capture'];
-  self::check(is_array($capture)&&!array_diff(array_keys($capture),['url','primary_keyword','network','robots','observations','desktop','mobile','disabled'])&&($capture['url']??null)===$url);
-  $raw=self::snapshot($data['html'],$url,$capture);
+  self::check(is_array($capture)&&!array_diff(array_keys($capture),['url','primary_keyword','secondary_keywords','review_days','network','robots','observations','desktop','mobile','disabled'])&&($capture['url']??null)===$url);
+  $raw=self::snapshot($data['html'],$url,$capture,$http['observed_at']??null);
   $views=[];
   foreach(['desktop','mobile','disabled'] as $view){
    if(!array_key_exists($view,$capture))continue;
@@ -89,6 +101,7 @@ final class PageCapture {
    $r=$capture['robots'];
    self::check(is_array($r)&&!array_diff(array_keys($r),['url','body','status'])&&($r['url']??null)===Url::origin($url).'/robots.txt'&&is_string($r['body']??null)&&is_int($r['status']??null));
    $res=RobotsPolicy::evaluate($r['body'],$url,'Googlebot',$r['status']);
+   $raw['assets']['G01']=CaptureSignals::robots($r,$url);
    $policy=match($res['decision']){'DISALLOWED'=>1,'ALLOWED','NO_RULES_HTTP_4XX'=>$res['warnings']?null:0,default=>null};
   }
   $status=$http['status']??null;
@@ -163,6 +176,7 @@ final class PageCapture {
    $emit('C16',$rows?0:null,$rows?['net_html_bytes'=>$bytes['html'],'net_css_bytes'=>$bytes['css'],'net_js_bytes'=>$bytes['js'],'net_code_bytes'=>array_sum($bytes)]:[]);
    $emit('C20',$rows?$failed:null,$rows?['net_requests'=>count($rows),'net_failures'=>$failed]:[]);
   }
+  if($http)$raw['assets']['C13']=CaptureSignals::cache($http);
   foreach($raw['assets'] as $id=>[$issues,$facts])$emit($id,$issues,$facts);
   if(($placement=$raw['placement'])!==null){
    $matched=array_sum($placement);

@@ -47,6 +47,7 @@ jobs:
           php tests/pair33.php
           php tests/resources33.php
           php tests/focus33.php
+          php tests/signals33.php
           AIVISIORY_MODIFIED_DATE_OUT=verification/isolated-full-report/generated/focus-date php tests/modified_date_factor_20261110.php
           php tests/snapshot_batch.php --mysql
           php tests/decline_display_precision_20261117.php
