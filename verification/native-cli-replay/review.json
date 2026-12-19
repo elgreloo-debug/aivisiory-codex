@@ -1,5 +1,5 @@
 {
-    "base": "13e51929160724526cc397be8c3cd74727989c2f",
+    "base": "10de117049f399e3fbbc7e3bb385ea39fedf3220",
     "scope": "Local PHP 8.4.28 and disposable MySQL 8.0.46, synthetic inputs only",
     "historical_only": "verification/local-pack-20261218/review.json",
     "historical_sha256": "efad374131a70d6a8cfc6432577e77a89e646876b62db93f7eda6e116cdd6420",
@@ -10,23 +10,37 @@
                 "PASS gsc preflight (INVALID_NATIVE_INTEGER), resume, replay, conflict, 1101 unique rows, 4 factors, zero denominators, quotas and revocation",
                 "PASS ga4 preflight (MONEY_PRECISION_LOSS), resume, replay, conflict, 1101 unique rows, 4 factors, zero denominators, quotas and revocation",
                 "{\"status\":\"PASS\",\"checks\":16,\"scope\":\"Actual CLI+MySQL, four raw source oversize formats and native\\/canonical overrows create no database state,10000-row valid completion and own cleanup\"}",
-                "PASS stored 50000 rows, total clicks and impressions, estimated table bytes 1949696",
+                "PASS stored 50000 rows, total clicks and impressions, estimated table bytes 114688",
                 "PASS native 50000 and limit+1, input bytes 5139142"
             ],
             "canonical": [
-                "PASS stored 1000000 rows, total clicks and impressions, estimated table bytes 352583680",
+                "PASS stored 1000000 rows, total clicks and impressions, estimated table bytes 301187072",
                 "PASS canonical 1000000 and limit+1, input bytes 146888891"
             ]
-        }
+        },
+        "source_syntax": [
+            {
+                "status": "PASS",
+                "checks": 11,
+                "scope": "Actual bounded framing,32KiB exact/+1,opaque body bytes,malformed/truncated/unknown fields and strict types"
+            },
+            {
+                "status": "PASS",
+                "checks": 50,
+                "profiles": 8,
+                "rows_per_profile": 1,
+                "scope": "Actual MySQL/authenticated raw-source HTTP malformed JSON/NDJSON/JSONL syntax and UTF8 plus malformed headers; source422 not header error,no invalid state,corrected same-key recovery and actual SHA;not customer/provider/full acceptance"
+            }
+        ]
     },
     "general": {
         "imports:million-json": {
             "scripts/import_large_dataset.php": "fe30d93852e9d4db17717bb092bcbc80e7e025a33372ac739e6e366a2073f2c2",
             "src/ServiceWorkbench/LargeDataset.php": "446ab971e7b335ed3fee1323fa634f8addeae996773e456c3c33f4c39d5078ac",
-            "src/ServiceWorkbench/LargeImportFile.php": "71a35bb8c91f5f8ca02e9f70ed0bd9f74da4981888d3518d4dd9dea0c3280ccd",
+            "src/ServiceWorkbench/LargeImportFile.php": "03df4783c04c81a44015ccb46d7b91c19161bc0137dec596af0d288948d1049e",
             "src/ServiceWorkbench/NativeLargeImportFile.php": "5c8593d3ee8276e1f45515cbe700537016d92799214a1bd3e1e0189e65821447",
             "tests/integration/import_scale.php": "7b85503333d455227829e5494bebd302cfbf329f1e50b41b8dde7432819786f8",
-            ".github/workflows/import-scale.yml": "b93d640ab994139e7eca4145c8ff47bf489a4dd6c21aefcf5f9c792d5474cb8a",
+            ".github/workflows/import-scale.yml": "4bd9f6ab6b99434b8e81338b96e341eb69e6951f11542a0561deda6472544d7a",
             "tests/integration/native_cli_replay.php": "899283faf1c960ec70896463e947e5bb9f6bb81f02223051d7a3735e7fccb74c",
             "tests/integration/server_file_preflight_20261115.php": "c1a4502ffb3a9f325c1ea29a10f1e1e4875990c96d44c7725dbe164ad6f76cc3",
             "tests/fixtures/p1_input_modes_20261106/extra.json": "e10039a1b45e887baf738c52b87afe117d1332655f700b7ba8e76e168c375ca8",
@@ -44,7 +58,10 @@
             "src/ServiceWorkbench/Analytics.php": "18440b37325fc61b3aca95f85d9db29e29fc85c7e2b42e161f4920b174832108",
             "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
             "src/ServiceWorkbench/AttributedCount.php": "8d541caea5609675d09ed77fff7e55fb68b3f9f8130eacd05c2655d0076f6bd4",
-            "src/ServiceWorkbench/SourceFileReceipt.php": "a998ce8cbd0c41d403dcc9dacbd62f354b4ffd14d9b75e55bc8754245ca6b434"
+            "src/ServiceWorkbench/SourceFileReceipt.php": "a998ce8cbd0c41d403dcc9dacbd62f354b4ffd14d9b75e55bc8754245ca6b434",
+            "src/ServiceWorkbench/RawSourceImport.php": "980bc3adf53ca6b58d22a0b6dda59dfce99c857d0178100368827c1c3dbcf511",
+            "tests/raw_source_header_20261115.php": "71ea15a0d87a5bd014d6f77fd4e290189b2edaeaca2d255b9c40fff413bd872b",
+            "tests/integration/import_json_precision_20261123.php": "0c0a7b4e342e59c0a70cc161fd8de133d95b6bc621eee2e7d198ec94a5e7dee1"
         }
     }
 }

@@ -191,6 +191,8 @@ try {
             putenv('AIVISIORY_LARGE_DATASET_ENABLED=YES');
             if ($profile==='native') {
                 putenv('AIVISIORY_PILOT_LIMITS=YES');
+                launchLocal(["php","tests/raw_source_header_20261115.php"],$log);
+                launchLocal(["php","-d","session.save_path=$dir","tests/integration/import_json_precision_20261123.php","--source-syntax-controls"],$log);
                 launchLocal(['php','tests/integration/native_cli_replay.php'],$log);
                 launchLocal(["php","tests/integration/server_file_preflight_20261115.php"],$log);
             }

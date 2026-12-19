@@ -43,4 +43,8 @@ jobs:
           set -eu
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
           export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
+          if [ "${{ matrix.format }}" = native ]; then
+            php tests/raw_source_header_20261115.php
+            php -d session.save_path="$(mktemp -d)" tests/integration/import_json_precision_20261123.php --source-syntax-controls
+          fi
           /usr/bin/time -v timeout 1200 php -d memory_limit=128M tests/integration/import_scale.php "${{ matrix.format }}"

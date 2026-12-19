@@ -60,6 +60,7 @@ jobs:
           done
           grep -q "^PASS archived project rejects save and transition" "$RUNNER_TEMP/google-ui.log"
           if grep -Eiq "(warning|fatal error|notice|deprecated|parse error):" "$RUNNER_TEMP/google-ui.log" "$RUNNER_TEMP/dashboard.log"; then
+            grep -Eioh "(warning|notice|deprecated|fatal error|parse error): [a-zA-Z0-9_]+|[a-zA-Z0-9_/-]+\.php on line [0-9]+" "$RUNNER_TEMP/dashboard.log" | sort | uniq -c | head -30 || true
             echo "::error::PHP diagnostics during dashboard verification"
             exit 1
           fi
