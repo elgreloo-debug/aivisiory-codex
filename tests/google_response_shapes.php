@@ -1,0 +1,35 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/Google/GoogleMetrics.php';
+use AIVisiory\Google\GoogleMetrics as M;
+
+$request=M::ga4Payload('2026-11-01','2026-11-01');
+$metrics=[['value'=>'2'],['value'=>'1'],['value'=>'0.25']];
+$row=['dimensionValues'=>[['value'=>'20261101']],'metricValues'=>$metrics];
+$daily=['metricHeaders'=>$request['metrics'],'dimensionHeaders'=>$request['dimensions'],'rows'=>[$row],'rowCount'=>1];
+$period=['metricHeaders'=>$request['metrics'],'rows'=>[['metricValues'=>$metrics]],'rowCount'=>1];
+$read=static fn($day,$total)=>M::ga4Window($request,static fn($q)=>isset($q['dimensions'])?$day:$total);
+$verified=new ReflectionMethod(M::class,'verifiedRows');
+$gsc=static fn($keys)=>$verified->invoke(null,'GSC',['rows'=>[[
+    'keys'=>$keys,'clicks'=>1,'impressions'=>2,'ctr'=>0.5,'position'=>1,
+]]],'2026-11-01','2026-11-01');
+if ($read($daily,$period)[1]['sessions']!==2 || count($gsc(['2026-11-01']))!==1) throw new LogicException('valid reports rejected');
+$cases=[
+    'GSC extra dimension'=>fn()=>$gsc(['2026-11-01','unexpected']),
+    'GA4 empty malformed'=>fn()=>$read([], $period),
+    'GA4 extra unnamed field'=>fn()=>$read(['metricHeaders'=>[...$request['metrics'],[]]]+$daily,$period),
+    'GA4 period shifted'=>fn()=>$read($daily,['metricHeaders'=>[[],...$request['metrics']]]+$period),
+    'GA4 metadata type'=>fn()=>$read(['metadata'=>'invalid']+$daily,$period),
+    'GA4 invalid threshold'=>fn()=>$read($daily,['metadata'=>['subjectToThresholding'=>0]]+$period),
+    'GA4 sampling type'=>fn()=>$read(['metadata'=>['samplingMetadatas'=>false]]+$daily,$period),
+    'GA4 invalid day header'=>fn()=>$read(['dimensionHeaders'=>'date']+$daily,$period),
+    'GA4 invalid metrics'=>fn()=>$read($daily,['rows'=>[['metricValues'=>'bad']]]+$period),
+];
+$failed=[];
+foreach ($cases as $label=>$case) {
+    try { $case(); $failed[]=$label; }
+    catch (UnexpectedValueException $e) { continue; }
+    catch (TypeError $e) { $failed[]=$label.' TypeError'; }
+}
+if($failed)throw new LogicException(implode(', ',$failed));
+echo "PASS Google valid reports and ".count($cases)." malformed responses rejected\n";

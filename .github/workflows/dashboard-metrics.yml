@@ -34,9 +34,12 @@ jobs:
           AIVISIORY_DB_USER: root
           AIVISIORY_DB_PASSWORD: local_only_test
         run: |
-          set -eu
-          php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
-          for f in tests/{google_daily_integrity,google_metrics_v63,test_google_comparison_v69,test_google_dashboard_v68,google_metrics_revocation_v89}.php; do php "$f"; done
+          set -euo pipefail
+          sessions=$(mktemp -d)
+          php scripts/migrate.php --apply --to=059 > "$RUNNER_TEMP/migrations.log"
+          php -d session.save_path="$sessions" scripts/google_checks.php | tee "$RUNNER_TEMP/google-checks.log"
+          grep -q '^PASS Google checks ' "$RUNNER_TEMP/google-checks.log"
+          php tests/google_control.php --example | cmp - verification/google-control/example-summary.json
           node tests/google_dashboard_localization_20261216.js
           for test in tests/growth_*.php; do php "$test"; done
           node tests/growth_actions_localization_20261216.js
@@ -45,12 +48,21 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
           export CHROME_BIN="$(command -v google-chrome)"
           export DASHBOARD_ADDRESS=127.0.0.1:8123
-          sessions=$(mktemp -d)
           php -d session.save_path="$sessions" -S "$DASHBOARD_ADDRESS" -t public scripts/dev_router.php > "$RUNNER_TEMP/dashboard.log" 2>&1 &
           web=$!
           trap 'kill "$web" 2>/dev/null || true' EXIT
           curl --retry 5 --retry-connrefused -sS -o /dev/null "http://$DASHBOARD_ADDRESS/aivisiory/login"
-          timeout 100s php -d session.save_path="$sessions" tests/integration/google_dashboard_fixture.php
+          timeout 180s php -d session.save_path="$sessions" tests/integration/google_dashboard_fixture.php | tee "$RUNNER_TEMP/google-ui.log"
+          for lang in en ru ua; do
+            for width in 360 1280; do
+              grep -qx "GOOGLE chromium $lang $width PASS" "$RUNNER_TEMP/google-ui.log"
+            done
+          done
+          grep -q "^PASS archived project rejects save and transition" "$RUNNER_TEMP/google-ui.log"
+          if grep -Eiq "(warning|fatal error|notice|deprecated|parse error):" "$RUNNER_TEMP/google-ui.log" "$RUNNER_TEMP/dashboard.log"; then
+            echo "::error::PHP diagnostics during dashboard verification"
+            exit 1
+          fi
           export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
           for check in method_changed_message report_preparation_races stale_confirmation stale_quote; do
             timeout 100s node "tests/browser_${check}_20261122.cjs"

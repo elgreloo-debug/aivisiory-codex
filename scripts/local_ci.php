@@ -183,14 +183,8 @@ try {
     } else {
         disposableMysql($dir,$server,$profile==='google');
         if ($profile==='google') {
-            foreach (['google_oauth_v62','google_oauth_hardening_v86','google_metrics_v63','google_daily_integrity',
-                'google_signin_v64','google_link_v65','google_unlink_v66','google_binding_race_v87',
-                'google_membership_lock_v88','google_metrics_revocation_v89','google_refresh_race_v90',
-                'google_refresh_rotation_v91','google_period','page_google_metrics_wiring_v189','test_google_dashboard_v68','test_google_comparison_v69'] as $test) {
-                launchLocal(['php','-d','zend.exception_ignore_args=1',"tests/$test.php"],$log);
-            }
-            launchLocal(["php","-d","session.save_path=$dir","-d","zend.exception_ignore_args=1","tests/integration/google_consent.php","--upgrade"],$log);
-            if (!str_contains(file_get_contents($log),"PASS independent sources") || preg_match("/Warning:|Fatal error:|Notice:|Deprecated:/",file_get_contents($log)))
+            launchLocal(["php","-d","session.save_path=$dir","scripts/google_checks.php"],$log);
+            if (!str_contains(file_get_contents($log),"PASS Google checks "))
                 throw new RuntimeException("Incomplete Google integration output");
         } elseif (in_array($profile,['native','canonical'],true)) {
             putenv('AIVISIORY_RATE_SECRET='.bin2hex(random_bytes(32)));

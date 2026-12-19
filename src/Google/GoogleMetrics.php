@@ -45,6 +45,7 @@ final class GoogleMetrics {
   $out=[];
   foreach(self::dailyRows($response) as $row){
    $date=$row['keys'][0]??null;
+   if(!is_array($row["keys"]??null)||count($row["keys"])!==1)throw new \UnexpectedValueException("INVALID_GSC_DIMENSIONS");
    if(!is_string($date)||!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$date)||!checkdate((int)substr($date,5,2),(int)substr($date,8),(int)$date))continue;
    if(isset($out[$date]))throw new \UnexpectedValueException('DUPLICATE_METRIC_DAY');
    $clicks=self::amount($row['clicks']??null,true);
@@ -58,9 +59,14 @@ final class GoogleMetrics {
   ksort($out);
   return array_values($out);
  }
+ private static function headersMatch(mixed $headers,array $names):bool {
+  if(!is_array($headers)||!array_is_list($headers)||count($headers)!==count($names))return false;
+  foreach($names as $index=>$name)if(($headers[$index]['name']??null)!==$name)return false;
+  return true;
+ }
  public static function normalizeGa4(array $response):array {
   $out=[];
-  if(isset($response['metricHeaders'])&&array_column($response['metricHeaders'],'name')!==['sessions','activeUsers','keyEvents'])
+  if(isset($response['metricHeaders'])&&!self::headersMatch($response["metricHeaders"],["sessions","activeUsers","keyEvents"]))
    throw new \UnexpectedValueException('INVALID_METRIC_ORDER');
   foreach(self::dailyRows($response) as $row){
    $d=$row['dimensionValues'][0]['value']??null;
@@ -89,8 +95,8 @@ final class GoogleMetrics {
   self::checkCoverage($daily);
   $rows=self::verifiedRows('GA4',$daily,$range['startDate'],$range['endDate']);
   if(!$rows)return [[],null];
-  if(array_column($daily["metricHeaders"]??[],"name")!==["sessions","activeUsers","keyEvents"] ||
-     array_column($daily["dimensionHeaders"]??[],"name")!==["date"])throw new \UnexpectedValueException("INVALID_GA4_DAY");
+  if(!self::headersMatch($daily["metricHeaders"]??null,["sessions","activeUsers","keyEvents"]) ||
+     !self::headersMatch($daily["dimensionHeaders"]??null,["date"]))throw new \UnexpectedValueException("INVALID_GA4_DAY");
   // Retain the identical date, page, host and channel filters.
   unset($payload['dimensions']);
   $payload['limit']='1';
@@ -98,8 +104,8 @@ final class GoogleMetrics {
   self::checkCoverage($period);
   $totals=self::dailyRows($period);
   if(count($totals)!==1 || !empty($period['dimensionHeaders']) || !empty($totals[0]['dimensionValues'])
-     || array_column($period['metricHeaders']??[],'name')!==['sessions','activeUsers','keyEvents']
-     || count($totals[0]['metricValues']??[])!==3
+     || !self::headersMatch($period["metricHeaders"]??null,["sessions","activeUsers","keyEvents"])
+     || !is_array($totals[0]["metricValues"]??null) || count($totals[0]["metricValues"])!==3
      || ($daily['metadata']['timeZone']??null)!==($period['metadata']['timeZone']??null))
    throw new \UnexpectedValueException('INVALID_GA4_PERIOD');
   $values=$totals[0]['metricValues'];
@@ -109,6 +115,10 @@ final class GoogleMetrics {
  }
  private static function checkCoverage(array $response):void {
   $meta=$response['metadata']??[];
+  if(!$response||!is_array($meta)||(isset($meta["samplingMetadatas"])&&!is_array($meta["samplingMetadatas"])))
+   throw new \UnexpectedValueException("INCOMPLETE_GA4_RESPONSE");
+  foreach(["subjectToThresholding","dataLossFromOtherRow"] as $flag)
+   if(array_key_exists($flag,$meta)&&!is_bool($meta[$flag]))throw new \UnexpectedValueException("INCOMPLETE_GA4_RESPONSE");
   if(!empty($meta['subjectToThresholding']) || !empty($meta['dataLossFromOtherRow']) ||
      !empty($meta['samplingMetadatas']) || isset($response['error']) ||
      (array_key_exists('rowCount',$response) && $response['rowCount']!==count(self::dailyRows($response))))
