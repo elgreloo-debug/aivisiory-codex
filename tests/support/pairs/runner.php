@@ -68,6 +68,8 @@ function runPairChecks(array $descriptions,array $inputs,array $rules,bool $with
                 $app=['status'=>'BLOCKED','reason'=>'observation_unavailable'];
             }elseif(isset(PAIR_LAYOUT[$id])&&!class_exists(\AIVisiory\ServiceWorkbench\LayoutObservation::class,false)){
                 $app=['status'=>'BLOCKED','reason'=>'layout_unavailable'];
+            }elseif(in_array($id,['P04','B29'],true)&&!method_exists(\AIVisiory\ServiceWorkbench\KeywordReview::class,'coverage')){
+                $app=['status'=>'BLOCKED','reason'=>'coverage_unavailable'];
             }elseif(isset(PAIR_INTENT[$id])&&!class_exists(\AIVisiory\ServiceWorkbench\KeywordReview::class,false)){
                 $app=['status'=>'BLOCKED','reason'=>'keyword_review_unavailable'];
             }elseif(in_array($id,['G19','O10'],true)&&!class_exists(\AIVisiory\Google\SessionTraffic::class,false)){

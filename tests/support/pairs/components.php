@@ -23,6 +23,7 @@ const PAIR_INTENT=['B07'=>'Intent review','J01'=>'Information cues','J02'=>'Comp
 const PAIR_LAYOUT=['I16'=>'Form width','I09'=>'Vertical displacement','P18'=>'Button overflow',
     'H04'=>'Vertical offer bounds','I18'=>'Unnamed controls'];
 const PAIR_COMPONENTS=PAIR_LAYOUT+PAIR_INTENT+PAIR_FUNNEL+PAIR_VISIBILITY+PAIR_PERFORMANCE+PAIR_BRIEFS+[
+    'P04'=>'Unique target coverage','B29'=>'Distinct supplied entities',
     'B21'=>'Model and feature in main text','B32'=>'Model and stated duration in main text',
     'G19'=>'AI referral sessions','O10'=>'Explicit paid medium',
     'O09'=>'Completed registration events','O12'=>'Request-local event deduplication',
@@ -141,6 +142,11 @@ function pairComponentValue(string $id,array $args):array {
     if(isset(PAIR_BRIEFS[$id]))return pairChecklist($args);
     if($id==='P06'||$id==='J09')return pairSharedGap($args);
     if(isset(PAIR_PERFORMANCE[$id]))return pairPerformance($id,$args);
+    if(in_array($id,['P04','B29'],true)){
+        $sample=$id==='P04'?['text'=>$args[0],'targets'=>$args[1]]:['text'=>implode(' ',$args[0]),'targets'=>['A','B']];
+        $result=\AIVisiory\ServiceWorkbench\KeywordReview::coverage($sample);
+        return [$result[$id==='P04'?'coverage_percent':'matched'],$result];
+    }
     if(isset(PAIR_LAYOUT[$id])){
         [$field,$data]=match($id){
             'I16'=>['form_without_horizontal_scroll',['viewport_width'=>$args[0],'content_width'=>$args[1],'form_operable'=>$args[2]]],

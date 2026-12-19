@@ -68,3 +68,15 @@ foreach([[[],['observed_at'=>'2026-01-03T00:00:00Z']],[['position'=>0],[]],[['fe
     catch(InvalidArgumentException){}
 }
 echo "PASS observed snippet, missing evidence, markup and observation bounds\n";
+
+$terms=['text'=>'DO_NOT_ECHO ЦІНА, ціна 07 X22 A А','targets'=>['ціна','07','7','X2','A','А']];
+$sample=['start'=>'2026-01-01','end'=>'2026-01-02','rows'=>[['keyword'=>'купити','intent'=>'unknown','coverage'=>$terms]]];
+$review=KeywordReview::review($sample,'ua');
+$coverage=$review['rows'][0]['coverage'];
+if($coverage['matched']!==4||$coverage['missing_indexes']!==[2,3]||$coverage['coverage_percent']!==66.6667
+    ||str_contains(json_encode($review),'DO_NOT_ECHO'))throw new RuntimeException('Identity or source leaked');
+foreach([[],['а','А'],[''],['two words'],[123],array_fill(0,201,'x')] as $bad){
+    try{KeywordReview::coverage(['targets'=>$bad]+$terms);throw new RuntimeException('Invalid targets');}
+    catch(InvalidArgumentException){}
+}
+echo "PASS unique declared terms, homographs, boundaries and withheld raw text\n";

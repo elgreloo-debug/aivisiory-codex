@@ -35,6 +35,29 @@ final class KeywordReview
         ],
     ];
 
+    /** Exact declared tokens, including single-character brands. No entity inference. */
+    public static function coverage(mixed $sample):array
+    {
+        if(!is_array($sample)||array_diff(array_keys($sample),['text','targets']))
+            throw new \InvalidArgumentException('INVALID_TERM_SAMPLE');
+        $text=Input::text($sample['text']??null,65536,true);
+        $targets=$sample['targets']??null;
+        if(!is_array($targets)||!array_is_list($targets)||!$targets||count($targets)>200)
+            throw new \InvalidArgumentException('INVALID_TARGETS');
+        $terms=[];
+        foreach($targets as $target){
+            $token=mb_strtolower(Input::text($target,150),'UTF-8');
+            if(!preg_match('/^[\p{L}\p{N}][\p{L}\p{M}\p{N}]*$/uD',$token)||isset($terms['t:'.$token]))
+                throw new \InvalidArgumentException('AMBIGUOUS_TARGET');
+            $terms['t:'.$token]=false;
+        }
+        preg_match_all('/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/u',mb_strtolower($text,'UTF-8'),$tokens);
+        foreach($tokens[0] as $token)if(isset($terms['t:'.$token]))$terms['t:'.$token]=true;
+        $matched=count(array_filter($terms));
+        return ['scope'=>'LITERAL_TOKENS_ONLY','requested'=>count($terms),'matched'=>$matched,
+            'coverage_percent'=>round(100*$matched/count($terms),4),'missing_indexes'=>array_keys(array_values($terms),false,true)];
+    }
+
     private static function observation(mixed $sample,string $keyword,array $period):array
     {
         if(!is_array($sample)||array_diff(array_keys($sample),['observed_at','location','description','result']))
@@ -61,9 +84,11 @@ final class KeywordReview
         $rows=[];
         $demand=[];
         $observations=[];
+        $coverage=[];
         $end=$analysis['period']['end'];
         $lastYear=(int)substr($end,0,4)-(substr($end,5)==='12-31'?0:1);
         foreach($input['rows'] as $original){
+            if(array_key_exists("coverage",$original))$coverage[Input::key($original["keyword"])]=self::coverage($original["coverage"]);
             if(array_key_exists('observation',$original))
                 $observations[Input::key($original['keyword'])]=self::observation($original['observation'],$original['keyword'],$analysis['period']);
             if(!array_key_exists('demand',$original))continue;
@@ -95,8 +120,9 @@ final class KeywordReview
                 'conflict'=>$suggestion!=='unknown'&&$item['intent']!=='unknown'&&$suggestion!==$item['intent']];
             if(isset($demand[$query]))$entry['demand']=$demand[$query];
             if(isset($observations[$query]))$entry['observation']=$observations[$query];
+            if(isset($coverage[$query]))$entry["coverage"]=$coverage[$query];
             $rows[]=$entry;
         }
-        return ['scope'=>$observations?'IMPORTED_KEYWORD_REVIEW':($demand?'IMPORTED_DEMAND_AND_LEXICAL_REVIEW':'LEXICAL_REVIEW_ONLY'),'provider_verified'=>false,'period'=>$analysis['period'],'rows'=>$rows];
+        return ['scope'=>($observations||$coverage)?'IMPORTED_KEYWORD_REVIEW':($demand?'IMPORTED_DEMAND_AND_LEXICAL_REVIEW':'LEXICAL_REVIEW_ONLY'),'provider_verified'=>false,'period'=>$analysis['period'],'rows'=>$rows];
     }
 }
