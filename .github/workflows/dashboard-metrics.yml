@@ -25,6 +25,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
+          coverage: none
           extensions: pdo_mysql, mbstring, dom, curl
       - name: Check dashboard on MySQL and Chrome
         env:
@@ -48,7 +49,7 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
           export CHROME_BIN="$(command -v google-chrome)"
           export DASHBOARD_ADDRESS=127.0.0.1:8123
-          php -d session.save_path="$sessions" -S "$DASHBOARD_ADDRESS" -t public scripts/dev_router.php > "$RUNNER_TEMP/dashboard.log" 2>&1 &
+          php -d opcache.jit=off -d log_errors=1 -d display_errors=0 -d session.save_path="$sessions" -S "$DASHBOARD_ADDRESS" -t public scripts/dev_router.php > "$RUNNER_TEMP/dashboard.log" 2>&1 &
           web=$!
           trap 'kill "$web" 2>/dev/null || true' EXIT
           curl --retry 5 --retry-connrefused -sS -o /dev/null "http://$DASHBOARD_ADDRESS/aivisiory/login"
@@ -60,7 +61,9 @@ jobs:
           done
           grep -q "^PASS archived project rejects save and transition" "$RUNNER_TEMP/google-ui.log"
           if grep -Eiq "(warning|fatal error|notice|deprecated|parse error):" "$RUNNER_TEMP/google-ui.log" "$RUNNER_TEMP/dashboard.log"; then
-            grep -Eioh "(warning|notice|deprecated|fatal error|parse error): [a-zA-Z0-9_]+|[a-zA-Z0-9_/-]+\.php on line [0-9]+" "$RUNNER_TEMP/dashboard.log" | sort | uniq -c | head -30 || true
+            grep -Eih "(warning|notice|deprecated|fatal error|parse error):" "$RUNNER_TEMP/google-ui.log" "$RUNNER_TEMP/dashboard.log" |
+              sed -E 's/\[[^]]*\]//g; s/[a-zA-Z0-9_=-]{20,}/[redacted]/g; s/[?].*$//; s/^[[:space:]]+//' |
+              cut -c1-220 | sort | uniq -c | head -15 || true
             echo "::error::PHP diagnostics during dashboard verification"
             exit 1
           fi
