@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-// Pair inventory only. This test does not execute or approve the underlying factors.
+// Validate inventory first, then run isolated examples and failure controls.
 $known=array_column(json_decode(file_get_contents(__DIR__.'/../config/factors.json'),true,512,JSON_THROW_ON_ERROR),'Factor','ID');
 $rows=[];$examples=[];
 foreach(file(__DIR__.'/fixtures/local/factor_pairs.tsv',FILE_IGNORE_NEW_LINES) as $line){
@@ -22,3 +22,4 @@ foreach($known as $id=>$name){
     $open++;
 }
 echo "PASS $open open IDs, ".count($examples)." independent case descriptions, inventory only\n";
+require __DIR__.'/pair_execution.php';

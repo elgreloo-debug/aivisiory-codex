@@ -1,0 +1,79 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/service.php';
+
+const PAIR_SERVICES=['H13','N04','N05','N06','N12','G30','C22','B27','J07','J08'];
+const PAIR_EXPORTS=['M11','M18','M22'];
+const PAIR_CATALOG='ebaed839c235e2f421a1d3ead572b2d16e9658c6f9db040824989d9c68a9db1f';
+
+function pairCatalog():array {
+    $dir=__DIR__.'/../../fixtures/local/';
+    $text=str_replace("\r\n","\n",file_get_contents($dir.'factor_pairs.tsv'));
+    if(hash('sha256',$text)!==PAIR_CATALOG)throw new LogicException('Descriptions changed. Review the corresponding inputs and expectations.');
+    $descriptions=[];
+    foreach(explode("\n",rtrim($text,"\n")) as $line){
+        [$id,$first,$second]=explode("\t",$line);
+        $descriptions[$id]=[$first,$second];
+    }
+    $inputs=json_decode(file_get_contents($dir.'factor_inputs.json'),true,32,JSON_THROW_ON_ERROR);
+    $rules=(require __DIR__.'/reference.php')+(require __DIR__.'/store.php');
+    if(count($descriptions)!==162 || array_keys($inputs)!==array_keys($descriptions)
+        || count($rules)!==count($inputs) || array_diff_key($inputs,$rules)){
+        throw new LogicException('Unmapped or unexpected ID');
+    }
+    foreach($inputs as $id=>$pair){
+        if(!is_array($pair)||array_keys($pair)!==[0,1])throw new LogicException("Missing case for $id");
+        foreach($pair as $case){
+            if(!is_array($case)||array_keys($case)!==[0,1]||!is_array($case[0])||!array_is_list($case[0]))
+                throw new LogicException("Bad case for $id");
+        }
+        if($pair[0][0]===$pair[1][0])throw new LogicException("Duplicate input $id");
+    }
+    return [$descriptions,$inputs,$rules];
+}
+
+function runPairChecks(array $descriptions,array $inputs,array $rules,bool $withServices):array {
+    $report=['scope'=>'LOCAL_SYNTHETIC','accepted'=>false,'ci_verified'=>false,
+        'catalog_sha256'=>PAIR_CATALOG,'checks'=>[],'application'=>[],'cases'=>[]];
+    foreach($inputs as $id=>$pair){
+        $export=in_array($id,PAIR_EXPORTS,true);
+        foreach($pair as $side=>[$args,$expected]){
+            $key=$id.($side?'.B':'.A');
+            $row=['description'=>$descriptions[$id][$side],'type'=>$export?'EXPORT_PREFLIGHT':'REFERENCE',
+                'input'=>$args,'expected'=>$expected];
+            try{
+                $row['actual']=$rules[$id](...$args);
+                $row['status']=$row['actual']===$expected?'PASS':'FAIL';
+            }catch(Throwable $e){
+                $row['status']='ERROR';
+                $row['error']=$e::class;
+            }
+            $app=['status'=>'BLOCKED','reason'=>'no_adapter'];
+            if($export){
+                $app=['status'=>$row['status'],'source'=>'export_preflight'];
+            }elseif(in_array($id,PAIR_SERVICES,true)){
+                try{
+                    $app=$withServices?probeService($id,$side,$args):['status'=>'BLOCKED','reason'=>'workbench_unavailable'];
+                }catch(InvalidArgumentException $e){
+                    $app=$id==='C22'&&$e->getMessage()==='INVALID_HTML_INPUT'
+                        ?['status'=>'BLOCKED','reason'=>'page_capture_unsupported']
+                        :['status'=>'ERROR','reason'=>'rejected_input'];
+                }catch(Throwable $e){
+                    $app=['status'=>'ERROR','reason'=>$e::class];
+                }
+            }
+            $row['application']=$app;
+            foreach(['checks'=>$row['status'],'application'=>$app['status']] as $group=>$state)
+                $report[$group][$state]=($report[$group][$state]??0)+1;
+            $report['cases'][$key]=$row;
+        }
+    }
+    return $report;
+}
+
+function pairExit(array $report,bool $strict):int {
+    foreach(['checks','application','catalog'] as $group){
+        if(!empty($report[$group]['FAIL'])||!empty($report[$group]['ERROR']))return 1;
+    }
+    return $strict&&!empty($report['application']['BLOCKED'])?2:0;
+}

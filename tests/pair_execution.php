@@ -1,0 +1,47 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/support/pairs/runner.php';
+
+function requirePair(bool $ok,string $name):void {
+    if(!$ok)throw new RuntimeException("Pair regression: $name");
+}
+
+function runPairProcess(array $options,int $expected):array {
+    $p=proc_open([PHP_BINARY,__DIR__.'/../scripts/run_factor_pairs.php',...$options],
+        [['file','/dev/null','r'],['pipe','w'],STDERR],$pipes);
+    if(!is_resource($p))throw new RuntimeException('Pair command unavailable');
+    $raw=stream_get_contents($pipes[1]);
+    fclose($pipes[1]);
+    requirePair(proc_close($p)===$expected,'exit code');
+    $report=json_decode($raw,true,32,JSON_THROW_ON_ERROR);
+    requirePair($report['exit']===$expected&&!$report['accepted']&&!$report['ci_verified'],'scope');
+    requirePair($report['checks']===['PASS'=>324]&&$report['catalog']===['PASS'=>324],'raw and catalog');
+    requirePair(count($report['cases'])===324&&array_sum($report['application'])===324,'complete run');
+    foreach(PAIR_EXPORTS as $id)foreach(['A','B'] as $side)
+        requirePair($report['cases']["$id.$side"]['application']['status']==='PASS',"$id.$side");
+    return $report;
+}
+
+$r=runPairProcess([],0);
+requirePair(($r['application']['BLOCKED']??0)>0,'missing adapters stay blocked');
+requirePair(pairExit($r,true)===2,'strict gating');
+requirePair($r['cases']['O18.A']['actual']===0&&$r['cases']['O18.B']['actual']===null,'null vs zero');
+requirePair($r['cases']['M22.B']['actual']==='duplicate_event','specific rejection');
+requirePair($r['cases']['J08.A']['actual']===2,'distinct numeric strings');
+echo 'PASS 324 controls and catalog round trips, application '.json_encode($r['application'])."\n";
+
+// Mutate only the in-memory test copy. One mismatch and one exception must
+// be isolated, visible in the exit status and never skip the last case.
+require_once __DIR__.'/../src/ServiceWorkbench/Input.php';
+require_once __DIR__.'/../src/Seo/StoreExportPreflight.php';
+[$labels,$cases,$rules]=pairCatalog();
+$cases['P03'][0][1]=1000;
+$rules['P04']=static function($text,$terms){
+    if($text==='a b')throw new RuntimeException('deliberate');
+    return 10.0;
+};
+$bad=runPairChecks($labels,$cases,$rules,false);
+requirePair($bad['cases']['P03.A']['status']==='FAIL'&&$bad['cases']['P04.A']['status']==='ERROR','negative controls');
+requirePair($bad['cases']['P04.B']['status']==='PASS'&&$bad['cases']['M22.B']['status']==='PASS','continuation');
+requirePair(pairExit($bad,false)===1&&pairExit($bad,true)===1&&count($bad['cases'])===324,'failure priority');
+echo "PASS mismatch, exception, continuation, blocked strict status and no automatic acceptance\n";
