@@ -75,8 +75,9 @@ const base='http://'+DASHBOARD_ADDRESS;
       const row=p.locator('#service-content .evidence-item').filter({has:p.locator('h5',{hasText:new RegExp('^'+id+'$')})});
       assert.equal(await row.count(),1,id+' '+stage);
       const evidence=JSON.parse(await row.locator('pre').textContent());
-      const count=name==="shop_after"?0:name==="shop_before"?(id==="A24"?2:1):name==="shop_broken"&&id==="A24"?1:null;
+      const count=name==="flow_before"?Number(["M12","M13","M14","M20","M21"].includes(id)):name.endsWith("_after")?0:name==="shop_before"?(id==="A24"?2:1):name==="shop_broken"&&id==="A24"?1:null;
       assert.equal(evidence.review_errors??null,count,name+" "+id);
+      if(name.startsWith("flow")&&["M12","M13","M14","M20","M21"].includes(id))assert.equal(evidence.journey_records,id==="M20"?2:id==="M21"?1:3);
       const summary=await row.locator(".element-counts").innerText();
       assert.ok(summary.length>4&&!summary.includes('_'),summary);
       const advice=(await row.locator('p:not(.muted):not(.factor-limitation)').last().innerText()).replace(/^[^:]+:\s*/,'');
@@ -88,7 +89,7 @@ const base='http://'+DASHBOARD_ADDRESS;
     console.log('SHOP',lang,name,ids.join(','),'PASS');
    }
   }
-  assert.equal(seen.size,12);
+  assert.equal(seen.size,18);
   assert.equal(issues.size,0,[...issues].join(','));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

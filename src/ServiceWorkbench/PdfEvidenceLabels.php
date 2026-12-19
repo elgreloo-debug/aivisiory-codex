@@ -32,6 +32,13 @@ final class PdfEvidenceLabels {
  }
 
  private const FIELDS=[
+  'journey_records'=>['Imported steps','Шагов из журнала','Кроків із журналу'],
+  'rejection_errors'=>['Incorrect rejection','Ошибка при отказе','Помилка під час відмови'],
+  'delivery_errors'=>['Delivery errors','Ошибки получения заявки','Помилки отримання заявки'],
+  'retry_errors'=>['Retry errors','Ошибки повтора','Помилки повтору'],
+  'binding_errors'=>['Wrong form or destination','Ошибка формы или адреса','Помилка форми чи адреси'],
+  'payload_errors'=>['Product or quantity errors','Ошибки товара или количества','Помилки товару або кількості'],
+  'path_errors'=>['Broken product path','Ошибка пути к товару','Помилка шляху до товару'],
   'checked_items'=>['Items checked','Проверено элементов','Перевірено елементів'],
   'review_errors'=>['Discrepancies','Расхождения','Розбіжності'],
   'absent_types'=>['Missing types','Нет типов','Немає типів'],

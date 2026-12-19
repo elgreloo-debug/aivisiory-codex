@@ -8,17 +8,18 @@ require_once __DIR__.'/../src/ServiceWorkbench/Pdf.php';
 require_once __DIR__.'/support/PdfOrder.php';
 function ok7(bool $ok,string $what):void{if(!$ok)throw new RuntimeException($what);}
 require_once __DIR__.'/support/Shop33.php';
+require_once __DIR__."/support/StoreFlow33.php";
 $ids=array_merge(['L15','A24'],array_map(fn($i)=>sprintf('M%02d',$i),range(1,22)));
 $run=fn($data,$lang='en')=>Executor::run('schema',$data,7,$lang,['url'=>'https://example.org/page']);
 $pages=0;
-foreach(['en','ru','ua'] as $lang)foreach(shop33() as $name=>$data){
+foreach(['en','ru','ua'] as $lang)foreach(shop33()+storeFlow33() as $name=>$data){
  $result=$run($data,$lang);
  $rows=array_column($result['checks'],null,'code');
  $saved=['id'=>42,'created_at'=>'2026-11-07 12:00:00','result'=>$result];
  $html=html_entity_decode(strip_tags(View::render($saved,$lang)),ENT_QUOTES|ENT_HTML5,'UTF-8');
  $expected=['#42'];
  foreach($ids as $id){
-  $n=match($name){'shop_before'=>$id==='A24'?2:1,'shop_after'=>0,'shop_broken'=>$id==='A24'?1:null,default=>null};
+  $n=match($name){'flow_after'=>0,'flow_before'=>(int)in_array($id,['M12','M13','M14','M20','M21'],true),'shop_before'=>$id==='A24'?2:1,'shop_after'=>0,'shop_broken'=>$id==='A24'?1:null,default=>null};
   $c=$rows[$id];
   ok7($c['status']===($n===null?'NOT_MEASURED':($n?'NEEDS_REVIEW':'OBSERVED')),"$name $id state ".$c['status']);
   ok7($c['evidence']['review_errors']===$n,"$name $id count ".$c['evidence']['review_errors']);
@@ -81,3 +82,31 @@ foreach([['expected_types'=>['Other']],['expected_types'=>['Service','Service']]
  catch(InvalidArgumentException $e){ok7($e->getMessage()==='INVALID_SERVICE_INPUT','reason');$assertions++;}
 }
 echo "PASS $assertions boundary checks\n";
+$flow=storeFlow33()['flow_after'];
+$probe=static function($d,$id,$n)use($run,$check){
+ $rows=array_column($run($d)['checks'],null,'code');
+ $check($rows,$id,$n);
+ ok7($rows[$id]['source']==='USER_IMPORTED_DATA','log origin');
+};
+foreach(['registration'=>'M12','quote'=>'M13','lead'=>'M14'] as $key=>$id){
+ foreach([[0,'receipt','wrong'],[0,'status',201],[1,'total',0],[1,'status',202],[2,'receipt','other'],[2,'status',500],[2,'request','unrelated'],[2,'total',2]] as [$i,$field,$v]){
+  $d=$flow;$d['schema_review']['journeys'][$key]['steps'][$i][$field]=$v;$probe($d,$id,1);
+ }
+ $d=$flow;$d['schema_review']['journeys'][$key]['form']='wrong';$probe($d,$id,1);
+ foreach(['<fieldset disabled><input type="email" name="contact"></fieldset>'=>1,
+  '<fieldset disabled><legend><input type="email" name="contact"></legend></fieldset>'=>0,
+  '<input type="email" form="missing" name="contact">'=>1,
+  '<input type="EMAIL" name="contact" readonly>'=>1,
+  '<input type="EMAIL" name="contact">'=>0] as $replacement=>$n){
+  $d=$flow;$d['html']=str_replace('<input type="email" name="contact">',$replacement,$d['html']);$probe($d,$id,$n);
+ }
+}
+foreach([['catalog','links',[],'M20'],['catalog','status',503,'M20'],['catalog','received_sku','T2','M20'],['checkout','url','https://example.org/other','M21'],['checkout','status',404,'M21'],['quote','received_sku','T2','M13']] as [$key,$field,$v,$id]){
+ $d=$flow;$d['schema_review']['journeys'][$key][$field]=$v;$probe($d,$id,1);
+}
+foreach([['quote','quantity',0],['lead','steps',[]],['catalog','url','file:///tmp/x'],['lead','extra','private'],['checkout','status','200'],['lead','request','quote']] as [$key,$field,$v]){
+ $d=$flow;$d['schema_review']['journeys'][$key][$field]=$v;
+ try{$run($d);throw new RuntimeException('invalid log');}
+ catch(InvalidArgumentException $e){ok7($e->getMessage()==='INVALID_SERVICE_INPUT','input');$assertions++;}
+}
+echo "PASS $assertions total boundary checks\n";

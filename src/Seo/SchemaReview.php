@@ -2,9 +2,10 @@
 declare(strict_types=1);
 namespace AIVisiory\Seo;
 use AIVisiory\Audit\SchemaAudit;
+require_once __DIR__.'/StoreJourney.php';
 
 final class SchemaReview {
- public const VERSION='schema-review-20261219';
+ public const VERSION='schema-review-20261219-journeys';
  public const EXTRA=[
   'Service'=>['name','provider'],'WebPage'=>['name','url'],'CollectionPage'=>['name','url'],
   'ItemList'=>['itemListElement'],'ProductGroup'=>['name','hasVariant','variesBy'],
@@ -43,6 +44,8 @@ final class SchemaReview {
     if(!is_array($v)||!array_is_list($v)||!$v||count($v)>10)$reject();
     foreach($v as $t)if(!is_string($t)||!isset(self::EXTRA[$t]))$reject();
     if(count(array_unique($v))!==count($v))$reject();
+   }elseif($key==='journeys'){
+    StoreJourney::validate($r);
    }elseif($key==='store'){
     if($v!==true)$reject();
    }elseif($key==='funnel'){
@@ -76,7 +79,11 @@ final class SchemaReview {
   $texts=PageElements::texts($lang);
   $emit=static function($id,?int $errors,int $count,array $more=[])use(&$out,$canonical,$texts,$data,$r){
    $factor=$canonical[$id];
-   $factor['source']=in_array($id,['M11','M18','M22'],true)&&$errors!==null?'USER_IMPORTED_DATA':'HTML_ONLY';
+   $hasLog=($more['journey_records']??0)>0;
+   if($hasLog){
+    $errors+=array_sum($more)-$more['journey_records'];
+   }
+   $factor['source']=$hasLog||in_array($id,['M11','M18','M22'],true)&&$errors!==null?'USER_IMPORTED_DATA':'HTML_ONLY';
    $factor['status']=$errors===null?'NOT_MEASURED':($errors?'NEEDS_REVIEW':'OBSERVED');
    $factor['evidence']=['measurement_version'=>PageElements::VERSION,'review_version'=>self::VERSION,
     'html_sha256'=>hash('sha256',$data['html']),'review_sha256'=>hash('sha256',json_encode($r,JSON_THROW_ON_ERROR)),
@@ -205,15 +212,15 @@ final class SchemaReview {
   foreach(['registration'=>'M12','quote'=>'M13','lead'=>'M14'] as $key=>$id){
    $forms=[];
    foreach($xp->query('//form[@id]') as $form)if($form->getAttribute('id')===($r[$key]??null))$forms[]=$form;
-   $ok=count($forms)===1&&$xp->evaluate('boolean(.//input[@name and normalize-space(@name)!="" and not(@disabled) and @type="email"] and (.//button[not(@disabled) and (not(@type) or @type="submit") and normalize-space(.)!=""] or .//input[@type="submit" and not(@disabled) and normalize-space(@value)!=""]))',$forms[0]);
-   $emit($id,isset($r[$key])?(int)!$ok:null,count($forms));
+   $ok=count($forms)===1&&StoreJourney::controls($xp,$forms[0]);
+   $emit($id,isset($r[$key])?(int)!$ok:null,count($forms),StoreJourney::compare($key,$r,$skus));
   }
   $orgs=$groups['Organization']??[];
   $orgBound=count($orgs)*strlen($body)<=4000000;
   if($orgBound)foreach($orgs as $org)if(!$match($org['name']??null)||!filter_var(is_string($org['email']??null)?$org['email']:'',FILTER_VALIDATE_EMAIL)||!$match($org['email']))$bad[17]++;
   $emit('M17',$orgBound&&$orgs?$bad[17]:null,count($orgs));
   foreach(['catalog'=>'M20','checkout'=>'M21'] as $key=>$id)
-   $emit($id,isset($r[$key])?(int)!isset($links[$r[$key]]):null,count($links));
+   $emit($id,isset($r[$key])?(int)!isset($links[$r[$key]]):null,count($links),StoreJourney::compare($key,$r,$skus));
   $flow=$r['funnel']??null;$losses=[];
   if($flow)for($i=1;$i<4;$i++){
    if($flow[$i]>$flow[$i-1])$bad[22]++;
