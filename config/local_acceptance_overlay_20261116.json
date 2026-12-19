@@ -34,6 +34,13 @@
       "next_action": "Baseline выбран по делегированию владельца; правовые категории/применение retention и измеренный restore/RPO/RTO не доказаны. Не просить повторно выбрать тот же baseline."
     },
     "imports:native-cli": {
+      "receipt": "verification/native-cli-replay/review.json",
+      "proof_check": {
+        "state": "VERIFIED_SCOPED",
+        "full_acceptance": false,
+        "source_hashes": "verification/native-cli-replay/review.json#/general/imports:million-json",
+        "validation": "php scripts/verify_launch_report.php"
+      },
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
       "evidence": "verification/native-cli-replay/review.json",
