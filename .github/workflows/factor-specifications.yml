@@ -1,0 +1,20 @@
+name: Factor specification checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  definitions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: dom, mbstring, intl, curl
+          coverage: none
+      - name: Check definitions and paired examples
+        run: php tests/factor_specifications.php
+      - name: Check local import, integration and counterexamples
+        run: php scripts/offline_package.php imports
