@@ -1,0 +1,61 @@
+{
+    "scope": "Synthetic saved-mode regression cases, not historical proofs",
+    "cases": {
+        "ctr_opportunities": {
+            "input": {
+                "gsc_metrics": [
+                    {
+                        "query": "seo audit",
+                        "impressions": 100,
+                        "clicks": 2,
+                        "position": 10
+                    }
+                ]
+            },
+            "expected_paths": {
+                "metrics.opportunities": 1
+            },
+            "counterexample_input": {
+                "gsc_metrics": [
+                    {
+                        "query": "seo audit",
+                        "impressions": 100,
+                        "clicks": 3,
+                        "position": 10
+                    }
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.opportunities": 0
+            }
+        },
+        "ranking_opportunities": {
+            "input": {
+                "gsc_metrics": [
+                    {
+                        "query": "seo audit",
+                        "impressions": 100,
+                        "clicks": 2,
+                        "position": 20
+                    }
+                ]
+            },
+            "expected_paths": {
+                "metrics.opportunities": 1
+            },
+            "counterexample_input": {
+                "gsc_metrics": [
+                    {
+                        "query": "seo audit",
+                        "impressions": 100,
+                        "clicks": 2,
+                        "position": 21
+                    }
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.opportunities": 0
+            }
+        }
+    }
+}

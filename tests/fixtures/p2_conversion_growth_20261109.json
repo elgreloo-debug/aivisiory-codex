@@ -1,0 +1,74 @@
+{
+    "scope": "Synthetic saved-mode regression cases, not historical proofs",
+    "cases": {
+        "growth_opportunities": {
+            "input": {
+                "history": [
+                    {
+                        "date": "2026-10-01",
+                        "value": 100
+                    },
+                    {
+                        "date": "2026-10-02",
+                        "value": 70
+                    }
+                ],
+                "keywords": [
+                    "audit",
+                    "test"
+                ]
+            },
+            "expected_paths": {
+                "metrics.keyword_count": 2
+            },
+            "counterexample_input": {
+                "history": [
+                    {
+                        "date": "2026-10-01",
+                        "value": 100
+                    },
+                    {
+                        "date": "2026-10-02",
+                        "value": 70
+                    }
+                ],
+                "keywords": [
+                    "audit"
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.keyword_count": 1
+            }
+        },
+        "conversion_opportunities": {
+            "input": {
+                "gsc": {
+                    "clicks": 10,
+                    "impressions": 100
+                },
+                "ga4": {
+                    "sessions": 200,
+                    "conversions": 0,
+                    "converted_sessions": 0
+                }
+            },
+            "expected_paths": {
+                "metrics.ga4_sessions": 200
+            },
+            "counterexample_input": {
+                "gsc": {
+                    "clicks": 10,
+                    "impressions": 100
+                },
+                "ga4": {
+                    "sessions": 50,
+                    "conversions": 0,
+                    "converted_sessions": 0
+                }
+            },
+            "counterexample_expected_paths": {
+                "metrics.ga4_sessions": 50
+            }
+        }
+    }
+}

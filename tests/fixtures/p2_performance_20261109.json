@@ -1,0 +1,51 @@
+{
+    "scope": "Synthetic saved-mode regression cases, not historical proofs",
+    "cases": {
+        "pagespeed/field_samples": {
+            "input": {
+                "observed_at": "2026-10-02T12:00:00Z",
+                "kind": "field_samples",
+                "lcp_ms": [
+                    2000,
+                    2500,
+                    4000,
+                    5000
+                ]
+            },
+            "expected_paths": {
+                "metrics.lcp_ms": 4000
+            },
+            "counterexample_input": {
+                "observed_at": "2026-10-02T12:00:00Z",
+                "kind": "field_samples",
+                "lcp_ms": [
+                    1000,
+                    1000,
+                    1000,
+                    1000
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.lcp_ms": 1000
+            }
+        },
+        "pagespeed/lab": {
+            "input": {
+                "observed_at": "2026-10-02T12:00:00Z",
+                "kind": "lab",
+                "lighthouse_performance": 0.95
+            },
+            "expected_paths": {
+                "metrics.lighthouse_performance": 0.95
+            },
+            "counterexample_input": {
+                "observed_at": "2026-10-02T12:00:00Z",
+                "kind": "lab",
+                "lighthouse_performance": 0.4
+            },
+            "counterexample_expected_paths": {
+                "metrics.lighthouse_performance": 0.4
+            }
+        }
+    }
+}

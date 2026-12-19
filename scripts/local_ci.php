@@ -15,8 +15,8 @@ if ($batch) {
 }
 $extended=preg_match("/^(google|coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !in_array($profile, ['wallet','rules','pdf','services','drafts','canonical','google','native','history','recovery','ui','chromium','firefox','webkit','report'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php wallet|rules|pdf|services|drafts|canonical|google|native|history|recovery|ui|chromium|firefox|webkit|report|google-ENGINE|coverage-ENGINE|journey-ENGINE|iphone-webkit|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !in_array($profile, ['pilot-store','wallet','rules','pdf','services','drafts','canonical','google','native','history','recovery','ui','chromium','firefox','webkit','report'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php pilot-store|wallet|rules|pdf|services|drafts|canonical|google|native|history|recovery|ui|chromium|firefox|webkit|report|google-ENGINE|coverage-ENGINE|journey-ENGINE|iphone-webkit|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -182,7 +182,17 @@ try {
         }
     } else {
         disposableMysql($dir,$server,$profile==='google');
-        if ($profile==='wallet') {
+        if ($profile==='pilot-store') {
+            require_once 'tests/support/P2ServiceFixture_20261109.php';
+            putenv('AIVISIORY_P2_MODES='.implode(',',P2ServiceFixture::PILOT_MODES));
+            launchLocal(['php',"-d","sys_temp_dir=$dir","tests/service_p2_store_20261109.php","--local"],$log);
+            $files=glob("$dir/p2-*/store.json");
+            if(count($files)!==1)throw new RuntimeException('Missing pilot storage result');
+            $report=json_decode(file_get_contents($files[0]),true,64,JSON_THROW_ON_ERROR);
+            if ($report['status']!=='PASS'||$report['failures']!==[]||$report['selected_modes']!==P2ServiceFixture::PILOT_MODES||
+                count($report['modes'])!==count(P2ServiceFixture::PILOT_MODES)||preg_match('/Warning:|Notice:|Fatal error:/',file_get_contents($log)))
+                throw new RuntimeException('Incomplete pilot storage tests');
+        } elseif ($profile==='wallet') {
             foreach (["wallet_integrity_v144","wallet_integrity_hardening_v145","wallet_audit_strict_v260","wallet_ledger_order","wallet_reservation_v137","wallet_settlement_v140"] as $test)
                 launchLocal(["php","tests/$test.php"],$log);
             foreach (['DSN','DB_USER','DB_PASSWORD'] as $key) {

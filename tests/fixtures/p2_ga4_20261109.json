@@ -1,0 +1,213 @@
+{
+    "scope": "New synthetic cases for registered modes. Not historical evidence.",
+    "cases": {
+        "ga4/observations": {
+            "input": {
+                "start": "2026-10-01",
+                "end": "2026-10-31",
+                "rows": [
+                    {
+                        "date": "2026-10-20",
+                        "url": "https://example.org/a",
+                        "channel": "Organic Search",
+                        "sessions": 100,
+                        "conversions": 3,
+                        "converted_sessions": 2,
+                        "revenue_cents": 1234
+                    }
+                ],
+                "currency": "KWD"
+            },
+            "expected_paths": {
+                "metrics.sessions": 100,
+                "metrics.conversions": 3,
+                "metrics.revenue_cents": 1234
+            },
+            "counterexample_input": {
+                "start": "2026-10-01",
+                "end": "2026-10-31",
+                "rows": [
+                    {
+                        "date": "2026-10-20",
+                        "url": "https://example.org/a",
+                        "channel": "Organic Search",
+                        "sessions": 100,
+                        "conversions": 0,
+                        "converted_sessions": 0,
+                        "revenue_cents": 1
+                    }
+                ],
+                "currency": "KWD"
+            },
+            "counterexample_expected_paths": {
+                "metrics.sessions": 100,
+                "metrics.conversions": 0,
+                "metrics.revenue_cents": 1
+            }
+        },
+        "ga4/native_envelope": {
+            "input": {
+                "provider": "google_ga4",
+                "period": {
+                    "start": "2026-10-01",
+                    "end": "2026-10-31"
+                },
+                "request_context": {
+                    "property": "properties/123",
+                    "timezone": "Europe/Kyiv",
+                    "sampled": false,
+                    "complete": true
+                },
+                "response": {
+                    "metadata": {
+                        "currencyCode": "KWD"
+                    },
+                    "dimensionHeaders": [
+                        {
+                            "name": "date"
+                        },
+                        {
+                            "name": "pageLocation"
+                        },
+                        {
+                            "name": "sessionDefaultChannelGroup"
+                        }
+                    ],
+                    "metricHeaders": [
+                        {
+                            "name": "sessions"
+                        },
+                        {
+                            "name": "keyEvents"
+                        },
+                        {
+                            "name": "totalRevenue"
+                        }
+                    ],
+                    "rows": [
+                        {
+                            "dimensionValues": [
+                                {
+                                    "value": "20261020"
+                                },
+                                {
+                                    "value": "https://example.org/a"
+                                },
+                                {
+                                    "value": "Organic Search"
+                                }
+                            ],
+                            "metricValues": [
+                                {
+                                    "value": "100"
+                                },
+                                {
+                                    "value": "3"
+                                },
+                                {
+                                    "value": "1.234"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            "expected_paths": {
+                "metrics.sessions": 100,
+                "metrics.conversions": 3,
+                "metrics.revenue_cents": 1234
+            },
+            "counterexample_input": {
+                "provider": "google_ga4",
+                "period": {
+                    "start": "2026-10-01",
+                    "end": "2026-10-31"
+                },
+                "request_context": {
+                    "property": "properties/123",
+                    "timezone": "Europe/Kyiv",
+                    "sampled": false,
+                    "complete": true
+                },
+                "response": {
+                    "metadata": {
+                        "currencyCode": "KWD"
+                    },
+                    "dimensionHeaders": [
+                        {
+                            "name": "date"
+                        },
+                        {
+                            "name": "pageLocation"
+                        },
+                        {
+                            "name": "sessionDefaultChannelGroup"
+                        }
+                    ],
+                    "metricHeaders": [
+                        {
+                            "name": "sessions"
+                        },
+                        {
+                            "name": "keyEvents"
+                        },
+                        {
+                            "name": "totalRevenue"
+                        }
+                    ],
+                    "rows": [
+                        {
+                            "dimensionValues": [
+                                {
+                                    "value": "20261020"
+                                },
+                                {
+                                    "value": "https://example.org/a"
+                                },
+                                {
+                                    "value": "Organic Search"
+                                }
+                            ],
+                            "metricValues": [
+                                {
+                                    "value": "100"
+                                },
+                                {
+                                    "value": "0"
+                                },
+                                {
+                                    "value": "0.001"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            "counterexample_expected_paths": {
+                "metrics.sessions": 100,
+                "metrics.conversions": 0,
+                "metrics.revenue_cents": 1
+            }
+        },
+        "ga4/csv_envelope": {
+            "input": {
+                "_csv": "Date,Page location,Session default channel group,Sessions,Key events,Total revenue,Currency\n20261020,https://example.org/a,Organic Search,100,3,1.234,KWD\n",
+                "_csv_context": []
+            },
+            "expected_paths": {
+                "metrics.sessions": 100,
+                "metrics.conversions": 3,
+                "metrics.revenue_cents": 1234
+            },
+            "counterexample_input": {
+                "_csv": "Date,Page location,Session default channel group,Sessions,Key events,Total revenue,Currency\n20261020,https://example.org/a,Organic Search,100,0,0.001,KWD\n",
+                "_csv_context": []
+            },
+            "counterexample_expected_paths": {
+                "metrics.sessions": 100,
+                "metrics.conversions": 0,
+                "metrics.revenue_cents": 1
+            }
+        }
+    }
+}

@@ -1,0 +1,146 @@
+{
+    "scope": "Synthetic saved-mode regression cases, not historical proofs",
+    "cases": {
+        "gsc_queries/observations": {
+            "input": {
+                "start": "2026-10-01",
+                "end": "2026-10-31",
+                "rows": [
+                    {
+                        "date": "2026-10-20",
+                        "url": "https://example.org/a",
+                        "query": "parts",
+                        "clicks": 2,
+                        "impressions": 100,
+                        "position": 4
+                    }
+                ]
+            },
+            "expected_paths": {
+                "metrics.clicks": 2,
+                "metrics.impressions": 100,
+                "metrics.ctr": 0.02,
+                "metrics.position": 4
+            },
+            "counterexample_input": {
+                "start": "2026-10-01",
+                "end": "2026-10-31",
+                "rows": [
+                    {
+                        "date": "2026-10-20",
+                        "url": "https://example.org/a",
+                        "query": "parts",
+                        "clicks": 0,
+                        "impressions": 100,
+                        "position": 4
+                    }
+                ]
+            },
+            "counterexample_expected_paths": {
+                "metrics.clicks": 0,
+                "metrics.ctr": 0,
+                "metrics.impressions": 100
+            }
+        },
+        "gsc_queries/native_envelope": {
+            "input": {
+                "provider": "google_gsc",
+                "period": {
+                    "start": "2026-10-01",
+                    "end": "2026-10-31"
+                },
+                "request_context": {
+                    "property": "sc-domain:example.org",
+                    "timezone": "America/Los_Angeles",
+                    "dimensions": [
+                        "query",
+                        "page",
+                        "date"
+                    ],
+                    "filters": [],
+                    "sampled": false,
+                    "complete": true
+                },
+                "response": {
+                    "rows": [
+                        {
+                            "keys": [
+                                "parts",
+                                "https://example.org/a",
+                                "2026-10-20"
+                            ],
+                            "clicks": 2,
+                            "impressions": 100,
+                            "position": 4
+                        }
+                    ]
+                }
+            },
+            "expected_paths": {
+                "metrics.clicks": 2,
+                "metrics.impressions": 100,
+                "metrics.ctr": 0.02,
+                "metrics.position": 4
+            },
+            "counterexample_input": {
+                "provider": "google_gsc",
+                "period": {
+                    "start": "2026-10-01",
+                    "end": "2026-10-31"
+                },
+                "request_context": {
+                    "property": "sc-domain:example.org",
+                    "timezone": "America/Los_Angeles",
+                    "dimensions": [
+                        "query",
+                        "page",
+                        "date"
+                    ],
+                    "filters": [],
+                    "sampled": false,
+                    "complete": true
+                },
+                "response": {
+                    "rows": [
+                        {
+                            "keys": [
+                                "parts",
+                                "https://example.org/a",
+                                "2026-10-20"
+                            ],
+                            "clicks": 0,
+                            "impressions": 100,
+                            "position": 4
+                        }
+                    ]
+                }
+            },
+            "counterexample_expected_paths": {
+                "metrics.clicks": 0,
+                "metrics.ctr": 0,
+                "metrics.impressions": 100
+            }
+        },
+        "gsc_queries/csv_envelope": {
+            "input": {
+                "_csv": "Date,Query,Page,Clicks,Impressions,Position\n2026-10-20,parts,https://example.org/a,2,100,4\n",
+                "_csv_context": []
+            },
+            "expected_paths": {
+                "metrics.clicks": 2,
+                "metrics.impressions": 100,
+                "metrics.ctr": 0.02,
+                "metrics.position": 4
+            },
+            "counterexample_input": {
+                "_csv": "Date,Query,Page,Clicks,Impressions,Position\n2026-10-20,parts,https://example.org/a,0,100,4\n",
+                "_csv_context": []
+            },
+            "counterexample_expected_paths": {
+                "metrics.clicks": 0,
+                "metrics.ctr": 0,
+                "metrics.impressions": 100
+            }
+        }
+    }
+}
