@@ -34,6 +34,23 @@ async function main(){
    await p.waitForURL('**/'+destination+'?*');
   }
   await p.goto(base+'/aivisiory/login?lang=ru');await login(user,'dashboard');
+  const managerLink='a[href*="/account/admin?"]';
+  const peer=await ctx.newPage();
+  await peer.goto(base+'/aivisiory/dashboard?lang=ru',{waitUntil:'networkidle'});
+  for(const page of [p,peer])assert.ok(await page.locator(managerLink).count()>0);
+  assert.equal(await client.command('reader'),'1');
+  for(const page of [p,peer]){
+   await page.bringToFront();
+   await page.evaluate(()=>window.dispatchEvent(new Event('focus'))).catch(()=>{});
+   await page.waitForSelector(managerLink,{state:'detached'});
+   await page.waitForSelector('script[data-dashboard-tab]',{state:'attached'});
+   assert.equal(await page.locator(managerLink).count(),0);
+  }
+  assert.equal(await client.command('owner'),'1');
+  await peer.close();await p.bringToFront();
+  await p.evaluate(()=>window.dispatchEvent(new Event('focus'))).catch(()=>{});
+  await p.waitForSelector(managerLink,{state:'attached'});
+  console.log('PASS two tenant dashboards rechecked owner to reader and back');
   const data=JSON.stringify(operator.input);
   const run=p.locator('#service-run'),field=p.locator('#service-data');
   for(const switched of [false,true]){
@@ -73,6 +90,22 @@ async function main(){
     console.log('PASS different owner isolated and revoked project denied after login');
    }
   }
+  // Recheck project-only loss independently from credential expiry.
+  await p.goto(base+'/aivisiory/login?lang=ru');
+  await login(user,'dashboard');
+  await p.goto(base+user.path,{waitUntil:'networkidle'});
+  const otherTab=await ctx.newPage();
+  await otherTab.goto(base+user.path,{waitUntil:'networkidle'});
+  assert.equal(await client.command('removeProject'),'1');
+  assert.equal((await ctx.request.get(base+user.path)).status(),403);
+  for(const page of [p,otherTab]){
+   await page.bringToFront();
+   await page.evaluate(()=>window.dispatchEvent(new Event('focus'))).catch(()=>{});
+   await page.waitForURL('**/dashboard?*');
+   assert.equal(await page.locator('#workspace-config').count(),0);
+  }
+  await otherTab.close();
+  console.log('PASS project-only revocation retires two workspaces with valid session');
   await p.goto(base+'/aivisiory/admin/login?lang=ru');await login(operator,'admin');
   const second=await ctx.newPage();
   const reports=base+'/aivisiory/admin/reports?lang=ru';
@@ -97,6 +130,7 @@ async function main(){
   await p.evaluate(()=>window.dispatchEvent(new Event('focus')));
   await p.waitForURL('**/admin/login?*');
   assert.notEqual((await ctx.request.get(reports)).status(),200);
+  assert.equal(await op.command('revocations'),'SESSION_ROLE_CHANGED,SESSION_DISABLED');
   assert.deepEqual(errors,[]);
   console.log('PASS operator login and audit, two tabs revoked, auditor login, stale tab isolation, disabled account',engine);
  }finally{await browser.close();await Promise.all([op.stop(),client.stop()]);}

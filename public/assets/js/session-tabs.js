@@ -27,6 +27,22 @@
   document.addEventListener('visibilitychange',check);
  }catch(_){}
  if(signal)channel?.postMessage('signin');
+ const dashboard=document.currentScript.dataset.dashboardTab;
+ if(dashboard){
+  let pending=false;
+  async function refreshRole(){
+   if(document.hidden||pending||redirected)return;
+   pending=true;
+   try{
+    const result=await fetch('/aivisiory/dashboard',{headers:{'X-Dashboard-Tab':dashboard},cache:'no-store',redirect:'error'});
+    if([401,403].includes(result.status))retire();
+   }catch(_){/* Offline. All privileged requests still revalidate on the server. */}
+   finally{pending=false;}
+  }
+  document.addEventListener('visibilitychange',refreshRole);
+  window.addEventListener('focus',refreshRole);
+  window.addEventListener('pageshow',event=>{if(event.persisted)refreshRole();});
+ }
 })();
 
 // Recovery is opt-in. Only a manual JSON draft can be carried across sign-in.

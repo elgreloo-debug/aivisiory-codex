@@ -19,6 +19,9 @@ try{
  echo json_encode(['email'=>$email,'password'=>$password,'input'=>linkChain(0)],JSON_THROW_ON_ERROR)."\n";
  while(($line=fgets(STDIN))!==false&&trim($line)!=='stop'){
   switch(trim($line)){
+   case 'revocations':
+    $q=$db->prepare("SELECT event FROM platform_admin_audit WHERE admin_id=? AND event IN ('SESSION_DISABLED','SESSION_ROLE_CHANGED') ORDER BY id");
+    $q->execute([$id]);echo implode(',',$q->fetchAll(PDO::FETCH_COLUMN))."\n";break;
    case 'code':echo PlatformAuth::totp($secret,intdiv(time(),30))."\n";break;
    case 'change':
     $q=$db->prepare("UPDATE platform_administrators SET role='auditor' WHERE id=? AND role='operator'");

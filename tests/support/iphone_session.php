@@ -25,6 +25,16 @@ try{
     $counts=$f->db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=? AND project_id=?');
     while(($line=fgets(STDIN))!==false && trim($line)!=='stop'){
         if(getenv('REAUTH_TEST')==='YES'){
+            if(in_array(trim($line),['reader','owner'],true)){
+                $change=$f->db->prepare('UPDATE tenant_memberships SET role=? WHERE tenant_id=? AND user_id=?');
+                $change->execute([trim($line),$f->tenant,$f->user]);
+                echo $change->rowCount()."\n";continue;
+            }
+            if(trim($line)==='removeProject'){
+                $remove=$f->db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND project_id=? AND user_id=? AND revoked_at IS NULL');
+                $remove->execute([$f->tenant,$f->projects[0],$f->user]);
+                echo $remove->rowCount()."\n";continue;
+            }
             if(trim($line)==='addressFixtures'){
                 $ids=[];
                 foreach(['http://large.example/offer?tag=a&tag=b','https://large.example/new'] as $url){

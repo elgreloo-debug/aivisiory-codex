@@ -3,6 +3,17 @@ declare(strict_types=1);
 require_once __DIR__.'/../src/Security.php';require_once __DIR__.'/../src/SessionGuard.php';require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/Dashboard/ProjectRepository.php';require_once __DIR__.'/../src/Dashboard/DashboardView.php';require_once __DIR__.'/../src/Navigation/Breadcrumbs.php';require_once __DIR__.'/../src/Dashboard/RecentReports.php';
 use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Dashboard\RecentReports;use AIVisiory\Dashboard\ProjectRepository;use AIVisiory\Dashboard\DashboardView;
 Security::headers();header('Content-Type: text/html; charset=UTF-8');header('Cache-Control: no-store');session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
+if(($_SERVER['REQUEST_METHOD']??'')==='GET'&&isset($_SERVER['HTTP_X_DASHBOARD_TAB'])){
+ $status=403;
+ try{
+  $db=SessionGuard::touchAndConnect();
+  $role=ProjectRepository::membershipRole($db,$_SESSION['tenant_id'],$_SESSION['user_id']);
+  if($role!==null&&isset($_SESSION['dashboard_tabs'][$role])
+    &&hash_equals($_SESSION['dashboard_tabs'][$role],$_SERVER['HTTP_X_DASHBOARD_TAB']))$status=204;
+ }catch(Throwable $e){$status=Security::errorCode($e)===401?401:503;}
+ session_abort();
+ http_response_code($status);exit;
+}
 try {$db=SessionGuard::touchAndConnect();$identity=Security::requireIdentity($_SESSION);}catch(Throwable $e){SessionGuard::pageFailure($e,$_GET['lang']??'ru');}
 $locale=\AIVisiory\Dashboard\DashboardLocalization::locale($_GET['lang']??null);
 function dashboardError(int $status,string $locale,string $message,int $project=0):never {

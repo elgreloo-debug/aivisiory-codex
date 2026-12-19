@@ -24,11 +24,17 @@ if(($_SERVER['REQUEST_METHOD']??'')==='GET'&&isset($_SERVER['HTTP_X_PLATFORM_TAB
  }
  try{
   $current=PlatformAuth::requireSession($_SESSION);
-  $query=Db::connect()->prepare('SELECT role,enabled FROM platform_administrators WHERE id=?');
+  $connection=Db::connect();
+  $query=$connection->prepare('SELECT role,enabled FROM platform_administrators WHERE id=?');
   $query->execute([$current['id']]);
   $record=$query->fetch(PDO::FETCH_ASSOC);
   if(!$record||!(bool)$record['enabled']||$record['role']!==$current['role']){
-   $_SESSION=[];http_response_code(403);exit;
+   $_SESSION=[];
+   if($record){
+    $event=(bool)$record["enabled"]?"SESSION_ROLE_CHANGED":"SESSION_DISABLED";
+    $connection->prepare("INSERT INTO platform_admin_audit(admin_id,event) VALUES(?,?)")->execute([$current["id"],$event]);
+   }
+   http_response_code(403);exit;
   }
   http_response_code(204);
  }catch(Throwable $e){http_response_code($e->getMessage()==='PLATFORM_UNAUTHENTICATED'?401:503);}
