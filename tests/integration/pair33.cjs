@@ -79,6 +79,10 @@ const base='http://'+DASHBOARD_ADDRESS;
       if(stage==='reopened')await heading.focus();
       assert.equal(await p.evaluate(()=>document.activeElement.id),'service-heading');
       const tab=engine==='webkit'?'Alt+Tab':'Tab';
+      if(pilot&&stage==='reopened'){
+       await p.keyboard.press(tab);
+       assert.ok(await p.locator('#service-return-to-form').evaluate(n=>document.activeElement===n&&n.matches(':focus-visible')));
+      }
       for(const [key,target] of [[tab,'service-jump'],['Enter','service-permalink'],[tab,'service-pdf'],[tab,'service-csv'],['Shift+'+tab,'service-pdf']]){
        await p.keyboard.press(key);
        assert.equal(await p.evaluate(()=>document.activeElement.id),target);
@@ -87,6 +91,8 @@ const base='http://'+DASHBOARD_ADDRESS;
      }
      if(pilot){
       const visible=compact(await p.innerText('#service-content'));
+      const notice=compact({en:'authenticity is unverified',ru:'подлинность не проверена',ua:'справжність не перевірено'}[lang]);
+      assert.ok(visible.includes(notice)&&compact(text).includes(notice),stage+' '+lang+' provenance');
       for(const part of ['-20%','2026-01-01','2026-01-02','example.org/page'])assert.ok(visible.includes(part)&&compact(text).includes(part),stage+' '+lang+' '+part);
       continue;
      }

@@ -45,6 +45,8 @@ jobs:
           command -v pdftotext || sudo apt-get install -y poppler-utils
           php tests/six33.php
           php tests/pair33.php
+          php tests/decline_display_precision_20261117.php
+          php tests/decline_content_daily_oracles.php
           php tests/locale_inventory.php
           php tests/diagnostic_report_v272.php
           php tests/service_calculations32.php
