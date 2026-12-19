@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/Analytics.php';
 require_once __DIR__.'/KeywordDemand.php';
+require_once __DIR__.'/TopicLinks.php';
 require_once __DIR__.'/Analyses.php';
 
 /** Textual cues for editorial review only. Never overwrite an imported classification. */
@@ -123,6 +124,8 @@ final class KeywordReview
             if(isset($coverage[$query]))$entry["coverage"]=$coverage[$query];
             $rows[]=$entry;
         }
-        return ['scope'=>($observations||$coverage)?'IMPORTED_KEYWORD_REVIEW':($demand?'IMPORTED_DEMAND_AND_LEXICAL_REVIEW':'LEXICAL_REVIEW_ONLY'),'provider_verified'=>false,'period'=>$analysis['period'],'rows'=>$rows];
+        $map=array_key_exists('topic_map',$input)?['topic_map'=>TopicLinks::review($input['topic_map'])]:[];
+        $scope=($observations||$coverage||$map)?'IMPORTED_KEYWORD_REVIEW':($demand?'IMPORTED_DEMAND_AND_LEXICAL_REVIEW':'LEXICAL_REVIEW_ONLY');
+        return ['scope'=>$scope,'provider_verified'=>false,'period'=>$analysis['period'],'rows'=>$rows]+$map;
     }
 }

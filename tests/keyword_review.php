@@ -80,3 +80,29 @@ foreach([[],['а','А'],[''],['two words'],[123],array_fill(0,201,'x')] as $bad)
     catch(InvalidArgumentException){}
 }
 echo "PASS unique declared terms, homographs, boundaries and withheld raw text\n";
+
+$site='https://shop.test/';
+$pages=[
+    ['url'=>$site.'hub','topic'=>'ЧАЙ','hub'=>true,'links'=>[$site.'a',$site.'b']],
+    ['url'=>$site.'a','topic'=>'чай','hub'=>false,'links'=>[$site.'hub',$site.'hub']],
+    ['url'=>$site.'b','topic'=>'чай','hub'=>false,'links'=>[$site.'a']],
+];
+$map=static fn($pages)=>KeywordReview::review(['start'=>'2026-01-01','end'=>'2026-01-01',
+    'rows'=>[],'topic_map'=>$pages],'uk')['topic_map'];
+$group=$map($pages)['groups'][0];
+if($group['missing_return']!==1||$group['missing_outbound']!==0||$group['reciprocal']!==false)
+    throw new RuntimeException('Duplicate return replacing another page');
+$pages[2]['links'][]=$site.'hub';
+if(!$map($pages)['groups'][0]['reciprocal'])throw new RuntimeException('Missing reciprocal group');
+$pages[2]['hub']=true;
+if($map($pages)['groups'][0]['reason']!=='MULTIPLE_HUBS'||$map($pages)['missing_hubs']!==[])
+    throw new RuntimeException('Ambiguous hub');
+$pages[0]['hub']=$pages[2]['hub']=false;
+if($map($pages)['missing_hubs']!==['чай'])throw new RuntimeException('Missing topic hub');
+foreach([['links'=>null],['links'=>['https://other.test/p']],['url'=>$site.'hub'],['hub'=>1],['topic'=>'']] as $bad){
+    $copy=$pages;
+    $copy[2]=$bad+$copy[2];
+    try{$map($copy);throw new RuntimeException('Invalid topic page');}
+    catch(InvalidArgumentException){}
+}
+echo "PASS topic clusters, duplicate edges, return links, missing and ambiguous hubs\n";

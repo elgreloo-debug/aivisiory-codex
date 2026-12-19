@@ -50,3 +50,27 @@ function pairMainTerms(string $id,array $args):array
     $body=$alignment['fields']['body'];
     return [$body['coverage_percent']===100,['scope'=>'STATIC_MAIN_TERMS_ONLY']+$body];
 }
+
+function pairTopicLinks(string $id,array $args):array
+{
+    $pages=[];
+    $base='https://shop.test/';
+    if($id==='B28'){
+        $links=['h'=>[],'a'=>[],'b'=>[]];
+        foreach($args[0] as $edge){
+            [$from,$to]=explode('-',$edge);
+            $links[$from][]=$base.$to;
+        }
+        foreach($links as $path=>$targets)
+            $pages[]=['url'=>$base.$path,'topic'=>'tea','hub'=>$path==='h','links'=>$targets];
+    }else{
+        $remaining=$args[1];
+        foreach($args[0] as $i=>$topic){
+            $k=array_search($topic,$remaining,true);
+            $pages[]=['url'=>$base.$i,'topic'=>$topic,'hub'=>$k!==false,'links'=>[]];
+            if($k!==false)unset($remaining[$k]);
+        }
+    }
+    $r=\AIVisiory\ServiceWorkbench\TopicLinks::review($pages);
+    return [$id==='B28'?$r['groups'][0]['reciprocal']:$r['missing_hubs'],$r];
+}
