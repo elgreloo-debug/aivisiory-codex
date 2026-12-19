@@ -18,9 +18,10 @@ final class RecommendationValueText {
  }
  public static function value(array $rec,string $field,mixed $value,string $lang,bool $pdf=false):string{
   $eligible=in_array($rec['service']??null,['decline_detection','ctr_opportunities','ranking_opportunities'],true)&&in_array($rec['data_source']??null,['USER_SUPPLIED_DATA','USER_IMPORTED'],true);
-  if($pdf&&in_array($rec['data_source']??null,['USER_SUPPLIED_HTML','USER_SUPPLIED_DATA','USER_IMPORTED_DATA','USER_IMPORTED','USER_IMPORTED_AI_OBSERVATIONS'],true)){
+  if($pdf&&in_array($rec['data_source']??null,['USER_SUPPLIED_HTTP_CAPTURE','USER_SUPPLIED_HTML','USER_SUPPLIED_DATA','USER_IMPORTED_DATA','USER_IMPORTED','USER_IMPORTED_AI_OBSERVATIONS'],true)){
    $eligible=true;
    if($field==='source'&&$value===$rec['data_source']){
+    if($value==='USER_SUPPLIED_HTTP_CAPTURE')return match($lang){'ru'=>'Предоставленный HTTP-ответ','uk','ua'=>'Надана HTTP-відповідь',default=>'Supplied HTTP response'};
     if($value==='USER_SUPPLIED_HTML')return PdfText::source($value,$lang);
     if($value==='USER_IMPORTED_DATA')return self::text('source_imported',$lang);
     if($value==='USER_IMPORTED_AI_OBSERVATIONS')return match($lang){

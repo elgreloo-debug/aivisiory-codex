@@ -146,6 +146,7 @@ final class PdfText {
    if(mb_strlen($label)>512){$label=mb_substr($label,0,512);$omitted=true;}
    if(is_array($value)){self::nestedEvidence($value,$label,$lang,$out,$remaining,$omitted,$depth+1,$literal?"":(string)$key);continue;}
    $text=$value===null?$t['missing']:(is_bool($value)?$t[$value?'true':'false']:(string)$value);
+   if($parent==="declaration_issues"&&$text==="CANONICAL_COUNT")$text=match($lang){"ru"=>"Нужна ровно одна ссылка canonical","ua","uk"=>"Потрібне рівно одне посилання canonical",default=>"Exactly one canonical link required"};
    if(!$literal&&$key==="classification")$text=self::field("classification",$text,$lang);
    if($parent==="capture_period"&&$key==="kind"&&$text==="SUPPLIED_OBSERVATION_RANGE")$text=match($lang){"ru"=>"Интервал наблюдений","ua","uk"=>"Інтервал спостережень",default=>"Observation range"};
    if(!$literal&&$parent==="assessment"&&$key==="band")$text=self::field("band",$text,$lang);

@@ -120,6 +120,7 @@ final class PageElements {
   require_once __DIR__.'/../ServiceWorkbench/PdfEvidenceLabels.php';
   $all=\AIVisiory\ServiceWorkbench\PdfEvidenceLabels::labels($lang);
   return array_intersect_key($all,array_flip([
+   'snapshots','capture_issues','response_code','robots_denial','meta_denial','header_denial','canonical_difference','mixed_resources','insecure_forms','unparsed_resources','changed_title','changed_h','changed_text','changed_links','changed_canonical','changed_noindex','script_text_change','script_links','empty_render','script_metadata','viewport_missing','mobile_overflow','mobile_links_lost','mobile_content_change','mobile_metadata',
    'trail_candidates','trail_levels','trail_issues','menu_entries','menu_depth','menu_issues','pager_directions','pager_issues',
    'locale_pages','missing_snapshots','flagged_languages','alternate_errors','outside_cluster','return_errors','canonical_errors','translation_canonical_errors','nodes','invalid_values','missing_advisory_fields','profile_issues',
    'reference_rows','seller_conflicts','unknown_pairs','model_conflicts','topic_count','hub_errors','unreachable_pages','missing_hub_links',
@@ -145,6 +146,21 @@ final class PageElements {
    ][$i];
   }
   return $profiles+[
+   'A02'=>['Compare HTTP status, crawl rules, indexing directives and the canonical URL before allowing indexing.','Сверьте ответ сервера, правила обхода, запреты индексации и канонический адрес с назначением страницы.','Звірте відповідь сервера, правила обходу, заборони індексації й канонічну адресу з призначенням сторінки.'][$i],
+   'A20'=>['If a missing page returns 200, restore its content or return 404 or 410. Check the title and H1 first.','Проверьте заголовок и H1. Если отсутствующая страница отвечает 200, восстановите содержимое либо верните 404 или 410.','Перевірте заголовок і H1. Якщо відсутня сторінка відповідає 200, відновіть вміст або поверніть 404 чи 410.'][$i],
+   'A29'=>['Check HTTPS on the page, loaded resources and form destinations. Retest after replacing HTTP addresses.','Проверьте HTTPS страницы, ресурсов и адресов отправки форм. После замены HTTP повторите проверку.','Перевірте HTTPS сторінки, ресурсів і адрес надсилання форм. Після заміни HTTP повторіть перевірку.'][$i],
+   'A34'=>['Compare the original HTML with the desktop DOM. Check unexpected changes in headings, links and indexing rules.','Сравните исходный HTML со страницей на компьютере. Проверьте изменения заголовков, ссылок и правил индексации.','Порівняйте вихідний HTML зі сторінкою на комп’ютері. Перевірте зміни заголовків, посилань і правил індексації.'][$i],
+   'A15'=>['Compare the same page with JavaScript on and off. Keep essential content and links available.','Сравните страницу с JavaScript и без него. Проверьте доступность ключевого текста и ссылок.','Порівняйте сторінку з JavaScript і без нього. Перевірте доступність ключового тексту й посилань.'][$i],
+   'A16'=>['Check device width, overflow and mobile parity for essential text, links and metadata.','Проверьте ширину экрана, горизонтальную прокрутку, совпадение текста, ссылок и метаданных на телефоне.','Перевірте ширину екрана, горизонтальне прокручування, відповідність тексту, посилань і метаданих на телефоні.'][$i],
+   'capture_limit'=>['Supplied snapshots only. Differences need review. Actual indexing and site security are unverified.','Проверены переданные снимки. Расхождения требуют оценки. Индексация в поиске и безопасность сайта не подтверждены.','Перевірено надані знімки. Розбіжності потребують оцінки. Індексацію в пошуку й безпеку сайту не підтверджено.'][$i],
+
+   'name_A02'=>['Indexability','Индексируемость','Індексованість'][$i],
+   'name_A15'=>['JavaScript rendering','Отображение с JavaScript','Відображення з JavaScript'][$i],
+   'name_A16'=>['Mobile rendering','Мобильная версия','Мобільна версія'][$i],
+   'name_A20'=>['Soft 404','Признаки ложного ответа 404','Ознаки хибної відповіді 404'][$i],
+   'name_A29'=>['Secure page resources','Безопасность ресурсов страницы','Безпека ресурсів сторінки'][$i],
+   'name_A34'=>['Source and rendered page','Исходная и отрисованная страница','Вихідна й відображена сторінка'][$i],
+
   'A24'=>['Fix JSON-LD syntax and profile fields. Match names to page text and retest.','Исправьте синтаксис и поля JSON-LD. Сверьте названия с текстом и повторите проверку.','Виправте синтаксис та поля JSON-LD. Звірте назви з текстом і повторіть перевірку.'][$i],
   'L15'=>['Check expected types and fill the listed fields on each matching node.','Сверьте ожидаемые типы и заполните указанные поля каждого объекта.','Звірте очікувані типи й заповніть указані поля кожного об’єкта.'][$i],
   'store_limit'=>['Supplied HTML and optional comparison data only. No live store, feeds or sales verified.','Использованы HTML и переданные данные для сравнения. Магазин, фиды и продажи онлайн не проверялись.','Використано HTML і надані дані для порівняння. Магазин, фіди та продажі онлайн не перевірялися.'][$i],
