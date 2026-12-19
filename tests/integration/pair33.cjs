@@ -21,22 +21,26 @@ const base='http://'+DASHBOARD_ADDRESS;
   for(const lang of ['en','ru','ua']){
    let original;
    for(const [name,data] of Object.entries(cases)){
+    const access=name.startsWith('access_'),content=name.startsWith('access_text_');
     const formsGeo=name.startsWith('formsgeo_');
     const signals=name.startsWith('signals_');
     const focus=name.startsWith('focus_');
     const resources=Array.isArray(data.page_capture?.network);
-    const pilot=name==='pilot',ids=formsGeo?['H02','H05','H18','I06','I07','G09','G14','G15']:signals?['B06','B13','B11','C13','C15','D12','H11','G01']:focus?['D06','D18','H10','B05','B12','C07','C08','C09']:resources?['D07','D08','D09','C11','C12','C19','C16','C20']:pilot?['P05']:['A17','A25'];
+    const pilot=name==='pilot',ids=content?['B10','I02','I03','I04']:access?['G16','G18','G27','H16','I05']:formsGeo?['H02','H05','H18','I06','I07','G09','G14','G15']:signals?['B06','B13','B11','C13','C15','D12','H11','G01']:focus?['D06','D18','H10','B05','B12','C07','C08','C09']:resources?['D07','D08','D09','C11','C12','C19','C16','C20']:pilot?['P05']:['A17','A25'];
     await p.setViewportSize({width:360,height:800});
     await p.goto(base+'/aivisiory/analysis-workspace?project_id='+PROJECT+'&lang='+lang);
     const details=p.locator('#service-workbench > details').first();
     if(!await details.evaluate(n=>n.open))await details.locator('summary').first().press('Enter');
-    await p.selectOption('#service-select',pilot?'decline_detection':'page_seo');
+    await p.selectOption('#service-select',pilot?'decline_detection':content?'content':'page_seo');
     if(pilot)await p.selectOption('#service-input-branch','1');
     const key=pilot?'history':'page_capture';
-    const field=p.locator('#service-field-'+key);
-    assert.equal(await field.getAttribute('aria-labelledby'),'service-label-'+key);
-    const caption=await p.locator('#service-label-'+key).textContent();
-    assert.ok(caption.length>2&&!caption.includes('_'));
+    const field=content?p.locator('#service-html'):p.locator('#service-field-'+key);
+    if(content)assert.ok(await field.evaluate(node=>node.labels.length>0));
+    else{
+     assert.equal(await field.getAttribute('aria-labelledby'),'service-label-'+key);
+     const caption=await p.locator('#service-label-'+key).textContent();
+     assert.ok(caption.length>2&&!caption.includes('_'));
+    }
     if(!await p.locator('#service-data').isVisible())await p.locator('#service-data-label').press('Enter');
     if(pilot){
      const invalid=structuredClone(data);invalid.history[1].date='2026-01-03';
@@ -106,7 +110,11 @@ const base='http://'+DASHBOARD_ADDRESS;
       assert.equal(await row.count(),1,id+' '+stage);
       const evidence=JSON.parse(await row.locator('pre').textContent());
       const expected=name==='failed'?(id==='A17'?3:5):name==='stable'?0:null;
-      if(formsGeo){
+      if(access){
+       const n=Number(name.endsWith('_after'));
+       const keys={B10:'visible_word_count_estimate',I02:'longest_sentence_words',I03:'heading_level_jumps',I04:'nav_faults',G16:'invalid_citations',G18:'timeline_issues',G27:'images_missing_alt_attribute',H16:'unnamed_links_or_buttons',I05:'unlabelled_form_controls'};
+       assert.equal(evidence[keys[id]],({B10:n?11:8,I02:6-n,G16:2*(1-n)})[id]??1-n,id);
+      }else if(formsGeo){
        const n=Number(name==='formsgeo_after');
        const keys={H02:'cta_label_candidates',H05:'required_unlabelled',H18:'lead_issues',I06:'unlabelled_form_controls',I07:'discovery_unlabelled',G09:'declared_unnamed_entities',G14:'duplicate_heading_texts',G15:'matching_title_declarations'};
        const expected={H02:n,H05:1-n,H18:1-n,I06:2*(1-n),I07:1-n,G09:1-n,G14:1-n,G15:n};
@@ -134,8 +142,8 @@ const base='http://'+DASHBOARD_ADDRESS;
       else assert.deepEqual({advice,evidence,summary},saved[id]);
      }
     }
-    if(name==='focus_before'||name==='signals_before'||name==='formsgeo_before')original={href,saved};
-    if(name==='focus_after'||name==='signals_after'){
+    if(name.endsWith('_before'))original={href,saved};
+    if(name.endsWith('_after')){
      await p.goto(original.href);
      for(const id of ids){
       const row=p.locator('#service-content .evidence-item').filter({has:p.locator('h5',{hasText:new RegExp('^'+id+'(?: · |$)')})});
@@ -145,7 +153,7 @@ const base='http://'+DASHBOARD_ADDRESS;
     console.log('PAIR',lang,name,ids.join(','),'PASS');
    }
   }
-  assert.equal(seen.size,36);
+  assert.equal(seen.size,48);
   assert.equal(issues.size,0,[...issues].join(','));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

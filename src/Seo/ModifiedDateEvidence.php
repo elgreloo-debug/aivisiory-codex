@@ -19,7 +19,7 @@ final class ModifiedDateEvidence {
   $e=['measurement_version'=>self::VERSION,'declarations'=>count($values),'valid_declarations'=>count($normalized),'invalid_declarations'=>$invalid,'unique_normalized_values'=>$unique,'mixed_precision'=>$mixed,'conflicting_values'=>$conflict,'actual_update_verified'=>false,'freshness_measured'=>false];
   return ['version'=>self::VERSION,'status'=>$invalid||$mixed||$conflict?'NEEDS_REVIEW':($values?'OBSERVED':'NOT_MEASURED'),'evidence'=>$e];
  }
- private static function normalize(string $value):?array {
+ public static function normalize(string $value):?array {
   if(preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D',$value,$m))return (int)$m[1]>=1&&checkdate((int)$m[2],(int)$m[3],(int)$m[1])?['value'=>$value,'precision'=>'DATE']:null;
   if(!preg_match('/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,6}))?(Z|[+-]\d{2}:\d{2})$/D',$value,$m))return null;
   if((int)$m[1]<1||!checkdate((int)$m[2],(int)$m[3],(int)$m[1])||(int)$m[4]>23||(int)$m[5]>59||(int)$m[6]>59)return null;

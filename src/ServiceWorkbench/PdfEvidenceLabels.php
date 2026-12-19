@@ -33,6 +33,13 @@ final class PdfEvidenceLabels {
  }
 
  private const FIELDS=[
+   'timeline_issues'=>["Date issues","Ошибки дат","Помилки дат"],
+   'invalid_citations'=>["Invalid references","Ошибки ссылок на источники","Помилки посилань на джерела"],
+   'visible_word_count_estimate'=>["Estimated words","Слов примерно","Слів приблизно"],
+   'sentences_with_4plus_words'=>["Sentences of 4+ words","Предложения от 4 слов","Речення від 4 слів"],
+   'longest_sentence_words'=>["Longest sentence in words","Слов в самом длинном предложении","Слів у найдовшому реченні"],
+   'nav_targets'=>["Menu links","Ссылки меню","Посилання меню"],
+   'nav_faults'=>["Menu links to review","Проверить ссылки меню","Перевірити посилання меню"],
    'required_unlabelled'=>["Required without label","Обязательные без подписи","Обов’язкові без підпису"],
    'discovery_unlabelled'=>["Unlabelled search or filters","Поиск и фильтры без подписи","Пошук і фільтри без підпису"],
    'lead_forms'=>["Contact forms","Формы с контактными полями","Форми з контактними полями"],

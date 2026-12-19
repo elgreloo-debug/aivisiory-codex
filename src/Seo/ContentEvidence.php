@@ -26,6 +26,7 @@ final class ContentEvidence {
    if(isset($headingTexts[$key]))$duplicateHeadings++;else $headingTexts[$key]=true;
   }
   return ['word_count'=>$words,'sentence_count_with_4plus_words'=>count($lengths),
+   'longest_sentence_words'=>$lengths?max($lengths):null,
    'average_sentence_words'=>$lengths?round(array_sum($lengths)/count($lengths),1):null,
    'repeated_sentences'=> $repeats,'duplicate_heading_texts'=>$duplicateHeadings,
    'empty_headings'=>$emptyHeadings,'question_form_headings'=>$questionHeadings,

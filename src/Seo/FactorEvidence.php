@@ -7,7 +7,7 @@ require_once __DIR__.'/ModifiedDateEvidence.php';require_once __DIR__.'/Declarat
  * No Google ranking, uniqueness, page speed or live target claims.
  */
 final class FactorEvidence {
- public const VERSION='factor-evidence-20261219-focus';
+ public const VERSION='factor-evidence-20261219-access';
  public const WORKBENCH_PAGE_FACTORS=['C11','C12','C19','D18','A22','B19','D05','D06','G09','G14','G15','G16','G18','D07','H10','D08','D09','E03','E04','E17','H02','H05','H18','B18','I01','I06','I07','N10','A03','A07','A10','A12','A11','A13','A23','N15','N11','A24','A28','G27','H16','I05','A27','E01'];
  public static function fromSignals(array $signals):array {
   if(($signals['source']??null)!=='HTML_ONLY')throw new \InvalidArgumentException('HTML_EVIDENCE_REQUIRED');
@@ -100,6 +100,19 @@ final class FactorEvidence {
   $add('B22',$readabilityMeasured?'OBSERVED':'NOT_MEASURED',
    ['sentences_with_4plus_words'=>$sentenceCount,'average_sentence_words'=>$readabilityMeasured?$averageSentence:null],
    'Sentence length is a descriptive proxy, not a validated readability grade, language assessment or ranking signal.');
+  $longest=self::number($contentEvidence,'longest_sentence_words');
+  $add('I02',$readabilityMeasured&&$longest!==null&&$longest>=$averageSentence?'OBSERVED':'NOT_MEASURED',
+   ['sentences_with_4plus_words'=>$sentenceCount,'longest_sentence_words'=>$longest],
+   'Sentence length in the supplied text only. Comprehension was not tested.');
+  $add('I03',!$validJumps||$headingConflict||!$allHeadings||$headingCount===null||$emptyHeadings===null||$emptyHeadings>$allHeadings?'NOT_MEASURED':
+   ($jumps||!$headingCount||$emptyHeadings?'NEEDS_REVIEW':'OBSERVED'),
+   ['heading_level_jumps'=>$validJumps?count($jumps):null,'empty_headings'=>$emptyHeadings,'h1_count'=>$headingCount],
+   'Heading hierarchy in HTML only. Visual prominence requires a rendered page.');
+  $menu=self::obj($signals,'markup_observations');
+  $targets=self::number($menu,'nav_targets');$faults=self::number($menu,'nav_faults');
+  $add('I04',($menu['source']??null)!=='SUPPLIED_HTML_MARKUP_ONLY'||!$targets||$faults===null||$faults>$targets?'NOT_MEASURED':($faults?'NEEDS_REVIEW':'OBSERVED'),
+   ['nav_targets'=>$targets,'nav_faults'=>$faults],
+   'Link names and placeholders in HTML navigation only. Destinations and keyboard operation were not tested.');
   // B20 (Duplicate Content) requires comparison across pages; same-page repeated sentences do not establish it.
   // Technical SEO: distinguish static HTML evidence from server-side and Google evidence.
   $robots=self::obj($signals,'robots_directives');
@@ -185,11 +198,25 @@ final class FactorEvidence {
   $refs=self::number($trust,'explicit_reference_links');
   $add('D05',$authors===null?'NOT_MEASURED':($authors>0?'OBSERVED':'NEEDS_REVIEW'),['declared_author_count'=>$authors],
    'Only HTML author declarations; author identity, qualifications and credibility are not verified.');
-  $add('G18',!is_array($published)||!is_array($modified)?'NOT_MEASURED':(count($published)+count($modified)>0?'OBSERVED':'NOT_MEASURED'),
-   ['publication_date_declarations'=>is_array($published)?count($published):null,'modification_date_declarations'=>is_array($modified)?count($modified):null],
+  $dateState='NOT_MEASURED';$issues=null;
+  if(is_array($published)&&is_array($modified)&&array_is_list($published)&&array_is_list($modified)&&($published||$modified)
+    &&max(count($published),count($modified))<=20&&($trust['date_overflow']??false)===false){
+   $issues=0;$dates=[[],[]];$precision=[];
+   foreach([$published,$modified] as $kind=>$list)foreach($list as $raw){
+    $date=is_string($raw)&&strlen($raw)<=64?ModifiedDateEvidence::normalize(trim($raw)):null;
+    if(!$date){$issues++;continue;}
+    $dates[$kind][$date['value']]=true;$precision[$date['precision']]=true;
+   }
+   if(count($precision)>1||count($dates[0])>1||count($dates[1])>1)$issues++;
+   elseif($dates[0]&&$dates[1]&&array_key_first($dates[0])>array_key_first($dates[1]))$issues++;
+   $dateState=$issues?'NEEDS_REVIEW':'OBSERVED';
+  }
+  $add('G18',$dateState,
+   ['publication_date_declarations'=>is_array($published)?count($published):null,'modification_date_declarations'=>is_array($modified)?count($modified):null,'timeline_issues'=>$issues],
    'Dates are declared, not externally verified; content freshness cannot be inferred from markup.');
-  $add('G16',$citations===null||$refs===null?'NOT_MEASURED':($citations+$refs>0?'OBSERVED':'NOT_MEASURED'),
-   ['citation_markup_count'=>$citations,'explicit_reference_links'=>$refs],
+  $invalid=array_key_exists('invalid_citations',$trust)?self::number($trust,'invalid_citations'):0;
+  $add('G16',$invalid===null||$citations===null||$refs===null||$invalid>$citations+$refs||!($citations+$refs)?'NOT_MEASURED':($invalid?'NEEDS_REVIEW':'OBSERVED'),
+   ['citation_markup_count'=>$citations,'explicit_reference_links'=>$refs,'invalid_citations'=>$invalid],
    'HTML reference markup only; neither source reliability nor AI citation likelihood is established.');
   // G15 Brand Consistency needs an explicit brand reference, not a guessed name.
   $brandEvidence=self::obj($signals,'brand_consistency_evidence');
@@ -242,11 +269,11 @@ final class FactorEvidence {
   $add('A11',$mixed===null?'NOT_MEASURED':($mixed>0?'NEEDS_REVIEW':'OBSERVED'),['http_on_https_candidates'=>$mixed],'Only literal http:// resource references in HTML; browser mixed-content behavior not tested.');
   foreach(MarkupFactorEvidence::fromSignals($signals) as $id=>$observation){
    if(isset($items[$id]))throw new \DomainException('DUPLICATE_HTML_FACTOR_EVIDENCE');
-   if(in_array($id,['H02','H05','H18','I06','I07','H10','C11','C12','C19','D07','D08','D09'],true))$observation['evidence']['measurement_version']='page-elements-20261218';
+   if(in_array($id,['G27','H16','I05','H02','H05','H18','I06','I07','H10','C11','C12','C19','D07','D08','D09'],true))$observation['evidence']['measurement_version']='page-elements-20261218';
    $items[$id]=$observation;
   }
   foreach(DeclarationFactorEvidence::fromSignals($signals) as $id=>$observation){if(isset($items[$id]))throw new \DomainException('DUPLICATE_HTML_FACTOR_EVIDENCE');$items[$id]=$observation;}
-  foreach(['G09','G14','G15'] as $id)$items[$id]['evidence']['measurement_version']='page-elements-20261218';
+  foreach(['G09','G14','G15','G16','G18','B10','I02','I03','I04'] as $id)$items[$id]['evidence']['measurement_version']='page-elements-20261218';
   $items['D18']=ModifiedDateEvidence::fromSignals($signals);
   return ['version'=>self::VERSION,'source'=>'HTML_ONLY','coverage'=>['evidenced'=>count($items),'canonical_total'=>349,'certified'=>0],'factors'=>$items];
  }
