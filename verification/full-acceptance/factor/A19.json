@@ -1,15 +1,15 @@
 {
   "object": "factor/A19",
   "reviewer": "Codex technical review of supplied site graphs",
-  "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+  "sha": "28bd2fbc4ada0e4e777b568abc99256953916b3a",
   "ci": {
-    "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+    "sha": "28bd2fbc4ada0e4e777b568abc99256953916b3a",
     "status": "PASS",
-    "evidence": "verification/pair-20261219/review.json"
+    "evidence": "verification/quick-20261219/review.json"
   },
   "sources": {
     ".github/workflows/keyboard.yml": "39946cb45127d9258e3fd1298e75ba59b0f2dd2fb6045a473bb38ffeccb9d7df",
-    "public/assets/js/service-workbench.js": "c0e39bfcc662b401982cd2edac6b56d6b17256224ce7aec511a5b4efbfe57c1b",
+    "public/assets/js/service-workbench.js": "b4d5048576dfe9b9d306c00be0b12ad8ab1f29e45f0dad358cafd84351027358",
     "src/Seo/FactorPresentation.php": "709e2fd29ecab91eff0739747a8a24811161f25a0f528941df0efbb1ee378616",
     "src/Seo/GraphAdvice.php": "8dcc37a989efa940f0d741470afb7b83c065c8f607ccd0eeecdc32e480f1e238",
     "tests/graph33.php": "141d9dfa73d15bac25e59b443dd3801d50124cdeb67cd9305babb6521b95d925",
@@ -49,7 +49,8 @@
     "verification/flows-20261219/review.json": "70176f2462eea66b3f34121cb499b764c1a1e0ec7989a96e407201f5ab820264",
     "verification/eight-20261219/review.json": "c40b414dc4c81d81465c81cfa8cb64cea3d4e0643f2b5bb0279d0cf60b43e8b0",
     "verification/six-20261219/review.json": "263fbd003bc1ab9707c893ae2a6ee72e33fc0baa2dd8b4e334a20c30432d258c",
-    "verification/pair-20261219/review.json": "1e10ca6aecc8cf56efb6f284e03a9765ced3a1eb8cbfe9251cce986fb3d4da75"
+    "verification/pair-20261219/review.json": "1e10ca6aecc8cf56efb6f284e03a9765ced3a1eb8cbfe9251cce986fb3d4da75",
+    "verification/quick-20261219/review.json": "0f928c984acaf7a22c3509b8013873a9b091a3b17e8b42f50f1a6eb007bfd7c3"
   },
   "gates": {
     "specification": {

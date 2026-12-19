@@ -1,16 +1,16 @@
 {
   "object": "factor/A34",
   "reviewer": "Codex supplied page capture review",
-  "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+  "sha": "28bd2fbc4ada0e4e777b568abc99256953916b3a",
   "ci": {
-    "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+    "sha": "28bd2fbc4ada0e4e777b568abc99256953916b3a",
     "status": "PASS",
-    "evidence": "verification/pair-20261219/review.json"
+    "evidence": "verification/quick-20261219/review.json"
   },
   "sources": {
     ".github/workflows/six33.yml": "af13c31f8a8354dc0332a488934dc2a86865965166b7cb793edba25e37530b37",
     "config/service_io_contracts_v511.json": "73d38249147d9501a4ef06cb1c55c0cc38b6d1d5157f4cdfecd30b9e9b63a365",
-    "public/assets/js/service-workbench.js": "c0e39bfcc662b401982cd2edac6b56d6b17256224ce7aec511a5b4efbfe57c1b",
+    "public/assets/js/service-workbench.js": "b4d5048576dfe9b9d306c00be0b12ad8ab1f29e45f0dad358cafd84351027358",
     "src/Seo/FactorPresentation.php": "709e2fd29ecab91eff0739747a8a24811161f25a0f528941df0efbb1ee378616",
     "src/Seo/PageCapture.php": "4c5e8c687c9f9ef19857fbc1df942f2211acbd151101d2414749191c640d7e0e",
     "src/Seo/PageElements.php": "a71e216fcb14e5d189b1283d373fcf81e7fa5b98f6e6c62623d580efa176165e",
@@ -19,7 +19,7 @@
     "src/ServiceWorkbench/PdfEvidenceLabels.php": "3fc54fc271d2c2bc4131c9641c7ec83d440d7632098cd5039ed9393d6a60bc43",
     "src/ServiceWorkbench/PdfText.php": "46af6abec85f882a37f9843b1487070d4322f1aefe524ae44d4acc65a22e1104",
     "src/ServiceWorkbench/RecommendationValueText.php": "ec30e16bff4757c5877dd336662de9304a865bf472a0b4c328e0510f2bc85a64",
-    "src/ServiceWorkbench/Text.php": "1a8160ebc416efb8cd18d673ae14b8b03d88e5ea42c63a3be22756a03a2d931e",
+    "src/ServiceWorkbench/Text.php": "85b9d7bf4f1149a4e76f38b4a61fb95ebb17fecb19943c07e2bd6a4d7f6b9d9f",
     "src/ServiceWorkbench/View.php": "12669583b0a8cbd8e96f67d9ba9876cab427c6fbdf410d5c7c4ab624d4e66079",
     "tests/integration/six33.cjs": "8ab885214a3d530ef5f7c4c0c9f1306ec96479e74205e8294e332556efd3ced3",
     "tests/integration/six33.php": "97bfadd7d51ecc9aa3265e2dfb4f05ae7779fe2fed27339f8ce922cf1d5ba652",
@@ -48,7 +48,8 @@
     "verification/six-20261219/locale.txt": "d4ecbc094f3a5ed34ba2320dddc3f3a6605c3f0a765e5d0d649eeef624d929e4",
     "verification/six-20261219/pdf.txt": "aa0188132b6ccb34c9955c1804f4924b02defddd4860705a301173991a6c1286",
     "verification/six-20261219/review.json": "263fbd003bc1ab9707c893ae2a6ee72e33fc0baa2dd8b4e334a20c30432d258c",
-    "verification/pair-20261219/review.json": "1e10ca6aecc8cf56efb6f284e03a9765ced3a1eb8cbfe9251cce986fb3d4da75"
+    "verification/pair-20261219/review.json": "1e10ca6aecc8cf56efb6f284e03a9765ced3a1eb8cbfe9251cce986fb3d4da75",
+    "verification/quick-20261219/review.json": "0f928c984acaf7a22c3509b8013873a9b091a3b17e8b42f50f1a6eb007bfd7c3"
   },
   "gates": {
     "specification": {

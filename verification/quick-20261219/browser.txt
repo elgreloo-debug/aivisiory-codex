@@ -1,0 +1,15 @@
+chromium BROWSER chromium 158.0.8127.88
+chromium BROWSER chromium 158.0.8127.88
+chromium FEEDBACK en 7 rejections, boundary, stale read, imported and edited origins PASS
+chromium FEEDBACK ru 7 rejections, boundary, stale read, imported and edited origins PASS
+chromium FEEDBACK ua 7 rejections, boundary, stale read, imported and edited origins PASS
+firefox BROWSER firefox 142.0.1
+firefox BROWSER firefox 142.0.1
+firefox FEEDBACK en 7 rejections, boundary, stale read, imported and edited origins PASS
+firefox FEEDBACK ru 7 rejections, boundary, stale read, imported and edited origins PASS
+firefox FEEDBACK ua 7 rejections, boundary, stale read, imported and edited origins PASS
+webkit BROWSER webkit 26.0
+webkit BROWSER webkit 26.0
+webkit FEEDBACK en 7 rejections, boundary, stale read, imported and edited origins PASS
+webkit FEEDBACK ru 7 rejections, boundary, stale read, imported and edited origins PASS
+webkit FEEDBACK ua 7 rejections, boundary, stale read, imported and edited origins PASS

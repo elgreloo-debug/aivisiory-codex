@@ -1,0 +1,2387 @@
+{
+  "baseline": "c9e28600df286d2638fb08f2b8c0f9b2024d5601",
+  "sha": "28bd2fbc4ada0e4e777b568abc99256953916b3a",
+  "scope": "Small file import feedback, cancellation on edit and source identity, owner isolation on disposable MySQL. No new gate.",
+  "reviewer": "Codex technical review",
+  "scenarios": {
+    "feedback_profiles": 9,
+    "refusals_per_profile": 7,
+    "languages": 3
+  },
+  "files": {
+    ".github/workflows/locale-access.yml": "b59e05c4b409b5b98fb77ebb69305cb493b5c8ca7882718e8f4d7cc8d3e43dde",
+    "public/assets/js/service-workbench.js": "b4d5048576dfe9b9d306c00be0b12ad8ab1f29e45f0dad358cafd84351027358",
+    "src/ServiceWorkbench/Text.php": "85b9d7bf4f1149a4e76f38b4a61fb95ebb17fecb19943c07e2bd6a4d7f6b9d9f",
+    "tests/decline_import_identity_20261216.cjs": "4fc9548837734af3f8f6ec28e7138be76e9ea148133cacc0fa4ecc95741a736e",
+    "tests/integration/import_feedback.cjs": "e2340301567b37054a2683929d70e69fd91b31abd3225fc871b369fcec5456be",
+    "tests/integration/locale_fixture.php": "947f0fed51e5b367cdc8518fd2d8872b433885267b0141f70981d0a83b83acff"
+  },
+  "runs": [
+    {
+      "conclusion": "success",
+      "databaseId": 50464163353,
+      "headSha": "28bd2fbc4ada0e4e777b568abc99256953916b3a",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50464163353"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50464168103,
+      "headSha": "28bd2fbc4ada0e4e777b568abc99256953916b3a",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50464168103"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50464165758,
+      "headSha": "28bd2fbc4ada0e4e777b568abc99256953916b3a",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50464165758"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50464170227,
+      "headSha": "28bd2fbc4ada0e4e777b568abc99256953916b3a",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50464170227"
+    }
+  ],
+  "retained": {
+    "factor/A02": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A04": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A05": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A06": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A08": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A09": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A10": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A12": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A13": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A14": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A15": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A16": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A17": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A18": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A19": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A20": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A21": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A22": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A24": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A25": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A26": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A29": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A30": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A31": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A32": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A34": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A35": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B14": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B15": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B16": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B17": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B19": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B20": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B22": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B25": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B26": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C01": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C02": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C03": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C04": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C05": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C06": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E02": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E03": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E04": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E05": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E06": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E07": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E08": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E09": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis",
+        "algorithm_and_counterexamples"
+      ]
+    },
+    "factor/E10": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E11": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E12": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E13": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E14": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E15": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E16": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E17": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F01": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F02": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F03": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F04": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F05": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F06": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F07": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F08": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F09": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F10": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F11": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F12": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F13": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F14": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F15": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/G20": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/G21": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H25": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H27": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H31": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/I01": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/J15": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/J18": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K01": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K02": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K03": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K04": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K05": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K06": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K07": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K08": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L01": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L02": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L03": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L04": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L05": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L06": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L07": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L08": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L09": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L10": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L11": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L12": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L13": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L14": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L15": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M01": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M02": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M03": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M04": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M05": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M06": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M07": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M08": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M09": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M10": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M11": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M12": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis",
+        "algorithm_and_counterexamples"
+      ]
+    },
+    "factor/M13": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis",
+        "algorithm_and_counterexamples"
+      ]
+    },
+    "factor/M14": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis",
+        "algorithm_and_counterexamples"
+      ]
+    },
+    "factor/M15": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M16": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M17": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis",
+        "algorithm_and_counterexamples"
+      ]
+    },
+    "factor/M18": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M19": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis",
+        "algorithm_and_counterexamples"
+      ]
+    },
+    "factor/M20": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis",
+        "algorithm_and_counterexamples"
+      ]
+    },
+    "factor/M21": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis",
+        "algorithm_and_counterexamples"
+      ]
+    },
+    "factor/M22": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/N10": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/N15": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/O11": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/O13": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P01": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P02": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P05": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P07": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "service/action_plan": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/ai_mentions": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/ai_page_analysis": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/backlinks": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "invalid_empty_boundary",
+        "persistence_and_access",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/broken_links": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/competitor_analysis": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "all_branch_oracles",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/content": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/content_gaps": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "all_branch_oracles",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/conversion_opportunities": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/ctr_opportunities": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/decline_detection": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "all_branch_oracles",
+        "invalid_empty_boundary",
+        "complete_specification",
+        "persistence_and_access",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/fix_verification": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/ga4": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/geo_readiness": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/growth_opportunities": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/gsc": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/gsc_queries": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/history": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/images": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/indexability": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/internal_links": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/keyword_recommendations": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/metadata": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/mobile": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/monitoring": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/page_seo": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/pagespeed": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "all_branch_oracles",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/post_fix_impact": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/rank_tracking": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/ranking_opportunities": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/reports": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/robots_sitemap": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/schema": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/search_intent": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/technical_seo": {
+      "previous": {
+        "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+        "status": "PASS",
+        "evidence": "verification/pair-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    }
+  },
+  "evidence": {
+    "verification/quick-20261219/acceptance.md": "9f047570347e76d5b7a48a03ff5a7016885920022aa98b9ae4666258c8daa2df",
+    "verification/quick-20261219/access.txt": "b48cd54cadebd649fe0f1cff339b644b39f371b9239fc24b37b8ab46df485329",
+    "verification/quick-20261219/browser.txt": "d573996588b942ca122fb134749d20168cf9151879fa9ddae9def372cd6a9bf0",
+    "verification/quick-20261219/local.txt": "0cb25616894706e2c74bb02d6e89a874de2210fa5d0e402d641ba1228d8be864"
+  }
+}

@@ -1,11 +1,11 @@
 {
   "object": "service/decline_detection",
-  "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+  "sha": "28bd2fbc4ada0e4e777b568abc99256953916b3a",
   "reviewer": "Codex",
   "ci": {
-    "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
+    "sha": "28bd2fbc4ada0e4e777b568abc99256953916b3a",
     "status": "PASS",
-    "evidence": "verification/pair-20261219/review.json"
+    "evidence": "verification/quick-20261219/review.json"
   },
   "sources": {
     ".github/workflows/decline-acceptance.yml": "f8c4bc3325c461bae29755727ae9d4c67361d8957cf93a83ed95115789a4d34f",
@@ -21,7 +21,7 @@
     "public/api/local_analyze.php": "f962f99bd69ba7e47cdfaa908f163ec00a76c20cf1f666a24f722b6bb9e522f0",
     "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
     "public/assets/js/pending-request.js": "a0dc11121816c85e13c543eb029683e7b137e9cd8dac97b8edf79e8957807820",
-    "public/assets/js/service-workbench.js": "c0e39bfcc662b401982cd2edac6b56d6b17256224ce7aec511a5b4efbfe57c1b",
+    "public/assets/js/service-workbench.js": "b4d5048576dfe9b9d306c00be0b12ad8ab1f29e45f0dad358cafd84351027358",
     "public/assets/js/session-tabs.js": "939967fc187d897777d476e445cf7e373a1e688c25532b3ebf8c08c8ae399eda",
     "scripts/probe_mysql_connection.php": "abae52a3870b36f972c3d43bc637e6ae68621a07fbcd6030634abec328d1ffb4",
     "scripts/run_claimed_job.php": "40db6324758c6390064a7fce3bbff046506513ec78d9d84fad333f38c8b6bddc",
@@ -87,7 +87,7 @@
     "tests/decline_display_precision_20261117.php": "fe00a8078c4f2d9718f08619b17afcb61250ebc3a8124ea0f287c45b2e7b90c5",
     "tests/decline_form_examples.php": "f8e06f0d0f4d5de44332740ae6a3e12319456673ed519e62049b17e7d9f63b56",
     "tests/decline_gateway_validation_20261117.php": "25e7d06c320999141490209703db0f046cbd47b281029f79832f426fc7210e84",
-    "tests/decline_import_identity_20261216.cjs": "011263ed55e16db4230cfae193eff6c4f364486f7ee3b2b55c22112e38ba1954",
+    "tests/decline_import_identity_20261216.cjs": "4fc9548837734af3f8f6ec28e7138be76e9ea148133cacc0fa4ecc95741a736e",
     "tests/decline_input_calendar_20261113.php": "177ec6456b7c130141d7d10447f8cf3e426f24fdc7d4e5b70213b68ae0f6932e",
     "tests/decline_integer_precision_20261113.php": "a80641f033c0799c8794358ac3b13db81d5fafa17c1cd4e8d612232010c9dfc0",
     "tests/decline_missing_scope_20261117.php": "dca67e83a7f12af8c798b4515a49efc7d2f013311d7a3207ca03770e8b4be74d",
@@ -204,7 +204,8 @@
     "verification/flows-20261219/review.json": "70176f2462eea66b3f34121cb499b764c1a1e0ec7989a96e407201f5ab820264",
     "verification/eight-20261219/review.json": "c40b414dc4c81d81465c81cfa8cb64cea3d4e0643f2b5bb0279d0cf60b43e8b0",
     "verification/six-20261219/review.json": "263fbd003bc1ab9707c893ae2a6ee72e33fc0baa2dd8b4e334a20c30432d258c",
-    "verification/pair-20261219/review.json": "1e10ca6aecc8cf56efb6f284e03a9765ced3a1eb8cbfe9251cce986fb3d4da75"
+    "verification/pair-20261219/review.json": "1e10ca6aecc8cf56efb6f284e03a9765ced3a1eb8cbfe9251cce986fb3d4da75",
+    "verification/quick-20261219/review.json": "0f928c984acaf7a22c3509b8013873a9b091a3b17e8b42f50f1a6eb007bfd7c3"
   },
   "gates": {
     "all_branch_oracles": {

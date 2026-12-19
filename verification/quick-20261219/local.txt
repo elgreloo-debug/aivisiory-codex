@@ -1,0 +1,12 @@
+{"status":"PASS","checks":39,"scope":"Measured raw source16MiB boundary, growing source, canonical CSV\/NDJSON\/JSONL\/JSON rows10000\/10001, GSC+GA4 native rows, NO compatibility and locales"}
+PASS ai_mentions quoted multiline values and header only, at 99 100 101 with LF, CRLF and no final newline
+PASS gsc quoted multiline values and header only, at 999 1000 1001 with LF, CRLF and no final newline
+{"status":"PASS","checks":27,"scope":"Opt-in row ceiling, strict flag, GSC\/GA4 native boundaries, localized errors"}
+{"status":"PASS","checks":36,"scope":"Independent exact byte boundaries, malformed limits, empty/missing file; browser preflight only"}
+{ passed: 37, failed: 0 }
+{ passed: 63, failed: 0 }
+PASS 3 ambiguous contexts, 3 valid contexts, 1 duplicate
+PASS 5 additional service inputs and 5 exact duplicate rejections
+PASS service run user isolation static contracts
+22 dictionaries, 830 keys, 0 issues
+PASS locale inventory
