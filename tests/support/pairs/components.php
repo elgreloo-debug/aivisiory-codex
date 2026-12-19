@@ -13,6 +13,8 @@ const PAIR_VISIBILITY=[
     'G22'=>'Distinct planned prompts','G28'=>'Completed answer coverage',
 ];
 const PAIR_COMPONENTS=PAIR_VISIBILITY+[
+    'J12'=>'Rival heading structure','O04'=>'Scoped SERP task','J06'=>'Organic hosts','J10'=>'Organic position',
+    'P17'=>'Observed snippet','J14'=>'Observed local pack','K12'=>'Dated carousel',
     'G02'=>'AI crawler and index rules','G23'=>'Distinct responses citing competitor','G24'=>'Entity in supplied answer',
     'P08'=>'Graph E06 evidence','P11'=>'HTTP and robots meta diagnostics',
     "O01"=>"GSC property scope","O02"=>"GA4 sessions and timezone","O14"=>"Historical windows",
@@ -78,6 +80,25 @@ function pairExportBoundary(string $id,array $args):array {
 }
 
 function pairComponentValue(string $id,array $args):array {
+    if($id==='J12'){
+        $h=\AIVisiory\Seo\HtmlSignals::inspect($args[0],'https://rival.test/p')['headings'];
+        return [[$h['h1'],$h['h2']],$h];
+    }
+    if(in_array($id,['P17','J14','K12'],true)){
+        $feature=['P17'=>'featured_snippet','J14'=>'local-pack','K12'=>'carousel'][$id];
+        $date=$id==='K12'?$args[1]:'2026-01-01';
+        $data=['keyword'=>'tea','location'=>'Kyiv','rows'=>[['position'=>1,'url'=>'https://rival.test/p','features'=>$args[0]]]];
+        if($date!==null)$data['observed_at']=$date.'T00:00:00Z';
+        try{
+            $result=Analyses::run('rank_tracking',$data);
+        }catch(InvalidArgumentException $e){
+            if($date===null&&$e->getMessage()==='INVALID_TEXT')return [false,'missing_observation_date'];
+            throw $e;
+        }
+        $features=$result['observations'][0]['features'];
+        return [in_array($feature,$features,true),['features'=>$features,'at'=>$result['observed_at']]];
+    }
+    if(in_array($id,['O04','J06','J10'],true))return pairSerp($id,$args);
     if(isset(PAIR_VISIBILITY[$id]))return pairVisibility($id,$args);
     if($id==='G02'){
         [$allowed,$indexable]=$args;
@@ -210,4 +231,28 @@ function probeGoogleEndpoint(array $args,bool $expected):array {
     }
     return ['status'=>$actual===$expected?'PASS':'FAIL','source'=>'Google report response',
         'actual'=>$actual,'evidence'=>$reason];
+}
+
+function pairSerp(string $id,array $args):array {
+    $scope=['keyword'=>'tea','location_name'=>'Kyiv','language_name'=>'English','device'=>'mobile'];
+    $status=20000;
+    if($id==='O04'){
+        $status=match($args[0]){'completed'=>20000,'accepted'=>20100};
+        foreach(['city'=>'location_name','language'=>'language_name','device'=>'device'] as $name=>$key)
+            if(!in_array($name,$args[1],true))unset($scope[$key]);
+    }
+    $items=[];
+    foreach($id==='J06'?$args[0]:['https://rival.test/p'] as $i=>$url){
+        $items[]=['type'=>$id==='J10'?$args[0]:'organic','rank_absolute'=>$id==='J10'?$args[1]:$i+1,'url'=>$url];
+    }
+    $task=['status_code'=>$status,'cost'=>0,'data'=>$scope,'updated_at'=>'2026-01-01T00:00:00Z',
+        'result'=>$status===20000?[['items'=>$items]]:null];
+    $fixture=['status_code'=>20000,'tasks'=>[$task],
+        '_fixture'=>['status'=>'DEMO','provider'=>'dataforseo','live'=>false,'cost_is_synthetic'=>true]];
+    $r=\AIVisiory\Platform\DataForSeoAdapter::scopedSerpFixture($scope,$fixture);
+    if($r['billing_eligible']!==false)throw new RuntimeException('Fixture billing');
+    if($id==='O04')return [$r['ok'],[$r['scope'],$r['error']['code']??null]];
+    if(!$r['ok'])throw new RuntimeException('Unexpected provider failure');
+    $hosts=array_map(static fn($row)=>strtolower(parse_url($row['url'],PHP_URL_HOST)),$r['items']);
+    return [$id==='J06'?count(array_unique($hosts)):($r['items'][0]['position']??null),[$r['source_freshness'],$r['items']]];
 }

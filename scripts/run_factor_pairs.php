@@ -42,6 +42,7 @@ try{
     [$descriptions,$inputs,$rules]=pairCatalog();
     $visibility=$target.'/src/ServiceWorkbench/AIVisibilitySample.php';
     if(is_file($visibility))require_once $visibility;
+    require_once $target.'/src/Platform/DataForSeoAdapter.php';
     $ready=false;
     try{
         require_once $target.'/src/ServiceWorkbench/Store.php';

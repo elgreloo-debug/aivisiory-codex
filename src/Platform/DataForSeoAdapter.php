@@ -172,10 +172,13 @@ final class DataForSeoAdapter {
   if($task['status_code']!==20000){
    return ['ok'=>false,'status'=>'DEMO_ERROR','provider'=>'dataforseo','operation'=>self::IDS[$operation],'task_id'=>is_string($task['id']??null)?$task['id']:null,'error'=>['code'=>$task['status_code'],'message'=>self::safeMessage($task['status_message']??'Task error')],'billing_eligible'=>false];
   }
-  $cost=$task['cost']??$envelope['cost']??null;
-  if(!is_int($cost)&&!is_float($cost))throw new \UnexpectedValueException('DATAFORSEO_COST_MISSING');
-  if(!is_finite((float)$cost)||$cost<0)throw new \UnexpectedValueException('INVALID_DATAFORSEO_COST');
-  if(($fixture['cost_is_synthetic']??false)!==true||$cost!=0)throw new \DomainException('FIXTURE_COST_MUST_BE_SYNTHETIC_ZERO');
+  if(!array_key_exists('cost',$task)&&!array_key_exists('cost',$envelope))throw new \UnexpectedValueException('DATAFORSEO_COST_MISSING');
+  foreach([$task,$envelope] as $level){
+   if(!array_key_exists('cost',$level))continue;
+   $cost=$level['cost'];
+   if((!is_int($cost)&&!is_float($cost))||!is_finite((float)$cost)||$cost<0)throw new \UnexpectedValueException('INVALID_DATAFORSEO_COST');
+   if(($fixture['cost_is_synthetic']??false)!==true||$cost!=0)throw new \DomainException('FIXTURE_COST_MUST_BE_SYNTHETIC_ZERO');
+  }
   $result=$task['result']??null;
   if(!is_array($result)||!array_is_list($result))throw new \UnexpectedValueException('INVALID_DATAFORSEO_RESULT');
   $normalized=match($operation){
@@ -233,16 +236,25 @@ final class DataForSeoAdapter {
   }
   return ['items'=>$items,'limits'=>['null search_volume means provider supplied no volume; do not convert null to zero']];
  }
+ /** Require explicit dimensions for comparable samples. Never issue a request. */
+ public static function scopedSerpFixture(array $input,array $envelope):array {
+  if(!isset($input['language_name'],$input['device']))throw new \InvalidArgumentException('SERP_SCOPE_REQUIRED');
+  $scope=self::serp($input);
+  self::assertFixtureBinding($scope,$envelope);
+  $report=self::normalize('organic_serp',$envelope);
+  return $report+['scope'=>$scope];
+ }
  private static function normalizeSerp(array $result):array {
   $items=[];
   foreach($result as $page){
-   if(!is_array($page))continue;
-   foreach(($page['items']??[]) as $row){
-    if(!is_array($row)||($row['type']??null)!=='organic')continue;
+   if(!is_array($page)||!is_array($page['items']??null)||!array_is_list($page['items']))throw new \UnexpectedValueException('INVALID_SERP_PAGE');
+   foreach($page['items'] as $row){
+    if(!is_array($row)||!is_string($row['type']??null)||trim($row['type'])==='')throw new \UnexpectedValueException('INVALID_SERP_ITEM');
+    if($row['type']!=='organic')continue;
     $rank=$row['rank_absolute']??$row['rank_group']??null;
-    if(!is_int($rank)||$rank<1||$rank>1000||!is_string($row['url']??null))continue;
+    if(!is_int($rank)||$rank<1||$rank>1000||!is_string($row['url']??null))throw new \UnexpectedValueException('INVALID_ORGANIC_RESULT');
     $url=self::providerUrl($row['url']);
-    if($url===null)continue;
+    if($url===null)throw new \UnexpectedValueException('INVALID_ORGANIC_URL');
     $items[]=['position'=>$rank,'url'=>$url,'domain'=>is_string($row['domain']??null)?substr($row['domain'],0,253):null,'title'=>is_string($row['title']??null)?substr($row['title'],0,1000):null,'snippet'=>is_string($row['description']??null)?substr($row['description'],0,3000):null,'type'=>'organic'];
     if(count($items)>=100)break 2;
    }
