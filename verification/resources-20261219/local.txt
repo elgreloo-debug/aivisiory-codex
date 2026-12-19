@@ -1,0 +1,56 @@
+tests/resources33.php
+PASS resources en misleading 8 factors HTML PDF
+PASS resources en corrected 8 factors HTML PDF
+PASS resources ru misleading 8 factors HTML PDF
+PASS resources ru corrected 8 factors HTML PDF
+PASS resources ua misleading 8 factors HTML PDF
+PASS resources ua corrected 8 factors HTML PDF
+PASS negative, boundary, localization, missing data and duplicate request checks
+tests/test_markup_factor_evidence_v472.php
+PASS markup factor evidence v472 (24 assertions)
+tests/modern_image_factor_v516.php
+PASS WebP/AVIF src and picture declarations, not actual image bytes
+tests/factor_semantics_v515.php
+PASS 38 local factors with independent counts,20 negative and38 missing evidence cases
+tests/snapshot_batch.php
+PASS snapshot en case 0 A27 A28 B18 D05 E01 HTML PDF
+PASS snapshot en case 1 A27 A28 B18 D05 E01 HTML PDF
+PASS snapshot ru case 0 A27 A28 B18 D05 E01 HTML PDF
+PASS snapshot ru case 1 A27 A28 B18 D05 E01 HTML PDF
+PASS snapshot ua case 0 A27 A28 B18 D05 E01 HTML PDF
+PASS snapshot ua case 1 A27 A28 B18 D05 E01 HTML PDF
+tests/six33.php
+PASS en 37 form profiles
+PASS en capture_before HTML PDF
+PASS en capture_after HTML PDF
+PASS en capture_partial HTML PDF
+PASS ru 37 form profiles
+PASS ru capture_before HTML PDF
+PASS ru capture_after HTML PDF
+PASS ru capture_partial HTML PDF
+PASS ua 37 form profiles
+PASS ua capture_before HTML PDF
+PASS ua capture_after HTML PDF
+PASS ua capture_partial HTML PDF
+PASS 138 pages
+PASS boundaries, HTTP, robots and DOM differences
+tests/pair33.php
+PASS en failed HTML PDF
+PASS en stable HTML PDF
+PASS en unknown HTML PDF
+PASS en pilot HTML PDF
+PASS ru failed HTML PDF
+PASS ru stable HTML PDF
+PASS ru unknown HTML PDF
+PASS ru pilot HTML PDF
+PASS ua failed HTML PDF
+PASS ua stable HTML PDF
+PASS ua unknown HTML PDF
+PASS ua pilot HTML PDF
+PASS 141 pages
+PASS HTTP boundaries and missing data
+tests/page_seo_html9.php
+{"A03":4,"A07":4,"A11":4,"A23":5,"N11":3,"B01":4,"B02":4,"B03":4,"B04":5}
+tests/locale_inventory.php
+22 dictionaries, 830 keys, 0 issues
+PASS locale inventory

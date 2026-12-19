@@ -1,0 +1,4 @@
+PASS PDF catalog 125 exports, 321 pages, tagged order, bounds, localized footers and content
+PASS localized PDF audit titles and unknown code fallback
+PASS nested labels, literal search terms, SEO page budget and 89 headings per language
+PASS system labels in 21 exports and literal SERP inputs

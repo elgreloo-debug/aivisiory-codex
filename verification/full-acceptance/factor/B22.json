@@ -1,21 +1,21 @@
 {
   "object": "factor/B22",
   "reviewer": "Codex technical review of supplied page brief and anchor evidence",
-  "sha": "11f2df98419ede9bd14428d5a581780f5f2e4fec",
+  "sha": "37166d93f4cf9d905cdc7542f4283d64d44e5ca9",
   "ci": {
-    "sha": "11f2df98419ede9bd14428d5a581780f5f2e4fec",
+    "sha": "37166d93f4cf9d905cdc7542f4283d64d44e5ca9",
     "status": "PASS",
-    "evidence": "verification/reauth-20261219/review.json"
+    "evidence": "verification/resources-20261219/review.json"
   },
   "sources": {
     ".github/workflows/seven33.yml": "2ccf33ec4089ef3ed4d4004dcdc82e611a929f0ed0e12e1d1bfe676d5f7ae1f1",
-    "config/service_io_contracts_v511.json": "73d38249147d9501a4ef06cb1c55c0cc38b6d1d5157f4cdfecd30b9e9b63a365",
+    "config/service_io_contracts_v511.json": "2d243164cfbb667efa533fce4e04967e10627eec52f73da63e2ebce905331d64",
     "public/assets/js/service-workbench.js": "b4d5048576dfe9b9d306c00be0b12ad8ab1f29e45f0dad358cafd84351027358",
     "src/Seo/PageBrief.php": "aab9ad1df277df70532c052c7c5a81e118d9b9dc527e695417993423d93d10f6",
-    "src/Seo/PageElements.php": "a71e216fcb14e5d189b1283d373fcf81e7fa5b98f6e6c62623d580efa176165e",
+    "src/Seo/PageElements.php": "6546ff536159c5b005c9f06d39d8729c3cc52dc2e21d907a81aa362ce02067ef",
     "src/ServiceWorkbench/Executor.php": "e365287be8c76ace4cfaa2c051dcf66e77ee04c2ffdb60805951b4237f2a942a",
     "src/ServiceWorkbench/Pdf.php": "7fe70972b44fa6e2559f7c62bd61dfec0fa307777e446daab64bf6f525b37734",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "3fc54fc271d2c2bc4131c9641c7ec83d440d7632098cd5039ed9393d6a60bc43",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "227a772160d3971e87a06d0abdbbe16b1ccd72358e809e51f925d107bd0e5d90",
     "src/ServiceWorkbench/View.php": "12669583b0a8cbd8e96f67d9ba9876cab427c6fbdf410d5c7c4ab624d4e66079",
     "tests/brief33.php": "2ccbc4cf036a2cd84fb367f6531d3982315d57ff27297e7f05ba19795db4a590",
     "tests/integration/journey32.cjs": "bd30e27c4c218750882ee6e6e645ab1b9bcd79c530127ab29d10877c86f32123",
@@ -79,7 +79,8 @@
     "verification/six-20261219/review.json": "263fbd003bc1ab9707c893ae2a6ee72e33fc0baa2dd8b4e334a20c30432d258c",
     "verification/pair-20261219/review.json": "1e10ca6aecc8cf56efb6f284e03a9765ced3a1eb8cbfe9251cce986fb3d4da75",
     "verification/quick-20261219/review.json": "0f928c984acaf7a22c3509b8013873a9b091a3b17e8b42f50f1a6eb007bfd7c3",
-    "verification/reauth-20261219/review.json": "61bd8ef6577f268725875a6ddbc0c8cba9e10dbea3642b1c132d8b3ee33f0027"
+    "verification/reauth-20261219/review.json": "61bd8ef6577f268725875a6ddbc0c8cba9e10dbea3642b1c132d8b3ee33f0027",
+    "verification/resources-20261219/review.json": "34dcd0d822cf908fdfdbbfd9cc424e5382993e40e1c96c71aaa6d6cf1a7a1658"
   },
   "gates": {
     "specification": {

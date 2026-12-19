@@ -1,11 +1,11 @@
 {
   "object": "factor/A08",
   "reviewer": "Codex technical review",
-  "sha": "11f2df98419ede9bd14428d5a581780f5f2e4fec",
+  "sha": "c99a264bc9034108897e67b9b1f2b43bcb79dae5",
   "ci": {
-    "sha": "11f2df98419ede9bd14428d5a581780f5f2e4fec",
+    "sha": "c99a264bc9034108897e67b9b1f2b43bcb79dae5",
     "status": "PASS",
-    "evidence": "verification/reauth-20261219/review.json"
+    "evidence": "verification/resources-20261219/review.json"
   },
   "sources": {
     ".github/workflows/decline-pdf.yml": "8ba58d4e3841ba3cfda6f9227c72ab68a465d182cd08a2e88b31bb311a52f7b4",
@@ -33,14 +33,14 @@
     "src/Seo/DeclarationFactorEvidence.php": "98a11d808577d05f7271ea99e420f541a8b849cdf0da2875b52c1abc58d74fcd",
     "src/Seo/FactorPresentation.php": "709e2fd29ecab91eff0739747a8a24811161f25a0f528941df0efbb1ee378616",
     "src/Seo/FactorRecommendationRules.php": "a3330a9ae1298e47a2c5b5e078556f6396cac140986d1865f916b8cc50c3ea93",
-    "src/Seo/HtmlSignals.php": "0f3148e46834e17d457e89826086a77142cdefde77d67ac4891471db9195e69a",
+    "src/Seo/HtmlSignals.php": "2e54fadff1a7ecd84c52ac8d25b60157e8a4e38c3f25a7ce71da82148566177b",
     "src/Seo/ResponseChain.php": "4360f42f491e282e8b9866e5751fc9457f05b8f3d89b39a9245ad461504fe32e",
     "src/Seo/RobotsMetaPolicy.php": "858acd2c202329ddf498490361d044cd5c5af674f9073eca8ae9507b75058b94",
     "src/ServiceWorkbench/Executor.php": "e365287be8c76ace4cfaa2c051dcf66e77ee04c2ffdb60805951b4237f2a942a",
     "src/ServiceWorkbench/HtmlServiceInput.php": "3b86dd77b7fe352c7d27f157f1a8fdc8352e4ede528f046b8a8f132e8f806e69",
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
     "src/ServiceWorkbench/Pdf.php": "7fe70972b44fa6e2559f7c62bd61dfec0fa307777e446daab64bf6f525b37734",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "3fc54fc271d2c2bc4131c9641c7ec83d440d7632098cd5039ed9393d6a60bc43",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "227a772160d3971e87a06d0abdbbe16b1ccd72358e809e51f925d107bd0e5d90",
     "src/ServiceWorkbench/PdfText.php": "46af6abec85f882a37f9843b1487070d4322f1aefe524ae44d4acc65a22e1104",
     "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
     "src/ServiceWorkbench/View.php": "12669583b0a8cbd8e96f67d9ba9876cab427c6fbdf410d5c7c4ab624d4e66079",
@@ -59,7 +59,7 @@
     "tests/integration/running_job_access_stop_20261117.php": "3ce5791c4d5042de52b17f8cdbc88d116a5dd4498cae1a130ff1a382c23bbe96",
     "tests/integration/stream_snapshot_restore_20261106.php": "62b5373eec8df6de03ebe9841e80f19ede0f5d722a6b95de0c578a096c06063b",
     "tests/p0_policy.php": "b0b697fc8dbafabbe0bab7a5805b1428879cf038d81c6537a000a25cd849f69f",
-    "tests/pdf_catalog_order.php": "fefbcb1b27c51e11956447e67be8c465e9c31c618a31848ee8e1c812e2b3c437",
+    "tests/pdf_catalog_order.php": "584a5ae52d0feef7664630b3ac2ec8b843a83952e42fa10174e239735822466f",
     "tests/response_chain.php": "caf09892911b43dee78b7119d696c555d79053b321d61dbe6717398a56fd65c1",
     "tests/storage_alert_faults_20261116.php": "51dc139e7c352d579aaa3376c298f527152e55aabac6d9b652b4b87a2816ceab",
     "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
@@ -90,7 +90,8 @@
     "verification/six-20261219/review.json": "263fbd003bc1ab9707c893ae2a6ee72e33fc0baa2dd8b4e334a20c30432d258c",
     "verification/pair-20261219/review.json": "1e10ca6aecc8cf56efb6f284e03a9765ced3a1eb8cbfe9251cce986fb3d4da75",
     "verification/quick-20261219/review.json": "0f928c984acaf7a22c3509b8013873a9b091a3b17e8b42f50f1a6eb007bfd7c3",
-    "verification/reauth-20261219/review.json": "61bd8ef6577f268725875a6ddbc0c8cba9e10dbea3642b1c132d8b3ee33f0027"
+    "verification/reauth-20261219/review.json": "61bd8ef6577f268725875a6ddbc0c8cba9e10dbea3642b1c132d8b3ee33f0027",
+    "verification/resources-20261219/review.json": "34dcd0d822cf908fdfdbbfd9cc424e5382993e40e1c96c71aaa6d6cf1a7a1658"
   },
   "gates": {
     "specification": {

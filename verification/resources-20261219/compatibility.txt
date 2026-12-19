@@ -1,0 +1,4 @@
+PASS only optional page_capture.network and its help added
+PASS en 468 previous labels retained, 14 new labels
+PASS ru 468 previous labels retained, 14 new labels
+PASS ua 468 previous labels retained, 14 new labels

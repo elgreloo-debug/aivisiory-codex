@@ -1,0 +1,7 @@
+PASS ru misleading 17 pages
+PASS ru corrected 16 pages
+PASS ua misleading 16 pages
+PASS ua corrected 16 pages
+PASS en misleading 15 pages
+PASS en corrected 15 pages
+PASS 95 pages, layout bounds, numbering, text order, localized recommendations

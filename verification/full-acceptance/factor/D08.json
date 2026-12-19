@@ -1,0 +1,66 @@
+{
+  "object": "factor/D08",
+  "reviewer": "Codex HTML and network log review",
+  "sha": "37166d93f4cf9d905cdc7542f4283d64d44e5ca9",
+  "ci": {
+    "sha": "37166d93f4cf9d905cdc7542f4283d64d44e5ca9",
+    "status": "PASS",
+    "evidence": "verification/resources-20261219/review.json"
+  },
+  "sources": {
+    ".github/workflows/six33.yml": "0900918b01e2cb89739fe2f5805855238eb1c7bc373f90c62c3678559723fac0",
+    "config/service_io_contracts_v511.json": "2d243164cfbb667efa533fce4e04967e10627eec52f73da63e2ebce905331d64",
+    "src/Seo/FactorEvidence.php": "45492b8ef8bfdbe4f5f98a1e6e61815903193f0b5d3ea71ab25d92a2a2492c48",
+    "src/Seo/HtmlSignals.php": "2e54fadff1a7ecd84c52ac8d25b60157e8a4e38c3f25a7ce71da82148566177b",
+    "src/Seo/MarkupFactorEvidence.php": "f5bcfa2ee7060cfa85360fd9fd5462638a8d937b8b5ef6ef90150a26441d2f28",
+    "src/Seo/PageCapture.php": "5b77144bb143bd4da4195cf4dd78c6e6647f48db1a34aecaecc11103e2a42868",
+    "src/Seo/PageElements.php": "6546ff536159c5b005c9f06d39d8729c3cc52dc2e21d907a81aa362ce02067ef",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "227a772160d3971e87a06d0abdbbe16b1ccd72358e809e51f925d107bd0e5d90",
+    "tests/integration/pair33.cjs": "3eca78ca0dc9f03345cedac8af18d5608082db46585ee101932b89dfd4fd71e1",
+    "tests/integration/pair33.php": "54d7af785f0aba80443e0e8f135f994606ba2415284e824ba7ea1ad8721d3144",
+    "tests/resources33.php": "d79b099b90f319ac370476d9b2e2667ffef63cb2947a0e616505aa1d4e186735",
+    "tests/support/Resources33.php": "f0a0e8d1bcc20ebfa634fcea2fe118fac6f0b8d2270e5ae79d993dcda93c42c8",
+    "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
+    "src/ServiceWorkbench/View.php": "12669583b0a8cbd8e96f67d9ba9876cab427c6fbdf410d5c7c4ab624d4e66079",
+    "src/ServiceWorkbench/Pdf.php": "7fe70972b44fa6e2559f7c62bd61dfec0fa307777e446daab64bf6f525b37734",
+    "src/ServiceWorkbench/PdfText.php": "46af6abec85f882a37f9843b1487070d4322f1aefe524ae44d4acc65a22e1104",
+    "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
+    "src/Crawl/UrlReference.php": "5ffa1eb5968077529cc24cdf096d1c4bce5c670e82aa103f91a53417ccbc1700",
+    "src/ServiceWorkbench/Executor.php": "e365287be8c76ace4cfaa2c051dcf66e77ee04c2ffdb60805951b4237f2a942a",
+    "src/Seo/FactorPresentation.php": "709e2fd29ecab91eff0739747a8a24811161f25a0f528941df0efbb1ee378616",
+    "public/assets/js/service-workbench.js": "b4d5048576dfe9b9d306c00be0b12ad8ab1f29e45f0dad358cafd84351027358",
+    "public/analysis_workspace.php": "568877f42ebdac720561e19649f04f94d534ad9726a2083be21eca429ba0c464",
+    "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
+    "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
+    "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803"
+  },
+  "evidence": {
+    "verification/resources-20261219/acceptance.md": "0ccd1ffe12c1cfe70785411c16c817464fe2628775c6d9fddb3ce3c377f440fb",
+    "verification/resources-20261219/browser.txt": "3ba309f2a066cbd22a9a3a0ae875c0521516e2412b23c59ccf0e2b4c47643e91",
+    "verification/resources-20261219/catalog.txt": "e3001c6e83d6db40de6c69929e1d4c1db489f7fd2ed7ef074d63ced69797b48c",
+    "verification/resources-20261219/compatibility.php": "e76d18ce2809305188ccef4c83fb1f16fbe169a0968541b5335f88db3aa3f029",
+    "verification/resources-20261219/compatibility.txt": "0b12a638d857a1079181d3ab6640d50ee43e7dbbe832d8bd8b91c95a21820fcd",
+    "verification/resources-20261219/layout.php": "44aeb201a3e8f6c8110512eb3fb31cbb5e0e7b0c7e2c2d39282b9f2dc6841dde",
+    "verification/resources-20261219/layout.txt": "2dd4eec5bee41c605ffbacd37876a05cf295a606b0bf03b34b965c44ee347331",
+    "verification/resources-20261219/local.txt": "6c7c8e43e289a798b52bcd5051cf63b853620ec79826f2fd6eacb7229ce63888",
+    "verification/resources-20261219/review.json": "34dcd0d822cf908fdfdbbfd9cc424e5382993e40e1c96c71aaa6d6cf1a7a1658"
+  },
+  "gates": {
+    "specification": {
+      "status": "PASS",
+      "evidence": "verification/resources-20261219/acceptance.md"
+    },
+    "source_contract": {
+      "status": "PASS",
+      "evidence": "verification/resources-20261219/acceptance.md"
+    },
+    "algorithm_and_counterexamples": {
+      "status": "PASS",
+      "evidence": "verification/resources-20261219/acceptance.md"
+    },
+    "recommendation_ui_pdf_reanalysis": {
+      "status": "PASS",
+      "evidence": "verification/resources-20261219/review.json"
+    }
+  }
+}
