@@ -32,6 +32,7 @@ const PAIR_COMPONENTS=PAIR_INTENT+PAIR_FUNNEL+PAIR_VISIBILITY+PAIR_PERFORMANCE+P
     'P03'=>'GA4 session rate','H20'=>'GA4 session rate','H26'=>'GA4 session rate',
     'O18'=>'GA4 missing values','J13'=>'Backlink domains','O05'=>'Backlink target',
     'J19'=>'GSC ranking opportunity','K18'=>'GSC CTR opportunity',
+    'K17'=>'Annual search volume','J16'=>'Repeated seasonal peaks',
     'K09'=>'CTR at stable position','P14'=>'Landing conversion within campaign',
     'K15'=>'GSC CTR comparison','K16'=>'GSC position comparison',
     'O15'=>'Export freshness','O16'=>'Export row count',
@@ -107,6 +108,15 @@ function pairComponentValue(string $id,array $args):array {
             'metricHeaders'=>[['name'=>'sessions']],'rowCount'=>count($rows),'rows'=>$rows],JSON_THROW_ON_ERROR));
         $channels=$report['channels'];
         return [$id==='G19'?$channels['ai_referral']:($channels['paid']===1?'paid':null),$report];
+    }
+    if($id==='J16'||$id==='K17'){
+        $years=[];
+        foreach($id==='J16'?$args[0]:array_slice($args,1) as $idx=>$value){
+            $years[]=['year'=>2024+$idx,'market'=>'UA','language'=>'uk','source'=>'synthetic',
+                'metric'=>$id==='K17'?$args[0]:'search-volume',($id==='J16'?'seasons':'annual_total')=>$value];
+        }
+        $result=\AIVisiory\ServiceWorkbench\KeywordDemand::analyze($years,2025);
+        return [$id==='J16'?$result['repeated_peak']==='winter':$result['annual_change'],$result];
     }
     if(isset(PAIR_INTENT[$id])){
         $report=\AIVisiory\ServiceWorkbench\KeywordReview::review(['start'=>'2026-01-01','end'=>'2026-01-01',

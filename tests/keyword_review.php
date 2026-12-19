@@ -26,3 +26,24 @@ foreach($cases as $case){
 try{KeywordReview::review($input,'xx');throw new RuntimeException('Unsupported locale');}
 catch(InvalidArgumentException $e){}
 echo "PASS 21 lexical reviews, locale rejection and preservation of imported intent\n";
+
+$year=['year'=>2024,'market'=>'UA','language'=>'uk','source'=>'mock','metric'=>'search-volume',
+    'seasons'=>['winter'=>8,'spring'=>1,'summer'=>2,'autumn'=>0]];
+$next=['year'=>2025]+$year;
+$checkDemand=static function(array $years)use($input):array {
+    $r=KeywordReview::review($input+['rows'=>[['keyword'=>'Яблука','demand'=>$years],['keyword'=>'Акція']]],'ua');
+    if(isset($r['rows'][0]['demand'])||$r['rows'][1]['keyword']!=='Яблука')throw new RuntimeException('Wrong term');
+    return $r['rows'][1]['demand'];
+};
+$d=$checkDemand([$next,$year]);
+if($d['repeated_peak']!=='winter'||$d['annual_change']!==0)throw new RuntimeException('Missing peak or zero');
+$tied=$next;
+$tied['seasons']['spring']=8;
+if($checkDemand([$year,$tied])['repeated_peak']!==null)throw new RuntimeException('Tied peak');
+if($checkDemand([$next,['year'=>2023]+$year])['annual_change']!==null)throw new RuntimeException('Nonconsecutive years');
+foreach([['market'=>'FR'],['language'=>'en'],['source'=>'new'],['metric'=>'visits'],['year'=>2024],
+    ['year'=>2026],['seasons'=>['winter'=>4]],['annual_total'=>25]] as $bad){
+    try{$checkDemand([$year,$bad+$next]);throw new RuntimeException('Accepted mismatched years');}
+    catch(InvalidArgumentException $e){}
+}
+echo "PASS annual comparison, stable keyword identity, ties, gaps and 8 invalid series\n";

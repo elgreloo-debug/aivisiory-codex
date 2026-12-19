@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/Analytics.php';
+require_once __DIR__.'/KeywordDemand.php';
 
 /** Textual cues for editorial review only. Never overwrite an imported classification. */
 final class KeywordReview
@@ -38,6 +39,14 @@ final class KeywordReview
         $rules=self::CUES[$locale==='uk'?'ua':$locale]??throw new \InvalidArgumentException('INVALID_LOCALE');
         $analysis=Analytics::keywords($input);
         $rows=[];
+        $demand=[];
+        $end=$analysis['period']['end'];
+        $lastYear=(int)substr($end,0,4)-(substr($end,5)==='12-31'?0:1);
+        foreach($input['rows'] as $original){
+            if(!array_key_exists('demand',$original))continue;
+            if(!is_array($original['demand']))throw new \InvalidArgumentException('INVALID_DEMAND');
+            $demand[Input::key($original['keyword'])]=KeywordDemand::analyze($original['demand'],$lastYear);
+        }
         foreach($analysis['keywords'] as $item){
             $query=Input::key($item['keyword']);
             $hits=[];
@@ -58,10 +67,12 @@ final class KeywordReview
                 $local=>'local',
                 default=>'unknown',
             };
-            $rows[]=['keyword'=>$item['keyword'],'imported'=>$item['intent'],'suggestion'=>$suggestion,
+            $entry=['keyword'=>$item['keyword'],'imported'=>$item['intent'],'suggestion'=>$suggestion,
                 'local_cue'=>$local&&!$negative,'cues'=>$hits,'negation'=>$negative,
                 'conflict'=>$suggestion!=='unknown'&&$item['intent']!=='unknown'&&$suggestion!==$item['intent']];
+            if(isset($demand[$query]))$entry['demand']=$demand[$query];
+            $rows[]=$entry;
         }
-        return ['scope'=>'LEXICAL_REVIEW_ONLY','provider_verified'=>false,'period'=>$analysis['period'],'rows'=>$rows];
+        return ['scope'=>$demand?'IMPORTED_DEMAND_AND_LEXICAL_REVIEW':'LEXICAL_REVIEW_ONLY','provider_verified'=>false,'period'=>$analysis['period'],'rows'=>$rows];
     }
 }
