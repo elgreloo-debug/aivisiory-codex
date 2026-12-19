@@ -30,6 +30,24 @@ try{
     putenv('PROJECT='.$f->projects[0]);
     putenv('OTHER='.$f->projects[1]);
     putenv('REVOKED='.$revoked);
+    // Dedicated loopback test server. Do not follow OAuth redirects.
+    $testEnv = array_merge(getenv(), [
+        'AIVISIORY_LOCAL_GOOGLE_READ'=>'YES',
+        'AIVISIORY_GOOGLE_CLIENT_ID'=>'fixture.apps.googleusercontent.com',
+        'AIVISIORY_GOOGLE_CLIENT_SECRET'=>'fixture-secret-only',
+        'AIVISIORY_GOOGLE_REDIRECT_URI'=>'http://localhost:8124/aivisiory/oauth/google/callback',
+        'AIVISIORY_TOKEN_ENCRYPTION_KEY'=>base64_encode(random_bytes(32)),
+    ]);
+    $local = proc_open([PHP_BINARY,'-d','session.save_path='.session_save_path(),'-S','127.0.0.1:8124',
+        '-t','public','scripts/dev_router.php'],[['file','/dev/null','r'],['file','/dev/null','w'],
+        ['file','/dev/null','w']],$pipes,dirname(__DIR__,2),$testEnv);
+    if(!is_resource($local))throw new RuntimeException('Google HTTP fixture');
+    try{
+        usleep(300000);
+        if(!proc_get_status($local)['running'])throw new RuntimeException('Port 8124');
+        passthru('node tests/integration/google_seo.cjs',$exit);
+        if($exit!==0)throw new RuntimeException('Google SEO browser test failed');
+    }finally{proc_terminate($local);proc_close($local);}
     passthru('node tests/integration/google_dashboard.cjs',$exit);
     if($exit!==0)throw new RuntimeException("metrics test failed");
     if(getenv('GOOGLE_TEST_ONLY')==='YES')return;

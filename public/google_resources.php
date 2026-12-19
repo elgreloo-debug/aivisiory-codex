@@ -56,6 +56,7 @@ try {
     if (!Security::projectAccess($db, $identity['tenant_id'], $identity['user_id'], $project)) throw new RuntimeException('FORBIDDEN');
     $archived = !ProjectRepository::activeProject($db, $identity['tenant_id'], $identity['user_id'], $project);
     $enabled = $enabled && !$archived;
+    if ($enabled) header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://accounts.google.com");
     $archiveNotice = match($lang) {
         'ru'=>'Проект в архиве. Чтобы подключить или выбрать ресурс Google, восстановите проект. Отключение доступно.',
         'uk'=>'Проєкт в архіві. Щоб підключити або вибрати ресурс Google, відновіть проєкт. Відключення доступне.',

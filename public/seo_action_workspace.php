@@ -1,5 +1,9 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__."/../src/Google/GoogleOAuth.php";
+$googleAllowed=false;
+try { \AIVisiory\Google\LocalGoogleRead::assertEnabled(); $googleAllowed=true; }
+catch (RuntimeException $error) { if ($error->getMessage()!=="EXTERNAL_INTEGRATION_NOT_APPROVED") throw $error; }
 require_once __DIR__.'/../src/Dashboard/HistoryReturn.php';
 use AIVisiory\Dashboard\HistoryReturn;
 require_once __DIR__.'/../src/Security.php';
@@ -75,8 +79,67 @@ for(const option of impactDays.options)option.textContent=option.value+' '+dayLa
 const number=v=>typeof v==='number'&&Number.isFinite(v)?v.toLocaleString(<?=json_encode($lang)?>):it.none;
 function impactMetric(label,current,previous,reverse=false){const node=el('div','','metric');node.append(el('span',label),el('strong',number(current)));if(typeof previous==='number'&&typeof current==='number'){const delta=current-previous;const note=el('div',(delta>0?'+':'')+number(delta)+' ('+number(previous)+' → '+number(current)+')','meta');if(delta!==0)note.classList.add((delta>0)!==reverse?'ok':'error');node.append(note);}impactGrid.append(node);}
 function renderTrend(source,rows,key){const values=rows.filter(r=>typeof r[key]==='number'&&Number.isFinite(r[key])&&/^\d{4}-\d{2}-\d{2}$/.test(r.date||'')).sort((a,b)=>a.date.localeCompare(b.date));if(values.length<2)return;const wrap=el('section','','panel');wrap.append(el('h3',source+' · '+(key==='clicks'?it.gsc:it.sessions)));const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 600 150');svg.setAttribute('role','img');svg.setAttribute('aria-label',source+' daily '+key+' '+values[0].date+' to '+values[values.length-1].date);svg.style.width='100%';svg.style.maxHeight='180px';const max=Math.max(1,...values.map(r=>r[key]));const points=values.map((r,i)=>[10+i*580/(values.length-1),140-r[key]/max*125]);const poly=document.createElementNS('http://www.w3.org/2000/svg','polyline');poly.setAttribute('points',points.map(p=>p.join(',')).join(' '));poly.setAttribute('fill','none');poly.setAttribute('stroke','#009fe3');poly.setAttribute('stroke-width','3');svg.append(poly);wrap.append(svg,el('p',values[0].date+' – '+values[values.length-1].date,'meta'));impactCharts.append(wrap);}
-async function loadImpact(){if(!valid)return;impactButton.disabled=true;impactGrid.replaceChildren();impactMsg.textContent=it.loading;impactDates.textContent='';impactCharts.replaceChildren();let succeeded=0;for(const source of ['GSC','GA4']){try{const body=new URLSearchParams({csrf,project_id:query.get('project_id'),url_id:query.get('url_id'),source,days:impactDays.value,compare:'1'});if(source==='GA4')body.set('organic_only','1');const response=await fetch('/aivisiory/api/google/metrics',{method:'POST',credentials:'same-origin',body,headers:{Accept:'application/json'}});const data=await response.json();if(!response.ok||data.status!=='VERIFIED'||data.scope!=='PAGE')throw Error('unavailable');if(source==='GA4'&&data.metric_scope!=='ga4_landing_page_sessions_organic_search')throw Error('invalid scope');if(!data.row_count||!data.previous?.row_count){impactGrid.append(el('p',source+': '+it.none+' (insufficient observations)','meta'));continue;}const a=data.summary||{},b=data.previous?.summary||{};impactDates.append(el('span',source+': '+data.previous.start+' – '+data.previous.end+' → '+data.start+' – '+data.end+'  '));if(source==='GSC'){impactMetric(it.gsc,a.clicks,b.clicks);impactMetric(it.impressions,a.impressions,b.impressions);impactMetric('GSC CTR (%)',a.ctr,b.ctr);impactMetric(it.position,a.position,b.position,true);}else if(data.metric_scope==='ga4_landing_page_sessions_organic_search'){impactMetric(it.sessions,a.sessions,b.sessions);impactMetric(it.events,a.key_events,b.key_events);}renderTrend(source,data.rows,source==='GSC'?'clicks':'sessions');succeeded++;}catch{impactGrid.append(el('p',source+': '+it.missing,'meta'));}}impactMsg.textContent=succeeded?it.ready:it.missing;impactButton.disabled=false;}
-// External Google measurements remain unavailable until separately approved.
+const googleAllowed=<?=json_encode($googleAllowed)?>;
+const [connectLabel,readyLabel,needLink,insufficient,refreshLabel]={
+ en:['Connect GSC and GA4 or choose resources','Google metrics','Choose a resource for this project.','No observations for one or both periods.','Load metrics for the selected period.'],
+ ru:['Подключить GSC и GA4 или выбрать ресурсы','Показатели Google','Выберите ресурс для этого проекта.','Нет наблюдений за один или оба периода.','Загрузите показатели за выбранный период.'],
+ uk:['Підключити GSC та GA4 або вибрати ресурси','Показники Google','Виберіть ресурс для цього проєкту.','Немає спостережень за один або обидва періоди.','Завантажте показники за вибраний період.']
+}[lang];
+function clearImpact(){
+ impactGrid.replaceChildren();impactDates.replaceChildren();impactCharts.replaceChildren();
+ impactMsg.textContent=refreshLabel;
+}
+function enableGoogleReport(){
+ if(!googleAllowed||!latestActionData)return;
+ const link=el('a',connectLabel);
+ link.href='/aivisiory/google-resources?'+new URLSearchParams({project_id:query.get('project_id'),lang});
+ link.target='_blank';link.rel='noopener noreferrer';
+ document.getElementById('impact-notice').after(link);
+ impactButton.disabled=false;impactDays.disabled=false;
+ clearImpact();
+ impactDays.addEventListener('change',clearImpact);
+ impactButton.addEventListener('click',loadImpact);
+}
+async function loadImpact(){
+ if(!googleAllowed||!latestActionData||impactButton.disabled)return;
+ const days=impactDays.value;
+ impactButton.disabled=impactDays.disabled=true;
+ clearImpact();impactMsg.textContent=it.loading;
+ const loaded=[];
+ try{
+  for(const source of ['GSC','GA4']){
+   try{
+    const body=new URLSearchParams({csrf,project_id:query.get('project_id'),url_id:query.get('url_id'),source,days,compare:'1'});
+    if(source==='GA4')body.set('organic_only','1');
+    const response=await fetch('/aivisiory/api/google/metrics',{method:'POST',credentials:'same-origin',body,headers:{Accept:'application/json'}});
+    if([401,403].includes(response.status)){clearImpact();impactMsg.textContent=it.missing;return;}
+    const data=await response.json();
+    if(response.status===409&&data.status==='NEEDS_CONNECTION'){
+     impactGrid.append(el('p',source+' · '+needLink,'meta'));continue;
+    }
+    const expected=source==='GSC'?'gsc_page_exact_filter':'ga4_landing_page_sessions_organic_search';
+    if(!response.ok||data.status!=='VERIFIED'||data.scope!=='PAGE'||data.source!==source||
+       String(data.url_id)!==query.get('url_id')||data.metric_scope!==expected||
+       (latestActionData.snapshot?.url&&latestActionData.snapshot.url!==data.page_url))throw Error('context');
+    if(!data.row_count||!data.previous?.row_count){
+     impactGrid.append(el('p',source+' · '+insufficient,'meta'));continue;
+    }
+    const a=data.summary,b=data.previous.summary;
+    if(!a||!b||!Array.isArray(data.rows))throw Error('summary');
+    impactDates.append(el('span',source+' · '+data.previous.start+' – '+data.previous.end+' → '+data.start+' – '+data.end+'  '));
+    if(source==='GSC'){
+     impactMetric(it.gsc,a.clicks,b.clicks);impactMetric(it.impressions,a.impressions,b.impressions);
+     impactMetric('GSC CTR (%)',a.ctr,b.ctr);impactMetric(it.position,a.position,b.position,true);
+    }else{
+     impactMetric(it.sessions,a.sessions,b.sessions);impactMetric(it.events,a.key_events,b.key_events);
+    }
+    renderTrend(source,data.rows,source==='GSC'?'clicks':'sessions');
+    loaded.push(source);
+   }catch{impactGrid.append(el('p',source+' · '+it.missing,'meta'));}
+  }
+  impactMsg.textContent=loaded.length?readyLabel+' · '+loaded.join(' + ')+' · '+days+' '+dayLabel:it.none;
+ }finally{impactButton.disabled=impactDays.disabled=false;}
+}
 const verificationText={en:{heading:'Independent fix verification',description:'Compare the latest two saved HTML checks of this URL. Marking a task done is not proof of a fix.',button:'Verify using saved checks',loading:'Comparing saved checks…',insufficient:'At least two saved checks are required. Run a new page analysis first.',unavailable:'Verification is unavailable.',verified:'Verified fixed',unresolved:'Still present / not rechecked',newIssues:'New issues',date:'Rechecked',none:'No independently verified fixes in the latest comparison.',fixed:'Verified fixed',still:'Still present',missing:'Not rechecked',disclaimer:'This is technical evidence only. It does not prove an increase in traffic or rankings.'},ru:{heading:'Независимая проверка исправлений',description:'Сравнение двух последних сохранённых HTML-проверок этой страницы. Отметка «Выполнено» не доказывает исправление.',button:'Проверить по сохранённым анализам',loading:'Сравниваем сохранённые проверки…',insufficient:'Нужны как минимум две сохранённые проверки. Сначала запустите новый анализ страницы.',unavailable:'Проверка недоступна.',verified:'Подтверждено исправлений',unresolved:'Остались / не проверены',newIssues:'Новые проблемы',date:'Повторная проверка',none:'В последнем сравнении нет независимо подтверждённых исправлений.',fixed:'Исправлено и подтверждено',still:'Проблема осталась',missing:'Не проверено повторно',disclaimer:'Это только техническое подтверждение. Оно не доказывает рост трафика или позиций.'},uk:{heading:'Незалежна перевірка виправлень',description:'Порівняння двох останніх збережених HTML-перевірок сторінки. Позначка «Виконано» не доводить виправлення.',button:'Перевірити за збереженими аналізами',loading:'Порівнюємо збережені перевірки…',insufficient:'Потрібні щонайменше дві збережені перевірки. Спочатку запустіть новий аналіз сторінки.',unavailable:'Перевірка недоступна.',verified:'Підтверджено виправлень',unresolved:'Залишилися / не перевірені',newIssues:'Нові проблеми',date:'Повторна перевірка',none:'В останньому порівнянні немає незалежно підтверджених виправлень.',fixed:'Виправлено та підтверджено',still:'Проблема залишилася',missing:'Не перевірено повторно',disclaimer:'Це лише технічне підтвердження, а не доказ зростання трафіку чи позицій.'}};
 const vt=verificationText[<?=json_encode($lang)?>]||verificationText.en;vt.outdated=({en:'The displayed report is not the latest saved check. Open the newest report to verify its fixes.',ru:'Открыт не последний сохранённый анализ. Откройте новейший отчёт для подтверждения исправлений.',uk:'Відкрито не останній збережений аналіз. Відкрийте найновіший звіт для підтвердження виправлень.'})[<?=json_encode($lang)?>];
 const vButton=document.getElementById('verification-load'),vMessage=document.getElementById('verification-message'),vSummary=document.getElementById('verification-summary'),vDetails=document.getElementById('verification-details');
@@ -250,7 +313,7 @@ const historical=findingHistory[String(step.finding_id)];
 if(historical){const hLabel=({en:'History',ru:'История',uk:'Історія'})[<?=json_encode($lang)?>];const repeatLabel=({en:'Problem reappeared after a verified fix',ru:'Проблема появилась снова после подтверждённого исправления',uk:'Проблема з’явилася знову після підтвердженого виправлення'})[<?=json_encode($lang)?>];card.append(el('p',hLabel+': '+historical.transition_count+' · '+historical.last_checked_at,'meta'));if(historical.reappeared)card.append(el('p',repeatLabel,'error'));}
 list.append(card);}
 if((c.stale_progress||[]).length){list.prepend(el('p',t.stale,'error'));}}
-request(null).then(data=>{render(data);msg.textContent=t.loaded;msg.className='ok';}).catch(e=>{msg.textContent=e.message;msg.className='error';});
+request(null).then(data=>{render(data);enableGoogleReport();msg.textContent=t.loaded;msg.className='ok';}).catch(e=>{msg.textContent=e.message;msg.className='error';});
 })();
 </script><script nonce="<?=htmlspecialchars($cspNonce,ENT_QUOTES,'UTF-8')?>">
 /* v220: saved project progress. Opt-in, no provider calls. */
