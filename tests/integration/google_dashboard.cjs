@@ -86,6 +86,14 @@ const base='http://'+address, api=base+'/aivisiory/api/google/metrics';
     return (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
    });
    assert.ok(ratio>=3,'single-day chart contrast '+ratio);
+   assert.deepEqual((await out.locator('.analytics-coverage').allTextContents()).map(s=>s.split(': ').pop()),['1 / 7','0 / 7']);
+   const daily=payload.rows[0];
+   mock=r=>r.fulfill({json:{...payload,rows:[daily,{...daily,date:'2026-10-02',sessions:0},
+    {...daily,date:'2026-10-07'}],previous:{...payload.previous,row_count:4}}});
+   await submit();await status(ready);
+   assert.deepEqual((await out.locator('.analytics-coverage').allTextContents()).map(s=>s.split(': ').pop()),['3 / 7','4 / 7']);
+   assert.equal(await out.locator('svg polyline').getAttribute('points'),'16,16 124,154');
+   assert.equal(await out.locator('svg circle').getAttribute('cx'),'664');
    mock=r=>r.fulfill({json:{...payload,rows:[]}});
    await submit();await status(empty);
    assert.equal(await out.locator('table').count(),0);
