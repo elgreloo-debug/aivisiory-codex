@@ -27,10 +27,19 @@ final class WalletIntegrityAudit {
    if($key!=='')$seen[$key]=true;
    $rawType=$e['event_type']??null;
    if(!is_string($rawType)){$issues[]='INVALID_LEDGER_EVENT_TYPE';$type='';}else{$type=$rawType;}$ad=(int)($e['available_delta_cents']??0);$rd=(int)($e['reserved_delta_cents']??0);if (($rd>0 && $sumReserved>PHP_INT_MAX-$rd)||($rd<0 && $sumReserved<PHP_INT_MIN-$rd)) { $issues[]='LEDGER_SUM_OVERFLOW'; } else { $sumReserved+=$rd; }
+   // inspect() supplies immutable ledger order by id. A balanced sum alone is insufficient.
+   if (in_array($type,['RELEASE','CHARGE_AND_RELEASE'],true) && $reserve!==1)
+    $issues[]='RESOLUTION_BEFORE_RESERVE';
+   if ($type==='REFUND' && ($resolution!==1 || (!isset($seen['settle:'.$id])&&!isset($seen['reconcile:'.$id]))))
+    $issues[]='REFUND_BEFORE_CHARGE';
    if($type==='RESERVE') { $reserve++;if($key!=='reserve:'.$id||$ad!==-$quote||$rd!==$quote)$issues[]='INVALID_RESERVE_LEDGER'; }
    elseif($type==='RELEASE'){ $resolution++;if(!in_array($key,['cancel:'.$id,'failed-job-release:'.$id],true)||$ad!==$quote||$rd!==-$quote)$issues[]='INVALID_RELEASE_LEDGER'; }
    elseif($type==='CHARGE_AND_RELEASE'){ $resolution++;if(!in_array($key,['settle:'.$id,'reconcile:'.$id],true)||$rd!==-$quote||$ad!==$quote-$charged)$issues[]='INVALID_CHARGE_LEDGER'; }
-   elseif($type==='REFUND'){if(!str_starts_with($key,'refund:'.$id.':')||$ad<1||$rd!==0)$issues[]='INVALID_REFUND_LEDGER';else $refunded+=$ad;}
+   elseif($type==='REFUND'){
+    if(!preg_match('/^refund:'.$id.':[a-zA-Z0-9_-]{16,64}$/D',$key)||$ad<1||$rd!==0)$issues[]='INVALID_REFUND_LEDGER';
+    elseif($charged<0||$ad>$charged-$refunded)$issues[]='REFUND_EXCEEDS_CHARGE';
+    else $refunded+=$ad;
+   }
    else $issues[]='UNEXPECTED_LEDGER_EVENT';
   }
   if($reserve!==1)$issues[]='RESERVATION_EVENT_COUNT';

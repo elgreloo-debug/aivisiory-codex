@@ -15,8 +15,8 @@ if ($batch) {
 }
 $extended=preg_match("/^(google|coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !in_array($profile, ['rules','pdf','services','drafts','canonical','google','native','history','recovery','ui','chromium','firefox','webkit','report'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php rules|pdf|services|drafts|canonical|google|native|history|recovery|ui|chromium|firefox|webkit|report|google-ENGINE|coverage-ENGINE|journey-ENGINE|iphone-webkit|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !in_array($profile, ['wallet','rules','pdf','services','drafts','canonical','google','native','history','recovery','ui','chromium','firefox','webkit','report'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php wallet|rules|pdf|services|drafts|canonical|google|native|history|recovery|ui|chromium|firefox|webkit|report|google-ENGINE|coverage-ENGINE|journey-ENGINE|iphone-webkit|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -182,7 +182,21 @@ try {
         }
     } else {
         disposableMysql($dir,$server,$profile==='google');
-        if ($profile==='google') {
+        if ($profile==='wallet') {
+            foreach (["wallet_integrity_v144","wallet_integrity_hardening_v145","wallet_audit_strict_v260","wallet_ledger_order","wallet_reservation_v137","wallet_settlement_v140"] as $test)
+                launchLocal(["php","tests/$test.php"],$log);
+            foreach (['DSN','DB_USER','DB_PASSWORD'] as $key) {
+                $alias=['DSN'=>'DSN','DB_USER'=>'USER','DB_PASSWORD'=>'PASSWORD'][$key];
+                putenv("AIV_TEST_MYSQL_$alias=".getenv("AIVISIORY_$key"));
+            }
+            foreach (['wallet_refund_snapshot','wallet_mysql_v142','wallet_reconciliation_mysql_v143','wallet_topup_v453'] as $test)
+                launchLocal(['php','-d','zend.exception_ignore_args=1',"tests/integration/$test.php"],$log);
+            putenv("AIVISIORY_ENABLE_MOCK_WORKFLOW=YES");
+            putenv("AIVISIORY_RATE_SECRET=".bin2hex(random_bytes(32)));
+            launchLocal(["php","-d","sys_temp_dir=$dir","tests/integration/mock_operator_v517.php","--local-proof"],$log);
+            if (!str_contains(file_get_contents($log),'PASS refund snapshot') || preg_match('/Warning:|Notice:|Fatal error:/',file_get_contents($log)))
+                throw new RuntimeException('Incomplete wallet checks');
+        } elseif ($profile==='google') {
             launchLocal(["php","-d","session.save_path=$dir","scripts/google_checks.php"],$log);
             if (!str_contains(file_get_contents($log),"PASS Google checks "))
                 throw new RuntimeException("Incomplete Google integration output");

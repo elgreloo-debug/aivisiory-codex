@@ -1,4 +1,8 @@
-# AIVisiory — локальная поставка v520
+# AIVisiory — рабочая версия
+
+[Порядок разработки](docs/AUTONOMOUS_DEVELOPMENT.md) · [Текущее состояние](docs/LAUNCH_REPORT_RU.md) · [Очередь](docs/LAUNCH_PRIORITY_PLAN_RU.md)
+
+## Историческая поставка v520
 
 **Клиентский production: NO-GO.** Полный отчёт: [AUDIT_v520_RU.md](docs/AUDIT_v520_RU.md). Эксплуатация: [OPERATIONS_v520_RU.md](docs/OPERATIONS_v520_RU.md). Предыдущее состояние сохранено в `docs/history/v519-before-v520/`.
 

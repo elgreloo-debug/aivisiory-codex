@@ -15,9 +15,11 @@ final class WalletRefund {
   $event='refund:'.$operation.':'.$key;
    $s=$db->prepare('SELECT id FROM wallet_accounts WHERE user_id=? AND currency=? FOR UPDATE');$s->execute([$user,'USD']);$wid=$s->fetchColumn();if($wid===false)throw new \DomainException('WALLET_NOT_FOUND');
    $s=$db->prepare('SELECT state,charged_cents FROM billable_operations WHERE id=? AND wallet_id=? FOR UPDATE');$s->execute([$operation,$wid]);$op=$s->fetch(\PDO::FETCH_ASSOC);if(!$op||$op['state']!=='CHARGED')throw new \DomainException('OPERATION_NOT_REFUNDABLE');
-   $s=$db->prepare('SELECT available_delta_cents FROM wallet_ledger WHERE wallet_id=? AND event_key=?');$s->execute([$wid,$event]);$old=$s->fetchColumn();
+   // An operator may already have a REPEATABLE READ snapshot from before the wallet lock.
+   // Both replay and cap checks must read the latest ledger under that lock.
+   $s=$db->prepare('SELECT available_delta_cents FROM wallet_ledger WHERE wallet_id=? AND event_key=? FOR UPDATE');$s->execute([$wid,$event]);$old=$s->fetchColumn();
    if($old!==false){if((int)$old!==$cents)throw new \DomainException('REFUND_REPLAY_CONFLICT');return ['refunded_cents'=>$cents,'replayed'=>true];}
-   $s=$db->prepare("SELECT COALESCE(SUM(available_delta_cents),0) FROM wallet_ledger WHERE wallet_id=? AND operation_id=? AND event_type='REFUND'");$s->execute([$wid,$operation]);$refunded=JobBillingPolicy::parseDatabaseNonnegativeCents($s->fetchColumn());
+   $s=$db->prepare("SELECT COALESCE(SUM(available_delta_cents),0) FROM wallet_ledger WHERE wallet_id=? AND operation_id=? AND event_type='REFUND' FOR UPDATE");$s->execute([$wid,$operation]);$refunded=JobBillingPolicy::parseDatabaseNonnegativeCents($s->fetchColumn());
    $charged=JobBillingPolicy::parseDatabaseCents($op['charged_cents']);if($cents>$charged-$refunded)throw new \DomainException('REFUND_EXCEEDS_CHARGE');
    $s=$db->prepare('UPDATE wallet_accounts SET available_cents=available_cents+?,version=version+1 WHERE id=?');$s->execute([$cents,$wid]);
    $s=$db->prepare('INSERT INTO wallet_ledger(wallet_id,operation_id,event_key,event_type,available_delta_cents,reserved_delta_cents) VALUES(?,?,?,?,?,0)');$s->execute([$wid,$operation,$event,'REFUND',$cents]);
