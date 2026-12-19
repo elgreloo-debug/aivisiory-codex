@@ -1,5 +1,5 @@
 {
-  "version": "local-acceptance-overlay-20261219-v31",
+  "version": "local-acceptance-overlay-20261219-v32",
   "baseline": "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json",
   "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
   "overrides": {
@@ -108,9 +108,9 @@
     "resilience:soak": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/resources-20261219/operations.json",
+      "evidence": "verification/focus-20261219/operations.json",
       "next_action": "Повторить при изменении профиля или исходников. Рабочий сервер и внешние оповещения проверяются отдельно.",
-      "previous_evidence": "verification/pair-20261219/operations.json"
+      "previous_evidence": "verification/resources-20261219/operations.json"
     },
     "ui:states": {
       "evidence": "docs/EXECUTION_QUEUE_RU.md; verification/browser-pending-recovery-2026-11-16/receipt.json; verification/health-session-cleanup-2026-11-16/receipt.json",

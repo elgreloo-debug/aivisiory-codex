@@ -1,31 +1,31 @@
 {
   "object": "factor/M01",
   "reviewer": "Codex technical review of declared types, text comparisons and store checks",
-  "sha": "37166d93f4cf9d905cdc7542f4283d64d44e5ca9",
+  "sha": "848e0c19953121992180959fb9e8aafbcbc5cc6f",
   "ci": {
-    "sha": "37166d93f4cf9d905cdc7542f4283d64d44e5ca9",
+    "sha": "848e0c19953121992180959fb9e8aafbcbc5cc6f",
     "status": "PASS",
-    "evidence": "verification/resources-20261219/review.json"
+    "evidence": "verification/focus-20261219/review.json"
   },
   "sources": {
     ".github/workflows/shop33.yml": "2bdbbc482fb4efd0e4a68308e536a60a38d9fc0dceaeb486faeca39e3679c0f6",
-    "config/service_io_contracts_v511.json": "2d243164cfbb667efa533fce4e04967e10627eec52f73da63e2ebce905331d64",
+    "config/service_io_contracts_v511.json": "f170aeda2719b72b40629a912bef0f626102cfe3dc5926b3cd9e2d5a564cf26a",
     "public/assets/js/service-workbench.js": "b4d5048576dfe9b9d306c00be0b12ad8ab1f29e45f0dad358cafd84351027358",
     "src/Audit/SchemaAudit.php": "b2c3360a08e1aa96e01fff9b9a919fcc0b08679526f4b380dcebbfa94b4e69a6",
     "src/Seo/FactorPresentation.php": "709e2fd29ecab91eff0739747a8a24811161f25a0f528941df0efbb1ee378616",
-    "src/Seo/PageElements.php": "6546ff536159c5b005c9f06d39d8729c3cc52dc2e21d907a81aa362ce02067ef",
+    "src/Seo/PageElements.php": "5cccd55a1c9b605b89c82d2ef5cec838559d78340d9bc24f23e21e3a3416cd7d",
     "src/Seo/SchemaReview.php": "25694e97174e0be2652b32c18fe241f9ae4a79c5622c79783d65e57b11626aeb",
     "src/ServiceWorkbench/Executor.php": "e365287be8c76ace4cfaa2c051dcf66e77ee04c2ffdb60805951b4237f2a942a",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "227a772160d3971e87a06d0abdbbe16b1ccd72358e809e51f925d107bd0e5d90",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "249c44e849110eb414c01fc0673e686fb0f89ccea92bef6df0913ca088ed9a6c",
     "tests/integration/shop33.cjs": "06f174eeaa6eea8addc251a822129d6b0e42342943c55294738a72f657963868",
     "tests/integration/shop33.php": "04095d323aeb7f7310c5e100d4184f9760337262609f4350e69ea722654ee3a7",
     "tests/shop33.php": "5abd99b68b4b55f73930c8d398119c1a4bfca0fc5c19548cfc810b3492878717",
     "tests/support/Shop33.php": "cf06429572c287e209b3aace06d90f664fc24b67bdd8595132a47ff4be04da96",
-    "src/Seo/HtmlSignals.php": "2e54fadff1a7ecd84c52ac8d25b60157e8a4e38c3f25a7ce71da82148566177b",
+    "src/Seo/HtmlSignals.php": "5403422065deed0f12e21dc1f43b3f228b98378e93179ed9a67422aa608c1094",
     "src/Seo/StructuredDataDiagnostics.php": "9689dc54976f3ac44eeb0a049d572818497efa5228b8329fe4c33d2217896095",
     "src/Audit/HtmlAudit.php": "9270dc73fd40fcb95356e80f47e75acc614449ab62dd31a37b655678cb49da3c",
-    "src/Seo/MarkupFactorEvidence.php": "f5bcfa2ee7060cfa85360fd9fd5462638a8d937b8b5ef6ef90150a26441d2f28",
-    "src/Seo/FactorEvidence.php": "45492b8ef8bfdbe4f5f98a1e6e61815903193f0b5d3ea71ab25d92a2a2492c48",
+    "src/Seo/MarkupFactorEvidence.php": "a74caaac5bb66eadd3fa751347ce102d7da1926ce6d450de1a4a7cd8e350c2a6",
+    "src/Seo/FactorEvidence.php": "ab7276ad65d46996ea35a5ec0656d543792fff7b7d98fb775fddc4d66b30f830",
     "src/ServiceWorkbench/View.php": "12669583b0a8cbd8e96f67d9ba9876cab427c6fbdf410d5c7c4ab624d4e66079",
     "src/Seo/PageBrief.php": "aab9ad1df277df70532c052c7c5a81e118d9b9dc527e695417993423d93d10f6",
     "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
@@ -60,7 +60,8 @@
     "verification/pair-20261219/review.json": "1e10ca6aecc8cf56efb6f284e03a9765ced3a1eb8cbfe9251cce986fb3d4da75",
     "verification/quick-20261219/review.json": "0f928c984acaf7a22c3509b8013873a9b091a3b17e8b42f50f1a6eb007bfd7c3",
     "verification/reauth-20261219/review.json": "61bd8ef6577f268725875a6ddbc0c8cba9e10dbea3642b1c132d8b3ee33f0027",
-    "verification/resources-20261219/review.json": "34dcd0d822cf908fdfdbbfd9cc424e5382993e40e1c96c71aaa6d6cf1a7a1658"
+    "verification/resources-20261219/review.json": "34dcd0d822cf908fdfdbbfd9cc424e5382993e40e1c96c71aaa6d6cf1a7a1658",
+    "verification/focus-20261219/review.json": "9b3a740c7ee53ea578c2ef9ebd648a183f2b563aba86d143e2f427876dcff4f3"
   },
   "gates": {
     "specification": {

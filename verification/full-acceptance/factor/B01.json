@@ -1,11 +1,11 @@
 {
   "object": "factor/B01",
   "reviewer": "Codex (technical review, no human attestation)",
-  "sha": "37166d93f4cf9d905cdc7542f4283d64d44e5ca9",
+  "sha": "848e0c19953121992180959fb9e8aafbcbc5cc6f",
   "ci": {
-    "sha": "37166d93f4cf9d905cdc7542f4283d64d44e5ca9",
+    "sha": "848e0c19953121992180959fb9e8aafbcbc5cc6f",
     "status": "PASS",
-    "evidence": "verification/resources-20261219/review.json"
+    "evidence": "verification/focus-20261219/review.json"
   },
   "sources": {
     "config/factor_display_20261103.json": "865b9bcfce105c82985eed4c2adf9b29447fc9cb15102598d0ae2dc9b3a82f82",
@@ -16,13 +16,13 @@
     "src/LocalAnalysis/LocalReportStore.php": "52bfe808115b1a68a89d9d52bb8473b1d919403fe17bc00ccdb8789a34c9c90e",
     "src/Security.php": "6796cfb1d24f05f6bd34e036902d75b6a4f3c0a4f6968a7cd6fb8080fadc87b5",
     "src/Seo/ContentEvidence.php": "47e81100af339900405bd8a268cf1491973018ceaf7b04c723579ec8e10ed537",
-    "src/Seo/FactorEvidence.php": "45492b8ef8bfdbe4f5f98a1e6e61815903193f0b5d3ea71ab25d92a2a2492c48",
+    "src/Seo/FactorEvidence.php": "ab7276ad65d46996ea35a5ec0656d543792fff7b7d98fb775fddc4d66b30f830",
     "src/Seo/FactorPresentation.php": "709e2fd29ecab91eff0739747a8a24811161f25a0f528941df0efbb1ee378616",
     "src/Seo/FactorRecommendationRules.php": "a3330a9ae1298e47a2c5b5e078556f6396cac140986d1865f916b8cc50c3ea93",
-    "src/Seo/HtmlSignals.php": "2e54fadff1a7ecd84c52ac8d25b60157e8a4e38c3f25a7ce71da82148566177b",
+    "src/Seo/HtmlSignals.php": "5403422065deed0f12e21dc1f43b3f228b98378e93179ed9a67422aa608c1094",
     "src/Seo/HtmlSnapshotText.php": "6ac1b0dc82bd662160e9e64754f5e09472cb88bfd0d516ef3c78a5efd3912d02",
     "src/Seo/InternationalSeoEvidence.php": "5d4e22eca22aa4bbe0a4879c5f1e4448a8c427846d1e1d017006bc9999fc84a8",
-    "src/Seo/MarkupFactorEvidence.php": "f5bcfa2ee7060cfa85360fd9fd5462638a8d937b8b5ef6ef90150a26441d2f28",
+    "src/Seo/MarkupFactorEvidence.php": "a74caaac5bb66eadd3fa751347ce102d7da1926ce6d450de1a4a7cd8e350c2a6",
     "src/Seo/MetadataFactorPresentation.php": "c042afd371b66529c2cc730837eb0a46fb71b5cd76537ec04096a2105bc1aa72",
     "src/Seo/OnPageMetadata.php": "c8c446ae14268e0e97a0eec45e63b598cf0058dfd55c4d9c717881132e326f18",
     "src/Seo/RobotsMetaPolicy.php": "858acd2c202329ddf498490361d044cd5c5af674f9073eca8ae9507b75058b94",
@@ -47,7 +47,7 @@
     "src/ServiceWorkbench/GrowthPresentation.php": "ca6a104b6edaf9a20249a32b54caf19f0eddc29960093a12fc95d6b87afc5a47",
     "src/ServiceWorkbench/RecommendationValueText.php": "ec30e16bff4757c5877dd336662de9304a865bf472a0b4c328e0510f2bc85a64",
     "tests/integration/archive_write_race.php": "cbf42b1260925e61d5b587987a9e42bd70d5899a08388e868321ff329f7c2f1a",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "227a772160d3971e87a06d0abdbbe16b1ccd72358e809e51f925d107bd0e5d90",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "249c44e849110eb414c01fc0673e686fb0f89ccea92bef6df0913ca088ed9a6c",
     "src/Seo/UrlFactorText.php": "e216afad7c8fe8479cc227c05a829aa74f2a470c08722efa80406e91e4a6ec94",
     "src/Seo/RobotsCaptureText.php": "2b567e4f6cd557fb78676070ce1ba4e763304710e215a2a1674629fa559ed435",
     "src/Seo/CrawlCaptureText.php": "5ff35885a1d1f13afb08be99d63d645f9c6ba3ce26dfb88dd1d7c2190a2fd687",
@@ -89,7 +89,8 @@
     "verification/eight-20261219/review.json": "c40b414dc4c81d81465c81cfa8cb64cea3d4e0643f2b5bb0279d0cf60b43e8b0",
     "verification/six-20261219/review.json": "263fbd003bc1ab9707c893ae2a6ee72e33fc0baa2dd8b4e334a20c30432d258c",
     "verification/pair-20261219/review.json": "1e10ca6aecc8cf56efb6f284e03a9765ced3a1eb8cbfe9251cce986fb3d4da75",
-    "verification/resources-20261219/review.json": "34dcd0d822cf908fdfdbbfd9cc424e5382993e40e1c96c71aaa6d6cf1a7a1658"
+    "verification/resources-20261219/review.json": "34dcd0d822cf908fdfdbbfd9cc424e5382993e40e1c96c71aaa6d6cf1a7a1658",
+    "verification/focus-20261219/review.json": "9b3a740c7ee53ea578c2ef9ebd648a183f2b563aba86d143e2f427876dcff4f3"
   },
   "gates": {
     "specification": {

@@ -1,11 +1,11 @@
 {
   "object": "service/schema",
-  "sha": "c99a264bc9034108897e67b9b1f2b43bcb79dae5",
+  "sha": "848e0c19953121992180959fb9e8aafbcbc5cc6f",
   "reviewer": "Codex visual review of Poppler page sheets, selected 144 dpi lines and tagged order. No human attestation.",
   "ci": {
-    "sha": "c99a264bc9034108897e67b9b1f2b43bcb79dae5",
+    "sha": "848e0c19953121992180959fb9e8aafbcbc5cc6f",
     "status": "PASS",
-    "evidence": "verification/resources-20261219/review.json"
+    "evidence": "verification/focus-20261219/review.json"
   },
   "sources": {
     "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
@@ -64,7 +64,7 @@
     "tests/pdf_catalog_order.php": "584a5ae52d0feef7664630b3ac2ec8b843a83952e42fa10174e239735822466f",
     "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
     "src/ServiceWorkbench/PdfText.php": "46af6abec85f882a37f9843b1487070d4322f1aefe524ae44d4acc65a22e1104",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "227a772160d3971e87a06d0abdbbe16b1ccd72358e809e51f925d107bd0e5d90",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "249c44e849110eb414c01fc0673e686fb0f89ccea92bef6df0913ca088ed9a6c",
     "tests/integration/journey32.cjs": "bd30e27c4c218750882ee6e6e645ab1b9bcd79c530127ab29d10877c86f32123",
     "src/ServiceWorkbench/PdfPagination.php": "6d0da8477cf2d3004a733654b453764b95c122d5e9a76f9af0d8b652da43763c",
     "public/assets/js/service-workbench.js": "b4d5048576dfe9b9d306c00be0b12ad8ab1f29e45f0dad358cafd84351027358",
@@ -72,8 +72,8 @@
     "tests/pdf_other_modes.php": "5a74b57205d8d2db5cea137c3d9eb7dff4a5778c159ed4a0d3b5293a0cdf7710",
     "tests/pdf_visible_words.php": "86055d5f4f8d4c321dba96a634bc26ebc02dbac9dedd561dd31523760ea952f7",
     "src/Audit/SchemaAudit.php": "b2c3360a08e1aa96e01fff9b9a919fcc0b08679526f4b380dcebbfa94b4e69a6",
-    "src/Seo/HtmlSignals.php": "2e54fadff1a7ecd84c52ac8d25b60157e8a4e38c3f25a7ce71da82148566177b",
-    "src/Seo/PageElements.php": "6546ff536159c5b005c9f06d39d8729c3cc52dc2e21d907a81aa362ce02067ef",
+    "src/Seo/HtmlSignals.php": "5403422065deed0f12e21dc1f43b3f228b98378e93179ed9a67422aa608c1094",
+    "src/Seo/PageElements.php": "5cccd55a1c9b605b89c82d2ef5cec838559d78340d9bc24f23e21e3a3416cd7d",
     "src/Seo/SchemaReview.php": "25694e97174e0be2652b32c18fe241f9ae4a79c5622c79783d65e57b11626aeb",
     "src/Seo/StoreJourney.php": "d92a7f290012b199bf2a5f67521c0d65e6bf6840a7e4b7a9c6117c8d9ac751ba",
     "src/Seo/StoreReferences.php": "91ed3ccd58ec4dbc9793959b579c4255edde6a95c246a887a541d4f8b95f5763",
@@ -107,7 +107,8 @@
     "verification/six-20261219/review.json": "263fbd003bc1ab9707c893ae2a6ee72e33fc0baa2dd8b4e334a20c30432d258c",
     "verification/pair-20261219/review.json": "1e10ca6aecc8cf56efb6f284e03a9765ced3a1eb8cbfe9251cce986fb3d4da75",
     "verification/quick-20261219/review.json": "0f928c984acaf7a22c3509b8013873a9b091a3b17e8b42f50f1a6eb007bfd7c3",
-    "verification/resources-20261219/review.json": "34dcd0d822cf908fdfdbbfd9cc424e5382993e40e1c96c71aaa6d6cf1a7a1658"
+    "verification/resources-20261219/review.json": "34dcd0d822cf908fdfdbbfd9cc424e5382993e40e1c96c71aaa6d6cf1a7a1658",
+    "verification/focus-20261219/review.json": "9b3a740c7ee53ea578c2ef9ebd648a183f2b563aba86d143e2f427876dcff4f3"
   },
   "gates": {
     "persistence_and_access": {

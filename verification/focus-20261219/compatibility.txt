@@ -1,0 +1,4 @@
+PASS only optional page_capture.primary_keyword and its help added
+PASS en 482 previous labels retained, 17 new labels
+PASS ru 482 previous labels retained, 17 new labels
+PASS ua 482 previous labels retained, 17 new labels

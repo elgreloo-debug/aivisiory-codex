@@ -1,0 +1,67 @@
+tests/focus33.php
+PASS focus en focus_before 8 factors HTML PDF
+PASS focus en focus_after 8 factors HTML PDF
+PASS focus ru focus_before 8 factors HTML PDF
+PASS focus ru focus_after 8 factors HTML PDF
+PASS focus ua focus_before 8 factors HTML PDF
+PASS focus ua focus_after 8 factors HTML PDF
+PASS 97 pages, tagged order, bounds, localized text and numbering
+PASS missing input, invalid phrases, visible text, contact barriers, CSS and script edge cases
+tests/test_entity_evidence_v369.php
+PASS entity evidence v369
+tests/test_evidence_integrity_v436.php
+PASS evidence integrity v436: 9 assertions
+tests/test_canonical_factor_semantics_v373.php
+PASS canonical factor semantics v373
+tests/test_markup_factor_evidence_v472.php
+PASS markup factor evidence v472 (24 assertions)
+tests/resources33.php
+PASS resources en misleading 8 factors HTML PDF
+PASS resources en corrected 8 factors HTML PDF
+PASS resources ru misleading 8 factors HTML PDF
+PASS resources ru corrected 8 factors HTML PDF
+PASS resources ua misleading 8 factors HTML PDF
+PASS resources ua corrected 8 factors HTML PDF
+PASS negative, boundary, localization, missing data and duplicate request checks
+tests/snapshot_batch.php
+PASS snapshot en case 0 A27 A28 B18 D05 E01 HTML PDF
+PASS snapshot en case 1 A27 A28 B18 D05 E01 HTML PDF
+PASS snapshot ru case 0 A27 A28 B18 D05 E01 HTML PDF
+PASS snapshot ru case 1 A27 A28 B18 D05 E01 HTML PDF
+PASS snapshot ua case 0 A27 A28 B18 D05 E01 HTML PDF
+PASS snapshot ua case 1 A27 A28 B18 D05 E01 HTML PDF
+tests/pair33.php
+PASS en failed HTML PDF
+PASS en stable HTML PDF
+PASS en unknown HTML PDF
+PASS en pilot HTML PDF
+PASS ru failed HTML PDF
+PASS ru stable HTML PDF
+PASS ru unknown HTML PDF
+PASS ru pilot HTML PDF
+PASS ua failed HTML PDF
+PASS ua stable HTML PDF
+PASS ua unknown HTML PDF
+PASS ua pilot HTML PDF
+PASS 150 pages
+PASS HTTP boundaries and missing data
+tests/six33.php
+PASS en 37 form profiles
+PASS en capture_before HTML PDF
+PASS en capture_after HTML PDF
+PASS en capture_partial HTML PDF
+PASS ru 37 form profiles
+PASS ru capture_before HTML PDF
+PASS ru capture_after HTML PDF
+PASS ru capture_partial HTML PDF
+PASS ua 37 form profiles
+PASS ua capture_before HTML PDF
+PASS ua capture_after HTML PDF
+PASS ua capture_partial HTML PDF
+PASS 146 pages
+PASS boundaries, HTTP, robots and DOM differences
+tests/locale_inventory.php
+22 dictionaries, 830 keys, 0 issues
+PASS locale inventory
+PASS manual guide data, version 0
+PASS manual guide data, version 1

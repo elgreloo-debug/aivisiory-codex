@@ -1,23 +1,23 @@
 {
   "object": "factor/C11",
   "reviewer": "Codex HTML and network log review",
-  "sha": "37166d93f4cf9d905cdc7542f4283d64d44e5ca9",
+  "sha": "848e0c19953121992180959fb9e8aafbcbc5cc6f",
   "ci": {
-    "sha": "37166d93f4cf9d905cdc7542f4283d64d44e5ca9",
+    "sha": "848e0c19953121992180959fb9e8aafbcbc5cc6f",
     "status": "PASS",
-    "evidence": "verification/resources-20261219/review.json"
+    "evidence": "verification/focus-20261219/review.json"
   },
   "sources": {
-    ".github/workflows/six33.yml": "0900918b01e2cb89739fe2f5805855238eb1c7bc373f90c62c3678559723fac0",
-    "config/service_io_contracts_v511.json": "2d243164cfbb667efa533fce4e04967e10627eec52f73da63e2ebce905331d64",
-    "src/Seo/FactorEvidence.php": "45492b8ef8bfdbe4f5f98a1e6e61815903193f0b5d3ea71ab25d92a2a2492c48",
-    "src/Seo/HtmlSignals.php": "2e54fadff1a7ecd84c52ac8d25b60157e8a4e38c3f25a7ce71da82148566177b",
-    "src/Seo/MarkupFactorEvidence.php": "f5bcfa2ee7060cfa85360fd9fd5462638a8d937b8b5ef6ef90150a26441d2f28",
-    "src/Seo/PageCapture.php": "5b77144bb143bd4da4195cf4dd78c6e6647f48db1a34aecaecc11103e2a42868",
-    "src/Seo/PageElements.php": "6546ff536159c5b005c9f06d39d8729c3cc52dc2e21d907a81aa362ce02067ef",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "227a772160d3971e87a06d0abdbbe16b1ccd72358e809e51f925d107bd0e5d90",
-    "tests/integration/pair33.cjs": "3eca78ca0dc9f03345cedac8af18d5608082db46585ee101932b89dfd4fd71e1",
-    "tests/integration/pair33.php": "54d7af785f0aba80443e0e8f135f994606ba2415284e824ba7ea1ad8721d3144",
+    ".github/workflows/six33.yml": "78c57d3d17b3e426752d09cda004a6266158e68011fe90810eb480e387dc4dc9",
+    "config/service_io_contracts_v511.json": "f170aeda2719b72b40629a912bef0f626102cfe3dc5926b3cd9e2d5a564cf26a",
+    "src/Seo/FactorEvidence.php": "ab7276ad65d46996ea35a5ec0656d543792fff7b7d98fb775fddc4d66b30f830",
+    "src/Seo/HtmlSignals.php": "5403422065deed0f12e21dc1f43b3f228b98378e93179ed9a67422aa608c1094",
+    "src/Seo/MarkupFactorEvidence.php": "a74caaac5bb66eadd3fa751347ce102d7da1926ce6d450de1a4a7cd8e350c2a6",
+    "src/Seo/PageCapture.php": "928e0058be3933a09f47330a74be5d650cf5b46bf8a81c931ae9078041d29d95",
+    "src/Seo/PageElements.php": "5cccd55a1c9b605b89c82d2ef5cec838559d78340d9bc24f23e21e3a3416cd7d",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "249c44e849110eb414c01fc0673e686fb0f89ccea92bef6df0913ca088ed9a6c",
+    "tests/integration/pair33.cjs": "64a3e10876a995adac553b659f53a80ae08532c4645efee4b75ec1855e1366cf",
+    "tests/integration/pair33.php": "56e596b383a4848aed0f07440e9a55a12b22cbea712130c947830a6059f0124d",
     "tests/resources33.php": "d79b099b90f319ac370476d9b2e2667ffef63cb2947a0e616505aa1d4e186735",
     "tests/support/Resources33.php": "f0a0e8d1bcc20ebfa634fcea2fe118fac6f0b8d2270e5ae79d993dcda93c42c8",
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
@@ -32,7 +32,8 @@
     "public/analysis_workspace.php": "568877f42ebdac720561e19649f04f94d534ad9726a2083be21eca429ba0c464",
     "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
     "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
-    "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803"
+    "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
+    "src/Seo/PageFocus.php": "6bf3c27d020b8a87c53ce286b502dca8c90532640fd4bb9e6e9f440282ed3bfa"
   },
   "evidence": {
     "verification/resources-20261219/acceptance.md": "0ccd1ffe12c1cfe70785411c16c817464fe2628775c6d9fddb3ce3c377f440fb",
@@ -43,7 +44,8 @@
     "verification/resources-20261219/layout.php": "44aeb201a3e8f6c8110512eb3fb31cbb5e0e7b0c7e2c2d39282b9f2dc6841dde",
     "verification/resources-20261219/layout.txt": "2dd4eec5bee41c605ffbacd37876a05cf295a606b0bf03b34b965c44ee347331",
     "verification/resources-20261219/local.txt": "6c7c8e43e289a798b52bcd5051cf63b853620ec79826f2fd6eacb7229ce63888",
-    "verification/resources-20261219/review.json": "34dcd0d822cf908fdfdbbfd9cc424e5382993e40e1c96c71aaa6d6cf1a7a1658"
+    "verification/resources-20261219/review.json": "34dcd0d822cf908fdfdbbfd9cc424e5382993e40e1c96c71aaa6d6cf1a7a1658",
+    "verification/focus-20261219/review.json": "9b3a740c7ee53ea578c2ef9ebd648a183f2b563aba86d143e2f427876dcff4f3"
   },
   "gates": {
     "specification": {
