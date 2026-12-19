@@ -56,6 +56,8 @@ function runPairChecks(array $descriptions,array $inputs,array $rules,bool $with
                 $app=probeGoogleEndpoint($args,$expected);
             }elseif(in_array($id,['O04','J06','J10'],true)&&!method_exists(\AIVisiory\Platform\DataForSeoAdapter::class,'scopedSerpFixture')){
                 $app=['status'=>'BLOCKED','reason'=>'serp_scope_unavailable'];
+            }elseif(isset(PAIR_PERFORMANCE[$id])&&!class_exists(\AIVisiory\Google\OfflinePageSpeed::class,false)){
+                $app=['status'=>'BLOCKED','reason'=>'pagespeed_import_unavailable'];
             }elseif(isset(PAIR_VISIBILITY[$id])&&!class_exists(\AIVisiory\ServiceWorkbench\AIVisibilitySample::class,false)){
                 $app=['status'=>'BLOCKED','reason'=>'visibility_component_unavailable'];
             }elseif(isset(PAIR_COMPONENTS[$id])&&$withServices){

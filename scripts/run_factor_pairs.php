@@ -43,6 +43,8 @@ try{
     $visibility=$target.'/src/ServiceWorkbench/AIVisibilitySample.php';
     if(is_file($visibility))require_once $visibility;
     require_once $target.'/src/Platform/DataForSeoAdapter.php';
+    $performance=$target.'/src/Google/OfflinePageSpeed.php';
+    if(is_file($performance))require_once $performance;
     $ready=false;
     try{
         require_once $target.'/src/ServiceWorkbench/Store.php';

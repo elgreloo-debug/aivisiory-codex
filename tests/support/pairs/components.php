@@ -12,7 +12,9 @@ const PAIR_VISIBILITY=[
     'G06'=>'Perplexity page citation','G07'=>'Copilot page citation',
     'G22'=>'Distinct planned prompts','G28'=>'Completed answer coverage',
 ];
-const PAIR_COMPONENTS=PAIR_VISIBILITY+[
+require_once __DIR__.'/performance.php';
+const PAIR_PERFORMANCE=['C17'=>'Mobile lab LCP','C18'=>'Desktop field p75','C21'=>'Task blocking time','O03'=>'Offline PageSpeed score'];
+const PAIR_COMPONENTS=PAIR_VISIBILITY+PAIR_PERFORMANCE+[
     'J12'=>'Rival heading structure','O04'=>'Scoped SERP task','J06'=>'Organic hosts','J10'=>'Organic position',
     'P17'=>'Observed snippet','J14'=>'Observed local pack','K12'=>'Dated carousel',
     'G02'=>'AI crawler and index rules','G23'=>'Distinct responses citing competitor','G24'=>'Entity in supplied answer',
@@ -80,6 +82,7 @@ function pairExportBoundary(string $id,array $args):array {
 }
 
 function pairComponentValue(string $id,array $args):array {
+    if(isset(PAIR_PERFORMANCE[$id]))return pairPerformance($id,$args);
     if($id==='J12'){
         $h=\AIVisiory\Seo\HtmlSignals::inspect($args[0],'https://rival.test/p')['headings'];
         return [[$h['h1'],$h['h2']],$h];
