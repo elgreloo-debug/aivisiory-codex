@@ -10,7 +10,7 @@ $tests = [
     'google_membership_lock_v88','google_metrics_revocation_v89','google_refresh_race_v90',
     'google_refresh_rotation_v91','google_period','page_google_metrics_wiring_v189',
     'test_google_dashboard_v68','test_google_comparison_v69','native_import_v516',
-    'google_response_shapes','integration/google_consent',
+    'google_response_shapes','integration/google_consent','google_local_launcher',
 ];
 foreach ($tests as $name) {
     $upgrade = $name === 'integration/google_consent';

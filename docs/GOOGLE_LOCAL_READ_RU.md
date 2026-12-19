@@ -12,9 +12,48 @@
 6. Сохраните данные клиента в защищённом хранилище вне репозитория. Не отправляйте файл или секрет в чат. В режиме Testing Google может потребовать повторного входа после истечения срока токена.
 
 ## Тестовая среда
+Запускайте из корня AIVisiory на компьютере, где будете входить в Google. Нужны PHP 8.2+ CLI с curl, openssl, mbstring, pdo_mysql и proc_open, отдельная тестовая MySQL с миграциями по 060 включительно, тестовый пользователь AIVisiory и его проект. Команды не создают базу и не применяют миграции. Cloud Shell и браузер на разных компьютерах для этого localhost не подходят.
 
-Сервер и браузер должны работать на одном компьютере. В данном случае используйте облачный Chrome. Подготовьте одноразовую MySQL с миграциями и тестовым проектом. Установите AIVISIORY_ENV=test, AIVISIORY_DISPOSABLE_DB=YES, AIVISIORY_LOCAL_GOOGLE_READ=YES только для этого процесса. Задайте AIVISIORY_GOOGLE_REDIRECT_URI равным зарегистрированному адресу, AIVISIORY_GOOGLE_CLIENT_ID и AIVISIORY_GOOGLE_CLIENT_SECRET из хранилища, AIVISIORY_TOKEN_ENCRYPTION_KEY как отдельный случайный 32-байтовый ключ в Base64. Не передавайте секреты в аргументах команд. Не сохраняйте URL возврата с кодом в журнале.
+В отдельной сессии PowerShell задайте параметры для своей тестовой базы. В примере она называется aivisiory_integration_test. Учётные данные MySQL передайте из защищённого хранилища через AIVISIORY_DB_USER и AIVISIORY_DB_PASSWORD. Не используйте production.
 
+```powershell
+$env:AIVISIORY_ENV = 'test'
+$env:AIVISIORY_DISPOSABLE_DB = 'YES'
+$env:AIVISIORY_DSN = 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
+```
+
+Задайте AIVISIORY_TOKEN_ENCRYPTION_KEY из хранилища. Только для новой одноразовой базы без сохранённых подключений можно создать временный ключ командой ниже. Он действует до закрытия PowerShell. С другим ключом сохранённые токены не расшифруются.
+
+```powershell
+$env:AIVISIORY_TOKEN_ENCRYPTION_KEY = php -r 'echo base64_encode(random_bytes(32));'
+```
+
+### Без файла JSON
+
+Для существующего Web application нужны Client ID и действующий Client Secret. Если секрет утерян, создайте замену в Google Cloud и сразу сохраните в менеджере паролей. Не используйте ранее раскрытый секрет. В PowerShell можно ввести значения через запросы без записи секрета в историю команд.
+
+```powershell
+$env:AIVISIORY_GOOGLE_CLIENT_ID = Read-Host 'Client ID'
+$env:AIVISIORY_GOOGLE_CLIENT_SECRET = [System.Net.NetworkCredential]::new('', (Read-Host 'Client Secret' -AsSecureString)).Password
+php scripts/google_local.php check
+```
+
+После успешной проверки запустите в том же терминале.
+
+```powershell
+php scripts/google_local.php start
+```
+
+### С JSON веб-клиента
+
+Вместо ввода Client ID и секрета укажите путь к закрытому файлу вне репозитория. Не помещайте его в public, в чат или в Git.
+
+```powershell
+php scripts/google_local.php check "C:\Private\client.json"
+php scripts/google_local.php start "C:\Private\client.json"
+```
+
+Оба режима проверяют локальные настройки и структуру MySQL без обращения к Google. Проверка не доказывает, что секрет принят Google. Сервер запускается только в режиме start на 127.0.0.1:8123. Откройте http://localhost:8123/aivisiory/login?lang=ru и войдите в тестовую учётную запись AIVisiory. Не подменяйте localhost IP-адресом. Не включайте туннель или журналирование URL с кодами авторизации. По завершении нажмите Enter в терминале для остановки сервера и закройте PowerShell.
 Из корня проекта с подготовленным окружением и приватным каталогом сессий запустите `php -d display_errors=0 -d zend.exception_ignore_args=1 -S 127.0.0.1:8123 -t public scripts/dev_router.php 2>/dev/null`. Откройте `http://localhost:8123/aivisiory/login?lang=ru`. Для обращения к серверу обязательно использовать localhost с тем же портом. Удалённый прокси не подходит.
 
 ## Выбор ресурсов

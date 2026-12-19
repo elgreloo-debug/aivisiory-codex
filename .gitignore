@@ -3,3 +3,6 @@
 *.local.env
 __pycache__/
 *.pyc
+
+# Google OAuth web client downloads
+client_secret*.json
