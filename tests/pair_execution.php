@@ -29,6 +29,14 @@ foreach(PAIR_COMPONENTS as $id=>$source)foreach(["A","B"] as $side){
     $a=$r["cases"]["$id.$side"]["application"];
     requirePair($a["status"]==="PASS"&&$a["source"]===$source,"$id.$side component");
 }
+$proof=static fn(string $key)=>$r['cases'][$key]['application']['evidence'];
+requirePair($proof('B08.B')['missing_terms']===['capacity'],'hidden keyword must not fill a gap');
+requirePair($proof('P06.B')['support']===[1,1],'distinct language terms');
+requirePair($proof('G05.B')['cited']===null&&$proof('G06.B')['cited']===false,'unobserved versus wrong domain');
+requirePair($proof('G28.B')['percent']===null,'timeout has no answer denominator');
+requirePair($proof('O03.B')['available']===false&&$proof('O03.B')['http_status']===429,'quota is unavailable');
+requirePair($proof('O04.B')[1]===20100,'accepted task is not completed');
+requirePair($proof('C18.B')['desktop_lab_ms']===2100&&$proof('C18.B')['desktop_field_p75_ms']===null,'no field data from lab');
 requirePair($r["cases"]["O17.A"]["application"]["actual"]===true&&$r["cases"]["O17.B"]["application"]["evidence"]==="GOOGLE_API_UNAVAILABLE","empty report versus throttled response");
 requirePair($r["cases"]["G02.B"]["application"]["evidence"]["deny_gptbot"]===0 && $r["cases"]["G02.B"]["application"]["evidence"]["deny_oaisearchbot"]===1,"training is not search");
 requirePair($r["cases"]["G23.B"]["application"]["evidence"]["listed_citations"]===2 && $r["cases"]["G23.B"]["application"]["evidence"]["responses_with_citations"]===1,"two links in one response");

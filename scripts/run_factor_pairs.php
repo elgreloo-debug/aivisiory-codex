@@ -45,6 +45,8 @@ try{
     require_once $target.'/src/Platform/DataForSeoAdapter.php';
     $performance=$target.'/src/Google/OfflinePageSpeed.php';
     if(is_file($performance))require_once $performance;
+    require_once $target.'/src/Services/LocalPageAnalyzer.php';
+    require_once $target.'/src/Services/LocalContentGapEvaluator.php';
     $ready=false;
     try{
         require_once $target.'/src/ServiceWorkbench/Store.php';
