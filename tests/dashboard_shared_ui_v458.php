@@ -4,7 +4,7 @@ require_once __DIR__.'/../src/Dashboard/DashboardView.php';
 use AIVisiory\Dashboard\DashboardView;
 $projects=[['id'=>7,'hostname'=>'example.org','created_at'=>'2026-10-22']];
 $reflection=new ReflectionMethod(DashboardView::class,'render');
-if($reflection->getNumberOfParameters()!==15)throw new RuntimeException('MODE_PARAMETER_STILL_PRESENT');
+foreach($reflection->getParameters() as $param)if(preg_match("/mode|persona/i",$param->getName()))throw new RuntimeException('MODE_PARAMETER_STILL_PRESENT');
 foreach(['en','ru','uk'] as $locale){
  $html=DashboardView::render($projects,'','member','csrf',$locale,7);
  foreach(['workspace-mode','Business Mode','Professional Mode','Agency Mode','data-workspace-mode'] as $forbidden)if(str_contains($html,$forbidden))throw new RuntimeException('PERSONA_MODE_UI_REMAINS: '.$forbidden);

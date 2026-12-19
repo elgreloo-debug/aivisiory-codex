@@ -7,5 +7,7 @@ foreach(['SEO-отчёты и рекомендации','seo-reports?project_id=
 $xss=DashboardView::render([['id'=>7,'hostname'=>'<img src=x onerror=alert(1)>','created_at'=>'today']],'','member','token');
 if(str_contains($xss,'<img'))throw new RuntimeException('XSS in report link');
 $source=file_get_contents(__DIR__.'/../public/seo_reports.php');
-foreach(['Security::requireIdentity','Security::projectAccess','tenant_memberships','LIMIT 50','htmlspecialchars','project_id','url_id','check_id'] as $required){if(!str_contains($source,$required))throw new RuntimeException('Missing report security contract '.$required);}
+foreach(['Security::requireIdentity','Security::projectAccess','RecentReports::pageForProject($db,$tenant,$user,$project,$requested,50)','htmlspecialchars','project_id','url_id','check_id'] as $required){if(!str_contains($source,$required))throw new RuntimeException('Missing report security contract '.$required);}
+$repository=file_get_contents(__DIR__."/../src/Dashboard/RecentReports.php");
+foreach(["tenant_memberships","tm.revoked_at IS NULL","pm.revoked_at IS NULL","c.tenant_id=:t AND c.project_id=:p","LIMIT "] as $required)if(!str_contains($repository,$required))throw new RuntimeException("Missing report query guard ".$required);
 echo "SEO report navigation and security contracts passed\n";
