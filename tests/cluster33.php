@@ -29,7 +29,7 @@ foreach(['en','ru','ua'] as $lang)foreach($cases as $name=>$data){
   $n=match($name){'profile_before','locale_before'=>1,'profile_after','locale_after'=>0,'locale_unknown'=>$id==='A31'?0:null,default=>null};
   $c=$rows[$id];
   ok7($c['status']===match($n){1=>'NEEDS_REVIEW',0=>'OBSERVED',null=>'NOT_MEASURED'},"$name $id status ".$c['status']);
-  if($n!==null)ok7($c['evidence'][$field]===$n,"$id number");
+  if(!$schema||$n!==null)ok7($c['evidence'][$field]===$n,"$id number");
   $expected[]=$id;
   if($schema&&$n===null){ok7(!isset($c["evidence"]["profile_issues"]),"no phantom profile");continue;}
   $expected[]=$tip=PageElements::texts($lang)[$id];

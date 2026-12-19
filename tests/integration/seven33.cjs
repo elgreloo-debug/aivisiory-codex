@@ -69,7 +69,7 @@ const base='http://'+DASHBOARD_ADDRESS;
        assert.ok(await p.evaluate(()=>document.activeElement.matches(':focus-visible')));
       }
      }
-     const reviewLabel=profile?{ru:'Проверки:',ua:'Перевірки:',en:'Checks:'}[lang]:{ru:'Факторы для ручной проверки',ua:'Фактори для ручної перевірки',en:'Factors for manual review'}[lang];
+     const reviewLabel=profile?{ru:'Проверки',ua:'Перевірки',en:'Checks'}[lang]:{ru:'Факторы для ручной проверки',ua:'Фактори для ручної перевірки',en:'Factors for manual review'}[lang];
      assert.ok((await p.innerText('#service-content')).includes(reviewLabel),name+' '+stage+' label');
      assert.ok(compact(text).includes(compact(reviewLabel)),name+' PDF label');
      for(const id of ids){

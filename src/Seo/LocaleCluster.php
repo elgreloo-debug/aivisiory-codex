@@ -77,9 +77,15 @@ final class LocaleCluster {
   }
   $basis=['brief_sha256'=>hash('sha256',json_encode($cluster,JSON_THROW_ON_ERROR)),'locale_pages'=>count($urls),'missing_snapshots'=>$missing];
   if($rows)$basis['flagged_languages']=implode(', ',$rows);
-  $add('A22',$bad?true:($missing||$foreign?null:false),$basis+['alternate_errors'=>$bad,'outside_cluster'=>$foreign]);
-  $add('N10',$returns?true:($missing||$foreign?null:false),$basis+['return_errors'=>$returns]);
-  $add('A31',(bool)$local,$basis+['canonical_errors'=>$local]);
-  $add('N15',$canonical?true:($missing?null:false),$basis+['translation_canonical_errors'=>$canonical]);
+  // Known defects survive missing pages. A clean partial sample cannot establish zero.
+  $emit=static function(string $id,string $field,int $count,bool $incomplete)use($add,$basis){
+   $value=$incomplete&&$count===0?null:$count;
+   $add($id,$value===null?null:$value>0,$basis+[$field=>$value]);
+  };
+  $basis['outside_cluster']=$foreign;
+  $emit('A22','alternate_errors',$bad,$missing||$foreign);
+  $emit('N10','return_errors',$returns,$missing||$foreign);
+  $emit('A31','canonical_errors',$local,false);
+  $emit('N15','translation_canonical_errors',$canonical,$missing>0);
  }
 }
