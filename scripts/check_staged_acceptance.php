@@ -18,9 +18,24 @@ $changed=array_fill_keys($changed,true);
 $root='verification/full-acceptance/';
 $records=array_filter(explode("\0",gitIndex(['ls-files','-z','--',$root])),fn($f)=>preg_match('~^verification/full-acceptance/(factor|service)/[^/]+\.json$~D',$f));
 if(!$records)throw new RuntimeException('Missing acceptance records');
+$prior=array_filter(explode("\0",gitIndex(['ls-tree','-rz','--name-only',$base,'--',$root])),'strlen');
+foreach(array_diff($prior,$records) as $removed){
+    if(preg_match('~^verification/full-acceptance/(factor|service)/[^/]+\.json$~D',$removed))
+        throw new RuntimeException("Removed acceptance record $removed");
+}
 $hashes=[];$bad=[];$checked=0;
 foreach($records as $record){
     $row=json_decode(gitIndex(['show',':'.$record]),true,512,JSON_THROW_ON_ERROR);
+    if(isset($changed[$record]) && in_array($record,$prior,true)){
+        $old=json_decode(gitIndex(['show',$base.':'.$record]),true,512,JSON_THROW_ON_ERROR);
+        if(array_diff_assoc($old['sources'],$row['sources'])){
+            $proof=$row['ci']['evidence']??'';
+            if(($old['sha']??null)===($row['sha']??null) || ($row['ci']['sha']??null)!==$row['sha']
+                || ($row['ci']['status']??null)!=='PASS' || !isset($row['evidence'][$proof])
+                || isset($old['evidence'][$proof]))
+                throw new RuntimeException("Changed sources without new reviewed CI evidence in $record");
+        }
+    }
     foreach(['sources','evidence'] as $kind){
         if(empty($row[$kind])||!is_array($row[$kind]))throw new RuntimeException("Invalid $kind in $record");
         foreach($row[$kind] as $path=>$expected){
@@ -33,6 +48,9 @@ foreach($records as $record){
         }
     }
 }
-foreach($bad as $path=>$ids)fwrite(STDERR,"Stale staged reference $path in ".implode(', ',$ids)."\n");
-if($bad)exit(1);
+foreach($bad as $path=>$ids)fwrite(STDERR,"Stale staged reference $path (".count($ids)." records)\n");
+if($bad){
+    fwrite(STDERR,"For a committed candidate run php scripts/recheck_acceptance.php plan SHA\n");
+    exit(1);
+}
 echo "PASS staged acceptance references ($checked checked)\n";
