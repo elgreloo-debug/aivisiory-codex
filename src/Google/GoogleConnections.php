@@ -43,6 +43,9 @@ final class GoogleConnections {
   if(strtotime($row['expires_at'].' UTC')>time()+30)return GoogleOAuth::decrypt($row['access_token_enc']);
   if(!$row['refresh_token_enc'])throw new \RuntimeException('GOOGLE_RECONNECT_REQUIRED');
   $tokens=GoogleOAuth::refresh(GoogleOAuth::decrypt($row['refresh_token_enc']));
+  return self::finishRefresh($db,$tenant,$user,$project,$connection,$type,$row,$tokens);
+ }
+ private static function finishRefresh(\PDO $db,int $tenant,int $user,int $project,int $connection,string $type,array $row,array $tokens):string {
   if(!is_string($tokens['access_token']??null)||!is_int($tokens['expires_in']??null))throw new \RuntimeException('GOOGLE_REFRESH_FAILED');
   if(array_key_exists('scope',$tokens)){
    if(!is_string($tokens['scope']))throw new \RuntimeException('GOOGLE_SCOPE_MISSING');
@@ -57,8 +60,22 @@ final class GoogleConnections {
   $rotated=$tokens['refresh_token']??null;
   if($rotated!==null&&(!is_string($rotated)||$rotated===''))throw new \RuntimeException('GOOGLE_REFRESH_FAILED');
   $refreshEnc=$rotated===null?$row['refresh_token_enc']:GoogleOAuth::encrypt($rotated);
-  $q=$db->prepare('UPDATE google_connections SET access_token_enc=?,refresh_token_enc=?,expires_at=? WHERE id=? AND tenant_id=? AND project_id=? AND disconnected_at IS NULL AND access_token_enc=? AND refresh_token_enc=? AND expires_at=? AND EXISTS (SELECT 1 FROM projects p WHERE p.id=google_connections.project_id AND p.tenant_id=google_connections.tenant_id AND p.archived_at IS NULL)');
-  $q->execute([GoogleOAuth::encrypt($tokens['access_token']),$refreshEnc,gmdate('Y-m-d H:i:s',time()+max(1,$tokens['expires_in']-60)),$connection,$tenant,$project,$row['access_token_enc'],$row['refresh_token_enc'],$row['expires_at']]);
+  // Only take locks after the provider response. A revoked user must not
+  // persist even an otherwise valid token rotation.
+  $ownTransaction=!$db->inTransaction();
+  if($ownTransaction)$db->beginTransaction();
+  try {
+   Security::lockProjectAccess($db,$tenant,$user,$project,true);
+   $q=$db->prepare('UPDATE google_connections SET access_token_enc=?,refresh_token_enc=?,expires_at=?
+    WHERE id=? AND tenant_id=? AND project_id=? AND disconnected_at IS NULL
+    AND access_token_enc=? AND refresh_token_enc=? AND expires_at=? AND consent_source=? AND scopes=?');
+   $q->execute([GoogleOAuth::encrypt($tokens['access_token']),$refreshEnc,gmdate('Y-m-d H:i:s',time()+max(1,$tokens['expires_in']-60)),
+    $connection,$tenant,$project,$row['access_token_enc'],$row['refresh_token_enc'],$row['expires_at'],$row['consent_source'],$row['scopes']]);
+   if($ownTransaction)$db->commit();
+  }catch(\Throwable $e){
+   if($ownTransaction&&$db->inTransaction())$db->rollBack();
+   throw $e;
+  }
   if($q->rowCount()===1){
    // Authorization may have been revoked during the remote refresh request.
    if(!ProjectRepository::activeProject($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
@@ -70,9 +87,10 @@ final class GoogleConnections {
   // A competing request may have refreshed first. Return only its current
   // non-revoked token; never return the stale refresh result.
   if(!ProjectRepository::activeProject($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
-  $q=$db->prepare('SELECT access_token_enc,expires_at FROM google_connections WHERE id=? AND tenant_id=? AND project_id=? AND disconnected_at IS NULL');
+  $q=$db->prepare('SELECT access_token_enc,expires_at,consent_source,scopes FROM google_connections WHERE id=? AND tenant_id=? AND project_id=? AND disconnected_at IS NULL');
   $q->execute([$connection,$tenant,$project]);$current=$q->fetch(\PDO::FETCH_ASSOC);
   if(!$current)throw new \RuntimeException('GOOGLE_CONNECTION_REVOKED');
+  self::requireSource($current,$type);
   if(strtotime($current['expires_at'].' UTC')>time()+30)return GoogleOAuth::decrypt($current['access_token_enc']);
   throw new \RuntimeException('GOOGLE_REFRESH_CONFLICT_RETRY');
  }

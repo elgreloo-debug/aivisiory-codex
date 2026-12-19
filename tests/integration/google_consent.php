@@ -105,8 +105,34 @@ try {
     Connections::save(...[...$args,$noRefresh,$who,'GSC']);
     verifyGoogle(count(Connections::list(...$args))===2,'reconnect');
     verifyGoogle(Connections::accessToken(...[...$args,(int)$ids['GA4'],'GA4'])===$tokens['GA4']['access_token'],'sibling token');
-    $archive=$db->prepare('UPDATE projects SET archived_at=? WHERE tenant_id=? AND id=?');
+    // Capture the pre-request state, then change authority on an independent session.
+    // Simulate only the provider response. All reads and writes use real MySQL.
+    $peer=AIVisiory\Infrastructure\Db::connect();
+    verifyGoogle($peer->query('SELECT CONNECTION_ID()')->fetchColumn()!=$db->query('SELECT CONNECTION_ID()')->fetchColumn(),'separate sessions');
+    $readConnection=static function(int $key)use($db):array {
+        $q=$db->prepare('SELECT access_token_enc,refresh_token_enc,expires_at,consent_source,scopes FROM google_connections WHERE id=?');
+        $q->execute([$key]);
+        return $q->fetch(PDO::FETCH_ASSOC);
+    };
+    $finish=new ReflectionMethod(Connections::class,'finishRefresh');
+    $snapshot=$readConnection($id);
+    $reply=['access_token'=>'late-local-result','refresh_token'=>'late-local-rotation','expires_in'=>3600];
+    $late=static fn()=>$finish->invoke(null,...[...$args,$id,'GSC',$snapshot,$reply]);
+    $membership=$peer->prepare('UPDATE project_memberships SET revoked_at=? WHERE project_id=? AND user_id=?');
+    $membership->execute([gmdate('Y-m-d H:i:s'),$f->projects[0],$f->user]);
+    expectGoogle('FORBIDDEN',$late);
+    verifyGoogle($snapshot===$readConnection($id),'revoked refresh wrote new credentials');
+    $membership->execute([null,$f->projects[0],$f->user]);
+    verifyGoogle(!$db->inTransaction(),'refresh leaked transaction');
+    $tenantAccess=$peer->prepare('UPDATE tenant_memberships SET revoked_at=? WHERE tenant_id=? AND user_id=?');
+    $tenantAccess->execute([gmdate('Y-m-d H:i:s'),$f->tenant,$f->user]);
+    expectGoogle('FORBIDDEN',$late);
+    verifyGoogle($snapshot===$readConnection($id),'revoked tenant refresh wrote credentials');
+    $tenantAccess->execute([null,$f->tenant,$f->user]);
+    $archive=$peer->prepare('UPDATE projects SET archived_at=? WHERE tenant_id=? AND id=?');
     $archive->execute([gmdate('Y-m-d H:i:s'),$f->tenant,$f->projects[0]]);
+    expectGoogle("FORBIDDEN",$late);
+    verifyGoogle($snapshot===$readConnection($id),"archived refresh wrote new credentials");
     foreach (['GSC','GA4'] as $type) {
         $connection=(int)$ids[$type];
         expectGoogle('FORBIDDEN',fn()=>Connections::accessToken(...[...$args,$connection,$type]));
@@ -119,6 +145,12 @@ try {
     $archive->execute([null,$f->tenant,$f->projects[0]]);
     expectGoogle('GOOGLE_CONNECTION_REVOKED',fn()=>Connections::assertCurrent(...[...$args,(int)$ids['GA4'],'GA4']));
     verifyGoogle(Connections::accessToken(...[...$args,$id,'GSC'])===$tokens['GSC']['access_token'],'restored project');
+    $winner=['access_token'=>'winner-local','refresh_token'=>'winner-rotation','expires_in'=>3600];
+    verifyGoogle($finish->invoke(null,...[...$args,$id,'GSC',$snapshot,$winner])==='winner-local','refresh winner');
+    $updated=$readConnection($id);
+    verifyGoogle(OAuth::decrypt($updated['refresh_token_enc'])==='winner-rotation','rotation lost');
+    verifyGoogle($late()==='winner-local'&&$updated===$readConnection($id),'late response replaced winner');
+    verifyGoogle(!$db->inTransaction(),'success leaked transaction');
     $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE project_id=? AND user_id=?')->execute([$f->projects[0],$f->user]);
     expectGoogle('FORBIDDEN',fn()=>Connections::accessToken(...[...$args,$id,'GSC']));
     echo "PASS independent sources, tabs, scopes, token isolation, bindings, disconnect, reconnect, archive, restore, revoked membership\n";
