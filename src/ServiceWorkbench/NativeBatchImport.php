@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/../Json.php';
 require_once __DIR__.'/NativeImport.php';
+require_once __DIR__.'/NativeResponseGuard.php';
 require_once __DIR__.'/PilotLimits.php';
 /** Supplied Google envelopes only. Global pagination claims are evaluated against the full file, never one chunk. */
 final class NativeBatchImport {
@@ -13,6 +14,7 @@ final class NativeBatchImport {
  private static function prepare(string $service,array $header,int $fileRows):array {
   Input::integer($fileRows,1,50000);PilotLimits::rows($fileRows);Input::clean($header);if(!in_array($service,['gsc','ga4'],true)||array_diff(array_keys($header),['provider','period','request_context','response'])||strlen(\AIVisiory\Serialization\Json::encode($header,JSON_THROW_ON_ERROR))>65536)throw new \InvalidArgumentException('INVALID_NATIVE_MANIFEST');
   if(($header['provider']??null)!==($service==='gsc'?'google_gsc':'google_ga4')||!is_array($header['response']??null)||!is_array($header['request_context']??null)||!is_array($header['period']??null)||($header['response']['rows']??[])!==[])throw new \InvalidArgumentException('INVALID_NATIVE_MANIFEST');
+  NativeResponseGuard::check($header['response']);
   $safe=$header;$safe['response']['rows']=[];
   if(isset($safe['response']['metadata'])){if(!is_array($safe['response']['metadata']))throw new \InvalidArgumentException('INVALID_NATIVE_METADATA');foreach(['subjectToThresholding','dataLossFromOtherRow'] as $flag)if(array_key_exists($flag,$safe['response']['metadata'])&&!is_bool($safe['response']['metadata'][$flag]))throw new \InvalidArgumentException('INVALID_NATIVE_METADATA');if(array_key_exists('samplingMetadatas',$safe['response']['metadata'])&&(!is_array($safe['response']['metadata']['samplingMetadatas'])||!array_is_list($safe['response']['metadata']['samplingMetadatas'])))throw new \InvalidArgumentException('INVALID_NATIVE_METADATA');}
   $declaredTotal=null;if(array_key_exists('rowCount',$safe['response'])){$count=$safe['response']['rowCount'];if(is_string($count)&&preg_match('/^(0|[1-9][0-9]{0,11})$/D',$count))$count=(int)$count;$count=Input::integer($count);$declaredTotal=$count;if($count<$fileRows)throw new \InvalidArgumentException('NATIVE_ROW_COUNT_MISMATCH');if($count>$fileRows)$safe['request_context']['complete']=false;unset($safe['response']['rowCount']);}
