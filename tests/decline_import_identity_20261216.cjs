@@ -14,7 +14,7 @@ async function check(name,mutate,expected,daily=true){
  let change,code;
  const fields={'service-data-file':{files:[file],setCustomValidity(){},addEventListener(_,fn){change=fn;}},'service-data':{value:'previous draft'},'service-select':{value:'decline_detection'},'service-run':{}};
  const history={minItems:2,maxItems:365,items:{properties:{value:{type:daily?'integer':'number'}}}};
- const scope={URL,TextDecoder,by:id=>fields[id],profileSchema:()=>({properties:daily?{content_context:{},history}:{history}}),fileGeneration:0,fileLoading:false,busy:false,inputOrigin:null,normalizeProviderJson:(_,value)=>value,clearFieldError(){},syncProfileFields(){},syncQueryField(){},show(){},fail:c=>{code=c;},errorMessage:c=>c};
+ const scope={URL,TextDecoder,by:id=>fields[id],profileSchema:()=>({properties:daily?{content_context:{},history}:{history}}),fileGeneration:0,fileLoading:false,busy:false,inputOrigin:null,normalizeProviderJson:(_,value)=>value,clearFieldError(){},syncProfileFields(){},syncQueryField(){},show(){},fail:c=>{code=c;},fieldErrorText:c=>c,errorMessage:c=>c};
  vm.runInNewContext(guards+handler,scope);await change();
  try{
   assert.equal(code,expected);assert.equal(fields['service-run'].disabled,false);

@@ -43,6 +43,17 @@ jobs:
           set -eu
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
           php tests/locale_inventory.php
+          if [[ "$UI_ENGINE" == chromium ]]; then
+            php -d memory_limit=128M tests/server_file_preflight_20261115.php
+            php tests/pilot_row_limits_20261112.php
+            node tests/source_file_preflight_20261113.cjs
+            node tests/decline_import_identity_20261216.cjs
+            node tests/pagespeed_csv_20261216.cjs
+            node tests/rank_csv_context_20261216.cjs
+            php tests/test_service_run_user_isolation_v385.php
+            php tests/integration/decline_branch_origins_20261117.php
+            php tests/integration/decline_acl_mysql_20261120.php
+          fi
           command -v pdftotext || sudo apt-get install -y poppler-utils
           php tests/snapshot_batch.php --mysql
           php tests/seo_workspace_csp_v223.php

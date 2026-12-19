@@ -20,8 +20,11 @@ try{
     putenv('PROJECT='.$f->projects[0]);
     passthru('node tests/integration/locale_access.cjs',$exit);
     if($exit!==0)throw new RuntimeException('browser checks');
+    passthru('node tests/integration/import_feedback.cjs',$exit);
+    if($exit!==0)throw new RuntimeException('import feedback');
 }finally{
     if(session_id()!==''){session_start(Security::sessionOptions(false));$_SESSION=[];session_destroy();}
+    $db->prepare("DELETE FROM service_runs WHERE tenant_id=?")->execute([$f->tenant]);
     $db->prepare("DELETE FROM project_urls WHERE tenant_id=?")->execute([$f->tenant]);
     $f->cleanup();
 }
