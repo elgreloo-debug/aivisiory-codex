@@ -6,7 +6,13 @@ use AIVisiory\ServiceWorkbench\{Analyses,Analytics,DatasetComparison,Executor};
 require_once __DIR__."/windows.php";
 
 // Exercise existing application components only. This does not certify a factor.
-const PAIR_COMPONENTS=[
+require_once __DIR__.'/visibility.php';
+const PAIR_VISIBILITY=[
+    'G03'=>'Overview page citation','G04'=>'AI Mode host citation','G05'=>'ChatGPT host citation',
+    'G06'=>'Perplexity page citation','G07'=>'Copilot page citation',
+    'G22'=>'Distinct planned prompts','G28'=>'Completed answer coverage',
+];
+const PAIR_COMPONENTS=PAIR_VISIBILITY+[
     'G02'=>'AI crawler and index rules','G23'=>'Distinct responses citing competitor','G24'=>'Entity in supplied answer',
     'P08'=>'Graph E06 evidence','P11'=>'HTTP and robots meta diagnostics',
     "O01"=>"GSC property scope","O02"=>"GA4 sessions and timezone","O14"=>"Historical windows",
@@ -72,6 +78,7 @@ function pairExportBoundary(string $id,array $args):array {
 }
 
 function pairComponentValue(string $id,array $args):array {
+    if(isset(PAIR_VISIBILITY[$id]))return pairVisibility($id,$args);
     if($id==='G02'){
         [$allowed,$indexable]=$args;
         $url='https://example.org/page';

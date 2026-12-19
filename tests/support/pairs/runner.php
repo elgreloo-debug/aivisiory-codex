@@ -54,6 +54,8 @@ function runPairChecks(array $descriptions,array $inputs,array $rules,bool $with
                 $app=['status'=>$row['status'],'source'=>'export_preflight'];
             }elseif($id==='O17'&&class_exists(\AIVisiory\Google\GoogleReportResponse::class,false)){
                 $app=probeGoogleEndpoint($args,$expected);
+            }elseif(isset(PAIR_VISIBILITY[$id])&&!class_exists(\AIVisiory\ServiceWorkbench\AIVisibilitySample::class,false)){
+                $app=['status'=>'BLOCKED','reason'=>'visibility_component_unavailable'];
             }elseif(isset(PAIR_COMPONENTS[$id])&&$withServices){
                 try{
                     $app=probeComponent($id,$args,$expected);
