@@ -42,6 +42,7 @@ jobs:
         run: |
           set -eu
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
+          if [[ "$UI_ENGINE" == chromium ]]; then php tests/integration/operator_scope.php; fi
           export AIVISIORY_RATE_SECRET="$(openssl rand -hex 32)" AIVISIORY_PLATFORM_ENCRYPTION_KEY="$(openssl rand -hex 32)"
           export AIVISIORY_MAIL_ENCRYPTION_KEY="$(openssl rand -hex 32)"
           export AIVISIORY_PUBLIC_URL=http://127.0.0.1:8123/aivisiory
@@ -59,4 +60,4 @@ jobs:
           web=$!
           trap 'kill "$web" 2>/dev/null || true' EXIT
           curl --retry 5 --retry-connrefused -sS -o /dev/null "http://$DASHBOARD_ADDRESS/aivisiory/login"
-          timeout 180s node tests/integration/customer_path.cjs
+          timeout 300s node tests/integration/customer_path.cjs

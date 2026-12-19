@@ -9,6 +9,9 @@ require_once __DIR__.'/../../src/Navigation/Breadcrumbs.php';
 use AIVisiory\Security\Security;
 use AIVisiory\Infrastructure\Db;
 use AIVisiory\Platform\PlatformAuth;
+use AIVisiory\Platform\{OperatorProjects,OperatorProjectView};
+require_once __DIR__.'/../../src/Platform/OperatorProjects.php';
+require_once __DIR__.'/../../src/Platform/OperatorProjectView.php';
 use AIVisiory\Platform\OperationsReadModel;
 use AIVisiory\Navigation\Breadcrumbs;
 
@@ -17,7 +20,8 @@ header('Cache-Control: no-store');
 header('Content-Type: text/html; charset=utf-8');
 session_name('AIVISIORY_PLATFORM');
 session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
-if(($_SERVER['REQUEST_METHOD']??'')!=='GET'){http_response_code(405);header('Allow: GET');exit;}
+$write=($_SERVER['REQUEST_METHOD']??'')==='POST'&&isset($_POST['assignment']);
+if(!$write&&($_SERVER['REQUEST_METHOD']??'')!=='GET'){http_response_code(405);header('Allow: GET');exit;}
 
 $path=(string)parse_url($_SERVER['REQUEST_URI']??'',PHP_URL_PATH);
 $view=basename(rtrim($path,'/'));
@@ -41,7 +45,35 @@ try{
  if(!$admin||!(bool)$admin['enabled']||$admin['role']!==$identity['role']){http_response_code(403);exit('Access denied');}
  if(!in_array($identity['role'],$access[$view],true)){http_response_code(403);exit('Access denied');}
  $filter=new \AIVisiory\Platform\ArchivePage($_GET);
- $sections=OperationsReadModel::load($db,$view,$filter);
+ $operator=$identity['role']==='operator'?(int)$identity['id']:null;
+ $revision=$operator===null?null:OperatorProjects::version($db,$operator);
+ $lang=match($_GET['lang']??'ru'){'uk','ua'=>'uk','en'=>'en',default=>'ru'};
+ $labels=OperatorProjectView::labels($lang);
+ $panel='';
+ if(isset($_GET['access_project'])||$write){
+  if($view!=='projects'||$identity['role']!=='owner'){http_response_code(403);exit('Access denied');}
+  $pid=filter_var($_GET['access_project']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+  if(!$pid)throw new InvalidArgumentException('INVALID_PROJECT');
+  if($write){
+   try{
+    Security::requireCsrf($_POST['csrf']??null);
+    if(($_POST['confirm']??null)!=='yes'||!is_string($_POST['operator_email']??null)||!is_string($_POST['revision']??null)||!is_string($_POST['assignment']))
+     throw new InvalidArgumentException('INVALID_ASSIGNMENT');
+    OperatorProjects::change($db,$identity['id'],$pid,$_POST['operator_email'],$_POST['assignment'],$_POST['revision']);
+   }catch(InvalidArgumentException $e){http_response_code(422);exit($labels[6]);}
+   catch(RuntimeException $e){
+    $status=match($e->getMessage()){'FORBIDDEN','CSRF_INVALID'=>403,'STALE_ASSIGNMENT'=>409,default=>503};
+    http_response_code($status);exit($labels[6]);
+   }
+   $_SESSION['access_updated']=$pid;
+   header('Location: /aivisiory/admin/projects?lang='.$lang.'&access_project='.$pid.'#operator-access',true,303);exit;
+  }
+  if(($_SESSION['access_updated']??null)===$pid){
+   unset($_SESSION['access_updated']);$panel='<p role="status">'.$labels[7].'</p>';
+  }
+  $panel.=OperatorProjectView::panel($db,$pid,$lang,Security::csrfToken());
+ }elseif($operator!==null)$panel='<p>'.$labels[9].'</p>';
+ $sections=OperationsReadModel::load($db,$view,$filter,$operator);
 }catch(InvalidArgumentException $e){
  http_response_code(400);exit('Invalid filter');
 }catch(Throwable $e){
@@ -81,4 +113,4 @@ $display=static function(string $column,mixed $value)use($locale):mixed {
  return $value;
 };
 $crumbs=Breadcrumbs::render([Breadcrumbs::home(),['label'=>$t['back'],'url'=>'/aivisiory/admin?lang='.$locale],['label'=>$title]]);
-?><!doctype html><html lang="<?=$e($locale)?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIVisiory — <?=$e($title)?></title><link rel="stylesheet" href="/aivisiory/assets/css/dashboard.css"><link rel="stylesheet" href="/aivisiory/assets/css/page-platform-admin-index.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/approved-workspace-v813.css"><?=\AIVisiory\Platform\PlatformAuth::tabScript()?></head><body><main class="shell"><?=$crumbs?><p class="locale-switch"><a href="?lang=en" lang="en">EN</a> · <a href="?lang=ru" lang="ru">RU</a> · <a href="?lang=uk" lang="uk">UA</a></p><h1><?=$e($title)?></h1><p><?=$e($t['subtitle'])?></p><nav class="admin-ops-nav" aria-label="<?=$e($t['back'])?>"><?php foreach($t['title'] as $route=>$label):if(!in_array($identity['role'],$access[$route],true))continue;?><a href="/aivisiory/admin/<?=$e($route)?>?lang=<?=$e($locale)?>"><?=$e($label)?></a> · <?php endforeach;?></nav><?=$filter->controls($locale)?><?php foreach($sections as $section):?><section class="panel"><h2><?=$e($t['section_names'][$section['key']]??$section['key'])?></h2><?php if(!$section['rows']):?><p><?=$e($t['empty'])?></p><?php else:?><div class="table-scroll"><table><thead><tr><?php foreach($section['columns'] as $column):?><th scope="col"><?=$e($t['headers'][$column]??$column)?></th><?php endforeach;?></tr></thead><tbody><?php foreach($section['rows'] as $row):?><tr><?php foreach($section['columns'] as $column):?><td><?=$e($display($column,$row[$column]??null))?></td><?php endforeach;?></tr><?php endforeach;?></tbody></table></div><?php endif;?></section><?php endforeach;?><?php if($view==='jobs'&&in_array($identity['role'],['owner','operator'],true)):?><p><a href="/aivisiory/admin/groq-review?lang=<?=$e($locale)?>"><?=$e(match($locale){'ru'=>'Разбор неопределённых заданий Groq','uk'=>'Розгляд невизначених завдань Groq',default=>'Review uncertain Groq jobs'})?></a></p><?php endif;?><p><a href="/aivisiory/admin?lang=<?=$e($locale)?>"><?=$e($t['back'])?></a></p></main></body></html>
+?><!doctype html><html lang="<?=$e($locale)?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIVisiory — <?=$e($title)?></title><link rel="stylesheet" href="/aivisiory/assets/css/dashboard.css"><link rel="stylesheet" href="/aivisiory/assets/css/page-platform-admin-index.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/approved-workspace-v813.css"><?=\AIVisiory\Platform\PlatformAuth::tabScript($revision)?></head><body><main class="shell"><?=$crumbs?><p class="locale-switch"><a href="?lang=en" lang="en">EN</a> · <a href="?lang=ru" lang="ru">RU</a> · <a href="?lang=uk" lang="uk">UA</a></p><h1><?=$e($title)?></h1><p><?=$e($t['subtitle'])?></p><nav class="admin-ops-nav" aria-label="<?=$e($t['back'])?>"><?php foreach($t['title'] as $route=>$label):if(!in_array($identity['role'],$access[$route],true))continue;?><a href="/aivisiory/admin/<?=$e($route)?>?lang=<?=$e($locale)?>"><?=$e($label)?></a> · <?php endforeach;?></nav><?=$panel?><?=$filter->controls($locale)?><?php foreach($sections as $section):?><section class="panel"><h2><?=$e($t['section_names'][$section['key']]??$section['key'])?></h2><?php if(!$section['rows']):?><p><?=$e($t['empty'])?></p><?php else:?><div class="table-scroll"><table><thead><tr><?php foreach($section['columns'] as $column):?><th scope="col"><?=$e($t['headers'][$column]??$column)?></th><?php endforeach;?></tr></thead><tbody><?php foreach($section['rows'] as $row):?><tr><?php foreach($section['columns'] as $column):?><td><?=$e($display($column,$row[$column]??null))?><?php if($column==='project_id'&&$view==='projects'&&$identity['role']==='owner'):?> <a href="?lang=<?=$e($locale)?>&amp;access_project=<?=(int)$row['project_id']?>#operator-access"><?=$e($labels[0])?></a><?php endif;?></td><?php endforeach;?></tr><?php endforeach;?></tbody></table></div><?php endif;?></section><?php endforeach;?><?php if($view==='jobs'&&in_array($identity['role'],['owner','operator'],true)):?><p><a href="/aivisiory/admin/groq-review?lang=<?=$e($locale)?>"><?=$e(match($locale){'ru'=>'Разбор неопределённых заданий Groq','uk'=>'Розгляд невизначених завдань Groq',default=>'Review uncertain Groq jobs'})?></a></p><?php endif;?><p><a href="/aivisiory/admin?lang=<?=$e($locale)?>"><?=$e($t['back'])?></a></p></main></body></html>

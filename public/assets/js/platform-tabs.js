@@ -1,6 +1,7 @@
 'use strict';
 (()=>{
  const tab=document.currentScript.dataset.tab;
+ const revision=document.currentScript.dataset.scope;
  const lang=encodeURIComponent(document.documentElement.lang||'ru');
  let checking=false,retired=false,repeat=false;
  function retire(){
@@ -14,8 +15,9 @@
   checking=true;
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
   try{
-   const response=await fetch('/aivisiory/admin',{headers:{'X-Platform-Tab':tab},
+   const response=await fetch('/aivisiory/admin',{headers:{'X-Platform-Tab':tab,...(revision?{'X-Project-Revision':revision}:{})},
     cache:'no-store',redirect:'error',signal:controller.signal});
+   if(response.status===409&&revision){retired=true;cover();location.reload();return;}
    if(response.status!==204)return retire();
    if(!document.hidden&&!repeat)document.documentElement.hidden=false;
   }catch(_){retire();}

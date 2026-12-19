@@ -6,8 +6,8 @@ const engines=require('playwright-core');
 const engine=process.env.UI_ENGINE;
 const base='http://127.0.0.1:8123';
 assert.equal(process.env.DASHBOARD_ADDRESS,'127.0.0.1:8123');
-function fixture(file){
- const child=spawn('php',[file],{stdio:['pipe','pipe','inherit']});
+function fixture(file,...args){
+ const child=spawn('php',[file,...args],{stdio:['pipe','pipe','inherit']});
  const ended=new Promise(resolve=>child.once('exit',resolve));
  const lines=createInterface({input:child.stdout})[Symbol.asyncIterator]();
  async function command(cmd){
@@ -66,7 +66,8 @@ async function pdfText(ctx,url,id){
  await r.dispose();return text;
 }
 async function journey(browser,lang){
- const errors=[],customer=await context(browser,errors),staff=await context(browser,errors);
+ const errors=[],customer=await context(browser,errors),staff=await context(browser,errors),owners=await context(browser,errors);
+ const owner=fixture('tests/integration/tab_operator.php','owner');
  const outsider=fixture('tests/support/iphone_session.php');
  const op=fixture('tests/integration/tab_operator.php'),client=fixture('tests/integration/customer_path.php');
  const status=step=>console.log(engine,lang,step);
@@ -98,7 +99,33 @@ async function journey(browser,lang){
   assert.equal(await op.command('audit'),'1');
   const registry=app+'/admin/projects?lang='+lang;
   assert.equal((await admin.goto(registry)).status(),200);
-  assert.ok((await admin.locator('main').innerText()).includes(person.host),'registered project missing');
+  assert.equal(await admin.locator('tbody tr').count(),0,'no assignments');
+  const panel=registry+'&access_project='+project;
+  assert.equal((await staff.request.get(panel)).status(),403);
+  const manager=await owners.newPage();
+  await manager.goto(app+'/admin/login?lang='+lang);
+  await login(manager,JSON.parse(await owner.command()),owner);
+  await manager.goto(registry);
+  await manager.locator('a[href*="access_project='+project+'#"]').click();
+  const grant='#operator-access form:has(input[value="GRANT"])';
+  const revoke='#operator-access form:has(input[value="REVOKE"])';
+  await manager.fill(grant+' [name=operator_email]',operator.email);
+  await manager.check(grant+' [name=confirm]');
+  const payload=await manager.locator(grant).evaluate(n=>Object.fromEntries(new FormData(n)));
+  assert.equal((await owners.request.post(panel,{form:{...payload,csrf:'invalid'}})).status(),403);
+  assert.equal((await staff.request.post(panel,{form:payload})).status(),403);
+  await submit(manager,grant+' button');
+  assert.equal((await owners.request.post(panel,{form:payload})).status(),409);
+  assert.equal(await owner.command('assignments'),'GRANT');
+  await admin.goto(registry,{waitUntil:'networkidle'});
+  assert.equal(await admin.locator('tbody tr').count(),1);
+  assert.ok((await admin.locator('main').innerText()).includes(person.host),'assigned project missing');
+  const peer=await staff.newPage();
+  await peer.goto(registry+'&q=large.example&order=asc');
+  assert.equal(await peer.locator('tbody tr').count(),0,'unassigned hostname via search');
+  await peer.goto(registry+'&order=desc');
+  assert.equal(await peer.locator('tbody tr').count(),1);
+  status('PASS scope before search, CSRF, owner-only grant, stale form rejected');
   assert.equal((await staff.request.get(app+'/admin/users',{maxRedirects:0})).status(),403);
   assert.equal((await staff.request.post(registry,{form:{},maxRedirects:0})).status(),405);
   assert.notEqual((await customer.request.get(registry,{maxRedirects:0})).status(),200);
@@ -163,14 +190,28 @@ async function journey(browser,lang){
   assert.ok(await pdfText(customer,reopened,id)===original,'reopened PDF text differs');
   assert.equal(await client.command('reports'),expected);
   assert.equal(posts,2,'unexpected analysis request');
+  await admin.goto(registry,{waitUntil:'networkidle'});
+  assert.equal(await admin.locator('tbody tr').count(),1);
+  await manager.check(revoke+' [name=confirm]');
+  await submit(manager,revoke+' button');
+  assert.equal(await owner.command('assignments'),'GRANT,REVOKE');
+  for(const tab of [admin,peer]){
+   await tab.bringToFront();
+   await tab.evaluate(()=>window.dispatchEvent(new Event('focus'))).catch(()=>{});
+   await tab.waitForSelector('tbody tr',{state:'detached'});
+   await tab.waitForSelector('script[data-scope]',{state:'attached'});
+   assert.equal(await tab.locator('tbody tr').count(),0);
+  }
+  assert.equal(await client.command('reports'),expected);
+  status('PASS owner revocation, journal and two operator tabs cleared');
   assert.equal(await op.command('disable'),'1');
   assert.ok([401,403].includes((await staff.request.get(registry,{maxRedirects:0})).status()));
   assert.equal(await client.command('project'),project);
   assert.deepEqual(errors,[]);
   status('PASS registered, verified, project, operator limits, expired, reselected, one imported report, same PDF');
  }finally{
-  await Promise.all([staff.close(),customer.close()]);
-  await Promise.all([op.stop(),client.stop(),outsider.stop()]);
+  await Promise.all([staff.close(),customer.close(),owners.close()]);
+  await Promise.all([op.stop(),client.stop(),outsider.stop(),owner.stop()]);
  }
 }
 (async()=>{

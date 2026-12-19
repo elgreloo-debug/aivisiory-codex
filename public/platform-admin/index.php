@@ -36,6 +36,12 @@ if(($_SERVER['REQUEST_METHOD']??'')==='GET'&&isset($_SERVER['HTTP_X_PLATFORM_TAB
    }
    http_response_code(403);exit;
   }
+  if($record['role']==='operator'&&isset($_SERVER['HTTP_X_PROJECT_REVISION'])){
+   require_once __DIR__.'/../../src/Platform/OperatorProjects.php';
+   if(\AIVisiory\Platform\OperatorProjects::version($connection,$current['id'])!==$_SERVER['HTTP_X_PROJECT_REVISION']){
+    http_response_code(409);exit;
+   }
+  }
   http_response_code(204);
  }catch(Throwable $e){http_response_code($e->getMessage()==='PLATFORM_UNAUTHENTICATED'?401:503);}
  exit;

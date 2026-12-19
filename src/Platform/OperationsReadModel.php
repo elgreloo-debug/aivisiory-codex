@@ -5,8 +5,20 @@ require_once __DIR__.'/ArchivePage.php';
 
 /** Read-only platform operations views over existing, non-secret application data. */
 final class OperationsReadModel {
- public static function load(\PDO $db,string $view,array|ArchivePage $input=[]):array {
+ public static function load(\PDO $db,string $view,array|ArchivePage $input=[],?int $operator=null):array {
   $page=is_array($input)?new ArchivePage($input):$input;
+  if($operator!==null&&($operator<1||!in_array($view,['projects','services','jobs','reports'],true)))
+   throw new \RuntimeException('FORBIDDEN');
+  // Apply the scope before grouping, filtering, sorting and page limits.
+  $scope=static function(string $alias,bool $tenant=true)use($operator):string{
+   if($operator===null)return '';
+   $project=$alias==='p'?'p.id':$alias.'.project_id';
+   $org=$tenant?' AND access_map.tenant_id='.$alias.'.tenant_id':'';
+   return ' INNER JOIN operator_project_access access_map ON access_map.project_id='.$project.$org
+    .' AND access_map.operator_id='.$operator
+    ." INNER JOIN platform_administrators staff ON staff.id=access_map.operator_id AND staff.enabled=1 AND staff.role='operator'"
+    .' INNER JOIN projects assigned ON assigned.id=access_map.project_id AND assigned.tenant_id=access_map.tenant_id AND assigned.archived_at IS NULL';
+  };
   return match($view){
    'users'=>[
     ['key'=>'users','columns'=>['user_id','email','created_at','tenant_count'],'rows'=>$page->rows($db,
@@ -14,11 +26,11 @@ final class OperationsReadModel {
    ],
    'projects'=>[
     ['key'=>'projects','columns'=>['project_id','tenant','hostname','url_count','created_at'],'rows'=>$page->rows($db,
-     'SELECT p.id AS project_id,t.name AS tenant,p.hostname,COUNT(DISTINCT pu.id) AS url_count,p.created_at FROM projects p INNER JOIN tenants t ON t.id=p.tenant_id LEFT JOIN project_urls pu ON pu.project_id=p.id AND pu.tenant_id=p.tenant_id GROUP BY p.id,t.name,p.hostname,p.created_at',['project_id','tenant','hostname','url_count','created_at'],'project_id','desc')]
+     'SELECT p.id AS project_id,t.name AS tenant,p.hostname,COUNT(DISTINCT pu.id) AS url_count,p.created_at FROM projects p '.$scope('p').' INNER JOIN tenants t ON t.id=p.tenant_id LEFT JOIN project_urls pu ON pu.project_id=p.id AND pu.tenant_id=p.tenant_id GROUP BY p.id,t.name,p.hostname,p.created_at',['project_id','tenant','hostname','url_count','created_at'],'project_id','desc')]
    ],
    'services'=>[
     ['key'=>'service_runs','columns'=>['service_id','state','run_count','issue_count','last_run'],'rows'=>$page->rows($db,
-     'SELECT service_id,state,COUNT(*) AS run_count,SUM(issues) AS issue_count,MAX(created_at) AS last_run FROM service_runs GROUP BY service_id,state',['service_id','state','run_count','issue_count','last_run'],'service_id,state','asc')]
+     'SELECT service_id,state,COUNT(*) AS run_count,SUM(issues) AS issue_count,MAX(service_runs.created_at) AS last_run FROM service_runs '.$scope('service_runs').' GROUP BY service_id,state',['service_id','state','run_count','issue_count','last_run'],'service_id,state','asc')]
    ],
    'costs'=>[
     ['key'=>'provider_usage','columns'=>['provider','unit','units_30d','last_reported_day'],'rows'=>$page->rows($db,
@@ -34,9 +46,9 @@ final class OperationsReadModel {
    ],
    'jobs'=>[
     ['key'=>'seo_jobs','columns'=>['job_type','status','job_count','last_updated'],'rows'=>$page->rows($db,
-     "SELECT 'seo' AS job_type,status,COUNT(*) AS job_count,MAX(updated_at) AS last_updated FROM seo_jobs GROUP BY status",['job_type','status','job_count','last_updated'],'status','asc')],
+     "SELECT 'seo' AS job_type,status,COUNT(*) AS job_count,MAX(seo_jobs.updated_at) AS last_updated FROM seo_jobs ".$scope('seo_jobs')." GROUP BY status",['job_type','status','job_count','last_updated'],'status','asc')],
     ['key'=>'offline_jobs','columns'=>['job_type','status','job_count','last_updated'],'rows'=>$page->rows($db,
-     "SELECT 'offline' AS job_type,status,COUNT(*) AS job_count,MAX(updated_at) AS last_updated FROM offline_analysis_jobs GROUP BY status",['job_type','status','job_count','last_updated'],'status','asc')]
+     "SELECT 'offline' AS job_type,status,COUNT(*) AS job_count,MAX(offline_analysis_jobs.updated_at) AS last_updated FROM offline_analysis_jobs ".$scope('offline_analysis_jobs',false)." GROUP BY status",['job_type','status','job_count','last_updated'],'status','asc')]
    ],
    'security'=>[
     ['key'=>'login_activity','columns'=>['activity_day','method','event_type','event_count'],'rows'=>$page->rows($db,
@@ -52,7 +64,7 @@ final class OperationsReadModel {
    ],
    'reports'=>[
     ['key'=>'page_checks','columns'=>['report_day','report_count','issue_count','passed_count','last_check'],'rows'=>$page->rows($db,
-     'SELECT DATE(checked_at) AS report_day,COUNT(*) AS report_count,SUM(issues) AS issue_count,SUM(passed) AS passed_count,MAX(checked_at) AS last_check FROM seo_page_checks GROUP BY DATE(checked_at)',['report_day','report_count','issue_count','passed_count','last_check'],'report_day','desc')]
+     'SELECT DATE(checked_at) AS report_day,COUNT(*) AS report_count,SUM(issues) AS issue_count,SUM(passed) AS passed_count,MAX(checked_at) AS last_check FROM seo_page_checks '.$scope('seo_page_checks').' GROUP BY DATE(checked_at)',['report_day','report_count','issue_count','passed_count','last_check'],'report_day','desc')]
    ],
    default=>throw new \InvalidArgumentException('UNKNOWN_OPERATIONS_VIEW'),
   };
