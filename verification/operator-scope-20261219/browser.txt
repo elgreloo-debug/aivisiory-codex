@@ -1,0 +1,28 @@
+webkit ru PASS scope before search, CSRF, owner-only grant, stale form rejected
+webkit ru PASS owner revocation, journal and two operator tabs cleared
+webkit ru PASS registered, verified, project, operator limits, expired, reselected, one imported report, same PDF
+webkit en PASS scope before search, CSRF, owner-only grant, stale form rejected
+webkit en PASS owner revocation, journal and two operator tabs cleared
+webkit en PASS registered, verified, project, operator limits, expired, reselected, one imported report, same PDF
+webkit ua PASS scope before search, CSRF, owner-only grant, stale form rejected
+webkit ua PASS owner revocation, journal and two operator tabs cleared
+webkit ua PASS registered, verified, project, operator limits, expired, reselected, one imported report, same PDF
+firefox ru PASS scope before search, CSRF, owner-only grant, stale form rejected
+firefox ru PASS owner revocation, journal and two operator tabs cleared
+firefox ru PASS registered, verified, project, operator limits, expired, reselected, one imported report, same PDF
+firefox en PASS scope before search, CSRF, owner-only grant, stale form rejected
+firefox en PASS owner revocation, journal and two operator tabs cleared
+firefox en PASS registered, verified, project, operator limits, expired, reselected, one imported report, same PDF
+firefox ua PASS scope before search, CSRF, owner-only grant, stale form rejected
+firefox ua PASS owner revocation, journal and two operator tabs cleared
+firefox ua PASS registered, verified, project, operator limits, expired, reselected, one imported report, same PDF
+PASS two tenants, same hostname, 101 hidden projects, aggregate scope, archive, disable, stale request and audit
+chromium ru PASS scope before search, CSRF, owner-only grant, stale form rejected
+chromium ru PASS owner revocation, journal and two operator tabs cleared
+chromium ru PASS registered, verified, project, operator limits, expired, reselected, one imported report, same PDF
+chromium en PASS scope before search, CSRF, owner-only grant, stale form rejected
+chromium en PASS owner revocation, journal and two operator tabs cleared
+chromium en PASS registered, verified, project, operator limits, expired, reselected, one imported report, same PDF
+chromium ua PASS scope before search, CSRF, owner-only grant, stale form rejected
+chromium ua PASS owner revocation, journal and two operator tabs cleared
+chromium ua PASS registered, verified, project, operator limits, expired, reselected, one imported report, same PDF

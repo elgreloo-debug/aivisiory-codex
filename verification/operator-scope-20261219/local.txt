@@ -1,0 +1,7 @@
+PASS 95 admin locale assertions
+platform auth v117 OK
+platform session expiry v384 OK
+migration_cli_v124 OK
+PASS: parsed 53 migration files, 104 statements; malformed SQL rejected
+PLAN 059_operator_project_access.sql sha256=d0dbcd89930801d363eafc7686b3d6f09dd7909054415a40a3dad0b35321e1ff
+No database connection; no changes made.
