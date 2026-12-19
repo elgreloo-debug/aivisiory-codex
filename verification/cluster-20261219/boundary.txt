@@ -1,0 +1,83 @@
+PASS A22 nine versions
+PASS A31 nine versions
+PASS N10 nine versions
+PASS N15 nine versions
+PASS translation to translation missing
+PASS independent primary and translation canonicals
+PASS L01 single object MIME parameters
+PASS L01 broken object
+PASS L01 inert object
+PASS L01 without name
+PASS L01 without url
+PASS L02 single object MIME parameters
+PASS L02 broken object
+PASS L02 inert object
+PASS L02 without name
+PASS L02 without address
+PASS L03 single object MIME parameters
+PASS L03 broken object
+PASS L03 inert object
+PASS L03 without name
+PASS L03 without image
+PASS L04 single object MIME parameters
+PASS L04 broken object
+PASS L04 inert object
+PASS L04 without price
+PASS L04 without priceCurrency
+PASS L05 single object MIME parameters
+PASS L05 broken object
+PASS L05 inert object
+PASS L05 without ratingValue
+PASS L05 without reviewCount
+PASS L06 single object MIME parameters
+PASS L06 broken object
+PASS L06 inert object
+PASS L06 without itemListElement
+PASS L07 single object MIME parameters
+PASS L07 broken object
+PASS L07 inert object
+PASS L07 without headline
+PASS L07 without author
+PASS L07 without datePublished
+PASS L08 single object MIME parameters
+PASS L08 broken object
+PASS L08 inert object
+PASS L08 without headline
+PASS L08 without author
+PASS L08 without datePublished
+PASS L09 single object MIME parameters
+PASS L09 broken object
+PASS L09 inert object
+PASS L09 without name
+PASS L09 without description
+PASS L09 without thumbnailUrl
+PASS L09 without uploadDate
+PASS L10 single object MIME parameters
+PASS L10 broken object
+PASS L10 inert object
+PASS L10 without name
+PASS L10 without recipeIngredient
+PASS L10 without recipeInstructions
+PASS L11 single object MIME parameters
+PASS L11 broken object
+PASS L11 inert object
+PASS L11 without name
+PASS L11 without startDate
+PASS L11 without location
+PASS L12 single object MIME parameters
+PASS L12 broken object
+PASS L12 inert object
+PASS L12 without title
+PASS L12 without description
+PASS L12 without datePosted
+PASS L12 without hiringOrganization
+PASS L13 single object MIME parameters
+PASS L13 broken object
+PASS L13 inert object
+PASS L13 without name
+PASS L13 without applicationCategory
+PASS L13 without operatingSystem
+PASS L14 single object MIME parameters
+PASS L14 broken object
+PASS L14 inert object
+PASS L14 without mainEntity

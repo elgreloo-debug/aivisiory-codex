@@ -1,0 +1,15 @@
+{
+    "html": "<html><head><link rel=\"alternate\" hreflang=\"EN\" href=\"https://example.org/page\"><link rel=\"alternate\" hreflang=\"uk\" href=\"https://example.org/page\"><link rel=\"canonical\" href=\"https://example.org/uk\"></head><body>Tea</body></html>",
+    "page_review": {
+        "locale_cluster": {
+            "language": "en",
+            "translations": [
+                {
+                    "language": "uk",
+                    "url": "https://example.org/uk",
+                    "html": "<html><head><link rel=\"alternate\" hreflang=\"EN\" href=\"https://example.org/uk\"><link rel=\"alternate\" hreflang=\"uk\" href=\"https://example.org/uk\"><link rel=\"canonical\" href=\"https://example.org/page\"></head><body>Tea</body></html>"
+                }
+            ]
+        }
+    }
+}

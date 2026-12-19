@@ -1,0 +1,23 @@
+PASS en locale_before HTML PDF
+PASS en locale_after HTML PDF
+PASS en locale_unknown HTML PDF
+PASS en profile_before HTML PDF
+PASS en profile_after HTML PDF
+PASS en profile_broken HTML PDF
+PASS en profile_absent HTML PDF
+PASS ru locale_before HTML PDF
+PASS ru locale_after HTML PDF
+PASS ru locale_unknown HTML PDF
+PASS ru profile_before HTML PDF
+PASS ru profile_after HTML PDF
+PASS ru profile_broken HTML PDF
+PASS ru profile_absent HTML PDF
+PASS ua locale_before HTML PDF
+PASS ua locale_after HTML PDF
+PASS ua locale_unknown HTML PDF
+PASS ua profile_before HTML PDF
+PASS ua profile_after HTML PDF
+PASS ua profile_broken HTML PDF
+PASS ua profile_absent HTML PDF
+PASS 144 pages
+PASS invalid input, conflicts, mixed blocks and alternative counts

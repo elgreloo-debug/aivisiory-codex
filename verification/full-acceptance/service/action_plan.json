@@ -1,11 +1,11 @@
 {
   "object": "service/action_plan",
-  "sha": "2df99802af3bbff55ff7266730e246d318e3a2f0",
+  "sha": "8ba7238d6bfc0c141019fd608217649acab8485c",
   "reviewer": "Codex visual review of Poppler page sheets, selected 144 dpi lines and tagged order. No human attestation.",
   "ci": {
-    "sha": "2df99802af3bbff55ff7266730e246d318e3a2f0",
+    "sha": "8ba7238d6bfc0c141019fd608217649acab8485c",
     "status": "PASS",
-    "evidence": "verification/nav-20261218/review.json"
+    "evidence": "verification/cluster-20261219/review.json"
   },
   "sources": {
     "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
@@ -17,7 +17,7 @@
     "src/Security.php": "6796cfb1d24f05f6bd34e036902d75b6a4f3c0a4f6968a7cd6fb8080fadc87b5",
     "src/ServiceWorkbench/Analyses.php": "68ebd9390a31d5b055f652e426dc489a3c5e36053ea7f0552a1feea828b8bf08",
     "src/ServiceWorkbench/Catalog.php": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
-    "src/ServiceWorkbench/Executor.php": "07445d82840fc2ac2147aaf18a87b571082eb00207787245ef0e8fa50eecdcbd",
+    "src/ServiceWorkbench/Executor.php": "951534db6a212a8fa69540eb6d3b40222688eea8fdb8acfdb4cf0f02023d1345",
     "src/ServiceWorkbench/GrowthPresentation.php": "ca6a104b6edaf9a20249a32b54caf19f0eddc29960093a12fc95d6b87afc5a47",
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
     "src/ServiceWorkbench/JobBridge.php": "cb411f0daeb08c907a89efe31f1a8161691961ea805551a948d47dfff28e72d4",
@@ -61,10 +61,10 @@
     "tests/pdf_catalog_order.php": "fefbcb1b27c51e11956447e67be8c465e9c31c618a31848ee8e1c812e2b3c437",
     "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
     "src/ServiceWorkbench/PdfText.php": "10f7526e78dece5e16b4094001f84ea94ebd1477ee38ccda2eaa3966e3517a7b",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "524cc8b1187b366dbd931491f397e58518edef13be7d1ae9d3dedcb533417458",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "2439fca6f11a3b09e684889626ecd969ef2d326d1f0a02ecb8b75cb9c80b9582",
     "tests/integration/journey32.cjs": "bd30e27c4c218750882ee6e6e645ab1b9bcd79c530127ab29d10877c86f32123",
     "src/ServiceWorkbench/PdfPagination.php": "6d0da8477cf2d3004a733654b453764b95c122d5e9a76f9af0d8b652da43763c",
-    "public/assets/js/service-workbench.js": "ee49a5b933b350bbccf036917d00615db6a5b9615cbcdafe96cdb2146fefa063",
+    "public/assets/js/service-workbench.js": "eae785883ad6500fa4d8da1b1147766f48b6c34b5e58d94627f6b04a9bacc529",
     "tests/pdf_tail32.php": "ab6eaffd8fb9d4ed936d4b9fa5fc58f27b32f718d6673c9e4bfcbfb3243cca8f",
     "tests/pdf_other_modes.php": "5a74b57205d8d2db5cea137c3d9eb7dff4a5778c159ed4a0d3b5293a0cdf7710",
     "tests/pdf_visible_words.php": "86055d5f4f8d4c321dba96a634bc26ebc02dbac9dedd561dd31523760ea952f7"
@@ -88,7 +88,8 @@
     "verification/tri-20261218/action_plan-wrap.jpg": "25fe7903b70b9d3852592c8aaefe49ee96752a253805830f0be6be8ef75e39c4",
     "verification/tri-20261218/pages.txt": "c99d87c3356056a388a48c9c40ff13231998a1e3b02994e966b4c43f2f6383df",
     "verification/tri-20261218/review.json": "490549efeabf381cde26acfddeb06457b022bb04b5f4232fa310975a197e9668",
-    "verification/nav-20261218/review.json": "418ec1c05de0c9acc37155c16fb68a0227049fe568e844ed77e85a43e5169774"
+    "verification/nav-20261218/review.json": "418ec1c05de0c9acc37155c16fb68a0227049fe568e844ed77e85a43e5169774",
+    "verification/cluster-20261219/review.json": "3342826ac769d775bbd79e956f6876e4e59e4af9ec78bf71c2a5b56cdb7ce25a"
   },
   "gates": {
     "persistence_and_access": {
