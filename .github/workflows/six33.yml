@@ -48,6 +48,7 @@ jobs:
           php tests/resources33.php
           php tests/focus33.php
           php tests/signals33.php
+          php tests/formsgeo33.php
           AIVISIORY_MODIFIED_DATE_OUT=verification/isolated-full-report/generated/focus-date php tests/modified_date_factor_20261110.php
           php tests/snapshot_batch.php --mysql
           php tests/decline_display_precision_20261117.php
@@ -68,4 +69,4 @@ jobs:
           trap 'kill "$web" 2>/dev/null || true' EXIT
           curl --retry 5 --retry-connrefused -sS -o /dev/null "http://$DASHBOARD_ADDRESS/aivisiory/login"
           timeout 420s php -d session.save_path="$sessions" tests/integration/six33.php
-          timeout 420s php -d session.save_path="$sessions" tests/integration/pair33.php
+          timeout 520s php -d session.save_path="$sessions" tests/integration/pair33.php

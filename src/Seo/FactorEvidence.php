@@ -242,10 +242,11 @@ final class FactorEvidence {
   $add('A11',$mixed===null?'NOT_MEASURED':($mixed>0?'NEEDS_REVIEW':'OBSERVED'),['http_on_https_candidates'=>$mixed],'Only literal http:// resource references in HTML; browser mixed-content behavior not tested.');
   foreach(MarkupFactorEvidence::fromSignals($signals) as $id=>$observation){
    if(isset($items[$id]))throw new \DomainException('DUPLICATE_HTML_FACTOR_EVIDENCE');
-   if(in_array($id,['H10','C11','C12','C19','D07','D08','D09'],true))$observation['evidence']['measurement_version']='page-elements-20261218';
+   if(in_array($id,['H02','H05','H18','I06','I07','H10','C11','C12','C19','D07','D08','D09'],true))$observation['evidence']['measurement_version']='page-elements-20261218';
    $items[$id]=$observation;
   }
   foreach(DeclarationFactorEvidence::fromSignals($signals) as $id=>$observation){if(isset($items[$id]))throw new \DomainException('DUPLICATE_HTML_FACTOR_EVIDENCE');$items[$id]=$observation;}
+  foreach(['G09','G14','G15'] as $id)$items[$id]['evidence']['measurement_version']='page-elements-20261218';
   $items['D18']=ModifiedDateEvidence::fromSignals($signals);
   return ['version'=>self::VERSION,'source'=>'HTML_ONLY','coverage'=>['evidenced'=>count($items),'canonical_total'=>349,'certified'=>0],'factors'=>$items];
  }

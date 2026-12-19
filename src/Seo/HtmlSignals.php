@@ -237,15 +237,43 @@ final class HtmlSignals {
     }
    }
   }
+  $available=static function(\DOMElement $node)use($xp):bool{
+   return !$node->hasAttribute('disabled')&&!$xp->query('ancestor-or-self::*[@hidden or @inert or self::template or self::noscript or self::fieldset[@disabled] or translate(@aria-hidden,"TRUE","true")="true" or translate(@aria-disabled,"TRUE","true")="true"]',$node)->length;
+  };
+  $markup+=['form_missing_labels'=>0,'required_unlabelled'=>0,'discovery_unlabelled'=>0,'lead_forms'=>0,'lead_issues'=>0,'inactive_ctas'=>0];
+  $lead=[];$exclude=[];
+  $searchPattern='~(?:^|[\s_-])(?:search|find|query|поиск|знайти|пошук)(?:$|[\s_-])~iu';
+  $filterPattern='~(?:^|[\s_-])(?:filter|category|price|sort|фильтр|категория|категорія|ціна|цена|сорт)(?:$|[\s_-])~iu';
   $knownLabels=[];foreach($xp->query('//label[@for]') as $node)if(trim($node->textContent)!=='')$knownLabels[$node->getAttribute('for')]=true;
   foreach($xp->query('//input|//textarea|//select') as $node){
-   $type=strtolower($node->getAttribute('type'));if($node->nodeName==='input'&&in_array($type,['hidden','submit','reset','button','image'],true))continue;
-   $markup['form_control_count']++;if($node->hasAttribute('required')||strtolower($node->getAttribute('aria-required'))==='true')$markup['required_control_count']++;
+   if(!$available($node))continue;
+   $type=strtolower(trim($node->getAttribute('type')));if($node->nodeName==='input'&&in_array($type,['hidden','submit','reset','button','image'],true))continue;
    $wrap=$xp->query('ancestor::label[normalize-space(.)!=""]',$node)->length>0;$id=$node->getAttribute('id');
    $labelledBy=trim($node->getAttribute('aria-labelledby'));$ariaReference=false;
    if($labelledBy!=='')foreach(preg_split('/\s+/',$labelledBy) as $reference){$label=$doc->getElementById($reference);if($label&&trim($label->textContent)!==''){$ariaReference=true;break;}}
-   if(!$wrap&&!$ariaReference&&trim($node->getAttribute('aria-label'))===''&&!($id!==''&&isset($knownLabels[$id])))$markup['unlabelled_control_count']++;
+   $missing=!$wrap&&!$ariaReference&&trim($node->getAttribute('aria-label'))===''&&!($id!==''&&isset($knownLabels[$id]));
+   if($missing)$markup['unlabelled_control_count']++;
+   $hint=trim($node->getAttribute('name').' '.$id.' '.$node->getAttribute('placeholder').' '.$node->getAttribute('aria-label'));
+   $search=$type==='search'||preg_match($searchPattern,$hint);
+   $filter=$node->nodeName==='select'&&preg_match($filterPattern,$hint);
+   if($search)$markup['search_control_count']++;
+   if($filter)$markup['filter_control_count']++;
+   if(($search||$filter)&&$missing)$markup['discovery_unlabelled']++;
+   $form=$node->hasAttribute('form')?$doc->getElementById($node->getAttribute('form')):$xp->query('ancestor::form[1]',$node)->item(0);
+   if(!$form||$form->nodeName!=='form'||!$available($form))continue;
+   $markup['form_control_count']++;
+   if($missing)$markup['form_missing_labels']++;
+   if($node->hasAttribute('required')||strtolower($node->getAttribute('aria-required'))==='true'){
+    $markup['required_control_count']++;
+    if($missing)$markup['required_unlabelled']++;
+   }
+   $path=$form->getNodePath();
+   if($type==='password'||$search||strtolower($form->getAttribute('role'))==='search')$exclude[$path]=true;
+   if(in_array($type,['email','tel'],true))$lead[$path]=($lead[$path]??false)||$missing||trim($node->getAttribute('name'))==='';
   }
+  $lead=array_diff_key($lead,$exclude);
+  $markup['lead_forms']=count($lead);
+  $markup['lead_issues']=count(array_filter($lead));
   foreach($xp->query('//form') as $node){
    if(strtolower((string)$base['scheme'])==='https'&&preg_match('~^http://~i',trim($node->getAttribute('action'))))$markup['insecure_form_action_count']++;
    if($xp->query('.//input[translate(@type,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="password"]',$node)->length&&strtolower($node->getAttribute('method'))!=='post')$markup['password_form_without_post_count']++;
@@ -256,18 +284,13 @@ final class HtmlSignals {
    $name=trim($node->textContent)!==''||trim($node->getAttribute('aria-label'))!==''||$ariaReference||trim($node->getAttribute('title'))!==''||$xp->query('.//img[normalize-space(@alt)!=""]',$node)->length>0;
    if(!$name)$markup['unnamed_interactive_count']++;
   }
-  $searchPattern='~(?:^|[\\s_-])(?:search|find|query|поиск|знайти|пошук)(?:$|[\\s_-])~iu';
-  $filterPattern='~(?:filter|category|price|sort|фильтр|категор|ціна|цена|сорт)(?:$|[\\s_-])~iu';
-  foreach($xp->query('//input|//textarea|//select|//button') as $node){
-   $type=strtolower(trim($node->getAttribute('type')));
-   $labelText=trim($node->textContent.' '.$node->getAttribute('name').' '.$node->getAttribute('id').' '.$node->getAttribute('placeholder').' '.$node->getAttribute('aria-label'));
-   if($type==='search'||preg_match($searchPattern,$labelText))$markup['search_control_count']++;
-   if($node->nodeName==='select'&&preg_match($filterPattern,$labelText))$markup['filter_control_count']++;
-  }
   $ctaPattern='~(?:\\b(?:start|get started|book|contact|buy|purchase|checkout|subscribe|request|quote|analyze|analyse|run analysis|add to cart|sign up|send request|submit)\\b|начать|почати|купить|купити|заказать|замовити|заявк|аналіз|анализ|проаналіз|проанализ|связаться|зв.?язатися)~iu';
   foreach($xp->query('//a[@href]|//button|//input[translate(@type,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="submit"]') as $node){
    $label=trim(preg_replace('/\\s+/u',' ',$node->textContent.' '.$node->getAttribute('aria-label').' '.$node->getAttribute('value'))??'');
-   if($label!==''&&preg_match($ctaPattern,$label))$markup['cta_candidate_count']++;
+   if($label!==''&&preg_match($ctaPattern,$label)){
+    if(!$available($node)||($node->nodeName==='a'&&in_array(trim($node->getAttribute('href')),['','#'],true)))$markup['inactive_ctas']++;
+    else $markup['cta_candidate_count']++;
+   }
   }
   $markup['source']='SUPPLIED_HTML_MARKUP_ONLY';
   return ['modified_date_evidence'=>$inspectModificationDates?ModifiedDateEvidence::inspect($xp):null,'declaration_factor_evidence'=>DeclarationFactorEvidence::inspect($xp,$baseUrl),'url'=>$url,'source'=>'HTML_ONLY','links'=>$links,'internal_linking'=>$internalLinking,'normalized_internal_link_evidence'=>$normalizedInternalLinks,'structured_data'=>$schema,'structured_data_diagnostics'=>$schemaDiagnostics,'entity_evidence'=>$entityEvidence,'trust_provenance_evidence'=>TrustProvenanceEvidence::inspect($xp),'answer_structure_evidence'=>AnswerStructureEvidence::inspect($xp),'brand_consistency_evidence'=>BrandConsistencyEvidence::inspect($verifiedBrand,['html_title'=>$onpage['title_text']??null,'og_title'=>$meta['og:title']??null,'twitter_title'=>$meta['twitter:title']??null]),'robots_meta'=>$robots,'headings'=>$headings,'metadata'=>$meta,'hreflang'=>$alternates,'canonical_links'=>$canonical,'international_seo_evidence'=>InternationalSeoEvidence::inspect($url,$canonical,$alternates),'images'=>$images,'resource_hints'=>$resource,'markup_observations'=>$markup,'on_page'=>$onpage,'content_structure'=>$contentStructure,'content_evidence'=>ContentEvidence::inspect($joined,$headingSequence,$sharedText['sentence_text']),'content'=>['visible_word_count_estimate'=>$wordCount,'text_method'=>$sharedText['method'],'text_scope'=>$sharedText['scope'],'text_sha256'=>$sharedText['sha256'],'ambiguous_main'=>$sharedText['ambiguous_main'],'limitation'=>$sharedText['limitation']],'technical'=>$technical,'content_formatting'=>$formatting,'pagination_links'=>$pagination,'transport_hints'=>$transport,'noindex_meta_detected'=>$noindex,'nofollow_meta_detected'=>$robotsPolicy['nofollow'],'robots_directives'=>$robotsPolicy['directives'],'indexability_status'=>'NOT_VERIFIED','broken_links_status'=>'NOT_CHECKED','sitemap_status'=>'NOT_CHECKED'];

@@ -33,6 +33,11 @@ final class PdfEvidenceLabels {
  }
 
  private const FIELDS=[
+   'required_unlabelled'=>["Required without label","Обязательные без подписи","Обов’язкові без підпису"],
+   'discovery_unlabelled'=>["Unlabelled search or filters","Поиск и фильтры без подписи","Пошук і фільтри без підпису"],
+   'lead_forms'=>["Contact forms","Формы с контактными полями","Форми з контактними полями"],
+   'lead_issues'=>["Forms missing labels or names","Формы без подписей или имён полей","Форми без підписів чи імен полів"],
+   'inactive_ctas'=>["Inactive calls to action","Неактивные призывы","Неактивні заклики"],
    'secondary_total'=>["Target phrases","Задано фраз","Задано фраз"],
    'secondary_found'=>["Matched phrases","Найдено фраз","Знайдено фраз"],
    'secondary_missing'=>["Missing positions","Номера пропущенных фраз","Номери пропущених фраз"],

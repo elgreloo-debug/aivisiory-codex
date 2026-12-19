@@ -110,14 +110,16 @@ final class MarkupFactorEvidence {
    'Declared rel=prev/next only; the user-visible pagination links and page sequence were not checked.');
 
   $formCount=$markupAvailable?$n($markup,'form_count'):null;$controlCount=$markupAvailable?$n($markup,'form_control_count'):null;$required=$markupAvailable?$n($markup,'required_control_count'):null;
-  $add('H05',$formCount===null||$controlCount===null||$required===null?'NOT_MEASURED':($formCount>0?'OBSERVED':'NOT_MEASURED'),
-   ['form_count'=>$formCount,'visible_control_count'=>$controlCount,'required_control_count'=>$required],
+  $missingRequired=$markupAvailable?$n($markup,'required_unlabelled'):null;
+  $add('H05',!$formCount||!$controlCount||$required===null||$missingRequired===null||$missingRequired>$required||$required>$controlCount?'NOT_MEASURED':($missingRequired?'NEEDS_REVIEW':'OBSERVED'),
+   ['form_count'=>$formCount,'visible_control_count'=>$controlCount,'required_control_count'=>$required,'required_unlabelled'=>$missingRequired],
    'Form field counts only; completion friction, validation behavior, abandonment and conversion were not measured.');
   $barriers=$markupAvailable?$n($markup,'contact_barriers'):null;
   $add('H10',!$contact||$barriers===null||$barriers>$contact?'NOT_MEASURED':($barriers?'NEEDS_REVIEW':'OBSERVED'),
    ['contact_link_candidates'=>$contact,'contact_barriers'=>$barriers],
    'Contact links only; availability, accessibility in rendered layouts and response time are not verified.');
-  $add('I06',$formCount===null||$controlCount===null||$unlabelled===null?'NOT_MEASURED':($formCount===0?'NOT_MEASURED':($unlabelled>0?'NEEDS_REVIEW':'OBSERVED')),
+  $unlabelled=$markupAvailable?$n($markup,'form_missing_labels'):null;
+  $add('I06',!$formCount||!$controlCount||$unlabelled===null||$unlabelled>$controlCount?'NOT_MEASURED':($unlabelled?'NEEDS_REVIEW':'OBSERVED'),
    ['form_count'=>$formCount,'form_control_count'=>$controlCount,'unlabelled_form_controls'=>$unlabelled],
    'Static label association check only; form behavior, error handling, keyboard flow and task completion were not tested.');
   $viewportCount=$markupAvailable?$n($markup,'viewport_meta_count'):null;
@@ -126,16 +128,20 @@ final class MarkupFactorEvidence {
    'A viewport declaration is only a mobile-rendering hint; responsive layout, zoom, overflow and mobile performance require browser/device checks.');
   $searchControls=$markupAvailable?$n($markup,'search_control_count'):null;
   $filterControls=$markupAvailable?$n($markup,'filter_control_count'):null;
-  $add('I07',$searchControls===null||$filterControls===null?'NOT_MEASURED':(($searchControls+$filterControls)>0?'OBSERVED':'NOT_MEASURED'),
-   ['search_control_candidates'=>$searchControls,'filter_control_candidates'=>$filterControls],
+  $discovery=$markupAvailable?$n($markup,'discovery_unlabelled'):null;
+  $add('I07',$discovery===null||$discovery>$searchControls+$filterControls||$searchControls===null||$filterControls===null?'NOT_MEASURED':(($searchControls+$filterControls)>0?($discovery?'NEEDS_REVIEW':'OBSERVED'):'NOT_MEASURED'),
+   ['search_control_candidates'=>$searchControls,'filter_control_candidates'=>$filterControls,'discovery_unlabelled'=>$discovery],
    'Input type/name hints only; actual search, filtering, result quality and keyboard use were not exercised.');
   $ctaCandidates=$markupAvailable?$n($markup,'cta_candidate_count'):null;
-  $add('H02',$ctaCandidates===null?'NOT_MEASURED':($ctaCandidates>0?'OBSERVED':'NOT_MEASURED'),
-   ['cta_label_candidates'=>$ctaCandidates],
+  $inactive=$markupAvailable?$n($markup,'inactive_ctas'):null;
+  $add('H02',$ctaCandidates===null||$inactive===null?'NOT_MEASURED':($ctaCandidates?'OBSERVED':($inactive?'NEEDS_REVIEW':'NOT_MEASURED')),
+   ['cta_label_candidates'=>$ctaCandidates,'inactive_ctas'=>$inactive],
    'Text and button candidates only; visual prominence, placement and conversion behavior require rendered user-flow review.');
-  $add('H18',$formCount===null?'NOT_MEASURED':($formCount>0?'OBSERVED':'NOT_MEASURED'),
-   ['form_count'=>$formCount],
-   'Forms are present in supplied markup; lead intent, submission, CRM delivery and qualified-lead outcomes are not verified.');
+  $leads=$markupAvailable?$n($markup,'lead_forms'):null;
+  $issues=$markupAvailable?$n($markup,'lead_issues'):null;
+  $add('H18',!$leads||$leads>$formCount||$issues===null||$issues>$leads?'NOT_MEASURED':($issues?'NEEDS_REVIEW':'OBSERVED'),
+   ['lead_forms'=>$leads,'lead_issues'=>$issues],
+   'Email or telephone fields outside search and password forms only. Intent, submissions and CRM delivery are unverified.');
 
   $schemaIssues=is_array($diagnostics['issues']??null)?count($diagnostics['issues']):null;
   $schemaBlocks=$n($diagnostics,'blocks');$schemaEntities=$n($diagnostics,'entities');
