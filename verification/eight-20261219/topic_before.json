@@ -1,0 +1,30 @@
+{
+    "html": "<main><a href=\"/a\">Доставка</a><a href=\"/a\"></a></main>",
+    "target_titles": [
+        {
+            "url": "https://example.org/a",
+            "title": "Доставка запрещена"
+        }
+    ],
+    "topic_map": [
+        {
+            "url": "https://example.org/page",
+            "topic": "shop",
+            "hub": true
+        },
+        {
+            "url": "https://example.org/a",
+            "topic": "shop",
+            "hub": false,
+            "links": [
+                "https://example.org/page"
+            ]
+        },
+        {
+            "url": "https://example.org/b",
+            "topic": "shop",
+            "hub": false,
+            "links": []
+        }
+    ]
+}

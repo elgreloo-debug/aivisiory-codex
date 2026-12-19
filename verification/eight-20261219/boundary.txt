@@ -1,0 +1,30 @@
+PASS reference_after.json M17
+PASS reference_after.json M19
+PASS reference_before.json M17
+PASS reference_before.json M19
+PASS topic_after.json E02
+PASS topic_after.json E05
+PASS topic_after.json E09
+PASS topic_before.json E02
+PASS topic_before.json E05
+PASS topic_before.json E09
+PASS topic_unknown.json E02
+PASS topic_unknown.json E05
+PASS topic_unknown.json E09
+PASS M11 aggregate-only evidence
+PASS M17 aggregate-only evidence
+PASS M18 aggregate-only evidence
+PASS M19 aggregate-only evidence
+PASS M22 aggregate-only evidence
+PASS M19 unknown pair
+PASS M17 case and spacing
+PASS M17 ambiguous seller
+PASS E02 path without E05 direct edge
+PASS E02 missing root
+PASS E02 E05 two topics with cycles
+PASS E09 Машина / Автомобиль
+PASS E09 Доставка запрещена / Доставка
+PASS E09 Shipping / Delivery
+PASS E09 Доставка / Доставка запрещена
+PASS E09 Купити / Не купити
+PASS E09 Автомобиль / Автомобильная шина

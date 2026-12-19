@@ -1,0 +1,17 @@
+PASS en reference_before HTML PDF
+PASS en topic_before HTML PDF
+PASS en reference_after HTML PDF
+PASS en topic_after HTML PDF
+PASS en topic_unknown HTML PDF
+PASS ru reference_before HTML PDF
+PASS ru topic_before HTML PDF
+PASS ru reference_after HTML PDF
+PASS ru topic_after HTML PDF
+PASS ru topic_unknown HTML PDF
+PASS ua reference_before HTML PDF
+PASS ua topic_before HTML PDF
+PASS ua reference_after HTML PDF
+PASS ua topic_after HTML PDF
+PASS ua topic_unknown HTML PDF
+PASS 99 pages
+PASS 53 focused boundaries

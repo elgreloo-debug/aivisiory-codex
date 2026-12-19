@@ -1,24 +1,24 @@
 {
   "object": "factor/L14",
   "reviewer": "Codex technical review of localized pages and JSON-LD field evidence",
-  "sha": "852809b508015d1fd4c1206312e99766d6f79286",
+  "sha": "6c2563579ba14d1b29113b23f69ec0577285e62a",
   "ci": {
-    "sha": "852809b508015d1fd4c1206312e99766d6f79286",
+    "sha": "6c2563579ba14d1b29113b23f69ec0577285e62a",
     "status": "PASS",
-    "evidence": "verification/flows-20261219/review.json"
+    "evidence": "verification/eight-20261219/review.json"
   },
   "sources": {
     ".github/workflows/seven33.yml": "2ccf33ec4089ef3ed4d4004dcdc82e611a929f0ed0e12e1d1bfe676d5f7ae1f1",
-    "config/service_io_contracts_v511.json": "fb97e98797c69996756ffd99043d9e720a5110f9587728b0497a6362b9b356b7",
+    "config/service_io_contracts_v511.json": "0291455285ddbef5872c460b664c17e5d2d5ba25ea43d87d721999ad4fce55f1",
     "public/assets/js/service-workbench.js": "d2ba98dc49e40c8f981d329af6b05da22d0598d76cac7aaf0a701f19eb37a4c7",
     "src/Audit/SchemaAudit.php": "b2c3360a08e1aa96e01fff9b9a919fcc0b08679526f4b380dcebbfa94b4e69a6",
     "src/Seo/FactorPresentation.php": "c4d78d683ac439758b8b7e7c311b97dc6c5049b544c3b5c60d7bd35ffc9db340",
     "src/Seo/HtmlSignals.php": "0f3148e46834e17d457e89826086a77142cdefde77d67ac4891471db9195e69a",
     "src/Seo/LocaleCluster.php": "65aced653e270c739460a5884bb313fdbe05f035889f111d2ce97c9d97182577",
     "src/Seo/PageBrief.php": "aab9ad1df277df70532c052c7c5a81e118d9b9dc527e695417993423d93d10f6",
-    "src/Seo/PageElements.php": "e6638be505ebe08e46879116e2687c1f07f7ea3817ee32fc9faa334818cd95a8",
-    "src/ServiceWorkbench/Executor.php": "287fb40b60ea6e284fc62b5da9fe417932fec82de67cd4cfe51c31882f8665a3",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "6bba3e2a2be373dc48f549211b558e4a5f3b671e106bf905ff69315fe27cf20f",
+    "src/Seo/PageElements.php": "e1f72e66534a5bf30ec20f6491630b2c7e1abe673454bd4ba61060610cc2b38a",
+    "src/ServiceWorkbench/Executor.php": "e25d79b0aea25ebdf932b803e642fb36c629301b75b9c075c80049d7d9116904",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "7b8ec7c3e15c8d27e7a6a7f88fd0883bc90535e6da929a4db8c669a2de294faf",
     "tests/cluster33.php": "252d37331cda429b7c25f954fa63f8599bc29425fa175d885a57cb8b3c370c99",
     "tests/integration/seven33.cjs": "e9774cc81119370c6a54c1d6ee5568bd707c55a701fb3fdd6b40369d2c5c9499",
     "tests/integration/seven33.php": "c079fae555098558451258b6a1b42351fd33fa3915210fe6f1df47873a0cf3a2",
@@ -36,7 +36,8 @@
     "src/ServiceWorkbench/Pdf.php": "67fae2907d951a809422fd52b4baa9e210e8198af9c37c72773e021cb13e0b62",
     "src/ServiceWorkbench/PdfText.php": "10f7526e78dece5e16b4094001f84ea94ebd1477ee38ccda2eaa3966e3517a7b",
     "public/analysis_workspace.php": "16d059ea1bd1bb87eaaf6aa5761e2c57de8fe315d49ec016a07e24794b1479ae",
-    "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548"
+    "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
+    "src/Seo/TopicMap.php": "ff74b33a034fd6ffc622f1e9c0af46513b35b9726ee9da1bad4465c929aee6e1"
   },
   "evidence": {
     "verification/cluster-20261219/acceptance.md": "4afcc49314a46e6b44d813e091a4a3bd3f966f823c10dc314ced8ce392235f74",
@@ -58,7 +59,8 @@
     "verification/cluster-20261219/ua.xml": "da797a374d5f37e87aa0d2db1298a7b34bf24fb6caa1b0214814f7798c96afe5",
     "verification/cluster-20261219/review.json": "3342826ac769d775bbd79e956f6876e4e59e4af9ec78bf71c2a5b56cdb7ce25a",
     "verification/shop-20261219/review.json": "5742f9996f36701a8387385f4163bbbf277a1346c31ad42d1ecd51d7a9c9a54a",
-    "verification/flows-20261219/review.json": "70176f2462eea66b3f34121cb499b764c1a1e0ec7989a96e407201f5ab820264"
+    "verification/flows-20261219/review.json": "70176f2462eea66b3f34121cb499b764c1a1e0ec7989a96e407201f5ab820264",
+    "verification/eight-20261219/review.json": "c40b414dc4c81d81465c81cfa8cb64cea3d4e0643f2b5bb0279d0cf60b43e8b0"
   },
   "gates": {
     "specification": {

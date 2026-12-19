@@ -1,0 +1,49 @@
+{
+    "html": "<html><head><title>Tea shop</title><link rel=\"canonical\" href=\"https://example.org/page\"><script type=\"application/ld+json; charset=UTF-8\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":[\"Service\",\"https:\\/\\/schema.org\\/Service\"],\"name\":\"Shipping\",\"provider\":\"ABC\"},{\"@type\":\"Organization\",\"name\":\"ABC\",\"url\":\"https:\\/\\/example.org\\/\",\"email\":\"help@example.org\"},{\"@type\":\"Product\",\"sku\":\"T1\",\"name\":\"Tea\",\"description\":\"Green leaves\",\"image\":\"https:\\/\\/example.org\\/tea.jpg\",\"additionalProperty\":{\"name\":\"Sugar\",\"value\":0},\"offers\":{\"@type\":\"Offer\",\"price\":0,\"priceCurrency\":\"USD\",\"availability\":\"https:\\/\\/schema.org\\/InStock\",\"shippingDetails\":{\"shippingDestination\":{\"addressCountry\":\"US\"},\"shippingRate\":{\"currency\":\"USD\",\"value\":0}},\"hasMerchantReturnPolicy\":{\"merchantReturnLink\":\"https:\\/\\/example.org\\/return\"},\"warranty\":{\"url\":\"https:\\/\\/example.org\\/warranty\"}},\"review\":{\"author\":\"Sam\",\"reviewBody\":\"Good tea\"},\"isAccessoryOrSparePartFor\":{\"sku\":\"T2\"}},{\"@type\":\"ProductGroup\",\"name\":\"Tea\",\"variesBy\":\"size\",\"hasVariant\":[{\"name\":\"Small\",\"sku\":\"A\"},{\"name\":\"Large\",\"sku\":\"B\"}]},{\"@type\":\"ItemList\",\"itemListElement\":[{\"item\":\"https:\\/\\/example.org\\/page\"}]}]}</script></head><body><h1>Tea</h1><p>Shipping ABC Tea</p><p>help@example.org Green leaves</p><img src=\"https://example.org/tea.jpg\" alt=\"Leaves\"><a href=\"https://example.org/page\">Tea</a><a href=\"https://example.org/catalog\">Catalog</a><a href=\"https://example.org/buy\">Buy</a><form id=\"register\"><input type=\"email\" name=\"contact\"><button>Send</button></form><form id=\"quote\"><input type=\"email\" name=\"contact\"><button>Send</button></form><form id=\"lead\"><input type=\"email\" name=\"contact\"><button>Send</button></form></body></html>",
+    "schema_review": {
+        "expected_types": [
+            "Service"
+        ],
+        "store": true,
+        "registration": "register",
+        "quote": "quote",
+        "lead": "lead",
+        "feed_sku": "T1",
+        "feed_currency": "USD",
+        "feed_price": "1.00",
+        "stock_sku": "T1",
+        "stock_status": "OutOfStock",
+        "funnel": [
+            1,
+            1,
+            1,
+            1
+        ],
+        "category": "Tea",
+        "facet_canonical": "https://example.org/page",
+        "catalog": "https://example.org/catalog",
+        "checkout": "https://example.org/buy",
+        "seller_pages": [
+            {
+                "url": "https://example.org/terms",
+                "name": "ABC",
+                "email": "help@example.org"
+            },
+            {
+                "url": "https://example.org/contacts",
+                "name": "ABC",
+                "email": "other@example.org"
+            }
+        ],
+        "compatibility": {
+            "source": "https://manufacturer.example/models",
+            "pairs": [
+                {
+                    "sku": "T1",
+                    "model": "T2",
+                    "compatible": false
+                }
+            ]
+        }
+    }
+}

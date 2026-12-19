@@ -1,18 +1,18 @@
 {
   "object": "service/backlinks",
-  "sha": "852809b508015d1fd4c1206312e99766d6f79286",
+  "sha": "6c2563579ba14d1b29113b23f69ec0577285e62a",
   "reviewer": "Codex (technical review, no human attestation)",
   "ci": {
-    "sha": "852809b508015d1fd4c1206312e99766d6f79286",
+    "sha": "6c2563579ba14d1b29113b23f69ec0577285e62a",
     "status": "PASS",
-    "evidence": "verification/flows-20261219/review.json"
+    "evidence": "verification/eight-20261219/review.json"
   },
   "sources": {
     ".github/workflows/backlinks.yml": "53fb4fad393e3e00dddcc16bed485048e3d921be24000fe66de19f533ec03a49",
     "config/factor_display_20261103.json": "865b9bcfce105c82985eed4c2adf9b29447fc9cb15102598d0ae2dc9b3a82f82",
     "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
     "config/service_input_modes_20261106.json": "f8646eca18d14b43b8e78dfe455e56067d75077b2c02e286102272aa99d7b1d1",
-    "config/service_io_contracts_v511.json": "fb97e98797c69996756ffd99043d9e720a5110f9587728b0497a6362b9b356b7",
+    "config/service_io_contracts_v511.json": "0291455285ddbef5872c460b664c17e5d2d5ba25ea43d87d721999ad4fce55f1",
     "config/service_p0_contracts_20261106.json": "251c9aa9d80828524adf4e4baa2551be1eb7883a8c5cedf3b64ce27c38ff4761",
     "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
     "docs/BACKLINK_CONTRACT_RU.md": "a42f7a43783492034f3d3b65054886ec390ec460d4716dc991ec06f54ea647fe",
@@ -51,7 +51,7 @@
     "src/ServiceWorkbench/DeclineMethods.php": "871c5802dbad87d4c80d45e2be14c39d4a74863e0c5fc1051040f80664f0767d",
     "src/ServiceWorkbench/DeclinePdfSections.php": "6cbee0e0864ae53d918ad6feee040bd97e93b0d3d295f0fb6087bc99b05eba20",
     "src/ServiceWorkbench/DeclineRecommendations.php": "ba63953398f0a75e761c62acbaa809c721432e57bb1d001b4b75754274dfe614",
-    "src/ServiceWorkbench/Executor.php": "287fb40b60ea6e284fc62b5da9fe417932fec82de67cd4cfe51c31882f8665a3",
+    "src/ServiceWorkbench/Executor.php": "e25d79b0aea25ebdf932b803e642fb36c629301b75b9c075c80049d7d9116904",
     "src/ServiceWorkbench/FormSchemas.php": "2cfffe881fb14a7d663f29e7949a7e9eede976863850b9003b21e933eb7f123e",
     "src/ServiceWorkbench/GroqExecutionPresentation.php": "e2b75e71e638b834918ae9f07fe3139bb98e6158dc49d1af5907fc9254e6ef48",
     "src/ServiceWorkbench/GrowthPresentation.php": "ca6a104b6edaf9a20249a32b54caf19f0eddc29960093a12fc95d6b87afc5a47",
@@ -62,7 +62,7 @@
     "src/ServiceWorkbench/NativeImport.php": "c4d98535b7d82f2e6f8e4d43726e6032fc57d9b698b4e818ed0634024b3a57b3",
     "src/ServiceWorkbench/Pdf.php": "67fae2907d951a809422fd52b4baa9e210e8198af9c37c72773e021cb13e0b62",
     "src/ServiceWorkbench/PdfBudget.php": "a51fa4bcc4393ddce724761a69a16ab5859b363993bf318aab21457958286cfe",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "6bba3e2a2be373dc48f549211b558e4a5f3b671e106bf905ff69315fe27cf20f",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "7b8ec7c3e15c8d27e7a6a7f88fd0883bc90535e6da929a4db8c669a2de294faf",
     "src/ServiceWorkbench/PdfPagination.php": "6d0da8477cf2d3004a733654b453764b95c122d5e9a76f9af0d8b652da43763c",
     "src/ServiceWorkbench/PdfText.php": "10f7526e78dece5e16b4094001f84ea94ebd1477ee38ccda2eaa3966e3517a7b",
     "src/ServiceWorkbench/PdfUnicodeFont.php": "19f0bc91648bf185bb4d7522eb6022aa05763eae4af47250da276d7ca2bb2bbc",
@@ -150,7 +150,8 @@
     "verification/nav-20261218/review.json": "418ec1c05de0c9acc37155c16fb68a0227049fe568e844ed77e85a43e5169774",
     "verification/cluster-20261219/review.json": "3342826ac769d775bbd79e956f6876e4e59e4af9ec78bf71c2a5b56cdb7ce25a",
     "verification/shop-20261219/review.json": "5742f9996f36701a8387385f4163bbbf277a1346c31ad42d1ecd51d7a9c9a54a",
-    "verification/flows-20261219/review.json": "70176f2462eea66b3f34121cb499b764c1a1e0ec7989a96e407201f5ab820264"
+    "verification/flows-20261219/review.json": "70176f2462eea66b3f34121cb499b764c1a1e0ec7989a96e407201f5ab820264",
+    "verification/eight-20261219/review.json": "c40b414dc4c81d81465c81cfa8cb64cea3d4e0643f2b5bb0279d0cf60b43e8b0"
   },
   "gates": {
     "invalid_empty_boundary": {

@@ -1,0 +1,16 @@
+{
+    "html": "<p>Unrelated</p>",
+    "topic_map": [
+        {
+            "url": "https://example.org/page",
+            "topic": "one",
+            "hub": false
+        },
+        {
+            "url": "https://example.org/a",
+            "topic": "two",
+            "hub": false,
+            "links": []
+        }
+    ]
+}
