@@ -402,7 +402,7 @@
 | G16 | Citation Potential | 100 % | 100 % | 0 | 0 % | [4/4](../verification/access-20261219/acceptance.md) · Учитываются явно указанные источники. Обычная внешняя ссылка не считается цитатой. |
 | G17 | Topical Authority | 0 % | 25 % | +25 | 75 % | [1/4](../verification/full-acceptance/factor/G17.json) · [Определение](factor-specs/G.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
 | G18 | Information Freshness | 100 % | 100 % | 0 | 0 % | [4/4](../verification/access-20261219/acceptance.md) · Проверены календарь, часовые пояса, конфликты дат и порядок публикации и правок. |
-| G19 | AI Referral Traffic | 0 % | 25 % | +25 | 75 % | [1/4](../verification/full-acceptance/factor/G19.json) · [Определение](factor-specs/G.md) · Сверить источник и канал с выгрузкой GA4, исключить рекламу и похожие домены.
+| G19 | AI Referral Traffic | 0 % | 25 % | +25 | 75 % | [1/4](../verification/full-acceptance/factor/G19.json) · [Определение](factor-specs/G.md) · Сверить источник и канал с выгрузкой GA4, исключить рекламу и похожие домены. |
 | G22 | Prompt Coverage | 0 % | 25 % | +25 | 75 % | [1/4](../verification/full-acceptance/factor/G22.json) · [Определение](factor-specs/G.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
 | G23 | Competitor AI Share | 0 % | 25 % | +25 | 75 % | [1/4](../verification/full-acceptance/factor/G23.json) · [Определение](factor-specs/G.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
 | G24 | AI Brand Visibility | 0 % | 25 % | +25 | 75 % | [1/4](../verification/full-acceptance/factor/G24.json) · [Определение](factor-specs/G.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
@@ -418,7 +418,7 @@
 | H04 | Above-the-Fold Content | 0 % | 25 % | +25 | 75 % | [1/4](../verification/full-acceptance/factor/H04.json) · [Определение](factor-specs/H.md) · Проверить определение события, нулевой трафик и повтор одного события. |
 | H05 | Form Friction | 100 % | 100 % | 0 | 0 % | [4/4](../verification/formsgeo-20261219/acceptance.md) · Обязательные поля без подписи. Отказы пользователей по HTML не измеряются. |
 | H06 | Trust Signals | 0 % | 0 % | 0 | 100 % | 0/4 · Проверить определение события, нулевой трафик и повтор одного события. |
-| H07 | Pricing Clarity | 0 % | 25 % | +25 | 75 % | [1/4](../verification/full-acceptance/factor/H07.json) · [Определение](factor-specs/H.md) · Сверить цену с составом платежа, налогами и обязательными комиссиями.
+| H07 | Pricing Clarity | 0 % | 25 % | +25 | 75 % | [1/4](../verification/full-acceptance/factor/H07.json) · [Определение](factor-specs/H.md) · Сверить цену с составом платежа, налогами и обязательными комиссиями. |
 | H08 | Mobile Conversion | 0 % | 25 % | +25 | 75 % | [1/4](../verification/full-acceptance/factor/H08.json) · [Определение](factor-specs/H.md) · Проверить определение события, нулевой трафик и повтор одного события. |
 | H09 | Checkout UX | 0 % | 0 % | 0 | 100 % | 0/4 · Проверить определение события, нулевой трафик и повтор одного события. |
 | H10 | Contact Accessibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/focus-20261219/acceptance.md) · Выявляются скрытые, безымянные и исключённые из порядка обхода контактные ссылки. Требуется ручная проверка доступности сайта. |
