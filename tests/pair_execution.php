@@ -23,6 +23,8 @@ function runPairProcess(array $options,int $expected):array {
 }
 
 $r=runPairProcess([],0);
+foreach(["O01.B"=>"SAMPLE_SCOPE_MISMATCH","O02.B"=>"sessions_required","O14.B"=>"SOURCE_CONTEXT_INCOMPLETE_OR_SAMPLED"] as $key=>$reason)
+    requirePair($r["cases"][$key]["application"]["evidence"]===$reason,"$key rejection reason");
 foreach(PAIR_COMPONENTS as $id=>$source)foreach(["A","B"] as $side){
     $a=$r["cases"]["$id.$side"]["application"];
     requirePair($a["status"]==="PASS"&&$a["source"]===$source,"$id.$side component");

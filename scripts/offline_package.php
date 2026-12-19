@@ -23,6 +23,7 @@ echo "LOCAL ONLY $sha logs $dir\n";
 $jobs=[];
 foreach(['tests/check_offline_plan.php','tests/recheck_acceptance.php','tests/locale_inventory.php','tests/local_language.php',
  'verification/easy-20261219/mail.php','tests/factor_pairs.php','tests/eight33.php','tests/store_exports_local.php',
+ 'tests/comparison_windows.php','tests/pilot_window_boundary.php',
  'tests/backlink_chain.php','tests/test_blog.php','tests/blog_seo_20261112.php','tests/blog_workbook.php',
  'scripts/blog_readiness.php','scripts/verify_launch_report.php'] as $path){
     $args=$path==='scripts/blog_readiness.php'?['--strict']:[];

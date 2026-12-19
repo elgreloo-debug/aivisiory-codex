@@ -3,9 +3,11 @@ declare(strict_types=1);
 use AIVisiory\Growth\OpportunityEngine;
 use AIVisiory\Seo\StoreExportPreflight;
 use AIVisiory\ServiceWorkbench\{Analyses,Analytics,DatasetComparison,Executor};
+require_once __DIR__."/windows.php";
 
 // Exercise existing application components only. This does not certify a factor.
 const PAIR_COMPONENTS=[
+    "O01"=>"GSC property scope","O02"=>"GA4 sessions and timezone","O14"=>"Historical windows",
     'P03'=>'GA4 session rate','H20'=>'GA4 session rate','H26'=>'GA4 session rate',
     'O18'=>'GA4 missing values','J13'=>'Backlink domains','O05'=>'Backlink target',
     'J19'=>'GSC ranking opportunity','K18'=>'GSC CTR opportunity',
@@ -68,6 +70,7 @@ function pairExportBoundary(string $id,array $args):array {
 }
 
 function pairComponentValue(string $id,array $args):array {
+    if(in_array($id,["O01","O02","O14"],true))return pairSourceScope($id,$args);
     $url='https://example.org/page';
     if(in_array($id,['O15','O16'],true))return pairExportBoundary($id,$args);
     if(in_array($id,['K15','K16'],true))return pairChange($id,$args);

@@ -1,0 +1,9 @@
+diff --git a/src/ServiceWorkbench/Executor.php b/src/ServiceWorkbench/Executor.php
+index 0d3ec180..089833f5 100644
+--- a/src/ServiceWorkbench/Executor.php
++++ b/src/ServiceWorkbench/Executor.php
+@@ -142,3 +142,3 @@ final class Executor {
+   }else{
+-   $detail=Analyses::run($service,$data,$context);$metrics=$detail['metrics']??[];if($service==='conversion_opportunities'&&isset($metrics['converted_session_rate_interval'])){unset($metrics['converted_session_rate_interval']);/* Structured interval with a method label belongs in detail, not numeric metric provenance. */}if(isset($detail['observed_at']))$now=$detail['observed_at'];if(isset($detail['status']))$status=$detail['status'];
++   $detail=Analyses::run($service,$data,$context);$metrics=$detail['metrics']??[];if($service==='conversion_opportunities'){unset($metrics['converted_session_rate_interval']);/* Structured interval with a method label belongs in detail, not numeric metric provenance. */}if(isset($detail['observed_at']))$now=$detail['observed_at'];if(isset($detail['status']))$status=$detail['status'];
+    if((isset($detail['links'])&&$detail['links']===[]&&!($service==='backlinks'&&(array_key_exists('link_history',$data)||array_key_exists('publications',$data))))||(isset($detail['metrics']['orders'])&&$detail['metrics']['orders']===0)||(isset($detail['rows'])&&$detail['rows']===[])||(isset($detail['observations'])&&$detail['observations']===[])||(isset($detail['keywords'])&&$detail['keywords']===[])){$status='NEEDS_DATA';foreach($metrics as $k=>$v)$metrics[$k]=null;$detail['reason']='No source observations were provided; global zero metrics are not established.';}
