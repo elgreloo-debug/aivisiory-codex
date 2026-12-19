@@ -64,6 +64,12 @@ final class PdfEvidenceLabels {
 
    'snapshots'=>['Browser snapshots','Снимки браузера','Знімки браузера'],
    'capture_issues'=>['Items to review','Замечания','Зауваження'],
+   'request_samples'=>['Requests with Googlebot user agent','Запросы с именем Googlebot','Запити з іменем Googlebot'],
+   'request_timeouts'=>['Timeouts','Тайм-ауты','Тайм-аути'],
+   'http_failures'=>['HTTP 4xx and 5xx','Ответы HTTP 4xx и 5xx','Відповіді HTTP 4xx і 5xx'],
+   'last_http_status'=>['Last HTTP status','Последний код HTTP','Останній код HTTP'],
+   'status_changes'=>['Response changes','Смены результата','Зміни результату'],
+   'server_failures'=>['HTTP 408, 429 or 5xx','Ответы HTTP 408, 429 или 5xx','Відповіді HTTP 408, 429 або 5xx'],
    'response_code'=>['HTTP response','Ответ HTTP','Відповідь HTTP'],
    'robots_denial'=>['Crawl blocked','Обход запрещён','Обхід заборонено'],
    'meta_denial'=>['Indexing blocked in HTML','Запрет индексации в HTML','Заборона індексації в HTML'],

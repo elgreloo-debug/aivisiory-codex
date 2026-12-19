@@ -8,7 +8,7 @@ require_once __DIR__.'/RobotsMetaPolicy.php';
 
 /** Compare bounded observations. Never execute client HTML or fetch a URL here. */
 final class PageCapture {
- public const VERSION='page-capture-20261219';
+ public const VERSION='page-capture-series-20261219';
  private static function check(bool $ok):void {
   if(!$ok)throw new \InvalidArgumentException('INVALID_HTML_INPUT');
  }
@@ -68,7 +68,7 @@ final class PageCapture {
  }
  public static function analyze(string $url,array $data,array $http,string $lang):array {
   $capture=$data['page_capture'];
-  self::check(is_array($capture)&&!array_diff(array_keys($capture),['url','robots','desktop','mobile','disabled'])&&($capture['url']??null)===$url);
+  self::check(is_array($capture)&&!array_diff(array_keys($capture),['url','robots','observations','desktop','mobile','disabled'])&&($capture['url']??null)===$url);
   $raw=self::snapshot($data['html'],$url);
   $views=[];
   foreach(['desktop','mobile','disabled'] as $view){
@@ -117,6 +117,32 @@ final class PageCapture {
    'mobile_links_lost'=>count(array_diff_key($desktop['links'],$mobile['links'])),'mobile_content_change'=>(int)($desktop['text']!==$mobile['text']||$desktop['h']!==$mobile['h']),
    'mobile_metadata'=>(int)($desktop['title']!==$mobile['title']||$desktop['canonical']!==$mobile['canonical']||$desktop['noindex']!==$mobile['noindex'])];
   $emit('A16',$phone?array_sum($phone):null,$phone);
+  if(array_key_exists('observations',$capture)){
+   $series=$capture['observations'];
+   self::check(is_array($series)&&array_is_list($series)&&count($series)<=100);
+   $previous=null;$last=null;$changes=$errors=$timeouts=$denials=0;
+   foreach($series as $row){
+    self::check(is_array($row)&&!array_diff(array_keys($row),['url','at','status'])&&($row['url']??null)===$url&&is_string($row['at']??null)&&preg_match('~^[1-9][0-9]{3}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$~D',$row['at']));
+    $at=$row['at'];
+    $date=\DateTimeImmutable::createFromFormat('!Y-m-d\TH:i:s\Z',$at,new \DateTimeZone('UTC'));
+    self::check($date&&$date->format('Y-m-d\TH:i:s\Z')===$at&&($previous===null||$previous<$at));
+    $code=$row['status']??null;
+    self::check($code==='timeout'||(is_int($code)&&$code>=200&&$code<=599));
+    if($last!==null&&$code!==$last)$changes++;
+    if($code==='timeout')$timeouts++;
+    elseif($code>=500||in_array($code,[408,429],true))$errors++;
+    if($code!=='timeout'&&$code>=400)$denials++;
+    $last=$code;$previous=$at;
+   }
+   $n=count($series);
+   $facts=['request_samples'=>$n,'request_timeouts'=>$timeouts];
+   // Supplied GETs using a Googlebot user agent do not establish crawler identity.
+   $concerns=($policy??0)+$denials+$timeouts;
+   $emit('A17',$concerns?:($policy===0&&$n&&$last===200&&!$changes?0:null),
+    $facts+['robots_denial'=>$policy,'http_failures'=>$denials,'last_http_status'=>is_int($last)?$last:null]);
+   $emit('A25',$n<2?null:$changes+$errors+$timeouts,
+    $facts+['status_changes'=>$changes,'server_failures'=>$errors]);
+  }
   return $out;
  }
 }

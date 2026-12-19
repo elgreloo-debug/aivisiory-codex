@@ -120,6 +120,7 @@ final class PageElements {
   require_once __DIR__.'/../ServiceWorkbench/PdfEvidenceLabels.php';
   $all=\AIVisiory\ServiceWorkbench\PdfEvidenceLabels::labels($lang);
   return array_intersect_key($all,array_flip([
+   'request_samples','request_timeouts','http_failures','last_http_status','status_changes','server_failures',
    'snapshots','capture_issues','response_code','robots_denial','meta_denial','header_denial','canonical_difference','mixed_resources','insecure_forms','unparsed_resources','changed_title','changed_h','changed_text','changed_links','changed_canonical','changed_noindex','script_text_change','script_links','empty_render','script_metadata','viewport_missing','mobile_overflow','mobile_links_lost','mobile_content_change','mobile_metadata',
    'trail_candidates','trail_levels','trail_issues','menu_entries','menu_depth','menu_issues','pager_directions','pager_issues',
    'locale_pages','missing_snapshots','flagged_languages','alternate_errors','outside_cluster','return_errors','canonical_errors','translation_canonical_errors','nodes','invalid_values','missing_advisory_fields','profile_issues',
@@ -155,6 +156,10 @@ final class PageElements {
    'capture_limit'=>['Supplied snapshots only. Differences need review. Actual indexing and site security are unverified.','Проверены переданные снимки. Расхождения требуют оценки. Индексация в поиске и безопасность сайта не подтверждены.','Перевірено надані знімки. Розбіжності потребують оцінки. Індексацію в пошуку й безпеку сайту не підтверджено.'][$i],
 
    'name_A02'=>['Indexability','Индексируемость','Індексованість'][$i],
+   'name_A17'=>['Googlebot access signals','Признаки доступности для Googlebot','Ознаки доступності для Googlebot'][$i],
+   'name_A25'=>['HTTP response stability','Стабильность HTTP-ответов','Стабільність HTTP-відповідей'][$i],
+   'A17'=>['Check Googlebot rules and supplied responses. Follow redirects to the final page. A user agent does not prove a real Google crawl.','Сверьте правила Googlebot и ответы сервера. Проверьте конечный адрес перенаправлений. Имя робота в запросе не подтверждает обход Google.','Звірте правила Googlebot і відповіді сервера. Перевірте кінцеву адресу переспрямувань. Ім’я робота в запиті не підтверджує обхід Google.'][$i],
+   'A25'=>['Compare at least two requests. Review status changes, timeouts and server errors separately. A constant code can still be an error.','Сравните не менее двух запросов. Проверьте смены статуса, тайм-ауты и ошибки сервера отдельно. Постоянный код тоже может быть ошибкой.','Порівняйте щонайменше два запити. Перевірте зміни статусу, тайм-аути й помилки сервера окремо. Сталий код також може бути помилкою.'][$i],
    'name_A15'=>['JavaScript rendering','Отображение с JavaScript','Відображення з JavaScript'][$i],
    'name_A16'=>['Mobile rendering','Мобильная версия','Мобільна версія'][$i],
    'name_A20'=>['Soft 404','Признаки ложного ответа 404','Ознаки хибної відповіді 404'][$i],
