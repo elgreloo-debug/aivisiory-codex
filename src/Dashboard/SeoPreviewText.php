@@ -6,7 +6,7 @@ final class SeoPreviewText
 {
     public static function copy(string $locale): array
     {
-        $column = match ($locale) { 'en'=>1, 'uk'=>2, default=>0 };
+        $column = match ($locale) { 'en'=>1, 'uk','ua'=>2, default=>0 };
         // Russian, English, Ukrainian. Only fixed UI text, never report data.
         $labels = [
             'result' => ["Результат проверки", "Check result", "Результат перевірки"],

@@ -20,6 +20,7 @@ foreach(glob(__DIR__.'/../src/*/*Text.php') as $file){
         $id=basename($file,'.php').'::'.$m->name;
         $maps=[];
         foreach(['en','ru','uk'] as $lang)$maps[$lang]=flattenLabels($m->invoke(null,$lang));
+        if(flattenLabels($m->invoke(null,"ua"))!==$maps["uk"])$issues[]="$id ua differs from uk";
         $keys=array_unique(array_merge(...array_values(array_map('array_keys',$maps))));
         $inventory[$id]=count($keys);
         foreach($keys as $key)foreach($maps as $lang=>$labels){
