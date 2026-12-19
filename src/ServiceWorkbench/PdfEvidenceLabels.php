@@ -32,6 +32,16 @@ final class PdfEvidenceLabels {
  }
 
  private const FIELDS=[
+  'reference_rows'=>['Reference rows','Строк для сверки','Рядків для звірки'],
+  'seller_conflicts'=>['Conflicting seller pages','Расхождения по продавцу','Розбіжності щодо продавця'],
+  'unknown_pairs'=>['Unknown pairs','Неизвестные пары','Невідомі пари'],
+  'model_conflicts'=>['Incompatible pairs','Несовместимые пары','Несумісні пари'],
+  'topic_count'=>['Topics compared','Тем для сравнения','Тем для порівняння'],
+  'hub_errors'=>['Missing or multiple hubs','Нет одного центра','Немає одного центру'],
+  'unreachable_pages'=>['Unreachable pages','Недостижимые страницы','Недосяжні сторінки'],
+  'missing_hub_links'=>['Missing direct links','Нет прямых ссылок','Немає прямих посилань'],
+  'provider_verified'=>['Provider verified','Источник подтверждён поставщиком','Джерело підтверджене постачальником'],
+  'topic_map_sha256'=>['Topic map hash','Отпечаток карты тем','Відбиток карти тем'],
   'journey_records'=>['Imported steps','Шагов из журнала','Кроків із журналу'],
   'rejection_errors'=>['Incorrect rejection','Ошибка при отказе','Помилка під час відмови'],
   'delivery_errors'=>['Delivery errors','Ошибки получения заявки','Помилки отримання заявки'],

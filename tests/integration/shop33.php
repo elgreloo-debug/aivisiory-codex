@@ -11,7 +11,8 @@ $db=$f->db;
 try{
     require_once __DIR__."/../support/StoreFlow33.php";
     require_once __DIR__."/../support/StoreReceipt33.php";
-    $cases=shop33()+storeFlow33();
+    require_once __DIR__."/../support/Eight33.php";
+    $cases=shop33()+storeFlow33()+eight33((int)$f->projects[0]);
     $cases["flow_after"]=storeReceipt33($db,$cases["flow_after"]);
     putenv("SHOP33=".json_encode($cases,JSON_THROW_ON_ERROR));
     $db->prepare("UPDATE projects SET hostname=? WHERE id=? AND tenant_id=?")->execute(["example.org",$f->projects[0],$f->tenant]);

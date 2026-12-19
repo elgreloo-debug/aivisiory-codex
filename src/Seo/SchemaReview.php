@@ -4,8 +4,9 @@ namespace AIVisiory\Seo;
 use AIVisiory\Audit\SchemaAudit;
 require_once __DIR__.'/StoreJourney.php';
 
+require_once __DIR__.'/StoreReferences.php';
 final class SchemaReview {
- public const VERSION='schema-review-20261219-journeys';
+ public const VERSION='schema-review-20261219-references';
  public const EXTRA=[
   'Service'=>['name','provider'],'WebPage'=>['name','url'],'CollectionPage'=>['name','url'],
   'ItemList'=>['itemListElement'],'ProductGroup'=>['name','hasVariant','variesBy'],
@@ -44,6 +45,8 @@ final class SchemaReview {
     if(!is_array($v)||!array_is_list($v)||!$v||count($v)>10)$reject();
     foreach($v as $t)if(!is_string($t)||!isset(self::EXTRA[$t]))$reject();
     if(count(array_unique($v))!==count($v))$reject();
+   }elseif(in_array($key,['seller_pages','compatibility','exports'],true)){
+    if(!is_array($v)||!$v)$reject();
    }elseif($key==='journeys'){
     StoreJourney::validate($r);
    }elseif($key==='store'){
@@ -62,7 +65,7 @@ final class SchemaReview {
   if(isset($r['feed_sku'])&&(!preg_match('/^[A-Z]{3}$/D',$r['feed_currency'])||!self::price($r['feed_price'])))$reject();
   if(isset($r['stock_sku'])&&!self::available($r['stock_status']))$reject();
  }
- public static function apply(array &$out,array $canonical,array $data,string $lang):void {
+ public static function apply(array &$out,array $canonical,array $data,string $lang,string $url,int $project):void {
   if(array_key_exists('schema_review',$data))self::validate($data['schema_review']);
   $r=$data['schema_review']??[];
   $doc=new \DOMDocument();
@@ -77,13 +80,15 @@ final class SchemaReview {
   foreach(iterator_to_array($xp->query('//script|//style|//template|//noscript|//*[@hidden or @aria-hidden="true"]')) as $n)$n->parentNode?->removeChild($n);
   $body=self::text(implode(' ',array_map(fn($n)=>$n->textContent,iterator_to_array($xp->query('//body//text()')))));
   $texts=PageElements::texts($lang);
-  $emit=static function($id,?int $errors,int $count,array $more=[])use(&$out,$canonical,$texts,$data,$r){
+  $exports=isset($r['exports'])?StoreReferences::exports($r['exports'],$r,$project):[];
+  $emit=static function($id,?int $errors,int $count,array $more=[])use(&$out,$canonical,$texts,$data,$r,$exports){
+   $more+=($exports[$id]??[]);
    $factor=$canonical[$id];
    $hasLog=($more['journey_records']??0)>0;
    if($hasLog){
     $errors+=array_sum($more)-$more['journey_records'];
    }
-   $factor['source']=$hasLog||in_array($id,['M11','M18','M22'],true)&&$errors!==null?'USER_IMPORTED_DATA':'HTML_ONLY';
+   $factor['source']=$hasLog||isset($more['reference_rows'])||in_array($id,['M11','M18','M22'],true)&&$errors!==null?'USER_IMPORTED_DATA':'HTML_ONLY';
    $factor['status']=$errors===null?'NOT_MEASURED':($errors?'NEEDS_REVIEW':'OBSERVED');
    $factor['evidence']=['measurement_version'=>PageElements::VERSION,'review_version'=>self::VERSION,
     'html_sha256'=>hash('sha256',$data['html']),'review_sha256'=>hash('sha256',json_encode($r,JSON_THROW_ON_ERROR)),
@@ -126,7 +131,7 @@ final class SchemaReview {
   $emit('A24',$count,$compared,[
    'invalid_blocks'=>$syntax['evidence']['invalid_blocks'],'invalid_type_values'=>$syntax['evidence']['invalid_type_values'],
    'bad_profiles'=>$bad,'label_conflicts'=>$miss,'unprofiled_types'=>count($unknown)]);
-  if(isset($r["store"])||isset($groups["Product"])||isset($groups["ProductGroup"])||isset($groups["Offer"]))self::store($xp,$valid?$groups:[],$body,$r,$emit);
+  if(isset($r["store"])||isset($groups["Product"])||isset($groups["ProductGroup"])||isset($groups["Offer"]))self::store($xp,$valid?$groups:[],$body,$r,$emit,$url);
  }
  private static function price(mixed $p):bool {
   return (is_int($p)||is_float($p)||is_string($p))&&preg_match('/^\d{1,15}(?:\.\d{1,6})?$/D',(string)$p);
@@ -138,7 +143,7 @@ final class SchemaReview {
  private static function available(mixed $s):bool {
   return is_string($s)&&preg_match('~^(?:https?://schema\.org/)?(?:InStock|OutOfStock|PreOrder|BackOrder|Discontinued|InStoreOnly|LimitedAvailability|OnlineOnly|PreSale|SoldOut|Reserved|MadeToOrder)$~D',$s);
  }
- private static function store(\DOMXPath $xp,array $groups,string $body,array $r,callable $emit):void {
+ private static function store(\DOMXPath $xp,array $groups,string $body,array $r,callable $emit,string $url):void {
   $products=$groups['Product']??[];
   $n=count($products);
   $title=self::text($xp->evaluate('string(//title)'));
@@ -183,7 +188,13 @@ final class SchemaReview {
   foreach([1,2,3,4,5,6,7,15,16,19] as $i){
    $count=in_array($i,[4,5,15,16],true)?count($offers):$n;
    $known=$count&&(!in_array($i,[1,2],true)||($bounded&&$body!==''&&$n===1));
-   $emit(sprintf('M%02d',$i),$known?$bad[$i]:null,$known?$count:0);
+   $more=[];
+   if($i===19&&isset($r['compatibility'])){
+    $more=StoreReferences::models($r['compatibility'],$products);
+    $bad[$i]+=$more['model_conflicts'];
+    if($more['unknown_pairs']&&!$bad[$i])$known=false;
+   }
+   $emit(sprintf('M%02d',$i),$known?$bad[$i]:null,$known?$count:0,$more);
   }
   $categories=$groups['ItemList']??[];
   $items=$categories[0]['itemListElement']??[];
@@ -218,7 +229,9 @@ final class SchemaReview {
   $orgs=$groups['Organization']??[];
   $orgBound=count($orgs)*strlen($body)<=4000000;
   if($orgBound)foreach($orgs as $org)if(!$match($org['name']??null)||!filter_var(is_string($org['email']??null)?$org['email']:'',FILTER_VALIDATE_EMAIL)||!$match($org['email']))$bad[17]++;
-  $emit('M17',$orgBound&&$orgs?$bad[17]:null,count($orgs));
+  $seller=isset($r['seller_pages'])?StoreReferences::sellers($r['seller_pages'],$orgs,$url):[];
+  $known=$orgBound&&$orgs&&(!$seller||count($orgs)===1);
+  $emit('M17',$known?$bad[17]+($seller['seller_conflicts']??0):null,count($orgs),$seller);
   foreach(['catalog'=>'M20','checkout'=>'M21'] as $key=>$id)
    $emit($id,isset($r[$key])?(int)!isset($links[$r[$key]]):null,count($links),StoreJourney::compare($key,$r,$skus));
   $flow=$r['funnel']??null;$losses=[];

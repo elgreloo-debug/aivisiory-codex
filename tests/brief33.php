@@ -74,5 +74,8 @@ ok7($checks['E11']['status']==='NOT_MEASURED'&&$checks['E15']['status']==='NOT_M
 $plain=$cases['brief_after'];
 unset($plain['target_titles'][0]['approved_labels']);
 $checks=array_column($run($plain)['checks'],null,'code');
+ok7($checks['E09']['status']==='OBSERVED','single dictionary synonym');
+$plain['target_titles'][0]['title']='Транспортное средство';
+$checks=array_column($run($plain)['checks'],null,'code');
 ok7($checks['E09']['status']==='NEEDS_REVIEW','synonym requires confirmation');
 echo "PASS duplicate anchors, headings, questions and paragraphs, unresolved edge and unconfirmed synonym\n";

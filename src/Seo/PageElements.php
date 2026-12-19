@@ -8,6 +8,7 @@ require_once __DIR__.'/PageBrief.php';
 require_once __DIR__.'/../Audit/SchemaAudit.php';
 require_once __DIR__.'/LocaleCluster.php';
 require_once __DIR__.'/NavigationEvidence.php';
+require_once __DIR__.'/TopicMap.php';
 final class PageElements {
  public const VERSION='page-elements-20261218';
  private static function words(string $s):array {
@@ -36,7 +37,7 @@ final class PageElements {
   $out=[];
   $add=static function(string $id,?bool $flag,array $facts)use(&$out,$basis,$texts){
    $status=$flag===null?'NOT_MEASURED':($flag?'NEEDS_REVIEW':'OBSERVED');
-   $out[]=['code'=>$id,'status'=>$status,'source'=>'HTML_ONLY','severity'=>'low','evidence'=>$basis+$facts,
+   $out[]=['code'=>$id,'status'=>$status,'source'=>isset($facts['topic_map_sha256'])?'USER_IMPORTED_DATA':'HTML_ONLY','severity'=>'low','evidence'=>$basis+$facts,
     'recommendation'=>$texts[$id],'limitation'=>$texts['limit']];
   };
   if($service==='images'){
@@ -87,7 +88,7 @@ final class PageElements {
    try{$target=Url::resolve($base,$ref);}catch(\InvalidArgumentException){$invalid++;continue;}
    if(Url::origin($target)!==$origin){$outside++;continue;}
    $inside++;$seen[$target]=true;
-   if(isset($data["page_review"])&&!$xp->evaluate("boolean(ancestor-or-self::*[@hidden or self::noscript])",$link))$visible[$target]=true;
+   if((isset($data["page_review"])||isset($data["topic_map"]))&&!$xp->evaluate("boolean(ancestor-or-self::*[@hidden or @aria-hidden='true' or self::noscript])",$link))$visible[$target]=true;
    $label=self::linkText($link);$words=self::words($label);
    if(!$words)$empty++;
    elseif(in_array(implode(' ',$words),['click here','read more','learn more','here','more','подробнее','читать далее','здесь','детальніше','читати далі'],true))$generic++;
@@ -95,9 +96,9 @@ final class PageElements {
     $compared++;
     $titleWords=self::words($titles[$target]);
     if(array_intersect($words,$titleWords))$matched++;
-    $meaningful=array_diff($words,$stop);
-    if(isset($approved[$target][Input::key($label)]))$confirmed++;
-    elseif(isset($approved[$target])||!$meaningful||array_diff($meaningful,$titleWords))$review++;
+    $allowed=isset($approved[$target][Input::key($label)]);
+    if(TopicMap::review($words,$titleWords,$stop,$allowed,isset($approved[$target])))$review++;
+    elseif($allowed)$confirmed++;
    }
    if($xp->evaluate('boolean(ancestor::p and (ancestor::article or ancestor::main) and not(ancestor::nav or ancestor::footer or ancestor::header or ancestor::aside))',$link))$context++;
   }
@@ -105,6 +106,7 @@ final class PageElements {
   $common=['internal_count'=>$inside,'unresolved_hrefs'=>$invalid];
   $add('B16',$inside?($empty+$generic)>0:null,$common+['blank_anchors'=>$empty,'generic_count'=>$generic]);
   $add('B17',$invalid&&!$outside?null:false,['external_count'=>$outside,'unresolved_hrefs'=>$invalid]);
+  if(array_key_exists("topic_map",$data))TopicMap::analyze($url,$data["topic_map"],$visible,$add);
   $extra=$compared?['approved_matches'=>$confirmed,'review_anchors'=>$review]:[];
   $add('E09',$compared?$review>0:null,$common+$extra+['compared_anchors'=>$compared,'common_word_count'=>$matched,'title_input_sha256'=>hash('sha256',json_encode($approved?[$titles,$approved]:$titles,JSON_THROW_ON_ERROR))]);
   $add('E14',$inside?false:null,$common+['in_body_paragraphs'=>$context]);
@@ -120,6 +122,7 @@ final class PageElements {
   return array_intersect_key($all,array_flip([
    'trail_candidates','trail_levels','trail_issues','menu_entries','menu_depth','menu_issues','pager_directions','pager_issues',
    'locale_pages','missing_snapshots','flagged_languages','alternate_errors','outside_cluster','return_errors','canonical_errors','translation_canonical_errors','nodes','invalid_values','missing_advisory_fields','profile_issues',
+   'reference_rows','seller_conflicts','unknown_pairs','model_conflicts','topic_count','hub_errors','unreachable_pages','missing_hub_links',
    'journey_records','rejection_errors','delivery_errors','retry_errors','binding_errors','payload_errors','path_errors',
    'checked_items','review_errors','absent_types','unprofiled_types','bad_profiles','label_conflicts','cart_loss','checkout_loss','order_loss',
    'image_count','missing_alt_attribute','empty_alt_count','names_checked','opaque_names',
@@ -161,9 +164,9 @@ final class PageElements {
   'M14'=>['Check the lead form, rejected attempt, delivery and retry for duplicates.','Проверьте форму, отказ, получение заявки и повторы без дублей.','Перевірте форму, відмову, отримання заявки й повтори без дублів.'][$i],
   'M15'=>['Check the shipping country, rate and currency against each offer.','Проверьте страну, стоимость и валюту доставки для каждого предложения.','Перевірте країну, вартість і валюту доставки для кожної пропозиції.'][$i],
   'M16'=>['Check return policy and warranty URLs on each offer.','Проверьте адреса условий возврата и гарантии в каждом предложении.','Перевірте адреси умов повернення й гарантії в кожній пропозиції.'][$i],
-  'M17'=>['Match the organization name and contact email to the page.','Сверьте название компании и контактную почту с текстом страницы.','Звірте назву компанії та контактну пошту з текстом сторінки.'][$i],
+  'M17'=>['Compare seller names and email across the page, contacts and terms.','Сверьте название и почту продавца в карточке, контактах и условиях.','Звірте назву й пошту продавця в картці, контактах та умовах.'][$i],
   'M18'=>['Compare the availability of one SKU offer to the supplied stock record.','Сверьте доступность одного предложения артикула с данными склада.','Звірте доступність однієї пропозиції артикула з даними складу.'][$i],
-  'M19'=>['Check compatible product codes. Exclude the accessory itself.','Проверьте артикулы совместимых товаров. Исключите сам аксессуар.','Перевірте артикули сумісних товарів. Виключіть сам аксесуар.'][$i],
+  'M19'=>['Check accessory and model codes against the manufacturer list. Verify unknown pairs separately.','Сверьте артикулы аксессуара и модели с таблицей производителя. Отдельно проверьте неизвестные пары.','Звірте артикули аксесуара й моделі з таблицею виробника. Окремо перевірте невідомі пари.'][$i],
   'M20'=>['Check the catalog link, page responses and product SKU.','Сверьте ссылку каталога, ответы страниц и артикул карточки.','Звірте посилання каталогу, відповіді сторінок та артикул картки.'][$i],
   'M21'=>['Check the checkout link, response and selected SKU.','Проверьте ссылку оформления, ответ и сохранение артикула.','Перевірте посилання оформлення, відповідь і збереження артикула.'][$i],
   'M22'=>['Compare views, carts, checkouts and purchases for one cohort. Investigate losses.','Сверьте просмотры, корзины, оформления и покупки одной группы. Изучите потери.','Звірте перегляди, кошики, оформлення й покупки однієї групи. Дослідіть втрати.'][$i],
@@ -191,6 +194,8 @@ final class PageElements {
    'B17'=>['Check external references against the original sources. Counts do not establish reliability or availability.',
     'Сверьте внешние ссылки с первоисточниками. Число ссылок не подтверждает достоверность и доступность.',
     'Звірте зовнішні посилання з першоджерелами. Кількість посилань не підтверджує достовірність і доступність.'][$i],
+   'E02'=>['Check the supplied topic map. Link disconnected pages from the hub through pages of the same topic.','Сверьте карту тем. Добавьте пути от центра к недостижимым страницам внутри каждой темы.','Звірте карту тем. Додайте шляхи від центру до недосяжних сторінок у межах кожної теми.'][$i],
+   'E05'=>['Declare one hub per topic and check direct links to all member pages.','Назначьте один центр темы и проверьте прямые ссылки на все страницы этой темы.','Визначте один центр теми й перевірте прямі посилання на всі сторінки цієї теми.'][$i],
    'E09'=>['Supply the linked page titles. Check flagged labels or supply approved labels per target. Word overlap alone cannot establish relevance.',
     'Передайте заголовки целевых страниц. Проверьте отмеченные подписи или задайте допустимые варианты для каждой цели. Совпадение слов не доказывает смысловую связь.',
     'Надайте заголовки цільових сторінок. Перевірте позначені підписи або задайте допустимі варіанти для кожної цілі. Збіг слів не доводить змістовий зв’язок.'][$i],

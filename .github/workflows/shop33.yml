@@ -48,6 +48,7 @@ jobs:
           php tests/navigation33.php
           php tests/cluster33.php
           php tests/shop33.php
+          php tests/eight33.php
           php tests/diagnostic_report_v272.php
           php tests/service_calculations32.php
           npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/ui" playwright-core@1.56.1 axe-core@4.10.3
