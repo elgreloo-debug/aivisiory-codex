@@ -1,22 +1,22 @@
 {
   "object": "factor/E03",
   "reviewer": "Codex technical review of navigation markup and internal links",
-  "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+  "sha": "341b85510601456307abf63e8240fa811da230bd",
   "ci": {
-    "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+    "sha": "341b85510601456307abf63e8240fa811da230bd",
     "status": "PASS",
-    "evidence": "verification/formsgeo-20261219/review.json"
+    "evidence": "verification/access-20261219/review.json"
   },
   "sources": {
     ".github/workflows/seven33.yml": "2ccf33ec4089ef3ed4d4004dcdc82e611a929f0ed0e12e1d1bfe676d5f7ae1f1",
     "src/Seo/NavigationEvidence.php": "2e9c9c15ea51543d1cf70c45d77c15d108d87cd15060f8e2bb3a8813f8997d68",
-    "src/Seo/PageElements.php": "9e9c3e4375fd5462eb26acf98c8ab8589de4992a67f8aeed9e381a8322c21ba5",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "dde214a901610e071745402ad46d3a88f646c58121571045d6f972921dd220a0",
+    "src/Seo/PageElements.php": "744cb6c23eb868da56071800bdf5d09e7ef4d29d33b2d16b3059a12bec27b5d3",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "f2696a2aec9eb2552ac531284f7c81698b882a2caf21d06dff08c5f94799c79b",
     "tests/integration/seven33.cjs": "e9774cc81119370c6a54c1d6ee5568bd707c55a701fb3fdd6b40369d2c5c9499",
     "tests/integration/seven33.php": "c079fae555098558451258b6a1b42351fd33fa3915210fe6f1df47873a0cf3a2",
     "tests/navigation33.php": "d0ce1f3ccdcf6e2663248b5f9112619b7bf081953f60616ca37143e53674c435",
     "tests/support/Navigation33.php": "b95670c0eac86a09426c7876ff07352f3fb67b6a82c86c32deacea4d2da1e8bf",
-    "src/ServiceWorkbench/Executor.php": "e365287be8c76ace4cfaa2c051dcf66e77ee04c2ffdb60805951b4237f2a942a",
+    "src/ServiceWorkbench/Executor.php": "d4716333714edfa7e3593d5f3ba67b292cb3c7f9bd726b9a14f2cdc1c65b8498",
     "src/ServiceWorkbench/View.php": "12669583b0a8cbd8e96f67d9ba9876cab427c6fbdf410d5c7c4ab624d4e66079",
     "src/Seo/PageBrief.php": "aab9ad1df277df70532c052c7c5a81e118d9b9dc527e695417993423d93d10f6",
     "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
@@ -54,7 +54,8 @@
     "verification/resources-20261219/review.json": "34dcd0d822cf908fdfdbbfd9cc424e5382993e40e1c96c71aaa6d6cf1a7a1658",
     "verification/focus-20261219/review.json": "9b3a740c7ee53ea578c2ef9ebd648a183f2b563aba86d143e2f427876dcff4f3",
     "verification/signals-20261219/review.json": "236e683224378a209ace167f22916b519bbabc0954d5331018c7889844cea025",
-    "verification/formsgeo-20261219/review.json": "0854fbfbc68470c6f81849fbdd0ff61a744ebf72b0e9b2c79284dbf7192ce9f8"
+    "verification/formsgeo-20261219/review.json": "0854fbfbc68470c6f81849fbdd0ff61a744ebf72b0e9b2c79284dbf7192ce9f8",
+    "verification/access-20261219/review.json": "d09823f248ab03a14c5ba2b4fceec14255f4484d042528bcb89fa899262a246e"
   },
   "gates": {
     "specification": {

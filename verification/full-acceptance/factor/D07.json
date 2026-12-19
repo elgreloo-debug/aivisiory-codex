@@ -1,23 +1,23 @@
 {
   "object": "factor/D07",
   "reviewer": "Codex HTML and network log review",
-  "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+  "sha": "341b85510601456307abf63e8240fa811da230bd",
   "ci": {
-    "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+    "sha": "341b85510601456307abf63e8240fa811da230bd",
     "status": "PASS",
-    "evidence": "verification/formsgeo-20261219/review.json"
+    "evidence": "verification/access-20261219/review.json"
   },
   "sources": {
-    ".github/workflows/six33.yml": "4deb5f62e8b67e0537831779a6a866cf2acb1dbacb2fc01d7b709d8dc60aab60",
+    ".github/workflows/six33.yml": "66dc735fa5b65a90476653d5be9931e9ceb7fe8eb332a51158a18321c809997a",
     "config/service_io_contracts_v511.json": "6c047176ff7af2c4c1b7632f80ac4adf8ac8641d3dd9cc650649f66aafecc3e0",
-    "src/Seo/FactorEvidence.php": "fb5a9a9bae2d412e7d5099da5898b67dee51d2ef33e095a7a436d95ea6dc2b74",
-    "src/Seo/HtmlSignals.php": "9209fd7a3b5cc59539733741218405678c4e172dff5f7fd501d2283d97f12206",
+    "src/Seo/FactorEvidence.php": "2be09b5245929ad23dd2805534cc6cc7fe01bb8e28e3ad9021bc38b2d349a162",
+    "src/Seo/HtmlSignals.php": "0c970504467cd82a65c4dcce7b8a936cfc6e7eca9b78c127a890fe4c4a0ba720",
     "src/Seo/MarkupFactorEvidence.php": "ec30f93f420402f10dfd8b09ad28cba3f17f6cbd54f3ceeda9f43cc0365ff941",
     "src/Seo/PageCapture.php": "789f846c2014d1a4f34cd82db5f7f79d522df7b1f2c766ebe79f46b30ab4d46e",
-    "src/Seo/PageElements.php": "9e9c3e4375fd5462eb26acf98c8ab8589de4992a67f8aeed9e381a8322c21ba5",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "dde214a901610e071745402ad46d3a88f646c58121571045d6f972921dd220a0",
-    "tests/integration/pair33.cjs": "3f4b9f4ac80fc924a43ba6ef9e1145308cc157b7ccbd02ba110061a986923c06",
-    "tests/integration/pair33.php": "6a08303d5d410ee2e6ff984d34c30e201b78785bdd8921eff68159bff82a520a",
+    "src/Seo/PageElements.php": "744cb6c23eb868da56071800bdf5d09e7ef4d29d33b2d16b3059a12bec27b5d3",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "f2696a2aec9eb2552ac531284f7c81698b882a2caf21d06dff08c5f94799c79b",
+    "tests/integration/pair33.cjs": "3efdb6f120205cd5be6450bcf6219602ae736fc7e1858848382fdfa39eac0849",
+    "tests/integration/pair33.php": "96a92fbb360540b2badc31efc6c41c53066d10182641a4e3bbdfdf37648328ba",
     "tests/resources33.php": "d79b099b90f319ac370476d9b2e2667ffef63cb2947a0e616505aa1d4e186735",
     "tests/support/Resources33.php": "f0a0e8d1bcc20ebfa634fcea2fe118fac6f0b8d2270e5ae79d993dcda93c42c8",
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
@@ -26,7 +26,7 @@
     "src/ServiceWorkbench/PdfText.php": "46af6abec85f882a37f9843b1487070d4322f1aefe524ae44d4acc65a22e1104",
     "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
     "src/Crawl/UrlReference.php": "5ffa1eb5968077529cc24cdf096d1c4bce5c670e82aa103f91a53417ccbc1700",
-    "src/ServiceWorkbench/Executor.php": "e365287be8c76ace4cfaa2c051dcf66e77ee04c2ffdb60805951b4237f2a942a",
+    "src/ServiceWorkbench/Executor.php": "d4716333714edfa7e3593d5f3ba67b292cb3c7f9bd726b9a14f2cdc1c65b8498",
     "src/Seo/FactorPresentation.php": "709e2fd29ecab91eff0739747a8a24811161f25a0f528941df0efbb1ee378616",
     "public/assets/js/service-workbench.js": "b4d5048576dfe9b9d306c00be0b12ad8ab1f29e45f0dad358cafd84351027358",
     "public/analysis_workspace.php": "568877f42ebdac720561e19649f04f94d534ad9726a2083be21eca429ba0c464",
@@ -48,7 +48,8 @@
     "verification/resources-20261219/review.json": "34dcd0d822cf908fdfdbbfd9cc424e5382993e40e1c96c71aaa6d6cf1a7a1658",
     "verification/focus-20261219/review.json": "9b3a740c7ee53ea578c2ef9ebd648a183f2b563aba86d143e2f427876dcff4f3",
     "verification/signals-20261219/review.json": "236e683224378a209ace167f22916b519bbabc0954d5331018c7889844cea025",
-    "verification/formsgeo-20261219/review.json": "0854fbfbc68470c6f81849fbdd0ff61a744ebf72b0e9b2c79284dbf7192ce9f8"
+    "verification/formsgeo-20261219/review.json": "0854fbfbc68470c6f81849fbdd0ff61a744ebf72b0e9b2c79284dbf7192ce9f8",
+    "verification/access-20261219/review.json": "d09823f248ab03a14c5ba2b4fceec14255f4484d042528bcb89fa899262a246e"
   },
   "gates": {
     "specification": {

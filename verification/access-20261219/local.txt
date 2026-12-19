@@ -1,0 +1,79 @@
+tests/test_trust_factor_mapping_v370.php
+PASS provenance factor mapping
+tests/test_trust_provenance_v370.php
+PASS provenance evidence v370
+tests/test_brand_consistency_v377.php
+PASS brand consistency explicit-reference measurement, factor and recommendation
+tests/test_brand_pipeline_input_v378.php
+PASS brand input contract, mismatch, recommendations, unverified fallback
+tests/test_content_evidence_v360.php
+PASS content evidence v360
+tests/test_entity_evidence_v369.php
+PASS entity evidence v369
+tests/test_evidence_integrity_v436.php
+PASS evidence integrity v436: 9 assertions
+tests/test_g14_evidence_integrity_v433.php
+PASS G14 evidence integrity v433 cases=7
+tests/test_markup_factor_evidence_v472.php
+PASS markup factor evidence v472 (24 assertions)
+tests/access33.php
+PASS en access_page_before HTML PDF
+PASS en access_page_after HTML PDF
+PASS en access_text_before HTML PDF
+PASS en access_text_after HTML PDF
+PASS ru access_page_before HTML PDF
+PASS ru access_page_after HTML PDF
+PASS ru access_text_before HTML PDF
+PASS ru access_text_after HTML PDF
+PASS ua access_page_before HTML PDF
+PASS ua access_page_after HTML PDF
+PASS ua access_text_before HTML PDF
+PASS ua access_text_after HTML PDF
+PASS 95 pages, tagged order, bounds, localized text and numbering
+PASS missing and malformed data, unrelated links and dates, time zones, scripts and hidden actions
+tests/formsgeo33.php
+PASS formsgeo en formsgeo_before 8 factors HTML PDF
+PASS formsgeo en formsgeo_after 8 factors HTML PDF
+PASS formsgeo ru formsgeo_before 8 factors HTML PDF
+PASS formsgeo ru formsgeo_after 8 factors HTML PDF
+PASS formsgeo ua formsgeo_before 8 factors HTML PDF
+PASS formsgeo ua formsgeo_after 8 factors HTML PDF
+PASS 73 pages, tagged order, bounds, localized text and numbering
+PASS exclusions, missing inputs and external form owner
+tests/signals33.php
+PASS signals en signals_before 8 factors HTML PDF
+PASS signals en signals_after 8 factors HTML PDF
+PASS signals ru signals_before 8 factors HTML PDF
+PASS signals ru signals_after 8 factors HTML PDF
+PASS signals ua signals_before 8 factors HTML PDF
+PASS signals ua signals_after 8 factors HTML PDF
+PASS 115 pages, tagged order, bounds, localized text and numbering
+PASS signal boundaries, absent data, date, privacy, bot rules, invalid input and hidden content
+tests/focus33.php
+PASS focus en focus_before 8 factors HTML PDF
+PASS focus en focus_after 8 factors HTML PDF
+PASS focus ru focus_before 8 factors HTML PDF
+PASS focus ru focus_after 8 factors HTML PDF
+PASS focus ua focus_before 8 factors HTML PDF
+PASS focus ua focus_after 8 factors HTML PDF
+PASS 105 pages, tagged order, bounds, localized text and numbering
+PASS missing input, invalid phrases, visible text, contact barriers, CSS and script edge cases
+tests/resources33.php
+PASS resources en misleading 8 factors HTML PDF
+PASS resources en corrected 8 factors HTML PDF
+PASS resources ru misleading 8 factors HTML PDF
+PASS resources ru corrected 8 factors HTML PDF
+PASS resources ua misleading 8 factors HTML PDF
+PASS resources ua corrected 8 factors HTML PDF
+PASS negative, boundary, localization, missing data and duplicate request checks
+tests/locale_inventory.php
+22 dictionaries, 830 keys, 0 issues
+PASS locale inventory
+{"status":"PASS","assertions":159,"independent_cases":5}
+PASS PDF catalog 125 exports, 325 pages, tagged order, bounds, localized footers and content
+PASS localized PDF audit titles and unknown code fallback
+PASS nested labels, literal search terms, SEO page budget and 89 headings per language
+PASS system labels in 21 exports and literal SERP inputs
+PASS 8 independent combinations of alt, action names and labels on A28/G27/H16/I05
+PASS chronology, duplicate date declarations, malformed seconds and citation tokens
+PASS English, Russian and Ukrainian sentence samples, three hierarchy defects and navigation-only targets

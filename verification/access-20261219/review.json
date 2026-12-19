@@ -1,0 +1,3011 @@
+{
+  "baseline": "1d5d72b359927b9a4070f78cbd1fec6dec82982a",
+  "sha": "341b85510601456307abf63e8240fa811da230bd",
+  "scope": "HTML accessibility hints, explicit citations and date declarations via Page SEO, word counts, sentence length, heading sequence and menu links via Content, localized advice and PDF. Manual device pending.",
+  "reviewer": "Codex technical review",
+  "scenarios": {
+    "browser": 36,
+    "axe_states": 72,
+    "languages": 3,
+    "focused_pdf": 12,
+    "focused_pages": 95,
+    "regression_browser": 135
+  },
+  "files": {
+    ".github/workflows/six33.yml": "66dc735fa5b65a90476653d5be9931e9ceb7fe8eb332a51158a18321c809997a",
+    "src/Seo/ContentEvidence.php": "176c4ad72881f0a78a5b93c4cee4b62a92e76a4c2a8a8b7b3a2942dbdee681ed",
+    "src/Seo/FactorEvidence.php": "2be09b5245929ad23dd2805534cc6cc7fe01bb8e28e3ad9021bc38b2d349a162",
+    "src/Seo/HtmlSignals.php": "0c970504467cd82a65c4dcce7b8a936cfc6e7eca9b78c127a890fe4c4a0ba720",
+    "src/Seo/ModifiedDateEvidence.php": "42fd135ec9c8053c417a0f50b9d3ba0b75cb08ce36797094ab6572443fd463ac",
+    "src/Seo/PageElements.php": "744cb6c23eb868da56071800bdf5d09e7ef4d29d33b2d16b3059a12bec27b5d3",
+    "src/Seo/TrustProvenanceEvidence.php": "0504a09a02c8a7619a3569db9af5a36856b325e849910e418ec73891a89632a4",
+    "src/ServiceWorkbench/Executor.php": "d4716333714edfa7e3593d5f3ba67b292cb3c7f9bd726b9a14f2cdc1c65b8498",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "f2696a2aec9eb2552ac531284f7c81698b882a2caf21d06dff08c5f94799c79b",
+    "tests/access33.php": "9fea3e71028986cf8bbe31967a05b5553d7cc16c9154029f5749f65b1533cf62",
+    "tests/integration/pair33.cjs": "3efdb6f120205cd5be6450bcf6219602ae736fc7e1858848382fdfa39eac0849",
+    "tests/integration/pair33.php": "96a92fbb360540b2badc31efc6c41c53066d10182641a4e3bbdfdf37648328ba",
+    "tests/support/Access33.php": "8fc08114586d46fd4eda377d0872656a5c802071a9310fd98122e7b622235d6e"
+  },
+  "runs": [
+    {
+      "conclusion": "success",
+      "databaseId": 50484731623,
+      "headSha": "341b85510601456307abf63e8240fa811da230bd",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50484731623"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50484734313,
+      "headSha": "341b85510601456307abf63e8240fa811da230bd",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50484734313"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50484736719,
+      "headSha": "341b85510601456307abf63e8240fa811da230bd",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50484736719"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50484739490,
+      "headSha": "341b85510601456307abf63e8240fa811da230bd",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50484739490"
+    }
+  ],
+  "retained": {
+    "factor/A01": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A02": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A03": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A04": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A05": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A06": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A07": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A08": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A09": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A10": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A11": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A12": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A13": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A14": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A15": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A16": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A17": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A18": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A19": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A20": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A21": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A22": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A23": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A24": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A25": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A26": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A27": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A28": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A29": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A30": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A31": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A32": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A34": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A35": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B01": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B02": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B03": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B04": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B05": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B06": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B11": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B12": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B13": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B14": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B15": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B16": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B17": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B18": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B19": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B20": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B22": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B25": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B26": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C01": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C02": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C03": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C04": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C05": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C06": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C07": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C08": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C09": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C11": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C12": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C13": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C15": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C16": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C19": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C20": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/D05": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/D06": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/D07": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/D08": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/D09": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/D12": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/D18": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E01": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E02": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E03": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E04": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E05": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E06": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E07": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E08": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E09": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis",
+        "algorithm_and_counterexamples"
+      ]
+    },
+    "factor/E10": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E11": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E12": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E13": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E14": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E15": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E16": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E17": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F01": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F02": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F03": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F04": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F05": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F06": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F07": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F08": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F09": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F10": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F11": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F12": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F13": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F14": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F15": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/G01": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/G09": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/G14": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/G15": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/G20": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/G21": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H02": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H05": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H10": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H11": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H18": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H25": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H27": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H31": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/I01": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/I06": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/I07": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/J15": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/J18": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K01": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K02": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K03": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K04": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K05": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K06": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K07": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K08": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L01": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L02": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L03": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L04": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L05": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L06": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L07": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L08": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L09": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L10": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L11": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L12": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L13": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L14": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L15": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M01": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M02": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M03": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M04": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M05": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M06": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M07": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M08": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M09": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M10": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M11": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M12": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis",
+        "algorithm_and_counterexamples"
+      ]
+    },
+    "factor/M13": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis",
+        "algorithm_and_counterexamples"
+      ]
+    },
+    "factor/M14": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis",
+        "algorithm_and_counterexamples"
+      ]
+    },
+    "factor/M15": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M16": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M17": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis",
+        "algorithm_and_counterexamples"
+      ]
+    },
+    "factor/M18": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M19": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis",
+        "algorithm_and_counterexamples"
+      ]
+    },
+    "factor/M20": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis",
+        "algorithm_and_counterexamples"
+      ]
+    },
+    "factor/M21": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis",
+        "algorithm_and_counterexamples"
+      ]
+    },
+    "factor/M22": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/N10": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/N11": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/N15": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/O11": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/O13": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P01": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P02": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P05": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P07": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "service/action_plan": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/ai_mentions": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/ai_page_analysis": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/backlinks": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "invalid_empty_boundary",
+        "persistence_and_access",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/broken_links": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/competitor_analysis": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "all_branch_oracles",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/content": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/content_gaps": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "all_branch_oracles",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/conversion_opportunities": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/ctr_opportunities": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/decline_detection": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "all_branch_oracles",
+        "invalid_empty_boundary",
+        "complete_specification",
+        "persistence_and_access",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/fix_verification": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/ga4": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/geo_readiness": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/growth_opportunities": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/gsc": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/gsc_queries": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/history": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/images": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/indexability": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/internal_links": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/keyword_recommendations": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/metadata": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/mobile": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/monitoring": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/page_seo": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/pagespeed": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "all_branch_oracles",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/post_fix_impact": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/rank_tracking": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/ranking_opportunities": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/reports": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/robots_sitemap": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/schema": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/search_intent": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/technical_seo": {
+      "previous": {
+        "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+        "status": "PASS",
+        "evidence": "verification/formsgeo-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    }
+  },
+  "evidence": {
+    "verification/access-20261219/acceptance.md": "e953c281c8921b98863dd06e235cc8ee356fde72f704567502c2309fe448ac49",
+    "verification/access-20261219/browser.txt": "e35914dd4b94e601deef078dca58cbab82ef7bab30d488dc53dffe49fbae01c4",
+    "verification/access-20261219/compatibility.php": "2db69641689882b7f5cdcb4d06b2d4589bbcad49311e51f47c1cab0523fb93df",
+    "verification/access-20261219/compatibility.txt": "8b1f75799a539361ec18cdb0ea51cba024b54dc22ad57c96ab1538b1be029653",
+    "verification/access-20261219/isolated.php": "4cea3abda3385629e3475a71ea493c0da1cb90512d75e6f9b92dad44235d12a9",
+    "verification/access-20261219/local.txt": "d50db11031216623a7d8dc6016617b979a1f94893b1825d54e9247c05ba7402c",
+    "verification/access-20261219/regression.txt": "4d33fc356fe25362257ccebc818968dbc98222ad24c3bb1ab2b8e9e83eb92830"
+  }
+}

@@ -1,11 +1,11 @@
 {
   "object": "factor/M05",
   "reviewer": "Codex technical review of declared types, text comparisons and store checks",
-  "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+  "sha": "341b85510601456307abf63e8240fa811da230bd",
   "ci": {
-    "sha": "d8efb3870c828488c27ff75ac7f4aeeaf549bdc3",
+    "sha": "341b85510601456307abf63e8240fa811da230bd",
     "status": "PASS",
-    "evidence": "verification/formsgeo-20261219/review.json"
+    "evidence": "verification/access-20261219/review.json"
   },
   "sources": {
     ".github/workflows/shop33.yml": "2bdbbc482fb4efd0e4a68308e536a60a38d9fc0dceaeb486faeca39e3679c0f6",
@@ -13,19 +13,19 @@
     "public/assets/js/service-workbench.js": "b4d5048576dfe9b9d306c00be0b12ad8ab1f29e45f0dad358cafd84351027358",
     "src/Audit/SchemaAudit.php": "b2c3360a08e1aa96e01fff9b9a919fcc0b08679526f4b380dcebbfa94b4e69a6",
     "src/Seo/FactorPresentation.php": "709e2fd29ecab91eff0739747a8a24811161f25a0f528941df0efbb1ee378616",
-    "src/Seo/PageElements.php": "9e9c3e4375fd5462eb26acf98c8ab8589de4992a67f8aeed9e381a8322c21ba5",
+    "src/Seo/PageElements.php": "744cb6c23eb868da56071800bdf5d09e7ef4d29d33b2d16b3059a12bec27b5d3",
     "src/Seo/SchemaReview.php": "25694e97174e0be2652b32c18fe241f9ae4a79c5622c79783d65e57b11626aeb",
-    "src/ServiceWorkbench/Executor.php": "e365287be8c76ace4cfaa2c051dcf66e77ee04c2ffdb60805951b4237f2a942a",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "dde214a901610e071745402ad46d3a88f646c58121571045d6f972921dd220a0",
+    "src/ServiceWorkbench/Executor.php": "d4716333714edfa7e3593d5f3ba67b292cb3c7f9bd726b9a14f2cdc1c65b8498",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "f2696a2aec9eb2552ac531284f7c81698b882a2caf21d06dff08c5f94799c79b",
     "tests/integration/shop33.cjs": "06f174eeaa6eea8addc251a822129d6b0e42342943c55294738a72f657963868",
     "tests/integration/shop33.php": "04095d323aeb7f7310c5e100d4184f9760337262609f4350e69ea722654ee3a7",
     "tests/shop33.php": "5abd99b68b4b55f73930c8d398119c1a4bfca0fc5c19548cfc810b3492878717",
     "tests/support/Shop33.php": "cf06429572c287e209b3aace06d90f664fc24b67bdd8595132a47ff4be04da96",
-    "src/Seo/HtmlSignals.php": "9209fd7a3b5cc59539733741218405678c4e172dff5f7fd501d2283d97f12206",
+    "src/Seo/HtmlSignals.php": "0c970504467cd82a65c4dcce7b8a936cfc6e7eca9b78c127a890fe4c4a0ba720",
     "src/Seo/StructuredDataDiagnostics.php": "9689dc54976f3ac44eeb0a049d572818497efa5228b8329fe4c33d2217896095",
     "src/Audit/HtmlAudit.php": "9270dc73fd40fcb95356e80f47e75acc614449ab62dd31a37b655678cb49da3c",
     "src/Seo/MarkupFactorEvidence.php": "ec30f93f420402f10dfd8b09ad28cba3f17f6cbd54f3ceeda9f43cc0365ff941",
-    "src/Seo/FactorEvidence.php": "fb5a9a9bae2d412e7d5099da5898b67dee51d2ef33e095a7a436d95ea6dc2b74",
+    "src/Seo/FactorEvidence.php": "2be09b5245929ad23dd2805534cc6cc7fe01bb8e28e3ad9021bc38b2d349a162",
     "src/ServiceWorkbench/View.php": "12669583b0a8cbd8e96f67d9ba9876cab427c6fbdf410d5c7c4ab624d4e66079",
     "src/Seo/PageBrief.php": "aab9ad1df277df70532c052c7c5a81e118d9b9dc527e695417993423d93d10f6",
     "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
@@ -63,7 +63,8 @@
     "verification/resources-20261219/review.json": "34dcd0d822cf908fdfdbbfd9cc424e5382993e40e1c96c71aaa6d6cf1a7a1658",
     "verification/focus-20261219/review.json": "9b3a740c7ee53ea578c2ef9ebd648a183f2b563aba86d143e2f427876dcff4f3",
     "verification/signals-20261219/review.json": "236e683224378a209ace167f22916b519bbabc0954d5331018c7889844cea025",
-    "verification/formsgeo-20261219/review.json": "0854fbfbc68470c6f81849fbdd0ff61a744ebf72b0e9b2c79284dbf7192ce9f8"
+    "verification/formsgeo-20261219/review.json": "0854fbfbc68470c6f81849fbdd0ff61a744ebf72b0e9b2c79284dbf7192ce9f8",
+    "verification/access-20261219/review.json": "d09823f248ab03a14c5ba2b4fceec14255f4484d042528bcb89fa899262a246e"
   },
   "gates": {
     "specification": {
