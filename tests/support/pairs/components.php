@@ -16,7 +16,8 @@ require_once __DIR__.'/performance.php';
 const PAIR_PERFORMANCE=['C17'=>'Mobile lab LCP','C18'=>'Desktop field p75','C21'=>'Task blocking time','O03'=>'Offline PageSpeed score'];
 require_once __DIR__.'/content.php';
 require_once __DIR__.'/orders.php';
-const PAIR_COMPONENTS=PAIR_VISIBILITY+PAIR_PERFORMANCE+PAIR_BRIEFS+[
+require_once __DIR__.'/funnel.php';
+const PAIR_COMPONENTS=PAIR_FUNNEL+PAIR_VISIBILITY+PAIR_PERFORMANCE+PAIR_BRIEFS+[
     'O09'=>'Completed registration events','O12'=>'Request-local event deduplication',
     'H24'=>'Order retry','H28'=>'Single currency average','O08'=>'Net revenue after refunds',
     'P06'=>'Shared missing attributes','J09'=>'Shared missing topics',
@@ -87,6 +88,7 @@ function pairExportBoundary(string $id,array $args):array {
 }
 
 function pairComponentValue(string $id,array $args):array {
+    if(isset(PAIR_FUNNEL[$id]))return pairFunnel($id,$args);
     if(in_array($id,['H24','H28','O08'],true))return pairOrders($id,$args);
     if($id==='O09'||$id==='O12')return pairRegistration($id,$args);
     if(isset(PAIR_BRIEFS[$id]))return pairChecklist($args);

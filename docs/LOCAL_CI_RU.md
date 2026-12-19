@@ -57,4 +57,4 @@ export CHROME_BIN="$(command -v chromium || command -v google-chrome)"
 
 ### Импорт и локальные контрольные примеры
 
-`php scripts/offline_package.php imports` запускает 11 профильных проверок на чистой ревизии, без БД, провайдеров и GitHub Actions. Результаты — в указанном временном каталоге. В summary.json сохраняются SHA, коды завершения и хеши журналов. Для проверки фактического покрытия откройте factor_pairs.log. Успех профиля допускает BLOCKED в прикладных примерах, их полный охват проверяется отдельно через `php scripts/run_factor_pairs.php --strict`. Профиль входит в core и all.
+`php scripts/offline_package.php imports` запускает 12 профильных проверок на чистой ревизии, без БД, провайдеров и GitHub Actions. Результаты — в указанном временном каталоге. В summary.json сохраняются SHA, коды завершения и хеши журналов. Для проверки фактического покрытия откройте factor_pairs.log. Успех профиля допускает BLOCKED в прикладных примерах, их полный охват проверяется отдельно через `php scripts/run_factor_pairs.php --strict`. Профиль входит в core и all.

@@ -24,7 +24,7 @@ $jobs=[];
 $imports=['tests/ai_visibility_sample.php','tests/serp_fixture_scope.php','tests/provider_shapes.php',
  'tests/provider_response_normalizer_v155.php','tests/offline_pagespeed.php','tests/native_response_guard.php',
  'tests/native_manifest_precision_20261123.php','tests/order_snapshot.php','tests/funnel_analytics_local.php',
- 'tests/sample_commands.php','tests/factor_pairs.php'];
+ 'tests/funnel_sample.php','tests/sample_commands.php','tests/factor_pairs.php'];
 $core=['tests/check_offline_plan.php','tests/recheck_acceptance.php','tests/locale_inventory.php','tests/local_language.php',
  'verification/easy-20261219/mail.php','tests/eight33.php','tests/store_exports_local.php',
  'tests/comparison_windows.php','tests/pilot_window_boundary.php',
