@@ -1,0 +1,15 @@
+{
+  "criterion": "backup:objectives",
+  "status": "OWNER_APPROVED",
+  "rpo_hours": 24,
+  "rto_hours": 4,
+  "archive_retention_days": 30,
+  "key_storage": "separate_secure_store",
+  "emergency_access": "owner",
+  "scope": "policy_only",
+  "deletion_authorized": false,
+  "owner_decisions": [
+    "До 24 часов данных, восстановление до 4 часов",
+    "30 дней, ключи отдельно в защищённом хранилище, резервный доступ у владельца"
+  ]
+}

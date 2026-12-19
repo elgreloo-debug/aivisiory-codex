@@ -1,8 +1,26 @@
 {
-  "version": "local-acceptance-overlay-20261219-v35",
+  "version": "local-acceptance-overlay-20261219-v36",
   "baseline": "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json",
   "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
   "overrides": {
+    "history:dimensions": {
+      "status": "COMPLETE_LOCAL",
+      "execution": "LOCAL",
+      "evidence": "verification/history-review/review.json",
+      "next_action": "Повторить профиль history при изменениях. Визуальная приёмка UI и PDF отдельно."
+    },
+    "history:identity": {
+      "status": "COMPLETE_LOCAL",
+      "execution": "LOCAL",
+      "evidence": "verification/history-review/review.json",
+      "next_action": "Повторить профиль history при изменениях. Визуальная приёмка UI и PDF отдельно."
+    },
+    "backup:objectives": {
+      "status": "COMPLETE_LOCAL",
+      "execution": "LOCAL",
+      "evidence": "config/backup_objectives.json",
+      "next_action": "Проверить внешнее восстановление и доступ владельца отдельно. Удаление не разрешено."
+    },
     "backup:local": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
@@ -10,12 +28,6 @@
       "next_action": "Повторить локальную проверку при изменении зависимостей. Внешняя копия и переключение проверяются отдельно."
     },
     "data:retention-approval": {
-      "status": "PARTIAL",
-      "execution": "LOCAL_REVIEW",
-      "evidence": "config/local_launch_decisions_20261110.json; docs/PILOT_BASELINE_RU.md",
-      "next_action": "Baseline выбран по делегированию владельца; правовые категории/применение retention и измеренный restore/RPO/RTO не доказаны. Не просить повторно выбрать тот же baseline."
-    },
-    "backup:objectives": {
       "status": "PARTIAL",
       "execution": "LOCAL_REVIEW",
       "evidence": "config/local_launch_decisions_20261110.json; docs/PILOT_BASELINE_RU.md",

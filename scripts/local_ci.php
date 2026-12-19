@@ -15,8 +15,8 @@ if ($batch) {
 }
 $extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !in_array($profile, ['rules','pdf','services','drafts','recovery','ui','chromium','firefox','webkit','report'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php rules|pdf|services|drafts|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !in_array($profile, ['rules','pdf','services','drafts','history','recovery','ui','chromium','firefox','webkit','report'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php rules|pdf|services|drafts|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -168,7 +168,14 @@ try {
         }
     } else {
         disposableMysql($dir,$server);
-        if ($profile==='recovery') {
+        if ($profile==='history') {
+            foreach (['dataset_comparison_20261105','comparison_source_context_20261110','comparison_calendar_20261122',
+                'report_comparison_v514','report_comparison_reason_text_v522','comparison_display_labels_20261115',
+                'decline_comparison_semantics_20261117','decline_content_comparison_20261115',
+                'integration/dataset_comparison_20261105','history_matrix'] as $test) {
+                launchLocal(['php','-d','zend.assertions=1','-d','assert.exception=1',"tests/$test.php"],$log);
+            }
+        } elseif ($profile==='recovery') {
             putenv('AIVISIORY_RATE_SECRET='.bin2hex(random_bytes(32)));
             foreach (['backlink_recovery','decline_recovery','decline_comparison_20261113'] as $test)
                 launchLocal(['php','-d','zend.assertions=1','-d','assert.exception=1',"tests/integration/$test.php"],$log);

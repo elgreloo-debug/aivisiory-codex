@@ -1,0 +1,68 @@
+{
+    "ci": {
+        "conclusion": "success",
+        "head_sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
+        "html_url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50327432705/job/155245937236",
+        "run_id": 50327432705,
+        "steps": [
+            {
+                "conclusion": "success",
+                "name": "Check PHP reports with Poppler"
+            }
+        ]
+    },
+    "local": {
+        "ci": {
+            "runtime_revision": "45bb4c863b50602e2921260468916a2a0f2656cd",
+            "output_sha256": "a44fbf05791043a6773a04d7e6f14dcaaa6c277e00a4a1aa65f66a66490674ad"
+        },
+        "main": {
+            "runtime_revision": "0e19a671cf7aac3eabfa24a010cb26babd69975d",
+            "output_sha256": "a44fbf05791043a6773a04d7e6f14dcaaa6c277e00a4a1aa65f66a66490674ad"
+        }
+    },
+    "checks": {
+        "tests/dataset_comparison_20261105.php": "PASS 177 dataset comparison assertions",
+        "tests/comparison_source_context_20261110.php": "{\"status\":\"PASS\",\"assertions\":193,\"scope\":\"Invalid\\/missing source context on either side;no manufactured changes;HTML\\/PDF locale andimmutable evidence\"}",
+        "tests/comparison_calendar_20261122.php": "{\"status\":\"PASS\",\"checks\":980,\"zones\":4,\"cases\":3,\"nested_range_controls\":3,\"locales\":4,\"branches\":2,\"origins\":2,\"comparison_version\":\"report-comparison-20261122-utc-date-ranges\",\"scope\":\"Literal date-only comparison invariance, DST\\/leap\\/skipped-host-day, unequal\\/invalid periods and declared source-calendar rejection;no full P05\\/host acceptance\"}",
+        "tests/report_comparison_v514.php": "PASS currency/project/period/provenance comparison boundaries",
+        "tests/report_comparison_reason_text_v522.php": "PASS localized comparison reasons",
+        "tests/comparison_display_labels_20261115.php": "{\"status\":\"PASS\",\"checks\":120,\"scope\":\"HTML comparison section and actual PDF localized states\\/change\\/limitations,immutable stored codes EN\\/RU\\/UK\\/UA\"}",
+        "tests/decline_comparison_semantics_20261117.php": "{\"status\":\"PASS\",\"checks\":108,\"cases\":5,\"locales\":3,\"scope\":\"Literal alert1\\u21920,period duration\\/overlap and metric mismatch;not causal\\/source\\/full acceptance\",\"provider_calls\":0}",
+        "tests/decline_content_comparison_20261115.php": "{\"status\":\"PASS\",\"checks\":52,\"scope\":\"Different content,metric,timezone incomparable;missing\\/malformed context fail closed;JSON key order immaterial\"}",
+        "tests/integration/dataset_comparison_20261105.php": "PASS 51 MySQL comparison assertions",
+        "tests/history_matrix.php": "PASS history pairs=492 refusals=22 sha256=5eb544f21577dcfa45cbf174ddd0d25278ca0068f5d812e8a9c1abc9e3966a1c"
+    },
+    "shared": {
+        "tests/dataset_comparison_20261105.php": "06c82f2fa3588b3d544cff4cb1475d4126a5d92170aaedbef7aaf02f73301184",
+        "tests/comparison_source_context_20261110.php": "93bbb23bbb779764493c9738ab5300cee0f76b889dad2db42ad2c6bef23d9af2",
+        "tests/comparison_calendar_20261122.php": "a5f907fd876ca9201c561fa139f33ed95315343ea8ce1200733b4f90ab158a0b",
+        "tests/report_comparison_v514.php": "7e20f52385454fb33905df6e89f12fab70f53008cf1da9c5f53eecfa302be04b",
+        "tests/report_comparison_reason_text_v522.php": "39164b5a4bc9eb3036c8d5ae32476812d22230a4503e4c6a006b762dd88cc1fa",
+        "tests/comparison_display_labels_20261115.php": "f43f02267e9d7ec65198a65a70ab1058b17ae9299258f4e34c77e82b4e6779a9",
+        "tests/decline_comparison_semantics_20261117.php": "6f1e2c984e21342136a1b145c550d16593bf424710d05c428c0e62db81c82d7f",
+        "tests/decline_content_comparison_20261115.php": "072f8842c36e7035b8feca941280d9122e5f2d258f3e8e86cdbb747d7b9edf60",
+        "tests/integration/dataset_comparison_20261105.php": "736345c22c5ad2bab927acf5c4edb6682322e8cca81c5480be4344bfcef210b3",
+        "src/ServiceWorkbench/DatasetComparison.php": "8299ce86403fecb3651f7a2f29ac01285203ac44e77d0bd64d5c5a5541c8ca95",
+        "src/ServiceWorkbench/DatasetComparisonStore.php": "46aedeab0845e9c737937c8cc0cc0738b77519a84e1f278cb4c856825e3e4639",
+        "src/ServiceWorkbench/DatasetComparisonText.php": "f8e8e8a908697d54c83bcbc280f09efd7749ac2fe1be0ab96b90ff399ebd5944",
+        "src/ServiceWorkbench/DatasetComparisonView.php": "73d663742591ff5c9db8fc485d644c0cef99a44e303ae5ac549c43af1fd8e042",
+        ".github/workflows/decline-pdf.yml": "8ba58d4e3841ba3cfda6f9227c72ab68a465d182cd08a2e88b31bb311a52f7b4",
+        "tests/fixtures/dataset_comparison_20261105/cases.json": "ee160bfc27705c1d3d42603f70c8c4f963ca9839924ff026086e0b7ed55e4b25",
+        "src/ServiceWorkbench/ReportComparison.php": "fe687da3515e61fcbf7af90943ca6a1820245e2a49032c67c4de70b13249dfd6",
+        "src/ServiceWorkbench/Analytics.php": "18440b37325fc61b3aca95f85d9db29e29fc85c7e2b42e161f4920b174832108",
+        "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
+        "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
+        "src/ServiceWorkbench/MetricContract.php": "40be57afda5b10825249a67bbf9e4a46eff398d3a40ceb420afedcf8d5391c34"
+    },
+    "current": {
+        "tests/history_matrix.php": "153f17640802faca627e8063ddef46b89ca008f3a68d13a3d50ef98d76cf0a11",
+        "src/ServiceWorkbench/Executor.php": "d4716333714edfa7e3593d5f3ba67b292cb3c7f9bd726b9a14f2cdc1c65b8498",
+        "src/ServiceWorkbench/Analyses.php": "68ebd9390a31d5b055f652e426dc489a3c5e36053ea7f0552a1feea828b8bf08",
+        "src/ServiceWorkbench/View.php": "12669583b0a8cbd8e96f67d9ba9876cab427c6fbdf410d5c7c4ab624d4e66079",
+        "src/ServiceWorkbench/Pdf.php": "7fe70972b44fa6e2559f7c62bd61dfec0fa307777e446daab64bf6f525b37734",
+        "src/ServiceWorkbench/MetricText.php": "2a864553d5922911886531cb18bc0c265bec560ea6a23aebb6ba48649a8e4c97",
+        "src/ServiceWorkbench/Text.php": "85b9d7bf4f1149a4e76f38b4a61fb95ebb17fecb19943c07e2bd6a4d7f6b9d9f",
+        "src/ServiceWorkbench/DeclineContentContext.php": "74760d7994cc0646b9f10b4fd5c3a38312a80f6c5b5d0aa6c6ac202c85e04f49"
+    }
+}

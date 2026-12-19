@@ -23,6 +23,52 @@ $current=auditRows(file_get_contents(__DIR__.'/../docs/LAUNCH_REPORT_RU.md'));
 // A local backup pass must stay tied to the exact scheduler and restore drill.
 $root=dirname(__DIR__);
 $overlay=json_decode(file_get_contents($root.'/config/local_acceptance_overlay_20261116.json'),true,512,JSON_THROW_ON_ERROR);
+$general = array_filter($current, static fn($id)=>str_contains($id,':'), ARRAY_FILTER_USE_KEY);
+if (count($general)!==33) throw new RuntimeException('General criteria inventory mismatch');
+$confirmed = $kpi['service']['verified_gates'] + $kpi['factor']['verified_gates'];
+foreach ($general as $id=>[, $score]) {
+    $entry = $overlay['overrides'][$id] ?? [];
+    $accepted = ($entry['status']??null)==='COMPLETE_LOCAL';
+    if ($score!==($accepted?100:0)) throw new RuntimeException("General status mismatch $id");
+    if (!$accepted) continue;
+    $confirmed++;
+    if ($id==='backup:objectives') {
+        if ($entry['evidence']!=='config/backup_objectives.json') throw new RuntimeException('Missing owner decision');
+        $policy=json_decode(file_get_contents("$root/config/backup_objectives.json"),true,512,JSON_THROW_ON_ERROR);
+        foreach (['criterion'=>$id,'status'=>'OWNER_APPROVED','rpo_hours'=>24,'rto_hours'=>4,
+            'archive_retention_days'=>30,'key_storage'=>'separate_secure_store','emergency_access'=>'owner',
+            'scope'=>'policy_only','deletion_authorized'=>false] as $field=>$value) {
+            if (($policy[$field]??null)!==$value) throw new RuntimeException("Review backup objective $field");
+        }
+    }
+    if (!in_array($id,['history:dimensions','history:identity'],true)) continue;
+    if ($entry['evidence']!=='verification/history-review/review.json') throw new RuntimeException('History proof missing');
+    $proof=json_decode(file_get_contents("$root/".$entry['evidence']),true,512,JSON_THROW_ON_ERROR);
+    $checks=$proof['checks'];
+    $digest=hash('sha256',implode("\n",$checks)."\n");
+    if ($proof['ci']['conclusion']!=='success' || $proof['ci']['steps'][0]['conclusion']!=='success'
+        || $proof['ci']['head_sha']!==$proof['local']['ci']['runtime_revision']
+        || $proof['local']['ci']['output_sha256']!==$digest || $proof['local']['main']['output_sha256']!==$digest
+        || count($checks)!==10 || !str_starts_with($checks['tests/history_matrix.php'],'PASS history pairs=492 refusals=22 sha256=')
+        || $checks['tests/integration/dataset_comparison_20261105.php']!=='PASS 51 MySQL comparison assertions')
+        throw new RuntimeException("Incomplete history checks $id");
+    $sources=$proof['shared']+$proof['current'];
+    foreach ([...array_keys($checks),'src/ServiceWorkbench/DatasetComparison.php','src/ServiceWorkbench/ReportComparison.php',
+        'src/ServiceWorkbench/Analytics.php','src/ServiceWorkbench/Executor.php'] as $file)
+        if (!isset($sources[$file])) throw new RuntimeException("Missing history source $file");
+    foreach ($sources as $file=>$digest) {
+        if (!is_file("$root/$file") || !hash_equals($digest,hash_file('sha256',"$root/$file")))
+            throw new RuntimeException("Stale history source $file");
+    }
+}
+$total = count($general)+$kpi['service']['total_gates']+$kpi['factor']['total_gates'];
+$reportText=file_get_contents("$root/docs/LAUNCH_REPORT_RU.md");
+$indicator=static fn($n)=>'**'.number_format(100*$n/$total,2,',',' ').' %** · '.number_format($n,0,',',' ').' ';
+if (!preg_match('/^\| 🔴 Не подтверждено .*\n.*\n([^\n]+)/mu',$reportText,$matches)
+    || !str_starts_with($matches[1],'| '.$indicator($total-$confirmed))
+    || !str_contains($matches[1],'| '.$indicator($confirmed)))
+    throw new RuntimeException('Incorrect launch indicators');
+echo "PASS general evidence and indicators $confirmed/$total\n";
 $local=$overlay['overrides']['backup:local']??[];
 $complete=($local['status']??null)==='COMPLETE_LOCAL';
 if($current['backup:local'][1]!==($complete?100:0))throw new RuntimeException('Local backup status mismatch');
