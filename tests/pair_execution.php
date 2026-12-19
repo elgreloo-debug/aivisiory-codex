@@ -23,6 +23,16 @@ function runPairProcess(array $options,int $expected):array {
 }
 
 $r=runPairProcess([],0);
+requirePair($r['required_failures']===[],'all main components required');
+$mock=$r;
+foreach(PAIR_SERVICES as $id)foreach(['A','B'] as $side)$mock['cases']["$id.$side"]['application']['status']='PASS';
+$mock['cases']['G19.A']['application']['status']='BLOCKED';
+requirePair(pairRequiredFailures($mock,false)===['G19.A'],'missing main adapter fails');
+requirePair(pairRequiredFailures($mock,true)===[],'new adapter outside immutable snapshot');
+$mock['cases']['B27.B']['application']['status']='BLOCKED';
+$mock['cases']['P03.A']['application']['status']='BLOCKED';
+requirePair(pairRequiredFailures($mock,true)===['P03.A','B27.B'],'old component and service stay required');
+unset($mock);
 foreach(["O01.B"=>"SAMPLE_SCOPE_MISMATCH","O02.B"=>"sessions_required","O14.B"=>"SOURCE_CONTEXT_INCOMPLETE_OR_SAMPLED"] as $key=>$reason)
     requirePair($r["cases"][$key]["application"]["evidence"]===$reason,"$key rejection reason");
 foreach(PAIR_COMPONENTS as $id=>$source)foreach(["A","B"] as $side){
