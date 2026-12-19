@@ -9,6 +9,7 @@ require_once __DIR__.'/../ServiceWorkbench/Input.php';
 final class FunnelSample
 {
     private const STEPS=[
+        'lead_qualification'=>['leads','qualified'],
         'cart_checkout'=>['carts','checkouts'],
         'checkout_purchase'=>['checkouts','purchases'],
         'form_completion'=>['starts','completions'],
@@ -22,6 +23,7 @@ final class FunnelSample
         $name=Input::text($data['transition']??null,40);
         [$start,$finish]=self::STEPS[$name]??throw new \InvalidArgumentException('INVALID_TRANSITION');
         $fields=['transition','start','end','closed','start_cohort','end_cohort',$start,$finish];
+        if($name==='lead_qualification')$fields[]='pending';
         if($name==='mobile_purchase')$fields[]='device';
         if($name==='engagement')$fields[]='criterion';
         if(array_diff(array_keys($data),$fields)||!is_bool($data['closed']??null))
@@ -41,6 +43,12 @@ final class FunnelSample
         }
         $result=['scope'=>'IMPORTED_SAMPLE_ONLY','provider_verified'=>false,'transition'=>$name,'period'=>$period,
             'completed_percent'=>null,'not_completed'=>null,'not_completed_percent'=>null];
+        if($name==='lead_qualification'){
+            $pending=Input::integer($data['pending']??null,0,$n);
+            $result+=['leads'=>$n,'pending'=>$pending,'reviewed'=>$n-$pending];
+            $n-=$pending;
+            if($m>$n)throw new \InvalidArgumentException('INCONSISTENT_FUNNEL_COUNTS');
+        }
         if(!$data['closed'])return $result+['reason'=>'OPEN_WINDOW'];
         if($a!==$b)return $result+['reason'=>'COHORT_MISMATCH'];
         if($name==='mobile_purchase'&&($data['device']??null)!=='mobile')return $result+['reason'=>'MOBILE_SCOPE_REQUIRED'];
@@ -49,6 +57,7 @@ final class FunnelSample
             Input::text($data['criterion'],200);
         }
         if($m>$n)throw new \InvalidArgumentException('INCONSISTENT_FUNNEL_COUNTS');
+        if(!$n&&$name==='lead_qualification')return $result+['reason'=>'NO_REVIEWED_LEADS'];
         if(!$n)return $result+['reason'=>'EMPTY_COHORT'];
         $result['completed_percent']=round(100*$m/$n,4);
         $result['not_completed']=$n-$m;

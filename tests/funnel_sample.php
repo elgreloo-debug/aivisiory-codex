@@ -24,3 +24,16 @@ foreach([['activation_ids'=>null],['activation_ids'=>['']],['exposures'=>1],['ex
     catch(InvalidArgumentException $e){}
 }
 echo "PASS funnel, repeated IDs, 3 unmeasured cases, 9 invalid inputs\n";
+
+$leads=['transition'=>'lead_qualification','leads'=>40,'pending'=>10,'qualified'=>12]
+    +array_diff_key($sample,array_flip(['exposures','activation_ids']));
+$r=FunnelSample::transition($leads);
+if($r['completed_percent']!==40.0||$r['reviewed']!==30||$r['not_completed']!==18||$r['pending']!==10)
+    throw new RuntimeException('Pending leads counted as rejections');
+if(FunnelSample::transition(['pending'=>40,'qualified'=>0]+$leads)['reason']!=='NO_REVIEWED_LEADS')
+    throw new RuntimeException('Empty reviewed denominator');
+foreach([['qualified'=>31],['pending'=>41],['pending'=>null],['pending'=>-1]] as $invalid){
+    try{FunnelSample::transition($invalid+$leads);throw new RuntimeException('Bad lead counts accepted');}
+    catch(InvalidArgumentException){}
+}
+echo "PASS qualification denominator and unresolved leads\n";
