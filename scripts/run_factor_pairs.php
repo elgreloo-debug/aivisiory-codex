@@ -47,7 +47,7 @@ try{
     if(is_file($performance))require_once $performance;
     require_once $target.'/src/Services/LocalPageAnalyzer.php';
     require_once $target.'/src/Services/LocalContentGapEvaluator.php';
-    foreach(['/src/Google/SessionTraffic.php','/src/ServiceWorkbench/OrderSnapshot.php','/src/Analytics/FunnelEvents.php','/src/Analytics/FunnelSample.php','/src/ServiceWorkbench/KeywordReview.php'] as $path)
+    foreach(['/src/ServiceWorkbench/LayoutObservation.php','/src/Google/SessionTraffic.php','/src/ServiceWorkbench/OrderSnapshot.php','/src/Analytics/FunnelEvents.php','/src/Analytics/FunnelSample.php','/src/ServiceWorkbench/KeywordReview.php'] as $path)
         if(is_file($target.$path))require_once $target.$path;
     $ready=false;
     try{

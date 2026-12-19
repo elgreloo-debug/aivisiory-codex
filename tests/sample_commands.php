@@ -47,3 +47,14 @@ $traffic=['dimensionHeaders'=>[['name'=>'sessionSource'],['name'=>'sessionMedium
 if(sampleCommand('review_traffic',[],$traffic)['channels']['paid']!==8)throw new RuntimeException('Traffic output');
 sampleCommand('review_traffic',[],['rowCount'=>2]+$traffic,1);
 echo "PASS CLI paths including traffic, safe errors and aggregate-only output\n";
+$layout=['observed_at'=>'2026-01-01T12:00:00Z','viewport_width'=>320,'viewport_height'=>700,
+    'content_width'=>321,'form_operable'=>true,'button_right'=>320.1,'offer_top'=>-1,'offer_bottom'=>100,
+    'navigation_names'=>['DO_NOT_ECHO',"\u{a0}"],'before_y'=>120,'after_y'=>117.5];
+$r=sampleCommand('review_layout',[],$layout);
+if($r['form_without_horizontal_scroll']!==false||$r['offer_inside_vertical_bounds']!==false||
+    $r['unnamed_controls']!==1||$r['narrow_button_overflow']!==true||$r['displacement_px']!==-2.5)
+    throw new RuntimeException('Layout boundaries');
+foreach([['form_operable'=>1],['content_width'=>0],['viewport_width'=>0],['offer_top'=>100],
+    ['navigation_names'=>[]],['button_right'=>'320'],['observed_at'=>''],['arbitrary'=>'DO_NOT_ECHO']] as $bad)
+    sampleCommand('review_layout',[],$bad+$layout,1);
+echo "PASS layout bounds, unnamed controls, fractional displacement and malformed samples\n";

@@ -20,7 +20,9 @@ require_once __DIR__.'/orders.php';
 require_once __DIR__.'/funnel.php';
 const PAIR_INTENT=['B07'=>'Intent review','J01'=>'Information cues','J02'=>'Comparison cues',
     'J03'=>'Purchase cues','J04'=>'Navigation cues','J05'=>'Location cues'];
-const PAIR_COMPONENTS=PAIR_INTENT+PAIR_FUNNEL+PAIR_VISIBILITY+PAIR_PERFORMANCE+PAIR_BRIEFS+[
+const PAIR_LAYOUT=['I16'=>'Form width','I09'=>'Vertical displacement','P18'=>'Button overflow',
+    'H04'=>'Vertical offer bounds','I18'=>'Unnamed controls'];
+const PAIR_COMPONENTS=PAIR_LAYOUT+PAIR_INTENT+PAIR_FUNNEL+PAIR_VISIBILITY+PAIR_PERFORMANCE+PAIR_BRIEFS+[
     'G19'=>'AI referral sessions','O10'=>'Explicit paid medium',
     'O09'=>'Completed registration events','O12'=>'Request-local event deduplication',
     'H07'=>'Price breakdown','H32'=>'Net less supplied costs',
@@ -137,6 +139,18 @@ function pairComponentValue(string $id,array $args):array {
     if(isset(PAIR_BRIEFS[$id]))return pairChecklist($args);
     if($id==='P06'||$id==='J09')return pairSharedGap($args);
     if(isset(PAIR_PERFORMANCE[$id]))return pairPerformance($id,$args);
+    if(isset(PAIR_LAYOUT[$id])){
+        [$field,$data]=match($id){
+            'I16'=>['form_without_horizontal_scroll',['viewport_width'=>$args[0],'content_width'=>$args[1],'form_operable'=>$args[2]]],
+            'I09'=>['displacement_px',['before_y'=>$args[0],'after_y'=>$args[1]]],
+            'P18'=>['narrow_button_overflow',['viewport_width'=>$args[0],'button_right'=>$args[1]]],
+            'H04'=>['offer_inside_vertical_bounds',['offer_top'=>$args[0],'offer_bottom'=>$args[1],'viewport_height'=>$args[2]]],
+            'I18'=>['unnamed_controls',['navigation_names'=>$args[0]]],
+        };
+        $layout=\AIVisiory\ServiceWorkbench\LayoutObservation::review($data+
+            ['observed_at'=>'2026-01-01T10:00:00Z','viewport_width'=>320,'viewport_height'=>800]);
+        return [$layout[$field],$layout];
+    }
     if($id==='K10'||$id==='K11'){
         $row=['url'=>'https://shop.test/p','position'=>3];
         $sample=['observed_at'=>'2026-01-01T12:00:00Z','location'=>'Kyiv'];
