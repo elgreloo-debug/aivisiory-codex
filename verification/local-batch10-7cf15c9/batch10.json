@@ -1,0 +1,290 @@
+{
+    "sha": "7cf15c92ebb536ac104d0c3743289a95bd860115",
+    "scope": "LOCAL_ONLY",
+    "cloud_ci": "PENDING",
+    "accepted": false,
+    "php": "8.4.28",
+    "chromium": "156.0.8078.79",
+    "pdf_pages": 193,
+    "boundaries": "PASS",
+    "tests_sha256": "81a686ef450a0fb193ce037f832ffb02df9d6aba78a5989955f703442e5aa266",
+    "browser_sha256": "3fafb5bb29138b4937005e7c150cbea70756d04f2c9d32c4f989e42ea0f6e952",
+    "cases": [
+        {
+            "language": "en",
+            "case": "schema/before",
+            "ids": [
+                "N12",
+                "N04",
+                "N06",
+                "N05",
+                "H13",
+                "G30"
+            ],
+            "fixture_sha256": "643a31be8987321ae634d91457a7d7c44377b62eb9ef132e1163a408f1bfcad7",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "en",
+            "case": "page_seo/before",
+            "ids": [
+                "C22"
+            ],
+            "fixture_sha256": "682473b0629bbda39df65f90d303406438bbb8271a76add87f8dc06d93f13af3",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "en",
+            "case": "content_gaps/before",
+            "ids": [
+                "B27",
+                "J07"
+            ],
+            "fixture_sha256": "3b4a3a9aeafad866f36a047f8631c52b8a0159ee5f265fb79d51e32c23c8773a",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "en",
+            "case": "competitor_analysis/before",
+            "ids": [
+                "J08"
+            ],
+            "fixture_sha256": "3b4a3a9aeafad866f36a047f8631c52b8a0159ee5f265fb79d51e32c23c8773a",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "en",
+            "case": "schema/after",
+            "ids": [
+                "N12",
+                "N04",
+                "N06",
+                "N05",
+                "H13",
+                "G30"
+            ],
+            "fixture_sha256": "67ce102e14dc144b38ded5c6de7e0a3d75412e19c0385bb431334bfbf0155a6b",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "en",
+            "case": "page_seo/after",
+            "ids": [
+                "C22"
+            ],
+            "fixture_sha256": "f73f0bb956ac17c2b562145ca394f71193ee47a9219c9fbe4ab4b111ced0c55a",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "en",
+            "case": "content_gaps/after",
+            "ids": [
+                "B27",
+                "J07"
+            ],
+            "fixture_sha256": "8ca0bfe5727200f82ffd8a27770757333c01b48516fd6322485983d781670824",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "en",
+            "case": "competitor_analysis/after",
+            "ids": [
+                "J08"
+            ],
+            "fixture_sha256": "8ca0bfe5727200f82ffd8a27770757333c01b48516fd6322485983d781670824",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "ru",
+            "case": "schema/before",
+            "ids": [
+                "N12",
+                "N04",
+                "N06",
+                "N05",
+                "H13",
+                "G30"
+            ],
+            "fixture_sha256": "643a31be8987321ae634d91457a7d7c44377b62eb9ef132e1163a408f1bfcad7",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "ru",
+            "case": "page_seo/before",
+            "ids": [
+                "C22"
+            ],
+            "fixture_sha256": "682473b0629bbda39df65f90d303406438bbb8271a76add87f8dc06d93f13af3",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "ru",
+            "case": "content_gaps/before",
+            "ids": [
+                "B27",
+                "J07"
+            ],
+            "fixture_sha256": "3b4a3a9aeafad866f36a047f8631c52b8a0159ee5f265fb79d51e32c23c8773a",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "ru",
+            "case": "competitor_analysis/before",
+            "ids": [
+                "J08"
+            ],
+            "fixture_sha256": "3b4a3a9aeafad866f36a047f8631c52b8a0159ee5f265fb79d51e32c23c8773a",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "ru",
+            "case": "schema/after",
+            "ids": [
+                "N12",
+                "N04",
+                "N06",
+                "N05",
+                "H13",
+                "G30"
+            ],
+            "fixture_sha256": "67ce102e14dc144b38ded5c6de7e0a3d75412e19c0385bb431334bfbf0155a6b",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "ru",
+            "case": "page_seo/after",
+            "ids": [
+                "C22"
+            ],
+            "fixture_sha256": "f73f0bb956ac17c2b562145ca394f71193ee47a9219c9fbe4ab4b111ced0c55a",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "ru",
+            "case": "content_gaps/after",
+            "ids": [
+                "B27",
+                "J07"
+            ],
+            "fixture_sha256": "8ca0bfe5727200f82ffd8a27770757333c01b48516fd6322485983d781670824",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "ru",
+            "case": "competitor_analysis/after",
+            "ids": [
+                "J08"
+            ],
+            "fixture_sha256": "8ca0bfe5727200f82ffd8a27770757333c01b48516fd6322485983d781670824",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "ua",
+            "case": "schema/before",
+            "ids": [
+                "N12",
+                "N04",
+                "N06",
+                "N05",
+                "H13",
+                "G30"
+            ],
+            "fixture_sha256": "643a31be8987321ae634d91457a7d7c44377b62eb9ef132e1163a408f1bfcad7",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "ua",
+            "case": "page_seo/before",
+            "ids": [
+                "C22"
+            ],
+            "fixture_sha256": "682473b0629bbda39df65f90d303406438bbb8271a76add87f8dc06d93f13af3",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "ua",
+            "case": "content_gaps/before",
+            "ids": [
+                "B27",
+                "J07"
+            ],
+            "fixture_sha256": "3b4a3a9aeafad866f36a047f8631c52b8a0159ee5f265fb79d51e32c23c8773a",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "ua",
+            "case": "competitor_analysis/before",
+            "ids": [
+                "J08"
+            ],
+            "fixture_sha256": "3b4a3a9aeafad866f36a047f8631c52b8a0159ee5f265fb79d51e32c23c8773a",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "ua",
+            "case": "schema/after",
+            "ids": [
+                "N12",
+                "N04",
+                "N06",
+                "N05",
+                "H13",
+                "G30"
+            ],
+            "fixture_sha256": "67ce102e14dc144b38ded5c6de7e0a3d75412e19c0385bb431334bfbf0155a6b",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "ua",
+            "case": "page_seo/after",
+            "ids": [
+                "C22"
+            ],
+            "fixture_sha256": "f73f0bb956ac17c2b562145ca394f71193ee47a9219c9fbe4ab4b111ced0c55a",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "ua",
+            "case": "content_gaps/after",
+            "ids": [
+                "B27",
+                "J07"
+            ],
+            "fixture_sha256": "8ca0bfe5727200f82ffd8a27770757333c01b48516fd6322485983d781670824",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        },
+        {
+            "language": "ua",
+            "case": "competitor_analysis/after",
+            "ids": [
+                "J08"
+            ],
+            "fixture_sha256": "8ca0bfe5727200f82ffd8a27770757333c01b48516fd6322485983d781670824",
+            "html_pdf": "PASS",
+            "chromium_mysql_reopen": "PASS"
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+BROWSER chromium 156.0.8078.79
+PAIR en schema/before N12,N04,N06,N05,H13,G30 PASS
+PAIR en page_seo/before C22 PASS
+PAIR en content_gaps/before B27,J07 PASS
+PAIR en competitor_analysis/before J08 PASS
+PAIR en schema/after N12,N04,N06,N05,H13,G30 PASS
+PAIR en page_seo/after C22 PASS
+PAIR en content_gaps/after B27,J07 PASS
+PAIR en competitor_analysis/after J08 PASS
+PAIR ru schema/before N12,N04,N06,N05,H13,G30 PASS
+PAIR ru page_seo/before C22 PASS
+PAIR ru content_gaps/before B27,J07 PASS
+PAIR ru competitor_analysis/before J08 PASS
+PAIR ru schema/after N12,N04,N06,N05,H13,G30 PASS
+PAIR ru page_seo/after C22 PASS
+PAIR ru content_gaps/after B27,J07 PASS
+PAIR ru competitor_analysis/after J08 PASS
+PAIR ua schema/before N12,N04,N06,N05,H13,G30 PASS
+PAIR ua page_seo/before C22 PASS
+PAIR ua content_gaps/before B27,J07 PASS
+PAIR ua competitor_analysis/before J08 PASS
+PAIR ua schema/after N12,N04,N06,N05,H13,G30 PASS
+PAIR ua page_seo/after C22 PASS
+PAIR ua content_gaps/after B27,J07 PASS
+PAIR ua competitor_analysis/after J08 PASS
