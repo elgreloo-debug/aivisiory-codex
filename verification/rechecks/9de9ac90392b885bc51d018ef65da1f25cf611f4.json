@@ -1,0 +1,58 @@
+{
+    "target": "9de9ac90392b885bc51d018ef65da1f25cf611f4",
+    "affected": {
+        "factor": 1,
+        "service": 0,
+        "gates": 4
+    },
+    "changed_sources": {
+        "public/seo_action_workspace.php": 1
+    },
+    "objects_by_source": {
+        "public/seo_action_workspace.php": [
+            "factor/A01"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex technical review, A01 only, no live Google or manual attestation",
+    "jobs": {
+        "verification/growth-20261217/acceptance.json": {
+            "coverage": {
+                "factor/A01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/service-rules.yml": 50556059338,
+                ".github/workflows/dashboard-metrics.yml": 50556033442
+            },
+            "results": {
+                "positive": "tests/a01_transport.php passed 500 codes and 16 response checks. HTTP 404, 500, unknown and 200 were preserved in the saved A01 panel in 12 Chromium cases. 50556059338 confirmed a01_page_report.",
+                "negative": "Rejected inconsistent final_status, missing response chain, timeout and wrong capture URL. Local tests/integration/a01_browser.py rejected anonymous and wrong URL downloads and found no HTTP 200 or invented date in unknown results.",
+                "integration": "Local tests/integration/factor_persistence_v513.php persisted 349 rows. tests/integration/a01_browser.py passed all 12 EN/RU/UA report states and compared A01 text and PDF across 21 files with pdftotext. tests/seo_runtime_gate_v160.php passed. 50556033442 passed Google checks 22 and SEO OAuth Chromium ru/en/ua with mocked metrics, independent from the stored A01 outcome."
+            },
+            "sources": []
+        },
+        "verification/html9-20261217/acceptance.md": {
+            "coverage": {
+                "factor/A01": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/service-rules.yml": 50556059338,
+                ".github/workflows/dashboard-metrics.yml": 50556033442
+            },
+            "results": {
+                "positive": "Reviewed verification/a01-20261217/acceptance.md against tests/a01_page_report.php. HTTP_CAPTURE matching the requested URL with a redirect and terminal 200 retains two observations and the terminal code. PASS in 50556059338, suite a01_page_report.",
+                "negative": "HTML without capture cannot supply HTTP 200 or a capture date. Wrong URL, mismatched status, future and invalid capture dates rejected. PASS tests/a01_page_report.php and tests/a01_transport.php (500 status values, 16 transport cases).",
+                "integration": "The only changed A01 source is the saved report UI. Local tests/integration/a01_browser.py on MySQL 8.0.46 and Chromium passed 4 reports in EN/RU/UA including missing evidence and historical vs latest. Google data remains separate from HTTP capture. 50556033442 checked the report UI with mock metrics and rejected the wrong URL ID."
+            },
+            "sources": []
+        }
+    }
+}
