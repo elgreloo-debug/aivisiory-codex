@@ -1,0 +1,88 @@
+{
+    "rows": 36,
+    "internal_paths": 45,
+    "characters": {
+        "seo-page-audit": {
+            "ru": 11101,
+            "uk": 13967,
+            "en": 10472
+        },
+        "search-console-ctr": {
+            "ru": 10860,
+            "uk": 13688,
+            "en": 14049
+        },
+        "content-search-intent": {
+            "ru": 10658,
+            "uk": 13475,
+            "en": 13873
+        },
+        "keyword-optimization": {
+            "ru": 10544,
+            "uk": 13469,
+            "en": 13609
+        },
+        "technical-seo-errors": {
+            "ru": 10511,
+            "uk": 13546,
+            "en": 13643
+        },
+        "measure-seo-impact": {
+            "ru": 14728,
+            "uk": 13325,
+            "en": 13590
+        },
+        "seo-audit-tool-cost": {
+            "en": 706,
+            "ru": 739,
+            "uk": 714
+        },
+        "content-gap-analysis": {
+            "en": 727,
+            "ru": 756,
+            "uk": 741
+        },
+        "keyword-cannibalization": {
+            "en": 654,
+            "ru": 716,
+            "uk": 731
+        },
+        "ai-seo-tool-limits": {
+            "en": 691,
+            "ru": 710,
+            "uk": 728
+        },
+        "seo-audit-checklist": {
+            "en": 1505,
+            "ru": 1579,
+            "uk": 1620
+        },
+        "internal-linking-strategy": {
+            "en": 375,
+            "ru": 366,
+            "uk": 388
+        }
+    },
+    "characters_needed": {
+        "seo-audit-tool-cost/en": 9294,
+        "seo-audit-tool-cost/ru": 9261,
+        "seo-audit-tool-cost/uk": 9286,
+        "content-gap-analysis/en": 9273,
+        "content-gap-analysis/ru": 9244,
+        "content-gap-analysis/uk": 9259,
+        "keyword-cannibalization/en": 9346,
+        "keyword-cannibalization/ru": 9284,
+        "keyword-cannibalization/uk": 9269,
+        "ai-seo-tool-limits/en": 9309,
+        "ai-seo-tool-limits/ru": 9290,
+        "ai-seo-tool-limits/uk": 9272,
+        "seo-audit-checklist/en": 8495,
+        "internal-linking-strategy/en": 9625,
+        "seo-audit-checklist/ru": 8421,
+        "internal-linking-strategy/ru": 9634,
+        "seo-audit-checklist/uk": 8380,
+        "internal-linking-strategy/uk": 9612
+    },
+    "missing_candidates": [],
+    "editorial_review": "required"
+}

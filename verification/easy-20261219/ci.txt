@@ -1,0 +1,46 @@
+checks PASS role refresh on two MySQL connections, four transitions, independent manager
+checks {"status":"PASS","checks":172,"cases":[{"daily":false,"imported":false,"action":"cancel"},{"daily":false,"imported":false,"action":"stop"},{"daily":false,"imported":false,"action":"timeout"},{"daily":false,"imported":true,"action":"cancel"},{"daily":false,"imported":true,"action":"stop"},{"daily":false,"imported":true,"action":"timeout"},{"daily":true,"imported":false,"action":"cancel"},{"daily":true,"imported":false,"action":"stop"},{"daily":true,"imported":false,"action":"timeout"},{"daily":true,"imported":true,"action":"cancel"},{"daily":true,"imported":true,"action":"stop"},{"daily":true,"imported":true,"action":"timeout"}]}
+checks PASS Backlinks 4 concurrent saves, conflicting key, user and tenant isolation, empty history, two revocations after claim and restored commit
+checks PASS Backlinks USER_SUPPLIED_DATA input=597819 result=1731698 elapsed cumulative=0.644s parent peak=27262976
+checks PASS Backlinks USER_IMPORTED input=1048576 result=2185318 elapsed cumulative=1.216s parent peak=33886208
+checks PASS Backlinks 18 cancellation, stop and timeout cases with terminal retry, real recovery, immutable history and no billing
+checks {"status":"PASS","checks":116,"profiles":16,"locales":4,"branches":2,"origins":2,"http_server_timezone":"Pacific\/Apia","comparison_version":"report-comparison-20261122-utc-date-ranges","scope":"Actual MySQL\/authenticated HTTP scalar comparison, literal Gregorian durations\/alerts, foreign\/revoked denial\/recovery and immutable saved history;not full P05\/UI\/PDF or host acceptance"}
+checks PASS 51 MySQL comparison assertions
+checks {"status":"PASS","checks":1067,"pdf_text_checks":80,"fixtures_cleaned":8,"scope":"Actual disposable MySQL reanalysis and scalar comparisons both origins\/four locale aliases; legacy snapshots are in-memory; actual HTML\/PDF text, not browser\/visual\/PDF-UA"}
+checks PASS 20 query integration checks
+checks PASS 18 mock/operator checks
+checks {"status":"PASS","checks":263,"scope":"Disposable MySQL blog keyset\/filter\/sort and projects all columns\/revocation; own fixtures removed"}
+checks {"status":"PASS","checks":37,"scope":"Disposable MySQL EN\/RU\/UA recommendations; 125 invalid candidates per locale; no retained writes\/API"}
+checks {"status":"PASS","checks":15,"scope":"Disposable MySQL atomic draft import\/identity conflicts and published translation\/sitemap filtering; own fixtures removed"}
+checks {"inserted":18,"updated":0,"preserved":0}; none published.
+checks {"inserted":0,"updated":18,"preserved":0}; none published.
+dashboard (firefox) BROWSER firefox 142.0.1
+dashboard (firefox) en batch PASS
+dashboard (firefox) en large PASS
+dashboard (firefox) en comparison PASS
+dashboard (firefox) ru batch PASS
+dashboard (firefox) ru large PASS
+dashboard (firefox) ru comparison PASS
+dashboard (firefox) ua batch PASS
+dashboard (firefox) ua large PASS
+dashboard (firefox) ua comparison PASS
+dashboard (chromium) BROWSER chromium 158.0.8127.88
+dashboard (chromium) en batch PASS
+dashboard (chromium) en large PASS
+dashboard (chromium) en comparison PASS
+dashboard (chromium) ru batch PASS
+dashboard (chromium) ru large PASS
+dashboard (chromium) ru comparison PASS
+dashboard (chromium) ua batch PASS
+dashboard (chromium) ua large PASS
+dashboard (chromium) ua comparison PASS
+dashboard (webkit) BROWSER webkit 26.0
+dashboard (webkit) en batch PASS
+dashboard (webkit) en large PASS
+dashboard (webkit) en comparison PASS
+dashboard (webkit) ru batch PASS
+dashboard (webkit) ru large PASS
+dashboard (webkit) ru comparison PASS
+dashboard (webkit) ua batch PASS
+dashboard (webkit) ua large PASS
+dashboard (webkit) ua comparison PASS

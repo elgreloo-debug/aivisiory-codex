@@ -1,0 +1,48 @@
+{"status":"PASS","checks":106,"scope":"Blog locale completeness, public URLs, input allowlists"}
+{"status":"PASS","checks":18,"scope":"Related article empty\/mixed candidates, six-card bound, links and semantics EN\/RU\/UA"}
+{"status":"PASS","checks":19,"scope":"Independent sitemap\/header\/pagination and draft validation contracts; no writes\/API"}
+PASS bounded query parsing and10 malformed search/page filters
+{"status":"PASS","checks":980,"zones":4,"cases":3,"nested_range_controls":3,"locales":4,"branches":2,"origins":2,"comparison_version":"report-comparison-20261122-utc-date-ranges","scope":"Literal date-only comparison invariance, DST\/leap\/skipped-host-day, unequal\/invalid periods and declared source-calendar rejection;no full P05\/host acceptance"}
+{"status":"PASS","checks":108,"cases":5,"locales":3,"scope":"Literal alert1\u21920,period duration\/overlap and metric mismatch;not causal\/source\/full acceptance","provider_calls":0}
+{"status":"PASS","assertions":193,"scope":"Invalid\/missing source context on either side;no manufactured changes;HTML\/PDF locale andimmutable evidence"}
+{"status":"PASS","checks":120,"scope":"HTML comparison section and actual PDF localized states\/change\/limitations,immutable stored codes EN\/RU\/UK\/UA"}
+PASS 177 dataset comparison assertions
+22 dictionaries, 830 keys, 0 issues
+PASS locale inventory
+batch_import_metadata_v519
+PASS strict import service/period/currency/metadata contract
+batch_import_text_20261112
+{"status":"PASS","checks":81,"scope":"Import error messages and locale parity, unknown-code fallback"}
+batch_limit_hint_20261112
+{"status":"PASS","checks":11,"scope":"Localized active row limit and distinct source\/normalized byte hints"}
+large_limit_hint_20261112
+{"status":"PASS","checks":152,"scope":"Large import active\/off hint, upload locale keys\/values and immutable other labels"}
+report_comparison_reason_text_v522
+PASS localized comparison reasons
+report_comparison_v514
+PASS currency/project/period/provenance comparison boundaries
+import_comparison_v515
+PASS missing source fail-closed; synthetic explicit source sample scope, unknown period, methods, invalid calendar date
+decline_content_comparison_20261115
+{"status":"PASS","checks":52,"scope":"Different content,metric,timezone incomparable;missing\/malformed context fail closed;JSON key order immaterial"}
+server_file_preflight_20261115
+{"status":"PASS","checks":39,"scope":"Measured raw source16MiB boundary, growing source, canonical CSV\/NDJSON\/JSONL\/JSON rows10000\/10001, GSC+GA4 native rows, NO compatibility and locales"}
+pilot_row_limits_20261112
+{"status":"PASS","checks":27,"scope":"Opt-in row ceiling, strict flag, GSC\/GA4 native boundaries, localized errors"}
+{"status":"PASS","checks":36,"scope":"Independent exact byte boundaries, malformed limits, empty/missing file; browser preflight only"}
+{"status":"PASS","checks":31,"scope":"CSV logical records with embedded LF,canonical JSON,NDJSON,GSC+GA4 native10000/10001,iterator cleanup,pause,invalid policy and default larger input"}
+PASS CSV/JSON chunking,quoted multiline,UTF8 byte boundaries,metadata and malformed records
+PASS native metadata,1201row chunking,global counts,manifest rejection and escaped-URL byte budget
+content_error_translations_20261115
+{"status":"PASS","checks":13,"scope":"New error messages EN\/RU\/UK\/UA nonempty,UA alias"}
+dashboard_localization_v206
+PASS dashboard localization v206
+test_service_csv_export_v339
+PASS service CSV export v339
+p0_export_chain_20261106
+{"status":"PASS","assertions":54,"pdfs":9,"scope":"P0 fix and both keyword branches, EN\/RU\/UK, real Unicode PDF and immutable reanalysis. Not PDF-UA\/full visual certification."}
+PASS 5/5 locale profiles: GSC zero/null, true chart maximum, localized previous metrics, GA4, empty, auth, escaping; DOM double only.
+PASS 5/5 locale profiles: list/status/transition/focus/race/impact/empty/session/transport/invalid selection; DOM double only.
+PASS 5/5 locale profiles: GSC sample, translated deterministic recommendation, save, empty, denied; DOM double only.
+PASS 6 mail templates, subject and expiry text, UA alias, no delivery
+PASS account policy: trusted URLs, ciphertext validation, password limits, long-password integrity and localized safe forms
