@@ -1,0 +1,29 @@
+{
+    "object": "factor/P11",
+    "reviewer": "Codex — definition, unit, applicability and excluded inferences only",
+    "sha": "c1bc5c3cb7ff03ec1a72457e5cf32a98fc1a445b",
+    "ci": {
+        "sha": "c1bc5c3cb7ff03ec1a72457e5cf32a98fc1a445b",
+        "status": "PASS",
+        "evidence": "verification/specs-c1bc5c3c/run.json"
+    },
+    "sources": {
+        "docs/factor-specs/P.md": "1182c6225c55c79d87893ce34b60770d0da4b079e50e3caa02904e1cf9bcf1c6",
+        "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
+        "tests/factor_specifications.php": "875b31dd2e3881d0ae17a3b115ebb8b94fc633f64e0796f08614e690804d52b2",
+        "tests/fixtures/local/factor_pairs.tsv": "ebaed839c235e2f421a1d3ead572b2d16e9658c6f9db040824989d9c68a9db1f",
+        "tests/fixtures/local/factor_inputs.json": "7e30369f27f53c2b4780304f4c8894717fa853d880f236accdf8fdfd052906ef",
+        ".github/workflows/factor-specifications.yml": "48c41023659bc0e551d2bc87a2da329a6f8c87adb31d8f3ea5bd3bd5ceaf2221"
+    },
+    "evidence": {
+        "verification/specs-c1bc5c3c/run.json": "5eb35d13b16406681fcd0bc2fd9dd2e0c7dec9f86614e0f977a153c49a55cef1",
+        "verification/specs-c1bc5c3c/results.txt": "574126c2a1f82afe09a48c05ba14a8fbce20fc2787ea94bc1be811a5727e746d",
+        "verification/specs-c1bc5c3c/README.md": "3650bfb0782ea3efb2b2ef9efcbf2d7f6e5dba7304d3b32aeb5d8c2fa61cb029"
+    },
+    "gates": {
+        "specification": {
+            "status": "PASS",
+            "evidence": "verification/specs-c1bc5c3c/README.md"
+        }
+    }
+}
