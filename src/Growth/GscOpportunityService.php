@@ -28,7 +28,7 @@ final class GscOpportunityService {
   $binding=GoogleMetrics::binding($db,$tenant,$user,$project,'GSC');
   $resource=(string)$binding['resource_id'];
   if(!str_starts_with($resource,'sc-domain:')&&!preg_match('~^https?://~',$resource))throw new \RuntimeException('INVALID_GSC_RESOURCE');
-  $token=GoogleConnections::accessToken($db,$tenant,$user,$project,(int)$binding['connection_id']);
+  $token=GoogleConnections::accessToken($db,$tenant,$user,$project,(int)$binding['connection_id'],'GSC');
   [$start,$end]=GoogleMetrics::dates($days);
   $url='https://searchconsole.googleapis.com/webmasters/v3/sites/'.rawurlencode($resource).'/searchAnalytics/query';
   $response=GoogleOAuth::requestJson($url,self::payload($start,$end),$token);

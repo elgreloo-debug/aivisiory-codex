@@ -6,26 +6,55 @@ require_once __DIR__.'/../Integration/ExternalIntegrationPolicy.php';
 require_once __DIR__.'/../Http/BoundedResponse.php';
 
 final class GoogleOAuth {
- public const SCOPES=['https://www.googleapis.com/auth/webmasters.readonly','https://www.googleapis.com/auth/analytics.readonly','openid','email'];
+ private const READ = [
+  'GSC'=>'https://www.googleapis.com/auth/webmasters.readonly',
+  'GA4'=>'https://www.googleapis.com/auth/analytics.readonly',
+ ];
+ public static function scopes(string $source):array {
+  if(!isset(self::READ[$source]))throw new \InvalidArgumentException('INVALID_RESOURCE_TYPE');
+  return [self::READ[$source],'openid','email'];
+ }
+ public static function checkScope(string $scope,string $source):void {
+  $granted=preg_split('/\s+/',trim($scope));
+  // Google returns a canonical URL in place of the email alias.
+  $granted=array_map(static fn($s)=>$s==='https://www.googleapis.com/auth/userinfo.email'?'email':$s,$granted);
+  $expected=self::scopes($source);
+  if(array_diff($expected,$granted))throw new \RuntimeException('GOOGLE_SCOPE_MISSING');
+  if(array_diff($granted,$expected))throw new \RuntimeException('GOOGLE_SCOPE_UNEXPECTED');
+ }
  public static function config():array {
   $id=getenv('AIVISIORY_GOOGLE_CLIENT_ID')?:'';$secret=getenv('AIVISIORY_GOOGLE_CLIENT_SECRET')?:'';
   $redirect=getenv('AIVISIORY_GOOGLE_REDIRECT_URI')?:'';
-  if($id===''||$secret===''||!preg_match('~^https://[^?#]+/google_callback\.php$~D',$redirect) && !preg_match('~^http://localhost(?::\d+)?/aivisiory/public/google_callback\.php$~D',$redirect))throw new \RuntimeException('GOOGLE_CONFIG_REQUIRED');
+  $https=filter_var($redirect,FILTER_VALIDATE_URL) && !str_contains($redirect,'@')
+    && preg_match('~^https://[^?#]+/(?:google_callback\.php|oauth/google/callback)$~D',$redirect);
+  $local=preg_match('~^http://localhost(?::\d+)?/aivisiory/(?:public/google_callback\.php|oauth/google/callback)$~D',$redirect);
+  if($id===''||$secret===''||(!$https&&!$local))throw new \RuntimeException('GOOGLE_CONFIG_REQUIRED');
   return [$id,$secret,$redirect];
  }
- public static function begin(array &$session,int $tenant,int $user,int $project):string {
+ public static function begin(array &$session,int $tenant,int $user,int $project,string $source="",string $lang="en"):string {
   ExternalIntegrationPolicy::assertApproved('google');
-  return self::prepareAuthorization($session,$tenant,$user,$project);
+  return self::prepareAuthorization($session,$tenant,$user,$project,$source,$lang);
  }
  /** Build local PKCE state only. Never redirects or sends a request. */
- public static function prepareAuthorization(array &$session,int $tenant,int $user,int $project):string {
+ public static function prepareAuthorization(array &$session,int $tenant,int $user,int $project,string $source,string $lang="en"):string {
+  $scopes=self::scopes($source);
   [$id,,$redirect]=self::config();
   $state=bin2hex(random_bytes(32));$verifier=self::base64url(random_bytes(32));
-  $session['google_oauth_pending']=['state'=>$state,'verifier'=>$verifier,'tenant'=>$tenant,'user'=>$user,'project'=>$project,'created'=>time()];
-  return 'https://accounts.google.com/o/oauth2/v2/auth?'.http_build_query(['client_id'=>$id,'redirect_uri'=>$redirect,'response_type'=>'code','scope'=>implode(' ',self::SCOPES),'access_type'=>'offline','prompt'=>'consent','include_granted_scopes'=>'false','state'=>$state,'code_challenge'=>self::base64url(hash('sha256',$verifier,true)),'code_challenge_method'=>'S256'],'','&',PHP_QUERY_RFC3986);
+  // Keep at most one pending request per source. A second tab may connect the other service.
+  $requests=$session['google_oauth_pending']??[];
+  $session['google_oauth_pending']=[];
+  foreach($requests as $key=>$request){
+   if(is_array($request) && isset(self::READ[$request['source']??'']) && $request['source']!==$source
+      && ($request['created']??0)>=time()-600) $session['google_oauth_pending'][$key]=$request;
+  }
+  $session["google_oauth_pending"][$state]=["lang"=>in_array($lang,["ru","uk"],true)?$lang:"en","source"=>$source,'state'=>$state,'verifier'=>$verifier,'tenant'=>$tenant,'user'=>$user,'project'=>$project,'created'=>time()];
+  return 'https://accounts.google.com/o/oauth2/v2/auth?'.http_build_query(['client_id'=>$id,'redirect_uri'=>$redirect,'response_type'=>'code','scope'=>implode(' ',$scopes),'access_type'=>'offline','prompt'=>'consent','include_granted_scopes'=>'false','state'=>$state,'code_challenge'=>self::base64url(hash('sha256',$verifier,true)),'code_challenge_method'=>'S256'],'','&',PHP_QUERY_RFC3986);
  }
  public static function consume(array &$session,string $state,int $tenant,int $user):array {
-  $p=$session['google_oauth_pending']??null;unset($session['google_oauth_pending']);
+  $p=$session['google_oauth_pending'][$state]??null;
+  unset($session['google_oauth_pending'][$state]);
+  if(empty($session['google_oauth_pending']))unset($session['google_oauth_pending']);
+  if(!is_array($p)||!isset(self::READ[$p['source']??'']))throw new \RuntimeException('OAUTH_STATE_INVALID');
   if(!is_array($p)||!is_string($p['state']??null)||!hash_equals($p['state'],$state)||($p['tenant']??null)!==$tenant||($p['user']??null)!==$user||!is_int($p['created']??null)||time()-$p['created']>600||time()<$p['created']||!is_string($p['verifier']??null)||!preg_match('/^[A-Za-z0-9_-]{43,128}$/D',$p['verifier'])||!is_int($p['project']??null)||$p['project']<1)throw new \RuntimeException('OAUTH_STATE_INVALID');
   return $p;
  }
@@ -73,9 +102,9 @@ final class GoogleOAuth {
  public static function refresh(string $refresh):array {
   [$id,$secret]=self::config();return self::request('https://oauth2.googleapis.com/token',['refresh_token'=>$refresh,'client_id'=>$id,'client_secret'=>$secret,'grant_type'=>'refresh_token']);
  }
- public static function validateTokens(array $tokens):void {
+ public static function validateTokens(array $tokens,string $source):void {
   if(!is_string($tokens['access_token']??null)||strlen($tokens['access_token'])<10||!is_int($tokens['expires_in']??null)||$tokens['expires_in']<1)throw new \RuntimeException('GOOGLE_TOKEN_INVALID');
-  $scopes=explode(' ',(string)($tokens['scope']??''));foreach(self::SCOPES as $scope){if(!in_array($scope,$scopes,true))throw new \RuntimeException('GOOGLE_SCOPE_MISSING');}
+  self::checkScope(is_string($tokens["scope"]??null)?$tokens["scope"]:"",$source);
  }
  public static function identity(string $accessToken):array {
   $data=self::request('https://openidconnect.googleapis.com/v1/userinfo',null,$accessToken);

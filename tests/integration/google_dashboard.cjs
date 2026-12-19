@@ -1,11 +1,13 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright-core');
+const engine=process.env.GOOGLE_TEST_ENGINE||'chromium';
+assert.ok(['chromium','firefox','webkit'].includes(engine));
+const driver=require('playwright-core')[engine];
 const {DASHBOARD_ADDRESS:address,PROJECT:project,SID:sid,REVOKED:revoked,OTHER:other}=process.env;
 assert.match(address,/^127\.0\.0\.1:\d+$/);
 const base='http://'+address, api=base+'/aivisiory/api/google/metrics';
 (async()=>{
- const browser=await chromium.launch({executablePath:process.env.CHROME_BIN});
+ const browser=await driver.launch(engine==='chromium'?{executablePath:process.env.CHROME_BIN,args:['--disable-background-networking']}:{});
  try{
  const page=await browser.newPage();
  page.setDefaultTimeout(6000);
@@ -53,6 +55,7 @@ const base='http://'+address, api=base+'/aivisiory/api/google/metrics';
    const response=await page.request.post(api,{form:{csrf,source:'GSC',project_id:revoked}});
    assert.equal(response.status(),403);
    const payload={status:'VERIFIED',source:'GA4',start:'2026-10-01',end:'2026-10-07',fetched_at:'2026-10-08',
+    summary:{sessions:11,active_users:7,key_events:1.5},
     rows:[{date:'2026-10-01',sessions:12,active_users:8,key_events:1.5}],
     previous:{start:'2026-09-24',end:'2026-09-30',row_count:0,summary:{sessions:0}}};
    await form.locator('#metrics-source').selectOption('GA4');
@@ -64,10 +67,15 @@ const base='http://'+address, api=base+'/aivisiory/api/google/metrics';
    assert.equal(await out.getByRole('rowheader').innerText(),'2026-10-01');
    assert.ok((await out.locator('.analytics-comparison').innerText()).includes(empty));
    assert.equal(await out.locator('.analytics-comparison .metric').count(),0);
+   assert.equal(await out.locator(':scope > .analytics-summary .metric strong').first().innerText(),'11');
+   assert.equal(await out.locator('tbody td').first().innerText(),'12');
+   assert.equal(await out.getByRole('table').count(),1);
+   if(engine==='chromium'){
    const cdp=await page.context().newCDPSession(page);
    const ax=await cdp.send('Accessibility.getFullAXTree');
    assert.ok(ax.nodes.some(n=>n.role?.value==='table'&&n.name?.value.includes(caption)));
    await cdp.detach();
+   }
    const ratio=await out.locator('svg').evaluate(svg=>{
     const luminance=color=>color.match(/\d+/g).slice(0,3).map(c=>Number(c)/255)
       .map(c=>c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4)
@@ -99,7 +107,22 @@ const base='http://'+address, api=base+'/aivisiory/api/google/metrics';
     assert.equal(await out.innerText(),'');
     assert.equal(await button.getAttribute('aria-disabled'),'false');
    }
-   console.log('PASS dashboard',lang,width,'HTTP, keyboard, table AX, comparison, stale response, session');
+   const settings=await page.goto(base+'/aivisiory/google-resources?lang='+lang+'&project_id='+project);
+   assert.equal(settings.status(),200);
+   for(const type of ['GSC','GA4']){
+    const control=page.locator('button[name=source][value='+type+']');
+    assert.equal(await control.isDisabled(),true);
+    assert.ok((await control.innerText()).includes('Google'));
+    const deniedStart=await page.request.post(base+'/aivisiory/google-connect',{
+     form:{csrf,project_id:project,source:type,lang},maxRedirects:0
+    });
+    assert.equal(deniedStart.status(),403);
+    assert.equal(deniedStart.headers().location,undefined);
+    assert.ok((await deniedStart.text()).includes({en:'Cannot connect',ru:'Не удалось',ua:'Не вдалося'}[lang]));
+   }
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'settings overflow');
+   console.log('GOOGLE',engine,lang,width,'PASS');
+   console.log('PASS dashboard',lang,width,'HTTP, keyboard, table, comparison, stale response, session');
   }
  }
  assert.deepEqual(errors,[]);

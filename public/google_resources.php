@@ -5,6 +5,7 @@ require_once __DIR__.'/../src/Security.php';
 require_once __DIR__.'/../src/SessionGuard.php';
 require_once __DIR__.'/../src/Db.php';
 require_once __DIR__.'/../src/Google/GoogleConnections.php';
+require_once __DIR__."/../src/Google/GoogleOAuth.php";
 
 use AIVisiory\Navigation\Breadcrumbs;
 use AIVisiory\Security\Security;
@@ -26,6 +27,20 @@ $lang = $_GET['lang'] ?? $_SESSION['locale'] ?? 'en';
 if ($lang === 'ua') $lang = 'uk';
 if (!is_string($lang) || !isset($copy[$lang])) $lang = 'en';
 $t = $copy[$lang];
+$enabled = false;
+try {
+    \AIVisiory\Integration\ExternalIntegrationPolicy::assertApproved('google');
+    $enabled = true;
+} catch (RuntimeException $error) {
+    if ($error->getMessage() !== 'EXTERNAL_INTEGRATION_NOT_APPROVED') throw $error;
+}
+[$connect,$choose,$attach,$noResources,$failed] = match ($lang) {
+    'ru'=>['Подключить','Выбрать ресурс','Привязать к проекту','Доступных ресурсов нет.','Не удалось получить или привязать ресурс. Проверьте права и повторите попытку.'],
+    'uk'=>['Підключити','Вибрати ресурс','Прив’язати до проєкту','Немає доступних ресурсів.','Не вдалося отримати або прив’язати ресурс. Перевірте права та повторіть спробу.'],
+    default=>['Connect','Choose resource','Link to project','No accessible resources.','Could not load or link the resource. Check access and try again.'],
+};
+$selection = null;
+$services = ['GSC'=>'Google Search Console','GA4'=>'Google Analytics 4'];
 $e = static fn(mixed $value): string => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $message = '';
 try {
@@ -46,8 +61,33 @@ try {
             header('Location: /aivisiory/google-resources?project_id='.$project.'&lang='.$lang, true, 303);
             exit;
         }
-        if ($action === 'bind') {
-            $message = $t['paused'];
+        if (in_array($action,['choose','bind'],true)) {
+            $source=$_POST['source']??'';
+            if (!is_string($source) || !isset($services[$source])) throw new InvalidArgumentException('INVALID_RESOURCE_TYPE');
+            if (!$enabled) {
+                $message=$t['paused'];
+            } else {
+                $args=[$db,$identity['tenant_id'],$identity['user_id'],$project,$connection];
+                try {
+                    if ($action==='choose') {
+                        $token=GoogleConnections::accessToken(...[...$args,$source]);
+                        $resources=GoogleConnections::resources($token,$source);
+                        unset($token);
+                        // Do not render a provider response after revocation.
+                        GoogleConnections::assertCurrent(...[...$args,$source]);
+                        $selection=[$connection,$source,$resources];
+                    } else {
+                        $resource=$_POST['resource']??null;
+                        if (!is_string($resource)) throw new InvalidArgumentException('INVALID_RESOURCE');
+                        GoogleConnections::bind(...[...$args,$source,$resource]);
+                        header('Location: /aivisiory/google-resources?project_id='.$project.'&lang='.$lang,true,303);
+                        exit;
+                    }
+                } catch (Throwable $failure) {
+                    http_response_code(403);
+                    $message=$failed;
+                }
+            }
         } else {
             http_response_code(400);
             throw new InvalidArgumentException('INVALID_ACTION');
@@ -68,8 +108,59 @@ try {
 $crumbs = Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$t['dashboard'],'url'=>'/aivisiory/dashboard?lang='.$lang],['label'=>$t['title']]], $lang);
 ?><!doctype html><html lang="<?=$e($lang)?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>AIVisiory — <?=$e($t['title'])?></title><link rel="stylesheet" href="/aivisiory/assets/css/dashboard.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"></head><body><main class="shell">
 <?=$crumbs?><nav class="locale-switch" aria-label="<?=$e($t['language'])?>"><a href="?project_id=<?=$project?>&lang=en" lang="en">EN</a> · <a href="?project_id=<?=$project?>&lang=ru" lang="ru">RU</a> · <a href="?project_id=<?=$project?>&lang=uk" lang="uk">UA</a></nav>
-<p><a href="/aivisiory/dashboard?lang=<?=$e($lang)?>">← <?=$e($t['dashboard'])?></a></p><h1><?=$e($t['title'])?></h1><p><?=$e($t['intro'])?></p><p class="notice" role="status"><?=$e($t['paused'])?></p><p><?=$e($t['access'])?></p>
+<p><a href="/aivisiory/dashboard?lang=<?=$e($lang)?>">← <?=$e($t['dashboard'])?></a></p>
+<h1><?=$e($t['title'])?></h1>
+<?php if (!$enabled): ?>
+<p><?=$e($t['intro'])?></p><p class="notice" role="status"><?=$e($t['paused'])?></p>
+<?php endif; ?>
+<p><?=$e($t['access'])?></p>
+<form method="post" action="/aivisiory/google-connect">
+<input type="hidden" name="lang" value="<?=$e($lang)?>">
+<input type="hidden" name="project_id" value="<?=$project?>">
+<input type="hidden" name="csrf" value="<?=$e($csrf)?>">
+<?php foreach ($services as $source=>$name): ?>
+<button type="submit" name="source" value="<?=$source?>"<?=$enabled?'':' disabled'?>><?=$e($connect.' '.$name)?></button>
+<?php endforeach; ?>
+</form>
 <?php if ($message !== ''): ?><p role="status"><?=$e($message)?></p><?php endif; ?>
 <?php foreach ($bindings as $binding): ?><p><strong><?=$e($binding['resource_type'])?></strong>: <?=$e($binding['display_name'])?></p><?php endforeach; ?>
-<?php if (!$connections): ?><p><?=$e($t['empty'])?></p><?php else: foreach ($connections as $connection): ?><section class="panel"><h2><?=$e($t['connection'])?>: <?=$e($connection['google_email'])?></h2><form method="post" onsubmit="return confirm(<?=json_encode($t['confirm'], JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP)?>)"><input type="hidden" name="csrf" value="<?=$e($csrf)?>"><input type="hidden" name="lang" value="<?=$e($lang)?>"><input type="hidden" name="project_id" value="<?=$project?>"><input type="hidden" name="connection_id" value="<?=$e($connection['id'])?>"><button type="submit" name="action" value="disconnect"><?=$e($t['disconnect'])?></button></form></section><?php endforeach; endif; ?>
+<?php if (!$connections): ?><p><?=$e($t['empty'])?></p><?php endif; ?>
+<?php foreach ($connections as $connection):
+    $kind=$connection['consent_source'];
+    $labels=$kind==='LEGACY'?$services:[$kind=>$services[$kind]];
+?>
+<section class="panel">
+<h2><?=$e($t['connection'])?> · <?=$e(implode(' + ',$labels))?> · <?=$e($connection['google_email'])?></h2>
+<details><summary><?=$e($t["disconnect"])?></summary><p><?=$e($t["confirm"])?></p>
+<form method="post" action="?project_id=<?=$project?>&amp;lang=<?=$e($lang)?>">
+<input type="hidden" name="csrf" value="<?=$e($csrf)?>">
+<input type="hidden" name="project_id" value="<?=$project?>">
+<input type="hidden" name="connection_id" value="<?=$e($connection['id'])?>">
+<button type="submit" name="action" value="disconnect"><?=$e($t['disconnect'].' · '.implode(' + ',$labels))?></button>
+</form>
+</details>
+<?php if ($enabled): foreach ($labels as $source=>$label):
+    $selected=$selection && $selection[0]===(int)$connection['id'] && $selection[1]===$source;
+?>
+<form method="post" action="?project_id=<?=$project?>&amp;lang=<?=$e($lang)?>">
+<input type="hidden" name="csrf" value="<?=$e($csrf)?>">
+<input type="hidden" name="project_id" value="<?=$project?>">
+<input type="hidden" name="connection_id" value="<?=$e($connection['id'])?>">
+<input type="hidden" name="source" value="<?=$source?>">
+<?php if (!$selected): ?>
+<button type="submit" name="action" value="choose"><?=$e($choose.' · '.$label)?></button>
+<?php elseif (!$selection[2]): ?><p role="status"><?=$e($noResources)?></p>
+<?php else: ?>
+<label><?=$e($choose.' · '.$label)?>
+<select name="resource" required><option value="">—</option>
+<?php foreach ($selection[2] as $resource): ?>
+<option value="<?=$e($resource['id'])?>"><?=$e($resource['name'])?></option>
+<?php endforeach; ?>
+</select></label>
+<button type="submit" name="action" value="bind"><?=$e($attach)?></button>
+<?php endif; ?>
+</form>
+<?php endforeach; endif; ?>
+</section>
+<?php endforeach; ?>
 </main></body></html>

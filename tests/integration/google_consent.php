@@ -1,0 +1,115 @@
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli'||getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES')exit(77);
+require_once __DIR__.'/../support/LargeDatasetFixture.php';
+require_once __DIR__.'/../../src/Security.php';
+require_once __DIR__.'/../../src/Google/GoogleOAuth.php';
+require_once __DIR__.'/../../src/Google/GoogleConnections.php';
+require_once __DIR__.'/../../src/Google/GoogleMetrics.php';
+use AIVisiory\Google\{GoogleOAuth as OAuth, GoogleConnections as Connections, GoogleMetrics as Metrics};
+
+function verifyGoogle(bool $ok,string $why):void {
+    if (!$ok) throw new LogicException($why);
+}
+function expectGoogle(string $reason,callable $call):void {
+    try { $call(); } catch (RuntimeException|InvalidArgumentException $e) {
+        verifyGoogle($reason===$e->getMessage(),"expected $reason, got ".$e->getMessage());
+        return;
+    }
+    throw new LogicException("expected $reason");
+}
+putenv('AIVISIORY_TOKEN_ENCRYPTION_KEY='.base64_encode(random_bytes(32)));
+putenv('AIVISIORY_GOOGLE_CLIENT_ID=test-id');
+putenv('AIVISIORY_GOOGLE_CLIENT_SECRET=test-secret');
+putenv('AIVISIORY_GOOGLE_REDIRECT_URI=https://example.invalid/google_callback.php');
+$f=new LargeDatasetFixture();
+$db=$f->db;
+$args=[$db,$f->tenant,$f->user,$f->projects[0]];
+$who=['sub'=>'123456789','email'=>'user@example.invalid'];
+$tabs=[];
+$read=['GSC'=>'webmasters','GA4'=>'analytics'];
+try {
+    if (in_array('--upgrade',$argv,true)) {
+        $access=OAuth::encrypt('fixture-legacy-token');
+        $scopes=implode(' ',array_unique([...OAuth::scopes('GSC'),...OAuth::scopes('GA4')]));
+        $db->prepare('INSERT INTO google_connections(tenant_id,project_id,user_id,google_subject,access_token_enc,expires_at,scopes) VALUES(?,?,?,?,?,DATE_ADD(UTC_TIMESTAMP(), INTERVAL 1 HOUR),?)')
+            ->execute([$f->tenant,$f->projects[0],$f->user,$who['sub'],$access,$scopes]);
+        $legacy=(int)$db->lastInsertId();
+        $db->prepare("INSERT INTO google_resource_bindings(tenant_id,project_id,connection_id,resource_type,resource_id,display_name) VALUES(?,?,?,'GSC','sc-domain:example.org','legacy')")
+            ->execute([$f->tenant,$f->projects[0],$legacy]);
+        $proc=proc_open([PHP_BINARY,'scripts/migrate.php','--apply'],[['file','/dev/null','r'],['file','/dev/null','w'],STDERR],$pipes);
+        verifyGoogle(proc_close($proc)===0,'upgrade failed');
+        foreach (['GSC','GA4'] as $type) verifyGoogle(Connections::accessToken(...[...$args,$legacy,$type])==='fixture-legacy-token','legacy access');
+        verifyGoogle((int)Metrics::binding(...[...$args,'GSC'])['connection_id']===$legacy,'legacy binding');
+        Connections::disconnect(...[...$args,$legacy]);
+    }
+    foreach ($read as $type=>$api) {
+        $url=OAuth::prepareAuthorization($tabs,$f->tenant,$f->user,$f->projects[0],$type);
+        parse_str(parse_url($url,PHP_URL_QUERY),$p);
+        verifyGoogle($p['scope']==="https://www.googleapis.com/auth/$api.readonly openid email"
+            && $p['include_granted_scopes']==='false','minimal consent');
+        $states[$type]=$p['state'];
+        $tokens[$type]=['access_token'=>bin2hex(random_bytes(18)),'refresh_token'=>bin2hex(random_bytes(18)),
+            'scope'=>str_replace(' email',' https://www.googleapis.com/auth/userinfo.email',$p['scope']),'expires_in'=>3600];
+    }
+    foreach (['GA4','GSC'] as $type) {
+        $pending=OAuth::consume($tabs,$states[$type],$f->tenant,$f->user);
+        verifyGoogle($pending['source']===$type,'mixed tabs');
+        expectGoogle('OAUTH_STATE_INVALID',fn()=>OAuth::consume($tabs,$states[$type],$f->tenant,$f->user));
+        expectGoogle('EXTERNAL_INTEGRATION_NOT_APPROVED',fn()=>OAuth::begin($tabs,1,1,1,$type));
+        Connections::save(...[...$args,$tokens[$type],$who,$type]);
+    }
+    expectGoogle('INVALID_RESOURCE_TYPE',fn()=>OAuth::prepareAuthorization($tabs,1,1,1,'all'));
+    expectGoogle('GOOGLE_SCOPE_MISSING',fn()=>Connections::save(...[...$args,$tokens['GA4'],$who,'GSC']));
+    $extra=$tokens['GSC'];
+    $extra['scope'].=' '.OAuth::scopes('GA4')[0];
+    expectGoogle('GOOGLE_SCOPE_UNEXPECTED',fn()=>Connections::save(...[...$args,$extra,$who,'GSC']));
+    $ids=array_column(Connections::list(...$args),'id','consent_source');
+    verifyGoogle(count($ids)===2 && $ids['GSC']!==$ids['GA4'],'independent rows');
+    verifyGoogle(session_start(\AIVisiory\Security\Security::sessionOptions(false)),"session");
+    $_SESSION=['tenant_id'=>$f->tenant,'user_id'=>$f->user,'authenticated_at'=>time(),
+        'last_seen_at'=>time(),'credentials_version'=>1,'csrf'=>bin2hex(random_bytes(32))];
+    foreach (['en'=>'Connect','ru'=>'Подключить','uk'=>'Підключити'] as $lang=>$label) {
+        $_SERVER['REQUEST_METHOD']='GET';
+        $_GET=['project_id'=>$f->projects[0],'lang'=>$lang];
+        ob_start();
+        (static function(){require __DIR__.'/../../public/google_resources.php';})();
+        $html=ob_get_clean();
+        verifyGoogle(substr_count($html,'name="source"')===2 && substr_count($html,' disabled>')===2 &&
+            str_contains($html,$label.' Google Search Console') && str_contains($html,$label.' Google Analytics 4')
+            && !str_contains($html,$tokens['GSC']['access_token']) && !str_contains($html,$tokens['GA4']['access_token']),"settings $lang");
+    }
+    session_destroy();
+    foreach (['GA4'=>'GSC','GSC'=>'GA4'] as $type=>$other) {
+        $id=(int)$ids[$type];
+        Connections::assertCurrent(...[...$args,$id,$type]);
+        verifyGoogle(Connections::accessToken(...[...$args,$id,$type])===$tokens[$type]['access_token'],'wrong token');
+        expectGoogle('GOOGLE_SCOPE_MISSING',fn()=>Connections::accessToken(...[...$args,$id,$other]));
+        expectGoogle('GOOGLE_SCOPE_MISSING',fn()=>Connections::bind(...[...$args,$id,$other,'test']));
+        expectGoogle('FORBIDDEN',fn()=>Connections::accessToken($db,$f->tenant,$f->user,$f->projects[1],$id,$type));
+        $db->prepare('INSERT INTO google_resource_bindings(tenant_id,project_id,connection_id,resource_type,resource_id,display_name) VALUES(?,?,?,?,?,?)')
+            ->execute([$f->tenant,$f->projects[0],$id,$type,$type==='GSC'?'sc-domain:example.org':'properties/123','local']);
+        verifyGoogle((int)Metrics::binding(...[...$args,$type])['connection_id']===$id,'binding');
+    }
+    $id=(int)$ids['GSC'];
+    $db->prepare("UPDATE google_resource_bindings SET connection_id=? WHERE connection_id=?")->execute([$ids['GA4'],$id]);
+    expectGoogle('GOOGLE_RESOURCE_NOT_CONNECTED',fn()=>Metrics::binding(...[...$args,'GSC']));
+    $db->prepare("UPDATE google_resource_bindings SET connection_id=? WHERE resource_type='GSC' AND project_id=?")->execute([$id,$f->projects[0]]);
+    Connections::disconnect(...[...$args,$id]);
+    expectGoogle('GOOGLE_CONNECTION_REVOKED',fn()=>Connections::assertCurrent(...[...$args,$id,'GSC']));
+    $noRefresh=$tokens['GSC'];
+    unset($noRefresh['refresh_token']);
+    expectGoogle('GOOGLE_REFRESH_MISSING',fn()=>Connections::save(...[...$args,$noRefresh,$who,'GSC']));
+    verifyGoogle(array_column(Connections::bindings(...$args),'resource_type')===['GA4'],'surviving resource');
+    Connections::save(...[...$args,$tokens['GSC'],$who,'GSC']);
+    Connections::save(...[...$args,$noRefresh,$who,'GSC']);
+    verifyGoogle(count(Connections::list(...$args))===2,'reconnect');
+    verifyGoogle(Connections::accessToken(...[...$args,(int)$ids['GA4'],'GA4'])===$tokens['GA4']['access_token'],'sibling token');
+    $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE project_id=? AND user_id=?')->execute([$f->projects[0],$f->user]);
+    expectGoogle('FORBIDDEN',fn()=>Connections::accessToken(...[...$args,$id,'GSC']));
+    echo "PASS independent sources, tabs, scopes, token isolation, bindings, disconnect, reconnect, revoked membership\n";
+} finally {
+    foreach (['google_resource_bindings','google_connections'] as $table)
+        $db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$f->tenant]);
+    $f->cleanup();
+}

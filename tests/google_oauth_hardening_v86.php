@@ -6,10 +6,10 @@ use AIVisiory\Google\GoogleOAuth;
 use AIVisiory\Google\GoogleSignIn;
 function reject(callable $f):void {try {$f();} catch (RuntimeException $e) {return;} throw new RuntimeException('Expected rejection');}
 $verifier=GoogleOAuth::base64url(random_bytes(32));
-$s=['google_oauth_pending'=>['state'=>str_repeat('a',64),'verifier'=>'bad!','tenant'=>1,'user'=>2,'project'=>3,'created'=>time()]];
+$s=['google_oauth_pending'=>[str_repeat('a',64)=>['source'=>'GSC','state'=>str_repeat('a',64),'verifier'=>'bad!','tenant'=>1,'user'=>2,'project'=>3,'created'=>time()]]];
 reject(function() use (&$s) {GoogleOAuth::consume($s,str_repeat('a',64),1,2);});
 if(isset($s['google_oauth_pending']))throw new RuntimeException('OAuth pending not consumed');
-$s=['google_oauth_pending'=>['state'=>str_repeat('a',64),'verifier'=>$verifier,'tenant'=>1,'user'=>2,'project'=>0,'created'=>time()]];
+$s=['google_oauth_pending'=>[str_repeat('a',64)=>['source'=>'GSC','state'=>str_repeat('a',64),'verifier'=>$verifier,'tenant'=>1,'user'=>2,'project'=>0,'created'=>time()]]];
 reject(function() use (&$s) {GoogleOAuth::consume($s,str_repeat('a',64),1,2);});
 $s=['google_login_pending'=>['state'=>str_repeat('b',64),'verifier'=>'bad!','created'=>time(),'link_identity'=>null]];
 reject(function() use (&$s) {GoogleSignIn::consumePending($s,str_repeat('b',64));});

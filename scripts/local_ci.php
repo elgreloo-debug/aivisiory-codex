@@ -13,10 +13,10 @@ if ($batch) {
         exit(64);
     }
 }
-$extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
+$extended=preg_match("/^(google|coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !in_array($profile, ['rules','pdf','services','drafts','canonical','native','history','recovery','ui','chromium','firefox','webkit','report'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php rules|pdf|services|drafts|canonical|native|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !in_array($profile, ['rules','pdf','services','drafts','canonical','google','native','history','recovery','ui','chromium','firefox','webkit','report'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php rules|pdf|services|drafts|canonical|google|native|history|recovery|ui|chromium|firefox|webkit|report|google-ENGINE|coverage-ENGINE|journey-ENGINE|iphone-webkit|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -43,7 +43,7 @@ function runLocalTests(array $tests, string $log): void {
     }
 }
 
-function disposableMysql(string $dir, &$server): void {
+function disposableMysql(string $dir, &$server, bool $upgradeGoogle=false): void {
     if (!extension_loaded('pdo_mysql')) throw new RuntimeException('pdo_mysql required');
     if (disk_free_space($dir) < 3 * 1024 ** 3) throw new RuntimeException('Need 3 GiB free');
     $socket = "$dir/mysql.sock";
@@ -75,7 +75,7 @@ function disposableMysql(string $dir, &$server): void {
     putenv("AIVISIORY_DSN=$dsn;dbname=aivisiory_integration_test;charset=utf8mb4");
     putenv('AIVISIORY_DB_USER=root');
     putenv('AIVISIORY_DB_PASSWORD=');
-    launchLocal(['php','scripts/migrate.php','--apply'], "$dir/migrate.log");
+    launchLocal(['php','scripts/migrate.php','--apply',...($upgradeGoogle?['--to=059']:[])], "$dir/migrate.log");
 }
 
 function browserLocal(string $engine, string $dir, &$web, bool $batch=false, string $suite=""): void {
@@ -94,6 +94,20 @@ function browserLocal(string $engine, string $dir, &$web, bool $batch=false, str
     if (!$s || !proc_get_status($web)['running']) throw new RuntimeException('Local server unavailable');
     putenv($batch?'BATCH10=1':'BATCH10');
     putenv('LOCAL_SUITE');
+    if ($suite==='google') {
+        putenv("GOOGLE_TEST_ENGINE=$engine");
+        putenv("GOOGLE_TEST_ONLY=YES");
+        $out="$dir/google-$engine.log";
+        launchLocal(['timeout','180s',...$php,'tests/integration/google_dashboard_fixture.php'],$out);
+        $lines=file($out,FILE_IGNORE_NEW_LINES);
+        foreach ([$out,"$dir/http.log"] as $file) {
+            if (preg_match("/Warning:|Fatal error:|Notice:|Deprecated:/i",file_get_contents($file)))
+                throw new RuntimeException("Google browser diagnostics in $file");
+        }
+        foreach (['en','ru','ua'] as $locale) foreach ([360,1280] as $width)
+            if (!in_array("GOOGLE $engine $locale $width PASS",$lines,true)) throw new RuntimeException("Incomplete Google browser run in $out");
+        return;
+    }
     if ($suite!=='') {
         putenv("LOCAL_SUITE=$suite");
         $out="$dir/$suite.log";
@@ -167,8 +181,18 @@ try {
                 launchLocal(['php',"tests/$check.php","$dir/$mode",...$args],$log);
         }
     } else {
-        disposableMysql($dir,$server);
-        if (in_array($profile,['native','canonical'],true)) {
+        disposableMysql($dir,$server,$profile==='google');
+        if ($profile==='google') {
+            foreach (['google_oauth_v62','google_oauth_hardening_v86','google_metrics_v63','google_daily_integrity',
+                'google_signin_v64','google_link_v65','google_unlink_v66','google_binding_race_v87',
+                'google_membership_lock_v88','google_metrics_revocation_v89','google_refresh_race_v90',
+                'google_refresh_rotation_v91','google_period','page_google_metrics_wiring_v189','test_google_dashboard_v68','test_google_comparison_v69'] as $test) {
+                launchLocal(['php','-d','zend.exception_ignore_args=1',"tests/$test.php"],$log);
+            }
+            launchLocal(["php","-d","session.save_path=$dir","-d","zend.exception_ignore_args=1","tests/integration/google_consent.php","--upgrade"],$log);
+            if (!str_contains(file_get_contents($log),"PASS independent sources") || preg_match("/Warning:|Fatal error:|Notice:|Deprecated:/",file_get_contents($log)))
+                throw new RuntimeException("Incomplete Google integration output");
+        } elseif (in_array($profile,['native','canonical'],true)) {
             putenv('AIVISIORY_RATE_SECRET='.bin2hex(random_bytes(32)));
             putenv('AIVISIORY_LARGE_DATASET_ENABLED=YES');
             if ($profile==='native') {

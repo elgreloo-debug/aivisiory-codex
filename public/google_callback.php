@@ -4,5 +4,31 @@ require_once __DIR__.'/../src/Security.php';require_once __DIR__.'/../src/Sessio
 use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Infrastructure\Db;use AIVisiory\Google\GoogleOAuth;use AIVisiory\Google\GoogleConnections;
 Security::headers();header('Cache-Control: no-store');if(($_SERVER['REQUEST_METHOD']??'')!=='GET'){http_response_code(405);exit;}
 session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
-try{SessionGuard::touch();$id=Security::requireIdentity($_SESSION);$state=$_GET['state']??'';if(!is_string($state)||!preg_match('/^[a-f0-9]{64}$/D',$state))throw new RuntimeException('OAUTH_STATE_INVALID');$pending=GoogleOAuth::consume($_SESSION,$state,$id['tenant_id'],$id['user_id']);if(isset($_GET['error']))throw new RuntimeException('OAUTH_DENIED');$code=$_GET['code']??null;if(!is_string($code)||strlen($code)>4096||$code==='')throw new RuntimeException('OAUTH_CODE_INVALID');$db=Db::connect();if(!Security::projectAccess($db,$id['tenant_id'],$id['user_id'],$pending['project']))throw new RuntimeException('FORBIDDEN');$tokens=GoogleOAuth::exchange($code,$pending['verifier']);GoogleOAuth::validateTokens($tokens);$googleIdentity=GoogleOAuth::identity($tokens['access_token']);GoogleConnections::save($db,$id['tenant_id'],$id['user_id'],$pending['project'],$tokens,$googleIdentity);header('Location: /aivisiory/google-resources?project_id='.$pending['project'],true,303);exit;}
-catch(Throwable $e){error_log('Google callback: '.get_class($e).' '.$e->getMessage());http_response_code(403);echo 'Google не подключён. Повторите попытку из Dashboard.';}
+$lang=$_SESSION['locale']??'en';
+try {
+    SessionGuard::touch();
+    $id=Security::requireIdentity($_SESSION);
+    $state=$_GET['state']??'';
+    if(!is_string($state)||!preg_match('/^[a-f0-9]{64}$/D',$state))throw new RuntimeException('OAUTH_STATE_INVALID');
+    $pending=GoogleOAuth::consume($_SESSION,$state,$id['tenant_id'],$id['user_id']);
+    $lang=$pending['lang']??'en';
+    if(isset($_GET['error']))throw new RuntimeException('OAUTH_DENIED');
+    $code=$_GET['code']??null;
+    if(!is_string($code)||strlen($code)>4096||$code==='')throw new RuntimeException('OAUTH_CODE_INVALID');
+    $db=Db::connect();
+    if(!Security::projectAccess($db,$id['tenant_id'],$id['user_id'],$pending['project']))throw new RuntimeException('FORBIDDEN');
+    $tokens=GoogleOAuth::exchange($code,$pending['verifier']);
+    GoogleOAuth::validateTokens($tokens,$pending['source']);
+    $googleIdentity=GoogleOAuth::identity($tokens['access_token']);
+    GoogleConnections::save($db,$id['tenant_id'],$id['user_id'],$pending['project'],$tokens,$googleIdentity,$pending['source']);
+    header('Location: /aivisiory/google-resources?project_id='.$pending['project'].'&lang='.rawurlencode($lang),true,303);
+    exit;
+} catch(Throwable $e) {
+    error_log('Google callback: '.get_class($e));
+    http_response_code(403);
+    echo match($lang){
+        'ru'=>'Google не подключён. Повторите попытку из личного кабинета.',
+        'uk','ua'=>'Google не підключено. Повторіть спробу з кабінету.',
+        default=>'Google was not connected. Try again from the dashboard.',
+    };
+}

@@ -6,6 +6,7 @@ require_once __DIR__.'/../support/LargeDatasetFixture.php';
 require_once __DIR__.'/../../src/Security.php';
 use AIVisiory\Security\Security;
 
+ob_start(); // Session cleanup in finally must run before CLI output is flushed.
 $f=new LargeDatasetFixture();
 $db=$f->db;
 try{
@@ -24,6 +25,7 @@ try{
     putenv('REVOKED='.$revoked);
     passthru('node tests/integration/google_dashboard.cjs',$exit);
     if($exit!==0)throw new RuntimeException("metrics test failed");
+    if(getenv('GOOGLE_TEST_ONLY')==='YES')return;
     require_once __DIR__."/../support/NetworkArchiveFixture.php";
     try{
         NetworkArchiveFixture::seed($f);

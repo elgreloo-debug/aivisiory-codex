@@ -18,5 +18,6 @@ check189(str_contains($endpoint,'GoogleMetrics::fetchPage('),'Endpoint not wired
 check189(str_contains($endpoint,'FILTER_VALIDATE_INT'),'URL ID validation missing');
 $payload=PageMetricsScope::gsc('https://example.org/a','2026-09-01','2026-09-28');
 check189($payload['dimensionFilterGroups'][0]['filters'][0]['expression']==='https://example.org/a','Exact page filter missing');
-try{GoogleMetrics::fetchPage(new PDO('sqlite::memory:'),1,1,1,0,'GSC');throw new RuntimeException('Accepted invalid url ID');}catch(InvalidArgumentException $e){}catch(PDOException $e){echo "PARTIAL: pdo_sqlite unavailable; static contracts verified\n";exit(0);}
+$db=(new ReflectionClass(PDO::class))->newInstanceWithoutConstructor(); // Validation must fire before any database access.
+try{GoogleMetrics::fetchPage($db,1,1,1,0,'GSC');throw new RuntimeException('Accepted invalid url ID');}catch(InvalidArgumentException $e){check189($e->getMessage()==='INVALID_REQUEST','Unexpected validation error');}
 echo "PASS page-scoped Google metrics wiring and validation\n";

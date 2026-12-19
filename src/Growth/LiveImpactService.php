@@ -37,7 +37,7 @@ final class LiveImpactService {
   if(!$action||$action['status']!=='IMPLEMENTED')throw new \RuntimeException('ACTION_NOT_IMPLEMENTED');
   $binding=GoogleMetrics::binding($db,$tenant,$user,$project,'GSC');$resource=(string)$binding['resource_id'];
   if(!str_starts_with($resource,'sc-domain:')&&!preg_match('~^https?://~',$resource))throw new \RuntimeException('INVALID_GSC_RESOURCE');
-  $token=GoogleConnections::accessToken($db,$tenant,$user,$project,(int)$binding['connection_id']);
+  $token=GoogleConnections::accessToken($db,$tenant,$user,$project,(int)$binding['connection_id'],'GSC');
   $endpoint='https://searchconsole.googleapis.com/webmasters/v3/sites/'.rawurlencode($resource).'/searchAnalytics/query';
   $get=static fn(string $start,string $end):array=>self::metrics(GoogleOAuth::requestJson($endpoint,self::payload($start,$end,(string)$action['url']),$token));
   $before=$get($windows['before_start'],$windows['before_end']);$after=$get($windows['after_start'],$windows['after_end']);
