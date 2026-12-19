@@ -58,7 +58,7 @@ function runPairChecks(array $descriptions,array $inputs,array $rules,bool $with
                 $app=['status'=>'BLOCKED','reason'=>'serp_scope_unavailable'];
             }elseif(isset(PAIR_PERFORMANCE[$id])&&!class_exists(\AIVisiory\Google\OfflinePageSpeed::class,false)){
                 $app=['status'=>'BLOCKED','reason'=>'pagespeed_import_unavailable'];
-            }elseif(in_array($id,['H24','H28','O08'],true)&&!class_exists(\AIVisiory\ServiceWorkbench\OrderSnapshot::class,false)){
+            }elseif(in_array($id,['H07','H32','H24','H28','O08'],true)&&!class_exists(\AIVisiory\ServiceWorkbench\OrderSnapshot::class,false)){
                 $app=['status'=>'BLOCKED','reason'=>'order_snapshot_unavailable'];
             }elseif(in_array($id,['O09','O12'],true)&&!class_exists(\AIVisiory\Analytics\FunnelEvents::class,false)){
                 $app=['status'=>'BLOCKED','reason'=>'funnel_unavailable'];

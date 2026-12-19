@@ -23,6 +23,7 @@ const PAIR_INTENT=['B07'=>'Intent review','J01'=>'Information cues','J02'=>'Comp
 const PAIR_COMPONENTS=PAIR_INTENT+PAIR_FUNNEL+PAIR_VISIBILITY+PAIR_PERFORMANCE+PAIR_BRIEFS+[
     'G19'=>'AI referral sessions','O10'=>'Explicit paid medium',
     'O09'=>'Completed registration events','O12'=>'Request-local event deduplication',
+    'H07'=>'Price breakdown','H32'=>'Net less supplied costs',
     'H24'=>'Order retry','H28'=>'Single currency average','O08'=>'Net revenue after refunds',
     'P06'=>'Shared missing attributes','J09'=>'Shared missing topics',
     'J12'=>'Rival heading structure','O04'=>'Scoped SERP task','J06'=>'Organic hosts','J10'=>'Organic position',
@@ -130,7 +131,7 @@ function pairComponentValue(string $id,array $args):array {
         return [$value,$row];
     }
     if(isset(PAIR_FUNNEL[$id]))return pairFunnel($id,$args);
-    if(in_array($id,['H24','H28','O08'],true))return pairOrders($id,$args);
+    if(in_array($id,['H07','H32','H24','H28','O08'],true))return pairOrders($id,$args);
     if($id==='O09'||$id==='O12')return pairRegistration($id,$args);
     if(isset(PAIR_BRIEFS[$id]))return pairChecklist($args);
     if($id==='P06'||$id==='J09')return pairSharedGap($args);

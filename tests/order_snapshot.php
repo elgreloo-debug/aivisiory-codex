@@ -29,3 +29,20 @@ foreach([
     }catch(InvalidArgumentException $e){if($e->getMessage()!==$case[0])throw $e;}
 }
 echo "PASS snapshot retries, cent amounts, full refund, zero orders and 9 rejected imports\n";
+
+$priced=['price_parts_cents'=>[8000,1500,500],'costs_cents'=>[5000,3000]]+$order;
+$review=static fn(...$rows)=>OrderSnapshot::review($base+['orders'=>$rows]);
+$r=$review($priced,$priced);
+if($r['price_reconciled']!==1||$r['net_less_costs_cents']!==-1||$r['orders_with_costs']!==1)
+    throw new RuntimeException('Retry, refund or loss');
+$r=$review($priced,['price_parts_cents'=>[9999]]+$other);
+if($r['net_less_costs_cents']!==null||$r['price_mismatch']!==1)throw new RuntimeException('Incomplete costs');
+$r=$review(['price_parts_cents'=>[10000,null],'costs_cents'=>[0]]+$order);
+if($r['net_less_costs_cents']!==7999||$r['price_incomplete']!==1)throw new RuntimeException('Unknown fee or zero cost');
+foreach([[null,-1],[],[1.2],['1'],['x'=>1],array_fill(0,101,0)] as $bad){
+    try{$review(['costs_cents'=>$bad]+$order);throw new RuntimeException('Invalid expense accepted');}
+    catch(InvalidArgumentException){}
+}
+try{$review($priced,['costs_cents'=>[1]]+$priced);throw new RuntimeException('Inconsistent retry');}
+catch(InvalidArgumentException $e){if($e->getMessage()!=='CONFLICTING_ORDER')throw $e;}
+echo "PASS fee breakdown, incomplete costs, retry conflict and negative margin\n";
