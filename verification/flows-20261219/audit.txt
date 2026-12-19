@@ -1,0 +1,10 @@
+E09 Автомобиль → Машина = NEEDS_REVIEW
+E09 Доставка → Доставка запрещена = OBSERVED
+E09 Машина → Машина = OBSERVED
+M17 OBSERVED single document, no independent source
+M19 OBSERVED single document, no independent source
+M12 no log = 0 steps, NEEDS_REVIEW → OBSERVED, 3 imported steps
+M13 no log = 0 steps, NEEDS_REVIEW → OBSERVED, 3 imported steps
+M14 no log = 0 steps, NEEDS_REVIEW → OBSERVED, 3 imported steps
+M20 no log = 0 steps, NEEDS_REVIEW → OBSERVED, 2 imported steps
+M21 no log = 0 steps, NEEDS_REVIEW → OBSERVED, 1 imported steps

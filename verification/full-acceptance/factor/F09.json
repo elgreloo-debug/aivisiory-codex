@@ -1,16 +1,16 @@
 {
   "object": "factor/F09",
-  "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+  "sha": "852809b508015d1fd4c1206312e99766d6f79286",
   "reviewer": "Codex (technical review, no human attestation)",
   "ci": {
-    "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+    "sha": "852809b508015d1fd4c1206312e99766d6f79286",
     "status": "PASS",
-    "evidence": "verification/shop-20261219/review.json"
+    "evidence": "verification/flows-20261219/review.json"
   },
   "sources": {
     "config/factor_display_20261103.json": "865b9bcfce105c82985eed4c2adf9b29447fc9cb15102598d0ae2dc9b3a82f82",
     "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
-    "config/service_io_contracts_v511.json": "d75e41408237213eb2135ba65296809eef47cc2dfdacf97ca461724c1f4363b9",
+    "config/service_io_contracts_v511.json": "fb97e98797c69996756ffd99043d9e720a5110f9587728b0497a6362b9b356b7",
     "config/service_p0_contracts_20261106.json": "251c9aa9d80828524adf4e4baa2551be1eb7883a8c5cedf3b64ce27c38ff4761",
     "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
     "public/analysis_workspace.php": "16d059ea1bd1bb87eaaf6aa5761e2c57de8fe315d49ec016a07e24794b1479ae",
@@ -74,7 +74,7 @@
     "src/ServiceWorkbench/ReportComparison.php": "fe687da3515e61fcbf7af90943ca6a1820245e2a49032c67c4de70b13249dfd6",
     "src/Seo/BacklinkHistory.php": "049098f112fece80e3665dae898f194c30ed068b40c4796b63d73aefb336ba21",
     "tests/backlink_integrity.php": "8452d52ada527ecbf50e96da849faf7d2b87b0d08561aa91157dab6eb836fcb9",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "cb097911b489bcc9809115978e0afb27615001b46dacaa868801363bb6e5189e",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "6bba3e2a2be373dc48f549211b558e4a5f3b671e106bf905ff69315fe27cf20f",
     "public/assets/js/pending-request.js": "a0dc11121816c85e13c543eb029683e7b137e9cd8dac97b8edf79e8957807820",
     "tests/save_expiry_http.php": "0bff3196cb359e12904812c9ce69866e61bec4b3a8b4a7c79492f06467dfc8f4",
     "src/Seo/UrlFactorText.php": "e216afad7c8fe8479cc227c05a829aa74f2a470c08722efa80406e91e4a6ec94",
@@ -114,7 +114,8 @@
     "verification/tri-20261218/review.json": "490549efeabf381cde26acfddeb06457b022bb04b5f4232fa310975a197e9668",
     "verification/nav-20261218/review.json": "418ec1c05de0c9acc37155c16fb68a0227049fe568e844ed77e85a43e5169774",
     "verification/cluster-20261219/review.json": "3342826ac769d775bbd79e956f6876e4e59e4af9ec78bf71c2a5b56cdb7ce25a",
-    "verification/shop-20261219/review.json": "5742f9996f36701a8387385f4163bbbf277a1346c31ad42d1ecd51d7a9c9a54a"
+    "verification/shop-20261219/review.json": "5742f9996f36701a8387385f4163bbbf277a1346c31ad42d1ecd51d7a9c9a54a",
+    "verification/flows-20261219/review.json": "70176f2462eea66b3f34121cb499b764c1a1e0ec7989a96e407201f5ab820264"
   },
   "gates": {
     "specification": {

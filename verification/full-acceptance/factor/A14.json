@@ -1,11 +1,11 @@
 {
   "object": "factor/A14",
   "reviewer": "Codex technical review of supplied URL, text and HTTP evidence",
-  "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+  "sha": "852809b508015d1fd4c1206312e99766d6f79286",
   "ci": {
-    "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+    "sha": "852809b508015d1fd4c1206312e99766d6f79286",
     "status": "PASS",
-    "evidence": "verification/shop-20261219/review.json"
+    "evidence": "verification/flows-20261219/review.json"
   },
   "sources": {
     ".github/workflows/four33.yml": "3ac10422baae860294f5e1a2d1b7ebd8034399940be2dee88afca67880269cd4",
@@ -15,7 +15,7 @@
     "src/Seo/LinkResponseFactorEvidence.php": "1c271344bf224ff5626f1301b2ea4217b168da72f97359c1b1021806fdb8ac7b",
     "src/Seo/SiteGraphEvidence.php": "5a0bb77d011f0079b30a52a3ee0b79cffcfd7d4448afd7dbb3dffde591c005aa",
     "src/Seo/TextOverlap.php": "a5756f0a2c6679496fe0c7f513462994b31ae8eb536fe38743aefbd3ce793a73",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "cb097911b489bcc9809115978e0afb27615001b46dacaa868801363bb6e5189e",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "6bba3e2a2be373dc48f549211b558e4a5f3b671e106bf905ff69315fe27cf20f",
     "src/ServiceWorkbench/PdfText.php": "10f7526e78dece5e16b4094001f84ea94ebd1477ee38ccda2eaa3966e3517a7b",
     "tests/four33.php": "5654e07a67805e219f78f2d7670f0b41eb223489532c8d7f0f2e877c42c0358c",
     "tests/integration/four33.cjs": "33450cbd23ef282786771938892a6555eee05ff1f558a70495aaf8d78b162eff",
@@ -50,7 +50,8 @@
     "verification/tri-20261218/review.json": "490549efeabf381cde26acfddeb06457b022bb04b5f4232fa310975a197e9668",
     "verification/nav-20261218/review.json": "418ec1c05de0c9acc37155c16fb68a0227049fe568e844ed77e85a43e5169774",
     "verification/cluster-20261219/review.json": "3342826ac769d775bbd79e956f6876e4e59e4af9ec78bf71c2a5b56cdb7ce25a",
-    "verification/shop-20261219/review.json": "5742f9996f36701a8387385f4163bbbf277a1346c31ad42d1ecd51d7a9c9a54a"
+    "verification/shop-20261219/review.json": "5742f9996f36701a8387385f4163bbbf277a1346c31ad42d1ecd51d7a9c9a54a",
+    "verification/flows-20261219/review.json": "70176f2462eea66b3f34121cb499b764c1a1e0ec7989a96e407201f5ab820264"
   },
   "gates": {
     "specification": {

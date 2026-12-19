@@ -1,0 +1,122 @@
+{
+    "html": "<html><head><title>Tea shop</title><link rel=\"canonical\" href=\"https://example.org/page\"><script type=\"application/ld+json; charset=UTF-8\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":[\"Service\",\"https:\\/\\/schema.org\\/Service\"],\"name\":\"Shipping\",\"provider\":\"ABC\"},{\"@type\":\"Organization\",\"name\":\"ABC\",\"url\":\"https:\\/\\/example.org\\/\",\"email\":\"help@example.org\"},{\"@type\":\"Product\",\"sku\":\"T1\",\"name\":\"Tea\",\"description\":\"Green leaves\",\"image\":\"https:\\/\\/example.org\\/tea.jpg\",\"additionalProperty\":{\"name\":\"Sugar\",\"value\":0},\"offers\":{\"@type\":\"Offer\",\"price\":0,\"priceCurrency\":\"USD\",\"availability\":\"https:\\/\\/schema.org\\/InStock\",\"shippingDetails\":{\"shippingDestination\":{\"addressCountry\":\"US\"},\"shippingRate\":{\"currency\":\"USD\",\"value\":0}},\"hasMerchantReturnPolicy\":{\"merchantReturnLink\":\"https:\\/\\/example.org\\/return\"},\"warranty\":{\"url\":\"https:\\/\\/example.org\\/warranty\"}},\"review\":{\"author\":\"Sam\",\"reviewBody\":\"Good tea\"},\"isAccessoryOrSparePartFor\":{\"sku\":\"T2\"}},{\"@type\":\"ProductGroup\",\"name\":\"Tea\",\"variesBy\":\"size\",\"hasVariant\":[{\"name\":\"Small\",\"sku\":\"A\"},{\"name\":\"Large\",\"sku\":\"B\"}]},{\"@type\":\"ItemList\",\"itemListElement\":[{\"item\":\"https:\\/\\/example.org\\/page\"}]}]}</script></head><body><h1>Tea</h1><p>Shipping ABC Tea</p><p>help@example.org Green leaves</p><img src=\"https://example.org/tea.jpg\" alt=\"Leaves\"><a href=\"https://example.org/page\">Tea</a><a href=\"https://example.org/catalog\">Catalog</a><a href=\"https://example.org/buy\">Buy</a><form id=\"register\"><input type=\"email\" name=\"contact\"><button>Send</button></form><form id=\"quote\"><input type=\"email\" name=\"contact\"><button>Send</button></form><form id=\"lead\"><input type=\"email\" name=\"contact\"><button>Send</button></form></body></html>",
+    "schema_review": {
+        "expected_types": [
+            "Service"
+        ],
+        "store": true,
+        "registration": "register",
+        "quote": "quote",
+        "lead": "lead",
+        "feed_sku": "T1",
+        "feed_currency": "USD",
+        "feed_price": "0.00",
+        "stock_sku": "T1",
+        "stock_status": "InStock",
+        "funnel": [
+            40,
+            20,
+            10,
+            5
+        ],
+        "category": "Tea",
+        "facet_canonical": "https://example.org/page",
+        "catalog": "https://example.org/catalog",
+        "checkout": "https://example.org/buy",
+        "journeys": {
+            "registration": {
+                "form": "register",
+                "request": "registration",
+                "steps": [
+                    {
+                        "status": 422,
+                        "total": 1,
+                        "receipt": "",
+                        "request": "registration"
+                    },
+                    {
+                        "status": 201,
+                        "total": 1,
+                        "receipt": "A",
+                        "request": "registration"
+                    },
+                    {
+                        "status": 409,
+                        "total": 1,
+                        "receipt": "A",
+                        "request": "registration"
+                    }
+                ]
+            },
+            "quote": {
+                "form": "quote",
+                "request": "quote",
+                "steps": [
+                    {
+                        "status": 422,
+                        "total": 0,
+                        "receipt": "",
+                        "request": "quote"
+                    },
+                    {
+                        "status": 201,
+                        "total": 1,
+                        "receipt": "A",
+                        "request": "quote"
+                    },
+                    {
+                        "status": 409,
+                        "total": 1,
+                        "receipt": "A",
+                        "request": "quote"
+                    }
+                ],
+                "sku": "T1",
+                "quantity": 2,
+                "received_sku": "T1",
+                "received_quantity": 3
+            },
+            "lead": {
+                "form": "lead",
+                "request": "lead",
+                "steps": [
+                    {
+                        "status": 422,
+                        "total": 0,
+                        "receipt": "",
+                        "request": "lead"
+                    },
+                    {
+                        "status": 201,
+                        "total": 1,
+                        "receipt": "A",
+                        "request": "lead"
+                    },
+                    {
+                        "status": 409,
+                        "total": 2,
+                        "receipt": "A",
+                        "request": "lead"
+                    }
+                ]
+            },
+            "catalog": {
+                "url": "https://example.org/catalog",
+                "status": 200,
+                "sku": "T1",
+                "received_sku": "T1",
+                "links": [
+                    "https://example.org/page"
+                ],
+                "item_url": "https://example.org/page",
+                "item_status": 404
+            },
+            "checkout": {
+                "url": "https://example.org/buy",
+                "status": 200,
+                "sku": "T1",
+                "received_sku": "T2"
+            }
+        }
+    }
+}

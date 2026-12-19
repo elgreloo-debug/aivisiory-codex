@@ -1,0 +1,9 @@
+firefox PASS MySQL registration rollback insert replay
+firefox PASS MySQL quote rollback insert replay
+firefox PASS MySQL lead rollback insert replay
+webkit PASS MySQL registration rollback insert replay
+webkit PASS MySQL quote rollback insert replay
+webkit PASS MySQL lead rollback insert replay
+chromium PASS MySQL registration rollback insert replay
+chromium PASS MySQL quote rollback insert replay
+chromium PASS MySQL lead rollback insert replay

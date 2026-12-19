@@ -1,11 +1,11 @@
 {
   "object": "factor/B20",
   "reviewer": "Codex technical review of supplied site graphs",
-  "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+  "sha": "852809b508015d1fd4c1206312e99766d6f79286",
   "ci": {
-    "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+    "sha": "852809b508015d1fd4c1206312e99766d6f79286",
     "status": "PASS",
-    "evidence": "verification/shop-20261219/review.json"
+    "evidence": "verification/flows-20261219/review.json"
   },
   "sources": {
     ".github/workflows/keyboard.yml": "39946cb45127d9258e3fd1298e75ba59b0f2dd2fb6045a473bb38ffeccb9d7df",
@@ -28,7 +28,7 @@
     "src/ServiceWorkbench/View.php": "c1999792246e05e0ccbc8f8c9beb7dc28882a9b188cd8fe19c773cb723acbf3b",
     "src/ServiceWorkbench/Pdf.php": "67fae2907d951a809422fd52b4baa9e210e8198af9c37c72773e021cb13e0b62",
     "src/ServiceWorkbench/PdfText.php": "10f7526e78dece5e16b4094001f84ea94ebd1477ee38ccda2eaa3966e3517a7b",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "cb097911b489bcc9809115978e0afb27615001b46dacaa868801363bb6e5189e",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "6bba3e2a2be373dc48f549211b558e4a5f3b671e106bf905ff69315fe27cf20f",
     "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
     "public/analysis_workspace.php": "16d059ea1bd1bb87eaaf6aa5761e2c57de8fe315d49ec016a07e24794b1479ae"
   },
@@ -45,7 +45,8 @@
     "verification/tri-20261218/review.json": "490549efeabf381cde26acfddeb06457b022bb04b5f4232fa310975a197e9668",
     "verification/nav-20261218/review.json": "418ec1c05de0c9acc37155c16fb68a0227049fe568e844ed77e85a43e5169774",
     "verification/cluster-20261219/review.json": "3342826ac769d775bbd79e956f6876e4e59e4af9ec78bf71c2a5b56cdb7ce25a",
-    "verification/shop-20261219/review.json": "5742f9996f36701a8387385f4163bbbf277a1346c31ad42d1ecd51d7a9c9a54a"
+    "verification/shop-20261219/review.json": "5742f9996f36701a8387385f4163bbbf277a1346c31ad42d1ecd51d7a9c9a54a",
+    "verification/flows-20261219/review.json": "70176f2462eea66b3f34121cb499b764c1a1e0ec7989a96e407201f5ab820264"
   },
   "gates": {
     "specification": {

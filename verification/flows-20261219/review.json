@@ -1,0 +1,2459 @@
+{
+  "baseline": "ec391c8f4bd34b131689d3434c0e3aff1adebc86",
+  "sha": "852809b508015d1fd4c1206312e99766d6f79286",
+  "scope": "Form receipts, saved attempts, catalog hops and checkout SKU and keyboard access. Manual device pending.",
+  "reviewer": "Codex technical review",
+  "scenarios": {
+    "browser": 54,
+    "axe_states": 108,
+    "languages": 3,
+    "boundary": 105,
+    "pdf": 18,
+    "pages": 207,
+    "preflight_cli": 38
+  },
+  "files": {
+    "config/service_io_contracts_v511.json": "fb97e98797c69996756ffd99043d9e720a5110f9587728b0497a6362b9b356b7",
+    "src/Seo/PageElements.php": "e6638be505ebe08e46879116e2687c1f07f7ea3817ee32fc9faa334818cd95a8",
+    "src/Seo/SchemaReview.php": "b94a959a5f07c454bf7f9fe02e1dd596bff902f664fe8a34a3f11420d8e1a184",
+    "src/Seo/StoreJourney.php": "d92a7f290012b199bf2a5f67521c0d65e6bf6840a7e4b7a9c6117c8d9ac751ba",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "6bba3e2a2be373dc48f549211b558e4a5f3b671e106bf905ff69315fe27cf20f",
+    "tests/integration/shop33.cjs": "50654ecfebff4d830bd00691ae46c1f1590c8b60ce420cf15e2b28c048cdded1",
+    "tests/integration/shop33.php": "8570d7e2b5bbcc11e8d8ba0ef158f7dcc596f5dcb1aae53f4445cc30642b3974",
+    "tests/shop33.php": "5abd99b68b4b55f73930c8d398119c1a4bfca0fc5c19548cfc810b3492878717",
+    "tests/support/StoreFlow33.php": "6b01f9d815d03ee6d1048d23e15366b99493ba24629c9604f6f39cd7c0f3b836",
+    "tests/support/StoreReceipt33.php": "1ae1aaf610771880bb622598da5db1b7aa37424b654494c557be0ad8720b3d61"
+  },
+  "runs": [
+    {
+      "conclusion": "success",
+      "databaseId": 50455005105,
+      "headSha": "852809b508015d1fd4c1206312e99766d6f79286",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50455005105"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50455009050,
+      "headSha": "852809b508015d1fd4c1206312e99766d6f79286",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50455009050"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50455007171,
+      "headSha": "852809b508015d1fd4c1206312e99766d6f79286",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50455007171"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50455010961,
+      "headSha": "852809b508015d1fd4c1206312e99766d6f79286",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50455010961"
+    }
+  ],
+  "retained": {
+    "factor/A01": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A03": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A04": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A05": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A06": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A07": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A08": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A09": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A10": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A11": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A12": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A13": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A14": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A18": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A19": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A21": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A22": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A23": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A24": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A26": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A27": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A28": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A30": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A31": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A32": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/A35": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B01": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B02": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B03": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B04": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B14": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B15": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B16": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B17": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B18": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B19": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B20": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B22": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B25": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/B26": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C01": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C02": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C03": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C04": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C05": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/C06": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/D05": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E01": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E03": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E04": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E06": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E07": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E08": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E09": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E10": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E11": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E12": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E13": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E14": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E15": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E16": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/E17": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F01": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F02": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F03": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F04": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F05": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F06": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F07": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F08": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F09": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F10": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F11": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F12": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F13": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F14": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/F15": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/G20": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/G21": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H25": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H27": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/H31": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/I01": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/J15": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/J18": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K01": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K02": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K03": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K04": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K05": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K06": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K07": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/K08": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L01": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L02": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L03": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L04": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L05": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L06": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L07": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L08": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L09": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L10": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L11": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L12": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L13": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L14": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/L15": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M01": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M02": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M03": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M04": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M05": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M06": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M07": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M08": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M09": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M10": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M11": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M12": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M13": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M14": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M15": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M16": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M17": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M18": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M19": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M20": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M21": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/M22": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/N10": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/N11": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/N15": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/O11": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/O13": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P01": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P02": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P05": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "factor/P07": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ]
+    },
+    "service/action_plan": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/ai_mentions": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/ai_page_analysis": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/backlinks": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "invalid_empty_boundary",
+        "persistence_and_access",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/broken_links": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/competitor_analysis": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "all_branch_oracles",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/content": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/content_gaps": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "all_branch_oracles",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/conversion_opportunities": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/ctr_opportunities": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/decline_detection": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "all_branch_oracles",
+        "invalid_empty_boundary",
+        "complete_specification",
+        "persistence_and_access",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/fix_verification": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/ga4": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/geo_readiness": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/growth_opportunities": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/gsc": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/gsc_queries": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/history": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/images": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/indexability": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/internal_links": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/keyword_recommendations": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/metadata": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/mobile": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/monitoring": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/page_seo": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/pagespeed": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "all_branch_oracles",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/post_fix_impact": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/rank_tracking": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/ranking_opportunities": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/reports": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/robots_sitemap": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/schema": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/search_intent": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    },
+    "service/technical_seo": {
+      "previous": {
+        "sha": "d669d68f2ac495b7baa9a6560a263d8a1c4a584e",
+        "status": "PASS",
+        "evidence": "verification/shop-20261219/review.json"
+      },
+      "gates": [
+        "persistence_and_access",
+        "invalid_empty_boundary",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "complete_specification",
+        "all_branch_oracles",
+        "recommendation_chain",
+        "visual_pdf_and_reading_order"
+      ]
+    }
+  },
+  "evidence": {
+    "verification/flows-20261219/acceptance.md": "39cc6018593318558049b0d6dbef006bd863afe91a5a549aabc09b6fb0f7230d",
+    "verification/flows-20261219/audit.php": "fec4a36f45352843029592f1dbcc52505110461ada9d31a9904d1fa8c962a0ad",
+    "verification/flows-20261219/audit.txt": "dee9f6e16c0e1b620c89919f1e985849d6a6d8a3cfa185e8230a207c684f53f6",
+    "verification/flows-20261219/browser.txt": "502860d28e3df0054090817af1e57643f69aa1002306a2981ed3e978c8fbe0d0",
+    "verification/flows-20261219/flow_after.json": "d923ac781a56c2ff3ffdc1ad5ef9553d2af0011380a4062b3b1afe76432024c5",
+    "verification/flows-20261219/flow_before.json": "a808a0f4a3540c2c340953db05e4ce7ad741126cb1761abc2a469a9564c27402",
+    "verification/flows-20261219/local.txt": "f2683409a124d16e7e8d9724f69d6c07432429406e0d4bd828aba4d795ecd80e",
+    "verification/flows-20261219/mysql.txt": "e0aaccc869be9d4f3e0673af1c79996590c593ce9b413cb38d6f5112de8ddd68",
+    "verification/flows-20261219/preflight-test.php": "f65a036ae48d70770536adea2f2ce7e1fab56a49bfe42f0675835306971bc30e",
+    "verification/flows-20261219/preflight.txt": "da56e5b4ed19d0d7812cc3578e26b035793eea7857a4a721a24f11834c903efa",
+    "verification/flows-20261219/provenance.php": "92070f98bac4446c96dbe1b8b41dd22b396d70e3f721781094b1f93eb7cbb87a"
+  }
+}

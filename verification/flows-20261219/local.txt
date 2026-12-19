@@ -1,0 +1,21 @@
+PASS en shop_before HTML PDF
+PASS en shop_after HTML PDF
+PASS en shop_unknown HTML PDF
+PASS en shop_broken HTML PDF
+PASS en flow_before HTML PDF
+PASS en flow_after HTML PDF
+PASS ru shop_before HTML PDF
+PASS ru shop_after HTML PDF
+PASS ru shop_unknown HTML PDF
+PASS ru shop_broken HTML PDF
+PASS ru flow_before HTML PDF
+PASS ru flow_after HTML PDF
+PASS ua shop_before HTML PDF
+PASS ua shop_after HTML PDF
+PASS ua shop_unknown HTML PDF
+PASS ua shop_broken HTML PDF
+PASS ua flow_before HTML PDF
+PASS ua flow_after HTML PDF
+PASS 207 pages
+PASS 51 boundary checks
+PASS 105 total boundary checks
