@@ -26,3 +26,14 @@ foreach([
     catch(UnexpectedValueException|InvalidArgumentException $e){}
 }
 echo "PASS GA4 traffic groups, paid precedence, direct, unknown, lookalike, empty, zero and 12 rejections\n";
+
+$total=static fn($value)=>['totals'=>[$row('RESERVED_TOTAL','RESERVED_TOTAL',$value)]];
+if($read($total('27')+$sample)['sessions']!==27)throw new RuntimeException('Total counted twice');
+foreach([$total('28'),$total(27),['totals'=>null],['totals'=>[$sample['rows'][0]]],
+    ['totals'=>array_fill(0,2,$total('27')['totals'][0])],
+    ['rows'=>[$total('27')['totals'][0]],'rowCount'=>1],
+    ['metadata'=>['emptyReason'=>'OTHER']]] as $bad){
+    try{$read($bad+$sample);throw new RuntimeException('Contradictory aggregate accepted');}
+    catch(UnexpectedValueException|InvalidArgumentException){}
+}
+echo "PASS supplied session total and seven aggregate conflicts\n";

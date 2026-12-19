@@ -57,10 +57,24 @@ final class SessionTraffic
                 throw new \UnexpectedValueException('INVALID_TRAFFIC_ROW');
             $source=Input::text($dv[0]->value??null,500);
             $medium=Input::text($dv[1]->value??null,100);
+            foreach([$source,$medium] as $label)if(in_array($label,["RESERVED_TOTAL","RESERVED_MINIMUM","RESERVED_MAXIMUM","RESERVED_COUNT"],true))
+                throw new \UnexpectedValueException("AGGREGATE_IN_GROUPS");
             $key=json_encode([$source,$medium],JSON_THROW_ON_ERROR);
             if(isset($seen[$key]))throw new \UnexpectedValueException('DUPLICATE_TRAFFIC_GROUP');
             $seen[$key]=true;
             $totals[self::channel($source,$medium)??'unknown']+=(int)$mv[0]->value;
+        }
+        if($seen&&($meta['emptyReason']??'')!=='')throw new \UnexpectedValueException('CONFLICTING_EMPTY_REASON');
+        if(property_exists($object,'totals')&&$object->totals!==[]){
+            if(!is_array($object->totals)||count($object->totals)!==1)
+                throw new \UnexpectedValueException('AMBIGUOUS_TOTAL');
+            $total=$object->totals[0];
+            $dimensions=$total->dimensionValues??null;
+            $metrics=$total->metricValues??null;
+            if(!is_array($dimensions)||count($dimensions)!==2||
+                ($dimensions[0]->value??null)!=='RESERVED_TOTAL'||($dimensions[1]->value??null)!=='RESERVED_TOTAL'||
+                !is_array($metrics)||count($metrics)!==1||($metrics[0]->value??null)!==(string)array_sum($totals))
+                throw new \UnexpectedValueException('SESSION_TOTAL_MISMATCH');
         }
         return ['scope'=>'IMPORTED_GA4_GROUPS_ONLY','provider_verified'=>false,'groups'=>count($seen),
             'sessions'=>$seen?array_sum($totals):null,'channels'=>$seen?$totals:null];
