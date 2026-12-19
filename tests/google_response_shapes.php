@@ -33,3 +33,23 @@ foreach ($cases as $label=>$case) {
 }
 if($failed)throw new LogicException(implode(', ',$failed));
 echo "PASS Google valid reports and ".count($cases)." malformed responses rejected\n";
+
+require_once __DIR__.'/../src/Google/GoogleReportResponse.php';
+$decode=static fn($code,$raw,$service='searchconsole.googleapis.com',$ok=true)=>
+    \AIVisiory\Google\GoogleReportResponse::decode(['ok'=>$ok,'http_status'=>$code,'body'=>$raw],$service);
+foreach(['{}','{"rows":[]}','{"responseAggregationType":"byPage"}'] as $empty){
+    if(M::normalizeGsc($decode(200,$empty))!==[])throw new LogicException('valid empty report rejected');
+}
+if($decode(200,json_encode($daily,JSON_THROW_ON_ERROR),'analyticsdata.googleapis.com')!==$daily)
+    throw new LogicException('GA4 wire report changed');
+$invalid=['[]','[1]','{"rows":{}}','{"rows":null}','{"rows":[[]]}','{"rows":[false]}','{"message":"unavailable"}',
+          '{"metadata":[]}','{"error":null,"rows":[]}','{"rows":[],"responseAggregationType":{}}','{'];
+foreach($invalid as $raw){
+    try{$decode(200,$raw);throw new LogicException('Malformed response accepted');}
+    catch(RuntimeException $e){if($e->getMessage()!=='GOOGLE_RESPONSE_INVALID')throw $e;}
+}
+foreach([[429,true],[503,true],[204,true],[200,false]] as [$status,$ok]){
+    try{$decode($status,'{"rows":[]}', 'searchconsole.googleapis.com',$ok);throw new LogicException('Unavailable response accepted');}
+    catch(RuntimeException $e){if($e->getMessage()!=='GOOGLE_API_UNAVAILABLE')throw $e;}
+}
+echo "PASS Google wire reports, malformed objects, HTTP failures and incomplete transfer\n";

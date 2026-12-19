@@ -92,9 +92,9 @@ final class GoogleOAuth {
   if(!function_exists('curl_init'))throw new \RuntimeException('PHP_CURL_REQUIRED');
   $body=json_encode($payload,JSON_THROW_ON_ERROR);
   $c=curl_init($url);curl_setopt_array($c,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_POST=>true,CURLOPT_POSTFIELDS=>$body,CURLOPT_HTTPHEADER=>['Accept: application/json','Content-Type: application/json','Authorization: Bearer '.$token],CURLOPT_CONNECTTIMEOUT=>5,CURLOPT_TIMEOUT=>20,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_MAXREDIRS=>0,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2]);
-  $response=\AIVisiory\Http\BoundedResponse::execute($c);$raw=$response['ok']?$response['body']:false;$status=$response['http_status'];curl_close($c);
-  if(!is_string($raw)||strlen($raw)>2097152||$status<200||$status>=300)throw new \RuntimeException('GOOGLE_API_UNAVAILABLE');
-  $result=json_decode($raw,true,64,JSON_THROW_ON_ERROR);if(!is_array($result))throw new \RuntimeException('GOOGLE_RESPONSE_INVALID');return $result;
+  $response=\AIVisiory\Http\BoundedResponse::execute($c);curl_close($c);
+  require_once __DIR__."/GoogleReportResponse.php";
+  return GoogleReportResponse::decode($response,$parts["host"]);
  }
  public static function exchange(string $code,string $verifier):array {
   [$id,$secret,$redirect]=self::config();return self::request('https://oauth2.googleapis.com/token',['code'=>$code,'client_id'=>$id,'client_secret'=>$secret,'redirect_uri'=>$redirect,'grant_type'=>'authorization_code','code_verifier'=>$verifier]);

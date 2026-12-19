@@ -185,3 +185,22 @@ function probeComponent(string $id,array $args,mixed $expected):array {
         $ok=abs($value-$expected)<1e-9;
     return ['status'=>$ok?'PASS':'FAIL','source'=>PAIR_COMPONENTS[$id],'actual'=>$value,'evidence'=>$evidence];
 }
+
+// Pure transport validation only. Never import code from another checkout or send a request.
+function probeGoogleEndpoint(array $args,bool $expected):array {
+    [$authorized,$status,$body]=$args;
+    if(!$authorized)return ['status'=>'BLOCKED','reason'=>'authorization_missing'];
+    try {
+        $report=\AIVisiory\Google\GoogleReportResponse::decode([
+            'ok'=>true,'http_status'=>$status,'body'=>json_encode($body,JSON_THROW_ON_ERROR)
+        ],'searchconsole.googleapis.com');
+        $actual=isset($report['rows'])&&is_array($report['rows']);
+        $reason='HTTP_'.$status;
+    }catch(RuntimeException $error){
+        if($error->getMessage()!=='GOOGLE_API_UNAVAILABLE')return ['status'=>'ERROR','reason'=>'unexpected_response_error'];
+        $actual=false;
+        $reason=$error->getMessage();
+    }
+    return ['status'=>$actual===$expected?'PASS':'FAIL','source'=>'Google report response',
+        'actual'=>$actual,'evidence'=>$reason];
+}

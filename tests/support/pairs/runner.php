@@ -52,6 +52,8 @@ function runPairChecks(array $descriptions,array $inputs,array $rules,bool $with
             $app=['status'=>'BLOCKED','reason'=>'no_adapter'];
             if($export){
                 $app=['status'=>$row['status'],'source'=>'export_preflight'];
+            }elseif($id==='O17'&&class_exists(\AIVisiory\Google\GoogleReportResponse::class,false)){
+                $app=probeGoogleEndpoint($args,$expected);
             }elseif(isset(PAIR_COMPONENTS[$id])&&$withServices){
                 try{
                     $app=probeComponent($id,$args,$expected);

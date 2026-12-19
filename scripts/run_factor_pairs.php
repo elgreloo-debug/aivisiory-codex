@@ -37,6 +37,8 @@ try{
     require_once $target.'/src/ServiceWorkbench/Input.php';
     require_once $target.'/src/Seo/StoreExportPreflight.php';
     require_once $target."/src/Seo/CanonicalFactorCatalog.php";
+    $wire=$target.'/src/Google/GoogleReportResponse.php';
+    if(is_file($wire))require_once $wire;
     [$descriptions,$inputs,$rules]=pairCatalog();
     $ready=false;
     try{
@@ -60,6 +62,9 @@ try{
     if(!$ready)$exit=1;
     foreach(PAIR_COMPONENTS as $id=>$source)foreach(["A","B"] as $side){
         if(($report["cases"]["$id.$side"]["application"]["status"]??null)!=="PASS")$exit=1;
+    }
+    if($target===$root||is_file($wire)){
+        foreach(['A','B'] as $side)if($report['cases']['O17.'.$side]['application']['status']!=='PASS')$exit=1;
     }
     if($target!==$root){
         foreach(PAIR_SERVICES as $id)foreach(["A","B"] as $side){
