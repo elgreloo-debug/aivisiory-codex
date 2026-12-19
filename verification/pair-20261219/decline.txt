@@ -1,0 +1,10 @@
+PASS decline_content_daily_oracles
+PASS decline_content_context_20261115
+PASS decline_content_numeric_20261115
+PASS decline_daily_decrease
+PASS decline_integer_precision_20261113
+{"status":"PASS","checks":46,"targeted_pdf_exports":6,"scope":"Lossless canonical numeric display in HTML\/PDF under low PHP precision;generic\/content3locales;no calculation or saved-data mutation"}
+{"status": "PASS", "php_checks": 56, "pdf_text_checks": 16, "pdfs": 8, "locales": ["en", "ru", "uk", "ua"], "scope": "two literal percent regressions through advice/HTML/real PDF text, immutable rendering and reanalysis; not visual/PDF-UA/full service acceptance"}
+{"status":"PASS","checks":108,"profiles":[{"locale":"en","base_identity":"USER_DECLARED","verified_source":false},{"locale":"ru","base_identity":"USER_DECLARED","verified_source":false},{"locale":"ua","base_identity":"USER_DECLARED","verified_source":false}],"scope":"Supplied source\/filter metadata;not provider authentication or full factor acceptance","database_writes":0,"provider_calls":0}
+{"status":"PASS","checks":728,"clock":"fixed unit clock","maximum_scope_report_bytes":{"generic-en":1296435,"generic-ru":1589802,"generic-uk":1598729,"generic-ua":1598729,"content-en":4506803,"content-ru":4936926,"content-uk":4931891,"content-ua":4931891},"scope":"Both decline branches\/origins,4locales,precision-1\/3;declared scope digest link to exact report provenance,different resource\/filter identities,key-order invariance;not source authentication\/full acceptance"}
+decline_content_daily_oracles: 40/40 PASS

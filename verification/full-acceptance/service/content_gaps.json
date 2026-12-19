@@ -1,11 +1,11 @@
 {
   "object": "service/content_gaps",
-  "sha": "bf128386d2bdf1d67d4a2f9fcfba8b2ae51c1a52",
+  "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
   "reviewer": "Codex visual review of Poppler page sheets, selected 144 dpi lines and tagged order. No human attestation.",
   "ci": {
-    "sha": "bf128386d2bdf1d67d4a2f9fcfba8b2ae51c1a52",
+    "sha": "b9f94c1a0e45a1def278399f805e0ed80817cd09",
     "status": "PASS",
-    "evidence": "verification/six-20261219/review.json"
+    "evidence": "verification/pair-20261219/review.json"
   },
   "sources": {
     "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
@@ -22,7 +22,7 @@
     "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
     "src/ServiceWorkbench/JobBridge.php": "cb411f0daeb08c907a89efe31f1a8161691961ea805551a948d47dfff28e72d4",
     "src/ServiceWorkbench/NativeImport.php": "c4d98535b7d82f2e6f8e4d43726e6032fc57d9b698b4e818ed0634024b3a57b3",
-    "src/ServiceWorkbench/Pdf.php": "d927abf07039a7622b07374962f5910515b7e0f735a64b32259aaf32ff140c3f",
+    "src/ServiceWorkbench/Pdf.php": "7fe70972b44fa6e2559f7c62bd61dfec0fa307777e446daab64bf6f525b37734",
     "src/ServiceWorkbench/PilotLimits.php": "f212c5a0929ee759bfbfc3c0f4ef60729659817397377b75a956ebc6d3815bf2",
     "src/ServiceWorkbench/RecommendationPolicy.php": "7cdc3f06557e9bf565f993f1a06f7fc1b3bd3f7d6beefbfd341846371eb32857",
     "src/ServiceWorkbench/ReportBudget.php": "74d52088eff8365f5419a989e613d49584858511062b2fc23e772330bd59fdae",
@@ -65,10 +65,10 @@
     "tests/pdf_catalog_order.php": "fefbcb1b27c51e11956447e67be8c465e9c31c618a31848ee8e1c812e2b3c437",
     "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
     "src/ServiceWorkbench/PdfText.php": "46af6abec85f882a37f9843b1487070d4322f1aefe524ae44d4acc65a22e1104",
-    "src/ServiceWorkbench/PdfEvidenceLabels.php": "e0864a8102d43a742aebcd16a783fa85871b3e31b079d19844d896d3532d1fa1",
+    "src/ServiceWorkbench/PdfEvidenceLabels.php": "3fc54fc271d2c2bc4131c9641c7ec83d440d7632098cd5039ed9393d6a60bc43",
     "tests/integration/journey32.cjs": "bd30e27c4c218750882ee6e6e645ab1b9bcd79c530127ab29d10877c86f32123",
     "src/ServiceWorkbench/PdfPagination.php": "6d0da8477cf2d3004a733654b453764b95c122d5e9a76f9af0d8b652da43763c",
-    "public/assets/js/service-workbench.js": "293735e2314ab86a79888065e965b6b6ac54d4de5d02cf9a7bb5351074d4071a",
+    "public/assets/js/service-workbench.js": "c0e39bfcc662b401982cd2edac6b56d6b17256224ce7aec511a5b4efbfe57c1b",
     "tests/pdf_tail32.php": "ab6eaffd8fb9d4ed936d4b9fa5fc58f27b32f718d6673c9e4bfcbfb3243cca8f",
     "tests/pdf_other_modes.php": "5a74b57205d8d2db5cea137c3d9eb7dff4a5778c159ed4a0d3b5293a0cdf7710",
     "tests/pdf_visible_words.php": "86055d5f4f8d4c321dba96a634bc26ebc02dbac9dedd561dd31523760ea952f7"
@@ -97,7 +97,8 @@
     "verification/shop-20261219/review.json": "5742f9996f36701a8387385f4163bbbf277a1346c31ad42d1ecd51d7a9c9a54a",
     "verification/flows-20261219/review.json": "70176f2462eea66b3f34121cb499b764c1a1e0ec7989a96e407201f5ab820264",
     "verification/eight-20261219/review.json": "c40b414dc4c81d81465c81cfa8cb64cea3d4e0643f2b5bb0279d0cf60b43e8b0",
-    "verification/six-20261219/review.json": "263fbd003bc1ab9707c893ae2a6ee72e33fc0baa2dd8b4e334a20c30432d258c"
+    "verification/six-20261219/review.json": "263fbd003bc1ab9707c893ae2a6ee72e33fc0baa2dd8b4e334a20c30432d258c",
+    "verification/pair-20261219/review.json": "1e10ca6aecc8cf56efb6f284e03a9765ced3a1eb8cbfe9251cce986fb3d4da75"
   },
   "gates": {
     "persistence_and_access": {

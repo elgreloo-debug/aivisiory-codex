@@ -1,0 +1,41 @@
+{
+    "url": "https://example.org/page",
+    "html": "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Tea</title></head><body><main><h1>Tea</h1><form action=\"/order\"></form></main></body></html>",
+    "http_evidence": {
+        "status": 200,
+        "observed_at": "2026-01-01T00:00:00Z",
+        "headers": {
+            "x-robots-tag": "index"
+        }
+    },
+    "page_capture": {
+        "url": "https://example.org/page",
+        "robots": {
+            "url": "https://example.org/robots.txt",
+            "status": 200,
+            "body": "User-agent: Googlebot\nDisallow: /page"
+        },
+        "observations": [
+            {
+                "url": "https://example.org/page",
+                "at": "2026-01-01T00:00:00Z",
+                "status": 200
+            },
+            {
+                "url": "https://example.org/page",
+                "at": "2026-01-01T00:01:00Z",
+                "status": 503
+            },
+            {
+                "url": "https://example.org/page",
+                "at": "2026-01-01T00:02:00Z",
+                "status": "timeout"
+            },
+            {
+                "url": "https://example.org/page",
+                "at": "2026-01-01T00:03:00Z",
+                "status": 200
+            }
+        ]
+    }
+}

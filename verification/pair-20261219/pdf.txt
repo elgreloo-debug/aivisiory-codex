@@ -1,0 +1,5 @@
+pairPdf
+     12           <rule specification="ISO 14289-1:2014" clause="5" testNumber="1" status="failed" failedChecks="1" tags="metadata">
+      1     <validationReports compliant="0" nonCompliant="12" failedJobs="0">12</validationReports>
+pairSpec
+      1     <validationReports compliant="12" nonCompliant="0" failedJobs="0">12</validationReports>

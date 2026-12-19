@@ -1,0 +1,5 @@
+22 dictionaries, 827 keys, 0 issues
+PASS locale inventory
+PASS en source disclaimer in server HTML and PDF, 7 sources, 38 error labels
+PASS ru source disclaimer in server HTML and PDF, 7 sources, 38 error labels
+PASS ua source disclaimer in server HTML and PDF, 7 sources, 38 error labels
