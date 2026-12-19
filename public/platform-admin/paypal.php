@@ -83,7 +83,7 @@ $crumbs = Breadcrumbs::render([
 <title>AIVisiory — <?= $e($t['title']) ?></title>
 <link rel="stylesheet" href="/aivisiory/assets/css/dashboard.css">
 <link rel="stylesheet" href="/aivisiory/assets/css/page-platform-admin-index.css">
-<link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/approved-workspace-v813.css"></head>
+<link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/approved-workspace-v813.css"><?=\AIVisiory\Platform\PlatformAuth::tabScript()?></head>
 <body><main class="shell">
 <?= $crumbs ?>
 <nav class="locale-switch" aria-label="<?= $e($t['switch']) ?>"><a href="?lang=en" lang="en">EN</a> · <a href="?lang=ru" lang="ru">RU</a> · <a href="?lang=uk" lang="uk">UA</a></nav>

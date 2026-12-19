@@ -20,6 +20,22 @@ use AIVisiory\Account\WorkspaceReturn;
 Security::headers();header('Content-Type: text/html; charset=UTF-8');header('Cache-Control: no-store');
 if(($_SERVER['REQUEST_METHOD']??'')!=='GET'){http_response_code(405);header('Allow: GET');exit;}
 session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
+if(isset($_SERVER['HTTP_X_WORKSPACE_RETURN'])){
+ // A visibility check must not extend an idle session or return any report data.
+ $status=403;
+ try{
+  $token=WorkspaceReturn::token($_SESSION,$_SERVER['HTTP_X_WORKSPACE_RETURN']);
+  if($token!==''){
+   $scope=$_SESSION['workspace_returns'][$token];
+   $db=SessionGuard::touchAndConnect();
+   if($scope[0]===$_SESSION['user_id'] && $scope[1]===$_SESSION['tenant_id']
+       && ProjectRepository::activeProject($db,$scope[1],$scope[0],$scope[2]))$status=204;
+  }
+ }catch(Throwable $error){$status=Security::errorCode($error)===401?401:503;}
+ session_abort();
+ http_response_code($status);
+ exit;
+}
 try {
  SessionGuard::touch();$id=Security::requireIdentity($_SESSION);$db=Db::connect();$lang=Text::locale($_GET['lang']??$_SESSION['locale']??'en');$t=Text::get($lang);$actions=Text::actions($lang);$metricLabels=Text::metrics($lang);
  $integer=static function(string $key,int $default=1):int {$v=filter_var($_GET[$key]??$default,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>1000000000]]);if(!$v)throw new InvalidArgumentException('INVALID_REQUEST');return $v;};
@@ -79,7 +95,7 @@ $filters=$serviceSaved?HistoryReturn::filters($_GET):[];
 $dashboard='/aivisiory/dashboard?'.http_build_query(['lang'=>$lang]+($project?['project_id'=>$project]:[])+$filters).($serviceSaved?'#service-history':'');
 $context=$serviceSaved?(($filters?'&'.http_build_query($filters):'').'#service-content'):'';
 $e=static fn(mixed $v):string=>View::e($v);
-?><!doctype html><html lang="<?=$e($lang)?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=$e($t['title'])?> | AIVisiory</title><link rel="stylesheet" href="/aivisiory/assets/css/analysis-workspace.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/approved-workspace-v813.css"><?=\AIVisiory\Account\SessionTabs::script()?></head><body><main>
+?><!doctype html><html lang="<?=$e($lang)?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=$e($t['title'])?> | AIVisiory</title><link rel="stylesheet" href="/aivisiory/assets/css/analysis-workspace.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/approved-workspace-v813.css"><?=\AIVisiory\Account\SessionTabs::script($resume)?></head><body><main>
 <a id="workspace-sign-in" hidden href="/aivisiory/login?lang=<?=$e($lang)?>&amp;resume=<?=$e($resume)?>"><?=$e(WorkspaceReturn::label($lang))?></a>
 <header><a class="brand" href="/aivisiory/dashboard">AIVisiory<span>.com</span></a><nav><a href="<?=$e($dashboard)?>"><?=$e($t['dashboard'])?></a><?php foreach(['en'=>'EN','ru'=>'RU','uk'=>'UA'] as $l=>$name):?><a href="<?=$e($project?$savedLink($l).$context:'/aivisiory/analysis-workspace?lang='.$l)?>"><?=$e($name)?></a><?php endforeach;?></nav></header>
 <h1><?=$e($t['title'])?></h1><p class="lead"><?=$e($t['intro'])?></p>

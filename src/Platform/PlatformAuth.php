@@ -2,6 +2,11 @@
 declare(strict_types=1);
 namespace AIVisiory\Platform;
 final class PlatformAuth {
+ public static function tabScript():string {
+  $_SESSION['platform_tab']??=bin2hex(random_bytes(16));
+  $version=hash_file('sha256',__DIR__.'/../../public/assets/js/platform-tabs.js');
+  return '<script defer src="/aivisiory/assets/js/platform-tabs.js?v='.$version.'" data-tab="'.htmlspecialchars($_SESSION['platform_tab'],ENT_QUOTES,'UTF-8').'"></script>';
+ }
  public static function key():string {
   $raw=getenv('AIVISIORY_PLATFORM_ENCRYPTION_KEY')?:'';
   if(!preg_match('/^[a-f0-9]{64}$/iD',$raw))throw new \RuntimeException('PLATFORM_KEY_REQUIRED');
