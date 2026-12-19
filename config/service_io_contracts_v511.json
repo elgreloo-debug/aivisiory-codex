@@ -11083,6 +11083,13 @@
     },
     "workspace_data_schema": {
       "properties": {
+        "schema_review": {
+          "type":"object","additionalProperties":false,"minProperties":1,
+          "title":{"en":"Schema and store review (optional JSON)","ru":"Разметка и магазин (необязательный JSON)","uk":"Розмітка й магазин (необов’язковий JSON)"},
+          "description":{"en":"Specify extra types or enable store checks. Funnel counts are views, carts, checkouts and purchases for one cohort.","ru":"Укажите дополнительные типы или включите проверку магазина. Воронка одной группы — просмотры, корзины, оформления и покупки.","uk":"Укажіть додаткові типи або увімкніть перевірку магазину. Воронка однієї групи — перегляди, кошики, оформлення та покупки."},
+          "example":{"expected_types":["Service"],"store":true,"funnel":[100,30,20,10]},
+          "properties":{"expected_types":{"type":"array","items":{"type":"string"},"minItems":1,"maxItems":10},"store":{"type":"boolean"},"funnel":{"type":"array","items":{"type":"integer","minimum":0,"maximum":1000000000},"minItems":4,"maxItems":4},"registration":{"type":"string","maxLength":512},"quote":{"type":"string","maxLength":512},"lead":{"type":"string","maxLength":512},"category":{"type":"string","maxLength":512},"facet_canonical":{"type":"string","maxLength":512},"catalog":{"type":"string","maxLength":512},"checkout":{"type":"string","maxLength":512},"feed_sku":{"type":"string","maxLength":512},"feed_currency":{"type":"string","maxLength":512},"feed_price":{"type":"string","maxLength":512},"stock_sku":{"type":"string","maxLength":512},"stock_status":{"type":"string","maxLength":512}}
+        },
         "html": {
           "type": "string",
           "maxLength": 1048576

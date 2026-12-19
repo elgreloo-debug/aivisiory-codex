@@ -32,6 +32,18 @@ final class PdfEvidenceLabels {
  }
 
  private const FIELDS=[
+  'checked_items'=>['Items checked','Проверено элементов','Перевірено елементів'],
+  'review_errors'=>['Discrepancies','Расхождения','Розбіжності'],
+  'absent_types'=>['Missing types','Нет типов','Немає типів'],
+  'unprofiled_types'=>['Types without a profile','Типы без профиля','Типи без профілю'],
+  'bad_profiles'=>['Profiles with issues','Профили с замечаниями','Профілі із зауваженнями'],
+  'label_conflicts'=>['Unmatched names','Несовпадения названий','Розбіжності назв'],
+  'cart_loss'=>['Lost before cart','Потери до корзины','Втрати до кошика'],
+  'checkout_loss'=>['Lost before checkout','Потери до оформления','Втрати до оформлення'],
+  'order_loss'=>['Lost before purchase','Потери до покупки','Втрати до покупки'],
+  'review_version'=>['Review version','Версия проверки','Версія перевірки'],
+  'review_sha256'=>['Comparison data hash','Отпечаток данных сравнения','Відбиток даних порівняння'],
+
   'image_count'=>['Images','Изображения','Зображення'],
   'missing_alt_attribute'=>['Missing alt','Без атрибута alt','Без атрибута alt'],
   'empty_alt_count'=>['Empty alt','Пустой alt','Порожній alt'],

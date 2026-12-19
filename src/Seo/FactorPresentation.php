@@ -56,7 +56,7 @@ final class FactorPresentation {
   if(($check['evidence']['measurement_version']??null)===PageElements::VERSION){
    $d=self::dictionary($lang);
    $check['recommendation']=$d['elements'][$check['code']];
-   $check['limitation']=$d['elements'][str_starts_with($check['code'],'L')?'schema_limit':'limit'];
+   $check['limitation']=$d['elements'][isset($check['evidence']['review_version'])&&str_starts_with($check['code'],'M')?'store_limit':(str_starts_with($check['code'],'L')||$check['code']==='A24'?'schema_limit':'limit')];
    $check['display_status']=$d['states'][$check['status']];
    return $check;
   }

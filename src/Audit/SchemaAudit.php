@@ -18,7 +18,7 @@ final class SchemaAudit {
   }
   return $v===null||is_bool($v);
  }
- public static function run(\DOMXPath $xp):array {
+ public static function run(\DOMXPath $xp,?array &$groups=null):array {
   $invalid=0;$blocks=0;$nodes=[];$tooDeep=false;
   $visit=static function(mixed $v,int $depth)use(&$visit,&$nodes,&$tooDeep):void {
    if(!is_array($v))return;if($depth>20||count($nodes)>=1000){$tooDeep=true;return;}
@@ -32,6 +32,7 @@ final class SchemaAudit {
   foreach($nodes as $node){
    $ts=$node['@type'];if(is_string($ts))$ts=[$ts];if(!is_array($ts)||!array_is_list($ts)||!$ts){$invalidValues++;continue;}
    $seen=[];foreach($ts as $type){if(!is_string($type)||!preg_match('~^(?:(?:https?://schema\.org)/)?([A-Za-z][A-Za-z0-9]{0,119})$~D',$type,$m)){$invalidValues++;continue;}$type=$m[1];if(isset($seen[$type]))continue;$seen[$type]=true;$types[$type]=true;
+    if($groups!==null)$groups[$type][]=$node;
     if(!isset(self::PROFILES[$type]))continue;$profiles[$type]??=['nodes'=>0,'missing'=>[],'invalid_values'=>0];$profiles[$type]['nodes']++;
     foreach(self::PROFILES[$type] as $property){
      // AggregateRating can express either count; do not require both.
