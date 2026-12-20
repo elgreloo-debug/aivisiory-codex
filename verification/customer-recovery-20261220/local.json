@@ -1,0 +1,263 @@
+{
+  "environment": "isolated, local MySQL 8.0.46 and PHP 8.4, synthetic data",
+  "account": {
+    "passed": 61,
+    "cases": [
+      {
+        "test": "localized /login en",
+        "status": "PASS"
+      },
+      {
+        "test": "localized /register en",
+        "status": "PASS"
+      },
+      {
+        "test": "localized /forgot-password en",
+        "status": "PASS"
+      },
+      {
+        "test": "localized /resend-verification en",
+        "status": "PASS"
+      },
+      {
+        "test": "localized /verify-email en",
+        "status": "PASS"
+      },
+      {
+        "test": "localized /reset-password en",
+        "status": "PASS"
+      },
+      {
+        "test": "public registration alias en",
+        "status": "PASS"
+      },
+      {
+        "test": "localized /login ru",
+        "status": "PASS"
+      },
+      {
+        "test": "localized /register ru",
+        "status": "PASS"
+      },
+      {
+        "test": "localized /forgot-password ru",
+        "status": "PASS"
+      },
+      {
+        "test": "localized /resend-verification ru",
+        "status": "PASS"
+      },
+      {
+        "test": "localized /verify-email ru",
+        "status": "PASS"
+      },
+      {
+        "test": "localized /reset-password ru",
+        "status": "PASS"
+      },
+      {
+        "test": "public registration alias ru",
+        "status": "PASS"
+      },
+      {
+        "test": "localized /login ua",
+        "status": "PASS"
+      },
+      {
+        "test": "localized /register ua",
+        "status": "PASS"
+      },
+      {
+        "test": "localized /forgot-password ua",
+        "status": "PASS"
+      },
+      {
+        "test": "localized /resend-verification ua",
+        "status": "PASS"
+      },
+      {
+        "test": "localized /verify-email ua",
+        "status": "PASS"
+      },
+      {
+        "test": "localized /reset-password ua",
+        "status": "PASS"
+      },
+      {
+        "test": "public registration alias ua",
+        "status": "PASS"
+      },
+      {
+        "test": "private form headers",
+        "status": "PASS"
+      },
+      {
+        "test": "oversized registration rejected",
+        "status": "PASS"
+      },
+      {
+        "test": "registration CSRF",
+        "status": "PASS"
+      },
+      {
+        "test": "array email rejected",
+        "status": "PASS"
+      },
+      {
+        "test": "weak signup rejected without account",
+        "status": "PASS"
+      },
+      {
+        "test": "signup accepted",
+        "status": "PASS"
+      },
+      {
+        "test": "verification required",
+        "status": "PASS"
+      },
+      {
+        "test": "zero-funded wallet created",
+        "status": "PASS"
+      },
+      {
+        "test": "duplicate signup generic and unchanged",
+        "status": "PASS"
+      },
+      {
+        "test": "unverified login blocked",
+        "status": "PASS"
+      },
+      {
+        "test": "token hashed and mail encrypted",
+        "status": "PASS"
+      },
+      {
+        "test": "GET does not consume verification",
+        "status": "PASS"
+      },
+      {
+        "test": "wrong-purpose token rejected",
+        "status": "PASS"
+      },
+      {
+        "test": "email verification succeeds",
+        "status": "PASS"
+      },
+      {
+        "test": "verification replay rejected",
+        "status": "PASS"
+      },
+      {
+        "test": "verification does not log in",
+        "status": "PASS"
+      },
+      {
+        "test": "verified email login without tenant ID A",
+        "status": "PASS"
+      },
+      {
+        "test": "verified email login without tenant ID B",
+        "status": "PASS"
+      },
+      {
+        "test": "new account real dashboard",
+        "status": "PASS"
+      },
+      {
+        "test": "recovery response does not enumerate accounts",
+        "status": "PASS"
+      },
+      {
+        "test": "weak reset does not consume token",
+        "status": "PASS"
+      },
+      {
+        "test": "password reset succeeds",
+        "status": "PASS"
+      },
+      {
+        "test": "old session A revoked",
+        "status": "PASS"
+      },
+      {
+        "test": "old security session B revoked",
+        "status": "PASS"
+      },
+      {
+        "test": "old API session B revoked",
+        "status": "PASS"
+      },
+      {
+        "test": "old password rejected",
+        "status": "PASS"
+      },
+      {
+        "test": "new password accepted",
+        "status": "PASS"
+      },
+      {
+        "test": "reset replay rejected",
+        "status": "PASS"
+      },
+      {
+        "test": "expired reset rejected",
+        "status": "PASS"
+      },
+      {
+        "test": "resend revokes earlier verification link",
+        "status": "PASS"
+      },
+      {
+        "test": "resent verification works",
+        "status": "PASS"
+      },
+      {
+        "test": "concurrent reset: exactly one consumer",
+        "status": "PASS"
+      },
+      {
+        "test": "concurrent reset increments version once",
+        "status": "PASS"
+      },
+      {
+        "test": "mail cap applies across client IPs",
+        "status": "PASS"
+      },
+      {
+        "test": "token creation times use UTC",
+        "status": "PASS"
+      },
+      {
+        "test": "mail request rate limit",
+        "status": "PASS"
+      },
+      {
+        "test": "account method allowlist",
+        "status": "PASS"
+      },
+      {
+        "test": "mail export forbidden inside public directory",
+        "status": "PASS"
+      },
+      {
+        "test": "local export directory private",
+        "status": "PASS"
+      },
+      {
+        "test": "local exports have private permissions",
+        "status": "PASS"
+      }
+    ]
+  },
+  "recovery": {
+    "status": "PASS",
+    "scope": "isolated local MySQL checkpoint",
+    "recovery_seconds": 1.099,
+    "retention_replay": true,
+    "snapshot_bytes": 118994,
+    "start": 128137,
+    "stop": 129909,
+    "source_offline": true,
+    "network": false
+  }
+}

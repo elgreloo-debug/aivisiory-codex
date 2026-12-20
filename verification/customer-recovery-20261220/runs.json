@@ -1,0 +1,74 @@
+[
+  {
+    "conclusion": "success",
+    "createdAt": "2026-12-20T14:51:29Z",
+    "databaseId": 50639936473,
+    "headSha": "a2336cd2e9d0bdf7a99a91af6da54968c874f347",
+    "name": "Session recovery and role changes",
+    "updatedAt": "2026-12-20T14:53:09Z",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50639936473"
+  },
+  {
+    "conclusion": "success",
+    "createdAt": "2026-12-20T14:51:27Z",
+    "databaseId": 50639932964,
+    "headSha": "a2336cd2e9d0bdf7a99a91af6da54968c874f347",
+    "name": "PDF visual review by input mode",
+    "updatedAt": "2026-12-20T14:52:44Z",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50639932964"
+  },
+  {
+    "conclusion": "success",
+    "createdAt": "2026-12-20T14:51:25Z",
+    "databaseId": 50639929139,
+    "headSha": "a2336cd2e9d0bdf7a99a91af6da54968c874f347",
+    "name": "Local backup and recovery",
+    "updatedAt": "2026-12-20T14:54:35Z",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50639929139"
+  },
+  {
+    "conclusion": "success",
+    "createdAt": "2026-12-20T14:51:23Z",
+    "databaseId": 50639925657,
+    "headSha": "a2336cd2e9d0bdf7a99a91af6da54968c874f347",
+    "name": "Local retention and access",
+    "updatedAt": "2026-12-20T14:52:20Z",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50639925657"
+  },
+  {
+    "conclusion": "success",
+    "createdAt": "2026-12-20T14:51:21Z",
+    "databaseId": 50639921920,
+    "headSha": "a2336cd2e9d0bdf7a99a91af6da54968c874f347",
+    "name": "Dashboard metrics and accessibility",
+    "updatedAt": "2026-12-20T14:52:39Z",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50639921920"
+  },
+  {
+    "conclusion": "success",
+    "createdAt": "2026-12-20T14:51:19Z",
+    "databaseId": 50639918560,
+    "headSha": "a2336cd2e9d0bdf7a99a91af6da54968c874f347",
+    "name": "Localization and accessibility",
+    "updatedAt": "2026-12-20T14:54:33Z",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50639918560"
+  },
+  {
+    "conclusion": "success",
+    "createdAt": "2026-12-20T14:51:17Z",
+    "databaseId": 50639913703,
+    "headSha": "a2336cd2e9d0bdf7a99a91af6da54968c874f347",
+    "name": "JSON scale boundaries",
+    "updatedAt": "2026-12-20T14:59:31Z",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50639913703"
+  },
+  {
+    "conclusion": "success",
+    "createdAt": "2026-12-20T15:02:47Z",
+    "databaseId": 50641135304,
+    "headSha": "f8ff122cd350b2eec1f88f5b9d66f72f1c6df32e",
+    "name": "Customer recovery and import contracts",
+    "updatedAt": "2026-12-20T15:03:58Z",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50641135304"
+  }
+]
