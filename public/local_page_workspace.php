@@ -11,7 +11,8 @@ header('Cache-Control: no-store');
 session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
 try{SessionGuard::touch();Security::requireIdentity($_SESSION);$csrf=Security::csrfToken();}
 catch(Throwable $e){http_response_code(403);echo 'Access denied';exit;}
-$lang=(string)($_GET['lang']??($_SESSION['locale']??'en'));
+$lang=$_GET['lang']??$_SESSION['locale']??'en';
+if($lang==='ua')$lang='uk';
 if(!in_array($lang,['en','ru','uk'],true))$lang='en';
 $t=[
 'en'=>['title'=>'Local page analysis','intro'=>'Paste HTML you own or are authorized to analyze. Results and prioritized actions appear together; no remote fetch, external API or charge.','project'=>'Project ID','url'=>'Page URL','html'=>'Page HTML','run'=>'Analyze HTML','metrics'=>'Evidence','actions'=>'Findings and recommended actions','empty'=>'No actionable findings in the provided HTML.','error'=>'Analysis unavailable. Check your access, input and PHP DOM extension.','limit'=>'These are HTML-only signals, not live SEO, indexing or ranking results.','summary'=>'Summary','priority'=>'Priority','fix'=>'Recommended action','evidence'=>'Evidence','loading'=>'Analyzing supplied HTML…','copy'=>'Copy action plan','copied'=>'Action plan copied','copy_failed'=>'Copy failed','count'=>'Findings','p0'=>'Critical','p1'=>'Important','p2'=>'Improvement'],

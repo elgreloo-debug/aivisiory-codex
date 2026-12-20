@@ -1,0 +1,82 @@
+"""Inventory all registered customer HTML routes at mobile width on the local server."""
+import json
+import os
+import subprocess
+from pathlib import Path
+from urllib.parse import parse_qs,urlsplit
+from playwright.sync_api import sync_playwright
+
+if not __debug__ or os.getenv('AIVISIORY_ENV')!='test' or os.getenv('AIVISIORY_DISPOSABLE_DB')!='YES':
+    raise RuntimeError('Disposable environment required')
+base='http://127.0.0.1:'+str(int(os.environ['PUBLIC_TEST_PORT']))
+routes={r['id']:r['path'] for r in json.loads(Path('config/routes.json').read_text())
+        if r['zone']=='customer' and not r['path'].startswith('/api/')}
+assert len(routes)==16
+for path in ['account-security','analysis-workspace','project-effectiveness','project-seo-comparison',
+             'seo-action-workspace','seo-reports','project-archives','project-history','project-delete',
+             'account-delete','large-datasets','local-page-workspace','page-check-history']:
+    routes[path]='/'+path
+with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests/integration/customer_routes.php'],
+                      stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as proc:
+    try:
+        (sid,other),project,report,url_id=json.loads(proc.stdout.readline())
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch(executable_path=os.environ['CHROME_BIN'])
+            page=browser.new_page(viewport={'width':360,'height':800})
+            page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
+            page.route('**/*',lambda r: r.continue_() if r.request.url.startswith(base+'/') else r.abort())
+            page.set_default_timeout(6000)
+            guest=browser.new_context()
+            peer=browser.new_context()
+            peer.add_cookies([dict(name='PHPSESSID',value=other,url=base)])
+            errors=[]
+            page.on('pageerror',lambda error: errors.append(str(error)))
+            for lang in ['en','ru','ua']:
+                for key,path in routes.items():
+                    path=path.replace('{id}',str(report if key=='page_report' else project))
+                    url=f'{base}/aivisiory{path}?lang={lang}&project_id={project}'
+                    if key=='page-check-history':
+                        url+='&url_id='+str(url_id)
+                    denied=guest.request.get(url,max_redirects=0)
+                    assert denied.status in (401,403,303),(lang,key,denied.status)
+                    if denied.status==303:
+                        assert urlsplit(denied.headers['location']).path=='/aivisiory/login'
+                    assert 'large.example' not in denied.text()
+                    if key in ('project-effectiveness','page-check-history'):
+                        api=page.request.get(url,max_redirects=0)
+                        assert api.ok and isinstance(api.json(),dict) and 'no-store' in api.headers['cache-control'],key
+                        continue
+                    if key=='project':
+                        # A conflicting query cannot override the project in the path.
+                        url=url.replace(f'project_id={project}','project_id=999999999')
+                    response=page.goto(url)
+                    if key=='large-datasets' and os.getenv('AIVISIORY_LARGE_DATASET_ENABLED')!='YES':
+                        assert response.status==404 and not page.locator('#dataset-upload').count()
+                        continue
+                    assert response.status==200 and 'no-store' in response.headers.get('cache-control',''),(lang,key,response.status)
+                    state=page.evaluate('''() => {
+                        const ids=Array.from(document.querySelectorAll('[id]'),e=>e.id);
+                        return [document.documentElement.lang,document.querySelectorAll('main').length,
+                                document.querySelectorAll('main h1').length,document.documentElement.scrollWidth,
+                                !!document.title,new Set(ids).size===ids.length]
+                    }''')
+                    assert state==['uk' if lang=='ua' else lang,1,1,360,True,True],(lang,key,state)
+                    if key=='page_report':
+                        assert peer.request.get(url,max_redirects=0).status==404
+                        params=parse_qs(urlsplit(page.url).query)
+                        assert params['report_id']==[str(report)] and params['project_id']==[str(project)]
+                    if key in ('project','page_report','pages','history','monitoring','analysis-workspace'):
+                        assert json.loads(page.locator('#workspace-config').text_content())['project']==project,key
+                    targets={'large-datasets':'#dataset-upload','projects':'#project-search','history':'#report-list','pages':'#url-list',
+                             'monitoring':'#monitor-form','settings':'#locale','support':'[name=subject]',
+                             'batch_imports':'#batch-import-form','competitors':'a[href*="/project-seo-comparison"]',
+                             'reports':'a[href*="/seo-reports"]','recommendations':'a[href*="/seo-reports"]'}
+                    if key in targets:
+                        assert page.locator(targets[key]).count(),(lang,key)
+                print('PASS',lang,len(routes),'customer routes, guest denial and private report links',flush=True)
+            assert not errors
+            browser.close()
+    finally:
+        proc.stdin.close()
+        if proc.wait(timeout=10):
+            raise RuntimeError('Route fixture failed')

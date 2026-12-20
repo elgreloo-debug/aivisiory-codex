@@ -70,3 +70,34 @@ jobs:
           command -v mysqlbinlog >/dev/null || sudo apt-get install -y mysql-server-core-8.0
           export PATH="/usr/sbin:$PATH"
           python3 -B tests/integration/project_purge_restore.py
+      - name: Check customer routes and guest denial with and without large datasets
+        env:
+          AIVISIORY_ENV: test
+          AIVISIORY_DISPOSABLE_DB: 'YES'
+          AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
+          AIVISIORY_DB_USER: root
+          AIVISIORY_DB_PASSWORD: local_only_test
+        run: |
+          set -eu
+          php tests/navigation_contract_v125.php
+          php tests/clean_app_routes_v119.php
+          php tests/route_registry_truth_v452.php
+          python3 -m venv "$RUNNER_TEMP/routes"
+          "$RUNNER_TEMP/routes/bin/pip" install -q playwright==1.56.0
+          export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
+          export CHROME_BIN="$(command -v google-chrome)" PUBLIC_TEST_PORT=8123
+          export PHP_BIN="$RUNNER_TEMP/php-routes"
+          sessions=$(mktemp -d)
+          printf '#!/bin/bash\nexec php -d session.save_path="%s" "$@"\n' "$sessions" > "$PHP_BIN"
+          chmod 700 "$PHP_BIN"
+          for mode in NO YES; do
+            export AIVISIORY_LARGE_DATASET_ENABLED="$mode"
+            "$PHP_BIN" -S "127.0.0.1:$PUBLIC_TEST_PORT" -t public scripts/dev_router.php > "$RUNNER_TEMP/routes-$mode.log" 2>&1 &
+            web=$!
+            trap 'kill "$web" 2>/dev/null || true' EXIT
+            curl --retry 5 --retry-connrefused -sS -o /dev/null "http://127.0.0.1:$PUBLIC_TEST_PORT/aivisiory/login"
+            timeout 120s "$RUNNER_TEMP/routes/bin/python" -B tests/integration/customer_routes.py
+            kill "$web"
+            wait "$web" || true
+            trap - EXIT
+          done
