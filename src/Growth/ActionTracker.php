@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Growth;
+require_once __DIR__.'/../Dashboard/ProjectRepository.php';
+use AIVisiory\Dashboard\ProjectRepository;
 use AIVisiory\Security\Security;
 /** Tenant-scoped, non-billable action progress; no provider calls. */
 final class ActionTracker {
@@ -15,7 +17,7 @@ final class ActionTracker {
    default=>[]},true);
  }
  public static function save(\PDO $db,int $tenant,int $user,int $project,array $action):array {
-  if(!Security::projectAccess($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
+  if(!ProjectRepository::activeProject($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
   $id=$action['id']??null;$url=$action['url']??null;$kind=$action['kind']??null;
   if(!is_string($id)||!preg_match('/^[a-f0-9]{20}$/D',$id)||!is_string($url)||strlen($url)>2048||!filter_var($url,FILTER_VALIDATE_URL)||!in_array(strtolower((string)parse_url($url,PHP_URL_SCHEME)),['http','https'],true)||!in_array($kind,['CTR_REVIEW','NEAR_PAGE_ONE'],true)||!hash_equals(substr(hash('sha256',$kind.'|'.$url),0,20),$id))throw new \InvalidArgumentException('INVALID_ACTION');
   $e=$action['verification']['baseline']??null;
@@ -45,12 +47,12 @@ final class ActionTracker {
  }
  public static function list(\PDO $db,int $tenant,int $user,int $project,int $limit=50,int $beforeId=0):array {
   if($limit<1||$limit>100||$beforeId<0)throw new \InvalidArgumentException('INVALID_PAGINATION');
-  if(!Security::projectAccess($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
+  if(!ProjectRepository::activeProject($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
   $sql='SELECT id,action_key,url,kind,status,created_at,updated_at FROM growth_actions WHERE tenant_id=? AND project_id=?';
   $params=[$tenant,$project];if($beforeId>0){$sql.=' AND id<?';$params[]=$beforeId;}
   $sql.=' ORDER BY id DESC LIMIT '.(int)$limit;
   $q=$db->prepare($sql);$q->execute($params);$rows=$q->fetchAll(\PDO::FETCH_ASSOC);
-  if(!Security::projectAccess($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
+  if(!ProjectRepository::activeProject($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
   return $rows;
  }
 }

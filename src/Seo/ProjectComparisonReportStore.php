@@ -3,6 +3,8 @@ declare(strict_types=1);
 namespace AIVisiory\Seo;
 require_once __DIR__.'/../Security.php';
 require_once __DIR__.'/PageReportContract.php';
+require_once __DIR__.'/../Dashboard/ProjectRepository.php';
+use AIVisiory\Dashboard\ProjectRepository;
 use AIVisiory\Security\Security;
 
 /** Stores bounded, non-billable project comparisons with membership-scoped reads. */
@@ -44,7 +46,7 @@ final class ProjectComparisonReportStore {
 
  public static function get(\PDO $db,int $tenant,int $project,int $user,int $reportId):array {
   if(min($tenant,$project,$user,$reportId)<1)throw new \InvalidArgumentException('INVALID_COMPARISON_REPORT_ID');
-  if(!Security::projectAccess($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
+  if(!ProjectRepository::activeProject($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
   $q=$db->prepare('SELECT id,target_url_id,base_report_id,comparison_mode,source,created_at,report_json FROM project_comparison_reports WHERE id=? AND tenant_id=? AND project_id=? AND user_id=? LIMIT 1');
   $q->execute([$reportId,$tenant,$project,$user]);$row=$q->fetch(\PDO::FETCH_ASSOC);if(!$row)throw new \RuntimeException('COMPARISON_REPORT_NOT_FOUND');
   $row['id']=(int)$row['id'];$row['target_url_id']=(int)$row['target_url_id'];$row['base_report_id']=(int)$row['base_report_id'];$row['report']=json_decode((string)$row['report_json'],true,128,JSON_THROW_ON_ERROR);unset($row['report_json']);
@@ -55,7 +57,7 @@ final class ProjectComparisonReportStore {
  /** Returns only this customer's recent saved comparisons within the selected project. */
  public static function listForUser(\PDO $db,int $tenant,int $project,int $user,int $limit=20):array {
   if(min($tenant,$project,$user)<1||$limit<1||$limit>50)throw new \InvalidArgumentException('INVALID_COMPARISON_HISTORY_SCOPE');
-  if(!Security::projectAccess($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
+  if(!ProjectRepository::activeProject($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
   $q=$db->prepare('SELECT r.id,r.target_url_id,r.comparison_mode,r.source,r.created_at,pu.url AS target_url FROM project_comparison_reports r INNER JOIN project_urls pu ON pu.id=r.target_url_id AND pu.tenant_id=r.tenant_id AND pu.project_id=r.project_id WHERE r.tenant_id=? AND r.project_id=? AND r.user_id=? ORDER BY r.id DESC LIMIT '.$limit);
   $q->execute([$tenant,$project,$user]);
   return $q->fetchAll(\PDO::FETCH_ASSOC);

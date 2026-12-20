@@ -44,6 +44,9 @@ jobs:
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
           if [[ "$UI_ENGINE" == chromium ]]; then php tests/integration/operator_scope.php; fi
           if [[ "$UI_ENGINE" == chromium ]]; then
+            php tests/growth_tracker_v96.php
+            php tests/test_project_link_security_v397.php
+            php tests/integration/archive_reports.php
             php tests/client_research.php
             php tests/google_serp.php
             php tests/integration/serp_access.php
