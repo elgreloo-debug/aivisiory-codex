@@ -1,0 +1,1546 @@
+{
+    "target": "45f1ab5c6bd8d845fdb37e24ab79849ea88995a7",
+    "affected": {
+        "factor": 10,
+        "service": 34,
+        "gates": 312
+    },
+    "changed_sources": {
+        "tests/integration/export_scope.php": 44,
+        "tests/integration/export_scope.py": 44
+    },
+    "objects_by_source": {
+        "tests/integration/export_scope.php": [
+            "factor/A01",
+            "factor/A03",
+            "factor/A07",
+            "factor/A11",
+            "factor/A23",
+            "factor/B01",
+            "factor/B02",
+            "factor/B03",
+            "factor/B04",
+            "factor/N11",
+            "service/action_plan",
+            "service/ai_mentions",
+            "service/ai_page_analysis",
+            "service/broken_links",
+            "service/competitor_analysis",
+            "service/content",
+            "service/content_gaps",
+            "service/conversion_opportunities",
+            "service/ctr_opportunities",
+            "service/decline_detection",
+            "service/fix_verification",
+            "service/ga4",
+            "service/geo_readiness",
+            "service/growth_opportunities",
+            "service/gsc",
+            "service/gsc_queries",
+            "service/history",
+            "service/images",
+            "service/indexability",
+            "service/internal_links",
+            "service/keyword_recommendations",
+            "service/metadata",
+            "service/mobile",
+            "service/monitoring",
+            "service/page_seo",
+            "service/pagespeed",
+            "service/post_fix_impact",
+            "service/rank_tracking",
+            "service/ranking_opportunities",
+            "service/reports",
+            "service/robots_sitemap",
+            "service/schema",
+            "service/search_intent",
+            "service/technical_seo"
+        ],
+        "tests/integration/export_scope.py": [
+            "factor/A01",
+            "factor/A03",
+            "factor/A07",
+            "factor/A11",
+            "factor/A23",
+            "factor/B01",
+            "factor/B02",
+            "factor/B03",
+            "factor/B04",
+            "factor/N11",
+            "service/action_plan",
+            "service/ai_mentions",
+            "service/ai_page_analysis",
+            "service/broken_links",
+            "service/competitor_analysis",
+            "service/content",
+            "service/content_gaps",
+            "service/conversion_opportunities",
+            "service/ctr_opportunities",
+            "service/decline_detection",
+            "service/fix_verification",
+            "service/ga4",
+            "service/geo_readiness",
+            "service/growth_opportunities",
+            "service/gsc",
+            "service/gsc_queries",
+            "service/history",
+            "service/images",
+            "service/indexability",
+            "service/internal_links",
+            "service/keyword_recommendations",
+            "service/metadata",
+            "service/mobile",
+            "service/monitoring",
+            "service/page_seo",
+            "service/pagespeed",
+            "service/post_fix_impact",
+            "service/rank_tracking",
+            "service/ranking_opportunities",
+            "service/reports",
+            "service/robots_sitemap",
+            "service/schema",
+            "service/search_intent",
+            "service/technical_seo"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex technical review · cross-workspace report visibility and private downloads",
+    "jobs": {
+        "verification/brief-20261218/acceptance.md": {
+            "coverage": {
+                "service/growth_opportunities": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/history": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/indexability": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/post_fix_impact": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/rank_tracking": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/robots_sitemap": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50685852081,
+                ".github/workflows/pdf-visual.yml": 50685877886,
+                ".github/workflows/service-rules.yml": 50685885053
+            },
+            "results": {
+                "positive": "Report input modes, visible regions and recommendation evidence. Existing owner downloads preserved.",
+                "negative": "Workspace switch denied (403) and foreign report ref rejected (404), no attachments. Archived project and revoked access tested.",
+                "integration": "Only fixture and HTTP tests changed in pinned sources. 120 requests across four sessions, shared hostname and shared user on disposable MySQL. Prior gate evidence retained. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685852081 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685877886 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685885053"
+            },
+            "sources": {
+                "service/growth_opportunities": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/history": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/indexability": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/post_fix_impact": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/rank_tracking": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/robots_sitemap": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ]
+            }
+        },
+        "verification/decline-contract-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "complete_specification",
+                    "persistence_and_access"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50685852081,
+                ".github/workflows/decline-acceptance.yml": 50685908979,
+                ".github/workflows/service-rules.yml": 50685885053
+            },
+            "results": {
+                "positive": "Decline contract and saved report checks. Existing owner downloads preserved.",
+                "negative": "Workspace switch denied (403) and foreign report ref rejected (404), no attachments. Archived project and revoked access tested.",
+                "integration": "Only fixture and HTTP tests changed in pinned sources. 120 requests across four sessions, shared hostname and shared user on disposable MySQL. Prior gate evidence retained. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685852081 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685908979 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685885053"
+            },
+            "sources": {
+                "service/decline_detection": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ]
+            }
+        },
+        "verification/decline-inputs-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "all_branch_oracles",
+                    "invalid_empty_boundary"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50685852081,
+                ".github/workflows/decline-acceptance.yml": 50685908979,
+                ".github/workflows/customer-recovery.yml": 50685889737
+            },
+            "results": {
+                "positive": "Decline data boundaries and imports. Existing owner downloads preserved.",
+                "negative": "Workspace switch denied (403) and foreign report ref rejected (404), no attachments. Archived project and revoked access tested.",
+                "integration": "Only fixture and HTTP tests changed in pinned sources. 120 requests across four sessions, shared hostname and shared user on disposable MySQL. Prior gate evidence retained. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685852081 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685908979 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685889737"
+            },
+            "sources": {
+                "service/decline_detection": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ]
+            }
+        },
+        "verification/decline-pdf-20261218/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50685852081,
+                ".github/workflows/decline-pdf.yml": 50685905980,
+                ".github/workflows/pdf-visual.yml": 50685877886
+            },
+            "results": {
+                "positive": "PDF order and render regression. No PDF/UA claim. Existing owner downloads preserved.",
+                "negative": "Workspace switch denied (403) and foreign report ref rejected (404), no attachments. Archived project and revoked access tested.",
+                "integration": "Only fixture and HTTP tests changed in pinned sources. 120 requests across four sessions, shared hostname and shared user on disposable MySQL. Prior gate evidence retained. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685852081 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685905980 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685877886"
+            },
+            "sources": {
+                "service/decline_detection": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ]
+            }
+        },
+        "verification/decline-recovery-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50685852081,
+                ".github/workflows/decline-recovery.yml": 50685912182,
+                ".github/workflows/customer-recovery.yml": 50685889737
+            },
+            "results": {
+                "positive": "Recovery and resource limits. Existing owner downloads preserved.",
+                "negative": "Workspace switch denied (403) and foreign report ref rejected (404), no attachments. Archived project and revoked access tested.",
+                "integration": "Only fixture and HTTP tests changed in pinned sources. 120 requests across four sessions, shared hostname and shared user on disposable MySQL. Prior gate evidence retained. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685852081 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685912182 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685889737"
+            },
+            "sources": {
+                "service/decline_detection": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ]
+            }
+        },
+        "verification/growth-20261217/acceptance.json": {
+            "coverage": {
+                "factor/A01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A07": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A23": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/N11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50685852081,
+                ".github/workflows/dashboard-metrics.yml": 50685919331,
+                ".github/workflows/page-factors.yml": 50685893109,
+                ".github/workflows/service-rules.yml": 50685885053
+            },
+            "results": {
+                "positive": "Dashboard and page contracts and recommendations. Existing owner downloads preserved.",
+                "negative": "Workspace switch denied (403) and foreign report ref rejected (404), no attachments. Archived project and revoked access tested.",
+                "integration": "Only fixture and HTTP tests changed in pinned sources. 120 requests across four sessions, shared hostname and shared user on disposable MySQL. Prior gate evidence retained. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685852081 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685919331 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685893109 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685885053"
+            },
+            "sources": {
+                "factor/A01": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "factor/A03": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "factor/A07": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "factor/A11": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "factor/A23": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "factor/B01": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "factor/B02": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "factor/B03": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "factor/B04": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "factor/N11": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ]
+            }
+        },
+        "verification/html9-20261217/acceptance.md": {
+            "coverage": {
+                "factor/A01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A07": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A11": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A23": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/N11": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50685852081,
+                ".github/workflows/page-factors.yml": 50685893109,
+                ".github/workflows/service-rules.yml": 50685885053
+            },
+            "results": {
+                "positive": "Page analysis contracts and source fixtures. Existing owner downloads preserved.",
+                "negative": "Workspace switch denied (403) and foreign report ref rejected (404), no attachments. Archived project and revoked access tested.",
+                "integration": "Only fixture and HTTP tests changed in pinned sources. 120 requests across four sessions, shared hostname and shared user on disposable MySQL. Prior gate evidence retained. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685852081 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685893109 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685885053"
+            },
+            "sources": {
+                "factor/A01": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "factor/A03": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "factor/A07": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "factor/A11": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "factor/A23": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "factor/B01": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "factor/B02": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "factor/B03": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "factor/B04": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "factor/N11": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ]
+            }
+        },
+        "verification/resilience-20261218/review.json": {
+            "coverage": {
+                "service/action_plan": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/ai_mentions": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/ai_page_analysis": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/broken_links": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/competitor_analysis": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/content": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/content_gaps": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/conversion_opportunities": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/ctr_opportunities": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/fix_verification": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/ga4": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/geo_readiness": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/growth_opportunities": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/gsc": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/gsc_queries": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/history": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/images": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/indexability": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/internal_links": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/keyword_recommendations": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/metadata": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/mobile": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/monitoring": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/page_seo": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/pagespeed": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/post_fix_impact": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/rank_tracking": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/ranking_opportunities": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/reports": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/robots_sitemap": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/schema": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/search_intent": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/technical_seo": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50685852081,
+                ".github/workflows/container-worker-recovery.yml": 50685915801,
+                ".github/workflows/customer-recovery.yml": 50685889737
+            },
+            "results": {
+                "positive": "Recovery and worker limit regressions. Existing owner downloads preserved.",
+                "negative": "Workspace switch denied (403) and foreign report ref rejected (404), no attachments. Archived project and revoked access tested.",
+                "integration": "Only fixture and HTTP tests changed in pinned sources. 120 requests across four sessions, shared hostname and shared user on disposable MySQL. Prior gate evidence retained. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685852081 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685915801 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685889737"
+            },
+            "sources": {
+                "service/action_plan": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/ai_mentions": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/ai_page_analysis": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/broken_links": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/competitor_analysis": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/content": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/content_gaps": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/conversion_opportunities": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/ctr_opportunities": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/fix_verification": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/ga4": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/geo_readiness": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/growth_opportunities": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/gsc": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/gsc_queries": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/history": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/images": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/indexability": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/internal_links": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/keyword_recommendations": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/metadata": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/mobile": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/monitoring": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/page_seo": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/pagespeed": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/post_fix_impact": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/rank_tracking": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/ranking_opportunities": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/reports": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/robots_sitemap": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/schema": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/search_intent": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/technical_seo": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ]
+            }
+        },
+        "verification/rules-20261218/review.json": {
+            "coverage": {
+                "service/action_plan": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/ai_mentions": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/ai_page_analysis": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/broken_links": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/competitor_analysis": [
+                    "complete_specification",
+                    "recommendation_chain"
+                ],
+                "service/content": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/content_gaps": [
+                    "complete_specification",
+                    "recommendation_chain"
+                ],
+                "service/conversion_opportunities": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/ctr_opportunities": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/fix_verification": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/ga4": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/geo_readiness": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/growth_opportunities": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/gsc": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/gsc_queries": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/history": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/images": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/indexability": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/internal_links": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/keyword_recommendations": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/metadata": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/mobile": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/monitoring": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/page_seo": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/pagespeed": [
+                    "complete_specification",
+                    "recommendation_chain"
+                ],
+                "service/post_fix_impact": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/rank_tracking": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/ranking_opportunities": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/reports": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/robots_sitemap": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/schema": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/search_intent": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/technical_seo": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50685852081,
+                ".github/workflows/service-rules.yml": 50685885053,
+                ".github/workflows/customer-path.yml": 50685874421
+            },
+            "results": {
+                "positive": "Recommendation cases and service oracles. Existing owner downloads preserved.",
+                "negative": "Workspace switch denied (403) and foreign report ref rejected (404), no attachments. Archived project and revoked access tested.",
+                "integration": "Only fixture and HTTP tests changed in pinned sources. 120 requests across four sessions, shared hostname and shared user on disposable MySQL. Prior gate evidence retained. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685852081 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685885053 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685874421"
+            },
+            "sources": {
+                "service/action_plan": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/ai_mentions": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/ai_page_analysis": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/broken_links": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/competitor_analysis": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/content": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/content_gaps": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/conversion_opportunities": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/ctr_opportunities": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/fix_verification": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/ga4": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/geo_readiness": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/growth_opportunities": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/gsc": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/gsc_queries": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/history": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/images": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/indexability": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/internal_links": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/keyword_recommendations": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/metadata": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/mobile": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/monitoring": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/page_seo": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/pagespeed": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/post_fix_impact": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/rank_tracking": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/ranking_opportunities": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/reports": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/robots_sitemap": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/schema": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/search_intent": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/technical_seo": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ]
+            }
+        },
+        "verification/services32-20261218/review.json": {
+            "coverage": {
+                "service/action_plan": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/ai_mentions": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/ai_page_analysis": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/broken_links": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/competitor_analysis": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary",
+                    "all_branch_oracles"
+                ],
+                "service/content": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/content_gaps": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary",
+                    "all_branch_oracles"
+                ],
+                "service/conversion_opportunities": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/ctr_opportunities": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/fix_verification": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/ga4": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/geo_readiness": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/growth_opportunities": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/gsc": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/gsc_queries": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/history": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/images": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/indexability": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/internal_links": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/keyword_recommendations": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/metadata": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/mobile": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/monitoring": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/page_seo": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/pagespeed": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary",
+                    "all_branch_oracles"
+                ],
+                "service/post_fix_impact": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/rank_tracking": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/ranking_opportunities": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/reports": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/robots_sitemap": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/schema": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/search_intent": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/technical_seo": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50685852081,
+                ".github/workflows/service-rules.yml": 50685885053,
+                ".github/workflows/services32.yml": 50685881593
+            },
+            "results": {
+                "positive": "Service calculations, input modes and persistence. Existing owner downloads preserved.",
+                "negative": "Workspace switch denied (403) and foreign report ref rejected (404), no attachments. Archived project and revoked access tested.",
+                "integration": "Only fixture and HTTP tests changed in pinned sources. 120 requests across four sessions, shared hostname and shared user on disposable MySQL. Prior gate evidence retained. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685852081 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685885053 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685881593"
+            },
+            "sources": {
+                "service/action_plan": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/ai_mentions": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/ai_page_analysis": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/broken_links": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/competitor_analysis": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/content": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/content_gaps": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/conversion_opportunities": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/ctr_opportunities": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/fix_verification": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/ga4": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/geo_readiness": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/growth_opportunities": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/gsc": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/gsc_queries": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/history": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/images": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/indexability": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/internal_links": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/keyword_recommendations": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/metadata": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/mobile": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/monitoring": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/page_seo": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/pagespeed": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/post_fix_impact": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/rank_tracking": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/ranking_opportunities": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/reports": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/robots_sitemap": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/schema": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/search_intent": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/technical_seo": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ]
+            }
+        },
+        "verification/tri-20261218/acceptance.md": {
+            "coverage": {
+                "service/action_plan": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/ai_mentions": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/ai_page_analysis": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/broken_links": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/competitor_analysis": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/content": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/content_gaps": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/conversion_opportunities": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/ctr_opportunities": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/fix_verification": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/ga4": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/geo_readiness": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/gsc": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/gsc_queries": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/images": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/internal_links": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/keyword_recommendations": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/metadata": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/mobile": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/monitoring": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/page_seo": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/pagespeed": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/ranking_opportunities": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/reports": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/schema": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/search_intent": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/technical_seo": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50685852081,
+                ".github/workflows/pdf-visual.yml": 50685877886,
+                ".github/workflows/customer-path.yml": 50685874421
+            },
+            "results": {
+                "positive": "Visible text in generated documents and customer path. No manual certification. Existing owner downloads preserved.",
+                "negative": "Workspace switch denied (403) and foreign report ref rejected (404), no attachments. Archived project and revoked access tested.",
+                "integration": "Only fixture and HTTP tests changed in pinned sources. 120 requests across four sessions, shared hostname and shared user on disposable MySQL. Prior gate evidence retained. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685852081 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685877886 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685874421"
+            },
+            "sources": {
+                "service/action_plan": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/ai_mentions": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/ai_page_analysis": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/broken_links": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/competitor_analysis": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/content": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/content_gaps": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/conversion_opportunities": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/ctr_opportunities": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/fix_verification": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/ga4": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/geo_readiness": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/gsc": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/gsc_queries": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/images": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/internal_links": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/keyword_recommendations": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/metadata": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/mobile": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/monitoring": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/page_seo": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/pagespeed": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/ranking_opportunities": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/reports": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/schema": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/search_intent": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ],
+                "service/technical_seo": [
+                    "tests/integration/export_scope.php",
+                    "tests/integration/export_scope.py"
+                ]
+            }
+        }
+    }
+}

@@ -37,6 +37,7 @@ jobs:
           set -eu
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
           export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
+          php tests/import_staging_review.php
           php tests/integration/review_inventory.php
           php tests/integration/account_scope.php
           php tests/integration/account_personal_rows.php

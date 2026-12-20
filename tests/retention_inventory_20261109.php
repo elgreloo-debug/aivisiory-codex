@@ -7,6 +7,9 @@ $f=new LargeDatasetFixture();$db=$f->db;$table='retention_probe_'.bin2hex(random
 function retentionCheck(bool $ok,string $name):void{global $n;if(!$ok)throw new RuntimeException($name);$n++;}
 try{
  $base=Inventory::inspect($db);retentionCheck($base['read_only']&&!$base['deletes_data']&&!$base['authorizes_automatic_retention'],'inventory never authorizes deletion');$by=array_column($base['tables'],null,'table');retentionCheck($by['service_runs']['project_policy']==='CONFIRMED_PROJECT_PURGE','report policy classified');retentionCheck($by['offline_job_billing_links']['project_policy']==='PROTECTED','financial links protected');retentionCheck($by['users']['account_policy']==='PSEUDONYMIZE_LOGIN','account closure correctly scoped');
+ retentionCheck($by['service_runs']['payload_review_fields']['report_json']==='json','report payload flagged');
+ retentionCheck(isset($by['support_ticket_messages']['payload_review_fields']['body']),'support text flagged');
+ retentionCheck(!isset($by['service_runs']['payload_review_fields']['project_id']),'numeric relation excluded');
  foreach($base['tables'] as $row)retentionCheck($row['automatic_duration_approved']===null,'business/legal approval not inferred');
  $db->exec('CREATE TABLE `'.$table.'`(project_id BIGINT NOT NULL,user_id BIGINT NOT NULL,marker INT NOT NULL) ENGINE=InnoDB');$created=true;$db->prepare('INSERT INTO `'.$table.'` VALUES(?,?,7)')->execute([$f->projects[0],$f->user]);$after=Inventory::inspect($db);$by=array_column($after['tables'],null,'table');retentionCheck(in_array($table,$after['unreviewed_project_tables'],true)&&$by[$table]['account_policy']==='RETENTION_REVIEW_REQUIRED','new scoped table requires review');retentionCheck((int)$db->query('SELECT marker FROM `'.$table.'`')->fetchColumn()===7,'inventory preserves records');
  $db->exec("ALTER TABLE `$table` ADD id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,

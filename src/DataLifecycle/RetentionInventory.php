@@ -38,13 +38,23 @@ final class RetentionInventory {
   try{
    Policy::readLock($db);$columns=$db->query("SELECT TABLE_NAME,COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND COLUMN_NAME IN ('project_id','user_id','tenant_id') ORDER BY TABLE_NAME,COLUMN_NAME")->fetchAll(\PDO::FETCH_ASSOC);$scopes=[];foreach($columns as $c)$scopes[$c['TABLE_NAME']][]=$c['COLUMN_NAME'];
    $tables=$db->query('SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_TYPE=\'BASE TABLE\' ORDER BY TABLE_NAME')->fetchAll(\PDO::FETCH_COLUMN);$rows=[];$unreviewed=[];
+   // Flag possible payloads by schema only. Never scan customer values.
+   $fields=[];
+   $sql="SELECT TABLE_NAME,COLUMN_NAME,DATA_TYPE FROM information_schema.COLUMNS
+         WHERE TABLE_SCHEMA=DATABASE() AND DATA_TYPE IN
+           ('json','char','varchar','tinytext','text','mediumtext','longtext',
+            'binary','varbinary','tinyblob','blob','mediumblob','longblob')
+         ORDER BY TABLE_NAME,ORDINAL_POSITION";
+   foreach($db->query($sql)->fetchAll(\PDO::FETCH_NUM) as [$table,$field,$type]) {
+    $fields[$table][$field]=$type;
+   }
    $paths=self::paths($db);
    foreach($tables as $table){
     $linked=in_array('project_id',$scopes[$table]??[],true)
         || ($table!=='projects' && isset($paths[$table]['projects']));
     $project=in_array($table,$policy['project_delete_order'],true)?'CONFIRMED_PROJECT_PURGE':(in_array($table,$policy['protected_project_tables'],true)?'PROTECTED':(in_array($table,$derived,true)?'DERIVED_CHILD':($linked?'UNREVIEWED_PROJECT_TABLE':'NOT_PROJECT_SCOPED')));if($project==='UNREVIEWED_PROJECT_TABLE')$unreviewed[]=$table;
     $account=AccountScope::disposition($table);
-    $rows[]=['table'=>$table,'foreign_key_paths'=>$paths[$table]??[],'scope_columns'=>$scopes[$table]??[],'project_policy'=>$project,'account_policy'=>$account,'automatic_duration_approved'=>null];
+    $rows[]=['table'=>$table,'payload_review_fields'=>$fields[$table]??[],'foreign_key_paths'=>$paths[$table]??[],'scope_columns'=>$scopes[$table]??[],'project_policy'=>$project,'account_policy'=>$account,'automatic_duration_approved'=>null];
    }
    $unknown=AccountScope::unknown($db);
    $accountWrites=DeletionEdges::unknown($db,AccountScope::ERASE,false);
