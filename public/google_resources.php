@@ -4,7 +4,8 @@ require_once __DIR__.'/../src/Navigation/Breadcrumbs.php';
 require_once __DIR__.'/../src/Security.php';
 require_once __DIR__.'/../src/SessionGuard.php';
 require_once __DIR__.'/../src/Db.php';
-require_once __DIR__.'/../src/Google/GoogleConnections.php';
+require_once __DIR__.'/../src/Google/GoogleAnalyticsService.php';
+use AIVisiory\Google\GoogleAnalyticsService;
 require_once __DIR__."/../src/Google/GoogleOAuth.php";
 require_once __DIR__."/../src/Google/ResourceChoice.php";
 use AIVisiory\Google\ResourceChoice;
@@ -82,11 +83,7 @@ try {
                 $scope=[$identity["tenant_id"],$identity["user_id"],$project,$connection,$source];
                 try {
                     if ($action==='choose') {
-                        $token=GoogleConnections::accessToken(...[...$args,$source]);
-                        $resources=GoogleConnections::resources($token,$source);
-                        unset($token);
-                        // Do not render a provider response after revocation.
-                        GoogleConnections::assertCurrent(...[...$args,$source]);
+                        $resources=(new GoogleAnalyticsService(...$args))->resources($source);
                         $selection=[$connection,$source,$resources,ResourceChoice::issue($_SESSION,$scope,$resources,time())];
                     } else {
                         $resource=$_POST['resource']??null;

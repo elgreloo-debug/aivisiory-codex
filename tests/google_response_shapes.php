@@ -80,3 +80,25 @@ try { Failure::check($denial,true); throw new LogicException('missing reconnect'
 catch (RuntimeException $e) { if ($e->getMessage()!=='GOOGLE_RECONNECT_REQUIRED') throw $e; }
 if (Failure::status('FORBIDDEN')!==403 || Failure::status('GOOGLE_API_UNAVAILABLE')!==503) throw new LogicException('failure mapping');
 echo "PASS quota, revoked consent, permissions, provider errors and localized guidance\n";
+
+require_once __DIR__.'/../src/Google/GoogleAnalyticsService.php';
+use AIVisiory\Google\GoogleAnalyticsService as Service;
+$sites=new ReflectionMethod(Service::class,'sites');
+$site=['siteUrl'=>'sc-domain:example.org','permissionLevel'=>'siteRestrictedUser'];
+$list=$sites->invoke(null,['siteEntry'=>[$site,$site,['siteUrl'=>'https://other.test/','permissionLevel'=>'siteUnverifiedUser']]]);
+if (array_column($list,'id')!==['sc-domain:example.org']) throw new LogicException('site permissions or duplicates');
+$properties=new ReflectionMethod(Service::class,'properties');
+$urls=[];
+$list=$properties->invoke(null,static function(string $url) use (&$urls):array {
+    $urls[]=$url;
+    $first=['property'=>'properties/41'];
+    return count($urls)===1
+        ? ['accountSummaries'=>[['propertySummaries'=>[$first]]],'nextPageToken'=>'a+b=']
+        : ['accountSummaries'=>[['propertySummaries'=>[$first,['property'=>'properties/42'],['property'=>'accounts/43']]]]];
+});
+if (count($urls)!==2 || !str_ends_with($urls[1],'&pageToken=a%2Bb%3D') || array_column($list,'id')!==['properties/41','properties/42']) throw new LogicException('GA4 pagination');
+try { $properties->invoke(null,static fn()=>['nextPageToken'=>'loop']); throw new LogicException('cycle accepted'); }
+catch (RuntimeException $e) { if ($e->getMessage()!=='GA4_RESOURCE_LIST_INCOMPLETE') throw $e; }
+try { $sites->invoke(null,['siteEntry'=>'broken']); throw new LogicException('malformed sites accepted'); }
+catch (UnexpectedValueException $e) { if ($e->getMessage()!=='GOOGLE_RESPONSE_INVALID') throw $e; }
+echo "PASS discovery permissions, deduplication, pagination and response validation\n";

@@ -150,14 +150,14 @@ final class GoogleMetrics {
   $q->execute([$urlId,$tenant,$project]);$page=$q->fetchColumn();
   if(!is_string($page)||$page==='')throw new \RuntimeException('PAGE_NOT_FOUND');
   $binding=self::binding($db,$tenant,$user,$project,$type);
-  $token=GoogleConnections::accessToken($db,$tenant,$user,$project,(int)$binding['connection_id'],$type);
+  $token=static fn():string=>GoogleConnections::accessToken($db,$tenant,$user,$project,(int)$binding['connection_id'],$type);
   [$start,$end]=self::dates($days);
   $fetch=static function(string $from,string $to)use($type,$binding,$token,$page,$organicOnly):array {
    if($type==='GSC'){
     $resource=(string)$binding['resource_id'];
     if(!str_starts_with($resource,'sc-domain:')&&!preg_match('~^https?://~',$resource))throw new \RuntimeException('INVALID_GSC_RESOURCE');
     $endpoint='https://searchconsole.googleapis.com/webmasters/v3/sites/'.rawurlencode($resource).'/searchAnalytics/query';
-    $response=GoogleOAuth::requestJson($endpoint,PageMetricsScope::gsc($page,$from,$to),$token);
+    $response=GoogleOAuth::requestJson($endpoint,PageMetricsScope::gsc($page,$from,$to),$token());
     $rows=self::verifiedRows($type,$response,$from,$to);
     return [$rows,$rows?self::summarize($type,$rows):null];
    }
@@ -165,7 +165,7 @@ final class GoogleMetrics {
    if(!preg_match('~^properties/[0-9]+$~D',$resource))throw new \RuntimeException('INVALID_GA4_RESOURCE');
    $endpoint='https://analyticsdata.googleapis.com/v1beta/'.$resource.':runReport';
    return self::ga4Window(PageMetricsScope::ga4($page,$from,$to,$organicOnly),
-    static fn(array $payload)=>GoogleOAuth::requestJson($endpoint,$payload,$token));
+    static fn(array $payload)=>GoogleOAuth::requestJson($endpoint,$payload,$token()));
   };
   [$rows,$summary]=$fetch($start,$end);
   $result=['source'=>$type,'scope'=>'PAGE','url_id'=>$urlId,'page_url'=>$page,'metric_scope'=>$type==='GSC'?'gsc_page_exact_filter':($organicOnly?'ga4_landing_page_sessions_organic_search':'ga4_landing_page_sessions_all_channels'),'status'=>'VERIFIED','start'=>$start,'end'=>$end,'rows'=>$rows,'summary'=>$summary,'row_count'=>count($rows),'fetched_at'=>gmdate('c'),'limitations'=>['Google may attribute Search Console data to canonical URLs. GA4 reports landing-page sessions (not page views); Organic Search is a channel classification. Period changes do not establish causality.']];
@@ -179,14 +179,14 @@ final class GoogleMetrics {
   return $result;
  }
  public static function fetch(\PDO $db,int $tenant,int $user,int $project,string $type,int $days=28,bool $compare=false):array {
-  $binding=self::binding($db,$tenant,$user,$project,$type);$token=GoogleConnections::accessToken($db,$tenant,$user,$project,(int)$binding['connection_id'],$type);[$start,$end]=self::dates($days);
+  $binding=self::binding($db,$tenant,$user,$project,$type);$token=static fn():string=>GoogleConnections::accessToken($db,$tenant,$user,$project,(int)$binding['connection_id'],$type);[$start,$end]=self::dates($days);
   $getRows=static function(string $start,string $end)use($type,$binding,$token):array {
   if($type==='GSC'){$resource=(string)$binding['resource_id'];if(!str_starts_with($resource,'sc-domain:')&&!preg_match('~^https?://~',$resource))throw new \RuntimeException('INVALID_GSC_RESOURCE');
-   $url='https://searchconsole.googleapis.com/webmasters/v3/sites/'.rawurlencode($resource).'/searchAnalytics/query';$data=GoogleOAuth::requestJson($url,self::gscPayload($start,$end),$token);$rows=self::verifiedRows($type,$data,$start,$end);
+   $url='https://searchconsole.googleapis.com/webmasters/v3/sites/'.rawurlencode($resource).'/searchAnalytics/query';$data=GoogleOAuth::requestJson($url,self::gscPayload($start,$end),$token());$rows=self::verifiedRows($type,$data,$start,$end);
   }else{$resource=(string)$binding['resource_id'];if(!preg_match('~^properties/[0-9]+$~D',$resource))throw new \RuntimeException('INVALID_GA4_RESOURCE');
    $url='https://analyticsdata.googleapis.com/v1beta/'.$resource.':runReport';
    return self::ga4Window(self::ga4Payload($start,$end),
-     static fn(array $payload)=>GoogleOAuth::requestJson($url,$payload,$token));
+     static fn(array $payload)=>GoogleOAuth::requestJson($url,$payload,$token()));
   }
   return [$rows,$rows?self::summarize($type,$rows):null];
   };

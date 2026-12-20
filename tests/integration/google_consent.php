@@ -6,7 +6,8 @@ require_once __DIR__.'/../../src/Security.php';
 require_once __DIR__.'/../../src/Google/GoogleOAuth.php';
 require_once __DIR__.'/../../src/Google/GoogleConnections.php';
 require_once __DIR__.'/../../src/Google/GoogleMetrics.php';
-use AIVisiory\Google\{GoogleOAuth as OAuth, GoogleConnections as Connections, GoogleMetrics as Metrics};
+require_once __DIR__."/../../src/Google/GoogleAnalyticsService.php";
+use AIVisiory\Google\{GoogleAnalyticsService, GoogleOAuth as OAuth, GoogleConnections as Connections, GoogleMetrics as Metrics};
 
 function verifyGoogle(bool $ok,string $why):void {
     if (!$ok) throw new LogicException($why);
@@ -66,6 +67,24 @@ try {
     expectGoogle('GOOGLE_SCOPE_UNEXPECTED',fn()=>Connections::save(...[...$args,$extra,$who,'GSC']));
     $ids=array_column(Connections::list(...$args),'id','consent_source');
     verifyGoogle(count($ids)===2 && $ids['GSC']!==$ids['GA4'],'independent rows');
+    $member=[$db,$f->tenant,$f->other,$f->projects[0]];
+    verifyGoogle(Connections::list(...$member)===[],'another member can see Google email');
+    foreach (['GSC'=>'getSearchConsoleSites','GA4'=>'getGa4Properties'] as $type=>$method) {
+        $ownerKey=(int)$ids[$type];
+        $foreign=new GoogleAnalyticsService(...[...$member,$ownerKey]);
+        expectGoogle('FORBIDDEN',fn()=>$foreign->$method());
+        expectGoogle('FORBIDDEN',fn()=>Connections::bind(...[...$member,$ownerKey,$type,'test']));
+        expectGoogle('FORBIDDEN',fn()=>Connections::disconnect(...[...$member,$ownerKey]));
+        $partial=$tokens[$type];
+        unset($partial['refresh_token']);
+        expectGoogle('GOOGLE_REFRESH_MISSING',fn()=>Connections::save(...[...$member,$partial,$who,$type]));
+        $separate=['access_token'=>bin2hex(random_bytes(20)),'refresh_token'=>bin2hex(random_bytes(20))]+$tokens[$type];
+        Connections::save(...[...$member,$separate,$who,$type]);
+        $own=(int)Connections::list(...$member)[0]['id'];
+        verifyGoogle($own!==$ownerKey && Connections::accessToken(...[...$member,$own,$type])===$separate['access_token'],'consent collision');
+        Connections::disconnect(...[...$member,$own]);
+        verifyGoogle(Connections::accessToken(...[...$args,$ownerKey,$type])===$tokens[$type]['access_token'],'other consent changed');
+    }
     verifyGoogle(session_start(\AIVisiory\Security\Security::sessionOptions(false)),"session");
     $_SESSION=['tenant_id'=>$f->tenant,'user_id'=>$f->user,'authenticated_at'=>time(),
         'last_seen_at'=>time(),'credentials_version'=>1,'csrf'=>bin2hex(random_bytes(32))];
