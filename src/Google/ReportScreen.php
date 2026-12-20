@@ -114,7 +114,7 @@ $t=WorkspaceText::get($lang);
 <div class="line"><label><?=$e(match($lang){'ru'=>'Весь проект или отдельная страница','uk'=>'Увесь проєкт або окрема сторінка',default=>'Entire project or one page'})?><select id="target"></select></label>
 <button id="prev" class="secondary"><?=$e($t['previous'])?></button><span id="count"></span>
 <button id="next" class="secondary"><?=$e($t['next'])?></button></div>
-<form class="line" id="direct"><label><?=$e(match($lang){'ru'=>'Или укажите URL страницы проекта','uk'=>'Або вкажіть URL сторінки проєкту',default=>'Or enter a project page URL'})?><input type="url" id="direct-url" required maxlength="2048"></label>
+<form class="line" id="direct"><label><?=$e(match($lang){'ru'=>'URL страницы (пустое поле — главная)','uk'=>'URL сторінки (порожнє поле — головна)',default=>'Page URL (blank for homepage)'})?><input type="url" id="direct-url" maxlength="2048"></label>
 <button><?=$e(match($lang){'ru'=>'Анализировать страницу','uk'=>'Аналізувати сторінку',default=>'Analyze page'})?></button></form>
 <p id="scope" role="status"></p></section>
 <div class="sources"><section class="panel" id="ga4"><h2>Google Analytics 4</h2></section>

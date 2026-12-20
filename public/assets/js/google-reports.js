@@ -3,10 +3,11 @@
  const el = id => document.getElementById(id);
  const cfg = JSON.parse(el('report-config').textContent);
  const tr = (en,ru,uk) => ({en,ru,uk})[cfg.lang];
- const all = tr('Project','Проект','Проєкт')+' · '+cfg.host;
+ const projectLabel = () => tr('Project','Проект','Проєкт')+' · '+cfg.host;
  const retry = tr('Check access and reconnect.','Проверьте доступ и подключитесь заново.','Перевірте доступ і підключіться знову.');
  const mismatch = tr('This resource does not cover this site or page.','Ресурс не охватывает этот сайт или страницу.','Ресурс не охоплює цей сайт або сторінку.');
  const denied = tr('Google access was not granted.','Google не предоставил доступ.','Google не надав доступу.');
+ const homepage = () => 'https://'+cfg.host+'/';
  const page = el('target');
  const metricFormat = new Intl.NumberFormat(cfg.lang,{maximumFractionDigits:2});
  const sources = [];
@@ -47,7 +48,7 @@
   if(data.host!==cfg.host || (id!=='0' && id!=='live' && data.url!==url)) throw Error(mismatch);
  }
  function options(rows) {
-  page.replaceChildren(new Option(all,'0'));
+  page.replaceChildren(new Option(projectLabel(),'0'));
   if(targetId==='live') {const found=rows.find(item=>item.url===url);if(found) targetId=String(found.id);}
   if(url && !rows.some(item=>String(item.id)===targetId)) page.add(new Option(url,targetId));
   for(const row of rows) page.add(new Option(row.url,row.id));
@@ -63,7 +64,10 @@
    options(data.items);
    el('prev').disabled=current===1;
    el('next').disabled=current===data.pages;
-   el('count').textContent=current+' / '+data.pages+' · '+data.total+' URL';
+   el('count').textContent=data.total
+    ? current+' / '+data.pages+' · '+tr('Saved URLs','Сохранено URL','Збережено URL')+' '+data.total
+    : el('find').elements.q.value ? tr('No matches','Совпадений нет','Збігів немає')
+    : tr('No saved URLs yet. Google pages appear below.','Сохранённых URL пока нет. Страницы из Google появятся ниже.','Збережених URL поки немає. Сторінки з Google з’являться нижче.');
   } catch(e) { if(version===listVersion) el('scope').textContent=failure(e); }
  }
  el('prev').onclick=()=>list(current-1);
@@ -73,7 +77,7 @@
   targetId=page.value;
   url=targetId==='0'?'':page.selectedOptions[0].textContent;
   el('scope').textContent=url||'';
-  el('direct-url').value=url;
+  el('direct-url').value=url||homepage();
   history.replaceState(null,'',endpoint+(targetId==='live'?'':'&url_id='+targetId));
   for(const s of sources) s.refresh();
  };
@@ -231,7 +235,7 @@
  }
  el('direct').onsubmit=e=>{
   e.preventDefault();
-  const raw=el('direct-url').value.trim();
+  const raw=el('direct-url').value.trim()||homepage();
   if(!validPage(raw)){
    el('scope').textContent=tr('Expected URL on ','Нужен URL на домене ','Потрібен URL на домені ')+cfg.host;
    return;
@@ -348,8 +352,7 @@
   setup.hidden=!!cfg.project;
   el('saved-pages').hidden=panel.hidden=!cfg.project;
   if(!cfg.project) return;
-  el('direct-url').value=url;
-  el('direct-url').placeholder='https://'+cfg.host+'/';
+  el('direct-url').value=url||homepage();
   el('heading').textContent=cfg.host;
   document.title=cfg.host+' · Google · AIVisiory';
   el('workspace').href='/aivisiory/analysis-workspace?project_id='+cfg.project+'&lang='+cfg.lang;
@@ -471,7 +474,7 @@
   const periods=add(root,'div','','line');
   for(const n of periodsAvailable) button(periods,duration(ga,n),()=>{days=n;refresh(true);});
   function render() {
-   selection.textContent=saved?(token&&key?chooser.selectedOptions[0].textContent:tr('Saved','Сохранено','Збережено')+' · '+saved):'';
+   selection.textContent=saved?(token&&key?chooser.selectedOptions[0].textContent:tr('Resource saved. Connect to load data','Ресурс сохранён. Подключитесь для загрузки данных','Ресурс збережено. Підключіться для завантаження даних')+' · '+saved):'';
    connect.hidden=!!token;
    switchUser.hidden=!token;
    chooser.hidden=!token||!chooser.options.length;
