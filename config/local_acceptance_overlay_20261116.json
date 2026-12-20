@@ -24,7 +24,7 @@
     "backup:local": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/backup-local-20261220/review.json",
+      "evidence": "verification/backup-local-202612201946/review.json",
       "next_action": "Повторить локальную проверку при изменении зависимостей. Внешняя копия и переключение проверяются отдельно."
     },
     "data:retention-approval": {
@@ -203,6 +203,12 @@
       "execution": "LOCAL",
       "evidence": "verification/import-guard-64de2bf8/review.json",
       "next_action": "Повторить локальные профили native и canonical при изменении зависимостей. Облачный запуск на новой ревизии отдельно."
+    },
+    "production:local": {
+      "status": "COMPLETE_LOCAL",
+      "execution": "LOCAL_REVIEW",
+      "evidence": "verification/client-security-dbe4bf6a/review.json",
+      "next_action": "Перед допуском проверить реальный хостинг, ключи, внешние предупреждения и согласовать правила. NO-GO."
     }
   },
   "latest_local_scope": "config/local_completion_six_tasks_20261116.json",

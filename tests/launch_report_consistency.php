@@ -32,6 +32,25 @@ foreach ($general as $id=>[, $score]) {
     if ($score!==($accepted?100:0)) throw new RuntimeException("General status mismatch $id");
     if (!$accepted) continue;
     $confirmed++;
+    if ($id==='production:local') {
+        $path=$entry['evidence']??'';
+        if (!preg_match('~^verification/client-security-[a-f0-9]{8}/review\.json$~D',$path)) throw new RuntimeException('Missing local security record');
+        $review=json_decode(file_get_contents("$root/$path"),true,32,JSON_THROW_ON_ERROR);
+        if ($review['criterion']!==$id || $review['external_audit']!==false || $review['release_authorized']!==false
+            || $review['decision']!=='NO_GO' || count($review['commands'])<17 || count($review['ci'])<4)
+            throw new RuntimeException('Invalid local security scope');
+        foreach (['docs/CLIENT_SECURITY_REVIEW_RU.md','src/Security.php','src/Research/GoogleSerp.php',
+            'tests/integration/serp_access.php','tests/production_preflight.php','scripts/deployment_preflight_v278.php'] as $file) {
+            if (!isset($review['sources'][$file])) throw new RuntimeException("Missing security evidence $file");
+        }
+        foreach ($review['sources'] as $file=>$digest) {
+            if (!preg_match('~^(?:docs|src|tests|scripts)/[a-zA-Z0-9_/]+\.(?:php|md|py)$~D',$file)
+                || !hash_equals($digest,hash_file('sha256',"$root/$file"))) throw new RuntimeException("Stale security evidence $file");
+        }
+        foreach ($review['ci'] as $run) {
+            if ($run['conclusion']!=='success') throw new RuntimeException('Unverified security run');
+        }
+    }
     if ($id==='data:retention-approval') {
         if ($entry['evidence']!=='config/customer_retention_review.json') throw new RuntimeException('Missing retention decision');
         $decision=json_decode(file_get_contents("$root/config/customer_retention_review.json"),true,512,JSON_THROW_ON_ERROR);

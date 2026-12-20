@@ -1,0 +1,82 @@
+{
+    "target": "3aa17edae624dd272262e8a17ec9a461a47e31b4",
+    "affected": {
+        "factor": 3,
+        "service": 0,
+        "gates": 12
+    },
+    "changed_sources": {
+        "config/data_lifecycle_policy.json": 3,
+        "tests/integration/data_lifecycle.php": 3
+    },
+    "objects_by_source": {
+        "config/data_lifecycle_policy.json": [
+            "factor/A08",
+            "factor/A09",
+            "factor/A26"
+        ],
+        "tests/integration/data_lifecycle.php": [
+            "factor/A08",
+            "factor/A09",
+            "factor/A26"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex · recheck retention scope, SERP snapshots and restore",
+    "jobs": {
+        "verification/p0-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A08": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A09": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A26": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backup-local.yml": 50671508940,
+                ".github/workflows/page-factors.yml": 50671514577
+            },
+            "results": {
+                "positive": "Scope is limited to the retention policy and lifecycle test. Project preview includes the new SERP table and authorized erasure removes its rows. A08, A09 and A26 calculations unchanged.",
+                "negative": "Unreviewed tables, legal holds and incorrect confirmation block deletion. Restoring into an existing schema and wrong-key recovery rejected.",
+                "integration": "Disposable MySQL lifecycle and rollback tests, page factor rendering, encrypted restore of one million fixture rows. No new production gate. Additional retention-access run 50672061235 on fc13fd58 used unchanged policy and lifecycle suite. 73 local lifecycle checks passed. Response-chain tests covered 12 chains, 6 invalid captures, 4 single responses and 6 localized HTML/PDF reports."
+            },
+            "sources": []
+        },
+        "verification/p0-20261218/review.json": {
+            "coverage": {
+                "factor/A08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A26": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backup-local.yml": 50671508940,
+                ".github/workflows/page-factors.yml": 50671514577
+            },
+            "results": {
+                "positive": "Scope is limited to the retention policy and lifecycle test. Project preview includes the new SERP table and authorized erasure removes its rows. A08, A09 and A26 calculations unchanged.",
+                "negative": "Unreviewed tables, legal holds and incorrect confirmation block deletion. Restoring into an existing schema and wrong-key recovery rejected.",
+                "integration": "Disposable MySQL lifecycle and rollback tests, page factor rendering, encrypted restore of one million fixture rows. No new production gate. Additional retention-access run 50672061235 on fc13fd58 used unchanged policy and lifecycle suite. 73 local lifecycle checks passed. Response-chain tests covered 12 chains, 6 invalid captures, 4 single responses and 6 localized HTML/PDF reports."
+            },
+            "sources": []
+        }
+    }
+}
