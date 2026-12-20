@@ -5,6 +5,12 @@ namespace AIVisiory\ServiceWorkbench;
 final class PageFactorText
 {
     private const TIPS=[
+        'O01'=>['Check the property, query and date.','Проверьте ресурс, запрос и дату.','Перевірте ресурс, запит і дату.'],
+        'O02'=>['Check property sessions and time zone.','Сверьте сеансы и часовой пояс ресурса.','Звірте сеанси й часовий пояс ресурсу.'],
+        'O14'=>['Check closed periods, filters and metrics.','Сверьте завершённые интервалы, фильтры и метрики.','Звірте завершені періоди, фільтри й метрики.'],
+        'O17'=>['Check this response and retry after rate limits.','Проверьте ответ и повторите запрос после снятия лимита.','Перевірте відповідь і повторіть запит після зняття ліміту.'],
+        'P14'=>['Compare one campaign and goal. A change does not prove causality.','Сравните одну кампанию и цель. Изменение не доказывает причину.','Порівняйте одну кампанію й ціль. Зміна не доводить причину.'],
+        'K09'=>['Check CTR at stable positions. Title impact is unproven.','Сверьте CTR при стабильной позиции. Влияние заголовка не доказано.','Звірте CTR за стабільної позиції. Вплив заголовка не доведено.'],
         'P03'=>['Compare goal sessions with the same channel and period.','Сравните долю целевых сеансов за равные периоды в одном канале.','Порівняйте частку цільових сеансів за рівні періоди в одному каналі.'],
         'H20'=>['Check the landing page and selected goal.','Проверьте срез по странице входа и выбранную цель.','Перевірте зріз за сторінкою входу та обрану ціль.'],
         'H26'=>['Count each session with a lead once.','Считайте каждый сеанс с заявкой один раз.','Рахуйте кожен сеанс із заявкою один раз.'],

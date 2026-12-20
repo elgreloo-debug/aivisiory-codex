@@ -8,7 +8,7 @@ use AIVisiory\Growth\OpportunityEngine;
 /** Optional, page-scoped measurements. Never fetches a supplied URL. */
 final class PageFactors
 {
-    public const VERSION='page-factors-20261220-v1';
+    public const VERSION='page-factors-20261220-v2';
 
     private static function check(bool $ok):void
     {
@@ -92,8 +92,8 @@ final class PageFactors
     {
         $config=$data['factor_context']??null;
         $keys=match($service){
-            'ga4'=>['goal','landing'],
-            'gsc','gsc_queries'=>['baseline'],
+            'ga4'=>['goal','landing','source','baseline'],
+            'gsc','gsc_queries'=>['baseline','source'],
             'backlinks'=>['competitor'],
             default=>throw new \InvalidArgumentException('INVALID_SOURCE_CONTEXT')
         };
@@ -120,6 +120,11 @@ final class PageFactors
         };
         $emit('O15',$fresh,'flag',['age_seconds'=>$age,'max_age_seconds'=>$ttl],$fresh===false);
         $emit('O16',$missing,'rows',['expected_rows'=>$declared,'received_rows'=>$count],$missing!==null&&$missing!==0);
+        if($service==='ga4'&&isset($config['baseline']))self::check(isset($config['source']));
+        if(array_key_exists('source',$config)){
+            require_once __DIR__.'/SourceFactors.php';
+            $ok=SourceFactors::evaluate($service==='ga4',$data,$detail,$url,$now,$ok,$emit);
+        }
         if($service==='ga4'){
             $m=$detail['metrics'];
             $goal=$config['goal']??null;

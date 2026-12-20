@@ -17,22 +17,24 @@ const base='http://'+DASHBOARD_ADDRESS;
   await p.context().addCookies([{name:'PHPSESSID',value:SID,url:base}]);
   await p.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
   const seen=new Set(),compact=s=>s.replace(/[\s\u00ad]/gu,'');
-  for(const {lang,service,data,after} of JSON.parse(process.env.PAGE_FACTORS)){
+  for(const {lang,service,data,after,source} of JSON.parse(process.env.PAGE_FACTORS)){
     await p.setViewportSize({width:360,height:800});
     await p.goto(base+'/aivisiory/analysis-workspace?project_id='+PROJECT+'&lang='+lang);
     const details=p.locator('#service-workbench > details').first();
     if(!await details.evaluate(n=>n.open))await details.locator('summary').first().press('Enter');
     await p.selectOption('#service-select',service);
     if(!await p.locator('#service-data').isVisible())await p.locator('#service-data-label').press('Enter');
-    const fields=data.factor_context;
-    delete data.factor_context;
-    await p.check('#factor-enabled');
-    for(const [key,value] of Object.entries(fields)){
-      if(key==='captured_at'&&service==='backlinks')continue;
-      const input=p.locator('#factor-'+key);
-      if(key==='landing')await input.check();
-      else if(key==='goal')await input.selectOption(value);
-      else await input.fill(typeof value==='object'?JSON.stringify(value):String(value));
+    if(!source){
+     const fields=data.factor_context;
+     delete data.factor_context;
+     await p.check('#factor-enabled');
+     for(const [key,value] of Object.entries(fields)){
+       if(key==='captured_at'&&service==='backlinks')continue;
+       const input=p.locator('#factor-'+key);
+       if(key==='landing')await input.check();
+       else if(key==='goal')await input.selectOption(value);
+       else await input.fill(typeof value==='object'?JSON.stringify(value):String(value));
+     }
     }
     await p.fill('#service-data',JSON.stringify(data));
     await p.locator('#service-data').blur();
@@ -69,7 +71,7 @@ const base='http://'+DASHBOARD_ADDRESS;
       assert.equal(await p.evaluate(()=>document.activeElement.id),'service-heading');
      }
      const visible=compact(await p.innerText('#service-content'));
-     const expected={O15:true,O16:0,...({
+     const expected=source?{O14:true,O17:true,...(service==='ga4'?{P14:after?5:-5,O02:200}:{O01:true,K09:after?4:-1})}:{O15:true,O16:0,...({
       ga4:{O18:after?20:0,H20:after?10:0,H26:after?10:0,P03:after?10:0},
       gsc:{K15:after?-4:1,K16:after?2:1,J19:after,K18:after?null:1},
       backlinks:{O05:true,J13:after?2:1}
@@ -88,9 +90,9 @@ const base='http://'+DASHBOARD_ADDRESS;
       assert.ok(compact(text).includes(marker),'PDF '+marker);
      }
     }
-    console.log('PASS',service,lang,after?'after':'before',report);
+    console.log('PASS',source?'source-'+service:service,lang,after?'after':'before',report);
   }
-  assert.equal(seen.size,18);
+  assert.equal(seen.size,30);
   assert.deepEqual([...issues],[]);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
