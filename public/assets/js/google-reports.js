@@ -51,7 +51,7 @@
   if(url && !rows.some(item=>String(item.id)===targetId)) page.add(new Option(url,targetId));
   for(const row of rows) page.add(new Option(row.url,row.id));
   page.value=targetId;
-  el('scope').textContent=url||all;
+  el('scope').textContent=url||'';
  }
  async function list(n) {
   const version=++listVersion;
@@ -71,7 +71,7 @@
  page.onchange=()=>{
   targetId=page.value;
   url=targetId==='0'?'':page.selectedOptions[0].textContent;
-  el('scope').textContent=url||all;
+  el('scope').textContent=url||'';
   history.replaceState(null,'',endpoint+'&url_id='+targetId);
   for(const s of sources) s.refresh();
  };

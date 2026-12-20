@@ -68,12 +68,12 @@ $t=WorkspaceText::get($lang);
 <link rel="stylesheet" href="/aivisiory/assets/css/google-reports.css">
 <main>
 <header><a class="brand" href="/aivisiory/analysis-workspace?project_id=<?=$project?>&amp;lang=<?=$lang?>">← AIVisiory · <?=$e($t['title'])?></a>
-<a href="/aivisiory/analysis-workspace?lang=<?=$lang?>"><?=$e($t['project'])?></a></header>
+<a href="/aivisiory/analysis-workspace?lang=<?=$lang?>"><?=$e(match($lang){'ru'=>'Сменить проект','uk'=>'Змінити проєкт',default=>'Switch project'})?></a></header>
 <h1><?=$e($host)?></h1>
 <section class="panel">
-<form id="find" class="line"><label><?=$e($t['search'])?> URL<input type="search" maxlength="200" name="q"></label>
+<form id="find" class="line"><label><?=$e($t['search'])?><input type="search" maxlength="200" name="q"></label>
 <button><?=$e($t['apply'])?></button></form>
-<div class="line"><label><?=$e($t['saved_urls'])?><select id="target"></select></label>
+<div class="line"><label><?=$e(match($lang){'ru'=>'Весь проект или отдельная страница','uk'=>'Увесь проєкт або окрема сторінка',default=>'Entire project or one page'})?><select id="target"></select></label>
 <button id="prev" class="secondary"><?=$e($t['previous'])?></button><span id="count"></span>
 <button id="next" class="secondary"><?=$e($t['next'])?></button></div>
 <p id="scope" role="status"></p></section>
@@ -81,6 +81,6 @@ $t=WorkspaceText::get($lang);
 <div class="sources"><section class="panel" id="gsc"><h2>Google Search Console</h2></section>
 <section class="panel" id="ga4"><h2>Google Analytics 4</h2></section></div>
 <script type="application/json" id="report-config"><?=json_encode($config,JSON_HEX_TAG|JSON_THROW_ON_ERROR)?></script>
-<script src="/aivisiory/assets/js/google-reports.js"></script>
+<script src="/aivisiory/assets/js/google-reports.js?v=<?=substr(hash_file('sha256',__DIR__.'/../../public/assets/js/google-reports.js'),0,12)?>"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </main></html>

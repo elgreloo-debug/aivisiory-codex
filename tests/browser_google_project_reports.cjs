@@ -41,6 +41,13 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
   }
   await r.fulfill({status,json,headers:{'Access-Control-Allow-Origin':'*'}});
  });
+ for(const lang of ['ru','uk','en']){
+  await p.goto(first+'&google=1&lang='+lang);
+  await p.locator('#target option').nth(1).waitFor({state:'attached'});
+  assert.equal(await p.locator('html').getAttribute('lang'),lang);
+  assert.equal(await p.locator('#find label').innerText().then(v=>v.match(/URL/g)?.length),1);
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ }
  await p.goto(base+'/aivisiory/analysis-workspace?lang=ru');
  await p.locator('details summary').first().click();
  await p.fill('input[name=hostname]','three.test');
