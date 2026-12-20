@@ -19,11 +19,14 @@ try{
    if($s=@stream_socket_client('tcp://'.$address,$errno,$errstr,.1)){fclose($s);break;}
    usleep(50000);
   }
-  $post=static function(bool $saved,string $html,bool $valid=true)use($address,$csrf,$sid,$p,$key,$url,$uid):array{
+  $post=static function(bool $saved,string $html,bool $valid=true)use($address,$csrf,$sid,$p,$key,$url,$uid,$limit):array{
    $input=['url'=>$url,'html'=>$html];
    $payload=['project_id'=>$p,'csrf'=>$valid?$csrf:'wrong','service'=>'page_seo','lang'=>'ru'];
    if($saved)$payload+=['report_kind'=>'service','data'=>$input,'url_id'=>$uid,'request_key'=>$key];
    else $payload['input']=$input;
+   // A dense array expands past 8 MiB on decode even with warm OPcache.
+   // Keep the encoded request within both endpoints' normal body limits.
+   if($limit==='8M')$payload['pressure']=array_fill(0,300000,0);
    $ctx=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\r\nCookie: PHPSESSID=$sid\r\nConnection: close\r\n",
     'content'=>json_encode($payload,JSON_THROW_ON_ERROR),'ignore_errors'=>true,'timeout'=>20]]);
    $raw=file_get_contents('http://'.$address.'/aivisiory/api/'.($saved?'local-reports':'local-analyze'),false,$ctx);
@@ -35,7 +38,7 @@ try{
   $good='<html><head><title>Test</title></head><body><h1>Title</h1>'.str_repeat('<h2>Sample</h2>',1999).str_repeat(' ',990000).'</body></html>';
   foreach([false,true] as $saved){
    if($limit==='8M'){
-    $r=$post($saved,$good);
+    $r=$post($saved,substr($good,0,400000).'</body></html>');
     if($r!==[503,'ANALYSIS_MEMORY_LIMIT',null]||$count()!==0)throw new LogicException(json_encode($r));
     continue;
    }

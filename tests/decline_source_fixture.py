@@ -24,4 +24,6 @@ schema = json.loads(subprocess.check_output(['php', '-r', r'require "src/Service
 source = (ROOT/'public/assets/js/service-workbench.js').read_text()
 functions = source[source.index(' function sourceScopeBuilder('):source.index(' function attributedCountValue(')]
 functions += source[source.index(' function historyDecimal('):source.index(' function preflightHistory(')]
-collector = next(line for line in source.splitlines() if line.startswith(' function collectProfileData('))
+# Include the whole multiline collector, with no unrelated renderers.
+start = source.index(' function collectProfileData(')
+collector = source[start:source.index('\n function ', start + 1)] + '\n'
