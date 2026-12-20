@@ -1,0 +1,76 @@
+{
+    "target": "bb17fd2d60b87940492ff3a792fa7667a655ccae",
+    "affected": {
+        "factor": 3,
+        "service": 0,
+        "gates": 12
+    },
+    "changed_sources": {
+        "src/Dashboard/DashboardView.php": 3
+    },
+    "objects_by_source": {
+        "src/Dashboard/DashboardView.php": [
+            "factor/A08",
+            "factor/A09",
+            "factor/A26"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex technical review of A08, A09, A26 after dashboard domain selection",
+    "jobs": {
+        "verification/p0-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A08": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A09": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A26": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/dashboard-metrics.yml": 50605448105,
+                ".github/workflows/decline-pdf.yml": 50605451507
+            },
+            "results": {
+                "positive": "A08/A09/A26 continue to use crawl_evidence.redirects with observation time, hops and HTTP statuses. The domain selector changes navigation only.",
+                "negative": "Six malformed captures rejected. Incomplete 302 cannot establish a loop or final status. No fallback to another project on denied selection.",
+                "integration": "Dashboard project switcher and Chrome project creation reach analysis for the selected project in EN/RU/UA. Google is optional and supplies no inferred HTTP statuses."
+            },
+            "sources": []
+        },
+        "verification/p0-20261218/review.json": {
+            "coverage": {
+                "factor/A08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A26": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/dashboard-metrics.yml": 50605448105,
+                ".github/workflows/decline-pdf.yml": 50605451507
+            },
+            "results": {
+                "positive": "A08 checks short 301 to 200 and long chain to 204, A09 detects return to normalized URL, A26 flags 404 and 502.",
+                "negative": "304 is not a redirect, 103 alone stays NOT_MEASURED. Incomplete chains do not imply a loop.",
+                "integration": "Response chain suite covers 12 chains, four single responses, reanalysis and six EN/RU/UA HTML and PDF reports. Dashboard routing changes passed multilingual Chrome checks."
+            },
+            "sources": []
+        }
+    }
+}
