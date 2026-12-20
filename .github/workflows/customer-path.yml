@@ -46,6 +46,9 @@ jobs:
           if [[ "$UI_ENGINE" == chromium ]]; then
             php tests/client_research.php
             php tests/google_serp.php
+            php tests/integration/serp_access.php
+            php tests/integration/pilot_security_review_20261116.php
+            AIV_TEST_ALLOW_DESTRUCTIVE=YES php tests/integration/migration_recovery_v513.php
             php tests/research_sandbox.php
             php tests/advice_evidence.php
             php tests/openai_offline.php

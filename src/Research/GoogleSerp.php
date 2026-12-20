@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace AIVisiory\Research;
 
 require_once __DIR__.'/../Dashboard/ProjectRepository.php';
+require_once __DIR__.'/../Security.php';
 use AIVisiory\Dashboard\ProjectRepository;
 
 final class GoogleSerp
@@ -86,22 +87,45 @@ final class GoogleSerp
         }
         $input=self::task($keyword);
         $key=hash('sha256',json_encode([$tenant,$project,$host,$input,gmdate('Y-m-d')],JSON_THROW_ON_ERROR));
-        $db->prepare('INSERT INTO google_serp_snapshots (request_hash,tenant_id,user_id,project_id,hostname)
-            VALUES (UNHEX(?),?,?,?,?)')->execute([$key,$tenant,$user,$project,$host]);
+        // Never hold database locks over a network request. Check permission again on arrival.
+        $guard=static function(callable $write)use($db,$tenant,$user,$project,$host):void {
+            $db->beginTransaction();
+            try {
+                \AIVisiory\Security\Security::lockProjectAccess($db,$tenant,$user,$project,true);
+                if ((ProjectRepository::activeProject($db,$tenant,$user,$project)['hostname']??null)!==$host) {
+                    throw new \RuntimeException('INVALID_SCOPE');
+                }
+                $write();
+                $db->commit();
+            } catch (\Throwable $error) {
+                if ($db->inTransaction()) $db->rollBack();
+                throw $error;
+            }
+        };
+        $guard(static function()use($db,$key,$tenant,$user,$project,$host) {
+            $db->prepare('INSERT INTO google_serp_snapshots (request_hash,tenant_id,user_id,project_id,hostname)
+                VALUES (UNHEX(?),?,?,?,?)')->execute([$key,$tenant,$user,$project,$host]);
+        });
         $parsed=self::parse($send($input),$keyword,$host);
-        $save=$db->prepare('UPDATE google_serp_snapshots SET task_id=?,measured_at=?,cost_usd=?,report=?
-            WHERE request_hash=UNHEX(?) AND report IS NULL');
-        $save->execute([$parsed['task'],$parsed['at'],$parsed['cost'],json_encode($parsed['report'],JSON_THROW_ON_ERROR),$key]);
-        if ($save->rowCount()!==1) throw new \RuntimeException('RECONCILE');
+        $guard(static function()use($db,$parsed,$key) {
+            $save=$db->prepare('UPDATE google_serp_snapshots SET task_id=?,measured_at=?,cost_usd=?,report=?
+                WHERE request_hash=UNHEX(?) AND report IS NULL');
+            $save->execute([$parsed['task'],$parsed['at'],$parsed['cost'],json_encode($parsed['report'],JSON_THROW_ON_ERROR),$key]);
+            if ($save->rowCount()!==1) throw new \RuntimeException('RECONCILE');
+        });
         return $parsed;
     }
 
     public static function history(\PDO $db,int $tenant,int $user,int $project,string $host): array
     {
-        if ((ProjectRepository::activeProject($db,$tenant,$user,$project)['hostname']??null)!==$host) return [];
-        $q=$db->prepare('SELECT measured_at,report FROM google_serp_snapshots
-            WHERE tenant_id=? AND user_id=? AND project_id=? AND hostname=? AND report IS NOT NULL
-            ORDER BY measured_at DESC,task_id DESC LIMIT 20');
+        $q=$db->prepare('SELECT s.measured_at,s.report FROM google_serp_snapshots s
+            JOIN projects p ON p.tenant_id=s.tenant_id AND p.id=s.project_id AND p.archived_at IS NULL
+            JOIN tenant_memberships tm ON tm.tenant_id=s.tenant_id AND tm.user_id=s.user_id AND tm.revoked_at IS NULL
+            JOIN project_memberships pm ON pm.tenant_id=s.tenant_id AND pm.user_id=s.user_id
+                AND pm.project_id=s.project_id AND pm.revoked_at IS NULL
+            WHERE s.tenant_id=? AND s.user_id=? AND s.project_id=? AND BINARY s.hostname=?
+                AND BINARY p.hostname=s.hostname AND s.report IS NOT NULL
+            ORDER BY s.measured_at DESC,s.task_id DESC LIMIT 20');
         $q->execute([$tenant,$user,$project,$host]);
         return array_map(static fn($row)=>['at'=>$row['measured_at']]+json_decode($row['report'],true,16,JSON_THROW_ON_ERROR),$q->fetchAll(\PDO::FETCH_ASSOC));
     }
