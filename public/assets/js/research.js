@@ -37,7 +37,10 @@
     const link = document.createElement('a');
     link.href = url;
     link.download = button.dataset.file+'.csv';
+    link.hidden = true;
+    document.body.append(link);
     link.click();
+    link.remove();
     setTimeout(()=>URL.revokeObjectURL(url), 1000);
   });
   const draft = byId('draft');

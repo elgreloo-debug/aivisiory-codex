@@ -18,11 +18,12 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
         sid,csrf,p=json.loads(proc.stdout.readline())
         with sync_playwright() as pw:
             browser=pw.chromium.launch(executable_path=os.environ['CHROME_BIN'])
-            page=browser.new_page(viewport={'width':375,'height':812})
+            page=browser.new_page(accept_downloads=True,viewport={'width':375,'height':812})
             page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
-            page.route('**/*',lambda route: route.continue_() if route.request.url.startswith(base+'/') else route.abort())
+            page.route('**/*',lambda route: route.continue_() if route.request.url.startswith((base+'/','blob:'+base+'/')) else route.abort())
             errors=[]
             page.on('pageerror',lambda error: errors.append(str(error)))
+            page.on('console',lambda msg: print('browser error:',msg.text[:120],flush=True) if msg.type=='error' else None)
             for lang in ['ru','ua','en']:
                 for n in range(44,93):
                     response=page.goto(f'{base}/aivisiory/analysis-workspace?project_id={p}&lang={lang}&research={n}&market=1&depth=100')
@@ -41,8 +42,13 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                         advice:[...document.querySelectorAll('main > .remedy p')].map(p=>p.textContent),
                         rows:[...document.querySelectorAll('#report-results tr')].map(r=>[...r.cells].map(c=>c.textContent))
                     })""")
-                    with page.expect_download(timeout=5000) as event:
-                        page.click('#download')
+                    assert not errors,errors
+                    try:
+                        with page.expect_download(timeout=12000) as event:
+                            page.locator('#download').click()
+                    except Exception:
+                        print('CSV failure',lang,n,errors,flush=True)
+                        raise
                     download=event.value
                     assert download.suggested_filename==f'demo-{n}.csv'
                     raw=download.path().read_text(encoding='utf-8-sig')
