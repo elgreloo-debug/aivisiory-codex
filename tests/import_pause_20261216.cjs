@@ -10,7 +10,13 @@ async function profile(name,test){let timer;try{await Promise.race([test(),new P
 function harness(kind,{raw=false,hold=null,preexisting=false,finalRead=false}={}){
  const large=kind==='large',els=new Map(),requests=[],storage=new Map(),gate=defer(),started=defer();
  const pause=large?'upload-pause':'import-pause',status=large?'upload-status':'import-progress',submit=large?'dataset-upload':'batch-import-form';
- function element(id){if(!els.has(id))els.set(id,{id,disabled:false,hidden:false,value:'',textContent:'',checked:false,options:[],files:[{name:'rows.csv',size:100}],validity:{valid:true},parentNode:{},events:{},addEventListener(k,fn){this.events[k]=fn;},append(o){this.options.push(o);},setAttribute(){},removeAttribute(){},focus(){},after(){}});return els.get(id);}
+ function element(id){if(!els.has(id))els.set(id,{id,disabled:false,hidden:false,value:'',textContent:'',checked:false,options:[],files:[{name:'rows.csv',size:100}],validity:{valid:true},parentNode:{},events:{},addEventListener(k,fn){this.events[k]=fn;},append(o){this.options.push(o);},attributes:new Map(),
+  setAttribute(key,value){this.attributes.set(key,String(value));},
+  getAttribute(key){return this.attributes.get(key)??null;},
+  removeAttribute(key){this.attributes.delete(key);},
+  focus(){},after(){}});
+  return els.get(id);
+ }
  const m={start:'2026-10-01',end:'2026-10-31'},hash='a'.repeat(64),state={id:'test-id',service:'gsc',state:'OPEN',metadata:m,rows:1,source_sha256:hash};
  const open={...state,period:m,currency:null};
  for(const [id,value] of Object.entries({'import-service':'gsc','import-start':m.start,'import-end':m.end,'upload-service':'gsc','upload-start':m.start,'upload-end':m.end}))element(id).value=value;

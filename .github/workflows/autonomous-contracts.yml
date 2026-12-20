@@ -15,6 +15,15 @@ jobs:
           coverage: none
       - name: Verify deployment configuration guards without real credentials
         run: php tests/production_preflight.php
+      - name: Check pilot upload limits, chunk integrity and pause behavior
+        run: |
+          set -eu
+          for name in server_file_preflight_20261115 pilot_row_limits_20261112 import_stream_boundaries import_chunk_precision_20261123; do
+            timeout 60s php -d memory_limit=128M "tests/$name.php"
+          done
+          node tests/source_file_preflight_20261113.cjs
+          node tests/decline_import_identity_20261216.cjs
+          node tests/import_pause_20261216.cjs
       - name: Compile all tracked Python scripts and tests before execution
         run: |
           python3 - <<'PY'

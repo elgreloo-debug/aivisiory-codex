@@ -17,6 +17,17 @@ foreach(['MAIL','PLATFORM'] as $purpose){$key=(string)(getenv('AIVISIORY_'.$purp
 try{\AIVisiory\Account\MailOutbox::assertConfigured();$add('account_mail_configuration',true,'Encryption/base URL only; delivery not tested');}catch(Throwable $e){$add('account_mail_configuration',false,'Encryption/base URL missing or invalid; secrets omitted');}
 $add('local_mail_export_disabled',getenv('AIVISIORY_ALLOW_LOCAL_MAIL')!=='YES','Production configuration');
 $url=(string)(getenv('AIVISIORY_PUBLIC_URL')?:'');$parts=parse_url($url);$add('https_public_url',is_array($parts)&&($parts['scheme']??null)==='https'&&($parts['path']??'')==='/aivisiory'&&!isset($parts['user'])&&!isset($parts['pass'])&&!isset($parts['query'])&&!isset($parts['fragment']),'Configured URL only, not DNS/TLS verification');
+if(in_array('--pilot',$argv,true)){
+ require_once __DIR__.'/../src/ServiceWorkbench/PilotLimits.php';
+ try{$enabled=\AIVisiory\ServiceWorkbench\PilotLimits::enabled();}
+ catch(RuntimeException $e){$enabled=false;}
+ $add('pilot_limits',$enabled,'Opt-in source size and row limits for pilot imports');
+ $seconds=getenv('AIVISIORY_HTTP_DEADLINE_SECONDS');
+ if($seconds===false||$seconds==='')$seconds='30';
+ $add('pilot_http_deadline',getenv('AIVISIORY_HTTP_DEADLINE_ENABLED')==='YES'
+  &&preg_match('/^[1-9][0-9]?$/D',$seconds)&&(int)$seconds>=2&&(int)$seconds<=60,
+  'Pilot configuration only. Verify watchdog operation on the target web server.');
+}
 if(in_array('--database',$argv,true)){
  $connected=false;
  try{$db=\AIVisiory\Infrastructure\Db::connect();$version=(string)$db->query('SELECT VERSION()')->fetchColumn();$connected=true;$add('database_connection',true,stripos($version,'mariadb')!==false?'Actual MariaDB connection; target MySQL remains separate':'Actual MySQL connection');
