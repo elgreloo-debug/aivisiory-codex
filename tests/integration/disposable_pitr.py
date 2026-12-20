@@ -117,6 +117,12 @@ def run(root):
         tenant, owner, reader, project, second = json.loads(ids)
         probe_workspace(orig, root, tenant, owner, project, 'large.example')
         digests = f'SELECT session_id,sequence_no,HEX(payload_sha256) FROM {DB}.service_import_chunks ORDER BY session_id,sequence_no'
+        payloads = (f'SELECT id, HEX(metadata_sha256), chain_sha256, row_count, byte_count, '
+                    f'SHA2(CAST(metadata_json AS CHAR),256), SHA2(CAST(aggregate_json AS CHAR),256) '
+                    f'FROM {DB}.service_import_sessions ORDER BY id')
+        original_payloads = sql(orig, payloads)
+        check(len(original_payloads.splitlines()) == 2 and 'NULL' not in original_payloads,
+              'fixture payloads incomplete')
         original_chunks = sql(orig, digests)
         check(len(original_chunks.splitlines()) == 2, 'missing import chunks')
         dump = sp.check_output(client(orig, 'mysqldump') +
@@ -172,6 +178,7 @@ def run(root):
         """, ids)
         check(json.loads(result) == [True, False, True, True, False], 'ACL or retention mismatch')
         check(sql(replica, digests) == original_chunks, 'import digest mismatch')
+        check(sql(replica, payloads) == original_payloads, 'import data mismatch')
         probe_workspace(replica, root, tenant, owner, project, 'checkpoint.example')
         probe_workspace(replica, root, tenant, reader, project, None)
         probe_workspace(replica, root, tenant, reader, second, 'second.example')
@@ -202,8 +209,9 @@ def run(root):
               'held import lost')
         check(sql(replica, f"SELECT subject_id FROM {DB}.data_deletion_events WHERE action='IMPORT_EXPIRED'")
               == str(second), 'audit subject or duplicate')
+        check(sql(replica, payloads) in original_payloads.splitlines(), 'held payload changed')
         print(json.dumps(dict(status='PASS', scope='isolated local MySQL checkpoint',
-             workspace_switched=True, import_digests=2, journal_segments=2, writable=True,
+             workspace_switched=True, import_digests=2, import_payloads=2, journal_segments=2, writable=True,
              checkpoint_age_seconds=round(started-checkpoint,3), recovery_seconds=round(elapsed, 3), retention_replay=True, snapshot_bytes=len(dump),
              start=int(start), stop=int(stop), source_offline=True, network=False)))
 
