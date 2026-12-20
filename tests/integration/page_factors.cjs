@@ -1,0 +1,96 @@
+'use strict';
+const assert=require('node:assert/strict');
+const engines=require("playwright-core");
+const engine=process.env.UI_ENGINE||"chromium";
+assert.ok(["chromium","firefox","webkit"].includes(engine));
+const {SID,PROJECT,DASHBOARD_ADDRESS}=process.env;
+assert.equal(DASHBOARD_ADDRESS,'127.0.0.1:18235');
+const base='http://'+DASHBOARD_ADDRESS;
+(async()=>{
+ const browser=await engines[engine].launch(engine==="chromium"?{executablePath:process.env.CHROME_BIN}:{});
+ console.log("BROWSER",engine,browser.version());
+ try{
+  const issues=new Set();
+  const p=await browser.newPage();p.setDefaultTimeout(15000);
+  await p.addInitScript({path:require.resolve('axe-core/axe.min.js')});
+  p.on("pageerror",err=>issues.add("PAGE ERROR "+err.message));
+  await p.context().addCookies([{name:'PHPSESSID',value:SID,url:base}]);
+  await p.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
+  const seen=new Set(),compact=s=>s.replace(/[\s\u00ad]/gu,'');
+  for(const {lang,service,data,after} of JSON.parse(process.env.PAGE_FACTORS)){
+    await p.setViewportSize({width:360,height:800});
+    await p.goto(base+'/aivisiory/analysis-workspace?project_id='+PROJECT+'&lang='+lang);
+    const details=p.locator('#service-workbench > details').first();
+    if(!await details.evaluate(n=>n.open))await details.locator('summary').first().press('Enter');
+    await p.selectOption('#service-select',service);
+    if(!await p.locator('#service-data').isVisible())await p.locator('#service-data-label').press('Enter');
+    const fields=data.factor_context;
+    delete data.factor_context;
+    await p.check('#factor-enabled');
+    for(const [key,value] of Object.entries(fields)){
+      if(key==='captured_at'&&service==='backlinks')continue;
+      const input=p.locator('#factor-'+key);
+      if(key==='landing')await input.check();
+      else if(key==='goal')await input.selectOption(value);
+      else await input.fill(typeof value==='object'?JSON.stringify(value):String(value));
+    }
+    await p.fill('#service-data',JSON.stringify(data));
+    await p.locator('#service-data').blur();
+    await p.locator('#service-run').press('Enter');
+    const link=p.locator('#service-permalink');
+    await link.waitFor({state:'visible'});
+    const href=await link.evaluate(n=>n.href);
+    const report=new URL(href).searchParams.get('service_report_id');
+    assert.ok(report&&!seen.has(report)); seen.add(report);
+    const pdf=new URL(await p.locator('#service-pdf').evaluate(n=>n.href));
+    assert.equal(pdf.origin,base);
+    assert.equal(pdf.searchParams.get('report_id'),report);
+    const res=await p.request.get(pdf.href,{maxRedirects:0});
+    assert.equal(res.status(),200);
+    const text=require('node:child_process').execFileSync('pdftotext',['-','-'],{input:await res.body(),encoding:'utf8'});
+    await res.dispose();
+    for(const stage of ['live','reopened']){
+     if(stage==='reopened'){
+      await p.setViewportSize({width:1280,height:840});
+      await p.goto(href);
+     }
+     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+     {
+      const heading=p.locator('#service-heading');
+      const title=await heading.innerText();
+      assert.equal(await p.getByRole('region',{name:title,exact:true}).count(),1);
+      const audit=await p.evaluate(async()=>{
+       const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
+       return {passed:r.passes.length,violations:r.violations.map(v=>v.id)};
+      });
+      assert.ok(audit.passed>5);
+      assert.deepEqual(audit.violations,[]);
+      if(stage==='reopened')await heading.focus();
+      assert.equal(await p.evaluate(()=>document.activeElement.id),'service-heading');
+     }
+     const visible=compact(await p.innerText('#service-content'));
+     const expected={O15:true,O16:0,...({
+      ga4:{O18:after?20:0,H20:after?10:0,H26:after?10:0,P03:after?10:0},
+      gsc:{K15:after?-4:1,K16:after?2:1,J19:after,K18:after?null:1},
+      backlinks:{O05:true,J13:after?2:1}
+     })[service]};
+     for(const [id,value] of Object.entries(expected)){
+      const row=p.locator('#service-content .evidence-item').filter({has:p.locator('h5',{hasText:new RegExp('^'+id+'(?: · |$)')})});
+      assert.equal(await row.count(),1,id+' '+stage);
+      const facts=JSON.parse(await row.locator('pre').textContent());
+      assert.equal(facts.value,value,id);
+      assert.equal(facts.page,'https://example.org/page');
+      assert.equal(facts.independently_verified,false);
+      const label=value===null?['No estimate','Нет оценки','Немає оцінки']:
+       value===true?['Yes','Да','Так']:value===false?['No','Нет','Ні']:null;
+      const marker=compact(id+' · '+(label?label[['en','ru','ua'].indexOf(lang)]:value));
+      assert.ok(visible.includes(marker),stage+' '+marker);
+      assert.ok(compact(text).includes(marker),'PDF '+marker);
+     }
+    }
+    console.log('PASS',service,lang,after?'after':'before',report);
+  }
+  assert.equal(seen.size,18);
+  assert.deepEqual([...issues],[]);
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

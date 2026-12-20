@@ -14,6 +14,18 @@ final class ServiceInputProtocol {
  public static function validateSuppliedData(array $data):void {self::basic($data);}
  public static function normalize(string $service,array $data):array {
   self::basic($data);
+  // Carry page controls separately. Never let them override native provider metadata.
+  if(array_key_exists('factor_context',$data)){
+   $controls=$data['factor_context'];
+   if(!in_array($service,['ga4','gsc','gsc_queries','backlinks'],true)||!is_array($controls)
+      ||array_key_exists('_groq_import',$data))throw new \InvalidArgumentException('INVALID_SOURCE_CONTEXT');
+   unset($data['factor_context']);
+   $normalized=self::normalize($service,$data);
+   if(!isset($normalized['rows'])||array_key_exists('factor_context',$normalized))throw new \InvalidArgumentException('INVALID_SOURCE_CONTEXT');
+   $normalized['factor_context']=$controls;
+   self::basic($normalized);
+   return $normalized;
+  }
   if(array_key_exists('_groq_import',$data)){require_once __DIR__.'/../AI/GroqImportReceipt.php';\AIVisiory\AI\GroqImportReceipt::validate($data,$service);return $data;}
   if(in_array($data['provider']??null,['google_gsc','google_ga4'],true)&&array_diff(array_keys($data),['provider','period','request_context','response','_input_origin']))throw new \InvalidArgumentException('SOURCE_ENVELOPE_CONFLICT');
   if(array_key_exists('_csv',$data)&&array_diff(array_keys($data),['_csv','_csv_context','_input_origin']))throw new \InvalidArgumentException('SOURCE_ENVELOPE_CONFLICT');
