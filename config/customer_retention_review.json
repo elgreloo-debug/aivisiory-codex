@@ -1,0 +1,13 @@
+{
+  "criterion": "data:retention-approval",
+  "status": "OWNER_APPROVED",
+  "scope": "policy_only",
+  "decision": "Пересматривать отчёты, исходные файлы, журналы и финансовые записи через 180 дней. Автоматическое удаление не разрешено. Сохранять юридические запреты.",
+  "review_days": {"reports":180,"source_files":180,"logs":180,"financial_records":180},
+  "automatic_deletion": false,
+  "deletion_authorized": false,
+  "legal_hold": "BLOCK_MANUAL_AND_AUTOMATIC_ERASURE",
+  "financial_links": "BLOCK_PURGE_UNTIL_SEPARATE_FINANCIAL_RETENTION_PROCEDURE",
+  "protected_audit_records": true,
+  "archive_policy_changed": false
+}

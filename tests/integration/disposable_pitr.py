@@ -177,3 +177,10 @@ if __name__ == '__main__':
                 env = environment(sock)
                 env['AIVISIORY_AUDIT_DIR'] = directory
                 sp.run(['python3', 'tests/integration/account_http_v269.py'], env=env, check=True, timeout=120)
+                # Use an empty private staging area. Never use application upload paths.
+                stage = Path(directory) / 'imports'
+                stage.mkdir(mode=0o700)
+                env.update(AIVISIORY_RAW_SOURCE_DIR=str(stage), AIVISIORY_PILOT_LIMITS='YES',
+                           AIVISIORY_LARGE_DATASET_ENABLED='YES')
+                for case in ('review_inventory', 'import_equivalence'):
+                    sp.run(['php', 'tests/integration/' + case + '.php'], env=env, check=True, timeout=120)

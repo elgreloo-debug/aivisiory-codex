@@ -32,6 +32,23 @@ foreach ($general as $id=>[, $score]) {
     if ($score!==($accepted?100:0)) throw new RuntimeException("General status mismatch $id");
     if (!$accepted) continue;
     $confirmed++;
+    if ($id==='data:retention-approval') {
+        if ($entry['evidence']!=='config/customer_retention_review.json') throw new RuntimeException('Missing retention decision');
+        $decision=json_decode(file_get_contents("$root/config/customer_retention_review.json"),true,512,JSON_THROW_ON_ERROR);
+        $policy=json_decode(file_get_contents("$root/config/data_lifecycle_policy.json"),true,512,JSON_THROW_ON_ERROR);
+        $days=array_fill_keys(['reports','source_files','logs','financial_records'],180);
+        foreach (['criterion'=>$id,'status'=>'OWNER_APPROVED','scope'=>'policy_only','review_days'=>$days,
+            'automatic_deletion'=>false,'deletion_authorized'=>false,'protected_audit_records'=>true,
+            'archive_policy_changed'=>false,'legal_hold'=>'BLOCK_MANUAL_AND_AUTOMATIC_ERASURE',
+            'financial_links'=>'BLOCK_PURGE_UNTIL_SEPARATE_FINANCIAL_RETENTION_PROCEDURE'] as $key=>$value) {
+            if (($decision[$key]??null)!==$value) throw new RuntimeException("Retention decision mismatch $key");
+        }
+        if ($policy['retention_days']!==$days || $policy['legal_hold']!==$decision['legal_hold']
+            || $policy['financial_links']!==$decision['financial_links']
+            || array_diff(['PROJECT_LIFECYCLE_AUDIT','OPERATOR_PROJECT_AUDIT','DATA_DELETION_AUDIT',
+                'RELEASED_LEGAL_HOLD_METADATA'],$policy['retained_categories']))
+            throw new RuntimeException('Retention policy mismatch');
+    }
     if ($id==='backup:objectives') {
         if ($entry['evidence']!=='config/backup_objectives.json') throw new RuntimeException('Missing owner decision');
         $policy=json_decode(file_get_contents("$root/config/backup_objectives.json"),true,512,JSON_THROW_ON_ERROR);

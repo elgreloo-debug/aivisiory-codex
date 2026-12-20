@@ -18,6 +18,9 @@ jobs:
       - name: Check import and provider contracts without credentials
         run: |
           set -eu
+          php tests/production_preflight.php
+          php tests/webroot_security_v56.php
+          php tests/csv_formats_v517.php
           php tests/native_import_matrix.php
           php tests/native_response_guard.php
           php tests/openai_offline.php

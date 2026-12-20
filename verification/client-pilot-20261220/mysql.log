@@ -1,0 +1,3 @@
+PASS 13 storage tables, four groups, 180-day boundary and read-only replay
+PASS 149 checks, 20 imports and replays, both Google services, BOM CSV/semicolon/tab, JSON, JSONL, NDJSON
+{"status": "PASS", "scope": "isolated local MySQL checkpoint", "recovery_seconds": 0.9, "retention_replay": true, "snapshot_bytes": 118994, "start": 128137, "stop": 129909, "source_offline": true, "network": false}

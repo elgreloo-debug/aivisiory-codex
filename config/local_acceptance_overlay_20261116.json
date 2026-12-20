@@ -28,10 +28,10 @@
       "next_action": "Повторить локальную проверку при изменении зависимостей. Внешняя копия и переключение проверяются отдельно."
     },
     "data:retention-approval": {
-      "status": "PARTIAL",
+      "status": "COMPLETE_LOCAL",
       "execution": "LOCAL_REVIEW",
-      "evidence": "config/local_launch_decisions_20261110.json; docs/PILOT_BASELINE_RU.md",
-      "next_action": "Baseline выбран по делегированию владельца; правовые категории/применение retention и измеренный restore/RPO/RTO не доказаны. Не просить повторно выбрать тот же baseline."
+      "evidence": "config/customer_retention_review.json",
+      "next_action": "Решение владельца касается только пересмотра. Удаление не разрешено. Не отключать запреты и защиту аудита."
     },
     "imports:native-cli": {
       "receipt": "verification/import-guard-64de2bf8/review.json",

@@ -8,20 +8,20 @@
 
 | 🔴 Не подтверждено | 🟢 Подтверждено |
 |:---|---:|
-| **5,45 %** · 97 критериев | **94,55 %** · 1 682 критерия |
-| −13,66 п. п. | +13,66 п. п. |
+| **5,40 %** · 96 критериев | **94,60 %** · 1 683 критерия |
+| −0,06 п. п. | +0,06 п. п. |
 
-**NO-GO** · [Бесплатный пилот](../config/first_pilot_scope_20261115.json) закрыт для клиентов. **Фактический процент готовности к запуску не установлен.** Изменение относительно [предыдущего отчёта](https://github.com/elgreloo-debug/aivisiory-codex/blob/a96b2f50f473e398b7f844e79f92f938792f37ff/docs/LAUNCH_REPORT_RU.md) рассчитано до округления. [Принят 81 фактор по наблюдениям страницы](../verification/observed-review-a84c329b/README.md). [Все оставшиеся критерии](OPEN_CRITERIA_RU.md).
+**NO-GO** · [Бесплатный пилот](../config/first_pilot_scope_20261115.json) закрыт для клиентов. **Фактический процент готовности к запуску не установлен.** Изменение относительно [предыдущего отчёта](https://github.com/elgreloo-debug/aivisiory-codex/blob/c4b6700e30439cd736041338314bac02d30323de/docs/LAUNCH_REPORT_RU.md) рассчитано до округления. [Принят 81 фактор по наблюдениям страницы](../verification/observed-review-a84c329b/README.md). [Все оставшиеся критерии](OPEN_CRITERIA_RU.md).
 
 | Объём | Было → стало | Готово | Δ, п. п. | Осталось |
 |---|---:|---:|---:|---:|
 | Сквозная приёмка сервисов | 0 → 0 из 35 | 0 % | 0 | 100 % |
 | Критерии сервисов | 280 → 280 из 350 | 80 % | 0 | 20 % |
-| Приёмка факторов | 265 → 346 из 349 | 99,14 % | +23,21 | 0,86 % |
-| Общие критерии с подтверждённой полной приёмкой | 9 → 9 из 33 | 27,27 % | 0 | 72,73 % |
+| Приёмка факторов | 346 → 346 из 349 | 99,14 % | 0 | 0,86 % |
+| Общие критерии с подтверждённой полной приёмкой | 9 → 10 из 33 | 30,30 % | +3,03 | 69,70 % |
 | Локальные задачи отдельно | 26 → 26 из 31 | 83,87 % | 0 | 16,13 % |
 
-Индекс показывает долю доказанных критериев в [матрице](../verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json). Каждый весит одинаково. Из 350 критериев сервисов зачтено 280, из 1 396 критериев факторов — 1 393. Из 33 общих условий приняты девять в [реестре уточнений](../config/local_acceptance_overlay_20261116.json). Локальные результаты не суммируются с ними. Индекс не измеряет затраты времени или вероятность запуска. Даже при 100 % требуется решение владельца.
+Индекс показывает долю доказанных критериев в [матрице](../verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json). Каждый весит одинаково. Из 350 критериев сервисов зачтено 280, из 1 396 критериев факторов — 1 393. Из 33 общих условий приняты десять в [реестре уточнений](../config/local_acceptance_overlay_20261116.json). Локальные результаты не суммируются с ними. Индекс не измеряет затраты времени или вероятность запуска. Даже при 100 % требуется решение владельца.
 
 **Охват текущего аудита.** [Импорт GSC и GA4](../verification/import-guard-64de2bf8/README.md). Ошибки заголовков и строк JSON, повторная загрузка, 50 000 и 1 000 000 строк. Внешних запросов к Google нет.
 
@@ -98,7 +98,7 @@
 | Порядок | Задача | Было / сейчас / Δ / осталось | Что проверить или исправить |
 |---|---|---|---|
 | 1 | №32 — сервисы | 0 % / 0 % / 0 / 100 % | [280/350 условий](SERVICE_ACCEPTANCE_RU.md). Проверить [Safari, поворот экрана, диктор и PDF/UA](../verification/tri-20261218/acceptance.md). |
-| 2 | №33 — факторы | 75,93 % / 99,14 % / +23,21 / 0,86 % | [Принят 81 фактор](../verification/observed-review-a84c329b/README.md). Осталось 3. Для M11, M18 и M22 нужны разрешённые обезличенные выгрузки. |
+| 2 | №33 — факторы | 99,14 % / 99,14 % / 0 / 0,86 % | [Принят 81 фактор](../verification/observed-review-a84c329b/README.md). Осталось 3. Для M11, M18 и M22 нужны разрешённые обезличенные выгрузки. |
 | 3 | №29 — безопасность | н/д / н/д / н/д / н/д | [Проверки](../verification/operator-scope-20261219/acceptance.md). Проверены смена роли, повторный вход, отзыв назначения в двух вкладках и отказ при повторе устаревшей формы. Проверить возврат из фона на реальном устройстве. |
 | 4 | №21,22,26 — ограничения и устойчивость | н/д / н/д / н/д / н/д | [Локальная проверка](../verification/resilience-20261218/operations.md) пройдена. На целевом сервере измерить пиковую нагрузку и постоянное хранилище, проверить доставку оповещений дежурному. |
 | 5 | №15,1 — загрузки | н/д / н/д / н/д / н/д | [Сквозной тест](../verification/customer-path-20261219/acceptance.md). После истечения сессии повторно выбран CSV и подтверждён источник USER_IMPORTED. Для больших загрузок проверить разрывы соединения, возобновление и полный HTTP-бюджет. |
@@ -198,7 +198,7 @@
 
 | ID | Задача | Было | Сейчас | Δ | Осталось | Результат аудита и контроль |
 |---|---|---|---|---|---|---|
-| data:retention-approval | Утверждены сроки/исключения/финансовые и audit категории. | 0 % | 0 % | 0 | 100 % | Срок пересмотра 180 дней задан. Уточнить исключения для финансов и аудита. |
+| data:retention-approval | Утверждены сроки/исключения/финансовые и audit категории. | 0 % | 100 % | +100 | 0 % | [Решение владельца](../config/customer_retention_review.json) · пересмотр через 180 дней без автоудаления. Финансовые записи, аудит и юридические запреты защищены. |
 | data:cleanup | Полный retention apply/holds/audit/restore/scheduled cleanup проверен. | 0 % | 0 % | 0 | 100 % | Проверить охват инвентаризации, ручное подтверждение и восстановление. Автоудаление отключено. |
 | data:account | Все применимые account/project data категории имеют завершённый lifecycle. | 0 % | 0 % | 0 | 100 % | Сопоставить локальные результаты с полным условием и проверить отказ. |
 | resilience:faults | Пройдены изолированные worker/MySQL/network/container fault scenarios. | 100 % | 100 % | 0 | 0 % | [Аварии MySQL, разрыв соединения и остановка контейнера](../verification/resilience-20261218/operations.md). Рабочее окружение не проверялось. |
@@ -300,18 +300,18 @@
 | P04 | Low Keyword Coverage | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/P04.json) · [Содержание, ссылки и индексация](../verification/content-review-083296b5/README.md) |
 | P06 | Competitor Content Gaps | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/P06.json) · [Содержание, ссылки и индексация](../verification/content-review-083296b5/README.md) |
 | P08 | Weak Internal Linking | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/P08.json) · [Содержание, ссылки и индексация](../verification/content-review-083296b5/README.md) |
-| P09 | Low Commercial Intent Traffic | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/P09.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| P10 | AI Citation Opportunities | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/P10.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| P09 | Low Commercial Intent Traffic | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/P09.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| P10 | AI Citation Opportunities | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/P10.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | P11 | Indexation Blockers | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/P11.json) · [Содержание, ссылки и индексация](../verification/content-review-083296b5/README.md) |
-| P12 | High Revenue / CRO Opportunities | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/P12.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| P12 | High Revenue / CRO Opportunities | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/P12.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | P13 | Missing Topic Clusters | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/P13.json) · [Содержание, ссылки и индексация](../verification/content-review-083296b5/README.md) |
 | P14 | Underperforming Landing Pages | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/P14.json) · [Источники и сравнение периодов](../verification/source-factors-563f175a/README.md) |
-| P15 | High-Value Keyword Opportunities | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/P15.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| P15 | High-Value Keyword Opportunities | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/P15.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | P16 | Content Refresh Opportunities | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/P16.json) · [Проверка страницы](../verification/market-review-2555dcf1/README.md) |
-| P17 | SERP Feature Opportunities | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/P17.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| P18 | Mobile UX Improvements | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/P18.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| P19 | Conversion Funnel Improvements | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/P19.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| P20 | Competitor Weakness Opportunities | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/P20.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| P17 | SERP Feature Opportunities | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/P17.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| P18 | Mobile UX Improvements | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/P18.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| P19 | Conversion Funnel Improvements | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/P19.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| P20 | Competitor Weakness Opportunities | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/P20.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | A02 | Indexability | 100 % | 100 % | 0 | 0 % | [4/4](../verification/six-20261219/acceptance.md) · Проверены HTTP, robots.txt для Googlebot, meta, заголовок и canonical. Фактическая индексация неизвестна. |
 | A14 | Duplicate URLs | 100 % | 100 % | 0 | 0 % | [4/4](../verification/four-20261218/acceptance.md) · Повторы в предоставленном списке URL. |
 | A15 | JavaScript rendering | 100 % | 100 % | 0 | 0 % | [4/4](../verification/six-20261219/acceptance.md) · Сверены содержание, ссылки и метаданные с JavaScript и без него на одной ширине. |
@@ -327,7 +327,7 @@
 | A29 | Security-related SEO problems | 100 % | 100 % | 0 | 0 % | [4/4](../verification/six-20261219/acceptance.md) · Проверены схема страницы, незашифрованные ресурсы и адреса отправки форм в HTML. |
 | A30 | Duplicate and near-duplicate pages | 100 % | 100 % | 0 | 0 % | [4/4](../verification/four-20261218/acceptance.md) · Хеши и лексическое сходство переданных текстов. |
 | A31 | Incorrect canonicalization | 100 % | 100 % | 0 | 0 % | [4/4](../verification/cluster-20261219/acceptance.md) · Единственный ожидаемый canonical основной страницы. |
-| A33 | Index coverage | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/A33.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| A33 | Index coverage | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/A33.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | A34 | Rendering differences between raw HTML and rendered DOM | 100 % | 100 % | 0 | 0 % | [4/4](../verification/six-20261219/acceptance.md) · Сопоставлены исходный HTML и DOM после выполнения сценариев по шести признакам. |
 | B05 | Primary Keyword | 100 % | 100 % | 0 | 0 % | [4/4](../verification/focus-20261219/acceptance.md) · Совпадения заданной фразы по целым словам. Без ввода фразы оценка пропускается. |
 | B06 | Secondary Keywords | 100 % | 100 % | 0 | 0 % | [4/4](../verification/signals-20261219/acceptance.md) · Фразы сверяются по целым словам. Показаны номера пропущенных фраз. |
@@ -387,79 +387,79 @@
 | C21 | Main-thread blocking | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/C21.json) · [Проверка страницы](../verification/market-review-2555dcf1/README.md) |
 | C22 | Server response time | 100 % | 100 % | 0 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
 | G01 | AI crawler accessibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/signals-20261219/acceptance.md) · Правила robots.txt по адресу для четырёх ботов. Фактический доступ проверять по журналам. |
-| G02 | AI Search eligibility | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/G02.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| G03 | Google AI Overviews visibility | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/G03.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| G04 | Google AI Mode visibility | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/G04.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| G05 | ChatGPT visibility | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/G05.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| G06 | Perplexity visibility | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/G06.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| G07 | Microsoft Copilot visibility | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/G07.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| G08 | AI Answer Relevance | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/G08.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| G02 | AI Search eligibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/G02.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| G03 | Google AI Overviews visibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/G03.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| G04 | Google AI Mode visibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/G04.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| G05 | ChatGPT visibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/G05.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| G06 | Perplexity visibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/G06.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| G07 | Microsoft Copilot visibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/G07.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| G08 | AI Answer Relevance | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/G08.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | G09 | Entity Clarity | 100 % | 100 % | 0 | 0 % | [4/4](../verification/formsgeo-20261219/acceptance.md) · Указание имени у типизированных сущностей JSON-LD. |
-| G10 | Factual Accuracy | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/G10.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| G11 | Source Credibility | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/G11.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| G12 | Unique Information | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/G12.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| G13 | Answer Completeness | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/G13.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| G10 | Factual Accuracy | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/G10.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| G11 | Source Credibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/G11.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| G12 | Unique Information | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/G12.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| G13 | Answer Completeness | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/G13.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | G14 | Content Structure | 100 % | 100 % | 0 | 0 % | [4/4](../verification/formsgeo-20261219/acceptance.md) · Пустые и повторяющиеся заголовки страницы. |
 | G15 | Brand Consistency | 100 % | 100 % | 0 | 0 % | [4/4](../verification/formsgeo-20261219/acceptance.md) · Сопоставление заголовков с заданным названием бренда по границам слова. |
 | G16 | Citation Potential | 100 % | 100 % | 0 | 0 % | [4/4](../verification/access-20261219/acceptance.md) · Учитываются явно указанные источники. Обычная внешняя ссылка не считается цитатой. |
-| G17 | Topical Authority | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/G17.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| G17 | Topical Authority | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/G17.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | G18 | Information Freshness | 100 % | 100 % | 0 | 0 % | [4/4](../verification/access-20261219/acceptance.md) · Проверены календарь, часовые пояса, конфликты дат и порядок публикации и правок. |
-| G19 | AI Referral Traffic | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/G19.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| G22 | Prompt Coverage | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/G22.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| G23 | Competitor AI Share | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/G23.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| G24 | AI Brand Visibility | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/G24.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| G25 | AI Recommendation Presence | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/G25.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| G26 | AI Source Attribution | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/G26.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| G19 | AI Referral Traffic | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/G19.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| G22 | Prompt Coverage | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/G22.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| G23 | Competitor AI Share | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/G23.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| G24 | AI Brand Visibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/G24.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| G25 | AI Recommendation Presence | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/G25.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| G26 | AI Source Attribution | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/G26.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | G27 | AI Content Accessibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/access-20261219/acceptance.md) · Проверены пропущенные alt, имена кнопок, подписи полей. Доступ ИИ к сайту не измерялся. |
-| G28 | AI Answer Coverage | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/G28.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| G29 | Brand Entity Consistency | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/G29.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| G28 | AI Answer Coverage | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/G28.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| G29 | Brand Entity Consistency | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/G29.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | G30 | Structured Information Quality | 100 % | 100 % | 0 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
-| H01 | Value Proposition | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H01.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| H01 | Value Proposition | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H01.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | H02 | CTA Visibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/formsgeo-20261219/acceptance.md) · Отдельный счётчик неактивных призывов. Положение кнопки требует просмотра страницы. |
-| H03 | CTA Clarity | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H03.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| H04 | Above-the-Fold Content | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H04.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| H03 | CTA Clarity | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H03.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| H04 | Above-the-Fold Content | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H04.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | H05 | Form Friction | 100 % | 100 % | 0 | 0 % | [4/4](../verification/formsgeo-20261219/acceptance.md) · Обязательные поля без подписи. Отказы пользователей по HTML не измеряются. |
-| H06 | Trust Signals | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H06.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| H07 | Pricing Clarity | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H07.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| H08 | Mobile Conversion | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H08.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| H09 | Checkout UX | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H09.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| H06 | Trust Signals | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H06.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| H07 | Pricing Clarity | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H07.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| H08 | Mobile Conversion | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H08.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| H09 | Checkout UX | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H09.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | H10 | Contact Accessibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/focus-20261219/acceptance.md) · Выявляются скрытые, безымянные и исключённые из порядка обхода контактные ссылки. Требуется ручная проверка доступности сайта. |
 | H11 | Navigation Clarity | 100 % | 100 % | 0 | 0 % | [4/4](../verification/signals-20261219/acceptance.md) · Пустые и общие названия, разные назначения одинаковых подписей меню. |
-| H12 | Error Handling | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H12.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| H12 | Error Handling | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H12.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | H13 | Product Information | 100 % | 100 % | 0 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
-| H14 | Social Proof | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H14.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| H15 | Objection Handling | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H15.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| H14 | Social Proof | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H14.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| H15 | Objection Handling | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H15.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | H16 | Accessibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/access-20261219/acceptance.md) · Контроль имён действий и полей. Скрытые кнопки исключены. |
-| H17 | A/B Testing Opportunities | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H17.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| H17 | A/B Testing Opportunities | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H17.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | H18 | Lead Generation | 100 % | 100 % | 0 | 0 % | [4/4](../verification/formsgeo-20261219/acceptance.md) · Контактные поля без имени или подписи. Исключены формы поиска и пароля. |
-| H19 | Conversion Funnel | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H19.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| H19 | Conversion Funnel | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H19.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | H20 | Landing Page Effectiveness | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H20.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |
-| H21 | User Journey | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H21.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| H22 | Form Abandonment | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H22.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| H23 | Purchase Friction | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H23.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| H24 | Conversion Tracking | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H24.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| H21 | User Journey | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H21.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| H22 | Form Abandonment | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H22.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| H23 | Purchase Friction | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H23.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| H24 | Conversion Tracking | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H24.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | H26 | Lead Conversion Rate | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H26.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |
-| H28 | Average Order Value | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H28.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| H29 | Funnel Drop-off | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H29.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| H30 | Qualified Lead Rate | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H30.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| H32 | Profit, если данные доступны | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H32.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| H28 | Average Order Value | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H28.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| H29 | Funnel Drop-off | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H29.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| H30 | Qualified Lead Rate | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H30.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| H32 | Profit, если данные доступны | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/H32.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | I02 | Readability | 100 % | 100 % | 0 | 0 % | [4/4](../verification/access-20261219/acceptance.md) · Самое длинное предложение в выборке от четырёх слов, без оценки понимания. |
 | I03 | Visual hierarchy | 100 % | 100 % | 0 | 0 % | [4/4](../verification/access-20261219/acceptance.md) · Проверены пропуск уровня, отсутствие H1 и пустые заголовки. Визуальный вид требует просмотра. |
 | I04 | Navigation usability | 100 % | 100 % | 0 | 0 % | [4/4](../verification/access-20261219/acceptance.md) · Проверены ссылки меню без названия и ссылки-заглушки. Переходы сайта не выполняются. |
 | I05 | Accessibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/access-20261219/acceptance.md) · Проверены явные дефекты подписей. Полная доступность требует проверки диктором. |
 | I06 | Form usability | 100 % | 100 % | 0 | 0 % | [4/4](../verification/formsgeo-20261219/acceptance.md) · Подписи полей с учётом владельца формы, включая атрибут form. |
 | I07 | Search and filters | 100 % | 100 % | 0 | 0 % | [4/4](../verification/formsgeo-20261219/acceptance.md) · Поиск и фильтры без подписей. Скрытые и отключённые поля исключены. |
-| I08 | Pop-ups | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/I08.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| I09 | Layout stability | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/I09.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| I10 | Error messages | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/I10.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| I11 | User engagement | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/I11.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| I12 | Scroll depth | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/I12.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| I13 | CTA interactions | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/I13.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| I14 | Repeat visits | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/I14.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| I15 | Navigation paths | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/I15.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| I16 | Mobile usability | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/I16.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| I17 | User friction | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/I17.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| I18 | Interface clarity | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/I18.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| I08 | Pop-ups | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/I08.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| I09 | Layout stability | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/I09.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| I10 | Error messages | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/I10.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| I11 | User engagement | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/I11.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| I12 | Scroll depth | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/I12.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| I13 | CTA interactions | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/I13.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| I14 | Repeat visits | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/I14.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| I15 | Navigation paths | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/I15.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| I16 | Mobile usability | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/I16.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| I17 | User friction | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/I17.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| I18 | Interface clarity | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/I18.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | J01 | Informational intent | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/J01.json) · [Темы и намерения](../verification/query-review-12b662eb/README.md) |
 | J02 | Commercial intent | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/J02.json) · [Темы и намерения](../verification/query-review-12b662eb/README.md) |
 | J03 | Transactional intent | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/J03.json) · [Темы и намерения](../verification/query-review-12b662eb/README.md) |
@@ -478,14 +478,14 @@
 | J17 | Commercial relevance | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/J17.json) · [Проверка страницы](../verification/market-review-2555dcf1/README.md) |
 | J19 | Ranking opportunities | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/J19.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |
 | K09 | Title effectiveness | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/K09.json) · [Источники и сравнение периодов](../verification/source-factors-563f175a/README.md) |
-| K10 | Description effectiveness | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/K10.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| K11 | Rich results | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/K11.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| K12 | SERP features | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/K12.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| K13 | Search appearance | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/K13.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| K14 | AI Overviews presence, если можно подтвердить | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/K14.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| K10 | Description effectiveness | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/K10.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| K11 | Rich results | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/K11.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| K12 | SERP features | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/K12.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| K13 | Search appearance | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/K13.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| K14 | AI Overviews presence, если можно подтвердить | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/K14.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | K15 | CTR decline | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/K15.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |
 | K16 | Ranking decline | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/K16.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |
-| K17 | Search demand changes | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/K17.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| K17 | Search demand changes | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/K17.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | K18 | Snippet optimization opportunities | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/K18.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |
 | L01 | Organization | 100 % | 100 % | 0 | 0 % | [4/4](../verification/cluster-20261219/acceptance.md) · Проверка заполнения полей JSON-LD по профилю name, url. |
 | L02 | LocalBusiness | 100 % | 100 % | 0 | 0 % | [4/4](../verification/cluster-20261219/acceptance.md) · Проверка заполнения полей JSON-LD по профилю name, address. |
@@ -524,31 +524,31 @@
 | M20 | Catalog navigation | 100 % | 100 % | 0 | 0 % | [4/4](../verification/flows-20261219/acceptance.md) · Сопоставлены адреса, ответы каталога и карточки, ссылка перехода и артикул. |
 | M21 | Transactional intent | 100 % | 100 % | 0 | 0 % | [4/4](../verification/flows-20261219/acceptance.md) · Сверены адрес оформления, ответ и сохранение выбранного артикула. |
 | M22 | Purchase funnel | 75 % | 75 % | 0 | 25 % | [3/4](../verification/eight-20261219/acceptance.md) · Нужны реальные обезличенные события и контрольные итоги одной группы за период. |
-| N01 | Google Business Profile | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/N01.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| N02 | Local relevance | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/N02.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| N03 | Business information consistency | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/N03.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| N01 | Google Business Profile | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/N01.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| N02 | Local relevance | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/N02.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| N03 | Business information consistency | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/N03.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | N04 | Address | 100 % | 100 % | 0 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
 | N05 | Opening hours | 100 % | 100 % | 0 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
 | N06 | Business categories | 100 % | 100 % | 0 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
-| N07 | Local reviews | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/N07.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| N08 | Local landing pages | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/N08.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| N09 | Regional search intent | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/N09.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| N07 | Local reviews | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/N07.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| N08 | Local landing pages | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/N08.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| N09 | Regional search intent | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/N09.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | N10 | Hreflang | 100 % | 100 % | 0 | 0 % | [4/4](../verification/cluster-20261219/acceptance.md) · Обратные ссылки между переводами, включая пропуски HTML. |
 | N12 | Currency localization | 100 % | 100 % | 0 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
-| N13 | Regional content | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/N13.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| N14 | Translation quality | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/N14.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| N13 | Regional content | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/N13.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| N14 | Translation quality | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/N14.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | N15 | International canonicalization | 100 % | 100 % | 0 | 0 % | [4/4](../verification/cluster-20261219/acceptance.md) · Собственные канонические адреса переводов. |
 | O01 | Google Search Console | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/O01.json) · [Источники и сравнение периодов](../verification/source-factors-563f175a/README.md) |
 | O02 | Google Analytics 4 | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/O02.json) · [Источники и сравнение периодов](../verification/source-factors-563f175a/README.md) |
 | O03 | PageSpeed Insights | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/O03.json) · [Проверка страницы](../verification/market-review-2555dcf1/README.md) |
-| O04 | DataForSEO | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/O04.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| O04 | DataForSEO | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/O04.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | O05 | Backlink data | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/O05.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |
-| O06 | AI Monitoring | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/O06.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| O07 | CRM attribution | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/O07.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| O08 | Revenue attribution | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/O08.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| O09 | Conversion tracking | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/O09.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| O10 | Traffic source classification | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/O10.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
-| O12 | Event tracking | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/O12.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| O06 | AI Monitoring | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/O06.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| O07 | CRM attribution | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/O07.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| O08 | Revenue attribution | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/O08.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| O09 | Conversion tracking | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/O09.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| O10 | Traffic source classification | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/O10.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
+| O12 | Event tracking | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/O12.json) · [Проверка страницы](../verification/observed-review-a84c329b/README.md) |
 | O14 | Historical comparisons | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/O14.json) · [Источники и сравнение периодов](../verification/source-factors-563f175a/README.md) |
 | O15 | Data freshness | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/O15.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |
 | O16 | Data reliability | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/O16.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |

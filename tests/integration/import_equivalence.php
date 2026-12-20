@@ -1,0 +1,91 @@
+<?php
+declare(strict_types=1);
+// Run only in the disposable_pitr test instance with private temporary storage.
+require_once __DIR__.'/../support/LargeDatasetFixture.php';
+require_once __DIR__.'/../../src/ServiceWorkbench/RawSourceImport.php';
+require_once __DIR__.'/../../src/ServiceWorkbench/Store.php';
+use AIVisiory\ServiceWorkbench\{Store,LargeDataset,RawSourceImport};
+if(PHP_SAPI!=='cli'||getenv('AIVISIORY_ENV')!=='test'||!getenv('AIVISIORY_RAW_SOURCE_DIR'))exit(77);
+$checks=0;
+function checkResult(bool $condition,string $label):void {
+    global $checks;
+    if(!$condition)throw new RuntimeException($label);
+    ++$checks;
+}
+function importDocument(array $args,string $kind,array $header,string $bytes):array {
+    $fp=fopen('php://temp','w+');
+    try{
+        fwrite($fp,json_encode($header,JSON_THROW_ON_ERROR)."\n".$bytes);
+        rewind($fp);
+        $h=RawSourceImport::header($fp);
+        return RawSourceImport::run(...[...$args,$kind,$h,$fp]);
+    }finally{fclose($fp);}
+}
+$files=0;
+foreach(['ga4','gsc'] as $service){
+    $ga=$service==='ga4';
+    $period=['start'=>'2026-10-01','end'=>'2026-10-31'];
+    $metadata=$period+($ga?['currency'=>'KWD']:[]);
+    $expected=$ga?['sessions'=>15,'converted_sessions'=>3,'revenue_cents'=>1100,'conversion_rate'=>0.2]
+                 :['clicks'=>4,'impressions'=>40,'position'=>5,'ctr'=>0.1];
+    $rows=[];
+    foreach(['a','b'] as $i=>$slug){
+        $rows[]=['date'=>'2026-10-20','url'=>'https://large.example/'.$slug]+($ga?
+            ['channel'=>'Organic Search','sessions'=>$i?5:10,'conversions'=>$i?1:2,'converted_sessions'=>$i?1:2,
+             'revenue_cents'=>$i?-134:1234]:
+            ['query'=>$i?'Київ':'item, "variant"','device'=>'mobile','country'=>'ukr','clicks'=>$i?3:1,
+             'impressions'=>$i?30:10,'position'=>$i?6:2]);
+    }
+    $lines=implode("\n",array_map('json_encode',$rows))."\n";
+    $formats=['json'=>json_encode($rows),'jsonl'=>$lines,'ndjson'=>$lines];
+    foreach([',',';', "\t"] as $sep){
+        $csv=fopen('php://temp','w+');
+        $table=$rows;
+        if($ga)foreach($table as $i=>$row)$table[$i]=$row+['currency'=>'KWD'];
+        fputcsv($csv,array_keys($table[0]),$sep,'"','',"\r\n");
+        foreach($table as $row)fputcsv($csv,$row,$sep,'"','',"\r\n");
+        rewind($csv);
+        $formats['csv'.$sep]="\xEF\xBB\xBF".stream_get_contents($csv);
+        fclose($csv);
+    }
+    foreach(['large','batch'] as $kind){
+        $f=new LargeDatasetFixture();
+        $db=$f->db;
+        $args=[$db,$f->tenant,$f->user];
+        $scope=[...$args,$f->projects[0]];
+        try{
+            foreach($formats as $name=>$bytes){
+                if($kind==='batch'&&in_array($name,['ndjson','jsonl'],true))continue;
+                $format=str_starts_with($name,'csv')?'csv':$name;
+                $h=['service'=>$service,'project_id'=>$f->projects[0],'request_key'=>bin2hex(random_bytes(16)),
+                    'format'=>$format,'metadata'=>$metadata,'sha256'=>hash('sha256',$bytes)];
+                $receipt=importDocument($args,$kind,$h,$bytes);
+                $state=$receipt['result'];
+                $id=$state['id'];
+                checkResult($state['state']==='COMPLETED'&&$receipt['source_file']['sha256']===$h['sha256'],'receipt');
+                checkResult(importDocument($args,$kind,$h,$bytes)['result']['id']===$id,'replay');
+                if($kind==='large'){
+                    $report=LargeDataset::summary(...[...$scope,$id]);
+                    $factors=LargeDataset::factors(...[...$scope,$id]);
+                    checkResult(count($factors['factors'])===4&&!$factors['fully_accepted'],'factor scope');
+                    checkResult($report['independently_verified']===false,'source');
+                }else{
+                    $report=Store::get(...[...$scope,$state['report_id']])['result'];
+                }
+                foreach($expected as $metric=>$number){
+                    $got=$report['metrics'][$metric]??null;
+                    checkResult(is_numeric($got)&&abs($got-$number)<1.e-9,"$kind $service $format $metric");
+                }
+                if($kind==="large")LargeDataset::erase(...[...$scope,$id]);
+                ++$files;
+            }
+            checkResult(glob(getenv('AIVISIORY_RAW_SOURCE_DIR').'/source-*')===[],'staging cleanup');
+        }finally{
+            foreach(['service_import_sessions','service_runs'] as $table)
+                $db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$f->tenant]);
+            $f->cleanup();
+        }
+    }
+}
+checkResult($files===20,'matrix coverage');
+echo "PASS $checks checks, $files imports and replays, both Google services, BOM CSV/semicolon/tab, JSON, JSONL, NDJSON\n";
