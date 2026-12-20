@@ -39,9 +39,14 @@ final class SandboxFeed
 
     public static function task(array $response,int $expected=20000):array
     {
-        $task=$response['tasks'][0]??[];
+        $tasks=$response['tasks']??null;
+        if (!is_array($tasks)||!array_is_list($tasks)||count($tasks)!==1||!is_array($tasks[0])
+            ||(array_key_exists('tasks_count',$response)&&$response['tasks_count']!==1)) {
+            throw new \UnexpectedValueException('SANDBOX_TASK_FAILED');
+        }
+        $task=$tasks[0];
         if (($response['status_code']??null)!==20000 || ($response['tasks_error']??null)!==0
-            || count($response['tasks']??[])!==1 || ($task['status_code']??null)!==$expected
+            || ($task['status_code']??null)!==$expected
             || !in_array($response['cost']??null,[0,0.0],true) || !in_array($task['cost']??null,[0,0.0],true)) {
             throw new \UnexpectedValueException('SANDBOX_TASK_FAILED');
         }
@@ -50,9 +55,27 @@ final class SandboxFeed
 
     public static function metrics(string $route,array $data):array
     {
-        $result=self::task($data)['result']??null;
-        $items=$route==='volume'?$result:($result[0]['items']??null);
-        if (!is_array($items)||!array_is_list($items)) throw new \UnexpectedValueException('INVALID_SANDBOX_ROWS');
+        if (!isset(self::ROUTES[$route])) throw new \UnexpectedValueException('UNSUPPORTED_ROUTE');
+        $task=self::task($data);
+        $result=$task['result']??null;
+        if (!is_array($result)||!array_is_list($result)
+            ||(array_key_exists('result_count',$task)&&$task['result_count']!==count($result))) {
+            throw new \UnexpectedValueException('INVALID_SANDBOX_RESULT');
+        }
+        // Google Ads returns one result per keyword. Other routes return one container.
+        if ($route==='volume') {
+            $items=$result;
+        } else {
+            if (count($result)!==1||!is_array($result[0])) throw new \UnexpectedValueException('INVALID_SANDBOX_RESULT');
+            $items=$result[0]['items']??null;
+            if (!is_array($items)||!array_is_list($items)
+                ||(array_key_exists('items_count',$result[0])&&$result[0]['items_count']!==count($items))) {
+                throw new \UnexpectedValueException('INVALID_SANDBOX_ROWS');
+            }
+        }
+        foreach ($items as $row) {
+            if (!is_array($row)||array_is_list($row)) throw new \UnexpectedValueException('INVALID_SANDBOX_ROW');
+        }
         $fields=match($route){
             'organic'=>['organic','paid','ai_overview','people_also_ask'],
             'links'=>['dofollow','is_new','is_lost','is_broken'],

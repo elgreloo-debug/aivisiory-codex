@@ -133,6 +133,24 @@
         add(content,'p',hint);
       }
     }else add(content,'p',t('По доступным проверкам HTTP и скорости ошибок не выявлено. Прочерк означает отсутствие данных.','У доступних перевірках HTTP та швидкості проблем не виявлено. Риска означає відсутність даних.','No flags in available HTTP or speed checks. Dashes mean missing data.'));
+    const rows=[
+      [d.demo?'DEMO':'JSON',root.dataset.project,root.dataset.host],
+      [source,d.date,n(d.days,t(' дн.',' дн.',' days'))],
+      [t('Раздел','Розділ','Section'),t('Показатель','Показник','Metric'),t('Значение','Значення','Value')]
+    ];
+    for(const list of content.querySelectorAll('dl')){
+      for(const field of list.children){
+        rows.push([list.previousElementSibling.textContent,field.querySelector('dt').textContent,field.querySelector('dd').textContent]);
+      }
+    }
+    for(const month of content.querySelectorAll('.audit-bars span')){
+      rows.push(['Domain Authority',month.title.slice(0,7),month.textContent]);
+    }
+    for(const note of about.querySelectorAll('p'))rows.push([about.querySelector('summary').textContent,'',note.textContent]);
+    for(const [issue,hint] of issues)rows.push([t('Как исправить','Як виправити','How to fix'),issue,hint]);
+    const button=$('audit-csv');
+    button.onclick=()=>window.downloadReportCsv('audit-'+root.dataset.project+'-'+(d.demo?'demo':'json'),rows,3);
+    button.disabled=false;
   }
   let revision=0;
   const input=$('audit-file');
@@ -140,6 +158,8 @@
     const file=input.files[0];
     if(!file)return;
     const rev=++revision;
+    $('audit-csv').disabled=true;
+    $('audit-csv').onclick=null;
     try{
       if(file.size>65536)throw Error();
       const data=JSON.parse(await file.text());

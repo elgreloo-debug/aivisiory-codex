@@ -5,10 +5,6 @@
   const t = (ru,uk,en) => ({ru,uk,en})[lang];
   const button = byId('download');
   button.addEventListener('click', () => {
-    const cell = text => {
-      const safe = /^[\s]*[=+@-]/.test(text) ? "'"+text : text;
-      return '"'+safe.replaceAll('"','""')+'"';
-    };
     const context = byId('report-context');
     const results = byId('report-results');
     const about = byId('report-about');
@@ -31,17 +27,7 @@
         block.querySelector('a')?.textContent || '']);
     }
     const width = Math.max(3,table[0].length);
-    const csv = [...metadata, [], ...table, [], ...notes]
-      .map(row => Array.from({length:width},(_,i) => cell(row[i] ?? '')).join(',')).join('\r\n');
-    const url = URL.createObjectURL(new Blob(['\ufeff', csv],{type:'text/csv;charset=utf-8'}));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = button.dataset.file+'.csv';
-    link.hidden = true;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(()=>URL.revokeObjectURL(url), 1000);
+    window.downloadReportCsv(button.dataset.file,[...metadata, [], ...table, [], ...notes],width);
   });
   const draft = byId('draft');
   if (draft) {

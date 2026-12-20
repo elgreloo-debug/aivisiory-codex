@@ -15,6 +15,7 @@ final class ProjectAudit {
  <p><?=$t('Демопример вымышленный. Импорт JSON виден только в этой вкладке до обновления страницы. Значения источников не проверены.',
  'Демоприклад вигаданий. Імпорт JSON доступний лише у цій вкладці до оновлення сторінки. Значення джерел не перевірені.',
  'Demo values are fictional. JSON imports stay in this tab until reload. Source values are unverified.')?></p>
+ <button type="button" id="audit-csv" disabled><?=$t('Скачать аудит CSV','Завантажити аудит CSV','Download audit CSV')?></button>
  <div id="audit-content"></div>
  <noscript><?=$t('Для просмотра нужен JavaScript','Для перегляду потрібен JavaScript','Enable JavaScript to see metrics')?></noscript>
  <div class="audit-links">
@@ -32,6 +33,7 @@ final class ProjectAudit {
  <label>JSON · 64 KiB<input type="file" accept=".json,application/json" id="audit-file"></label>
  <p id="audit-error" role="alert"></p></details>
 </section>
+<script defer src="/aivisiory/assets/js/report-csv.js"></script>
 <script defer src="/aivisiory/assets/js/project-audit.js"></script>
 <?php
     }

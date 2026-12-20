@@ -28,6 +28,45 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
             # Avoid burst throttling when CI downloads the entire catalog in one session.
             last_download=0
             for lang in ['ru','ua','en']:
+                response=page.goto(f'{base}/aivisiory/analysis-workspace?project_id={p}&lang={lang}')
+                assert response.ok
+                page.locator('#audit-content dl').first.wait_for()
+                def audit_csv(mode):
+                    with page.expect_download(timeout=12000) as event:
+                        page.locator('#audit-csv').click()
+                    download=event.value
+                    assert download.suggested_filename==f'audit-{p}-{mode.lower()}.csv'
+                    raw=download.path().read_text(encoding='utf-8-sig')
+                    download.delete()
+                    assert csrf not in raw and sid not in raw
+                    rows=list(csv.reader(io.StringIO(raw),strict=True))
+                    assert rows[0]==[mode,str(p),'large.example']
+                    assert all(len(r)==3 for r in rows)
+                    return rows
+                demo=audit_csv('DEMO')
+                assert ['Domain Authority','2025-11','24'] in demo
+                assert ['Domain Authority','2026-11','30'] in demo
+                assert any('P2 · LCP' in row[1] for row in demo)
+                page.locator('details:has(#audit-file) summary').click()
+                def upload(domain):
+                    body=dict(project=str(p),domain=domain,demo=False,date='2026-10-01',days=7,
+                              market='Google "A", mobile',geo={'-test':[3,2,1]},tracked=19)
+                    page.set_input_files('#audit-file',dict(name='test.json',mimeType='application/json',
+                                        buffer=json.dumps(body).encode()))
+                upload('wrong.example')
+                page.locator('#audit-error').filter(has_text='JSON').wait_for()
+                assert page.locator('#audit-csv').is_disabled()
+                upload('large.example')
+                page.locator('#audit-source').filter(has_text='2026-10-01').wait_for()
+                imported=audit_csv('JSON')
+                assert imported[1][1]=='2026-10-01'
+                queries=next(row[1] for row in demo if row[0].startswith('SERP · '))
+                assert ['SERP · Google "A", mobile',queries,'19'] in imported
+                assert any(row[1]=="'-test" for row in imported)
+                assert not any('P2 · LCP' in row[1] or '30/100' in row[2] for row in imported)
+                page.locator('#audit-reset').click()
+                assert audit_csv('DEMO')==demo
+                print('PASS audit CSV, JSON isolation, domain refusal and reset',lang,flush=True)
                 for n in range(44,93):
                     response=page.goto(f'{base}/aivisiory/analysis-workspace?project_id={p}&lang={lang}&research={n}&market=1&depth=100')
                     assert response.ok,(n,response.status)
