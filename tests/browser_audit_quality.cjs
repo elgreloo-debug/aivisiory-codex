@@ -30,6 +30,26 @@ const assert=require('node:assert/strict');
     assert(await p.evaluate(text=>window.rows.some(row=>row.includes(text)),summary));
    };
    await coverage('4/4');
+   const checkRates=async expected=>{
+    const rendered=await p.locator('dl[data-rates] dd').allTextContents();
+    assert.deepEqual(rendered,expected);
+    await p.click('#audit-csv');
+    const exported=await p.evaluate(()=>{
+     const groups=[...document.querySelectorAll('dl[data-rates]')].map(dl=>dl.previousElementSibling.textContent);
+     return window.rows.filter(row=>groups.includes(row[0])).map(row=>row[2]);
+    });
+    assert.deepEqual(exported,expected);
+   };
+   await upload({geo:{A:[10,6,1],B:[30,4,7],C:[0,0,0]},tracked:100,top3:0,top10:15,top20:30,
+     top100:50,inOverview:4,overviews:20,referrals:5,sessions:20,submitted:80,indexed:60});
+   const fractional=lang==='en'?'13.33%':'13,33%';
+   await checkRates(['0%','15%','30%','50%','20%','20%','20%','25%','60%','10%',fractional,
+     lang==='en'?'23.33%':'23,33%','—','—']);
+   assert.equal(await p.locator('#audit-content dl').last().locator('dd').nth(1).textContent(),'75%');
+   await upload({tracked:0,top10:0,overviews:0,inOverview:0,referrals:0,sessions:0,geo:{A:[0,0,0]}});
+   await checkRates(Array(10).fill('—'));
+   await upload({sessions:10,referrals:0});
+   await checkRates([...Array(7).fill('—'),'0%']);
    await upload({clicks:0,impressions:0});
    await coverage('0/4');
    await upload({broken:0,cls:0});

@@ -85,6 +85,10 @@
         bar.style.height=(v==null?0:v*.58)+'px';
       });
     }
+    const measures=(title,fields)=>{
+      cards(title,fields);
+      content.lastElementChild.dataset.rates='true';
+    };
     cards('Google Search Console · GA4',[
       [t('Показы','Покази','Impressions'),n(d.impressions)],[t('Клики','Кліки','Clicks'),n(d.clicks)],
       ['CTR',pct(d.clicks,d.impressions)],[t('Сеансы','Сеанси','Sessions'),n(d.sessions)],
@@ -94,6 +98,8 @@
       [t('Запросы','Запити','Queries'),n(d.tracked)],...['3','10','20','100'].map(k=>['TOP '+k,n(d['top'+k])]),
       [t('Ср. позиция','Сер. позиція','Avg. position'),n(d.average)]
     ]);
+    measures(t('Доля отслеживаемых запросов','Частка відстежуваних запитів','Share of tracked queries'),
+      ['3','10','20','100'].map(k=>['TOP '+k,pct(d['top'+k],d.tracked)]));
     const geo=Object.entries(d.geo||{});
     const total=i=>geo.length?geo.reduce((sum,[,v])=>sum+v[i],0):null;
     cards('GEO · '+t('Видимость в ИИ','Видимість у ШІ','AI visibility'),[
@@ -103,20 +109,36 @@
       ['GA4 · AI referral',n(d.referrals)],['AI Overviews',n(d.overviews)],
       [t('С вашим URL','З вашим URL','With your URL'),n(d.inOverview)]
     ]);
+    measures(t('Охват в ИИ','Охоплення в ШІ','AI coverage'),[
+      [t('Доля ответов с цитатой','Частка відповідей із цитатою','Answers with citations'),pct(total(2),total(0))],
+      [t('Обзоры ИИ среди запросов','Огляди ШІ серед запитів','Queries with AI Overviews'),pct(d.overviews,d.tracked)],
+      [t('Ваш URL в обзорах ИИ','Ваш URL в оглядах ШІ','AI Overviews citing your URL'),pct(d.inOverview,d.overviews)],
+      [t('Сеансы из ИИ в GA4','Сеанси з ШІ в GA4','Share of GA4 sessions from AI'),pct(d.referrals,d.sessions)]
+    ]);
     if(geo.length)cards(t('Упоминания / ответы · цитаты','Згадки / відповіді · цитати','Mentions / answers · citations'),
       geo.map(([name,[count,mentions,quotes]])=>[name,mentions+' / '+count+' · '+quotes]));
+    if(geo.length)measures(t('Доля упоминаний и цитат по моделям','Частка згадок і цитат за моделями','Mention and citation rates by model'),
+      geo.flatMap(([name,[count,mentions,quotes]])=>[
+        [name+' · '+t('упоминания','згадки','mentions'),pct(mentions,count)],
+        [name+' · '+t('цитаты','цитати','citations'),pct(quotes,count)]
+      ]));
     cards(t('Технический аудит','Технічний аудит','Technical audit'),[
       [t('В индексе из отправленных','В індексі з надісланих','Indexed / submitted'),n(d.indexed)+' / '+n(d.submitted)],
+      [t('Доля в индексе','Частка в індексі','Index coverage'),pct(d.indexed,d.submitted)],
       ['HTTP 404 / 410',n(d.broken)],['LCP',n(d.lcp,' s')],['INP',n(d.inp,' ms')],['CLS',n(d.cls)]
     ]);
     const about=add(content,'details');
     add(about,'summary',t('Что это такое и что это даст','Що це і що це дасть','What this means and why it matters'));
-    add(about,'p',t('DA сравнивает ссылочный авторитет доменов. Рост с 24 до 30 означает шесть пунктов и 25% относительно базы. Это не фактор Google. Spam Score и Link propensity — сигналы источника, а не основания для удаления ссылок.',
-      'DA порівнює авторитет доменів. Зростання з 24 до 30 означає 6 пунктів і 25% від бази. Це не фактор Google. Spam Score і Link propensity не є підставою для видалення посилань.',
-      'DA compares domain strength. For example, 24 to 30 means six points or 25% relative growth. It is not a Google ranking factor. Spam Score and Link propensity alone do not justify removing links.'));
+    add(about,'p',t('DA сравнивает ссылочный авторитет доменов. Изменение в пунктах считается за 12 месяцев, в процентах — относительно ненулевой начальной оценки. Это не фактор Google. Spam Score и Link propensity — сигналы источника, а не основания для удаления ссылок.',
+      'DA порівнює авторитет доменів. Зміна в пунктах обчислюється за 12 місяців, у відсотках — від ненульової початкової оцінки. Це не фактор Google. Spam Score і Link propensity не є підставою для видалення посилань.',
+      'DA compares domain strength. The 12-month change is shown in points and relative to a nonzero starting score. It is not a Google ranking factor. Spam Score and Link propensity alone do not justify removing links.'));
     add(about,'p',t('SERP показывает охват отслеживаемых запросов. ТОП-10 включает ТОП-3. GEO показывает долю ответов с брендом в выборке. Сравнивайте одинаковые запросы и модели. Цитата и переход на сайт — разные события.',
       'SERP показує охоплення запитів. ТОП-10 включає ТОП-3. GEO — частка відповідей із брендом у вибірці. Порівнюйте однакові запити й моделі. Цитата і перехід різняться.',
       'SERP measures tracked search coverage. Top 10 includes top 3. GEO measures brand mentions in sampled answers. Compare the same prompts and models. Citations and visits are distinct.'));
+    add(about,'p',t(
+      'Доли по моделям считаются от числа ответов каждой модели. Общие доли учитывают все ответы вместе. Доля вашего URL в обзорах ИИ считается только среди запросов с обзором. Прочерк означает, что данных недостаточно или знаменатель равен нулю.',
+      'Частки за моделями обчислюються від кількості відповідей кожної моделі. Загальні частки враховують усі відповіді разом. Частка вашого URL в оглядах ШІ рахується лише серед запитів з оглядом. Риска означає брак даних або нульовий знаменник.',
+      'Each model uses its own answer count. Overall rates pool all answers. URL coverage uses only queries with an AI Overview. A dash means missing data or a zero denominator.'));
     const issues=[];
     if(d.broken>0)issues.push(['P1 · HTTP 404/410 × '+n(d.broken),t('Проверьте адреса. Если страница переехала, обновите ссылки и настройте 301 на эквивалент. Повторите обход, чтобы посетители попадали на рабочие страницы.',
       'Перевірте адреси. Якщо сторінка переїхала, оновіть посилання та налаштуйте 301 на аналог. Повторіть обхід для перевірки доступності.',
