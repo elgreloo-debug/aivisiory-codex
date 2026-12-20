@@ -10,7 +10,7 @@
  const page = el('target');
  const metricFormat = new Intl.NumberFormat(cfg.lang,{maximumFractionDigits:2});
  const sources = [];
- const endpoint = '/aivisiory/analysis-workspace?'+new URLSearchParams({google:1,project_id:cfg.project,lang:cfg.lang});
+ let endpoint = '/aivisiory/analysis-workspace?'+new URLSearchParams({google:1,lang:cfg.lang})+(cfg.project?'&project_id='+cfg.project:'');
  let targetId = String(cfg.page), url = cfg.url, current = 1, listVersion = 0;
  el('intro').textContent=tr(
   'Choose each Google account and grant read access. Only your resource choices are saved. Reloading ends access in this tab.',
@@ -43,11 +43,12 @@
   return err.status || err.message===mismatch ? err.message : tr('Request failed. Check your connection.','Ошибка запроса. Проверьте соединение.','Помилка запиту. Перевірте з’єднання.');
  }
  async function check(id) {
-  const data=await request(endpoint+'&check=1&url_id='+encodeURIComponent(id),{headers:{'X-Report-Session':cfg.csrf}});
-  if(data.host!==cfg.host || data.url!==url) throw Error(mismatch);
+  const data=await request(endpoint+'&check=1&url_id='+encodeURIComponent(id==='live'?'0':id),{headers:{'X-Report-Session':cfg.csrf}});
+  if(data.host!==cfg.host || (id!=='0' && id!=='live' && data.url!==url)) throw Error(mismatch);
  }
  function options(rows) {
   page.replaceChildren(new Option(all,'0'));
+  if(targetId==='live') {const found=rows.find(item=>item.url===url);if(found) targetId=String(found.id);}
   if(url && !rows.some(item=>String(item.id)===targetId)) page.add(new Option(url,targetId));
   for(const row of rows) page.add(new Option(row.url,row.id));
   page.value=targetId;
@@ -72,45 +73,317 @@
   targetId=page.value;
   url=targetId==='0'?'':page.selectedOptions[0].textContent;
   el('scope').textContent=url||'';
-  history.replaceState(null,'',endpoint+'&url_id='+targetId);
+  el('direct-url').value=url;
+  history.replaceState(null,'',endpoint+(targetId==='live'?'':'&url_id='+targetId));
   for(const s of sources) s.refresh();
  };
  const within=(host,base)=>host===base||host.endsWith('.'+base);
- function covers(site) {
-  const host=url?new URL(url).hostname:cfg.host;
+ function covers(site,selected=url) {
+  const host=cfg.host;
   if(site.startsWith('sc-domain:')) return within(host,site.slice(10));
   if(!site.startsWith('https://')) return false;
   try {
-   return within(new URL(site).hostname,cfg.host) && (!url||url.startsWith(site));
+   return new URL(site).hostname===cfg.host && (!selected||selected.startsWith(site));
   } catch { return false; }
  }
  const exact=(fieldName,value)=>({filter:{fieldName,stringFilter:{matchType:'EXACT',value,caseSensitive:true}}});
- function query(ga,key,days) {
+ const periodsAvailable=[0,28,90,365];
+ const duration=(ga,n)=>n?n+tr(' days',' дней',' днів'):ga?
+  tr('All history','Вся история','Уся історія'):tr('16 months','16 месяцев','16 місяців');
+ const gaNames=['sessions','activeUsers','newUsers','totalUsers','screenPageViews','engagedSessions','averageSessionDuration','eventCount','keyEvents','totalRevenue'];
+ const gaLabels=[
+  tr('Sessions','Сеансы','Сеанси'),tr('Active users','Активные пользователи','Активні користувачі'),
+  tr('New users','Новые пользователи','Нові користувачі'),tr('Total users','Все пользователи','Усі користувачі'),
+  tr('Views','Просмотры','Перегляди'),tr('Engaged sessions','Сеансы с взаимодействием','Сеанси із взаємодією'),
+  tr('Avg. session (s)','Средний сеанс, с','Середній сеанс, с'),tr('Events','События','Події'),
+  tr('Key events','Ключевые события','Ключові події'),tr('Revenue','Доход','Дохід')
+ ];
+ const gscLabels=[tr('Clicks','Клики','Кліки'),tr('Impressions','Показы','Покази'),'CTR (%)',tr('Average position','Средняя позиция','Середня позиція')];
+ function exportJson(filename,data) {
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+  a.download=cfg.host+'-'+filename+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+ }
+ function details(parent,ga,path,base,api,valid,summary,metadata) {
+  const groups=ga?{
+   sessionSourceMedium:tr('Source / medium','Источник / канал','Джерело / канал'),
+   sessionDefaultChannelGroup:tr('Channels','Группы каналов','Групи каналів'),
+   sessionCampaignName:tr('Campaigns','Кампании','Кампанії'),
+   eventName:tr('Events','События','Події'),city:tr('Cities','Города','Міста'),
+   browser:tr('Browsers','Браузеры','Браузери'),operatingSystem:'OS'
+  }:{query:tr('Search queries','Поисковые запросы','Пошукові запити')};
+  groups.date=tr('Days','По дням','За днями');
+  groups.country=tr('Countries','Страны','Країни');
+  groups[ga?'deviceCategory':'device']=tr('Devices','Устройства','Пристрої');
+  const select=add(parent,'select');
+  select.setAttribute('aria-label',tr('Breakdown','Детализация','Деталізація'));
+  select.add(new Option(tr('Breakdown','Детализация','Деталізація'),''));
+  for(const [id,title] of Object.entries(groups)) select.add(new Option(title,id));
+  const box=add(parent,'div');
+  const data={site:cfg.host,url,range:ga?base.dateRanges[0]:[base.startDate,base.endDate],
+   metrics:ga?base.metrics.map(m=>m.name):['clicks','impressions','ctrPercent','position'],summary,metadata,groups:{}};
+  button(parent,tr('Export loaded data','Скачать загруженные данные','Завантажити отримані дані')+' · JSON',()=>exportJson(ga?'GA4':'GSC',data));
+  const cache=new Map();
+  data.groupMetrics={};
+  function display() {
+   box.replaceChildren();
+   const dimension=select.value;
+   if(!dimension||!valid()) return;
+   if(!cache.has(dimension)) {
+    const rows=data.groups[dimension]=[];
+    cache.set(dimension,{rows,more:true,start:0,error:'',busy:false});
+    load(dimension);return;
+   }
+   const state=cache.get(dimension);
+   const rows=state.rows;
+   const text=state.error||(state.busy?tr('Loading…','Загрузка…','Завантаження…'):
+    rows.length?tr('Rows','Строк','Рядків')+' · '+rows.length:tr('No data','Нет данных','Немає даних'));
+   add(box,'p',text).setAttribute('role','status');
+   if(rows.length) {
+    const table=add(add(box,'div','','page-scroll'),'table');
+    const head=add(add(table,'thead'),'tr');
+    for(const title of [groups[dimension],...(ga?gaLabels:gscLabels).slice(0,rows[0].length-1)]) add(head,'th',title);
+    const body=add(table,'tbody');
+    for(const row of rows.slice(state.start,state.start+20)){
+     const line=add(body,'tr');
+     row.forEach((value,i)=>add(line,'td',i?metricFormat.format(value):value));
+    }
+   }
+   const controls=add(box,'div','','line');
+   if(state.start) button(controls,'←',()=>{state.start-=20;display();});
+   if(state.start+20<rows.length) button(controls,'→',()=>{state.start+=20;display();});
+   if(!state.busy&&state.more) button(controls,tr('Load more','Загрузить ещё','Завантажити ще'),()=>load(dimension));
+  }
+  async function load(dimension) {
+   const state=cache.get(dimension);
+   const size=ga?10000:25000;
+   state.busy=true;state.error='';display();
+   try {
+    const body={...base,...(ga?{dimensions:[{name:dimension}],limit:String(size),offset:String(state.rows.length),
+     orderBys:dimension==='date'?[{dimension:{dimensionName:dimension}}]:[{metric:{metricName:'sessions'},desc:true},{dimension:{dimensionName:dimension}}]}:
+     {dimensions:[dimension],rowLimit:size,startRow:state.rows.length})};
+    await check(targetId);if(!valid()) return;
+    const result=await api(path,body);
+    if(!valid()) return;
+    await check(targetId);if(!valid()) return;
+    data.groupMetrics[dimension]=ga?body.metrics.map(m=>m.name):data.metrics;
+    const rows=result.rows||[];
+    const values=rows.map(r=>{
+     const label=ga?r.dimensionValues?.[0]?.value:r.keys?.[0];
+     const metrics=pageMetrics(ga,r);
+     if(label==null||!metrics) throw Error();
+     return [label,...metrics];
+    });
+    for(const row of values) state.rows.push(row);
+    state.more=rows.length===size&&(!ga||Number(result.rowCount)>state.rows.length);
+   } catch(err) {state.error=failure(err);}
+   state.busy=false;
+   if(valid()) display();
+  }
+  select.onchange=display;
+  if(url){select.selectedIndex=1;display();}
+ }
+ function query(ga,key,days,selected=url) {
+  if(selected&&!validPage(selected)) throw Error(mismatch);
   if(ga) {
    if(!/^properties\/[1-9]\d*$/.test(key)) throw Error(mismatch);
-   const path=url?new URL(url):null;
+   const path=selected?new URL(selected):null;
    const filters=path?[exact('hostName',path.hostname),exact('pagePathPlusQueryString',path.pathname+path.search)]:
-    [{filter:{fieldName:'hostName',stringFilter:{matchType:'FULL_REGEXP',value:'(.+\\.)?'+cfg.host.replaceAll('.','\\.'),caseSensitive:false}}}];
+    [exact('hostName',cfg.host)];
    return ['https://analyticsdata.googleapis.com/v1beta/'+key+':runReport',{
-    dateRanges:[{startDate:days+'daysAgo',endDate:'yesterday'}],
-    metrics:[{name:'sessions'},{name:'activeUsers'}],
+    dateRanges:[{startDate:days?days+'daysAgo':'2015-08-14',endDate:'yesterday'}],
+    metrics:gaNames.map(name=>({name})),
     dimensionFilter:path?{andGroup:{expressions:filters}}:filters[0]
    }];
   }
-  if(!covers(key)) throw Error(mismatch);
+  if(!covers(key,selected)) throw Error(mismatch);
   const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date());
   const day=n=>new Date(Date.parse(today+'T00:00:00Z')-86400000*n).toISOString().slice(0,10);
-  const filter=url?{operator:'equals',expression:url}:
-   {operator:'includingRegex',expression:'^https?://([^/]+\\.)?'+cfg.host.replaceAll('.','\\.')+'/'};
+  const oldest=new Date(today+'T00:00:00Z');
+  oldest.setUTCMonth(oldest.getUTCMonth()-16);
+  const filter=selected?{operator:'equals',expression:selected}:
+   {operator:'includingRegex',expression:'^https://'+cfg.host.replaceAll('.','\\.')+'/'};
   return ['https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(key)+'/searchAnalytics/query',{
-   startDate:day(days),endDate:day(1),type:'web',dataState:'all',
+   startDate:days?day(days):oldest.toISOString().slice(0,10),endDate:day(1),type:'web',dataState:'all',
    dimensionFilterGroups:[{filters:[{dimension:'page',...filter}]}]
   }];
  }
+ const panel=el('google-pages');
+ add(panel,'h2',tr('Pages for analysis','Страницы для анализа','Сторінки для аналізу')+' · '+cfg.host);
+ const info=add(panel,'p');
+ const rowsBySource={};
+ const filter=add(panel,'input');
+ filter.type='search';
+ filter.placeholder=tr('Filter loaded pages','Поиск по загруженным страницам','Пошук серед завантажених сторінок');
+ filter.setAttribute('aria-label',filter.placeholder);
+ const wrap=add(panel,'div','','page-scroll');
+ const table=add(wrap,'table');
+ const footer=add(panel,'div','','line');
+ let offset=0;
+ const chunk=25;
+ const savedPages=new Set();
+ filter.oninput=()=>{offset=0;paint();};
+ function validPage(raw) {
+  if(typeof raw!=='string'||raw.length>2048||/[\s\\#\u0000-\u001f]/.test(raw)) return false;
+  if(!raw.startsWith('https://'+cfg.host+'/')) return false;
+  try {return new URL(raw).hostname===cfg.host;} catch {return false;}
+ }
+ el('direct').onsubmit=e=>{
+  e.preventDefault();
+  const raw=el('direct-url').value.trim();
+  if(!validPage(raw)){
+   el('scope').textContent=tr('Expected URL on ','Нужен URL на домене ','Потрібен URL на домені ')+cfg.host;
+   return;
+  }
+  drill(raw);
+ };
+ function drill(raw) {
+  if(!validPage(raw)) return;
+  const old=page.querySelector('[value="live"]');
+  if(old) old.remove();
+  const existing=[...page.options].find(opt=>opt.textContent===raw);
+  if(!existing) page.add(new Option(raw,'live'));
+  page.value=existing?.value||'live';
+  page.onchange();
+  el('scope').scrollIntoView({block:'start'});
+ }
+ async function savePage(raw,b) {
+  if(!validPage(raw)) return;
+  b.disabled=true;
+  try {
+   await request(endpoint,{method:'POST',body:new URLSearchParams({csrf:cfg.csrf,page_url:raw})});
+   savedPages.add(raw);
+   await list(1);
+   paint();
+  } catch(e) {b.textContent=failure(e); b.disabled=false;}
+ }
+ function paint() {
+  const merged=new Map();
+  for(const [name,state] of Object.entries(rowsBySource)) {
+   for(const [raw,values] of state.rows) {
+    if(!merged.has(raw)) merged.set(raw,{});
+    merged.get(raw)[name]=values;
+   }
+  }
+  const entries=[...merged].filter(([raw])=>raw.toLowerCase().includes(filter.value.toLowerCase()));
+  table.replaceChildren(); footer.replaceChildren();
+  const states=Object.values(rowsBySource);
+  info.textContent=states.length?states.map(s=>s.label+' · '+s.message).join('   |   '):
+    tr('Connect a source and select a property above.','Подключите источник и выберите ресурс выше.','Підключіть джерело та виберіть ресурс вище.');
+  table.hidden=filter.hidden=!merged.size;
+  if(entries.length) {
+   const head=add(add(table,'thead'),'tr');
+   for(const title of ['URL',tr('Clicks','Клики','Кліки'),tr('Impressions','Показы','Покази'),'CTR %',tr('Position','Позиция','Позиція'),tr('Sessions','Сеансы','Сеанси'),tr('Active users','Активные пользователи','Активні користувачі'),tr('Project','Проект','Проєкт')]) add(head,'th',title);
+   const body=add(table,'tbody');
+   offset=Math.min(offset,Math.floor((entries.length-1)/chunk)*chunk);
+   for(const [raw,m] of entries.slice(offset,offset+chunk)) {
+    const row=add(body,'tr');
+    button(add(row,'td'),raw,()=>drill(raw),'page-link');
+    for(const v of [...(m.gsc||Array(4)),...(m.ga4?.slice(0,2)||Array(2))]) add(row,'td',v==null?'—':metricFormat.format(v));
+    const cell=add(row,'td');
+    if(savedPages.has(raw)) cell.textContent=tr('Saved','Сохранено','Збережено');
+    else button(cell,tr('Save URL','Сохранить URL','Зберегти URL'),e=>savePage(raw,e.currentTarget));
+   }
+   if(offset) button(footer,'←',()=>{offset-=chunk;paint();});
+   add(footer,'span',(offset+1)+'–'+Math.min(entries.length,offset+chunk)+' / '+entries.length);
+   if(offset+chunk<entries.length) button(footer,'→',()=>{offset+=chunk;paint();});
+  } else if(merged.size) add(footer,'span',tr('No matches','Совпадений нет','Збігів немає'));
+  if(entries.length) button(footer,tr('Export pages','Скачать страницы','Завантажити сторінки')+' · JSON',()=>exportJson('pages',{
+   domain:cfg.host,sources:states.map(s=>({period:s.label,metrics:s.metrics,more:!!s.more})),pages:Object.fromEntries(entries)
+  }));
+  for(const s of states) if(s.more) button(footer,tr('Load more ','Загрузить ещё ','Завантажити ще ')+s.label,s.more);
+ }
+ function pageMetrics(ga,row) {
+  const vals=ga?row.metricValues?.map(m=>m.value):[row.clicks,row.impressions,row.ctr*100,row.position];
+  if(!vals||(ga?![2,10].includes(vals.length):vals.length!==4)||vals.some(v=>v==null||!Number.isFinite(Number(v)))) return null;
+  return vals;
+ }
+ function loadPages(name,key,days,api) {
+  const ga=name==='ga4';
+  const state=rowsBySource[name]={metrics:ga?gaNames:['clicks','impressions','ctrPercent','position'],label:name.toUpperCase()+' · '+duration(ga,days),rows:new Map()};
+  const size=ga?10000:25000;
+  let start=0;
+  async function next() {
+   state.more=null;state.message=tr('Loading…','Загрузка…','Завантаження…');paint();
+   try {
+    const [path,body]=query(ga,key,days,'');
+    Object.assign(body,ga?{dimensions:[{name:'hostName'},{name:'pagePathPlusQueryString'}],
+     limit:String(size),offset:String(start),orderBys:[{metric:{metricName:'sessions'},desc:true},{dimension:{dimensionName:'pagePathPlusQueryString'}}]}:
+     {dimensions:['page'],rowLimit:size,startRow:start});
+    await check('0');
+    if(rowsBySource[name]!==state) return;
+    const data=await api(path,body);
+    await check('0');
+    if(rowsBySource[name]!==state) return;
+    if(ga) state.metrics=body.metrics.map(m=>m.name);
+    const rows=data.rows||[];
+    for(const row of rows) {
+     const dims=row.dimensionValues;
+     if(ga && (dims?.[0]?.value!==cfg.host || !dims[1]?.value?.startsWith('/'))) continue;
+     const raw=ga?'https://'+cfg.host+dims[1].value:row.keys?.[0];
+     const values=pageMetrics(ga,row);
+     if(validPage(raw)&&values) state.rows.set(raw,values);
+    }
+    start+=rows.length;
+    if(rows.length===size && (!ga||Number(data.rowCount)>start)) state.more=next;
+    state.message=state.rows.size?state.rows.size+' URL':tr('No pages for this host','Нет страниц этого домена','Немає сторінок цього домену');
+   } catch(e) {
+    if(rowsBySource[name]!==state) return;
+    state.message=failure(e);
+    if(e.status===401||e.status===403) state.rows.clear();
+   }
+   paint();
+  }
+  next();
+ }
+ paint();
+ const setup=el('setup');
+ const domain=el('domain');
+
+ const confirm=el('open-project');
+ const setupMessage=el('setup-status');
+ const pending=new Map();
+ function showProject() {
+  setup.hidden=!!cfg.project;
+  el('saved-pages').hidden=panel.hidden=!cfg.project;
+  if(!cfg.project) return;
+  el('direct-url').value=url;
+  el('direct-url').placeholder='https://'+cfg.host+'/';
+  el('heading').textContent=cfg.host;
+  document.title=cfg.host+' · Google · AIVisiory';
+  el('workspace').href='/aivisiory/analysis-workspace?project_id='+cfg.project+'&lang='+cfg.lang;
+  panel.querySelector('h2').textContent=tr('Pages for analysis','Страницы для анализа','Сторінки для аналізу')+' · '+cfg.host;
+  options([]);list(1);
+ }
+ function propose(host,origin,apply) {
+  pending.set(origin,apply);
+  domain.value=host;
+  setupMessage.textContent=tr('Confirm the domain above to load reports.','Подтвердите домен для загрузки отчётов.','Підтвердьте домен для завантаження звітів.');
+  setup.scrollIntoView({block:'nearest'});
+ }
+ setup.onsubmit=async e=>{
+  e.preventDefault();
+  const host=domain.value.trim().toLowerCase();
+  if(!/^[a-z0-9.-]+\.[a-z]+$/.test(host)){setupMessage.textContent=mismatch;return;}
+  confirm.disabled=true;
+  try {
+   const result=await request(endpoint,{method:'POST',body:new URLSearchParams({csrf:cfg.csrf,domain:host})});
+   Object.assign(cfg,result);
+   endpoint+='&project_id='+cfg.project;
+   history.replaceState(null,'',endpoint);
+   showProject();
+   for(const s of sources) s.bind();
+   for(const apply of pending.values()) apply();
+   pending.clear();
+  } catch(err) {
+   setupMessage.textContent=failure(err);
+  } finally {confirm.disabled=false;}
+ };
  function source(name) {
   const ga=name==='ga4', root=el(name);
   const scope='https://www.googleapis.com/auth/'+(ga?'analytics':'webmasters')+'.readonly';
-  let token='', saved=cfg.choices[name]||'', key='', days=28, sequence=0, timer, generation=0;
+  let token='', saved=cfg.choices[name]||'', key='', days=0, sequence=0, timer, generation=0;
   const selection=add(root,'p');
   const actions=add(root,'div','','line');
   const connect=button(actions,tr('Connect via Google','Подключить через Google','Підключити через Google'),authorize,'');
@@ -119,12 +392,84 @@
   const chooser=add(root,'select');
   const placeholder=ga?tr('Choose GA4 property','Выбрать ресурс GA4','Вибрати ресурс GA4'):tr('Choose GSC site','Выбрать сайт GSC','Вибрати сайт GSC');
   chooser.setAttribute('aria-label',placeholder);
-  chooser.onchange=()=>{if(chooser.value) save(chooser.value);};
+  const hosts=ga?add(root,'select'):null;
+  const hostHint=tr('Select domain in GA4','Выберите домен в GA4','Виберіть домен у GA4');
+  if(ga) {hosts.hidden=true;hosts.id='ga4-domain';hosts.setAttribute('aria-label',hostHint);}
+  let lookup=0;
+  function choose(value,host) {
+   const active=generation;
+   const apply=()=>{
+    if(active!==generation || !token || chooser.value!==value) return;
+    if(ga?host!==cfg.host:!covers(value)){
+     status.textContent=mismatch;
+     if(ga) hosts.value=''; else chooser.value='';
+     return;
+    }
+    save(value);
+   };
+   if(cfg.project) return apply();
+   propose(host,name,apply);
+   status.textContent=tr('Confirm domain above','Подтвердите домен выше','Підтвердьте домен вище');
+  }
+  chooser.onchange=async()=>{
+   const value=chooser.value;
+   if(!value) return;
+   pending.delete(name);
+   sequence++; output.replaceChildren(); key='';
+   delete rowsBySource[name];paint();render();
+   if(!ga) {
+    const host=value.startsWith('sc-domain:')?value.slice(10):new URL(value).hostname;
+    choose(value,host);return;
+   }
+   const active=++lookup;
+   hosts.hidden=true;
+   hosts.replaceChildren();
+   if(!/^properties\/[1-9]\d*$/.test(value)) return;
+   status.textContent=tr('Looking up domains…','Получаем домены…','Отримуємо домени…');
+   try {
+    const domains=new Set();
+    const collect=host=>{
+     if(typeof host==='string' && /^[a-z0-9.-]+\.[a-z]+$/i.test(host)) domains.add(host.toLowerCase());
+    };
+    let start=0;
+    do {
+     const data=await api('https://analyticsdata.googleapis.com/v1beta/'+value+':runReport',{
+      dateRanges:[{startDate:'90daysAgo',endDate:'yesterday'}],dimensions:[{name:'hostName'}],
+      metrics:[{name:'sessions'}],limit:'10000',offset:String(start),orderBys:[{dimension:{dimensionName:'hostName'}}]
+     });
+     if(active!==lookup) return;
+     for(const r of data.rows||[]) collect(r.dimensionValues?.[0]?.value);
+     start+=data.rows?.length||0;
+     if(!data.rows?.length||start>=Number(data.rowCount||0)) break;
+    } while(true);
+    // An inactive site can still have an explicit web stream in the Admin API.
+    if(!domains.size || (cfg.host&&!domains.has(cfg.host))) {
+     try {
+      let next='';
+      do {
+       const data=await api('https://analyticsadmin.googleapis.com/v1beta/'+value+'/dataStreams?pageSize=200&pageToken='+encodeURIComponent(next));
+       if(active!==lookup) return;
+       for(const s of data.dataStreams||[]) {
+        try {collect(new URL(s.webStreamData?.defaultUri).hostname);} catch {}
+       }
+       next=data.nextPageToken;
+      } while(next);
+     } catch(err){if(!domains.size) throw err;}
+    }
+    if(active!==lookup) return;
+    const blank=new Option(hostHint,'');blank.disabled=true;
+    hosts.add(blank);
+    for(const host of [...domains].sort()) hosts.add(new Option(host,host));
+    hosts.value='';hosts.hidden=false;
+    hosts.onchange=()=>{if(hosts.value) choose(value,hosts.value);};
+    updateSites();
+   } catch(err){if(active===lookup){status.textContent=failure(err);chooser.value='';}}
+  };
   const status=add(root,'div');
   status.setAttribute('role','status');
   const output=add(root,'div');
   const periods=add(root,'div','','line');
-  for(const n of [28,90]) button(periods,n+tr(' days',' дней',' днів'),()=>{days=n;refresh();});
+  for(const n of periodsAvailable) button(periods,duration(ga,n),()=>{days=n;refresh(true);});
   function render() {
    selection.textContent=saved?(token&&key?chooser.selectedOptions[0].textContent:tr('Saved','Сохранено','Збережено')+' · '+saved):'';
    connect.hidden=!!token;
@@ -132,9 +477,13 @@
    chooser.hidden=!token||!chooser.options.length;
    forget.hidden=!token&&!saved;
    periods.hidden=!key;
-   for(const [i,b] of [...periods.children].entries()) b.setAttribute('aria-pressed',String(days===[28,90][i]));
+   for(const [i,b] of [...periods.children].entries()) b.setAttribute('aria-pressed',String(days===periodsAvailable[i]));
   }
   function clear() {
+   pending.delete(name);
+   lookup++;
+   if(ga){hosts.hidden=true;hosts.replaceChildren();}
+   delete rowsBySource[name];paint();
    clearTimeout(timer);
    generation++; sequence++; token='';key='';
    output.replaceChildren(); chooser.replaceChildren(); status.textContent='';
@@ -164,11 +513,21 @@
     }).requestAccessToken();
    } catch {failed();}
   }
-  const api=(path,body)=>request(path,{
+  const send=(path,body)=>request(path,{
    method:body?'POST':'GET',credentials:'omit',redirect:'error',
    headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},
    body:JSON.stringify(body)
   });
+  async function api(path,body) {
+   const active=generation;
+   try {return await send(path,body);}
+   catch(err) {
+    // Some GA4 combinations are unavailable. Keep the same property, dates and filters.
+    if(!ga||err.status!==400||body?.metrics?.length!==gaNames.length||active!==generation||!token) throw err;
+    body.metrics=body.metrics.slice(0,2);
+    return send(path,body);
+   }
+  }
   async function load(active) {
    status.textContent=tr('Loading…','Загрузка…','Завантаження…');
    try {
@@ -198,12 +557,20 @@
    } catch(e) {if(active===generation){clear();status.textContent=failure(e);}}
   }
   function updateSites() {
+   if(ga && !hosts.hidden) {
+    for(const opt of hosts.options) opt.disabled=!opt.value || (!!cfg.host && opt.value!==cfg.host);
+    if(!key) status.textContent=[...hosts.options].some(opt=>!opt.disabled)?hostHint:mismatch;
+    return;
+   }
+   if(!cfg.project) return;
    if(!ga) for(const opt of chooser.options) opt.disabled=!opt.value||!covers(opt.value);
    if(!key && chooser.options.length>1) status.textContent=[...chooser.options].some(opt=>!opt.disabled)?placeholder:mismatch;
   }
   async function save(value) {
+   if(!cfg.project){clear();return;}
    const active=generation;
    sequence++; output.replaceChildren();
+   if(ga) hosts.disabled=true;
    switchUser.disabled=forget.disabled=chooser.disabled=connect.disabled=true;
    periods.hidden=true;
    try {
@@ -211,20 +578,22 @@
     saved=value;
     if(!value) {clear();return;}
     if(active!==generation) return;
-    key=value;chooser.disabled=false;refresh();
+    key=value;chooser.disabled=false;refresh(true);
    } catch(e) {
     chooser.value=key;
     status.textContent=failure(e);
    } finally {
+    if(ga) hosts.disabled=false;
     switchUser.disabled=forget.disabled=chooser.disabled=connect.disabled=false;
     render();
    }
   }
-  async function refresh() {
+  async function refresh(reloadPages=false) {
    const version=++sequence;
    output.replaceChildren();
    updateSites(); render();
    if(!token||!key||chooser.disabled) return;
+   if(reloadPages) loadPages(name,key,days,api);
    status.textContent=tr('Loading…','Загрузка…','Завантаження…');
    try {
     const [path,body]=query(ga,key,days);
@@ -239,15 +608,20 @@
      status.textContent=tr('No data.','Нет данных.','Немає даних.')+(days===28?tr(' Try 90 days.',' Попробуйте 90 дней.',' Спробуйте 90 днів.'):'');
      return;
     }
-    const values=ga?row.metricValues.map(m=>m.value):[row.clicks,row.impressions,row.ctr*100,row.position];
-    const labels=ga?[tr('Sessions','Сеансы','Сеанси'),tr('Active users','Активные пользователи','Активні користувачі')]:
-     [tr('Clicks','Клики','Кліки'),tr('Impressions','Показы','Покази'),'CTR (%)',tr('Average position','Средняя позиция','Середня позиція')];
-    if(labels.some((_,i)=>values[i]==null||!Number.isFinite(Number(values[i])))) throw Error();
-    status.textContent=tr('Report received','Отчёт получен','Звіт отримано')+' · '+(ga?days+tr(' days through yesterday',' дней по вчера',' днів до вчора включно'):body.startDate+' — '+body.endDate+' PT');
+    const values=pageMetrics(ga,row);
+    const labels=ga?gaLabels.slice(0,values?.length):gscLabels;
+    if(ga && labels.length===10 && result.metadata?.currencyCode) labels[9]+=' · '+result.metadata.currencyCode;
+    if(!values) throw Error();
+    status.textContent=tr('Report received','Отчёт получен','Звіт отримано')+' · '+(ga?duration(ga,days)+tr(' through yesterday',' по вчера',' до вчора включно'):body.startDate+' — '+body.endDate+' PT');
+    if(ga&&values.length===2) add(output,'small',tr('Only basic metrics available.','Google принял только базовые показатели.','Google прийняв лише базові показники.'));
+    if(ga&&(result.metadata?.subjectToThresholding||result.metadata?.samplingMetadatas?.length||result.metadata?.dataLossFromOtherRow)){
+     add(output,'small',tr('Google may limit or sample this report.','В отчёте возможны пороговые значения, группировка или выборка Google.','Google може обмежувати чи групувати цей звіт.'));
+    }
     const dl=add(output,'dl');
     labels.forEach((label,i)=>{
      const box=add(dl,'div'); add(box,'dt',label); add(box,'dd',metricFormat.format(values[i]));
     });
+    details(output,ga,path,body,api,()=>version===sequence,values,result.metadata);
    } catch(e) {
     if(version!==sequence) return;
     if(e.status===401) clear();
@@ -255,13 +629,17 @@
    }
   }
   render();
-  sources.push({refresh,clear});
+  sources.push({refresh,clear,bind(){
+   saved=cfg.choices[name]||'';
+   if(!pending.has(name)) chooser.value='';
+   render();updateSites();
+  }});
  }
- options([]);list(1);source('gsc');source('ga4');
+ showProject();source('gsc');source('ga4');
  const endSession=()=>sources.forEach(s=>s.clear());
  window.addEventListener('pagehide',endSession);
  document.addEventListener('visibilitychange',async()=>{
-  if(document.hidden) return;
+  if(document.hidden||!cfg.project) return;
   const id=targetId;
   try { await check(id); }
   catch(e) {

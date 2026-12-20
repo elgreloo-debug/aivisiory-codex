@@ -24,13 +24,34 @@ final class ProjectReports
         return '<button type="submit" class="secondary" name="connect_google" value="1">'.$text.'</button>';
     }
 
+    public static function matches(string $url, string $host): bool
+    {
+        return str_starts_with($url,'https://'.$host.'/') && UrlIntake::normalize($url,$host)===$url;
+    }
+
+    public static function pages(\PDO $db, int $tenant, int $project, string $host, int $page, string $term): array
+    {
+        if ($page<1 || $page>100000 || strlen($term)>800) throw new \InvalidArgumentException();
+        $where=' FROM project_urls WHERE tenant_id=? AND project_id=? AND url LIKE ? AND LOCATE(?,url)>0';
+        $args=[$tenant,$project,'https://'.$host.'/%',$term];
+        $count=$db->prepare('SELECT COUNT(*)'.$where);
+        $count->execute($args);
+        $total=(int)$count->fetchColumn();
+        $pages=max(1,(int)ceil($total/20));
+        $page=min($page,$pages);
+        $q=$db->prepare('SELECT id,url'.$where.' ORDER BY id DESC LIMIT 20 OFFSET '.(($page-1)*20));
+        $q->execute($args);
+        $items=array_values(array_filter($q->fetchAll(\PDO::FETCH_ASSOC),static fn($row)=>self::matches($row['url'],$host)));
+        return compact('items','page','pages','total');
+    }
+
     public static function target(\PDO $db, int $tenant, int $project, string $host, int $page): string
     {
         if (!$page) return '';
         $q = $db->prepare('SELECT url FROM project_urls WHERE tenant_id=? AND project_id=? AND id=?');
         $q->execute([$tenant,$project,$page]);
         $url = $q->fetchColumn();
-        if (!$url || UrlIntake::normalize($url,$host) !== $url) throw new \RuntimeException('FORBIDDEN');
+        if (!$url || !self::matches($url,$host)) throw new \RuntimeException('FORBIDDEN');
         return $url;
     }
 
@@ -52,7 +73,7 @@ final class ProjectReports
                 $domain = substr($key,10);
                 if (!filter_var($domain,FILTER_VALIDATE_DOMAIN,FILTER_FLAG_HOSTNAME)
                     || !str_contains($domain,'.') || !str_ends_with('.'.$host,'.'.$domain)) throw new \InvalidArgumentException();
-            } elseif (UrlIntake::normalize($key,$host) !== $key) {
+            } elseif (!self::matches($key,$host)) {
                 throw new \InvalidArgumentException();
             }
         }

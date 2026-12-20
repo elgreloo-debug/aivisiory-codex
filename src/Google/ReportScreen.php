@@ -2,12 +2,13 @@
 declare(strict_types=1);
 use AIVisiory\Google\ProjectReports;
 use AIVisiory\Security\{Security,SessionGuard};
-use AIVisiory\LocalAnalysis\{LocalReportStore,WorkspaceText};
+use AIVisiory\LocalAnalysis\WorkspaceText;
 use AIVisiory\Dashboard\ProjectRepository;
 require_once __DIR__.'/ProjectReports.php';
+require_once __DIR__.'/../Dashboard/ProjectCreator.php';
 require_once __DIR__.'/../SessionGuard.php';
 require_once __DIR__.'/../Dashboard/ProjectRepository.php';
-require_once __DIR__.'/../LocalAnalysis/LocalReportStore.php';
+require_once __DIR__.'/../Dashboard/UrlIntake.php';
 require_once __DIR__.'/../LocalAnalysis/WorkspaceText.php';
 
 header('Cache-Control: private, no-store');
@@ -19,37 +20,68 @@ try {
     $user=$_SESSION['user_id'];
     $project=filter_var($_GET['project_id']??0,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
     $client=ProjectReports::client();
-    if (!$client || !$project || !($active=ProjectRepository::activeProject($db,$tenant,$user,$project))) {
-        throw new RuntimeException('FORBIDDEN');
-    }
-    $host=$active['hostname'];
-    $lang=WorkspaceText::locale($_GET['lang']??'en');
-    $csrf=Security::csrfToken();
-    if ($_SERVER['REQUEST_METHOD']==='POST') {
-        Security::requireCsrf($_POST['csrf']??null);
-        if (!is_string($_POST['source']??null) || !is_string($_POST['key']??null)) throw new InvalidArgumentException();
-        ProjectReports::save($db,$tenant,$project,$user,$host,$_POST['source'],$_POST['key']);
-        http_response_code(204); exit;
-    }
-    $number=static function(string $key,int $default):int {
-        $value=filter_var($_GET[$key]??$default,FILTER_VALIDATE_INT,['options'=>['min_range'=>0]]);
-        if ($value===false) throw new InvalidArgumentException();
-        return $value;
-    };
-    $page=$number('url_id',0);
-    $url=ProjectReports::target($db,$tenant,$project,$host,$page);
-    $choices=ProjectReports::choices($db,$tenant,$project,$user);
-    $config=compact('client','host','project','lang','csrf','page','url','choices');
-    if (isset($_GET['list'])) {
-        if (!is_string($_GET['q']??'')) throw new InvalidArgumentException();
-        $rows=LocalReportStore::page($db,$tenant,$user,$project,'urls',$number('page',1),$_GET['q']??'');
-        header('Content-Type: application/json');
-        echo json_encode($rows,JSON_THROW_ON_ERROR); exit;
-    }
-    if (isset($_GET['check'])) {
-        Security::requireCsrf($_SERVER['HTTP_X_REPORT_SESSION']??null);
-        header('Content-Type: application/json');
-        echo json_encode(['url'=>$url,'host'=>$host],JSON_THROW_ON_ERROR); exit;
+    if (!isset($_GET['project_id']) && $client) {
+        $lang=WorkspaceText::locale($_GET['lang']??'en');
+        $csrf=Security::csrfToken();
+        if ($_SERVER['REQUEST_METHOD']==='POST') {
+            Security::requireCsrf($_POST['csrf']??null);
+            if (!is_string($_POST['domain']??null)) throw new InvalidArgumentException();
+            $host=\AIVisiory\Dashboard\ProjectCreator::normalizeHost($_POST['domain']);
+            $q=$db->prepare('SELECT id FROM projects WHERE tenant_id=? AND hostname=?');
+            $q->execute([$tenant,$host]);
+            $project=(int)$q->fetchColumn();
+            if (!$project) {
+                $project=\AIVisiory\Dashboard\ProjectCreator::create($db,$tenant,$user,$host);
+            }
+            if (!ProjectRepository::activeProject($db,$tenant,$user,$project)) throw new RuntimeException('FORBIDDEN');
+            header('Content-Type: application/json');
+            echo json_encode(['project'=>$project,'host'=>$host,'choices'=>ProjectReports::choices($db,$tenant,$project,$user)],JSON_THROW_ON_ERROR);
+            exit;
+        }
+        $project=$page=0;
+        $url=$host='';
+        $choices=[];
+        $config=compact('client','host','project','lang','csrf','page','url','choices');
+    } else {
+        if (!$client || !$project || !($active=ProjectRepository::activeProject($db,$tenant,$user,$project))) {
+            throw new RuntimeException('FORBIDDEN');
+        }
+        $host=$active['hostname'];
+        $lang=WorkspaceText::locale($_GET['lang']??'en');
+        $csrf=Security::csrfToken();
+        if ($_SERVER['REQUEST_METHOD']==='POST') {
+            Security::requireCsrf($_POST['csrf']??null);
+            if (isset($_POST['page_url'])) {
+                $target=$_POST['page_url'];
+                if (!is_string($target) || !ProjectReports::matches($target,$host)) throw new InvalidArgumentException();
+                \AIVisiory\Dashboard\UrlIntake::store($db,$tenant,$user,$project,[$target]);
+                header('Content-Type: application/json');
+                echo json_encode(['saved'=>true]); exit;
+            }
+            if (!is_string($_POST['source']??null) || !is_string($_POST['key']??null)) throw new InvalidArgumentException();
+            ProjectReports::save($db,$tenant,$project,$user,$host,$_POST['source'],$_POST['key']);
+            http_response_code(204); exit;
+        }
+        $number=static function(string $key,int $default):int {
+            $value=filter_var($_GET[$key]??$default,FILTER_VALIDATE_INT,['options'=>['min_range'=>0]]);
+            if ($value===false) throw new InvalidArgumentException();
+            return $value;
+        };
+        $page=$number('url_id',0);
+        $url=ProjectReports::target($db,$tenant,$project,$host,$page);
+        $choices=ProjectReports::choices($db,$tenant,$project,$user);
+        $config=compact('client','host','project','lang','csrf','page','url','choices');
+        if (isset($_GET['list'])) {
+            if (!is_string($_GET['q']??'')) throw new InvalidArgumentException();
+            $rows=ProjectReports::pages($db,$tenant,$project,$host,$number('page',1),$_GET['q']??'');
+            header('Content-Type: application/json');
+            echo json_encode($rows,JSON_THROW_ON_ERROR); exit;
+        }
+        if (isset($_GET['check'])) {
+            Security::requireCsrf($_SERVER['HTTP_X_REPORT_SESSION']??null);
+            header('Content-Type: application/json');
+            echo json_encode(['url'=>$url,'host'=>$host],JSON_THROW_ON_ERROR); exit;
+        }
     }
 } catch (Throwable $e) {
     $status=$e instanceof InvalidArgumentException ? 422 : Security::errorCode($e);
@@ -67,19 +99,27 @@ $t=WorkspaceText::get($lang);
 <link rel="stylesheet" href="/aivisiory/assets/css/analysis-workspace.css">
 <link rel="stylesheet" href="/aivisiory/assets/css/google-reports.css">
 <main>
-<header><a class="brand" href="/aivisiory/analysis-workspace?project_id=<?=$project?>&amp;lang=<?=$lang?>">← AIVisiory · <?=$e($t['title'])?></a>
-<a href="/aivisiory/analysis-workspace?lang=<?=$lang?>"><?=$e(match($lang){'ru'=>'Сменить проект','uk'=>'Змінити проєкт',default=>'Switch project'})?></a></header>
-<h1><?=$e($host)?></h1>
-<section class="panel">
+<header><a id="workspace" class="brand" href="/aivisiory/analysis-workspace?lang=<?=$lang?><?=$project?'&amp;project_id='.$project:''?>">← AIVisiory · <?=$e($t['title'])?></a>
+<a href="/aivisiory/analysis-workspace?google=1&amp;lang=<?=$lang?>"><?=$e(match($lang){'ru'=>'Сменить проект','uk'=>'Змінити проєкт',default=>'Switch project'})?></a></header>
+<h1 id="heading"><?=$e($host?:match($lang){'ru'=>'Выберите сайт из Google','uk'=>'Виберіть сайт із Google',default=>'Choose a site from Google'})?></h1>
+<p id="intro"></p>
+<form class="panel" id="setup" <?=$project?'hidden':''?>>
+<div class="line"><label><?=$e($t['domain'])?>
+<input id="domain" placeholder="example.com" maxlength="253" required></label>
+<button id="open-project"><?=$e(match($lang){'ru'=>'Открыть или создать проект','uk'=>'Відкрити або створити проєкт',default=>'Open or create project'})?></button></div>
+<p role="status" id="setup-status"><?=$e(match($lang){'ru'=>'Подключите GSC или GA4 ниже и выберите ресурс. Можно также указать домен вручную.','uk'=>'Підключіть GSC або GA4 нижче й виберіть ресурс. Також можна вказати домен вручну.',default=>'Connect GSC or GA4 below and pick a resource, or enter the domain manually.'})?></p></form>
+<section class="panel" id="saved-pages" <?=$project?'':'hidden'?>>
 <form id="find" class="line"><label><?=$e($t['search'])?><input type="search" maxlength="200" name="q"></label>
 <button><?=$e($t['apply'])?></button></form>
 <div class="line"><label><?=$e(match($lang){'ru'=>'Весь проект или отдельная страница','uk'=>'Увесь проєкт або окрема сторінка',default=>'Entire project or one page'})?><select id="target"></select></label>
 <button id="prev" class="secondary"><?=$e($t['previous'])?></button><span id="count"></span>
 <button id="next" class="secondary"><?=$e($t['next'])?></button></div>
+<form class="line" id="direct"><label><?=$e(match($lang){'ru'=>'Или укажите URL страницы проекта','uk'=>'Або вкажіть URL сторінки проєкту',default=>'Or enter a project page URL'})?><input type="url" id="direct-url" required maxlength="2048"></label>
+<button><?=$e(match($lang){'ru'=>'Анализировать страницу','uk'=>'Аналізувати сторінку',default=>'Analyze page'})?></button></form>
 <p id="scope" role="status"></p></section>
-<p id="intro"></p>
-<div class="sources"><section class="panel" id="gsc"><h2>Google Search Console</h2></section>
-<section class="panel" id="ga4"><h2>Google Analytics 4</h2></section></div>
+<div class="sources"><section class="panel" id="ga4"><h2>Google Analytics 4</h2></section>
+<section class="panel" id="gsc"><h2>Google Search Console</h2></section></div>
+<section id="google-pages" class="panel"></section>
 <script type="application/json" id="report-config"><?=json_encode($config,JSON_HEX_TAG|JSON_THROW_ON_ERROR)?></script>
 <script src="/aivisiory/assets/js/google-reports.js?v=<?=substr(hash_file('sha256',__DIR__.'/../../public/assets/js/google-reports.js'),0,12)?>"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>

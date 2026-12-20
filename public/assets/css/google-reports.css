@@ -12,3 +12,19 @@ h1,#scope{overflow-wrap:anywhere}
 .sources button[aria-pressed=true]{box-shadow:0 0 0 2px currentColor inset}
 @media(max-width:600px){.sources dl{grid-template-columns:1fr}main{padding:0 10px}}
 .sources [hidden]{display:none}
+#google-pages .page-scroll{overflow:auto;margin:14px 0}
+#google-pages table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+#google-pages th,#google-pages td{padding:10px;border-bottom:1px solid #dae5ef;text-align:right}
+#google-pages th{background:#f3f8fe}
+#google-pages .page-link{padding:0;background:none;color:#096598;text-decoration:underline;text-align:left;min-width:175px;overflow-wrap:anywhere}
+#google-pages th:first-child,#google-pages td:first-child{text-align:left}
+#google-pages p{overflow-wrap:anywhere}
+#google-pages .line{align-items:center}
+#google-pages [hidden]{display:none}
+#hosts[hidden],#setup[hidden],#saved-pages[hidden],#google-pages[hidden]{display:none}
+.sources .page-scroll{max-height:350px;overflow:auto}
+.sources table{font-size:14px;border-collapse:collapse}
+.sources td,.sources th{padding:8px;border-bottom:1px solid #d8e6f2;text-align:right;min-width:85px}
+.sources th{position:sticky;top:0;background:#f3f8fe}
+.sources td:first-child,.sources th:first-child{min-width:145px;text-align:left}
+.sources .line{margin-top:10px}
