@@ -13,7 +13,7 @@ foreach(file('docs/LAUNCH_REPORT_RU.md') as $line){
     $c=array_map('trim',explode('|',$line));
     if(count($c)!==9||!preg_match('/^\d+ %$/D',$c[4]))continue;
     $labels[$c[1]]=$c[2];
-    $notes[$c[1]]=trim(preg_replace('/\[.*?\]\(.*?\)/u','',$c[7])," ·.");
+    $notes[$c[1]]=preg_replace('/^[\s·.]+|[\s·]+$/u','',preg_replace('/\[.*?\]\(.*?\)/u','',$c[7]));
 }
 $groups=[];$plan=[];
 foreach(file('docs/LAUNCH_PRIORITY_PLAN_RU.md') as $line){
@@ -65,6 +65,7 @@ foreach($inventory as $id=>$row){
             $task.='. '.($status==='BLOCKED_EXTERNAL'?$notes[$code]:$check);
         }
     }
+    if(!preg_match('//u',$task.$group.$name.$row['criterion']))throw new RuntimeException("Invalid UTF-8 $id");
     $rows[]=[$plan[$order][0],$order,$status,$group,$id,$name,$task,$row['criterion']];
 }
 usort($rows,static fn($a,$b)=>[$a[1],$a[2]==='BLOCKED_EXTERNAL',$a[3],explode(':',$a[4])[1]]<=>[$b[1],$b[2]==='BLOCKED_EXTERNAL',$b[3],explode(':',$b[4])[1]]);
