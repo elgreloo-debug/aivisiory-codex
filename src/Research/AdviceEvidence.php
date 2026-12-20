@@ -17,11 +17,11 @@ final class AdviceEvidence
             83=>[51,'gap','Перед созданием статьи проверьте пробел в охвате.|Перевірте прогалину перед створенням статті.|Verify the gap before writing an article.'],
             84=>[46,'brief','Проверьте структуру ТЗ по результатам поиска.|Звірте структуру завдання з видачею.|Validate the outline against search results.'],
             85=>[84,'draft','Сопоставьте заголовки черновика со структурой ТЗ.|Зіставте заголовки чернетки зі структурою завдання.|Compare draft headings with the brief.'],
-            86=>[51,'coverage','Проверьте отсутствующие запросы кластера.|Перевірте відсутні запити кластера.|Check missing cluster queries.'],
+            86=>[50,'coverage','Проверьте отсутствующие запросы кластера.|Перевірте відсутні запити кластера.|Check missing cluster queries.'],
             87=>[56,'forecast','Проверьте сезонность до планирования трафика.|Перевірте сезонність перед прогнозом.|Check seasonality before forecasting.'],
             88=>[74,'tone','Проверьте тональность по исходной цитате.|Перевірте тональність за цитатою.|Read the original quote before classifying sentiment.'],
             89=>[51,'priority','Сверьте приоритет с частотностью и позициями.|Звірте пріоритет із частотністю та позиціями.|Check priority against volume and rank.'],
-            90=>[51,'compare','Сравните позиции доменов по выбранному запросу.|Порівняйте позиції доменів за запитом.|Compare the two domains for this query.'],
+            90=>[50,'compare','Сравните позиции доменов по выбранному запросу.|Порівняйте позиції доменів за запитом.|Compare the two domains for this query.'],
             91=>[53,'economics','Сверьте спрос, затем замените допущения о марже и конверсии.|Звірте попит, потім перевірте маржу й конверсію.|Verify demand, margin and conversion assumptions.'],
             92=>[83,'schedule','Сопоставьте сроки с контент-планом.|Зіставте терміни з контент-планом.|Check deadlines against the content plan.'],
         };

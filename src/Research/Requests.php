@@ -41,10 +41,10 @@ final class Requests {
                     foreach($id===45?Sample::DEVICES:[Sample::DEVICES[$s->device]] as $device)
                         $plans[]=DFS::prepare('organic_serp',['location_name'=>$city,'language_name'=>'English','keyword'=>$word,'device'=>$device,'depth'=>$id===46?$s->depth:100]);
         }
-        if(in_array($id,[48,49,50,51,53,55,56,58,59,72],true))
+        if(in_array($id,[48,49,50,51,52,53,56,58,59,72],true))
             $plans[]=DFS::prepare('search_volume',$location+['keywords'=>$terms]);
         if(in_array($id,[52,55,72],true))
-            $plans[]=DFS::prepare('keyword_ideas',['location_name'=>'United States','language_name'=>'English','keywords'=>['city bike','bike helmet','bike repair']]);
+            $plans[]=DFS::prepare('keyword_ideas',Sample::IDEA_INPUT);
         if($id===54)$add('dataforseo_labs/google/bulk_keyword_difficulty/live',$region+['keywords'=>$terms]);
         if($id>=60&&$id<=70){
             foreach(in_array($id,[65,66],true)?[$s->host,$s->competitor]:[$s->host] as $target)

@@ -66,7 +66,12 @@ final class Advice {
                 }
                 $note=$t('Словарная оценка. Проверьте контекст.|Словникова оцінка. Перевірте контекст.|Lexicon estimate. Review context.');
                 break;
-            case 89:case 90:
+            case 90:
+                // Use the exact comparison behind the selected query, including ranks outside the top ten.
+                [$head,$comparison]=$s->report(50);
+                $rows=[$comparison[$q]];
+                break;
+            case 89:
                 $head=[$term,'URL',$s->host,$s->competitor];
                 if($top!==null)$rows[]=[$a[$top]['keyword'],Sample::PATHS[$top],$s->ranks[$s->host][$top],$s->ranks[$s->competitor][$top]];
                 $note=$t('Сначала проверьте соответствие страницы запросу с наибольшим спросом среди пробелов. Сравните позиции через 30 дней.|Перевірте сторінку для найбільшого попиту серед прогалин. Порівняйте позиції через 30 днів.|Review intent for the highest volume gap. Compare rankings after 30 days.');

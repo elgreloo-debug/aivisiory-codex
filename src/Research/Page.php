@@ -25,7 +25,9 @@ final class Page {
         $base='/aivisiory/analysis-workspace?project_id='.$project.'&lang='.$lang;
         $url=fn($n)=>$e($base.'&'.http_build_query(['research'=>$n,'market'=>$s->market,'device'=>$s->device,'term'=>$s->q,'rival'=>$s->rival,'depth'=>$s->depth]));
         $title=$catalog[$id][$lang];
-        $select=static function($name,$label,$values,$current)use($e,$t){
+        $visible=[];
+        $select=static function($name,$label,$values,$current)use($e,$t,&$visible){
+            $visible[$name]=true;
             echo '<label>',$e($t($label)),'<select name="',$e($name),'">';
             foreach($values as $key=>$value)echo '<option value="',$key,'"',$key===$current?' selected':'','>',$e($value),'</option>';
             echo '</select></label>';
@@ -36,6 +38,9 @@ final class Page {
         $at=array_search($id,$order,true);
         [$about,$fixLabel]=Help::labels($lang);
         $fix=Help::fix($s,$id,$rows);
+        $reference=static fn(int $dest)=>$url($dest).match($dest){
+            50=>$id===90?'#comparison-row-'.($s->q+1):'#report-results',56=>'#latest-demand',default=>'#report-results'
+        };
         $term=$s->ideas[$s->q]['keyword'];
         $source=$id>=81?'Groq · '.$t('локальный расчёт без модели|локальний розрахунок без моделі|local rules without model'):'DataForSEO · '.$t('пример данных|приклад даних|sample data');
         ?>
@@ -69,9 +74,13 @@ final class Page {
 $select('research','Сервис|Сервіс|Service',$ordered,$id);
 if(in_array($id,[44,45,46,56,57,71,84,85,90],true))$select('term','Запрос|Запит|Keyword',array_column($s->ideas,'keyword'),$s->q);
 if(in_array($id,[49,50,51,65,66,76,77,82,83,89,90,91,92],true))$select('rival','Конкурент|Конкурент|Competitor',Sample::RIVALS,$s->rival);
-if(($id<=59&&!in_array($id,[45,54]))||in_array($id,[72,73,78,79,82,83,86,89,90,91,92]))$select('market','Город|Місто|City',['Seattle','Portland'],$s->market);
+if(($id<=59&&!in_array($id,[45,54,55]))||in_array($id,[72,73,78,79,80,82,83,86,89,90,91,92]))$select('market','Город|Місто|City',['Seattle','Portland'],$s->market);
 if(($id<=51&&$id!==45)||in_array($id,[57,58,59,72,73,82,83,86,89,90,91,92]))$select('device','Устройство|Пристрій|Device',Sample::DEVICES,$s->device);
+// Preserve the last selection through services that do not expose that control.
+$remember=['term'=>$s->q,'rival'=>$s->rival,'market'=>$s->market,'device'=>$s->device,'depth'=>$s->depth];
 if($id===46)$select('depth','TOP',[10=>10,20=>20,100=>100],$s->depth);
+foreach(array_diff_key($remember,$visible) as $name=>$value)
+    echo '<input type="hidden" name="',$name,'" value="',$value,'">';
 ?>
 <button><?=$t('Показать|Показати|Show')?></button>
 </form>
@@ -81,7 +90,13 @@ if($id===46)$select('depth','TOP',[10=>10,20=>20,100=>100],$s->depth);
 <?php if($note!==''):?><p><?=$e($note)?></p><?php endif?>
 <div class="scroll" tabindex="0" role="region" aria-label="<?=$e($title)?>">
 <table><thead><tr><?php foreach($headers as $h):?><th scope="col"><?=$e($t($h))?></th><?php endforeach?></tr></thead>
-<tbody><?php $rowNumber=0; foreach($rows as $row):?><tr<?php if($id>=81):?> id="advice-row-<?=++$rowNumber?>" tabindex="-1"<?php endif?>><?php foreach($row as $v):?><td><?=$e($v)?></td><?php endforeach?></tr><?php endforeach?></tbody></table>
+<tbody><?php $rowNumber=0; foreach($rows as $row): ++$rowNumber;
+$anchor=match(true){
+    $id>=81=>'advice-row-'.$rowNumber,
+    $id===50=>'comparison-row-'.$rowNumber,
+    $id===56&&$rowNumber===count($rows)=>'latest-demand',
+    default=>null
+};?><tr<?php if($anchor):?> id="<?=$anchor?>" tabindex="-1"<?php endif?>><?php foreach($row as $v):?><td><?=$e($v)?></td><?php endforeach?></tr><?php endforeach?></tbody></table>
 </div>
 <?php if(!$rows):?><p><?=$t('Совпадений нет|Збігів немає|No matches')?></p><?php endif?>
 </section>
@@ -89,7 +104,7 @@ if($id===46)$select('depth','TOP',[10=>10,20=>20,100=>100],$s->depth);
 <?php if($id>=81): [$sourceId,,$hint]=AdviceEvidence::guide($id); ?>
 <section class="remedy"><h2><?=$t('Как проверить вывод|Як перевірити висновок|How to verify')?></h2>
 <p><?=$e($t($hint))?></p>
-<a href="<?=$url($sourceId)?>"><?=$e($catalog[$sourceId][$lang])?> →</a>
+<a href="<?=$reference($sourceId)?>"><?=$e($catalog[$sourceId][$lang])?> →</a>
 <?php $example=AdviceEvidence::example($plans[0]); ?>
 <?php if ($example['rows']): ?>
 <p><?=$t('Демопример без вызова ИИ. Проверьте первую строку таблицы.|Демоприклад без виклику ШІ. Перевірте перший рядок таблиці.|Offline example without AI. Check the first row in the table.')?>
@@ -112,19 +127,19 @@ if($id===46)$select('depth','TOP',[10=>10,20=>20,100=>100],$s->depth);
 <div id="dialog" role="log"></div>
 <?php
 $answers=[
-    ['Позиция|Позиція|Rank',$term.' · #'.$s->ranks[$host][$s->q],46],
+    ['Позиция|Позиція|Rank',$term.' · #'.$s->ranks[$host][$s->q],50],
     ['Спрос|Попит|Demand',$term.' · '.$s->ideas[$s->q]['search_volume'].' / '.$t('месяц|місяць|month'),56],
     ['Конкурент|Конкурент|Competitor',$s->competitor.' · '.$term.' · #'.$s->ranks[$s->competitor][$s->q],50],
     ['Ссылки|Посилання|Links',$host.' · '.count($s->report(60)[1]),60]
 ];
 foreach($answers as [$label,$answer,$dest]):?>
-<button type="button" data-answer="<?=$e($answer)?>" data-source="<?=$url($dest)?>"><?=$t($label)?></button>
+<button type="button" data-answer="<?=$e($answer)?>" data-source="<?=$reference($dest)?>"><?=$t($label)?></button>
 <?php endforeach?>
 <label><?=$t('Вопрос|Питання|Question')?><input id="question" maxlength="200"></label>
 <button type="button" id="ask"><?=$t('Спросить|Запитати|Ask')?></button>
 </section>
 <?php endif?>
-<details class="about"><summary><?=$t('План API · без отправки','План API · без надсилання','API plan · not sent')?></summary>
+<details class="about"><summary><?=$t('План API · без отправки|План API · без надсилання|API plan · not sent')?></summary>
 <?php foreach(array_count_values(array_map(static fn($plan)=>parse_url($plan['url']??$plan['endpoint'],PHP_URL_PATH),$plans)) as $path=>$count):?>
 <p><?=$e($path)?> × <?=$count?></p>
 <?php endforeach?></details>

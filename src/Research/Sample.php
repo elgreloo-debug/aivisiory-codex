@@ -25,6 +25,9 @@ final class Sample {
     public const DEVICES=['desktop','mobile'];
     public const PATHS=['/city','/guide/commute','/guide/size','/helmets','/guide/helmet','/guide/skate','/repair','/guide/tire','/repair/prices'];
     public const GRID=[[6,4,8,4,2,6,3,1,5],[8,7,9,5,4,8,3,2,6]];
+    public const PORTLAND_REVIEWS=[
+        [5,'Helpful fitting'],[3,'Long queue'],[4,'Good selection'],[2,'Missing part'],[1,'Late pickup']
+    ];
     public const REVIEWS=[
         [5,'Fast service and helpful staff'],[4,'Good bikes'],[2,'Slow delivery'],[5,'Excellent repair'],[3,'Picked up on Tuesday']
     ];
@@ -59,20 +62,49 @@ final class Sample {
             'status_code'=>20000,'cost'=>0,'tasks'=>[['data'=>$task,'cost'=>0,'status_code'=>20000,'result'=>$result]]];
     }
 
+    public const IDEA_INPUT=['location_name'=>'United States','language_name'=>'English',
+        'keywords'=>['city bike','bike helmet','bike repair']];
+
     public static function ideas(int $market):array {
-        $seeds=['city bike','bike helmet','bike repair'];
-        $task=DFS::prepare('keyword_ideas',['keywords'=>$seeds,'location_name'=>self::MARKETS[$market],'language_name'=>'English'])['body'][0];
-        $items=[];
-        foreach(self::TERMS as $i=>[$term,,$volume,$price]){
+        $task=DFS::prepare('keyword_ideas',self::IDEA_INPUT)['body'][0];
+        $cityTask=DFS::prepare('search_volume',['keywords'=>array_column(self::TERMS,0),
+            'location_name'=>self::MARKETS[$market],'language_name'=>'English'])['body'][0];
+        $items=$cityRows=[];
+        foreach(self::TERMS as [$term,,$volume,$price]){
             $series=[];
             foreach([.84,.79,.93,1.07,1.13,1] as $m=>$weight){
                 $series[]=['year'=>2026,'month'=>6+$m,'search_volume'=>(int)round($volume*$weight*($market?.8:1))];
             }
-            $items[]=['keyword'=>$term,'keyword_info'=>['search_volume'=>$series[5]['search_volume'],'cpc'=>$price,'monthly_searches'=>$series]];
+            $items[]=['keyword'=>$term,'keyword_info'=>['cpc'=>$price]];
+            $cityRows[]=['keyword'=>$term,'search_volume'=>$series[5]['search_volume'],'monthly_searches'=>$series];
         }
         $fixture=self::envelope($task,[['items'=>$items]]);
+        $cityFixture=self::envelope($cityTask,$cityRows);
         DFS::assertFixtureBinding($task,$fixture);
-        return DFS::normalize('keyword_ideas',$fixture)['items'];
+        DFS::assertFixtureBinding($cityTask,$cityFixture);
+        return self::joinIdeas(DFS::normalize('keyword_ideas',$fixture)['items'],
+            DFS::normalize('search_volume',$cityFixture)['items']);
+    }
+
+    /** Closed demo catalog. Never substitute national volume for a missing city result. */
+    public static function joinIdeas(array $national,array $local):array {
+        $ideas=array_column($national,null,'keyword');
+        $volumes=array_column($local,null,'keyword');
+        if(count($ideas)!==count($national)||count($volumes)!==count($local)
+            ||count($ideas)!==count(self::TERMS)||count($volumes)!==count(self::TERMS))
+            throw new \UnexpectedValueException('AMBIGUOUS_DEMO_KEYWORDS');
+        $rows=[];
+        foreach(self::TERMS as [$term]){
+            $row=$ideas[$term]??null;
+            $metrics=$volumes[$term]??null;
+            if(!isset($row['cpc_usd'],$metrics['search_volume'],$metrics['monthly_searches']))
+                throw new \UnexpectedValueException('INCOMPLETE_DEMO_KEYWORDS');
+            $row['search_volume']=$metrics['search_volume'];
+            $row['trend']=$metrics['monthly_searches'];
+            $row['volume_source']=$metrics['source'];
+            $rows[]=$row;
+        }
+        return $rows;
     }
 
     public static function serp(string $host,int $index,int $market,int $device,int $day,int $depth=100):array {

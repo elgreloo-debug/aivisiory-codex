@@ -109,7 +109,8 @@ final class Reports {
                     $cost=round($price*$clicks,2);$sum+=$cost;
                     $rows[]=[$r['keyword'],...match($id){52=>[Sample::TERMS[$i][1],$v],53=>[$v],54=>[Sample::TERMS[$i][4]],55=>[$price],72=>[$clicks,$price,$cost]}];
                 }
-                if($id===72)$note=$model.' · Σ clicks × CPC ≈ $'.number_format($sum,2);
+                if($id===55)$note='CPC · United States · USD';
+                if($id===72)$note='CPC · United States · USD · '.$model.' · Σ clicks × CPC ≈ $'.number_format($sum,2);
                 break;
             case 56:
                 $head=[$date,$monthly,'Δ %'];$prev=null;
@@ -128,7 +129,13 @@ final class Reports {
             case 73:
                 $head=[$term,'AI Overview','Цитаты|Цитати|Citations'];
                 foreach($a as $i=>$r){
-                    $sources=match($i){1=>[$host,$c],4=>[$this->sites[1]],7=>[],default=>null};
+                    // The observed sources belong to the SERP, independent of the rival selection.
+                    $sources=match($i){
+                        1=>[$host,$this->sites[1+$this->market]],
+                        4=>[$this->sites[1+$this->device]],
+                        7=>[],
+                        default=>null,
+                    };
                     $rows[]=[$r['keyword'],$sources===null?'×':'✓',$sources?implode(', ',$sources):'—'];
                 }
                 break;
@@ -153,7 +160,7 @@ final class Reports {
                 $note='Velo · bike repair near me · '.implode(', ',Sample::CENTRES[$this->market]);
                 break;
             case 80:
-                $head=['★','Отзыв|Відгук|Review'];$rows=Sample::REVIEWS;$values=array_column($rows,0);
+                $head=['★','Отзыв|Відгук|Review'];$rows=$this->market===1?Sample::PORTLAND_REVIEWS:Sample::REVIEWS;$values=array_column($rows,0);
                 $note='Velo · ★ '.round(array_sum($values)/count($values),1).' / 5 · ≤ 2 ★ × '.count(array_filter($values,fn($v)=>$v<=2));
                 break;
             default:throw new \InvalidArgumentException('Unknown service');

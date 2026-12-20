@@ -115,6 +115,24 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                     for i,original in enumerate(data['rows']):
                         expected=["'"+c if c.lstrip().startswith(('=','+','@','-')) else c for c in original]
                         assert rows[start+i][:len(original)]==expected,(lang,n,i)
+                # Keep the selected query across a service without a keyword field.
+                page.goto(f'{base}/aivisiory/analysis-workspace?project_id={p}&lang={lang}&research=60&term=5&market=1&device=1&rival=1&depth=20')
+                page.select_option('#report-filters [name=research]', '90')
+                page.locator('#report-filters button').click()
+                page.wait_for_url('**/*research=90*')
+                query=page.locator('[name=term] option:checked').inner_text()
+                assert query=='bike helmet vs skate helmet'
+                assert page.locator('#advice-row-1 td').first.inner_text()==query
+                page.locator('[data-answer]').first.click()
+                answer=page.locator('#dialog a').inner_text()
+                page.locator('#dialog a').click()
+                page.wait_for_url('**/*#comparison-row-6')
+                cells=page.locator('#comparison-row-6 td').all_inner_texts()
+                assert query==cells[0] and '#'+cells[2]+' ' in answer
+                assert page.locator('th').nth(1).inner_text()=='pedal.example'
+                assert page.locator('[name=market]').input_value()=='1'
+                assert page.locator('[name=device]').input_value()=='1'
+                print('PASS selected query and evidence navigation',lang,flush=True)
                 print('PASS 49 CSV exports',lang,flush=True)
             assert not errors,errors
             browser.close()
