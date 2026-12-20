@@ -32,6 +32,35 @@ try {
     $receipt=json_decode(file_get_contents($new),true);
     dailyCheck($next['created']&&$receipt['inventory']['active_holds']===$prior['active_holds']+1);
     dailyCheck(!str_contains(file_get_contents($new),$tag));
+    $reject=static function(array $changed,string $reason)use($new,$record):void {
+        $body=json_encode($changed,JSON_THROW_ON_ERROR);
+        $raw=json_encode(['inventory'=>$changed,'sha256'=>hash('sha256',$body)],JSON_THROW_ON_ERROR);
+        file_put_contents($new,$raw);
+        try { $record(); throw new LogicException('accepted invalid daily inventory'); }
+        catch (RuntimeException $e) { dailyCheck($e->getMessage()===$reason); }
+        dailyCheck(file_get_contents($new)===$raw);
+    };
+    $original=$receipt['inventory'];
+    foreach ([-1,'0',1.5,false,null,[]] as $bad) {
+        $changed=$original;
+        $changed['active_holds']=$bad;
+        $reject($changed,'INVALID_RECEIPT');
+        $changed=$original;
+        $changed['categories']['reports']['at_or_over_threshold']['network_analysis_runs']=$bad;
+        $reject($changed,'INVALID_RECEIPT');
+    }
+    $changed=$original;
+    $changed['as_of_utc']=substr($original['as_of_utc'],0,10).' 27:00:00';
+    $reject($changed,'INVALID_RECEIPT');
+    $changed=$original;
+    $changed['unsolicited_payload']='fixture';
+    $reject($changed,'INVALID_RECEIPT');
+    $changed=$original;
+    unset($changed['categories']['reports']['at_or_over_threshold']['network_analysis_runs']);
+    $reject($changed,'REVIEW_POLICY_CHANGED');
+    $changed=$original;
+    $changed['categories']['source_files']['days']=179;
+    $reject($changed,'REVIEW_POLICY_CHANGED');
     $receipt['inventory']['deletion_authorized']=true;
     $receipt['sha256']=hash('sha256',json_encode($receipt['inventory']));
     file_put_contents($new,json_encode($receipt));

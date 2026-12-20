@@ -37,19 +37,38 @@ final class ReviewSchedule
         $file=PrivateOperationsPath::file($path,true);
         $raw=file_get_contents($file,false,null,0,65537);
         if ($raw===false||strlen($raw)>65536) throw new \RuntimeException('INVALID_RECEIPT');
-        $receipt=json_decode($raw,true,12,JSON_THROW_ON_ERROR);
-        $saved=$receipt['inventory']??[];
-        if (($saved['read_only']??null)!==true||($saved['deletion_authorized']??null)!==false
-            ||($saved['scope']??null)!==$inventory['scope']||substr($saved['as_of_utc']??'',0,10)!==$date
-            ||array_keys($saved['categories']??[])!==array_keys($inventory['categories'])
-            ||!hash_equals(hash('sha256',json_encode($saved,JSON_THROW_ON_ERROR)),$receipt['sha256']??'')) {
+        try {
+            $receipt=json_decode($raw,true,12,JSON_THROW_ON_ERROR);
+        } catch (\JsonException $e) {
+            throw new \RuntimeException('INVALID_RECEIPT',0,$e);
+        }
+        if (!is_array($receipt)||array_keys($receipt)!==['inventory','sha256']
+            ||!is_array($receipt['inventory'])||!is_string($receipt['sha256'])) {
+            throw new \RuntimeException('INVALID_RECEIPT');
+        }
+        $saved=$receipt['inventory'];
+        if (array_keys($saved)!==array_keys($inventory)
+            ||$saved['read_only']!==true||$saved['deletion_authorized']!==false
+            ||$saved['scope']!==$inventory['scope']||!is_string($saved['as_of_utc'])
+            ||substr($saved['as_of_utc'],0,10)!==$date
+            ||!preg_match('/^\d{4}-\d\d-\d\d (?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$/D',$saved['as_of_utc'])
+            ||!is_int($saved['active_holds'])||$saved['active_holds']<0
+            ||!is_array($saved['categories'])||array_keys($saved['categories'])!==array_keys($inventory['categories'])
+            ||!hash_equals(hash('sha256',json_encode($saved,JSON_THROW_ON_ERROR)),$receipt['sha256'])) {
             throw new \RuntimeException('INVALID_RECEIPT');
         }
         foreach ($inventory['categories'] as $key=>$group) {
             $prior=$saved['categories'][$key];
-            if (($prior['days']??null)!==$group['days']
-                ||array_keys($prior['at_or_over_threshold']??[])!==array_keys($group['at_or_over_threshold'])) {
+            if (!is_array($prior)||array_keys($prior)!==array_keys($group)
+                ||!is_array($prior['at_or_over_threshold'])) {
+                throw new \RuntimeException('INVALID_RECEIPT');
+            }
+            if ($prior['days']!==$group['days']
+                ||array_keys($prior['at_or_over_threshold'])!==array_keys($group['at_or_over_threshold'])) {
                 throw new \RuntimeException('REVIEW_POLICY_CHANGED');
+            }
+            foreach ($prior['at_or_over_threshold'] as $count) {
+                if (!is_int($count)||$count<0) throw new \RuntimeException('INVALID_RECEIPT');
             }
         }
         return ['created'=>$created,'as_of_utc'=>$saved['as_of_utc'],'sha256'=>$receipt['sha256'],'deletion_authorized'=>false];
