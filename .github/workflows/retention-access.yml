@@ -82,6 +82,12 @@ jobs:
           php tests/navigation_contract_v125.php
           php tests/clean_app_routes_v119.php
           php tests/route_registry_truth_v452.php
+          php tests/action_workspace_verification_v194.php
+          php tests/action_workspace_recheck_v195.php
+          php tests/a01_page_report.php
+          php tests/a01_transport.php
+          npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/a11y" axe-core@4.10.3
+          export AXE_SCRIPT="$RUNNER_TEMP/a11y/node_modules/axe-core/axe.min.js"
           python3 -m venv "$RUNNER_TEMP/routes"
           "$RUNNER_TEMP/routes/bin/pip" install -q playwright==1.56.0
           export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
@@ -90,6 +96,7 @@ jobs:
           sessions=$(mktemp -d)
           printf '#!/bin/bash\nexec php -d session.save_path="%s" "$@"\n' "$sessions" > "$PHP_BIN"
           chmod 700 "$PHP_BIN"
+          PATH="$RUNNER_TEMP/routes/bin:$PATH" timeout 150s "$PHP_BIN" tests/integration/client_dashboard_fixture.php
           for mode in NO YES; do
             export AIVISIORY_LARGE_DATASET_ENABLED="$mode"
             "$PHP_BIN" -S "127.0.0.1:$PUBLIC_TEST_PORT" -t public scripts/dev_router.php > "$RUNNER_TEMP/routes-$mode.log" 2>&1 &

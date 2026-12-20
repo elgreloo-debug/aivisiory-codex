@@ -23,6 +23,9 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
         with sync_playwright() as pw:
             browser=pw.chromium.launch(executable_path=os.environ['CHROME_BIN'])
             page=browser.new_page(viewport={'width':360,'height':800})
+            axe=Path(os.environ['AXE_SCRIPT'])
+            assert axe.is_file()
+            page.add_init_script(path=axe)
             page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
             page.route('**/*',lambda r: r.continue_() if r.request.url.startswith(base+'/') else r.abort())
             page.set_default_timeout(6000)
@@ -61,6 +64,15 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                                 !!document.title,new Set(ids).size===ids.length]
                     }''')
                     assert state==['uk' if lang=='ua' else lang,1,1,360,True,True],(lang,key,state)
+                    if key=='seo-action-workspace':
+                        assert not page.locator('#verification').is_visible()
+                    issues=page.evaluate('''async () => {
+                        const options={runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']},
+                                       resultTypes:['violations']};
+                        const results=await axe.run(options);
+                        return results.violations.map(v=>[v.id,v.nodes.map(n=>n.target)]);
+                    }''')
+                    assert not issues,(lang,key,issues)
                     if key=='page_report':
                         assert peer.request.get(url,max_redirects=0).status==404
                         params=parse_qs(urlsplit(page.url).query)
@@ -73,7 +85,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                              'reports':'a[href*="/seo-reports"]','recommendations':'a[href*="/seo-reports"]'}
                     if key in targets:
                         assert page.locator(targets[key]).count(),(lang,key)
-                print('PASS',lang,len(routes),'customer routes, guest denial and private report links',flush=True)
+                print('PASS',lang,len(routes),'customer routes, guest denial, accessibility and private report links',flush=True)
             assert not errors
             browser.close()
     finally:
