@@ -1,13 +1,14 @@
 {
     "object": "factor/A26",
-    "reviewer": "Codex · recheck retention scope, SERP snapshots and restore",
-    "sha": "3aa17edae624dd272262e8a17ec9a461a47e31b4",
+    "reviewer": "Codex technical review · comparison presentation, group keys, currency and source localization",
+    "sha": "c66ca9ddb50ced2b9405abe039379403e0df5e1a",
     "ci": {
-        "sha": "3aa17edae624dd272262e8a17ec9a461a47e31b4",
+        "sha": "c66ca9ddb50ced2b9405abe039379403e0df5e1a",
         "status": "PASS",
-        "evidence": "verification/rechecks/3aa17edae624dd272262e8a17ec9a461a47e31b4.json"
+        "evidence": "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json"
     },
     "sources": {
+        "src/ServiceWorkbench/ComparisonPresentation.php": "116bbcfdb881f36904e05108718ace5b4f514aa22582c2f0bd955e9a4bf27cc0",
         "config/data_lifecycle_policy.json": "b4c65798a85b1ce52b80efa51162a8d4d7c98143c60ac3fb99c1eea35020fbbe",
         "tests/integration/data_lifecycle.php": "04f4dbda367bbdc89a0216acc6bb99a16fcd58d592b97cdab1854d1ed62aeac7",
         "public/assets/js/service-workbench.js": "66c5d58689ebbb5524c578c5fd2897ede149ea9171ad3553a62be9a22c77ee0f",
@@ -66,10 +67,11 @@
         "tests/storage_alert_faults_20261116.php": "51dc139e7c352d579aaa3376c298f527152e55aabac6d9b652b4b87a2816ceab",
         "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
         "src/ServiceWorkbench/MetricText.php": "2a864553d5922911886531cb18bc0c265bec560ea6a23aebb6ba48649a8e4c97",
-        "src/ServiceWorkbench/ComparisonPresentation.php": "c2bb8f21c151f9107e6d807749a12a2335e4cdb1167fb90383ebacf30ef742f6",
         "tests/queue_report_metric32.php": "c241ec98564427f0fdfc7674583b9d105526a9f74091d88cc45d308811d8fd0f",
         "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
-        "src/Research/Menu.php": "922aea3e2fa9f08f492988a8d0dea7659d4c2ad819bfd085c7b2f84903215b85"
+        "src/Research/Menu.php": "922aea3e2fa9f08f492988a8d0dea7659d4c2ad819bfd085c7b2f84903215b85",
+        "tests/comparison_currency_display.php": "21c761f64e0775d4854a9f41e262cee8946ff5624c5388ce42e2d3ba82b6e4aa",
+        "tests/history_group_options.php": "c60c0f0782372eb0ecfffd3ab03464e24d039e64c5d202d73410d6d3d14bd782"
     },
     "evidence": {
         "verification/p0-20261218/acceptance.md": "78142bb9bff7fe16dd31fadb704a02bba59db9a73dda60799abfb99bc6f51f13",
@@ -106,27 +108,28 @@
         "verification/rechecks/bcd839ec4f6710321b56b91a07ab09d499ed2b8c.json": "86db322cacbadb03b87c7b9c026f551ee7bdb49556804cf24cac514c05f11388",
         "verification/rechecks/bb045913813b165f76fbbc6770051b2a62b315ee.json": "f0a9a235d9ea0948e8d5c4a6efe4eb2e1aa79996f1b978568df3c509e3d8ca76",
         "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json": "a11637a4a78bfb4d6f773510f4b199604c99afa15c7a4197f4dcdcec8a95c9d0",
-        "verification/rechecks/3aa17edae624dd272262e8a17ec9a461a47e31b4.json": "a739a746f51ef1657cab0692545b72b7d7ffa45d17282048f4cac7da0cdd3e20"
+        "verification/rechecks/3aa17edae624dd272262e8a17ec9a461a47e31b4.json": "a739a746f51ef1657cab0692545b72b7d7ffa45d17282048f4cac7da0cdd3e20",
+        "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json": "3abe12c002bbe257f6b4b71dfb564457e9166cec7c71b0b0569c4c7d78d7b756"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/3aa17edae624dd272262e8a17ec9a461a47e31b4.json",
+            "evidence": "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json",
             "recheck_group": "verification/p0-20261218/acceptance.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/3aa17edae624dd272262e8a17ec9a461a47e31b4.json",
+            "evidence": "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json",
             "recheck_group": "verification/p0-20261218/acceptance.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/3aa17edae624dd272262e8a17ec9a461a47e31b4.json",
+            "evidence": "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json",
             "recheck_group": "verification/p0-20261218/review.json"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/3aa17edae624dd272262e8a17ec9a461a47e31b4.json",
+            "evidence": "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json",
             "recheck_group": "verification/p0-20261218/review.json"
         }
     }

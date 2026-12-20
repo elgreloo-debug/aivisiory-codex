@@ -1,0 +1,1520 @@
+{
+    "target": "c66ca9ddb50ced2b9405abe039379403e0df5e1a",
+    "affected": {
+        "factor": 71,
+        "service": 2,
+        "gates": 300
+    },
+    "changed_sources": {
+        "src/ServiceWorkbench/ComparisonPresentation.php": 73
+    },
+    "objects_by_source": {
+        "src/ServiceWorkbench/ComparisonPresentation.php": [
+            "factor/A01",
+            "factor/A03",
+            "factor/A04",
+            "factor/A05",
+            "factor/A06",
+            "factor/A07",
+            "factor/A08",
+            "factor/A09",
+            "factor/A10",
+            "factor/A11",
+            "factor/A12",
+            "factor/A13",
+            "factor/A23",
+            "factor/A26",
+            "factor/A27",
+            "factor/A28",
+            "factor/A32",
+            "factor/A35",
+            "factor/B01",
+            "factor/B02",
+            "factor/B03",
+            "factor/B04",
+            "factor/B18",
+            "factor/B26",
+            "factor/C01",
+            "factor/C02",
+            "factor/C03",
+            "factor/C04",
+            "factor/C05",
+            "factor/C06",
+            "factor/D05",
+            "factor/E01",
+            "factor/E12",
+            "factor/F01",
+            "factor/F02",
+            "factor/F03",
+            "factor/F04",
+            "factor/F05",
+            "factor/F06",
+            "factor/F07",
+            "factor/F08",
+            "factor/F09",
+            "factor/F10",
+            "factor/F11",
+            "factor/F12",
+            "factor/F13",
+            "factor/F14",
+            "factor/F15",
+            "factor/G20",
+            "factor/G21",
+            "factor/H25",
+            "factor/H27",
+            "factor/H31",
+            "factor/I01",
+            "factor/J15",
+            "factor/J18",
+            "factor/K01",
+            "factor/K02",
+            "factor/K03",
+            "factor/K04",
+            "factor/K05",
+            "factor/K06",
+            "factor/K07",
+            "factor/K08",
+            "factor/N11",
+            "factor/O11",
+            "factor/O13",
+            "factor/P01",
+            "factor/P02",
+            "factor/P05",
+            "factor/P07",
+            "service/backlinks",
+            "service/decline_detection"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex technical review · comparison presentation, group keys, currency and source localization",
+    "jobs": {
+        "verification/address-return-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A10": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A12": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A13": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for address-return: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "factor/A10": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A12": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A13": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/address-return-20261218/review.json": {
+            "coverage": {
+                "factor/A10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A12": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for address-return: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "factor/A10": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A12": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A13": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/backlink-history-20261218/review.json": {
+            "coverage": {
+                "factor/F04": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F06": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F08": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for backlink-history: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "factor/F04": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/F06": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/F07": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/F08": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/backlink-patterns-20261218/review.json": {
+            "coverage": {
+                "factor/F09": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for backlink-patterns: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "factor/F09": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/F15": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/backlink-topics-20261218/review.json": {
+            "coverage": {
+                "factor/F03": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for backlink-topics: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "factor/F03": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/backlinks-chain-20261218/review.json": {
+            "coverage": {
+                "service/backlinks": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for backlinks-chain: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "service/backlinks": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/backlinks-service-20261218/review.json": {
+            "coverage": {
+                "service/backlinks": [
+                    "invalid_empty_boundary",
+                    "persistence_and_access",
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for backlinks-service: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "service/backlinks": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/crawl-access-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A06": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A32": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for crawl-access: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "factor/A05": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A06": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A32": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/crawl-access-20261218/review.json": {
+            "coverage": {
+                "factor/A05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A32": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for crawl-access: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "factor/A05": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A06": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A32": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/decline-contract-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "complete_specification",
+                    "persistence_and_access"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for decline-contract: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "service/decline_detection": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/decline-inputs-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "all_branch_oracles",
+                    "invalid_empty_boundary"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for decline-inputs: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "service/decline_detection": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/decline-pdf-20261218/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for decline-pdf: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "service/decline_detection": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/decline-recovery-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for decline-recovery: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "service/decline_detection": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/ga4-20261217/acceptance.md": {
+            "coverage": {
+                "factor/H25": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/H27": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/H31": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/O11": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/O13": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for ga4: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "factor/H25": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/H27": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/H31": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/O11": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/O13": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/growth-20261217/acceptance.json": {
+            "coverage": {
+                "factor/A01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A07": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A23": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H25": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H27": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H31": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K07": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/N11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for growth: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "factor/A01": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A03": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A07": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A11": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A23": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/B01": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/B02": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/B03": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/B04": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/C01": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/C02": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/C03": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/C04": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/C05": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/C06": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/H25": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/H27": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/H31": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/K01": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/K02": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/K03": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/K04": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/K05": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/K06": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/K07": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/K08": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/N11": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/O11": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/O13": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/gsc-20261217/acceptance.md": {
+            "coverage": {
+                "factor/K01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K06": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K07": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K08": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for gsc: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "factor/K01": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/K02": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/K03": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/K04": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/K05": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/K06": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/K07": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/K08": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/html9-20261217/acceptance.md": {
+            "coverage": {
+                "factor/A01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A07": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A11": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A23": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/N11": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for html9: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "factor/A01": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A03": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A07": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A11": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A23": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/B01": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/B02": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/B03": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/B04": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/N11": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/local-pack-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A27": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A28": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B18": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/D05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E01": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for local-pack: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "factor/A27": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A28": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/B18": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/D05": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/E01": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/local-pack-20261218/review.json": {
+            "coverage": {
+                "factor/A27": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A28": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B18": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for local-pack: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "factor/A27": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A28": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/B18": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/D05": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/E01": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/p0-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A08": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A09": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A26": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for p0: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "factor/A08": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A09": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A26": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/p0-20261218/review.json": {
+            "coverage": {
+                "factor/A08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A26": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "service/backlinks": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for p0: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "factor/A08": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A09": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A26": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "service/backlinks": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/p05-20261217/acceptance.json": {
+            "coverage": {
+                "factor/B26": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G20": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G21": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/I01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J18": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for p05: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "factor/B26": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/E12": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/F01": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/F02": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/F05": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/G20": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/G21": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/I01": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/J15": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/J18": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/P01": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/P02": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/P05": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/P07": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/pagespeed-20261217/acceptance.md": {
+            "coverage": {
+                "factor/C01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C06": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for pagespeed: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "factor/C01": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/C02": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/C03": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/C04": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/C05": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/C06": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/publications-20261218/review.json": {
+            "coverage": {
+                "factor/F10": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F11": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F13": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F14": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for publications: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "factor/F10": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/F11": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/F12": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/F13": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/F14": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/robots-return-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A35": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for robots-return: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "factor/A04": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A35": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        },
+        "verification/robots-return-20261218/review.json": {
+            "coverage": {
+                "factor/A04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A35": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/history-presentation.yml": 50689823255
+            },
+            "results": {
+                "positive": "Shared HTML/PDF presenter regression for robots-return: 132 grouped comparisons with literal keys and 48 currency and source displays. Prior factor and service evidence retained.",
+                "negative": "12 mismatched currency pairs refused. Unsupported currency labels do not pass through. 22 history refusals checked.",
+                "integration": "492 history pairs and 51 MySQL assertions on a disposable database. No provider requests or manual PDF/UA certification. https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255"
+            },
+            "sources": {
+                "factor/A04": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ],
+                "factor/A35": [
+                    "tests/comparison_currency_display.php",
+                    "tests/history_group_options.php"
+                ]
+            }
+        }
+    }
+}

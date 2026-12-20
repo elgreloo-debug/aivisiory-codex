@@ -28,3 +28,8 @@ jobs:
           diff -u docs/SERVICE_ACCEPTANCE_RU.md "$RUNNER_TEMP/services.md"
           php scripts/open_criteria.php < "$RUNNER_TEMP/kpi.json" > "$RUNNER_TEMP/open.md"
           diff -u docs/OPEN_CRITERIA_RU.md "$RUNNER_TEMP/open.md"
+          php scripts/open_criteria.php --csv < "$RUNNER_TEMP/kpi.json" > "$RUNNER_TEMP/open.csv"
+          php scripts/client_queue.php < "$RUNNER_TEMP/open.csv" > "$RUNNER_TEMP/client.md"
+          php scripts/client_queue.php --csv < "$RUNNER_TEMP/open.csv" > "$RUNNER_TEMP/client.csv"
+          diff -u docs/CLIENT_QUEUE_RU.md "$RUNNER_TEMP/client.md"
+          diff -u docs/CLIENT_QUEUE_RU.csv "$RUNNER_TEMP/client.csv"

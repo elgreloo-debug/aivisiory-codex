@@ -1,0 +1,38 @@
+{
+  "ci": {
+    "conclusion": "success",
+    "headSha": "4e53c14909543081af901814437da66cd3bbeda3",
+    "jobs": {
+      "dashboard (webkit)": "success",
+      "dashboard (chromium)": "success",
+      "dashboard (firefox)": "success"
+    },
+    "name": "Customer path from registration to report recovery",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50688660683"
+  },
+  "scope": "Disposable MySQL and loopback HTTP. Simulated failures. Desktop browser engines, 360 and 1280 CSS px, three locales. No physical Safari, screen reader or live provider check.",
+  "release_authorized": false,
+  "job_fixture": 41,
+  "archive_fixture": 21,
+  "counts": {
+    "PASS archive ": 18,
+    "PASS job IDs ": 18,
+    "PASS history ": 18,
+    "PASS 49 CSV exports": 3,
+    "PASS project audit coverage": 9
+  },
+  "sources": {
+    ".github/workflows/customer-path.yml": "442deba04e74483b8d1e56f8b9e7b9c481ee32354c0847fd462b4d61a46170d6",
+    "docs/ARCHIVE_CHECK_RU.md": "4b9468a159248dad5498c3ed548c4db5d4ab005c9643b9c33932adbbfa84fed1",
+    "docs/CLIENT_RESEARCH_RU.md": "efa32b35f7d3e9e40fa16a4d7332d31c5db33038c8853d594ddab4a63f9b42b1",
+    "docs/JOB_HISTORY_CHECK_RU.md": "defae7cb5fa937d36f31e0558cfa11afc296fd92c7d19735410413f1e387027d",
+    "public/assets/css/research.css": "805bba3898c35826a9c9077ace99c9d30162a17f1aecd4fd8307c846bc37809e",
+    "public/assets/js/job-history.js": "2caccffc2fcb2d58c9bcdefabb6efffc040a3f81d554b4a50749623eb2990dd7",
+    "public/assets/js/network-history.js": "8fdf0585cc19fe9beaf012707fb4ca2d10ae4b8ca85a644c37d5611f76b387a5",
+    "public/assets/js/research.js": "e6b2f99cb458a93d86f6d645681e931467b3ad49f08ab7160aa1df9668310f0e",
+    "src/Research/Page.php": "65e86700e1368014bd25a32d025e391f5a9e683625dba9276d22f5fe7130447c",
+    "tests/integration/job_history.cjs": "23a32ee37469bbe413accd5d0b492ce88b28542d757cdeefbf59e7d0556ce1d2",
+    "tests/integration/network_archive.cjs": "41d1d4c64f34dd5720e71743b970b544c049a6b4b870b9677b9cd559a0a141e0",
+    "tests/integration/network_archive.php": "8382c6bb79182487e994d57e1e3dbbd8fafdf1f492d7650f80119eabe8100084"
+  }
+}

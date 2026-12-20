@@ -1,24 +1,24 @@
 {
     "ci": {
         "conclusion": "success",
-        "head_sha": "45bb4c863b50602e2921260468916a2a0f2656cd",
-        "html_url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50327432705/job/155245937236",
-        "run_id": 50327432705,
+        "head_sha": "c66ca9ddb50ced2b9405abe039379403e0df5e1a",
+        "html_url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255/job/156414249663",
+        "run_id": 50689823255,
         "steps": [
             {
-                "conclusion": "success",
-                "name": "Check PHP reports with Poppler"
+                "name": "Verify history and grouped exports",
+                "conclusion": "success"
             }
         ]
     },
     "local": {
         "ci": {
-            "output_sha256": "a44fbf05791043a6773a04d7e6f14dcaaa6c277e00a4a1aa65f66a66490674ad",
-            "runtime_revision": "45bb4c863b50602e2921260468916a2a0f2656cd"
+            "runtime_revision": "c66ca9ddb50ced2b9405abe039379403e0df5e1a",
+            "output_sha256": "a44fbf05791043a6773a04d7e6f14dcaaa6c277e00a4a1aa65f66a66490674ad"
         },
         "main": {
-            "output_sha256": "a44fbf05791043a6773a04d7e6f14dcaaa6c277e00a4a1aa65f66a66490674ad",
-            "runtime_revision": "d015e84b0410f29465f29f8cffb359c65be27149"
+            "runtime_revision": "c66ca9ddb50ced2b9405abe039379403e0df5e1a",
+            "output_sha256": "a44fbf05791043a6773a04d7e6f14dcaaa6c277e00a4a1aa65f66a66490674ad"
         }
     },
     "checks": {
@@ -46,7 +46,6 @@
         "src/ServiceWorkbench/DatasetComparison.php": "8299ce86403fecb3651f7a2f29ac01285203ac44e77d0bd64d5c5a5541c8ca95",
         "src/ServiceWorkbench/DatasetComparisonStore.php": "46aedeab0845e9c737937c8cc0cc0738b77519a84e1f278cb4c856825e3e4639",
         "src/ServiceWorkbench/DatasetComparisonText.php": "f8e8e8a908697d54c83bcbc280f09efd7749ac2fe1be0ab96b90ff399ebd5944",
-        "src/ServiceWorkbench/DatasetComparisonView.php": "73d663742591ff5c9db8fc485d644c0cef99a44e303ae5ac549c43af1fd8e042",
         ".github/workflows/decline-pdf.yml": "8ba58d4e3841ba3cfda6f9227c72ab68a465d182cd08a2e88b31bb311a52f7b4",
         "tests/fixtures/dataset_comparison_20261105/cases.json": "ee160bfc27705c1d3d42603f70c8c4f963ca9839924ff026086e0b7ed55e4b25",
         "src/ServiceWorkbench/ReportComparison.php": "fe687da3515e61fcbf7af90943ca6a1820245e2a49032c67c4de70b13249dfd6",
@@ -79,6 +78,10 @@
         "src/Seo/VisitReview.php": "f0f5dff5c20a8b19fde0d173b64f94dbd2dfb8ea973160f0ddb1324370f9baea",
         "src/Seo/AnswerReview.php": "fa6455e57e6f68936b02d86362571f71055ed1d1d1d70efbdbe84087d37a7531",
         "src/ServiceWorkbench/View.php": "2359086228e8df99df1698d255a7cd963ff75cfccb317e7d4aa6c41e617cc5f4",
-        "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f"
+        "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
+        "src/ServiceWorkbench/DatasetComparisonView.php": "545b1b1125ffedd401898819a601f3dc3ce6f2024d3b442f7dbd135e85f462e4",
+        "src/ServiceWorkbench/ComparisonPresentation.php": "116bbcfdb881f36904e05108718ace5b4f514aa22582c2f0bd955e9a4bf27cc0",
+        "tests/history_group_options.php": "c60c0f0782372eb0ecfffd3ab03464e24d039e64c5d202d73410d6d3d14bd782",
+        "tests/comparison_currency_display.php": "21c761f64e0775d4854a9f41e262cee8946ff5624c5388ce42e2d3ba82b6e4aa"
     }
 }

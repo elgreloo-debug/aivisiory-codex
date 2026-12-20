@@ -13,7 +13,9 @@ foreach(file('docs/LAUNCH_REPORT_RU.md') as $line){
     $c=array_map('trim',explode('|',$line));
     if(count($c)!==9||!preg_match('/^\d+ %$/D',$c[4]))continue;
     $labels[$c[1]]=$c[2];
-    $notes[$c[1]]=preg_replace('/^[\s·.]+|[\s·]+$/u','',preg_replace('/\[.*?\]\(.*?\)/u','',$c[7]));
+    // Keep descriptive link text. Numeric progress badges belong in the KPI table.
+    $plain=preg_replace('/\[([^\]]+)\]\([^)]+\)/u','$1',$c[7]);
+    $notes[$c[1]]=preg_replace('~^(?:\d+/\d+\s*·\s*|[\s·.]+)|[\s·]+$~u','',$plain);
 }
 $groups=[];$plan=[];
 foreach(file('docs/LAUNCH_PRIORITY_PLAN_RU.md') as $line){
