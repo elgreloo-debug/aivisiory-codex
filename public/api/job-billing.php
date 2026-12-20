@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../../src/Dashboard/ProjectRepository.php';
 require_once __DIR__.'/../../src/Security.php';
 require_once __DIR__.'/../../src/SessionGuard.php';
 require_once __DIR__.'/../../src/Db.php';
@@ -33,7 +34,7 @@ try {
  $action=$req['action']??null;
  if(!in_array($action,['quote','confirm'],true))throw new \InvalidArgumentException('INVALID_ACTION');
  $db=Db::connect();
- if(!Security::projectAccess($db,$identity['tenant_id'],$identity['user_id'],$project))throw new \DomainException('FORBIDDEN');
+ if(!\AIVisiory\Dashboard\ProjectRepository::activeProject($db,$identity['tenant_id'],$identity['user_id'],$project))throw new \DomainException('FORBIDDEN');
  $job=Jobs::read($db,$identity['user_id'],$project,$jobId);
  if(!$job||($action==='quote'&&!in_array($job['status'],['CREATED','VALIDATED'],true)))throw new \DomainException('JOB_NOT_QUOTABLE');
  $mock=\AIVisiory\Finance\MockWorkflow::enabled($db)&&str_starts_with($jobId,'report-');

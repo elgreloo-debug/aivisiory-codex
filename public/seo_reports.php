@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../src/Dashboard/ProjectRepository.php';
 require_once __DIR__.'/../src/Security.php';
 require_once __DIR__.'/../src/SessionGuard.php';
 require_once __DIR__.'/../src/Db.php';
@@ -18,7 +19,7 @@ try {
  $project=filter_var($_GET['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
  if($project===false||$project===null)throw new InvalidArgumentException('Invalid project');
  $db=Db::connect();$tenant=(int)$identity['tenant_id'];$user=(int)$identity['user_id'];
- if(!Security::projectAccess($db,$tenant,$user,$project))throw new RuntimeException('FORBIDDEN');
+ if(!\AIVisiory\Dashboard\ProjectRepository::activeProject($db,$tenant,$user,$project))throw new RuntimeException('FORBIDDEN');
  $requested=filter_var($_GET['page']??1,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>100000]]);
  if(!$requested)throw new InvalidArgumentException('INVALID_PAGE');
  $result=RecentReports::pageForProject($db,$tenant,$user,$project,$requested,50);

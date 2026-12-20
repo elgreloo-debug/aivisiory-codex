@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../../src/Dashboard/ProjectRepository.php';
 require_once __DIR__.'/../../src/HistoryNumberPrecision.php';
 require_once __DIR__.'/../../src/Http/HttpWallDeadline.php';\AIVisiory\Http\HttpWallDeadline::beginForRequest();
 require_once __DIR__.'/../../src/Security.php';
@@ -31,7 +32,7 @@ try {
  $project=filter_var($request['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
  if(!$project)throw new InvalidArgumentException('INVALID_PROJECT');
  $db=Db::connect();
- if(!Security::projectAccess($db,$identity['tenant_id'],$identity['user_id'],$project))throw new RuntimeException('FORBIDDEN');
+ if(!\AIVisiory\Dashboard\ProjectRepository::activeProject($db,$identity['tenant_id'],$identity['user_id'],$project))throw new RuntimeException('FORBIDDEN');
  if($method==='POST'&&($request['action']??null)==='from_report'){
   require_once __DIR__.'/../../src/ServiceWorkbench/JobBridge.php';
   $report=filter_var($request['report_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);

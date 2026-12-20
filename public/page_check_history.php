@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../src/Dashboard/ProjectRepository.php';
 require_once __DIR__.'/../src/Security.php';require_once __DIR__.'/../src/SessionGuard.php';require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/Seo/PageCheckHistory.php';
 use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Infrastructure\Db;use AIVisiory\Seo\PageCheckHistory;
 Security::headers();header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');
@@ -10,7 +11,7 @@ try{
  $project=filter_var($_GET['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
  $urlId=filter_var($_GET['url_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
  if(!$project||!$urlId)throw new \InvalidArgumentException('INVALID_SELECTION');
- $db=Db::connect();if(!Security::projectAccess($db,$identity['tenant_id'],$identity['user_id'],$project)||!Security::urlAccess($db,$identity['tenant_id'],$project,$urlId))throw new \RuntimeException('FORBIDDEN');
+ $db=Db::connect();if(!\AIVisiory\Dashboard\ProjectRepository::activeProject($db,$identity['tenant_id'],$identity['user_id'],$project)||!Security::urlAccess($db,$identity['tenant_id'],$project,$urlId))throw new \RuntimeException('FORBIDDEN');
  $checkId=filter_var($_GET['check_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
  if(isset($_GET['check_id'])&&!$checkId)throw new \InvalidArgumentException('INVALID_CHECK_ID');
  if($checkId){

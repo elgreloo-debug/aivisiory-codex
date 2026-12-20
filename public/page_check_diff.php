@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../src/Dashboard/ProjectRepository.php';
 require_once __DIR__.'/../src/Security.php';
 require_once __DIR__.'/../src/SessionGuard.php';
 require_once __DIR__.'/../src/Db.php';
@@ -19,7 +20,7 @@ try{
  $urlId=filter_var($_GET['url_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
  if(!$project||!$urlId)throw new \InvalidArgumentException('INVALID_SELECTION');
  $db=Db::connect();
- if(!Security::projectAccess($db,$identity['tenant_id'],$identity['user_id'],$project)||!Security::urlAccess($db,$identity['tenant_id'],$project,$urlId))throw new \RuntimeException('FORBIDDEN');
+ if(!\AIVisiory\Dashboard\ProjectRepository::activeProject($db,$identity['tenant_id'],$identity['user_id'],$project)||!Security::urlAccess($db,$identity['tenant_id'],$project,$urlId))throw new \RuntimeException('FORBIDDEN');
  $pair=PageCheckHistory::latestPair($db,$identity['tenant_id'],$project,$urlId);
  if(!$pair){echo json_encode(['status'=>'INSUFFICIENT_HISTORY','comparison'=>null]);exit;}
  $diff=PageCheckDiff::compare($pair[0]['report'],$pair[1]['report']);
