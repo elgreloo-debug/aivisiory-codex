@@ -117,3 +117,28 @@ try {
     unlink($path);
 }
 echo "PASS 10 invalid metric types, 37 service summaries and malformed snapshot isolation\n";
+
+$month=static fn($y,$m,$v)=>['year'=>$y,'month'=>$m,'search_volume'=>$v];
+$series=[$month(2026,11,100),$month(2026,12,50),$month(2027,1,0),$month(2027,2,20),
+    $month(2027,4,40),$month(2027,5,null),$month(2027,6,75)];
+$expected=[['2026-11',100,'—'],['2026-12',50,-50.0],['2027-01',0,-100.0],['2027-02',20,'—'],
+    ['2027-04',40,'—'],['2027-05','—','—'],['2027-06',75,'—']];
+$sample=new AIVisiory\Research\Reports('demo.example',0,0,0,0,10,'en');
+$sample->ideas[0]['trend']=array_reverse($series);
+if($sample->report(56)[1]!==$expected)throw new RuntimeException('Calendar comparison mismatch');
+$badSeries=[
+    [$series[1],$series[1]],[$month('2026',1,10)],[$month(2026,0,10)],[$month(2026,13,10)],
+    [$month(2026,1,-1)],[$month(2026,1,'0')],[['year'=>2026,'month'=>1]],[false],['bad'=>true],
+];
+foreach(['volume','ideas'] as $route){
+    $measure=static function(array $values)use($route,$r,$task){
+        $result=$route==='volume'?[$values]:[['items'=>[['keyword'=>'test','keyword_info'=>$values]]]];
+        return SandboxFeed::metrics($route,['tasks'=>[['result'=>$result]+$task]]+$r);
+    };
+    $measure(['monthly_searches'=>$series,'search_volume'=>0,'cpc'=>0.0]);
+    foreach([...array_map(fn($v)=>['monthly_searches'=>$v],$badSeries),['search_volume'=>-1],['cpc'=>'unknown']] as $values){
+        try { $measure($values); throw new RuntimeException('Invalid nested demand accepted'); }
+        catch (UnexpectedValueException) {}
+    }
+}
+echo "PASS monthly calendar, gaps, null, zero and 22 invalid Ads/Labs rows\n";

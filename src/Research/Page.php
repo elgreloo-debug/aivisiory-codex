@@ -126,9 +126,11 @@ $anchor=match(true){
 <section><h2><?=$t('Вопрос по проекту|Запитання про проєкт|Ask about project')?></h2>
 <div id="dialog" role="log"></div>
 <?php
+$demand=$s->report(56)[1];
+$latest=$demand[array_key_last($demand)]??['—','—'];
 $answers=[
     ['Позиция|Позиція|Rank',$term.' · #'.$s->ranks[$host][$s->q],50],
-    ['Спрос|Попит|Demand',$term.' · '.$s->ideas[$s->q]['search_volume'].' / '.$t('месяц|місяць|month'),56],
+    ['Спрос|Попит|Demand',$term.' · '.$latest[1].' / '.$latest[0],56],
     ['Конкурент|Конкурент|Competitor',$s->competitor.' · '.$term.' · #'.$s->ranks[$s->competitor][$s->q],50],
     ['Ссылки|Посилання|Links',$host.' · '.count($s->report(60)[1]),60]
 ];

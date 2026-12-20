@@ -63,6 +63,8 @@ final class AccountScope
                 AND k.REFERENCED_TABLE_SCHEMA=c.TABLE_SCHEMA
               WHERE c.TABLE_SCHEMA=DATABASE() AND t.TABLE_TYPE='BASE TABLE'
                 AND (k.REFERENCED_TABLE_NAME='users' OR c.COLUMN_NAME REGEXP '(^|_)user_id$'
+                  OR LOWER(c.COLUMN_NAME) REGEXP '(^|_)(uid|(user|owner|actor|customer|creator|editor|author|reviewer|member|operator|assignee|recipient|sender|requester|approver|account)_(id|ref|key|uuid))$'
+                  OR LOWER(c.COLUMN_NAME) REGEXP '(_by_id|_by_user|_to_id)$'
                   OR c.COLUMN_NAME IN ('created_by','updated_by','checked_by','approved_by','assigned_to',
                     'closed_by','deleted_by','revoked_by','requested_by','actor_id','author_id','reviewer_id',
                     'owner_id','operator_id'))

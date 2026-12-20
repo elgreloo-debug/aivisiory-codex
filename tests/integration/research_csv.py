@@ -123,6 +123,15 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 query=page.locator('[name=term] option:checked').inner_text()
                 assert query=='bike helmet vs skate helmet'
                 assert page.locator('#advice-row-1 td').first.inner_text()==query
+                chat=page.url
+                page.locator('[data-answer]').nth(1).click()
+                demand=page.locator('#dialog a').inner_text()
+                page.locator('#dialog a').click()
+                page.wait_for_url('**/*#latest-demand')
+                month,volume,_=page.locator('#latest-demand td').all_inner_texts()
+                assert query in demand and volume+' / '+month in demand
+                assert page.locator('[name=term] option:checked').inner_text()==query
+                page.goto(chat)
                 page.locator('[data-answer]').first.click()
                 answer=page.locator('#dialog a').inner_text()
                 page.locator('#dialog a').click()

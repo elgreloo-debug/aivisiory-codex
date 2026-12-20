@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace AIVisiory\Research;
 require_once __DIR__.'/Sample.php';
+require_once __DIR__.'/MonthlyDemand.php';
 require_once __DIR__.'/Advice.php';
 
 final class Reports {
@@ -113,11 +114,8 @@ final class Reports {
                 if($id===72)$note='CPC · United States · USD · '.$model.' · Σ clicks × CPC ≈ $'.number_format($sum,2);
                 break;
             case 56:
-                $head=[$date,$monthly,'Δ %'];$prev=null;
-                foreach($a[$q]['trend'] as $r){
-                    $v=$r['search_volume'];
-                    $rows[]=[sprintf('%04d-%02d',$r['year'],$r['month']),$v,$prev?round(($v/$prev-1)*100,1):'—'];$prev=$v;
-                }
+                $head=[$date,$monthly,'Δ %'];
+                $rows=MonthlyDemand::rows($a[$q]['trend']);
                 break;
             case 71:case 74:
                 $head=[$date,'URL','Материал|Матеріал|Article',$id===71?'Ссылки|Посилання|Links':'→ Velo'];

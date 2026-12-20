@@ -114,6 +114,8 @@ final class SandboxFeed
                 continue;
             }
             $v=$row[$field];
+            if ($field==='monthly_searches') { MonthlyDemand::ordered($v); continue; }
+            if ($field==='keyword_info'&&is_array($v)) self::validateRow('volume',self::fields('volume'),$v);
             $ok=match($field) {
                 'is_new','is_lost','is_broken','dofollow'=>is_bool($v),
                 'search_volume','backlinks','lost_backlinks','new_backlinks'=>is_int($v)&&$v>=0,
@@ -121,7 +123,6 @@ final class SandboxFeed
                 'domain_rank','cpc'=>$number($v),
                 'rating'=>is_array($v)&&array_key_exists('value',$v)
                     &&($v['value']===null||($number($v['value'])&&$v['value']<=5)),
-                'monthly_searches'=>is_array($v)&&array_is_list($v),
                 'keyword_info'=>is_array($v)&&!array_is_list($v),
                 'date'=>is_string($v)&&preg_match('/^(\d{4})-(\d\d)-(\d\d)(?: (?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d [+-](?:0\d|1[0-4]):[0-5]\d)?$/D',$v,$parts)
                     &&checkdate((int)$parts[2],(int)$parts[3],(int)$parts[1]),
