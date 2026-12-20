@@ -70,6 +70,11 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }
  await p.goto(base+'/aivisiory/analysis-workspace?lang=ru');
+ const selector=p.locator('#project-selector');
+ assert.equal(await selector.inputValue(),'');
+ assert.equal(await selector.locator('option:checked:disabled').count(),1);
+ assert.equal(await selector.locator('option:enabled').count(),2);
+ assert.equal(await selector.evaluate(e=>e.checkValidity()),false);
  await p.locator('details summary').first().click();
  await p.fill('input[name=hostname]','three.test');
  await p.click('[name=connect_google]');
