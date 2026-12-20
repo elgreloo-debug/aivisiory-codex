@@ -37,7 +37,7 @@ final class LocalReportStore {
    $q=$db->prepare('SELECT COUNT(*) FROM local_page_reports WHERE tenant_id=? AND project_id=? AND user_id=? AND created_at>=DATE_SUB(UTC_TIMESTAMP(),INTERVAL 10 MINUTE)');$q->execute([$tenant,$project,$user]);
    if((int)$q->fetchColumn()>=60)throw new \RuntimeException('LOCAL_ANALYSIS_RATE_LIMIT');
    $result=LocalPageBundle::run(['url'=>$url['url'],'html'=>$html,'project_id'=>$project,'lang'=>$lang,'diagnostic_version'=>'v272','http_evidence'=>$httpEvidence,'crawl_evidence'=>$crawlEvidence]);
-   $previous=$db->prepare('SELECT id,report_json FROM local_page_reports WHERE tenant_id=? AND project_id=? AND url_id=? ORDER BY id DESC LIMIT 1');$previous->execute([$tenant,$project,$urlId]);$baseline=$previous->fetch(\PDO::FETCH_ASSOC);
+   $previous=$db->prepare('SELECT id,report_json FROM local_page_reports WHERE tenant_id=? AND project_id=? AND user_id=? AND url_id=? ORDER BY id DESC LIMIT 1');$previous->execute([$tenant,$project,$user,$urlId]);$baseline=$previous->fetch(\PDO::FETCH_ASSOC);
    if($baseline){$old=json_decode($baseline['report_json'],true,64,JSON_THROW_ON_ERROR);$result['diagnostics']['comparison']=\AIVisiory\Audit\DiagnosticReport::compare($old['diagnostics']??['version'=>'legacy'],$result['diagnostics']);$result['diagnostics']['comparison']['baseline_report_id']=(int)$baseline['id'];}
 
    $json=json_encode($result,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
@@ -52,6 +52,7 @@ final class LocalReportStore {
   $alias=$kind==='urls'?'pu':'r';
   $from=$kind==='urls'?'FROM project_urls pu':'FROM local_page_reports r JOIN project_urls pu ON pu.id=r.url_id AND pu.tenant_id=r.tenant_id AND pu.project_id=r.project_id';
   $from.=' JOIN project_memberships pm ON pm.tenant_id='.$alias.'.tenant_id AND pm.project_id='.$alias.'.project_id AND pm.user_id=? AND pm.revoked_at IS NULL JOIN tenant_memberships tm ON tm.tenant_id='.$alias.'.tenant_id AND tm.user_id=? AND tm.revoked_at IS NULL WHERE '.$alias.'.tenant_id=? AND '.$alias.'.project_id=?';$params=[$user,$user,$tenant,$project];
+  if($kind==='reports'){$from.=' AND r.user_id=?';$params[]=$user;}
   if($search!==''){$from.=" AND pu.url LIKE ? ESCAPE '!'";$params[]='%'.str_replace(['!','%','_'],['!!','!%','!_'],$search).'%';}
   if($kind==='reports'&&$state!=='all')$from.=$state==='issues'?' AND r.issues>0':' AND r.issues=0';
   return [$from,$params];
@@ -74,6 +75,18 @@ final class LocalReportStore {
   if(!$row)throw new \RuntimeException('LOCAL_REPORT_NOT_FOUND');
   $result=json_decode($row['report_json'],true,64,JSON_THROW_ON_ERROR);
   if(($result['source']??'')!=='USER_SUPPLIED_HTML'||($result['status']??'')!=='LOCAL_ANALYSIS_NOT_LIVE'||($result['billing_status']??'')!=='NOT_BILLABLE')throw new \RuntimeException('INVALID_LOCAL_REPORT');
+  // Earlier versions could select the last snapshot of any member on this URL.
+  if(isset($result['diagnostics']['comparison'])){
+   $prior=$result['diagnostics']['comparison']['baseline_report_id']??null;
+   $visible=false;
+   if(is_int($prior)&&$prior>0&&$prior<$id){
+    $q=$db->prepare('SELECT 1 FROM local_page_reports
+      WHERE tenant_id=? AND project_id=? AND user_id=? AND url_id=? AND id=?');
+    $q->execute([$tenant,$project,$user,$row['url_id'],$prior]);
+    $visible=(bool)$q->fetchColumn();
+   }
+   if(!$visible)$result['diagnostics']['comparison']=['status'=>'NO_BASELINE'];
+  }
   unset($row['report_json']);$row['result']=$result;return $row;
  }
  public static function projectPage(\PDO $db,int $tenant,int $user,int $page=1):array {

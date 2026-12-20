@@ -25,7 +25,7 @@ try {
     $reportId = filter_var($matches[1], FILTER_VALIDATE_INT, ['options'=>['min_range'=>1]]);
     if ($reportId === false) throw new InvalidArgumentException('INVALID_REPORT_ID');
     $db = Db::connect();
-    $q = $db->prepare('SELECT r.project_id FROM local_page_reports r JOIN project_memberships pm ON pm.tenant_id=r.tenant_id AND pm.project_id=r.project_id AND pm.user_id=r.user_id AND pm.revoked_at IS NULL JOIN tenant_memberships tm ON tm.tenant_id=r.tenant_id AND tm.user_id=r.user_id AND tm.revoked_at IS NULL WHERE r.id=? AND r.tenant_id=? AND r.user_id=? LIMIT 1');
+    $q = $db->prepare('SELECT r.project_id FROM local_page_reports r JOIN projects p ON p.tenant_id=r.tenant_id AND p.id=r.project_id AND p.archived_at IS NULL JOIN project_memberships pm ON pm.tenant_id=r.tenant_id AND pm.project_id=r.project_id AND pm.user_id=r.user_id AND pm.revoked_at IS NULL JOIN tenant_memberships tm ON tm.tenant_id=r.tenant_id AND tm.user_id=r.user_id AND tm.revoked_at IS NULL WHERE r.id=? AND r.tenant_id=? AND r.user_id=? LIMIT 1');
     $q->execute([$reportId, $identity['tenant_id'], $identity['user_id']]);
     $projectId = $q->fetchColumn();
     if ($projectId === false) { http_response_code(404); exit($errors['not_found']); }
