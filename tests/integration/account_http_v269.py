@@ -102,8 +102,13 @@ finally:
  if 'PHP Warning' in log or 'PHP Fatal' in log:
   # Do not expose token URLs, mail payloads, passwords or cookies in CI.
   locations=set(re.findall(r'PHP (?:Warning|Fatal).*? in (?:.*/)?([A-Za-z0-9_.-]+) on line ([0-9]+)',log))
-  categories=['Array to string conversion','Undefined array key','session_start','session_destroy','session_regenerate_id','headers already sent','PHP Startup','PHP Request Startup','POST Content-Length','Permission denied','Failed to open stream','Undefined variable','Cannot modify header','file_get_contents','setcookie','unlink','mkdir','session_write_close','Trying to access array offset','Unknown:','session_set_cookie_params']
+  categories=['Module','already loaded','loaded twice','Failed loading','Invalid','Unable to load','Deprecated','Unknown','POST data','POST Content','multipart','JIT','opcache','Opcode','OPcache','Zend','disabled','Xdebug','address','bind','SSL','Allowed memory','Content-Type','timed out','boundary','Input variables','Input variable','cookie','Session','headers','temporary','temp file','open_basedir','open stream','Failed','request body','Array to string conversion','Undefined array key','session_start','session_destroy','session_regenerate_id','headers already sent','PHP Startup','PHP Request Startup','POST Content-Length','Permission denied','Failed to open stream','Undefined variable','Cannot modify header','file_get_contents','setcookie','unlink','mkdir','session_write_close','Trying to access array offset','Unknown:','session_set_cookie_params']
   warnings=[line for line in log.splitlines() if 'PHP Warning' in line or 'PHP Fatal' in line]
   markers=[key for key in categories if any(key in line for line in warnings)]
+  # The listening banner precedes the first HTTP request. Only report pre-request startup diagnostics.
+  prefix=log.split('Development Server',1)[0]
+  if 'Development Server' in log and 'Accepted' not in prefix:
+   for line in warnings:
+    if line in prefix:print('Server startup:',line[:180])
   raise RuntimeError('PHP runtime warning/error at '+str(sorted(locations))+' '+str(markers)+' count='+str(len(warnings)))
 print(json.dumps({'passed':sum(x['status']=='PASS' for x in rows),'cases':rows}));raise SystemExit(any(x['status']=='FAIL' for x in rows))
