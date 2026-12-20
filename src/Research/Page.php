@@ -55,12 +55,12 @@ final class Page {
 <?php endforeach?></details><?php endforeach?></nav></aside>
 <main>
 <?php if(in_array($id,[44,45,46,47,57,73],true)) SerpPanel::show($project,$host,$lang); ?>
-<header><b><?=$e($host)?></b><span>DEMO · 28.11.2026</span></header>
+<header id="report-context" data-date="2026-11-28" data-project="<?=$project?>"><b><?=$e($host)?></b><span>DEMO · 28.11.2026</span></header>
 <h1><?=$e($title)?></h1>
-<p><?=$source?> · <?=$t('Данные вымышлены. Запросы и списания отключены.|Дані вигадані. Запити та списання вимкнено.|Synthetic data. Requests and charges disabled.')?></p>
+<p id="report-source"><?=$source?> · <?=$t('Данные вымышлены. Запросы и списания отключены.|Дані вигадані. Запити та списання вимкнено.|Synthetic data. Requests and charges disabled.')?></p>
 <?php SandboxFeed::display($id,$t); ?>
-<details class="about"><summary><?=$e($about)?></summary><p><?=$e(Help::about($lang,$id))?></p></details>
-<form method="get" action="/aivisiory/analysis-workspace">
+<details class="about" id="report-about"><summary><?=$e($about)?></summary><p><?=$e(Help::about($lang,$id))?></p></details>
+<form id="report-filters" method="get" action="/aivisiory/analysis-workspace">
 <input type="hidden" name="project_id" value="<?=$project?>"><input type="hidden" name="lang" value="<?=$lang?>">
 <?php
 $select('research','Сервис|Сервіс|Service',$ordered,$id);
@@ -72,7 +72,7 @@ if($id===46)$select('depth','TOP',[10=>10,20=>20,100=>100],$s->depth);
 ?>
 <button><?=$t('Показать|Показати|Show')?></button>
 </form>
-<section>
+<section id="report-results">
 <div class="bar"><h2><?=$t('Результаты|Результати|Results')?> · <?=count($rows)?></h2>
 <button type="button" id="download" data-file="demo-<?=$id?>">↓ CSV</button></div>
 <?php if($note!==''):?><p><?=$e($note)?></p><?php endif?>

@@ -9,9 +9,30 @@
       const safe = /^[\s]*[=+@-]/.test(text) ? "'"+text : text;
       return '"'+safe.replaceAll('"','""')+'"';
     };
-    const rows = Array.from(document.querySelectorAll('table tr'), row =>
-      Array.from(row.cells, td => cell(td.textContent)).join(','));
-    const csv = ['DEMO,'+cell(document.querySelector('h1').textContent)+',2026-11-28', ...rows].join('\r\n');
+    const context = byId('report-context');
+    const results = byId('report-results');
+    const about = byId('report-about');
+    const table = Array.from(results.querySelectorAll('table tr'), row =>
+      Array.from(row.cells, td => td.textContent));
+    const metadata = [
+      ['DEMO', document.querySelector('h1').textContent, context.dataset.date],
+      [t('Проект','Проєкт','Project'), context.dataset.project, context.querySelector('b').textContent],
+      [t('Источник','Джерело','Source'), byId('report-source').textContent]
+    ];
+    // Selects can contain unsent edits. Export the original rendered parameters.
+    for (const select of byId('report-filters').querySelectorAll('select')) {
+      const original = Array.from(select.options).find(option => option.defaultSelected);
+      if (original) metadata.push([select.labels[0].firstChild.textContent, original.textContent]);
+    }
+    const notes = [[about.querySelector('summary').textContent, about.querySelector('p').textContent]];
+    for (const p of results.querySelectorAll(':scope > p')) notes.push([p.textContent]);
+    for (const block of document.querySelectorAll('main > .remedy')) {
+      notes.push([block.querySelector('h2').textContent, block.querySelector('p').textContent,
+        block.querySelector('a')?.textContent || '']);
+    }
+    const width = Math.max(3,table[0].length);
+    const csv = [...metadata, [], ...table, [], ...notes]
+      .map(row => Array.from({length:width},(_,i) => cell(row[i] ?? '')).join(',')).join('\r\n');
     const url = URL.createObjectURL(new Blob(['\ufeff', csv],{type:'text/csv;charset=utf-8'}));
     const link = document.createElement('a');
     link.href = url;

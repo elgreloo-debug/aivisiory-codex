@@ -88,3 +88,11 @@ jobs:
           trap 'kill "$web" 2>/dev/null || true' EXIT
           curl --retry 5 --retry-connrefused -sS -o /dev/null "http://$DASHBOARD_ADDRESS/aivisiory/login"
           timeout 300s node tests/integration/customer_path.cjs
+          if [[ "$UI_ENGINE" == chromium ]]; then
+            python3 -m venv "$RUNNER_TEMP/csv-check"
+            "$RUNNER_TEMP/csv-check/bin/pip" install -q playwright==1.56.0
+            export PHP_BIN="$RUNNER_TEMP/php-csv" PUBLIC_TEST_PORT=8123
+            printf '#!/bin/bash\nexec php -d session.save_path="%s" "$@"\n' "$sessions" > "$PHP_BIN"
+            chmod 700 "$PHP_BIN"
+            timeout 180s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/research_csv.py
+          fi
