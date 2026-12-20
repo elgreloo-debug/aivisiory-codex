@@ -23,8 +23,10 @@
     const notes = [[about.querySelector('summary').textContent, about.querySelector('p').textContent]];
     for (const p of results.querySelectorAll(':scope > p')) notes.push([p.textContent]);
     for (const block of document.querySelectorAll('main > .remedy')) {
-      notes.push([block.querySelector('h2').textContent, block.querySelector('p').textContent,
-        block.querySelector('a')?.textContent || '']);
+      for (const note of block.querySelectorAll('p')) {
+        notes.push([block.querySelector('h2').textContent,note.textContent,
+          block.querySelector(':scope > a')?.textContent || '']);
+      }
     }
     const width = Math.max(3,table[0].length);
     window.downloadReportCsv(button.dataset.file,[...metadata, [], ...table, [], ...notes],width);

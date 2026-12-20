@@ -79,7 +79,7 @@ if($id===46)$select('depth','TOP',[10=>10,20=>20,100=>100],$s->depth);
 <?php if($note!==''):?><p><?=$e($note)?></p><?php endif?>
 <div class="scroll" tabindex="0" role="region" aria-label="<?=$e($title)?>">
 <table><thead><tr><?php foreach($headers as $h):?><th scope="col"><?=$e($t($h))?></th><?php endforeach?></tr></thead>
-<tbody><?php foreach($rows as $row):?><tr><?php foreach($row as $v):?><td><?=$e($v)?></td><?php endforeach?></tr><?php endforeach?></tbody></table>
+<tbody><?php $rowNumber=0; foreach($rows as $row):?><tr<?php if($id>=81):?> id="advice-row-<?=++$rowNumber?>" tabindex="-1"<?php endif?>><?php foreach($row as $v):?><td><?=$e($v)?></td><?php endforeach?></tr><?php endforeach?></tbody></table>
 </div>
 <?php if(!$rows):?><p><?=$t('Совпадений нет|Збігів немає|No matches')?></p><?php endif?>
 </section>
@@ -87,7 +87,17 @@ if($id===46)$select('depth','TOP',[10=>10,20=>20,100=>100],$s->depth);
 <?php if($id>=81): [$sourceId,,$hint]=AdviceEvidence::guide($id); ?>
 <section class="remedy"><h2><?=$t('Как проверить вывод|Як перевірити висновок|How to verify')?></h2>
 <p><?=$e($t($hint))?></p>
-<a href="<?=$url($sourceId)?>"><?=$e($catalog[$sourceId][$lang])?> →</a></section>
+<a href="<?=$url($sourceId)?>"><?=$e($catalog[$sourceId][$lang])?> →</a>
+<?php $example=AdviceEvidence::example($plans[0]); ?>
+<?php if ($example['rows']): ?>
+<p><?=$t('Демопример без вызова ИИ. Проверьте первую строку таблицы.|Демоприклад без виклику ШІ. Перевірте перший рядок таблиці.|Offline example without AI. Check the first row in the table.')?>
+<?php foreach ($example['rows'] as $number=>$row): ?>
+<a href="#advice-row-<?=$number?>"><?=$t('Строка|Рядок|Row')?> <?=$number?> →</a>
+<?php endforeach?></p>
+<?php else: ?>
+<p><?=$t('Недостаточно данных для проверки.|Недостатньо даних для перевірки.|Insufficient data to verify.')?></p>
+<?php endif?>
+</section>
 <?php endif?>
 <?php if($id===85):?>
 <section><h2><?=$t('Проверка текста|Перевірка тексту|Draft check')?></h2>

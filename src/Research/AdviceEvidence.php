@@ -35,19 +35,46 @@ final class AdviceEvidence
         return $facts;
     }
 
+    /** Walk through one synthetic selection without a transport or a model. */
+    public static function example(array $request):array
+    {
+        $body=$request['body'];
+        $facts=json_decode($body['messages'][1]['content'],true,16,JSON_THROW_ON_ERROR);
+        $example=['action'=>$facts['actions'][0],'digest'=>$facts['digest'],'evidence'=>$facts['baseline']?[1]:[]];
+        return self::resolve($request,[
+            'model'=>$body['model'],'choices'=>[['finish_reason'=>'stop',
+                'message'=>['role'=>'assistant','content'=>json_encode($example,JSON_THROW_ON_ERROR)]]],
+        ]);
+    }
+
     public static function resolve(array $request,array $response):array
     {
         Groq::inspectRequest($request);
         $body=$request['body'];
         $facts=json_decode($body['messages'][1]['content'],true,16,JSON_THROW_ON_ERROR);
-        $choice=$response['choices'][0]??[];
+        if (!is_array($facts)||!is_array($facts['baseline']??null)||!array_is_list($facts['baseline'])
+            || !is_int($facts['service']??null)||$facts['service']<81||$facts['service']>92
+            || $body['messages'][0]['content']!==self::PROMPT) {
+            throw new \UnexpectedValueException('INVALID_EVIDENCE');
+        }
+        $original=$facts;
+        unset($original['digest']);
+        if (self::facts($facts['service'],$original)!==$facts) throw new \UnexpectedValueException('CHANGED_EVIDENCE');
+        if (isset($response['error']) || !is_array($response['choices']??null)
+            || !array_is_list($response['choices']) || count($response['choices'])!==1) {
+            throw new \UnexpectedValueException('UNUSABLE_COMPLETION');
+        }
+        $choice=$response['choices'][0];
         $json=$choice['message']['content']??null;
-        if (($response['model']??null)!==$body['model'] || count($response['choices']??[])!==1
+        if (($response['model']??null)!==$body['model']
             || ($choice['finish_reason']??null)!=='stop' || ($choice['message']['role']??null)!=='assistant'
+            || isset($choice['message']['refusal']) || isset($choice['message']['function_call'])
             || isset($choice['message']['tool_calls']) || !is_string($json) || strlen($json)>2048) {
             throw new \UnexpectedValueException('UNUSABLE_COMPLETION');
         }
-        $answer=json_decode($json,true,5,JSON_THROW_ON_ERROR);
+        $decoded=json_decode($json,false,5);
+        if (!is_object($decoded)) throw new \UnexpectedValueException('UNSUPPORTED_ADVICE');
+        $answer=(array)$decoded;
         $ids=$answer['evidence']??null;
         $rows=$facts['baseline'];
         if (!is_array($answer) || count($answer)!==3 || ($answer['digest']??null)!==$facts['digest']

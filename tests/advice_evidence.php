@@ -25,7 +25,31 @@ foreach (['ru','en','uk'] as $locale) {
             try { AdviceEvidence::resolve($request,$wrap($bad+$answer)); throw new Exception('untrusted selection'); }
             catch (UnexpectedValueException) {}
         }
+        $valid=$wrap($answer);
+        $choice=$valid['choices'][0];
+        $object=$valid;
+        $object['choices'][0]['message']['content']=json_encode(['evidence'=>(object)[1]]+$answer,JSON_THROW_ON_ERROR);
+        foreach ([
+            ['error'=>['message'=>'invalid']]+$valid,
+            ['choices'=>'bad']+$valid,
+            ['choices'=>[['finish_reason'=>'length']+$choice]]+$valid,
+            ['choices'=>[['message'=>['refusal'=>'no']+$choice['message']]+$choice]]+$valid,
+            ['choices'=>[['message'=>['function_call'=>[]]+$choice['message']]+$choice]]+$valid,
+            $object,
+        ] as $bad) {
+            try { AdviceEvidence::resolve($request,$bad); throw new Exception('invalid completion accepted'); }
+            catch (UnexpectedValueException) {}
+        }
+        $changed=$request;
+        $changed['body']['messages'][1]['content']=json_encode(['baseline'=>[['changed']]]+$facts,JSON_THROW_ON_ERROR);
+        try { AdviceEvidence::resolve($changed,$valid); throw new Exception('mutated baseline'); }
+        catch (UnexpectedValueException) {}
+        if ($facts['baseline'] && (!str_contains($html,'href="#advice-row-1"')||!str_contains($html,'id="advice-row-1"')))
+            throw new Exception('missing report row');
+        $empty=$request;
+        $empty['body']['messages'][1]['content']=json_encode(AdviceEvidence::facts($id,['baseline'=>[]]),JSON_THROW_ON_ERROR);
+        if (AdviceEvidence::example($empty)!==['action'=>'insufficient','rows'=>[]]) throw new Exception('empty');
         $count++;
     }
 }
-echo "PASS $count localized advice contracts, evidence links and 252 rejected selections, no model calls\n";
+echo "PASS $count localized advice contracts, evidence links and 504 rejected selections and envelopes, no model calls\n";

@@ -52,3 +52,4 @@ output{display:block}
 .remedy{border-left:4px solid #c77a00}
 .remedy p{margin-bottom:0}
 #serp-snapshots{overflow-wrap:anywhere;min-width:0;margin-bottom:1.25rem}#serp-snapshots summary{cursor:pointer;padding:.5rem 0}#serp-snapshots li{margin:.45rem 0}
+#report-results tr:target,#report-results tr:focus-visible{outline:3px solid currentColor;outline-offset:-3px;scroll-margin-block:1rem}

@@ -70,6 +70,10 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 for n in range(44,93):
                     response=page.goto(f'{base}/aivisiory/analysis-workspace?project_id={p}&lang={lang}&research={n}&market=1&depth=100')
                     assert response.ok,(n,response.status)
+                    if n>=81 and page.locator('#report-results tbody tr').count():
+                        page.locator('a[href="#advice-row-1"]').click()
+                        page.wait_for_function("document.activeElement.id==='advice-row-1'")
+                        assert page.locator('#advice-row-1').count()==1
                     if n==85:
                         page.fill('#draft','PRIVATE_DRAFT')
                         page.fill('#headline','PRIVATE_TITLE')
