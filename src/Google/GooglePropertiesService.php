@@ -25,13 +25,19 @@ final class GooglePropertiesService
 
     public function choices(array &$session,int $userId,string $hostname): array
     {
-        $sites=array_filter($this->getGscSites($userId),fn($s)=>ResourceChoice::coversHost($s['id'],$hostname));
-        $lists=['GSC'=>array_values($sites),'GA4'=>$this->getGa4Properties($userId)];
+        $sites=$otherSites=[];
+        foreach($this->getGscSites($userId) as $site){
+            if(ResourceChoice::coversHost($site['id'],$hostname)) $sites[]=$site;
+            else $otherSites[]=$site['name'];
+        }
+        $lists=['GSC'=>$sites,'GA4'=>$this->getGa4Properties($userId)];
         $result=[];
         foreach($lists as $source=>$items){
             $scope=[$this->tenant,$userId,$this->project,$this->connection,$source];
             $result[$source]=[$items,ResourceChoice::issue($session,$scope,$items,time())];
         }
+        // Only the matching sites above are issued a session-bound choice.
+        $result['GSC']['otherSites']=$otherSites;
         return $result;
     }
 }

@@ -45,9 +45,9 @@ try {
 };
 require_once __DIR__.'/../src/Google/GoogleMetrics.php';
 [$explain,$skip,$continue,$refresh,$pages,$emptyPages,$columns,$retry]=match($lang){
- 'ru'=>['Подключите один или оба источника только для чтения. Выберите сайт Search Console и ресурс GA4. После привязки загрузятся данные страниц этого домена.','Пропустить и перейти к анализу','Перейти к анализу','Обновить данные страниц','До 25 страниц за 28 дней','За этот период данных для домена нет.',['Страница','Клики','Показы','Просмотры','Активные пользователи'],'Не удалось загрузить данные страниц. Повторите запрос.'],
- 'uk'=>['Підключіть одне або обидва джерела лише для читання. Виберіть сайт Search Console та ресурс GA4. Після прив’язки завантажаться дані сторінок цього домену.','Пропустити й перейти до аналізу','Перейти до аналізу','Оновити дані сторінок','До 25 сторінок за 28 днів','За цей період даних для домену немає.',['Сторінка','Кліки','Покази','Перегляди','Активні користувачі'],'Не вдалося завантажити дані сторінок. Повторіть запит.'],
- default=>['Connect either or both sources for read-only access. Select a Search Console site and a GA4 property. Linking loads page data for this domain.','Skip and continue to analysis','Continue to analysis','Refresh page data','Up to 25 pages over 28 days','No data for this domain in this period.',['Page','Clicks','Impressions','Views','Active users'],'Could not load page data. Try again.'],
+ 'ru'=>['Выберите аккаунт Google и разрешите AIVisiory читать данные. Затем выберите сайт Search Console и ресурс GA4 для этого проекта.','Пропустить и перейти к анализу','Перейти к анализу','Обновить данные страниц','До 25 страниц за 28 дней','За этот период данных для домена нет.',['Страница','Клики','Показы','Просмотры','Активные пользователи'],'Не удалось загрузить данные страниц. Повторите запрос.'],
+ 'uk'=>['Виберіть обліковий запис Google і дозвольте AIVisiory читати дані. Потім виберіть сайт Search Console та ресурс GA4 для цього проєкту.','Пропустити й перейти до аналізу','Перейти до аналізу','Оновити дані сторінок','До 25 сторінок за 28 днів','За цей період даних для домену немає.',['Сторінка','Кліки','Покази','Перегляди','Активні користувачі'],'Не вдалося завантажити дані сторінок. Повторіть запит.'],
+ default=>['Choose a Google account and grant AIVisiory read-only access. Then select a Search Console site and GA4 property for this project.','Skip and continue to analysis','Continue to analysis','Refresh page data','Up to 25 pages over 28 days','No data for this domain in this period.',['Page','Clicks','Impressions','Views','Active users'],'Could not load page data. Try again.'],
 };
 
 require_once __DIR__.'/../src/Google/GoogleOAuthService.php';
@@ -201,6 +201,7 @@ $crumbs = Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$t['dashboard'
 <?php elseif (!$enabled): ?>
 <p><?=$e($t['intro'])?></p><p class="notice" role="status"><?=$e($t['paused'])?></p>
 <?php endif; ?>
+<?php if(!$pair): ?>
 <?php if($activeProject): ?>
 <?php if($enabled): ?><p><?=$e($explain)?></p><?php endif; ?>
 <p><a id="continue-analysis" href="/aivisiory/analysis-workspace?project_id=<?=$project?>&amp;lang=<?=$e($lang)?>"><?=$e($bindings?$continue:$skip)?></a></p>
@@ -214,6 +215,7 @@ $crumbs = Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$t['dashboard'
 <button type="submit" name="source" value="<?=$source?>"<?=$enabled?'':' disabled'?>><?=$e($connect.' '.$name)?></button>
 <?php endforeach; ?>
 </form>
+<?php endif; ?>
 <?php if ($message !== ''): ?><p role="status"><?=$e($message)?></p><?php endif; ?>
 <?php foreach ($bindings as $binding): ?><p><strong><?=$e($binding['resource_type'])?></strong>: <?=$e($binding['display_name'])?></p><?php endforeach; ?>
 <?php if($pageReport!==null): $offset=$pageReport['source']==='GSC'?1:3; ?>
@@ -227,10 +229,12 @@ $crumbs = Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$t['dashboard'
 <?php endif; ?>
 <?php if (!$connections): ?><p><?=$e($t['empty'])?></p><?php endif; ?>
 <?php foreach ($connections as $connection):
+    $choosingPair=$pair && $pairId===(int)$connection['id'];
+    if($pair && !$choosingPair) continue;
     $kind=$connection['consent_source'];
     $labels=in_array($kind,['LEGACY','BOTH'],true)?$services:[$kind=>$services[$kind]];
 ?>
-<section class="panel"<?=($selection && $selection[0]===(int)$connection['id'])?' id="resources"':''?>>
+<section class="panel"<?=($choosingPair || $selection && $selection[0]===(int)$connection['id'])?' id="resources"':''?>>
 <h2><?=$e($t['connection'])?> · <?=$e(implode(' + ',$labels))?> · <?=$e($connection['google_email'])?></h2>
 <details><summary><?=$e($t["disconnect"])?></summary><p><?=$e($t["confirm"])?></p>
 <form method="post" action="?project_id=<?=$project?>&amp;lang=<?=$e($lang)?>">
@@ -241,7 +245,7 @@ $crumbs = Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$t['dashboard'
 </form>
 </details>
 <?php include __DIR__.'/../src/Google/integrations.php'; ?>
-<?php if ($enabled): foreach ($labels as $source=>$label):
+<?php if ($enabled && !$choosingPair): foreach ($labels as $source=>$label):
     $selected=$selection && $selection[0]===(int)$connection['id'] && $selection[1]===$source;
 ?>
 <form method="post" action="?project_id=<?=$project?>&amp;lang=<?=$e($lang)?>">

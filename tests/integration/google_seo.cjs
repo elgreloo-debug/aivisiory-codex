@@ -69,7 +69,7 @@ const base='http://localhost:8124', root=base+'/aivisiory/';
     const dest=new URL(res.headers().location);
     assert.equal(dest.origin,"https://accounts.google.com");
     const consent=dest.searchParams;
-    assert.equal(consent.get('prompt'),'consent');
+    assert.equal(consent.get('prompt'),'select_account consent');
     assert.equal(consent.get('code_challenge_method'),'S256');
     assert.equal(consent.get('redirect_uri'),root+'oauth/google/callback');
     const scopes=source==='BOTH'?['webmasters','analytics']:[source==='GSC'?'webmasters':'analytics'];

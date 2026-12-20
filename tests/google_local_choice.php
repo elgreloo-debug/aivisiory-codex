@@ -14,6 +14,7 @@ if(PHP_SAPI==='cli-server'){
     foreach(['GSC','GA4'] as $type){
         $url=GoogleOAuth::begin($state,1,1,1,$type);
         parse_str(parse_url($url,PHP_URL_QUERY),$params);
+        choiceCheck($params['prompt']==='select_account consent','Explicit account choice and consent required');
         $read=$type==='GSC'?'webmasters.readonly':'analytics.readonly';
         choiceCheck($params['scope']==="https://www.googleapis.com/auth/$read openid email",'Incorrect scope');
         choiceCheck($params['redirect_uri']===getenv('AIVISIORY_GOOGLE_REDIRECT_URI'),'Callback mismatch');
