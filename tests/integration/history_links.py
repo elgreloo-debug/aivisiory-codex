@@ -1,0 +1,94 @@
+"""Chromium, production workspace, test MySQL and two synthetic sessions."""
+import json
+import os
+import re
+import subprocess
+from urllib.parse import urlsplit, parse_qs
+from playwright.sync_api import sync_playwright
+
+if not __debug__ or os.getenv('AIVISIORY_ENV')!='test' or os.getenv('AIVISIORY_DISPOSABLE_DB')!='YES':
+    raise RuntimeError('Disposable environment required')
+base='http://127.0.0.1:'+str(int(os.environ['PUBLIC_TEST_PORT']))
+
+
+def change(command):
+    proc.stdin.write(command+'\n')
+    proc.stdin.flush()
+    assert proc.stdout.readline()=='ok\n'
+
+
+def fetch(context, link, status):
+    assert link.startswith(base+'/aivisiory/api/local-reports?')
+    response=context.request.get(link,max_redirects=0)
+    assert response.status==status, (response.status,status)
+    assert 'no-store' in response.headers['cache-control']
+    if status!=200:
+        assert 'content-disposition' not in response.headers and set(response.json())=={'error'}
+        return
+    assert response.body().startswith(b'%PDF-')
+    text=subprocess.run(['pdftotext','-','-'],input=response.body(),capture_output=True,
+                                  check=True).stdout.decode()
+    # Only the generated-at header changes on replay. Keep all source dates intact.
+    clean,count=re.subn(r'(?m)^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$','',text,count=1)
+    assert count==1,repr(text[:120])
+    return ''.join(clean.split())
+
+
+with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests/integration/history_links.php'],
+                      stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as proc:
+    try:
+        (sid,other),project,ids=json.loads(proc.stdout.readline())
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch(executable_path=os.environ['CHROME_BIN'])
+            page=browser.new_page(viewport={'width':375,'height':812})
+            peer=browser.new_context()
+            for context,key in [(page.context,sid),(peer,other)]:
+                context.add_cookies([dict(name='PHPSESSID',value=key,url=base)])
+            page.route('**/*',lambda r: r.continue_() if r.request.url.startswith(base+'/') else r.abort())
+            page.set_default_timeout(6000)
+            links={}
+            errors=[]
+            page.on('pageerror',lambda error: errors.append(str(error)))
+            for lang in ['en','ru','ua']:
+                assert page.goto(f'{base}/aivisiory/analysis-workspace?project_id={project}&lang={lang}').ok
+                panel=page.locator('#service-workbench > details').first
+                if not panel.evaluate('e=>e.open'):
+                    panel.locator('summary').first.press('Enter')
+                form=page.locator('#dataset-comparison-form')
+                group=form.locator('[name=group_by]')
+                pdf=page.locator('#dataset-comparison-pdf')
+                for service,mode,hidden in [('ga4','channel','query'),('gsc','query','channel'),('ga4','url','query')]:
+                    if mode=='url':
+                        group.select_option('url')
+                    form.locator('[name=filter_'+hidden+']').fill('unused-filter')
+                    for i,rid in enumerate(ids[service]):
+                        page.locator(f'#service-report-list [data-row="{rid}"] button').nth(i).press('Enter')
+                    assert group.input_value()==mode
+                    assert not pdf.is_visible()
+                    assert form.locator('[name=filter_'+hidden+']').is_disabled()
+                    form.locator('[name=filter_'+('channel' if service=='ga4' else 'query')+']').fill('')
+                    form.locator('button').first.press('Enter')
+                    pdf.wait_for(state='visible')
+                    link=pdf.evaluate('a=>a.href')
+                    query=parse_qs(urlsplit(link).query)
+                    assert query['group_by']==[mode] and 'unused-filter' not in link
+                    assert [int(query[k][0]) for k in ('compare_baseline','compare_current')]==ids[service]
+                    text=fetch(page.context,link,200)
+                    screen=''.join(page.locator('#dataset-comparison-result').inner_text().split())
+                    for token in ['Europe/Kyiv','2026-11-01',{'url':'example.org/a','channel':'OrganicSearch','query':'alpha'}[mode]]:
+                        assert token in text and token in screen,(lang,mode,token)
+                    links[link]=text
+            assert len(links)==9 and not errors
+            change('add')
+            for link,text in links.items():
+                assert fetch(page.context,link,200)==text
+                fetch(peer,link,404)
+            change('revoke')
+            for link in links:
+                fetch(page.context,link,403)
+            browser.close()
+    finally:
+        proc.stdin.close()
+        if proc.wait(timeout=10):
+            raise RuntimeError('History fixture failed')
+print('PASS 9 mobile comparisons, 36 PDF requests including replay, peer and revoked access')

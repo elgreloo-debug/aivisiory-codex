@@ -32,12 +32,63 @@
    root.replaceChildren();showMessage(t.error,true);
    if(mayMoveFocus()){message.tabIndex=-1;message.focus();}
   }
-  finally{controls.forEach(n=>n.disabled=false);root.removeAttribute('aria-busy');busy=false;}
+  finally{controls.forEach(n=>n.disabled=false);syncMode();root.removeAttribute('aria-busy');busy=false;}
  }
  const list=document.getElementById('service-report-list');
- function selectReports(){if(!list)return;for(const row of list.querySelectorAll('[data-row]')){const service=row.dataset.service;if(row.dataset.comparisonBound||!['gsc','gsc_queries','ga4','post_fix_impact','growth_opportunities','decline_detection'].includes(service))continue;row.dataset.comparisonBound='true';for(const side of ['baseline','current']){const button=add(row,'button',t[side]);button.type='button';button.setAttribute('aria-label',t[side]+' '+row.dataset.row);button.addEventListener('click',()=>{if(busy)return;const field=form.elements.namedItem('compare_'+side);field.value=row.dataset.row;if(['post_fix_impact','growth_opportunities','decline_detection'].includes(service)){form.elements.namedItem('group_by').value='__metrics';syncMode();}else if(form.elements.namedItem('group_by').value==='__metrics'){form.elements.namedItem('group_by').value=service==='ga4'?'channel':'query';syncMode();}field.dispatchEvent(new Event('input',{bubbles:true}));field.focus();});}}}
+ const dimensions=['query','url','device','country','channel'];
+ const group=form.elements.namedItem('group_by');
+ function chooseReport(side,row){
+  if(busy)return;
+  const service=row.dataset.service;
+  const allowed=service==='ga4'?['url','channel']:
+   ['gsc','gsc_queries'].includes(service)?['query','url','device','country']:[];
+  if(!allowed.length)group.value='__metrics';
+  else if(!group.value.split(',').every(key=>allowed.includes(key))){
+   group.value=service==='ga4'?'channel':'query';
+  }
+  const field=form.elements.namedItem('compare_'+side);
+  field.value=row.dataset.row;
+  field.dataset.selectedId=field.value;
+  field.dataset.source=service;
+  field.dispatchEvent(new Event('input',{bubbles:true}));
+  field.focus();
+ }
+ function selectReports(){
+  if(!list)return;
+  for(const row of list.querySelectorAll('[data-row]')){
+   if(row.dataset.comparisonBound||!['gsc','gsc_queries','ga4','post_fix_impact','growth_opportunities','decline_detection'].includes(row.dataset.service))continue;
+   row.dataset.comparisonBound='true';
+   for(const side of ['baseline','current']){
+    const button=add(row,'button',t[side]);
+    button.type='button';
+    button.setAttribute('aria-label',t[side]+' '+row.dataset.row);
+    button.addEventListener('click',()=>chooseReport(side,row));
+   }
+  }
+ }
  selectReports();if(list)new MutationObserver(selectReports).observe(list,{childList:true,subtree:true});
- function syncMode(){const scalar=form.elements.namedItem('group_by').value==='__metrics';for(const key of ['query','url','device','country','channel'])form.elements.namedItem('filter_'+key).closest('label').hidden=scalar;document.getElementById('dataset-metric-filter').hidden=!scalar;}form.elements.namedItem('group_by').addEventListener('change',syncMode);syncMode();
+ function syncMode(){
+  const scalar=group.value==='__metrics';
+  const sources=new Set(['compare_baseline','compare_current'].map(name=>form.elements.namedItem(name))
+   .filter(field=>field.value&&field.value===field.dataset.selectedId)
+   .map(field=>field.dataset.source));
+  const source=sources.size===1?[...sources][0]:null;
+  const shared=group.value==='url';
+  const ga=shared?source==='ga4':group.value.split(',').includes('channel');
+  const gsc=shared?['gsc','gsc_queries'].includes(source):!ga;
+  for(const key of dimensions){
+   const input=form.elements.namedItem('filter_'+key);
+   // URL alone is valid for either source. Never submit a hidden filter.
+   const hide=scalar||(ga&&!['url','channel'].includes(key))||(gsc&&key==='channel');
+   input.closest('label').hidden=hide;
+   input.disabled=hide;
+  }
+  document.getElementById('dataset-metric-filter').hidden=!scalar;
+ }
+ form.addEventListener('input',event=>{
+  if(['compare_baseline','compare_current'].includes(event.target.name))syncMode();
+ });
+ group.addEventListener('change',syncMode);syncMode();
  const current=form.elements.namedItem('compare_current'),hint=current.getAttribute('aria-describedby');
  form.addEventListener('submit',event=>{
   event.preventDefault();if(busy)return;
