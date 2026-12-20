@@ -1,0 +1,28 @@
+name: Google import schema matrix
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  schemas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, dom, pdo_mysql, curl
+          coverage: none
+      - name: Verify native field combinations and correction handling
+        run: |
+          set -eu
+          php -d zend.assertions=1 -d assert.exception=1 tests/native_schema_product.php
+          php tests/import_column_orders.php
+          php tests/native_import_matrix.php
+          php tests/native_response_guard.php direct
+          php tests/native_response_guard.php batch
+          php tests/native_freshness.php
+          php tests/native_manifest_precision_20261123.php
+          php tests/import_chunk_precision_20261123.php
+          php tests/native_csv_quotes_20261123.php
