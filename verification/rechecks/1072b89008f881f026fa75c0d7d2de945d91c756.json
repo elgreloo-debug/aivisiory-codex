@@ -1,0 +1,76 @@
+{
+    "target": "1072b89008f881f026fa75c0d7d2de945d91c756",
+    "affected": {
+        "factor": 1,
+        "service": 0,
+        "gates": 4
+    },
+    "changed_sources": {
+        "public/seo_action_workspace.php": 1
+    },
+    "objects_by_source": {
+        "public/seo_action_workspace.php": [
+            "factor/A01"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex technical review · A01 action workspace visibility, saved report and export",
+    "jobs": {
+        "verification/growth-20261217/acceptance.json": {
+            "coverage": {
+                "factor/A01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/service-rules.yml": 50696176622,
+                ".github/workflows/retention-access.yml": 50696171436
+            },
+            "results": {
+                "positive": "Loaded reports show independent fix verification after render; 261 dashboard checks cover latest and historical reports, filters, permissions and manual vs verified completion.",
+                "negative": "Invalid selection does not expose unnamed verification buttons. Anonymous and mismatched URL requests for A01 PDF were refused.",
+                "integration": "Local tests/integration/a01_browser.py checked four saved reports in EN/RU/UA with PDF text matching UI, including the unmeasured capture. Automatic accessibility checks do not certify PDF/UA or VoiceOver."
+            },
+            "sources": {
+                "factor/A01": [
+                    "tests/integration/a01_browser.py",
+                    "tests/integration/a01_browser_fixture.php",
+                    "tests/a01_page_report.php",
+                    "tests/a01_transport.php",
+                    "tests/action_workspace_verification_v194.php",
+                    "tests/action_workspace_recheck_v195.php"
+                ]
+            }
+        },
+        "verification/html9-20261217/acceptance.md": {
+            "coverage": {
+                "factor/A01": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/service-rules.yml": 50696176622,
+                ".github/workflows/retention-access.yml": 50696171436
+            },
+            "results": {
+                "positive": "HTTP status evidence remains bound to the terminal captured response for the selected URL. Tested all 500 status codes, direct and redirected examples, and HTML-only reports.",
+                "negative": "Missing capture stays NOT_MEASURED. Inconsistent response count, terminal status and success flags are rejected. No HTTP status is inferred from HTML.",
+                "integration": "A01 page pipeline, synthetic loopback origin and local MySQL browser tests passed. The changed markup only defers visibility of verification controls until report data loads. No external crawl or customer data."
+            },
+            "sources": {
+                "factor/A01": [
+                    "tests/integration/a01_browser.py",
+                    "tests/integration/a01_browser_fixture.php",
+                    "tests/a01_page_report.php",
+                    "tests/a01_transport.php",
+                    "tests/action_workspace_verification_v194.php",
+                    "tests/action_workspace_recheck_v195.php"
+                ]
+            }
+        }
+    }
+}
