@@ -45,6 +45,11 @@ jobs:
           php tests/integration/deletion_edges.php
           php tests/integration/review_schedule.php
           php scripts/retention_review.php
+          php scripts/retention_review.php --schema > "$RUNNER_TEMP/schema.json"
+          jq -e '.read_only and (.deletes_data == false) and (.unreviewed_project_tables == []) and
+            any(.tables[]; .table == "service_runs" and .foreign_key_paths.projects == ["projects","service_runs"]
+              and .foreign_key_paths.users == ["users","service_runs"])' "$RUNNER_TEMP/schema.json"
+          if php scripts/retention_review.php --schema --record; then exit 1; else test "$?" = 2; fi
           export AIVISIORY_REVIEW_DIR="$(mktemp -d)"
           php scripts/retention_review.php --record > "$RUNNER_TEMP/first.json" & first=$!
           php scripts/retention_review.php --record > "$RUNNER_TEMP/second.json"
