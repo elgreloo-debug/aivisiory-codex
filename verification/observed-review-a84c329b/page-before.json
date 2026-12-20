@@ -1,0 +1,576 @@
+{
+    "url": "https://example.org/page",
+    "html": "<main>Shops only. <nav>1 Main St 9 to 5</nav></main>",
+    "http_evidence": {
+        "status": 200,
+        "observed_at": "2026-02-03T01:00:00Z",
+        "headers": []
+    },
+    "page_capture": {
+        "url": "https://example.org/page",
+        "content_review": {
+            "observed": {
+                "url": "https://example.org/page",
+                "records": {
+                    "A33": {
+                        "url": "https://example.org/page",
+                        "inspection": {
+                            "url": "https://example.org/page",
+                            "indexed": false
+                        }
+                    },
+                    "G10": {
+                        "claim": "x",
+                        "reference": "y"
+                    },
+                    "G12": {
+                        "results": [
+                            "x",
+                            "y",
+                            "x"
+                        ],
+                        "known": [
+                            "y",
+                            "y"
+                        ]
+                    },
+                    "G25": {
+                        "answer": "I recommend not buying X"
+                    },
+                    "G26": {
+                        "claim": "x",
+                        "cited_claim": "y"
+                    },
+                    "G29": {
+                        "business": "x",
+                        "reference": "y"
+                    },
+                    "H03": {
+                        "label": "Details"
+                    },
+                    "H06": {
+                        "seller": "x",
+                        "registry_id": "y"
+                    },
+                    "H09": {
+                        "actual_steps": [
+                            "x",
+                            "y"
+                        ],
+                        "expected_steps": [
+                            "y",
+                            "y"
+                        ]
+                    },
+                    "H12": {
+                        "status": 422,
+                        "reason": "missing",
+                        "before": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+                        "after": "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa"
+                    },
+                    "H14": {
+                        "review_order": "x",
+                        "purchase": "y"
+                    },
+                    "H17": {
+                        "assignment": "manual",
+                        "outcomes": [
+                            "sales"
+                        ]
+                    },
+                    "H21": {
+                        "entry_visit": "x",
+                        "order_visit": "y"
+                    },
+                    "H23": {
+                        "steps": [
+                            "required-login",
+                            "required-login"
+                        ]
+                    },
+                    "I08": {
+                        "key": "Escape",
+                        "focus": "opener",
+                        "overlay_visible": true
+                    },
+                    "I10": {
+                        "announced": [
+                            "y"
+                        ],
+                        "required": [
+                            "x"
+                        ]
+                    },
+                    "I14": {
+                        "visitors": [
+                            "u1",
+                            "u1"
+                        ],
+                        "visits": [
+                            "a",
+                            "b"
+                        ],
+                        "days": [
+                            "2026-02-03",
+                            "2026-02-03"
+                        ]
+                    },
+                    "I15": {
+                        "timestamps": {
+                            "a": 1,
+                            "b": 1
+                        }
+                    },
+                    "K13": {
+                        "appearance_groups": [
+                            [
+                                "a"
+                            ],
+                            [
+                                "b",
+                                "a"
+                            ]
+                        ]
+                    },
+                    "N01": {
+                        "profile": "x",
+                        "verified_profile": "y"
+                    },
+                    "N02": {
+                        "city": "x",
+                        "service_areas": [
+                            "y"
+                        ],
+                        "footer": "x"
+                    },
+                    "N03": {
+                        "international_phone": "+380 50 000 00 00",
+                        "local_phone": "0500000001",
+                        "location": "shop",
+                        "other_location": "shop"
+                    },
+                    "N07": {
+                        "location": "x",
+                        "review_location": "y",
+                        "date": "2026-02-03"
+                    },
+                    "N09": {
+                        "requested_region": "x",
+                        "page_region": "y"
+                    },
+                    "N13": {
+                        "region": "x",
+                        "delivery_regions": [
+                            "y"
+                        ],
+                        "navigation_language": "en"
+                    },
+                    "N14": {
+                        "source_facts": [
+                            "x",
+                            "y"
+                        ],
+                        "translated_facts": [
+                            "y",
+                            "y"
+                        ]
+                    },
+                    "O07": {
+                        "lead": {
+                            "id": "x"
+                        },
+                        "campaign": {
+                            "id": "y"
+                        }
+                    },
+                    "P09": {
+                        "intents": [
+                            "other"
+                        ],
+                        "total_visits": 2
+                    },
+                    "P10": {
+                        "kind": "other",
+                        "date": "2026-02-03",
+                        "source_host": "demo.example"
+                    },
+                    "P12": {
+                        "revenue": 400,
+                        "loss_percent": 10,
+                        "currency": "EUR"
+                    },
+                    "P15": {
+                        "rank": 11,
+                        "margin": 0,
+                        "demand": 15
+                    },
+                    "P20": {
+                        "target": "X2",
+                        "competing_model": "X2",
+                        "competing_terms": [
+                            "return"
+                        ]
+                    },
+                    "bot": {
+                        "agent": "OAI-SearchBot",
+                        "http_status": 200,
+                        "robots": "User-agent: *\nDisallow: /page"
+                    },
+                    "search": {
+                        "request": {
+                            "query": "X2",
+                            "region": "Lviv",
+                            "language": "uk",
+                            "device": "mobile",
+                            "date": "2026-02-03"
+                        },
+                        "description": "Updated",
+                        "result": {
+                            "query": "X2",
+                            "region": "Lviv",
+                            "language": "uk",
+                            "device": "mobile",
+                            "date": "2026-02-03",
+                            "status_code": 20000,
+                            "url": "https://example.org/page",
+                            "snippet": "Earlier",
+                            "features": [],
+                            "page_features": []
+                        }
+                    },
+                    "annual": {
+                        "query": "X2",
+                        "market": "UA",
+                        "source": "demo",
+                        "language": "uk",
+                        "series": [
+                            {
+                                "year": 2024,
+                                "months": [
+                                    100,
+                                    100,
+                                    100,
+                                    100,
+                                    100,
+                                    100,
+                                    100,
+                                    100,
+                                    100,
+                                    100,
+                                    100,
+                                    100
+                                ]
+                            },
+                            {
+                                "year": 2025,
+                                "months": [
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95
+                                ]
+                            }
+                        ]
+                    },
+                    "H01": {
+                        "audience": "shops",
+                        "problem": "slow pages"
+                    },
+                    "N08": {
+                        "address": "1 Main St",
+                        "hours": "9 to 5"
+                    },
+                    "H15": {
+                        "deadline": "14 days",
+                        "exceptions": "except software"
+                    },
+                    "visits": {
+                        "layout": {
+                            "top": 20,
+                            "bottom": 900,
+                            "scroll": 0,
+                            "right": 340,
+                            "width": 320,
+                            "height": 800,
+                            "height_after": 800,
+                            "width_after": 320,
+                            "scroll_after": 0,
+                            "y": 100,
+                            "y_after": 120,
+                            "actions": true,
+                            "content_width": 350,
+                            "labels": [
+                                "home",
+                                " "
+                            ]
+                        },
+                        "traffic": {
+                            "channel": "Paid Search",
+                            "rows": [
+                                {
+                                    "source": "chatgpt.com",
+                                    "medium": "referral",
+                                    "sessions": 5
+                                },
+                                {
+                                    "source": "chatgpt.com.invalid",
+                                    "medium": "referral",
+                                    "sessions": 100
+                                },
+                                {
+                                    "source": "chatgpt.com",
+                                    "medium": "cpc",
+                                    "sessions": 50
+                                }
+                            ]
+                        },
+                        "events": {
+                            "start": "2026-02-01",
+                            "end": "2026-02-03",
+                            "closed": true,
+                            "consent": true,
+                            "type": "scroll",
+                            "button": "buy",
+                            "events": [
+                                {
+                                    "id": "1",
+                                    "name": "impression",
+                                    "time": "2026-02-03T01:00:00Z",
+                                    "url": "https://example.org/page",
+                                    "button": "buy",
+                                    "impression": "a"
+                                },
+                                {
+                                    "id": "2",
+                                    "name": "form_start",
+                                    "time": "2026-02-03T01:00:00Z",
+                                    "url": "https://example.org/page",
+                                    "attempt": "a"
+                                },
+                                {
+                                    "id": "3",
+                                    "name": "scroll",
+                                    "time": "2026-02-03T01:00:00Z",
+                                    "url": "https://example.org/page",
+                                    "visit": "v",
+                                    "depth": 60
+                                },
+                                {
+                                    "id": "8",
+                                    "name": "form_reject",
+                                    "time": "2026-02-03T01:00:00Z",
+                                    "url": "https://example.org/page",
+                                    "attempt": "a"
+                                },
+                                {
+                                    "id": "8",
+                                    "name": "form_reject",
+                                    "time": "2026-02-03T01:00:00Z",
+                                    "url": "https://example.org/page",
+                                    "attempt": "a"
+                                }
+                            ]
+                        },
+                        "group": {
+                            "start": "2026-02-01",
+                            "end": "2026-02-03",
+                            "closed": true,
+                            "cohort": "test",
+                            "device": "mobile",
+                            "criterion": "10s",
+                            "views": 20,
+                            "visits": 20,
+                            "carts": 10,
+                            "checkouts": 5,
+                            "purchases": 2,
+                            "engaged": 5,
+                            "leads": 10,
+                            "pending": 2,
+                            "qualified": 2
+                        },
+                        "sales": {
+                            "start": "2026-02-01",
+                            "end": "2026-02-03",
+                            "closed": true,
+                            "currency": "EUR",
+                            "model": "linear",
+                            "orders": [
+                                {
+                                    "id": "a",
+                                    "currency": "EUR",
+                                    "paid": 6000,
+                                    "refunded": 1000,
+                                    "costs": [
+                                        4000,
+                                        500
+                                    ],
+                                    "complete_costs": true,
+                                    "touches": [
+                                        "search",
+                                        "direct"
+                                    ],
+                                    "date": "2026-02-03"
+                                },
+                                {
+                                    "id": "a",
+                                    "currency": "EUR",
+                                    "paid": 6000,
+                                    "refunded": 1000,
+                                    "costs": [
+                                        4000,
+                                        500
+                                    ],
+                                    "complete_costs": true,
+                                    "touches": [
+                                        "search",
+                                        "direct"
+                                    ],
+                                    "date": "2026-02-03"
+                                }
+                            ],
+                            "quote": {
+                                "total": 5000,
+                                "parts": [
+                                    5000,
+                                    1000
+                                ],
+                                "currency": "EUR"
+                            }
+                        }
+                    },
+                    "answers": {
+                        "brand": "TestCo",
+                        "language": "en",
+                        "constraints": [
+                            "in stock",
+                            "10 EUR"
+                        ],
+                        "price": "10 EUR",
+                        "stock": "in stock",
+                        "source": {
+                            "text": "TestCo X2",
+                            "primary": true,
+                            "maker": "TestCo",
+                            "method": "load test",
+                            "required": [
+                                "X2",
+                                "battery"
+                            ]
+                        },
+                        "responses": [
+                            {
+                                "engine": "overview",
+                                "date": "2026-02-03",
+                                "model": "demo",
+                                "question": "X2 stock?",
+                                "state": "completed",
+                                "answer": "TestCompany 10 EUR",
+                                "links": [
+                                    "https://other.example/"
+                                ]
+                            },
+                            {
+                                "engine": "ai_mode",
+                                "date": "2026-02-03",
+                                "model": "demo",
+                                "question": "X2 stock?",
+                                "state": "completed",
+                                "answer": "TestCompany 10 EUR",
+                                "links": [
+                                    "https://other.example/"
+                                ]
+                            },
+                            {
+                                "engine": "chatgpt",
+                                "date": "2026-02-03",
+                                "model": "demo",
+                                "question": "X2 stock?",
+                                "state": "completed",
+                                "answer": "TestCompany 10 EUR",
+                                "links": [
+                                    "https://other.example/"
+                                ]
+                            },
+                            {
+                                "engine": "perplexity",
+                                "date": "2026-02-03",
+                                "model": "demo",
+                                "question": "X2 stock?",
+                                "state": "completed",
+                                "answer": "TestCompany 10 EUR",
+                                "links": [
+                                    "https://other.example/"
+                                ]
+                            },
+                            {
+                                "engine": "copilot",
+                                "date": "2026-02-03",
+                                "model": "demo",
+                                "question": "X2 stock?",
+                                "state": "completed",
+                                "answer": "TestCompany 10 EUR",
+                                "links": [
+                                    "https://other.example/"
+                                ]
+                            }
+                        ],
+                        "sample": {
+                            "start": "2026-02-01",
+                            "end": "2026-02-03",
+                            "closed": true,
+                            "engine": "chatgpt",
+                            "model": "demo",
+                            "plan": [
+                                "a",
+                                "b"
+                            ],
+                            "competitor": "https://other.example/",
+                            "results": [
+                                {
+                                    "id": "a",
+                                    "date": "2026-02-03",
+                                    "state": "completed",
+                                    "question": "a",
+                                    "answer": "x",
+                                    "links": [
+                                        "https://other.example/",
+                                        "https://other.example/2"
+                                    ]
+                                },
+                                {
+                                    "id": "b",
+                                    "question": "a",
+                                    "answer": "",
+                                    "links": [],
+                                    "date": "2026-02-03",
+                                    "state": "completed"
+                                },
+                                {
+                                    "id": "c",
+                                    "state": "timeout",
+                                    "date": "2026-02-03",
+                                    "question": "a",
+                                    "answer": "x",
+                                    "links": [
+                                        "https://other.example/",
+                                        "https://other.example/2"
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                },
+                "observed_at": "2026-02-03T01:00:00Z",
+                "origin": "demo"
+            }
+        }
+    }
+}

@@ -2,7 +2,7 @@
 
 ## Актуальная точка продолжения
 
-[Остаток по приоритетам](OPEN_CRITERIA_RU.md) — 340 из 1 779. Приняты 265 факторов. [Проверены 32 фактора](../verification/market-review-2555dcf1/README.md). Дальше A33, O04, K10, K11, K12, K13, K17, P09, P15, P17 и P20. Для M11, M18 и M22 реальные выгрузки BLOCKED_EXTERNAL. [PDF](PDF_RELEASE_RU.md) остаётся одной общей задачей.
+[Остаток по приоритетам](OPEN_CRITERIA_RU.md) — 97 из 1 779. Приняты 346 факторов. [Проверен 81 фактор](../verification/observed-review-a84c329b/README.md). Для M11, M18 и M22 реальные выгрузки BLOCKED_EXTERNAL. [PDF](PDF_RELEASE_RU.md) остаётся одной общей задачей.
 
 ## Предыдущая проверка
 

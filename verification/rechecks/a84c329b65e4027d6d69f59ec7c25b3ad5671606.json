@@ -1,0 +1,2316 @@
+{
+    "target": "a84c329b65e4027d6d69f59ec7c25b3ad5671606",
+    "affected": {
+        "factor": 68,
+        "service": 1,
+        "gates": 280
+    },
+    "changed_sources": {
+        "src/Seo/ContentReview.php": 51,
+        "tests/content_review.php": 51,
+        "tests/integration/page_factors.cjs": 68,
+        "tests/integration/page_factors.php": 68
+    },
+    "objects_by_source": {
+        "src/Seo/ContentReview.php": [
+            "factor/B07",
+            "factor/B08",
+            "factor/B09",
+            "factor/B21",
+            "factor/B23",
+            "factor/B24",
+            "factor/B28",
+            "factor/B29",
+            "factor/B30",
+            "factor/B31",
+            "factor/B32",
+            "factor/C10",
+            "factor/C14",
+            "factor/C17",
+            "factor/C18",
+            "factor/C21",
+            "factor/D01",
+            "factor/D02",
+            "factor/D03",
+            "factor/D04",
+            "factor/D10",
+            "factor/D11",
+            "factor/D13",
+            "factor/D14",
+            "factor/D15",
+            "factor/D16",
+            "factor/D17",
+            "factor/D19",
+            "factor/D20",
+            "factor/D21",
+            "factor/J01",
+            "factor/J02",
+            "factor/J03",
+            "factor/J04",
+            "factor/J05",
+            "factor/J06",
+            "factor/J09",
+            "factor/J10",
+            "factor/J11",
+            "factor/J12",
+            "factor/J14",
+            "factor/J16",
+            "factor/J17",
+            "factor/O03",
+            "factor/P04",
+            "factor/P06",
+            "factor/P08",
+            "factor/P11",
+            "factor/P13",
+            "factor/P16",
+            "service/page_seo"
+        ],
+        "tests/content_review.php": [
+            "factor/B07",
+            "factor/B08",
+            "factor/B09",
+            "factor/B21",
+            "factor/B23",
+            "factor/B24",
+            "factor/B28",
+            "factor/B29",
+            "factor/B30",
+            "factor/B31",
+            "factor/B32",
+            "factor/C10",
+            "factor/C14",
+            "factor/C17",
+            "factor/C18",
+            "factor/C21",
+            "factor/D01",
+            "factor/D02",
+            "factor/D03",
+            "factor/D04",
+            "factor/D10",
+            "factor/D11",
+            "factor/D13",
+            "factor/D14",
+            "factor/D15",
+            "factor/D16",
+            "factor/D17",
+            "factor/D19",
+            "factor/D20",
+            "factor/D21",
+            "factor/J01",
+            "factor/J02",
+            "factor/J03",
+            "factor/J04",
+            "factor/J05",
+            "factor/J06",
+            "factor/J09",
+            "factor/J10",
+            "factor/J11",
+            "factor/J12",
+            "factor/J14",
+            "factor/J16",
+            "factor/J17",
+            "factor/O03",
+            "factor/P04",
+            "factor/P06",
+            "factor/P08",
+            "factor/P11",
+            "factor/P13",
+            "factor/P16",
+            "service/page_seo"
+        ],
+        "tests/integration/page_factors.cjs": [
+            "factor/B07",
+            "factor/B08",
+            "factor/B09",
+            "factor/B21",
+            "factor/B23",
+            "factor/B24",
+            "factor/B28",
+            "factor/B29",
+            "factor/B30",
+            "factor/B31",
+            "factor/B32",
+            "factor/C10",
+            "factor/C14",
+            "factor/C17",
+            "factor/C18",
+            "factor/C21",
+            "factor/D01",
+            "factor/D02",
+            "factor/D03",
+            "factor/D04",
+            "factor/D10",
+            "factor/D11",
+            "factor/D13",
+            "factor/D14",
+            "factor/D15",
+            "factor/D16",
+            "factor/D17",
+            "factor/D19",
+            "factor/D20",
+            "factor/D21",
+            "factor/H20",
+            "factor/H26",
+            "factor/J01",
+            "factor/J02",
+            "factor/J03",
+            "factor/J04",
+            "factor/J05",
+            "factor/J06",
+            "factor/J09",
+            "factor/J10",
+            "factor/J11",
+            "factor/J12",
+            "factor/J13",
+            "factor/J14",
+            "factor/J16",
+            "factor/J17",
+            "factor/J19",
+            "factor/K09",
+            "factor/K15",
+            "factor/K16",
+            "factor/K18",
+            "factor/O01",
+            "factor/O02",
+            "factor/O03",
+            "factor/O05",
+            "factor/O14",
+            "factor/O15",
+            "factor/O16",
+            "factor/O17",
+            "factor/O18",
+            "factor/P03",
+            "factor/P04",
+            "factor/P06",
+            "factor/P08",
+            "factor/P11",
+            "factor/P13",
+            "factor/P14",
+            "factor/P16"
+        ],
+        "tests/integration/page_factors.php": [
+            "factor/B07",
+            "factor/B08",
+            "factor/B09",
+            "factor/B21",
+            "factor/B23",
+            "factor/B24",
+            "factor/B28",
+            "factor/B29",
+            "factor/B30",
+            "factor/B31",
+            "factor/B32",
+            "factor/C10",
+            "factor/C14",
+            "factor/C17",
+            "factor/C18",
+            "factor/C21",
+            "factor/D01",
+            "factor/D02",
+            "factor/D03",
+            "factor/D04",
+            "factor/D10",
+            "factor/D11",
+            "factor/D13",
+            "factor/D14",
+            "factor/D15",
+            "factor/D16",
+            "factor/D17",
+            "factor/D19",
+            "factor/D20",
+            "factor/D21",
+            "factor/H20",
+            "factor/H26",
+            "factor/J01",
+            "factor/J02",
+            "factor/J03",
+            "factor/J04",
+            "factor/J05",
+            "factor/J06",
+            "factor/J09",
+            "factor/J10",
+            "factor/J11",
+            "factor/J12",
+            "factor/J13",
+            "factor/J14",
+            "factor/J16",
+            "factor/J17",
+            "factor/J19",
+            "factor/K09",
+            "factor/K15",
+            "factor/K16",
+            "factor/K18",
+            "factor/O01",
+            "factor/O02",
+            "factor/O03",
+            "factor/O05",
+            "factor/O14",
+            "factor/O15",
+            "factor/O16",
+            "factor/O17",
+            "factor/O18",
+            "factor/P03",
+            "factor/P04",
+            "factor/P06",
+            "factor/P08",
+            "factor/P11",
+            "factor/P13",
+            "factor/P14",
+            "factor/P16"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex technical review of affected sources and targeted regression tests",
+    "jobs": {
+        "docs/CONTENT_REVIEW_RU.md": {
+            "coverage": {
+                "factor/B08": [
+                    "source_contract"
+                ],
+                "factor/P04": [
+                    "source_contract"
+                ],
+                "factor/P06": [
+                    "source_contract"
+                ],
+                "factor/P08": [
+                    "source_contract"
+                ],
+                "factor/P11": [
+                    "source_contract"
+                ],
+                "factor/P13": [
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50639043660,
+                ".github/workflows/pdf-visual.yml": 50639054223,
+                ".github/workflows/six33.yml": 50639057887
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 observed page cases and 60 regression cases per browser on a84c329b. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": {
+                "factor/B08": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/P04": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/P06": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/P08": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/P11": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/P13": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ]
+            }
+        },
+        "docs/MARKET_REVIEW_RU.md": {
+            "coverage": {
+                "factor/B09": [
+                    "source_contract"
+                ],
+                "factor/B23": [
+                    "source_contract"
+                ],
+                "factor/B24": [
+                    "source_contract"
+                ],
+                "factor/B30": [
+                    "source_contract"
+                ],
+                "factor/B31": [
+                    "source_contract"
+                ],
+                "factor/C10": [
+                    "source_contract"
+                ],
+                "factor/C14": [
+                    "source_contract"
+                ],
+                "factor/C17": [
+                    "source_contract"
+                ],
+                "factor/C18": [
+                    "source_contract"
+                ],
+                "factor/C21": [
+                    "source_contract"
+                ],
+                "factor/D01": [
+                    "source_contract"
+                ],
+                "factor/D02": [
+                    "source_contract"
+                ],
+                "factor/D03": [
+                    "source_contract"
+                ],
+                "factor/D04": [
+                    "source_contract"
+                ],
+                "factor/D10": [
+                    "source_contract"
+                ],
+                "factor/D11": [
+                    "source_contract"
+                ],
+                "factor/D13": [
+                    "source_contract"
+                ],
+                "factor/D14": [
+                    "source_contract"
+                ],
+                "factor/D15": [
+                    "source_contract"
+                ],
+                "factor/D16": [
+                    "source_contract"
+                ],
+                "factor/D17": [
+                    "source_contract"
+                ],
+                "factor/D19": [
+                    "source_contract"
+                ],
+                "factor/D20": [
+                    "source_contract"
+                ],
+                "factor/D21": [
+                    "source_contract"
+                ],
+                "factor/J06": [
+                    "source_contract"
+                ],
+                "factor/J10": [
+                    "source_contract"
+                ],
+                "factor/J11": [
+                    "source_contract"
+                ],
+                "factor/J14": [
+                    "source_contract"
+                ],
+                "factor/J16": [
+                    "source_contract"
+                ],
+                "factor/J17": [
+                    "source_contract"
+                ],
+                "factor/O03": [
+                    "source_contract"
+                ],
+                "factor/P16": [
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50639043660,
+                ".github/workflows/pdf-visual.yml": 50639054223,
+                ".github/workflows/six33.yml": 50639057887
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 observed page cases and 60 regression cases per browser on a84c329b. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": {
+                "factor/B09": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B23": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B24": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B30": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B31": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/C10": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/C14": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/C17": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/C18": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/C21": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D01": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D02": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D03": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D04": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D10": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D11": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D13": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D14": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D15": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D16": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D17": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D19": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D20": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D21": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J06": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J10": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J11": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J14": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J16": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J17": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/O03": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/P16": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ]
+            }
+        },
+        "docs/PAGE_FACTORS_RU.md": {
+            "coverage": {
+                "factor/H20": [
+                    "source_contract"
+                ],
+                "factor/H26": [
+                    "source_contract"
+                ],
+                "factor/J13": [
+                    "source_contract"
+                ],
+                "factor/J19": [
+                    "source_contract"
+                ],
+                "factor/K15": [
+                    "source_contract"
+                ],
+                "factor/K16": [
+                    "source_contract"
+                ],
+                "factor/K18": [
+                    "source_contract"
+                ],
+                "factor/O05": [
+                    "source_contract"
+                ],
+                "factor/O15": [
+                    "source_contract"
+                ],
+                "factor/O16": [
+                    "source_contract"
+                ],
+                "factor/O18": [
+                    "source_contract"
+                ],
+                "factor/P03": [
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50639043660,
+                ".github/workflows/pdf-visual.yml": 50639054223,
+                ".github/workflows/six33.yml": 50639057887
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 observed page cases and 60 regression cases per browser on a84c329b. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "docs/QUERY_REVIEW_RU.md": {
+            "coverage": {
+                "factor/B07": [
+                    "source_contract"
+                ],
+                "factor/B21": [
+                    "source_contract"
+                ],
+                "factor/B28": [
+                    "source_contract"
+                ],
+                "factor/B29": [
+                    "source_contract"
+                ],
+                "factor/B32": [
+                    "source_contract"
+                ],
+                "factor/J01": [
+                    "source_contract"
+                ],
+                "factor/J02": [
+                    "source_contract"
+                ],
+                "factor/J03": [
+                    "source_contract"
+                ],
+                "factor/J04": [
+                    "source_contract"
+                ],
+                "factor/J05": [
+                    "source_contract"
+                ],
+                "factor/J09": [
+                    "source_contract"
+                ],
+                "factor/J12": [
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50639043660,
+                ".github/workflows/pdf-visual.yml": 50639054223,
+                ".github/workflows/six33.yml": 50639057887
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 observed page cases and 60 regression cases per browser on a84c329b. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": {
+                "factor/B07": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B21": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B28": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B29": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B32": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J01": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J02": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J03": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J04": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J05": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J09": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J12": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ]
+            }
+        },
+        "docs/SOURCE_FACTORS_RU.md": {
+            "coverage": {
+                "factor/K09": [
+                    "source_contract"
+                ],
+                "factor/O01": [
+                    "source_contract"
+                ],
+                "factor/O02": [
+                    "source_contract"
+                ],
+                "factor/O14": [
+                    "source_contract"
+                ],
+                "factor/O17": [
+                    "source_contract"
+                ],
+                "factor/P14": [
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50639043660,
+                ".github/workflows/pdf-visual.yml": 50639054223,
+                ".github/workflows/six33.yml": 50639057887
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 observed page cases and 60 regression cases per browser on a84c329b. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "docs/review/FACTOR_DEFINITIONS_RU.md": {
+            "coverage": {
+                "factor/B09": [
+                    "specification"
+                ],
+                "factor/B23": [
+                    "specification"
+                ],
+                "factor/B30": [
+                    "specification"
+                ],
+                "factor/C10": [
+                    "specification"
+                ],
+                "factor/C14": [
+                    "specification"
+                ],
+                "factor/D02": [
+                    "specification"
+                ],
+                "factor/D03": [
+                    "specification"
+                ],
+                "factor/D11": [
+                    "specification"
+                ],
+                "factor/D13": [
+                    "specification"
+                ],
+                "factor/D14": [
+                    "specification"
+                ],
+                "factor/D15": [
+                    "specification"
+                ],
+                "factor/D19": [
+                    "specification"
+                ],
+                "factor/D20": [
+                    "specification"
+                ],
+                "factor/D21": [
+                    "specification"
+                ],
+                "factor/J17": [
+                    "specification"
+                ],
+                "factor/P16": [
+                    "specification"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50639043660,
+                ".github/workflows/pdf-visual.yml": 50639054223,
+                ".github/workflows/six33.yml": 50639057887
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 observed page cases and 60 regression cases per browser on a84c329b. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": {
+                "factor/B09": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B23": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B30": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/C10": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/C14": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D02": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D03": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D11": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D13": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D14": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D15": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D19": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D20": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D21": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J17": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/P16": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ]
+            }
+        },
+        "verification/content-review-083296b5/README.md": {
+            "coverage": {
+                "factor/B08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50639043660,
+                ".github/workflows/pdf-visual.yml": 50639054223,
+                ".github/workflows/six33.yml": 50639057887
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 observed page cases and 60 regression cases per browser on a84c329b. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": {
+                "factor/B08": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/P04": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/P06": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/P08": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/P11": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/P13": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ]
+            }
+        },
+        "verification/market-review-2555dcf1/README.md": {
+            "coverage": {
+                "factor/B09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B23": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B24": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B30": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B31": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C14": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C17": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C18": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C21": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D14": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D16": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D17": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D19": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D20": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D21": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J14": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J16": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J17": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P16": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50639043660,
+                ".github/workflows/pdf-visual.yml": 50639054223,
+                ".github/workflows/six33.yml": 50639057887
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 observed page cases and 60 regression cases per browser on a84c329b. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": {
+                "factor/B09": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B23": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B24": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B30": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B31": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/C10": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/C14": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/C17": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/C18": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/C21": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D01": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D02": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D03": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D04": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D10": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D11": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D13": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D14": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D15": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D16": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D17": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D19": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D20": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D21": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J06": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J10": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J11": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J14": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J16": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J17": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/O03": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/P16": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ]
+            }
+        },
+        "verification/page-factors-bb045913/README.md": {
+            "coverage": {
+                "factor/H20": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H26": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J19": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K16": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K18": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O16": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O18": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50639043660,
+                ".github/workflows/pdf-visual.yml": 50639054223,
+                ".github/workflows/six33.yml": 50639057887
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 observed page cases and 60 regression cases per browser on a84c329b. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "verification/query-review-12b662eb/README.md": {
+            "coverage": {
+                "factor/B07": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B21": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B28": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B29": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B32": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J12": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50639043660,
+                ".github/workflows/pdf-visual.yml": 50639054223,
+                ".github/workflows/six33.yml": 50639057887
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 observed page cases and 60 regression cases per browser on a84c329b. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": {
+                "factor/B07": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B21": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B28": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B29": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B32": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J01": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J02": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J03": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J04": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J05": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J09": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J12": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ]
+            }
+        },
+        "verification/resilience-20261218/review.json": {
+            "coverage": {
+                "service/page_seo": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50639043660,
+                ".github/workflows/pdf-visual.yml": 50639054223,
+                ".github/workflows/six33.yml": 50639057887,
+                ".github/workflows/services32.yml": 50639046990,
+                ".github/workflows/service-rules.yml": 50639050538
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 observed page cases and 60 regression cases per browser on a84c329b. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": {
+                "service/page_seo": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ]
+            }
+        },
+        "verification/rules-20261218/review.json": {
+            "coverage": {
+                "service/page_seo": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50639043660,
+                ".github/workflows/pdf-visual.yml": 50639054223,
+                ".github/workflows/six33.yml": 50639057887,
+                ".github/workflows/services32.yml": 50639046990,
+                ".github/workflows/service-rules.yml": 50639050538
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 observed page cases and 60 regression cases per browser on a84c329b. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": {
+                "service/page_seo": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ]
+            }
+        },
+        "verification/services32-20261218/review.json": {
+            "coverage": {
+                "service/page_seo": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50639043660,
+                ".github/workflows/pdf-visual.yml": 50639054223,
+                ".github/workflows/six33.yml": 50639057887,
+                ".github/workflows/services32.yml": 50639046990,
+                ".github/workflows/service-rules.yml": 50639050538
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 observed page cases and 60 regression cases per browser on a84c329b. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": {
+                "service/page_seo": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ]
+            }
+        },
+        "verification/source-factors-563f175a/README.md": {
+            "coverage": {
+                "factor/K09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O14": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O17": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P14": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50639043660,
+                ".github/workflows/pdf-visual.yml": 50639054223,
+                ".github/workflows/six33.yml": 50639057887
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 observed page cases and 60 regression cases per browser on a84c329b. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "verification/specs-c1bc5c3c/README.md": {
+            "coverage": {
+                "factor/B07": [
+                    "specification"
+                ],
+                "factor/B08": [
+                    "specification"
+                ],
+                "factor/B21": [
+                    "specification"
+                ],
+                "factor/B24": [
+                    "specification"
+                ],
+                "factor/B28": [
+                    "specification"
+                ],
+                "factor/B29": [
+                    "specification"
+                ],
+                "factor/B31": [
+                    "specification"
+                ],
+                "factor/B32": [
+                    "specification"
+                ],
+                "factor/C17": [
+                    "specification"
+                ],
+                "factor/C18": [
+                    "specification"
+                ],
+                "factor/C21": [
+                    "specification"
+                ],
+                "factor/D01": [
+                    "specification"
+                ],
+                "factor/D04": [
+                    "specification"
+                ],
+                "factor/D10": [
+                    "specification"
+                ],
+                "factor/D16": [
+                    "specification"
+                ],
+                "factor/D17": [
+                    "specification"
+                ],
+                "factor/H20": [
+                    "specification"
+                ],
+                "factor/H26": [
+                    "specification"
+                ],
+                "factor/J01": [
+                    "specification"
+                ],
+                "factor/J02": [
+                    "specification"
+                ],
+                "factor/J03": [
+                    "specification"
+                ],
+                "factor/J04": [
+                    "specification"
+                ],
+                "factor/J05": [
+                    "specification"
+                ],
+                "factor/J06": [
+                    "specification"
+                ],
+                "factor/J09": [
+                    "specification"
+                ],
+                "factor/J10": [
+                    "specification"
+                ],
+                "factor/J11": [
+                    "specification"
+                ],
+                "factor/J12": [
+                    "specification"
+                ],
+                "factor/J13": [
+                    "specification"
+                ],
+                "factor/J14": [
+                    "specification"
+                ],
+                "factor/J16": [
+                    "specification"
+                ],
+                "factor/J19": [
+                    "specification"
+                ],
+                "factor/K09": [
+                    "specification"
+                ],
+                "factor/K15": [
+                    "specification"
+                ],
+                "factor/K16": [
+                    "specification"
+                ],
+                "factor/K18": [
+                    "specification"
+                ],
+                "factor/O01": [
+                    "specification"
+                ],
+                "factor/O02": [
+                    "specification"
+                ],
+                "factor/O03": [
+                    "specification"
+                ],
+                "factor/O05": [
+                    "specification"
+                ],
+                "factor/O14": [
+                    "specification"
+                ],
+                "factor/O15": [
+                    "specification"
+                ],
+                "factor/O16": [
+                    "specification"
+                ],
+                "factor/O17": [
+                    "specification"
+                ],
+                "factor/O18": [
+                    "specification"
+                ],
+                "factor/P03": [
+                    "specification"
+                ],
+                "factor/P04": [
+                    "specification"
+                ],
+                "factor/P06": [
+                    "specification"
+                ],
+                "factor/P08": [
+                    "specification"
+                ],
+                "factor/P11": [
+                    "specification"
+                ],
+                "factor/P13": [
+                    "specification"
+                ],
+                "factor/P14": [
+                    "specification"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50639043660,
+                ".github/workflows/pdf-visual.yml": 50639054223,
+                ".github/workflows/six33.yml": 50639057887
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 observed page cases and 60 regression cases per browser on a84c329b. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": {
+                "factor/B07": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B08": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B21": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B24": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B28": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B29": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B31": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/B32": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/C17": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/C18": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/C21": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D01": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D04": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D10": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D16": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/D17": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J01": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J02": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J03": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J04": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J05": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J06": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J09": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J10": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J11": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J12": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J14": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/J16": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/O03": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/P04": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/P06": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/P08": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/P11": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ],
+                "factor/P13": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ]
+            }
+        },
+        "verification/tri-20261218/acceptance.md": {
+            "coverage": {
+                "service/page_seo": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50639043660,
+                ".github/workflows/pdf-visual.yml": 50639054223,
+                ".github/workflows/six33.yml": 50639057887,
+                ".github/workflows/services32.yml": 50639046990,
+                ".github/workflows/service-rules.yml": 50639050538
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 observed page cases and 60 regression cases per browser on a84c329b. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": {
+                "service/page_seo": [
+                    "src/Seo/ObservationReview.php",
+                    "src/Seo/PageObservations.php",
+                    "src/Seo/VisitReview.php",
+                    "src/Seo/AnswerReview.php",
+                    "tests/support/ObservationCases.php"
+                ]
+            }
+        }
+    }
+}

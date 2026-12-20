@@ -18,7 +18,7 @@
         },
         "main": {
             "output_sha256": "a44fbf05791043a6773a04d7e6f14dcaaa6c277e00a4a1aa65f66a66490674ad",
-            "runtime_revision": "2555dcf1871785e9ece034d6927d054435db4609"
+            "runtime_revision": "a84c329b65e4027d6d69f59ec7c25b3ad5671606"
         }
     },
     "checks": {
@@ -70,10 +70,14 @@
         "src/ServiceWorkbench/PageFactorText.php": "d5d9cacaab795eea4ec6492a0f192c14f09de270b8ad6c6346e4244c9503bcf8",
         "src/ServiceWorkbench/ServiceInputProtocol.php": "4138338895ee59c42da5ee5e3ec20bad6e4fb590be3293844a49b75133b6b270",
         "src/ServiceWorkbench/SourceFactors.php": "af29fd3c44600cd6a39a1f862883a2bbbd03f6862df378be69229e5bdcea2004",
-        "src/Seo/ContentReview.php": "381210945488b963cba00f15599cbd5e67d301f90425bbd1372e6fa54315536a",
+        "src/Seo/ContentReview.php": "1dbf4530012af39948bcd4fae664d3bf6576e4a31bf3061401f5579fa809042d",
         "src/Seo/HtmlTextEvidence.php": "76e90136a2812cf62dec57cb7a8c32adf1d833794e4c113afbced44b94cf5491",
         "src/Seo/QueryReview.php": "28ce98109101627dce772a8a60c3433327f561ee36ba55bc76dd3741b93f26ce",
         "src/Seo/MarketReview.php": "65e4ea305a7951eb31c804a44a0b5286ee6ed958897702298e58c6bc54db0484",
-        "src/Seo/EditorialReview.php": "ebe691409bcd637b32c3a80042cf4d6775aeda2536231a5a7eec3504d9e24347"
+        "src/Seo/EditorialReview.php": "ebe691409bcd637b32c3a80042cf4d6775aeda2536231a5a7eec3504d9e24347",
+        "src/Seo/ObservationReview.php": "2e5a949a8c9a8b9d64b28adabe2eb027ba083ba91bc63dd434bdc1e05943f5ae",
+        "src/Seo/PageObservations.php": "0c2e3b333632b30b10d131e8c15564a4cfb4375e7f08c587f5e4fa79a47a54cc",
+        "src/Seo/VisitReview.php": "f0f5dff5c20a8b19fde0d173b64f94dbd2dfb8ea973160f0ddb1324370f9baea",
+        "src/Seo/AnswerReview.php": "fa6455e57e6f68936b02d86362571f71055ed1d1d1d70efbdbe84087d37a7531"
     }
 }

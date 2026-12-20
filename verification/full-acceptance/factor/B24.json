@@ -1,13 +1,17 @@
 {
     "object": "factor/B24",
-    "reviewer": "Codex technical review of selected-page imports, controls, saved reports and CI",
-    "sha": "2555dcf1871785e9ece034d6927d054435db4609",
+    "reviewer": "Codex technical review of affected sources and targeted regression tests",
+    "sha": "a84c329b65e4027d6d69f59ec7c25b3ad5671606",
     "ci": {
-        "sha": "2555dcf1871785e9ece034d6927d054435db4609",
+        "sha": "a84c329b65e4027d6d69f59ec7c25b3ad5671606",
         "status": "PASS",
-        "evidence": "verification/market-review-2555dcf1/run.json"
+        "evidence": "verification/rechecks/a84c329b65e4027d6d69f59ec7c25b3ad5671606.json"
     },
     "sources": {
+        "tests/content_review.php": "137c37d00027e855c4d4384587b4d9acb07cee2c69531b650ab172be68325d40",
+        "tests/integration/page_factors.php": "b3fed1cd46fd4d8640fbb1f3ed2008193f6a44c47a09ea6bf3c4198140f2633a",
+        "tests/integration/page_factors.cjs": "11a40380fff73573883d1dee06b05d03f32fbad7bd46f87e86d9210fe4a429f0",
+        "src/Seo/ContentReview.php": "1dbf4530012af39948bcd4fae664d3bf6576e4a31bf3061401f5579fa809042d",
         "docs/factor-specs/B.md": "381320681869ba27e01f35c261a0ebc2877cf7f5568c4bc76768ab6406a0d7d3",
         "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
         "tests/factor_specifications.php": "875b31dd2e3881d0ae17a3b115ebb8b94fc633f64e0796f08614e690804d52b2",
@@ -23,21 +27,22 @@
         "src/ServiceWorkbench/View.php": "12669583b0a8cbd8e96f67d9ba9876cab427c6fbdf410d5c7c4ab624d4e66079",
         "public/analysis_workspace.php": "00574caaf477d2333bd820d7e80dc71a699b9177e72b6761fa2a2b22fa4529f5",
         "public/assets/js/service-workbench.js": "0aa600700f85d8285943c06b7bf1f3835eb03e4d3a53234ca2a12a0a4e530cd7",
-        "tests/content_review.php": "7390236b3dd6fd9f956b9186e888ea1ca504ff4d7029e574d9629ca573e76e2e",
         "tests/support/ContentReviewCases.php": "526cea3667729968886014529cbdda557182a14726031f0ae3de43a60f3d4d31",
-        "tests/integration/page_factors.php": "81cd5356f1ee0b8d7beb7fda85ee92a7dd2549ba7ce26555ef9e6b3d650d4247",
-        "tests/integration/page_factors.cjs": "22affecf026c161e8936029bf13928c8df1fb0d2aad91d3f589b40aaafb7d099",
         ".github/workflows/page-factors.yml": "1b3b316c6d5aaf91e4efe9bf0f969c622729decb6e8dd68e2671162af1389d7f",
         "tests/support/MarketReviewCases.php": "365c86b427b2454b1becb711f7fa5953d59d80b5bf61279b6417157d03ee0963",
         "src/Seo/MarketReview.php": "65e4ea305a7951eb31c804a44a0b5286ee6ed958897702298e58c6bc54db0484",
         "src/Seo/EditorialReview.php": "ebe691409bcd637b32c3a80042cf4d6775aeda2536231a5a7eec3504d9e24347",
         "src/Seo/PageCapture.php": "4b003c9083055d289c86f298be37568658c113dd66bb966190aee6d54be62c34",
         "src/Seo/QueryReview.php": "28ce98109101627dce772a8a60c3433327f561ee36ba55bc76dd3741b93f26ce",
-        "src/Seo/ContentReview.php": "381210945488b963cba00f15599cbd5e67d301f90425bbd1372e6fa54315536a",
         "src/Seo/HtmlTextEvidence.php": "76e90136a2812cf62dec57cb7a8c32adf1d833794e4c113afbced44b94cf5491",
         "src/Seo/RobotsMetaPolicy.php": "858acd2c202329ddf498490361d044cd5c5af674f9073eca8ae9507b75058b94",
         "src/Audit/HttpEvidence.php": "48a262d0715a7a886bfd54887a527a615bd318e750ceb49e907df02727484533",
-        "src/Crawl/UrlReference.php": "5ffa1eb5968077529cc24cdf096d1c4bce5c670e82aa103f91a53417ccbc1700"
+        "src/Crawl/UrlReference.php": "5ffa1eb5968077529cc24cdf096d1c4bce5c670e82aa103f91a53417ccbc1700",
+        "src/Seo/ObservationReview.php": "2e5a949a8c9a8b9d64b28adabe2eb027ba083ba91bc63dd434bdc1e05943f5ae",
+        "src/Seo/PageObservations.php": "0c2e3b333632b30b10d131e8c15564a4cfb4375e7f08c587f5e4fa79a47a54cc",
+        "src/Seo/VisitReview.php": "f0f5dff5c20a8b19fde0d173b64f94dbd2dfb8ea973160f0ddb1324370f9baea",
+        "src/Seo/AnswerReview.php": "fa6455e57e6f68936b02d86362571f71055ed1d1d1d70efbdbe84087d37a7531",
+        "tests/support/ObservationCases.php": "f1b51f443d820f4802fcf9534dafb76d5ebfdc60e75e8baf00625f43a33806a6"
     },
     "evidence": {
         "verification/specs-c1bc5c3c/run.json": "5eb35d13b16406681fcd0bc2fd9dd2e0c7dec9f86614e0f977a153c49a55cef1",
@@ -47,24 +52,29 @@
         "verification/market-review-2555dcf1/README.md": "024b341cf08753ad5f97a7d799ba20a9c7e62f3bf2467a09e09d9e2582c556d7",
         "docs/MARKET_REVIEW_RU.md": "0a236b47acbf61936c3a7ba68b13e987f10b4c0146962ab0d9210a1f534464a8",
         "verification/market-review-2555dcf1/page-after.json": "2ef82e544b78081e9d4d2e005676ab32152fda7dd90af70e88e923686b3186cd",
-        "verification/market-review-2555dcf1/page-before.json": "a503c6f6f9666cf6aafb9a13b69e693077edd088ec5c0649472dfa1baada3baf"
+        "verification/market-review-2555dcf1/page-before.json": "a503c6f6f9666cf6aafb9a13b69e693077edd088ec5c0649472dfa1baada3baf",
+        "verification/rechecks/a84c329b65e4027d6d69f59ec7c25b3ad5671606.json": "2272608e7857d098120de2bf72bd110021a60fc053eeeef120fb6bffa3fcdaef"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/specs-c1bc5c3c/README.md"
+            "evidence": "verification/rechecks/a84c329b65e4027d6d69f59ec7c25b3ad5671606.json",
+            "recheck_group": "verification/specs-c1bc5c3c/README.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/market-review-2555dcf1/README.md"
+            "evidence": "verification/rechecks/a84c329b65e4027d6d69f59ec7c25b3ad5671606.json",
+            "recheck_group": "verification/market-review-2555dcf1/README.md"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/market-review-2555dcf1/README.md"
+            "evidence": "verification/rechecks/a84c329b65e4027d6d69f59ec7c25b3ad5671606.json",
+            "recheck_group": "verification/market-review-2555dcf1/README.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "docs/MARKET_REVIEW_RU.md"
+            "evidence": "verification/rechecks/a84c329b65e4027d6d69f59ec7c25b3ad5671606.json",
+            "recheck_group": "docs/MARKET_REVIEW_RU.md"
         }
     }
 }
