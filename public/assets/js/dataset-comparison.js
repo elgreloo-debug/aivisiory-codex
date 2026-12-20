@@ -17,9 +17,11 @@
   const mayMoveFocus=()=>document.activeElement===origin||document.activeElement===document.body;
   showMessage(t.loading);root.setAttribute('aria-busy','true');pdf.hidden=true;pdf.removeAttribute("href");root.replaceChildren();nav.replaceChildren();
   const controls=[...form.querySelectorAll('input,select,button')];controls.forEach(n=>n.disabled=true);
+  const request=new AbortController();
+  const deadline=setTimeout(()=>request.abort(),15000);
   try{
    const p=new URLSearchParams(selection);p.set('comparison_page',String(page));
-   const response=await fetch('/aivisiory/api/local-reports?'+p,{credentials:'same-origin'});if(!response.ok)throw Error('REQUEST');const data=await response.json(),r=data.comparison,d=data.display,mt=c.metric_text||{};const metric=name=>{const split=name.lastIndexOf(' :: ');return split<0?name:name.slice(0,split+4)+(mt[name.slice(split+4)]||name.slice(split+4));};const unit=value=>{const parts=String(value).split(' ');return (mt[parts[0]]||parts[0])+parts.slice(1).map(p=>' '+p).join('');};
+   const response=await fetch('/aivisiory/api/local-reports?'+p,{credentials:'same-origin',signal:request.signal});if(!response.ok)throw Error('REQUEST');const data=await response.json(),r=data.comparison,d=data.display,mt=c.metric_text||{};const metric=name=>{const split=name.lastIndexOf(' :: ');return split<0?name:name.slice(0,split+4)+(mt[name.slice(split+4)]||name.slice(split+4));};const unit=value=>{const parts=String(value).split(' ');return (mt[parts[0]]||parts[0])+parts.slice(1).map(p=>' '+p).join('');};
    root.replaceChildren();add(root,'h4',(r.comparison_kind==='SCALAR_METRICS'?t.scalar_title:t.title)+' · '+r.baseline.id+' → '+r.current.id);add(root,'p',t.states[d.status]||d.status);
    if(d.reason)add(root,'p',d.reason);
    for(const row of d.changes||[])add(root,'p',metric(row.metric)+': '+String(row.before)+' → '+String(row.after)+' '+unit(row.unit)+(row.currency?' '+row.currency:''));
@@ -29,10 +31,12 @@
    for(const [label,target] of [[t.previous,r.page-1],[t.next,r.page+1]])if(target>=1&&target<=r.total_pages){const b=add(nav,'button',label);b.type='button';b.addEventListener('click',()=>load(target));}
    p.set('format','pdf');pdf.href='/aivisiory/api/local-reports?'+p;pdf.hidden=false;showMessage(r.total_groups?'':d.reason||t.empty);if(mayMoveFocus())root.focus();
   }catch(_){
-   root.replaceChildren();showMessage(t.error,true);
+   root.replaceChildren();
+   const timedOut=({ru:'Сервер не ответил за 15 секунд. Повторите сравнение.',uk:'Сервер не відповів за 15 секунд. Повторіть порівняння.'})[c.lang]||'No response after 15 seconds. Try comparing again.';
+   showMessage(request.signal.aborted?timedOut:t.error,true);
    if(mayMoveFocus()){message.tabIndex=-1;message.focus();}
   }
-  finally{controls.forEach(n=>n.disabled=false);syncMode();root.removeAttribute('aria-busy');busy=false;}
+  finally{clearTimeout(deadline);controls.forEach(n=>n.disabled=false);syncMode();root.removeAttribute('aria-busy');busy=false;}
  }
  const list=document.getElementById('service-report-list');
  const dimensions=['query','url','device','country','channel'];

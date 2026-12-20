@@ -78,6 +78,43 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     for token in ['Europe/Kyiv','2026-11-01',{'url':'example.org/a','channel':'OrganicSearch','query':'alpha'}[mode]]:
                         assert token in text and token in screen,(lang,mode,token)
                     links[link]=text
+                # A stale export must disappear immediately, including during a failed retry.
+                current=form.locator('[name=compare_current]')
+                submit=form.locator('button').first
+                message=page.locator('#dataset-comparison-message')
+                result=page.locator('#dataset-comparison-result')
+                current.fill(str(ids['ga4'][0]))
+                assert pdf.get_attribute('href') is None and not result.inner_text()
+                submit.press('Enter')
+                assert current.get_attribute('aria-invalid')=='true' and current.evaluate('e=>e===document.activeElement')
+                assert {'en':'different','ru':'разных','ua':'різні'}[lang] in message.inner_text()
+                current.fill(str(ids['ga4'][1]))
+                assert current.get_attribute('aria-invalid') is None
+                # Keep one real browser request outstanding until AbortController cancels it.
+                held=[]
+                pattern='**/api/local-reports?*compare_baseline=*'
+                page.route(pattern,lambda route: held.append(route),times=1)
+                submit.press('Enter')
+                page.wait_for_function("document.querySelector('#dataset-comparison-result').getAttribute('aria-busy')==='true'")
+                assert submit.is_disabled() and not pdf.is_visible()
+                message.get_by_text({'en':'No response','ru':'Сервер не ответил','ua':'Сервер не відповів'}[lang]).wait_for(timeout=21000)
+                assert len(held)==1 and submit.is_enabled() and not result.get_attribute('aria-busy')
+                held[0].abort()  # Release the intercepted route after the browser cancels fetch.
+                assert message.get_attribute('role')=='alert' and message.evaluate('e=>e===document.activeElement')
+                assert pdf.get_attribute('href') is None
+                page.context.set_offline(True)
+                try:
+                    submit.press('Enter')
+                    page.wait_for_function('''() => document.activeElement.id==='dataset-comparison-message'
+                        && document.activeElement.getAttribute('role')==='alert' ''')
+                    assert not result.inner_text() and pdf.get_attribute('href') is None
+                    assert submit.is_enabled() and not result.get_attribute('aria-busy')
+                finally:
+                    page.context.set_offline(False)
+                submit.press('Enter')
+                pdf.wait_for(state='visible')
+                assert pdf.evaluate('a=>a.href')==link and result.evaluate('e=>e===document.activeElement')
+                assert ''.join(result.inner_text().split())==screen
             assert len(links)==9 and not errors
             change('add')
             for link,text in links.items():
@@ -91,4 +128,4 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
         proc.stdin.close()
         if proc.wait(timeout=10):
             raise RuntimeError('History fixture failed')
-print('PASS 9 mobile comparisons, 36 PDF requests including replay, peer and revoked access')
+print('PASS 9 mobile comparisons, 36 PDF requests, 3 locales with duplicate, timeout, offline and retry')
