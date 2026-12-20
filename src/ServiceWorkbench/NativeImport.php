@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/AttributedCount.php';
 require_once __DIR__.'/Input.php';
+require_once __DIR__.'/NativeResponseGuard.php';
 /** Normalize supplied Google API JSON only. No API calls or source verification. */
 final class NativeImport {
  public const EVENT_METRIC_CONTRACT='native-ga4-events-20261110';
@@ -28,6 +29,7 @@ final class NativeImport {
   if(!in_array($data['provider']??null,['google_gsc','google_ga4'],true))return $data;
   $provider=$data['provider'];$period=Input::period($data['period']??[]);$response=$data['response']??null;$request=$data['request_context']??[];
   if(!is_array($response)||!is_array($request))throw new \InvalidArgumentException('NATIVE_CONTEXT_REQUIRED');
+  NativeResponseGuard::check($response);
   if(isset($response['metadata'])&&!is_array($response['metadata']))throw new \InvalidArgumentException('INVALID_NATIVE_METADATA');
   foreach(['subjectToThresholding','dataLossFromOtherRow'] as $flag)if(array_key_exists($flag,$response['metadata']??[])&&!is_bool($response['metadata'][$flag]))throw new \InvalidArgumentException('INVALID_NATIVE_METADATA');
   if(array_key_exists('samplingMetadatas',$response['metadata']??[])&&(!is_array($response['metadata']['samplingMetadatas'])||!array_is_list($response['metadata']['samplingMetadatas'])))throw new \InvalidArgumentException('INVALID_NATIVE_METADATA');
@@ -57,6 +59,15 @@ final class NativeImport {
   }
   if(isset($response['rowCount'])&&$response['rowCount']<count($rows))throw new \InvalidArgumentException('NATIVE_ROW_COUNT_MISMATCH');
   if(self::paginationIncomplete($provider,$request,count($rows),$response['rowCount']??null))$context['complete']=false;
+  // A Google freshness boundary overrides a caller's optimistic completeness flag.
+  if($provider==='google_gsc'){
+   foreach(['first_incomplete_date','firstIncompleteDate','first_incomplete_hour','firstIncompleteHour'] as $field){
+    if(!array_key_exists($field,$response['metadata']??[]))continue;
+    $boundary=$response['metadata'][$field];
+    if(!is_string($boundary)||trim($boundary)==='')throw new \InvalidArgumentException('INVALID_NATIVE_METADATA');
+    $context['complete']=false;
+   }
+  }
   if(!empty($response['metadata']['samplingMetadatas']))$context['sampled']=true;
   if(($response['metadata']['subjectToThresholding']??false)===true||($response['metadata']['dataLossFromOtherRow']??false)===true||(isset($response['rowCount'])&&$response['rowCount']>count($rows)))$context['complete']=false;
   $out['_source_context']=self::context($context);$out['_input_origin']='USER_IMPORTED';return $out;

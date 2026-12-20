@@ -20,7 +20,18 @@ foreach(['gsc','ga4'] as $service){
     }
     $batch=($argv[1]??'batch')==='batch';
     $read=static fn($input)=>$batch?NativeBatchImport::describe($service,$input,1):NativeImport::normalize($service,$input);
-    $read($h);
+    if ($read($h)['_source_context']['complete']!==true) throw new RuntimeException('unexpected partial report');
+    if ($service==='gsc') {
+        foreach (['first_incomplete_date','firstIncompleteDate','first_incomplete_hour','firstIncompleteHour'] as $key) {
+            $partial=$h;
+            $partial['response']['metadata'][$key]=str_contains(strtolower($key),'date')?'2026-10-30':'2026-10-30T13:00:00-07:00';
+            if ($read($partial)['_source_context']['complete']!==false) throw new RuntimeException('fresh data marked final');
+            $partial['response']['metadata'][$key]=[];
+            try { $read($partial); throw new RuntimeException('accepted malformed boundary'); }
+            catch (InvalidArgumentException $e) { if($e->getMessage()!=='INVALID_NATIVE_METADATA') throw $e; }
+            ++$cases;
+        }
+    }
     $omitted=$h;
     unset($omitted['response']['rows']);
     $read($omitted);
