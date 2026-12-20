@@ -8,13 +8,21 @@ final class ComparisonPresentation {
   $labels=MetricText::labels($lang);
   $metric=MetricText::name((string)($row['metric']??'—'),$labels);
   $unit=(string)($row['unit']??'');
+  $displayUnit=$labels[$unit]??$unit;
+  if($unit==='minor_currency_units'){
+   $currency=$row['currency']??null;
+   $displayUnit.=' '.(is_string($currency)&&preg_match('/^[A-Z]{3}$/D',$currency)?$currency:'—');
+  }
   $source=(string)($row['source']??'—');
+  if($source==='USER_IMPORTED'){
+   $source=match($lang){'ru'=>'Импорт пользователя','uk','ua'=>'Імпорт користувача',default=>'User import'};
+  }
   if($source==='USER_SUPPLIED_DATA'){
    $source=match($lang){'ru'=>'Данные пользователя','uk','ua'=>'Дані користувача',default=>'User-supplied data'};
   }
   $value=static fn($v)=>$v===null?($labels['missing']??'—'):json_encode($v,JSON_UNESCAPED_UNICODE);
   return $metric.' · '.$value($row['before']??null).' → '.$value($row['after']??null)
-   .' '.($labels[$unit]??$unit).' · '.$source.' · '.self::change((string)($row['change']??''),$lang);
+   .' '.$displayUnit.' · '.$source.' · '.self::change((string)($row['change']??''),$lang);
  }
  public static function missing(array $row,string $lang):string{
   $metric=MetricText::name((string)($row['metric']??'—'),MetricText::labels($lang));
