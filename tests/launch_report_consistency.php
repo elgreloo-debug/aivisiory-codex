@@ -32,6 +32,26 @@ foreach ($general as $id=>[, $score]) {
     if ($score!==($accepted?100:0)) throw new RuntimeException("General status mismatch $id");
     if (!$accepted) continue;
     $confirmed++;
+    if ($id==='backup:recovery') {
+        $path=$entry['evidence']??'';
+        if (!preg_match('~^verification/recovery-[a-f0-9]{8}/review\.json$~D',$path)) throw new RuntimeException('Missing PITR proof');
+        $proof=json_decode(file_get_contents("$root/$path"),true,32,JSON_THROW_ON_ERROR);
+        $drill=$proof['local'];
+        $objectives=json_decode(file_get_contents("$root/config/backup_objectives.json"),true,16,JSON_THROW_ON_ERROR);
+        foreach (['workspace_switched'=>true,'network'=>false,'source_offline'=>true,'retention_replay'=>true,
+            'journal_segments'=>2,'writable'=>true,'import_payloads'=>2,'import_digests'=>2,'status'=>'PASS'] as $field=>$value) {
+            if (($drill[$field]??null)!==$value) throw new RuntimeException("Missing recovery control $field");
+        }
+        foreach (['recovery_seconds'=>'rto_hours','checkpoint_age_seconds'=>'rpo_hours'] as $metric=>$limit) {
+            if (!is_numeric($drill[$metric]) || $drill[$metric]<0 || $drill[$metric]>3600*$objectives[$limit])
+                throw new RuntimeException("Recovery time outside local objective $metric");
+        }
+        if ($proof['ci']['conclusion']!=='success') throw new RuntimeException('Recovery run failed');
+        foreach (['tests/integration/disposable_pitr.py','docs/CUSTOMER_RECOVERY_RU.md','config/backup_objectives.json',
+            '.github/workflows/customer-recovery.yml',$overlay['overrides']['backup:local']['evidence']] as $file) {
+            if (!hash_equals($proof['sources'][$file]??'',hash_file('sha256',"$root/$file"))) throw new RuntimeException("Stale recovery proof $file");
+        }
+    }
     if ($id==='production:local') {
         $path=$entry['evidence']??'';
         if (!preg_match('~^verification/client-security-[a-f0-9]{8}/review\.json$~D',$path)) throw new RuntimeException('Missing local security record');

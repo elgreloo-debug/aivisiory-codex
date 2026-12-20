@@ -209,6 +209,12 @@
       "execution": "LOCAL_REVIEW",
       "evidence": "verification/client-security-dbe4bf6a/review.json",
       "next_action": "Перед допуском проверить реальный хостинг, ключи, внешние предупреждения и согласовать правила. NO-GO."
+    },
+    "backup:recovery": {
+      "status": "COMPLETE_LOCAL",
+      "execution": "LOCAL",
+      "evidence": "verification/recovery-3e7b3782/review.json",
+      "next_action": "На целевом хостинге проверить реальную маршрутизацию, внешний журнал, ключи, восстановление и фактические RPO/RTO."
     }
   },
   "latest_local_scope": "config/local_completion_six_tasks_20261116.json",
