@@ -45,6 +45,7 @@ jobs:
           php tests/integration/account_personal_rows.php
           python3 -B tests/integration/export_scope.py
           python3 -B tests/integration/closed_exports.py
+          python3 -B tests/integration/customer_settings_report_http_v486.py
           php tests/integration/monitor_owner.php
           php tests/integration/deletion_edges.php
           php tests/integration/review_schedule.php
