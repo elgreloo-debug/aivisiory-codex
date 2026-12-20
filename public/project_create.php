@@ -25,6 +25,10 @@ try {
  Security::requireCsrf($_POST['csrf']??null);
  if(!is_string($_POST['hostname']??null))throw new InvalidArgumentException('INVALID_HOST');
  $db=Db::connect();$newProject=ProjectCreator::create($db,$identity['tenant_id'],$identity['user_id'],$_POST['hostname']);
+ if(($_POST['return_to']??'')==='domain-picker'){
+  header('Location: /aivisiory/analysis-workspace?lang='.rawurlencode($lang),true,303);
+  exit;
+ }
  if(($_POST['return_to']??'')==='analysis-workspace'){header('Location: /aivisiory/analysis-workspace?'.http_build_query(['project_id'=>$newProject,'lang'=>$lang]),true,303);exit;}
  $_SESSION['project_flash']=$t['created'];
  header('Location: /aivisiory/dashboard?'.http_build_query(['lang'=>$lang,'project_id'=>$newProject]),true,303);exit;

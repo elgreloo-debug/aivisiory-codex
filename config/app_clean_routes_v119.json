@@ -114,7 +114,7 @@
     },
     {
       "path": "/analysis-workspace",
-      "script": "public/analysis_workspace.php",
+      "script": "public/project_route.php",
       "zone": "customer_or_api"
     },
     {

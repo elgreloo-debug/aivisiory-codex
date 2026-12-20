@@ -16,6 +16,12 @@ if(($_SERVER['REQUEST_METHOD']??'')==='GET'&&isset($_SERVER['HTTP_X_DASHBOARD_TA
 }
 try {$db=SessionGuard::touchAndConnect();$identity=Security::requireIdentity($_SESSION);}catch(Throwable $e){SessionGuard::pageFailure($e,$_GET['lang']??'ru');}
 $locale=\AIVisiory\Dashboard\DashboardLocalization::locale($_GET['lang']??null);
+if(PHP_SAPI==='cli-server' && getenv('AIVISIORY_TEST_PREVIEW_HOST') && getenv('AIVISIORY_ENV')==='test'
+    && !empty($_SESSION['notify_signin']) && !isset($_GET['project_id'])){
+ unset($_SESSION['notify_signin']);
+ header('Location: /aivisiory/analysis-workspace?lang='.rawurlencode($locale),true,303);
+ exit;
+}
 function dashboardError(int $status,string $locale,string $message,int $project=0):never {
  http_response_code($status);
  $url='/aivisiory/dashboard?lang='.$locale.($project?'&amp;project_id='.$project:'');
