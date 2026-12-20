@@ -38,7 +38,14 @@ jobs:
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
           export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
           php tests/integration/review_inventory.php
+          php tests/integration/account_scope.php
+          php tests/integration/review_schedule.php
           php scripts/retention_review.php
+          export AIVISIORY_REVIEW_DIR="$(mktemp -d)"
+          php scripts/retention_review.php --record > "$RUNNER_TEMP/first.json" & first=$!
+          php scripts/retention_review.php --record > "$RUNNER_TEMP/second.json"
+          wait "$first"
+          jq -es '([.[].created] | sort) == [false,true] and (.[0].sha256 == .[1].sha256) and all(.[]; .deletion_authorized == false)' "$RUNNER_TEMP/first.json" "$RUNNER_TEMP/second.json"
           for test in retention_inventory_20261109 integration/{p0_role_refresh,retention_preview_scope_20261116,retention_atomicity_20261117,import_retention_v521,data_lifecycle,pilot_row_limits_20261112,batch_import_http_20261112,raw_import_http_20261217}; do
             timeout 180s php "tests/$test.php"
             echo "PASS scope $test"

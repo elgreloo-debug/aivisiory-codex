@@ -1,0 +1,61 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\DataLifecycle;
+
+/** Explicit disposition for direct account references. No retention period implies erasure. */
+final class AccountScope
+{
+    public const ERASE = ['user_preferences','account_tokens','account_mail_outbox','google_login_identities',
+        'project_report_choices','google_serp_snapshots','user_notifications'];
+    private const KEEP = [
+        'REVOKE_ACCESS'=>['tenant_memberships','project_memberships'],
+        'SHARED_WORKSPACE_CONTENT'=>['groq_execution_jobs','large_datasets','local_page_reports','network_analysis_runs',
+            'offline_analysis_job_inputs','offline_analysis_job_large_inputs','offline_analysis_job_results',
+            'offline_analysis_jobs','page_set_reports','project_comparison_reports','seo_action_progress','seo_jobs',
+            'seo_page_checks','service_import_sessions','service_monitor_rules','service_runs'],
+        'SUPPORT_RECORDS'=>['support_tickets'],
+        'FINANCIAL_RECORDS'=>['offline_job_billing_links','wallet_accounts'],
+        'SECURITY_AND_DELETION_AUDIT'=>['login_events'],
+        'OFFLINE_REGISTRY_PERMISSION'=>['ai_registry_admin_permissions'],
+    ];
+    private const OTHER = [
+        'data_deletion_events.actor_user_id'=>'SECURITY_AND_DELETION_AUDIT',
+        'project_lifecycle_events.actor_user_id'=>'SECURITY_AND_DELETION_AUDIT',
+        'project_lifecycle_events.before_archived_by_user_id'=>'SECURITY_AND_DELETION_AUDIT',
+        'project_lifecycle_events.after_archived_by_user_id'=>'SECURITY_AND_DELETION_AUDIT',
+        'recommendation_events.actor_user_id'=>'SHARED_WORKSPACE_CONTENT',
+        'projects.archived_by_user_id'=>'SHARED_WORKSPACE_CONTENT',
+        'demo_service_prices.updated_by'=>'SECURITY_AND_DELETION_AUDIT',
+        'support_ticket_messages.customer_user_id'=>'SUPPORT_RECORDS',
+    ];
+
+    public static function disposition(string $table):string
+    {
+        if ($table==='users') return 'PSEUDONYMIZE_LOGIN';
+        if (in_array($table,self::ERASE,true)) return 'ERASE_AUTH_OR_CONNECTION';
+        foreach (self::KEEP as $category=>$tables) if (in_array($table,$tables,true)) return $category;
+        foreach (self::OTHER as $field=>$category) if (str_starts_with($field,$table.'.')) return $category;
+        return 'RETENTION_REVIEW_REQUIRED';
+    }
+
+    /** Match both conventional user references and foreign keys with nonstandard names. */
+    public static function unknown(\PDO $db):array
+    {
+        $sql="SELECT c.TABLE_NAME,c.COLUMN_NAME
+              FROM information_schema.COLUMNS c
+              JOIN information_schema.TABLES t ON t.TABLE_SCHEMA=c.TABLE_SCHEMA AND t.TABLE_NAME=c.TABLE_NAME
+              WHERE c.TABLE_SCHEMA=DATABASE() AND t.TABLE_TYPE='BASE TABLE' AND
+              (c.COLUMN_NAME REGEXP '(^|_)user_id$' OR EXISTS (
+                SELECT 1 FROM information_schema.KEY_COLUMN_USAGE k WHERE k.TABLE_SCHEMA=c.TABLE_SCHEMA
+                AND k.TABLE_NAME=c.TABLE_NAME AND k.COLUMN_NAME=c.COLUMN_NAME
+                AND k.REFERENCED_TABLE_SCHEMA=c.TABLE_SCHEMA AND k.REFERENCED_TABLE_NAME='users'))
+              ORDER BY c.TABLE_NAME,c.COLUMN_NAME";
+        $known=self::OTHER;
+        foreach (array_merge(self::ERASE,...array_values(self::KEEP)) as $table) $known[$table.'.user_id']=true;
+        $unknown=[];
+        foreach ($db->query($sql)->fetchAll(\PDO::FETCH_NUM) as [$table,$column]) {
+            if (!isset($known[$table.'.'.$column])) $unknown[]=$table.'.'.$column;
+        }
+        return $unknown;
+    }
+}
