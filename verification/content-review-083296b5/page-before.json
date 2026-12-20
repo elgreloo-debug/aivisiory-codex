@@ -1,0 +1,79 @@
+{
+    "url": "https://example.org/page",
+    "html": "<html><head><meta name=\"robots\" content=\"noindex\"></head><body><nav>Capacity</nav><main>Battery voltage. Voltages.</main></body></html>",
+    "http_evidence": {
+        "status": 200,
+        "observed_at": "2026-01-01T00:00:00Z",
+        "headers": []
+    },
+    "page_capture": {
+        "url": "https://example.org/page",
+        "content_review": {
+            "keywords": [
+                "battery",
+                "voltage",
+                "fit",
+                "capacity",
+                "BATTERY"
+            ],
+            "attributes": [
+                "voltage",
+                "capacity"
+            ],
+            "comparison": {
+                "own": {
+                    "url": "https://example.org/page",
+                    "phrases": [
+                        "battery"
+                    ],
+                    "language": "en",
+                    "market": "GB"
+                },
+                "rivals": [
+                    {
+                        "url": "https://one.example/item",
+                        "phrases": [
+                            "X2 fit",
+                            "battery",
+                            "extra"
+                        ],
+                        "language": "en",
+                        "market": "GB"
+                    },
+                    {
+                        "url": "https://two.example/item",
+                        "phrases": [
+                            "x2 FIT",
+                            "battery"
+                        ],
+                        "language": "en",
+                        "market": "GB"
+                    }
+                ]
+            },
+            "graph": {
+                "complete": true,
+                "pages": [
+                    {
+                        "url": "https://example.org/page",
+                        "links": [],
+                        "topic": "battery",
+                        "hub": false
+                    },
+                    {
+                        "url": "https://example.org/b",
+                        "links": [],
+                        "topic": "Battery",
+                        "hub": false
+                    },
+                    {
+                        "url": "https://example.org/c",
+                        "links": [],
+                        "topic": "battery",
+                        "hub": false
+                    }
+                ]
+            }
+        }
+    }
+}

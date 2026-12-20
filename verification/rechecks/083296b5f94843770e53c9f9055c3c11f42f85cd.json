@@ -1,0 +1,962 @@
+{
+    "target": "083296b5f94843770e53c9f9055c3c11f42f85cd",
+    "affected": {
+        "factor": 51,
+        "service": 1,
+        "gates": 212
+    },
+    "changed_sources": {
+        ".github/workflows/page-factors.yml": 18,
+        "src/Seo/PageCapture.php": 34,
+        "tests/integration/page_factors.cjs": 18,
+        "tests/integration/page_factors.php": 18
+    },
+    "objects_by_source": {
+        ".github/workflows/page-factors.yml": [
+            "factor/H20",
+            "factor/H26",
+            "factor/J13",
+            "factor/J19",
+            "factor/K09",
+            "factor/K15",
+            "factor/K16",
+            "factor/K18",
+            "factor/O01",
+            "factor/O02",
+            "factor/O05",
+            "factor/O14",
+            "factor/O15",
+            "factor/O16",
+            "factor/O17",
+            "factor/O18",
+            "factor/P03",
+            "factor/P14"
+        ],
+        "src/Seo/PageCapture.php": [
+            "factor/A02",
+            "factor/A15",
+            "factor/A16",
+            "factor/A17",
+            "factor/A20",
+            "factor/A25",
+            "factor/A29",
+            "factor/A34",
+            "factor/B05",
+            "factor/B06",
+            "factor/B11",
+            "factor/B12",
+            "factor/B13",
+            "factor/C07",
+            "factor/C08",
+            "factor/C09",
+            "factor/C11",
+            "factor/C12",
+            "factor/C13",
+            "factor/C15",
+            "factor/C16",
+            "factor/C19",
+            "factor/C20",
+            "factor/C22",
+            "factor/D06",
+            "factor/D07",
+            "factor/D08",
+            "factor/D09",
+            "factor/D12",
+            "factor/D18",
+            "factor/G01",
+            "factor/H10",
+            "factor/H11",
+            "service/page_seo"
+        ],
+        "tests/integration/page_factors.cjs": [
+            "factor/H20",
+            "factor/H26",
+            "factor/J13",
+            "factor/J19",
+            "factor/K09",
+            "factor/K15",
+            "factor/K16",
+            "factor/K18",
+            "factor/O01",
+            "factor/O02",
+            "factor/O05",
+            "factor/O14",
+            "factor/O15",
+            "factor/O16",
+            "factor/O17",
+            "factor/O18",
+            "factor/P03",
+            "factor/P14"
+        ],
+        "tests/integration/page_factors.php": [
+            "factor/H20",
+            "factor/H26",
+            "factor/J13",
+            "factor/J19",
+            "factor/K09",
+            "factor/K15",
+            "factor/K16",
+            "factor/K18",
+            "factor/O01",
+            "factor/O02",
+            "factor/O05",
+            "factor/O14",
+            "factor/O15",
+            "factor/O16",
+            "factor/O17",
+            "factor/O18",
+            "factor/P03",
+            "factor/P14"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex technical review of affected sources and targeted regression tests",
+    "jobs": {
+        "docs/PAGE_FACTORS_RU.md": {
+            "coverage": {
+                "factor/H20": [
+                    "source_contract"
+                ],
+                "factor/H26": [
+                    "source_contract"
+                ],
+                "factor/J13": [
+                    "source_contract"
+                ],
+                "factor/J19": [
+                    "source_contract"
+                ],
+                "factor/K15": [
+                    "source_contract"
+                ],
+                "factor/K16": [
+                    "source_contract"
+                ],
+                "factor/K18": [
+                    "source_contract"
+                ],
+                "factor/O05": [
+                    "source_contract"
+                ],
+                "factor/O15": [
+                    "source_contract"
+                ],
+                "factor/O16": [
+                    "source_contract"
+                ],
+                "factor/O18": [
+                    "source_contract"
+                ],
+                "factor/P03": [
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "docs/SOURCE_FACTORS_RU.md": {
+            "coverage": {
+                "factor/K09": [
+                    "source_contract"
+                ],
+                "factor/O01": [
+                    "source_contract"
+                ],
+                "factor/O02": [
+                    "source_contract"
+                ],
+                "factor/O14": [
+                    "source_contract"
+                ],
+                "factor/O17": [
+                    "source_contract"
+                ],
+                "factor/P14": [
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "docs/review/FACTOR_DEFINITIONS_RU.md": {
+            "coverage": {
+                "factor/C22": [
+                    "specification"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "docs/review/FACTOR_SOURCES_RU.md": {
+            "coverage": {
+                "factor/C22": [
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "verification/focus-20261219/acceptance.md": {
+            "coverage": {
+                "factor/B05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/B12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C08": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C09": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/D06": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/D18": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/H10": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "verification/focus-20261219/review.json": {
+            "coverage": {
+                "factor/B05": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B12": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C07": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C08": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C09": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D06": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D18": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H10": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "verification/page-factors-bb045913/README.md": {
+            "coverage": {
+                "factor/H20": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H26": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J19": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K16": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K18": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O16": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O18": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "verification/pair-20261219/acceptance.md": {
+            "coverage": {
+                "factor/A17": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/A25": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "verification/pair-20261219/review.json": {
+            "coverage": {
+                "factor/A17": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A25": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "verification/resilience-20261218/review.json": {
+            "coverage": {
+                "service/page_seo": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563,
+                ".github/workflows/services32.yml": 50633091965,
+                ".github/workflows/service-rules.yml": 50633098921
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": {
+                "service/page_seo": [
+                    "src/Seo/ContentReview.php",
+                    "tests/content_review.php",
+                    "tests/support/ContentReviewCases.php"
+                ]
+            }
+        },
+        "verification/resources-20261219/acceptance.md": {
+            "coverage": {
+                "factor/C11": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C16": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C19": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C20": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/D07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/D08": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/D09": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "verification/resources-20261219/review.json": {
+            "coverage": {
+                "factor/C11": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C12": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C16": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C19": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C20": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D07": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D08": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D09": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "verification/review-3cc4faf1/README.md": {
+            "coverage": {
+                "factor/C22": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "verification/rules-20261218/review.json": {
+            "coverage": {
+                "service/page_seo": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563,
+                ".github/workflows/services32.yml": 50633091965,
+                ".github/workflows/service-rules.yml": 50633098921
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": {
+                "service/page_seo": [
+                    "src/Seo/ContentReview.php",
+                    "tests/content_review.php",
+                    "tests/support/ContentReviewCases.php"
+                ]
+            }
+        },
+        "verification/services32-20261218/review.json": {
+            "coverage": {
+                "service/page_seo": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563,
+                ".github/workflows/services32.yml": 50633091965,
+                ".github/workflows/service-rules.yml": 50633098921
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": {
+                "service/page_seo": [
+                    "src/Seo/ContentReview.php",
+                    "tests/content_review.php",
+                    "tests/support/ContentReviewCases.php"
+                ]
+            }
+        },
+        "verification/signals-20261219/acceptance.md": {
+            "coverage": {
+                "factor/B06": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/B11": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/B13": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C13": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/D12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/G01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/H11": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "verification/signals-20261219/review.json": {
+            "coverage": {
+                "factor/B06": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B11": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B13": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C13": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C15": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D12": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G01": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H11": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "verification/six-20261219/acceptance.md": {
+            "coverage": {
+                "factor/A02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/A15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/A16": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/A20": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/A29": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/A34": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "verification/six-20261219/review.json": {
+            "coverage": {
+                "factor/A02": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A15": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A16": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A20": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A29": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A34": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "verification/source-factors-563f175a/README.md": {
+            "coverage": {
+                "factor/K09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O14": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O17": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P14": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "verification/specs-c1bc5c3c/README.md": {
+            "coverage": {
+                "factor/H20": [
+                    "specification"
+                ],
+                "factor/H26": [
+                    "specification"
+                ],
+                "factor/J13": [
+                    "specification"
+                ],
+                "factor/J19": [
+                    "specification"
+                ],
+                "factor/K09": [
+                    "specification"
+                ],
+                "factor/K15": [
+                    "specification"
+                ],
+                "factor/K16": [
+                    "specification"
+                ],
+                "factor/K18": [
+                    "specification"
+                ],
+                "factor/O01": [
+                    "specification"
+                ],
+                "factor/O02": [
+                    "specification"
+                ],
+                "factor/O05": [
+                    "specification"
+                ],
+                "factor/O14": [
+                    "specification"
+                ],
+                "factor/O15": [
+                    "specification"
+                ],
+                "factor/O16": [
+                    "specification"
+                ],
+                "factor/O17": [
+                    "specification"
+                ],
+                "factor/O18": [
+                    "specification"
+                ],
+                "factor/P03": [
+                    "specification"
+                ],
+                "factor/P14": [
+                    "specification"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": []
+        },
+        "verification/tri-20261218/acceptance.md": {
+            "coverage": {
+                "service/page_seo": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50633088047,
+                ".github/workflows/pdf-visual.yml": 50633102828,
+                ".github/workflows/six33.yml": 50633095563,
+                ".github/workflows/services32.yml": 50633091965,
+                ".github/workflows/service-rules.yml": 50633098921
+            },
+            "results": {
+                "positive": "Static capture, timing, coverage and rendering checks, saved results and previous page scenarios",
+                "negative": "Invalid captures, scope conflicts, incomplete graph, missing HTTP response, title and source mismatches",
+                "integration": "6 new page SEO cases and 54 regression cases per browser on 083296b5. MySQL, HTML, PDF text, saved versions and previous page capture suite. Original scope retained."
+            },
+            "sources": {
+                "service/page_seo": [
+                    "src/Seo/ContentReview.php",
+                    "tests/content_review.php",
+                    "tests/support/ContentReviewCases.php"
+                ]
+            }
+        }
+    }
+}

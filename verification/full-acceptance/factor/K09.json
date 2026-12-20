@@ -1,13 +1,16 @@
 {
     "object": "factor/K09",
-    "reviewer": "Codex technical review of selected-page imports, controls, saved reports and CI",
-    "sha": "563f175ab2fc0d187b41780140468ac19c02749f",
+    "reviewer": "Codex technical review of affected sources and targeted regression tests",
+    "sha": "083296b5f94843770e53c9f9055c3c11f42f85cd",
     "ci": {
-        "sha": "563f175ab2fc0d187b41780140468ac19c02749f",
+        "sha": "083296b5f94843770e53c9f9055c3c11f42f85cd",
         "status": "PASS",
-        "evidence": "verification/source-factors-563f175a/run.json"
+        "evidence": "verification/rechecks/083296b5f94843770e53c9f9055c3c11f42f85cd.json"
     },
     "sources": {
+        "tests/integration/page_factors.php": "81cd5356f1ee0b8d7beb7fda85ee92a7dd2549ba7ce26555ef9e6b3d650d4247",
+        "tests/integration/page_factors.cjs": "6f06d4742d77ced4c843d40300f71b124cd9d01fd6fd626981b8259d04cb6d54",
+        ".github/workflows/page-factors.yml": "1b3b316c6d5aaf91e4efe9bf0f969c622729decb6e8dd68e2671162af1389d7f",
         "docs/factor-specs/K.md": "0a5a0af22cbd95282567127c5d91e32341734d4118128ad4d64a6c7fdab944e9",
         "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
         "tests/factor_specifications.php": "875b31dd2e3881d0ae17a3b115ebb8b94fc633f64e0796f08614e690804d52b2",
@@ -32,9 +35,6 @@
         "tests/source_factors.php": "ab538b88e4f14a82e836c72a875122d600f1acf9e2848960b1bf060f0f0ffd53",
         "tests/support/SourceFactorCases.php": "ea7f71564d44665bf81b5874d375fce24be933028db79ec53c7a6540b29a576f",
         "tests/support/PageFactorCases.php": "7c1f2de27745dc956c57142139fe45fbd3177aa750eb10404037bb3549be1326",
-        "tests/integration/page_factors.php": "e5e0c7ae04c766f9760587e86dc50df5c9472b009ca679029b7b8a00d9bb79cd",
-        "tests/integration/page_factors.cjs": "73d5e9dcd1ad1d62a4ae031a48eccc8ab782ffe464eac85e7524777a59622992",
-        ".github/workflows/page-factors.yml": "4729d21b9eccbfcab05dfbcb23f48acdb7b6e3666d102ab47344462de8f74097",
         "src/Growth/OpportunityEngine.php": "27e47ab664b9918f6fb26f724253dc6ae11d95e2960835113c0659bc25dfdff3"
     },
     "evidence": {
@@ -47,24 +47,29 @@
         "verification/source-factors-563f175a/ga4-after.json": "f5139c45194b46f604d06db7d2941d57e3c7d866dae68c38493a62e7d69d014e",
         "verification/source-factors-563f175a/ga4-before.json": "bdd33d4b5cec3336c37fd50b2e450d3a5190e44d2949a0e82cc9ef0628a82126",
         "verification/source-factors-563f175a/gsc-after.json": "8b2bfcec1a9f92d0272739937e56822319030d1643d4344f330292c68d8fd3f0",
-        "verification/source-factors-563f175a/gsc-before.json": "487a9350f45228c83f32c39d38e83fcdf76b8dd2ecd480d7ac1cacd265f58e5c"
+        "verification/source-factors-563f175a/gsc-before.json": "487a9350f45228c83f32c39d38e83fcdf76b8dd2ecd480d7ac1cacd265f58e5c",
+        "verification/rechecks/083296b5f94843770e53c9f9055c3c11f42f85cd.json": "0d6dae6c0087d2735e1e340cf812a72ece9cb056c5c6d40142da28652faa3e09"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/specs-c1bc5c3c/README.md"
+            "evidence": "verification/rechecks/083296b5f94843770e53c9f9055c3c11f42f85cd.json",
+            "recheck_group": "verification/specs-c1bc5c3c/README.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/source-factors-563f175a/README.md"
+            "evidence": "verification/rechecks/083296b5f94843770e53c9f9055c3c11f42f85cd.json",
+            "recheck_group": "verification/source-factors-563f175a/README.md"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/source-factors-563f175a/README.md"
+            "evidence": "verification/rechecks/083296b5f94843770e53c9f9055c3c11f42f85cd.json",
+            "recheck_group": "verification/source-factors-563f175a/README.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "docs/SOURCE_FACTORS_RU.md"
+            "evidence": "verification/rechecks/083296b5f94843770e53c9f9055c3c11f42f85cd.json",
+            "recheck_group": "docs/SOURCE_FACTORS_RU.md"
         }
     }
 }
