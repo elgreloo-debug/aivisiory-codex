@@ -24,6 +24,11 @@ jobs:
           node tests/source_file_preflight_20261113.cjs
           node tests/decline_import_identity_20261216.cjs
           node tests/import_pause_20261216.cjs
+      - name: Check factor computations and missing observations
+        run: |
+          php tests/observation_review.php
+          php tests/factor_pairs.php
+          php scripts/run_factor_pairs.php --strict > "$RUNNER_TEMP/factors.json"
       - name: Compile all tracked Python scripts and tests before execution
         run: |
           python3 - <<'PY'

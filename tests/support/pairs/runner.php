@@ -80,6 +80,16 @@ function runPairChecks(array $descriptions,array $inputs,array $rules,bool $with
                 $app=['status'=>'BLOCKED','reason'=>'demand_unavailable'];
             }elseif(isset(PAIR_VISIBILITY[$id])&&!class_exists(\AIVisiory\ServiceWorkbench\AIVisibilitySample::class,false)){
                 $app=['status'=>'BLOCKED','reason'=>'visibility_component_unavailable'];
+            }elseif($withServices&&class_exists(\AIVisiory\Seo\ObservationReview::class,false)
+                &&isset(\AIVisiory\Seo\ObservationReview::FIELDS[$id])){
+                try{
+                    $keys=explode(' ',\AIVisiory\Seo\ObservationReview::FIELDS[$id]);
+                    $result=\AIVisiory\Seo\ObservationReview::review($id,array_combine($keys,$args));
+                    $app=['status'=>$result['value']===$expected?'PASS':'FAIL','source'=>'LOCAL_OBSERVATIONS',
+                        'actual'=>$result['value'],'evidence'=>$result['status']];
+                }catch(Throwable $e){
+                    $app=['status'=>'ERROR','reason'=>$e::class];
+                }
             }elseif(isset(PAIR_COMPONENTS[$id])&&$withServices){
                 try{
                     $app=probeComponent($id,$args,$expected);
@@ -121,7 +131,7 @@ const BATCH10_REQUIRED=[
     'O01','O02','O05','O09','O12','O14','O15','O16','O18',
 ];
 function pairRequiredFailures(array $report,bool $batch10):array {
-    $required=$batch10?[...BATCH10_REQUIRED,...PAIR_SERVICES]:[...array_keys(PAIR_COMPONENTS),'O17'];
+    $required=$batch10?[...BATCH10_REQUIRED,...PAIR_SERVICES]:[...array_keys(PAIR_COMPONENTS),'O17',...PAIR_SERVICES,...array_keys(\AIVisiory\Seo\ObservationReview::FIELDS)];
     $failed=[];
     foreach([...$required,...PAIR_EXPORTS] as $id)foreach(['A','B'] as $side){
         $key="$id.$side";

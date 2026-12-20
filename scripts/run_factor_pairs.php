@@ -40,6 +40,8 @@ try{
     $wire=$target.'/src/Platform/ProviderResponseNormalizer.php';
     if(is_file($wire))require_once $wire;
     [$descriptions,$inputs,$rules]=pairCatalog();
+    $observations=$target.'/src/Seo/ObservationReview.php';
+    if(is_file($observations))require_once $observations;
     $visibility=$target.'/src/ServiceWorkbench/AIVisibilitySample.php';
     if(is_file($visibility))require_once $visibility;
     require_once $target.'/src/Platform/DataForSeoAdapter.php';

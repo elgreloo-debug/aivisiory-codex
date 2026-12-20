@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/support/pairs/runner.php';
+require_once __DIR__.'/../src/Seo/ObservationReview.php';
 
 function requirePair(bool $ok,string $name):void {
     if(!$ok)throw new RuntimeException("Pair regression: $name");
@@ -69,8 +70,13 @@ requirePair($r["cases"]["O05.B"]["application"]["evidence"]==="BACKLINK_TARGET_M
 requirePair($r["cases"]["O15.B"]["application"]["evidence"]==="freshness","future export");
 requirePair($r["cases"]["O16.B"]["application"]["evidence"]==="incomplete","row loss");
 requirePair($r["cases"]["K15.B"]["application"]["evidence"]==="missing_impressions","missing impressions");
-requirePair(($r['application']['BLOCKED']??0)>0,'missing adapters stay blocked');
-requirePair(pairExit($r,true)===2,'strict gating');
+requirePair($r['application']===['PASS'=>324]&&pairExit($r,true)===0,'all main components required');
+$blocked=$r;
+$blocked['application']=['PASS'=>323,'BLOCKED'=>1];
+$blocked['cases']['N03.B']['application']=['status'=>'BLOCKED'];
+requirePair(pairExit($blocked,true)===2&&pairRequiredFailures($blocked,false)===['N03.B'],'strict gating');
+requirePair($r['cases']['N03.B']['application']['evidence']==='NOT_MEASURED','branch mismatch');
+requirePair($r['cases']['A33.B']['application']['actual']===null,'sitemap is not inspection');
 requirePair($r['cases']['O18.A']['actual']===0&&$r['cases']['O18.B']['actual']===null,'null vs zero');
 requirePair($r['cases']['M22.B']['actual']==='duplicate_event','specific rejection');
 requirePair($r['cases']['J08.A']['actual']===2,'distinct numeric strings');
