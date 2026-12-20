@@ -182,6 +182,46 @@ try {
     $finish->invoke(null,...[...$args,$id,"GSC",$updated,$renewed]);
     verifyGoogle($readConnection($id)["refresh_token_enc"]===$updated["refresh_token_enc"],"refresh without rotation");
     verifyGoogle(Connections::accessToken($peer,$f->tenant,$f->user,$f->projects[0],$id,"GSC")===$renewed["access_token"],"refresh not visible after reconnect");
+    $renew=new ReflectionMethod(Connections::class,'resolveToken');
+    $invalid=static fn(string $secret)=>AIVisiory\Google\GoogleReadFailure::check([
+        'ok'=>true,'overflow'=>false,'http_status'=>400,'body'=>'{"error":"invalid_grant"}'
+    ],true);
+    $expire=$db->prepare("UPDATE google_connections SET expires_at=UTC_TIMESTAMP()-INTERVAL 1 MINUTE WHERE id=?");
+    $expire->execute([$id]);
+    $current=$readConnection($id);
+    $snapshot['expires_at']=$current['expires_at'];
+    $attempt=static fn(array $row,callable $provider)=>$renew->invoke(null,...[...$args,$id,'GSC',$row,$provider]);
+    expectGoogle('GOOGLE_RECONNECT_REQUIRED',fn()=>$attempt($snapshot,$invalid));
+    expectGoogle('GOOGLE_QUOTA',fn()=>$attempt($current,static fn()=>throw new RuntimeException('GOOGLE_QUOTA')));
+    verifyGoogle($readConnection($id)===$current,'late rejection or quota erased winner');
+    Connections::save(...[...$args,$tokens['GA4'],$who,'GA4']);
+    $db->prepare('INSERT INTO google_resource_bindings(tenant_id,project_id,connection_id,resource_type,resource_id,display_name) VALUES(?,?,?,?,?,?)')
+        ->execute([$f->tenant,$f->projects[0],$id,'GSC','sc-domain:example.org','local']);
+    expectGoogle('GOOGLE_RECONNECT_REQUIRED',fn()=>$attempt($current,$invalid));
+    $cleared=$readConnection($id);
+    verifyGoogle($cleared['access_token_enc']===''&&$cleared['refresh_token_enc']===null,'invalid grant retained secrets');
+    verifyGoogle(array_column(Connections::list(...$args),'consent_source')===['GA4'],'invalid grant affected sibling');
+    verifyGoogle(Connections::bindings(...$args)===[],'invalid grant retained binding');
+    Connections::save(...[...$args,$tokens['GSC'],$who,'GSC']);
+    expectGoogle('GOOGLE_RESOURCE_NOT_CONNECTED',fn()=>Metrics::binding(...[...$args,'GSC']));
+    verifyGoogle(Connections::accessToken(...[...$args,$id,'GSC'])===$tokens['GSC']['access_token'],'reconnected token');
+    foreach (['GA4','GSC'] as $type) {
+        $key=(int)$ids[$type];
+        $expire->execute([$key]);
+        $next=bin2hex(random_bytes(18));
+        $calls=0;
+        $provider=static function($secret)use(&$calls,$type,$tokens,$next){
+            ++$calls;
+            verifyGoogle(hash_equals($tokens[$type]['refresh_token'],$secret),'wrong source refreshed');
+            return ['access_token'=>$next,'expires_in'=>3600,'scope'=>$tokens[$type]['scope']];
+        };
+        for ($i=0;$i<2;++$i) {
+            $value=$renew->invoke(null,...[...$args,$key,$type,$readConnection($key),$provider]);
+            verifyGoogle($value===$next,'unexpected renewed value');
+        }
+        verifyGoogle($calls===1,'fresh access prompted extra refresh');
+        verifyGoogle(Connections::accessToken($peer,$f->tenant,$f->user,$f->projects[0],$key,$type)===$next,'renewal not committed');
+    }
     verifyGoogle(!$db->inTransaction(),'success leaked transaction');
     $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE project_id=? AND user_id=?')->execute([$f->projects[0],$f->user]);
     expectGoogle('FORBIDDEN',fn()=>Connections::accessToken(...[...$args,$id,'GSC']));

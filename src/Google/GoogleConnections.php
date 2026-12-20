@@ -40,9 +40,37 @@ final class GoogleConnections {
   if(!ProjectRepository::activeProject($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
   $q=$db->prepare('SELECT access_token_enc,refresh_token_enc,expires_at,consent_source,scopes FROM google_connections WHERE id=? AND tenant_id=? AND project_id=? AND disconnected_at IS NULL');$q->execute([$connection,$tenant,$project]);$row=$q->fetch();if(!$row)throw new \RuntimeException('FORBIDDEN');
   self::requireSource($row,$type);
+  return self::resolveToken($db,$tenant,$user,$project,$connection,$type,$row,GoogleOAuth::refresh(...));
+ }
+ private static function resolveToken(\PDO $db,int $tenant,int $user,int $project,int $connection,string $type,array $row,callable $refresh):string {
   if(strtotime($row['expires_at'].' UTC')>time()+30)return GoogleOAuth::decrypt($row['access_token_enc']);
   if(!$row['refresh_token_enc'])throw new \RuntimeException('GOOGLE_RECONNECT_REQUIRED');
-  $tokens=GoogleOAuth::refresh(GoogleOAuth::decrypt($row['refresh_token_enc']));
+  $secret=GoogleOAuth::decrypt($row['refresh_token_enc']);
+  try {
+   $tokens=$refresh($secret);
+  }catch(\RuntimeException $failure){
+   // Only invalid_grant from the refresh endpoint invalidates local consent.
+   // A late failure must never erase credentials from a concurrent reconnect.
+   if($failure->getMessage()!=='GOOGLE_RECONNECT_REQUIRED')throw $failure;
+   $own=!$db->inTransaction();
+   if($own)$db->beginTransaction();
+   try {
+    Security::lockProjectAccess($db,$tenant,$user,$project,true);
+    $q=$db->prepare("UPDATE google_connections SET disconnected_at=UTC_TIMESTAMP(),access_token_enc='',refresh_token_enc=NULL
+     WHERE id=? AND tenant_id=? AND project_id=? AND disconnected_at IS NULL
+     AND BINARY access_token_enc=? AND BINARY refresh_token_enc=? AND expires_at=? AND consent_source=? AND scopes=?");
+    $q->execute([$connection,$tenant,$project,$row['access_token_enc'],$row['refresh_token_enc'],$row['expires_at'],$row['consent_source'],$row['scopes']]);
+    if($q->rowCount()===1){
+     $delete=$db->prepare('DELETE FROM google_resource_bindings WHERE tenant_id=? AND project_id=? AND connection_id=?');
+     $delete->execute([$tenant,$project,$connection]);
+    }
+    if($own)$db->commit();
+   }catch(\Throwable $e){
+    if($own&&$db->inTransaction())$db->rollBack();
+    throw $e;
+   }
+   throw $failure;
+  }
   return self::finishRefresh($db,$tenant,$user,$project,$connection,$type,$row,$tokens);
  }
  private static function finishRefresh(\PDO $db,int $tenant,int $user,int $project,int $connection,string $type,array $row,array $tokens):string {

@@ -2,12 +2,14 @@
 declare(strict_types=1);
 
 // Temporary Google read-only diagnostics. No database, persistent connection or refresh.
-use AIVisiory\Google\{GoogleOAuth, GoogleConnections, LocalGoogleRead};
+use AIVisiory\Google\{GoogleOAuth, GoogleConnections, GoogleProbeReport, GoogleReadFailure, LocalGoogleRead};
 if (!in_array(PHP_SAPI,['cli','cli-server'],true)) { http_response_code(404); exit; }
 ini_set('display_errors','0');
 ini_set('zend.exception_ignore_args','1');
 require_once __DIR__.'/../src/Google/GoogleOAuth.php';
 require_once __DIR__.'/../src/Google/GoogleConnections.php';
+
+require_once __DIR__.'/../src/Google/GoogleProbeReport.php';
 
 const BASE = 'http://localhost:8123';
 const CALLBACK_PATH = '/aivisiory/oauth/google/callback';
@@ -86,7 +88,7 @@ session_start(['use_strict_mode'=>1,'use_only_cookies'=>1,'cookie_httponly'=>1,'
 if ($route===HOME_PATH && $method==='GET' && isset($_GET['start'])) {
     if (!is_string($_GET['start']) || !hash_equals($ticket,$_GET['start'])) denyProbe();
     session_regenerate_id(true);
-    $_SESSION=['csrf'=>bin2hex(random_bytes(24))];
+    $_SESSION=['csrf'=>bin2hex(random_bytes(24)),'period'=>GoogleProbeReport::period(new DateTimeImmutable())];
     homeProbe();
 }
 if (!isset($_SESSION['csrf'])) denyProbe();
@@ -104,6 +106,7 @@ try {
         $tokens=GoogleOAuth::exchange($code,$pending['verifier']);
         GoogleOAuth::validateTokens($tokens,$source);
         $resources=GoogleConnections::resources($tokens['access_token'],$source);
+        unset($_SESSION['result'][$source]);
         $_SESSION['data'][$source]=GoogleOAuth::encrypt(json_encode([$tokens['access_token'],$resources],JSON_THROW_ON_ERROR));
         $_SESSION['message']=$source.' — доступ подтверждён. Ресурсов найдено '.count($resources).'.';
         homeProbe();
@@ -126,20 +129,9 @@ try {
         $id=$list[$index]['id']??null;
         if (!$id) denyProbe();
         unset($_SESSION['result'][$source]);
-        if ($source==='GSC') {
-            $day=new DateTimeImmutable('today',new DateTimeZone('America/Los_Angeles'));
-            $report=GoogleOAuth::requestJson('https://searchconsole.googleapis.com/webmasters/v3/sites/'.rawurlencode($id).'/searchAnalytics/query',
-                ['startDate'=>$day->modify('-9 days')->format('Y-m-d'),'endDate'=>$day->modify('-3 days')->format('Y-m-d'),'rowLimit'=>1],$token);
-            $clicks=$report['rows'][0]['clicks']??null;
-            $result=is_numeric($clicks)?'Клики за 7 дней с задержкой 3 дня — '.$clicks:null;
-        } else {
-            if (!preg_match('~^properties/[1-9][0-9]*$~D',$id)) denyProbe();
-            $report=GoogleOAuth::requestJson('https://analyticsdata.googleapis.com/v1beta/'.$id.':runReport',
-                ['dateRanges'=>[['startDate'=>'7daysAgo','endDate'=>'yesterday']],'metrics'=>[['name'=>'sessions']]],$token);
-            $sessions=$report['rows'][0]['metricValues'][0]['value']??null;
-            $result=is_numeric($sessions)?'Сеансы за 7 дней по вчерашний день — '.$sessions:null;
-        }
-        $_SESSION['result'][$source]=$id.' · '.($result??'Показатель не получен. Проверьте период и права.');
+        $result=GoogleProbeReport::read($source,$id,$_SESSION['period'],
+            static fn(string $url,array $payload)=>GoogleOAuth::requestJson($url,$payload,$token));
+        $_SESSION['result'][$source]=$id.' · '.$result;
         homeProbe();
     }
     if ($method!=='GET') denyProbe();
@@ -147,7 +139,8 @@ try {
     $_SESSION['message']=match ($e->getMessage()) {
         'OAUTH_STATE_INVALID'=>'Срок запроса истёк. Начните подключение заново.',
         'GOOGLE_SCOPE_MISSING','GOOGLE_SCOPE_UNEXPECTED'=>'Права отличаются от запрошенных. Доступ отклонён.',
-        default=>'Не удалось получить ответ Google. Проверьте доступ, включённые API и сертификаты PHP.'
+        'INCOMPLETE_GA4_RESPONSE'=>'Google ограничил полноту отчёта GA4. Сверьте данные в Analytics.',
+        default=>GoogleReadFailure::guidance($e->getMessage(),'ru','Не удалось получить ответ Google. Проверьте доступ, включённые API и сертификаты PHP.')
     };
     homeProbe();
 }
