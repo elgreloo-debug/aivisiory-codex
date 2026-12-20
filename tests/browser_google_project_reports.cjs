@@ -20,6 +20,7 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  await ctx.addCookies([{name:'PHPSESSID',value:fixture.session,url:base}]);
  assert.equal((await ctx.request.get(first+'&google=1&url_id='+fixture.foreign)).status(),403);
  assert.equal((await ctx.request.post(first+'&google=1',{form:{source:'gsc',key:''}})).status(),403);
+ await p.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
  await p.route('https://accounts.google.com/gsi/client',r=>r.fulfill({contentType:'application/javascript',body:
  "window.google={accounts:{oauth2:{initTokenClient(o){return {requestAccessToken(){window.last=o; o.callback({access_token:'mock',expires_in:3600})}}},hasGrantedAllScopes(){return !window.refuse}}}}"}));
  let mode='ok';
@@ -61,6 +62,20 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
    }
   }
   }
+  if(mode==='limited'){
+   const dims=req.postDataJSON().dimensions;
+   if(ga) {
+    if(dims?.length===1) {
+     json.metadata={samplingMetadatas:[{samplesReadCount:'20',samplingSpaceSize:'100'}]};
+     json.rowCount=2;
+    } else json.metadata=dims?{dataLossFromOtherRow:true}:{subjectToThresholding:true};
+   } else json.metadata=dims?{firstIncompleteHour:'2026-11-01T01:00:00-07:00'}:{first_incomplete_date:'2026-11-01'};
+  }
+  if(mode==='bad-metric'&&!req.postDataJSON().dimensions){
+   if(ga) json.rows[0].metricValues=[{value:' '},...metrics.slice(1)];
+   else json.rows[0].ctr=null;
+  }
+  if(mode==='bad-envelope'&&!req.postDataJSON().dimensions)json={error:{code:429}};
   await r.fulfill({status,json,headers:{'Access-Control-Allow-Origin':'*'}});
  });
  for(const lang of ['ru','uk','en']){
@@ -148,6 +163,50 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
   assert.equal(await p.locator('#'+other+' dl').count(),1);
   mode='ok';await period(s,90);await p.locator('#'+s+' dl').waitFor();
  }
+ const downloadReport=async locator=>{
+  const [file]=await Promise.all([p.waitForEvent('download'),locator.click()]);
+  const raw=require('node:fs').readFileSync(await file.path(),'utf8');
+  assert(!raw.includes('Bearer')&&!raw.includes('mock'));
+  return JSON.parse(raw);
+ };
+ mode='limited';
+ for(const source of ['gsc','ga4']){
+  await period(source,28);
+  const card=p.locator('#'+source);
+  await card.locator('tbody tr').first().waitFor();
+  assert.equal(await card.locator('[data-quality]').count(),2);
+  const report=await downloadReport(card.getByText(/JSON/));
+  assert.deepEqual(report.quality,source==='ga4'?['THRESHOLDED']:['PROVISIONAL']);
+  const group=report.groupQuality[source==='ga4'?'sessionSourceMedium':'query'];
+  assert.deepEqual(group.signals,source==='ga4'?['SAMPLED']:['PROVISIONAL']);
+  assert.equal(group.more,source==='ga4');
+  assert.equal(group.loading,false);
+  if(source==='ga4') {
+   await card.getByText('Загрузить ещё',{exact:true}).click();
+   await card.locator('tbody tr').nth(1).waitFor();
+   const next=await downloadReport(card.getByText(/JSON/));
+   assert.equal(next.groupQuality.sessionSourceMedium.more,false);
+   assert.equal(detailCalls.at(-1).offset,'1');
+  }
+ }
+ const pages=await downloadReport(p.locator('#google-pages').getByText(/JSON/));
+ assert.deepEqual(pages.sources.map(s=>s.quality).flat().sort(),['GROUPED','PROVISIONAL']);
+ assert.deepEqual(Object.keys(pages.pages),['https://one.test/found?ref=a']);
+ mode='bad-metric';
+ for(const source of ['gsc','ga4']){
+  await period(source,90);
+  await p.locator('#'+source+' [role=status]').filter({hasText:/Ошибка запроса/}).waitFor();
+  assert.equal(await p.locator('#'+source+' dl').count(),0);
+ }
+ mode='bad-envelope';
+ await period('gsc',28);
+ await p.locator('#gsc [role=status]').filter({hasText:/Ошибка запроса/}).waitFor();
+ assert.equal(await p.locator('#gsc dl').count(),0);
+ mode='ok';
+ await period('ga4',90);
+ await p.locator('#ga4 tbody tr').first().waitFor();
+ assert.equal(await p.locator('#ga4 [data-quality]').count(),0);
+ console.log('PASS report quality, source-specific JSON, short GA4 page, malformed envelope and reset');
  mode='empty';await period('gsc',28);await p.getByText(/Попробуйте 90/).waitFor();
  mode='403';await period('gsc',90);await p.getByText(/HTTP 403/).waitFor();
  assert.equal(await p.locator('#ga4 dl').count(),1);

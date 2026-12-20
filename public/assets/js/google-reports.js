@@ -107,13 +107,58 @@
   tr('Key events','Ключевые события','Ключові події'),tr('Revenue','Доход','Дохід')
  ];
  const gscLabels=[tr('Clicks','Клики','Кліки'),tr('Impressions','Показы','Покази'),'CTR (%)',tr('Average position','Средняя позиция','Середня позиція')];
+ const qualityLabels={
+  PROVISIONAL:tr('GSC data is preliminary and may change.','Данные GSC предварительные и могут измениться.','Дані GSC попередні й можуть змінитися.'),
+  THRESHOLDED:tr('GA4 may hide low-volume data.','GA4 может скрывать данные при малом числе наблюдений.','GA4 може приховувати дані за малої кількості спостережень.'),
+  SAMPLED:tr('GA4 used a sample.','GA4 использовал выборку.','GA4 використав вибірку.'),
+  GROUPED:tr('GA4 grouped some rows as (other).','GA4 объединил часть строк в (other).','GA4 об’єднав частину рядків у (other).')
+ };
+ function qualityNote(signals) {
+  return signals.map(code=>qualityLabels[code]).join(' ');
+ }
+ function showQuality(parent,signals) {
+  if(!signals.length) return;
+  const note=add(parent,'p',qualityNote(signals));
+  note.dataset.quality=signals.join(' ');
+  note.setAttribute('role','status');
+ }
+ // Each Google query can have different limits, including pages of one breakdown.
+ function readReport(result,ga,offset=0,limit=1) {
+  const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+  if(!record(result)||'error' in result||('rows' in result&&!Array.isArray(result.rows))
+    ||('metadata' in result&&!record(result.metadata))) throw Error();
+  const rows=result.rows??[],meta=result.metadata??{},signals=[];
+  if(rows.length>limit||!rows.every(record)) throw Error();
+  let more=rows.length===limit;
+  if(ga){
+   for(const [key,code] of [['subjectToThresholding','THRESHOLDED'],['dataLossFromOtherRow','GROUPED']]) {
+    if(key in meta&&typeof meta[key]!=='boolean') throw Error();
+    if(meta[key]) signals.push(code);
+   }
+   if('samplingMetadatas' in meta&&!Array.isArray(meta.samplingMetadatas)) throw Error();
+   if(meta.samplingMetadatas?.length) signals.push('SAMPLED');
+   if('rowCount' in result){
+    const total=result.rowCount;
+    if(!Number.isSafeInteger(total)||total<offset+rows.length||(!rows.length&&total>offset)) throw Error();
+    more=offset+rows.length<total;
+   }
+  }else{
+   for(const key of ['first_incomplete_date','firstIncompleteDate','first_incomplete_hour','firstIncompleteHour']){
+    if(!(key in meta)) continue;
+    if(typeof meta[key]!=='string'||!meta[key].trim()) throw Error();
+    if(!signals.length) signals.push('PROVISIONAL');
+   }
+  }
+  return {rows,signals,more};
+ }
+ const combine=(prior,next)=>[...new Set([...prior,...next])];
  function exportJson(filename,data) {
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
   a.download=cfg.host+'-'+filename+'.json';a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),10000);
  }
- function details(parent,ga,path,base,api,valid,summary,metadata) {
+ function details(parent,ga,path,base,api,valid,summary,metadata,quality) {
   const groups=ga?{
    sessionSourceMedium:tr('Source / medium','Источник / канал','Джерело / канал'),
    sessionDefaultChannelGroup:tr('Channels','Группы каналов','Групи каналів'),
@@ -130,9 +175,16 @@
   for(const [id,title] of Object.entries(groups)) select.add(new Option(title,id));
   const box=add(parent,'div');
   const data={site:cfg.host,url,range:ga?base.dateRanges[0]:[base.startDate,base.endDate],
-   metrics:ga?base.metrics.map(m=>m.name):['clicks','impressions','ctrPercent','position'],summary,metadata,groups:{}};
-  button(parent,tr('Export loaded data','Скачать загруженные данные','Завантажити отримані дані')+' · JSON',()=>exportJson(ga?'GA4':'GSC',data));
+   metrics:ga?base.metrics.map(m=>m.name):['clicks','impressions','ctrPercent','position'],summary,metadata,quality,groups:{}};
   const cache=new Map();
+  function download(){
+   if(!valid()) return;
+   const groupQuality=Object.fromEntries([...cache].map(([key,state])=>[key,{
+    signals:state.signals,loading:state.busy,more:state.more,failed:!!state.error
+   }]));
+   exportJson(ga?'GA4':'GSC',{...data,groupQuality});
+  }
+  button(parent,tr('Export loaded data','Скачать загруженные данные','Завантажити отримані дані')+' · JSON',download);
   data.groupMetrics={};
   function display() {
    box.replaceChildren();
@@ -140,7 +192,7 @@
    if(!dimension||!valid()) return;
    if(!cache.has(dimension)) {
     const rows=data.groups[dimension]=[];
-    cache.set(dimension,{rows,more:true,start:0,error:'',busy:false});
+    cache.set(dimension,{rows,signals:[],more:true,start:0,error:'',busy:false});
     load(dimension);return;
    }
    const state=cache.get(dimension);
@@ -148,6 +200,7 @@
    const text=state.error||(state.busy?loading:
     rows.length?tr('Rows','Строк','Рядків')+' · '+rows.length:tr('No data','Нет данных','Немає даних'));
    add(box,'p',text).setAttribute('role','status');
+   showQuality(box,state.signals);
    if(rows.length) {
     const table=add(add(box,'div','','page-scroll'),'table');
     const head=add(add(table,'thead'),'tr');
@@ -175,16 +228,19 @@
     const result=await api(path,body);
     if(!valid()) return;
     await check(targetId);if(!valid()) return;
-    data.groupMetrics[dimension]=ga?body.metrics.map(m=>m.name):data.metrics;
-    const rows=result.rows||[];
+    const {rows,signals,more}=readReport(result,ga,state.rows.length,size);
+    const fields=ga?body.metrics.map(m=>m.name):data.metrics;
+    if(state.rows.length&&data.groupMetrics[dimension].length!==fields.length) throw Error();
     const values=rows.map(r=>{
      const label=ga?r.dimensionValues?.[0]?.value:r.keys?.[0];
      const metrics=pageMetrics(ga,r);
-     if(label==null||!metrics) throw Error();
+     if(label==null||!metrics||metrics.length!==fields.length) throw Error();
      return [label,...metrics];
     });
     for(const row of values) state.rows.push(row);
-    state.more=rows.length===size&&(!ga||Number(result.rowCount)>state.rows.length);
+    data.groupMetrics[dimension]=fields;
+    state.signals=combine(state.signals,signals);
+    state.more=more;
    } catch(err) {state.error=failure(err);}
    state.busy=false;
    if(valid()) display();
@@ -220,6 +276,7 @@
  const panel=el('google-pages');
  add(panel,'h2',tr('Pages for analysis','Страницы для анализа','Сторінки для аналізу')+' · '+cfg.host);
  const info=add(panel,'p');
+ info.setAttribute('role','status');
  const rowsBySource={};
  const filter=add(panel,'input');
  filter.type='search';
@@ -277,7 +334,7 @@
   const entries=[...merged].filter(([raw])=>raw.toLowerCase().includes(filter.value.toLowerCase()));
   table.replaceChildren(); footer.replaceChildren();
   const states=Object.values(rowsBySource);
-  info.textContent=states.length?states.map(s=>s.label+' · '+s.message).join('   |   '):
+  info.textContent=states.length?states.map(s=>[s.label,s.message,qualityNote(s.signals)].filter(Boolean).join(' · ')).join('   |   '):
     tr('Connect a source and select a property above.','Подключите источник и выберите ресурс выше.','Підключіть джерело та виберіть ресурс вище.');
   table.hidden=filter.hidden=!merged.size;
   if(entries.length) {
@@ -298,22 +355,30 @@
    if(offset+chunk<entries.length) button(footer,'→',()=>{offset+=chunk;paint();});
   } else if(merged.size) add(footer,'span',tr('No matches','Совпадений нет','Збігів немає'));
   if(entries.length) button(footer,tr('Export pages','Скачать страницы','Завантажити сторінки')+' · JSON',()=>exportJson('pages',{
-   domain:cfg.host,sources:states.map(s=>({period:s.label,metrics:s.metrics,more:!!s.more})),pages:Object.fromEntries(entries)
+   domain:cfg.host,filtered:!!filter.value,sources:states.map(s=>({period:s.label,metrics:s.metrics,
+    quality:s.signals,more:!!s.more,loading:s.loading,failed:s.failed})),pages:Object.fromEntries(entries)
   }));
   for(const s of states) if(s.more) button(footer,tr('Load more ','Загрузить ещё ','Завантажити ще ')+s.label,s.more);
  }
  function pageMetrics(ga,row) {
-  const vals=ga?row.metricValues?.map(m=>m.value):[row.clicks,row.impressions,row.ctr*100,row.position];
-  if(!vals||(ga?![2,10].includes(vals.length):vals.length!==4)||vals.some(v=>v==null||!Number.isFinite(Number(v)))) return null;
-  return vals;
+  if(ga){
+   if(!Array.isArray(row.metricValues)||![2,10].includes(row.metricValues.length)) return null;
+   const vals=row.metricValues.map(m=>m?.value);
+   if(vals.some(v=>typeof v!=='string'||!/^-?\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(v)||!Number.isFinite(Number(v)))) return null;
+   return vals;
+  }
+  const {clicks,impressions,ctr,position}=row;
+  if(![clicks,impressions,ctr,position].every(Number.isFinite)
+    ||clicks<0||impressions<0||ctr<0||ctr>1||position<0) return null;
+  return [clicks,impressions,ctr*100,position];
  }
  function loadPages(name,key,days,api) {
   const ga=name==='ga4';
-  const state=rowsBySource[name]={metrics:ga?gaNames:['clicks','impressions','ctrPercent','position'],label:name.toUpperCase()+' · '+duration(ga,days),rows:new Map()};
+  const state=rowsBySource[name]={signals:[],loading:false,failed:false,metrics:ga?gaNames:['clicks','impressions','ctrPercent','position'],label:name.toUpperCase()+' · '+duration(ga,days),rows:new Map()};
   const size=ga?10000:25000;
   let start=0;
   async function next() {
-   state.more=null;state.message=loading;paint();
+   state.loading=true;state.failed=false;state.more=null;state.message=loading;paint();
    try {
     const [path,body]=query(ga,key,days,'');
     Object.assign(body,ga?{dimensions:[{name:'hostName'},{name:'pagePathPlusQueryString'}],
@@ -324,24 +389,30 @@
     const data=await api(path,body);
     await check('0');
     if(rowsBySource[name]!==state) return;
-    if(ga) state.metrics=body.metrics.map(m=>m.name);
-    const rows=data.rows||[];
+    const {rows,signals,more}=readReport(data,ga,start,size);
+    if(ga&&start&&body.metrics.length!==state.metrics.length) throw Error();
+    const accepted=[];
     for(const row of rows) {
      const dims=row.dimensionValues;
      if(ga && (dims?.[0]?.value!==cfg.host || !dims[1]?.value?.startsWith('/'))) continue;
      const raw=ga?'https://'+cfg.host+dims[1].value:row.keys?.[0];
+     if(!validPage(raw)) continue;
      const values=pageMetrics(ga,row);
-     if(validPage(raw)&&values) state.rows.set(raw,values);
+     if(!values||(ga&&values.length!==body.metrics.length)) throw Error();
+     accepted.push([raw,values]);
     }
+    if(ga) state.metrics=body.metrics.map(m=>m.name);
+    state.signals=combine(state.signals,signals);
+    for(const [raw,values] of accepted) state.rows.set(raw,values);
     start+=rows.length;
-    if(rows.length===size && (!ga||Number(data.rowCount)>start)) state.more=next;
+    if(more) state.more=next;
     state.message=state.rows.size?state.rows.size+' URL':tr('No pages for this host','Нет страниц этого домена','Немає сторінок цього домену');
    } catch(e) {
     if(rowsBySource[name]!==state) return;
-    state.message=failure(e);
+    state.failed=true;state.message=failure(e);
     if(e.status===401||e.status===403) state.rows.clear();
    }
-   paint();
+   state.loading=false;paint();
   }
   next();
  }
@@ -626,7 +697,10 @@
     if(version!==sequence) return;
     await check(targetId);
     if(version!==sequence) return;
-    const row=result.rows?.[0];
+    const {rows,signals}=readReport(result,ga);
+    if(rows.length>1||(ga&&result.rowCount>1)) throw Error();
+    showQuality(output,signals);
+    const row=rows[0];
     if(!row) {
      status.textContent=tr('No data.','Нет данных.','Немає даних.')+(days===28?tr(' Try 90 days.',' Попробуйте 90 дней.',' Спробуйте 90 днів.'):'');
      return;
@@ -634,17 +708,14 @@
     const values=pageMetrics(ga,row);
     const labels=ga?gaLabels.slice(0,values?.length):gscLabels;
     if(ga && labels.length===10 && result.metadata?.currencyCode) labels[9]+=' · '+result.metadata.currencyCode;
-    if(!values) throw Error();
+    if(!values||(ga&&values.length!==body.metrics.length)) throw Error();
     status.textContent=tr('Report received','Отчёт получен','Звіт отримано')+' · '+(ga?duration(ga,days)+tr(' through yesterday',' по вчера',' до вчора включно'):body.startDate+' — '+body.endDate+' PT');
     if(ga&&values.length===2) add(output,'small',tr('Only basic metrics available.','Google принял только базовые показатели.','Google прийняв лише базові показники.'));
-    if(ga&&(result.metadata?.subjectToThresholding||result.metadata?.samplingMetadatas?.length||result.metadata?.dataLossFromOtherRow)){
-     add(output,'small',tr('Google may limit or sample this report.','В отчёте возможны пороговые значения, группировка или выборка Google.','Google може обмежувати чи групувати цей звіт.'));
-    }
     const dl=add(output,'dl');
     labels.forEach((label,i)=>{
      const box=add(dl,'div'); add(box,'dt',label); add(box,'dd',metricFormat.format(values[i]));
     });
-    details(output,ga,path,body,api,()=>version===sequence,values,result.metadata);
+    details(output,ga,path,body,api,()=>version===sequence,values,result.metadata,signals);
    } catch(e) {
     if(version!==sequence) return;
     status.textContent=failure(e);

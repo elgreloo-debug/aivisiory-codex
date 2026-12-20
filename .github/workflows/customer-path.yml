@@ -83,11 +83,18 @@ jobs:
           export DASHBOARD_ADDRESS=127.0.0.1:8123
           sessions=$(mktemp -d)
           export PATH_SESSIONS="$sessions"
+          export AIVISIORY_GOOGLE_REPORTS_CLIENT_ID=123-ci.apps.googleusercontent.com
           php -d session.save_path="$sessions" -S "$DASHBOARD_ADDRESS" -t public scripts/dev_router.php > "$RUNNER_TEMP/dashboard.log" 2>&1 &
           web=$!
           trap 'kill "$web" 2>/dev/null || true' EXIT
           curl --retry 5 --retry-connrefused -sS -o /dev/null "http://$DASHBOARD_ADDRESS/aivisiory/login"
           timeout 300s node tests/integration/customer_path.cjs
+          # Chromium already exercises this fixture in dashboard-metrics.
+          if [[ "$UI_ENGINE" != chromium ]]; then
+            export REPORT_TEST_PORT=8123 REPORT_TEST_SESSIONS="$sessions"
+            if [[ "$UI_ENGINE" == webkit ]]; then export REPORT_WEBKIT=1; else export REPORT_FIREFOX=1; fi
+            timeout 120s node tests/browser_google_project_reports.cjs
+          fi
           if [[ "$UI_ENGINE" == chromium ]]; then
             python3 -m venv "$RUNNER_TEMP/csv-check"
             "$RUNNER_TEMP/csv-check/bin/pip" install -q playwright==1.56.0
