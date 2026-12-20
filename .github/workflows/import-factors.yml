@@ -43,6 +43,7 @@ jobs:
           php tests/integration/import_equivalence.php
           php tests/integration/large_factor_parity.php
           php tests/integration/large_factor_limit.php
+          php tests/integration/batch_archive.php
           php tests/integration/native_cli_replay.php
           python3 -m venv "$RUNNER_TEMP/ui"
           "$RUNNER_TEMP/ui/bin/pip" install -q playwright==1.56.0

@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/../Dashboard/ProjectRepository.php';
 require_once __DIR__.'/../Json.php';
 require_once __DIR__.'/AttributedCount.php';require_once __DIR__.'/../DataLifecycle/LegalHold.php';
 require_once __DIR__.'/ImportedMetricEvidence.php';require_once __DIR__.'/NativeBatchImport.php';require_once __DIR__.'/Store.php';require_once __DIR__.'/CsvDataset.php';require_once __DIR__.'/Analytics.php';
@@ -20,8 +21,8 @@ final class BatchImport {
   if(!preg_match('/^[a-f0-9]{32}$/D',$id))throw new \InvalidArgumentException('INVALID_IMPORT_ID');$q=$db->prepare('SELECT *,expires_at<=UTC_TIMESTAMP() AS expired FROM service_import_sessions WHERE id=? AND tenant_id=? AND user_id=? AND project_id=?'.($lock?' FOR UPDATE':''));$q->execute([$id,$t,$u,$p]);$s=$q->fetch(\PDO::FETCH_ASSOC);if(!$s)throw new \RuntimeException('IMPORT_NOT_FOUND');return $s;
  }
  private static function publicState(array $s,bool $replayed=false):array{return ['id'=>$s['id'],'service'=>$s['service_id'],'state'=>$s['state']==='OPEN'&&(bool)$s['expired']?'EXPIRED':$s['state'],'rows'=>(int)$s['row_count'],'bytes'=>(int)$s['byte_count'],'next_sequence'=>(int)$s['next_sequence'],'chain_sha256'=>$s['chain_sha256'],'metadata'=>json_decode($s['metadata_json'],true,32,JSON_THROW_ON_ERROR),'report_id'=>$s['report_id']===null?null:(int)$s['report_id'],'expires_at'=>str_replace(' ','T',$s['expires_at']).'Z','replayed'=>$replayed];}
- public static function status(\PDO $db,int $t,int $u,int $p,string $id):array{if(!Security::projectAccess($db,$t,$u,$p))throw new \RuntimeException('FORBIDDEN');return self::publicState(self::read($db,$t,$u,$p,$id));}
- public static function listing(\PDO $db,int $t,int $u,int $p):array {if(!Security::projectAccess($db,$t,$u,$p))throw new \RuntimeException('FORBIDDEN');$q=$db->prepare("SELECT *,expires_at<=UTC_TIMESTAMP() AS expired FROM service_import_sessions WHERE tenant_id=? AND user_id=? AND project_id=? ORDER BY (state='OPEN') DESC,created_at DESC,id DESC LIMIT 20");$q->execute([$t,$u,$p]);return ['items'=>array_map(static fn($s)=>self::publicState($s),$q->fetchAll(\PDO::FETCH_ASSOC))];}
+ public static function status(\PDO $db,int $t,int $u,int $p,string $id):array{if(!\AIVisiory\Dashboard\ProjectRepository::activeProject($db,$t,$u,$p))throw new \RuntimeException('FORBIDDEN');return self::publicState(self::read($db,$t,$u,$p,$id));}
+ public static function listing(\PDO $db,int $t,int $u,int $p):array {if(!\AIVisiory\Dashboard\ProjectRepository::activeProject($db,$t,$u,$p))throw new \RuntimeException('FORBIDDEN');$q=$db->prepare("SELECT *,expires_at<=UTC_TIMESTAMP() AS expired FROM service_import_sessions WHERE tenant_id=? AND user_id=? AND project_id=? ORDER BY (state='OPEN') DESC,created_at DESC,id DESC LIMIT 20");$q->execute([$t,$u,$p]);return ['items'=>array_map(static fn($s)=>self::publicState($s),$q->fetchAll(\PDO::FETCH_ASSOC))];}
  private static function erase(\PDO $db,string $id):void{foreach(['service_import_row_keys','service_import_chunks'] as $table)$db->prepare('DELETE FROM '.$table.' WHERE session_id=?')->execute([$id]);}
  public static function create(\PDO $db,int $t,int $u,int $p,string $service,array $data,string $key,string $lang='en',?array $sourceFile=null):array {
   require_once __DIR__.'/SourceFileReceipt.php';$m=SourceFileReceipt::attach(self::metadata($service,$data,$lang),$sourceFile);if(!preg_match('/^[a-f0-9]{32}$/D',$key))throw new \InvalidArgumentException('INVALID_REQUEST_KEY');$json=self::json($m);$hash=hash('sha256',$service.$json,true);

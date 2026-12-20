@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/../Dashboard/ProjectRepository.php';
 require_once __DIR__.'/../Operations/PrivateOperationsPath.php';
 require_once __DIR__.'/NativeLargeImportFile.php';require_once __DIR__.'/SourceFileReceipt.php';
 /** Pilot only: original bytes -> bounded server parsing -> existing import methods. */
@@ -18,7 +19,7 @@ final class RawSourceImport {
  }
  public static function run(\PDO $db,int $tenant,int $user,string $kind,array $h,$stream):array {
   if(!PilotLimits::enabled())throw new \RuntimeException('RAW_SOURCE_DISABLED');if(!in_array($kind,['batch','large'],true)||$kind==='batch'&&!in_array($h['format'],['csv','json'],true))throw new \InvalidArgumentException('INVALID_SOURCE_HEADER');
-  $project=$h['project_id'];if(!\AIVisiory\Security\Security::projectAccess($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
+  $project=$h['project_id'];if(!\AIVisiory\Dashboard\ProjectRepository::activeProject($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
   BatchImport::metadata($h['service'],$h['metadata'],$h['lang']??'en');
   $lock='raw-source:'.substr(hash('sha256',(string)$db->query('SELECT DATABASE()')->fetchColumn()),0,12).':'.$project;$q=$db->prepare('SELECT GET_LOCK(?,0)');$q->execute([$lock]);if((int)$q->fetchColumn()!==1)throw new \RuntimeException('IMPORT_RATE_LIMIT');$file=null;$path=null;
   try{
