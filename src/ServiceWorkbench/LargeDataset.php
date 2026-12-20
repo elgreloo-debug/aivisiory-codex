@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/../Json.php';
 require_once __DIR__.'/BatchImport.php';
+require_once __DIR__.'/../Dashboard/ProjectRepository.php';
 use AIVisiory\Security\Security;
 use AIVisiory\DataLifecycle\{Policy,LegalHold};
 
@@ -30,15 +31,16 @@ final class LargeDataset {
    $q=$db->prepare('SELECT COUNT(*) FROM large_datasets WHERE user_id=?');$q->execute([$u]);if((int)$q->fetchColumn()>=2)throw new \DomainException('LARGE_USER_QUOTA');
    $q=$db->prepare("SELECT COUNT(*) FROM large_datasets WHERE user_id=? AND state='OPEN'");$q->execute([$u]);if((int)$q->fetchColumn()>0)throw new \DomainException('LARGE_ACTIVE_QUOTA');
    $id=bin2hex(random_bytes(16));$agg=['totals'=>[],'weighted_position'=>0.0,'converted_complete'=>true];
+   if($service==='gsc')$agg['dimension_complete']=['device'=>true,'country'=>true];
    $db->prepare('INSERT INTO large_datasets(id,tenant_id,project_id,user_id,request_key,service_id,metadata_json,metadata_sha256,source_sha256,aggregate_json) VALUES(?,?,?,?,?,?,?,?,?,?)')->execute([$id,$t,$p,$u,$key,$service,$json,$digest,$sourceHash,self::json($agg)]);
    $r=self::read($db,$t,$u,$p,$id);$db->commit();return self::state($r);
   }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
  }
  public static function listing(\PDO $db,int $t,int $u,int $p):array{
-  self::enabled();if(!Security::projectAccess($db,$t,$u,$p))throw new \RuntimeException('FORBIDDEN');$q=$db->prepare('SELECT id,service_id,state,row_count,created_at,metadata_json FROM large_datasets WHERE tenant_id=? AND project_id=? AND user_id=? ORDER BY created_at DESC,id DESC LIMIT 2');$q->execute([$t,$p,$u]);$items=[];foreach($q as $r){$m=json_decode($r['metadata_json'],true,32,JSON_THROW_ON_ERROR);$items[]=['id'=>$r['id'],'service'=>$r['service_id'],'state'=>$r['state'],'rows'=>(int)$r['row_count'],'created_at'=>$r['created_at'],'period'=>['start'=>$m['start'],'end'=>$m['end']],'currency'=>$m['currency']??null];}return ['items'=>$items];
+  self::enabled();if(!\AIVisiory\Dashboard\ProjectRepository::activeProject($db,$t,$u,$p))throw new \RuntimeException('FORBIDDEN');$q=$db->prepare('SELECT id,service_id,state,row_count,created_at,metadata_json FROM large_datasets WHERE tenant_id=? AND project_id=? AND user_id=? ORDER BY created_at DESC,id DESC LIMIT 2');$q->execute([$t,$p,$u]);$items=[];foreach($q as $r){$m=json_decode($r['metadata_json'],true,32,JSON_THROW_ON_ERROR);$items[]=['id'=>$r['id'],'service'=>$r['service_id'],'state'=>$r['state'],'rows'=>(int)$r['row_count'],'created_at'=>$r['created_at'],'period'=>['start'=>$m['start'],'end'=>$m['end']],'currency'=>$m['currency']??null];}return ['items'=>$items];
  }
  public static function status(\PDO $db,int $t,int $u,int $p,string $id):array{
-  self::enabled();if(!Security::projectAccess($db,$t,$u,$p))throw new \RuntimeException('FORBIDDEN');return self::state(self::read($db,$t,$u,$p,$id));
+  self::enabled();if(!\AIVisiory\Dashboard\ProjectRepository::activeProject($db,$t,$u,$p))throw new \RuntimeException('FORBIDDEN');return self::state(self::read($db,$t,$u,$p,$id));
  }
  public static function append(\PDO $db,int $t,int $u,int $p,string $id,int $sequence,array $rows):array{
   return self::appendChunk($db,$t,$u,$p,$id,$sequence,$rows,null);
@@ -59,6 +61,10 @@ final class LargeDataset {
    $count=(int)$s['row_count']+count($rows);PilotLimits::rows($count);if(isset($m['_native'])&&$count>$m['_native']['expected_rows'])throw new \DomainException('NATIVE_ROW_COUNT_MISMATCH');$bytes=(int)$s['byte_count']+strlen($canonical);if(isset($m['_native'])&&($count>BatchImport::MAX_ROWS||$bytes>BatchImport::MAX_BYTES))throw new \InvalidArgumentException('IMPORT_TOTAL_LIMIT');if($count>self::MAX_ROWS||$bytes>self::MAX_BYTES)throw new \InvalidArgumentException('LARGE_TOTAL_LIMIT');
    $agg=json_decode($s['aggregate_json'],true,32,JSON_THROW_ON_ERROR);$values=[];$params=[];
    foreach($rows as $i=>$row){
+    // Keep completeness across chunks. A replay returns before this loop.
+    if(isset($agg['dimension_complete'])){
+     foreach(['device','country'] as $field)if($row[$field]==='all')$agg['dimension_complete'][$field]=false;
+    }
     $identity=$s['service_id']==='gsc'?[$row['date'],Input::key($row['query']),$row['url'],$row['device'],$row['country']]:[$row['date'],$row['url'],$row['channel']];
     $values[]='(?,?,?,?)';array_push($params,$id,(int)$s['row_count']+$i+1,hash('sha256',self::json($identity),true),self::json($row));
     foreach(($s['service_id']==='gsc'?['clicks','impressions']:['sessions','conversions','revenue_cents']) as $k)$agg['totals'][$k]=$k==='conversions'?AttributedCount::add($agg['totals'][$k]??0,$row[$k]):self::add($agg['totals'][$k]??0,$row[$k]);
@@ -110,7 +116,7 @@ final class LargeDataset {
   return ['source_context'=>$summary['source_context'],'dimension'=>$dimension,'items'=>$items,'next_cursor'=>$items?$items[array_key_last($items)]['group_key']:$after,'has_more'=>$more,'numeric_encoding'=>'EXACT_DECIMAL_STRINGS','source'=>'USER_IMPORTED','independently_verified'=>false,'scope'=>'PROVIDED_DIMENSION_VALUES_NOT_PROVIDER_COMPLETENESS'];
  }
  /** Existing scalar factors remeasured over the whole retained dataset, not a preview. */
- public static function factors(\PDO $db,int $t,int $u,int $p,string $id):array{
+ public static function factors(\PDO $db,int $t,int $u,int $p,string $id,bool $dimensions=false):array{
   require_once __DIR__.'/../Seo/CanonicalFactorCatalog.php';$s=self::summary($db,$t,$u,$p,$id);$m=$s['metrics'];$items=[];
   $add=static function(string $factor,array $evidence,bool $measured)use(&$items,$s):void{$items[$factor]=['factor_id'=>$factor,'status'=>$measured?'OBSERVED':'NOT_MEASURED','source'=>'USER_IMPORTED_DATA','evidence'=>['dataset_id'=>$s['id'],'source_sha256'=>$s['source_sha256'],'rows'=>$s['rows'],'period'=>['start'=>$s['metadata']['start'],'end'=>$s['metadata']['end']],'measurement_version'=>self::VERSION,'source_context'=>$s['source_context'],'provider_independently_verified'=>false]+$evidence,'limitation'=>'Entire retained supplied dataset, not preview rows. Provider ownership, authenticity, freshness and coverage are unverified. No causal, ranking or business-benefit claim.'];};
   if($s['service']==='gsc')foreach(['K01'=>'impressions','K02'=>'clicks','K03'=>'ctr','K04'=>'position'] as $factor=>$metric)$add($factor,[$metric=>$m[$metric]],$m[$metric]!==null);
@@ -118,6 +124,28 @@ final class LargeDataset {
    $add('H25',['currency'=>$s['metadata']['currency'],'sessions'=>$m['sessions'],'converted_sessions'=>$m['converted_sessions'],'session_conversion_rate'=>$m['conversion_rate']],$m['conversion_rate']!==null);
    $add('H27',['currency'=>$s['metadata']['currency'],'sessions'=>$m['sessions'],'revenue_cents'=>$m['revenue_cents'],'revenue_minor_units_per_session'=>$m['sessions']?$m['revenue_cents']/$m['sessions']:null],$m['sessions']>0);
    foreach(['H31','O13'] as $factor)$add($factor,['currency'=>$s['metadata']['currency'],'revenue_cents'=>$m['revenue_cents']],true);
+  }
+  if($dimensions&&$s['service']==='gsc'){
+   $state=self::read($db,$t,$u,$p,$id);
+   $coverage=json_decode($state['aggregate_json'],true,32,JSON_THROW_ON_ERROR)['dimension_complete']??null;
+   if($coverage===null){
+    // Legacy datasets can include chunks written before the flags existed.
+    $q=$db->prepare("SELECT /*+ MAX_EXECUTION_TIME(10000) */ COUNT(*) AS n,
+      MIN(JSON_UNQUOTE(JSON_EXTRACT(row_json,'$.device')) <> 'all') AS device,
+      MIN(JSON_UNQUOTE(JSON_EXTRACT(row_json,'$.country')) <> 'all') AS country
+      FROM large_dataset_rows WHERE dataset_id=?");
+    $q->execute([$id]);
+    $coverage=$q->fetch(\PDO::FETCH_ASSOC);
+    if((int)$coverage['n']!==$s['rows'])throw new \DomainException('LARGE_INCOMPLETE');
+   }
+   foreach(['K05'=>'query','K06'=>'url','K07'=>'device','K08'=>'country'] as $factor=>$dimension){
+    $complete=in_array($dimension,['query','url'],true)||!empty($coverage[$dimension]);
+    $add($factor,['dimension'=>$dimension,'dimension_complete'=>$complete,
+      'group_action'=>$complete?'groups':null,'aggregation'=>'SUM_CLICKS_IMPRESSIONS_WEIGHTED_POSITION'],$complete);
+   }
+  }elseif($dimensions){
+   // pageLocation describes page views. It does not establish landing-page scope.
+   $add('O11',['url_dimension'=>null,'reason'=>'LANDING_PAGE_DIMENSION_REQUIRED'],false);
   }
   $catalog=\AIVisiory\Seo\CanonicalFactorCatalog::load(dirname(__DIR__,2).'/config/factors.json');$report=\AIVisiory\Seo\CanonicalFactorCatalog::report($catalog,['factors'=>$items]);return ['source_context'=>$s['source_context'],'version'=>self::VERSION,'factors'=>array_intersect_key($report['factors'],$items),'fully_accepted'=>false];
  }

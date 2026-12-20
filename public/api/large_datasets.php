@@ -22,7 +22,7 @@ try{
  }
  session_write_close();$project=filter_var($r['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if(!$project)throw new InvalidArgumentException('INVALID_PROJECT');
  $action=$r['action']??'summary';$id=$r['id']??'';if(!is_string($action)||!is_string($id))throw new InvalidArgumentException('INVALID_BODY');
- $base=['csrf','project_id','action','id','lang'];$fields=match($action){'create'=>['service','metadata','source_sha256','request_key'],'append'=>['sequence','rows','csv','json_rows','native','native_json'],'finish'=>['rows','chunks','source_sha256'],'rows'=>['after','limit'],'groups'=>['dimension','after','limit'],'erase'=>['confirmation'],'status','summary','factors','list'=>[],default=>throw new InvalidArgumentException('INVALID_ACTION')};
+ $base=['csrf','project_id','action','id','lang'];$fields=match($action){'create'=>['service','metadata','source_sha256','request_key'],'append'=>['sequence','rows','csv','json_rows','native','native_json'],'finish'=>['rows','chunks','source_sha256'],'rows'=>['after','limit'],'groups'=>['dimension','after','limit'],'erase'=>['confirmation'],'factors'=>['dimensions'],'status','summary','list'=>[],default=>throw new InvalidArgumentException('INVALID_ACTION')};
  if(array_diff(array_keys($r),array_merge($base,$fields)))throw new InvalidArgumentException('UNKNOWN_DATASET_FIELD');
  $db=Db::connect();$t=$who['tenant_id'];$u=$who['user_id'];
  if($method==='POST'&&\AIVisiory\ServiceWorkbench\PilotLimits::enabled()&&in_array($action,['create','append','finish'],true)){if(!Security::projectAccess($db,$t,$u,$project))throw new RuntimeException('FORBIDDEN');throw new DomainException('RAW_SOURCE_REQUIRED');}
@@ -34,7 +34,7 @@ try{
   'summary'=>D::summary($db,$t,$u,$project,$id),
   'rows'=>D::rows($db,$t,$u,$project,$id,$integer('after',0,0,D::MAX_ROWS),$integer('limit',100,1,500)),
   'groups'=>D::groups($db,$t,$u,$project,$id,$text('dimension'),isset($r['after'])?$text('after'):'',$integer('limit',25,1,50)),
-  'factors'=>D::factors($db,$t,$u,$project,$id),
+  'factors'=>D::factors($db,$t,$u,$project,$id,$integer('dimensions',0,0,1)===1),
   default=>throw new InvalidArgumentException('INVALID_READ_ACTION')};
  else{
   if($action==='create'){if(!is_array($r['metadata']??null)||array_is_list($r['metadata']))throw new InvalidArgumentException('INVALID_BODY');$result=D::create($db,$t,$u,$project,$text('service'),$r['metadata'],$text('source_sha256'),$text('request_key'));}
