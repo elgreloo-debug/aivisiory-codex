@@ -1,6 +1,9 @@
 # Точка продолжения Codex — 19 декабря 2026
 
 ## Актуальная точка продолжения
+### Отдельный локальный стенд GSC и GA4
+- `php scripts/google_local.php demo` создаёт одноразовую MySQL и проект. Проверены вход и два разных перехода OAuth в `php tests/google_demo.php`, профиль google 22/22. Реальный обмен с Google не подтверждён. Нужен доступный стенду JSON Web application вне Git или настройки клиента из защищённого окружения. Далее пройти оба согласия и вручную выбрать ресурсы по [инструкции](GOOGLE_LOCAL_READ_RU.md).
+
 
 ### Метрики в сохранённом SEO-отчёте
 - На 9de9ac90 пройдены [проверка интерфейса](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50556033442) и [проверка правил](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50556059338). Повторно проверены четыре критерия A01. Локально WebKit прошёл на EN/RU/UA, Firefox не открыл страницу за 180 секунд. Реальный Safari не проверялся.

@@ -33,10 +33,23 @@ function readWebClient(string $path): array
     return [$web['client_id'] ?? null, $web['client_secret'] ?? null];
 }
 
-if ($argc < 2 || $argc > 3 || !in_array($argv[1], ['check', 'start'], true)) {
-    stopGoogleLocal('php scripts/google_local.php check|start [client.json]');
+if ($argc < 2 || $argc > 3 || !in_array($argv[1], ['check', 'start', 'demo'], true)) {
+    stopGoogleLocal('php scripts/google_local.php check|start|demo [client.json]');
 }
-if (getenv('AIVISIORY_ENV') !== 'test' || getenv('AIVISIORY_DISPOSABLE_DB') !== 'YES') {
+$demo = $argv[1] === 'demo';
+if ($demo) {
+    if (!in_array(getenv('AIVISIORY_ENV'), [false, 'test'], true)
+        || getenv('AIVISIORY_DSN') || !in_array(getenv('AIVISIORY_DISPOSABLE_DB'), [false, 'YES'], true)) {
+        stopGoogleLocal('Демо запускается отдельно без настроек существующей базы.');
+    }
+    if (!isset($argv[2]) && !getenv('AIVISIORY_GOOGLE_CLIENT_ID') && !getenv('AIVISIORY_GOOGLE_CLIENT_SECRET')) {
+        $home = getenv('HOME');
+        if (!$home || !is_file($home.'/Downloads/aivisiory-google.json')) {
+            stopGoogleLocal('Укажите путь к JSON веб-клиента или сохраните его в ~/Downloads/aivisiory-google.json.');
+        }
+        $argv[2] = $home.'/Downloads/aivisiory-google.json';
+    }
+} elseif (getenv('AIVISIORY_ENV') !== 'test' || getenv('AIVISIORY_DISPOSABLE_DB') !== 'YES') {
     stopGoogleLocal('Только тестовая среда с отдельной одноразовой MySQL.');
 }
 foreach (['pdo_mysql', 'openssl', 'curl', 'mbstring'] as $ext) {
@@ -50,6 +63,17 @@ if (!is_string($id) || !preg_match('/^[a-zA-Z0-9_-]+\.apps\.googleusercontent\.c
 }
 if (getenv('AIVISIORY_GOOGLE_REDIRECT_URI') && getenv('AIVISIORY_GOOGLE_REDIRECT_URI') !== CALLBACK) {
     stopGoogleLocal('Несовпадение адреса возврата. Требуется '.CALLBACK);
+}
+if ($demo) {
+    $port = @stream_socket_server('tcp://127.0.0.1:8123');
+    if (!$port) stopGoogleLocal('Порт 8123 занят. Новый стенд не создан.');
+    fclose($port);
+    require_once __DIR__.'/google_demo.php';
+    try {
+        [$project, $email, $password] = prepareGoogleDemo();
+    } catch (Throwable) {
+        stopGoogleLocal('Не удалось подготовить отдельную MySQL 8. Проверьте LOCAL_MYSQL_BASE, права и 3 ГиБ свободного места.');
+    }
 }
 putenv('AIVISIORY_GOOGLE_CLIENT_ID='.$id);
 putenv('AIVISIORY_GOOGLE_CLIENT_SECRET='.$secret);
@@ -92,5 +116,11 @@ register_shutdown_function(static function () use ($server, $sessions): void {
 usleep(350000);
 if (!proc_get_status($server)['running']) stopGoogleLocal('Сервер не запущен. Проверьте порт 8123.');
 echo "Откройте http://localhost:8123/aivisiory/login?lang=ru на этом компьютере.\n";
+if ($demo) {
+    echo "Временный вход AIVisiory $email\n";
+    fwrite(STDERR, "Временный пароль $password\n");
+    echo "http://localhost:8123/aivisiory/google-resources?project_id=$project&lang=ru\n";
+    echo "Подключите GSC и GA4 по отдельности. Выберите ресурсы вручную. При остановке ключ будет утрачен.\n";
+}
 echo "Для остановки нажмите Enter или закройте терминал.\n";
 fgets(STDIN);
