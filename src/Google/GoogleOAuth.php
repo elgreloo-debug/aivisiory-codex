@@ -48,7 +48,7 @@ final class GoogleOAuth {
       && ($request['created']??0)>=time()-600) $session['google_oauth_pending'][$key]=$request;
   }
   $session["google_oauth_pending"][$state]=["lang"=>in_array($lang,["ru","uk"],true)?$lang:"en","source"=>$source,'state'=>$state,'verifier'=>$verifier,'tenant'=>$tenant,'user'=>$user,'project'=>$project,'created'=>time()];
-  return 'https://accounts.google.com/o/oauth2/v2/auth?'.http_build_query(['client_id'=>$id,'redirect_uri'=>$redirect,'response_type'=>'code','scope'=>implode(' ',$scopes),'access_type'=>'offline','prompt'=>'consent','include_granted_scopes'=>'false','state'=>$state,'code_challenge'=>self::base64url(hash('sha256',$verifier,true)),'code_challenge_method'=>'S256'],'','&',PHP_QUERY_RFC3986);
+  return 'https://accounts.google.com/o/oauth2/v2/auth?'.http_build_query(['client_id'=>$id,'redirect_uri'=>$redirect,'response_type'=>'code','scope'=>implode(' ',$scopes),'access_type'=>'offline','prompt'=>'select_account consent','include_granted_scopes'=>'false','state'=>$state,'code_challenge'=>self::base64url(hash('sha256',$verifier,true)),'code_challenge_method'=>'S256'],'','&',PHP_QUERY_RFC3986);
  }
  public static function consume(array &$session,string $state,int $tenant,int $user):array {
   $p=$session['google_oauth_pending'][$state]??null;
