@@ -15,6 +15,8 @@ jobs:
           coverage: none
       - name: Verify deployment configuration guards without real credentials
         run: php tests/production_preflight.php
+      - name: Check DataForSEO route and cost guards offline
+        run: php tests/dataforseo_connection.php
       - name: Check pilot upload limits, chunk integrity and pause behavior
         run: |
           set -eu
