@@ -26,17 +26,21 @@ try {
     $ticket=(int)$db->lastInsertId();
     $db->prepare("INSERT INTO support_ticket_messages(ticket_id,tenant_id,customer_user_id,author_type,body)
         VALUES (?,?,?,'customer','visible only to support')")->execute([$ticket,$f->tenant,$user]);
+    $db->prepare("INSERT INTO growth_actions(tenant_id,project_id,action_key,url,kind,baseline_json,created_by,updated_by)
+        VALUES (?,?,?,'https://large.example/a','CTR_REVIEW','{}',?,?)")
+        ->execute([$f->tenant,$f->projects[0],bin2hex(random_bytes(10)),$user,$user]);
     $plan=AccountErasure::preview($db,$user);
     accountCheck(!$plan['blocked']&&$plan['delete_counts']['project_memberships']===2,'membership preview');
     $close=static fn(array $p)=>AccountErasure::close($db,$user,$p['confirmation_email'],$password,$p['sha256'],bin2hex(random_bytes(16)));
-    $db->exec("CREATE TABLE $table (owner_ref BIGINT UNSIGNED, sender_user_id BIGINT UNSIGNED,
+    $db->exec("CREATE TABLE $table (owner_ref BIGINT UNSIGNED, sender_user_id BIGINT UNSIGNED, created_by BIGINT UNSIGNED, reviewer_id BIGINT UNSIGNED,
+        assigned_to BIGINT UNSIGNED, FOREIGN KEY (assigned_to) REFERENCES platform_administrators(id),
         FOREIGN KEY (owner_ref) REFERENCES users(id)) ENGINE=InnoDB");
     $created=true;
-    $db->prepare("INSERT INTO $table VALUES (?,?)")->execute([$user,$user]);
+    $db->prepare("INSERT INTO $table VALUES (?,?,?,?,NULL)")->execute([$user,$user,$user,$user]);
     $unknown=AccountErasure::preview($db,$user);
     accountCheck($unknown['blocked']===['SCHEMA_NOT_REVIEWED'],'new table blocks closure');
     $inventory=RetentionInventory::inspect($db);
-    accountCheck($inventory['unreviewed_account_fields']===["$table.owner_ref","$table.sender_user_id"],'foreign key review');
+    accountCheck($inventory['unreviewed_account_fields']===["$table.created_by","$table.owner_ref","$table.reviewer_id","$table.sender_user_id"],'foreign key review');
     foreach (['ru','uk','en'] as $lang) {
         $html=View::render('account',$lang,$unknown,'test');
         accountCheck(!str_contains($html,'<form')&&!str_contains($html,$table),'no hidden schema or confirmation');
@@ -59,7 +63,10 @@ try {
         accountCheck(!ProjectRepository::activeProject($db,$f->tenant,$user,$project),'access revoked');
         accountCheck((bool)ProjectRepository::activeProject($db,$f->tenant,$f->user,$project),'other membership preserved');
     }
-    echo "PASS account scope, two unknown references, stale plan, retained support, two projects and three locales\n";
+    $q=$db->prepare('SELECT COUNT(*) FROM growth_actions WHERE tenant_id=? AND created_by=? AND updated_by=?');
+    $q->execute([$f->tenant,$user,$user]);
+    accountCheck((int)$q->fetchColumn()===1,'shared recommendation retained');
+    echo "PASS account scope, four unknown references, stale plan, retained support, two projects and three locales\n";
 } finally {
     if ($db->inTransaction()) $db->rollBack();
     if ($created) $db->exec("DROP TABLE $table");
@@ -68,5 +75,6 @@ try {
         $db->prepare('DELETE FROM support_tickets WHERE id=?')->execute([$ticket]);
     }
     $db->prepare("DELETE FROM data_deletion_events WHERE scope='ACCOUNT' AND subject_id=?")->execute([$user]);
+    $db->prepare('DELETE FROM growth_actions WHERE tenant_id=?')->execute([$f->tenant]);
     $f->cleanup();
 }

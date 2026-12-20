@@ -26,8 +26,19 @@ final class AccountScope
         'project_lifecycle_events.after_archived_by_user_id'=>'SECURITY_AND_DELETION_AUDIT',
         'recommendation_events.actor_user_id'=>'SHARED_WORKSPACE_CONTENT',
         'projects.archived_by_user_id'=>'SHARED_WORKSPACE_CONTENT',
+        'growth_actions.created_by'=>'SHARED_WORKSPACE_CONTENT',
+        'growth_actions.updated_by'=>'SHARED_WORKSPACE_CONTENT',
+        'ai_registry_proposals.author_id'=>'SECURITY_AND_DELETION_AUDIT',
+        'ai_registry_proposals.reviewer_id'=>'SECURITY_AND_DELETION_AUDIT',
+        'ai_registry_review_events.actor_id'=>'SECURITY_AND_DELETION_AUDIT',
         'demo_service_prices.updated_by'=>'SECURITY_AND_DELETION_AUDIT',
         'support_ticket_messages.customer_user_id'=>'SUPPORT_RECORDS',
+    ];
+
+    // No FK in these historical operator records. Never match by numeric customer ID.
+    private const PLATFORM_ONLY = [
+        'operator_project_events.actor_id','operator_project_events.operator_id',
+        'platform_provider_diagnostics.checked_by',
     ];
 
     public static function disposition(string $table):string
@@ -42,20 +53,30 @@ final class AccountScope
     /** Match both conventional user references and foreign keys with nonstandard names. */
     public static function unknown(\PDO $db):array
     {
-        $sql="SELECT c.TABLE_NAME,c.COLUMN_NAME
+        $sql="SELECT c.TABLE_NAME,c.COLUMN_NAME,k.REFERENCED_TABLE_NAME
               FROM information_schema.COLUMNS c
               JOIN information_schema.TABLES t ON t.TABLE_SCHEMA=c.TABLE_SCHEMA AND t.TABLE_NAME=c.TABLE_NAME
-              WHERE c.TABLE_SCHEMA=DATABASE() AND t.TABLE_TYPE='BASE TABLE' AND
-              (c.COLUMN_NAME REGEXP '(^|_)user_id$' OR EXISTS (
-                SELECT 1 FROM information_schema.KEY_COLUMN_USAGE k WHERE k.TABLE_SCHEMA=c.TABLE_SCHEMA
+              LEFT JOIN information_schema.KEY_COLUMN_USAGE k ON k.TABLE_SCHEMA=c.TABLE_SCHEMA
                 AND k.TABLE_NAME=c.TABLE_NAME AND k.COLUMN_NAME=c.COLUMN_NAME
-                AND k.REFERENCED_TABLE_SCHEMA=c.TABLE_SCHEMA AND k.REFERENCED_TABLE_NAME='users'))
+                AND k.REFERENCED_TABLE_SCHEMA=c.TABLE_SCHEMA
+              WHERE c.TABLE_SCHEMA=DATABASE() AND t.TABLE_TYPE='BASE TABLE'
+                AND (k.REFERENCED_TABLE_NAME='users' OR c.COLUMN_NAME REGEXP '(^|_)user_id$'
+                  OR c.COLUMN_NAME IN ('created_by','updated_by','checked_by','approved_by','assigned_to',
+                    'closed_by','deleted_by','revoked_by','requested_by','actor_id','author_id','reviewer_id',
+                    'owner_id','operator_id'))
               ORDER BY c.TABLE_NAME,c.COLUMN_NAME";
         $known=self::OTHER;
         foreach (array_merge(self::ERASE,...array_values(self::KEEP)) as $table) $known[$table.'.user_id']=true;
+        $references=[];
+        foreach ($db->query($sql)->fetchAll(\PDO::FETCH_NUM) as [$table,$column,$target]) {
+            $references[$table.'.'.$column][$target??'']=true;
+        }
         $unknown=[];
-        foreach ($db->query($sql)->fetchAll(\PDO::FETCH_NUM) as [$table,$column]) {
-            if (!isset($known[$table.'.'.$column])) $unknown[]=$table.'.'.$column;
+        foreach ($references as $field=>$targets) {
+            if (isset($known[$field])) continue;
+            if (!isset($targets['users']) && !preg_match('/(^|[._])user_id$/i',$field)
+                && (isset($targets['platform_administrators']) || in_array($field,self::PLATFORM_ONLY,true))) continue;
+            $unknown[]=$field;
         }
         return $unknown;
     }
