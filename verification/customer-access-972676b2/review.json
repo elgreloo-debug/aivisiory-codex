@@ -1,0 +1,58 @@
+{
+  "scope": "Synthetic disposable MySQL and local HTTP only. No API requests, payments or release approval.",
+  "customer": {
+    "conclusion": "success",
+    "headSha": "492fd1e404432444b54fc1a2927b8da5a18e7a63",
+    "jobs": {
+      "dashboard (firefox)": "success",
+      "dashboard (webkit)": "success",
+      "dashboard (chromium)": "success"
+    },
+    "name": "Customer path from registration to report recovery",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50679469609"
+  },
+  "retention": {
+    "conclusion": "success",
+    "headSha": "972676b20b9b4118506aea0f392dd9a301efb277",
+    "jobs": {
+      "retention": "success"
+    },
+    "name": "Local retention and access",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50679636609"
+  },
+  "demo_services": [
+    44,
+    92
+  ],
+  "csv_downloads": 147,
+  "csv_engine": "Chromium",
+  "workspace_http_responses": 600,
+  "other_http_responses": 33,
+  "sources": {
+    ".github/workflows/customer-path.yml": "993834a801e7301e4dbdb86d06c6c6498f589dde00f2615b1199c59d23f93e50",
+    ".github/workflows/retention-access.yml": "af39653a051666a6025256886a90e645841e4b5689b9c66ee5698302ab31b8ac",
+    "public/api/job-billing.php": "cdc60688f447a4873b68cd964ba05dc1ccd99e4ca9c613717fe80a29db034a88",
+    "public/api/offline-jobs.php": "debc622c5a0e7140693717d7c09dd7a36c35d6042424cdfcc0453232533cdf56",
+    "public/assets/js/research.js": "8c94eaafe6702d728884a8a46ccee4b46037037ad31fba38ed31ad1e0ca4fc4a",
+    "public/batch_imports.php": "f3f29d280a57c0978bba20ffb295081167575bed25b6592483f77628f1575f6d",
+    "public/page_check_diff.php": "aab1c8b1c343ea1681d084f6c0efb4069a2c1a3545281f2491e70c221b0f4eeb",
+    "public/page_check_history.php": "b6f0c1372aad9ee05829a1f7a246c3db07e4cd6c3f5aff78fc9769b7bb7b9e15",
+    "public/page_check_job.php": "3f46c4169e00b3c7ca0cb65628f9f7b4fcaeef184a943238fbb337d6b934c973",
+    "public/project_effectiveness.php": "0cb40b5d58bb7a33846d37a44b1c74df771194ba2e55eb994ffe5c4d638db4ed",
+    "public/seo_queue_summary.php": "2bb1e4b1a392451d41d77bf051d5aacdabe866b6d5bf78c10fdd67d499edccd3",
+    "public/seo_reports.php": "1f77b9146a64ac60ab1e46332719532ca3d215ea86bd5a42c9468d945ab66d9a",
+    "src/DataLifecycle/AccountScope.php": "3275711e92dcf1b8889f39f957a3bd9658524bf77167914d36543efa9dd73e09",
+    "src/Growth/ActionTracker.php": "2dc0688372f8d800310bb08ae29d2aed356ebda02da4d7912f865fe0c8064b74",
+    "src/Research/Page.php": "aeac33b1544fe0898d6deed7cc7a3aa98ccf7eade4081e5838b964043c1bf4c1",
+    "src/Seo/ProjectComparisonReportStore.php": "071a18793440f66b3f700bae1dbf1b7ec320217b402f467a81fb6f821b925b2e",
+    "tests/integration/account_personal_rows.php": "870f74f329f72a1b14248a1ecdb9eea22baf68cb9bf4eee099d53e452cf49a3c",
+    "tests/integration/account_scope.php": "86a4de3b9555a1e5d807c4e77f65728205b84f8a0713fcbd117c3f504f6de565",
+    "tests/integration/archive_http.py": "9c995c066805561e191de67d6767a88fc872797d4aac5b1df2fd726816793e37",
+    "tests/integration/archive_reports.php": "0dfa37fcad966fb80ea97b2d5d04a6b9b4dcfac04ce7084aad3b037931e4c4a6",
+    "tests/integration/research_csv.py": "093ec8e6994f35e42addba456576052ac1b14c8bf4980d64c4c0c4a9f1aa1140",
+    "tests/seo_history_v72.php": "3aed4dfe02012625ccbd1eb919fecbe45be9a26ac3dcb1280c5708512f65abea",
+    "tests/seo_reports_navigation_v186.php": "e1d4978b131a2c070814d0cec03009986e2e0da25d098629e2241567fe1ffe6a",
+    "tests/test_offline_job_http_worker_v349.php": "b38069a689609bbf0b0945e6be56c94234f2386461971d8c57ab0edfdff7c29c",
+    "tests/test_offline_jobs_http_contract_v345.php": "c371cd6cfdf876dda14b9ac203a4045ed777812633df3999d52282caa2ed9cb4"
+  }
+}
