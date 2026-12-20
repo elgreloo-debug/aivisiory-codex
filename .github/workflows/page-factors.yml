@@ -45,6 +45,7 @@ jobs:
           command -v pdftotext || sudo apt-get install -y poppler-utils
           php tests/page_factors.php
           php tests/source_factors.php
+          php tests/content_review.php
           php tests/review_definitions.php
           php tests/factor_specifications.php
           php tests/schema_value_boundaries.php

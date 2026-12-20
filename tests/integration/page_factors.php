@@ -10,10 +10,12 @@ $f=new LargeDatasetFixture();
 $db=$f->db;
 try{
     require_once __DIR__.'/../support/SourceFactorCases.php';
+    require_once __DIR__.'/../support/ContentReviewCases.php';
     $url='https://example.org/page';
     $cases=[];
     foreach(['en','ru','ua'] as $lang){
         foreach([false,true] as $after){
+            $cases[]=compact('lang','after')+['service'=>'page_seo','data'=>contentReviewCase($after)];
             foreach(pageFactorCases($after) as $service=>$data){
                 $cases[]=compact('lang','after','service','data');
             }

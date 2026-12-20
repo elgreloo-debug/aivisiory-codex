@@ -7,10 +7,11 @@ require_once __DIR__.'/../Crawl/RobotsPolicy.php';
 require_once __DIR__.'/RobotsMetaPolicy.php';
 require_once __DIR__.'/CaptureSignals.php';
 require_once __DIR__.'/ComparisonChecks.php';
+require_once __DIR__.'/ContentReview.php';
 
 /** Compare bounded observations. Never execute client HTML or fetch a URL here. */
 final class PageCapture {
- public const VERSION='page-capture-timing-20261220-coverage';
+ public const VERSION='page-capture-content-20261220-v1';
  private static function check(bool $ok):void {
   if(!$ok)throw new \InvalidArgumentException('INVALID_HTML_INPUT');
  }
@@ -69,6 +70,7 @@ final class PageCapture {
    $assets['D12']=CaptureSignals::citations($xp,$base);
    $assets['H11']=CaptureSignals::navigation($xp,$base);
   }
+  $review=isset($focus['content_review'])?HtmlTextEvidence::fromDocument($doc):null;
   $h=[];$links=[];
   foreach($xp->query('//body//h1') as $el)$h[]=self::text($el->textContent);
   foreach($xp->query('//body//a[@href]') as $el){
@@ -81,11 +83,11 @@ final class PageCapture {
   $signal=false;
   foreach(array_merge([$title],$h,[$text]) as $label)
    if(preg_match('~^(?:(?:error|ошибка|помилка)\s*)?(?:404|(?:404\s*[:|–—-]?\s*)?(?:page not found|not found|страница не найдена|страницу не нашли|сторінку не знайдено|сторінка не знайдена))(?:\s*[.!]?|\s*[|–—-]\s*[^\n]{1,80})$~iuD',$label))$signal=true;
-  return compact('placement','assets','title','h','text','links','canonical','noindex','mixed','forms','malformed','signal','viewport');
+  return compact('review','placement','assets','title','h','text','links','canonical','noindex','mixed','forms','malformed','signal','viewport');
  }
  public static function analyze(string $url,array $data,array $http,string $lang):array {
   $capture=$data['page_capture'];
-  self::check(is_array($capture)&&!array_diff(array_keys($capture),['url','primary_keyword','secondary_keywords','review_days','network','robots','observations','desktop','mobile','disabled'])&&($capture['url']??null)===$url);
+  self::check(is_array($capture)&&!array_diff(array_keys($capture),['url','primary_keyword','secondary_keywords','review_days','network','robots','content_review','observations','desktop','mobile','disabled'])&&($capture['url']??null)===$url);
   $raw=self::snapshot($data['html'],$url,$capture,$http['observed_at']??null);
   $views=[];
   foreach(['desktop','mobile','disabled'] as $view){
@@ -115,6 +117,10 @@ final class PageCapture {
     'severity'=>'medium','source'=>'USER_IMPORTED_DATA','evidence'=>$basis+['capture_issues'=>$count]+$facts,
     'recommendation'=>$texts[$id],'limitation'=>$texts['capture_limit']];
   };
+  if(array_key_exists('content_review',$capture)){
+   self::check(is_array($raw['review']));
+   $out=ContentReview::analyze($capture['content_review'],$raw['review'],$url,$status,$raw['noindex'],(bool)$header,$basis,$lang);
+  }
   $canon=(int)($raw['canonical']&&$raw['canonical']!==[$url]);
   $block=(int)($status!==null&&$status!==200)+(int)$header+(int)$raw['noindex']+$canon+($policy??0);
   $emit('A02',$block?:($status===200&&$policy===0?0:null),['response_code'=>$status,'robots_denial'=>$policy,'meta_denial'=>(int)$raw['noindex'],'header_denial'=>$http?(int)$header:null,'canonical_difference'=>$canon]);

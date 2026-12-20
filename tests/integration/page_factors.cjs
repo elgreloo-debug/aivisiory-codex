@@ -24,7 +24,7 @@ const base='http://'+DASHBOARD_ADDRESS;
     if(!await details.evaluate(n=>n.open))await details.locator('summary').first().press('Enter');
     await p.selectOption('#service-select',service);
     if(!await p.locator('#service-data').isVisible())await p.locator('#service-data-label').press('Enter');
-    if(!source){
+    if(!source&&service!=='page_seo'){
      const fields=data.factor_context;
      delete data.factor_context;
      await p.check('#factor-enabled');
@@ -49,6 +49,7 @@ const base='http://'+DASHBOARD_ADDRESS;
     assert.equal(pdf.searchParams.get('report_id'),report);
     const res=await p.request.get(pdf.href,{maxRedirects:0});
     assert.equal(res.status(),200);
+    assert.equal((await res.body()).subarray(0,5).toString(),'%PDF-');
     const text=require('node:child_process').execFileSync('pdftotext',['-','-'],{input:await res.body(),encoding:'utf8'});
     await res.dispose();
     for(const stage of ['live','reopened']){
@@ -71,7 +72,9 @@ const base='http://'+DASHBOARD_ADDRESS;
       assert.equal(await p.evaluate(()=>document.activeElement.id),'service-heading');
      }
      const visible=compact(await p.innerText('#service-content'));
-     const expected=source?{O14:true,O17:true,...(service==='ga4'?{P14:after?5:-5,O02:200}:{O01:true,K09:after?4:-1})}:{O15:true,O16:0,...({
+     const expected=service==='page_seo'?{
+       P04:after?100:50,B08:after,P06:after?[]:['x2 fit'],P08:!after,P11:!after,P13:after?[]:['battery']
+     }:source?{O14:true,O17:true,...(service==='ga4'?{P14:after?5:-5,O02:200}:{O01:true,K09:after?4:-1})}:{O15:true,O16:0,...({
       ga4:{O18:after?20:0,H20:after?10:0,H26:after?10:0,P03:after?10:0},
       gsc:{K15:after?-4:1,K16:after?2:1,J19:after,K18:after?null:1},
       backlinks:{O05:true,J13:after?2:1}
@@ -80,19 +83,20 @@ const base='http://'+DASHBOARD_ADDRESS;
       const row=p.locator('#service-content .evidence-item').filter({has:p.locator('h5',{hasText:new RegExp('^'+id+'(?: · |$)')})});
       assert.equal(await row.count(),1,id+' '+stage);
       const facts=JSON.parse(await row.locator('pre').textContent());
-      assert.equal(facts.value,value,id);
+      assert.deepEqual(facts.value,value,id);
       assert.equal(facts.page,'https://example.org/page');
       assert.equal(facts.independently_verified,false);
       const label=value===null?['No estimate','Нет оценки','Немає оцінки']:
        value===true?['Yes','Да','Так']:value===false?['No','Нет','Ні']:null;
-      const marker=compact(id+' · '+(label?label[['en','ru','ua'].indexOf(lang)]:value));
+      const display=Array.isArray(value)?value.length+(value.length?' · '+value.join(', '):''):value;
+      const marker=compact(id+' · '+(label?label[['en','ru','ua'].indexOf(lang)]:display));
       assert.ok(visible.includes(marker),stage+' '+marker);
       assert.ok(compact(text).includes(marker),'PDF '+marker);
      }
     }
-    console.log('PASS',source?'source-'+service:service,lang,after?'after':'before',report);
+    console.log('PASS',service==='page_seo'?'content-review':source?'source-'+service:service,lang,after?'after':'before',report);
   }
-  assert.equal(seen.size,30);
+  assert.equal(seen.size,36);
   assert.deepEqual([...issues],[]);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
