@@ -1,0 +1,35 @@
+{
+  "scope": "Synthetic canonical reports only, no live provider or external device verification.",
+  "comparisons": 8014,
+  "format_checks": 395,
+  "pilot_rows_per_source": 10000,
+  "mobile": [
+    "ru",
+    "ua",
+    "en"
+  ],
+  "O11": "NOT_MEASURED",
+  "ci": {
+    "conclusion": "success",
+    "headSha": "7537c29a702eed670996dfb77884afe91e5e2e9d",
+    "name": "Imported report factor parity",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50677735523"
+  },
+  "sources": {
+    "src/ServiceWorkbench/LargeDataset.php": "c137654f3eea33e3e78488d5877105233ae9ce7b627a0395e2ebdbd29f7946d6",
+    "src/Seo/DatasetFactorEvidence.php": "b561be25b48fb956ad89eb13415a41a4791bab368d0aec55c7d5fd5f46f30595",
+    "public/api/large_datasets.php": "767eb3905ee5662d1441ed161fa17868233a069634a855e1251b3a75ad1048b9",
+    "public/assets/js/large-datasets.js": "a096f49087045b20a1a9bbf4655d3ae3f85b53c0533b2f8e0f02345ae319a93e",
+    "config/large_dataset_text_20261106.json": "7f821d481280874902230814381b63f91758af86c900899d2a94d24a393de5e8",
+    "tests/integration/import_equivalence.php": "8cf23bcb766a67c1fcab21975481b0b4c5da1fd56b406aae6d4c7f7214ada848",
+    "tests/integration/large_factor_limit.php": "dd5b951c254ca88f986a564738e60cfe1c80cfb706adc97160521dabc5d963c5",
+    "tests/integration/large_factor_parity.php": "a173d3f3fc43b4be144ab850d07c8ebd03c66568f7a8f3853c1130ecdceea564",
+    "tests/integration/large_factor_ui.py": "6dc9f65a1aeb7d815d767a4f074ee01bfb5c941b547686a4854112a971402d8f",
+    ".github/workflows/import-factors.yml": "f46278cb110381168abd6ce9d99428ebefebbcfbc2d53acd7eaee3a4db7d1021",
+    "docs/IMPORT_FACTORS_RU.md": "821d6cb8ab7942959435fa0ffd0b205791bfc8f8f081a75c83d0ed21f89157c0",
+    "tests/integration/batch_archive.php": "47f63ca901e6db8902ec094194d03c29fe056fe9b15bf7f3c2f7ba4712a93d96",
+    "src/ServiceWorkbench/BatchImport.php": "1ff9b3216acb2b0ba3f54be928c9ea907f37e200d7a43413b3e08809f7a5eae2",
+    "src/Dashboard/ProjectRepository.php": "c010b9ae6c545fbd8cff81e6ac88c69ca6d5ac0b89dfd312d0af3bf683804225"
+  },
+  "archive": "PASS batch status and listing before, during and after archive"
+}

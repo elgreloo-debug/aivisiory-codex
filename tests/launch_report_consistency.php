@@ -47,6 +47,7 @@ foreach ($general as $id=>[, $score]) {
             if (($proof[$control]??null)!==$value) throw new RuntimeException("Missing import control $control");
         foreach (['src/ServiceWorkbench/LargeDataset.php','src/Seo/DatasetFactorEvidence.php',
             'public/api/large_datasets.php','public/assets/js/large-datasets.js','config/large_dataset_text_20261106.json',
+            'tests/integration/batch_archive.php','src/ServiceWorkbench/BatchImport.php','src/Dashboard/ProjectRepository.php',
             'tests/integration/import_equivalence.php','tests/integration/large_factor_limit.php',
             'tests/integration/large_factor_parity.php','tests/integration/large_factor_ui.py',
             '.github/workflows/import-factors.yml','docs/IMPORT_FACTORS_RU.md'] as $file)

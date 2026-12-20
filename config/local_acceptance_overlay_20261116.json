@@ -34,16 +34,16 @@
       "next_action": "Решение владельца касается только пересмотра. Удаление не разрешено. Не отключать запреты и защиту аудита."
     },
     "imports:native-cli": {
-      "receipt": "verification/import-5603f41b/review.json",
+      "receipt": "verification/import-7537c29a/review.json",
       "proof_check": {
         "state": "VERIFIED_SCOPED",
         "full_acceptance": false,
-        "source_hashes": "verification/import-5603f41b/review.json#/general/imports:million-json",
+        "source_hashes": "verification/import-7537c29a/review.json#/general/imports:million-json",
         "validation": "php scripts/verify_launch_report.php"
       },
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/import-5603f41b/review.json",
+      "evidence": "verification/import-7537c29a/review.json",
       "next_action": "Повторить локальные профили native и canonical при изменении зависимостей. Облачный запуск на новой ревизии отдельно."
     },
     "service:decline_detection:repeat_cancel_retry": {
@@ -201,7 +201,7 @@
     "imports:million-json": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/import-5603f41b/review.json",
+      "evidence": "verification/import-7537c29a/review.json",
       "next_action": "Повторить локальные профили native и canonical при изменении зависимостей. Облачный запуск на новой ревизии отдельно."
     },
     "production:local": {
@@ -219,7 +219,7 @@
     "imports:factor-chain": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/import-factors-b825a2f1/review.json",
+      "evidence": "verification/import-factors-7537c29a/review.json",
       "next_action": "Для новых измерений повторить сверку обычного и большого отчётов. Проверку дополнительных схем вести отдельно."
     }
   },
