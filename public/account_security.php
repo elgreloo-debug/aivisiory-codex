@@ -21,19 +21,19 @@ $copy = [
         'home'=>'Home','dashboard'=>'Dashboard','title'=>'Account security','google'=>'Google sign-in','linked'=>'Connected','unlinked'=>'Not connected',
         'disabled'=>'Google OAuth and account linking are paused until separately approved. Password sign-in remains available.',
         'password'=>'Confirm your current password','unlink'=>'Unlink Google sign-in','no_password'=>'Set a password before unlinking Google to keep access to your account.',
-        'scope'=>'Google sign-in does not grant Search Console or Analytics access.','language'=>'Language',
+        'scope'=>'Google sign-in is for your account only.','language'=>'Language',
     ],
     'ru' => [
         'home'=>'Главная','dashboard'=>'Личный кабинет','title'=>'Безопасность аккаунта','google'=>'Вход через Google','linked'=>'Подключён','unlinked'=>'Не подключён',
         'disabled'=>'Google OAuth и привязка аккаунта приостановлены до отдельного согласования. Вход по паролю доступен.',
         'password'=>'Подтвердите текущий пароль','unlink'=>'Отключить вход через Google','no_password'=>'Сначала установите пароль, чтобы отключение Google не лишило вас доступа к аккаунту.',
-        'scope'=>'Вход через Google сам по себе не предоставляет доступ к Search Console или Analytics.','language'=>'Язык',
+        'scope'=>'Вход через Google используется только для доступа к аккаунту.','language'=>'Язык',
     ],
     'uk' => [
         'home'=>'Головна','dashboard'=>'Кабінет','title'=>'Безпека облікового запису','google'=>'Вхід через Google','linked'=>'Підключено','unlinked'=>'Не підключено',
         'disabled'=>'Google OAuth і прив’язку облікового запису призупинено до окремого погодження. Вхід за паролем доступний.',
         'password'=>'Підтвердьте поточний пароль','unlink'=>'Від’єднати вхід через Google','no_password'=>'Спочатку встановіть пароль, щоб від’єднання Google не позбавило вас доступу до облікового запису.',
-        'scope'=>'Вхід через Google сам по собі не надає доступу до Search Console або Analytics.','language'=>'Мова',
+        'scope'=>'Вхід через Google використовується лише для доступу до облікового запису.','language'=>'Мова',
     ],
 ];
 $lang = $_GET['lang'] ?? $_SESSION['locale'] ?? 'en';

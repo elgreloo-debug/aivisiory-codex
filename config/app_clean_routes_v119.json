@@ -128,23 +128,8 @@
       "zone": "customer_or_api"
     },
     {
-      "path": "/api/google/metrics",
-      "script": "public/google_metrics.php",
-      "zone": "customer_or_api"
-    },
-    {
       "path": "/api/growth/actions",
       "script": "public/growth_actions.php",
-      "zone": "customer_or_api"
-    },
-    {
-      "path": "/api/growth/impact",
-      "script": "public/growth_impact.php",
-      "zone": "customer_or_api"
-    },
-    {
-      "path": "/api/growth/opportunities",
-      "script": "public/growth_opportunities.php",
       "zone": "customer_or_api"
     },
     {
@@ -195,16 +180,6 @@
     {
       "path": "/dashboard/history",
       "script": "public/analysis_workspace.php",
-      "zone": "customer_or_api"
-    },
-    {
-      "path": "/dashboard/integrations/google",
-      "script": "public/index.php",
-      "zone": "customer_or_api"
-    },
-    {
-      "path": "/dashboard/keywords",
-      "script": "public/index.php",
       "zone": "customer_or_api"
     },
     {
@@ -283,11 +258,6 @@
       "zone": "customer_or_api"
     },
     {
-      "path": "/google-connect",
-      "script": "public/google_connect.php",
-      "zone": "customer_or_api"
-    },
-    {
       "path": "/google-link-start",
       "script": "public/google_link_start.php",
       "zone": "customer_or_api"
@@ -295,11 +265,6 @@
     {
       "path": "/google-login-start",
       "script": "public/google_login_start.php",
-      "zone": "customer_or_api"
-    },
-    {
-      "path": "/google-resources",
-      "script": "public/google_resources.php",
       "zone": "customer_or_api"
     },
     {
@@ -320,11 +285,6 @@
     {
       "path": "/logout",
       "script": "public/logout.php",
-      "zone": "customer_or_api"
-    },
-    {
-      "path": "/oauth/google/callback",
-      "script": "public/google_callback.php",
       "zone": "customer_or_api"
     },
     {

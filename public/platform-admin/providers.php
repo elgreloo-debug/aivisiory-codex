@@ -48,7 +48,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 try{$statuses=ProviderProfiles::statuses($db);$diagnostics=ProviderDiagnostics::latest($db);}catch(Throwable $e){http_response_code(503);exit($t['unavailable']);}
 $h=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
 $crumbs=Breadcrumbs::render([Breadcrumbs::home(),['label'=>$t['back'],'url'=>'/aivisiory/admin?lang='.$lang],['label'=>$t['crumb']]]);
-$names=['groq'=>'Groq','anthropic'=>'Anthropic / Claude','dataforseo'=>'DataForSEO','google'=>'Google OAuth / GSC / GA4','paypal'=>'PayPal'];
+$names=['groq'=>'Groq','anthropic'=>'Anthropic / Claude','dataforseo'=>'DataForSEO','google'=>'Google OAuth','paypal'=>'PayPal'];
 $stateText=static function(?array $diag) use($t):string { $key=match($diag['status']??''){ 'error'=>'status_error','incomplete'=>'incomplete','connected'=>'connected',default=>'not_checked'};return $t[$key]; };
 ?>
 <!doctype html><html lang="<?=$h($lang)?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIVisiory — <?=$h($t['title'])?></title><link rel="stylesheet" href="/aivisiory/assets/css/page-platform-admin-providers.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/approved-workspace-v813.css"><?=\AIVisiory\Platform\PlatformAuth::tabScript()?></head><body><main><?=$crumbs?>

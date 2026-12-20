@@ -11,7 +11,7 @@ final class ProviderDiagnostics {
   $c=ProviderProfiles::completeness($provider,$clean);
   if(!$c['configured'])return ['status'=>'incomplete','code'=>'MISSING_FIELDS','message'=>'Отсутствуют обязательные поля: '.implode(', ',$c['missing']),'connection_tested'=>false];
   return ['status'=>'not_tested','code'=>'LIVE_CHECK_REQUIRED','message'=>match($provider){
-   'google'=>'Поля заполнены. Для проверки Google необходим реальный OAuth-вход и чтение доступных GSC/GA4 properties.',
+   'google'=>'Поля заполнены. Вход в аккаунт проверяется отдельно.',
    'paypal'=>'Поля заполнены. Проверка PayPal требует отдельного безопасного запроса OAuth к выбранной среде; платежи не выполнялись.',
    default=>'Поля заполнены. Доступность API, права ключа и ответ провайдера ещё не проверялись.'
   },'connection_tested'=>false];

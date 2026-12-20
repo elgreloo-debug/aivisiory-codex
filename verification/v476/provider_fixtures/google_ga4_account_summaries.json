@@ -1,1 +1,0 @@
-{"_fixture":{"status":"DEMO","provider":"google_ga4_admin","live":false},"accountSummaries":[{"name":"accountSummaries/1000","account":"accounts/1000","displayName":"Fixture account","propertySummaries":[{"property":"properties/1001","displayName":"Fixture property","propertyType":"PROPERTY_TYPE_ORDINARY","parent":"accounts/1000","canEdit":false}]}]}

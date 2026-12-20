@@ -36,7 +36,7 @@ touchpoints = {
     "L": "src/Seo/StructuredDataDiagnostics.php; src/Audit/SchemaAudit.php; src/Seo/MarkupFactorEvidence.php",
     "M": "src/Seo/MarkupFactorEvidence.php; src/Seo/HtmlSignals.php",
     "N": "src/Seo/InternationalSeoEvidence.php; src/Seo/MarkupFactorEvidence.php",
-    "O": "src/ServiceWorkbench/Analytics.php::gsc/ga4/attribution; src/Google/GoogleMetrics.php (live access gated)",
+    "O": "src/ServiceWorkbench/Analytics.php::gsc/ga4/attribution; src/ServiceWorkbench/Analytics.php (live access gated)",
     "P": "src/Services/LocalDataProcessors.php; src/Growth/OpportunityEngine.php; src/Growth/ImpactReview.php",
 }
 factor_rows = []

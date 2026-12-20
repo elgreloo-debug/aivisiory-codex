@@ -25,9 +25,7 @@
 | /dashboard/pages | customer | public/analysis_workspace.php; public/analysis_workspace.php | screen candidate |
 | /dashboard/pages/{id} | customer | public/page_report.php; public/page_report.php | screen candidate |
 | /dashboard/recommendations | customer | public/index.php; public/index.php | screen candidate |
-| /dashboard/keywords | customer | public/index.php; public/index.php | screen candidate |
 | /dashboard/competitors | customer | public/index.php; public/index.php | screen candidate |
-| /dashboard/integrations/google | customer | public/index.php; public/index.php | screen candidate |
 | /dashboard/monitoring | customer | public/analysis_workspace.php; public/analysis_workspace.php | screen candidate |
 | /dashboard/reports | customer | public/index.php; public/index.php | screen candidate |
 | /dashboard/history | customer | public/analysis_workspace.php; public/analysis_workspace.php | screen candidate |
@@ -82,10 +80,7 @@
 | /analysis-workspace | customer_or_api | public/analysis_workspace.php | screen candidate |
 | /api/ai/offline-demo | customer_or_api | public/ai_offline_demo.php | technical/action — verify UI states |
 | /api/blog/more | customer_or_api | public/blog_more.php | technical/action — verify UI states |
-| /api/google/metrics | customer_or_api | public/google_metrics.php | technical/action — verify UI states |
 | /api/growth/actions | customer_or_api | public/growth_actions.php | technical/action — verify UI states |
-| /api/growth/impact | customer_or_api | public/growth_impact.php | technical/action — verify UI states |
-| /api/growth/opportunities | customer_or_api | public/growth_opportunities.php | technical/action — verify UI states |
 | /api/job-billing | customer_or_api | public/api/job-billing.php | technical/action — verify UI states |
 | /api/local-analyze | customer_or_api | public/api/local_analyze.php | technical/action — verify UI states |
 | /api/local-reports | customer_or_api | public/api/local_reports.php | technical/action — verify UI states |
@@ -94,14 +89,11 @@
 | /demo-prices-admin | customer_or_api | public/demo_prices_admin.php | screen candidate |
 | /fix-verification | customer_or_api | public/fix_verification.php | screen candidate |
 | /forgot-password | customer_or_api | public/forgot_password.php | screen candidate |
-| /google-connect | customer_or_api | public/google_connect.php | screen candidate |
 | /google-link-start | customer_or_api | public/google_link_start.php | technical/action — verify UI states |
 | /google-login-start | customer_or_api | public/google_login_start.php | technical/action — verify UI states |
-| /google-resources | customer_or_api | public/google_resources.php | screen candidate |
 | /google-unlink | customer_or_api | public/google_unlink.php | technical/action — verify UI states |
 | /local-page-workspace | customer_or_api | public/local_page_workspace.php | screen candidate |
 | /logout | customer_or_api | public/logout.php | technical/action — verify UI states |
-| /oauth/google/callback | customer_or_api | public/google_callback.php | technical/action — verify UI states |
 | /oauth/google/login-callback | customer_or_api | public/google_login_callback.php | technical/action — verify UI states |
 | /page-check | customer_or_api | public/page_check.php | screen candidate |
 | /page-check-diff | customer_or_api | public/page_check_diff.php | screen candidate |

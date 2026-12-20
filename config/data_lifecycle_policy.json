@@ -12,8 +12,6 @@
     "recommendation_events",
     "recommendations",
     "seo_action_progress",
-    "google_resource_bindings",
-    "google_connections",
     "network_analysis_runs",
     "local_page_reports",
     "page_set_reports",

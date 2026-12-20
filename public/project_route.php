@@ -29,19 +29,18 @@ if(rtrim($path,'/')==='/aivisiory/analysis-workspace'){
  }catch(Throwable $error){\AIVisiory\Security\SessionGuard::pageFailure($error,$lang);}
  $t=\AIVisiory\LocalAnalysis\WorkspaceText::get($lang);
  $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
- [$chooseDomain,$googleLink]=match($lang){
- 'ru'=>['Выберите домен для анализа','Выбрать ресурсы GSC и GA4'],
- 'uk'=>['Виберіть домен для аналізу','Вибрати ресурси GSC і GA4'],
- default=>['Choose a domain to analyze','Choose GSC and GA4 resources'],
+ $chooseDomain=match($lang){
+ 'ru'=>'Выберите домен для анализа',
+ 'uk'=>'Виберіть домен для аналізу',
+ default=>'Choose a domain to analyze',
 }; ?>
 <!doctype html><html lang="<?=$e($lang)?>"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?=$e($chooseDomain)?> | AIVisiory</title><link rel="stylesheet" href="/aivisiory/assets/css/analysis-workspace.css">
 <body><main class="shell"><header><a class="brand" href="/aivisiory/dashboard?lang=<?=$e($lang)?>">AIVisiory<span>.com</span></a>
 <nav><?php foreach(['en'=>'EN','ru'=>'RU','uk'=>'UA'] as $code=>$label): ?><a href="?lang=<?=$code?>"><?=$label?></a> <?php endforeach; ?></nav></header>
 <h1><?=$e($chooseDomain)?></h1>
-<section class="panel"><form method="get" action="/aivisiory/analysis-workspace"><input type="hidden" name="lang" value="<?=$e($lang)?>"><label for="project-selector"><?=$e($t['project'])?></label><div class="line"><select id="project-selector" name="project_id" required autocomplete="off"><option value="" disabled<?=$project?'':' selected'?>><?=$e($chooseDomain)?></option><?php foreach($projectPage['items'] as $p):?><option value="<?=(int)$p['id']?>"<?=(int)$p['id']===$project?' selected':''?>><?=$e($p['hostname'])?></option><?php endforeach;?></select><button type="submit"<?=$projectPage['items']?'':' disabled'?>><?=$e($t['choose'])?></button><button type="submit" formaction="/aivisiory/google-resources"<?=$projectPage['items']?'':' disabled'?>><?=$e($googleLink)?></button></div></form>
+<section class="panel"><form method="get" action="/aivisiory/analysis-workspace"><input type="hidden" name="lang" value="<?=$e($lang)?>"><label for="project-selector"><?=$e($t['project'])?></label><div class="line"><select id="project-selector" name="project_id" required autocomplete="off"><option value="" disabled<?=$project?'':' selected'?>><?=$e($chooseDomain)?></option><?php foreach($projectPage['items'] as $p):?><option value="<?=(int)$p['id']?>"<?=(int)$p['id']===$project?' selected':''?>><?=$e($p['hostname'])?></option><?php endforeach;?></select><button type="submit"<?=$projectPage['items']?'':' disabled'?>><?=$e($t['choose'])?></button></div></form>
 <?php if($projectPage['pages']>1):?><nav class="pagination"><?php foreach([[$projectPage['page']-1,'previous'],[$projectPage['page']+1,'next']] as [$p,$key]):if($p<1||$p>$projectPage['pages'])continue;?><a href="<?=$e('/aivisiory/analysis-workspace?'.http_build_query(['lang'=>$lang,'project_page'=>$p]))?>"><?=$e($t[$key])?> (<?=$p?>)</a><?php endforeach;?></nav><?php endif;?>
-<p><a href="/aivisiory/google-resources?new_project=1&amp;lang=<?=$e($lang)?>"><?=$e(match($lang){'ru'=>'Выбрать сайт из Google','uk'=>'Вибрати сайт із Google',default=>'Choose site from Google'})?> · GSC + GA4</a></p>
 <details<?=$projectPage['total']?'':' open'?>><summary><?=$e($t['create'])?></summary><form method="post" action="/aivisiory/project-create"><input type="hidden" name="csrf" value="<?=$e($csrf)?>"><input type="hidden" name="return_to" value="domain-picker"><input type="hidden" name="lang" value="<?=$e($lang)?>"><label><?=$e($t['domain'])?><input name="hostname" required maxlength="253" placeholder="example.com"></label><button><?=$e($t['create'])?></button></form></details></section>
 </main></body></html>
 <?php

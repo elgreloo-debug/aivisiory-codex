@@ -180,15 +180,6 @@
     "implementation": "dashboard_growth_and_reports"
   },
   {
-    "id": "keywords",
-    "path": "/dashboard/keywords",
-    "zone": "customer",
-    "permission": "customer_active",
-    "controller": "public/index.php",
-    "seo": false,
-    "implementation": "dashboard_google_metrics"
-  },
-  {
     "id": "competitors",
     "path": "/dashboard/competitors",
     "zone": "customer",
@@ -196,15 +187,6 @@
     "controller": "public/index.php",
     "seo": false,
     "implementation": "dashboard_comparison_entry"
-  },
-  {
-    "id": "google",
-    "path": "/dashboard/integrations/google",
-    "zone": "customer",
-    "permission": "customer_active",
-    "controller": "public/index.php",
-    "seo": false,
-    "implementation": "dashboard_google_connection"
   },
   {
     "id": "monitoring",

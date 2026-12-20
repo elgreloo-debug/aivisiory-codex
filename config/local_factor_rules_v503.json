@@ -18,7 +18,7 @@
     "L": {"scope": "Structured data", "candidate_sources": ["src/Seo/StructuredDataDiagnostics.php", "src/Audit/SchemaAudit.php", "src/Seo/MarkupFactorEvidence.php"], "rich_result_eligibility_not_inferred": true},
     "M": {"scope": "E-commerce and B2B", "candidate_sources": ["src/Seo/MarkupFactorEvidence.php", "src/Seo/HtmlSignals.php"], "business_data_must_be_supplied": true},
     "N": {"scope": "Local and international", "candidate_sources": ["src/Seo/InternationalSeoEvidence.php", "src/Seo/MarkupFactorEvidence.php"], "sitewide_consistency_requires_page_set": true},
-    "O": {"scope": "Analytics and attribution", "candidate_sources": ["src/ServiceWorkbench/Analytics.php", "src/Google/GoogleMetrics.php"], "live_google_access_disabled": true},
+    "O": {"scope": "Analytics and attribution", "candidate_sources": ["src/ServiceWorkbench/Analytics.php", "src/ServiceWorkbench/Analytics.php"], "live_google_access_disabled": true},
     "P": {"scope": "Growth opportunities", "candidate_sources": ["src/Services/LocalDataProcessors.php", "src/Growth/OpportunityEngine.php", "src/Growth/ImpactReview.php"], "effect_is_hypothesis_without_business_measurement": true}
   },
   "result_states": ["PASS", "ISSUE", "NOT_MEASURED", "BLOCKED", "NEEDS_DATA", "NEEDS_CONNECTION"],

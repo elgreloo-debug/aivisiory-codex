@@ -7,4 +7,4 @@
 - Попытка прямого POST для привязки ресурса не меняет данные; загрузка/синхронизация GSC/GA4 не предлагается.
 - Блок Google metrics в SEO action workspace отключён в интерфейсе на EN/RU/UA. Общая серверная политика v495 по-прежнему блокирует Google OAuth/API.
 
-Обновлены `public/account_security.php`, `public/google_resources.php` и `public/seo_action_workspace.php`. Нет выполненных тестов, lint, браузерных проверок или внешних вызовов. Предыдущий аудит v492 не покрывает изменения v493–v496.
+Обновлены `public/account_security.php` и `public/seo_action_workspace.php`. Нет выполненных тестов, lint, браузерных проверок или внешних вызовов. Предыдущий аудит v492 не покрывает изменения v493–v496.

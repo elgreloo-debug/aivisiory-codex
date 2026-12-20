@@ -125,7 +125,7 @@
       "scope": "Analytics and attribution",
       "candidate_sources": [
         "src/ServiceWorkbench/Analytics.php",
-        "src/Google/GoogleMetrics.php"
+        "src/ServiceWorkbench/Analytics.php"
       ],
       "live_google_access_disabled": true
     },

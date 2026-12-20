@@ -130,9 +130,3 @@
 - Для ai_mentions обнаружен кандидат DataForSEO LLM Mentions target_metrics; это агрегированная выборка конкретного поставщика с ограничениями платформы/локации/языка. Она не эквивалентна списку произвольных prompts текущего сервиса; требуется согласованный входной контракт и точное описание evidence.
 
 Для более точной тестовой постановки сверять конкретную функцию/поля в PHP с этим guide перед каждым сценарием. Изменение входа/выхода потребует обновления guide, provider manifest, fixture и будущего contract test одной транзакцией работы.
-
-### Google connection APIs already used by code
-- OAuth token exchange and refresh: POST https://oauth2.googleapis.com/token. Authorization-code exchange also sends code_verifier from PKCE; refresh uses refresh_token. Keep secrets out of logs and distinguish access-token expiry from refresh-token revocation. See https://developers.google.com/identity/protocols/oauth2/web-server.
-- User identity: GET https://openidconnect.googleapis.com/v1/userinfo with bearer token; treat sub as stable identity key, email as display/contact identity only. Source GoogleOAuth::identity now uses this canonical documented URL. See https://developers.google.com/identity/openid-connect/reference.
-- Search Console resource discovery: GET https://www.googleapis.com/webmasters/v3/sites, scoped webmasters.readonly; response siteEntry contains sites and permission levels. Do not treat an unverified site as owned. See https://developers.google.com/webmaster-tools/v1/sites/list.
-- GA4 resource discovery: GET https://analyticsadmin.googleapis.com/v1beta/accountSummaries?pageSize=200&pageToken=..., scoped analytics.readonly; follow nextPageToken and preserve accessible property IDs only. See https://developers.google.com/analytics/devguides/config/admin/v1/rest/v1beta/accountSummaries/list.

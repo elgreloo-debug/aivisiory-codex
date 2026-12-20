@@ -13,10 +13,10 @@ if ($batch) {
         exit(64);
     }
 }
-$extended=preg_match("/^(google|coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
+$extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !in_array($profile, ['pilot-store','wallet','rules','pdf','services','drafts','canonical','google','native','native-http','history','recovery','ui','chromium','firefox','webkit','report'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php pilot-store|wallet|rules|pdf|services|drafts|canonical|google|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|google-ENGINE|coverage-ENGINE|journey-ENGINE|iphone-webkit|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !in_array($profile, ['pilot-store','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php pilot-store|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -47,20 +47,6 @@ function browserLocal(string $engine, string $dir, &$web, bool $batch=false, str
     if (!$s || !proc_get_status($web)['running']) throw new RuntimeException('Local server unavailable');
     putenv($batch?'BATCH10=1':'BATCH10');
     putenv('LOCAL_SUITE');
-    if ($suite==='google') {
-        putenv("GOOGLE_TEST_ENGINE=$engine");
-        putenv("GOOGLE_TEST_ONLY=YES");
-        $out="$dir/google-$engine.log";
-        launchLocal(['timeout','180s',...$php,'tests/integration/google_dashboard_fixture.php'],$out);
-        $lines=file($out,FILE_IGNORE_NEW_LINES);
-        foreach ([$out,"$dir/http.log"] as $file) {
-            if (preg_match("/Warning:|Fatal error:|Notice:|Deprecated:/i",file_get_contents($file)))
-                throw new RuntimeException("Google browser diagnostics in $file");
-        }
-        foreach (['en','ru','ua'] as $locale) foreach ([360,1280] as $width)
-            if (!in_array("GOOGLE $engine $locale $width PASS",$lines,true)) throw new RuntimeException("Incomplete Google browser run in $out");
-        return;
-    }
     if ($suite!=='') {
         putenv("LOCAL_SUITE=$suite");
         $out="$dir/$suite.log";
@@ -134,7 +120,7 @@ try {
                 launchLocal(['php',"tests/$check.php","$dir/$mode",...$args],$log);
         }
     } else {
-        disposableMysql($dir,$server,$profile==='google');
+        disposableMysql($dir,$server,false);
         if ($profile==='pilot-store') {
             require_once 'tests/support/P2ServiceFixture_20261109.php';
             $manifest=json_decode(file_get_contents('config/service_input_modes_20261106.json'),true,64,JSON_THROW_ON_ERROR);
@@ -161,10 +147,6 @@ try {
             launchLocal(["php","-d","sys_temp_dir=$dir","tests/integration/mock_operator_v517.php","--local-proof"],$log);
             if (!str_contains(file_get_contents($log),'PASS refund snapshot') || preg_match('/Warning:|Notice:|Fatal error:/',file_get_contents($log)))
                 throw new RuntimeException('Incomplete wallet checks');
-        } elseif ($profile==='google') {
-            launchLocal(["php","-d","session.save_path=$dir","scripts/google_checks.php"],$log);
-            if (!str_contains(file_get_contents($log),"PASS Google checks "))
-                throw new RuntimeException("Incomplete Google integration output");
         } elseif (in_array($profile,['native','native-http','canonical'],true)) {
             putenv('AIVISIORY_RATE_SECRET='.bin2hex(random_bytes(32)));
             putenv('AIVISIORY_LARGE_DATASET_ENABLED=YES');

@@ -15,7 +15,6 @@ require_once __DIR__.'/LocalDuplicateContentEvaluator.php';
 require_once __DIR__.'/LocalCannibalizationEvaluator.php';
 require_once dirname(__DIR__).'/Platform/DataForSeoAdapter.php';
 require_once dirname(__DIR__).'/Platform/OfflineProviderTransport.php';
-require_once dirname(__DIR__).'/Google/OfflineGoogleMetricsAdapter.php';
 require_once dirname(__DIR__).'/AI/OfflineProviderFixtureAdapter.php';
 require_once dirname(__DIR__).'/AI/OfflineAIService.php';
 require_once dirname(__DIR__).'/Seo/SiteInternalLinkGraph.php';
@@ -48,7 +47,6 @@ final class OfflineServiceGateway {
    elseif(in_array($id,LocalOperationalProcessors::SUPPORTED,true))$state='PREPARATION_ONLY';
    elseif(in_array($id,LocalPageAnalyzer::SUPPORTED,true)||in_array($id,LocalDataProcessors::SUPPORTED,true)||in_array($id,LocalAdditionalProcessors::SUPPORTED,true))$state='LOCAL_PROCESSOR';
    elseif(in_array($id,['rank_tracking','competitor_analysis','pagespeed','backlinks'],true))$state='BOUND_FIXTURE_ONLY';
-   elseif(in_array($id,['gsc','ga4','gsc_queries'],true))$state='SYNTHETIC_PROVIDER_FIXTURE_ONLY';
    elseif($id==='ai_mentions')$state='AGGREGATED_TARGET_METRICS_FIXTURE_ONLY_PROMPTS_UNSUPPORTED';
    elseif(in_array($id,\AIVisiory\AI\OfflineAIService::SUPPORTED,true))$state='AI_PREPARATION_OR_PROVIDER_ENVELOPE_ONLY';
    else $state='NEEDS_CONNECTION_OR_IMPLEMENTATION';
@@ -296,49 +294,6 @@ final class OfflineServiceGateway {
   $result['network_called']=$mock['network_called'];
   $result['billing_eligible']=false;
   return OfflineResultMetadata::attach($result,'PAGESPEED_FIXTURE');
- }
- /** GSC/GA4 result fixture → the same metric normalization and service schema, never OAuth/network. */
- public function executeGoogleMetricsMock(string $id,array $input,?\AIVisiory\Platform\OfflineProviderTransport $transport=null):array {
-  $service=$this->services[$id]??throw new \InvalidArgumentException('UNKNOWN_SERVICE');
-  $type=match($id){'gsc'=>'GSC','ga4'=>'GA4',default=>throw new \InvalidArgumentException('GOOGLE_SERVICE_MAPPING_UNAVAILABLE')};
-  foreach($service['inputs'] as $field){
-   if(!array_key_exists($field,$input)||$input[$field]===null||$input[$field]===''||$input[$field]===[])throw new \InvalidArgumentException('MISSING_INPUT:'.$field);
-  }
-  if(!is_string($input['oauth_property'])||strlen($input['oauth_property'])>512)throw new \InvalidArgumentException('INVALID_GOOGLE_RESOURCE');
-  $transport??=new \AIVisiory\Platform\OfflineProviderTransport();
-  $mock=$transport->request($type==='GSC'?'google.gsc_search_analytics':'google.ga4_run_report');
-  $normalized=\AIVisiory\Google\OfflineGoogleMetricsAdapter::normalize($type,$mock['body']);
-  if(!$normalized['ok'])return OfflineResultMetadata::attach([
-   'service'=>$id,'status'=>'DEMO_ERROR','source'=>'GOOGLE_FIXTURE',
-   'execution_kind'=>'PROVIDER_FIXTURE_ADAPTER','output_contract'=>$service['output_contract'],
-   'provider_error'=>$normalized['error'],'fixture_only'=>true,'network_called'=>false,'billing_eligible'=>false,
-  ],'GOOGLE_METRICS_FIXTURE');
-  return OfflineResultMetadata::attach([
-   'service'=>$id,'status'=>'DEMO_NOT_LIVE','source'=>'GOOGLE_FIXTURE',
-   'execution_kind'=>'PROVIDER_FIXTURE_ADAPTER','output_contract'=>$service['output_contract'],
-   'result'=>$normalized,'evidence'=>[['provider'=>'google','source'=>$type,'origin'=>'SYNTHETIC_PROVIDER_FIXTURE']],
-   'fixture_only'=>true,'network_called'=>false,'billing_eligible'=>false,
-  ],'GOOGLE_METRICS_FIXTURE');
- }
- /** Page-scoped Search Analytics query fixture with exact resource binding. */
- public function executeGoogleQueryMock(array $input,?\AIVisiory\Platform\OfflineProviderTransport $transport=null):array {
-  $service=$this->services['gsc_queries']??throw new \DomainException('GSC_QUERIES_UNAVAILABLE');
-  foreach($service['inputs'] as $field)if(!is_string($input[$field]??null)||trim($input[$field])==='')throw new \InvalidArgumentException('MISSING_INPUT:'.$field);
-  if(strlen($input['oauth'])>512)throw new \InvalidArgumentException('INVALID_GOOGLE_RESOURCE');
-  $transport??=new \AIVisiory\Platform\OfflineProviderTransport();
-  $mock=$transport->request('google.gsc_query_analytics');$fixture=$mock['body'];
-  $start=$fixture['_fixture']['start_date']??null;$end=$fixture['_fixture']['end_date']??null;
-  if(!is_string($start)||!is_string($end))throw new \UnexpectedValueException('GSC_FIXTURE_PERIOD_REQUIRED');
-  $request=\AIVisiory\Google\OfflineGoogleMetricsAdapter::prepareQueryRequest($input['url'],$start,$end);
-  $normalized=\AIVisiory\Google\OfflineGoogleMetricsAdapter::normalizeQueries($fixture,$input['url']);
-  if(!$normalized['ok'])return OfflineResultMetadata::attach(['service'=>'gsc_queries','status'=>'DEMO_ERROR','provider_error'=>$normalized['error'],'fixture_only'=>true,'network_called'=>false,'billing_eligible'=>false],'GSC_QUERY_FIXTURE');
-  return OfflineResultMetadata::attach([
-   'service'=>'gsc_queries','status'=>'DEMO_NOT_LIVE','source'=>'GOOGLE_GSC_QUERY_FIXTURE',
-   'execution_kind'=>'PROVIDER_FIXTURE_ADAPTER','output_contract'=>$service['output_contract'],
-   'result'=>['url'=>$normalized['url'],'period'=>$normalized['period'],'clicks'=>$normalized['clicks'],'impressions'=>$normalized['impressions'],'ctr'=>$normalized['ctr_percent'],'position'=>$normalized['position'],'queries'=>$normalized['queries']],
-   'provider_request'=>$request,'evidence'=>[['provider'=>'google_gsc','origin'=>'SYNTHETIC_PROVIDER_FIXTURE']],
-   'fixture_only'=>true,'network_called'=>false,'billing_eligible'=>false,'limits'=>$normalized['limits'],
-  ],'GSC_QUERY_FIXTURE');
  }
  /** Provider-envelope normalization for AI-capable services; this is an intermediate, not a service verdict. */
  public function executeAiProviderMock(string $id,array $prepared,string $provider='groq',string $case='success',?\AIVisiory\Platform\OfflineProviderTransport $transport=null):array {

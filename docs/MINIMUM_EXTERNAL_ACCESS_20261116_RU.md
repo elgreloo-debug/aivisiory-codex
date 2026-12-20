@@ -8,8 +8,6 @@
 | Новыйrestore | Maintenance identity с точными правами для новой изолированнойrestore-схемы | Череззащищённуюконфигурацию по[restore-runbook](RESTORE_RUNBOOK_2026_11_06_RU.md);неwildcardALLPRIVILEGES и не поверхрабочейБД. |
 | Safari/screen-reader/PDFUA | Подходящий браузер/assistive tech и фактический протокол | Локальноеиливыделенноеокружение;проверкиклавиатуры/текста сами этого не заменяют. |
 | Реальныевыгрузки | Разрешённые обезличенные CSV/JSON,описание схемы/таймзоны/валюты | Закрытаяпередачафайлов;подтверждение совместимости,не синтетическиевыдумки. |
-| GSC | ЗарегистрированныйOAuthclient/redirect,read-onlyдоступ к выбранномуресурсу | Worker/runtime secretstore;наименьшийscopeswebmasters.readonly;проверкаownership/выбораресурса/revoke. |
-| GA4 | OAuthclient/redirect,read-onlyдоступ к выбраннойproperty | analytics.readonly;сверкаproperty/периода/метрик;adminwrite не требуется. |
 | Groqruntime | Секрет вконкретномworker;GitHubSecret остаётся толькоActions | GROQ_API_KEY/GROQ_API_KEY_FILE череззащищённуюконфигурацию;проверка безпечати;productiondispatch/billing не включать. |
 | Groqфинансы | Настоящие invoice и соответствующийusage-export,утверждённыйтариф | Приватныеобезличенные документы;сверкадубликатов/округления/налогов;синтетическиеданные не заменяютсчёт. |
 | PayPalSandbox | Sandboxapp/webhookID и тестовыеaccounts | Secretstore,толькоsandbox;подписи/webhooks/refund/сверка. Live отдельнаяприёмка иразрешение. |

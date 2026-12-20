@@ -20,19 +20,13 @@ final class ProjectCreator {
   if(!$ownTransaction)throw new \RuntimeException('TRANSACTION_CONFLICT');
   $db->beginTransaction();
   try {
-   $id=self::insertLocked($db,$tenant,$user,$host);
-   $db->commit();return $id;
-  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
- }
- public static function insertLocked(\PDO $db,int $tenant,int $user,string $host):int {
-   if(!$db->inTransaction())throw new \RuntimeException('TRANSACTION_REQUIRED');
-   $host=self::normalizeHost($host);
    $q=$db->prepare('SELECT role FROM tenant_memberships WHERE tenant_id=:t AND user_id=:u AND revoked_at IS NULL FOR UPDATE');
    $q->execute(['t'=>$tenant,'u'=>$user]);
    if(!in_array($q->fetchColumn(),['owner','admin','member'],true))throw new \RuntimeException('FORBIDDEN');
    $q=$db->prepare('INSERT INTO projects (tenant_id,hostname) VALUES (:t,:h)');$q->execute(['t'=>$tenant,'h'=>$host]);
    $id=(int)$db->lastInsertId();
    $q=$db->prepare('INSERT INTO project_memberships (tenant_id,project_id,user_id) VALUES (:t,:p,:u)');$q->execute(['t'=>$tenant,'p'=>$id,'u'=>$user]);
-   return $id;
+   $db->commit();return $id;
+  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
  }
 }

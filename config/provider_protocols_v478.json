@@ -135,12 +135,7 @@
         "ai"
       ],
       "candidate_operations": [
-        "dataforseo.keyword_ideas_live",
-        "google.gsc_search_analytics",
-        "google.oauth_authorization",
-        "google.token_exchange",
-        "google.token_refresh",
-        "google.gsc_list_sites"
+        "dataforseo.keyword_ideas_live"
       ],
       "implementation_declared": "PLANNED",
       "status": "PARTIAL_UNVERIFIED",
@@ -168,24 +163,14 @@
       ],
       "output_contract": "gsc_query_metrics",
       "sources": [
-        "gsc"
+        "manual_import"
       ],
-      "candidate_operations": [
-        "google.oauth_authorization",
-        "google.token_exchange",
-        "google.token_refresh",
-        "google.userinfo",
-        "google.gsc_list_sites",
-        "google.gsc_search_analytics",
-        "google.gsc_query_analytics"
-      ],
-      "implementation_declared": "PLANNED",
-      "status": "PARTIAL_UNVERIFIED",
-      "decision_notes": {
-        "scope": "Fixture uses exact URL and synthetic dates; OAuth, persistence, tenant permission and live collection remain unimplemented/unverified."
-      },
-      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
-      "observed_code_path": "OfflineServiceGateway::executeGoogleQueryMock",
+      "candidate_operations": [],
+      "implementation_declared": false,
+      "status": "offline_only",
+      "decision_notes": "",
+      "future_check": "",
+      "observed_code_path": [],
       "offline_readiness_state": "GSC_PAGE_SCOPED_SYNTHETIC_QUERY_FIXTURE_ONLY",
       "e2e_certified": false,
       "acceptance_status": "BLOCKED_NOT_TESTED",
@@ -657,21 +642,14 @@
       ],
       "output_contract": "gsc_metrics",
       "sources": [
-        "gsc"
+        "manual_import"
       ],
-      "candidate_operations": [
-        "google.oauth_authorization",
-        "google.token_exchange",
-        "google.token_refresh",
-        "google.userinfo",
-        "google.gsc_list_sites",
-        "google.gsc_search_analytics"
-      ],
-      "implementation_declared": "PLANNED",
-      "status": "PARTIAL_UNVERIFIED",
-      "decision_notes": {},
-      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
-      "observed_code_path": "OfflineServiceGateway::executeGoogleMetricsMock",
+      "candidate_operations": [],
+      "implementation_declared": false,
+      "status": "offline_only",
+      "decision_notes": "",
+      "future_check": "",
+      "observed_code_path": [],
       "offline_readiness_state": "METRIC_FIXTURE_NORMALIZER_AND_QUERY_FIXTURE_PRESENT_UNVERIFIED",
       "e2e_certified": false,
       "acceptance_status": "BLOCKED_NOT_TESTED",
@@ -689,21 +667,14 @@
       ],
       "output_contract": "ga4_metrics",
       "sources": [
-        "ga4"
+        "manual_import"
       ],
-      "candidate_operations": [
-        "google.oauth_authorization",
-        "google.token_exchange",
-        "google.token_refresh",
-        "google.userinfo",
-        "google.ga4_account_summaries",
-        "google.ga4_run_report"
-      ],
-      "implementation_declared": "PLANNED",
-      "status": "PARTIAL_UNVERIFIED",
-      "decision_notes": {},
-      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
-      "observed_code_path": "OfflineServiceGateway::executeGoogleMetricsMock",
+      "candidate_operations": [],
+      "implementation_declared": false,
+      "status": "offline_only",
+      "decision_notes": "",
+      "future_check": "",
+      "observed_code_path": [],
       "offline_readiness_state": "METRIC_FIXTURE_NORMALIZER_PRESENT_UNVERIFIED",
       "e2e_certified": false,
       "acceptance_status": "BLOCKED_NOT_TESTED",
@@ -724,9 +695,7 @@
         "gsc",
         "local"
       ],
-      "candidate_operations": [
-        "google.gsc_search_analytics"
-      ],
+      "candidate_operations": [],
       "implementation_declared": "PLANNED",
       "status": "PARTIAL_UNVERIFIED",
       "decision_notes": {},
@@ -753,9 +722,7 @@
         "gsc",
         "local"
       ],
-      "candidate_operations": [
-        "google.gsc_search_analytics"
-      ],
+      "candidate_operations": [],
       "implementation_declared": "PLANNED",
       "status": "PARTIAL_UNVERIFIED",
       "decision_notes": {},
@@ -784,10 +751,7 @@
         "ga4",
         "local"
       ],
-      "candidate_operations": [
-        "google.gsc_search_analytics",
-        "google.ga4_run_report"
-      ],
+      "candidate_operations": [],
       "implementation_declared": "PLANNED",
       "status": "PARTIAL_UNVERIFIED",
       "decision_notes": {},
@@ -931,10 +895,7 @@
       "sources": [
         "local"
       ],
-      "candidate_operations": [
-        "google.gsc_search_analytics",
-        "google.ga4_run_report"
-      ],
+      "candidate_operations": [],
       "implementation_declared": "PLANNED",
       "status": "PARTIAL_UNVERIFIED",
       "decision_notes": {},
@@ -1063,27 +1024,6 @@
       "billing": "Paid APIs: quote/reserve before dispatch; persist task/cost; never blindly retry ambiguous outcomes",
       "status": "offline_mock_only"
     },
-    "google": {
-      "auth": "OAuth 2 authorization code with state and PKCE S256; bearer access token; store encrypted refresh tokens",
-      "base": "https://accounts.google.com and Google API hosts in operation entries",
-      "operation_ids": [
-        "google.oauth_authorization",
-        "google.gsc_search_analytics",
-        "google.ga4_run_report",
-        "google.token_exchange",
-        "google.token_refresh",
-        "google.userinfo",
-        "google.gsc_list_sites",
-        "google.ga4_account_summaries"
-      ],
-      "scopes": [
-        "https://www.googleapis.com/auth/webmasters.readonly",
-        "https://www.googleapis.com/auth/analytics.readonly"
-      ],
-      "limits": "GSC quota and API row limits differ from GA4 property quotas; preserve quota metadata and data freshness",
-      "errors": "HTTP status and structured Google error; distinguish revoked/expired auth, insufficient scope, quota, empty rows and transient errors",
-      "status": "offline_mock_only; explicit approval needed before OAuth"
-    },
     "pagespeed": {
       "auth": "API key is optional by API contract; configured key required for managed predictable quota",
       "base": "https://www.googleapis.com/pagespeedonline/v5",
@@ -1134,8 +1074,7 @@
     "service_mock_pipeline": "OfflineServiceGateway::executeDataForSeoMock maps rank_tracking, backlinks and keyword_recommendations through prepare → fixture transport → normalization → explicit DEMO service result.",
     "ai_alias": "AI request preparation and response normalizer now accept anthropic alias as well as legacy claude; all remain offline.",
     "ai_fixtures": "OfflineProviderFixtureAdapter validates Groq/Anthropic success and rate-limit envelopes with the existing AIResultValidator; no provider call.",
-    "google_fixtures": "OfflineGoogleMetricsAdapter validates fixture column order and delegates metric conversion to the same GoogleMetrics normalizers; no OAuth/database.",
     "pagespeed_fixture": "OfflineServiceGateway::executePageSpeedMock binds the Lighthouse fixture to the exact example URL and returns DEMO."
   },
-  "operation_count": 21
+  "operation_count": 0
 }

@@ -1,1 +1,0 @@
-{"_fixture":{"status":"DEMO","provider":"google_oauth","live":false,"credentials_synthetic":true},"access_token":"fixture_access_token_never_valid","expires_in":3600,"refresh_token":"fixture_refresh_token_never_valid","scope":"https://www.googleapis.com/auth/webmasters.readonly https://www.googleapis.com/auth/analytics.readonly openid email","token_type":"Bearer"}
