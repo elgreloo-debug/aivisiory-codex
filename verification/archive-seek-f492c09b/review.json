@@ -1,0 +1,78 @@
+{
+  "revision": "f492c09bd5bc1ae8ed30e696a6815f677be73877",
+  "environment": "isolated MySQL, PHP CLI, synthetic only",
+  "baseline": "f2870c4e550478b388ee1e9cacf61d3d014c960b",
+  "failure": "audit default page drift",
+  "plans": {
+    "tenant": [
+      [
+        "login_events",
+        "idx_login_tenant_cursor",
+        "Backward index scan"
+      ]
+    ],
+    "tickets": [
+      [
+        "t",
+        "idx_ticket_priority_time",
+        null
+      ],
+      [
+        "u",
+        "PRIMARY",
+        null
+      ]
+    ],
+    "refunds": [
+      [
+        "w",
+        "uq_wallet_user_currency",
+        "Using index; Using temporary; Using filesort"
+      ],
+      [
+        "u",
+        "PRIMARY",
+        "Using where"
+      ],
+      [
+        "o",
+        "idx_operations_wallet_state",
+        "Using index"
+      ]
+    ],
+    "decisions": [
+      [
+        "operator_wallet_actions",
+        "idx_operator_operation",
+        "Backward index scan; Using index"
+      ]
+    ],
+    "audit": [
+      [
+        "platform_admin_audit",
+        "idx_admin_audit_time",
+        "Backward index scan"
+      ]
+    ]
+  },
+  "large": {
+    "checks": 967,
+    "rows": 100000
+  },
+  "small": {
+    "checks": 716,
+    "rows": 205
+  },
+  "finance": [
+    "PASS 65 query integration checks",
+    "PASS refund snapshot cap, exact remainder, replay, conflict and ledger",
+    "PASS 20 query integration checks"
+  ],
+  "sha256": {
+    "src/Finance/OperatorWalletQuery.php": "0e2e5538be6be2cd9e85a863344a77f56e5a335c75f327ddfe35588039014fd0",
+    "src/Platform/ArchivePage.php": "c57539d40c88c5d3f9e38da7a943bbaf296b978f1226652ca5615e0acfd4999e",
+    "tests/integration/archive_pages_20261217.php": "9690db4341eb82008f1d9c3cd4ba5dde35cb0eca2bcab7542af1dbf7a7848234",
+    "tests/integration/operator_query_v518.php": "683752862a9aad17e8de54a9d87c1a77e093d3faff9cd2cc11c12580aac9926c",
+    "tests/integration/wallet_refund_snapshot.php": "66eb3ed2a771aeb964ce8d4bdd591825418a7d159ab014906bbf7836e5653c47"
+  }
+}
