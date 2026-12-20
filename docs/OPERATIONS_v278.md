@@ -29,3 +29,5 @@ Rollback code only when schema compatibility is confirmed; otherwise restore the
 ## Final acceptance still required
 
 Complete the task register, full source/algorithm/recommendation/recheck coverage, paid orchestration and payment handling before connecting deferred providers. Then run actual target MySQL, desktop/mobile browsers, provider sandbox and controlled live tests, cost/margin checks, penetration/config review, recovery drill and operational/support sign-off. Keep V8.13, EN/RU/UA and the single-URL/list/file workflow without a full-site crawl UI.
+
+Both CLI preflights require PHP 8.1 or newer with PDO, PDO MySQL, DOM, mbstring, cURL, OpenSSL, JSON and zlib. Run `php tests/production_preflight.php` to exercise the configuration checks with disposable values. In production keep `AIVISIORY_DISPOSABLE_DB`, `AIVISIORY_GROQ_TEST_MODE`, `AIVISIORY_LARGE_DATASET_ENABLED` and `AIVISIORY_ALLOW_LOCAL_MAIL` unset. With `--database`, inspect any missing or mismatched migration hashes against the trusted release and the migration history. This command never writes a baseline. Check live DDL, web PHP settings and HTTPS separately.

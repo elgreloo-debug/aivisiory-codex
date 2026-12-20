@@ -11,8 +11,10 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          extensions: mbstring
+          extensions: mbstring, dom, curl, pdo_mysql, openssl, zlib
           coverage: none
+      - name: Verify deployment configuration guards without real credentials
+        run: php tests/production_preflight.php
       - name: Compile all tracked Python scripts and tests before execution
         run: |
           python3 - <<'PY'

@@ -1,13 +1,14 @@
 {
     "object": "factor/A01",
     "reviewer": "Codex technical review of affected sources and targeted regression tests",
-    "sha": "2e71f72b22a1706a4503d49c5bdd7c2847b47385",
+    "sha": "6c01d6e769264fb947c0c08823a85174b3bfa451",
     "ci": {
-        "sha": "2e71f72b22a1706a4503d49c5bdd7c2847b47385",
+        "sha": "6c01d6e769264fb947c0c08823a85174b3bfa451",
         "status": "PASS",
-        "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json"
+        "evidence": "verification/rechecks/6c01d6e769264fb947c0c08823a85174b3bfa451.json"
     },
     "sources": {
+        "src/Dashboard/RecentReports.php": "0adfe3cdc76a31d31d554e490f05db21824b212591f29a04baeee376b64f3aaf",
         "public/seo_action_workspace.php": "c3332b9f0c75adcf8a667fba335943053d574cf2353c60991d1a6538cd62d03d",
         "config/factor_display_20261103.json": "865b9bcfce105c82985eed4c2adf9b29447fc9cb15102598d0ae2dc9b3a82f82",
         "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
@@ -92,7 +93,6 @@
         "public/assets/js/seo-preview.js": "09c6c86faa085573de7503ccaf4a2b18162e29834a3d3ed756b1aa4056898c22",
         "public/seo_preview.php": "95870448e3feab026c7b8bfb7c89889e654a4329f159ed305d81bc160f55775c",
         "src/Dashboard/HistoryReturn.php": "be9c8cd717b908919ccec7bd5c573cbeb601b2d45571e03ff4ab7581c62d5d0d",
-        "src/Dashboard/RecentReports.php": "2342d0a678e80d5c0e4f18de40e4de1608c712ba9830ef33b753e757df8490b1",
         "src/Seo/ReportListText.php": "28fde4a6ed1b994fc7b62792a0092fc43709988a0305e098d7890442f6c0b63c",
         "src/ServiceWorkbench/DeclineMethods.php": "871c5802dbad87d4c80d45e2be14c39d4a74863e0c5fc1051040f80664f0767d",
         "src/ServiceWorkbench/DeclinePdfSections.php": "6cbee0e0864ae53d918ad6feee040bd97e93b0d3d295f0fb6087bc99b05eba20",
@@ -153,27 +153,28 @@
         "verification/formsgeo-20261219/review.json": "0854fbfbc68470c6f81849fbdd0ff61a744ebf72b0e9b2c79284dbf7192ce9f8",
         "verification/access-20261219/review.json": "d09823f248ab03a14c5ba2b4fceec14255f4484d042528bcb89fa899262a246e",
         "verification/rechecks/9de9ac90392b885bc51d018ef65da1f25cf611f4.json": "12482a00ddff418988aef17dd37393839ae6486a10902ae3e2baad8f93638d43",
-        "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json": "d8fc169b92b3ce42d530426fde1971af81d768a6e9ee66b58031904c7df91037"
+        "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json": "d8fc169b92b3ce42d530426fde1971af81d768a6e9ee66b58031904c7df91037",
+        "verification/rechecks/6c01d6e769264fb947c0c08823a85174b3bfa451.json": "1cdcb942233d1c2604887127a83f3e77a67a441ccedf2e2fd120cc6316f4f5cf"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json",
+            "evidence": "verification/rechecks/6c01d6e769264fb947c0c08823a85174b3bfa451.json",
             "recheck_group": "verification/html9-20261217/acceptance.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json",
+            "evidence": "verification/rechecks/6c01d6e769264fb947c0c08823a85174b3bfa451.json",
             "recheck_group": "verification/html9-20261217/acceptance.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json",
+            "evidence": "verification/rechecks/6c01d6e769264fb947c0c08823a85174b3bfa451.json",
             "recheck_group": "verification/growth-20261217/acceptance.json"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json",
+            "evidence": "verification/rechecks/6c01d6e769264fb947c0c08823a85174b3bfa451.json",
             "recheck_group": "verification/growth-20261217/acceptance.json"
         }
     }

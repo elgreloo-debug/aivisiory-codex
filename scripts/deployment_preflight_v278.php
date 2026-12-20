@@ -4,8 +4,13 @@ if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
 require_once __DIR__.'/../src/Db.php';
 require_once __DIR__.'/../src/Account/MailOutbox.php';
 $checks=[];$add=static function(string $id,bool $ok,string $scope)use(&$checks):void{$checks[]=['id'=>$id,'status'=>$ok?'PASS':'BLOCKED','scope'=>$scope];};
-$add('php8',PHP_VERSION_ID>=80000,'Actual CLI runtime');
-foreach(['pdo_mysql','dom','mbstring','curl','openssl','zlib'] as $ext)$add('extension_'.$ext,extension_loaded($ext),'Actual CLI extension');
+require_once __DIR__.'/../src/MigrationIntegrity.php';
+foreach(require __DIR__.'/runtime_requirements.php' as $id=>$ok){
+ $add($id,$ok,$id==='php8'?'PHP CLI >= 8.1':'Actual CLI extension');
+}
+foreach(['DISPOSABLE_DB','GROQ_TEST_MODE','LARGE_DATASET_ENABLED'] as $flag){
+ $add(strtolower($flag).'_disabled',getenv('AIVISIORY_'.$flag)!=='YES','Test mode must be disabled');
+}
 $production=getenv('AIVISIORY_ENV')==='production';$add('production_environment',$production,'Configuration only, does not verify web server');
 $rate=(string)(getenv('AIVISIORY_RATE_SECRET')?:'');$add('rate_secret',strlen($rate)>=32,'Presence/length only; value is never printed');
 foreach(['MAIL','PLATFORM'] as $purpose){$key=(string)(getenv('AIVISIORY_'.$purpose.'_ENCRYPTION_KEY')?:'');$add(strtolower($purpose).'_encryption_key',preg_match('/^[a-f0-9]{64}$/iD',$key)===1,'Expected64hex secret; value is never printed');}
@@ -13,9 +18,16 @@ try{\AIVisiory\Account\MailOutbox::assertConfigured();$add('account_mail_configu
 $add('local_mail_export_disabled',getenv('AIVISIORY_ALLOW_LOCAL_MAIL')!=='YES','Production configuration');
 $url=(string)(getenv('AIVISIORY_PUBLIC_URL')?:'');$parts=parse_url($url);$add('https_public_url',is_array($parts)&&($parts['scheme']??null)==='https'&&($parts['path']??'')==='/aivisiory'&&!isset($parts['user'])&&!isset($parts['pass'])&&!isset($parts['query'])&&!isset($parts['fragment']),'Configured URL only, not DNS/TLS verification');
 if(in_array('--database',$argv,true)){
- try{$db=\AIVisiory\Infrastructure\Db::connect();$version=(string)$db->query('SELECT VERSION()')->fetchColumn();$add('database_connection',true,stripos($version,'mariadb')!==false?'Actual MariaDB connection; target MySQL remains separate':'Actual MySQL connection');$expected=array_map('basename',glob(__DIR__.'/../sql/[0-9][0-9][0-9]_*.sql')?:[]);$applied=$db->query('SELECT filename FROM schema_migrations ORDER BY filename')->fetchAll(PDO::FETCH_COLUMN);sort($expected);sort($applied);$add('migration_names',$expected===$applied,'Names match only; backup/restore and DDL integrity are separate checks');
+ $connected=false;
+ try{$db=\AIVisiory\Infrastructure\Db::connect();$version=(string)$db->query('SELECT VERSION()')->fetchColumn();$connected=true;$add('database_connection',true,stripos($version,'mariadb')!==false?'Actual MariaDB connection; target MySQL remains separate':'Actual MySQL connection');
+  $files=glob(__DIR__.'/../sql/[0-9][0-9][0-9]_*.sql')?:[];
+  $state=\AIVisiory\Infrastructure\MigrationIntegrity::inspect($db,$files);
+  $complete=$files!==[]&&!$state['unknown']&&$state['applied']===count($files);
+  $add('migration_names',$complete,'Every migration must be recorded');
+  $add('migration_hashes',$complete&&$state['initialized']&&!$state['missing']&&!$state['changed'],
+   'Recorded source hashes only. Live DDL and backup restoration require separate checks.');
   $account=(string)$db->query('SELECT CURRENT_USER()')->fetchColumn();$add('least_privilege_database_user',!$production||!str_starts_with(strtolower($account),'root@'),'Dedicated runtime account; permission review still required');
- }catch(Throwable $e){$add('database_connection',false,'Connection/schema unavailable; DSN and errors are never printed');}
+ }catch(Throwable $e){$add($connected?'database_inspection':'database_connection',false,'Connection/schema unavailable; DSN and errors are never printed');}
 }else $checks[]=['id'=>'database_connection','status'=>'SKIP','scope'=>'Pass --database for actual read-only connection checks'];
 $blockers=count(array_filter($checks,static fn($c)=>$c['status']==='BLOCKED'));
 echo json_encode(['version'=>'deployment-preflight-v278','generated_at'=>gmdate('c'),'decision'=>$blockers?'ENVIRONMENT_BLOCKED':'CONFIGURATION_CHECKS_PASSED','production_ready'=>false,'scope'=>'Read-only CLI environment checks; product acceptance, web SAPI, browser, provider, finance, backup and restore are not certified','checks'=>$checks],JSON_THROW_ON_ERROR|JSON_PRETTY_PRINT).PHP_EOL;

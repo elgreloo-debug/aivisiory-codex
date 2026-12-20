@@ -1,21 +1,21 @@
 {
     "object": "factor/M03",
     "reviewer": "Codex technical review of affected sources and targeted regression tests",
-    "sha": "2e71f72b22a1706a4503d49c5bdd7c2847b47385",
+    "sha": "6c01d6e769264fb947c0c08823a85174b3bfa451",
     "ci": {
-        "sha": "2e71f72b22a1706a4503d49c5bdd7c2847b47385",
+        "sha": "6c01d6e769264fb947c0c08823a85174b3bfa451",
         "status": "PASS",
-        "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json"
+        "evidence": "verification/rechecks/6c01d6e769264fb947c0c08823a85174b3bfa451.json"
     },
     "sources": {
+        ".github/workflows/shop33.yml": "3cc89d15456c5b86386b83c5ed78d1aed5771dc06236bdb0f4e5586614e97557",
+        "src/Seo/PageElements.php": "90607c2e386cf5152c95f47c23d61431d2465245c7355866eb5b9152ee3052fb",
+        "src/Seo/SchemaReview.php": "13749ac66a86b0aec2b2c76d1803af27efc2010c8b388c48aafd462fdbfe0f33",
         "public/analysis_workspace.php": "00574caaf477d2333bd820d7e80dc71a699b9177e72b6761fa2a2b22fa4529f5",
-        ".github/workflows/shop33.yml": "2bdbbc482fb4efd0e4a68308e536a60a38d9fc0dceaeb486faeca39e3679c0f6",
         "config/service_io_contracts_v511.json": "6c047176ff7af2c4c1b7632f80ac4adf8ac8641d3dd9cc650649f66aafecc3e0",
         "public/assets/js/service-workbench.js": "b4d5048576dfe9b9d306c00be0b12ad8ab1f29e45f0dad358cafd84351027358",
         "src/Audit/SchemaAudit.php": "b2c3360a08e1aa96e01fff9b9a919fcc0b08679526f4b380dcebbfa94b4e69a6",
         "src/Seo/FactorPresentation.php": "709e2fd29ecab91eff0739747a8a24811161f25a0f528941df0efbb1ee378616",
-        "src/Seo/PageElements.php": "744cb6c23eb868da56071800bdf5d09e7ef4d29d33b2d16b3059a12bec27b5d3",
-        "src/Seo/SchemaReview.php": "25694e97174e0be2652b32c18fe241f9ae4a79c5622c79783d65e57b11626aeb",
         "src/ServiceWorkbench/Executor.php": "d4716333714edfa7e3593d5f3ba67b292cb3c7f9bd726b9a14f2cdc1c65b8498",
         "src/ServiceWorkbench/PdfEvidenceLabels.php": "f2696a2aec9eb2552ac531284f7c81698b882a2caf21d06dff08c5f94799c79b",
         "tests/integration/shop33.cjs": "06f174eeaa6eea8addc251a822129d6b0e42342943c55294738a72f657963868",
@@ -41,7 +41,9 @@
         "src/Seo/StoreJourney.php": "d92a7f290012b199bf2a5f67521c0d65e6bf6840a7e4b7a9c6117c8d9ac751ba",
         "src/Seo/StoreReferences.php": "91ed3ccd58ec4dbc9793959b579c4255edde6a95c246a887a541d4f8b95f5763",
         "src/Seo/StoreExportPreflight.php": "cc0d691a81d73ffc5b549048fc794c69fc07cc05fae864c6ae9fbeb42861b955",
-        "src/Seo/TopicMap.php": "ff74b33a034fd6ffc622f1e9c0af46513b35b9726ee9da1bad4465c929aee6e1"
+        "src/Seo/TopicMap.php": "ff74b33a034fd6ffc622f1e9c0af46513b35b9726ee9da1bad4465c929aee6e1",
+        "src/Seo/SchemaValues.php": "a031b7d2af6eb14a6b788974d68d434b4102e949afe5b9426ffdfd36f342520c",
+        "tests/schema_values.php": "6178892a9e5b68a1a311a09054c0795dd6235b1d12847e834319c33c7705d403"
     },
     "evidence": {
         "verification/shop-20261219/acceptance.md": "071b993732de086e30afdecf9b8129112853d2c99ba6aafe91997f245d0ce122",
@@ -65,27 +67,28 @@
         "verification/signals-20261219/review.json": "236e683224378a209ace167f22916b519bbabc0954d5331018c7889844cea025",
         "verification/formsgeo-20261219/review.json": "0854fbfbc68470c6f81849fbdd0ff61a744ebf72b0e9b2c79284dbf7192ce9f8",
         "verification/access-20261219/review.json": "d09823f248ab03a14c5ba2b4fceec14255f4484d042528bcb89fa899262a246e",
-        "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json": "d8fc169b92b3ce42d530426fde1971af81d768a6e9ee66b58031904c7df91037"
+        "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json": "d8fc169b92b3ce42d530426fde1971af81d768a6e9ee66b58031904c7df91037",
+        "verification/rechecks/6c01d6e769264fb947c0c08823a85174b3bfa451.json": "1cdcb942233d1c2604887127a83f3e77a67a441ccedf2e2fd120cc6316f4f5cf"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json",
+            "evidence": "verification/rechecks/6c01d6e769264fb947c0c08823a85174b3bfa451.json",
             "recheck_group": "verification/shop-20261219/acceptance.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json",
+            "evidence": "verification/rechecks/6c01d6e769264fb947c0c08823a85174b3bfa451.json",
             "recheck_group": "verification/shop-20261219/acceptance.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json",
+            "evidence": "verification/rechecks/6c01d6e769264fb947c0c08823a85174b3bfa451.json",
             "recheck_group": "verification/shop-20261219/review.json"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json",
+            "evidence": "verification/rechecks/6c01d6e769264fb947c0c08823a85174b3bfa451.json",
             "recheck_group": "verification/shop-20261219/review.json"
         }
     }
