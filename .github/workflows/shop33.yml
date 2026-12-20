@@ -48,6 +48,7 @@ jobs:
           php tests/navigation33.php
           php tests/cluster33.php
           php tests/shop33.php
+          php tests/schema_values.php
           php tests/eight33.php
           php tests/diagnostic_report_v272.php
           php tests/service_calculations32.php

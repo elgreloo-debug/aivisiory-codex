@@ -244,7 +244,7 @@ PHP 8.4, MySQL 8.0.46, Chromium, Firefox и WebKit с подставными о�
 
 ## Порядок и ограничения
 
-Работать автономно по AGENTS.md и [плану P0–P4](LAUNCH_PRIORITY_PLAN_RU.md), продолжая независимые разрешённые пункты. Production, публикации, платежи и реальные API выключены. Полная приёмка **0/35 сервисов, 0/349 факторов, NO_GO**. Исторический baseline:146 bounded/203 unproven; ограниченные тесты эти счётчики не повышают. [Baseline r22](../verification/acceptance-control-2026-11-10-r22/summary.json).
+Работать автономно по AGENTS.md и [плану P0–P4](LAUNCH_PRIORITY_PLAN_RU.md), продолжая независимые разрешённые пункты. Production, публикации, платежи и реальные API выключены. Полная приёмка **0/35 сервисов, 0/349 факторов, NO_GO**. Исторический baseline:146 bounded/203 unproven; ограниченные тесты эти счётчики не повышают. Baseline r22 (историческая сводка отсутствует в текущей версии).
 
 Restore-drill заблокирован подходящими maintenance-правами. Предыдущий wildcard ALL PRIVILEGES отклонён auto-review; отказ не обходить, права приложения не расширять. [Runbook](RESTORE_RUNBOOK_2026_11_06_RU.md). Данные, ключи, backup и sealed proofs сохранять.
 

@@ -5,6 +5,7 @@ use AIVisiory\Crawl\UrlReference as Url;
 use AIVisiory\ServiceWorkbench\Input;
 
 require_once __DIR__.'/PageBrief.php';
+require_once __DIR__.'/SchemaValues.php';
 require_once __DIR__.'/../Audit/SchemaAudit.php';
 require_once __DIR__.'/LocaleCluster.php';
 require_once __DIR__.'/NavigationEvidence.php';
@@ -151,7 +152,7 @@ final class PageElements {
     "$type. Звірте поля $list зі сторінкою. Виправте пропуски й помилки, повторіть перевірку."
    ][$i];
   }
-  return $profiles+[
+  return SchemaValues::texts($lang)+$profiles+[
    'name_B06'=>["Secondary phrases","Дополнительные фразы","Додаткові фрази"][$i],
    'name_B13'=>["Consecutive repeats","Повторы фразы подряд","Повтори фрази поспіль"][$i],
    'name_B11'=>["Editorial review period","Срок проверки материала","Строк перевірки матеріалу"][$i],

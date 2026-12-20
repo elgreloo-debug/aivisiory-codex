@@ -5,8 +5,9 @@ use AIVisiory\Audit\SchemaAudit;
 require_once __DIR__.'/StoreJourney.php';
 
 require_once __DIR__.'/StoreReferences.php';
+require_once __DIR__.'/SchemaValues.php';
 final class SchemaReview {
- public const VERSION='schema-review-20261219-references';
+ public const VERSION='schema-review-20261220-values';
  public const EXTRA=[
   'Service'=>['name','provider'],'WebPage'=>['name','url'],'CollectionPage'=>['name','url'],
   'ItemList'=>['itemListElement'],'ProductGroup'=>['name','hasVariant','variesBy'],
@@ -131,6 +132,9 @@ final class SchemaReview {
   $emit('A24',$count,$compared,[
    'invalid_blocks'=>$syntax['evidence']['invalid_blocks'],'invalid_type_values'=>$syntax['evidence']['invalid_type_values'],
    'bad_profiles'=>$bad,'label_conflicts'=>$miss,'unprofiled_types'=>count($unknown)]);
+  SchemaValues::review($groups,$syntax,$checks,static function($id,$errors,$count,$more=[])use(&$out,$emit){
+   $emit($id,$errors,$count,$more+($out[$id]['evidence']??[]));
+  });
   if(isset($r["store"])||isset($groups["Product"])||isset($groups["ProductGroup"])||isset($groups["Offer"]))self::store($xp,$valid?$groups:[],$body,$r,$emit,$url);
  }
  private static function price(mixed $p):bool {
