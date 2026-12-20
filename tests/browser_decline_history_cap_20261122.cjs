@@ -86,9 +86,16 @@ let browser,ws,result;const browserErrors=[];let checks=0;function check(ok,labe
    await evaluate("document.getElementById('service-form').requestSubmit()");await new Promise(r=>setTimeout(r,100));check((await state()).posts===before,'oversized '+format+' never posts '+lang+' '+content);
    await putFile(365,format,content);s=await state();check(s.valid&&s.posts===before,'365-point '+format+' loads without auto analysis '+lang+' '+content);
    if(format==='json')check(await evaluate("JSON.parse(document.getElementById('service-data').value)._source_context.property")===property,'Unicode source context preserved in imported editor '+lang+' '+content);
-   if(content&&format==='csv')await setData(dataFor(365,true));
+   // CSV carries the series only. Replacing the JSON editor to add the
+   // missing content context is an explicit manual edit, not a file import.
+   const editedCsv=content&&format==='csv';
+   if(editedCsv){
+    assert.deepEqual(await evaluate("JSON.parse(document.getElementById('service-data').value).history"),history(365));
+    await setData(dataFor(365,true));
+    check(await evaluate("document.getElementById('service-data-file').files.length===0"),'edited CSV no longer claims a selected file '+lang);
+   }
    await evaluate("document.getElementById('service-form').requestSubmit()");await until(async()=>{const x=await state();return x.posts===before+1&&x.wire.at(-1).status!==null;});await ready();s=await state();
-   check(s.wire.at(-1).status===201&&s.wire.at(-1).count===365&&s.wire.at(-1).points===365&&s.wire.at(-1).source==='USER_IMPORTED','365-point '+format+' actual save201 and preserved count '+lang+' '+content);
+   check(s.wire.at(-1).status===201&&s.wire.at(-1).count===365&&s.wire.at(-1).points===365&&s.wire.at(-1).source===(editedCsv?'USER_SUPPLIED_DATA':'USER_IMPORTED'),'365-point '+format+' actual save201 and preserved count '+lang+' '+content);
    check(s.wire.at(-1).alerts===1&&s.wire.at(-1).advice===((format==='json'||content)&&quality.suppressed?0:1),'quality truth table and context-free CSV retain literal advice count '+lang+' '+content+' '+format);
    if(format==='json')check(s.wire.at(-1).quality?.recommendations_suppressed===quality.suppressed&&s.wire.at(-1).quality?.declared_contexts?.dataset?.sampled===quality.sampled&&s.wire.at(-1).quality?.declared_contexts?.dataset?.complete===quality.complete&&JSON.stringify(s.wire.at(-1).quality?.reasons?.map(r=>r.code))===JSON.stringify(quality.reasons),'imported quality flags and exact reasons retained through actual save '+lang+' '+content);
    if(format==='json')check(s.wire.at(-1).property===property,'valid UTF-8 BOM and Unicode source property preserved through real save '+lang+' '+content);

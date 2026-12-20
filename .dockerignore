@@ -5,3 +5,14 @@
 **/__pycache__
 **/*.pyc
 deliverables
+**/.env
+**/.env.*
+**/*.local.env
+**/client_secret*.json
+**/service-account*.json
+**/service_account*.json
+**/*.pem
+**/*.p12
+**/*.pfx
+**/*.key
+AIVisiory*.zip

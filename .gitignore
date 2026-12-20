@@ -6,3 +6,13 @@ __pycache__/
 
 # Google OAuth web client downloads
 client_secret*.json
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+**/service-account*.json
+**/service_account*.json
+/AIVisiory*.zip
+/deliverables/

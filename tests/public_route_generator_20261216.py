@@ -65,6 +65,7 @@ class ActualGenerator(unittest.TestCase):
         self.registry=copy.deepcopy(REGISTRY)
         for row in self.registry["routes"]:
             target=self.root/row["script"];target.parent.mkdir(parents=True,exist_ok=True);target.touch()
+        shutil.copyfile(GENERATOR.parents[1]/".htaccess",self.root/".htaccess")
         self.target=self.root/"public/.htaccess"
         self.target.write_text(ACTUAL)
     def invoke(self,*args):
@@ -74,6 +75,12 @@ class ActualGenerator(unittest.TestCase):
         result=self.invoke("--check")
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertEqual(self.target.read_text(),ACTUAL)
+        root_file=self.root/".htaccess"
+        root_file.write_text("drift")
+        self.assertNotEqual(self.invoke("--check").returncode,0)
+        self.assertEqual(root_file.read_text(),"drift")
+        self.assertEqual(self.invoke().returncode,0)
+        self.assertEqual(root_file.read_text(),(GENERATOR.parents[1]/".htaccess").read_text())
         self.target.write_text("drift")
         self.assertNotEqual(self.invoke("--check").returncode,0)
         self.assertEqual(self.target.read_text(),"drift")

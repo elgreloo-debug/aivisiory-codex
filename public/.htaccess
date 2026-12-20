@@ -3,13 +3,11 @@ Options -Indexes -MultiViews
 DirectoryIndex router.php
 RewriteEngine On
 RewriteBase /aivisiory/
-RewriteRule ^$ router.php [END,QSA]
-# No direct access to PHP handlers; clean URLs internally dispatch to them.
 RewriteRule (^|/)\. - [F,END]
 RewriteRule ^robots\.txt$ site_sitemap.php [END]
 RewriteRule ^sitemap\.xml$ site_sitemap.php [END]
 RewriteRule ^blog-sitemap\.xml/?$ blog_sitemap.php [END,NC]
-RewriteRule \.(?:env|ini|log|sql|sqlite|db|bak|md|json|ya?ml|xml|lock|csv|txt|zip|phar|phtml|phps)$ - [F,END,NC]
+RewriteRule \.(?:env|ini|log|sql|sqlite|db|bak|backup|old|orig|inc|md|json|ya?ml|xml|lock|csv|txt|zip|tar|gz|phar|phtml|phps|sh|bat|ps1|py)$ - [F,END,NC]
 RewriteRule ^account\-security/?$ account_security.php [END,NC]
 RewriteRule ^account/admin/?$ admin.php [END,NC]
 RewriteRule ^action\-progress/?$ action_progress.php [END,NC]
@@ -102,6 +100,5 @@ RewriteRule ^api/large\-datasets/?$ api/large_datasets.php [END,NC]
 RewriteRule ^large\-datasets/?$ large_datasets.php [END,NC]
 RewriteRule ^admin/groq\-review/?$ platform-admin/groq_review.php [END,NC]
 RewriteRule \.php$ - [F,END,NC]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^assets/(.+\.(?:css|js|svg|png|jpe?g|webp|gif|ico|woff2?))$ - [END,NC]
 RewriteRule ^ router.php [END,QSA]

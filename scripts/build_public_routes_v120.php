@@ -24,11 +24,33 @@ foreach($data['routes'] as $route){
  elseif(str_contains($path,'{dataset}'))$pattern=str_replace('\\{dataset\\}','([a-z0-9_-]+)',$pattern);
  $rules[]='RewriteRule ^'.$pattern.'/?$ '.substr($script,7).' [END,NC]';
 }
-$contents="# Generated from config/app_clean_routes_v119.json. Do not edit route rules by hand.\nOptions -Indexes -MultiViews\nDirectoryIndex router.php\nRewriteEngine On\nRewriteBase /aivisiory/\nRewriteRule ^$ router.php [END,QSA]\n# No direct access to PHP handlers; clean URLs internally dispatch to them.\nRewriteRule (^|/)\\. - [F,END]\n".($publicXml?implode("\n",$publicXml)."\n":'')."RewriteRule \\.(?:env|ini|log|sql|sqlite|db|bak|md|json|ya?ml|xml|lock|csv|txt|zip|phar|phtml|phps)$ - [F,END,NC]\n".implode("\n",$rules)."\nRewriteRule \\.php$ - [F,END,NC]\nRewriteCond %{REQUEST_FILENAME} !-f\nRewriteCond %{REQUEST_FILENAME} !-d\nRewriteRule ^ router.php [END,QSA]\n";
-$target=$root.'/public/.htaccess';
-if($check){
- if(file_get_contents($target)!==$contents){fwrite(STDERR,"PUBLIC_ROUTES_DRIFT\n");exit(1);}
- echo 'Verified '.count($seen)." public DocumentRoot routes\n";exit(0);
+// Both supported mounts use the same approved handlers. END prevents a second
+// rewrite pass from mistaking an internal dispatch for a direct PHP request.
+function apacheRules(array $publicXml,array $rules,bool $projectRoot):string {
+ $prefix=$projectRoot?'public/':'';
+ $header="# Generated from config/app_clean_routes_v119.json. Do not edit route rules by hand.\nOptions -Indexes -MultiViews\nDirectoryIndex {$prefix}router.php\nRewriteEngine On\nRewriteBase /aivisiory/\n";
+ $deny=$projectRoot?'RewriteRule ^(?:\.git|\.svn|config|content|docs|sql|src|tests|vendor|node_modules|storage|private|backups|tmp|logs|migrations|scripts|verification|infra|audit|resources|tools|public)(?:/|$) - [F,END,NC]'."\n":'';
+ if($projectRoot){
+  $dispatch=static function(string $rule):string {
+   [$directive,$pattern,$target,$flags]=explode(' ',$rule);
+   return "$directive $pattern public/$target $flags";
+  };
+  $publicXml=array_map($dispatch,$publicXml);
+  $rules=array_map($dispatch,$rules);
+ }
+ return $header.$deny.'RewriteRule (^|/)\. - [F,END]'."\n"
+  .implode("\n",$publicXml)."\n"
+  .'RewriteRule \.(?:env|ini|log|sql|sqlite|db|bak|backup|old|orig|inc|md|json|ya?ml|xml|lock|csv|txt|zip|tar|gz|phar|phtml|phps|sh|bat|ps1|py)$ - [F,END,NC]'."\n"
+  .implode("\n",$rules)."\n"
+  .($projectRoot?'RewriteRule \.(?:php|html?|cgi|pl|asp|aspx)$ - [F,END,NC]':'RewriteRule \.php$ - [F,END,NC]')."\n"
+  .'RewriteRule ^assets/(.+\.(?:css|js|svg|png|jpe?g|webp|gif|ico|woff2?))$ '.($projectRoot?'public/assets/$1':'-').' [END,NC]'."\n"
+  ."RewriteRule ^ {$prefix}router.php [END,QSA]\n";
 }
-if(file_put_contents($target,$contents)!==strlen($contents))throw new RuntimeException('ROUTE_WRITE_FAILED');
-echo 'Generated '.count($seen)." public DocumentRoot routes\n";
+foreach(['public/.htaccess'=>false,'.htaccess'=>true] as $file=>$projectRoot){
+ $contents=apacheRules($publicXml,$rules,$projectRoot);
+ $target=$root.'/'.$file;
+ if($check){
+  if(file_get_contents($target)!==$contents){fwrite(STDERR,"PUBLIC_ROUTES_DRIFT $file\n");exit(1);}
+ }elseif(file_put_contents($target,$contents)!==strlen($contents))throw new RuntimeException('ROUTE_WRITE_FAILED');
+}
+echo ($check?'Verified ':'Generated ').count($seen)." routes for both Apache mounts\n";

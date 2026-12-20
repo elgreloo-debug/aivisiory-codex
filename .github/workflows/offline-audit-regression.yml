@@ -24,10 +24,16 @@ jobs:
           php-version: '8.3'
           extensions: mbstring, dom, xml, pdo_mysql
           coverage: none
-      - name: Install offline PDF text utility
+      - name: Install PDF and Apache test tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq poppler-utils
+          sudo apt-get install -y -qq poppler-utils apache2-bin
+      - name: Check both Apache mounts and source archive isolation
+        run: |
+          php scripts/build_public_routes_v120.php --check
+          python3 tests/public_route_generator_20261216.py
+          python3 tests/apache_mounts.py
+          python3 tests/test_release_handoff.py
       - name: Verify PHP environment
         run: |
           php -v
