@@ -23,6 +23,7 @@ jobs:
           mkdir -p "$root/catalog" "$root/extra"
           php tests/pdf_tail32.php
           php tests/schema_value_reports.php
+          php tests/comparison_checks.php
           php tests/pdf_catalog_order.php "$root/catalog"
           php tests/pdf_other_modes.php "$root/extra"
           php tests/pdf_visible_words.php "$root/catalog" > "$root/catalog.txt"

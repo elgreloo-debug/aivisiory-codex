@@ -6,10 +6,11 @@ use AIVisiory\Crawl\{RobotsPolicy,UrlReference as Url};
 require_once __DIR__.'/../Crawl/RobotsPolicy.php';
 require_once __DIR__.'/RobotsMetaPolicy.php';
 require_once __DIR__.'/CaptureSignals.php';
+require_once __DIR__.'/ComparisonChecks.php';
 
 /** Compare bounded observations. Never execute client HTML or fetch a URL here. */
 final class PageCapture {
- public const VERSION='page-capture-signals-20261219';
+ public const VERSION='page-capture-timing-20261220';
  private static function check(bool $ok):void {
   if(!$ok)throw new \InvalidArgumentException('INVALID_HTML_INPUT');
  }
@@ -137,20 +138,29 @@ final class PageCapture {
   if(array_key_exists('observations',$capture)){
    $series=$capture['observations'];
    self::check(is_array($series)&&array_is_list($series)&&count($series)<=100);
+   $timings=['lab'=>[],'field'=>[]];
    $previous=null;$last=null;$changes=$errors=$timeouts=$denials=0;
    foreach($series as $row){
-    self::check(is_array($row)&&!array_diff(array_keys($row),['url','at','status'])&&($row['url']??null)===$url&&is_string($row['at']??null)&&preg_match('~^[1-9][0-9]{3}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$~D',$row['at']));
+    self::check(is_array($row)&&!array_diff(array_keys($row),['url','at','status','sample_kind','response_ms'])&&($row['url']??null)===$url&&is_string($row['at']??null)&&preg_match('~^[1-9][0-9]{3}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$~D',$row['at']));
     $at=$row['at'];
     $date=\DateTimeImmutable::createFromFormat('!Y-m-d\TH:i:s\Z',$at,new \DateTimeZone('UTC'));
     self::check($date&&$date->format('Y-m-d\TH:i:s\Z')===$at&&($previous===null||$previous<$at));
     $code=$row['status']??null;
     self::check($code==='timeout'||(is_int($code)&&$code>=200&&$code<=599));
+    if(array_key_exists('response_ms',$row)||array_key_exists('sample_kind',$row)){
+     $kind=$row['sample_kind']??null;
+     $ms=$row['response_ms']??null;
+     self::check($code!=='timeout'&&in_array($kind,['lab','field'],true)
+      &&(is_int($ms)||is_float($ms))&&is_finite($ms)&&$ms>=0);
+     $timings[$kind][]=$ms;
+    }
     if($last!==null&&$code!==$last)$changes++;
     if($code==='timeout')$timeouts++;
     elseif($code>=500||in_array($code,[408,429],true))$errors++;
     if($code!=='timeout'&&$code>=400)$denials++;
     $last=$code;$previous=$at;
    }
+   if($timings['lab']||$timings['field'])$out[]=ComparisonChecks::timing($timings,$basis['capture_sha256'],$lang);
    $n=count($series);
    $facts=['request_samples'=>$n,'request_timeouts'=>$timeouts];
    // Supplied GETs using a Googlebot user agent do not establish crawler identity.
