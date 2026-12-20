@@ -18,10 +18,19 @@ try {
     $code=$_GET['code']??null;
     if(!is_string($code)||strlen($code)>4096||$code==='')throw new RuntimeException('OAUTH_CODE_INVALID');
     $db=Db::connect();
-    if(!ProjectRepository::activeProject($db,$id['tenant_id'],$id['user_id'],$pending['project']))throw new RuntimeException('FORBIDDEN');
+    $new=($pending['new_project']??false) && $pending['project']===0;
+    if($new){
+        require_once __DIR__.'/../src/Google/GoogleProject.php';
+        \AIVisiory\Google\GoogleProject::authorize($db,$id['tenant_id'],$id['user_id']);
+    }elseif(!ProjectRepository::activeProject($db,$id['tenant_id'],$id['user_id'],$pending['project']))throw new RuntimeException('FORBIDDEN');
     $tokens=GoogleOAuth::exchange($code,$pending['verifier']);
     GoogleOAuth::validateTokens($tokens,$pending['source']);
     $googleIdentity=GoogleOAuth::identity($tokens['access_token']);
+    if($new){
+        \AIVisiory\Google\GoogleProject::stage($_SESSION,$id['tenant_id'],$id['user_id'],$tokens,$googleIdentity);
+        header('Location: /aivisiory/google-resources?new_project=1&lang='.rawurlencode($lang),true,303);
+        exit;
+    }
     $connection=GoogleConnections::save($db,$id['tenant_id'],$id['user_id'],$pending['project'],$tokens,$googleIdentity,$pending['source']);
     $choiceKey=bin2hex(random_bytes(16));
     $_SESSION['google_discovery'][$pending['source']]=[
@@ -34,6 +43,15 @@ try {
     error_log('Google callback: '.get_class($e));
     http_response_code(403);
     $msg=\AIVisiory\Google\GoogleReadFailure::guidance($e->getMessage(),$lang,'');
+    if(isset($pending) && !empty($pending['new_project'])){
+        $msg=$msg?:match($lang){
+            'ru'=>'Google не подключён. Разрешите чтение данных обоих сервисов.',
+            'uk'=>'Google не підключено. Дозвольте читання даних обох сервісів.',
+            default=>'Google was not connected. Allow read access to both services.',
+        };
+        echo '<meta charset="utf-8"><p>'.htmlspecialchars($msg,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8').'</p><a href="/aivisiory/google-resources?new_project=1&amp;lang='.rawurlencode($lang).'">AIVisiory · GSC + GA4</a>';
+        exit;
+    }
     if($msg!==''){echo htmlspecialchars($msg,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');exit;}
     echo match($lang){
         'ru'=>'Google не подключён. Повторите попытку из личного кабинета.',

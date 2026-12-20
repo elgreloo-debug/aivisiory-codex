@@ -40,6 +40,8 @@ final class GoogleReadFailure
     public static function guidance(string $reason,string $lang,string $fallback): string
     {
         $text=match ($reason) {
+            'OAUTH_DENIED'=>['Google access was declined. No resources were linked.','Доступ в Google не предоставлен. Ресурсы не привязаны.','Доступ у Google не надано. Ресурси не підключено.'],
+            'OAUTH_STATE_INVALID'=>['Session expired or different browser. Start again in the original tab.','Сеанс истёк или сменился браузер. Начните подключение заново в исходной вкладке.','Сеанс завершився або змінився браузер. Почніть підключення знову в початковій вкладці.'],
             'GOOGLE_QUOTA'=>['Google request limit reached. Try again later.','Достигнут лимит запросов Google. Повторите позже.','Досягнуто ліміту запитів Google. Спробуйте пізніше.'],
             'RESOURCE_LIST_EXPIRED'=>['Request the resource list again.','Запросите список ресурсов заново.','Запитайте список ресурсів ще раз.'],
             'RESOURCE_NOT_ACCESSIBLE','GOOGLE_RESOURCE_DENIED'=>['Check access to the resource and the enabled APIs.','Проверьте права на ресурс и включённые API.','Перевірте права на ресурс і ввімкнені API.'],

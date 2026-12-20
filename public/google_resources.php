@@ -71,6 +71,11 @@ try {
     SessionGuard::touch();
     $identity = Security::requireIdentity($_SESSION);
     $requestMethod = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+    if(($_GET['new_project']??'')==='1'){
+        if(!$enabled){http_response_code(503);exit($e($t['paused']));}
+        require __DIR__.'/../src/Google/new_project.php';
+        exit;
+    }
     $project = filter_var($requestMethod === 'POST' ? ($_POST['project_id'] ?? null) : ($_GET['project_id'] ?? null), FILTER_VALIDATE_INT, ['options'=>['min_range'=>1]]);
     if (!$project) throw new RuntimeException('FORBIDDEN');
     $db = Db::connect();

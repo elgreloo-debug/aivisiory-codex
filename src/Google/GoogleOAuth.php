@@ -56,7 +56,7 @@ final class GoogleOAuth {
   unset($session['google_oauth_pending'][$state]);
   if(empty($session['google_oauth_pending']))unset($session['google_oauth_pending']);
   if(!is_array($p)||!in_array($p['source']??'', ['GSC','GA4','BOTH'],true))throw new \RuntimeException('OAUTH_STATE_INVALID');
-  if(!is_array($p)||!is_string($p['state']??null)||!hash_equals($p['state'],$state)||($p['tenant']??null)!==$tenant||($p['user']??null)!==$user||!is_int($p['created']??null)||time()-$p['created']>600||time()<$p['created']||!is_string($p['verifier']??null)||!preg_match('/^[A-Za-z0-9_-]{43,128}$/D',$p['verifier'])||!is_int($p['project']??null)||$p['project']<1)throw new \RuntimeException('OAUTH_STATE_INVALID');
+  if(!is_array($p)||!is_string($p['state']??null)||!hash_equals($p['state'],$state)||($p['tenant']??null)!==$tenant||($p['user']??null)!==$user||!is_int($p['created']??null)||time()-$p['created']>600||time()<$p['created']||!is_string($p['verifier']??null)||!preg_match('/^[A-Za-z0-9_-]{43,128}$/D',$p['verifier'])||!is_int($p['project']??null)||($p['project']<1 && !($p['project']===0 && ($p['new_project']??false)===true && $p['source']==='BOTH')))throw new \RuntimeException('OAUTH_STATE_INVALID');
   return $p;
  }
  public static function base64url(string $bytes):string{return rtrim(strtr(base64_encode($bytes),'+/','-_'),'=');}

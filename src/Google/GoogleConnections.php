@@ -23,6 +23,18 @@ final class GoogleConnections {
   if(!ProjectRepository::activeProject($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
   GoogleOAuth::validateTokens($tokens,$source);
   $db->beginTransaction();try {
+   $connection=self::insertGrant($db,$tenant,$user,$project,$tokens,$identity,$source);
+   $db->commit();
+   return $connection;
+  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
+ }
+ public static function saveNewProject(\PDO $db,int $tenant,int $user,int $project,array $tokens,array $identity,array $matches):void {
+  if(!$db->inTransaction())throw new \RuntimeException('TRANSACTION_REQUIRED');
+  GoogleOAuth::validateTokens($tokens,'BOTH');
+  $connection=self::insertGrant($db,$tenant,$user,$project,$tokens,$identity,'BOTH');
+  self::insertSelections($db,$tenant,$user,$project,$connection,$matches);
+ }
+ private static function insertGrant(\PDO $db,int $tenant,int $user,int $project,array $tokens,array $identity,string $source):int {
    Security::lockProjectAccess($db,$tenant,$user,$project,true);
    $q=$db->prepare('SELECT id,refresh_token_enc FROM google_connections WHERE tenant_id=? AND project_id=? AND user_id=? AND google_subject=? AND consent_source=? FOR UPDATE');$q->execute([$tenant,$project,$user,$identity['sub'],$source]);$existing=$q->fetch();
    $refresh=isset($tokens['refresh_token'])&&is_string($tokens['refresh_token'])&&$tokens['refresh_token']!==''?GoogleOAuth::encrypt($tokens['refresh_token']):($existing['refresh_token_enc']??null);
@@ -30,10 +42,7 @@ final class GoogleConnections {
    $args=[$user,(string)($identity['email']??''),GoogleOAuth::encrypt($tokens['access_token']),$refresh,gmdate('Y-m-d H:i:s',time()+max(1,$tokens['expires_in'])),implode(' ',GoogleOAuth::scopes($source))];
    if($existing){$q=$db->prepare('UPDATE google_connections SET user_id=?,google_email=?,access_token_enc=?,refresh_token_enc=?,expires_at=?,scopes=?,disconnected_at=NULL WHERE id=? AND tenant_id=? AND project_id=?');$q->execute([...$args,$existing['id'],$tenant,$project]);}
    else {$q=$db->prepare('INSERT INTO google_connections(tenant_id,project_id,user_id,google_subject,google_email,access_token_enc,refresh_token_enc,expires_at,scopes,consent_source) VALUES(?,?,?,?,?,?,?,?,?,?)');$q->execute([$tenant,$project,$user,$identity['sub'],$args[1],$args[2],$args[3],$args[4],$args[5],$source]);}
-   $connection=(int)($existing['id']??$db->lastInsertId());
-   $db->commit();
-   return $connection;
-  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
+   return (int)($existing['id']??$db->lastInsertId());
  }
  public static function list(\PDO $db,int $tenant,int $user,int $project):array {
   if(!Security::projectAccess($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
@@ -153,6 +162,11 @@ final class GoogleConnections {
  private static function storeSelections(\PDO $db,int $tenant,int $user,int $project,int $connection,array $matches):void {
   $db->beginTransaction();
   try {
+   self::insertSelections($db,$tenant,$user,$project,$connection,$matches);
+   $db->commit();
+  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
+ }
+ private static function insertSelections(\PDO $db,int $tenant,int $user,int $project,int $connection,array $matches):void {
    Security::lockProjectAccess($db,$tenant,$user,$project,true);
    $q=$db->prepare('SELECT id FROM google_connections WHERE id=? AND tenant_id=? AND project_id=? AND user_id=? AND disconnected_at IS NULL FOR UPDATE');
    $q->execute([$connection,$tenant,$project,$user]);
@@ -162,8 +176,6 @@ final class GoogleConnections {
     self::assertCurrent($db,$tenant,$user,$project,$connection,$type);
     $q->execute([$tenant,$project,$user,$connection,$type,$match['id'],mb_substr($match['name'],0,512,'UTF-8')]);
    }
-   $db->commit();
-  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
  }
  public static function disconnect(\PDO $db,int $tenant,int $user,int $project,int $connection):void {
   if(!Security::projectAccess($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');

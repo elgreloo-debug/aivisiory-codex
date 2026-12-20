@@ -4,12 +4,35 @@ use AIVisiory\Google\{GoogleOAuth,ResourceChoice,LocalGoogleRead};
 require_once __DIR__.'/../src/Google/GoogleOAuth.php';
 require_once __DIR__.'/../src/Google/ResourceChoice.php';
 
+require_once __DIR__.'/../src/Google/GoogleProject.php';
+use AIVisiory\Google\GoogleProject;
 function choiceCheck(bool $value,string $label):void {
     if(!$value)throw new RuntimeException($label);
 }
 if(PHP_SAPI==='cli-server'){
     if(getenv('AIVISIORY_GOOGLE_CLIENT_ID')!=='fixture-only')exit;
     if(!LocalGoogleRead::enabled()){echo 'disabled';exit;}
+    $state=[];
+    $grant=['access_token'=>'dummy-access-token','refresh_token'=>'dummy-refresh-token','expires_in'=>3600];
+    foreach(['GSC','GA4'] as $only){
+        try{
+            GoogleProject::stage($state,1,1,$grant+['scope'=>implode(' ',GoogleOAuth::scopes($only))],[]);
+            throw new LogicException('Partial grant');
+        }catch(RuntimeException $e){choiceCheck($e->getMessage()==='GOOGLE_SCOPE_MISSING','Partial consent');}
+        choiceCheck(!$state,'Unexpected draft');
+    }
+    $grant['scope']=implode(' ',GoogleOAuth::scopes('BOTH'));
+    GoogleProject::stage($state,1,1,$grant,['sub'=>'12345']);
+    choiceCheck(!str_contains(serialize($state),'dummy-'),'Draft encryption');
+    choiceCheck(GoogleProject::grant($state,1,1)[0]['access_token']===$grant['access_token'],'Grant');
+    foreach([[1,2,0],[2,1,0],[1,1,301]] as [$tenant,$user,$age]){
+        $copy=$state;
+        $copy['google_new_project']['created']-=$age;
+        try{GoogleProject::grant($copy,$tenant,$user);throw new LogicException('Draft scope');}
+        catch(RuntimeException $e){choiceCheck(!$copy && $e->getMessage()==='RESOURCE_LIST_EXPIRED','Draft isolation');}
+    }
+    foreach(['sc-domain:site.example','https://site.example/path/'] as $site)
+        choiceCheck(GoogleProject::hostname($site)==='site.example','Project from GSC');
     $state=[];
     foreach(['GSC','GA4'] as $type){
         $url=GoogleOAuth::begin($state,1,1,1,$type);

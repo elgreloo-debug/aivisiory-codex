@@ -16,6 +16,13 @@ final class GoogleAnalyticsService
         private readonly int $connection
     ) {}
 
+    public static function discover(string $token):array
+    {
+        $read=static fn(string $url):array=>GoogleOAuth::request($url,null,$token);
+        return ['GSC'=>self::sites($read('https://www.googleapis.com/webmasters/v3/sites')),
+                'GA4'=>self::properties($read)];
+    }
+
     public function getSearchConsoleSites(): array
     {
         return self::sites($this->get('GSC','https://www.googleapis.com/webmasters/v3/sites'));
