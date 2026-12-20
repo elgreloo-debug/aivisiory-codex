@@ -1,19 +1,20 @@
 {
     "object": "factor/A08",
-    "reviewer": "Codex technical review of A08, A09, A26 after dashboard domain selection",
-    "sha": "bb17fd2d60b87940492ff3a792fa7667a655ccae",
+    "reviewer": "Codex technical review of affected sources and targeted regression tests",
+    "sha": "2e71f72b22a1706a4503d49c5bdd7c2847b47385",
     "ci": {
-        "sha": "bb17fd2d60b87940492ff3a792fa7667a655ccae",
+        "sha": "2e71f72b22a1706a4503d49c5bdd7c2847b47385",
         "status": "PASS",
-        "evidence": "verification/rechecks/bb17fd2d60b87940492ff3a792fa7667a655ccae.json"
+        "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json"
     },
     "sources": {
-        "src/Dashboard/DashboardView.php": "d38aa1da97f7c37157e66a0af0b94818d4ac10b95a3bda2a4bb88e694013cb3d",
+        "src/Dashboard/DashboardView.php": "6c19b5ed7792a451b288b5efb3e49f015dd96bacfb84c1468dd83888bfd67dfa",
+        "config/data_lifecycle_policy.json": "7baeedc31c5e4b80ab73d6d4d78369c7a865348cefb6e8c7f706cd6579bb17c8",
+        "public/analysis_workspace.php": "00574caaf477d2333bd820d7e80dc71a699b9177e72b6761fa2a2b22fa4529f5",
+        "tests/integration/data_lifecycle.php": "d94086dbe910dcf536410a050e28fcbc954fd30a9ddc3aeb93e4e224f2640d1a",
         ".github/workflows/decline-pdf.yml": "8ba58d4e3841ba3cfda6f9227c72ab68a465d182cd08a2e88b31bb311a52f7b4",
         ".github/workflows/decline-workspace.yml": "7d86586e18f6a8f1df4a4d43d3bd7e6e96319e081eb3a362734966e4c75a68cb",
-        "config/data_lifecycle_policy.json": "c213a286840901af069b7230061e6aa76cd1519394a194632bb2c83b86d272e9",
         "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
-        "public/analysis_workspace.php": "568877f42ebdac720561e19649f04f94d534ad9726a2083be21eca429ba0c464",
         "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
         "public/assets/js/service-workbench.js": "b4d5048576dfe9b9d306c00be0b12ad8ab1f29e45f0dad358cafd84351027358",
         "public/assets/js/session-tabs.js": "7e9091924f77dc1467e6c99a0721b43cbfa6bacd13915610ab4fd9d6f1bcb6c5",
@@ -49,7 +50,6 @@
         "src/Services/OfflineJobQueue.php": "0dddec60c6a13bc5d260fb485abd58fb27fefa99e4199876107ca6ac559bf6f9",
         "src/Services/OfflineJobResultStore.php": "d0ddf338ea2095de259d7de187e0914e60edffb92866bfbe3332400a61c4b15a",
         "tests/backlink_pdf_order.php": "716c3187b0fa3264d31daf7fd7203ac5752c29eef363391f441e089a84ac037e",
-        "tests/integration/data_lifecycle.php": "96c1400b739ae5c6f4c02158ab15596bead89a0fa08074629cec8e9a1158c4ab",
         "tests/integration/generic_job_revocation_20261117.php": "066087c600e8997f51fe49b681c78b463532411a31ef8c0ebc92f005fab29374",
         "tests/integration/iphone15.cjs": "9bebd45cf654c078fedbfd7678963adfb48508505eab598da007c5d9efd02dfd",
         "tests/integration/linked_report_revocation_20261117.php": "ebabb723b23fb4ad697c4334ca2cf60d52c8079b3eef522209bb443afda233f2",
@@ -96,27 +96,28 @@
         "verification/signals-20261219/review.json": "236e683224378a209ace167f22916b519bbabc0954d5331018c7889844cea025",
         "verification/formsgeo-20261219/review.json": "0854fbfbc68470c6f81849fbdd0ff61a744ebf72b0e9b2c79284dbf7192ce9f8",
         "verification/access-20261219/review.json": "d09823f248ab03a14c5ba2b4fceec14255f4484d042528bcb89fa899262a246e",
-        "verification/rechecks/bb17fd2d60b87940492ff3a792fa7667a655ccae.json": "f54d12090b7b5029def857021cc17167d9cc4f368041b561dc5eda2c2dfc161a"
+        "verification/rechecks/bb17fd2d60b87940492ff3a792fa7667a655ccae.json": "f54d12090b7b5029def857021cc17167d9cc4f368041b561dc5eda2c2dfc161a",
+        "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json": "d8fc169b92b3ce42d530426fde1971af81d768a6e9ee66b58031904c7df91037"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/bb17fd2d60b87940492ff3a792fa7667a655ccae.json",
+            "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json",
             "recheck_group": "verification/p0-20261218/acceptance.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/bb17fd2d60b87940492ff3a792fa7667a655ccae.json",
+            "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json",
             "recheck_group": "verification/p0-20261218/acceptance.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/bb17fd2d60b87940492ff3a792fa7667a655ccae.json",
+            "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json",
             "recheck_group": "verification/p0-20261218/review.json"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/bb17fd2d60b87940492ff3a792fa7667a655ccae.json",
+            "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json",
             "recheck_group": "verification/p0-20261218/review.json"
         }
     }

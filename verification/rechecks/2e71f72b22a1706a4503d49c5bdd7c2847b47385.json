@@ -1,0 +1,2196 @@
+{
+    "target": "2e71f72b22a1706a4503d49c5bdd7c2847b47385",
+    "affected": {
+        "factor": 152,
+        "service": 2,
+        "gates": 621
+    },
+    "changed_sources": {
+        "config/data_lifecycle_policy.json": 3,
+        "public/analysis_workspace.php": 153,
+        "public/assets/js/analysis-workspace.js": 3,
+        "public/seo_action_workspace.php": 1,
+        "src/Dashboard/DashboardView.php": 3,
+        "src/Services/OfflineServiceGateway.php": 1,
+        "tests/decline_source_fixture.py": 2,
+        "tests/integration/data_lifecycle.php": 3
+    },
+    "objects_by_source": {
+        "config/data_lifecycle_policy.json": [
+            "factor/A08",
+            "factor/A09",
+            "factor/A26"
+        ],
+        "public/analysis_workspace.php": [
+            "factor/A02",
+            "factor/A04",
+            "factor/A08",
+            "factor/A09",
+            "factor/A10",
+            "factor/A12",
+            "factor/A13",
+            "factor/A14",
+            "factor/A15",
+            "factor/A16",
+            "factor/A17",
+            "factor/A18",
+            "factor/A19",
+            "factor/A20",
+            "factor/A21",
+            "factor/A22",
+            "factor/A24",
+            "factor/A25",
+            "factor/A26",
+            "factor/A29",
+            "factor/A30",
+            "factor/A31",
+            "factor/A34",
+            "factor/A35",
+            "factor/B05",
+            "factor/B06",
+            "factor/B10",
+            "factor/B11",
+            "factor/B12",
+            "factor/B13",
+            "factor/B14",
+            "factor/B15",
+            "factor/B16",
+            "factor/B17",
+            "factor/B19",
+            "factor/B20",
+            "factor/B22",
+            "factor/B25",
+            "factor/B26",
+            "factor/C07",
+            "factor/C08",
+            "factor/C09",
+            "factor/C11",
+            "factor/C12",
+            "factor/C13",
+            "factor/C15",
+            "factor/C16",
+            "factor/C19",
+            "factor/C20",
+            "factor/D06",
+            "factor/D07",
+            "factor/D08",
+            "factor/D09",
+            "factor/D12",
+            "factor/D18",
+            "factor/E02",
+            "factor/E03",
+            "factor/E04",
+            "factor/E05",
+            "factor/E06",
+            "factor/E07",
+            "factor/E08",
+            "factor/E09",
+            "factor/E10",
+            "factor/E11",
+            "factor/E12",
+            "factor/E13",
+            "factor/E14",
+            "factor/E15",
+            "factor/E16",
+            "factor/E17",
+            "factor/F01",
+            "factor/F02",
+            "factor/F03",
+            "factor/F04",
+            "factor/F05",
+            "factor/F06",
+            "factor/F07",
+            "factor/F08",
+            "factor/F09",
+            "factor/F10",
+            "factor/F11",
+            "factor/F12",
+            "factor/F13",
+            "factor/F14",
+            "factor/F15",
+            "factor/G01",
+            "factor/G09",
+            "factor/G14",
+            "factor/G15",
+            "factor/G16",
+            "factor/G18",
+            "factor/G20",
+            "factor/G21",
+            "factor/G27",
+            "factor/H02",
+            "factor/H05",
+            "factor/H10",
+            "factor/H11",
+            "factor/H16",
+            "factor/H18",
+            "factor/I01",
+            "factor/I02",
+            "factor/I03",
+            "factor/I04",
+            "factor/I05",
+            "factor/I06",
+            "factor/I07",
+            "factor/J15",
+            "factor/J18",
+            "factor/L01",
+            "factor/L02",
+            "factor/L03",
+            "factor/L04",
+            "factor/L05",
+            "factor/L06",
+            "factor/L07",
+            "factor/L08",
+            "factor/L09",
+            "factor/L10",
+            "factor/L11",
+            "factor/L12",
+            "factor/L13",
+            "factor/L14",
+            "factor/L15",
+            "factor/M01",
+            "factor/M02",
+            "factor/M03",
+            "factor/M04",
+            "factor/M05",
+            "factor/M06",
+            "factor/M07",
+            "factor/M08",
+            "factor/M09",
+            "factor/M10",
+            "factor/M11",
+            "factor/M12",
+            "factor/M13",
+            "factor/M14",
+            "factor/M15",
+            "factor/M16",
+            "factor/M17",
+            "factor/M18",
+            "factor/M19",
+            "factor/M20",
+            "factor/M21",
+            "factor/M22",
+            "factor/N10",
+            "factor/N15",
+            "factor/P05",
+            "factor/P07",
+            "service/backlinks",
+            "service/decline_detection"
+        ],
+        "public/assets/js/analysis-workspace.js": [
+            "factor/A10",
+            "factor/A12",
+            "factor/A13"
+        ],
+        "public/seo_action_workspace.php": [
+            "factor/A01"
+        ],
+        "src/Dashboard/DashboardView.php": [
+            "factor/A08",
+            "factor/A09",
+            "factor/A26"
+        ],
+        "src/Services/OfflineServiceGateway.php": [
+            "service/decline_detection"
+        ],
+        "tests/decline_source_fixture.py": [
+            "factor/P05",
+            "service/decline_detection"
+        ],
+        "tests/integration/data_lifecycle.php": [
+            "factor/A08",
+            "factor/A09",
+            "factor/A26"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex technical review of affected sources and targeted regression tests",
+    "jobs": {
+        "verification/access-20261219/acceptance.md": {
+            "coverage": {
+                "factor/B10": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/G16": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/G18": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/G27": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/H16": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/I02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/I03": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/I04": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/I05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50618659215
+            },
+            "results": {
+                "positive": "Localized before/after access reports, 95 PDF pages",
+                "negative": "Missing or malformed inputs, unrelated links and hidden actions",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/access-20261219/review.json": {
+            "coverage": {
+                "factor/B10": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G16": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G18": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G27": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H16": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/I02": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/I03": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/I04": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/I05": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50618659215
+            },
+            "results": {
+                "positive": "Localized before/after access reports, 95 PDF pages",
+                "negative": "Missing or malformed inputs, unrelated links and hidden actions",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/address-return-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A10": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A12": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A13": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-pdf.yml": 50618680989,
+                ".github/workflows/service-rules.yml": 50618691201
+            },
+            "results": {
+                "positive": "Nine addresses and six localized reports",
+                "negative": "11 invalid inputs, wrong source and URL mismatch",
+                "integration": "Capture and return contracts, multilingual reports on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/address-return-20261218/review.json": {
+            "coverage": {
+                "factor/A10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A12": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-pdf.yml": 50618680989,
+                ".github/workflows/service-rules.yml": 50618691201
+            },
+            "results": {
+                "positive": "Nine addresses and six localized reports",
+                "negative": "11 invalid inputs, wrong source and URL mismatch",
+                "integration": "Capture and return contracts, multilingual reports on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/backlink-history-20261218/review.json": {
+            "coverage": {
+                "factor/F04": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F06": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F08": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 50618678258,
+                ".github/workflows/decline-pdf.yml": 50618680989
+            },
+            "results": {
+                "positive": "Snapshot comparisons and exact sets",
+                "negative": "Partial coverage, retries and date checks",
+                "integration": "Backlink contracts, MySQL, recommendation chain and export on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/backlink-patterns-20261218/review.json": {
+            "coverage": {
+                "factor/F09": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 50618678258,
+                ".github/workflows/decline-pdf.yml": 50618680989
+            },
+            "results": {
+                "positive": "F09 and F15 overlapping and corrected cases",
+                "negative": "Insufficient evidence and 1001 hosts",
+                "integration": "Backlink contracts, MySQL, recommendation chain and export on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/backlink-topics-20261218/review.json": {
+            "coverage": {
+                "factor/F03": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 50618678258,
+                ".github/workflows/decline-pdf.yml": 50618680989
+            },
+            "results": {
+                "positive": "F03 topic cases and three locales",
+                "negative": "Eight rejected inputs and empty sets",
+                "integration": "Backlink contracts, MySQL, recommendation chain and export on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/backlinks-chain-20261218/review.json": {
+            "coverage": {
+                "service/backlinks": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 50618678258,
+                ".github/workflows/decline-pdf.yml": 50618680989
+            },
+            "results": {
+                "positive": "64 combinations for two origins, changed and resolved results",
+                "negative": "Sampled evidence handling and advice",
+                "integration": "Backlink contracts, MySQL, recommendation chain and export on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/backlinks-service-20261218/review.json": {
+            "coverage": {
+                "service/backlinks": [
+                    "invalid_empty_boundary",
+                    "persistence_and_access",
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 50618678258,
+                ".github/workflows/decline-pdf.yml": 50618680989
+            },
+            "results": {
+                "positive": "23 inputs across two origins and persistence",
+                "negative": "State, storage, nested field and retry guards",
+                "integration": "Backlink contracts, MySQL, recommendation chain and export on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/brief-20261218/acceptance.md": {
+            "coverage": {
+                "factor/B19": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B22": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B25": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E09": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E11": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E13": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E15": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/seven33.yml": 50618664307,
+                ".github/workflows/shop33.yml": 50618661765
+            },
+            "results": {
+                "positive": "Before/after brief, 12 PDFs",
+                "negative": "Ambiguous lists, hidden nodes and 16 invalid inputs",
+                "integration": "Image and anchor suites, localized reports and persisted workspace scenarios on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/brief-20261218/review.json": {
+            "coverage": {
+                "factor/B19": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B22": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B25": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/seven33.yml": 50618664307,
+                ".github/workflows/shop33.yml": 50618661765
+            },
+            "results": {
+                "positive": "Before/after brief, 12 PDFs",
+                "negative": "Ambiguous lists, hidden nodes and 16 invalid inputs",
+                "integration": "Image and anchor suites, localized reports and persisted workspace scenarios on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/cluster-20261219/acceptance.md": {
+            "coverage": {
+                "factor/A22": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A31": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L06": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L07": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L08": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L09": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L10": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L11": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L12": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L13": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L14": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/N10": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/N15": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/seven33.yml": 50618664307,
+                ".github/workflows/shop33.yml": 50618661765
+            },
+            "results": {
+                "positive": "Locale and profile scenarios, 171 PDF pages",
+                "negative": "Conflicts, mixed blocks and invalid input",
+                "integration": "Image and anchor suites, localized reports and persisted workspace scenarios on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/cluster-20261219/review.json": {
+            "coverage": {
+                "factor/A22": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A31": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L07": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L12": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L14": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/N10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/N15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/seven33.yml": 50618664307,
+                ".github/workflows/shop33.yml": 50618661765
+            },
+            "results": {
+                "positive": "Locale and profile scenarios, 171 PDF pages",
+                "negative": "Conflicts, mixed blocks and invalid input",
+                "integration": "Image and anchor suites, localized reports and persisted workspace scenarios on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/decline-contract-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "complete_specification",
+                    "persistence_and_access"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-acceptance.yml": 50618683442,
+                ".github/workflows/decline-pdf.yml": 50618680989,
+                ".github/workflows/decline-workspace.yml": 50618667171,
+                ".github/workflows/decline-source-ui.yml": 50618669871,
+                ".github/workflows/decline-recovery.yml": 50618685959,
+                ".github/workflows/service-rules.yml": 50618691201,
+                ".github/workflows/mobile-webkit.yml": 50618688609
+            },
+            "results": {
+                "positive": "Form metadata and report storage on isolated MySQL",
+                "negative": "Access restrictions, revoked rights and tenant boundaries",
+                "integration": "Decline MySQL and browser scenarios, isolated form controls, PDF and recovery drills on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/decline-inputs-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "all_branch_oracles",
+                    "invalid_empty_boundary"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-acceptance.yml": 50618683442,
+                ".github/workflows/decline-pdf.yml": 50618680989,
+                ".github/workflows/decline-workspace.yml": 50618667171,
+                ".github/workflows/decline-source-ui.yml": 50618669871,
+                ".github/workflows/decline-recovery.yml": 50618685959,
+                ".github/workflows/service-rules.yml": 50618691201,
+                ".github/workflows/mobile-webkit.yml": 50618688609
+            },
+            "results": {
+                "positive": "Cross-mode examples and whole multiline form collector",
+                "negative": "Malformed JSON, duplicates and optional omissions",
+                "integration": "Decline MySQL and browser scenarios, isolated form controls, PDF and recovery drills on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/decline-pdf-20261218/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-acceptance.yml": 50618683442,
+                ".github/workflows/decline-pdf.yml": 50618680989,
+                ".github/workflows/decline-workspace.yml": 50618667171,
+                ".github/workflows/decline-source-ui.yml": 50618669871,
+                ".github/workflows/decline-recovery.yml": 50618685959,
+                ".github/workflows/service-rules.yml": 50618691201,
+                ".github/workflows/mobile-webkit.yml": 50618688609
+            },
+            "results": {
+                "positive": "Localized labels, compact content and ordered reading",
+                "negative": "Precision and PDF budget boundaries",
+                "integration": "Decline MySQL and browser scenarios, isolated form controls, PDF and recovery drills on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/decline-recovery-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-acceptance.yml": 50618683442,
+                ".github/workflows/decline-pdf.yml": 50618680989,
+                ".github/workflows/decline-workspace.yml": 50618667171,
+                ".github/workflows/decline-source-ui.yml": 50618669871,
+                ".github/workflows/decline-recovery.yml": 50618685959,
+                ".github/workflows/service-rules.yml": 50618691201,
+                ".github/workflows/mobile-webkit.yml": 50618688609
+            },
+            "results": {
+                "positive": "Job retries, recovery and specific advice",
+                "negative": "Contention, limits, missing dates and zero base",
+                "integration": "Decline MySQL and browser scenarios, isolated form controls, PDF and recovery drills on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/eight-20261219/acceptance.md": {
+            "coverage": {
+                "factor/E02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/E05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/E09": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M17": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M19": [
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/shop33.yml": 50618661765
+            },
+            "results": {
+                "positive": "Reference and topic before/after reports",
+                "negative": "53 focused boundaries",
+                "integration": "Commerce and schema reports, shop33 integration on disposable MySQL on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/eight-20261219/review.json": {
+            "coverage": {
+                "factor/E02": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E05": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E09": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M11": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M17": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M18": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M19": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M22": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/shop33.yml": 50618661765
+            },
+            "results": {
+                "positive": "Reference and topic before/after reports",
+                "negative": "53 focused boundaries",
+                "integration": "Commerce and schema reports, shop33 integration on disposable MySQL on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/flows-20261219/acceptance.md": {
+            "coverage": {
+                "factor/M12": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M13": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M14": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M20": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M21": [
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/shop33.yml": 50618661765
+            },
+            "results": {
+                "positive": "Commerce flow reports and repeat analysis",
+                "negative": "Incomplete inputs and shop boundary checks",
+                "integration": "Commerce and schema reports, shop33 integration on disposable MySQL on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/flows-20261219/review.json": {
+            "coverage": {
+                "factor/M12": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M13": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M14": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M20": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M21": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/shop33.yml": 50618661765
+            },
+            "results": {
+                "positive": "Commerce flow reports and repeat analysis",
+                "negative": "Incomplete inputs and shop boundary checks",
+                "integration": "Commerce and schema reports, shop33 integration on disposable MySQL on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/focus-20261219/acceptance.md": {
+            "coverage": {
+                "factor/B05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/B12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C08": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C09": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/D06": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/D18": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/H10": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50618659215
+            },
+            "results": {
+                "positive": "Eight before/after observations, 105 PDF pages",
+                "negative": "Invalid phrases, scripts and contact barriers",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/focus-20261219/review.json": {
+            "coverage": {
+                "factor/B05": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B12": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C07": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C08": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C09": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D06": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D18": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H10": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50618659215
+            },
+            "results": {
+                "positive": "Eight before/after observations, 105 PDF pages",
+                "negative": "Invalid phrases, scripts and contact barriers",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/formsgeo-20261219/acceptance.md": {
+            "coverage": {
+                "factor/G09": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/G14": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/G15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/H02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/H05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/H18": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/I06": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/I07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50618659215
+            },
+            "results": {
+                "positive": "Before/after form evidence, 73 PDF pages",
+                "negative": "External form ownership, exclusions and missing inputs",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/formsgeo-20261219/review.json": {
+            "coverage": {
+                "factor/G09": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G14": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G15": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H02": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H05": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H18": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/I06": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/I07": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50618659215
+            },
+            "results": {
+                "positive": "Before/after form evidence, 73 PDF pages",
+                "negative": "External form ownership, exclusions and missing inputs",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/four-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A14": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A21": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A30": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E08": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/four33.yml": 50618672556
+            },
+            "results": {
+                "positive": "Duplicates, unique and restored URL evidence",
+                "negative": "Unicode, truncation, source and limit checks",
+                "integration": "URL, text and link acceptance against the shared workspace on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/four-20261218/review.json": {
+            "coverage": {
+                "factor/A14": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A21": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A30": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/four33.yml": 50618672556
+            },
+            "results": {
+                "positive": "Duplicates, unique and restored URL evidence",
+                "negative": "Unicode, truncation, source and limit checks",
+                "integration": "URL, text and link acceptance against the shared workspace on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/graph-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A18": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A19": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B20": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E06": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E07": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E10": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/keyboard.yml": 50618675558
+            },
+            "results": {
+                "positive": "Seven graph observations, base and fixed reports",
+                "negative": "Malformed graphs, incomplete inventory and cross-origin edges",
+                "integration": "Graph HTML/PDF and keyboard workspace fixture on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/graph-20261218/review.json": {
+            "coverage": {
+                "factor/A18": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A19": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B20": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E07": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/keyboard.yml": 50618675558
+            },
+            "results": {
+                "positive": "Seven graph observations, base and fixed reports",
+                "negative": "Malformed graphs, incomplete inventory and cross-origin edges",
+                "integration": "Graph HTML/PDF and keyboard workspace fixture on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/growth-20261217/acceptance.json": {
+            "coverage": {
+                "factor/A01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/service-rules.yml": 50618691201,
+                ".github/workflows/dashboard-metrics.yml": 50618656368
+            },
+            "results": {
+                "positive": "A01 direct and redirected status checks",
+                "negative": "Timeout, missing capture and inconsistent evidence",
+                "integration": "A01 transport and page report, dashboard regression after removal of legacy Google actions on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/html9-20261217/acceptance.md": {
+            "coverage": {
+                "factor/A01": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/service-rules.yml": 50618691201,
+                ".github/workflows/dashboard-metrics.yml": 50618656368
+            },
+            "results": {
+                "positive": "A01 source contract and status boundaries",
+                "negative": "Imported evidence and missing capture guards",
+                "integration": "A01 transport and page report, dashboard regression after removal of legacy Google actions on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/nav-20261218/acceptance.md": {
+            "coverage": {
+                "factor/E03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E17": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/seven33.yml": 50618664307,
+                ".github/workflows/shop33.yml": 50618661765
+            },
+            "results": {
+                "positive": "Before/after navigation, 36 PDF pages",
+                "negative": "Unknown observations and boundary examples",
+                "integration": "Image and anchor suites, localized reports and persisted workspace scenarios on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/nav-20261218/review.json": {
+            "coverage": {
+                "factor/E03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E17": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/seven33.yml": 50618664307,
+                ".github/workflows/shop33.yml": 50618661765
+            },
+            "results": {
+                "positive": "Before/after navigation, 36 PDF pages",
+                "negative": "Unknown observations and boundary examples",
+                "integration": "Image and anchor suites, localized reports and persisted workspace scenarios on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/p0-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A08": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A09": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A26": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-pdf.yml": 50618680989,
+                ".github/workflows/service-rules.yml": 50618691201,
+                ".github/workflows/decline-workspace.yml": 50618667171,
+                ".github/workflows/backlinks.yml": 50618678258
+            },
+            "results": {
+                "positive": "12 response chains, four single responses and backlink export",
+                "negative": "Six invalid captures and lifecycle isolation",
+                "integration": "HTTP evidence, PDF reading order and MySQL lifecycle drills on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/p0-20261218/review.json": {
+            "coverage": {
+                "factor/A08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A26": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "service/backlinks": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-pdf.yml": 50618680989,
+                ".github/workflows/service-rules.yml": 50618691201,
+                ".github/workflows/decline-workspace.yml": 50618667171,
+                ".github/workflows/backlinks.yml": 50618678258
+            },
+            "results": {
+                "positive": "12 response chains, four single responses and backlink export",
+                "negative": "Six invalid captures and lifecycle isolation",
+                "integration": "HTTP evidence, PDF reading order and MySQL lifecycle drills on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/p05-20261217/acceptance.json": {
+            "coverage": {
+                "factor/B26": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G20": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G21": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/I01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J18": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-acceptance.yml": 50618683442,
+                ".github/workflows/decline-pdf.yml": 50618680989,
+                ".github/workflows/decline-workspace.yml": 50618667171,
+                ".github/workflows/decline-source-ui.yml": 50618669871,
+                ".github/workflows/decline-recovery.yml": 50618685959,
+                ".github/workflows/service-rules.yml": 50618691201,
+                ".github/workflows/mobile-webkit.yml": 50618688609
+            },
+            "results": {
+                "positive": "40 daily and 20 numeric oracle checks",
+                "negative": "Missing dates, zero base and precision cases",
+                "integration": "Decline MySQL and browser scenarios, isolated form controls, PDF and recovery drills on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/pair-20261219/acceptance.md": {
+            "coverage": {
+                "factor/A17": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/A25": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50618659215
+            },
+            "results": {
+                "positive": "Stable and pilot observations, 165 PDF pages",
+                "negative": "HTTP boundaries and unavailable data",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/pair-20261219/review.json": {
+            "coverage": {
+                "factor/A17": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A25": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50618659215
+            },
+            "results": {
+                "positive": "Stable and pilot observations, 165 PDF pages",
+                "negative": "HTTP boundaries and unavailable data",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/publications-20261218/review.json": {
+            "coverage": {
+                "factor/F10": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F11": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F13": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F14": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 50618678258,
+                ".github/workflows/decline-pdf.yml": 50618680989
+            },
+            "results": {
+                "positive": "F10 through F14 independent counts and revisions",
+                "negative": "Partial input and seven rejection cases",
+                "integration": "Backlink contracts, MySQL, recommendation chain and export on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/resources-20261219/acceptance.md": {
+            "coverage": {
+                "factor/C11": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C16": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C19": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C20": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/D07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/D08": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/D09": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50618659215
+            },
+            "results": {
+                "positive": "Misleading and corrected captures across eight factors",
+                "negative": "Duplicates, missing data and boundaries",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/resources-20261219/review.json": {
+            "coverage": {
+                "factor/C11": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C12": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C16": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C19": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C20": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D07": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D08": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D09": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50618659215
+            },
+            "results": {
+                "positive": "Misleading and corrected captures across eight factors",
+                "negative": "Duplicates, missing data and boundaries",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/robots-return-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A35": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-pdf.yml": 50618680989,
+                ".github/workflows/service-rules.yml": 50618691201
+            },
+            "results": {
+                "positive": "14 A04/A35 cases and repeat analysis",
+                "negative": "Missing or conflicting capture evidence",
+                "integration": "Capture and return contracts, multilingual reports on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/robots-return-20261218/review.json": {
+            "coverage": {
+                "factor/A04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A35": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-pdf.yml": 50618680989,
+                ".github/workflows/service-rules.yml": 50618691201
+            },
+            "results": {
+                "positive": "14 A04/A35 cases and repeat analysis",
+                "negative": "Missing or conflicting capture evidence",
+                "integration": "Capture and return contracts, multilingual reports on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/seven-20261218/acceptance.md": {
+            "coverage": {
+                "factor/B14": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B15": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B16": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B17": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E14": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E16": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/seven33.yml": 50618664307,
+                ".github/workflows/shop33.yml": 50618661765
+            },
+            "results": {
+                "positive": "Image and anchor corrections, 24 PDFs",
+                "negative": "Missing images, invalid limits and unmatched titles",
+                "integration": "Image and anchor suites, localized reports and persisted workspace scenarios on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/seven-20261218/review.json": {
+            "coverage": {
+                "factor/B14": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B16": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B17": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E14": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E16": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/seven33.yml": 50618664307,
+                ".github/workflows/shop33.yml": 50618661765
+            },
+            "results": {
+                "positive": "Image and anchor corrections, 24 PDFs",
+                "negative": "Missing images, invalid limits and unmatched titles",
+                "integration": "Image and anchor suites, localized reports and persisted workspace scenarios on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/shop-20261219/acceptance.md": {
+            "coverage": {
+                "factor/A24": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L15": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M06": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M07": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M08": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M09": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M10": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M11": [
+                    "specification"
+                ],
+                "factor/M12": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M13": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M14": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M15": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M16": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M17": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M18": [
+                    "specification"
+                ],
+                "factor/M19": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M20": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M21": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M22": [
+                    "specification"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/shop33.yml": 50618661765
+            },
+            "results": {
+                "positive": "Shop before/after reports",
+                "negative": "Unknown and broken shop inputs, threshold checks",
+                "integration": "Commerce and schema reports, shop33 integration on disposable MySQL on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/shop-20261219/review.json": {
+            "coverage": {
+                "factor/A24": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M07": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M11": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M16": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M18": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M22": [
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/shop33.yml": 50618661765
+            },
+            "results": {
+                "positive": "Shop before/after reports",
+                "negative": "Unknown and broken shop inputs, threshold checks",
+                "integration": "Commerce and schema reports, shop33 integration on disposable MySQL on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/signals-20261219/acceptance.md": {
+            "coverage": {
+                "factor/B06": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/B11": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/B13": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C13": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/D12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/G01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/H11": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50618659215
+            },
+            "results": {
+                "positive": "Eight before/after observations, 115 PDF pages",
+                "negative": "Invalid dates, privacy and bot rules, hidden content",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/signals-20261219/review.json": {
+            "coverage": {
+                "factor/B06": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B11": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B13": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C13": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C15": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D12": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G01": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H11": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50618659215
+            },
+            "results": {
+                "positive": "Eight before/after observations, 115 PDF pages",
+                "negative": "Invalid dates, privacy and bot rules, hidden content",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/six-20261219/acceptance.md": {
+            "coverage": {
+                "factor/A02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/A15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/A16": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/A20": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/A29": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/A34": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50618659215
+            },
+            "results": {
+                "positive": "37 form profiles per locale and before/after captures",
+                "negative": "Robots, HTTP and DOM differences",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/six-20261219/review.json": {
+            "coverage": {
+                "factor/A02": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A15": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A16": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A20": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A29": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A34": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50618659215
+            },
+            "results": {
+                "positive": "37 form profiles per locale and before/after captures",
+                "negative": "Robots, HTTP and DOM differences",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on 2e71f72b. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        }
+    }
+}
