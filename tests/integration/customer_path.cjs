@@ -35,9 +35,20 @@ async function login(p,person,op=null){
  if(op)await p.fill('[name=totp]',await op.command('code'));
  await submit(p,'form:has(input[name=password]) button');
 }
-async function workspace(p,project){
+async function workspace(p,project,lang){
+ const locale=lang==='ua'?'uk':lang;
+ // Project creation opens the workspace directly. Its first project link switches languages.
+ if(new URL(p.url()).pathname==='/aivisiory/analysis-workspace'){
+  assert.equal(new URL(p.url()).searchParams.get('project_id'),project);
+  assert.equal(await p.locator('html').getAttribute('lang'),locale);
+  await p.locator('#workspace-config').waitFor({state:'attached'});
+  return;
+ }
+ assert.equal(new URL(p.url()).pathname,'/aivisiory/dashboard');
  const links=p.locator('a[href*="/analysis-workspace?"][href*="project_id='+project+'"]');
- const target=await links.first().evaluate(el=>el.href);
+ const target=await links.evaluateAll((nodes,{project,locale})=>nodes.map(a=>new URL(a.href))
+  .find(u=>u.searchParams.get('project_id')===project&&u.searchParams.get('lang')===locale)?.href,{project,locale});
+ assert.ok(target,'missing workspace link in the current language');
  assert.equal(new URL(target).searchParams.get('project_id'),project);
  await p.goto(target,{waitUntil:'networkidle'});
  await p.locator('#workspace-config').waitFor({state:'attached'});
@@ -93,7 +104,7 @@ async function journey(browser,lang){
   await p.fill('#hostname',person.host);await submit(p,'form.create-project button');
   const project=await client.command('project');
   assert.equal(new URL(p.url()).searchParams.get('project_id'),project);
-  await workspace(p,project);
+  await workspace(p,project,lang);
   status('operator read and role limits');
   await admin.goto(app+'/admin/login?lang='+lang);await login(admin,operator,op);
   assert.equal(await op.command('audit'),'1');
@@ -156,6 +167,7 @@ async function journey(browser,lang){
   await p.waitForSelector('#service-permalink:visible');
   const pdf=await p.locator('#service-pdf').evaluate(n=>n.href);
   assert.equal(new URL(pdf).searchParams.get('report_id'),id);
+  assert.equal(new URL(pdf).searchParams.get('lang'),lang==='ua'?'uk':lang);
   const original=await pdfText(customer,pdf,id);
   const expected=await client.command('reports');
   const rows=JSON.parse(expected);
@@ -180,13 +192,14 @@ async function journey(browser,lang){
   assert.equal(foreign.status(),403);assert.ok(!foreign.headers()['content-disposition']);
   status('operator and unrelated signed-in account denied client report');
   await p.goto(app+'/login?lang='+lang);await login(p,person);
-  await workspace(p,project);
+  await workspace(p,project,lang);
   const history=p.locator('#service-report-list li[data-row="'+id+'"] a').first();
   await history.evaluate(a=>{for(let el=a.parentElement;el;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true;});
   await history.click();await p.waitForSelector('#service-content h3');
   assert.ok((await p.locator('#service-content h3').first().innerText()).includes('#'+id));
   const reopened=await p.locator('#service-pdf').evaluate(el=>el.href);
   assert.equal(new URL(reopened).searchParams.get('report_id'),id);
+  assert.equal(new URL(reopened).searchParams.get('lang'),new URL(pdf).searchParams.get('lang'));
   assert.ok(await pdfText(customer,reopened,id)===original,'reopened PDF text differs');
   assert.equal(await client.command('reports'),expected);
   assert.equal(posts,2,'unexpected analysis request');

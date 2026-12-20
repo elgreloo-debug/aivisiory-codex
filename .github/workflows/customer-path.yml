@@ -43,6 +43,11 @@ jobs:
           set -eu
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
           if [[ "$UI_ENGINE" == chromium ]]; then php tests/integration/operator_scope.php; fi
+          if [[ "$UI_ENGINE" == chromium ]]; then
+            php tests/openai_offline.php
+            php tests/ai_offline_pipeline_v106.php
+            php tests/ai_privacy_v102.php
+          fi
           export AIVISIORY_RATE_SECRET="$(openssl rand -hex 32)" AIVISIORY_PLATFORM_ENCRYPTION_KEY="$(openssl rand -hex 32)"
           export AIVISIORY_MAIL_ENCRYPTION_KEY="$(openssl rand -hex 32)"
           export AIVISIORY_PUBLIC_URL=http://127.0.0.1:8123/aivisiory

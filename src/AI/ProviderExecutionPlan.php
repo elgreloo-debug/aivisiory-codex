@@ -9,7 +9,7 @@ final class ProviderExecutionPlan {
   if(($prepared['requires_human_privacy_review']??null)!==true)throw new \InvalidArgumentException('Privacy review required');
   if($maxSpendMicroUsd<0||$reservedMicroUsd<0||$reservedMicroUsd>$maxSpendMicroUsd)throw new \InvalidArgumentException('Invalid budget');
   $provider=$pricing['provider']??null;$model=$pricing['model']??null;
-  if(!in_array($provider,['groq','claude','anthropic'],true)||!is_string($model)||!preg_match('~^[a-zA-Z0-9][a-zA-Z0-9._/-]{0,99}$~D',$model)||str_contains($model,'//')||str_contains($model,'..'))throw new \InvalidArgumentException('Invalid provider');
+  if(!in_array($provider,['groq','claude','anthropic','openai'],true)||!is_string($model)||!preg_match('~^[a-zA-Z0-9][a-zA-Z0-9._/-]{0,99}$~D',$model)||str_contains($model,'//')||str_contains($model,'..'))throw new \InvalidArgumentException('Invalid provider');
   foreach(['input_per_million_micro_usd','output_per_million_micro_usd','estimated_input_tokens','max_output_tokens'] as $key){if(!isset($pricing[$key])||!is_int($pricing[$key])||$pricing[$key]<0)throw new \InvalidArgumentException('Invalid price or token count');}
   $input=$pricing['estimated_input_tokens'];$output=$pricing['max_output_tokens'];
   if($input<1||$input>100000||$output<1||$output>16000)throw new \InvalidArgumentException('Token limits exceeded');
