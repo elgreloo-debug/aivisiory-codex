@@ -1,0 +1,29 @@
+{
+    "target_url": "https://example.org/page",
+    "observed_at": "2026-01-04T12:00:00Z",
+    "rows": [
+        {
+            "source_url": "https://a.test/1",
+            "target_url": "https://example.org/page"
+        }
+    ],
+    "factor_context": {
+        "captured_at": "2026-01-04T12:00:00Z",
+        "max_age_seconds": 1000000000,
+        "expected_rows": 1,
+        "competitor": {
+            "target_url": "https://rival.example/tea",
+            "observed_at": "2026-01-04T12:00:00Z",
+            "rows": [
+                {
+                    "source_url": "https://a.test/x",
+                    "target_url": "https://rival.example/tea"
+                },
+                {
+                    "source_url": "https://a.test/y",
+                    "target_url": "https://rival.example/tea"
+                }
+            ]
+        }
+    }
+}

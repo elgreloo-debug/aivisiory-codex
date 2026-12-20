@@ -1,0 +1,3877 @@
+{
+    "target": "bb045913813b165f76fbbc6770051b2a62b315ee",
+    "affected": {
+        "factor": 200,
+        "service": 35,
+        "gates": 1077
+    },
+    "changed_sources": {
+        "public/assets/js/service-workbench.js": 199,
+        "src/ServiceWorkbench/Executor.php": 235,
+        "src/ServiceWorkbench/ServiceInputProtocol.php": 90
+    },
+    "objects_by_source": {
+        "public/assets/js/service-workbench.js": [
+            "factor/A02",
+            "factor/A04",
+            "factor/A05",
+            "factor/A06",
+            "factor/A08",
+            "factor/A09",
+            "factor/A10",
+            "factor/A12",
+            "factor/A13",
+            "factor/A14",
+            "factor/A15",
+            "factor/A16",
+            "factor/A17",
+            "factor/A18",
+            "factor/A19",
+            "factor/A20",
+            "factor/A21",
+            "factor/A22",
+            "factor/A24",
+            "factor/A25",
+            "factor/A26",
+            "factor/A29",
+            "factor/A30",
+            "factor/A31",
+            "factor/A32",
+            "factor/A34",
+            "factor/A35",
+            "factor/B05",
+            "factor/B06",
+            "factor/B10",
+            "factor/B11",
+            "factor/B12",
+            "factor/B13",
+            "factor/B14",
+            "factor/B15",
+            "factor/B16",
+            "factor/B17",
+            "factor/B19",
+            "factor/B20",
+            "factor/B22",
+            "factor/B25",
+            "factor/B26",
+            "factor/B27",
+            "factor/C07",
+            "factor/C08",
+            "factor/C09",
+            "factor/C11",
+            "factor/C12",
+            "factor/C13",
+            "factor/C15",
+            "factor/C16",
+            "factor/C19",
+            "factor/C20",
+            "factor/C22",
+            "factor/D06",
+            "factor/D07",
+            "factor/D08",
+            "factor/D09",
+            "factor/D12",
+            "factor/D18",
+            "factor/E02",
+            "factor/E03",
+            "factor/E04",
+            "factor/E05",
+            "factor/E06",
+            "factor/E07",
+            "factor/E08",
+            "factor/E09",
+            "factor/E10",
+            "factor/E11",
+            "factor/E12",
+            "factor/E13",
+            "factor/E14",
+            "factor/E15",
+            "factor/E16",
+            "factor/E17",
+            "factor/F01",
+            "factor/F02",
+            "factor/F03",
+            "factor/F04",
+            "factor/F05",
+            "factor/F06",
+            "factor/F07",
+            "factor/F08",
+            "factor/F09",
+            "factor/F10",
+            "factor/F11",
+            "factor/F12",
+            "factor/F13",
+            "factor/F14",
+            "factor/F15",
+            "factor/G01",
+            "factor/G09",
+            "factor/G14",
+            "factor/G15",
+            "factor/G16",
+            "factor/G18",
+            "factor/G20",
+            "factor/G21",
+            "factor/G27",
+            "factor/G30",
+            "factor/H02",
+            "factor/H05",
+            "factor/H10",
+            "factor/H11",
+            "factor/H13",
+            "factor/H16",
+            "factor/H18",
+            "factor/I01",
+            "factor/I02",
+            "factor/I03",
+            "factor/I04",
+            "factor/I05",
+            "factor/I06",
+            "factor/I07",
+            "factor/J07",
+            "factor/J08",
+            "factor/J15",
+            "factor/J18",
+            "factor/L01",
+            "factor/L02",
+            "factor/L03",
+            "factor/L04",
+            "factor/L05",
+            "factor/L06",
+            "factor/L07",
+            "factor/L08",
+            "factor/L09",
+            "factor/L10",
+            "factor/L11",
+            "factor/L12",
+            "factor/L13",
+            "factor/L14",
+            "factor/L15",
+            "factor/M01",
+            "factor/M02",
+            "factor/M03",
+            "factor/M04",
+            "factor/M05",
+            "factor/M06",
+            "factor/M07",
+            "factor/M08",
+            "factor/M09",
+            "factor/M10",
+            "factor/M11",
+            "factor/M12",
+            "factor/M13",
+            "factor/M14",
+            "factor/M15",
+            "factor/M16",
+            "factor/M17",
+            "factor/M18",
+            "factor/M19",
+            "factor/M20",
+            "factor/M21",
+            "factor/M22",
+            "factor/N04",
+            "factor/N05",
+            "factor/N06",
+            "factor/N10",
+            "factor/N12",
+            "factor/N15",
+            "factor/P05",
+            "factor/P07",
+            "service/action_plan",
+            "service/ai_mentions",
+            "service/ai_page_analysis",
+            "service/backlinks",
+            "service/broken_links",
+            "service/competitor_analysis",
+            "service/content",
+            "service/content_gaps",
+            "service/conversion_opportunities",
+            "service/ctr_opportunities",
+            "service/decline_detection",
+            "service/fix_verification",
+            "service/ga4",
+            "service/geo_readiness",
+            "service/growth_opportunities",
+            "service/gsc",
+            "service/gsc_queries",
+            "service/history",
+            "service/images",
+            "service/indexability",
+            "service/internal_links",
+            "service/keyword_recommendations",
+            "service/metadata",
+            "service/mobile",
+            "service/monitoring",
+            "service/page_seo",
+            "service/pagespeed",
+            "service/post_fix_impact",
+            "service/rank_tracking",
+            "service/ranking_opportunities",
+            "service/reports",
+            "service/robots_sitemap",
+            "service/schema",
+            "service/search_intent",
+            "service/technical_seo"
+        ],
+        "src/ServiceWorkbench/Executor.php": [
+            "factor/A01",
+            "factor/A02",
+            "factor/A03",
+            "factor/A04",
+            "factor/A05",
+            "factor/A06",
+            "factor/A07",
+            "factor/A08",
+            "factor/A09",
+            "factor/A10",
+            "factor/A11",
+            "factor/A12",
+            "factor/A13",
+            "factor/A14",
+            "factor/A15",
+            "factor/A16",
+            "factor/A17",
+            "factor/A18",
+            "factor/A19",
+            "factor/A20",
+            "factor/A21",
+            "factor/A22",
+            "factor/A23",
+            "factor/A24",
+            "factor/A25",
+            "factor/A26",
+            "factor/A27",
+            "factor/A28",
+            "factor/A29",
+            "factor/A30",
+            "factor/A31",
+            "factor/A32",
+            "factor/A34",
+            "factor/A35",
+            "factor/B01",
+            "factor/B02",
+            "factor/B03",
+            "factor/B04",
+            "factor/B05",
+            "factor/B06",
+            "factor/B10",
+            "factor/B11",
+            "factor/B12",
+            "factor/B13",
+            "factor/B14",
+            "factor/B15",
+            "factor/B16",
+            "factor/B17",
+            "factor/B18",
+            "factor/B19",
+            "factor/B20",
+            "factor/B22",
+            "factor/B25",
+            "factor/B26",
+            "factor/B27",
+            "factor/C01",
+            "factor/C02",
+            "factor/C03",
+            "factor/C04",
+            "factor/C05",
+            "factor/C06",
+            "factor/C07",
+            "factor/C08",
+            "factor/C09",
+            "factor/C11",
+            "factor/C12",
+            "factor/C13",
+            "factor/C15",
+            "factor/C16",
+            "factor/C19",
+            "factor/C20",
+            "factor/C22",
+            "factor/D05",
+            "factor/D06",
+            "factor/D07",
+            "factor/D08",
+            "factor/D09",
+            "factor/D12",
+            "factor/D18",
+            "factor/E01",
+            "factor/E02",
+            "factor/E03",
+            "factor/E04",
+            "factor/E05",
+            "factor/E06",
+            "factor/E07",
+            "factor/E08",
+            "factor/E09",
+            "factor/E10",
+            "factor/E11",
+            "factor/E12",
+            "factor/E13",
+            "factor/E14",
+            "factor/E15",
+            "factor/E16",
+            "factor/E17",
+            "factor/F01",
+            "factor/F02",
+            "factor/F03",
+            "factor/F04",
+            "factor/F05",
+            "factor/F06",
+            "factor/F07",
+            "factor/F08",
+            "factor/F09",
+            "factor/F10",
+            "factor/F11",
+            "factor/F12",
+            "factor/F13",
+            "factor/F14",
+            "factor/F15",
+            "factor/G01",
+            "factor/G09",
+            "factor/G14",
+            "factor/G15",
+            "factor/G16",
+            "factor/G18",
+            "factor/G20",
+            "factor/G21",
+            "factor/G27",
+            "factor/G30",
+            "factor/H02",
+            "factor/H05",
+            "factor/H10",
+            "factor/H11",
+            "factor/H13",
+            "factor/H16",
+            "factor/H18",
+            "factor/H25",
+            "factor/H27",
+            "factor/H31",
+            "factor/I01",
+            "factor/I02",
+            "factor/I03",
+            "factor/I04",
+            "factor/I05",
+            "factor/I06",
+            "factor/I07",
+            "factor/J07",
+            "factor/J08",
+            "factor/J15",
+            "factor/J18",
+            "factor/K01",
+            "factor/K02",
+            "factor/K03",
+            "factor/K04",
+            "factor/K05",
+            "factor/K06",
+            "factor/K07",
+            "factor/K08",
+            "factor/L01",
+            "factor/L02",
+            "factor/L03",
+            "factor/L04",
+            "factor/L05",
+            "factor/L06",
+            "factor/L07",
+            "factor/L08",
+            "factor/L09",
+            "factor/L10",
+            "factor/L11",
+            "factor/L12",
+            "factor/L13",
+            "factor/L14",
+            "factor/L15",
+            "factor/M01",
+            "factor/M02",
+            "factor/M03",
+            "factor/M04",
+            "factor/M05",
+            "factor/M06",
+            "factor/M07",
+            "factor/M08",
+            "factor/M09",
+            "factor/M10",
+            "factor/M11",
+            "factor/M12",
+            "factor/M13",
+            "factor/M14",
+            "factor/M15",
+            "factor/M16",
+            "factor/M17",
+            "factor/M18",
+            "factor/M19",
+            "factor/M20",
+            "factor/M21",
+            "factor/M22",
+            "factor/N04",
+            "factor/N05",
+            "factor/N06",
+            "factor/N10",
+            "factor/N11",
+            "factor/N12",
+            "factor/N15",
+            "factor/O11",
+            "factor/O13",
+            "factor/P01",
+            "factor/P02",
+            "factor/P05",
+            "factor/P07",
+            "service/action_plan",
+            "service/ai_mentions",
+            "service/ai_page_analysis",
+            "service/backlinks",
+            "service/broken_links",
+            "service/competitor_analysis",
+            "service/content",
+            "service/content_gaps",
+            "service/conversion_opportunities",
+            "service/ctr_opportunities",
+            "service/decline_detection",
+            "service/fix_verification",
+            "service/ga4",
+            "service/geo_readiness",
+            "service/growth_opportunities",
+            "service/gsc",
+            "service/gsc_queries",
+            "service/history",
+            "service/images",
+            "service/indexability",
+            "service/internal_links",
+            "service/keyword_recommendations",
+            "service/metadata",
+            "service/mobile",
+            "service/monitoring",
+            "service/page_seo",
+            "service/pagespeed",
+            "service/post_fix_impact",
+            "service/rank_tracking",
+            "service/ranking_opportunities",
+            "service/reports",
+            "service/robots_sitemap",
+            "service/schema",
+            "service/search_intent",
+            "service/technical_seo"
+        ],
+        "src/ServiceWorkbench/ServiceInputProtocol.php": [
+            "factor/A01",
+            "factor/A03",
+            "factor/A07",
+            "factor/A11",
+            "factor/A23",
+            "factor/B01",
+            "factor/B02",
+            "factor/B03",
+            "factor/B04",
+            "factor/B26",
+            "factor/C01",
+            "factor/C02",
+            "factor/C03",
+            "factor/C04",
+            "factor/C05",
+            "factor/C06",
+            "factor/E12",
+            "factor/F01",
+            "factor/F02",
+            "factor/F03",
+            "factor/F04",
+            "factor/F05",
+            "factor/F06",
+            "factor/F07",
+            "factor/F08",
+            "factor/F09",
+            "factor/F10",
+            "factor/F11",
+            "factor/F12",
+            "factor/F13",
+            "factor/F14",
+            "factor/F15",
+            "factor/G20",
+            "factor/G21",
+            "factor/H25",
+            "factor/H27",
+            "factor/H31",
+            "factor/I01",
+            "factor/J15",
+            "factor/J18",
+            "factor/K01",
+            "factor/K02",
+            "factor/K03",
+            "factor/K04",
+            "factor/K05",
+            "factor/K06",
+            "factor/K07",
+            "factor/K08",
+            "factor/N11",
+            "factor/O11",
+            "factor/O13",
+            "factor/P01",
+            "factor/P02",
+            "factor/P05",
+            "factor/P07",
+            "service/action_plan",
+            "service/ai_mentions",
+            "service/ai_page_analysis",
+            "service/backlinks",
+            "service/broken_links",
+            "service/competitor_analysis",
+            "service/content",
+            "service/content_gaps",
+            "service/conversion_opportunities",
+            "service/ctr_opportunities",
+            "service/decline_detection",
+            "service/fix_verification",
+            "service/ga4",
+            "service/geo_readiness",
+            "service/growth_opportunities",
+            "service/gsc",
+            "service/gsc_queries",
+            "service/history",
+            "service/images",
+            "service/indexability",
+            "service/internal_links",
+            "service/keyword_recommendations",
+            "service/metadata",
+            "service/mobile",
+            "service/monitoring",
+            "service/page_seo",
+            "service/pagespeed",
+            "service/post_fix_impact",
+            "service/rank_tracking",
+            "service/ranking_opportunities",
+            "service/reports",
+            "service/robots_sitemap",
+            "service/schema",
+            "service/search_intent",
+            "service/technical_seo"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex technical review of affected sources and targeted regression tests",
+    "jobs": {
+        "docs/review/FACTOR_DEFINITIONS_RU.md": {
+            "coverage": {
+                "factor/B27": [
+                    "specification"
+                ],
+                "factor/C22": [
+                    "specification"
+                ],
+                "factor/G30": [
+                    "specification"
+                ],
+                "factor/H13": [
+                    "specification"
+                ],
+                "factor/J07": [
+                    "specification"
+                ],
+                "factor/J08": [
+                    "specification"
+                ],
+                "factor/N04": [
+                    "specification"
+                ],
+                "factor/N05": [
+                    "specification"
+                ],
+                "factor/N06": [
+                    "specification"
+                ],
+                "factor/N12": [
+                    "specification"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50629574823,
+                ".github/workflows/pdf-visual.yml": 50629629043
+            },
+            "results": {
+                "positive": "Definitions, schema and comparison examples before and after",
+                "negative": "Missing evidence, incompatible inputs and precision boundaries",
+                "integration": "Saved comparison and schema reports in three languages, HTML and PDF on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "docs/review/FACTOR_SOURCES_RU.md": {
+            "coverage": {
+                "factor/B27": [
+                    "source_contract"
+                ],
+                "factor/C22": [
+                    "source_contract"
+                ],
+                "factor/G30": [
+                    "source_contract"
+                ],
+                "factor/H13": [
+                    "source_contract"
+                ],
+                "factor/J07": [
+                    "source_contract"
+                ],
+                "factor/J08": [
+                    "source_contract"
+                ],
+                "factor/N04": [
+                    "source_contract"
+                ],
+                "factor/N05": [
+                    "source_contract"
+                ],
+                "factor/N06": [
+                    "source_contract"
+                ],
+                "factor/N12": [
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50629574823,
+                ".github/workflows/pdf-visual.yml": 50629629043
+            },
+            "results": {
+                "positive": "Definitions, schema and comparison examples before and after",
+                "negative": "Missing evidence, incompatible inputs and precision boundaries",
+                "integration": "Saved comparison and schema reports in three languages, HTML and PDF on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/access-20261219/acceptance.md": {
+            "coverage": {
+                "factor/B10": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/G16": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/G18": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/G27": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/H16": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/I02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/I03": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/I04": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/I05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50629578807,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Localized before/after access reports, 95 PDF pages",
+                "negative": "Missing or malformed inputs, unrelated links and hidden actions",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/access-20261219/review.json": {
+            "coverage": {
+                "factor/B10": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G16": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G18": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G27": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H16": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/I02": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/I03": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/I04": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/I05": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50629578807,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Localized before/after access reports, 95 PDF pages",
+                "negative": "Missing or malformed inputs, unrelated links and hidden actions",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/address-return-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A10": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A12": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A13": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-pdf.yml": 50629603776,
+                ".github/workflows/service-rules.yml": 50629625571,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Nine addresses and six localized reports",
+                "negative": "11 invalid inputs, wrong source and URL mismatch",
+                "integration": "Capture and return contracts, multilingual reports on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/address-return-20261218/review.json": {
+            "coverage": {
+                "factor/A10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A12": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-pdf.yml": 50629603776,
+                ".github/workflows/service-rules.yml": 50629625571,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Nine addresses and six localized reports",
+                "negative": "11 invalid inputs, wrong source and URL mismatch",
+                "integration": "Capture and return contracts, multilingual reports on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/backlink-history-20261218/review.json": {
+            "coverage": {
+                "factor/F04": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F06": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F08": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 50629618503,
+                ".github/workflows/decline-pdf.yml": 50629603776,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Snapshot comparisons and exact sets",
+                "negative": "Partial coverage, retries and date checks",
+                "integration": "Backlink contracts, MySQL, recommendation chain and export on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/backlink-patterns-20261218/review.json": {
+            "coverage": {
+                "factor/F09": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 50629618503,
+                ".github/workflows/decline-pdf.yml": 50629603776,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "F09 and F15 overlapping and corrected cases",
+                "negative": "Insufficient evidence and 1001 hosts",
+                "integration": "Backlink contracts, MySQL, recommendation chain and export on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/backlink-topics-20261218/review.json": {
+            "coverage": {
+                "factor/F03": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 50629618503,
+                ".github/workflows/decline-pdf.yml": 50629603776,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "F03 topic cases and three locales",
+                "negative": "Eight rejected inputs and empty sets",
+                "integration": "Backlink contracts, MySQL, recommendation chain and export on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/backlinks-chain-20261218/review.json": {
+            "coverage": {
+                "service/backlinks": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 50629618503,
+                ".github/workflows/decline-pdf.yml": 50629603776,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "64 combinations for two origins, changed and resolved results",
+                "negative": "Sampled evidence handling and advice",
+                "integration": "Backlink contracts, MySQL, recommendation chain and export on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": {
+                "service/backlinks": [
+                    "src/ServiceWorkbench/PageFactors.php",
+                    "src/ServiceWorkbench/PageFactorText.php",
+                    "tests/page_factors.php"
+                ]
+            }
+        },
+        "verification/backlinks-service-20261218/review.json": {
+            "coverage": {
+                "service/backlinks": [
+                    "invalid_empty_boundary",
+                    "persistence_and_access",
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 50629618503,
+                ".github/workflows/decline-pdf.yml": 50629603776,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "23 inputs across two origins and persistence",
+                "negative": "State, storage, nested field and retry guards",
+                "integration": "Backlink contracts, MySQL, recommendation chain and export on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": {
+                "service/backlinks": [
+                    "src/ServiceWorkbench/PageFactors.php",
+                    "src/ServiceWorkbench/PageFactorText.php",
+                    "tests/page_factors.php"
+                ]
+            }
+        },
+        "verification/brief-20261218/acceptance.md": {
+            "coverage": {
+                "factor/B19": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B22": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B25": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E09": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E11": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E13": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E15": [
+                    "specification",
+                    "source_contract"
+                ],
+                "service/growth_opportunities": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/history": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/indexability": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/post_fix_impact": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/rank_tracking": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/robots_sitemap": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/seven33.yml": 50629589565,
+                ".github/workflows/shop33.yml": 50629585971,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Before/after brief, 12 PDFs",
+                "negative": "Ambiguous lists, hidden nodes and 16 invalid inputs",
+                "integration": "Image and anchor suites, localized reports and persisted workspace scenarios on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/brief-20261218/review.json": {
+            "coverage": {
+                "factor/B19": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B22": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B25": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/seven33.yml": 50629589565,
+                ".github/workflows/shop33.yml": 50629585971,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Before/after brief, 12 PDFs",
+                "negative": "Ambiguous lists, hidden nodes and 16 invalid inputs",
+                "integration": "Image and anchor suites, localized reports and persisted workspace scenarios on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/cluster-20261219/acceptance.md": {
+            "coverage": {
+                "factor/A22": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A31": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L06": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L07": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L08": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L09": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L10": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L11": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L12": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L13": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L14": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/N10": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/N15": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/seven33.yml": 50629589565,
+                ".github/workflows/shop33.yml": 50629585971,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Locale and profile scenarios, 179 PDF pages",
+                "negative": "Conflicts, mixed blocks and invalid input",
+                "integration": "Image and anchor suites, localized reports and persisted workspace scenarios on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/cluster-20261219/review.json": {
+            "coverage": {
+                "factor/A22": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A31": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L07": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L12": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L14": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/N10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/N15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/seven33.yml": 50629589565,
+                ".github/workflows/shop33.yml": 50629585971,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Locale and profile scenarios, 179 PDF pages",
+                "negative": "Conflicts, mixed blocks and invalid input",
+                "integration": "Image and anchor suites, localized reports and persisted workspace scenarios on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/crawl-access-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A06": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A32": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-pdf.yml": 50629603776,
+                ".github/workflows/service-rules.yml": 50629625571,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Robots access and sitemap observations",
+                "negative": "Unavailable or invalid captures",
+                "integration": "Crawl policy and XML access checks on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/crawl-access-20261218/review.json": {
+            "coverage": {
+                "factor/A05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A32": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-pdf.yml": 50629603776,
+                ".github/workflows/service-rules.yml": 50629625571,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Robots access and sitemap observations",
+                "negative": "Unavailable or invalid captures",
+                "integration": "Crawl policy and XML access checks on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/decline-contract-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "complete_specification",
+                    "persistence_and_access"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-acceptance.yml": 50629607883,
+                ".github/workflows/decline-pdf.yml": 50629603776,
+                ".github/workflows/decline-workspace.yml": 50629596667,
+                ".github/workflows/decline-source-ui.yml": 50629611261,
+                ".github/workflows/decline-recovery.yml": 50629614629,
+                ".github/workflows/service-rules.yml": 50629625571,
+                ".github/workflows/mobile-webkit.yml": 50629599838,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Form metadata and report storage on isolated MySQL",
+                "negative": "Access restrictions, revoked rights and tenant boundaries",
+                "integration": "Decline MySQL and browser scenarios, isolated form controls, PDF and recovery drills on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/decline-inputs-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "all_branch_oracles",
+                    "invalid_empty_boundary"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-acceptance.yml": 50629607883,
+                ".github/workflows/decline-pdf.yml": 50629603776,
+                ".github/workflows/decline-workspace.yml": 50629596667,
+                ".github/workflows/decline-source-ui.yml": 50629611261,
+                ".github/workflows/decline-recovery.yml": 50629614629,
+                ".github/workflows/service-rules.yml": 50629625571,
+                ".github/workflows/mobile-webkit.yml": 50629599838,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Cross-mode examples and whole multiline form collector",
+                "negative": "Malformed JSON, duplicates and optional omissions",
+                "integration": "Decline MySQL and browser scenarios, isolated form controls, PDF and recovery drills on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/decline-pdf-20261218/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-acceptance.yml": 50629607883,
+                ".github/workflows/decline-pdf.yml": 50629603776,
+                ".github/workflows/decline-workspace.yml": 50629596667,
+                ".github/workflows/decline-source-ui.yml": 50629611261,
+                ".github/workflows/decline-recovery.yml": 50629614629,
+                ".github/workflows/service-rules.yml": 50629625571,
+                ".github/workflows/mobile-webkit.yml": 50629599838,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Localized labels, compact content and ordered reading",
+                "negative": "Precision and PDF budget boundaries",
+                "integration": "Decline MySQL and browser scenarios, isolated form controls, PDF and recovery drills on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/decline-recovery-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-acceptance.yml": 50629607883,
+                ".github/workflows/decline-pdf.yml": 50629603776,
+                ".github/workflows/decline-workspace.yml": 50629596667,
+                ".github/workflows/decline-source-ui.yml": 50629611261,
+                ".github/workflows/decline-recovery.yml": 50629614629,
+                ".github/workflows/service-rules.yml": 50629625571,
+                ".github/workflows/mobile-webkit.yml": 50629599838,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Job retries, recovery and specific advice",
+                "negative": "Contention, limits, missing dates and zero base",
+                "integration": "Decline MySQL and browser scenarios, isolated form controls, PDF and recovery drills on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/eight-20261219/acceptance.md": {
+            "coverage": {
+                "factor/E02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/E05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/E09": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M17": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M19": [
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/shop33.yml": 50629585971,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Reference and topic before/after reports",
+                "negative": "53 focused boundaries",
+                "integration": "Localized commerce and schema reports, shop33 integration on disposable MySQL on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/eight-20261219/review.json": {
+            "coverage": {
+                "factor/E02": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E05": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E09": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M11": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M17": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M18": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M19": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M22": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/shop33.yml": 50629585971,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Reference and topic before/after reports",
+                "negative": "53 focused boundaries",
+                "integration": "Localized commerce and schema reports, shop33 integration on disposable MySQL on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/flows-20261219/acceptance.md": {
+            "coverage": {
+                "factor/M12": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M13": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M14": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M20": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M21": [
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/shop33.yml": 50629585971,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Commerce flow reports and repeat analysis",
+                "negative": "Incomplete inputs and shop boundary checks",
+                "integration": "Localized commerce and schema reports, shop33 integration on disposable MySQL on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/flows-20261219/review.json": {
+            "coverage": {
+                "factor/M12": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M13": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M14": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M20": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M21": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/shop33.yml": 50629585971,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Commerce flow reports and repeat analysis",
+                "negative": "Incomplete inputs and shop boundary checks",
+                "integration": "Localized commerce and schema reports, shop33 integration on disposable MySQL on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/focus-20261219/acceptance.md": {
+            "coverage": {
+                "factor/B05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/B12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C08": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C09": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/D06": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/D18": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/H10": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50629578807,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Eight before/after observations, 105 PDF pages",
+                "negative": "Invalid phrases, scripts and contact barriers",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/focus-20261219/review.json": {
+            "coverage": {
+                "factor/B05": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B12": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C07": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C08": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C09": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D06": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D18": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H10": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50629578807,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Eight before/after observations, 105 PDF pages",
+                "negative": "Invalid phrases, scripts and contact barriers",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/formsgeo-20261219/acceptance.md": {
+            "coverage": {
+                "factor/G09": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/G14": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/G15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/H02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/H05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/H18": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/I06": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/I07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50629578807,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Before/after form evidence, 73 PDF pages",
+                "negative": "External form ownership, exclusions and missing inputs",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/formsgeo-20261219/review.json": {
+            "coverage": {
+                "factor/G09": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G14": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G15": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H02": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H05": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H18": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/I06": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/I07": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50629578807,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Before/after form evidence, 73 PDF pages",
+                "negative": "External form ownership, exclusions and missing inputs",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/four-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A14": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A21": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A30": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E08": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/four33.yml": 50629593033,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Duplicates, unique and restored URL evidence",
+                "negative": "Unicode, truncation, source and limit checks",
+                "integration": "URL, text and link acceptance against the shared workspace on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/four-20261218/review.json": {
+            "coverage": {
+                "factor/A14": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A21": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A30": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/four33.yml": 50629593033,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Duplicates, unique and restored URL evidence",
+                "negative": "Unicode, truncation, source and limit checks",
+                "integration": "URL, text and link acceptance against the shared workspace on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/ga4-20261217/acceptance.md": {
+            "coverage": {
+                "factor/H25": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/H27": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/H31": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/O11": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/O13": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/service-rules.yml": 50629625571,
+                ".github/workflows/dashboard-metrics.yml": 50629622218,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "GA4 calculations and report scope",
+                "negative": "Unusable and empty input",
+                "integration": "Imported sample analytics and performance contracts, no live Google data on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/graph-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A18": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A19": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B20": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E06": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E07": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E10": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/keyboard.yml": 50629565524,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Seven graph observations, base and fixed reports",
+                "negative": "Malformed graphs, incomplete inventory and cross-origin edges",
+                "integration": "Graph HTML/PDF and keyboard workspace fixture on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/graph-20261218/review.json": {
+            "coverage": {
+                "factor/A18": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A19": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B20": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E07": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/keyboard.yml": 50629565524,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Seven graph observations, base and fixed reports",
+                "negative": "Malformed graphs, incomplete inventory and cross-origin edges",
+                "integration": "Graph HTML/PDF and keyboard workspace fixture on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/growth-20261217/acceptance.json": {
+            "coverage": {
+                "factor/A01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A07": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A23": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H25": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H27": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H31": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K07": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/N11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/service-rules.yml": 50629625571,
+                ".github/workflows/dashboard-metrics.yml": 50629622218,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "A01 direct and redirected status checks",
+                "negative": "Timeout, missing capture and inconsistent evidence",
+                "integration": "A01 transport and page report, dashboard regression after removing redundant report queries on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/gsc-20261217/acceptance.md": {
+            "coverage": {
+                "factor/K01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K06": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K07": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K08": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/service-rules.yml": 50629625571,
+                ".github/workflows/dashboard-metrics.yml": 50629622218,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Search Console query evidence and clicks",
+                "negative": "Insufficient source data",
+                "integration": "Imported sample analytics and performance contracts, no live Google data on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/html9-20261217/acceptance.md": {
+            "coverage": {
+                "factor/A01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A07": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A11": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A23": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/N11": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/service-rules.yml": 50629625571,
+                ".github/workflows/dashboard-metrics.yml": 50629622218,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "A01 source contract and status boundaries",
+                "negative": "Imported evidence and missing capture guards",
+                "integration": "A01 transport and page report, dashboard regression after removing redundant report queries on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/local-pack-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A27": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A28": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B18": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/D05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E01": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50629578807,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "HTML links, heading and paragraph counts",
+                "negative": "Empty vs missing alt, no fetching of targets",
+                "integration": "HTML snapshot on MySQL, three engines on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/local-pack-20261218/review.json": {
+            "coverage": {
+                "factor/A27": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A28": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B18": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50629578807,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "HTML links, heading and paragraph counts",
+                "negative": "Empty vs missing alt, no fetching of targets",
+                "integration": "HTML snapshot on MySQL, three engines on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/nav-20261218/acceptance.md": {
+            "coverage": {
+                "factor/E03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E17": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/seven33.yml": 50629589565,
+                ".github/workflows/shop33.yml": 50629585971,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Before/after navigation, 36 PDF pages",
+                "negative": "Unknown observations and boundary examples",
+                "integration": "Image and anchor suites, localized reports and persisted workspace scenarios on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/nav-20261218/review.json": {
+            "coverage": {
+                "factor/E03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E17": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/seven33.yml": 50629589565,
+                ".github/workflows/shop33.yml": 50629585971,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Before/after navigation, 36 PDF pages",
+                "negative": "Unknown observations and boundary examples",
+                "integration": "Image and anchor suites, localized reports and persisted workspace scenarios on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/p0-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A08": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A09": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A26": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-pdf.yml": 50629603776,
+                ".github/workflows/service-rules.yml": 50629625571,
+                ".github/workflows/decline-workspace.yml": 50629596667,
+                ".github/workflows/backlinks.yml": 50629618503,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "12 response chains, four single responses and backlink export",
+                "negative": "Six invalid captures and lifecycle isolation",
+                "integration": "HTTP evidence, PDF reading order and MySQL lifecycle drills on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/p0-20261218/review.json": {
+            "coverage": {
+                "factor/A08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A26": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "service/backlinks": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-pdf.yml": 50629603776,
+                ".github/workflows/service-rules.yml": 50629625571,
+                ".github/workflows/decline-workspace.yml": 50629596667,
+                ".github/workflows/backlinks.yml": 50629618503,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "12 response chains, four single responses and backlink export",
+                "negative": "Six invalid captures and lifecycle isolation",
+                "integration": "HTTP evidence, PDF reading order and MySQL lifecycle drills on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": {
+                "service/backlinks": [
+                    "src/ServiceWorkbench/PageFactors.php",
+                    "src/ServiceWorkbench/PageFactorText.php",
+                    "tests/page_factors.php"
+                ]
+            }
+        },
+        "verification/p05-20261217/acceptance.json": {
+            "coverage": {
+                "factor/B26": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G20": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G21": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/I01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J18": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-acceptance.yml": 50629607883,
+                ".github/workflows/decline-pdf.yml": 50629603776,
+                ".github/workflows/decline-workspace.yml": 50629596667,
+                ".github/workflows/decline-source-ui.yml": 50629611261,
+                ".github/workflows/decline-recovery.yml": 50629614629,
+                ".github/workflows/service-rules.yml": 50629625571,
+                ".github/workflows/mobile-webkit.yml": 50629599838,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "40 daily and 20 numeric oracle checks",
+                "negative": "Missing dates, zero base and precision cases",
+                "integration": "Decline MySQL and browser scenarios, isolated form controls, PDF and recovery drills on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/pagespeed-20261217/acceptance.md": {
+            "coverage": {
+                "factor/C01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C06": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/service-rules.yml": 50629625571,
+                ".github/workflows/dashboard-metrics.yml": 50629622218,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "PageSpeed metrics and lab evidence",
+                "negative": "Unavailable and invalid values",
+                "integration": "Imported sample analytics and performance contracts, no live Google data on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/pair-20261219/acceptance.md": {
+            "coverage": {
+                "factor/A17": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/A25": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50629578807,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Stable and pilot observations, 168 PDF pages",
+                "negative": "HTTP boundaries and unavailable data",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/pair-20261219/review.json": {
+            "coverage": {
+                "factor/A17": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A25": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50629578807,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Stable and pilot observations, 168 PDF pages",
+                "negative": "HTTP boundaries and unavailable data",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/publications-20261218/review.json": {
+            "coverage": {
+                "factor/F10": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F11": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F13": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F14": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 50629618503,
+                ".github/workflows/decline-pdf.yml": 50629603776,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "F10 through F14 independent counts and revisions",
+                "negative": "Partial input and seven rejection cases",
+                "integration": "Backlink contracts, MySQL, recommendation chain and export on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/resilience-20261218/review.json": {
+            "coverage": {
+                "service/action_plan": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/ai_mentions": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/ai_page_analysis": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/broken_links": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/competitor_analysis": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/content": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/content_gaps": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/conversion_opportunities": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/ctr_opportunities": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/fix_verification": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/ga4": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/geo_readiness": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/growth_opportunities": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/gsc": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/gsc_queries": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/history": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/images": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/indexability": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/internal_links": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/keyword_recommendations": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/metadata": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/mobile": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/monitoring": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/page_seo": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/pagespeed": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/post_fix_impact": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/rank_tracking": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/ranking_opportunities": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/reports": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/robots_sitemap": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/schema": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/search_intent": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/technical_seo": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/services32.yml": 50629582472,
+                ".github/workflows/shop33.yml": 50629585971,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Bounded schema report and replay",
+                "negative": "Exceeded limits, cancellation and retry",
+                "integration": "Service persistence and boundaries with the new evidence on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": {
+                "service/ga4": [
+                    "src/ServiceWorkbench/PageFactors.php",
+                    "src/ServiceWorkbench/PageFactorText.php",
+                    "tests/page_factors.php"
+                ],
+                "service/gsc": [
+                    "src/ServiceWorkbench/PageFactors.php",
+                    "src/ServiceWorkbench/PageFactorText.php",
+                    "tests/page_factors.php"
+                ],
+                "service/gsc_queries": [
+                    "src/ServiceWorkbench/PageFactors.php",
+                    "src/ServiceWorkbench/PageFactorText.php",
+                    "tests/page_factors.php"
+                ]
+            }
+        },
+        "verification/resources-20261219/acceptance.md": {
+            "coverage": {
+                "factor/C11": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C16": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C19": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C20": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/D07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/D08": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/D09": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50629578807,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Misleading and corrected captures across eight factors",
+                "negative": "Duplicates, missing data and boundaries",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/resources-20261219/review.json": {
+            "coverage": {
+                "factor/C11": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C12": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C16": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C19": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C20": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D07": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D08": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D09": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50629578807,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Misleading and corrected captures across eight factors",
+                "negative": "Duplicates, missing data and boundaries",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/review-3cc4faf1/README.md": {
+            "coverage": {
+                "factor/B27": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C22": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G30": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J07": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/N04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/N05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/N06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/N12": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50629574823,
+                ".github/workflows/pdf-visual.yml": 50629629043
+            },
+            "results": {
+                "positive": "Definitions, schema and comparison examples before and after",
+                "negative": "Missing evidence, incompatible inputs and precision boundaries",
+                "integration": "Saved comparison and schema reports in three languages, HTML and PDF on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/robots-return-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A35": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-pdf.yml": 50629603776,
+                ".github/workflows/service-rules.yml": 50629625571,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "14 A04/A35 cases and repeat analysis",
+                "negative": "Missing or conflicting capture evidence",
+                "integration": "Capture and return contracts, multilingual reports on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/robots-return-20261218/review.json": {
+            "coverage": {
+                "factor/A04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A35": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/decline-pdf.yml": 50629603776,
+                ".github/workflows/service-rules.yml": 50629625571,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "14 A04/A35 cases and repeat analysis",
+                "negative": "Missing or conflicting capture evidence",
+                "integration": "Capture and return contracts, multilingual reports on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/rules-20261218/review.json": {
+            "coverage": {
+                "service/action_plan": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/ai_mentions": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/ai_page_analysis": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/broken_links": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/competitor_analysis": [
+                    "complete_specification",
+                    "recommendation_chain"
+                ],
+                "service/content": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/content_gaps": [
+                    "complete_specification",
+                    "recommendation_chain"
+                ],
+                "service/conversion_opportunities": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/ctr_opportunities": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/fix_verification": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/ga4": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/geo_readiness": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/growth_opportunities": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/gsc": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/gsc_queries": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/history": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/images": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/indexability": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/internal_links": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/keyword_recommendations": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/metadata": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/mobile": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/monitoring": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/page_seo": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/pagespeed": [
+                    "complete_specification",
+                    "recommendation_chain"
+                ],
+                "service/post_fix_impact": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/rank_tracking": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/ranking_opportunities": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/reports": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/robots_sitemap": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/schema": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/search_intent": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/technical_seo": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/service-rules.yml": 50629625571,
+                ".github/workflows/shop33.yml": 50629585971,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Service oracles, input contracts and calculations",
+                "negative": "Malformed service input and missing sources",
+                "integration": "Service oracles and per-entity value checks on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": {
+                "service/ga4": [
+                    "src/ServiceWorkbench/PageFactors.php",
+                    "src/ServiceWorkbench/PageFactorText.php",
+                    "tests/page_factors.php"
+                ],
+                "service/gsc": [
+                    "src/ServiceWorkbench/PageFactors.php",
+                    "src/ServiceWorkbench/PageFactorText.php",
+                    "tests/page_factors.php"
+                ],
+                "service/gsc_queries": [
+                    "src/ServiceWorkbench/PageFactors.php",
+                    "src/ServiceWorkbench/PageFactorText.php",
+                    "tests/page_factors.php"
+                ]
+            }
+        },
+        "verification/services32-20261218/review.json": {
+            "coverage": {
+                "service/action_plan": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/ai_mentions": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/ai_page_analysis": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/broken_links": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/competitor_analysis": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary",
+                    "all_branch_oracles"
+                ],
+                "service/content": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/content_gaps": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary",
+                    "all_branch_oracles"
+                ],
+                "service/conversion_opportunities": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/ctr_opportunities": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/fix_verification": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/ga4": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/geo_readiness": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/growth_opportunities": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/gsc": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/gsc_queries": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/history": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/images": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/indexability": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/internal_links": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/keyword_recommendations": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/metadata": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/mobile": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/monitoring": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/page_seo": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/pagespeed": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary",
+                    "all_branch_oracles"
+                ],
+                "service/post_fix_impact": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/rank_tracking": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/ranking_opportunities": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/reports": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/robots_sitemap": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/schema": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/search_intent": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/technical_seo": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/services32.yml": 50629582472,
+                ".github/workflows/shop33.yml": 50629585971,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Persisted results and membership",
+                "negative": "Invalid input and revoked access",
+                "integration": "Service persistence and boundaries with the new evidence on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": {
+                "service/ga4": [
+                    "src/ServiceWorkbench/PageFactors.php",
+                    "src/ServiceWorkbench/PageFactorText.php",
+                    "tests/page_factors.php"
+                ],
+                "service/gsc": [
+                    "src/ServiceWorkbench/PageFactors.php",
+                    "src/ServiceWorkbench/PageFactorText.php",
+                    "tests/page_factors.php"
+                ],
+                "service/gsc_queries": [
+                    "src/ServiceWorkbench/PageFactors.php",
+                    "src/ServiceWorkbench/PageFactorText.php",
+                    "tests/page_factors.php"
+                ]
+            }
+        },
+        "verification/seven-20261218/acceptance.md": {
+            "coverage": {
+                "factor/B14": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B15": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B16": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B17": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E14": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E16": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/seven33.yml": 50629589565,
+                ".github/workflows/shop33.yml": 50629585971,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Image and anchor corrections, 24 PDFs",
+                "negative": "Missing images, invalid limits and unmatched titles",
+                "integration": "Image and anchor suites, localized reports and persisted workspace scenarios on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/seven-20261218/review.json": {
+            "coverage": {
+                "factor/B14": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B16": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B17": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E14": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E16": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/seven33.yml": 50629589565,
+                ".github/workflows/shop33.yml": 50629585971,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Image and anchor corrections, 24 PDFs",
+                "negative": "Missing images, invalid limits and unmatched titles",
+                "integration": "Image and anchor suites, localized reports and persisted workspace scenarios on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/shop-20261219/acceptance.md": {
+            "coverage": {
+                "factor/A24": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L15": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M06": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M07": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M08": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M09": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M10": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M11": [
+                    "specification"
+                ],
+                "factor/M12": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M13": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M14": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M15": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M16": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M17": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M18": [
+                    "specification"
+                ],
+                "factor/M19": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M20": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M21": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M22": [
+                    "specification"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/shop33.yml": 50629585971,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Shop before/after reports",
+                "negative": "Unknown and broken shop inputs, threshold checks",
+                "integration": "Localized commerce and schema reports, shop33 integration on disposable MySQL on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/shop-20261219/review.json": {
+            "coverage": {
+                "factor/A24": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M07": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M11": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M16": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M18": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M22": [
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/shop33.yml": 50629585971,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Shop before/after reports",
+                "negative": "Unknown and broken shop inputs, threshold checks",
+                "integration": "Localized commerce and schema reports, shop33 integration on disposable MySQL on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/signals-20261219/acceptance.md": {
+            "coverage": {
+                "factor/B06": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/B11": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/B13": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C13": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/C15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/D12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/G01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/H11": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50629578807,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Eight before/after observations, 115 PDF pages",
+                "negative": "Invalid dates, privacy and bot rules, hidden content",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/signals-20261219/review.json": {
+            "coverage": {
+                "factor/B06": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B11": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B13": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C13": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C15": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D12": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G01": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H11": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50629578807,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Eight before/after observations, 115 PDF pages",
+                "negative": "Invalid dates, privacy and bot rules, hidden content",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/six-20261219/acceptance.md": {
+            "coverage": {
+                "factor/A02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/A15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/A16": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/A20": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/A29": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/A34": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50629578807,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "37 form profiles per locale and before/after captures",
+                "negative": "Robots, HTTP and DOM differences",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/six-20261219/review.json": {
+            "coverage": {
+                "factor/A02": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A15": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A16": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A20": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A29": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A34": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/six33.yml": 50629578807,
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "37 form profiles per locale and before/after captures",
+                "negative": "Robots, HTTP and DOM differences",
+                "integration": "Page capture and rendering suite, localized HTML/PDF and MySQL workspace on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": []
+        },
+        "verification/tri-20261218/acceptance.md": {
+            "coverage": {
+                "service/action_plan": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/ai_mentions": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/ai_page_analysis": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/broken_links": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/competitor_analysis": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/content": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/content_gaps": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/conversion_opportunities": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/ctr_opportunities": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/fix_verification": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/ga4": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/geo_readiness": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/gsc": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/gsc_queries": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/images": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/internal_links": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/keyword_recommendations": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/metadata": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/mobile": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/monitoring": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/page_seo": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/pagespeed": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/ranking_opportunities": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/reports": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/schema": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/search_intent": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/technical_seo": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/pdf-visual.yml": 50629629043,
+                ".github/workflows/shop33.yml": 50629585971,
+                ".github/workflows/page-factors.yml": 50629574823
+            },
+            "results": {
+                "positive": "Rendered schema reports and checked text order",
+                "negative": "Visibility, wrapping and truncation controls",
+                "integration": "Automated PDF order, text, visible regions and localized commerce reports. No manual PDF/UA claim on bb045913. Targeted recheck of changed dependencies; original scope and limitations retained."
+            },
+            "sources": {
+                "service/ga4": [
+                    "src/ServiceWorkbench/PageFactors.php",
+                    "src/ServiceWorkbench/PageFactorText.php",
+                    "tests/page_factors.php"
+                ],
+                "service/gsc": [
+                    "src/ServiceWorkbench/PageFactors.php",
+                    "src/ServiceWorkbench/PageFactorText.php",
+                    "tests/page_factors.php"
+                ],
+                "service/gsc_queries": [
+                    "src/ServiceWorkbench/PageFactors.php",
+                    "src/ServiceWorkbench/PageFactorText.php",
+                    "tests/page_factors.php"
+                ]
+            }
+        }
+    }
+}

@@ -8,20 +8,20 @@
 
 | 🔴 Не подтверждено | 🟢 Подтверждено |
 |:---|---:|
-| **30,58 %** · 544 критерия | **69,42 %** · 1 235 критериев |
-| −4,95 п. п. | +4,95 п. п. |
+| **28,56 %** · 508 критериев | **71,44 %** · 1 271 критериев |
+| −2,02 п. п. | +2,02 п. п. |
 
-**NO-GO** · [Бесплатный пилот](../config/first_pilot_scope_20261115.json) закрыт для клиентов. **Фактический процент готовности к запуску не установлен.** Изменение относительно [предыдущего отчёта](https://github.com/elgreloo-debug/aivisiory-codex/blob/5bb4ffb450bda24d7f589e2d6c446b2fceb4c0b7/docs/LAUNCH_REPORT_RU.md) рассчитано до округления. [10 факторов прошли четыре проверки, ещё 48 получили определения](../verification/review-3cc4faf1/README.md). [Все оставшиеся критерии](OPEN_CRITERIA_RU.md).
+**NO-GO** · [Бесплатный пилот](../config/first_pilot_scope_20261115.json) закрыт для клиентов. **Фактический процент готовности к запуску не установлен.** Изменение относительно [предыдущего отчёта](https://github.com/elgreloo-debug/aivisiory-codex/blob/3058e80bf5548193c94c6db2f9b478cfddb9c471/docs/LAUNCH_REPORT_RU.md) рассчитано до округления. [12 факторов по выгрузкам выбранной страницы прошли четыре проверки](../verification/page-factors-bb045913/README.md). [Все оставшиеся критерии](OPEN_CRITERIA_RU.md).
 
 | Объём | Было → стало | Готово | Δ, п. п. | Осталось |
 |---|---:|---:|---:|---:|
 | Сквозная приёмка сервисов | 0 → 0 из 35 | 0 % | 0 | 100 % |
 | Критерии сервисов | 280 → 280 из 350 | 80 % | 0 | 20 % |
-| Приёмка факторов | 187 → 197 из 349 | 56,45 % | +2,87 | 43,55 % |
+| Приёмка факторов | 197 → 209 из 349 | 59,89 % | +3,44 | 40,11 % |
 | Общие критерии с подтверждённой полной приёмкой | 9 → 9 из 33 | 27,27 % | 0 | 72,73 % |
 | Локальные задачи отдельно | 26 → 26 из 31 | 83,87 % | 0 | 16,13 % |
 
-Индекс показывает долю доказанных критериев в [матрице](../verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json). Каждый весит одинаково. Из 350 критериев сервисов зачтено 280, из 1 396 критериев факторов — 946. Из 33 общих условий приняты девять в [реестре уточнений](../config/local_acceptance_overlay_20261116.json). Локальные результаты не суммируются с ними. Индекс не измеряет затраты времени или вероятность запуска. Даже при 100 % требуется решение владельца.
+Индекс показывает долю доказанных критериев в [матрице](../verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json). Каждый весит одинаково. Из 350 критериев сервисов зачтено 280, из 1 396 критериев факторов — 982. Из 33 общих условий приняты девять в [реестре уточнений](../config/local_acceptance_overlay_20261116.json). Локальные результаты не суммируются с ними. Индекс не измеряет затраты времени или вероятность запуска. Даже при 100 % требуется решение владельца.
 
 **Охват текущего аудита.** [Импорт GSC и GA4](../verification/import-guard-64de2bf8/README.md). Ошибки заголовков и строк JSON, повторная загрузка, 50 000 и 1 000 000 строк. Внешних запросов к Google нет.
 
@@ -98,7 +98,7 @@
 | Порядок | Задача | Было / сейчас / Δ / осталось | Что проверить или исправить |
 |---|---|---|---|
 | 1 | №32 — сервисы | 0 % / 0 % / 0 / 100 % | [280/350 условий](SERVICE_ACCEPTANCE_RU.md). Проверить [Safari, поворот экрана, диктор и PDF/UA](../verification/tri-20261218/acceptance.md). |
-| 2 | №33 — факторы | 53,58 % / 56,45 % / +2,87 / 43,55 % | [Приняты 10 факторов](../verification/review-3cc4faf1/README.md). Осталось 152. Для M11, M18 и M22 нужны разрешённые обезличенные выгрузки. |
+| 2 | №33 — факторы | 56,45 % / 59,89 % / +3,44 / 40,11 % | [Приняты 12 факторов](../verification/page-factors-bb045913/README.md). Осталось 140. Для M11, M18 и M22 нужны разрешённые обезличенные выгрузки. |
 | 3 | №29 — безопасность | н/д / н/д / н/д / н/д | [Проверки](../verification/operator-scope-20261219/acceptance.md). Проверены смена роли, повторный вход, отзыв назначения в двух вкладках и отказ при повторе устаревшей формы. Проверить возврат из фона на реальном устройстве. |
 | 4 | №21,22,26 — ограничения и устойчивость | н/д / н/д / н/д / н/д | [Локальная проверка](../verification/resilience-20261218/operations.md) пройдена. На целевом сервере измерить пиковую нагрузку и постоянное хранилище, проверить доставку оповещений дежурному. |
 | 5 | №15,1 — загрузки | н/д / н/д / н/д / н/д | [Сквозной тест](../verification/customer-path-20261219/acceptance.md). После истечения сессии повторно выбран CSV и подтверждён источник USER_IMPORTED. Для больших загрузок проверить разрывы соединения, возобновление и полный HTTP-бюджет. |
@@ -202,7 +202,7 @@
 | data:cleanup | Полный retention apply/holds/audit/restore/scheduled cleanup проверен. | 0 % | 0 % | 0 | 100 % | Проверить охват инвентаризации, ручное подтверждение и восстановление. Автоудаление отключено. |
 | data:account | Все применимые account/project data категории имеют завершённый lifecycle. | 0 % | 0 % | 0 | 100 % | Сопоставить локальные результаты с полным условием и проверить отказ. |
 | resilience:faults | Пройдены изолированные worker/MySQL/network/container fault scenarios. | 100 % | 100 % | 0 | 0 % | [Аварии MySQL, разрыв соединения и остановка контейнера](../verification/resilience-20261218/operations.md). Рабочее окружение не проверялось. |
-| resilience:soak | Пройдена длительная нагрузка и CPU/memory/disk ограничения. | 100 % | 100 % | 0 | 0 % | [Нагрузка PHP 300 секунд, CPU, память и временный диск](../verification/p0-coverage-20261220/operations.json). Рабочее окружение не проверялось. |
+| resilience:soak | Пройдена длительная нагрузка и CPU/memory/disk ограничения. | 100 % | 100 % | 0 | 0 % | [Нагрузка PHP 300 секунд, CPU, память и временный диск](../verification/page-factors-bb045913/operations.json). Рабочее окружение не проверялось. |
 | resilience:observability | Health/logs/локальные alerts охватывают обязательные отказы. | 100 % | 100 % | 0 | 0 % | [Локальные сигналы, журнал и восстановление](../verification/resilience-20261218/operations.md). Рабочее окружение не проверялось. |
 | backup:local | Локальные rotation/schedule/integrity/notifications/restore drills приняты. | 100 % | 100 % | 0 | 0 % | [Протокол](../verification/backup-local-20261220/review.json) · Повторять при изменениях. |
 | backup:objectives | RPO/RTO, ключи и сроки архивов утверждены. | 100 % | 100 % | 0 | 0 % | [Решение владельца](../config/backup_objectives.json) · 24 ч / 4 ч, архивы 30 дней, ключи отдельно, резервный доступ владельца. |
@@ -296,22 +296,22 @@
 | F13 | Link opportunities | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/F13.json) · Упоминания с явно указанным отсутствием ссылки на целевой URL. |
 | F14 | Authority signals | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/F14.json) · Хосты редакционных ссылок с автором. Общая оценка не рассчитывается. |
 | F15 | Unnatural link patterns | 100 % | 100 % | 0 | 0 % | [4/4](../verification/full-acceptance/factor/F15.json) · Совпадения анкоров между внешними хостами. Причина неизвестна. |
-| P03 | High Traffic / Low Conversion | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/P03.json) · [Определение](factor-specs/P.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
+| P03 | High Traffic / Low Conversion | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/P03.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |
 | P04 | Low Keyword Coverage | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/P04.json) · [Определение](factor-specs/P.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
 | P06 | Competitor Content Gaps | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/P06.json) · [Определение](factor-specs/P.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
 | P08 | Weak Internal Linking | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/P08.json) · [Определение](factor-specs/P.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
-| P09 | Low Commercial Intent Traffic | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
-| P10 | AI Citation Opportunities | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
+| P09 | Low Commercial Intent Traffic | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
+| P10 | AI Citation Opportunities | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
 | P11 | Indexation Blockers | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/P11.json) · [Определение](factor-specs/P.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
-| P12 | High Revenue / CRO Opportunities | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
+| P12 | High Revenue / CRO Opportunities | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
 | P13 | Missing Topic Clusters | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/P13.json) · [Определение](factor-specs/P.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
 | P14 | Underperforming Landing Pages | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/P14.json) · [Определение](factor-specs/P.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
-| P15 | High-Value Keyword Opportunities | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
-| P16 | Content Refresh Opportunities | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
+| P15 | High-Value Keyword Opportunities | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
+| P16 | Content Refresh Opportunities | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
 | P17 | SERP Feature Opportunities | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/P17.json) · [Определение](factor-specs/P.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
 | P18 | Mobile UX Improvements | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/P18.json) · [Определение](factor-specs/P.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
 | P19 | Conversion Funnel Improvements | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/P19.json) · [Определение](factor-specs/P.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
-| P20 | Competitor Weakness Opportunities | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
+| P20 | Competitor Weakness Opportunities | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить соседние периоды, неполные данные и повтор после изменения. |
 | A02 | Indexability | 100 % | 100 % | 0 | 0 % | [4/4](../verification/six-20261219/acceptance.md) · Проверены HTTP, robots.txt для Googlebot, meta, заголовок и canonical. Фактическая индексация неизвестна. |
 | A14 | Duplicate URLs | 100 % | 100 % | 0 | 0 % | [4/4](../verification/four-20261218/acceptance.md) · Повторы в предоставленном списке URL. |
 | A15 | JavaScript rendering | 100 % | 100 % | 0 | 0 % | [4/4](../verification/six-20261219/acceptance.md) · Сверены содержание, ссылки и метаданные с JavaScript и без него на одной ширине. |
@@ -327,13 +327,13 @@
 | A29 | Security-related SEO problems | 100 % | 100 % | 0 | 0 % | [4/4](../verification/six-20261219/acceptance.md) · Проверены схема страницы, незашифрованные ресурсы и адреса отправки форм в HTML. |
 | A30 | Duplicate and near-duplicate pages | 100 % | 100 % | 0 | 0 % | [4/4](../verification/four-20261218/acceptance.md) · Хеши и лексическое сходство переданных текстов. |
 | A31 | Incorrect canonicalization | 100 % | 100 % | 0 | 0 % | [4/4](../verification/cluster-20261219/acceptance.md) · Единственный ожидаемый canonical основной страницы. |
-| A33 | Index coverage | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сравнить доступный адрес, запрет и отсутствующий ответ. Не подменять отсутствие данных отрицательным результатом. |
+| A33 | Index coverage | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сравнить доступный адрес, запрет и отсутствующий ответ. Не подменять отсутствие данных отрицательным результатом. |
 | A34 | Rendering differences between raw HTML and rendered DOM | 100 % | 100 % | 0 | 0 % | [4/4](../verification/six-20261219/acceptance.md) · Сопоставлены исходный HTML и DOM после выполнения сценариев по шести признакам. |
 | B05 | Primary Keyword | 100 % | 100 % | 0 | 0 % | [4/4](../verification/focus-20261219/acceptance.md) · Совпадения заданной фразы по целым словам. Без ввода фразы оценка пропускается. |
 | B06 | Secondary Keywords | 100 % | 100 % | 0 | 0 % | [4/4](../verification/signals-20261219/acceptance.md) · Фразы сверяются по целым словам. Показаны номера пропущенных фраз. |
 | B07 | Search Intent | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/B07.json) · [Определение](factor-specs/B.md) · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
 | B08 | Semantic Coverage | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/B08.json) · [Определение](factor-specs/B.md) · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
-| B09 | Content Originality | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
+| B09 | Content Originality | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
 | B10 | Content Depth | 100 % | 100 % | 0 | 0 % | [4/4](../verification/access-20261219/acceptance.md) · Оценка числа видимых слов. Полноту ответа оценивает редактор. |
 | B11 | Content Freshness | 100 % | 100 % | 0 | 0 % | [4/4](../verification/signals-20261219/acceptance.md) · Возраст по дате изменения и времени HTTP-снимка с заданным периодом пересмотра. |
 | B12 | Keyword Placement | 100 % | 100 % | 0 | 0 % | [4/4](../verification/focus-20261219/acceptance.md) · Раздельно сверены title, H1, описание и абзацы. |
@@ -346,13 +346,13 @@
 | B20 | Duplicate Content | 100 % | 100 % | 0 | 0 % | [4/4](../verification/graph-20261218/acceptance.md) · Импорт графа. При изменении методики повторить тесты. |
 | B21 | Topical Relevance | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/B21.json) · [Определение](factor-specs/B.md) · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
 | B22 | Content Readability | 100 % | 100 % | 0 | 0 % | [4/4](../verification/brief-20261218/acceptance.md) · Длина фрагментов в словах и предел редактора. |
-| B23 | Content Accuracy | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
+| B23 | Content Accuracy | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
 | B24 | Search Intent Alignment | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/B24.json) · [Определение](factor-specs/B.md) · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
 | B25 | Missing Important Sections | 100 % | 100 % | 0 | 0 % | [4/4](../verification/brief-20261218/acceptance.md) · Пропущенные H2/H3 из задания. |
-| B27 | Content Gap | 0 % | 100 % | +100 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
+| B27 | Content Gap | 100 % | 100 % | 0 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
 | B28 | Topical Clusters | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/B28.json) · [Определение](factor-specs/B.md) · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
 | B29 | Entity Coverage | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/B29.json) · [Определение](factor-specs/B.md) · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
-| B30 | Information Gain | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
+| B30 | Information Gain | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
 | B31 | Helpful Content | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/B31.json) · [Определение](factor-specs/B.md) · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
 | B32 | Content-to-Query Relevance | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/B32.json) · [Определение](factor-specs/B.md) · Сравнить HTML с признаком, без него и с дублем. Проверить извлечённое значение. |
 | E02 | Topic clusters | 100 % | 100 % | 0 | 0 % | [4/4](../verification/eight-20261219/acceptance.md) · Проверена достижимость страниц в заданной теме с учётом дублей и циклов. |
@@ -373,11 +373,11 @@
 | C07 | Render-blocking resources | 100 % | 100 % | 0 | 0 % | [4/4](../verification/focus-20261219/acceptance.md) · Стили и синхронные скрипты в head. Фактическая задержка требует трассировки. |
 | C08 | CSS optimization | 100 % | 100 % | 0 | 0 % | [4/4](../verification/focus-20261219/acceptance.md) · Проверены повторы CSS с учётом адреса base. Размеры и неиспользуемые правила не определяются. |
 | C09 | JavaScript optimization | 100 % | 100 % | 0 | 0 % | [4/4](../verification/focus-20261219/acceptance.md) · Проверены повторы JS, отложенные и асинхронные подключения. Скрипты не выполняются. |
-| C10 | Image compression | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить единицы, p75, пустую выборку и различие полевых и лабораторных данных. |
+| C10 | Image compression | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить единицы, p75, пустую выборку и различие полевых и лабораторных данных. |
 | C11 | WebP/AVIF | 100 % | 100 % | 0 | 0 % | [4/4](../verification/resources-20261219/acceptance.md) · Проверены WebP и AVIF в src, простых srcset и picture. |
 | C12 | Lazy Loading | 100 % | 100 % | 0 | 0 % | [4/4](../verification/resources-20261219/acceptance.md) · Сверены два счётчика loading. Реальный момент загрузки не измерен. |
 | C13 | Browser caching | 100 % | 100 % | 0 | 0 % | [4/4](../verification/signals-20261219/acceptance.md) · Cache-Control страницы, включая конфликт директив и защиту приватных данных. |
-| C14 | CDN | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить единицы, p75, пустую выборку и различие полевых и лабораторных данных. |
+| C14 | CDN | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить единицы, p75, пустую выборку и различие полевых и лабораторных данных. |
 | C15 | Font optimization | 100 % | 100 % | 0 | 0 % | [4/4](../verification/signals-20261219/acceptance.md) · Повторные и некорректные адреса предзагрузки шрифтов и режим crossorigin. |
 | C16 | HTML/CSS/JS payload | 100 % | 100 % | 0 | 0 % | [4/4](../verification/resources-20261219/acceptance.md) · Переданные байты HTML, CSS и JS в журнале одной загрузки. |
 | C17 | Mobile performance | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/C17.json) · [Определение](factor-specs/C.md) · Проверить единицы, p75, пустую выборку и различие полевых и лабораторных данных. |
@@ -385,7 +385,7 @@
 | C19 | Third-party scripts | 100 % | 100 % | 0 | 0 % | [4/4](../verification/resources-20261219/acceptance.md) · Поддомены, относительные ссылки, base и неразобранные адреса скриптов. |
 | C20 | Network requests | 100 % | 100 % | 0 | 0 % | [4/4](../verification/resources-20261219/acceptance.md) · Запросы, повторы и ошибки по журналу. Пустой журнал не даёт измерения. |
 | C21 | Main-thread blocking | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/C21.json) · [Определение](factor-specs/C.md) · Проверить единицы, p75, пустую выборку и различие полевых и лабораторных данных. |
-| C22 | Server response time | 0 % | 100 % | +100 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
+| C22 | Server response time | 100 % | 100 % | 0 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
 | G01 | AI crawler accessibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/signals-20261219/acceptance.md) · Правила robots.txt по адресу для четырёх ботов. Фактический доступ проверять по журналам. |
 | G02 | AI Search eligibility | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/G02.json) · [Определение](factor-specs/G.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
 | G03 | Google AI Overviews visibility | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/G03.json) · [Определение](factor-specs/G.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
@@ -395,9 +395,9 @@
 | G07 | Microsoft Copilot visibility | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/G07.json) · [Определение](factor-specs/G.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
 | G08 | AI Answer Relevance | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/G08.json) · [Определение](factor-specs/G.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
 | G09 | Entity Clarity | 100 % | 100 % | 0 | 0 % | [4/4](../verification/formsgeo-20261219/acceptance.md) · Указание имени у типизированных сущностей JSON-LD. |
-| G10 | Factual Accuracy | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
+| G10 | Factual Accuracy | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
 | G11 | Source Credibility | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/G11.json) · [Определение](factor-specs/G.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
-| G12 | Unique Information | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
+| G12 | Unique Information | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
 | G13 | Answer Completeness | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/G13.json) · [Определение](factor-specs/G.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
 | G14 | Content Structure | 100 % | 100 % | 0 | 0 % | [4/4](../verification/formsgeo-20261219/acceptance.md) · Пустые и повторяющиеся заголовки страницы. |
 | G15 | Brand Consistency | 100 % | 100 % | 0 | 0 % | [4/4](../verification/formsgeo-20261219/acceptance.md) · Сопоставление заголовков с заданным названием бренда по границам слова. |
@@ -408,37 +408,37 @@
 | G22 | Prompt Coverage | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/G22.json) · [Определение](factor-specs/G.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
 | G23 | Competitor AI Share | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/G23.json) · [Определение](factor-specs/G.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
 | G24 | AI Brand Visibility | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/G24.json) · [Определение](factor-specs/G.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
-| G25 | AI Recommendation Presence | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
-| G26 | AI Source Attribution | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
+| G25 | AI Recommendation Presence | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
+| G26 | AI Source Attribution | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
 | G27 | AI Content Accessibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/access-20261219/acceptance.md) · Проверены пропущенные alt, имена кнопок, подписи полей. Доступ ИИ к сайту не измерялся. |
 | G28 | AI Answer Coverage | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/G28.json) · [Определение](factor-specs/G.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
-| G29 | Brand Entity Consistency | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
-| G30 | Structured Information Quality | 0 % | 100 % | +100 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
+| G29 | Brand Entity Consistency | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сверить с сохранённым ответом и контрольным запросом без упоминания. Зафиксировать модель и дату. |
+| G30 | Structured Information Quality | 100 % | 100 % | 0 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
 | H01 | Value Proposition | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/H01.json) · [Определение](factor-specs/H.md) · Проверить определение события, нулевой трафик и повтор одного события. |
 | H02 | CTA Visibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/formsgeo-20261219/acceptance.md) · Отдельный счётчик неактивных призывов. Положение кнопки требует просмотра страницы. |
-| H03 | CTA Clarity | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить определение события, нулевой трафик и повтор одного события. |
+| H03 | CTA Clarity | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить определение события, нулевой трафик и повтор одного события. |
 | H04 | Above-the-Fold Content | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/H04.json) · [Определение](factor-specs/H.md) · Проверить определение события, нулевой трафик и повтор одного события. |
 | H05 | Form Friction | 100 % | 100 % | 0 | 0 % | [4/4](../verification/formsgeo-20261219/acceptance.md) · Обязательные поля без подписи. Отказы пользователей по HTML не измеряются. |
-| H06 | Trust Signals | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить определение события, нулевой трафик и повтор одного события. |
+| H06 | Trust Signals | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить определение события, нулевой трафик и повтор одного события. |
 | H07 | Pricing Clarity | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/H07.json) · [Определение](factor-specs/H.md) · Сверить цену с составом платежа, налогами и обязательными комиссиями. |
 | H08 | Mobile Conversion | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/H08.json) · [Определение](factor-specs/H.md) · Проверить определение события, нулевой трафик и повтор одного события. |
-| H09 | Checkout UX | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить определение события, нулевой трафик и повтор одного события. |
+| H09 | Checkout UX | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить определение события, нулевой трафик и повтор одного события. |
 | H10 | Contact Accessibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/focus-20261219/acceptance.md) · Выявляются скрытые, безымянные и исключённые из порядка обхода контактные ссылки. Требуется ручная проверка доступности сайта. |
 | H11 | Navigation Clarity | 100 % | 100 % | 0 | 0 % | [4/4](../verification/signals-20261219/acceptance.md) · Пустые и общие названия, разные назначения одинаковых подписей меню. |
-| H12 | Error Handling | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить определение события, нулевой трафик и повтор одного события. |
-| H13 | Product Information | 0 % | 100 % | +100 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
-| H14 | Social Proof | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить определение события, нулевой трафик и повтор одного события. |
+| H12 | Error Handling | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить определение события, нулевой трафик и повтор одного события. |
+| H13 | Product Information | 100 % | 100 % | 0 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
+| H14 | Social Proof | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить определение события, нулевой трафик и повтор одного события. |
 | H15 | Objection Handling | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/H15.json) · [Определение](factor-specs/H.md) · Проверить определение события, нулевой трафик и повтор одного события. |
 | H16 | Accessibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/access-20261219/acceptance.md) · Контроль имён действий и полей. Скрытые кнопки исключены. |
-| H17 | A/B Testing Opportunities | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить определение события, нулевой трафик и повтор одного события. |
+| H17 | A/B Testing Opportunities | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить определение события, нулевой трафик и повтор одного события. |
 | H18 | Lead Generation | 100 % | 100 % | 0 | 0 % | [4/4](../verification/formsgeo-20261219/acceptance.md) · Контактные поля без имени или подписи. Исключены формы поиска и пароля. |
 | H19 | Conversion Funnel | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/H19.json) · [Определение](factor-specs/H.md) · Проверить определение события, нулевой трафик и повтор одного события. |
-| H20 | Landing Page Effectiveness | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/H20.json) · [Определение](factor-specs/H.md) · Проверить определение события, нулевой трафик и повтор одного события. |
-| H21 | User Journey | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить определение события, нулевой трафик и повтор одного события. |
+| H20 | Landing Page Effectiveness | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H20.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |
+| H21 | User Journey | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить определение события, нулевой трафик и повтор одного события. |
 | H22 | Form Abandonment | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/H22.json) · [Определение](factor-specs/H.md) · Проверить определение события, нулевой трафик и повтор одного события. |
-| H23 | Purchase Friction | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить определение события, нулевой трафик и повтор одного события. |
+| H23 | Purchase Friction | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить определение события, нулевой трафик и повтор одного события. |
 | H24 | Conversion Tracking | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/H24.json) · [Определение](factor-specs/H.md) · Проверить определение события, нулевой трафик и повтор одного события. |
-| H26 | Lead Conversion Rate | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/H26.json) · [Определение](factor-specs/H.md) · Проверить определение события, нулевой трафик и повтор одного события. |
+| H26 | Lead Conversion Rate | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/H26.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |
 | H28 | Average Order Value | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/H28.json) · [Определение](factor-specs/H.md) · Проверить определение события, нулевой трафик и повтор одного события. |
 | H29 | Funnel Drop-off | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/H29.json) · [Определение](factor-specs/H.md) · Проверить определение события, нулевой трафик и повтор одного события. |
 | H30 | Qualified Lead Rate | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/H30.json) · [Определение](factor-specs/H.md) · Проверить определение события, нулевой трафик и повтор одного события. |
@@ -449,14 +449,14 @@
 | I05 | Accessibility | 100 % | 100 % | 0 | 0 % | [4/4](../verification/access-20261219/acceptance.md) · Проверены явные дефекты подписей. Полная доступность требует проверки диктором. |
 | I06 | Form usability | 100 % | 100 % | 0 | 0 % | [4/4](../verification/formsgeo-20261219/acceptance.md) · Подписи полей с учётом владельца формы, включая атрибут form. |
 | I07 | Search and filters | 100 % | 100 % | 0 | 0 % | [4/4](../verification/formsgeo-20261219/acceptance.md) · Поиск и фильтры без подписей. Скрытые и отключённые поля исключены. |
-| I08 | Pop-ups | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить реальное действие на мобильном и настольном экранах и отсутствие телеметрии. |
+| I08 | Pop-ups | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить реальное действие на мобильном и настольном экранах и отсутствие телеметрии. |
 | I09 | Layout stability | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/I09.json) · [Определение](factor-specs/I.md) · Проверить реальное действие на мобильном и настольном экранах и отсутствие телеметрии. |
-| I10 | Error messages | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить реальное действие на мобильном и настольном экранах и отсутствие телеметрии. |
+| I10 | Error messages | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить реальное действие на мобильном и настольном экранах и отсутствие телеметрии. |
 | I11 | User engagement | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/I11.json) · [Определение](factor-specs/I.md) · Проверить реальное действие на мобильном и настольном экранах и отсутствие телеметрии. |
 | I12 | Scroll depth | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/I12.json) · [Определение](factor-specs/I.md) · Проверить реальное действие на мобильном и настольном экранах и отсутствие телеметрии. |
 | I13 | CTA interactions | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/I13.json) · [Определение](factor-specs/I.md) · Проверить реальное действие на мобильном и настольном экранах и отсутствие телеметрии. |
-| I14 | Repeat visits | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить реальное действие на мобильном и настольном экранах и отсутствие телеметрии. |
-| I15 | Navigation paths | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить реальное действие на мобильном и настольном экранах и отсутствие телеметрии. |
+| I14 | Repeat visits | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить реальное действие на мобильном и настольном экранах и отсутствие телеметрии. |
+| I15 | Navigation paths | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить реальное действие на мобильном и настольном экранах и отсутствие телеметрии. |
 | I16 | Mobile usability | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/I16.json) · [Определение](factor-specs/I.md) · Проверить реальное действие на мобильном и настольном экранах и отсутствие телеметрии. |
 | I17 | User friction | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/I17.json) · [Определение](factor-specs/I.md) · Проверить реальное действие на мобильном и настольном экранах и отсутствие телеметрии. |
 | I18 | Interface clarity | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/I18.json) · [Определение](factor-specs/I.md) · Проверить реальное действие на мобильном и настольном экранах и отсутствие телеметрии. |
@@ -466,27 +466,27 @@
 | J04 | Navigational intent | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/J04.json) · [Определение](factor-specs/J.md) · Сопоставить запросы разных намерений при одинаковой лексике, языке и регионе. |
 | J05 | Local intent | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/J05.json) · [Определение](factor-specs/J.md) · Сопоставить запросы разных намерений при одинаковой лексике, языке и регионе. |
 | J06 | SERP competitors | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/J06.json) · [Определение](factor-specs/J.md) · Сопоставить запросы разных намерений при одинаковой лексике, языке и регионе. |
-| J07 | Content gaps | 0 % | 100 % | +100 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
-| J08 | Keyword gaps | 0 % | 100 % | +100 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
+| J07 | Content gaps | 100 % | 100 % | 0 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
+| J08 | Keyword gaps | 100 % | 100 % | 0 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
 | J09 | Topic gaps | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/J09.json) · [Определение](factor-specs/J.md) · Сопоставить запросы разных намерений при одинаковой лексике, языке и регионе. |
 | J10 | Competitor ranking | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/J10.json) · [Определение](factor-specs/J.md) · Сопоставить запросы разных намерений при одинаковой лексике, языке и регионе. |
 | J11 | Competitor content quality | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/J11.json) · [Определение](factor-specs/J.md) · Сопоставить запросы разных намерений при одинаковой лексике, языке и регионе. |
 | J12 | Competitor page structure | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/J12.json) · [Определение](factor-specs/J.md) · Сопоставить запросы разных намерений при одинаковой лексике, языке и регионе. |
-| J13 | Competitor backlinks | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/J13.json) · [Определение](factor-specs/J.md) · Сопоставить запросы разных намерений при одинаковой лексике, языке и регионе. |
+| J13 | Competitor backlinks | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/J13.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |
 | J14 | SERP features | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/J14.json) · [Определение](factor-specs/J.md) · Сопоставить запросы разных намерений при одинаковой лексике, языке и регионе. |
 | J16 | Seasonal demand | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/J16.json) · [Определение](factor-specs/J.md) · Сопоставить запросы разных намерений при одинаковой лексике, языке и регионе. |
-| J17 | Commercial relevance | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сопоставить запросы разных намерений при одинаковой лексике, языке и регионе. |
-| J19 | Ranking opportunities | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/J19.json) · [Определение](factor-specs/J.md) · Сопоставить запросы разных намерений при одинаковой лексике, языке и регионе. |
+| J17 | Commercial relevance | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сопоставить запросы разных намерений при одинаковой лексике, языке и регионе. |
+| J19 | Ranking opportunities | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/J19.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |
 | K09 | Title effectiveness | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/K09.json) · [Определение](factor-specs/K.md) · Сравнить выборки по запросу и странице, проверить нулевые показы. |
 | K10 | Description effectiveness | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/K10.json) · [Определение](factor-specs/K.md) · Сравнить выборки по запросу и странице, проверить нулевые показы. |
 | K11 | Rich results | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/K11.json) · [Определение](factor-specs/K.md) · Сравнить выборки по запросу и странице, проверить нулевые показы. |
 | K12 | SERP features | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/K12.json) · [Определение](factor-specs/K.md) · Сравнить выборки по запросу и странице, проверить нулевые показы. |
-| K13 | Search appearance | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сравнить выборки по запросу и странице, проверить нулевые показы. |
+| K13 | Search appearance | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сравнить выборки по запросу и странице, проверить нулевые показы. |
 | K14 | AI Overviews presence, если можно подтвердить | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/K14.json) · [Определение](factor-specs/K.md) · Сравнить выборки по запросу и странице, проверить нулевые показы. |
-| K15 | CTR decline | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/K15.json) · [Определение](factor-specs/K.md) · Сравнить выборки по запросу и странице, проверить нулевые показы. |
-| K16 | Ranking decline | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/K16.json) · [Определение](factor-specs/K.md) · Сравнить выборки по запросу и странице, проверить нулевые показы. |
+| K15 | CTR decline | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/K15.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |
+| K16 | Ranking decline | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/K16.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |
 | K17 | Search demand changes | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/K17.json) · [Определение](factor-specs/K.md) · Сравнить выборки по запросу и странице, проверить нулевые показы. |
-| K18 | Snippet optimization opportunities | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/K18.json) · [Определение](factor-specs/K.md) · Сравнить выборки по запросу и странице, проверить нулевые показы. |
+| K18 | Snippet optimization opportunities | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/K18.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |
 | L01 | Organization | 100 % | 100 % | 0 | 0 % | [4/4](../verification/cluster-20261219/acceptance.md) · Проверка заполнения полей JSON-LD по профилю name, url. |
 | L02 | LocalBusiness | 100 % | 100 % | 0 | 0 % | [4/4](../verification/cluster-20261219/acceptance.md) · Проверка заполнения полей JSON-LD по профилю name, address. |
 | L03 | Product | 100 % | 100 % | 0 | 0 % | [4/4](../verification/cluster-20261219/acceptance.md) · Проверка заполнения полей JSON-LD по профилю name, image. |
@@ -524,56 +524,56 @@
 | M20 | Catalog navigation | 100 % | 100 % | 0 | 0 % | [4/4](../verification/flows-20261219/acceptance.md) · Сопоставлены адреса, ответы каталога и карточки, ссылка перехода и артикул. |
 | M21 | Transactional intent | 100 % | 100 % | 0 | 0 % | [4/4](../verification/flows-20261219/acceptance.md) · Сверены адрес оформления, ответ и сохранение выбранного артикула. |
 | M22 | Purchase funnel | 75 % | 75 % | 0 | 25 % | [3/4](../verification/eight-20261219/acceptance.md) · Нужны реальные обезличенные события и контрольные итоги одной группы за период. |
-| N01 | Google Business Profile | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сопоставить два региона, языковые версии и отсутствующую локаль. |
-| N02 | Local relevance | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сопоставить два региона, языковые версии и отсутствующую локаль. |
-| N03 | Business information consistency | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сопоставить два региона, языковые версии и отсутствующую локаль. |
-| N04 | Address | 0 % | 100 % | +100 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
-| N05 | Opening hours | 0 % | 100 % | +100 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
-| N06 | Business categories | 0 % | 100 % | +100 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
-| N07 | Local reviews | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сопоставить два региона, языковые версии и отсутствующую локаль. |
+| N01 | Google Business Profile | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сопоставить два региона, языковые версии и отсутствующую локаль. |
+| N02 | Local relevance | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сопоставить два региона, языковые версии и отсутствующую локаль. |
+| N03 | Business information consistency | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сопоставить два региона, языковые версии и отсутствующую локаль. |
+| N04 | Address | 100 % | 100 % | 0 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
+| N05 | Opening hours | 100 % | 100 % | 0 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
+| N06 | Business categories | 100 % | 100 % | 0 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
+| N07 | Local reviews | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сопоставить два региона, языковые версии и отсутствующую локаль. |
 | N08 | Local landing pages | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/N08.json) · [Определение](factor-specs/N.md) · Сопоставить два региона, языковые версии и отсутствующую локаль. |
-| N09 | Regional search intent | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сопоставить два региона, языковые версии и отсутствующую локаль. |
+| N09 | Regional search intent | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сопоставить два региона, языковые версии и отсутствующую локаль. |
 | N10 | Hreflang | 100 % | 100 % | 0 | 0 % | [4/4](../verification/cluster-20261219/acceptance.md) · Обратные ссылки между переводами, включая пропуски HTML. |
-| N12 | Currency localization | 0 % | 100 % | +100 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
-| N13 | Regional content | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сопоставить два региона, языковые версии и отсутствующую локаль. |
-| N14 | Translation quality | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сопоставить два региона, языковые версии и отсутствующую локаль. |
+| N12 | Currency localization | 100 % | 100 % | 0 | 0 % | [4/4](../verification/review-3cc4faf1/README.md) · Проверены определение, исходные данные, контрпримеры, повторный анализ и PDF. |
+| N13 | Regional content | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сопоставить два региона, языковые версии и отсутствующую локаль. |
+| N14 | Translation quality | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сопоставить два региона, языковые версии и отсутствующую локаль. |
 | N15 | International canonicalization | 100 % | 100 % | 0 | 0 % | [4/4](../verification/cluster-20261219/acceptance.md) · Собственные канонические адреса переводов. |
 | O01 | Google Search Console | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/O01.json) · [Определение](factor-specs/O.md) · [Проверены компоненты](../verification/windows-o14/README.md). Сверить атрибуцию и период с исходной выгрузкой при смене часового пояса. |
 | O02 | Google Analytics 4 | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/O02.json) · [Определение](factor-specs/O.md) · [Проверены компоненты](../verification/windows-o14/README.md). Сверить атрибуцию и период с исходной выгрузкой при смене часового пояса. |
 | O03 | PageSpeed Insights | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/O03.json) · [Определение](factor-specs/O.md) · Сверить атрибуцию и период с исходной выгрузкой при смене часового пояса. |
 | O04 | DataForSEO | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/O04.json) · [Определение](factor-specs/O.md) · Сверить атрибуцию и период с исходной выгрузкой при смене часового пояса. |
-| O05 | Backlink data | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/O05.json) · [Определение](factor-specs/O.md) · Сверить атрибуцию и период с исходной выгрузкой при смене часового пояса. |
+| O05 | Backlink data | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/O05.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |
 | O06 | AI Monitoring | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/O06.json) · [Определение](factor-specs/O.md) · Сверить атрибуцию и период с исходной выгрузкой при смене часового пояса. |
-| O07 | CRM attribution | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сверить атрибуцию и период с исходной выгрузкой при смене часового пояса. |
+| O07 | CRM attribution | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Сверить атрибуцию и период с исходной выгрузкой при смене часового пояса. |
 | O08 | Revenue attribution | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/O08.json) · [Определение](factor-specs/O.md) · Сверить атрибуцию и период с исходной выгрузкой при смене часового пояса. |
 | O09 | Conversion tracking | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/O09.json) · [Определение](factor-specs/O.md) · Сверить атрибуцию и период с исходной выгрузкой при смене часового пояса. |
 | O10 | Traffic source classification | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/O10.json) · [Определение](factor-specs/O.md) · Сверить атрибуцию и период с исходной выгрузкой при смене часового пояса. |
 | O12 | Event tracking | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/O12.json) · [Определение](factor-specs/O.md) · Сверить атрибуцию и период с исходной выгрузкой при смене часового пояса. |
 | O14 | Historical comparisons | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/O14.json) · [Определение](factor-specs/O.md) · [Проверены компоненты](../verification/windows-o14/README.md). Сверить атрибуцию и период с исходной выгрузкой при смене часового пояса. |
-| O15 | Data freshness | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/O15.json) · [Определение](factor-specs/O.md) · Сверить атрибуцию и период с исходной выгрузкой при смене часового пояса. |
-| O16 | Data reliability | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/O16.json) · [Определение](factor-specs/O.md) · Сверить атрибуцию и период с исходной выгрузкой при смене часового пояса. |
+| O15 | Data freshness | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/O15.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |
+| O16 | Data reliability | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/O16.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |
 | O17 | API data availability | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/O17.json) · [Определение](factor-specs/O.md) · Сверить атрибуцию и период с исходной выгрузкой при смене часового пояса. |
-| O18 | Missing data handling | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/O18.json) · [Определение](factor-specs/O.md) · Сверить атрибуцию и период с исходной выгрузкой при смене часового пояса. |
+| O18 | Missing data handling | 25 % | 100 % | +75 | 0 % | [4/4](../verification/full-acceptance/factor/O18.json) · [Выгрузка выбранной страницы, отчёт и повтор](../verification/page-factors-bb045913/README.md) |
 | D01 | Experience | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/D01.json) · [Определение](factor-specs/D.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
-| D02 | Expertise | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
-| D03 | Authoritativeness | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
+| D02 | Expertise | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
+| D03 | Authoritativeness | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
 | D04 | Trustworthiness | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/D04.json) · [Определение](factor-specs/D.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
 | D06 | Company information | 100 % | 100 % | 0 | 0 % | [4/4](../verification/focus-20261219/acceptance.md) · Название проверяется у самой организации. Имя из соседнего узла не подходит. |
 | D07 | Contact information | 100 % | 100 % | 0 | 0 % | [4/4](../verification/resources-20261219/acceptance.md) · Ссылки на контакты, телефон и почту. Работа канала требует проверки. |
 | D08 | Privacy Policy | 100 % | 100 % | 0 | 0 % | [4/4](../verification/resources-20261219/acceptance.md) · Отделены ссылки на политику от совпадений в названиях товаров. |
 | D09 | Terms of Service | 100 % | 100 % | 0 | 0 % | [4/4](../verification/resources-20261219/acceptance.md) · Проверены ссылки на условия без совпадений с поисковыми терминами. |
 | D10 | Source credibility | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/D10.json) · [Определение](factor-specs/D.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
-| D11 | Factual accuracy | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
+| D11 | Factual accuracy | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
 | D12 | Evidence and references | 100 % | 100 % | 0 | 0 % | [4/4](../verification/signals-20261219/acceptance.md) · Проверены явно размеченные ссылки на источники. Подтверждение фактов требует чтения источников. |
-| D13 | Real case studies | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
-| D14 | Testimonials | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
-| D15 | Reviews | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
+| D13 | Real case studies | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
+| D14 | Testimonials | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
+| D15 | Reviews | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
 | D16 | Content ownership | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/D16.json) · [Определение](factor-specs/D.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
 | D17 | Editorial transparency | 25 % | 25 % | 0 | 75 % | [1/4](../verification/full-acceptance/factor/D17.json) · [Определение](factor-specs/D.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
 | D18 | Update dates | 100 % | 100 % | 0 | 0 % | [4/4](../verification/focus-20261219/acceptance.md) · Проверены дата изменения, конфликт и отсутствие значения. Дата публикации исключена. |
-| D19 | Reputation signals | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
-| D20 | Commercial trust | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
-| D21 | Potentially misleading claims | 0 % | 25 % | +25 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
+| D19 | Reputation signals | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
+| D20 | Commercial trust | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
+| D21 | Potentially misleading claims | 25 % | 25 % | 0 | 75 % | [1/4](review/FACTOR_DEFINITIONS_RU.md) · Проверить подтверждённое утверждение и неподтверждённый текст. Исключить вывод без источника. |
 | F01 | Backlink profile | 100 % | 100 % | 0 | 0 % | [4/4 · доказательства](../verification/full-acceptance/factor/F01.json) |
 | F02 | Referring domains | 100 % | 100 % | 0 | 0 % | [4/4 · доказательства](../verification/full-acceptance/factor/F02.json) |
 | F05 | Anchor diversity | 100 % | 100 % | 0 | 0 % | [4/4 · доказательства](../verification/full-acceptance/factor/F05.json) |

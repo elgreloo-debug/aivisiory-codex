@@ -1,0 +1,51 @@
+{
+    "start": "2026-01-03",
+    "end": "2026-01-03",
+    "_source_context": {
+        "property": "sc-domain:example.org",
+        "timezone": "America/Los_Angeles",
+        "search_type": "web",
+        "provider": "google_gsc",
+        "complete": true,
+        "sampled": false,
+        "filters": []
+    },
+    "rows": [
+        {
+            "date": "2026-01-03",
+            "clicks": 60,
+            "position": 13,
+            "url": "https://example.org/page",
+            "query": "tea",
+            "impressions": 1000
+        }
+    ],
+    "factor_context": {
+        "captured_at": "2026-01-04T12:00:00Z",
+        "max_age_seconds": 1000000000,
+        "expected_rows": 1,
+        "baseline": {
+            "start": "2026-01-02",
+            "end": "2026-01-02",
+            "_source_context": {
+                "property": "sc-domain:example.org",
+                "timezone": "America/Los_Angeles",
+                "search_type": "web",
+                "provider": "google_gsc",
+                "complete": true,
+                "sampled": false,
+                "filters": []
+            },
+            "rows": [
+                {
+                    "date": "2026-01-02",
+                    "clicks": 20,
+                    "position": 11,
+                    "url": "https://example.org/page",
+                    "query": "tea",
+                    "impressions": 1000
+                }
+            ]
+        }
+    }
+}

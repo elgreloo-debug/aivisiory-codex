@@ -1,14 +1,15 @@
 {
     "object": "factor/K05",
     "reviewer": "Codex technical review of affected sources and targeted regression tests",
-    "sha": "bcd839ec4f6710321b56b91a07ab09d499ed2b8c",
+    "sha": "bb045913813b165f76fbbc6770051b2a62b315ee",
     "ci": {
-        "sha": "bcd839ec4f6710321b56b91a07ab09d499ed2b8c",
+        "sha": "bb045913813b165f76fbbc6770051b2a62b315ee",
         "status": "PASS",
-        "evidence": "verification/rechecks/bcd839ec4f6710321b56b91a07ab09d499ed2b8c.json"
+        "evidence": "verification/rechecks/bb045913813b165f76fbbc6770051b2a62b315ee.json"
     },
     "sources": {
-        "src/ServiceWorkbench/Executor.php": "40a1fcdcd7e7d0ec726dd61d8a23eed70717fd28d82c95a1d2be6b6fd9e72bcf",
+        "src/ServiceWorkbench/Executor.php": "e8189ab4ac70b7a33b8f8e0e12006e04034b750881d9df95e72e6ffb04c61149",
+        "src/ServiceWorkbench/ServiceInputProtocol.php": "4138338895ee59c42da5ee5e3ec20bad6e4fb590be3293844a49b75133b6b270",
         "src/Seo/ComparisonChecks.php": "e4eb27b539fd9c380bed38d0d3d1210fbbaab598b9ff771a8879d202f7a41432",
         "tests/comparison_checks.php": "5cf3246e0545c43ec5d64467819c7b270bc873abd9fd3c8f53ff128c343cf899",
         ".github/workflows/offline-audit-regression.yml": "91b86d9a91bc0d4474c378df7a25cc68d5aeee3c2ac790a761f3936c2adbf918",
@@ -33,7 +34,6 @@
         "src/ServiceWorkbench/PdfText.php": "46af6abec85f882a37f9843b1487070d4322f1aefe524ae44d4acc65a22e1104",
         "src/ServiceWorkbench/Text.php": "85b9d7bf4f1149a4e76f38b4a61fb95ebb17fecb19943c07e2bd6a4d7f6b9d9f",
         "src/ServiceWorkbench/Catalog.php": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
-        "src/ServiceWorkbench/ServiceInputProtocol.php": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
         "src/ServiceWorkbench/ServiceBranchContracts.php": "68b88c4a0c347d2adc6e7bca5d2ccb5498492f2564a5f0e168bd379eab2b08e2",
         "src/ServiceWorkbench/NativeImport.php": "c4d98535b7d82f2e6f8e4d43726e6032fc57d9b698b4e818ed0634024b3a57b3",
         "src/ServiceWorkbench/PdfUnicodeFont.php": "19f0bc91648bf185bb4d7522eb6022aa05763eae4af47250da276d7ca2bb2bbc",
@@ -105,27 +105,28 @@
         "verification/access-20261219/review.json": "d09823f248ab03a14c5ba2b4fceec14255f4484d042528bcb89fa899262a246e",
         "verification/rechecks/4eca42c1f64fd2707228281bc156d7e1572f8dde.json": "e7a5f4153eff8631763a04f7de00c4861447e5a409e7ba63048da89eb923ff8a",
         "verification/rechecks/d118b9b84f1129aede40cc62d2f50c04f86e7abd.json": "c8b1dba93d3b3d419da309f516571c01bdbddd5489c2a83d55c2ac939ce6499e",
-        "verification/rechecks/bcd839ec4f6710321b56b91a07ab09d499ed2b8c.json": "86db322cacbadb03b87c7b9c026f551ee7bdb49556804cf24cac514c05f11388"
+        "verification/rechecks/bcd839ec4f6710321b56b91a07ab09d499ed2b8c.json": "86db322cacbadb03b87c7b9c026f551ee7bdb49556804cf24cac514c05f11388",
+        "verification/rechecks/bb045913813b165f76fbbc6770051b2a62b315ee.json": "f0a9a235d9ea0948e8d5c4a6efe4eb2e1aa79996f1b978568df3c509e3d8ca76"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/bcd839ec4f6710321b56b91a07ab09d499ed2b8c.json",
+            "evidence": "verification/rechecks/bb045913813b165f76fbbc6770051b2a62b315ee.json",
             "recheck_group": "verification/gsc-20261217/acceptance.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/bcd839ec4f6710321b56b91a07ab09d499ed2b8c.json",
+            "evidence": "verification/rechecks/bb045913813b165f76fbbc6770051b2a62b315ee.json",
             "recheck_group": "verification/gsc-20261217/acceptance.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/bcd839ec4f6710321b56b91a07ab09d499ed2b8c.json",
+            "evidence": "verification/rechecks/bb045913813b165f76fbbc6770051b2a62b315ee.json",
             "recheck_group": "verification/growth-20261217/acceptance.json"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/bcd839ec4f6710321b56b91a07ab09d499ed2b8c.json",
+            "evidence": "verification/rechecks/bb045913813b165f76fbbc6770051b2a62b315ee.json",
             "recheck_group": "verification/growth-20261217/acceptance.json"
         }
     }

@@ -2,7 +2,7 @@
 
 ## Актуальная точка продолжения
 
-[Остаток по приоритетам](OPEN_CRITERIA_RU.md) — 544 из 1 779. Приняты 197 факторов. [На 3cc4faf1](../verification/review-3cc4faf1/README.md) проверены десять полных сценариев и ещё 48 определений. Ближайшая доступная группа — P03, H20, H26, J13, J19, K15, K16, K18, O05, O15, O16, O18. Для M11, M18 и M22 реальные выгрузки BLOCKED_EXTERNAL. [PDF](PDF_RELEASE_RU.md) — одна общая задача. Не повторять ручную проверку неизменившихся файлов при наличии подписанных результатов. Реальный диктор MANUAL_REQUIRED. Для пересборки списка выполнить python3 scripts/acceptance_kpi.py и передать JSON на stdin php scripts/open_criteria.php. Проверка регрессий входит в php scripts/offline_package.php core.
+[Остаток по приоритетам](OPEN_CRITERIA_RU.md) — 508 из 1 779. Приняты 209 факторов. [Проверены 12 факторов выбранной страницы](../verification/page-factors-bb045913/README.md). Следующая группа — O14, O01, O02, O17, P14 и K09. Для M11, M18 и M22 реальные выгрузки BLOCKED_EXTERNAL. [PDF](PDF_RELEASE_RU.md) остаётся одной общей задачей.
 
 ## Предыдущая проверка
 

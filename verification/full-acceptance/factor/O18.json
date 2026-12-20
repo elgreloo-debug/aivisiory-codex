@@ -1,11 +1,11 @@
 {
     "object": "factor/O18",
-    "reviewer": "Codex — definition, unit, applicability and excluded inferences only",
-    "sha": "c1bc5c3cb7ff03ec1a72457e5cf32a98fc1a445b",
+    "reviewer": "Codex technical review of selected-page imports, controls, saved reports and CI",
+    "sha": "bb045913813b165f76fbbc6770051b2a62b315ee",
     "ci": {
-        "sha": "c1bc5c3cb7ff03ec1a72457e5cf32a98fc1a445b",
+        "sha": "bb045913813b165f76fbbc6770051b2a62b315ee",
         "status": "PASS",
-        "evidence": "verification/specs-c1bc5c3c/run.json"
+        "evidence": "verification/page-factors-bb045913/run.json"
     },
     "sources": {
         "docs/factor-specs/O.md": "fe3d1293335dbf2e3e98eb8d5d9a74255821035c126d2ddfff91fed37d324e81",
@@ -13,17 +13,57 @@
         "tests/factor_specifications.php": "875b31dd2e3881d0ae17a3b115ebb8b94fc633f64e0796f08614e690804d52b2",
         "tests/fixtures/local/factor_pairs.tsv": "ebaed839c235e2f421a1d3ead572b2d16e9658c6f9db040824989d9c68a9db1f",
         "tests/fixtures/local/factor_inputs.json": "7e30369f27f53c2b4780304f4c8894717fa853d880f236accdf8fdfd052906ef",
-        ".github/workflows/factor-specifications.yml": "48c41023659bc0e551d2bc87a2da329a6f8c87adb31d8f3ea5bd3bd5ceaf2221"
+        ".github/workflows/factor-specifications.yml": "48c41023659bc0e551d2bc87a2da329a6f8c87adb31d8f3ea5bd3bd5ceaf2221",
+        "src/ServiceWorkbench/Executor.php": "e8189ab4ac70b7a33b8f8e0e12006e04034b750881d9df95e72e6ffb04c61149",
+        "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
+        "src/ServiceWorkbench/PageFactors.php": "efacf25d79b3740cd99d94aac315bd25a3928bd593e1e9683be34b866559aa6b",
+        "src/ServiceWorkbench/PageFactorText.php": "063b0c2f344fe46d1754c57338bd33afecefbd30206ccb95b58e77af847eed72",
+        "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
+        "src/ServiceWorkbench/Analytics.php": "18440b37325fc61b3aca95f85d9db29e29fc85c7e2b42e161f4920b174832108",
+        "src/ServiceWorkbench/Analyses.php": "68ebd9390a31d5b055f652e426dc489a3c5e36053ea7f0552a1feea828b8bf08",
+        "src/ServiceWorkbench/NativeImport.php": "c4d98535b7d82f2e6f8e4d43726e6032fc57d9b698b4e818ed0634024b3a57b3",
+        "src/ServiceWorkbench/ServiceInputProtocol.php": "4138338895ee59c42da5ee5e3ec20bad6e4fb590be3293844a49b75133b6b270",
+        "src/ServiceWorkbench/Pdf.php": "7fe70972b44fa6e2559f7c62bd61dfec0fa307777e446daab64bf6f525b37734",
+        "src/ServiceWorkbench/View.php": "12669583b0a8cbd8e96f67d9ba9876cab427c6fbdf410d5c7c4ab624d4e66079",
+        "public/analysis_workspace.php": "00574caaf477d2333bd820d7e80dc71a699b9177e72b6761fa2a2b22fa4529f5",
+        "public/assets/js/service-workbench.js": "0aa600700f85d8285943c06b7bf1f3835eb03e4d3a53234ca2a12a0a4e530cd7",
+        "tests/page_factors.php": "c369dc53fc09bea7cdf3cf8a76d04a5058ebf0328ecd152f1cc96fd70a4ae9d6",
+        "tests/support/PageFactorCases.php": "7c1f2de27745dc956c57142139fe45fbd3177aa750eb10404037bb3549be1326",
+        "tests/integration/page_factors.php": "f2f8a5587e34289a5c7f364a40d52a29e6a8cd8d86c23aa625f6bb8045bdf7cb",
+        "tests/integration/page_factors.cjs": "0e3d57139e4c285b0a7e7dfa6b4a76e1203cfd8d4d932c924b9faf22ef98b0f4",
+        ".github/workflows/page-factors.yml": "14351b25455bce6e9c8086c507d18efe152aa409b2d11800a9f4a2923f35de59",
+        "src/Growth/OpportunityEngine.php": "27e47ab664b9918f6fb26f724253dc6ae11d95e2960835113c0659bc25dfdff3"
     },
     "evidence": {
         "verification/specs-c1bc5c3c/run.json": "5eb35d13b16406681fcd0bc2fd9dd2e0c7dec9f86614e0f977a153c49a55cef1",
         "verification/specs-c1bc5c3c/results.txt": "574126c2a1f82afe09a48c05ba14a8fbce20fc2787ea94bc1be811a5727e746d",
-        "verification/specs-c1bc5c3c/README.md": "3650bfb0782ea3efb2b2ef9efcbf2d7f6e5dba7304d3b32aeb5d8c2fa61cb029"
+        "verification/specs-c1bc5c3c/README.md": "3650bfb0782ea3efb2b2ef9efcbf2d7f6e5dba7304d3b32aeb5d8c2fa61cb029",
+        "verification/page-factors-bb045913/run.json": "c9081dd83dd7a93b7db239896ef450db8c870c42aaad36701e920a389957f4d5",
+        "verification/page-factors-bb045913/README.md": "797ad9e7e53fdd7ee9bf9251b4aa5ef096c8e1601ca3705d298920d2a65056de",
+        "docs/PAGE_FACTORS_RU.md": "25639e00f123bbba2211c6e0321a1e302c47e73c3bcf44a916ae6e1ea2f83eaa",
+        "verification/page-factors-bb045913/backlinks-after.json": "7888552819eb6608d08d05b00596f77479097cc98c9349e6d9a1c15d304852ed",
+        "verification/page-factors-bb045913/backlinks-before.json": "17a5fa7e241c79e345c09a824f113d6c219682802e94ab4fdc2cb01c4474ef84",
+        "verification/page-factors-bb045913/ga4-after.json": "bcb72158dba435a1091eb1e0197793ee07e451501ce0acdc6902e794d9a832eb",
+        "verification/page-factors-bb045913/ga4-before.json": "f3a3b97bb9d77b6309b2edff56f12ac2d61217a47d725fe75a9a2ebbeb139a0e",
+        "verification/page-factors-bb045913/gsc-after.json": "3898bb3c0aa6b7423641a3d9a20c31a88a0cc158381ff77626b78712f83783bc",
+        "verification/page-factors-bb045913/gsc-before.json": "ef52101c0268d478bf01a92fd315d1751ff56050ed049711d168ab48f79f65ac"
     },
     "gates": {
         "specification": {
             "status": "PASS",
             "evidence": "verification/specs-c1bc5c3c/README.md"
+        },
+        "algorithm_and_counterexamples": {
+            "status": "PASS",
+            "evidence": "verification/page-factors-bb045913/README.md"
+        },
+        "recommendation_ui_pdf_reanalysis": {
+            "status": "PASS",
+            "evidence": "verification/page-factors-bb045913/README.md"
+        },
+        "source_contract": {
+            "status": "PASS",
+            "evidence": "docs/PAGE_FACTORS_RU.md"
         }
     }
 }
