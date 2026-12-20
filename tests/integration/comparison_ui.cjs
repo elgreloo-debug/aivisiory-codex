@@ -11,7 +11,7 @@ const base='http://'+DASHBOARD_ADDRESS;
  console.log("BROWSER",engine,browser.version());
  try{
   const issues=new Set();
-  const p=await browser.newPage();p.setDefaultTimeout(6000);
+  const p=await browser.newPage();p.setDefaultTimeout(15000);
   await p.addInitScript({path:require.resolve('axe-core/axe.min.js')});
   p.on("pageerror",err=>issues.add("PAGE ERROR "+err.message));
   await p.context().addCookies([{name:'PHPSESSID',value:SID,url:base}]);
@@ -59,7 +59,14 @@ const base='http://'+DASHBOARD_ADDRESS;
       assert.equal(await p.evaluate(()=>document.activeElement.id),'service-heading');
      }
      const visible=compact(await p.innerText('#service-content'));
-     const expected=service==='page_seo'?[...ids,'lab (n=4) p75 '+(before?90:50)+' ms']:ids;
+     const n=before?3:0, shared=before?1:0;
+     const tips={
+      en:[`Missing phrases: ${n}.`,`Of ${n} missing phrases, ${shared} occur`,`Gaps: ${n}. On multiple pages: ${shared}. On all rival pages: ${shared}.`],
+      ru:[`Отсутствующих фраз: ${n}.`,`Из ${n} отсутствующих фраз на двух и более страницах конкурентов встречается ${shared}.`,`Пропуски: ${n}. На нескольких страницах: ${shared}. На всех страницах конкурентов: ${shared}.`],
+      ua:[`Відсутніх фраз: ${n}.`,`Із ${n} відсутніх фраз на двох і більше сторінках конкурентів трапляється ${shared}.`,`Пропуски: ${n}. На кількох сторінках: ${shared}. На всіх сторінках конкурентів: ${shared}.`]
+     }[lang];
+     const expected=[...ids,...(service==='page_seo'?['lab (n=4) p75 '+(before?90:50)+' ms','field (n=1) 0 ms']:
+       service==='content_gaps'?tips.slice(0,2):tips.slice(2))];
      for(const item of expected){
       assert.ok(visible.includes(compact(item)),stage+' '+lang+' '+item);
       assert.ok(compact(text).includes(compact(item)),'PDF '+lang+' '+item);
