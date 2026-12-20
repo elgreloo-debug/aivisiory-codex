@@ -19,7 +19,7 @@ a=client();b=client();sock=socket.socket();sock.bind(('127.0.0.1',0));port=sock.
 os.environ.update(AIVISIORY_RATE_SECRET=os.urandom(32).hex(),AIVISIORY_ENV='test',AIVISIORY_PUBLIC_URL=base+'/aivisiory',AIVISIORY_MAIL_ENCRYPTION_KEY=os.urandom(32).hex(),AIVISIORY_ALLOW_LOCAL_MAIL='YES')
 tag=os.urandom(8).hex();email=tag+'@example.invalid';email2='second-'+email;password='Initial-password-'+os.urandom(8).hex();newpass='Changed-password-'+os.urandom(8).hex();created=[]
 private=tempfile.TemporaryDirectory(prefix='aiv-mail-v269-');serverlog=tempfile.TemporaryFile(mode='w+')
-server=subprocess.Popen(['php','-d','session.save_path='+private.name,'-S',f'127.0.0.1:{port}','-t',str(ROOT/'public'),str(ROOT/'scripts/dev_router.php')],cwd=ROOT,stdout=serverlog,stderr=serverlog)
+server=subprocess.Popen(['php','-d','session.save_path='+private.name,'-d','log_errors=1','-S',f'127.0.0.1:{port}','-t',str(ROOT/'public'),str(ROOT/'scripts/dev_router.php')],cwd=ROOT,stdout=serverlog,stderr=serverlog)
 def request(c,path,data=None,method=None):
  body=urllib.parse.urlencode(data).encode() if data is not None else None
  try:r=c.open(urllib.request.Request(base+'/aivisiory'+path,data=body,method=method),timeout=10)
@@ -99,5 +99,11 @@ finally:
  for uid,address in created:
   php('$u='+str(uid)+';$db->beginTransaction();$q=$db->prepare("SELECT tenant_id FROM tenant_memberships WHERE user_id=?");$q->execute([$u]);$tenants=$q->fetchAll(PDO::FETCH_COLUMN);foreach(["account_mail_outbox","account_tokens","wallet_accounts","tenant_memberships"] as $t)$db->prepare("DELETE FROM $t WHERE user_id=?")->execute([$u]);$db->prepare("DELETE FROM users WHERE id=?")->execute([$u]);foreach($tenants as $t)$db->prepare("DELETE FROM tenants WHERE id=?")->execute([$t]);$db->commit();echo "null";')
  out=ROOT/os.getenv('AIVISIORY_AUDIT_DIR','audit/v269');out.mkdir(parents=True,exist_ok=True);(out/'account_http.json').write_text(json.dumps({'scope':'real PHP + DB + encrypted mail queue + private local export; no SMTP/browser/external APIs','cases':rows},indent=2)+'\n')
- if 'PHP Warning' in log or 'PHP Fatal' in log:print('Server had runtime errors');raise RuntimeError('PHP runtime warning/error')
+ if 'PHP Warning' in log or 'PHP Fatal' in log:
+  # Do not expose token URLs, mail payloads, passwords or cookies in CI.
+  locations=set(re.findall(r'PHP (?:Warning|Fatal).*? in (?:.*/)?([A-Za-z0-9_.-]+) on line ([0-9]+)',log))
+  categories=['Array to string conversion','Undefined array key','session_start','session_destroy','session_regenerate_id','headers already sent','PHP Startup','PHP Request Startup','POST Content-Length','Permission denied','Failed to open stream','Undefined variable','Cannot modify header','file_get_contents','setcookie','unlink','mkdir','session_write_close','Trying to access array offset','Unknown:','session_set_cookie_params']
+  warnings=[line for line in log.splitlines() if 'PHP Warning' in line or 'PHP Fatal' in line]
+  markers=[key for key in categories if any(key in line for line in warnings)]
+  raise RuntimeError('PHP runtime warning/error at '+str(sorted(locations))+' '+str(markers)+' count='+str(len(warnings)))
 print(json.dumps({'passed':sum(x['status']=='PASS' for x in rows),'cases':rows}));raise SystemExit(any(x['status']=='FAIL' for x in rows))
