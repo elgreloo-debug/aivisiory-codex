@@ -101,7 +101,7 @@ async function journey(browser,lang){
   await p.goto(app+'/login?lang='+lang);await login(p,person);
   assert.equal(new URL(p.url()).pathname,'/aivisiory/dashboard');
   status('create project');
-  await p.fill('#hostname',person.host);await submit(p,'form.create-project button');
+  await p.fill('#hostname',person.host);await submit(p,'form.create-project button[type=submit]:not([name=connect_google])');
   const project=await client.command('project');
   assert.equal(new URL(p.url()).searchParams.get('project_id'),project);
   await workspace(p,project,lang);
