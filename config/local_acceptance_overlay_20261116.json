@@ -91,9 +91,9 @@
     "resilience:soak": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/schema-values-20261220/operations.json",
+      "evidence": "verification/p0-comparison-20261220/operations.json",
       "next_action": "Повторить при изменении профиля или исходников. Рабочий сервер и внешние оповещения проверяются отдельно.",
-      "previous_evidence": "verification/access-20261219/operations.json"
+      "previous_evidence": "verification/schema-values-20261220/operations.json"
     },
     "ui:states": {
       "evidence": "docs/EXECUTION_QUEUE_RU.md; verification/browser-pending-recovery-2026-11-16/receipt.json; verification/health-session-cleanup-2026-11-16/receipt.json",
