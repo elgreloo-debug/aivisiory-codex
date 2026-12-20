@@ -8,7 +8,8 @@ summary:after{content:'+';float:right}
 details[open] summary:after{content:'−'}
 nav a{font-size:.9rem;display:flex;gap:12px;color:#e1e2f7}
 small{font:13px/1.7 monospace;color:#c0baff}
-aside a:hover,summary:hover{background:#2c2f50}
+aside a:hover,aside summary:hover{background:#2c2f50}
+main summary:hover{background:#eae4ff;color:#321a77}
 a[aria-current=page],button{background:#6038ce;color:white}
 a[aria-current=page] small{color:white}
 .brand{font-size:1.6rem;font-weight:800;letter-spacing:-1px}
@@ -39,11 +40,15 @@ th{background:#f5f6fb;color:#41475d}
 tr:hover{background:#faf9ff}
 section label,section button,output{margin:10px 0}
 output{display:block}
-:focus-visible{outline:3px solid #dc761e;outline-offset:2px}
+#research-menu>summary{display:none}
+.skip-report{position:absolute;left:-200vw;top:4px}
+.skip-report:focus{left:8px;z-index:1;background:white;color:#321a77;padding:12px}
+:focus-visible{outline:3px solid #492aa6;outline-offset:2px}
+aside :focus-visible{outline-color:#ffca7b}
 @media(max-width:820px){
  body{display:block}aside{min-height:auto;padding:10px 14px}
  .brand,.back{display:inline-block;font-size:1rem;margin:0}
- nav{display:none}
+ #research-menu>summary{display:block}
  main{padding:18px 14px}section,form{padding:14px}
  form button{width:100%}th,td{padding:10px;min-width:10ch}
 }

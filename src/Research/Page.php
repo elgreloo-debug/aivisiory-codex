@@ -46,15 +46,17 @@ final class Page {
 <script defer src="/aivisiory/assets/js/report-csv.js"></script>
 <script defer src="/aivisiory/assets/js/research.js"></script></head>
 <body>
+<a class="skip-report" href="#research-main"><?=$t('К содержанию|До вмісту|Skip to content')?></a>
 <aside><a class="brand" href="<?=$e($base)?>">AIVisiory<span>.</span></a>
 <a class="back" href="<?=$e($base)?>">← <?=$t('К проекту|До проєкту|Back to project')?></a>
+<details id="research-menu" open><summary><?=$t('Меню сервисов|Меню сервісів|Service menu')?></summary>
 <nav aria-label="<?=$t('Сервисы|Сервіси|Services')?>">
 <?php foreach(Menu::groups($lang) as [$group,,$ids]): if(!$ids)continue;?>
 <details <?=in_array($id,$ids,true)?'open':''?>><summary><?=$e($group)?></summary>
 <?php foreach($ids as $n):?>
 <a href="<?=$url($n)?>" <?=$id===$n?'aria-current="page"':''?>><small><?=$n?></small> <?=$e($ordered[$n])?></a>
-<?php endforeach?></details><?php endforeach?></nav></aside>
-<main>
+<?php endforeach?></details><?php endforeach?></nav></details></aside>
+<main id="research-main" tabindex="-1">
 <?php if(in_array($id,[44,45,46,47,57,73],true)) SerpPanel::show($project,$host,$lang); ?>
 <header id="report-context" data-date="2026-11-28" data-project="<?=$project?>"><b><?=$e($host)?></b><span>DEMO · 28.11.2026</span></header>
 <h1><?=$e($title)?></h1>

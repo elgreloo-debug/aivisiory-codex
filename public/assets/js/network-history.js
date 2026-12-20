@@ -6,13 +6,64 @@
  nav.setAttribute('aria-label',nt.history);
  const historyMessage=document.createElement('p');
  historyMessage.id='network-history-message';historyMessage.setAttribute('role','status');filter.after(historyMessage);
- let requestedFilters=new URLSearchParams(new FormData(filter)),appliedFilters=requestedFilters,queuedFilter=false;
+ const formData=()=>new URLSearchParams(new FormData(filter));
+ let appliedFilters=formData(),queued=null,failed=null;
+ const copy={
+  en:['Loading reports…','Retry','You are offline. Check your connection.','Sign in again to see reports.','Access to these reports is unavailable.','Request timed out.'],
+  ru:['Загрузка отчётов…','Повторить','Нет связи. Проверьте подключение.','Войдите снова, чтобы увидеть отчёты.','Нет доступа к этим отчётам.','Время ожидания истекло.'],
+  uk:['Завантаження звітів…','Повторити','Немає зв’язку. Перевірте підключення.','Увійдіть знову, щоб побачити звіти.','Немає доступу до цих звітів.','Час очікування минув.']
+ }[document.documentElement.lang] || null;
+ const [loading,retryText,offline,signIn,denied,timeout]=copy||['Loading…','Retry','Offline','Sign in again','Access denied','Request timed out'];
+ const retry=document.createElement('button');
+ retry.type='button';
+ retry.id='network-history-retry';
+ retry.textContent=retryText;
+ retry.hidden=true;
+ historyMessage.after(retry);
  const add=(parent,tag,text)=>{const node=document.createElement(tag);node.textContent=String(text);parent.append(node);return node;};
- async function load(button,filters=appliedFilters){if(!button||busy)return;busy=true;list.setAttribute('aria-busy','true');
-  try{const response=await fetch('/aivisiory/api/local-reports?'+new URLSearchParams({...Object.fromEntries(filters),project_id:c.project,report_kind:'network',page:button.dataset.page}),{credentials:'same-origin'});if(!response.ok)throw Error('REQUEST_FAILED');const data=await response.json();if(queuedFilter)return;if(!Array.isArray(data.items))throw Error('INVALID_HISTORY');const restoreFocus=nav.contains(document.activeElement);
+ function valid(data,requested){
+  if(!data||!Array.isArray(data.items)||!Number.isSafeInteger(data.total)||data.total<0||
+    data.pages!==Math.max(1,Math.ceil(data.total/20))||data.page!==Math.min(requested,data.pages)||
+    data.items.length!==Math.min(20,data.total-20*(data.page-1)))return false;
+  const seen=new Set();
+  for(const row of data.items){
+   if(!row||!Number.isSafeInteger(row.id)||row.id<1||seen.has(row.id)||
+      typeof row.url!=='string'||!row.url||typeof row.source!=='string'||
+      typeof row.created_at!=='string'||!Number.isSafeInteger(row.issues)||row.issues<0)return false;
+   seen.add(row.id);
+  }
+  return true;
+ }
+ async function load(button,filters=appliedFilters){
+  if(!button||busy)return;
+  busy=true;
+  const request=new AbortController();
+  const timer=setTimeout(()=>request.abort(),20000);
+  const page=Number(button.dataset.page);
+  list.setAttribute('aria-busy','true');
+  historyMessage.setAttribute('role','status');
+  historyMessage.textContent=loading;
+  retry.setAttribute('aria-disabled','true');
+  let failure=t.error;
+  try{
+   const query=new URLSearchParams({...Object.fromEntries(filters),project_id:c.project,report_kind:'network',page});
+   const response=await fetch('/aivisiory/api/local-reports?'+query,{credentials:'same-origin',cache:'no-store',signal:request.signal});
+   if(response.status===401||response.status===403){
+    list.replaceChildren();
+    nav.replaceChildren();
+    failure=response.status===401?signIn:denied;
+    throw Error('ACCESS');
+   }
+   if(!response.ok)throw Error('REQUEST_FAILED');
+   const data=await response.json();
+   if(queued)return;
+   if(!valid(data,page))throw Error('INVALID_HISTORY');
+   const restoreFocus=nav.contains(document.activeElement)||document.activeElement===retry;
+   retry.hidden=true;
+   failed=null;
    appliedFilters=filters;historyMessage.setAttribute('role','status');
    historyMessage.textContent=data.total?t.total+': '+data.total+' · '+data.page+' / '+data.pages:t.empty;
-   if(!button.dataset.append)list.replaceChildren();for(const empty of list.querySelectorAll('.empty'))empty.remove();const existing=new Set([...list.querySelectorAll('[data-row]')].map(n=>n.dataset.row));
+   if(!button.dataset.append||page!==data.page)list.replaceChildren();for(const empty of list.querySelectorAll('.empty'))empty.remove();const existing=new Set([...list.querySelectorAll('[data-row]')].map(n=>n.dataset.row));
    let firstNew;
    for(const row of data.items){if(existing.has(String(row.id)))continue;const item=add(list,'li','');item.dataset.row=String(row.id);add(item,'strong',row.url);add(item,'small',row.created_at+' · '+row.source+' · '+t.issues+': '+row.issues);const link=add(item,'a',nt.open);firstNew ||= link;link.href='/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:c.project,lang:c.lang,network_report_id:row.id});}
    if(!list.children.length)add(list,'li',t.empty).className='empty';nav.replaceChildren();add(nav,'span',t.total+': '+data.total);
@@ -22,8 +73,31 @@
     const current=nav.querySelector('[aria-current=page]');
     (button.dataset.append && firstNew ? firstNew : current)?.focus();
    }
-  }catch(_){if(!queuedFilter){historyMessage.setAttribute('role','alert');historyMessage.textContent=t.error;}}finally{busy=false;list.removeAttribute('aria-busy');if(queuedFilter){queuedFilter=false;load({dataset:{page:'1'}},requestedFilters);}}
+  }catch(error){
+   if(!queued){
+    failed={button,filters};
+    historyMessage.setAttribute('role','alert');
+    historyMessage.textContent=request.signal.aborted?timeout:
+      failure===t.error&&(!navigator.onLine||error.name==='TypeError')?offline:failure;
+    retry.hidden=false;
+   }
+  }finally{
+   clearTimeout(timer);
+   busy=false;
+   retry.removeAttribute('aria-disabled');
+   list.removeAttribute('aria-busy');
+   if(queued){
+    const latest=queued;
+    queued=null;
+    load({dataset:{page:'1'}},latest);
+   }
+  }
  }
+ retry.addEventListener('click',()=>{if(failed)load(failed.button,failed.filters);});
  nav.addEventListener('click',event=>load(event.target.closest('button[data-page]')));
- filter.addEventListener('submit',event=>{event.preventDefault();requestedFilters=new URLSearchParams(new FormData(filter));if(busy)queuedFilter=true;else load({dataset:{page:'1'}},requestedFilters);});
+ filter.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(busy)queued=formData();
+  else load({dataset:{page:'1'}},formData());
+ });
 })();

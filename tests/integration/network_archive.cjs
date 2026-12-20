@@ -1,24 +1,32 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright-core');
+const engines=require('playwright-core');
 const {DASHBOARD_ADDRESS:address,PROJECT:project,SID:sid}=process.env;
-assert.equal(address,'127.0.0.1:8123');
+assert.match(address,/^127\.0\.0\.1:[1-9]\d{3,4}$/);
+assert.equal(process.env.AIVISIORY_DISPOSABLE_DB,'YES');
 const base='http://'+address;
 const words={ru:['Всего','Запрос не выполнен.','Записей пока нет.'],
  ua:['Усього','Запит не виконано.','Записів поки немає.'],
  en:['Total','Request failed.','No records yet.']};
 (async()=>{
- const browser=await chromium.launch({executablePath:process.env.CHROME_BIN});
+ const engine=process.env.UI_ENGINE||'chromium';
+ const browser=await engines[engine].launch(engine==='chromium'?{executablePath:process.env.CHROME_BIN}:{});
  try{
   const p=await browser.newPage(),errors=[];
   p.setDefaultTimeout(6000);
   p.on('pageerror',e=>errors.push(e.name));
   await p.context().addCookies([{name:'PHPSESSID',value:sid,url:base}]);
-  let fail=false,hold;
+  let fail=false,hold,fault;
   await p.route('**/*',async route=>{
    const url=new URL(route.request().url());
    if(url.origin!==base)return route.abort();
    if(url.searchParams.get('report_kind')==='network'){
+    if(fault){
+     const action=fault;fault=null;
+     if(action==='offline')return route.abort('internetdisconnected');
+     if(action==='malformed')return route.fulfill({json:{total:2,page:1,pages:1,items:[null]}});
+     return route.fulfill({status:action,json:{error:'denied'}});
+    }
     if(fail){fail=false;return route.fulfill({status:503,body:'offline'});}
     if(hold){const wait=hold;hold=null;await wait;}
    }
@@ -66,8 +74,39 @@ const words={ru:['Всего','Запрос не выполнен.','Запис�
    await search.press('Enter');
    await list.getByText('https://large.example/archive/20',{exact:true}).waitFor();
    assert.equal(await list.locator('strong').count(),1);
+   for(const action of ['malformed','offline',401,403]){
+    fault=action;
+    await search.press('Enter');
+    await p.locator('#network-history-message[role=alert]').waitFor();
+    assert.equal(await list.locator('strong').count(),typeof action==='number'?0:1,action);
+    await enter(p.locator('#network-history-retry'));
+    await list.getByText('https://large.example/archive/20',{exact:true}).waitFor();
+    await p.locator('#network-history-message[role=status]').waitFor();
+    assert.equal(await search.inputValue(),'/archive/20');
+   }
+   await p.goto(base+'/aivisiory/analysis-workspace?project_id='+project+'&lang='+lang+'&research=44');
+   const menu=p.locator('#research-menu'),toggle=menu.locator(':scope > summary');
+   if(width<820){
+    assert.equal(await menu.locator('nav').isVisible(),false);
+    await enter(toggle);
+   }
+   assert.equal(await menu.locator('nav a').count(),49);
+   await menu.locator('a[aria-current="page"]').waitFor();
+   await enter(p.locator('.skip-report'));
+   await p.locator('#research-main:focus').waitFor();
+   const summary=p.locator('#report-about summary');
+   await summary.hover();
+   assert(await summary.evaluate(el=>{
+    const css=getComputedStyle(el);
+    const brightness=color=>color.match(/\d+/g).slice(0,3).map(Number).map(v=>v/255)
+        .map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+        .reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+    const [a,b]=[brightness(css.color),brightness(css.backgroundColor)].sort((a,b)=>a-b);
+    return (b+.05)/(a+.05)>=4.5;
+   }));
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    assert.deepEqual(errors,[]);
-   console.log('PASS archive',lang,width,'503, retry, focus, append, latest search');
+   console.log('PASS archive',lang,width,'503, retry, focus, append, latest search, malformed, offline, 401/403, menu and contrast');
   }
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

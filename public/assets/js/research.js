@@ -3,6 +3,16 @@
   const byId = id => document.getElementById(id);
   const lang = document.documentElement.lang;
   const t = (ru,uk,en) => ({ru,uk,en})[lang];
+  const menu = byId('research-menu');
+  if (menu) {
+    const small = window.matchMedia('(max-width:820px)');
+    const resize = () => {
+      if (!small.matches) menu.open=true;
+      else if (!menu.contains(document.activeElement)) menu.open=false;
+    };
+    resize();
+    small.addEventListener('change',resize);
+  }
   const button = byId('download');
   button.addEventListener('click', () => {
     const context = byId('report-context');
