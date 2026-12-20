@@ -24,7 +24,7 @@
     "backup:local": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/backup-local-20261218/review.json",
+      "evidence": "verification/backup-local-20261220/review.json",
       "next_action": "Повторить локальную проверку при изменении зависимостей. Внешняя копия и переключение проверяются отдельно."
     },
     "data:retention-approval": {
