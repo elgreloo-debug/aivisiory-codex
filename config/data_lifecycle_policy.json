@@ -27,6 +27,8 @@
     "offline_analysis_job_inputs",
     "offline_analysis_jobs",
     "service_runs",
+    "operator_project_access",
+    "project_report_choices",
     "project_memberships",
     "project_urls"
   ],
@@ -38,6 +40,7 @@
   ],
   "protected_project_tables": [
     "offline_job_billing_links",
+    "operator_project_events",
     "project_lifecycle_events"
   ],
   "derived_children": [
@@ -49,6 +52,7 @@
   ],
   "retained_categories": [
     "PROJECT_LIFECYCLE_AUDIT",
+    "OPERATOR_PROJECT_AUDIT",
     "DATA_DELETION_AUDIT",
     "RELEASED_LEGAL_HOLD_METADATA",
     "ANONYMOUS_SECURITY_RATE_LIMITS"

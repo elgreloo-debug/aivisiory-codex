@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../src/Google/ProjectReports.php';
 require_once __DIR__.'/../src/Security.php';
 require_once __DIR__.'/../src/SessionGuard.php';
 require_once __DIR__.'/../src/Db.php';
@@ -25,7 +26,9 @@ try {
  Security::requireCsrf($_POST['csrf']??null);
  if(!is_string($_POST['hostname']??null))throw new InvalidArgumentException('INVALID_HOST');
  $db=Db::connect();$newProject=ProjectCreator::create($db,$identity['tenant_id'],$identity['user_id'],$_POST['hostname']);
- header('Location: /aivisiory/analysis-workspace?'.http_build_query(['project_id'=>$newProject,'lang'=>$lang]),true,303);
+ $destination=['project_id'=>$newProject,'lang'=>$lang];
+ if(($_POST['connect_google']??null)==='1' && \AIVisiory\Google\ProjectReports::client()) $destination['google']=1;
+ header('Location: /aivisiory/analysis-workspace?'.http_build_query($destination),true,303);
  exit;
 }catch(InvalidArgumentException $e){http_response_code(422);echo $t['invalid'];}
 catch(PDOException $e){error_log('Project create database failure: '.$e->getCode());http_response_code($e->getCode()==='23000'?409:503);echo $e->getCode()==='23000'?$t['duplicate']:$t['unavailable'];}

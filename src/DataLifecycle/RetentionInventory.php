@@ -7,7 +7,7 @@ require_once __DIR__.'/Policy.php';
 final class RetentionInventory {
  public static function inspect(\PDO $db):array {
   if($db->inTransaction())throw new \LogicException('INVENTORY_REQUIRES_OWN_SNAPSHOT');$policy=Policy::load();$derived=[];foreach($policy['derived_children'] as $name)if(preg_match('/^[a-z_]+/',$name,$m))$derived[]=$m[0];
-  $accountErase=['user_preferences','account_tokens','account_mail_outbox','google_login_identities','user_notifications'];$revoke=['tenant_memberships','project_memberships'];
+  $accountErase=['user_preferences','account_tokens','account_mail_outbox','google_login_identities','project_report_choices','user_notifications'];$revoke=['tenant_memberships','project_memberships'];
   $db->beginTransaction();
   try{
    Policy::readLock($db);$columns=$db->query("SELECT TABLE_NAME,COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND COLUMN_NAME IN ('project_id','user_id','tenant_id') ORDER BY TABLE_NAME,COLUMN_NAME")->fetchAll(\PDO::FETCH_ASSOC);$scopes=[];foreach($columns as $c)$scopes[$c['TABLE_NAME']][]=$c['COLUMN_NAME'];

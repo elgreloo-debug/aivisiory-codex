@@ -1,0 +1,60 @@
+<?php
+declare(strict_types=1);
+if (PHP_SAPI!=='cli') exit(77);
+ob_start();
+require __DIR__.'/../../scripts/assert_disposable_mysql_v228.php';
+ob_end_clean();
+require_once __DIR__.'/../../src/Dashboard/ProjectCreator.php';
+require_once __DIR__.'/../../src/Dashboard/UrlIntake.php';
+require_once __DIR__.'/../../src/Google/ProjectReports.php';
+require_once __DIR__.'/../../src/Security.php';
+use AIVisiory\Dashboard\{ProjectCreator,UrlIntake};
+use AIVisiory\Google\ProjectReports;
+use AIVisiory\Security\Security;
+
+function expectBlocked(callable $call):void {
+    try {$call();} catch (InvalidArgumentException) {return;}
+    catch (RuntimeException $e) {if($e->getMessage()==='FORBIDDEN')return;throw $e;}
+    throw new RuntimeException('Access unexpectedly allowed');
+}
+$db->exec("INSERT INTO tenants(name) VALUES('Reports fixture')");
+$t=(int)$db->lastInsertId();
+$users=[];
+foreach(['owner','member'] as $role) {
+    $db->prepare('INSERT INTO users(email) VALUES(?)')->execute([bin2hex(random_bytes(10)).'@example.test']);
+    $users[]=$u=(int)$db->lastInsertId();
+    $db->prepare('INSERT INTO tenant_memberships(tenant_id,user_id,role) VALUES(?,?,?)')->execute([$t,$u,$role]);
+}
+[$u,$other]=$users;
+$a=ProjectCreator::create($db,$t,$u,'one.test');
+$b=ProjectCreator::create($db,$t,$u,'two.test');
+UrlIntake::store($db,$t,$u,$a,array_map(fn($i)=>"https://one.test/item?x=$i",range(1,22)));
+UrlIntake::store($db,$t,$u,$b,['https://two.test/']);
+$foreign=(int)$db->query("SELECT id FROM project_urls WHERE project_id=$b")->fetchColumn();
+expectBlocked(fn()=>ProjectReports::target($db,$t,$a,'one.test',$foreign));
+$write=fn($tenant,$project,$user,$s,$key)=>ProjectReports::save($db,$tenant,$project,$user,'one.test',$s,$key);
+expectBlocked(fn()=>$write($t,$a,$other,'ga4','properties/1'));
+expectBlocked(fn()=>$write($t+1,$a,$u,'ga4','properties/1'));
+expectBlocked(fn()=>$write($t,$a,$u,'ga4','properties/1?redirect'));
+expectBlocked(fn()=>$write($t,$a,$u,'gsc','sc-domain:notone.test'));
+expectBlocked(fn()=>$write($t,$a,$u,'gsc','https://one.test.evil.test/'));
+$db->prepare('INSERT INTO project_memberships(tenant_id,project_id,user_id) VALUES(?,?,?)')->execute([$t,$a,$other]);
+$write($t,$a,$other,'ga4','properties/5');
+$write($t,$a,$u,'ga4','properties/1');
+$write($t,$a,$u,'ga4','properties/2');
+$write($t,$a,$u,'gsc','sc-domain:one.test');
+$write($t,$a,$u,'ga4','');
+if(ProjectReports::choices($db,$t,$a,$other)!==['ga4'=>'properties/5'] ||
+   ProjectReports::choices($db,$t,$a,$u)!==['gsc'=>'sc-domain:one.test'] ||
+   ProjectReports::choices($db,$t,$b,$u)!==[]) throw new RuntimeException('Preference isolation');
+$db->exec("UPDATE project_memberships SET revoked_at=NOW() WHERE project_id=$a AND user_id=$other");
+expectBlocked(fn()=>$write($t,$a,$other,'ga4',''));
+$db->exec("UPDATE projects SET archived_at=NOW() WHERE id=$b");
+expectBlocked(fn()=>$write($t,$b,$u,'ga4','properties/1'));
+$db->exec("UPDATE projects SET archived_at=NULL WHERE id=$b");
+if(getenv('REPORT_BROWSER_SESSION')==='1'){
+    session_start(Security::sessionOptions(false));
+    $_SESSION=['credentials_version'=>1,'authenticated_at'=>time(),'last_seen_at'=>time(),'user_id'=>$u,'tenant_id'=>$t];
+    echo json_encode(['session'=>session_id(),'first'=>$a,'second'=>$b,'foreign'=>$foreign]);
+    session_write_close();
+} else echo "PASS project, user, tenant, URL isolation, revocation and archive\n";

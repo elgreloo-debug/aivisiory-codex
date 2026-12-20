@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../src/Google/ProjectReports.php';
 // Route the canonical project URL into the existing tenant-scoped workspace.
 require_once __DIR__.'/../src/Security.php';
 \AIVisiory\Security\Security::headers();
@@ -7,6 +8,10 @@ $path=(string)parse_url($_SERVER['REQUEST_URI']??'',PHP_URL_PATH);
 
 // New analysis begins with an explicit project. Saved report links retain their scope.
 if(rtrim($path,'/')==='/aivisiory/analysis-workspace'){
+ if(($_GET['google']??null)==='1'){
+  require __DIR__.'/../src/Google/ReportScreen.php';
+  exit;
+ }
  if(isset($_GET['project_id']) || isset($_SERVER['HTTP_X_WORKSPACE_RETURN'])){
   require __DIR__.'/analysis_workspace.php';
   exit;
@@ -41,7 +46,7 @@ if(rtrim($path,'/')==='/aivisiory/analysis-workspace'){
 <h1><?=$e($chooseDomain)?></h1>
 <section class="panel"><form method="get" action="/aivisiory/analysis-workspace"><input type="hidden" name="lang" value="<?=$e($lang)?>"><label for="project-selector"><?=$e($t['project'])?></label><div class="line"><select id="project-selector" name="project_id" required autocomplete="off"><option value="" disabled<?=$project?'':' selected'?>><?=$e($chooseDomain)?></option><?php foreach($projectPage['items'] as $p):?><option value="<?=(int)$p['id']?>"<?=(int)$p['id']===$project?' selected':''?>><?=$e($p['hostname'])?></option><?php endforeach;?></select><button type="submit"<?=$projectPage['items']?'':' disabled'?>><?=$e($t['choose'])?></button></div></form>
 <?php if($projectPage['pages']>1):?><nav class="pagination"><?php foreach([[$projectPage['page']-1,'previous'],[$projectPage['page']+1,'next']] as [$p,$key]):if($p<1||$p>$projectPage['pages'])continue;?><a href="<?=$e('/aivisiory/analysis-workspace?'.http_build_query(['lang'=>$lang,'project_page'=>$p]))?>"><?=$e($t[$key])?> (<?=$p?>)</a><?php endforeach;?></nav><?php endif;?>
-<details<?=$projectPage['total']?'':' open'?>><summary><?=$e($t['create'])?></summary><form method="post" action="/aivisiory/project-create"><input type="hidden" name="csrf" value="<?=$e($csrf)?>"><input type="hidden" name="return_to" value="domain-picker"><input type="hidden" name="lang" value="<?=$e($lang)?>"><label><?=$e($t['domain'])?><input name="hostname" required maxlength="253" placeholder="example.com"></label><button><?=$e($t['create'])?></button></form></details></section>
+<details<?=$projectPage['total']?'':' open'?>><summary><?=$e($t['create'])?></summary><form method="post" action="/aivisiory/project-create"><input type="hidden" name="csrf" value="<?=$e($csrf)?>"><input type="hidden" name="return_to" value="domain-picker"><input type="hidden" name="lang" value="<?=$e($lang)?>"><label><?=$e($t['domain'])?><input name="hostname" required maxlength="253" placeholder="example.com"></label><button><?=$e($t['create'])?></button><?=\AIVisiory\Google\ProjectReports::createButton($lang)?></form></details></section>
 </main></body></html>
 <?php
  exit;
