@@ -1,13 +1,14 @@
 {
     "object": "factor/I02",
     "reviewer": "Codex technical review of affected sources and targeted regression tests",
-    "sha": "bb045913813b165f76fbbc6770051b2a62b315ee",
+    "sha": "12b662ebbbc44b959adcab9457c588d3e1487c82",
     "ci": {
-        "sha": "bb045913813b165f76fbbc6770051b2a62b315ee",
+        "sha": "12b662ebbbc44b959adcab9457c588d3e1487c82",
         "status": "PASS",
-        "evidence": "verification/rechecks/bb045913813b165f76fbbc6770051b2a62b315ee.json"
+        "evidence": "verification/rechecks/12b662ebbbc44b959adcab9457c588d3e1487c82.json"
     },
     "sources": {
+        "src/Seo/HtmlTextEvidence.php": "76e90136a2812cf62dec57cb7a8c32adf1d833794e4c113afbced44b94cf5491",
         "src/ServiceWorkbench/Executor.php": "e8189ab4ac70b7a33b8f8e0e12006e04034b750881d9df95e72e6ffb04c61149",
         "public/assets/js/service-workbench.js": "0aa600700f85d8285943c06b7bf1f3835eb03e4d3a53234ca2a12a0a4e530cd7",
         "src/Seo/ComparisonChecks.php": "e4eb27b539fd9c380bed38d0d3d1210fbbaab598b9ff771a8879d202f7a41432",
@@ -35,7 +36,6 @@
         "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
         "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
         "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
-        "src/Seo/HtmlTextEvidence.php": "35fe0951eab8547a4e496e99880b398084a80ee1db9ac485e688c410c88cb275",
         "src/Seo/MarkupFactorEvidence.php": "ec30f93f420402f10dfd8b09ad28cba3f17f6cbd54f3ceeda9f43cc0365ff941",
         "src/Seo/CanonicalFactorCatalog.php": "2d41c5b047f60016e3a5e03b2f11e7baf4a5ab6ebce58ff5ca620f438516438e",
         "src/Seo/OnPageMetadata.php": "c8c446ae14268e0e97a0eec45e63b598cf0058dfd55c4d9c717881132e326f18",
@@ -54,27 +54,28 @@
         "verification/rechecks/6c01d6e769264fb947c0c08823a85174b3bfa451.json": "1cdcb942233d1c2604887127a83f3e77a67a441ccedf2e2fd120cc6316f4f5cf",
         "verification/rechecks/d118b9b84f1129aede40cc62d2f50c04f86e7abd.json": "c8b1dba93d3b3d419da309f516571c01bdbddd5489c2a83d55c2ac939ce6499e",
         "verification/rechecks/bcd839ec4f6710321b56b91a07ab09d499ed2b8c.json": "86db322cacbadb03b87c7b9c026f551ee7bdb49556804cf24cac514c05f11388",
-        "verification/rechecks/bb045913813b165f76fbbc6770051b2a62b315ee.json": "f0a9a235d9ea0948e8d5c4a6efe4eb2e1aa79996f1b978568df3c509e3d8ca76"
+        "verification/rechecks/bb045913813b165f76fbbc6770051b2a62b315ee.json": "f0a9a235d9ea0948e8d5c4a6efe4eb2e1aa79996f1b978568df3c509e3d8ca76",
+        "verification/rechecks/12b662ebbbc44b959adcab9457c588d3e1487c82.json": "24294b321f0e53425ac3d4920635fa9ec83d6c0ad63c3002cc785ea240f7c10a"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/bb045913813b165f76fbbc6770051b2a62b315ee.json",
+            "evidence": "verification/rechecks/12b662ebbbc44b959adcab9457c588d3e1487c82.json",
             "recheck_group": "verification/access-20261219/acceptance.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/bb045913813b165f76fbbc6770051b2a62b315ee.json",
+            "evidence": "verification/rechecks/12b662ebbbc44b959adcab9457c588d3e1487c82.json",
             "recheck_group": "verification/access-20261219/acceptance.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/bb045913813b165f76fbbc6770051b2a62b315ee.json",
+            "evidence": "verification/rechecks/12b662ebbbc44b959adcab9457c588d3e1487c82.json",
             "recheck_group": "verification/access-20261219/acceptance.md"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/bb045913813b165f76fbbc6770051b2a62b315ee.json",
+            "evidence": "verification/rechecks/12b662ebbbc44b959adcab9457c588d3e1487c82.json",
             "recheck_group": "verification/access-20261219/review.json"
         }
     }
