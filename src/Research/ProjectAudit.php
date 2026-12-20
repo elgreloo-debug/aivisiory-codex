@@ -1,11 +1,13 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Research;
+require_once __DIR__."/SerpPanel.php";
 final class ProjectAudit {
     public static function render(int $project,string $host,string $lang):void {
         $t=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk'=>$uk,default=>$en};
         $safe=htmlspecialchars($host,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
         $base='/aivisiory/analysis-workspace?project_id='.$project.'&amp;lang='.$lang;
+        SerpPanel::show($project,$host,$lang);
         ?>
 <section class="panel" id="project-audit" data-host="<?=$safe?>" data-project="<?=$project?>">
  <div class="audit-head"><h2><?=$t('Аудит проекта','Аудит проєкту','Project audit')?> · <?=$safe?></h2>

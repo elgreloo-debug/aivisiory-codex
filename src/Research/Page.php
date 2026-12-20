@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Research;
+require_once __DIR__."/SerpPanel.php";
 require_once __DIR__.'/Reports.php';
 require_once __DIR__.'/Menu.php';
 require_once __DIR__.'/Requests.php';
@@ -52,6 +53,7 @@ final class Page {
 <a href="<?=$url($n)?>" <?=$id===$n?'aria-current="page"':''?>><small><?=$n?></small> <?=$e($ordered[$n])?></a>
 <?php endforeach?></details><?php endforeach?></nav></aside>
 <main>
+<?php if(in_array($id,[44,45,46,47,57,73],true)) SerpPanel::show($project,$host,$lang); ?>
 <header><b><?=$e($host)?></b><span>DEMO · 28.11.2026</span></header>
 <h1><?=$e($title)?></h1>
 <p><?=$source?> · <?=$t('Данные вымышлены. Запросы и списания отключены.|Дані вигадані. Запити та списання вимкнено.|Synthetic data. Requests and charges disabled.')?></p>

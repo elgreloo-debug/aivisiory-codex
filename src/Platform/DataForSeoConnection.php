@@ -4,7 +4,7 @@ namespace AIVisiory\Platform;
 
 require_once __DIR__.'/DataForSeoAdapter.php';
 
-/** Explicit, zero-cost routes only. No customer input or paid queue. */
+/** Free diagnostics. The separate CLI-only collector requires a scoped approval. */
 final class DataForSeoConnection
 {
     private const API = 'https://api.dataforseo.com/v3/';
@@ -29,6 +29,14 @@ final class DataForSeoConnection
     public static function fetch(string $operation): array
     {
         [$url, $body] = self::request($operation);
+        $data = self::exchange($url,$body);
+        $result = self::validate($data);
+
+        return $operation==='account' ? ['connected'=>true] : $result;
+    }
+
+    private static function exchange(string $url,?array $body): array
+    {
         $file = getenv('DATAFORSEO_CREDENTIALS_FILE');
         if (!$file || !is_file($file) || !is_readable($file) || (fileperms($file) & 0077)
             || filesize($file) > 4096) {
@@ -42,7 +50,7 @@ final class DataForSeoConnection
         $ch = curl_init($url);
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER=>true, CURLOPT_FOLLOWLOCATION=>false,
-            CURLOPT_CONNECTTIMEOUT=>5, CURLOPT_TIMEOUT=>25,
+            CURLOPT_CONNECTTIMEOUT=>5, CURLOPT_TIMEOUT=>($body===null?25:65),
             CURLOPT_HTTPAUTH=>CURLAUTH_BASIC, CURLOPT_USERPWD=>implode(':', $lines),
             CURLOPT_HTTPHEADER=>['Content-Type: application/json','Accept: application/json'],
             CURLOPT_MAXFILESIZE=>24*1024*1024,
@@ -55,11 +63,35 @@ final class DataForSeoConnection
         $http = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         if ($http!==200) throw new \RuntimeException('HTTP_'.$http);
         $data = json_decode($raw, true, 64, JSON_THROW_ON_ERROR);
-        $result = self::validate($data);
-        if ($operation==='account' && ($result[0]['login']??null)!==$lines[0]) {
+        if ($url===self::API.'appendix/user_data' && ($data['tasks'][0]['result'][0]['login']??null)!==$lines[0]) {
             throw new \RuntimeException('ACCOUNT_MISMATCH');
         }
-        return $operation==='account' ? ['connected'=>true] : $result;
+        return $data;
+    }
+
+    public static function quote(): float
+    {
+        $account=self::validate(self::exchange(self::API.'appendix/user_data',null))[0];
+        $rates=$account['price']['serp']['live']['advanced']??[];
+        foreach (['priority_low','priority_normal','priority_high'] as $key) {
+            $rate=$rates[$key]??[];
+            if (count($rate)!==1 || ($rate[0]['cost_type']??null)!=='per_request' || ($rate[0]['cost']??null)!==0.002) {
+                throw new \RuntimeException('PRICE_REVIEW_REQUIRED');
+            }
+        }
+        return 0.002;
+    }
+
+    public static function collectSerp(\PDO $db,int $tenant,int $user,int $project,string $host,string $keyword):array
+    {
+        require_once __DIR__.'/../Research/GoogleSerp.php';
+        $scope=json_encode([$tenant,$user,$project,$host,$keyword,'US/en/desktop/10',gmdate('Y-m-d'),'0.002'],JSON_THROW_ON_ERROR);
+        if (PHP_SAPI!=='cli' || !hash_equals(hash('sha256',$scope),(string)getenv('DATAFORSEO_APPROVED_SHA256'))) {
+            throw new \RuntimeException('APPROVAL_REQUIRED');
+        }
+        self::quote();
+        return \AIVisiory\Research\GoogleSerp::collect($db,$tenant,$user,$project,$host,$keyword,
+            static fn(array $task):array=>self::exchange(self::API.'serp/google/organic/live/advanced',[$task]));
     }
 
     public static function validate(array $data): array

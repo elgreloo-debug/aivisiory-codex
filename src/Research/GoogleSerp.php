@@ -1,0 +1,108 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\Research;
+
+require_once __DIR__.'/../Dashboard/ProjectRepository.php';
+use AIVisiory\Dashboard\ProjectRepository;
+
+final class GoogleSerp
+{
+    public static function task(string $keyword): array
+    {
+        // Plain phrases only. Search operators and optional chargeable features are excluded.
+        if (!preg_match('/^[\pL\pN]+(?: [\pL\pN]+)*$/uD',$keyword) || strlen($keyword)>120
+            || preg_match('/\b(?:OR|AND|NOT|AROUND)\b/i',$keyword)) {
+            throw new \InvalidArgumentException('INVALID_PHRASE');
+        }
+        return ['keyword'=>$keyword,'location_code'=>2840,'language_code'=>'en','device'=>'desktop','depth'=>10];
+    }
+
+    public static function parse(array $data,string $keyword,string $host): array
+    {
+        $task=$data['tasks'][0]??[];
+        $r=$task['result'][0]??[];
+        $cost=$task['cost']??null;
+        if (isset($data['_fixture']) || ($data['status_code']??null)!==20000 || ($data['tasks_error']??null)!==0
+            || count($data['tasks']??[])!==1 || ($task['status_code']??null)!==20000
+            || ($task['path']??null)!==['v3','serp','google','organic','live','advanced']
+            || !preg_match('/^[a-f0-9-]{36}$/D',$task['id']??'')
+            || (!is_float($cost) && !is_int($cost)) || $cost<=0 || $cost>0.01 || $cost!==($data['cost']??null)
+            || count($task['result']??[])!==1 || ($r['type']??null)!=='organic'
+            || !is_array($r['items']??null) || count($r['items'])!==($r['items_count']??null)) {
+            throw new \UnexpectedValueException('INVALID_RECEIPT');
+        }
+        foreach (self::task($keyword) as $k=>$v) {
+            if (($task['data'][$k]??null)!==$v || (in_array($k,['keyword','location_code','language_code'],true)
+                && ($r[$k]??null)!==$v)) throw new \UnexpectedValueException('WRONG_QUERY');
+        }
+        $time=\DateTimeImmutable::createFromFormat('!Y-m-d H:i:s P',$r['datetime']??'');
+        if (!$time || $time->format('Y-m-d H:i:s P')!==$r['datetime']) throw new \UnexpectedValueException('INVALID_DATE');
+        $rows=$questions=$related=$sources=$features=[];
+        $position=null;
+        $suggestion=$r['spell']['keyword']??'';
+        foreach ($r['items'] as $item) {
+            $type=$item['type'];
+            $features[$type]=true;
+            if ($type==='organic') {
+                $rank=$item['rank_group']??null;
+                if (!is_int($rank)||$rank<1||$rank>10||isset($rows[$rank])) throw new \UnexpectedValueException('INVALID_RANK');
+                $url=$item['url']??'';
+                $domain=strtolower((string)parse_url($url,PHP_URL_HOST));
+                $redirect=in_array($domain,['google.com','www.google.com'],true)
+                    && in_array(parse_url($url,PHP_URL_PATH),['/goto','/url'],true);
+                if ($redirect) {
+                    $crumb=preg_split('/\s/u',$item['breadcrumb']??'')[0];
+                    $domain=strtolower((string)parse_url($crumb,PHP_URL_HOST));
+                }
+                if (!filter_var($domain,FILTER_VALIDATE_DOMAIN,FILTER_FLAG_HOSTNAME)) $domain='';
+                if (!$redirect && $domain===$host && $suggestion==='' && preg_match('~^https?://~i',$url)) {
+                    $position=min($position??11,$rank);
+                }
+                $rows[$rank]=[$rank,$domain,$item['title']??'',$redirect];
+            } elseif ($type==='people_also_ask') {
+                foreach ($item['items']??[] as $entry) $questions[]=$entry['title']??'';
+            } elseif ($type==='related_searches') {
+                $related=$item['items']??[];
+            } elseif ($type==='ai_overview') {
+                foreach ($item['references']??[] as $ref) $sources[]=$ref['source']??'';
+            }
+        }
+        ksort($rows);
+        foreach ([$questions,$related,$sources,[$suggestion]] as $strings) {
+            foreach ($strings as $v) if (!is_string($v)) throw new \UnexpectedValueException('INVALID_LABEL');
+        }
+        foreach ($rows as $row) if (!is_string($row[2])) throw new \UnexpectedValueException('INVALID_TITLE');
+        return ['task'=>$task['id'],'cost'=>$cost,'at'=>gmdate('Y-m-d H:i:s',$time->getTimestamp()),
+            'report'=>['keyword'=>$keyword,'suggestion'=>$suggestion,'position'=>$position,'organic'=>array_values($rows),
+                'questions'=>$questions,'related'=>$related,'sources'=>$sources,'features'=>array_keys($features)]];
+    }
+
+    /** One reservation per day, project and phrase. Never retry an uncertain payment. */
+    public static function collect(\PDO $db,int $tenant,int $user,int $project,string $host,string $keyword,callable $send): array
+    {
+        if (PHP_SAPI!=='cli' || $db->inTransaction() || !$db->getAttribute(\PDO::ATTR_AUTOCOMMIT)
+            || (ProjectRepository::activeProject($db,$tenant,$user,$project)['hostname']??null)!==$host) {
+            throw new \RuntimeException('INVALID_SCOPE');
+        }
+        $input=self::task($keyword);
+        $key=hash('sha256',json_encode([$tenant,$project,$host,$input,gmdate('Y-m-d')],JSON_THROW_ON_ERROR));
+        $db->prepare('INSERT INTO google_serp_snapshots (request_hash,tenant_id,user_id,project_id,hostname)
+            VALUES (UNHEX(?),?,?,?,?)')->execute([$key,$tenant,$user,$project,$host]);
+        $parsed=self::parse($send($input),$keyword,$host);
+        $save=$db->prepare('UPDATE google_serp_snapshots SET task_id=?,measured_at=?,cost_usd=?,report=?
+            WHERE request_hash=UNHEX(?) AND report IS NULL');
+        $save->execute([$parsed['task'],$parsed['at'],$parsed['cost'],json_encode($parsed['report'],JSON_THROW_ON_ERROR),$key]);
+        if ($save->rowCount()!==1) throw new \RuntimeException('RECONCILE');
+        return $parsed;
+    }
+
+    public static function history(\PDO $db,int $tenant,int $user,int $project,string $host): array
+    {
+        if ((ProjectRepository::activeProject($db,$tenant,$user,$project)['hostname']??null)!==$host) return [];
+        $q=$db->prepare('SELECT measured_at,report FROM google_serp_snapshots
+            WHERE tenant_id=? AND user_id=? AND project_id=? AND hostname=? AND report IS NOT NULL
+            ORDER BY measured_at DESC,task_id DESC LIMIT 20');
+        $q->execute([$tenant,$user,$project,$host]);
+        return array_map(static fn($row)=>['at'=>$row['measured_at']]+json_decode($row['report'],true,16,JSON_THROW_ON_ERROR),$q->fetchAll(\PDO::FETCH_ASSOC));
+    }
+}

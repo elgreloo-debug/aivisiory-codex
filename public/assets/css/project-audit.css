@@ -24,3 +24,4 @@
 #seo-menu a{display:block;color:#f0efff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:.94rem;overflow-wrap:anywhere}
 #seo-menu a:hover,#seo-menu a:focus-visible{background:#5934b4;text-decoration:underline}
 #seo-menu small{font-size:.72rem;color:#ded9ff}
+#serp-snapshots{overflow-wrap:anywhere;min-width:0;margin-bottom:1.25rem}#serp-snapshots summary{cursor:pointer;padding:.5rem 0}#serp-snapshots li{margin:.45rem 0}
