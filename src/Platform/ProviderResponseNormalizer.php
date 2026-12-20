@@ -5,7 +5,7 @@ require_once __DIR__.'/ProviderProtocolContracts.php';
 /** Offline parsing only. Caller must verify TLS, OAuth scope and HTTP response status. */
 final class ProviderResponseNormalizer {
  public static function normalize(string $provider,int $httpStatus,string $json,bool $isReadOnly=true):array {
-  ProviderProtocolContracts::get($provider);
+  ProviderProtocolContracts::responseContract($provider);
   $data=json_decode($json,true);
   if(!is_array($data) || json_last_error()!==JSON_ERROR_NONE)throw new \UnexpectedValueException('INVALID_PROVIDER_JSON');
   if($httpStatus<200 || $httpStatus>=300){

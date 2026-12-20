@@ -5,6 +5,10 @@ use AIVisiory\Platform\ProviderResponseNormalizer as N;
 use AIVisiory\Platform\ProviderProtocolContracts as C;
 $n=0;
 foreach(['google_gsc','google_ga4'] as $p){
+ try{C::get($p);throw new RuntimeException('unexpected outbound contract');}
+ catch(InvalidArgumentException $e){if($e->getMessage()!=='UNKNOWN_PROTOCOL')throw $e;$n++;}
+ if(C::retryDecision($p,429,false,true))throw new RuntimeException('unsafe Google write retry');
+ $n++;
  $r=N::normalize($p,200,'{}');if(!$r['ok']||!$r['empty']||$r['data']['rows']!==[])throw new RuntimeException('empty rows '.$p);$n++;
  $r=N::normalize($p,200,'{"rows":[{"keys":["test"]}]}');if(!$r['ok']||$r['empty'])throw new RuntimeException('populated rows '.$p);$n++;
  try{N::normalize($p,200,'{"rows":"invalid"}');throw new RuntimeException('invalid rows accepted');}catch(UnexpectedValueException $e){$n++;}

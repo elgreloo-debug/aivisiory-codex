@@ -52,7 +52,7 @@ function runPairChecks(array $descriptions,array $inputs,array $rules,bool $with
             $app=['status'=>'BLOCKED','reason'=>'no_adapter'];
             if($export){
                 $app=['status'=>$row['status'],'source'=>'export_preflight'];
-            }elseif($id==='O17'&&class_exists(\AIVisiory\Google\GoogleReportResponse::class,false)){
+            }elseif($id==='O17'&&class_exists(\AIVisiory\Platform\ProviderResponseNormalizer::class,false)){
                 $app=probeGoogleEndpoint($args,$expected);
             }elseif(in_array($id,['O04','J06','J10'],true)&&!method_exists(\AIVisiory\Platform\DataForSeoAdapter::class,'scopedSerpFixture')){
                 $app=['status'=>'BLOCKED','reason'=>'serp_scope_unavailable'];

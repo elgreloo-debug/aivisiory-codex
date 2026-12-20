@@ -37,7 +37,7 @@ try{
     require_once $target.'/src/ServiceWorkbench/Input.php';
     require_once $target.'/src/Seo/StoreExportPreflight.php';
     require_once $target."/src/Seo/CanonicalFactorCatalog.php";
-    $wire=$target.'/src/Google/GoogleReportResponse.php';
+    $wire=$target.'/src/Platform/ProviderResponseNormalizer.php';
     if(is_file($wire))require_once $wire;
     [$descriptions,$inputs,$rules]=pairCatalog();
     $visibility=$target.'/src/ServiceWorkbench/AIVisibilitySample.php';

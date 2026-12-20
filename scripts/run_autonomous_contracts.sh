@@ -16,6 +16,10 @@ for source in "${php_files[@]}"; do
 done
 echo "PASS PHP syntax: ${#php_files[@]} tracked files"
 for test in \
+  tests/provider_shapes.php \
+  tests/provider_response_normalizer_v155.php \
+  tests/ga4_session_traffic.php \
+  tests/factor_pairs.php \
   tests/unit/url_reference_contract_v523.php \
   tests/unit/input_contract_v523.php \
   tests/unit/json_security_contract_v523.php \

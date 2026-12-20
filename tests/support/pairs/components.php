@@ -313,17 +313,11 @@ function probeComponent(string $id,array $args,mixed $expected):array {
 function probeGoogleEndpoint(array $args,bool $expected):array {
     [$authorized,$status,$body]=$args;
     if(!$authorized)return ['status'=>'BLOCKED','reason'=>'authorization_missing'];
-    try {
-        $report=\AIVisiory\Google\GoogleReportResponse::decode([
-            'ok'=>true,'http_status'=>$status,'body'=>json_encode($body,JSON_THROW_ON_ERROR)
-        ],'searchconsole.googleapis.com');
-        $actual=isset($report['rows'])&&is_array($report['rows']);
-        $reason='HTTP_'.$status;
-    }catch(RuntimeException $error){
-        if($error->getMessage()!=='GOOGLE_API_UNAVAILABLE')return ['status'=>'ERROR','reason'=>'unexpected_response_error'];
-        $actual=false;
-        $reason=$error->getMessage();
-    }
+    $report=\AIVisiory\Platform\ProviderResponseNormalizer::normalize(
+        'google_gsc',$status,json_encode($body,JSON_THROW_ON_ERROR)
+    );
+    $actual=$report['ok']&&is_array($report['data']['rows']??null);
+    $reason=($report['retryable']??false)?'GOOGLE_API_UNAVAILABLE':'HTTP_'.$status;
     return ['status'=>$actual===$expected?'PASS':'FAIL','source'=>'Google report response',
         'actual'=>$actual,'evidence'=>$reason];
 }

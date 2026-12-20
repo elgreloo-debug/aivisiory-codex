@@ -32,16 +32,23 @@ final class ProviderProtocolContracts {
   $c=self::get($id);
   foreach($c['request'] as $field)if(!array_key_exists($field,$body))throw new \InvalidArgumentException('MISSING_REQUEST_FIELD:'.$field);
  }
+ // Offline imports accept Google report envelopes, including empty datasets.
+ // These formats do not enable a server-side operation or credential lookup.
+ public static function responseContract(string $id):array {
+  if(in_array($id,['google_gsc','google_ga4'],true))
+   return ['response'=>[],'retryable'=>[429,500,502,503,504]];
+  return self::get($id);
+ }
  public static function validateResponse(string $id,array $body):void {
-  $c=self::get($id);
+  $c=self::responseContract($id);
   foreach($c['response'] as $field)if(!array_key_exists($field,$body))throw new \InvalidArgumentException('MISSING_RESPONSE_FIELD:'.$field);
  }
  public static function retryDecision(string $id,int $status,bool $isReadOnly,bool $hasIdempotencyKey):bool {
-  $c=self::get($id);
+  $c=self::responseContract($id);
   // Paid LLM generations and DataForSEO requests may charge even when the caller
   // sees a timeout/5xx. Do not repeat them blindly; reconcile first. An
   // idempotency key is not proof that a provider honors it for this operation.
-  $safeReadOnlyProviders=['pagespeed'];
+  $safeReadOnlyProviders=['google_gsc','google_ga4','pagespeed'];
   return $isReadOnly && in_array($id,$safeReadOnlyProviders,true) && in_array($status,$c['retryable'],true);
  }
 }
