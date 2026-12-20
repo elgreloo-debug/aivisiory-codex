@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once __DIR__.'/../support/LargeDatasetFixture.php';
 require_once __DIR__.'/../../src/ServiceWorkbench/RawSourceImport.php';
 require_once __DIR__.'/../../src/ServiceWorkbench/Store.php';
+require_once __DIR__.'/../../src/Seo/DatasetFactorEvidence.php';
 use AIVisiory\ServiceWorkbench\{Store,LargeDataset,RawSourceImport};
 if(PHP_SAPI!=='cli'||getenv('AIVISIORY_ENV')!=='test'||!getenv('AIVISIORY_RAW_SOURCE_DIR'))exit(77);
 $checks=0;
@@ -48,6 +49,7 @@ foreach(['ga4','gsc'] as $service){
         $formats['csv'.$sep]="\xEF\xBB\xBF".stream_get_contents($csv);
         fclose($csv);
     }
+    $oracle=\AIVisiory\Seo\DatasetFactorEvidence::build($service,$metadata+['rows'=>$rows])['factors'];
     foreach(['large','batch'] as $kind){
         $f=new LargeDatasetFixture();
         $db=$f->db;
@@ -68,6 +70,13 @@ foreach(['ga4','gsc'] as $service){
                     $report=LargeDataset::summary(...[...$scope,$id]);
                     $factors=LargeDataset::factors(...[...$scope,$id]);
                     checkResult(count($factors['factors'])===4&&!$factors['fully_accepted'],'factor scope');
+                    $expanded=LargeDataset::factors(...[...$scope,$id,true])['factors'];
+                    checkResult(count($expanded)===($ga?5:8),'expanded factors');
+                    foreach ($expanded as $code=>$factor) {
+                        checkResult($factor['status']===$oracle[$code]['status'],'status '.$code);
+                        checkResult($factor['recommendation']['type']===$oracle[$code]['recommendation']['type'],'advice '.$code);
+                        checkResult($factor['evidence']['source_sha256']===$h['sha256'],'provenance '.$code);
+                    }
                     checkResult($report['independently_verified']===false,'source');
                 }else{
                     $report=Store::get(...[...$scope,$state['report_id']])['result'];

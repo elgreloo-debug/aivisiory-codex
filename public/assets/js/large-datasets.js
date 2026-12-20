@@ -45,6 +45,8 @@
    const metric={K01:'impressions',K02:'clicks',K03:'ctr',K04:'position',H25:'session_conversion_rate',
     H27:'revenue_minor_units_per_session',H31:'revenue_cents',O13:'revenue_cents'}[key];
    value=e[metric];
+   if(f.status==='OBSERVED')advice=t['tip_'+key]||advice;
+   if(f.status==='NOT_MEASURED')advice=key==='H25'?t.tip_converted:key==='H27'?t.tip_sessions:t.tip_impressions;
    if(value!=null&&['K03','H25'].includes(key))value=new Intl.NumberFormat(c.lang,{style:'percent',maximumFractionDigits:6}).format(value);
    if(value!=null&&['H27','H31','O13'].includes(key))value+= ' · '+e.currency+' · '+(key==='H27'?t.minor_per_session:t.revenue_cents);
   }
