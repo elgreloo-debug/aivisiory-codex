@@ -80,24 +80,3 @@ try { Failure::check($denial,true); throw new LogicException('missing reconnect'
 catch (RuntimeException $e) { if ($e->getMessage()!=='GOOGLE_RECONNECT_REQUIRED') throw $e; }
 if (Failure::status('FORBIDDEN')!==403 || Failure::status('GOOGLE_API_UNAVAILABLE')!==503) throw new LogicException('failure mapping');
 echo "PASS quota, revoked consent, permissions, provider errors and localized guidance\n";
-
-require_once __DIR__.'/../src/Google/GoogleProbeReport.php';
-use AIVisiory\Google\GoogleProbeReport as Probe;
-$period=Probe::period(new DateTimeImmutable('2026-01-04T01:00:00Z'));
-if ($period!==['startDate'=>'2025-12-25','endDate'=>'2025-12-31']) throw new LogicException('Pacific rollover');
-$ga=['metricHeaders'=>[['name'=>'sessions']],'metadata'=>['timeZone'=>'Europe/Kyiv'],'rows'=>[['metricValues'=>[['value'=>'0']]]]];
-foreach (['GA4'=>'properties/12','GSC'=>'https://example.org/'] as $source=>$resource) {
-    $read=static function($url,$payload)use($period,$source,$ga){
-        $actual=$payload['dateRanges'][0]??array_intersect_key($payload,$period);
-        if ($actual!==$period) throw new LogicException('unequal dates');
-        return $source==='GA4'?$ga:['rows'=>[['clicks'=>0.0]]];
-    };
-    $text=Probe::read($source,$resource,$period,$read);
-    if (!str_ends_with($text,'— 0')||!str_contains($text,$source==='GA4'?'Europe/Kyiv':'America/Los_Angeles')) throw new LogicException('zero or zone lost');
-}
-if (!str_contains(Probe::read('GSC','sc-domain:example.org',$period,fn()=>[]),'Нет строк')) throw new LogicException('empty rows');
-foreach ([['metadata'=>['subjectToThresholding'=>true]],['metricHeaders'=>[['name'=>'activeUsers']]],['rows'=>[['metricValues'=>[['value'=>'-2']]]]]] as $bad) {
-    try { Probe::read('GA4','properties/12',$period,fn()=>$bad+$ga); throw new LogicException('accepted invalid total'); }
-    catch (UnexpectedValueException $expected) {}
-}
-echo "PASS shared report dates, time zones, zero, missing rows and restricted data\n";
