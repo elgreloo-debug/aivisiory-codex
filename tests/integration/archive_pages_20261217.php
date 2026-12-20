@@ -93,6 +93,24 @@ try{
    }
   }
  }
+ $db->exec('SAVEPOINT append_finance');
+ $opsFilter=['q'=>$email,'state'=>'all'];
+ $auditFilter=['audit_q'=>$tag];
+ $opStart=Wallet::operations($db,$admin,$opsFilter);
+ $auditStart=Wallet::audit($db,$admin,$min,$auditFilter);
+ $opNext=Wallet::operations($db,$admin,$opsFilter+['page'=>2]);
+ $auditNext=Wallet::audit($db,$admin,$min,$auditFilter+['audit_page'=>2]);
+ $db->exec("INSERT INTO billable_operations(wallet_id,service_id,idempotency_key,quote_snapshot_json,quote_cents,charged_cents,state) VALUES($wallet,'DEMO_READ_FIXTURE','$tag-new','{}',125,125,'CHARGED')");
+ $db->exec("INSERT INTO operator_wallet_actions(admin_id,operation_id,request_key,action,amount_cents,reason,result_json) VALUES($admin,$min,'$tag-new','DEMO_READ_FIXTURE',0,'$tag-new','{}')");
+ checkPage(Wallet::operations($db,$admin,$opsFilter+['page'=>2,'through'=>(string)$opStart['through']])===$opNext,'stable operations');
+ checkPage(Wallet::audit($db,$admin,$min,$auditFilter+['audit_page'=>2,'audit_through'=>(string)$auditStart['through']])===$auditNext,'stable audit');
+ checkPage(Wallet::operations($db,$admin,$opsFilter)['total']===$n+1,'fresh operations');
+ checkPage(Wallet::audit($db,$admin,$min,$auditFilter)['total']===$n+1,'fresh audit');
+ foreach([['through'=>[]],['through'=>'1.2'],['audit_through'=>'9223372036854775808'],['audit_through'=>'0']] as $bad){
+  try{Wallet::filters($bad);throw new RuntimeException('invalid ceiling accepted');}
+  catch(InvalidArgumentException $e){$checks++;}
+ }
+ $db->exec('ROLLBACK TO SAVEPOINT append_finance');
  // Follow the actual links after a newer row displaces the old first page.
  $follow=static function(ArchivePage $page,string $rel):ArchivePage{
   checkPage((bool)preg_match('~rel="'.$rel.'" href="([^"]+)"~',$page->controls('ru'),$match),'missing '.$rel);

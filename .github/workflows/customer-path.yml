@@ -44,6 +44,9 @@ jobs:
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
           if [[ "$UI_ENGINE" == chromium ]]; then php tests/integration/operator_scope.php; fi
           if [[ "$UI_ENGINE" == chromium ]]; then
+            php -d zend.assertions=1 -d assert.exception=1 tests/operator_query_filters_v518.php
+            php tests/integration/wallet_refund_snapshot.php
+            php tests/integration/operator_query_v518.php
             php tests/integration/archive_pages_20261217.php
             php tests/growth_tracker_v96.php
             php tests/test_project_link_security_v397.php
