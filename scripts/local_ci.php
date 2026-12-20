@@ -120,7 +120,7 @@ try {
                 launchLocal(['php',"tests/$check.php","$dir/$mode",...$args],$log);
         }
     } else {
-        disposableMysql($dir,$server,false);
+        disposableMysql($dir,$server);
         if ($profile==='pilot-store') {
             require_once 'tests/support/P2ServiceFixture_20261109.php';
             $manifest=json_decode(file_get_contents('config/service_input_modes_20261106.json'),true,64,JSON_THROW_ON_ERROR);

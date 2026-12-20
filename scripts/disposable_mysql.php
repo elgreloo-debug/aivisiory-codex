@@ -16,7 +16,7 @@ function stopLocal($process): void {
     proc_close($process);
 }
 
-function disposableMysql(string $dir, &$server, bool $upgradeGoogle=false): void {
+function disposableMysql(string $dir, &$server): void {
     if (!extension_loaded('pdo_mysql')) throw new RuntimeException('pdo_mysql required');
     if (disk_free_space($dir) < 3 * 1024 ** 3) throw new RuntimeException('Need 3 GiB free');
     $socket = "$dir/mysql.sock";
@@ -48,5 +48,5 @@ function disposableMysql(string $dir, &$server, bool $upgradeGoogle=false): void
     putenv("AIVISIORY_DSN=$dsn;dbname=aivisiory_integration_test;charset=utf8mb4");
     putenv('AIVISIORY_DB_USER=root');
     putenv('AIVISIORY_DB_PASSWORD=');
-    launchLocal(['php','scripts/migrate.php','--apply',...($upgradeGoogle?['--to=059']:[])], "$dir/migrate.log");
+    launchLocal(['php','scripts/migrate.php','--apply'], "$dir/migrate.log");
 }
