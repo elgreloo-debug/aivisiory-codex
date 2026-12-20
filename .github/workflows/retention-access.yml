@@ -63,3 +63,9 @@ jobs:
             timeout 180s php "tests/$test.php"
             echo "PASS scope $test"
           done
+      - name: Verify explicit purge and restoration on private sockets
+        run: |
+          set -eu
+          command -v mysqlbinlog >/dev/null || sudo apt-get install -y mysql-server-core-8.0
+          export PATH="/usr/sbin:$PATH"
+          python3 -B tests/integration/project_purge_restore.py
