@@ -1,0 +1,33 @@
+{
+    "object": "factor/C10",
+    "reviewer": "Codex technical review of supplied data scope, controls and CI",
+    "sha": "3cc4faf1def58079a35a314b0fc3c133d141c21b",
+    "ci": {
+        "sha": "3cc4faf1def58079a35a314b0fc3c133d141c21b",
+        "status": "PASS",
+        "evidence": "verification/review-3cc4faf1/run.json"
+    },
+    "sources": {
+        ".github/workflows/comparison-reports.yml": "5220f62fa8f95d8f67f2de794a6f2dda148e7e74557fe03818e9bb990c2da5c9",
+        "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
+        "tests/review_definitions.php": "453b1df41ed18768b943db23959ce056f771d0f54f1b7b9f82f116c854b25a29",
+        "tests/fixtures/local/factor_pairs.tsv": "ebaed839c235e2f421a1d3ead572b2d16e9658c6f9db040824989d9c68a9db1f",
+        "tests/fixtures/local/factor_inputs.json": "7e30369f27f53c2b4780304f4c8894717fa853d880f236accdf8fdfd052906ef",
+        "scripts/run_factor_pairs.php": "a8f63a799d39686c8ca99380c792b147f388bf7d8f110b2d3fb912f2dc7f557a",
+        "tests/support/pairs/runner.php": "56327073624d8ccbf9705a24a4b4700e6ec0845ac9c53a8de8cf967a00e0d742",
+        "tests/support/pairs/reference.php": "b85bb4f451077921f4a5570e5e3032f67f493feb214e2b8f05b730b4439a583c",
+        "tests/support/pairs/catalog.php": "8fafc8b34854c40409cbd73e6ec5b12554d362ac37cd5862e7d12322246370b7",
+        "src/Seo/ObservationReview.php": "2e5a949a8c9a8b9d64b28adabe2eb027ba083ba91bc63dd434bdc1e05943f5ae",
+        "tests/observation_review.php": "ad76fb65445dd08183d1db2492042ea7cfbd7ca926a5c44db91fc0d6e2490caf"
+    },
+    "evidence": {
+        "verification/review-3cc4faf1/run.json": "c2344612dac6c2a300b517b4dece62f6f472d23dfc178e806744916adb7ca42c",
+        "docs/review/FACTOR_DEFINITIONS_RU.md": "d6b8d7e0e0ac1ab6fc156b0589a47ea6f46cbd07254a910469296c2310e9f77a"
+    },
+    "gates": {
+        "specification": {
+            "status": "PASS",
+            "evidence": "docs/review/FACTOR_DEFINITIONS_RU.md"
+        }
+    }
+}

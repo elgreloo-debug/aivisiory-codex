@@ -2,6 +2,8 @@
 declare(strict_types=1);
 // Read only the Git index. Detect staged changes to pinned files even with unstaged fixes.
 if(PHP_SAPI!=='cli')exit(77);
+use AIVisiory\Verification\AcceptanceRegression;
+require_once __DIR__.'/AcceptanceRegression.php';
 chdir(dirname(__DIR__));
 function gitIndex(array $args):string{
     $process=proc_open(['git',...$args],[['file','/dev/null','r'],['pipe','w'],STDERR],$pipes);
@@ -23,11 +25,19 @@ foreach(array_diff($prior,$records) as $removed){
     if(preg_match('~^verification/full-acceptance/(factor|service)/[^/]+\.json$~D',$removed))
         throw new RuntimeException("Removed acceptance record $removed");
 }
+$overlay='config/local_acceptance_overlay_20261116.json';
+if(isset($changed[$overlay])){
+    AcceptanceRegression::general(
+        json_decode(gitIndex(['show',"$base:$overlay"]),true,512,JSON_THROW_ON_ERROR),
+        json_decode(gitIndex(['show',':'.$overlay]),true,512,JSON_THROW_ON_ERROR)
+    );
+}
 $hashes=[];$bad=[];$checked=0;
 foreach($records as $record){
     $row=json_decode(gitIndex(['show',':'.$record]),true,512,JSON_THROW_ON_ERROR);
     if(isset($changed[$record]) && in_array($record,$prior,true)){
         $old=json_decode(gitIndex(['show',$base.':'.$record]),true,512,JSON_THROW_ON_ERROR);
+        AcceptanceRegression::gates(substr($record,strlen($root),-5),$old,$row);
         if(array_diff_assoc($old['sources'],$row['sources'])){
             $proof=$row['ci']['evidence']??'';
             if(($old['sha']??null)===($row['sha']??null) || ($row['ci']['sha']??null)!==$row['sha']

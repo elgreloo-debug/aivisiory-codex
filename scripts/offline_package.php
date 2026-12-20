@@ -25,7 +25,8 @@ $imports=['tests/ga4_session_traffic.php','tests/ai_visibility_sample.php','test
  'tests/provider_response_normalizer_v155.php','tests/offline_pagespeed.php','tests/native_response_guard.php',
  'tests/native_manifest_precision_20261123.php','tests/order_snapshot.php','tests/funnel_analytics_local.php',
  'tests/funnel_sample.php','tests/keyword_review.php','tests/sample_commands.php','tests/factor_pairs.php'];
-$core=['tests/check_offline_plan.php','tests/recheck_acceptance.php','tests/locale_inventory.php','tests/local_language.php',
+$core=['tests/acceptance_regression.php','tests/pdf_release_check.php','tests/review_definitions.php','tests/comparison_contract.php','tests/schema_value_boundaries.php',
+ 'tests/check_offline_plan.php','tests/recheck_acceptance.php','tests/locale_inventory.php','tests/local_language.php',
  'verification/easy-20261219/mail.php','tests/eight33.php','tests/store_exports_local.php',
  'tests/comparison_windows.php','tests/pilot_window_boundary.php',
  'tests/backlink_chain.php','tests/test_blog.php','tests/blog_seo_20261112.php','tests/blog_workbook.php',

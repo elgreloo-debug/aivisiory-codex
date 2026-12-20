@@ -1,0 +1,62 @@
+{
+    "object": "factor/G30",
+    "reviewer": "Codex technical review of supplied data scope, controls and CI",
+    "sha": "3cc4faf1def58079a35a314b0fc3c133d141c21b",
+    "ci": {
+        "sha": "3cc4faf1def58079a35a314b0fc3c133d141c21b",
+        "status": "PASS",
+        "evidence": "verification/review-3cc4faf1/run.json"
+    },
+    "sources": {
+        ".github/workflows/comparison-reports.yml": "5220f62fa8f95d8f67f2de794a6f2dda148e7e74557fe03818e9bb990c2da5c9",
+        "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
+        "tests/review_definitions.php": "453b1df41ed18768b943db23959ce056f771d0f54f1b7b9f82f116c854b25a29",
+        "tests/fixtures/local/factor_pairs.tsv": "ebaed839c235e2f421a1d3ead572b2d16e9658c6f9db040824989d9c68a9db1f",
+        "tests/fixtures/local/factor_inputs.json": "7e30369f27f53c2b4780304f4c8894717fa853d880f236accdf8fdfd052906ef",
+        "scripts/run_factor_pairs.php": "a8f63a799d39686c8ca99380c792b147f388bf7d8f110b2d3fb912f2dc7f557a",
+        "tests/support/pairs/runner.php": "56327073624d8ccbf9705a24a4b4700e6ec0845ac9c53a8de8cf967a00e0d742",
+        "tests/support/pairs/reference.php": "b85bb4f451077921f4a5570e5e3032f67f493feb214e2b8f05b730b4439a583c",
+        "tests/support/pairs/catalog.php": "8fafc8b34854c40409cbd73e6ec5b12554d362ac37cd5862e7d12322246370b7",
+        "tests/support/pairs/service.php": "9115148b1bdd9a04e79fc47f3f117f53ca0ef5d9c11214d69a14aa8c989922ab",
+        "src/ServiceWorkbench/Executor.php": "40a1fcdcd7e7d0ec726dd61d8a23eed70717fd28d82c95a1d2be6b6fd9e72bcf",
+        "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
+        "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
+        "src/ServiceWorkbench/View.php": "12669583b0a8cbd8e96f67d9ba9876cab427c6fbdf410d5c7c4ab624d4e66079",
+        "src/ServiceWorkbench/Pdf.php": "7fe70972b44fa6e2559f7c62bd61dfec0fa307777e446daab64bf6f525b37734",
+        "public/analysis_workspace.php": "00574caaf477d2333bd820d7e80dc71a699b9177e72b6761fa2a2b22fa4529f5",
+        "public/assets/js/service-workbench.js": "b4d5048576dfe9b9d306c00be0b12ad8ab1f29e45f0dad358cafd84351027358",
+        "tests/integration/comparison_ui.php": "d3f3ed697ffd50d26cb5274b0e4ef63e0fcd4b12a42c3ea5874d05e6f34165ab",
+        "tests/integration/comparison_ui.cjs": "3df67684e2904ae407d92b0d98bceeb14e478206668128d7f8dc281d482f1ce1",
+        "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
+        "src/Seo/SchemaValues.php": "a031b7d2af6eb14a6b788974d68d434b4102e949afe5b9426ffdfd36f342520c",
+        "src/Seo/SchemaReview.php": "13749ac66a86b0aec2b2c76d1803af27efc2010c8b388c48aafd462fdbfe0f33",
+        "src/Seo/PageElements.php": "90607c2e386cf5152c95f47c23d61431d2465245c7355866eb5b9152ee3052fb",
+        "tests/schema_values.php": "6178892a9e5b68a1a311a09054c0795dd6235b1d12847e834319c33c7705d403",
+        "tests/schema_value_reports.php": "a67179636f47a5965d5512ed136ede0cd2cf77e8bbdb01322616c10047388084",
+        "tests/schema_value_boundaries.php": "d1ee75d62862c84bb2f1ba79a9c92df58678e36f381822f61dc2070d12f2c4d4"
+    },
+    "evidence": {
+        "verification/review-3cc4faf1/run.json": "c2344612dac6c2a300b517b4dece62f6f472d23dfc178e806744916adb7ca42c",
+        "docs/review/FACTOR_DEFINITIONS_RU.md": "d6b8d7e0e0ac1ab6fc156b0589a47ea6f46cbd07254a910469296c2310e9f77a",
+        "docs/review/FACTOR_SOURCES_RU.md": "7d041a7f1b1491f4e2feec62c51c3889548f49ab3e5848c4f32508d3aa65e823",
+        "verification/review-3cc4faf1/README.md": "b600f3e9927dfea579c62f151c079175b99fc4b40cb0da30fde44d6d44478ad7"
+    },
+    "gates": {
+        "specification": {
+            "status": "PASS",
+            "evidence": "docs/review/FACTOR_DEFINITIONS_RU.md"
+        },
+        "algorithm_and_counterexamples": {
+            "status": "PASS",
+            "evidence": "verification/review-3cc4faf1/README.md"
+        },
+        "recommendation_ui_pdf_reanalysis": {
+            "status": "PASS",
+            "evidence": "verification/review-3cc4faf1/README.md"
+        },
+        "source_contract": {
+            "status": "PASS",
+            "evidence": "docs/review/FACTOR_SOURCES_RU.md"
+        }
+    }
+}

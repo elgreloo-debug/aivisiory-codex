@@ -1,8 +1,10 @@
+# [Текущая проверка для всех сервисов](PDF_RELEASE_RU.md)
+
 # PDF · проверка экспорта 18 декабря 2026
 
 [Дополнительная проверка на 7122bda7](../verification/quick-7122bda7/README.md) охватила 161 файл и 399 страниц. Служебные значения перечислены в журнале.
 
-**Последняя проверка 45bb4c8.** [Текущий протокол и архив](../verification/pdf-review-20261218/acceptance.md). 125 файлов, 314 страниц. Обычные PDF не проходят пункт 5 PDF/UA-1. Ручная приёмка не завершена. Ниже сохранены результаты прошлых версий.
+**Историческая проверка 45bb4c8.** [Текущий протокол и архив](../verification/pdf-review-20261218/acceptance.md). 125 файлов, 314 страниц. Обычные PDF не проходят пункт 5 PDF/UA-1. Ручная приёмка не завершена. Ниже сохранены результаты прошлых версий.
 
 
 [Код f06704b](https://github.com/elgreloo-debug/aivisiory-codex/commit/f06704b) · [Проверки PHP 8.3 и Poppler](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50272553231) · [Протокол](../verification/pdf-catalog-20261218/review.json)

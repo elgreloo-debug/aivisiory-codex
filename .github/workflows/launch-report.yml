@@ -18,9 +18,13 @@ jobs:
           previous=$(sed -nE 's@.*github.com/elgreloo-debug/aivisiory-codex/blob/([a-f0-9]{40})/docs/LAUNCH_REPORT_RU.md.*@\1@p' docs/LAUNCH_REPORT_RU.md)
           [[ "$previous" =~ ^[a-f0-9]{40}$ ]]
           git fetch --no-tags --depth=1 origin "$previous"
+          php tests/acceptance_regression.php
+          php tests/pdf_release_check.php
           php scripts/check_staged_acceptance.php "$previous"
           python3 scripts/acceptance_kpi.py > "$RUNNER_TEMP/kpi.json"
           git show "$previous:docs/LAUNCH_REPORT_RU.md" > "$RUNNER_TEMP/previous.md"
           php tests/launch_report_consistency.php "$RUNNER_TEMP/previous.md" < "$RUNNER_TEMP/kpi.json"
           php scripts/service_acceptance_matrix.php < "$RUNNER_TEMP/kpi.json" > "$RUNNER_TEMP/services.md"
           diff -u docs/SERVICE_ACCEPTANCE_RU.md "$RUNNER_TEMP/services.md"
+          php scripts/open_criteria.php < "$RUNNER_TEMP/kpi.json" > "$RUNNER_TEMP/open.md"
+          diff -u docs/OPEN_CRITERIA_RU.md "$RUNNER_TEMP/open.md"

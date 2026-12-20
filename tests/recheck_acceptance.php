@@ -34,6 +34,7 @@ try {
     gitBatch('init','-q');
     mkdir('scripts');
     copy(__DIR__.'/../scripts/check_staged_acceptance.php','scripts/check_staged_acceptance.php');
+    copy(__DIR__.'/../scripts/AcceptanceRegression.php','scripts/AcceptanceRegression.php');
     mkdir('.github/workflows',0700,true);
     $workflow='.github/workflows/test.yml';
     file_put_contents($workflow,'fixture');

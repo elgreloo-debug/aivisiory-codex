@@ -53,6 +53,9 @@ try {
     echo launchCheck(['php','scripts/check_staged_acceptance.php',$base]);
     $kpi = launchInput(launchCheck(['python3','scripts/acceptance_kpi.py']));
     echo launchCheck(['php','tests/launch_report_consistency.php',stream_get_meta_data($previous)['uri']], $kpi);
+    if (launchCheck(['php','scripts/open_criteria.php'], $kpi) !== file_get_contents('docs/OPEN_CRITERIA_RU.md')) {
+        throw new RuntimeException('Stale priority list. Regenerate with php scripts/open_criteria.php using the KPI JSON.');
+    }
     $matrix = launchCheck(['php','scripts/service_acceptance_matrix.php'], $kpi);
     if ($matrix !== file_get_contents('docs/SERVICE_ACCEPTANCE_RU.md')) {
         throw new RuntimeException('Service matrix differs from the checked-in report');
