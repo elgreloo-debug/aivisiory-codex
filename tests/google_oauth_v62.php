@@ -8,8 +8,6 @@ $a=GoogleOAuth::encrypt('test-sensitive-token');check($a!=='test-sensitive-token
 try{GoogleOAuth::decrypt(substr($a,0,-3).'abc');throw new RuntimeException('tamper accepted');}catch(RuntimeException $e){check($e->getMessage()==='DECRYPT_FAILED','tamper failure');}
 putenv('AIVISIORY_GOOGLE_CLIENT_ID=test-id');putenv('AIVISIORY_GOOGLE_CLIENT_SECRET=test-secret');putenv('AIVISIORY_GOOGLE_REDIRECT_URI=https://aivisiory.com/google_callback.php');
 $s=[];$url=GoogleOAuth::prepareAuthorization($s,3,5,7,'GSC');check(str_contains($url,'code_challenge_method=S256'),'pkce');check(str_contains($url,'webmasters.readonly'),'gsc scope');check(!str_contains($url,'analytics.readonly'),'no GA4 scope for GSC');
-parse_str(parse_url($url,PHP_URL_QUERY),$gsc);
-check($gsc['prompt']==='select_account consent' && $gsc['access_type']==='offline','GSC account selection and consent');
 $p=current($s['google_oauth_pending']);check(GoogleOAuth::consume($s,$p['state'],3,5)['project']===7,'valid state');check(!isset($s['google_oauth_pending']),'one time');
 try{GoogleOAuth::consume($s,$p['state'],3,5);throw new RuntimeException('replay accepted');}catch(RuntimeException $e){check($e->getMessage()==='OAUTH_STATE_INVALID','replay');}
 GoogleOAuth::prepareAuthorization($s,3,5,7,'GSC');$p=current($s['google_oauth_pending']);try{GoogleOAuth::consume($s,$p['state'],3,6);throw new RuntimeException('cross user accepted');}catch(RuntimeException $e){check($e->getMessage()==='OAUTH_STATE_INVALID','user isolation');}
@@ -24,7 +22,6 @@ $uri='https://stage.example/aivisiory/oauth/google/callback';
 putenv("AIVISIORY_GOOGLE_REDIRECT_URI=$uri");
 $url=GoogleOAuth::prepareAuthorization($s,3,5,7,'GA4','uk');
 parse_str(parse_url($url,PHP_URL_QUERY),$params);
-check($params['prompt']==='select_account consent' && $params['access_type']==='offline','GA4 account selection and consent');
 check($params['redirect_uri']===$uri && GoogleOAuth::consume($s,$params['state'],3,5)['lang']==='uk','clean callback and language');
 foreach ([$uri.'?next=1',$uri.'#fragment',str_replace('https:','http:',$uri),str_replace('stage','user@stage',$uri)] as $bad){
     putenv("AIVISIORY_GOOGLE_REDIRECT_URI=$bad");

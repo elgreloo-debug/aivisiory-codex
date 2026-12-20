@@ -102,3 +102,29 @@ catch (RuntimeException $e) { if ($e->getMessage()!=='GA4_RESOURCE_LIST_INCOMPLE
 try { $sites->invoke(null,['siteEntry'=>'broken']); throw new LogicException('malformed sites accepted'); }
 catch (UnexpectedValueException $e) { if ($e->getMessage()!=='GOOGLE_RESPONSE_INVALID') throw $e; }
 echo "PASS discovery permissions, deduplication, pagination and response validation\n";
+
+$pagesRequest=new ReflectionMethod(M::class,'pagesRequest');
+$pageRows=new ReflectionMethod(M::class,'pageRows');
+foreach(['GSC'=>'sc-domain:example.org','GA4'=>'properties/123'] as $type=>$resource){
+    [$endpoint,$query]=$pagesRequest->invoke(null,$type,$resource,'example.org','2026-11-01','2026-11-28');
+    if($type==='GSC'){
+        if($query['dimensions']!==['page'] || $query['dimensionFilterGroups'][0]['filters'][0]['expression']!=='^https?://example\.org/')throw new LogicException('GSC page scope');
+        $response=['rows'=>[['keys'=>['https://example.org/page'],'clicks'=>3,'impressions'=>20,'ctr'=>0.15,'position'=>4]]];
+        $expected=['https://example.org/page',3,20];
+        $wrong=$response;
+        $wrong['rows'][0]['keys'][0]='https://example.org.other.test/page';
+    }else{
+        if($query['dimensionFilter']['filter']['stringFilter']!==['matchType'=>'EXACT','value'=>'example.org'])throw new LogicException('GA host');
+        $response=['dimensionHeaders'=>$query['dimensions'],'metricHeaders'=>$query['metrics'],'rowCount'=>1,'rows'=>[
+            ['dimensionValues'=>[['value'=>'example.org'],['value'=>'/page']],'metricValues'=>[['value'=>'21'],['value'=>'10']]]]];
+        $expected=['example.org/page',21,10];
+        $wrong=$response;
+        $wrong['rows'][0]['dimensionValues'][0]['value']='other.test';
+    }
+    if($pageRows->invoke(null,$type,'example.org',$response)!==[$expected])throw new LogicException('Wrong page report');
+    try{$pageRows->invoke(null,$type,'example.org',$wrong);throw new LogicException('Foreign host accepted');}
+    catch(UnexpectedValueException $e){if($e->getMessage()!=='INVALID_'.$type.'_DIMENSIONS')throw $e;}
+}
+try{$pagesRequest->invoke(null,'GSC','sc-domain:example.org','notexample.org','2026-11-01','2026-11-28');throw new LogicException('Wrong property accepted');}
+catch(RuntimeException $e){if($e->getMessage()!=='RESOURCE_NOT_ACCESSIBLE')throw $e;}
+echo "PASS project page reports and cross-domain exclusions\n";

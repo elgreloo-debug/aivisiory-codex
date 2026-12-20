@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Google;
+require_once __DIR__.'/ResourceChoice.php';
 require_once __DIR__."/../Dashboard/ProjectRepository.php";
 use AIVisiory\Dashboard\ProjectRepository;
 use AIVisiory\Security\Security;
@@ -143,6 +144,70 @@ final class GoogleMetrics {
    throw new \UnexpectedValueException('INCOMPLETE_GA4_RESPONSE');
  }
  /** Verified, page-scoped Google measurements. GA4 sessions are landing-page sessions, not organic-only sessions. */
+ /** Top pages for a single explicit binding. Do not mix metrics from the two providers. */
+ public static function projectPages(\PDO $db,int $tenant,int $user,int $project,int $connection,string $type,string $resource):array {
+  $active=ProjectRepository::activeProject($db,$tenant,$user,$project);
+  if(!$active)throw new \RuntimeException('FORBIDDEN');
+  $host=strtolower($active['hostname']);
+  $check=static function()use($db,$tenant,$user,$project,$connection,$type,$resource,$host):void {
+   GoogleConnections::assertCurrent($db,$tenant,$user,$project,$connection,$type);
+   $binding=self::binding($db,$tenant,$user,$project,$type);
+   if((int)$binding['connection_id']!==$connection || $binding['resource_id']!==$resource ||
+      strtolower(ProjectRepository::activeProject($db,$tenant,$user,$project)['hostname']??'')!==$host)
+    throw new \RuntimeException('GOOGLE_BINDING_CHANGED');
+  };
+  $check();
+  $token=GoogleConnections::accessToken($db,$tenant,$user,$project,$connection,$type);
+  [$from,$to]=self::dates(28);
+  [$endpoint,$payload]=self::pagesRequest($type,$resource,$host,$from,$to);
+  $check();
+  $data=GoogleOAuth::requestJson($endpoint,$payload,$token);
+  $check();
+  return ['start'=>$from,'end'=>$to,'source'=>$type,'rows'=>self::pageRows($type,$host,$data)];
+ }
+ private static function pagesRequest(string $type,string $resource,string $host,string $from,string $to):array {
+  if($type==='GSC'){
+   if(!ResourceChoice::coversHost($resource,$host))throw new \RuntimeException('RESOURCE_NOT_ACCESSIBLE');
+   return ['https://searchconsole.googleapis.com/webmasters/v3/sites/'.rawurlencode($resource).'/searchAnalytics/query',
+    ['startDate'=>$from,'endDate'=>$to,'dimensions'=>['page'],'rowLimit'=>25,'dataState'=>'final',
+     'dimensionFilterGroups'=>[['filters'=>[['dimension'=>'page','operator'=>'includingRegex',
+       'expression'=>'^https?://'.preg_quote($host).'/']]]]]];
+  }
+  if($type!=='GA4'||!preg_match('~^properties/[1-9][0-9]*$~D',$resource))throw new \RuntimeException('INVALID_GA4_RESOURCE');
+  return ['https://analyticsdata.googleapis.com/v1beta/'.$resource.':runReport',[
+   'dateRanges'=>[['startDate'=>$from,'endDate'=>$to]],
+   'dimensions'=>[['name'=>'hostName'],['name'=>'pagePath']],
+   'metrics'=>[['name'=>'screenPageViews'],['name'=>'activeUsers']],
+   'dimensionFilter'=>['filter'=>['fieldName'=>'hostName','stringFilter'=>['matchType'=>'EXACT','value'=>$host]]],
+   'orderBys'=>[['metric'=>['metricName'=>'screenPageViews'],'desc'=>true]],'limit'=>'25']];
+ }
+ private static function pageRows(string $type,string $host,array $data):array {
+  if(array_key_exists('error',$data))throw new \UnexpectedValueException('GOOGLE_RESPONSE_INVALID');
+  $rows=self::dailyRows($data);
+  if(count($rows)>25)throw new \UnexpectedValueException('INVALID_METRIC_ROWS');
+  if($type==='GA4'&&(!self::headersMatch($data['dimensionHeaders']??null,['hostName','pagePath'])
+    ||!self::headersMatch($data['metricHeaders']??null,['screenPageViews','activeUsers'])
+    ||($data['rowCount']??0)>0&&!$rows))throw new \UnexpectedValueException('GOOGLE_RESPONSE_INVALID');
+  $out=[];
+  foreach($rows as $row){
+   if($type==='GSC'){
+    $url=$row['keys'][0]??null;
+    if(!is_string($url)||!is_array($row['keys'])||count($row['keys'])!==1||
+       !preg_match('~^https?://'.preg_quote($host,'~').'/~i',$url))throw new \UnexpectedValueException('INVALID_GSC_DIMENSIONS');
+    $values=self::gscValues($row);
+    $out[]=[$url,$values['clicks'],$values['impressions']];
+   }else{
+    $dimensions=$row['dimensionValues']??null;
+    $metrics=$row['metricValues']??null;
+    $path=$dimensions[1]['value']??null;
+    if(!is_array($dimensions)||count($dimensions)!==2||!is_array($metrics)||count($metrics)!==2||
+       ($dimensions[0]['value']??null)!==$host||!is_string($path)||!str_starts_with($path,'/'))
+     throw new \UnexpectedValueException('INVALID_GA4_DIMENSIONS');
+    $out[]=[$host.$path,self::amount($metrics[0]['value']??null,true),self::amount($metrics[1]['value']??null,true)];
+   }
+  }
+  return $out;
+ }
  public static function fetchPage(\PDO $db,int $tenant,int $user,int $project,int $urlId,string $type,int $days=28,bool $compare=true,bool $organicOnly=false):array {
   if($urlId<1||!in_array($type,['GSC','GA4'],true)||$days<1||$days>90)throw new \InvalidArgumentException('INVALID_REQUEST');
   if(!Security::projectAccess($db,$tenant,$user,$project)||!Security::urlAccess($db,$tenant,$project,$urlId))throw new \RuntimeException('FORBIDDEN');

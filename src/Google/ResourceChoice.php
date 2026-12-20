@@ -28,12 +28,23 @@ final class ResourceChoice
             throw new \RuntimeException('RESOURCE_LIST_EXPIRED');
     }
 
+    public static function coversHost(string $id,string $hostname):bool
+    {
+        $host=strtolower($hostname);
+        if($host==='')return false;
+        if(str_starts_with($id,'sc-domain:')){
+            $domain=strtolower(substr($id,10));
+            return $domain!=='' && ($host===$domain || str_ends_with($host,'.'.$domain));
+        }
+        return preg_match('~^https?://'.preg_quote($host,'~').'(/|$)~iD',$id)===1;
+    }
+
     public static function render(array $resources,string $type,string $lang,string $key,string $label,string $button,string $hostname):string
     {
         [$placeholder,$available,$missing,$notice]=match($lang){
-            'ru'=>['Выберите ресурс','Запрошенный сайт есть в списке','Запрошенный сайт недоступен. Выберите другой ресурс вручную или проверьте права.','Ничего не подключается автоматически. Привязка сохраняется только в AIVisiory.'],
-            'uk'=>['Виберіть ресурс','Запитаний сайт є у списку','Запитаний сайт недоступний. Виберіть інший ресурс вручну або перевірте права.','Нічого не підключається автоматично. Прив’язка зберігається лише в AIVisiory.'],
-            default=>['Choose a resource','Requested site is available','Requested site unavailable. Select another resource manually or check permissions.','Nothing is linked automatically. Your choice is saved only in AIVisiory.'],
+            'ru'=>['Выберите ресурс','Запрошенный сайт есть в списке','Запрошенный сайт недоступен. Проверьте права или подключите другой аккаунт.','Ничего не подключается автоматически. Привязка сохраняется только в AIVisiory.'],
+            'uk'=>['Виберіть ресурс','Запитаний сайт є у списку','Запитаний сайт недоступний. Перевірте права або підключіть інший обліковий запис.','Нічого не підключається автоматично. Прив’язка зберігається лише в AIVisiory.'],
+            default=>['Choose a resource','Requested site is available','Requested site unavailable. Check permissions or connect another account.','Nothing is linked automatically. Your choice is saved only in AIVisiory.'],
         };
         $escape=static fn(string $s)=>htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
         $html='<p>'.$escape($notice).'</p>';
@@ -41,14 +52,15 @@ final class ResourceChoice
         if($type==='GSC' && $hostname!==''){
             foreach($resources as $resource){
                 $id=$resource['id'];
-                $host=str_starts_with($id,'sc-domain:')?substr($id,10):parse_url($id,PHP_URL_HOST);
-                if(is_string($host) && strcasecmp($host,$hostname)===0)$matches[$id]=true;
+                if(self::coversHost($id,$hostname))$matches[$id]=true;
             }
             $html.='<p role="status">'.$escape($hostname).' — '.$escape($matches?$available:$missing).'</p>';
         }
+        if($type==='GSC' && !$matches)return $html;
         $html.='<input type="hidden" name="choice" value="'.$escape($key).'"><label>'.$escape($label).
             '<select name="resource" required autocomplete="off"><option value="" selected disabled>'.$escape($placeholder).'</option>';
         foreach($resources as $resource){
+            if($type==='GSC' && !isset($matches[$resource['id']]))continue;
             $text=(isset($matches[$resource['id']])?'★ ':'').$resource['name'];
             $html.='<option value="'.$escape($resource['id']).'">'.$escape($text).'</option>';
         }

@@ -30,6 +30,7 @@ if(PHP_SAPI==='cli-server'){
         $rows=[['id'=>'other','name'=>'<script>bad</script>']];
         if($found&&$type==='GSC')$rows[]=['id'=>'sc-domain:aivisiory.com','name'=>'sc-domain:aivisiory.com'];
         $html=ResourceChoice::render($rows,$type,$lang,'sample','label','save','aivisiory.com');
+        if($type==='GSC' && !$found){choiceCheck(!str_contains($html,'<option') && !str_contains($html,'<button') && str_contains($html,'aivisiory.com'),'No matching GSC resource');continue;}
         choiceCheck(substr_count($html,' selected')===1&&str_contains($html,'value="" selected disabled')&&!str_contains($html,'<script>'),'Implicit choice or markup');
         choiceCheck(str_contains($html,'★')===($type==='GSC'&&$found),'Wrong suggestion');
         choiceCheck(str_contains($html,'aivisiory.com')===($type==='GSC'),'Unexpected domain');

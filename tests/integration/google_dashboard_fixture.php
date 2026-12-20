@@ -90,6 +90,9 @@ try{
 }finally{
     $db->prepare("DELETE FROM growth_actions WHERE tenant_id=?")->execute([$f->tenant]);
     if(session_id()!==''){session_start(Security::sessionOptions(false));session_destroy();}
+    $created=$db->prepare("SELECT id FROM projects WHERE tenant_id=? AND hostname IN ('new-google-en.example','new-google-ru.example','new-google-ua.example')");
+    $created->execute([$f->tenant]);
+    foreach($created->fetchAll(PDO::FETCH_COLUMN) as $id)$f->projects[]=(int)$id;
     $f->cleanup();
 }
 exit($exit);

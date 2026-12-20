@@ -128,6 +128,10 @@ final class GoogleConnections {
  public static function bind(\PDO $db,int $tenant,int $user,int $project,int $connection,string $type,string $resource):void {
   if(!in_array($type,['GSC','GA4'],true)||strlen($resource)>512||$resource==='')throw new \InvalidArgumentException('INVALID_RESOURCE');
   require_once __DIR__.'/GoogleAnalyticsService.php';
+  require_once __DIR__.'/ResourceChoice.php';
+  self::assertCurrent($db,$tenant,$user,$project,$connection,$type);
+  if($type==='GSC' && !ResourceChoice::coversHost($resource,ProjectRepository::activeProject($db,$tenant,$user,$project)['hostname']??''))
+   throw new \RuntimeException('RESOURCE_NOT_ACCESSIBLE');
   $resources=(new GoogleAnalyticsService($db,$tenant,$user,$project,$connection))->resources($type);
   $match=null;
   foreach($resources as $r){if(hash_equals($r['id'],$resource)){$match=$r;break;}}if($match===null)throw new \RuntimeException('RESOURCE_NOT_ACCESSIBLE');
@@ -151,6 +155,6 @@ final class GoogleConnections {
  }
  public static function bindings(\PDO $db,int $tenant,int $user,int $project):array {
   if(!Security::projectAccess($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
-  $q=$db->prepare('SELECT b.resource_type,b.display_name,b.resource_id FROM google_resource_bindings b JOIN google_connections c ON c.id=b.connection_id AND c.tenant_id=b.tenant_id AND c.project_id=b.project_id AND c.disconnected_at IS NULL AND (c.consent_source=b.resource_type OR c.consent_source=\'LEGACY\') WHERE b.tenant_id=? AND b.project_id=? ORDER BY b.resource_type');$q->execute([$tenant,$project]);return $q->fetchAll();
+  $q=$db->prepare('SELECT b.connection_id,b.resource_type,b.display_name,b.resource_id FROM google_resource_bindings b JOIN google_connections c ON c.id=b.connection_id AND c.tenant_id=b.tenant_id AND c.project_id=b.project_id AND c.disconnected_at IS NULL AND (c.consent_source=b.resource_type OR c.consent_source=\'LEGACY\') WHERE b.tenant_id=? AND b.project_id=? ORDER BY b.resource_type');$q->execute([$tenant,$project]);return $q->fetchAll();
  }
 }

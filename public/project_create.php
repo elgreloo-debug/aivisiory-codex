@@ -25,13 +25,8 @@ try {
  Security::requireCsrf($_POST['csrf']??null);
  if(!is_string($_POST['hostname']??null))throw new InvalidArgumentException('INVALID_HOST');
  $db=Db::connect();$newProject=ProjectCreator::create($db,$identity['tenant_id'],$identity['user_id'],$_POST['hostname']);
- if(($_POST['return_to']??'')==='domain-picker'){
-  header('Location: /aivisiory/analysis-workspace?lang='.rawurlencode($lang),true,303);
-  exit;
- }
- if(($_POST['return_to']??'')==='analysis-workspace'){header('Location: /aivisiory/analysis-workspace?'.http_build_query(['project_id'=>$newProject,'lang'=>$lang]),true,303);exit;}
- $_SESSION['project_flash']=$t['created'];
- header('Location: /aivisiory/dashboard?'.http_build_query(['lang'=>$lang,'project_id'=>$newProject]),true,303);exit;
+ header('Location: /aivisiory/google-resources?'.http_build_query(['project_id'=>$newProject,'lang'=>$lang]),true,303);
+ exit;
 }catch(InvalidArgumentException $e){http_response_code(422);echo $t['invalid'];}
 catch(PDOException $e){error_log('Project create database failure: '.$e->getCode());http_response_code($e->getCode()==='23000'?409:503);echo $e->getCode()==='23000'?$t['duplicate']:$t['unavailable'];}
 catch(Throwable $e){$code=Security::errorCode($e);if($e->getMessage()==='UNAUTHENTICATED'){$code=401;}http_response_code($code===500?403:$code);echo $t['denied'];}

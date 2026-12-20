@@ -69,11 +69,27 @@ const base='http://localhost:8124', root=base+'/aivisiory/';
     const dest=new URL(res.headers().location);
     assert.equal(dest.origin,"https://accounts.google.com");
     const consent=dest.searchParams;
-    assert.equal(consent.get('prompt'),'select_account consent');
+    assert.equal(consent.get('prompt'),'consent');
     assert.equal(consent.get('code_challenge_method'),'S256');
     assert.equal(consent.get('redirect_uri'),root+'oauth/google/callback');
     assert.equal(consent.get('scope'),'https://www.googleapis.com/auth/'+(source==='GSC'?'webmasters':'analytics')+'.readonly openid email');
    }
+   await page.goto(root+'analysis-workspace?lang='+lang);
+   const host='new-google-'+lang+'.example';
+   await page.locator('details summary').click();
+   await page.locator('input[name=hostname]').fill(host);
+   await page.locator('form[action="/aivisiory/project-create"] button').click();
+   await page.locator('#continue-analysis').waitFor();
+   assert.equal(new URL(page.url()).pathname,'/aivisiory/google-resources');
+   const created=new URL(page.url()).searchParams.get('project_id');
+   assert.ok(Number(created)>0 && created!==PROJECT);
+   assert.ok((await page.locator('main').innerText()).includes(host));
+   assert.equal(await page.locator('form[action="/aivisiory/google-connect"] button:enabled').count(),2);
+   assert.equal(await page.locator('select[name=resource]').count(),0);
+   await page.locator('#continue-analysis').click();
+   await page.locator('#intake-form').waitFor();
+   assert.equal(await domains.inputValue(),created);
+   console.log('PASS new project, optional Google sources and skip '+lang);
    console.log('PASS SEO OAuth '+engine+' '+lang);
   }
   assert.deepEqual(errors,[]);

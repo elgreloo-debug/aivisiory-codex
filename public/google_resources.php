@@ -43,6 +43,15 @@ try {
     'uk'=>['Підключити','Вибрати ресурс','Прив’язати до проєкту','Немає доступних ресурсів.','Не вдалося отримати або прив’язати ресурс. Перевірте права та повторіть спробу.'],
     default=>['Connect','Choose resource','Link to project','No accessible resources.','Could not load or link the resource. Check access and try again.'],
 };
+require_once __DIR__.'/../src/Google/GoogleMetrics.php';
+[$explain,$skip,$continue,$refresh,$pages,$emptyPages,$columns,$retry]=match($lang){
+ 'ru'=>['Подключите один или оба источника только для чтения. Выберите сайт Search Console и ресурс GA4. После привязки загрузятся данные страниц этого домена.','Пропустить и перейти к анализу','Перейти к анализу','Обновить данные страниц','До 25 страниц за 28 дней','За этот период данных для домена нет.',['Страница','Клики','Показы','Просмотры','Активные пользователи'],'Не удалось загрузить данные страниц. Повторите запрос.'],
+ 'uk'=>['Підключіть одне або обидва джерела лише для читання. Виберіть сайт Search Console та ресурс GA4. Після прив’язки завантажаться дані сторінок цього домену.','Пропустити й перейти до аналізу','Перейти до аналізу','Оновити дані сторінок','До 25 сторінок за 28 днів','За цей період даних для домену немає.',['Сторінка','Кліки','Покази','Перегляди','Активні користувачі'],'Не вдалося завантажити дані сторінок. Повторіть запит.'],
+ default=>['Connect either or both sources for read-only access. Select a Search Console site and a GA4 property. Linking loads page data for this domain.','Skip and continue to analysis','Continue to analysis','Refresh page data','Up to 25 pages over 28 days','No data for this domain in this period.',['Page','Clicks','Impressions','Views','Active users'],'Could not load page data. Try again.'],
+};
+
+$pageReport = null;
+$readingPages=false;
 $selection = null;
 $services = ['GSC'=>'Google Search Console','GA4'=>'Google Analytics 4'];
 $e = static fn(mixed $value): string => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -78,7 +87,7 @@ try {
                 $resources=(new GoogleAnalyticsService($db,...$scope))->resources($source);
                 $selection=[$connection,$source,$resources,ResourceChoice::issue($_SESSION,[...$scope,$source],$resources,time())];
             } catch (Throwable $failure) {
-                $message=\AIVisiory\Google\GoogleReadFailure::guidance($failure->getMessage(),$lang,$failed);
+                $message=\AIVisiory\Google\GoogleReadFailure::guidance($failure->getMessage(),$lang,$readingPages?$retry:$failed);
             }
             break;
         }
@@ -93,7 +102,7 @@ try {
             header('Location: /aivisiory/google-resources?project_id='.$project.'&lang='.$lang, true, 303);
             exit;
         }
-        if (in_array($action,['choose','bind'],true)) {
+        if (in_array($action,['choose','bind','pages'],true)) {
             $source=$_POST['source']??'';
             if (!is_string($source) || !isset($services[$source])) throw new InvalidArgumentException('INVALID_RESOURCE_TYPE');
             if (!$enabled) {
@@ -108,14 +117,16 @@ try {
                     } else {
                         $resource=$_POST['resource']??null;
                         if (!is_string($resource)) throw new InvalidArgumentException('INVALID_RESOURCE');
-                        ResourceChoice::consume($_SESSION,$scope,$_POST["choice"]??null,$resource,time());
-                        GoogleConnections::bind(...[...$args,$source,$resource]);
-                        header('Location: /aivisiory/google-resources?project_id='.$project.'&lang='.$lang,true,303);
-                        exit;
+                        if($action==='bind'){
+                            ResourceChoice::consume($_SESSION,$scope,$_POST["choice"]??null,$resource,time());
+                            GoogleConnections::bind(...[...$args,$source,$resource]);
+                        }
+                        $readingPages=true;
+                        $pageReport=\AIVisiory\Google\GoogleMetrics::projectPages(...[...$args,$source,$resource]);
                     }
                 } catch (Throwable $failure) {
                     http_response_code(\AIVisiory\Google\GoogleReadFailure::status($failure->getMessage()));
-                    $message=\AIVisiory\Google\GoogleReadFailure::guidance($failure->getMessage(),$lang,$failed);
+                    $message=\AIVisiory\Google\GoogleReadFailure::guidance($failure->getMessage(),$lang,$readingPages?$retry:$failed);
                 }
             }
         } else {
@@ -146,7 +157,10 @@ $crumbs = Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$t['dashboard'
 <?php elseif (!$enabled): ?>
 <p><?=$e($t['intro'])?></p><p class="notice" role="status"><?=$e($t['paused'])?></p>
 <?php endif; ?>
-<p><?=$e($t['access'])?></p>
+<?php if($activeProject): ?>
+<?php if($enabled): ?><p><?=$e($explain)?></p><?php endif; ?>
+<p><a id="continue-analysis" href="/aivisiory/analysis-workspace?project_id=<?=$project?>&amp;lang=<?=$e($lang)?>"><?=$e($bindings?$continue:$skip)?></a></p>
+<?php endif; ?>
 <form method="post" action="/aivisiory/google-connect">
 <input type="hidden" name="lang" value="<?=$e($lang)?>">
 <input type="hidden" name="project_id" value="<?=$project?>">
@@ -157,6 +171,15 @@ $crumbs = Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$t['dashboard'
 </form>
 <?php if ($message !== ''): ?><p role="status"><?=$e($message)?></p><?php endif; ?>
 <?php foreach ($bindings as $binding): ?><p><strong><?=$e($binding['resource_type'])?></strong>: <?=$e($binding['display_name'])?></p><?php endforeach; ?>
+<?php if($pageReport!==null): $offset=$pageReport['source']==='GSC'?1:3; ?>
+<section class="panel" id="project-pages">
+<h2><?=$e($pageReport['source'].' · '.$pages)?></h2>
+<p><?=$e($pageReport['start'].' – '.$pageReport['end'])?></p>
+<?php if(!$pageReport['rows']): ?><p role="status"><?=$e($emptyPages)?></p><?php else: ?>
+<div class="table-wrap"><table><thead><tr><?php foreach([0,$offset,$offset+1] as $index): ?><th scope="col"><?=$e($columns[$index])?></th><?php endforeach; ?></tr></thead>
+<tbody><?php foreach($pageReport['rows'] as $row): ?><tr><?php foreach($row as $value): ?><td><?=$e($value)?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody></table></div>
+<?php endif; ?></section>
+<?php endif; ?>
 <?php if (!$connections): ?><p><?=$e($t['empty'])?></p><?php endif; ?>
 <?php foreach ($connections as $connection):
     $kind=$connection['consent_source'];
@@ -187,6 +210,16 @@ $crumbs = Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$t['dashboard'
 <?=ResourceChoice::render($selection[2],$source,$lang,$selection[3],$choose." · ".$label,$attach,$activeProject['hostname'])?>
 <?php endif; ?>
 </form>
+<?php foreach($bindings as $linked): if($linked['resource_type']!==$source || (int)$linked['connection_id']!==(int)$connection['id'])continue; ?>
+<form method="post">
+<input type="hidden" name="csrf" value="<?=$e($csrf)?>">
+<input type="hidden" name="project_id" value="<?=$project?>">
+<input type="hidden" name="connection_id" value="<?=$e($connection['id'])?>">
+<input type="hidden" name="source" value="<?=$e($source)?>">
+<input type="hidden" name="resource" value="<?=$e($linked['resource_id'])?>">
+<button type="submit" name="action" value="pages"><?=$e($refresh.' · '.$source)?></button>
+</form>
+<?php endforeach; ?>
 <?php endforeach; endif; ?>
 </section>
 <?php endforeach; ?>
