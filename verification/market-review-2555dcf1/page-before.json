@@ -1,0 +1,432 @@
+{
+    "url": "https://example.org/page",
+    "html": "<html><head><meta name=\"robots\" content=\"noindex\"></head><body><nav>Capacity</nav><main>Battery voltage. Voltages.<h2>X20</h2><p>An example of a complete paragraph</p><nav>bracket installation measured 10 V</nav></main></body></html>",
+    "http_evidence": {
+        "status": 200,
+        "observed_at": "2026-01-01T00:00:00Z",
+        "headers": []
+    },
+    "page_capture": {
+        "url": "https://example.org/page",
+        "content_review": {
+            "keywords": [
+                "battery",
+                "voltage",
+                "fit",
+                "capacity",
+                "BATTERY"
+            ],
+            "attributes": [
+                "voltage",
+                "capacity"
+            ],
+            "comparison": {
+                "own": {
+                    "url": "https://example.org/page",
+                    "phrases": [
+                        "battery"
+                    ],
+                    "language": "en",
+                    "market": "GB"
+                },
+                "rivals": [
+                    {
+                        "url": "https://one.example/item",
+                        "phrases": [
+                            "X2 fit",
+                            "battery",
+                            "extra"
+                        ],
+                        "language": "en",
+                        "market": "GB"
+                    },
+                    {
+                        "url": "https://two.example/item",
+                        "phrases": [
+                            "x2 FIT",
+                            "battery"
+                        ],
+                        "language": "en",
+                        "market": "GB"
+                    }
+                ]
+            },
+            "graph": {
+                "complete": true,
+                "pages": [
+                    {
+                        "url": "https://example.org/page",
+                        "links": [],
+                        "topic": "battery",
+                        "hub": false
+                    },
+                    {
+                        "url": "https://example.org/b",
+                        "links": [],
+                        "topic": "Battery",
+                        "hub": false
+                    },
+                    {
+                        "url": "https://example.org/c",
+                        "links": [],
+                        "topic": "battery",
+                        "hub": false
+                    }
+                ]
+            },
+            "intent": {
+                "query": "how to use X2",
+                "language": "en"
+            },
+            "structure": true,
+            "entities": [
+                "X2",
+                "Cell",
+                "CELL"
+            ],
+            "answer": {
+                "model": "X2",
+                "subject": "battery life",
+                "unit": "hours"
+            },
+            "topic_map": {
+                "own": {
+                    "url": "https://example.org/page",
+                    "phrases": [
+                        "battery"
+                    ],
+                    "language": "en",
+                    "market": "GB"
+                },
+                "rivals": [
+                    {
+                        "url": "https://one.example/item",
+                        "phrases": [
+                            "X2 fit",
+                            "battery",
+                            "extra"
+                        ],
+                        "language": "en",
+                        "market": "GB"
+                    },
+                    {
+                        "url": "https://two.example/item",
+                        "phrases": [
+                            "x2 FIT",
+                            "battery"
+                        ],
+                        "language": "en",
+                        "market": "GB"
+                    }
+                ]
+            },
+            "market_review": {
+                "serp": {
+                    "query": "X2",
+                    "language": "en",
+                    "device": "mobile",
+                    "market": "GB",
+                    "city": "London",
+                    "date": "2026-01-05",
+                    "complete": true,
+                    "rival": "https://one.example/x",
+                    "results": [
+                        {
+                            "type": "ad",
+                            "url": "https://one.example/x"
+                        },
+                        {
+                            "type": "organic",
+                            "url": "https://example.org/page"
+                        },
+                        {
+                            "type": "organic",
+                            "url": "https://two.example/a"
+                        },
+                        {
+                            "type": "organic",
+                            "url": "https://two.example/b"
+                        }
+                    ]
+                },
+                "offer": {
+                    "query": "price",
+                    "terms": "free returns",
+                    "offer": "80 EUR"
+                },
+                "competitor": {
+                    "url": "https://one.example/x",
+                    "test_date": "2026-01-05",
+                    "model": "X2",
+                    "test_phrase": "load test",
+                    "excerpt": "X20 load test 2026-01-05"
+                },
+                "performance": {
+                    "url": "https://example.org/page",
+                    "observed_at": "2026-01-05T00:00:00Z",
+                    "image": {
+                        "readable": true,
+                        "before_bytes": 100000,
+                        "after_bytes": 110000
+                    },
+                    "trace": {
+                        "start_ms": 0,
+                        "end_ms": 500,
+                        "main_tasks": [
+                            {
+                                "at_ms": 0,
+                                "duration_ms": 40
+                            },
+                            {
+                                "at_ms": 80,
+                                "duration_ms": 120
+                            }
+                        ]
+                    },
+                    "field": {
+                        "source": "field",
+                        "device": "desktop",
+                        "scope": "url",
+                        "unit": "ms",
+                        "lcp_p75": 3000
+                    },
+                    "cache_status": "Edge; fwd=miss",
+                    "psi": {
+                        "strategy": "mobile",
+                        "lighthouseResult": {
+                            "configSettings": {
+                                "formFactor": "mobile"
+                            },
+                            "finalUrl": "https://example.org/page",
+                            "categories": {
+                                "performance": {
+                                    "score": 0.5
+                                }
+                            },
+                            "audits": {
+                                "largest-contentful-paint": {
+                                    "numericValue": 3700,
+                                    "numericUnit": "millisecond"
+                                }
+                            }
+                        }
+                    }
+                },
+                "demand": {
+                    "query": "X2",
+                    "language": "en",
+                    "market": "GB",
+                    "source": "demo",
+                    "months": [
+                        {
+                            "month": "2024-01",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2024-02",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2024-03",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2024-04",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2024-05",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2024-06",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2024-07",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2024-08",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2024-09",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2024-10",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2024-11",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2024-12",
+                            "volume": 100
+                        },
+                        {
+                            "month": "2025-01",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2025-02",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2025-03",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2025-04",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2025-05",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2025-06",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2025-07",
+                            "volume": 100
+                        },
+                        {
+                            "month": "2025-08",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2025-09",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2025-10",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2025-11",
+                            "volume": 10
+                        },
+                        {
+                            "month": "2025-12",
+                            "volume": 10
+                        }
+                    ]
+                }
+            },
+            "editorial": {
+                "B09": {
+                    "paragraph": "An example of a complete paragraph"
+                },
+                "B23": {
+                    "claim": "12 V",
+                    "reference": "12 V",
+                    "variant": "X2",
+                    "reference_variant": "X20"
+                },
+                "B30": {
+                    "own": true,
+                    "minutes": 0,
+                    "method": "meter"
+                },
+                "B31": {
+                    "parts": "bracket",
+                    "steps": "installation"
+                },
+                "D01": {
+                    "setup": "installation",
+                    "measurement": "measured 10 V"
+                },
+                "D02": {
+                    "specialty": "physics",
+                    "topic": "music"
+                },
+                "D03": {
+                    "author": "author",
+                    "publisher": "author",
+                    "kind": "association"
+                },
+                "D04": {
+                    "source": "Journal",
+                    "date": "2026-01-05",
+                    "correction": "correction"
+                },
+                "D10": {
+                    "source": "Journal",
+                    "method": "protocol",
+                    "sample": "sample of 10"
+                },
+                "D11": {
+                    "spec": "12 V",
+                    "reference": "24 V",
+                    "variant": "X2",
+                    "reference_variant": "X2",
+                    "date": "2026-01-05"
+                },
+                "D13": {
+                    "observed": false,
+                    "start": "2025-01-01",
+                    "end": "2026-01-05",
+                    "baseline": 0,
+                    "result": 8,
+                    "change": "title"
+                },
+                "D14": {
+                    "customer_id": "c1",
+                    "consent_subject": "c2",
+                    "consent": true
+                },
+                "D15": {
+                    "ids": [
+                        "a",
+                        "a"
+                    ],
+                    "total": 2,
+                    "bins": [
+                        0,
+                        0,
+                        0,
+                        1,
+                        1
+                    ]
+                },
+                "D16": {
+                    "publisher": "Company",
+                    "editor": "editor"
+                },
+                "D17": {
+                    "corrections": "updates",
+                    "dating": "dated"
+                },
+                "D19": {
+                    "entity_id": "x",
+                    "records": [
+                        {
+                            "source": "one",
+                            "entity_id": "x"
+                        },
+                        {
+                            "source": "two",
+                            "entity_id": "y"
+                        }
+                    ]
+                },
+                "D20": {
+                    "checkout_id": "S1",
+                    "return_id": "S2"
+                },
+                "D21": {
+                    "base_minor": 10000,
+                    "price_minor": 10000
+                },
+                "P16": {
+                    "current": "Rev 2",
+                    "cited": "Rev 1"
+                }
+            }
+        }
+    }
+}

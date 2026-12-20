@@ -91,9 +91,9 @@
     "resilience:soak": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/query-review-12b662eb/operations.json",
+      "evidence": "verification/market-review-2555dcf1/operations.json",
       "next_action": "Повторить при изменении профиля или исходников. Рабочий сервер и внешние оповещения проверяются отдельно.",
-      "previous_evidence": "verification/content-review-083296b5/operations.json"
+      "previous_evidence": "verification/query-review-12b662eb/operations.json"
     },
     "ui:states": {
       "evidence": "docs/EXECUTION_QUEUE_RU.md; verification/browser-pending-recovery-2026-11-16/receipt.json; verification/health-session-cleanup-2026-11-16/receipt.json",
