@@ -55,3 +55,8 @@ jobs:
           php tests/integration/report_result_revocation_20261117.php
           php tests/integration/report_job_revocation_20261117.php
           php tests/integration/linked_report_revocation_20261117.php
+      - name: Verify archive, restore and purge through the report API
+        run: |
+          set -eu
+          export PATH="/usr/sbin:$PATH"
+          python3 -B tests/integration/report_access_cycle.py

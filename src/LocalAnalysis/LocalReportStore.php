@@ -13,7 +13,7 @@ final class LocalReportStore {
  public const VERSION='local-bundle-v273';
  public static function project(\PDO $db,int $tenant,int $user,int $project):array {
   if(min($tenant,$user,$project)<1)throw new \InvalidArgumentException('INVALID_SCOPE');
-  $q=$db->prepare('SELECT p.id,p.hostname FROM projects p JOIN project_memberships pm ON pm.tenant_id=p.tenant_id AND pm.project_id=p.id AND pm.user_id=? AND pm.revoked_at IS NULL JOIN tenant_memberships tm ON tm.tenant_id=p.tenant_id AND tm.user_id=? AND tm.revoked_at IS NULL WHERE p.tenant_id=? AND p.id=?');$q->execute([$user,$user,$tenant,$project]);$r=$q->fetch(\PDO::FETCH_ASSOC);
+  $q=$db->prepare('SELECT p.id,p.hostname FROM projects p JOIN project_memberships pm ON pm.tenant_id=p.tenant_id AND pm.project_id=p.id AND pm.user_id=? AND pm.revoked_at IS NULL JOIN tenant_memberships tm ON tm.tenant_id=p.tenant_id AND tm.user_id=? AND tm.revoked_at IS NULL WHERE p.tenant_id=? AND p.id=? AND p.archived_at IS NULL');$q->execute([$user,$user,$tenant,$project]);$r=$q->fetch(\PDO::FETCH_ASSOC);
   if(!$r)throw new \RuntimeException('FORBIDDEN');return $r;
  }
  public static function save(\PDO $db,int $tenant,int $user,int $project,int $urlId,string $html,string $key,string $lang='en',array $httpEvidence=[],array $crawlEvidence=[]):array {
