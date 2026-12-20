@@ -39,10 +39,13 @@ jobs:
           export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
           php tests/import_staging_review.php
           php tests/integration/review_inventory.php
+          php tests/integration/review_thresholds.php
           php tests/integration/account_scope.php
           php scripts/review_payload_fields.php
           php tests/integration/payload_field_review.php
           php tests/integration/account_personal_rows.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/ai_registry_review_store_v115.php
+          php tests/integration/registry_closure.php
           python3 -B tests/integration/export_scope.py
           python3 -B tests/integration/closed_exports.py
           python3 -B tests/integration/customer_settings_report_http_v486.py

@@ -9,4 +9,4 @@ foreach(['FOR UPDATE','beginTransaction','rollBack','can_propose','can_review','
 foreach(['ai_registry_admin_permissions','ai_registry_review_state','ai_registry_proposals','ai_registry_review_events','FOREIGN KEY'] as $required)assert(str_contains($sql,$required),$required);
 assert(!str_contains($source,'curl_exec('));
 assert(!str_contains($source,'can_apply=true'));
-echo "AI registry persistent review static contract v115 PASS (MySQL integration unavailable)\n";
+echo "AI registry persistent review static contract v115 PASS\n";

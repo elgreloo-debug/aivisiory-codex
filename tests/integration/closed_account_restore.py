@@ -28,6 +28,7 @@ def verify(root):
             }
             echo json_encode([$f->other,$f->user,$p,$f->tenant,...$reports]);
         """))
+        sql(src,f"INSERT INTO {DB}.ai_registry_admin_permissions(user_id,is_active,can_propose,can_review) VALUES({user},1,1,1),({owner},1,1,1)")
         base = subprocess.check_output(client(src, 'mysqldump') +
             ['--single-transaction','--hex-blob','--set-gtid-purged=OFF','--databases',DB])
         log, start = sql(src, 'SHOW MASTER STATUS').split()[:2]
@@ -60,11 +61,15 @@ def verify(root):
         subprocess.run(client(dest),input=base,check=True)
         query=f'SELECT COUNT(*) FROM {DB}.project_memberships WHERE user_id={user} AND revoked_at IS NULL'
         check(sql(dest,query)=='2','snapshot lacks pre-closure access')
+        rights=f'SELECT CONCAT(is_active,can_propose,can_review) FROM {DB}.ai_registry_admin_permissions WHERE user_id='
+        check(sql(dest,rights+str(user))=='111','missing pre-closure registry access')
         archive=root/log
         archive.write_bytes(journal)
         replay=subprocess.check_output(['mysqlbinlog','--no-defaults','--verify-binlog-checksum',
             '--start-position='+start,'--stop-position='+stop,str(archive)])
         subprocess.run(client(dest),input=replay,check=True)
+        check(sql(dest,rights+str(user))=='000','restored stale registry access')
+        check(sql(dest,rights+str(owner))=='111','owner registry access changed')
         check(sql(dest,query)=='0','restored stale access')
         check(sql(dest,query.replace(f'user_id={user}',f'user_id={owner}'))=='2','owner lost access')
         check(sql(dest,f"""SELECT COUNT(*) FROM {DB}.users WHERE id={user} AND password_hash IS NULL

@@ -7,6 +7,10 @@ final class ModelRegistryReviewStore {
  public function __construct(private \PDO $db) {}
  private function requirePermission(int $userId,string $permission):void {
   if($userId<1||!in_array($permission,['can_propose','can_review'],true))throw new \InvalidArgumentException('Invalid permission');
+  // Lock the account first, as in AccountErasure. Old grants may outlive a closed account.
+  $account=$this->db->prepare('SELECT id FROM users WHERE id=? AND deleted_at IS NULL FOR UPDATE');
+  $account->execute([$userId]);
+  if($account->fetchColumn()===false)throw new \RuntimeException('ADMIN_PERMISSION_DENIED');
   // Permission column is selected from a fixed allowlist, never user input.
   $stmt=$this->db->prepare("SELECT {$permission} AS allowed, is_active FROM ai_registry_admin_permissions WHERE user_id=? FOR UPDATE");
   $stmt->execute([$userId]);$row=$stmt->fetch(\PDO::FETCH_ASSOC);

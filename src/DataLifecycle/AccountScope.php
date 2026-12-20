@@ -9,7 +9,7 @@ final class AccountScope
     public const ERASE = ['user_preferences','account_tokens','account_mail_outbox','google_login_identities',
         'project_report_choices','google_serp_snapshots','user_notifications'];
     private const KEEP = [
-        'REVOKE_ACCESS'=>['tenant_memberships','project_memberships'],
+        'REVOKE_ACCESS'=>['tenant_memberships','project_memberships','ai_registry_admin_permissions'],
         'PRIVATE_PROJECT_REPORTS'=>['local_page_reports','network_analysis_runs','page_set_reports',
             'project_comparison_reports','service_runs'],
         'SHARED_WORKSPACE_CONTENT'=>['groq_execution_jobs','large_datasets',
@@ -19,7 +19,6 @@ final class AccountScope
         'SUPPORT_RECORDS'=>['support_tickets'],
         'FINANCIAL_RECORDS'=>['offline_job_billing_links','wallet_accounts'],
         'SECURITY_AND_DELETION_AUDIT'=>['login_events'],
-        'OFFLINE_REGISTRY_PERMISSION'=>['ai_registry_admin_permissions'],
     ];
     private const OTHER = [
         'data_deletion_events.actor_user_id'=>'SECURITY_AND_DELETION_AUDIT',
