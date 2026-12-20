@@ -49,3 +49,24 @@ foreach([['response_ms'=>-1],['response_ms'=>'4'],['sample_kind'=>'other'],['sta
  catch(InvalidArgumentException $e){pdfCheck($e->getMessage()==='INVALID_HTML_INPUT','specific error');}
 }
 echo "PASS invalid observations\n";
+$short=$capture;
+$short['page_capture']['observations']=array_slice($observations,0,2);
+$time=fn($data)=>array_column($run('page_seo',$data)['checks'],null,'code')['C22'];
+pdfCheck($time($short)['evidence']['lab_p75_ms']===100,'two samples');
+$short['page_capture']['observations']=[];
+pdfCheck($time($short)['status']==='NOT_MEASURED','no duration');
+foreach([['status'=>503],['response_ms'=>3600001]] as $change){
+ $bad=$capture;$bad['page_capture']['observations'][0]=$change+$observations[0];
+ try{$run('page_seo',$bad);throw new RuntimeException('Invalid timing accepted');}
+ catch(InvalidArgumentException $e){pdfCheck($e->getMessage()==='INVALID_HTML_INPUT','specific error');}
+}
+$input['pages']=$pages;
+$input['pages'][]=['url'=>'https://c.example/','keywords'=>['07','C']];
+$row=array_column($run('competitor_analysis',$input)['checks'],null,'code')['J08'];
+pdfCheck($row['evidence']['shared_gaps']===2&&$row['evidence']['universal_gaps']===1,'multi-page coverage');
+$input['pages'][1]['keywords']=[];
+foreach(['content_gaps','competitor_analysis'] as $service){
+ foreach($run($service,$input)['checks'] as $c)if(in_array($c['code'],['B27','J07','J08'],true))
+  pdfCheck($c['status']==='NOT_MEASURED'&&$c['evidence']['gap_phrases']===null,'empty keyword list');
+}
+echo "PASS gaps, partial lists, two samples and unavailable timings\n";

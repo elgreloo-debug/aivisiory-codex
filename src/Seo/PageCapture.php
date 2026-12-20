@@ -10,7 +10,7 @@ require_once __DIR__.'/ComparisonChecks.php';
 
 /** Compare bounded observations. Never execute client HTML or fetch a URL here. */
 final class PageCapture {
- public const VERSION='page-capture-timing-20261220';
+ public const VERSION='page-capture-timing-20261220-coverage';
  private static function check(bool $ok):void {
   if(!$ok)throw new \InvalidArgumentException('INVALID_HTML_INPUT');
  }
@@ -150,8 +150,8 @@ final class PageCapture {
     if(array_key_exists('response_ms',$row)||array_key_exists('sample_kind',$row)){
      $kind=$row['sample_kind']??null;
      $ms=$row['response_ms']??null;
-     self::check($code!=='timeout'&&in_array($kind,['lab','field'],true)
-      &&(is_int($ms)||is_float($ms))&&is_finite($ms)&&$ms>=0);
+     self::check($code===200&&in_array($kind,['lab','field'],true)
+      &&(is_int($ms)||is_float($ms))&&is_finite($ms)&&$ms>=0&&$ms<=3600000);
      $timings[$kind][]=$ms;
     }
     if($last!==null&&$code!==$last)$changes++;
@@ -160,7 +160,7 @@ final class PageCapture {
     if($code!=='timeout'&&$code>=400)$denials++;
     $last=$code;$previous=$at;
    }
-   if($timings['lab']||$timings['field'])$out[]=ComparisonChecks::timing($timings,$basis['capture_sha256'],$lang);
+   $out[]=ComparisonChecks::timing($timings,$basis['capture_sha256'],$lang,$http['response_ms']??null);
    $n=count($series);
    $facts=['request_samples'=>$n,'request_timeouts'=>$timeouts];
    // Supplied GETs using a Googlebot user agent do not establish crawler identity.
@@ -170,6 +170,8 @@ final class PageCapture {
    $emit('A25',$n<2?null:$changes+$errors+$timeouts,
     $facts+['status_changes'=>$changes,'server_failures'=>$errors]);
   }
+  if(!isset($capture['observations'])&&isset($http['response_ms']))
+   $out[]=ComparisonChecks::timing(['lab'=>[],'field'=>[]],$basis['capture_sha256'],$lang,$http['response_ms']);
   if(array_key_exists('network',$capture)){
    // One sanitized HTTP log. Repeated requests remain separate, even at the same URL.
    $rows=$capture['network'];

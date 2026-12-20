@@ -161,7 +161,7 @@ final class Executor {
   if($service==='search_intent'&&!empty($detail['query_alignment']['fields']['body']['missing_terms']))$signal('CONTENT_GAP',['missing_terms'=>$detail['query_alignment']['fields']['body']['missing_terms'],'method'=>'Exact token comparison against supplied visible page text; lexical evidence only.']);
   foreach($detail['overlaps']??[] as $r)$signal('QUERY_OVERLAP',$r);
   if(isset($detail['gap_evidence'])&&in_array($service,['content_gaps','competitor_analysis'],true)){
-   array_push($checks,...\AIVisiory\Seo\ComparisonChecks::gaps($service,$detail,$lang));
+   array_push($checks,...\AIVisiory\Seo\ComparisonChecks::gaps($service,$detail,$context['url'],$lang));
   }
   if(!empty($detail['gaps']))$signal('CONTENT_GAP',['missing_terms'=>$detail['gaps'],'method'=>$detail['method']]);
   foreach($detail['assessments']??[] as $metric=>$r)if($r['band']!=='good')$signal('POOR_CWV',['metric'=>$metric]+$r);
