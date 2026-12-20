@@ -10,10 +10,12 @@ final class AccountScope
         'project_report_choices','google_serp_snapshots','user_notifications'];
     private const KEEP = [
         'REVOKE_ACCESS'=>['tenant_memberships','project_memberships'],
-        'SHARED_WORKSPACE_CONTENT'=>['groq_execution_jobs','large_datasets','local_page_reports','network_analysis_runs',
+        'PRIVATE_PROJECT_REPORTS'=>['local_page_reports','network_analysis_runs','page_set_reports',
+            'project_comparison_reports','service_runs'],
+        'SHARED_WORKSPACE_CONTENT'=>['groq_execution_jobs','large_datasets',
             'offline_analysis_job_inputs','offline_analysis_job_large_inputs','offline_analysis_job_results',
-            'offline_analysis_jobs','page_set_reports','project_comparison_reports','seo_action_progress','seo_jobs',
-            'seo_page_checks','service_import_sessions','service_monitor_rules','service_runs'],
+            'offline_analysis_jobs','seo_action_progress','seo_jobs',
+            'seo_page_checks','service_import_sessions','service_monitor_rules'],
         'SUPPORT_RECORDS'=>['support_tickets'],
         'FINANCIAL_RECORDS'=>['offline_job_billing_links','wallet_accounts'],
         'SECURITY_AND_DELETION_AUDIT'=>['login_events'],

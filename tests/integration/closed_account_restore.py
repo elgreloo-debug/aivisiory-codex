@@ -10,10 +10,23 @@ def verify(root):
     with server(root/'source', 104) as src:
         sql(src, 'CREATE DATABASE '+DB+' CHARACTER SET utf8mb4')
         php(src, 'scripts/migrate.php', '--apply')
-        user, owner, project = json.loads(php(src, '-r', r"""
+        user, owner, project, tenant, private, own = json.loads(php(src, '-r', r"""
             require 'tests/support/LargeDatasetFixture.php';
             $f=new LargeDatasetFixture();
-            echo json_encode([$f->other,$f->user,$f->projects[0]]);
+
+            require_once 'src/LocalAnalysis/LocalReportStore.php';
+            use AIVisiory\LocalAnalysis\LocalReportStore;
+            $p=$f->projects[0];
+            $url='https://large.example/a';
+            $f->db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')
+                ->execute([$f->tenant,$p,$url,hash('sha256',$url,true)]);
+            $id=(int)$f->db->lastInsertId();
+            $reports=[];
+            foreach ([$f->other,$f->user] as $u) {
+                $html='<html><body><main>Fixture for independent personal report and recovery checks.</main></body></html>';
+                $reports[]=LocalReportStore::save($f->db,$f->tenant,$u,$p,$id,$html,bin2hex(random_bytes(16)))['report_id'];
+            }
+            echo json_encode([$f->other,$f->user,$p,$f->tenant,...$reports]);
         """))
         base = subprocess.check_output(client(src, 'mysqldump') +
             ['--single-transaction','--hex-blob','--set-gtid-purged=OFF','--databases',DB])
@@ -35,6 +48,8 @@ def verify(root):
             $actor=['platform_admin_id'=>(int)$db->lastInsertId(),'platform_role'=>'operator',
                 'platform_2fa'=>true,'platform_authenticated_at'=>time()];
             AIVisiory\DataLifecycle\LegalHold::set($db,$actor,'PROJECT',(int)$argv[2],'LEGAL_REQUEST');
+            if (!in_array('PRIVATE_PROJECT_REPORTS',$closed['retained_categories'],true))
+                throw new RuntimeException('retained reports not disclosed');
             echo $closed['audit_event_id'];
         """,str(user),str(project)))
         last, stop = sql(src,'SHOW MASTER STATUS').split()[:2]
@@ -59,6 +74,23 @@ def verify(root):
         check(sql(dest,f"""SELECT COUNT(*) FROM {DB}.data_legal_holds WHERE subject_id={project}
             AND scope='PROJECT' AND released_at IS NULL""")=='1','missing hold')
         check(json.loads(php(dest,'scripts/retention_review.php'))['active_holds']==1,'review drift')
+        check(sql(dest,f"SELECT user_id FROM {DB}.local_page_reports WHERE id={private}")==str(user),
+              'missing or reassigned private report')
+        php(dest,'-r',r"""
+            require 'src/Db.php';
+            require_once 'src/LocalAnalysis/LocalReportStore.php';
+            use AIVisiory\LocalAnalysis\LocalReportStore;
+            $db=AIVisiory\Infrastructure\Db::connect();
+            [, $t,$p,$owner,$user,$private,$own]=array_map('intval',$argv);
+            if ((int)LocalReportStore::get($db,$t,$owner,$p,$own)['id']!==$own)
+                throw new RuntimeException('owner report lost');
+            foreach ([$owner=>'LOCAL_REPORT_NOT_FOUND',$user=>'FORBIDDEN'] as $reader=>$expected) {
+                try { LocalReportStore::get($db,$t,$reader,$p,$private); }
+                catch (RuntimeException $e) { if ($e->getMessage()===$expected) continue; throw $e; }
+                throw new RuntimeException('private report exposed after restore');
+            }
+        """,*map(str,[tenant,project,owner,user,private,own]))
+        print('PASS personal report isolation after recovery')
         print('PASS restored closure, two revoked memberships, owner, audit, project hold and review')
 
 

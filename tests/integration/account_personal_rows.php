@@ -44,6 +44,10 @@ try {
     $before=personalRows($db,$user);
     $neighbor=personalRows($db,$f->user);
     $plan=AccountErasure::preview($db,$user);
+    foreach (['local_page_reports','network_analysis_runs','page_set_reports','project_comparison_reports','service_runs'] as $table) {
+        personalCheck(AccountScope::disposition($table)==='PRIVATE_PROJECT_REPORTS','incorrect classification '.$table);
+    }
+    personalCheck(in_array('PRIVATE_PROJECT_REPORTS',$plan['retained_categories'],true),'missing retained reports');
     personalCheck(!$plan['blocked'],'unexpected refusal');
     foreach ($before as $table=>$rows) {
         personalCheck(count($rows)>0&&$plan['delete_counts'][$table]===count($rows),'missing preview '.$table);
