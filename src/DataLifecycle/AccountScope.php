@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\DataLifecycle;
+require_once __DIR__.'/DeletionEdges.php';
 
 /** Explicit disposition for direct account references. No retention period implies erasure. */
 final class AccountScope

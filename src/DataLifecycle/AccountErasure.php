@@ -21,7 +21,7 @@ final class AccountErasure {
   $active+=self::count($db,"SELECT COUNT(*) FROM large_datasets WHERE user_id=? AND state='OPEN'",[$user]);
   $active+=self::count($db,"SELECT COUNT(*) FROM service_import_sessions WHERE user_id=? AND state='OPEN'",[$user]);
   $monitoring=self::count($db,'SELECT COUNT(*) FROM service_monitor_rules WHERE user_id=? AND is_active=1',[$user]);
-  $unknown=AccountScope::unknown($db);
+  $unknown=array_merge(AccountScope::unknown($db),DeletionEdges::unknown($db,AccountScope::ERASE,false));
   $blocked=[];if($unknown)$blocked[]='SCHEMA_NOT_REVIEWED';if($holds)$blocked[]='LEGAL_HOLD';if($owned)$blocked[]='OWNED_PROJECTS';if($lastShared)$blocked[]='TRANSFER_OWNERSHIP';if($active)$blocked[]='ACTIVE_WORK';if($monitoring)$blocked[]='ACTIVE_MONITORING';if($balance||$pending)$blocked[]='UNSETTLED_WALLET';if(!is_string($row['password_hash'])||$row['password_hash']==='')$blocked[]='PASSWORD_REAUTH_REQUIRED';
   $counts=[];foreach(AccountScope::ERASE as $table)$counts[$table]=self::count($db,'SELECT COUNT(*) FROM '.Policy::identifier($table).' WHERE user_id=?',[$user]);$counts['memberships_to_revoke']=self::count($db,'SELECT COUNT(*) FROM tenant_memberships WHERE user_id=? AND revoked_at IS NULL',[$user]);
   $counts['project_memberships']=self::count($db,'SELECT COUNT(*) FROM project_memberships WHERE user_id=? AND revoked_at IS NULL',[$user]);

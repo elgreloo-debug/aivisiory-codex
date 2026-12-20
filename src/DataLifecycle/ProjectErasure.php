@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\DataLifecycle;
+require_once __DIR__.'/DeletionEdges.php';
 require_once __DIR__.'/Policy.php';require_once __DIR__.'/LegalHold.php';require_once __DIR__.'/../Security.php';require_once __DIR__.'/../Dashboard/ProjectRepository.php';
 use AIVisiory\Security\Security;use AIVisiory\Dashboard\ProjectRepository;
 final class ProjectErasure {
@@ -9,7 +10,8 @@ final class ProjectErasure {
   $q=$db->prepare('SELECT hostname,archived_at FROM projects WHERE id=? AND tenant_id=? FOR UPDATE');$q->execute([$project,$tenant]);$row=$q->fetch(\PDO::FETCH_ASSOC);if(!$row)throw new \RuntimeException('FORBIDDEN');return $row;
  }
  private static function schema(\PDO $db,array $policy):array {
-  $actual=$db->query("SELECT TABLE_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND COLUMN_NAME='project_id' ORDER BY TABLE_NAME")->fetchAll(\PDO::FETCH_COLUMN);$reviewed=array_merge($policy['project_delete_order'],$policy['protected_project_tables']);sort($reviewed,SORT_STRING);return array_values(array_diff($actual,$reviewed));
+  $actual=$db->query("SELECT TABLE_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND COLUMN_NAME='project_id' ORDER BY TABLE_NAME")->fetchAll(\PDO::FETCH_COLUMN);$reviewed=array_merge($policy['project_delete_order'],$policy['protected_project_tables']);sort($reviewed,SORT_STRING);return array_merge(array_diff($actual,$reviewed),
+   DeletionEdges::unknown($db,array_merge(['projects','user_notifications'],$policy['project_delete_order']),true));
  }
  private static function count(\PDO $db,string $sql,array $args):int{$q=$db->prepare($sql);$q->execute($args);return (int)$q->fetchColumn();}
  private static function build(\PDO $db,int $tenant,int $project,array $row):array {

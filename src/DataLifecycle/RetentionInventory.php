@@ -17,7 +17,9 @@ final class RetentionInventory {
     $rows[]=['table'=>$table,'scope_columns'=>$scopes[$table]??[],'project_policy'=>$project,'account_policy'=>$account,'automatic_duration_approved'=>null];
    }
    $unknown=AccountScope::unknown($db);
-   $db->commit();return ['unreviewed_account_fields'=>$unknown,'version'=>'retention-inventory-20261109','policy_version'=>$policy['version'],'read_only'=>true,'deletes_data'=>false,'authorizes_automatic_retention'=>false,'tables'=>$rows,'unreviewed_project_tables'=>$unreviewed,'note'=>'Schema classification only; no business/legal retention duration is inferred. Existing temporary-import expiry/preview is a separate operation; shared/financial/audit records require policy review.'];
+   $accountWrites=DeletionEdges::unknown($db,AccountScope::ERASE,false);
+   $projectWrites=DeletionEdges::unknown($db,array_merge(['projects','user_notifications'],$policy['project_delete_order']),true);
+   $db->commit();return ['unreviewed_project_writes'=>$projectWrites,'unreviewed_account_writes'=>$accountWrites,'unreviewed_account_fields'=>$unknown,'version'=>'retention-inventory-20261109','policy_version'=>$policy['version'],'read_only'=>true,'deletes_data'=>false,'authorizes_automatic_retention'=>false,'tables'=>$rows,'unreviewed_project_tables'=>$unreviewed,'note'=>'Schema classification only; no business/legal retention duration is inferred. Existing temporary-import expiry/preview is a separate operation; shared/financial/audit records require policy review.'];
   }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
  }
 }
