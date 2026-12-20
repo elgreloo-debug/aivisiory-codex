@@ -12,6 +12,8 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
+          coverage: none
+          ini-values: opcache.jit=off, opcache.jit_buffer_size=0
           extensions: pdo_mysql, mbstring, dom, curl
       - name: Check import and provider contracts without credentials
         run: |
