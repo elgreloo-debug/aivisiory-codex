@@ -39,6 +39,7 @@ jobs:
           export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
           php tests/integration/review_inventory.php
           php tests/integration/account_scope.php
+          php tests/integration/account_personal_rows.php
           php tests/integration/deletion_edges.php
           php tests/integration/review_schedule.php
           php scripts/retention_review.php
