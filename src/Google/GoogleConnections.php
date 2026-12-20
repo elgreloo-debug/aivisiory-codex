@@ -46,7 +46,7 @@ final class GoogleConnections {
   return self::finishRefresh($db,$tenant,$user,$project,$connection,$type,$row,$tokens);
  }
  private static function finishRefresh(\PDO $db,int $tenant,int $user,int $project,int $connection,string $type,array $row,array $tokens):string {
-  if(!is_string($tokens['access_token']??null)||!is_int($tokens['expires_in']??null))throw new \RuntimeException('GOOGLE_REFRESH_FAILED');
+  if(!is_string($tokens['access_token']??null)||strlen($tokens['access_token'])<10||!is_int($tokens['expires_in']??null)||$tokens['expires_in']<1)throw new \RuntimeException('GOOGLE_REFRESH_FAILED');
   if(array_key_exists('scope',$tokens)){
    if(!is_string($tokens['scope']))throw new \RuntimeException('GOOGLE_SCOPE_MISSING');
    if($row['consent_source']!=='LEGACY')GoogleOAuth::checkScope($tokens['scope'],$type);

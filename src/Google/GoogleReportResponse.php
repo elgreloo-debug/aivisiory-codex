@@ -1,11 +1,13 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Google;
+require_once __DIR__."/GoogleReadFailure.php";
 
 /** Decode only the reporting APIs. OAuth/token endpoint responses have a different contract. */
 final class GoogleReportResponse {
     public static function decode(array $response,string $host):array {
         $status=$response['http_status']??null;
+        GoogleReadFailure::check($response);
         $body=$response['body']??null;
         if(($response['ok']??false)!==true||($response['overflow']??false)!==false||
             $status!==200||!is_string($body)||strlen($body)>2097152)

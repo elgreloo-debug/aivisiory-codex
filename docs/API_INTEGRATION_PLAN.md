@@ -1,6 +1,6 @@
 # План интеграций после отдельного разрешения
 
-Реальные Groq/Claude/DataForSEO/Google OAuth/GSC/GA4/PayPal и provider sandbox не запускались. Внешние SVG получены из публичного лицензированного asset package, не из платных API; runtime использует локальные файлы.
+Для GSC и GA4 владелец подтвердил [временное чтение через Google OAuth](../verification/google-consent/README.md) на localhost. Постоянная привязка на стенде ещё требует проверки. Реальные Groq/Claude/DataForSEO/PayPal и provider sandbox не запускались. Внешние SVG получены из публичного лицензированного asset package, не из платных API; runtime использует локальные файлы.
 
 Сначала владелец выбирает providers/models/products, budgets/quotas/TTL, подтверждает cost/price/70% target economics и отдельно разрешает конкретный sandbox/API. Затем в environment settings добавляются только необходимые bindings/destinations; значения не вводятся в чат, Git или ZIP. Существующая platform Git authentication не заменяет credentials сторонних API.
 

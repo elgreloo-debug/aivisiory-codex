@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__.'/../src/Security.php';require_once __DIR__.'/../src/SessionGuard.php';require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/Google/GoogleOAuth.php';require_once __DIR__.'/../src/Google/GoogleConnections.php';require_once __DIR__.'/../src/Google/GoogleMetrics.php';require_once __DIR__.'/../src/Google/PageMetricsScope.php';
 use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Google\GoogleMetrics;
+use AIVisiory\Google\GoogleReadFailure;
 Security::headers();header('Content-Type: application/json; charset=UTF-8');header('Cache-Control: no-store');session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
 try {
  if(($_SERVER['REQUEST_METHOD']??'')!=='POST')throw new \RuntimeException('METHOD_NOT_ALLOWED');
@@ -26,14 +27,13 @@ try {
   'FORBIDDEN','CSRF_INVALID'=>403,
   'METHOD_NOT_ALLOWED'=>405,
   'INVALID_REQUEST','INVALID_RANGE','INVALID_ORGANIC_FLAG','INVALID_ORGANIC_SOURCE','INVALID_URL_ID','ORGANIC_REQUIRES_PAGE'=>400,
-  'GOOGLE_RESOURCE_NOT_CONNECTED','GOOGLE_BINDING_CHANGED'=>409,
-  default=>503,
+  default=>GoogleReadFailure::status($e->getMessage()),
  };
  if($code===405)header('Allow: POST');
  if($code===503)error_log('Google metrics: '.get_class($e));
  http_response_code($code);
  echo json_encode(['status'=>$code===409?'NEEDS_CONNECTION':'ERROR','error'=>match($code){
   401=>'SESSION_EXPIRED',403=>'FORBIDDEN',405=>'METHOD_NOT_ALLOWED',400=>'INVALID_REQUEST',
-  409=>'NEEDS_CONNECTION',default=>'METRICS_UNAVAILABLE',
+  409=>'NEEDS_CONNECTION',429=>'GOOGLE_QUOTA',default=>'METRICS_UNAVAILABLE',
  }],JSON_THROW_ON_ERROR);
 }

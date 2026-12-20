@@ -97,8 +97,8 @@ try {
                         exit;
                     }
                 } catch (Throwable $failure) {
-                    http_response_code(403);
-                    $message=$failed;
+                    http_response_code(\AIVisiory\Google\GoogleReadFailure::status($failure->getMessage()));
+                    $message=\AIVisiory\Google\GoogleReadFailure::guidance($failure->getMessage(),$lang,$failed);
                 }
             }
         } else {

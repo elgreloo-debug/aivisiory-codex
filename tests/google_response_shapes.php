@@ -51,8 +51,32 @@ foreach($invalid as $raw){
     try{$decode(200,$raw);throw new LogicException('Malformed response accepted');}
     catch(RuntimeException $e){if($e->getMessage()!=='GOOGLE_RESPONSE_INVALID')throw $e;}
 }
-foreach([[429,true],[503,true],[204,true],[200,false]] as [$status,$ok]){
+foreach([[503,true],[204,true],[200,false]] as [$status,$ok]){
     try{$decode($status,'{"rows":[]}', 'searchconsole.googleapis.com',$ok);throw new LogicException('Unavailable response accepted');}
     catch(RuntimeException $e){if($e->getMessage()!=='GOOGLE_API_UNAVAILABLE')throw $e;}
 }
 echo "PASS Google wire reports, malformed objects, HTTP failures and incomplete transfer\n";
+
+use AIVisiory\Google\GoogleReadFailure as Failure;
+foreach ([
+    [429,'{}','GOOGLE_QUOTA',429],
+    [403,'{"error":{"errors":[{"reason":"userRateLimitExceeded"}]}}','GOOGLE_QUOTA',429],
+    [403,'{"error":{"status":"RESOURCE_EXHAUSTED"}}','GOOGLE_QUOTA',429],
+    [403,'{"error":{"message":"private"}}','GOOGLE_RESOURCE_DENIED',409],
+    [401,'{}','GOOGLE_RECONNECT_REQUIRED',409],
+] as [$status,$raw,$reason,$clientStatus]) {
+    try { $decode($status,$raw); throw new LogicException('accepted failed response'); }
+    catch (RuntimeException $e) {
+        if ($e->getMessage()!==$reason || Failure::status($reason)!==$clientStatus) throw $e;
+        foreach (['en','ru','uk'] as $locale) {
+            $message=Failure::guidance($reason,$locale,'');
+            if ($message==='' || str_contains($message,'private')) throw new LogicException('unsafe guidance');
+        }
+    }
+}
+$denial=['ok'=>true,'http_status'=>400,'body'=>'{"error":"invalid_grant","error_description":"private"}'];
+Failure::check($denial,false);
+try { Failure::check($denial,true); throw new LogicException('missing reconnect'); }
+catch (RuntimeException $e) { if ($e->getMessage()!=='GOOGLE_RECONNECT_REQUIRED') throw $e; }
+if (Failure::status('FORBIDDEN')!==403 || Failure::status('GOOGLE_API_UNAVAILABLE')!==503) throw new LogicException('failure mapping');
+echo "PASS quota, revoked consent, permissions, provider errors and localized guidance\n";

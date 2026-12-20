@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Google;
+require_once __DIR__."/GoogleReadFailure.php";
 require_once __DIR__.'/LocalGoogleRead.php';
 require_once __DIR__.'/../Http/BoundedResponse.php';
 
@@ -81,6 +82,7 @@ final class GoogleOAuth {
   $c=curl_init($url);curl_setopt_array($c,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_HTTPHEADER=>$headers,CURLOPT_CONNECTTIMEOUT=>5,CURLOPT_TIMEOUT=>15,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_MAXREDIRS=>0,CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2]);
   if($form!==null){curl_setopt($c,CURLOPT_POST,true);curl_setopt($c,CURLOPT_POSTFIELDS,http_build_query($form,'','&',PHP_QUERY_RFC3986));}
   $response=\AIVisiory\Http\BoundedResponse::execute($c);$raw=$response['ok']?$response['body']:false;$status=$response['http_status'];curl_close($c);
+  GoogleReadFailure::check($response,($form["grant_type"]??null)==="refresh_token");
   if(!is_string($raw)||strlen($raw)>2097152||$status<200||$status>=300)throw new \RuntimeException('GOOGLE_API_UNAVAILABLE');
   $data=json_decode($raw,true,64,JSON_THROW_ON_ERROR);if(!is_array($data))throw new \RuntimeException('GOOGLE_RESPONSE_INVALID');return $data;
  }

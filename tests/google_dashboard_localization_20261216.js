@@ -25,6 +25,7 @@ function fixture(lang){const responses=[],live={},button={disabled:false,setAttr
  f.form.elements.source.value='GA4';f.responses.push({status:200,body:{...base,source:'GA4',summary:{sessions:137,active_users:116,key_events:42},rows:[{date:'2026-11-01',sessions:12,active_users:8,key_events:1.5}],previous:{start:'2026-10-04',end:'2026-10-31',summary:{sessions:5,active_users_daily_sum:4,key_events:1}}}});await f.send();assert.ok(f.out.html.includes(`<th scope="col">${t.sessions}</th>`));assert.ok(f.out.html.includes(t.active));assert.ok(f.out.html.includes(t.key));assert.ok(!f.out.html.includes('active_users_daily_sum'));
  assert.ok(f.out.html.includes('<strong>137</strong>'));assert.ok(f.out.html.includes('<strong>116</strong>'));
  f.form.elements.source.value='GSC';f.responses.push({status:200,body:{...base,rows:[]}});await f.send();assert.ok(f.live.textContent.includes(t.empty));
+ f.responses.push({status:429,body:{error:"RAW_MACHINE_CODE"}});await f.send();assert.ok(f.live.textContent.includes(t===copy.ru?"лимит":t===copy.uk?"ліміт":"limit"));assert.equal(f.button.disabled,false);assert.equal(f.out.html,"");
  f.responses.push({status:401,body:{status:'ERROR',error:'RAW_MACHINE_CODE'}});await f.send();assert.equal(f.live.textContent,t.session);assert.equal(f.button.disabled,false);assert.equal(f.responses.length,0);
  }
  console.log('PASS 5/5 locale profiles: GSC zero/null, true chart maximum, localized previous metrics, GA4, empty, auth, escaping; DOM double only.');

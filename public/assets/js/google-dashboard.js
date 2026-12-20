@@ -6,9 +6,9 @@ const copy={
 };
 const t=Object.hasOwn(copy,lang)?copy[lang]:copy.en,metricLabels={clicks:t.clicks,impressions:t.impressions,ctr:t.ctr,position:t.position,sessions:t.sessions,active_users:t.activeUsers,active_users_daily_sum:t.activeDaily,key_events:t.keyEvents};
 const ui={
- en:{coverage:'Days with data',change:'Selection changed. Request metrics again.',ready:'Metrics loaded',table:'Daily metrics',invalid:'Check the selected project, source and period.',retry:'Unable to load data. Try again later.'},
- ru:{coverage:'Дней с данными',change:'Параметры изменились. Запросите показатели заново.',ready:'Показатели загружены',table:'Показатели по дням',invalid:'Проверьте проект, источник и период.',retry:'Не удалось загрузить данные. Повторите попытку позже.'},
- uk:{coverage:'Днів із даними',change:'Параметри змінилися. Запитайте показники знову.',ready:'Показники завантажено',table:'Показники за днями',invalid:'Перевірте проєкт, джерело й період.',retry:'Не вдалося завантажити дані. Повторіть спробу пізніше.'}
+ en:{quota:'Google request limit reached. Try again later.',coverage:'Days with data',change:'Selection changed. Request metrics again.',ready:'Metrics loaded',table:'Daily metrics',invalid:'Check the selected project, source and period.',retry:'Unable to load data. Try again later.'},
+ ru:{quota:'Достигнут лимит запросов Google. Повторите позже.',coverage:'Дней с данными',change:'Параметры изменились. Запросите показатели заново.',ready:'Показатели загружены',table:'Показатели по дням',invalid:'Проверьте проект, источник и период.',retry:'Не удалось загрузить данные. Повторите попытку позже.'},
+ uk:{quota:'Досягнуто ліміту запитів Google. Спробуйте пізніше.',coverage:'Днів із даними',change:'Параметри змінилися. Запитайте показники знову.',ready:'Показники завантажено',table:'Показники за днями',invalid:'Перевірте проєкт, джерело й період.',retry:'Не вдалося завантажити дані. Повторіть спробу пізніше.'}
 };
 const labels=Object.hasOwn(ui,lang)?ui[lang]:ui.en;
 const live=document.getElementById('google-metrics-status');
@@ -27,7 +27,7 @@ form.addEventListener('change',()=>{
  busy(false);
  announce(labels.change);
 });
-const responseError=response=>Object.assign(new Error(t.unavailable),{displayMessage:response.status===401?t.session:response.status===403?t.denied:response.status===400?labels.invalid:response.status===409?t.unavailable:labels.retry});
+const responseError=response=>Object.assign(new Error(t.unavailable),{displayMessage:response.status===429?labels.quota:response.status===401?t.session:response.status===403?t.denied:response.status===400?labels.invalid:response.status===409?t.unavailable:labels.retry});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const num=(v,d=0)=>(v===null||v===undefined||v===''||!Number.isFinite(Number(v))?'—':Number(v).toLocaleString(t.numberLocale,{maximumFractionDigits:d}));
 // ISO dates are UTC calendar days. Missing dates are neither zeroes nor observations.
 const day=date=>Date.parse(date)/86400000;

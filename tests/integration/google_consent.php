@@ -128,6 +128,23 @@ try {
     $finish=new ReflectionMethod(Connections::class,'finishRefresh');
     $snapshot=$readConnection($id);
     $reply=['access_token'=>'late-local-result','refresh_token'=>'late-local-rotation','expires_in'=>3600];
+    foreach ($ids as $service=>$connectionId) {
+        $stored=$readConnection((int)$connectionId);
+        foreach (['access_token','refresh_token'] as $field) {
+            $cipher=$stored[$field.'_enc'];
+            verifyGoogle($cipher!==$tokens[$service][$field] && OAuth::decrypt($cipher)===$tokens[$service][$field],'encrypted '.$field);
+        }
+        verifyGoogle(Connections::accessToken($peer,$f->tenant,$f->user,$f->projects[0],(int)$connectionId,$service)
+            ===$tokens[$service]['access_token'],'fresh MySQL connection');
+    }
+    $key=getenv('AIVISIORY_TOKEN_ENCRYPTION_KEY');
+    putenv('AIVISIORY_TOKEN_ENCRYPTION_KEY='.base64_encode(random_bytes(32)));
+    try { expectGoogle('DECRYPT_FAILED',fn()=>Connections::accessToken(...[...$args,$id,'GSC'])); }
+    finally { putenv('AIVISIORY_TOKEN_ENCRYPTION_KEY='.$key); }
+    foreach ([['access_token'=>''],['expires_in'=>0],['expires_in'=>-5],['refresh_token'=>'']] as $bad) {
+        expectGoogle('GOOGLE_REFRESH_FAILED',fn()=>$finish->invoke(null,...[...$args,$id,'GSC',$snapshot,$bad+$reply]));
+        verifyGoogle($snapshot===$readConnection($id),'invalid refresh replaced tokens');
+    }
     $late=static fn()=>$finish->invoke(null,...[...$args,$id,'GSC',$snapshot,$reply]);
     $membership=$peer->prepare('UPDATE project_memberships SET revoked_at=? WHERE project_id=? AND user_id=?');
     $membership->execute([gmdate('Y-m-d H:i:s'),$f->projects[0],$f->user]);
@@ -161,6 +178,10 @@ try {
     $updated=$readConnection($id);
     verifyGoogle(OAuth::decrypt($updated['refresh_token_enc'])==='winner-rotation','rotation lost');
     verifyGoogle($late()==='winner-local'&&$updated===$readConnection($id),'late response replaced winner');
+    $renewed=["access_token"=>"second-local-result","expires_in"=>3600];
+    $finish->invoke(null,...[...$args,$id,"GSC",$updated,$renewed]);
+    verifyGoogle($readConnection($id)["refresh_token_enc"]===$updated["refresh_token_enc"],"refresh without rotation");
+    verifyGoogle(Connections::accessToken($peer,$f->tenant,$f->user,$f->projects[0],$id,"GSC")===$renewed["access_token"],"refresh not visible after reconnect");
     verifyGoogle(!$db->inTransaction(),'success leaked transaction');
     $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE project_id=? AND user_id=?')->execute([$f->projects[0],$f->user]);
     expectGoogle('FORBIDDEN',fn()=>Connections::accessToken(...[...$args,$id,'GSC']));
