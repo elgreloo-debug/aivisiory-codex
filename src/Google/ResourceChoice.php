@@ -28,7 +28,7 @@ final class ResourceChoice
             throw new \RuntimeException('RESOURCE_LIST_EXPIRED');
     }
 
-    public static function render(array $resources,string $type,string $lang,string $key,string $label,string $button):string
+    public static function render(array $resources,string $type,string $lang,string $key,string $label,string $button,string $hostname):string
     {
         [$placeholder,$available,$missing,$notice]=match($lang){
             'ru'=>['Выберите ресурс','Запрошенный сайт есть в списке','Запрошенный сайт недоступен. Выберите другой ресурс вручную или проверьте права.','Ничего не подключается автоматически. Привязка сохраняется только в AIVisiory.'],
@@ -37,15 +37,19 @@ final class ResourceChoice
         };
         $escape=static fn(string $s)=>htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
         $html='<p>'.$escape($notice).'</p>';
-        $target=$type==='GSC'&&LocalGoogleRead::enabled()?'sc-domain:aivisiory.com':null;
-        if($target!==null){
-            $found=in_array($target,array_column($resources,'id'),true);
-            $html.='<p role="status">'.$escape($target).' — '.$escape($found?$available:$missing).'</p>';
+        $matches=[];
+        if($type==='GSC' && $hostname!==''){
+            foreach($resources as $resource){
+                $id=$resource['id'];
+                $host=str_starts_with($id,'sc-domain:')?substr($id,10):parse_url($id,PHP_URL_HOST);
+                if(is_string($host) && strcasecmp($host,$hostname)===0)$matches[$id]=true;
+            }
+            $html.='<p role="status">'.$escape($hostname).' — '.$escape($matches?$available:$missing).'</p>';
         }
         $html.='<input type="hidden" name="choice" value="'.$escape($key).'"><label>'.$escape($label).
             '<select name="resource" required autocomplete="off"><option value="" selected disabled>'.$escape($placeholder).'</option>';
         foreach($resources as $resource){
-            $text=($resource['id']===$target?'★ ':'').$resource['name'];
+            $text=(isset($matches[$resource['id']])?'★ ':'').$resource['name'];
             $html.='<option value="'.$escape($resource['id']).'">'.$escape($text).'</option>';
         }
         return $html.'</select></label><button type="submit" name="action" value="bind">'.$escape($button).'</button>';

@@ -2,6 +2,19 @@
 declare(strict_types=1);
 /** Local PHP HTTP server only. Production uses public/.htaccess. */
 if(PHP_SAPI!=='cli-server'){http_response_code(404);exit;}
+// Owner-only HTTPS test preview. Never infer trust from forwarded request headers.
+$previewHost=getenv('AIVISIORY_TEST_PREVIEW_HOST');
+if($previewHost!==false){
+ if(getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES'
+    ||!preg_match('~^[a-f0-9]{32}--3000--preview\.chatgpt\.site$~D',$previewHost)
+    ||($_SERVER['HTTP_HOST']??'')!==$previewHost||($_SERVER['SERVER_PORT']??0)!=3000){
+  http_response_code(403);exit;
+ }
+ $_SERVER['HTTPS']='on';
+ ini_set('session.name','AIVPreview');
+ ini_set('session.cookie_secure','1');
+ if(($_SERVER['REQUEST_URI']??'')==='/'){header('Location: /aivisiory/login?lang=ru',true,303);exit;}
+}
 $root=dirname(__DIR__);
 $registry=json_decode((string)file_get_contents($root.'/config/app_clean_routes_v119.json'),true,512,JSON_THROW_ON_ERROR);
 $path=rawurldecode((string)parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH));

@@ -38,6 +38,9 @@ if($method==='POST'){
   $preference=$db->prepare('SELECT locale FROM user_preferences WHERE user_id=?');$preference->execute([$identity['user_id']]);$savedLocale=$preference->fetchColumn();$activeLocale=is_string($savedLocale)&&in_array($savedLocale,['en','ru','uk'],true)?$savedLocale:$lang;
   $destination=WorkspaceReturn::destination($_SESSION,$resume,$identity,$activeLocale,
       static fn($org,$user,$project)=>ProjectRepository::activeProject($db,$org,$user,$project)!==null);
+  if(PHP_SAPI==='cli-server' && getenv('AIVISIORY_TEST_PREVIEW_HOST') && getenv('AIVISIORY_ENV')==='test' && !$resume){
+   $destination='/aivisiory/analysis-workspace?lang='.rawurlencode($activeLocale);
+  }
   $draft=null;
   if(str_starts_with($destination,"/aivisiory/analysis-workspace?") && isset($_SESSION["workspace_keys"][$resume])){
    $draft=["scope"=>$_SESSION["workspace_returns"][$resume],"key"=>$_SESSION["workspace_keys"][$resume]];

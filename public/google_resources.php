@@ -55,7 +55,8 @@ try {
     if (!$project) throw new RuntimeException('FORBIDDEN');
     $db = Db::connect();
     if (!Security::projectAccess($db, $identity['tenant_id'], $identity['user_id'], $project)) throw new RuntimeException('FORBIDDEN');
-    $archived = !ProjectRepository::activeProject($db, $identity['tenant_id'], $identity['user_id'], $project);
+    $activeProject = ProjectRepository::activeProject($db, $identity['tenant_id'], $identity['user_id'], $project);
+    $archived = !$activeProject;
     $enabled = $enabled && !$archived;
     if ($enabled) header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://accounts.google.com");
     $archiveNotice = match($lang) {
@@ -63,6 +64,25 @@ try {
         'uk'=>'Проєкт в архіві. Щоб підключити або вибрати ресурс Google, відновіть проєкт. Відключення доступне.',
         default=>'This project is archived. Restore it to connect or choose a Google resource. You can still disconnect.',
     };
+    // Only a successful callback can request one list automatically. Never bind on GET.
+    if ($enabled && $requestMethod==='GET' && is_string($_GET['discover']??null)) {
+        foreach ($services as $source=>$name) {
+            $request=$_SESSION['google_discovery'][$source]??null;
+            if (!$request || $request['expires']<=time() || !hash_equals($request['key'],$_GET['discover'])
+                || $request['project']!==$project || $request['tenant']!==$identity['tenant_id']
+                || $request['user']!==$identity['user_id']) continue;
+            unset($_SESSION['google_discovery'][$source]);
+            $connection=$request['connection'];
+            $scope=[$identity['tenant_id'],$identity['user_id'],$project,$connection];
+            try {
+                $resources=(new GoogleAnalyticsService($db,...$scope))->resources($source);
+                $selection=[$connection,$source,$resources,ResourceChoice::issue($_SESSION,[...$scope,$source],$resources,time())];
+            } catch (Throwable $failure) {
+                $message=\AIVisiory\Google\GoogleReadFailure::guidance($failure->getMessage(),$lang,$failed);
+            }
+            break;
+        }
+    }
     if ($requestMethod === 'POST') {
         Security::requireCsrf($_POST['csrf'] ?? null);
         $connection = filter_var($_POST['connection_id'] ?? null, FILTER_VALIDATE_INT, ['options'=>['min_range'=>1]]);
@@ -120,6 +140,7 @@ $crumbs = Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$t['dashboard'
 <?=$crumbs?><nav class="locale-switch" aria-label="<?=$e($t['language'])?>"><a href="?project_id=<?=$project?>&lang=en" lang="en">EN</a> · <a href="?project_id=<?=$project?>&lang=ru" lang="ru">RU</a> · <a href="?project_id=<?=$project?>&lang=uk" lang="uk">UA</a></nav>
 <p><a href="/aivisiory/dashboard?lang=<?=$e($lang)?>">← <?=$e($t['dashboard'])?></a></p>
 <h1><?=$e($t['title'])?></h1>
+<?php if ($activeProject): ?><p><strong><?=$e($activeProject['hostname'])?></strong></p><?php endif; ?>
 <?php if ($archived): ?>
 <p class="notice" role="status"><?=$e($archiveNotice)?></p>
 <?php elseif (!$enabled): ?>
@@ -141,7 +162,7 @@ $crumbs = Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$t['dashboard'
     $kind=$connection['consent_source'];
     $labels=$kind==='LEGACY'?$services:[$kind=>$services[$kind]];
 ?>
-<section class="panel">
+<section class="panel"<?=($selection && $selection[0]===(int)$connection['id'])?' id="resources"':''?>>
 <h2><?=$e($t['connection'])?> · <?=$e(implode(' + ',$labels))?> · <?=$e($connection['google_email'])?></h2>
 <details><summary><?=$e($t["disconnect"])?></summary><p><?=$e($t["confirm"])?></p>
 <form method="post" action="?project_id=<?=$project?>&amp;lang=<?=$e($lang)?>">
@@ -163,7 +184,7 @@ $crumbs = Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$t['dashboard'
 <button type="submit" name="action" value="choose"><?=$e($choose.' · '.$label)?></button>
 <?php elseif (!$selection[2]): ?><p role="status"><?=$e($noResources)?></p>
 <?php else: ?>
-<?=ResourceChoice::render($selection[2],$source,$lang,$selection[3],$choose." · ".$label,$attach)?>
+<?=ResourceChoice::render($selection[2],$source,$lang,$selection[3],$choose." · ".$label,$attach,$activeProject['hostname'])?>
 <?php endif; ?>
 </form>
 <?php endforeach; endif; ?>

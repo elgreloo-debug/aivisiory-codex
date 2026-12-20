@@ -5,13 +5,25 @@ namespace AIVisiory\Google;
 use AIVisiory\Integration\ExternalIntegrationPolicy;
 require_once __DIR__.'/../Integration/ExternalIntegrationPolicy.php';
 
-/** Narrow opt-in for an isolated loopback PHP test server. No Google sign-in or ads. */
+/** Narrow opt-in for an isolated PHP test server. No Google sign-in or ads. */
 final class LocalGoogleRead
 {
     public static function enabled():bool
     {
         if(PHP_SAPI!=='cli-server'||getenv('AIVISIORY_ENV')!=='test'
-            ||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES'||getenv('AIVISIORY_LOCAL_GOOGLE_READ')!=='YES'
+            ||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES'||!function_exists('curl_init'))return false;
+        $preview=getenv('AIVISIORY_TEST_PREVIEW_HOST');
+        if($preview!==false){
+            if(getenv('AIVISIORY_PREVIEW_GOOGLE_READ')!=='YES'
+                || !preg_match('~^[a-f0-9]{32}--3000--preview\.chatgpt\.site$~D',$preview)
+                || ($_SERVER['HTTP_HOST']??'')!==$preview || ($_SERVER['HTTPS']??'')!=='on'
+                || (int)($_SERVER['SERVER_PORT']??0)!==3000)return false;
+            $key=base64_decode(getenv('AIVISIORY_TOKEN_ENCRYPTION_KEY')?:'',true);
+            if(!is_string($key)||strlen($key)!==32)return false;
+            try{[,,$uri]=GoogleOAuth::config();}catch(\RuntimeException){return false;}
+            return $uri==='https://'.$preview.'/aivisiory/oauth/google/callback';
+        }
+        if(getenv('AIVISIORY_LOCAL_GOOGLE_READ')!=='YES'
             ||!in_array($_SERVER['REMOTE_ADDR']??null,['127.0.0.1','::1'],true)
             ||!in_array($_SERVER['SERVER_NAME']??null,['localhost','127.0.0.1','::1'],true)
             ||isset($_SERVER['HTTP_X_FORWARDED_FOR'])||isset($_SERVER['HTTP_FORWARDED']))return false;

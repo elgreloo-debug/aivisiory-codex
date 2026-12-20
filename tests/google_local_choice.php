@@ -29,15 +29,18 @@ if(PHP_SAPI==='cli-server'){
     foreach(['en','ru','uk'] as $lang)foreach(['GSC','GA4'] as $type)foreach([false,true] as $found){
         $rows=[['id'=>'other','name'=>'<script>bad</script>']];
         if($found&&$type==='GSC')$rows[]=['id'=>'sc-domain:aivisiory.com','name'=>'sc-domain:aivisiory.com'];
-        $html=ResourceChoice::render($rows,$type,$lang,'sample','label','save');
+        $html=ResourceChoice::render($rows,$type,$lang,'sample','label','save','aivisiory.com');
         choiceCheck(substr_count($html,' selected')===1&&str_contains($html,'value="" selected disabled')&&!str_contains($html,'<script>'),'Implicit choice or markup');
         choiceCheck(str_contains($html,'★')===($type==='GSC'&&$found),'Wrong suggestion');
-        choiceCheck(str_contains($html,'sc-domain:aivisiory.com')===($type==='GSC'),'Unexpected domain');
+        choiceCheck(str_contains($html,'aivisiory.com')===($type==='GSC'),'Unexpected domain');
     }
     echo 'verified';exit;
 }
 if(PHP_SAPI!=='cli')exit;
 choiceCheck(!LocalGoogleRead::enabled(),'CLI access');
+$rows=array_map(static fn($id)=>['id'=>$id,'name'=>$id],['https://example.org/','sc-domain:example.org','https://example.org.invalid/']);
+$html=ResourceChoice::render($rows,'GSC','ru','sample','label','save','example.org');
+choiceCheck(substr_count($html,'★')===2 && !str_contains($html,'★ https://example.org.invalid/') && !str_contains($html,'aivisiory.com') && substr_count($html,' selected')===1,'Exact project host, no automatic selection');
 $session=[];$scope=[1,2,3,4,'GSC'];$site='sc-domain:aivisiory.com';
 $issue=static function()use(&$session,$scope,$site){return ResourceChoice::issue($session,$scope,[['id'=>$site]],100);};
 $key=$issue();

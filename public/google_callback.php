@@ -22,8 +22,13 @@ try {
     $tokens=GoogleOAuth::exchange($code,$pending['verifier']);
     GoogleOAuth::validateTokens($tokens,$pending['source']);
     $googleIdentity=GoogleOAuth::identity($tokens['access_token']);
-    GoogleConnections::save($db,$id['tenant_id'],$id['user_id'],$pending['project'],$tokens,$googleIdentity,$pending['source']);
-    header('Location: /aivisiory/google-resources?project_id='.$pending['project'].'&lang='.rawurlencode($lang),true,303);
+    $connection=GoogleConnections::save($db,$id['tenant_id'],$id['user_id'],$pending['project'],$tokens,$googleIdentity,$pending['source']);
+    $choiceKey=bin2hex(random_bytes(16));
+    $_SESSION['google_discovery'][$pending['source']]=[
+        'key'=>$choiceKey,'connection'=>$connection,'project'=>$pending['project'],
+        'tenant'=>$id['tenant_id'],'user'=>$id['user_id'],'expires'=>time()+120,
+    ];
+    header('Location: /aivisiory/google-resources?project_id='.$pending['project'].'&lang='.rawurlencode($lang).'&discover='.$choiceKey.'#resources',true,303);
     exit;
 } catch(Throwable $e) {
     error_log('Google callback: '.get_class($e));

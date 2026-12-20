@@ -19,7 +19,7 @@ final class GoogleConnections {
   if(!in_array($row['consent_source'],[$type,'LEGACY'],true)
      || !in_array($required,explode(' ',$row['scopes']),true))throw new \RuntimeException('GOOGLE_SCOPE_MISSING');
  }
- public static function save(\PDO $db,int $tenant,int $user,int $project,array $tokens,array $identity,string $source):void {
+ public static function save(\PDO $db,int $tenant,int $user,int $project,array $tokens,array $identity,string $source):int {
   if(!ProjectRepository::activeProject($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
   GoogleOAuth::validateTokens($tokens,$source);
   $db->beginTransaction();try {
@@ -30,7 +30,9 @@ final class GoogleConnections {
    $args=[$user,(string)($identity['email']??''),GoogleOAuth::encrypt($tokens['access_token']),$refresh,gmdate('Y-m-d H:i:s',time()+max(1,$tokens['expires_in']-60)),implode(' ',GoogleOAuth::scopes($source))];
    if($existing){$q=$db->prepare('UPDATE google_connections SET user_id=?,google_email=?,access_token_enc=?,refresh_token_enc=?,expires_at=?,scopes=?,disconnected_at=NULL WHERE id=? AND tenant_id=? AND project_id=?');$q->execute([...$args,$existing['id'],$tenant,$project]);}
    else {$q=$db->prepare('INSERT INTO google_connections(tenant_id,project_id,user_id,google_subject,google_email,access_token_enc,refresh_token_enc,expires_at,scopes,consent_source) VALUES(?,?,?,?,?,?,?,?,?,?)');$q->execute([$tenant,$project,$user,$identity['sub'],$args[1],$args[2],$args[3],$args[4],$args[5],$source]);}
+   $connection=(int)($existing['id']??$db->lastInsertId());
    $db->commit();
+   return $connection;
   }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
  }
  public static function list(\PDO $db,int $tenant,int $user,int $project):array {
