@@ -1,0 +1,43 @@
+{
+  "scope": "Local disposable CI and one 300s PHP profile. No production SLA or external delivery.",
+  "reviewer": "Codex · isolated worker recheck. Migration 049 added to fixture. SIGKILL and OOM, 13 checks each plus five rejected attestations. Unchanged prior controls retained at original revisions.",
+  "ci": {
+    "worker": {
+      "conclusion": "success",
+      "headSha": "5e7b2bd1694f41c9e4be50bb172b4f81cfa5e180",
+      "name": "Disposable container worker recovery (no external APIs)",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50674919383"
+    },
+    "wallet": {
+      "conclusion": "success",
+      "headSha": "280ccee806ce8519481d602e6430887b85c6e0d3",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50354867450"
+    }
+  },
+  "checks": {
+    "worker": {
+      "kill": 13,
+      "oom": 13,
+      "cpu": 1,
+      "memory_mib": 256,
+      "scratch_mib": 8,
+      "invalid_attestations_rejected": 5
+    },
+    "wallet": {
+      "mysql": 8,
+      "network": 8
+    }
+  },
+  "general": {
+    "resilience:faults": {
+      "tests/integration/container_worker_recovery_20261115.php": "eff55e5cd1601d1103108c3def28b6ab240a780a0b8ab08f133522d1116a0f1a",
+      "tests/integration/db_fault_wallet_20261115.php": "253121f28c0cdb3d6589dbe2bac6117577b864be0aafdfa5314f92b5582da79d",
+      "tests/integration/wallet_disconnect.php": "c430fc395fe20b77bf448eb4d91814c56f4e3ec73b7e7985581753e4c4c2d4f4",
+      ".github/workflows/container-worker-recovery.yml": "04ed865df549c82ee8d446ba77775585e43fccd990973f8b48590dd6c9c66ae9",
+      ".github/workflows/wallet-recovery.yml": "1712d14ac4a8f9ae292f3c70422bea276462932694a37acac6d717049482a70f",
+      "src/Finance/WalletReservationRepository.php": "ceea6f1ef3b9635175515dfcb4608fae1f0ec5d73ba04a83e33f4e09519bcee4",
+      "src/Services/OfflineJobQueue.php": "0dddec60c6a13bc5d260fb485abd58fb27fefa99e4199876107ca6ac559bf6f9"
+    }
+  },
+  "previous": "verification/resilience-20261218/operations.json"
+}

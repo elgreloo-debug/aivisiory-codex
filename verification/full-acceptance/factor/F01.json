@@ -1,13 +1,14 @@
 {
     "object": "factor/F01",
-    "sha": "d015e84b0410f29465f29f8cffb359c65be27149",
-    "reviewer": "Codex · bounded review of SEO menu, project audit and report help",
+    "sha": "5e7b2bd1694f41c9e4be50bb172b4f81cfa5e180",
+    "reviewer": "Codex · rechecked project archive access, reduced MySQL schemas and unchanged report contracts",
     "ci": {
-        "sha": "d015e84b0410f29465f29f8cffb359c65be27149",
+        "sha": "5e7b2bd1694f41c9e4be50bb172b4f81cfa5e180",
         "status": "PASS",
-        "evidence": "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json"
+        "evidence": "verification/rechecks/5e7b2bd1694f41c9e4be50bb172b4f81cfa5e180.json"
     },
     "sources": {
+        ".github/workflows/decline-acceptance.yml": "0d1243261d6ed303d68441fbdfe1b213688b779dbbd1c0e9a3fa1a84fbaa7204",
         "public/assets/js/service-workbench.js": "66c5d58689ebbb5524c578c5fd2897ede149ea9171ad3553a62be9a22c77ee0f",
         "public/analysis_workspace.php": "9e515834824de3435eea165dff3e875ad22cbc0d899b9eb3e7a928991516e251",
         "src/ServiceWorkbench/View.php": "2359086228e8df99df1698d255a7cd963ff75cfccb317e7d4aa6c41e617cc5f4",
@@ -67,7 +68,6 @@
         "tests/integration/imported_eleven.py": "787d4c8f51d4c227011f965e1dd6ea0c65ce2e525fa83c248fee8f54ae969d21",
         "tests/integration/local_browser_fixture.py": "efb93aa6b1358ae42d3915b063fe4e096d9d921b56b28d385ee6d021ea89d419",
         "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5",
-        ".github/workflows/decline-acceptance.yml": "f8c4bc3325c461bae29755727ae9d4c67361d8957cf93a83ed95115789a4d34f",
         "src/ServiceWorkbench/BacklinkScope.php": "2ea2a5e14918acda85384547963df0bed7ea09de9582e75a60d8d38eedc36cb8",
         "src/ServiceWorkbench/ReportComparison.php": "fe687da3515e61fcbf7af90943ca6a1820245e2a49032c67c4de70b13249dfd6",
         "src/Seo/BacklinkHistory.php": "049098f112fece80e3665dae898f194c30ed068b40c4796b63d73aefb336ba21",
@@ -140,27 +140,28 @@
         "verification/rechecks/d118b9b84f1129aede40cc62d2f50c04f86e7abd.json": "c8b1dba93d3b3d419da309f516571c01bdbddd5489c2a83d55c2ac939ce6499e",
         "verification/rechecks/bcd839ec4f6710321b56b91a07ab09d499ed2b8c.json": "86db322cacbadb03b87c7b9c026f551ee7bdb49556804cf24cac514c05f11388",
         "verification/rechecks/bb045913813b165f76fbbc6770051b2a62b315ee.json": "f0a9a235d9ea0948e8d5c4a6efe4eb2e1aa79996f1b978568df3c509e3d8ca76",
-        "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json": "a11637a4a78bfb4d6f773510f4b199604c99afa15c7a4197f4dcdcec8a95c9d0"
+        "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json": "a11637a4a78bfb4d6f773510f4b199604c99afa15c7a4197f4dcdcec8a95c9d0",
+        "verification/rechecks/5e7b2bd1694f41c9e4be50bb172b4f81cfa5e180.json": "3ff87a802a5ad4f474cd369d37767168648f85533d97596d2832dd57a67f4526"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json",
+            "evidence": "verification/rechecks/5e7b2bd1694f41c9e4be50bb172b4f81cfa5e180.json",
             "recheck_group": "verification/p05-20261217/acceptance.json"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json",
+            "evidence": "verification/rechecks/5e7b2bd1694f41c9e4be50bb172b4f81cfa5e180.json",
             "recheck_group": "verification/p05-20261217/acceptance.json"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json",
+            "evidence": "verification/rechecks/5e7b2bd1694f41c9e4be50bb172b4f81cfa5e180.json",
             "recheck_group": "verification/p05-20261217/acceptance.json"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json",
+            "evidence": "verification/rechecks/5e7b2bd1694f41c9e4be50bb172b4f81cfa5e180.json",
             "recheck_group": "verification/p05-20261217/acceptance.json"
         }
     }

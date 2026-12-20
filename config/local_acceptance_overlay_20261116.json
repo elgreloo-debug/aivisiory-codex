@@ -76,7 +76,7 @@
     "resilience:faults": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/resilience-20261218/operations.json",
+      "evidence": "verification/worker-5e7b2bd1/faults.json",
       "next_action": "Повторить при изменении профиля или исходников. Рабочий сервер и внешние оповещения проверяются отдельно.",
       "previous_evidence": "verification/local-pack-20261218/review.json",
       "earlier_evidence": "docs/EXECUTION_QUEUE_RU.md; verification/http-before-write-disconnect-2026-11-16/receipt.json; verification/http-precommit-disconnect-2026-11-16/receipt.json; verification/http-commit-ack-loss-2026-11-16/receipt.json"
@@ -91,7 +91,7 @@
     "resilience:soak": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/observed-review-a84c329b/operations.json",
+      "evidence": "verification/worker-5e7b2bd1/soak.json",
       "next_action": "Повторить при изменении профиля или исходников. Рабочий сервер и внешние оповещения проверяются отдельно.",
       "previous_evidence": "verification/market-review-2555dcf1/operations.json"
     },
@@ -207,7 +207,7 @@
     "production:local": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL_REVIEW",
-      "evidence": "verification/client-security-dbe4bf6a/review.json",
+      "evidence": "verification/client-security-5e7b2bd1/review.json",
       "next_action": "Перед допуском проверить реальный хостинг, ключи, внешние предупреждения и согласовать правила. NO-GO."
     },
     "backup:recovery": {
