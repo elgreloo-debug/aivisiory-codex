@@ -6,7 +6,7 @@ final class Policy {
  public static function lock(\PDO $db):void {if(!$db->inTransaction())throw new \LogicException('TRANSACTION_REQUIRED');if($db->query('SELECT id FROM data_lifecycle_mutex WHERE id=1 FOR UPDATE')->fetchColumn()===false)throw new \RuntimeException('LIFECYCLE_MUTEX_MISSING');}
  public static function load():array {
   $p=json_decode((string)file_get_contents(__DIR__.'/../../config/data_lifecycle_policy.json'),true,32,JSON_THROW_ON_ERROR);
-  if(($p['version']??null)!=='data-lifecycle-groq-20261111')throw new \RuntimeException('DATA_POLICY_UNAVAILABLE');
+  if(($p['version']??null)!=='data-lifecycle-serp-v65')throw new \RuntimeException('DATA_POLICY_UNAVAILABLE');
   foreach(['project_delete_order','project_id_only','protected_project_tables'] as $key)foreach($p[$key]??[] as $table)if(!is_string($table)||!preg_match('/^[a-z][a-z0-9_]*$/D',$table))throw new \RuntimeException('INVALID_DATA_POLICY');
   return $p;
  }

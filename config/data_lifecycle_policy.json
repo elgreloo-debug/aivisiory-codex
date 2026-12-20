@@ -1,5 +1,5 @@
 {
-  "version": "data-lifecycle-groq-20261111",
+  "version": "data-lifecycle-serp-v65",
   "scope": "Review only after 180 days. Explicit confirmation required for any erasure. Protected categories and legal holds take precedence.",
   "retention_days": {"reports":180,"source_files":180,"logs":180,"financial_records":180},
   "recovery_objectives": {"rpo_hours":24,"rto_hours":4},
@@ -29,6 +29,7 @@
     "service_runs",
     "operator_project_access",
     "project_report_choices",
+    "google_serp_snapshots",
     "project_memberships",
     "project_urls"
   ],

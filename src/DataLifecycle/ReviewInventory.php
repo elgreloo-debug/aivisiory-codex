@@ -7,7 +7,7 @@ require_once __DIR__.'/Policy.php';
 final class ReviewInventory
 {
     private const GROUPS = [
-        'reports'=>['service_runs','local_page_reports','page_set_reports','project_comparison_reports'],
+        'reports'=>['google_serp_snapshots','service_runs','local_page_reports','page_set_reports','project_comparison_reports'],
         'source_files'=>['service_import_sessions','large_datasets','offline_analysis_job_inputs'],
         'logs'=>['data_deletion_events','login_events','recommendation_events'],
         'financial_records'=>['wallet_ledger','billable_operations','payment_webhook_events'],
@@ -29,6 +29,7 @@ final class ReviewInventory
                 foreach($tables as $table){
                     $column=match($table){
                         'data_deletion_events'=>'recorded_at',
+                        'google_serp_snapshots'=>'requested_at',
                         'payment_webhook_events'=>'received_at',
                         default=>'created_at'
                     };

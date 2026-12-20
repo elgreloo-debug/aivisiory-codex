@@ -58,7 +58,8 @@
     "061_google_consent_owner.sql",
     "062_google_personal_resources.sql",
     "063_retire_site_connections.sql",
-    "064_project_report_choices.sql"
+    "064_project_report_choices.sql",
+    "065_google_serp_snapshots.sql"
   ],
   "missing_versions_033_038": {
     "state": "ABSENT_NOT_FABRICATED",
