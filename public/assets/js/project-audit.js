@@ -1,0 +1,163 @@
+'use strict';
+(() => {
+  const $=id=>document.getElementById(id);
+  const root=$('project-audit');
+  if(!root)return;
+  const lang=document.documentElement.lang;
+  const t=(ru,uk,en)=>({ru,uk,en})[lang];
+  const content=$('audit-content');
+  const sample={
+    demo:true,domain:root.dataset.host,project:root.dataset.project,date:'2026-11-28',
+    market:'Google · Seattle · mobile',days:28,
+    da:[24,24,25,25,26,26,27,28,27,28,29,29,30],spam:2,propensity:.07,domains:1469,links:200701,
+    impressions:312000,clicks:12480,sessions:15260,conversions:214,
+    top3:68,top10:212,top20:387,top100:712,tracked:846,average:17.8,overviews:128,inOverview:23,
+    indexed:803,submitted:846,broken:7,lcp:3.1,inp:185,cls:.08,referrals:138,
+    geo:{ChatGPT:[40,16,9],Gemini:[40,13,7],Perplexity:[40,21,15]}
+  };
+  const allowed=Object.keys(sample);
+  const decimal=['spam','propensity','lcp','cls','average'];
+  const bounded=(v,max=1e12)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
+  function validate(d){
+    if(!d||d.project!==sample.project||d.domain!==sample.domain||typeof d.demo!=='boolean'
+      ||Object.keys(d).some(k=>!allowed.includes(k))||!bounded(d.days,366)||!d.days
+      ||typeof d.date!=='string'||!/^\d{4}-\d\d-\d\d$/.test(d.date)||new Date(d.date).toISOString().slice(0,10)!==d.date
+      ||typeof d.market!=='string'||!d.market.trim()||d.market.length>100)throw Error();
+    for(const [k,v] of Object.entries(d)){
+      if(v===null||['project','domain','demo','date','market','days'].includes(k))continue;
+      if(k==='da'){
+        if(!Array.isArray(v)||v.length!==13||!v.every(x=>x===null||bounded(x,100)))throw Error();
+      }else if(k==='geo'){
+        if(typeof v!=='object'||Array.isArray(v)||Object.keys(v).length>12)throw Error();
+        for(const [name,row] of Object.entries(v)){
+          if(!/^[\p{L}\d ._-]{1,40}$/u.test(name)||!Array.isArray(row)||row.length!==3||
+            !row.every(x=>bounded(x))||row[1]>row[0]||row[2]>row[0])throw Error();
+        }
+      }else if(decimal.includes(k)){
+        if(!Number.isFinite(v)||v<0||v>(['spam','propensity'].includes(k)?100:1e6))throw Error();
+      }else if(!bounded(v))throw Error();
+    }
+    for(const keys of [['clicks','impressions'],['top3','top10','top20','top100','tracked'],['inOverview','overviews','tracked'],['domains','links'],['indexed','submitted'],['referrals','sessions']]){
+      const values=keys.map(k=>d[k]).filter(v=>v!=null);
+      if(values.some((v,i)=>i&&values[i-1]>v))throw Error();
+    }
+  }
+  const fmt=new Intl.NumberFormat(lang,{maximumFractionDigits:2,useGrouping:true});
+  const n=(x,unit='')=>x==null?'—':fmt.format(x)+unit;
+  const pct=(a,b)=>a==null||!b?'—':n(100*a/b,'%');
+  function add(parent,tag,text){
+    const el=document.createElement(tag);
+    if(text!=null)el.textContent=text;
+    parent.append(el);
+    return el;
+  }
+  function cards(title,fields){
+    add(content,'h3',title);
+    const dl=add(content,'dl');
+    for(const [label,value] of fields){
+      const item=add(dl,'div');
+      add(item,'dt',label);add(item,'dd',value);
+    }
+  }
+  function show(d){
+    validate(d);
+    content.replaceChildren();
+    $('audit-error').textContent='';
+    const source=d.demo?'DEMO':t('Импорт JSON','Імпорт JSON','JSON import');
+    $('audit-source').textContent=source+' · '+d.date+' · '+n(d.days,t(' дн.',' дн.',' days'));
+    const da=d.da?.[12],base=d.da?.[0],diff=da!=null&&base!=null?da-base:null;
+    const change=diff==null?'—':(diff>0?'+':'')+n(diff)+(base?' ('+(diff>0?'+':'')+pct(diff,base)+')':'');
+    cards(t('Домен и ссылки','Домен і посилання','Domain & links'),[
+      ['Domain Authority',n(da,'/100')],[t('DA за 12 месяцев','DA за 12 місяців','12-month DA trend'),change],
+      ['Spam Score',n(d.spam,'%')],['Link propensity',n(d.propensity,'%')],
+      [t('Ссылающиеся домены','Домени-донори','Referring domains'),n(d.domains)],[t('Обратные ссылки','Зворотні посилання','Total backlinks'),n(d.links)]
+    ]);
+    if(d.da){
+      const bars=add(content,'div');
+      bars.className='audit-bars';
+      const start=new Date(d.date);
+      d.da.forEach((v,i)=>{
+        const month=new Date(Date.UTC(start.getUTCFullYear(),start.getUTCMonth()-12+i,1)).toISOString().slice(0,7);
+        const el=add(bars,'span',n(v));
+        el.title=month+' · DA '+n(v);
+        el.setAttribute('aria-label',el.title);
+        const bar=add(el,'i');
+        bar.style.height=(v==null?0:v*.58)+'px';
+      });
+    }
+    cards('Google Search Console · GA4',[
+      [t('Показы','Покази','Impressions'),n(d.impressions)],[t('Клики','Кліки','Clicks'),n(d.clicks)],
+      ['CTR',pct(d.clicks,d.impressions)],[t('Сеансы','Сеанси','Sessions'),n(d.sessions)],
+      [t('Конверсии','Конверсії','Conversions'),n(d.conversions)]
+    ]);
+    cards('SERP · '+d.market,[
+      [t('Запросы','Запити','Queries'),n(d.tracked)],...['3','10','20','100'].map(k=>['TOP '+k,n(d['top'+k])]),
+      [t('Ср. позиция','Сер. позиція','Avg. position'),n(d.average)]
+    ]);
+    const geo=Object.entries(d.geo||{});
+    const total=i=>geo.length?geo.reduce((sum,[,v])=>sum+v[i],0):null;
+    cards('GEO · '+t('Видимость в ИИ','Видимість у ШІ','AI visibility'),[
+      [t('Ответы','Відповіді','Answers'),n(total(0))],[t('С упоминанием','Зі згадкою','With mentions'),n(total(1))],
+      [t('Доля упоминаний','Частка згадок','Mention rate'),pct(total(1),total(0))],
+      [t('С цитатой','З цитатою','With citation'),n(total(2))],
+      ['GA4 · AI referral',n(d.referrals)],['AI Overviews',n(d.overviews)],
+      [t('С вашим URL','З вашим URL','With your URL'),n(d.inOverview)]
+    ]);
+    if(geo.length)cards(t('Упоминания / ответы · цитаты','Згадки / відповіді · цитати','Mentions / answers · citations'),
+      geo.map(([name,[count,mentions,quotes]])=>[name,mentions+' / '+count+' · '+quotes]));
+    cards(t('Технический аудит','Технічний аудит','Technical audit'),[
+      [t('В индексе из отправленных','В індексі з надісланих','Indexed / submitted'),n(d.indexed)+' / '+n(d.submitted)],
+      ['HTTP 404 / 410',n(d.broken)],['LCP',n(d.lcp,' s')],['INP',n(d.inp,' ms')],['CLS',n(d.cls)]
+    ]);
+    const about=add(content,'details');
+    add(about,'summary',t('Что это такое и что это даст','Що це і що це дасть','What this means and why it matters'));
+    add(about,'p',t('DA сравнивает ссылочный авторитет доменов. Рост с 24 до 30 означает шесть пунктов и 25% относительно базы. Это не фактор Google. Spam Score и Link propensity — сигналы источника, а не основания для удаления ссылок.',
+      'DA порівнює авторитет доменів. Зростання з 24 до 30 означає 6 пунктів і 25% від бази. Це не фактор Google. Spam Score і Link propensity не є підставою для видалення посилань.',
+      'DA compares domain strength. For example, 24 to 30 means six points or 25% relative growth. It is not a Google ranking factor. Spam Score and Link propensity alone do not justify removing links.'));
+    add(about,'p',t('SERP показывает охват отслеживаемых запросов. ТОП-10 включает ТОП-3. GEO показывает долю ответов с брендом в выборке. Сравнивайте одинаковые запросы и модели. Цитата и переход на сайт — разные события.',
+      'SERP показує охоплення запитів. ТОП-10 включає ТОП-3. GEO — частка відповідей із брендом у вибірці. Порівнюйте однакові запити й моделі. Цитата і перехід різняться.',
+      'SERP measures tracked search coverage. Top 10 includes top 3. GEO measures brand mentions in sampled answers. Compare the same prompts and models. Citations and visits are distinct.'));
+    const issues=[];
+    if(d.broken>0)issues.push(['P1 · HTTP 404/410 × '+n(d.broken),t('Проверьте адреса. Если страница переехала, обновите ссылки и настройте 301 на эквивалент. Повторите обход, чтобы посетители попадали на рабочие страницы.',
+      'Перевірте адреси. Якщо сторінка переїхала, оновіть посилання та налаштуйте 301 на аналог. Повторіть обхід для перевірки доступності.',
+      'Check URLs. For moved pages update links and redirect to an equivalent page. Crawl again to verify visitors can reach it.')]);
+    for(const [metric,value,limit,hint] of [
+      ['LCP',d.lcp,2.5,t('Проверьте главный баннер, сожмите изображение и уберите отложенную загрузку с первого экрана.','Перевірте банер, стисніть зображення та приберіть відкладене завантаження з першого екрана.','Check the hero image, compress it and avoid lazy loading above the fold.')],
+      ['INP',d.inp,200,t('Проверьте длинные обработчики кликов, разделите их на короткие задачи.','Перевірте довгі обробники кліків, розділіть їх.','Identify and split long click handlers.')],
+      ['CLS',d.cls,.1,t('Зарезервируйте место под изображения и баннеры.','Зарезервуйте місце під зображення й банери.','Reserve space for images and banners.')]
+    ])if(value>limit)issues.push(['P2 · '+metric+' '+n(value)+' → ≤ '+n(limit),hint+' '+t('Повторите замер на том же устройстве.','Повторіть замір на тому ж пристрої.','Measure again on the same device.')]);
+    if(issues.length){
+      add(content,'h3',t('Как исправить','Як виправити','How to fix'));
+      for(const [title,hint] of issues){
+        add(content,'strong',title);
+        add(content,'p',hint);
+      }
+    }else add(content,'p',t('По доступным проверкам HTTP и скорости ошибок не выявлено. Прочерк означает отсутствие данных.','У доступних перевірках HTTP та швидкості проблем не виявлено. Риска означає відсутність даних.','No flags in available HTTP or speed checks. Dashes mean missing data.'));
+  }
+  let revision=0;
+  const input=$('audit-file');
+  input.addEventListener('change',async()=>{
+    const file=input.files[0];
+    if(!file)return;
+    const rev=++revision;
+    try{
+      if(file.size>65536)throw Error();
+      const data=JSON.parse(await file.text());
+      if(rev===revision)show(data);
+    }catch{
+      if(rev!==revision)return;
+      content.replaceChildren();
+      $('audit-source').textContent='—';
+      $('audit-error').textContent=t('Проверьте проект, домен, дату и значения в JSON.','Перевірте проєкт, домен, дату та значення JSON.','Check project, domain, date and JSON values.');
+    }
+  });
+  $('audit-reset').onclick=()=>{revision++;input.value='';show(sample);};
+  $('audit-example').onclick=()=>{
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(sample,null,2)],{type:'application/json'}));
+    link.download='project-audit-demo.json';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  };
+  show(sample);
+})();

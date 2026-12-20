@@ -1,0 +1,26 @@
+#project-audit{--violet:#5834bc;border:1px solid #dcdbe9;border-top:4px solid var(--violet);color:#14162f;overflow-wrap:anywhere}
+#project-audit .audit-head,#project-audit .audit-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;justify-content:space-between}
+#project-audit h2{margin:0;min-width:0}
+#project-audit h3{font-size:1rem;margin:20px 0 8px}
+#audit-source{color:#55309e;background:#f1edff;padding:6px 10px;border-radius:6px;font-size:.88rem}
+#project-audit .audit-links{margin:22px 0 14px;justify-content:start}
+#project-audit a{color:var(--violet);font-weight:600}
+#project-audit dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:1px;background:#e4e5ef;padding:1px;border-radius:10px;overflow:hidden;margin:0}
+#project-audit dl div{padding:12px;background:#f8f8fd}
+#project-audit dt{font-size:.86rem;color:#50566e}
+#project-audit dd{margin:3px 0 0;font-size:1.22rem;font-weight:700;font-variant-numeric:tabular-nums}
+#project-audit summary{cursor:pointer}
+#project-audit button{background:var(--violet);margin:5px 0}
+#project-audit input{max-width:100%}
+#project-audit #audit-error{color:#a11222}
+#project-audit .audit-bars{display:flex;gap:5px;align-items:flex-end;height:85px}
+#project-audit .audit-bars span{flex:1;text-align:center;color:#53359f;font-size:.82rem}
+#project-audit .audit-bars i{display:block;background:var(--violet);border-radius:4px 4px 0 0}
+@media(max-width:600px){#project-audit dl{grid-template-columns:repeat(2,minmax(0,1fr))}#project-audit dl div{padding:9px}#project-audit dd{font-size:1.04rem}#project-audit .audit-bars{gap:2px}}
+#seo-menu{display:block;padding:14px 18px;background:#14162f;color:white;border-radius:12px;margin-bottom:16px}
+#seo-menu summary{cursor:pointer;font-weight:650}
+#seo-menu .seo-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:18px}
+#seo-menu h3{font-size:1rem;color:white;margin:20px 0 8px}
+#seo-menu a{display:block;color:#f0efff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:.94rem;overflow-wrap:anywhere}
+#seo-menu a:hover,#seo-menu a:focus-visible{background:#5934b4;text-decoration:underline}
+#seo-menu small{font-size:.72rem;color:#ded9ff}

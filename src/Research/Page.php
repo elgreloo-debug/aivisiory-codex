@@ -1,0 +1,114 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\Research;
+require_once __DIR__.'/Reports.php';
+require_once __DIR__.'/Menu.php';
+require_once __DIR__.'/Requests.php';
+
+final class Page {
+    public static function render(int $project,string $host,string $lang,array $params):void {
+        $catalog=json_decode(file_get_contents(__DIR__.'/../../config/research_services.json'),true,16,JSON_THROW_ON_ERROR);
+        $num=static function(string $key,int $default=0)use($params):int{
+            $x=$params[$key]??(string)$default;
+            if(!is_string($x)||!preg_match('/^(0|[1-9][0-9]{0,2})$/D',$x))throw new \InvalidArgumentException('INVALID_REQUEST');
+            return (int)$x;
+        };
+        $id=$num('research',44);
+        if(!isset($catalog[$id]))throw new \InvalidArgumentException('INVALID_REQUEST');
+        $s=new Reports($host,$num('market'),$num('device'),$num('term'),$num('rival'),$num('depth',10),$lang);
+        [$headers,$rows,$note]=$s->report($id);
+        $plans=Requests::plan($s,$id,$catalog);
+        $t=$s->t(...);
+        $e=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+        $base='/aivisiory/analysis-workspace?project_id='.$project.'&lang='.$lang;
+        $url=fn($n)=>$e($base.'&'.http_build_query(['research'=>$n,'market'=>$s->market,'device'=>$s->device,'term'=>$s->q,'rival'=>$s->rival,'depth'=>$s->depth]));
+        $title=$catalog[$id][$lang];
+        $select=static function($name,$label,$values,$current)use($e,$t){
+            echo '<label>',$e($t($label)),'<select name="',$e($name),'">';
+            foreach($values as $key=>$value)echo '<option value="',$key,'"',$key===$current?' selected':'','>',$e($value),'</option>';
+            echo '</select></label>';
+        };
+        $ordered=[];
+        foreach(Menu::groups($lang) as [$group,,$ids])foreach($ids as $key)$ordered[$key]=$catalog[$key][$lang];
+        $order=array_keys($ordered);
+        $at=array_search($id,$order,true);
+        [$about,$fixLabel]=Help::labels($lang);
+        $fix=Help::fix($s,$id,$rows);
+        $term=$s->ideas[$s->q]['keyword'];
+        $source=$id>=81?'Groq · '.$t('локальный расчёт без модели|локальний розрахунок без моделі|local rules without model'):'DataForSEO · '.$t('пример данных|приклад даних|sample data');
+        ?>
+<!doctype html>
+<html lang="<?=$lang?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><?=$e($title)?> · AIVisiory</title>
+<link rel="stylesheet" href="/aivisiory/assets/css/research.css">
+<script defer src="/aivisiory/assets/js/research.js"></script></head>
+<body>
+<aside><a class="brand" href="<?=$e($base)?>">AIVisiory<span>.</span></a>
+<a class="back" href="<?=$e($base)?>">← <?=$t('К проекту|До проєкту|Back to project')?></a>
+<nav aria-label="<?=$t('Сервисы|Сервіси|Services')?>">
+<?php foreach(Menu::groups($lang) as [$group,,$ids]): if(!$ids)continue;?>
+<details <?=in_array($id,$ids,true)?'open':''?>><summary><?=$e($group)?></summary>
+<?php foreach($ids as $n):?>
+<a href="<?=$url($n)?>" <?=$id===$n?'aria-current="page"':''?>><small><?=$n?></small> <?=$e($ordered[$n])?></a>
+<?php endforeach?></details><?php endforeach?></nav></aside>
+<main>
+<header><b><?=$e($host)?></b><span>DEMO · 28.11.2026</span></header>
+<h1><?=$e($title)?></h1>
+<p><?=$source?> · <?=$t('Данные вымышлены. Запросы и списания отключены.|Дані вигадані. Запити та списання вимкнено.|Synthetic data. Requests and charges disabled.')?></p>
+<details class="about"><summary><?=$e($about)?></summary><p><?=$e(Help::about($lang,$id))?></p></details>
+<form method="get" action="/aivisiory/analysis-workspace">
+<input type="hidden" name="project_id" value="<?=$project?>"><input type="hidden" name="lang" value="<?=$lang?>">
+<?php
+$select('research','Сервис|Сервіс|Service',$ordered,$id);
+if(in_array($id,[44,45,46,56,57,71,84,85,90],true))$select('term','Запрос|Запит|Keyword',array_column($s->ideas,'keyword'),$s->q);
+if(in_array($id,[49,50,51,65,66,76,77,82,83,89,90,91,92],true))$select('rival','Конкурент|Конкурент|Competitor',Sample::RIVALS,$s->rival);
+if(($id<=59&&!in_array($id,[45,54]))||in_array($id,[72,73,78,79,82,83,86,89,90,91,92]))$select('market','Город|Місто|City',['Seattle','Portland'],$s->market);
+if(($id<=51&&$id!==45)||in_array($id,[57,58,59,72,73,82,83,86,89,90,91,92]))$select('device','Устройство|Пристрій|Device',Sample::DEVICES,$s->device);
+if($id===46)$select('depth','TOP',[10=>10,20=>20,100=>100],$s->depth);
+?>
+<button><?=$t('Показать|Показати|Show')?></button>
+</form>
+<section>
+<div class="bar"><h2><?=$t('Результаты|Результати|Results')?> · <?=count($rows)?></h2>
+<button type="button" id="download" data-file="demo-<?=$id?>">↓ CSV</button></div>
+<?php if($note!==''):?><p><?=$e($note)?></p><?php endif?>
+<div class="scroll" tabindex="0" role="region" aria-label="<?=$e($title)?>">
+<table><thead><tr><?php foreach($headers as $h):?><th scope="col"><?=$e($t($h))?></th><?php endforeach?></tr></thead>
+<tbody><?php foreach($rows as $row):?><tr><?php foreach($row as $v):?><td><?=$e($v)?></td><?php endforeach?></tr><?php endforeach?></tbody></table>
+</div>
+<?php if(!$rows):?><p><?=$t('Совпадений нет|Збігів немає|No matches')?></p><?php endif?>
+</section>
+<?php if($fix!==null):?><section class="remedy"><h2><?=$e($fixLabel)?></h2><p><?=$e($fix)?></p></section><?php endif?>
+<?php if($id===85):?>
+<section><h2><?=$t('Проверка текста|Перевірка тексту|Draft check')?></h2>
+<label>H1<input id="headline" maxlength="160" value="<?=$e(ucfirst($term))?>"></label>
+<label><?=$t('Текст · подзаголовки с ##|Текст · підзаголовки з ##|Text · use ## for headings')?>
+<textarea id="draft" rows="7" maxlength="20000" data-keyword="<?=$e($term)?>">## Velo&#10;<?=$e(ucfirst($term))?></textarea></label>
+<output id="feedback" aria-live="polite"></output></section>
+<?php elseif($id===90):?>
+<section><h2><?=$t('Вопрос по проекту|Запитання про проєкт|Ask about project')?></h2>
+<div id="dialog" role="log"></div>
+<?php
+$answers=[
+    ['Позиция|Позиція|Rank',$term.' · #'.$s->ranks[$host][$s->q],46],
+    ['Спрос|Попит|Demand',$term.' · '.$s->ideas[$s->q]['search_volume'].' / '.$t('месяц|місяць|month'),56],
+    ['Конкурент|Конкурент|Competitor',$s->competitor.' · '.$term.' · #'.$s->ranks[$s->competitor][$s->q],50],
+    ['Ссылки|Посилання|Links',$host.' · '.count($s->report(60)[1]),60]
+];
+foreach($answers as [$label,$answer,$dest]):?>
+<button type="button" data-answer="<?=$e($answer)?>" data-source="<?=$url($dest)?>"><?=$t($label)?></button>
+<?php endforeach?>
+<label><?=$t('Вопрос|Питання|Question')?><input id="question" maxlength="200"></label>
+<button type="button" id="ask"><?=$t('Спросить|Запитати|Ask')?></button>
+</section>
+<?php endif?>
+<details class="about"><summary><?=$t('План API · без отправки','План API · без надсилання','API plan · not sent')?></summary>
+<?php foreach(array_count_values(array_map(static fn($plan)=>parse_url($plan['url']??$plan['endpoint'],PHP_URL_PATH),$plans)) as $path=>$count):?>
+<p><?=$e($path)?> × <?=$count?></p>
+<?php endforeach?></details>
+<footer><a href="<?=$url($order[($at+48)%49])?>">← <?=$t('Назад|Назад|Previous')?></a>
+<span><?=$at+1?> / 49</span><a href="<?=$url($order[($at+1)%49])?>"><?=$t('Далее|Далі|Next')?> →</a></footer>
+</main></body></html>
+<?php
+    }
+}

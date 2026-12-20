@@ -1,0 +1,36 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\Research;
+final class ProjectAudit {
+    public static function render(int $project,string $host,string $lang):void {
+        $t=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk'=>$uk,default=>$en};
+        $safe=htmlspecialchars($host,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+        $base='/aivisiory/analysis-workspace?project_id='.$project.'&amp;lang='.$lang;
+        ?>
+<section class="panel" id="project-audit" data-host="<?=$safe?>" data-project="<?=$project?>">
+ <div class="audit-head"><h2><?=$t('Аудит проекта','Аудит проєкту','Project audit')?> · <?=$safe?></h2>
+ <strong id="audit-source" role="status"></strong></div>
+ <p><?=$t('Демопример вымышленный. Импорт JSON виден только в этой вкладке до обновления страницы. Значения источников не проверены.',
+ 'Демоприклад вигаданий. Імпорт JSON доступний лише у цій вкладці до оновлення сторінки. Значення джерел не перевірені.',
+ 'Demo values are fictional. JSON imports stay in this tab until reload. Source values are unverified.')?></p>
+ <div id="audit-content"></div>
+ <noscript><?=$t('Для просмотра нужен JavaScript','Для перегляду потрібен JavaScript','Enable JavaScript to see metrics')?></noscript>
+ <div class="audit-links">
+ <a href="<?=$base?>&amp;research=46">SERP →</a>
+ <a href="<?=$base?>&amp;research=60"><?=$t('Обратные ссылки','Зворотні посилання','Backlinks')?> →</a>
+ <a href="<?=$base?>&amp;research=73">AI Overviews →</a>
+ <a id="research-link" href="<?=$base?>&amp;research=44"><?=$t('Все 49 сервисов','Усі 49 сервісів','All 49 services')?> · DEMO →</a>
+ </div>
+ <details><summary><?=$t('Источники и импорт JSON','Джерела та імпорт JSON','Sources & JSON import')?></summary>
+ <p><?=$t('DA и Spam Score требуют данных Moz. Link propensity берётся из выгрузки. Исследования используют отдельную демовыборку.',
+ 'DA та Spam Score потребують даних Moz. Link propensity береться з експорту. Дослідження мають окрему демовибірку.',
+ 'DA and Spam Score require Moz data. Link propensity is supplied by the source. Research uses a separate demo sample.')?></p>
+ <button type="button" id="audit-example"><?=$t('Скачать пример','Завантажити приклад','Download sample')?></button>
+ <button type="button" id="audit-reset"><?=$t('Вернуть демо','Повернути демо','Reset demo')?></button>
+ <label>JSON · 64 KiB<input type="file" accept=".json,application/json" id="audit-file"></label>
+ <p id="audit-error" role="alert"></p></details>
+</section>
+<script defer src="/aivisiory/assets/js/project-audit.js"></script>
+<?php
+    }
+}

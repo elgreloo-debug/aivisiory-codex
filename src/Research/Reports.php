@@ -1,0 +1,216 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\Research;
+require_once __DIR__.'/Sample.php';
+require_once __DIR__.'/Advice.php';
+
+final class Reports {
+    public array $ideas,$ranks=[],$clicks=[],$sites;
+    public string $competitor;
+    public function __construct(public readonly string $host,public readonly int $market,public readonly int $device,
+        public readonly int $q,public readonly int $rival,public readonly int $depth,public readonly string $lang){
+        if(!isset(Sample::TERMS[$q],Sample::RIVALS[$rival],Sample::MARKETS[$market],Sample::DEVICES[$device])
+            ||!in_array($depth,[10,20,100],true)||!in_array($lang,['en','ru','uk'],true)
+            ||in_array($host,Sample::RIVALS,true)||!filter_var($host,FILTER_VALIDATE_DOMAIN,FILTER_FLAG_HOSTNAME))
+            throw new \InvalidArgumentException('Invalid scope');
+        $this->competitor=Sample::RIVALS[$rival];
+        $this->sites=[$host,...Sample::RIVALS];
+        $this->ideas=Sample::ideas($market);
+        foreach($this->ideas as $i=>$idea){
+            $places=array_column(Sample::serp($host,$i,$market,$device,6),'position','domain');
+            foreach($this->sites as $site){
+                $pos=$this->ranks[$site][$i]=$places[$site];
+                $this->clicks[$site][$i]=self::estimate($idea['search_volume'],$pos);
+            }
+        }
+    }
+    public function t(string $s):string {
+        $parts=explode('|',$s);
+        return $parts[['ru'=>0,'uk'=>1,'en'=>2][$this->lang]]??$parts[0];
+    }
+    public static function estimate(int $volume,int $rank):int {
+        return (int)round($volume*.3/$rank);
+    }
+    public function gaps():array {
+        $g=[];
+        foreach($this->ideas as $i=>$idea){
+            if($this->ranks[$this->host][$i]>10 && $this->ranks[$this->competitor][$i]<=10)$g[$i]=$idea['search_volume'];
+        }
+        arsort($g);
+        return $g;
+    }
+    public function report(int $id):array {
+        $q=$this->q;$c=$this->competitor;$host=$this->host;$a=$this->ideas;$rows=[];$note='';
+        $term='Запрос|Запит|Keyword';$pos='Место|Місце|Rank';$date='Дата|Дата|Date';
+        $monthly='Спрос / мес.|Попит / міс.|Volume / mo';$num='Число|Кількість|Count';
+        $est='Клики ≈|Кліки ≈|Est. clicks';
+        $model='Σ round(volume × 0.30 / rank) · 9 keywords';
+        $totals=array_map('array_sum',$this->clicks);
+        if($id>=81)return Advice::build($this,$id);
+        if($id>=60 && $id<=70)return $this->links($id);
+        switch($id){
+            case 44:case 57:
+                $head=$id===44?[$date,$pos,'Δ']:[$date,...$this->sites];
+                for($day=0;$day<7;$day++){
+                    $p=array_column(Sample::serp($host,$q,$this->market,$this->device,$day),'position','domain');
+                    $d=($day+22).'.11';
+                    $rows[]=$id===44?[$d,$p[$host],$day?sprintf('%+d',$prev-$p[$host]):'—']:[$d,$p[$host],$p[$this->sites[1]],$p[$this->sites[2]]];
+                    $prev=$p[$host];
+                }
+                break;
+            case 45:
+                $head=['Город|Місто|City','Desktop','Mobile'];
+                foreach(Sample::MARKETS as $m=>$name){
+                    $row=[explode(',',$name)[0]];
+                    foreach([0,1] as $d)$row[]=array_column(Sample::serp($host,$q,$m,$d,6),'position','domain')[$host];
+                    $rows[]=$row;
+                }
+                break;
+            case 46:
+                $head=[$pos,'URL'];
+                foreach(Sample::serp($host,$q,$this->market,$this->device,6,$this->depth) as $r)$rows[]=[$r['position'],$r['url']];
+                break;
+            case 47:
+                $head=['Домен|Домен|Domain','TOP 10 ∩ TOP 10'];
+                $counts=[];
+                foreach($a as $i=>$idea){
+                    if($this->ranks[$host][$i]>10)continue;
+                    foreach(Sample::serp($host,$i,$this->market,$this->device,6,10) as $r){
+                        $site=$r['domain'];
+                        if($site!==$host)$counts[$site]=($counts[$site]??0)+1;
+                    }
+                }
+                arsort($counts);
+                foreach($counts as $site=>$count)$rows[]=[$site,$count];
+                break;
+            case 48:case 58:case 59:
+                $head=['Домен|Домен|Domain',$est,$id===59?'SOV %':($id===58?'SEO %':'TOP 10')];
+                $den=$id===59?array_sum($totals):array_sum(array_column($a,'search_volume'))*.3;
+                arsort($totals);
+                foreach($totals as $site=>$v)$rows[]=[$site,$v,$id===48?count(array_filter($this->ranks[$site],fn($p)=>$p<=10)):round(100*$v/$den,2)];
+                $note=$model.($id===59?' · Σ 3 domains':($id===58?' · 100% = TOP 1 × 9':''));
+                break;
+            case 49:
+                $head=['URL',$num,$est];$pages=[];
+                foreach($this->clicks[$c] as $i=>$v)$pages['https://'.$c.Sample::PATHS[$i]][]=$v;
+                uasort($pages,fn($x,$y)=>array_sum($y)<=>array_sum($x));
+                foreach($pages as $url=>$values)$rows[]=[$url,count($values),array_sum($values)];
+                $note=$model;
+                break;
+            case 50:case 51:
+                $head=[$term,$c,$host,$monthly];
+                foreach(($id===51?$this->gaps():$a) as $i=>$_)$rows[]=[$a[$i]['keyword'],$this->ranks[$c][$i],$this->ranks[$host][$i],$a[$i]['search_volume']];
+                break;
+            case 52:case 53:case 54:case 55:case 72:
+                $head=[$term,...match($id){52=>['Группа|Група|Group',$monthly],53=>[$monthly],54=>['KD / 100'],55=>['CPC · USD'],72=>[$est,'CPC · USD','USD ≈']}];
+                $sum=0;
+                foreach($a as $i=>$r){
+                    $v=$r['search_volume'];$price=$r['cpc_usd'];$clicks=$this->clicks[$host][$i];
+                    $cost=round($price*$clicks,2);$sum+=$cost;
+                    $rows[]=[$r['keyword'],...match($id){52=>[Sample::TERMS[$i][1],$v],53=>[$v],54=>[Sample::TERMS[$i][4]],55=>[$price],72=>[$clicks,$price,$cost]}];
+                }
+                if($id===72)$note=$model.' · Σ clicks × CPC ≈ $'.number_format($sum,2);
+                break;
+            case 56:
+                $head=[$date,$monthly,'Δ %'];$prev=null;
+                foreach($a[$q]['trend'] as $r){
+                    $v=$r['search_volume'];
+                    $rows[]=[sprintf('%04d-%02d',$r['year'],$r['month']),$v,$prev?round(($v/$prev-1)*100,1):'—'];$prev=$v;
+                }
+                break;
+            case 71:case 74:
+                $head=[$date,'URL','Материал|Матеріал|Article',$id===71?'Ссылки|Посилання|Links':'→ Velo'];
+                foreach(Sample::ARTICLES as [$url,$group,$text,$day,$links,$linked]){
+                    if($id===71?$group!==Sample::TERMS[$q][1]:!str_contains($text,'Velo'))continue;
+                    $rows[]=["$day.11",$url,$text,$id===71?$links:($linked?'✓':'×')];
+                }
+                break;
+            case 73:
+                $head=[$term,'AI Overview','Цитаты|Цитати|Citations'];
+                foreach($a as $i=>$r){
+                    $sources=match($i){1=>[$host,$c],4=>[$this->sites[1]],7=>[],default=>null};
+                    $rows[]=[$r['keyword'],$sources===null?'×':'✓',$sources?implode(', ',$sources):'—'];
+                }
+                break;
+            case 75:case 76:case 77:
+                $head=match($id){75=>['Домен|Домен|Domain','PPC · '.$term],76=>[$term,$pos],77=>[$date,'PPC','URL']};
+                $groups=[];
+                foreach(Sample::ADS as [$r,$i,$p,$text]){
+                    $groups[$r][$i]=true;
+                    if($this->rival===$r&&$id!==75)$rows[]=$id===76?[$a[$i]['keyword'],$p]:['28.11',$text,'https://'.$c.Sample::PATHS[$i]];
+                }
+                if($id===75)foreach($groups as $r=>$terms)$rows[]=[Sample::RIVALS[$r],count($terms)];
+                break;
+            case 78:case 79:
+                $grid=Sample::GRID[$this->market];
+                if($id===78){
+                    $head=[$pos,'Компания|Компанія|Business','★ / 5'];
+                    $rows=[[1,'City Gear',4.8],[$grid[4],'Velo',3.8],[5,'Bike Pro',4.1]];
+                }else{
+                    $head=['500 m','W','·','E'];
+                    foreach(['N','·','S'] as $i=>$side)$rows[]=[$side,...array_slice($grid,$i*3,3)];
+                }
+                $note='Velo · bike repair near me · '.implode(', ',Sample::CENTRES[$this->market]);
+                break;
+            case 80:
+                $head=['★','Отзыв|Відгук|Review'];$rows=Sample::REVIEWS;$values=array_column($rows,0);
+                $note='Velo · ★ '.round(array_sum($values)/count($values),1).' / 5 · ≤ 2 ★ × '.count(array_filter($values,fn($v)=>$v<=2));
+                break;
+            default:throw new \InvalidArgumentException('Unknown service');
+        }
+        return [$head,$rows,$note];
+    }
+
+    private function links(int $id):array {
+        $rows=[];$note='';$live=[];$old=[];$domains=[];$pages=[];$anchors=[];
+        foreach(Sample::LINKS as [$src,$path,$anchor,$start,$end,$http,$rel,$topic]){
+            $url='https://'.$this->host.$path;
+            $key=$src.' → '.$url;
+            if($start<=14&&$end>=14)$old[$key]=true;
+            if($start>28||$end<28)continue;
+            $live[$key]=true;
+            $domain=explode('/',$src)[0];
+            $domains[]=$domain;$anchors[]=mb_strtolower(trim($anchor));
+            $pages[$url]??=[];
+            if($rel==='follow'&&$http===200)$pages[$url][$domain]=true;
+            if($id===60)$rows[]=[$src,$url,$rel];
+            if($id===64&&preg_match('/buy cheap links/i',$anchor))$rows[]=[$src,$anchor,'follow'];
+            if($id===67&&in_array($http,[404,410],true))$rows[]=[$src,$url,$http];
+        }
+        $head=['URL →','URL','rel'];
+        switch($id){
+            case 61:
+                $head=['Δ','URL → URL'];
+                foreach(array_diff_key($live,$old) as $k=>$_)$rows[]=['+',$k];
+                foreach(array_diff_key($old,$live) as $k=>$_)$rows[]=['−',$k];
+                $note='14.11 → 28.11';
+                break;
+            case 62:case 63:
+                $head=[$id===62?'Домен|Домен|Domain':'Анкор|Анкор|Anchor','Σ','%'];
+                foreach(array_count_values($id===62?$domains:$anchors) as $name=>$n)$rows[]=[$name,$n,round(100*$n/count($live),1)];
+                break;
+            case 64:$head=['URL','Анкор|Анкор|Anchor','rel'];break;
+            case 65:case 66:
+                $head=['Домен|Домен|Domain','Тема|Тема|Topic',$this->competitor];
+                foreach(Sample::DONORS[$this->rival] as $domain=>$topic){
+                    if(in_array($domain,$domains,true)||($id===66&&!in_array($topic,array_column(Sample::TERMS,1),true)))continue;
+                    $rows[]=[$domain,$topic,'✓'];
+                }
+                break;
+            case 67:$head[2]='HTTP';break;
+            case 68:
+                $head=['14.11','28.11','Δ','Δ / 14d (%)'];
+                $delta=count($live)-count($old);
+                $rows[]=[count($old),count($live),$delta,$old?round(100*$delta/count($old),1):'—'];
+                break;
+            case 69:case 70:
+                $head=['URL','N','AIVisiory / 100'];
+                $note='N = '. $this->t('уникальные домены|унікальні домени|unique domains').' · follow + HTTP 200 · 100 × N / (N + 10)';
+                if($id===69)$pages=[$this->host=>array_replace(...array_values($pages))];
+                foreach($pages as $url=>$donors){
+                    $n=count($donors);$rows[]=[$url,$n,round(100*$n/($n+10),1)];
+                }
+        }
+        return [$head,$rows,$note];
+    }
+}
