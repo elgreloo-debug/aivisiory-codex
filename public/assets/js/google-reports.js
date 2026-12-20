@@ -34,7 +34,10 @@
   const response=await fetch(path,{signal:AbortSignal.timeout(25000),...opts});
   if(!response.ok) {
    const reason=(await response.json().catch(()=>null))?.error?.status;
-   const err=new Error('HTTP '+response.status+' '+(reason||'')+' · '+retry);
+   const advice=response.status===429||reason==='RESOURCE_EXHAUSTED'
+    ? tr('Google quota reached. Try later without reconnecting.','Достигнут лимит Google. Повторите позже, переподключаться не нужно.','Досягнуто ліміту Google. Повторіть пізніше без перепідключення.')
+    : retry;
+   const err=new Error('HTTP '+response.status+' '+(reason||'')+' · '+advice);
    err.status=response.status;
    throw err;
   }
@@ -392,6 +395,10 @@
   const connect=button(actions,tr('Connect via Google','Подключить через Google','Підключити через Google'),authorize,'');
   const switchUser=button(actions,tr('Switch account','Сменить аккаунт','Змінити акаунт'),()=>{clear();authorize();});
   const forget=button(actions,tr('Disconnect','Отключить','Відключити'),()=>save(''));
+  const permissions=add(root,'a',tr('Manage or revoke access in Google','Управление доступом и отзыв разрешений в Google','Керування доступом і відкликання дозволів у Google'));
+  permissions.href='https://myaccount.google.com/connections';
+  permissions.target='_blank';
+  permissions.rel='noopener noreferrer';
   const chooser=add(root,'select');
   const placeholder=ga?tr('Choose GA4 property','Выбрать ресурс GA4','Вибрати ресурс GA4'):tr('Choose GSC site','Выбрать сайт GSC','Вибрати сайт GSC');
   chooser.setAttribute('aria-label',placeholder);
@@ -478,7 +485,7 @@
    connect.hidden=!!token;
    switchUser.hidden=!token;
    chooser.hidden=!token||!chooser.options.length;
-   forget.hidden=!token&&!saved;
+   permissions.hidden=forget.hidden=!token&&!saved;
    periods.hidden=!key;
    for(const [i,b] of [...periods.children].entries()) b.setAttribute('aria-pressed',String(days===periodsAvailable[i]));
   }
@@ -516,11 +523,23 @@
     }).requestAccessToken();
    } catch {failed();}
   }
-  const send=(path,body)=>request(path,{
-   method:body?'POST':'GET',credentials:'omit',redirect:'error',
-   headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},
-   body:JSON.stringify(body)
-  });
+  async function send(path,body) {
+   const active=generation;
+   try {
+    return await request(path,{
+     method:body?'POST':'GET',credentials:'omit',redirect:'error',
+     headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},
+     body:JSON.stringify(body)
+    });
+   } catch(e) {
+    // Revocation can surface first on a page, breakdown, or basic metrics request.
+    if(e.status===401 && active===generation) {
+     clear();
+     status.textContent=failure(e);
+    }
+    throw e;
+   }
+  }
   async function api(path,body) {
    const active=generation;
    try {return await send(path,body);}
@@ -627,7 +646,6 @@
     details(output,ga,path,body,api,()=>version===sequence,values,result.metadata);
    } catch(e) {
     if(version!==sequence) return;
-    if(e.status===401) clear();
     status.textContent=failure(e);
    }
   }

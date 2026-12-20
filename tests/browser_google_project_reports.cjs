@@ -53,6 +53,7 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
     if(body.metrics.length===10){status=400;json={error:{status:'INVALID_ARGUMENT'}};}
     else json={rows:[{metricValues:metrics.slice(0,2)}]};
    } else if(mode==='empty') json={};
+   else if(mode==='429') {status=429;json={error:{status:'RESOURCE_EXHAUSTED'}};}
    else if(mode==='403'||mode==='401') {status=Number(mode);json={error:{status:'DENIED'}};}
    else {
     json={rows:ga?[{metricValues:metrics}]:[{clicks:mode==='slow'?999:17,impressions:42,ctr:0.4,position:2}]};
@@ -136,6 +137,17 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  assert.equal(calls.at(-1).body.dateRanges[0].startDate,'90daysAgo');
  assert.equal(await p.locator('dl').count(),2);
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ for(const s of ['ga4','gsc']){
+  const other=s==='ga4'?'gsc':'ga4';
+  assert.equal(await p.locator('#'+s+' > a').getAttribute('href'),'https://myaccount.google.com/connections');
+  mode='429';const before=calls.length;
+  await period(s,28);
+  await p.locator('#'+s+' [role=status]').filter({hasText:/HTTP 429.*лимит Google/}).waitFor();
+  assert.equal(calls.length,before+1);
+  assert.equal(await p.locator('#'+s+' dl').count(),0);
+  assert.equal(await p.locator('#'+other+' dl').count(),1);
+  mode='ok';await period(s,90);await p.locator('#'+s+' dl').waitFor();
+ }
  mode='empty';await period('gsc',28);await p.getByText(/Попробуйте 90/).waitFor();
  mode='403';await period('gsc',90);await p.getByText(/HTTP 403/).waitFor();
  assert.equal(await p.locator('#ga4 dl').count(),1);
