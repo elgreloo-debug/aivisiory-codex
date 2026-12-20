@@ -73,6 +73,8 @@ const base='http://'+DASHBOARD_ADDRESS;
      }
      const visible=compact(await p.innerText('#service-content'));
      const expected=service==='page_seo'?{
+       B21:after,B32:after,B28:after?true:null,B29:after?2:0,J09:after?[]:['x2 fit'],J12:after?[1,1]:[0,1],
+       B07:after?'transactional':'informational',J01:!after,J02:false,J03:after,J04:false,J05:after,
        P04:after?100:50,B08:after,P06:after?[]:['x2 fit'],P08:!after,P11:!after,P13:after?[]:['battery']
      }:source?{O14:true,O17:true,...(service==='ga4'?{P14:after?5:-5,O02:200}:{O01:true,K09:after?4:-1})}:{O15:true,O16:0,...({
       ga4:{O18:after?20:0,H20:after?10:0,H26:after?10:0,P03:after?10:0},

@@ -19,6 +19,16 @@ function contentReviewCase(bool $after=false):array
             ['url'=>'https://example.org/c','links'=>[],'topic'=>'battery','hub'=>false]
         ]]
     ];
+    $html=str_replace('</main>',($after?'<h1>X2</h1><h2>Cell</h2><p>X2 battery life 12.5 hours.</p>':'<h2>X20</h2>').'</main>',$html);
+    $content_review['intent']=['query'=>$after?'buy X2 near me':'how to use X2','language'=>'en'];
+    $content_review['structure']=true;
+    $content_review['entities']=['X2','Cell','CELL'];
+    $content_review['answer']=['model'=>'X2','subject'=>'battery life','unit'=>'hours'];
+    $content_review['topic_map']=$content_review['comparison'];
+    if($after){
+        $content_review['graph']['pages'][0]['links']=['https://example.org/b','https://example.org/c'];
+        $content_review['graph']['pages'][2]['links']=[$url];
+    }
     return compact('url','html')+['http_evidence'=>['status'=>200,'observed_at'=>'2026-01-01T00:00:00Z','headers'=>[]],
         'page_capture'=>compact('url','content_review')];
 }

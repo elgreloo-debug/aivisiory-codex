@@ -71,6 +71,12 @@ final class PageCapture {
    $assets['H11']=CaptureSignals::navigation($xp,$base);
   }
   $review=isset($focus['content_review'])?HtmlTextEvidence::fromDocument($doc):null;
+  if(isset($focus['content_review']['structure'])){
+   $review['headings']=[0,0];
+   foreach($xp->query('//body//h1 | //body//h2') as $heading){
+    if(HtmlTextEvidence::visibleHeading($heading))++$review['headings'][$heading->tagName==='h1'?0:1];
+   }
+  }
   $h=[];$links=[];
   foreach($xp->query('//body//h1') as $el)$h[]=self::text($el->textContent);
   foreach($xp->query('//body//a[@href]') as $el){
