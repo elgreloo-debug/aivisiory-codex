@@ -11,6 +11,10 @@ foreach(require __DIR__.'/runtime_requirements.php' as $id=>$ok){
 foreach(['DISPOSABLE_DB','GROQ_TEST_MODE','LARGE_DATASET_ENABLED'] as $flag){
  $add(strtolower($flag).'_disabled',getenv('AIVISIORY_'.$flag)!=='YES','Test mode must be disabled');
 }
+// A web deployment must not inherit tokens or purchase approval from the isolated CLI worker.
+foreach (['DATAFORSEO_CREDENTIALS_FILE','DATAFORSEO_APPROVED_SHA256','AIVISIORY_SANDBOX_SUMMARY'] as $flag) {
+    $add(strtolower($flag).'_absent', (string)getenv($flag)==='', 'Server process isolation');
+}
 $production=getenv('AIVISIORY_ENV')==='production';$add('production_environment',$production,'Configuration only, does not verify web server');
 $rate=(string)(getenv('AIVISIORY_RATE_SECRET')?:'');$add('rate_secret',strlen($rate)>=32,'Presence/length only; value is never printed');
 foreach(['MAIL','PLATFORM'] as $purpose){$key=(string)(getenv('AIVISIORY_'.$purpose.'_ENCRYPTION_KEY')?:'');$add(strtolower($purpose).'_encryption_key',preg_match('/^[a-f0-9]{64}$/iD',$key)===1,'Expected64hex secret; value is never printed');}

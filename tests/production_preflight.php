@@ -10,12 +10,15 @@ $probe=static function(array $overrides,?string $blocked,bool $pilot=false)use($
  $proc=proc_open($command,[1=>['pipe','w'],2=>['redirect',1]],$pipes,null,$overrides+$env);
  $output=stream_get_contents($pipes[1]);fclose($pipes[1]);
  if(proc_close($proc)!==($blocked===null?0:2))throw new RuntimeException('exit status '.$blocked);
- foreach($env as $value)if(strlen($value)===64&&str_contains($output,$value))throw new RuntimeException('secret disclosure');
+ foreach($overrides+$env as $value)if(strlen($value)===64&&str_contains($output,$value))throw new RuntimeException('secret disclosure');
  $result=json_decode($output,true,512,JSON_THROW_ON_ERROR);
  $checks=array_column($result['checks'],'status','id');
  if($result['production_ready']!==false||$checks['database_connection']!=='SKIP'||($blocked!==null&&$checks[$blocked]!=='BLOCKED'))throw new RuntimeException('incorrect gate '.$blocked);
 };
 $probe([],null);
+foreach (['DATAFORSEO_CREDENTIALS_FILE','DATAFORSEO_APPROVED_SHA256','AIVISIORY_SANDBOX_SUMMARY'] as $flag) {
+    $probe([$flag=>bin2hex(random_bytes(32))],strtolower($flag).'_absent');
+}
 foreach(['DISPOSABLE_DB','GROQ_TEST_MODE','LARGE_DATASET_ENABLED'] as $flag)$probe(['AIVISIORY_'.$flag=>'YES'],strtolower($flag).'_disabled');
 $probe(['AIVISIORY_ALLOW_LOCAL_MAIL'=>'YES'],'local_mail_export_disabled');
 $probe(['AIVISIORY_PUBLIC_URL'=>'http://example.org/aivisiory'],'https_public_url');
