@@ -1,0 +1,66 @@
+name: History presentation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: local_only_test
+          MYSQL_DATABASE: aivisiory_integration_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -plocal_only_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, mbstring, dom, curl
+      - name: Verify history and grouped exports
+        env:
+          AIVISIORY_ENV: test
+          AIVISIORY_DISPOSABLE_DB: 'YES'
+          AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
+          AIVISIORY_DB_USER: root
+          AIVISIORY_DB_PASSWORD: local_only_test
+        run: |
+          set -eu
+          php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
+          command -v pdftotext || sudo apt-get install -y poppler-utils
+          php -d zend.assertions=1 -d assert.exception=1 tests/dataset_comparison_20261105.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/comparison_source_context_20261110.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/comparison_calendar_20261122.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/report_comparison_v514.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/report_comparison_reason_text_v522.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/comparison_display_labels_20261115.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/decline_comparison_semantics_20261117.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/decline_content_comparison_20261115.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/integration/dataset_comparison_20261105.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/history_matrix.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/history_group_options.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/comparison_currency_display.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/comparison_windows.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/comparison_contract.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/comparison_checks.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/page_factors.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/source_factors.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/content_review.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/review_definitions.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/observation_review.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/address_factors.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/factor_specifications.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/schema_value_reports.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/schema_value_boundaries.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/native_import_matrix.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/import_column_orders.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/pdf_release_check.php

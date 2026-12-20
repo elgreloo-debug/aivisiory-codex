@@ -4,9 +4,16 @@ namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/DatasetComparisonText.php';
 /** Translate display text only. Persisted status codes and report evidence stay immutable. */
 final class ComparisonPresentation {
+ private static function metric(array $row,string $lang):string{
+  $key=(string)($row['metric']??'—');
+  // Grouped reports prefix the localized metric with JSON containing literal URLs and queries.
+  // Dot splitting is only for ordinary metric paths, never a dimension value.
+  if(str_starts_with($key,'{')) return $key;
+  return MetricText::name($key,MetricText::labels($lang));
+ }
  public static function measurement(array $row,string $lang):string{
   $labels=MetricText::labels($lang);
-  $metric=MetricText::name((string)($row['metric']??'—'),$labels);
+  $metric=self::metric($row,$lang);
   $unit=(string)($row['unit']??'');
   $displayUnit=$labels[$unit]??$unit;
   if($unit==='minor_currency_units'){
@@ -25,7 +32,7 @@ final class ComparisonPresentation {
    .' '.$displayUnit.' · '.$source.' · '.self::change((string)($row['change']??''),$lang);
  }
  public static function missing(array $row,string $lang):string{
-  $metric=MetricText::name((string)($row['metric']??'—'),MetricText::labels($lang));
+  $metric=self::metric($row,$lang);
   return $metric.': '.ReportComparison::reasonText((string)($row['reason']??'NOT_MEASURED'),$lang);
  }
  public static function state(string $code,string $lang):string{return DatasetComparisonText::get($lang)['states'][$code]??$code;}

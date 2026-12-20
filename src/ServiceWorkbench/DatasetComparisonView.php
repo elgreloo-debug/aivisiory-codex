@@ -12,7 +12,17 @@ final class DatasetComparisonView {
    'ua','uk'=>['query'=>'Запит','url'=>'URL','device'=>'Пристрій','country'=>'Країна','channel'=>'Канал'],
    default=>['query'=>'Query','url'=>'URL','device'=>'Device','country'=>'Country','channel'=>'Channel'],
   };
-  $groups=['query'=>'GSC','url'=>'','device'=>'GSC','country'=>'GSC','channel'=>'GA4','query,url,device,country'=>'GSC','url,channel'=>'GA4'];
+  // One URL option works for both providers. Keep the original default.
+  $groups=['query'=>'GSC','url'=>'','device'=>'GSC','country'=>'GSC','channel'=>'GA4'];
+  $keys=['query','url','device','country'];
+  for($size=2;$size<=4;++$size) {
+   for($mask=1;$mask<16;++$mask) {
+    $fields=[];
+    foreach($keys as $bit=>$field) if($mask & (1<<$bit)) $fields[]=$field;
+    if(count($fields)===$size) $groups[implode(',',$fields)]='GSC';
+   }
+  }
+  $groups['url,channel']='GA4';
   $out.='<label>'.$e($t['dimensions']).'<select name="group_by">';
   foreach($groups as $group=>$source){
    $label=implode(' + ',array_map(static fn(string $field):string=>$dimensions[$field],explode(',',$group)));
