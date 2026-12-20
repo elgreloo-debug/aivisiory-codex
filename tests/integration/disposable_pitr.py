@@ -55,6 +55,8 @@ def sql(sock, statement):
 
 def environment(sock):
     env = {k: v for k, v in os.environ.items() if not k.startswith('AIVISIORY_')}
+    env.pop('DATAFORSEO_CREDENTIALS_FILE', None)
+    env.pop('DATAFORSEO_APPROVED_SHA256', None)
     env.update(AIVISIORY_ENV='test', AIVISIORY_DISPOSABLE_DB='YES',
                AIVISIORY_DSN=f'mysql:unix_socket={sock};dbname={DB};charset=utf8mb4',
                AIVISIORY_DB_USER='root', AIVISIORY_DB_PASSWORD='')
@@ -63,6 +65,31 @@ def environment(sock):
 
 def php(sock, *args):
     return sp.check_output(['php', *args], env=environment(sock), text=True).strip()
+
+
+def probe_workspace(sock, root, tenant, user, project, expected):
+    # Only synthetic sessions, in a private path wiped together with the two databases.
+    session_path = root / 'sessions'
+    session_path.mkdir(mode=0o700, exist_ok=True)
+    page = php(sock, '-d', 'session.save_path=' + str(session_path), '-r', r"""
+        require 'src/Db.php';
+        $db=AIVisiory\Infrastructure\Db::connect();
+        $q=$db->prepare('SELECT credentials_version FROM users WHERE id=?');
+        $q->execute([$argv[2]]);
+        session_start();
+        $_SESSION=['authenticated_at'=>time(),'last_seen_at'=>time(),'tenant_id'=>(int)$argv[1],
+            'user_id'=>(int)$argv[2],'credentials_version'=>(int)$q->fetchColumn()];
+        $_COOKIE[session_name()]=session_id();
+        session_write_close();
+        $_SERVER['REQUEST_METHOD']='GET';
+        $_GET=['project_id'=>$argv[3],'research'=>'46','lang'=>'en'];
+        register_shutdown_function(static function(){echo ' HTTP:'.(http_response_code()?:200);});
+        require 'public/analysis_workspace.php';
+    """, str(tenant), str(user), str(project))
+    if expected is None:
+        check(page.endswith('HTTP:403') and '<main>' not in page, 'revoked workspace access')
+    else:
+        check(page.endswith('HTTP:200') and f'<b>{expected}</b>' in page and '<main>' in page, 'workspace failover')
 
 
 def run(root):
@@ -88,6 +115,10 @@ def run(root):
             echo json_encode([$f->tenant,$f->user,$f->other,...$f->projects]);
         """)
         tenant, owner, reader, project, second = json.loads(ids)
+        probe_workspace(orig, root, tenant, owner, project, 'large.example')
+        digests = f'SELECT session_id,sequence_no,HEX(payload_sha256) FROM {DB}.service_import_chunks ORDER BY session_id,sequence_no'
+        original_chunks = sql(orig, digests)
+        check(len(original_chunks.splitlines()) == 2, 'missing import chunks')
         dump = sp.check_output(client(orig, 'mysqldump') +
             ['--single-transaction', '--hex-blob', '--set-gtid-purged=OFF', '--databases', DB])
         # No concurrent writers. Use transaction boundaries, not second-resolution timestamps.
@@ -102,28 +133,33 @@ def run(root):
                 'platform_2fa'=>true,'platform_authenticated_at'=>time()];
             AIVisiory\\DataLifecycle\\LegalHold::set($db,$actor,'PROJECT',(int)$argv[1],'LEGAL_REQUEST');
         """, str(project))
+        sql(orig, 'FLUSH BINARY LOGS')
         sql(orig, f"""USE {DB}; START TRANSACTION;
             UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP()
               WHERE tenant_id={tenant} AND project_id={project} AND user_id={reader};
             UPDATE projects SET hostname='checkpoint.example' WHERE id={project}; COMMIT;""")
         end_log, stop = sql(orig, 'SHOW MASTER STATUS').split()[:2]
-        check(log == end_log and int(start) < int(stop), 'invalid log positions')
+        checkpoint = time.monotonic()
+        check(log != end_log and int(start)>4 and int(stop)>4, 'expected rotated log')
+        check(int(end_log.rsplit('.', 1)[1]) == int(log.rsplit('.', 1)[1])+1, 'missing journal segment')
         sql(orig, f"UPDATE {DB}.projects SET hostname='too-late.example' WHERE id={project}")
         sql(orig, 'FLUSH BINARY LOGS')
-        journal = (source / log).read_bytes()
-        check(len(journal) > int(stop), 'missing negative control')
+        journals = []
+        for name in (log, end_log):
+            archive = root / name
+            archive.write_bytes((source / name).read_bytes())
+            journals.append(str(archive))
+        check(archive.stat().st_size > int(stop), 'missing negative control')
         identity = sql(orig, 'SELECT @@server_uuid')
+        started = time.monotonic()
     # No original server is available during recovery.
     with server(root / 'replacement', 102) as replica:
         check(identity != sql(replica, 'SELECT @@server_uuid'), 'server reused')
-        started = time.monotonic()
         sp.run(client(replica), input=dump, check=True)
         query = f'SELECT hostname FROM {DB}.projects WHERE id={project}'
         check(sql(replica, query) == 'large.example', 'base snapshot differs')
-        archive = root / 'journal.bin'
-        archive.write_bytes(journal)
         replay = sp.check_output(['mysqlbinlog', '--no-defaults', '--verify-binlog-checksum',
-             '--start-position='+start, '--stop-position='+stop, str(archive)])
+             '--start-position='+start, '--stop-position='+stop, *journals])
         sp.run(client(replica), input=replay, check=True)
         check(sql(replica, query) == 'checkpoint.example', 'checkpoint lost or exceeded')
         result = php(replica, '-r', """
@@ -135,7 +171,15 @@ def run(root):
             echo json_encode([$can($u,$p),$can($r,$p),$can($r,$q),$held($p),$held($q)]);
         """, ids)
         check(json.loads(result) == [True, False, True, True, False], 'ACL or retention mismatch')
+        check(sql(replica, digests) == original_chunks, 'import digest mismatch')
+        probe_workspace(replica, root, tenant, owner, project, 'checkpoint.example')
+        probe_workspace(replica, root, tenant, reader, project, None)
+        probe_workspace(replica, root, tenant, reader, second, 'second.example')
         elapsed = time.monotonic()-started
+        check(elapsed < 4*3600, 'local RTO exceeded')
+        check(started-checkpoint < 24*3600, 'local checkpoint age exceeded')
+        sql(replica, f"USE {DB}; UPDATE projects SET hostname='writable.example' WHERE id={second}")
+        probe_workspace(replica, root, tenant, reader, second, 'writable.example')
         # These retention commands act on the recovered disposable schema only.
         def preview():
             return json.loads(php(replica, '-r', r'''
@@ -159,7 +203,8 @@ def run(root):
         check(sql(replica, f"SELECT subject_id FROM {DB}.data_deletion_events WHERE action='IMPORT_EXPIRED'")
               == str(second), 'audit subject or duplicate')
         print(json.dumps(dict(status='PASS', scope='isolated local MySQL checkpoint',
-             recovery_seconds=round(elapsed, 3), retention_replay=True, snapshot_bytes=len(dump),
+             workspace_switched=True, import_digests=2, journal_segments=2, writable=True,
+             checkpoint_age_seconds=round(started-checkpoint,3), recovery_seconds=round(elapsed, 3), retention_replay=True, snapshot_bytes=len(dump),
              start=int(start), stop=int(stop), source_offline=True, network=False)))
 
 
