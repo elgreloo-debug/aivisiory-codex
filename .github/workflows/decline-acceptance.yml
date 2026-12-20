@@ -31,6 +31,7 @@ jobs:
         run: |
           set -e
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/001_foundation.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/049_project_archive.sql
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/028_service_runs.sql
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/029_offline_analysis_jobs.sql
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/030_offline_analysis_job_results.sql

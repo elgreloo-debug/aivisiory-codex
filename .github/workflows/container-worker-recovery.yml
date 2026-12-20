@@ -32,7 +32,7 @@ jobs:
       - name: Prepare isolated wallet and worker schema
         run: |
           set -euo pipefail
-          for migration in 001_foundation 028_service_runs 029_offline_analysis_jobs 030_offline_analysis_job_results 031_offline_analysis_job_inputs 046_large_job_inputs 005_wallet_ledger 041_wallet_topups 013_seo_jobs 055_groq_execution_jobs 032_offline_job_billing_links; do
+          for migration in 001_foundation 049_project_archive 028_service_runs 029_offline_analysis_jobs 030_offline_analysis_job_results 031_offline_analysis_job_inputs 046_large_job_inputs 005_wallet_ledger 041_wallet_topups 013_seo_jobs 055_groq_execution_jobs 032_offline_job_billing_links; do
             mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < "sql/${migration}.sql"
           done
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test -e "CREATE TABLE large_datasets(id BIGINT PRIMARY KEY,project_id BIGINT); CREATE TABLE data_legal_holds(id BIGINT PRIMARY KEY,tenant_id BIGINT); CREATE TABLE data_deletion_events(id BIGINT PRIMARY KEY,tenant_id BIGINT);"
