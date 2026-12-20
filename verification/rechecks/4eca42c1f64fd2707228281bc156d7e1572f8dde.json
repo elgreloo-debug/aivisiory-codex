@@ -1,0 +1,440 @@
+{
+    "target": "4eca42c1f64fd2707228281bc156d7e1572f8dde",
+    "affected": {
+        "factor": 33,
+        "service": 1,
+        "gates": 140
+    },
+    "changed_sources": {
+        ".github/workflows/offline-audit-regression.yml": 34
+    },
+    "objects_by_source": {
+        ".github/workflows/offline-audit-regression.yml": [
+            "factor/B26",
+            "factor/C01",
+            "factor/C02",
+            "factor/C03",
+            "factor/C04",
+            "factor/C05",
+            "factor/C06",
+            "factor/E12",
+            "factor/F01",
+            "factor/F02",
+            "factor/F05",
+            "factor/G20",
+            "factor/G21",
+            "factor/H25",
+            "factor/H27",
+            "factor/H31",
+            "factor/I01",
+            "factor/J15",
+            "factor/J18",
+            "factor/K01",
+            "factor/K02",
+            "factor/K03",
+            "factor/K04",
+            "factor/K05",
+            "factor/K06",
+            "factor/K07",
+            "factor/K08",
+            "factor/O11",
+            "factor/O13",
+            "factor/P01",
+            "factor/P02",
+            "factor/P05",
+            "factor/P07",
+            "service/decline_detection"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex technical recheck, workflow dependency only",
+    "jobs": {
+        "verification/decline-contract-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "complete_specification",
+                    "persistence_and_access"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/offline-audit-regression.yml": 50620296646
+            },
+            "results": {
+                "positive": "Authenticated report history and tenant isolation",
+                "negative": "Cross-tenant reads refused",
+                "integration": "Offline regression with PHP, isolated MySQL and Chrome. The only changed registered dependency adds Apache and package checks. Original evidence and its limitations retained. No live providers or manual certification."
+            },
+            "sources": []
+        },
+        "verification/decline-inputs-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "all_branch_oracles",
+                    "invalid_empty_boundary"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/offline-audit-regression.yml": 50620296646
+            },
+            "results": {
+                "positive": "365 points preserved after CSV or JSON input",
+                "negative": "366 points, malformed UTF-8 and stale editor inputs rejected",
+                "integration": "Offline regression with PHP, isolated MySQL and Chrome. The only changed registered dependency adds Apache and package checks. Original evidence and its limitations retained. No live providers or manual certification."
+            },
+            "sources": []
+        },
+        "verification/decline-pdf-20261218/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/offline-audit-regression.yml": 50620296646,
+                ".github/workflows/decline-pdf.yml": 50620373190
+            },
+            "results": {
+                "positive": "Localized PDF output and reading order",
+                "negative": "Precision and budget cases",
+                "integration": "Offline regression with PHP, isolated MySQL and Chrome. The only changed registered dependency adds Apache and package checks. Original evidence and its limitations retained. No live providers or manual certification."
+            },
+            "sources": []
+        },
+        "verification/decline-recovery-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/offline-audit-regression.yml": 50620296646,
+                ".github/workflows/decline-recovery.yml": 50620376147
+            },
+            "results": {
+                "positive": "Saved recommendations on repeated runs",
+                "negative": "Limits, contention and worker recovery",
+                "integration": "Offline regression with PHP, isolated MySQL and Chrome. The only changed registered dependency adds Apache and package checks. Original evidence and its limitations retained. No live providers or manual certification."
+            },
+            "sources": []
+        },
+        "verification/ga4-20261217/acceptance.md": {
+            "coverage": {
+                "factor/H25": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/H27": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/H31": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/O11": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/O13": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/offline-audit-regression.yml": 50620296646,
+                ".github/workflows/service-rules.yml": 50620370233
+            },
+            "results": {
+                "positive": "GA4 import scope, signed profiles and row boundaries",
+                "negative": "11 invalid inputs and an empty dataset",
+                "integration": "Offline regression with PHP, isolated MySQL and Chrome. The only changed registered dependency adds Apache and package checks. Original evidence and its limitations retained. No live providers or manual certification."
+            },
+            "sources": []
+        },
+        "verification/growth-20261217/acceptance.json": {
+            "coverage": {
+                "factor/C01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H25": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H27": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H31": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K07": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/offline-audit-regression.yml": 50620296646,
+                ".github/workflows/service-rules.yml": 50620370233,
+                ".github/workflows/dashboard-metrics.yml": 50620302414
+            },
+            "results": {
+                "positive": "Imported factor cases and Chrome regression",
+                "negative": "Missing observations, invalid inputs and stale selection",
+                "integration": "Offline regression with PHP, isolated MySQL and Chrome. The only changed registered dependency adds Apache and package checks. Original evidence and its limitations retained. No live providers or manual certification."
+            },
+            "sources": []
+        },
+        "verification/gsc-20261217/acceptance.md": {
+            "coverage": {
+                "factor/K01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K06": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K07": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K08": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/offline-audit-regression.yml": 50620296646,
+                ".github/workflows/service-rules.yml": 50620370233
+            },
+            "results": {
+                "positive": "79 GSC checks against imported examples",
+                "negative": "Input boundaries and missing query evidence",
+                "integration": "Offline regression with PHP, isolated MySQL and Chrome. The only changed registered dependency adds Apache and package checks. Original evidence and its limitations retained. No live providers or manual certification."
+            },
+            "sources": []
+        },
+        "verification/p05-20261217/acceptance.json": {
+            "coverage": {
+                "factor/B26": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G20": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G21": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/I01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J18": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/offline-audit-regression.yml": 50620296646,
+                ".github/workflows/decline-recovery.yml": 50620376147,
+                ".github/workflows/decline-pdf.yml": 50620373190
+            },
+            "results": {
+                "positive": "Daily series, precision, recommendations and repeat analysis",
+                "negative": "Oversized series, quality suppression and invalid import origins",
+                "integration": "Offline regression with PHP, isolated MySQL and Chrome. The only changed registered dependency adds Apache and package checks. Original evidence and its limitations retained. No live providers or manual certification."
+            },
+            "sources": []
+        },
+        "verification/pagespeed-20261217/acceptance.md": {
+            "coverage": {
+                "factor/C01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C06": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/offline-audit-regression.yml": 50620296646,
+                ".github/workflows/service-rules.yml": 50620370233
+            },
+            "results": {
+                "positive": "183 PageSpeed checks and MySQL import",
+                "negative": "Malformed evidence and source boundaries",
+                "integration": "Offline regression with PHP, isolated MySQL and Chrome. The only changed registered dependency adds Apache and package checks. Original evidence and its limitations retained. No live providers or manual certification."
+            },
+            "sources": []
+        }
+    }
+}

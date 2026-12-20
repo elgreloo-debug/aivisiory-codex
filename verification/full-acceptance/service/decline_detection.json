@@ -1,13 +1,14 @@
 {
     "object": "service/decline_detection",
-    "sha": "2e71f72b22a1706a4503d49c5bdd7c2847b47385",
-    "reviewer": "Codex technical review of affected sources and targeted regression tests",
+    "sha": "4eca42c1f64fd2707228281bc156d7e1572f8dde",
+    "reviewer": "Codex technical recheck, workflow dependency only",
     "ci": {
-        "sha": "2e71f72b22a1706a4503d49c5bdd7c2847b47385",
+        "sha": "4eca42c1f64fd2707228281bc156d7e1572f8dde",
         "status": "PASS",
-        "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json"
+        "evidence": "verification/rechecks/4eca42c1f64fd2707228281bc156d7e1572f8dde.json"
     },
     "sources": {
+        ".github/workflows/offline-audit-regression.yml": "91b86d9a91bc0d4474c378df7a25cc68d5aeee3c2ac790a761f3936c2adbf918",
         "public/analysis_workspace.php": "00574caaf477d2333bd820d7e80dc71a699b9177e72b6761fa2a2b22fa4529f5",
         "src/Services/OfflineServiceGateway.php": "7fd3fe5c00ed2ec1ca3d1abf7c23dded390172350d5e336e0f04bdc0ebbf83fc",
         "tests/decline_source_fixture.py": "3f595705510187c51a279d2da70ceab604f28f2c6823c30a6988856977383056",
@@ -15,7 +16,6 @@
         ".github/workflows/decline-pdf.yml": "8ba58d4e3841ba3cfda6f9227c72ab68a465d182cd08a2e88b31bb311a52f7b4",
         ".github/workflows/decline-recovery.yml": "3ed926e4334a230e8c342f71c972bfe2bfb821126c27b66c610d973d0b78d9ee",
         ".github/workflows/decline-source-ui.yml": "2945bcc2e3302bb7f149daa8fc4507ec57ad57ffb4d63fd4ee5da59715914285",
-        ".github/workflows/offline-audit-regression.yml": "ffc7f0e73725790878d7d919566072c74f15a1a4c0191700feaae75f1fb674e3",
         "config/decline_branch_inventory_20261117.json": "ed0151532096e0fbac00bd5b42f0d95a8fec2fe459b612e42a89413bf24dba2d",
         "config/decline_guard_class_inventory_20261117.json": "338ed8869f73779eacc1cc675a54118fa55c25b82a510af6b768ffdf8628fddf",
         "config/service_input_modes_20261106.json": "f8646eca18d14b43b8e78dfe455e56067d75077b2c02e286102272aa99d7b1d1",
@@ -212,47 +212,48 @@
         "verification/signals-20261219/review.json": "236e683224378a209ace167f22916b519bbabc0954d5331018c7889844cea025",
         "verification/formsgeo-20261219/review.json": "0854fbfbc68470c6f81849fbdd0ff61a744ebf72b0e9b2c79284dbf7192ce9f8",
         "verification/access-20261219/review.json": "d09823f248ab03a14c5ba2b4fceec14255f4484d042528bcb89fa899262a246e",
-        "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json": "d8fc169b92b3ce42d530426fde1971af81d768a6e9ee66b58031904c7df91037"
+        "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json": "d8fc169b92b3ce42d530426fde1971af81d768a6e9ee66b58031904c7df91037",
+        "verification/rechecks/4eca42c1f64fd2707228281bc156d7e1572f8dde.json": "e7a5f4153eff8631763a04f7de00c4861447e5a409e7ba63048da89eb923ff8a"
     },
     "gates": {
         "all_branch_oracles": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json",
+            "evidence": "verification/rechecks/4eca42c1f64fd2707228281bc156d7e1572f8dde.json",
             "recheck_group": "verification/decline-inputs-20261217/review.json"
         },
         "invalid_empty_boundary": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json",
+            "evidence": "verification/rechecks/4eca42c1f64fd2707228281bc156d7e1572f8dde.json",
             "recheck_group": "verification/decline-inputs-20261217/review.json"
         },
         "complete_specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json",
+            "evidence": "verification/rechecks/4eca42c1f64fd2707228281bc156d7e1572f8dde.json",
             "recheck_group": "verification/decline-contract-20261217/review.json"
         },
         "persistence_and_access": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json",
+            "evidence": "verification/rechecks/4eca42c1f64fd2707228281bc156d7e1572f8dde.json",
             "recheck_group": "verification/decline-contract-20261217/review.json"
         },
         "row_size_time_limits": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json",
+            "evidence": "verification/rechecks/4eca42c1f64fd2707228281bc156d7e1572f8dde.json",
             "recheck_group": "verification/decline-recovery-20261217/review.json"
         },
         "repeat_cancel_retry": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json",
+            "evidence": "verification/rechecks/4eca42c1f64fd2707228281bc156d7e1572f8dde.json",
             "recheck_group": "verification/decline-recovery-20261217/review.json"
         },
         "recommendation_chain": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json",
+            "evidence": "verification/rechecks/4eca42c1f64fd2707228281bc156d7e1572f8dde.json",
             "recheck_group": "verification/decline-recovery-20261217/review.json"
         },
         "visual_pdf_and_reading_order": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2e71f72b22a1706a4503d49c5bdd7c2847b47385.json",
+            "evidence": "verification/rechecks/4eca42c1f64fd2707228281bc156d7e1572f8dde.json",
             "recheck_group": "verification/decline-pdf-20261218/review.json"
         }
     }
