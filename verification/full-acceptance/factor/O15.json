@@ -1,13 +1,14 @@
 {
     "object": "factor/O15",
-    "reviewer": "Codex · bounded review of SEO menu, project audit and report help",
-    "sha": "d015e84b0410f29465f29f8cffb359c65be27149",
+    "reviewer": "Codex technical review · direct and batch Google response validation and offline service regression",
+    "sha": "27fe4b3ba77801a501ab27d4d5e08508e5ac826d",
     "ci": {
-        "sha": "d015e84b0410f29465f29f8cffb359c65be27149",
+        "sha": "27fe4b3ba77801a501ab27d4d5e08508e5ac826d",
         "status": "PASS",
-        "evidence": "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json"
+        "evidence": "verification/rechecks/27fe4b3ba77801a501ab27d4d5e08508e5ac826d.json"
     },
     "sources": {
+        "src/ServiceWorkbench/NativeImport.php": "ba8f44291358693a6e63cbf80d8cb653816f88d4e763df724608943a0082c77f",
         "src/ServiceWorkbench/View.php": "2359086228e8df99df1698d255a7cd963ff75cfccb317e7d4aa6c41e617cc5f4",
         "public/analysis_workspace.php": "9e515834824de3435eea165dff3e875ad22cbc0d899b9eb3e7a928991516e251",
         "public/assets/js/service-workbench.js": "66c5d58689ebbb5524c578c5fd2897ede149ea9171ad3553a62be9a22c77ee0f",
@@ -27,7 +28,6 @@
         "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
         "src/ServiceWorkbench/Analytics.php": "18440b37325fc61b3aca95f85d9db29e29fc85c7e2b42e161f4920b174832108",
         "src/ServiceWorkbench/Analyses.php": "68ebd9390a31d5b055f652e426dc489a3c5e36053ea7f0552a1feea828b8bf08",
-        "src/ServiceWorkbench/NativeImport.php": "c4d98535b7d82f2e6f8e4d43726e6032fc57d9b698b4e818ed0634024b3a57b3",
         "src/ServiceWorkbench/ServiceInputProtocol.php": "4138338895ee59c42da5ee5e3ec20bad6e4fb590be3293844a49b75133b6b270",
         "src/ServiceWorkbench/Pdf.php": "7fe70972b44fa6e2559f7c62bd61dfec0fa307777e446daab64bf6f525b37734",
         "tests/page_factors.php": "c369dc53fc09bea7cdf3cf8a76d04a5058ebf0328ecd152f1cc96fd70a4ae9d6",
@@ -37,7 +37,9 @@
         "tests/source_factors.php": "ab538b88e4f14a82e836c72a875122d600f1acf9e2848960b1bf060f0f0ffd53",
         "tests/support/SourceFactorCases.php": "ea7f71564d44665bf81b5874d375fce24be933028db79ec53c7a6540b29a576f",
         "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
-        "src/Research/Menu.php": "922aea3e2fa9f08f492988a8d0dea7659d4c2ad819bfd085c7b2f84903215b85"
+        "src/Research/Menu.php": "922aea3e2fa9f08f492988a8d0dea7659d4c2ad819bfd085c7b2f84903215b85",
+        "src/ServiceWorkbench/NativeResponseGuard.php": "57ddd8a9659fc1d407dd8bc7da77eb7d17d24125bbb745f2496b1afdeebed268",
+        "tests/native_response_guard.php": "1f9d83e66c85e2efbf3a669536f18c8a52289a964a79d01781f88b96b575e18a"
     },
     "evidence": {
         "verification/specs-c1bc5c3c/run.json": "5eb35d13b16406681fcd0bc2fd9dd2e0c7dec9f86614e0f977a153c49a55cef1",
@@ -57,27 +59,28 @@
         "verification/rechecks/12b662ebbbc44b959adcab9457c588d3e1487c82.json": "24294b321f0e53425ac3d4920635fa9ec83d6c0ad63c3002cc785ea240f7c10a",
         "verification/rechecks/2555dcf1871785e9ece034d6927d054435db4609.json": "0057916e26a5547eaab93eaa35b30f261a2de07f8fc3aeec63350c42d4e4f289",
         "verification/rechecks/a84c329b65e4027d6d69f59ec7c25b3ad5671606.json": "2272608e7857d098120de2bf72bd110021a60fc053eeeef120fb6bffa3fcdaef",
-        "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json": "a11637a4a78bfb4d6f773510f4b199604c99afa15c7a4197f4dcdcec8a95c9d0"
+        "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json": "a11637a4a78bfb4d6f773510f4b199604c99afa15c7a4197f4dcdcec8a95c9d0",
+        "verification/rechecks/27fe4b3ba77801a501ab27d4d5e08508e5ac826d.json": "d8e5860dd429343b6a920c2575573161f836ac894c2ea2e50e20ee2cad006186"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json",
+            "evidence": "verification/rechecks/27fe4b3ba77801a501ab27d4d5e08508e5ac826d.json",
             "recheck_group": "verification/specs-c1bc5c3c/README.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json",
+            "evidence": "verification/rechecks/27fe4b3ba77801a501ab27d4d5e08508e5ac826d.json",
             "recheck_group": "verification/page-factors-bb045913/README.md"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json",
+            "evidence": "verification/rechecks/27fe4b3ba77801a501ab27d4d5e08508e5ac826d.json",
             "recheck_group": "verification/page-factors-bb045913/README.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json",
+            "evidence": "verification/rechecks/27fe4b3ba77801a501ab27d4d5e08508e5ac826d.json",
             "recheck_group": "docs/PAGE_FACTORS_RU.md"
         }
     }

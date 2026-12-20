@@ -1,0 +1,2538 @@
+{
+    "target": "27fe4b3ba77801a501ab27d4d5e08508e5ac826d",
+    "affected": {
+        "factor": 62,
+        "service": 34,
+        "gates": 520
+    },
+    "changed_sources": {
+        "src/ServiceWorkbench/NativeImport.php": 96
+    },
+    "objects_by_source": {
+        "src/ServiceWorkbench/NativeImport.php": [
+            "factor/B26",
+            "factor/C01",
+            "factor/C02",
+            "factor/C03",
+            "factor/C04",
+            "factor/C05",
+            "factor/C06",
+            "factor/E12",
+            "factor/F01",
+            "factor/F02",
+            "factor/F03",
+            "factor/F04",
+            "factor/F05",
+            "factor/F06",
+            "factor/F07",
+            "factor/F08",
+            "factor/F09",
+            "factor/F10",
+            "factor/F11",
+            "factor/F12",
+            "factor/F13",
+            "factor/F14",
+            "factor/F15",
+            "factor/G20",
+            "factor/G21",
+            "factor/H20",
+            "factor/H25",
+            "factor/H26",
+            "factor/H27",
+            "factor/H31",
+            "factor/I01",
+            "factor/J13",
+            "factor/J15",
+            "factor/J18",
+            "factor/J19",
+            "factor/K01",
+            "factor/K02",
+            "factor/K03",
+            "factor/K04",
+            "factor/K05",
+            "factor/K06",
+            "factor/K07",
+            "factor/K08",
+            "factor/K09",
+            "factor/K15",
+            "factor/K16",
+            "factor/K18",
+            "factor/O01",
+            "factor/O02",
+            "factor/O05",
+            "factor/O11",
+            "factor/O13",
+            "factor/O14",
+            "factor/O15",
+            "factor/O16",
+            "factor/O17",
+            "factor/O18",
+            "factor/P01",
+            "factor/P02",
+            "factor/P03",
+            "factor/P07",
+            "factor/P14",
+            "service/action_plan",
+            "service/ai_mentions",
+            "service/ai_page_analysis",
+            "service/backlinks",
+            "service/broken_links",
+            "service/competitor_analysis",
+            "service/content",
+            "service/content_gaps",
+            "service/conversion_opportunities",
+            "service/ctr_opportunities",
+            "service/fix_verification",
+            "service/ga4",
+            "service/geo_readiness",
+            "service/growth_opportunities",
+            "service/gsc",
+            "service/gsc_queries",
+            "service/history",
+            "service/images",
+            "service/indexability",
+            "service/internal_links",
+            "service/keyword_recommendations",
+            "service/metadata",
+            "service/mobile",
+            "service/monitoring",
+            "service/page_seo",
+            "service/pagespeed",
+            "service/post_fix_impact",
+            "service/rank_tracking",
+            "service/ranking_opportunities",
+            "service/reports",
+            "service/robots_sitemap",
+            "service/schema",
+            "service/search_intent",
+            "service/technical_seo"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex technical review · direct and batch Google response validation and offline service regression",
+    "jobs": {
+        "docs/PAGE_FACTORS_RU.md": {
+            "coverage": {
+                "factor/H20": [
+                    "source_contract"
+                ],
+                "factor/H26": [
+                    "source_contract"
+                ],
+                "factor/J13": [
+                    "source_contract"
+                ],
+                "factor/J19": [
+                    "source_contract"
+                ],
+                "factor/K15": [
+                    "source_contract"
+                ],
+                "factor/K16": [
+                    "source_contract"
+                ],
+                "factor/K18": [
+                    "source_contract"
+                ],
+                "factor/O05": [
+                    "source_contract"
+                ],
+                "factor/O15": [
+                    "source_contract"
+                ],
+                "factor/O16": [
+                    "source_contract"
+                ],
+                "factor/O18": [
+                    "source_contract"
+                ],
+                "factor/P03": [
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/page-factors.yml": 50683173830,
+                ".github/workflows/service-rules.yml": 50683183474
+            },
+            "results": {
+                "positive": "Page evidence and comparison contracts checked.",
+                "negative": "Value boundaries and counterexamples passed.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683173830 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683183474"
+            },
+            "sources": {
+                "factor/H20": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/H26": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/J13": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/J19": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K15": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K16": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K18": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O05": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O15": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O16": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O18": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/P03": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "docs/SOURCE_FACTORS_RU.md": {
+            "coverage": {
+                "factor/K09": [
+                    "source_contract"
+                ],
+                "factor/O01": [
+                    "source_contract"
+                ],
+                "factor/O02": [
+                    "source_contract"
+                ],
+                "factor/O14": [
+                    "source_contract"
+                ],
+                "factor/O17": [
+                    "source_contract"
+                ],
+                "factor/P14": [
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/page-factors.yml": 50683173830
+            },
+            "results": {
+                "positive": "Source comparisons, context and reanalysis checked.",
+                "negative": "Unsupported comparisons and malformed provider data cannot become complete evidence.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683173830"
+            },
+            "sources": {
+                "factor/K09": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O01": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O02": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O14": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O17": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/P14": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "verification/backlink-history-20261218/review.json": {
+            "coverage": {
+                "factor/F04": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F06": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F08": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/backlinks.yml": 50683177199
+            },
+            "results": {
+                "positive": "Backlink history and set comparisons exercised.",
+                "negative": "History and integrity boundary cases reject inconsistent input.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683177199"
+            },
+            "sources": {
+                "factor/F04": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/F06": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/F07": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/F08": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "verification/backlink-patterns-20261218/review.json": {
+            "coverage": {
+                "factor/F09": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/backlinks.yml": 50683177199
+            },
+            "results": {
+                "positive": "Link pattern and quality checks passed.",
+                "negative": "Integrity and size constraints remained enforced.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683177199"
+            },
+            "sources": {
+                "factor/F09": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/F15": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "verification/backlink-topics-20261218/review.json": {
+            "coverage": {
+                "factor/F03": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/backlinks.yml": 50683177199
+            },
+            "results": {
+                "positive": "Backlink topic calculations and persistence exercised.",
+                "negative": "Malformed or out-of-scope inputs cannot establish evidence.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683177199"
+            },
+            "sources": {
+                "factor/F03": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "verification/backlinks-chain-20261218/review.json": {
+            "coverage": {
+                "service/backlinks": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/backlinks.yml": 50683177199,
+                ".github/workflows/service-rules.yml": 50683183474
+            },
+            "results": {
+                "positive": "Backlink chain, semantic contract and recommendations exercised.",
+                "negative": "Link integrity and adverse service cases exercised.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683177199 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683183474"
+            },
+            "sources": {
+                "service/backlinks": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "verification/backlinks-service-20261218/review.json": {
+            "coverage": {
+                "service/backlinks": [
+                    "invalid_empty_boundary",
+                    "persistence_and_access",
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/backlinks.yml": 50683177199,
+                ".github/workflows/services32.yml": 50683180435
+            },
+            "results": {
+                "positive": "Backlink lifecycle and recovery checked with synthetic data.",
+                "negative": "Size limits and invalid input controls passed.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683177199 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683180435"
+            },
+            "sources": {
+                "service/backlinks": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "verification/brief-20261218/acceptance.md": {
+            "coverage": {
+                "service/growth_opportunities": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/history": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/indexability": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/post_fix_impact": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/rank_tracking": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/robots_sitemap": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/pdf-visual.yml": 50683189891,
+                ".github/workflows/service-rules.yml": 50683183474
+            },
+            "results": {
+                "positive": "Brief, report ordering and visible text checks passed.",
+                "negative": "No change to PDF output path. Local archive test refused downloads for unavailable reports.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683189891 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683183474"
+            },
+            "sources": {
+                "service/growth_opportunities": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/history": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/indexability": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/post_fix_impact": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/rank_tracking": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/robots_sitemap": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "verification/ga4-20261217/acceptance.md": {
+            "coverage": {
+                "factor/H25": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/H27": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/H31": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/O11": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/O13": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/service-rules.yml": 50683183474
+            },
+            "results": {
+                "positive": "GA4 event, revenue, refund and page evidence verified by native matrix and factor parity.",
+                "negative": "Precision loss and provider errors refused on replay.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683183474"
+            },
+            "sources": {
+                "factor/H25": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/H27": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/H31": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O11": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O13": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "verification/growth-20261217/acceptance.json": {
+            "coverage": {
+                "factor/C01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H25": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H27": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H31": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K07": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/dashboard-metrics.yml": 50683193143,
+                ".github/workflows/page-factors.yml": 50683173830,
+                ".github/workflows/service-rules.yml": 50683183474
+            },
+            "results": {
+                "positive": "Growth contracts and imported evidence checks passed.",
+                "negative": "Scope, source and missing data counterexamples exercised.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683193143 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683173830 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683183474"
+            },
+            "sources": {
+                "factor/C01": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/C02": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/C03": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/C04": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/C05": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/C06": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/H25": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/H27": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/H31": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K01": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K02": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K03": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K04": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K05": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K06": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K07": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K08": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O11": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O13": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "verification/gsc-20261217/acceptance.md": {
+            "coverage": {
+                "factor/K01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K06": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K07": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K08": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/service-rules.yml": 50683183474
+            },
+            "results": {
+                "positive": "GSC dimensions and aggregate parity exercised including provisional data.",
+                "negative": "Four freshness marker spellings override complete=true. Google error envelope rejected.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683183474"
+            },
+            "sources": {
+                "factor/K01": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K02": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K03": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K04": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K05": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K06": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K07": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K08": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "verification/p0-20261218/review.json": {
+            "coverage": {
+                "service/backlinks": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/backlinks.yml": 50683177199,
+                ".github/workflows/pdf-visual.yml": 50683189891
+            },
+            "results": {
+                "positive": "Backlinks and tagged output order checked.",
+                "negative": "Archive denial checked separately. No manual PDF certification.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683177199 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683189891"
+            },
+            "sources": {
+                "service/backlinks": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "verification/p05-20261217/acceptance.json": {
+            "coverage": {
+                "factor/B26": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G20": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G21": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/I01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J18": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/service-rules.yml": 50683183474,
+                ".github/workflows/page-factors.yml": 50683173830,
+                ".github/workflows/pdf-visual.yml": 50683189891
+            },
+            "results": {
+                "positive": "Local MySQL: 17 imported fixtures, 572 numerical surface and 88 boundary checks passed.",
+                "negative": "Malformed CSV quoting rejected without a write, recovery tested in 241 controls.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683183474 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683173830 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683189891"
+            },
+            "sources": {
+                "factor/B26": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/E12": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/F01": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/F02": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/F05": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/G20": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/G21": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/I01": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/J15": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/J18": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/P01": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/P02": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/P07": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "verification/page-factors-bb045913/README.md": {
+            "coverage": {
+                "factor/H20": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H26": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J19": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K16": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K18": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O16": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O18": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/page-factors.yml": 50683173830,
+                ".github/workflows/service-rules.yml": 50683183474
+            },
+            "results": {
+                "positive": "Page evidence and comparison contracts checked.",
+                "negative": "Value boundaries and counterexamples passed.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683173830 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683183474"
+            },
+            "sources": {
+                "factor/H20": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/H26": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/J13": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/J19": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K15": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K16": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K18": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O05": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O15": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O16": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O18": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/P03": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "verification/pagespeed-20261217/acceptance.md": {
+            "coverage": {
+                "factor/C01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C06": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/service-rules.yml": 50683183474,
+                ".github/workflows/dashboard-metrics.yml": 50683193143
+            },
+            "results": {
+                "positive": "PageSpeed evidence and lab controls exercised.",
+                "negative": "Invalid source and absent input cases tested.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683183474 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683193143"
+            },
+            "sources": {
+                "factor/C01": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/C02": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/C03": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/C04": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/C05": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/C06": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "verification/publications-20261218/review.json": {
+            "coverage": {
+                "factor/F10": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F11": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F13": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F14": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/backlinks.yml": 50683177199,
+                ".github/workflows/service-rules.yml": 50683183474
+            },
+            "results": {
+                "positive": "Publication evidence and link chain checked on synthetic data.",
+                "negative": "Link integrity and service counterexamples exercised.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683177199 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683183474"
+            },
+            "sources": {
+                "factor/F10": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/F11": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/F12": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/F13": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/F14": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "verification/resilience-20261218/review.json": {
+            "coverage": {
+                "service/action_plan": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/ai_mentions": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/ai_page_analysis": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/broken_links": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/competitor_analysis": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/content": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/content_gaps": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/conversion_opportunities": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/ctr_opportunities": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/fix_verification": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/ga4": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/geo_readiness": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/growth_opportunities": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/gsc": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/gsc_queries": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/history": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/images": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/indexability": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/internal_links": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/keyword_recommendations": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/metadata": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/mobile": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/monitoring": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/page_seo": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/pagespeed": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/post_fix_impact": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/rank_tracking": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/ranking_opportunities": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/reports": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/robots_sitemap": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/schema": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/search_intent": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/technical_seo": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/container-worker-recovery.yml": 50683186851,
+                ".github/workflows/retention-access.yml": 50683199718
+            },
+            "results": {
+                "positive": "Worker and storage controls passed. Local native and canonical scale profiles passed.",
+                "negative": "Limit+1, interrupted jobs and revoked access exercised.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683186851 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683199718"
+            },
+            "sources": {
+                "service/action_plan": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/ai_mentions": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/ai_page_analysis": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/broken_links": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/competitor_analysis": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/content": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/content_gaps": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/conversion_opportunities": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/ctr_opportunities": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/fix_verification": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/ga4": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/geo_readiness": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/growth_opportunities": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/gsc": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/gsc_queries": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/history": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/images": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/indexability": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/internal_links": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/keyword_recommendations": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/metadata": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/mobile": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/monitoring": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/page_seo": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/pagespeed": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/post_fix_impact": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/rank_tracking": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/ranking_opportunities": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/reports": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/robots_sitemap": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/schema": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/search_intent": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/technical_seo": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "verification/rules-20261218/review.json": {
+            "coverage": {
+                "service/action_plan": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/ai_mentions": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/ai_page_analysis": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/broken_links": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/competitor_analysis": [
+                    "complete_specification",
+                    "recommendation_chain"
+                ],
+                "service/content": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/content_gaps": [
+                    "complete_specification",
+                    "recommendation_chain"
+                ],
+                "service/conversion_opportunities": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/ctr_opportunities": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/fix_verification": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/ga4": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/geo_readiness": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/growth_opportunities": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/gsc": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/gsc_queries": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/history": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/images": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/indexability": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/internal_links": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/keyword_recommendations": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/metadata": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/mobile": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/monitoring": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/page_seo": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/pagespeed": [
+                    "complete_specification",
+                    "recommendation_chain"
+                ],
+                "service/post_fix_impact": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/rank_tracking": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/ranking_opportunities": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/reports": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/robots_sitemap": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/schema": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/search_intent": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/technical_seo": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/service-rules.yml": 50683183474,
+                ".github/workflows/customer-path.yml": 50683164658
+            },
+            "results": {
+                "positive": "Service oracles and recommendation contracts passed.",
+                "negative": "Adverse and incomplete inputs tested.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683183474 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683164658"
+            },
+            "sources": {
+                "service/action_plan": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/ai_mentions": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/ai_page_analysis": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/broken_links": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/competitor_analysis": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/content": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/content_gaps": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/conversion_opportunities": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/ctr_opportunities": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/fix_verification": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/ga4": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/geo_readiness": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/growth_opportunities": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/gsc": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/gsc_queries": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/history": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/images": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/indexability": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/internal_links": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/keyword_recommendations": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/metadata": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/mobile": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/monitoring": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/page_seo": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/pagespeed": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/post_fix_impact": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/rank_tracking": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/ranking_opportunities": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/reports": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/robots_sitemap": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/schema": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/search_intent": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/technical_seo": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "verification/services32-20261218/review.json": {
+            "coverage": {
+                "service/action_plan": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/ai_mentions": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/ai_page_analysis": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/broken_links": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/competitor_analysis": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary",
+                    "all_branch_oracles"
+                ],
+                "service/content": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/content_gaps": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary",
+                    "all_branch_oracles"
+                ],
+                "service/conversion_opportunities": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/ctr_opportunities": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/fix_verification": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/ga4": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/geo_readiness": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/growth_opportunities": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/gsc": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/gsc_queries": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/history": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/images": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/indexability": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/internal_links": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/keyword_recommendations": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/metadata": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/mobile": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/monitoring": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/page_seo": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/pagespeed": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary",
+                    "all_branch_oracles"
+                ],
+                "service/post_fix_impact": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/rank_tracking": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/ranking_opportunities": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/reports": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/robots_sitemap": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/schema": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/search_intent": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/technical_seo": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/service-rules.yml": 50683183474,
+                ".github/workflows/services32.yml": 50683180435
+            },
+            "results": {
+                "positive": "Local MySQL 3997 checks, 60 modes and scoped persistence.",
+                "negative": "80 HTTP checks include peer, cross-project, archive and revocation denials.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683183474 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683180435"
+            },
+            "sources": {
+                "service/action_plan": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/ai_mentions": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/ai_page_analysis": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/broken_links": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/competitor_analysis": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/content": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/content_gaps": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/conversion_opportunities": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/ctr_opportunities": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/fix_verification": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/ga4": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/geo_readiness": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/growth_opportunities": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/gsc": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/gsc_queries": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/history": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/images": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/indexability": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/internal_links": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/keyword_recommendations": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/metadata": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/mobile": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/monitoring": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/page_seo": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/pagespeed": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/post_fix_impact": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/rank_tracking": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/ranking_opportunities": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/reports": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/robots_sitemap": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/schema": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/search_intent": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/technical_seo": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "verification/source-factors-563f175a/README.md": {
+            "coverage": {
+                "factor/K09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O14": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O17": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P14": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/page-factors.yml": 50683173830
+            },
+            "results": {
+                "positive": "Source comparisons, context and reanalysis checked.",
+                "negative": "Unsupported comparisons and malformed provider data cannot become complete evidence.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683173830"
+            },
+            "sources": {
+                "factor/K09": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O01": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O02": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O14": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O17": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/P14": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "verification/specs-c1bc5c3c/README.md": {
+            "coverage": {
+                "factor/H20": [
+                    "specification"
+                ],
+                "factor/H26": [
+                    "specification"
+                ],
+                "factor/J13": [
+                    "specification"
+                ],
+                "factor/J19": [
+                    "specification"
+                ],
+                "factor/K09": [
+                    "specification"
+                ],
+                "factor/K15": [
+                    "specification"
+                ],
+                "factor/K16": [
+                    "specification"
+                ],
+                "factor/K18": [
+                    "specification"
+                ],
+                "factor/O01": [
+                    "specification"
+                ],
+                "factor/O02": [
+                    "specification"
+                ],
+                "factor/O05": [
+                    "specification"
+                ],
+                "factor/O14": [
+                    "specification"
+                ],
+                "factor/O15": [
+                    "specification"
+                ],
+                "factor/O16": [
+                    "specification"
+                ],
+                "factor/O17": [
+                    "specification"
+                ],
+                "factor/O18": [
+                    "specification"
+                ],
+                "factor/P03": [
+                    "specification"
+                ],
+                "factor/P14": [
+                    "specification"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/factor-specifications.yml": 50683296795,
+                ".github/workflows/page-factors.yml": 50683173830
+            },
+            "results": {
+                "positive": "Specification references and coverage verified.",
+                "negative": "No new criterion promoted by a specification check.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683296795 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683173830"
+            },
+            "sources": {
+                "factor/H20": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/H26": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/J13": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/J19": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K09": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K15": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K16": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/K18": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O01": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O02": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O05": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O14": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O15": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O16": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O17": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/O18": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/P03": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "factor/P14": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        },
+        "verification/tri-20261218/acceptance.md": {
+            "coverage": {
+                "service/action_plan": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/ai_mentions": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/ai_page_analysis": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/broken_links": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/competitor_analysis": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/content": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/content_gaps": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/conversion_opportunities": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/ctr_opportunities": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/fix_verification": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/ga4": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/geo_readiness": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/gsc": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/gsc_queries": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/images": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/internal_links": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/keyword_recommendations": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/metadata": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/mobile": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/monitoring": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/page_seo": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/pagespeed": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/ranking_opportunities": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/reports": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/schema": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/search_intent": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/technical_seo": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 50683167853,
+                ".github/workflows/import-factors.yml": 50683170871,
+                ".github/workflows/pdf-visual.yml": 50683189891,
+                ".github/workflows/customer-path.yml": 50683164658
+            },
+            "results": {
+                "positive": "Visible words and order in multilingual PDF outputs checked.",
+                "negative": "No physical device or PDF/UA certification. Archive export denial separately verified.",
+                "integration": "Native Google input on disposable fixtures. Both paths reject error envelopes, allow omitted rows and mark provisional GSC data incomplete. 497 import checks, native replay and factor parity. No live requests. Runs: https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683167853 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683170871 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683189891 https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50683164658"
+            },
+            "sources": {
+                "service/action_plan": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/ai_mentions": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/ai_page_analysis": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/broken_links": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/competitor_analysis": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/content": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/content_gaps": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/conversion_opportunities": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/ctr_opportunities": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/fix_verification": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/ga4": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/geo_readiness": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/gsc": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/gsc_queries": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/images": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/internal_links": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/keyword_recommendations": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/metadata": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/mobile": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/monitoring": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/page_seo": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/pagespeed": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/ranking_opportunities": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/reports": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/schema": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/search_intent": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ],
+                "service/technical_seo": [
+                    "src/ServiceWorkbench/NativeResponseGuard.php",
+                    "tests/native_response_guard.php"
+                ]
+            }
+        }
+    }
+}

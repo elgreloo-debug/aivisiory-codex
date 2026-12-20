@@ -32,6 +32,6 @@ jobs:
           ga4_five gsc_k08 pagespeed_c06 pagespeed_lab_v282 pagespeed_evidence_v281
           url_inventory_chain_20261106 test_graph_input_contract_v447 test_graph_paths_v403 test_graph_unselected_targets_v405 test_site_graph_diagnostics_v401 test_site_internal_link_graph_v396 test_graph_gap_intent_v399
           test_internal_link_evidence_v366 test_jsonld_factor_v368 test_structured_data_diagnostics_v359 modern_image_factor_v516 html_jsonld_mime_v253 html_jsonld_visibility_v252
-          native_import_v516 import_comparison_v515 test_monitoring_evaluation_v332 test_analytics_evidence_v293 test_html_recommendation_bridge_v304
+          native_import_v516 native_freshness import_comparison_v515 test_monitoring_evaluation_v332 test_analytics_evidence_v293 test_html_recommendation_bridge_v304
           diagnostic_report_v272
           SUITES

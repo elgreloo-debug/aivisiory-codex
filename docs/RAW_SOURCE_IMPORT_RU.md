@@ -29,3 +29,11 @@ LargeImportFile и NativeLargeImportFile считают JSON byte budget с roun
 ### 23 ноября: GSC-группировки retained rows
 
 Групповой CTR и взвешенная позиция считаются SQL DECIMAL с30fraction digits: редкие ненулевые CTR не обнуляются обычным integer division,position не округляется заранее до6знаков. Это decimal approximation дробей,не обещание бесконечной точности. Integer counts/money остаются decimal strings,GA4 minor-unit иsix-decimal attribution контракты прежние. Нулевой знаменатель остаётсяnull. Проверены3строки GSC и3GA4 черезреальные MySQL/HTTP;не нагрузочная/клиентская приёмка. Сохранённые строки/summary не изменяются.
+
+## Ошибки Google и предварительные данные Search Console
+
+При прямом и пакетном импорте наличие поля error в ответе Google останавливает обработку, в том числе при коде 429. Отсутствие rows допустимо для корректного пустого ответа. Явные null вместо массива строк или объекта metadata приводят к отказу.
+
+В метаданных GSC признаки first_incomplete_date и first_incomplete_hour, включая имена firstIncompleteDate и firstIncompleteHour, означают предварительную выдачу. Для всего предоставленного периода устанавливается complete=false, даже если при загрузке клиент указал true. Значение границы проверяется как непустая строка, дата отсечения по ней не вычисляется. При передаче строк с этим контекстом в расчёт возможностей CTR остаются видны наблюдения, рекомендации отключаются.
+
+Для проверки запустить php tests/native_response_guard.php direct, php tests/native_response_guard.php batch и php tests/native_freshness.php. В последнем тесте передача строк и контекста в расчёт CTR выполняется явно. Сетевой запрос не нужен.
