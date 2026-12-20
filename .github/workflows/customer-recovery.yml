@@ -31,6 +31,7 @@ jobs:
           command -v mysqlbinlog >/dev/null || sudo apt-get install -y mysql-server-core-8.0
           export PATH="/usr/sbin:$PATH"
           python3 tests/integration/disposable_pitr.py --account
+          python3 -B tests/integration/closed_account_restore.py
       - name: Compare test-only PDF specimens with customer exports
         run: |
           set -eu
