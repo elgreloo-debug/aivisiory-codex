@@ -7,6 +7,7 @@ import tempfile
 import time
 from contextlib import contextmanager
 from pathlib import Path
+from html.parser import HTMLParser
 
 DB = 'aivisiory_integration_test'
 
@@ -86,10 +87,48 @@ def probe_workspace(sock, root, tenant, user, project, expected):
         register_shutdown_function(static function(){echo ' HTTP:'.(http_response_code()?:200);});
         require 'public/analysis_workspace.php';
     """, str(tenant), str(user), str(project))
+    class Workspace(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.mains = []
+            self.projects = []
+            self.inside = False
+            self.context = False
+            self.domain = False
+            self.host = ''
+
+        def handle_starttag(self, tag, attrs):
+            fields = dict(attrs)
+            if tag == 'main':
+                self.mains.append(fields.get('id'))
+                self.inside = True
+            if tag == 'header' and fields.get('id') == 'report-context':
+                self.projects.append(fields.get('data-project'))
+                self.context = self.inside
+            if tag == 'b' and self.context:
+                self.domain = True
+
+        def handle_data(self, data):
+            if self.domain:
+                self.host += data
+
+        def handle_endtag(self, tag):
+            if tag == 'b':
+                self.domain = False
+            if tag == 'header':
+                self.context = False
+            if tag == 'main':
+                self.inside = False
+
+    view = Workspace()
+    view.feed(page)
+    view.close()
     if expected is None:
-        check(page.endswith('HTTP:403') and '<main>' not in page, 'revoked workspace access')
+        check(page.endswith('HTTP:403') and not view.mains and not view.projects, 'revoked workspace access')
     else:
-        check(page.endswith('HTTP:200') and f'<b>{expected}</b>' in page and '<main>' in page, 'workspace failover')
+        check(page.endswith('HTTP:200'), 'workspace response')
+        check(view.mains == ['research-main'], 'workspace landmark')
+        check(view.projects == [str(project)] and view.host == expected, 'workspace project and host')
 
 
 def run(root):
