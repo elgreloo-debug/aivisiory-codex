@@ -42,6 +42,7 @@ try {
  };
  $scope=ProjectRepository::dashboardPage($db,$identity['tenant_id'],$identity['user_id'],$integer('project_id',0),$integer('project_page',1),$input);
  if(!$scope)dashboardError(404,$locale,['en'=>'Project unavailable','ru'=>'Проект недоступен','uk'=>'Проєкт недоступний'][$locale]);
+ $scope['explicit_project']=$integer('project_id',0);
  $active=$scope['active'];
  foreach(['report_url','report_status','report_sort','report_from','report_to'] as $key){
   if(isset($input[$key])&&!is_string($input[$key]))throw new InvalidArgumentException('INVALID_FILTER');
