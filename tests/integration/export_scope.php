@@ -12,6 +12,7 @@ $f=new LargeDatasetFixture();
 $db=$f->db;
 $t=$f->tenant;
 $p=$f->projects[0];
+$second=null;
 try {
     $pages=[];
     foreach (['first','second'] as $path) {
@@ -43,7 +44,21 @@ try {
     }
     $latest=PageSetStore::save($db,$t,$f->user,$p,$pages,bin2hex(random_bytes(16)))['report_id'];
     $latestLocal=LocalReportStore::save($db,$t,$f->user,$p,$pages[0]['url_id'],$pages[0]['html'],bin2hex(random_bytes(16)))['report_id'];
-    fwrite(STDOUT,json_encode([$sessions,$p,$f->projects[1],$latest,$latestLocal],JSON_THROW_ON_ERROR)."\n");
+    // Same hostname in another workspace. One user belongs to both.
+    $second=new LargeDatasetFixture();
+    $db->prepare("INSERT INTO tenant_memberships(tenant_id,user_id,role) VALUES(?,?,'owner')")
+       ->execute([$second->tenant,$f->user]);
+    $db->prepare("INSERT INTO project_memberships(tenant_id,project_id,user_id) VALUES(?,?,?)")
+       ->execute([$second->tenant,$second->projects[0],$f->user]);
+    $outside=[];
+    foreach ([$second->user,$f->user] as $u) {
+        session_id('');
+        session_start(Security::sessionOptions(false));
+        $_SESSION=['user_id'=>$u,'tenant_id'=>$second->tenant,'credentials_version'=>1,'authenticated_at'=>time(),'last_seen_at'=>time()];
+        $outside[]=['sid'=>session_id()];
+        session_write_close();
+    }
+    fwrite(STDOUT,json_encode([$sessions,$p,$f->projects[1],$latest,$latestLocal,$outside,$second->projects[0]],JSON_THROW_ON_ERROR)."\n");
     while (($line=fgets(STDIN))!==false) {
         switch(trim($line)){
             case 'archive':
@@ -68,5 +83,6 @@ try {
 } finally {
     foreach (['user_notifications','local_page_reports','network_analysis_runs','page_set_reports','service_runs','project_urls'] as $table)
         $db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$t]);
+    $second?->cleanup();
     $f->cleanup();
 }

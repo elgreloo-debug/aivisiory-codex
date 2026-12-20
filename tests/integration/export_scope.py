@@ -10,8 +10,8 @@ def run(php,port):
     with subprocess.Popen(php+['-d','display_errors=stderr','tests/integration/export_scope.php'],
                           stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as proc:
         try:
-            (a,b),p,other,latest,latest_local=json.loads(proc.stdout.readline())
-            if a['sid']==b['sid']:
+            (a,b),p,other,latest,latest_local,outside,workspace_project=json.loads(proc.stdout.readline())
+            if len({u['sid'] for u in [a,b,*outside]})!=4:
                 raise RuntimeError('Independent sessions required')
             count=0
             def change(action):
@@ -52,6 +52,14 @@ def run(php,port):
                     conn.close()
 
             for kind,formats in [('service',['json','csv','pdf']),('page_set',['pdf','json']),('local',['json']),('network',['json'])]:
+                for stranger in outside:
+                    for fmt in formats:
+                        request(stranger,kind,a[kind],fmt,403)
+                        request(stranger,kind,a[kind],fmt,404,workspace_project)
+                    if kind!='service':
+                        request(stranger,kind,expected=403)
+                        if request(stranger,kind,project=workspace_project)['items']:
+                            raise RuntimeError('Unexpected report in empty workspace')
                 for user,peer in [(a,b),(b,a)]:
                     for fmt in formats:
                         request(user,kind,user[kind],fmt)
@@ -94,7 +102,7 @@ def run(php,port):
             for kind,fmt in [('page_set','pdf'),('service','pdf'),('service','csv'),('local','json'),('network','json')]:
                 request(a,kind,a[kind],fmt,403)
                 request(b,kind,b[kind],fmt)
-            print(f'PASS {count} report requests, private baselines, archive, restore and revocation')
+            print(f'PASS {count} report requests, two workspaces, private baselines, archive, restore and revocation')
         finally:
             proc.stdin.close()
             if proc.wait(timeout=10):
