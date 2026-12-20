@@ -1,0 +1,38 @@
+name: Customer recovery and import contracts
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, mbstring, dom, curl
+      - name: Check import and provider contracts without credentials
+        run: |
+          set -eu
+          php tests/native_import_matrix.php
+          php tests/native_response_guard.php
+          php tests/openai_offline.php
+          php tests/groq_contract_hardening_v146.php
+      - name: Test recovery to a transaction boundary and account access on private sockets
+        run: |
+          set -eu
+          command -v mysqlbinlog >/dev/null || sudo apt-get install -y mysql-server-core-8.0
+          export PATH="/usr/sbin:$PATH"
+          python3 tests/integration/disposable_pitr.py --account
+      - name: Compare test-only PDF specimens with customer exports
+        run: |
+          set -eu
+          command -v pdftotext || sudo apt-get install -y poppler-utils
+          root="$(mktemp -d)"
+          mkdir "$root/catalog" "$root/extra" "$root/specimens"
+          php tests/pdf_catalog_order.php "$root/catalog"
+          php tests/pdf_other_modes.php "$root/extra"
+          php tests/pdf_ua_matrix.php "$root/specimens" "$root"
+          php tests/pdf_release_check.php

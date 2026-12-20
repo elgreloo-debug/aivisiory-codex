@@ -19,7 +19,7 @@ a=client();b=client();sock=socket.socket();sock.bind(('127.0.0.1',0));port=sock.
 os.environ.update(AIVISIORY_RATE_SECRET=os.urandom(32).hex(),AIVISIORY_ENV='test',AIVISIORY_PUBLIC_URL=base+'/aivisiory',AIVISIORY_MAIL_ENCRYPTION_KEY=os.urandom(32).hex(),AIVISIORY_ALLOW_LOCAL_MAIL='YES')
 tag=os.urandom(8).hex();email=tag+'@example.invalid';email2='second-'+email;password='Initial-password-'+os.urandom(8).hex();newpass='Changed-password-'+os.urandom(8).hex();created=[]
 private=tempfile.TemporaryDirectory(prefix='aiv-mail-v269-');serverlog=tempfile.TemporaryFile(mode='w+')
-server=subprocess.Popen(['php','-S',f'127.0.0.1:{port}','-t',str(ROOT/'public'),str(ROOT/'scripts/dev_router.php')],cwd=ROOT,stdout=serverlog,stderr=serverlog)
+server=subprocess.Popen(['php','-d','session.save_path='+private.name,'-S',f'127.0.0.1:{port}','-t',str(ROOT/'public'),str(ROOT/'scripts/dev_router.php')],cwd=ROOT,stdout=serverlog,stderr=serverlog)
 def request(c,path,data=None,method=None):
  body=urllib.parse.urlencode(data).encode() if data is not None else None
  try:r=c.open(urllib.request.Request(base+'/aivisiory'+path,data=body,method=method),timeout=10)
