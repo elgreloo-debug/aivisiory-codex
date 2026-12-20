@@ -23,6 +23,7 @@ final class GoogleConnections {
   if(!ProjectRepository::activeProject($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
   GoogleOAuth::validateTokens($tokens,$source);
   $db->beginTransaction();try {
+   Security::lockProjectAccess($db,$tenant,$user,$project,true);
    $connection=self::insertGrant($db,$tenant,$user,$project,$tokens,$identity,$source);
    $db->commit();
    return $connection;
@@ -31,11 +32,11 @@ final class GoogleConnections {
  public static function saveNewProject(\PDO $db,int $tenant,int $user,int $project,array $tokens,array $identity,array $matches):void {
   if(!$db->inTransaction())throw new \RuntimeException('TRANSACTION_REQUIRED');
   GoogleOAuth::validateTokens($tokens,'BOTH');
+  Security::lockProjectAccess($db,$tenant,$user,$project,true);
   $connection=self::insertGrant($db,$tenant,$user,$project,$tokens,$identity,'BOTH');
   self::insertSelections($db,$tenant,$user,$project,$connection,$matches);
  }
  private static function insertGrant(\PDO $db,int $tenant,int $user,int $project,array $tokens,array $identity,string $source):int {
-   Security::lockProjectAccess($db,$tenant,$user,$project,true);
    $q=$db->prepare('SELECT id,refresh_token_enc FROM google_connections WHERE tenant_id=? AND project_id=? AND user_id=? AND google_subject=? AND consent_source=? FOR UPDATE');$q->execute([$tenant,$project,$user,$identity['sub'],$source]);$existing=$q->fetch();
    $refresh=isset($tokens['refresh_token'])&&is_string($tokens['refresh_token'])&&$tokens['refresh_token']!==''?GoogleOAuth::encrypt($tokens['refresh_token']):($existing['refresh_token_enc']??null);
    if($refresh===null)throw new \RuntimeException('GOOGLE_REFRESH_MISSING');
