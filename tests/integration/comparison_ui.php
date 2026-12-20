@@ -9,6 +9,7 @@ use AIVisiory\Security\Security;
 $f=new LargeDatasetFixture();
 $db=$f->db;
 try{
+    require_once __DIR__.'/../../src/Seo/SchemaValues.php';
     $cases=[];
     $url='https://example.org/page';
     $pages=[['url'=>$url,'keywords'=>['B']],['url'=>'https://a.example/','keywords'=>['b','C','c','07']],['url'=>'https://b.example/','keywords'=>['C','7']]];
@@ -17,6 +18,18 @@ try{
     $capture=['url'=>$url,'html'=>'<html><body>Tea</body></html>','page_capture'=>compact('url','observations')];
     foreach(['en','ru','ua'] as $lang){
      foreach([true,false] as $before){
+      $nodes=[
+   ['@type'=>'Product','name'=>'Tea','description'=>'Black tea','image'=>$before?'':'/tea.jpg'],
+   ['@type'=>'LocalBusiness','name'=>'Shop',
+    'address'=>['@type'=>'PostalAddress','addressLocality'=>$before?' ':'Kyiv'],
+    'openingHours'=>$before?'Mo 30:00-17:00':'Mo 09:00-17:00',
+    'additionalType'=>$before?'???':'https://schema.org/Store'],
+   ['@type'=>'Offer','price'=>12,'priceCurrency'=>$before?'ZZZ':'UAH']
+  ];
+  $html='<html><head><script type="application/ld+json">'.json_encode(['@graph'=>$nodes],JSON_THROW_ON_ERROR).'</script></head><body>Shop</body></html>';
+      $cases[]=['service'=>'schema','lang'=>$lang,'before'=>$before,'data'=>compact('html','url'),
+          'ids'=>['G30','H13','N04','N05','N06','N12'],
+          'advice'=>array_values(\AIVisiory\Seo\SchemaValues::texts($lang))];
       $input=['pages'=>$pages,'start'=>'2026-01-01','end'=>'2026-01-10'];
       if(!$before)$input['pages'][0]['keywords']=['B','c','7','07'];
       foreach(['content_gaps'=>['B27','J07'],'competitor_analysis'=>['J08'],'page_seo'=>['C22']] as $service=>$ids){

@@ -43,6 +43,8 @@ jobs:
           set -eu
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
           command -v pdftotext || sudo apt-get install -y poppler-utils
+          php tests/schema_value_boundaries.php
+          php tests/schema_value_reports.php
           php tests/comparison_contract.php
           php tests/comparison_checks.php
           php tests/observation_review.php
