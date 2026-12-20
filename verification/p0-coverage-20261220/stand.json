@@ -1,0 +1,121 @@
+{
+  "runtime": "bcd839ec4f6710321b56b91a07ab09d499ed2b8c",
+  "scope": "Disposable test data only. Infrastructure tested independently of browser comparison fixtures.",
+  "ci": {
+    ".github/workflows/autonomous-contracts.yml": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50625219822",
+    ".github/workflows/pdf-visual.yml": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50625216478",
+    ".github/workflows/service-rules.yml": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50625213339",
+    ".github/workflows/dashboard-metrics.yml": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50625209896",
+    ".github/workflows/backlinks.yml": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50625206656",
+    ".github/workflows/decline-recovery.yml": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50625203358",
+    ".github/workflows/decline-source-ui.yml": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50625200028",
+    ".github/workflows/decline-acceptance.yml": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50625196891",
+    ".github/workflows/decline-pdf.yml": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50625193636",
+    ".github/workflows/mobile-webkit.yml": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50625190282",
+    ".github/workflows/decline-workspace.yml": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50625187047",
+    ".github/workflows/keyboard.yml": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50625184008",
+    ".github/workflows/four33.yml": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50625180855",
+    ".github/workflows/seven33.yml": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50625176952",
+    ".github/workflows/shop33.yml": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50625173896",
+    ".github/workflows/services32.yml": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50625171056",
+    ".github/workflows/six33.yml": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50625167789"
+  },
+  "restore": {
+    "status": "PASS",
+    "assertions": 13,
+    "fixture_rows": 1000000,
+    "archive_bytes": 338108042,
+    "tables": 80,
+    "total_restored_rows": 1000117,
+    "duration_seconds": 46.5,
+    "peak_php_bytes": 26226688,
+    "scope": "Actual full-schema local export/isolated restore beyond64MiB, one-million binary/generated/timestamp rows, wrong-key and oversized-row guards. No offsite/PITR/failover certification.",
+    "local_drill": {
+      "rpo_hours": 24,
+      "rto_hours": 4,
+      "within_rpo": null,
+      "within_rto": true
+    }
+  },
+  "mobile": {
+    "ok": true,
+    "engine": "WebKit",
+    "device": "iPhone 15 emulation",
+    "viewport": {
+      "width": 393,
+      "height": 659
+    },
+    "screen": {
+      "width": 393,
+      "height": 852
+    },
+    "checks": [
+      {
+        "lang": "ru",
+        "invalidJson": true,
+        "offlineRetry": true,
+        "savedOnce": true,
+        "reopened": true
+      },
+      {
+        "lang": "en",
+        "invalidJson": true,
+        "offlineRetry": true,
+        "savedOnce": true,
+        "reopened": true
+      },
+      {
+        "lang": "ua",
+        "invalidJson": true,
+        "offlineRetry": true,
+        "savedOnce": true,
+        "reopened": true
+      }
+    ],
+    "reauth": true,
+    "isolatedFormats": 4,
+    "addressReports": 6,
+    "historyIsolation": true,
+    "expiredPage": true,
+    "revoked": true,
+    "languageReturn": true,
+    "crawlReports": 6,
+    "twoTabs": true,
+    "redirectReports": 6
+  },
+  "comparison": {
+    "chromium 156.0.8078.79": {
+      "reports": 18,
+      "axe_live_and_reopened": 36,
+      "pdf_text_checks": 18
+    },
+    "webkit 26.0": {
+      "reports": 18,
+      "axe_live_and_reopened": 36,
+      "pdf_text_checks": 18
+    },
+    "firefox 142.0.1": {
+      "reports": 18,
+      "axe_live_and_reopened": 36,
+      "pdf_text_checks": 18
+    }
+  },
+  "smtp": {
+    "relay": false,
+    "outbox": 6,
+    "reexport": 0,
+    "alerts_and_recovery": 4,
+    "transport": "test bridge to loopback aiosmtpd"
+  },
+  "deadline_seconds": 60.017,
+  "external_host": "BLOCKED_EXTERNAL",
+  "voiceover": "MANUAL_REQUIRED",
+  "pdf_ua": {
+    "validator": "veraPDF 1.30.4 ua1",
+    "release_passed": 0,
+    "release_failed": 117,
+    "failed_rule": "ISO 14289-1:2014 clause 5 test 1",
+    "isolated_specimens_passed": 117,
+    "manual": "MANUAL_REQUIRED"
+  }
+}

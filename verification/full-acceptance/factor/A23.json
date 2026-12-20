@@ -1,14 +1,16 @@
 {
     "object": "factor/A23",
     "reviewer": "Codex technical review of affected sources and targeted regression tests",
-    "sha": "d118b9b84f1129aede40cc62d2f50c04f86e7abd",
+    "sha": "bcd839ec4f6710321b56b91a07ab09d499ed2b8c",
     "ci": {
-        "sha": "d118b9b84f1129aede40cc62d2f50c04f86e7abd",
+        "sha": "bcd839ec4f6710321b56b91a07ab09d499ed2b8c",
         "status": "PASS",
-        "evidence": "verification/rechecks/d118b9b84f1129aede40cc62d2f50c04f86e7abd.json"
+        "evidence": "verification/rechecks/bcd839ec4f6710321b56b91a07ab09d499ed2b8c.json"
     },
     "sources": {
-        "src/ServiceWorkbench/Executor.php": "b198408ad5a00bd5d5c04a352efaf705cff68619a687df8ec4b3ecba9f0575c0",
+        "src/ServiceWorkbench/Executor.php": "40a1fcdcd7e7d0ec726dd61d8a23eed70717fd28d82c95a1d2be6b6fd9e72bcf",
+        "src/Seo/ComparisonChecks.php": "e4eb27b539fd9c380bed38d0d3d1210fbbaab598b9ff771a8879d202f7a41432",
+        "tests/comparison_checks.php": "5cf3246e0545c43ec5d64467819c7b270bc873abd9fd3c8f53ff128c343cf899",
         "config/factor_display_20261103.json": "865b9bcfce105c82985eed4c2adf9b29447fc9cb15102598d0ae2dc9b3a82f82",
         "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
         "config/metadata_display_20261103.json": "f1d62650e43d78903decddd6c2416944c90f0bc6f78419ad50d8adc516e5abaa",
@@ -53,9 +55,7 @@
         "src/Seo/CrawlCaptureText.php": "5ff35885a1d1f13afb08be99d63d645f9c6ba3ce26dfb88dd1d7c2190a2fd687",
         "src/Seo/ResponseChain.php": "4360f42f491e282e8b9866e5751fc9457f05b8f3d89b39a9245ad461504fe32e",
         "src/ServiceWorkbench/MetricText.php": "2a864553d5922911886531cb18bc0c265bec560ea6a23aebb6ba48649a8e4c97",
-        "src/ServiceWorkbench/ComparisonPresentation.php": "c2bb8f21c151f9107e6d807749a12a2335e4cdb1167fb90383ebacf30ef742f6",
-        "src/Seo/ComparisonChecks.php": "36fc75821c57649af46c5e88ae1939f6613e1effc02e4d41c6be103eac3f8b14",
-        "tests/comparison_checks.php": "20cbbd503fb6c1894ffb170baa909e11a6c38f97181458fefd4325ca239303a1"
+        "src/ServiceWorkbench/ComparisonPresentation.php": "c2bb8f21c151f9107e6d807749a12a2335e4cdb1167fb90383ebacf30ef742f6"
     },
     "evidence": {
         "verification/html9-20261217/acceptance.md": "059ed6cc64a3257d12298bddb8793fc536f88d5343604805466fc62b7ec2614c",
@@ -96,27 +96,28 @@
         "verification/signals-20261219/review.json": "236e683224378a209ace167f22916b519bbabc0954d5331018c7889844cea025",
         "verification/formsgeo-20261219/review.json": "0854fbfbc68470c6f81849fbdd0ff61a744ebf72b0e9b2c79284dbf7192ce9f8",
         "verification/access-20261219/review.json": "d09823f248ab03a14c5ba2b4fceec14255f4484d042528bcb89fa899262a246e",
-        "verification/rechecks/d118b9b84f1129aede40cc62d2f50c04f86e7abd.json": "c8b1dba93d3b3d419da309f516571c01bdbddd5489c2a83d55c2ac939ce6499e"
+        "verification/rechecks/d118b9b84f1129aede40cc62d2f50c04f86e7abd.json": "c8b1dba93d3b3d419da309f516571c01bdbddd5489c2a83d55c2ac939ce6499e",
+        "verification/rechecks/bcd839ec4f6710321b56b91a07ab09d499ed2b8c.json": "86db322cacbadb03b87c7b9c026f551ee7bdb49556804cf24cac514c05f11388"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/d118b9b84f1129aede40cc62d2f50c04f86e7abd.json",
+            "evidence": "verification/rechecks/bcd839ec4f6710321b56b91a07ab09d499ed2b8c.json",
             "recheck_group": "verification/html9-20261217/acceptance.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/d118b9b84f1129aede40cc62d2f50c04f86e7abd.json",
+            "evidence": "verification/rechecks/bcd839ec4f6710321b56b91a07ab09d499ed2b8c.json",
             "recheck_group": "verification/html9-20261217/acceptance.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/d118b9b84f1129aede40cc62d2f50c04f86e7abd.json",
+            "evidence": "verification/rechecks/bcd839ec4f6710321b56b91a07ab09d499ed2b8c.json",
             "recheck_group": "verification/growth-20261217/acceptance.json"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/d118b9b84f1129aede40cc62d2f50c04f86e7abd.json",
+            "evidence": "verification/rechecks/bcd839ec4f6710321b56b91a07ab09d499ed2b8c.json",
             "recheck_group": "verification/growth-20261217/acceptance.json"
         }
     }

@@ -1,0 +1,120 @@
+{
+  "scope": "Local PHP 8.4 CLI 128 MiB for 300 seconds. Disposable MySQL 8 CI for service failure paths and container recovery. No production SLA.",
+  "reviewer": "Codex technical review",
+  "previous": "verification/p0-comparison-20261220/operations.json",
+  "ci": {
+    "worker": {
+      "conclusion": "success",
+      "databaseId": 50623896016,
+      "headSha": "d118b9b84f1129aede40cc62d2f50c04f86e7abd",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50623896016"
+    },
+    "services": {
+      "conclusion": "success",
+      "databaseId": 50625171056,
+      "headSha": "bcd839ec4f6710321b56b91a07ab09d499ed2b8c",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50625171056"
+    }
+  },
+  "checks": {
+    "worker": {
+      "kill": 13,
+      "oom": 13,
+      "cpu": 1,
+      "memory_mib": 256,
+      "scratch_mib": 8,
+      "invalid_attestations_rejected": 5
+    },
+    "services": {
+      "variants": 51,
+      "persistence": 153,
+      "timeouts": 51,
+      "memory_failures": 51
+    }
+  },
+  "soak": {
+    "seconds": 300.058465049,
+    "cycles": 3394,
+    "cases": 51,
+    "executions": 173094,
+    "peak_bytes": 14680064,
+    "samples_bytes": [
+      10485760,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064
+    ],
+    "slowest_seconds": 0.278171888
+  },
+  "general": {
+    "resilience:soak": {
+      "verification/resilience-20261218/soak.php": "a9efee1594003eb3412cdb2e1a2fa8e3adde6cd65d639b072850780c8a153180",
+      "verification/resilience-20261218/review.json": "8596a867e6705335ea68428a7da4316ccbc5a22dd3b4600201428f74758da2da",
+      "src/ServiceWorkbench/Executor.php": "40a1fcdcd7e7d0ec726dd61d8a23eed70717fd28d82c95a1d2be6b6fd9e72bcf",
+      "src/ServiceWorkbench/ServiceInputProtocol.php": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+      "src/ServiceWorkbench/ReportBudget.php": "74d52088eff8365f5419a989e613d49584858511062b2fc23e772330bd59fdae",
+      "tests/fixtures/service_inputs_v276.json": "93f20a2ca5f47ced161174527d5eb30cb75db9c2262bbe2bc6660b4a7ba15352",
+      "tests/support/ServiceCases32.php": "c64cd98f6075cd230cf5bbd68a567c5633b4a20d4a6eb91aee26ef51cab06a39",
+      "tests/integration/service_resilience32.php": "e1043c1629ed528be8cc2b7adafa30f310bc4d069812b4a780f0c1a4c0494cd3",
+      "tests/integration/container_worker_recovery_20261115.php": "eff55e5cd1601d1103108c3def28b6ab240a780a0b8ab08f133522d1116a0f1a",
+      ".github/workflows/container-worker-recovery.yml": "7e2a5b378abb75ea4102784de624839c17a035e5c43ee7b24a8d1384be8578f9",
+      "src/ServiceWorkbench/RecommendationPolicy.php": "7cdc3f06557e9bf565f993f1a06f7fc1b3bd3f7d6beefbfd341846371eb32857",
+      "src/Services/LocalDataProcessors.php": "88d45bc0dac0511cce9b574a58be924f0c4b5666fe8e1449e24e18fff8061f9b",
+      "verification/rules-20261218/review.json": "26b546a834f4453548a120f4fd244bbd7037521098450b0de98789eae9995dca",
+      "src/Seo/PageElements.php": "90607c2e386cf5152c95f47c23d61431d2465245c7355866eb5b9152ee3052fb",
+      "verification/seven-20261218/review.json": "d8d6936f47ed54a2511e397094199aca3d6f9fee6c7ce77fd01477262b0c2492",
+      "src/Seo/PageBrief.php": "aab9ad1df277df70532c052c7c5a81e118d9b9dc527e695417993423d93d10f6",
+      "src/Seo/NavigationEvidence.php": "2e9c9c15ea51543d1cf70c45d77c15d108d87cd15060f8e2bb3a8813f8997d68",
+      "verification/nav-20261218/menu-load.php": "177ea1bf1bbc1a3478b89371d7bb473edf9a85d3d47445817e9ccc222aa78490",
+      "verification/nav-20261218/menu-load.txt": "a09f5027231c1de59909220e48d1ed252d4ae1e8c34700a0f2940edaeab6e15c",
+      "src/Seo/LocaleCluster.php": "65aced653e270c739460a5884bb313fdbe05f035889f111d2ce97c9d97182577",
+      "src/Seo/HtmlSignals.php": "0c970504467cd82a65c4dcce7b8a936cfc6e7eca9b78c127a890fe4c4a0ba720",
+      "src/Audit/SchemaAudit.php": "b2c3360a08e1aa96e01fff9b9a919fcc0b08679526f4b380dcebbfa94b4e69a6",
+      "verification/cluster-20261219/boundary.php": "5a196fc9e5590f0800efee6d61a5c02c7d30598213498426bbb5db03405961d9",
+      "verification/cluster-20261219/boundary.txt": "84e3a03b777ec7e4b8d7ef3b95118754b85619372d22448f6f7ef97018e15c56",
+      "src/Seo/SchemaReview.php": "13749ac66a86b0aec2b2c76d1803af27efc2010c8b388c48aafd462fdbfe0f33",
+      "verification/shop-20261219/boundary.php": "62a6bbeee6d43b795bd49de40caa55fbf540ff228bbf058c5682fc75c9c8785f",
+      "verification/shop-20261219/boundary.txt": "30b4724c735665ed7de7195bcf54704763c83579dc1f81800e9216f571df0144",
+      "src/Seo/StoreJourney.php": "d92a7f290012b199bf2a5f67521c0d65e6bf6840a7e4b7a9c6117c8d9ac751ba",
+      "verification/flows-20261219/local.txt": "f2683409a124d16e7e8d9724f69d6c07432429406e0d4bd828aba4d795ecd80e",
+      "verification/flows-20261219/browser.txt": "502860d28e3df0054090817af1e57643f69aa1002306a2981ed3e978c8fbe0d0",
+      "src/Seo/StoreReferences.php": "91ed3ccd58ec4dbc9793959b579c4255edde6a95c246a887a541d4f8b95f5763",
+      "src/Seo/StoreExportPreflight.php": "cc0d691a81d73ffc5b549048fc794c69fc07cc05fae864c6ae9fbeb42861b955",
+      "src/Seo/TopicMap.php": "ff74b33a034fd6ffc622f1e9c0af46513b35b9726ee9da1bad4465c929aee6e1",
+      "verification/eight-20261219/local.txt": "91ff34e5c97ebb2c7af4cef3ffe9797041f1d286790e490528135af6b16bf5de",
+      "verification/eight-20261219/browser.txt": "85167df1c089548a859cd7d86478ee13e5ba1248450a42e5e237f112c11e3129",
+      "src/Seo/PageCapture.php": "15beeaed85d695ca88976cd2c8c837fd1bad4235ca72b6bbe6783a8e66e8fbfd",
+      "verification/six-20261219/local.txt": "f2897052eb9f463e9275d57339d34ceea215617e82047965b2ed42088f1c9197",
+      "verification/six-20261219/browser.txt": "f670a2a74e25ef5af8248e9f59e4b58e3682d3c2a2769a7d34e49fea52595a94",
+      "verification/pair-20261219/local.txt": "b3bb1c682d1f952977b77dbadef71af1cc03476946ff5314666365dafc6680c6",
+      "verification/pair-20261219/browser.txt": "c0e491cdc87bef85f07e3b3d159866a07dcf8963bf1089d9214eb768c4078039",
+      "verification/resources-20261219/local.txt": "6c7c8e43e289a798b52bcd5051cf63b853620ec79826f2fd6eacb7229ce63888",
+      "verification/resources-20261219/browser.txt": "3ba309f2a066cbd22a9a3a0ae875c0521516e2412b23c59ccf0e2b4c47643e91",
+      "src/Seo/PageFocus.php": "eca2bafe12af8e40c65033b7540f1744eea031c65e50365a285571c8fcce9167",
+      "src/Seo/EntityEvidence.php": "38d4fce6b3d230d9f470059eda590cbca36dcbe5267c89b8440c73d06cfbb932",
+      "src/Seo/FactorEvidence.php": "2be09b5245929ad23dd2805534cc6cc7fe01bb8e28e3ad9021bc38b2d349a162",
+      "src/Seo/MarkupFactorEvidence.php": "ec30f93f420402f10dfd8b09ad28cba3f17f6cbd54f3ceeda9f43cc0365ff941",
+      "verification/focus-20261219/local.txt": "7c519e27dc211fd50704c4eaf997762d07a471d09cbf4e144d3761843be777b5",
+      "verification/focus-20261219/browser.txt": "a54341a3a71c14d4c4c7bcb5d538112ba9d2cfc2833597db44231f2ba756cccd",
+      "src/Seo/CaptureSignals.php": "56c1bad466f2d862781ead8994b08f9f58d136f3199d84373042198af0891788",
+      "verification/signals-20261219/local.txt": "b1715a929b435843c1c4f85b827b2eb04568d207dfe3b24fe0d20c3b98e10a70",
+      "verification/signals-20261219/browser.txt": "97e12fcc068efa1196e2f3f5467f09acab03937d7a4b0e5de8ac7c3a3758a4cb",
+      "verification/formsgeo-20261219/local.txt": "d38b02accf4f716e3eb9c90f227a39cd31839ab995f98f6f3b3b4754ab59d009",
+      "verification/formsgeo-20261219/browser.txt": "686f7fcded8805f0c017e98a610eb7cdb6e0bbc80780836cdfaff139c97391a4",
+      "src/Seo/TrustProvenanceEvidence.php": "0504a09a02c8a7619a3569db9af5a36856b325e849910e418ec73891a89632a4",
+      "src/Seo/ContentEvidence.php": "176c4ad72881f0a78a5b93c4cee4b62a92e76a4c2a8a8b7b3a2942dbdee681ed",
+      "verification/access-20261219/local.txt": "d50db11031216623a7d8dc6016617b979a1f94893b1825d54e9247c05ba7402c",
+      "verification/access-20261219/browser.txt": "e35914dd4b94e601deef078dca58cbab82ef7bab30d488dc53dffe49fbae01c4",
+      "src/Seo/SchemaValues.php": "a031b7d2af6eb14a6b788974d68d434b4102e949afe5b9426ffdfd36f342520c",
+      "src/Seo/ComparisonChecks.php": "e4eb27b539fd9c380bed38d0d3d1210fbbaab598b9ff771a8879d202f7a41432"
+    }
+  },
+  "soak_sha": "bcd839ec4f6710321b56b91a07ab09d499ed2b8c"
+}

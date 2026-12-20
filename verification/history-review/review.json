@@ -13,12 +13,12 @@
     },
     "local": {
         "ci": {
-            "runtime_revision": "45bb4c863b50602e2921260468916a2a0f2656cd",
-            "output_sha256": "a44fbf05791043a6773a04d7e6f14dcaaa6c277e00a4a1aa65f66a66490674ad"
+            "output_sha256": "a44fbf05791043a6773a04d7e6f14dcaaa6c277e00a4a1aa65f66a66490674ad",
+            "runtime_revision": "45bb4c863b50602e2921260468916a2a0f2656cd"
         },
         "main": {
-            "runtime_revision": "0e19a671cf7aac3eabfa24a010cb26babd69975d",
-            "output_sha256": "a44fbf05791043a6773a04d7e6f14dcaaa6c277e00a4a1aa65f66a66490674ad"
+            "output_sha256": "a44fbf05791043a6773a04d7e6f14dcaaa6c277e00a4a1aa65f66a66490674ad",
+            "runtime_revision": "bcd839ec4f6710321b56b91a07ab09d499ed2b8c"
         }
     },
     "checks": {
@@ -57,12 +57,14 @@
     },
     "current": {
         "tests/history_matrix.php": "153f17640802faca627e8063ddef46b89ca008f3a68d13a3d50ef98d76cf0a11",
-        "src/ServiceWorkbench/Executor.php": "d4716333714edfa7e3593d5f3ba67b292cb3c7f9bd726b9a14f2cdc1c65b8498",
+        "src/ServiceWorkbench/Executor.php": "40a1fcdcd7e7d0ec726dd61d8a23eed70717fd28d82c95a1d2be6b6fd9e72bcf",
         "src/ServiceWorkbench/Analyses.php": "68ebd9390a31d5b055f652e426dc489a3c5e36053ea7f0552a1feea828b8bf08",
         "src/ServiceWorkbench/View.php": "12669583b0a8cbd8e96f67d9ba9876cab427c6fbdf410d5c7c4ab624d4e66079",
         "src/ServiceWorkbench/Pdf.php": "7fe70972b44fa6e2559f7c62bd61dfec0fa307777e446daab64bf6f525b37734",
         "src/ServiceWorkbench/MetricText.php": "2a864553d5922911886531cb18bc0c265bec560ea6a23aebb6ba48649a8e4c97",
         "src/ServiceWorkbench/Text.php": "85b9d7bf4f1149a4e76f38b4a61fb95ebb17fecb19943c07e2bd6a4d7f6b9d9f",
-        "src/ServiceWorkbench/DeclineContentContext.php": "74760d7994cc0646b9f10b4fd5c3a38312a80f6c5b5d0aa6c6ac202c85e04f49"
+        "src/ServiceWorkbench/DeclineContentContext.php": "74760d7994cc0646b9f10b4fd5c3a38312a80f6c5b5d0aa6c6ac202c85e04f49",
+        "src/Seo/ComparisonChecks.php": "e4eb27b539fd9c380bed38d0d3d1210fbbaab598b9ff771a8879d202f7a41432",
+        "src/Seo/PageCapture.php": "15beeaed85d695ca88976cd2c8c837fd1bad4235ca72b6bbe6783a8e66e8fbfd"
     }
 }
