@@ -52,7 +52,7 @@ try{
  $plans=[];
  foreach([
   'tenant'=>"SELECT id,user_id,method,event_type,created_at FROM login_events FORCE INDEX (idx_login_tenant_cursor) WHERE tenant_id=$tenant ORDER BY id DESC LIMIT 51",
-  'tickets'=>'SELECT t.id,t.subject,u.email FROM support_tickets t JOIN users u ON u.id=t.user_id ORDER BY t.status,t.updated_at DESC,t.id DESC LIMIT 101',
+  'tickets'=>ArchivePage::TICKET_QUEUE.' ORDER BY t.status,t.updated_at DESC,t.id DESC LIMIT 101',
   'refunds'=>"SELECT o.id FROM billable_operations o JOIN wallet_accounts w ON w.id=o.wallet_id JOIN users u ON u.id=w.user_id WHERE LOCATE('$tag',u.email)>0 ORDER BY o.id DESC LIMIT 20",
   'decisions'=>"SELECT id FROM operator_wallet_actions FORCE INDEX(idx_operator_operation) WHERE operation_id=$min ORDER BY id DESC LIMIT 20",
   'audit'=>'SELECT id,event FROM platform_admin_audit ORDER BY occurred_at DESC,id DESC LIMIT 101'
@@ -93,7 +93,51 @@ try{
    }
   }
  }
- foreach([['page'=>'-2'],['q'=>[]],['order'=>'unknown'],['q'=>str_repeat('x',201)]] as $bad){
+ // Follow the actual links after a newer row displaces the old first page.
+ $follow=static function(ArchivePage $page,string $rel):ArchivePage{
+  checkPage((bool)preg_match('~rel="'.$rel.'" href="([^"]+)"~',$page->controls('ru'),$match),'missing '.$rel);
+  parse_str(substr(html_entity_decode($match[1]),1),$query);
+  return new ArchivePage($query);
+ };
+ foreach(['audit','support'] as $section){
+  $load=static fn(ArchivePage $page)=>$section==='audit'?Ops::load($db,'audit',$page)[0]['rows']:ArchivePage::tickets($db,$page);
+  foreach(['default','desc','asc'] as $order){
+   $db->exec('SAVEPOINT before_insert');
+   $initial=new ArchivePage(['q'=>$tag,'order'=>$order]);
+   $before=$load($initial);
+   $expected=$load(new ArchivePage(['q'=>$tag,'order'=>$order,'page'=>'2']));
+   $date=$order==='asc'?'2025-01-01':'2027-01-01';
+   if($section==='audit')$db->exec("INSERT INTO platform_admin_audit(admin_id,event,occurred_at) VALUES($admin,'$tag-new','$date')");
+   else $db->exec("INSERT INTO support_tickets(tenant_id,user_id,subject,status,updated_at) VALUES($tenant,$u,'$tag-new','open','$date')");
+   $next=$follow($initial,'next');
+   checkPage($load($next)===$expected,"$section $order page drift");
+   checkPage($load($follow($next,'prev'))===$before,"$section $order backwards drift");
+   $last=$follow($next,'next');
+   checkPage(count($load($last))===min($n-200,100),'third page size');
+   checkPage($load($follow($last,'prev'))===$expected,'reverse middle');
+   $db->exec('ROLLBACK TO SAVEPOINT before_insert');
+  }
+ }
+ // Exercise the single-key paths without changing real account records.
+ foreach(['user_id','project_id','report_day'] as $key){
+  $expr=$key==='report_day'?"DATE_ADD('2000-01-01',INTERVAL n DAY)":'n';
+  $load=static fn(ArchivePage $page)=>$page->rows($db,"SELECT $expr AS $key FROM seq_archive WHERE n<=206",[$key],$key);
+  $db->exec('SAVEPOINT before_key');
+  $db->exec('DELETE FROM seq_archive WHERE n=206');
+  $page=new ArchivePage([]);
+  $first=$load($page);
+  $expected=$load(new ArchivePage(['page'=>2]));
+  $db->exec('INSERT INTO seq_archive VALUES(206)');
+  $next=$follow($page,'next');
+  checkPage($load($next)===$expected,$key.' boundaries');
+  checkPage($load($follow($next,'prev'))===$first,$key.' backwards');
+  $db->exec('ROLLBACK TO SAVEPOINT before_key');
+ }
+ try{
+  $load(new ArchivePage(['next'=>'["1","2"]']));
+  throw new RuntimeException('cursor arity accepted');
+ }catch(InvalidArgumentException $e){$checks++;}
+ foreach([['prev'=>[]],['next'=>'[]'],['next'=>'[1]'],['next'=>'["x"]','prev'=>'["x"]'],['next'=>'["<script>"]'],['page'=>'-2'],['q'=>[]],['order'=>'unknown'],['q'=>str_repeat('x',201)]] as $bad){
   try{new ArchivePage($bad);throw new RuntimeException('invalid filter accepted');}
   catch(InvalidArgumentException $e){$checks++;}
  }
