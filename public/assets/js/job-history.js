@@ -6,6 +6,11 @@ const [created,validated,loading,empty]={
  ru:['Создано','Проверено','Загрузка заданий…','Нет заданий с таким состоянием.'],
  uk:['Створено','Перевірено','Завантаження завдань…','Немає завдань із таким станом.']
 }[lang];
+const [signIn,noAccess,timedOut]={
+ en:['Sign in again to see your jobs.','You no longer have access to these jobs.','Request timed out. Try refreshing the list.'],
+ ru:['Войдите снова, чтобы увидеть задания.','Нет доступа к этим заданиям.','Время ожидания истекло. Обновите список.'],
+ uk:['Увійдіть знову, щоб побачити завдання.','Немає доступу до цих завдань.','Час очікування минув. Оновіть список.']
+}[lang];
 nav.setAttribute('aria-label',labels[0]);
 const states={all:labels[2],CREATED:created,VALIDATED:validated,RUNNING:labels[10],SUCCEEDED:labels[11],FAILED:labels[12],REJECTED:labels[13],REVIEW_REQUIRED:labels[14],REFUNDED:lang==='ru'?'Возврат':lang==='uk'?'Повернення':'Refunded'};for(const [v,t] of Object.entries(states)){const o=add(select,'option',t);o.value=v;}
 let page=1,pages=1,active=null,refreshTimer=null,refreshPending=false;
@@ -35,6 +40,7 @@ async function load(target=page,background=false){
   return;
  }
  const request=new AbortController(),status=select.value;
+ const timer=setTimeout(()=>request.abort(),20000);
  active=request;
  controls();
  list.setAttribute('aria-busy','true');
@@ -44,7 +50,19 @@ async function load(target=page,background=false){
  }
  try{
   const query=new URLSearchParams({action:'list',project_id:c.project,page:target,status});
-  const response=await fetch('/aivisiory/api/offline-jobs?'+query,{credentials:'same-origin',signal:request.signal});
+  const response=await fetch('/aivisiory/api/offline-jobs?'+query,{credentials:'same-origin',cache:'no-store',signal:request.signal});
+  if(active!==request)return;
+  if(response.status===401||response.status===403){
+   const focused=document.activeElement;
+   if(list.contains(focused)||nav.contains(focused))button.focus();
+   list.replaceChildren();
+   page=pages=1;
+   refreshPending=false;
+   clearTimeout(refreshTimer);
+   message.setAttribute('role','alert');
+   message.textContent=response.status===401?signIn:noAccess;
+   return;
+  }
   if(!response.ok)throw Error();
   const data=await response.json();
   if(active!==request)return;
@@ -66,8 +84,9 @@ async function load(target=page,background=false){
  }catch{
   if(active!==request)return;
   message.setAttribute('role','alert');
-  message.textContent=labels[7];
+  message.textContent=request.signal.aborted?timedOut:labels[7];
  }finally{
+  clearTimeout(timer);
   if(active===request){
    active=null;
    controls();

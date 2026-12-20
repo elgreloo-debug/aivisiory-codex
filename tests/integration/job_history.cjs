@@ -1,8 +1,9 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright-core');
+const engines=require('playwright-core');
 const {DASHBOARD_ADDRESS:address,PROJECT:project,SID:sid}=process.env;
-assert.equal(address,'127.0.0.1:8123');
+assert.match(address,/^127\.0\.0\.1:[1-9]\d{3,4}$/);
+assert.equal(process.env.AIVISIORY_DISPOSABLE_DB,'YES');
 const base='http://'+address;
 const words={
  ru:['Создано','Проверено','Ошибка','Не удалось загрузить задания','Нет заданий с таким состоянием.'],
@@ -10,19 +11,24 @@ const words={
  en:['Created','Validated','Failed','Unable to load jobs','No jobs match this state.']
 };
 (async()=>{
- const browser=await chromium.launch({executablePath:process.env.CHROME_BIN});
+ const engine=process.env.UI_ENGINE||'chromium';
+ const browser=await engines[engine].launch(engine==='chromium'?{executablePath:process.env.CHROME_BIN}:{});
  try{
   const p=await browser.newPage(),errors=[];
   p.setDefaultTimeout(6000);
   p.on('pageerror',e=>errors.push(e.name));
   await p.context().addCookies([{name:'PHPSESSID',value:sid,url:base}]);
-  let fail=false,hold;
+  let fail=false,hold,denied;
   const requests=[];
   await p.route('**/*',async route=>{
    const url=new URL(route.request().url());
    if(url.origin!==base)return route.abort();
    if(url.pathname.endsWith('/offline-jobs')&&url.searchParams.get('action')==='list'){
     requests.push(url.searchParams.get('status')+':'+url.searchParams.get('page'));
+    if(denied){
+     const status=denied;denied=null;
+     return route.fulfill({status,json:{error:'denied'}});
+    }
     if(fail){fail=false;return route.fulfill({status:503,body:'offline'});}
     if(hold){
      const wait=hold;
@@ -136,8 +142,20 @@ const words={
    await root.locator('button').first().press('Enter');
    await check(empty);
    assert.equal(await rows.count(),0);
+   for(const status of [401,403]){
+    await select.selectOption('all');
+    await check('1 / 3 · 41');
+    denied=status;
+    await next.press('Enter');
+    await root.locator('[role=alert]').waitFor();
+    assert.equal(await rows.count(),0,'inaccessible history after HTTP '+status);
+    assert.equal(await next.isDisabled(),true);
+    assert(await root.locator('button').first().evaluate(el=>el===document.activeElement));
+    await select.selectOption('RUNNING');
+    await check(empty);
+   }
    assert.deepEqual(errors,[]);
-   console.log('PASS history',lang,width,'503 retry, page 3, stale filter, background focus, empty');
+   console.log('PASS history',lang,width,'503 retry, page 3, stale filter, background focus, empty, denied 401/403');
   }
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
