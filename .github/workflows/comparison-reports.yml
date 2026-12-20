@@ -43,12 +43,13 @@ jobs:
           set -eu
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
           command -v pdftotext || sudo apt-get install -y poppler-utils
+          php tests/review_definitions.php
+          php tests/factor_specifications.php
           php tests/schema_value_boundaries.php
           php tests/schema_value_reports.php
           php tests/comparison_contract.php
           php tests/comparison_checks.php
           php tests/observation_review.php
-          php scripts/run_factor_pairs.php --strict > "$RUNNER_TEMP/controls.json"
           npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/ui" playwright-core@1.56.1 axe-core@4.10.3
           export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
           export CHROME_BIN="$(command -v google-chrome)"
