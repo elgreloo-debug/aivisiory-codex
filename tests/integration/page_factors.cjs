@@ -73,6 +73,10 @@ const base='http://'+DASHBOARD_ADDRESS;
      }
      const visible=compact(await p.innerText('#service-content'));
      const expected=service==='page_seo'?{
+       B24:after,J06:after?2:1,J10:after?4:null,J14:after,J16:after,J17:after,J11:after,
+       O03:after?95:50,C10:after?60000:-10000,C14:after,C17:after?1800:3700,C18:after?2100:3000,C21:after?0:70,
+       B09:!after,B23:after,B30:after,B31:after,D01:after,D02:after,D03:after,D04:after,D10:after,D11:after,
+       D13:after,D14:after,D15:after,D16:after,D17:after,D19:after,D20:after,D21:after?20:0,P16:!after,
        B21:after,B32:after,B28:after?true:null,B29:after?2:0,J09:after?[]:['x2 fit'],J12:after?[1,1]:[0,1],
        B07:after?'transactional':'informational',J01:!after,J02:false,J03:after,J04:false,J05:after,
        P04:after?100:50,B08:after,P06:after?[]:['x2 fit'],P08:!after,P11:!after,P13:after?[]:['battery']

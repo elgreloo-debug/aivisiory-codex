@@ -123,4 +123,39 @@ $expect($value($d,'J09'),null,'different languages');
 foreach(['entities'=>[],'intent'=>['query'=>'test','language'=>'zz'],'structure'=>0,'answer'=>[]] as $key=>$invalid){
     $d=$case;$d['page_capture']['content_review'][$key]=$invalid;$reject($d);
 }
+foreach([false,true] as $after){
+    $rows=$run(contentReviewCase($after));
+    $expected=['B24'=>$after,'J06'=>$after?2:1,'J10'=>$after?4:null,'J14'=>$after,'J16'=>$after,'J17'=>$after,'J11'=>$after,
+        'O03'=>$after?95.0:50.0,'C10'=>$after?60000:-10000,'C14'=>$after,'C17'=>$after?1800:3700,'C18'=>$after?2100:3000,
+        'C21'=>$after?0.0:70.0,'B09'=>!$after,'D21'=>$after?20.0:0.0,'P16'=>!$after];
+    foreach(explode(' ','B23 B30 B31 D01 D02 D03 D04 D10 D11 D13 D14 D15 D16 D17 D19 D20') as $id)$expected[$id]=$after;
+    foreach($expected as $id=>$v)$expect($rows[$id]['evidence']['value'],$v,$id);
+}
+$changed=static function(string $path,mixed $replacement){
+    $d=contentReviewCase(true);
+    $r=&$d['page_capture']['content_review'];
+    foreach(explode('.',$path) as $key)$r=&$r[$key];
+    $r=$replacement;
+    return $d;
+};
+foreach([
+    ['serp.complete',false,'J10',null],['serp.complete',false,'J06',null],['serp.complete',false,'J14',null],
+    ['demand.months.5.volume',100,'J16',null],['offer.query','delivery','B24',null],
+    ['performance.psi.error',['code'=>429],'O03',null],['performance.psi.strategy','desktop','C17',null],
+    ['performance.psi.lighthouseResult.audits.largest-contentful-paint.numericUnit','s','C17',null],
+    ['performance.field.device','mobile','C18',null],['performance.field.source','lab','C18',null],
+    ['performance.image.readable',false,'C10',null],['performance.cache_status','edge; detail=hit','C14',false],
+    ['performance.trace.main_tasks.1.duration_ms',50,'C21',0.0],['competitor.test_date','2026-01-02','J11',false]
+] as [$path,$v,$id,$want])$expect($value($changed('market_review.'.$path,$v),$id),$want,$id.' '.$path);
+foreach([
+    ['B09.paragraph','X2','B09',null],['D11.variant','Other','D11',false],['D13.result',null,'D13',false],
+    ['D14.consent',false,'D14',false],['D15.bins',[0,0,1,1,1],'D15',false],
+    ['D19.records.1.source','one','D19',false],['B30.method','','B30',false],
+    ['D03.kind','personal','D03',false],['D21.price_minor',0,'D21',100.0]
+] as [$path,$v,$id,$want])$expect($value($changed('editorial.'.$path,$v),$id),$want,$id.' '.$path);
+foreach(['market_review.serp.rival'=>$case['url'],'market_review.serp.date'=>'invalid','market_review.demand.months.1.month'=>'2024-01',
+    'market_review.performance.url'=>'https://other.example/','market_review.performance.trace.end_ms'=>50,
+    'market_review.performance.trace.main_tasks.1.at_ms'=>10,'editorial.D21.base_minor'=>0,'editorial.D15.bins'=>[2],
+    'editorial.D04.date'=>'2026-02-30','editorial.D13.end'=>'2020-01-01','editorial.Z99'=>['value'=>1]] as $path=>$v)
+    $reject($changed($path,$v));
 echo "PASS $n content review checks\n";

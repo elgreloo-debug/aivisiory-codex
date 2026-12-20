@@ -29,6 +29,10 @@ function contentReviewCase(bool $after=false):array
         $content_review['graph']['pages'][0]['links']=['https://example.org/b','https://example.org/c'];
         $content_review['graph']['pages'][2]['links']=[$url];
     }
+    require_once __DIR__.'/MarketReviewCases.php';
+    [$extra,$inputs]=marketReviewCase($url,$after);
+    $content_review+=$inputs;
+    $html=str_replace('</main>',$extra.'</main>',$html);
     return compact('url','html')+['http_evidence'=>['status'=>200,'observed_at'=>'2026-01-01T00:00:00Z','headers'=>[]],
         'page_capture'=>compact('url','content_review')];
 }

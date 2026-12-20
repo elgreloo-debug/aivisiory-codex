@@ -6,12 +6,46 @@ use AIVisiory\Crawl\UrlReference;
 use AIVisiory\ServiceWorkbench\Input;
 require_once __DIR__.'/HtmlTextEvidence.php';
 require_once __DIR__.'/QueryReview.php';
+require_once __DIR__.'/MarketReview.php';
+require_once __DIR__.'/EditorialReview.php';
 require_once __DIR__.'/../ServiceWorkbench/Input.php';
 
 /** Bounded static review. Only the selected page is parsed, other sources are declared lists. */
 final class ContentReview
 {
     private const TIPS=[
+        'B24'=>['Check offer terms against the price query.','Сверьте условия предложения с запросом цены.','Звірте умови пропозиції із запитом ціни.'],
+        'J06'=>['Review distinct organic hosts.','Проверьте разные хосты в органике.','Перевірте різні хости в органіці.'],
+        'J10'=>['Check the organic position without ads.','Сверьте позицию без рекламы.','Звірте позицію без реклами.'],
+        'J14'=>['Verify the local pack for this city.','Проверьте местный блок для города.','Перевірте місцевий блок для міста.'],
+        'J16'=>['Check peak months over two full years.','Сверьте пики за два полных года.','Звірте піки за два повні роки.'],
+        'J17'=>['Verify price and delivery cues.','Сверьте признаки цены и доставки.','Звірте ознаки ціни й доставки.'],
+        'J11'=>['Check the rival test method and date.','Уточните метод и дату теста конкурента.','Уточніть метод і дату тесту конкурента.'],
+        'O03'=>['Repeat the lab score on the same device type.','Повторите замер баллов на том же типе устройства.','Повторіть вимір балів на тому ж типі пристрою.'],
+        'C10'=>['Compare bytes saved and legibility.','Сверьте экономию байтов и читаемость.','Звірте економію байтів і читабельність.'],
+        'C14'=>['Check Cache-Status on a repeat visit.','Проверьте Cache-Status при повторе.','Перевірте Cache-Status при повторі.'],
+        'C17'=>['Check mobile lab LCP in ms.','Проверьте мобильный лабораторный LCP в мс.','Перевірте мобільний лабораторний LCP у мс.'],
+        'C18'=>['Compare desktop field p75 in ms.','Сверьте полевой p75 для компьютеров в мс.','Звірте польовий p75 для комп’ютерів у мс.'],
+        'C21'=>['Inspect tasks over 50 ms.','Проверьте задачи дольше 50 мс.','Перевірте завдання довші за 50 мс.'],
+        'B09'=>['Check attribution of matching text.','Проверьте ссылку на источник совпадения.','Перевірте посилання на джерело збігу.'],
+        'B23'=>['Check the reference and variant.','Сверьте эталон и вариант.','Звірте еталон і варіант.'],
+        'B30'=>['Verify the original test method.','Уточните метод собственного опыта.','Уточніть метод власного досліду.'],
+        'B31'=>['Check compatible parts and steps.','Сверьте совместимость деталей и шаги.','Звірте сумісність деталей і кроки.'],
+        'D01'=>['Check setup and measurements.','Сверьте установку и замеры.','Звірте встановлення й виміри.'],
+        'D02'=>['Verify author credentials.','Проверьте квалификацию автора.','Перевірте кваліфікацію автора.'],
+        'D03'=>['Check independence of the association.','Проверьте независимость ассоциации.','Перевірте незалежність асоціації.'],
+        'D04'=>['Verify the dated correction and source.','Сверьте дату исправления и источник.','Звірте дату виправлення і джерело.'],
+        'D10'=>['Check method, source and sample.','Сверьте метод, источник и выборку.','Звірте метод, джерело й вибірку.'],
+        'D11'=>['Check the dated product specification.','Сверьте спецификацию товара на дату.','Звірте специфікацію товару на дату.'],
+        'D13'=>['Review baseline, change and result.','Сверьте исходное значение, изменение и итог.','Звірте початкове значення, зміну й підсумок.'],
+        'D14'=>['Verify documented consent separately.','Проверьте документ согласия отдельно.','Перевірте документ згоди окремо.'],
+        'D15'=>['Reconcile rating totals and unique reviews.','Сверьте оценки и уникальные отзывы.','Звірте оцінки й унікальні відгуки.'],
+        'D16'=>['Confirm publisher and editor.','Уточните издателя и редактора.','Уточніть видавця й редактора.'],
+        'D17'=>['Review correction and dating rules.','Сверьте правила правок и датировки.','Звірте правила правок і датування.'],
+        'D19'=>['Verify the same entity across sources.','Сверьте объект в разных источниках.','Звірте об’єкт у різних джерелах.'],
+        'D20'=>['Check seller identity on returns.','Сверьте продавца при возврате.','Звірте продавця під час повернення.'],
+        'D21'=>['Check the discount percentage against price history.','Сверьте процент скидки с историей цены.','Звірте відсоток знижки з історією ціни.'],
+        'P16'=>['Review the cited version.','Проверьте версию цитируемого источника.','Перевірте версію цитованого джерела.'],
         'B21'=>['Check the model and subject in the body.','Сверьте модель и предмет сравнения в тексте.','Звірте модель і предмет порівняння у тексті.'],
         'B28'=>['Check links in both directions for each article.','Проверьте двусторонние ссылки каждой статьи.','Перевірте двосторонні посилання кожної статті.'],
         'B29'=>['Verify missing names and aliases.','Сверьте недостающие названия и синонимы.','Звірте відсутні назви й синоніми.'],
@@ -114,7 +148,7 @@ final class ContentReview
 
     public static function analyze(mixed $input,array $text,string $url,?int $status,bool $meta,bool $header,array $basis,string $lang):array
     {
-        self::check(is_array($input)&&!array_diff(array_keys($input),['keywords','attributes','comparison','graph','entities','topic_map','answer','intent','structure']));
+        self::check(is_array($input)&&!array_diff(array_keys($input),['keywords','attributes','comparison','graph','entities','topic_map','answer','intent','structure','market_review','editorial']));
         $i=match($lang){'ru'=>1,'ua','uk'=>2,default=>0};
         $basis=['measurement_version'=>PageCapture::VERSION,'html_sha256'=>$basis['html_sha256'],
             'input_sha256'=>$basis['capture_sha256']];
@@ -132,6 +166,8 @@ final class ContentReview
                 'recommendation'=>"$id · $label. $tip",'verification_method'=>$tip,
                 'limitation'=>['Supplied data only.','Только переданные данные.','Лише надані дані.'][$i]];
         };
+        if(array_key_exists('market_review',$input))MarketReview::analyze($input['market_review'],$url,$text,$add);
+        if(array_key_exists('editorial',$input))EditorialReview::analyze($input['editorial'],$text,$add);
         $body=Input::key($text['text']);
         if(array_key_exists('intent',$input))QueryReview::classify($input['intent'],$add);
         if(array_key_exists('structure',$input)){
