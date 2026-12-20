@@ -32,6 +32,27 @@ foreach ($general as $id=>[, $score]) {
     if ($score!==($accepted?100:0)) throw new RuntimeException("General status mismatch $id");
     if (!$accepted) continue;
     $confirmed++;
+    if ($id==='imports:factor-chain') {
+        $path=$entry['evidence']??'';
+        if (!preg_match('~^verification/import-factors-([a-f0-9]{8})/review\.json$~D',$path,$parts))
+            throw new RuntimeException('Missing import factor proof');
+        $proof=json_decode(file_get_contents("$root/$path"),true,32,JSON_THROW_ON_ERROR);
+        $run=$proof['ci'];
+        if ($run['conclusion']!=='success' || $run['name']!=='Imported report factor parity'
+            || !str_starts_with($run['headSha'],$parts[1])
+            || !preg_match('~^https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/[0-9]+$~D',$run['url']))
+            throw new RuntimeException('Unconfirmed import test run');
+        foreach (['comparisons'=>8014,'format_checks'=>395,'pilot_rows_per_source'=>10000,
+            'mobile'=>['ru','ua','en'],'O11'=>'NOT_MEASURED'] as $control=>$value)
+            if (($proof[$control]??null)!==$value) throw new RuntimeException("Missing import control $control");
+        foreach (['src/ServiceWorkbench/LargeDataset.php','src/Seo/DatasetFactorEvidence.php',
+            'public/api/large_datasets.php','public/assets/js/large-datasets.js','config/large_dataset_text_20261106.json',
+            'tests/integration/import_equivalence.php','tests/integration/large_factor_limit.php',
+            'tests/integration/large_factor_parity.php','tests/integration/large_factor_ui.py',
+            '.github/workflows/import-factors.yml','docs/IMPORT_FACTORS_RU.md'] as $file)
+            if (!hash_equals($proof['sources'][$file]??'',hash_file('sha256',"$root/$file")))
+                throw new RuntimeException("Stale import factor proof $file");
+    }
     if ($id==='backup:recovery') {
         $path=$entry['evidence']??'';
         if (!preg_match('~^verification/recovery-[a-f0-9]{8}/review\.json$~D',$path)) throw new RuntimeException('Missing PITR proof');
