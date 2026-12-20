@@ -3,23 +3,6 @@ declare(strict_types=1);
 namespace AIVisiory\Dashboard;
 require_once __DIR__.'/../Seo/ReportListText.php';
 final class RecentReports {
- public static function listForProject(\PDO $db,int $tenant,int $user,int $project,int $limit=8,string $urlFilter="",string $status="all"):array {
-  if(min($tenant,$user,$project)<1)throw new \InvalidArgumentException('INVALID_SCOPE');
-  $limit=max(1,min(100,$limit));
-  $urlFilter=trim($urlFilter);if(!mb_check_encoding($urlFilter,'UTF-8')||mb_strlen($urlFilter,'UTF-8')>200)throw new \InvalidArgumentException("FILTER_TOO_LONG");
-  if(!in_array($status,["all","issues","passed"],true))throw new \InvalidArgumentException("INVALID_FILTER");
-  $sql='SELECT c.id AS check_id,c.url_id,c.checked_at,c.issues,c.passed,pu.url FROM seo_page_checks c INNER JOIN projects p ON p.id=c.project_id AND p.tenant_id=c.tenant_id AND p.archived_at IS NULL INNER JOIN project_urls pu ON pu.id=c.url_id AND pu.project_id=c.project_id AND pu.tenant_id=c.tenant_id INNER JOIN project_memberships pm ON pm.project_id=c.project_id AND pm.tenant_id=c.tenant_id AND pm.user_id=:u AND pm.revoked_at IS NULL INNER JOIN tenant_memberships tm ON tm.tenant_id=c.tenant_id AND tm.user_id=:u2 AND tm.revoked_at IS NULL WHERE c.tenant_id=:t AND c.project_id=:p';
-  $params=['u'=>$user,'u2'=>$user,'t'=>$tenant,'p'=>$project];
-  if($urlFilter!==''){$sql.=' AND pu.url LIKE :url ESCAPE \'!\'';$params['url']='%'.str_replace(['!','%','_'],['!!','!%','!_'],$urlFilter).'%';}
-  if($status==='issues')$sql.=' AND c.issues > 0';
-  if($status==='passed')$sql.=' AND c.issues = 0';
-  $sql.=' ORDER BY c.id DESC LIMIT '.$limit;
-  $q=$db->prepare($sql);$q->execute($params);return $q->fetchAll(\PDO::FETCH_ASSOC);
- }
- public static function countForProject(\PDO $db,int $tenant,int $user,int $project,string $urlFilter="",string $status="all",string $from="",string $to=""):int {
-  [$where,$params]=self::queryParts($tenant,$user,$project,$urlFilter,$status,$from,$to);
-  $q=$db->prepare('SELECT COUNT(*) '.$where);$q->execute($params);return max(0,(int)$q->fetchColumn());
- }
  private static function queryParts(int $tenant,int $user,int $project,string $urlFilter,string $status,string $from,string $to):array {
   if(min($tenant,$user,$project)<1)throw new \InvalidArgumentException('INVALID_SCOPE');
   $urlFilter=trim($urlFilter);if(!mb_check_encoding($urlFilter,'UTF-8')||mb_strlen($urlFilter,'UTF-8')>200)throw new \InvalidArgumentException('FILTER_TOO_LONG');

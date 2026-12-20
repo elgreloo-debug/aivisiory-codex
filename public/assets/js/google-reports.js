@@ -4,6 +4,7 @@
  const cfg = JSON.parse(el('report-config').textContent);
  const tr = (en,ru,uk) => ({en,ru,uk})[cfg.lang];
  const projectLabel = () => tr('Project','Проект','Проєкт')+' · '+cfg.host;
+ const loading = tr('Loading…','Загрузка…','Завантаження…');
  const retry = tr('Check access and reconnect.','Проверьте доступ и подключитесь заново.','Перевірте доступ і підключіться знову.');
  const mismatch = tr('This resource does not cover this site or page.','Ресурс не охватывает этот сайт или страницу.','Ресурс не охоплює цей сайт або сторінку.');
  const denied = tr('Google access was not granted.','Google не предоставил доступ.','Google не надав доступу.');
@@ -144,7 +145,7 @@
    }
    const state=cache.get(dimension);
    const rows=state.rows;
-   const text=state.error||(state.busy?tr('Loading…','Загрузка…','Завантаження…'):
+   const text=state.error||(state.busy?loading:
     rows.length?tr('Rows','Строк','Рядків')+' · '+rows.length:tr('No data','Нет данных','Немає даних'));
    add(box,'p',text).setAttribute('role','status');
    if(rows.length) {
@@ -312,7 +313,7 @@
   const size=ga?10000:25000;
   let start=0;
   async function next() {
-   state.more=null;state.message=tr('Loading…','Загрузка…','Завантаження…');paint();
+   state.more=null;state.message=loading;paint();
    try {
     const [path,body]=query(ga,key,days,'');
     Object.assign(body,ga?{dimensions:[{name:'hostName'},{name:'pagePathPlusQueryString'}],
@@ -551,7 +552,7 @@
    }
   }
   async function load(active) {
-   status.textContent=tr('Loading…','Загрузка…','Завантаження…');
+   status.textContent=loading;
    try {
     const items=[];
     if(ga) {
@@ -616,7 +617,7 @@
    updateSites(); render();
    if(!token||!key||chooser.disabled) return;
    if(reloadPages) loadPages(name,key,days,api);
-   status.textContent=tr('Loading…','Загрузка…','Завантаження…');
+   status.textContent=loading;
    try {
     const [path,body]=query(ga,key,days);
     await check(targetId);

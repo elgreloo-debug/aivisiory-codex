@@ -41,11 +41,4 @@ final class ImpactCalculator {
             'direction'=>$delta==0.0?'UNCHANGED':(($metric==='average_position' ? $delta<0 : $delta>0)?'IMPROVED':'WORSENED'),
             'causality'=>'CAUSAL_EFFECT_NOT_ESTABLISHED'];
     }
-    public static function verifiedIssues(array $before, array $after): int {
-        $previous=[]; foreach($before as $i){if(($i['state']??'')==='OPEN')$previous[$i['fingerprint']]=true;}
-        foreach($after as $i){if(($i['state']??'')==='OPEN'||($i['state']??'')==='UNKNOWN')unset($previous[$i['fingerprint']]);}
-        // Missing issues are not automatically verified: require explicit VERIFIED_FIXED.
-        $verified=[];foreach($after as $i){if(($i['state']??'')==='VERIFIED_FIXED')$verified[$i['fingerprint']]=true;}
-        return count(array_intersect_key($previous,$verified));
-    }
 }

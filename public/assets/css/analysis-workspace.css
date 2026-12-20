@@ -3,8 +3,6 @@
 
 .billing-state{border-left:4px solid #9b6b00;background:#fff8e7;padding:12px 14px;border-radius:6px}
 
-.billing-state{border-left:4px solid #9b6b00;background:#fff8e7;padding:12px 14px;border-radius:6px}
-
 /* Supplied attribution evidence: keep columns distinct and contain narrow screens. */
 .allocation-evidence .table-responsive { max-width: 100%; overflow-x: auto; }
 .allocation-evidence table { width: 100%; border-collapse: collapse; }
