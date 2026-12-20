@@ -32,6 +32,38 @@ foreach ($general as $id=>[, $score]) {
     if ($score!==($accepted?100:0)) throw new RuntimeException("General status mismatch $id");
     if (!$accepted) continue;
     $confirmed++;
+    if ($id==='imports:schemas') {
+        $path=$entry['evidence']??'';
+        if (!preg_match('~^verification/import-schemas-([a-f0-9]{8})/review\.json$~D',$path,$parts))
+            throw new RuntimeException('Missing import matrix');
+        $proof=json_decode(file_get_contents("$root/$path"),true,32,JSON_THROW_ON_ERROR);
+        $run=$proof['ci'];
+        $lines=$proof['checks'];
+        if ($proof['criterion']!==$id || $proof['status']!=='COMPLETE_LOCAL'
+            || $run['name']!=='Google import schema matrix' || $run['conclusion']!=='success'
+            || $run['headSha']!==$proof['revision'] || !str_starts_with($run['headSha'],$parts[1])
+            || $run['url']!=='https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/'.$run['databaseId']
+            || count($lines)!==15 || hash('sha256',implode("\n",$lines)."\n")!==$proof['output_sha256']
+            || !str_starts_with($lines[0],'PASS GA4 73440 combinations, 146880 expected rows')
+            || !str_starts_with($lines[1],'PASS GSC 1566 combinations')
+            || !preg_match('/^PASS ([0-9]+) canonical timezones/',$lines[2],$zones) || (int)$zones[1]<350
+            || !str_starts_with($lines[13],'PASS 97 checks, 16 MySQL imports and replays')
+            || !str_starts_with($lines[14],'PASS 395 checks, 20 imports and replays'))
+            throw new RuntimeException('Incomplete import matrix');
+        foreach ($lines as $line) {
+            if (!str_starts_with($line,'PASS ') && (json_decode($line,true)['status']??null)!=='PASS')
+                throw new RuntimeException('Unsuccessful schema check');
+        }
+        foreach (['config/import_contracts_v511.json','tests/native_schema_product.php',
+            'tests/integration/native_schema_storage.php','src/ServiceWorkbench/NativeImport.php',
+            'src/ServiceWorkbench/NativeBatchImport.php','src/ServiceWorkbench/RawSourceImport.php',
+            'src/ServiceWorkbench/Analytics.php'] as $file)
+            if (!isset($proof['sources'][$file])) throw new RuntimeException("Missing import source $file");
+        foreach ($proof['sources'] as $file=>$digest)
+            if (!is_file("$root/$file")||!hash_equals($digest,hash_file('sha256',"$root/$file")))
+                throw new RuntimeException("Stale schema evidence $file");
+        echo "PASS native import matrix, MySQL replay and schema dependencies\n";
+    }
     if ($id==='imports:factor-chain') {
         $path=$entry['evidence']??'';
         if (!preg_match('~^verification/import-factors-([a-f0-9]{8})/review\.json$~D',$path,$parts))

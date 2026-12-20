@@ -1,0 +1,80 @@
+{
+  "environment": "Local isolated PHP/MySQL, synthetic data, no paid or customer calls. Browser engines on Linux, no physical iPhone or screen reader.",
+  "revision": "30d350f056a5e57f39c3c6cc457bbddd473f05ae",
+  "php": {
+    "tests/client_research.php": [
+      "PASS 13369 checks, 49 demo services, 39 existing operations, 3 languages, zero live requests"
+    ],
+    "tests/research_scope.php": [
+      "PASS 216 query contexts and 147 filter forms, no transport",
+      "PASS city volume, country CPC, reviews, reorder and missing data guards"
+    ],
+    "tests/research_sandbox.php": [
+      "PASS 37 services, 10 sandbox plans and response shapes, status, cost and envelope guards",
+      "PASS 10 invalid metric types, 37 service summaries and malformed snapshot isolation"
+    ],
+    "tests/advice_evidence.php": [
+      "PASS 36 localized advice contracts, evidence links and 504 rejected selections and envelopes, no model calls"
+    ]
+  },
+  "audit": {
+    "chromium": [
+      "PASS project audit coverage, zero, missing, invalid, reset and CSV chromium ru",
+      "PASS project audit coverage, zero, missing, invalid, reset and CSV chromium uk",
+      "PASS project audit coverage, zero, missing, invalid, reset and CSV chromium en"
+    ],
+    "webkit": [
+      "PASS project audit coverage, zero, missing, invalid, reset and CSV webkit ru",
+      "PASS project audit coverage, zero, missing, invalid, reset and CSV webkit uk",
+      "PASS project audit coverage, zero, missing, invalid, reset and CSV webkit en"
+    ],
+    "firefox": [
+      "PASS project audit coverage, zero, missing, invalid, reset and CSV firefox ru",
+      "PASS project audit coverage, zero, missing, invalid, reset and CSV firefox uk",
+      "PASS project audit coverage, zero, missing, invalid, reset and CSV firefox en"
+    ]
+  },
+  "audit_csv_subset": [
+    "PASS audit CSV, JSON isolation, domain refusal and reset ru",
+    "PASS audit CSV, JSON isolation, domain refusal and reset ua",
+    "PASS audit CSV, JSON isolation, domain refusal and reset en"
+  ],
+  "research_csv": {
+    "revision": "fd8234329c8ef6de4a59d429cf84582f882e9d81",
+    "checks": [
+      "PASS audit CSV, JSON isolation, domain refusal and reset ru",
+      "PASS selected query and evidence navigation ru",
+      "PASS 49 CSV exports ru",
+      "PASS audit CSV, JSON isolation, domain refusal and reset ua",
+      "PASS selected query and evidence navigation ua",
+      "PASS 49 CSV exports ua",
+      "PASS audit CSV, JSON isolation, domain refusal and reset en",
+      "PASS selected query and evidence navigation en",
+      "PASS 49 CSV exports en"
+    ]
+  },
+  "sources": {
+    "tests/client_research.php": "02f6bf6adc1eb9240ef703ccffd45491a6da0a56daee50bf335be8df0a5c09fe",
+    "tests/research_scope.php": "706f857465962824f77aaeb708db8136b718b2c2af448cc6b2fed6551065ca05",
+    "tests/research_sandbox.php": "cb2b38385820435adba76b5ab847bc87593dc0f1277a5050ec151f80bd8144e4",
+    "tests/advice_evidence.php": "a49bcba5f45c509d69b54ba3d1f80be24554af40895801fce900053b253b54a0",
+    "src/Research/Advice.php": "bf78128fa4abd63fdfc4b6a5d6d04842e3c241413e82f6be2af784b4d3f8a042",
+    "src/Research/AdviceEvidence.php": "bf45bd04dcd5480cf7e7be6c41a06b22bc1ac19533ae60a13d27757f91d15d20",
+    "src/Research/GoogleSerp.php": "809872abd380a911b24ccff7a22a505b88d3fd300e81fb091c48f8e58820a79f",
+    "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
+    "src/Research/Menu.php": "922aea3e2fa9f08f492988a8d0dea7659d4c2ad819bfd085c7b2f84903215b85",
+    "src/Research/Page.php": "ffcaea8358a99d0196962ba637b7d0f03b48696f89e800729bdf2ce8675d151a",
+    "src/Research/ProjectAudit.php": "5d066767ad15726610ab47d6eb324ffb537b3b64d80c1c24da68d68bd8687f1b",
+    "src/Research/Reports.php": "76d75bc938a73b8da6bed77ceb8ca969e9647d8afdd2605c68823b6ce497774b",
+    "src/Research/Requests.php": "94d686d13490f234aee1fd5c0ad93e0fb30baf9e36349066ad4e66d2587b9c5f",
+    "src/Research/Sample.php": "69b4781d02ec20054030449cdd3d824090be49a77d79296c08c607050aeeb0a5",
+    "src/Research/SandboxFeed.php": "a0b943ce01b8e706b35bab05bdfac7b084b27d614107b0308fd9f8b390a7dc6c",
+    "src/Research/SerpPanel.php": "931a42a5fd53022fdcc992cf00a6e5ee59dfed9be43a2447312597d01b85da3c",
+    "tests/browser_audit_quality.cjs": "daf8a420c450786e19baa976411ce0013691df5247747ac26244a4e559c798e0",
+    "public/assets/js/project-audit.js": "b5aefa873dbd2fbedb3ff73582a389be5a1cedb0880806511b0cebf4bea8c540",
+    "tests/integration/research_csv.py": "c67d4fe3e5cc8ce7be183b442f8a5e008c0a3bb310af100a430d4f37e0c3c87e",
+    "public/assets/js/research.js": "e6b2f99cb458a93d86f6d645681e931467b3ad49f08ab7160aa1df9668310f0e",
+    "public/assets/js/report-csv.js": "145f598e882ccd37fc62c522ea1daf87a95886a4658ceafcb824a4d6c08f6c0f",
+    "config/research_services.json": "8f6a7bc59648a6a4a7016e2911f5ee69166623c65205a5394ac321963e82c131"
+  }
+}
