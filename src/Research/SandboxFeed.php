@@ -76,7 +76,22 @@ final class SandboxFeed
         foreach ($items as $row) {
             if (!is_array($row)||array_is_list($row)) throw new \UnexpectedValueException('INVALID_SANDBOX_ROW');
         }
-        $fields=match($route){
+        $fields=self::fields($route);
+        foreach ($items as $item) self::validateRow($route,$fields,$item);
+        $counts=['items'=>count($items)];
+        foreach ($fields as $field) {
+            $counts[$field]=count(array_filter($items,static fn(array $item)=>match($route){
+                'organic'=>($item['type']??null)===$field,
+                'links'=>($item[$field]??null)===true,
+                default=>$field==='rating'?isset($item['rating']['value']):isset($item[$field]),
+            }));
+        }
+        return $counts;
+    }
+
+    private static function fields(string $route):array
+    {
+        return match($route){
             'organic'=>['organic','paid','ai_overview','people_also_ask'],
             'links'=>['dofollow','is_new','is_lost','is_broken'],
             'volume'=>['search_volume','monthly_searches','cpc'],
@@ -87,28 +102,71 @@ final class SandboxFeed
             'maps','grid'=>['title','rating'],
             'reviews'=>['rating'],
         };
-        $counts=['items'=>count($items)];
+    }
+
+    private static function validateRow(string $route,array $fields,array $row):void
+    {
+        if ($route==='organic') $fields=['type'];
+        $number=static fn($v)=>(is_int($v)||is_float($v))&&is_finite($v)&&$v>=0;
         foreach ($fields as $field) {
-            $counts[$field]=count(array_filter($items,static fn(array $item)=>match($route){
-                'organic'=>($item['type']??null)===$field,
-                'links'=>($item[$field]??null)===true,
-                default=>isset($item[$field]),
-            }));
+            if (!isset($row[$field])) {
+                if ($field==='type') throw new \UnexpectedValueException('INVALID_SANDBOX_TYPE');
+                continue;
+            }
+            $v=$row[$field];
+            $ok=match($field) {
+                'is_new','is_lost','is_broken','dofollow'=>is_bool($v),
+                'search_volume','backlinks','lost_backlinks','new_backlinks'=>is_int($v)&&$v>=0,
+                'keyword_difficulty'=>$number($v)&&$v<=100,
+                'domain_rank','cpc'=>$number($v),
+                'rating'=>is_array($v)&&array_key_exists('value',$v)
+                    &&($v['value']===null||($number($v['value'])&&$v['value']<=5)),
+                'monthly_searches'=>is_array($v)&&array_is_list($v),
+                'keyword_info'=>is_array($v)&&!array_is_list($v),
+                'date'=>is_string($v)&&preg_match('/^(\d{4})-(\d\d)-(\d\d)(?: (?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d [+-](?:0\d|1[0-4]):[0-5]\d)?$/D',$v,$parts)
+                    &&checkdate((int)$parts[2],(int)$parts[3],(int)$parts[1]),
+                default=>is_string($v)&&trim($v)!=='',
+            };
+            if (!$ok) throw new \UnexpectedValueException('INVALID_SANDBOX_FIELD');
         }
-        return $counts;
+    }
+
+    private static function snapshot(int $id,string $file):?array
+    {
+        if (is_link($file)||!is_file($file)||!is_readable($file)) return null;
+        $raw=@file_get_contents($file,false,null,0,65537);
+        if ($raw===false||strlen($raw)>65536) return null;
+        $info=json_decode($raw,true,10);
+        if (!is_int($info['timestamp']??null)||$info['timestamp']<=0||$info['timestamp']>time()
+            ||!is_array($info['counts']??null)||!is_array($info['services']??null)) return null;
+        $expected=[];
+        foreach (self::plans() as $route=>$plan) {
+            if (!isset($plan['services'][$id])) continue;
+            $expected[]=$route;
+            $counts=$info['counts'][$route]??null;
+            if (!is_array($counts)||!is_int($counts['items']??null)||$counts['items']<0
+                ||count($counts)!==count(self::fields($route))+1) return null;
+            $classified=0;
+            foreach (self::fields($route) as $field) {
+                $n=$counts[$field]??null;
+                if (!is_int($n)||$n<0||$n>$counts['items']) return null;
+                if ($route==='organic') $classified+=$n;
+            }
+            if ($classified>$counts['items']) return null;
+        }
+        return $expected&&($info['services'][$id]??null)===$expected?$info:null;
     }
 
     public static function display(int $id,callable $t):void
     {
         $file=getenv('AIVISIORY_SANDBOX_SUMMARY');
-        if ($id>80 || !$file || !is_file($file) || !is_readable($file) || filesize($file)>65536) return;
-        $info=json_decode((string)file_get_contents($file),true,10);
-        if (!is_array($info['services'][$id]??null) || !is_int($info['timestamp']??null)) return;
+        if ($id<44||$id>80||!$file) return;
+        $info=self::snapshot($id,$file);
+        if (!$info) return;
         $e=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
         echo '<details class="about"><summary>DataForSEO Sandbox · ',gmdate('Y-m-d H:i',$info['timestamp']),' UTC</summary><p>',
             $t('Тест API на отдельной выборке. Числа показывают количество строк с признаком. Фильтры проекта здесь не действуют.|Перевірка API на окремій вибірці. Числа показують кількість рядків з ознакою. Фільтри проєкту тут не діють.|Separate API sample. Counts show rows with each field or feature. Project filters do not apply.'),'</p>';
         foreach ($info['services'][$id] as $route) {
-            if (!is_string($route) || !isset(self::ROUTES[$route]) || !is_array($info['counts'][$route]??null)) continue;
             echo '<p><b>',$e($route),'</b>';
             foreach ($info['counts'][$route] as $key=>$v) if (is_int($v)) echo ' · ',$e($key),' ',$v;
             echo '</p>';

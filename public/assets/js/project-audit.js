@@ -22,7 +22,7 @@
     if(!d||d.project!==sample.project||d.domain!==sample.domain||typeof d.demo!=='boolean'
       ||Object.keys(d).some(k=>!allowed.includes(k))||!bounded(d.days,366)||!d.days
       ||typeof d.date!=='string'||!/^\d{4}-\d\d-\d\d$/.test(d.date)||new Date(d.date).toISOString().slice(0,10)!==d.date
-      ||typeof d.market!=='string'||!d.market.trim()||d.market.length>100)throw Error();
+      ||typeof d.market!=='string'||!d.market.trim()||d.market.length>100||/[\x00-\x1f\x7f]/.test(d.market))throw Error();
     for(const [k,v] of Object.entries(d)){
       if(v===null||['project','domain','demo','date','market','days'].includes(k))continue;
       if(k==='da'){
@@ -30,11 +30,11 @@
       }else if(k==='geo'){
         if(typeof v!=='object'||Array.isArray(v)||Object.keys(v).length>12)throw Error();
         for(const [name,row] of Object.entries(v)){
-          if(!/^[\p{L}\d ._-]{1,40}$/u.test(name)||!Array.isArray(row)||row.length!==3||
+          if(!name.trim()||!/^[\p{L}\d ._-]{1,40}$/u.test(name)||!Array.isArray(row)||row.length!==3||
             !row.every(x=>bounded(x))||row[1]>row[0]||row[2]>row[0])throw Error();
         }
       }else if(decimal.includes(k)){
-        if(!Number.isFinite(v)||v<0||v>(['spam','propensity'].includes(k)?100:1e6))throw Error();
+        if(!Number.isFinite(v)||(k==='average'&&v<1)||v<0||v>(['spam','propensity'].includes(k)?100:1e6))throw Error();
       }else if(!bounded(v))throw Error();
     }
     for(const keys of [['clicks','impressions'],['top3','top10','top20','top100','tracked'],['inOverview','overviews','tracked'],['domains','links'],['indexed','submitted'],['referrals','sessions']]){
@@ -126,13 +126,23 @@
       ['INP',d.inp,200,t('Проверьте длинные обработчики кликов, разделите их на короткие задачи.','Перевірте довгі обробники кліків, розділіть їх.','Identify and split long click handlers.')],
       ['CLS',d.cls,.1,t('Зарезервируйте место под изображения и баннеры.','Зарезервуйте місце під зображення й банери.','Reserve space for images and banners.')]
     ])if(value>limit)issues.push(['P2 · '+metric+' '+n(value)+' → ≤ '+n(limit),hint+' '+t('Повторите замер на том же устройстве.','Повторіть замір на тому ж пристрої.','Measure again on the same device.')]);
+    const checks=[['HTTP 404/410',d.broken],['LCP',d.lcp],['INP',d.inp],['CLS',d.cls]];
+    const missing=checks.filter(([,value])=>value==null).map(([name])=>name);
+    const coverage=t('Проверки HTTP и скорости','Перевірки HTTP і швидкості','HTTP and speed checks')
+      +' · '+(checks.length-missing.length)+'/'+checks.length;
+    const verdict=missing.length===checks.length
+      ?t('Нет данных для проверки.','Немає даних для перевірки.','No measurements available.')
+      :issues.length?t('Обнаружено проблем','Виявлено проблем','Issues found')+' · '+issues.length
+      :t('В доступных измерениях проблем не выявлено.','У доступних вимірюваннях проблем не виявлено.','No issues in available measurements.');
+    const summary=coverage+' · '+verdict+(missing.length?' '+t('Нет данных по','Немає даних щодо','Missing')+' '+missing.join(', '):'');
+    add(content,'p',summary).id='audit-coverage';
     if(issues.length){
       add(content,'h3',t('Как исправить','Як виправити','How to fix'));
       for(const [title,hint] of issues){
         add(content,'strong',title);
         add(content,'p',hint);
       }
-    }else add(content,'p',t('По доступным проверкам HTTP и скорости ошибок не выявлено. Прочерк означает отсутствие данных.','У доступних перевірках HTTP та швидкості проблем не виявлено. Риска означає відсутність даних.','No flags in available HTTP or speed checks. Dashes mean missing data.'));
+    }
     const rows=[
       [d.demo?'DEMO':'JSON',root.dataset.project,root.dataset.host],
       [source,d.date,n(d.days,t(' дн.',' дн.',' days'))],
@@ -143,6 +153,7 @@
         rows.push([list.previousElementSibling.textContent,field.querySelector('dt').textContent,field.querySelector('dd').textContent]);
       }
     }
+    rows.push([t('Технический аудит','Технічний аудит','Technical audit'),'HTTP · LCP · INP · CLS',summary]);
     for(const month of content.querySelectorAll('.audit-bars span')){
       rows.push(['Domain Authority',month.title.slice(0,7),month.textContent]);
     }

@@ -80,6 +80,7 @@ jobs:
           fi
           sudo unlink "$apt_scope"
           trap - EXIT
+          node tests/browser_audit_quality.cjs
           export DASHBOARD_ADDRESS=127.0.0.1:8123
           sessions=$(mktemp -d)
           export PATH_SESSIONS="$sessions"
