@@ -213,7 +213,7 @@
     "backup:recovery": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/recovery-27fe4b3b/review.json",
+      "evidence": "verification/recovery-0609ab8a/review.json",
       "next_action": "На целевом хостинге проверить реальную маршрутизацию, внешний журнал, ключи, восстановление и фактические RPO/RTO."
     },
     "imports:factor-chain": {

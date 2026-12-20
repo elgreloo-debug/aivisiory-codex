@@ -1,0 +1,58 @@
+{
+  "scope": "Offline synthetic examples. No provider transport or client data. Browser matrix covers audit states. CSV downloads checked in Chromium.",
+  "release_authorized": false,
+  "revision": "0609ab8ab2878142ab04c32d4ddddc8b6940e72c",
+  "customer": {
+    "conclusion": "success",
+    "headSha": "b8cb3e0efd8a68bf02540a0ea4ce0b5a6ddaceca",
+    "name": "Customer path from registration to report recovery",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50687407037",
+    "jobs": {
+      "dashboard (firefox)": "success",
+      "dashboard (webkit)": "success",
+      "dashboard (chromium)": "success"
+    }
+  },
+  "recovery": {
+    "conclusion": "success",
+    "headSha": "0609ab8ab2878142ab04c32d4ddddc8b6940e72c",
+    "name": "Customer recovery and import contracts",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50687658999",
+    "jobs": {
+      "isolated": "success"
+    }
+  },
+  "checks": [
+    "PASS 13369 checks, 49 demo services, 39 existing operations, 3 languages, zero live requests",
+    "PASS 36 localized advice contracts, evidence links and 504 rejected selections and envelopes, no model calls",
+    "PASS 37 services, 10 sandbox plans and response shapes, status, cost and envelope guards",
+    "PASS 10 invalid metric types, 37 service summaries and malformed snapshot isolation",
+    "PASS 522 GSC direct (174 also batch), 1224 GA4 direct and batch column orders",
+    "PASS 18 refusals for unsupported, duplicate, truncated or conflicting columns",
+    "PASS 497 import checks, 12 currencies, 5 time zones, GA4 refunds, GSC revisions, no provider calls",
+    "PASS 9 CTR controls, direct and batch freshness, complete positive control and provisional data",
+    "PASS audit CSV, JSON isolation, domain refusal and reset ru",
+    "PASS 49 CSV exports ru",
+    "PASS audit CSV, JSON isolation, domain refusal and reset ua",
+    "PASS 49 CSV exports ua",
+    "PASS audit CSV, JSON isolation, domain refusal and reset en",
+    "PASS 49 CSV exports en"
+  ],
+  "sources": {
+    ".github/workflows/customer-path.yml": "febf2249e34356dd3161000722b4fac39acba004bb47284706b160a03007bebe",
+    ".github/workflows/customer-recovery.yml": "f91fe47a0b05e7818ba713f22c04dd268b1f8e71ee479fcec7a0f32bf50e5d30",
+    "docs/CLIENT_RESEARCH_RU.md": "886cc5cbec7574f523ef1f1a795a466e1bbc1cb3230ec06a14779c68b6aeb657",
+    "docs/RAW_SOURCE_IMPORT_RU.md": "116469eb838464fa5801a8f615fbe1eed2916e9bc26aa0e178f4ac57d0083f7d",
+    "public/assets/css/research.css": "cbc60aaf0660dc0c861df2a484ee37582369e0cf6058efcdef675a107c6d882b",
+    "public/assets/js/project-audit.js": "345aa04f1dda3be6dd6da297b8358c4609a63d485beffc158d6d7555aa4bc2d2",
+    "public/assets/js/research.js": "a933cdcdab3fc4b37ca691ca8f4ba3290cb40002df29f10012e829add9f25e6b",
+    "src/Research/AdviceEvidence.php": "8ebacffade14613946fb611283ae3f02df748bc0fe3b4904cdc5e5520e300602",
+    "src/Research/Page.php": "20af16e353439ba89db79ecac1c0badc42ca6fe1bd5a223ec89b84ef755c8dd1",
+    "src/Research/SandboxFeed.php": "a0b943ce01b8e706b35bab05bdfac7b084b27d614107b0308fd9f8b390a7dc6c",
+    "tests/advice_evidence.php": "a49bcba5f45c509d69b54ba3d1f80be24554af40895801fce900053b253b54a0",
+    "tests/browser_audit_quality.cjs": "d9c03664828502901bf3af03c367a185224505c21eddf04f970779f9f5922857",
+    "tests/import_column_orders.php": "bccd8cf02d44f2087c8a38b5fdee1bf522625293c0f62322547843b8fd210714",
+    "tests/integration/research_csv.py": "73168f654a559154896e6760ba12836934271ee4621fc82dbc95f3cc31406e3d",
+    "tests/research_sandbox.php": "cb2b38385820435adba76b5ab847bc87593dc0f1277a5050ec151f80bd8144e4"
+  }
+}
