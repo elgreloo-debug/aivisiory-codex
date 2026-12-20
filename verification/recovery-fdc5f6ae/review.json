@@ -1,0 +1,40 @@
+{
+  "scope": "Local isolated MySQL only. No offsite or hosted failover certification.",
+  "local": {
+    "status": "PASS",
+    "scope": "isolated local MySQL checkpoint",
+    "workspace_switched": true,
+    "import_digests": 2,
+    "import_payloads": 2,
+    "journal_segments": 2,
+    "writable": true,
+    "checkpoint_age_seconds": 0.014,
+    "recovery_seconds": 5.013,
+    "retention_replay": true,
+    "snapshot_bytes": 120597,
+    "start": 129619,
+    "stop": 770,
+    "source_offline": true,
+    "network": false
+  },
+  "ci": {
+    "conclusion": "success",
+    "headSha": "fdc5f6ae233d01d2788fb7c746dc290226623ac2",
+    "jobs": {
+      "isolated": "success"
+    },
+    "name": "Customer recovery and import contracts",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50697176066"
+  },
+  "sources": {
+    "tests/integration/closed_account_restore.py": "8117e459f3a370f3102382b6ec3e40710600b094a090f7a3b29f53ae445d50df",
+    "tests/integration/disposable_pitr.py": "6c0e4fbfd1a1cef87f70828a7cbd72ab49c3a61b441f812f54e220b074775345",
+    "docs/CUSTOMER_RECOVERY_RU.md": "77c9c1b2c60fd0dc4a5a5b1ee85a93f0f38830f84edde018241f6e24bd4f1b48",
+    "verification/backup-local-202612201946/review.json": "f7979e288421a0c43ea9a3fddecede11dd2b3f08fde6501b7aa92fa54f54325e",
+    "config/backup_objectives.json": "c216e248192f8059d3c7d177ab8800adb61bcd77db6eda26dbeba47455511ce3",
+    ".github/workflows/customer-recovery.yml": "f91fe47a0b05e7818ba713f22c04dd268b1f8e71ee479fcec7a0f32bf50e5d30",
+    "src/Research/Page.php": "b937f40ef6513884003ccd331ce8a20530c14aab986ddf73f9e3b08bd2fc2fe8",
+    "src/DataLifecycle/AccountErasure.php": "d0e2f832ff86fe5a68aa2836420af5462f6e965710677b5a63faaa4329306eec",
+    "src/AI/ModelRegistryReviewStore.php": "6e6bb293ba3ae2847d9fb85a0645425a37ecb51a0603961d9b847f45ef7da887"
+  }
+}

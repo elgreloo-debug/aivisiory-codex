@@ -101,7 +101,9 @@ foreach ($general as $id=>[, $score]) {
                 throw new RuntimeException("Recovery time outside local objective $metric");
         }
         if ($proof['ci']['conclusion']!=='success') throw new RuntimeException('Recovery run failed');
-        foreach (['tests/integration/disposable_pitr.py','docs/CUSTOMER_RECOVERY_RU.md','config/backup_objectives.json',
+        foreach (['tests/integration/disposable_pitr.py','tests/integration/closed_account_restore.py',
+            'src/Research/Page.php','src/DataLifecycle/AccountErasure.php','src/AI/ModelRegistryReviewStore.php',
+            'docs/CUSTOMER_RECOVERY_RU.md','config/backup_objectives.json',
             '.github/workflows/customer-recovery.yml',$overlay['overrides']['backup:local']['evidence']] as $file) {
             if (!hash_equals($proof['sources'][$file]??'',hash_file('sha256',"$root/$file"))) throw new RuntimeException("Stale recovery proof $file");
         }
