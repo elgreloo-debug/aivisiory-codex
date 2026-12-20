@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Platform;
+use AIVisiory\Research\SandboxFeed;
 
 require_once __DIR__.'/DataForSeoAdapter.php';
 
@@ -67,6 +68,25 @@ final class DataForSeoConnection
             throw new \RuntimeException('ACCOUNT_MISMATCH');
         }
         return $data;
+    }
+
+    public static function sandboxSummary():array
+    {
+        if (PHP_SAPI!=='cli') throw new \RuntimeException('CLI_ONLY');
+        require_once __DIR__.'/../Research/SandboxFeed.php';
+        $base='https://sandbox.dataforseo.com/v3/';
+        $summary=['timestamp'=>time(),'services'=>[],'counts'=>[]];
+        foreach (SandboxFeed::plans() as $name=>$plan) {
+            $data=self::exchange($base.SandboxFeed::ROUTES[$name],$plan['body']);
+            if ($name==='reviews') {
+                $id=SandboxFeed::task($data,20100)['id']??'';
+                if (!preg_match('/^[a-f0-9-]{36}$/D',$id)) throw new \RuntimeException('INVALID_TASK_ID');
+                $data=self::exchange($base.'business_data/google/reviews/task_get/'.$id,null);
+            }
+            $summary['counts'][$name]=SandboxFeed::metrics($name,$data);
+            foreach ($plan['services'] as $service=>$_) $summary['services'][$service][]=$name;
+        }
+        return $summary;
     }
 
     public static function quote(): float

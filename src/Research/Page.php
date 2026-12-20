@@ -5,6 +5,7 @@ require_once __DIR__."/SerpPanel.php";
 require_once __DIR__.'/Reports.php';
 require_once __DIR__.'/Menu.php';
 require_once __DIR__.'/Requests.php';
+require_once __DIR__."/SandboxFeed.php";
 
 final class Page {
     public static function render(int $project,string $host,string $lang,array $params):void {
@@ -57,6 +58,7 @@ final class Page {
 <header><b><?=$e($host)?></b><span>DEMO · 28.11.2026</span></header>
 <h1><?=$e($title)?></h1>
 <p><?=$source?> · <?=$t('Данные вымышлены. Запросы и списания отключены.|Дані вигадані. Запити та списання вимкнено.|Synthetic data. Requests and charges disabled.')?></p>
+<?php SandboxFeed::display($id,$t); ?>
 <details class="about"><summary><?=$e($about)?></summary><p><?=$e(Help::about($lang,$id))?></p></details>
 <form method="get" action="/aivisiory/analysis-workspace">
 <input type="hidden" name="project_id" value="<?=$project?>"><input type="hidden" name="lang" value="<?=$lang?>">
@@ -81,6 +83,11 @@ if($id===46)$select('depth','TOP',[10=>10,20=>20,100=>100],$s->depth);
 <?php if(!$rows):?><p><?=$t('Совпадений нет|Збігів немає|No matches')?></p><?php endif?>
 </section>
 <?php if($fix!==null):?><section class="remedy"><h2><?=$e($fixLabel)?></h2><p><?=$e($fix)?></p></section><?php endif?>
+<?php if($id>=81): [$sourceId,,$hint]=AdviceEvidence::guide($id); ?>
+<section class="remedy"><h2><?=$t('Как проверить вывод|Як перевірити висновок|How to verify')?></h2>
+<p><?=$e($t($hint))?></p>
+<a href="<?=$url($sourceId)?>"><?=$e($catalog[$sourceId][$lang])?> →</a></section>
+<?php endif?>
 <?php if($id===85):?>
 <section><h2><?=$t('Проверка текста|Перевірка тексту|Draft check')?></h2>
 <label>H1<input id="headline" maxlength="160" value="<?=$e(ucfirst($term))?>"></label>
