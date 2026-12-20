@@ -67,6 +67,26 @@ try {
     expectGoogle('GOOGLE_SCOPE_UNEXPECTED',fn()=>Connections::save(...[...$args,$extra,$who,'GSC']));
     $ids=array_column(Connections::list(...$args),'id','consent_source');
     verifyGoogle(count($ids)===2 && $ids['GSC']!==$ids['GA4'],'independent rows');
+    $second=new LargeDatasetFixture();
+    try {
+        $otherOrg=[$second->db,$second->tenant,$second->user,$second->projects[0]];
+        verifyGoogle(Connections::list(...$otherOrg)===[],'cross-tenant leak');
+        foreach (['GSC','GA4'] as $source) {
+            $foreignKey=(int)$ids[$source];
+            $fresh=['access_token'=>bin2hex(random_bytes(20)),'refresh_token'=>bin2hex(random_bytes(20))]+$tokens[$source];
+            Connections::save(...[...$otherOrg,$fresh,$who,$source]);
+            $localKey=(int)Connections::list(...$otherOrg)[0]['id'];
+            verifyGoogle($localKey!==$foreignKey && Connections::accessToken(...[...$otherOrg,$localKey,$source])===$fresh['access_token'],'organization token mismatch');
+            expectGoogle('FORBIDDEN',fn()=>Connections::accessToken(...[...$otherOrg,$foreignKey,$source]));
+            expectGoogle('GOOGLE_CONNECTION_REVOKED',fn()=>Connections::bind(...[...$otherOrg,$foreignKey,$source,'test']));
+            expectGoogle('FORBIDDEN',fn()=>Connections::disconnect(...[...$otherOrg,$foreignKey]));
+            Connections::disconnect(...[...$otherOrg,$localKey]);
+            verifyGoogle(Connections::accessToken(...[...$args,$foreignKey,$source])===$tokens[$source]['access_token'],'other organization modified');
+        }
+    } finally {
+        $second->db->prepare('DELETE FROM google_connections WHERE tenant_id=?')->execute([$second->tenant]);
+        $second->cleanup();
+    }
     $member=[$db,$f->tenant,$f->other,$f->projects[0]];
     verifyGoogle(Connections::list(...$member)===[],'another member can see Google email');
     foreach (['GSC'=>'getSearchConsoleSites','GA4'=>'getGa4Properties'] as $type=>$method) {
@@ -85,6 +105,28 @@ try {
         Connections::disconnect(...[...$member,$own]);
         verifyGoogle(Connections::accessToken(...[...$args,$ownerKey,$type])===$tokens[$type]['access_token'],'other consent changed');
     }
+    require_once __DIR__.'/../../src/Google/GoogleOAuthService.php';
+    $both=$tokens['GSC'];
+    $both['scope']=implode(' ',OAuth::scopes('BOTH'));
+    $pair=Connections::save(...[...$args,$both,$who,'BOTH']);
+    $oauth=new \AIVisiory\Google\GoogleOAuthService($db,$f->tenant,$f->projects[0],$pair);
+    $remove=new ReflectionMethod($oauth,'remove');
+    $mock=static function($token)use($both){verifyGoogle($token===$both['refresh_token'],'wrong revoke token');};
+    expectGoogle('GOOGLE_SHARED_GRANT',fn()=>$remove->invoke($oauth,$f->user,$mock));
+    expectGoogle('FORBIDDEN',fn()=>$oauth->getValidAccessToken($f->other,'GA4'));
+    Connections::disconnect(...[...$args,$pair]);
+    $pair=Connections::save(...[...$args,$both,['sub'=>'987654321'],'BOTH']);
+    $oauth=new \AIVisiory\Google\GoogleOAuthService($db,$f->tenant,$f->projects[0],$pair);
+    $store=new ReflectionMethod(Connections::class,'storeSelections');
+    $choices=['GSC'=>['id'=>'sc-domain:large.example','name'=>'large.example'],'GA4'=>['id'=>'properties/12','name'=>'test']];
+    $store->invoke(null,...[...$args,$pair,$choices]);
+    verifyGoogle(count(Connections::bindings(...$args))===2,'pair missing');
+    verifyGoogle(Connections::bindings(...$member)===[],'member sees private selection');
+    expectGoogle('GOOGLE_RESOURCE_NOT_CONNECTED',fn()=>Metrics::binding(...[...$member,'GA4']));
+    expectGoogle('GOOGLE_REVOKE_FAILED',fn()=>$remove->invoke($oauth,$f->user,static fn()=>throw new RuntimeException('GOOGLE_REVOKE_FAILED')));
+    verifyGoogle(count(Connections::bindings(...$args))===2,'failed revoke changed selection');
+    $remove->invoke($oauth,$f->user,$mock);
+    verifyGoogle(Connections::bindings(...$args)===[],'successful revoke retained bindings');
     verifyGoogle(session_start(\AIVisiory\Security\Security::sessionOptions(false)),"session");
     $_SESSION=['tenant_id'=>$f->tenant,'user_id'=>$f->user,'authenticated_at'=>time(),
         'last_seen_at'=>time(),'credentials_version'=>1,'csrf'=>bin2hex(random_bytes(32))];
@@ -94,7 +136,7 @@ try {
         ob_start();
         (static function(){require __DIR__.'/../../public/google_resources.php';})();
         $html=ob_get_clean();
-        verifyGoogle(substr_count($html,'name="source"')===2 && substr_count($html,' disabled>')===2 &&
+        verifyGoogle(substr_count($html,'name="source"')===3 && substr_count($html,' disabled>')===3 &&
             str_contains($html,$label.' Google Search Console') && str_contains($html,$label.' Google Analytics 4')
             && !str_contains($html,$tokens['GSC']['access_token']) && !str_contains($html,$tokens['GA4']['access_token']),"settings $lang");
     }
@@ -105,7 +147,7 @@ try {
         ob_start();
         (static function(){require __DIR__.'/../../public/google_resources.php';})();
         $html=ob_get_clean();
-        verifyGoogle(str_contains($html,$notice)&&substr_count($html,' disabled>')===2
+        verifyGoogle(str_contains($html,$notice)&&substr_count($html,' disabled>')===3
             &&substr_count($html,'value="disconnect"')===2&&!str_contains($html,'value="choose"'),"archive controls $lang");
     }
     $archiveUi->execute([null,$f->tenant,$f->projects[0]]);
@@ -117,8 +159,8 @@ try {
         expectGoogle('GOOGLE_SCOPE_MISSING',fn()=>Connections::accessToken(...[...$args,$id,$other]));
         expectGoogle('GOOGLE_SCOPE_MISSING',fn()=>Connections::bind(...[...$args,$id,$other,'test']));
         expectGoogle('FORBIDDEN',fn()=>Connections::accessToken($db,$f->tenant,$f->user,$f->projects[1],$id,$type));
-        $db->prepare('INSERT INTO google_resource_bindings(tenant_id,project_id,connection_id,resource_type,resource_id,display_name) VALUES(?,?,?,?,?,?)')
-            ->execute([$f->tenant,$f->projects[0],$id,$type,$type==='GSC'?'sc-domain:example.org':'properties/123','local']);
+        $db->prepare('INSERT INTO google_resource_bindings(tenant_id,project_id,connection_id,resource_type,resource_id,display_name,user_id) VALUES(?,?,?,?,?,?,?)')
+            ->execute([$f->tenant,$f->projects[0],$id,$type,$type==='GSC'?'sc-domain:example.org':'properties/123','local',$f->user]);
         verifyGoogle((int)Metrics::binding(...[...$args,$type])['connection_id']===$id,'binding');
     }
     $id=(int)$ids['GSC'];
@@ -214,8 +256,8 @@ try {
     expectGoogle('GOOGLE_QUOTA',fn()=>$attempt($current,static fn()=>throw new RuntimeException('GOOGLE_QUOTA')));
     verifyGoogle($readConnection($id)===$current,'late rejection or quota erased winner');
     Connections::save(...[...$args,$tokens['GA4'],$who,'GA4']);
-    $db->prepare('INSERT INTO google_resource_bindings(tenant_id,project_id,connection_id,resource_type,resource_id,display_name) VALUES(?,?,?,?,?,?)')
-        ->execute([$f->tenant,$f->projects[0],$id,'GSC','sc-domain:example.org','local']);
+    $db->prepare('INSERT INTO google_resource_bindings(tenant_id,project_id,connection_id,resource_type,resource_id,display_name,user_id) VALUES(?,?,?,?,?,?,?)')
+        ->execute([$f->tenant,$f->projects[0],$id,'GSC','sc-domain:example.org','local',$f->user]);
     expectGoogle('GOOGLE_RECONNECT_REQUIRED',fn()=>$attempt($current,$invalid));
     $cleared=$readConnection($id);
     verifyGoogle($cleared['access_token_enc']===''&&$cleared['refresh_token_enc']===null,'invalid grant retained secrets');

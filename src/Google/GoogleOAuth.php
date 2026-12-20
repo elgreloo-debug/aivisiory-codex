@@ -11,6 +11,7 @@ final class GoogleOAuth {
   'GA4'=>'https://www.googleapis.com/auth/analytics.readonly',
  ];
  public static function scopes(string $source):array {
+  if($source==='BOTH')return [...array_values(self::READ),'openid','email'];
   if(!isset(self::READ[$source]))throw new \InvalidArgumentException('INVALID_RESOURCE_TYPE');
   return [self::READ[$source],'openid','email'];
  }
@@ -44,7 +45,7 @@ final class GoogleOAuth {
   $requests=$session['google_oauth_pending']??[];
   $session['google_oauth_pending']=[];
   foreach($requests as $key=>$request){
-   if(is_array($request) && isset(self::READ[$request['source']??'']) && $request['source']!==$source
+   if(is_array($request) && in_array($request['source']??'', ['GSC','GA4','BOTH'],true) && $request['source']!==$source
       && ($request['created']??0)>=time()-600) $session['google_oauth_pending'][$key]=$request;
   }
   $session["google_oauth_pending"][$state]=["lang"=>in_array($lang,["ru","uk"],true)?$lang:"en","source"=>$source,'state'=>$state,'verifier'=>$verifier,'tenant'=>$tenant,'user'=>$user,'project'=>$project,'created'=>time()];
@@ -54,7 +55,7 @@ final class GoogleOAuth {
   $p=$session['google_oauth_pending'][$state]??null;
   unset($session['google_oauth_pending'][$state]);
   if(empty($session['google_oauth_pending']))unset($session['google_oauth_pending']);
-  if(!is_array($p)||!isset(self::READ[$p['source']??'']))throw new \RuntimeException('OAUTH_STATE_INVALID');
+  if(!is_array($p)||!in_array($p['source']??'', ['GSC','GA4','BOTH'],true))throw new \RuntimeException('OAUTH_STATE_INVALID');
   if(!is_array($p)||!is_string($p['state']??null)||!hash_equals($p['state'],$state)||($p['tenant']??null)!==$tenant||($p['user']??null)!==$user||!is_int($p['created']??null)||time()-$p['created']>600||time()<$p['created']||!is_string($p['verifier']??null)||!preg_match('/^[A-Za-z0-9_-]{43,128}$/D',$p['verifier'])||!is_int($p['project']??null)||$p['project']<1)throw new \RuntimeException('OAUTH_STATE_INVALID');
   return $p;
  }

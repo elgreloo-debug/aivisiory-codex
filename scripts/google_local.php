@@ -88,10 +88,11 @@ try {
 try {
     $db = Db::connect();
     $db->query('SELECT consent_source, scopes, project_id FROM google_connections LIMIT 0');
+    $db->query('SELECT user_id FROM google_resource_bindings LIMIT 0');
     if (!$db->query("SHOW INDEX FROM google_connections WHERE Key_name='uq_google_owner_source'")->fetchColumn()) throw new RuntimeException('GOOGLE_OWNER_INDEX_REQUIRED');
     unset($db);
 } catch (Throwable) {
-    stopGoogleLocal('Проверьте доступ к тестовой MySQL и миграции по 061 включительно.');
+    stopGoogleLocal('Проверьте доступ к тестовой MySQL и миграции по 062 включительно.');
 }
 echo "OK: локальные настройки GSC и GA4. Вход в Google ещё не проверен.\n";
 if ($argv[1] === 'check') exit(0);

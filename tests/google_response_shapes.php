@@ -128,3 +128,12 @@ foreach(['GSC'=>'sc-domain:example.org','GA4'=>'properties/123'] as $type=>$reso
 try{$pagesRequest->invoke(null,'GSC','sc-domain:example.org','notexample.org','2026-11-01','2026-11-28');throw new LogicException('Wrong property accepted');}
 catch(RuntimeException $e){if($e->getMessage()!=='RESOURCE_NOT_ACCESSIBLE')throw $e;}
 echo "PASS project page reports and cross-domain exclusions\n";
+[, $queries]=$pagesRequest->invoke(null,'GSC','sc-domain:example.org','example.org','2026-11-01','2026-11-07',true);
+if($queries['dimensions']!==['query']||empty($queries['dimensionFilterGroups']))throw new LogicException('Missing hostname scope');
+$results=$pageRows->invoke(null,'GSC','example.org',['rows'=>[['keys'=>['term'],'clicks'=>1,'impressions'=>4,'ctr'=>0.25,'position'=>3]]],true);
+if($results!=[['term',1,4,25,3]])throw new LogicException('Query metrics');
+[, $sessions]=$pagesRequest->invoke(null,'GA4','properties/123','example.org','2026-11-01','2026-11-07',true);
+if(array_column($sessions['metrics'],'name')!==['sessions','activeUsers'])throw new LogicException('Wrong GA4 metrics');
+$response['metricHeaders']=$sessions['metrics'];
+if($pageRows->invoke(null,'GA4','example.org',$response,true)!==[$expected])throw new LogicException('GA4 sessions');
+echo "PASS seven-day queries and GA4 sessions\n";

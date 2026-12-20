@@ -151,7 +151,7 @@ const base='http://'+address, api=base+'/aivisiory/api/google/metrics';
    assert.equal(archivedPage.status(),200);
    const notice={en:'This project is archived',ru:'Проект в архиве',ua:'Проєкт в архіві'}[lang];
    assert.ok((await page.locator('[role=status]').first().innerText()).includes(notice));
-   assert.equal(await page.locator('button[name=source]:disabled').count(),2);
+   assert.equal(await page.locator('button[name=source]:disabled').count(),3);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'archive overflow');
    console.log('GOOGLE',engine,lang,width,'PASS');
    console.log('PASS dashboard',lang,width,'HTTP, keyboard, table, comparison, stale response, session');

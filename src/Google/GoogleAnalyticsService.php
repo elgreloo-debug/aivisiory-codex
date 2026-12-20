@@ -63,7 +63,7 @@ final class GoogleAnalyticsService
             if (!in_array($site['permissionLevel']??null,['siteOwner','siteFullUser','siteRestrictedUser'],true)) continue;
             $id=$site['siteUrl']??null;
             if (!is_string($id) || strlen($id)>512 || !preg_match('~^(?:sc-domain:[^/\s]+|https?://[^\s]+)$~D',$id)) continue;
-            $out[$id]=['id'=>$id,'name'=>$id];
+            $out[$id]=['id'=>$id,'name'=>$id,'siteUrl'=>$id,'permissionLevel'=>$site['permissionLevel']];
         }
         return array_values($out);
     }
@@ -80,7 +80,7 @@ final class GoogleAnalyticsService
                     $id=$property['property']??null;
                     if (!is_string($id) || !preg_match('~^properties/[1-9][0-9]*$~D',$id) || strlen($id)>512) continue;
                     $label=$property['displayName']??null;
-                    $out[$id]=['id'=>$id,'name'=>is_string($label)&&trim($label)!==''?$label.' ('.$id.')':$id];
+                    $out[$id]=['id'=>$id,'property'=>$id,'displayName'=>is_string($label)?$label:$id,'name'=>is_string($label)&&trim($label)!==''?$label.' ('.$id.')':$id];
                 }
             }
             $next=array_key_exists('nextPageToken',$data)?$data['nextPageToken']:'';

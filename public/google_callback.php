@@ -33,6 +33,8 @@ try {
 } catch(Throwable $e) {
     error_log('Google callback: '.get_class($e));
     http_response_code(403);
+    $msg=\AIVisiory\Google\GoogleReadFailure::guidance($e->getMessage(),$lang,'');
+    if($msg!==''){echo htmlspecialchars($msg,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');exit;}
     echo match($lang){
         'ru'=>'Google не подключён. Повторите попытку из личного кабинета.',
         'uk','ua'=>'Google не підключено. Повторіть спробу з кабінету.',

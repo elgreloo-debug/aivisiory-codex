@@ -8,8 +8,8 @@ use AIVisiory\Security\Security;
 final class GoogleMetrics {
  public static function binding(\PDO $db,int $tenant,int $user,int $project,string $type):array {
   if(!in_array($type,['GSC','GA4'],true)||!ProjectRepository::activeProject($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
-  $q=$db->prepare('SELECT b.resource_id,b.connection_id FROM google_resource_bindings b INNER JOIN google_connections c ON c.id=b.connection_id AND c.tenant_id=b.tenant_id AND c.project_id=b.project_id AND c.disconnected_at IS NULL AND (c.consent_source=b.resource_type OR c.consent_source=\'LEGACY\') WHERE b.tenant_id=? AND b.project_id=? AND b.resource_type=? LIMIT 1');
-  $q->execute([$tenant,$project,$type]);$r=$q->fetch(\PDO::FETCH_ASSOC);if(!$r)throw new \RuntimeException('GOOGLE_RESOURCE_NOT_CONNECTED');return $r;
+  $q=$db->prepare('SELECT b.resource_id,b.connection_id FROM google_resource_bindings b INNER JOIN google_connections c ON c.id=b.connection_id AND c.tenant_id=b.tenant_id AND c.project_id=b.project_id AND c.disconnected_at IS NULL AND (c.consent_source=b.resource_type OR c.consent_source IN (\'LEGACY\',\'BOTH\')) WHERE b.tenant_id=? AND b.project_id=? AND c.user_id=? AND b.resource_type=? LIMIT 1');
+  $q->execute([$tenant,$project,$user,$type]);$r=$q->fetch(\PDO::FETCH_ASSOC);if(!$r)throw new \RuntimeException('GOOGLE_RESOURCE_NOT_CONNECTED');return $r;
  }
  public static function dates(int $days=28):array {
   if($days<1||$days>90)throw new \InvalidArgumentException('INVALID_RANGE');
@@ -145,7 +145,7 @@ final class GoogleMetrics {
  }
  /** Verified, page-scoped Google measurements. GA4 sessions are landing-page sessions, not organic-only sessions. */
  /** Top pages for a single explicit binding. Do not mix metrics from the two providers. */
- public static function projectPages(\PDO $db,int $tenant,int $user,int $project,int $connection,string $type,string $resource):array {
+ public static function projectPages(\PDO $db,int $tenant,int $user,int $project,int $connection,string $type,string $resource,bool $sample=false):array {
   $active=ProjectRepository::activeProject($db,$tenant,$user,$project);
   if(!$active)throw new \RuntimeException('FORBIDDEN');
   $host=strtolower($active['hostname']);
@@ -158,44 +158,45 @@ final class GoogleMetrics {
   };
   $check();
   $token=GoogleConnections::accessToken($db,$tenant,$user,$project,$connection,$type);
-  [$from,$to]=self::dates(28);
-  [$endpoint,$payload]=self::pagesRequest($type,$resource,$host,$from,$to);
+  [$from,$to]=self::dates($sample?7:28);
+  [$endpoint,$payload]=self::pagesRequest($type,$resource,$host,$from,$to,$sample);
   $check();
   $data=GoogleOAuth::requestJson($endpoint,$payload,$token);
   $check();
-  return ['start'=>$from,'end'=>$to,'source'=>$type,'rows'=>self::pageRows($type,$host,$data)];
+  return ['start'=>$from,'end'=>$to,'source'=>$type,'rows'=>self::pageRows($type,$host,$data,$sample)];
  }
- private static function pagesRequest(string $type,string $resource,string $host,string $from,string $to):array {
+ private static function pagesRequest(string $type,string $resource,string $host,string $from,string $to,bool $sample=false):array {
   if($type==='GSC'){
    if(!ResourceChoice::coversHost($resource,$host))throw new \RuntimeException('RESOURCE_NOT_ACCESSIBLE');
    return ['https://searchconsole.googleapis.com/webmasters/v3/sites/'.rawurlencode($resource).'/searchAnalytics/query',
-    ['startDate'=>$from,'endDate'=>$to,'dimensions'=>['page'],'rowLimit'=>25,'dataState'=>'final',
+    ['startDate'=>$from,'endDate'=>$to,'dimensions'=>[$sample?'query':'page'],'rowLimit'=>25,'dataState'=>'final',
      'dimensionFilterGroups'=>[['filters'=>[['dimension'=>'page','operator'=>'includingRegex',
        'expression'=>'^https?://'.preg_quote($host).'/']]]]]];
   }
   if($type!=='GA4'||!preg_match('~^properties/[1-9][0-9]*$~D',$resource))throw new \RuntimeException('INVALID_GA4_RESOURCE');
+  $metric=$sample?'sessions':'screenPageViews';
   return ['https://analyticsdata.googleapis.com/v1beta/'.$resource.':runReport',[
    'dateRanges'=>[['startDate'=>$from,'endDate'=>$to]],
    'dimensions'=>[['name'=>'hostName'],['name'=>'pagePath']],
-   'metrics'=>[['name'=>'screenPageViews'],['name'=>'activeUsers']],
+   'metrics'=>[['name'=>$metric],['name'=>'activeUsers']],
    'dimensionFilter'=>['filter'=>['fieldName'=>'hostName','stringFilter'=>['matchType'=>'EXACT','value'=>$host]]],
-   'orderBys'=>[['metric'=>['metricName'=>'screenPageViews'],'desc'=>true]],'limit'=>'25']];
+   'orderBys'=>[['metric'=>['metricName'=>$metric],'desc'=>true]],'limit'=>'25']];
  }
- private static function pageRows(string $type,string $host,array $data):array {
+ private static function pageRows(string $type,string $host,array $data,bool $sample=false):array {
   if(array_key_exists('error',$data))throw new \UnexpectedValueException('GOOGLE_RESPONSE_INVALID');
   $rows=self::dailyRows($data);
   if(count($rows)>25)throw new \UnexpectedValueException('INVALID_METRIC_ROWS');
   if($type==='GA4'&&(!self::headersMatch($data['dimensionHeaders']??null,['hostName','pagePath'])
-    ||!self::headersMatch($data['metricHeaders']??null,['screenPageViews','activeUsers'])
+    ||!self::headersMatch($data['metricHeaders']??null,[$sample?'sessions':'screenPageViews','activeUsers'])
     ||($data['rowCount']??0)>0&&!$rows))throw new \UnexpectedValueException('GOOGLE_RESPONSE_INVALID');
   $out=[];
   foreach($rows as $row){
    if($type==='GSC'){
     $url=$row['keys'][0]??null;
     if(!is_string($url)||!is_array($row['keys'])||count($row['keys'])!==1||
-       !preg_match('~^https?://'.preg_quote($host,'~').'/~i',$url))throw new \UnexpectedValueException('INVALID_GSC_DIMENSIONS');
+       ($sample?trim($url)==='':!preg_match('~^https?://'.preg_quote($host,'~').'/~i',$url)))throw new \UnexpectedValueException('INVALID_GSC_DIMENSIONS');
     $values=self::gscValues($row);
-    $out[]=[$url,$values['clicks'],$values['impressions']];
+    $out[]=$sample?[$url,...array_values($values)]:[$url,$values['clicks'],$values['impressions']];
    }else{
     $dimensions=$row['dimensionValues']??null;
     $metrics=$row['metricValues']??null;

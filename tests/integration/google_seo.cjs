@@ -59,7 +59,7 @@ const base='http://localhost:8124', root=base+'/aivisiory/';
     await page.selectOption('#impact-days','90');
     assert.equal(await grid.count(),0);
    }
-   for(const source of ['GSC','GA4']){
+   for(const source of ['GSC','GA4','BOTH']){
     await page.goto(base+href);
     const form=page.locator('form[action="/aivisiory/google-connect"]');
     assert.ok(await form.locator('button[value='+source+']').isEnabled());
@@ -72,7 +72,8 @@ const base='http://localhost:8124', root=base+'/aivisiory/';
     assert.equal(consent.get('prompt'),'consent');
     assert.equal(consent.get('code_challenge_method'),'S256');
     assert.equal(consent.get('redirect_uri'),root+'oauth/google/callback');
-    assert.equal(consent.get('scope'),'https://www.googleapis.com/auth/'+(source==='GSC'?'webmasters':'analytics')+'.readonly openid email');
+    const scopes=source==='BOTH'?['webmasters','analytics']:[source==='GSC'?'webmasters':'analytics'];
+    assert.equal(consent.get('scope'),scopes.map(x=>'https://www.googleapis.com/auth/'+x+'.readonly').join(' ')+' openid email');
    }
    await page.goto(root+'analysis-workspace?lang='+lang);
    const host='new-google-'+lang+'.example';
@@ -84,7 +85,7 @@ const base='http://localhost:8124', root=base+'/aivisiory/';
    const created=new URL(page.url()).searchParams.get('project_id');
    assert.ok(Number(created)>0 && created!==PROJECT);
    assert.ok((await page.locator('main').innerText()).includes(host));
-   assert.equal(await page.locator('form[action="/aivisiory/google-connect"] button:enabled').count(),2);
+   assert.equal(await page.locator('form[action="/aivisiory/google-connect"] button:enabled').count(),3);
    assert.equal(await page.locator('select[name=resource]').count(),0);
    await page.locator('#continue-analysis').click();
    await page.locator('#intake-form').waitFor();

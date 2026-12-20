@@ -43,7 +43,8 @@ final class GoogleReadFailure
             'GOOGLE_QUOTA'=>['Google request limit reached. Try again later.','Достигнут лимит запросов Google. Повторите позже.','Досягнуто ліміту запитів Google. Спробуйте пізніше.'],
             'RESOURCE_LIST_EXPIRED'=>['Request the resource list again.','Запросите список ресурсов заново.','Запитайте список ресурсів ще раз.'],
             'RESOURCE_NOT_ACCESSIBLE','GOOGLE_RESOURCE_DENIED'=>['Check access to the resource and the enabled APIs.','Проверьте права на ресурс и включённые API.','Перевірте права на ресурс і ввімкнені API.'],
-            'GOOGLE_SCOPE_MISSING','GOOGLE_SCOPE_UNEXPECTED','GOOGLE_CONNECTION_REVOKED','GOOGLE_RECONNECT_REQUIRED'=>
+            'GOOGLE_REVOKE_FAILED'=>['Google did not confirm revocation. The local connection was retained.','Google не подтвердил отзыв. Локальное подключение сохранено.','Google не підтвердив відкликання. Локальне підключення збережено.'],
+            'GOOGLE_REFRESH_MISSING','GOOGLE_SCOPE_MISSING','GOOGLE_SCOPE_UNEXPECTED','GOOGLE_CONNECTION_REVOKED','GOOGLE_RECONNECT_REQUIRED'=>
                 ['Reconnect the affected Google service with read-only access.','Заново подключите нужный сервис Google только для чтения.','Повторно підключіть потрібний сервіс Google лише для читання.'],
             default=>null,
         };

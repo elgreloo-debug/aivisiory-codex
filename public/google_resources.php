@@ -50,6 +50,17 @@ require_once __DIR__.'/../src/Google/GoogleMetrics.php';
  default=>['Connect either or both sources for read-only access. Select a Search Console site and a GA4 property. Linking loads page data for this domain.','Skip and continue to analysis','Continue to analysis','Refresh page data','Up to 25 pages over 28 days','No data for this domain in this period.',['Page','Clicks','Impressions','Views','Active users'],'Could not load page data. Try again.'],
 };
 
+require_once __DIR__.'/../src/Google/GoogleOAuthService.php';
+require_once __DIR__.'/../src/Google/GooglePropertiesService.php';
+require_once __DIR__.'/../src/Google/fetch-sample-data.php';
+$pair=null;
+$pairId=null;
+$isSample=false;
+[$savePair,$revoke,$warning,$shared,$reconnect,$week,$queryColumns,$gaColumns,$saved]=match($lang){
+ 'ru'=>['Сохранить выбор','Отключить аккаунт и отозвать доступ в Google','Google может отозвать все разрешения приложения для этого аккаунта. Удалить подключение и выбор ресурсов?','Аккаунт используется в другом подключении. Доступ в Google сохранён. Можно удалить локальную привязку.','Проверьте права и подключите аккаунт заново.','Отчёт за 7 дней',['Запрос','Клики','Показы','CTR, %','Позиция'],['Страница','Сеансы','Активные пользователи'],'Выбор сохранён.'],
+ 'uk'=>['Зберегти вибір','Відключити акаунт і відкликати доступ у Google','Google може відкликати всі дозволи застосунку для цього акаунта. Видалити підключення та вибір ресурсів?','Акаунт має інші підключення. Доступ у Google збережено. Можна видалити локальний зв’язок.','Перевірте права й підключіть акаунт знову.','Звіт за 7 днів',['Запит','Кліки','Покази','CTR, %','Позиція'],['Сторінка','Сеанси','Активні користувачі'],'Вибір збережено.'],
+ default=>['Save selection','Disconnect account and revoke Google access','Google may revoke all app permissions for this account. Remove the connection and selected resources?','This account has another connection. Google access remains active. You can unlink locally.','Check permissions and reconnect.','7-day report',['Query','Clicks','Impressions','CTR, %','Position'],['Page','Sessions','Active users'],'Selection saved.'],
+};
 $pageReport = null;
 $readingPages=false;
 $selection = null;
@@ -75,7 +86,7 @@ try {
     };
     // Only a successful callback can request one list automatically. Never bind on GET.
     if ($enabled && $requestMethod==='GET' && is_string($_GET['discover']??null)) {
-        foreach ($services as $source=>$name) {
+        foreach (['BOTH'=>'Google']+$services as $source=>$name) {
             $request=$_SESSION['google_discovery'][$source]??null;
             if (!$request || $request['expires']<=time() || !hash_equals($request['key'],$_GET['discover'])
                 || $request['project']!==$project || $request['tenant']!==$identity['tenant_id']
@@ -84,6 +95,11 @@ try {
             $connection=$request['connection'];
             $scope=[$identity['tenant_id'],$identity['user_id'],$project,$connection];
             try {
+                if($source==='BOTH'){
+                    $pairId=$connection;
+                    $pair=(new \AIVisiory\Google\GooglePropertiesService($db,$identity['tenant_id'],$project,$connection))->choices($_SESSION,$identity['user_id'],$activeProject['hostname']);
+                    break;
+                }
                 $resources=(new GoogleAnalyticsService($db,...$scope))->resources($source);
                 $selection=[$connection,$source,$resources,ResourceChoice::issue($_SESSION,[...$scope,$source],$resources,time())];
             } catch (Throwable $failure) {
@@ -102,7 +118,32 @@ try {
             header('Location: /aivisiory/google-resources?project_id='.$project.'&lang='.$lang, true, 303);
             exit;
         }
-        if (in_array($action,['choose','bind','pages'],true)) {
+        if($enabled && in_array($action,['choose_pair','save_pair','revoke'],true)){
+            $tenant=$identity['tenant_id'];
+            $user=$identity['user_id'];
+            try {
+                if($action==='revoke'){
+                    if(($_POST['confirm_revoke']??'')!=='yes')throw new RuntimeException('FORBIDDEN');
+                    (new \AIVisiory\Google\GoogleOAuthService($db,$tenant,$project,$connection))->disconnect($user);
+                    header('Location: /aivisiory/google-resources?project_id='.$project.'&lang='.$lang,true,303);
+                    exit;
+                }
+                if($action==='choose_pair'){
+                    $pairId=$connection;
+                    $pair=(new \AIVisiory\Google\GooglePropertiesService($db,$tenant,$project,$connection))->choices($_SESSION,$user,$activeProject['hostname']);
+                }else{
+                    $ids=$_POST['resources']??[];
+                    foreach(['GSC','GA4'] as $type){
+                        if(!is_string($ids[$type]??null))throw new RuntimeException('INVALID_RESOURCE');
+                        ResourceChoice::consume($_SESSION,[$tenant,$user,$project,$connection,$type],$_POST['choices'][$type]??null,$ids[$type],time());
+                    }
+                    GoogleConnections::bindPair($db,$tenant,$user,$project,$connection,$ids);
+                    $message=$saved;
+                }
+            }catch(Throwable $failure){
+                $message=$failure->getMessage()==='GOOGLE_SHARED_GRANT'?$shared:\AIVisiory\Google\GoogleReadFailure::guidance($failure->getMessage(),$lang,$failed);
+            }
+        } elseif (in_array($action,['choose','bind','pages','sample'],true)) {
             $source=$_POST['source']??'';
             if (!is_string($source) || !isset($services[$source])) throw new InvalidArgumentException('INVALID_RESOURCE_TYPE');
             if (!$enabled) {
@@ -111,7 +152,10 @@ try {
                 $args=[$db,$identity['tenant_id'],$identity['user_id'],$project,$connection];
                 $scope=[$identity["tenant_id"],$identity["user_id"],$project,$connection,$source];
                 try {
-                    if ($action==='choose') {
+                    if ($action==='sample') {
+                        $isSample=true;
+                        $pageReport=\AIVisiory\Google\fetchSampleData($db,$identity['tenant_id'],$identity['user_id'],$project,$source);
+                    } elseif ($action==='choose') {
                         $resources=(new GoogleAnalyticsService(...$args))->resources($source);
                         $selection=[$connection,$source,$resources,ResourceChoice::issue($_SESSION,$scope,$resources,time())];
                     } else {
@@ -165,6 +209,7 @@ $crumbs = Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$t['dashboard'
 <input type="hidden" name="lang" value="<?=$e($lang)?>">
 <input type="hidden" name="project_id" value="<?=$project?>">
 <input type="hidden" name="csrf" value="<?=$e($csrf)?>">
+<button type="submit" name="source" value="BOTH"<?=$enabled?'':' disabled'?>><?=$e($connect)?> Google (GSC + GA4)</button>
 <?php foreach ($services as $source=>$name): ?>
 <button type="submit" name="source" value="<?=$source?>"<?=$enabled?'':' disabled'?>><?=$e($connect.' '.$name)?></button>
 <?php endforeach; ?>
@@ -173,17 +218,17 @@ $crumbs = Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$t['dashboard'
 <?php foreach ($bindings as $binding): ?><p><strong><?=$e($binding['resource_type'])?></strong>: <?=$e($binding['display_name'])?></p><?php endforeach; ?>
 <?php if($pageReport!==null): $offset=$pageReport['source']==='GSC'?1:3; ?>
 <section class="panel" id="project-pages">
-<h2><?=$e($pageReport['source'].' · '.$pages)?></h2>
+<h2><?=$e($pageReport['source'].' · '.($isSample?$week:$pages))?></h2>
 <p><?=$e($pageReport['start'].' – '.$pageReport['end'])?></p>
 <?php if(!$pageReport['rows']): ?><p role="status"><?=$e($emptyPages)?></p><?php else: ?>
-<div class="table-wrap"><table><thead><tr><?php foreach([0,$offset,$offset+1] as $index): ?><th scope="col"><?=$e($columns[$index])?></th><?php endforeach; ?></tr></thead>
+<div class="table-wrap"><table><thead><tr><?php foreach(($isSample?($pageReport['source']==='GSC'?$queryColumns:$gaColumns):[$columns[0],$columns[$offset],$columns[$offset+1]]) as $heading): ?><th scope="col"><?=$e($heading)?></th><?php endforeach; ?></tr></thead>
 <tbody><?php foreach($pageReport['rows'] as $row): ?><tr><?php foreach($row as $value): ?><td><?=$e($value)?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody></table></div>
 <?php endif; ?></section>
 <?php endif; ?>
 <?php if (!$connections): ?><p><?=$e($t['empty'])?></p><?php endif; ?>
 <?php foreach ($connections as $connection):
     $kind=$connection['consent_source'];
-    $labels=$kind==='LEGACY'?$services:[$kind=>$services[$kind]];
+    $labels=in_array($kind,['LEGACY','BOTH'],true)?$services:[$kind=>$services[$kind]];
 ?>
 <section class="panel"<?=($selection && $selection[0]===(int)$connection['id'])?' id="resources"':''?>>
 <h2><?=$e($t['connection'])?> · <?=$e(implode(' + ',$labels))?> · <?=$e($connection['google_email'])?></h2>
@@ -195,6 +240,7 @@ $crumbs = Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$t['dashboard'
 <button type="submit" name="action" value="disconnect"><?=$e($t['disconnect'].' · '.implode(' + ',$labels))?></button>
 </form>
 </details>
+<?php include __DIR__.'/../src/Google/integrations.php'; ?>
 <?php if ($enabled): foreach ($labels as $source=>$label):
     $selected=$selection && $selection[0]===(int)$connection['id'] && $selection[1]===$source;
 ?>
@@ -205,7 +251,7 @@ $crumbs = Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$t['dashboard'
 <input type="hidden" name="source" value="<?=$source?>">
 <?php if (!$selected): ?>
 <button type="submit" name="action" value="choose"><?=$e($choose.' · '.$label)?></button>
-<?php elseif (!$selection[2]): ?><p role="status"><?=$e($noResources)?></p>
+<?php elseif (!$selection[2]): ?><p role="status"><?=$e($noResources." ".$reconnect)?></p>
 <?php else: ?>
 <?=ResourceChoice::render($selection[2],$source,$lang,$selection[3],$choose." · ".$label,$attach,$activeProject['hostname'])?>
 <?php endif; ?>
@@ -217,6 +263,7 @@ $crumbs = Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$t['dashboard'
 <input type="hidden" name="connection_id" value="<?=$e($connection['id'])?>">
 <input type="hidden" name="source" value="<?=$e($source)?>">
 <input type="hidden" name="resource" value="<?=$e($linked['resource_id'])?>">
+<button type="submit" name="action" value="sample"><?=$e($week.' · '.$source)?></button>
 <button type="submit" name="action" value="pages"><?=$e($refresh.' · '.$source)?></button>
 </form>
 <?php endforeach; ?>
