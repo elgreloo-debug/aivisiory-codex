@@ -1,0 +1,80 @@
+{
+    "start": "2026-01-03",
+    "end": "2026-01-03",
+    "currency": "USD",
+    "rows": [
+        {
+            "date": "2026-01-03",
+            "url": "https://example.org/page",
+            "channel": "organic_search",
+            "sessions": 200,
+            "converted_sessions": 0,
+            "conversions": 0,
+            "revenue_cents": 0
+        }
+    ],
+    "factor_context": {
+        "captured_at": "2026-01-04T12:00:00Z",
+        "max_age_seconds": 1000000000,
+        "expected_rows": 1,
+        "goal": "lead",
+        "landing": true,
+        "source": {
+            "property": "properties/123",
+            "timezone": "UTC",
+            "request": {
+                "endpoint": "runReport",
+                "fields": [
+                    "date",
+                    "pageLocation",
+                    "sessionDefaultChannelGroup",
+                    "sessions"
+                ],
+                "status": 200,
+                "provider_error": false,
+                "row_count": 1
+            },
+            "change_date": "2026-01-03"
+        },
+        "baseline": {
+            "start": "2026-01-02",
+            "end": "2026-01-02",
+            "currency": "USD",
+            "rows": [
+                {
+                    "date": "2026-01-02",
+                    "url": "https://example.org/page",
+                    "channel": "organic_search",
+                    "sessions": 200,
+                    "converted_sessions": 10,
+                    "conversions": 10,
+                    "revenue_cents": 0
+                }
+            ],
+            "_source_context": {
+                "provider": "google_ga4",
+                "property": "properties/123",
+                "timezone": "UTC",
+                "complete": true,
+                "sampled": false,
+                "filters": {
+                    "campaign": "spring",
+                    "goal": "lead",
+                    "landing": true
+                }
+            }
+        }
+    },
+    "_source_context": {
+        "provider": "google_ga4",
+        "property": "properties/123",
+        "timezone": "UTC",
+        "complete": true,
+        "sampled": false,
+        "filters": {
+            "campaign": "spring",
+            "goal": "lead",
+            "landing": true
+        }
+    }
+}

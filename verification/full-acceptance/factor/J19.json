@@ -1,13 +1,18 @@
 {
     "object": "factor/J19",
-    "reviewer": "Codex technical review of selected-page imports, controls, saved reports and CI",
-    "sha": "bb045913813b165f76fbbc6770051b2a62b315ee",
+    "reviewer": "Codex technical review of affected sources and targeted regression tests",
+    "sha": "563f175ab2fc0d187b41780140468ac19c02749f",
     "ci": {
-        "sha": "bb045913813b165f76fbbc6770051b2a62b315ee",
+        "sha": "563f175ab2fc0d187b41780140468ac19c02749f",
         "status": "PASS",
-        "evidence": "verification/page-factors-bb045913/run.json"
+        "evidence": "verification/rechecks/563f175ab2fc0d187b41780140468ac19c02749f.json"
     },
     "sources": {
+        "src/ServiceWorkbench/PageFactors.php": "21bd1892d88631556e44fba988397de4194661f3996190d0eb051a5ae431b427",
+        "src/ServiceWorkbench/PageFactorText.php": "d5d9cacaab795eea4ec6492a0f192c14f09de270b8ad6c6346e4244c9503bcf8",
+        "tests/integration/page_factors.php": "e5e0c7ae04c766f9760587e86dc50df5c9472b009ca679029b7b8a00d9bb79cd",
+        "tests/integration/page_factors.cjs": "73d5e9dcd1ad1d62a4ae031a48eccc8ab782ffe464eac85e7524777a59622992",
+        ".github/workflows/page-factors.yml": "4729d21b9eccbfcab05dfbcb23f48acdb7b6e3666d102ab47344462de8f74097",
         "docs/factor-specs/J.md": "1f5a879ca9a2b8913be8efcbc7134fc881805f66122a4f040b32540954ad864d",
         "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
         "tests/factor_specifications.php": "875b31dd2e3881d0ae17a3b115ebb8b94fc633f64e0796f08614e690804d52b2",
@@ -16,8 +21,6 @@
         ".github/workflows/factor-specifications.yml": "48c41023659bc0e551d2bc87a2da329a6f8c87adb31d8f3ea5bd3bd5ceaf2221",
         "src/ServiceWorkbench/Executor.php": "e8189ab4ac70b7a33b8f8e0e12006e04034b750881d9df95e72e6ffb04c61149",
         "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
-        "src/ServiceWorkbench/PageFactors.php": "efacf25d79b3740cd99d94aac315bd25a3928bd593e1e9683be34b866559aa6b",
-        "src/ServiceWorkbench/PageFactorText.php": "063b0c2f344fe46d1754c57338bd33afecefbd30206ccb95b58e77af847eed72",
         "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
         "src/ServiceWorkbench/Analytics.php": "18440b37325fc61b3aca95f85d9db29e29fc85c7e2b42e161f4920b174832108",
         "src/ServiceWorkbench/Analyses.php": "68ebd9390a31d5b055f652e426dc489a3c5e36053ea7f0552a1feea828b8bf08",
@@ -29,10 +32,10 @@
         "public/assets/js/service-workbench.js": "0aa600700f85d8285943c06b7bf1f3835eb03e4d3a53234ca2a12a0a4e530cd7",
         "tests/page_factors.php": "c369dc53fc09bea7cdf3cf8a76d04a5058ebf0328ecd152f1cc96fd70a4ae9d6",
         "tests/support/PageFactorCases.php": "7c1f2de27745dc956c57142139fe45fbd3177aa750eb10404037bb3549be1326",
-        "tests/integration/page_factors.php": "f2f8a5587e34289a5c7f364a40d52a29e6a8cd8d86c23aa625f6bb8045bdf7cb",
-        "tests/integration/page_factors.cjs": "0e3d57139e4c285b0a7e7dfa6b4a76e1203cfd8d4d932c924b9faf22ef98b0f4",
-        ".github/workflows/page-factors.yml": "14351b25455bce6e9c8086c507d18efe152aa409b2d11800a9f4a2923f35de59",
-        "src/Growth/OpportunityEngine.php": "27e47ab664b9918f6fb26f724253dc6ae11d95e2960835113c0659bc25dfdff3"
+        "src/Growth/OpportunityEngine.php": "27e47ab664b9918f6fb26f724253dc6ae11d95e2960835113c0659bc25dfdff3",
+        "src/ServiceWorkbench/SourceFactors.php": "af29fd3c44600cd6a39a1f862883a2bbbd03f6862df378be69229e5bdcea2004",
+        "tests/source_factors.php": "ab538b88e4f14a82e836c72a875122d600f1acf9e2848960b1bf060f0f0ffd53",
+        "tests/support/SourceFactorCases.php": "ea7f71564d44665bf81b5874d375fce24be933028db79ec53c7a6540b29a576f"
     },
     "evidence": {
         "verification/specs-c1bc5c3c/run.json": "5eb35d13b16406681fcd0bc2fd9dd2e0c7dec9f86614e0f977a153c49a55cef1",
@@ -46,24 +49,29 @@
         "verification/page-factors-bb045913/ga4-after.json": "bcb72158dba435a1091eb1e0197793ee07e451501ce0acdc6902e794d9a832eb",
         "verification/page-factors-bb045913/ga4-before.json": "f3a3b97bb9d77b6309b2edff56f12ac2d61217a47d725fe75a9a2ebbeb139a0e",
         "verification/page-factors-bb045913/gsc-after.json": "3898bb3c0aa6b7423641a3d9a20c31a88a0cc158381ff77626b78712f83783bc",
-        "verification/page-factors-bb045913/gsc-before.json": "ef52101c0268d478bf01a92fd315d1751ff56050ed049711d168ab48f79f65ac"
+        "verification/page-factors-bb045913/gsc-before.json": "ef52101c0268d478bf01a92fd315d1751ff56050ed049711d168ab48f79f65ac",
+        "verification/rechecks/563f175ab2fc0d187b41780140468ac19c02749f.json": "ee49d3fa62ef18b4765be388c889872fdc560d62e0d1c94cd1ae929196d15dfa"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/specs-c1bc5c3c/README.md"
+            "evidence": "verification/rechecks/563f175ab2fc0d187b41780140468ac19c02749f.json",
+            "recheck_group": "verification/specs-c1bc5c3c/README.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/page-factors-bb045913/README.md"
+            "evidence": "verification/rechecks/563f175ab2fc0d187b41780140468ac19c02749f.json",
+            "recheck_group": "verification/page-factors-bb045913/README.md"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/page-factors-bb045913/README.md"
+            "evidence": "verification/rechecks/563f175ab2fc0d187b41780140468ac19c02749f.json",
+            "recheck_group": "verification/page-factors-bb045913/README.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "docs/PAGE_FACTORS_RU.md"
+            "evidence": "verification/rechecks/563f175ab2fc0d187b41780140468ac19c02749f.json",
+            "recheck_group": "docs/PAGE_FACTORS_RU.md"
         }
     }
 }

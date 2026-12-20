@@ -18,7 +18,7 @@
         },
         "main": {
             "output_sha256": "a44fbf05791043a6773a04d7e6f14dcaaa6c277e00a4a1aa65f66a66490674ad",
-            "runtime_revision": "cfb321d688f9819313e424451c81bc7dc178ea77"
+            "runtime_revision": "563f175ab2fc0d187b41780140468ac19c02749f"
         }
     },
     "checks": {
@@ -66,8 +66,9 @@
         "src/ServiceWorkbench/DeclineContentContext.php": "74760d7994cc0646b9f10b4fd5c3a38312a80f6c5b5d0aa6c6ac202c85e04f49",
         "src/Seo/ComparisonChecks.php": "e4eb27b539fd9c380bed38d0d3d1210fbbaab598b9ff771a8879d202f7a41432",
         "src/Seo/PageCapture.php": "15beeaed85d695ca88976cd2c8c837fd1bad4235ca72b6bbe6783a8e66e8fbfd",
-        "src/ServiceWorkbench/PageFactors.php": "efacf25d79b3740cd99d94aac315bd25a3928bd593e1e9683be34b866559aa6b",
-        "src/ServiceWorkbench/PageFactorText.php": "063b0c2f344fe46d1754c57338bd33afecefbd30206ccb95b58e77af847eed72",
-        "src/ServiceWorkbench/ServiceInputProtocol.php": "4138338895ee59c42da5ee5e3ec20bad6e4fb590be3293844a49b75133b6b270"
+        "src/ServiceWorkbench/PageFactors.php": "21bd1892d88631556e44fba988397de4194661f3996190d0eb051a5ae431b427",
+        "src/ServiceWorkbench/PageFactorText.php": "d5d9cacaab795eea4ec6492a0f192c14f09de270b8ad6c6346e4244c9503bcf8",
+        "src/ServiceWorkbench/ServiceInputProtocol.php": "4138338895ee59c42da5ee5e3ec20bad6e4fb590be3293844a49b75133b6b270",
+        "src/ServiceWorkbench/SourceFactors.php": "af29fd3c44600cd6a39a1f862883a2bbbd03f6862df378be69229e5bdcea2004"
     }
 }

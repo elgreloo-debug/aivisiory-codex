@@ -1,0 +1,675 @@
+{
+    "target": "563f175ab2fc0d187b41780140468ac19c02749f",
+    "affected": {
+        "factor": 12,
+        "service": 4,
+        "gates": 80
+    },
+    "changed_sources": {
+        ".github/workflows/page-factors.yml": 12,
+        "src/ServiceWorkbench/PageFactorText.php": 16,
+        "src/ServiceWorkbench/PageFactors.php": 16,
+        "tests/integration/page_factors.cjs": 12,
+        "tests/integration/page_factors.php": 12
+    },
+    "objects_by_source": {
+        ".github/workflows/page-factors.yml": [
+            "factor/H20",
+            "factor/H26",
+            "factor/J13",
+            "factor/J19",
+            "factor/K15",
+            "factor/K16",
+            "factor/K18",
+            "factor/O05",
+            "factor/O15",
+            "factor/O16",
+            "factor/O18",
+            "factor/P03"
+        ],
+        "src/ServiceWorkbench/PageFactorText.php": [
+            "factor/H20",
+            "factor/H26",
+            "factor/J13",
+            "factor/J19",
+            "factor/K15",
+            "factor/K16",
+            "factor/K18",
+            "factor/O05",
+            "factor/O15",
+            "factor/O16",
+            "factor/O18",
+            "factor/P03",
+            "service/backlinks",
+            "service/ga4",
+            "service/gsc",
+            "service/gsc_queries"
+        ],
+        "src/ServiceWorkbench/PageFactors.php": [
+            "factor/H20",
+            "factor/H26",
+            "factor/J13",
+            "factor/J19",
+            "factor/K15",
+            "factor/K16",
+            "factor/K18",
+            "factor/O05",
+            "factor/O15",
+            "factor/O16",
+            "factor/O18",
+            "factor/P03",
+            "service/backlinks",
+            "service/ga4",
+            "service/gsc",
+            "service/gsc_queries"
+        ],
+        "tests/integration/page_factors.cjs": [
+            "factor/H20",
+            "factor/H26",
+            "factor/J13",
+            "factor/J19",
+            "factor/K15",
+            "factor/K16",
+            "factor/K18",
+            "factor/O05",
+            "factor/O15",
+            "factor/O16",
+            "factor/O18",
+            "factor/P03"
+        ],
+        "tests/integration/page_factors.php": [
+            "factor/H20",
+            "factor/H26",
+            "factor/J13",
+            "factor/J19",
+            "factor/K15",
+            "factor/K16",
+            "factor/K18",
+            "factor/O05",
+            "factor/O15",
+            "factor/O16",
+            "factor/O18",
+            "factor/P03"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex technical review of affected sources and targeted regression tests",
+    "jobs": {
+        "docs/PAGE_FACTORS_RU.md": {
+            "coverage": {
+                "factor/H20": [
+                    "source_contract"
+                ],
+                "factor/H26": [
+                    "source_contract"
+                ],
+                "factor/J13": [
+                    "source_contract"
+                ],
+                "factor/J19": [
+                    "source_contract"
+                ],
+                "factor/K15": [
+                    "source_contract"
+                ],
+                "factor/K16": [
+                    "source_contract"
+                ],
+                "factor/K18": [
+                    "source_contract"
+                ],
+                "factor/O05": [
+                    "source_contract"
+                ],
+                "factor/O15": [
+                    "source_contract"
+                ],
+                "factor/O16": [
+                    "source_contract"
+                ],
+                "factor/O18": [
+                    "source_contract"
+                ],
+                "factor/P03": [
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50630864775,
+                ".github/workflows/pdf-visual.yml": 50630904021
+            },
+            "results": {
+                "positive": "151 previous page checks and 170 checks of request, period, property, landing and title inputs",
+                "negative": "Foreign URL, mismatched property, partial and sampled data, changed filters and shifted position",
+                "integration": "18 existing page cases, 12 new source cases and 24 comparison cases per browser. MySQL, saved HTML, PDF text and reruns on 563f175a. Original scope retained."
+            },
+            "sources": {
+                "factor/H20": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/H26": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/J19": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/K15": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/K16": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/K18": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/O15": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/O16": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/O18": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/P03": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ]
+            }
+        },
+        "verification/backlinks-chain-20261218/review.json": {
+            "coverage": {
+                "service/backlinks": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50630864775,
+                ".github/workflows/pdf-visual.yml": 50630904021,
+                ".github/workflows/services32.yml": 50630889413,
+                ".github/workflows/service-rules.yml": 50630896940,
+                ".github/workflows/shop33.yml": 50630907561,
+                ".github/workflows/backlinks.yml": 50630893099,
+                ".github/workflows/decline-pdf.yml": 50630900453
+            },
+            "results": {
+                "positive": "151 previous page checks and 170 checks of request, period, property, landing and title inputs",
+                "negative": "Wrong target, mismatched competitor dates, duplicate hosts and invalid request scope",
+                "integration": "18 existing page cases, 12 new source cases and 24 comparison cases per browser. MySQL, saved HTML, PDF text and reruns on 563f175a. Original scope retained."
+            },
+            "sources": []
+        },
+        "verification/backlinks-service-20261218/review.json": {
+            "coverage": {
+                "service/backlinks": [
+                    "invalid_empty_boundary",
+                    "persistence_and_access",
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50630864775,
+                ".github/workflows/pdf-visual.yml": 50630904021,
+                ".github/workflows/services32.yml": 50630889413,
+                ".github/workflows/service-rules.yml": 50630896940,
+                ".github/workflows/shop33.yml": 50630907561,
+                ".github/workflows/backlinks.yml": 50630893099,
+                ".github/workflows/decline-pdf.yml": 50630900453
+            },
+            "results": {
+                "positive": "151 previous page checks and 170 checks of request, period, property, landing and title inputs",
+                "negative": "Wrong target, mismatched competitor dates, duplicate hosts and invalid request scope",
+                "integration": "18 existing page cases, 12 new source cases and 24 comparison cases per browser. MySQL, saved HTML, PDF text and reruns on 563f175a. Original scope retained."
+            },
+            "sources": []
+        },
+        "verification/p0-20261218/review.json": {
+            "coverage": {
+                "service/backlinks": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50630864775,
+                ".github/workflows/pdf-visual.yml": 50630904021,
+                ".github/workflows/services32.yml": 50630889413,
+                ".github/workflows/service-rules.yml": 50630896940,
+                ".github/workflows/shop33.yml": 50630907561,
+                ".github/workflows/backlinks.yml": 50630893099,
+                ".github/workflows/decline-pdf.yml": 50630900453
+            },
+            "results": {
+                "positive": "151 previous page checks and 170 checks of request, period, property, landing and title inputs",
+                "negative": "Wrong target, mismatched competitor dates, duplicate hosts and invalid request scope",
+                "integration": "18 existing page cases, 12 new source cases and 24 comparison cases per browser. MySQL, saved HTML, PDF text and reruns on 563f175a. Original scope retained."
+            },
+            "sources": []
+        },
+        "verification/page-factors-bb045913/README.md": {
+            "coverage": {
+                "factor/H20": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H26": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J19": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K16": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K18": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O16": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O18": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50630864775,
+                ".github/workflows/pdf-visual.yml": 50630904021
+            },
+            "results": {
+                "positive": "151 previous page checks and 170 checks of request, period, property, landing and title inputs",
+                "negative": "Foreign URL, mismatched property, partial and sampled data, changed filters and shifted position",
+                "integration": "18 existing page cases, 12 new source cases and 24 comparison cases per browser. MySQL, saved HTML, PDF text and reruns on 563f175a. Original scope retained."
+            },
+            "sources": {
+                "factor/H20": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/H26": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/J19": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/K15": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/K16": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/K18": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/O15": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/O16": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/O18": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/P03": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ]
+            }
+        },
+        "verification/resilience-20261218/review.json": {
+            "coverage": {
+                "service/ga4": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/gsc": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/gsc_queries": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50630864775,
+                ".github/workflows/pdf-visual.yml": 50630904021,
+                ".github/workflows/services32.yml": 50630889413,
+                ".github/workflows/service-rules.yml": 50630896940,
+                ".github/workflows/shop33.yml": 50630907561
+            },
+            "results": {
+                "positive": "151 previous page checks and 170 checks of request, period, property, landing and title inputs",
+                "negative": "Foreign URL, mismatched property, partial and sampled data, changed filters and shifted position",
+                "integration": "18 existing page cases, 12 new source cases and 24 comparison cases per browser. MySQL, saved HTML, PDF text and reruns on 563f175a. Original scope retained."
+            },
+            "sources": {
+                "service/ga4": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "service/gsc": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "service/gsc_queries": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ]
+            }
+        },
+        "verification/rules-20261218/review.json": {
+            "coverage": {
+                "service/ga4": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/gsc": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/gsc_queries": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50630864775,
+                ".github/workflows/pdf-visual.yml": 50630904021,
+                ".github/workflows/services32.yml": 50630889413,
+                ".github/workflows/service-rules.yml": 50630896940,
+                ".github/workflows/shop33.yml": 50630907561
+            },
+            "results": {
+                "positive": "151 previous page checks and 170 checks of request, period, property, landing and title inputs",
+                "negative": "Foreign URL, mismatched property, partial and sampled data, changed filters and shifted position",
+                "integration": "18 existing page cases, 12 new source cases and 24 comparison cases per browser. MySQL, saved HTML, PDF text and reruns on 563f175a. Original scope retained."
+            },
+            "sources": {
+                "service/ga4": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "service/gsc": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "service/gsc_queries": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ]
+            }
+        },
+        "verification/services32-20261218/review.json": {
+            "coverage": {
+                "service/ga4": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/gsc": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/gsc_queries": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50630864775,
+                ".github/workflows/pdf-visual.yml": 50630904021,
+                ".github/workflows/services32.yml": 50630889413,
+                ".github/workflows/service-rules.yml": 50630896940,
+                ".github/workflows/shop33.yml": 50630907561
+            },
+            "results": {
+                "positive": "151 previous page checks and 170 checks of request, period, property, landing and title inputs",
+                "negative": "Foreign URL, mismatched property, partial and sampled data, changed filters and shifted position",
+                "integration": "18 existing page cases, 12 new source cases and 24 comparison cases per browser. MySQL, saved HTML, PDF text and reruns on 563f175a. Original scope retained."
+            },
+            "sources": {
+                "service/ga4": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "service/gsc": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "service/gsc_queries": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ]
+            }
+        },
+        "verification/specs-c1bc5c3c/README.md": {
+            "coverage": {
+                "factor/H20": [
+                    "specification"
+                ],
+                "factor/H26": [
+                    "specification"
+                ],
+                "factor/J13": [
+                    "specification"
+                ],
+                "factor/J19": [
+                    "specification"
+                ],
+                "factor/K15": [
+                    "specification"
+                ],
+                "factor/K16": [
+                    "specification"
+                ],
+                "factor/K18": [
+                    "specification"
+                ],
+                "factor/O05": [
+                    "specification"
+                ],
+                "factor/O15": [
+                    "specification"
+                ],
+                "factor/O16": [
+                    "specification"
+                ],
+                "factor/O18": [
+                    "specification"
+                ],
+                "factor/P03": [
+                    "specification"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50630864775,
+                ".github/workflows/pdf-visual.yml": 50630904021
+            },
+            "results": {
+                "positive": "151 previous page checks and 170 checks of request, period, property, landing and title inputs",
+                "negative": "Foreign URL, mismatched property, partial and sampled data, changed filters and shifted position",
+                "integration": "18 existing page cases, 12 new source cases and 24 comparison cases per browser. MySQL, saved HTML, PDF text and reruns on 563f175a. Original scope retained."
+            },
+            "sources": {
+                "factor/H20": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/H26": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/J19": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/K15": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/K16": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/K18": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/O15": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/O16": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/O18": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "factor/P03": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ]
+            }
+        },
+        "verification/tri-20261218/acceptance.md": {
+            "coverage": {
+                "service/ga4": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/gsc": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/gsc_queries": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/page-factors.yml": 50630864775,
+                ".github/workflows/pdf-visual.yml": 50630904021,
+                ".github/workflows/services32.yml": 50630889413,
+                ".github/workflows/service-rules.yml": 50630896940,
+                ".github/workflows/shop33.yml": 50630907561
+            },
+            "results": {
+                "positive": "151 previous page checks and 170 checks of request, period, property, landing and title inputs",
+                "negative": "Foreign URL, mismatched property, partial and sampled data, changed filters and shifted position",
+                "integration": "18 existing page cases, 12 new source cases and 24 comparison cases per browser. MySQL, saved HTML, PDF text and reruns on 563f175a. Original scope retained."
+            },
+            "sources": {
+                "service/ga4": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "service/gsc": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ],
+                "service/gsc_queries": [
+                    "src/ServiceWorkbench/SourceFactors.php",
+                    "tests/source_factors.php",
+                    "tests/support/SourceFactorCases.php"
+                ]
+            }
+        }
+    }
+}
