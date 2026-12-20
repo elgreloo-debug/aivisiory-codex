@@ -94,5 +94,5 @@ jobs:
             export PHP_BIN="$RUNNER_TEMP/php-csv" PUBLIC_TEST_PORT=8123
             printf '#!/bin/bash\nexec php -d session.save_path="%s" "$@"\n' "$sessions" > "$PHP_BIN"
             chmod 700 "$PHP_BIN"
-            timeout 180s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/research_csv.py
+            timeout 300s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/research_csv.py
           fi

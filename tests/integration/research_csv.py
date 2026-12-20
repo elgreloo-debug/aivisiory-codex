@@ -4,6 +4,7 @@ import io
 import json
 import os
 import subprocess
+import time
 from playwright.sync_api import sync_playwright
 from local_browser_fixture import fixture
 
@@ -24,6 +25,8 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
             errors=[]
             page.on('pageerror',lambda error: errors.append(str(error)))
             page.on('console',lambda msg: print('browser error:',msg.text[:120],flush=True) if msg.type=='error' else None)
+            # Avoid burst throttling when CI downloads the entire catalog in one session.
+            last_download=0
             for lang in ['ru','ua','en']:
                 for n in range(44,93):
                     response=page.goto(f'{base}/aivisiory/analysis-workspace?project_id={p}&lang={lang}&research={n}&market=1&depth=100')
@@ -43,6 +46,8 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                         rows:[...document.querySelectorAll('#report-results tr')].map(r=>[...r.cells].map(c=>c.textContent))
                     })""")
                     assert not errors,errors
+                    time.sleep(max(0,1.1-(time.monotonic()-last_download)))
+                    last_download=time.monotonic()
                     try:
                         with page.expect_download(timeout=12000) as event:
                             page.locator('#download').click()
