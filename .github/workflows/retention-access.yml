@@ -40,6 +40,8 @@ jobs:
           php tests/import_staging_review.php
           php tests/integration/review_inventory.php
           php tests/integration/account_scope.php
+          php scripts/review_payload_fields.php
+          php tests/integration/payload_field_review.php
           php tests/integration/account_personal_rows.php
           python3 -B tests/integration/export_scope.py
           php tests/integration/monitor_owner.php
