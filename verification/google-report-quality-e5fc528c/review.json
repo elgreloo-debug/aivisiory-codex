@@ -1,0 +1,43 @@
+{
+  "scope": "Browser UI with network interception, synthetic OAuth responses, disposable MySQL. No live access, iPhone or manual PDF acceptance.",
+  "revision": "e5fc528c7cfa5e649b616ceefc16f5a97445c844",
+  "runs": [
+    {
+      "conclusion": "success",
+      "headSha": "f389424c8cd5cff3c5425ae72f82725c6fc0fab4",
+      "name": "Dashboard metrics and accessibility",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50684555382",
+      "jobs": [
+        "dashboard"
+      ],
+      "google_fixture_engines": [
+        "chromium"
+      ]
+    },
+    {
+      "conclusion": "success",
+      "headSha": "e5fc528c7cfa5e649b616ceefc16f5a97445c844",
+      "name": "Customer path from registration to report recovery",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50684784724",
+      "jobs": [
+        "dashboard (chromium)",
+        "dashboard (firefox)",
+        "dashboard (webkit)"
+      ],
+      "google_fixture_engines": [
+        "firefox",
+        "webkit"
+      ]
+    }
+  ],
+  "sources": {
+    "src/Google/ProjectReports.php": "935c826fb3036b462281e1a086909095c588a7e84202daef120501e5745d8484",
+    "src/Google/ReportScreen.php": "3137cfe5fb1942799fa12b06caa01cb8842db7980ff2a831cf60ff59627b0d5e",
+    "public/assets/js/google-reports.js": "008a05d3b8535de3bedea8043cd0e710574d922bdf84dd0a0471b59555f2b180",
+    "tests/browser_google_project_reports.cjs": "4e3f516613a4a866917b70f0e96620d2630e405a9bb9a0156a1b471aa7502554",
+    "tests/integration/customer_path.cjs": "9c0a19a0ce7725fbd5c33a24bc45b28964d63e54e15e60e8cda9a488011f8299",
+    "tests/integration/google_project_reports.php": "99a7cc6d3493baf713778a377c0627299535e354072aeb03472b73c07c47004b",
+    ".github/workflows/dashboard-metrics.yml": "488c4340900c510157dcbe3e0949f44beb2700d03385e87660d4bf1b05c32556",
+    ".github/workflows/customer-path.yml": "d7128bd298bf47c56fe5517ba98ab2c3c5dfc4f9d0ac7d8770785862b6c9dc42"
+  }
+}
