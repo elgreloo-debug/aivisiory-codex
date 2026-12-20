@@ -158,4 +158,37 @@ foreach(['market_review.serp.rival'=>$case['url'],'market_review.serp.date'=>'in
     'market_review.performance.trace.main_tasks.1.at_ms'=>10,'editorial.D21.base_minor'=>0,'editorial.D15.bins'=>[2],
     'editorial.D04.date'=>'2026-02-30','editorial.D13.end'=>'2020-01-01','editorial.Z99'=>['value'=>1]] as $path=>$v)
     $reject($changed($path,$v));
+
+require_once __DIR__.'/support/ObservationCases.php';
+foreach(['en','ua','ru'] as $lang)foreach([false,true] as $after){
+    $results=$run(observedCase($after),$lang);
+    $expect(count(observedExpected($after)),81,'coverage');
+    foreach(observedExpected($after) as $id=>$want){
+        $facts=$results[$id]['evidence'];
+        $expect(json_encode($facts['value']),json_encode($want),$id);
+        $expect($facts['origin'],'demo',$id);
+        $expect($facts['independently_verified'],false,$id);
+    }
+}
+$changeObservation=static function(string $path,mixed $v){
+    $data=observedCase(true);
+    $ref=&$data['page_capture']['content_review']['observed'];
+    foreach(explode('.',$path) as $key)$ref=&$ref[$key];
+    $ref=$v;
+    return $data;
+};
+foreach(['url'=>'https://example.org/else','origin'=>'verified','observed_at'=>'yesterday','records.Z01'=>[],
+    'records.A33.url'=>'https://other.example/','records.P12.currency'=>'bad','records.H12.before'=>'private',
+    'records.visits.events.events.1.url'=>'https://other.example/','records.visits.events.events.0.id'=>'2',
+    'records.visits.events.start'=>'2026-02-04','records.visits.events.events.0.time'=>'2026-01-31T12:00:00Z',
+    'records.visits.events.consent'=>false,'records.visits.group.engaged'=>21,'records.visits.sales.orders.1.paid'=>80,
+    'records.visits.sales.orders.2.currency'=>'USD','records.answers.responses.0.engine'=>'copilot',
+    'records.answers.sample.results.1.id'=>'a','records.answers.sample.competitor'=>'https://example.org/'] as $path=>$v){
+    try{$reject($changeObservation($path,$v));}catch(RuntimeException $e){throw new RuntimeException($path,0,$e);}
+}
+foreach([['search.result.region','Kyiv','O04',false],['search.result.region','Kyiv','K10',null],
+    ['answers.responses.2.state','timeout','G05',null],['answers.responses.2.answer','','G24',null],
+    ['answers.responses.0.links',['https://example.org/else'],'G03',false]] as [$path,$v,$id,$want])
+    $expect($value($changeObservation('records.'.$path,$v),$id),$want,$id);
+$expect($value($changeObservation('origin','user_export'),'O06'),true,'declared import');
 echo "PASS $n content review checks\n";

@@ -6,6 +6,7 @@ use AIVisiory\Crawl\UrlReference;
 use AIVisiory\ServiceWorkbench\Input;
 require_once __DIR__.'/HtmlTextEvidence.php';
 require_once __DIR__.'/QueryReview.php';
+require_once __DIR__.'/PageObservations.php';
 require_once __DIR__.'/MarketReview.php';
 require_once __DIR__.'/EditorialReview.php';
 require_once __DIR__.'/../ServiceWorkbench/Input.php';
@@ -14,6 +15,87 @@ require_once __DIR__.'/../ServiceWorkbench/Input.php';
 final class ContentReview
 {
     private const TIPS=[
+        'A33'=>['Check inspection URL.','Проверьте URL инспекции.','Перевірте URL перевірки.'],
+        'O04'=>['Check task status and search region.','Проверьте статус задачи и регион выдачи.','Перевірте стан завдання й регіон видачі.'],
+        'K10'=>['Check snippet after a description edit.','Проверьте сниппет после правки описания.','Перевірте сніпет після зміни опису.'],
+        'K11'=>['Check product feature for this URL.','Проверьте товарный блок для URL.','Перевірте товарний блок для URL.'],
+        'K12'=>['Check carousel for the query.','Проверьте карусель для запроса.','Перевірте карусель для запиту.'],
+        'K13'=>['Check non-overlapping appearance groups.','Проверьте разделение групп показа.','Перевірте розподіл груп показу.'],
+        'K17'=>['Check change in annual search volume.','Проверьте изменение годового спроса.','Перевірте зміну річного попиту.'],
+        'P09'=>['Check transactional share (%).','Проверьте долю транзакционных визитов (%).','Перевірте частку транзакційних візитів (%).'],
+        'P15'=>['Check margin and demand below rank ten.','Проверьте маржу и спрос за первой десяткой.','Перевірте маржу й попит за першою десяткою.'],
+        'P17'=>['Check featured snippet.','Проверьте выделенный ответ.','Перевірте виділену відповідь.'],
+        'P20'=>['Check missing warranty for the same model.','Проверьте отсутствие гарантии той же модели.','Перевірте відсутність гарантії тієї ж моделі.'],
+        'N01'=>['Check verified branch profile.','Проверьте профиль филиала.','Перевірте профіль філії.'],
+        'N02'=>['Check service area list.','Проверьте список городов обслуживания.','Перевірте перелік міст обслуговування.'],
+        'N03'=>['Check branch phone digits.','Проверьте цифры телефона филиала.','Перевірте цифри телефону філії.'],
+        'N07'=>['Check review location and date.','Проверьте место и дату отзыва.','Перевірте місце та дату відгуку.'],
+        'N08'=>['Check branch address and hours.','Проверьте адрес и часы работы.','Перевірте адресу й години роботи.'],
+        'N09'=>['Check page region.','Проверьте регион страницы.','Перевірте регіон сторінки.'],
+        'N13'=>['Check shipping regions.','Проверьте регионы доставки.','Перевірте регіони доставки.'],
+        'N14'=>['Check translated facts in order.','Проверьте порядок фактов в переводе.','Перевірте порядок фактів у перекладі.'],
+        'H01'=>['Check audience and problem in the opening.','Проверьте аудиторию и проблему в начале.','Перевірте аудиторію та проблему на початку.'],
+        'H03'=>['Check action verb and object.','Проверьте глагол и объект действия.','Перевірте дієслово й об’єкт дії.'],
+        'H04'=>['Check offer position before scrolling.','Проверьте положение предложения до прокрутки.','Перевірте положення пропозиції до прокрутки.'],
+        'H06'=>['Check seller registry identifier.','Проверьте номер продавца в реестре.','Перевірте номер продавця у реєстрі.'],
+        'H07'=>['Check total before refunds.','Проверьте сумму до возвратов.','Перевірте суму до повернень.'],
+        'H09'=>['Check checkout sequence.','Проверьте порядок оформления.','Перевірте порядок оформлення.'],
+        'H12'=>['Check error reason and retained form state.','Проверьте причину ошибки и сохранность формы.','Перевірте причину помилки та збереження форми.'],
+        'H14'=>['Check review order number.','Проверьте заказ из отзыва.','Перевірте замовлення з відгуку.'],
+        'H15'=>['Check return deadlines and exceptions.','Проверьте сроки и исключения возврата.','Перевірте строки й винятки повернення.'],
+        'I08'=>['Check focus after Escape.','Проверьте фокус после Escape.','Перевірте фокус після Escape.'],
+        'I09'=>['Check vertical shift in CSS pixels.','Проверьте сдвиг по вертикали в CSS-пикселях.','Перевірте зсув по вертикалі в CSS-пікселях.'],
+        'I10'=>['Check required announcements.','Проверьте обязательные сообщения.','Перевірте обов’язкові повідомлення.'],
+        'I11'=>['Check engaged session share (%).','Проверьте долю вовлечённых сеансов (%).','Перевірте частку залучених сеансів (%).'],
+        'I12'=>['Check visits reaching 75% scroll.','Проверьте визиты с прокруткой от 75%.','Перевірте візити з прокруткою від 75%.'],
+        'I13'=>['Check button activation rate (%).','Проверьте долю нажатий кнопки (%).','Перевірте частку натискань кнопки (%).'],
+        'I14'=>['Check return visits on distinct days.','Проверьте повторные визиты в разные дни.','Перевірте повторні візити в різні дні.'],
+        'I15'=>['Check visit order and ties.','Проверьте порядок визитов и совпадения времени.','Перевірте порядок візитів і збіги часу.'],
+        'I16'=>['Check form width and actions.','Проверьте ширину и действия формы.','Перевірте ширину й дії форми.'],
+        'I17'=>['Check unique rejected attempts.','Проверьте уникальные отклонённые попытки.','Перевірте унікальні відхилені спроби.'],
+        'I18'=>['Check empty navigation labels.','Проверьте пустые подписи навигации.','Перевірте порожні підписи навігації.'],
+        'P18'=>['Check mobile button overflow.','Проверьте выход кнопки за экран.','Перевірте вихід кнопки за межі екрана.'],
+        'O12'=>['Check unique event keys.','Проверьте уникальные ключи событий.','Перевірте унікальні ключі подій.'],
+        'O09'=>['Check completed registrations.','Проверьте завершённые регистрации.','Перевірте завершені реєстрації.'],
+        'O10'=>['Check GA4 channel classification.','Проверьте классификацию канала GA4.','Перевірте класифікацію каналу GA4.'],
+        'H24'=>['Check distinct orders.','Проверьте уникальные заказы.','Перевірте унікальні замовлення.'],
+        'H19'=>['Check losses between consecutive stages.','Проверьте потери между этапами.','Перевірте втрати між етапами.'],
+        'H21'=>['Check entry and purchase visit IDs.','Проверьте визиты входа и покупки.','Перевірте візити входу й покупки.'],
+        'H22'=>['Check unfinished forms after closing.','Проверьте незавершённые формы за период.','Перевірте незавершені форми за період.'],
+        'H23'=>['Check repeated mandatory logins.','Проверьте повторные обязательные входы.','Перевірте повторні обов’язкові входи.'],
+        'H29'=>['Check cart drop-off (%).','Проверьте потери из корзины (%).','Перевірте втрати з кошика (%).'],
+        'H08'=>['Check mobile purchase rate (%).','Проверьте долю мобильных покупок (%).','Перевірте частку мобільних покупок (%).'],
+        'H17'=>['Check randomization and primary outcome.','Проверьте случайное распределение и цель.','Перевірте випадковий розподіл і мету.'],
+        'H30'=>['Check qualified share among decided leads (%).','Проверьте долю квалифицированных заявок среди рассмотренных (%).','Перевірте частку кваліфікованих заявок серед розглянутих (%).'],
+        'O07'=>['Check lead and campaign IDs.','Проверьте идентификаторы заявки и кампании.','Перевірте ідентифікатори заявки й кампанії.'],
+        'O08'=>['Check net revenue by attribution model.','Проверьте выручку по модели атрибуции.','Перевірте дохід за моделлю атрибуції.'],
+        'H28'=>['Check average order after refunds.','Проверьте средний заказ за вычетом возвратов.','Перевірте середнє замовлення після повернень.'],
+        'H32'=>['Check profit and full expense list.','Проверьте прибыль и полноту затрат.','Перевірте прибуток і повноту витрат.'],
+        'P12'=>['Check scenario loss in the original currency.','Проверьте оценку потерь в исходной валюте.','Перевірте оцінку втрат у вихідній валюті.'],
+        'P19'=>['Check checkouts without purchases.','Проверьте оформления без покупок.','Перевірте оформлення без покупок.'],
+        'G02'=>['Check search bot access and indexing rules.','Проверьте доступ поискового бота и индексацию.','Перевірте доступ пошукового бота та індексацію.'],
+        'G08'=>['Check required constraints in the answer.','Проверьте ограничения в ответе.','Перевірте обмеження у відповіді.'],
+        'G10'=>['Check claim against reference.','Проверьте утверждение по эталону.','Перевірте твердження за еталоном.'],
+        'G11'=>['Check manufacturer and test method.','Проверьте производителя и метод испытания.','Перевірте виробника й метод випробування.'],
+        'G12'=>['Check distinct new results.','Проверьте новые уникальные результаты.','Перевірте нові унікальні результати.'],
+        'G13'=>['Check price and stock at observation time.','Проверьте цену и наличие на дату ответа.','Перевірте ціну та наявність на дату відповіді.'],
+        'G17'=>['Check missing subtopics.','Проверьте недостающие подтемы.','Перевірте відсутні підтеми.'],
+        'G29'=>['Check company description.','Проверьте описание компании.','Перевірте опис компанії.'],
+        'O06'=>['Check answer origin and completeness.','Проверьте происхождение и полноту ответа.','Перевірте походження та повноту відповіді.'],
+        'G22'=>['Check coverage of planned questions (%).','Проверьте охват запланированных вопросов (%).','Перевірте охоплення запланованих питань (%).'],
+        'G03'=>['Check exact page in AI Overview.','Проверьте страницу в AI Overview.','Перевірте сторінку в AI Overview.'],
+        'G04'=>['Check host in AI Mode.','Проверьте хост в AI Mode.','Перевірте хост в AI Mode.'],
+        'G05'=>['Check host in ChatGPT links.','Проверьте хост в ссылках ChatGPT.','Перевірте хост у посиланнях ChatGPT.'],
+        'G06'=>['Check page cited by Perplexity.','Проверьте страницу в Perplexity.','Перевірте сторінку в Perplexity.'],
+        'G07'=>['Check page cited by Copilot.','Проверьте страницу в Copilot.','Перевірте сторінку в Copilot.'],
+        'K14'=>['Check brand phrase in AI Overview.','Проверьте название бренда в AI Overview.','Перевірте назву бренду в AI Overview.'],
+        'G19'=>['Check AI referral sessions.','Проверьте сеансы с переходами из ИИ.','Перевірте сеанси з переходами з ШІ.'],
+        'G23'=>['Check answers citing the competitor (%).','Проверьте долю ответов со ссылкой на конкурента (%).','Перевірте частку відповідей з посиланням на конкурента (%).'],
+        'G24'=>['Check whole brand phrase.','Проверьте полное название бренда.','Перевірте повну назву бренду.'],
+        'G25'=>['Check explicit recommendation and negation.','Проверьте рекомендацию и отрицание.','Перевірте рекомендацію й заперечення.'],
+        'G26'=>['Check claim against quotation.','Проверьте тезис по цитате.','Перевірте тезу за цитатою.'],
+        'G28'=>['Check substantive share of completed answers (%).','Проверьте долю содержательных ответов среди завершённых (%).','Перевірте частку змістовних відповідей серед завершених (%).'],
+        'P10'=>['Check citation type, date and domain.','Проверьте тип цитаты, дату и домен.','Перевірте тип цитати, дату й домен.'],
         'B24'=>['Check offer terms against the price query.','Сверьте условия предложения с запросом цены.','Звірте умови пропозиції із запитом ціни.'],
         'J06'=>['Review distinct organic hosts.','Проверьте разные хосты в органике.','Перевірте різні хости в органіці.'],
         'J10'=>['Check the organic position without ads.','Сверьте позицию без рекламы.','Звірте позицію без реклами.'],
@@ -148,7 +230,7 @@ final class ContentReview
 
     public static function analyze(mixed $input,array $text,string $url,?int $status,bool $meta,bool $header,array $basis,string $lang):array
     {
-        self::check(is_array($input)&&!array_diff(array_keys($input),['keywords','attributes','comparison','graph','entities','topic_map','answer','intent','structure','market_review','editorial']));
+        self::check(is_array($input)&&!array_diff(array_keys($input),['keywords','attributes','comparison','graph','entities','topic_map','answer','intent','structure','market_review','editorial','observed']));
         $i=match($lang){'ru'=>1,'ua','uk'=>2,default=>0};
         $basis=['measurement_version'=>PageCapture::VERSION,'html_sha256'=>$basis['html_sha256'],
             'input_sha256'=>$basis['capture_sha256']];
@@ -166,6 +248,7 @@ final class ContentReview
                 'recommendation'=>"$id · $label. $tip",'verification_method'=>$tip,
                 'limitation'=>['Supplied data only.','Только переданные данные.','Лише надані дані.'][$i]];
         };
+        if(array_key_exists('observed',$input))PageObservations::analyze($input['observed'],$url,$text,$add,$status,$meta||$header);
         if(array_key_exists('market_review',$input))MarketReview::analyze($input['market_review'],$url,$text,$add);
         if(array_key_exists('editorial',$input))EditorialReview::analyze($input['editorial'],$text,$add);
         $body=Input::key($text['text']);

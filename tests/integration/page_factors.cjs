@@ -17,7 +17,7 @@ const base='http://'+DASHBOARD_ADDRESS;
   await p.context().addCookies([{name:'PHPSESSID',value:SID,url:base}]);
   await p.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
   const seen=new Set(),compact=s=>s.replace(/[\s\u00ad]/gu,'');
-  for(const {lang,service,data,after,source} of JSON.parse(process.env.PAGE_FACTORS)){
+  for(const {lang,service,data,after,source,observed} of JSON.parse(require('node:fs').readFileSync(0,'utf8'))){
     await p.setViewportSize({width:360,height:800});
     await p.goto(base+'/aivisiory/analysis-workspace?project_id='+PROJECT+'&lang='+lang);
     const details=p.locator('#service-workbench > details').first();
@@ -72,7 +72,7 @@ const base='http://'+DASHBOARD_ADDRESS;
       assert.equal(await p.evaluate(()=>document.activeElement.id),'service-heading');
      }
      const visible=compact(await p.innerText('#service-content'));
-     const expected=service==='page_seo'?{
+     const expected=observed?observed:service==='page_seo'?{
        B24:after,J06:after?2:1,J10:after?4:null,J14:after,J16:after,J17:after,J11:after,
        O03:after?95:50,C10:after?60000:-10000,C14:after,C17:after?1800:3700,C18:after?2100:3000,C21:after?0:70,
        B09:!after,B23:after,B30:after,B31:after,D01:after,D02:after,D03:after,D04:after,D10:after,D11:after,
@@ -100,9 +100,9 @@ const base='http://'+DASHBOARD_ADDRESS;
       assert.ok(compact(text).includes(marker),'PDF '+marker);
      }
     }
-    console.log('PASS',service==='page_seo'?'content-review':source?'source-'+service:service,lang,after?'after':'before',report);
+    console.log('PASS',observed?'observed-review':service==='page_seo'?'content-review':source?'source-'+service:service,lang,after?'after':'before',report);
   }
-  assert.equal(seen.size,36);
+  assert.equal(seen.size,42);
   assert.deepEqual([...issues],[]);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

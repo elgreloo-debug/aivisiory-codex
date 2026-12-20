@@ -9,6 +9,7 @@ use AIVisiory\Security\Security;
 $f=new LargeDatasetFixture();
 $db=$f->db;
 try{
+    require_once __DIR__.'/../support/ObservationCases.php';
     require_once __DIR__.'/../support/SourceFactorCases.php';
     require_once __DIR__.'/../support/ContentReviewCases.php';
     $url='https://example.org/page';
@@ -16,6 +17,7 @@ try{
     foreach(['en','ru','ua'] as $lang){
         foreach([false,true] as $after){
             $cases[]=compact('lang','after')+['service'=>'page_seo','data'=>contentReviewCase($after)];
+            $cases[]=compact('lang','after')+['service'=>'page_seo','data'=>observedCase($after),'observed'=>observedExpected($after)];
             foreach(pageFactorCases($after) as $service=>$data){
                 $cases[]=compact('lang','after','service','data');
             }
@@ -24,7 +26,6 @@ try{
             }
         }
     }
-    putenv('PAGE_FACTORS='.json_encode($cases,JSON_THROW_ON_ERROR));
     $db->prepare("UPDATE projects SET hostname=? WHERE id=? AND tenant_id=?")->execute(["example.org",$f->projects[0],$f->tenant]);
     $db->prepare("INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)")->execute([$f->tenant,$f->projects[0],$url,hash("sha256",$url,true)]);
     ob_start();
@@ -34,7 +35,10 @@ try{
     putenv('SID='.session_id());
     session_write_close();
     putenv('PROJECT='.$f->projects[0]);
-    passthru('node tests/integration/page_factors.cjs',$exit);
+    $proc=proc_open(['node','tests/integration/page_factors.cjs'],[['pipe','r'],STDOUT,STDERR],$pipes);
+    fwrite($pipes[0],json_encode($cases,JSON_THROW_ON_ERROR));
+    fclose($pipes[0]);
+    $exit=proc_close($proc);
     if($exit!==0)throw new RuntimeException('browser checks');
 }finally{
     if(session_id()!==''){session_start(Security::sessionOptions(false));$_SESSION=[];session_destroy();}
