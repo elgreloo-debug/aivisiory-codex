@@ -45,7 +45,7 @@
         "tests/integration/dataset_comparison_20261105.php": "736345c22c5ad2bab927acf5c4edb6682322e8cca81c5480be4344bfcef210b3",
         "src/ServiceWorkbench/DatasetComparison.php": "8299ce86403fecb3651f7a2f29ac01285203ac44e77d0bd64d5c5a5541c8ca95",
         "src/ServiceWorkbench/DatasetComparisonStore.php": "92e352b722a7a43d19b0c9505d45bd67f9ca024c06bf13a79b4c0b38c07273e4",
-        "src/ServiceWorkbench/DatasetComparisonText.php": "999b54299692fad6174f85aff103b5f7e8cd069ed097356a15401e02f7f2d776",
+        "src/ServiceWorkbench/DatasetComparisonText.php": "2f40437965465bae61049ebafd3117058ce9a4da8177e4adfd2094f51261f1e0",
         ".github/workflows/decline-pdf.yml": "8ba58d4e3841ba3cfda6f9227c72ab68a465d182cd08a2e88b31bb311a52f7b4",
         "tests/fixtures/dataset_comparison_20261105/cases.json": "ee160bfc27705c1d3d42603f70c8c4f963ca9839924ff026086e0b7ed55e4b25",
         "src/ServiceWorkbench/ReportComparison.php": "fe687da3515e61fcbf7af90943ca6a1820245e2a49032c67c4de70b13249dfd6",
@@ -88,11 +88,11 @@
         "tests/history_readable_context.php": "615ca14509dc1ee5f641dcf4b3c57de838091e940fc9dc189b0de790a3c5fff7",
         ".github/workflows/history-presentation.yml": "f2ea93748562140fd2000de8511618c9e214625a70c8ea4e9cb901ccef2288c4",
         "src/ServiceWorkbench/SavedMetricComparison.php": "ed038f07ecb31713d6513a0364701507a0982541310b1f2c74edeb846df4e96c",
-        "public/assets/js/dataset-comparison.js": "4fa9e06d87cbcb7b57ac70736c48b92b8d2809985561cb088b5f5ac7b87237a7",
+        "public/assets/js/dataset-comparison.js": "618fe108c0ec4770f36bac3aafb908645873049fa2e6835eb446dffb34f743b7",
         "tests/integration/page_history.php": "2c9b4c5b7ea4f63e53e1658312eea6a545f1ebefec01ee3b5a7c3be6e4256c4d",
         "tests/integration/page_history_ui.py": "8d4cc38e1cacf5c814ef10fe886994d37b08a0ac4df58ef7555f88e8493ebd3f",
-        "tests/browser_comparison_binding_20261122.cjs": "bed6a784e1b18773ac97bbac8b3c1f40de8ef86be38150ba0372f3184bcccbe0",
-        "tests/support/comparison_binding_rows_20261122.php": "ba12576efee3b75d33f750a4faaaf99b93daaa9bfc967031c1aa3b95ade6c0b4",
+        "tests/browser_comparison_binding_20261122.cjs": "6e3758d99c7bf26e74d8a71b8e8a29acfcd1dfa27d3966ead9606caf3f31577b",
+        "tests/support/comparison_binding_rows_20261122.php": "93d17e45b2ed57386e9b2addc767600e1838cc15686a521a6fb3c924aed72cdb",
         "src/ServiceWorkbench/SavedDatasetScope.php": "015b7f50e686417e11a6aae82d7b6fdc97660a14ec0c4e53bfc959968fa476fa",
         "tests/support/SavedScopeCases.php": "8697245ba3919d57a401a31090bf32828ec08ba22c0f86efaa26ce8d4ce78a92"
     },
@@ -124,18 +124,18 @@
     },
     "page_history_local": {
         "scope": "Disposable MySQL and local HTTP only. No provider, no customer data or device acceptance. Prior CI evidence refers only to earlier revisions.",
-        "previous_revision": "02295688c86e7cb2e9dae49d1442e6ddd8342a57",
+        "previous_revision": "8d91b7b28f963e171aa9f3d7a9bd48d8c70bb575",
         "previous": {
             "src/ServiceWorkbench/DatasetComparisonText.php": "999b54299692fad6174f85aff103b5f7e8cd069ed097356a15401e02f7f2d776",
             "src/ServiceWorkbench/DatasetComparisonView.php": "a1d6d0fc9a4a09ab6e3db1b5caf77ff315c75259f7135be2a72e99818af04156",
-            "src/ServiceWorkbench/SavedMetricComparison.php": "3aac9fb9f9b3b8da19d04cb24f5e668984ecb0706c1962b4f91fe75c19a13e52",
-            "src/ServiceWorkbench/SavedDatasetScope.php": "de1fde7dd3fa350ff0c2db564541eb25261b266242485f1f524025f4e9f98838",
+            "src/ServiceWorkbench/SavedMetricComparison.php": "ed038f07ecb31713d6513a0364701507a0982541310b1f2c74edeb846df4e96c",
+            "src/ServiceWorkbench/SavedDatasetScope.php": "015b7f50e686417e11a6aae82d7b6fdc97660a14ec0c4e53bfc959968fa476fa",
             "public/assets/js/dataset-comparison.js": "4fa9e06d87cbcb7b57ac70736c48b92b8d2809985561cb088b5f5ac7b87237a7",
-            "tests/integration/page_history.php": "18d87f6466146c031a00d500fb1dd4317119d2dee2fddb5a33f22e2f50e3eb8b",
-            "tests/integration/page_history_ui.py": "ca6ddb396b8061d8528e1cb8f6b24452957e8a2824ad1d747ee2358566fedcfc",
-            "tests/browser_comparison_binding_20261122.cjs": "6f9e8b4e5a95787b630f89a1a2c60855c419b79a83aa885e889dddc4d65416ec",
+            "tests/integration/page_history.php": "2c9b4c5b7ea4f63e53e1658312eea6a545f1ebefec01ee3b5a7c3be6e4256c4d",
+            "tests/integration/page_history_ui.py": "8d4cc38e1cacf5c814ef10fe886994d37b08a0ac4df58ef7555f88e8493ebd3f",
+            "tests/browser_comparison_binding_20261122.cjs": "bed6a784e1b18773ac97bbac8b3c1f40de8ef86be38150ba0372f3184bcccbe0",
             "tests/support/comparison_binding_rows_20261122.php": "ba12576efee3b75d33f750a4faaaf99b93daaa9bfc967031c1aa3b95ade6c0b4",
-            "tests/support/SavedScopeCases.php": "f99dbaea363c12f22277a4051c41dbf4d638fa60d9d6381c422621efc7496033"
+            "tests/support/SavedScopeCases.php": "8697245ba3919d57a401a31090bf32828ec08ba22c0f86efaa26ce8d4ce78a92"
         },
         "php_tests": 30,
         "unchanged_original_results": 10,
@@ -161,7 +161,7 @@
                 "uk",
                 "ua"
             ],
-            "scope": "PHP-rendered localized history, actual comparison JS, all 30 services, both sides, appended row, unsupported service and duplicate prevention"
+            "scope": "PHP-rendered localized history, actual comparison JS, all 30 services, both sides, appended row, 9 standalone types, 6 mixed pairs, grouping refusal, manual ID and duplicate prevention"
         }
     }
 }

@@ -41,14 +41,16 @@
  const list=document.getElementById('service-report-list');
  const dimensions=['query','url','device','country','channel'];
  const group=form.elements.namedItem('group_by');
+ const family=service=>service==='ga4'?'ga4':
+  ['gsc','gsc_queries'].includes(service)?'gsc':t.metricServices.includes(service)?'metrics':null;
+ const allowedGroups={ga4:['url','channel'],gsc:['query','url','device','country'],metrics:['__metrics']};
+ const selectedFamily=field=>field.value&&field.value===field.dataset.selectedId?family(field.dataset.source):null;
  function chooseReport(side,row){
   if(busy)return;
   const service=row.dataset.service;
-  const allowed=service==='ga4'?['url','channel']:
-   ['gsc','gsc_queries'].includes(service)?['query','url','device','country']:[];
-  if(!allowed.length)group.value='__metrics';
-  else if(!group.value.split(',').every(key=>allowed.includes(key))){
-   group.value=service==='ga4'?'channel':'query';
+  const allowed=allowedGroups[family(service)];
+  if(!group.value.split(',').every(key=>allowed.includes(key))){
+   group.value=service==='ga4'?'channel':allowed[0];
   }
   const field=form.elements.namedItem('compare_'+side);
   field.value=row.dataset.row;
@@ -60,7 +62,13 @@
  function selectReports(){
   if(!list)return;
   for(const row of list.querySelectorAll('[data-row]')){
-   if(row.dataset.comparisonBound||!['gsc','gsc_queries','ga4',...t.metricServices].includes(row.dataset.service))continue;
+   if(row.dataset.comparisonBound)continue;
+   if(!family(row.dataset.service)){
+    if(t.standalone&&!row.querySelector('[data-comparison-note]')){
+     add(row,'small',t.standalone).dataset.comparisonNote='true';
+    }
+    continue;
+   }
    row.dataset.comparisonBound='true';
    for(const side of ['baseline','current']){
     const button=add(row,'button',t[side]);
@@ -93,19 +101,34 @@
   if(['compare_baseline','compare_current'].includes(event.target.name))syncMode();
  });
  group.addEventListener('change',syncMode);syncMode();
- const current=form.elements.namedItem('compare_current'),hint=current.getAttribute('aria-describedby');
+ const current=form.elements.namedItem('compare_current');
+ const hints=new Map([current,group].map(field=>[field,field.getAttribute('aria-describedby')]));
+ function reject(field,reason){
+  showMessage(reason,true);
+  field.setAttribute('aria-invalid','true');
+  field.setAttribute('aria-describedby',[(hints.get(field)||''),message.id].join(' ').trim());
+  field.focus();
+ }
  form.addEventListener('submit',event=>{
   event.preventDefault();if(busy)return;
   invalidate();selection=parameters();
   if(Number(selection.get('compare_baseline'))===Number(selection.get('compare_current'))){
-   showMessage(({ru:'Выберите два разных отчёта.',uk:'Виберіть два різні звіти.'})[c.lang]||'Choose two different reports.',true);
-   current.setAttribute('aria-invalid','true');
-   current.setAttribute('aria-describedby',[(hint||''),message.id].join(' ').trim());current.focus();return;
+   return reject(current,({ru:'Выберите два разных отчёта.',uk:'Виберіть два різні звіти.',ua:'Виберіть два різні звіти.'})[c.lang]||'Choose two different reports.');
+  }
+  // Manually typed IDs still require server-side resolution and access checks.
+  const kinds=new Set([form.elements.namedItem('compare_baseline'),current].map(selectedFamily).filter(Boolean));
+  if(kinds.size>1)return reject(current,t.pair_type);
+  const [kind]=kinds;
+  if(kind&&!group.value.split(',').every(key=>allowedGroups[kind].includes(key))){
+   return reject(group,t.group_type);
   }
   load();
  });
  // Editing makes the previous output explicitly stale; it cannot retain an old export link.
- const invalidate=()=>{if(!busy){current.removeAttribute('aria-invalid');
- if(hint===null)current.removeAttribute('aria-describedby');else current.setAttribute('aria-describedby',hint);
+ const invalidate=()=>{if(!busy){
+ for(const [field,hint] of hints){
+  field.removeAttribute('aria-invalid');
+  if(hint===null)field.removeAttribute('aria-describedby');else field.setAttribute('aria-describedby',hint);
+ }
  pdf.hidden=true;pdf.removeAttribute('href');nav.replaceChildren();root.replaceChildren();showMessage('');}};form.addEventListener('input',invalidate);form.addEventListener('change',invalidate);
 })();
