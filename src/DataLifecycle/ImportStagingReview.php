@@ -2,6 +2,8 @@
 declare(strict_types=1);
 namespace AIVisiory\DataLifecycle;
 
+use AIVisiory\ServiceWorkbench\StagingFiles;
+require_once __DIR__.'/../ServiceWorkbench/StagingFiles.php';
 use AIVisiory\Operations\PrivateOperationsPath;
 require_once __DIR__.'/../Operations/PrivateOperationsPath.php';
 
@@ -21,16 +23,10 @@ final class ImportStagingReview
         foreach (new \FilesystemIterator($directory,\FilesystemIterator::SKIP_DOTS) as $entry) {
             if (++$seen>1024) throw new \RuntimeException('STAGING_REVIEW_LIMIT');
             $name=$entry->getFilename();
-            $type=match(true) {
-                $name==='allocation.lock'=>'lock',
-                (bool)preg_match('/^source-[a-f0-9]{32}\.(csv|ndjson|jsonl|json)$/D',$name)=>'source',
-                (bool)preg_match('/^attempt-[a-f0-9]{64}$/D',$name)=>'attempt',
-                default=>null,
-            };
+            $type=StagingFiles::type($name);
             $info=@lstat($entry->getPathname());
             if (!$info) throw new \RuntimeException('STAGING_REVIEW_CHANGED');
-            if (!$type || ($info['mode']&0177777)!==0100600 || $info['nlink']!==1
-                || $info['mtime']>$now || ($type==='attempt' && $info['size']>4096)) {
+            if (!StagingFiles::valid($type,$info,$now)) {
                 ++$unexpected;
                 continue;
             }

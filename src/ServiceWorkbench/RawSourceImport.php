@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/StagingFiles.php';
 require_once __DIR__.'/../Dashboard/ProjectRepository.php';
 require_once __DIR__.'/../Operations/PrivateOperationsPath.php';
 require_once __DIR__.'/NativeLargeImportFile.php';require_once __DIR__.'/SourceFileReceipt.php';
@@ -27,18 +28,13 @@ final class RawSourceImport {
    // An explicit mount must already exist with private permissions. Never fall back to RAM or create an arbitrary configured path.
    if(is_link($dir))throw new \RuntimeException('SOURCE_STORAGE_UNAVAILABLE');if($configured===false||$configured===''){if(!is_dir($dir)&&!@mkdir($dir,0700)&&!is_dir($dir))throw new \RuntimeException('SOURCE_STORAGE_UNAVAILABLE');}if(!is_dir($dir)||(fileperms($dir)&0077)!==0)throw new \RuntimeException('SOURCE_STORAGE_UNAVAILABLE');
    try{\AIVisiory\Operations\PrivateOperationsPath::directory($dir);$gatePath=\AIVisiory\Operations\PrivateOperationsPath::file($dir.'/allocation.lock');}catch(\InvalidArgumentException $e){throw new \RuntimeException('SOURCE_STORAGE_UNAVAILABLE');}
-   $gate=@fopen($gatePath,'c');if(!$gate)throw new \RuntimeException('SOURCE_STORAGE_UNAVAILABLE');if(!@chmod($gatePath,0600)||!flock($gate,LOCK_EX)){fclose($gate);throw new \RuntimeException('SOURCE_STORAGE_UNAVAILABLE');}
+   $gate=@fopen($gatePath,'c');if(!$gate)throw new \RuntimeException('SOURCE_STORAGE_UNAVAILABLE');if(!StagingFiles::sameFile($gatePath,$gate)||!@chmod($gatePath,0600)||!flock($gate,LOCK_EX)){fclose($gate);throw new \RuntimeException('SOURCE_STORAGE_UNAVAILABLE');}
    try{
-    foreach(glob($dir.'/attempt-*')?:[] as $old)if(!is_link($old)&&is_file($old)&&filemtime($old)<time()-3600)unlink($old);
+    $remaining=StagingFiles::reclaim($dir);
     $attempt=$dir.'/attempt-'.hash('sha256',$lock.':'.$tenant.':'.$user);try{\AIVisiory\Operations\PrivateOperationsPath::file($attempt);}catch(\InvalidArgumentException $e){throw new \RuntimeException('SOURCE_STORAGE_UNAVAILABLE');}
-    if(!is_file($attempt)&&count(glob($dir.'/attempt-*')?:[])>=256)throw new \RuntimeException('IMPORT_RATE_LIMIT');
-    if(is_file($attempt)){clearstatcache(true,$attempt);$size=filesize($attempt);if($size===false||$size>4096)throw new \RuntimeException('SOURCE_STORAGE_UNAVAILABLE');}$times=is_file($attempt)?json_decode(file_get_contents($attempt),true):[];if(!is_array($times)||!array_is_list($times))throw new \RuntimeException('SOURCE_STORAGE_UNAVAILABLE');$times=array_values(array_filter($times,static fn($v)=>is_int($v)&&$v>time()-600));if(count($times)>=20)throw new \RuntimeException('IMPORT_RATE_LIMIT');$times[]=time();$encoded=json_encode($times,JSON_THROW_ON_ERROR);if(@file_put_contents($attempt,$encoded)!==strlen($encoded)||!@chmod($attempt,0600))throw new \RuntimeException('SOURCE_STORAGE_UNAVAILABLE');
-    $count=0;foreach(glob($dir.'/source-*')?:[] as $old){
-     // Never open a symlink, directory or special file (e.g. FIFO); fail closed on unreadable staging state.
-     try{\AIVisiory\Operations\PrivateOperationsPath::file($old,true);}catch(\InvalidArgumentException $e){clearstatcache(true,$old);if(!file_exists($old)&&!is_link($old))continue;throw new \RuntimeException('SOURCE_STORAGE_UNAVAILABLE');}
-     $f=@fopen($old,'r+b');if(!$f){clearstatcache(true,$old);if(!file_exists($old)&&!is_link($old))continue;throw new \RuntimeException('SOURCE_STORAGE_UNAVAILABLE');}
-     try{if(filemtime($old)<time()-3600&&flock($f,LOCK_EX|LOCK_NB)){if(!@unlink($old))throw new \RuntimeException('SOURCE_STORAGE_UNAVAILABLE');}else $count++;}finally{fclose($f);}
-    }
+    if(!is_file($attempt)&&$remaining['attempt']>=256)throw new \RuntimeException('IMPORT_RATE_LIMIT');
+    StagingFiles::recordAttempt($attempt);
+    $count=$remaining['source'];
     if($count>=self::MAX_STAGED_SOURCES)throw new \RuntimeException('IMPORT_RATE_LIMIT');if(!self::hasStagingCapacity((float)(disk_free_space($dir)?:0),$count))throw new \RuntimeException('SOURCE_STORAGE_UNAVAILABLE');$path=$dir.'/source-'.bin2hex(random_bytes(16)).'.'.$h['format'];$file=fopen($path,'x+b');if(!$file)throw new \RuntimeException('SOURCE_STORAGE_UNAVAILABLE');if(!@chmod($path,0600)||!flock($file,LOCK_EX))throw new \RuntimeException('SOURCE_STORAGE_UNAVAILABLE');}finally{flock($gate,LOCK_UN);fclose($gate);}
    $hash=hash_init('sha256');$bytes=0;while(!feof($stream)){$block=fread($stream,65536);if($block===false||$block===''&&!feof($stream))throw new \RuntimeException('SOURCE_READ_FAILED');$bytes+=strlen($block);PilotLimits::sourceBytes($bytes);hash_update($hash,$block);if(fwrite($file,$block)!==strlen($block))throw new \RuntimeException('SOURCE_STORAGE_UNAVAILABLE');}if(!fflush($file))throw new \RuntimeException('SOURCE_STORAGE_UNAVAILABLE');$sha=hash_final($hash);if($bytes===0)throw new \InvalidArgumentException('LARGE_FILE_SIZE');if(!hash_equals($h['sha256'],$sha))throw new \DomainException('LARGE_SOURCE_CHANGED');
    $envelope=$h['format']==='json'&&NativeLargeImportFile::recognizes($path);$info=$envelope?NativeLargeImportFile::inspectEnvelope($path,$h['service'],$h['metadata']):LargeImportFile::inspect($path,$h['service'],$h['metadata']);$metadata=$info['metadata_input']??$h['metadata'];$manifest=BatchImport::metadata($h['service'],$metadata,$h['lang']??'en');
@@ -49,6 +45,6 @@ final class RawSourceImport {
    $state=$kind==='batch'?BatchImport::create($db,$tenant,$user,$project,$h['service'],$metadata,$h['request_key'],$h['lang']??'en',$receipt):LargeDataset::create($db,$tenant,$user,$project,$h['service'],$metadata,$sha,$h['request_key'],$receipt);$id=$state['id'];
    if($state['state']!=='COMPLETED'){$sequence=0;foreach($chunks() as $payload){$state=$kind==='batch'?BatchImport::append($db,$tenant,$user,$project,$id,$sequence,$payload):(isset($payload['native'])?LargeDataset::appendNative($db,$tenant,$user,$project,$id,$sequence,$payload['native']):LargeDataset::append($db,$tenant,$user,$project,$id,$sequence,$payload['rows']));$sequence++;}$state=$kind==='batch'?BatchImport::finish($db,$tenant,$user,$project,$id,$total,$sequence):LargeDataset::finish($db,$tenant,$user,$project,$id,$total,$sequence,$sha);}
    return ['version'=>self::VERSION,'result'=>$state,'source_file'=>$receipt];
-  }finally{if($path!==null&&is_file($path))@unlink($path);if(is_resource($file))fclose($file);$q=$db->prepare('SELECT RELEASE_LOCK(?)');$q->execute([$lock]);}
+  }finally{if($path!==null&&is_resource($file)&&StagingFiles::sameFile($path,$file))@unlink($path);if(is_resource($file))fclose($file);$q=$db->prepare('SELECT RELEASE_LOCK(?)');$q->execute([$lock]);}
  }
 }

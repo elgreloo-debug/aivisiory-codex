@@ -38,6 +38,8 @@ jobs:
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
           export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
           php tests/import_staging_review.php
+          storage="$(mktemp -d "$RUNNER_TEMP/aivisiory-staging-test-XXXXXXXX")"
+          php -d sys_temp_dir="$storage" tests/integration/raw_source_storage_20261115.php
           php tests/integration/review_inventory.php
           php tests/integration/review_thresholds.php
           php tests/integration/account_scope.php

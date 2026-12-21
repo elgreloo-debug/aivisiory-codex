@@ -14,6 +14,33 @@ try{
  symlink($target,$attempt);storageReject();rs(file_get_contents($target)==='PRESERVE','attempt link unchanged');unlink($attempt);
  mkdir($attempt,0700);storageReject();rmdir($attempt);
  file_put_contents($attempt,str_repeat('x',4097));chmod($attempt,0600);storageReject();rs(filesize($attempt)===4097,'oversized quota cache preserved,not reset');unlink($attempt);
+ foreach(['attempt-notes','source-notes.json','source-'.str_repeat('a',32).'.bak'] as $name) {
+  $probe=$dir.'/'.$name;
+  file_put_contents($probe,'PRESERVE');
+  chmod($probe,0600);
+  touch($probe,time()-4000);
+  storageReject();
+  rs(is_file($probe)&&file_get_contents($probe)==='PRESERVE','unrecognized file removed: '.$name);
+  unlink($probe);
+ }
+ $old=$dir.'/source-'.str_repeat('d',32).'.csv';
+ file_put_contents($old,'staged');chmod($old,0600);touch($old,time()-4000);
+ $other=$dir.'/source-'.str_repeat('e',32).'.json';
+ link($old,$other);storageReject();rs(is_file($old)&&is_file($other),'linked sources preserved');unlink($other);
+ file_put_contents($attempt,'[]');chmod($attempt,0600);touch($attempt,time()-4000);
+ $writer=fopen($old,'rb');$quota=fopen($attempt,'rb');
+ rs(flock($writer,LOCK_EX)&&flock($quota,LOCK_EX),'writer locks');
+ storageReject();
+ rs(file_get_contents($old)==='staged'&&file_get_contents($attempt)==='[]','active files preserved');
+ fclose($quota);
+ try{sourceAttempt();throw new LogicException('hash accepted');}catch(DomainException $e){rs($e->getMessage()==='LARGE_SOURCE_CHANGED','locked source not reclaimed');}
+ rs(is_file($old)&&count(json_decode(file_get_contents($attempt),true))===1,'only expired quota reclaimed');
+ rename($old,$other);file_put_contents($old,'replacement');chmod($old,0600);
+ rs(!\AIVisiory\ServiceWorkbench\StagingFiles::sameFile($old,$writer),'replacement mismatch');
+ fclose($writer);unlink($old);
+ file_put_contents($attempt,json_encode(array_fill(0,20,time())));chmod($attempt,0600);
+ try{sourceAttempt();throw new LogicException('rate limit ignored');}catch(RuntimeException $e){rs($e->getMessage()==='IMPORT_RATE_LIMIT','quota checked');}
+ unlink($attempt);
  try{sourceAttempt();throw new LogicException('hash accepted');}catch(DomainException $e){rs($e->getMessage()==='LARGE_SOURCE_CHANGED','safe storage reaches source hash validation');}
  rs(glob($dir.'/source-*')===[],'no orphan source');$q=$db->prepare('SELECT IS_USED_LOCK(?)');$q->execute([$lock]);rs($q->fetchColumn()===null,'project lock released');
  echo json_encode(['status'=>'PASS','checks'=>$n,'scope'=>'Isolated staging symlink,permissions,non-file rate cache,hash cleanup,lock release;no data modified']).PHP_EOL;
