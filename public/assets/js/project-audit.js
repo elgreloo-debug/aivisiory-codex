@@ -10,12 +10,25 @@
     demo:true,domain:root.dataset.host,project:root.dataset.project,date:'2026-11-28',
     market:'Google · Seattle · mobile',days:28,
     da:[24,24,25,25,26,26,27,28,27,28,29,29,30],spam:2,propensity:.07,domains:1469,links:200701,
-    impressions:312000,clicks:12480,sessions:15260,conversions:214,
+    impressions:312000,clicks:12480,sessions:15260,keyEvents:214,convertedSessions:168,
     top3:68,top10:212,top20:387,top100:712,tracked:846,average:17.8,overviews:128,inOverview:23,
     indexed:803,submitted:846,broken:7,lcp:3.1,inp:185,cls:.08,referrals:138,
     geo:{ChatGPT:[40,16,9],Gemini:[40,13,7],Perplexity:[40,21,15]}
   };
-  const allowed=Object.keys(sample);
+  const allowed=[...Object.keys(sample),'conversions'];
+  // Match AttributedCount for GA4 metric values and older audit exports.
+  function attributed(value){
+    if(value==null)return null;
+    if(typeof value==='string'){
+      if(!/^(0|[1-9]\d{0,15})(?:\.\d{1,20})?$/.test(value))throw Error();
+      const [whole,fraction='']=value.split('.');
+      const fixed=whole+'.'+fraction.replace(/0+$/,'').padEnd(6,'0');
+      value=Number(value);
+      if(value.toFixed(6)!==fixed)throw Error();
+    }
+    if(!Number.isFinite(value)||value<0||value>1e12||Number(value.toFixed(6))!==value)throw Error();
+    return value;
+  }
   const decimal=['spam','propensity','lcp','cls','average'];
   const bounded=(v,max=1e12)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
   function validate(d){
@@ -23,8 +36,10 @@
       ||Object.keys(d).some(k=>!allowed.includes(k))||!bounded(d.days,366)||!d.days
       ||typeof d.date!=='string'||!/^\d{4}-\d\d-\d\d$/.test(d.date)||new Date(d.date).toISOString().slice(0,10)!==d.date
       ||typeof d.market!=='string'||!d.market.trim()||d.market.length>100||/[\x00-\x1f\x7f]/.test(d.market))throw Error();
+    const events=attributed(d.keyEvents),legacy=attributed(d.conversions);
+    if(events!=null&&legacy!=null&&events!==legacy)throw Error();
     for(const [k,v] of Object.entries(d)){
-      if(v===null||['project','domain','demo','date','market','days'].includes(k))continue;
+      if(v===null||['project','domain','demo','date','market','days','conversions','keyEvents'].includes(k))continue;
       if(k==='da'){
         if(!Array.isArray(v)||v.length!==13||!v.every(x=>x===null||bounded(x,100)))throw Error();
       }else if(k==='geo'){
@@ -37,10 +52,11 @@
         if(!Number.isFinite(v)||(k==='average'&&v<1)||v<0||v>(['spam','propensity'].includes(k)?100:1e6))throw Error();
       }else if(!bounded(v))throw Error();
     }
-    for(const keys of [['clicks','impressions'],['top3','top10','top20','top100','tracked'],['inOverview','overviews','tracked'],['domains','links'],['indexed','submitted'],['referrals','sessions']]){
+    for(const keys of [['clicks','impressions'],['top3','top10','top20','top100','tracked'],['inOverview','overviews','tracked'],['domains','links'],['indexed','submitted'],['referrals','sessions'],['convertedSessions','sessions']]){
       const values=keys.map(k=>d[k]).filter(v=>v!=null);
       if(values.some((v,i)=>i&&values[i-1]>v))throw Error();
     }
+    return events??legacy;
   }
   const fmt=new Intl.NumberFormat(lang,{maximumFractionDigits:2,useGrouping:true});
   const measured=new Intl.NumberFormat(lang,{maximumSignificantDigits:17,useGrouping:true});
@@ -67,7 +83,7 @@
     }
   }
   function show(d){
-    validate(d);
+    const events=validate(d);
     content.replaceChildren();
     $('audit-error').textContent='';
     const source=d.demo?'DEMO':t('Импорт JSON','Імпорт JSON','JSON import');
@@ -104,7 +120,9 @@
     cards('Google Search Console · GA4',[
       [t('Показы','Покази','Impressions'),n(d.impressions)],[t('Клики','Кліки','Clicks'),n(d.clicks)],
       ['CTR',pct(d.clicks,d.impressions)],[t('Сеансы','Сеанси','Sessions'),n(d.sessions)],
-      [t('Конверсии','Конверсії','Conversions'),n(d.conversions)]
+      [t('Ключевые события','Ключові події','Key events'),n(events)],
+      [t('Сеансы с ключевым событием','Сеанси з ключовою подією','Sessions with a key event'),n(d.convertedSessions)],
+      [t('Доля сеансов с событием','Частка сеансів з подією','Session key event rate'),pct(d.convertedSessions,d.sessions)]
     ]);
     cards('SERP · '+d.market,[
       [t('Запросы','Запити','Queries'),n(d.tracked)],...['3','10','20','100'].map(k=>['TOP '+k,n(d['top'+k])]),
@@ -141,6 +159,10 @@
     ]);
     const about=add(content,'details');
     add(about,'summary',t('Что это такое и что это даст','Що це і що це дасть','What this means and why it matters'));
+    add(about,'p',t(
+      'GA4 может распределить вклад в событие между источниками. Поэтому число ключевых событий бывает дробным. В доле сеансов каждый визит с событием учитывается один раз.',
+      'GA4 може розподілити внесок у подію між джерелами. Тому кількість ключових подій буває дробовою. У частці сеансів кожен візит з подією враховується один раз.',
+      'GA4 can split credit for an event across sources, so key event counts can be fractional. The session rate counts each session with an event once.'));
     add(about,'p',t('DA сравнивает ссылочный авторитет доменов. Изменение в пунктах считается за 12 месяцев, в процентах — относительно ненулевой начальной оценки. Это не фактор Google. Spam Score и Link propensity — сигналы источника, а не основания для удаления ссылок.',
       'DA порівнює авторитет доменів. Зміна в пунктах обчислюється за 12 місяців, у відсотках — від ненульової початкової оцінки. Це не фактор Google. Spam Score і Link propensity не є підставою для видалення посилань.',
       'DA compares domain strength. The 12-month change is shown in points and relative to a nonzero starting score. It is not a Google ranking factor. Spam Score and Link propensity alone do not justify removing links.'));

@@ -32,19 +32,19 @@
   ],
   "browser": {
     "Chromium": [
-      "PASS project audit guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV chromium ru",
-      "PASS project audit guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV chromium uk",
-      "PASS project audit guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV chromium en"
+      "PASS project audit GA4 attribution, guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV chromium ru",
+      "PASS project audit GA4 attribution, guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV chromium uk",
+      "PASS project audit GA4 attribution, guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV chromium en"
     ],
     "WebKit": [
-      "PASS project audit guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV webkit ru",
-      "PASS project audit guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV webkit uk",
-      "PASS project audit guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV webkit en"
+      "PASS project audit GA4 attribution, guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV webkit ru",
+      "PASS project audit GA4 attribution, guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV webkit uk",
+      "PASS project audit GA4 attribution, guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV webkit en"
     ],
     "Firefox": [
-      "PASS project audit guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV firefox ru",
-      "PASS project audit guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV firefox uk",
-      "PASS project audit guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV firefox en"
+      "PASS project audit GA4 attribution, guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV firefox ru",
+      "PASS project audit GA4 attribution, guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV firefox uk",
+      "PASS project audit GA4 attribution, guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV firefox en"
     ]
   },
   "csv": [
@@ -93,9 +93,9 @@
     "src/Platform/DataForSeoAdapter.php": "269538d3e874e8b4ba3d494abdca107a4decea0f626a6112f8bd12f5b5cab456",
     "src/AI/GroqIntegrationContract.php": "8a560a278bd0df8f37e8292ca266cb121bdf2e8582a492432b9fd777a5a0ab00",
     "config/research_services.json": "8f6a7bc59648a6a4a7016e2911f5ee69166623c65205a5394ac321963e82c131",
-    "public/assets/js/project-audit.js": "90944f0b6f79392a02a48f1ee82408c9895149bedc42af1ac4e5c4befb8a6211",
-    "tests/browser_audit_quality.cjs": "09d3f8eb12d7ce23ff71abbdd4b0c742aefa65449403ec47644f3c2d2c4c4bf8",
-    "tests/integration/research_csv.py": "86318b4b7fdbfe1df5bc27c6bfbc935d8d2999dc6b46cbcfab6f775a6c4ba89c",
+    "public/assets/js/project-audit.js": "18ad427288a8e7085459f94da6096ec2c46d78954f4337d1b7609ade231be2cc",
+    "tests/browser_audit_quality.cjs": "6ca5a4a8894b7244d51f7f9e0732974b8adbbd6c409b1f5a8506a8d6e0d231f2",
+    "tests/integration/research_csv.py": "870d46cd655bf3528e7b96fa78f255d78635349d348e0f2836a89eb49635c294",
     "public/assets/js/research.js": "e4d955b9c28379fd1f35f8474174ea304c0ce24fc5e54704aacc4ae7bcba3c69",
     "public/assets/css/research.css": "562a7bc593d69a5c499452b0e648de66f0900379a3c1a316be9c08804b8a4b56",
     "public/assets/css/project-audit.css": "0c057847b54d5894539b0b3c8d5dbf2c0436ffdf71a0897f7af6f082d31b6464",
@@ -103,7 +103,11 @@
     "src/Research/SerpFeatures.php": "c3d3dc643dc14261b858ce3b2aa2409c6b630c9f0a3783051480fc65483bc05c",
     "src/Research/ContentSample.php": "0af6c59e1367fabd1c99b0bc58ea4073e5e77aea6e3dfba646fcb8c3ca288afa",
     "tests/integration/customer_path.cjs": "03bafe9779c500362c68374e21af44edf98ef9eecdc3c1e5c13f18fbedf3886b",
-    "public/assets/js/report-csv.js": "145f598e882ccd37fc62c522ea1daf87a95886a4658ceafcb824a4d6c08f6c0f"
+    "public/assets/js/report-csv.js": "145f598e882ccd37fc62c522ea1daf87a95886a4658ceafcb824a4d6c08f6c0f",
+    "tests/browser_project_audit.cjs": "63e9f3f2c66d6c9e2df765b4c7ce0c83715375d6d8b7c742127d59f3a68816bc",
+    "public/assets/css/analysis-workspace.css": "adaaa7ff1d5ec347734626017c02fe5c33bf5ead0715a55dc179b5fd70e9d3c6",
+    "public/assets/css/approved-workspace-v813.css": "e77b0c0eeec651a75bd5faff0b92489d0f35a1dc7fa2f94ea3a63f607b95917a",
+    "src/ServiceWorkbench/AttributedCount.php": "8d541caea5609675d09ed77fff7e55fb68b3f9f8130eacd05c2655d0076f6bd4"
   },
   "chat_scope": {
     "webkit": [
@@ -154,11 +158,12 @@
     ],
     "keyboard": "Enter",
     "axe_chromium": [
-      "PASS axe WCAG 2.1 A/AA open audit advice ru",
-      "PASS axe WCAG 2.1 A/AA open audit advice uk",
-      "PASS axe WCAG 2.1 A/AA open audit advice en"
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA chromium ru",
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA chromium uk",
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA chromium en"
     ],
-    "manual_device_verified": false
+    "manual_device_verified": false,
+    "ga4": "Synthetic keyEvents and legacy conversions, fractional event counts and convertedSessions. No API calls."
   },
   "backlinks": {
     "baseline": "0f18ae44",
@@ -258,5 +263,22 @@
     "keyword_metrics": "52 seed membership, 54 scoped Labs difficulty response, 55 missing and zero CPC, 72 click cost and coverage at city and device scope. No provider request sent.",
     "link_review": "60 placements, 64 reasons and manual review, 65 and 66 topical donors and 67 destination status. All 49 catalog services at two widths and three locales per engine.",
     "intent_review": "81 whole words, conflicting and absent intent. 89 demand, priority URL, zero demand, comparison with 83 and 30-day rank check."
+  },
+  "audit_template": {
+    "Chromium": [
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA chromium ru",
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA chromium uk",
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA chromium en"
+    ],
+    "WebKit": [
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA webkit ru",
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA webkit uk",
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA webkit en"
+    ],
+    "Firefox": [
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA firefox ru",
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA firefox uk",
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA firefox en"
+    ]
   }
 }

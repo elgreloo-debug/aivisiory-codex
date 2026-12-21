@@ -24,7 +24,9 @@ def verify(review):
     required = {str(p.relative_to(ROOT)) for p in (ROOT / "src/Research").glob("*.php")}
     required.update(f"tests/{name}.php" for name in TESTS)
     required.update(["tests/browser_local_research.cjs", "tests/integration/research_csv.py",
-                     "tests/browser_audit_quality.cjs", "config/research_services.json",
+                     "tests/browser_audit_quality.cjs", "tests/browser_project_audit.cjs",
+                     "public/assets/css/analysis-workspace.css", "public/assets/css/approved-workspace-v813.css",
+                     "src/ServiceWorkbench/AttributedCount.php", "config/research_services.json",
                      "public/assets/js/report-csv.js", "public/assets/js/project-audit.js",
                      "public/assets/js/research.js", "public/assets/css/research.css",
                      "public/assets/css/project-audit.css", "src/Platform/DataForSeoAdapter.php",
@@ -41,9 +43,17 @@ def verify(review):
         check(len(rows) == 3 and all(row.startswith("PASS 49 services, 140 views, 320/1280 px")
                                      and row.endswith(" " + lang)
                                      for row, lang in zip(rows, ("ru", "uk", "en"))), engine)
+    for label in ("Chromium", "Firefox", "WebKit"):
+        for key, prefix in (("browser", "PASS project audit GA4 attribution, guidance"),
+                            ("audit_template", "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA")):
+            rows = review[key][label]
+            check(len(rows) == 3 and all(row.startswith(prefix) and row.endswith(f" {label.lower()} {lang}")
+                                         for row, lang in zip(rows, ("ru", "uk", "en"))), f"{key} {label}")
     check(len(review["csv"]) == 18 and all(row.startswith("PASS ") for row in review["csv"]),
           "Incomplete integration evidence")
     for lang in ("ru", "ua", "en"):
+        check(f"PASS audit CSV, JSON isolation, domain refusal and reset {lang}" in review["csv"],
+              f"Missing audit export: {lang}")
         check(f"PASS 49 CSV exports {lang}" in review["csv"], f"Missing exports: {lang}")
 
 

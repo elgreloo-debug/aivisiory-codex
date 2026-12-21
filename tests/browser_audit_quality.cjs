@@ -23,6 +23,21 @@ const assert=require('node:assert/strict');
     await p.setInputFiles('#audit-file',{name:'sample.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(body))});
     await p.waitForFunction(()=>!document.querySelector('#audit-csv').disabled||document.querySelector('#audit-error').textContent);
    };
+   const checkEvents=async (data,expected)=>{
+    await upload(data);
+    assert.equal(await p.locator('#audit-error').textContent(),'');
+    const section=p.locator('#audit-content dl').nth(1);
+    assert.deepEqual((await section.locator('dd').allTextContents()).slice(-3),expected);
+    await p.click('#audit-csv');
+    const csv=await p.evaluate(()=>window.rows.filter(row=>row[0]==='Google Search Console · GA4'));
+    assert.deepEqual(csv.slice(-3).map(row=>row[2]),expected);
+   };
+   const decimal=lang==='en'?'.':',';
+   await checkEvents({keyEvents:'12.34567800',convertedSessions:2,sessions:8},['12'+decimal+'345678','2','25%']);
+   await checkEvents({conversions:0.000001,sessions:1},['0'+decimal+'000001','—','—']);
+   await checkEvents({conversions:5.5,keyEvents:'5.50',convertedSessions:0,sessions:5},['5'+decimal+'5','0','0%']);
+   await checkEvents({keyEvents:0,convertedSessions:0,sessions:0},['0','0','—']);
+   await checkEvents({keyEvents:null,convertedSessions:1},['—','1','—']);
    const coverage=async expected=>{
     assert.equal(await p.locator('#audit-csv').isDisabled(),false);
     const summary=await p.locator('#audit-coverage').textContent({timeout:1500});
@@ -109,7 +124,8 @@ const assert=require('node:assert/strict');
    await coverage('4/4');
    await noAdvice();
    assert.equal(await months.count(),0);
-   for(const invalid of [{domain:'other.example'},{top10:3,tracked:2},{geo:{'   ':[1,0,0]}},{average:0},{market:'a\nb'}]){
+   for(const invalid of [{keyEvents:1,conversions:2},{keyEvents:'1.0000001'},{keyEvents:-1},
+      {keyEvents:true},{keyEvents:'1e3'},{keyEvents:1e12+1},{convertedSessions:0.5},{convertedSessions:4,sessions:3},{domain:'other.example'},{top10:3,tracked:2},{geo:{'   ':[1,0,0]}},{average:0},{market:'a\nb'}]){
     await upload(invalid);
     await p.waitForFunction(()=>document.querySelector('#audit-error').textContent.length>0,null,{timeout:1800});
     assert(await p.locator('#audit-csv').isDisabled());
@@ -166,7 +182,7 @@ const assert=require('node:assert/strict');
    assert.equal(await p.locator('#audit-csv').isDisabled(),false);
    assert.deepEqual(errors,[]);
    await p.close();
-   console.log('PASS project audit guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV',engine,lang);
+   console.log('PASS project audit GA4 attribution, guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV',engine,lang);
   }
  } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

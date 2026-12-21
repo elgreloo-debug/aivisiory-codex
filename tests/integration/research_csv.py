@@ -50,6 +50,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 page.locator('details:has(#audit-file) summary').click()
                 def upload(domain):
                     body=dict(project=str(p),domain=domain,demo=False,date='2026-10-01',days=7,
+                              keyEvents='12.345678',sessions=8,convertedSessions=2,
                               market='Google "A", mobile',geo={'-test':[3,2,1]},tracked=100000,top3=1,top10=99999,cls=0.101,lcp=2.5001)
                     page.set_input_files('#audit-file',dict(name='test.json',mimeType='application/json',
                                         buffer=json.dumps(body).encode()))
@@ -62,6 +63,8 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 assert imported[1][1]=='2026-10-01'
                 queries=next(row[1] for row in demo if row[0].startswith('SERP · '))
                 decimal='.' if lang=='en' else ','
+                ga4=[r[2] for r in imported if r[0]=='Google Search Console · GA4']
+                assert ga4[-3:]==['12'+decimal+'345678','2','25%'],ga4
                 assert ['SERP · Google "A", mobile',queries,'100'+('' if lang!='en' else ',')+'000'] in [[a,b,c.replace('\xa0','').replace('\u202f','')] for a,b,c in imported]
                 assert any(r[1]=='CLS' and r[2]=='0'+decimal+'101' for r in imported)
                 assert any('P2 · LCP 2'+decimal+'5001 →' in r[1] for r in imported)
