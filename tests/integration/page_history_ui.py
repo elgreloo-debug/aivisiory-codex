@@ -48,6 +48,8 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     assert result.evaluate('e=>e.scrollWidth<=e.clientWidth'),(service,lang,'overflow')
                     assert ('https://large.example/page' if bound else service) in flat and f'[{metric}]' in flat
                     rows=result.locator('p').all_inner_texts()
+                    if service=='rank_tracking':
+                        assert any('8 → 4' in row for row in rows)
                     assert any(f'[{metric}]' in row and ' → ' in row for row in rows)
                     for row in rows:
                         row=re.sub(r'\]: (?=(?:-?\d+(?:\.\d+)?|true|false) → )','] · ',row)

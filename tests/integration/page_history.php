@@ -76,13 +76,27 @@ try {
             $change=$cmp['groups'][0]['change'];
             verifyPage($change['before']===1&&$change['after']===2,'AI suggestion count');
         }
+        if($service==='rank_tracking'){
+            verifyPage($cmp['rank_summary']===['up'=>1,'down'=>0,'same'=>0,'single'=>[8,4]],'single position');
+            $ranks=function(array $positions)use($cases,$save){
+                $input=$cases['inputs']['rank_tracking'];
+                $input['rows']=[];
+                foreach($positions as $path=>$entries)foreach($entries as $rank)
+                    $input['rows'][]=['url'=>'https://large.example/'.$path,'position'=>$rank];
+                return $save($input);
+            };
+            $old=$ranks(['a'=>[9,5],'b'=>[2],'c'=>[3]]);
+            $new=$ranks(['b'=>[4],'c'=>[3],'a'=>[1,10]]);
+            $multi=History::get($db,$f->tenant,$f->user,$project,$old,$new);
+            verifyPage(($multi['rank_summary']??null)===['up'=>1,'down'=>1,'same'=>1],'best per URL');
+        }
         $metric=match($service){
             'pagespeed'=>'lcp_ms','mobile'=>'horizontal_overflow',default=>$cmp['groups'][0]['metric']
         };
         $one=History::get($db,$f->tenant,$f->user,$project,$a,$b,['metric'=>$metric]);
         verifyPage($one['total_groups']===1&&$one['groups'][0]['metric']===$metric,'exact filter');
         $empty=History::get($db,$f->tenant,$f->user,$project,$a,$b,['metric'=>'missing']);
-        verifyPage($empty['reason']==='NO_MATCHING_METRICS'&&!$empty['groups'],'empty filter');
+        verifyPage(!isset($empty['rank_summary'])&&$empty['reason']==='NO_MATCHING_METRICS'&&!$empty['groups'],'empty filter');
         if($browser){
             echo json_encode([$service,$a,$b,$metric,$bind],JSON_THROW_ON_ERROR),"\n";
             if(fgets(STDIN)!=="next\n")throw new RuntimeException('Browser interrupted');
@@ -119,9 +133,9 @@ try {
         $mixed=History::get($db,$f->tenant,$f->user,$project,$first,$field);
         verifyPage($mixed['status']==='INCOMPARABLE'&&$mixed['reason']==='SAMPLE_SCOPE_MISMATCH'&&!$mixed['groups'],'lab cannot be mixed with field samples');
     }
-    verifyPage($scopeRefusals===53,'scope refusals');
+    verifyPage($scopeRefusals===62,'scope refusals');
     verifyPage($checked===184,'coverage');
-    echo "PASS 11 page services, 12 datasets, $checked HTML/PDF views, 69 identity refusals, 53 scope refusals, exact and empty filters, immutable MySQL reports\n";
+    echo "PASS 11 page services, 12 datasets, $checked HTML/PDF views, 69 identity refusals, 62 scope refusals, exact and empty filters, immutable MySQL reports\n";
 }finally{
     foreach(['user_notifications','service_runs','project_urls'] as $table)
         $db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$f->tenant]);

@@ -33,7 +33,12 @@ final class SavedMetricComparison {
   if(isset($filters['metric']))$rows=isset($rows[$filters['metric']])?[$filters['metric']=>$rows[$filters['metric']]]:[];
   ksort($rows,SORT_STRING);$total=count($rows);$selected=array_slice(array_values($rows),($page-1)*self::PAGE_SIZE,self::PAGE_SIZE);
   foreach($selected as &$row){$row['baseline_period']=self::period($a['metric_provenance'][$row['metric']]['period']??null);$row['current_period']=self::period($b['metric_provenance'][$row['metric']]['period']??null);}unset($row);
-  return ['version'=>self::VERSION,'comparison_kind'=>'SCALAR_METRICS','status'=>$total===0&&isset($filters['metric'])?'INCOMPARABLE':$c['status'],'reason'=>$total===0&&isset($filters['metric'])&&$c['reason']===null?'NO_MATCHING_METRICS':$c['reason'],'filters'=>$filters,'page'=>$page,'page_size'=>self::PAGE_SIZE,'total_groups'=>$total,'total_pages'=>(int)ceil($total/self::PAGE_SIZE),'groups'=>$selected,'baseline'=>self::metadata($a),'current'=>self::metadata($b),'mismatched_fields'=>$c['mismatched_fields'],'comparison_version'=>$c['comparison_version']];
+  $extra=[];
+  if($a['service']==='rank_tracking'&&$c['status']==='COMPARABLE'&&$selected){
+   $summary=SavedDatasetScope::rankSummary($a,$b);
+   if($summary)$extra['rank_summary']=$summary;
+  }
+  return $extra+['version'=>self::VERSION,'comparison_kind'=>'SCALAR_METRICS','status'=>$total===0&&isset($filters['metric'])?'INCOMPARABLE':$c['status'],'reason'=>$total===0&&isset($filters['metric'])&&$c['reason']===null?'NO_MATCHING_METRICS':$c['reason'],'filters'=>$filters,'page'=>$page,'page_size'=>self::PAGE_SIZE,'total_groups'=>$total,'total_pages'=>(int)ceil($total/self::PAGE_SIZE),'groups'=>$selected,'baseline'=>self::metadata($a),'current'=>self::metadata($b),'mismatched_fields'=>$c['mismatched_fields'],'comparison_version'=>$c['comparison_version']];
  }
  private static function metadata(array $r):array{return ['id'=>$r['id']??null,'url'=>$r['url']??null,'service'=>$r['service'],'method_version'=>$r['version']??null,'analyzed_at'=>$r['analyzed_at']??null];}
  private static function period(mixed $p,int $depth=0):?array{if(!is_array($p)||$depth>1)return null;$out=[];foreach(['kind','start','end'] as $key)if(is_string($p[$key]??null))$out[$key]=mb_substr($p[$key],0,80);foreach(['baseline','current'] as $key)if(isset($p[$key]))$out[$key]=self::period($p[$key],$depth+1);return $out;}
@@ -50,6 +55,7 @@ final class SavedMetricComparison {
   $flat['limitations'][]=match($lang){'ru'=>'Изменение измеренных значений не устанавливает причину, статистически значимый тренд или успешное исправление. Равная длительность периодов не учитывает сезонность и пересечение дат.','uk','ua'=>'Зміна виміряних значень не встановлює причину, статистично значущий тренд або успішне виправлення. Однакова тривалість періодів не враховує сезонність і перетин дат.',default=>'A change in measured values does not establish a cause, a statistically significant trend or a successful fix. Equal period duration does not account for seasonality or overlapping dates.'};
   foreach(['baseline','current'] as $side)$flat['limitations'][]=$t[$side].': '.$c[$side]['id'].' · '.$c[$side]['service'].(isset($c[$side]['url'])?' · '.$c[$side]['url']:'').' · '.$t['method'].': '.$c[$side]['method_version'];
   if($c['baseline']['service']===$c['current']['service']){
+   if(isset($c['rank_summary']))$flat['limitations'][]=SavedDatasetScope::rankText($c['rank_summary'],$lang);
    $note=SavedDatasetScope::note($c['current']['service'],$lang);
    if($note!==null)$flat['limitations'][]=$note;
   }

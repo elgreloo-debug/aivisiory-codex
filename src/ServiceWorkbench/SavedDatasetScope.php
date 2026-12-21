@@ -30,6 +30,54 @@ final class SavedDatasetScope {
         return $out;
     }
 
+    /** One best position per URL. Reject stale details inconsistent with the saved counters. */
+    private static function positions(array $report):?array {
+        $detail=$report['detail']??[];
+        $rows=$detail['observations']??null;
+        $at=$detail['observed_at']??null;
+        if(!is_array($rows)||!array_is_list($rows)||!$rows||count($rows)>1000||!self::present($at))return null;
+        $best=$seen=[];
+        foreach($rows as $row){
+            $url=$row['url']??null;
+            $position=$row['position']??null;
+            if(!self::present($url)||!is_int($position)||$position<1||$position>1000
+                ||isset($seen[$url][$position]))return null;
+            $seen[$url][$position]=true;
+            $best[$url]=min($best[$url]??1000,$position);
+        }
+        ksort($best,SORT_STRING);
+        foreach(['observations'=>count($rows),'ranked_urls'=>count($best)] as $key=>$count){
+            $meta=$report['metric_provenance'][$key]??[];
+            if(($report['metrics'][$key]??null)!==$count||($meta['value']??null)!==$count
+                ||($meta['period']['start']??null)!==$at||($meta['period']['end']??null)!==$at
+                ||($meta['sample_scope']['url']??null)!==array_keys($best))return null;
+        }
+        return $best;
+    }
+
+    public static function rankSummary(array $left,array $right):array {
+        $a=self::positions($left);
+        $b=self::positions($right);
+        if(!$a||!$b||array_keys($a)!==array_keys($b))return [];
+        $counts=['up'=>0,'down'=>0,'same'=>0];
+        foreach($a as $url=>$position){
+            $next=$b[$url];
+            ++$counts[$next<$position?'up':($next>$position?'down':'same')];
+        }
+        if(count($a)===1)$counts['single']=[reset($a),reset($b)];
+        return $counts;
+    }
+
+    public static function rankText(array $counts,string $lang):string {
+        $format=match($lang){
+            'ru'=>'Лучшая позиция каждого URL в выборке. Выше — %d, ниже — %d, без изменений — %d.',
+            'uk','ua'=>'Найкраща позиція кожного URL у вибірці. Вище — %d, нижче — %d, без змін — %d.',
+            default=>'Best position per URL in the sample. Improved — %d, declined — %d, unchanged — %d.'
+        };
+        $text=sprintf($format,$counts['up'],$counts['down'],$counts['same']);
+        return isset($counts['single'])?$text.' '.implode(' → ',$counts['single']):$text;
+    }
+
     private static function identity(array $r):?array {
         $d=$r['detail']??null;
         if(!is_array($d))return null;
@@ -69,7 +117,7 @@ final class SavedDatasetScope {
                 return [$url,$kind,$keys];
             case 'rank_tracking':
                 if(!self::present($d['keyword']??null)||!self::present($d['location']??null)
-                    ||!is_string($d['source_label']??null))return null;
+                    ||!is_string($d['source_label']??null)||self::positions($r)===null)return null;
                 return [$d['keyword'],$d['location'],$d['source_label']];
             case 'competitor_analysis':
             case 'content_gaps':

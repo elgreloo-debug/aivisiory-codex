@@ -280,7 +280,7 @@ foreach ($general as $id=>[, $score]) {
         throw new RuntimeException("Incomplete presentation recheck $id");
     $pageReview=$proof['page_history_local']??[];
     if (($pageReview['page_services']??0)!==11 || ($pageReview['html_pdf_views']??0)!==184
-        || ($pageReview['dataset_services']??0)!==12 || ($pageReview['scope_refusals']??0)!==53
+        || ($pageReview['dataset_services']??0)!==12 || ($pageReview['scope_refusals']??0)!==62
         || ($pageReview['binding_services']??0)!==29
         || ($pageReview['identity_refusals']??0)!==69 || ($pageReview['unchanged_original_results']??0)!==count($checks)
         || ($pageReview['browser']??null)!=='PASS 69 comparisons at 375px, 69 PDF exports, 69 empty filters'

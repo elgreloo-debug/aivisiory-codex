@@ -12,7 +12,7 @@ final class SavedScopeCases {
                 break;
             case 'pagespeed': $data['lcp_ms']=[900,1000,1800,2000];break;
             case 'mobile': $data['content_width']=375;break;
-            case 'rank_tracking': $data['rows'][0]['position']=4;break;
+            case 'rank_tracking': $data['rows'][0]['position']=4;$data['observed_at']='2026-10-27T10:00:00Z';break;
             case 'competitor_analysis':
             case 'content_gaps': $data['pages'][0]['keywords'][]='brake pads';break;
             case 'ai_mentions': $data['responses'][0]['answer']='No matching entity';break;
@@ -74,6 +74,15 @@ final class SavedScopeCases {
             $more[]=['suggestions'=>[]]+$original;
         }
         if($field==='location'){
+            foreach([0,1001,4.5,'4',null] as $position){
+                $bad=$original;
+                $bad['observations'][0]['position']=$position;
+                $more[]=$bad;
+            }
+            $more[]=['observed_at'=>null]+$original;
+            $more[]=['observations'=>[]]+$original;
+            $more[]=['observations'=>[['url'=>'https://large.example/other','position'=>4]]]+$original;
+            $more[]=['observations'=>array_merge($original['observations'],$original['observations'])]+$original;
             $more[]=['keyword'=>'different']+$original;
             $more[]=['source_label'=>'other-source']+$original;
         }
