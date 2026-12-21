@@ -224,6 +224,28 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                         prices={row[0]:row[1] for row in data['rows'][1:]}
                         assert prices.keys()==ideas.keys() and 'CPC · United States · USD' in raw
                         assert all(row+[''] in rows for row in data['rows'][1:])
+                    if n==60:
+                        placements=data['rows'][1:]
+                        assert len(placements)==6 and all(item in rows for item in placements)
+                    if n==64:
+                        flags=data['rows'][1:]
+                        assert len(flags)==1
+                        for source,anchor,rel,target,reason,action in flags:
+                            assert [source,anchor,rel,target,reason,action] in rows
+                            assert [source,target,rel,anchor,'200'] in placements
+                            assert reason and 'rel=sponsored' in action
+                    if n==65:
+                        donors={row[0] for row in data['rows'][1:]}
+                        assert donors.isdisjoint({row[0].split('/')[0] for row in placements})
+                    if n==66:
+                        for item in data['rows'][1:]:
+                            assert item in rows and item[0] in donors
+                            assert all(url.startswith('https://large.example/') for url in item[3].split(', '))
+                    if n==67:
+                        broken=data['rows'][1:]
+                        assert len(broken)==1 and broken[0] in rows
+                        source,target,status,action=broken[0]
+                        assert status=='404' and action and any(item[:2]==[source,target] and item[4]==status for item in placements)
                     if n==72:
                         from decimal import Decimal
                         costs=Decimal(0)

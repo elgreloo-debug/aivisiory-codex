@@ -14,7 +14,7 @@
   ],
   "php_flags": "-d display_errors=stderr -d allow_url_fopen=0 -d disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client -d zend.assertions=1 -d assert.exception=1",
   "results": [
-    "PASS 19921 checks, 49 demo services, 39 existing operations, 3 languages, zero live requests",
+    "PASS 19948 checks, 49 demo services, 39 existing operations, 3 languages, zero live requests",
     "PASS 216 query contexts and 147 filter forms, no transport",
     "PASS city volume, country CPC, reviews, reorder and missing data guards",
     "PASS city and point isolation, 500 m grid orientation, rating coverage and 9 invalid inputs in local reports",
@@ -51,24 +51,24 @@
     "PASS audit CSV, JSON isolation, domain refusal and reset ru",
     "PASS 4 scoped answers, 8 refusals and 5 unsaved filters ru",
     "PASS selected query and evidence navigation ru",
-    "PASS 49 keyboard tables ru horizontal scroll 24",
+    "PASS 49 keyboard tables ru horizontal scroll 28",
     "PASS 49 CSV exports ru",
     "PASS 49 pending notices, undo and keyboard focus ru",
     "PASS audit CSV, JSON isolation, domain refusal and reset ua",
     "PASS 4 scoped answers, 8 refusals and 5 unsaved filters ua",
     "PASS selected query and evidence navigation ua",
-    "PASS 49 keyboard tables ua horizontal scroll 24",
+    "PASS 49 keyboard tables ua horizontal scroll 28",
     "PASS 49 CSV exports ua",
     "PASS 49 pending notices, undo and keyboard focus ua",
     "PASS audit CSV, JSON isolation, domain refusal and reset en",
     "PASS 4 scoped answers, 8 refusals and 5 unsaved filters en",
     "PASS selected query and evidence navigation en",
-    "PASS 49 keyboard tables en horizontal scroll 24",
+    "PASS 49 keyboard tables en horizontal scroll 28",
     "PASS 49 CSV exports en",
     "PASS 49 pending notices, undo and keyboard focus en"
   ],
   "sources": {
-    "tests/client_research.php": "ce5b158ab3807d1af998899158c52b2c71fa835e3333b9fd196141b812fd3164",
+    "tests/client_research.php": "90bffc5ef56d18b590ccda1c0240e342820d5ea2c71d39f0ed9dbe27f4727877",
     "tests/research_scope.php": "0b4cab4d8dc7a7eddf7ab53db19ee9f1f9438abddc1dea221ff37d2138f8f6b4",
     "tests/research_sandbox.php": "3a60a3d67dcc85b0fd98271b73ce14bddbbbf6d86cab6aa8ae97eba9998e49d5",
     "tests/dataforseo_connection.php": "047b0baacdb3c636cd3a3884f183954d06c5c375008ad525a3f1f50b08ed753a",
@@ -84,7 +84,7 @@
     "src/Research/MonthlyDemand.php": "2f45d73af02f771e195dd6d9d0f1fb145ea4c7eba48f5ada42840ef406228fca",
     "src/Research/Page.php": "97968992716c60fa81d6676b8ef5eae39d1fcd57f316d343fad2b14eb9b9e5f8",
     "src/Research/ProjectAudit.php": "5d066767ad15726610ab47d6eb324ffb537b3b64d80c1c24da68d68bd8687f1b",
-    "src/Research/Reports.php": "a8ba1ecb22005c8798d3c7a9b8a8f9ac6a7ffc290fcf636a0078357cb1f3fa4e",
+    "src/Research/Reports.php": "3c167369c6d605e6f53c7efa567303f4354eb0419d6391436a268868ff196587",
     "src/Research/Requests.php": "263b931ec3232a253a3d2a5cea732588732831b880a270ec39d2f9ede7082d66",
     "src/Research/Sample.php": "5149a5a10d7d440905eef9aed11181275ac691f060ad9c850b740f1e75e41ccd",
     "src/Research/SandboxFeed.php": "c1842e9d96964a451909cef72df3247852345be6b70f6934c3d045d057fd5e8f",
@@ -95,11 +95,11 @@
     "config/research_services.json": "8f6a7bc59648a6a4a7016e2911f5ee69166623c65205a5394ac321963e82c131",
     "public/assets/js/project-audit.js": "90944f0b6f79392a02a48f1ee82408c9895149bedc42af1ac4e5c4befb8a6211",
     "tests/browser_audit_quality.cjs": "09d3f8eb12d7ce23ff71abbdd4b0c742aefa65449403ec47644f3c2d2c4c4bf8",
-    "tests/integration/research_csv.py": "ffcaeb5246be3d18c0ab69d873145fd4706734903aeec05beb5898c2b52fcef3",
+    "tests/integration/research_csv.py": "6b3fc4f2542053e5e5acf6ed2ceec8ed0c478f6e041978db259025991d5d304d",
     "public/assets/js/research.js": "e4d955b9c28379fd1f35f8474174ea304c0ce24fc5e54704aacc4ae7bcba3c69",
     "public/assets/css/research.css": "562a7bc593d69a5c499452b0e648de66f0900379a3c1a316be9c08804b8a4b56",
     "public/assets/css/project-audit.css": "0c057847b54d5894539b0b3c8d5dbf2c0436ffdf71a0897f7af6f082d31b6464",
-    "tests/browser_local_research.cjs": "1d9f127990273d70f49000a643b80c8b762d44adf3fcd5c61fa0e1924070ea14",
+    "tests/browser_local_research.cjs": "ec0f1f8709e0446273087b6a4af118368081e65e23d3365e42bb38c606916fd2",
     "src/Research/SerpFeatures.php": "c3d3dc643dc14261b858ce3b2aa2409c6b630c9f0a3783051480fc65483bc05c",
     "src/Research/ContentSample.php": "0af6c59e1367fabd1c99b0bc58ea4073e5e77aea6e3dfba646fcb8c3ca288afa",
     "tests/integration/customer_path.cjs": "03bafe9779c500362c68374e21af44edf98ef9eecdc3c1e5c13f18fbedf3886b"
@@ -166,6 +166,9 @@
   },
   "local_search": {
     "services": [
+      44,
+      45,
+      46,
       47,
       48,
       49,
@@ -175,9 +178,21 @@
       53,
       54,
       55,
+      56,
       57,
       58,
       59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
       71,
       72,
       73,
@@ -188,6 +203,7 @@
       78,
       79,
       80,
+      81,
       82,
       83,
       84,
@@ -195,6 +211,8 @@
       86,
       87,
       88,
+      89,
+      90,
       91,
       92
     ],
@@ -204,9 +222,9 @@
     ],
     "scope": "Offline synthetic templates, no live listing claims",
     "browser_chromium": [
-      "PASS 44 to 46 TOP 100 and 104 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA ru",
-      "PASS 44 to 46 TOP 100 and 104 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA uk",
-      "PASS 44 to 46 TOP 100 and 104 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA en"
+      "PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA ru",
+      "PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA uk",
+      "PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA en"
     ],
     "csv": "Portland desktop AI overview coverage, advertiser counts, terms and ads, listing, grid centre, low review ratio and notes in all three locales plus publication dates, checked link coverage, quote and tone parity and service 91 negative profit, scenario label and scope link",
     "isolated_template_steps": [
@@ -222,20 +240,21 @@
     ],
     "draft": "Same outline in 84/85, local edits without requests, exact query boundaries, duplicate and missing H2, blank Markdown, no draft in CSV. Demo only.",
     "browser_webkit": [
-      "PASS 44 to 46 TOP 100 and 104 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA ru",
-      "PASS 44 to 46 TOP 100 and 104 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA uk",
-      "PASS 44 to 46 TOP 100 and 104 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA en"
+      "PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA ru",
+      "PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA uk",
+      "PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA en"
     ],
     "browser_firefox": [
-      "PASS 44 to 46 TOP 100 and 104 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA ru",
-      "PASS 44 to 46 TOP 100 and 104 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA uk",
-      "PASS 44 to 46 TOP 100 and 104 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA en"
+      "PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA ru",
+      "PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA uk",
+      "PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA en"
     ],
     "rank_demand": "53 demand by city and latest month, 57 daily position change for three sites, equality with 44, signed CSV values.",
     "schedule": "Every gap in 51 mapped to one query in 83 and three dated stages in 92. Checked 24 contexts, payload parity without transport, and CSV on three locales.",
     "traffic": "Common query scope, demand, per-query rounding, rank 1 ceiling, per-page and domain shares, missing positions, zero and absent volume, empty scope, localized CSV parity.",
     "forecast": "86 missing and out-of-top ranks, 87 fixed-rank forecast for 108 query contexts, monthly gaps, nulls, year rollover, zero floor. The missing-gap guard preserved 1176 rendered demo responses.",
     "competitors": "47 distinct shared terms and best rank, 50 lead, 51 measured gaps, 82 URL and format coverage, 90 exact selected row. Synthetic inputs in 24 comparison contexts, 216 query selections.",
-    "keyword_metrics": "52 seed membership, 54 scoped Labs difficulty response, 55 missing and zero CPC, 72 click cost and coverage at city and device scope. No provider request sent."
+    "keyword_metrics": "52 seed membership, 54 scoped Labs difficulty response, 55 missing and zero CPC, 72 click cost and coverage at city and device scope. No provider request sent.",
+    "link_review": "60 placements, 64 reasons and manual review, 65 and 66 topical donors and 67 destination status. All 49 catalog services at two widths and three locales per engine."
   }
 }

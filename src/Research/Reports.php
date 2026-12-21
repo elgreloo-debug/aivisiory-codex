@@ -359,6 +359,12 @@ final class Reports {
         $seen=[];$statuses=[];
         $rows=[];$note='';$live=[];$old=[];$domains=[];$pages=[];$anchors=[];
         foreach($observations as [$src,$path,$anchor,$start,$end,$http,$rel,$topic]){
+            [$sourceHost,$sourcePath]=array_pad(explode('/',$src,2),2,'');
+            $domain=strtolower(rtrim($sourceHost,'.'));
+            if(!filter_var($domain,FILTER_VALIDATE_DOMAIN,FILTER_FLAG_HOSTNAME)
+                ||!str_contains($domain,'.')||!str_starts_with($path,'/')||str_starts_with($path,'//'))
+                throw new \InvalidArgumentException('invalid normalized link');
+            $src=$domain.'/'.$sourcePath;
             $url='https://'.$this->host.$path;
             $key=$src.' → '.$url;
             if($start<=14&&$end>=14)$old[$key]=true;
@@ -367,20 +373,31 @@ final class Reports {
                 throw new \InvalidArgumentException('inconsistent destination status');
             }
             $statuses[$url]=$http;
-            if($id===67&&!isset($live[$key])&&in_array($http,[404,410],true))$rows[]=[$src,$url,$http];
+            if($id===67&&!isset($live[$key])&&in_array($http,[404,410],true)){
+                $rows[]=[$src,$url,$http,$http===410
+                    ?$this->t('Страница удалена. Попросите донора заменить или убрать ссылку.|Сторінку видалено. Попросіть донора замінити або прибрати посилання.|Page removed. Ask the source to update or remove the link.')
+                    :$this->t('Страница не найдена. Проверьте адрес и наличие замены.|Сторінку не знайдено. Перевірте адресу та наявність заміни.|Page not found. Check the URL and look for a replacement.')];
+            }
             $live[$key]=true;
             // Snapshots count URL pairs. Anchor/rel distributions count distinct placements.
+            $anchor=trim(preg_replace('/\s+/u',' ',$anchor));
             $placement=serialize([$src,$url,$anchor,$rel]);
             if(isset($seen[$placement]))continue;
             $seen[$placement]=true;
-            $domain=strtolower(explode('/',$src)[0]);
-            $domains[]=$domain;$anchors[]=mb_strtolower(trim($anchor));
+            $domains[]=$domain;$anchors[]=mb_strtolower($anchor);
             $pages[$url]??=[];
             if($rel==='follow'&&$http===200)$pages[$url][$domain]=true;
-            if($id===60)$rows[]=[$src,$url,$rel];
-            if($id===64&&preg_match('/buy cheap links/i',$anchor))$rows[]=[$src,$anchor,$rel];
+            if($id===60)$rows[]=[$src,$url,$rel,$anchor,$http??'—'];
+            if($id===64&&preg_match('/\bbuy cheap links\b/iu',$anchor)){
+                $reason=$this->t('Анкор предлагает покупку ссылок|Анкор пропонує купівлю посилань|Anchor offers links for sale');
+                $action=$rel==='sponsored'
+                    ?$this->t('Маркировка уже есть. Проверьте контекст.|Маркування вже є. Перевірте контекст.|Already marked. Check the context.')
+                    :$this->t('Уточните, оплачено ли размещение. Если да, проверьте rel=sponsored.|З’ясуйте, чи сплачено розміщення. Якщо так, перевірте rel=sponsored.|Check for payment. For paid placements verify rel=sponsored.');
+                $rows[]=[$src,$anchor,$rel,$url,$reason,$action];
+            }
         }
-        $head=['URL →','URL','rel'];
+        $head=['URL →','URL','rel','Анкор|Анкор|Anchor','HTTP'];
+        if(in_array($id,[60,62,63,64,65,66,67],true))$note='2026-11-28';
         switch($id){
             case 61:
                 $head=['Δ','URL → URL'];
@@ -392,15 +409,26 @@ final class Reports {
                 $head=[$id===62?'Домен|Домен|Domain':'Анкор|Анкор|Anchor','Σ','%'];
                 foreach(array_count_values($id===62?$domains:$anchors) as $name=>$n)$rows[]=[$name,$n,round(100*$n/count($seen),1)];
                 break;
-            case 64:$head=['URL','Анкор|Анкор|Anchor','rel'];break;
+            case 64:
+                $head=['URL →','Анкор|Анкор|Anchor','rel','URL','Причина|Причина|Reason','Действие|Дія|Action'];
+                $note.=' · '.$this->t('Проверьте вручную. Ссылки автоматически не отклоняются.|Перевірте вручну. Посилання автоматично не відхиляються.|Review manually. No automatic disavow.');
+                break;
             case 65:case 66:
                 $head=['Домен|Домен|Domain','Тема|Тема|Topic',$this->competitor];
+                if($id===66)$head[]='Похожие страницы|Схожі сторінки|Related pages';
                 foreach(Sample::DONORS[$this->rival] as $domain=>$topic){
                     if(in_array($domain,$domains,true)||($id===66&&!in_array($topic,array_column(Sample::TERMS,1),true)))continue;
-                    $rows[]=[$domain,$topic,'✓'];
+                    $row=[$domain,$topic,'✓'];
+                    if($id===66){
+                        $paths=[];
+                        foreach(Sample::TERMS as $index=>$term)
+                            if($term[1]===$topic)$paths[]='https://'.$this->host.Sample::PATHS[$index];
+                        $row[]=implode(', ',array_unique($paths));
+                    }
+                    $rows[]=$row;
                 }
                 break;
-            case 67:$head[2]='HTTP';break;
+            case 67:$head=['URL →','URL','HTTP','Что проверить|Що перевірити|What to check'];break;
             case 68:
                 $head=['14.11','28.11','Δ','Δ / 14d (%)'];
                 $delta=count($live)-count($old);

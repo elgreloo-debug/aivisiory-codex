@@ -109,8 +109,24 @@ foreach(['ru','uk','en'] as $lang){
     researchCheck(array_column($report(60),2)===['sponsored','nofollow'],'preserve distinct placements');
     researchCheck($report(62)===[['ads.example',2,100.0]],'domain denominator');
     researchCheck(array_column($report(63),2)===[50.0,50.0],'anchor shares');
-    researchCheck($report(64)===[['ads.example/post','buy cheap links','sponsored']],'review actual rel');
+    researchCheck(count($report(64))===1&&array_slice($report(64)[0],0,3)===['ads.example/post','buy cheap links','sponsored'],'review actual rel');
     researchCheck($s->linkReport(64,[array_replace($review,[6=>'nofollow'])])[1][0][2]==='nofollow','nofollow review');
+    $duplicate=array_replace($review,[0=>'ADS.EXAMPLE./post',2=>' buy   cheap links ']);
+    foreach([60,64] as $id)researchCheck(count($s->linkReport($id,[$review,$duplicate])[1])===1,'canonical placement');
+    $flag=$report(64)[0];
+    researchCheck($flag[3]==='https://velo.example/item'&&$flag[4]!==''&&$flag[5]!=='','explain manual link review');
+    researchCheck($flag[5]!==$s->linkReport(64,[array_replace($review,[6=>'follow'])])[1][0][5],'already sponsored');
+    researchCheck(!$s->linkReport(64,[array_replace($review,[2=>'buy cheap linksmith'])])[1],'whole phrase only');
+    researchCheck($s->linkReport(60,[array_replace($review,[5=>null])])[1][0][4]==='—','unknown status');
+    foreach([[0=>'https://other.example/x'],[1=>'//other.example/x']] as $badLink){
+        try{
+            $s->linkReport(60,[array_replace($review,$badLink)]);
+            researchCheck(false,'invalid link accepted');
+        }catch(InvalidArgumentException $e){researchCheck(true,'invalid link rejected');}
+    }
+    $actions=[];
+    foreach([404,410] as $code)$actions[]=$s->linkReport(67,[array_replace($review,[5=>$code])])[1][0][3];
+    researchCheck($actions[0]!==$actions[1],'removed versus missing');
     researchCheck(count($report(61))===1&&$report(68)===[[0,1,1,'—']],'URL pair snapshots');
     researchCheck($report(69)===[['velo.example',0,0.0]],'do not count sponsored or nofollow');
     researchCheck($s->linkReport(69,[])[1]===[],'no invented authority');

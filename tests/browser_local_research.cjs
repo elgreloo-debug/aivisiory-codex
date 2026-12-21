@@ -43,10 +43,13 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
         assert.equal(await page.locator('select[name='+field+']').inputValue(),value);
       }
       assert.equal(await page.locator('tbody tr').count(),100);
-      const contexts = ['47','48','49','50','51','52','53','54','55','57','58','59','71','74','82','83','84','85','86','87','88','92'].map(id=>[id,'0','0']);
-      for (const market of ['0','1']) for (const id of ['72','73','75','76','77','78','79','80','91']) {
-        for (const device of Number(id)<78 || id==='91' ? ['0','1'] : ['0']) contexts.push([id,market,device]);
+      const contexts=[];
+      for(let service=44;service<=92;service++){
+        const cities=[72,73,75,76,77,78,79,80,91].includes(service)?['0','1']:['0'];
+        const devices=[72,73,75,76,77,91].includes(service)?['0','1']:['0'];
+        for(const market of cities)for(const device of devices)contexts.push([String(service),market,device]);
       }
+      assert.equal(new Set(contexts.map(([id])=>id)).size,49);
       let brief;
       for (const [id,market,device] of contexts) {
         html = execFileSync('php', ['-d','allow_url_fopen=0','-r',render,lang,id,market,device], {encoding:'utf8'});
@@ -107,7 +110,7 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
         }
       }
       assert.deepEqual(errors,[]);
-      console.log('PASS 44 to 46 TOP 100 and 104 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA',lang);
+      console.log('PASS 49 services, '+(contexts.length*2)+' views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA',lang);
     }
   } finally {
     await browser.close();
