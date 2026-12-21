@@ -13,6 +13,21 @@
     resize();
     small.addEventListener('change',resize);
   }
+  const region = byId('report-results')?.querySelector('.scroll');
+  region?.addEventListener('keydown', event => {
+    if (event.target !== region || event.defaultPrevented || event.metaKey ||
+        event.ctrlKey || event.altKey || event.shiftKey) return;
+    const end = region.scrollWidth - region.clientWidth;
+    if (end <= 0) return;
+    const step = Math.max(40, Math.floor(region.clientWidth / 3));
+    const targets = new Map([
+      ['ArrowLeft', region.scrollLeft - step], ['ArrowRight', region.scrollLeft + step],
+      ['Home', 0], ['End', end]
+    ]);
+    if (!targets.has(event.key)) return;
+    event.preventDefault();
+    region.scrollLeft = targets.get(event.key);
+  });
   const button = byId('download');
   button.addEventListener('click', () => {
     const context = byId('report-context');

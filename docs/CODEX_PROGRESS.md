@@ -2,6 +2,8 @@
 
 ## Актуальная точка продолжения
 
+[Клавиатура в сервисах 44–92](CLIENT_RESEARCH_RU.md) · На ширине 375 px в Chromium и WebKit проверено по 147 сочетаний таблицы и языка. На каждом языке 13 таблиц требуют горизонтальной прокрутки. В Chromium проверены также 147 CSV и три выгрузки аудита с импортом и сбросом. [Проверки выбора в Google](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50702738777) прошли на 76521c59. Локально пройдены контракты DataForSEO, SERP, Groq, OpenAI и рекомендации без внешних вызовов. Критерий доступности требует подтверждения VoiceOver.
+
 [Выбор ресурсов Google](GOOGLE_PROJECT_REPORTS_RU.md) · В Chromium и WebKit на изолированной MySQL проверены повторные страницы аккаунтов, потоков и хостов GA4, корректная вторая страница, дубликаты и права GSC. Реальные аккаунты не использовались. [Матрица отчёта](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50702368589) и [проверка кабинета](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50702360805) прошли на ed428fff.
 
 [Таблицы Google](GOOGLE_PROJECT_REPORTS_RU.md) · На ширине 390 px в Chromium и WebKit проверены 21 строка детализации, 26 URL проекта, клавиши Tab, Enter и стрелки, фокус после смены страницы и фильтр без результатов. Ответы OAuth и API синтетические. Реальные подключения и VoiceOver требуют отдельного подтверждения.

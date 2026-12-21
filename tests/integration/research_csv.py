@@ -72,9 +72,39 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 page.locator('#audit-reset').click()
                 assert audit_csv('DEMO')==demo
                 print('PASS audit CSV, JSON isolation, domain refusal and reset',lang,flush=True)
+                keyboard_tables=0
                 for n in range(44,93):
                     response=page.goto(f'{base}/aivisiory/analysis-workspace?project_id={p}&lang={lang}&research={n}&market=1&depth=100')
                     assert response.ok,(n,response.status)
+                    # Start at the actual export control, then navigate without a mouse.
+                    page.locator('#download').press('Tab')
+                    table=page.locator('#report-results [role="region"]')
+                    state=table.evaluate("""region=>{
+                        const headers=region.querySelectorAll('thead th');
+                        return {
+                            focused:region===document.activeElement,
+                            named:!!region.getAttribute('aria-label')?.trim(),
+                            outlined:getComputedStyle(region).outlineStyle!=='none',
+                            headers:headers.length>0&&[...headers].every(th=>th.scope==='col'&&th.textContent.trim()),
+                            aligned:[...region.querySelectorAll('tbody tr')].every(row=>row.cells.length===headers.length),
+                            fits:document.documentElement.scrollWidth<=innerWidth,
+                            scrolls:region.scrollWidth>region.clientWidth
+                        };
+                    }""")
+                    scrolls=state.pop('scrolls')
+                    assert all(state.values()),(lang,n,state)
+                    if scrolls:
+                        page.keyboard.press('ArrowRight')
+                        page.wait_for_function("document.querySelector('#report-results .scroll').scrollLeft>0",timeout=3000)
+                        page.keyboard.press('End')
+                        assert table.evaluate('e=>Math.abs(e.scrollLeft+e.clientWidth-e.scrollWidth)<=1'),(lang,n,'last column')
+                        page.keyboard.press('ArrowLeft')
+                        assert table.evaluate('e=>e.scrollLeft+e.clientWidth<e.scrollWidth'),(lang,n,'go left')
+                        page.keyboard.press('Home')
+                        assert table.evaluate('e=>e.scrollLeft===0'),(lang,n,'first column')
+                        keyboard_tables+=1
+                    page.keyboard.press('Shift+Tab')
+                    assert page.evaluate("document.activeElement.id==='download'"),(lang,n,'return focus')
                     if n>=81 and page.locator('#report-results tbody tr').count():
                         page.locator('a[href="#advice-row-1"]').click()
                         page.wait_for_function("document.activeElement.id==='advice-row-1'")
@@ -147,6 +177,8 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 assert page.locator('[name=market]').input_value()=='1'
                 assert page.locator('[name=device]').input_value()=='1'
                 print('PASS selected query and evidence navigation',lang,flush=True)
+                assert keyboard_tables>0
+                print('PASS 49 keyboard tables',lang,'horizontal scroll',keyboard_tables,flush=True)
                 print('PASS 49 CSV exports',lang,flush=True)
             assert not errors,errors
             browser.close()
