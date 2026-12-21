@@ -266,6 +266,18 @@ foreach ($general as $id=>[, $score]) {
         || count($checks)!==10 || !str_starts_with($checks['tests/history_matrix.php'],'PASS history pairs=492 refusals=22 sha256=')
         || $checks['tests/integration/dataset_comparison_20261105.php']!=='PASS 51 MySQL comparison assertions')
         throw new RuntimeException("Incomplete history checks $id");
+    $review=$proof['presentation_recheck']??[];
+    $run=$review['ci']??[];
+    if (($run['conclusion']??null)!=='success' || ($run['name']??null)!=='History presentation'
+        || !preg_match('/^[0-9a-f]{40}$/D',$run['headSha']??'')
+        || !is_int($run['databaseId']??null)
+        || ($run['url']??null)!=='https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/'.$run['databaseId']
+        || ($review['prior_revision']??null)!==$proof['ci']['head_sha']
+        || ($review['local']['readable_context']??0)!==16 || ($review['local']['original_checks']??0)!==count($checks)
+        || !isset($proof['shared']['src/ServiceWorkbench/DatasetComparisonStore.php'],
+            $proof['current']['src/ServiceWorkbench/ComparisonContextText.php'],
+            $proof['current']['tests/history_readable_context.php'],$proof['current']['.github/workflows/history-presentation.yml']))
+        throw new RuntimeException("Incomplete presentation recheck $id");
     $sources=$proof['shared']+$proof['current'];
     foreach ([...array_keys($checks),'src/ServiceWorkbench/DatasetComparison.php','src/ServiceWorkbench/ReportComparison.php',
         'src/ServiceWorkbench/Analytics.php','src/ServiceWorkbench/Executor.php'] as $file)

@@ -44,7 +44,7 @@
         "tests/decline_content_comparison_20261115.php": "072f8842c36e7035b8feca941280d9122e5f2d258f3e8e86cdbb747d7b9edf60",
         "tests/integration/dataset_comparison_20261105.php": "736345c22c5ad2bab927acf5c4edb6682322e8cca81c5480be4344bfcef210b3",
         "src/ServiceWorkbench/DatasetComparison.php": "8299ce86403fecb3651f7a2f29ac01285203ac44e77d0bd64d5c5a5541c8ca95",
-        "src/ServiceWorkbench/DatasetComparisonStore.php": "46aedeab0845e9c737937c8cc0cc0738b77519a84e1f278cb4c856825e3e4639",
+        "src/ServiceWorkbench/DatasetComparisonStore.php": "92e352b722a7a43d19b0c9505d45bd67f9ca024c06bf13a79b4c0b38c07273e4",
         "src/ServiceWorkbench/DatasetComparisonText.php": "f8e8e8a908697d54c83bcbc280f09efd7749ac2fe1be0ab96b90ff399ebd5944",
         ".github/workflows/decline-pdf.yml": "8ba58d4e3841ba3cfda6f9227c72ab68a465d182cd08a2e88b31bb311a52f7b4",
         "tests/fixtures/dataset_comparison_20261105/cases.json": "ee160bfc27705c1d3d42603f70c8c4f963ca9839924ff026086e0b7ed55e4b25",
@@ -82,6 +82,36 @@
         "src/ServiceWorkbench/DatasetComparisonView.php": "545b1b1125ffedd401898819a601f3dc3ce6f2024d3b442f7dbd135e85f462e4",
         "src/ServiceWorkbench/ComparisonPresentation.php": "116bbcfdb881f36904e05108718ace5b4f514aa22582c2f0bd955e9a4bf27cc0",
         "tests/history_group_options.php": "c60c0f0782372eb0ecfffd3ab03464e24d039e64c5d202d73410d6d3d14bd782",
-        "tests/comparison_currency_display.php": "21c761f64e0775d4854a9f41e262cee8946ff5624c5388ce42e2d3ba82b6e4aa"
+        "tests/comparison_currency_display.php": "21c761f64e0775d4854a9f41e262cee8946ff5624c5388ce42e2d3ba82b6e4aa",
+        "tests/integration/history_links.py": "b67e9f204bacdb910746f6c5e3f05a0212dfa82e574e7ff6ec2879ed79f63185",
+        "src/ServiceWorkbench/ComparisonContextText.php": "33085c71ee653de474253bb6cbd7c5d1ec90b0f658f6403c1c45af57d5cd3498",
+        "tests/history_readable_context.php": "615ca14509dc1ee5f641dcf4b3c57de838091e940fc9dc189b0de790a3c5fff7",
+        ".github/workflows/history-presentation.yml": "34ce2496ddbf5b40e4cc80957b35894c5a57330dc1d8a6c82fee2da5e4fa40f1"
+    },
+    "presentation_recheck": {
+        "ci": {
+            "conclusion": "success",
+            "databaseId": 50708090696,
+            "headSha": "3c21bdc60a3c546c63d05f3e22cf57ff3a80c7c6",
+            "name": "History presentation",
+            "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50708090696"
+        },
+        "prior_revision": "c66ca9ddb50ced2b9405abe039379403e0df5e1a",
+        "prior_sha256": "46aedeab0845e9c737937c8cc0cc0738b77519a84e1f278cb4c856825e3e4639",
+        "scope": "DatasetComparisonStore display only. Original ten checks reproduced byte for byte on a disposable database.",
+        "local": {
+            "revision": "da4d92f708df9d446b37096723577f72771eb77c",
+            "php_cases": 29,
+            "original_checks": 10,
+            "group_options": 132,
+            "context_display": 240,
+            "currency_displays": 48,
+            "currency_refusals": 12,
+            "legacy_pairs": 6,
+            "readable_context": 16,
+            "chromium": "PASS 9 mobile comparisons, 36 PDF requests, 3 locales with duplicate, timeout, offline and retry",
+            "pdf_pages_within_bounds": 11,
+            "manual_device": false
+        }
     }
 }

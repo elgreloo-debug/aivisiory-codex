@@ -77,6 +77,21 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     screen=''.join(page.locator('#dataset-comparison-result').inner_text().split())
                     for token in ['Europe/Kyiv','2026-11-01',{'url':'example.org/a','channel':'OrganicSearch','query':'alpha'}[mode]]:
                         assert token in text and token in screen,(lang,mode,token)
+                    block=page.locator('#dataset-comparison-result')
+                    assert block.evaluate('e=>e.scrollWidth<=e.clientWidth && e.scrollHeight<=e.clientHeight'),(lang,mode)
+                    for marker in ('SUPPLIED_DATE_RANGE','"timezone":','"start":','"sampled":'):
+                        assert marker not in text and marker not in screen,(lang,mode,marker)
+                    for token in ('2026-11-07','2026-11-08','2026-11-14',
+                                  'GoogleSearchConsole' if mode=='query' else 'GoogleAnalytics4'):
+                        assert token in text and token in screen,(lang,mode,token)
+                    # Verify every displayed change, reason, unit, source and limitation against its download.
+                    paragraphs=block.locator('p').all_inner_texts()
+                    assert len(paragraphs)>=12,(lang,mode,len(paragraphs))
+                    for paragraph in paragraphs:
+                        # PDF separates a metric from the numeric pair with a middle dot.
+                        if " :: " in paragraph and " → " in paragraph:
+                            paragraph=" · ".join(paragraph.rsplit(": ",1))
+                        assert ''.join(paragraph.split()) in text,(lang,mode,paragraph)
                     links[link]=text
                 # A stale export must disappear immediately, including during a failed retry.
                 current=form.locator('[name=compare_current]')
