@@ -89,12 +89,12 @@
         ".github/workflows/history-presentation.yml": "f2ea93748562140fd2000de8511618c9e214625a70c8ea4e9cb901ccef2288c4",
         "src/ServiceWorkbench/SavedMetricComparison.php": "3a0d37a3708b26149139d4d2be6f8251df09b73ff64a2461ea2d5db6a7ca9c98",
         "public/assets/js/dataset-comparison.js": "4fa9e06d87cbcb7b57ac70736c48b92b8d2809985561cb088b5f5ac7b87237a7",
-        "tests/integration/page_history.php": "1c64ddab8ff81196910211efca637590b488702cd847f4c47fde2158934b4105",
-        "tests/integration/page_history_ui.py": "52d20b0197df83a089d105f967f27c5bba55255224d386e37260ff025e21852b",
-        "tests/browser_comparison_binding_20261122.cjs": "d15595e99c5eb72b38cbc85fef6b9f310facf9788644d6f70bc7cec2802ecaa4",
+        "tests/integration/page_history.php": "c77344fc036a18d56365542ff5b3e5de522f2dfe14a327b9c5a803c6c5a8c0c8",
+        "tests/integration/page_history_ui.py": "70fa557b2fbde6268fd09d591b51173313e1f520762e7d0af2a9744b4000525e",
+        "tests/browser_comparison_binding_20261122.cjs": "6f9e8b4e5a95787b630f89a1a2c60855c419b79a83aa885e889dddc4d65416ec",
         "tests/support/comparison_binding_rows_20261122.php": "ba12576efee3b75d33f750a4faaaf99b93daaa9bfc967031c1aa3b95ade6c0b4",
-        "src/ServiceWorkbench/SavedDatasetScope.php": "16b155cdc710ae3dcc1d7298bd5b87adf252d4ecdf479ccdfb3bd90cddfd0960",
-        "tests/support/SavedScopeCases.php": "0341be3b84ec9d7e48ebfd110606125f8475211c3fbf00ab7171b656174571bd"
+        "src/ServiceWorkbench/SavedDatasetScope.php": "fe9359d1227537f888291cf85ba95fe903f15b600dbef2f72dadf7d3b0fb889c",
+        "tests/support/SavedScopeCases.php": "19f35e371448a6c582966f7da62c75486722f0ce53eed9af1b3535fd021d88c6"
     },
     "presentation_recheck": {
         "ci": {
@@ -124,29 +124,29 @@
     },
     "page_history_local": {
         "scope": "Disposable MySQL and local HTTP only. No provider, no customer data or device acceptance. Prior CI evidence refers only to earlier revisions.",
-        "previous_revision": "b86efe946b07373a804ceb2d4763c3b940744a2e",
+        "previous_revision": "f6f546590889d37c6d7bc3a4efd2453ae42cdd73",
         "previous": {
             "src/ServiceWorkbench/DatasetComparisonText.php": "999b54299692fad6174f85aff103b5f7e8cd069ed097356a15401e02f7f2d776",
             "src/ServiceWorkbench/DatasetComparisonView.php": "a1d6d0fc9a4a09ab6e3db1b5caf77ff315c75259f7135be2a72e99818af04156",
-            "src/ServiceWorkbench/SavedMetricComparison.php": "bc568bba3590ab48ee1c22333dac15f53798d061417a93ac1698c9ea4e16651f",
-            "src/ServiceWorkbench/SavedDatasetScope.php": "15ae7d90ae6d07b09659cd451e720a4a84a025884c598b1e6e6c1172aa2079d0",
+            "src/ServiceWorkbench/SavedMetricComparison.php": "3a0d37a3708b26149139d4d2be6f8251df09b73ff64a2461ea2d5db6a7ca9c98",
+            "src/ServiceWorkbench/SavedDatasetScope.php": "16b155cdc710ae3dcc1d7298bd5b87adf252d4ecdf479ccdfb3bd90cddfd0960",
             "public/assets/js/dataset-comparison.js": "4fa9e06d87cbcb7b57ac70736c48b92b8d2809985561cb088b5f5ac7b87237a7",
-            "tests/integration/page_history.php": "c51ed89ec64de9b9a12f538676eabbd973536f054acf5946d7d0d0e91d32d1e7",
-            "tests/integration/page_history_ui.py": "f85877174b7cb2d627608fbf8a58fefd4f3bd1a5463cd801425533ecb3ba1c03",
-            "tests/browser_comparison_binding_20261122.cjs": "3b52e57583884a99fee50e92ba60f61700c855ea0a485e7254c511660e87f348",
+            "tests/integration/page_history.php": "1c64ddab8ff81196910211efca637590b488702cd847f4c47fde2158934b4105",
+            "tests/integration/page_history_ui.py": "52d20b0197df83a089d105f967f27c5bba55255224d386e37260ff025e21852b",
+            "tests/browser_comparison_binding_20261122.cjs": "d15595e99c5eb72b38cbc85fef6b9f310facf9788644d6f70bc7cec2802ecaa4",
             "tests/support/comparison_binding_rows_20261122.php": "ba12576efee3b75d33f750a4faaaf99b93daaa9bfc967031c1aa3b95ade6c0b4",
-            "tests/support/SavedScopeCases.php": "ef486dcbbd4c5f0d2a9ae19d6fb7c18a2ec2c68a71db98f91d0aa9273d70ea87"
+            "tests/support/SavedScopeCases.php": "0341be3b84ec9d7e48ebfd110606125f8475211c3fbf00ab7171b656174571bd"
         },
         "php_tests": 30,
         "unchanged_original_results": 10,
         "page_services": 11,
-        "dataset_services": 10,
-        "html_pdf_views": 168,
-        "identity_refusals": 63,
-        "scope_refusals": 37,
-        "browser": "PASS 63 comparisons at 375px, 63 PDF exports, 63 empty filters",
+        "dataset_services": 12,
+        "html_pdf_views": 184,
+        "identity_refusals": 69,
+        "scope_refusals": 53,
+        "browser": "PASS 69 comparisons at 375px, 69 PDF exports, 69 empty filters",
         "grouped_recheck": "PASS 9 mobile comparisons, 36 PDF requests, 3 locales with duplicate, timeout, offline and retry",
-        "binding_services": 27,
+        "binding_services": 29,
         "locales": [
             "en",
             "ru",
@@ -161,7 +161,7 @@
                 "uk",
                 "ua"
             ],
-            "scope": "PHP-rendered localized history, actual comparison JS, all 27 services, both sides, appended row, unsupported service and duplicate prevention"
+            "scope": "PHP-rendered localized history, actual comparison JS, all 29 services, both sides, appended row, unsupported service and duplicate prevention"
         }
     }
 }

@@ -4,8 +4,8 @@ namespace AIVisiory\ServiceWorkbench;
 
 /** Compare only the observed scope. Never infer the project's page from list order. */
 final class SavedDatasetScope {
-    public const PAGE_BOUND=['competitor_analysis','content_gaps','pagespeed','mobile'];
-    public const SERVICES=['pagespeed','mobile','rank_tracking','competitor_analysis','content_gaps','ai_mentions',
+    public const PAGE_BOUND=['search_intent','ai_page_analysis','competitor_analysis','content_gaps','pagespeed','mobile'];
+    public const SERVICES=['search_intent','ai_page_analysis','pagespeed','mobile','rank_tracking','competitor_analysis','content_gaps','ai_mentions',
         'backlinks','keyword_research','keyword_recommendations','revenue_attribution'];
 
     private static function present(mixed $value):bool {
@@ -34,6 +34,20 @@ final class SavedDatasetScope {
         $d=$r['detail']??null;
         if(!is_array($d))return null;
         switch($r['service']){
+            case 'search_intent':
+            case 'ai_page_analysis':
+                $url=$r['url']??null;
+                $facts=$d['facts']??null;
+                if(!self::present($url)||!filter_var($url,FILTER_VALIDATE_URL)
+                    ||!in_array(parse_url($url,PHP_URL_SCHEME),['http','https'],true)
+                    ||!self::present($d['observed_at']??null)||!self::present($d['provider']??null)
+                    ||!self::present($d['model']??null)||!is_array($facts)||!$facts
+                    ||!is_array($d['suggestions']??null)||!array_is_list($d['suggestions'])
+                    ||($r['metrics']['reviewable_suggestions']??null)!==count($d['suggestions']))return null;
+                foreach($facts as $key=>$observation)
+                    if(!self::present((string)$key)||!self::present($observation))return null;
+                ksort($facts,SORT_STRING);
+                return [$url,$d['provider'],$d['model'],$facts];
             case 'pagespeed':
             case 'mobile':
                 $url=$r['url']??null;
@@ -96,6 +110,10 @@ final class SavedDatasetScope {
 
     public static function note(string $service,string $lang):?string {
         $notes=match($service){
+            'search_intent','ai_page_analysis'=>[
+                'Сравнивается число рекомендаций для одной страницы, модели, поставщика и набора фактов. По количеству нельзя оценить качество страницы.',
+                'Порівнюється кількість рекомендацій для однієї сторінки, моделі, постачальника й набору фактів. Кількість не визначає якість сторінки.',
+                'Counts cover suggestions for the same page, model, provider and facts. They do not measure page quality.'],
             'pagespeed'=>[
                 'Сравнивайте одинаковые показатели одной страницы. Лабораторный балл и 75-й процентиль полевых замеров рассчитываются отдельно. Проверьте условия замеров.',
                 'Порівнюйте однакові показники однієї сторінки. Лабораторний бал і 75-й процентиль польових вимірювань обчислюються окремо. Перевірте умови вимірювань.',

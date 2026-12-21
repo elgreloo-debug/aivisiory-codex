@@ -6,6 +6,10 @@ use AIVisiory\ServiceWorkbench\SavedMetricComparison as History;
 final class SavedScopeCases {
     public static function next(string $service,array $data):array {
         switch($service){
+            case 'search_intent':
+            case 'ai_page_analysis':
+                $data['suggestions'][]=['problem'=>'Missing metadata','suggested_content'=>'Review the snippet before publication','fact_ids'=>['f1']];
+                break;
             case 'pagespeed': $data['lcp_ms']=[900,1000,1800,2000];break;
             case 'mobile': $data['content_width']=375;break;
             case 'rank_tracking': $data['rows'][0]['position']=4;break;
@@ -25,6 +29,7 @@ final class SavedScopeCases {
         $service=$before['service'];
         $d=$after['detail'];
         $field=match($service){
+            'search_intent','ai_page_analysis'=>'facts',
             'pagespeed'=>'kind','mobile'=>'metrics',
             'rank_tracking'=>'location',
             'competitor_analysis','content_gaps'=>'pages',
@@ -36,6 +41,7 @@ final class SavedScopeCases {
         $missing=$d;
         unset($missing[$field]);
         switch($field){
+            case 'facts':$d['facts']['f1']='Different fact';break;
             case 'kind':$d['kind']='lab';$d['metrics']=['lighthouse_performance'=>0.8];break;
             case 'metrics':$d['metrics']['viewport_width']=390;break;
             case 'location':$d[$field]='Paris';break;
@@ -59,6 +65,13 @@ final class SavedScopeCases {
                 $invalid['metrics']['viewport_width']=0;
                 $more[]=$invalid;
             }
+        }
+        if($field==='facts'){
+            $more[]=['provider'=>'another provider']+$original;
+            $more[]=['model'=>'another model']+$original;
+            $more[]=['observed_at'=>null]+$original;
+            $more[]=['facts'=>[]]+$original;
+            $more[]=['suggestions'=>[]]+$original;
         }
         if($field==='location'){
             $more[]=['keyword'=>'different']+$original;

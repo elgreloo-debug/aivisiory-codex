@@ -20,7 +20,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
             page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
             page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
             page.set_default_timeout(8000)
-            for _ in range(21):
+            for _ in range(23):
                 service,left,right,metric,bound=json.loads(proc.stdout.readline())
                 assert service not in seen
                 seen.add(service)
@@ -66,4 +66,4 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
         proc.stdin.close()
         proc.wait(timeout=20)
 assert proc.returncode==0
-print('PASS 63 comparisons at 375px, 63 PDF exports, 63 empty filters')
+print('PASS 69 comparisons at 375px, 69 PDF exports, 69 empty filters')
