@@ -23,6 +23,8 @@ try{
   file_put_contents($provider,$legacy);
   $r=$jobs->execute($q['job_id'],function($template,$secret)use($send,$expected){
    jc($template['body']['model']===$expected,'model selected before reservation');
+   $wire=\AIVisiory\AI\GroqTransport::wireBody($template);
+   jc($wire['max_completion_tokens']===512&&!isset($wire['max_tokens'])&&!isset($wire['temperature'])&&$wire['reasoning_effort']==='low'&&$wire['stream']===false&&$wire['response_format']===['type'=>'json_object'],'GPT-OSS wire contract');
    $reply=json_decode($send($template,$secret),true,32,JSON_THROW_ON_ERROR);
    $reply['model']=$expected;
    return json_encode($reply,JSON_THROW_ON_ERROR);

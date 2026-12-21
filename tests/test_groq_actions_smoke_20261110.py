@@ -133,6 +133,15 @@ class GroqSmoke(unittest.TestCase):
         self.assertEqual(len(calls), 1)
         self.assertEqual(calls[0].get_header('User-agent'), 'AIVisiory-Groq-Smoke/1.1 (+https://aivisiory.com)')
         self.assertEqual(calls[0].full_url, m.ENDPOINT)
+        for model in ('openai/gpt-oss-120b', 'openai/gpt-oss-20b'):
+            body = m.template(model, 'ru')
+            with patch.object(m.urllib.request, 'build_opener', return_value=Opener()):
+                m.send(body, KEY)
+            sent = json.loads(calls[-1].data)
+            self.assertEqual(sent['max_completion_tokens'], body['max_tokens'])
+            self.assertNotIn('max_tokens', sent)
+            self.assertNotIn('temperature', sent)
+            self.assertNotIn(KEY, json.dumps(sent))
     def test_forbidden_classification_is_bounded_and_redacted(self):
         import io
         for raw, expected in [(b'error code: 1010', 'EDGE_1010'),

@@ -85,6 +85,10 @@ def rejection_hint(error):
         return 'UNCLASSIFIED'
 
 def send(body, key):
+    if body.get('model') in ('openai/gpt-oss-120b', 'openai/gpt-oss-20b'):
+        body = body.copy()
+        body['max_completion_tokens'] = body.pop('max_tokens')
+        body.pop('temperature', None)
     payload = json.dumps(body).encode('utf-8')
     if len(payload) > MAX_REQUEST_BYTES:
         raise ProbeError('REQUEST_TOO_LARGE')

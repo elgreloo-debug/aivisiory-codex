@@ -33,9 +33,19 @@ final class GroqTransport {
    default=>$fallback
   };
  }
+ /** Preserve the approved internal cap and translate its field name only at the HTTP boundary. */
+ public static function wireBody(array $template):array {
+  GroqIntegrationContract::inspectRequest($template);
+  $body=$template['body'];
+  if(in_array($body['model'],['openai/gpt-oss-120b','openai/gpt-oss-20b'],true)){
+   $body['max_completion_tokens']=$body['max_tokens'];
+   unset($body['max_tokens']);
+  }
+  return $body;
+ }
  private static function send(array $template,string $apiKey):array {
   if(!function_exists('curl_init'))throw new \RuntimeException('CURL_EXTENSION_REQUIRED');
-  $json=json_encode($template['body'],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
+  $json=json_encode(self::wireBody($template),JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
   if(strlen($json)>65536)throw new \InvalidArgumentException('REQUEST_TOO_LARGE');
   $ch=curl_init(GroqIntegrationContract::ENDPOINT);
   if($ch===false)throw new \RuntimeException('TRANSPORT_UNAVAILABLE');
