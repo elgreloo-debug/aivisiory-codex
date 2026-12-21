@@ -75,6 +75,15 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     return results.violations.map(v=>[v.id,v.nodes.map(n=>n.target)]);
                 }''')
                 assert not issues,(lang,issues)
+                page.context.set_offline(True)
+                page.wait_for_function('!navigator.onLine')
+                selector.locator('xpath=ancestor::form').locator('button[type=submit]').press('Enter')
+                notice=page.locator('#project-switch-status')
+                assert notice.inner_text().startswith({'ru':'Нет сети','ua':'Немає мережі','en':'Offline'}[lang])
+                assert page.url==saved and selector.input_value()==second and not page.locator('#audit-csv').is_visible()
+                page.context.set_offline(False)
+                page.wait_for_function('navigator.onLine && document.querySelector("#project-switch-status").textContent.includes("second.example")')
+                assert page.url==saved
                 cancel.press('Enter')
                 assert selector.evaluate('e=>e===document.activeElement') and selector.input_value()==str(first)
                 assert draft.input_value()==draft_text and page.locator('#audit-csv').is_visible()

@@ -34,6 +34,17 @@
       syncProject();
       selector.focus();
     });
+    form.addEventListener('submit',event=>{
+      if(navigator.onLine!==false)return;
+      event.preventDefault();
+      syncProject();
+      notice.textContent=t(
+        'Нет сети. Проект не изменён. Повторите выбор после восстановления связи.',
+        'Немає мережі. Проєкт не змінено. Повторіть вибір після відновлення зв’язку.',
+        'Offline. The project has not changed. Try again when you reconnect.'
+      );
+    });
+    window.addEventListener('online',syncProject);
     selector.addEventListener('change',syncProject);
     selector.addEventListener('input',syncProject);
     window.addEventListener('pageshow',syncProject);

@@ -33,18 +33,25 @@ def verify(review):
                      "src/AI/GroqIntegrationContract.php"])
     required.update(["tests/integration/project_switch.py", "tests/integration/history_links.php",
                      "tests/integration/customer_routes.py", "public/analysis_workspace.php", "public/project_route.php"])
+    required.update(["tests/integration/replay_research.py", "tests/research_offline_gate.py",
+                     "tests/research_evidence_mutations.py"])
     check(required <= sources.keys(), f"Missing inputs: {sorted(required - sources.keys())}")
     for file, digest in sources.items():
         path = (ROOT / file).resolve()
         check(ROOT in path.parents and path.is_file(), f"Unexpected path: {file}")
         check(hashlib.sha256(path.read_bytes()).hexdigest() == digest, f"Stale evidence: {file}")
+    offline = review["offline_forms"]
+    check(offline["engines"] == ["chromium", "webkit", "firefox"]
+          and offline["locales"] == ["ru", "uk", "en"]
+          and offline["filter_submissions"] == 18 and offline["project_submissions"] == 9,
+          "Offline coverage changed")
     views = review["local_search"]
     check(views["services"] == list(range(44, 93)), "Incomplete catalog")
     for engine in ("chromium", "webkit", "firefox"):
         rows = views["browser_" + engine]
-        check(len(rows) == 3 and all(row.startswith("PASS 49 services, 140 views, 320/1280 px")
-                                     and row.endswith(" " + lang)
-                                     for row, lang in zip(rows, ("ru", "uk", "en"))), engine)
+        check(rows == [
+            f"PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA {lang}"
+            for lang in ("ru", "uk", "en")], engine)
         switch = review["project_switch"][engine]
         expected = [f"PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal {engine} {lang}"
                     for lang in ("ru", "ua", "en")]
@@ -56,17 +63,24 @@ def verify(review):
             for lang in ("en", "ru", "ua")
         ], f"Missing customer routes: {mode}")
     for label in ("Chromium", "Firefox", "WebKit"):
-        for key, prefix in (("browser", "PASS project audit GA4 attribution, guidance"),
-                            ("audit_template", "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA")):
-            rows = review[key][label]
-            check(len(rows) == 3 and all(row.startswith(prefix) and row.endswith(f" {label.lower()} {lang}")
-                                         for row, lang in zip(rows, ("ru", "uk", "en"))), f"{key} {label}")
-    check(len(review["csv"]) == 18 and all(row.startswith("PASS ") for row in review["csv"]),
-          "Incomplete integration evidence")
+        for key, prefix in (
+            ("browser", "PASS project audit GA4 attribution, guidance, coverage, zero, missing, "
+                        "invalid, reset, delayed reads, timeout and CSV"),
+            ("audit_template", "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA"),
+        ):
+            check(review[key][label] == [f"{prefix} {label.lower()} {lang}" for lang in ("ru", "uk", "en")],
+                  f"{key} {label}")
+    expected = []
     for lang in ("ru", "ua", "en"):
-        check(f"PASS audit CSV, JSON isolation, domain refusal and reset {lang}" in review["csv"],
-              f"Missing audit export: {lang}")
-        check(f"PASS 49 CSV exports {lang}" in review["csv"], f"Missing exports: {lang}")
+        expected.extend([
+            f"PASS audit CSV, JSON isolation, domain refusal and reset {lang}",
+            f"PASS 4 scoped answers, 8 refusals and 5 unsaved filters {lang}",
+            f"PASS selected query and evidence navigation {lang}",
+            f"PASS 49 keyboard tables {lang} horizontal scroll 28",
+            f"PASS 49 CSV exports {lang}",
+            f"PASS 49 pending notices, undo and keyboard focus {lang}",
+        ])
+    check(review["csv"] == expected, "Incomplete or changed integration evidence")
 
 
 if __name__ == "__main__":

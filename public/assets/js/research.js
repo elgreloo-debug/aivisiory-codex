@@ -27,6 +27,16 @@
       'Filters changed. The table and CSV still use the previous selection. Choose Show to apply the changes.'
     ):'';
   }
+  filters.addEventListener('submit',event=>{
+    if(navigator.onLine!==false)return;
+    event.preventDefault();
+    status.textContent=t(
+      'Нет сети. Таблица и CSV не изменились. Когда связь вернётся, нажмите «Показать».',
+      'Немає мережі. Таблиця й CSV не змінилися. Коли зв’язок відновиться, натисніть «Показати».',
+      'Offline. The table and CSV are unchanged. Choose Show when you reconnect.'
+    );
+  });
+  window.addEventListener('online',describeFilters);
   filters.addEventListener('change',describeFilters);
   window.addEventListener('pageshow',describeFilters);
   undo.addEventListener('click',()=>{

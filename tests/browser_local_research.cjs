@@ -37,6 +37,18 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
       for (const [field,value] of [['research','46'],['depth','100']]) {
         await page.selectOption('select[name='+field+']',value);
         assert(await page.locator('#undo-filters').isVisible());
+        const before=page.url();
+        const table=await page.locator('tbody').first().innerText();
+        await page.context().setOffline(true);
+        await page.waitForFunction(()=>!navigator.onLine);
+        await page.locator('#report-filters button[type=submit]').click();
+        const offline={ru:'Нет сети',uk:'Немає мережі',en:'Offline'}[lang];
+        assert((await page.locator('#filter-status').innerText()).startsWith(offline));
+        assert.equal(await page.locator('tbody').first().innerText(),table);
+        assert.equal(await page.locator('select[name='+field+']').inputValue(),value);
+        await page.context().setOffline(false);
+        await page.waitForFunction(text=>navigator.onLine && !document.querySelector('#filter-status').textContent.startsWith(text),offline);
+        assert.equal(page.url(),before);
         const [response]=await Promise.all([page.waitForNavigation(),page.locator('#report-filters button[type=submit]').click()]);
         assert.equal(response.status(),200);
         assert(await page.locator('#undo-filters').isHidden());
