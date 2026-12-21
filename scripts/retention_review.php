@@ -24,4 +24,11 @@ try{
         default=>AIVisiory\DataLifecycle\ReviewInventory::count($db),
     };
     echo json_encode($result,JSON_THROW_ON_ERROR|JSON_PRETTY_PRINT),"\n";
+}catch(DomainException $e){
+    if($e->getMessage()==='SCHEMA_NOT_REVIEWED'){
+        fwrite(STDERR,"SCHEMA_NOT_REVIEWED: inspect --schema and scripts/review_payload_fields.php\n");
+        exit(3);
+    }
+    fwrite(STDERR,"REVIEW_INVENTORY_UNAVAILABLE\n");
+    exit(1);
 }catch(Throwable $e){fwrite(STDERR,"REVIEW_INVENTORY_UNAVAILABLE\n");exit(1);}

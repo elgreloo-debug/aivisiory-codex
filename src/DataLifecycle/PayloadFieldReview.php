@@ -8,7 +8,10 @@ final class PayloadFieldReview {
     private const GROUPS=['restricted','identity','free_text','resource','editorial','document','reference','operational'];
 
     public static function inspect(\PDO $db):array {
-        $inventory=RetentionInventory::inspect($db);
+        return self::fromInventory(RetentionInventory::inspect($db));
+    }
+
+    public static function fromInventory(array $inventory):array {
         $catalog=json_decode(file_get_contents(__DIR__.'/../../config/retention_payload_fields.json'),true,8,JSON_THROW_ON_ERROR);
         return self::compare($inventory,$catalog);
     }

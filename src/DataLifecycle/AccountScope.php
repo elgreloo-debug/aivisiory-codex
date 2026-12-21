@@ -20,6 +20,32 @@ final class AccountScope
         'FINANCIAL_RECORDS'=>['offline_job_billing_links','wallet_accounts'],
         'SECURITY_AND_DELETION_AUDIT'=>['login_events'],
     ];
+    // Descriptive only. Unlike KEEP, none of these tables is allowed a new
+    // customer user_id without an explicit review of that relationship.
+    private const INDIRECT = [
+        'SHARED_WORKSPACE_CONTENT'=>['tenants','project_urls','impact_daily_metrics','recommendations',
+            'seo_page_link_snapshots','seo_page_text_snapshots'],
+        'PRIVATE_PROJECT_REPORTS'=>['service_alerts'],
+        'FOLLOW_PARENT_IMPORT'=>['large_dataset_chunks','large_dataset_rows','service_import_chunks','service_import_row_keys'],
+        'FINANCIAL_RECORDS'=>['billable_operations','operator_wallet_actions','payment_webhook_events',
+            'wallet_ledger','wallet_reconciliation_audit','wallet_topups'],
+        'SECURITY_AND_DELETION_AUDIT'=>['account_action_limits','login_attempts','seo_check_limits',
+            'operator_project_events','platform_admin_audit','platform_price_draft_audit',
+            'platform_provider_audit','platform_provider_profile_audit'],
+        'LEGAL_HOLD_CONTROL'=>['data_legal_holds'],
+        'OPERATOR_ACCESS_INDEPENDENT'=>['operator_project_access','platform_administrators'],
+        'PLATFORM_CONFIGURATION'=>['ai_registry_review_state','blog_posts','data_lifecycle_mutex',
+            'platform_provider_credentials','platform_provider_diagnostics','platform_provider_profiles',
+            'platform_service_price_drafts','provider_catalog','provider_usage_daily',
+            'schema_migration_integrity','schema_migrations','service_price_versions'],
+    ];
+
+    public static function reviewedTables():array {
+        $names=array_merge(['users'],self::ERASE,...array_values(self::KEEP),...array_values(self::INDIRECT));
+        foreach(array_keys(self::OTHER) as $field) $names[]=explode('.',$field,2)[0];
+        return array_values(array_unique($names));
+    }
+
     private const OTHER = [
         'data_deletion_events.actor_user_id'=>'SECURITY_AND_DELETION_AUDIT',
         'project_lifecycle_events.actor_user_id'=>'SECURITY_AND_DELETION_AUDIT',
@@ -48,6 +74,7 @@ final class AccountScope
         if (in_array($table,self::ERASE,true)) return 'ERASE_AUTH_OR_CONNECTION';
         foreach (self::KEEP as $category=>$tables) if (in_array($table,$tables,true)) return $category;
         foreach (self::OTHER as $field=>$category) if (str_starts_with($field,$table.'.')) return $category;
+        foreach (self::INDIRECT as $category=>$tables) if (in_array($table,$tables,true)) return $category;
         return 'RETENTION_REVIEW_REQUIRED';
     }
 

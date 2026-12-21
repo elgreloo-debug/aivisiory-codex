@@ -52,6 +52,7 @@ jobs:
           php tests/integration/monitor_owner.php
           php tests/integration/deletion_edges.php
           php tests/integration/review_schedule.php
+          php tests/integration/review_schema_guard.php
           php scripts/retention_review.php
           php scripts/retention_review.php --schema > "$RUNNER_TEMP/schema.json"
           jq -e '.read_only and (.deletes_data == false) and (.unreviewed_project_tables == []) and

@@ -4,6 +4,7 @@ namespace AIVisiory\DataLifecycle;
 
 use AIVisiory\Operations\PrivateOperationsPath;
 require_once __DIR__.'/ReviewInventory.php';
+require_once __DIR__.'/PayloadFieldReview.php';
 require_once __DIR__.'/../Operations/PrivateOperationsPath.php';
 
 /** One aggregate receipt per isolated database directory and UTC day. */
@@ -12,6 +13,14 @@ final class ReviewSchedule
     public static function record(\PDO $db,string $directory):array
     {
         $dir=PrivateOperationsPath::directory($directory);
+        // Recheck on replay too. A valid earlier receipt cannot cover a new schema.
+        $schema=RetentionInventory::inspect($db);
+        foreach (['unclassified_review_scope','missing_review_scope_tables','unreviewed_account_tables','missing_reviewed_tables','unreviewed_account_fields',
+                  'unreviewed_project_tables','unreviewed_project_writes','unreviewed_account_writes'] as $name) {
+            if (($schema[$name]??null)!==[]) throw new \DomainException('SCHEMA_NOT_REVIEWED');
+        }
+        if (PayloadFieldReview::fromInventory($schema)['schema_review_required'])
+            throw new \DomainException('SCHEMA_NOT_REVIEWED');
         $inventory=ReviewInventory::count($db);
         $date=substr($inventory['as_of_utc'],0,10);
         $path=PrivateOperationsPath::file("$dir/review-$date.json");
