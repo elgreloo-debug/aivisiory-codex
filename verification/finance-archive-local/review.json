@@ -5,10 +5,10 @@
   "sources": {
     "src/Finance/OperatorWalletQuery.php": "d9c9763cedf0ffbfc9b2574d5d546dca64c9a6931fa91d47e01fe9b1dc0d7c1c",
     "src/Platform/OperationsReadModel.php": "ef227d25ba62df98e8f8cdaca1458d787459f4317ed0cec13e5a273e1d377393",
-    "src/Platform/ArchivePage.php": "c57539d40c88c5d3f9e38da7a943bbaf296b978f1226652ca5615e0acfd4999e",
+    "src/Platform/ArchivePage.php": "adb4c5a382622674aad73687a1199b27a6db3a7c4cede3696f0a226c6c3c0bce",
     "public/platform-admin/refunds.php": "f1a95155b5b63d3b563b51254f111f850a1934bc83bf0e0c6b32b5059e542dc4",
     "sql/005_wallet_ledger.sql": "859fc8c51752cd2469fd888317713e925d997988c91b8150bf997ef70f454640",
-    "tests/integration/archive_pages_20261217.php": "73819961451384af0e1ac3790f81dc34b3cb4e55d1c425f611714c7cf6451266",
+    "tests/integration/archive_pages_20261217.php": "d6defb2d3a00d6de1b67fc21b8287efbe66844cda6a2e4333007f30935a52edf",
     "tests/integration/operator_query_v518.php": "683752862a9aad17e8de54a9d87c1a77e093d3faff9cd2cc11c12580aac9926c",
     "tests/integration/wallet_refund_snapshot.php": "66eb3ed2a771aeb964ce8d4bdd591825418a7d159ab014906bbf7836e5653c47",
     "tests/integration/wallet_mysql_v142.php": "a198a02432e30370166c05270705cd8d24b2731f2b4423f8dee2c76b1306564c",
@@ -26,10 +26,13 @@
     "src/Finance/WalletIntegrityAudit.php": "b5291fa23f0b298117d6e4bb0f712c15732ded91cdd5eaac8ecf10cda2b4e7b6",
     "src/Platform/AdminLocale.php": "0ebe8a443f22b2baeaf6166c2a055df0cb7fc22e5fe8f19d71a62848ab26b7f8",
     "tests/admin_locale_v490.php": "122e8f5d004f414da1cbb0a1f1b3d8530d9d4f8e4c8d060112af59db3e166d86",
-    "public/platform-admin/providers.php": "bf73358d1bc776790579e034be0e38e9eb9f030767d02a0dc06104a684675403"
+    "public/platform-admin/providers.php": "bf73358d1bc776790579e034be0e38e9eb9f030767d02a0dc06104a684675403",
+    "public/platform-admin/support.php": "c48639f9dc9c0b24c8e2e13bb138c2b310e64e7476e3fc7c8e5194c794f46815",
+    "tests/integration/ticket_navigation.php": "0e3503eb7b3903450ce3ed6cfc9bac2ec6f00747142da99b318ce7840b0fd1e3",
+    "tests/integration/archive_import_ui_20261217.py": "fa2427c0ba452efbc858def15b135be59aeb1f37bfc497a7df161d1e7c0f89f4"
   },
   "new": {
-    "checks": 864,
+    "checks": 867,
     "rows": 205,
     "plans": {
       "tenant": [
@@ -37,6 +40,18 @@
           "login_events",
           "idx_login_tenant_cursor",
           "Backward index scan"
+        ]
+      ],
+      "ticket_stable": [
+        [
+          "t",
+          "PRIMARY",
+          "Backward index scan"
+        ],
+        [
+          "u",
+          "PRIMARY",
+          null
         ]
       ],
       "tickets": [
@@ -112,7 +127,7 @@
     }
   },
   "large": {
-    "checks": 1145,
+    "checks": 1148,
     "rows": 100000,
     "plans": {
       "tenant": [
@@ -120,6 +135,18 @@
           "login_events",
           "idx_login_tenant_cursor",
           "Backward index scan"
+        ]
+      ],
+      "ticket_stable": [
+        [
+          "t",
+          "PRIMARY",
+          "Backward index scan"
+        ],
+        [
+          "u",
+          "PRIMARY",
+          null
         ]
       ],
       "tickets": [
@@ -527,6 +554,22 @@
         "test": "signed-out platform account rejected",
         "status": "PASS"
       }
+    ]
+  },
+  "ticket_navigation": {
+    "before": "second page changed with order=desc",
+    "after": "PASS 209 tickets and 209 audit rows, two sessions, status, time, deletion, forward and reverse links",
+    "browser": "Chromium",
+    "screens": [
+      "en support PASS",
+      "en audit PASS",
+      "en refunds PASS",
+      "ru support PASS",
+      "ru audit PASS",
+      "ru refunds PASS",
+      "ua support PASS",
+      "ua audit PASS",
+      "ua refunds PASS"
     ]
   }
 }

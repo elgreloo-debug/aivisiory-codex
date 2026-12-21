@@ -11,13 +11,13 @@ final class ArchivePage {
  private array $links=[];
  private array $anchor=[];
  private string $move='';
- public function __construct(array $input){
+ public function __construct(array $input,private readonly bool $ticketMode=false){
   $q=$input['q']??'';
   $page=$input['page']??'1';
   $order=$input['order']??'default';
   if(!is_string($q)||!preg_match('//u',$q)||mb_strlen($q)>200||preg_match('/[\x00-\x1f]/',$q)
    ||(!is_string($page)&&!is_int($page))||!preg_match('/^[1-9][0-9]{0,5}$/D',(string)$page)
-   ||!in_array($order,['default','asc','desc'],true))throw new \InvalidArgumentException('INVALID_ARCHIVE_FILTER');
+   ||(!in_array($order,['default','asc','desc'],true)&&!($ticketMode&&$order==='stable')))throw new \InvalidArgumentException('INVALID_ARCHIVE_FILTER');
   $this->q=trim($q);
   $this->page=(int)$page;
   $this->order=$order;
@@ -35,6 +35,13 @@ final class ArchivePage {
    $this->anchor=$values;
    $this->move=$move;
   }
+ }
+
+ // Return only parsed fields. Keep a selected ticket on the same page after a reply or language switch.
+ public function position():array {
+  $params=['q'=>$this->q,'page'=>$this->page,'order'=>$this->order];
+  if($this->anchor)$params[$this->move]=json_encode($this->anchor,JSON_THROW_ON_ERROR);
+  return $params;
  }
 
  // Only server-defined expressions enter SQL. The cursor is a position, never a scope.
@@ -101,15 +108,22 @@ final class ArchivePage {
 
  // The default queue must scan the priority index first, even with very few users.
  private const TICKET_SELECT='SELECT t.id,t.tenant_id,t.user_id,t.subject,t.status,t.created_at,t.updated_at,u.email,t.status+0 AS _priority FROM support_tickets t ';
+ public const TICKET_BY_ID=self::TICKET_SELECT.'FORCE INDEX (PRIMARY) STRAIGHT_JOIN users u ON u.id=t.user_id WHERE 1=1';
  public const TICKET_QUEUE=self::TICKET_SELECT.'FORCE INDEX (idx_ticket_priority_time) STRAIGHT_JOIN users u ON u.id=t.user_id WHERE 1=1';
 
  public static function tickets(\PDO $db,self $filter):array {
   $sql=$filter->q===''&&$filter->order==='default'?self::TICKET_QUEUE:
    self::TICKET_SELECT.'JOIN users u ON u.id=t.user_id WHERE 1=1';
+  if($filter->order==='stable')$sql=self::TICKET_BY_ID;
   $params=[];
   if($filter->q!==''){
    $sql.=' AND (LOCATE(?,t.subject)>0 OR LOCATE(?,u.email)>0 OR t.status=? OR CAST(t.id AS CHAR)=?)';
    $params=array_fill(0,4,$filter->q);
+  }
+  if($filter->order==='stable'){
+   if($filter->anchor&&(!preg_match('/^[1-9][0-9]{0,18}$/D',$filter->anchor[0])
+      ||(string)(int)$filter->anchor[0]!==$filter->anchor[0]))throw new \InvalidArgumentException('INVALID_ARCHIVE_FILTER');
+   return $filter->seek($db,$sql,$params,['id'=>['t.id',false]]);
   }
   // ENUM order matches the original queue priority.
   $ascending=$filter->order==='asc';
@@ -127,7 +141,13 @@ final class ArchivePage {
   $e=static fn(string $s)=>htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
   $link=fn(int $p)=>$e('?'.http_build_query(['lang'=>$lang,'q'=>$this->q,'order'=>$this->order,'page'=>$p]+($this->links[$p<$this->page?'prev':'next']??[])));
   $html='<form method="get"><input type="hidden" name="lang" value="'.$e($lang).'"><label>'.$search.' <input type="search" name="q" maxlength="200" value="'.$e($this->q).'"></label> <label>'.$sort.' <select name="order">';
-  foreach(['default'=>$original,'asc'=>$asc,'desc'=>$desc] as $key=>$label)
+  $options=['default'=>$original,'asc'=>$asc,'desc'=>$desc];
+  if($this->ticketMode)$options['stable']=match($lang){
+   'ru'=>'По номеру, новые сначала (без перестановок при ответах)',
+   'uk','ua'=>'За номером, нові спочатку (без перестановок після відповіді)',
+   default=>'Newest ticket ID first (replies keep their place)'
+  };
+  foreach($options as $key=>$label)
    $html.='<option value="'.$key.'"'.($this->order===$key?' selected':'').'>'.$label.'</option>';
   $html.='</select></label> <button type="submit">'.$search.'</button></form><nav aria-label="'.$page.'">';
   if($this->page>1)$html.='<a rel="prev" href="'.$link($this->page-1).'">'.$previous.'</a> ';

@@ -48,6 +48,7 @@ jobs:
             php tests/integration/wallet_refund_snapshot.php
             php tests/integration/operator_query_v518.php
             php tests/integration/wallet_navigation.php
+            php tests/integration/ticket_navigation.php
             php tests/integration/wallet_report_balance.php
             (
               export AIV_TEST_MYSQL_DSN="$AIVISIORY_DSN" AIV_TEST_MYSQL_USER="$AIVISIORY_DB_USER" AIV_TEST_MYSQL_PASSWORD="$AIVISIORY_DB_PASSWORD"
@@ -117,6 +118,7 @@ jobs:
             export PHP_BIN="$RUNNER_TEMP/php-csv" PUBLIC_TEST_PORT=8123
             printf '#!/bin/bash\nexec php -d session.save_path="%s" "$@"\n' "$sessions" > "$PHP_BIN"
             chmod 700 "$PHP_BIN"
+            timeout 90s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/archive_import_ui_20261217.py --archives-only
             timeout 120s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/history_links.py
             timeout 300s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/research_csv.py
           fi

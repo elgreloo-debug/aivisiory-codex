@@ -2,6 +2,7 @@
 import json
 import os
 import subprocess
+import sys
 from playwright.sync_api import sync_playwright, expect
 from local_browser_fixture import fixture
 
@@ -87,10 +88,34 @@ with sync_playwright() as pw:
                     assert tag+'-103' in page.locator('tbody').inner_text()
                     assert page.locator('input[name=q]').input_value()==tag
                     assert page.locator('a[rel=prev]').count()==1
+                if route=='support':
+                    page.select_option('select[name=order]','stable')
+                    page.press('input[name=q]','Enter')
+                    page.wait_for_url('**/*order=stable*')
+                    assert page.locator('tbody tr').count()==100
+                    page.click('a[rel=next]')
+                    page.wait_for_url('**/*page=2*')
+                    assert page.locator('tbody tr').count()==3
+                    assert tag+'-3' in page.locator('tbody').inner_text()
+                    page.locator('tbody th a').first.click()
+                    page.wait_for_url('**/*ticket_id=*')
+                    for locale in ['ru','uk','en']:
+                        page.locator('.locale-switch a[lang='+locale+']').click()
+                        expect(page.locator('html')).to_have_attribute('lang',locale)
+                        assert page.locator('select[name=order]').first.input_value()=='stable'
+                        assert page.locator('input[name=q]').input_value()==tag
+                        assert page.locator('tbody tr').count()==3
+                        assert 'ticket_id=' in page.url and 'page=2' in page.url
+                    page.click('a[rel=prev]')
+                    page.wait_for_url('**/*page=1*')
+                    assert page.locator('tbody tr').count()==100
                 print(lang,route,'PASS',flush=True)
         proc.stdin.close()
         assert proc.wait(timeout=10)==0
     assert not errors,errors
+    if sys.argv[1:]==['--archives-only']:
+        browser.close()
+        sys.exit(0)
     with run_fixture(fixture) as proc:
         sid,_,project=json.loads(proc.stdout.readline())
         page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])

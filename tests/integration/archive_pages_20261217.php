@@ -67,6 +67,7 @@ try{
  $plans=[];
  foreach([
   'tenant'=>"SELECT id,user_id,method,event_type,created_at FROM login_events FORCE INDEX (idx_login_tenant_cursor) WHERE tenant_id=$tenant ORDER BY id DESC LIMIT 51",
+  'ticket_stable'=>ArchivePage::TICKET_BY_ID.' ORDER BY t.id DESC LIMIT 101',
   'tickets'=>ArchivePage::TICKET_QUEUE.' ORDER BY t.status,t.updated_at DESC,t.id DESC LIMIT 101',
   'decisions'=>"SELECT id FROM operator_wallet_actions FORCE INDEX(idx_operator_operation) WHERE operation_id=$min ORDER BY id DESC LIMIT 20",
   'audit'=>'SELECT id,event FROM platform_admin_audit ORDER BY occurred_at DESC,id DESC LIMIT 101'
@@ -75,6 +76,14 @@ try{
  }
  checkPage($plans['tenant'][0][1]==='idx_login_tenant_cursor'&&!str_contains((string)$plans['tenant'][0][2],'filesort'),'tenant ordered index');
  if($n===100000)checkPage($plans['tickets'][0][1]==='idx_ticket_priority_time'&&!str_contains((string)$plans['tickets'][0][2],'filesort'),'queue ordered index');
+ checkPage($plans['ticket_stable'][0][1]==='PRIMARY'&&!str_contains((string)$plans['ticket_stable'][0][2],'filesort'),'ticket ID order');
+ $stable=new ArchivePage(['order'=>'stable','q'=>$tag],true);
+ $stableRows=ArchivePage::tickets($db,$stable);
+ checkPage($stableRows[0]['subject']===$tag.'-'.$n&&count($stableRows)===100,'stable ticket list');
+ $boundary=(string)$stableRows[99]['id'];
+ $nextStable=new ArchivePage(['order'=>'stable','q'=>$tag,'next'=>json_encode([$boundary]),'page'=>2],true);
+ $nextRows=ArchivePage::tickets($db,$nextStable);
+ checkPage(count($nextRows)===100&&$nextRows[0]['subject']===$tag.'-'.($n-100),'stable ticket continuation');
  checkPage($plans['decisions'][0][1]==='idx_operator_operation','audit scope index');
  $db->setAttribute(PDO::ATTR_STATEMENT_CLASS,[ArchivePlanStatement::class]);
  foreach(['asc','desc'] as $order){
