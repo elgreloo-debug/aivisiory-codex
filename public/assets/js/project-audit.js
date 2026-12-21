@@ -5,6 +5,36 @@
   if(!root)return;
   const lang=document.documentElement.lang;
   const t=(ru,uk,en)=>({ru,uk,en})[lang];
+  const search=$('service-search');
+  if(search){
+    search.parentElement.hidden=false;
+    const groups=[...$('seo-menu').querySelectorAll('.seo-groups > div')];
+    const normalize=value=>value.toLowerCase().replace(/[_-]+/g,' ').trim();
+    const filter=()=>{
+      const words=normalize(search.value).split(/\s+/);
+      let count=0;
+      for(const group of groups){
+        const title=group.querySelector('h3').textContent;
+        let visible=0;
+        for(const link of group.querySelectorAll('a')){
+          const extra=link.dataset.demo==='50'?'keywords семантика ключевые слова ключові слова':
+            link.dataset.demo==='73'?'geo ai overview чатгпт chatgpt':'';
+          const text=normalize([title,link.textContent,link.dataset.service,link.dataset.demo,extra].join(' '));
+          link.hidden=!words.every(word=>text.includes(word));
+          if(!link.hidden)visible++;
+        }
+        group.hidden=!visible;
+        count+=visible;
+      }
+      $('service-count').textContent=count?t('Найдено','Знайдено','Found')+' · '+count:
+        t('Нет совпадений. Сократите запрос.','Немає збігів. Скоротіть запит.','No matches. Try a shorter search.');
+    };
+    search.addEventListener('input',filter);
+    search.addEventListener('keydown',event=>{
+      if(event.key==='Escape'){event.preventDefault();search.value='';filter();}
+    });
+    filter();
+  }
   // The selector is a GET form. Until submit the server context still belongs to the loaded project.
   const selector=$('project-selector');
   const main=root.closest('main');

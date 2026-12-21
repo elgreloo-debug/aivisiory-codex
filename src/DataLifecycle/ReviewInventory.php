@@ -7,7 +7,7 @@ require_once __DIR__.'/Policy.php';
 final class ReviewInventory
 {
     private const GROUPS = [
-        'reports'=>['google_serp_snapshots','service_runs','local_page_reports','page_set_reports',
+        'reports'=>['research_history','google_serp_snapshots','service_runs','local_page_reports','page_set_reports',
             'project_comparison_reports','network_analysis_runs','offline_analysis_job_results',
             'seo_page_checks','seo_page_link_snapshots','seo_page_text_snapshots','impact_daily_metrics'],
         'source_files'=>['service_import_sessions','large_datasets','offline_analysis_job_inputs',

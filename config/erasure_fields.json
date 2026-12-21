@@ -27,6 +27,18 @@
     "google_sub": "varchar",
     "user_id": "bigint"
   },
+  "research_history": {
+    "created_at": "datetime",
+    "due_at": "datetime",
+    "hostname": "varchar",
+    "id": "bigint",
+    "kind": "tinyint",
+    "payload": "json",
+    "project_id": "bigint",
+    "request_hash": "binary",
+    "tenant_id": "bigint",
+    "user_id": "bigint"
+  },
   "google_serp_snapshots": {
     "cost_usd": "decimal",
     "hostname": "varchar",

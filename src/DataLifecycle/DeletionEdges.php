@@ -10,6 +10,7 @@ final class DeletionEdges
         'large_datasets:large_dataset_rows:CASCADE:dataset_id=id',
         'offline_analysis_jobs:offline_analysis_job_large_inputs:CASCADE:user_id=user_id,project_id=project_id,job_id=job_id',
         'offline_analysis_jobs:offline_analysis_job_results:CASCADE:user_id=user_id,project_id=project_id,job_id=job_id',
+        'project_memberships:research_history:CASCADE:tenant_id=tenant_id,project_id=project_id,user_id=user_id',
         'project_memberships:google_serp_snapshots:CASCADE:tenant_id=tenant_id,project_id=project_id,user_id=user_id',
         'project_memberships:project_report_choices:CASCADE:tenant_id=tenant_id,project_id=project_id,user_id=user_id',
         'projects:operator_project_access:CASCADE:project_id=id,tenant_id=tenant_id',

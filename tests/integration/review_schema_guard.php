@@ -31,12 +31,12 @@ mkdir($dir,0700);
 try {
     $base=$inspect();
     $scopes=array_column($base['tables'],'review_scope','table');
-    schemaCheck(count(array_column($scopes,'age_category'))===35&&count(array_column($scopes,'outside_counts'))===45,'age coverage');
+    schemaCheck(count(array_column($scopes,'age_category'))===36&&count(array_column($scopes,'outside_counts'))===45,'age coverage');
     schemaCheck($scopes['wallet_accounts']===['outside_counts'=>'BALANCE_AND_PRICING']
         &&$scopes['wallet_ledger']===['age_category'=>'financial_records']
         &&$scopes['data_legal_holds']===['outside_counts'=>'LEGAL_HOLD'],'financial and legal scope');
     $by=array_column($base['tables'],'account_policy','table');
-    schemaCheck(count($by)===80&&!in_array('RETENTION_REVIEW_REQUIRED',$by,true),'incomplete map');
+    schemaCheck(count($by)===81&&!in_array('RETENTION_REVIEW_REQUIRED',$by,true),'incomplete map');
     foreach(['wallet_ledger'=>'FINANCIAL_RECORDS','data_legal_holds'=>'LEGAL_HOLD_CONTROL',
              'project_urls'=>'SHARED_WORKSPACE_CONTENT','service_import_chunks'=>'FOLLOW_PARENT_IMPORT',
              'service_alerts'=>'PRIVATE_PROJECT_REPORTS','operator_project_access'=>'OPERATOR_ACCESS_INDEPENDENT'] as $name=>$type)
@@ -64,7 +64,7 @@ try {
     }
     $again=$record();
     schemaCheck(!$again['created']&&$again['sha256']===$first['sha256']&&$inspect()===$base,'replay failed');
-    echo "PASS 80 table dispositions, numeric table, indirect reference, JSON, CLI rejection and receipt replay\n";
+    echo "PASS 81 table dispositions, numeric table, indirect reference, JSON, CLI rejection and receipt replay\n";
 } finally {
     foreach(glob($dir.'/review-*.json') as $file)unlink($file);
     rmdir($dir);

@@ -37,6 +37,9 @@ final class Menu {
         ?>
 <nav id="seo-menu" aria-label="<?=$label?>">
 <details><summary><?=$label?></summary>
+<label for="service-search" hidden><?=match($lang){'ru'=>'Найти сервис','uk'=>'Знайти сервіс',default=>'Find a service'}?>
+<input id="service-search" type="search" maxlength="80" placeholder="GSC, GA4, GEO…" autocomplete="off"></label>
+<span id="service-count" role="status"></span>
 <div class="seo-groups">
 <?php foreach(self::groups($lang) as [$group,$core,$labs]):?>
 <div><h3><?=$e($group)?></h3>

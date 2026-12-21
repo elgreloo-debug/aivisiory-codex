@@ -10,7 +10,7 @@ if (PHP_SAPI!=='cli'||getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_DISPOS
 $matrix=[
     'reports'=>[
         'requested_at'=>'google_serp_snapshots',
-        'created_at'=>'service_runs local_page_reports page_set_reports project_comparison_reports network_analysis_runs offline_analysis_job_results',
+        'created_at'=>'research_history service_runs local_page_reports page_set_reports project_comparison_reports network_analysis_runs offline_analysis_job_results',
         'checked_at'=>'seo_page_checks',
         'captured_at'=>'seo_page_link_snapshots seo_page_text_snapshots',
         'imported_at'=>'impact_daily_metrics',
@@ -38,7 +38,7 @@ try {
             foreach ([-1,0,1] as $delta) $insert->execute([1800000000-180*86400+$delta]);
         }
     }
-    if (count($temps)!==35) throw new RuntimeException('Unexpected review coverage');
+    if (count($temps)!==36) throw new RuntimeException('Unexpected review coverage');
     foreach ([-1,0,1,0] as $delta) {
         $db->exec('SET timestamp='.(1800000000+$delta));
         $result=ReviewInventory::count($db);
@@ -50,7 +50,7 @@ try {
                 throw new RuntimeException("Incorrect boundary $category/$table at $delta");
         }
     }
-    echo "PASS 35 projected date columns, four groups, 140 threshold counts with replay\n";
+    echo "PASS 36 projected date columns, four groups, 144 threshold counts with replay\n";
 } finally {
     $db->exec('SET timestamp=0');
     foreach ($temps as $table=>$category) $db->exec("DROP TEMPORARY TABLE `$table`");

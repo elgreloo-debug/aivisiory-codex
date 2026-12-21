@@ -5,7 +5,7 @@ a{color:#5633ba;text-underline-offset:4px}
 aside a,summary{display:block;padding:10px 12px;color:inherit;text-decoration:none;border-radius:8px}
 summary{cursor:pointer;font-weight:650}
 summary:after{content:'+';float:right}
-details[open] summary:after{content:'−'}
+details[open] > summary:after{content:'−'}
 nav a{font-size:.9rem;display:flex;gap:12px;color:#e1e2f7}
 small{font:13px/1.7 monospace;color:#c0baff}
 aside a:hover,aside summary:hover{background:#2c2f50}
@@ -68,3 +68,16 @@ aside :focus-visible{outline-color:#ffca7b}
 .discovery details{border-top:1px solid #d3d7ec;padding:.4rem 0}
 .discovery summary{display:list-item}
 .discovery li{margin-block:.4rem}
+#private-history form{padding:0;border:0}
+#private-history form label{min-width:0;flex:1 1 14rem}
+#private-history summary{min-height:44px;padding:.75rem .25rem}
+#private-history code{white-space:normal;overflow-wrap:anywhere}
+.history-lines{max-height:50vh;overflow:auto;padding-inline-start:2rem}
+.history-lines li{padding:.5rem;border-bottom:1px solid #dde0eb}
+@media(max-width:480px){.discovery{padding:14px}.discovery button{width:100%}}
+.discovery summary{list-style:none}
+.discovery summary::-webkit-details-marker{display:none}
+.discovery summary:after{margin-left:.75rem}
+.sample-title{margin-top:2rem;color:#465371;font-size:1rem}
+#save-keywords{display:inline-flex;background:transparent;padding:0;border:none;margin:.4rem 0}
+@media(max-width:530px){#report-filters label,#report-filters button,#save-keywords{flex-basis:100%;width:100%}}

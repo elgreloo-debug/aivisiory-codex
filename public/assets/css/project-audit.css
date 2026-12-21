@@ -35,3 +35,9 @@ main[data-project-pending] > header nav,
 #project-switch-cancel[hidden]{display:none!important}
 #project-switch-status:empty{margin:0}
 #project-switch-status,#project-switch-cancel{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+#seo-menu [hidden],#seo-menu label[hidden][for=service-search]{display:none}
+#seo-menu label[for=service-search]{display:block;color:white;margin:.75rem 0}
+#service-search{display:block;width:100%;max-width:36rem;min-height:44px;color:#13283d;background:white;border-radius:.6rem;padding:.6rem;font-size:1rem}
+#seo-menu #service-count{color:#e1e2f7;font-size:.9rem}
+#seo-menu a{min-height:44px;box-sizing:border-box;padding-block:11px}
+#seo-menu summary{min-height:44px;line-height:1.6;padding-block:8px}

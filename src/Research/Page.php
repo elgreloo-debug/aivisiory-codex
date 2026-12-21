@@ -10,7 +10,7 @@ require_once __DIR__.'/Requests.php';
 require_once __DIR__."/SandboxFeed.php";
 
 final class Page {
-    public static function render(int $project,string $host,string $lang,array $params):void {
+    public static function render(int $project,string $host,string $lang,array $params,?array $history=null):void {
         $catalog=json_decode(file_get_contents(__DIR__.'/../../config/research_services.json'),true,16,JSON_THROW_ON_ERROR);
         $num=static function(string $key,int $default=0)use($params):int{
             $x=$params[$key]??(string)$default;
@@ -64,9 +64,11 @@ final class Page {
 <a href="<?=$url($n)?>" <?=$id===$n?'aria-current="page"':''?>><small><?=$n?></small> <?=$e($ordered[$n])?></a>
 <?php endforeach?></details><?php endforeach?></nav></details></aside>
 <main id="research-main" tabindex="-1">
-<?php if(in_array($id,[44,45,46,47,57,73],true)) SerpPanel::show($project,$host,$lang); ?>
-<header id="report-context" data-date="2026-11-28" data-project="<?=$project?>"><b><?=$e($host)?></b><span>DEMO · 28.11.2026</span></header>
+<header id="report-context" data-date="2026-11-28" data-project="<?=$project?>"><b><?=$e($host)?></b><?php if($history===null):?><span>DEMO · 28.11.2026</span><?php endif?></header>
 <h1><?=$e($title)?></h1>
+<?php if(in_array($id,[44,45,46,47,50,57,73],true)) SerpPanel::show($project,$host,$lang); ?>
+<?php if($history!==null)require __DIR__.'/HistoryView.php'; ?>
+<?php if($history!==null):?><h2 class="sample-title"><?=$t('Пример отчёта|Приклад звіту|Sample report')?> · DEMO · 28.11.2026</h2><?php endif?>
 <p id="report-source"><?=$source?> · <?=$t('Данные вымышлены. Запросы и списания отключены.|Дані вигадані. Запити та списання вимкнено.|Synthetic data. Requests and charges disabled.')?></p>
 <?php SandboxFeed::display($id,$t); ?>
 <details class="about" id="report-about"><summary><?=$e($about)?></summary><p><?=$e(Help::about($lang,$id))?></p></details>

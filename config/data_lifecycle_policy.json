@@ -29,6 +29,7 @@
     "service_runs",
     "operator_project_access",
     "project_report_choices",
+    "research_history",
     "google_serp_snapshots",
     "project_memberships",
     "project_urls"

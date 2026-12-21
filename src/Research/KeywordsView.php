@@ -15,8 +15,17 @@ $intents=[$t('Покупка|Купівля|Purchase'),$t('Сравнение|П
 <label><?=$t('Спрос от|Попит від|Minimum volume')?><input id="min-demand" type="number" min="0" value="0"></label>
 <label><?=$t('Намерение|Намір|Intent')?><select id="intent"><option value="">—</option><?php foreach($intents as $j=>$name):?><option value="<?=$j?>"><?=$name?></option><?php endforeach?></select></label>
 <label><?=$t('Пакет фраз из каталога, по одной в строке, до 100|Фрази з каталогу, по одній у рядку, до 100|Catalog phrases, one per line, up to 100')?><textarea maxlength="8000" id="batch"></textarea></label>
-<label><?=$t('Тег списка|Тег списку|List tag')?><input id="list-tag" maxlength="40"></label>
+<label><?=$t('Тег списка|Тег списку|List tag')?><input id="list-tag" maxlength="26"></label>
+<?php if($history!==null):?>
+<form id="save-keywords" method="post" action="<?=$e($historyUrl)?>#private-history">
+<input type="hidden" name="csrf" value="<?=$csrf?>">
+<input type="hidden" name="nonce" value="<?=bin2hex(random_bytes(16))?>">
+<input type="hidden" name="selection"><input type="hidden" name="label">
+<button type="submit" id="keep-list" disabled><?=$t('Сохранить список в проекте|Зберегти список у проєкті|Save list to project')?></button>
+</form>
+<?php else:?>
 <button type="button" id="keep-list"><?=$t('Сохранить версию до перезагрузки|Зберегти версію до перезавантаження|Snapshot until reload')?></button>
+<?php endif?>
 <button type="button" id="export-list">CSV · DEMO</button>
 <p role="status" id="demand-status"></p>
 <ol id="versions"></ol>

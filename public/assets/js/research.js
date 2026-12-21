@@ -224,7 +224,14 @@
     });
   }
   root.addEventListener('input',refresh);
-  field('keep-list').onclick=()=>{
+  const save=field('save-keywords');
+  if(save) save.addEventListener('submit',event=>{
+    const rows=refresh();
+    if(!rows.length){event.preventDefault();return;}
+    save.elements.namedItem('label').value=field('list-tag').value.trim()||'SEO';
+    save.elements.namedItem('selection').value=JSON.stringify(rows.map(([keyword,target,volume])=>({keyword,target,volume})));
+  });
+  else field('keep-list').onclick=()=>{
     const rows=refresh();
     record('v'+(++version)+' · '+field('list-tag').value+' · '+rows.map(r=>r[0]+' → '+r[1]).join(', '));
   };
@@ -244,6 +251,7 @@
   const geo=document.getElementById('geo');
   if (!geo) return;
   const days=geo.querySelector('#geo-days');
+  if (!days) return;
   const update=()=>{
     const date=new Date(Date.UTC(2026,10,28+Number(days.value)));
     const count=geo.querySelectorAll('.review-claim:checked').length;

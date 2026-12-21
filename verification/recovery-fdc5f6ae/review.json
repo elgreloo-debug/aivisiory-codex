@@ -33,7 +33,7 @@
     "verification/backup-local-202612201946/review.json": "f7979e288421a0c43ea9a3fddecede11dd2b3f08fde6501b7aa92fa54f54325e",
     "config/backup_objectives.json": "c216e248192f8059d3c7d177ab8800adb61bcd77db6eda26dbeba47455511ce3",
     ".github/workflows/customer-recovery.yml": "f91fe47a0b05e7818ba713f22c04dd268b1f8e71ee479fcec7a0f32bf50e5d30",
-    "src/Research/Page.php": "c49f21fc05300795414ee3515518ec8f09f10791f98ea5a4f198628f19144e3a",
+    "src/Research/Page.php": "335acc133f970ba0b669afeb2eb5e29e3af702700c19a7f83aff2934d99f8cd2",
     "src/DataLifecycle/AccountErasure.php": "d0e2f832ff86fe5a68aa2836420af5462f6e965710677b5a63faaa4329306eec",
     "src/AI/ModelRegistryReviewStore.php": "6e6bb293ba3ae2847d9fb85a0645425a37ecb51a0603961d9b847f45ef7da887"
   },
@@ -196,6 +196,31 @@
       "retention_replay": true,
       "snapshot_bytes": 120597,
       "start": 129619,
+      "stop": 770,
+      "source_offline": true,
+      "network": false
+    }
+  },
+  "private_history_recheck": {
+    "scope": "Local disposable DB after migration 066. Previous CI is historical.",
+    "account_cases": 61,
+    "results": [
+      "PASS 36 storage tables, four groups, 180-day boundary and read-only replay",
+      "PASS 395 checks, 20 imports and replays, both Google services, BOM CSV/semicolon/tab, JSON, JSONL, NDJSON"
+    ],
+    "checkpoint": {
+      "status": "PASS",
+      "scope": "isolated local MySQL checkpoint",
+      "workspace_switched": true,
+      "import_digests": 2,
+      "import_payloads": 2,
+      "journal_segments": 2,
+      "writable": true,
+      "checkpoint_age_seconds": 0.016,
+      "recovery_seconds": 5.505,
+      "retention_replay": true,
+      "snapshot_bytes": 122192,
+      "start": 131148,
       "stop": 770,
       "source_offline": true,
       "network": false

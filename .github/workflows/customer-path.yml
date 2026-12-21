@@ -67,6 +67,8 @@ jobs:
             python3 -B tests/integration/archive_http.py
             php tests/client_research.php
             php tests/research_scope.php
+            php tests/research_discovery.php
+            php tests/integration/research_history.php
             php tests/google_serp.php
             php tests/integration/serp_access.php
             php tests/integration/pilot_security_review_20261116.php
@@ -86,7 +88,7 @@ jobs:
           trap 'sudo unlink "$apt_scope"' EXIT
           printf '%s\n' 'Dir::Etc::sourcelist "/etc/apt/sources.list.d/ubuntu.sources";' 'Dir::Etc::sourceparts "-";' | sudo tee "$apt_scope" >/dev/null
           command -v pdftotext || sudo apt-get install -y poppler-utils
-          npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/ui" playwright-core@1.56.1
+          npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/ui" playwright-core@1.56.1 axe-core@4.10.3
           export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
           export CHROME_BIN="$(command -v google-chrome)"
           if [[ "$UI_ENGINE" != chromium ]]; then
@@ -121,5 +123,7 @@ jobs:
             timeout 90s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/archive_import_ui_20261217.py --archives-only
             timeout 120s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/history_links.py
             timeout 240s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/page_history_ui.py
+            export AXE_SCRIPT="$RUNNER_TEMP/ui/node_modules/axe-core/axe.min.js"
+            timeout 120s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/research_history_ui.py
             timeout 300s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/research_csv.py
           fi

@@ -19,7 +19,8 @@ require_once __DIR__.'/../src/Account/WorkspaceReturn.php';
 require_once __DIR__.'/../src/Account/SessionTabs.php';
 use AIVisiory\Account\WorkspaceReturn;
 Security::headers();header('Content-Type: text/html; charset=UTF-8');header('Cache-Control: no-store');
-if(($_SERVER['REQUEST_METHOD']??'')!=='GET'){http_response_code(405);header('Allow: GET');exit;}
+$historyPost=($_SERVER['REQUEST_METHOD']??'')==='POST'&&in_array($_GET['research']??null,['50','73'],true)&&isset($_GET['project_id'])&&!isset($_SERVER['HTTP_X_WORKSPACE_RETURN']);
+if(!$historyPost&&($_SERVER['REQUEST_METHOD']??'')!=='GET'){http_response_code(405);header('Allow: GET');exit;}
 session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
 if(isset($_SERVER['HTTP_X_WORKSPACE_RETURN'])){
  // A visibility check must not extend an idle session or return any report data.
@@ -46,7 +47,46 @@ try {
  if(isset($_GET['research'])){
   if(!$active||!isset($_GET['project_id']))throw new InvalidArgumentException('INVALID_REQUEST');
   require_once __DIR__.'/../src/Research/Page.php';
-  \AIVisiory\Research\Page::render($project,$active['hostname'],$lang,$_GET);
+  $history=null;
+  if(in_array($_GET['research'],['50','73'],true)){
+   require_once __DIR__.'/../src/Research/History.php';
+   $kind=$_GET['research']==='50'?1:2;
+   $store=new \AIVisiory\Research\History($db,$id['tenant_id'],$id['user_id'],$project,$active['hostname']);
+   $invalid=false;
+   if($historyPost){
+    Security::requireCsrf($_POST['csrf']??null);
+    $location='/aivisiory/analysis-workspace?'.http_build_query(['project_id'=>$project,'lang'=>$lang,'research'=>$_GET['research']]);
+    foreach(['market'=>1,'device'=>1,'term'=>8,'rival'=>1,'depth'=>100] as $filter=>$max){
+     $value=$_GET[$filter]??null;
+     if(is_string($value)&&preg_match('/^(0|[1-9][0-9]{0,2})$/D',$value)&&(int)$value<=$max
+         &&($filter!=='depth'||in_array($value,['10','20','100'],true)))$location.='&'.$filter.'='.$value;
+    }
+    try{
+     if($kind===2&&isset($_POST['interval'])){
+      if(!in_array($_POST['interval'],['0','7','14','28'],true))throw new InvalidArgumentException();
+      $store->schedule((int)$_POST['interval']);
+     }else{
+      $upload=$_FILES['snapshot']??null;
+      if($upload!==null){
+       if($upload['error']!==UPLOAD_ERR_OK||$upload['size']>1048576||!is_uploaded_file($upload['tmp_name']))throw new InvalidArgumentException();
+       $body=file_get_contents($upload['tmp_name']);
+      }else $body=$_POST['selection']??null;
+      $label=$_POST['label']??'';
+      if($upload===null){
+       if($kind!==1)throw new InvalidArgumentException();
+       $label='DEMO · '.$label;
+      }
+      $version=$store->save($kind,$label,$body,$_POST['nonce']??'');
+      $location.='&version='.$version;
+     }
+     header('Location: '.$location.'#private-history',true,303);exit;
+    }catch(InvalidArgumentException|JsonException|TypeError){$invalid=true;http_response_code(422);}
+   }
+   $history=$store->page($kind,isset($_GET['version'])?$integer('version'):0,isset($_GET['before'])?$integer('before'):0);
+   $history['csrf']=Security::csrfToken();
+   $history['invalid']=$invalid;
+  }
+  \AIVisiory\Research\Page::render($project,$active['hostname'],$lang,$_GET,$history);
   exit;
  }
  if($active&&!in_array((int)$active['id'],array_map(static fn(array $p):int=>(int)$p['id'],$projectPage['items']),true))$projectPage['items'][]=$active;

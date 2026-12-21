@@ -35,6 +35,7 @@ try {
             $host=['large.example','second.example'][$i];
             $db->prepare("INSERT INTO project_report_choices(tenant_id,project_id,user_id,source,resource_key) VALUES(?,?,?,'gsc',?)")
                 ->execute([$f->tenant,$project,$id,'sc-domain:'.$host]);
+            $db->prepare("INSERT INTO research_history(request_hash,tenant_id,user_id,project_id,hostname,kind,payload) VALUES(?,?,?,?,?,1,JSON_OBJECT())")->execute([random_bytes(32),$f->tenant,$id,$project,$host]);
             $db->prepare('INSERT INTO google_serp_snapshots(request_hash,tenant_id,user_id,project_id,hostname) VALUES(?,?,?,?,?)')
                 ->execute([random_bytes(32),$f->tenant,$id,$project,$host]);
             $db->prepare("INSERT INTO user_notifications(tenant_id,user_id,event_key,event_type,resource_id) VALUES(?,?,?,'report_ready',?)")
@@ -70,7 +71,7 @@ try {
         personalCheck(!$rows&&$result['deleted_counts'][$table]===count($before[$table]),'deletion mismatch '.$table);
     }
     personalCheck(personalRows($db,$f->user)===$neighbor,'other account changed');
-    echo "PASS all seven personal tables, two accounts and two projects, intervening hold and neighbor isolation\n";
+    echo "PASS all eight personal tables, two accounts and two projects, intervening hold and neighbor isolation\n";
 } finally {
     if ($db->inTransaction()) $db->rollBack();
     foreach (AccountScope::ERASE as $table)

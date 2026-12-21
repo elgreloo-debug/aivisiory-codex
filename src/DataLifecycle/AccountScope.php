@@ -8,7 +8,7 @@ require_once __DIR__.'/ErasureFields.php';
 final class AccountScope
 {
     public const ERASE = ['user_preferences','account_tokens','account_mail_outbox','google_login_identities',
-        'project_report_choices','google_serp_snapshots','user_notifications'];
+        'project_report_choices','research_history','google_serp_snapshots','user_notifications'];
     private const KEEP = [
         'REVOKE_ACCESS'=>['tenant_memberships','project_memberships','ai_registry_admin_permissions'],
         'PRIVATE_PROJECT_REPORTS'=>['local_page_reports','network_analysis_runs','page_set_reports',

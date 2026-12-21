@@ -50,18 +50,18 @@ $aliases=[$brand=>['City Gear','CityGear'],$other=>['City Gear','Bikes']];
 <li><strong><?=$e($a['prompt'])?> v1</strong><br><?=$e($a['text'])?> · <?=$a['tone']?> · URL <?=$e($a['links']===null?'?':(implode(', ',$a['links'])?:'∅'))?>
 <?php if($a['warranty']!==null&&in_array($brand,$a['entities'],true)&&$a['warranty']!==24):?>
 <p><?=$t('Проверить гарантию по карточке компании|Перевірити гарантію за карткою компанії|Verify against company warranty')?> · <?=$a['warranty']?> ≠ 24 mo.</p>
-<label><input type="checkbox" class="review-claim"> <?=$t('В очередь проверки до перезагрузки|У чергу перевірки до перезавантаження|Queue for review until reload')?></label>
+<?php if($history===null):?><label><input type="checkbox" class="review-claim"> <?=$t('В очередь проверки до перезагрузки|У чергу перевірки до перезавантаження|Queue for review until reload')?></label><?php endif?>
 <?php endif?></li>
 <?php endforeach?></ol></details>
 <?php endforeach?>
 <?php if($now['gaps']):?><p><?=$t('Цитируют конкурента. Добавьте подтверждённый срок гарантии (24 месяца по демо-карточке) и повторите вопрос в тех же условиях.|Цитують конкурента. Додайте підтверджений строк гарантії (24 місяці за демо-карткою) та повторіть питання в тих самих умовах.|Competitor cited. Add the verified warranty (24 months in the demo record) and repeat under identical conditions.')?> <?=$e(implode(', ',$now['gaps']))?></p><?php endif?>
 </details>
 <?php endforeach?>
-<details><summary><?=$t('План повторной проверки|План повторної перевірки|Recheck plan')?> · DEMO</summary>
+<?php if($history===null):?><details><summary><?=$t('План повторной проверки|План повторної перевірки|Recheck plan')?> · DEMO</summary>
 <p><?=$t('Только расчёт расписания, без фоновых запусков. Один повтор при временном сбое. Бюджет|Лише розрахунок розкладу, без фонових запусків. Один повтор за тимчасового збою. Бюджет|Schedule preview only, no background jobs. One retry on transient failure. Budget')?> $0</p>
 <label><?=$t('Интервал в днях|Інтервал у днях|Interval in days')?><select id="geo-days"><option>7</option><option>14</option><option>28</option></select></label>
 <p id="geo-plan" role="status"></p>
-</details>
+</details><?php endif?>
 </section>
 <section class="discovery">
 <h2><?=$t('Переходы и роботы|Переходи та роботи|Referrals and bots')?> · DEMO</h2>

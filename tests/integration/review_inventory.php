@@ -24,7 +24,7 @@ try{
     foreach ($inventory['categories'] as $category) {
         $tables=array_merge($tables,array_keys($category['at_or_over_threshold']));
     }
-    if(count($tables)!==35||count(array_unique($tables))!==35)throw new RuntimeException('review coverage');
+    if(count($tables)!==36||count(array_unique($tables))!==36)throw new RuntimeException('review coverage');
     $network=static fn()=>ReviewInventory::count($db)['categories']['reports']['at_or_over_threshold']['network_analysis_runs'];
     $start=$network();
     $url='https://large.example/review';
@@ -45,7 +45,7 @@ try{
     $q=$db->prepare('SELECT COUNT(*) FROM data_deletion_events WHERE tenant_id=?');
     $q->execute([$f->tenant]);
     if((int)$q->fetchColumn()!==3)throw new RuntimeException('unexpected data change');
-    echo "PASS 35 storage tables, four groups, 180-day boundary and read-only replay\n";
+    echo "PASS 36 storage tables, four groups, 180-day boundary and read-only replay\n";
 }finally{
     $db->exec('SET timestamp=0');
     $db->prepare('DELETE FROM network_analysis_runs WHERE tenant_id=?')->execute([$f->tenant]);

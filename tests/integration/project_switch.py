@@ -82,7 +82,8 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 assert notice.inner_text().startswith({'ru':'Нет сети','ua':'Немає мережі','en':'Offline'}[lang])
                 assert page.url==saved and selector.input_value()==second and not page.locator('#audit-csv').is_visible()
                 page.context.set_offline(False)
-                page.wait_for_function('navigator.onLine && document.querySelector("#project-switch-status").textContent.includes("second.example")')
+                page.wait_for_function('navigator.onLine')
+                page.locator('#project-switch-status').filter(has_text='second.example').wait_for()
                 assert page.url==saved
                 cancel.press('Enter')
                 assert selector.evaluate('e=>e===document.activeElement') and selector.input_value()==str(first)

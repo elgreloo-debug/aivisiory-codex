@@ -14,8 +14,8 @@ $canary='DEMO_'.bin2hex(random_bytes(10));
 $created=false;
 try {
     $before=Review::inspect($db);
-    expectField(!$before['schema_review_required']&&$before['tables']===80&&$before['fields']===184,'schema baseline');
-    expectField(array_sum($before['matched_by_group'])===184&&$before['matched_by_group']['restricted']===10,'review labels');
+    expectField(!$before['schema_review_required']&&$before['tables']===81&&$before['fields']===187,'schema baseline');
+    expectField(array_sum($before['matched_by_group'])===187&&$before['matched_by_group']['restricted']===10,'review labels');
     $db->exec("CREATE TABLE `$table` (note VARCHAR(100), nested JSON, content BLOB) ENGINE=InnoDB");
     $created=true;
     $db->prepare("INSERT INTO `$table` VALUES(?, JSON_OBJECT('private',?), ?)")->execute([$canary,$canary,$canary]);
@@ -39,7 +39,7 @@ try {
     $db->exec("DROP TABLE `$table`");
     $created=false;
     expectField(Review::inspect($db)===$before,'recovery');
-    echo "PASS 80 tables, 184 fields, unscoped JSON, text, binary, type change, removal and recovery\n";
+    echo "PASS 81 tables, 187 fields, unscoped JSON, text, binary, type change, removal and recovery\n";
 } finally {
     if($created)$db->exec("DROP TABLE `$table`");
     $f->cleanup();

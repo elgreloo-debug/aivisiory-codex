@@ -84,9 +84,9 @@
     "src/Research/AdviceEvidence.php": "71ee062586daadd68d922a9fcc78641b43f410e29be2a28d169530f83038817f",
     "src/Research/GoogleSerp.php": "809872abd380a911b24ccff7a22a505b88d3fd300e81fb091c48f8e58820a79f",
     "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
-    "src/Research/Menu.php": "922aea3e2fa9f08f492988a8d0dea7659d4c2ad819bfd085c7b2f84903215b85",
+    "src/Research/Menu.php": "3dee8d3d73a42f1b29bd2b298ff4ef3f883dc2cede06e8f14fa5a935f1718e70",
     "src/Research/MonthlyDemand.php": "2f45d73af02f771e195dd6d9d0f1fb145ea4c7eba48f5ada42840ef406228fca",
-    "src/Research/Page.php": "c49f21fc05300795414ee3515518ec8f09f10791f98ea5a4f198628f19144e3a",
+    "src/Research/Page.php": "335acc133f970ba0b669afeb2eb5e29e3af702700c19a7f83aff2934d99f8cd2",
     "src/Research/ProjectAudit.php": "5d066767ad15726610ab47d6eb324ffb537b3b64d80c1c24da68d68bd8687f1b",
     "src/Research/Reports.php": "9a431eee3bd512835a62811a4a6dcce681f88ee1b61bbd3d8d1a01394d2eefef",
     "src/Research/Requests.php": "263b931ec3232a253a3d2a5cea732588732831b880a270ec39d2f9ede7082d66",
@@ -97,12 +97,12 @@
     "src/Platform/DataForSeoAdapter.php": "269538d3e874e8b4ba3d494abdca107a4decea0f626a6112f8bd12f5b5cab456",
     "src/AI/GroqIntegrationContract.php": "8a560a278bd0df8f37e8292ca266cb121bdf2e8582a492432b9fd777a5a0ab00",
     "config/research_services.json": "8f6a7bc59648a6a4a7016e2911f5ee69166623c65205a5394ac321963e82c131",
-    "public/assets/js/project-audit.js": "55e74c4e16a2a506cdac30a28f3d83d4da86ea3c5bee5a0d00a823e67ee1f743",
+    "public/assets/js/project-audit.js": "1d5647af562798eb235fc1db854b8cf23b490a8a7032f51c49ff65cd2a4e8372",
     "tests/browser_audit_quality.cjs": "6ca5a4a8894b7244d51f7f9e0732974b8adbbd6c409b1f5a8506a8d6e0d231f2",
     "tests/integration/research_csv.py": "870d46cd655bf3528e7b96fa78f255d78635349d348e0f2836a89eb49635c294",
-    "public/assets/js/research.js": "29e669114a3aab64165d3cd16c2c69ab54ffe00ebb71fbd6cc1987b8c2b454cc",
-    "public/assets/css/research.css": "dc708f77bcd40765ceabb2830dbbcfa4b81116071e0f812459c4c33bececc1bd",
-    "public/assets/css/project-audit.css": "52a94a19ad71b9bd9fe3d0d0b62a45f43a6d8959dbf621bf6075d59c61711e56",
+    "public/assets/js/research.js": "2849a2cc78abe10d96481a321b707d45aa8cb47eb6b1c3ccf4432961e8a2da9b",
+    "public/assets/css/research.css": "33e6864cb63fe184abd6f19e8205526d3d4833ba69a10fd43add68bb3147c3c4",
+    "public/assets/css/project-audit.css": "b46821cc22612f6443358835eea7dba5355d7a102727cf771d51a4cc0ab44405",
     "tests/browser_local_research.cjs": "a8eb0c1ef2909f6f6b997946a45cdd7682d936c02ea3525b68c804057082e1b9",
     "src/Research/SerpFeatures.php": "c3d3dc643dc14261b858ce3b2aa2409c6b630c9f0a3783051480fc65483bc05c",
     "src/Research/ContentSample.php": "0af6c59e1367fabd1c99b0bc58ea4073e5e77aea6e3dfba646fcb8c3ca288afa",
@@ -112,10 +112,10 @@
     "public/assets/css/analysis-workspace.css": "adaaa7ff1d5ec347734626017c02fe5c33bf5ead0715a55dc179b5fd70e9d3c6",
     "public/assets/css/approved-workspace-v813.css": "e77b0c0eeec651a75bd5faff0b92489d0f35a1dc7fa2f94ea3a63f607b95917a",
     "src/ServiceWorkbench/AttributedCount.php": "8d541caea5609675d09ed77fff7e55fb68b3f9f8130eacd05c2655d0076f6bd4",
-    "tests/integration/project_switch.py": "9b0bb97054c3d7eaabb534b95bbf3081feec95894cbd46847d8335987f44447c",
+    "tests/integration/project_switch.py": "7bed0e8b49d168ab6d9c67838ef11b3ad2b04aca50dc3d931d0170975bf9d8bd",
     "tests/integration/history_links.php": "5966a5bd7f695dd98ad4a6b6a411bc15b4e4eea2f2d5f32563d7a022b0242461",
     "tests/integration/customer_routes.py": "8c13c61c0441ac63718b5b62d09a9caac0a021d766486a2290e03ea0ad2dce48",
-    "public/analysis_workspace.php": "9e515834824de3435eea165dff3e875ad22cbc0d899b9eb3e7a928991516e251",
+    "public/analysis_workspace.php": "b6a5e8b99f30be9fac97d2b8417c8adab1a50b5d3b4bd36100127f90ab670ed0",
     "public/project_route.php": "1f82ef6b109da36c58d315a6ac43fd55a235a62b9700b3be642beb83bae0b2c1",
     "tests/integration/replay_research.py": "bb47603eed80cd66414b1b9aef3e71c1ebbd78a429b8e44fd9aababa19e2967b",
     "tests/research_evidence_mutations.py": "73bd05c4537a12cb176bbf05762a35ad18431f9729d13786ec19f77a9bebd03d",
@@ -123,7 +123,7 @@
     "tests/integration/customer_routes.php": "9c92a32c25b7cb776316a3f5c74746d6f4a5ff84c95b5ceccf920b449290906c",
     "config/routes.json": "23de519ce0040c374ea9a273772cbb00f3547acd3d610c8172bed1e3f87de64c",
     "public/assets/css/large-datasets.css": "3fa8832d59a5c1d80da45c6de083944d6a97873c75ffb3a41835ccf66faecac2",
-    "src/DataLifecycle/View.php": "2731dbd827ead99625701c27c7843a15a13817a72fd791c8c1b9ad19bc0c7892",
+    "src/DataLifecycle/View.php": "dd788e1d8fa07c381e33158c0cbac59a8a4997bf4533b9ec080b97dca2b5babd",
     "public/large_datasets.php": "0a9c76c133cf1830fa3ed90c6ffd28945eb02d0d4aa3e996ae6610b9d637e333",
     "tests/integration/catalog_saved.py": "e61c429e95680c3e96a6d3240e240c89bbf976e01900ce8893d05ee1e9246385",
     "tests/integration/catalog_saved.php": "3ca66cf65b5945797a7f56b5463e2035c2569b6590d66949d43f46beb89576f2",
@@ -140,11 +140,18 @@
     "tests/integration/catalog_revocation.py": "84c548f520ef580a9cf49143aaaaa95b7aba14521acfd4c217b48fa09acc4c60",
     "tests/research_insights.php": "a0a1724e354a4fe3eb863b88e6beb5c12bd50298e687cd188f3350eda49ca832",
     "src/Research/Insights.php": "a750cfbe562497b441b7eeceb4eb0fabe7641700e2c03cba5de9359c031d2bb5",
-    "src/Research/KeywordsView.php": "2a2ec8709d8092cc83ad6a49c5cc29d6c9c0079074e464f7b1c4de7d0f22ef44",
+    "src/Research/KeywordsView.php": "358ea2e2a42e80b4e8df8de45ac39eaf2b2ebc61ac9e44965575cf4988f7a158",
     "src/Research/Discovery.php": "a4212d587f17cdba79ef489fd0cccf8a10648448642f1914d2dbef4756250051",
-    "src/Research/GeoView.php": "2098b96c3a52e5fb1a1323948a020852ff78baf5224aacbd7e57f37b6bb32a1e",
+    "src/Research/GeoView.php": "fdaba1ef4bddb410aa1e1b9ee775ba614dadfc7b2388d9f6e2ab7dcebf58bdc0",
     "tests/research_discovery.php": "d234944d45053ae4e4ca8d0504884fb18d4a57ec9cd2e4f285e956980657c4a5",
-    "tests/browser_discovery.cjs": "924c24777e73d708f865c6a7f65d5385430b9aa2a84993dc716ffee6ea74c80d"
+    "tests/browser_discovery.cjs": "924c24777e73d708f865c6a7f65d5385430b9aa2a84993dc716ffee6ea74c80d",
+    "src/Research/History.php": "89e1a4cae4d225549d23207ce72cb5b97a2fc4a6653d376fa9331df84c44b8dd",
+    "src/Research/ResearchImport.php": "6412ddcde83f1cf986206028c650d6a2132251519b5d0aad5c1177322827ea5c",
+    "src/Research/HistoryView.php": "d5223881eb03e9ed1f627bf1554a9a7041d6be287410b1d7dc19df15b8258316",
+    "tests/integration/research_history.php": "afa177de9c93871bffbc5193e87ef8ef42f2f2cf0f829211bf1977179772c392",
+    "tests/integration/research_history_ui.py": "69d68c8c6f79220c14789b1f947b65e42e83af8d1bfe49a4379728695a4ca8af",
+    "sql/066_research_history.sql": "a5b201b01844a6e84a03afd57191979260c1909f2466ce4eb1c74205b449cd1b",
+    "scripts/research_geo.php": "aa9c2364a7dc4ce4ab036389795439d829f11ef1a9c6dc716195d17f047c0738"
   },
   "chat_scope": {
     "webkit": [
@@ -441,6 +448,41 @@
     "widths": [
       320,
       1280
+    ]
+  },
+  "private_history": {
+    "scope": "Local Chromium, isolated MySQL, synthetic sources. Prior WebKit and Firefox evidence belongs to earlier revisions.",
+    "history_ui": [
+      "research_history_ui",
+      "PASS history UI"
+    ],
+    "db": [
+      "PASS scoped history, imports, replay, GEO scheduling, isolation and revocation",
+      "PASS all eight personal tables, two accounts and two projects, intervening hold and neighbor isolation",
+      "PASS 36 storage tables, four groups, 180-day boundary and read-only replay",
+      "PASS 36 projected date columns, four groups, 144 threshold counts with replay",
+      "PASS 81 table dispositions, numeric table, indirect reference, JSON, CLI rejection and receipt replay",
+      "PASS 81 tables, 187 fields, unscoped JSON, text, binary, type change, removal and recovery"
+    ],
+    "csv_replay": [
+      "PASS audit CSV, JSON isolation, domain refusal and reset ru",
+      "PASS 4 scoped answers, 8 refusals and 5 unsaved filters ru",
+      "PASS selected query and evidence navigation ru",
+      "PASS 49 keyboard tables ru horizontal scroll 28",
+      "PASS 49 CSV exports ru",
+      "PASS 49 pending notices, undo and keyboard focus ru",
+      "PASS audit CSV, JSON isolation, domain refusal and reset ua",
+      "PASS 4 scoped answers, 8 refusals and 5 unsaved filters ua",
+      "PASS selected query and evidence navigation ua",
+      "PASS 49 keyboard tables ua horizontal scroll 28",
+      "PASS 49 CSV exports ua",
+      "PASS 49 pending notices, undo and keyboard focus ua",
+      "PASS audit CSV, JSON isolation, domain refusal and reset en",
+      "PASS 4 scoped answers, 8 refusals and 5 unsaved filters en",
+      "PASS selected query and evidence navigation en",
+      "PASS 49 keyboard tables en horizontal scroll 28",
+      "PASS 49 CSV exports en",
+      "PASS 49 pending notices, undo and keyboard focus en"
     ]
   }
 }
