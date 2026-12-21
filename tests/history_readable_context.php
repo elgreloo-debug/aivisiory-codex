@@ -38,7 +38,7 @@ foreach(['en'=>['Time zone','no','yes'],'ru'=>['Часовой пояс','нет
             foreach(['baseline','current'] as $side)$tokens[]=$sample[$side]['start'].'–'.$sample[$side]['end'];
             foreach($tokens as $token)
                 checkReadable(str_contains($flat,preg_replace('/\s+/u','',$token)),"missing $mode $lang $token");
-            foreach(['"sampled":','"start":','"timezone":','SUPPLIED_RANGE','"filters":'] as $key)
+            foreach(['"sampled":','"start":','"timezone":','SUPPLIED_RANGE','SUPPLIED_DATE_RANGE','"filters":'] as $key)
                 checkReadable(!str_contains($flat,$key),"raw metadata $mode $lang $key");
             $count++;
         }

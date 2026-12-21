@@ -39,7 +39,7 @@ final class ComparisonContextText {
         if(!is_array($period)||!isset($period['start'],$period['end']))return $this->value($period);
         $range=$this->value($period['start']).' – '.$this->value($period['end']);
         unset($period['start'],$period['end']);
-        if(($period['kind']??null)==='SUPPLIED_RANGE')unset($period['kind']);
+        if(in_array($period['kind']??null,['SUPPLIED_RANGE','SUPPLIED_DATE_RANGE'],true))unset($period['kind']);
         return $range.($period?' · '.$this->value($period):'');
     }
 
