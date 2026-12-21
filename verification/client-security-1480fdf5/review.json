@@ -1,0 +1,230 @@
+{
+  "criterion": "production:local",
+  "decision": "NO_GO",
+  "release_authorized": false,
+  "external_audit": false,
+  "revision": "1480fdf5616067287bfd604c8549e32ba71bd663",
+  "commands": [
+    "php -d session.save_path=<private-test-directory> tests/auth_contract.php",
+    "php -d session.save_path=<private-test-directory> tests/session_options.php",
+    "php -d session.save_path=<private-test-directory> tests/autonomous_csrf_session_v264.php",
+    "php -d session.save_path=<private-test-directory> tests/anonymous_session_cleanup_20261116.php",
+    "php -d session.save_path=<private-test-directory> tests/webroot_security_v56.php",
+    "php -d session.save_path=<private-test-directory> tests/local_security_v233.php",
+    "php -d session.save_path=<private-test-directory> tests/local_security_v242.php",
+    "php -d session.save_path=<private-test-directory> tests/local_contract_security_v236.php",
+    "php -d session.save_path=<private-test-directory> tests/test_safe_page_redirect_capture_v466.php",
+    "php -d session.save_path=<private-test-directory> tests/test_autonomous_security_finance_v438.php",
+    "php -d session.save_path=<private-test-directory> tests/test_wallet_adversarial_v418.php",
+    "php -d session.save_path=<private-test-directory> tests/wallet_settlement_v140.php",
+    "php -d session.save_path=<private-test-directory> tests/google_signin_v64.php",
+    "php -d session.save_path=<private-test-directory> tests/google_unlink_v66.php",
+    "php -d session.save_path=<private-test-directory> tests/ai_privacy_v102.php",
+    "php -d session.save_path=<private-test-directory> tests/production_preflight.php",
+    "php -d session.save_path=<private-test-directory> tests/test_security_regression_v383.php"
+  ],
+  "checks": {
+    "local_php": 17,
+    "pilot_security": 24,
+    "worker_stop": 70,
+    "release_refusals_and_controls": 11
+  },
+  "ci": {
+    "50672269580": {
+      "conclusion": "success",
+      "headSha": "dbe4bf6aff67bc3b7e5cc6f9d892c2ba66a85e72",
+      "name": "Customer path from registration to report recovery",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50672269580"
+    },
+    "50672272616": {
+      "conclusion": "success",
+      "headSha": "dbe4bf6aff67bc3b7e5cc6f9d892c2ba66a85e72",
+      "name": "Autonomous PHP contracts",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50672272616"
+    },
+    "50672061235": {
+      "conclusion": "success",
+      "headSha": "fc13fd588750dca846cd4fd40bcb8b72a551b1c8",
+      "name": "Local retention and access",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50672061235"
+    },
+    "50671508940": {
+      "conclusion": "success",
+      "headSha": "3aa17edae624dd272262e8a17ec9a461a47e31b4",
+      "name": "Local backup and recovery",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50671508940"
+    },
+    "50674936831": {
+      "conclusion": "success",
+      "headSha": "5e7b2bd1694f41c9e4be50bb172b4f81cfa5e180",
+      "name": "Autonomous PHP contracts",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50674936831"
+    },
+    "50674919383": {
+      "conclusion": "success",
+      "headSha": "5e7b2bd1694f41c9e4be50bb172b4f81cfa5e180",
+      "name": "Disposable container worker recovery (no external APIs)",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50674919383"
+    },
+    "50674908285": {
+      "conclusion": "success",
+      "headSha": "5e7b2bd1694f41c9e4be50bb172b4f81cfa5e180",
+      "name": "Customer path from registration to report recovery",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50674908285"
+    },
+    "50674904509": {
+      "conclusion": "success",
+      "headSha": "5e7b2bd1694f41c9e4be50bb172b4f81cfa5e180",
+      "name": "Service acceptance matrix",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50674904509"
+    },
+    "50680797606": {
+      "conclusion": "success",
+      "headSha": "49a0b9abfca330019ceec33b104f4c9bfd0bc506",
+      "name": "Autonomous PHP contracts",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50680797606"
+    },
+    "50680771606": {
+      "conclusion": "success",
+      "headSha": "49a0b9abfca330019ceec33b104f4c9bfd0bc506",
+      "name": "Local retention and access",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50680771606"
+    },
+    "50680767021": {
+      "conclusion": "success",
+      "headSha": "49a0b9abfca330019ceec33b104f4c9bfd0bc506",
+      "name": "Service acceptance matrix",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50680767021"
+    },
+    "50680762975": {
+      "conclusion": "success",
+      "headSha": "49a0b9abfca330019ceec33b104f4c9bfd0bc506",
+      "name": "Disposable container worker recovery (no external APIs)",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50680762975"
+    },
+    "50680759103": {
+      "conclusion": "success",
+      "headSha": "49a0b9abfca330019ceec33b104f4c9bfd0bc506",
+      "name": "Customer path from registration to report recovery",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50680759103"
+    },
+    "50685852081": {
+      "conclusion": "success",
+      "headSha": "45f1ab5c6bd8d845fdb37e24ab79849ea88995a7",
+      "name": "Local retention and access",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685852081"
+    },
+    "50685874421": {
+      "conclusion": "success",
+      "headSha": "45f1ab5c6bd8d845fdb37e24ab79849ea88995a7",
+      "name": "Customer path from registration to report recovery",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685874421"
+    },
+    "50685881593": {
+      "conclusion": "success",
+      "headSha": "45f1ab5c6bd8d845fdb37e24ab79849ea88995a7",
+      "name": "Service acceptance matrix",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685881593"
+    },
+    "50685889737": {
+      "conclusion": "success",
+      "headSha": "45f1ab5c6bd8d845fdb37e24ab79849ea88995a7",
+      "name": "Customer recovery and import contracts",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50685889737"
+    },
+    "50707405660": {
+      "conclusion": "success",
+      "headSha": "f49aaf3e17958f2be062f968f79ccafab1e31501",
+      "name": "Autonomous PHP contracts",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50707405660"
+    }
+  },
+  "sources": {
+    "tests/auth_contract.php": "fc45f0ddc91b55b31997d385f0f04187bc3e1fdc830d03d05e08f9b3ed58561d",
+    "tests/session_options.php": "1ccbbb6c1e7723fbda21f375fb75696dd977d4d53eea2d2e98037b6bf57a1442",
+    "tests/autonomous_csrf_session_v264.php": "4e086d5812356da52cb3e51d6b806ddb605f6c2305e301b8cb08797171e14ea6",
+    "tests/anonymous_session_cleanup_20261116.php": "bc0e326b48a0f4eaf029f80bb6f6c990684fb7b90ed6df7a16e02a3a74ed912c",
+    "tests/webroot_security_v56.php": "65a0770f8183f343fab7373f13aba8c162e3beb062e96ee6d157f14b77b7908b",
+    "tests/local_security_v233.php": "a5448dcd1d65260865fa9a224e9896686174590bd50e24b3a9c2217da2c06358",
+    "tests/local_security_v242.php": "96f34bd654c058ad5678f00ffbec4e819c2d003a5b22d8aeedf47c41d07b79dc",
+    "tests/local_contract_security_v236.php": "cc82cbad4328a474489d175e5abd76c29ba4a2fb7c7d71c733d94dbf04f2b394",
+    "tests/test_safe_page_redirect_capture_v466.php": "9cf58fbd0b4e7d305e1bb7ff13199f8452b04a0d430846917bc46ccecebb3a70",
+    "tests/test_autonomous_security_finance_v438.php": "3edf9b9bba3b19532c5e146a7312177f6d90840839d9d08589c23735b32c0b4f",
+    "tests/test_wallet_adversarial_v418.php": "9f4ca8dc2b2fc29d99d42e0ab8eee58d2df7ce916f64041b1e24188a3c5214da",
+    "tests/wallet_settlement_v140.php": "4a7f7aa07bfe65ee6e572ba69a89ecd49e2dd664fd8ae5d217924f4c0e5d58bd",
+    "tests/google_signin_v64.php": "df930120aecd1ae3a47637ce7504a6afb313fbc7c203753f243f48bba34c7263",
+    "tests/google_unlink_v66.php": "3f09af7f18018269bfa31d3e124cb6bb31847105904932582a4c7e1a7627a9d1",
+    "tests/ai_privacy_v102.php": "da66d628fcc30b159246d3776cb37d7577b42eb46bbecc1b74e8dab010ac12ce",
+    "tests/production_preflight.php": "d3de688676b7cc3bbd0420faed85523a66e5fb07f07b31002fdd6ed52d00da8f",
+    "tests/test_security_regression_v383.php": "235cf88c2b91a34b28887fc4c02bd614c46cfe0f0217b3d6fe642f7127a4e59c",
+    "tests/integration/pilot_security_review_20261116.php": "c3847a83732adb97f7e05361aa73c501e4cc118a8f4844da7765ec3472acfdbd",
+    "tests/integration/running_job_access_stop_20261117.php": "3ce5791c4d5042de52b17f8cdbc88d116a5dd4498cae1a130ff1a382c23bbe96",
+    "tests/integration/migration_recovery_v513.php": "0abc2a383faf471b90259de2613c85b1d764ce7226104440205ce5007115489e",
+    "tests/integration/serp_access.php": "3c8c9d09f06476d0a4d2ac5928a5503928727a44cbafc8f4605fa2edf4b10840",
+    "scripts/deployment_preflight_v278.php": "404517cbdd85908f2e962cdfc649f17a33ded95c02fd9fee8e2cda9f6b0ab784",
+    "tests/pilot_go_no_go_20261116.py": "add7d97345c2bff5d5c74e5c0b90e6ff339c661289d608264b4755e42e00be5f",
+    "src/Security.php": "6796cfb1d24f05f6bd34e036902d75b6a4f3c0a4f6968a7cd6fb8080fadc87b5",
+    "src/Research/GoogleSerp.php": "809872abd380a911b24ccff7a22a505b88d3fd300e81fb091c48f8e58820a79f",
+    "src/Platform/DataForSeoConnection.php": "44a57c9ff3029552dd7a1ca7596724b6879b36089849ace1d48e903525e529b3",
+    "docs/CLIENT_SECURITY_REVIEW_RU.md": "4a4a2bb10c0289f0df347c2c1c0dce6379790acd6ea022b82838b8c73b827b74",
+    "docs/RESTORE_RUNBOOK_2026_11_06_RU.md": "959e4d08e190cc25b46a4dd25c9a0c2daaee4364d7f66193e4c7f0b27022f5c8",
+    "docs/PRODUCTION_READINESS_ARTIFACTS_v523_RU.md": "c3261bd9daff8ddaa31874cc248ca4959f38e271ac7713d3381c109df156298a",
+    "src/LocalAnalysis/LocalReportStore.php": "ac5961824ba47afb0bee9e17b9a45ed16e162fb1d198a8bc75448a06dc701093",
+    "tests/integration/report_access_cycle.py": "34077092c661a7c6b1ba7f738a9f590505620f181f1383dfcd86e8cf197cec6d",
+    "src/PageSet/PageSetStore.php": "9cda16539081b8142774f7f40d785d853008362a5c52da163516c751923996c4",
+    "src/NetworkAnalysis/NetworkReportStore.php": "7e41cbcae8a1d551d1da2fb7e7fdef1407dad20cf7445965f11360ef06bb5cc6",
+    "tests/integration/export_scope.php": "8bf697e09c3a32689d3679dcf3fd7381248e47ac505e5fbce7d8a43d39f3f706",
+    "tests/integration/export_scope.py": "038652c7a6c74d6510903495686912be0fe1e7de56430375526742b272bae612",
+    "tests/integration/disposable_http.py": "876e6a388898606fd1f26c67241e0783e4dbcee86afe7ba6f34c9f56bf00c5e0",
+    "src/Research/SandboxFeed.php": "c1842e9d96964a451909cef72df3247852345be6b70f6934c3d045d057fd5e8f",
+    "tests/research_sandbox.php": "3a60a3d67dcc85b0fd98271b73ce14bddbbbf6d86cab6aa8ae97eba9998e49d5",
+    "tests/dataforseo_connection.php": "047b0baacdb3c636cd3a3884f183954d06c5c375008ad525a3f1f50b08ed753a"
+  },
+  "scope_note": "Local-only recheck of summary coverage after collector change. 17 security suites and 24 pilot controls passed. Retained CI evidence relates to earlier revisions only. No production, external service or credential use.",
+  "previous_review": "verification/client-security-f49aaf3e/review.json",
+  "offline_contracts": {
+    "results": [
+      "PASS 13369 checks, 49 demo services, 39 existing operations, 3 languages, zero live requests",
+      "PASS 216 query contexts and 147 filter forms, no transport",
+      "PASS city volume, country CPC, reviews, reorder and missing data guards",
+      "PASS 37 services, 10 sandbox plans and response shapes, status, cost and envelope guards",
+      "PASS 10 invalid metric types, 37 service summaries and malformed snapshot isolation",
+      "PASS monthly calendar, gaps, null, zero and 22 invalid Ads/Labs rows",
+      "PASS 10 sandbox routes, 11 offline exchanges, review identity and 6 invalid jobs",
+      "PASS foreign row schemas rejected on all 10 routes",
+      "PASS Ads and Labs coverage, four three-state link flags, localized display, legacy and malformed summaries",
+      "PASS DataForSEO routes, billing isolation and response checks",
+      "PASS scoped SERP, 14 invalid fixtures, empty and pending",
+      "PASS 36 localized advice contracts, evidence links and 504 rejected selections and envelopes, no model calls",
+      "Groq contract v134 passed",
+      "v146 contract hardening: 9 unsafe mutations rejected"
+    ],
+    "mysql": [
+      "{\"status\":\"PASS\",\"checks\":24,\"scope\":\"Selected daily-count pilot Store\\/JobBridge\\/view\\/PDF\\/ACL\\/revocation\\/legalhold threats;not whole-app\\/provider\\/manual security certification\",\"provider_calls\":0,\"customer_charges\":0}",
+      "PASS SERP attribution, localization, indirect domains, query and cost guards",
+      "PASS scoped SERP history, replay and revocation during collection",
+      "PASS two wallet statements, owner/operator/auditor, gross, credit, net, replay, reserve, cap and one-cent drift",
+      "PASS 209 tickets and 209 audit rows, two sessions, status, time, deletion, forward and reverse links",
+      "PASS wallet navigation with two connections, both orders, operations and audit"
+    ],
+    "security_tests": [
+      "auth_contract",
+      "session_options",
+      "autonomous_csrf_session_v264",
+      "anonymous_session_cleanup_20261116",
+      "webroot_security_v56",
+      "local_security_v233",
+      "local_security_v242",
+      "local_contract_security_v236",
+      "test_safe_page_redirect_capture_v466",
+      "test_autonomous_security_finance_v438",
+      "test_wallet_adversarial_v418",
+      "wallet_settlement_v140",
+      "google_signin_v64",
+      "google_unlink_v66",
+      "ai_privacy_v102",
+      "production_preflight",
+      "test_security_regression_v383"
+    ]
+  }
+}

@@ -231,7 +231,7 @@
     "production:local": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL_REVIEW",
-      "evidence": "verification/client-security-f49aaf3e/review.json",
+      "evidence": "verification/client-security-1480fdf5/review.json",
       "next_action": "Перед допуском проверить реальный хостинг, ключи, внешние предупреждения и согласовать правила. NO-GO."
     },
     "backup:recovery": {
