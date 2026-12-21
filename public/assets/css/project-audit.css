@@ -53,3 +53,25 @@ main:has(#project-jump) :is([id],a,summary,button,input,select,textarea){scroll-
 #report-content .priority-picker{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.8rem 0}
 #report-content .priority-picker select{max-width:100%;width:auto;min-height:44px}
 #report-content .recommendation[hidden]{display:none}
+
+#project-audit .audit-overview{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;margin:1rem 0;padding:.75rem 1rem;border-radius:12px;background:#f0f1fa;color:#414664}
+#project-audit .audit-overview[data-state=attention]{background:#fff5e7;color:#78420a}
+#project-audit .audit-overview[data-state=checked]{background:#eaf9f3;color:#115c47}
+#audit-coverage{margin:0;flex:1 1 18rem;font-weight:600;font-size:.94rem}
+#project-audit .audit-overview button{background:white;color:inherit;border:1px solid currentColor;margin:0;padding:.55rem .9rem;min-height:44px;border-radius:.65rem;font-weight:600}
+#project-audit .audit-axis{display:flex;justify-content:space-between;font-size:.8rem;color:#555874;font-variant-numeric:tabular-nums;padding:.35rem 0}
+#project-audit .audit-bars{height:82px;gap:clamp(2px,.65vw,10px);background:linear-gradient(transparent 62%,#f5f5ff);border-bottom:1px solid #dbdcef}
+#project-audit .audit-bars i{background:linear-gradient(120deg,#7651df,#6546c6)}
+#project-audit .audit-bars span{font-variant-numeric:tabular-nums;min-width:0}
+#project-audit .audit-bars span:last-child{font-weight:700;color:#125e52}
+#project-audit .audit-bars span:last-child i{background:#168574}
+#project-audit dl{background:none;gap:.55rem;overflow:visible}
+#project-audit dl div{border-radius:.7rem;border:1px solid #e7e8f6;background:#f8f9ff;display:flex;flex-direction:column;justify-content:space-between}
+#project-audit #audit-months summary{min-height:44px;padding:.65rem 0}
+#project-audit [data-issue]{border:1px solid #e5e5f4;border-radius:.7rem;scroll-margin-top:5rem}
+#project-audit [data-issue] summary{border-radius:.7rem;background:#f7f6ff}
+#project-audit [data-issue] p{padding:0 1rem;max-width:80ch;line-height:1.6}
+@media(max-width:420px){
+ #project-audit .audit-bars span{font-size:.72rem}
+ #project-audit .audit-overview button{width:100%}
+}

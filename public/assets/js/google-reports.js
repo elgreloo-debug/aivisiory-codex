@@ -122,6 +122,7 @@
   el('scope').textContent=url||'';
   el('direct-url').value=url||homepage();
   rememberTarget();
+  showInsights();
   for(const s of sources) s.refresh();
  };
  const within=(host,base)=>host===base||host.endsWith('.'+base);
@@ -339,7 +340,96 @@
  const info=add(panel,'p');
  info.setAttribute('role','status');
  const rowsBySource={};
- const filter=add(panel,'input');
+ // Evaluate each source separately. Their date ranges and coverage can differ.
+ const insights=document.createElement('section');
+ insights.id='page-insights';
+ insights.className='panel';
+ el('saved-pages').after(insights);
+ const back=button(el('saved-pages'),tr('Back to project report','К отчёту проекта','До звіту проєкту'),()=>{
+  page.value='0';
+  page.onchange();
+  (insights.hidden?page:insights.querySelector('h2')).focus();
+ });
+ const rules=[
+  {id:'no-clicks',source:'gsc',metric:1,
+   match:v=>v[1]>=100&&v[0]===0,
+   title:tr('Impressions without clicks','Показы без кликов','Покази без кліків'),
+   hint:tr('At least 100 impressions and no clicks. Compare the top queries with the page title.',
+    'От 100 показов и ни одного клика. Сравните заголовок страницы с частыми запросами.',
+    'Від 100 показів і жодного кліку. Порівняйте заголовок сторінки з частими запитами.')},
+  {id:'near-top',source:'gsc',metric:1,
+   match:v=>v[1]>=100&&v[3]>10&&v[3]<=20,
+   title:tr('Close to the top 10','Рядом с топ-10','Поруч із топ-10'),
+   hint:tr('At least 100 impressions, average position above 10 and up to 20. Check for relevant internal links.',
+    'От 100 показов, средняя позиция за пределами первой десятки, до 20 включительно. Проверьте ссылки с близких по теме страниц.',
+    'Від 100 показів, середня позиція понад 10 і до 20. Перевірте посилання з тематичних сторінок.')},
+  {id:'events',source:'ga4',metric:0,
+   match:v=>Number(v[0])>=100&&v.length===10&&Number(v[8])===0,
+   title:tr('No key events','Нет ключевых событий','Немає ключових подій'),
+   hint:tr('At least 100 sessions and no key events on the page. If an action is expected here, check GA4 tracking.',
+    'От 100 сеансов без ключевых событий на странице. Если здесь ожидается действие, проверьте его отслеживание в GA4.',
+    'Від 100 сеансів без ключових подій на сторінці. Якщо тут очікується дія, перевірте її відстеження в GA4.')}
+ ];
+ const controls=add(panel,'div','','page-controls');
+ const segment=add(controls,'select');
+ const all=tr('All loaded pages','Все загруженные страницы','Усі завантажені сторінки');
+ segment.setAttribute('aria-label',tr('Page group','Группа страниц','Група сторінок'));
+ segment.add(new Option(all,''));
+ segment.onchange=()=>{offset=0;applyFilter();};
+ const filter=add(controls,'input');
+ function showInsights(){
+  back.hidden=targetId==='0';
+  insights.replaceChildren();
+  insights.hidden=true;
+  for(const jump of document.querySelectorAll('.sources .jump-insights')) jump.hidden=true;
+  const previous=segment.value;
+  segment.options.length=1;
+  for(const rule of rules){
+   rule.rows=[];
+   const state=rowsBySource[rule.source];
+   if(!state||state.failed||state.loading) continue;
+   const matches=rule.rows=indexed.filter(row=>matchesRule(row,rule));
+   matches.sort((a,b)=>Number(b.pair[1][rule.source][rule.metric])-Number(a.pair[1][rule.source][rule.metric]));
+   if(!matches.length) continue;
+   const label=rule.title+' · '+matches.length;
+   segment.add(new Option(label,rule.id));
+   if(targetId!=='0') continue;
+   if(insights.hidden){
+    insights.hidden=false;
+    add(insights,'h2',tr('Where to start','С чего начать','З чого почати')).tabIndex=-1;
+    add(insights,'p',tr('Based on loaded pages. A page can appear in several groups.',
+     'По загруженным страницам. Один URL может попасть в несколько групп.',
+     'За завантаженими сторінками. Одна URL-адреса може бути в кількох групах.'));
+    add(insights,'div','','insight-grid');
+   }
+   el(rule.source).querySelector('.jump-insights').hidden=false;
+   const card=add(insights.lastChild,'article','',rule.id);
+   add(card,'small',[state.label,state.more?tr('Partial','Часть страниц','Частина сторінок'):'',qualityNote(state.signals)].filter(Boolean).join(' · '));
+   add(card,'h3',label);
+   add(card,'p',rule.hint);
+   const [raw,m]=matches[0].pair;
+   const value=rule.source==='ga4'?tr('Sessions','Сеансы','Сеанси')+' · '+metricFormat.format(m.ga4[0]):
+    tr('Impressions','Показы','Покази')+' · '+metricFormat.format(m.gsc[1])+'  /  '+tr('Position ','Позиция ','Позиція ')+metricFormat.format(m.gsc[3]);
+   add(card,'strong',value);
+   button(card,raw.slice(homepage().length-1),()=>drill(raw),'secondary insight-url').title=raw;
+   button(card,tr('View group','Показать группу','Показати групу')+' →',()=>{
+    segment.value=rule.id;
+    filter.value='';
+    segment.onchange();
+    segment.focus();
+    panel.scrollIntoView({block:'start'});
+   }).setAttribute('aria-label',tr('View group','Показать группу','Показати групу')+' · '+rule.title);
+  }
+  segment.value=previous;
+  if(segment.selectedIndex<0) segment.selectedIndex=0;
+  if(segment.value!==previous) offset=0;
+  segment.hidden=segment.options.length===1;
+ }
+ function matchesRule(row,rule){
+  const values=row.pair[1][rule.source];
+  return values&&rule.match(values);
+ }
+
  filter.type='search';
  filter.placeholder=tr('Filter loaded pages','Поиск по загруженным страницам','Пошук серед завантажених сторінок');
  filter.setAttribute('aria-label',filter.placeholder);
@@ -374,6 +464,8 @@
   if(!existing) page.add(new Option(raw,'live'));
   page.value=existing?.value||'live';
   page.onchange();
+  el('scope').tabIndex=-1;
+  el('scope').focus({preventScroll:true});
   el('scope').scrollIntoView({block:'start'});
  }
  async function savePage(raw,b) {
@@ -401,12 +493,14 @@
    }
   }
   indexed=Array.from(merged,([raw,metrics])=>({search:raw.toLowerCase(),pair:[raw,metrics]}));
+  showInsights();
   applyFilter();
  }
  function applyFilter() {
   const needle=filter.value.toLowerCase();
   entries=[];
-  for(const row of indexed) if(!needle||row.search.includes(needle)) entries.push(row.pair);
+  const rule=rules.find(r=>r.id===segment.value);
+  for(const row of rule?rule.rows:indexed) if(!needle||row.search.includes(needle)) entries.push(row.pair);
   renderTable();
  }
  function renderTable() {
@@ -414,6 +508,7 @@
   const states=Object.values(rowsBySource);
   info.textContent=states.length?states.map(s=>[s.label,s.message,qualityNote(s.signals)].filter(Boolean).join(' · ')).join('   |   '):
     tr('Connect a source and select a property above.','Подключите источник и выберите ресурс выше.','Підключіть джерело та виберіть ресурс вище.');
+  controls.hidden=!indexed.length;
   filter.hidden=!indexed.length;
   wrap.hidden=!entries.length;
   if(entries.length) {
@@ -423,7 +518,7 @@
    offset=Math.min(offset,Math.floor((entries.length-1)/chunk)*chunk);
    for(const [raw,m] of entries.slice(offset,offset+chunk)) {
     const row=add(body,'tr');
-    button(add(row,'td'),raw,()=>drill(raw),'page-link');
+    button(add(row,'td'),raw,()=>drill(raw),'secondary page-link');
     for(const v of [...(m.gsc||Array(4)),...(m.ga4?.slice(0,2)||Array(2))]) add(row,'td',v==null?'—':metricFormat.format(v));
     const cell=add(row,'td');
     if(savedPages.has(raw)) cell.textContent=tr('Saved','Сохранено','Збережено');
@@ -445,7 +540,7 @@
    if(offset+chunk<entries.length) pageButton(footer,true,()=>move(chunk));
   } else if(indexed.length) add(footer,'span',tr('No matches','Совпадений нет','Збігів немає'));
   if(entries.length) protectedExport(footer,tr('Export pages','Скачать страницы','Завантажити сторінки')+' · JSON','0',()=>exportJson('pages',{
-   domain:cfg.host,filtered:!!filter.value,sources:states.map(s=>({period:s.label,metrics:s.metrics,
+   domain:cfg.host,filtered:!!(filter.value||segment.value),group:segment.value,sources:states.map(s=>({period:s.label,metrics:s.metrics,
     quality:s.signals,more:!!s.more,loading:s.loading,failed:s.failed})),pages:Object.fromEntries(entries)
   }));
   for(const s of states) if(s.more) button(footer,tr('Load more ','Загрузить ещё ','Завантажити ще ')+s.label,s.more);
@@ -657,6 +752,11 @@
   streamNote.setAttribute('role','status');
   const status=add(root,'div');
   status.setAttribute('role','status');
+  const jump=button(root,tr('Review suggested pages','Какие страницы проверить','Які сторінки перевірити')+' ↑',()=>{
+   insights.querySelector('h2').focus();
+   insights.scrollIntoView({block:'start'});
+  },'secondary jump-insights');
+  jump.hidden=true;
   const output=add(root,'div');
   const periods=add(root,'div','','line');
   for(const n of periodsAvailable) button(periods,duration(ga,n),()=>{days=n;refresh(true);});

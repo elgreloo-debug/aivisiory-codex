@@ -178,9 +178,13 @@
       months.id='audit-months';
       add(months,'summary',t('DA по месяцам','DA за місяцями','DA by month'));
       const dates=add(months,'ol');
+      const axis=add(content,'div');
+      axis.className='audit-axis';
+      axis.setAttribute('aria-hidden','true');
       const start=new Date(d.date);
       d.da.forEach((v,i)=>{
         const month=new Date(Date.UTC(start.getUTCFullYear(),start.getUTCMonth()-12+i,1)).toISOString().slice(0,7);
+        if(i%6===0) add(axis,'span',month);
         const el=add(bars,'span',n(v));
         el.title=month+' · DA '+n(v);
         add(dates,'li',el.title);
@@ -318,8 +322,21 @@
       :issues.length?t('Обнаружено проблем','Виявлено проблем','Issues found')+' · '+issues.length
       :t('В доступных измерениях проблем не выявлено.','У доступних вимірюваннях проблем не виявлено.','No issues in available measurements.');
     const summary=coverage+' · '+verdict+(missing.length?' '+t('Нет данных по','Немає даних щодо','Missing')+' '+missing.join(', '):'');
-    add(content,'p',summary).id='audit-coverage';
+    const overview=document.createElement('div');
+    overview.className='audit-overview';
+    overview.dataset.state=issues.length?'attention':missing.length?'partial':'checked';
+    add(overview,'p',summary).id='audit-coverage';
+    content.prepend(overview);
     if(issues.length){
+      const jump=add(overview,'button',t('К исправлениям','До виправлень','Review fixes')+' ↓');
+      jump.type='button';
+      jump.className='secondary';
+      jump.onclick=()=>{
+        const first=content.querySelector('details[data-issue]');
+        first.open=true;
+        first.querySelector('summary').focus({preventScroll:true});
+        first.scrollIntoView({block:'start'});
+      };
       add(content,'h3',t('Как исправить','Як виправити','How to fix'));
       for(const {key,title,lines} of issues){
         const group=add(content,'details');

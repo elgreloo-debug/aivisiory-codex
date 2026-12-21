@@ -40,3 +40,50 @@ h1,#scope{overflow-wrap:anywhere}
 #merchant table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
 #merchant th,#merchant td{padding:.7rem;border-bottom:1px solid #dae5ef}
 #merchant th{position:sticky;top:0;background:#f3f8fe}
+
+/* Keep project scope and page-level actions visually distinct. */
+#intro,#count,#google-pages p,#page-insights p{color:#505573}
+#saved-pages .line{align-items:end;gap:.75rem}
+#saved-pages :is(input,select){margin:.4rem 0 0;display:block;width:100%;min-width:0}
+#saved-pages #count{align-self:center;font-size:.9rem}
+#saved-pages button:disabled{color:#59627b;background:#f4f5fa;border-color:#dfe2ee;opacity:1}
+#saved-pages #scope:not(:empty){padding:.7rem 1rem;border-radius:10px;background:#f1efff;color:#392590}
+#saved-pages #scope:empty{margin:0}
+#saved-pages [hidden],#page-insights[hidden]{display:none}
+#page-insights h2,.sources h2,#merchant h2,#google-pages h2{margin-top:0}
+#page-insights h2{margin-bottom:.35rem}
+#page-insights h2+p{margin:0 0 1rem;font-size:.94rem}
+.insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.9rem}
+.insight-grid article{--accent:#6041bd;--wash:#f4f1ff;display:flex;flex-direction:column;align-items:start;border:1px solid #e5e4f1;border-radius:14px;background:linear-gradient(var(--wash),#fff 80%);padding:1rem;overflow-wrap:anywhere;min-width:0}
+.insight-grid .no-clicks{--accent:#94530c;--wash:#fff6e8}
+.insight-grid .events{--accent:#086661;--wash:#e9faf6}
+.insight-grid small{font-size:.84rem;font-weight:600;color:var(--accent)}
+.insight-grid h3{margin:.55rem 0 0;font-size:1.1rem}
+.insight-grid p{margin:.5rem 0 1rem;font-size:.95rem}
+.insight-grid strong{margin-top:auto;font-size:.92rem;font-variant-numeric:tabular-nums}
+#page-insights button{color:var(--accent);border-color:#d8d9e9;white-space:normal;max-width:100%;font-weight:600}
+#page-insights .insight-url,#google-pages .page-link{min-height:44px;background:transparent;border:0;text-align:left;color:#4530a6;padding:.4rem 0;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;white-space:normal}
+#page-insights .insight-url{margin-bottom:.5rem}
+#google-pages .page-controls{display:flex;flex-wrap:wrap;gap:.75rem}
+#google-pages .page-controls[hidden]{display:none}
+#google-pages :is(input,select){min-width:0;flex:1 1 15rem;margin:0}
+#google-pages tbody tr:is(:hover,:focus-within){background:#f5f5fe}
+#google-pages td:last-child button{font-size:.9rem}
+.sources dl div{background:#f4f3ff}
+.sources dd{color:#40319a;font-variant-numeric:tabular-nums}
+#gsc dl div{background:#eef9f6}
+#gsc dd{color:#145f55}
+@media(max-width:600px){
+ #saved-pages form button{width:100%}
+ #saved-pages #count{flex:1 1 5rem;text-align:center}
+ #saved-pages .line{gap:.45rem}
+ #saved-pages label{flex-basis:100%}
+ .sources dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .sources dl div{padding:10px;font-size:.88rem}
+ .sources dd{font-size:1.12rem}
+}
+.sources{align-items:start}
+.sources:has(dl):not(:has(#ga4 dl):has(#gsc dl)){grid-template-columns:1fr}
+@media(min-width:900px){
+ .sources:has(dl):not(:has(#ga4 dl):has(#gsc dl)) dl{grid-template-columns:repeat(4,minmax(0,1fr))}
+}

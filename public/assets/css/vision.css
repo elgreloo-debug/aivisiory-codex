@@ -160,3 +160,20 @@ body.analysis-client main #audit-csv{background:var(--v-action);color:#fff}
 .v-scores .v-card b{display:flex;align-items:center;gap:8px;font-size:14px}
 .v-scores .v-card b:before{content:"";width:12px;height:12px;background:var(--tone);border-radius:50%;flex:none}
 @media(max-width:44rem){.client-dashboard .summary .metric .v-spark{height:20px}}
+
+/* First visit and history cards share the same alignment at large text sizes. */
+.client-dashboard .summary .metric :is(strong,.v-rate){font-variant-numeric:tabular-nums;text-align:left;align-self:start}
+.client-dashboard .summary .metric small{line-height:1.4;color:#505374}
+.client-dashboard .summary .metric span{line-height:1.35}
+.client-dashboard .v-start{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:1rem 0;background:linear-gradient(115deg,#fff,#f3f1ff)}
+.client-dashboard .v-start div{flex:1 1 25rem}
+.client-dashboard .v-start h2{font-size:1.12rem;margin:0 0 .4rem}
+.client-dashboard .v-start p{margin:0;color:#4d506e;font-size:.95rem;line-height:1.55;max-width:75ch}
+.client-dashboard .v-start a{display:inline-flex;min-height:44px;align-items:center;padding:.55rem .9rem;border-radius:10px;font-weight:600;background:white;border:1px solid #c6bbef;text-decoration:none}
+.client-dashboard .v-start a:hover{background:#efebff;text-decoration:underline}
+@media(max-width:44rem){
+ .client-dashboard .summary .metric span{display:grid;grid-template-columns:1fr;align-content:start}
+ .client-dashboard .summary .metric strong{width:auto}
+ .client-dashboard .summary .metric small{margin-top:auto}
+ .client-dashboard .v-start a{width:100%;justify-content:center}
+}

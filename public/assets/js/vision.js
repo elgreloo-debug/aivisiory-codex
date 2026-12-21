@@ -285,6 +285,18 @@ if(summary){
     }
     lists.append(latest,priority);
     summary.after(scope,pair,lists);
+  }else if(project&&q('.go-audit')&&!q('#recent-reports .report-reset')){
+    const guide=node('section','v-card v-start');
+    const copy=node('div');
+    copy.append(node('h2','',t('Какие страницы проверить первыми?','Які сторінки перевірити першими?','Which pages should you check first?')),
+      node('p','',t('Выберите сайт в Search Console, чтобы найти показы без кликов. В GA4 проверьте, где есть трафик без ключевых событий.',
+        'Виберіть сайт у Search Console, щоб знайти покази без кліків. У GA4 перевірте, де є трафік без ключових подій.',
+        'Select a site in Search Console to find impressions without clicks. Check GA4 for pages with traffic but no key events.')));
+    const target=new URL(q('.go-audit').href);
+    target.searchParams.set('google','1');
+    target.hash='ga4';
+    guide.append(copy,link(t('Открыть отчёты Google','Відкрити звіти Google','Open Google reports')+' →',target.href));
+    summary.after(guide);
   }
 }
 const report=q('#report-content');

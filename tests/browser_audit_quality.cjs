@@ -80,6 +80,9 @@ const assert=require('node:assert/strict');
    await upload({broken:1,lcp:2.51,inp:201,cls:.101});
    await coverage('4/4');
    assert.deepEqual(await advice.evaluateAll(items=>items.map(item=>item.dataset.issue)),['HTTP','LCP','INP','CLS']);
+   await p.locator(".audit-overview button").press("Enter");
+   assert(await advice.first().evaluate(d=>d.open&&document.activeElement===d.querySelector("summary")));
+   await advice.first().locator("summary").press("Enter");
    for(const group of await advice.all()){
     const toggle=group.locator('summary');
     assert((await toggle.boundingBox()).height>=44);
@@ -118,6 +121,7 @@ const assert=require('node:assert/strict');
    assert.deepEqual([dates[0],dates[1],dates[12]],['2025-01 · DA 0','2025-02 · DA —','2026-01 · DA 100']);
    assert(await months.locator('li').last().isVisible());
    assert.equal(await p.locator('.audit-bars').getAttribute('aria-hidden'),'true');
+   assert.deepEqual(await p.locator('.audit-axis span').allTextContents(),['2025-01','2025-07','2026-01']);
    assert.equal(await p.evaluate(()=>window.rows.filter(row=>row[0]==='Domain Authority').length),13);
    await upload({broken:0,cls:0.1,lcp:2.5,inp:200});
    assert.equal(await p.locator('#audit-content strong').count(),0);

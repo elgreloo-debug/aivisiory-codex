@@ -77,8 +77,17 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
     json={rows:[host,'www.'+host,host+'.evil.test','sub.'+host].map(domain=>ga?
      {dimensionValues:[{value:domain},{value:'/found?ref=a'}],metricValues:metrics}:
      {keys:['https://'+domain+'/found?ref=a'],clicks:8,impressions:80,ctr:0.1,position:4})};
+    if(host==='two.test'&&!ga) Object.assign(json.rows[1],{clicks:0,impressions:3000,ctr:0,position:12});
     if(host==='two.test')for(let i=0;i<25;i++){
      const path='/sample-'+i;
+     if(i<4){
+      const impressions=[99,100,200,101][i];
+      const clicks=i===3?1:0;
+      json.rows.push(ga?{dimensionValues:[{value:host},{value:path}],
+       metricValues:metrics.map((m,j)=>j===0?{value:i===0?'100':'99'}:j===8?{value:'0'}:m)}:
+       {keys:['https://'+host+path],clicks,impressions,ctr:clicks/impressions,position:[11,10,20,20.01][i]});
+      continue;
+     }
      json.rows.push(ga?{dimensionValues:[{value:host},{value:path}],metricValues:metrics}:
       {keys:['https://'+host+path],clicks:1,impressions:10,ctr:0.1,position:4});
     }
@@ -116,6 +125,12 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
   if(mode==='bad-envelope'&&!req.postDataJSON().dimensions)json={error:{code:429}};
   await r.fulfill({status,json,headers:{'Access-Control-Allow-Origin':'*'}});
  });
+ await p.goto(base+'/aivisiory/dashboard?lang=ru&project_id='+fixture.first);
+ await p.locator('.v-start a').click();
+ await p.locator('#target option').nth(1).waitFor({state:'attached'});
+ assert.equal(new URL(p.url()).searchParams.get('project_id'),String(fixture.first));
+ assert.equal(await p.locator('#heading').innerText(),'one.test');
+ assert(await p.locator('#page-insights').isHidden());
  await require('./merchant_reports.cjs')(p,first,second,fixture.first);
  await p.clock.setFixedTime(new Date('2026-07-01T04:00:00Z'));
  for(const lang of ['ru','uk','en']){
@@ -336,6 +351,28 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  assert.equal(await p.locator('#gsc p').innerText(),'');
  await pick('ga4','properties/1');await pick('gsc','sc-domain:two.test');
  assert(calls.findLast(c=>c.ga).path.includes('properties/1:runReport'));
+ const insights=p.locator('#page-insights');
+ await insights.locator('article').nth(2).waitFor();
+ await p.locator('#gsc .jump-insights').press('Enter');
+ assert(await insights.locator('h2').evaluate(h=>h===document.activeElement));
+ assert.equal(await insights.locator('.events .insight-url').innerText(),'/sample-0');
+ assert.equal(await insights.locator('.no-clicks .insight-url').innerText(),'/sample-2');
+ await insights.locator('.near-top button:last-child').click();
+ const segment=p.locator('#google-pages select');
+ assert.equal(await segment.inputValue(),'near-top');
+ assert.equal(await p.locator('#google-pages tbody tr').count(),1);
+ await segment.selectOption('no-clicks');
+ const subset=await downloadReport(p.locator('#google-pages').getByText(/JSON/));
+ assert.equal(subset.group,'no-clicks');
+ assert.deepEqual(Object.keys(subset.pages),['https://two.test/sample-2','https://two.test/sample-1']);
+ await segment.selectOption('');
+ await insights.locator('.events .insight-url').click();
+ await p.locator('#ga4 dl').waitFor();
+ assert.equal(await p.inputValue('#direct-url'),'https://two.test/sample-0');
+ assert(await insights.isHidden());
+ await p.getByRole('button',{name:'К отчёту проекта'}).click();
+ await insights.locator('h2').waitFor();
+ assert.equal(await p.inputValue('#target'),'0');
  await p.selectOption('#target',String(fixture.foreign));
  await p.locator('#ga4 dl').waitFor();await p.locator('#gsc dl').waitFor();
  assert.equal(calls.findLast(c=>c.ga).body.dimensionFilter.andGroup.expressions[0].filter.stringFilter.value,'two.test');
