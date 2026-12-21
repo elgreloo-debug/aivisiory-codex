@@ -115,7 +115,7 @@
     "tests/integration/project_switch.py": "7bed0e8b49d168ab6d9c67838ef11b3ad2b04aca50dc3d931d0170975bf9d8bd",
     "tests/integration/history_links.php": "5966a5bd7f695dd98ad4a6b6a411bc15b4e4eea2f2d5f32563d7a022b0242461",
     "tests/integration/customer_routes.py": "8c13c61c0441ac63718b5b62d09a9caac0a021d766486a2290e03ea0ad2dce48",
-    "public/analysis_workspace.php": "d322c8473dd0f716061a17520908258e78b65bd2ca4e00e1d6dc546aa79cea0a",
+    "public/analysis_workspace.php": "b1a5c2c61bfb4fb40fdd83f445081c8f3dacdde29ca05ba2ab3d2347f4049a6d",
     "public/project_route.php": "1f82ef6b109da36c58d315a6ac43fd55a235a62b9700b3be642beb83bae0b2c1",
     "tests/integration/replay_research.py": "bb47603eed80cd66414b1b9aef3e71c1ebbd78a429b8e44fd9aababa19e2967b",
     "tests/research_evidence_mutations.py": "73bd05c4537a12cb176bbf05762a35ad18431f9729d13786ec19f77a9bebd03d",
@@ -149,18 +149,22 @@
     "src/Research/ResearchImport.php": "95a90ad4d16cb331cbe37830ea3d1d11ade7bbbbbc7c5fb99424d6da78e43706",
     "src/Research/HistoryView.php": "d5223881eb03e9ed1f627bf1554a9a7041d6be287410b1d7dc19df15b8258316",
     "tests/integration/research_history.php": "9d7c7db8e143fc7ae27977da46d0647d593124bb4636d50460c5045996b1e231",
-    "tests/integration/research_history_ui.py": "9776c9ba7f7b27d9c1d51a3ef0c18327e5aab53131769f6dcd323889bcc77e34",
+    "tests/integration/research_history_ui.py": "a3ebe8591dac1f72e99a3b1019a3517c307139006fa7452a7196af04ec6fbd78",
     "sql/066_research_history.sql": "a5b201b01844a6e84a03afd57191979260c1909f2466ce4eb1c74205b449cd1b",
     "scripts/research_geo.php": "aa9c2364a7dc4ce4ab036389795439d829f11ef1a9c6dc716195d17f047c0738",
     "public/assets/css/study.css": "1bebfacd6f45372fd97dc8208a1fbc6e510517ca970bee40afa75efdd0b662e1",
-    "public/assets/js/study.js": "92b029a8d756f21cdc2dad83420564c76ca1a18ebcfddf3d0bc7c9ac3d1b1d2e",
+    "public/assets/js/study.js": "21a37262592b52b27161bbe49283cb17e81407596b6b4d6fb0d8f2923a8f41d8",
     "tests/study.php": "a574b177deab829011775e6962c2418e77446525daa2f650ec2f70d2f7534c32",
     "src/Research/StudyRevenue.php": "31d7897e46f54e8ba9a6b5fb1f19a6e6f5f4c1a3241a94ad27de344c0785a4ab",
     "src/Research/Study.php": "900f7d01fe2b3cdfc4e5f38eea0701d29dd97b0b7cc4044bed0391b7e5c1721f",
     "src/Research/StudySources.php": "8cf3cc85b959578e179ed4bf83199514d07dea1f2861e36a8ebdbc4c2acb4cb1",
     "src/Research/StudyMarkets.php": "9259c583db4e570ecc4765289ed83a9480720126d68bd83f74042d2e8f1c2032",
     "src/Research/StudyLabels.php": "00661d9a4f9fbd596b7f22e56e81264f6d2cf53c71b73e882db339968d93be12",
-    "src/Research/StudyView.php": "ad2148c4ac4025bcf0fe29b97c9eac02e58d9926803dfc1ee30f0ab7bb757f3a"
+    "src/Research/StudyView.php": "88f8ae4f8680ad1002116a8ab4e5ddf67e723dfe898d482f784f417fd1907948",
+    "src/Dashboard/DashboardView.php": "c1020e62a4cfdc7c72ab32456bbb16e17faab2d18641c23160a970ab94b4b3e7",
+    "src/Navigation/ClientRail.php": "9b41c14b59bd13412e6024408508379155564a17582b116d790fc3d3af461ec7",
+    "public/assets/js/cabinet.js": "165fd0b1a51acc3137382512130946dd79cb912a64878ebe2b5f62f9e10b73a2",
+    "public/assets/css/cabinet.css": "a4b4a8a88ff962c7ea99937383a2d7ad372010cb39aa1d7d8dae998ccaa67ce0"
   },
   "chat_scope": {
     "webkit": [
@@ -521,5 +525,16 @@
       "tests/integration/research_history_ui.py"
     ],
     "resumed_rows": 501
+  },
+  "cabinet_ux_recheck": {
+    "chromium": [
+      "research_history_ui",
+      "project_switch",
+      "customer_routes NO and YES"
+    ],
+    "webkit": [
+      "research_history_ui via WebKit launcher on Linux"
+    ],
+    "scope": "Synthetic data, isolated MySQL. Other results historical. Physical iPhone and VoiceOver not tested."
   }
 }

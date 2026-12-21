@@ -1,4 +1,6 @@
 """Project menu, authenticated imports, private snapshots and scheduling on loopback."""
+import csv
+import io
 import json
 import os
 import subprocess
@@ -26,9 +28,23 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
             for lang in ('ru','en','ua'):
                 url=f'{base}/aivisiory/analysis-workspace?project_id={p}&lang={lang}'
                 assert page.goto(f'{base}/aivisiory/dashboard?project_id={p}&lang={lang}').ok
+                dashboard=page.url
+                page.set_viewport_size({'width':1366,'height':850})
+                assert page.locator('.client-rail [aria-current=page]').is_visible()
+                issues=page.evaluate("async()=> (await axe.run('.client-rail')).violations.map(v=>v.id)")
+                assert not issues,issues
+                page.locator('.client-rail a[href="#recent-reports"]').click()
+                assert page.evaluate("document.activeElement.id==='recent-reports'")
+                page.locator('.go-audit').click()
+                assert f'project_id={p}' in page.url and ('lang='+('uk' if lang=='ua' else lang)) in page.url
+                page.locator('.client-rail a[href="#seo-menu"]').click()
+                assert page.locator('#seo-menu details[open]').count()
+                page.set_viewport_size({'width':375,'height':812})
+                assert page.goto(dashboard).ok
                 page.locator('.account-links summary').click()
                 assert page.locator('.account-links nav').is_visible()
-                page.locator('.account-links summary').click()
+                page.locator('.account-links summary').press('Escape')
+                assert not page.locator('.account-links[open]').count()
                 page.locator('.workspace-nav a[href*="analysis-workspace"]').first.click()
                 from urllib.parse import urlparse,parse_qs
                 assert parse_qs(urlparse(page.url).query)['project_id']==[str(p)]
@@ -114,9 +130,17 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                             page.click('#add')
                             assert len(json.loads(page.input_value('[name=rows]')))==3
                             page.click('#remove')
+                            page.click('.study-columns summary')
+                            page.locator('.study-columns input').first.uncheck()
+                            assert page.locator('#study-grid th[hidden]').count()==1
                             with page.expect_download() as export:
                                 page.click('#csv')
-                            assert 'coffee' in export.value.path().read_text()
+                            data=export.value.path().read_text(encoding='utf-8-sig')
+                            assert 'coffee' in data
+                            expected=page.locator('#study-grid thead th:not([hidden])').count()
+                            assert all(len(row)==expected for row in csv.reader(io.StringIO(data)))
+                            page.click('#all-columns')
+                            assert not page.locator('#study-grid th[hidden]').count()
                         page.fill('[name=label]','<b>Unsafe</b>')
                         with page.expect_navigation():
                             page.locator('#save button:not([type])').click()

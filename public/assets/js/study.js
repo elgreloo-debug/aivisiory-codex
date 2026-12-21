@@ -1,11 +1,11 @@
 'use strict';
 const filter=document.querySelector('#filter');
-const entries=Array.from(document.querySelectorAll('tbody tr'),tr=>[tr,tr.innerText.toLowerCase()]);
+const entries=Array.from(document.querySelectorAll('tbody tr'),tr=>[tr,Array.from(tr.cells,c=>c.textContent.toLowerCase())]);
 filter.addEventListener('input',()=>{
   const term=filter.value.toLowerCase().trim();
   let visible=0;
   for(const [index,[tr,text]] of entries.entries()){
-    tr.hidden=!text.includes(term)||Boolean(branch&&Number(branch.value)!==index);
+    tr.hidden=!text.some((value,i)=>!tr.cells[i].hidden&&value.includes(term))||Boolean(branch&&Number(branch.value)!==index);
     if(!tr.hidden)visible++;
   }
   document.querySelector('#count').textContent=visible+' / '+entries.length;
@@ -69,7 +69,7 @@ if(branch){
 }
 document.querySelector('#csv').onclick=()=>{
   const table=document.querySelector('table');
-  const lines=Array.from(table.rows).filter(row=>!row.hidden).map(row=>Array.from(row.cells,c=>c.textContent));
+  const lines=Array.from(table.rows).filter(row=>!row.hidden).map(row=>Array.from(row.cells).filter(c=>!c.hidden).map(c=>c.textContent));
   window.downloadReportCsv('AIVisiory-'+document.querySelector('[name=study]').value,lines,lines[0].length);
 };
 const editor=document.querySelector('#row-editor');
@@ -146,3 +146,27 @@ document.querySelector('#disavow')?.addEventListener('submit',async event=>{
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   }catch{error.hidden=false;}
 });
+// Keep the identifying column visible. CSV follows the user's active column set.
+const columns=document.querySelector('.study-columns');
+const grid=document.querySelector('#study-grid table');
+if(columns&&grid){
+  columns.hidden=false;
+  const choices=[];
+  Array.from(grid.rows[0].cells).forEach((header,index)=>{
+    if(index===0)return;
+    const label=document.createElement('label');
+    const box=document.createElement('input');
+    box.type='checkbox';
+    box.checked=true;
+    box.addEventListener('change',()=>{
+      for(const row of grid.rows)row.cells[index].hidden=!box.checked;
+      if(filter.value)filter.dispatchEvent(new Event("input"));
+    });
+    label.append(box,header.textContent);
+    choices.push(box);
+    columns.querySelector('div').append(label);
+  });
+  document.querySelector('#all-columns').onclick=()=>{
+    for(const box of choices)if(!box.checked)box.click();
+  };
+}

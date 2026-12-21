@@ -80,8 +80,9 @@ $hint=match($type){
 <title><?=$e($title)?> · AIVisiory</title>
 <link rel="stylesheet" href="/aivisiory/assets/css/study.css">
 <script src="/aivisiory/assets/js/report-csv.js" defer></script>
-<script src="/aivisiory/assets/js/study.js" defer></script></head>
-<body><header><a href="<?=$e($back)?>">← <?=$e($active['hostname'])?></a> · AIVisiory</header>
+<script src="/aivisiory/assets/js/study.js" defer></script><link rel="stylesheet" href="/aivisiory/assets/css/cabinet.css"><script src="/aivisiory/assets/js/cabinet.js" defer></script></head>
+<body class="study-client"><?php require_once __DIR__.'/../Navigation/ClientRail.php';
+echo \AIVisiory\Navigation\ClientRail::html('study',$lang,$project,$active['hostname']);?><header><a href="<?=$e($back)?>">← <?=$e($active['hostname'])?></a> · AIVisiory</header>
 <main>
 <form method="get"><input type="hidden" name="project_id" value="<?=$project?>"><input type="hidden" name="lang" value="<?=$lang?>">
 <label><?=$tr('Раздел|Розділ|Section')?> <select name="study">
@@ -124,9 +125,11 @@ $hint=match($type){
 <section id="results"><h2><?=$e($name)?> · <?=count($results)?></h2>
 <?php if($version):?><p>#<?=$version?> · <?=$tr('Дубли исключены|Дублі вилучено|Duplicates removed')?> <?=$selected['duplicates']?></p><?php endif?>
 <?php if($type===21):?><label><?=$tr('Филиал|Філія|Branch')?> <select id="location"><?php foreach($results as $i=>$item):?><option value="<?=$i?>"><?=$e($item['branch'].' · '.$item['location'])?></option><?php endforeach?></select></label><?php endif?>
-<button type="button" id="csv"><?=$tr('Скачать|Завантажити|Download')?> CSV</button>
-<label><?=$tr('Поиск в отчёте|Пошук у звіті|Search report')?> <input type="search" id="filter"></label> <output id="count" aria-live="polite"></output>
-<div role="region" tabindex="0" aria-label="<?=$title?>">
+<div class="table-actions">
+<details class="study-columns" hidden><summary><?=$tr('Столбцы|Стовпці|Columns')?></summary>
+<div><button type="button" id="all-columns"><?=$tr('Показать все|Показати всі|Show all')?></button></div></details><button type="button" id="csv"><?=$tr('Скачать|Завантажити|Download')?> CSV</button>
+<label><?=$tr('Поиск в отчёте|Пошук у звіті|Search report')?> <input type="search" id="filter"></label> <output id="count" aria-live="polite"></output></div>
+<div id="study-grid" role="region" tabindex="0" aria-label="<?=$title?>">
 <table><caption><?=$title?></caption><thead><tr><?php foreach(array_keys($results[0]) as $k):?><th scope="col" data-key="<?=$e($k)?>"><?=$e(isset($labels[$k])?$tr($labels[$k]):$k)?></th><?php endforeach?></tr></thead>
 <tbody><?php foreach($results as $r):?><tr><?php foreach($r as $v):?><td><?=$v===null?'—':(is_bool($v)?($v?$tr('Да|Так|Yes'):$tr('Нет|Ні|No')):$e($v))?></td><?php endforeach?></tr><?php endforeach?></tbody></table></div>
 </section>
