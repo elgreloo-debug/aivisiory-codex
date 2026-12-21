@@ -2,6 +2,8 @@
 
 ## Актуальная точка продолжения
 
+[Выбор ресурсов Google](GOOGLE_PROJECT_REPORTS_RU.md) · В Chromium и WebKit на изолированной MySQL проверены повторные страницы аккаунтов, потоков и хостов GA4, корректная вторая страница, дубликаты и права GSC. Реальные аккаунты не использовались. [Матрица отчёта](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50702368589) и [проверка кабинета](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50702360805) прошли на ed428fff.
+
 [Таблицы Google](GOOGLE_PROJECT_REPORTS_RU.md) · На ширине 390 px в Chromium и WebKit проверены 21 строка детализации, 26 URL проекта, клавиши Tab, Enter и стрелки, фокус после смены страницы и фильтр без результатов. Ответы OAuth и API синтетические. Реальные подключения и VoiceOver требуют отдельного подтверждения.
 
 [История заданий](JOB_HISTORY_CHECK_RU.md) · Исправлен показ старых строк при возврате из фона. На изолированной MySQL в WebKit и Chromium проверены три языка и две ширины. 96 проверок подтверждения и отмены в Chromium прошли. Физический iPhone и VoiceOver остаются отдельными проверками.

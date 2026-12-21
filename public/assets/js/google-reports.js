@@ -57,7 +57,11 @@
   }
   if(response.status!==204) return response.json();
  }
+ class DiscoveryError extends Error {}
  function failure(err) {
+  if(err instanceof DiscoveryError) return tr('Invalid Google response. Reload the resource list.',
+   'Некорректный ответ Google. Загрузите список ресурсов заново.',
+   'Некоректна відповідь Google. Завантажте список ресурсів знову.');
   return err.status || err.message===mismatch ? err.message : tr('Request failed. Check your connection.','Ошибка запроса. Проверьте соединение.','Помилка запиту. Перевірте з’єднання.');
  }
  async function check(id) {
@@ -544,6 +548,7 @@
     const collect=host=>{
      if(typeof host==='string' && /^[a-z0-9.-]+\.[a-z]+$/i.test(host)) domains.add(host.toLowerCase());
     };
+    const seenHosts=new Set();
     let start=0;
     do {
      const data=await api('https://analyticsdata.googleapis.com/v1beta/'+value+':runReport',{
@@ -551,23 +556,26 @@
       metrics:[{name:'sessions'}],limit:'10000',offset:String(start),orderBys:[{dimension:{dimensionName:'hostName'}}]
      });
      if(active!==lookup) return;
-     for(const r of data.rows||[]) collect(r.dimensionValues?.[0]?.value);
-     start+=data.rows?.length||0;
-     if(!data.rows?.length||start>=Number(data.rowCount||0)) break;
+     const {rows,more}=readReport(data,true,start,10000);
+     for(const row of rows) {
+      const host=row.dimensionValues?.[0]?.value;
+      // A hostName-only report aggregates each distinct raw value once.
+      if(typeof host!=='string'||seenHosts.has(host)) throw new DiscoveryError();
+      seenHosts.add(host);
+      collect(host);
+     }
+     start+=rows.length;
+     if(!more) break;
     } while(true);
     // An inactive site can still have an explicit web stream in the Admin API.
     if(!domains.size || (cfg.host&&!domains.has(cfg.host))) {
      try {
-      let next='';
-      do {
-       const data=await api('https://analyticsadmin.googleapis.com/v1beta/'+value+'/dataStreams?pageSize=200&pageToken='+encodeURIComponent(next));
-       if(active!==lookup) return;
-       for(const s of data.dataStreams||[]) {
-        try {collect(new URL(s.webStreamData?.defaultUri).hostname);} catch {}
+      for await(const data of adminPages(value+'/dataStreams',()=>active===lookup)) {
+       for(const stream of data.dataStreams||[]) {
+        try {collect(new URL(stream.webStreamData?.defaultUri).hostname);} catch {}
        }
-       next=data.nextPageToken;
-      } while(next);
-     } catch(err){if(!domains.size) throw err;}
+      }
+     } catch(err){if(!domains.size||err instanceof DiscoveryError) throw err;}
     }
     if(active!==lookup) return;
     const blank=new Option(hostHint,'');blank.disabled=true;
@@ -653,23 +661,49 @@
     return send(path,body);
    }
   }
+  async function* adminPages(resource,current) {
+   const seen=new Set();
+   let next='';
+   do {
+    const data=await api('https://analyticsadmin.googleapis.com/v1beta/'+resource+'?pageSize=200&pageToken='+encodeURIComponent(next));
+    if(!current()) return;
+    if(!data||typeof data!=='object'||Array.isArray(data)||'error' in data) throw new DiscoveryError();
+    next=data.nextPageToken??'';
+    if(typeof next!=='string'||seen.has(next)) throw new DiscoveryError();
+    seen.add(next);
+    yield data;
+   } while(next&&current());
+  }
   async function load(active) {
    status.textContent=loading;
    try {
-    const items=[];
+    const items=[],seen=new Set();
     if(ga) {
-     let next='';
-     do {
-      const d=await api('https://analyticsadmin.googleapis.com/v1beta/accountSummaries?pageSize=200&pageToken='+encodeURIComponent(next));
-      if(active!==generation) return;
-      for(const a of d.accountSummaries||[]) for(const p of a.propertySummaries||[]) {
-       if(/^properties\/[1-9]\d*$/.test(p.property)) items.push(new Option([a.displayName,p.displayName,p.property].join(' · '),p.property));
+     for await(const data of adminPages('accountSummaries',()=>active===generation)) {
+      for(const a of data.accountSummaries||[]) for(const p of a.propertySummaries||[]) {
+       if(typeof p.property!=='string'||!/^properties\/[1-9]\d*$/.test(p.property)||seen.has(p.property)) continue;
+       seen.add(p.property);
+       items.push(new Option([a.displayName,p.displayName,p.property].join(' · '),p.property));
       }
-      next=d.nextPageToken;
-     } while(next);
+     }
     } else {
-     const d=await api('https://www.googleapis.com/webmasters/v3/sites');
-     for(const s of d.siteEntry||[]) if(s.permissionLevel!=='siteUnverifiedUser') items.push(new Option(s.siteUrl,s.siteUrl));
+     const data=await api('https://www.googleapis.com/webmasters/v3/sites');
+     if(!data||typeof data!=='object'||Array.isArray(data)||'error' in data) throw new DiscoveryError();
+     for(const site of data.siteEntry||[]) {
+      const value=site?.siteUrl;
+      if(!['siteOwner','siteFullUser','siteRestrictedUser'].includes(site?.permissionLevel)
+        ||typeof value!=='string'||seen.has(value)) continue;
+      if(value.startsWith('sc-domain:')) {
+       if(!/^sc-domain:[a-z0-9.-]+\.[a-z0-9-]+$/i.test(value)) continue;
+      } else {
+       try {
+        const parsed=new URL(value);
+        if(!['https:','http:'].includes(parsed.protocol)||parsed.username||parsed.password) continue;
+       } catch {continue;}
+      }
+      seen.add(value);
+      items.push(new Option(value,value));
+     }
     }
     if(active!==generation) return;
     const blank=new Option(placeholder,'');blank.disabled=true;

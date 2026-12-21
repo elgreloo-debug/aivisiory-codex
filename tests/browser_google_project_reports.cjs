@@ -23,13 +23,30 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  await p.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
  await p.route('https://accounts.google.com/gsi/client',r=>r.fulfill({contentType:'application/javascript',body:
  "window.google={accounts:{oauth2:{initTokenClient(o){return {requestAccessToken(){window.last=o; o.callback({access_token:'mock',expires_in:3600})}}},hasGrantedAllScopes(){return !window.refuse}}}}"}));
- let mode='ok';
+ let mode='ok', repeated=0;
  const pageCalls=[],detailCalls=[];
  const metrics=[51,23,18,29,89,40,160,275,12,4.5].map(v=>({value:String(v)}));
  await p.route('https://*.googleapis.com/**',async r=>{
   const req=r.request(), path=new URL(req.url()), ga=path.host.startsWith('analytics');
   let json,status=200;
-  if(path.pathname.endsWith('/dataStreams')) json={dataStreams:[]};
+  if((mode==='loop-accounts'&&path.pathname.endsWith('/accountSummaries'))||
+     (mode==='loop-streams'&&path.pathname.endsWith('/dataStreams'))){
+   repeated++;
+   json={nextPageToken:repeated<4?'again':''};
+  } else if(mode==='second-stream'&&path.pathname.endsWith('/dataStreams')){
+   repeated++;
+   json=path.searchParams.get('pageToken')==='next+/='?
+    {dataStreams:[{webStreamData:{defaultUri:'https://one.test/start'}}]}:
+    {dataStreams:[{webStreamData:{defaultUri:'https://other.test/'}}],nextPageToken:'next+/='};
+  } else if(mode==='bad-sites'&&path.pathname.endsWith('/sites')){
+   json={siteEntry:[
+    {siteUrl:'sc-domain:one.test',permissionLevel:'siteUnverifiedUser'},
+    {siteUrl:'sc-domain:one.test',permissionLevel:'unknown'},
+    {siteUrl:'bad',permissionLevel:'siteOwner'},
+    {siteUrl:'https://one.test/',permissionLevel:'siteRestrictedUser'},
+    {siteUrl:'https://one.test/',permissionLevel:'siteFullUser'}
+   ]};
+  } else if(path.pathname.endsWith('/dataStreams')) json={dataStreams:[]};
   else if(path.pathname.endsWith('/sites')) json={siteEntry:['sc-domain:other.test','sc-domain:one.test','sc-domain:two.test'].map(siteUrl=>({siteUrl,permissionLevel:'siteOwner'}))};
   else if(path.pathname.endsWith('/accountSummaries')) {
    const n=path.searchParams.get('pageToken')?2:1;
@@ -37,7 +54,13 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
   } else {
    const body=req.postDataJSON();
    if(body.dimensions?.length===1&&ga&&body.dimensions[0].name==='hostName'){
-    json={rows:['one.test','two.test'].map(value=>({dimensionValues:[{value}]}))};
+    if(mode==='loop-hosts'){
+     repeated++;
+     json={rowCount:4,rows:[{dimensionValues:[{value:'one.test'}]}]};
+    } else if(mode==='second-host'){
+     repeated++;
+     json={rowCount:2,rows:[{dimensionValues:[{value:body.offset==='1'?'one.test':'another.test'}]}]};
+    } else json={rows:(['loop-streams','second-stream'].includes(mode)?[]:['one.test','two.test']).map(value=>({dimensionValues:[{value}]}))};
    } else if(body.dimensions?.length===1&&body.dimensions[0]!=='page') {
     detailCalls.push(body);
     json={rows:[ga?{dimensionValues:[{value:'google / organic'}],metricValues:metrics}:
@@ -131,6 +154,33 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  await p.evaluate(()=>window.refuse=true); await connect('gsc');
  await p.getByText(/не предоставил/).waitFor();assert.equal(calls.length,0);
  await p.evaluate(()=>window.refuse=false);
+ for(const scenario of ['loop-accounts','loop-streams','loop-hosts']){
+  mode=scenario;repeated=0;
+  await connect('ga4');
+  if(mode!=='loop-accounts')await p.locator('#ga4 select').first().selectOption('properties/1');
+  await p.locator('#ga4 [role=status]').filter({hasText:/Ошибка запроса|Некорректный ответ/}).waitFor();
+  assert.equal(repeated,2,scenario);
+  assert(await p.locator('#ga4-domain').isHidden());
+  assert.equal(await p.locator('#ga4 dl').count(),0);
+  await p.reload();
+ }
+ for(const scenario of ['second-host','second-stream']){
+  mode=scenario;repeated=0;
+  await connect('ga4');
+  await p.locator('#ga4 select').first().selectOption('properties/2');
+  await p.locator('#ga4-domain').waitFor();
+  assert.equal(repeated,2,scenario);
+  assert.equal(await p.inputValue('#ga4-domain'),'');
+  assert.deepEqual(await p.locator('#ga4-domain option:enabled').evaluateAll(opts=>opts.map(o=>o.value)),['one.test']);
+  assert.equal(await p.locator('#ga4 dl').count(),0);
+  await p.reload();
+ }
+ mode='bad-sites';
+ await connect('gsc');
+ await p.locator('#gsc select').first().waitFor();
+ assert.deepEqual(await p.locator('#gsc select option:enabled').evaluateAll(opts=>opts.map(o=>o.value)),['https://one.test/']);
+ await p.reload();
+ mode='ok';
  await pick('gsc','sc-domain:one.test');
  assert.equal(await p.locator('#gsc option[value="sc-domain:other.test"]').isDisabled(),true);
  assert.equal(calls[0].body.dimensionFilterGroups[0].filters[0].expression,'https://one.test/item?x=21');
@@ -353,6 +403,7 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  assert.equal(await p.locator('#ga4-domain option:enabled').count(),0);
  assert.equal(await p.locator('#ga4 dl').count(),0);
  assert.deepEqual(errors,[]);
+ console.log('PASS 3 pagination cycles, two valid second pages, filtered GSC sites, keyboard tables');
  console.log('PASS 2 projects, scoped pages, OAuth consent, reports, paging, errors, isolation and disconnect',calls.length,'details',detailCalls.length,'pages',pageCalls.length);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
