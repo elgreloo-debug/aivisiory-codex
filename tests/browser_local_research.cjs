@@ -14,7 +14,9 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     let html;
+    let requests=0;
     await page.route('**/*', route => {
+      requests++;
       const {origin, pathname} = new URL(route.request().url());
       if (origin !== 'https://velo.example') return route.abort();
       if (pathname === '/') return route.fulfill({contentType: 'text/html; charset=utf-8', body: html});
@@ -39,16 +41,27 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
         assert.equal(await page.locator('select[name='+field+']').inputValue(),value);
       }
       assert.equal(await page.locator('tbody tr').count(),100);
-      const contexts = ['71','74','88'].map(id=>[id,'0','0']);
+      const contexts = ['71','74','84','85','88'].map(id=>[id,'0','0']);
       for (const market of ['0','1']) for (const id of ['73','75','76','77','78','79','80','91']) {
         for (const device of Number(id)<78 || id==='91' ? ['0','1'] : ['0']) contexts.push([id,market,device]);
       }
+      let brief;
       for (const [id,market,device] of contexts) {
         html = execFileSync('php', ['-d','allow_url_fopen=0','-r',render,lang,id,market,device], {encoding:'utf8'});
         await page.goto('https://velo.example/');
         assert(await page.evaluate(()=>document.styleSheets.length>0 && typeof window.downloadReportCsv==='function'));
         await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
-        assert.equal(await page.locator('[name=market]').inputValue(),market);
+        if(id==='84') brief=await page.locator('#report-results tbody').innerText();
+        else if(id==='85'){
+          const beforeEdit=requests;
+          assert.equal(await page.locator('#report-results tbody').innerText(),brief);
+          await page.fill('#headline','Buy city bikes');
+          await page.fill('#draft','## Demo\n## demo\nBuy city bike. buy city bikes');
+          const result=await page.locator('#feedback').innerText();
+          assert(result.includes('H1') && result.includes('0/2') && result.includes('buy city bike × 1'),result);
+          assert(result.includes({ru:'повторяющиеся',uk:'повтори',en:'duplicate'}[lang]));
+          assert.equal(requests,beforeEdit,'editing must stay local');
+        }else assert.equal(await page.locator('[name=market]').inputValue(),market);
         if (id==='91') {
           assert.equal(await page.locator('select[name=device]').inputValue(),device);
           const gap = new URL(await page.locator('main > .remedy > a').getAttribute('href'),page.url());
@@ -80,7 +93,7 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
         }
       }
       assert.deepEqual(errors,[]);
-      console.log('PASS 44 to 46 TOP 100 and 58 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA',lang);
+      console.log('PASS 44 to 46 TOP 100 and 62 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA',lang);
     }
   } finally {
     await browser.close();

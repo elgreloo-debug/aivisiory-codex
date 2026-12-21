@@ -95,11 +95,11 @@
     "config/research_services.json": "8f6a7bc59648a6a4a7016e2911f5ee69166623c65205a5394ac321963e82c131",
     "public/assets/js/project-audit.js": "90944f0b6f79392a02a48f1ee82408c9895149bedc42af1ac4e5c4befb8a6211",
     "tests/browser_audit_quality.cjs": "09d3f8eb12d7ce23ff71abbdd4b0c742aefa65449403ec47644f3c2d2c4c4bf8",
-    "tests/integration/research_csv.py": "26eb7bd779f850d6d0023fabdace5d39007256ccdfa03d53d9c7cc68c92b1e7f",
-    "public/assets/js/research.js": "c1ddda8f9aac13b01dbed29366af0194639b92ab8f87747847ac9435db27e77a",
+    "tests/integration/research_csv.py": "6021fd63fe6b84e6da72a6410c4f359b777393e4f75f720444541e295e99cdec",
+    "public/assets/js/research.js": "e4d955b9c28379fd1f35f8474174ea304c0ce24fc5e54704aacc4ae7bcba3c69",
     "public/assets/css/research.css": "562a7bc593d69a5c499452b0e648de66f0900379a3c1a316be9c08804b8a4b56",
     "public/assets/css/project-audit.css": "0c057847b54d5894539b0b3c8d5dbf2c0436ffdf71a0897f7af6f082d31b6464",
-    "tests/browser_local_research.cjs": "9e4f3557dd9385fa97b862655ae9321dded3514fd8d1d3840f90d0c9bedc51ba",
+    "tests/browser_local_research.cjs": "91d0d864cc8b0bab6c70cf92c494c55435ef8226766cc81a35b0338aff6e162d",
     "src/Research/SerpFeatures.php": "c3d3dc643dc14261b858ce3b2aa2409c6b630c9f0a3783051480fc65483bc05c",
     "src/Research/ContentSample.php": "0af6c59e1367fabd1c99b0bc58ea4073e5e77aea6e3dfba646fcb8c3ca288afa",
     "tests/integration/customer_path.cjs": "03bafe9779c500362c68374e21af44edf98ef9eecdc3c1e5c13f18fbedf3886b"
@@ -175,6 +175,8 @@
       78,
       79,
       80,
+      84,
+      85,
       88,
       91
     ],
@@ -184,9 +186,9 @@
     ],
     "scope": "Offline synthetic templates, no live listing claims",
     "browser_chromium": [
-      "PASS 44 to 46 TOP 100 and 58 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA ru",
-      "PASS 44 to 46 TOP 100 and 58 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA uk",
-      "PASS 44 to 46 TOP 100 and 58 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA en"
+      "PASS 44 to 46 TOP 100 and 62 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA ru",
+      "PASS 44 to 46 TOP 100 and 62 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA uk",
+      "PASS 44 to 46 TOP 100 and 62 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA en"
     ],
     "csv": "Portland desktop AI overview coverage, advertiser counts, terms and ads, listing, grid centre, low review ratio and notes in all three locales plus publication dates, checked link coverage, quote and tone parity and service 91 negative profit, scenario label and scope link",
     "isolated_template_steps": [
@@ -199,6 +201,7 @@
       "PASS transition 44-46, TOP 100, 67, 85, 90 firefox ru",
       "PASS transition 44-46, TOP 100, 67, 85, 90 firefox ua",
       "PASS transition 44-46, TOP 100, 67, 85, 90 firefox en"
-    ]
+    ],
+    "draft": "Same outline in 84/85, local edits without requests, exact query boundaries, duplicate and missing H2, blank Markdown, no draft in CSV. Demo only."
   }
 }

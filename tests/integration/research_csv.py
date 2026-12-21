@@ -116,6 +116,18 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                         page.wait_for_function("document.activeElement.id==='advice-row-1'")
                         assert page.locator('#advice-row-1').count()==1
                     if n==85:
+                        outline=page.locator('#report-results tbody tr').evaluate_all(
+                            "rows=>rows.filter(r=>r.cells[0].textContent==='H2').map(r=>r.cells[1].textContent)")
+                        assert len(outline)==2
+                        feedback=page.locator('#feedback')
+                        page.fill('#draft','##   '+outline[0].upper()+'\n## '+outline[0]+'\nBuy city bikes. Abuy city bike')
+                        partial=feedback.inner_text()
+                        assert '1/2' in partial and outline[1] in partial and 'buy city bike × 0' in partial,partial
+                        page.fill('#draft','## '+outline[1]+'\n## '+outline[0]+'\nBUY   city bike, buy city bike.')
+                        full=feedback.inner_text()
+                        assert '2/2' in full and 'buy city bike × 2' in full and outline[1] not in full,full
+                        page.fill('#draft','##   \n###')
+                        assert feedback.inner_text().startswith('0 ') and 'H2 × 0' in feedback.inner_text()
                         page.fill('#draft','PRIVATE_DRAFT')
                         page.fill('#headline','PRIVATE_TITLE')
                     if n==90:

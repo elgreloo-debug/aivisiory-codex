@@ -83,15 +83,26 @@
   const draft = byId('draft');
   if (draft) {
     const headline = byId('headline');
+    const normalize = text => text.normalize('NFC').trim().toLowerCase().replace(/\s+/gu,' ');
+    const phrase = normalize(draft.dataset.keyword);
+    const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const exact = new RegExp('(?:^|[^\\p{L}\\p{M}\\p{N}_])'+escaped+'(?![\\p{L}\\p{M}\\p{N}_])','gu');
+    const count = text => (normalize(text).match(exact)||[]).length;
+    const expected = [...byId('report-results').querySelectorAll('tbody tr')]
+      .filter(row=>row.cells[0].textContent==='H2').map(row=>row.cells[1].textContent);
     function check() {
-      const phrase = draft.dataset.keyword.toLowerCase();
-      const words = draft.value.trim().split(/\s+/).filter(Boolean).length;
-      const headings = (draft.value.match(/^##\s+\S/gm)||[]).length;
-      const mentions = draft.value.toLowerCase().split(phrase).length-1;
-      const tips = [words+' '+t('слов','слів','words'), 'H2 × '+headings, phrase+' × '+mentions];
-      if(!headline.value.toLowerCase().includes(phrase)) tips.push(t('Проверьте тему H1','Перевірте тему H1','Check H1 relevance'));
-      if(!headings) tips.push(t('Добавьте подзаголовки','Додайте підзаголовки','Add headings'));
+      const words = (draft.value.match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*(?:['’‑-][\p{L}\p{N}\p{M}]+)*/gu)||[]).length;
+      const headings = draft.value.split(/\r?\n/).map(normalize).filter(line=>line.startsWith('## ')).map(line=>line.slice(3));
+      const unique = new Set(headings);
+      const missing = expected.filter(title=>!unique.has(normalize(title)));
+      const mentions = count(draft.value);
+      const tips = [words+' '+t('слов','слів','words'), 'H2 × '+headings.length, phrase+' × '+mentions];
+      if(!count(headline.value)) tips.push(t('Проверьте тему H1','Перевірте тему H1','Check H1 relevance'));
+      if(!headings.length) tips.push(t('Добавьте подзаголовки','Додайте підзаголовки','Add headings'));
       if(!mentions) tips.push(t('Раскройте тему запроса','Розкрийте тему запиту','Address the target query'));
+      if(expected.length) tips.push(t('Совпадения H2 с ТЗ','Збіги H2 з ТЗ','Matching brief headings')+' '+(expected.length-missing.length)+'/'+expected.length);
+      if(missing.length) tips.push(t('Сверьте с планом','Звірте з планом','Check against outline')+' — '+missing.join(', '));
+      if(unique.size<headings.length) tips.push(t('Проверьте повторяющиеся H2','Перевірте повтори H2','Review duplicate headings'));
       byId('feedback').textContent = tips.join(' · ');
     }
     for(const node of [draft,headline]) node.addEventListener('input',check);
