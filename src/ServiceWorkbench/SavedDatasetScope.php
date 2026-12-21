@@ -1,11 +1,12 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/Input.php';
 
 /** Compare only the observed scope. Never infer the project's page from list order. */
 final class SavedDatasetScope {
     public const PAGE_BOUND=['search_intent','ai_page_analysis','competitor_analysis','content_gaps','pagespeed','mobile'];
-    public const SERVICES=['search_intent','ai_page_analysis','pagespeed','mobile','rank_tracking','competitor_analysis','content_gaps','ai_mentions',
+    public const SERVICES=['cannibalization','search_intent','ai_page_analysis','pagespeed','mobile','rank_tracking','competitor_analysis','content_gaps','ai_mentions',
         'backlinks','keyword_research','keyword_recommendations','revenue_attribution'];
 
     private static function present(mixed $value):bool {
@@ -78,10 +79,59 @@ final class SavedDatasetScope {
         return isset($counts['single'])?$text.' '.implode(' → ',$counts['single']):$text;
     }
 
+    /** Only multi-page queries survive in the stored summary. Compare that cohort, never the entire site. */
+    private static function overlapScope(array $report):?array {
+        $d=$report['detail'];
+        $scope=$report['metric_provenance']['overlap_contexts']['sample_scope']??null;
+        if(!is_array($scope)||!is_array($scope['url']??null)||!is_array($d['period']??null))return null;
+        $groups=$d['query_page_summaries']??null;
+        $contexts=$d['overlaps']??null;
+        if(!is_array($groups)||!array_is_list($groups)||!$groups||!is_array($contexts)||!array_is_list($contexts))return null;
+        $cohort=$flags=$observed=$seen=[];
+        foreach($groups as $group){
+            if(!self::present($group['query']??null)||!is_bool($group['same_context_overlap']??null))return null;
+            $query=Input::key($group['query']);
+            $pages=self::rows($group['pages']??null,['url']);
+            if($query===''||isset($cohort[$query])||!$pages||count(array_unique($pages))!==count($pages)||count($pages)<2)return null;
+            foreach($group['pages'] as $page)if(!in_array($page['url'],$scope['url'],true))return null;
+            $cohort[$query]=$pages;
+            $flags[$query]=$group['same_context_overlap'];
+        }
+        foreach($contexts as $context){
+            foreach(['query','date','device','country'] as $key)if(!self::present($context[$key]??null))return null;
+            try{Input::date($context['date']);}catch(\InvalidArgumentException){return null;}
+            foreach(['device','country'] as $dim){
+                $allowed=$scope[$dim]??['all'];
+                if(!is_array($allowed)||!in_array($context[$dim],$allowed,true))return null;
+            }
+            $query=Input::key($context['query']);
+            $key=json_encode([$query,$context['date'],$context['device'],$context['country']],JSON_THROW_ON_ERROR);
+            $pages=self::rows($context['pages']??null,['url']);
+            if(isset($seen[$key])||!isset($cohort[$query])||!$pages||count($pages)<2
+                ||count(array_unique($pages))!==count($pages)||array_diff($pages,$cohort[$query])
+                ||$context['date']<($d['period']['start']??'9999')||$context['date']>($d['period']['end']??''))return null;
+            foreach($context['pages'] as $row){
+                if(!self::present($row['query']??null)||Input::key($row['query'])!==$query)return null;
+                foreach(['date','device','country'] as $dimension)if(($row[$dimension]??null)!==$context[$dimension])return null;
+            }
+            $observed[$query]=$seen[$key]=true;
+        }
+        foreach($flags as $query=>$flag)if($flag!==isset($observed[$query]))return null;
+        foreach(['overlap_contexts'=>count($contexts),'queries_with_multiple_pages'=>count($groups),
+                 'queries_with_same_context_overlap'=>count($observed)] as $key=>$count){
+            $provenance=$report['metric_provenance'][$key]??null;
+            if(($provenance['sample_scope']??null)!==$scope||($provenance['period']??null)!==$d['period'])return null;
+            if(($d['metrics'][$key]??null)!==$count||($report['metrics'][$key]??null)!==$count)return null;
+        }
+        ksort($cohort,SORT_STRING);
+        return $cohort;
+    }
+
     private static function identity(array $r):?array {
         $d=$r['detail']??null;
         if(!is_array($d))return null;
         switch($r['service']){
+            case 'cannibalization':return self::overlapScope($r);
             case 'search_intent':
             case 'ai_page_analysis':
                 $url=$r['url']??null;
@@ -158,6 +208,10 @@ final class SavedDatasetScope {
 
     public static function note(string $service,string $lang):?string {
         $notes=match($service){
+            'cannibalization'=>[
+                'Сравниваются те же запросы и страницы. Пересечение означает показ нескольких URL в один день для одной страны и устройства. Это не доказывает потерю трафика.',
+                'Порівнюються ті самі запити й сторінки. Перетин означає показ кількох URL за день для однієї країни й пристрою. Це не доводить втрату трафіку.',
+                'Same queries and pages. An overlap means several URLs appeared on one day for the same country and device. It does not prove traffic loss.'],
             'search_intent','ai_page_analysis'=>[
                 'Сравнивается число рекомендаций для одной страницы, модели, поставщика и набора фактов. По количеству нельзя оценить качество страницы.',
                 'Порівнюється кількість рекомендацій для однієї сторінки, моделі, постачальника й набору фактів. Кількість не визначає якість сторінки.',

@@ -35,6 +35,10 @@ try {
         $page=in_array($service,History::PAGE_SERVICES,true);
         $bind=$page||in_array($service,SavedDatasetScope::PAGE_BOUND,true);
         $data=$cases['inputs'][$service];
+        if($service==='cannibalization'){
+            $data['_source_context']=['property'=>'sc-domain:large.example','timezone'=>'UTC','filters'=>[],'complete'=>true,'sampled'=>false];
+            foreach($data['rows'] as $i=>$row)$data['rows'][$i]+=['country'=>'USA','device'=>'desktop'];
+        }
         $save=fn($input)=>Store::save($db,$f->tenant,$f->user,$project,$service,$input,bin2hex(random_bytes(16)),'en',$bind?$urlId:null)['report_id'];
         $a=$save($data);
         if(!$page)$data=SavedScopeCases::next($service,$data);
@@ -90,6 +94,44 @@ try {
             $multi=History::get($db,$f->tenant,$f->user,$project,$old,$new);
             verifyPage(($multi['rank_summary']??null)===['up'=>1,'down'=>1,'same'=>1],'best per URL');
         }
+        if($service==='cannibalization'){
+            $changes=array_column($cmp['groups'],'change','metric');
+            verifyPage($changes['overlap_contexts']['before']===1&&$changes['overlap_contexts']['after']===0,'separate dates');
+            $reversed=$y;
+            $pages=&$reversed['detail']['query_page_summaries'][0]['pages'];
+            $pages=array_reverse($pages);
+            unset($pages);
+            verifyPage(History::compare($x,$reversed)['status']==='COMPARABLE','page order');
+            foreach(['property','device','country','sampled','missing','url','counts','flag','date','repeat','outside','mixed','wrong_period'] as $mutation){
+                $bad=$x;
+                switch($mutation){
+                    case 'property':case 'sampled':case 'missing':case 'device':case 'country':
+                        foreach($bad['metric_provenance'] as &$prov){
+                            if($mutation==='missing')unset($prov['sample_scope']['source_context']);
+                            elseif($mutation==='property')$prov['sample_scope']['source_context']['property']='sc-domain:other.example';
+                            elseif($mutation==='sampled')$prov['sample_scope']['source_context']['sampled']=true;
+                            else $prov['sample_scope'][$mutation]=['other'];
+                        }
+                        unset($prov);
+                        break;
+                    case 'url':$bad['detail']['query_page_summaries'][0]['pages'][0]['url']='https://large.example/x';break;
+                    case 'counts':$bad['metrics']['overlap_contexts']=42;break;
+                    case 'flag':$bad['detail']['query_page_summaries'][0]['same_context_overlap']=false;break;
+                    case 'date':$bad['detail']['overlaps'][0]['date']='2026-10-22';break;
+                    case 'outside':
+                        $bad['detail']['overlaps'][0]['date']='2026-10-31';
+                        foreach($bad['detail']['overlaps'][0]['pages'] as &$entry)$entry['date']='2026-10-31';
+                        unset($entry);
+                        break;
+                    case 'mixed':$bad['metric_provenance']['overlap_contexts']['sample_scope']['country']=['other'];break;
+                    case 'wrong_period':$bad['detail']['period']['start']='2026-10-03';break;
+                    case 'repeat':$bad['detail']['overlaps'][]=$bad['detail']['overlaps'][0];break;
+                }
+                $blocked=History::compare($bad,$y);
+                verifyPage($blocked['status']==='INCOMPARABLE'&&!array_filter(array_column($blocked['groups'],'change')),'unexpected comparison '.$mutation);
+                ++$scopeRefusals;
+            }
+        }
         $metric=match($service){
             'pagespeed'=>'lcp_ms','mobile'=>'horizontal_overflow',default=>$cmp['groups'][0]['metric']
         };
@@ -104,6 +146,12 @@ try {
         foreach(['en','ru','ua','uk'] as $lang){
             $record=History::record($cmp,$project,$lang);
             $flat=$record['result']['detail']['metric_comparison'];
+            if($service==='cannibalization'){
+                foreach($flat['changes'] as $change){
+                    [$name,$key]=explode(' [',$change['metric'],2);
+                    verifyPage($name!==rtrim($key,']'),'missing translation '.$lang);
+                }
+            }
             $html=html_entity_decode(strip_tags(View::render($record,$lang)),ENT_QUOTES,'UTF-8');
             $pdf=PdfUnicodeText::extract(Pdf::render($record,$lang));
             foreach([$html,$pdf] as $text){
@@ -133,9 +181,9 @@ try {
         $mixed=History::get($db,$f->tenant,$f->user,$project,$first,$field);
         verifyPage($mixed['status']==='INCOMPARABLE'&&$mixed['reason']==='SAMPLE_SCOPE_MISMATCH'&&!$mixed['groups'],'lab cannot be mixed with field samples');
     }
-    verifyPage($scopeRefusals===62,'scope refusals');
-    verifyPage($checked===184,'coverage');
-    echo "PASS 11 page services, 12 datasets, $checked HTML/PDF views, 69 identity refusals, 62 scope refusals, exact and empty filters, immutable MySQL reports\n";
+    verifyPage($scopeRefusals===77,'scope refusals');
+    verifyPage($checked===192,'coverage');
+    echo "PASS 11 page services, 13 datasets, $checked HTML/PDF views, 72 identity refusals, 77 scope refusals, exact and empty filters, immutable MySQL reports\n";
 }finally{
     foreach(['user_notifications','service_runs','project_urls'] as $table)
         $db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$f->tenant]);

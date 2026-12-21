@@ -48,7 +48,13 @@ final class SavedMetricComparison {
   return MetricText::period(['period'=>$p],$mt);
  }
  public static function record(array $c,int $project,string $lang):array{
-  $t=DatasetComparisonText::get($lang);$mt=MetricText::labels($lang);$flat=['status'=>$t['states'][$c['status']],'status_code'=>$c['status'],'reason'=>$c['reason']===null?null:($c['reason']==='NO_MATCHING_METRICS'?$t['scalar_empty']:ReportComparison::reasonText($c['reason'],$lang)),'changes'=>[],'not_measured'=>[],'limitations'=>[]];
+  $t=DatasetComparisonText::get($lang);$mt=MetricText::labels($lang);
+  $mt+=match($lang){
+   'ru'=>['overlap_contexts'=>'Совпадения по дате, стране и устройству','queries_with_multiple_pages'=>'Запросы с несколькими страницами'],
+   'uk','ua'=>['overlap_contexts'=>'Збіги за датою, країною та пристроєм','queries_with_multiple_pages'=>'Запити з кількома сторінками'],
+   default=>['overlap_contexts'=>'Overlaps by date, country and device','queries_with_multiple_pages'=>'Queries with multiple pages']
+  };
+  $flat=['status'=>$t['states'][$c['status']],'status_code'=>$c['status'],'reason'=>$c['reason']===null?null:($c['reason']==='NO_MATCHING_METRICS'?$t['scalar_empty']:ReportComparison::reasonText($c['reason'],$lang)),'changes'=>[],'not_measured'=>[],'limitations'=>[]];
   foreach($c['groups'] as $row){$name=MetricText::name($row['metric'],$mt).' ['.$row['metric'].']';if($row['change']!==null){$change=$row['change'];$change['metric']=$name;$change['unit']=$mt[$change['unit']]??$change['unit'];if(is_string($change['currency']??null)){$change['unit'].=' '.$change['currency'];unset($change['currency']);}$flat['changes'][]=$change;}else $flat['not_measured'][]=['metric'=>$name,'reason'=>ReportComparison::reasonText($row['reason'],$lang)];
    $flat['limitations'][]=$t['period'].' · '.$name.': '.$mt['before'].' '.self::periodText($row['baseline_period'],$mt).' → '.$mt['after'].' '.self::periodText($row['current_period'],$mt);
   }

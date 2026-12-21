@@ -6,6 +6,12 @@ use AIVisiory\ServiceWorkbench\SavedMetricComparison as History;
 final class SavedScopeCases {
     public static function next(string $service,array $data):array {
         switch($service){
+            case 'cannibalization':
+                $data['start']='2026-11-01';
+                $data['end']='2026-11-26';
+                $data['rows'][0]['date']='2026-11-20';
+                $data['rows'][1]['date']='2026-11-21';
+                break;
             case 'search_intent':
             case 'ai_page_analysis':
                 $data['suggestions'][]=['problem'=>'Missing metadata','suggested_content'=>'Review the snippet before publication','fact_ids'=>['f1']];
@@ -29,6 +35,7 @@ final class SavedScopeCases {
         $service=$before['service'];
         $d=$after['detail'];
         $field=match($service){
+            'cannibalization'=>'query_page_summaries',
             'search_intent','ai_page_analysis'=>'facts',
             'pagespeed'=>'kind','mobile'=>'metrics',
             'rank_tracking'=>'location',
@@ -41,6 +48,7 @@ final class SavedScopeCases {
         $missing=$d;
         unset($missing[$field]);
         switch($field){
+            case 'query_page_summaries':$d[$field][0]['query']='other';break;
             case 'facts':$d['facts']['f1']='Different fact';break;
             case 'kind':$d['kind']='lab';$d['metrics']=['lighthouse_performance'=>0.8];break;
             case 'metrics':$d['metrics']['viewport_width']=390;break;

@@ -279,13 +279,13 @@ foreach ($general as $id=>[, $score]) {
             $proof['current']['tests/history_readable_context.php'],$proof['current']['.github/workflows/history-presentation.yml']))
         throw new RuntimeException("Incomplete presentation recheck $id");
     $pageReview=$proof['page_history_local']??[];
-    if (($pageReview['page_services']??0)!==11 || ($pageReview['html_pdf_views']??0)!==184
-        || ($pageReview['dataset_services']??0)!==12 || ($pageReview['scope_refusals']??0)!==62
-        || ($pageReview['binding_services']??0)!==29
-        || ($pageReview['identity_refusals']??0)!==69 || ($pageReview['unchanged_original_results']??0)!==count($checks)
-        || ($pageReview['browser']??null)!=='PASS 69 comparisons at 375px, 69 PDF exports, 69 empty filters'
+    if (($pageReview['page_services']??0)!==11 || ($pageReview['html_pdf_views']??0)!==192
+        || ($pageReview['dataset_services']??0)!==13 || ($pageReview['scope_refusals']??0)!==77
+        || ($pageReview['binding_services']??0)!==30
+        || ($pageReview['identity_refusals']??0)!==72 || ($pageReview['unchanged_original_results']??0)!==count($checks)
+        || ($pageReview['browser']??null)!=='PASS 72 comparisons at 375px, 72 PDF exports, 72 empty filters'
         || ($pageReview['binding']['status']??null)!=='PASS'
-        || !str_contains($pageReview['binding']['scope']??'','all 29 services')
+        || !str_contains($pageReview['binding']['scope']??'','all 30 services')
         || !isset($proof['shared']['src/ServiceWorkbench/DatasetComparisonText.php'],
             $proof['current']['src/ServiceWorkbench/SavedMetricComparison.php'],
             $proof['current']['src/ServiceWorkbench/SavedDatasetScope.php'],

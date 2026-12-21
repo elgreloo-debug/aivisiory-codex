@@ -20,7 +20,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
             page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
             page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
             page.set_default_timeout(8000)
-            for _ in range(23):
+            for _ in range(24):
                 service,left,right,metric,bound=json.loads(proc.stdout.readline())
                 assert service not in seen
                 seen.add(service)
@@ -48,6 +48,8 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     assert result.evaluate('e=>e.scrollWidth<=e.clientWidth'),(service,lang,'overflow')
                     assert ('https://large.example/page' if bound else service) in flat and f'[{metric}]' in flat
                     rows=result.locator('p').all_inner_texts()
+                    if service=='cannibalization':
+                        assert any('[overlap_contexts]' in row and '1 → 0' in row for row in rows)
                     if service=='rank_tracking':
                         assert any('8 → 4' in row for row in rows)
                     assert any(f'[{metric}]' in row and ' → ' in row for row in rows)
@@ -68,4 +70,4 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
         proc.stdin.close()
         proc.wait(timeout=20)
 assert proc.returncode==0
-print('PASS 69 comparisons at 375px, 69 PDF exports, 69 empty filters')
+print('PASS 72 comparisons at 375px, 72 PDF exports, 72 empty filters')

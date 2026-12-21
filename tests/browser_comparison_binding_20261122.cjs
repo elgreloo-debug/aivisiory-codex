@@ -12,7 +12,7 @@ const chrome=process.env.CHROME_BIN||'/usr/bin/chromium';
   const test=`(async()=>{try{
    const list=document.getElementById('service-report-list'),form=document.getElementById('dataset-comparison-form');
    function check(ok,label){if(!ok)throw Error(label);}
-   check(list.children.length===29,'service coverage');
+   check(list.children.length===30,'service coverage');
    const excluded=document.createElement('li');excluded.dataset.row='999';excluded.dataset.service='history';list.append(excluded);await new Promise(r=>setTimeout(r,0));
    for(const row of list.children){const buttons=row.querySelectorAll('button');if(row.dataset.service==='history'){check(buttons.length===0,'unsupported');continue;}check(buttons.length===2,'localized buttons '+row.dataset.service);for(const [i,side] of ['baseline','current'].entries()){form.elements.namedItem('group_by').value='__metrics';buttons[i].click();check(form.elements.namedItem('compare_'+side).value===row.dataset.row,'selected ID');check(form.elements.namedItem('group_by').value===(!["gsc","gsc_queries","ga4"].includes(row.dataset.service)?'__metrics':row.dataset.service==='ga4'?'channel':'query'),'comparison mode');}}
    const added=document.createElement('li');added.dataset.row='99';added.dataset.service='decline_detection';added.innerHTML='<strong>Заголовок без технического ID #99</strong>';list.append(added);await new Promise(r=>setTimeout(r,0));check(added.querySelectorAll('button').length===2,'appended row bound');added.querySelector('button').click();check(form.elements.namedItem('compare_baseline').value==='99','appended selection');
@@ -34,5 +34,5 @@ const chrome=process.env.CHROME_BIN||'/usr/bin/chromium';
   }finally{if(ws)ws.close();if(browser.exitCode===null){const exited=new Promise(r=>browser.once('exit',r));browser.kill();await exited;}}
 
  }
- console.log(JSON.stringify({status:'PASS',locales:Object.keys(rows),scope:'PHP-rendered localized history, actual comparison JS, all 29 services, both sides, appended row, unsupported service and duplicate prevention'}));
+ console.log(JSON.stringify({status:'PASS',locales:Object.keys(rows),scope:'PHP-rendered localized history, actual comparison JS, all 30 services, both sides, appended row, unsupported service and duplicate prevention'}));
 }finally{fs.rmSync(dir,{recursive:true,force:true,maxRetries:5,retryDelay:100});}})().catch(e=>{console.error(e);process.exitCode=1;});
