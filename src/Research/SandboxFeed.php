@@ -41,7 +41,7 @@ final class SandboxFeed
     public static function collect(callable $exchange):array
     {
         $base='https://sandbox.dataforseo.com/v3/';
-        $summary=['timestamp'=>time(),'services'=>[],'counts'=>[]];
+        $summary=['version'=>2,'timestamp'=>time(),'services'=>[],'counts'=>[]];
         foreach (self::plans() as $name=>$plan) {
             $data=$exchange($base.self::ROUTES[$name],$plan['body']);
             if ($name==='reviews') {
@@ -111,10 +111,30 @@ final class SandboxFeed
             $counts[$field]=count(array_filter($items,static fn(array $item)=>match($route){
                 'organic'=>($item['type']??null)===$field,
                 'links'=>($item[$field]??null)===true,
-                default=>$field==='rating'?isset($item['rating']['value']):isset($item[$field]),
+                default=>self::measured($field,$item),
             }));
+            if ($route==='links') {
+                $counts[$field.'_known']=count(array_filter($items,static fn(array $item)=>isset($item[$field])));
+            }
         }
         return $counts;
+    }
+
+    private static function measured(string $field,array $item):bool
+    {
+        if ($field==='rating') return isset($item['rating']['value']);
+        if ($field==='monthly_searches') {
+            foreach ($item[$field]??[] as $month) {
+                if (isset($month['search_volume'])) return true;
+            }
+            return false;
+        }
+        if ($field==='keyword_info') {
+            $metrics=$item[$field]??[];
+            return isset($metrics['cpc']) || isset($metrics['search_volume'])
+                || self::measured('monthly_searches',$metrics);
+        }
+        return isset($item[$field]);
     }
 
     private static function fields(string $route):array
@@ -143,7 +163,12 @@ final class SandboxFeed
             }
             $v=$row[$field];
             if ($field==='monthly_searches') { MonthlyDemand::ordered($v); continue; }
-            if ($field==='keyword_info'&&is_array($v)) self::validateRow('volume',self::fields('volume'),$v);
+            if ($field==='keyword_info'&&is_array($v)) {
+                $nested=self::fields('volume');
+                if (!array_intersect_key($v,array_flip($nested)))
+                    throw new \UnexpectedValueException('UNRECOGNIZED_KEYWORD_INFO');
+                self::validateRow('volume',$nested,$v);
+            }
             $ok=match($field) {
                 'is_new','is_lost','is_broken','dofollow'=>is_bool($v),
                 'search_volume','backlinks','lost_backlinks','new_backlinks'=>is_int($v)&&$v>=0,
@@ -168,18 +193,25 @@ final class SandboxFeed
         $info=json_decode($raw,true,10);
         if (!is_int($info['timestamp']??null)||$info['timestamp']<=0||$info['timestamp']>time()
             ||!is_array($info['counts']??null)||!is_array($info['services']??null)) return null;
+        if (array_key_exists('version',$info)&&$info['version']!==2) return null;
         $expected=[];
         foreach (self::plans() as $route=>$plan) {
             if (!isset($plan['services'][$id])) continue;
             $expected[]=$route;
             $counts=$info['counts'][$route]??null;
-            if (!is_array($counts)||!is_int($counts['items']??null)||$counts['items']<0
-                ||count($counts)!==count(self::fields($route))+1) return null;
+            if (!is_array($counts)||!is_int($counts['items']??null)||$counts['items']<0) return null;
+            $size=count(self::fields($route));
+            $withKnown=$route==='links'&&(isset($info['version'])||count($counts)>$size+1);
+            if (count($counts)!==1+$size*($withKnown?2:1)) return null;
             $classified=0;
             foreach (self::fields($route) as $field) {
                 $n=$counts[$field]??null;
                 if (!is_int($n)||$n<0||$n>$counts['items']) return null;
                 if ($route==='organic') $classified+=$n;
+                if ($withKnown) {
+                    $known=$counts[$field.'_known']??null;
+                    if (!is_int($known)||$known<$n||$known>$counts['items']) return null;
+                }
             }
             if ($classified>$counts['items']) return null;
         }
@@ -197,7 +229,23 @@ final class SandboxFeed
             $t('Тест API на отдельной выборке. Числа показывают количество строк с признаком. Фильтры проекта здесь не действуют.|Перевірка API на окремій вибірці. Числа показують кількість рядків з ознакою. Фільтри проєкту тут не діють.|Separate API sample. Counts show rows with each field or feature. Project filters do not apply.'),'</p>';
         foreach ($info['services'][$id] as $route) {
             echo '<p><b>',$e($route),'</b>';
-            foreach ($info['counts'][$route] as $key=>$v) if (is_int($v)) echo ' · ',$e($key),' ',$v;
+            $counts=$info['counts'][$route];
+            echo ' · ',$t('Строк|Рядків|Rows'),' ',$counts['items'];
+            foreach (self::fields($route) as $field) {
+                $value=$counts[$field];
+                echo ' · ',$e($field),' ';
+                if ($route==='links') {
+                    $known=$counts[$field.'_known']??null;
+                    echo $t('да|так|yes'),' ',$value,', ',$t('нет|ні|no'),' ',
+                        $known===null?'—':$known-$value,', ',$t('неизвестно|невідомо|unknown'),' ',
+                        $known===null?'—':$counts['items']-$known;
+                } else {
+                    echo $value;
+                }
+            }
+            if (!isset($info['version'])&&in_array($route,['ideas','volume'],true)) {
+                echo ' · ',$t('Старая сводка учитывает наличие полей без проверки заполнения.|Старе зведення враховує наявність полів без перевірки заповнення.|Legacy counts reflect field presence only.');
+            }
             echo '</p>';
         }
         echo '</details>';
