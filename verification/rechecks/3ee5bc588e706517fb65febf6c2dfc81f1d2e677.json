@@ -1,0 +1,60 @@
+{
+    "target": "3ee5bc588e706517fb65febf6c2dfc81f1d2e677",
+    "affected": {
+        "factor": 1,
+        "service": 0,
+        "gates": 4
+    },
+    "changed_sources": {
+        "public/seo_action_workspace.php": 1,
+        "tests/integration/client_dashboard_browser.py": 1
+    },
+    "objects_by_source": {
+        "public/seo_action_workspace.php": [
+            "factor/A01"
+        ],
+        "tests/integration/client_dashboard_browser.py": [
+            "factor/A01"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex · повторная техническая проверка на синтетических данных без ручной приёмки",
+    "jobs": {
+        "verification/growth-20261217/acceptance.json": {
+            "coverage": {
+                "factor/A01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50873241246
+            },
+            "results": {
+                "positive": "Проверены tests/a01_page_report.php и tests/a01_transport.php. Локализованное действие HTTP использует текст существующего отчёта A01. Правило расчёта не менялось.",
+                "negative": "Нет снимка, противоречивые свидетельства и таймаут проверены отдельно. Архив не предлагает менять задачи. Проверены запрет чужого доступа и защита от записи по устаревшему отчёту.",
+                "integration": "Chromium и временная MySQL, tests/integration/client_dashboard_fixture.php, 275 проверок в том числе EN/RU/UA, переход с фильтра на задачу, сохранение прогресса, выделение повторных проблем по сравнению и переход к проверке. Отдельные проверки на физическом iPhone и ручная оценка PDF/UA не проводились."
+            },
+            "sources": []
+        },
+        "verification/html9-20261217/acceptance.md": {
+            "coverage": {
+                "factor/A01": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50873241246
+            },
+            "results": {
+                "positive": "Проверены tests/a01_page_report.php и tests/a01_transport.php. Локализованное действие HTTP использует текст существующего отчёта A01. Правило расчёта не менялось.",
+                "negative": "Нет снимка, противоречивые свидетельства и таймаут проверены отдельно. Архив не предлагает менять задачи. Проверены запрет чужого доступа и защита от записи по устаревшему отчёту.",
+                "integration": "Chromium и временная MySQL, tests/integration/client_dashboard_fixture.php, 275 проверок в том числе EN/RU/UA, переход с фильтра на задачу, сохранение прогресса, выделение повторных проблем по сравнению и переход к проверке. Отдельные проверки на физическом iPhone и ручная оценка PDF/UA не проводились."
+            },
+            "sources": []
+        }
+    }
+}
