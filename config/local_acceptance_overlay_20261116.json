@@ -1,8 +1,14 @@
 {
-  "version": "local-acceptance-overlay-20261221-v39",
+  "version": "local-acceptance-overlay-20261221-v40",
   "baseline": "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json",
   "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
   "overrides": {
+    "data:account": {
+      "status": "COMPLETE_LOCAL",
+      "execution": "LOCAL",
+      "evidence": "verification/account-8c7944b9/review.json",
+      "next_action": "На хостинге отдельно проверить видимость триггеров, внешние хранилища, отзыв разрешений и резервные копии."
+    },
     "data:cleanup": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",

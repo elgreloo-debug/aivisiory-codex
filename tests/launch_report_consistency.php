@@ -32,6 +32,31 @@ foreach ($general as $id=>[, $score]) {
     if ($score!==($accepted?100:0)) throw new RuntimeException("General status mismatch $id");
     if (!$accepted) continue;
     $confirmed++;
+    if ($id==='data:account') {
+        $path=$entry['evidence']??'';
+        if (!preg_match('~^verification/account-([a-f0-9]{8})/review\.json$~D',$path,$parts))
+            throw new RuntimeException('Missing lifecycle drill');
+        $proof=json_decode(file_get_contents("$root/$path"),true,32,JSON_THROW_ON_ERROR);
+        if ($proof['criterion']!==$id || $proof['status']!=='COMPLETE_LOCAL' || $proof['scope']!=='synthetic_mysql'
+            || $proof['automatic_deletion']!==false || $proof['production_verified']!==false
+            || !preg_match('/^[a-f0-9]{40}$/D',$proof['revision']) || substr($proof['revision'],0,8)!==$parts[1]
+            || array_column($proof['ci'],'name')!==['Account closure and text retention','Local retention and access']
+            || count($proof['local'])!==4 || !str_contains($proof['local'][0],'10 free text fields, closure, purge, neighbor, same URL across tenants, event isolation, 5 trigger guards'))
+            throw new RuntimeException('Invalid account evidence');
+        foreach ($proof['ci'] as $run)
+            if ($run['conclusion']!=='success' || $run['headSha']!==$proof['revision']
+                || $run['url']!=='https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/'.$run['databaseId'])
+                throw new RuntimeException('Unverified account run');
+        foreach (['.github/workflows/account-lifecycle.yml','config/erasure_fields.json','config/retention_payload_fields.json',
+            'src/DataLifecycle/AccountErasure.php','src/DataLifecycle/AccountScope.php','src/DataLifecycle/ProjectErasure.php',
+            'src/DataLifecycle/DeletionEdges.php','tests/integration/account_personal_rows.php',
+            'tests/integration/free_text_lifecycle.py','tests/integration/closed_account_restore.py'] as $file)
+            if (!isset($proof['sources'][$file])) throw new RuntimeException("Missing account evidence $file");
+        foreach ($proof['sources'] as $file=>$digest) {
+            if (!preg_match('~^(?:\.github/workflows|src|tests|config)/[a-zA-Z0-9_/-]+\.(?:php|py|json|yml)$~D',$file)
+                || !hash_equals($digest,hash_file('sha256',"$root/$file"))) throw new RuntimeException("Stale account evidence $file");
+        }
+    }
     if ($id==='data:cleanup') {
         $path=$entry['evidence']??'';
         if (!preg_match('~^verification/retention-([a-f0-9]{8})/review\.json$~D',$path,$parts))
