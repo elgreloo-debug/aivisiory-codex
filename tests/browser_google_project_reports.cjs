@@ -441,8 +441,9 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
   const home=calls.findLast(c=>c.ga===(service==='ga4')).body;
   if(service==='ga4') assert.equal(home.dimensionFilter.andGroup.expressions[1].filter.stringFilter.value,'/');
   else assert.equal(home.dimensionFilterGroups[0].filters[0].expression,'https://two.test/');
+  // The summary appears before the page breakdown. Do not navigate away during its fetch.
+  await p.locator('#'+service+' tbody tr').first().waitFor();
   if(service==='ga4'){
-   await p.locator('#ga4 tbody tr').first().waitFor();
    await p.route(denial,r=>r.fulfill({status:403}));
    await period('ga4',90);
    await p.locator('#scope').getByText(/HTTP 403/).waitFor();
