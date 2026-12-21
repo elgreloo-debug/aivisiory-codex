@@ -8,6 +8,8 @@ from playwright.sync_api import sync_playwright
 
 if not __debug__ or os.getenv('AIVISIORY_ENV')!='test' or os.getenv('AIVISIORY_DISPOSABLE_DB')!='YES':
     raise RuntimeError('Disposable environment required')
+engine=os.getenv('UI_ENGINE','chromium')
+assert engine in ('chromium','webkit','firefox')
 base='http://127.0.0.1:'+str(int(os.environ['PUBLIC_TEST_PORT']))
 routes={r['id']:r['path'] for r in json.loads(Path('config/routes.json').read_text())
         if r['zone']=='customer' and not r['path'].startswith('/api/')}
@@ -21,7 +23,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
     try:
         (sid,other),project,report,url_id=json.loads(proc.stdout.readline())
         with sync_playwright() as pw:
-            browser=pw.chromium.launch(executable_path=os.environ['CHROME_BIN'])
+            browser=getattr(pw,engine).launch(**({'executable_path':os.environ['CHROME_BIN']} if engine=='chromium' else {}))
             page=browser.new_page(viewport={'width':360,'height':800})
             axe=Path(os.environ['AXE_SCRIPT'])
             assert axe.is_file()
@@ -64,6 +66,14 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                                 !!document.title,new Set(ids).size===ids.length]
                     }''')
                     assert state==['uk' if lang=='ua' else lang,1,1,360,True,True],(lang,key,state)
+                    if key=='large-datasets':
+                        page.set_viewport_size({'width':320,'height':750})
+                        field=page.locator('#upload-file')
+                        field.set_input_files(dict(name='long-name-'*12+'data.csv',mimeType='text/csv',buffer=b'query,clicks'))
+                        assert field.evaluate('''e=>e.files.length===1 && e.getBoundingClientRect().right<=320
+                            && document.documentElement.scrollWidth<=320'''),(lang,key,'file input')
+                        field.set_input_files([])
+                        page.set_viewport_size({'width':360,'height':800})
                     if key=='seo-action-workspace':
                         assert not page.locator('#verification').is_visible()
                     issues=page.evaluate('''async () => {
@@ -85,7 +95,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                              'reports':'a[href*="/seo-reports"]','recommendations':'a[href*="/seo-reports"]'}
                     if key in targets:
                         assert page.locator(targets[key]).count(),(lang,key)
-                print('PASS',lang,len(routes),'customer routes, guest denial, accessibility and private report links',flush=True)
+                print('PASS',engine,os.getenv('AIVISIORY_LARGE_DATASET_ENABLED','NO'),lang,len(routes),'customer routes, guest denial, accessibility and private report links',flush=True)
             assert not errors
             browser.close()
     finally:

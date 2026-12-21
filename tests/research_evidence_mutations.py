@@ -35,8 +35,8 @@ if __name__ == '__main__':
         reject(reviewed, 'browser', engine, 0,
                value=f'PASS project audit GA4 attribution, guidance {engine.lower()} ru')
         reject(reviewed, 'audit_template', engine, 1, value='PASS')
-    for mode in ('routes', 'routes-on'):
-        reject(reviewed, 'project_switch', mode, 0, value='PASS')
+        for mode in ('YES', 'NO'):
+            reject(reviewed, 'customer_routes', engine.lower(), mode, 0, value='PASS')
     for index in range(18):
         reject(reviewed, 'csv', index, value=reviewed['csv'][(index + 6) % 18])
-    print('PASS 39 incomplete, stale or mislabeled records rejected')
+    print('PASS 43 incomplete, stale or mislabeled records rejected')

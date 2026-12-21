@@ -110,12 +110,17 @@
     "src/ServiceWorkbench/AttributedCount.php": "8d541caea5609675d09ed77fff7e55fb68b3f9f8130eacd05c2655d0076f6bd4",
     "tests/integration/project_switch.py": "9b0bb97054c3d7eaabb534b95bbf3081feec95894cbd46847d8335987f44447c",
     "tests/integration/history_links.php": "5966a5bd7f695dd98ad4a6b6a411bc15b4e4eea2f2d5f32563d7a022b0242461",
-    "tests/integration/customer_routes.py": "513937a4490157ce87185dc0e1f7776a8b1a937ee0450d91285e09d9f5d00049",
+    "tests/integration/customer_routes.py": "8c13c61c0441ac63718b5b62d09a9caac0a021d766486a2290e03ea0ad2dce48",
     "public/analysis_workspace.php": "9e515834824de3435eea165dff3e875ad22cbc0d899b9eb3e7a928991516e251",
     "public/project_route.php": "1f82ef6b109da36c58d315a6ac43fd55a235a62b9700b3be642beb83bae0b2c1",
-    "tests/integration/replay_research.py": "0128923b126f939d347c38a19d1948d0ffcef112982773cd9d6605eaef56a65c",
-    "tests/research_evidence_mutations.py": "363d3bef3a6b547b72e40359d2af68f545d2b7b898ae29c825fc4397c6780650",
-    "tests/research_offline_gate.py": "f4c2e43d0f6f16736997ea76dc422b89d4bca7d53ef81872f83afb7335cd88e7"
+    "tests/integration/replay_research.py": "f3bf543fc6a30c7278d9c1b7f768ebfdb887f17366286806398901d1ccba48ea",
+    "tests/research_evidence_mutations.py": "de8e7c6a69c024572c2dfd8cc64d5f92469f337d56827dec24691f8b4754fc16",
+    "tests/research_offline_gate.py": "0740aef1733579c905d0a54d77c6d268150d6c75bd7735eb68ef28bac9abf62c",
+    "tests/integration/customer_routes.php": "9c92a32c25b7cb776316a3f5c74746d6f4a5ff84c95b5ceccf920b449290906c",
+    "config/routes.json": "23de519ce0040c374ea9a273772cbb00f3547acd3d610c8172bed1e3f87de64c",
+    "public/assets/css/large-datasets.css": "3fa8832d59a5c1d80da45c6de083944d6a97873c75ffb3a41835ccf66faecac2",
+    "src/DataLifecycle/View.php": "2731dbd827ead99625701c27c7843a15a13817a72fd791c8c1b9ad19bc0c7892",
+    "public/large_datasets.php": "0a9c76c133cf1830fa3ed90c6ffd28945eb02d0d4aa3e996ae6610b9d637e333"
   },
   "chat_scope": {
     "webkit": [
@@ -308,16 +313,6 @@
       "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal firefox ua",
       "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal firefox en",
       "PASS revoked project blocked, second project available firefox"
-    ],
-    "routes": [
-      "PASS en 29 customer routes, guest denial, accessibility and private report links",
-      "PASS ru 29 customer routes, guest denial, accessibility and private report links",
-      "PASS ua 29 customer routes, guest denial, accessibility and private report links"
-    ],
-    "routes-on": [
-      "PASS en 29 customer routes, guest denial, accessibility and private report links",
-      "PASS ru 29 customer routes, guest denial, accessibility and private report links",
-      "PASS ua 29 customer routes, guest denial, accessibility and private report links"
     ]
   },
   "offline_forms": {
@@ -334,5 +329,43 @@
     "filter_submissions": 18,
     "project_submissions": 9,
     "scope": "Playwright offline and reconnect, manual retry for filters, cancel and restore draft for project selection. No physical device or live integration."
+  },
+  "customer_routes": {
+    "chromium": {
+      "NO": [
+        "PASS chromium NO en 29 customer routes, guest denial, accessibility and private report links",
+        "PASS chromium NO ru 29 customer routes, guest denial, accessibility and private report links",
+        "PASS chromium NO ua 29 customer routes, guest denial, accessibility and private report links"
+      ],
+      "YES": [
+        "PASS chromium YES en 29 customer routes, guest denial, accessibility and private report links",
+        "PASS chromium YES ru 29 customer routes, guest denial, accessibility and private report links",
+        "PASS chromium YES ua 29 customer routes, guest denial, accessibility and private report links"
+      ]
+    },
+    "webkit": {
+      "NO": [
+        "PASS webkit NO en 29 customer routes, guest denial, accessibility and private report links",
+        "PASS webkit NO ru 29 customer routes, guest denial, accessibility and private report links",
+        "PASS webkit NO ua 29 customer routes, guest denial, accessibility and private report links"
+      ],
+      "YES": [
+        "PASS webkit YES en 29 customer routes, guest denial, accessibility and private report links",
+        "PASS webkit YES ru 29 customer routes, guest denial, accessibility and private report links",
+        "PASS webkit YES ua 29 customer routes, guest denial, accessibility and private report links"
+      ]
+    },
+    "firefox": {
+      "NO": [
+        "PASS firefox NO en 29 customer routes, guest denial, accessibility and private report links",
+        "PASS firefox NO ru 29 customer routes, guest denial, accessibility and private report links",
+        "PASS firefox NO ua 29 customer routes, guest denial, accessibility and private report links"
+      ],
+      "YES": [
+        "PASS firefox YES en 29 customer routes, guest denial, accessibility and private report links",
+        "PASS firefox YES ru 29 customer routes, guest denial, accessibility and private report links",
+        "PASS firefox YES ua 29 customer routes, guest denial, accessibility and private report links"
+      ]
+    }
   }
 }

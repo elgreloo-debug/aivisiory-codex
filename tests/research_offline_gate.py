@@ -31,10 +31,12 @@ def verify(review):
                      "public/assets/js/research.js", "public/assets/css/research.css",
                      "public/assets/css/project-audit.css", "src/Platform/DataForSeoAdapter.php",
                      "src/AI/GroqIntegrationContract.php"])
-    required.update(["tests/integration/project_switch.py", "tests/integration/history_links.php",
+    required.update(["config/routes.json", "tests/integration/customer_routes.php", "tests/integration/project_switch.py", "tests/integration/history_links.php",
                      "tests/integration/customer_routes.py", "public/analysis_workspace.php", "public/project_route.php"])
     required.update(["tests/integration/replay_research.py", "tests/research_offline_gate.py",
                      "tests/research_evidence_mutations.py"])
+    required.update(["public/assets/css/large-datasets.css", "src/DataLifecycle/View.php",
+                     "public/large_datasets.php"])
     check(required <= sources.keys(), f"Missing inputs: {sorted(required - sources.keys())}")
     for file, digest in sources.items():
         path = (ROOT / file).resolve()
@@ -57,11 +59,11 @@ def verify(review):
                     for lang in ("ru", "ua", "en")]
         check(switch == expected + [f"PASS revoked project blocked, second project available {engine}"],
               f"Project selection or membership check missing: {engine}")
-    for mode in ("routes", "routes-on"):
-        check(review["project_switch"][mode] == [
-            f"PASS {lang} 29 customer routes, guest denial, accessibility and private report links"
-            for lang in ("en", "ru", "ua")
-        ], f"Missing customer routes: {mode}")
+        for mode in ("NO", "YES"):
+            check(review["customer_routes"][engine][mode] == [
+                f"PASS {engine} {mode} {lang} 29 customer routes, guest denial, accessibility and private report links"
+                for lang in ("en", "ru", "ua")
+            ], f"Missing customer routes: {engine} {mode}")
     for label in ("Chromium", "Firefox", "WebKit"):
         for key, prefix in (
             ("browser", "PASS project audit GA4 attribution, guidance, coverage, zero, missing, "

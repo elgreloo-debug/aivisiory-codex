@@ -68,9 +68,10 @@ def replay(engine, review):
         php(sock, 'scripts/migrate.php', '--apply')
         switch = review['project_switch']
         integration(sock, 'project_switch', switch[engine])
+        routes = review['customer_routes'][engine]
+        integration(sock, 'customer_routes', routes['NO'])
+        integration(sock, 'customer_routes', routes['YES'], large=True)
         if engine == 'chromium':
-            integration(sock, 'customer_routes', switch['routes'])
-            integration(sock, 'customer_routes', switch['routes-on'], large=True)
             integration(sock, 'research_csv', review['csv'])
 
 
