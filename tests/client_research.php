@@ -78,4 +78,66 @@ foreach([['research'=>'93'],['term'=>[]],['device'=>'3'],['market'=>'x'],['depth
     try{Page::render(1,'velo.example','ru',$bad);throw new RuntimeException('invalid input accepted');}
     catch(InvalidArgumentException $e){researchCheck(true,'invalid rejected');}
 }
+
+// The same nine requests must underpin the overview and advertiser reports.
+foreach(['ru','uk','en'] as $lang){
+    $scopes=[];
+    foreach([0,1] as $market)foreach([0,1] as $device){
+        $s=new Reports('velo.example',$market,$device,0,0,20,$lang);
+        $plans=Requests::plan($s,73,$catalog);
+        researchCheck(count($plans)===9,'feature requests');
+        foreach([75,76,77] as $id)researchCheck(Requests::plan($s,$id,$catalog)===$plans,'feature scope');
+        foreach($plans as $index=>$plan){
+            $task=$plan['body'][0];
+            researchCheck($task['location_name']===Sample::MARKETS[$market]&&$task['device']===Sample::DEVICES[$device]
+                &&$task['keyword']===Sample::TERMS[$index][0]&&$task['depth']===100,'feature dimensions');
+        }
+        [, $overview, $note]=$s->report(73);
+        researchCheck(count($overview)===9&&str_contains($note,'AI Overview 3/9')
+            &&str_contains($note,'velo.example · 1/3'),'overview citation coverage');
+        [, $groups]=$s->report(75);
+        $scopes[]=json_encode([$groups,$s->report(76)[1],$s->report(77)[1]],JSON_THROW_ON_ERROR);
+        researchCheck($groups[0][1]>=$groups[1][1],'advertiser sort');
+        foreach(Sample::RIVALS as $rival=>$host){
+            $view=new Reports('velo.example',$market,$device,1,$rival,10,$lang);
+            $keywords=$view->report(76)[1];
+            $ads=$view->report(77)[1];
+            researchCheck($view->report(75)[1]===$groups,'advertiser list independent of rival');
+            researchCheck(array_column($groups,1,0)[$host]===count(array_unique(array_column($keywords,0))),'paid term count');
+            researchCheck(array_column($keywords,0)===array_column($ads,1),'ad keyword trace');
+            foreach($ads as [$date,$term,$title,$url]){
+                researchCheck(parse_url($url,PHP_URL_HOST)===$host&&$date==='28.11'&&$term!==''&&$title!=='','ad destination');
+            }
+        }
+    }
+    researchCheck(count(array_unique($scopes))===4,'city and device affect placements');
+}
+
+$input=$plans[0]['body'][0];
+$source=['domain'=>'demo.example','url'=>'https://demo.example/a'];
+$ad=['type'=>'paid','rank_group'=>1,'title'=>'Example']+$source;
+$overview=['type'=>'ai_overview','references'=>[$source,$source]];
+$fixture=static fn(array $items)=>Sample::envelope($input,[['items_count'=>count($items),'items'=>$items]]);
+$read=static fn(array $data)=>AIVisiory\Research\SerpFeatures::read($input,$data);
+$observed=$read($fixture([$ad,$overview]));
+researchCheck($observed['sources']===['demo.example']&&count($observed['paid'])===1,'deduplicate citations');
+researchCheck($read($fixture([['type'=>'ai_overview']]))['sources']===null,'unknown sources');
+researchCheck($read($fixture([['type'=>'ai_overview','references'=>[]]]))['sources']===[],'known empty sources');
+researchCheck(!$read($fixture([$ad]))['overview'],'ads are not citations');
+$reject=static function(array $data)use($read):void{
+    try{$read($data);researchCheck(false,'bad advanced search result accepted');}
+    catch(DomainException|UnexpectedValueException){researchCheck(true,'invalid result rejected');}
+};
+foreach([[],[$ad,$ad],[$overview,$overview],[['type'=>'ai_overview','references'=>['bad']]],
+    [['type'=>'ai_overview','references'=>[['domain'=>'other.example']+$source]]],
+    [['url'=>'javascript:void(0)']+$ad],[['domain'=>'other.example']+$ad],[['rank_group'=>0]+$ad],
+    [['rank_group'=>'1']+$ad],[['title'=>' ']+$ad],[['url'=>'https://user@demo.example/']+$ad]] as $bad)$reject($fixture($bad));
+foreach(['location_name','device','keyword','language_name','depth'] as $field){
+    $bad=$fixture([$ad]);$bad['tasks'][0]['data'][$field]='wrong';$reject($bad);
+}
+foreach([['cost',0.5],['tasks_error',1],['status_code',40000],['tasks_count',2]] as [$field,$value]){
+    $bad=$fixture([$ad]);$bad[$field]=$value;$reject($bad);
+}
+$bad=$fixture([$ad]);$bad['tasks'][0]['result'][0]['items_count']=2;$reject($bad);
+$bad=$fixture([$ad]);$bad['_fixture']['live']=true;$reject($bad);
 echo "PASS $n checks, 49 demo services, 39 existing operations, 3 languages, zero live requests\n";

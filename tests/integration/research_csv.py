@@ -167,6 +167,19 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                     if n==44:
                         assert any(r[1]=='Portland' for r in rows)
                         assert not any(r[1]=='Seattle' for r in rows)
+                    if n in (73,75,76,77):
+                        assert page.locator('select[name=market]').input_value()=='1'
+                        assert page.locator('select[name=device]').input_value()=='0'
+                        note=page.locator('#report-results > p').first.text_content()
+                        assert 'Portland,Oregon,United States · desktop' in note and any(r[0]==note for r in rows)
+                        if n==73:
+                            assert 'AI Overview 3/9' in note and 'large.example · 1/3' in note
+                        if n==75:
+                            assert data['rows'][1:]==[['pedal.example','2'],['spokes.example','1']]
+                        if n==76:
+                            assert data['rows'][1:]==[['buy bike helmet','1']]
+                        if n==77:
+                            assert data['rows'][1:]==[['28.11','buy bike helmet','Portland helmets','https://spokes.example/helmets']]
                     if n in (78,79,80):
                         note=page.locator('#report-results > p').first.text_content()
                         assert any(r[0]==note for r in rows)

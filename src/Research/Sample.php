@@ -50,8 +50,16 @@ final class Sample {
         ['cycle.example'=>'city','rider.example'=>'city','smith.example'=>'repair','promo.example'=>'ads'],
         ['sport.example'=>'safety','ride.example'=>'safety','west.example'=>'repair']
     ];
+    // Market, device, then [advertiser, term, paid rank, title].
     public const ADS=[
-        [0,0,1,'City bikes from $399'],[0,3,2,'Certified helmets'],[1,0,2,'Try a city bike'],[1,6,1,'Same day repair']
+        [
+            [[0,0,1,'City bikes from $399'],[0,3,1,'Certified helmets'],[1,0,2,'Try a city bike'],[1,6,1,'Same day repair']],
+            [[0,0,1,'City bikes nearby'],[0,6,1,'Book bike repair'],[1,3,1,'Shop helmets']],
+        ],
+        [
+            [[0,3,1,'Portland helmets'],[1,6,1,'Portland repair'],[1,8,1,'Get a repair quote']],
+            [[0,6,2,'Mobile repair booking'],[0,8,1,'Repair estimates'],[1,6,1,'Portland repair today']],
+        ],
     ];
     public const ARTICLES=[
         ['cycle.example/news','city','Velo offers excellent city bikes',28,31,true],

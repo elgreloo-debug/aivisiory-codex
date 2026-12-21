@@ -74,8 +74,8 @@ final class Page {
 $select('research','Сервис|Сервіс|Service',$ordered,$id);
 if(in_array($id,[44,45,46,56,57,71,84,85,90],true))$select('term','Запрос|Запит|Keyword',array_column($s->ideas,'keyword'),$s->q);
 if(in_array($id,[49,50,51,65,66,76,77,82,83,89,90,91,92],true))$select('rival','Конкурент|Конкурент|Competitor',Sample::RIVALS,$s->rival);
-if(($id<=59&&!in_array($id,[45,54,55]))||in_array($id,[72,73,78,79,80,82,83,86,89,90,91,92]))$select('market','Город|Місто|City',['Seattle','Portland'],$s->market);
-if(($id<=51&&$id!==45)||in_array($id,[57,58,59,72,73,82,83,86,89,90,91,92]))$select('device','Устройство|Пристрій|Device',Sample::DEVICES,$s->device);
+if(($id<=59&&!in_array($id,[45,54,55]))||in_array($id,[72,73,75,76,77,78,79,80,82,83,86,89,90,91,92]))$select('market','Город|Місто|City',['Seattle','Portland'],$s->market);
+if(($id<=51&&$id!==45)||in_array($id,[57,58,59,72,73,75,76,77,82,83,86,89,90,91,92]))$select('device','Устройство|Пристрій|Device',Sample::DEVICES,$s->device);
 // Preserve the last selection through services that do not expose that control.
 $remember=['term'=>$s->q,'rival'=>$s->rival,'market'=>$s->market,'device'=>$s->device,'depth'=>$s->depth];
 if($id===46)$select('depth','TOP',[10=>10,20=>20,100=>100],$s->depth);

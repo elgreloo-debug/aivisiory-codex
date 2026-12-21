@@ -5,7 +5,7 @@ const {execFileSync} = require('node:child_process');
 const {chromium} = require('playwright-core');
 const assets = new Set(['css/research.css', 'js/report-csv.js', 'js/research.js']);
 const render = String.raw`require 'src/Research/Page.php';
-AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[2], 'market'=>$argv[3]]);`;
+AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[2], 'market'=>$argv[3], 'device'=>$argv[4]]);`;
 
 (async () => {
   const browser = await chromium.launch({executablePath: process.env.CHROME_BIN});
@@ -22,15 +22,25 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
       return assets.has(asset) ? route.fulfill({path: 'public/assets/'+asset}) : route.abort();
     });
     for (const lang of ['ru','uk','en']) {
-      for (const market of ['0','1']) for (const id of ['78','79','80']) {
-        html = execFileSync('php', ['-d','allow_url_fopen=0','-r',render,lang,id,market], {encoding:'utf8'});
+      for (const market of ['0','1']) for (const id of ['73','75','76','77','78','79','80'])
+      for (const device of Number(id)<78 ? ['0','1'] : ['0']) {
+        html = execFileSync('php', ['-d','allow_url_fopen=0','-r',render,lang,id,market,device], {encoding:'utf8'});
         await page.goto('https://velo.example/');
         assert(await page.evaluate(()=>document.styleSheets.length>0 && typeof window.downloadReportCsv==='function'));
         await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
         assert.equal(await page.locator('[name=market]').inputValue(),market);
+        if (Number(id)<78) {
+          assert.equal(await page.locator('select[name=device]').inputValue(),device);
+          const note=await page.locator('#report-results > p').first().innerText();
+          assert(note.includes(device==='1'?'mobile':'desktop') && note.includes(market==='1'?'Portland':'Seattle'));
+          await page.selectOption('select[name=device]',device==='1'?'0':'1');
+          assert(await page.locator('#filter-status').isVisible());
+          assert.equal(await page.locator('#report-results > p').first().innerText(),note);
+          await page.selectOption('select[name=device]',device);
+        }
         for (const width of [320,1280]) {
           await page.setViewportSize({width,height:800});
-          const context = [lang, market, id, width].join('/');
+          const context = [lang, market, id, device, width].join('/');
           assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),context);
           await page.locator('#download').press('Tab');
           assert(await page.locator('#report-results [role="region"]').evaluate(el=>el===document.activeElement),context);
@@ -42,7 +52,7 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
         }
       }
       assert.deepEqual(errors,[]);
-      console.log('PASS 12 local maps, grid and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA',lang);
+      console.log('PASS 44 overview, paid, maps, grid and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA',lang);
     }
   } finally {
     await browser.close();

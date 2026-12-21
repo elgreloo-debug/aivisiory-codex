@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace AIVisiory\Research;
 require_once __DIR__.'/Sample.php';
+require_once __DIR__.'/SerpFeatures.php';
 require_once __DIR__.'/MonthlyDemand.php';
 require_once __DIR__.'/Advice.php';
 
@@ -124,27 +125,41 @@ final class Reports {
                     $rows[]=["$day.11",$url,$text,$id===71?$links:($linked?'✓':'×')];
                 }
                 break;
-            case 73:
-                $head=[$term,'AI Overview','Цитаты|Цитати|Citations'];
-                foreach($a as $i=>$r){
-                    // The observed sources belong to the SERP, independent of the rival selection.
-                    $sources=match($i){
-                        1=>[$host,$this->sites[1+$this->market]],
-                        4=>[$this->sites[1+$this->device]],
-                        7=>[],
-                        default=>null,
-                    };
-                    $rows[]=[$r['keyword'],$sources===null?'×':'✓',$sources?implode(', ',$sources):'—'];
+            case 73:case 75:case 76:case 77:
+                $head=match($id){
+                    73=>[$term,'AI Overview','Цитаты|Цитати|Citations'],
+                    75=>['Домен|Домен|Domain','PPC · '.$term],
+                    76=>[$term,$pos],
+                    77=>[$date,$term,'PPC','URL']
+                };
+                $note=Sample::MARKETS[$this->market].' · '.Sample::DEVICES[$this->device].' · 2026-11-28';
+                $groups=[];$blocks=0;$known=0;$cited=0;
+                foreach($a as $i=>$idea){
+                    $result=SerpFeatures::sample($this,$i);
+                    if($id===73){
+                        $sources=$result['sources'];
+                        if($result['overview'])$blocks++;
+                        if($sources!==null)$known++;
+                        if(in_array($host,$sources??[],true))$cited++;
+                        $citation=$sources?implode(', ',$sources):'—';
+                        if($result['overview']&&$sources===null)$citation=$this->t('Нет данных|Немає даних|Unknown');
+                        $rows[]=[$idea['keyword'],$result['overview']?'✓':'×',$citation];
+                        continue;
+                    }
+                    foreach($result['paid'] as $rank=>[$domain,$title,$url]){
+                        $groups[$domain][$idea['keyword']]=true;
+                        if($domain!==$c||$id===75)continue;
+                        $rows[]=$id===76?[$idea['keyword'],$rank]:['28.11',$idea['keyword'],$title,$url];
+                    }
                 }
-                break;
-            case 75:case 76:case 77:
-                $head=match($id){75=>['Домен|Домен|Domain','PPC · '.$term],76=>[$term,$pos],77=>[$date,'PPC','URL']};
-                $groups=[];
-                foreach(Sample::ADS as [$r,$i,$p,$text]){
-                    $groups[$r][$i]=true;
-                    if($this->rival===$r&&$id!==75)$rows[]=$id===76?[$a[$i]['keyword'],$p]:['28.11',$text,'https://'.$c.Sample::PATHS[$i]];
+                if($id===73)$note.=' · AI Overview '.$blocks.'/'.count($a).' · '.
+                    $this->t('Блоки со ссылкой на|Блоки з посиланням на|Blocks citing').' '.$host.' · '.
+                    ($known?$cited.'/'.$known:'—').' · '.$this->t('Проверено блоков|Перевірено блоків|Blocks checked').' '.$known.'/'.$blocks;
+                if($id===75){
+                    $counts=array_map('count',$groups);
+                    arsort($counts);
+                    foreach($counts as $domain=>$count)$rows[]=[$domain,$count];
                 }
-                if($id===75)foreach($groups as $r=>$terms)$rows[]=[Sample::RIVALS[$r],count($terms)];
                 break;
             case 78:
                 $head=[$pos,'Компания|Компанія|Business','★ / 5'];
