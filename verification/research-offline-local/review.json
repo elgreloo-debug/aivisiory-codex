@@ -113,14 +113,26 @@
     "tests/integration/customer_routes.py": "8c13c61c0441ac63718b5b62d09a9caac0a021d766486a2290e03ea0ad2dce48",
     "public/analysis_workspace.php": "9e515834824de3435eea165dff3e875ad22cbc0d899b9eb3e7a928991516e251",
     "public/project_route.php": "1f82ef6b109da36c58d315a6ac43fd55a235a62b9700b3be642beb83bae0b2c1",
-    "tests/integration/replay_research.py": "f3bf543fc6a30c7278d9c1b7f768ebfdb887f17366286806398901d1ccba48ea",
-    "tests/research_evidence_mutations.py": "de8e7c6a69c024572c2dfd8cc64d5f92469f337d56827dec24691f8b4754fc16",
-    "tests/research_offline_gate.py": "0740aef1733579c905d0a54d77c6d268150d6c75bd7735eb68ef28bac9abf62c",
+    "tests/integration/replay_research.py": "3b284930f8125f628a3217530fa791e0fd3e388e75661afbcbdbe33dfcfd279a",
+    "tests/research_evidence_mutations.py": "3c7acbc1123ecf6bad49aa32615b8d48f4226d06c62d78fae9c3bfe6a496ee4c",
+    "tests/research_offline_gate.py": "752b7e4ae2d242798e500567a77d4be2365393139e9c09f6b4133287c0923c70",
     "tests/integration/customer_routes.php": "9c92a32c25b7cb776316a3f5c74746d6f4a5ff84c95b5ceccf920b449290906c",
     "config/routes.json": "23de519ce0040c374ea9a273772cbb00f3547acd3d610c8172bed1e3f87de64c",
     "public/assets/css/large-datasets.css": "3fa8832d59a5c1d80da45c6de083944d6a97873c75ffb3a41835ccf66faecac2",
     "src/DataLifecycle/View.php": "2731dbd827ead99625701c27c7843a15a13817a72fd791c8c1b9ad19bc0c7892",
-    "public/large_datasets.php": "0a9c76c133cf1830fa3ed90c6ffd28945eb02d0d4aa3e996ae6610b9d637e333"
+    "public/large_datasets.php": "0a9c76c133cf1830fa3ed90c6ffd28945eb02d0d4aa3e996ae6610b9d637e333",
+    "tests/integration/catalog_saved.py": "e61c429e95680c3e96a6d3240e240c89bbf976e01900ce8893d05ee1e9246385",
+    "tests/integration/catalog_saved.php": "bab1aff459961ada2d73f5e34428425d7c924749edef2ae68bc746f1950803f0",
+    "tests/fixtures/service_inputs_v276.json": "93f20a2ca5f47ced161174527d5eb30cb75db9c2262bbe2bc6660b4a7ba15352",
+    "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
+    "src/ServiceWorkbench/Catalog.php": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
+    "src/ServiceWorkbench/Text.php": "85b9d7bf4f1149a4e76f38b4a61fb95ebb17fecb19943c07e2bd6a4d7f6b9d9f",
+    "src/ServiceWorkbench/View.php": "2359086228e8df99df1698d255a7cd963ff75cfccb317e7d4aa6c41e617cc5f4",
+    "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
+    "src/ServiceWorkbench/Csv.php": "d81bbbb10c58704038c132523869705f762fae90cd48ec3afc374a9701d77268",
+    "src/ServiceWorkbench/Pdf.php": "7fe70972b44fa6e2559f7c62bd61dfec0fa307777e446daab64bf6f525b37734",
+    "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
+    "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5"
   },
   "chat_scope": {
     "webkit": [
@@ -367,5 +379,31 @@
         "PASS firefox YES ua 29 customer routes, guest denial, accessibility and private report links"
       ]
     }
+  },
+  "saved_catalog": {
+    "chromium": [
+      "PASS chromium demo en 35 stored reports, project, title, links, axe and width",
+      "PASS chromium demo ru 35 stored reports, project, title, links, axe and width",
+      "PASS chromium demo ua 35 stored reports, project, title, links, axe and width",
+      "PASS chromium empty en 35 stored reports, project, title, links, axe and width",
+      "PASS chromium empty ru 35 stored reports, project, title, links, axe and width",
+      "PASS chromium empty ua 35 stored reports, project, title, links, axe and width"
+    ],
+    "webkit": [
+      "PASS webkit demo en 35 stored reports, project, title, links, axe and width",
+      "PASS webkit demo ru 35 stored reports, project, title, links, axe and width",
+      "PASS webkit demo ua 35 stored reports, project, title, links, axe and width",
+      "PASS webkit empty en 35 stored reports, project, title, links, axe and width",
+      "PASS webkit empty ru 35 stored reports, project, title, links, axe and width",
+      "PASS webkit empty ua 35 stored reports, project, title, links, axe and width"
+    ],
+    "firefox": [
+      "PASS firefox demo en 35 stored reports, project, title, links, axe and width",
+      "PASS firefox demo ru 35 stored reports, project, title, links, axe and width",
+      "PASS firefox demo ua 35 stored reports, project, title, links, axe and width",
+      "PASS firefox empty en 35 stored reports, project, title, links, axe and width",
+      "PASS firefox empty ru 35 stored reports, project, title, links, axe and width",
+      "PASS firefox empty ua 35 stored reports, project, title, links, axe and width"
+    ]
   }
 }

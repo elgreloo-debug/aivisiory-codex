@@ -37,6 +37,12 @@ def verify(review):
                      "tests/research_evidence_mutations.py"])
     required.update(["public/assets/css/large-datasets.css", "src/DataLifecycle/View.php",
                      "public/large_datasets.php"])
+    required.update(["tests/integration/catalog_saved.py", "tests/integration/catalog_saved.php",
+                     "tests/fixtures/service_inputs_v276.json", "config/services.json",
+                     "src/ServiceWorkbench/Catalog.php", "src/ServiceWorkbench/Text.php",
+                     "src/ServiceWorkbench/View.php", "src/ServiceWorkbench/Store.php",
+                     "src/ServiceWorkbench/Csv.php", "src/ServiceWorkbench/Pdf.php",
+                     "public/api/local_reports.php", "tests/support/LargeDatasetFixture.php"])
     check(required <= sources.keys(), f"Missing inputs: {sorted(required - sources.keys())}")
     for file, digest in sources.items():
         path = (ROOT / file).resolve()
@@ -54,6 +60,9 @@ def verify(review):
         check(rows == [
             f"PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA {lang}"
             for lang in ("ru", "uk", "en")], engine)
+        check(review["saved_catalog"][engine] == [
+            f"PASS {engine} {scenario} {lang} 35 stored reports, project, title, links, axe and width"
+            for scenario in ("demo", "empty") for lang in ("en", "ru", "ua")], f"Incomplete saved catalog: {engine}")
         switch = review["project_switch"][engine]
         expected = [f"PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal {engine} {lang}"
                     for lang in ("ru", "ua", "en")]

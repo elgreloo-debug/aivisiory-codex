@@ -310,6 +310,31 @@ if (!preg_match('/^\| 🔴 Не подтверждено .*\n.*\n([^\n]+)/mu',$r
     || !str_contains($matches[1],'| '.$indicator($confirmed)))
     throw new RuntimeException('Incorrect launch indicators');
 echo "PASS general evidence and indicators $confirmed/$total\n";
+// The client overview and the queue must agree with the same reviewed inventory.
+$first=file_get_contents("$root/docs/CLIENT_FIRST_RU.md");
+$number=static fn(int $value)=>number_format($value,0,',',' ');
+$generalDone=$confirmed-$kpi['service']['verified_gates']-$kpi['factor']['verified_gates'];
+$remaining=$total-$confirmed;
+foreach ([
+    "ещё ".count($general)." условия, из них подтверждены $generalDone.",
+    "## Что остаётся из $remaining критериев",
+    "Общий показатель — ".$number($confirmed)." из ".$number($total)." критериев (".number_format(100*$confirmed/$total,2,',',' ')." %)",
+] as $expected){
+    if(!str_contains($first,$expected))throw new RuntimeException("Client overview out of date: $expected");
+}
+$packages=[];
+$queue=fopen("$root/docs/CLIENT_QUEUE_RU.csv",'rb');
+fgetcsv($queue,0,';','"','');
+while(($row=fgetcsv($queue,0,';','"',''))!==false){
+    $package=in_array($row[0],['15','16','17','18'],true)?'15–18':$row[0];
+    $packages[$package]=($packages[$package]??0)+1;
+}
+fclose($queue);
+preg_match_all('/^\| (\d\d(?:–\d\d)?) \| (\d+) \| /mu',$first,$summary);
+if(array_sum($packages)!==$remaining||array_map('strval',array_keys($packages))!==$summary[1]
+   ||array_values($packages)!==array_map('intval',$summary[2]))
+    throw new RuntimeException('Client release packages disagree with the open queue');
+echo "PASS client overview and $remaining open criteria by package\n";
 $local=$overlay['overrides']['backup:local']??[];
 $complete=($local['status']??null)==='COMPLETE_LOCAL';
 if($current['backup:local'][1]!==($complete?100:0))throw new RuntimeException('Local backup status mismatch');

@@ -31,6 +31,8 @@ if __name__ == '__main__':
     for engine in ('Chromium', 'Firefox', 'WebKit'):
         reject(reviewed, 'local_search', 'browser_' + engine.lower(), 0,
                value='PASS 49 services, 140 views, 320/1280 px ru')
+        reject(reviewed, 'saved_catalog', engine.lower(), 2, value='PASS')
+        reject(reviewed, 'saved_catalog', engine.lower(), 4, value=reviewed['saved_catalog'][engine.lower()][1])
         reject(reviewed, 'project_switch', engine.lower(), 3, value='PASS')
         reject(reviewed, 'browser', engine, 0,
                value=f'PASS project audit GA4 attribution, guidance {engine.lower()} ru')
@@ -39,4 +41,4 @@ if __name__ == '__main__':
             reject(reviewed, 'customer_routes', engine.lower(), mode, 0, value='PASS')
     for index in range(18):
         reject(reviewed, 'csv', index, value=reviewed['csv'][(index + 6) % 18])
-    print('PASS 43 incomplete, stale or mislabeled records rejected')
+    print('PASS 49 incomplete, stale or mislabeled records rejected')

@@ -68,6 +68,7 @@ def replay(engine, review):
         php(sock, 'scripts/migrate.php', '--apply')
         switch = review['project_switch']
         integration(sock, 'project_switch', switch[engine])
+        integration(sock, 'catalog_saved', review['saved_catalog'][engine])
         routes = review['customer_routes'][engine]
         integration(sock, 'customer_routes', routes['NO'])
         integration(sock, 'customer_routes', routes['YES'], large=True)
