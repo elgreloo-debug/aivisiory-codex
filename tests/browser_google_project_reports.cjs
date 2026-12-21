@@ -15,6 +15,8 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  const ctx=await browser.newContext({viewport:{width:390,height:844}});
  const p=await ctx.newPage(), errors=[], calls=[];
  p.setDefaultTimeout(5000);
+ // June 30 in Pacific time, July 1 in UTC. February 2025 ended on the 28th.
+ await p.clock.setFixedTime(new Date('2026-07-01T04:00:00Z'));
  p.on('pageerror',e=>errors.push(e.message));
  assert.equal((await ctx.request.get(first+'&google=1')).status(),401);
  await ctx.addCookies([{name:'PHPSESSID',value:fixture.session,url:base}]);
@@ -193,6 +195,8 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  await p.getByText('google / organic',{exact:true}).waitFor();
  const range=(Date.parse(calls[0].body.endDate)-Date.parse(calls[0].body.startDate))/86400000;
  assert(range>475&&range<500);
+ assert.equal(calls[0].body.endDate,'2026-06-29');
+ assert.equal(calls[0].body.startDate,'2025-02-28');
  for(const source of ['ga4','gsc']){
   const select=p.locator('#'+source+' select[aria-label="Детализация"]');
   for(const dim of await select.locator('option').evaluateAll(opts=>opts.slice(1).map(o=>o.value))){
@@ -349,6 +353,10 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  const search=pagesPanel.locator('input[type=search]');
  await search.fill('no-such-page');
  assert(await pagesRegion.isHidden());
+ await search.fill('/FOUND');
+ const filtered=await downloadReport(pagesPanel.getByText(/JSON/));
+ assert.deepEqual(Object.keys(filtered.pages),['https://two.test/found?ref=a']);
+ assert.ok(filtered.filtered);
  await search.fill('/found');
  assert.equal(await pagesRegion.locator('tbody tr').count(),1);
  const row=await p.locator('#google-pages tbody tr').first().innerText();
@@ -374,11 +382,30 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  await p.locator('#gsc dl').waitFor({state:'detached'});
  assert.equal(await p.locator('#ga4 dl').count(),1);
  assert.match(await p.locator('#gsc').innerText(),/другой вкладке/);
+ await p.clock.setFixedTime(new Date('2025-06-30T20:00:00Z'));
+ await pick('gsc','sc-domain:two.test');
+ assert.equal(calls.findLast(c=>!c.ga).body.startDate,'2024-02-29');
+ await p.locator('#gsc tbody tr').first().waitFor();
+ const disconnected=await ctx.request.post(second+'&google=1',{form:{csrf:token,source:'gsc',key:''}});
+ assert.equal(disconnected.status(),204);
+ const invalidDownloads=[];
+ const recordDownload=file=>invalidDownloads.push(file.suggestedFilename());
+ p.on('download',recordDownload);
+ await p.locator('#gsc').getByText(/JSON/).click();
+ await p.locator('#gsc dl').waitFor({state:'detached'});
+ assert.equal(await p.locator('#ga4 dl').count(),1);
+ assert.match(await p.locator('#gsc').innerText(),/другой вкладке/);
+ assert.deepEqual(invalidDownloads,[]);
  const denial='**/*&check=1&url_id=*';
+ const remaining=await downloadReport(pagesPanel.getByText(/JSON/));
+ assert.deepEqual(Object.keys(remaining.pages['https://two.test/found?ref=a']),['ga4']);
+ invalidDownloads.length=0;
  await p.route(denial,r=>r.fulfill({status:403}));
- await period('ga4',90);
+ await pagesPanel.getByText(/JSON/).click();
  await p.locator('#scope').getByText(/HTTP 403/).waitFor();
  assert.equal(await p.locator('#ga4 dl, #google-pages tbody tr').count(),0);
+ assert.deepEqual(invalidDownloads,[]);
+ p.off('download',recordDownload);
  await p.unroute(denial);
  for(const service of ['ga4','gsc']){
   await p.goto(base+'/aivisiory/analysis-workspace?lang=ru&google=1');
@@ -408,6 +435,14 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
   const home=calls.findLast(c=>c.ga===(service==='ga4')).body;
   if(service==='ga4') assert.equal(home.dimensionFilter.andGroup.expressions[1].filter.stringFilter.value,'/');
   else assert.equal(home.dimensionFilterGroups[0].filters[0].expression,'https://two.test/');
+  if(service==='ga4'){
+   await p.locator('#ga4 tbody tr').first().waitFor();
+   await p.route(denial,r=>r.fulfill({status:403}));
+   await period('ga4',90);
+   await p.locator('#scope').getByText(/HTTP 403/).waitFor();
+   assert.equal(await p.locator('#ga4 dl, #google-pages tbody tr').count(),0);
+   await p.unroute(denial);
+  }
  }
  await p.goto(base+'/aivisiory/analysis-workspace?lang=ru&google=1');
  await p.fill('#domain','four.test');await p.click('#open-project');
@@ -421,6 +456,7 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  assert.equal(await p.locator('#ga4-domain option:enabled').count(),0);
  assert.equal(await p.locator('#ga4 dl').count(),0);
  assert.deepEqual(errors,[]);
+ console.log('PASS Pacific month boundaries, leap year, filtered JSON, access recheck on both exports');
  console.log('PASS 3 pagination cycles, two valid second pages, filtered GSC sites, keyboard tables');
  console.log('PASS 2 projects, scoped pages, OAuth consent, reports, paging, errors, isolation and disconnect',calls.length,'details',detailCalls.length,'pages',pageCalls.length);
  }finally{await browser.close();}

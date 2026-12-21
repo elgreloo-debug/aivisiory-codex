@@ -181,6 +181,19 @@
   return {rows,signals,more};
  }
  const combine=(prior,next)=>[...new Set([...prior,...next])];
+ // Revalidate even if the tab stayed in the foreground since the last report.
+ function protectedExport(parent,label,id,download) {
+  const control=button(parent,label,async()=>{
+   control.disabled=true;
+   try {
+    await check(id);
+    // Changing a filter or source replaces the button and invalidates its snapshot.
+    if(control.isConnected) download();
+   } catch(err) {
+    if(control.isConnected) el('scope').textContent=failure(err);
+   } finally {control.disabled=false;}
+  });
+ }
  function exportJson(filename,data) {
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
@@ -213,7 +226,7 @@
    }]));
    exportJson(ga?'GA4':'GSC',{...data,groupQuality});
   }
-  button(parent,tr('Export loaded data','Скачать загруженные данные','Завантажити отримані дані')+' · JSON',download);
+  protectedExport(parent,tr('Export loaded data','Скачать загруженные данные','Завантажити отримані дані')+' · JSON',targetId,download);
   data.groupMetrics={};
   function display() {
    box.replaceChildren();
@@ -300,7 +313,10 @@
   const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date());
   const day=n=>new Date(Date.parse(today+'T00:00:00Z')-86400000*n).toISOString().slice(0,10);
   const oldest=new Date(today+'T00:00:00Z');
-  oldest.setUTCMonth(oldest.getUTCMonth()-16);
+  // Clamp to the last day of the target month instead of overflowing into March.
+  const wanted=oldest.getUTCDate();
+  oldest.setUTCMonth(oldest.getUTCMonth()-15,0);
+  oldest.setUTCDate(Math.min(wanted,oldest.getUTCDate()));
   const filter=selected?{operator:'equals',expression:selected}:
    {operator:'includingRegex',expression:'^https://'+cfg.host.replaceAll('.','\\.')+'/'};
   return ['https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(key)+'/searchAnalytics/query',{
@@ -323,7 +339,9 @@
  let offset=0;
  const chunk=25;
  const savedPages=new Set();
- filter.oninput=()=>{offset=0;paint();};
+ // Keep one index per loaded set. Paging and filtering never rebuild the join.
+ let indexed=[],entries=[];
+ filter.oninput=()=>{offset=0;applyFilter();};
  function validPage(raw) {
   if(typeof raw!=='string'||raw.length>2048||/[\s\\#\u0000-\u001f]/.test(raw)) return false;
   if(!raw.startsWith('https://'+cfg.host+'/')) return false;
@@ -355,7 +373,7 @@
    await request(endpoint,{method:'POST',body:new URLSearchParams({csrf:cfg.csrf,page_url:raw})});
    savedPages.add(raw);
    await list(1);
-   paint();
+   renderTable();
   } catch(e) {b.textContent=failure(e); b.disabled=false;}
  }
  function paint() {
@@ -366,12 +384,21 @@
     merged.get(raw)[name]=values;
    }
   }
-  const entries=[...merged].filter(([raw])=>raw.toLowerCase().includes(filter.value.toLowerCase()));
+  indexed=Array.from(merged,([raw,metrics])=>({search:raw.toLowerCase(),pair:[raw,metrics]}));
+  applyFilter();
+ }
+ function applyFilter() {
+  const needle=filter.value.toLowerCase();
+  entries=[];
+  for(const row of indexed) if(!needle||row.search.includes(needle)) entries.push(row.pair);
+  renderTable();
+ }
+ function renderTable() {
   table.replaceChildren(); footer.replaceChildren();
   const states=Object.values(rowsBySource);
   info.textContent=states.length?states.map(s=>[s.label,s.message,qualityNote(s.signals)].filter(Boolean).join(' · ')).join('   |   '):
     tr('Connect a source and select a property above.','Подключите источник и выберите ресурс выше.','Підключіть джерело та виберіть ресурс вище.');
-  filter.hidden=!merged.size;
+  filter.hidden=!indexed.length;
   wrap.hidden=!entries.length;
   if(entries.length) {
    const head=add(add(table,'thead'),'tr');
@@ -394,14 +421,14 @@
     wrap.replaceWith(next);
     wrap=next;
     wrap.append(table);
-    paint();
+    renderTable();
     wrap.focus();
    }
    if(offset) pageButton(footer,false,()=>move(-chunk));
    add(footer,'span',(offset+1)+'–'+Math.min(entries.length,offset+chunk)+' / '+entries.length);
    if(offset+chunk<entries.length) pageButton(footer,true,()=>move(chunk));
-  } else if(merged.size) add(footer,'span',tr('No matches','Совпадений нет','Збігів немає'));
-  if(entries.length) button(footer,tr('Export pages','Скачать страницы','Завантажити сторінки')+' · JSON',()=>exportJson('pages',{
+  } else if(indexed.length) add(footer,'span',tr('No matches','Совпадений нет','Збігів немає'));
+  if(entries.length) protectedExport(footer,tr('Export pages','Скачать страницы','Завантажити сторінки')+' · JSON','0',()=>exportJson('pages',{
    domain:cfg.host,filtered:!!filter.value,sources:states.map(s=>({period:s.label,metrics:s.metrics,
     quality:s.signals,more:!!s.more,loading:s.loading,failed:s.failed})),pages:Object.fromEntries(entries)
   }));
