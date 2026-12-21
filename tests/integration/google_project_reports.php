@@ -54,7 +54,26 @@ expectBlocked(fn()=>$write($t,$a,$u,'gsc','https://one.test.evil.test/'));
 $db->prepare('INSERT INTO project_memberships(tenant_id,project_id,user_id) VALUES(?,?,?)')->execute([$t,$a,$other]);
 $write($t,$a,$other,'ga4','properties/5');
 $write($t,$a,$u,'ga4','properties/1');
+require_once __DIR__.'/../../src/Google/TrendHistory.php';
+$history=fn($who,$input)=>\AIVisiory\Google\TrendHistory::run($db,$t,$a,$who,$input);
+$sample=['trend'=>'save','source'=>'ga4','key'=>'properties/1','days'=>'28','group'=>'events',
+ 'period_end'=>gmdate('Y-m-d',time()-86400),'total'=>'12','matched'=>'10','falling'=>'2','rising'=>'3',
+ 'before'=>'100','now'=>'80','limited'=>'1'];
+foreach([['days'=>'7'],['group'=>'/secret'],['source'=>'merchant'],['matched'=>'0'],['limited'=>'0'],
+         ['period_end'=>'2026-02-30'],['now'=>'-4'],['rising'=>'10'],['before'=>'1.5']] as $bad)
+    expectBlocked(fn()=>$history($u,$bad+$sample));
+$history($u,$sample);
+$history($u,['now'=>'79']+$sample);
+$read=['trend'=>'list']+$sample;
+$list=$history($u,$read);
+if(count($list)!==1||(int)$list[0]['current_value']!==79||$history($u,['days'=>'90']+$read)||
+   $history($u,['group'=>'']+$read)) throw new RuntimeException('Snapshot upsert or segmentation');
+$write($t,$a,$other,'ga4','properties/1');
+if($history($other,$read)) throw new RuntimeException('Cross-user history');
+$write($t,$a,$other,'ga4','properties/5');
 $write($t,$a,$u,'ga4','properties/2');
+expectBlocked(fn()=>$history($u,$read));
+if($history($u,['key'=>'properties/2']+$read)) throw new RuntimeException('Cross-property history');
 $write($t,$a,$u,'gsc','sc-domain:one.test');
 $write($t,$a,$u,'ga4','');
 if(ProjectReports::choices($db,$t,$a,$other)!==['ga4'=>'properties/5'] ||
@@ -62,6 +81,8 @@ if(ProjectReports::choices($db,$t,$a,$other)!==['ga4'=>'properties/5'] ||
    ProjectReports::choices($db,$t,$b,$u)!==[]) throw new RuntimeException('Preference isolation');
 $db->exec("UPDATE project_memberships SET revoked_at=NOW() WHERE project_id=$a AND user_id=$other");
 expectBlocked(fn()=>$write($t,$a,$other,'ga4',''));
+expectBlocked(fn()=>$history($other,['key'=>'properties/5']+$read));
+expectBlocked(fn()=>$history($u,$read));
 $db->exec("UPDATE projects SET archived_at=NOW() WHERE id=$b");
 expectBlocked(fn()=>$write($t,$b,$u,'ga4','properties/1'));
 $db->exec("UPDATE projects SET archived_at=NULL WHERE id=$b");

@@ -51,6 +51,13 @@ try {
         $csrf=Security::csrfToken();
         if ($_SERVER['REQUEST_METHOD']==='POST') {
             Security::requireCsrf($_POST['csrf']??null);
+            if (isset($_POST['trend'])) {
+                require_once __DIR__.'/TrendHistory.php';
+                $rows=\AIVisiory\Google\TrendHistory::run($db,$tenant,$project,$user,$_POST);
+                header('Content-Type: application/json');
+                echo json_encode(['history'=>$rows],JSON_THROW_ON_ERROR);
+                exit;
+            }
             if (isset($_POST['page_url'])) {
                 $target=$_POST['page_url'];
                 if (!is_string($target) || !ProjectReports::matches($target,$host)) throw new InvalidArgumentException();

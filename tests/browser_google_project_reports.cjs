@@ -112,7 +112,7 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
    }
    if(!ga&&body.dimensions?.[0]==='page'&&body.endDate==='2026-03-31'){
     json.rows=[
-     {keys:['https://two.test/sample-2'],clicks:18,impressions:200,ctr:.09,position:4},
+     {keys:['https://two.test/sample-2'],clicks:24,impressions:200,ctr:.12,position:4},
      {keys:['https://www.two.test/sample-1'],clicks:33,impressions:100,ctr:.33,position:4}
     ];
    }
@@ -394,10 +394,22 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  await trends.locator('[data-source=gsc]').press('Enter');
  await trends.locator('.trend-summary').waitFor();
  assert.equal(await trends.locator('.coverage strong').innerText(),'1 / 2');
- assert.equal(await trends.locator('.trend-row b').innerText(),'-18');
+ assert.equal(await trends.locator('.trend-row b').innerText(),'-24');
+ const history=trends.locator('.traffic-history:not(.traffic-plan)');
+ assert.match(await trends.locator('.traffic-alert').innerText(),/неполные/);
+ await history.locator('summary').press('Enter');
+ const write=p.waitForRequest(r=>r.method()==='POST'&&r.postData()?.includes('trend=save'));
+ await history.getByText('Сохранить сводку',{exact:true}).click();
+ const payload=(await write).postData();
+ assert(!/sample-|mock|Bearer/.test(payload));
+ await history.getByText('Сводка сохранена',{exact:true}).waitFor();
+ assert.equal(await history.locator('li strong').innerText(),'24 → 0');
+ assert.equal((await ctx.request.post(second+'&google=1',{form:{trend:'list'}})).status(),403);
  assert.equal(pageCalls.at(-1).body.startDate,'2026-01-01');
  assert.equal(pageCalls.at(-1).body.endDate,'2026-03-31');
- await trends.locator('.trend-url').click();
+ await trends.locator('.traffic-plan summary').press('Enter');
+ assert.match(await trends.locator('.traffic-plan li').first().innerText(),/топ-10/);
+ await trends.locator('.traffic-plan .trend-url').first().click();
  await p.locator('#gsc dl').waitFor();
  assert.equal(await p.inputValue('#direct-url'),'https://two.test/sample-2');
  await p.getByRole('button',{name:'К отчёту проекта'}).click();
@@ -405,15 +417,24 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  const searchGroup=p.locator('#google-pages input[type=search]');
  const requests=pageCalls.length;
  await searchGroup.fill('sample-1');
+ assert.equal(await history.count(),0);
  assert.equal(await trends.locator('.coverage strong').innerText(),'0 / 1');
  assert.equal(await trends.locator('.loss strong').innerText(),'—');
  await searchGroup.fill('');
+ await history.locator('summary').click();
+ await history.getByText('Последние 12 записей').click();
+ await history.locator('li').waitFor();
+ assert.equal(await history.locator('li').count(),1);
  assert.equal(pageCalls.length,requests);
  await period('ga4',28);
  await p.locator('#ga4 dl').waitFor();
  await trends.locator('[data-source=ga4][aria-pressed=false]').click();
  await trends.locator('.trend-row').first().waitFor();
  assert.equal(await trends.locator('.gain strong').innerText(),'2');
+ assert.equal(await trends.locator('.traffic-alert').count(),0);
+ await history.locator('summary').click();
+ await history.getByText('Последние 12 записей').click();
+ await history.getByText('Записей пока нет').waitFor();
  assert.equal(await trends.locator('.trend-row b').first().innerText(),'+79');
  assert.deepEqual(pageCalls.at(-1).body.dateRanges,[{startDate:'56daysAgo',endDate:'29daysAgo'}]);
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

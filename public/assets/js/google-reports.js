@@ -15,9 +15,9 @@
  let endpoint = '/aivisiory/analysis-workspace?'+new URLSearchParams({google:1,lang:cfg.lang})+(cfg.project?'&project_id='+cfg.project:'');
  let targetId = String(cfg.page), url = cfg.url, current = 1, listVersion = 0;
  el('intro').textContent=tr(
-  'Select a Google account and review permissions for each service. Only your resource choices are saved. Reloading ends access in this tab.',
-  'Выберите аккаунт Google и проверьте разрешения для каждого источника. Сохраняется только выбор ресурсов. При перезагрузке вкладки доступ завершится.',
-  'Оберіть акаунт Google і перевірте дозволи для кожного джерела. Зберігається лише вибір ресурсів. Перезавантаження вкладки завершить доступ.');
+  'Select a Google account and review permissions for each service. Resource choices are saved. Save summaries manually. Reloading ends access in this tab.',
+  'Выберите аккаунт Google и проверьте разрешения для каждого источника. Выбор ресурсов сохраняется. Сводки можно сохранить вручную. При перезагрузке вкладки доступ завершится.',
+  'Оберіть акаунт Google і перевірте дозволи для кожного джерела. Вибір ресурсів зберігається. Зведення можна зберегти вручну. Перезавантаження вкладки завершить доступ.');
  const add = (parent,tag,text='',cls='') => {
   const node=document.createElement(tag);
   node.textContent=text;
@@ -406,6 +406,91 @@
   }
   trends.hidden=trends.hidden||!trendActions.childElementCount;
  }
+ function actionPlan(items,state){
+  if(!items.length) return;
+  const plan=add(trendResult,'details','','traffic-history traffic-plan');
+  add(plan,'summary',tr('What to check first','Что проверить в первую очередь','Що перевірити насамперед'));
+  const list=add(plan,'ol');
+  for(const item of items){
+   const values=state.rows.get(item.raw);
+   const li=add(list,'li');
+   button(li,item.raw.slice(homepage().length-1),()=>drill(item.raw),'secondary trend-url');
+   let advice;
+   if(state.name==='gsc'){
+    if(!values[1]) advice=tr('No impressions. Check indexing and the canonical URL.',
+     'Нет показов. Проверьте индексацию и канонический URL.','Немає показів. Перевірте індексацію та канонічний URL.');
+    else if(values[3]>10) advice=tr('Average position beyond 10. Review intent and internal links.',
+     'Средняя позиция за пределами топ-10. Сверьте содержание с запросами и проверьте внутренние ссылки.',
+     'Середня позиція за межами топ-10. Зіставте зміст із запитами й перевірте внутрішні посилання.');
+    else advice=tr('Review the title and snippet for the most visible queries.',
+     'Проверьте заголовок и описание в выдаче по запросам с наибольшим числом показов.',
+     'Перевірте заголовок і опис у видачі за запитами з найбільшою кількістю показів.');
+   }else if(!item.now) advice=tr('No sessions. Check the tag and consent settings.',
+    'Нет сеансов. Проверьте тег GA4 и настройки согласия.','Немає сеансів. Перевірте тег GA4 і налаштування згоди.');
+   else if(values.length===10&&Number(values[8])===0) advice=tr('No key events. Test the expected action and event tracking.',
+    'Нет ключевых событий. Проверьте целевое действие и его отслеживание.',
+    'Немає ключових подій. Перевірте цільову дію та її відстеження.');
+   else advice=tr('Compare the largest traffic sources and check campaign tags.',
+    'Сравните основные источники переходов и проверьте метки кампаний.',
+    'Порівняйте основні джерела переходів і перевірте мітки кампаній.');
+   add(li,'span',advice);
+  }
+ }
+ function trafficSummary(state,stats){
+  const {before,now,matched,limited}=stats;
+  const ga=state.name==='ga4';
+  if(!matched||!Number.isSafeInteger(before)||!Number.isSafeInteger(now)) return;
+  const delta=now-before;
+  const change=before?new Intl.NumberFormat(cfg.lang,{style:'percent',maximumFractionDigits:1,signDisplay:'exceptZero'}).format(delta/before):'';
+  const box=add(trendResult,'div','','traffic-total');
+  add(box,'span',ga?tr('Sessions on matched pages','Сеансы на совпавших страницах','Сеанси на спільних сторінках'):
+    tr('Clicks on matched pages','Клики на совпавших страницах','Кліки на спільних сторінках'));
+  add(box,'strong',metricFormat.format(before)+' → '+metricFormat.format(now));
+  add(box,'b',(delta>0?'+':'')+metricFormat.format(delta)+(change?' · '+change:''),delta<0?'loss':delta?'gain':'steady');
+  if(ga) add(trendResult,'p',tr('A session visiting several pages can count more than once.','Один сеанс может учитываться на нескольких страницах.','Один сеанс може враховуватися на кількох сторінках.'));
+  if(before>=20&&delta<=-before/5){
+   const alert=add(trendResult,'aside','','traffic-alert');
+   add(alert,'strong',limited?tr('Possible drop · partial data','Возможное снижение · неполные данные','Можливе зниження · неповні дані'):
+    tr('Matched pages down at least 20%','Снижение на выбранных страницах от 20%','Зниження на вибраних сторінках від 20%'));
+   add(alert,'span',ga?tr('Start with the largest loss. Check traffic sources and tracking.','Начните с самой большой потери. Проверьте каналы трафика и работу счётчика.','Почніть із найбільшої втрати. Перевірте канали трафіку й роботу лічильника.'):
+    tr('Start with the largest loss. Compare impressions, position and CTR.','Начните с самой большой потери. Сравните показы, позицию и CTR.','Почніть із найбільшої втрати. Порівняйте покази, позицію та CTR.'));
+  }
+  if(filter.value||state.loading) return;
+  const area=add(trendResult,'details','','traffic-history');
+  add(area,'summary',tr('Save and view history','Сохранить и открыть историю','Зберегти й переглянути історію'));
+  const group=segment.value;
+  const scope=segment.selectedOptions[0].textContent;
+  add(area,'p',scope+' · '+tr('Private totals only. Saving replaces today’s entry (UTC).','Только личная сводка. Повторное сохранение обновит запись за сегодня (UTC).','Лише особисте зведення. Повторне збереження оновить сьогоднішній запис (UTC).'));
+  const controls=add(area,'div','','trend-actions');
+  const save=button(controls,tr('Save summary','Сохранить сводку','Зберегти зведення'),()=>load('save'));
+  const list=button(controls,tr('Last 12 entries','Последние 12 записей','Останні 12 записів'),()=>load('list'));
+  const msg=add(area,'p');
+  const results=add(area,'ol');
+  async function load(trend){
+   save.disabled=list.disabled=true;
+   msg.textContent=loading;
+   results.replaceChildren();
+   const valid=()=>area.isConnected&&activeTrend===state&&rowsBySource[state.name]===state;
+   try{
+    await check('0');
+    if(!valid()) return;
+    const body=new URLSearchParams({csrf:cfg.csrf,source:state.name,key:state.key,days:state.days,group,trend});
+    if(trend==='save') for(const [name,value] of Object.entries(stats)) body.set(name,value);
+    const data=await request(endpoint,{method:'POST',body});
+    if(!valid()) return;
+    msg.textContent=trend==='save'?tr('Saved','Сводка сохранена','Зведення збережено'):
+     data.history.length?tr('Saved on · period ending','Сохранено · конец периода','Збережено · кінець періоду'):tr('No entries yet','Записей пока нет','Записів поки немає');
+    for(const item of data.history){
+     const row=add(results,'li');
+     add(row,'span',item.saved_day+' · '+item.period_end);
+     add(row,'strong',metricFormat.format(item.previous_value)+' → '+metricFormat.format(item.current_value));
+     add(row,'span',item.matched_pages+' / '+item.total_pages+' URL'+(Number(item.limited)?tr(' · partial',' · неполные',' · неповні'):''));
+    }
+   }catch(e){
+    if(valid()) msg.textContent=tr('Could not update history. Reload and check access.','Не удалось обновить историю. Обновите страницу и проверьте доступ.','Не вдалося оновити історію. Оновіть сторінку й перевірте доступ.');
+   }finally{save.disabled=list.disabled=false;}
+  }
+ }
  function showTrend(){
   trendResult.replaceChildren();
   const state=activeTrend;
@@ -421,7 +506,7 @@
   }
   if(!state.previous){add(trendResult,'p',loading);return;}
   const prev=state.previous,ga=state.name==='ga4';
-  let total=0,same=0,matched=0;
+  let total=0,same=0,matched=0,priorSum=0,currentSum=0;
   const losses={count:0,top:[]},gains={count:0,top:[]};
   for(const [raw,metrics] of entries){
    if(!metrics[state.name]) continue;
@@ -429,6 +514,7 @@
    if(!prev.rows.has(raw)) continue;
    matched++;
    const before=prev.rows.get(raw),now=Number(metrics[state.name][0]);
+   priorSum+=before;currentSum+=now;
    const delta=now-before;
    if(!delta){same++;continue;}
    const group=delta<0?losses:gains;
@@ -459,6 +545,8 @@
     'Сравниваются только URL, загруженные за оба периода. Страницы без пары исключены.',
     'Порівнюються лише URL, завантажені за обидва періоди. Сторінки без пари виключено.'));
   }
+  trafficSummary(state,{total,matched,before:priorSum,now:currentSum,falling:losses.count,rising:gains.count,
+   period_end:prev.end,limited:Number(!!(prev.more||state.more||matched<total||state.signals.length||prev.signals.length))});
   const scale=Math.max(1,Math.abs(losses.top[0]?.delta||0),gains.top[0]?.delta||0);
   for(const group of [losses,gains]){
    if(!group.count) continue;
@@ -477,9 +565,7 @@
     add(row,'b',(loss?'':'+')+metricFormat.format(item.delta),loss?'loss':'gain');
    }
   }
-  if(losses.count) add(trendResult,'p',ga?
-   tr('Open a URL to check which traffic sources changed.','Откройте URL и проверьте источники трафика.','Відкрийте URL і перевірте джерела трафіку.'):
-   tr('Open a URL to review its queries, impressions and position.','Откройте URL и проверьте запросы, показы и позицию.','Відкрийте URL і перевірте запити, покази та позицію.'));
+  actionPlan(losses.top,state);
  }
  const controls=add(panel,'div','','page-controls');
  const segment=add(controls,'select');
@@ -698,6 +784,7 @@
   let path,baseBody;
   const size=ga?10000:25000;
   state.name=name;
+  state.key=key;
   state.days=days;
   const current=()=>rowsBySource[name]===state;
   async function batch(start,previous=false){
@@ -758,7 +845,8 @@
     const range=ga?tr('Previous vs latest','Предыдущие и последние','Попередні та останні')+' '+duration(true,days)+
       tr(' through yesterday',' по вчера',' до вчора включно'):
      interval(body)+' → '+interval(baseBody)+' PT';
-    state.previous={rows:accepted,signals,more,range};
+    const end=ga?new Date(Date.parse(localDay(started,zone))-86400000).toISOString().slice(0,10):baseBody.endDate;
+    state.previous={rows:accepted,signals,more,range,end};
    }catch(err){
     if(!current()) return;
     state.error=failure(err);
