@@ -382,18 +382,11 @@
   insights.replaceChildren();
   insights.hidden=true;
   for(const jump of document.querySelectorAll('.sources .jump-insights')) jump.hidden=true;
-  const previous=segment.value;
-  segment.options.length=1;
+  if(targetId!=='0') return;
   for(const rule of rules){
-   rule.rows=[];
    const state=rowsBySource[rule.source];
-   if(!state||state.failed||state.loading) continue;
-   const matches=rule.rows=indexed.filter(row=>matchesRule(row,rule));
-   matches.sort((a,b)=>Number(b.pair[1][rule.source][rule.metric])-Number(a.pair[1][rule.source][rule.metric]));
-   if(!matches.length) continue;
-   const label=rule.title+' · '+matches.length;
-   segment.add(new Option(label,rule.id));
-   if(targetId!=='0') continue;
+   if(!rule.rows.length) continue;
+   const label=rule.title+' · '+rule.rows.length;
    if(insights.hidden){
     insights.hidden=false;
     add(insights,'h2',tr('Where to start','С чего начать','З чого почати')).tabIndex=-1;
@@ -407,7 +400,7 @@
    add(card,'small',[state.label,state.more?tr('Partial','Часть страниц','Частина сторінок'):'',qualityNote(state.signals)].filter(Boolean).join(' · '));
    add(card,'h3',label);
    add(card,'p',rule.hint);
-   const [raw,m]=matches[0].pair;
+   const [raw,m]=rule.best.pair;
    const value=rule.source==='ga4'?tr('Sessions','Сеансы','Сеанси')+' · '+metricFormat.format(m.ga4[0]):
     tr('Impressions','Показы','Покази')+' · '+metricFormat.format(m.gsc[1])+'  /  '+tr('Position ','Позиция ','Позиція ')+metricFormat.format(m.gsc[3]);
    add(card,'strong',value);
@@ -420,14 +413,34 @@
     panel.scrollIntoView({block:'start'});
    }).setAttribute('aria-label',tr('View group','Показать группу','Показати групу')+' · '+rule.title);
   }
-  segment.value=previous;
-  if(segment.selectedIndex<0) segment.selectedIndex=0;
-  if(segment.value!==previous) offset=0;
-  segment.hidden=segment.options.length===1;
  }
- function matchesRule(row,rule){
-  const values=row.pair[1][rule.source];
-  return values&&rule.match(values);
+ // Rebuild only when source data changes. Opening a URL reuses these groups.
+ function indexGroups(){
+  const previous=segment.value;
+  segment.options.length=1;
+  for(const rule of rules){
+   const state=rowsBySource[rule.source];
+   rule.rows=[];
+   rule.best=null;
+   rule.sorted=false;
+   if(state&&!state.failed&&!state.loading){
+    let highest=-Infinity;
+    for(const row of indexed){
+     const values=row.pair[1][rule.source];
+     if(!values||!rule.match(values)) continue;
+     rule.rows.push(row);
+     const score=Number(values[rule.metric]);
+     if(score>highest){highest=score;rule.best=row;}
+    }
+   }
+   // An empty or pending group must never fall back to exporting all URLs.
+   if(rule.rows.length||previous===rule.id){
+    const count=state?.loading?loading:(!state||state.failed?'—':rule.rows.length);
+    segment.add(new Option(rule.title+' · '+count,rule.id));
+   }
+  }
+  segment.value=previous;
+  segment.hidden=segment.options.length===1;
  }
 
  filter.type='search';
@@ -493,6 +506,7 @@
    }
   }
   indexed=Array.from(merged,([raw,metrics])=>({search:raw.toLowerCase(),pair:[raw,metrics]}));
+  indexGroups();
   showInsights();
   applyFilter();
  }
@@ -500,6 +514,10 @@
   const needle=filter.value.toLowerCase();
   entries=[];
   const rule=rules.find(r=>r.id===segment.value);
+  if(rule&&!rule.sorted){
+   rule.rows.sort((a,b)=>Number(b.pair[1][rule.source][rule.metric])-Number(a.pair[1][rule.source][rule.metric]));
+   rule.sorted=true;
+  }
   for(const row of rule?rule.rows:indexed) if(!needle||row.search.includes(needle)) entries.push(row.pair);
   renderTable();
  }

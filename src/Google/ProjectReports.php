@@ -32,8 +32,12 @@ final class ProjectReports
     public static function pages(\PDO $db, int $tenant, int $project, string $host, int $page, string $term): array
     {
         if ($page<1 || $page>100000 || strlen($term)>800) throw new \InvalidArgumentException();
-        $where=' FROM project_urls WHERE tenant_id=? AND project_id=? AND url LIKE ? AND LOCATE(?,url)>0';
-        $args=[$tenant,$project,'https://'.$host.'/%',$term];
+        $where=' FROM project_urls WHERE tenant_id=? AND project_id=? AND url LIKE ?';
+        $args=[$tenant,$project,'https://'.$host.'/%'];
+        if ($term!=='') {
+            $where.=' AND LOCATE(?,url)>0';
+            $args[]=$term;
+        }
         $count=$db->prepare('SELECT COUNT(*)'.$where);
         $count->execute($args);
         $total=(int)$count->fetchColumn();

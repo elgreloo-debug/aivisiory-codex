@@ -105,6 +105,9 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
    }
   }
   }
+  if(mode==='no-group'&&!ga&&req.postDataJSON().dimensions?.[0]==='page'){
+   json.rows=json.rows.filter(row=>row.clicks>0);
+  }
   if(mode==='limited'){
    const dims=req.postDataJSON().dimensions;
    if(ga) {
@@ -365,7 +368,25 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  const subset=await downloadReport(p.locator('#google-pages').getByText(/JSON/));
  assert.equal(subset.group,'no-clicks');
  assert.deepEqual(Object.keys(subset.pages),['https://two.test/sample-2','https://two.test/sample-1']);
+ // Changing the date range must never silently widen a filtered export.
+ await period('gsc',90);
+ await p.locator('#gsc dl').waitFor();
+ await insights.locator('.no-clicks').waitFor();
+ assert.equal(await segment.inputValue(),'no-clicks');
+ const refreshed=await downloadReport(p.locator('#google-pages').getByText(/JSON/));
+ assert.deepEqual(Object.keys(refreshed.pages),Object.keys(subset.pages));
+ mode='no-group';
+ await period('gsc',28);
+ await p.locator('#gsc dl').waitFor();
+ await insights.locator('.near-top').waitFor({state:'hidden'});
+ await p.waitForFunction(()=>document.querySelector('#google-pages select option:checked')?.textContent.endsWith(' · 0'));
+ assert.equal(await segment.inputValue(),'no-clicks');
+ assert.equal(await p.locator('#google-pages tbody tr').count(),0);
+ assert.equal(await p.locator('#google-pages').getByText(/JSON/).count(),0);
+ mode='ok';
  await segment.selectOption('');
+ await p.locator('#gsc').getByRole('button',{name:'16 месяцев'}).click();
+ await insights.locator('.near-top').waitFor();
  await insights.locator('.events .insight-url').click();
  await p.locator('#ga4 dl').waitFor();
  assert.equal(await p.inputValue('#direct-url'),'https://two.test/sample-0');

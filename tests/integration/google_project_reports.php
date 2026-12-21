@@ -30,6 +30,14 @@ $a=ProjectCreator::create($db,$t,$u,'one.test');
 $b=ProjectCreator::create($db,$t,$u,'two.test');
 UrlIntake::store($db,$t,$u,$a,array_map(fn($i)=>"https://one.test/item?x=$i",range(1,22)));
 UrlIntake::store($db,$t,$u,$b,['https://two.test/']);
+foreach([['',2,22,2],['0',1,2,2],['%',1,0,0],['x=22',1,1,1]] as [$term,$page,$total,$count]){
+    $result=ProjectReports::pages($db,$t,$a,'one.test',$page,$term);
+    if($result['total']!==$total||count($result['items'])!==$count||$result['page']!==$page)
+        throw new RuntimeException('Unexpected project URL filter result');
+}
+if(ProjectReports::pages($db,$t,$a,'two.test',1,'')['total']!==0||
+   ProjectReports::pages($db,$t+1,$a,'one.test',1,'')['total']!==0)
+    throw new RuntimeException('Unscoped project URL count');
 $foreign=(int)$db->query("SELECT id FROM project_urls WHERE project_id=$b")->fetchColumn();
 expectBlocked(fn()=>ProjectReports::target($db,$t,$a,'one.test',$foreign));
 $write=fn($tenant,$project,$user,$s,$key)=>ProjectReports::save($db,$tenant,$project,$user,'one.test',$s,$key);
