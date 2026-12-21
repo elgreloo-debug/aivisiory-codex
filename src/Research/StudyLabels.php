@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 return [
+    'quality'=>'Ограничения данных|Обмеження даних|Data limitations',
     'shared anchor'=>'Один анкор в подсети|Спільний анкор у підмережі|Shared anchor in subnet',
     'question'=>'Вопрос|Запитання|Question',
     'weekly Δ %'=>'Неделя, %|Тиждень, %|weekly Δ %',

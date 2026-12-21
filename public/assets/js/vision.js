@@ -67,13 +67,14 @@ if(!q('body>aside')){
     document.body.prepend(rail);
   }
   const anchor=(hash,label,key)=>nav(key,label,workspace+'#'+hash);
+  const actions=id=>base+'seo-reports?lang='+lang+'&actions=1&project_id='+id;
   const current=q('[aria-current=page]',rail)?.getAttribute('href');
   const items=[
     nav('home',t('Панель управления','Панель керування','Dashboard'),home),
     nav('folder',t('Проекты','Проєкти','Projects'),home+'#projects'),
     nav('search',t('Анализ страниц','Аналіз сторінок','Page analysis'),workspace),
     anchor('monitor-panel',t('Мониторинг','Моніторинг','Monitoring'),'trend'),
-    nav('star',t('Рекомендации','Рекомендації','Recommendations'),home+'#recent-reports'),
+    nav('star',t('Рекомендации','Рекомендації','Recommendations'),project?actions(project):home+'#projects'),
     anchor('project-reports',t('История анализов','Історія аналізів','Analysis history'),'clock'),
     node('div','cr-heading',t('Инструменты','Інструменти','Tools')),
     anchor('project-audit',t('SEO-аудит','SEO-аудит','SEO audit'),'search')
@@ -81,7 +82,8 @@ if(!q('body>aside')){
   function projectTools(project,workspace){
     return [nav('star','AI Visibility (GEO)',workspace+'&study=11'),
       nav('rank',t('Проверка позиций','Перевірка позицій','Rank tracking'),workspace+'&study=14'),
-      nav('people',t('Конкуренты','Конкуренти','Competitors'),base+'project-seo-comparison?lang='+lang+'&project_id='+project),
+      nav('people',t('Конкуренты','Конкуренти','Competitors'),workspace+'&research=47'),
+      nav('doc',t('Внутренние ссылки','Внутрішні посилання','Internal links'),base+'project-seo-comparison?lang='+lang+'&project_id='+project),
       nav('doc',t('Семантика','Семантика','Keywords'),workspace+'&study=10'),
       nav('folder',t('SEO-отчёты','SEO-звіти','SEO reports'),base+'seo-reports?lang='+lang+'&project_id='+project)];
   }
@@ -96,13 +98,21 @@ if(!q('body>aside')){
         target.searchParams.set('project_id',id);
         a.href=target.href;
       }
+      items[4].href=actions(id);
       items.at(-1).after(...projectTools(id,workspace+'&project_id='+id));
     },{once:true});
   }
-  const study=new URLSearchParams(location.search).get('study');
+  const params=new URLSearchParams(location.search);
+  const study=params.get('study');
   const active=study?workspace+'&study='+study:current||items.find(a=>a.pathname===location.pathname&&!a.hash)?.getAttribute('href');
   for(const a of items)a.removeAttribute('aria-current');
-  const selected=items.find(a=>a.getAttribute('href')===active);
+  let selected=items.find(a=>a.getAttribute('href')===active);
+  if(location.pathname===base+'seo-reports'){
+    selected=items.find(a=>a.pathname===location.pathname&&a.href.includes('actions=1')===(params.get('actions')==='1'));
+  }
+  if(params.get('research')==='47')selected=items.find(a=>a.href?.endsWith('&research=47'));
+  if(location.pathname===dash+'/recommendations')selected=items[4];
+  if(location.pathname===dash+'/competitors')selected=items.find(a=>a.href?.endsWith('&research=47'))||selected;
   if(selected)selected.setAttribute('aria-current','page');
   const shortcuts=all('.cr-anchor',rail);
   const host=q('.cr-host',rail);
@@ -119,6 +129,18 @@ if(!q('body>aside')){
     nav('settings',t('Настройки','Налаштування','Settings'),account('settings')),
     nav('help',t('Помощь','Допомога','Support'),account('support')));
   rail.append(foot);
+  if(!q('[aria-current]',rail)){
+    const section={
+      'transactions':account('wallet'),'notifications':account('notifications'),
+      'account-security':account('settings'),'account-delete':account('settings'),
+      'project-archives':home+'#projects','project-delete':home+'#projects',
+      'project-history':workspace+'#project-reports','seo-action-workspace':project?actions(project):home+'#projects',
+      'large-datasets':workspace,'batch-imports':workspace,'local-page-workspace':workspace
+    }[location.pathname.split('/').pop()];
+    const parent=all('a',rail).find(a=>a.getAttribute('href')===section);
+    if(parent)parent.setAttribute('aria-current','true');
+    else if(section===account('notifications'))foot.prepend(nav('bell',t('Уведомления','Сповіщення','Notifications'),section));
+  }
   const open=node('button','v-toggle',t('☰  Меню','☰  Меню','☰  Menu'));
   open.type='button';
   rail.id='vision-menu';
@@ -186,7 +208,8 @@ function trend(values,labels,dates){
     panel.append(node('p','v-empty',t('Для сравнения нужны хотя бы два анализа в текущей выборке.','Для порівняння потрібні два аналізи у вибірці.','Select at least two checks to see a trend.')));
     return panel;
   }
-  const s=svg('svg',{viewBox:'0 0 620 160',role:'img','aria-label':labels.join(' / ')+' · '+dates.join(' – ')});
+  const description=dates.map((date,i)=>date+' — '+labels.map((label,k)=>label+' '+values[k][i]).join(', '));
+  const s=svg('svg',{viewBox:'0 0 620 160',role:'img','aria-label':description.join('. ')});
   const max=Math.ceil(Math.max(1,...values.flat())/4)*4;
   const x=i=>34+i*560/(dates.length-1);
   const y=v=>132-120*v/max;

@@ -51,6 +51,22 @@ final class StudySources {
     private static function referrals(array $data,string $host):array {
         $currency=$data['metadata']['currencyCode']??null;
         self::requireValue(is_array($data['rows']??null)&&is_string($currency)&&count($data['rows'])<=1000);
+        $meta=$data['metadata'];
+        $flags=[];
+        if(array_key_exists('rowCount',$data)){
+            $count=$data['rowCount'];
+            self::requireValue(is_int($count)&&$count>=count($data['rows']));
+            if($count>count($data['rows']))$flags[]='PARTIAL';
+        }
+        foreach(['subjectToThresholding'=>'THRESHOLDED','dataLossFromOtherRow'=>'GROUPED'] as $key=>$flag){
+            if(!array_key_exists($key,$meta))continue;
+            self::requireValue(is_bool($meta[$key]));
+            if($meta[$key])$flags[]=$flag;
+        }
+        if(array_key_exists('samplingMetadatas',$meta)){
+            self::requireValue(is_array($meta['samplingMetadatas']));
+            if($meta['samplingMetadatas'])$flags[]='SAMPLED';
+        }
         $out=[];
         foreach($data['rows'] as $r){
             $d=self::values($data['dimensionHeaders'],$r['dimensionValues']??[]);
@@ -61,7 +77,7 @@ final class StudySources {
                 &&preg_match('/^\d{8}$/D',$date)===1&&isset($d['sessionSource'],$d['sessionMedium'],$m['sessions'],$m['keyEvents'],$m['totalRevenue']));
             $out[]=['date'=>substr($date,0,4).'-'.substr($date,4,2).'-'.substr($date,6),'source'=>'GA4','url'=>'https://'.$host.$path,
                 'referrer'=>$d['sessionSource'],'verified'=>$d['sessionMedium']==='referral','sessions'=>$m['sessions'],
-                'events'=>$m['keyEvents'],'revenue'=>$m['totalRevenue'],'currency'=>$currency,'agent'=>null,'status'=>null,'bytes'=>null];
+                'events'=>$m['keyEvents'],'revenue'=>$m['totalRevenue'],'currency'=>$currency,'quality'=>$flags?implode(', ',$flags):null,'agent'=>null,'status'=>null,'bytes'=>null];
         }
         return $out;
     }

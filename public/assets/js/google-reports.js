@@ -80,9 +80,19 @@
   if(data.host!==cfg.host || (id!=='0' && id!=='live' && data.url!==url)) throw Error(mismatch);
   for(const guard of guards) guard(data.choices);
  }
+ const unsaved=add(el('saved-pages'),'div');
+ unsaved.hidden=true;
+ add(unsaved,'p',tr('Unsaved URL. Reloading will reset the selection.',
+  'URL не сохранён. При обновлении выбор сбросится.',
+  'URL не збережено. Після оновлення вибір скинеться.'));
+ const saveDirect=button(unsaved,tr('Save page','Сохранить страницу','Зберегти сторінку'),()=>savePage(url,saveDirect));
+ function rememberTarget(){
+  unsaved.hidden=targetId!=='live';
+  history.replaceState(null,'',endpoint+(targetId==='live'?'':'&url_id='+targetId));
+ }
  function options(rows) {
   page.replaceChildren(new Option(projectLabel(),'0'));
-  if(targetId==='live') {const found=rows.find(item=>item.url===url);if(found) targetId=String(found.id);}
+  if(targetId==='live') {const found=rows.find(item=>item.url===url);if(found){targetId=String(found.id);rememberTarget();}}
   if(url && !rows.some(item=>String(item.id)===targetId)) page.add(new Option(url,targetId));
   for(const row of rows) page.add(new Option(row.url,row.id));
   page.value=targetId;
@@ -111,7 +121,7 @@
   url=targetId==='0'?'':page.selectedOptions[0].textContent;
   el('scope').textContent=url||'';
   el('direct-url').value=url||homepage();
-  history.replaceState(null,'',endpoint+(targetId==='live'?'':'&url_id='+targetId));
+  rememberTarget();
   for(const s of sources) s.refresh();
  };
  const within=(host,base)=>host===base||host.endsWith('.'+base);
@@ -370,11 +380,17 @@
   if(!validPage(raw)) return;
   b.disabled=true;
   try {
-   await request(endpoint,{method:'POST',body:new URLSearchParams({csrf:cfg.csrf,page_url:raw})});
+   const saved=await request(endpoint,{method:'POST',body:new URLSearchParams({csrf:cfg.csrf,page_url:raw})});
+   if(raw===url&&targetId==='live'&&saved.id){
+    targetId=String(saved.id);
+    page.selectedOptions[0].value=targetId;
+    rememberTarget();
+   }
    savedPages.add(raw);
    await list(1);
    renderTable();
-  } catch(e) {b.textContent=failure(e); b.disabled=false;}
+  } catch(e) {el('scope').textContent=failure(e);}
+  finally {b.disabled=false;}
  }
  function paint() {
   const merged=new Map();
@@ -439,11 +455,15 @@
    if(!Array.isArray(row.metricValues)||![2,10].includes(row.metricValues.length)) return null;
    const vals=row.metricValues.map(m=>m?.value);
    if(vals.some(v=>typeof v!=='string'||!/^-?\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(v)||!Number.isFinite(Number(v)))) return null;
+   // Only revenue may be negative. Duration and attributed key events may be fractional.
+   if(vals.some((v,i)=>i!==9&&(Number(v)<0||(![6,8].includes(i)&&!Number.isSafeInteger(Number(v)))))) return null;
    return vals;
   }
   const {clicks,impressions,ctr,position}=row;
   if(![clicks,impressions,ctr,position].every(Number.isFinite)
-    ||clicks<0||impressions<0||ctr<0||ctr>1||position<0) return null;
+    ||!Number.isSafeInteger(clicks)||!Number.isSafeInteger(impressions)
+    ||clicks<0||impressions<0||ctr<0||ctr>1||position<0
+    ||(!impressions&&clicks!==0)||Math.abs(ctr-(impressions?clicks/impressions:0))>0.00005) return null;
   return [clicks,impressions,ctr*100,position];
  }
  function loadPages(name,key,days,api) {
@@ -578,6 +598,7 @@
     const host=value.startsWith('sc-domain:')?value.slice(10):new URL(value).hostname;
     choose(value,host);return;
    }
+   streamNote.textContent='';
    const active=++lookup;
    hosts.hidden=true;
    hosts.replaceChildren();
@@ -608,14 +629,20 @@
      if(!more) break;
     } while(true);
     // An inactive site can still have an explicit web stream in the Admin API.
-    if(!domains.size || (cfg.host&&!domains.has(cfg.host))) {
+    if(!cfg.host || !domains.has(cfg.host)) {
      try {
       for await(const data of adminPages(value+'/dataStreams',()=>active===lookup)) {
        for(const stream of data.dataStreams||[]) {
         try {collect(new URL(stream.webStreamData?.defaultUri).hostname);} catch {}
        }
       }
-     } catch(err){if(!domains.size||err instanceof DiscoveryError) throw err;}
+     } catch(err){
+      if(!domains.size||err instanceof DiscoveryError) throw err;
+      if(active!==lookup) return;
+      streamNote.textContent=tr('Web streams unavailable. Only recently active domains are listed.',
+       'Потоки недоступны. В списке только домены с недавней активностью.',
+       'Потоки недоступні. У списку лише домени з недавньою активністю.');
+     }
     }
     if(active!==lookup) return;
     const blank=new Option(hostHint,'');blank.disabled=true;
@@ -626,6 +653,8 @@
     updateSites();
    } catch(err){if(active===lookup){status.textContent=failure(err);chooser.value='';}}
   };
+  const streamNote=add(root,'small');
+  streamNote.setAttribute('role','status');
   const status=add(root,'div');
   status.setAttribute('role','status');
   const output=add(root,'div');
@@ -643,6 +672,7 @@
   function clear() {
    pending.delete(name);
    lookup++;
+   streamNote.textContent='';
    if(ga){hosts.hidden=true;hosts.replaceChildren();}
    delete rowsBySource[name];paint();
    clearTimeout(timer);

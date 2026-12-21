@@ -2,12 +2,19 @@
 declare(strict_types=1);
 require_once __DIR__.'/../src/Finance/WalletIntegrityAudit.php';
 use AIVisiory\Finance\WalletIntegrityAudit;
-if(!in_array('sqlite',PDO::getAvailableDrivers(),true)){echo "PARTIAL: PDO SQLite unavailable\n";exit(0);}
-$db=new PDO('sqlite::memory:',null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
-$db->exec('CREATE TABLE wallet_accounts(id INTEGER PRIMARY KEY,available_cents INTEGER NOT NULL,reserved_cents INTEGER NOT NULL)');
-$db->exec('CREATE TABLE billable_operations(id INTEGER PRIMARY KEY,wallet_id INTEGER,state TEXT,quote_cents INTEGER,reserved_cents INTEGER,charged_cents INTEGER)');
-$db->exec('CREATE TABLE wallet_ledger(id INTEGER PRIMARY KEY,wallet_id INTEGER,operation_id INTEGER,event_key TEXT,event_type TEXT,available_delta_cents INTEGER,reserved_delta_cents INTEGER,external_reference TEXT)');
-$db->exec('CREATE TABLE wallet_topups(id INTEGER PRIMARY KEY,wallet_id INTEGER,amount_cents INTEGER,provider_capture_id TEXT,state TEXT)');
+if(PHP_SAPI!=='cli'||getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES'
+ ||!str_starts_with((string)getenv('AIVISIORY_DSN'),'mysql:')){
+ fwrite(STDERR,"SKIP: disposable MySQL required\n");exit(77);
+}
+$db=new PDO(getenv('AIVISIORY_DSN'),getenv('AIVISIORY_DB_USER'),getenv('AIVISIORY_DB_PASSWORD'),[
+ PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC
+]);
+if($db->query('SELECT DATABASE()')->fetchColumn()!=='aivisiory_integration_test')exit(77);
+// Temporary tables shadow the application's tables only for this connection.
+$db->exec('CREATE TEMPORARY TABLE wallet_accounts(id BIGINT PRIMARY KEY,available_cents BIGINT NOT NULL,reserved_cents BIGINT NOT NULL)');
+$db->exec('CREATE TEMPORARY TABLE billable_operations(id BIGINT PRIMARY KEY,wallet_id BIGINT,state TEXT,quote_cents BIGINT,reserved_cents BIGINT,charged_cents BIGINT)');
+$db->exec('CREATE TEMPORARY TABLE wallet_ledger(id BIGINT PRIMARY KEY,wallet_id BIGINT,operation_id BIGINT,event_key TEXT,event_type TEXT,available_delta_cents BIGINT,reserved_delta_cents BIGINT,external_reference TEXT)');
+$db->exec('CREATE TEMPORARY TABLE wallet_topups(id BIGINT PRIMARY KEY,wallet_id BIGINT,amount_cents BIGINT,provider_capture_id TEXT,state TEXT)');
 $db->exec("INSERT INTO wallet_accounts VALUES(1,450,0)");
 $db->exec("INSERT INTO billable_operations VALUES(7,1,'CHARGED',1000,0,550)");
 $db->exec("INSERT INTO wallet_topups VALUES(3,1,1000,'CAPTURE_123456','COMPLETED')");

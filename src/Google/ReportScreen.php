@@ -56,7 +56,11 @@ try {
                 if (!is_string($target) || !ProjectReports::matches($target,$host)) throw new InvalidArgumentException();
                 \AIVisiory\Dashboard\UrlIntake::store($db,$tenant,$user,$project,[$target]);
                 header('Content-Type: application/json');
-                echo json_encode(['saved'=>true]); exit;
+                $q=$db->prepare('SELECT id FROM project_urls WHERE tenant_id=? AND project_id=? AND url_hash=UNHEX(SHA2(?,256))');
+                $q->execute([$tenant,$project,$target]);
+                $savedId=$q->fetchColumn();
+                if(!$savedId)throw new InvalidArgumentException();
+                echo json_encode(['saved'=>true,'id'=>(string)$savedId]); exit;
             }
             if (!is_string($_POST['source']??null) || !is_string($_POST['key']??null)) throw new InvalidArgumentException();
             ProjectReports::save($db,$tenant,$project,$user,$host,$_POST['source'],$_POST['key']);

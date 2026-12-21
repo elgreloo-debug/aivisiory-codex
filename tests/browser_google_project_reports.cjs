@@ -48,7 +48,7 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
     {siteUrl:'https://one.test/',permissionLevel:'siteRestrictedUser'},
     {siteUrl:'https://one.test/',permissionLevel:'siteFullUser'}
    ]};
-  } else if(path.pathname.endsWith('/dataStreams')) json={dataStreams:[]};
+  } else if(path.pathname.endsWith('/dataStreams')) json={dataStreams:['quiet.test','one.test'].map(h=>({webStreamData:{defaultUri:'https://'+h+'/a'}}))};
   else if(path.pathname.endsWith('/sites')) json={siteEntry:['sc-domain:other.test','sc-domain:one.test','sc-domain:two.test'].map(siteUrl=>({siteUrl,permissionLevel:'siteOwner'}))};
   else if(path.pathname.endsWith('/accountSummaries')) {
    const n=path.searchParams.get('pageToken')?2:1;
@@ -91,7 +91,7 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
    else if(mode==='429') {status=429;json={error:{status:'RESOURCE_EXHAUSTED'}};}
    else if(mode==='403'||mode==='401') {status=Number(mode);json={error:{status:'DENIED'}};}
    else {
-    json={rows:ga?[{metricValues:metrics}]:[{clicks:mode==='slow'?999:17,impressions:42,ctr:0.4,position:2}]};
+    json={rows:ga?[{metricValues:metrics}]:[{clicks:mode==='slow'?999:17,impressions:42,ctr:mode==='slow'?0.4:17/42,position:2}]};
     if(mode==='slow') await new Promise(r=>setTimeout(r,400));
    }
   }
@@ -104,6 +104,10 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
      json.rowCount=2;
     } else json.metadata=dims?{dataLossFromOtherRow:true}:{subjectToThresholding:true};
    } else json.metadata=dims?{firstIncompleteHour:'2026-11-01T01:00:00-07:00'}:{first_incomplete_date:'2026-11-01'};
+  }
+  if(mode==='inconsistent'&&!req.postDataJSON().dimensions){
+   if(ga)json.rows[0].metricValues=[{value:'-15'},...metrics.slice(1)];
+   else Object.assign(json.rows[0],{clicks:11,impressions:100,ctr:0.94});
   }
   if(mode==='bad-metric'&&!req.postDataJSON().dimensions){
    if(ga) json.rows[0].metricValues=[{value:' '},...metrics.slice(1)];
@@ -271,11 +275,12 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  const pages=await downloadReport(p.locator('#google-pages').getByText(/JSON/));
  assert.deepEqual(pages.sources.map(s=>s.quality).flat().sort(),['GROUPED','PROVISIONAL']);
  assert.deepEqual(Object.keys(pages.pages),['https://one.test/found?ref=a']);
- mode='bad-metric';
+ for(mode of ['bad-metric','inconsistent']){
  for(const source of ['gsc','ga4']){
   await period(source,90);
   await p.locator('#'+source+' [role=status]').filter({hasText:/Ошибка запроса/}).waitFor();
   assert.equal(await p.locator('#'+source+' dl').count(),0);
+ }
  }
  mode='bad-envelope';
  await period('gsc',28);
@@ -414,6 +419,7 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
   await p.locator('#'+service+' select').first().selectOption(service==='ga4'?'properties/2':'sc-domain:two.test');
   if(service==='ga4'){
    await p.locator('#ga4-domain').waitFor();
+   assert.deepEqual(await p.locator('#ga4-domain option:enabled').evaluateAll(opts=>opts.map(o=>o.value)),['one.test','quiet.test','two.test']);
    await p.selectOption('#ga4-domain','two.test');
   }
   assert.equal(await p.inputValue('#domain'),'two.test');
@@ -456,6 +462,14 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  assert.equal(await p.locator('#ga4-domain option:enabled').count(),0);
  assert.equal(await p.locator('#ga4 dl').count(),0);
  assert.deepEqual(errors,[]);
+ await p.fill('#direct-url','https://four.test/check?x=1');
+ await p.click('#direct button');
+ await p.getByText(/URL не сохранён/).waitFor();
+ await p.getByRole('button',{name:'Сохранить страницу'}).click();
+ await p.waitForURL(u=>Number(u.searchParams.get('url_id'))>0);
+ assert(!p.url().includes('check'));
+ await p.reload();
+ assert.equal(await p.inputValue('#direct-url'),'https://four.test/check?x=1');
  console.log('PASS Pacific month boundaries, leap year, filtered JSON, access recheck on both exports');
  console.log('PASS 3 pagination cycles, two valid second pages, filtered GSC sites, keyboard tables');
  console.log('PASS 2 projects, scoped pages, OAuth consent, reports, paging, errors, isolation and disconnect',calls.length,'details',detailCalls.length,'pages',pageCalls.length);

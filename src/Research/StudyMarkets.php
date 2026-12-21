@@ -7,7 +7,7 @@ trait StudyMarkets {
         $network=$addresses=$last=$out=$daily=$seen=$incomplete=$owners=$anchors=[];
         foreach($rows as $i=>$r){
             $ip=inet_pton($r['ip']);
-            self::check($ip!==false&&$r['dnsDate']<=$r['date']&&$r['code']>=100&&$r['code']<=599);
+            self::check($ip!==false&&$r['dnsDate']<=$r['date']&&$r['code']>=200&&$r['code']<=599);
             $domain=strtolower(parse_url($r['source'],PHP_URL_HOST));
             $subnet=strlen($ip)===4?inet_ntop(substr($ip,0,3)."\0").'/24':inet_ntop(substr($ip,0,8).str_repeat("\0",8)).'/64';
             $key=self::key($r,'index date');
@@ -33,7 +33,7 @@ trait StudyMarkets {
         foreach($daily as $index=>$dates){
             $prior=$date=null;
             foreach($dates as $day=>$domains){
-                $gap=$date?(strtotime($day)-strtotime($date))/86400:null;
+                $gap=$date?(strtotime($day.' UTC')-strtotime($date.' UTC'))/86400:null;
                 $complete=!isset($incomplete[$index][$day]);
                 $comparable=$complete&&$gap==1&&!isset($incomplete[$index][$date]);
                 $stats[$index][$day]=['domains'=>$complete?count($domains):null,'interval days'=>$gap,
@@ -85,7 +85,7 @@ trait StudyMarkets {
                 ResearchImport::url($update);
                 self::check(in_array(strtolower(parse_url($update,PHP_URL_HOST)),['status.search.google.com','developers.google.com'],true));
             }
-            if(!$old||strtotime($r['date'])-strtotime($old['date'])!==86400)$series[$key]=[];
+            if(!$old||strtotime($r['date'].' UTC')-strtotime($old['date'].' UTC')!==86400)$series[$key]=[];
             $s=&$series[$key];
             $s[]=$r['rank']?100/$r['rank']:0;
             if(count($s)>30)array_shift($s);

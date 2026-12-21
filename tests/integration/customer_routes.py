@@ -66,6 +66,12 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                                 !!document.title,new Set(ids).size===ids.length]
                     }''')
                     assert state==['uk' if lang=='ua' else lang,1,1,360,True,True],(lang,key,state)
+                    assert page.locator('#vision-menu [aria-current]').count()==1,(key,lang)
+                    if key=='dashboard':
+                        assert page.locator('#vision-menu a[href*="research=47"]').count()==1
+                        assert page.locator('#vision-menu a[href*="actions=1"]').count()==1
+                        graph=page.locator('.v-pair svg[role=img]').first.get_attribute('aria-label')
+                        assert '2026-11-01' in graph and ' 4,' in graph and ' 6.' in graph,graph
                     if key=='large-datasets':
                         page.set_viewport_size({'width':320,'height':750})
                         field=page.locator('#upload-file')

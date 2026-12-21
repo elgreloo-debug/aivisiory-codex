@@ -17,7 +17,7 @@ final class ClientRail {
         if($project){
             $items+=[
                 'study'=>[$workspace.'&study=10',$text('Исследования','Дослідження','Research'),'M4 20V9m5 11V4m5 16v-7m5 7V6'],
-                'compare'=>['/aivisiory/project-seo-comparison'.$query,$text('Конкуренты','Конкуренти','Competitors'),'M4 7h16m-5-5 5 5-5 5M20 17H4m5-5-5 5 5 5'],
+                'compare'=>['/aivisiory/project-seo-comparison'.$query,$text('Внутренние ссылки','Внутрішні посилання','Internal links'),'M4 7h16m-5-5 5 5-5 5M20 17H4m5-5-5 5 5 5'],
                 'reports'=>['/aivisiory/seo-reports'.$query,$text('SEO-отчёты','SEO-звіти','SEO reports'),'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 5h6']
             ];
         }

@@ -5,6 +5,7 @@ require_once __DIR__.'/ResearchImport.php';
 require_once __DIR__.'/StudyMarkets.php';
 require_once __DIR__.'/StudySources.php';
 require_once __DIR__.'/StudyRevenue.php';
+require_once __DIR__.'/../ServiceWorkbench/AttributedCount.php';
 
 final class Study {
     use StudyMarkets, StudyRevenue;
@@ -56,9 +57,15 @@ final class Study {
     }
     public function normalize(int $type,array $rows):array {
         $schema=$this->examples($type)[0];
+        if($type===12)$schema['quality']=null;
         if(!$rows||!array_is_list($rows)||count($rows)>($type===10?5000:1000))throw new \InvalidArgumentException('LIMIT');
         $unique=[];
         foreach($rows as $i=>$r){
+            if($type===12&&is_array($r)){
+                $r+=['quality'=>null];
+                if($r['quality']!==null&&(!is_string($r['quality'])||!preg_match('/^(?:PARTIAL|THRESHOLDED|SAMPLED|GROUPED)(?:, (?:PARTIAL|THRESHOLDED|SAMPLED|GROUPED)){0,3}$/D',$r['quality'])))
+                    throw new \InvalidArgumentException('QUALITY');
+            }
             if(!is_array($r)||array_diff_key($r,$schema)||array_diff_key($schema,$r))throw new \InvalidArgumentException('HEADER');
             $row=[];
             foreach($schema as $key=>$sample){
@@ -66,7 +73,10 @@ final class Study {
                 if($type===10&&is_string($r['source'])&&strtoupper($r['source'])==='DATAFORSEO'&&in_array($key,['url','target','clicks'],true)&&($v===null||$v==='')){$row[$key]=null;continue;}
                 if(($sample===null||in_array($key,['actual','revenue','events','sessions','referrer','gscClicks','pixel'],true))&&($v===null||$v==='')){$row[$key]=null;continue;}
                 if(in_array($key,['hrefs','listedName','listedAddress','listedPhone','draft'],true)&&$v===''){$row[$key]='';continue;}
-                if(is_bool($sample)){
+                if($type===12&&$key==='events'){
+                    $v=\AIVisiory\ServiceWorkbench\AttributedCount::normalize($v);
+                    self::check($v<=1000000000);
+                }elseif(is_bool($sample)){
                     $v=match($v){'true',true,'1',1=>true,'false',false,'0',0=>false,default=>throw new \InvalidArgumentException('BOOLEAN')};
                 }elseif(is_int($sample)||in_array($key,['zero','volume','searches','pixel','bytes','sessions','events','status','gscClicks'],true)){
                     $v=filter_var(is_bool($v)?null:$v,FILTER_VALIDATE_INT,['options'=>['min_range'=>0,'max_range'=>1000000000]]);
@@ -144,6 +154,10 @@ final class Study {
         $last=$out=[];
         foreach($rows as $r){
             self::check(in_array($r['review'],['pending','reviewed','rejected'],true));
+            if($r['review']==='rejected'){
+                $out[]=$r+['conflict'=>null,'previous'=>null,'cited'=>null,'suggestion'=>null,'action'=>'rejected'];
+                continue;
+            }
             $key=self::key($r,'engine prompt fact url');
             $cited=$r['citation']===$r['url'];
             $out[]=$r+['conflict'=>$r['claim']!==$r['approved'],'previous'=>$last[$key]??null,'cited'=>$cited,

@@ -45,10 +45,15 @@ try{
     $s=new AIVisiory\Research\Study('large.example');
     foreach($s::TYPES as $type=>$label){
         $rows=$s->examples($type);
+        if($type===12){
+            $rows[0]['quality']='PARTIAL, THRESHOLDED';
+            $rows[0]['events']=0.125;
+        }
         $v=$h->saveStudy($type,'version',$rows);
         verifyHistory($v===$h->saveStudy($type,'version',$rows));
         $copy=$h->studyPage($type,$v,0)['selected'];
         verifyHistory(count($copy['rows'])===2);
+        if($type===12)verifyHistory($copy['rows'][0]['quality']==='PARTIAL, THRESHOLDED'&&$copy['rows'][0]['events']===0.125);
         $s->run($type,$copy['rows']);
         refuseHistory(fn()=>$h->studyPage($type===10?11:10,$v,0));
         $peer=new History($db,$f->tenant,$f->other,$f->projects[0],'large.example');

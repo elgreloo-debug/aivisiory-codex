@@ -53,6 +53,11 @@ $graph=SiteInternalLinkGraph::analyze([
  ['url'=>$url,'links'=>['https://factor-fixture.example.test/related']],
  ['url'=>'https://factor-fixture.example.test/related','links'=>[]],
 ]);
+$stamp='2026-03-01 12:00:00';
+$graph['snapshot_provenance']=[
+    'captured_at_by_url'=>array_fill_keys(array_keys($graph['result']['incoming_links']),$stamp),
+    'earliest_captured_at'=>$stamp,'latest_captured_at'=>$stamp,'timestamps_are_database_capture_times'=>false,
+];
 $reports['project_scoped_local']=ProjectGraphFactorIntegration::attach($reports['project_scoped_local'],$graph);
 
 $items=[];$scenarioCounts=[];$scenarioChanges=[];
@@ -90,10 +95,11 @@ $summary=['version'=>'v462','canonical_factor_count'=>count($items),'scenarios'=
  'scope'=>'Local synthetic HTML, a synthetic HTTP_CAPTURE, supplied keyword/text snapshots and in-memory project scope; no external traffic or MySQL writes.',
  'important'=>'Fixture OBSERVED/NEEDS_REVIEW is not factor certification. Every factor remains blocked on persistence, authenticated tenant ACL, billing/cost, client render and persisted recheck; provider-dependent sources are not connected.',
  'factors'=>$items];
-$out=$root.'/verification/v462';if(!is_dir($out)&&!mkdir($out,0770,true)&&!is_dir($out))throw new RuntimeException('OUTPUT_DIR');
+$out=sys_get_temp_dir().'/factor-probe-'.bin2hex(random_bytes(8));if(!is_dir($out)&&!mkdir($out,0770,true)&&!is_dir($out))throw new RuntimeException('OUTPUT_DIR');
 file_put_contents($out.'/factor_fixture_probe_summary.json',json_encode($summary,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
+fwrite(STDERR,"Synthetic results: ".$out.PHP_EOL);
 $fp=fopen($out.'/FACTOR_349_FIXTURE_PROBE_MATRIX.csv','wb');if(!$fp)throw new RuntimeException('CSV_OPEN');
-fputcsv($fp,['factor_id','category','factor','fixture_observation_status','fixture_statuses_json','fixture_sources_json','evidence_fields_json','recommendation_types_json','limitation_present_json','algorithm_evidence_present','full_e2e_certified','blocked_gates_json']);
-foreach($items as $item)fputcsv($fp,[$item['factor_id'],$item['category'],$item['factor'],$item['fixture_observation_status'],json_encode($item['fixture_statuses'],JSON_UNESCAPED_UNICODE),json_encode($item['fixture_sources']??[],JSON_UNESCAPED_UNICODE),json_encode($item['evidence_fields']??[],JSON_UNESCAPED_UNICODE),json_encode($item['recommendation_types'],JSON_UNESCAPED_UNICODE),json_encode($item['limitation_present'],JSON_UNESCAPED_UNICODE),$item['algorithm_evidence_present']?'YES':'NO','NO',json_encode($item['blocked_gates'])]);
+fputcsv($fp,['factor_id','category','factor','fixture_observation_status','fixture_statuses_json','fixture_sources_json','evidence_fields_json','recommendation_types_json','limitation_present_json','algorithm_evidence_present','full_e2e_certified','blocked_gates_json'],',','"','');
+foreach($items as $item)fputcsv($fp,[$item['factor_id'],$item['category'],$item['factor'],$item['fixture_observation_status'],json_encode($item['fixture_statuses'],JSON_UNESCAPED_UNICODE),json_encode($item['fixture_sources']??[],JSON_UNESCAPED_UNICODE),json_encode($item['evidence_fields']??[],JSON_UNESCAPED_UNICODE),json_encode($item['recommendation_types'],JSON_UNESCAPED_UNICODE),json_encode($item['limitation_present'],JSON_UNESCAPED_UNICODE),$item['algorithm_evidence_present']?'YES':'NO','NO',json_encode($item['blocked_gates'])],',','"','');
 fclose($fp);
 echo json_encode(array_diff_key($summary,['factors'=>true]),JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n";

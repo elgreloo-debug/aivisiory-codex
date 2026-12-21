@@ -1,7 +1,7 @@
 'use strict';
 const filter=document.querySelector('#filter');
 const entries=Array.from(document.querySelectorAll('tbody tr'),tr=>[tr,Array.from(tr.cells,c=>c.textContent.toLowerCase())]);
-filter.addEventListener('input',()=>{
+filter?.addEventListener('input',()=>{
   const term=filter.value.toLowerCase().trim();
   let visible=0;
   for(const [index,[tr,text]] of entries.entries()){
@@ -67,7 +67,7 @@ if(branch){
   branch.addEventListener('change',()=>filter.dispatchEvent(new Event('input')));
   filter.dispatchEvent(new Event('input'));
 }
-document.querySelector('#csv').onclick=()=>{
+if(filter)document.querySelector('#csv').onclick=()=>{
   const table=document.querySelector('table');
   const lines=Array.from(table.rows).filter(row=>!row.hidden).map(row=>Array.from(row.cells).filter(c=>!c.hidden).map(c=>c.textContent));
   window.downloadReportCsv('AIVisiory-'+document.querySelector('[name=study]').value,lines,lines[0].length);
@@ -153,7 +153,7 @@ if(columns&&grid){
   columns.hidden=false;
   const choices=[];
   Array.from(grid.rows[0].cells).forEach((header,index)=>{
-    if(index===0)return;
+    if(index===0||header.dataset.key==='quality')return;
     const label=document.createElement('label');
     const box=document.createElement('input');
     box.type='checkbox';

@@ -17,21 +17,33 @@ trait StudyRevenue {
         self::check($paid===$cents);
         return $parts;
     }
+    private static function precision(string $currency):int {
+        return match($currency){
+            'BIF','CLP','DJF','GNF','ISK','JPY','KMF','KRW','PYG','RWF','UGX','VND','VUV','XAF','XOF','XPF'=>0,
+            'BHD','IQD','JOD','KWD','LYD','OMR','TND'=>3,
+            'CLF','UYW'=>4,
+            default=>2
+        };
+    }
     private function sales(array $rows):array {
         $orders=$pages=$out=[];
         foreach($rows as $r){
             $key=self::key($r,'date url currency');
             $id=$r['transaction'];
-            self::check(round($r['amount'],2)===$r['amount']&&round($r['refund'],2)===$r['refund']);
+            $digits=self::precision($r['currency']);
+            $scale=10**$digits;
+            self::check(round($r['amount'],$digits)===$r['amount']&&round($r['refund'],$digits)===$r['refund']);
             $signature=self::key($r,'date url currency amount refund channels');
             self::check($r['refund']<=$r['amount']&&(!isset($orders[$id])||$orders[$id]===$signature));
             if(!isset($orders[$id])){
                 $orders[$id]=$signature;
-                $value=(int)round(100*$r['amount'])-(int)round(100*$r['refund']);
+                $value=(int)round($scale*$r['amount'])-(int)round($scale*$r['refund']);
                 $channels=array_map('trim',explode('>',$r['channels']));
                 self::check(count($channels)<=30&&!in_array('',$channels,true));
                 $page=&$pages[$key];
                 $page['total']=($page['total']??0)+$value;
+                self::check($page['total']<=9007199254740991);
+                $page['scale']=$scale;
                 $page['meta']=['date'=>$r['date'],'url'=>$r['url'],'currency'=>$r['currency']];
                 foreach(['first'=>[reset($channels)=>1],'last'=>[end($channels)=>1],'linear'=>array_count_values($channels)] as $model=>$weights){
                     foreach(self::split($value,$weights) as $channel=>$v)
@@ -44,12 +56,12 @@ trait StudyRevenue {
             $pages[$key]['queries'][$r['query']]=$r['clicks'];
         }
         foreach($pages as $p){
-            $out[]=$p['meta']+['model'=>'net','segment'=>'—','amount'=>$p['total']/100];
+            $out[]=$p['meta']+['model'=>'net','segment'=>'—','amount'=>$p['total']/$p['scale']];
             $p['GSC estimate']=self::split($p['total'],$p['queries']);
             foreach(['GSC estimate','first','last','linear'] as $model){
                 self::check(array_sum($p[$model])===$p['total']);
                 foreach($p[$model] as $name=>$value)
-                    $out[]=$p['meta']+['model'=>$model,'segment'=>$name,'amount'=>$value/100];
+                    $out[]=$p['meta']+['model'=>$model,'segment'=>$name,'amount'=>$value/$p['scale']];
             }
         }
         return $out;
@@ -58,10 +70,11 @@ trait StudyRevenue {
         $out=[];
         foreach($rows as $r){
             self::check($r['lowVisits']<=$r['highVisits']&&$r['margin']<=1&&$r['conversion']<=1&&(!$r['complete']||$r['actual']!==null));
+            $digits=self::precision($r['currency']);
             $unit=$r['conversion']*$r['average']*$r['margin'];
             $diff=$r['complete']&&$r['seasonal']>0?round(100*($r['actual']/$r['seasonal']-1),2):null;
-            $out[]=['date'=>$r['date'],'currency'=>$r['currency'],'forecast'=>round($unit*$r['visits']-$r['cost'],2),
-                'low'=>round(max(0,$r['lowVisits']-$r['visits'])*$unit,2),'high'=>round(max(0,$r['highVisits']-$r['visits'])*$unit,2),
+            $out[]=['date'=>$r['date'],'currency'=>$r['currency'],'forecast'=>round($unit*$r['visits']-$r['cost'],$digits),
+                'low'=>round(max(0,$r['lowVisits']-$r['visits'])*$unit,$digits),'high'=>round(max(0,$r['highVisits']-$r['visits'])*$unit,$digits),
                 'seasonal Δ %'=>$diff,'action'=>!$r['complete']?'check collection':($diff===null?'no baseline':(abs($diff)>=20?'review':'monitor'))]+$r;
         }
         return $out;

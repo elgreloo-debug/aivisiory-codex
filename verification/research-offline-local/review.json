@@ -114,7 +114,7 @@
     "src/ServiceWorkbench/AttributedCount.php": "8d541caea5609675d09ed77fff7e55fb68b3f9f8130eacd05c2655d0076f6bd4",
     "tests/integration/project_switch.py": "7bed0e8b49d168ab6d9c67838ef11b3ad2b04aca50dc3d931d0170975bf9d8bd",
     "tests/integration/history_links.php": "5966a5bd7f695dd98ad4a6b6a411bc15b4e4eea2f2d5f32563d7a022b0242461",
-    "tests/integration/customer_routes.py": "2054a6d198d32d904e94a0e024b1a1a53bffaef9472c34f80c9f25f29fe2faec",
+    "tests/integration/customer_routes.py": "6e3b584c418f6bf7f69774acbad415363135e8818863aa38d67fe526eab8a365",
     "public/analysis_workspace.php": "2bc88aa7d6d927f2a724f3566342df75b8ac29963e23f296806b9d7c0c1a7e14",
     "public/project_route.php": "20bce346aa77edaa45dc62d6dc6b6337b7b573972edd3db6947170ae3bf21a9a",
     "tests/integration/replay_research.py": "bb47603eed80cd66414b1b9aef3e71c1ebbd78a429b8e44fd9aababa19e2967b",
@@ -148,32 +148,32 @@
     "src/Research/History.php": "95b31e9731b004e5539619d6f336ede2cda949f2f1d27e258be7dd9e43e40171",
     "src/Research/ResearchImport.php": "95a90ad4d16cb331cbe37830ea3d1d11ade7bbbbbc7c5fb99424d6da78e43706",
     "src/Research/HistoryView.php": "d5223881eb03e9ed1f627bf1554a9a7041d6be287410b1d7dc19df15b8258316",
-    "tests/integration/research_history.php": "9d7c7db8e143fc7ae27977da46d0647d593124bb4636d50460c5045996b1e231",
+    "tests/integration/research_history.php": "4933a81f3832d956f3e7e9f17eeb5174a9eb61fdeb9b56d4890dcc5b95f2eaf4",
     "tests/integration/research_history_ui.py": "a3ebe8591dac1f72e99a3b1019a3517c307139006fa7452a7196af04ec6fbd78",
     "sql/066_research_history.sql": "a5b201b01844a6e84a03afd57191979260c1909f2466ce4eb1c74205b449cd1b",
     "scripts/research_geo.php": "aa9c2364a7dc4ce4ab036389795439d829f11ef1a9c6dc716195d17f047c0738",
     "public/assets/css/study.css": "1bebfacd6f45372fd97dc8208a1fbc6e510517ca970bee40afa75efdd0b662e1",
-    "public/assets/js/study.js": "21a37262592b52b27161bbe49283cb17e81407596b6b4d6fb0d8f2923a8f41d8",
-    "tests/study.php": "a574b177deab829011775e6962c2418e77446525daa2f650ec2f70d2f7534c32",
-    "src/Research/StudyRevenue.php": "31d7897e46f54e8ba9a6b5fb1f19a6e6f5f4c1a3241a94ad27de344c0785a4ab",
-    "src/Research/Study.php": "900f7d01fe2b3cdfc4e5f38eea0701d29dd97b0b7cc4044bed0391b7e5c1721f",
-    "src/Research/StudySources.php": "8cf3cc85b959578e179ed4bf83199514d07dea1f2861e36a8ebdbc4c2acb4cb1",
-    "src/Research/StudyMarkets.php": "9259c583db4e570ecc4765289ed83a9480720126d68bd83f74042d2e8f1c2032",
-    "src/Research/StudyLabels.php": "00661d9a4f9fbd596b7f22e56e81264f6d2cf53c71b73e882db339968d93be12",
-    "src/Research/StudyView.php": "3467efd8d9c677b2225d31caacab5361aa529f7d2274fcfd6e0f94bfc2a085ce",
+    "public/assets/js/study.js": "07f8844b8bfbb931ece84fad27530239120e601a43669b6eb7f43941d8c977c9",
+    "tests/study.php": "77b0f7d9798a641d799f9c1e08c8c3c09f319ecd8192896fdc61b01feb94adc9",
+    "src/Research/StudyRevenue.php": "2b20ae63b98190b499587cb865baa9292f90f800d3ad54abd65f988d4124ef9c",
+    "src/Research/Study.php": "e5164d028290ec452d54f57d3a814ce042633b14ff901ba6d65a0a4ee7d354ef",
+    "src/Research/StudySources.php": "68f27c73a43f1239337b181295eb35af3d10fce1eea2d7c59ef563873dfece3c",
+    "src/Research/StudyMarkets.php": "aadaab03d8f818788b36737c9df2f8bd06fa85c9fff564ec2b31a88f0722b034",
+    "src/Research/StudyLabels.php": "aaceba35aeb836e8496588fa2e41b4bd86d5454b97c0bc2d5ff20c63b02ece40",
+    "src/Research/StudyView.php": "540498b6c6b6165847d806b74ab2fc4d0941103e794822e3fd7fe86cc0760b94",
     "src/Dashboard/DashboardView.php": "01a632392355dd79d6764edfd514e5b2893ffd6fd1b1a939cad078e93ef26525",
-    "src/Navigation/ClientRail.php": "9b41c14b59bd13412e6024408508379155564a17582b116d790fc3d3af461ec7",
+    "src/Navigation/ClientRail.php": "c82db929f08e8fb61f471ab341e2bb9127214caa8ad84f3ad77d284d83f68c97",
     "public/assets/js/cabinet.js": "165fd0b1a51acc3137382512130946dd79cb912a64878ebe2b5f62f9e10b73a2",
     "public/assets/css/cabinet.css": "a4b4a8a88ff962c7ea99937383a2d7ad372010cb39aa1d7d8dae998ccaa67ce0",
     "public/account_security.php": "aa019c376e6f88cf411d029279415afc1287ce112cb43877937d4c4e1156fcbd",
     "public/ai_demo.php": "9447123ab74b9d27e9f61c0b5e37c54b04bc212c9ab38d60512e33a5e821b75f",
     "public/assets/css/vision.css": "578ff65436b45e8da4bf67f888aeab866ec36053d20ebcb1f63f98732a125c27",
-    "public/assets/js/vision.js": "e0d348b4725aed6a1591e0789f97b2d693c20c8b172403527f4cc54aded05334",
+    "public/assets/js/vision.js": "edcf69a479673a171e7f283ef16065c7d53f0f2496916c4403dea9566e2b568b",
     "public/batch_imports.php": "f288920dde547650477c8f1d70196c14b83b97d023fef3f1b9f0e9825b90c078",
     "public/local_page_workspace.php": "11659b28b410ec1eff18006f7e9d1145a94102e7e097eeae72d5261aefd95234",
     "public/notifications.php": "f1be73404e39ee2707f5dcaece3072a99e336611787e4f6139d696114d60bb51",
     "public/seo_action_workspace.php": "6e2ec8e537ebab760eb5d174e21bad8d9a712cec1a7031e933dd0212bb180950",
-    "public/seo_reports.php": "a97396ea4ca6cfeeea8b6763d712d0616996f8e773d94a2df9a574bebf5ee428",
+    "public/seo_reports.php": "b57f057fef16e838d3ffaab9576fed8a312b889db1c1d2abb3861e4726c41efb",
     "public/settings.php": "4c8386afbc55ab95ef397ded6240f20467011b2faafd231f24cce906e7b3c0cb",
     "public/support.php": "f6e16c613ac05157e751a9447cbdf9856ed02ef4dc3d980f0d35226f342d55c6",
     "src/Account/AccountPage.php": "365368a21699ff509401017ad6970623db7a0f48f63bc1504594bac663e91959",
@@ -181,7 +181,7 @@
     "src/Dashboard/ProjectComparisonView.php": "8bac423cdd3f3a74398dcabf0815f8cb0f842b2bc4a50c17a2ad59cf9ee8cc4a",
     "src/Dashboard/ProjectHistoryView.php": "b77ffa99d43b777f2040f242d722cacd0425f93ca8a5eb4fc0e48eb929d8c1c3",
     "src/Finance/WalletPage.php": "0f6fe34646296d80b71fc144cbf606358455bc1a4ddadfab99515e46be162426",
-    "src/Google/ReportScreen.php": "602fd38fd6182cda865ce8b16a0809935f8855fd8c2d426fe00c107347d48474"
+    "src/Google/ReportScreen.php": "e5ba323af5f9f56912834f0ccc7ee6bb4b25b74527a4d6734c423b7f1ba0d8f8"
   },
   "chat_scope": {
     "webkit": [
@@ -570,5 +570,8 @@
   "p0_navigation_recheck": {
     "engine": "chromium",
     "scope": "Synthetic customer routes (29 per locale, both import settings), history UI, project switch and revocation. Other engines require separate validation."
+  },
+  "cabinet_audit_recheck": {
+    "scope": "Synthetic PHP and disposable MySQL, Chromium customer_routes both modes, project_switch, history UI and research_csv. Column locking also checked with Node. Other engine results are historical expectations only, see CI for new runs."
   }
 }

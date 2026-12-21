@@ -89,3 +89,46 @@ must($peers[0]['same IP']===2&&$peers[0]['shared anchor']&&$peers[0]['confidence
 $q=$s->examples(10)[0];
 must($s->run(10,[$q,array_replace($q,['query'=>'HOW TO BREW COFFEE'])])['duplicates']===1);
 echo "PASS shared signals and case-insensitive duplicate import\n";
+
+$ga['rows'][0]['dimensionValues'][1]['value']='shop.example';
+$ga['rowCount']=42;
+$ga['metadata']+=['subjectToThresholding'=>true,'dataLossFromOtherRow'=>true,'samplingMetadatas'=>[['samplesReadCount'=>'20','samplingSpaceSize'=>'100']]];
+foreach(['0.5','3.0','12.345678'] as $events){
+    $ga['rows'][0]['metricValues'][1]['value']=$events;
+    $r=$convert(12,$ga)[0];
+    must((float)$r['events']===(float)$events&&$r['quality']==='PARTIAL, THRESHOLDED, GROUPED, SAMPLED');
+}
+invalid(fn()=>$convert(12,array_replace($ga,['rowCount'=>0])));
+$ga['rows'][0]['metricValues'][1]['value']='1.0000001';
+invalid(fn()=>$convert(12,$ga));
+$fact=$s->examples(11)[0];
+$rejected=array_replace($fact,['claim'=>$fact['approved'],'review'=>'rejected']);
+$both=$s->run(11,[$rejected,$fact])['result'];
+must($both[0]['action']==='rejected'&&$both[0]['suggestion']===null&&$both[1]['previous']===null);
+$order=$s->examples(15)[0];
+invalid(fn()=>$s->run(15,[array_replace($order,['currency'=>'JPY','amount'=>10.25])]));
+foreach([['JPY',101,1,100],['KWD',1.234,0.001,1.233],['USD',1.25,0.01,1.24]] as [$currency,$amount,$refund,$net]){
+    $data=$s->run(15,[array_replace($order,compact('currency','amount','refund'))])['result'];
+    foreach(array_unique(array_column($data,'model')) as $model){
+        $sum=array_sum(array_column(array_filter($data,fn($r)=>$r['model']===$model),'amount'));
+        must(abs($net-$sum)<1e-8);
+    }
+}
+$link=$s->examples(13)[0];
+invalid(fn()=>$s->run(13,[array_replace($link,['code'=>103])]));
+$timezone=date_default_timezone_get();
+try{
+    foreach(['UTC','America/Los_Angeles'] as $zone){
+        date_default_timezone_set($zone);
+        foreach(['2026-03-08','2026-11-01'] as $day){
+            $start=new DateTimeImmutable($day);
+            $next=$start->modify('+1 day')->format('Y-m-d');
+            $stats=$s->run(13,[array_replace($link,['date'=>$day]),array_replace($link,['date'=>$next])])['result'][1];
+            must($stats['interval days']==1&&$stats['lost']===0&&$stats['gained']===0);
+            $ranks=[];
+            for($i=6;$i>=0;$i--)$ranks[]=array_replace($s->examples(14)[0],['date'=>$start->modify("-$i days")->modify('+1 day')->format('Y-m-d')]);
+            must($s->run(14,$ranks)['result'][6]['visibility +1d']===14.29);
+        }
+    }
+}finally{date_default_timezone_set($timezone);}
+echo "PASS GA4 partial imports and fractional events, currency splits, GEO rejection, interim HTTP, DST\n";

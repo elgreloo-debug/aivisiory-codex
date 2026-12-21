@@ -22,7 +22,15 @@ try {
  if(!\AIVisiory\Dashboard\ProjectRepository::activeProject($db,$tenant,$user,$project))throw new RuntimeException('FORBIDDEN');
  $requested=filter_var($_GET['page']??1,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>100000]]);
  if(!$requested)throw new InvalidArgumentException('INVALID_PAGE');
- $result=RecentReports::pageForProject($db,$tenant,$user,$project,$requested,50);
+ $actions=($_GET['actions']??'')==='1';
+ if($actions){
+  [$labels['title'],$labels['empty']]=match($lang){
+   'ru'=>['Рекомендации по страницам','Нет сохранённых проверок с проблемами.'],
+   'uk'=>['Рекомендації для сторінок','Немає збережених перевірок із проблемами.'],
+   default=>['Page recommendations','No saved checks with issues.']
+  };
+ }
+ $result=RecentReports::pageForProject($db,$tenant,$user,$project,$requested,50,'',$actions?'issues':'all');
  $reports=$result['rows'];
  $page=$result['page'];
  $pages=$result['pages'];
@@ -42,7 +50,7 @@ try {
    $target=$page+$step;
    if(!$step){echo ' <span aria-current="page">'.$page.' / '.$pages.'</span> ';continue;}
    if($target<1||$target>$pages)continue;
-   $href='/aivisiory/seo-reports?'.http_build_query(['project_id'=>$project,'lang'=>$lang,'page'=>$target]);
+   $href='/aivisiory/seo-reports?'.http_build_query(['project_id'=>$project,'lang'=>$lang,'page'=>$target]+($actions?['actions'=>1]:[]));
    echo '<a rel="'.($step<0?'prev':'next').'" href="'.$e($href).'">'.($step<0?$previous:$next).'</a>';
   }
   echo '</nav>';

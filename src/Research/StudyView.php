@@ -57,7 +57,13 @@ $tr=static fn($s)=>explode('|',$s)[['ru'=>0,'uk'=>1,'en'=>2][$lang]];
 $csrf='<input type="hidden" name="csrf" value="'.$e(Security::csrfToken()).'">';
 $selected=$session['selected'];
 $rows=$selected['rows']??$sample;
-$results=$study->run($type,$rows)['result'];
+try{
+    $results=$study->run($type,$rows)['result'];
+}catch(InvalidArgumentException|TypeError){
+    if(!$selected)throw new InvalidArgumentException('INVALID_SAMPLE');
+    $results=[];
+    $error=true;
+}
 $title=$tr(Study::TYPES[$type]);
 $labels=require __DIR__.'/StudyLabels.php';
 $name=$selected['label']??'DEMO';
@@ -122,7 +128,10 @@ echo \AIVisiory\Navigation\ClientRail::html('study',$lang,$project,$active['host
 <?php if(!empty($m['failed'])):?><p>#<?=$m['version']?> · <?=$tr('Ошибка формата. Нужен новый файл.|Помилка формату. Потрібен новий файл.|Invalid format. Upload a new file.')?></p><?php continue;endif?>
 <p><a href="<?=$e($url)?>&amp;version=<?=$m['version']?>">#<?=$m['version']?></a> · <?=$alert['created_at']?> UTC · <?=$tr('Проверить|Перевірити|Review')?> <?=$m['count']?> · <?=$tr('Повторить|Повторити|Retry')?> <?=$m['retry']?></p>
 <?php endforeach?></details><?php endif?>
-<section id="results"><h2><?=$e($name)?> · <?=count($results)?></h2>
+<?php if($results):?><section id="results"><h2><?=$e($name)?> · <?=count($results)?></h2>
+<?php if($type===12&&array_filter(array_column($results,'quality'))):?>
+<p role="status"><?=$tr('GA4 · данные ограничены. PARTIAL — часть строк, THRESHOLDED — пороги, SAMPLED — выборка, GROUPED — объединение строк. Не используйте их как полный итог.|GA4 · дані обмежено. PARTIAL — частина рядків, THRESHOLDED — пороги, SAMPLED — вибірка, GROUPED — об’єднання рядків. Не вважайте їх повним підсумком.|GA4 data limitations. PARTIAL — missing rows, THRESHOLDED — privacy thresholds, SAMPLED — sampling, GROUPED — grouped rows. Do not treat these as complete totals.')?></p>
+<?php endif?>
 <?php if($version):?><p>#<?=$version?> · <?=$tr('Дубли исключены|Дублі вилучено|Duplicates removed')?> <?=$selected['duplicates']?></p><?php endif?>
 <?php if($type===21):?><label><?=$tr('Филиал|Філія|Branch')?> <select id="location"><?php foreach($results as $i=>$item):?><option value="<?=$i?>"><?=$e($item['branch'].' · '.$item['location'])?></option><?php endforeach?></select></label><?php endif?>
 <div class="table-actions">
@@ -132,8 +141,8 @@ echo \AIVisiory\Navigation\ClientRail::html('study',$lang,$project,$active['host
 <div id="study-grid" role="region" tabindex="0" aria-label="<?=$title?>">
 <table><caption><?=$title?></caption><thead><tr><?php foreach(array_keys($results[0]) as $k):?><th scope="col" data-key="<?=$e($k)?>"><?=$e(isset($labels[$k])?$tr($labels[$k]):$k)?></th><?php endforeach?></tr></thead>
 <tbody><?php foreach($results as $r):?><tr><?php foreach($r as $v):?><td><?=$v===null?'—':(is_bool($v)?($v?$tr('Да|Так|Yes'):$tr('Нет|Ні|No')):$e($v))?></td><?php endforeach?></tr><?php endforeach?></tbody></table></div>
-</section>
-<?php if($version&&$type===13):?><details><summary>Disavow</summary><form id="disavow" method="post"><p role="alert" hidden><?=$tr("Проверьте выбор и доступ|Перевірте вибір і доступ|Check selection and access")?></p><?=$csrf?>
+</section><?php endif?>
+<?php if($results&&$version&&$type===13):?><details><summary>Disavow</summary><form id="disavow" method="post"><p role="alert" hidden><?=$tr("Проверьте выбор и доступ|Перевірте вибір і доступ|Check selection and access")?></p><?=$csrf?>
 <?php foreach(array_unique(array_column($results,'domain')) as $d):if($d===$active['hostname'])continue;?>
 <label><input type="checkbox" name="disavow[]" value="<?=$e($d)?>"> <?=$e($d)?></label><?php endforeach?>
 <label><input type="checkbox" name="confirm" value="yes" required> <?=$tr('Я проверил выбор. Только файл.|Я перевірив вибір. Лише файл.|Reviewed. File only.')?></label>
