@@ -31,19 +31,19 @@
   ],
   "browser": {
     "Chromium": [
-      "PASS project audit coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV chromium ru",
-      "PASS project audit coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV chromium uk",
-      "PASS project audit coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV chromium en"
+      "PASS project audit guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV chromium ru",
+      "PASS project audit guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV chromium uk",
+      "PASS project audit guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV chromium en"
     ],
     "WebKit": [
-      "PASS project audit coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV webkit ru",
-      "PASS project audit coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV webkit uk",
-      "PASS project audit coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV webkit en"
+      "PASS project audit guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV webkit ru",
+      "PASS project audit guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV webkit uk",
+      "PASS project audit guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV webkit en"
     ],
     "Firefox": [
-      "PASS project audit coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV firefox ru",
-      "PASS project audit coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV firefox uk",
-      "PASS project audit coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV firefox en"
+      "PASS project audit guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV firefox ru",
+      "PASS project audit guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV firefox uk",
+      "PASS project audit guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV firefox en"
     ]
   },
   "csv": [
@@ -92,11 +92,12 @@
     "src/Platform/DataForSeoAdapter.php": "269538d3e874e8b4ba3d494abdca107a4decea0f626a6112f8bd12f5b5cab456",
     "src/AI/GroqIntegrationContract.php": "8a560a278bd0df8f37e8292ca266cb121bdf2e8582a492432b9fd777a5a0ab00",
     "config/research_services.json": "8f6a7bc59648a6a4a7016e2911f5ee69166623c65205a5394ac321963e82c131",
-    "public/assets/js/project-audit.js": "10b2118e99fa08f2b5fb176cba6c2b4a73120cb49f23715f9956638ef72ebade",
-    "tests/browser_audit_quality.cjs": "e3b1855e1665fad92e619a8185d577a783993163fd23f5128cfeddf32122ff47",
-    "tests/integration/research_csv.py": "825b84d27fe5851c56cb2265f62acacb557eadba66ead221513168c7ecb1094b",
+    "public/assets/js/project-audit.js": "90944f0b6f79392a02a48f1ee82408c9895149bedc42af1ac4e5c4befb8a6211",
+    "tests/browser_audit_quality.cjs": "09d3f8eb12d7ce23ff71abbdd4b0c742aefa65449403ec47644f3c2d2c4c4bf8",
+    "tests/integration/research_csv.py": "48a4cb1bd0b429e98151901ea182b562445d452195bf206e992168b9344cb2ba",
     "public/assets/js/research.js": "c1ddda8f9aac13b01dbed29366af0194639b92ab8f87747847ac9435db27e77a",
-    "public/assets/css/research.css": "562a7bc593d69a5c499452b0e648de66f0900379a3c1a316be9c08804b8a4b56"
+    "public/assets/css/research.css": "562a7bc593d69a5c499452b0e648de66f0900379a3c1a316be9c08804b8a4b56",
+    "public/assets/css/project-audit.css": "0c057847b54d5894539b0b3c8d5dbf2c0436ffdf71a0897f7af6f082d31b6464"
   },
   "chat_scope": {
     "webkit": [
@@ -136,5 +137,21 @@
       "PASS ua 29 customer routes, guest denial and private report links"
     ],
     "manual_screen_reader": false
+  },
+  "audit_guidance": {
+    "viewport": "375x812",
+    "checks": [
+      "HTTP 404/410",
+      "LCP",
+      "INP",
+      "CLS"
+    ],
+    "keyboard": "Enter",
+    "axe_chromium": [
+      "PASS axe WCAG 2.1 A/AA open audit advice ru",
+      "PASS axe WCAG 2.1 A/AA open audit advice uk",
+      "PASS axe WCAG 2.1 A/AA open audit advice en"
+    ],
+    "manual_device_verified": false
   }
 }

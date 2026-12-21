@@ -65,6 +65,12 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 assert ['SERP · Google "A", mobile',queries,'100'+('' if lang!='en' else ',')+'000'] in [[a,b,c.replace('\xa0','').replace('\u202f','')] for a,b,c in imported]
                 assert any(r[1]=='CLS' and r[2]=='0'+decimal+'101' for r in imported)
                 assert any('P2 · LCP 2'+decimal+'5001 →' in r[1] for r in imported)
+                for metric in ['CLS','LCP']:
+                    advice=[row for row in imported if row[1].startswith('P2 · '+metric+' ')]
+                    assert len(advice)==5 and len({row[0] for row in advice})==5
+                    assert 'large.example · Google "A", mobile · ' in advice[0][2]
+                    assert advice[0][2].endswith('2026-10-01')
+                assert not any(r[1].startswith(('P1 · HTTP','P2 · INP')) for r in imported)
                 assert any(r[1]=='TOP 3' and r[2]=='<0'+decimal+'01%' for r in imported)
                 assert any(r[1]=='TOP 10' and r[2]=='>99'+decimal+'99%' for r in imported)
                 assert any(row[1]=="'-test" for row in imported)

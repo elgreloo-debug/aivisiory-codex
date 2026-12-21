@@ -55,6 +55,32 @@ const assert=require('node:assert/strict');
    await coverage('0/4');
    await upload({broken:0,cls:0});
    await coverage('2/4');
+   const advice=p.locator('#audit-content details[data-issue]');
+   const hypothesis={ru:'Гипотеза',uk:'Гіпотеза',en:'Hypothesis'}[lang];
+   const noAdvice=async()=>{
+    assert.equal(await advice.count(),0);
+    assert(!await p.evaluate(label=>window.rows.some(row=>row[0]===label),hypothesis));
+   };
+   await noAdvice();
+   await upload({broken:1,lcp:2.51,inp:201,cls:.101});
+   await coverage('4/4');
+   assert.deepEqual(await advice.evaluateAll(items=>items.map(item=>item.dataset.issue)),['HTTP','LCP','INP','CLS']);
+   for(const group of await advice.all()){
+    const toggle=group.locator('summary');
+    assert((await toggle.boundingBox()).height>=44);
+    await toggle.press('Enter');
+    const lines=group.locator('p');
+    assert(await lines.first().isVisible());
+    const rows=await p.evaluate(title=>window.rows.filter(row=>row[1]===title),await toggle.textContent());
+    assert.equal(rows.length,5);
+    assert(rows[0][2].includes('demo.example · Test · ')&&rows[0][2].endsWith('2026-01-01'));
+    assert.equal(rows[1][0],hypothesis);
+    assert.deepEqual(await lines.allTextContents(),rows.map(([label,,text])=>label+' · '+text));
+   }
+   const after=await p.evaluate(()=>window.rows.slice(-2));
+   assert(after.every(row=>row[1]==='demo.example'));
+   assert(after[1][2].startsWith({ru:'Ещё не выполнена',uk:'Ще не виконана',en:'Not performed yet'}[lang]));
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await upload({broken:1,inp:201,cls:0.1,lcp:2.5});
    await coverage('4/4');
    assert.equal(await p.locator('#audit-content strong').count(),2);
@@ -80,6 +106,8 @@ const assert=require('node:assert/strict');
    assert.equal(await p.evaluate(()=>window.rows.filter(row=>row[0]==='Domain Authority').length),13);
    await upload({broken:0,cls:0.1,lcp:2.5,inp:200});
    assert.equal(await p.locator('#audit-content strong').count(),0);
+   await coverage('4/4');
+   await noAdvice();
    assert.equal(await months.count(),0);
    for(const invalid of [{domain:'other.example'},{top10:3,tracked:2},{geo:{'   ':[1,0,0]}},{average:0},{market:'a\nb'}]){
     await upload(invalid);
@@ -138,7 +166,7 @@ const assert=require('node:assert/strict');
    assert.equal(await p.locator('#audit-csv').isDisabled(),false);
    assert.deepEqual(errors,[]);
    await p.close();
-   console.log('PASS project audit coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV',engine,lang);
+   console.log('PASS project audit guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV',engine,lang);
   }
  } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

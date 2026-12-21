@@ -152,14 +152,66 @@
       'Частки за моделями обчислюються від кількості відповідей кожної моделі. Загальні частки враховують усі відповіді разом. Частка вашого URL в оглядах ШІ рахується лише серед запитів з оглядом. Риска означає брак даних або нульовий знаменник.',
       'Each model uses its own answer count. Overall rates pool all answers. URL coverage uses only queries with an AI Overview. A dash means missing data or a zero denominator.'));
     const issues=[];
-    if(d.broken>0)issues.push(['P1 · HTTP 404/410 × '+n(d.broken),t('Проверьте адреса. Если страница переехала, обновите ссылки и настройте 301 на эквивалент. Повторите обход, чтобы посетители попадали на рабочие страницы.',
-      'Перевірте адреси. Якщо сторінка переїхала, оновіть посилання та налаштуйте 301 на аналог. Повторіть обхід для перевірки доступності.',
-      'Check URLs. For moved pages update links and redirect to an equivalent page. Crawl again to verify visitors can reach it.')]);
-    for(const [metric,value,limit,hint] of [
-      ['LCP',d.lcp,2.5,t('Проверьте главный баннер, сожмите изображение и уберите отложенную загрузку с первого экрана.','Перевірте банер, стисніть зображення та приберіть відкладене завантаження з першого екрана.','Check the hero image, compress it and avoid lazy loading above the fold.')],
-      ['INP',d.inp,200,t('Проверьте длинные обработчики кликов, разделите их на короткие задачи.','Перевірте довгі обробники кліків, розділіть їх.','Identify and split long click handlers.')],
-      ['CLS',d.cls,.1,t('Зарезервируйте место под изображения и баннеры.','Зарезервуйте місце під зображення й банери.','Reserve space for images and banners.')]
-    ])if(value>limit)issues.push(['P2 · '+metric+' '+n(value)+' → ≤ '+n(limit),hint+' '+t('Повторите замер на том же устройстве.','Повторіть замір на тому ж пристрої.','Measure again on the same device.')]);
+    const issue=(key,title,action,hypothesis,benefit,verify)=>{
+      issues.push({key,title,lines:[
+        [t('Объект','Об’єкт','Scope'),[d.domain,d.market,source,d.date].join(' · ')],
+        [t('Гипотеза','Гіпотеза','Hypothesis'),hypothesis],
+        [t('Что сделать','Що зробити','Action'),action],
+        [t('Ожидаемая польза','Очікувана користь','Expected benefit'),benefit],
+        [t('Проверка','Перевірка','Verification'),verify]
+      ]});
+    };
+    if(d.broken>0)issue('HTTP','P1 · HTTP 404/410 × '+n(d.broken),
+      t('Найдите ссылки на эти адреса. Исправьте опечатки и обновите ссылки. Если страница переехала, проверьте 301 на её новый адрес. Для удалённых страниц без замены оставьте 404 или 410.',
+        'Знайдіть посилання на ці адреси. Виправте помилки й оновіть посилання. Якщо сторінка переїхала, перевірте 301 на нову адресу. Для видалених сторінок без заміни залиште 404 або 410.',
+        'Locate links to these URLs and correct typos. For moved pages, check the 301 to the new URL. Keep 404 or 410 for deleted pages with no replacement.'),
+      t('Внутренние ссылки могут вести на старые адреса. Сводка не содержит списка URL.',
+        'Внутрішні посилання можуть вести на старі адреси. Зведення не містить списку URL.',
+        'Internal links may point to old addresses. The summary has no URL list.'),
+      t('Посетители смогут пройти по ссылкам до нужной страницы.',
+        'Відвідувачі зможуть перейти за посиланнями до потрібної сторінки.',
+        'Visitors can follow links to the intended page.'),
+      t('Повторите обход тех же страниц. Проверьте конечный статус 200 для исправленных ссылок и отсутствие цепочек перенаправлений.',
+        'Повторіть обхід тих самих сторінок. Перевірте кінцевий статус 200 для виправлених посилань і відсутність ланцюжків перенаправлень.',
+        'Crawl the same pages again. Confirm that corrected links end at HTTP 200 without redirect chains.'));
+    const performance=[
+      ['LCP',d.lcp,2.5,' s',
+        t('Найдите элемент LCP в профиле загрузки. Если это изображение, сожмите его и отключите отложенную загрузку для него.',
+          'Знайдіть елемент LCP у профілі завантаження. Якщо це зображення, стисніть його й вимкніть для нього відкладене завантаження.',
+          'Identify the LCP element in the loading trace. If it is an image, compress it and disable lazy loading for that image.'),
+        t('Основной элемент может поздно начинать загрузку.','Основний елемент може пізно починати завантаження.','The main element may start loading late.'),
+        t('Основное содержимое появится раньше.','Основний вміст з’явиться раніше.','Main content can appear sooner.')],
+      ['INP',d.inp,200,' ms',
+        t('Запишите медленное взаимодействие. Разделите длинный обработчик на короткие задачи, отложите второстепенную работу.',
+          'Запишіть повільну взаємодію. Розділіть довгий обробник на короткі завдання, відкладіть другорядну роботу.',
+          'Trace a slow interaction. Split long handlers into short tasks and defer nonessential work.'),
+        t('JavaScript может блокировать обработку ввода.','JavaScript може блокувати обробку введення.','JavaScript may block input handling.'),
+        t('Страница быстрее отреагирует на действия пользователя.','Сторінка швидше реагуватиме на дії користувача.','The page can respond faster to input.')],
+      ['CLS',d.cls,.1,'',
+        t('Найдите смещающиеся блоки и зарезервируйте место под изображения и баннеры.',
+          'Знайдіть блоки, що зміщуються, і зарезервуйте місце під зображення та банери.',
+          'Locate shifting elements and reserve space for images and banners.'),
+        t('Поздно загруженные элементы могут сдвигать текст.','Елементи, що завантажуються пізніше, можуть зсувати текст.','Late-loading elements may shift text.'),
+        t('Текст и кнопки останутся на месте при загрузке.','Текст і кнопки залишаться на місці під час завантаження.','Text and buttons can stay in place as the page loads.')]
+    ];
+    for(const [key,value,limit,unit,action,hypothesis,benefit] of performance){
+      if(value==null||value<=limit)continue;
+      const target=key+' ≤ '+n(limit,unit);
+      issue(key,'P2 · '+key+' '+n(value)+' → ≤ '+n(limit,unit),action,hypothesis,benefit,
+        t('Повторите замер на том же устройстве и в тех же условиях. Цель — ',
+          'Повторіть вимірювання на тому самому пристрої за тих самих умов. Ціль — ',
+          'Measure again on the same device under the same conditions. Target ')+target+'.');
+    }
+    const followUp=[
+      [t('Перед изменениями','Перед змінами','Before changing anything'),
+        t('Сохраните исходную версию и согласуйте изменения. Сначала проверьте их на стенде. Если стало хуже, верните сохранённую версию.',
+          'Збережіть початкову версію та погодьте зміни. Спочатку перевірте їх на стенді. У разі погіршення відновіть збережену версію.',
+          'Save the original version and obtain approval. Test in staging first. Restore the saved version if results get worse.')],
+      [t('Повторная проверка','Повторна перевірка','Recheck'),
+        t('Ещё не выполнена. После проверки укажите дату и источник нового замера.',
+          'Ще не виконана. Після перевірки вкажіть дату та джерело нового вимірювання.',
+          'Not performed yet. Record the date and source of the new measurement after testing.')]
+    ];
     const checks=[['HTTP 404/410',d.broken],['LCP',d.lcp],['INP',d.inp],['CLS',d.cls]];
     const missing=checks.filter(([,value])=>value==null).map(([name])=>name);
     const coverage=t('Проверки HTTP и скорости','Перевірки HTTP і швидкості','HTTP and speed checks')
@@ -172,10 +224,13 @@
     add(content,'p',summary).id='audit-coverage';
     if(issues.length){
       add(content,'h3',t('Как исправить','Як виправити','How to fix'));
-      for(const [title,hint] of issues){
-        add(content,'strong',title);
-        add(content,'p',hint);
+      for(const {key,title,lines} of issues){
+        const group=add(content,'details');
+        group.dataset.issue=key;
+        add(add(group,'summary'),'strong',title);
+        for(const [label,text] of lines)add(group,'p',label+' · '+text);
       }
+      for(const [label,text] of followUp)add(content,'p',label+' · '+text);
     }
     const rows=[
       [d.demo?'DEMO':'JSON',root.dataset.project,root.dataset.host],
@@ -192,7 +247,10 @@
       rows.push(['Domain Authority',month.title.slice(0,7),month.textContent]);
     }
     for(const note of about.querySelectorAll('p'))rows.push([about.querySelector('summary').textContent,'',note.textContent]);
-    for(const [issue,hint] of issues)rows.push([t('Как исправить','Як виправити','How to fix'),issue,hint]);
+    for(const {title,lines} of issues){
+      for(const [label,text] of lines)rows.push([label,title,text]);
+    }
+    if(issues.length)for(const [label,text] of followUp)rows.push([label,d.domain,text]);
     const button=$('audit-csv');
     button.onclick=()=>window.downloadReportCsv('audit-'+root.dataset.project+'-'+(d.demo?'demo':'json'),rows,3);
     button.disabled=false;

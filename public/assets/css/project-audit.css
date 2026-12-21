@@ -25,3 +25,6 @@
 #seo-menu a:hover,#seo-menu a:focus-visible{background:#5934b4;text-decoration:underline}
 #seo-menu small{font-size:.72rem;color:#ded9ff}
 #serp-snapshots{overflow-wrap:anywhere;min-width:0;margin-bottom:1.25rem}#serp-snapshots summary{cursor:pointer;padding:.5rem 0}#serp-snapshots li{margin:.45rem 0}
+#project-audit [data-issue]{margin:.75rem 0;overflow-wrap:anywhere}
+#project-audit [data-issue] summary{box-sizing:border-box;min-height:44px;padding:.75rem;background:white;color:#392176;cursor:pointer}
+#project-audit [data-issue] summary:focus-visible{outline:3px solid #5934b4;outline-offset:2px}
