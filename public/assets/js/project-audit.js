@@ -198,25 +198,49 @@
     button.disabled=false;
   }
   let revision=0;
+  let timer;
+  function stopRead(){
+    revision++;
+    clearTimeout(timer);
+    content.setAttribute('aria-busy','false');
+  }
   const input=$('audit-file');
   input.addEventListener('change',async()=>{
     const file=input.files[0];
     if(!file)return;
-    const rev=++revision;
+    input.value='';
+    stopRead();
+    const rev=revision;
+    content.setAttribute('aria-busy','true');
+    content.replaceChildren();
+    $('audit-error').textContent='';
+    $('audit-source').textContent=t('Читаем файл…','Читаємо файл…','Reading file…');
     $('audit-csv').disabled=true;
     $('audit-csv').onclick=null;
     try{
       if(file.size>65536)throw Error();
-      const data=JSON.parse(await file.text());
-      if(rev===revision)show(data);
+      timer=setTimeout(()=>{
+        if(rev!==revision)return;
+        stopRead();
+        $('audit-source').textContent='—';
+        $('audit-error').textContent=t('Не удалось прочитать файл за 15 секунд. Выберите его ещё раз.',
+          'Не вдалося прочитати файл за 15 секунд. Виберіть його ще раз.',
+          'Could not read the file within 15 seconds. Select it again.');
+      },15000);
+      const text=await file.text();
+      if(rev!==revision)return;
+      const data=JSON.parse(text);
+      show(data);
     }catch{
       if(rev!==revision)return;
       content.replaceChildren();
       $('audit-source').textContent='—';
       $('audit-error').textContent=t('Проверьте проект, домен, дату и значения в JSON.','Перевірте проєкт, домен, дату та значення JSON.','Check project, domain, date and JSON values.');
+    }finally{
+      if(rev===revision)stopRead();
     }
   });
-  $('audit-reset').onclick=()=>{revision++;input.value='';show(sample);};
+  $('audit-reset').onclick=()=>{stopRead();input.value='';show(sample);};
   $('audit-example').onclick=()=>{
     const link=document.createElement('a');
     link.href=URL.createObjectURL(new Blob([JSON.stringify(sample,null,2)],{type:'application/json'}));

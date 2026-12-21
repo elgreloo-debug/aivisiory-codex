@@ -89,9 +89,56 @@ const assert=require('node:assert/strict');
     await p.click('#audit-reset');
    }
    await coverage('4/4');
+   // Simulate a slow disk, a lost read and a late completion, without a network.
+   await p.evaluate(()=>{
+    const read=File.prototype.text;
+    File.prototype.text=function(){
+     if(this.name!=='slow.json')return read.call(this);
+     return new Promise(resolve=>{window.finishRead=()=>resolve(JSON.stringify({
+       project:'42',domain:'demo.example',demo:false,market:'Slow',days:7,date:'2025-03-12'
+     }));});
+    };
+   });
+   const slow=async()=>{
+    await p.evaluate(()=>{window.finishRead=null;});
+    await p.setInputFiles('#audit-file',{name:'slow.json',mimeType:'application/json',buffer:Buffer.from('{}')});
+    await p.waitForFunction(()=>!!window.finishRead);
+    assert.equal(await p.locator('#audit-content').textContent(),'');
+    assert.equal(await p.locator('#audit-content').getAttribute('aria-busy'),'true');
+    assert.equal(await p.locator('#audit-error').textContent(),'');
+    assert(await p.locator('#audit-csv').isDisabled());
+    assert.equal(await p.locator('#audit-file').inputValue(),'');
+   };
+   await slow();
+   await p.click('#audit-reset');
+   await p.evaluate(()=>window.finishRead());
+   await coverage('4/4');
+   assert((await p.locator('#audit-source').textContent()).includes('DEMO'));
+   await slow();
+   await upload({date:'2026-02-28',inp:99});
+   await p.evaluate(()=>window.finishRead());
+   assert((await p.locator('#audit-source').textContent()).includes('2026-02-28'));
+   assert.equal(await p.locator('#audit-content').getAttribute('aria-busy'),'false');
+   await p.evaluate(()=>{
+    const timer=window.setTimeout.bind(window);
+    window.setTimeout=(fn,ms,...args)=>{
+     if(ms===15000)window.expireRead=fn;
+     return timer(fn,ms,...args);
+    };
+   });
+   await slow();
+   await p.evaluate(()=>window.expireRead());
+   await p.waitForFunction(()=>document.querySelector('#audit-error').textContent);
+   await p.evaluate(()=>window.finishRead());
+   assert.equal(await p.locator('#audit-content').getAttribute('aria-busy'),'false');
+   assert.equal(await p.locator('#audit-content').textContent(),'');
+   assert(await p.locator('#audit-csv').isDisabled());
+   await upload({inp:200});
+   assert.equal(await p.locator('#audit-error').textContent(),'');
+   assert.equal(await p.locator('#audit-csv').isDisabled(),false);
    assert.deepEqual(errors,[]);
    await p.close();
-   console.log('PASS project audit coverage, zero, missing, invalid, reset and CSV',engine,lang);
+   console.log('PASS project audit coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV',engine,lang);
   }
  } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});
