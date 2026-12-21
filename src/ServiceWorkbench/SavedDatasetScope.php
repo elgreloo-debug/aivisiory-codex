@@ -4,7 +4,8 @@ namespace AIVisiory\ServiceWorkbench;
 
 /** Compare only the observed scope. Never infer the project's page from list order. */
 final class SavedDatasetScope {
-    public const SERVICES=['rank_tracking','competitor_analysis','content_gaps','ai_mentions',
+    public const PAGE_BOUND=['competitor_analysis','content_gaps','pagespeed','mobile'];
+    public const SERVICES=['pagespeed','mobile','rank_tracking','competitor_analysis','content_gaps','ai_mentions',
         'backlinks','keyword_research','keyword_recommendations','revenue_attribution'];
 
     private static function present(mixed $value):bool {
@@ -33,6 +34,25 @@ final class SavedDatasetScope {
         $d=$r['detail']??null;
         if(!is_array($d))return null;
         switch($r['service']){
+            case 'pagespeed':
+            case 'mobile':
+                $url=$r['url']??null;
+                if(!self::present($url)||!filter_var($url,FILTER_VALIDATE_URL)
+                    ||!in_array(parse_url($url,PHP_URL_SCHEME),['http','https'],true)
+                    ||!self::present($d['observed_at']??null))return null;
+                if($r['service']==='mobile'){
+                    $width=$d['metrics']['viewport_width']??null;
+                    if((!is_int($width)&&!is_float($width))||!is_finite($width)||$width<1||$width>10000)return null;
+                    return [$url,(float)$width];
+                }
+                $kind=$d['kind']??null;
+                if(!in_array($kind,['field_samples','lab'],true))return null;
+                $metrics=$d['metrics']??null;
+                if(!is_array($metrics)||!$metrics)return null;
+                $keys=array_keys($metrics);
+                sort($keys,SORT_STRING);
+                if($kind==='lab'?$keys!==['lighthouse_performance']:array_diff($keys,['lcp_ms','inp_ms','cls','ttfb_ms','fcp_ms']))return null;
+                return [$url,$kind,$keys];
             case 'rank_tracking':
                 if(!self::present($d['keyword']??null)||!self::present($d['location']??null)
                     ||!is_string($d['source_label']??null))return null;
@@ -76,6 +96,14 @@ final class SavedDatasetScope {
 
     public static function note(string $service,string $lang):?string {
         $notes=match($service){
+            'pagespeed'=>[
+                'Сравнивайте одинаковые показатели одной страницы. Лабораторный балл и 75-й процентиль полевых замеров рассчитываются отдельно. Проверьте условия замеров.',
+                'Порівнюйте однакові показники однієї сторінки. Лабораторний бал і 75-й процентиль польових вимірювань обчислюються окремо. Перевірте умови вимірювань.',
+                'Compare the same metrics on one page. Lab scores and field sample percentiles (p75) are separate. Check measurement conditions.'],
+            'mobile'=>[
+                'Сравнивается ширина содержимого одной страницы при одинаковой ширине экрана. Проверьте переполнение на устройстве.',
+                'Порівнюється ширина вмісту однієї сторінки за однакової ширини екрана. Перевірте переповнення на пристрої.',
+                'Content widths cover one page at the same viewport width. Verify overflow on the device.'],
             'rank_tracking'=>[
                 'Сравниваются число наблюдений и число URL для одной фразы, региона и метки источника. Рост счётчика не означает улучшения позиции.',
                 'Порівнюються кількість спостережень і кількість URL для однієї фрази, регіону й позначки джерела. Збільшення кількості не означає покращення позиції.',
@@ -106,8 +134,11 @@ final class SavedDatasetScope {
     }
 
     public static function check(array $left,array $right,array $comparison):array {
-        if(!in_array($left['service'],self::SERVICES,true)||$left['service']!==$right['service']
-            ||$comparison['reason']!==null)return $comparison;
+        if(!in_array($left['service'],self::SERVICES,true)||$left['service']!==$right['service'])return $comparison;
+        // Field and lab reports share no metric keys. Surface the scope conflict before per-key omissions.
+        if($comparison['reason']!==null&&!(
+            $comparison['reason']==='NO_COMPARABLE_METRICS'&&in_array($left['service'],['mobile','pagespeed'],true)
+        ))return $comparison;
         $a=self::identity($left);
         $b=self::identity($right);
         if($a!==null&&$a===$b)return $comparison;

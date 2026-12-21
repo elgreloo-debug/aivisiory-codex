@@ -12,7 +12,7 @@ final class SavedMetricComparison {
  private static function saved(array $row):array {
   $r=$row['result'];
   $r['id']=(int)$row['id'];
-  if(in_array($r['service'],['competitor_analysis','content_gaps'],true))$r['url']=$row['page_url']??null;
+  if(in_array($r['service'],SavedDatasetScope::PAGE_BOUND,true))$r['url']=$row['page_url']??null;
   return $r;
  }
  public static function compare(array $a,array $b,array $filters=[],int $page=1):array {

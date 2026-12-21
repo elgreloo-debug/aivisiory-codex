@@ -33,7 +33,7 @@ try {
     $urlId=(int)$db->lastInsertId();
     foreach([...History::PAGE_SERVICES,...SavedDatasetScope::SERVICES] as $service){
         $page=in_array($service,History::PAGE_SERVICES,true);
-        $bind=$page||in_array($service,['competitor_analysis','content_gaps'],true);
+        $bind=$page||in_array($service,SavedDatasetScope::PAGE_BOUND,true);
         $data=$cases['inputs'][$service];
         $save=fn($input)=>Store::save($db,$f->tenant,$f->user,$project,$service,$input,bin2hex(random_bytes(16)),'en',$bind?$urlId:null)['report_id'];
         $a=$save($data);
@@ -64,7 +64,14 @@ try {
                 verifyPage($e->getMessage()==='INVALID_REPORT_IDENTITY','page identity');
             }
         }
-        $metric=$cmp['groups'][0]['metric'];
+        if(in_array($service,['pagespeed','mobile'],true)){
+            $missing=History::compare(['url'=>null]+$x,['url'=>null]+$y);
+            verifyPage($missing['status']==='INCOMPARABLE'&&!$missing['groups']&&$missing['reason']==='MISSING_SOURCE_CONTEXT','URL required');
+            ++$scopeRefusals;
+        }
+        $metric=match($service){
+            'pagespeed'=>'lcp_ms','mobile'=>'horizontal_overflow',default=>$cmp['groups'][0]['metric']
+        };
         $one=History::get($db,$f->tenant,$f->user,$project,$a,$b,['metric'=>$metric]);
         verifyPage($one['total_groups']===1&&$one['groups'][0]['metric']===$metric,'exact filter');
         $empty=History::get($db,$f->tenant,$f->user,$project,$a,$b,['metric'=>'missing']);
@@ -83,7 +90,7 @@ try {
                 foreach([$bind?$u:$service,$flat['status'],...$flat['limitations']] as $label)
                     verifyPage(str_contains($normalize($text),$normalize($label)),$service.' '.$lang.' '.$label);
                 foreach($flat['changes'] as $row){
-                    $label=$row['metric'].' · '.$row['before'].' → '.$row['after'].' '.$row['unit'];
+                    $label=$row['metric'].' · '.json_encode($row['before'],JSON_THROW_ON_ERROR).' → '.json_encode($row['after'],JSON_THROW_ON_ERROR).' '.$row['unit'];
                     verifyPage(str_contains($normalize($text),$normalize($label)),$service.' '.$lang.' '.$label);
                 }
                 ++$checked;
@@ -91,9 +98,20 @@ try {
         }
         verifyPage($before===$read($a)&&$after===$read($b),'stored report mutated');
     }
-    verifyPage($scopeRefusals===25,'scope refusals');
-    verifyPage($checked===152,'coverage');
-    echo "PASS 11 page services, 8 datasets, $checked HTML/PDF views, 57 identity refusals, 25 scope refusals, exact and empty filters, immutable MySQL reports\n";
+    if(!$browser){
+        $lab=['kind'=>'lab','observed_at'=>'2026-10-26T10:00:00Z','lighthouse_performance'=>0.61];
+        $saveLab=fn($data)=>Store::save($db,$f->tenant,$f->user,$project,'pagespeed',$data,bin2hex(random_bytes(16)),'en',$urlId)['report_id'];
+        $first=$saveLab($lab);
+        $second=$saveLab(['lighthouse_performance'=>0.94,'observed_at'=>'2026-10-27T10:00:00Z']+$lab);
+        $labPair=History::get($db,$f->tenant,$f->user,$project,$first,$second);
+        verifyPage($labPair['status']==='COMPARABLE'&&$labPair['groups'][0]['metric']==='lighthouse_performance','lab comparison');
+        $field=$saveLab($cases['inputs']['pagespeed']);
+        $mixed=History::get($db,$f->tenant,$f->user,$project,$first,$field);
+        verifyPage($mixed['status']==='INCOMPARABLE'&&$mixed['reason']==='SAMPLE_SCOPE_MISMATCH'&&!$mixed['groups'],'lab cannot be mixed with field samples');
+    }
+    verifyPage($scopeRefusals===37,'scope refusals');
+    verifyPage($checked===168,'coverage');
+    echo "PASS 11 page services, 10 datasets, $checked HTML/PDF views, 63 identity refusals, 37 scope refusals, exact and empty filters, immutable MySQL reports\n";
 }finally{
     foreach(['user_notifications','service_runs','project_urls'] as $table)
         $db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$f->tenant]);
