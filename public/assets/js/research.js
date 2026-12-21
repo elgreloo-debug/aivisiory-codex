@@ -13,6 +13,30 @@
     resize();
     small.addEventListener('change',resize);
   }
+  const filters=byId('report-filters');
+  const status=byId('filter-status');
+  const undo=byId('undo-filters');
+  const changed=()=>[...filters.querySelectorAll('select')].filter(select =>
+    !select.selectedOptions[0]?.defaultSelected);
+  function describeFilters() {
+    const pending=changed().length>0;
+    undo.hidden=!pending;
+    status.textContent=pending?t(
+      'Фильтры изменены. Таблица и CSV пока показывают прежние данные. Нажмите «Показать», чтобы применить изменения.',
+      'Фільтри змінено. Таблиця й CSV поки містять попередні дані. Натисніть «Показати», щоб застосувати зміни.',
+      'Filters changed. The table and CSV still use the previous selection. Choose Show to apply the changes.'
+    ):'';
+  }
+  filters.addEventListener('change',describeFilters);
+  window.addEventListener('pageshow',describeFilters);
+  undo.addEventListener('click',()=>{
+    const target=changed()[0]||filters.querySelector('select');
+    filters.reset();
+    target.focus();
+    describeFilters();
+    status.textContent=t('Фильтры восстановлены.','Фільтри відновлено.','Filters restored.');
+  });
+  describeFilters();
   const region = byId('report-results')?.querySelector('.scroll');
   region?.addEventListener('keydown', event => {
     if (event.target !== region || event.defaultPrevented || event.metaKey ||
@@ -108,9 +132,7 @@
       const b = document.createElement('b');
       b.textContent = text;
       p.append(b,document.createElement('br'));
-      const pending=[...byId('report-filters').querySelectorAll('select')].some(select =>
-        !select.selectedOptions[0]?.defaultSelected);
-      if (pending) {
+      if (changed().length) {
         p.append(t('Сначала примените изменения фильтров.','Спочатку застосуйте зміни фільтрів.',
           'Apply your filter changes first.'));
       } else if(answer) {

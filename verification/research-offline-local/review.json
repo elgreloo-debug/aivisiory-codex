@@ -51,16 +51,19 @@
     "PASS selected query and evidence navigation ru",
     "PASS 49 keyboard tables ru horizontal scroll 13",
     "PASS 49 CSV exports ru",
+    "PASS 49 pending notices, undo and keyboard focus ru",
     "PASS audit CSV, JSON isolation, domain refusal and reset ua",
     "PASS 4 scoped answers, 8 refusals and 5 unsaved filters ua",
     "PASS selected query and evidence navigation ua",
     "PASS 49 keyboard tables ua horizontal scroll 13",
     "PASS 49 CSV exports ua",
+    "PASS 49 pending notices, undo and keyboard focus ua",
     "PASS audit CSV, JSON isolation, domain refusal and reset en",
     "PASS 4 scoped answers, 8 refusals and 5 unsaved filters en",
     "PASS selected query and evidence navigation en",
     "PASS 49 keyboard tables en horizontal scroll 13",
-    "PASS 49 CSV exports en"
+    "PASS 49 CSV exports en",
+    "PASS 49 pending notices, undo and keyboard focus en"
   ],
   "sources": {
     "tests/client_research.php": "02f6bf6adc1eb9240ef703ccffd45491a6da0a56daee50bf335be8df0a5c09fe",
@@ -77,7 +80,7 @@
     "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
     "src/Research/Menu.php": "922aea3e2fa9f08f492988a8d0dea7659d4c2ad819bfd085c7b2f84903215b85",
     "src/Research/MonthlyDemand.php": "2f45d73af02f771e195dd6d9d0f1fb145ea4c7eba48f5ada42840ef406228fca",
-    "src/Research/Page.php": "b937f40ef6513884003ccd331ce8a20530c14aab986ddf73f9e3b08bd2fc2fe8",
+    "src/Research/Page.php": "3ab589d0e180f84e33b6647e380ca4b8679df2e8f2d04eb83795dabd67bca6bf",
     "src/Research/ProjectAudit.php": "5d066767ad15726610ab47d6eb324ffb537b3b64d80c1c24da68d68bd8687f1b",
     "src/Research/Reports.php": "b9e640310c2d112339974bdcf5b6792b3945492c2a6a45805e8d0d38b9831d0d",
     "src/Research/Requests.php": "94d686d13490f234aee1fd5c0ad93e0fb30baf9e36349066ad4e66d2587b9c5f",
@@ -90,8 +93,9 @@
     "config/research_services.json": "8f6a7bc59648a6a4a7016e2911f5ee69166623c65205a5394ac321963e82c131",
     "public/assets/js/project-audit.js": "10b2118e99fa08f2b5fb176cba6c2b4a73120cb49f23715f9956638ef72ebade",
     "tests/browser_audit_quality.cjs": "e3b1855e1665fad92e619a8185d577a783993163fd23f5128cfeddf32122ff47",
-    "tests/integration/research_csv.py": "7ecf7d93ecaadbb28f109730425af17b5c004b8f8473d5302fe76079e88fe010",
-    "public/assets/js/research.js": "df2c809a607081dcfe87548ba4b02219736112909171f62de54241b07bb87808"
+    "tests/integration/research_csv.py": "825b84d27fe5851c56cb2265f62acacb557eadba66ead221513168c7ecb1094b",
+    "public/assets/js/research.js": "c1ddda8f9aac13b01dbed29366af0194639b92ab8f87747847ac9435db27e77a",
+    "public/assets/css/research.css": "562a7bc593d69a5c499452b0e648de66f0900379a3c1a316be9c08804b8a4b56"
   },
   "chat_scope": {
     "webkit": [
@@ -104,5 +108,32 @@
       "PASS 4 answers, 6 refused, 5 pending firefox ua",
       "PASS 4 answers, 6 refused, 5 pending firefox en"
     ]
+  },
+  "filter_review": {
+    "desktop_engines_at_375px": [
+      "PASS 49 pending notices, undo and keyboard focus webkit ru",
+      "PASS 4 answers, 6 refused, 5 pending webkit ru",
+      "PASS 49 pending notices, undo and keyboard focus webkit ua",
+      "PASS 4 answers, 6 refused, 5 pending webkit ua",
+      "PASS 49 pending notices, undo and keyboard focus webkit en",
+      "PASS 4 answers, 6 refused, 5 pending webkit en",
+      "PASS 49 pending notices, undo and keyboard focus firefox ru",
+      "PASS 4 answers, 6 refused, 5 pending firefox ru",
+      "PASS 49 pending notices, undo and keyboard focus firefox ua",
+      "PASS 4 answers, 6 refused, 5 pending firefox ua",
+      "PASS 49 pending notices, undo and keyboard focus firefox en",
+      "PASS 4 answers, 6 refused, 5 pending firefox en"
+    ],
+    "axe_at_360px": [
+      "en scanned 49, failed 0",
+      "ru scanned 49, failed 0",
+      "ua scanned 49, failed 0"
+    ],
+    "route_recheck": [
+      "PASS en 29 customer routes, guest denial and private report links",
+      "PASS ru 29 customer routes, guest denial and private report links",
+      "PASS ua 29 customer routes, guest denial and private report links"
+    ],
+    "manual_screen_reader": false
   }
 }

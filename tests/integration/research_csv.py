@@ -115,6 +115,21 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                     if n==90:
                         page.fill('#question','PRIVATE_QUESTION')
                         page.click('#ask')
+                    change=page.locator('#report-filters [name=research]')
+                    undo=page.locator('#undo-filters')
+                    status=page.locator('#filter-status')
+                    assert not undo.is_visible() and not status.inner_text()
+                    change.select_option('45' if n==44 else '44')
+                    assert undo.is_visible() and 'CSV' in status.inner_text()
+                    assert page.locator('#download').get_attribute('aria-describedby')=='filter-status'
+                    assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+                    undo.press('Enter')
+                    assert change.input_value()==str(n) and change.evaluate('e=>document.activeElement===e')
+                    assert not undo.is_visible() and status.inner_text() and 'CSV' not in status.inner_text()
+                    if n==85:
+                        assert page.locator('#draft').input_value()=='PRIVATE_DRAFT'
+                    if n==90:
+                        assert 'PRIVATE_QUESTION' in page.locator('#dialog').inner_text()
                     if n==44:
                         page.select_option('[name=market]','0')
                         page.evaluate('''document.querySelector('#report-results td').textContent=' =1+2';''')
@@ -153,7 +168,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 # Keep the selected query across a service without a keyword field.
                 page.goto(f'{base}/aivisiory/analysis-workspace?project_id={p}&lang={lang}&research=60&term=5&market=1&device=1&rival=1&depth=20')
                 page.select_option('#report-filters [name=research]', '90')
-                page.locator('#report-filters button').click()
+                page.locator('#report-filters button[type=submit]').click()
                 page.wait_for_url('**/*research=90*')
                 query=page.locator('[name=term] option:checked').inner_text()
                 assert query=='bike helmet vs skate helmet'
@@ -212,6 +227,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 assert keyboard_tables>0
                 print('PASS 49 keyboard tables',lang,'horizontal scroll',keyboard_tables,flush=True)
                 print('PASS 49 CSV exports',lang,flush=True)
+                print('PASS 49 pending notices, undo and keyboard focus',lang,flush=True)
             assert not errors,errors
             browser.close()
     finally:

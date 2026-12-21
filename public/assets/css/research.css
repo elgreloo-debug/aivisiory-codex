@@ -58,3 +58,7 @@ aside :focus-visible{outline-color:#ffca7b}
 .remedy p{margin-bottom:0}
 #serp-snapshots{overflow-wrap:anywhere;min-width:0;margin-bottom:1.25rem}#serp-snapshots summary{cursor:pointer;padding:.5rem 0}#serp-snapshots li{margin:.45rem 0}
 #report-results tr:target,#report-results tr:focus-visible{outline:3px solid currentColor;outline-offset:-3px;scroll-margin-block:1rem}
+
+#filter-status{flex-basis:100%;margin:0;color:#38266e;font-weight:600;overflow-wrap:anywhere}
+#filter-status:empty{position:absolute;width:1px;height:1px;overflow:hidden}
+#undo-filters{background:#efeaff;color:#452696}

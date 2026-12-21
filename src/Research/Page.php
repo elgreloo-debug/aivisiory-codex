@@ -82,11 +82,13 @@ if($id===46)$select('depth','TOP',[10=>10,20=>20,100=>100],$s->depth);
 foreach(array_diff_key($remember,$visible) as $name=>$value)
     echo '<input type="hidden" name="',$name,'" value="',$value,'">';
 ?>
-<button><?=$t('Показать|Показати|Show')?></button>
+<button type="submit"><?=$t('Показать|Показати|Show')?></button>
+<button type="button" id="undo-filters" hidden><?=$t('Отменить изменения фильтров|Скасувати зміни фільтрів|Undo filter changes')?></button>
+<p id="filter-status" role="status" aria-atomic="true"></p>
 </form>
-<section id="report-results">
+<section id="report-results" aria-describedby="filter-status">
 <div class="bar"><h2><?=$t('Результаты|Результати|Results')?> · <?=count($rows)?></h2>
-<button type="button" id="download" data-file="demo-<?=$id?>">↓ CSV</button></div>
+<button type="button" id="download" aria-describedby="filter-status" data-file="demo-<?=$id?>">↓ CSV</button></div>
 <?php if($note!==''):?><p><?=$e($note)?></p><?php endif?>
 <div class="scroll" tabindex="0" role="region" aria-label="<?=$e($title)?>">
 <table><thead><tr><?php foreach($headers as $h):?><th scope="col"><?=$e($t($h))?></th><?php endforeach?></tr></thead>
