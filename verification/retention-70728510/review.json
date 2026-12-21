@@ -1,0 +1,53 @@
+{
+  "criterion": "data:cleanup",
+  "status": "COMPLETE_LOCAL",
+  "scope": "synthetic_mysql",
+  "revision": "70728510853f5dc4a8a3096a402f06f07e12b670",
+  "ci": {
+    "conclusion": "success",
+    "databaseId": 50700544238,
+    "headSha": "70728510853f5dc4a8a3096a402f06f07e12b670",
+    "name": "Local retention and access",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50700544238"
+  },
+  "local": "PASS 8 tenants, 12 expired + purged, 4 preserved, 24 audit events, 9 reviews, mixed retry, PITR, 3 schedule previews",
+  "scheduled_mode": "PREVIEW",
+  "automatic_deletion": false,
+  "production_verified": false,
+  "external": [
+    "hosting scheduler",
+    "offsite recovery"
+  ],
+  "sources": {
+    ".github/workflows/retention-access.yml": "56eab70c30c74ff4dd9a86ba9ecfe593f93776ebfe2623def2d744a99ecadbbb",
+    "config/customer_retention_review.json": "1c45d602c18e3b78e762cbfb2df0cadc47d8b7bd0152f143bc97b93b02720649",
+    "config/data_lifecycle_policy.json": "b4c65798a85b1ce52b80efa51162a8d4d7c98143c60ac3fb99c1eea35020fbbe",
+    "tests/import_staging_review.php": "6ef34c01dafb8b1d60ed64965e10cccf5840112516cb41306f4702feb424aaa5",
+    "src/DataLifecycle/LegalHold.php": "0367a2baa83869fa712bab6ad88c070f15d59b9a9a3aed45d97d98de56d17395",
+    "src/DataLifecycle/Policy.php": "eef12feda74df27dda1b2293efa795809218b0544ffdc0e25dd59b13fdffb6b8",
+    "src/DataLifecycle/ProjectErasure.php": "e32ae2b6f9bc6cfbb1ef1ecff22cd821d18f7250375118460d1d2f8c4e4452f0",
+    "src/DataLifecycle/ReviewInventory.php": "e60b343e7c0e66288c81fd3a9b47c6c75952bdbee4d369e875c0370a9b997467",
+    "src/DataLifecycle/ReviewSchedule.php": "02dfed8c33236b36f7eec87008dfd0209d16ba0b44b08da33744f68815439a1b",
+    "src/DataLifecycle/ReviewPolicy.php": "5992a74aa69c82a2b37e4350dc2584d5db4a21195856b5626fe38e8ca0b0f080",
+    "src/DataLifecycle/RetentionInventory.php": "19e1e404c741ba31e8b209a2cc089165c1525138254951c03e71df997642f813",
+    "src/DataLifecycle/ImportStagingReview.php": "35fa566f3f27149218c360960be014374a2311ac9b922a04afbe01263af046b8",
+    "src/Operations/OperationsConfig.php": "a996cb74e6dbbd9093459152bb7088d690987367217b14574acdcdc418b3de80",
+    "src/Operations/LocalSchedule.php": "49cc5a619acb2eacfeec16f19b265577f9ef6ebf6733fb29131ba48688ebc17f",
+    "src/ServiceWorkbench/BatchImport.php": "1ff9b3216acb2b0ba3f54be928c9ea907f37e200d7a43413b3e08809f7a5eae2",
+    "src/ServiceWorkbench/StagingFiles.php": "d8f9176a5d2d5ffad81fd64f7059bdeea98033142c6be41673c1926366de40a6",
+    "src/ServiceWorkbench/RawSourceImport.php": "e76e1368ee15142822afa44810e55fb43713279b32aa3d72aa45dc2f9bcc6c4e",
+    "scripts/expire_batch_imports.php": "861ea084d82e97a21002fad32197ca2257a2a4054f0c28f57662e38edf7a10e7",
+    "scripts/purge_import_metadata.php": "058fa4ea05d9bfeb420524d14b4998d74a17ad00cedb4f2ed84f738314909939",
+    "scripts/retention_review.php": "b86cddddfe50f58ed49dd868774e1d1eb87a8a2f12dcb4b66683ea89a868b87d",
+    "scripts/operations_schedule.php": "02ce6584a1e457743de07762ff4ca84ba6e9e1eed5337bd725bb1a0a58a381bc",
+    "tests/integration/retention_atomicity_20261117.php": "907a7a9dcf7f0e540804d82aca88c4ffa1fd472e8634dc3e518324a55da0e542",
+    "tests/integration/review_schedule.php": "d4f27395221a662738b6de1cc95d6d3dbd611fdefaa1d01a16309c8ca315c22f",
+    "tests/integration/review_thresholds.php": "1ecfa68211eadf705952e27c6e4462966694a3e7026012a8382ad0e9c1123304",
+    "tests/integration/review_schema_guard.php": "5b6ec3ae547e31a107d62299205cfdbcc28d202af0bd903e87b03473dadcf575",
+    "tests/integration/raw_source_storage_20261115.php": "42cd69e99bafb64cdd974ff8d8414fccfadd5a92838fc2e290ef2831d7402ce5",
+    "tests/integration/data_lifecycle.php": "04f4dbda367bbdc89a0216acc6bb99a16fcd58d592b97cdab1854d1ed62aeac7",
+    "tests/integration/disposable_pitr.py": "6c0e4fbfd1a1cef87f70828a7cbd72ab49c3a61b441f812f54e220b074775345",
+    "tests/integration/project_purge_restore.py": "0089dfdb824e05d38a5aef39f2f05a84547af6545eaaee6dde97258931c92388",
+    "tests/integration/retention_concurrency.py": "73a3ea40146f7a7df9cade6846bc0878009e83d48405b7f38fce1ce1add8450d"
+  }
+}

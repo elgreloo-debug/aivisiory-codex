@@ -1,8 +1,14 @@
 {
-  "version": "local-acceptance-overlay-20261220-v38",
+  "version": "local-acceptance-overlay-20261221-v39",
   "baseline": "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json",
   "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
   "overrides": {
+    "data:cleanup": {
+      "status": "COMPLETE_LOCAL",
+      "execution": "LOCAL",
+      "evidence": "verification/retention-70728510/review.json",
+      "next_action": "Повторять на изолированной MySQL при изменениях. Планировщик только для пересмотра. Отдельно проверить хостинг и внешнюю копию."
+    },
     "history:dimensions": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",

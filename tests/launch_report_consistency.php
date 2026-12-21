@@ -32,6 +32,31 @@ foreach ($general as $id=>[, $score]) {
     if ($score!==($accepted?100:0)) throw new RuntimeException("General status mismatch $id");
     if (!$accepted) continue;
     $confirmed++;
+    if ($id==='data:cleanup') {
+        $path=$entry['evidence']??'';
+        if (!preg_match('~^verification/retention-([a-f0-9]{8})/review\.json$~D',$path,$parts))
+            throw new RuntimeException('Missing local retention drill');
+        $proof=json_decode(file_get_contents("$root/$path"),true,32,JSON_THROW_ON_ERROR);
+        $run=$proof['ci'];
+        if ($proof['criterion']!==$id || $proof['status']!=='COMPLETE_LOCAL' || $proof['scope']!=='synthetic_mysql'
+            || $proof['automatic_deletion']!==false || $proof['production_verified']!==false
+            || $proof['scheduled_mode']!=='PREVIEW' || $run['conclusion']!=='success'
+            || $run['name']!=='Local retention and access' || $run['headSha']!==$proof['revision']
+            || !preg_match('/^[a-f0-9]{40}$/D',$proof['revision']) || substr($proof['revision'],0,8)!==$parts[1]
+            || $run['url']!=='https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/'.$run['databaseId']
+            || $proof['local']!=='PASS 8 tenants, 12 expired + purged, 4 preserved, 24 audit events, 9 reviews, mixed retry, PITR, 3 schedule previews')
+            throw new RuntimeException('Invalid cleanup evidence or release scope');
+        foreach (['.github/workflows/retention-access.yml','config/customer_retention_review.json',
+            'config/data_lifecycle_policy.json','src/DataLifecycle/LegalHold.php','src/DataLifecycle/ReviewSchedule.php',
+            'src/ServiceWorkbench/BatchImport.php','src/ServiceWorkbench/StagingFiles.php','scripts/operations_schedule.php',
+            'tests/integration/retention_concurrency.py','tests/integration/project_purge_restore.py',
+            'tests/integration/retention_atomicity_20261117.php','tests/integration/review_thresholds.php'] as $file)
+            if (!isset($proof['sources'][$file])) throw new RuntimeException("Missing cleanup evidence $file");
+        foreach ($proof['sources'] as $file=>$digest) {
+            if (!preg_match('~^(?:\.github/workflows|src|tests|config|scripts)/[a-zA-Z0-9_/-]+\.(?:php|py|json|yml)$~D',$file)
+                || !hash_equals($digest,hash_file('sha256',"$root/$file"))) throw new RuntimeException("Stale cleanup evidence $file");
+        }
+    }
     if ($id==='imports:schemas') {
         $path=$entry['evidence']??'';
         if (!preg_match('~^verification/import-schemas-([a-f0-9]{8})/review\.json$~D',$path,$parts))
