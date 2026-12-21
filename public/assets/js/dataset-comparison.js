@@ -60,7 +60,7 @@
  function selectReports(){
   if(!list)return;
   for(const row of list.querySelectorAll('[data-row]')){
-   if(row.dataset.comparisonBound||!['page_seo','technical_seo','metadata','content','geo_readiness','schema','images','internal_links','indexability','robots_sitemap','broken_links','gsc','gsc_queries','ga4','post_fix_impact','growth_opportunities','decline_detection'].includes(row.dataset.service))continue;
+   if(row.dataset.comparisonBound||!['gsc','gsc_queries','ga4',...t.metricServices].includes(row.dataset.service))continue;
    row.dataset.comparisonBound='true';
    for(const side of ['baseline','current']){
     const button=add(row,'button',t[side]);

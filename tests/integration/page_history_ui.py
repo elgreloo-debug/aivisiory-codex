@@ -20,8 +20,8 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
             page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
             page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
             page.set_default_timeout(8000)
-            for _ in range(11):
-                service,left,right,metric=json.loads(proc.stdout.readline())
+            for _ in range(19):
+                service,left,right,metric,bound=json.loads(proc.stdout.readline())
                 assert service not in seen
                 seen.add(service)
                 for lang in ['ru','ua','en']:
@@ -46,7 +46,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     flat=''.join(text.split())
                     result=page.locator('#dataset-comparison-result')
                     assert result.evaluate('e=>e.scrollWidth<=e.clientWidth'),(service,lang,'overflow')
-                    assert 'https://large.example/page' in flat and f'[{metric}]' in flat
+                    assert ('https://large.example/page' if bound else service) in flat and f'[{metric}]' in flat
                     rows=result.locator('p').all_inner_texts()
                     assert any(f'[{metric}]' in row and ' → ' in row for row in rows)
                     for row in rows:
@@ -66,4 +66,4 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
         proc.stdin.close()
         proc.wait(timeout=20)
 assert proc.returncode==0
-print('PASS 33 page comparisons at 375px, 33 PDF exports, 33 empty filters')
+print('PASS 57 comparisons at 375px, 57 PDF exports, 57 empty filters')

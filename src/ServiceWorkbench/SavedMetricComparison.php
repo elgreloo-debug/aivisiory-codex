@@ -2,12 +2,19 @@
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/Store.php';require_once __DIR__.'/ReportComparison.php';require_once __DIR__.'/DatasetComparisonText.php';require_once __DIR__.'/MetricText.php';
+require_once __DIR__.'/SavedDatasetScope.php';
 /** Read-only scalar history mode. Does not bypass GSC/GA4 row-integrity comparisons. */
 final class SavedMetricComparison {
  public const VERSION='saved-metric-comparison-20261110';
  public const PAGE_SERVICES=['page_seo','technical_seo','metadata','content','geo_readiness','schema','images','internal_links','indexability','robots_sitemap','broken_links'];
- public const SERVICES=[...self::PAGE_SERVICES,'post_fix_impact','growth_opportunities','decline_detection'];public const PAGE_SIZE=25;
- public static function get(\PDO $db,int $t,int $u,int $p,int $a,int $b,array $filters=[],int $page=1):array{$left=Store::get($db,$t,$u,$p,$a);$right=Store::get($db,$t,$u,$p,$b);$x=$left['result'];$y=$right['result'];$x['id']=$a;$y['id']=$b;return self::compare($x,$y,$filters,$page);}
+ public const SERVICES=[...self::PAGE_SERVICES,...SavedDatasetScope::SERVICES,'post_fix_impact','growth_opportunities','decline_detection'];public const PAGE_SIZE=25;
+ public static function get(\PDO $db,int $t,int $u,int $p,int $a,int $b,array $filters=[],int $page=1):array{$left=Store::get($db,$t,$u,$p,$a);$right=Store::get($db,$t,$u,$p,$b);return self::compare(self::saved($left),self::saved($right),$filters,$page);}
+ private static function saved(array $row):array {
+  $r=$row['result'];
+  $r['id']=(int)$row['id'];
+  if(in_array($r['service'],['competitor_analysis','content_gaps'],true))$r['url']=$row['page_url']??null;
+  return $r;
+ }
  public static function compare(array $a,array $b,array $filters=[],int $page=1):array {
   if(!in_array($a['service']??null,self::SERVICES,true)||!in_array($b['service']??null,self::SERVICES,true))throw new \InvalidArgumentException('UNSUPPORTED_COMPARISON_SERVICE');
   foreach([$a,$b] as $report){
@@ -20,7 +27,7 @@ final class SavedMetricComparison {
   $metric=$filters['metric']??null;
   if($page<1||$page>100000||array_diff(array_keys($filters),['metric']))throw new \InvalidArgumentException('INVALID_COMPARISON_FILTERS');
   if(array_key_exists('metric',$filters)&&(!is_string($metric)||$metric===''||strlen($metric)>2048||!preg_match('//u',$metric)||preg_match('/[\x00-\x1f\x7f]/',$metric)))throw new \InvalidArgumentException('INVALID_COMPARISON_FILTERS');
-  $c=ReportComparison::compare($a,$b);$rows=[];
+  $c=SavedDatasetScope::check($a,$b,ReportComparison::compare($a,$b));$rows=[];
   foreach($c['changes'] as $row)$rows[$row['metric']]=['metric'=>$row['metric'],'change'=>$row,'reason'=>null];
   foreach($c['not_measured'] as $row)$rows[$row['metric']]=['metric'=>$row['metric'],'change'=>null,'reason'=>$row['reason']];
   if(isset($filters['metric']))$rows=isset($rows[$filters['metric']])?[$filters['metric']=>$rows[$filters['metric']]]:[];
@@ -42,6 +49,10 @@ final class SavedMetricComparison {
   }
   $flat['limitations'][]=match($lang){'ru'=>'Изменение измеренных значений не устанавливает причину, статистически значимый тренд или успешное исправление. Равная длительность периодов не учитывает сезонность и пересечение дат.','uk','ua'=>'Зміна виміряних значень не встановлює причину, статистично значущий тренд або успішне виправлення. Однакова тривалість періодів не враховує сезонність і перетин дат.',default=>'A change in measured values does not establish a cause, a statistically significant trend or a successful fix. Equal period duration does not account for seasonality or overlapping dates.'};
   foreach(['baseline','current'] as $side)$flat['limitations'][]=$t[$side].': '.$c[$side]['id'].' · '.$c[$side]['service'].(isset($c[$side]['url'])?' · '.$c[$side]['url']:'').' · '.$t['method'].': '.$c[$side]['method_version'];
+  if($c['baseline']['service']===$c['current']['service']){
+   $note=SavedDatasetScope::note($c['current']['service'],$lang);
+   if($note!==null)$flat['limitations'][]=$note;
+  }
   if($c['mismatched_fields'])$flat['limitations'][]=implode(', ',$c['mismatched_fields']);
   $flat['limitations'][]=$t['scalar_filter'].': '.($c['filters']['metric']??'—');$flat['limitations'][]=$t['page'].': '.$c['page'].' · '.$t['scalar_items'].': '.$c['total_groups'];foreach(['scalar_scope','scalar_page_limit','unverified','no_charge'] as $key)$flat['limitations'][]=$t[$key];
   return ['id'=>$c['current']['id']??0,'created_at'=>gmdate('Y-m-d H:i:s'),'result'=>['service'=>'history','status'=>'PARTIAL','project_id'=>$project,'source'=>'PROJECT_STORED_REPORTS','observed_at'=>$c['current']['analyzed_at'],'url'=>null,'metric_provenance'=>[],'metrics'=>[],'detail'=>['metric_comparison'=>$flat],'checks'=>[],'recommendations'=>[],'limits'=>[$t['scalar_title']]]];

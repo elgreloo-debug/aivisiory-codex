@@ -5,7 +5,8 @@ require_once __DIR__.'/../../src/ServiceWorkbench/SavedMetricComparison.php';
 require_once __DIR__.'/../../src/ServiceWorkbench/Pdf.php';
 require_once __DIR__.'/../../src/ServiceWorkbench/View.php';
 require_once __DIR__.'/../support/PdfUnicodeText.php';
-use AIVisiory\ServiceWorkbench\{Store,SavedMetricComparison as History,View,Pdf};
+require_once __DIR__."/../support/SavedScopeCases.php";
+use AIVisiory\ServiceWorkbench\{SavedDatasetScope,Store,SavedMetricComparison as History,View,Pdf};
 if(PHP_SAPI!=='cli'||getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES')exit(77);
 function verifyPage(bool $pass,string $message):void{
     if(!$pass)throw new RuntimeException($message);
@@ -17,6 +18,7 @@ $u='https://large.example/page';
 $cases=json_decode(str_replace('example.org','large.example',file_get_contents(__DIR__.'/../fixtures/service_inputs_v276.json')),true,512,JSON_THROW_ON_ERROR);
 $browser=in_array('--browser',$argv,true);
 $checked=0;
+$scopeRefusals=0;
 try {
     if($browser){
         require_once __DIR__.'/../../src/Security.php';
@@ -29,11 +31,14 @@ try {
     $db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')
         ->execute([$f->tenant,$project,$u,hash('sha256',$u,true)]);
     $urlId=(int)$db->lastInsertId();
-    foreach(History::PAGE_SERVICES as $service){
+    foreach([...History::PAGE_SERVICES,...SavedDatasetScope::SERVICES] as $service){
+        $page=in_array($service,History::PAGE_SERVICES,true);
+        $bind=$page||in_array($service,['competitor_analysis','content_gaps'],true);
         $data=$cases['inputs'][$service];
-        $save=fn($input)=>Store::save($db,$f->tenant,$f->user,$project,$service,$input,bin2hex(random_bytes(16)),'en',$urlId)['report_id'];
+        $save=fn($input)=>Store::save($db,$f->tenant,$f->user,$project,$service,$input,bin2hex(random_bytes(16)),'en',$bind?$urlId:null)['report_id'];
         $a=$save($data);
-        $data['html']=str_replace('</body>','<p>More content</p><img src="y"></body>',$data['html']);
+        if(!$page)$data=SavedScopeCases::next($service,$data);
+        else $data['html']=str_replace('</body>','<p>More content</p><img src="y"></body>',$data['html']);
         $b=$save($data);
         verifyPage($a!==$b,$service.' separate runs');
         $read=fn($id)=>Store::get($db,$f->tenant,$f->user,$project,$id)['result'];
@@ -41,11 +46,17 @@ try {
         $after=$read($b);
         $cmp=History::get($db,$f->tenant,$f->user,$project,$a,$b);
         verifyPage($cmp['status']==='COMPARABLE'&&$cmp['total_groups']>0,$service.' '.json_encode($cmp['reason']));
+        if(!$page){
+            $x=$before;
+            $y=$after;
+            if($bind)$x['url']=$y['url']=$u;
+            $scopeRefusals+=SavedScopeCases::check($x,$y);
+        }
         foreach(['url'=>$u.'-other','version'=>'future','project_id'=>$f->projects[1]] as $field=>$value){
-            $bad=History::compare($before,[$field=>$value]+$after);
+            $bad=History::compare($page?$before:$x,[$field=>$value]+($page?$after:$y));
             verifyPage($bad['status']==='INCOMPARABLE'&&!$bad['groups']&&in_array($field,$bad['mismatched_fields'],true),$field);
         }
-        foreach([null,'','invalid'] as $url){
+        if($page)foreach([null,'','invalid'] as $url){
             try{
                 History::compare($before,['url'=>$url]+$after);
                 throw new RuntimeException('missing page identity accepted');
@@ -54,12 +65,12 @@ try {
             }
         }
         $metric=$cmp['groups'][0]['metric'];
-        $one=History::compare($before,$after,['metric'=>$metric]);
+        $one=History::get($db,$f->tenant,$f->user,$project,$a,$b,['metric'=>$metric]);
         verifyPage($one['total_groups']===1&&$one['groups'][0]['metric']===$metric,'exact filter');
-        $empty=History::compare($before,$after,['metric'=>'missing']);
+        $empty=History::get($db,$f->tenant,$f->user,$project,$a,$b,['metric'=>'missing']);
         verifyPage($empty['reason']==='NO_MATCHING_METRICS'&&!$empty['groups'],'empty filter');
         if($browser){
-            echo json_encode([$service,$a,$b,$metric],JSON_THROW_ON_ERROR),"\n";
+            echo json_encode([$service,$a,$b,$metric,$bind],JSON_THROW_ON_ERROR),"\n";
             if(fgets(STDIN)!=="next\n")throw new RuntimeException('Browser interrupted');
         }
         foreach(['en','ru','ua','uk'] as $lang){
@@ -69,7 +80,7 @@ try {
             $pdf=PdfUnicodeText::extract(Pdf::render($record,$lang));
             foreach([$html,$pdf] as $text){
                 $normalize=fn($s)=>preg_replace('/\s+/u','',$s);
-                foreach([$u,$flat['status'],...$flat['limitations']] as $label)
+                foreach([$bind?$u:$service,$flat['status'],...$flat['limitations']] as $label)
                     verifyPage(str_contains($normalize($text),$normalize($label)),$service.' '.$lang.' '.$label);
                 foreach($flat['changes'] as $row){
                     $label=$row['metric'].' · '.$row['before'].' → '.$row['after'].' '.$row['unit'];
@@ -80,8 +91,9 @@ try {
         }
         verifyPage($before===$read($a)&&$after===$read($b),'stored report mutated');
     }
-    verifyPage($checked===88,'coverage');
-    echo "PASS 11 page services, $checked HTML/PDF views, 33 identity refusals, exact and empty filters, immutable MySQL reports\n";
+    verifyPage($scopeRefusals===25,'scope refusals');
+    verifyPage($checked===152,'coverage');
+    echo "PASS 11 page services, 8 datasets, $checked HTML/PDF views, 57 identity refusals, 25 scope refusals, exact and empty filters, immutable MySQL reports\n";
 }finally{
     foreach(['user_notifications','service_runs','project_urls'] as $table)
         $db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$f->tenant]);

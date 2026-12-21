@@ -1,0 +1,117 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\ServiceWorkbench;
+
+/** Compare only the observed scope. Never infer the project's page from list order. */
+final class SavedDatasetScope {
+    public const SERVICES=['rank_tracking','competitor_analysis','content_gaps','ai_mentions',
+        'backlinks','keyword_research','keyword_recommendations','revenue_attribution'];
+
+    private static function present(mixed $value):bool {
+        return is_string($value)&&trim($value)!=='';
+    }
+
+    private static function rows(mixed $rows,array $keys):?array {
+        if(!is_array($rows)||!array_is_list($rows)||!$rows)return null;
+        $out=[];
+        foreach($rows as $row){
+            if(!is_array($row))return null;
+            $values=[];
+            foreach($keys as $key){
+                if(!self::present($row[$key]??null))return null;
+                if($key==='prompt_sha256'&&!preg_match('/^[a-f0-9]{64}$/D',$row[$key]))return null;
+                $values[]=$row[$key];
+            }
+            $out[]=json_encode($values,JSON_THROW_ON_ERROR);
+        }
+        // Keep repeated observations. A set would conflate different prompt weights.
+        sort($out,SORT_STRING);
+        return $out;
+    }
+
+    private static function identity(array $r):?array {
+        $d=$r['detail']??null;
+        if(!is_array($d))return null;
+        switch($r['service']){
+            case 'rank_tracking':
+                if(!self::present($d['keyword']??null)||!self::present($d['location']??null)
+                    ||!is_string($d['source_label']??null))return null;
+                return [$d['keyword'],$d['location'],$d['source_label']];
+            case 'competitor_analysis':
+            case 'content_gaps':
+                if(!self::present($r['url']??null)||!is_array($d['pages']??null)
+                    ||count($d['pages'])<2||!isset($d['pages'][$r['url']]))return null;
+                $urls=array_keys($d['pages']);
+                foreach($urls as $url)if(!self::present($url)||!parse_url($url,PHP_URL_HOST))return null;
+                sort($urls,SORT_STRING);
+                return [$r['url'],$urls];
+            case 'ai_mentions':
+                $inputs=self::rows($d['observations']??null,['provider','model','prompt_sha256']);
+                return $inputs&&self::present($d['entity']??null)?[$d['entity'],$inputs]:null;
+            case 'keyword_research':
+            case 'keyword_recommendations':
+                $rows=$d['keywords']??null;
+                if(!is_array($rows)||!array_is_list($rows)||!$rows)return null;
+                $terms=[];
+                foreach($rows as $row){
+                    if(!is_array($row)||!self::present($row['keyword']??null)
+                        ||!array_key_exists('target_url',$row)
+                        ||($row['target_url']!==null&&!self::present($row['target_url'])))return null;
+                    $terms[]=json_encode([$row['keyword'],$row['target_url']],JSON_THROW_ON_ERROR);
+                }
+                sort($terms,SORT_STRING);
+                return $terms;
+            case 'revenue_attribution':
+                if(!in_array($d['model']??null,['first_touch','last_touch','linear'],true)
+                    ||!is_string($d['currency']??null)||!preg_match('/^[A-Z]{3}$/D',$d['currency'])
+                    ||$d['currency']!==($r['metric_provenance']['revenue_cents']['currency']??null))return null;
+                $paths=self::rows($d['allocations']??null,['url','channel']);
+                return $paths?[$d['model'],$d['currency'],$paths]:null;
+            case 'backlinks':
+                // ReportComparison also verifies the target, sampling and backlink scope.
+                return self::present($d['target_url']??null)?[$d['target_url']]:null;
+        }
+        return null;
+    }
+
+    public static function note(string $service,string $lang):?string {
+        $notes=match($service){
+            'rank_tracking'=>[
+                'Сравниваются число наблюдений и число URL для одной фразы, региона и метки источника. Рост счётчика не означает улучшения позиции.',
+                'Порівнюються кількість спостережень і кількість URL для однієї фрази, регіону й позначки джерела. Збільшення кількості не означає покращення позиції.',
+                'Counts cover observations and URLs for one keyword, location and source label. A higher count does not imply a better ranking.'],
+            'competitor_analysis','content_gaps'=>[
+                'Для оценки пробелов нужны одна и та же страница проекта и одинаковый список страниц конкурентов.',
+                'Для оцінки прогалин потрібні та сама сторінка проєкту та однаковий список сторінок конкурентів.',
+                'Gap counts require the same project page and the same set of competing pages.'],
+            'ai_mentions'=>[
+                'Для сравнения упоминаний должны совпадать объект, поставщики, модели, вопросы и число повторов. Данные относятся только к загруженным ответам.',
+                'Для порівняння згадок мають збігатися об’єкт, постачальники, моделі, запитання й кількість повторів. Дані стосуються лише завантажених відповідей.',
+                'Mention counts require the same subject, providers, models, prompts and repetitions. They cover only the supplied responses.'],
+            'backlinks'=>[
+                'Сравниваются ссылки на один URL в загруженных данных. Общее число ссылок в интернете неизвестно.',
+                'Порівнюються посилання на один URL у завантажених даних. Загальна кількість посилань в інтернеті невідома.',
+                'Link counts cover one target URL in the supplied data. The total across the web is unknown.'],
+            'keyword_research','keyword_recommendations'=>[
+                'Для сравнения количества кластеров нужны одинаковые фразы и целевые URL.',
+                'Для порівняння кількості кластерів потрібні однакові фрази й цільові URL.',
+                'Cluster counts require matching keywords and target URLs.'],
+            'revenue_attribution'=>[
+                'Суммы сопоставимы только при одной валюте, модели атрибуции и одинаковых сочетаниях URL и каналов.',
+                'Суми можна порівняти лише за однакової валюти, моделі атрибуції та поєднань URL і каналів.',
+                'Revenue requires the same currency, attribution model and URL–channel pairs.'],
+            default=>null
+        };
+        return $notes[match($lang){'ru'=>0,'ua','uk'=>1,default=>2}]??null;
+    }
+
+    public static function check(array $left,array $right,array $comparison):array {
+        if(!in_array($left['service'],self::SERVICES,true)||$left['service']!==$right['service']
+            ||$comparison['reason']!==null)return $comparison;
+        $a=self::identity($left);
+        $b=self::identity($right);
+        if($a!==null&&$a===$b)return $comparison;
+        return ['status'=>'INCOMPARABLE','reason'=>$a===null||$b===null?'MISSING_SOURCE_CONTEXT':'SAMPLE_SCOPE_MISMATCH',
+            'changes'=>[],'not_measured'=>[],'mismatched_fields'=>[]]+$comparison;
+    }
+}

@@ -279,11 +279,15 @@ foreach ($general as $id=>[, $score]) {
             $proof['current']['tests/history_readable_context.php'],$proof['current']['.github/workflows/history-presentation.yml']))
         throw new RuntimeException("Incomplete presentation recheck $id");
     $pageReview=$proof['page_history_local']??[];
-    if (($pageReview['page_services']??0)!==11 || ($pageReview['html_pdf_views']??0)!==88
-        || ($pageReview['identity_refusals']??0)!==33 || ($pageReview['unchanged_original_results']??0)!==count($checks)
-        || ($pageReview['browser']??null)!=='PASS 33 page comparisons at 375px, 33 PDF exports, 33 empty filters'
+    if (($pageReview['page_services']??0)!==11 || ($pageReview['html_pdf_views']??0)!==152
+        || ($pageReview['dataset_services']??0)!==8 || ($pageReview['scope_refusals']??0)!==25
+        || ($pageReview['binding_services']??0)!==25
+        || ($pageReview['identity_refusals']??0)!==57 || ($pageReview['unchanged_original_results']??0)!==count($checks)
+        || ($pageReview['browser']??null)!=='PASS 57 comparisons at 375px, 57 PDF exports, 57 empty filters'
         || !isset($proof['shared']['src/ServiceWorkbench/DatasetComparisonText.php'],
             $proof['current']['src/ServiceWorkbench/SavedMetricComparison.php'],
+            $proof['current']['src/ServiceWorkbench/SavedDatasetScope.php'],
+            $proof['current']['tests/support/SavedScopeCases.php'],
             $proof['current']['public/assets/js/dataset-comparison.js'],
             $proof['current']['tests/integration/page_history.php'],$proof['current']['tests/integration/page_history_ui.py']))
         throw new RuntimeException("Missing page history evidence $id");
