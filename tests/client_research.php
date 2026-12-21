@@ -102,6 +102,30 @@ foreach(['ru','uk','en'] as $lang){
         researchCheck(Help::fix($s,67,[])===null,'no false finding');
         researchCheck(count(Requests::plan($s,79,$catalog))===9,'geo points');
     }
+    $adviser=clone $s;
+    $priority=$adviser->report(89)[1][0];
+    $first=$adviser->report(83)[1][0];
+    researchCheck(array_slice($priority,0,5)===[$first[2],'https://'.$s->host.$first[3],$first[5],$first[6],$first[4]],'match priority and schedule');
+    foreach([
+        ['buyer costliest howitzer guides',false,'—'],
+        ['   BIKE near  ME ',true,'near me'],
+        ['bike HOW guide',true,'how, guide'],
+        ['buy bike near me',false,'buy, near me'],
+        ['best bike vs car cost',true,'best, vs, cost'],
+        ['bike bike',false,'—'],
+        ['buy BUY bike',true,'buy']
+    ] as [$phrase,$known,$signal]){
+        $adviser->ideas[0]['keyword']=$phrase;
+        $row=$adviser->report(81)[1][0];
+        researchCheck($row[0]===$phrase&&($row[1]!=='—')===$known&&$row[2]===$signal,'intent signals '.$phrase);
+    }
+    $adviser->ranks[$s->host]=[];
+    researchCheck($adviser->report(89)[1]===[],'avoid unsupported advice');
+    $adviser->ranks[$s->host][0]=11;
+    $adviser->ranks[$s->competitor][0]=10;
+    $adviser->ideas[0]['search_volume']=0;
+    $zero=$adviser->report(89)[1][0];
+    researchCheck($zero[4]===0&&$zero[5]!==$priority[5]&&str_contains($zero[6],'30'),'verify zero demand first');
     $review=['ads.example/post','/item','buy cheap links',20,30,200,'sponsored','ads'];
     $second=array_replace($review,[2=>'Other',6=>'nofollow']);
     $links=[$review,$review,$second];

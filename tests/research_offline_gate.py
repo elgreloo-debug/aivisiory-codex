@@ -1,0 +1,59 @@
+"""Replay the offline PHP checks and reject stale UI evidence. No browser rerun here."""
+from pathlib import Path
+import hashlib
+import json
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+TESTS = """client_research research_scope research_sandbox dataforseo_connection
+serp_fixture_scope advice_evidence groq_contract_v134 groq_contract_hardening_v146""".split()
+FLAGS = ("-d display_errors=stderr -d allow_url_fopen=0 "
+         "-d disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client "
+         "-d zend.assertions=1 -d assert.exception=1")
+
+
+def check(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+
+def verify(review):
+    check(review["external_calls"] == 0 and review["production_verified"] is False, "Incorrect scope")
+    check(review["tests"] == TESTS and review["php_flags"] == FLAGS, "PHP coverage changed")
+    sources = review["sources"]
+    required = {str(p.relative_to(ROOT)) for p in (ROOT / "src/Research").glob("*.php")}
+    required.update(f"tests/{name}.php" for name in TESTS)
+    required.update(["tests/browser_local_research.cjs", "tests/integration/research_csv.py",
+                     "tests/browser_audit_quality.cjs", "config/research_services.json",
+                     "public/assets/js/report-csv.js", "public/assets/js/project-audit.js",
+                     "public/assets/js/research.js", "public/assets/css/research.css",
+                     "public/assets/css/project-audit.css", "src/Platform/DataForSeoAdapter.php",
+                     "src/AI/GroqIntegrationContract.php"])
+    check(required <= sources.keys(), f"Missing inputs: {sorted(required - sources.keys())}")
+    for file, digest in sources.items():
+        path = (ROOT / file).resolve()
+        check(ROOT in path.parents and path.is_file(), f"Unexpected path: {file}")
+        check(hashlib.sha256(path.read_bytes()).hexdigest() == digest, f"Stale evidence: {file}")
+    views = review["local_search"]
+    check(views["services"] == list(range(44, 93)), "Incomplete catalog")
+    for engine in ("chromium", "webkit", "firefox"):
+        rows = views["browser_" + engine]
+        check(len(rows) == 3 and all(row.startswith("PASS 49 services, 140 views, 320/1280 px")
+                                     and row.endswith(" " + lang)
+                                     for row, lang in zip(rows, ("ru", "uk", "en"))), engine)
+    check(len(review["csv"]) == 18 and all(row.startswith("PASS ") for row in review["csv"]),
+          "Incomplete integration evidence")
+    for lang in ("ru", "ua", "en"):
+        check(f"PASS 49 CSV exports {lang}" in review["csv"], f"Missing exports: {lang}")
+
+
+if __name__ == "__main__":
+    record = json.loads((ROOT / "verification/research-offline-local/review.json").read_text())
+    verify(record)
+    actual = []
+    for name in TESTS:
+        result = subprocess.run(["php", *FLAGS.split(), f"tests/{name}.php"], cwd=ROOT,
+                                check=True, stdout=subprocess.PIPE, text=True, timeout=90)
+        actual.extend(result.stdout.splitlines())
+    check(actual == record["results"], "PHP results differ from reviewed run")
+    print("PASS 8 PHP suites replayed, browser and CSV evidence checked against source hashes")

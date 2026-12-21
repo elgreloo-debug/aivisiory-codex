@@ -192,6 +192,16 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                     if n==51:
                         gaps={line[0] for line in data['rows'][1:]}
                         assert gaps=={q for q,row in comparison.items() if int(row[1])<=10<int(row[2])}
+                    if n==81:
+                        intents={line[0]:line[1:] for line in data['rows'][1:]}
+                        assert intents['bike repair near me'][1]=='near me'
+                        assert all(line in rows for line in data['rows'][1:])
+                    if n==89:
+                        [priority]=data['rows'][1:]
+                        first=max(calendar,key=lambda item:int(item[4]))
+                        assert priority[:5]==[first[2],'https://large.example'+first[3],first[5],first[6],first[4]]
+                        assert priority in rows and priority[0] in gaps
+                        assert intents[priority[0]][0] in priority[5] and '30' in priority[6]
                     if n==82:
                         for line in data['rows'][1:]:
                             assert line in rows and line[0].startswith('https://spokes.example/')

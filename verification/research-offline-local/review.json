@@ -14,7 +14,7 @@
   ],
   "php_flags": "-d display_errors=stderr -d allow_url_fopen=0 -d disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client -d zend.assertions=1 -d assert.exception=1",
   "results": [
-    "PASS 19948 checks, 49 demo services, 39 existing operations, 3 languages, zero live requests",
+    "PASS 19978 checks, 49 demo services, 39 existing operations, 3 languages, zero live requests",
     "PASS 216 query contexts and 147 filter forms, no transport",
     "PASS city volume, country CPC, reviews, reorder and missing data guards",
     "PASS city and point isolation, 500 m grid orientation, rating coverage and 9 invalid inputs in local reports",
@@ -68,7 +68,7 @@
     "PASS 49 pending notices, undo and keyboard focus en"
   ],
   "sources": {
-    "tests/client_research.php": "90bffc5ef56d18b590ccda1c0240e342820d5ea2c71d39f0ed9dbe27f4727877",
+    "tests/client_research.php": "b001b7dda4c0594149b04913d6def0c121f81f3020e1645e75a01d25b5c3743a",
     "tests/research_scope.php": "0b4cab4d8dc7a7eddf7ab53db19ee9f1f9438abddc1dea221ff37d2138f8f6b4",
     "tests/research_sandbox.php": "3a60a3d67dcc85b0fd98271b73ce14bddbbbf6d86cab6aa8ae97eba9998e49d5",
     "tests/dataforseo_connection.php": "047b0baacdb3c636cd3a3884f183954d06c5c375008ad525a3f1f50b08ed753a",
@@ -76,7 +76,7 @@
     "tests/advice_evidence.php": "a49bcba5f45c509d69b54ba3d1f80be24554af40895801fce900053b253b54a0",
     "tests/groq_contract_v134.php": "a18d7f55bad5aacb2ff06df2cfd25d5c215a48d9a2d4150e1c0fd29088a85290",
     "tests/groq_contract_hardening_v146.php": "297c9e994b672de2a44da19c1a64aef370b364851dc77b1b27989cff2b275f6e",
-    "src/Research/Advice.php": "1a1857a902330eb96759d1ff3db77bf37f11ebf13e36dbf9959d3e0f53525884",
+    "src/Research/Advice.php": "38833ab6afa5fc604392982005da6de0ff25c3f3ce465ffacc8353a155a652da",
     "src/Research/AdviceEvidence.php": "71ee062586daadd68d922a9fcc78641b43f410e29be2a28d169530f83038817f",
     "src/Research/GoogleSerp.php": "809872abd380a911b24ccff7a22a505b88d3fd300e81fb091c48f8e58820a79f",
     "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
@@ -95,14 +95,15 @@
     "config/research_services.json": "8f6a7bc59648a6a4a7016e2911f5ee69166623c65205a5394ac321963e82c131",
     "public/assets/js/project-audit.js": "90944f0b6f79392a02a48f1ee82408c9895149bedc42af1ac4e5c4befb8a6211",
     "tests/browser_audit_quality.cjs": "09d3f8eb12d7ce23ff71abbdd4b0c742aefa65449403ec47644f3c2d2c4c4bf8",
-    "tests/integration/research_csv.py": "6b3fc4f2542053e5e5acf6ed2ceec8ed0c478f6e041978db259025991d5d304d",
+    "tests/integration/research_csv.py": "86318b4b7fdbfe1df5bc27c6bfbc935d8d2999dc6b46cbcfab6f775a6c4ba89c",
     "public/assets/js/research.js": "e4d955b9c28379fd1f35f8474174ea304c0ce24fc5e54704aacc4ae7bcba3c69",
     "public/assets/css/research.css": "562a7bc593d69a5c499452b0e648de66f0900379a3c1a316be9c08804b8a4b56",
     "public/assets/css/project-audit.css": "0c057847b54d5894539b0b3c8d5dbf2c0436ffdf71a0897f7af6f082d31b6464",
     "tests/browser_local_research.cjs": "ec0f1f8709e0446273087b6a4af118368081e65e23d3365e42bb38c606916fd2",
     "src/Research/SerpFeatures.php": "c3d3dc643dc14261b858ce3b2aa2409c6b630c9f0a3783051480fc65483bc05c",
     "src/Research/ContentSample.php": "0af6c59e1367fabd1c99b0bc58ea4073e5e77aea6e3dfba646fcb8c3ca288afa",
-    "tests/integration/customer_path.cjs": "03bafe9779c500362c68374e21af44edf98ef9eecdc3c1e5c13f18fbedf3886b"
+    "tests/integration/customer_path.cjs": "03bafe9779c500362c68374e21af44edf98ef9eecdc3c1e5c13f18fbedf3886b",
+    "public/assets/js/report-csv.js": "145f598e882ccd37fc62c522ea1daf87a95886a4658ceafcb824a4d6c08f6c0f"
   },
   "chat_scope": {
     "webkit": [
@@ -255,6 +256,7 @@
     "forecast": "86 missing and out-of-top ranks, 87 fixed-rank forecast for 108 query contexts, monthly gaps, nulls, year rollover, zero floor. The missing-gap guard preserved 1176 rendered demo responses.",
     "competitors": "47 distinct shared terms and best rank, 50 lead, 51 measured gaps, 82 URL and format coverage, 90 exact selected row. Synthetic inputs in 24 comparison contexts, 216 query selections.",
     "keyword_metrics": "52 seed membership, 54 scoped Labs difficulty response, 55 missing and zero CPC, 72 click cost and coverage at city and device scope. No provider request sent.",
-    "link_review": "60 placements, 64 reasons and manual review, 65 and 66 topical donors and 67 destination status. All 49 catalog services at two widths and three locales per engine."
+    "link_review": "60 placements, 64 reasons and manual review, 65 and 66 topical donors and 67 destination status. All 49 catalog services at two widths and three locales per engine.",
+    "intent_review": "81 whole words, conflicting and absent intent. 89 demand, priority URL, zero demand, comparison with 83 and 30-day rank check."
   }
 }

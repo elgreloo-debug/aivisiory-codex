@@ -12,12 +12,20 @@ final class Advice {
             case 81:
                 $head=[$term,'Намерение|Намір|Intent','Маркер|Маркер|Signal'];
                 foreach($a as $r){
-                    preg_match('/near me|^buy|^how|guide|best|vs|cost/',$r['keyword'],$m);
-                    $rows[]=[$r['keyword'],$t(match($m[0]??''){
-                        'near me'=>'Локальное|Локальний|Local','buy'=>'Покупка|Купівля|Transaction',
-                        'best','vs','cost'=>'Выбор|Вибір|Commercial','how','guide'=>'Информация|Інформація|Information',default=>'—'
-                    }),$m[0]??'—'];
+                    $text=strtolower(trim(preg_replace('/\s+/u',' ',$r['keyword'])));
+                    preg_match_all('/\b(?:near me|buy|how|guide|best|vs|cost)\b/u',$text,$matches);
+                    $signals=array_unique($matches[0]);
+                    $intents=[];
+                    foreach($signals as $signal){
+                        $intent=match($signal){
+                            'near me'=>'Локальное|Локальний|Local','buy'=>'Покупка|Купівля|Transaction',
+                            'best','vs','cost'=>'Выбор|Вибір|Commercial','how','guide'=>'Информация|Інформація|Information'
+                        };
+                        $intents[$intent]=true;
+                    }
+                    $rows[]=[$r['keyword'],count($intents)===1?$t(array_key_first($intents)):'—',$signals?implode(', ',$signals):'—'];
                 }
+                $note=$t('Правила для английских фраз. Прочерк означает отсутствие или конфликт признаков.|Правила для англійських фраз. Риска означає відсутність або конфлікт ознак.|English keyword rules. A dash means missing or conflicting signals.');
                 break;
             case 82:
                 $head=['URL','Формат|Формат|Format','TOP 10','Gap',$term,$s->competitor,'Проект|Проєкт|Project'];
@@ -110,9 +118,18 @@ final class Advice {
                 $rows=[$comparison[$q]];
                 break;
             case 89:
-                $head=[$term,'URL',$s->host,$s->competitor];
-                if($top!==null)$rows[]=[$a[$top]['keyword'],Sample::PATHS[$top],$s->ranks[$s->host][$top],$s->ranks[$s->competitor][$top]];
-                $note=$t('Сначала проверьте соответствие страницы запросу с наибольшим спросом среди пробелов. Сравните позиции через 30 дней.|Перевірте сторінку для найбільшого попиту серед прогалин. Порівняйте позиції через 30 днів.|Review intent for the highest volume gap. Compare rankings after 30 days.');
+                $head=[$term,'URL',$s->host,$s->competitor,'Спрос / мес.|Попит / міс.|Volume / mo',$act,'Проверка|Перевірка|Check'];
+                if($top===null){
+                    $note=$t('Нет подтверждённых пробелов.|Немає підтверджених прогалин.|No confirmed gaps.');
+                    break;
+                }
+                $intent=$s->report(81)[1][$top][1];
+                $action=$gaps[$top]===0
+                    ?$t('Проверьте спрос до правки страницы.|Перевірте попит до зміни сторінки.|Verify demand before editing the page.')
+                    :$t('Сверьте содержание страницы с намерением запроса|Зіставте зміст сторінки з наміром запиту|Check page content against query intent').' · '.$intent;
+                $rows[]=[$a[$top]['keyword'],'https://'.$s->host.Sample::PATHS[$top],$s->ranks[$s->host][$top],$s->ranks[$s->competitor][$top],$gaps[$top],$action,
+                    $t('Позиция через 30 дней|Позиція через 30 днів|Rank in 30 days')];
+                $note=$t('Максимальный спрос среди запросов, где конкурент в первой десятке, а проект ниже.|Найбільший попит серед запитів, де конкурент у першій десятці, а проєкт нижче.|Highest demand where the competitor ranks in the top ten and the project ranks lower.');
                 break;
             case 91:
                 $head=[$term,'URL','Позиция|Позиція|Rank','Спрос|Попит|Volume',
