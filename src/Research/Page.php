@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace AIVisiory\Research;
 require_once __DIR__."/SerpPanel.php";
 require_once __DIR__.'/Reports.php';
+require_once __DIR__.'/Insights.php';
 require_once __DIR__.'/Menu.php';
 require_once __DIR__.'/Requests.php';
 require_once __DIR__."/SandboxFeed.php";
@@ -102,6 +103,14 @@ $anchor=match(true){
 </div>
 <?php if(!$rows):?><p><?=$t('Совпадений нет|Збігів немає|No matches')?></p><?php endif?>
 </section>
+<?php if($insight=Insights::panel($s,$id,$rows)): ?>
+<section id="project-insight" aria-labelledby="insight-title">
+<h2 id="insight-title"><?=$e($insight[0])?> · DEMO</h2>
+<p><?=$e($insight[2])?></p>
+<?php if($insight[1]):?><ul><?php foreach($insight[1] as $line):?><li><?=$e($line)?></li><?php endforeach?></ul>
+<?php else:?><p><?=$t('Нет данных|Немає даних|No data')?></p><?php endif?>
+</section>
+<?php endif?>
 <?php if($fix!==null):?><section class="remedy"><h2><?=$e($fixLabel)?></h2><p><?=$e($fix)?></p></section><?php endif?>
 <?php if($id>=81): [$sourceId,,$hint]=AdviceEvidence::guide($id); ?>
 <section class="remedy"><h2><?=$t('Как проверить вывод|Як перевірити висновок|How to verify')?></h2>

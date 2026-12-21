@@ -10,7 +10,8 @@
     "serp_fixture_scope",
     "advice_evidence",
     "groq_contract_v134",
-    "groq_contract_hardening_v146"
+    "groq_contract_hardening_v146",
+    "research_insights"
   ],
   "php_flags": "-d display_errors=stderr -d allow_url_fopen=0 -d disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client -d zend.assertions=1 -d assert.exception=1",
   "results": [
@@ -28,7 +29,8 @@
     "PASS scoped SERP, 14 invalid fixtures, empty and pending",
     "PASS 36 localized advice contracts, evidence links and 504 rejected selections and envelopes, no model calls",
     "Groq contract v134 passed",
-    "v146 contract hardening: 9 unsafe mutations rejected"
+    "v146 contract hardening: 9 unsafe mutations rejected",
+    "PASS 69 requirements, 72 localized demo panels, clusters, URL mapping, citations, turnover, donors, cities and ROI"
   ],
   "browser": {
     "Chromium": [
@@ -76,13 +78,13 @@
     "tests/advice_evidence.php": "a49bcba5f45c509d69b54ba3d1f80be24554af40895801fce900053b253b54a0",
     "tests/groq_contract_v134.php": "a18d7f55bad5aacb2ff06df2cfd25d5c215a48d9a2d4150e1c0fd29088a85290",
     "tests/groq_contract_hardening_v146.php": "297c9e994b672de2a44da19c1a64aef370b364851dc77b1b27989cff2b275f6e",
-    "src/Research/Advice.php": "24fd331106bae9fdb2ce211ba85bacbdcbc5b7e57287abf3874dcdd64cb312e9",
+    "src/Research/Advice.php": "2de276eb4e595c95e1995d74ebae5e2f6656d04976e81041f51428ed81ccddda",
     "src/Research/AdviceEvidence.php": "71ee062586daadd68d922a9fcc78641b43f410e29be2a28d169530f83038817f",
     "src/Research/GoogleSerp.php": "809872abd380a911b24ccff7a22a505b88d3fd300e81fb091c48f8e58820a79f",
     "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
     "src/Research/Menu.php": "922aea3e2fa9f08f492988a8d0dea7659d4c2ad819bfd085c7b2f84903215b85",
     "src/Research/MonthlyDemand.php": "2f45d73af02f771e195dd6d9d0f1fb145ea4c7eba48f5ada42840ef406228fca",
-    "src/Research/Page.php": "97968992716c60fa81d6676b8ef5eae39d1fcd57f316d343fad2b14eb9b9e5f8",
+    "src/Research/Page.php": "cc4fc165d2a04b6b9ec7b9a8f65714a32626c534a4b37fd6f31989f2b4f6e0e8",
     "src/Research/ProjectAudit.php": "5d066767ad15726610ab47d6eb324ffb537b3b64d80c1c24da68d68bd8687f1b",
     "src/Research/Reports.php": "9a431eee3bd512835a62811a4a6dcce681f88ee1b61bbd3d8d1a01394d2eefef",
     "src/Research/Requests.php": "263b931ec3232a253a3d2a5cea732588732831b880a270ec39d2f9ede7082d66",
@@ -115,7 +117,7 @@
     "public/project_route.php": "1f82ef6b109da36c58d315a6ac43fd55a235a62b9700b3be642beb83bae0b2c1",
     "tests/integration/replay_research.py": "bb47603eed80cd66414b1b9aef3e71c1ebbd78a429b8e44fd9aababa19e2967b",
     "tests/research_evidence_mutations.py": "73bd05c4537a12cb176bbf05762a35ad18431f9729d13786ec19f77a9bebd03d",
-    "tests/research_offline_gate.py": "331c89b7f7d9616e684adaf9764e15322e3995c28df1269acda50b506fe4050a",
+    "tests/research_offline_gate.py": "3a4a5e459ac89bbb3fa26d92114fcddafae4b7fa0cf5cff108ad4f76fd892977",
     "tests/integration/customer_routes.php": "9c92a32c25b7cb776316a3f5c74746d6f4a5ff84c95b5ceccf920b449290906c",
     "config/routes.json": "23de519ce0040c374ea9a273772cbb00f3547acd3d610c8172bed1e3f87de64c",
     "public/assets/css/large-datasets.css": "3fa8832d59a5c1d80da45c6de083944d6a97873c75ffb3a41835ccf66faecac2",
@@ -133,7 +135,9 @@
     "src/ServiceWorkbench/Pdf.php": "7fe70972b44fa6e2559f7c62bd61dfec0fa307777e446daab64bf6f525b37734",
     "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
     "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5",
-    "tests/integration/catalog_revocation.py": "84c548f520ef580a9cf49143aaaaa95b7aba14521acfd4c217b48fa09acc4c60"
+    "tests/integration/catalog_revocation.py": "84c548f520ef580a9cf49143aaaaa95b7aba14521acfd4c217b48fa09acc4c60",
+    "tests/research_insights.php": "a0a1724e354a4fe3eb863b88e6beb5c12bd50298e687cd188f3350eda49ca832",
+    "src/Research/Insights.php": "a750cfbe562497b441b7eeceb4eb0fabe7641700e2c03cba5de9359c031d2bb5"
   },
   "chat_scope": {
     "webkit": [

@@ -6,7 +6,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = """client_research research_scope research_sandbox dataforseo_connection
-serp_fixture_scope advice_evidence groq_contract_v134 groq_contract_hardening_v146""".split()
+serp_fixture_scope advice_evidence groq_contract_v134 groq_contract_hardening_v146 research_insights""".split()
 FLAGS = ("-d display_errors=stderr -d allow_url_fopen=0 "
          "-d disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client "
          "-d zend.assertions=1 -d assert.exception=1")
@@ -108,4 +108,4 @@ if __name__ == "__main__":
                                 check=True, stdout=subprocess.PIPE, text=True, timeout=90)
         actual.extend(result.stdout.splitlines())
     check(actual == record["results"], "PHP results differ from reviewed run")
-    print("PASS 8 PHP suites replayed, browser and CSV evidence checked against source hashes")
+    print(f"PASS {len(TESTS)} PHP suites replayed, browser and CSV evidence checked against source hashes")

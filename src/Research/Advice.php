@@ -4,6 +4,7 @@ namespace AIVisiory\Research;
 
 /** Deterministic baseline. No model output or client credentials. */
 final class Advice {
+    public const PAGE_COST_CENTS=7500;
     public static function build(Reports $s,int $id):array {
         $t=$s->t(...);$a=$s->ideas;$q=$s->q;$gaps=$s->gaps();$rows=[];$note='';
         $term='Запрос|Запит|Keyword';$topic='Тема|Тема|Topic';$act='Действие|Дія|Action';
@@ -136,7 +137,7 @@ final class Advice {
                     'Клики сейчас ≈|Кліки зараз ≈|Current clicks ≈','Клики №3 ≈|Кліки №3 ≈|Clicks at #3 ≈',
                     'Δ','Прибыль, USD ≈|Прибуток, USD ≈|Profit, USD ≈','Сценарий|Сценарій|Scenario'];
                 // Compare in hundredths of a cent, without truncating fractional click values.
-                $marginCents=3500;$ratePercent=2;$costCents=7500;
+                $marginCents=3500;$ratePercent=2;$costCents=self::PAGE_COST_CENTS;
                 $value=$marginCents*$ratePercent;
                 $threshold=intdiv($costCents*100+$value-1,$value);
                 foreach($gaps as $i=>$v){
