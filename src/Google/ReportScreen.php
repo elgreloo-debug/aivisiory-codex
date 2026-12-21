@@ -94,7 +94,7 @@ try {
 session_write_close();
 header('Content-Type: text/html; charset=utf-8');
 header('Cross-Origin-Opener-Policy: same-origin-allow-popups');
-header("Content-Security-Policy: default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'sha256-RU4sU0AaS8IBGZx8XrGt/pa9A5SLA3dQszGeqT5L3Kw=' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com; connect-src 'self' https://accounts.google.com https://www.googleapis.com https://analyticsadmin.googleapis.com https://analyticsdata.googleapis.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+header("Content-Security-Policy: default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'sha256-RU4sU0AaS8IBGZx8XrGt/pa9A5SLA3dQszGeqT5L3Kw=' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com; connect-src 'self' https://accounts.google.com https://www.googleapis.com https://analyticsadmin.googleapis.com https://analyticsdata.googleapis.com https://merchantapi.googleapis.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
 $e=static fn(string $v):string=>htmlspecialchars($v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
 $t=WorkspaceText::get($lang);
 ?>
@@ -112,7 +112,7 @@ $t=WorkspaceText::get($lang);
 <div class="line"><label><?=$e($t['domain'])?>
 <input id="domain" placeholder="example.com" maxlength="253" required></label>
 <button id="open-project"><?=$e(match($lang){'ru'=>'Открыть или создать проект','uk'=>'Відкрити або створити проєкт',default=>'Open or create project'})?></button></div>
-<p role="status" id="setup-status"><?=$e(match($lang){'ru'=>'Подключите GSC или GA4 ниже и выберите ресурс. Можно также указать домен вручную.','uk'=>'Підключіть GSC або GA4 нижче й виберіть ресурс. Також можна вказати домен вручну.',default=>'Connect GSC or GA4 below and pick a resource, or enter the domain manually.'})?></p></form>
+<p role="status" id="setup-status"><?=$e(match($lang){'ru'=>'Подключите GSC, GA4 или Merchant Center ниже и выберите ресурс. Можно также указать домен вручную.','uk'=>'Підключіть GSC, GA4 або Merchant Center нижче й виберіть ресурс. Також можна вказати домен вручну.',default=>'Connect GSC, GA4 or Merchant Center below and pick a resource, or enter the domain manually.'})?></p></form>
 <section class="panel" id="saved-pages" <?=$project?'':'hidden'?>>
 <form id="find" class="line"><label><?=$e($t['search'])?><input type="search" maxlength="200" name="q"></label>
 <button><?=$e($t['apply'])?></button></form>
@@ -124,6 +124,7 @@ $t=WorkspaceText::get($lang);
 <p id="scope" role="status"></p></section>
 <div class="sources"><section class="panel" id="ga4"><h2>Google Analytics 4</h2></section>
 <section class="panel" id="gsc"><h2>Google Search Console</h2></section></div>
+<section class="panel" id="merchant"><h2>Google Merchant Center</h2></section>
 <section id="google-pages" class="panel"></section>
 <script type="application/json" id="report-config"><?=json_encode($config,JSON_HEX_TAG|JSON_THROW_ON_ERROR)?></script>
 <script src="/aivisiory/assets/js/google-reports.js?v=<?=substr(hash_file('sha256',__DIR__.'/../../public/assets/js/google-reports.js'),0,12)?>"></script>

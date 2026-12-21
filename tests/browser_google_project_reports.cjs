@@ -16,7 +16,7 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  const p=await ctx.newPage(), errors=[], calls=[];
  p.setDefaultTimeout(5000);
  // June 30 in Pacific time, July 1 in UTC. February 2025 ended on the 28th.
- await p.clock.setFixedTime(new Date('2026-07-01T04:00:00Z'));
+
  p.on('pageerror',e=>errors.push(e.message));
  assert.equal((await ctx.request.get(first+'&google=1')).status(),401);
  await ctx.addCookies([{name:'PHPSESSID',value:fixture.session,url:base}]);
@@ -116,6 +116,8 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
   if(mode==='bad-envelope'&&!req.postDataJSON().dimensions)json={error:{code:429}};
   await r.fulfill({status,json,headers:{'Access-Control-Allow-Origin':'*'}});
  });
+ await require('./merchant_reports.cjs')(p,first,second,fixture.first);
+ await p.clock.setFixedTime(new Date('2026-07-01T04:00:00Z'));
  for(const lang of ['ru','uk','en']){
   await p.goto(first+'&google=1&lang='+lang);
   await p.locator('#target option').nth(1).waitFor({state:'attached'});

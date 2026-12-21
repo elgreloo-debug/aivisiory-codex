@@ -17,9 +17,9 @@ final class ProjectReports
     {
         if (!self::client()) return '';
         $text=match ($lang) {
-            'ru'=>'Создать и подключить GSC / GA4',
-            'uk','ua'=>'Створити й підключити GSC / GA4',
-            default=>'Create and connect GSC / GA4'
+            'ru'=>'Создать и подключить GSC / GA4 / Merchant Center',
+            'uk','ua'=>'Створити й підключити GSC / GA4 / Merchant Center',
+            default=>'Create and connect GSC / GA4 / Merchant Center'
         };
         return '<button type="submit" class="secondary" name="connect_google" value="1">'.$text.'</button>';
     }
@@ -65,9 +65,11 @@ final class ProjectReports
     // A preference never grants access. Each choice must also be found in Google's live list.
     public static function save(\PDO $db, int $tenant, int $project, int $user, string $host, string $source, string $key): void
     {
-        if (!in_array($source,['gsc','ga4'],true) || strlen($key)>2048) throw new \InvalidArgumentException();
+        if (!in_array($source,['gsc','ga4','merchant'],true) || strlen($key)>2048) throw new \InvalidArgumentException();
         if ($key !== '') {
-            if ($source === 'ga4') {
+            if ($source === 'merchant') {
+                if (!preg_match('~^accounts/[1-9][0-9]{0,19}$~D',$key)) throw new \InvalidArgumentException();
+            } elseif ($source === 'ga4') {
                 if (!preg_match('~^properties/[1-9][0-9]{0,19}$~D',$key)) throw new \InvalidArgumentException();
             } elseif (str_starts_with($key,'sc-domain:')) {
                 $domain = substr($key,10);

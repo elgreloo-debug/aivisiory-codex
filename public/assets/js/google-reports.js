@@ -15,9 +15,9 @@
  let endpoint = '/aivisiory/analysis-workspace?'+new URLSearchParams({google:1,lang:cfg.lang})+(cfg.project?'&project_id='+cfg.project:'');
  let targetId = String(cfg.page), url = cfg.url, current = 1, listVersion = 0;
  el('intro').textContent=tr(
-  'Choose each Google account and grant read access. Only your resource choices are saved. Reloading ends access in this tab.',
-  'Выберите аккаунт Google для каждого источника и разрешите чтение. Сохраняется только выбор ресурсов. При перезагрузке вкладки доступ завершится.',
-  'Оберіть акаунт Google для кожного джерела та дозвольте читання. Зберігається лише вибір ресурсів. Перезавантаження вкладки завершить доступ.');
+  'Select a Google account and review permissions for each service. Only your resource choices are saved. Reloading ends access in this tab.',
+  'Выберите аккаунт Google и проверьте разрешения для каждого источника. Сохраняется только выбор ресурсов. При перезагрузке вкладки доступ завершится.',
+  'Оберіть акаунт Google і перевірте дозволи для кожного джерела. Зберігається лише вибір ресурсів. Перезавантаження вкладки завершить доступ.');
  const add = (parent,tag,text='',cls='') => {
   const node=document.createElement(tag);
   node.textContent=text;
@@ -198,7 +198,7 @@
    try {
     await check(id);
     // Changing a filter or source replaces the button and invalidates its snapshot.
-    if(control.isConnected) download();
+    if(control.isConnected) await download();
    } catch(err) {
     if(control.isConnected) el('scope').textContent=failure(err);
    } finally {control.disabled=false;}
@@ -881,7 +881,206 @@
    render();updateSites();
   }});
  }
- showProject();source('gsc');source('ga4');
+ // Merchant API v1 has no read-only OAuth scope. Limit this client to two GET routes.
+ function merchant() {
+  const root=el('merchant'), scope='https://www.googleapis.com/auth/content';
+  add(root,'p',tr(
+   'Google requests permission to manage product data. AIVisiory only reads shops and products. Your token stays in this tab.',
+   'Google запрашивает право управлять товарными данными. AIVisiory только читает список магазинов и товаров. Токен остаётся в этой вкладке.',
+   'Google запитує право керувати товарними даними. AIVisiory лише читає перелік магазинів і товарів. Токен залишається в цій вкладці.'));
+  const actions=add(root,'div','','line');
+  const login=button(actions,'',authorize,'');
+  const remove=button(actions,tr('Disconnect','Отключить','Відключити'),()=>persist(''));
+  const revoke=add(actions,'a',tr('Google permissions','Разрешения Google','Дозволи Google'));
+  revoke.href='https://myaccount.google.com/connections';
+  revoke.target='_blank';revoke.rel='noopener noreferrer';
+  const label=add(root,'label',tr('Shop and domain','Магазин и домен','Магазин і домен'));
+  const select=add(label,'select');
+  const load=button(root,tr('Refresh products','Обновить товары','Оновити товари'),()=>refresh());
+  const status=add(root,'p');status.setAttribute('role','status');
+  const output=add(root,'div');
+  const shops=new Map();
+  let saved=cfg.choices.merchant||'',token='',selected='',version=0,timer,busy=false,controller;
+  const choose=tr('Choose a shop','Выберите магазин','Виберіть магазин');
+  function render() {
+   login.textContent=token?tr('Switch account','Сменить аккаунт','Змінити обліковий запис'):tr('Connect via Google','Подключить через Google','Підключити через Google');
+   login.disabled=busy;
+   remove.hidden=revoke.hidden=!saved&&!token;
+   remove.disabled=busy;
+   label.hidden=!token||!shops.size;
+   select.disabled=busy;
+   load.hidden=!selected;load.disabled=busy;
+   for(const opt of select.options) opt.disabled=!opt.value||!!cfg.host&&shops.get(opt.value)?.host!==cfg.host;
+  }
+  function reset() {
+   version++;controller?.abort();clearTimeout(timer);
+   pending.delete('merchant');shops.clear();token=selected='';busy=false;
+   select.replaceChildren(new Option(choose,''));output.replaceChildren();
+   status.textContent=saved?tr('Saved shop. Reconnect to read products','Магазин сохранён. Подключитесь для загрузки товаров','Магазин збережено. Підключіться для завантаження товарів')+' · '+saved:'';
+   render();
+  }
+  function fail(e,v) {
+   if(version!==v)return;
+   if(e.status===401||e.status===403)reset();
+   busy=false;render();
+   status.textContent=e.message===mismatch?mismatch:e.status===403?
+    tr('Access denied. Check Merchant API, developer registration and shop permissions.',
+       'Доступ запрещён. Проверьте Merchant API, регистрацию разработчика и права на магазин.',
+       'Доступ заборонено. Перевірте Merchant API, реєстрацію розробника та права на магазин.'):failure(e);
+  }
+  async function collect(account,v) {
+   const products=!!account;
+   if(products&&(!shops.has(account)||shops.get(account).host!==cfg.host))throw Error(mismatch);
+   const path=products?'products/v1/'+account+'/products':'accounts/v1/accounts';
+   const fields=products?'nextPageToken,products(name,offerId,feedLabel,contentLanguage,archived,productAttributes(title,link,price,availability),productStatus(itemLevelIssues(code,severity,description)))':
+    'nextPageToken,accounts(name,accountName,homePageUri)';
+   const query=new URLSearchParams({pageSize:'250',fields});
+   const seen=new Set(),rows=[];
+   for(let i=0;i<40;i++) {
+    if(version!==v||!token)return;
+    const data=await request('https://merchantapi.googleapis.com/'+path+'?'+query,{
+     method:'GET',redirect:'error',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',
+     signal:AbortSignal.any([controller.signal,AbortSignal.timeout(25000)]),headers:{Authorization:'Bearer '+token}});
+    if(version!==v)return;
+    if(!data||typeof data!=='object'||Array.isArray(data))throw Error();
+    const list=data[products?'products':'accounts']??[];
+    if(!Array.isArray(list)||list.length>250)throw Error();
+    for(const row of list) {
+     if(products) {
+      if(!row?.name?.startsWith(account+'/products/'))throw Error(mismatch);
+      if(!row.archived&&validPage(row.productAttributes?.link)&&(!url||row.productAttributes.link===url))rows.push(row);
+     } else {
+      if(!/^accounts\/[1-9]\d{0,19}$/.test(row?.name))throw Error();
+      let home;
+      try{home=new URL(row.homePageUri);}catch{continue;}
+      if(['https:','http:'].includes(home.protocol)&&!home.username&&!home.password&&!home.port)
+       rows.push({key:row.name,title:row.accountName,host:home.hostname});
+     }
+    }
+    const next=data.nextPageToken;
+    if(!next)return rows;
+    if(typeof next!=='string'||seen.has(next))throw Error();
+    seen.add(next);query.set('pageToken',next);
+   }
+   throw Object.assign(Error(tr('Catalog too large. No partial report.','Каталог слишком большой. Частичный отчёт не показан.','Каталог завеликий. Частковий звіт не показано.')),{status:413});
+  }
+  function authorize() {
+   reset();const v=version;
+   const refused=()=>{if(version===v){reset();status.textContent=denied+' '+retry;}};
+   busy=true;render();status.textContent=loading;
+   try {
+    google.accounts.oauth2.initTokenClient({client_id:cfg.client,scope,include_granted_scopes:false,
+     prompt:'select_account consent',error_callback:refused,callback:async r=>{
+      if(version!==v)return;
+      if(!r.access_token||!(Number(r.expires_in)>0)||!google.accounts.oauth2.hasGrantedAllScopes(r,scope))return refused();
+      token=r.access_token;controller=new AbortController();
+      timer=setTimeout(()=>{reset();status.textContent=retry;},Math.min(3600,Number(r.expires_in))*1000);
+      try{
+       if(cfg.project)await check(targetId);
+       if(v!==version)return;
+       const rows=await collect('',v);
+       if(v!==version)return;
+       for(const row of rows){
+        if(shops.has(row.key))continue;
+        shops.set(row.key,row);
+        select.add(new Option([row.title,row.host,row.key].filter(Boolean).join(' · '),row.key));
+       }
+       busy=false;render();
+       status.textContent=!shops.size?tr('No shops with a website.','Нет магазинов с сайтом.','Немає магазинів із сайтом.'):
+        ![...select.options].some(o=>!o.disabled)?mismatch:choose+(saved?' · '+saved:'');
+      }catch(e){fail(e,v);}
+     }}).requestAccessToken();
+   }catch{refused();}
+  }
+  select.onchange=()=>{
+   const key=select.value, shop=shops.get(key);
+   if(!shop)return;
+   if(cfg.project)persist(key);
+   else propose(shop.host,'merchant',()=>{if(select.value===key)persist(key);});
+  };
+  async function persist(key) {
+   if(!cfg.project){reset();return;}
+   if(key&&shops.get(key)?.host!==cfg.host){select.value='';status.textContent=mismatch;return;}
+   const v=++version;
+   controller?.abort();selected='';busy=true;render();output.replaceChildren();status.textContent=loading;
+   try {
+    await request(endpoint,{method:'POST',body:new URLSearchParams({csrf:cfg.csrf,source:'merchant',key})});
+    if(v!==version)return;
+    saved=selected=key;busy=false;
+    if(!key){reset();return;}
+    render();refresh();
+   }catch(e){select.value='';fail(e,v);}
+  }
+  async function refresh() {
+   if(!selected||!token)return;
+   const v=++version;
+   controller?.abort();controller=new AbortController();
+   output.replaceChildren();status.textContent=loading;
+   try {
+    await check(targetId);
+    if(version!==v)return;
+    const rows=await collect(selected,v);
+    if(version!==v)return;
+    await check(targetId);
+    if(version!==v)return;
+    display(rows);
+   }catch(e){if(version===v){output.replaceChildren();fail(e,v);}}
+  }
+  function display(rows) {
+   const problems=rows.filter(p=>p.productStatus?.itemLevelIssues?.length).length;
+   status.textContent=(url||cfg.host)+' · '+tr('Products','Товары','Товари')+' — '+rows.length+' · '+tr('With issues','С замечаниями','Із зауваженнями')+' — '+problems;
+   if(!rows.length)return;
+   const captured=new Date().toISOString().slice(0,19)+'Z';
+   add(output,'p',url?tr('M11 exports a single offer for a price comparison with page markup. Verify that the offer ID is the page SKU.',
+    'M11 выгружает одно предложение для сравнения цены с разметкой страницы. Сверьте ID предложения с артикулом на сайте.',
+    'M11 експортує одну пропозицію для порівняння ціни з розміткою сторінки. Звірте ID пропозиції з артикулом на сайті.'):
+    tr('Select a product to open its page report.','Нажмите на товар, чтобы открыть отчёт по его странице.','Натисніть на товар, щоб відкрити звіт за його сторінкою.'));
+   const area=tableRegion(output,'Merchant Center');
+   const table=add(area,'table'),head=add(add(table,'thead'),'tr');
+   for(const title of [tr('Product','Товар','Товар'),tr('Base price','Базовая цена','Базова ціна'),tr('Availability','Наличие','Наявність'),tr('Issues','Замечания','Зауваження')])add(head,'th',title).scope='col';
+   const body=add(table,'tbody');
+   let offset=0;
+   function more(){
+    for(const p of rows.slice(offset,offset+25)){
+     const a=p.productAttributes, row=add(body,'tr'),cell=add(row,'td');
+     button(cell,a.title||p.offerId||a.link,()=>drill(a.link));
+     add(cell,'div',[p.offerId,p.contentLanguage,p.feedLabel].join(' · '));
+     const micros=a.price?.amountMicros,currency=a.price?.currencyCode;
+     const amount=/^\d{1,21}$/.test(micros)&&/^[A-Z]{3}$/.test(currency)?
+      String(micros).padStart(7,'0').replace(/(\d{6})$/,'.$1').replace(/0+$/,'').replace(/\.$/,''):null;
+     const price=add(row,'td',amount?amount+' '+currency:'—');
+     const variant=[p.contentLanguage,p.feedLabel].join(':');
+     if(url&&amount&&/^[a-zA-Z0-9._:-]{1,80}$/.test(p.offerId||'')&&variant.length<=80&&/^[a-zA-Z0-9._-]+:[a-zA-Z0-9._-]+$/.test(variant)){
+      protectedExport(price,'M11 · JSON',targetId,async()=>{
+       const reference={factor:'M11',project:String(cfg.project),source:selected.replace('/',':'),captured_at:captured};
+       const item={sku:p.offerId,variant,price:amount,currency};
+       const json=JSON.stringify({...reference,rows:[item]});
+       const sha=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(json));
+       if(!cell.isConnected)return;
+       const sha256=Array.from(new Uint8Array(sha),b=>b.toString(16).padStart(2,'0')).join('');
+       const manifest={...reference,...item,row_count:1,max_age_seconds:86400,sha256};
+       exportJson('M11',{store:true,feed_sku:p.offerId,feed_price:amount,feed_currency:currency,exports:{M11:{manifest,json}}});
+      });
+     }
+     add(row,'td',a.availability||'—');
+     add(row,'td',(p.productStatus?.itemLevelIssues||[]).map(i=>[i.severity,i.code,i.description].filter(Boolean).join(' · ')).join('\n')||'—');
+    }
+    offset+=25;next.hidden=offset>=rows.length;
+   }
+   const next=button(output,tr('Show more','Показать ещё','Показати ще'),more);more();
+  }
+  reset();
+  sources.push({refresh,clear:reset,bind(){
+   saved=cfg.choices.merchant||'';render();
+  },guard(){
+   const v=version;
+   return choices=>{
+    if(v!==version||busy||saved===(choices?.merchant||''))return;
+    saved=choices?.merchant||'';reset();status.textContent=retry;
+   };
+  }});
+ }
+ showProject();source('gsc');source('ga4');merchant();
  const endSession=()=>sources.forEach(s=>s.clear());
  window.addEventListener('pagehide',endSession);
  document.addEventListener('visibilitychange',async()=>{
