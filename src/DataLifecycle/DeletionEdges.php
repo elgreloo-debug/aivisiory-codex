@@ -36,6 +36,19 @@ final class DeletionEdges
             $edge=implode(':',$row);
             if (isset($targets[$row[0]])&&!in_array($edge,$allowed,true)) $unknown[]=$edge;
         }
+        // MySQL exposes only triggers visible to the current principal. Never read
+        // their bodies or copy administrator-supplied names into the deletion plan.
+        $writes=['DELETE'=>$targets,'INSERT'=>['data_deletion_events'=>true]];
+        if (!$project) {
+            $writes['UPDATE']=array_fill_keys(['users','tenant_memberships','project_memberships',
+                'ai_registry_admin_permissions'],true);
+        }
+        $triggers=$db->query("SELECT DISTINCT EVENT_OBJECT_TABLE,EVENT_MANIPULATION
+            FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA=DATABASE()
+            ORDER BY EVENT_OBJECT_TABLE,EVENT_MANIPULATION");
+        foreach ($triggers->fetchAll(\PDO::FETCH_NUM) as [$table,$event]) {
+            if (isset($writes[$event][$table])) $unknown[]="TRIGGER:$table:$event";
+        }
         return $unknown;
     }
 }

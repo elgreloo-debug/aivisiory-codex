@@ -97,12 +97,40 @@ def verify(root):
             $initial=snapshot();
             foreach ($initial as $key=>$rows) if (count($rows)!==1) throw new RuntimeException('Missing '.$key);
             $plan=AccountErasure::preview($db,$u);
-            $closed=AccountErasure::close($db,$u,$plan['confirmation_email'],$password,$plan['sha256'],bin2hex(random_bytes(16)));
+            function triggerCheck($table,$event,$preview,$apply) {
+                global $db;
+                $before=snapshot();
+                $db->exec("CREATE TRIGGER sample_trigger AFTER $event ON $table FOR EACH ROW SET @sample=1");
+                try {
+                    if (!in_array('SCHEMA_NOT_REVIEWED',$preview()['blocked'],true))
+                        throw new RuntimeException('Unreviewed trigger accepted on '.$table);
+                    try {
+                        $apply();
+                        throw new RuntimeException('Stale confirmation accepted');
+                    } catch (DomainException $e) {
+                        if ($e->getMessage()!=='DELETION_PLAN_CHANGED') throw $e;
+                    }
+                    if (snapshot()!==$before || $db->query('SELECT @sample')->fetchColumn()!==null)
+                        throw new RuntimeException('Unexpected writes under trigger');
+                } finally {
+                    $db->exec('DROP TRIGGER sample_trigger');
+                }
+            }
+            $account=fn()=>AccountErasure::preview($db,$u);
+            $close=fn()=>AccountErasure::close($db,$u,$plan['confirmation_email'],$password,$plan['sha256'],bin2hex(random_bytes(16)));
+            triggerCheck('users','UPDATE',$account,$close);
+            triggerCheck('user_preferences','DELETE',$account,$close);
+            triggerCheck('data_deletion_events','INSERT',$account,$close);
+            $closed=$close();
             noLeak($plan,$closed);
             if (!$closed['closed'] || $initial!==snapshot()) throw new RuntimeException('Shared or protected record changed');
             writeRow('UPDATE projects SET archived_at=UTC_TIMESTAMP() WHERE id=?',$p);
             $plan=ProjectErasure::preview($db,$t,$f->user,$p);
-            $purged=ProjectErasure::purge($db,$t,$f->user,$p,'large.example',$plan['sha256'],bin2hex(random_bytes(16)));
+            $projectPlan=fn()=>ProjectErasure::preview($db,$t,$f->user,$p);
+            $purge=fn()=>ProjectErasure::purge($db,$t,$f->user,$p,'large.example',$plan['sha256'],bin2hex(random_bytes(16)));
+            triggerCheck('seo_page_text_snapshots','DELETE',$projectPlan,$purge);
+            triggerCheck('data_deletion_events','INSERT',$projectPlan,$purge);
+            $purged=$purge();
             noLeak($plan,$purged);
             $initial[$text]=[];
             if ($initial!==snapshot()) throw new RuntimeException('Incorrect free text purge');
@@ -111,7 +139,7 @@ def verify(root):
             if ($q->fetchAll(PDO::FETCH_COLUMN)!==[$tag.'-neighbor']) throw new RuntimeException('Neighbor lost');
             $q->execute([$other->tenant,$foreign]);
             if ($q->fetchAll(PDO::FETCH_COLUMN)!==[$tag.'-other-tenant']) throw new RuntimeException('Same URL lost');
-            echo 'PASS '.count($keys).' free text fields, closure, purge, neighbor, same URL across tenants, event isolation';
+            echo 'PASS '.count($keys).' free text fields, closure, purge, neighbor, same URL across tenants, event isolation, 5 trigger guards';
         """], env=environment(sock), stdout=sp.PIPE, text=True)
         check(proc.returncode == 0, "free text fixture failed")
         result = proc.stdout
