@@ -32,6 +32,57 @@ foreach ($general as $id=>[, $score]) {
     if ($score!==($accepted?100:0)) throw new RuntimeException("General status mismatch $id");
     if (!$accepted) continue;
     $confirmed++;
+    if (in_array($id,['operators:finance','operators:archives'],true)) {
+        $path=$entry['evidence'];
+        if (!preg_match('~^verification/operator-review-([a-f0-9]{8})/review\.json$~D',$path,$parts))
+            throw new RuntimeException('Missing financial review');
+        $proof=json_decode(file_get_contents("$root/$path"),true,32,JSON_THROW_ON_ERROR);
+        if ($proof['criteria']!==['operators:finance','operators:archives'] || $proof['status']!=='COMPLETE_LOCAL' || $proof['scope']!=='synthetic_mysql'
+            || $proof['external_payments']!==false || $proof['production_verified']!==false
+            || !preg_match('/^[a-f0-9]{40}$/D',$proof['revision']) || substr($proof['revision'],0,8)!==$parts[1]
+            || array_column($proof['ci'],'name')!==['Customer path from registration to report recovery','Launch report consistency'])
+            throw new RuntimeException('Invalid financial review');
+        foreach ($proof['ci'] as $run)
+            if ($run['conclusion']!=='success'||$run['headSha']!==$proof['revision']
+                || $run['url']!=='https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/'.$run['databaseId'])
+                throw new RuntimeException('Unverified workflow in financial review');
+        $archive=$proof['archive'];
+        $nav=$archive['ticket_navigation'];
+        if ($archive['large']['checks']<1148 || $archive['new']['checks']<867 || $archive['new']['rows']!==205
+            || !str_contains($nav['after'],'209 tickets and 209 audit rows, two sessions')
+            || !str_contains($archive['navigation']['after'],'PASS wallet navigation with two connections'))
+            throw new RuntimeException('Incomplete archive coverage');
+        foreach (['ru','ua','en'] as $locale) foreach (['support','audit','refunds'] as $section)
+            if (!in_array("$locale $section PASS",$nav['screens'],true)) throw new RuntimeException('Missing archive screen');
+        $plans=$archive['large']['plans'];
+        foreach (['tenant'=>'idx_login_tenant_cursor','tickets'=>'idx_ticket_priority_time','ticket_stable'=>'PRIMARY',
+                  'decisions'=>'idx_operator_operation','audit'=>'idx_admin_audit_time','refunds_asc'=>'PRIMARY','refunds_desc'=>'PRIMARY'] as $name=>$index) {
+            if (($plans[$name][0][1]??null)!==$index || str_contains(json_encode($plans[$name]),'filesort'))
+                throw new RuntimeException("Missing ordered read $name");
+        }
+        if ($archive['production']!==false || $archive['release_authorized']!==false
+            || $archive['large']['rows']!==100000
+            || count($archive['finance_checks'])!==4
+            || !str_contains($archive['balance']['after'],'gross, credit, net, replay, reserve, cap and one-cent drift'))
+            throw new RuntimeException('Incomplete billing scenarios');
+        $roles=$archive['balance']['role_checks'];
+        $names=array_column($roles,'test');
+        if (count(array_unique($names))!==78 || array_column($roles,'status')!==array_fill(0,78,'PASS'))
+            throw new RuntimeException('Incomplete role matrix');
+        foreach (['owner billing returns 200, got 200','auditor billing returns 200, got 200','operator billing returns 403, got 403'] as $case)
+            if (!in_array($case,$names,true)) throw new RuntimeException("Missing access control case $case");
+        foreach (['src/Platform/ArchivePage.php','tests/integration/archive_pages_20261217.php',
+            'tests/integration/ticket_navigation.php','tests/integration/wallet_navigation.php',
+            'tests/integration/archive_import_ui_20261217.py','public/platform-admin/support.php',
+            'src/Platform/AdminLocale.php','public/platform-admin/providers.php','src/Finance/OperatorWalletActions.php','src/Finance/OperatorWalletQuery.php','src/Finance/WalletIntegrityAudit.php',
+            'src/Finance/WalletReservationRepository.php','src/Finance/WalletRefund.php','src/Finance/WalletReadRepository.php',
+            'src/Platform/OperationsReadModel.php','public/platform-admin/operations.php','tests/integration/wallet_report_balance.php',
+            'tests/integration/platform_admin_http_v486.py','tests/integration/wallet_reconciliation_mysql_v143.php'] as $file)
+            if (!isset($proof['sources'][$file])) throw new RuntimeException("Missing financial evidence $file");
+        foreach ($proof['sources'] as $file=>$digest)
+            if (!preg_match('~^(?:src|public/platform-admin|tests|sql)/[a-zA-Z0-9_/-]+\.(?:php|py|sql)$~D',$file)
+                || !hash_equals($digest,hash_file('sha256',"$root/$file"))) throw new RuntimeException("Stale financial review $file");
+    }
     if ($id==='data:account') {
         $path=$entry['evidence']??'';
         if (!preg_match('~^verification/account-([a-f0-9]{8})/review\.json$~D',$path,$parts))

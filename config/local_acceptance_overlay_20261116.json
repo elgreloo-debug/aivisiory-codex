@@ -1,8 +1,20 @@
 {
-  "version": "local-acceptance-overlay-20261221-v40",
+  "version": "local-acceptance-overlay-20261221-v41",
   "baseline": "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json",
   "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
   "overrides": {
+    "operators:archives": {
+      "status": "COMPLETE_LOCAL",
+      "execution": "LOCAL",
+      "evidence": "verification/operator-review-623f4ff0/review.json",
+      "next_action": "На целевом хостинге проверить планы и задержки при рабочем распределении данных."
+    },
+    "operators:finance": {
+      "status": "COMPLETE_LOCAL",
+      "execution": "LOCAL",
+      "evidence": "verification/operator-review-623f4ff0/review.json",
+      "next_action": "До включения платежей отдельно утвердить политику возвратов и сверить реальные операции с поставщиком."
+    },
     "data:account": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
@@ -219,7 +231,7 @@
     "production:local": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL_REVIEW",
-      "evidence": "verification/client-security-45f1ab5c/review.json",
+      "evidence": "verification/client-security-f49aaf3e/review.json",
       "next_action": "Перед допуском проверить реальный хостинг, ключи, внешние предупреждения и согласовать правила. NO-GO."
     },
     "backup:recovery": {

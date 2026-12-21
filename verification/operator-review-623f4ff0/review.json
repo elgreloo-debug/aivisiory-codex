@@ -1,0 +1,611 @@
+{
+  "criteria": [
+    "operators:finance",
+    "operators:archives"
+  ],
+  "status": "COMPLETE_LOCAL",
+  "scope": "synthetic_mysql",
+  "revision": "623f4ff077811cbd6e6cebdccdd819b7aea91e0c",
+  "ci": [
+    {
+      "conclusion": "success",
+      "databaseId": 50706618002,
+      "headSha": "623f4ff077811cbd6e6cebdccdd819b7aea91e0c",
+      "name": "Customer path from registration to report recovery",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50706618002"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50706621969,
+      "headSha": "623f4ff077811cbd6e6cebdccdd819b7aea91e0c",
+      "name": "Launch report consistency",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50706621969"
+    }
+  ],
+  "archive": {
+    "scope": "Local disposable MySQL 8 only",
+    "production": false,
+    "release_authorized": false,
+    "new": {
+      "checks": 867,
+      "rows": 205,
+      "plans": {
+        "tenant": [
+          [
+            "login_events",
+            "idx_login_tenant_cursor",
+            "Backward index scan"
+          ]
+        ],
+        "ticket_stable": [
+          [
+            "t",
+            "PRIMARY",
+            "Backward index scan"
+          ],
+          [
+            "u",
+            "PRIMARY",
+            null
+          ]
+        ],
+        "tickets": [
+          [
+            "t",
+            "idx_ticket_priority_time",
+            null
+          ],
+          [
+            "u",
+            "PRIMARY",
+            null
+          ]
+        ],
+        "decisions": [
+          [
+            "operator_wallet_actions",
+            "idx_operator_operation",
+            "Backward index scan; Using index"
+          ]
+        ],
+        "audit": [
+          [
+            "platform_admin_audit",
+            null,
+            "Using filesort"
+          ]
+        ],
+        "refunds_asc": [
+          [
+            "o",
+            "PRIMARY",
+            null
+          ],
+          [
+            "w",
+            "PRIMARY",
+            null
+          ],
+          [
+            "u",
+            "PRIMARY",
+            "Using where"
+          ],
+          [
+            "l",
+            "fk_ledger_operation",
+            "Using where"
+          ]
+        ],
+        "refunds_desc": [
+          [
+            "o",
+            "PRIMARY",
+            "Backward index scan"
+          ],
+          [
+            "w",
+            "PRIMARY",
+            null
+          ],
+          [
+            "u",
+            "PRIMARY",
+            "Using where"
+          ],
+          [
+            "l",
+            "fk_ledger_operation",
+            "Using where"
+          ]
+        ]
+      }
+    },
+    "large": {
+      "checks": 1148,
+      "rows": 100000,
+      "plans": {
+        "tenant": [
+          [
+            "login_events",
+            "idx_login_tenant_cursor",
+            "Backward index scan"
+          ]
+        ],
+        "ticket_stable": [
+          [
+            "t",
+            "PRIMARY",
+            "Backward index scan"
+          ],
+          [
+            "u",
+            "PRIMARY",
+            null
+          ]
+        ],
+        "tickets": [
+          [
+            "t",
+            "idx_ticket_priority_time",
+            null
+          ],
+          [
+            "u",
+            "PRIMARY",
+            null
+          ]
+        ],
+        "decisions": [
+          [
+            "operator_wallet_actions",
+            "idx_operator_operation",
+            "Backward index scan; Using index"
+          ]
+        ],
+        "audit": [
+          [
+            "platform_admin_audit",
+            "idx_admin_audit_time",
+            "Backward index scan"
+          ]
+        ],
+        "refunds_asc": [
+          [
+            "o",
+            "PRIMARY",
+            null
+          ],
+          [
+            "w",
+            "PRIMARY",
+            null
+          ],
+          [
+            "u",
+            "PRIMARY",
+            "Using where"
+          ],
+          [
+            "l",
+            "fk_ledger_operation",
+            "Using where"
+          ]
+        ],
+        "refunds_desc": [
+          [
+            "o",
+            "PRIMARY",
+            "Backward index scan"
+          ],
+          [
+            "w",
+            "PRIMARY",
+            null
+          ],
+          [
+            "u",
+            "PRIMARY",
+            "Using where"
+          ],
+          [
+            "l",
+            "fk_ledger_operation",
+            "Using where"
+          ]
+        ]
+      }
+    },
+    "finance_checks": [
+      "PASS: MySQL wallet reserve, replay, conflicts, dispatch claim, settle, overcharge, ledger, cancel",
+      "PASS: manual reconciliation atomicity and replay",
+      "PASS refund snapshot cap, exact remainder, replay, conflict and ledger",
+      "PASS 65 query integration checks"
+    ],
+    "navigation": {
+      "before": "skipped after commit asc operations",
+      "after": "PASS wallet navigation with two connections, both orders, operations and audit",
+      "orders": [
+        "asc",
+        "desc"
+      ],
+      "page_size": 20,
+      "fixture_size": 53,
+      "removed_from_selection": 2
+    },
+    "balance": {
+      "before": "report refunded_cents",
+      "after": "PASS two wallet statements, owner/operator/auditor, gross, credit, net, replay, reserve, cap and one-cent drift",
+      "role_checks": [
+        {
+          "test": "platform admin login page served with CSRF",
+          "status": "PASS"
+        },
+        {
+          "test": "owner password and TOTP authenticate with rotated session",
+          "status": "PASS"
+        },
+        {
+          "test": "owner admin overview links readiness and support",
+          "status": "PASS"
+        },
+        {
+          "test": "authenticated readiness route loads current 349/35 snapshot",
+          "status": "PASS"
+        },
+        {
+          "test": "readiness page offers EN/RU/UA",
+          "status": "PASS"
+        },
+        {
+          "test": "readiness page localizes Ukrainian content",
+          "status": "PASS"
+        },
+        {
+          "test": "readiness rejects non-GET methods",
+          "status": "PASS"
+        },
+        {
+          "test": "owner support queue opens a customer request",
+          "status": "PASS"
+        },
+        {
+          "test": "owner can reply to a customer support request",
+          "status": "PASS"
+        },
+        {
+          "test": "owner can update support ticket status",
+          "status": "PASS"
+        },
+        {
+          "test": "support reply creates a private in-app notification",
+          "status": "PASS"
+        },
+        {
+          "test": "customer can mark support notification as read",
+          "status": "PASS"
+        },
+        {
+          "test": "provider settings complete ru HTTP 200",
+          "status": "PASS"
+        },
+        {
+          "test": "provider settings complete uk HTTP 200",
+          "status": "PASS"
+        },
+        {
+          "test": "provider settings complete en HTTP 200",
+          "status": "PASS"
+        },
+        {
+          "test": "owner can read support after authentication",
+          "status": "PASS"
+        },
+        {
+          "test": "owner can read data-holds after authentication",
+          "status": "PASS"
+        },
+        {
+          "test": "owner users returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "owner projects returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "owner services returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "owner costs returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "owner billing returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "owner jobs returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "owner security returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "owner audit returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "owner reports returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "owner pricing returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "owner providers returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "owner paypal returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "owner groq-review returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "access revoked after role change to operator",
+          "status": "PASS"
+        },
+        {
+          "test": "support rejects previous session after role change to operator",
+          "status": "PASS"
+        },
+        {
+          "test": "data-holds rejects previous session after role change to operator",
+          "status": "PASS"
+        },
+        {
+          "test": "pricing rejects previous session after role change to operator",
+          "status": "PASS"
+        },
+        {
+          "test": "providers rejects previous session after role change to operator",
+          "status": "PASS"
+        },
+        {
+          "test": "paypal rejects previous session after role change to operator",
+          "status": "PASS"
+        },
+        {
+          "test": "groq-review rejects previous session after role change to operator",
+          "status": "PASS"
+        },
+        {
+          "test": "operator can authenticate",
+          "status": "PASS"
+        },
+        {
+          "test": "operator can read support after authentication",
+          "status": "PASS"
+        },
+        {
+          "test": "operator can read data-holds after authentication",
+          "status": "PASS"
+        },
+        {
+          "test": "operator users returns 403, got 403",
+          "status": "PASS"
+        },
+        {
+          "test": "operator projects returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "operator services returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "operator costs returns 403, got 403",
+          "status": "PASS"
+        },
+        {
+          "test": "operator billing returns 403, got 403",
+          "status": "PASS"
+        },
+        {
+          "test": "operator jobs returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "operator security returns 403, got 403",
+          "status": "PASS"
+        },
+        {
+          "test": "operator audit returns 403, got 403",
+          "status": "PASS"
+        },
+        {
+          "test": "operator reports returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "operator pricing returns 403, got 403",
+          "status": "PASS"
+        },
+        {
+          "test": "operator providers returns 403, got 403",
+          "status": "PASS"
+        },
+        {
+          "test": "operator paypal returns 403, got 403",
+          "status": "PASS"
+        },
+        {
+          "test": "operator groq-review returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "access revoked after role change to auditor",
+          "status": "PASS"
+        },
+        {
+          "test": "support rejects previous session after role change to auditor",
+          "status": "PASS"
+        },
+        {
+          "test": "data-holds rejects previous session after role change to auditor",
+          "status": "PASS"
+        },
+        {
+          "test": "pricing rejects previous session after role change to auditor",
+          "status": "PASS"
+        },
+        {
+          "test": "providers rejects previous session after role change to auditor",
+          "status": "PASS"
+        },
+        {
+          "test": "paypal rejects previous session after role change to auditor",
+          "status": "PASS"
+        },
+        {
+          "test": "groq-review rejects previous session after role change to auditor",
+          "status": "PASS"
+        },
+        {
+          "test": "auditor can authenticate",
+          "status": "PASS"
+        },
+        {
+          "test": "auditor can read support after authentication",
+          "status": "PASS"
+        },
+        {
+          "test": "auditor can read data-holds after authentication",
+          "status": "PASS"
+        },
+        {
+          "test": "auditor users returns 403, got 403",
+          "status": "PASS"
+        },
+        {
+          "test": "auditor projects returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "auditor services returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "auditor costs returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "auditor billing returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "auditor jobs returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "auditor security returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "auditor audit returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "auditor reports returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "auditor pricing returns 403, got 403",
+          "status": "PASS"
+        },
+        {
+          "test": "auditor providers returns 403, got 403",
+          "status": "PASS"
+        },
+        {
+          "test": "auditor paypal returns 200, got 200",
+          "status": "PASS"
+        },
+        {
+          "test": "auditor groq-review returns 403, got 403",
+          "status": "PASS"
+        },
+        {
+          "test": "disabled platform account rejected",
+          "status": "PASS"
+        },
+        {
+          "test": "signed-out platform account rejected",
+          "status": "PASS"
+        }
+      ]
+    },
+    "ticket_navigation": {
+      "before": "second page changed with order=desc",
+      "after": "PASS 209 tickets and 209 audit rows, two sessions, status, time, deletion, forward and reverse links",
+      "browser": "Chromium",
+      "screens": [
+        "en support PASS",
+        "en audit PASS",
+        "en refunds PASS",
+        "ru support PASS",
+        "ru audit PASS",
+        "ru refunds PASS",
+        "ua support PASS",
+        "ua audit PASS",
+        "ua refunds PASS"
+      ]
+    }
+  },
+  "external_payments": false,
+  "production_verified": false,
+  "external": [
+    "refund policy approval",
+    "real provider and bank reconciliation",
+    "hosting and backup"
+  ],
+  "sources": {
+    "src/Finance/OperatorWalletQuery.php": "d9c9763cedf0ffbfc9b2574d5d546dca64c9a6931fa91d47e01fe9b1dc0d7c1c",
+    "src/Platform/OperationsReadModel.php": "ef227d25ba62df98e8f8cdaca1458d787459f4317ed0cec13e5a273e1d377393",
+    "src/Platform/ArchivePage.php": "adb4c5a382622674aad73687a1199b27a6db3a7c4cede3696f0a226c6c3c0bce",
+    "public/platform-admin/refunds.php": "f1a95155b5b63d3b563b51254f111f850a1934bc83bf0e0c6b32b5059e542dc4",
+    "sql/005_wallet_ledger.sql": "859fc8c51752cd2469fd888317713e925d997988c91b8150bf997ef70f454640",
+    "tests/integration/archive_pages_20261217.php": "d6defb2d3a00d6de1b67fc21b8287efbe66844cda6a2e4333007f30935a52edf",
+    "tests/integration/operator_query_v518.php": "683752862a9aad17e8de54a9d87c1a77e093d3faff9cd2cc11c12580aac9926c",
+    "tests/integration/wallet_refund_snapshot.php": "66eb3ed2a771aeb964ce8d4bdd591825418a7d159ab014906bbf7836e5653c47",
+    "tests/integration/wallet_mysql_v142.php": "a198a02432e30370166c05270705cd8d24b2731f2b4423f8dee2c76b1306564c",
+    "tests/integration/wallet_reconciliation_mysql_v143.php": "a7b40ee3b17a00b2107b1f4bec9dcf30f6102796615e2ef628681e4a05d22551",
+    "public/platform-admin/refunds_pagination.php": "7925753c1ead2aabfb8b5ed13d325161a9500d96a5e12652f60473bdb7ab3d47",
+    "tests/integration/wallet_navigation.php": "48cc6a0ef4c59c6293761d511962b4dfd4065f7723b353123e5b49e56c5cca7c",
+    "public/platform-admin/operations.php": "dc3e34cdd97b4844f320414ea253d2500509b5b5195b3083f058dc1303f5f19f",
+    "tests/integration/wallet_report_balance.php": "f3a162f224298f7cbc537f891b1f2ee9639b4a1893472dc28eb9f73373de487b",
+    "tests/integration/platform_admin_http_v486.py": "5317a41ddae6563ef0ffcfb15a86fbfd13e536bd2dc8013d5786af04fcfa949e",
+    "src/Finance/WalletReadRepository.php": "330ce552da778ccb1a1aad831d3f74530a24b2ade216028ccb1ace8dadad06e0",
+    "src/Finance/WalletReservationRepository.php": "ceea6f1ef3b9635175515dfcb4608fae1f0ec5d73ba04a83e33f4e09519bcee4",
+    "src/Finance/WalletTopUpRepository.php": "e2122dc6b1cdcae0bdfaf801c425e85a8cc50555a1c4435a38f3cb56b3a32120",
+    "src/Finance/WalletRefund.php": "e718c051599fa7a227abd21de1e381beb1b0ea3e1712c7b8b843522cefd8f635",
+    "src/Finance/OperatorWalletActions.php": "8e262de708d7b694196f3669d12aadf2066539f2d9376062a5a9fb2dbea2457c",
+    "src/Finance/WalletIntegrityAudit.php": "b5291fa23f0b298117d6e4bb0f712c15732ded91cdd5eaac8ecf10cda2b4e7b6",
+    "src/Platform/AdminLocale.php": "0ebe8a443f22b2baeaf6166c2a055df0cb7fc22e5fe8f19d71a62848ab26b7f8",
+    "tests/admin_locale_v490.php": "122e8f5d004f414da1cbb0a1f1b3d8530d9d4f8e4c8d060112af59db3e166d86",
+    "public/platform-admin/providers.php": "bf73358d1bc776790579e034be0e38e9eb9f030767d02a0dc06104a684675403",
+    "public/platform-admin/support.php": "c48639f9dc9c0b24c8e2e13bb138c2b310e64e7476e3fc7c8e5194c794f46815",
+    "tests/integration/ticket_navigation.php": "0e3503eb7b3903450ce3ed6cfc9bac2ec6f00747142da99b318ce7840b0fd1e3",
+    "tests/integration/archive_import_ui_20261217.py": "fa2427c0ba452efbc858def15b135be59aeb1f37bfc497a7df161d1e7c0f89f4",
+    "src/Platform/PlatformAuth.php": "8d99c139b7d7f6410ab7cd16f0dbc0e05e8927d7f4961c9fa4dc9a35109dfcf9",
+    "src/Finance/JobBillingPolicy.php": "391be51c2a6c53bf7319a6092517afe5ace2baebd59d1c7d7607ef419378b7d8",
+    "src/Finance/TopUpGateway.php": "055610291e7e00eb61d19a800b06a9a74f0d783cdc5c7cdef775b98aae529c46",
+    "sql/047_operator_wallet_actions.sql": "88c256e008c3088d4cebb0a73ae4e1500b4431b742b47ba428638f1baff12378"
+  }
+}
