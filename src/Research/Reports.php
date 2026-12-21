@@ -48,7 +48,7 @@ final class Reports {
         $model='Σ round(volume × 0.30 / rank) · 9 keywords';
         $totals=array_map('array_sum',$this->clicks);
         if($id>=81)return Advice::build($this,$id);
-        if($id>=60 && $id<=70)return $this->links($id);
+        if($id>=60 && $id<=70)return $this->linkReport($id,Sample::LINKS);
         switch($id){
             case 44:case 57:
                 $head=$id===44?[$date,$pos,'Δ']:[$date,...$this->sites];
@@ -166,21 +166,32 @@ final class Reports {
         return [$head,$rows,$note];
     }
 
-    private function links(int $id):array {
+    /** Normalized offline observations in Sample::LINKS order, never raw provider payloads. */
+    public function linkReport(int $id,array $observations):array {
+        if($id<60||$id>70)throw new \InvalidArgumentException('link report');
+        $seen=[];$statuses=[];
         $rows=[];$note='';$live=[];$old=[];$domains=[];$pages=[];$anchors=[];
-        foreach(Sample::LINKS as [$src,$path,$anchor,$start,$end,$http,$rel,$topic]){
+        foreach($observations as [$src,$path,$anchor,$start,$end,$http,$rel,$topic]){
             $url='https://'.$this->host.$path;
             $key=$src.' → '.$url;
             if($start<=14&&$end>=14)$old[$key]=true;
             if($start>28||$end<28)continue;
+            if(array_key_exists($url,$statuses)&&$statuses[$url]!==$http){
+                throw new \InvalidArgumentException('inconsistent destination status');
+            }
+            $statuses[$url]=$http;
+            if($id===67&&!isset($live[$key])&&in_array($http,[404,410],true))$rows[]=[$src,$url,$http];
             $live[$key]=true;
-            $domain=explode('/',$src)[0];
+            // Snapshots count URL pairs. Anchor/rel distributions count distinct placements.
+            $placement=serialize([$src,$url,$anchor,$rel]);
+            if(isset($seen[$placement]))continue;
+            $seen[$placement]=true;
+            $domain=strtolower(explode('/',$src)[0]);
             $domains[]=$domain;$anchors[]=mb_strtolower(trim($anchor));
             $pages[$url]??=[];
             if($rel==='follow'&&$http===200)$pages[$url][$domain]=true;
             if($id===60)$rows[]=[$src,$url,$rel];
-            if($id===64&&preg_match('/buy cheap links/i',$anchor))$rows[]=[$src,$anchor,'follow'];
-            if($id===67&&in_array($http,[404,410],true))$rows[]=[$src,$url,$http];
+            if($id===64&&preg_match('/buy cheap links/i',$anchor))$rows[]=[$src,$anchor,$rel];
         }
         $head=['URL →','URL','rel'];
         switch($id){
@@ -192,7 +203,7 @@ final class Reports {
                 break;
             case 62:case 63:
                 $head=[$id===62?'Домен|Домен|Domain':'Анкор|Анкор|Anchor','Σ','%'];
-                foreach(array_count_values($id===62?$domains:$anchors) as $name=>$n)$rows[]=[$name,$n,round(100*$n/count($live),1)];
+                foreach(array_count_values($id===62?$domains:$anchors) as $name=>$n)$rows[]=[$name,$n,round(100*$n/count($seen),1)];
                 break;
             case 64:$head=['URL','Анкор|Анкор|Anchor','rel'];break;
             case 65:case 66:
@@ -211,7 +222,7 @@ final class Reports {
             case 69:case 70:
                 $head=['URL','N','AIVisiory / 100'];
                 $note='N = '. $this->t('уникальные домены|унікальні домени|unique domains').' · follow + HTTP 200 · 100 × N / (N + 10)';
-                if($id===69)$pages=[$this->host=>array_replace(...array_values($pages))];
+                if($id===69&&$pages)$pages=[$this->host=>array_replace(...array_values($pages))];
                 foreach($pages as $url=>$donors){
                     $n=count($donors);$rows[]=[$url,$n,round(100*$n/($n+10),1)];
                 }

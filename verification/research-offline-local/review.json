@@ -14,7 +14,7 @@
   ],
   "php_flags": "-d display_errors=stderr -d allow_url_fopen=0 -d disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client -d zend.assertions=1 -d assert.exception=1",
   "results": [
-    "PASS 13369 checks, 49 demo services, 39 existing operations, 3 languages, zero live requests",
+    "PASS 13414 checks, 49 demo services, 39 existing operations, 3 languages, zero live requests",
     "PASS 216 query contexts and 147 filter forms, no transport",
     "PASS city volume, country CPC, reviews, reorder and missing data guards",
     "PASS 37 services, 10 sandbox plans and response shapes, status, cost and envelope guards",
@@ -67,7 +67,7 @@
     "PASS 49 pending notices, undo and keyboard focus en"
   ],
   "sources": {
-    "tests/client_research.php": "02f6bf6adc1eb9240ef703ccffd45491a6da0a56daee50bf335be8df0a5c09fe",
+    "tests/client_research.php": "f6efb6558227bf59acf5f5271f846c07e841c8dc5a7fd6aaffa0cbc6876ed3d5",
     "tests/research_scope.php": "706f857465962824f77aaeb708db8136b718b2c2af448cc6b2fed6551065ca05",
     "tests/research_sandbox.php": "3a60a3d67dcc85b0fd98271b73ce14bddbbbf6d86cab6aa8ae97eba9998e49d5",
     "tests/dataforseo_connection.php": "047b0baacdb3c636cd3a3884f183954d06c5c375008ad525a3f1f50b08ed753a",
@@ -83,7 +83,7 @@
     "src/Research/MonthlyDemand.php": "2f45d73af02f771e195dd6d9d0f1fb145ea4c7eba48f5ada42840ef406228fca",
     "src/Research/Page.php": "3ab589d0e180f84e33b6647e380ca4b8679df2e8f2d04eb83795dabd67bca6bf",
     "src/Research/ProjectAudit.php": "5d066767ad15726610ab47d6eb324ffb537b3b64d80c1c24da68d68bd8687f1b",
-    "src/Research/Reports.php": "b9e640310c2d112339974bdcf5b6792b3945492c2a6a45805e8d0d38b9831d0d",
+    "src/Research/Reports.php": "482f58be2fd26385c6ebf71fe7653e4d1167017df3b53b9237858fce8c8faf05",
     "src/Research/Requests.php": "94d686d13490f234aee1fd5c0ad93e0fb30baf9e36349066ad4e66d2587b9c5f",
     "src/Research/Sample.php": "69b4781d02ec20054030449cdd3d824090be49a77d79296c08c607050aeeb0a5",
     "src/Research/SandboxFeed.php": "c1842e9d96964a451909cef72df3247852345be6b70f6934c3d045d057fd5e8f",
@@ -153,5 +153,10 @@
       "PASS axe WCAG 2.1 A/AA open audit advice en"
     ],
     "manual_device_verified": false
+  },
+  "backlinks": {
+    "baseline": "0f18ae44",
+    "synthetic_parity": "PASS 264 unchanged demo link reports for services 60-70, 3 locales, 2 markets, 2 devices and 2 rivals",
+    "additional_checks": 45
   }
 }

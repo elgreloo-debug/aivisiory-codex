@@ -44,6 +44,28 @@ foreach(['ru','uk','en'] as $lang){
         researchCheck(Help::fix($s,67,[])===null,'no false finding');
         researchCheck(count(Requests::plan($s,79,$catalog))===9,'geo points');
     }
+    $review=['ads.example/post','/item','buy cheap links',20,30,200,'sponsored','ads'];
+    $second=array_replace($review,[2=>'Other',6=>'nofollow']);
+    $links=[$review,$review,$second];
+    $report=static fn(int $id)=>$s->linkReport($id,$links)[1];
+    researchCheck(array_column($report(60),2)===['sponsored','nofollow'],'preserve distinct placements');
+    researchCheck($report(62)===[['ads.example',2,100.0]],'domain denominator');
+    researchCheck(array_column($report(63),2)===[50.0,50.0],'anchor shares');
+    researchCheck($report(64)===[['ads.example/post','buy cheap links','sponsored']],'review actual rel');
+    researchCheck($s->linkReport(64,[array_replace($review,[6=>'nofollow'])])[1][0][2]==='nofollow','nofollow review');
+    researchCheck(count($report(61))===1&&$report(68)===[[0,1,1,'—']],'URL pair snapshots');
+    researchCheck($report(69)===[['velo.example',0,0.0]],'do not count sponsored or nofollow');
+    researchCheck($s->linkReport(69,[])[1]===[],'no invented authority');
+    foreach([null,200,301,404,410,503] as $status){
+        $broken=$s->linkReport(67,[array_replace($review,[5=>$status]),array_replace($second,[5=>$status])])[1];
+        researchCheck(count($broken)===(int)in_array($status,[404,410],true),'confirmed broken destinations only');
+    }
+    try{
+        $s->linkReport(67,[$review,array_replace($second,[5=>410])]);
+        researchCheck(false,'conflicting status accepted');
+    }catch(InvalidArgumentException $e){
+        researchCheck($e->getMessage()==='inconsistent destination status','contradictory observations');
+    }
     foreach($catalog as $id=>$entry){
         ob_start();
         Page::render(8,'velo.example',$lang,['research'=>(string)$id]);
