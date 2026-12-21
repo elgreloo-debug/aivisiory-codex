@@ -80,7 +80,7 @@ try {
         if (isset($_GET['check'])) {
             Security::requireCsrf($_SERVER['HTTP_X_REPORT_SESSION']??null);
             header('Content-Type: application/json');
-            echo json_encode(['url'=>$url,'host'=>$host],JSON_THROW_ON_ERROR); exit;
+            echo json_encode(['url'=>$url,'host'=>$host,'choices'=>$choices],JSON_THROW_ON_ERROR); exit;
         }
     }
 } catch (Throwable $e) {

@@ -78,12 +78,26 @@ if(!q('body>aside')){
     node('div','cr-heading',t('Инструменты','Інструменти','Tools')),
     anchor('project-audit',t('SEO-аудит','SEO-аудит','SEO audit'),'search')
   ];
-  if(project){
-    items.push(nav('star','AI Visibility (GEO)',workspace+'&study=11'),
+  function projectTools(project,workspace){
+    return [nav('star','AI Visibility (GEO)',workspace+'&study=11'),
       nav('rank',t('Проверка позиций','Перевірка позицій','Rank tracking'),workspace+'&study=14'),
       nav('people',t('Конкуренты','Конкуренти','Competitors'),base+'project-seo-comparison?lang='+lang+'&project_id='+project),
       nav('doc',t('Семантика','Семантика','Keywords'),workspace+'&study=10'),
-      nav('folder',t('SEO-отчёты','SEO-звіти','SEO reports'),base+'seo-reports?lang='+lang+'&project_id='+project));
+      nav('folder',t('SEO-отчёты','SEO-звіти','SEO reports'),base+'seo-reports?lang='+lang+'&project_id='+project)];
+  }
+  if(project)items.push(...projectTools(project,workspace));
+  else if(q('#report-config')){
+    document.addEventListener('aivisiory:google-project',event=>{
+      const id=String(event.detail);
+      if(!/^[1-9][0-9]{0,17}$/.test(id))return;
+      for(const a of [brand,...items]){
+        if(a.tagName!=='A')continue;
+        const target=new URL(a.href);
+        target.searchParams.set('project_id',id);
+        a.href=target.href;
+      }
+      items.at(-1).after(...projectTools(id,workspace+'&project_id='+id));
+    },{once:true});
   }
   const study=new URLSearchParams(location.search).get('study');
   const active=study?workspace+'&study='+study:current||items.find(a=>a.pathname===location.pathname&&!a.hash)?.getAttribute('href');

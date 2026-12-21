@@ -368,6 +368,18 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  assert.equal((await ctx.request.post(second+'&google=1',{form:{csrf:token,page_url:'https://www.two.test/page'}})).status(),422);
  await p.click('#google-pages td:last-child button');
  await p.getByText('Сохранено',{exact:true}).waitFor();
+ const changed=await ctx.request.post(second+'&google=1',{form:{csrf:token,source:'gsc',key:''}});
+ assert.equal(changed.status(),204);
+ await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+ await p.locator('#gsc dl').waitFor({state:'detached'});
+ assert.equal(await p.locator('#ga4 dl').count(),1);
+ assert.match(await p.locator('#gsc').innerText(),/другой вкладке/);
+ const denial='**/*&check=1&url_id=*';
+ await p.route(denial,r=>r.fulfill({status:403}));
+ await period('ga4',90);
+ await p.locator('#scope').getByText(/HTTP 403/).waitFor();
+ assert.equal(await p.locator('#ga4 dl, #google-pages tbody tr').count(),0);
+ await p.unroute(denial);
  for(const service of ['ga4','gsc']){
   await p.goto(base+'/aivisiory/analysis-workspace?lang=ru&google=1');
   assert.equal(await p.inputValue('#domain'),'');
@@ -381,6 +393,12 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
   await p.click('#open-project');
   await p.locator('#'+service+' dl').waitFor();
   assert.equal(new URL(p.url()).searchParams.get('project_id'),String(fixture.second));
+  const links=await p.locator('#vision-menu a').evaluateAll(nodes=>nodes.map(a=>a.href));
+  for(const path of ['dashboard','analysis-workspace','project-seo-comparison','seo-reports']){
+   const scoped=links.map(href=>new URL(href)).filter(u=>u.pathname==='/aivisiory/'+path);
+   assert.ok(scoped.length>0,path);
+   for(const u of scoped)assert.equal(u.searchParams.get('project_id'),String(fixture.second));
+  }
   assert.equal(await p.locator('#target option:checked').innerText(),'Проект · two.test');
   assert.equal(await p.inputValue('#direct-url'),'https://two.test/');
   if(service==='gsc') await p.fill('#direct-url','');

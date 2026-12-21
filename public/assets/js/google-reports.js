@@ -65,8 +65,20 @@
   return err.status || err.message===mismatch ? err.message : tr('Request failed. Check your connection.','Ошибка запроса. Проверьте соединение.','Помилка запиту. Перевірте з’єднання.');
  }
  async function check(id) {
-  const data=await request(endpoint+'&check=1&url_id='+encodeURIComponent(id==='live'?'0':id),{headers:{'X-Report-Session':cfg.csrf}});
+  const guards=sources.map(source=>source.guard());
+  let data;
+  try {
+   data=await request(endpoint+'&check=1&url_id='+encodeURIComponent(id==='live'?'0':id),{headers:{'X-Report-Session':cfg.csrf}});
+  } catch(err) {
+   // Loss of cabinet access invalidates both reports, even with valid Google tokens.
+   if(err.status===401||err.status===403) {
+    endSession();
+    el('scope').textContent=failure(err);
+   }
+   throw err;
+  }
   if(data.host!==cfg.host || (id!=='0' && id!=='live' && data.url!==url)) throw Error(mismatch);
+  for(const guard of guards) guard(data.choices);
  }
  function options(rows) {
   page.replaceChildren(new Option(projectLabel(),'0'));
@@ -485,6 +497,7 @@
    Object.assign(cfg,result);
    endpoint+='&project_id='+cfg.project;
    history.replaceState(null,'',endpoint);
+   document.dispatchEvent(new CustomEvent('aivisiory:google-project',{detail:cfg.project}));
    showProject();
    for(const s of sources) s.bind();
    for(const apply of pending.values()) apply();
@@ -608,7 +621,8 @@
    clearTimeout(timer);
    generation++; sequence++; token='';key='';
    output.replaceChildren(); chooser.replaceChildren(); status.textContent='';
-   connect.disabled=false;
+   if(ga) hosts.disabled=false;
+   switchUser.disabled=forget.disabled=chooser.disabled=connect.disabled=false;
    render();
   }
   function authorize() {
@@ -734,17 +748,20 @@
    periods.hidden=true;
    try {
     await request(endpoint,{method:'POST',body:new URLSearchParams({csrf:cfg.csrf,source:name,key:value})});
+    if(active!==generation) return;
     saved=value;
     if(!value) {clear();return;}
-    if(active!==generation) return;
     key=value;chooser.disabled=false;refresh(true);
    } catch(e) {
+    if(active!==generation) return;
     chooser.value=key;
     status.textContent=failure(e);
    } finally {
-    if(ga) hosts.disabled=false;
-    switchUser.disabled=forget.disabled=chooser.disabled=connect.disabled=false;
-    render();
+    if(active===generation) {
+     if(ga) hosts.disabled=false;
+     switchUser.disabled=forget.disabled=chooser.disabled=connect.disabled=false;
+     render();
+    }
    }
   }
   async function refresh(reloadPages=false) {
@@ -787,7 +804,21 @@
    }
   }
   render();
-  sources.push({refresh,clear,bind(){
+  // A reply from before a local selection must never invalidate that selection.
+  function guard() {
+   const active=generation, previous=saved, selected=key;
+   return choices=>{
+    if(active!==generation||previous!==saved||selected!==key||chooser.disabled) return;
+    const current=choices?.[name]||'';
+    if(current===saved) return;
+    saved=current;
+    clear();
+    status.textContent=tr('Resource changed in another tab. Reconnect.',
+     'Ресурс изменён в другой вкладке. Подключитесь заново.',
+     'Ресурс змінено в іншій вкладці. Підключіться знову.');
+   };
+  }
+  sources.push({refresh,clear,guard,bind(){
    saved=cfg.choices[name]||'';
    if(!pending.has(name)) chooser.value='';
    render();updateSites();

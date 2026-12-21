@@ -168,7 +168,7 @@
     "public/account_security.php": "aa019c376e6f88cf411d029279415afc1287ce112cb43877937d4c4e1156fcbd",
     "public/ai_demo.php": "9447123ab74b9d27e9f61c0b5e37c54b04bc212c9ab38d60512e33a5e821b75f",
     "public/assets/css/vision.css": "578ff65436b45e8da4bf67f888aeab866ec36053d20ebcb1f63f98732a125c27",
-    "public/assets/js/vision.js": "1ed39f210a735e19e10660d09375df7266f1ec655195a2a1e9ba10188b5c238a",
+    "public/assets/js/vision.js": "e0d348b4725aed6a1591e0789f97b2d693c20c8b172403527f4cc54aded05334",
     "public/batch_imports.php": "f288920dde547650477c8f1d70196c14b83b97d023fef3f1b9f0e9825b90c078",
     "public/local_page_workspace.php": "11659b28b410ec1eff18006f7e9d1145a94102e7e097eeae72d5261aefd95234",
     "public/notifications.php": "f1be73404e39ee2707f5dcaece3072a99e336611787e4f6139d696114d60bb51",
@@ -181,7 +181,7 @@
     "src/Dashboard/ProjectComparisonView.php": "8bac423cdd3f3a74398dcabf0815f8cb0f842b2bc4a50c17a2ad59cf9ee8cc4a",
     "src/Dashboard/ProjectHistoryView.php": "b77ffa99d43b777f2040f242d722cacd0425f93ca8a5eb4fc0e48eb929d8c1c3",
     "src/Finance/WalletPage.php": "0f6fe34646296d80b71fc144cbf606358455bc1a4ddadfab99515e46be162426",
-    "src/Google/ReportScreen.php": "9bc9ce684123514fb846d13185d301fb349ebd2a3c370c514b7831372dd7769b"
+    "src/Google/ReportScreen.php": "602fd38fd6182cda865ce8b16a0809935f8855fd8c2d426fe00c107347d48474"
   },
   "chat_scope": {
     "webkit": [
@@ -566,5 +566,9 @@
       "research_history_ui via Linux WebKit"
     ],
     "scope": "Isolated MySQL. Other checks historical unless replayed. Physical iPhone and VoiceOver not tested."
+  },
+  "p0_navigation_recheck": {
+    "engine": "chromium",
+    "scope": "Synthetic customer routes (29 per locale, both import settings), history UI, project switch and revocation. Other engines require separate validation."
   }
 }
