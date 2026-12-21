@@ -98,6 +98,7 @@ $t=WorkspaceText::get($lang);
 <title><?=$e($host)?> · Google · AIVisiory</title>
 <link rel="stylesheet" href="/aivisiory/assets/css/analysis-workspace.css">
 <link rel="stylesheet" href="/aivisiory/assets/css/google-reports.css">
+<link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script>
 <main>
 <header><a id="workspace" class="brand" href="/aivisiory/analysis-workspace?lang=<?=$lang?><?=$project?'&amp;project_id='.$project:''?>">← AIVisiory · <?=$e($t['title'])?></a>
 <a href="/aivisiory/analysis-workspace?google=1&amp;lang=<?=$lang?>"><?=$e(match($lang){'ru'=>'Сменить проект','uk'=>'Змінити проєкт',default=>'Switch project'})?></a></header>

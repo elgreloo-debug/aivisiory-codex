@@ -140,7 +140,7 @@ catch(Throwable $e){
   $label=match($locale){'ru'=>'Войти снова','ua','uk'=>'Увійти знову',default=>'Sign in again'};
   echo '<!doctype html><html lang="'.View::e($locale).'"><head><meta charset="utf-8">'
    .'<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">'
-   .'<title>'.View::e($label).' | AIVisiory</title><link rel="stylesheet" href="/aivisiory/assets/css/account.css"></head>'
+   .'<title>'.View::e($label).' | AIVisiory</title><link rel="stylesheet" href="/aivisiory/assets/css/account.css"><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script></head>'
    .'<body><main class="card"><h1>AIVisiory</h1><p>'.View::e($title).'</p>'
    .'<a id="workspace-sign-in" class="button" href="'.View::e($login).'">'.View::e($label).'</a></main></body></html>';
   exit;
@@ -152,7 +152,7 @@ $filters=$serviceSaved?HistoryReturn::filters($_GET):[];
 $dashboard='/aivisiory/dashboard?'.http_build_query(['lang'=>$lang]+($project?['project_id'=>$project]:[])+$filters).($serviceSaved?'#service-history':'');
 $context=$serviceSaved?(($filters?'&'.http_build_query($filters):'').'#service-content'):'';
 $e=static fn(mixed $v):string=>View::e($v);
-?><!doctype html><html lang="<?=$e($lang)?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=$e($t['title'])?> | AIVisiory</title><link rel="stylesheet" href="/aivisiory/assets/css/analysis-workspace.css"><link rel="stylesheet" href="/aivisiory/assets/css/project-audit.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/approved-workspace-v813.css"><link rel="stylesheet" href="/aivisiory/assets/css/cabinet.css"><script src="/aivisiory/assets/js/cabinet.js" defer></script><?=\AIVisiory\Account\SessionTabs::script($resume)?></head><body class="analysis-client"><?php require_once __DIR__.'/../src/Navigation/ClientRail.php';
+?><!doctype html><html lang="<?=$e($lang)?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=$e($t['title'])?> | AIVisiory</title><link rel="stylesheet" href="/aivisiory/assets/css/analysis-workspace.css"><link rel="stylesheet" href="/aivisiory/assets/css/project-audit.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/approved-workspace-v813.css"><link rel="stylesheet" href="/aivisiory/assets/css/cabinet.css"><script src="/aivisiory/assets/js/cabinet.js" defer></script><?=\AIVisiory\Account\SessionTabs::script($resume)?><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script></head><body class="analysis-client"><?php require_once __DIR__.'/../src/Navigation/ClientRail.php';
 echo \AIVisiory\Navigation\ClientRail::html('audit',$lang,$project,$active['hostname']??'');?><main>
 <a id="workspace-sign-in" hidden href="/aivisiory/login?lang=<?=$e($lang)?>&amp;resume=<?=$e($resume)?>"><?=$e(WorkspaceReturn::label($lang))?></a>
 <header><a class="brand" href="/aivisiory/dashboard">AIVisiory<span>.com</span></a><nav><a href="<?=$e($dashboard)?>"><?=$e($t['dashboard'])?></a><?php foreach(['en'=>'EN','ru'=>'RU','uk'=>'UA'] as $l=>$name):?><a href="<?=$e($project?$savedLink($l).$context:'/aivisiory/analysis-workspace?lang='.$l)?>"><?=$e($name)?></a><?php endforeach;?></nav></header>

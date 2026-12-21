@@ -80,7 +80,7 @@ $hint=match($type){
 <title><?=$e($title)?> · AIVisiory</title>
 <link rel="stylesheet" href="/aivisiory/assets/css/study.css">
 <script src="/aivisiory/assets/js/report-csv.js" defer></script>
-<script src="/aivisiory/assets/js/study.js" defer></script><link rel="stylesheet" href="/aivisiory/assets/css/cabinet.css"><script src="/aivisiory/assets/js/cabinet.js" defer></script></head>
+<script src="/aivisiory/assets/js/study.js" defer></script><link rel="stylesheet" href="/aivisiory/assets/css/cabinet.css"><script src="/aivisiory/assets/js/cabinet.js" defer></script><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script></head>
 <body class="study-client"><?php require_once __DIR__.'/../Navigation/ClientRail.php';
 echo \AIVisiory\Navigation\ClientRail::html('study',$lang,$project,$active['hostname']);?><header><a href="<?=$e($back)?>">← <?=$e($active['hostname'])?></a> · AIVisiory</header>
 <main>

@@ -86,7 +86,7 @@
     "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
     "src/Research/Menu.php": "3dee8d3d73a42f1b29bd2b298ff4ef3f883dc2cede06e8f14fa5a935f1718e70",
     "src/Research/MonthlyDemand.php": "2f45d73af02f771e195dd6d9d0f1fb145ea4c7eba48f5ada42840ef406228fca",
-    "src/Research/Page.php": "0ea2bf440bea0c1a802556cb4b24ebaf980b527e705a469b2eb3c7cdda951740",
+    "src/Research/Page.php": "c57f154774d789a4c9ad13bf6ee230a0374a03e6523981d9115ad65bff1cbd3c",
     "src/Research/ProjectAudit.php": "5d066767ad15726610ab47d6eb324ffb537b3b64d80c1c24da68d68bd8687f1b",
     "src/Research/Reports.php": "9a431eee3bd512835a62811a4a6dcce681f88ee1b61bbd3d8d1a01394d2eefef",
     "src/Research/Requests.php": "263b931ec3232a253a3d2a5cea732588732831b880a270ec39d2f9ede7082d66",
@@ -114,17 +114,17 @@
     "src/ServiceWorkbench/AttributedCount.php": "8d541caea5609675d09ed77fff7e55fb68b3f9f8130eacd05c2655d0076f6bd4",
     "tests/integration/project_switch.py": "7bed0e8b49d168ab6d9c67838ef11b3ad2b04aca50dc3d931d0170975bf9d8bd",
     "tests/integration/history_links.php": "5966a5bd7f695dd98ad4a6b6a411bc15b4e4eea2f2d5f32563d7a022b0242461",
-    "tests/integration/customer_routes.py": "8c13c61c0441ac63718b5b62d09a9caac0a021d766486a2290e03ea0ad2dce48",
-    "public/analysis_workspace.php": "b1a5c2c61bfb4fb40fdd83f445081c8f3dacdde29ca05ba2ab3d2347f4049a6d",
-    "public/project_route.php": "1f82ef6b109da36c58d315a6ac43fd55a235a62b9700b3be642beb83bae0b2c1",
+    "tests/integration/customer_routes.py": "2054a6d198d32d904e94a0e024b1a1a53bffaef9472c34f80c9f25f29fe2faec",
+    "public/analysis_workspace.php": "2bc88aa7d6d927f2a724f3566342df75b8ac29963e23f296806b9d7c0c1a7e14",
+    "public/project_route.php": "20bce346aa77edaa45dc62d6dc6b6337b7b573972edd3db6947170ae3bf21a9a",
     "tests/integration/replay_research.py": "bb47603eed80cd66414b1b9aef3e71c1ebbd78a429b8e44fd9aababa19e2967b",
     "tests/research_evidence_mutations.py": "73bd05c4537a12cb176bbf05762a35ad18431f9729d13786ec19f77a9bebd03d",
     "tests/research_offline_gate.py": "2737c47b419b7c23e9351a5db7bc5cc89c775851f5c289a89c769fe317e87e65",
-    "tests/integration/customer_routes.php": "9c92a32c25b7cb776316a3f5c74746d6f4a5ff84c95b5ceccf920b449290906c",
+    "tests/integration/customer_routes.php": "8713f1a5afc4f6ac3d41264c470faeb11d218e1808952eac4bcdbb5718b04bbe",
     "config/routes.json": "23de519ce0040c374ea9a273772cbb00f3547acd3d610c8172bed1e3f87de64c",
     "public/assets/css/large-datasets.css": "3fa8832d59a5c1d80da45c6de083944d6a97873c75ffb3a41835ccf66faecac2",
-    "src/DataLifecycle/View.php": "dd788e1d8fa07c381e33158c0cbac59a8a4997bf4533b9ec080b97dca2b5babd",
-    "public/large_datasets.php": "0a9c76c133cf1830fa3ed90c6ffd28945eb02d0d4aa3e996ae6610b9d637e333",
+    "src/DataLifecycle/View.php": "7ae5c3cc3a81e0d3d80d531a3c6c396c7ddffc294684e363b47918ab98a89bc3",
+    "public/large_datasets.php": "a89a0adc2568f4257cac792388b129b389676ca661e849d4e2abf0a894520cc5",
     "tests/integration/catalog_saved.py": "e61c429e95680c3e96a6d3240e240c89bbf976e01900ce8893d05ee1e9246385",
     "tests/integration/catalog_saved.php": "3ca66cf65b5945797a7f56b5463e2035c2569b6590d66949d43f46beb89576f2",
     "tests/fixtures/service_inputs_v276.json": "93f20a2ca5f47ced161174527d5eb30cb75db9c2262bbe2bc6660b4a7ba15352",
@@ -160,11 +160,28 @@
     "src/Research/StudySources.php": "8cf3cc85b959578e179ed4bf83199514d07dea1f2861e36a8ebdbc4c2acb4cb1",
     "src/Research/StudyMarkets.php": "9259c583db4e570ecc4765289ed83a9480720126d68bd83f74042d2e8f1c2032",
     "src/Research/StudyLabels.php": "00661d9a4f9fbd596b7f22e56e81264f6d2cf53c71b73e882db339968d93be12",
-    "src/Research/StudyView.php": "88f8ae4f8680ad1002116a8ab4e5ddf67e723dfe898d482f784f417fd1907948",
-    "src/Dashboard/DashboardView.php": "c1020e62a4cfdc7c72ab32456bbb16e17faab2d18641c23160a970ab94b4b3e7",
+    "src/Research/StudyView.php": "3467efd8d9c677b2225d31caacab5361aa529f7d2274fcfd6e0f94bfc2a085ce",
+    "src/Dashboard/DashboardView.php": "01a632392355dd79d6764edfd514e5b2893ffd6fd1b1a939cad078e93ef26525",
     "src/Navigation/ClientRail.php": "9b41c14b59bd13412e6024408508379155564a17582b116d790fc3d3af461ec7",
     "public/assets/js/cabinet.js": "165fd0b1a51acc3137382512130946dd79cb912a64878ebe2b5f62f9e10b73a2",
-    "public/assets/css/cabinet.css": "a4b4a8a88ff962c7ea99937383a2d7ad372010cb39aa1d7d8dae998ccaa67ce0"
+    "public/assets/css/cabinet.css": "a4b4a8a88ff962c7ea99937383a2d7ad372010cb39aa1d7d8dae998ccaa67ce0",
+    "public/account_security.php": "aa019c376e6f88cf411d029279415afc1287ce112cb43877937d4c4e1156fcbd",
+    "public/ai_demo.php": "9447123ab74b9d27e9f61c0b5e37c54b04bc212c9ab38d60512e33a5e821b75f",
+    "public/assets/css/vision.css": "578ff65436b45e8da4bf67f888aeab866ec36053d20ebcb1f63f98732a125c27",
+    "public/assets/js/vision.js": "1ed39f210a735e19e10660d09375df7266f1ec655195a2a1e9ba10188b5c238a",
+    "public/batch_imports.php": "f288920dde547650477c8f1d70196c14b83b97d023fef3f1b9f0e9825b90c078",
+    "public/local_page_workspace.php": "11659b28b410ec1eff18006f7e9d1145a94102e7e097eeae72d5261aefd95234",
+    "public/notifications.php": "f1be73404e39ee2707f5dcaece3072a99e336611787e4f6139d696114d60bb51",
+    "public/seo_action_workspace.php": "6e2ec8e537ebab760eb5d174e21bad8d9a712cec1a7031e933dd0212bb180950",
+    "public/seo_reports.php": "a97396ea4ca6cfeeea8b6763d712d0616996f8e773d94a2df9a574bebf5ee428",
+    "public/settings.php": "4c8386afbc55ab95ef397ded6240f20467011b2faafd231f24cce906e7b3c0cb",
+    "public/support.php": "f6e16c613ac05157e751a9447cbdf9856ed02ef4dc3d980f0d35226f342d55c6",
+    "src/Account/AccountPage.php": "365368a21699ff509401017ad6970623db7a0f48f63bc1504594bac663e91959",
+    "src/Dashboard/ProjectArchiveView.php": "d98b3eca0a98ea489aa1796b94e1e35471040295b5282ac658804c58b19d1589",
+    "src/Dashboard/ProjectComparisonView.php": "8bac423cdd3f3a74398dcabf0815f8cb0f842b2bc4a50c17a2ad59cf9ee8cc4a",
+    "src/Dashboard/ProjectHistoryView.php": "b77ffa99d43b777f2040f242d722cacd0425f93ca8a5eb4fc0e48eb929d8c1c3",
+    "src/Finance/WalletPage.php": "0f6fe34646296d80b71fc144cbf606358455bc1a4ddadfab99515e46be162426",
+    "src/Google/ReportScreen.php": "9bc9ce684123514fb846d13185d301fb349ebd2a3c370c514b7831372dd7769b"
   },
   "chat_scope": {
     "webkit": [
@@ -536,5 +553,18 @@
       "research_history_ui via WebKit launcher on Linux"
     ],
     "scope": "Synthetic data, isolated MySQL. Other results historical. Physical iPhone and VoiceOver not tested."
+  },
+  "vision_recheck": {
+    "chromium": [
+      "customer_routes NO and YES",
+      "research_history_ui",
+      "project_switch",
+      "synthetic screenshots and responsive widths"
+    ],
+    "webkit": [
+      "customer_routes NO and YES",
+      "research_history_ui via Linux WebKit"
+    ],
+    "scope": "Isolated MySQL. Other checks historical unless replayed. Physical iPhone and VoiceOver not tested."
   }
 }

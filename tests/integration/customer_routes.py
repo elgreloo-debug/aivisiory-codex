@@ -74,6 +74,22 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                             && document.documentElement.scrollWidth<=320'''),(lang,key,'file input')
                         field.set_input_files([])
                         page.set_viewport_size({'width':360,'height':800})
+                    if key in ('dashboard','page_report'):
+                        page.locator('.v-toggle').click()
+                        assert page.locator('#vision-menu').is_visible()
+                        page.keyboard.press('Escape')
+                        assert not page.locator('#vision-menu').is_visible()
+                        page.set_viewport_size({'width':1366,'height':950})
+                        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,key)
+                        assert page.locator('#vision-menu [aria-current=page]').is_visible()
+                        if key=='dashboard':
+                            assert page.locator('.v-ring b').inner_text()=='129'
+                            assert page.locator('.v-rate').inner_text()=='68%'
+                            assert page.locator('.v-pair svg polyline').count()==2
+                        else:
+                            assert page.locator('.v-audit .v-p1 .v-num').inner_text()=='5'
+                            assert page.locator('.v-audit .v-row progress').count()>0
+                        page.set_viewport_size({'width':360,'height':800})
                     if key=='seo-action-workspace':
                         assert not page.locator('#verification').is_visible()
                     issues=page.evaluate('''async () => {

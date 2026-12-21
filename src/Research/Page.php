@@ -51,7 +51,7 @@ final class Page {
 <title><?=$e($title)?> · AIVisiory</title>
 <link rel="stylesheet" href="/aivisiory/assets/css/research.css">
 <script defer src="/aivisiory/assets/js/report-csv.js"></script>
-<script defer src="/aivisiory/assets/js/research.js"></script></head>
+<script defer src="/aivisiory/assets/js/research.js"></script><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script></head>
 <body>
 <a class="skip-report" href="#research-main"><?=$t('К содержанию|До вмісту|Skip to content')?></a>
 <aside><a class="brand" href="<?=$e($base)?>">AIVisiory<span>.</span></a>

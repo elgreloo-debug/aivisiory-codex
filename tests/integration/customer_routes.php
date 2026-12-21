@@ -24,10 +24,19 @@ try {
     $id=(int)$f->db->lastInsertId();
     $html='<html><body><main>This sample is used for the private customer workspace URL checks.</main></body></html>';
     $report=LocalReportStore::save($f->db,$f->tenant,$f->user,$p,$id,$html,bin2hex(random_bytes(16)));
+    // A populated dashboard exercises real tenant-scoped pagination and charts.
+    $insert=$f->db->prepare("INSERT INTO seo_page_checks(tenant_id,project_id,url_id,user_id,checked_at,http_status,issues,passed,report_json) VALUES(?,?,?,?,?,200,?,?,?)");
+    foreach ([4,5,6,6,8,7,9,10,10,11,12] as $i=>$passes) {
+        $issues=max(1,6-intdiv($i,2));
+        $checks=[];
+        for($j=0;$j<$passes+$issues;$j++)$checks[]=['id'=>'sample_'.$j,'status'=>$j<$issues?'ISSUE':'PASS'];
+        $payload=json_encode(['source'=>'LIVE_HTML','url'=>$url,'checks'=>$checks,'passed'=>$passes,'issues'=>$issues,'http_status'=>200],JSON_THROW_ON_ERROR);
+        $insert->execute([$f->tenant,$p,$id,$f->user,sprintf('2026-11-%02d 12:00:00',$i+1),$issues,$passes,$payload]);
+    }
     echo json_encode([$sessions,$p,$report['report_id'],$id],JSON_THROW_ON_ERROR),"\n";
     fgets(STDIN);
 } finally {
-    foreach (['user_notifications','local_page_reports','project_urls'] as $table)
+    foreach (['user_notifications','local_page_reports','seo_page_checks','project_urls'] as $table)
         $f->db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$f->tenant]);
     $f->cleanup();
 }

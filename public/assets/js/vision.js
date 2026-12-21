@@ -1,0 +1,332 @@
+/* Enhance the server-rendered cabinet. Never store or transmit report data. */
+(()=>{
+'use strict';
+const q=(s,root=document)=>root.querySelector(s);
+const all=(s,root=document)=>Array.from(root.querySelectorAll(s));
+const lang=document.documentElement.lang;
+const t=(ru,uk,en)=>lang==='ru'?ru:lang==='uk'?uk:en;
+const node=(tag,cls='',text='')=>{
+  const n=document.createElement(tag);
+  n.className=cls;
+  n.textContent=text;
+  return n;
+};
+const link=(label,href,cls='')=>{
+  const a=node('a',cls,label);
+  a.href=href;
+  return a;
+};
+const svg=(tag,attrs)=>{
+  const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+  return el;
+};
+const paths={
+ home:'M3 10l9-7 9 7v11h-6v-7H9v7H3z',
+ folder:'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v10H2zM2 10h20',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6',
+ trend:'M2 18l7-8 4 4 8-10m-6 0h6v6',
+ star:'M12 2q1 9 10 10-9 1-10 10-1-9-10-10Q11 11 12 2ZM19 2v5m-2-3h5',
+ clock:'M4 6A10 10 0 1 1 2 13M4 2v6h5M12 6v6l4 2',
+ rank:'M3 20v-5h3v5zM10 20v-9h3v9zM17 20V7h3v13zM3 10l6-5 4 1 6-4',
+ people:'M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM2 21v-2q0-5 8-5t8 5v2zM18 4q5 3 0 7m1 4q3 1 3 6',
+ doc:'M4 2h12l4 4v16H4zM8 9h8m-8 4h8m-8 4h5',
+ wallet:'M21 8H3V5l14-3v6M3 7v14h18V8m0 5h-6v4h6',
+ settings:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM12 2v2m0 16v2M2 12h2m16 0h2',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 5 2l-2 2v1m0 3v.4',
+ bell:'M4 18h16l-2-4V9a6 6 0 0 0-12 0v5zM10 21h4M12 2v1'
+};
+function icon(key){
+  const s=svg('svg',{viewBox:'0 0 24 24',width:20,height:20,fill:'none',stroke:'currentColor','stroke-width':1.65,'stroke-linejoin':'round','stroke-linecap':'round','aria-hidden':true});
+  s.append(svg('path',{d:paths[key]}));
+  return s;
+}
+const base='/aivisiory/';
+const dash=base+'dashboard';
+const account=path=>dash+'/'+path+'?lang='+lang;
+const main=q('main');
+if(!main)return;
+const old=q('.client-rail');
+const rail=old||node('nav','client-rail');
+const routeProject=new URLSearchParams(location.search).get('project_id');
+const extra=routeProject&&/^[1-9][0-9]{0,17}$/.test(routeProject)?'&project_id='+routeProject:'';
+const home=q('.cr-brand',rail)?.getAttribute('href')||dash+'?lang='+lang+extra;
+const project=new URL(home,location.href).searchParams.get('project_id');
+const workspace=base+'analysis-workspace?lang='+lang+(project?'&project_id='+project:'');
+const brand=link('AIVisiory.com',home,'cr-brand');
+brand.prepend(node('span','v-logo'));
+const nav=(key,label,href)=>{
+  const a=link(label,href);
+  a.prepend(icon(key));
+  if(location.pathname===href.split('?')[0]&&!href.includes('#'))a.setAttribute('aria-current','page');
+  return a;
+};
+if(!q('body>aside')){
+  if(!old){
+    rail.setAttribute('aria-label',t('Личный кабинет','Особистий кабінет','Workspace'));
+    document.body.prepend(rail);
+  }
+  const anchor=(hash,label,key)=>nav(key,label,workspace+'#'+hash);
+  const current=q('[aria-current=page]',rail)?.getAttribute('href');
+  const items=[
+    nav('home',t('Панель управления','Панель керування','Dashboard'),home),
+    nav('folder',t('Проекты','Проєкти','Projects'),home+'#projects'),
+    nav('search',t('Анализ страниц','Аналіз сторінок','Page analysis'),workspace),
+    anchor('monitor-panel',t('Мониторинг','Моніторинг','Monitoring'),'trend'),
+    nav('star',t('Рекомендации','Рекомендації','Recommendations'),home+'#recent-reports'),
+    anchor('project-reports',t('История анализов','Історія аналізів','Analysis history'),'clock'),
+    node('div','cr-heading',t('Инструменты','Інструменти','Tools')),
+    anchor('project-audit',t('SEO-аудит','SEO-аудит','SEO audit'),'search')
+  ];
+  if(project){
+    items.push(nav('star','AI Visibility (GEO)',workspace+'&study=11'),
+      nav('rank',t('Проверка позиций','Перевірка позицій','Rank tracking'),workspace+'&study=14'),
+      nav('people',t('Конкуренты','Конкуренти','Competitors'),base+'project-seo-comparison?lang='+lang+'&project_id='+project),
+      nav('doc',t('Семантика','Семантика','Keywords'),workspace+'&study=10'),
+      nav('folder',t('SEO-отчёты','SEO-звіти','SEO reports'),base+'seo-reports?lang='+lang+'&project_id='+project));
+  }
+  const study=new URLSearchParams(location.search).get('study');
+  const active=study?workspace+'&study='+study:current||items.find(a=>a.pathname===location.pathname&&!a.hash)?.getAttribute('href');
+  for(const a of items)a.removeAttribute('aria-current');
+  const selected=items.find(a=>a.getAttribute('href')===active);
+  if(selected)selected.setAttribute('aria-current','page');
+  const shortcuts=all('.cr-anchor',rail);
+  const host=q('.cr-host',rail);
+  rail.replaceChildren(brand,...items);
+  if(shortcuts.length){
+    const local=node('details','v-shortcuts');
+    local.open=true;
+    local.append(node('summary','',t('На странице','На сторінці','On this page')),...shortcuts);
+    rail.append(local);
+  }
+  const foot=node('div','v-foot');
+  if(host)foot.append(host);
+  foot.append(nav('wallet',t('Баланс и тариф','Баланс і тариф','Balance & plan'),account('wallet')),
+    nav('settings',t('Настройки','Налаштування','Settings'),account('settings')),
+    nav('help',t('Помощь','Допомога','Support'),account('support')));
+  rail.append(foot);
+  const open=node('button','v-toggle',t('☰  Меню','☰  Меню','☰  Menu'));
+  open.type='button';
+  rail.id='vision-menu';
+  open.setAttribute('aria-controls',rail.id);
+  const toggle=show=>{
+    rail.classList.toggle('v-open',show);
+    open.setAttribute('aria-expanded',String(show));
+  };
+  toggle(false);
+  open.onclick=()=>toggle(!rail.classList.contains('v-open'));
+  rail.before(open);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&rail.classList.contains('v-open')){toggle(false);open.focus();}
+  });
+  document.addEventListener('click',e=>{
+    if(e.target!==open&&(!rail.contains(e.target)||e.target.closest('a')))toggle(false);
+  });
+  const top=q('.client-dashboard header.top');
+  if(top){
+    const notify=nav('bell','',account('notifications'));
+    notify.setAttribute('aria-label',t('Уведомления','Сповіщення','Notifications'));
+    notify.className='v-bell';
+    top.querySelector('.account-links').before(notify);
+  }
+}
+const palette=['#6641f6','#1874ff','#00aa54','#ff9715','#e62d34'];
+function ring(values,colors,label){
+  const box=node('div','v-ring');
+  const s=svg('svg',{viewBox:'0 0 120 120','aria-hidden':true});
+  let offset=0;
+  const total=values.reduce((a,b)=>a+b,0);
+  const circle=(color,n)=>svg('circle',{cx:60,cy:60,r:49,fill:'none',stroke:color,'stroke-width':17,pathLength:100,'stroke-dasharray':n+' 100','stroke-dashoffset':-offset,transform:'rotate(-90 60 60)'});
+  s.append(circle('#e7eaf5',100));
+  if(total)values.forEach((value,i)=>{
+    const pct=value*100/total;
+    if(value)s.append(circle(colors[i],Math.max(0,pct-.3)));
+    offset+=pct;
+  });
+  box.append(s,node('b','',label));
+  return box;
+}
+function distribution(title,labels,values,colors){
+  const panel=node('section','v-card');
+  const wrap=node('div','v-split');
+  const total=values.reduce((a,b)=>a+b,0);
+  const list=node('div','v-key');
+  labels.forEach((l,i)=>{
+    const row=node('div','v-row');
+    const dot=svg('svg',{width:13,height:13,'aria-hidden':true});
+    dot.append(svg('circle',{cx:6.5,cy:6.5,r:6,fill:colors[i]}));
+    row.append(dot,node('span','',l),node('b','',values[i]),node('small','',total?Math.round(values[i]*1000/total)/10+'%':'—'));
+    list.append(row);
+  });
+  wrap.append(ring(values,colors,total),list);
+  panel.append(node('h2','',title),wrap);
+  return panel;
+}
+function trend(values,labels,dates){
+  const panel=node('section','v-card');
+  const head=node('div','v-head');
+  head.append(node('h2','',t('Динамика проверок','Динаміка перевірок','Check trends')));
+  labels.forEach((txt,i)=>head.append(node('span','v-line'+i,'● '+txt)));
+  panel.append(head);
+  if(dates.length<2){
+    panel.append(node('p','v-empty',t('Для сравнения нужны хотя бы два анализа в текущей выборке.','Для порівняння потрібні два аналізи у вибірці.','Select at least two checks to see a trend.')));
+    return panel;
+  }
+  const s=svg('svg',{viewBox:'0 0 620 160',role:'img','aria-label':labels.join(' / ')+' · '+dates.join(' – ')});
+  const max=Math.ceil(Math.max(1,...values.flat())/4)*4;
+  const x=i=>34+i*560/(dates.length-1);
+  const y=v=>132-120*v/max;
+  const text=(a,b,v)=>{
+    const el=svg('text',{x:a,y:b,'text-anchor':'middle',fill:'#414365','font-size':12});
+    el.textContent=v;s.append(el);
+  };
+  for(let i=0;i<=4;i++){
+    s.append(svg('path',{d:'M32 '+(12+i*30)+'h564',stroke:'#e5e7f2'}));
+    text(15,16+i*30,max*(4-i)/4);
+  }
+  values.forEach((series,k)=>{
+    const pts=series.map((v,i)=>x(i)+','+y(v)).join(' ');
+    s.append(svg('polygon',{points:'34,132 '+pts+' 594,132',fill:palette[k],opacity:.11}),
+      svg('polyline',{points:pts,fill:'none',stroke:palette[k],'stroke-width':2.3}));
+    series.forEach((v,i)=>{
+      const dot=svg('circle',{cx:x(i),cy:y(v),r:3.4,fill:'white',stroke:palette[k],'stroke-width':2});
+      const title=svg('title',{});title.textContent=dates[i]+' · '+labels[k]+' '+v;
+      dot.append(title);s.append(dot);
+    });
+  });
+  dates.forEach((d,i)=>{if(i%Math.ceil(dates.length/8)===0||i===dates.length-1&&dates.length%2===0)text(x(i),154,d.slice(5,10));});
+  panel.tabIndex=0;
+  panel.append(s);
+  return panel;
+}
+const summary=q('.client-dashboard .summary');
+if(summary){
+  const rows=all('#recent-reports tbody tr').filter(r=>r.cells.length>=6).map(r=>({
+    url:r.cells[0].textContent,date:r.cells[1].textContent,issues:Number(r.cells[2].textContent),passed:Number(r.cells[3].textContent),href:q('a',r)?.href
+  })).filter(r=>Number.isFinite(r.issues+r.passed));
+  const ordered=rows.slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const passed=rows.reduce((n,r)=>n+r.passed,0), issues=rows.reduce((n,r)=>n+r.issues,0);
+  const names=[t('Пройдено','Пройдено','Passed'),t('Проблемы','Проблеми','Issues')];
+  const metric=node('section','metric');
+  metric.append(node('span','',t('Успешные проверки','Успішні перевірки','Checks passed')),
+    node('b','v-rate',passed+issues?Math.round(passed*100/(passed+issues))+'%':'—'),
+    node('small','',t('На странице истории','На сторінці історії','Current history page')));
+  summary.append(metric);
+  all('.metric',summary).forEach((m,i)=>q('span',m).prepend(icon(['folder','trend','doc','rank'][i])));
+  if(rows.length){
+    if(ordered.length>1){
+      const runs=ordered.map((r,i)=>i+1);
+      const pages=new Set();
+      const unique=ordered.map(r=>pages.add(r.url).size);
+      const rates=ordered.map(r=>r.passed+r.issues?r.passed/(r.passed+r.issues):null);
+      for(const [j,series] of [runs,unique,rates].entries()){
+        if(series.includes(null))continue;
+        const chart=svg('svg',{viewBox:'0 0 120 30',class:'v-spark','aria-hidden':true,preserveAspectRatio:'none'});
+        const points=series.map((v,i)=>i*120/(series.length-1)+','+(28-25*v/Math.max(...series,1))).join(' ');
+        const color=palette[j];
+        chart.append(svg('polygon',{points:'0,30 '+points+' 120,30',fill:color,opacity:.12}),svg('polyline',{points,fill:'none',stroke:color,'stroke-width':2}));
+        const info=all('.metric small',summary)[j+1];
+        info.append(chart);
+        info.title=[t('Накоплено анализов','Накопичено аналізів','Cumulative analyses'),t('Уникальные URL','Унікальні URL','Unique URLs'),t('Доля пройденных проверок','Частка успішних перевірок','Pass rate')][j];
+      }
+    }
+    const pair=node('div','v-pair');
+    pair.append(trend([ordered.map(r=>r.passed),ordered.map(r=>r.issues)],names,ordered.map(r=>r.date)),
+      distribution(t('Результаты проверок','Результати перевірок','Check results'),names,[passed,issues],[palette[2],palette[3]]));
+    const scope=link(t('По текущей странице истории · Изменить фильтры →','За сторінкою історії · Змінити фільтри →','Current history page · Edit filters →'),'#recent-reports','v-scope');
+    const lists=node('div','v-pair v-equal');
+    const latest=node('section','v-card'),priority=node('section','v-card');
+    latest.append(node('h2','',t('Последние анализы','Останні аналізи','Latest analyses')));
+    priority.append(node('h2','',t('Страницы с проблемами','Сторінки з проблемами','Pages with issues')));
+    for(const [panel,data] of [[latest,ordered.slice().reverse()],[priority,Array.from(new Map(ordered.map(r=>[r.url,r])).values()).filter(r=>r.issues).sort((a,b)=>b.issues-a.issues)]]){
+      for(const r of data.slice(0,3)){
+        const row=link('',r.href||'#recent-reports','v-row');
+        row.append(icon(panel===latest?'doc':'search'),node('span','',r.url),node('small','',r.date.slice(0,10)),node('b',r.issues?'v-warn':'v-ok',names[1]+' · '+r.issues));
+        panel.append(row);
+      }
+      if(!data.length)panel.append(node('p','',t('Проблем не найдено','Проблем не виявлено','No issues found')));
+    }
+    lists.append(latest,priority);
+    summary.after(scope,pair,lists);
+  }
+}
+const report=q('#report-content');
+if(report){
+  function update(){
+    q('.v-audit')?.remove();
+    const raw=all('.counts span',report);
+    const url=q('h2+p',report);
+    if(!url||!raw.length)return;
+    const view=node('section','v-audit');
+    const header=node('div','v-card v-hero');
+    const copy=node('div','');
+    copy.append(node('h2','',t('Результаты аудита страницы','Результати аудиту сторінки','Page audit results')),node('b','v-url',url.textContent),node('p','',url.nextElementSibling?.textContent));
+    const values=['P0','P1','P2','P3'].map(k=>Number(raw.find(el=>el.textContent.startsWith(k+':'))?.textContent.split(':')[1]||0));
+    const total=values.reduce((a,b)=>a+b,0);
+    const count=node('div','v-center');
+    count.append(ring(values,['#d82136','#f67907','#ffc321','#2391fc'],total),node('b','',t('Проблем по приоритетам','Проблем за пріоритетом','Issues by priority')));
+    const cover=node('div','v-cover');
+    cover.setAttribute('aria-hidden','true');
+    try{cover.append(node('span','v-logo'),node('b','',new URL(url.textContent).hostname));}catch{cover.hidden=true;}
+    const source=q('p.notice',report);
+    if(source)copy.append(node('p','v-note',source.textContent));
+    header.append(cover,copy,count);
+    const tabs=node('nav','v-tabs');
+    const cards=node('div','v-scores');
+    const targets=[['saved-report',t('Обзор','Огляд','Overview')],['report-content',t('Подробности','Подробиці','Details')],['page-intake',t('Новый анализ','Новий аналіз','New analysis')],['project-reports',t('История','Історія','History')]];
+    const metrics=q('.metrics',report);
+    if(metrics){metrics.id='v-data';targets.splice(2,0,['v-data',t('Показатели','Показники','Metrics')]);}
+    for(const [id,label] of targets)if(document.getElementById(id))tabs.append(link(label,'#'+id));
+    const selectTab=hash=>{
+      for(const a of tabs.children){
+        if(a.hash===hash)a.setAttribute('aria-current','location');
+        else a.removeAttribute('aria-current');
+      }
+    };
+    selectTab(targets.some(([id])=>'#'+id===location.hash)?location.hash:'#saved-report');
+    tabs.onclick=e=>{if(e.target.hash)selectTab(e.target.hash);};
+    values.forEach((v,i)=>{
+      const card=node('div','v-card v-p'+i);
+      const bar=node('progress');bar.max=total||1;bar.value=v;
+      bar.setAttribute('aria-label','P'+i);
+      card.append(node('b','','P'+i+' · '+[t('Критические','Критичні','Critical'),t('Высокий','Високий','High'),t('Средний','Середній','Medium'),t('Низкий','Низький','Low')][i]),node('div','v-num',v),bar);
+      if(!raw.some(el=>el.textContent.startsWith('P'+i+':'))){
+        card.replaceChildren(node('b','',t('Рекомендации','Рекомендації','Recommendations')),node('div','v-num',all('.recommendation',report).length));
+      }
+      cards.append(card);
+    });
+    const lower=node('div','v-pair v-equal');
+    const findings=node('section','v-card');
+    findings.append(node('h2','',t('Рекомендации','Рекомендації','Recommendations')));
+    const suggestions=all('.recommendation',report);
+    for(const [i,item] of suggestions.slice(0,4).entries()){
+      const label=q('summary,h4',item);
+      if(!label)continue;
+      item.id='v-action-'+i;
+      const a=link(label.textContent,'#'+item.id,'v-row');
+      a.prepend(icon('star'));
+      a.onclick=()=>{if(item.tagName==='DETAILS')item.open=true;};
+      findings.append(a);
+    }
+    const dimensions=node('section','v-card');
+    dimensions.append(node('h2','',t('Пройдено по категориям','Пройдено за категоріями','Passed by category')));
+    for(const dt of all('.diagnostics details dl.metrics dt',report)){
+      const parts=dt.nextElementSibling.textContent.match(/· (\d+) \/ (\d+)$/);
+      if(!parts||!Number(parts[1]))continue;
+      const checked=Number(parts[1]),passed=checked-Number(parts[2]);
+      const row=node('div','v-row');
+      const bar=node('progress');bar.value=passed;bar.max=checked;
+      bar.setAttribute('aria-label',dt.textContent);
+      row.append(node('span','',dt.textContent),bar,node('b','',passed+' / '+checked));
+      dimensions.append(row);
+    }
+    if(findings.children.length>1)lower.append(findings);
+    if(dimensions.children.length>1)lower.append(dimensions);
+    view.append(header,tabs,cards,lower);
+    report.before(view);
+  }
+  if(q('h2',report)&&q('#seo-menu'))q('#seo-menu').after(report.parentElement);
+  update();
+  new MutationObserver(update).observe(report,{childList:true});
+}
+})();

@@ -41,7 +41,7 @@ if(rtrim($path,'/')==='/aivisiory/analysis-workspace'){
 }; ?>
 <!doctype html><html lang="<?=$e($lang)?>"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?=$e($chooseDomain)?> | AIVisiory</title><link rel="stylesheet" href="/aivisiory/assets/css/analysis-workspace.css">
-<body><main class="shell"><header><a class="brand" href="/aivisiory/dashboard?lang=<?=$e($lang)?>">AIVisiory<span>.com</span></a>
+<link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script><body><main class="shell"><header><a class="brand" href="/aivisiory/dashboard?lang=<?=$e($lang)?>">AIVisiory<span>.com</span></a>
 <nav><?php foreach(['en'=>'EN','ru'=>'RU','uk'=>'UA'] as $code=>$label): ?><a href="?lang=<?=$code?>"><?=$label?></a> <?php endforeach; ?></nav></header>
 <h1><?=$e($chooseDomain)?></h1>
 <?php if(\AIVisiory\Google\ProjectReports::client()):?>
