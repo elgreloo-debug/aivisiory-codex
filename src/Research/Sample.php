@@ -83,6 +83,33 @@ final class Sample {
     public const IDEA_INPUT=['location_name'=>'United States','language_name'=>'English',
         'keywords'=>['city bike','bike helmet','bike repair']];
 
+    public static function difficultyTask():array {
+        return ['location_code'=>2840,'language_code'=>'en','keywords'=>array_column(self::TERMS,0)];
+    }
+
+    /** Bind the offline Labs response to the same request as the API preview. */
+    public static function difficulty(?array $fixture=null):array {
+        require_once __DIR__.'/SandboxFeed.php';
+        $task=self::difficultyTask();
+        if($fixture===null){
+            $items=[];
+            foreach(self::TERMS as $row)$items[]=['keyword'=>$row[0],'keyword_difficulty'=>$row[4]];
+            $fixture=['tasks_error'=>0]+self::envelope($task,[['items_count'=>count($items),'items'=>$items]]);
+        }
+        DFS::assertFixtureBinding($task,$fixture);
+        SandboxFeed::metrics('difficulty',$fixture);
+        $values=array_fill_keys($task['keywords'],null);
+        $seen=[];
+        foreach($fixture['tasks'][0]['result'][0]['items'] as $item){
+            $keyword=$item['keyword']??null;
+            if(!is_string($keyword)||!array_key_exists($keyword,$values)||isset($seen[$keyword]))
+                throw new \UnexpectedValueException('AMBIGUOUS_DIFFICULTY_KEYWORD');
+            $seen[$keyword]=true;
+            $values[$keyword]=$item['keyword_difficulty'];
+        }
+        return $values;
+    }
+
     public static function ideas(int $market):array {
         $task=DFS::prepare('keyword_ideas',self::IDEA_INPUT)['body'][0];
         $cityTask=DFS::prepare('search_volume',['keywords'=>array_column(self::TERMS,0),
@@ -115,7 +142,7 @@ final class Sample {
         foreach(self::TERMS as [$term]){
             $row=$ideas[$term]??null;
             $metrics=$volumes[$term]??null;
-            if(!isset($row['cpc_usd'],$metrics['search_volume'],$metrics['monthly_searches']))
+            if(!is_array($row)||!array_key_exists('cpc_usd',$row)||!isset($metrics['search_volume'],$metrics['monthly_searches']))
                 throw new \UnexpectedValueException('INCOMPLETE_DEMO_KEYWORDS');
             $row['search_volume']=$metrics['search_volume'];
             $row['trend']=$metrics['monthly_searches'];

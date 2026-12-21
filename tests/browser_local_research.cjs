@@ -43,8 +43,8 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
         assert.equal(await page.locator('select[name='+field+']').inputValue(),value);
       }
       assert.equal(await page.locator('tbody tr').count(),100);
-      const contexts = ['47','48','49','50','51','53','57','58','59','71','74','82','83','84','85','86','87','88','92'].map(id=>[id,'0','0']);
-      for (const market of ['0','1']) for (const id of ['73','75','76','77','78','79','80','91']) {
+      const contexts = ['47','48','49','50','51','52','53','54','55','57','58','59','71','74','82','83','84','85','86','87','88','92'].map(id=>[id,'0','0']);
+      for (const market of ['0','1']) for (const id of ['72','73','75','76','77','78','79','80','91']) {
         for (const device of Number(id)<78 || id==='91' ? ['0','1'] : ['0']) contexts.push([id,market,device]);
       }
       let brief;
@@ -64,6 +64,11 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
           assert(result.includes({ru:'повторяющиеся',uk:'повтори',en:'duplicate'}[lang]));
           assert.equal(requests,beforeEdit,'editing must stay local');
         }else assert.equal(await page.locator('[name=market]').inputValue(),market);
+        if(['54','55'].includes(id))assert.equal(await page.locator('select[name=market]').count(),0);
+        if(id==='72'){
+          const note=await page.locator('#report-results > p').first().innerText();
+          assert(note.includes('9/9') && note.includes(device==='1'?'mobile':'desktop') && note.includes(market==='1'?'Portland':'Seattle'));
+        }
         if(id==='87'){
           for(const field of ['term','market','device'])
             assert(await page.locator('select[name='+field+']').isVisible());
@@ -102,7 +107,7 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
         }
       }
       assert.deepEqual(errors,[]);
-      console.log('PASS 44 to 46 TOP 100 and 90 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA',lang);
+      console.log('PASS 44 to 46 TOP 100 and 104 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA',lang);
     }
   } finally {
     await browser.close();

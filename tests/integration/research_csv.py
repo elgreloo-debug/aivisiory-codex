@@ -212,6 +212,27 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                                     assert int(extra[0])==int(denominator)-int(clicks)
                                 else:
                                     assert int(denominator)==sum(totals.values())
+                    if n==52:
+                        ideas={row[0]:row for row in data['rows'][1:]}
+                        assert len(ideas)==9 and {row[3] for row in ideas.values()}=={'city bike','bike helmet','bike repair'}
+                        assert all(row in rows for row in ideas.values())
+                    if n==54:
+                        difficulty={row[0]:int(row[1]) for row in data['rows'][1:]}
+                        assert difficulty.keys()==ideas.keys() and all(0<=kd<=100 for kd in difficulty.values())
+                        assert 'DataForSEO Labs' in raw and all(row+[''] in rows for row in data['rows'][1:])
+                    if n==55:
+                        prices={row[0]:row[1] for row in data['rows'][1:]}
+                        assert prices.keys()==ideas.keys() and 'CPC · United States · USD' in raw
+                        assert all(row+[''] in rows for row in data['rows'][1:])
+                    if n==72:
+                        from decimal import Decimal
+                        costs=Decimal(0)
+                        for row in data['rows'][1:]:
+                            term,clicks,price,cost,volume,rank=row
+                            assert row in rows and price==prices[term] and volume==ideas[term][2]
+                            assert int(rank)==int(comparison[term][2]) and Decimal(cost)==Decimal(price)*int(clicks)
+                            costs+=Decimal(cost)
+                        assert f'${costs:.2f}' in raw and '9/9' in raw
                     if n==53:
                         for line in data['rows'][1:]:
                             assert line in rows and line[2].startswith('Portland,') and line[3]=='2026-11'

@@ -296,6 +296,77 @@ foreach([51,83,89,91,92] as $service){
 $coverage=$forecast->report(86)[1];
 researchCheck($coverage[0]===['city',1,50.0,Sample::TERMS[1][0],'2/3',Sample::TERMS[2][0]],'missing ranks distinct from outside TOP 10');
 researchCheck($coverage[1][2]==='—'&&$coverage[1][4]==='0/3','unmeasured coverage');
+$kdTask=Sample::difficultyTask();
+$kdRows=[
+    ['keyword'=>Sample::TERMS[2][0],'keyword_difficulty'=>null,'competition'=>1],
+    ['keyword'=>Sample::TERMS[0][0],'keyword_difficulty'=>0],
+    ['keyword'=>Sample::TERMS[1][0],'keyword_difficulty'=>100]
+];
+$kdEnvelope=static fn($items)=>['tasks_error'=>0]+Sample::envelope($kdTask,[['items_count'=>count($items),'items'=>$items]]);
+$levels=Sample::difficulty($kdEnvelope($kdRows));
+researchCheck(array_values($levels)===[0,100,null,null,null,null,null,null,null],'null KD independent from ad competition');
+researchCheck(Sample::difficulty($kdEnvelope(array_reverse($kdRows)))===$levels,'KD response order');
+$badRows=[[$kdRows[0],$kdRows[0]],[['keyword'=>'foreign phrase','keyword_difficulty'=>5]],
+    [['keyword'=>Sample::TERMS[0][0],'competition'=>0.8]]];
+foreach([-1,101,true,'90',INF] as $invalid)$badRows[]=[['keyword'=>Sample::TERMS[0][0],'keyword_difficulty'=>$invalid]];
+$badEnvelopes=array_map($kdEnvelope,$badRows);
+foreach(['language_code'=>'de','location_code'=>2826,'keywords'=>['other']] as $key=>$value){
+    $wrong=$kdEnvelope($kdRows);
+    $wrong['tasks'][0]['data'][$key]=$value;
+    $badEnvelopes[]=$wrong;
+}
+$badEnvelopes[]=['cost'=>1]+$kdEnvelope($kdRows);
+$badEnvelopes[]=['tasks_error'=>1]+$kdEnvelope($kdRows);
+foreach($badEnvelopes as $fixture){
+    try{Sample::difficulty($fixture);researchCheck(false,'invalid KD accepted');}
+    catch(DomainException|UnexpectedValueException){researchCheck(true,'invalid KD rejected');}
+}
+$costCase=new Reports('velo.example',0,0,0,0,10,'en');
+$localMetrics=array_map(static fn($row)=>['keyword'=>$row['keyword'],'search_volume'=>$row['search_volume'],
+    'monthly_searches'=>$row['trend'],'source'=>$row['volume_source']],$costCase->ideas);
+$rounding=clone $costCase;
+foreach($rounding->ideas as $i=>$idea){
+    $rounding->ideas[$i]['cpc_usd']=0.005;
+    $rounding->ideas[$i]['search_volume']=3;
+    $rounding->ranks[$rounding->host][$i]=1;
+}
+researchCheck(str_ends_with($rounding->report(72)[2],'$0.09'),'sum individual cents rather than rounding grand total');
+foreach([-0.2,'1.0',INF,NAN,true] as $price){
+    $badPrice=clone $rounding;
+    $badPrice->ideas[0]['cpc_usd']=$price;
+    researchCheck($badPrice->report(55)[1][0][1]==='—'&&$badPrice->report(72)[1][0][3]==='—'
+        &&str_ends_with($badPrice->report(72)[2],'$0.08'),'invalid price cannot create spend');
+}
+unset($rounding->ranks[$rounding->host][1]);
+$rounding->ideas[2]['search_volume']=null;
+researchCheck(str_contains($rounding->report(72)[2],'7/9')&&str_ends_with($rounding->report(72)[2],'$0.07'),'unknown click inputs excluded');
+$costCase->ideas[0]['cpc_usd']=null;
+$costCase->ideas[1]['cpc_usd']=0;
+$costCase->ideas=Sample::joinIdeas($costCase->ideas,$localMetrics);
+$priceRows=$costCase->report(55)[1];
+[, $costRows,$costNote]=$costCase->report(72);
+researchCheck($priceRows[0][1]==='—'&&$priceRows[1][1]===0&&$costRows[0][3]==='—'&&$costRows[1][3]==='0.00'
+    &&str_contains($costNote,'8/9'),'missing and zero prices');
+foreach($costCase->ideas as $i=>$idea)$costCase->ideas[$i]['cpc_usd']=null;
+researchCheck(str_contains($costCase->report(72)[2],'0/9')&&str_ends_with($costCase->report(72)[2],'—'),'missing prices no total');
+foreach(['ru','uk','en'] as $locale)foreach([0,1] as $market)foreach([0,1] as $device){
+    $s=new Reports('velo.example',$market,$device,0,0,10,$locale);
+    $kdRequest=Requests::plan($s,54,$catalog)[0];
+    researchCheck($kdRequest['body']===[$kdTask]&&!$kdRequest['send_allowed'],'KD task parity');
+    $prices=$s->report(55)[1];
+    $levels=$s->report(54)[1];
+    $ideas=$s->report(52)[1];
+    [, $costs,$caption]=$s->report(72);
+    $total=0;
+    foreach($costs as $i=>[$phrase,$clicks,$price,$cost,$volume,$rank]){
+        researchCheck($levels[$i]===[$phrase,Sample::TERMS[$i][4]]&&$prices[$i]===[$phrase,$price],'country prices and KD');
+        researchCheck($ideas[$i][0]===$phrase&&$ideas[$i][2]===$volume&&in_array($ideas[$i][3],Sample::IDEA_INPUT['keywords'],true),'seed scope');
+        $cents=(int)round($price*100)*$clicks;
+        researchCheck($clicks===(int)round($volume*.3/$rank)&&$cost===number_format($cents/100,2,'.',''),'cost per phrase');
+        $total+=$cents;
+    }
+    researchCheck(str_contains($caption,'9/9')&&str_ends_with($caption,'$'.number_format($total/100,2,'.','')),'total costs');
+}
 $repeated=[
     ['domain'=>'Rival.example','position'=>9],
     ['domain'=>'rival.example.','position'=>2],

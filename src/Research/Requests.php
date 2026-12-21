@@ -13,7 +13,6 @@ final class Requests {
         $terms=array_column($s->ideas,'keyword');
         $query=$terms[$s->q];
         $location=['location_name'=>Sample::MARKETS[$s->market],'language_name'=>'English'];
-        $region=['location_code'=>2840,'language_code'=>'en'];
         $plans=[];
         $add=static function(string $path,array $task)use(&$plans){
             $plans[]=['provider'=>'dataforseo','method'=>'POST','url'=>'https://api.dataforseo.com/v3/'.$path,
@@ -45,7 +44,7 @@ final class Requests {
             $plans[]=DFS::prepare('search_volume',$location+['keywords'=>$terms]);
         if(in_array($id,[52,55,72],true))
             $plans[]=DFS::prepare('keyword_ideas',Sample::IDEA_INPUT);
-        if($id===54)$add('dataforseo_labs/google/bulk_keyword_difficulty/live',$region+['keywords'=>$terms]);
+        if($id===54)$add('dataforseo_labs/google/bulk_keyword_difficulty/live',Sample::difficultyTask());
         if($id>=60&&$id<=70){
             foreach(in_array($id,[65,66],true)?[$s->host,$s->competitor]:[$s->host] as $target)
                 $add('backlinks/backlinks/live',['target'=>$target,'limit'=>100,'mode'=>'as_is']);

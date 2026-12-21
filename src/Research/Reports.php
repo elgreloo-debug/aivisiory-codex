@@ -128,7 +128,7 @@ final class Reports {
         $term='Запрос|Запит|Keyword';$pos='Место|Місце|Rank';$date='Дата|Дата|Date';
         $monthly='Спрос / мес.|Попит / міс.|Volume / mo';
         $est='Клики ≈|Кліки ≈|Est. clicks';
-        $model='Σ round(volume × 0.30 / rank) · 9 keywords';
+        $model='Σ round(volume × 0.30 / rank)';
         if($id>=81)return Advice::build($this,$id);
         if($id>=60 && $id<=70)return $this->linkReport($id,Sample::LINKS);
         switch($id){
@@ -194,21 +194,57 @@ final class Reports {
                 $note=Sample::MARKETS[$this->market].' · '.Sample::DEVICES[$this->device].' · 2026-11-28';
                 if($id===50)$note.=' · '.$this->t('Положительная разница означает, что проект выше.|Додатна різниця означає, що проєкт вище.|Positive means the project ranks higher.');
                 break;
-            case 52:case 53:case 54:case 55:case 72:
-                $head=[$term,...match($id){52=>['Группа|Група|Group',$monthly],53=>[$monthly,'Город|Місто|City','Последний месяц ряда|Останній місяць ряду|Latest month in series'],54=>['KD / 100'],55=>['CPC · USD'],72=>[$est,'CPC · USD','USD ≈']}];
-                $sum=0;
+            case 52:
+                $head=[$term,'Группа|Група|Group',$monthly,'Исходная фраза|Вихідна фраза|Seed keyword'];
+                $seeds=array_combine(['city','safety','repair'],Sample::IDEA_INPUT['keywords']);
                 foreach($a as $i=>$r){
-                    if($id===53){
-                        $months=MonthlyDemand::rows($r['trend']??[]);
-                        $rows[]=[$r['keyword'],$r['search_volume']??'—',Sample::MARKETS[$this->market],$months?end($months)[0]:'—'];
+                    $group=Sample::TERMS[$i][1];
+                    $rows[]=[$r['keyword'],$group,$r['search_volume']??'—',$seeds[$group]];
+                }
+                $note=Sample::MARKETS[$this->market].' · '.$this->t('Группы заданы в демокаталоге.|Групи задані в демокаталозі.|Groups come from the demo catalog.');
+                break;
+            case 53:
+                $head=[$term,$monthly,'Город|Місто|City','Последний месяц ряда|Останній місяць ряду|Latest month in series'];
+                foreach($a as $r){
+                    $months=MonthlyDemand::rows($r['trend']??[]);
+                    $rows[]=[$r['keyword'],$r['search_volume']??'—',Sample::MARKETS[$this->market],$months?end($months)[0]:'—'];
+                }
+                break;
+            case 54:
+                $head=[$term,'KD / 100'];
+                foreach(Sample::difficulty() as $keyword=>$difficulty)$rows[]=[$keyword,$difficulty??'—'];
+                $note='DataForSEO Labs · United States · English · '.$this->t('Сложность в органическом поиске|Складність в органічному пошуку|Organic keyword difficulty');
+                break;
+            case 55:case 72:
+                $head=$id===55?[$term,'CPC · USD']:[$term,$est,'CPC · USD','USD ≈',$monthly,$pos];
+                $sumCents=$measured=0;
+                foreach($a as $i=>$r){
+                    $price=$r['cpc_usd']??null;
+                    $known=(is_int($price)||is_float($price))&&is_finite($price)&&$price>=0;
+                    if($id===55){
+                        $rows[]=[$r['keyword'],$known?$price:'—'];
                         continue;
                     }
-                    $v=$r['search_volume'];$price=$r['cpc_usd'];$clicks=$this->clicks[$host][$i];
-                    $cost=round($price*$clicks,2);$sum+=$cost;
-                    $rows[]=[$r['keyword'],...match($id){52=>[Sample::TERMS[$i][1],$v],54=>[Sample::TERMS[$i][4]],55=>[$price],72=>[$clicks,$price,$cost]}];
+                    $volume=$r['search_volume']??null;
+                    $rank=$this->ranks[$host][$i]??null;
+                    $hasVolume=is_int($volume)&&$volume>=0;
+                    $hasRank=is_int($rank)&&$rank>=1&&$rank<=100;
+                    $clicks=$hasVolume&&$hasRank?self::estimate($volume,$rank):null;
+                    $cost='—';
+                    if($clicks!==null&&$known){
+                        $cents=round($price*$clicks*100);
+                        if(is_finite($cents)&&$cents<PHP_INT_MAX-$sumCents){
+                            $sumCents+=(int)$cents;
+                            $cost=number_format($cents/100,2,'.','');
+                            ++$measured;
+                        }
+                    }
+                    $rows[]=[$r['keyword'],$clicks??'—',$known?$price:'—',$cost,$hasVolume?$volume:'—',$hasRank?$rank:'—'];
                 }
-                if($id===55)$note='CPC · United States · USD';
-                if($id===72)$note='CPC · United States · USD · '.$model.' · Σ clicks × CPC ≈ $'.number_format($sum,2);
+                $note='CPC · United States · USD';
+                if($id===72)$note.=' · '.Sample::MARKETS[$this->market].' · '.Sample::DEVICES[$this->device].' · '.$model.
+                    ' · '.$this->t('Запросы с оценкой|Запити з оцінкою|Priced queries').' '.$measured.'/'.count($a).
+                    ' · Σ clicks × CPC ≈ '.($measured?'$'.number_format($sumCents/100,2,'.',''):'—');
                 break;
             case 56:
                 $head=[$date,$monthly,'Δ %'];
