@@ -31,6 +31,19 @@
   b.onclick=fn;
   return b;
  }
+ function tableRegion(parent,label) {
+  const region=add(parent,'div','','page-scroll');
+  region.tabIndex=0;
+  region.setAttribute('role','region');
+  region.setAttribute('aria-label',label);
+  return region;
+ }
+ function pageButton(parent,forward,move) {
+  const control=button(parent,forward?'→':'←',move);
+  control.setAttribute('aria-label',forward?
+   tr('Next page','Следующая страница','Наступна сторінка'):
+   tr('Previous page','Предыдущая страница','Попередня сторінка'));
+ }
  async function request(path,opts={}) {
   const response=await fetch(path,{signal:AbortSignal.timeout(25000),...opts});
   if(!response.ok) {
@@ -202,9 +215,10 @@
    add(box,'p',text).setAttribute('role','status');
    showQuality(box,state.signals);
    if(rows.length) {
-    const table=add(add(box,'div','','page-scroll'),'table');
+    const label=(ga?'GA4':'GSC')+' · '+groups[dimension]+' · '+(state.start+1)+'–'+Math.min(state.start+20,rows.length)+' / '+rows.length;
+    const table=add(tableRegion(box,label),'table');
     const head=add(add(table,'thead'),'tr');
-    for(const title of [groups[dimension],...(ga?gaLabels:gscLabels).slice(0,rows[0].length-1)]) add(head,'th',title);
+    for(const title of [groups[dimension],...(ga?gaLabels:gscLabels).slice(0,rows[0].length-1)]) add(head,'th',title).scope='col';
     const body=add(table,'tbody');
     for(const row of rows.slice(state.start,state.start+20)){
      const line=add(body,'tr');
@@ -212,8 +226,13 @@
     }
    }
    const controls=add(box,'div','','line');
-   if(state.start) button(controls,'←',()=>{state.start-=20;display();});
-   if(state.start+20<rows.length) button(controls,'→',()=>{state.start+=20;display();});
+   function move(step) {
+    state.start+=step;
+    display();
+    box.querySelector('.page-scroll')?.focus();
+   }
+   if(state.start) pageButton(controls,false,()=>move(-20));
+   if(state.start+20<rows.length) pageButton(controls,true,()=>move(20));
    if(!state.busy&&state.more) button(controls,tr('Load more','Загрузить ещё','Завантажити ще'),()=>load(dimension));
   }
   async function load(dimension) {
@@ -274,7 +293,7 @@
   }];
  }
  const panel=el('google-pages');
- add(panel,'h2',tr('Pages for analysis','Страницы для анализа','Сторінки для аналізу')+' · '+cfg.host);
+ const pagesTitle=add(panel,'h2',tr('Pages for analysis','Страницы для анализа','Сторінки для аналізу')+' · '+cfg.host);
  const info=add(panel,'p');
  info.setAttribute('role','status');
  const rowsBySource={};
@@ -282,7 +301,7 @@
  filter.type='search';
  filter.placeholder=tr('Filter loaded pages','Поиск по загруженным страницам','Пошук серед завантажених сторінок');
  filter.setAttribute('aria-label',filter.placeholder);
- const wrap=add(panel,'div','','page-scroll');
+ let wrap=tableRegion(panel,pagesTitle.textContent);
  const table=add(wrap,'table');
  const footer=add(panel,'div','','line');
  let offset=0;
@@ -336,10 +355,11 @@
   const states=Object.values(rowsBySource);
   info.textContent=states.length?states.map(s=>[s.label,s.message,qualityNote(s.signals)].filter(Boolean).join(' · ')).join('   |   '):
     tr('Connect a source and select a property above.','Подключите источник и выберите ресурс выше.','Підключіть джерело та виберіть ресурс вище.');
-  table.hidden=filter.hidden=!merged.size;
+  filter.hidden=!merged.size;
+  wrap.hidden=!entries.length;
   if(entries.length) {
    const head=add(add(table,'thead'),'tr');
-   for(const title of ['URL',tr('Clicks','Клики','Кліки'),tr('Impressions','Показы','Покази'),'CTR %',tr('Position','Позиция','Позиція'),tr('Sessions','Сеансы','Сеанси'),tr('Active users','Активные пользователи','Активні користувачі'),tr('Project','Проект','Проєкт')]) add(head,'th',title);
+   for(const title of ['URL',tr('Clicks','Клики','Кліки'),tr('Impressions','Показы','Покази'),'CTR %',tr('Position','Позиция','Позиція'),tr('Sessions','Сеансы','Сеанси'),tr('Active users','Активные пользователи','Активні користувачі'),tr('Project','Проект','Проєкт')]) add(head,'th',title).scope='col';
    const body=add(table,'tbody');
    offset=Math.min(offset,Math.floor((entries.length-1)/chunk)*chunk);
    for(const [raw,m] of entries.slice(offset,offset+chunk)) {
@@ -350,9 +370,20 @@
     if(savedPages.has(raw)) cell.textContent=tr('Saved','Сохранено','Збережено');
     else button(cell,tr('Save URL','Сохранить URL','Зберегти URL'),e=>savePage(raw,e.currentTarget));
    }
-   if(offset) button(footer,'←',()=>{offset-=chunk;paint();});
+   wrap.setAttribute('aria-label',pagesTitle.textContent+' · '+(offset+1)+'–'+Math.min(entries.length,offset+chunk)+' / '+entries.length);
+   function move(step) {
+    offset+=step;
+    // A pending keyboard scroll belongs to the previous page only.
+    const next=wrap.cloneNode(false);
+    wrap.replaceWith(next);
+    wrap=next;
+    wrap.append(table);
+    paint();
+    wrap.focus();
+   }
+   if(offset) pageButton(footer,false,()=>move(-chunk));
    add(footer,'span',(offset+1)+'–'+Math.min(entries.length,offset+chunk)+' / '+entries.length);
-   if(offset+chunk<entries.length) button(footer,'→',()=>{offset+=chunk;paint();});
+   if(offset+chunk<entries.length) pageButton(footer,true,()=>move(chunk));
   } else if(merged.size) add(footer,'span',tr('No matches','Совпадений нет','Збігів немає'));
   if(entries.length) button(footer,tr('Export pages','Скачать страницы','Завантажити сторінки')+' · JSON',()=>exportJson('pages',{
    domain:cfg.host,filtered:!!filter.value,sources:states.map(s=>({period:s.label,metrics:s.metrics,

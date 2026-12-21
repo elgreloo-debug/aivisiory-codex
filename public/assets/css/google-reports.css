@@ -28,3 +28,4 @@ h1,#scope{overflow-wrap:anywhere}
 .sources th{position:sticky;top:0;background:#f3f8fe}
 .sources td:first-child,.sources th:first-child{min-width:145px;text-align:left}
 .sources .line{margin-top:10px}
+.page-scroll:focus-visible{outline:3px solid #16446c;outline-offset:2px}

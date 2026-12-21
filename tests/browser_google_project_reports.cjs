@@ -42,12 +42,21 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
     detailCalls.push(body);
     json={rows:[ga?{dimensionValues:[{value:'google / organic'}],metricValues:metrics}:
      {keys:['seo query'],clicks:3,impressions:30,ctr:0.1,position:3}]};
+    if((ga?body.dimensions[0].name:body.dimensions[0])==='country'){
+     json.rows=Array.from({length:21},(_,i)=>ga?
+      {...json.rows[0],dimensionValues:[{value:'area-'+i}]}:{...json.rows[0],keys:['area-'+i]});
+    }
    } else if(body.dimensions) {
     pageCalls.push({ga,body});
     const host=ga?body.dimensionFilter.filter.stringFilter.value:decodeURIComponent(path.pathname).split('sc-domain:')[1].split('/')[0];
     json={rows:[host,'www.'+host,host+'.evil.test','sub.'+host].map(domain=>ga?
      {dimensionValues:[{value:domain},{value:'/found?ref=a'}],metricValues:metrics}:
      {keys:['https://'+domain+'/found?ref=a'],clicks:8,impressions:80,ctr:0.1,position:4})};
+    if(host==='two.test')for(let i=0;i<25;i++){
+     const path='/sample-'+i;
+     json.rows.push(ga?{dimensionValues:[{value:host},{value:path}],metricValues:metrics}:
+      {keys:['https://'+host+path],clicks:1,impressions:10,ctr:0.1,position:4});
+    }
    } else {
    calls.push({ga,path:decodeURIComponent(path.pathname),body});
    if(mode==='basic'&&ga) {
@@ -139,6 +148,22 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
   for(const dim of await select.locator('option').evaluateAll(opts=>opts.slice(1).map(o=>o.value))){
    await select.selectOption(dim);
    await p.locator('#'+source+' tbody tr').first().waitFor();
+   if(dim==='country'){
+    const box=p.locator('#'+source);
+    const region=box.locator('.page-scroll');
+    assert.equal(await region.getAttribute('tabindex'),'0');
+    assert.equal(await region.getAttribute('role'),'region');
+    assert.match(await region.getAttribute('aria-label'),/Страны/);
+    assert.equal(await region.locator('th:not([scope=col])').count(),0);
+    const forward=box.getByRole('button',{name:'Следующая страница'});
+    await forward.press('Enter');
+    assert.equal(await region.locator('tbody tr').count(),1);
+    assert.equal(await region.locator('tbody td').first().textContent(),'area-20');
+    assert(await region.evaluate(node=>node===document.activeElement));
+    await box.getByRole('button',{name:'Предыдущая страница'}).press('Enter');
+    assert.equal(await region.locator('tbody tr').count(),20);
+    assert(await region.evaluate(node=>node===document.activeElement));
+   }
   }
  }
  assert(detailCalls.length>=14);
@@ -254,7 +279,28 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  await p.locator('#ga4 dl').waitFor();await p.locator('#gsc dl').waitFor();
  assert.equal(calls.findLast(c=>c.ga).body.dimensionFilter.andGroup.expressions[0].filter.stringFilter.value,'two.test');
  await p.locator('#google-pages tbody tr').first().waitFor();
- assert.equal(await p.locator('#google-pages tbody tr').count(),1);
+ assert.equal(await p.locator('#google-pages tbody tr').count(),25);
+ const pagesRegion=p.locator('#google-pages .page-scroll');
+ assert.equal(await pagesRegion.getAttribute('role'),'region');
+ assert.match(await pagesRegion.getAttribute('aria-label'),/Страницы для анализа/);
+ assert.equal(await pagesRegion.locator('th[scope=col]').count(),8);
+ await p.locator('#google-pages input[type=search]').press('Tab');
+ assert(await pagesRegion.evaluate(node=>node===document.activeElement));
+ await pagesRegion.press('ArrowRight');
+ await p.waitForFunction(()=>document.querySelector('#google-pages .page-scroll').scrollLeft>0);
+ const pagesPanel=p.locator('#google-pages');
+ await pagesPanel.getByRole('button',{name:'Следующая страница'}).press('Enter');
+ assert.equal(await pagesRegion.locator('tbody tr').count(),1);
+ assert(await pagesRegion.evaluate(node=>node===document.activeElement));
+ await p.waitForFunction(()=>document.querySelector("#google-pages .page-scroll").scrollLeft===0);
+ assert.match(await pagesRegion.getAttribute('aria-label'),/26–26 \/ 26/);
+ await pagesPanel.getByRole('button',{name:'Предыдущая страница'}).press('Enter');
+ assert.equal(await pagesRegion.locator('tbody tr').count(),25);
+ const search=pagesPanel.locator('input[type=search]');
+ await search.fill('no-such-page');
+ assert(await pagesRegion.isHidden());
+ await search.fill('/found');
+ assert.equal(await pagesRegion.locator('tbody tr').count(),1);
  const row=await p.locator('#google-pages tbody tr').first().innerText();
  assert.match(row,/two.test\/found/);assert(!row.includes('www.'));
  assert.equal(pageCalls.findLast(c=>c.ga).body.dimensionFilter.filter.stringFilter.matchType,'EXACT');
