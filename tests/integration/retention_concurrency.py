@@ -96,6 +96,32 @@ def verify(root):
                     AIVisiory\Infrastructure\Db::connect()));
             """))
 
+        def scheduled_preview(stage, expirable, purgeable):
+            folder = root/stage
+            folder.mkdir(mode=0o700)
+            alerts = folder/'alerts'
+            alerts.mkdir(mode=0o700)
+            config, state = folder/'config.json', folder/'state.json'
+            config.touch(mode=0o600)
+            config.write_text(json.dumps({
+                'version': 1, 'state_file': str(state), 'alert_directory': str(alerts),
+                'import_retention_days': 30,
+                'tasks': [{'id': 'import_retention', 'interval_seconds': 3600, 'enabled': True}]
+            }))
+            env = environment(sock)
+            env['AIVISIORY_OPERATIONS_SCHEDULE_ENABLED'] = 'YES'
+            command = ['php', 'scripts/operations_schedule.php', '--once', '--config='+str(config)]
+            original = snapshot()
+            sp.check_output(command, env=env)
+            recorded = state.read_bytes()
+            task = json.loads(recorded)['tasks']['import_retention']
+            check(task['state'] == 'SUCCEEDED' and task['result'] == {
+                'mode': 'PREVIEW', 'expirable': expirable, 'purgeable': purgeable,
+                'retention_days': 30, 'deletes_data': False
+            }, 'unexpected schedule preview')
+            sp.check_output(command, env=env)
+            check(recorded == state.read_bytes() and original == snapshot(), 'schedule mutated inputs')
+
         def audit(action):
             actual = query(f"""SELECT result_json->>'$.session_id',tenant_id,subject_id
                 FROM data_deletion_events WHERE scope='PROJECT' AND action='{action}'""")
@@ -106,6 +132,7 @@ def verify(root):
         keep = [sorted(line for line in rows.splitlines() if line.split('\t')[0] not in
                        {row[0] for row in expected}) for rows in snapshot()]
         check(all(len(rows) == 4 for rows in keep), 'protected fixtures')
+        scheduled_preview('before', 12, 0)
         before = snapshot()
         base = sp.check_output(client(sock, 'mysqldump') + [
             '--single-transaction', '--hex-blob', '--set-gtid-purged=OFF', '--databases', DB])
@@ -122,6 +149,7 @@ def verify(root):
             check(sorted(r[field] for r in results) == [0, 4, 4, 4], 'batch limit '+field)
             audit(action)
             if job == expiry:
+                scheduled_preview('after-expiry', 0, 12)
                 check(preview()['purgeable'] == 12, 'purge preview')
         replay, batch = race(sock, [expiry, purge], directory)
         receipts.extend(batch)
@@ -151,12 +179,13 @@ def verify(root):
         sp.run(client(sock), input=journal, check=True)
         check([sorted(rows.splitlines()) for rows in snapshot()] == keep, 'invalid restored imports')
         check(query('SELECT COUNT(*) FROM data_legal_holds WHERE released_at IS NULL') == '2', 'hold lost')
+        scheduled_preview('restored', 0, 0)
         for job, field in [(expiry, 'expired'), (purge, 'purged')]:
             check(json.loads(php(sock, *job))[field] == 0, 'cleanup repeated after restore')
         audit('IMPORT_EXPIRED')
         audit('IMPORT_METADATA_PURGED')
         check([sorted(rows.splitlines()) for rows in snapshot()] == keep, 'restored inputs changed')
-        print('PASS 8 tenants, 12 expired + purged, 4 preserved, 24 audit events, 9 reviews, mixed retry, PITR')
+        print('PASS 8 tenants, 12 expired + purged, 4 preserved, 24 audit events, 9 reviews, mixed retry, PITR, 3 schedule previews')
 
 
 if __name__ == '__main__':
