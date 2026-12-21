@@ -75,13 +75,27 @@ final class Advice {
                 $note=$t('Сначала проверьте соответствие страницы запросу с наибольшим спросом среди пробелов. Сравните позиции через 30 дней.|Перевірте сторінку для найбільшого попиту серед прогалин. Порівняйте позиції через 30 днів.|Review intent for the highest volume gap. Compare rankings after 30 days.');
                 break;
             case 91:
-                $head=[$term,'Δ TOP 3','USD ≈'];
+                $head=[$term,'URL','Позиция|Позиція|Rank','Спрос|Попит|Volume',
+                    'Клики сейчас ≈|Кліки зараз ≈|Current clicks ≈','Клики №3 ≈|Кліки №3 ≈|Clicks at #3 ≈',
+                    'Δ','Прибыль, USD ≈|Прибуток, USD ≈|Profit, USD ≈','Сценарий|Сценарій|Scenario'];
+                // Compare in hundredths of a cent, without truncating fractional click values.
+                $marginCents=3500;$ratePercent=2;$costCents=7500;
+                $value=$marginCents*$ratePercent;
+                $threshold=intdiv($costCents*100+$value-1,$value);
                 foreach($gaps as $i=>$v){
-                    $gain=Reports::estimate($v,3)-$s->clicks[$s->host][$i];
-                    $rows[]=[$a[$i]['keyword'],$gain,round($gain*.02*35-75,2)];
+                    $current=$s->clicks[$s->host][$i];
+                    $target=Reports::estimate($v,3);
+                    $gain=$target-$current;
+                    $net=$gain*$value-$costCents*100;
+                    $rows[]=[$a[$i]['keyword'],Sample::PATHS[$i],$s->ranks[$s->host][$i],$v,$current,$target,$gain,round($net/10000,2),
+                        $t(match($net<=>0){
+                            -1=>'Убыток|Збиток|Loss',0=>'Безубыточность|Беззбитковість|Break-even',1=>'Прибыль|Прибуток|Profit'
+                        })];
                 }
-                usort($rows,fn($a,$b)=>$b[2]<=>$a[2]);
-                $note=$t('Сценарий выхода в ТОП-3|Сценарій виходу в ТОП-3|Rank 3 scenario').' · Δ clicks × 2% × $35 − $75';
+                usort($rows,static fn($a,$b)=>$b[7]<=>$a[7]?:strcmp($a[0],$b[0]));
+                $note=$t('Оценка за месяц, без гарантии. Клики|Оцінка за місяць, без гарантії. Кліки|Monthly estimate, not guaranteed. Clicks').
+                    ' ≈ round(volume × 0.30 / rank) · Δ clicks × '.$ratePercent.'% × $'.($marginCents/100).' − $'.($costCents/100).' · '.
+                    $t('Чтобы покрыть расходы, нужно дополнительных кликов|Щоб покрити витрати, потрібно додаткових кліків|Additional clicks to break even').' ≥ '.$threshold;
                 break;
             case 92:
                 $head=['Дни|Дні|Days',$act,'KPI'];

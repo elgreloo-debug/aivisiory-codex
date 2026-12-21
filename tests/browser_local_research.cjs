@@ -40,8 +40,8 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
       }
       assert.equal(await page.locator('tbody tr').count(),100);
       const contexts = ['71','74','88'].map(id=>[id,'0','0']);
-      for (const market of ['0','1']) for (const id of ['73','75','76','77','78','79','80']) {
-        for (const device of Number(id)<78 ? ['0','1'] : ['0']) contexts.push([id,market,device]);
+      for (const market of ['0','1']) for (const id of ['73','75','76','77','78','79','80','91']) {
+        for (const device of Number(id)<78 || id==='91' ? ['0','1'] : ['0']) contexts.push([id,market,device]);
       }
       for (const [id,market,device] of contexts) {
         html = execFileSync('php', ['-d','allow_url_fopen=0','-r',render,lang,id,market,device], {encoding:'utf8'});
@@ -49,6 +49,14 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
         assert(await page.evaluate(()=>document.styleSheets.length>0 && typeof window.downloadReportCsv==='function'));
         await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
         assert.equal(await page.locator('[name=market]').inputValue(),market);
+        if (id==='91') {
+          assert.equal(await page.locator('select[name=device]').inputValue(),device);
+          const gap = new URL(await page.locator('main > .remedy > a').getAttribute('href'),page.url());
+          assert.equal(gap.searchParams.get('research'),'51');
+          assert.equal(gap.searchParams.get('market'),market);
+          assert.equal(gap.searchParams.get('device'),device);
+          assert.equal(await page.locator('thead th').count(),9);
+        }
         if (['73','75','76','77'].includes(id)) {
           assert.equal(await page.locator('select[name=device]').inputValue(),device);
           const note=await page.locator('#report-results > p').first().innerText();
@@ -72,7 +80,7 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
         }
       }
       assert.deepEqual(errors,[]);
-      console.log('PASS 44 to 46 TOP 100 and 50 search, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA',lang);
+      console.log('PASS 44 to 46 TOP 100 and 58 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA',lang);
     }
   } finally {
     await browser.close();

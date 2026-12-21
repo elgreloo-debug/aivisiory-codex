@@ -22,7 +22,7 @@ final class AdviceEvidence
             88=>[74,'tone','Проверьте тональность по исходной цитате.|Перевірте тональність за цитатою.|Read the original quote before classifying sentiment.'],
             89=>[51,'priority','Сверьте приоритет с частотностью и позициями.|Звірте пріоритет із частотністю та позиціями.|Check priority against volume and rank.'],
             90=>[50,'compare','Сравните позиции доменов по выбранному запросу.|Порівняйте позиції доменів за запитом.|Compare the two domains for this query.'],
-            91=>[53,'economics','Сверьте спрос, затем замените допущения о марже и конверсии.|Звірте попит, потім перевірте маржу й конверсію.|Verify demand, margin and conversion assumptions.'],
+            91=>[51,'economics','Сверьте позиции и спрос, проверьте допущения о конверсии, марже и затратах.|Звірте позиції та попит, перевірте припущення про конверсію, маржу й витрати.|Check rankings and demand, then verify conversion, margin and cost assumptions.'],
             92=>[83,'schedule','Сопоставьте сроки с контент-планом.|Зіставте терміни з контент-планом.|Check deadlines against the content plan.'],
         };
     }

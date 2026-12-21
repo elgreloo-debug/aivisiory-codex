@@ -184,4 +184,31 @@ foreach([[$fixture([$row,$row]),[]],[$fixture([['domain'=>'wrong.example']+$row]
     try{$content($response,$targets);researchCheck(false,'unsafe content accepted');}
     catch(DomainException|UnexpectedValueException){researchCheck(true,'content rejected');}
 }
+
+researchCheck(AIVisiory\Research\AdviceEvidence::guide(91)[0]===51,'economics needs demand and both ranks');
+foreach(['ru','uk','en'] as $lang){
+    $loss=false;
+    foreach([0,1] as $market)foreach([0,1] as $device)foreach([0,1] as $rival){
+        $scope=new Reports('velo.example',$market,$device,0,$rival,20,$lang);
+        [, $economics,$note]=$scope->report(91);
+        $basis=$scope->report(51)[1];
+        $source=array_column($basis,null,0);
+        researchCheck(count($economics)===count($source)&&str_contains($note,'≥ 108'),'profit threshold and gap count');
+        $last=INF;
+        foreach($economics as [$keyword,$path,$rank,$volume,$current,$target,$gain,$profit,$label]){
+            [, $rivalRank,$projectRank,$monthly]=$source[$keyword];
+            researchCheck($rivalRank<=10&&$projectRank>10&&$rank===$projectRank&&$volume===$monthly,'gap input');
+            researchCheck($current===(int)round($monthly*.3/$rank)&&$target===(int)round($monthly*.1)
+                &&$gain===$target-$current,'click delta');
+            researchCheck($profit===round($gain*.02*35-75,2)&&$profit<=$last,'profit order');
+            $expected=$gain>=108?'Прибыль|Прибуток|Profit':'Убыток|Збиток|Loss';
+            researchCheck($label===$scope->t($expected),'loss label');
+            $loss=$loss||$profit<0;
+            unset($source[$keyword]);
+            $last=$profit;
+        }
+        researchCheck(!$source,'all eligible gaps ranked once');
+    }
+    researchCheck($loss,'loss scenario shown');
+}
 echo "PASS $n checks, 49 demo services, 39 existing operations, 3 languages, zero live requests\n";

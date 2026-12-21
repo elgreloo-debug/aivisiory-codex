@@ -80,7 +80,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 print('PASS audit CSV, JSON isolation, domain refusal and reset',lang,flush=True)
                 keyboard_tables=0
                 for n in range(44,93):
-                    response=page.goto(f'{base}/aivisiory/analysis-workspace?project_id={p}&lang={lang}&research={n}&market=1&depth=100')
+                    response=page.goto(f'{base}/aivisiory/analysis-workspace?project_id={p}&lang={lang}&research={n}&market=1&depth=100'+('&rival=1' if n==91 else ''))
                     assert response.ok,(n,response.status)
                     # Start at the actual export control, then navigate without a mouse.
                     page.locator('#download').press('Tab')
@@ -167,6 +167,12 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                     if n==44:
                         assert any(r[1]=='Portland' for r in rows)
                         assert not any(r[1]=='Seattle' for r in rows)
+                    if n==91:
+                        assert 'research=51&' in page.locator('main > .remedy > a').get_attribute('href')
+                        assert '≥ 108' in page.locator('#report-results > p').inner_text()
+                        assert data['rows'][-1][7]=='-44.2'
+                        assert data['rows'][-1][8]=={'ru':'Убыток','ua':'Збиток','en':'Loss'}[lang]
+                        assert any(r[7]=="'-44.2" for r in rows)
                     if n in (71,74,88):
                         articles=data['rows'][1:]
                         if n==71:
