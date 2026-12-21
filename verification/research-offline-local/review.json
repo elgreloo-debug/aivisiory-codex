@@ -14,7 +14,7 @@
   ],
   "php_flags": "-d display_errors=stderr -d allow_url_fopen=0 -d disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client -d zend.assertions=1 -d assert.exception=1",
   "results": [
-    "PASS 13716 checks, 49 demo services, 39 existing operations, 3 languages, zero live requests",
+    "PASS 13847 checks, 49 demo services, 39 existing operations, 3 languages, zero live requests",
     "PASS 216 query contexts and 147 filter forms, no transport",
     "PASS city volume, country CPC, reviews, reorder and missing data guards",
     "PASS city and point isolation, 500 m grid orientation, rating coverage and 9 invalid inputs in local reports",
@@ -68,7 +68,7 @@
     "PASS 49 pending notices, undo and keyboard focus en"
   ],
   "sources": {
-    "tests/client_research.php": "89273f61052e166c352a2d83232348e5d887d5c72af9fd573c7c7f2d26b730de",
+    "tests/client_research.php": "5df1cd6bff4d46c1f049b9bc8029476c7d969fe9c3e81c60a453af57c7c21b9c",
     "tests/research_scope.php": "e83e889165b8bc1bf4e3c5d570d7e282251afd6006620ae97b037d645b7e3fb1",
     "tests/research_sandbox.php": "3a60a3d67dcc85b0fd98271b73ce14bddbbbf6d86cab6aa8ae97eba9998e49d5",
     "tests/dataforseo_connection.php": "047b0baacdb3c636cd3a3884f183954d06c5c375008ad525a3f1f50b08ed753a",
@@ -76,7 +76,7 @@
     "tests/advice_evidence.php": "a49bcba5f45c509d69b54ba3d1f80be24554af40895801fce900053b253b54a0",
     "tests/groq_contract_v134.php": "a18d7f55bad5aacb2ff06df2cfd25d5c215a48d9a2d4150e1c0fd29088a85290",
     "tests/groq_contract_hardening_v146.php": "297c9e994b672de2a44da19c1a64aef370b364851dc77b1b27989cff2b275f6e",
-    "src/Research/Advice.php": "bf78128fa4abd63fdfc4b6a5d6d04842e3c241413e82f6be2af784b4d3f8a042",
+    "src/Research/Advice.php": "54372093fb5478cc4c079ad882629799ba10cb7de23cc37c782e6c244a2fb78b",
     "src/Research/AdviceEvidence.php": "bf45bd04dcd5480cf7e7be6c41a06b22bc1ac19533ae60a13d27757f91d15d20",
     "src/Research/GoogleSerp.php": "809872abd380a911b24ccff7a22a505b88d3fd300e81fb091c48f8e58820a79f",
     "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
@@ -84,9 +84,9 @@
     "src/Research/MonthlyDemand.php": "2f45d73af02f771e195dd6d9d0f1fb145ea4c7eba48f5ada42840ef406228fca",
     "src/Research/Page.php": "6b4b65b47ab1c1e4e416b572b834ffd59698d861fd7421998c0247b17569f156",
     "src/Research/ProjectAudit.php": "5d066767ad15726610ab47d6eb324ffb537b3b64d80c1c24da68d68bd8687f1b",
-    "src/Research/Reports.php": "386ee4ebe54fa5b3d9dc88d775dad973d14e00e9e20ae71b9e8448a1cd4eed38",
-    "src/Research/Requests.php": "94d686d13490f234aee1fd5c0ad93e0fb30baf9e36349066ad4e66d2587b9c5f",
-    "src/Research/Sample.php": "b60d6d5e7a20cbb2be8e10244e33c18378eb1abb57847ebdffc8fdcc933a5a08",
+    "src/Research/Reports.php": "2b77d9b348d69c6523b86c92089322d70d97be397e0bf0d056623dc1452ddc62",
+    "src/Research/Requests.php": "d978f269fec5af6ad719bf9744d63456e335edca2f41f6724093c5f8ab39826e",
+    "src/Research/Sample.php": "0a46d5ea0f7cbaca5abd11343f842acda8114bdd1f03300a75cadddfdc7c3e39",
     "src/Research/SandboxFeed.php": "c1842e9d96964a451909cef72df3247852345be6b70f6934c3d045d057fd5e8f",
     "src/Research/SerpPanel.php": "931a42a5fd53022fdcc992cf00a6e5ee59dfed9be43a2447312597d01b85da3c",
     "src/Platform/DataForSeoConnection.php": "44a57c9ff3029552dd7a1ca7596724b6879b36089849ace1d48e903525e529b3",
@@ -95,12 +95,14 @@
     "config/research_services.json": "8f6a7bc59648a6a4a7016e2911f5ee69166623c65205a5394ac321963e82c131",
     "public/assets/js/project-audit.js": "90944f0b6f79392a02a48f1ee82408c9895149bedc42af1ac4e5c4befb8a6211",
     "tests/browser_audit_quality.cjs": "09d3f8eb12d7ce23ff71abbdd4b0c742aefa65449403ec47644f3c2d2c4c4bf8",
-    "tests/integration/research_csv.py": "793410c7841f33484adc058384235c2089c3fa08a335e03e6aec348a0412a021",
+    "tests/integration/research_csv.py": "f6412db9e6cf20945eae627b2a143d7ac22854909e7fe819128ad502d8e64f14",
     "public/assets/js/research.js": "c1ddda8f9aac13b01dbed29366af0194639b92ab8f87747847ac9435db27e77a",
     "public/assets/css/research.css": "562a7bc593d69a5c499452b0e648de66f0900379a3c1a316be9c08804b8a4b56",
     "public/assets/css/project-audit.css": "0c057847b54d5894539b0b3c8d5dbf2c0436ffdf71a0897f7af6f082d31b6464",
-    "tests/browser_local_research.cjs": "4990f4784fea934358ea94a345f8e566ba695a6f5e205a764fcd69d320552e54",
-    "src/Research/SerpFeatures.php": "c3d3dc643dc14261b858ce3b2aa2409c6b630c9f0a3783051480fc65483bc05c"
+    "tests/browser_local_research.cjs": "effba4b165febb0835f346e2adce3d2850064228702a73671026c89d9e468f57",
+    "src/Research/SerpFeatures.php": "c3d3dc643dc14261b858ce3b2aa2409c6b630c9f0a3783051480fc65483bc05c",
+    "src/Research/ContentSample.php": "0af6c59e1367fabd1c99b0bc58ea4073e5e77aea6e3dfba646fcb8c3ca288afa",
+    "tests/integration/customer_path.cjs": "03bafe9779c500362c68374e21af44edf98ef9eecdc3c1e5c13f18fbedf3886b"
   },
   "chat_scope": {
     "webkit": [
@@ -164,13 +166,16 @@
   },
   "local_search": {
     "services": [
+      71,
       73,
+      74,
       75,
       76,
       77,
       78,
       79,
-      80
+      80,
+      88
     ],
     "markets": [
       "Seattle",
@@ -178,10 +183,21 @@
     ],
     "scope": "Offline synthetic templates, no live listing claims",
     "browser_chromium": [
-      "PASS 44 overview, paid, maps, grid and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA ru",
-      "PASS 44 overview, paid, maps, grid and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA uk",
-      "PASS 44 overview, paid, maps, grid and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA en"
+      "PASS 44 to 46 TOP 100 and 50 search, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA ru",
+      "PASS 44 to 46 TOP 100 and 50 search, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA uk",
+      "PASS 44 to 46 TOP 100 and 50 search, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA en"
     ],
-    "csv": "Portland desktop AI overview coverage, advertiser counts, terms and ads, listing, grid centre, low review ratio and notes in all three locales"
+    "csv": "Portland desktop AI overview coverage, advertiser counts, terms and ads, listing, grid centre, low review ratio and notes in all three locales plus publication dates, checked link coverage, quote and tone parity",
+    "isolated_template_steps": [
+      "PASS transition 44-46, TOP 100, 67, 85, 90 chromium ru",
+      "PASS transition 44-46, TOP 100, 67, 85, 90 chromium ua",
+      "PASS transition 44-46, TOP 100, 67, 85, 90 chromium en",
+      "PASS transition 44-46, TOP 100, 67, 85, 90 webkit ru",
+      "PASS transition 44-46, TOP 100, 67, 85, 90 webkit ua",
+      "PASS transition 44-46, TOP 100, 67, 85, 90 webkit en",
+      "PASS transition 44-46, TOP 100, 67, 85, 90 firefox ru",
+      "PASS transition 44-46, TOP 100, 67, 85, 90 firefox ua",
+      "PASS transition 44-46, TOP 100, 67, 85, 90 firefox en"
+    ]
   }
 }

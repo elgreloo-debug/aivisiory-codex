@@ -61,13 +61,18 @@ final class Sample {
             [[0,6,2,'Mobile repair booking'],[0,8,1,'Repair estimates'],[1,6,1,'Portland repair today']],
         ],
     ];
+    // Source, keyword index, quote, day, link count, direct target (false = absent, null = unchecked).
     public const ARTICLES=[
-        ['cycle.example/news','city','Velo offers excellent city bikes',28,31,true],
-        ['citymag.example/test','city','Velo delivery was slow',23,18,false],
-        ['commute.example/top','city','Best bikes for commuters',21,43,false],
-        ['workshop.example/forum','repair','Velo repair centre opens',25,9,true],
-        ['ride.example/review','safety','Good helmets from Velo',27,24,true],
-        ['cycling.example/flat','repair','Quick flat tire fixes',18,17,false],
+        ['cycle.example/news',0,'Velo offers excellent city bikes',28,31,'/city'],
+        ['citymag.example/test',0,'Velo delivery was slow',23,18,false],
+        ['commute.example/top',1,'Best bikes for commuters',21,43,false],
+        ['commute.example/size',2,'City bike size guide',20,0,null],
+        ['ride.example/review',3,'Good helmets from Velo',27,24,'/helmets'],
+        ['ride.example/fit',4,'How to fit a helmet',22,null,null],
+        ['ride.example/sports',5,'Bike and skate helmets compared',20,12,false],
+        ['workshop.example/forum',6,'Velo repair centre opens',25,9,'/repair'],
+        ['cycling.example/flat',7,'Quick flat tire fixes',18,17,false],
+        ['cycling.example/cost',8,'VELO repairs were good but slow',19,5,null],
     ];
 
     public static function envelope(array $task,array $result):array {

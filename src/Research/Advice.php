@@ -60,11 +60,9 @@ final class Advice {
                 break;
             case 88:
                 $head=['URL','Текст|Текст|Text','Тон|Тон|Tone'];
-                foreach(Sample::ARTICLES as [$url,,$text]){
-                    if(!str_contains($text,'Velo'))continue;
-                    $rows[]=[$url,$text,preg_match('/slow|bad/i',$text)?'−':(preg_match('/excellent|good/i',$text)?'+':'?')];
-                }
-                $note=$t('Словарная оценка. Проверьте контекст.|Словникова оцінка. Перевірте контекст.|Lexicon estimate. Review context.');
+                [, $mentions]=$s->report(74);
+                foreach($mentions as [, $url,$text])$rows[]=[$url,$text,ContentSample::tone($text)];
+                $note=$t('Словарная оценка. Знак ? означает, что нужно проверить контекст.|Словникова оцінка. Знак ? означає, що потрібно перевірити контекст.|Lexicon estimate. Review the context of quotes marked ?.');
                 break;
             case 90:
                 // Use the exact comparison behind the selected query, including ranks outside the top ten.

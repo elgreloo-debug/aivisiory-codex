@@ -167,6 +167,20 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                     if n==44:
                         assert any(r[1]=='Portland' for r in rows)
                         assert not any(r[1]=='Seattle' for r in rows)
+                    if n in (71,74,88):
+                        articles=data['rows'][1:]
+                        if n==71:
+                            assert len(articles)==2 and articles[0][0]=='2026-11-28'
+                            assert articles[0][3]=='31'
+                        if n==74:
+                            assert data['rows'][0][-1]=='→ large.example'
+                            assert [row[3] for row in articles]==['✓','✓','✓','×','—']
+                            note=page.locator('#report-results > p').first.text_content()
+                            assert '3/4' in note and '4/5' in note and any(r[0]==note for r in rows)
+                            mentions=[row[1:3] for row in articles]
+                        if n==88:
+                            assert [row[:2] for row in articles]==mentions
+                            assert [row[2] for row in articles]==['+','+','?','−','?']
                     if n in (73,75,76,77):
                         assert page.locator('select[name=market]').input_value()=='1'
                         assert page.locator('select[name=device]').input_value()=='0'

@@ -162,10 +162,19 @@ async function journey(browser,lang){
   await research.fill('#question','rank <img src=x>');
   await research.press('#question','Enter');
   assert.equal(await research.locator('#dialog img').count(),0);
-  assert.match(await research.locator('#dialog a').innerText(),/#4/);
+  assert.equal(await research.locator('#dialog b').innerText(),'rank <img src=x>');
+  assert.equal(await research.locator('#dialog a').count(),0);
+  const rankPrompt={ru:'Какая у нас позиция?',ua:'Яка позиція?',en:'What is our rank?'}[lang];
+  await research.fill('#question',rankPrompt);
+  await research.press('#question','Enter');
+  const source=research.locator('#dialog p').last().locator('a');
+  assert.match(await source.innerText(),/buy city bike · #4 ↗/);
+  const evidence=new URL(await source.getAttribute('href'),base);
+  assert.equal(evidence.searchParams.get('research'),'50');
+  assert.equal(evidence.hash,'#comparison-row-1');
   await research.fill('#question','???');
   await research.click('#ask');
-  assert.equal(await research.locator('#dialog p').count(),2);
+  assert.equal(await research.locator('#dialog p').count(),3);
   assert.equal(await research.locator('#dialog a').count(),1);
   if(engine==='chromium'&&lang==='ru'){
    for(let n=44;n<=92;n++)await visit(n);

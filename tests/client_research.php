@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__.'/../src/Research/Page.php';
 require_once __DIR__.'/../src/ServiceWorkbench/Catalog.php';
-use AIVisiory\Research\{Help,Menu,Page,Reports,Requests,Sample};
+use AIVisiory\Research\{ContentSample,Help,Menu,Page,Reports,Requests,Sample};
 use AIVisiory\ServiceWorkbench\Catalog;
 $n=0;
 function researchCheck(bool $ok,string $message):void {
@@ -140,4 +140,48 @@ foreach([['cost',0.5],['tasks_error',1],['status_code',40000],['tasks_count',2]]
 }
 $bad=$fixture([$ad]);$bad['tasks'][0]['result'][0]['items_count']=2;$reject($bad);
 $bad=$fixture([$ad]);$bad['_fixture']['live']=true;$reject($bad);
+
+foreach(['ru','uk','en'] as $lang){
+    $results=[];
+    foreach(Sample::TERMS as $i=>$term){
+        $view=new Reports('velo.example',0,0,$i,0,20,$lang);
+        $plan=Requests::plan($view,71,$catalog)[0];
+        researchCheck($plan['body'][0]['keyword']===$term[0]&&!$plan['network_called'],'publication task');
+        [, $articles,$note]=$view->report(71);
+        researchCheck($articles&&str_starts_with($note,$term[0]),'publication selection');
+        $results[]=implode(',',array_column($articles,1));
+        if($i===2)researchCheck($articles[0][3]===0,'zero observed links');
+        if($i===4)researchCheck($articles[0][3]==='—','unmeasured links');
+    }
+    researchCheck(count(array_unique($results))===9,'distinct article queries');
+    [, $mentions,$note]=$view->report(74);
+    [, $tones]=$view->report(88);
+    researchCheck(str_contains($note,'3/4')&&str_contains($note,'4/5'),'link coverage');
+    researchCheck(array_column($mentions,3)===['✓','✓','✓','×','—'],'verified and unknown targets');
+    researchCheck(array_column($tones,2)===['+','+','?','−','?'],'ambiguous quotes');
+    foreach($mentions as $i=>$row)researchCheck(array_slice($row,1,2)===array_slice($tones[$i],0,2),'tone evidence');
+}
+foreach(['Velo is not good','Good but slow','Badminton goods','No bad reviews',"Wasn’t good",'Excellent?'] as $quote){
+    researchCheck(ContentSample::tone($quote)==='?','uncertain tone');
+}
+$task=ContentSample::task($view,74);
+$url='https://mag.example/news';
+$row=['url'=>$url,'domain'=>'mag.example','content_info'=>['snippet'=>'velo!']];
+$fixture=static fn($rows)=>Sample::envelope($task,[['items_count'=>count($rows),'items'=>$rows]]);
+$content=static fn($response,$targets)=>ContentSample::read($view,74,$response,[$url=>['targets'=>$targets]]);
+foreach([['https://VELO.example/page','✓'],['https://velo.example.evil.example/','×'],
+         ['https://fakevelo.example/','×'],['https://other.example/?q=velo.example','×']] as [$target,$mark]){
+    $result=$content($fixture([$row]),[$target]);
+    researchCheck($result[1][0][3]===$mark&&$result[1][0][0]==='—','exact host and unknown date');
+}
+researchCheck($content($fixture([['content_info'=>['snippet'=>'Velocity']]+$row]),[])[1]===[],'brand boundary');
+researchCheck($content($fixture([]),[])[1]===[],'no mentions');
+foreach([[$fixture([$row,$row]),[]],[$fixture([['domain'=>'wrong.example']+$row]),[]],
+         [$fixture([['content_info'=>['snippet'=>'Velo','date_published'=>'2026-02-30 00:00:00 +00:00']]+$row]),[]],
+         [$fixture([$row]),['https://user@velo.example/']],[$fixture([$row]),['javascript:void(0)']],
+         [$fixture([$row]),'not a list'],[['cost'=>1]+$fixture([$row]),[]],
+         [Sample::envelope(['keyword'=>'wrong']+$task,[['items'=>[]]]),[]]] as [$response,$targets]){
+    try{$content($response,$targets);researchCheck(false,'unsafe content accepted');}
+    catch(DomainException|UnexpectedValueException){researchCheck(true,'content rejected');}
+}
 echo "PASS $n checks, 49 demo services, 39 existing operations, 3 languages, zero live requests\n";

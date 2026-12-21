@@ -51,7 +51,7 @@ final class Requests {
                 $add('backlinks/backlinks/live',['target'=>$target,'limit'=>100,'mode'=>'as_is']);
             if($id===68)$add('backlinks/history/live',['target'=>$s->host]);
         }
-        if($id===71||$id===74)$add('content_analysis/search/live',['keyword'=>$id===71?$query:'Velo','limit'=>100]);
+        if($id===71||$id===74)$add('content_analysis/search/live',ContentSample::task($s,$id));
         if($id===78)$add('serp/google/maps/live/advanced',$location+['keyword'=>$terms[6]]);
         if($id===79){
             [$lat,$lon]=Sample::CENTRES[$s->market];

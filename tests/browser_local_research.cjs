@@ -5,7 +5,7 @@ const {execFileSync} = require('node:child_process');
 const {chromium} = require('playwright-core');
 const assets = new Set(['css/research.css', 'js/report-csv.js', 'js/research.js']);
 const render = String.raw`require 'src/Research/Page.php';
-AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[2], 'market'=>$argv[3], 'device'=>$argv[4]]);`;
+AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[2], 'market'=>$argv[3], 'device'=>$argv[4], 'depth'=>$argv[5]??'10']);`;
 
 (async () => {
   const browser = await chromium.launch({executablePath: process.env.CHROME_BIN});
@@ -18,18 +18,38 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
       const {origin, pathname} = new URL(route.request().url());
       if (origin !== 'https://velo.example') return route.abort();
       if (pathname === '/') return route.fulfill({contentType: 'text/html; charset=utf-8', body: html});
+      if (pathname === '/aivisiory/analysis-workspace') {
+        const params = new URL(route.request().url()).searchParams;
+        const args = ['lang','research','market','device','depth'].map(k=>params.get(k));
+        const body = execFileSync('php',['-d','allow_url_fopen=0','-r',render,...args], {encoding:'utf8'});
+        return route.fulfill({contentType:'text/html; charset=utf-8',body});
+      }
       const asset = pathname.replace(/^\/aivisiory\/assets\//, '');
       return assets.has(asset) ? route.fulfill({path: 'public/assets/'+asset}) : route.abort();
     });
     for (const lang of ['ru','uk','en']) {
-      for (const market of ['0','1']) for (const id of ['73','75','76','77','78','79','80'])
-      for (const device of Number(id)<78 ? ['0','1'] : ['0']) {
+      html = execFileSync('php',['-d','allow_url_fopen=0','-r',render,lang,'44','0','0'], {encoding:'utf8'});
+      await page.goto('https://velo.example/');
+      for (const [field,value] of [['research','46'],['depth','100']]) {
+        await page.selectOption('select[name='+field+']',value);
+        assert(await page.locator('#undo-filters').isVisible());
+        const [response]=await Promise.all([page.waitForNavigation(),page.locator('#report-filters button[type=submit]').click()]);
+        assert.equal(response.status(),200);
+        assert(await page.locator('#undo-filters').isHidden());
+        assert.equal(await page.locator('select[name='+field+']').inputValue(),value);
+      }
+      assert.equal(await page.locator('tbody tr').count(),100);
+      const contexts = ['71','74','88'].map(id=>[id,'0','0']);
+      for (const market of ['0','1']) for (const id of ['73','75','76','77','78','79','80']) {
+        for (const device of Number(id)<78 ? ['0','1'] : ['0']) contexts.push([id,market,device]);
+      }
+      for (const [id,market,device] of contexts) {
         html = execFileSync('php', ['-d','allow_url_fopen=0','-r',render,lang,id,market,device], {encoding:'utf8'});
         await page.goto('https://velo.example/');
         assert(await page.evaluate(()=>document.styleSheets.length>0 && typeof window.downloadReportCsv==='function'));
         await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
         assert.equal(await page.locator('[name=market]').inputValue(),market);
-        if (Number(id)<78) {
+        if (['73','75','76','77'].includes(id)) {
           assert.equal(await page.locator('select[name=device]').inputValue(),device);
           const note=await page.locator('#report-results > p').first().innerText();
           assert(note.includes(device==='1'?'mobile':'desktop') && note.includes(market==='1'?'Portland':'Seattle'));
@@ -52,7 +72,7 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
         }
       }
       assert.deepEqual(errors,[]);
-      console.log('PASS 44 overview, paid, maps, grid and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA',lang);
+      console.log('PASS 44 to 46 TOP 100 and 50 search, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA',lang);
     }
   } finally {
     await browser.close();

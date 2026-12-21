@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace AIVisiory\Research;
 require_once __DIR__.'/Sample.php';
 require_once __DIR__.'/SerpFeatures.php';
+require_once __DIR__.'/ContentSample.php';
 require_once __DIR__.'/MonthlyDemand.php';
 require_once __DIR__.'/Advice.php';
 
@@ -119,12 +120,7 @@ final class Reports {
                 $rows=MonthlyDemand::rows($a[$q]['trend']);
                 break;
             case 71:case 74:
-                $head=[$date,'URL','Материал|Матеріал|Article',$id===71?'Ссылки|Посилання|Links':'→ Velo'];
-                foreach(Sample::ARTICLES as [$url,$group,$text,$day,$links,$linked]){
-                    if($id===71?$group!==Sample::TERMS[$q][1]:!str_contains($text,'Velo'))continue;
-                    $rows[]=["$day.11",$url,$text,$id===71?$links:($linked?'✓':'×')];
-                }
-                break;
+                return ContentSample::report($this,$id);
             case 73:case 75:case 76:case 77:
                 $head=match($id){
                     73=>[$term,'AI Overview','Цитаты|Цитати|Citations'],
