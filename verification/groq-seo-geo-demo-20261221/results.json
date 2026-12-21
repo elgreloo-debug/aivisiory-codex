@@ -1,0 +1,58 @@
+{
+  "scope": "Two authorized live CLI calls with synthetic data, before adding a joint preflight. Each response passed the workbench import and rendering checks. No production worker or customer billing.",
+  "budget_micro_usd": 10000,
+  "requests": [
+    {
+      "task": "content",
+      "model": "openai/gpt-oss-120b",
+      "input": 451,
+      "output": 121,
+      "finding": "MISSING_TITLE",
+      "review": {
+        "status": "PASS",
+        "service": "content",
+        "language": "ru",
+        "scenario": "positive",
+        "input_sha256": "d014e9cccc1606a600dc6e13270d83bf00e08cd855d6bf5308d1be700968bf1e",
+        "response_sha256": "76146c3e2b2d8729406f4cbf73f51b2e9d646ef44b6bca293014244425edd56c",
+        "provider_request_id_sha256": "620bd5e0e085831924d20420fe37d2897ae4f5331c6d3cf22b159dec9595121c",
+        "recommendations": 1,
+        "source": "USER_IMPORTED_AI_OBSERVATIONS",
+        "html_checked": true,
+        "pdf_sha256": "f786847758faff31702bf5d40fe324b87befae494e4a81703181bd33ec0c6bcd",
+        "pdf_bytes": 412055,
+        "response_representation": "DECODED_PROVIDER_JSON_REENCODED",
+        "database_saved": false,
+        "source_verified": false,
+        "customer_charge_allowed": false,
+        "manual_pdf_acceptance": false
+      }
+    },
+    {
+      "task": "geo_readiness",
+      "model": "openai/gpt-oss-120b",
+      "input": 500,
+      "output": 163,
+      "finding": "ENTITY_CLARITY_REVIEW",
+      "review": {
+        "status": "PASS",
+        "service": "geo_readiness",
+        "language": "ru",
+        "scenario": "positive",
+        "input_sha256": "5526852f3b9b9f874dd392895690f6ff82dd0f06770ca4eb1c2c11692aaf3bb6",
+        "response_sha256": "8c09601b582c0da4a960dfb1fff7f924e5d7f79eda1a17296b0353738fd89883",
+        "provider_request_id_sha256": "60508e40ea38cc31b5272fe3b5297f1f903c5e68c012261a293f3cc6b6c0365d",
+        "recommendations": 1,
+        "source": "USER_IMPORTED_AI_OBSERVATIONS",
+        "html_checked": true,
+        "pdf_sha256": "fe4464112d587176bd4d1ad39ceafff0ed6234b2b03bad6f29aac12756d25bef",
+        "pdf_bytes": 413594,
+        "response_representation": "DECODED_PROVIDER_JSON_REENCODED",
+        "database_saved": false,
+        "source_verified": false,
+        "customer_charge_allowed": false,
+        "manual_pdf_acceptance": false
+      }
+    }
+  ]
+}

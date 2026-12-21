@@ -13,6 +13,18 @@ final class GroqTransport {
   ExternalIntegrationPolicy::assertApproved('groq');
   return self::send($template,$apiKey);
  }
+ /** CLI-only, one fixed synthetic example per task. No caller-supplied payload, URL or wallet. */
+ public static function operatorDemo(string $service):array {
+  static $sent=[];
+  if(PHP_SAPI!=='cli'||getenv('AIVISIORY_ENV')!=='test'
+   ||realpath($_SERVER['SCRIPT_FILENAME']??'')!==realpath(__DIR__.'/../../scripts/groq_seo_geo_demo.php')
+   ||($_SERVER['argv'][1]??null)!=='--authorized-pair'
+   ||getenv('AIVISIORY_GROQ_DEMO_BUDGET_MICRO_USD')!=='10000'
+   ||isset($sent[$service]))throw new \LogicException('DEMO_AUTHORIZATION_REQUIRED');
+  $template=\GroqSeoGeoDemo::template($service);
+  $sent[$service]=true;
+  return self::send($template,GroqRuntimeSecret::load());
+ }
  public static function assertAcceptanceContext(\PDO $db):void {
   if(getenv('GITHUB_ACTIONS')!=='true'||getenv('GITHUB_REPOSITORY')!=='elgreloo-debug/aivisiory-codex'||getenv('AIVISIORY_GROQ_ACCEPTANCE_REQUESTS')!=='AUTHORIZED'||getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES'||$db->getAttribute(\PDO::ATTR_DRIVER_NAME)!=='mysql'||$db->query('SELECT DATABASE()')->fetchColumn()!=='aivisiory_integration_test')throw new \LogicException('GROQ_ACTIONS_ACCEPTANCE_REQUIRED');
  }
