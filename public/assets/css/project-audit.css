@@ -28,3 +28,10 @@
 #project-audit [data-issue]{margin:.75rem 0;overflow-wrap:anywhere}
 #project-audit [data-issue] summary{box-sizing:border-box;min-height:44px;padding:.75rem;background:white;color:#392176;cursor:pointer}
 #project-audit [data-issue] summary:focus-visible{outline:3px solid #5934b4;outline-offset:2px}
+/* Do not display the loaded project's reports under an unconfirmed domain. */
+main[data-project-pending] > #seo-menu,
+main[data-project-pending] > #seo-menu ~ *,
+main[data-project-pending] > header nav,
+#project-switch-cancel[hidden]{display:none!important}
+#project-switch-status:empty{margin:0}
+#project-switch-status,#project-switch-cancel{max-width:100%;overflow-wrap:anywhere;white-space:normal}

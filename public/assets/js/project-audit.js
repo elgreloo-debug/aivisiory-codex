@@ -5,6 +5,40 @@
   if(!root)return;
   const lang=document.documentElement.lang;
   const t=(ru,uk,en)=>({ru,uk,en})[lang];
+  // The selector is a GET form. Until submit the server context still belongs to the loaded project.
+  const selector=$('project-selector');
+  const main=root.closest('main');
+  if(main && selector?.form && selector.closest('main')===main){
+    const form=selector.form;
+    const notice=document.createElement('p');
+    notice.id='project-switch-status';
+    notice.setAttribute('role','status');
+    const cancel=document.createElement('button');
+    cancel.id='project-switch-cancel';
+    cancel.type='button';
+    cancel.textContent=t('Вернуться к ','Повернутися до ','Return to ')+root.dataset.host;
+    form.after(notice,cancel);
+    const syncProject=()=>{
+      const pending=selector.value!==root.dataset.project;
+      main.toggleAttribute('data-project-pending',pending);
+      cancel.hidden=!pending;
+      const target=selector.selectedOptions[0]?.textContent||'';
+      const message=pending?t(
+        'Чтобы открыть '+target+', подтвердите выбор. До перехода можно вернуться к текущему проекту без потери черновика.',
+        'Щоб відкрити '+target+', підтвердьте вибір. До переходу можна повернутися до поточного проєкту без втрати чернетки.',
+        'Confirm to open '+target+'. You can return to the current project before switching without losing your draft.'):'';
+      if(notice.textContent!==message)notice.textContent=message;
+    };
+    cancel.addEventListener('click',()=>{
+      selector.value=root.dataset.project;
+      syncProject();
+      selector.focus();
+    });
+    selector.addEventListener('change',syncProject);
+    selector.addEventListener('input',syncProject);
+    window.addEventListener('pageshow',syncProject);
+    syncProject();
+  }
   const content=$('audit-content');
   const sample={
     demo:true,domain:root.dataset.host,project:root.dataset.project,date:'2026-11-28',

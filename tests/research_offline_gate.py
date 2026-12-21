@@ -31,6 +31,8 @@ def verify(review):
                      "public/assets/js/research.js", "public/assets/css/research.css",
                      "public/assets/css/project-audit.css", "src/Platform/DataForSeoAdapter.php",
                      "src/AI/GroqIntegrationContract.php"])
+    required.update(["tests/integration/project_switch.py", "tests/integration/history_links.php",
+                     "tests/integration/customer_routes.py", "public/analysis_workspace.php", "public/project_route.php"])
     check(required <= sources.keys(), f"Missing inputs: {sorted(required - sources.keys())}")
     for file, digest in sources.items():
         path = (ROOT / file).resolve()
@@ -43,6 +45,16 @@ def verify(review):
         check(len(rows) == 3 and all(row.startswith("PASS 49 services, 140 views, 320/1280 px")
                                      and row.endswith(" " + lang)
                                      for row, lang in zip(rows, ("ru", "uk", "en"))), engine)
+        switch = review["project_switch"][engine]
+        expected = [f"PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal {engine} {lang}"
+                    for lang in ("ru", "ua", "en")]
+        check(switch == expected + [f"PASS revoked project blocked, second project available {engine}"],
+              f"Project selection or membership check missing: {engine}")
+    for mode in ("routes", "routes-on"):
+        check(review["project_switch"][mode] == [
+            f"PASS {lang} 29 customer routes, guest denial, accessibility and private report links"
+            for lang in ("en", "ru", "ua")
+        ], f"Missing customer routes: {mode}")
     for label in ("Chromium", "Firefox", "WebKit"):
         for key, prefix in (("browser", "PASS project audit GA4 attribution, guidance"),
                             ("audit_template", "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA")):

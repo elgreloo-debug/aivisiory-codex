@@ -93,12 +93,12 @@
     "src/Platform/DataForSeoAdapter.php": "269538d3e874e8b4ba3d494abdca107a4decea0f626a6112f8bd12f5b5cab456",
     "src/AI/GroqIntegrationContract.php": "8a560a278bd0df8f37e8292ca266cb121bdf2e8582a492432b9fd777a5a0ab00",
     "config/research_services.json": "8f6a7bc59648a6a4a7016e2911f5ee69166623c65205a5394ac321963e82c131",
-    "public/assets/js/project-audit.js": "18ad427288a8e7085459f94da6096ec2c46d78954f4337d1b7609ade231be2cc",
+    "public/assets/js/project-audit.js": "544f36a2502402d3113b955da69065062d321889116cdcf10ddfc95997644fe0",
     "tests/browser_audit_quality.cjs": "6ca5a4a8894b7244d51f7f9e0732974b8adbbd6c409b1f5a8506a8d6e0d231f2",
     "tests/integration/research_csv.py": "870d46cd655bf3528e7b96fa78f255d78635349d348e0f2836a89eb49635c294",
     "public/assets/js/research.js": "e4d955b9c28379fd1f35f8474174ea304c0ce24fc5e54704aacc4ae7bcba3c69",
     "public/assets/css/research.css": "562a7bc593d69a5c499452b0e648de66f0900379a3c1a316be9c08804b8a4b56",
-    "public/assets/css/project-audit.css": "0c057847b54d5894539b0b3c8d5dbf2c0436ffdf71a0897f7af6f082d31b6464",
+    "public/assets/css/project-audit.css": "52a94a19ad71b9bd9fe3d0d0b62a45f43a6d8959dbf621bf6075d59c61711e56",
     "tests/browser_local_research.cjs": "ec0f1f8709e0446273087b6a4af118368081e65e23d3365e42bb38c606916fd2",
     "src/Research/SerpFeatures.php": "c3d3dc643dc14261b858ce3b2aa2409c6b630c9f0a3783051480fc65483bc05c",
     "src/Research/ContentSample.php": "0af6c59e1367fabd1c99b0bc58ea4073e5e77aea6e3dfba646fcb8c3ca288afa",
@@ -107,7 +107,12 @@
     "tests/browser_project_audit.cjs": "63e9f3f2c66d6c9e2df765b4c7ce0c83715375d6d8b7c742127d59f3a68816bc",
     "public/assets/css/analysis-workspace.css": "adaaa7ff1d5ec347734626017c02fe5c33bf5ead0715a55dc179b5fd70e9d3c6",
     "public/assets/css/approved-workspace-v813.css": "e77b0c0eeec651a75bd5faff0b92489d0f35a1dc7fa2f94ea3a63f607b95917a",
-    "src/ServiceWorkbench/AttributedCount.php": "8d541caea5609675d09ed77fff7e55fb68b3f9f8130eacd05c2655d0076f6bd4"
+    "src/ServiceWorkbench/AttributedCount.php": "8d541caea5609675d09ed77fff7e55fb68b3f9f8130eacd05c2655d0076f6bd4",
+    "tests/integration/project_switch.py": "11518b7757a53bda15be8639b0df3fef96afad53df5c26df18399f260f714b6e",
+    "tests/integration/history_links.php": "5966a5bd7f695dd98ad4a6b6a411bc15b4e4eea2f2d5f32563d7a022b0242461",
+    "tests/integration/customer_routes.py": "513937a4490157ce87185dc0e1f7776a8b1a937ee0450d91285e09d9f5d00049",
+    "public/analysis_workspace.php": "9e515834824de3435eea165dff3e875ad22cbc0d899b9eb3e7a928991516e251",
+    "public/project_route.php": "1f82ef6b109da36c58d315a6ac43fd55a235a62b9700b3be642beb83bae0b2c1"
   },
   "chat_scope": {
     "webkit": [
@@ -279,6 +284,36 @@
       "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA firefox ru",
       "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA firefox uk",
       "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA firefox en"
+    ]
+  },
+  "project_switch": {
+    "chromium": [
+      "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal chromium ru",
+      "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal chromium ua",
+      "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal chromium en",
+      "PASS revoked project blocked, second project available chromium"
+    ],
+    "webkit": [
+      "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal webkit ru",
+      "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal webkit ua",
+      "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal webkit en",
+      "PASS revoked project blocked, second project available webkit"
+    ],
+    "firefox": [
+      "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal firefox ru",
+      "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal firefox ua",
+      "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal firefox en",
+      "PASS revoked project blocked, second project available firefox"
+    ],
+    "routes": [
+      "PASS en 29 customer routes, guest denial, accessibility and private report links",
+      "PASS ru 29 customer routes, guest denial, accessibility and private report links",
+      "PASS ua 29 customer routes, guest denial, accessibility and private report links"
+    ],
+    "routes-on": [
+      "PASS en 29 customer routes, guest denial, accessibility and private report links",
+      "PASS ru 29 customer routes, guest denial, accessibility and private report links",
+      "PASS ua 29 customer routes, guest denial, accessibility and private report links"
     ]
   }
 }
