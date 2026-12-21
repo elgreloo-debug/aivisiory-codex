@@ -1,0 +1,76 @@
+{
+    "target": "2284e34ed0f54d9d95fce1aaf840c81638230283",
+    "affected": {
+        "factor": 3,
+        "service": 0,
+        "gates": 12
+    },
+    "changed_sources": {
+        "src/Dashboard/DashboardView.php": 3
+    },
+    "objects_by_source": {
+        "src/Dashboard/DashboardView.php": [
+            "factor/A08",
+            "factor/A09",
+            "factor/A26"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex · техническая проверка на синтетических данных без ручной приёмки",
+    "jobs": {
+        "verification/p0-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A08": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A09": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A26": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/dashboard-metrics.yml": 50869296873,
+                ".github/workflows/decline-pdf.yml": 50869376515
+            },
+            "results": {
+                "positive": "php tests/response_chain.php подтвердил 12 цепочек и четыре одиночных ответа для A08, A09 и A26. Расчёты не изменены.",
+                "negative": "Шесть некорректных снимков проверены. Личная сводка не видна другому клиенту, при смене ресурса или восстановлении трафика.",
+                "integration": "Проверены шесть отчётов EN/RU/UA в HTML и PDF. На общей панели для двух проектов проверены предупреждение о неполных данных, 24 → 0 и переход к GSC выбранного проекта. Ручная проверка iPhone и PDF/UA не выполнялась."
+            },
+            "sources": []
+        },
+        "verification/p0-20261218/review.json": {
+            "coverage": {
+                "factor/A08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A26": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/dashboard-metrics.yml": 50869296873,
+                ".github/workflows/decline-pdf.yml": 50869376515
+            },
+            "results": {
+                "positive": "php tests/response_chain.php подтвердил 12 цепочек и четыре одиночных ответа для A08, A09 и A26. Расчёты не изменены.",
+                "negative": "Шесть некорректных снимков проверены. Личная сводка не видна другому клиенту, при смене ресурса или восстановлении трафика.",
+                "integration": "Проверены шесть отчётов EN/RU/UA в HTML и PDF. На общей панели для двух проектов проверены предупреждение о неполных данных, 24 → 0 и переход к GSC выбранного проекта. Ручная проверка iPhone и PDF/UA не выполнялась."
+            },
+            "sources": []
+        }
+    }
+}
