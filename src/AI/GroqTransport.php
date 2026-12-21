@@ -10,7 +10,7 @@ final class GroqTransport {
   GroqIntegrationContract::inspectRequest($template);
   if(!$financiallyAuthorized)throw new \LogicException('GROQ_FINANCIAL_AUTHORIZATION_REQUIRED');
   if(!preg_match('/^gsk_[A-Za-z0-9_-]{20,160}$/D',$apiKey))throw new \InvalidArgumentException('INVALID_API_KEY_FORMAT');
-  ExternalIntegrationPolicy::assertApproved('groq');
+  ExternalIntegrationPolicy::assertApproved('groq_jobs');
   return self::send($template,$apiKey);
  }
  /** CLI-only, one fixed synthetic example per task. No caller-supplied payload, URL or wallet. */

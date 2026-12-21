@@ -8,7 +8,7 @@ require_once __DIR__.'/../Http/BoundedResponse.php';
 final class GoogleOAuth {
  public static function base64url(string $bytes):string{return rtrim(strtr(base64_encode($bytes),'+/','-_'),'=');}
  public static function request(string $url,?array $form=null,?string $token=null):array {
-  \AIVisiory\Integration\ExternalIntegrationPolicy::assertApproved('google');
+  \AIVisiory\Integration\ExternalIntegrationPolicy::assertApproved('google_signin');
   if(!($url==='https://oauth2.googleapis.com/token' && ($form['grant_type']??null)==='authorization_code' && $token===null)
      && !($url==='https://www.googleapis.com/oauth2/v3/userinfo' && $form===null && $token!==null))
       throw new \RuntimeException('GOOGLE_ENDPOINT_INVALID');

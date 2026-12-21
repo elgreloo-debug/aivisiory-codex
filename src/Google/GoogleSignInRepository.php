@@ -13,7 +13,8 @@ final class GoogleSignInRepository {
     // Do not silently attach Google identity to an existing password account by email.
     $q=$db->prepare('SELECT id FROM users WHERE email=:email LIMIT 1');$q->execute(['email'=>$email]);if($q->fetchColumn())throw new \RuntimeException('EXISTING_EMAIL_LINK_REQUIRED');
     $q=$db->prepare('INSERT INTO tenants(name) VALUES (:name)');$q->execute(['name'=>'Personal workspace']);$tenant=(int)$db->lastInsertId();
-    $q=$db->prepare('INSERT INTO users(email,password_hash) VALUES (:email,NULL)');$q->execute(['email'=>$email]);$user=(int)$db->lastInsertId();
+    $q=$db->prepare('INSERT INTO users(email,password_hash,email_verified_at,email_verification_required) VALUES (:email,NULL,UTC_TIMESTAMP(),0)');$q->execute(['email'=>$email]);$user=(int)$db->lastInsertId();
+    $db->prepare("INSERT INTO wallet_accounts(user_id,currency,available_cents) VALUES(?,'USD',0)")->execute([$user]);
     $q=$db->prepare('INSERT INTO tenant_memberships(tenant_id,user_id,role) VALUES (:t,:u,:r)');$q->execute(['t'=>$tenant,'u'=>$user,'r'=>'owner']);
     $q=$db->prepare('INSERT INTO google_login_identities(google_sub,user_id) VALUES (:sub,:u)');$q->execute(['sub'=>$sub,'u'=>$user]);$type='registered';
    }

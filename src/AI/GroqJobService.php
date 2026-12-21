@@ -14,7 +14,7 @@ final class GroqJobService {
  private function enabled():void {
   if($this->testMode)return;
   if(getenv('AIVISIORY_GROQ_PRODUCTION_DISPATCH')!=='ENABLED'||getenv('AIVISIORY_GROQ_CUSTOMER_BILLING')!=='ENABLED')throw new \LogicException('GROQ_PRODUCTION_DISABLED');
-  \AIVisiory\Integration\ExternalIntegrationPolicy::assertApproved('groq');
+  \AIVisiory\Integration\ExternalIntegrationPolicy::assertApproved('groq_jobs');
  }
  private function transaction(callable $fn):array {
   if($this->db->inTransaction())throw new \LogicException('NESTED_GROQ_TRANSACTION');$this->db->beginTransaction();

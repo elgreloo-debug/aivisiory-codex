@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Real local account lifecycle against migrated disposable MySQL/MariaDB. No SMTP/API calls."""
+"""Real local account lifecycle against migrated disposable MySQL/MariaDB. Loopback SMTP only, no external APIs."""
 import contextlib,hashlib,http.cookiejar,json,os,pathlib,re,socket,subprocess,tempfile,time,urllib.request,urllib.parse,urllib.error
+from local_mail_capture import deliver
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 if os.getenv('AIVISIORY_DISPOSABLE_DB')!='YES' or not re.search(r'(?:^|;)dbname=aivisiory_integration_test(?:;|$)',os.getenv('AIVISIORY_DSN','')[6:]):
  print('SKIP: exact disposable database required');raise SystemExit(77)
@@ -19,6 +20,9 @@ a=client();b=client();sock=socket.socket();sock.bind(('127.0.0.1',0));port=sock.
 os.environ.update(AIVISIORY_RATE_SECRET=os.urandom(32).hex(),AIVISIORY_ENV='test',AIVISIORY_PUBLIC_URL=base+'/aivisiory',AIVISIORY_MAIL_ENCRYPTION_KEY=os.urandom(32).hex(),AIVISIORY_ALLOW_LOCAL_MAIL='YES')
 tag=os.urandom(8).hex();email=tag+'@example.invalid';email2='second-'+email;password='Initial-password-'+os.urandom(8).hex();newpass='Changed-password-'+os.urandom(8).hex();created=[]
 private=tempfile.TemporaryDirectory(prefix='aiv-mail-v269-');serverlog=tempfile.TemporaryFile(mode='w+')
+# Examine the redirect locally. NoRedirect prevents contact with the identity provider.
+os.environ.update(AIVISIORY_GOOGLE_SIGNIN_APPROVED='YES',AIVISIORY_GOOGLE_CLIENT_ID='offline.apps.googleusercontent.com',
+ AIVISIORY_GOOGLE_CLIENT_SECRET='synthetic',AIVISIORY_GOOGLE_LOGIN_REDIRECT_URI='https://app.example.test/aivisiory/oauth/google/login-callback')
 server=subprocess.Popen(['php','-d','session.save_path='+private.name,'-d','log_errors=1','-S',f'127.0.0.1:{port}','-t',str(ROOT/'public'),str(ROOT/'scripts/dev_router.php')],cwd=ROOT,stdout=serverlog,stderr=serverlog)
 def request(c,path,data=None,method=None):
  body=urllib.parse.urlencode(data).encode() if data is not None else None
@@ -31,17 +35,29 @@ def form(c,path,data):
  return request(c,path,{'csrf':csrf,**data})
 def user(address=email):
  return php('$q=$db->prepare("SELECT id,email_verification_required,email_verified_at,credentials_version,password_hash FROM users WHERE email=?");$q->execute(['+json.dumps(address)+']);echo json_encode($q->fetch());')
+received={}
 def export_links():
  p=subprocess.run(['php','scripts/mail_outbox.php','--export-local',private.name],cwd=ROOT,text=True,capture_output=True)
  assert p.returncode==0,p.stderr
  links=[]
  for file in sorted(pathlib.Path(private.name).glob('mail-*.json'),key=lambda x:int(x.stem.split('-')[1])):
-  message=json.loads(file.read_text());url=re.search(r'https?://\S+',message['text']).group(0);links.append((message['to'],urllib.parse.urlsplit(url).path.replace('/aivisiory','',1)+'?'+urllib.parse.urlsplit(url).query))
+  message=json.loads(file.read_text())
+  if file not in received:
+   received[file]=deliver(message)
+  url=re.search(r'https?://\S+',received[file]).group(0);links.append((message['to'],urllib.parse.urlsplit(url).path.replace('/aivisiory','',1)+'?'+urllib.parse.urlsplit(url).query))
  return links
 try:
  for _ in range(50):
   try:socket.create_connection(('127.0.0.1',port),.2).close();break
   except OSError:time.sleep(.1)
+ status,login,_=request(a,'/login')
+ csrf=re.search(r'name="csrf" value="([a-f0-9]+)"',login).group(1)
+ status,_,headers=request(a,'/google-login-start',{'csrf':csrf})
+ destination=urllib.parse.urlsplit(headers.get('Location',''))
+ params=urllib.parse.parse_qs(destination.query)
+ check('login only, separate from analytics grants',status==303 and destination.netloc=='accounts.google.com' and params['scope']==['openid email'] and params['prompt']==['select_account'] and params['code_challenge_method']==['S256'])
+ status,_,_=request(a,'/oauth/google/login-callback?error=access_denied&state='+params['state'][0])
+ check('consent denial blocked',status==403)
  for lang in ['en','ru','ua']:
   for route in ['/login','/register','/forgot-password','/resend-verification','/verify-email','/reset-password']:
    status,body,headers=request(a,route+'?lang='+lang);check('localized '+route+' '+lang,status==200 and '<html lang="'+('uk' if lang=='ua' else lang)+'"' in body and 'Warning' not in body)
@@ -98,7 +114,7 @@ finally:
  server.terminate();server.wait(timeout=5);serverlog.seek(0);log=serverlog.read();serverlog.close();private.cleanup()
  for uid,address in created:
   php('$u='+str(uid)+';$db->beginTransaction();$q=$db->prepare("SELECT tenant_id FROM tenant_memberships WHERE user_id=?");$q->execute([$u]);$tenants=$q->fetchAll(PDO::FETCH_COLUMN);foreach(["account_mail_outbox","account_tokens","wallet_accounts","tenant_memberships"] as $t)$db->prepare("DELETE FROM $t WHERE user_id=?")->execute([$u]);$db->prepare("DELETE FROM users WHERE id=?")->execute([$u]);foreach($tenants as $t)$db->prepare("DELETE FROM tenants WHERE id=?")->execute([$t]);$db->commit();echo "null";')
- out=ROOT/os.getenv('AIVISIORY_AUDIT_DIR','audit/v269');out.mkdir(parents=True,exist_ok=True);(out/'account_http.json').write_text(json.dumps({'scope':'real PHP + DB + encrypted mail queue + private local export; no SMTP/browser/external APIs','cases':rows},indent=2)+'\n')
+ out=ROOT/os.getenv('AIVISIORY_AUDIT_DIR','audit/v269');out.mkdir(parents=True,exist_ok=True);(out/'account_http.json').write_text(json.dumps({'scope':'real PHP + DB + encrypted mail queue + private local export; loopback SMTP, no external APIs','cases':rows},indent=2)+'\n')
  if 'PHP Warning' in log or 'PHP Fatal' in log:
   # Do not expose token URLs, mail payloads, passwords or cookies in CI.
   locations=set(re.findall(r'PHP (?:Warning|Fatal).*? in (?:.*/)?([A-Za-z0-9_.-]+) on line ([0-9]+)',log))

@@ -20,6 +20,9 @@ foreach (['DATAFORSEO_CREDENTIALS_FILE','DATAFORSEO_APPROVED_SHA256','AIVISIORY_
     $probe([$flag=>bin2hex(random_bytes(32))],strtolower($flag).'_absent');
 }
 foreach(['DISPOSABLE_DB','GROQ_TEST_MODE','LARGE_DATASET_ENABLED'] as $flag)$probe(['AIVISIORY_'.$flag=>'YES'],strtolower($flag).'_disabled');
+$probe(['AIVISIORY_GOOGLE_SIGNIN_APPROVED'=>'YES'],'google_signin_configuration');
+$probe(['AIVISIORY_GROQ_PRODUCTION_DISPATCH'=>'ENABLED'],'groq_jobs_authorization');
+$probe(['AIVISIORY_GROQ_DEMO_BUDGET_MICRO_USD'=>'10000'],'groq_demo_disabled');
 $probe(['AIVISIORY_ALLOW_LOCAL_MAIL'=>'YES'],'local_mail_export_disabled');
 $probe(['AIVISIORY_PUBLIC_URL'=>'http://example.org/aivisiory'],'https_public_url');
 $probe(['AIVISIORY_RATE_SECRET'=>''],'rate_secret');

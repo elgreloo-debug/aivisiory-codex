@@ -2,7 +2,8 @@
 import concurrent.futures,json,os,pathlib,subprocess,time
 if not __debug__:raise RuntimeError('ASSERTIONS_REQUIRED')
 ROOT=pathlib.Path(__file__).resolve().parents[2]
-OUT=ROOT/'verification/metadata-bounded-load-2026-11-15/results.json'
+OUT=ROOT/os.getenv('AIVISIORY_LOAD_OUT','verification/metadata-bounded-load-2026-11-15/results.json')
+if not OUT.resolve().is_relative_to((ROOT/'verification').resolve()) or OUT.is_symlink():raise RuntimeError('PRIVATE_OUTPUT_REQUIRED')
 HELPER=['php','tests/support/MetadataLoadFixture20261115.php']
 if os.getenv('AIVISIORY_DISPOSABLE_DB')!='YES':raise SystemExit(77)
 if OUT.exists():raise RuntimeError('NEW_PROOF_REQUIRED')

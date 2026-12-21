@@ -269,6 +269,9 @@ if __name__ == '__main__':
                 env = environment(sock)
                 env['AIVISIORY_AUDIT_DIR'] = directory
                 sp.run(['python3', 'tests/integration/account_http_v269.py'], env=env, check=True, timeout=120)
+                for case in ('provider_activation', 'service_render_matrix', 'integration/google_signup_wallet',
+                             'integration/groq_job_core_20261111', 'integration/groq_pilot_queue_20261113'):
+                    sp.run(['php', 'tests/' + case + '.php'], env=env, check=True, timeout=120)
                 # Use an empty private staging area. Never use application upload paths.
                 stage = Path(directory) / 'imports'
                 stage.mkdir(mode=0o700)

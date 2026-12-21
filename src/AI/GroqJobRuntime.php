@@ -8,5 +8,5 @@ final class GroqJobRuntime {
   $client=getenv('AIVISIORY_GROQ_CLIENT_PRICES_FILE')?:__DIR__.'/../../.local/groq/client-prices.json';$provider=getenv('AIVISIORY_GROQ_PROVIDER_PRICES_FILE')?:__DIR__.'/../../.local/groq/provider-prices.json';
   return new GroqJobService($db,$client,$provider,hash_hmac('sha256','groq-quote-consent-v1',$secret,true),getenv('AIVISIORY_GROQ_TEST_MODE')==='YES');
  }
- public static function visible():bool{return getenv('AIVISIORY_GROQ_TEST_MODE')==='YES'||getenv('AIVISIORY_GROQ_PRODUCTION_DISPATCH')==='ENABLED'&&getenv('AIVISIORY_GROQ_CUSTOMER_BILLING')==='ENABLED';}
+ public static function visible():bool{return getenv('AIVISIORY_GROQ_TEST_MODE')==='YES'||\AIVisiory\Integration\ExternalIntegrationPolicy::approved('groq_jobs');}
 }
