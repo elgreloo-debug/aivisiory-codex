@@ -44,6 +44,7 @@ jobs:
           php scripts/review_payload_fields.php
           php tests/integration/payload_field_review.php
           php tests/integration/account_personal_rows.php
+          php tests/integration/account_closure_fields.php
           php -d zend.assertions=1 -d assert.exception=1 tests/ai_registry_review_store_v115.php
           php tests/integration/registry_closure.php
           python3 -B tests/integration/export_scope.py

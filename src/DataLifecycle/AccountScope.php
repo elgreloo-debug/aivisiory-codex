@@ -78,6 +78,27 @@ final class AccountScope
         return 'RETENTION_REVIEW_REQUIRED';
     }
 
+    /** A new field on an erased row could disappear even without a foreign key. */
+    private static function changedClosureFields(\PDO $db):array
+    {
+        $tables=['users',...self::ERASE,...self::KEEP['REVOKE_ACCESS']];
+        $expected=json_decode(file_get_contents(__DIR__.'/../../config/account_closure_fields.json'),true,8,JSON_THROW_ON_ERROR);
+        if (!is_array($expected)||array_diff($tables,array_keys($expected))||array_diff(array_keys($expected),$tables))
+            throw new \LogicException('INVALID_CLOSURE_CATALOG');
+        $names=implode(',',array_fill(0,count($tables),'?'));
+        $q=$db->prepare("SELECT TABLE_NAME,COLUMN_NAME,DATA_TYPE FROM information_schema.COLUMNS
+                         WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ($names)");
+        $q->execute($tables);
+        $changes=[];
+        foreach ($q->fetchAll(\PDO::FETCH_NUM) as [$table,$column,$type]) {
+            if (($expected[$table][$column]??null)!==$type) $changes[]="$table.$column";
+            unset($expected[$table][$column]);
+        }
+        foreach ($expected as $table=>$columns)
+            foreach ($columns as $column=>$type) $changes[]="$table.$column";
+        return $changes;
+    }
+
     /** Match both conventional user references and foreign keys with nonstandard names. */
     public static function unknown(\PDO $db):array
     {
@@ -108,6 +129,8 @@ final class AccountScope
                 && (isset($targets['platform_administrators']) || in_array($field,self::PLATFORM_ONLY,true))) continue;
             $unknown[]=$field;
         }
+        $unknown=array_values(array_unique([...$unknown,...self::changedClosureFields($db)]));
+        sort($unknown,SORT_STRING);
         return $unknown;
     }
 }
