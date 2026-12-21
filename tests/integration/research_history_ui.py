@@ -37,6 +37,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 for number in (50,73):
                     link=url+'&market=1&device=1&research='+str(number)
                     assert page.goto(link).ok
+                    assert 'DEMO' in page.inner_text('#report-context') and page.locator('#private-history').is_visible()
                     assert page.request.post(link,form={'csrf':'bad'}).status==403
                     page.locator('#private-history summary').first.click()
                     page.fill('#private-history [name=label]','Example '+lang)

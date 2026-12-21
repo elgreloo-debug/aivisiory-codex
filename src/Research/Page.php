@@ -64,7 +64,7 @@ final class Page {
 <a href="<?=$url($n)?>" <?=$id===$n?'aria-current="page"':''?>><small><?=$n?></small> <?=$e($ordered[$n])?></a>
 <?php endforeach?></details><?php endforeach?></nav></details></aside>
 <main id="research-main" tabindex="-1">
-<header id="report-context" data-date="2026-11-28" data-project="<?=$project?>"><b><?=$e($host)?></b><?php if($history===null):?><span>DEMO · 28.11.2026</span><?php endif?></header>
+<header id="report-context" data-date="2026-11-28" data-project="<?=$project?>"><b><?=$e($host)?></b><span><?=$history===null?'DEMO · 28.11.2026':$t('Личные данные и пример DEMO|Приватні дані та приклад DEMO|Private data and DEMO example')?></span></header>
 <h1><?=$e($title)?></h1>
 <?php if(in_array($id,[44,45,46,47,50,57,73],true)) SerpPanel::show($project,$host,$lang); ?>
 <?php if($history!==null)require __DIR__.'/HistoryView.php'; ?>

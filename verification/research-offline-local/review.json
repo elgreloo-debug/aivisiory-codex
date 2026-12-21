@@ -86,7 +86,7 @@
     "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
     "src/Research/Menu.php": "3dee8d3d73a42f1b29bd2b298ff4ef3f883dc2cede06e8f14fa5a935f1718e70",
     "src/Research/MonthlyDemand.php": "2f45d73af02f771e195dd6d9d0f1fb145ea4c7eba48f5ada42840ef406228fca",
-    "src/Research/Page.php": "335acc133f970ba0b669afeb2eb5e29e3af702700c19a7f83aff2934d99f8cd2",
+    "src/Research/Page.php": "0ea2bf440bea0c1a802556cb4b24ebaf980b527e705a469b2eb3c7cdda951740",
     "src/Research/ProjectAudit.php": "5d066767ad15726610ab47d6eb324ffb537b3b64d80c1c24da68d68bd8687f1b",
     "src/Research/Reports.php": "9a431eee3bd512835a62811a4a6dcce681f88ee1b61bbd3d8d1a01394d2eefef",
     "src/Research/Requests.php": "263b931ec3232a253a3d2a5cea732588732831b880a270ec39d2f9ede7082d66",
@@ -149,7 +149,7 @@
     "src/Research/ResearchImport.php": "6412ddcde83f1cf986206028c650d6a2132251519b5d0aad5c1177322827ea5c",
     "src/Research/HistoryView.php": "d5223881eb03e9ed1f627bf1554a9a7041d6be287410b1d7dc19df15b8258316",
     "tests/integration/research_history.php": "afa177de9c93871bffbc5193e87ef8ef42f2f2cf0f829211bf1977179772c392",
-    "tests/integration/research_history_ui.py": "69d68c8c6f79220c14789b1f947b65e42e83af8d1bfe49a4379728695a4ca8af",
+    "tests/integration/research_history_ui.py": "683c3cc74a8be020eb24740cb671002049bebda843057fa6f22a6b9f4bd7a1dd",
     "sql/066_research_history.sql": "a5b201b01844a6e84a03afd57191979260c1909f2466ce4eb1c74205b449cd1b",
     "scripts/research_geo.php": "aa9c2364a7dc4ce4ab036389795439d829f11ef1a9c6dc716195d17f047c0738"
   },
