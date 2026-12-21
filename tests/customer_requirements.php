@@ -31,3 +31,14 @@ $ids=array_column(json_decode(file_get_contents($root.'/config/factors.json'),tr
 preg_match_all('/\b[A-DF-Z]\d\d\b/',$spec,$named);
 if(count(array_unique($ids))!==349||count(array_unique($named[0]))!==31||array_diff($named[0],$ids))throw new RuntimeException('factor references');
 echo "PASS catalog references and links, 35 core, 4 nested, 49 labs, 69 requirements, 349 factors\n";
+$comparison=file_get_contents($root.'/docs/CLIENT_COMPETITORS_RU.md');
+$sections=preg_split('/^### /m',$comparison);
+$menu=Menu::groups('ru');
+if(count($sections)!==count($menu)+1)throw new RuntimeException('comparison sections');
+foreach($menu as $index=>[$title,$keys,$reports]){
+    $section=$sections[$index+1];
+    if(!str_starts_with($section,$title.' · '))throw new RuntimeException($title);
+    preg_match_all('/^- `([^`]+)` — /m',$section,$entries);
+    sameSet($entries[1],[...$keys,...array_map(fn($id)=>'#'.$id,$reports)],$title);
+}
+echo "PASS comparative specification covers all nine menu groups\n";

@@ -4,6 +4,7 @@ require_once __DIR__.'/../src/Navigation/Breadcrumbs.php';
 require_once __DIR__.'/../src/Security.php';
 require_once __DIR__.'/../src/SessionGuard.php';
 require_once __DIR__.'/../src/Db.php';
+require_once __DIR__.'/../src/Google/GoogleSignIn.php';
 
 use AIVisiory\Navigation\Breadcrumbs;
 use AIVisiory\Security\Security;
@@ -49,6 +50,7 @@ try {
     $account = $q->fetch(PDO::FETCH_ASSOC);
     if (!$account) throw new RuntimeException('FORBIDDEN');
     $csrf = Security::csrfToken();
+    $canLink = \AIVisiory\Google\GoogleSignIn::available();
 } catch (Throwable $e) {
     http_response_code(401);
     exit($lang === 'en' ? 'Sign in required' : ($lang === 'uk' ? 'Потрібен вхід' : 'Требуется вход'));
@@ -59,7 +61,14 @@ $e = static fn(mixed $value): string => htmlspecialchars((string)$value, ENT_QUO
 <nav class="locale-switch" aria-label="<?=$e($t['language'])?>"><a href="?lang=en" lang="en">EN</a> · <a href="?lang=ru" lang="ru">RU</a> · <a href="?lang=uk" lang="uk">UA</a></nav>
 <p><a href="/aivisiory/dashboard?lang=<?=$e($lang)?>">← <?=$e($t['dashboard'])?></a></p><h1><?=$e($t['title'])?></h1>
 <section class="panel"><h2><?=$e($t['google'])?>: <?=$e(!empty($account['linked']) ? $t['linked'] : $t['unlinked'])?></h2>
-<?php if (empty($account['linked'])): ?><p class="notice"><?=$e($t['disabled'])?></p>
-<?php elseif (!empty($account['has_password'])): ?><p><?=$e($t['disabled'])?></p><form method="post" action="/aivisiory/google-unlink"><input type="hidden" name="csrf" value="<?=$e($csrf)?>"><input type="hidden" name="lang" value="<?=$e($lang)?>"><label><?=$e($t['password'])?><input type="password" name="password" autocomplete="current-password" required></label><button type="submit"><?=$e($t['unlink'])?></button></form>
+<?php if (empty($account['linked'])): ?>
+<?php if($canLink && !empty($account['has_password'])): ?>
+<form method="post" action="/aivisiory/google-link-start">
+<input type="hidden" name="csrf" value="<?=$e($csrf)?>">
+<label><?=$e($t['password'])?><input type="password" name="password" autocomplete="current-password" required maxlength="1024"></label>
+<button type="submit"><?=match($lang){'ru'=>'Привязать Google','uk'=>'Пов’язати Google',default=>'Link Google'}?></button>
+</form>
+<?php else: ?><p class="notice"><?=$e($t['disabled'])?></p><?php endif; ?>
+<?php elseif (!empty($account['has_password'])): ?><?php if(!$canLink):?><p><?=$e($t['disabled'])?></p><?php endif?><form method="post" action="/aivisiory/google-unlink"><input type="hidden" name="csrf" value="<?=$e($csrf)?>"><input type="hidden" name="lang" value="<?=$e($lang)?>"><label><?=$e($t['password'])?><input type="password" name="password" autocomplete="current-password" required></label><button type="submit"><?=$e($t['unlink'])?></button></form>
 <?php else: ?><p class="notice"><?=$e($t['no_password'])?></p><?php endif; ?>
 <p><?=$e($t['scope'])?></p></section></main></body></html>

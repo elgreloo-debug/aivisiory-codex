@@ -64,3 +64,11 @@
 .client-dashboard #domain-search{min-width:0;flex:1 1 12rem}
 .client-dashboard #project-search ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.5rem;list-style:none;padding:0}
 .client-dashboard #project-search a{display:inline-block;overflow-wrap:anywhere;padding:.35rem 0}
+.client-dashboard .top{align-items:baseline;flex-wrap:wrap}
+.account-links{max-width:100%;min-width:0}
+.account-links summary{cursor:pointer;color:#075985;font-weight:650;min-height:44px;padding:9px 0}
+.account-links[open]{flex:1 1 100%}
+.account-links nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:4px 16px;border-top:1px solid #dce8f1;margin-bottom:12px}
+.account-links nav a{display:flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.account-links a:hover{text-decoration:underline}
+@media(max-width:430px){.client-dashboard .top .brand{font-size:1.1rem}.account-links summary{font-size:.92rem}}

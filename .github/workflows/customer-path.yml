@@ -69,6 +69,8 @@ jobs:
             php tests/research_scope.php
             php tests/research_discovery.php
             php tests/customer_requirements.php
+            php tests/google_signin_v64.php
+            php tests/account_unavailable_view_20261116.php
             php tests/integration/research_history.php
             php tests/google_serp.php
             php tests/integration/serp_access.php

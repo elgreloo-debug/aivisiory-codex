@@ -8,7 +8,7 @@ try{
  foreach(['en','ru','uk'] as $locale){
   foreach(['login','register','forgot','verify','reset','resend'] as $mode){
    $normal=AccountPage::render($mode,$locale,str_repeat('a',64));$dom=new DOMDocument();$dom->loadHTML($normal);$xp=new DOMXPath($dom);
-   av($dom->getElementsByTagName('form')->length===($mode==='login'?2:1));
+   av($dom->getElementsByTagName('form')->length===1&&!str_contains($normal,'/google-login-start'));
    av($xp->evaluate('string(//input[@name="csrf"]/@value)')===str_repeat('a',64));
   }
   $text=AccountText::get($locale)['unavailable'];av($text!==''&&!str_contains($text,'UNAVAILABLE'));

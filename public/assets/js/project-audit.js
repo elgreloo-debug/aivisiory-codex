@@ -405,3 +405,49 @@
   };
   show(sample);
 })();
+
+(() => {
+  const jump=document.getElementById('project-jump');
+  if(!jump)return;
+  jump.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){jump.open=false;jump.querySelector('summary').focus();}
+  });
+  jump.addEventListener('click',event=>{
+    const link=event.target.closest('a');
+    if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const panel=document.getElementById(link.hash.slice(1));
+    if(!panel)return;
+    jump.open=false;
+    const details=panel.querySelector(':scope > details');
+    if(details)details.open=true;
+    if(!panel.hasAttribute('tabindex'))panel.tabIndex=-1;
+    panel.focus({preventScroll:true});
+  });
+  document.addEventListener('click',event=>{
+    if(jump.open&&!jump.contains(event.target))jump.open=false;
+  });
+  const report=document.getElementById('report-content');
+  if(!report)return;
+  const lang=document.documentElement.lang;
+  function priorityPicker(){
+    const section=report.querySelector('.diagnostics');
+    if(!section||section.querySelector('.priority-picker'))return;
+    const issues=[...section.querySelectorAll(':scope > details.recommendation')];
+    const priorities=issues.map(el=>el.querySelector('summary').textContent.split(' · ')[0].trim());
+    const choices=[...new Set(priorities)].sort();
+    if(choices.length<2)return;
+    const label=document.createElement('label');
+    label.className='priority-picker';
+    label.textContent={ru:'Приоритет исправления',uk:'Пріоритет виправлення',en:'Fix priority'}[lang];
+    const select=document.createElement('select');
+    select.add(new Option(({ru:'Все',uk:'Усі',en:'All'}[lang])+' ('+issues.length+')',''));
+    for(const key of choices)select.add(new Option(key+' ('+priorities.filter(x=>x===key).length+')',key));
+    label.append(select);
+    issues[0].before(label);
+    select.addEventListener('change',()=>{
+      issues.forEach((el,i)=>{el.hidden=!!select.value&&priorities[i]!==select.value;});
+    });
+  }
+  priorityPicker();
+  new MutationObserver(priorityPicker).observe(report,{childList:true});
+})();

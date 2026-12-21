@@ -5,11 +5,20 @@ use AIVisiory\Integration\ExternalIntegrationPolicy;
 require_once __DIR__.'/../Integration/ExternalIntegrationPolicy.php';
 
 final class GoogleSignIn {
+ public static function available():bool {
+  try {
+   ExternalIntegrationPolicy::assertApproved('google');
+   self::config();
+   return true;
+  } catch (\RuntimeException) {
+   return false;
+  }
+ }
  public static function config():array {
   $id=getenv('AIVISIORY_GOOGLE_CLIENT_ID')?:'';
   $secret=getenv('AIVISIORY_GOOGLE_CLIENT_SECRET')?:'';
   $redirect=getenv('AIVISIORY_GOOGLE_LOGIN_REDIRECT_URI')?:'';
-  if($id===''||$secret===''||!preg_match('~^https://[^/?#]+(?:/[^?#]*)?/google_login_callback\.php$~D',$redirect)&&!preg_match('~^http://localhost(?::[0-9]+)?/aivisiory/public/google_login_callback\.php$~D',$redirect))throw new \RuntimeException('GOOGLE_LOGIN_CONFIG_REQUIRED');
+  if($id===''||$secret===''||!preg_match('~^https://[^/?#]+(?:(?:/[^?#]*)?/google_login_callback\.php|/aivisiory/oauth/google/login-callback)$~D',$redirect)&&!preg_match('~^http://localhost(?::[0-9]+)?/aivisiory/public/google_login_callback\.php$~D',$redirect))throw new \RuntimeException('GOOGLE_LOGIN_CONFIG_REQUIRED');
   return [$id,$secret,$redirect];
  }
  public static function begin(array &$session,?array $linkIdentity=null):string {

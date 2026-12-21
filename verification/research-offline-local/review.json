@@ -97,12 +97,12 @@
     "src/Platform/DataForSeoAdapter.php": "269538d3e874e8b4ba3d494abdca107a4decea0f626a6112f8bd12f5b5cab456",
     "src/AI/GroqIntegrationContract.php": "8a560a278bd0df8f37e8292ca266cb121bdf2e8582a492432b9fd777a5a0ab00",
     "config/research_services.json": "8f6a7bc59648a6a4a7016e2911f5ee69166623c65205a5394ac321963e82c131",
-    "public/assets/js/project-audit.js": "1d5647af562798eb235fc1db854b8cf23b490a8a7032f51c49ff65cd2a4e8372",
+    "public/assets/js/project-audit.js": "e7ac37087bfc3657056a402b0814826305608fc83a42bae7666eaca68dec3959",
     "tests/browser_audit_quality.cjs": "6ca5a4a8894b7244d51f7f9e0732974b8adbbd6c409b1f5a8506a8d6e0d231f2",
     "tests/integration/research_csv.py": "870d46cd655bf3528e7b96fa78f255d78635349d348e0f2836a89eb49635c294",
     "public/assets/js/research.js": "2849a2cc78abe10d96481a321b707d45aa8cb47eb6b1c3ccf4432961e8a2da9b",
     "public/assets/css/research.css": "33e6864cb63fe184abd6f19e8205526d3d4833ba69a10fd43add68bb3147c3c4",
-    "public/assets/css/project-audit.css": "b46821cc22612f6443358835eea7dba5355d7a102727cf771d51a4cc0ab44405",
+    "public/assets/css/project-audit.css": "1f4f9d53ad3260fb4e4c23411b54500958d542d382e05c8bbb553016d3b55e51",
     "tests/browser_local_research.cjs": "a8eb0c1ef2909f6f6b997946a45cdd7682d936c02ea3525b68c804057082e1b9",
     "src/Research/SerpFeatures.php": "c3d3dc643dc14261b858ce3b2aa2409c6b630c9f0a3783051480fc65483bc05c",
     "src/Research/ContentSample.php": "0af6c59e1367fabd1c99b0bc58ea4073e5e77aea6e3dfba646fcb8c3ca288afa",
@@ -115,7 +115,7 @@
     "tests/integration/project_switch.py": "7bed0e8b49d168ab6d9c67838ef11b3ad2b04aca50dc3d931d0170975bf9d8bd",
     "tests/integration/history_links.php": "5966a5bd7f695dd98ad4a6b6a411bc15b4e4eea2f2d5f32563d7a022b0242461",
     "tests/integration/customer_routes.py": "8c13c61c0441ac63718b5b62d09a9caac0a021d766486a2290e03ea0ad2dce48",
-    "public/analysis_workspace.php": "b6a5e8b99f30be9fac97d2b8417c8adab1a50b5d3b4bd36100127f90ab670ed0",
+    "public/analysis_workspace.php": "bcb42a91b4b8456ac8835c131c3adf447712b24c1240c55f91e7bbbf67a3b179",
     "public/project_route.php": "1f82ef6b109da36c58d315a6ac43fd55a235a62b9700b3be642beb83bae0b2c1",
     "tests/integration/replay_research.py": "bb47603eed80cd66414b1b9aef3e71c1ebbd78a429b8e44fd9aababa19e2967b",
     "tests/research_evidence_mutations.py": "73bd05c4537a12cb176bbf05762a35ad18431f9729d13786ec19f77a9bebd03d",
@@ -149,7 +149,7 @@
     "src/Research/ResearchImport.php": "6412ddcde83f1cf986206028c650d6a2132251519b5d0aad5c1177322827ea5c",
     "src/Research/HistoryView.php": "d5223881eb03e9ed1f627bf1554a9a7041d6be287410b1d7dc19df15b8258316",
     "tests/integration/research_history.php": "afa177de9c93871bffbc5193e87ef8ef42f2f2cf0f829211bf1977179772c392",
-    "tests/integration/research_history_ui.py": "683c3cc74a8be020eb24740cb671002049bebda843057fa6f22a6b9f4bd7a1dd",
+    "tests/integration/research_history_ui.py": "ac0a974a4fc80f18b03b4f6970b19e7f8ba6444694ffc7436ff1706618c73828",
     "sql/066_research_history.sql": "a5b201b01844a6e84a03afd57191979260c1909f2466ce4eb1c74205b449cd1b",
     "scripts/research_geo.php": "aa9c2364a7dc4ce4ab036389795439d829f11ef1a9c6dc716195d17f047c0738"
   },
@@ -484,5 +484,14 @@
       "PASS 49 CSV exports en",
       "PASS 49 pending notices, undo and keyboard focus en"
     ]
+  },
+  "competitor_ux_recheck": {
+    "engine": "chromium",
+    "scenarios": [
+      "project_switch",
+      "research_history_ui",
+      "customer_routes"
+    ],
+    "scope": "Synthetic local MySQL, ru/en/ua, dashboard project continuity and keyboard navigation. Previous browser results remain historical."
   }
 }

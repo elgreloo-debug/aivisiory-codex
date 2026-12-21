@@ -25,6 +25,20 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
             page.on('pageerror',lambda error:errors.append(str(error)))
             for lang in ('ru','en','ua'):
                 url=f'{base}/aivisiory/analysis-workspace?project_id={p}&lang={lang}'
+                assert page.goto(f'{base}/aivisiory/dashboard?project_id={p}&lang={lang}').ok
+                page.locator('.account-links summary').click()
+                assert page.locator('.account-links nav').is_visible()
+                page.locator('.account-links summary').click()
+                page.locator('.workspace-nav a[href*="analysis-workspace"]').first.click()
+                from urllib.parse import urlparse,parse_qs
+                assert parse_qs(urlparse(page.url).query)['project_id']==[str(p)]
+                page.locator('#project-jump summary').click()
+                page.locator('#project-jump summary').press('Escape')
+                assert not page.locator('#project-jump[open]').count()
+                page.locator('#project-jump summary').click()
+                page.locator('#project-jump a[href="#page-intake"]').click()
+                assert page.locator('#page-intake:focus').count()==1
+                assert not page.locator('#project-jump[open]').count()
                 assert page.goto(url).ok
                 page.locator('#seo-menu summary').first.click()
                 search=page.locator('#service-search')

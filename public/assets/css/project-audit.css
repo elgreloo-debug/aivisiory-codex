@@ -41,3 +41,15 @@ main[data-project-pending] > header nav,
 #seo-menu #service-count{color:#e1e2f7;font-size:.9rem}
 #seo-menu a{min-height:44px;box-sizing:border-box;padding-block:11px}
 #seo-menu summary{min-height:44px;line-height:1.6;padding-block:8px}
+.workspace-help summary,#project-jump summary{cursor:pointer;min-height:44px;padding:.6rem 0;font-weight:600;color:#075985}
+#project-jump{position:sticky;top:0;z-index:4;margin:.75rem 0;padding:0 1rem;border:1px solid #c8dce8;border-radius:12px;background:#fff;max-height:60vh;overflow:auto;overflow-wrap:anywhere}
+#project-jump summary{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#project-jump nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.25rem;padding-bottom:.75rem}
+#project-jump a{display:flex;align-items:center;min-height:44px;padding:0 .6rem;color:#075985;background:#f3f9fd;border-radius:8px}
+#project-jump a:focus-visible,#project-jump a:hover{background:#e1f2ff;text-decoration:underline}
+main[data-project-pending] > #project-jump{display:none}
+main:has(#project-jump) :is([id],a,summary,button,input,select,textarea){scroll-margin-top:5rem}
+@media(max-height:440px){#project-jump{position:static}}
+#report-content .priority-picker{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.8rem 0}
+#report-content .priority-picker select{max-width:100%;width:auto;min-height:44px}
+#report-content .recommendation[hidden]{display:none}
