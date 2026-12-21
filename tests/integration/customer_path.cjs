@@ -143,9 +143,15 @@ async function journey(browser,lang){
   await visit(44);
   assert.equal(await research.locator('tbody tr').count(),7);
   await research.selectOption('[name=research]','46');
-  await submit(research,'form button');
+  assert(await research.locator('#undo-filters').isVisible());
+  await submit(research,'#report-filters button[type="submit"]');
+  assert(await research.locator('#undo-filters').isHidden());
+  assert.equal(await research.locator('select[name=research]').inputValue(),'46');
   await research.selectOption('[name=depth]','100');
-  await submit(research,'form button');
+  assert(await research.locator('#undo-filters').isVisible());
+  await submit(research,'#report-filters button[type="submit"]');
+  assert(await research.locator('#undo-filters').isHidden());
+  assert.equal(await research.locator('select[name=research]').inputValue(),'46');
   assert.equal(await research.locator('tbody tr').count(),100);
   await visit(67);
   assert.equal(await research.locator('.remedy').count(),1);
