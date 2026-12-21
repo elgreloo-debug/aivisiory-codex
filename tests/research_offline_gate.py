@@ -43,6 +43,11 @@ def verify(review):
                      "src/ServiceWorkbench/View.php", "src/ServiceWorkbench/Store.php",
                      "src/ServiceWorkbench/Csv.php", "src/ServiceWorkbench/Pdf.php",
                      "public/api/local_reports.php", "tests/support/LargeDatasetFixture.php"])
+    required.add("tests/integration/catalog_revocation.py")
+    check(review["catalog_revocation"] == [
+        "PASS 35 services, 140 private links, 280 peer or project refusals, 140 revoked links, second project preserved",
+        "PASS audit and 49 demo routes before and after revocation, second project and remaining member preserved",
+    ], "Incomplete project revocation checks")
     check(required <= sources.keys(), f"Missing inputs: {sorted(required - sources.keys())}")
     for file, digest in sources.items():
         path = (ROOT / file).resolve()

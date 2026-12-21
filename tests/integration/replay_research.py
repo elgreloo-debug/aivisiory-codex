@@ -73,6 +73,7 @@ def replay(engine, review):
         integration(sock, 'customer_routes', routes['NO'])
         integration(sock, 'customer_routes', routes['YES'], large=True)
         if engine == 'chromium':
+            integration(sock, 'catalog_revocation', review['catalog_revocation'])
             integration(sock, 'research_csv', review['csv'])
 
 

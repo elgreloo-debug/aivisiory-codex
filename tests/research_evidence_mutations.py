@@ -39,6 +39,8 @@ if __name__ == '__main__':
         reject(reviewed, 'audit_template', engine, 1, value='PASS')
         for mode in ('YES', 'NO'):
             reject(reviewed, 'customer_routes', engine.lower(), mode, 0, value='PASS')
+    for index in range(2):
+        reject(reviewed, 'catalog_revocation', index, value='PASS')
     for index in range(18):
         reject(reviewed, 'csv', index, value=reviewed['csv'][(index + 6) % 18])
-    print('PASS 49 incomplete, stale or mislabeled records rejected')
+    print('PASS 51 incomplete, stale or mislabeled records rejected')

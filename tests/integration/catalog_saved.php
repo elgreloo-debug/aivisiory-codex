@@ -46,7 +46,18 @@ try {
         }
     }
     echo json_encode([$sessions,$p,$reports],JSON_THROW_ON_ERROR),"\n";
-    fgets(STDIN);
+    if(trim((string)fgets(STDIN))==='control'){
+        $other=$f->projects[1];
+        $control=Store::save($db,$f->tenant,$f->user,$other,'history',[],bin2hex(random_bytes(16)),'en');
+        echo json_encode([$other,$control['report_id']],JSON_THROW_ON_ERROR),"\n";
+        if(trim((string)fgets(STDIN))!=='revoke')throw new RuntimeException('Missing revocation command');
+        $query=$db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP()
+            WHERE tenant_id=? AND user_id=? AND project_id=? AND revoked_at IS NULL');
+        $query->execute([$f->tenant,$f->user,$p]);
+        if($query->rowCount()!==1)throw new RuntimeException('Unexpected membership count');
+        echo "revoked\n";
+        fgets(STDIN);
+    }
 } finally {
     foreach(['service_alerts','service_monitor_rules','user_notifications','service_runs','project_urls'] as $table)
         $f->db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$f->tenant]);
