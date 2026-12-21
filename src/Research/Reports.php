@@ -146,24 +146,69 @@ final class Reports {
                 }
                 if($id===75)foreach($groups as $r=>$terms)$rows[]=[Sample::RIVALS[$r],count($terms)];
                 break;
-            case 78:case 79:
-                $grid=Sample::GRID[$this->market];
-                if($id===78){
-                    $head=[$pos,'Компания|Компанія|Business','★ / 5'];
-                    $rows=[[1,'City Gear',4.8],[$grid[4],'Velo',3.8],[5,'Bike Pro',4.1]];
-                }else{
-                    $head=['500 m','W','·','E'];
-                    foreach(['N','·','S'] as $i=>$side)$rows[]=[$side,...array_slice($grid,$i*3,3)];
-                }
-                $note='Velo · bike repair near me · '.implode(', ',Sample::CENTRES[$this->market]);
+            case 78:
+                $head=[$pos,'Компания|Компанія|Business','★ / 5'];
+                $rows=Sample::CITY_MAPS[$this->market];
+                $note=Sample::MARKETS[$this->market].' · '.Sample::TERMS[6][0].' · '.
+                    $this->t('Рейтинг в карточке компании, выборка отзывов показана отдельно.|Рейтинг у картці компанії, вибірку відгуків показано окремо.|Business listing rating. Sampled reviews are shown separately.');
                 break;
+            case 79:
+                return $this->gridReport(Sample::GRID[$this->market]);
             case 80:
-                $head=['★','Отзыв|Відгук|Review'];$rows=$this->market===1?Sample::PORTLAND_REVIEWS:Sample::REVIEWS;$values=array_column($rows,0);
-                $note='Velo · ★ '.round(array_sum($values)/count($values),1).' / 5 · ≤ 2 ★ × '.count(array_filter($values,fn($v)=>$v<=2));
-                break;
+                return $this->reviewReport($this->market===1?Sample::PORTLAND_REVIEWS:Sample::REVIEWS);
             default:throw new \InvalidArgumentException('Unknown service');
         }
         return [$head,$rows,$note];
+    }
+
+    /** Row-major coordinates, north-west to south-east as in Requests::plan. */
+    public function gridReport(array $grid):array {
+        if(!array_is_list($grid)||count($grid)!==9)throw new \InvalidArgumentException('grid shape');
+        $known=0;$top=0;
+        foreach($grid as $i=>$rank){
+            if($rank===null){$grid[$i]='—';continue;}
+            if(!is_int($rank)||$rank<1)throw new \InvalidArgumentException('grid rank');
+            $known++;
+            if($rank<=3)$top++;
+        }
+        $rows=[];
+        foreach(['N','·','S'] as $i=>$side)$rows[]=[$side,...array_slice($grid,$i*3,3)];
+        $note='Velo · '.Sample::TERMS[6][0].' · '.implode(', ',Sample::CENTRES[$this->market])
+            .' · '.$this->t('Замерено|Виміряно|Measured').' '.$known.'/9 · TOP 3 · '.($known?$top.'/'.$known:'—');
+        return [['500 m','W','·','E'],$rows,$note];
+    }
+
+    private static function reviewCounts(array $rows):array {
+        $ratings=array_filter(array_column($rows,0),'is_int');
+        $low=array_filter($ratings,static fn(int $stars)=>$stars<=2);
+        return [count($ratings),count($low),array_sum($ratings)];
+    }
+
+    public function reviewAdvice(array $rows):?string {
+        [$known,$low]=self::reviewCounts($rows);
+        if(!$low)return null;
+        return 'P2 · Velo · '.Sample::MARKETS[$this->market].' · ≤ 2 ★ · '.$low.'/'.$known.' · '.
+            $this->t(implode('|',[
+                'Разберите отзывы с одной или двумя звёздами. Сверьте жалобы с заказами, устраните подтверждённую причину и ответьте клиентам. Через месяц сравните долю низких оценок в этом же городе.',
+                'Розгляньте відгуки з однією або двома зірками. Звірте скарги із замовленнями, усуньте підтверджену причину й дайте відповідь клієнтам. За місяць порівняйте частку низьких оцінок у цьому ж місті.',
+                'Check one- and two-star reviews against orders. Resolve confirmed issues and reply to customers. Compare the share of low ratings in the same city next month.'
+            ]));
+    }
+
+    public function reviewReport(array $reviews):array {
+        $rows=[];
+        foreach($reviews as $review){
+            if(!is_array($review)||!array_is_list($review)||count($review)!==2||!is_string($review[1]))
+                throw new \InvalidArgumentException('review shape');
+            [$rating,$text]=$review;
+            if($rating!==null&&(!is_int($rating)||$rating<1||$rating>5))
+                throw new \InvalidArgumentException('review stars');
+            $rows[]=[$rating??'—',$text];
+        }
+        [$known,$low,$sum]=self::reviewCounts($rows);
+        $note='Velo · '.Sample::MARKETS[$this->market].' · '.$this->t('Оценок в выборке|Оцінок у вибірці|Rated in sample')
+            .' '.$known.'/'.count($rows).' · ★ '.($known?round($sum/$known,1):'—').' / 5 · ≤ 2 ★ × '.($known?$low:'—');
+        return [['★','Отзыв|Відгук|Review'],$rows,$note];
     }
 
     /** Normalized offline observations in Sample::LINKS order, never raw provider payloads. */

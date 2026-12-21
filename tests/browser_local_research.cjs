@@ -1,0 +1,50 @@
+'use strict';
+// Offline render of the public demo template. Only the three local assets are served.
+const assert = require('node:assert/strict');
+const {execFileSync} = require('node:child_process');
+const {chromium} = require('playwright-core');
+const assets = new Set(['css/research.css', 'js/report-csv.js', 'js/research.js']);
+const render = String.raw`require 'src/Research/Page.php';
+AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[2], 'market'=>$argv[3]]);`;
+
+(async () => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_BIN});
+  try {
+    const page = await browser.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    let html;
+    await page.route('**/*', route => {
+      const {origin, pathname} = new URL(route.request().url());
+      if (origin !== 'https://velo.example') return route.abort();
+      if (pathname === '/') return route.fulfill({contentType: 'text/html; charset=utf-8', body: html});
+      const asset = pathname.replace(/^\/aivisiory\/assets\//, '');
+      return assets.has(asset) ? route.fulfill({path: 'public/assets/'+asset}) : route.abort();
+    });
+    for (const lang of ['ru','uk','en']) {
+      for (const market of ['0','1']) for (const id of ['78','79','80']) {
+        html = execFileSync('php', ['-d','allow_url_fopen=0','-r',render,lang,id,market], {encoding:'utf8'});
+        await page.goto('https://velo.example/');
+        assert(await page.evaluate(()=>document.styleSheets.length>0 && typeof window.downloadReportCsv==='function'));
+        await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+        assert.equal(await page.locator('[name=market]').inputValue(),market);
+        for (const width of [320,1280]) {
+          await page.setViewportSize({width,height:800});
+          const context = [lang, market, id, width].join('/');
+          assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),context);
+          await page.locator('#download').press('Tab');
+          assert(await page.locator('#report-results [role="region"]').evaluate(el=>el===document.activeElement),context);
+          const violations = await page.evaluate(async () => (await axe.run({
+            runOnly:{type:'tag', values:['wcag2a','wcag2aa','wcag21a','wcag21aa']},
+            resultTypes:['violations']
+          })).violations.map(v=>[v.id,v.nodes.map(n=>n.target)]));
+          assert.deepEqual(violations,[],context);
+        }
+      }
+      assert.deepEqual(errors,[]);
+      console.log('PASS 12 local maps, grid and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA',lang);
+    }
+  } finally {
+    await browser.close();
+  }
+})().catch(error=>{console.error(error);process.exitCode=1;});

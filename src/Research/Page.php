@@ -37,7 +37,7 @@ final class Page {
         $order=array_keys($ordered);
         $at=array_search($id,$order,true);
         [$about,$fixLabel]=Help::labels($lang);
-        $fix=Help::fix($s,$id,$rows);
+        $fix=$id===80?$s->reviewAdvice($rows):Help::fix($s,$id,$rows);
         $reference=static fn(int $dest)=>$url($dest).match($dest){
             50=>$id===90?'#comparison-row-'.($s->q+1):'#report-results',56=>'#latest-demand',default=>'#report-results'
         };

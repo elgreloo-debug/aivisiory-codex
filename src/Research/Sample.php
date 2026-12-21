@@ -24,6 +24,11 @@ final class Sample {
     public const CENTRES=[[47.6062,-122.3321],[45.5152,-122.6784]];
     public const DEVICES=['desktop','mobile'];
     public const PATHS=['/city','/guide/commute','/guide/size','/helmets','/guide/helmet','/guide/skate','/repair','/guide/tire','/repair/prices'];
+    // Independent city listings, not a measurement at the centre of the grid.
+    public const CITY_MAPS=[
+        [[1,'City Gear',4.8],[2,'Velo',3.8],[5,'Bike Pro',4.1]],
+        [[1,'Bike Pro',4.3],[3,'Velo',4.0],[6,'City Gear',4.6]],
+    ];
     public const GRID=[[6,4,8,4,2,6,3,1,5],[8,7,9,5,4,8,3,2,6]];
     public const PORTLAND_REVIEWS=[
         [5,'Helpful fitting'],[3,'Long queue'],[4,'Good selection'],[2,'Missing part'],[1,'Late pickup']

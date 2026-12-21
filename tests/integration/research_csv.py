@@ -167,6 +167,19 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                     if n==44:
                         assert any(r[1]=='Portland' for r in rows)
                         assert not any(r[1]=='Seattle' for r in rows)
+                    if n in (78,79,80):
+                        note=page.locator('#report-results > p').first.text_content()
+                        assert any(r[0]==note for r in rows)
+                        assert 'Seattle' not in note
+                        if n==78:
+                            assert 'Portland' in note and ['3','Velo','4'] in data['rows']
+                        if n==79:
+                            assert '45.5152, -122.6784' in note and 'TOP 3 · 2/9' in note
+                            assert data['rows'][2][2]=='4'
+                        if n==80:
+                            assert '5/5 · ★ 3 / 5 · ≤ 2 ★ × 2' in note
+                            assert len(data['advice'])==1 and 'Portland' in data['advice'][0]
+                            assert '≤ 2 ★ · 2/5' in data['advice'][0]
                     start=next(i for i,r in enumerate(rows) if not any(r))+1
                     for i,original in enumerate(data['rows']):
                         expected=["'"+c if c.lstrip().startswith(('=','+','@','-')) else c for c in original]

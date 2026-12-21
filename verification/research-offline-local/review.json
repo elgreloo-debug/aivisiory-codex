@@ -17,6 +17,7 @@
     "PASS 13414 checks, 49 demo services, 39 existing operations, 3 languages, zero live requests",
     "PASS 216 query contexts and 147 filter forms, no transport",
     "PASS city volume, country CPC, reviews, reorder and missing data guards",
+    "PASS city and point isolation, 500 m grid orientation, rating coverage and 9 invalid inputs in local reports",
     "PASS 37 services, 10 sandbox plans and response shapes, status, cost and envelope guards",
     "PASS 10 invalid metric types, 37 service summaries and malformed snapshot isolation",
     "PASS monthly calendar, gaps, null, zero and 22 invalid Ads/Labs rows",
@@ -68,7 +69,7 @@
   ],
   "sources": {
     "tests/client_research.php": "f6efb6558227bf59acf5f5271f846c07e841c8dc5a7fd6aaffa0cbc6876ed3d5",
-    "tests/research_scope.php": "706f857465962824f77aaeb708db8136b718b2c2af448cc6b2fed6551065ca05",
+    "tests/research_scope.php": "e83e889165b8bc1bf4e3c5d570d7e282251afd6006620ae97b037d645b7e3fb1",
     "tests/research_sandbox.php": "3a60a3d67dcc85b0fd98271b73ce14bddbbbf6d86cab6aa8ae97eba9998e49d5",
     "tests/dataforseo_connection.php": "047b0baacdb3c636cd3a3884f183954d06c5c375008ad525a3f1f50b08ed753a",
     "tests/serp_fixture_scope.php": "6223b7e146bf0104237704cd8e4bc2295a2b05cc9412cb66c46b5b70efe101aa",
@@ -81,11 +82,11 @@
     "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
     "src/Research/Menu.php": "922aea3e2fa9f08f492988a8d0dea7659d4c2ad819bfd085c7b2f84903215b85",
     "src/Research/MonthlyDemand.php": "2f45d73af02f771e195dd6d9d0f1fb145ea4c7eba48f5ada42840ef406228fca",
-    "src/Research/Page.php": "3ab589d0e180f84e33b6647e380ca4b8679df2e8f2d04eb83795dabd67bca6bf",
+    "src/Research/Page.php": "0b8c4a8d740976193c742c894f34d6c1696510c21b94303c373194d69c889f2d",
     "src/Research/ProjectAudit.php": "5d066767ad15726610ab47d6eb324ffb537b3b64d80c1c24da68d68bd8687f1b",
-    "src/Research/Reports.php": "482f58be2fd26385c6ebf71fe7653e4d1167017df3b53b9237858fce8c8faf05",
+    "src/Research/Reports.php": "a631dee740bc139019d210f111d3baae9c41273ed8db5968959f22f15f43b878",
     "src/Research/Requests.php": "94d686d13490f234aee1fd5c0ad93e0fb30baf9e36349066ad4e66d2587b9c5f",
-    "src/Research/Sample.php": "69b4781d02ec20054030449cdd3d824090be49a77d79296c08c607050aeeb0a5",
+    "src/Research/Sample.php": "77ab93798f828628462972962c60849b3c075a04ec1b2792f0c9e8d94d2d438b",
     "src/Research/SandboxFeed.php": "c1842e9d96964a451909cef72df3247852345be6b70f6934c3d045d057fd5e8f",
     "src/Research/SerpPanel.php": "931a42a5fd53022fdcc992cf00a6e5ee59dfed9be43a2447312597d01b85da3c",
     "src/Platform/DataForSeoConnection.php": "44a57c9ff3029552dd7a1ca7596724b6879b36089849ace1d48e903525e529b3",
@@ -94,10 +95,11 @@
     "config/research_services.json": "8f6a7bc59648a6a4a7016e2911f5ee69166623c65205a5394ac321963e82c131",
     "public/assets/js/project-audit.js": "90944f0b6f79392a02a48f1ee82408c9895149bedc42af1ac4e5c4befb8a6211",
     "tests/browser_audit_quality.cjs": "09d3f8eb12d7ce23ff71abbdd4b0c742aefa65449403ec47644f3c2d2c4c4bf8",
-    "tests/integration/research_csv.py": "48a4cb1bd0b429e98151901ea182b562445d452195bf206e992168b9344cb2ba",
+    "tests/integration/research_csv.py": "d0dd0d2bb6bd9478bbad43bd3972260f13d1cac7692bef20ba3c785874b49344",
     "public/assets/js/research.js": "c1ddda8f9aac13b01dbed29366af0194639b92ab8f87747847ac9435db27e77a",
     "public/assets/css/research.css": "562a7bc593d69a5c499452b0e648de66f0900379a3c1a316be9c08804b8a4b56",
-    "public/assets/css/project-audit.css": "0c057847b54d5894539b0b3c8d5dbf2c0436ffdf71a0897f7af6f082d31b6464"
+    "public/assets/css/project-audit.css": "0c057847b54d5894539b0b3c8d5dbf2c0436ffdf71a0897f7af6f082d31b6464",
+    "tests/browser_local_research.cjs": "0ac8c10fdfcf5230a4e8c6b7a574f495dbbbb09eae0998f3dfdf1abf408d0ce6"
   },
   "chat_scope": {
     "webkit": [
@@ -158,5 +160,23 @@
     "baseline": "0f18ae44",
     "synthetic_parity": "PASS 264 unchanged demo link reports for services 60-70, 3 locales, 2 markets, 2 devices and 2 rivals",
     "additional_checks": 45
+  },
+  "local_search": {
+    "services": [
+      78,
+      79,
+      80
+    ],
+    "markets": [
+      "Seattle",
+      "Portland"
+    ],
+    "scope": "Offline synthetic templates, no live listing claims",
+    "browser_chromium": [
+      "PASS 12 local maps, grid and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA ru",
+      "PASS 12 local maps, grid and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA uk",
+      "PASS 12 local maps, grid and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA en"
+    ],
+    "csv": "Portland listing, grid centre, low review ratio and notes in all three locales"
   }
 }
