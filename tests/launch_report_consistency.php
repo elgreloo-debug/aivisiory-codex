@@ -278,6 +278,15 @@ foreach ($general as $id=>[, $score]) {
             $proof['current']['src/ServiceWorkbench/ComparisonContextText.php'],
             $proof['current']['tests/history_readable_context.php'],$proof['current']['.github/workflows/history-presentation.yml']))
         throw new RuntimeException("Incomplete presentation recheck $id");
+    $pageReview=$proof['page_history_local']??[];
+    if (($pageReview['page_services']??0)!==11 || ($pageReview['html_pdf_views']??0)!==88
+        || ($pageReview['identity_refusals']??0)!==33 || ($pageReview['unchanged_original_results']??0)!==count($checks)
+        || ($pageReview['browser']??null)!=='PASS 33 page comparisons at 375px, 33 PDF exports, 33 empty filters'
+        || !isset($proof['shared']['src/ServiceWorkbench/DatasetComparisonText.php'],
+            $proof['current']['src/ServiceWorkbench/SavedMetricComparison.php'],
+            $proof['current']['public/assets/js/dataset-comparison.js'],
+            $proof['current']['tests/integration/page_history.php'],$proof['current']['tests/integration/page_history_ui.py']))
+        throw new RuntimeException("Missing page history evidence $id");
     $sources=$proof['shared']+$proof['current'];
     foreach ([...array_keys($checks),'src/ServiceWorkbench/DatasetComparison.php','src/ServiceWorkbench/ReportComparison.php',
         'src/ServiceWorkbench/Analytics.php','src/ServiceWorkbench/Executor.php'] as $file)

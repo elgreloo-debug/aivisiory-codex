@@ -120,5 +120,6 @@ jobs:
             chmod 700 "$PHP_BIN"
             timeout 90s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/archive_import_ui_20261217.py --archives-only
             timeout 120s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/history_links.py
+            timeout 240s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/page_history_ui.py
             timeout 300s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/research_csv.py
           fi

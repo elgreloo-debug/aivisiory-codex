@@ -1,0 +1,69 @@
+"""Round-trip page comparisons using only isolated PHP, MySQL and Chromium."""
+import json
+import os
+import re
+from urllib.parse import parse_qs,urlsplit
+import subprocess
+from playwright.sync_api import sync_playwright
+
+if not __debug__ or os.getenv('AIVISIORY_ENV')!='test' or os.getenv('AIVISIORY_DISPOSABLE_DB')!='YES':
+    raise RuntimeError('Disposable environment required')
+base='http://127.0.0.1:'+str(int(os.environ['PUBLIC_TEST_PORT']))
+with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests/integration/page_history.php','--browser'],
+                      stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as proc:
+    try:
+        sid,project=json.loads(proc.stdout.readline())
+        seen=set()
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch(executable_path=os.environ['CHROME_BIN'])
+            page=browser.new_page(viewport={'width':375,'height':812})
+            page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
+            page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
+            page.set_default_timeout(8000)
+            for _ in range(11):
+                service,left,right,metric=json.loads(proc.stdout.readline())
+                assert service not in seen
+                seen.add(service)
+                for lang in ['ru','ua','en']:
+                    assert page.goto(f'{base}/aivisiory/analysis-workspace?project_id={project}&lang={lang}').ok
+                    panel=page.locator('#service-workbench > details').first
+                    if not panel.evaluate('e=>e.open'):
+                        panel.locator('summary').first.press('Enter')
+                    form=page.locator('#dataset-comparison-form')
+                    for i,rid in enumerate([left,right]):
+                        page.locator(f'#service-report-list [data-row="{rid}"] button').nth(i).press('Enter')
+                    assert form.locator('[name=group_by]').input_value()=='__metrics'
+                    field=form.locator('[name=filter_metric]')
+                    assert field.is_enabled()
+                    form.locator('button').first.press('Enter')
+                    link=page.locator('#dataset-comparison-pdf')
+                    link.wait_for(state='visible')
+                    href=link.evaluate('e=>e.href')
+                    assert href.startswith(base+'/aivisiory/api/local-reports?')
+                    response=page.context.request.get(href,max_redirects=0)
+                    assert response.ok and response.body().startswith(b'%PDF-')
+                    text=subprocess.run(['pdftotext','-layout','-','-'],input=response.body(),capture_output=True,check=True).stdout.decode()
+                    flat=''.join(text.split())
+                    result=page.locator('#dataset-comparison-result')
+                    assert result.evaluate('e=>e.scrollWidth<=e.clientWidth'),(service,lang,'overflow')
+                    assert 'https://large.example/page' in flat and f'[{metric}]' in flat
+                    rows=result.locator('p').all_inner_texts()
+                    assert any(f'[{metric}]' in row and ' → ' in row for row in rows)
+                    for row in rows:
+                        row=re.sub(r'\]: (?=-?\d+(?:\.\d+)? → )','] · ',row)
+                        assert ''.join(row.split()) in flat,(service,lang,row)
+                    field.fill('missing')
+                    assert not link.is_visible()
+                    form.locator('button').first.press('Enter')
+                    link.wait_for(state='visible')
+                    assert parse_qs(urlsplit(link.evaluate('e=>e.href')).query)['comparison_filters[metric]']==['missing']
+                    assert f'[{metric}]' not in result.inner_text() and 'missing' in result.inner_text()
+                proc.stdin.write('next\n')
+                proc.stdin.flush()
+            browser.close()
+        assert proc.stdout.readline().startswith('PASS 11 page services')
+    finally:
+        proc.stdin.close()
+        proc.wait(timeout=20)
+assert proc.returncode==0
+print('PASS 33 page comparisons at 375px, 33 PDF exports, 33 empty filters')

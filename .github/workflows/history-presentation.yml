@@ -50,6 +50,7 @@ jobs:
           php -d zend.assertions=1 -d assert.exception=1 tests/history_group_options.php
           php -d zend.assertions=1 -d assert.exception=1 tests/history_context_display.php
           php -d zend.assertions=1 -d assert.exception=1 tests/history_readable_context.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/integration/page_history.php
           php -d zend.assertions=1 -d assert.exception=1 tests/comparison_currency_display.php
           php -d zend.assertions=1 -d assert.exception=1 tests/comparison_windows.php
           php -d zend.assertions=1 -d assert.exception=1 tests/comparison_contract.php
