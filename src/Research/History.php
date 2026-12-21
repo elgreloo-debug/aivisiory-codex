@@ -6,6 +6,7 @@ use AIVisiory\Dashboard\ProjectRepository;
 require_once __DIR__.'/GoogleSerp.php';
 require_once __DIR__.'/ResearchImport.php';
 
+require_once __DIR__.'/Study.php';
 final class History {
     private const SCOPE='tenant_id=? AND user_id=? AND project_id=? AND hostname=?';
     public function __construct(private \PDO $db,private int $tenant,private int $user,private int $project,private string $host){}
@@ -86,21 +87,82 @@ final class History {
         }
         return ['last'=>$last,'metrics'=>$metrics,'overviews'=>$sources,'more'=>count($ids)===10];
     }
+    public function saveStudy(int $type,string $label,array $rows,int $append=0):int {
+        $study=new Study($this->host);
+        $label=ResearchImport::text($label,100);
+        return $this->transaction(function()use($type,$label,$rows,$append,$study){
+            if($append){
+                $old=$this->read($append,$type);
+                $rows=array_merge($old['rows'],$rows);
+            }
+            $data=$study->run($type,$rows);
+            $payload=['label'=>$label,'rows'=>$data['rows'],'duplicates'=>$data['duplicates'],'base'=>$append];
+            return $this->write($type,$payload,hash('sha256',serialize($payload)));
+        });
+    }
+    public function studyPage(int $type,int $version,int $before):array {
+        if(!isset(Study::TYPES[$type]))throw new \InvalidArgumentException();
+        return $this->transaction(function()use($type,$version,$before){
+            $versions=$this->query("SELECT id,created_at,JSON_UNQUOTE(payload->'$.label') label,JSON_LENGTH(payload,'$.rows') size
+                FROM research_history WHERE ".self::SCOPE.' AND kind=? AND (?=0 OR id<?) ORDER BY id DESC LIMIT 21',[$type,$before,$before])->fetchAll(\PDO::FETCH_ASSOC);
+            $selected=$version?$this->read($version,$type):null;
+            $due=$this->query('SELECT due_at FROM research_history WHERE '.self::SCOPE.' AND kind=? AND due_at IS NOT NULL',[$type+20])->fetchColumn();
+            $alerts=$this->query('SELECT created_at,payload FROM research_history WHERE '.self::SCOPE.' AND kind=? ORDER BY id DESC LIMIT 10',[$type+40])->fetchAll(\PDO::FETCH_ASSOC);
+            return compact('versions','selected','due','alerts');
+        });
+    }
+    public function subscribe(int $type,int $days):void {
+        if(!in_array($type,[11,13,14],true)||!in_array($days,[0,1,7],true))throw new \InvalidArgumentException();
+        $this->transaction(function()use($type,$days){
+            $this->query('UPDATE research_history SET due_at=NULL WHERE '.self::SCOPE.' AND kind=? AND due_at IS NOT NULL',[$type+20]);
+            if($days)$this->write($type+20,compact('days','type'),bin2hex(random_bytes(16)),gmdate('Y-m-d H:i:s'));
+        });
+    }
+    private function digest(int $type,int $last):array {
+        $ids=$this->query('SELECT id FROM research_history WHERE '.self::SCOPE.' AND kind=? AND id>? ORDER BY id LIMIT 5',[$type,$last])->fetchAll(\PDO::FETCH_COLUMN);
+        $metrics=[];
+        foreach($ids as $id){
+            try{
+                $rows=$this->read((int)$id,$type)['rows'];
+                $items=(new Study($this->host))->run($type,$rows)['result'];
+            }catch(\InvalidArgumentException|\JsonException|\TypeError){
+                // A legacy snapshot must not block every other user's scheduled checks.
+                $metrics[]=['version'=>$id,'count'=>0,'retry'=>0,'failed'=>true];
+                $last=(int)$id;
+                continue;
+            }
+            $count=0;$retry=0;
+            foreach($items as $r){
+                if($type===13&&$r['action']==='retry'){$retry++;continue;}
+                if(($r['alert']??$r['conflict']??$r['changed']??false)||($r['anomaly']??false))$count++;
+                elseif($type===13&&$r['action']!=='monitor')$count++;
+            }
+            $metrics[]=['version'=>$id,'count'=>$count,'retry'=>$retry];
+            $last=(int)$id;
+        }
+        return ['metrics'=>$metrics,'overviews'=>[],'last'=>$last,'more'=>count($ids)===5];
+    }
     public static function tick(\PDO $db):string {
-        $job=$db->query('SELECT * FROM research_history WHERE kind=3 AND due_at<=UTC_TIMESTAMP() ORDER BY due_at,id LIMIT 1')->fetch(\PDO::FETCH_ASSOC);
+        $job=$db->query('SELECT * FROM research_history WHERE kind IN (3,31,33,34) AND due_at<=UTC_TIMESTAMP() ORDER BY due_at,id LIMIT 1')->fetch(\PDO::FETCH_ASSOC);
         if(!$job)return 'IDLE';
         $store=new self($db,(int)$job['tenant_id'],(int)$job['user_id'],(int)$job['project_id'],$job['hostname']);
         try{
             return $store->transaction(function()use($store,$job){
-                $rule=$store->query('SELECT payload FROM research_history WHERE '.self::SCOPE.' AND kind=3 AND id=? AND due_at=? AND due_at<=UTC_TIMESTAMP() FOR UPDATE',[$job['id'],$job['due_at']])->fetchColumn();
+                $rule=$store->query('SELECT payload FROM research_history WHERE '.self::SCOPE.' AND kind IN (3,31,33,34) AND id=? AND due_at=? AND due_at<=UTC_TIMESTAMP() FOR UPDATE',[$job['id'],$job['due_at']])->fetchColumn();
                 if(!$rule)return 'STALE';
                 $rule=json_decode($rule,true,8,JSON_THROW_ON_ERROR);
-                $check=$store->measure($rule['last']??0);
+                $check=isset($rule['type'])?$store->digest($rule['type'],$rule['last']??0):$store->measure($rule['last']??0);
                 $rule['last']=$check['last'];
                 unset($rule['retry']);
                 $minutes=$check['more']?1:1440*$rule['days'];
-                $store->write(4,$check,$job['id'].'/'.$job['due_at']);
-                $store->db->prepare("UPDATE research_history SET payload=?,due_at=DATE_ADD(UTC_TIMESTAMP(),INTERVAL ? MINUTE) WHERE id=? AND kind=3")->execute([json_encode($rule,JSON_THROW_ON_ERROR),$minutes,$job["id"]]);
+                if(isset($rule['type'])){
+                    // A temporary HTTP failure triggers one earlier inspection for fresh uploads.
+                    if(!$check['more']&&array_sum(array_column($check['metrics'],'retry'))>0)$minutes=15;
+                    foreach($check['metrics'] as $metric){
+                        $store->write($rule['type']+40,['metrics'=>[$metric]],'digest/'.$metric['version']);
+                    }
+                }else $store->write(4,$check,$job['id'].'/'.$job['due_at']);
+                $store->db->prepare("UPDATE research_history SET payload=?,due_at=DATE_ADD(UTC_TIMESTAMP(),INTERVAL ? MINUTE) WHERE id=? AND kind IN (3,31,33,34)")->execute([json_encode($rule,JSON_THROW_ON_ERROR),$minutes,$job["id"]]);
                 return $check['metrics']||$check['overviews']?'CHECKED':'NO_DATA';
             });
         }catch(\RuntimeException $e){
@@ -109,11 +171,11 @@ final class History {
                 $rule=json_decode($job['payload'],true,8,JSON_THROW_ON_ERROR);
                 $minutes=empty($rule['retry'])?15:1440*$rule['days'];
                 $rule['retry']=empty($rule['retry']);
-                $db->prepare('UPDATE research_history SET payload=?,due_at=DATE_ADD(UTC_TIMESTAMP(),INTERVAL ? MINUTE) WHERE id=? AND kind=3 AND due_at=?')
+                $db->prepare('UPDATE research_history SET payload=?,due_at=DATE_ADD(UTC_TIMESTAMP(),INTERVAL ? MINUTE) WHERE id=? AND kind IN (3,31,33,34) AND due_at=?')
                     ->execute([json_encode($rule,JSON_THROW_ON_ERROR),$minutes,$job['id'],$job['due_at']]);
                 throw $e;
             }
-            $db->prepare('UPDATE research_history SET due_at=NULL WHERE id=? AND kind=3 AND due_at=?')->execute([$job['id'],$job['due_at']]);
+            $db->prepare('UPDATE research_history SET due_at=NULL WHERE id=? AND kind IN (3,31,33,34) AND due_at=?')->execute([$job['id'],$job['due_at']]);
             return 'REVOKED';
         }
     }

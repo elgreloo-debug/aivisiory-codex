@@ -115,7 +115,7 @@
     "tests/integration/project_switch.py": "7bed0e8b49d168ab6d9c67838ef11b3ad2b04aca50dc3d931d0170975bf9d8bd",
     "tests/integration/history_links.php": "5966a5bd7f695dd98ad4a6b6a411bc15b4e4eea2f2d5f32563d7a022b0242461",
     "tests/integration/customer_routes.py": "8c13c61c0441ac63718b5b62d09a9caac0a021d766486a2290e03ea0ad2dce48",
-    "public/analysis_workspace.php": "bcb42a91b4b8456ac8835c131c3adf447712b24c1240c55f91e7bbbf67a3b179",
+    "public/analysis_workspace.php": "d322c8473dd0f716061a17520908258e78b65bd2ca4e00e1d6dc546aa79cea0a",
     "public/project_route.php": "1f82ef6b109da36c58d315a6ac43fd55a235a62b9700b3be642beb83bae0b2c1",
     "tests/integration/replay_research.py": "bb47603eed80cd66414b1b9aef3e71c1ebbd78a429b8e44fd9aababa19e2967b",
     "tests/research_evidence_mutations.py": "73bd05c4537a12cb176bbf05762a35ad18431f9729d13786ec19f77a9bebd03d",
@@ -145,13 +145,22 @@
     "src/Research/GeoView.php": "fdaba1ef4bddb410aa1e1b9ee775ba614dadfc7b2388d9f6e2ab7dcebf58bdc0",
     "tests/research_discovery.php": "d234944d45053ae4e4ca8d0504884fb18d4a57ec9cd2e4f285e956980657c4a5",
     "tests/browser_discovery.cjs": "924c24777e73d708f865c6a7f65d5385430b9aa2a84993dc716ffee6ea74c80d",
-    "src/Research/History.php": "89e1a4cae4d225549d23207ce72cb5b97a2fc4a6653d376fa9331df84c44b8dd",
-    "src/Research/ResearchImport.php": "6412ddcde83f1cf986206028c650d6a2132251519b5d0aad5c1177322827ea5c",
+    "src/Research/History.php": "95b31e9731b004e5539619d6f336ede2cda949f2f1d27e258be7dd9e43e40171",
+    "src/Research/ResearchImport.php": "95a90ad4d16cb331cbe37830ea3d1d11ade7bbbbbc7c5fb99424d6da78e43706",
     "src/Research/HistoryView.php": "d5223881eb03e9ed1f627bf1554a9a7041d6be287410b1d7dc19df15b8258316",
-    "tests/integration/research_history.php": "afa177de9c93871bffbc5193e87ef8ef42f2f2cf0f829211bf1977179772c392",
-    "tests/integration/research_history_ui.py": "ac0a974a4fc80f18b03b4f6970b19e7f8ba6444694ffc7436ff1706618c73828",
+    "tests/integration/research_history.php": "9d7c7db8e143fc7ae27977da46d0647d593124bb4636d50460c5045996b1e231",
+    "tests/integration/research_history_ui.py": "9776c9ba7f7b27d9c1d51a3ef0c18327e5aab53131769f6dcd323889bcc77e34",
     "sql/066_research_history.sql": "a5b201b01844a6e84a03afd57191979260c1909f2466ce4eb1c74205b449cd1b",
-    "scripts/research_geo.php": "aa9c2364a7dc4ce4ab036389795439d829f11ef1a9c6dc716195d17f047c0738"
+    "scripts/research_geo.php": "aa9c2364a7dc4ce4ab036389795439d829f11ef1a9c6dc716195d17f047c0738",
+    "public/assets/css/study.css": "1bebfacd6f45372fd97dc8208a1fbc6e510517ca970bee40afa75efdd0b662e1",
+    "public/assets/js/study.js": "92b029a8d756f21cdc2dad83420564c76ca1a18ebcfddf3d0bc7c9ac3d1b1d2e",
+    "tests/study.php": "a574b177deab829011775e6962c2418e77446525daa2f650ec2f70d2f7534c32",
+    "src/Research/StudyRevenue.php": "31d7897e46f54e8ba9a6b5fb1f19a6e6f5f4c1a3241a94ad27de344c0785a4ab",
+    "src/Research/Study.php": "900f7d01fe2b3cdfc4e5f38eea0701d29dd97b0b7cc4044bed0391b7e5c1721f",
+    "src/Research/StudySources.php": "8cf3cc85b959578e179ed4bf83199514d07dea1f2861e36a8ebdbc4c2acb4cb1",
+    "src/Research/StudyMarkets.php": "9259c583db4e570ecc4765289ed83a9480720126d68bd83f74042d2e8f1c2032",
+    "src/Research/StudyLabels.php": "00661d9a4f9fbd596b7f22e56e81264f6d2cf53c71b73e882db339968d93be12",
+    "src/Research/StudyView.php": "ad2148c4ac4025bcf0fe29b97c9eac02e58d9926803dfc1ee30f0ab7bb757f3a"
   },
   "chat_scope": {
     "webkit": [
@@ -493,5 +502,24 @@
       "customer_routes"
     ],
     "scope": "Synthetic local MySQL, ru/en/ua, dashboard project continuity and keyboard navigation. Previous browser results remain historical."
+  },
+  "study_recheck": {
+    "scope": "Isolated MySQL and synthetic rows. No provider measurements. Older browser records remain historical.",
+    "engines": [
+      "Chromium",
+      "WebKit"
+    ],
+    "languages": [
+      "ru",
+      "en",
+      "ua"
+    ],
+    "sections": 12,
+    "checks": [
+      "tests/study.php",
+      "tests/integration/research_history.php",
+      "tests/integration/research_history_ui.py"
+    ],
+    "resumed_rows": 501
   }
 }

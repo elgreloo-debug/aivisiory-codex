@@ -42,9 +42,48 @@ try{
     verifyHistory(History::tick($db)==='NO_DATA');
     $h->schedule(0);
     verifyHistory(!$h->page(2)['next']);
+    $s=new AIVisiory\Research\Study('large.example');
+    foreach($s::TYPES as $type=>$label){
+        $rows=$s->examples($type);
+        $v=$h->saveStudy($type,'version',$rows);
+        verifyHistory($v===$h->saveStudy($type,'version',$rows));
+        $copy=$h->studyPage($type,$v,0)['selected'];
+        verifyHistory(count($copy['rows'])===2);
+        $s->run($type,$copy['rows']);
+        refuseHistory(fn()=>$h->studyPage($type===10?11:10,$v,0));
+        $peer=new History($db,$f->tenant,$f->other,$f->projects[0],'large.example');
+        refuseHistory(fn()=>$peer->studyPage($type,$v,0));
+        if($type===10){
+            $more=$h->saveStudy(10,'new',[$rows[0],array_replace($rows[0],['query'=>'coffee 2'])],$v);
+            $new=$h->studyPage(10,$more,0)['selected'];
+            verifyHistory(count($new['rows'])===3&&$new['duplicates']===1);
+        }
+        if(in_array($type,[11,13,14],true)){
+            $h->subscribe($type,1);
+            verifyHistory(History::tick($db)==='CHECKED'&&History::tick($db)==='IDLE');
+            $h->subscribe($type,1);
+            verifyHistory(History::tick($db)==='CHECKED');
+            verifyHistory(count($h->studyPage($type,0,0)['alerts'])===1);
+            $h->subscribe($type,0);
+            verifyHistory(!$h->studyPage($type,0,0)['due']);
+        }
+    }
+    $rows=$s->examples(13);
+    $rows[1]['code']=503;
+    $h->saveStudy(13,'temporary',$rows);
+    $h->subscribe(13,7);
+    verifyHistory(History::tick($db)==='CHECKED');
+    $state=$h->studyPage(13,0,0);
+    $retry=json_decode($state['alerts'][0]['payload'],true)['metrics'][0];
+    verifyHistory($retry['retry']===1&&strtotime($state['due'].' UTC')-time()<=901);
+    $h->subscribe(13,0);
+    $h->subscribe(11,1);
     $h->schedule(14);
     $db->exec("UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=$f->tenant AND user_id=$f->user");
     refuseHistory(fn()=>$h->page(1));
+    refuseHistory(fn()=>$h->studyPage(13,0,0));
+    refuseHistory(fn()=>$h->saveStudy(13,'revoked',$rows));
+    verifyHistory(History::tick($db)==='REVOKED');
     verifyHistory(History::tick($db)==='REVOKED');
     echo "PASS scoped history, imports, replay, GEO scheduling, isolation and revocation\n";
 }finally{$f->cleanup();}

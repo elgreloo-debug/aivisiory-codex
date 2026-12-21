@@ -83,6 +83,80 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                         with page.expect_navigation():
                             page.locator('#private-history form button').last.click()
                         assert 'UTC' in page.locator('#private-history').text_content()
+                for kind in range(10,22):
+                    route=f'{base}/aivisiory/analysis-workspace?project_id={p}&lang={lang}&study={kind}'
+                    response=page.goto(route)
+                    assert response.ok,(kind,response.status,page.inner_text('body')[:120])
+                    assert page.locator('#results tbody tr').count()>=1
+                    if kind==21:
+                        page.select_option('#location','1')
+                        assert 'Manchester' in page.inner_text('tbody tr:visible')
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                    page.fill('#filter','nothing-never-here')
+                    assert not page.locator('tbody tr:visible').count()
+                    page.fill('#filter','')
+                    if kind==10 and lang=='ru':
+                        payload=page.input_value('[name=rows]')
+                        token=page.input_value('#save [name=csrf]')
+                        assert page.request.post(route,form={'label':'test','rows':payload}).status==403
+                        bad=json.loads(payload)
+                        bad[0]['target']='https://foreign.example/'
+                        assert page.request.post(route,form={'csrf':token,'label':'test','rows':json.dumps(bad)}).status==422
+                        assert page.request.get(route+'&research=50').status==422
+                    if kind==21 and lang=='ru':
+                        token=page.input_value('#save [name=csrf]')
+                        assert page.request.post(route,form={'csrf':token,'label':'test','rows':page.input_value('[name=rows]')}).status==422
+                    if lang=='ru' or kind==10:
+                        page.locator('#import summary').click()
+                        if kind==21:page.check('[name=owner]')
+                        if kind==10:
+                            page.locator('#fields input').first.wait_for()
+                            page.click('#add')
+                            assert len(json.loads(page.input_value('[name=rows]')))==3
+                            page.click('#remove')
+                            with page.expect_download() as export:
+                                page.click('#csv')
+                            assert 'coffee' in export.value.path().read_text()
+                        page.fill('[name=label]','<b>Unsafe</b>')
+                        with page.expect_navigation():
+                            page.locator('#save button:not([type])').click()
+                        assert 'version=' in page.url,(kind,page.url,page.inner_text('body')[:100])
+                        assert '<b>Unsafe</b>' in page.inner_text('#results h2')
+                        assert not page.locator('#results h2 b').count()
+                        if kind==10 and lang=='ru':
+                            page.click('#import summary')
+                            row=json.loads(page.input_value('[name=rows]'))[0]
+                            batch=[dict(row,query=f'topic-{i}') for i in range(501)]
+                            batch[-1]['url']='https://wrong.example/'
+                            page.fill('[name=rows]',json.dumps(batch))
+                            page.locator('#save button:not([type])').click()
+                            page.locator('#upload-error').wait_for()
+                            assert '500 / 501' in page.inner_text('#batch-status')
+                            page.click('#upload-error a')
+                            assert page.locator('tbody tr').count()==500
+                            page.click('#import summary')
+                            page.fill('[name=rows]',json.dumps([dict(row,query='topic-500')]))
+                            page.check('[name=append]')
+                            with page.expect_navigation():
+                                page.locator('#save button:not([type])').click()
+                            assert page.locator('tbody tr').count()==501
+                            page.goto(route)
+                        if kind==13:
+                            page.locator('details:last-child summary').last.click()
+                            page.check('[name="disavow[]"]')
+                            page.check('[name=confirm]')
+                            with page.expect_download() as dl:
+                                page.locator('button:has-text("TXT")').click()
+                            assert dl.value.path().read_text()=='domain:review.example\n'
+                        if kind==14:
+                            page.locator('#schedule summary').click()
+                            with page.expect_navigation():
+                                page.locator('#schedule button').click()
+                            assert '—' not in page.inner_text('#schedule summary')
+                    if kind in (10,13,14,15,18,21):
+                        page.locator('#import').evaluate('(d)=>d.open=true')
+                        issues=page.evaluate("async()=> (await axe.run()).violations.map(v=>v.id)")
+                        assert not issues,(lang,kind,issues)
             assert not errors,errors
             print('PASS history UI')
             browser.close()

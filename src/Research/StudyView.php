@@ -1,0 +1,138 @@
+<?php
+declare(strict_types=1);
+use AIVisiory\Research\{Study,StudySources};
+use AIVisiory\Security\Security;
+
+$type=$integer('study');
+$version=isset($_GET['version'])?$integer('version'):0;
+$before=isset($_GET['before'])?$integer('before'):0;
+$study=new Study($active['hostname']);
+$sample=$study->examples($type);
+$back='/aivisiory/analysis-workspace?project_id='.$project.'&lang='.$lang;
+$url=$back.'&study='.$type;
+$error=false;
+$session=$store->studyPage($type,$version,$before);
+if($historyPost){
+    Security::requireCsrf($_POST['csrf']??null);
+    try{
+        if(isset($_POST['disavow'])){
+            if($type!==13||!$version||!is_array($_POST['disavow'])||($_POST['confirm']??'')!=='yes')throw new InvalidArgumentException();
+            $domains=[];
+            foreach($session['selected']['rows'] as $r){
+                $domain=strtolower(parse_url($r['source'],PHP_URL_HOST));
+                if($domain!==$active['hostname']&&filter_var($domain,FILTER_VALIDATE_DOMAIN,FILTER_FLAG_HOSTNAME)
+                   &&in_array($domain,$_POST['disavow'],true))$domains[$domain]='domain:'.$domain;
+            }
+            if(!$domains)throw new InvalidArgumentException();
+            header('Content-Type: text/plain; charset=utf-8');
+            header('Content-Disposition: attachment; filename="disavow-review.txt"');
+            echo implode("\n",$domains),"\n";exit;
+        }
+        if(isset($_POST['frequency'])){
+            if(!in_array($_POST['frequency'],['0','1','7'],true))throw new InvalidArgumentException();
+            $store->subscribe($type,(int)$_POST['frequency']);
+            $dest=$url.($version?'&version='.$version:'').'#schedule';
+        }else{
+            $file=$_FILES['data']??null;
+            $source=$_POST['rows']??'';
+            if($file&&$file['error']!==UPLOAD_ERR_NO_FILE){
+                if($file['error']!==UPLOAD_ERR_OK||$file['size']>1048576||!is_uploaded_file($file['tmp_name']))throw new InvalidArgumentException();
+                $source=file_get_contents($file['tmp_name']);
+            }
+            if($type===21&&($_POST['owner']??'')!=='yes')throw new InvalidArgumentException();
+            $rows=StudySources::parse($type,$source,$active['hostname']);
+            $saved=$store->saveStudy($type,$_POST['label']??'',$rows,isset($_POST['append'])?$version:0);
+            $dest=$url.'&version='.$saved.'#results';
+            if($type===10&&($_POST['chunk']??'')==='1'){
+                header('Content-Type: application/json; charset=utf-8');
+                echo json_encode(['version'=>$saved],JSON_THROW_ON_ERROR);
+                exit;
+            }
+        }
+        header('Location: '.$dest,true,303);exit;
+    }catch(InvalidArgumentException|JsonException|TypeError){$error=true;http_response_code(422);}
+}
+$e=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+$tr=static fn($s)=>explode('|',$s)[['ru'=>0,'uk'=>1,'en'=>2][$lang]];
+$csrf='<input type="hidden" name="csrf" value="'.$e(Security::csrfToken()).'">';
+$selected=$session['selected'];
+$rows=$selected['rows']??$sample;
+$results=$study->run($type,$rows)['result'];
+$title=$tr(Study::TYPES[$type]);
+$labels=require __DIR__.'/StudyLabels.php';
+$name=$selected['label']??'DEMO';
+$hint=match($type){
+10=>'GSC · query + url + clicks. Для zero и searches нужен отдельный источник измерений.|GSC · query + url + clicks. Для zero та searches потрібне окреме джерело.|GSC · query + url + clicks. Use measured search behavior for zero and searches.',
+11=>'Сравнение текстов. Проверьте расхождения вручную и добавьте подтверждение на целевой странице.|Порівняння текстів. Перевірте розбіжності вручну та додайте доказ на сторінці.|Exact comparison. Review discrepancies and publish evidence on the page.',
+12=>'Проверка источника по импортированным отметкам. User-Agent сам по себе не подтверждает робота.|Перевірка за імпортованими ознаками. User-Agent не підтверджує робота.|Verification flags come from the import. User-Agent alone is insufficient.',
+13=>'Баллы за доступную ссылку 40, тему 30, rel 20, анкор 10. Общий IP может быть CDN. В hrefs нужны все URL через пробел.|Бали за доступне посилання 40, тему 30, rel 20, анкор 10. Спільна IP може бути CDN. У hrefs усі URL через пробіл.|Live link 40, topic 30, rel 20, anchor 10. Shared IP may be a CDN. Supply all URLs separated by spaces in hrefs.',
+14=>'Видимость 100 / место. Для прогноза нужны 7 дней подряд. Диапазон по максимальной ошибке за период до 30 дней. Совпадение дат не доказывает связь.|Видимість 100 / місце. Потрібні 7 днів. Межі за найбільшою похибкою до 30 днів. Збіг дат не доводить зв’язок.|Visibility is 100 / rank. Forecast after 7 days with maximum error over up to 30 days. Coincidence is not causation.',
+15=>'Один заказ учитывается один раз. Оценка GSC по долям кликов. Сравнивайте модели отдельно.|Замовлення враховано раз. Оцінка GSC за частками кліків. Порівнюйте моделі окремо.|One count per order. GSC estimates use click shares. Compare models separately.',
+16=>'Прибыль = визиты × конверсия × чек × маржа − расходы. Сигнал при отклонении от сезонной базы на 20%.|Прибуток = візити × конверсія × чек × маржа − витрати. Поріг 20%.|Profit = visits × conversion × order value × margin − costs. Seasonal alert threshold 20%.',
+17=>'Разница средних изменений на URL. Сопоставьте периоды и группы. Причинность не подтверждена.|Різниця середніх змін на URL. Зіставте періоди та групи. Причинність не доведена.|Difference in mean changes per URL. Match groups and periods. Not causal evidence.',
+18=>'Сверьте названия, адреса и телефоны с эталоном филиала. Данные из файла.|Зіставте назви, адреси та телефони з еталоном філії. Дані з файлу.|Compare directory entries with branch details from your file.',
+19=>'Черновики для проверки. Публикация отключена.|Чернетки для перевірки. Публікацію вимкнено.|Review drafts. Publishing disabled.',
+21=>'Выберите филиал из файла владельца. Нет подключения к Google Business Profile. Запись изменений отключена.|Виберіть філію з файлу власника. Google Business Profile не підключено. Зміни вимкнено.|Select a location from the owner’s file. Google Business Profile is offline. No publishing.',
+20=>'Сравнение только в одной точке с одинаковым радиусом и запросом.|Лише однакові координати, радіус і запит.|Match exact coordinates, radius and query.'
+};
+?>
+<!doctype html><html lang="<?=$lang?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><?=$e($title)?> · AIVisiory</title>
+<link rel="stylesheet" href="/aivisiory/assets/css/study.css">
+<script src="/aivisiory/assets/js/report-csv.js" defer></script>
+<script src="/aivisiory/assets/js/study.js" defer></script></head>
+<body><header><a href="<?=$e($back)?>">← <?=$e($active['hostname'])?></a> · AIVisiory</header>
+<main>
+<form method="get"><input type="hidden" name="project_id" value="<?=$project?>"><input type="hidden" name="lang" value="<?=$lang?>">
+<label><?=$tr('Раздел|Розділ|Section')?> <select name="study">
+<?php foreach(Study::TYPES as $k=>$text):?><option value="<?=$k?>" <?=$type===$k?'selected':''?>><?=$tr($text)?></option><?php endforeach?>
+</select></label> <button><?=$tr('Открыть|Відкрити|Open')?></button></form>
+<h1><?=$title?></h1><p><?=$tr($hint)?></p>
+<?php if($error):?><p role="alert"><?=$tr('Проверьте поля, домен, формат и дубли. Данные не изменены.|Перевірте поля, домен, формат та дублі. Дані без змін.|Check fields, host, format and duplicates. No changes saved.')?></p><?php endif?>
+<details id="import" <?=$error?'open':''?>><summary><?=$tr('Импорт и редактирование|Імпорт і редагування|Import and edit')?></summary>
+<form method="post" enctype="multipart/form-data" id="save">
+<?=$csrf?>
+<label><?=$tr('Название версии|Назва версії|Version name')?> <input name="label" maxlength="100" value="<?=$e(is_string($_POST['label']??null)?$_POST['label']:$name)?>" required></label>
+<p>CSV · TSV · JSON · NDJSON · 1 MiB · <?=$type===10?5000:1000?> <?=$tr('строк|рядків|rows')?></p>
+<?php if($type===10):?><p>DataForSEO Labs JSON · keyword_suggestions / related_keywords · location_code · language_code · keyword_info</p><?php endif?>
+<?php if($type===12):?><p>GA4 runReport JSON · date · hostName · landingPage · sessionSource · sessionMedium · sessions · keyEvents · totalRevenue · metadata.currencyCode</p><?php endif?>
+<label><?=$tr('Загрузить вместо текста|Завантажити замість тексту|File overrides text')?> <input type="file" name="data" accept=".json,.jsonl,.ndjson,.csv,.tsv"></label>
+<?php if($type===21):?><label><input name="owner" type="checkbox" value="yes" required> <?=$tr('Есть разрешение владельца на импорт|Є дозвіл власника на імпорт|Owner authorized this import')?></label><?php endif?>
+<div id="row-editor" hidden><label><?=$tr('Редактировать строку|Редагувати рядок|Edit row')?> <input id="line" type="number" min="1" value="1"></label>
+<button type="button" id="add"><?=$tr('Дублировать строку|Дублювати рядок|Duplicate row')?></button>
+<button type="button" id="remove"><?=$tr('Убрать строку|Видалити рядок|Remove row')?></button>
+<div id="fields"></div></div>
+<label><?=$tr('Строки и поля|Рядки та поля|Rows and fields')?> <textarea name="rows" spellcheck="false"><?=$e(is_string($_POST['rows']??null)?$_POST['rows']:json_encode($rows,JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT))?></textarea></label>
+<?php if($version):?><label><input type="checkbox" name="append"> <?=$tr('Продолжить версию|Продовжити версію|Append to version')?> #<?=$version?></label><?php endif?>
+<button><?=$tr('Сохранить новую версию|Зберегти нову версію|Save new version')?></button>
+<p role="alert" id="upload-error" hidden><?=$tr('Пакет отклонён. Проверьте формат, затем откройте последнюю сохранённую версию для продолжения.|Пакет відхилено. Перевірте формат та відкрийте останню збережену версію.|Batch failed. Check the format and reopen the latest saved version to continue.')?> <a href="<?=$e($url)?>#versions"><?=$tr('Версии|Версії|Versions')?></a></p>
+<output id="batch-status" aria-live="polite"></output><progress hidden aria-label="<?=$tr('Сохранение|Збереження|Saving')?>"></progress></form></details>
+<details id="versions" <?=$before?'open':''?>><summary><?=$tr('Мои версии|Мої версії|My versions')?></summary>
+<a href="<?=$e($url)?>">DEMO</a>
+<?php foreach(array_slice($session['versions'],0,20) as $v):?>
+<p><a href="<?=$e($url)?>&amp;version=<?=$v['id']?>">#<?=$v['id']?> · <?=$e($v['label'])?> · <?=$v['size']?> · <?=$v['created_at']?> UTC</a></p>
+<?php endforeach;if(count($session['versions'])>20):?><a href="<?=$e($url)?>&amp;before=<?=$session['versions'][19]['id']?>">← <?=$tr('Ранее|Раніше|Earlier')?></a><?php endif?>
+</details>
+<?php if(in_array($type,[11,13,14],true)):?>
+<details id="schedule" <?=$session['alerts']?'open':''?>><summary><?=$tr('Уведомления в кабинете|Сповіщення в кабінеті|Inbox')?> · <?=$e($session['due']?:'—')?></summary>
+<p><?=$tr('Только новые версии. Без внешних запросов.|Лише нові версії. Без зовнішніх запитів.|New versions only. No external requests.')?></p>
+<form method="post"><?=$csrf?><label><?=$tr('Частота|Частота|Frequency')?> <select name="frequency"><option value="1"><?=$tr('Ежедневно|Щодня|Daily')?></option><option value="7"><?=$tr('Еженедельно|Щотижня|Weekly')?></option><option value="0"><?=$tr('Отключить|Вимкнути|Unsubscribe')?></option></select></label> <button><?=$tr('Применить|Застосувати|Apply')?></button></form>
+<?php foreach($session['alerts'] as $alert)foreach(json_decode($alert['payload'],true)['metrics'] as $m):?>
+<?php if(!empty($m['failed'])):?><p>#<?=$m['version']?> · <?=$tr('Ошибка формата. Нужен новый файл.|Помилка формату. Потрібен новий файл.|Invalid format. Upload a new file.')?></p><?php continue;endif?>
+<p><a href="<?=$e($url)?>&amp;version=<?=$m['version']?>">#<?=$m['version']?></a> · <?=$alert['created_at']?> UTC · <?=$tr('Проверить|Перевірити|Review')?> <?=$m['count']?> · <?=$tr('Повторить|Повторити|Retry')?> <?=$m['retry']?></p>
+<?php endforeach?></details><?php endif?>
+<section id="results"><h2><?=$e($name)?> · <?=count($results)?></h2>
+<?php if($version):?><p>#<?=$version?> · <?=$tr('Дубли исключены|Дублі вилучено|Duplicates removed')?> <?=$selected['duplicates']?></p><?php endif?>
+<?php if($type===21):?><label><?=$tr('Филиал|Філія|Branch')?> <select id="location"><?php foreach($results as $i=>$item):?><option value="<?=$i?>"><?=$e($item['branch'].' · '.$item['location'])?></option><?php endforeach?></select></label><?php endif?>
+<button type="button" id="csv"><?=$tr('Скачать|Завантажити|Download')?> CSV</button>
+<label><?=$tr('Поиск в отчёте|Пошук у звіті|Search report')?> <input type="search" id="filter"></label> <output id="count" aria-live="polite"></output>
+<div role="region" tabindex="0" aria-label="<?=$title?>">
+<table><caption><?=$title?></caption><thead><tr><?php foreach(array_keys($results[0]) as $k):?><th scope="col" data-key="<?=$e($k)?>"><?=$e(isset($labels[$k])?$tr($labels[$k]):$k)?></th><?php endforeach?></tr></thead>
+<tbody><?php foreach($results as $r):?><tr><?php foreach($r as $v):?><td><?=$v===null?'—':(is_bool($v)?($v?$tr('Да|Так|Yes'):$tr('Нет|Ні|No')):$e($v))?></td><?php endforeach?></tr><?php endforeach?></tbody></table></div>
+</section>
+<?php if($version&&$type===13):?><details><summary>Disavow</summary><form id="disavow" method="post"><p role="alert" hidden><?=$tr("Проверьте выбор и доступ|Перевірте вибір і доступ|Check selection and access")?></p><?=$csrf?>
+<?php foreach(array_unique(array_column($results,'domain')) as $d):if($d===$active['hostname'])continue;?>
+<label><input type="checkbox" name="disavow[]" value="<?=$e($d)?>"> <?=$e($d)?></label><?php endforeach?>
+<label><input type="checkbox" name="confirm" value="yes" required> <?=$tr('Я проверил выбор. Только файл.|Я перевірив вибір. Лише файл.|Reviewed. File only.')?></label>
+<button><?=$tr('Скачать|Завантажити|Download')?> TXT</button></form></details><?php endif?>
+</main></body></html>

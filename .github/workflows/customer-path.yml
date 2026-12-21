@@ -67,6 +67,7 @@ jobs:
             python3 -B tests/integration/archive_http.py
             php tests/client_research.php
             php tests/research_scope.php
+            php tests/study.php
             php tests/research_discovery.php
             php tests/customer_requirements.php
             php tests/google_signin_v64.php
@@ -127,6 +128,6 @@ jobs:
             timeout 120s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/history_links.py
             timeout 240s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/page_history_ui.py
             export AXE_SCRIPT="$RUNNER_TEMP/ui/node_modules/axe-core/axe.min.js"
-            timeout 120s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/research_history_ui.py
+            timeout 240s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/research_history_ui.py
             timeout 300s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/research_csv.py
           fi

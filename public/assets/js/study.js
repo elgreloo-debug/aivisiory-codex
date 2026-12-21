@@ -1,0 +1,148 @@
+'use strict';
+const filter=document.querySelector('#filter');
+const entries=Array.from(document.querySelectorAll('tbody tr'),tr=>[tr,tr.innerText.toLowerCase()]);
+filter.addEventListener('input',()=>{
+  const term=filter.value.toLowerCase().trim();
+  let visible=0;
+  for(const [index,[tr,text]] of entries.entries()){
+    tr.hidden=!text.includes(term)||Boolean(branch&&Number(branch.value)!==index);
+    if(!tr.hidden)visible++;
+  }
+  document.querySelector('#count').textContent=visible+' / '+entries.length;
+});
+document.querySelector('#save').addEventListener('submit',async event=>{
+  const form=event.currentTarget;
+  const progress=form.querySelector('progress');
+  progress.hidden=false;
+  const url=new URL(location.href);
+  const file=form.elements.data.files[0];
+  if(url.searchParams.get('study')!=='10'||file&&!file.name.toLowerCase().endsWith('.json'))return;
+  event.preventDefault();
+  if(form.dataset.busy)return;
+  const state=document.querySelector('#batch-status');
+  const error=document.querySelector('#upload-error');
+  const submit=form.querySelector('button:not([type])');
+  form.dataset.busy='yes';
+  submit.disabled=true;
+  error.hidden=true;
+  const data=new FormData(form);
+  try{
+    if(file&&file.size>1048576)throw new Error();
+    const text=file?await file.text():raw.value;
+    if(new Blob([text]).size>1048576)throw new Error();
+    let rows;
+    try{rows=JSON.parse(text);}catch{rows=null;}
+    if(!Array.isArray(rows)||rows.length<=500){
+      HTMLFormElement.prototype.submit.call(form);
+      return;
+    }
+    if(rows.length>5000)throw new Error();
+    data.delete('data');
+    data.set('chunk','1');
+    progress.max=rows.length;
+    progress.value=0;
+    for(let i=0;i<rows.length;i+=500){
+      data.set('rows',JSON.stringify(rows.slice(i,i+500)));
+      if(i)data.set('append','1');
+      const response=await fetch(url,{method:'POST',body:data,mode:'same-origin',redirect:'error'});
+      if(!response.ok)throw new Error();
+      const {version}=await response.json();
+      if(!Number.isSafeInteger(version)||version<1)throw new Error();
+      url.searchParams.set('version',version);
+      url.hash='results';
+      progress.value=Math.min(i+500,rows.length);
+      state.textContent=progress.value+' / '+rows.length;
+      error.querySelector('a').href=url.href;
+    }
+    location.assign(url.href);
+  }catch{
+    error.hidden=false;
+    progress.hidden=true;
+    submit.disabled=false;
+    delete form.dataset.busy;
+  }
+});
+const branch=document.querySelector('#location');
+if(branch){
+  branch.addEventListener('change',()=>filter.dispatchEvent(new Event('input')));
+  filter.dispatchEvent(new Event('input'));
+}
+document.querySelector('#csv').onclick=()=>{
+  const table=document.querySelector('table');
+  const lines=Array.from(table.rows).filter(row=>!row.hidden).map(row=>Array.from(row.cells,c=>c.textContent));
+  window.downloadReportCsv('AIVisiory-'+document.querySelector('[name=study]').value,lines,lines[0].length);
+};
+const editor=document.querySelector('#row-editor');
+const raw=document.querySelector('[name=rows]');
+const line=document.querySelector('#line');
+const fields=document.querySelector('#fields');
+let dataset=[];
+function draw(){
+  const row=dataset[line.valueAsNumber-1];
+  fields.replaceChildren();
+  line.max=dataset.length;
+  document.querySelector('#remove').disabled=dataset.length<=1;
+  if(!row)return;
+  for(const [key,value] of Object.entries(row)){
+    const label=document.createElement('label');
+    label.textContent=document.querySelector('[data-key="'+CSS.escape(key)+'"]')?.textContent||key;
+    const input=document.createElement(typeof value==='boolean'?'select':'input');
+    if(typeof value==='boolean'){
+      input.add(new Option('true','true'));
+      input.add(new Option('false','false'));
+    }else if(key==='date'||key==='dnsDate')input.type='date';
+    input.value=value??'';
+    input.addEventListener('input',()=>{
+      row[key]=typeof value==='boolean'?input.value==='true':input.value;
+      raw.value=JSON.stringify(dataset,null,2);
+    });
+    label.append(input);
+    fields.append(label);
+  }
+}
+function read(){
+  editor.hidden=true;
+  try{
+    dataset=JSON.parse(raw.value);
+    if(!Array.isArray(dataset)||!dataset.length||dataset.some(r=>!r||typeof r!=='object'||Array.isArray(r)||Object.keys(r).length>50))return;
+    line.value='1';
+    draw();
+    editor.hidden=false;
+  }catch{ /* Non-JSON input stays in the server-validated text editor. */ }
+}
+raw.addEventListener('change',read);
+line.addEventListener('change',draw);
+document.querySelector('#add').onclick=()=>{
+  if(!line.checkValidity()||!line.value)return;
+  dataset.push({...dataset[line.valueAsNumber-1]});
+  line.value=dataset.length;
+  raw.value=JSON.stringify(dataset,null,2);
+  draw();
+};
+document.querySelector('#remove').onclick=()=>{
+  if(!line.checkValidity()||!line.value||dataset.length<=1)return;
+  dataset.splice(line.valueAsNumber-1,1);
+  line.value=Math.min(line.valueAsNumber,dataset.length);
+  raw.value=JSON.stringify(dataset,null,2);
+  draw();
+};
+read();
+document.querySelector('#disavow')?.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const form=event.currentTarget;
+  const error=form.querySelector('[role=alert]');
+  error.hidden=true;
+  try{
+    const response=await fetch(location.href,{method:'POST',body:new FormData(form),redirect:'error',mode:'same-origin'});
+    if(!response.ok||!response.headers.get('Content-Type')?.startsWith('text/plain'))throw new Error();
+    const link=document.createElement('a');
+    const url=URL.createObjectURL(await response.blob());
+    link.download='disavow-review.txt';
+    link.href=url;
+    link.hidden=true;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }catch{error.hidden=false;}
+});

@@ -9,7 +9,7 @@ final class ResearchImport {
             throw new \InvalidArgumentException('INVALID_TEXT');
         return trim($v);
     }
-    private static function url(mixed $v,?string $host=null):string {
+    public static function url(mixed $v,?string $host=null):string {
         $url=self::text($v,2048);
         $p=parse_url($url);
         if(!filter_var($url,FILTER_VALIDATE_URL)||!in_array($p['scheme']??'',['https','http'],true)
@@ -18,7 +18,7 @@ final class ResearchImport {
         return $url;
     }
     public static function decode(string $body):array {
-        $body=trim(preg_replace('/^\xEF\xBB\xBF/','',$body));
+        $body=trim(preg_replace('/^\xEF\xBB\xBF/','',$body)," \r\n");
         if($body===''||strlen($body)>1048576)throw new \InvalidArgumentException('SIZE');
         if(in_array($body[0],['[','{'],true)){
             try{
