@@ -4,20 +4,29 @@
   "release_authorized": false,
   "sources": {
     "src/Finance/OperatorWalletQuery.php": "d9c9763cedf0ffbfc9b2574d5d546dca64c9a6931fa91d47e01fe9b1dc0d7c1c",
-    "src/Platform/OperationsReadModel.php": "d4d951e8cd12d6862e0fa653914b597eef534c32c6c971849138c5274ee1f466",
+    "src/Platform/OperationsReadModel.php": "ef227d25ba62df98e8f8cdaca1458d787459f4317ed0cec13e5a273e1d377393",
     "src/Platform/ArchivePage.php": "c57539d40c88c5d3f9e38da7a943bbaf296b978f1226652ca5615e0acfd4999e",
     "public/platform-admin/refunds.php": "f1a95155b5b63d3b563b51254f111f850a1934bc83bf0e0c6b32b5059e542dc4",
     "sql/005_wallet_ledger.sql": "859fc8c51752cd2469fd888317713e925d997988c91b8150bf997ef70f454640",
-    "tests/integration/archive_pages_20261217.php": "13025b4e99e81f9f258a7db22ae7b4a415aef0352ea4f17d7d02134c62503bcb",
+    "tests/integration/archive_pages_20261217.php": "73819961451384af0e1ac3790f81dc34b3cb4e55d1c425f611714c7cf6451266",
     "tests/integration/operator_query_v518.php": "683752862a9aad17e8de54a9d87c1a77e093d3faff9cd2cc11c12580aac9926c",
     "tests/integration/wallet_refund_snapshot.php": "66eb3ed2a771aeb964ce8d4bdd591825418a7d159ab014906bbf7836e5653c47",
     "tests/integration/wallet_mysql_v142.php": "a198a02432e30370166c05270705cd8d24b2731f2b4423f8dee2c76b1306564c",
     "tests/integration/wallet_reconciliation_mysql_v143.php": "a7b40ee3b17a00b2107b1f4bec9dcf30f6102796615e2ef628681e4a05d22551",
     "public/platform-admin/refunds_pagination.php": "7925753c1ead2aabfb8b5ed13d325161a9500d96a5e12652f60473bdb7ab3d47",
-    "tests/integration/wallet_navigation.php": "48cc6a0ef4c59c6293761d511962b4dfd4065f7723b353123e5b49e56c5cca7c"
+    "tests/integration/wallet_navigation.php": "48cc6a0ef4c59c6293761d511962b4dfd4065f7723b353123e5b49e56c5cca7c",
+    "public/platform-admin/operations.php": "dc3e34cdd97b4844f320414ea253d2500509b5b5195b3083f058dc1303f5f19f",
+    "tests/integration/wallet_report_balance.php": "f3a162f224298f7cbc537f891b1f2ee9639b4a1893472dc28eb9f73373de487b",
+    "tests/integration/platform_admin_http_v486.py": "10205a3d5f3ea7176a2c7909bd571a89f82b383231d3957ebfbfd2adee3e9ebc",
+    "src/Finance/WalletReadRepository.php": "330ce552da778ccb1a1aad831d3f74530a24b2ade216028ccb1ace8dadad06e0",
+    "src/Finance/WalletReservationRepository.php": "ceea6f1ef3b9635175515dfcb4608fae1f0ec5d73ba04a83e33f4e09519bcee4",
+    "src/Finance/WalletTopUpRepository.php": "e2122dc6b1cdcae0bdfaf801c425e85a8cc50555a1c4435a38f3cb56b3a32120",
+    "src/Finance/WalletRefund.php": "e718c051599fa7a227abd21de1e381beb1b0ea3e1712c7b8b843522cefd8f635",
+    "src/Finance/OperatorWalletActions.php": "8e262de708d7b694196f3669d12aadf2066539f2d9376062a5a9fb2dbea2457c",
+    "src/Finance/WalletIntegrityAudit.php": "b5291fa23f0b298117d6e4bb0f712c15732ded91cdd5eaac8ecf10cda2b4e7b6"
   },
   "new": {
-    "checks": 859,
+    "checks": 864,
     "rows": 205,
     "plans": {
       "tenant": [
@@ -100,7 +109,7 @@
     }
   },
   "large": {
-    "checks": 1140,
+    "checks": 1145,
     "rows": 100000,
     "plans": {
       "tenant": [
@@ -198,5 +207,311 @@
     "page_size": 20,
     "fixture_size": 53,
     "removed_from_selection": 2
+  },
+  "balance": {
+    "before": "report refunded_cents",
+    "after": "PASS two wallet statements, owner/operator/auditor, gross, credit, net, replay, reserve, cap and one-cent drift",
+    "role_checks": [
+      {
+        "test": "platform admin login page served with CSRF",
+        "status": "PASS"
+      },
+      {
+        "test": "owner password and TOTP authenticate with rotated session",
+        "status": "PASS"
+      },
+      {
+        "test": "owner admin overview links readiness and support",
+        "status": "PASS"
+      },
+      {
+        "test": "authenticated readiness route loads current 349/35 snapshot",
+        "status": "PASS"
+      },
+      {
+        "test": "readiness page offers EN/RU/UA",
+        "status": "PASS"
+      },
+      {
+        "test": "readiness page localizes Ukrainian content",
+        "status": "PASS"
+      },
+      {
+        "test": "readiness rejects non-GET methods",
+        "status": "PASS"
+      },
+      {
+        "test": "owner support queue opens a customer request",
+        "status": "PASS"
+      },
+      {
+        "test": "owner can reply to a customer support request",
+        "status": "PASS"
+      },
+      {
+        "test": "owner can update support ticket status",
+        "status": "PASS"
+      },
+      {
+        "test": "support reply creates a private in-app notification",
+        "status": "PASS"
+      },
+      {
+        "test": "customer can mark support notification as read",
+        "status": "PASS"
+      },
+      {
+        "test": "owner can read support after authentication",
+        "status": "PASS"
+      },
+      {
+        "test": "owner can read data-holds after authentication",
+        "status": "PASS"
+      },
+      {
+        "test": "owner users returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "owner projects returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "owner services returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "owner costs returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "owner billing returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "owner jobs returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "owner security returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "owner audit returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "owner reports returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "owner pricing returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "owner providers returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "owner paypal returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "owner groq-review returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "access revoked after role change to operator",
+        "status": "PASS"
+      },
+      {
+        "test": "support rejects previous session after role change to operator",
+        "status": "PASS"
+      },
+      {
+        "test": "data-holds rejects previous session after role change to operator",
+        "status": "PASS"
+      },
+      {
+        "test": "pricing rejects previous session after role change to operator",
+        "status": "PASS"
+      },
+      {
+        "test": "providers rejects previous session after role change to operator",
+        "status": "PASS"
+      },
+      {
+        "test": "paypal rejects previous session after role change to operator",
+        "status": "PASS"
+      },
+      {
+        "test": "groq-review rejects previous session after role change to operator",
+        "status": "PASS"
+      },
+      {
+        "test": "operator can authenticate",
+        "status": "PASS"
+      },
+      {
+        "test": "operator can read support after authentication",
+        "status": "PASS"
+      },
+      {
+        "test": "operator can read data-holds after authentication",
+        "status": "PASS"
+      },
+      {
+        "test": "operator users returns 403, got 403",
+        "status": "PASS"
+      },
+      {
+        "test": "operator projects returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "operator services returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "operator costs returns 403, got 403",
+        "status": "PASS"
+      },
+      {
+        "test": "operator billing returns 403, got 403",
+        "status": "PASS"
+      },
+      {
+        "test": "operator jobs returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "operator security returns 403, got 403",
+        "status": "PASS"
+      },
+      {
+        "test": "operator audit returns 403, got 403",
+        "status": "PASS"
+      },
+      {
+        "test": "operator reports returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "operator pricing returns 403, got 403",
+        "status": "PASS"
+      },
+      {
+        "test": "operator providers returns 403, got 403",
+        "status": "PASS"
+      },
+      {
+        "test": "operator paypal returns 403, got 403",
+        "status": "PASS"
+      },
+      {
+        "test": "operator groq-review returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "access revoked after role change to auditor",
+        "status": "PASS"
+      },
+      {
+        "test": "support rejects previous session after role change to auditor",
+        "status": "PASS"
+      },
+      {
+        "test": "data-holds rejects previous session after role change to auditor",
+        "status": "PASS"
+      },
+      {
+        "test": "pricing rejects previous session after role change to auditor",
+        "status": "PASS"
+      },
+      {
+        "test": "providers rejects previous session after role change to auditor",
+        "status": "PASS"
+      },
+      {
+        "test": "paypal rejects previous session after role change to auditor",
+        "status": "PASS"
+      },
+      {
+        "test": "groq-review rejects previous session after role change to auditor",
+        "status": "PASS"
+      },
+      {
+        "test": "auditor can authenticate",
+        "status": "PASS"
+      },
+      {
+        "test": "auditor can read support after authentication",
+        "status": "PASS"
+      },
+      {
+        "test": "auditor can read data-holds after authentication",
+        "status": "PASS"
+      },
+      {
+        "test": "auditor users returns 403, got 403",
+        "status": "PASS"
+      },
+      {
+        "test": "auditor projects returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "auditor services returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "auditor costs returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "auditor billing returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "auditor jobs returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "auditor security returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "auditor audit returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "auditor reports returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "auditor pricing returns 403, got 403",
+        "status": "PASS"
+      },
+      {
+        "test": "auditor providers returns 403, got 403",
+        "status": "PASS"
+      },
+      {
+        "test": "auditor paypal returns 200, got 200",
+        "status": "PASS"
+      },
+      {
+        "test": "auditor groq-review returns 403, got 403",
+        "status": "PASS"
+      },
+      {
+        "test": "disabled platform account rejected",
+        "status": "PASS"
+      },
+      {
+        "test": "signed-out platform account rejected",
+        "status": "PASS"
+      }
+    ]
   }
 }

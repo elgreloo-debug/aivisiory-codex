@@ -5,6 +5,28 @@ require_once __DIR__.'/ArchivePage.php';
 
 /** Read-only platform operations views over existing, non-secret application data. */
 final class OperationsReadModel {
+ private const WALLET_COLUMNS=['wallet_id','user_id','currency','available_cents','reserved_cents','operation_count',
+  'charged_cents','refunded_cents','net_charged_cents'];
+ // Aggregate independently. Joining each credit directly to the operation
+ // would multiply its original charge when there are several partial credits.
+ private const WALLET_TOTALS=<<<'SQL'
+ SELECT w.id AS wallet_id,w.user_id,w.currency,w.available_cents,w.reserved_cents,
+        COALESCE(o.operation_count,0) AS operation_count,
+        COALESCE(o.charged,0) AS charged_cents,
+        COALESCE(r.credited,0) AS refunded_cents,
+        COALESCE(o.charged,0)-COALESCE(r.credited,0) AS net_charged_cents
+ FROM wallet_accounts w
+ LEFT JOIN (
+     SELECT wallet_id,COUNT(*) AS operation_count,SUM(charged_cents) AS charged
+     FROM billable_operations GROUP BY wallet_id
+ ) o ON o.wallet_id=w.id
+ LEFT JOIN (
+     SELECT l.wallet_id,SUM(l.available_delta_cents) AS credited
+     FROM wallet_ledger l
+     JOIN billable_operations b ON b.id=l.operation_id AND b.wallet_id=l.wallet_id
+     WHERE l.event_type='REFUND' GROUP BY l.wallet_id
+ ) r ON r.wallet_id=w.id
+ SQL;
  public static function load(\PDO $db,string $view,array|ArchivePage $input=[],?int $operator=null):array {
   $page=is_array($input)?new ArchivePage($input):$input;
   if($operator!==null&&($operator<1||!in_array($view,['projects','services','jobs','reports'],true)))
@@ -39,8 +61,7 @@ final class OperationsReadModel {
      'SELECT service_id,cost_micro_usd,price_micro_usd,target_margin_bps,revision,updated_at FROM platform_service_price_drafts',['service_id','cost_micro_usd','price_micro_usd','target_margin_bps','revision','updated_at'],'service_id','asc')]
    ],
    'billing'=>[
-    ['key'=>'wallets','columns'=>['wallet_id','user_id','currency','available_cents','reserved_cents','operation_count','charged_cents'],'rows'=>$page->rows($db,
-     'SELECT wa.id AS wallet_id,wa.user_id,wa.currency,wa.available_cents,wa.reserved_cents,COUNT(DISTINCT bo.id) AS operation_count,COALESCE(SUM(bo.charged_cents),0) AS charged_cents FROM wallet_accounts wa LEFT JOIN billable_operations bo ON bo.wallet_id=wa.id GROUP BY wa.id,wa.user_id,wa.currency,wa.available_cents,wa.reserved_cents',['wallet_id','user_id','currency','available_cents','reserved_cents','operation_count','charged_cents'],'wallet_id','desc')],
+    ['key'=>'wallets','columns'=>self::WALLET_COLUMNS,'rows'=>$page->rows($db,self::WALLET_TOTALS,self::WALLET_COLUMNS,'wallet_id','desc')],
     ['key'=>'topups','columns'=>['state','topup_count','amount_cents','last_created'],'rows'=>$page->rows($db,
      'SELECT state,COUNT(*) AS topup_count,SUM(amount_cents) AS amount_cents,MAX(created_at) AS last_created FROM wallet_topups GROUP BY state',['state','topup_count','amount_cents','last_created'],'state','asc')]
    ],

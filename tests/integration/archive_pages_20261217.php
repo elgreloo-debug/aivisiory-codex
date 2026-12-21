@@ -10,7 +10,7 @@ final class ArchivePlanStatement extends PDOStatement {
  public static array $last=[];
  protected function __construct(){}
  public function execute(?array $params=null):bool{
-  if(str_contains($this->queryString,' AS refunded_cents')&&str_starts_with($this->queryString,'SELECT '))
+  if(str_contains($this->queryString,' AS refunded_cents')&&str_contains($this->queryString,'o.id,o.state,o.charged_cents')&&str_starts_with($this->queryString,'SELECT '))
    self::$last=[$this->queryString,$params];
   return parent::execute($params);
  }
@@ -98,6 +98,14 @@ try{
    foreach(Ops::load($db,$view,$options) as $section)checkPage(count($section['rows'])<=100,'page bound '.$view);
   }
  }
+ $bill=Ops::load($db,'billing',['q'=>(string)$wallet])[0];
+ $matches=array_values(array_filter($bill['rows'],static fn($row)=>(int)$row['wallet_id']===$wallet));
+ checkPage(count($matches)===1,'single wallet summary');
+ $totals=$matches[0];
+ checkPage((int)$totals['operation_count']===$n,'wallet operation count after refunds');
+ checkPage((int)$totals['charged_cents']===$n*125,'gross amount unaffected by credit count');
+ checkPage((int)$totals['refunded_cents']===200,'wallet credit total');
+ checkPage((int)$totals['net_charged_cents']===$n*125-200,'net charge total');
  $tickets=static fn(array $params)=>ArchivePage::tickets($db,new ArchivePage($params));
  foreach([1,2,(int)ceil($n/100)] as $page){
   $offset=($page-1)*100;
