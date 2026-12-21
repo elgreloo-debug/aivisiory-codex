@@ -64,7 +64,8 @@ final class RetentionInventory {
    $unknown=AccountScope::unknown($db);
    $accountWrites=DeletionEdges::unknown($db,AccountScope::ERASE,false);
    $projectWrites=DeletionEdges::unknown($db,array_merge(['projects','user_notifications'],$policy['project_delete_order']),true);
-   $db->commit();return ['unclassified_review_scope'=>array_values(array_diff($tables,array_keys($coverage))),
+   $projectFields=ErasureFields::project($db,$policy);
+   $db->commit();return ['unreviewed_project_fields'=>$projectFields,'unclassified_review_scope'=>array_values(array_diff($tables,array_keys($coverage))),
      'missing_review_scope_tables'=>array_values(array_diff(array_keys($coverage),$tables)),
      'unreviewed_account_tables'=>$extra,'missing_reviewed_tables'=>$missing,
      'unreviewed_project_writes'=>$projectWrites,'unreviewed_account_writes'=>$accountWrites,'unreviewed_account_fields'=>$unknown,'version'=>'retention-inventory-20261109','policy_version'=>$policy['version'],'read_only'=>true,'deletes_data'=>false,'authorizes_automatic_retention'=>false,'tables'=>$rows,'unreviewed_project_tables'=>$unreviewed,'note'=>'Schema classification only; no business/legal retention duration is inferred. Existing temporary-import expiry/preview is a separate operation; shared/financial/audit records require policy review.'];

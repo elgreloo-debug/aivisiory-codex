@@ -23,6 +23,27 @@ try {
     $prior=$plan();
     $db->prepare("UPDATE users SET password_hash=? WHERE id=?")->execute([\AIVisiory\Auth\Auth::passwordHash(bin2hex(random_bytes(18))),$f->other]);
     edgeCheck(!$prior['blocked']&&!$account()['blocked']);
+    edgeCheck($db->query('SELECT DATABASE()')->fetchColumn()==='aivisiory_integration_test');
+    $probe='extra_'.bin2hex(random_bytes(8));
+    foreach (['projects','service_import_chunks','large_dataset_rows','google_serp_snapshots'] as $table) {
+        $db->exec("ALTER TABLE `$table` ADD COLUMN `$probe` BIGINT NULL");
+        try {
+            $changed=$plan();
+            $scope=RetentionInventory::inspect($db);
+            edgeCheck($changed['blocked']===['SCHEMA_NOT_REVIEWED']);
+            edgeCheck($scope['unreviewed_project_fields']===[$table.'.'.$probe]);
+            edgeCheck($account()['blocked']===($table==='google_serp_snapshots'?['SCHEMA_NOT_REVIEWED']:[]));
+            foreach ([[$prior,'DELETION_PLAN_CHANGED'],[$changed,'DELETION_BLOCKED']] as [$input,$reason]) {
+                try {
+                    ProjectErasure::purge($db,$f->tenant,$f->user,$project,'large.example',$input['sha256'],bin2hex(random_bytes(16)));
+                    throw new LogicException('unreviewed project column');
+                } catch (DomainException $e) { edgeCheck($e->getMessage()===$reason); }
+            }
+        } finally {
+            $db->exec("ALTER TABLE `$table` DROP COLUMN `$probe`");
+        }
+        edgeCheck($plan()===$prior);
+    }
     foreach (['CASCADE','SET NULL'] as $rule) {
         $table='test_child_'.bin2hex(random_bytes(6));
         $db->exec("CREATE TABLE $table (snapshot BINARY(32), FOREIGN KEY(snapshot)
@@ -41,7 +62,7 @@ try {
         } catch (DomainException $e) { edgeCheck($reason===$e->getMessage()); }
     }
     foreach ($created as $table) edgeCheck($db->query("SELECT snapshot FROM $table")->fetchColumn()===$hash);
-    echo "PASS indirect cascade and nullification, stale confirmation, both scopes, original data intact\n";
+    echo "PASS project, two import children, shared snapshot, indirect cascade and nullification, stale confirmation, both scopes, original data intact\n";
 } finally {
     if ($db->inTransaction()) $db->rollBack();
     foreach ($created as $table) $db->exec("DROP TABLE $table");

@@ -1,0 +1,432 @@
+{
+  "account_mail_outbox": {
+    "created_at": "datetime",
+    "id": "bigint",
+    "local_exported_at": "datetime",
+    "payload_ciphertext": "mediumblob",
+    "user_id": "bigint"
+  },
+  "account_tokens": {
+    "consumed_at": "datetime",
+    "created_at": "datetime",
+    "expires_at": "datetime",
+    "id": "bigint",
+    "purpose": "varchar",
+    "token_hash": "binary",
+    "user_id": "bigint"
+  },
+  "ai_registry_admin_permissions": {
+    "can_propose": "tinyint",
+    "can_review": "tinyint",
+    "is_active": "tinyint",
+    "updated_at": "datetime",
+    "user_id": "bigint"
+  },
+  "google_login_identities": {
+    "created_at": "datetime",
+    "google_sub": "varchar",
+    "user_id": "bigint"
+  },
+  "google_serp_snapshots": {
+    "cost_usd": "decimal",
+    "hostname": "varchar",
+    "measured_at": "datetime",
+    "project_id": "bigint",
+    "report": "json",
+    "request_hash": "binary",
+    "requested_at": "datetime",
+    "task_id": "varchar",
+    "tenant_id": "bigint",
+    "user_id": "bigint"
+  },
+  "groq_execution_jobs": {
+    "claim_token": "char",
+    "completed_at": "datetime",
+    "confirmed_at": "datetime",
+    "created_at": "datetime",
+    "error_code": "varchar",
+    "expires_at": "datetime",
+    "id": "char",
+    "language": "char",
+    "operation_id": "bigint",
+    "project_id": "bigint",
+    "provider_request_id_sha256": "char",
+    "report_id": "bigint",
+    "request_key": "char",
+    "service_id": "varchar",
+    "snapshot_json": "json",
+    "snapshot_sha256": "char",
+    "started_at": "datetime",
+    "state": "enum",
+    "tenant_id": "bigint",
+    "user_id": "bigint"
+  },
+  "growth_actions": {
+    "action_key": "char",
+    "baseline_json": "json",
+    "created_at": "datetime",
+    "created_by": "bigint",
+    "id": "bigint",
+    "kind": "enum",
+    "project_id": "bigint",
+    "status": "enum",
+    "tenant_id": "bigint",
+    "updated_at": "datetime",
+    "updated_by": "bigint",
+    "url": "varchar"
+  },
+  "impact_daily_metrics": {
+    "clicks": "bigint",
+    "country": "varchar",
+    "currency": "char",
+    "data_state": "enum",
+    "device": "varchar",
+    "id": "bigint",
+    "imported_at": "datetime",
+    "impressions": "bigint",
+    "key_events": "bigint",
+    "method_version": "varchar",
+    "metric_date": "date",
+    "metric_definition": "varchar",
+    "organic_sessions": "bigint",
+    "position_weighted_sum": "decimal",
+    "project_id": "bigint",
+    "revenue": "decimal",
+    "search_type": "varchar",
+    "source": "enum",
+    "tenant_id": "bigint",
+    "url_id": "bigint"
+  },
+  "large_dataset_chunks": {
+    "dataset_id": "char",
+    "payload_sha256": "binary",
+    "sequence_no": "int"
+  },
+  "large_dataset_rows": {
+    "dataset_id": "char",
+    "identity_sha256": "binary",
+    "row_json": "json",
+    "row_no": "int"
+  },
+  "large_datasets": {
+    "aggregate_json": "json",
+    "byte_count": "int",
+    "created_at": "datetime",
+    "id": "char",
+    "metadata_json": "json",
+    "metadata_sha256": "binary",
+    "next_sequence": "int",
+    "project_id": "bigint",
+    "request_key": "char",
+    "row_count": "int",
+    "service_id": "enum",
+    "source_sha256": "char",
+    "state": "enum",
+    "tenant_id": "bigint",
+    "user_id": "bigint"
+  },
+  "local_page_reports": {
+    "analyzer_version": "varchar",
+    "created_at": "datetime",
+    "id": "bigint",
+    "input_sha256": "binary",
+    "issues": "int",
+    "project_id": "bigint",
+    "report_json": "json",
+    "request_key": "char",
+    "source": "varchar",
+    "tenant_id": "bigint",
+    "url_id": "bigint",
+    "user_id": "bigint"
+  },
+  "network_analysis_runs": {
+    "analyzer_version": "varchar",
+    "completed_at": "datetime",
+    "created_at": "datetime",
+    "error_code": "varchar",
+    "id": "bigint",
+    "input_sha256": "binary",
+    "issues": "int",
+    "project_id": "bigint",
+    "report_json": "json",
+    "request_key": "char",
+    "source": "enum",
+    "state": "enum",
+    "tenant_id": "bigint",
+    "url_id": "bigint",
+    "user_id": "bigint"
+  },
+  "offline_analysis_job_inputs": {
+    "created_at": "timestamp",
+    "input_json": "longtext",
+    "job_id": "varchar",
+    "project_id": "bigint",
+    "user_id": "bigint"
+  },
+  "offline_analysis_job_large_inputs": {
+    "created_at": "timestamp",
+    "input_json": "longtext",
+    "job_id": "varchar",
+    "project_id": "bigint",
+    "user_id": "bigint"
+  },
+  "offline_analysis_job_results": {
+    "created_at": "timestamp",
+    "job_id": "varchar",
+    "project_id": "bigint",
+    "result_json": "longtext",
+    "user_id": "bigint"
+  },
+  "offline_analysis_jobs": {
+    "created_at": "timestamp",
+    "id": "bigint",
+    "job_id": "varchar",
+    "project_id": "bigint",
+    "revision": "int",
+    "service_id": "varchar",
+    "snapshot_json": "longtext",
+    "status": "varchar",
+    "updated_at": "timestamp",
+    "user_id": "bigint"
+  },
+  "operator_project_access": {
+    "operator_id": "bigint",
+    "project_id": "bigint",
+    "tenant_id": "bigint"
+  },
+  "page_set_reports": {
+    "analyzer_version": "varchar",
+    "created_at": "datetime",
+    "id": "bigint",
+    "input_sha256": "binary",
+    "issues": "int",
+    "project_id": "bigint",
+    "report_json": "json",
+    "request_key": "char",
+    "scope_sha256": "binary",
+    "source": "varchar",
+    "tenant_id": "bigint",
+    "user_id": "bigint"
+  },
+  "project_comparison_reports": {
+    "base_report_id": "bigint",
+    "comparison_mode": "enum",
+    "created_at": "datetime",
+    "id": "bigint",
+    "input_sha256": "binary",
+    "project_id": "bigint",
+    "report_json": "json",
+    "request_key": "char",
+    "source": "enum",
+    "target_url_id": "bigint",
+    "tenant_id": "bigint",
+    "user_id": "bigint"
+  },
+  "project_memberships": {
+    "project_id": "bigint",
+    "revoked_at": "datetime",
+    "tenant_id": "bigint",
+    "user_id": "bigint"
+  },
+  "project_report_choices": {
+    "project_id": "bigint",
+    "resource_key": "varchar",
+    "source": "enum",
+    "tenant_id": "bigint",
+    "updated_at": "timestamp",
+    "user_id": "bigint"
+  },
+  "project_urls": {
+    "created_at": "datetime",
+    "id": "bigint",
+    "project_id": "bigint",
+    "tenant_id": "bigint",
+    "url": "varchar",
+    "url_hash": "binary"
+  },
+  "projects": {
+    "archived_at": "datetime",
+    "archived_by_user_id": "bigint",
+    "created_at": "datetime",
+    "hostname": "varchar",
+    "id": "bigint",
+    "tenant_id": "bigint"
+  },
+  "recommendation_events": {
+    "actor_user_id": "bigint",
+    "created_at": "datetime",
+    "event_key": "char",
+    "event_type": "enum",
+    "evidence_json": "longtext",
+    "id": "bigint",
+    "project_id": "bigint",
+    "recommendation_id": "bigint",
+    "tenant_id": "bigint",
+    "url_id": "bigint"
+  },
+  "recommendations": {
+    "check_id": "varchar",
+    "content_json": "longtext",
+    "created_at": "datetime",
+    "finding_key": "char",
+    "id": "bigint",
+    "priority_score": "smallint",
+    "project_id": "bigint",
+    "severity": "enum",
+    "status": "enum",
+    "tenant_id": "bigint",
+    "updated_at": "datetime",
+    "url_id": "bigint"
+  },
+  "seo_action_progress": {
+    "finding_id": "varchar",
+    "fingerprint": "char",
+    "project_id": "bigint",
+    "status": "enum",
+    "tenant_id": "bigint",
+    "updated_at": "datetime",
+    "url_id": "bigint",
+    "user_id": "bigint"
+  },
+  "seo_jobs": {
+    "attempts": "tinyint",
+    "available_at": "datetime",
+    "check_id": "bigint",
+    "created_at": "datetime",
+    "error_code": "varchar",
+    "id": "bigint",
+    "locked_until": "datetime",
+    "project_id": "bigint",
+    "status": "enum",
+    "tenant_id": "bigint",
+    "updated_at": "datetime",
+    "url_id": "bigint",
+    "user_id": "bigint",
+    "worker_token": "char"
+  },
+  "seo_page_checks": {
+    "checked_at": "datetime",
+    "http_status": "smallint",
+    "id": "bigint",
+    "issues": "smallint",
+    "passed": "smallint",
+    "project_id": "bigint",
+    "report_json": "json",
+    "tenant_id": "bigint",
+    "url_id": "bigint",
+    "user_id": "bigint"
+  },
+  "seo_page_link_snapshots": {
+    "captured_at": "datetime",
+    "links_json": "mediumtext",
+    "project_id": "bigint",
+    "tenant_id": "bigint",
+    "url_id": "bigint"
+  },
+  "seo_page_text_snapshots": {
+    "captured_at": "datetime",
+    "project_id": "bigint",
+    "tenant_id": "bigint",
+    "url_id": "bigint",
+    "visible_text": "mediumtext"
+  },
+  "service_alerts": {
+    "created_at": "datetime",
+    "delivery_state": "enum",
+    "event_sha256": "binary",
+    "evidence_json": "json",
+    "id": "bigint",
+    "project_id": "bigint",
+    "run_id": "bigint",
+    "tenant_id": "bigint"
+  },
+  "service_import_chunks": {
+    "payload_sha256": "binary",
+    "sequence_no": "int",
+    "session_id": "char"
+  },
+  "service_import_row_keys": {
+    "row_sha256": "binary",
+    "session_id": "char"
+  },
+  "service_import_sessions": {
+    "aggregate_json": "json",
+    "byte_count": "int",
+    "chain_sha256": "char",
+    "created_at": "datetime",
+    "expires_at": "datetime",
+    "id": "char",
+    "metadata_json": "json",
+    "metadata_sha256": "binary",
+    "next_sequence": "int",
+    "project_id": "bigint",
+    "report_id": "bigint",
+    "request_key": "char",
+    "row_count": "int",
+    "service_id": "varchar",
+    "state": "varchar",
+    "tenant_id": "bigint",
+    "user_id": "bigint"
+  },
+  "service_monitor_rules": {
+    "created_at": "datetime",
+    "id": "bigint",
+    "interval_seconds": "int",
+    "is_active": "tinyint",
+    "last_source_run_id": "bigint",
+    "next_due_at": "datetime",
+    "project_id": "bigint",
+    "rule_key": "varchar",
+    "rules_json": "json",
+    "source_service": "varchar",
+    "tenant_id": "bigint",
+    "user_id": "bigint"
+  },
+  "service_runs": {
+    "analyzer_version": "varchar",
+    "created_at": "datetime",
+    "id": "bigint",
+    "input_sha256": "binary",
+    "issues": "int",
+    "project_id": "bigint",
+    "report_json": "json",
+    "request_key": "char",
+    "service_id": "varchar",
+    "source": "varchar",
+    "state": "enum",
+    "tenant_id": "bigint",
+    "url_id": "bigint",
+    "user_id": "bigint"
+  },
+  "tenant_memberships": {
+    "revoked_at": "datetime",
+    "role": "varchar",
+    "tenant_id": "bigint",
+    "user_id": "bigint"
+  },
+  "user_notifications": {
+    "created_at": "datetime",
+    "event_key": "varchar",
+    "event_type": "enum",
+    "id": "bigint",
+    "read_at": "datetime",
+    "resource_id": "bigint",
+    "tenant_id": "bigint",
+    "user_id": "bigint"
+  },
+  "user_preferences": {
+    "locale": "enum",
+    "updated_at": "datetime",
+    "user_id": "bigint"
+  },
+  "users": {
+    "created_at": "datetime",
+    "credentials_version": "bigint",
+    "deleted_at": "datetime",
+    "email": "varchar",
+    "email_verification_required": "tinyint",
+    "email_verified_at": "datetime",
+    "id": "bigint",
+    "password_hash": "varchar"
+  }
+}

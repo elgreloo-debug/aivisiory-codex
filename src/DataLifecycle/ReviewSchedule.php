@@ -16,7 +16,7 @@ final class ReviewSchedule
         // Recheck on replay too. A valid earlier receipt cannot cover a new schema.
         $schema=RetentionInventory::inspect($db);
         foreach (['unclassified_review_scope','missing_review_scope_tables','unreviewed_account_tables','missing_reviewed_tables','unreviewed_account_fields',
-                  'unreviewed_project_tables','unreviewed_project_writes','unreviewed_account_writes'] as $name) {
+                  'unreviewed_project_tables','unreviewed_project_fields','unreviewed_project_writes','unreviewed_account_writes'] as $name) {
             if (($schema[$name]??null)!==[]) throw new \DomainException('SCHEMA_NOT_REVIEWED');
         }
         if (PayloadFieldReview::fromInventory($schema)['schema_review_required'])
