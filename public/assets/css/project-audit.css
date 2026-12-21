@@ -26,7 +26,7 @@
 #seo-menu small{font-size:.72rem;color:#ded9ff}
 #serp-snapshots{overflow-wrap:anywhere;min-width:0;margin-bottom:1.25rem}#serp-snapshots summary{cursor:pointer;padding:.5rem 0}#serp-snapshots li{margin:.45rem 0}
 #project-audit [data-issue]{margin:.75rem 0;overflow-wrap:anywhere}
-#project-audit [data-issue] summary{box-sizing:border-box;min-height:44px;padding:.75rem;background:white;color:#392176;cursor:pointer}
+#project-audit [data-issue] summary{display:list-item;box-sizing:border-box;min-height:48px;line-height:1.5;padding:14px 12px;color:#392176;cursor:pointer}
 #project-audit [data-issue] summary:focus-visible{outline:3px solid #5934b4;outline-offset:2px}
 /* Do not display the loaded project's reports under an unconfirmed domain. */
 main[data-project-pending] > #seo-menu,

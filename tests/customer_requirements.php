@@ -12,7 +12,15 @@ function sameSet(array $actual,array $expected,string $name):void {
 $root=__DIR__.'/..';
 $spec=file_get_contents($root.'/docs/CLIENT_OWNER_REQUIREMENTS_RU.md');
 preg_match_all('/\]\(([^)]+)\)/',$spec,$links);
-foreach($links[1] as $link)if(!is_file($root.'/docs/'.$link))throw new RuntimeException($link);
+foreach($links[1] as $link){
+    [$file,$anchor]=array_pad(explode('#',$link,2),2,null);
+    $target=$root.'/docs/'.$file;
+    if(!is_file($target))throw new RuntimeException($link);
+    if($anchor===null)continue;
+    preg_match_all('/^#{1,6} +(.+)$/m',file_get_contents($target),$titles);
+    $anchors=array_map(static fn($title)=>str_replace(' ','-',mb_strtolower(trim($title))),$titles[1]);
+    if(!in_array($anchor,$anchors,true))throw new RuntimeException('Missing heading: '.$link);
+}
 $catalog=Catalog::all();
 $main=array_filter($catalog,static fn($v)=>!isset($v['parent_id']));
 preg_match_all('~service/([a-z0-9_]+)\.json~',file_get_contents($root.'/docs/SERVICE_ACCEPTANCE_RU.md'),$accepted);
