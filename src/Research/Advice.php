@@ -20,12 +20,22 @@ final class Advice {
                 }
                 break;
             case 82:
-                $head=['URL','Формат|Формат|Format','TOP 10','Gap'];
-                foreach($a as $i=>$r){
+                $head=['URL','Формат|Формат|Format','TOP 10','Gap',$term,$s->competitor,'Проект|Проєкт|Project'];
+                $formats=[$t('Статья|Стаття|Guide'),$t('Каталог|Каталог|Catalog')];
+                $hits=$counts=[0,0];
+                foreach($s->report(50)[1] as $i=>[$keyword,$rank,$own]){
                     $path=Sample::PATHS[$i];
-                    $rows[]=[$s->competitor.$path,$t(str_starts_with($path,'/guide/')?'Статья|Стаття|Guide':'Каталог|Каталог|Catalog'),$s->ranks[$s->competitor][$i]<=10?'✓':'—',isset($gaps[$i])?'✓':'—'];
+                    $type=str_starts_with($path,'/guide/')?0:1;
+                    $known=is_int($rank);
+                    $topTen=$known&&$rank<=10;
+                    if($known)++$counts[$type];
+                    if($topTen)++$hits[$type];
+                    $rows[]=['https://'.$s->competitor.$path,$formats[$type],$topTen?'✓':($known?'×':'—'),
+                        isset($gaps[$i])?'✓':'—',$keyword,$rank,$own];
                 }
-                $note=$s->competitor.' · '.count($gaps).' × gap';
+                $note=$s->competitor.' · '.Sample::MARKETS[$s->market].' · '.Sample::DEVICES[$s->device].
+                    ' · TOP 10 · '.$formats[0].' '.$hits[0].'/'.$counts[0].' · '.$formats[1].' '.$hits[1].'/'.$counts[1].
+                    ' · '.count($gaps).' × gap';
                 break;
             case 83:
                 $head=['Дата аудита|Дата аудиту|Audit date',$topic,$term,'URL','Спрос / мес.|Попит / міс.|Volume / mo',

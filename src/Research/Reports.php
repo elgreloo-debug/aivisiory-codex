@@ -10,17 +10,36 @@ require_once __DIR__.'/Advice.php';
 final class Reports {
     public array $ideas,$ranks=[],$clicks=[],$sites;
     public string $competitor;
-    public function __construct(public readonly string $host,public readonly int $market,public readonly int $device,
+    private array $topTen=[];
+
+    /** Keep one best result per host regardless of URL count or row order. */
+    public static function bestRanks(array $items):array {
+        $ranks=[];
+        foreach($items as $item){
+            $domain=$item['domain']??null;
+            $rank=$item['position']??null;
+            if(!is_string($domain)||!is_int($rank)||$rank<1||$rank>100)continue;
+            $domain=strtolower(rtrim($domain,'.'));
+            if(!str_contains($domain,'.')||!filter_var($domain,FILTER_VALIDATE_DOMAIN,FILTER_FLAG_HOSTNAME))continue;
+            $ranks[$domain]=min($ranks[$domain]??100,$rank);
+        }
+        return $ranks;
+    }
+
+    public readonly string $host;
+    public function __construct(string $host,public readonly int $market,public readonly int $device,
         public readonly int $q,public readonly int $rival,public readonly int $depth,public readonly string $lang){
+        $this->host=$host=strtolower(rtrim($host,'.'));
         if(!isset(Sample::TERMS[$q],Sample::RIVALS[$rival],Sample::MARKETS[$market],Sample::DEVICES[$device])
             ||!in_array($depth,[10,20,100],true)||!in_array($lang,['en','ru','uk'],true)
-            ||in_array($host,Sample::RIVALS,true)||!filter_var($host,FILTER_VALIDATE_DOMAIN,FILTER_FLAG_HOSTNAME))
+            ||!str_contains($host,'.')||in_array($host,Sample::RIVALS,true)||!filter_var($host,FILTER_VALIDATE_DOMAIN,FILTER_FLAG_HOSTNAME))
             throw new \InvalidArgumentException('Invalid scope');
         $this->competitor=Sample::RIVALS[$rival];
         $this->sites=[$host,...Sample::RIVALS];
         $this->ideas=Sample::ideas($market);
         foreach($this->ideas as $i=>$idea){
-            $places=array_column(Sample::serp($host,$i,$market,$device,6),'position','domain');
+            $places=self::bestRanks(Sample::serp($host,$i,$market,$device,6));
+            $this->topTen[$i]=array_filter($places,static fn($rank)=>$rank<=10);
             foreach($this->sites as $site){
                 $pos=$this->ranks[$site][$i]=$places[$site];
                 $this->clicks[$site][$i]=self::estimate($idea['search_volume'],$pos);
@@ -118,7 +137,7 @@ final class Reports {
                 $head=$id===44?[$date,$pos,'Δ']:[$date,...$sites,...array_map(static fn($site)=>'Δ '.$site,$sites)];
                 $previous=[];
                 for($day=0;$day<7;$day++){
-                    $positions=array_column(Sample::serp($host,$q,$this->market,$this->device,$day),'position','domain');
+                    $positions=self::bestRanks(Sample::serp($host,$q,$this->market,$this->device,$day));
                     $current=$changes=[];
                     foreach($sites as $site){
                         $rank=$positions[$site]??null;
@@ -135,7 +154,7 @@ final class Reports {
                 $head=['Город|Місто|City','Desktop','Mobile'];
                 foreach(Sample::MARKETS as $m=>$name){
                     $row=[explode(',',$name)[0]];
-                    foreach([0,1] as $d)$row[]=array_column(Sample::serp($host,$q,$m,$d,6),'position','domain')[$host];
+                    foreach([0,1] as $d)$row[]=self::bestRanks(Sample::serp($host,$q,$m,$d,6))[$host];
                     $rows[]=$row;
                 }
                 break;
@@ -144,23 +163,36 @@ final class Reports {
                 foreach(Sample::serp($host,$q,$this->market,$this->device,6,$this->depth) as $r)$rows[]=[$r['position'],$r['url']];
                 break;
             case 47:
-                $head=['Домен|Домен|Domain','TOP 10 ∩ TOP 10'];
-                $counts=[];
-                foreach($a as $i=>$idea){
-                    if($this->ranks[$host][$i]>10)continue;
-                    foreach(Sample::serp($host,$i,$this->market,$this->device,6,10) as $r){
-                        $site=$r['domain'];
-                        if($site!==$host)$counts[$site]=($counts[$site]??0)+1;
-                    }
+                $head=['Домен|Домен|Domain','TOP 10 ∩ TOP 10','%','Общие запросы|Спільні запити|Shared queries'];
+                $shared=$own=[];
+                foreach($this->topTen as $i=>$sites){
+                    if(!isset($sites[$host]))continue;
+                    $keyword=$a[$i]['keyword'];
+                    $own[$keyword]=true;
+                    foreach($sites as $site=>$_)if($site!==$host)$shared[$site][$keyword]=true;
                 }
-                arsort($counts);
-                foreach($counts as $site=>$count)$rows[]=[$site,$count];
+                uksort($shared,static fn($x,$y)=>count($shared[$y])<=>count($shared[$x])?:strcmp($x,$y));
+                foreach($shared as $site=>$terms)
+                    $rows[]=[$site,count($terms),round(100*count($terms)/count($own),1),implode(', ',array_keys($terms))];
+                $note=Sample::MARKETS[$this->market].' · '.Sample::DEVICES[$this->device].' · '.
+                    $this->t('Запросы проекта в TOP 10|Запити проєкту в TOP 10|Project queries in TOP 10').' '.count($own).'/'.count($a);
                 break;
             case 48:case 49:case 58:case 59:
                 return $this->trafficReport($id);
             case 50:case 51:
                 $head=[$term,$c,$host,$monthly];
-                foreach(($id===51?$this->gaps():$a) as $i=>$_)$rows[]=[$a[$i]['keyword'],$this->ranks[$c][$i],$this->ranks[$host][$i],$a[$i]['search_volume']];
+                if($id===50)$head[]='Преимущество проекта|Перевага проєкту|Project lead';
+                $measured=static fn($rank)=>is_int($rank)&&$rank>=1&&$rank<=100;
+                foreach(($id===51?$this->gaps():$a) as $i=>$_){
+                    $other=$this->ranks[$c][$i]??null;
+                    $own=$this->ranks[$host][$i]??null;
+                    $volume=$a[$i]['search_volume']??null;
+                    $row=[$a[$i]['keyword'],$measured($other)?$other:'—',$measured($own)?$own:'—',is_int($volume)&&$volume>=0?$volume:'—'];
+                    if($id===50)$row[]=$measured($other)&&$measured($own)?$other-$own:'—';
+                    $rows[]=$row;
+                }
+                $note=Sample::MARKETS[$this->market].' · '.Sample::DEVICES[$this->device].' · 2026-11-28';
+                if($id===50)$note.=' · '.$this->t('Положительная разница означает, что проект выше.|Додатна різниця означає, що проєкт вище.|Positive means the project ranks higher.');
                 break;
             case 52:case 53:case 54:case 55:case 72:
                 $head=[$term,...match($id){52=>['Группа|Група|Group',$monthly],53=>[$monthly,'Город|Місто|City','Последний месяц ряда|Останній місяць ряду|Latest month in series'],54=>['KD / 100'],55=>['CPC · USD'],72=>[$est,'CPC · USD','USD ≈']}];

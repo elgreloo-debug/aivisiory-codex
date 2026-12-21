@@ -179,6 +179,24 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                     if n==44:
                         assert any(r[1]=='Portland' for r in rows)
                         assert not any(r[1]=='Seattle' for r in rows)
+                    if n==47:
+                        for line in data['rows'][1:]:
+                            terms=line[3].split(', ')
+                            assert line in rows and line[0]!='large.example'
+                            assert len(set(terms))==len(terms)==int(line[1]) and 0<float(line[2])<=100
+                    if n==50:
+                        comparison={line[0]:line for line in data['rows'][1:]}
+                        for line in comparison.values():
+                            assert int(line[4])==int(line[1])-int(line[2])
+                            assert line[:4]+[("'"+line[4]) if line[4].startswith('-') else line[4]] in rows
+                    if n==51:
+                        gaps={line[0] for line in data['rows'][1:]}
+                        assert gaps=={q for q,row in comparison.items() if int(row[1])<=10<int(row[2])}
+                    if n==82:
+                        for line in data['rows'][1:]:
+                            assert line in rows and line[0].startswith('https://spokes.example/')
+                            assert line[5:]==comparison[line[4]][1:3]
+                            assert (line[3]=='✓')==(line[4] in gaps)
                     if n in (48,49,58,59):
                         traffic=data['rows'][1:]
                         assert traffic and all(item in rows for item in traffic)

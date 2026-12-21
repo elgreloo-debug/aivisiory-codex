@@ -19,7 +19,8 @@ foreach(['ru','uk','en'] as $lang){
             $chat=$s->report(90)[1];
             verifyScopeResearch($chat===[$comparison],'selected row');
             verifyScopeResearch($comparison===[$s->ideas[$index]['keyword'],$s->ranks[$s->competitor][$index],
-                $s->ranks[$s->host][$index],$s->ideas[$index]['search_volume']],'rank and demand');
+                $s->ranks[$s->host][$index],$s->ideas[$index]['search_volume'],
+                $s->ranks[$s->competitor][$index]-$s->ranks[$s->host][$index]],'rank and demand');
             $request=Requests::plan($s,90,$catalog)[0];
             $facts=json_decode($request['body']['messages'][1]['content'],true,16,JSON_THROW_ON_ERROR);
             verifyScopeResearch($facts['baseline']===$chat && $facts['fields'][1]===$s->competitor

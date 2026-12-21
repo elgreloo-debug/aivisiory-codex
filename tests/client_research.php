@@ -296,6 +296,54 @@ foreach([51,83,89,91,92] as $service){
 $coverage=$forecast->report(86)[1];
 researchCheck($coverage[0]===['city',1,50.0,Sample::TERMS[1][0],'2/3',Sample::TERMS[2][0]],'missing ranks distinct from outside TOP 10');
 researchCheck($coverage[1][2]==='—'&&$coverage[1][4]==='0/3','unmeasured coverage');
+$repeated=[
+    ['domain'=>'Rival.example','position'=>9],
+    ['domain'=>'rival.example.','position'=>2],
+    ['domain'=>'rival.example','position'=>11],
+    ['domain'=>'blog.rival.example','position'=>10],
+    ['domain'=>'outside.example','position'=>100],
+    ['domain'=>'invalid host','position'=>1],
+    ['domain'=>'unranked.example','position'=>null],
+    ['domain'=>'zero.example','position'=>0],
+    ['domain'=>'invalid.example','position'=>101]
+];
+foreach([$repeated,array_reverse($repeated)] as $list){
+    $unique=Reports::bestRanks($list);
+    ksort($unique);
+    researchCheck($unique===['blog.rival.example'=>10,'outside.example'=>100,'rival.example'=>2],'best organic rank per host');
+}
+$case=new Reports('VELO.Example.',0,0,0,0,10,'en');
+researchCheck($case->host==='velo.example'&&!in_array($case->host,array_column($case->report(47)[1],0),true),'exclude normalized project');
+$case->ranks[$case->competitor][0]=null;
+unset($case->ranks[$case->host][1]);
+researchCheck($case->report(50)[1][0][4]==='—'&&$case->report(50)[1][1][4]==='—','no lead for missing ranks');
+researchCheck($case->report(82)[1][0][2]==='—'&&$case->report(82)[1][0][3]==='—','unobserved competitor cannot win');
+foreach(['ru','uk','en'] as $locale)foreach([0,1] as $market)foreach([0,1] as $device)foreach([0,1] as $rival){
+    $site=new Reports('velo.example',$market,$device,0,$rival,10,$locale);
+    $expected=[];$projectCount=0;
+    foreach($site->ideas as $i=>$idea){
+        $hosts=array_unique(array_column(Sample::serp($site->host,$i,$market,$device,6,10),'domain'));
+        if(!in_array($site->host,$hosts,true))continue;
+        ++$projectCount;
+        foreach($hosts as $domain)if($domain!==$site->host)$expected[$domain][]=$idea['keyword'];
+    }
+    [, $matches,$note]=$site->report(47);
+    researchCheck(count($matches)===count($expected)&&str_contains($note,$projectCount.'/9'),'competitor scope');
+    $lastCount=PHP_INT_MAX;$lastSite='';
+    foreach($matches as [$domain,$count,$percent,$queries]){
+        researchCheck($count<$lastCount||($count===$lastCount&&strcmp($lastSite,$domain)<0),'deterministic order');
+        researchCheck($count===count($expected[$domain])&&$percent===round(100*$count/$projectCount,1)
+            &&explode(', ',$queries)===$expected[$domain],'query overlap evidence');
+        $lastCount=$count;$lastSite=$domain;
+    }
+    $gaps=$site->gaps();
+    $urls=array_column($site->report(49)[1],0);
+    foreach($site->report(82)[1] as $i=>[$url,$format,$top,$gap,$phrase,$rank,$own]){
+        researchCheck(in_array($url,$urls,true)&&$phrase===$site->ideas[$i]['keyword']&&$format!=='','page format evidence');
+        researchCheck($rank===$site->ranks[$site->competitor][$i]&&$own===$site->ranks[$site->host][$i]
+            &&($top==='✓')===($rank<=10)&&($gap==='✓')===isset($gaps[$i]),'content strategy rank scope');
+    }
+}
 researchCheck(AIVisiory\Research\AdviceEvidence::guide(91)[0]===51,'economics needs demand and both ranks');
 foreach(['ru','uk','en'] as $lang){
     $loss=false;

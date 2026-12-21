@@ -43,7 +43,7 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
         assert.equal(await page.locator('select[name='+field+']').inputValue(),value);
       }
       assert.equal(await page.locator('tbody tr').count(),100);
-      const contexts = ['48','49','53','57','58','59','71','74','83','84','85','86','87','88','92'].map(id=>[id,'0','0']);
+      const contexts = ['47','48','49','50','51','53','57','58','59','71','74','82','83','84','85','86','87','88','92'].map(id=>[id,'0','0']);
       for (const market of ['0','1']) for (const id of ['73','75','76','77','78','79','80','91']) {
         for (const device of Number(id)<78 || id==='91' ? ['0','1'] : ['0']) contexts.push([id,market,device]);
       }
@@ -102,7 +102,7 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
         }
       }
       assert.deepEqual(errors,[]);
-      console.log('PASS 44 to 46 TOP 100 and 82 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA',lang);
+      console.log('PASS 44 to 46 TOP 100 and 90 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA',lang);
     }
   } finally {
     await browser.close();
