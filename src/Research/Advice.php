@@ -49,21 +49,44 @@ final class Advice {
                     ['QA',$t('Сверить цены и характеристики с первоисточником. Указать дату.|Звірити ціни й характеристики з першоджерелом. Вказати дату.|Check pricing and specifications against dated primary sources.')]];
                 break;
             case 86:
-                $head=[$topic,'TOP 10','%','> 10'];
+                $head=[$topic,'TOP 10','%','> 10','Замеры|Виміри|Measured','Нет замера|Немає виміру|Unmeasured'];
                 foreach(array_unique(array_column(Sample::TERMS,1)) as $group){
-                    $missing=[];$n=0;
-                    foreach($a as $i=>$r)if(Sample::TERMS[$i][1]===$group){
-                        $n++;if($s->ranks[$s->host][$i]>10)$missing[]=$r['keyword'];
+                    $outside=$unknown=[];
+                    $hits=0;
+                    foreach(Sample::TERMS as $i=>[$keyword,$cluster]){
+                        if($cluster!==$group)continue;
+                        $rank=$s->ranks[$s->host][$i]??null;
+                        if(!is_int($rank)||$rank<1||$rank>100)$unknown[]=$keyword;
+                        elseif($rank>10)$outside[]=$keyword;
+                        else ++$hits;
                     }
-                    $rows[]=[$group,$n-count($missing),round(100*(1-count($missing)/$n),1),implode(', ',$missing)?:'—'];
+                    $measured=$hits+count($outside);
+                    $rows[]=[$group,$hits,$measured?round(100*$hits/$measured,1):'—',implode(', ',$outside)?:'—',
+                        $measured.'/'.($measured+count($unknown)),implode(', ',$unknown)?:'—'];
                 }
+                $note=Sample::MARKETS[$s->market].' · '.Sample::DEVICES[$s->device].' · '.
+                    $t('Доля фраз в TOP 10 среди измеренных. Пропуски исключены.|Частка фраз у TOP 10 серед виміряних. Пропуски виключено.|TOP 10 share among measured queries only. Missing ranks excluded.');
                 break;
             case 87:
-                $head=['01.12 – 31.12','−10%','+10%'];
-                $history=[10220,11140,11070,11560,12000,12480];
-                $v=round(end($history)+(end($history)-$history[0])/5);
-                $rows[]=[$v,round(.9*$v),round(1.1*$v)];
-                $note=$t('Клики за июнь–ноябрь. Последний месяц плюс средний прирост. Сценарии, без гарантии.|Кліки за червень–листопад. Останній місяць плюс середній приріст. Сценарії без гарантії.|June–November clicks. Last month plus mean increment. Scenarios only.').' '.implode(' → ',$history);
+                $head=[$term,'Месяц|Місяць|Month','Позиция|Позиція|Rank','Клики ≈|Кліки ≈|Est. clicks','−10%','+10%'];
+                $rank=$s->ranks[$s->host][$q]??null;
+                $note=Sample::MARKETS[$s->market].' · '.Sample::DEVICES[$s->device].' · ';
+                $series=MonthlyDemand::ordered($a[$q]['trend']??[]);
+                $recent=array_slice($series,-6,null,true);
+                if(!is_int($rank)||$rank<1||$rank>100||count($recent)!==6
+                    ||array_key_last($recent)-array_key_first($recent)!==5
+                    ||in_array(null,array_column($recent,'search_volume'),true)){
+                    $note.=$t('Нужны позиция и шесть месяцев спроса подряд.|Потрібні позиція і шість місяців попиту поспіль.|A rank and six consecutive months of demand are required.');
+                    break;
+                }
+                $last=end($recent);
+                $next=sprintf('%04d-%02d',$last['year']+(int)($last['month']===12),$last['month']%12+1);
+                $history=[];
+                foreach($recent as $month)$history[]=Reports::estimate($month['search_volume'],$rank);
+                $v=max(0,(int)round($history[5]+($history[5]-$history[0])/5));
+                $rows[]=[$a[$q]['keyword'],$next,$rank,$v,(int)round(.9*$v),(int)round(1.1*$v)];
+                $note.=$t('Модель при неизменной позиции. Последняя оценка плюс средний прирост за пять интервалов. ±10% — сценарии без гарантии.|Модель за незмінної позиції. Остання оцінка плюс середній приріст за п’ять інтервалів. ±10% — сценарії без гарантії.|Fixed rank model. Latest estimate plus average change over five intervals. ±10% scenarios are not guarantees.').
+                    ' round(volume × 0.30 / rank) · '.implode(' → ',$history);
                 break;
             case 88:
                 $head=['URL','Текст|Текст|Text','Тон|Тон|Tone'];

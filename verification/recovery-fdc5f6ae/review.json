@@ -8,8 +8,8 @@
     "import_payloads": 2,
     "journal_segments": 2,
     "writable": true,
-    "checkpoint_age_seconds": 0.013,
-    "recovery_seconds": 4.895,
+    "checkpoint_age_seconds": 0.032,
+    "recovery_seconds": 8.656,
     "retention_replay": true,
     "snapshot_bytes": 120597,
     "start": 129619,
@@ -33,7 +33,7 @@
     "verification/backup-local-202612201946/review.json": "f7979e288421a0c43ea9a3fddecede11dd2b3f08fde6501b7aa92fa54f54325e",
     "config/backup_objectives.json": "c216e248192f8059d3c7d177ab8800adb61bcd77db6eda26dbeba47455511ce3",
     ".github/workflows/customer-recovery.yml": "f91fe47a0b05e7818ba713f22c04dd268b1f8e71ee479fcec7a0f32bf50e5d30",
-    "src/Research/Page.php": "6b4b65b47ab1c1e4e416b572b834ffd59698d861fd7421998c0247b17569f156",
+    "src/Research/Page.php": "97968992716c60fa81d6676b8ef5eae39d1fcd57f316d343fad2b14eb9b9e5f8",
     "src/DataLifecycle/AccountErasure.php": "d0e2f832ff86fe5a68aa2836420af5462f6e965710677b5a63faaa4329306eec",
     "src/AI/ModelRegistryReviewStore.php": "6e6bb293ba3ae2847d9fb85a0645425a37ecb51a0603961d9b847f45ef7da887"
   },
@@ -114,6 +114,34 @@
   },
   "local_serp_recheck": {
     "scope": "Local account and import restore after advanced search report filters. CI remains historical, only for the SHA shown in ci.",
+    "account_cases": 61,
+    "results": [
+      "PASS 35 storage tables, four groups, 180-day boundary and read-only replay",
+      "PASS 395 checks, 20 imports and replays, both Google services, BOM CSV/semicolon/tab, JSON, JSONL, NDJSON"
+    ]
+  },
+  "local_forecast_previous": {
+    "drill": {
+      "status": "PASS",
+      "scope": "isolated local MySQL checkpoint",
+      "workspace_switched": true,
+      "import_digests": 2,
+      "import_payloads": 2,
+      "journal_segments": 2,
+      "writable": true,
+      "checkpoint_age_seconds": 0.013,
+      "recovery_seconds": 4.895,
+      "retention_replay": true,
+      "snapshot_bytes": 120597,
+      "start": 129619,
+      "stop": 770,
+      "source_offline": true,
+      "network": false
+    },
+    "page_sha256": "6b4b65b47ab1c1e4e416b572b834ffd59698d861fd7421998c0247b17569f156"
+  },
+  "local_forecast_recheck": {
+    "scope": "Local account and import restore after adding demand forecast filters. CI remains historical, only for the SHA shown in ci.",
     "account_cases": 61,
     "results": [
       "PASS 35 storage tables, four groups, 180-day boundary and read-only replay",

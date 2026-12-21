@@ -37,7 +37,11 @@ final class Reports {
     public function gaps():array {
         $g=[];
         foreach($this->ideas as $i=>$idea){
-            if($this->ranks[$this->host][$i]>10 && $this->ranks[$this->competitor][$i]<=10)$g[$i]=$idea['search_volume'];
+            $own=$this->ranks[$this->host][$i]??null;
+            $other=$this->ranks[$this->competitor][$i]??null;
+            $volume=$idea['search_volume']??null;
+            if(is_int($own)&&$own>10&&$own<=100&&is_int($other)&&$other>=1&&$other<=10
+                &&is_int($volume)&&$volume>=0)$g[$i]=$volume;
         }
         arsort($g);
         return $g;

@@ -43,7 +43,7 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
         assert.equal(await page.locator('select[name='+field+']').inputValue(),value);
       }
       assert.equal(await page.locator('tbody tr').count(),100);
-      const contexts = ['48','49','53','57','58','59','71','74','83','84','85','88','92'].map(id=>[id,'0','0']);
+      const contexts = ['48','49','53','57','58','59','71','74','83','84','85','86','87','88','92'].map(id=>[id,'0','0']);
       for (const market of ['0','1']) for (const id of ['73','75','76','77','78','79','80','91']) {
         for (const device of Number(id)<78 || id==='91' ? ['0','1'] : ['0']) contexts.push([id,market,device]);
       }
@@ -64,6 +64,13 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
           assert(result.includes({ru:'повторяющиеся',uk:'повтори',en:'duplicate'}[lang]));
           assert.equal(requests,beforeEdit,'editing must stay local');
         }else assert.equal(await page.locator('[name=market]').inputValue(),market);
+        if(id==='87'){
+          for(const field of ['term','market','device'])
+            assert(await page.locator('select[name='+field+']').isVisible());
+          const source=new URL(await page.locator('main > .remedy > a').getAttribute('href'),page.url());
+          assert.equal(source.searchParams.get('research'),'56');
+          assert.equal(source.searchParams.get('term'),'0');
+        }
         if (id==='91') {
           assert.equal(await page.locator('select[name=device]').inputValue(),device);
           const gap = new URL(await page.locator('main > .remedy > a').getAttribute('href'),page.url());
@@ -95,7 +102,7 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
         }
       }
       assert.deepEqual(errors,[]);
-      console.log('PASS 44 to 46 TOP 100 and 78 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA',lang);
+      console.log('PASS 44 to 46 TOP 100 and 82 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA',lang);
     }
   } finally {
     await browser.close();

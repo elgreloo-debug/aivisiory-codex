@@ -203,6 +203,16 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                         for day,line in enumerate(history[1:],1):
                             expected=[f'{int(history[day-1][i])-int(line[i]):+d}' for i in (1,2,3)]
                             assert line[4:]==expected and line[:4]+["'"+delta for delta in expected] in rows
+                    if n==86:
+                        assert len(data['rows'])==4
+                        for line in data['rows'][1:]:
+                            assert line in rows and line[4]=='3/3' and line[5]=='—'
+                    if n==87:
+                        forecast=data['rows'][1]
+                        assert forecast in rows and forecast[:2]==['buy city bike','2026-12']
+                        rank,estimate,low,high=map(int,forecast[2:])
+                        assert rank>0 and low<=estimate<=high and 'Portland' in raw and 'desktop' in raw
+                        assert 'research=56&' in page.locator('main > .remedy > a').get_attribute('href')
                     if n==83:
                         calendar=data['rows'][1:]
                         assert calendar and calendar[0][0]=='2026-12-01'

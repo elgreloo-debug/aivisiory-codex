@@ -243,6 +243,59 @@ foreach([[$fixture([$row,$row]),[]],[$fixture([['domain'=>'wrong.example']+$row]
     catch(DomainException|UnexpectedValueException){researchCheck(true,'content rejected');}
 }
 
+foreach(['ru','uk','en'] as $locale)foreach([0,1] as $market)foreach([0,1] as $device){
+    foreach(Sample::TERMS as $query=>$term){
+        $forecast=new Reports('velo.example',$market,$device,$query,0,10,$locale);
+        [, $result,$caption]=$forecast->report(87);
+        $history=$forecast->report(44)[1];
+        $position=end($history)[1];
+        $demand=array_column($forecast->report(56)[1],1);
+        $clicks=array_map(static fn($v)=>(int)round($v*.3/$position),$demand);
+        $prediction=(int)round($clicks[5]+($clicks[5]-$clicks[0])/5);
+        researchCheck($result===[[$term[0],'2026-12',$position,$prediction,(int)round(.9*$prediction),(int)round(1.1*$prediction)]],'forecast from 44 and 56');
+        researchCheck(str_contains($caption,Sample::MARKETS[$market])&&str_contains($caption,Sample::DEVICES[$device])
+            &&str_contains($caption,implode(' → ',$clicks)),'scenario history and scope');
+        [$plan]=Requests::plan($forecast,87,$catalog);
+        $facts=json_decode($plan['body']['messages'][1]['content'],true,16,JSON_THROW_ON_ERROR);
+        researchCheck($facts['baseline']===$result&&$facts['assumptions']===$caption&&!$plan['send_allowed'],'offline forecast parity');
+    }
+}
+$forecast=new Reports('velo.example',0,0,0,0,10,'en');
+$baseline=$forecast->report(87);
+$series=$forecast->ideas[0]['trend'];
+$forecast->ideas[0]['trend']=array_reverse($series);
+researchCheck($forecast->report(87)===$baseline,'month order');
+foreach([null,0,101,'3'] as $rank){
+    $invalid=clone $forecast;
+    $invalid->ranks[$invalid->host][0]=$rank;
+    researchCheck($invalid->report(87)[1]===[],'rank required');
+}
+$forecast->ideas[0]['trend']=array_slice($series,1);
+researchCheck($forecast->report(87)[1]===[],'short history');
+$forecast->ideas[0]['trend']=$series;
+$forecast->ideas[0]['trend'][2]['search_volume']=null;
+researchCheck($forecast->report(87)[1]===[],'missing volume');
+$forecast->ideas[0]['trend']=$series;
+$forecast->ideas[0]['trend'][5]['month']=12;
+researchCheck($forecast->report(87)[1]===[],'month gap');
+$forecast->ideas[0]['trend']=[];
+foreach(range(7,12) as $month)$forecast->ideas[0]['trend'][]=['year'=>2026,'month'=>$month,'search_volume'=>$month===7?2000:0];
+researchCheck(array_slice($forecast->report(87)[1][0],1)===['2027-01',$forecast->ranks[$forecast->host][0],0,0,0],'decline floor and year rollover');
+$forecast->ranks[$forecast->host]=[10,11,null];
+$incomplete=clone $forecast;
+$incomplete->ranks[$incomplete->host]=[11,12,13,14,101,15,16,17];
+$incomplete->ranks[$incomplete->competitor]=[10,null,0,11,1,1,1,'1'];
+$incomplete->ideas[0]['search_volume']=0;
+$incomplete->ideas[5]['search_volume']=null;
+$incomplete->ideas[6]['search_volume']=-1;
+researchCheck($incomplete->gaps()===[0=>0],'missing competitor rank cannot trigger a gap');
+foreach([51,83,89,91,92] as $service){
+    $results=$incomplete->report($service)[1];
+    researchCheck(count($results)===($service===92?3:1),'propagate only validated gaps');
+}
+$coverage=$forecast->report(86)[1];
+researchCheck($coverage[0]===['city',1,50.0,Sample::TERMS[1][0],'2/3',Sample::TERMS[2][0]],'missing ranks distinct from outside TOP 10');
+researchCheck($coverage[1][2]==='—'&&$coverage[1][4]==='0/3','unmeasured coverage');
 researchCheck(AIVisiory\Research\AdviceEvidence::guide(91)[0]===51,'economics needs demand and both ranks');
 foreach(['ru','uk','en'] as $lang){
     $loss=false;
