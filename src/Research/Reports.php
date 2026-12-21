@@ -53,13 +53,22 @@ final class Reports {
         if($id>=60 && $id<=70)return $this->linkReport($id,Sample::LINKS);
         switch($id){
             case 44:case 57:
-                $head=$id===44?[$date,$pos,'Δ']:[$date,...$this->sites];
+                $sites=$id===44?[$host]:$this->sites;
+                $head=$id===44?[$date,$pos,'Δ']:[$date,...$sites,...array_map(static fn($site)=>'Δ '.$site,$sites)];
+                $previous=[];
                 for($day=0;$day<7;$day++){
-                    $p=array_column(Sample::serp($host,$q,$this->market,$this->device,$day),'position','domain');
-                    $d=($day+22).'.11';
-                    $rows[]=$id===44?[$d,$p[$host],$day?sprintf('%+d',$prev-$p[$host]):'—']:[$d,$p[$host],$p[$this->sites[1]],$p[$this->sites[2]]];
-                    $prev=$p[$host];
+                    $positions=array_column(Sample::serp($host,$q,$this->market,$this->device,$day),'position','domain');
+                    $current=$changes=[];
+                    foreach($sites as $site){
+                        $rank=$positions[$site]??null;
+                        $current[]=$rank??'—';
+                        $changes[]=isset($previous[$site],$rank)?sprintf('%+d',$previous[$site]-$rank):'—';
+                    }
+                    $rows[]=[($day+22).'.11',...$current,...$changes];
+                    $previous=$positions;
                 }
+                $note=$a[$q]['keyword'].' · '.Sample::MARKETS[$this->market].' · '.Sample::DEVICES[$this->device].' · 2026 · '.
+                    $this->t('Δ за день. Плюс означает рост позиции.|Δ за добу. Плюс означає зростання позиції.|Daily change. Positive means better rank.');
                 break;
             case 45:
                 $head=['Город|Місто|City','Desktop','Mobile'];
@@ -105,12 +114,17 @@ final class Reports {
                 foreach(($id===51?$this->gaps():$a) as $i=>$_)$rows[]=[$a[$i]['keyword'],$this->ranks[$c][$i],$this->ranks[$host][$i],$a[$i]['search_volume']];
                 break;
             case 52:case 53:case 54:case 55:case 72:
-                $head=[$term,...match($id){52=>['Группа|Група|Group',$monthly],53=>[$monthly],54=>['KD / 100'],55=>['CPC · USD'],72=>[$est,'CPC · USD','USD ≈']}];
+                $head=[$term,...match($id){52=>['Группа|Група|Group',$monthly],53=>[$monthly,'Город|Місто|City','Последний месяц ряда|Останній місяць ряду|Latest month in series'],54=>['KD / 100'],55=>['CPC · USD'],72=>[$est,'CPC · USD','USD ≈']}];
                 $sum=0;
                 foreach($a as $i=>$r){
+                    if($id===53){
+                        $months=MonthlyDemand::rows($r['trend']??[]);
+                        $rows[]=[$r['keyword'],$r['search_volume']??'—',Sample::MARKETS[$this->market],$months?end($months)[0]:'—'];
+                        continue;
+                    }
                     $v=$r['search_volume'];$price=$r['cpc_usd'];$clicks=$this->clicks[$host][$i];
                     $cost=round($price*$clicks,2);$sum+=$cost;
-                    $rows[]=[$r['keyword'],...match($id){52=>[Sample::TERMS[$i][1],$v],53=>[$v],54=>[Sample::TERMS[$i][4]],55=>[$price],72=>[$clicks,$price,$cost]}];
+                    $rows[]=[$r['keyword'],...match($id){52=>[Sample::TERMS[$i][1],$v],54=>[Sample::TERMS[$i][4]],55=>[$price],72=>[$clicks,$price,$cost]}];
                 }
                 if($id===55)$note='CPC · United States · USD';
                 if($id===72)$note='CPC · United States · USD · '.$model.' · Σ clicks × CPC ≈ $'.number_format($sum,2);

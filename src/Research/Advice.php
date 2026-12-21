@@ -28,8 +28,15 @@ final class Advice {
                 $note=$s->competitor.' · '.count($gaps).' × gap';
                 break;
             case 83:
-                $head=['Срок|Термін|Due',$topic,$term,'URL'];
-                foreach($gaps as $i=>$v)$rows[]=[(1+count($rows)*4).'.12',Sample::TERMS[$i][1],$a[$i]['keyword'],Sample::PATHS[$i]];
+                $head=['Дата аудита|Дата аудиту|Audit date',$topic,$term,'URL','Спрос / мес.|Попит / міс.|Volume / mo',
+                    'Позиция сайта|Позиція сайту|Site rank',$s->competitor];
+                $start=new \DateTimeImmutable('2026-12-01',new \DateTimeZone('UTC'));
+                foreach($gaps as $i=>$volume){
+                    $date=$start->modify('+'.(3*count($rows)).' days')->format('Y-m-d');
+                    $rows[]=[$date,Sample::TERMS[$i][1],$a[$i]['keyword'],Sample::PATHS[$i],$volume,
+                        $s->ranks[$s->host][$i],$s->ranks[$s->competitor][$i]];
+                }
+                $note=$t('Демо. Аудит каждые три дня по убыванию спроса. Дата не означает публикацию.|Демо. Аудит кожні три дні за спаданням попиту. Дата не означає публікацію.|Demo. Audit every three days in descending demand order. These are not publication dates.');
                 break;
             case 84:case 85:
                 $head=['Блок|Блок|Section','Содержание|Зміст|Content'];
@@ -98,12 +105,21 @@ final class Advice {
                     $t('Чтобы покрыть расходы, нужно дополнительных кликов|Щоб покрити витрати, потрібно додаткових кліків|Additional clicks to break even').' ≥ '.$threshold;
                 break;
             case 92:
-                $head=['Дни|Дні|Days',$act,'KPI'];
-                if($top!==null){
-                    $rows[]=['1–30',$t('Проверить страницу|Перевірити сторінку|Audit page').' '.Sample::PATHS[$top],'HTTP 200'];
-                    $rows[]=['31–60',$t('Обновить материал|Оновити матеріал|Revise content').' · '.$a[$top]['keyword'],'TOP 10'];
-                    $rows[]=['61–90',$t('Повторить замер|Повторити вимірювання|Measure again'),'Gap < '.count($gaps)];
+                $head=['Дни|Дні|Days','Срок|Термін|Due',$term,'URL','Исходная позиция|Початкова позиція|Initial rank',$act,
+                    'Критерий проверки|Критерій перевірки|Verification'];
+                $stages=[
+                    ['1–30',$t('Проверить страницу|Перевірити сторінку|Audit page'),'HTTP 200'],
+                    ['31–60',$t('Обновить материал|Оновити матеріал|Revise content'),$t('Проверены факты и источники|Перевірено факти й джерела|Facts and sources checked')],
+                    ['61–90',$t('Повторить замер|Повторити вимірювання|Measure again'),$t('Сравнить позицию с исходной и целью TOP 10|Порівняти позицію з початковою та ціллю TOP 10|Compare rank with baseline and TOP 10 target')]
+                ];
+                $plan=$s->report(83)[1];
+                foreach($stages as $index=>[$days,$action,$criterion]){
+                    foreach($plan as [$date,,$keyword,$url,,$rank]){
+                        $due=(new \DateTimeImmutable($date,new \DateTimeZone('UTC')))->modify('+'.(30*$index).' days');
+                        $rows[]=[$days,$due->format('Y-m-d'),$keyword,$url,$rank,$action,$criterion];
+                    }
                 }
+                $note=$t('Демо с 01.12.2026. Повторите замер в том же городе и на том же устройстве. TOP 10 — цель без гарантии.|Демо з 01.12.2026. Повторіть вимірювання в тому самому місті на тому самому пристрої. TOP 10 — ціль без гарантії.|Demo from 2026-12-01. Measure again in the same city on the same device. TOP 10 is a target, not a guarantee.');
                 break;
             default:throw new \InvalidArgumentException('Unknown service');
         }

@@ -179,6 +179,27 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                     if n==44:
                         assert any(r[1]=='Portland' for r in rows)
                         assert not any(r[1]=='Seattle' for r in rows)
+                    if n==53:
+                        for line in data['rows'][1:]:
+                            assert line in rows and line[2].startswith('Portland,') and line[3]=='2026-11'
+                    if n==57:
+                        history=data['rows'][1:]
+                        assert len(history)==7 and history[0][4:]==['—']*3
+                        for day,line in enumerate(history[1:],1):
+                            expected=[f'{int(history[day-1][i])-int(line[i]):+d}' for i in (1,2,3)]
+                            assert line[4:]==expected and line[:4]+["'"+delta for delta in expected] in rows
+                    if n==83:
+                        calendar=data['rows'][1:]
+                        assert calendar and calendar[0][0]=='2026-12-01'
+                    if n==92:
+                        phases=data['rows'][1:]
+                        assert len(phases)==3*len(calendar)
+                        for i,item in enumerate(calendar):
+                            for j,window in enumerate(['1–30','31–60','61–90']):
+                                task=phases[j*len(calendar)+i]
+                                assert task[0]==window and task[2:5]==[item[2],item[3],item[5]]
+                                assert task in rows
+                        assert 'research=83&' in page.locator('main > .remedy > a').get_attribute('href')
                     if n==91:
                         assert 'research=51&' in page.locator('main > .remedy > a').get_attribute('href')
                         assert '≥ 108' in page.locator('#report-results > p').inner_text()

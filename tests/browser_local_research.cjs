@@ -2,13 +2,15 @@
 // Offline render of the public demo template. Only the three local assets are served.
 const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
-const {chromium} = require('playwright-core');
+const engines = require('playwright-core');
+const engine = process.env.UI_ENGINE || 'chromium';
+assert(['chromium','webkit','firefox'].includes(engine));
 const assets = new Set(['css/research.css', 'js/report-csv.js', 'js/research.js']);
 const render = String.raw`require 'src/Research/Page.php';
 AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[2], 'market'=>$argv[3], 'device'=>$argv[4], 'depth'=>$argv[5]??'10']);`;
 
 (async () => {
-  const browser = await chromium.launch({executablePath: process.env.CHROME_BIN});
+  const browser = await engines[engine].launch(engine==='chromium'?{executablePath: process.env.CHROME_BIN}:{});
   try {
     const page = await browser.newPage();
     const errors = [];
@@ -41,7 +43,7 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
         assert.equal(await page.locator('select[name='+field+']').inputValue(),value);
       }
       assert.equal(await page.locator('tbody tr').count(),100);
-      const contexts = ['71','74','84','85','88'].map(id=>[id,'0','0']);
+      const contexts = ['53','57','71','74','83','84','85','88','92'].map(id=>[id,'0','0']);
       for (const market of ['0','1']) for (const id of ['73','75','76','77','78','79','80','91']) {
         for (const device of Number(id)<78 || id==='91' ? ['0','1'] : ['0']) contexts.push([id,market,device]);
       }
@@ -93,7 +95,7 @@ AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[
         }
       }
       assert.deepEqual(errors,[]);
-      console.log('PASS 44 to 46 TOP 100 and 62 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA',lang);
+      console.log('PASS 44 to 46 TOP 100 and 70 search, profit, content and review views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA',lang);
     }
   } finally {
     await browser.close();

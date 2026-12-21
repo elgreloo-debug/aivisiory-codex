@@ -194,6 +194,41 @@ foreach(['ru','uk','en'] as $lang){
         $basis=$scope->report(51)[1];
         $source=array_column($basis,null,0);
         researchCheck(count($economics)===count($source)&&str_contains($note,'≥ 108'),'profit threshold and gap count');
+        foreach($scope->report(53)[1] as $i=>[$phrase,$volume,$city,$month]){
+            $idea=$scope->ideas[$i];
+            researchCheck([$phrase,$volume,$city,$month]===[$idea['keyword'],$idea['search_volume'],Sample::MARKETS[$market],'2026-11'],'volume context');
+        }
+        $days=$scope->report(57)[1];
+        $single=$scope->report(44)[1];
+        foreach($days as $day=>$row){
+            researchCheck([$row[0],$row[1],$row[4]]===$single[$day],'project history parity');
+            foreach([1,2,3] as $column)
+                researchCheck($row[$column+3]===($day?sprintf('%+d',$days[$day-1][$column]-$row[$column]):'—'),'per-domain rank movement');
+        }
+        $plan=$scope->report(83)[1];
+        $schedule=$scope->report(92)[1];
+        researchCheck(count($plan)===count($source)&&count($schedule)===3*count($source),'all gaps scheduled');
+        foreach([83=>$plan,92=>$schedule] as $service=>$expectedRows){
+            [$request]=Requests::plan($scope,$service,$catalog);
+            $payload=json_decode($request['body']['messages'][1]['content'],true,16,JSON_THROW_ON_ERROR);
+            researchCheck($payload['baseline']===$expectedRows&&!$request['send_allowed']
+                &&!$request['network_called']&&!$request['billing_eligible'],'local plan and provider payload');
+        }
+        $start=new DateTimeImmutable('2026-12-01');
+        $demand=PHP_INT_MAX;
+        $seen=[];
+        foreach($plan as $i=>[$date,$topic,$term,$path,$volume,$rank,$other]){
+            researchCheck(!isset($seen[$term])&&$source[$term]===[$term,$other,$rank,$volume]&&$volume<=$demand,'unique ordered gap evidence');
+            $seen[$term]=true;
+            $demand=$volume;
+            researchCheck($date===$start->modify('+'.(3*$i).' days')->format('Y-m-d'),'content audit date');
+            foreach(['1–30','31–60','61–90'] as $stage=>$days){
+                [$window,$due,$query,$url,$baseline,$action,$check]=$schedule[$i+$stage*count($plan)];
+                $offset=$start->diff(new DateTimeImmutable($due))->days;
+                researchCheck([$window,$query,$url,$baseline]===[$days,$term,$path,$rank]&&$action&&$check
+                    &&$offset===30*$stage+3*$i&&$offset<30*($stage+1),'phase deadline and page');
+            }
+        }
         $last=INF;
         foreach($economics as [$keyword,$path,$rank,$volume,$current,$target,$gain,$profit,$label]){
             [, $rivalRank,$projectRank,$monthly]=$source[$keyword];
