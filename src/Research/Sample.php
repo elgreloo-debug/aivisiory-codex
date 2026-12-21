@@ -110,7 +110,8 @@ final class Sample {
         return $values;
     }
 
-    public static function ideas(int $market):array {
+    public static function ideas(int $market,?array $cityFixture=null):array {
+        require_once __DIR__.'/SandboxFeed.php';
         $task=DFS::prepare('keyword_ideas',self::IDEA_INPUT)['body'][0];
         $cityTask=DFS::prepare('search_volume',['keywords'=>array_column(self::TERMS,0),
             'location_name'=>self::MARKETS[$market],'language_name'=>'English'])['body'][0];
@@ -124,9 +125,14 @@ final class Sample {
             $cityRows[]=['keyword'=>$term,'search_volume'=>$series[5]['search_volume'],'monthly_searches'=>$series];
         }
         $fixture=self::envelope($task,[['items'=>$items]]);
-        $cityFixture=self::envelope($cityTask,$cityRows);
+        $cityFixture??=['tasks_error'=>0]+self::envelope($cityTask,$cityRows);
         DFS::assertFixtureBinding($task,$fixture);
         DFS::assertFixtureBinding($cityTask,$cityFixture);
+        SandboxFeed::metrics('volume',$cityFixture);
+        foreach($cityFixture['tasks'][0]['result'] as $result){
+            if(!is_string($result['keyword']??null)||!array_key_exists('search_volume',$result))
+                throw new \UnexpectedValueException('INCOMPLETE_DEMO_KEYWORDS');
+        }
         return self::joinIdeas(DFS::normalize('keyword_ideas',$fixture)['items'],
             DFS::normalize('search_volume',$cityFixture)['items']);
     }
@@ -142,10 +148,14 @@ final class Sample {
         foreach(self::TERMS as [$term]){
             $row=$ideas[$term]??null;
             $metrics=$volumes[$term]??null;
-            if(!is_array($row)||!array_key_exists('cpc_usd',$row)||!isset($metrics['search_volume'],$metrics['monthly_searches']))
+            if(!is_array($row)||!array_key_exists('cpc_usd',$row)||!is_array($metrics)
+                ||!array_key_exists('search_volume',$metrics)||!array_key_exists('monthly_searches',$metrics)
+                ||($metrics['search_volume']!==null&&(!is_int($metrics['search_volume'])||$metrics['search_volume']<0))
+                ||($metrics['monthly_searches']!==null&&!is_array($metrics['monthly_searches']))
+                ||($metrics['source']??null)!=='DataForSEO Google Ads')
                 throw new \UnexpectedValueException('INCOMPLETE_DEMO_KEYWORDS');
             $row['search_volume']=$metrics['search_volume'];
-            $row['trend']=$metrics['monthly_searches'];
+            $row['trend']=$metrics['monthly_searches']??[];
             $row['volume_source']=$metrics['source'];
             $rows[]=$row;
         }

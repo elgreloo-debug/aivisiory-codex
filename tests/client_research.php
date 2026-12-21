@@ -65,7 +65,10 @@ foreach(['ru','uk','en'] as $lang){
             researchCheck(str_contains($label,'6/9')&&str_contains($label,Sample::MARKETS[$m])&&str_contains($label,Sample::DEVICES[$d]),'explicit complete cases');
             if($service===49)researchCheck(count($subset)===6,'common URL subset');
             else foreach($subset as [$site,$value]){
-                researchCheck($value===array_sum(array_diff_key($s->clicks[$site],array_flip([1,2,3]))),'common denominator scope');
+                $expectedClicks=0;
+                foreach(array_diff_key($s->ideas,array_flip([1,2,3])) as $index=>$idea)
+                    $expectedClicks+=(int)round($idea['search_volume']*.3/$s->ranks[$site][$index]);
+                researchCheck($value===$expectedClicks,'common denominator scope');
             }
         }
         $zero=clone $s;
@@ -515,5 +518,79 @@ foreach(['ru','uk','en'] as $lang){
         researchCheck(!$source,'all eligible gaps ranked once');
     }
     researchCheck($loss,'loss scenario shown');
+}
+// The exact Ads task may have a measured zero, a null and a missing series in the same response.
+foreach(['ru','uk','en'] as $locale)foreach([0,1] as $city){
+    $base=new Reports('velo.example',$city,0,1,0,10,$locale);
+    $task=Requests::plan($base,53,$catalog)[0]['body'][0];
+    $observations=array_map(static fn($idea)=>['keyword'=>$idea['keyword'],'search_volume'=>$idea['search_volume'],
+        'monthly_searches'=>$idea['trend']],$base->ideas);
+    $observations[1]['search_volume']=null;
+    $observations[1]['monthly_searches']=null;
+    $observations[4]['search_volume']=0;
+    $wrapped=['tasks_error'=>0]+Sample::envelope($task,array_reverse($observations));
+    $partial=new Reports('velo.example',$city,0,1,0,10,$locale,$wrapped);
+    foreach(range(44,92) as $id){
+        [$head,$rows]=$partial->report($id);
+        foreach($rows as $row)researchCheck(count($head)===count($row),'partial response row width '.$id);
+        foreach(Requests::plan($partial,$id,$catalog) as $preview)
+            researchCheck(!$preview['network_called']&&!$preview['send_allowed']&&!$preview['billing_eligible'],'offline partial preview');
+    }
+    $blank=$partial->ideas[1]['keyword'];
+    $free=$partial->ideas[4]['keyword'];
+    researchCheck($partial->report(50)[1][1][3]==='—'&&$partial->report(52)[1][1][2]==='—','missing volume visible');
+    researchCheck($partial->report(53)[1][1]===[$blank,'—',Sample::MARKETS[$city],'—'],'no fallback from other city or country');
+    researchCheck(!$partial->report(56)[1]&&!$partial->report(87)[1],'no synthetic monthly series or forecast');
+    $forecastRequest=Requests::plan($partial,87,$catalog)[0];
+    $facts=json_decode($forecastRequest['body']['messages'][1]['content'],true,16,JSON_THROW_ON_ERROR);
+    researchCheck($facts['actions']===['insufficient']&&!$facts['baseline'],'empty forecast tells model to abstain');
+    foreach([48,49,58,59,72] as $id)researchCheck(str_contains($partial->report($id)[2],'8/9'),'measured coverage '.$id);
+    $cost=$partial->report(72)[1];
+    researchCheck($cost[1][1]==='—'&&$cost[1][3]==='—'&&$cost[4][1]===0&&$cost[4][3]==='0.00','missing and measured zero differ');
+    foreach([51=>0,83=>2,89=>0,91=>0,92=>2] as $service=>$column)
+        researchCheck(!in_array($blank,array_column($partial->report($service)[1],$column),true),'unknown excluded '.$service);
+    $profits=array_column($partial->report(91)[1],null,0);
+    researchCheck(array_slice($profits[$free],3,5)===[0,0,0,0,-75.0],'zero volume retains spend');
+    // A missing aggregate and a missing monthly series are independent.
+    $single=$observations;
+    $single[1]['monthly_searches']=$base->ideas[1]['trend'];
+    $single[4]['monthly_searches']=null;
+    $different=['tasks_error'=>0]+Sample::envelope($task,$single);
+    $seriesOnly=new Reports('velo.example',$city,0,1,0,10,$locale,$different);
+    $volumeOnly=new Reports('velo.example',$city,0,4,0,10,$locale,$different);
+    researchCheck(count($seriesOnly->report(56)[1])===6&&count($seriesOnly->report(87)[1])===1
+        &&$seriesOnly->report(53)[1][1][1]==='—','observed months independent of unknown aggregate');
+    researchCheck(!$volumeOnly->report(56)[1]&&!$volumeOnly->report(87)[1]
+        &&$volumeOnly->report(53)[1][4][1]===0,'no inference of months from aggregate');
+    $allMissing=array_map(static fn($row)=>['search_volume'=>null,'monthly_searches'=>null]+$row,$observations);
+    $emptyScope=new Reports('velo.example',$city,0,1,0,10,$locale,['tasks_error'=>0]+Sample::envelope($task,$allMissing));
+    foreach([48,49,51,56,58,59,83,87,89,91,92] as $id)
+        researchCheck(!$emptyScope->report($id)[1],'no traffic estimate or recommendation without demand '.$id);
+    researchCheck(count($emptyScope->report(50)[1])===9&&count($emptyScope->report(55)[1])===9,
+        'positions and CPC available independently');
+    $partial->ideas[4]['search_volume']=4200;
+    $partial->ranks[$partial->host][4]=15;
+    $profit=array_column($partial->report(91)[1],null,0)[$free];
+    researchCheck(array_slice($profit,3,5)===[4200,84,420,336,160.2],'refresh baseline with updated rank and volume');
+    foreach(['market','cost','missing','duplicate','negative','wrong series','count'] as $invalid){
+        $bad=$wrapped;
+        $slot=&$bad['tasks'][0];
+        switch($invalid){
+            case 'market':$slot['data']['location_name']=Sample::MARKETS[1-$city];break;
+            case 'cost':$slot['cost']=.001;break;
+            case 'missing':unset($slot['result'][0]['search_volume']);break;
+            case 'duplicate':$slot['result'][1]=$slot['result'][0];break;
+            case 'negative':$slot['result'][0]['search_volume']=-1;break;
+            case 'wrong series':$slot['result'][0]['monthly_searches']='bad';break;
+            case 'count':$slot['result_count']=0;break;
+        }
+        unset($slot);
+        try{
+            Sample::ideas($city,$bad);
+            researchCheck(false,'unsafe envelope '.$invalid);
+        }catch(DomainException|UnexpectedValueException $error){
+            researchCheck(true,'rejected envelope '.$invalid);
+        }
+    }
 }
 echo "PASS $n checks, 49 demo services, 39 existing operations, 3 languages, zero live requests\n";

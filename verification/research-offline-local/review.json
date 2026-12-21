@@ -14,7 +14,7 @@
   ],
   "php_flags": "-d display_errors=stderr -d allow_url_fopen=0 -d disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client -d zend.assertions=1 -d assert.exception=1",
   "results": [
-    "PASS 19978 checks, 49 demo services, 39 existing operations, 3 languages, zero live requests",
+    "PASS 22690 checks, 49 demo services, 39 existing operations, 3 languages, zero live requests",
     "PASS 216 query contexts and 147 filter forms, no transport",
     "PASS city volume, country CPC, reviews, reorder and missing data guards",
     "PASS city and point isolation, 500 m grid orientation, rating coverage and 9 invalid inputs in local reports",
@@ -68,15 +68,15 @@
     "PASS 49 pending notices, undo and keyboard focus en"
   ],
   "sources": {
-    "tests/client_research.php": "b001b7dda4c0594149b04913d6def0c121f81f3020e1645e75a01d25b5c3743a",
-    "tests/research_scope.php": "0b4cab4d8dc7a7eddf7ab53db19ee9f1f9438abddc1dea221ff37d2138f8f6b4",
+    "tests/client_research.php": "2f43acc49d176ff21213f69eed39110f881b99b6ca79d7344f02ca56aee0dd56",
+    "tests/research_scope.php": "3a33668d36f7ec7af177d6952d471c459d8aec0f9e9259086829e5020e95a2e2",
     "tests/research_sandbox.php": "3a60a3d67dcc85b0fd98271b73ce14bddbbbf6d86cab6aa8ae97eba9998e49d5",
     "tests/dataforseo_connection.php": "047b0baacdb3c636cd3a3884f183954d06c5c375008ad525a3f1f50b08ed753a",
     "tests/serp_fixture_scope.php": "6223b7e146bf0104237704cd8e4bc2295a2b05cc9412cb66c46b5b70efe101aa",
     "tests/advice_evidence.php": "a49bcba5f45c509d69b54ba3d1f80be24554af40895801fce900053b253b54a0",
     "tests/groq_contract_v134.php": "a18d7f55bad5aacb2ff06df2cfd25d5c215a48d9a2d4150e1c0fd29088a85290",
     "tests/groq_contract_hardening_v146.php": "297c9e994b672de2a44da19c1a64aef370b364851dc77b1b27989cff2b275f6e",
-    "src/Research/Advice.php": "38833ab6afa5fc604392982005da6de0ff25c3f3ce465ffacc8353a155a652da",
+    "src/Research/Advice.php": "24fd331106bae9fdb2ce211ba85bacbdcbc5b7e57287abf3874dcdd64cb312e9",
     "src/Research/AdviceEvidence.php": "71ee062586daadd68d922a9fcc78641b43f410e29be2a28d169530f83038817f",
     "src/Research/GoogleSerp.php": "809872abd380a911b24ccff7a22a505b88d3fd300e81fb091c48f8e58820a79f",
     "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
@@ -84,9 +84,9 @@
     "src/Research/MonthlyDemand.php": "2f45d73af02f771e195dd6d9d0f1fb145ea4c7eba48f5ada42840ef406228fca",
     "src/Research/Page.php": "97968992716c60fa81d6676b8ef5eae39d1fcd57f316d343fad2b14eb9b9e5f8",
     "src/Research/ProjectAudit.php": "5d066767ad15726610ab47d6eb324ffb537b3b64d80c1c24da68d68bd8687f1b",
-    "src/Research/Reports.php": "3c167369c6d605e6f53c7efa567303f4354eb0419d6391436a268868ff196587",
+    "src/Research/Reports.php": "9a431eee3bd512835a62811a4a6dcce681f88ee1b61bbd3d8d1a01394d2eefef",
     "src/Research/Requests.php": "263b931ec3232a253a3d2a5cea732588732831b880a270ec39d2f9ede7082d66",
-    "src/Research/Sample.php": "5149a5a10d7d440905eef9aed11181275ac691f060ad9c850b740f1e75e41ccd",
+    "src/Research/Sample.php": "70e0fa4837bf58282a2778da0b767d4479d462103f658a7b08625cc6a300407c",
     "src/Research/SandboxFeed.php": "c1842e9d96964a451909cef72df3247852345be6b70f6934c3d045d057fd5e8f",
     "src/Research/SerpPanel.php": "931a42a5fd53022fdcc992cf00a6e5ee59dfed9be43a2447312597d01b85da3c",
     "src/Platform/DataForSeoConnection.php": "44a57c9ff3029552dd7a1ca7596724b6879b36089849ace1d48e903525e529b3",
@@ -267,7 +267,8 @@
     "competitors": "47 distinct shared terms and best rank, 50 lead, 51 measured gaps, 82 URL and format coverage, 90 exact selected row. Synthetic inputs in 24 comparison contexts, 216 query selections.",
     "keyword_metrics": "52 seed membership, 54 scoped Labs difficulty response, 55 missing and zero CPC, 72 click cost and coverage at city and device scope. No provider request sent.",
     "link_review": "60 placements, 64 reasons and manual review, 65 and 66 topical donors and 67 destination status. All 49 catalog services at two widths and three locales per engine.",
-    "intent_review": "81 whole words, conflicting and absent intent. 89 demand, priority URL, zero demand, comparison with 83 and 30-day rank check."
+    "intent_review": "81 whole words, conflicting and absent intent. 89 demand, priority URL, zero demand, comparison with 83 and 30-day rank check.",
+    "demand_review": "Synthetic Google Ads city response, two markets and three locales. 49 reports and previews with explicit null and measured zero. Partial traffic coverage, missing forecast and current rank in profit estimates. Seven invalid envelopes per context rejected."
   },
   "audit_template": {
     "Chromium": [

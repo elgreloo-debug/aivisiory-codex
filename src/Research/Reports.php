@@ -8,7 +8,7 @@ require_once __DIR__.'/MonthlyDemand.php';
 require_once __DIR__.'/Advice.php';
 
 final class Reports {
-    public array $ideas,$ranks=[],$clicks=[],$sites;
+    public array $ideas,$ranks=[],$sites;
     public string $competitor;
     private array $topTen=[];
 
@@ -28,7 +28,7 @@ final class Reports {
 
     public readonly string $host;
     public function __construct(string $host,public readonly int $market,public readonly int $device,
-        public readonly int $q,public readonly int $rival,public readonly int $depth,public readonly string $lang){
+        public readonly int $q,public readonly int $rival,public readonly int $depth,public readonly string $lang,?array $cityFixture=null){
         $this->host=$host=strtolower(rtrim($host,'.'));
         if(!isset(Sample::TERMS[$q],Sample::RIVALS[$rival],Sample::MARKETS[$market],Sample::DEVICES[$device])
             ||!in_array($depth,[10,20,100],true)||!in_array($lang,['en','ru','uk'],true)
@@ -36,13 +36,12 @@ final class Reports {
             throw new \InvalidArgumentException('Invalid scope');
         $this->competitor=Sample::RIVALS[$rival];
         $this->sites=[$host,...Sample::RIVALS];
-        $this->ideas=Sample::ideas($market);
+        $this->ideas=Sample::ideas($market,$cityFixture);
         foreach($this->ideas as $i=>$idea){
             $places=self::bestRanks(Sample::serp($host,$i,$market,$device,6));
             $this->topTen[$i]=array_filter($places,static fn($rank)=>$rank<=10);
             foreach($this->sites as $site){
-                $pos=$this->ranks[$site][$i]=$places[$site];
-                $this->clicks[$site][$i]=self::estimate($idea['search_volume'],$pos);
+                $this->ranks[$site][$i]=$places[$site]??null;
             }
         }
     }
@@ -154,7 +153,7 @@ final class Reports {
                 $head=['Город|Місто|City','Desktop','Mobile'];
                 foreach(Sample::MARKETS as $m=>$name){
                     $row=[explode(',',$name)[0]];
-                    foreach([0,1] as $d)$row[]=self::bestRanks(Sample::serp($host,$q,$m,$d,6))[$host];
+                    foreach([0,1] as $d)$row[]=self::bestRanks(Sample::serp($host,$q,$m,$d,6))[$host]??'—';
                     $rows[]=$row;
                 }
                 break;
@@ -248,7 +247,7 @@ final class Reports {
                 break;
             case 56:
                 $head=[$date,$monthly,'Δ %'];
-                $rows=MonthlyDemand::rows($a[$q]['trend']);
+                $rows=MonthlyDemand::rows($a[$q]['trend']??[]);
                 break;
             case 71:case 74:
                 return ContentSample::report($this,$id);

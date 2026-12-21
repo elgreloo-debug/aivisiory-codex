@@ -65,7 +65,7 @@ foreach(Sample::MARKETS as $market=>$location){
     $local[0]['search_volume']=0;
     verifyScopeResearch(Sample::joinIdeas($s->ideas,$local)[0]['search_volume']===0,'zero city volume');
     $missing=$unknown=$duplicate=$local;
-    $missing[0]['search_volume']=null;
+    unset($missing[0]['search_volume']);
     $unknown[0]['keyword']='other';
     $duplicate[0]=$duplicate[1];
     foreach([$missing,$unknown,$duplicate,array_slice($local,1)] as $bad){

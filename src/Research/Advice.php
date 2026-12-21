@@ -140,7 +140,7 @@ final class Advice {
                 $value=$marginCents*$ratePercent;
                 $threshold=intdiv($costCents*100+$value-1,$value);
                 foreach($gaps as $i=>$v){
-                    $current=$s->clicks[$s->host][$i];
+                    $current=Reports::estimate($v,$s->ranks[$s->host][$i]);
                     $target=Reports::estimate($v,3);
                     $gain=$target-$current;
                     $net=$gain*$value-$costCents*100;
