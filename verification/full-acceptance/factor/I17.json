@@ -1,15 +1,16 @@
 {
     "object": "factor/I17",
-    "reviewer": "Codex · bounded review of SEO menu, project audit and report help",
-    "sha": "d015e84b0410f29465f29f8cffb359c65be27149",
+    "reviewer": "Codex · техническая повторная проверка изменений на синтетических данных. Без ручной приёмки владельцем.",
+    "sha": "16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e",
     "ci": {
-        "sha": "d015e84b0410f29465f29f8cffb359c65be27149",
+        "sha": "16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e",
         "status": "PASS",
-        "evidence": "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json"
+        "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json"
     },
     "sources": {
+        "public/analysis_workspace.php": "2bc88aa7d6d927f2a724f3566342df75b8ac29963e23f296806b9d7c0c1a7e14",
+        "src/Research/Menu.php": "3dee8d3d73a42f1b29bd2b298ff4ef3f883dc2cede06e8f14fa5a935f1718e70",
         "src/ServiceWorkbench/View.php": "2359086228e8df99df1698d255a7cd963ff75cfccb317e7d4aa6c41e617cc5f4",
-        "public/analysis_workspace.php": "9e515834824de3435eea165dff3e875ad22cbc0d899b9eb3e7a928991516e251",
         "public/assets/js/service-workbench.js": "66c5d58689ebbb5524c578c5fd2897ede149ea9171ad3553a62be9a22c77ee0f",
         "docs/factor-specs/I.md": "b94f80a30c7132da33b5ff7ab86e063ecd2c7f2923b3402d9ca5c51ea77beb5f",
         "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
@@ -43,8 +44,7 @@
         "src/Seo/RobotsMetaPolicy.php": "858acd2c202329ddf498490361d044cd5c5af674f9073eca8ae9507b75058b94",
         "src/Audit/HttpEvidence.php": "48a262d0715a7a886bfd54887a527a615bd318e750ceb49e907df02727484533",
         "src/Crawl/UrlReference.php": "5ffa1eb5968077529cc24cdf096d1c4bce5c670e82aa103f91a53417ccbc1700",
-        "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
-        "src/Research/Menu.php": "922aea3e2fa9f08f492988a8d0dea7659d4c2ad819bfd085c7b2f84903215b85"
+        "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f"
     },
     "evidence": {
         "verification/specs-c1bc5c3c/run.json": "5eb35d13b16406681fcd0bc2fd9dd2e0c7dec9f86614e0f977a153c49a55cef1",
@@ -55,27 +55,28 @@
         "docs/OBSERVED_REVIEW_RU.md": "12bb04c3628ec6f08dd537c143ff2c1727e9b48acd60c2d6e0714e83fe629c8e",
         "verification/observed-review-a84c329b/page-after.json": "1d52f120ae8d631246c107391f20140248dbcf272fc78b419cb6db0b3f6273dd",
         "verification/observed-review-a84c329b/page-before.json": "984eae223a2dffec1a6803aa344f5502035108a165a1779975a859435569e649",
-        "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json": "a11637a4a78bfb4d6f773510f4b199604c99afa15c7a4197f4dcdcec8a95c9d0"
+        "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json": "a11637a4a78bfb4d6f773510f4b199604c99afa15c7a4197f4dcdcec8a95c9d0",
+        "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json": "f2b8b82a8141908c81d3804a93fc2545d87a9602a4eebd2cb64f3c765de84ac9"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json",
+            "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json",
             "recheck_group": "verification/specs-c1bc5c3c/README.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json",
+            "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json",
             "recheck_group": "verification/observed-review-a84c329b/README.md"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json",
+            "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json",
             "recheck_group": "verification/observed-review-a84c329b/README.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json",
+            "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json",
             "recheck_group": "docs/OBSERVED_REVIEW_RU.md"
         }
     }

@@ -1,14 +1,15 @@
 {
     "object": "factor/A01",
-    "reviewer": "Codex technical review · A01 action workspace visibility, saved report and export",
-    "sha": "1072b89008f881f026fa75c0d7d2de945d91c756",
+    "reviewer": "Codex · техническая повторная проверка изменений на синтетических данных. Без ручной приёмки владельцем.",
+    "sha": "16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e",
     "ci": {
-        "sha": "1072b89008f881f026fa75c0d7d2de945d91c756",
+        "sha": "16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e",
         "status": "PASS",
-        "evidence": "verification/rechecks/1072b89008f881f026fa75c0d7d2de945d91c756.json"
+        "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json"
     },
     "sources": {
-        "public/seo_action_workspace.php": "1a81bc0888320ea1f92d25d7beec72319ce239d2fe3f6cfbecf3a5b87ca14845",
+        "public/seo_action_workspace.php": "6e2ec8e537ebab760eb5d174e21bad8d9a712cec1a7031e933dd0212bb180950",
+        "src/Research/Menu.php": "3dee8d3d73a42f1b29bd2b298ff4ef3f883dc2cede06e8f14fa5a935f1718e70",
         "src/ServiceWorkbench/ComparisonPresentation.php": "116bbcfdb881f36904e05108718ace5b4f514aa22582c2f0bd955e9a4bf27cc0",
         "tests/integration/export_scope.php": "8bf697e09c3a32689d3679dcf3fd7381248e47ac505e5fbce7d8a43d39f3f706",
         "tests/integration/export_scope.py": "038652c7a6c74d6510903495686912be0fe1e7de56430375526742b272bae612",
@@ -112,7 +113,6 @@
         "src/Seo/ResponseChain.php": "4360f42f491e282e8b9866e5751fc9457f05b8f3d89b39a9245ad461504fe32e",
         "src/ServiceWorkbench/MetricText.php": "2a864553d5922911886531cb18bc0c265bec560ea6a23aebb6ba48649a8e4c97",
         "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
-        "src/Research/Menu.php": "922aea3e2fa9f08f492988a8d0dea7659d4c2ad819bfd085c7b2f84903215b85",
         "tests/integration/report_access_cycle.py": "34077092c661a7c6b1ba7f738a9f590505620f181f1383dfcd86e8cf197cec6d",
         "tests/integration/disposable_http.py": "876e6a388898606fd1f26c67241e0783e4dbcee86afe7ba6f34c9f56bf00c5e0",
         "tests/comparison_currency_display.php": "21c761f64e0775d4854a9f41e262cee8946ff5624c5388ce42e2d3ba82b6e4aa",
@@ -175,27 +175,28 @@
         "verification/rechecks/49a0b9abfca330019ceec33b104f4c9bfd0bc506.json": "f47e6efd70e1a0398785026525c70dab8cd372503a3695a11ecba6de9678440b",
         "verification/rechecks/45f1ab5c6bd8d845fdb37e24ab79849ea88995a7.json": "8fc0f2469ae268c1420bcb3da9cb66564e02f4ccf918992040e7f30c24421835",
         "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json": "3abe12c002bbe257f6b4b71dfb564457e9166cec7c71b0b0569c4c7d78d7b756",
-        "verification/rechecks/1072b89008f881f026fa75c0d7d2de945d91c756.json": "66a610d667a8637244549339e5a51195377cdd6160553dd324e1f2786048f487"
+        "verification/rechecks/1072b89008f881f026fa75c0d7d2de945d91c756.json": "66a610d667a8637244549339e5a51195377cdd6160553dd324e1f2786048f487",
+        "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json": "f2b8b82a8141908c81d3804a93fc2545d87a9602a4eebd2cb64f3c765de84ac9"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/1072b89008f881f026fa75c0d7d2de945d91c756.json",
+            "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json",
             "recheck_group": "verification/html9-20261217/acceptance.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/1072b89008f881f026fa75c0d7d2de945d91c756.json",
+            "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json",
             "recheck_group": "verification/html9-20261217/acceptance.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/1072b89008f881f026fa75c0d7d2de945d91c756.json",
+            "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json",
             "recheck_group": "verification/growth-20261217/acceptance.json"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/1072b89008f881f026fa75c0d7d2de945d91c756.json",
+            "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json",
             "recheck_group": "verification/growth-20261217/acceptance.json"
         }
     }

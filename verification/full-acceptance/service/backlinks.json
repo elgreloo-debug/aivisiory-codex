@@ -1,17 +1,18 @@
 {
     "object": "service/backlinks",
-    "sha": "c66ca9ddb50ced2b9405abe039379403e0df5e1a",
-    "reviewer": "Codex technical review · comparison presentation, group keys, currency and source localization",
+    "sha": "16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e",
+    "reviewer": "Codex · техническая повторная проверка изменений на синтетических данных. Без ручной приёмки владельцем.",
     "ci": {
-        "sha": "c66ca9ddb50ced2b9405abe039379403e0df5e1a",
+        "sha": "16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e",
         "status": "PASS",
-        "evidence": "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json"
+        "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json"
     },
     "sources": {
+        "public/analysis_workspace.php": "2bc88aa7d6d927f2a724f3566342df75b8ac29963e23f296806b9d7c0c1a7e14",
+        "src/Research/Menu.php": "3dee8d3d73a42f1b29bd2b298ff4ef3f883dc2cede06e8f14fa5a935f1718e70",
         "src/ServiceWorkbench/ComparisonPresentation.php": "116bbcfdb881f36904e05108718ace5b4f514aa22582c2f0bd955e9a4bf27cc0",
         "src/ServiceWorkbench/NativeImport.php": "ba8f44291358693a6e63cbf80d8cb653816f88d4e763df724608943a0082c77f",
         "public/assets/js/service-workbench.js": "66c5d58689ebbb5524c578c5fd2897ede149ea9171ad3553a62be9a22c77ee0f",
-        "public/analysis_workspace.php": "9e515834824de3435eea165dff3e875ad22cbc0d899b9eb3e7a928991516e251",
         "src/ServiceWorkbench/View.php": "2359086228e8df99df1698d255a7cd963ff75cfccb317e7d4aa6c41e617cc5f4",
         "src/ServiceWorkbench/PageFactors.php": "21bd1892d88631556e44fba988397de4194661f3996190d0eb051a5ae431b427",
         "src/ServiceWorkbench/PageFactorText.php": "d5d9cacaab795eea4ec6492a0f192c14f09de270b8ad6c6346e4244c9503bcf8",
@@ -123,7 +124,6 @@
         "tests/pdf_visible_words.php": "86055d5f4f8d4c321dba96a634bc26ebc02dbac9dedd561dd31523760ea952f7",
         "tests/page_factors.php": "c369dc53fc09bea7cdf3cf8a76d04a5058ebf0328ecd152f1cc96fd70a4ae9d6",
         "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
-        "src/Research/Menu.php": "922aea3e2fa9f08f492988a8d0dea7659d4c2ad819bfd085c7b2f84903215b85",
         "src/ServiceWorkbench/NativeResponseGuard.php": "57ddd8a9659fc1d407dd8bc7da77eb7d17d24125bbb745f2496b1afdeebed268",
         "tests/native_response_guard.php": "1f9d83e66c85e2efbf3a669536f18c8a52289a964a79d01781f88b96b575e18a",
         "tests/comparison_currency_display.php": "21c761f64e0775d4854a9f41e262cee8946ff5624c5388ce42e2d3ba82b6e4aa",
@@ -179,47 +179,48 @@
         "verification/rechecks/563f175ab2fc0d187b41780140468ac19c02749f.json": "ee49d3fa62ef18b4765be388c889872fdc560d62e0d1c94cd1ae929196d15dfa",
         "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json": "a11637a4a78bfb4d6f773510f4b199604c99afa15c7a4197f4dcdcec8a95c9d0",
         "verification/rechecks/27fe4b3ba77801a501ab27d4d5e08508e5ac826d.json": "d8e5860dd429343b6a920c2575573161f836ac894c2ea2e50e20ee2cad006186",
-        "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json": "3abe12c002bbe257f6b4b71dfb564457e9166cec7c71b0b0569c4c7d78d7b756"
+        "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json": "3abe12c002bbe257f6b4b71dfb564457e9166cec7c71b0b0569c4c7d78d7b756",
+        "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json": "f2b8b82a8141908c81d3804a93fc2545d87a9602a4eebd2cb64f3c765de84ac9"
     },
     "gates": {
         "invalid_empty_boundary": {
             "status": "PASS",
-            "evidence": "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json",
+            "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json",
             "recheck_group": "verification/backlinks-service-20261218/review.json"
         },
         "persistence_and_access": {
             "status": "PASS",
-            "evidence": "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json",
+            "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json",
             "recheck_group": "verification/backlinks-service-20261218/review.json"
         },
         "row_size_time_limits": {
             "status": "PASS",
-            "evidence": "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json",
+            "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json",
             "recheck_group": "verification/backlinks-service-20261218/review.json"
         },
         "repeat_cancel_retry": {
             "status": "PASS",
-            "evidence": "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json",
+            "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json",
             "recheck_group": "verification/backlinks-service-20261218/review.json"
         },
         "complete_specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json",
+            "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json",
             "recheck_group": "verification/backlinks-chain-20261218/review.json"
         },
         "all_branch_oracles": {
             "status": "PASS",
-            "evidence": "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json",
+            "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json",
             "recheck_group": "verification/backlinks-chain-20261218/review.json"
         },
         "recommendation_chain": {
             "status": "PASS",
-            "evidence": "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json",
+            "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json",
             "recheck_group": "verification/backlinks-chain-20261218/review.json"
         },
         "visual_pdf_and_reading_order": {
             "status": "PASS",
-            "evidence": "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json",
+            "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json",
             "recheck_group": "verification/p0-20261218/review.json"
         }
     }

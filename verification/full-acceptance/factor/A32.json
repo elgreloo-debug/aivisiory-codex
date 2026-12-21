@@ -1,13 +1,14 @@
 {
     "object": "factor/A32",
-    "reviewer": "Codex technical review · comparison presentation, group keys, currency and source localization",
-    "sha": "c66ca9ddb50ced2b9405abe039379403e0df5e1a",
+    "reviewer": "Codex · техническая повторная проверка изменений на синтетических данных. Без ручной приёмки владельцем.",
+    "sha": "16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e",
     "ci": {
-        "sha": "c66ca9ddb50ced2b9405abe039379403e0df5e1a",
+        "sha": "16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e",
         "status": "PASS",
-        "evidence": "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json"
+        "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json"
     },
     "sources": {
+        "src/Research/Menu.php": "3dee8d3d73a42f1b29bd2b298ff4ef3f883dc2cede06e8f14fa5a935f1718e70",
         "src/ServiceWorkbench/ComparisonPresentation.php": "116bbcfdb881f36904e05108718ace5b4f514aa22582c2f0bd955e9a4bf27cc0",
         "public/assets/js/service-workbench.js": "66c5d58689ebbb5524c578c5fd2897ede149ea9171ad3553a62be9a22c77ee0f",
         "src/ServiceWorkbench/View.php": "2359086228e8df99df1698d255a7cd963ff75cfccb317e7d4aa6c41e617cc5f4",
@@ -60,7 +61,6 @@
         "src/ServiceWorkbench/MetricText.php": "2a864553d5922911886531cb18bc0c265bec560ea6a23aebb6ba48649a8e4c97",
         "tests/queue_report_metric32.php": "c241ec98564427f0fdfc7674583b9d105526a9f74091d88cc45d308811d8fd0f",
         "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
-        "src/Research/Menu.php": "922aea3e2fa9f08f492988a8d0dea7659d4c2ad819bfd085c7b2f84903215b85",
         "tests/comparison_currency_display.php": "21c761f64e0775d4854a9f41e262cee8946ff5624c5388ce42e2d3ba82b6e4aa",
         "tests/history_group_options.php": "c60c0f0782372eb0ecfffd3ab03464e24d039e64c5d202d73410d6d3d14bd782"
     },
@@ -97,27 +97,28 @@
         "verification/rechecks/bcd839ec4f6710321b56b91a07ab09d499ed2b8c.json": "86db322cacbadb03b87c7b9c026f551ee7bdb49556804cf24cac514c05f11388",
         "verification/rechecks/bb045913813b165f76fbbc6770051b2a62b315ee.json": "f0a9a235d9ea0948e8d5c4a6efe4eb2e1aa79996f1b978568df3c509e3d8ca76",
         "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json": "a11637a4a78bfb4d6f773510f4b199604c99afa15c7a4197f4dcdcec8a95c9d0",
-        "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json": "3abe12c002bbe257f6b4b71dfb564457e9166cec7c71b0b0569c4c7d78d7b756"
+        "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json": "3abe12c002bbe257f6b4b71dfb564457e9166cec7c71b0b0569c4c7d78d7b756",
+        "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json": "f2b8b82a8141908c81d3804a93fc2545d87a9602a4eebd2cb64f3c765de84ac9"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json",
+            "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json",
             "recheck_group": "verification/crawl-access-20261218/acceptance.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json",
+            "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json",
             "recheck_group": "verification/crawl-access-20261218/acceptance.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json",
+            "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json",
             "recheck_group": "verification/crawl-access-20261218/review.json"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json",
+            "evidence": "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json",
             "recheck_group": "verification/crawl-access-20261218/review.json"
         }
     }

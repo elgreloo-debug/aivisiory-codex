@@ -1,0 +1,56 @@
+{
+  "criterion": "backup:local",
+  "revision": "16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e",
+  "previous_evidence": "verification/backup-local-202612201946/review.json",
+  "ci": {
+    "conclusion": "success",
+    "databaseId": 50806490608,
+    "headSha": "16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e",
+    "name": "Local backup and recovery",
+    "status": "completed",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50806490608"
+  },
+  "sources": {
+    "tests/p0_policy.php": "b0b697fc8dbafabbe0bab7a5805b1428879cf038d81c6537a000a25cd849f69f",
+    "tests/schedule_health_20261115.php": "693d98fb3abeec7f73ca631510b45d6bc73576a7a767a357bb2ed056860b9e5c",
+    "tests/backup_notifications_20261106.php": "e57bcded54ec53134fdcc4db11020448941edf5ec5d452f2940bfb631ffdea6f",
+    "tests/backup_alert_contention_20261122.php": "fc79f0d8652abf3d5d8bd35391a1ee47593c46e2e912c1ab1a2f28b7c892b887",
+    "tests/integration/operations_readiness_20261115.php": "c3cab4d371dc25b8e20526ae6ce7813b38d20d9e3c78924e7286f2365c178140",
+    "tests/integration/backup_local.php": "e7d9111caa34bdf2439fd57ac2deffc1408c590436b28d7f951bccd8f845f389",
+    "tests/integration/stream_backup_rotation_20261106.php": "a784b9b18d8f50244171fd9f624336650d9310b6364fffe0acf9b67bf529ebcc",
+    "src/Operations/LocalSchedule.php": "49cc5a619acb2eacfeec16f19b265577f9ef6ebf6733fb29131ba48688ebc17f",
+    "src/Operations/BackupAlert.php": "cce7494326313b27de679fe5245fe848b5f2710ee06a25e3ac33835bbeccde82",
+    "src/Operations/ScheduleHealth.php": "deebb975500296f09e3dd99c58b911e74cc42a026d3ffd33f2c566188899e9af",
+    "src/Operations/OperationsConfig.php": "a996cb74e6dbbd9093459152bb7088d690987367217b14574acdcdc418b3de80",
+    "src/Operations/PrivateOperationsPath.php": "af7d9aaaafd4fd1f182ec9ec2535f2fe932b5c1ef99806999c94f7d191f113fc",
+    "src/Operations/StreamBackupRotation.php": "e7f851930c7588cf32bf6bdb383aab8fb39c60b9674930ed1c4c535a228623e2",
+    "src/Operations/StreamSnapshot.php": "a7c3279048937d6039a2a0359692f09bd1dcfb904b1d5f8eec344376f6e0a75a",
+    "scripts/operations_schedule.php": "02ce6584a1e457743de07762ff4ca84ba6e9e1eed5337bd725bb1a0a58a381bc",
+    "scripts/operations_health.php": "36d7d6a45fb841dc15987981546f78f0421e762104503e170f4b6c4acf763a5b",
+    "src/Db.php": "d4906ec42f10cf1e404ac0449fdc89e720bcdbf92bad7425d6cbd405214e84b0",
+    "tests/integration/stream_snapshot_restore_20261106.php": "62b5373eec8df6de03ebe9841e80f19ede0f5d722a6b95de0c578a096c06063b",
+    "src/DataLifecycle/ReviewPolicy.php": "5992a74aa69c82a2b37e4350dc2584d5db4a21195856b5626fe38e8ca0b0f080",
+    "src/DataLifecycle/Policy.php": "eef12feda74df27dda1b2293efa795809218b0544ffdc0e25dd59b13fdffb6b8",
+    "config/data_lifecycle_policy.json": "60bf1c2aac3bf4ada6cb258958fc6200138b645aa8063e0122fb5a7cfda041fc"
+  },
+  "scope": "Synthetic fixtures on isolated GitHub Actions runners. No production approval.",
+  "object": "backup:local",
+  "reviewer": "Codex",
+  "restore": {
+    "status": "PASS",
+    "assertions": 13,
+    "fixture_rows": 1000000,
+    "archive_bytes": 338111502,
+    "tables": 82,
+    "total_restored_rows": 1000121,
+    "duration_seconds": 160.676,
+    "peak_php_bytes": 26226688,
+    "scope": "Actual full-schema local export/isolated restore beyond64MiB, one-million binary/generated/timestamp rows, wrong-key and oversized-row guards. No offsite/PITR/failover certification.",
+    "local_drill": {
+      "rpo_hours": 24,
+      "rto_hours": 4,
+      "within_rpo": null,
+      "within_rto": true
+    }
+  }
+}

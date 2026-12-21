@@ -163,5 +163,34 @@
             ],
             "scope": "PHP-rendered localized history, actual comparison JS, all 30 services, both sides, appended row, 9 standalone types, 6 mixed pairs, grouping refusal, manual ID and duplicate prevention"
         }
+    },
+    "comparison_recheck": {
+        "revision": "16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e",
+        "ci": {
+            "conclusion": "success",
+            "databaseId": 50811160674,
+            "headSha": "16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e",
+            "name": "History presentation",
+            "status": "completed",
+            "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811160674"
+        },
+        "local_binding": {
+            "status": "PASS",
+            "locales": [
+                "en",
+                "ru",
+                "uk",
+                "ua"
+            ],
+            "scope": "PHP-rendered localized history, actual comparison JS, all 30 services, both sides, appended row, 9 standalone types, 6 mixed pairs, grouping refusal, manual ID and duplicate prevention"
+        },
+        "checks": [
+            "PASS history pairs=492 refusals=22 sha256=5eb544f21577dcfa45cbf174ddd0d25278ca0068f5d812e8a9c1abc9e3966a1c",
+            "PASS 132 HTML and PDF grouped comparisons, all GSC and GA4 choices in 4 locale codes",
+            "PASS 240 HTML and PDF comparisons, methods, versions and five time zones",
+            "PASS 16 readable HTML and PDF contexts, intact periods, missing data and literal filters",
+            "PASS 11 page services, 13 datasets, 192 HTML/PDF views, 72 identity refusals, 77 scope refusals, exact and empty filters, immutable MySQL reports"
+        ],
+        "scope": "Current comparison display and binding only. Prior local runs preserved."
     }
 }

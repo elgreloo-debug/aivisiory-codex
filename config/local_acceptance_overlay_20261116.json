@@ -1,5 +1,5 @@
 {
-  "version": "local-acceptance-overlay-20261221-v41",
+  "version": "local-acceptance-overlay-20261221-v42",
   "baseline": "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json",
   "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
   "overrides": {
@@ -18,13 +18,13 @@
     "data:account": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/account-8c7944b9/review.json",
+      "evidence": "verification/account-16db543a/review.json",
       "next_action": "На хостинге отдельно проверить видимость триггеров, внешние хранилища, отзыв разрешений и резервные копии."
     },
     "data:cleanup": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/retention-70728510/review.json",
+      "evidence": "verification/retention-16db543a/review.json",
       "next_action": "Повторять на изолированной MySQL при изменениях. Планировщик только для пересмотра. Отдельно проверить хостинг и внешнюю копию."
     },
     "history:dimensions": {
@@ -48,7 +48,7 @@
     "backup:local": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/backup-local-202612201946/review.json",
+      "evidence": "verification/backup-local-202612211330/review.json",
       "next_action": "Повторить локальную проверку при изменении зависимостей. Внешняя копия и переключение проверяются отдельно."
     },
     "data:retention-approval": {
@@ -231,19 +231,19 @@
     "production:local": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL_REVIEW",
-      "evidence": "verification/client-security-1480fdf5/review.json",
+      "evidence": "verification/client-security-16db543a/review.json",
       "next_action": "Перед допуском проверить реальный хостинг, ключи, внешние предупреждения и согласовать правила. NO-GO."
     },
     "backup:recovery": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/recovery-fdc5f6ae/review.json",
+      "evidence": "verification/recovery-16db543a/review.json",
       "next_action": "На целевом хостинге проверить реальную маршрутизацию, внешний журнал, ключи, восстановление и фактические RPO/RTO."
     },
     "imports:schemas": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/import-schemas-65220dc4/review.json",
+      "evidence": "verification/import-schemas-16db543a/review.json",
       "next_action": "Повторить матрицу при изменении форматов и правил. Реальные выгрузки проверяются отдельно по imports:real-examples."
     },
     "imports:factor-chain": {

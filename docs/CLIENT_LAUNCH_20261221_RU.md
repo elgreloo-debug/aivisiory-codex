@@ -33,4 +33,57 @@
 
 ## Повторная приёмка
 
-Выполнить php scripts/recheck_acceptance.php plan HEAD и python3 -B scripts/acceptance_kpi.py. На входе 78 групп, 1673 прежних критерия затронуты изменениями. Общая зависимость src/Research/Menu.php затронула 384 объекта, public/analysis_workspace.php — 312. Есть также изменения шаблонов входа, панели, SEO-действий и политики хранения. Применять [правила повторной приёмки](RECHECK_RU.md) с проверкой доказательств по каждой группе. Автоматическое обновление хешей без проверки недопустимо.
+[Проверяемая версия](https://github.com/elgreloo-debug/aivisiory-codex/commit/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e) · [Протокол 78 групп](../verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json) · [Открытые критерии](OPEN_CRITERIA_RU.md)
+
+В исходной версии строгая проверка отклонила 384 записи из-за изменённых зависимостей. Сверены предыдущие доказательства, изменения шести файлов, положительные и отрицательные сценарии и связанные запуски GitHub Actions. Это повторная техническая проверка Codex на демоданных в пределах прежних критериев.
+
+| Область | До сверки | После сверки | Остаток |
+|---|---:|---:|---|
+| Сервисы | 0/350 | 280/350 | Во всех 35 сервисах нужны ручные проверки браузеров и доступности |
+| Факторы | 0/1 396 | 1 393/1 396 | M11, M18, M22 требуют реальных обезличенных данных |
+| Итого | 0/1 746 | 1 673/1 746 | 73 критерия |
+
+Отдельно подтверждены 18 из 33 общих условий. Всего остаются 88 критериев. [Полный отчёт](LAUNCH_REPORT_RU.md) и [очередь работ](CLIENT_QUEUE_RU.md).
+
+### Что изменилось
+
+* Поиск в общем меню затронул 384 записи. [Тест](../tests/integration/service_menu_recheck.cjs) проверяет 35 сервисов и восстановление всех 88 ссылок при сбросе поиска. Пройдены 18 комбинаций Chromium, Firefox, WebKit, RU, UK, EN и ширин 390 и 1280 пикселей.
+* Изменения рабочей области затронули 312 записей. [Проверка форм и отчётов](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811032190) дала 51 сценарий в каждом из девяти сочетаний языка и движка. Отдельно проверены разделение проектов, недоступные ссылки и возврат к истории.
+* Перепроверены шаблоны входа, панели, SEO-действий и добавление истории исследований в политику хранения. [Регрессия CSP](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811135506) возникла в тесте, который считал внешний локальный файл встроенным кодом. В тест добавлены точная проверка обоих локальных файлов, проверка выражения nonce и четыре отрицательных примера. Снимки A27, A28, B18, D05, E01 проверяются также в six33 тем же тестом snapshot_batch.php с MySQL.
+* Для общей матрицы обновлены протоколы удаления, резервирования, восстановления, импорта и локальной безопасности. [Восстановление](../verification/recovery-16db543a/review.json) заняло 6,806 с в изолированной базе. [Полная копия](../verification/backup-local-202612211330/review.json) проверена на миллионе тестовых строк.
+
+### Границы проверки
+
+Нет нового допуска к рабочим API, реальным клиентам и платным операциям. Автоматизация Linux не удостоверяет физический iPhone, VoiceOver или соответствие PDF/UA. Оба ручных критерия каждого сервиса остаются открытыми. Для M11 нужен экспорт Merchant Center, для M18 датированный остаток товаров, для M22 обезличенные события воронки покупки.
+
+### Журналы групп
+
+- [account-lifecycle](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811181581)
+- [backlinks](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811085753)
+- [backup-local](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50806490608)
+- [comparison-reports](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811054091)
+- [customer-path](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50806454844)
+- [customer-recovery](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50806461765)
+- [dashboard-metrics](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50806466899)
+- [decline-acceptance](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811091490)
+- [decline-pdf](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811105083)
+- [decline-recovery](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811088313)
+- [decline-source-ui](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811112373)
+- [decline-workspace](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811096781)
+- [factor-specifications](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50806502270)
+- [four33](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811080713)
+- [history-presentation](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811160674)
+- [import-factors](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811153847)
+- [journey32](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811032190)
+- [keyboard](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811120882)
+- [mobile-webkit](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50806473124)
+- [page-factors](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811047321)
+- [pdf-visual](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811173930)
+- [queue-alerts](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50806479094)
+- [reauth](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811188267)
+- [retention-access](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811129141)
+- [service-rules](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50806496540)
+- [services32](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811040012)
+- [seven33](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811060837)
+- [shop33](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811073751)
+- [six33](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50811066566)
