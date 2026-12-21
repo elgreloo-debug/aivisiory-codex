@@ -105,6 +105,18 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
    }
   }
   }
+  if(mode==='compare'){
+   const body=req.postDataJSON();
+   if(ga&&body.dimensions?.length===2&&body.dateRanges[0].endDate==='29daysAgo'){
+    json.rows=json.rows.map(row=>({...row,metricValues:[{value:'20'},{value:'11'}]}));
+   }
+   if(!ga&&body.dimensions?.[0]==='page'&&body.endDate==='2026-03-31'){
+    json.rows=[
+     {keys:['https://two.test/sample-2'],clicks:18,impressions:200,ctr:.09,position:4},
+     {keys:['https://www.two.test/sample-1'],clicks:33,impressions:100,ctr:.33,position:4}
+    ];
+   }
+  }
   if(mode==='no-group'&&!ga&&req.postDataJSON().dimensions?.[0]==='page'){
    json.rows=json.rows.filter(row=>row.clicks>0);
   }
@@ -375,6 +387,39 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  assert.equal(await segment.inputValue(),'no-clicks');
  const refreshed=await downloadReport(p.locator('#google-pages').getByText(/JSON/));
  assert.deepEqual(Object.keys(refreshed.pages),Object.keys(subset.pages));
+ mode='compare';
+ const trends=p.locator('.page-trends');
+ await p.locator('#gsc .jump-trends').press('Enter');
+ assert(await trends.locator('[data-source=gsc]').evaluate(b=>document.activeElement===b));
+ await trends.locator('[data-source=gsc]').press('Enter');
+ await trends.locator('.trend-summary').waitFor();
+ assert.equal(await trends.locator('.coverage strong').innerText(),'1 / 2');
+ assert.equal(await trends.locator('.trend-row b').innerText(),'-18');
+ assert.equal(pageCalls.at(-1).body.startDate,'2026-01-01');
+ assert.equal(pageCalls.at(-1).body.endDate,'2026-03-31');
+ await trends.locator('.trend-url').click();
+ await p.locator('#gsc dl').waitFor();
+ assert.equal(await p.inputValue('#direct-url'),'https://two.test/sample-2');
+ await p.getByRole('button',{name:'К отчёту проекта'}).click();
+ assert(await trends.locator('[data-source=gsc]').evaluate(b=>document.activeElement===b));
+ const searchGroup=p.locator('#google-pages input[type=search]');
+ const requests=pageCalls.length;
+ await searchGroup.fill('sample-1');
+ assert.equal(await trends.locator('.coverage strong').innerText(),'0 / 1');
+ assert.equal(await trends.locator('.loss strong').innerText(),'—');
+ await searchGroup.fill('');
+ assert.equal(pageCalls.length,requests);
+ await period('ga4',28);
+ await p.locator('#ga4 dl').waitFor();
+ await trends.locator('[data-source=ga4][aria-pressed=false]').click();
+ await trends.locator('.trend-row').first().waitFor();
+ assert.equal(await trends.locator('.gain strong').innerText(),'2');
+ assert.equal(await trends.locator('.trend-row b').first().innerText(),'+79');
+ assert.deepEqual(pageCalls.at(-1).body.dateRanges,[{startDate:'56daysAgo',endDate:'29daysAgo'}]);
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.locator('#ga4').getByRole('button',{name:'Вся история'}).click();
+ await p.locator('#ga4 dl').waitFor();
+ assert.equal(await trends.locator('.trend-row').count(),0);
  mode='no-group';
  await period('gsc',28);
  await p.locator('#gsc dl').waitFor();

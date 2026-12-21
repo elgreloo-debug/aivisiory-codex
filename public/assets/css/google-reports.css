@@ -87,3 +87,48 @@ h1,#scope{overflow-wrap:anywhere}
 @media(min-width:900px){
  .sources:has(dl):not(:has(#ga4 dl):has(#gsc dl)) dl{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* Keep period selection within reach above the report. */
+.sources .periods{display:flex;gap:4px;padding:4px;border-radius:12px;background:#f1f2fa;margin-bottom:1rem}
+.sources .periods button{flex:1 1 auto;min-height:44px;padding:.5rem .65rem;font-size:.91rem;border:1px solid transparent;border-radius:9px;background:transparent;color:#48476b}
+.sources .periods button[aria-pressed=true]{color:#4423a2;background:white;border-color:#d8d1f2;box-shadow:0 2px 5px #23115b0c;font-weight:650}
+.sources .periods[hidden]{display:none}
+#google-pages .page-trends{border:1px solid #dedff0;background:linear-gradient(135deg,#f5f4ff,#fafbff 60%,#f0f8fa);border-radius:15px;padding:clamp(.8rem,2vw,1.25rem);margin:1rem 0}
+.page-trends h3{font-size:1.1rem;margin:0 0 .8rem}
+.page-trends h4{font-size:1rem;margin:1.2rem 0 .35rem}
+.page-trends p{font-size:.93rem;margin:.8rem 0 0;line-height:1.55}
+.page-trends .trend-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+#google-pages .trend-actions button{min-height:44px;padding:.55rem .85rem;border:1px solid #c6c6dc;border-radius:10px;color:#3c3c60;background:white;font-size:.94rem}
+#google-pages .trend-actions button[aria-pressed=true]{background:#5140b4;border-color:#5140b4;color:white}
+.trend-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin-top:1rem}
+.trend-summary div{display:flex;flex-direction:column;justify-content:space-between;gap:.25rem;background:white;padding:.85rem;border-radius:12px;overflow-wrap:anywhere;border:1px solid #e6e6f4}
+.trend-summary span{font-size:.89rem;color:#474b6b}
+.trend-summary strong{font-size:clamp(1.15rem,2vw,1.6rem);letter-spacing:-.025em}
+.page-trends{font-variant-numeric:tabular-nums}
+.page-trends .gain{color:#00664e;background:#e5f7f0}
+.page-trends .loss{color:#943928;background:#fff0eb}
+.trend-row{display:flex;align-items:center;gap:.85rem;border-top:1px solid #dedff0;flex-wrap:wrap;padding:.4rem 0}
+.trend-row span{color:#42435f;overflow-wrap:anywhere}
+.trend-row b{min-width:4rem;text-align:center;border-radius:8px;padding:.3rem .55rem}
+#google-pages .trend-url{flex:1 1 10rem;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:left;background:none;border:0;padding:.45rem 0;color:#473593;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+@media(max-width:720px){
+ .trend-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+ .trend-summary div{padding:.6rem}
+ .trend-actions button{flex:1 1 100%}
+ .trend-row{gap:.25rem .65rem}
+ #google-pages .trend-url{flex-basis:100%}
+ .trend-row b{margin-left:auto}
+ .sources .periods button{flex:1 1 40%}
+}
+.trend-row progress{--fill:#318679;flex:0 1 26%;height:8px;border:0;background:#e6e7f1;border-radius:9px;overflow:hidden;appearance:none}
+.trend-row progress.down{--fill:#ce7660}
+.trend-row progress::-webkit-progress-bar{background:#e6e7f1}
+.trend-row progress::-webkit-progress-value{background:var(--fill);border-radius:9px}
+.trend-row progress::-moz-progress-bar{background:var(--fill);border-radius:9px}
+.trend-row span{min-width:8rem;text-align:right}
+.sources .jump-trends{margin-bottom:.6rem}
+@media(max-width:720px){
+ .trend-row progress{flex:1 1 1rem;min-width:0;width:0}
+ .trend-row span{min-width:0;text-align:left}
+}
+@media(max-width:360px){.trend-row progress{display:none}}

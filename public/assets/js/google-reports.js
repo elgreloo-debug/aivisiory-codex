@@ -348,7 +348,8 @@
  const back=button(el('saved-pages'),tr('Back to project report','К отчёту проекта','До звіту проєкту'),()=>{
   page.value='0';
   page.onchange();
-  (insights.hidden?page:insights.querySelector('h2')).focus();
+  if(activeTrend) focusTrend(activeTrend.name);
+  else (insights.hidden?page:insights.querySelector('h2')).focus();
  });
  const rules=[
   {id:'no-clicks',source:'gsc',metric:1,
@@ -370,6 +371,116 @@
     'От 100 сеансов без ключевых событий на странице. Если здесь ожидается действие, проверьте его отслеживание в GA4.',
     'Від 100 сеансів без ключових подій на сторінці. Якщо тут очікується дія, перевірте її відстеження в GA4.')}
  ];
+ // Compare the current filtered URLs with the same source's previous window.
+ // Hold only the first response in this tab. Missing URLs are not measured zeros.
+ const trends=add(panel,'section','','page-trends');
+ add(trends,'h3',tr('Page trends','Динамика страниц','Динаміка сторінок'));
+ const trendActions=add(trends,'div','','trend-actions');
+ const trendResult=add(trends,'div');
+ trendResult.setAttribute('aria-live','polite');
+ let activeTrend=null;
+ function focusTrend(name){
+  const action=trendActions.querySelector('[data-source="'+name+'"]');
+  if(!action){page.focus();return;}
+  action.focus({preventScroll:true});
+  panel.scrollIntoView({block:'start'});
+ }
+ function renderTrends(){
+  for(const jump of document.querySelectorAll('.jump-trends')) jump.hidden=true;
+  trends.hidden=!indexed.length;
+  trendActions.replaceChildren();
+  for(const [name,state] of Object.entries(rowsBySource)){
+   if(!state.rows.size||state.failed||state.loading) continue;
+   const shortcut=el(name).querySelector('.jump-trends');
+   if(shortcut) shortcut.hidden=!state.compare;
+   const label=name==='gsc'?'GSC · '+gscLabels[0]:'GA4 · '+gaLabels[0];
+   const choose=()=>el(name).querySelector('.periods button:nth-child(2)').focus();
+   const action=button(trendActions,label+' · '+(state.compare?duration(name==='ga4',state.days):
+    tr('Choose 28 or 90 days','Выбрать 28 или 90 дней','Вибрати 28 або 90 днів')),state.compare?async()=>{
+     activeTrend=activeTrend===state?null:state;
+     showTrend();
+     if(activeTrend===state&&!state.previous&&!state.pending) await state.compare();
+    }:choose);
+   action.dataset.source=name;
+   if(state.compare) action.setAttribute('aria-pressed',String(activeTrend===state));
+  }
+  trends.hidden=trends.hidden||!trendActions.childElementCount;
+ }
+ function showTrend(){
+  trendResult.replaceChildren();
+  const state=activeTrend;
+  if(state&&(rowsBySource[state.name]!==state||state.failed)) activeTrend=null;
+  for(const b of trendActions.querySelectorAll('[aria-pressed]')){
+   b.setAttribute('aria-pressed',String(activeTrend?.name===b.dataset.source));
+  }
+  if(!activeTrend) return;
+  if(state.error){
+   add(trendResult,'p',state.error);
+   if(state.compare) button(trendResult,tr('Retry','Повторить','Повторити'),state.compare);
+   return;
+  }
+  if(!state.previous){add(trendResult,'p',loading);return;}
+  const prev=state.previous,ga=state.name==='ga4';
+  let total=0,same=0,matched=0;
+  const losses={count:0,top:[]},gains={count:0,top:[]};
+  for(const [raw,metrics] of entries){
+   if(!metrics[state.name]) continue;
+   total++;
+   if(!prev.rows.has(raw)) continue;
+   matched++;
+   const before=prev.rows.get(raw),now=Number(metrics[state.name][0]);
+   const delta=now-before;
+   if(!delta){same++;continue;}
+   const group=delta<0?losses:gains;
+   group.count++;
+   // Only six rows can be displayed. Do not sort the whole list on every keystroke.
+   const top=group.top;
+   if(top.length===3&&Math.abs(delta)<=Math.abs(top[2].delta)) continue;
+   top.push({raw,before,now,delta});
+   top.sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta));
+   if(top.length>3) top.pop();
+  }
+  const caption=ga?tr('Sessions','Сеансы','Сеанси'):gscLabels[0];
+  add(trendResult,'p',caption+' · '+prev.range,'trend-range');
+  const summary=add(trendResult,'div','','trend-summary');
+  for(const [label,value,cls] of [
+   [tr('Compared URLs','Сравнили URL','Порівняно URL'),matched+' / '+total,'coverage'],
+   [tr('Down','Снижение','Зниження'),losses.count,'loss'],
+   [tr('Up','Рост','Зростання'),gains.count,'gain'],
+   [tr('Unchanged','Без изменений','Без змін'),same,'steady']
+  ]){
+   const box=add(summary,'div','',cls);
+   add(box,'span',label);
+   add(box,'strong',matched||cls==='coverage'?String(value):'—');
+  }
+  showQuality(trendResult,combine(state.signals,prev.signals));
+  if(prev.more||state.more||state.loading||matched<total||!matched){
+   add(trendResult,'p',tr('Only URLs loaded in both periods are compared. Missing rows are excluded.',
+    'Сравниваются только URL, загруженные за оба периода. Страницы без пары исключены.',
+    'Порівнюються лише URL, завантажені за обидва періоди. Сторінки без пари виключено.'));
+  }
+  const scale=Math.max(1,Math.abs(losses.top[0]?.delta||0),gains.top[0]?.delta||0);
+  for(const group of [losses,gains]){
+   if(!group.count) continue;
+   const loss=group===losses;
+   add(trendResult,'h4',loss?tr('Largest drops','Самые заметные потери','Найбільші втрати'):
+    tr('Largest gains','Самый заметный рост','Найбільше зростання'));
+   for(const item of group.top){
+    const row=add(trendResult,'div','','trend-row');
+    const link=button(row,item.raw.slice(homepage().length-1),()=>drill(item.raw),'secondary trend-url');
+    link.title=item.raw;
+    const bar=add(row,'progress','',loss?'down':'up');
+    bar.setAttribute('aria-hidden','true');
+    bar.max=scale;
+    bar.value=Math.abs(item.delta);
+    add(row,'span',metricFormat.format(item.before)+' → '+metricFormat.format(item.now));
+    add(row,'b',(loss?'':'+')+metricFormat.format(item.delta),loss?'loss':'gain');
+   }
+  }
+  if(losses.count) add(trendResult,'p',ga?
+   tr('Open a URL to check which traffic sources changed.','Откройте URL и проверьте источники трафика.','Відкрийте URL і перевірте джерела трафіку.'):
+   tr('Open a URL to review its queries, impressions and position.','Откройте URL и проверьте запросы, показы и позицию.','Відкрийте URL і перевірте запити, покази та позицію.'));
+ }
  const controls=add(panel,'div','','page-controls');
  const segment=add(controls,'select');
  const all=tr('All loaded pages','Все загруженные страницы','Усі завантажені сторінки');
@@ -507,6 +618,7 @@
   }
   indexed=Array.from(merged,([raw,metrics])=>({search:raw.toLowerCase(),pair:[raw,metrics]}));
   indexGroups();
+  renderTrends();
   showInsights();
   applyFilter();
  }
@@ -519,6 +631,7 @@
    rule.sorted=true;
   }
   for(const row of rule?rule.rows:indexed) if(!needle||row.search.includes(needle)) entries.push(row.pair);
+  showTrend();
   renderTable();
  }
  function renderTable() {
@@ -582,36 +695,89 @@
  function loadPages(name,key,days,api) {
   const ga=name==='ga4';
   const state=rowsBySource[name]={signals:[],loading:false,failed:false,metrics:ga?gaNames:['clicks','impressions','ctrPercent','position'],label:name.toUpperCase()+' · '+duration(ga,days),rows:new Map()};
+  let path,baseBody;
   const size=ga?10000:25000;
+  state.name=name;
+  state.days=days;
+  const current=()=>rowsBySource[name]===state;
+  async function batch(start,previous=false){
+   if(!baseBody) [path,baseBody]=query(ga,key,days,'');
+   const body={...baseBody};
+   Object.assign(body,ga?{dimensions:[{name:'hostName'},{name:'pagePathPlusQueryString'}],
+    limit:String(size),offset:String(start),orderBys:[{metric:{metricName:'sessions'},desc:true},{dimension:{dimensionName:'pagePathPlusQueryString'}}]}:
+    {dimensions:['page'],rowLimit:size,startRow:start});
+   if(previous){
+    if(ga){
+     body.dateRanges=[{startDate:(2*days)+'daysAgo',endDate:(days+1)+'daysAgo'}];
+     body.metrics=body.metrics.slice(0,2);
+    }else{
+     const shift=date=>new Date(Date.parse(date)-days*86400000).toISOString().slice(0,10);
+     body.startDate=shift(body.startDate);
+     body.endDate=shift(body.endDate);
+    }
+   }
+   await check('0');
+   if(!current()) return;
+   const data=await api(path,body);
+   await check('0');
+   if(!current()) return;
+   const {rows,signals,more}=readReport(data,ga,start,size);
+   if(ga&&start&&body.metrics.length!==state.metrics.length) throw Error();
+   const accepted=new Map();
+   for(const row of rows){
+    const dims=row.dimensionValues;
+    if(ga&&(dims?.[0]?.value!==cfg.host||!dims[1]?.value?.startsWith('/'))) continue;
+    const raw=ga?'https://'+cfg.host+dims[1].value:row.keys?.[0];
+    if(!validPage(raw)) continue;
+    const values=pageMetrics(ga,row);
+    if(!values||(ga&&values.length!==body.metrics.length)) throw Error();
+    accepted.set(raw,previous?Number(values[0]):values);
+   }
+   return {accepted,signals,more,body,count:rows.length,zone:data.metadata?.timeZone};
+  }
+  const started=new Date();
+  const localDay=(date,zone)=>new Intl.DateTimeFormat('sv-SE',{timeZone:zone||'UTC'}).format(date);
+  if(days===28||days===90) state.compare=async()=>{
+   if(state.pending||!current()) return;
+   state.pending=true;
+   state.error='';
+   showTrend();
+   try{
+    const result=await batch(0,true);
+    if(!current()) return;
+    const {accepted,signals,more,body,zone}=result;
+    // GA4 relative dates roll over at property midnight.
+    if(ga&&(zone!==state.zone||localDay(started,zone)!==localDay(new Date(),zone))){
+     state.error=tr('Select the period again to refresh dates.','Выберите период заново, чтобы обновить даты.','Виберіть період знову, щоб оновити дати.');
+     state.compare=null;
+     renderTrends();
+     return;
+    }
+    const dates=new Intl.DateTimeFormat(cfg.lang,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+    const interval=b=>dates.formatRange(new Date(b.startDate),new Date(b.endDate));
+    const range=ga?tr('Previous vs latest','Предыдущие и последние','Попередні та останні')+' '+duration(true,days)+
+      tr(' through yesterday',' по вчера',' до вчора включно'):
+     interval(body)+' → '+interval(baseBody)+' PT';
+    state.previous={rows:accepted,signals,more,range};
+   }catch(err){
+    if(!current()) return;
+    state.error=failure(err);
+   }finally{
+    state.pending=false;
+    if(current()&&activeTrend===state) showTrend();
+   }
+  };
   let start=0;
   async function next() {
    state.loading=true;state.failed=false;state.more=null;state.message=loading;paint();
    try {
-    const [path,body]=query(ga,key,days,'');
-    Object.assign(body,ga?{dimensions:[{name:'hostName'},{name:'pagePathPlusQueryString'}],
-     limit:String(size),offset:String(start),orderBys:[{metric:{metricName:'sessions'},desc:true},{dimension:{dimensionName:'pagePathPlusQueryString'}}]}:
-     {dimensions:['page'],rowLimit:size,startRow:start});
-    await check('0');
-    if(rowsBySource[name]!==state) return;
-    const data=await api(path,body);
-    await check('0');
-    if(rowsBySource[name]!==state) return;
-    const {rows,signals,more}=readReport(data,ga,start,size);
-    if(ga&&start&&body.metrics.length!==state.metrics.length) throw Error();
-    const accepted=[];
-    for(const row of rows) {
-     const dims=row.dimensionValues;
-     if(ga && (dims?.[0]?.value!==cfg.host || !dims[1]?.value?.startsWith('/'))) continue;
-     const raw=ga?'https://'+cfg.host+dims[1].value:row.keys?.[0];
-     if(!validPage(raw)) continue;
-     const values=pageMetrics(ga,row);
-     if(!values||(ga&&values.length!==body.metrics.length)) throw Error();
-     accepted.push([raw,values]);
-    }
-    if(ga) state.metrics=body.metrics.map(m=>m.name);
+    const result=await batch(start);
+    if(!current()) return;
+    const {body,accepted,signals,more,count,zone}=result;
+    if(ga) {state.metrics=body.metrics.map(m=>m.name);state.zone=zone;}
     state.signals=combine(state.signals,signals);
     for(const [raw,values] of accepted) state.rows.set(raw,values);
-    start+=rows.length;
+    start+=count;
     if(more) state.more=next;
     state.message=state.rows.size?state.rows.size+' URL':tr('No pages for this host','Нет страниц этого домена','Немає сторінок цього домену');
    } catch(e) {
@@ -775,8 +941,9 @@
    insights.scrollIntoView({block:'start'});
   },'secondary jump-insights');
   jump.hidden=true;
+  const periods=add(root,'div','','line periods');
+  button(root,tr('Page trends ↓','Динамика страниц ↓','Динаміка сторінок ↓'),()=>focusTrend(name),'secondary jump-trends').hidden=true;
   const output=add(root,'div');
-  const periods=add(root,'div','','line');
   for(const n of periodsAvailable) button(periods,duration(ga,n),()=>{days=n;refresh(true);});
   function render() {
    selection.textContent=saved?(token&&key?chooser.selectedOptions[0].textContent:tr('Resource saved. Connect to load data','Ресурс сохранён. Подключитесь для загрузки данных','Ресурс збережено. Підключіться для завантаження даних')+' · '+saved):'';
