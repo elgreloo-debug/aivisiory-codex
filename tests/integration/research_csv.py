@@ -159,6 +159,38 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 assert query=='bike helmet vs skate helmet'
                 assert page.locator('#advice-row-1 td').first.inner_text()==query
                 chat=page.url
+                prompts={
+                    'ru':['Какая у нас позиция?', 'Какой спрос?', 'Позиция конкурента', 'Сколько ссылок?'],
+                    'ua':['Яка позиція?', 'Який попит?', 'Позиція конкурента', 'Скільки посилань?'],
+                    'en':['What is our rank?', 'Search volume', 'Competitor position', 'How many backlinks?'],
+                }[lang]
+                refusals=['rank foreign.example','позиция вчера','посилання конкурента',
+                          'competitor backlinks','demand and rank','rank 2020','disposition','<img src=x>']
+                question=page.locator('#question')
+                for index,prompt in enumerate(prompts+refusals):
+                    question.fill(prompt)
+                    question.press('Enter')
+                    last=page.locator('#dialog p').last
+                    assert last.locator('b').inner_text()==prompt and not last.locator('img').count()
+                    if index<len(prompts):
+                        expected=page.locator('[data-answer]').nth(index)
+                        assert last.locator('a').get_attribute('href')==expected.get_attribute('data-source')
+                        assert last.locator('a').inner_text()==expected.get_attribute('data-answer')+' ↗'
+                    else:
+                        assert not last.locator('a').count()
+                assert page.locator('#dialog p').count()==10
+                for name in ['term','rival','market','device','research']:
+                    control=page.locator('#report-filters [name='+name+']')
+                    old=control.input_value()
+                    control.select_option(index=0)
+                    assert old!=control.input_value()
+                    page.locator('[data-answer]').first.click()
+                    last=page.locator('#dialog p').last
+                    assert not last.locator('a').count()
+                    assert {'ru':'Сначала','ua':'Спочатку','en':'Apply'}[lang] in last.inner_text()
+                    control.select_option(old)
+                print('PASS 4 scoped answers, 8 refusals and 5 unsaved filters',lang,flush=True)
+                page.goto(chat)
                 page.locator('[data-answer]').nth(1).click()
                 demand=page.locator('#dialog a').inner_text()
                 page.locator('#dialog a').click()

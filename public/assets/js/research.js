@@ -76,7 +76,30 @@
   const question = byId('question');
   if(question) {
     const buttons = [...document.querySelectorAll('[data-answer]')];
-    const match = [/позици|позиці|место|місце|rank|position/i,/спрос|попит|частот|demand|volume/i,/конкур|competitor/i,/ссыл|посилан|links/i];
+    // This offline demo knows one query, one competitor position and project links.
+    // Refuse unsupported scope instead of extracting an unrelated number from a sentence.
+    const topics = [
+      /^(?:позици[яию]|позиці[яїю]|мест[ое]|місц[еі]|ranking|rank|position)$/,
+      /^(?:спрос|попит|частотность|частотність|demand|volume)$/,
+      /^(?:конкурент[ау]?|competitor)$/,
+      /^(?:ссылк[иа]|ссылок|посилань|посилання|backlinks?|links?)$/
+    ];
+    const filler = new Set(('какая какой какое сколько где у на нас наша наш нашего проекта сайта в покажи по запросу запрос '+
+      'яка який яке скільки де наша нашого проєкту сайту покажіть за запитом запит '+
+      'what is the how many does have are our my for of project website site show me search query s').split(' '));
+    function topic(text) {
+      if (/[\p{L}\p{N}]\.[\p{L}\p{N}]|[/:@]/u.test(text)) return -1;
+      const words=text.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];
+      const found=new Set();
+      for (const word of words) {
+        if (filler.has(word)) continue;
+        const index=topics.findIndex(pattern=>pattern.test(word));
+        if (index<0) return -1;
+        found.add(index);
+      }
+      if (found.size===1) return [...found][0];
+      return found.size===2 && found.has(0) && found.has(2) ? 2 : -1;
+    }
     function ask(text,index) {
       if (!text) return;
       const log = byId('dialog');
@@ -85,12 +108,17 @@
       const b = document.createElement('b');
       b.textContent = text;
       p.append(b,document.createElement('br'));
-      if(answer) {
+      const pending=[...byId('report-filters').querySelectorAll('select')].some(select =>
+        !select.selectedOptions[0]?.defaultSelected);
+      if (pending) {
+        p.append(t('Сначала примените изменения фильтров.','Спочатку застосуйте зміни фільтрів.',
+          'Apply your filter changes first.'));
+      } else if(answer) {
         const a = document.createElement('a');
         a.href = answer.dataset.source;
         a.textContent = answer.dataset.answer+' ↗';
         p.append(a);
-      } else p.append(t('Нет данных. Выберите тему ниже.','Даних немає. Виберіть тему нижче.','No data. Choose a topic below.'));
+      } else p.append(t('Нет данных. Выберите одну из четырёх тем выше.','Даних немає. Виберіть одну з чотирьох тем вище.','No data. Choose one of the four topics above.'));
       log.append(p);
       if(log.childElementCount>10) log.firstElementChild.remove();
       question.value='';
@@ -98,7 +126,7 @@
     buttons.forEach((button,i)=>button.addEventListener('click',()=>ask(button.textContent,i)));
     byId('ask').addEventListener('click',()=>{
       const value=question.value.trim();
-      ask(value,/конкур|competitor/i.test(value)?2:match.findIndex(re=>re.test(value)));
+      ask(value,topic(value));
     });
     question.addEventListener('keydown',event=>{if(event.key==='Enter')byId('ask').click();});
   }

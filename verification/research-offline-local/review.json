@@ -47,14 +47,17 @@
   },
   "csv": [
     "PASS audit CSV, JSON isolation, domain refusal and reset ru",
+    "PASS 4 scoped answers, 8 refusals and 5 unsaved filters ru",
     "PASS selected query and evidence navigation ru",
     "PASS 49 keyboard tables ru horizontal scroll 13",
     "PASS 49 CSV exports ru",
     "PASS audit CSV, JSON isolation, domain refusal and reset ua",
+    "PASS 4 scoped answers, 8 refusals and 5 unsaved filters ua",
     "PASS selected query and evidence navigation ua",
     "PASS 49 keyboard tables ua horizontal scroll 13",
     "PASS 49 CSV exports ua",
     "PASS audit CSV, JSON isolation, domain refusal and reset en",
+    "PASS 4 scoped answers, 8 refusals and 5 unsaved filters en",
     "PASS selected query and evidence navigation en",
     "PASS 49 keyboard tables en horizontal scroll 13",
     "PASS 49 CSV exports en"
@@ -87,6 +90,19 @@
     "config/research_services.json": "8f6a7bc59648a6a4a7016e2911f5ee69166623c65205a5394ac321963e82c131",
     "public/assets/js/project-audit.js": "10b2118e99fa08f2b5fb176cba6c2b4a73120cb49f23715f9956638ef72ebade",
     "tests/browser_audit_quality.cjs": "e3b1855e1665fad92e619a8185d577a783993163fd23f5128cfeddf32122ff47",
-    "tests/integration/research_csv.py": "ad07634cce1293d6dcd7a0369897a2950e5b67a8767ba25df1eb8d68139edf35"
+    "tests/integration/research_csv.py": "7ecf7d93ecaadbb28f109730425af17b5c004b8f8473d5302fe76079e88fe010",
+    "public/assets/js/research.js": "df2c809a607081dcfe87548ba4b02219736112909171f62de54241b07bb87808"
+  },
+  "chat_scope": {
+    "webkit": [
+      "PASS 4 answers, 6 refused, 5 pending webkit ru",
+      "PASS 4 answers, 6 refused, 5 pending webkit ua",
+      "PASS 4 answers, 6 refused, 5 pending webkit en"
+    ],
+    "firefox": [
+      "PASS 4 answers, 6 refused, 5 pending firefox ru",
+      "PASS 4 answers, 6 refused, 5 pending firefox ua",
+      "PASS 4 answers, 6 refused, 5 pending firefox en"
+    ]
   }
 }
