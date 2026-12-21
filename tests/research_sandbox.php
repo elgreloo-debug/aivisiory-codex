@@ -142,3 +142,55 @@ foreach(['volume','ideas'] as $route){
     }
 }
 echo "PASS monthly calendar, gaps, null, zero and 22 invalid Ads/Labs rows\n";
+
+// Exercise the same collector as the CLI without opening a socket or reading credentials.
+$jobId='01234567-abcd-4012-9988-0123456789ab';
+$walk=static function(mixed $posted,mixed $returned,bool $pending=false)use($plans,$r,$task,$queued,$fixtures):array {
+    $base='https://sandbox.dataforseo.com/v3/';
+    $calls=[];
+    $collect=SandboxFeed::collect(static function(string $url,?array $body)use(&$calls,$base,$plans,$r,$task,$queued,$fixtures,$posted,$returned,$pending):array{
+        $route=array_keys($plans)[count($calls)]??'result';
+        $calls[]=$route;
+        if($route==='result'){
+            if(!is_string($posted)||$url!==$base.'business_data/google/reviews/task_get/'.$posted||$body!==null)
+                throw new LogicException('Review lookup mismatch');
+            if($pending)return $queued;
+            $route='reviews';
+        }else{
+            if($body!==$plans[$route]['body']||$url!==$base.SandboxFeed::ROUTES[$route])
+                throw new LogicException('Unexpected sandbox destination or payload');
+            if($route==='reviews'){
+                $post=$queued;
+                $post['tasks'][0]['id']=$posted;
+                return $post;
+            }
+        }
+        $row=$route==='volume'?['search_volume'=>0]:$fixtures[$route][1];
+        $result=$route==='volume'?[$row]:[['items'=>[$row]]];
+        return ['tasks'=>[['id'=>$returned,'result'=>$result]+$task]]+$r;
+    });
+    if(count($calls)!==11||count($collect['counts'])!==10||count($collect['services'])!==37
+       ||$collect['counts']['reviews']['rating']!==1||str_contains(json_encode($collect),$posted))
+        throw new LogicException('Incorrect or unredacted summary');
+    return $collect;
+};
+$walk($jobId,$jobId);
+foreach([[$jobId,'11234567-abcd-4012-9988-0123456789ab'],[$jobId,null],[$jobId,[]],
+         [str_repeat('-',36),$jobId],[[],$jobId],[$jobId,$jobId,true]] as $args){
+    try{$walk(...$args);throw new LogicException('Accepted unrelated or pending review task');}
+    catch(UnexpectedValueException $e){
+        if(!in_array($e->getMessage(),['INVALID_TASK_ID','SANDBOX_TASK_FAILED','REVIEW_TASK_MISMATCH'],true))throw $e;
+    }
+}
+echo "PASS 10 sandbox routes, 11 offline exchanges, review identity and 6 invalid jobs\n";
+foreach (array_keys($plans) as $route) {
+    $unrelated=['unexpected_field'=>'test'];
+    $result=$route==='volume'?[$unrelated]:[['items'=>[$unrelated]]];
+    try{
+        SandboxFeed::metrics($route,['tasks'=>[['result'=>$result]+$task]]+$r);
+        throw new LogicException('Unknown schema counted for '.$route);
+    }catch(UnexpectedValueException $e){
+        if(!in_array($e->getMessage(),['INVALID_SANDBOX_TYPE','UNRECOGNIZED_SANDBOX_ROW'],true))throw $e;
+    }
+}
+echo "PASS foreign row schemas rejected on all 10 routes\n";

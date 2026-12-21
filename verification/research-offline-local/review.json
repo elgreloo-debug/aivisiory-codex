@@ -1,0 +1,92 @@
+{
+  "scope": "Synthetic inputs only",
+  "external_calls": 0,
+  "production_verified": false,
+  "tests": [
+    "client_research",
+    "research_scope",
+    "research_sandbox",
+    "dataforseo_connection",
+    "serp_fixture_scope",
+    "advice_evidence",
+    "groq_contract_v134",
+    "groq_contract_hardening_v146"
+  ],
+  "php_flags": "-d display_errors=stderr -d allow_url_fopen=0 -d disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client -d zend.assertions=1 -d assert.exception=1",
+  "results": [
+    "PASS 13369 checks, 49 demo services, 39 existing operations, 3 languages, zero live requests",
+    "PASS 216 query contexts and 147 filter forms, no transport",
+    "PASS city volume, country CPC, reviews, reorder and missing data guards",
+    "PASS 37 services, 10 sandbox plans and response shapes, status, cost and envelope guards",
+    "PASS 10 invalid metric types, 37 service summaries and malformed snapshot isolation",
+    "PASS monthly calendar, gaps, null, zero and 22 invalid Ads/Labs rows",
+    "PASS 10 sandbox routes, 11 offline exchanges, review identity and 6 invalid jobs",
+    "PASS foreign row schemas rejected on all 10 routes",
+    "PASS DataForSEO routes, billing isolation and response checks",
+    "PASS scoped SERP, 14 invalid fixtures, empty and pending",
+    "PASS 36 localized advice contracts, evidence links and 504 rejected selections and envelopes, no model calls",
+    "Groq contract v134 passed",
+    "v146 contract hardening: 9 unsafe mutations rejected"
+  ],
+  "browser": {
+    "Chromium": [
+      "PASS project audit coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV chromium ru",
+      "PASS project audit coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV chromium uk",
+      "PASS project audit coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV chromium en"
+    ],
+    "WebKit": [
+      "PASS project audit coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV webkit ru",
+      "PASS project audit coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV webkit uk",
+      "PASS project audit coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV webkit en"
+    ],
+    "Firefox": [
+      "PASS project audit coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV firefox ru",
+      "PASS project audit coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV firefox uk",
+      "PASS project audit coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV firefox en"
+    ]
+  },
+  "csv": [
+    "PASS audit CSV, JSON isolation, domain refusal and reset ru",
+    "PASS selected query and evidence navigation ru",
+    "PASS 49 keyboard tables ru horizontal scroll 13",
+    "PASS 49 CSV exports ru",
+    "PASS audit CSV, JSON isolation, domain refusal and reset ua",
+    "PASS selected query and evidence navigation ua",
+    "PASS 49 keyboard tables ua horizontal scroll 13",
+    "PASS 49 CSV exports ua",
+    "PASS audit CSV, JSON isolation, domain refusal and reset en",
+    "PASS selected query and evidence navigation en",
+    "PASS 49 keyboard tables en horizontal scroll 13",
+    "PASS 49 CSV exports en"
+  ],
+  "sources": {
+    "tests/client_research.php": "02f6bf6adc1eb9240ef703ccffd45491a6da0a56daee50bf335be8df0a5c09fe",
+    "tests/research_scope.php": "706f857465962824f77aaeb708db8136b718b2c2af448cc6b2fed6551065ca05",
+    "tests/research_sandbox.php": "6ae3bd99a958d59c795124a5477c6d337eba22d4accf37a267bb58c93af1314f",
+    "tests/dataforseo_connection.php": "047b0baacdb3c636cd3a3884f183954d06c5c375008ad525a3f1f50b08ed753a",
+    "tests/serp_fixture_scope.php": "6223b7e146bf0104237704cd8e4bc2295a2b05cc9412cb66c46b5b70efe101aa",
+    "tests/advice_evidence.php": "a49bcba5f45c509d69b54ba3d1f80be24554af40895801fce900053b253b54a0",
+    "tests/groq_contract_v134.php": "a18d7f55bad5aacb2ff06df2cfd25d5c215a48d9a2d4150e1c0fd29088a85290",
+    "tests/groq_contract_hardening_v146.php": "297c9e994b672de2a44da19c1a64aef370b364851dc77b1b27989cff2b275f6e",
+    "src/Research/Advice.php": "bf78128fa4abd63fdfc4b6a5d6d04842e3c241413e82f6be2af784b4d3f8a042",
+    "src/Research/AdviceEvidence.php": "bf45bd04dcd5480cf7e7be6c41a06b22bc1ac19533ae60a13d27757f91d15d20",
+    "src/Research/GoogleSerp.php": "809872abd380a911b24ccff7a22a505b88d3fd300e81fb091c48f8e58820a79f",
+    "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
+    "src/Research/Menu.php": "922aea3e2fa9f08f492988a8d0dea7659d4c2ad819bfd085c7b2f84903215b85",
+    "src/Research/MonthlyDemand.php": "2f45d73af02f771e195dd6d9d0f1fb145ea4c7eba48f5ada42840ef406228fca",
+    "src/Research/Page.php": "b937f40ef6513884003ccd331ce8a20530c14aab986ddf73f9e3b08bd2fc2fe8",
+    "src/Research/ProjectAudit.php": "5d066767ad15726610ab47d6eb324ffb537b3b64d80c1c24da68d68bd8687f1b",
+    "src/Research/Reports.php": "b9e640310c2d112339974bdcf5b6792b3945492c2a6a45805e8d0d38b9831d0d",
+    "src/Research/Requests.php": "94d686d13490f234aee1fd5c0ad93e0fb30baf9e36349066ad4e66d2587b9c5f",
+    "src/Research/Sample.php": "69b4781d02ec20054030449cdd3d824090be49a77d79296c08c607050aeeb0a5",
+    "src/Research/SandboxFeed.php": "75e78d60dc5c8f013a845171b1733fcbd49aa7a366555ad63445ce4efdbd826a",
+    "src/Research/SerpPanel.php": "931a42a5fd53022fdcc992cf00a6e5ee59dfed9be43a2447312597d01b85da3c",
+    "src/Platform/DataForSeoConnection.php": "44a57c9ff3029552dd7a1ca7596724b6879b36089849ace1d48e903525e529b3",
+    "src/Platform/DataForSeoAdapter.php": "269538d3e874e8b4ba3d494abdca107a4decea0f626a6112f8bd12f5b5cab456",
+    "src/AI/GroqIntegrationContract.php": "8a560a278bd0df8f37e8292ca266cb121bdf2e8582a492432b9fd777a5a0ab00",
+    "config/research_services.json": "8f6a7bc59648a6a4a7016e2911f5ee69166623c65205a5394ac321963e82c131",
+    "public/assets/js/project-audit.js": "10b2118e99fa08f2b5fb176cba6c2b4a73120cb49f23715f9956638ef72ebade",
+    "tests/browser_audit_quality.cjs": "e3b1855e1665fad92e619a8185d577a783993163fd23f5128cfeddf32122ff47",
+    "tests/integration/research_csv.py": "ad07634cce1293d6dcd7a0369897a2950e5b67a8767ba25df1eb8d68139edf35"
+  }
+}

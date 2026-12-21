@@ -37,6 +37,27 @@ final class SandboxFeed
         return $routes;
     }
 
+    /** CLI transport is supplied by DataForSeoConnection. Tests supply offline envelopes. */
+    public static function collect(callable $exchange):array
+    {
+        $base='https://sandbox.dataforseo.com/v3/';
+        $summary=['timestamp'=>time(),'services'=>[],'counts'=>[]];
+        foreach (self::plans() as $name=>$plan) {
+            $data=$exchange($base.self::ROUTES[$name],$plan['body']);
+            if ($name==='reviews') {
+                $id=self::task($data,20100)['id']??'';
+                if (!is_string($id)||!preg_match('/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/D',$id))
+                    throw new \UnexpectedValueException('INVALID_TASK_ID');
+                $data=$exchange($base.'business_data/google/reviews/task_get/'.$id,null);
+                if ((self::task($data)['id']??null)!==$id)
+                    throw new \UnexpectedValueException('REVIEW_TASK_MISMATCH');
+            }
+            $summary['counts'][$name]=self::metrics($name,$data);
+            foreach ($plan['services'] as $service=>$_) $summary['services'][$service][]=$name;
+        }
+        return $summary;
+    }
+
     public static function task(array $response,int $expected=20000):array
     {
         $tasks=$response['tasks']??null;
@@ -77,7 +98,14 @@ final class SandboxFeed
             if (!is_array($row)||array_is_list($row)) throw new \UnexpectedValueException('INVALID_SANDBOX_ROW');
         }
         $fields=self::fields($route);
-        foreach ($items as $item) self::validateRow($route,$fields,$item);
+        $known=array_flip($route==='organic'?['type']:$fields);
+        foreach ($items as $item) {
+            // An explicit null is a missing measurement. A wholly different row
+            // schema must never be advertised as a successful provider sample.
+            if (!array_intersect_key($item,$known))
+                throw new \UnexpectedValueException('UNRECOGNIZED_SANDBOX_ROW');
+            self::validateRow($route,$fields,$item);
+        }
         $counts=['items'=>count($items)];
         foreach ($fields as $field) {
             $counts[$field]=count(array_filter($items,static fn(array $item)=>match($route){
