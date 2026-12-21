@@ -55,6 +55,10 @@ try {
  $page=$integer('report_page',1);
  if(!in_array($sort,['newest','oldest','most_issues','fewest_issues'],true))throw new InvalidArgumentException('INVALID_SORT');
  $result=$active?RecentReports::pageForProject($db,$identity['tenant_id'],$identity['user_id'],$active,$page,20,$reportUrl,$reportStatus,$from,$to,$sort):['rows'=>[],'total'=>0,'page'=>1,'pages'=>1];
+ if ($active && \AIVisiory\Google\ProjectReports::client()) {
+  require_once __DIR__.'/../src/Google/TrendHistory.php';
+  $scope['traffic_alerts']=\AIVisiory\Google\TrendHistory::alerts($db,$identity['tenant_id'],$active,$identity['user_id']);
+ }
  echo DashboardView::render($scope['rows'],'',$role,Security::csrfToken(),$locale,$active,$result['rows'],$reportUrl,$reportStatus,$result['total'],$result['page'],$result['pages'],$from,$to,$sort,$scope);
 }catch(InvalidArgumentException $e){
  $message=match($e->getMessage()){

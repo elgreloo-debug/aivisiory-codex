@@ -55,6 +55,7 @@ $db->prepare('INSERT INTO project_memberships(tenant_id,project_id,user_id) VALU
 $write($t,$a,$other,'ga4','properties/5');
 $write($t,$a,$u,'ga4','properties/1');
 require_once __DIR__.'/../../src/Google/TrendHistory.php';
+require_once __DIR__.'/../../src/Dashboard/ProjectRepository.php';
 $history=fn($who,$input)=>\AIVisiory\Google\TrendHistory::run($db,$t,$a,$who,$input);
 $sample=['trend'=>'save','source'=>'ga4','key'=>'properties/1','days'=>'28','group'=>'events',
  'period_end'=>gmdate('Y-m-d',time()-86400),'total'=>'12','matched'=>'10','falling'=>'2','rising'=>'3',
@@ -70,8 +71,25 @@ if(count($list)!==1||(int)$list[0]['current_value']!==79||$history($u,['days'=>'
    $history($u,['group'=>'']+$read)) throw new RuntimeException('Snapshot upsert or segmentation');
 $write($t,$a,$other,'ga4','properties/1');
 if($history($other,$read)) throw new RuntimeException('Cross-user history');
+
+$alerts=fn($who)=>\AIVisiory\Google\TrendHistory::alerts($db,$t,$a,$who);
+if ($alerts($other) || ($alerts($u)[0]['current_value']??null)!==79) throw new RuntimeException('Dashboard isolation');
+// Move the test observation across the seven UTC day boundary.
+$age=$db->prepare("UPDATE research_history SET
+ request_hash=UNHEX(SHA2(CONCAT('google-trend/',JSON_UNQUOTE(JSON_EXTRACT(payload,'$.series')),'/',?),256)),
+ payload=JSON_SET(payload,'$.saved_day',?) WHERE tenant_id=? AND project_id=? AND user_id=? AND kind=80");
+foreach ([7=>0,6=>1] as $days=>$expected) {
+    $date=gmdate('Y-m-d',time()-86400*$days);
+    $age->execute([$date,$date,$t,$a,$u]);
+    if (count($alerts($u))!==$expected) throw new RuntimeException('Dashboard age boundary');
+}
+$history($u,['now'=>'81']+$sample);
+if ($alerts($u)) throw new RuntimeException('Recovery must clear warning');
+$history($u,$sample);
+if (count($alerts($u))!==1) throw new RuntimeException('20 percent boundary');
 $write($t,$a,$other,'ga4','properties/5');
 $write($t,$a,$u,'ga4','properties/2');
+if ($alerts($u)) throw new RuntimeException('Stale resource alert');
 expectBlocked(fn()=>$history($u,$read));
 if($history($u,['key'=>'properties/2']+$read)) throw new RuntimeException('Cross-property history');
 $write($t,$a,$u,'gsc','sc-domain:one.test');

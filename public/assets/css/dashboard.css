@@ -72,3 +72,9 @@
 .account-links nav a{display:flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
 .account-links a:hover{text-decoration:underline}
 @media(max-width:430px){.client-dashboard .top .brand{font-size:1.1rem}.account-links summary{font-size:.92rem}}
+
+.client-dashboard .traffic-watch{border-inline-start:4px solid #c66910}
+.traffic-watch .watch-item{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding-block:.5rem;font-variant-numeric:tabular-nums}
+.traffic-watch strong{display:inline-block;padding:.1rem .5rem;background:#fff1e4;color:#923800;border-radius:.5rem}
+.traffic-watch a,.traffic-watch summary{display:inline-flex;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
+.traffic-watch summary{display:list-item;padding-block:.6rem}

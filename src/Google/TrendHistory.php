@@ -31,7 +31,7 @@ final class TrendHistory
             $host=$db->prepare('SELECT hostname FROM projects WHERE tenant_id=? AND id=?');
             $host->execute([$tenant,$project]);
             $scope=[$tenant,$user,$project,$host->fetchColumn(),self::KIND];
-            $series=hash('sha256',json_encode([...$scope,$source,$key,$days,$group],JSON_THROW_ON_ERROR));
+            $series=self::series($scope,$source,$key,$days,$group);
             if ($action==='save') self::write($db,$scope,$series,$input);
             $q=$db->prepare("SELECT payload FROM research_history
                 WHERE tenant_id=? AND user_id=? AND project_id=? AND hostname=? AND kind=?
@@ -49,6 +49,57 @@ final class TrendHistory
             $db->rollBack();
             throw $e;
         }
+    }
+
+    private static function series(array $scope,string $source,string $key,string $days,string $group): string
+    {
+        return hash('sha256',json_encode([...$scope,$source,$key,$days,$group],JSON_THROW_ON_ERROR));
+    }
+
+    private static function requestHash(string $series,string $day): string
+    {
+        return hash('sha256',"google-trend/$series/$day",true);
+    }
+
+    // Look up only seven UTC days via the unique request_hash index.
+    public static function alerts(\PDO $db,int $tenant,int $project,int $user): array
+    {
+        $active=\AIVisiory\Dashboard\ProjectRepository::activeProject($db,$tenant,$user,$project);
+        if (!$active) return [];
+        $scope=[$tenant,$user,$project,$active['hostname'],self::KIND];
+        $seriesMap=$hashes=[];
+        $today=new \DateTimeImmutable('today',new \DateTimeZone('UTC'));
+        foreach (ProjectReports::choices($db,$tenant,$project,$user) as $source=>$key) {
+            if (!in_array($source,['gsc','ga4'],true)) continue;
+            foreach (['28','90'] as $days) foreach (self::GROUPS as $group) {
+                $series=self::series($scope,$source,$key,$days,$group);
+                $seriesMap[$series]=compact('source','days','group');
+                for ($i=0;$i<7;$i++) {
+                    $hashes[]=self::requestHash($series,$today->modify("-$i days")->format('Y-m-d'));
+                }
+            }
+        }
+        if (!$hashes) return [];
+        $marks=implode(',',array_fill(0,count($hashes),'?'));
+        $q=$db->prepare("SELECT payload FROM research_history
+            WHERE tenant_id=? AND user_id=? AND project_id=? AND hostname=? AND kind=?
+            AND request_hash IN ($marks) ORDER BY id DESC");
+        $q->execute([...$scope,...$hashes]);
+        $alerts=[];
+        foreach ($q->fetchAll(\PDO::FETCH_COLUMN) as $json) {
+            $row=json_decode($json,true,8,JSON_THROW_ON_ERROR);
+            $series=$row['series'];
+            if (!isset($seriesMap[$series])) continue;
+            $meta=$seriesMap[$series];
+            unset($seriesMap[$series]); // A recovery supersedes every older warning.
+            $before=$row['previous_value'];
+            $loss=$before-$row['current_value'];
+            if ($before>=20 && $loss*5 >= $before) {
+                unset($row['series']);
+                $alerts[]=$meta+$row;
+            }
+        }
+        return $alerts;
     }
 
     private static function write(\PDO $db, array $scope, string $series, array $input): void
@@ -77,6 +128,6 @@ final class TrendHistory
         $q=$db->prepare('INSERT INTO research_history
             (tenant_id,user_id,project_id,hostname,kind,payload,request_hash)
             VALUES (?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE payload=?');
-        $q->execute([...$scope,$payload,hash('sha256',"google-trend/$series/$day",true),$payload]);
+        $q->execute([...$scope,$payload,self::requestHash($series,$day),$payload]);
     }
 }
