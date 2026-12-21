@@ -31,6 +31,15 @@ main{overflow-wrap:anywhere}button,.status{font:inherit;min-height:44px}button{b
 #filters-reset{margin:.6rem 0}#snapshot small{display:block;color:#465d73}
 #snapshot a,nav a{display:inline-block;padding:.5rem .3rem}
 @media(max-width:540px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:.65rem}.status,button{width:100%;margin:.35rem 0}}
+#next-actions{border-top:3px solid #7055db;overflow-wrap:anywhere}
+#next-actions h2{margin:0}
+#next-actions ol{padding-inline-start:1.6rem;margin-bottom:0}
+#next-actions li{padding:.6rem .25rem;border-top:1px solid #e3e6f3}
+#next-actions li::marker{font-weight:700;color:#563ac1}
+#next-actions a{display:inline-block;padding-block:.35rem;font-weight:600;text-underline-offset:.2em}
+.plan-counts{display:flex;gap:.5rem;flex-wrap:wrap}
+.plan-counts span{padding:.25rem .7rem;border-radius:.65rem;font-size:.92rem;background:#eef2f8;color:#344567}
+.plan-counts span:first-child{background:#eeeaff;color:#49319a}
 </style><script src="/aivisiory/assets/js/seo-check-text.js"></script><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script></head><body><main><nav aria-label="Language"><a href="?<?=htmlspecialchars(http_build_query(array_merge($_GET,['lang'=>'en'])),ENT_QUOTES,'UTF-8')?>">EN</a> · <a href="?<?=htmlspecialchars(http_build_query(array_merge($_GET,['lang'=>'ru'])),ENT_QUOTES,'UTF-8')?>">RU</a> · <a href="?<?=htmlspecialchars(http_build_query(array_merge($_GET,['lang'=>'uk'])),ENT_QUOTES,'UTF-8')?>">UA</a></nav><h1><?=htmlspecialchars($dict['title'],ENT_QUOTES,'UTF-8')?></h1><p><?=htmlspecialchars($dict['subtitle'],ENT_QUOTES,'UTF-8')?></p><div id="message" role="status" aria-live="polite"><?=htmlspecialchars($dict['loading'],ENT_QUOTES,'UTF-8')?></div><section class="panel" id="snapshot" hidden></section><section class="panel" id="overview" hidden><h2><?=htmlspecialchars($dict['progress'],ENT_QUOTES,'UTF-8')?></h2><div class="grid" id="metrics"></div></section><section class="panel" id="a01" hidden></section><section class="panel" id="factor-coverage" hidden><h2 id="factor-coverage-heading"></h2><p id="factor-coverage-description" class="meta"></p><div class="grid" id="factor-coverage-metrics"></div><div id="factor-coverage-categories"></div><details id="factor-catalog" hidden><summary id="factor-catalog-summary"></summary><div class="grid"><label id="factor-search-label" for="factor-search"></label><input class="status" id="factor-search" type="search"><label id="factor-status-label" for="factor-status"></label><select class="status" id="factor-status"><option value="all"></option><option value="OBSERVED">OBSERVED</option><option value="NEEDS_REVIEW">NEEDS_REVIEW</option><option value="NOT_MEASURED">NOT_MEASURED</option></select></div><p id="factor-filter-count" class="meta" role="status" aria-live="polite"></p><div id="factor-catalog-list"></div></details></section><section class="panel" id="findings" hidden><h2><?=htmlspecialchars($dict['findings'],ENT_QUOTES,'UTF-8')?></h2><div class="action-filters" id="action-filters"><label id="priority-filter-label" for="priority-filter"></label> <select id="priority-filter" class="status"><option value="all"></option><option value="critical"></option><option value="high"></option><option value="medium"></option><option value="low"></option></select> <label id="status-filter-label" for="status-filter"></label> <select id="status-filter" class="status"><option value="all"></option><option value="NOT_STARTED"></option><option value="IN_PROGRESS"></option><option value="DONE"></option><option value="DISMISSED"></option></select> <label id="verification-filter-label" for="verification-filter"></label> <select id="verification-filter" class="status"><option value="all"></option><option value="verified"></option><option value="unverified"></option></select><p id="filtered-count" class="meta" role="status" aria-live="polite"></p></div><button id="filters-reset" type="button"></button><div id="actions"></div></section><section class="panel" id="verification" hidden><h2 id="verification-heading"></h2><p id="verification-description" class="meta"></p><button type="button" id="recheck-run"></button> <button type="button" id="verification-load"></button><p id="verification-message" role="status" aria-live="polite"></p><div id="verification-summary" class="grid"></div><div id="verification-details"></div></section><section class="panel"><h2><?=htmlspecialchars($dict['limitations'],ENT_QUOTES,'UTF-8')?></h2><p class="notice"><?=htmlspecialchars($dict['limitations_text'],ENT_QUOTES,'UTF-8')?></p></section><section class="panel" id="project-progress" hidden><h2 id="project-progress-title"></h2><button type="button" id="project-progress-load"></button><p id="project-progress-message" role="status" aria-live="polite"></p><div id="project-progress-metrics" class="grid"></div><p id="project-progress-limit" class="meta"></p></section></main>
 <script nonce="<?=htmlspecialchars($cspNonce,ENT_QUOTES,'UTF-8')?>">
 (()=>{'use strict';
@@ -74,7 +83,7 @@ let verifiedFindingIds=new Set();let verificationLoaded=false;const guidanceByFi
 function addVerificationBadge(card,id){if(!verificationLoaded)return;const isFixed=verifiedFindingIds.has(String(id));if(isFixed)card.append(el('p','✓ '+vt.fixed,'ok'));const outcome=outcomeByFinding.get(String(id));if(outcome&&guidanceByFinding.has(String(id)))card.append(el('p',guidanceByFinding.get(String(id)),'notice'));}
 async function loadVerification(){vButton.disabled=true;vMessage.textContent=vt.loading;vSummary.replaceChildren();vDetails.replaceChildren();verifiedFindingIds=new Set();findingHistory={};outcomeByFinding.clear();guidanceByFinding.clear();verificationLoaded=false;if(latestActionData)render(latestActionData);
 try{const params=new URLSearchParams({project_id:query.get('project_id'),url_id:query.get('url_id')});const response=await fetch('/aivisiory/fix-verification?'+params,{credentials:'same-origin',headers:{Accept:'application/json'}});const payload=await response.json();if(!response.ok)throw Error(vt.unavailable);if(payload.status==='INSUFFICIENT_HISTORY'){vMessage.textContent=vt.insufficient;return;}if(payload.status!=='COMPARABLE'||!payload.verification||payload.verification.source!=='LIVE_HTML_RECHECK')throw Error(vt.unavailable);
-const result=payload.verification;findingHistory=payload.timeline?.latest||{};const expectedCheck=query.get('check_id');if(expectedCheck && String(result.recheck_id)!==expectedCheck){vMessage.textContent=vt.outdated;return;}const summary=result.summary||{};for(const [label,value] of [[vt.verified,summary.verified],[vt.unresolved,summary.unresolved],[vt.newIssues,summary.new_issues]]){const node=el('div','','metric');node.append(el('strong',Number.isInteger(value)?value:'—'),el('span',label));vSummary.append(node);}
+const result=payload.verification;const expectedCheck=query.get('check_id');if(expectedCheck && String(result.recheck_id)!==expectedCheck){vMessage.textContent=vt.outdated;return;}findingHistory=payload.timeline?.latest||{};const summary=result.summary||{};for(const [label,value] of [[vt.verified,summary.verified],[vt.unresolved,summary.unresolved],[vt.newIssues,summary.new_issues]]){const node=el('div','','metric');node.append(el('strong',Number.isInteger(value)?value:'—'),el('span',label));vSummary.append(node);}
 vDetails.append(el('p',vt.date+': '+String(result.rechecked_at||'—'),'meta'));
 const comparisonLabels={en:{before:'Before',after:'After',fixed:'Verified fixed',regression:'New regression',remaining:'Still present',passed:'Still passed',added:'New check',missing:'Not rechecked',baseline:'Baseline'},ru:{before:'Было',after:'Стало',fixed:'Исправлено и подтверждено',regression:'Новая проблема',remaining:'Проблема осталась',passed:'Проверка пройдена',added:'Новая проверка',missing:'Не проверено повторно',baseline:'Исходная проверка'},uk:{before:'Було',after:'Стало',fixed:'Виправлено та підтверджено',regression:'Нова проблема',remaining:'Проблема залишилася',passed:'Перевірку пройдено',added:'Нова перевірка',missing:'Не перевірено повторно',baseline:'Початкова перевірка'}}[<?=json_encode($lang)?>];
 vDetails.append(el('p',comparisonLabels.baseline+': '+String(result.baseline_at||'—')+' → '+vt.date+': '+String(result.rechecked_at||'—'),'meta'));
@@ -167,15 +176,66 @@ function renderSnapshot(data){
   const check=localCheck(original,{}),item=el('li');
   item.append(el('strong',check.id+' · '+(check.status==='PASS'?passed:failed),check.status==='PASS'?'ok':'error'),el('small',check.evidence));
   if(data.action_plan.some(step=>step.finding_id===check.id)){
-   const link=el('a',open);link.href='#action-'+check.id;
-   link.addEventListener('click',event=>{
-    event.preventDefault();clearFilters();document.getElementById('action-'+check.id)?.focus();
-   });
+   const link=actionLink(open,check.id);
    item.append(link);
   }
   list.append(item);
  }
  if(snapshot.checks.length)section.append(details);
+}
+function actionLink(text,id){
+ const link=el('a',text);
+ link.href='#action-'+id;
+ link.addEventListener('click',event=>{
+  event.preventDefault();
+  clearFilters();
+  document.getElementById('action-'+id)?.focus();
+ });
+ return link;
+}
+const focusPlan=el('section','','panel');
+focusPlan.id='next-actions';
+focusPlan.hidden=true;
+focusPlan.setAttribute('aria-labelledby','next-title');
+document.getElementById('overview').after(focusPlan);
+const copy={
+ ru:['С чего начать','Открыто','Отмечено выполненными','Отложено','Повторная проблема','Активных задач нет','Проверить результат','Статус задачи не подтверждает исправление. Сравните проверки страницы.','По всей странице, до трёх задач. Сначала важные, затем при равном приоритете — повторные и начатые.'],
+ uk:['З чого почати','Відкрито','Позначено виконаними','Відкладено','Повторна проблема','Активних завдань немає','Перевірити результат','Статус завдання не підтверджує виправлення. Порівняйте перевірки сторінки.','До трьох завдань для всієї сторінки. Спочатку важливі, за однакового пріоритету — повторні й розпочаті.'],
+ en:['Where to start','Open','Marked done','Dismissed','Recurring issue','No active tasks','Check results','Task status does not confirm a fix. Compare page checks.','Up to three tasks for the whole page. Highest priority first, then recurring issues and work in progress within each priority.']
+}[lang];
+function renderNextActions(data){
+ focusPlan.replaceChildren();
+ focusPlan.hidden=data.latest_check_id!==data.check_id||!data.action_plan.length;
+ if(focusPlan.hidden)return;
+ const recurring=s=>Boolean(findingHistory[s.finding_id]?.reappeared);
+ const rank=s=>({critical:0,high:1,medium:2,low:3})[String(s.priority).toLowerCase()]??4;
+ const active=data.action_plan.filter(s=>['IN_PROGRESS','NOT_STARTED'].includes(s.status)&&!verifiedFindingIds.has(s.finding_id));
+ active.sort((a,b)=>rank(a)-rank(b)||Number(recurring(b))-Number(recurring(a))||
+  Number(b.status==='IN_PROGRESS')-Number(a.status==='IN_PROGRESS'));
+ const title=el('h2',copy[0]);title.id='next-title';
+ const counts=el('p','','plan-counts');
+ const done=data.completion.completed;
+ for(const [label,n] of [[copy[1],active.length],[copy[2],done],[copy[3],data.completion.dismissed]]){
+  counts.append(el('span',label+' · '+n));
+ }
+ focusPlan.append(title,counts,el('p',active.length?copy[8]:copy[5],'meta'));
+ if(active.length){
+  const list=el('ol');
+  for(const raw of active.slice(0,3)){
+   const step=localStep(raw),item=el('li');
+   const link=actionLink(step.finding_id==='http_status'&&data.a01?data.a01.action:step.action,step.finding_id);
+   const tags=[priority[step.priority]||step.priority,labels[step.status]];
+   if(recurring(step))tags.push(copy[4]);
+   item.append(link,el('div',tags.join(' · '),'meta'));
+   list.append(item);
+  }
+  focusPlan.append(list);
+ }
+ if(done){
+  const link=el('a',copy[6]);link.href='#verification';
+  link.addEventListener('click',event=>{event.preventDefault();vButton.focus();});
+  focusPlan.append(el('p',copy[7],'meta'),link);
+ }
 }
 function render(data){
  if(data!==latestActionData)renderSnapshot(data);
@@ -185,7 +245,7 @@ function render(data){
   for(const line of data.a01.lines)panel.append(el('p',line));
   const link=el('a',data.a01.download);link.href=endpoint+'&'+scope+'&format=a01-pdf';panel.append(link);
  }
- latestActionData=data;renderFactorCoverage(data);document.getElementById('verification').hidden=false;document.getElementById('overview').hidden=false;document.getElementById('findings').hidden=false;
+ latestActionData=data;renderNextActions(data);renderFactorCoverage(data);document.getElementById('verification').hidden=false;document.getElementById('overview').hidden=false;document.getElementById('findings').hidden=false;
 const metrics=document.getElementById('metrics');metrics.replaceChildren();const c=data.completion||{};
 for(const [label,value] of [[t.total,c.total||0],[t.done,c.completed||0],[t.in_progress,c.in_progress||0],[t.remaining,c.remaining||0]]){const div=el('div','','metric');div.append(el('strong',value),el('span',label));metrics.append(div);}
 const list=document.getElementById('actions');list.replaceChildren();const plan=(data.action_plan||[]).filter(step=>{
