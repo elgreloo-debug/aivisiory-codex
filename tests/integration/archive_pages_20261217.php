@@ -5,6 +5,16 @@ require_once __DIR__.'/../../src/Platform/OperationsReadModel.php';
 require_once __DIR__.'/../../src/Finance/OperatorWalletQuery.php';
 use AIVisiory\Platform\{OperationsReadModel as Ops,ArchivePage};
 use AIVisiory\Finance\OperatorWalletQuery as Wallet;
+// Capture the exact prepared list query, including the filters and refund subquery.
+final class ArchivePlanStatement extends PDOStatement {
+ public static array $last=[];
+ protected function __construct(){}
+ public function execute(?array $params=null):bool{
+  if(str_contains($this->queryString,' AS refunded_cents')&&str_starts_with($this->queryString,'SELECT '))
+   self::$last=[$this->queryString,$params];
+  return parent::execute($params);
+ }
+}
 $n=(int)($argv[1]??205);
 if(!in_array($n,[205,20000,100000],true))exit(2);
 $f=new LargeDatasetFixture();
@@ -49,11 +59,15 @@ try{
   $db->exec("INSERT INTO $source(provider,admin_id,action,occurred_at) SELECT '$tag',$admin,'SET','2026-01-01' FROM seq_archive");
  }
  $db->exec("INSERT INTO platform_price_draft_audit(service_id,actor_id,new_revision,occurred_at) SELECT '$tag',$admin,n,'2026-01-01' FROM seq_archive");
+ // Keep real ledger cardinality in EXPLAIN. A charge is not a refund.
+ $db->exec("INSERT INTO wallet_ledger(wallet_id,operation_id,event_key,event_type,available_delta_cents,reserved_delta_cents)
+   SELECT wallet_id,id,CONCAT('$tag-charge-',id),'CHARGE',-125,0 FROM billable_operations WHERE wallet_id=$wallet");
+ $db->exec("INSERT INTO wallet_ledger(wallet_id,operation_id,event_key,event_type,available_delta_cents,reserved_delta_cents)
+   VALUES($wallet,$min,'$tag-r1','REFUND',40,0),($wallet,$min,'$tag-r2','REFUND',35,0),($wallet,$max,'$tag-r3','REFUND',125,0)");
  $plans=[];
  foreach([
   'tenant'=>"SELECT id,user_id,method,event_type,created_at FROM login_events FORCE INDEX (idx_login_tenant_cursor) WHERE tenant_id=$tenant ORDER BY id DESC LIMIT 51",
   'tickets'=>ArchivePage::TICKET_QUEUE.' ORDER BY t.status,t.updated_at DESC,t.id DESC LIMIT 101',
-  'refunds'=>"SELECT o.id FROM billable_operations o JOIN wallet_accounts w ON w.id=o.wallet_id JOIN users u ON u.id=w.user_id WHERE LOCATE('$tag',u.email)>0 ORDER BY o.id DESC LIMIT 20",
   'decisions'=>"SELECT id FROM operator_wallet_actions FORCE INDEX(idx_operator_operation) WHERE operation_id=$min ORDER BY id DESC LIMIT 20",
   'audit'=>'SELECT id,event FROM platform_admin_audit ORDER BY occurred_at DESC,id DESC LIMIT 101'
  ] as $key=>$sql){
@@ -62,7 +76,23 @@ try{
  checkPage($plans['tenant'][0][1]==='idx_login_tenant_cursor'&&!str_contains((string)$plans['tenant'][0][2],'filesort'),'tenant ordered index');
  if($n===100000)checkPage($plans['tickets'][0][1]==='idx_ticket_priority_time'&&!str_contains((string)$plans['tickets'][0][2],'filesort'),'queue ordered index');
  checkPage($plans['decisions'][0][1]==='idx_operator_operation','audit scope index');
+ $db->setAttribute(PDO::ATTR_STATEMENT_CLASS,[ArchivePlanStatement::class]);
+ foreach(['asc','desc'] as $order){
+  ArchivePlanStatement::$last=[];
+  Wallet::operations($db,$admin,['state'=>'all','q'=>$email,'order'=>$order]);
+  [$statement,$params]=ArchivePlanStatement::$last;
+  $explain=$db->prepare('EXPLAIN '.$statement);
+  $explain->execute($params);
+  $plans['refunds_'.$order]=array_map(static fn($r)=>[$r['table'],$r['key'],$r['Extra']],$explain->fetchAll(PDO::FETCH_ASSOC));
+ }
+ $db->setAttribute(PDO::ATTR_STATEMENT_CLASS,[PDOStatement::class]);
  echo json_encode($plans).PHP_EOL;
+ foreach(['refunds_asc','refunds_desc'] as $name){
+  $plan=$plans[$name];
+  checkPage($plan[0][0]==='o'&&$plan[0][1]==='PRIMARY','refund traversal '.$name);
+  checkPage(array_column($plan,1,0)['l']==='fk_ledger_operation','ledger operation lookup '.$name);
+  foreach($plan as $step)checkPage(!preg_match('/filesort|temporary/i',(string)$step[2]),'refund sort '.$name);
+ }
  foreach(['users','projects','services','costs','billing','jobs','security','audit','reports'] as $view){
   foreach([[],['order'=>'asc','q'=>$tag]] as $options){
    foreach(Ops::load($db,$view,$options) as $section)checkPage(count($section['rows'])<=100,'page bound '.$view);
@@ -89,10 +119,35 @@ try{
     $pos=($page-1)*20+$i;
     $number=$order==='asc'?$pos+1:$n-$pos;
     checkPage($row['reason']===$tag.'-'.$number,'decision sequence');
+    $refund=$number===1?75:($number===$n?125:0);
+    checkPage((int)$ops['items'][$i]['refunded_cents']===$refund,'partial, full and unrelated refunds');
     checkPage((int)$ops['items'][$i]['id']===(int)$min+$number-1,'operation sequence');
    }
   }
  }
+ foreach([(int)$min=>75,(int)$min+1=>0,(int)$max=>125] as $id=>$amount){
+  $detail=Wallet::detail($db,$admin,$id);
+  checkPage((int)$detail['refunded_cents']===$amount&&(int)$detail['user_id']===$u,'detail refund mismatch');
+ }
+ checkPage(Wallet::detail($db,$admin,PHP_INT_MAX)===null,'absent operation');
+ $db->exec('SAVEPOINT disabled_admin');
+ $db->exec("UPDATE platform_administrators SET enabled=0 WHERE id=$admin");
+ try{
+  Wallet::detail($db,$admin,(int)$min);
+  throw new LogicException('disabled operator read financial detail');
+ }catch(RuntimeException $e){checkPage($e->getMessage()==='FORBIDDEN','disabled operator refusal');}
+ $db->exec('ROLLBACK TO SAVEPOINT disabled_admin');
+ $db->exec('SAVEPOINT status_change');
+ $base=['q'=>$email,'order'=>'desc','state'=>'CHARGED'];
+ $top=Wallet::operations($db,$admin,$base);
+ $db->exec("UPDATE billable_operations SET state='REVIEW_REQUIRED' WHERE id=$max AND wallet_id=$wallet");
+ $current=Wallet::operations($db,$admin,$base+['through'=>$top['through']]);
+ checkPage($current['total']===$n-1&&(int)$current['items'][0]['id']===(int)$max-1,'current state on reload');
+ $review=Wallet::operations($db,$admin,['q'=>$email,'state'=>'REVIEW_REQUIRED']);
+ checkPage($review['total']===1&&(int)$review['items'][0]['id']===(int)$max,'review state transition');
+ checkPage((int)$review['items'][0]['refunded_cents']===125,'unchanged refund after status transition');
+ $db->exec('ROLLBACK TO SAVEPOINT status_change');
+ checkPage(Wallet::operations($db,$admin,$base)===$top,'restored state and ledger');
  $db->exec('SAVEPOINT append_finance');
  $opsFilter=['q'=>$email,'state'=>'all'];
  $auditFilter=['audit_q'=>$tag];
@@ -135,6 +190,45 @@ try{
    checkPage($load($follow($last,'prev'))===$expected,'reverse middle');
    $db->exec('ROLLBACK TO SAVEPOINT before_insert');
   }
+ }
+ // Two differently sized sections share navigation. Only the longer section
+ // should have results on the final page, even when the shorter one is empty.
+ $db->exec("SET SESSION timestamp=UNIX_TIMESTAMP('2024-03-29 12:00:00')");
+ $db->exec("INSERT INTO provider_catalog(provider_key,display_name,unit_name)
+   SELECT CONCAT('$tag-',n),CONCAT('$tag-',LPAD(n,3,'0')),'units' FROM seq_archive WHERE n<=205");
+ $db->exec("INSERT INTO platform_service_price_drafts(service_id,cost_micro_usd,price_micro_usd,target_margin_bps,updated_by)
+   SELECT CONCAT('$tag-',LPAD(n,3,'0')),10,20,5000,$admin FROM seq_archive WHERE n<=121");
+ $provider=(int)$db->query("SELECT id FROM provider_catalog WHERE provider_key='$tag-1'")->fetchColumn();
+ $db->exec("INSERT INTO provider_usage_daily(provider_id,usage_day,consumed_units,source_label) VALUES
+   ($provider,CURRENT_DATE-INTERVAL 30 DAY,100,'outside'),
+   ($provider,CURRENT_DATE-INTERVAL 29 DAY,7,'first'),
+   ($provider,CURRENT_DATE,5,'last'),
+   ($provider,CURRENT_DATE+INTERVAL 1 DAY,1000,'future')");
+ $today=$db->query('SELECT CURRENT_DATE')->fetchColumn();
+ foreach(['asc','desc'] as $order){
+  $view=new ArchivePage(['q'=>$tag,'order'=>$order]);
+  $seen=[[],[]];
+  for($i=0;$i<3;$i++){
+   $sections=Ops::load($db,'costs',$view);
+   checkPage($view->more===($i<2),'costs continuation');
+   foreach(['provider','service_id'] as $index=>$field){
+    $expected=($index===0?[100,100,5]:[100,21,0])[$i];
+    checkPage(count($sections[$index]['rows'])===$expected,'combined section size');
+    array_push($seen[$index],...array_column($sections[$index]['rows'],$field));
+   }
+   if($i===0&&$order==='asc'){
+    $usage=$sections[0]['rows'][0];
+    checkPage((float)$usage['units_30d']===12.0,'thirty days inclusive of today');
+    checkPage($usage['last_reported_day']===$today,'ignore future reports');
+   }
+   if($i<2)$view=$follow($view,'next');
+  }
+  foreach([205,121] as $index=>$total){
+   $ids=array_map(static fn($i)=>sprintf('%s-%03d',$tag,$i),range(1,$total));
+   checkPage($seen[$index]===($order==='asc'?$ids:array_reverse($ids)),'combined order');
+  }
+  $previous=Ops::load($db,'costs',$follow($view,'prev'));
+  checkPage(array_column($previous[1]['rows'],'service_id')===array_slice($seen[1],100,21),'combined reverse');
  }
  // Exercise the single-key paths without changing real account records.
  foreach(['user_id','project_id','report_day'] as $key){

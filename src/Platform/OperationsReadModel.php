@@ -34,7 +34,7 @@ final class OperationsReadModel {
    ],
    'costs'=>[
     ['key'=>'provider_usage','columns'=>['provider','unit','units_30d','last_reported_day'],'rows'=>$page->rows($db,
-     'SELECT pc.id AS _sort_id,pc.display_name AS provider,pc.unit_name AS unit,COALESCE(SUM(CASE WHEN pud.usage_day>=DATE_SUB(CURRENT_DATE,INTERVAL 30 DAY) THEN pud.consumed_units ELSE 0 END),0) AS units_30d,MAX(pud.usage_day) AS last_reported_day FROM provider_catalog pc LEFT JOIN provider_usage_daily pud ON pud.provider_id=pc.id GROUP BY pc.id,pc.display_name,pc.unit_name',['provider','unit','units_30d','last_reported_day'],'provider,_sort_id','asc')],
+     'SELECT pc.id AS _sort_id,pc.display_name AS provider,pc.unit_name AS unit,COALESCE(SUM(CASE WHEN pud.usage_day>=DATE_SUB(CURRENT_DATE,INTERVAL 29 DAY) THEN pud.consumed_units ELSE 0 END),0) AS units_30d,MAX(pud.usage_day) AS last_reported_day FROM provider_catalog pc LEFT JOIN provider_usage_daily pud ON pud.provider_id=pc.id AND pud.usage_day<=CURRENT_DATE GROUP BY pc.id,pc.display_name,pc.unit_name',['provider','unit','units_30d','last_reported_day'],'provider,_sort_id','asc')],
     ['key'=>'price_drafts','columns'=>['service_id','cost_micro_usd','price_micro_usd','target_margin_bps','revision','updated_at'],'rows'=>$page->rows($db,
      'SELECT service_id,cost_micro_usd,price_micro_usd,target_margin_bps,revision,updated_at FROM platform_service_price_drafts',['service_id','cost_micro_usd','price_micro_usd','target_margin_bps','revision','updated_at'],'service_id','asc')]
    ],

@@ -23,7 +23,19 @@ final class OperatorWalletQuery {
  private static function authorize(\PDO $db,int $admin):void {
   $q=$db->prepare('SELECT role,enabled FROM platform_administrators WHERE id=?');$q->execute([$admin]);$a=$q->fetch(\PDO::FETCH_ASSOC);if(!$a||!(bool)$a['enabled']||!in_array($a['role'],['owner','operator','auditor'],true))throw new \RuntimeException('FORBIDDEN');
  }
- private static function page(\PDO $db,string $from,string $where,array $params,string $columns,int $requested,string $order,?int $through):array {
+ // The operation foreign key avoids rescanning every ledger entry of a large wallet.
+ private const REFUNDED="COALESCE((SELECT SUM(l.available_delta_cents) FROM wallet_ledger l FORCE INDEX (fk_ledger_operation) WHERE l.operation_id=o.id AND l.wallet_id=w.id AND l.event_type='REFUND'),0) AS refunded_cents";
+ public static function detail(\PDO $db,int $admin,int $operation):?array {
+  self::authorize($db,$admin);
+  if($operation<1)throw new \InvalidArgumentException('INVALID_OPERATION');
+  $q=$db->prepare('SELECT o.id,o.state,o.charged_cents,w.user_id,'.self::REFUNDED.
+   ' FROM billable_operations o JOIN wallet_accounts w ON w.id=o.wallet_id WHERE o.id=?');
+  $q->execute([$operation]);
+  return $q->fetch(\PDO::FETCH_ASSOC)?:null;
+ }
+ private const OPERATIONS='billable_operations o JOIN wallet_accounts w ON w.id=o.wallet_id LEFT JOIN users u ON u.id=w.user_id';
+ private const ORDERED_OPERATIONS='billable_operations o FORCE INDEX (PRIMARY) STRAIGHT_JOIN wallet_accounts w ON w.id=o.wallet_id LEFT JOIN users u ON u.id=w.user_id';
+ private static function page(\PDO $db,string $from,string $where,array $params,string $columns,int $requested,string $order,?int $through,bool $searchOperations=false):array {
   $direction=$order==='asc'?'ASC':'DESC';
   $id=str_starts_with($from,'operator_wallet_actions')?'a.id':'o.id';
   // Keep newly appended items out of an existing traversal, without freezing permissions or state.
@@ -44,6 +56,9 @@ final class OperatorWalletQuery {
   }
   $items=[];
   if($total){
+   // Read the bounded page in operation ID order. The count remains free to start
+   // at wallets. A literal email substring cannot use an email prefix index.
+   if($searchOperations)$from=self::ORDERED_OPERATIONS;
    $q=$db->prepare('SELECT '.$columns.' FROM '.$from.' WHERE '.$where.' ORDER BY '.$id.' '.$direction.' LIMIT 20 OFFSET '.(($page-1)*20));
    $q->execute($params);
    $items=$q->fetchAll(\PDO::FETCH_ASSOC);
@@ -54,7 +69,7 @@ final class OperatorWalletQuery {
   self::authorize($db,$admin);$f=self::filters($filters);$where='1=1';$params=[];
   if($f['state']==='actionable')$where="o.state IN ('CHARGED','REVIEW_REQUIRED')";elseif($f['state']!=='all'){$where='o.state=?';$params[]=$f['state'];}
   if($f['q']!==''){$where.=' AND (LOCATE(?,COALESCE(u.email,\'\'))>0 OR CAST(o.id AS CHAR)=? OR CAST(w.user_id AS CHAR)=?)';$params=array_merge($params,[$f['q'],$f['q'],$f['q']]);}
-  return self::page($db,'billable_operations o JOIN wallet_accounts w ON w.id=o.wallet_id LEFT JOIN users u ON u.id=w.user_id',$where,$params,"o.id,o.state,o.charged_cents,w.user_id,u.email,COALESCE((SELECT SUM(l.available_delta_cents) FROM wallet_ledger l WHERE l.operation_id=o.id AND l.wallet_id=w.id AND l.event_type='REFUND'),0) AS refunded_cents",$f['page'],$f['order']??'desc',$f['through']??null);
+  return self::page($db,self::OPERATIONS,$where,$params,"o.id,o.state,o.charged_cents,w.user_id,u.email,".self::REFUNDED,$f['page'],$f['order']??'desc',$f['through']??null,$f['q']!=='');
  }
  public static function audit(\PDO $db,int $admin,int $operation,array $filters):array {
   self::authorize($db,$admin);if($operation<1)throw new \InvalidArgumentException('INVALID_OPERATION');$f=self::filters($filters);$where='a.operation_id=?';$params=[$operation];

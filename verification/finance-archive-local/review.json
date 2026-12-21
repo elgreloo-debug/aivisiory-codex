@@ -1,0 +1,189 @@
+{
+  "scope": "Local disposable MySQL 8 only",
+  "production": false,
+  "release_authorized": false,
+  "sources": {
+    "src/Finance/OperatorWalletQuery.php": "4ee14d2a1bc00c0d95a6079b24f70718c784cc926d30ecb48bae0c80b04203ed",
+    "src/Platform/OperationsReadModel.php": "d4d951e8cd12d6862e0fa653914b597eef534c32c6c971849138c5274ee1f466",
+    "src/Platform/ArchivePage.php": "c57539d40c88c5d3f9e38da7a943bbaf296b978f1226652ca5615e0acfd4999e",
+    "public/platform-admin/refunds.php": "2b4b69581b43b6bfd5fcd97f78e25557a0c192003b0d2977b5911d2ad7ea02a4",
+    "sql/005_wallet_ledger.sql": "859fc8c51752cd2469fd888317713e925d997988c91b8150bf997ef70f454640",
+    "tests/integration/archive_pages_20261217.php": "13025b4e99e81f9f258a7db22ae7b4a415aef0352ea4f17d7d02134c62503bcb",
+    "tests/integration/operator_query_v518.php": "683752862a9aad17e8de54a9d87c1a77e093d3faff9cd2cc11c12580aac9926c",
+    "tests/integration/wallet_refund_snapshot.php": "66eb3ed2a771aeb964ce8d4bdd591825418a7d159ab014906bbf7836e5653c47",
+    "tests/integration/wallet_mysql_v142.php": "a198a02432e30370166c05270705cd8d24b2731f2b4423f8dee2c76b1306564c",
+    "tests/integration/wallet_reconciliation_mysql_v143.php": "a7b40ee3b17a00b2107b1f4bec9dcf30f6102796615e2ef628681e4a05d22551"
+  },
+  "new": {
+    "checks": 859,
+    "rows": 205,
+    "plans": {
+      "tenant": [
+        [
+          "login_events",
+          "idx_login_tenant_cursor",
+          "Backward index scan"
+        ]
+      ],
+      "tickets": [
+        [
+          "t",
+          "idx_ticket_priority_time",
+          null
+        ],
+        [
+          "u",
+          "PRIMARY",
+          null
+        ]
+      ],
+      "decisions": [
+        [
+          "operator_wallet_actions",
+          "idx_operator_operation",
+          "Backward index scan; Using index"
+        ]
+      ],
+      "audit": [
+        [
+          "platform_admin_audit",
+          null,
+          "Using filesort"
+        ]
+      ],
+      "refunds_asc": [
+        [
+          "o",
+          "PRIMARY",
+          "Using where"
+        ],
+        [
+          "w",
+          "PRIMARY",
+          null
+        ],
+        [
+          "u",
+          "PRIMARY",
+          "Using where"
+        ],
+        [
+          "l",
+          "fk_ledger_operation",
+          "Using where"
+        ]
+      ],
+      "refunds_desc": [
+        [
+          "o",
+          "PRIMARY",
+          "Using where; Backward index scan"
+        ],
+        [
+          "w",
+          "PRIMARY",
+          null
+        ],
+        [
+          "u",
+          "PRIMARY",
+          "Using where"
+        ],
+        [
+          "l",
+          "fk_ledger_operation",
+          "Using where"
+        ]
+      ]
+    }
+  },
+  "large": {
+    "checks": 1140,
+    "rows": 100000,
+    "plans": {
+      "tenant": [
+        [
+          "login_events",
+          "idx_login_tenant_cursor",
+          "Backward index scan"
+        ]
+      ],
+      "tickets": [
+        [
+          "t",
+          "idx_ticket_priority_time",
+          null
+        ],
+        [
+          "u",
+          "PRIMARY",
+          null
+        ]
+      ],
+      "decisions": [
+        [
+          "operator_wallet_actions",
+          "idx_operator_operation",
+          "Backward index scan; Using index"
+        ]
+      ],
+      "audit": [
+        [
+          "platform_admin_audit",
+          "idx_admin_audit_time",
+          "Backward index scan"
+        ]
+      ],
+      "refunds_asc": [
+        [
+          "o",
+          "PRIMARY",
+          "Using where"
+        ],
+        [
+          "w",
+          "PRIMARY",
+          null
+        ],
+        [
+          "u",
+          "PRIMARY",
+          "Using where"
+        ],
+        [
+          "l",
+          "fk_ledger_operation",
+          "Using where"
+        ]
+      ],
+      "refunds_desc": [
+        [
+          "o",
+          "PRIMARY",
+          "Using where; Backward index scan"
+        ],
+        [
+          "w",
+          "PRIMARY",
+          null
+        ],
+        [
+          "u",
+          "PRIMARY",
+          "Using where"
+        ],
+        [
+          "l",
+          "fk_ledger_operation",
+          "Using where"
+        ]
+      ]
+    }
+  },
+  "finance_checks": [
+    "PASS: MySQL wallet reserve, replay, conflicts, dispatch claim, settle, overcharge, ledger, cancel",
+    "PASS: manual reconciliation atomicity and replay",
+    "PASS refund snapshot cap, exact remainder, replay, conflict and ledger",
+    "PASS 65 query integration checks"
+  ]
+}
