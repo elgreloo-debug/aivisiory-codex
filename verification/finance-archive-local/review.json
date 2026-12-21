@@ -17,13 +17,16 @@
     "tests/integration/wallet_navigation.php": "48cc6a0ef4c59c6293761d511962b4dfd4065f7723b353123e5b49e56c5cca7c",
     "public/platform-admin/operations.php": "dc3e34cdd97b4844f320414ea253d2500509b5b5195b3083f058dc1303f5f19f",
     "tests/integration/wallet_report_balance.php": "f3a162f224298f7cbc537f891b1f2ee9639b4a1893472dc28eb9f73373de487b",
-    "tests/integration/platform_admin_http_v486.py": "10205a3d5f3ea7176a2c7909bd571a89f82b383231d3957ebfbfd2adee3e9ebc",
+    "tests/integration/platform_admin_http_v486.py": "5317a41ddae6563ef0ffcfb15a86fbfd13e536bd2dc8013d5786af04fcfa949e",
     "src/Finance/WalletReadRepository.php": "330ce552da778ccb1a1aad831d3f74530a24b2ade216028ccb1ace8dadad06e0",
     "src/Finance/WalletReservationRepository.php": "ceea6f1ef3b9635175515dfcb4608fae1f0ec5d73ba04a83e33f4e09519bcee4",
     "src/Finance/WalletTopUpRepository.php": "e2122dc6b1cdcae0bdfaf801c425e85a8cc50555a1c4435a38f3cb56b3a32120",
     "src/Finance/WalletRefund.php": "e718c051599fa7a227abd21de1e381beb1b0ea3e1712c7b8b843522cefd8f635",
     "src/Finance/OperatorWalletActions.php": "8e262de708d7b694196f3669d12aadf2066539f2d9376062a5a9fb2dbea2457c",
-    "src/Finance/WalletIntegrityAudit.php": "b5291fa23f0b298117d6e4bb0f712c15732ded91cdd5eaac8ecf10cda2b4e7b6"
+    "src/Finance/WalletIntegrityAudit.php": "b5291fa23f0b298117d6e4bb0f712c15732ded91cdd5eaac8ecf10cda2b4e7b6",
+    "src/Platform/AdminLocale.php": "0ebe8a443f22b2baeaf6166c2a055df0cb7fc22e5fe8f19d71a62848ab26b7f8",
+    "tests/admin_locale_v490.php": "122e8f5d004f414da1cbb0a1f1b3d8530d9d4f8e4c8d060112af59db3e166d86",
+    "public/platform-admin/providers.php": "bf73358d1bc776790579e034be0e38e9eb9f030767d02a0dc06104a684675403"
   },
   "new": {
     "checks": 864,
@@ -258,6 +261,18 @@
       },
       {
         "test": "customer can mark support notification as read",
+        "status": "PASS"
+      },
+      {
+        "test": "provider settings complete ru HTTP 200",
+        "status": "PASS"
+      },
+      {
+        "test": "provider settings complete uk HTTP 200",
+        "status": "PASS"
+      },
+      {
+        "test": "provider settings complete en HTTP 200",
         "status": "PASS"
       },
       {

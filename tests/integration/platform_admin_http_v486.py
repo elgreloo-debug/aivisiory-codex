@@ -29,7 +29,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
 strict=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar),NoRedirect())
 serverlog=tempfile.TemporaryFile(mode='w+')
-server=subprocess.Popen(['php','-S',f'127.0.0.1:{port}','-t',str(ROOT/'public'),str(ROOT/'scripts/dev_router.php')],cwd=ROOT,env=env,stdout=serverlog,stderr=serverlog)
+server=subprocess.Popen(['php','-d','output_buffering=4096','-d','display_errors=0','-S',f'127.0.0.1:{port}','-t',str(ROOT/'public'),str(ROOT/'scripts/dev_router.php')],cwd=ROOT,env=env,stdout=serverlog,stderr=serverlog)
 cases=[]
 def check(name,ok):
     cases.append({'test':name,'status':'PASS' if ok else 'FAIL'})
@@ -106,6 +106,14 @@ try:
                        cwd=ROOT, env=env, check=True, timeout=30)
 
     for role in ('owner', 'operator', 'auditor'):
+        if role == 'owner':
+            for lang, label in [('ru','Язык'),('uk','Мова'),('en','Language')]:
+                status, page, _ = request('/aivisiory/admin/providers?lang='+lang)
+                check(f'provider settings complete {lang} HTTP {status}',
+                      status==200 and f'aria-label="{label}"' in page
+                      and page.count('name="action" value="save"')==5
+                      and page.count('name="action" value="diagnose"')==5
+                      and page.rstrip().endswith('</body></html>'))
         if role != 'owner':
             change_role(role)
             check('access revoked after role change to '+role, request('/aivisiory/admin/projects')[0]==403)
