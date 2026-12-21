@@ -19,6 +19,20 @@ final class GroqTransport {
  public static function acceptanceRequest(\PDO $db,array $template,string $apiKey):array {
   self::assertAcceptanceContext($db);GroqIntegrationContract::inspectRequest($template);if(!preg_match('/^gsk_[A-Za-z0-9_-]{20,160}$/D',$apiKey))throw new \InvalidArgumentException('INVALID_API_KEY_FORMAT');return self::send($template,$apiKey);
  }
+ /** Only fixed error categories may cross the transport boundary. */
+ public static function rejection(int $http,string $body):string {
+  $fallback=$http===400?'GROQ_BAD_REQUEST':'GROQ_FORBIDDEN';
+  $response=json_decode(substr($body,0,4096),true,12);
+  return match($response['error']['code']??null){
+   'json_validate_failed'=>'GROQ_JSON_VALIDATION',
+   'unsupported_parameter','unsupported_value'=>'GROQ_UNSUPPORTED_PARAMETER',
+   'context_length_exceeded','max_tokens_exceeded'=>'GROQ_TOKEN_LIMIT',
+   'model_permission_blocked','model_access_denied'=>'GROQ_MODEL_PERMISSION',
+   'model_not_found','model_decommissioned'=>'GROQ_MODEL_OR_ROUTE_NOT_FOUND',
+   'country_blocked','unsupported_country','region_restricted'=>'GROQ_REGION_RESTRICTED',
+   default=>$fallback
+  };
+ }
  private static function send(array $template,string $apiKey):array {
   if(!function_exists('curl_init'))throw new \RuntimeException('CURL_EXTENSION_REQUIRED');
   $json=json_encode($template['body'],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
@@ -30,7 +44,7 @@ final class GroqTransport {
   try{$ok=curl_exec($ch);$http=(int)curl_getinfo($ch,CURLINFO_HTTP_CODE);$errno=curl_errno($ch);}finally{curl_close($ch);}
   if($overflow)throw new \RuntimeException('GROQ_RESPONSE_TOO_LARGE');
   if($ok===false)throw new \RuntimeException(match($errno){6=>'GROQ_DNS_ERROR',28=>'GROQ_TIMEOUT',35,51,58,60=>'GROQ_TLS_ERROR',default=>'GROQ_NETWORK_ERROR'});
-  if($http!==200)throw new \RuntimeException(match($http){400=>'GROQ_BAD_REQUEST',401=>'GROQ_AUTH_ERROR',402=>'GROQ_PAYMENT_REQUIRED',403=>'GROQ_FORBIDDEN',404=>'GROQ_MODEL_OR_ROUTE_NOT_FOUND',429=>'GROQ_RATE_LIMITED',default=>$http>=500?'GROQ_UNAVAILABLE':'GROQ_HTTP_ERROR'});
+  if($http!==200)throw new \RuntimeException(match($http){400,403=>self::rejection($http,$body),401=>'GROQ_AUTH_ERROR',402=>'GROQ_PAYMENT_REQUIRED',404=>'GROQ_MODEL_OR_ROUTE_NOT_FOUND',429=>'GROQ_RATE_LIMITED',default=>$http>=500?'GROQ_UNAVAILABLE':'GROQ_HTTP_ERROR'});
   return ['http_status'=>200,'raw'=>$body];
  }
 }

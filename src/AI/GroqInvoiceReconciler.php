@@ -1,12 +1,13 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\AI;
+require_once __DIR__.'/GroqModelPolicy.php';
 /** Matches supplied canonical invoice rows to server receipt exports; no origin attestation or charge. */
 final class GroqInvoiceReconciler {
  private static function rows(array $rows):array {
   if(PHP_INT_SIZE<8||!array_is_list($rows)||count($rows)>10000)throw new \InvalidArgumentException('INVALID_INVOICE_ROWS');$out=[];
   foreach($rows as $r){$hashed=is_array($r)&&array_key_exists('request_id_sha256',$r);$idKey=$hashed?'request_id_sha256':'provider_request_id';$keys=[$idKey,'model','currency','prompt_tokens','completion_tokens','amount_micro_usd'];
-   if(!is_array($r)||count($r)!==6||array_diff(array_keys($r),$keys)||!is_string($r[$idKey]??null)||!preg_match($hashed?'/^[a-f0-9]{64}$/D':'/^[A-Za-z0-9_-]{1,128}$/D',$r[$idKey])||($r['model']??null)!=='openai/gpt-oss-120b'||($r['currency']??null)!=='USD')throw new \InvalidArgumentException('INVALID_INVOICE_ROW');
+   if(!is_array($r)||count($r)!==6||array_diff(array_keys($r),$keys)||!is_string($r[$idKey]??null)||!preg_match($hashed?'/^[a-f0-9]{64}$/D':'/^[A-Za-z0-9_-]{1,128}$/D',$r[$idKey])||!in_array($r['model']??null,[GroqModelPolicy::FULL,GroqModelPolicy::SMALL],true)||($r['currency']??null)!=='USD')throw new \InvalidArgumentException('INVALID_INVOICE_ROW');
    foreach(['prompt_tokens','completion_tokens','amount_micro_usd'] as $key)if(!is_int($r[$key])||$r[$key]<0||$r[$key]>1000000000)throw new \InvalidArgumentException('INVALID_INVOICE_AMOUNT');
    $key=$hashed?$r[$idKey]:hash('sha256',$r[$idKey]);if(isset($out[$key]))throw new \InvalidArgumentException('DUPLICATE_PROVIDER_REQUEST');$out[$key]=[];foreach(array_slice($keys,1) as $field)$out[$key][$field]=$r[$field];
   }return $out;

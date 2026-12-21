@@ -155,6 +155,24 @@ class GroqSmoke(unittest.TestCase):
             self.assertEqual(result['checks'][0]['diagnostic'], expected)
             self.assertEqual(result['calls_attempted'], 1)
             self.assertNotIn(KEY, json.dumps(result))
+    def test_small_model_and_safe_bad_request(self):
+        import io
+        model = 'openai/gpt-oss-20b'
+        self.assertEqual(m.template(model, 'ru')['reasoning_effort'], 'low')
+        for code, expected in [('json_validate_failed', 'JSON_VALIDATION'),
+                               ('unsupported_parameter', 'UNSUPPORTED_PARAMETER'),
+                               ('context_length_exceeded', 'TOKEN_LIMIT'),
+                               ('model_decommissioned', 'MODEL_UNAVAILABLE'),
+                               (KEY, 'REQUEST_VALIDATION')]:
+            raw = json.dumps({'error': {'code': code, 'message': KEY, 'type': 'invalid_request_error'}})
+            error = m.urllib.error.HTTPError(m.ENDPOINT, 400, KEY, {}, io.BytesIO(raw.encode()))
+            with patch.object(m.urllib.request, 'build_opener') as opener:
+                opener.return_value.open.side_effect = error
+                result = m.run(KEY, model)
+            self.assertEqual(result['calls_attempted'], 1)
+            self.assertEqual(result['checks'][0]['diagnostic'], expected)
+            self.assertNotIn(KEY, json.dumps(result))
+
     def test_missing_authorization_does_not_call_provider(self):
         with patch.dict(m.os.environ, {}, clear=True), patch.object(m, 'run', side_effect=AssertionError('network')):
             self.assertEqual(m.main(), 2)
