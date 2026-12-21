@@ -35,6 +35,64 @@ foreach(['ru','uk','en'] as $lang){
                 if($id>=81)researchCheck(!str_contains(json_encode($request),'velo.example'),'host leak');
             }
         }
+        $traffic=array_column($s->report(48)[1],null,0);
+        $visibility=array_column($s->report(58)[1],null,0);
+        $shares=array_column($s->report(59)[1],null,0);
+        $all=array_sum(array_column($traffic,1));
+        $ceiling=array_sum(array_map(static fn($idea)=>(int)round($idea['search_volume']*0.3),$s->ideas));
+        foreach($s->sites as $site){
+            $expected=0;$top=0;
+            foreach($s->ideas as $i=>$idea){
+                $position=$s->ranks[$site][$i];
+                $expected+=(int)round($idea['search_volume']*0.3/$position);
+                if($position<=10)++$top;
+            }
+            researchCheck($traffic[$site]===[$site,$expected,$top,array_sum(array_column($s->ideas,'search_volume'))],'traffic scope');
+            researchCheck($visibility[$site]===[$site,$expected,round(100*$expected/$ceiling,2),$ceiling,$ceiling-$expected],'rank one reference');
+            researchCheck($shares[$site]===[$site,$expected,round(100*$expected/$all,2),$all],'domain share reference');
+        }
+        $pages=$s->report(49)[1];
+        researchCheck(array_sum(array_column($pages,2))===$traffic[$s->competitor][1],'competitor page subtotal');
+        foreach($pages as [$url,$terms,$clicks,$share]){
+            researchCheck(parse_url($url,PHP_URL_HOST)===$s->competitor&&$terms===1&&$share===round(100*$clicks/$traffic[$s->competitor][1],2),'page scope and share');
+        }
+        $partial=clone $s;
+        unset($partial->ranks[$s->competitor][1]);
+        $partial->ideas[2]['search_volume']=null;
+        $partial->ranks[$s->host][3]=0;
+        foreach([48,49,58,59] as $service){
+            [, $subset,$label]=$partial->report($service);
+            researchCheck(str_contains($label,'6/9')&&str_contains($label,Sample::MARKETS[$m])&&str_contains($label,Sample::DEVICES[$d]),'explicit complete cases');
+            if($service===49)researchCheck(count($subset)===6,'common URL subset');
+            else foreach($subset as [$site,$value]){
+                researchCheck($value===array_sum(array_diff_key($s->clicks[$site],array_flip([1,2,3]))),'common denominator scope');
+            }
+        }
+        $zero=clone $s;
+        foreach(array_keys($zero->ideas) as $i)$zero->ideas[$i]['search_volume']=0;
+        foreach([49,58,59] as $service)foreach($zero->report($service)[1] as $row)
+            researchCheck($row[$service===49?2:1]===0&&$row[$service===49?3:2]==='—','no zero division');
+        $tieHosts=array_column($zero->report(48)[1],0);
+        $tiePaths=array_column($zero->report(49)[1],0);
+        $orderedHosts=$tieHosts;
+        $orderedPaths=$tiePaths;
+        sort($orderedHosts,SORT_STRING);
+        sort($orderedPaths,SORT_STRING);
+        researchCheck($tieHosts===$orderedHosts&&$tiePaths===$orderedPaths,'stable tie ordering by domain and path');
+        $partial->ranks[$s->host][4]=101;
+        $partial->ideas[5]['search_volume']=-1;
+        $partial->ideas[6]['search_volume']='20';
+        $partial->ranks[$s->host][7]=100;
+        $partial->ideas[8]['search_volume']=0;
+        researchCheck(str_contains($partial->report(48)[2],'3/9'),'rank boundary, invalid demand and genuine zero');
+        $zero->ranks[$s->host]=[];
+        foreach([48,49,58,59] as $service)researchCheck($zero->report($service)[1]===[],'empty scope, no fabricated zero');
+        $tiny=clone $s;
+        foreach(array_keys($tiny->ideas) as $i){
+            $tiny->ideas[$i]['search_volume']=2;
+            $tiny->ranks[$tiny->host][$i]=1;
+        }
+        researchCheck(array_column($tiny->report(58)[1],2,0)[$s->host]===100.0,'per-query rounding at rank one');
         $sov=array_sum(array_column($s->report(59)[1],2));
         researchCheck(abs($sov-100)<.02,'share total');
         researchCheck(count($s->report(46)[1])===20,'top-20');

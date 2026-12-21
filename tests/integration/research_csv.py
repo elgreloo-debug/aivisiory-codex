@@ -179,6 +179,21 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                     if n==44:
                         assert any(r[1]=='Portland' for r in rows)
                         assert not any(r[1]=='Seattle' for r in rows)
+                    if n in (48,49,58,59):
+                        traffic=data['rows'][1:]
+                        assert traffic and all(item in rows for item in traffic)
+                        assert '9/9' in raw and 'Portland' in raw and 'desktop' in raw
+                        if n==48:
+                            totals={row[0]:int(row[1]) for row in traffic}
+                        elif n==49:
+                            assert sum(int(row[2]) for row in traffic)==totals['spokes.example']
+                        else:
+                            for site,clicks,share,denominator,*extra in traffic:
+                                assert totals[site]==int(clicks) and abs(float(share)-100*int(clicks)/int(denominator))<=0.00501
+                                if n==58:
+                                    assert int(extra[0])==int(denominator)-int(clicks)
+                                else:
+                                    assert int(denominator)==sum(totals.values())
                     if n==53:
                         for line in data['rows'][1:]:
                             assert line in rows and line[2].startswith('Portland,') and line[3]=='2026-11'

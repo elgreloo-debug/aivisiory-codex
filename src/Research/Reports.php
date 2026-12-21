@@ -42,13 +42,70 @@ final class Reports {
         arsort($g);
         return $g;
     }
+    /** All domains must use the same queries, including those with measured zero volume. */
+    private function trafficReport(int $id):array {
+        $sites=$this->sites;
+        $totals=$top=array_fill_keys($sites,0);
+        $pages=[];
+        $volume=$ceiling=$used=0;
+        foreach($this->ideas as $i=>$idea){
+            $v=$idea['search_volume']??null;
+            if(!is_int($v)||$v<0||!isset(Sample::PATHS[$i]))continue;
+            foreach($sites as $site){
+                $position=$this->ranks[$site][$i]??null;
+                if(!is_int($position)||$position<1||$position>100)continue 2;
+            }
+            ++$used;
+            $volume+=$v;
+            $ceiling+=self::estimate($v,1);
+            foreach($sites as $site){
+                $rank=$this->ranks[$site][$i];
+                $clicks=self::estimate($v,$rank);
+                $totals[$site]+=$clicks;
+                if($rank<=10)++$top[$site];
+                if($site===$this->competitor)$pages['https://'.$site.Sample::PATHS[$i]][]=$clicks;
+            }
+        }
+        $est='Клики ≈|Кліки ≈|Est. clicks';
+        $domain='Домен|Домен|Domain';
+        $head=match($id){
+            48=>[$domain,$est,'TOP 10','Спрос / мес.|Попит / міс.|Volume / mo'],
+            49=>['URL','Запросы|Запити|Queries',$est,'Доля кликов сайта, %|Частка кліків сайту, %|Site click share, %'],
+            58=>[$domain,$est,'SEO %','Клики при TOP 1|Кліки за TOP 1|Clicks at rank 1','Потенциал, клики|Потенціал, кліки|Click headroom'],
+            59=>[$domain,$est,'SOV %','Клики всех доменов|Кліки всіх доменів|All domain clicks']
+        };
+        $note=Sample::MARKETS[$this->market].' · '.Sample::DEVICES[$this->device].' · 2026-11-28 · '.
+            $this->t('Запросы с полными данными|Запити з повними даними|Queries with complete data').' '.$used.'/'.count($this->ideas).
+            ' · Σ round(volume × 0.30 / rank) · '.$this->t('Модель, без данных о посещениях.|Модель, без даних про відвідування.|Model estimate without visit data.');
+        if(!$used)return [$head,[],$note];
+        $rows=[];
+        $percent=static fn(int $value,int $base)=>$base>0?round(100*$value/$base,2):'—';
+        if($id===49){
+            uksort($pages,static fn($a,$b)=>array_sum($pages[$b])<=>array_sum($pages[$a])?:strcmp($a,$b));
+            foreach($pages as $url=>$values){
+                $sum=array_sum($values);
+                $rows[]=[$url,count($values),$sum,$percent($sum,$totals[$this->competitor])];
+            }
+        }else{
+            $all=array_sum($totals);
+            uksort($totals,static fn($a,$b)=>$totals[$b]<=>$totals[$a]?:strcmp($a,$b));
+            foreach($totals as $site=>$value){
+                $rows[]=match($id){
+                    48=>[$site,$value,$top[$site],$volume],
+                    58=>[$site,$value,$percent($value,$ceiling),$ceiling,$ceiling-$value],
+                    59=>[$site,$value,$percent($value,$all),$all]
+                };
+            }
+        }
+        return [$head,$rows,$note];
+    }
+
     public function report(int $id):array {
         $q=$this->q;$c=$this->competitor;$host=$this->host;$a=$this->ideas;$rows=[];$note='';
         $term='Запрос|Запит|Keyword';$pos='Место|Місце|Rank';$date='Дата|Дата|Date';
-        $monthly='Спрос / мес.|Попит / міс.|Volume / mo';$num='Число|Кількість|Count';
+        $monthly='Спрос / мес.|Попит / міс.|Volume / mo';
         $est='Клики ≈|Кліки ≈|Est. clicks';
         $model='Σ round(volume × 0.30 / rank) · 9 keywords';
-        $totals=array_map('array_sum',$this->clicks);
         if($id>=81)return Advice::build($this,$id);
         if($id>=60 && $id<=70)return $this->linkReport($id,Sample::LINKS);
         switch($id){
@@ -95,20 +152,8 @@ final class Reports {
                 arsort($counts);
                 foreach($counts as $site=>$count)$rows[]=[$site,$count];
                 break;
-            case 48:case 58:case 59:
-                $head=['Домен|Домен|Domain',$est,$id===59?'SOV %':($id===58?'SEO %':'TOP 10')];
-                $den=$id===59?array_sum($totals):array_sum(array_column($a,'search_volume'))*.3;
-                arsort($totals);
-                foreach($totals as $site=>$v)$rows[]=[$site,$v,$id===48?count(array_filter($this->ranks[$site],fn($p)=>$p<=10)):round(100*$v/$den,2)];
-                $note=$model.($id===59?' · Σ 3 domains':($id===58?' · 100% = TOP 1 × 9':''));
-                break;
-            case 49:
-                $head=['URL',$num,$est];$pages=[];
-                foreach($this->clicks[$c] as $i=>$v)$pages['https://'.$c.Sample::PATHS[$i]][]=$v;
-                uasort($pages,fn($x,$y)=>array_sum($y)<=>array_sum($x));
-                foreach($pages as $url=>$values)$rows[]=[$url,count($values),array_sum($values)];
-                $note=$model;
-                break;
+            case 48:case 49:case 58:case 59:
+                return $this->trafficReport($id);
             case 50:case 51:
                 $head=[$term,$c,$host,$monthly];
                 foreach(($id===51?$this->gaps():$a) as $i=>$_)$rows[]=[$a[$i]['keyword'],$this->ranks[$c][$i],$this->ranks[$host][$i],$a[$i]['search_volume']];
