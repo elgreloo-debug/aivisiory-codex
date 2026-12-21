@@ -62,3 +62,9 @@ aside :focus-visible{outline-color:#ffca7b}
 #filter-status{flex-basis:100%;margin:0;color:#38266e;font-weight:600;overflow-wrap:anywhere}
 #filter-status:empty{position:absolute;width:1px;height:1px;overflow:hidden}
 #undo-filters{background:#efeaff;color:#452696}
+.discovery{overflow-wrap:anywhere;min-width:0}
+.discovery :is(input,select,textarea,button){max-width:100%;min-width:0;white-space:normal}
+.discovery label{display:grid;grid-template-columns:minmax(0,1fr);margin-block:.6rem}
+.discovery details{border-top:1px solid #d3d7ec;padding:.4rem 0}
+.discovery summary{display:list-item}
+.discovery li{margin-block:.4rem}

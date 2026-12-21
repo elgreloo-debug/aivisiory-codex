@@ -174,3 +174,82 @@
     question.addEventListener('keydown',event=>{if(event.key==='Enter')byId('ask').click();});
   }
 })();
+
+(() => {
+  const root = document.getElementById('keywords');
+  if (!root) return;
+  const field = id => root.querySelector('#'+id);
+  const t = (ru,uk,en) => ({ru,uk,en})[document.documentElement.lang];
+  const cards = [...root.querySelectorAll('[data-key]')];
+  const catalog = new Set(cards.map(c=>c.dataset.key));
+  let version=0;
+  function refresh(){
+    const terms=new Set(field('batch').value.toLowerCase().split(/\r?\n/).map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean));
+    const unknown=[...terms].filter(x=>!catalog.has(x));
+    const intent=field('intent').value;
+    const pages=new Map();
+    const rows=[];
+    for(const c of cards){
+      const {key,volume,clicks}=c.dataset;
+      c.hidden=terms.size>100 || (terms.size>0&&!terms.has(key)) ||
+        key.split(' ').length<Number(field('min-words').value) ||
+        (Number(field('min-demand').value)>0 && (!volume||Number(volume)<Number(field('min-demand').value))) ||
+        (intent!==''&&intent!==c.dataset.intent);
+      if(c.hidden) continue;
+      const url=c.querySelector('select').value;
+      rows.push([key,url,volume,clicks]);
+      if(!pages.has(url)) pages.set(url,{n:0,sum:0});
+      const p=pages.get(url);
+      p.n++;
+      p.sum=clicks===''||p.sum===null?null:p.sum+Number(clicks);
+    }
+    field('export-list').disabled=field('keep-list').disabled=!rows.length;
+    const totals=[...pages].map(([url,p])=>url+' ≈ '+(p.sum??'—')+(p.n>1?' ⚠ '+p.n+' '+t('фраз','фраз','terms'):''));
+    field('demand-status').textContent=terms.size>100?t('Лимит 100','Ліміт 100','Limit 100'):
+      rows.length+' / '+cards.length+' · '+t('Вне каталога','Поза каталогом','Outside catalog')+' '+unknown.length+' · '+totals.join(' · ');
+    return rows;
+  }
+  function record(text){
+    const item=document.createElement('li');
+    item.textContent=text;
+    field('versions').prepend(item);
+  }
+  for(const c of cards){
+    const select=c.querySelector('select');
+    let last=select.value;
+    select.addEventListener('change',()=>{
+      record(c.dataset.key+' · '+last+' → '+select.value);
+      last=select.value;
+      refresh();
+    });
+  }
+  root.addEventListener('input',refresh);
+  field('keep-list').onclick=()=>{
+    const rows=refresh();
+    record('v'+(++version)+' · '+field('list-tag').value+' · '+rows.map(r=>r[0]+' → '+r[1]).join(', '));
+  };
+  field('export-list').onclick=()=>{
+    const data=[['DEMO keyword','target','volume','estimated_clicks'],...refresh()];
+    const csv=data.map(row=>row.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\r\n');
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    link.download='demo-keywords.csv';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  };
+  refresh();
+})();
+
+(() => {
+  const geo=document.getElementById('geo');
+  if (!geo) return;
+  const days=geo.querySelector('#geo-days');
+  const update=()=>{
+    const date=new Date(Date.UTC(2026,10,28+Number(days.value)));
+    const count=geo.querySelectorAll('.review-claim:checked').length;
+    const label={ru:'На проверку',uk:'На перевірку',en:'For review'}[document.documentElement.lang];
+    geo.querySelector('#geo-plan').textContent='v1 · 6 × 4 · '+date.toISOString().slice(0,10)+' UTC · '+label+' '+count;
+  };
+  geo.addEventListener('change',update);
+  update();
+})();

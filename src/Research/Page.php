@@ -4,6 +4,7 @@ namespace AIVisiory\Research;
 require_once __DIR__."/SerpPanel.php";
 require_once __DIR__.'/Reports.php';
 require_once __DIR__.'/Insights.php';
+require_once __DIR__."/Discovery.php";
 require_once __DIR__.'/Menu.php';
 require_once __DIR__.'/Requests.php';
 require_once __DIR__."/SandboxFeed.php";
@@ -111,6 +112,7 @@ $anchor=match(true){
 <?php else:?><p><?=$t('Нет данных|Немає даних|No data')?></p><?php endif?>
 </section>
 <?php endif?>
+<?php if($id===50)require __DIR__."/KeywordsView.php"; if($id===73)require __DIR__."/GeoView.php"; ?>
 <?php if($fix!==null):?><section class="remedy"><h2><?=$e($fixLabel)?></h2><p><?=$e($fix)?></p></section><?php endif?>
 <?php if($id>=81): [$sourceId,,$hint]=AdviceEvidence::guide($id); ?>
 <section class="remedy"><h2><?=$t('Как проверить вывод|Як перевірити висновок|How to verify')?></h2>

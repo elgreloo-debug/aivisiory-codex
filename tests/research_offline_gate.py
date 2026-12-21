@@ -6,7 +6,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = """client_research research_scope research_sandbox dataforseo_connection
-serp_fixture_scope advice_evidence groq_contract_v134 groq_contract_hardening_v146 research_insights""".split()
+serp_fixture_scope advice_evidence groq_contract_v134 groq_contract_hardening_v146 research_insights research_discovery""".split()
 FLAGS = ("-d display_errors=stderr -d allow_url_fopen=0 "
          "-d disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client "
          "-d zend.assertions=1 -d assert.exception=1")
@@ -23,7 +23,7 @@ def verify(review):
     sources = review["sources"]
     required = {str(p.relative_to(ROOT)) for p in (ROOT / "src/Research").glob("*.php")}
     required.update(f"tests/{name}.php" for name in TESTS)
-    required.update(["tests/browser_local_research.cjs", "tests/integration/research_csv.py",
+    required.update(["tests/browser_discovery.cjs", "tests/browser_local_research.cjs", "tests/integration/research_csv.py",
                      "tests/browser_audit_quality.cjs", "tests/browser_project_audit.cjs",
                      "public/assets/css/analysis-workspace.css", "public/assets/css/approved-workspace-v813.css",
                      "src/ServiceWorkbench/AttributedCount.php", "config/research_services.json",
