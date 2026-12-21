@@ -154,6 +154,30 @@ const words={
     await select.selectOption('RUNNING');
     await check(empty);
    }
+   await select.selectOption('all');
+   await check('1 / 3 · 41');
+   await next.press('Enter');
+   await check('2 / 3 · 41');
+   const beforeRestore=requests.length;
+   denied=403;
+   await p.evaluate(()=>{
+    window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));
+    window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));
+   });
+   await root.locator('[role=alert]').waitFor();
+   assert.equal(await rows.count(),0,'stale rows when returning to a revoked project');
+   assert.deepEqual(requests.slice(beforeRestore),['all:1']);
+   await root.locator('button').first().press('Enter');
+   await check('1 / 3 · 41');
+   denied=401;
+   await p.evaluate(()=>{
+    Object.defineProperty(document,'hidden',{configurable:true,value:true});
+    document.dispatchEvent(new Event('visibilitychange'));
+    delete document.hidden;
+    document.dispatchEvent(new Event('visibilitychange'));
+   });
+   await root.locator('[role=alert]').waitFor();
+   assert.equal(await rows.count(),0,'stale rows on session expiry while backgrounded');
    assert.deepEqual(errors,[]);
    console.log('PASS history',lang,width,'503 retry, page 3, stale filter, background focus, empty, denied 401/403');
   }

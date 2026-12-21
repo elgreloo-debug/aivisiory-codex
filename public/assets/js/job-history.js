@@ -13,7 +13,7 @@ const [signIn,noAccess,timedOut]={
 }[lang];
 nav.setAttribute('aria-label',labels[0]);
 const states={all:labels[2],CREATED:created,VALIDATED:validated,RUNNING:labels[10],SUCCEEDED:labels[11],FAILED:labels[12],REJECTED:labels[13],REVIEW_REQUIRED:labels[14],REFUNDED:lang==='ru'?'Возврат':lang==='uk'?'Повернення':'Refunded'};for(const [v,t] of Object.entries(states)){const o=add(select,'option',t);o.value=v;}
-let page=1,pages=1,active=null,refreshTimer=null,refreshPending=false;
+let page=1,pages=1,active=null,refreshTimer=null,refreshPending=false,suspended=false;
 const storageKey=`aivisiory:job:${c.identity_user}:${c.project}`;
 function renderJob(job){
  const li=add(list,'li',''),state=states[job.status]||job.status;
@@ -35,6 +35,7 @@ function controls(){
  }
 }
 async function load(target=page,background=false){
+ if(suspended)return;
  if(active){
   if(background)refreshPending=true;
   return;
@@ -112,5 +113,27 @@ const scheduleRefresh=()=>{clearTimeout(refreshTimer);refreshTimer=setTimeout(()
 document.addEventListener('workbench-job-update',scheduleRefresh);
 document.addEventListener('workbench-job-background-change',scheduleRefresh);
 let initial=new URL(location.href).searchParams.get('job_id');if(!initial)try{initial=sessionStorage.getItem(storageKey);}catch{}load();if(/^[A-Za-z0-9_-]{1,64}$/.test(initial||''))document.dispatchEvent(new CustomEvent('workbench-job-watch',{detail:{job_id:initial}}));
-window.addEventListener('pagehide',()=>clearTimeout(refreshTimer));
+// A background tab can outlive its session. Drop old rows and invalidate even
+// a late response that has already passed fetch() and is decoding the body.
+function suspend(){
+ suspended=true;
+ clearTimeout(refreshTimer);
+ refreshPending=false;
+ active?.abort();
+ active=null;
+ if(list.contains(document.activeElement))button.focus({preventScroll:true});
+ list.replaceChildren();
+ list.removeAttribute('aria-busy');
+ message.textContent='';
+ controls();
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)suspend();
+ else if(suspended){
+  suspended=false;
+  load();
+ }
+});
+// A persisted workspace is reloaded by pending-request.js on pageshow.
+window.addEventListener('pagehide',suspend);
 })();
