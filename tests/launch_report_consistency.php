@@ -57,6 +57,7 @@ foreach ($general as $id=>[, $score]) {
         foreach (['config/import_contracts_v511.json','tests/native_schema_product.php',
             'tests/integration/native_schema_storage.php','src/ServiceWorkbench/NativeImport.php',
             'src/ServiceWorkbench/NativeBatchImport.php','src/ServiceWorkbench/RawSourceImport.php',
+            'src/ServiceWorkbench/StagingFiles.php',
             'src/ServiceWorkbench/Analytics.php'] as $file)
             if (!isset($proof['sources'][$file])) throw new RuntimeException("Missing import source $file");
         foreach ($proof['sources'] as $file=>$digest)
@@ -217,7 +218,7 @@ foreach(['imports:native-cli'=>[],'imports:million-json'=>[],'resilience:faults'
         if ($old['ci']['import']['conclusion']!=='success' || empty($old['checks']['import']))
             throw new RuntimeException('Missing original scale checks');
         $sources=$proof['general']['imports:million-json'];
-        foreach ([...array_keys($old['general']['imports:million-json']),'src/ServiceWorkbench/NativeCliPreflight.php',
+        foreach ([...array_keys($old['general']['imports:million-json']),'src/ServiceWorkbench/NativeCliPreflight.php','src/ServiceWorkbench/StagingFiles.php',
             'tests/integration/native_cli_replay.php','tests/integration/server_file_preflight_20261115.php'] as $file) {
             if (!isset($sources[$file])) throw new RuntimeException("Missing import dependency $file");
         }
