@@ -3,16 +3,18 @@
   "production": false,
   "release_authorized": false,
   "sources": {
-    "src/Finance/OperatorWalletQuery.php": "4ee14d2a1bc00c0d95a6079b24f70718c784cc926d30ecb48bae0c80b04203ed",
+    "src/Finance/OperatorWalletQuery.php": "d9c9763cedf0ffbfc9b2574d5d546dca64c9a6931fa91d47e01fe9b1dc0d7c1c",
     "src/Platform/OperationsReadModel.php": "d4d951e8cd12d6862e0fa653914b597eef534c32c6c971849138c5274ee1f466",
     "src/Platform/ArchivePage.php": "c57539d40c88c5d3f9e38da7a943bbaf296b978f1226652ca5615e0acfd4999e",
-    "public/platform-admin/refunds.php": "2b4b69581b43b6bfd5fcd97f78e25557a0c192003b0d2977b5911d2ad7ea02a4",
+    "public/platform-admin/refunds.php": "f1a95155b5b63d3b563b51254f111f850a1934bc83bf0e0c6b32b5059e542dc4",
     "sql/005_wallet_ledger.sql": "859fc8c51752cd2469fd888317713e925d997988c91b8150bf997ef70f454640",
     "tests/integration/archive_pages_20261217.php": "13025b4e99e81f9f258a7db22ae7b4a415aef0352ea4f17d7d02134c62503bcb",
     "tests/integration/operator_query_v518.php": "683752862a9aad17e8de54a9d87c1a77e093d3faff9cd2cc11c12580aac9926c",
     "tests/integration/wallet_refund_snapshot.php": "66eb3ed2a771aeb964ce8d4bdd591825418a7d159ab014906bbf7836e5653c47",
     "tests/integration/wallet_mysql_v142.php": "a198a02432e30370166c05270705cd8d24b2731f2b4423f8dee2c76b1306564c",
-    "tests/integration/wallet_reconciliation_mysql_v143.php": "a7b40ee3b17a00b2107b1f4bec9dcf30f6102796615e2ef628681e4a05d22551"
+    "tests/integration/wallet_reconciliation_mysql_v143.php": "a7b40ee3b17a00b2107b1f4bec9dcf30f6102796615e2ef628681e4a05d22551",
+    "public/platform-admin/refunds_pagination.php": "7925753c1ead2aabfb8b5ed13d325161a9500d96a5e12652f60473bdb7ab3d47",
+    "tests/integration/wallet_navigation.php": "48cc6a0ef4c59c6293761d511962b4dfd4065f7723b353123e5b49e56c5cca7c"
   },
   "new": {
     "checks": 859,
@@ -55,7 +57,7 @@
         [
           "o",
           "PRIMARY",
-          "Using where"
+          null
         ],
         [
           "w",
@@ -77,7 +79,7 @@
         [
           "o",
           "PRIMARY",
-          "Using where; Backward index scan"
+          "Backward index scan"
         ],
         [
           "w",
@@ -138,7 +140,7 @@
         [
           "o",
           "PRIMARY",
-          "Using where"
+          null
         ],
         [
           "w",
@@ -160,7 +162,7 @@
         [
           "o",
           "PRIMARY",
-          "Using where; Backward index scan"
+          "Backward index scan"
         ],
         [
           "w",
@@ -185,5 +187,16 @@
     "PASS: manual reconciliation atomicity and replay",
     "PASS refund snapshot cap, exact remainder, replay, conflict and ledger",
     "PASS 65 query integration checks"
-  ]
+  ],
+  "navigation": {
+    "before": "skipped after commit asc operations",
+    "after": "PASS wallet navigation with two connections, both orders, operations and audit",
+    "orders": [
+      "asc",
+      "desc"
+    ],
+    "page_size": 20,
+    "fixture_size": 53,
+    "removed_from_selection": 2
+  }
 }
