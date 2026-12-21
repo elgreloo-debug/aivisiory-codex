@@ -50,7 +50,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 page.locator('details:has(#audit-file) summary').click()
                 def upload(domain):
                     body=dict(project=str(p),domain=domain,demo=False,date='2026-10-01',days=7,
-                              market='Google "A", mobile',geo={'-test':[3,2,1]},tracked=19)
+                              market='Google "A", mobile',geo={'-test':[3,2,1]},tracked=100000,top3=1,top10=99999,cls=0.101,lcp=2.5001)
                     page.set_input_files('#audit-file',dict(name='test.json',mimeType='application/json',
                                         buffer=json.dumps(body).encode()))
                 upload('wrong.example')
@@ -61,9 +61,14 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 imported=audit_csv('JSON')
                 assert imported[1][1]=='2026-10-01'
                 queries=next(row[1] for row in demo if row[0].startswith('SERP · '))
-                assert ['SERP · Google "A", mobile',queries,'19'] in imported
+                decimal='.' if lang=='en' else ','
+                assert ['SERP · Google "A", mobile',queries,'100'+('' if lang!='en' else ',')+'000'] in [[a,b,c.replace('\xa0','').replace('\u202f','')] for a,b,c in imported]
+                assert any(r[1]=='CLS' and r[2]=='0'+decimal+'101' for r in imported)
+                assert any('P2 · LCP 2'+decimal+'5001 →' in r[1] for r in imported)
+                assert any(r[1]=='TOP 3' and r[2]=='<0'+decimal+'01%' for r in imported)
+                assert any(r[1]=='TOP 10' and r[2]=='>99'+decimal+'99%' for r in imported)
                 assert any(row[1]=="'-test" for row in imported)
-                assert not any('P2 · LCP' in row[1] or '30/100' in row[2] for row in imported)
+                assert not any('P2 · LCP 3' in row[1] or '30/100' in row[2] for row in imported)
                 page.locator('#audit-reset').click()
                 assert audit_csv('DEMO')==demo
                 print('PASS audit CSV, JSON isolation, domain refusal and reset',lang,flush=True)

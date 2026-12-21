@@ -16,6 +16,7 @@ const assert=require('node:assert/strict');
     <span id="audit-source"></span><button id="audit-reset"></button><button id="audit-example"></button>
     <button id="audit-csv"></button></section></body></html>`);
    await p.evaluate(()=>{window.downloadReportCsv=(_,rows)=>{window.rows=rows;};});
+   await p.addStyleTag({path:'public/assets/css/project-audit.css'});
    await p.addScriptTag({path:'public/assets/js/project-audit.js'});
    const upload=async data=>{
     const body={project:'42',domain:'demo.example',demo:false,market:'Test',days:7,date:'2026-01-01',...data};
@@ -57,6 +58,29 @@ const assert=require('node:assert/strict');
    await upload({broken:1,inp:201,cls:0.1,lcp:2.5});
    await coverage('4/4');
    assert.equal(await p.locator('#audit-content strong').count(),2);
+   const localized=value=>lang==='en'?value:value.replace('.',',');
+   const da=[0,null,...Array(11).fill(100)];
+   await upload({da,broken:0,cls:0.101,lcp:2.5001,inp:200,tracked:100000,top3:1,top10:99999,top20:100000,top100:100000});
+   await coverage('4/4');
+   const alerts=await p.locator('#audit-content strong').allTextContents();
+   for(const [key,value] of [['LCP','2.5001'],['CLS','0.101']]){
+    const metric=localized(value);
+    assert(alerts.some(text=>text.includes(key+' '+metric+' →')),JSON.stringify(alerts));
+    assert((await p.locator('#audit-content dl').last().locator('dd').allTextContents()).some(text=>text.startsWith(metric)));
+    assert(await p.evaluate(text=>window.rows.some(row=>row[2].startsWith(text)),metric));
+   }
+   await checkRates([localized('<0.01%'),localized('>99.99%'),'100%','100%',...Array(4).fill('—')]);
+   const months=p.locator('#audit-months');
+   await months.locator('summary').press('Enter');
+   const dates=await months.locator('li').allTextContents();
+   assert.equal(dates.length,13);
+   assert.deepEqual([dates[0],dates[1],dates[12]],['2025-01 · DA 0','2025-02 · DA —','2026-01 · DA 100']);
+   assert(await months.locator('li').last().isVisible());
+   assert.equal(await p.locator('.audit-bars').getAttribute('aria-hidden'),'true');
+   assert.equal(await p.evaluate(()=>window.rows.filter(row=>row[0]==='Domain Authority').length),13);
+   await upload({broken:0,cls:0.1,lcp:2.5,inp:200});
+   assert.equal(await p.locator('#audit-content strong').count(),0);
+   assert.equal(await months.count(),0);
    for(const invalid of [{domain:'other.example'},{top10:3,tracked:2},{geo:{'   ':[1,0,0]}},{average:0},{market:'a\nb'}]){
     await upload(invalid);
     await p.waitForFunction(()=>document.querySelector('#audit-error').textContent.length>0,null,{timeout:1800});

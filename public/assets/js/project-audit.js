@@ -43,8 +43,15 @@
     }
   }
   const fmt=new Intl.NumberFormat(lang,{maximumFractionDigits:2,useGrouping:true});
-  const n=(x,unit='')=>x==null?'—':fmt.format(x)+unit;
-  const pct=(a,b)=>a==null||!b?'—':n(100*a/b,'%');
+  const measured=new Intl.NumberFormat(lang,{maximumSignificantDigits:17,useGrouping:true});
+  const n=(x,unit='')=>x==null?'—':measured.format(x)+unit;
+  function pct(a,b){
+    if(a==null||!b)return '—';
+    const value=100*a/b;
+    if(value>0&&value<0.01)return '<'+fmt.format(0.01)+'%';
+    if(value>99.99&&value<100)return '>'+fmt.format(99.99)+'%';
+    return fmt.format(value)+'%';
+  }
   function add(parent,tag,text){
     const el=document.createElement(tag);
     if(text!=null)el.textContent=text;
@@ -75,12 +82,17 @@
     if(d.da){
       const bars=add(content,'div');
       bars.className='audit-bars';
+      bars.setAttribute('aria-hidden','true');
+      const months=add(content,'details');
+      months.id='audit-months';
+      add(months,'summary',t('DA по месяцам','DA за місяцями','DA by month'));
+      const dates=add(months,'ol');
       const start=new Date(d.date);
       d.da.forEach((v,i)=>{
         const month=new Date(Date.UTC(start.getUTCFullYear(),start.getUTCMonth()-12+i,1)).toISOString().slice(0,7);
         const el=add(bars,'span',n(v));
         el.title=month+' · DA '+n(v);
-        el.setAttribute('aria-label',el.title);
+        add(dates,'li',el.title);
         const bar=add(el,'i');
         bar.style.height=(v==null?0:v*.58)+'px';
       });
