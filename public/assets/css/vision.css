@@ -177,3 +177,37 @@ body.analysis-client main #audit-csv{background:var(--v-action);color:#fff}
  .client-dashboard .summary .metric small{margin-top:auto}
  .client-dashboard .v-start a{width:100%;justify-content:center}
 }
+
+/* Keep project controls above the page title, including without JavaScript. */
+main>header:has(>.project-tools){flex-flow:row wrap;justify-content:space-between}
+main>header>.project-tools{flex:1 0 100%;width:100%;min-width:0}
+.analysis-client main>header .project-tools{margin:0;padding:.65rem .85rem}
+.analysis-client main>header .project-tools .line{display:flex;gap:.5rem;flex-wrap:nowrap;min-width:0}
+.analysis-client main>header .project-tools select{flex:1 1 0;min-width:0;width:0}
+.analysis-client main>header .project-tools .line button{width:auto;max-width:48%}
+.analysis-client main>header .project-tools details{min-width:0}
+body main :is(h1+p:not([role]),.page-purpose):not(:empty){
+ max-width:84ch;margin:.45rem 0 1rem;padding:.65rem 1rem;
+ border-inline-start:3px solid #7451f8;border-radius:0 9px 9px 0;
+ background:#efedff;color:#373459;font-size:1rem;line-height:1.5;overflow-wrap:anywhere
+}
+@media(min-width:1100px){
+ .analysis-client main>header:has(>.project-tools){flex-wrap:nowrap;gap:1rem;padding-block:.6rem}
+ .analysis-client main>header>.project-tools{order:-1;flex:1 1 0;gap:.75rem}
+ .analysis-client main>header>.project-tools>form{flex-basis:22rem}
+ .analysis-client main>header>nav{flex:none}
+}
+@media screen and (min-height:650px){
+ .analysis-client main>header:has(>.project-tools):not(:has(details[open],.pagination,#project-switch-status:not(:empty))),
+ .client-dashboard main>header.cr-picker:not(:has(details[open])){
+  position:sticky;top:0;z-index:5;background:#f5f5ff
+ }
+ html:has(.project-tools,.cr-picker){scroll-padding-top:14rem}
+}
+@media(max-width:650px){
+ .analysis-client main>header .project-tools>form>label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .analysis-client main>header .project-tools{padding:.4rem .65rem}
+ .analysis-client main>header .project-tools details,.analysis-client main>header .project-tools>form{margin:0}
+ .analysis-client main>header .project-tools summary{padding:.45rem 0;min-height:40px}
+ .analysis-client main>header .project-tools .line button{font-size:.88rem;padding:.45rem}
+}

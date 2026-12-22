@@ -59,7 +59,7 @@ $e = static fn(mixed $value): string => htmlspecialchars((string)$value, ENT_QUO
 ?><!doctype html><html lang="<?=$e($lang)?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>AIVisiory — <?=$e($t['title'])?></title><link rel="stylesheet" href="/aivisiory/assets/css/page-account_security.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script></head><body><main class="card">
 <?=Breadcrumbs::render([['label'=>$t['home'],'url'=>'/aivisiory/'.($lang==='uk'?'ua':$lang).'/'],['label'=>$t['dashboard'],'url'=>'/aivisiory/dashboard?lang='.$lang],['label'=>$t['title']]])?>
 <nav class="locale-switch" aria-label="<?=$e($t['language'])?>"><a href="?lang=en" lang="en">EN</a> · <a href="?lang=ru" lang="ru">RU</a> · <a href="?lang=uk" lang="uk">UA</a></nav>
-<p><a href="/aivisiory/dashboard?lang=<?=$e($lang)?>">← <?=$e($t['dashboard'])?></a></p><h1><?=$e($t['title'])?></h1>
+<p><a href="/aivisiory/dashboard?lang=<?=$e($lang)?>">← <?=$e($t['dashboard'])?></a></p><h1><?=$e($t['title'])?></h1><p class="page-purpose"><?=match($lang){'ru'=>'Проверьте способы входа и привязку Google, чтобы сохранить доступ к кабинету.','uk'=>'Перевірте способи входу й підключення Google, щоб зберегти доступ до кабінету.',default=>'Review your sign-in methods and Google connection to keep access to your account.'}?></p>
 <section class="panel"><h2><?=$e($t['google'])?>: <?=$e(!empty($account['linked']) ? $t['linked'] : $t['unlinked'])?></h2>
 <?php if (empty($account['linked'])): ?>
 <?php if($canLink && !empty($account['has_password'])): ?>

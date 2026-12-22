@@ -67,6 +67,18 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     }''')
                     assert state==['uk' if lang=='ua' else lang,1,1,360,True,True],(lang,key,state)
                     assert page.locator('#vision-menu [aria-current]').count()==1,(key,lang)
+                    if key in ('dashboard','analysis-workspace','page_report','pages','history','monitoring'):
+                        selector='header #active-project' if key=='dashboard' else 'header #project-selector'
+                        picker=page.locator(selector)
+                        assert picker.count()==1 and picker.is_visible(),(lang,key,selector)
+                        purpose=page.locator('main h1 + p')
+                        assert purpose.is_visible() and purpose.inner_text().strip(),(lang,key)
+                        assert picker.bounding_box()['y'] < purpose.bounding_box()['y'],(lang,key)
+                    if key=='page_report':
+                        page.evaluate('window.scrollTo(0, 700)')
+                        page.wait_for_function('window.scrollY > 500')
+                        assert picker.is_visible() and 0 <= picker.bounding_box()['y'] < 220
+                        page.evaluate('window.scrollTo(0, 0)')
                     if key=='dashboard':
                         assert page.locator('#vision-menu a[href*="research=47"]').count()==1
                         assert page.locator('#vision-menu a[href*="actions=1"]').count()==1

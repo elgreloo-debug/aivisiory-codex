@@ -4,6 +4,7 @@ namespace AIVisiory\Research;
 use AIVisiory\Security\Security;
 use AIVisiory\Ui\{Grid,ProjectBar};
 require_once __DIR__.'/History.php';
+require_once __DIR__.'/Help.php';
 require_once __DIR__.'/SiteMetrics.php';
 require_once __DIR__.'/ProjectSignals.php';
 require_once __DIR__.'/../Ui/ProjectBar.php';
@@ -72,7 +73,7 @@ final class SiteScreen
 <form class="line" method="get"><input type="hidden" name="project_id" value="<?=$project?>"><input type="hidden" name="lang" value="<?=$lang?>"><input type="hidden" name="view" value="site">
 <label><?=$t('Инструмент|Інструмент|Tool')?> <select name="research"><?php foreach($catalog as $n=>$item):?><option value="<?=$n?>" <?=$id===$n?'selected':''?>><?=$e($item[$lang])?></option><?php endforeach?></select></label>
 <button><?=$t('Открыть|Відкрити|Open')?></button></form>
-<h1><?=$e($title)?></h1>
+<h1><?=$e($title)?></h1><p class="page-purpose"><?=$e(Help::about($lang,$id))?></p>
 <?php if($kind&&$versions&&!$failure):
 $related=array_filter(array_keys($catalog),static fn($other)=>$other!==$id&&SiteMetrics::source($other)===$kind);
 ?>

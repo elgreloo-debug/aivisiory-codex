@@ -90,6 +90,20 @@ if($results){
     $shown=array_values($shown);
 }
 $name=$selected['label']??'DEMO';
+$purpose=match($type){
+10=>'Сопоставьте запросы со страницами и найдите темы, которые стоит раскрыть подробнее.|Зіставте запити зі сторінками й знайдіть теми, які варто розкрити докладніше.|Match queries to pages and find topics worth covering in more detail.',
+11=>'Сравните ответы ИИ с фактами о компании и найдите сведения, которые нужно уточнить на сайте.|Порівняйте відповіді ШІ з фактами про компанію та знайдіть відомості, які варто уточнити на сайті.|Compare AI answers with company facts to see what needs clarification on your site.',
+12=>'Разделите визиты роботов и переходы из ИИ, чтобы оценить источники трафика.|Відокремте візити роботів від переходів із ШІ, щоб оцінити джерела трафіку.|Separate bot visits from AI referrals to understand traffic sources.',
+13=>'Сравните качество ссылок и выберите площадки для размещения.|Порівняйте якість посилань і виберіть майданчики для розміщення.|Compare link quality to prioritize outreach opportunities.',
+14=>'Сравните позиции с конкурентами и найдите запросы, по которым сайт уступает.|Порівняйте позиції з конкурентами й знайдіть запити, за якими сайт відстає.|Compare rankings to find queries where competitors lead.',
+15=>'Сравните вклад каналов в выручку, чтобы распределить бюджет.|Порівняйте внесок каналів у виторг, щоб розподілити бюджет.|Compare channel contributions to revenue to allocate your budget.',
+16=>'Оцените, как трафик и расходы влияют на ожидаемую прибыль.|Оцініть вплив трафіку й витрат на очікуваний прибуток.|Estimate how traffic and costs affect projected profit.',
+17=>'Сравните изменения в двух группах страниц, чтобы оценить результат эксперимента.|Порівняйте зміни у двох групах сторінок, щоб оцінити результат експерименту.|Compare changes across two groups of pages to evaluate an experiment.',
+18=>'Найдите ошибки в контактах филиалов, чтобы клиенты могли связаться с вами.|Знайдіть помилки в контактах філій, щоб клієнти могли зв’язатися з вами.|Find incorrect branch details so customers can reach you.',
+19=>'Проверьте отзывы клиентов и подготовьте ответы на них.|Перегляньте відгуки клієнтів і підготуйте відповіді.|Review customer feedback and prepare replies.',
+20=>'Сравните видимость на картах и узнайте, где конкуренты заметнее.|Порівняйте видимість на мапах і дізнайтеся, де конкуренти помітніші.|Compare map visibility to see where competitors stand out.',
+21=>'Проверьте данные филиала и определите, что обновить в профиле компании.|Перевірте дані філії та визначте, що оновити в профілі компанії.|Review branch data to decide what to update in your business profile.',
+};
 $hint=match($type){
 10=>'GSC · query + url + clicks. Для zero и searches нужен отдельный источник измерений.|GSC · query + url + clicks. Для zero та searches потрібне окреме джерело.|GSC · query + url + clicks. Use measured search behavior for zero and searches.',
 11=>'Сравнение текстов. Проверьте расхождения вручную и добавьте подтверждение на целевой странице.|Порівняння текстів. Перевірте розбіжності вручну та додайте доказ на сторінці.|Exact comparison. Review discrepancies and publish evidence on the page.',
@@ -117,10 +131,10 @@ echo \AIVisiory\Navigation\ClientRail::html('study',$lang,$project,$active['host
 <label><?=$tr('Раздел|Розділ|Section')?> <select name="study">
 <?php foreach(Study::TYPES as $k=>$text):?><option value="<?=$k?>" <?=$type===$k?'selected':''?>><?=$tr($text)?></option><?php endforeach?>
 </select></label> <button><?=$tr('Открыть|Відкрити|Open')?></button></form>
-<h1><?=$title?></h1>
-<?php if($fromTool):?><a class="study-return" href="<?=$e($back.'&research='.$fromTool.'&view=site')?>"><?=$tr('К анализу проекта|До аналізу проєкту|Return to project analysis')?> →</a><?php endif?><p><?=$tr($hint)?></p>
+<h1><?=$title?></h1><p class="page-purpose"><?=$tr($purpose)?></p>
+<?php if($fromTool):?><a class="study-return" href="<?=$e($back.'&research='.$fromTool.'&view=site')?>"><?=$tr('К анализу проекта|До аналізу проєкту|Return to project analysis')?> →</a><?php endif?>
 <?php if($error):?><p role="alert"><?=$tr('Проверьте поля, домен, формат и дубли. Данные не изменены.|Перевірте поля, домен, формат та дублі. Дані без змін.|Check fields, host, format and duplicates. No changes saved.')?></p><?php endif?>
-<details id="import" <?=$error||($_GET['open_import']??'')==='1'?'open':''?>><summary><?=$tr('Импорт и редактирование|Імпорт і редагування|Import and edit')?></summary>
+<details id="import" <?=$error||($_GET['open_import']??'')==='1'?'open':''?>><summary><?=$tr('Импорт и редактирование|Імпорт і редагування|Import and edit')?></summary><p><?=$tr($hint)?></p>
 <form method="post" enctype="multipart/form-data" id="save">
 <?=$csrf?>
 <label><?=$tr('Название версии|Назва версії|Version name')?> <input name="label" maxlength="100" value="<?=$e(is_string($_POST['label']??null)?$_POST['label']:$name)?>" required></label>

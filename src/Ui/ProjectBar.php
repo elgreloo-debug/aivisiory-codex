@@ -25,7 +25,7 @@ final class ProjectBar
         $tabs=['dashboard'=>['dashboard',$overview],'plan'=>['seo-action-workspace',$plan],
                'reports'=>['seo-reports',$reports],'actions'=>['seo-reports',$actions]];
         $path=($service?'analysis-workspace':$tabs[$mode][0]);
-        $html='<section class="project-bar"><form method="get" action="/aivisiory/'.$path.'"><label>'.$label.' <select name="project_id">';
+        $html='<header class="project-bar"><form method="get" action="/aivisiory/'.$path.'"><label>'.$label.' <select name="project_id">';
         foreach ($projects as $p) {
             $id=(int)$p['id'];
             $html.='<option value="'.$id.'"'.($id===$active?' selected':'').'>'.htmlspecialchars($p['hostname'],ENT_QUOTES,'UTF-8').'</option>';
@@ -57,6 +57,6 @@ final class ProjectBar
             $section=explode('|',\AIVisiory\Research\Study::TYPES[$study])[['ru'=>0,'uk'=>1,'en'=>2][$lang]];
             $html.='<a class="own-study" href="/aivisiory/analysis-workspace?project_id='.$active.'&amp;lang='.$lang.'&amp;study='.$study.'&amp;open_import=1#import">'.$action.' · '.$section.'</a>';
         }
-        return $html.'</nav><details><summary>'.$about.'</summary><p>'.$help.'</p></details></section>';
+        return $html.'</nav><details><summary>'.$about.'</summary><p>'.$help.'</p></details></header>';
     }
 }

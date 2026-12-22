@@ -25,3 +25,6 @@
 .study-focus p{margin:.45rem 0;line-height:1.5}
 .study-focus a,.project-bar nav .own-study{display:inline-flex;align-items:center;min-height:44px;color:#45299e;text-decoration:underline;text-underline-offset:.18em;font-weight:600}
 #feedback{display:block;overflow-wrap:anywhere;line-height:1.7}
+main header.project-bar{display:block;background:transparent;color:inherit;padding:0 0 1rem;border:0}
+main header.project-bar nav a:first-child{font:inherit;font-size:.94rem}
+main .page-purpose{max-width:84ch;line-height:1.5;color:#373459;border-left:3px solid #7451f8;background:#efedff;padding:.65rem 1rem}

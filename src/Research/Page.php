@@ -47,7 +47,7 @@ final class Page {
         foreach(Menu::groups($lang) as [$group,,$ids])foreach($ids as $key)$ordered[$key]=$catalog[$key][$lang];
         $order=array_keys($ordered);
         $at=array_search($id,$order,true);
-        [$about,$fixLabel]=Help::labels($lang);
+        [,$fixLabel]=Help::labels($lang);
         $fix=$id===80?$s->reviewAdvice($rows):Help::fix($s,$id,$rows);
         $reference=static fn(int $dest)=>$url($dest).match($dest){
             50=>$id===90?'#comparison-row-'.($s->q+1):'#report-results',56=>'#latest-demand',default=>'#report-results'
@@ -84,7 +84,7 @@ final class Page {
 <?php endforeach?></details><?php endforeach?></nav></details></aside>
 <main id="research-main" tabindex="-1"><?=$bar?>
 <header id="report-context" data-date="2026-11-28" data-project="<?=$project?>"><b><?=$e($host)?></b><span><?=$history===null?'DEMO · 28.11.2026':$t('Личные данные и пример DEMO|Приватні дані та приклад DEMO|Private data and DEMO example')?></span></header>
-<h1><?=$e($title)?></h1>
+<h1><?=$e($title)?></h1><div id="report-about"><p class="page-purpose"><?=$e(Help::about($lang,$id))?></p></div>
 <?php if($liveLink):?><div class="study-focus"><a href="<?=$e($liveLink)?>"><?=$t('Анализировать свой сайт|Аналізувати свій сайт|Analyze my site')?> · <?=$e($host)?> →</a>
 <p><?=$t('Ниже показан пример. Для отчёта по своему домену откройте анализ проекта.|Нижче наведено приклад. Для свого домену відкрийте аналіз проєкту.|The sample below is illustrative. Open project analysis for your domain.')?></p></div><?php endif?>
 <?php if(in_array($id,[44,45,46,47,50,57,73],true)) SerpPanel::show($project,$host,$lang); ?>
@@ -92,7 +92,7 @@ final class Page {
 <?php if($history!==null):?><h2 class="sample-title"><?=$t('Пример отчёта|Приклад звіту|Sample report')?> · DEMO · 28.11.2026</h2><?php endif?>
 <p id="report-source"><?=$source?> · <?=$t('Данные вымышлены. Запросы и списания отключены.|Дані вигадані. Запити та списання вимкнено.|Synthetic data. Requests and charges disabled.')?></p>
 <?php SandboxFeed::display($id,$t); ?>
-<details class="about" id="report-about"><summary><?=$e($about)?></summary><p><?=$e(Help::about($lang,$id))?></p></details>
+
 <form id="report-filters" method="get" action="/aivisiory/analysis-workspace">
 <input type="hidden" name="project_id" value="<?=$project?>"><input type="hidden" name="lang" value="<?=$lang?>">
 <?php
