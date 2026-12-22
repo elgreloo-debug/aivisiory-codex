@@ -50,14 +50,16 @@
         "verification/rechecks/d015e84b0410f29465f29f8cffb359c65be27149.json": "a11637a4a78bfb4d6f773510f4b199604c99afa15c7a4197f4dcdcec8a95c9d0",
         "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json": "3abe12c002bbe257f6b4b71dfb564457e9166cec7c71b0b0569c4c7d78d7b756",
         "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json": "f2b8b82a8141908c81d3804a93fc2545d87a9602a4eebd2cb64f3c765de84ac9",
-        "verification/rechecks/ac2aaf8ced0b0e49847f09a124a7913fadd538ae.json": "f944dc3ecd410878fc1ad0ef2df17cbb8a08169dfd6bdaa455c36c2bdad6a67d"
+        "verification/rechecks/ac2aaf8ced0b0e49847f09a124a7913fadd538ae.json": "f944dc3ecd410878fc1ad0ef2df17cbb8a08169dfd6bdaa455c36c2bdad6a67d",
+        "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json": "817b05fde3bd61f4d264a269c6a2700d8532184191df591103d80f5cf5c6876e"
     },
     "sources": {
+        "public/analysis_workspace.php": "5f5e41b8fab63cca90c19442820e58f248776b4b6bf07cfd01353f93af9550a6",
+        "public/assets/js/service-workbench.js": "d670459f8995df449b32f018e1229f1f4728f7a6d6bcb471f54949fdd5abdd9a",
+        "public/api/local_reports.php": "c9f9721e44540a218f17d6c53da338f21f1cea5ab03b0cb178110d12830fb705",
         "src/ServiceWorkbench/Store.php": "59789f85f2a6c35358c700d2a4b4b5b5a1cec5e292ffd71500acbc257c253f1f",
-        "public/analysis_workspace.php": "2bc88aa7d6d927f2a724f3566342df75b8ac29963e23f296806b9d7c0c1a7e14",
         "src/Research/Menu.php": "3dee8d3d73a42f1b29bd2b298ff4ef3f883dc2cede06e8f14fa5a935f1718e70",
         "src/ServiceWorkbench/ComparisonPresentation.php": "116bbcfdb881f36904e05108718ace5b4f514aa22582c2f0bd955e9a4bf27cc0",
-        "public/assets/js/service-workbench.js": "66c5d58689ebbb5524c578c5fd2897ede149ea9171ad3553a62be9a22c77ee0f",
         "src/ServiceWorkbench/View.php": "2359086228e8df99df1698d255a7cd963ff75cfccb317e7d4aa6c41e617cc5f4",
         "src/ServiceWorkbench/Executor.php": "e8189ab4ac70b7a33b8f8e0e12006e04034b750881d9df95e72e6ffb04c61149",
         "src/ServiceWorkbench/ServiceInputProtocol.php": "4138338895ee59c42da5ee5e3ec20bad6e4fb590be3293844a49b75133b6b270",
@@ -68,7 +70,6 @@
         "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
         "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
         "docs/DECLINE_CANONICAL_CONTRACT_RU.md": "9abfa32d750d54450d4624331484ade8f9912a50b12e41a6742b12c7b3ed5289",
-        "public/api/local_reports.php": "32a807c39fc2017628a8efd347b448d2303ba472b0c2b9aec9ce5bf793635548",
         "src/Audit/DiagnosticReport.php": "5bb569e2683cd94b19e7599faee4e0d9dbfb6b47d8dd0aa4777e0298c8e0c7f4",
         "src/Db.php": "d4906ec42f10cf1e404ac0449fdc89e720bcdbf92bad7425d6cbd405214e84b0",
         "src/HistoryNumberPrecision.php": "4d43d47c13929f3bd2b39517faa154441eb4638dea7511f0b5c680a2b73b086b",
@@ -120,34 +121,36 @@
         "public/assets/js/session-tabs.js": "7e9091924f77dc1467e6c99a0721b43cbfa6bacd13915610ab4fd9d6f1bcb6c5",
         "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
         "tests/comparison_currency_display.php": "21c761f64e0775d4854a9f41e262cee8946ff5624c5388ce42e2d3ba82b6e4aa",
-        "tests/history_group_options.php": "c60c0f0782372eb0ecfffd3ab03464e24d039e64c5d202d73410d6d3d14bd782"
+        "tests/history_group_options.php": "c60c0f0782372eb0ecfffd3ab03464e24d039e64c5d202d73410d6d3d14bd782",
+        "src/ServiceWorkbench/ServiceJourney.php": "9360c2b354556891dd4720ac175ee7409e7e158ddb5359a84ec646eae6cfc5b1",
+        "tests/service_outcomes.php": "93efc358aafdc840862fc58d030a22b0ff0ff9e305fb3622429898d63fa3c921"
     },
-    "sha": "ac2aaf8ced0b0e49847f09a124a7913fadd538ae",
-    "reviewer": "Codex · техническая повторная проверка изменений на синтетических данных. Без ручной приёмки владельцем.",
+    "sha": "5ff88a4a538994a7f1adb8173302f3db35744502",
+    "reviewer": "Codex · техническая проверка изменений клиентского кабинета на изолированных данных",
     "ci": {
-        "sha": "ac2aaf8ced0b0e49847f09a124a7913fadd538ae",
+        "sha": "5ff88a4a538994a7f1adb8173302f3db35744502",
         "status": "PASS",
-        "evidence": "verification/rechecks/ac2aaf8ced0b0e49847f09a124a7913fadd538ae.json"
+        "evidence": "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/ac2aaf8ced0b0e49847f09a124a7913fadd538ae.json",
+            "evidence": "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json",
             "recheck_group": "verification/p05-20261217/acceptance.json"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/ac2aaf8ced0b0e49847f09a124a7913fadd538ae.json",
+            "evidence": "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json",
             "recheck_group": "verification/p05-20261217/acceptance.json"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/ac2aaf8ced0b0e49847f09a124a7913fadd538ae.json",
+            "evidence": "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json",
             "recheck_group": "verification/p05-20261217/acceptance.json"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/ac2aaf8ced0b0e49847f09a124a7913fadd538ae.json",
+            "evidence": "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json",
             "recheck_group": "verification/p05-20261217/acceptance.json"
         }
     }
