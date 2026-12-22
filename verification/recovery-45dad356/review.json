@@ -1,0 +1,42 @@
+{
+  "criterion": "backup:recovery",
+  "revision": "45dad356b7e538a03c590b8c7614572bb331efcf",
+  "previous_evidence": "verification/recovery-dea4efcd/review.json",
+  "ci": {
+    "conclusion": "success",
+    "databaseId": 50991934434,
+    "headSha": "45dad356b7e538a03c590b8c7614572bb331efcf",
+    "name": "Customer recovery and import contracts",
+    "status": "completed",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50991934434"
+  },
+  "sources": {
+    "tests/integration/closed_account_restore.py": "8117e459f3a370f3102382b6ec3e40710600b094a090f7a3b29f53ae445d50df",
+    "tests/integration/disposable_pitr.py": "fbc254bf6c59a7d4cde8bc18c91fbebd89a1152f31dff8284ed32b4d4b961d2b",
+    "docs/CUSTOMER_RECOVERY_RU.md": "77c9c1b2c60fd0dc4a5a5b1ee85a93f0f38830f84edde018241f6e24bd4f1b48",
+    "config/backup_objectives.json": "c216e248192f8059d3c7d177ab8800adb61bcd77db6eda26dbeba47455511ce3",
+    ".github/workflows/customer-recovery.yml": "f91fe47a0b05e7818ba713f22c04dd268b1f8e71ee479fcec7a0f32bf50e5d30",
+    "src/Research/Page.php": "c02215c1f54d0768eba90b7a49990afafff7f0b31287f2755f892b410e6f85f8",
+    "src/DataLifecycle/AccountErasure.php": "d0e2f832ff86fe5a68aa2836420af5462f6e965710677b5a63faaa4329306eec",
+    "src/AI/ModelRegistryReviewStore.php": "6e6bb293ba3ae2847d9fb85a0645425a37ecb51a0603961d9b847f45ef7da887",
+    "verification/backup-local-202612211330/review.json": "91d41b48cdeb9ca311e46eb9d146878eadcacdc58780c00fda01e6fed2e4ee68"
+  },
+  "scope": "Isolated synthetic local MySQL restore and recovery workflow only. No production approval.",
+  "local": {
+    "status": "PASS",
+    "scope": "isolated local MySQL checkpoint",
+    "workspace_switched": true,
+    "import_digests": 2,
+    "import_payloads": 2,
+    "journal_segments": 2,
+    "writable": true,
+    "checkpoint_age_seconds": 0.014,
+    "recovery_seconds": 4.633,
+    "retention_replay": true,
+    "snapshot_bytes": 122619,
+    "start": 132998,
+    "stop": 770,
+    "source_offline": true,
+    "network": false
+  }
+}
