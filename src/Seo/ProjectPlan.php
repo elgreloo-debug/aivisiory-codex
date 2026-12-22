@@ -79,7 +79,7 @@ final class ProjectPlan
     {
         $host=$this->access();
         $today=gmdate('Y-m-d');
-        $counts=array_fill_keys(['pages','missing','invalid','open','late','IN_PROGRESS','DONE','DISMISSED','fixed'],0);
+        $counts=array_fill_keys(['pages','missing','invalid','open','late','IN_PROGRESS','DONE','DISMISSED','fixed','retry'],0);
         // PHP verifies evidence and fingerprints. MySQL orders compact candidate keys.
         $candidates=[];
         $keys=[];
@@ -99,6 +99,10 @@ final class ProjectPlan
                 continue;
             }
             $outcomes=self::results($row,$report);
+            $issues=[];
+            foreach($report['checks'] as $check){
+                if($check['status']==='ISSUE')$issues[$check['id']]=true;
+            }
             $score=$report['source']==='LIVE_HTML'&&($report['issues']+$report['passed'])>0
                 ?100*$report['passed']/($report['issues']+$report['passed']):null;
             $base=['check_score'=>$score,'passed'=>$report['passed'],'issues'=>$report['issues'],'url'=>$row['url'],'uid'=>(int)$row['uid'],'check'=>(int)$row['id'],'time'=>$row['checked_at']];
@@ -113,19 +117,25 @@ final class ProjectPlan
                 $state=$saved[$id]??null;
                 $due=($state['fingerprint']??null)===$step['fingerprint']?$state['due_on']:null;
                 $status=$step['status'];
-                $open=in_array($status,['NOT_STARTED','IN_PROGRESS'],true);
+                // A manual completion remains visible in its own history. Equal-second
+                // timestamps are ambiguous, so only a strictly newer HTML check can reopen it.
+                $retry=$status==='DONE' && isset($step['status_updated_at'],$issues[$id])
+                    && $report['source']==='LIVE_HTML' && $row['checked_at']>$step['status_updated_at'];
+                if($retry)$counts['retry']++;
+                $open=$retry||in_array($status,['NOT_STARTED','IN_PROGRESS'],true);
                 $late=$open && $due && $due<$today;
                 if ($open) $counts['open']++;
                 if ($late) $counts['late']++;
                 if ($status!=='NOT_STARTED') $counts[$status]++;
                 if (!$matches || !match ($filter) {
-                    'open'=>$open,'late'=>$late,'all'=>true,default=>$filter===$status
+                    'open'=>$open,'retry'=>$retry,'late'=>$late,'all'=>true,default=>$filter===$status
                 }) continue;
                 $priority=self::PRIORITY[$step['priority']]??4;
                 $deadline=$due??'9999-99-99';
 
                 $add($base+['id'=>$id,'action'=>$step['action'],'priority'=>$step['priority'],
-                    'status'=>$status,'due'=>$due,'late'=>$late,'outcome'=>$outcomes[$id]??'',
+                    'verification'=>$step['verification'],'evidence'=>$step['evidence'],
+                    'retry'=>$retry,'status'=>$status,'due'=>$due,'late'=>$late,'outcome'=>$outcomes[$id]??'',
                     'revision'=>ActionProgressRepository::revision($state),
                     'rank'=>[(int)!$open,$priority,$deadline,(int)($status!=='IN_PROGRESS'),$base['uid'],$id]]);
             }
@@ -138,6 +148,7 @@ final class ProjectPlan
         $limit=self::SIZE*max(1,min(5,$blocks));
         $offset=($page-1)*self::SIZE;
         $order=$sort==='date'?'deadline,severity':'severity,deadline';
+        if(!$total)return compact('host','counts','total','page','pages','today')+['items'=>[]];
         $q=$this->db->prepare("SELECT seq FROM JSON_TABLE(?, '$[*]' COLUMNS(
             seq FOR ORDINALITY, closed_flag INT PATH '$[0]',severity INT PATH '$[1]',
             deadline CHAR(10) PATH '$[2]', pending_flag INT PATH '$[3]',

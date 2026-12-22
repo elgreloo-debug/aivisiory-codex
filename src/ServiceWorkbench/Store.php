@@ -14,7 +14,20 @@ final class Store {
   try{Security::lockProjectAccess($db,$tenant,$user,$project,activeOnly:true);$context=[];
    if($urlId!==null){if($urlId<1)throw new \InvalidArgumentException('INVALID_URL');$q=$db->prepare('SELECT pu.url FROM project_urls pu JOIN projects p ON p.id=pu.project_id AND p.tenant_id=pu.tenant_id WHERE pu.id=? AND pu.tenant_id=? AND pu.project_id=? FOR UPDATE');$q->execute([$urlId,$tenant,$project]);$url=$q->fetchColumn();if(!is_string($url))throw new \RuntimeException('FORBIDDEN');$context['url']=$url;}
    if(isset($context["url"]))HtmlServiceInput::bindUrl($service,$data,$context["url"]);
-   $baseVersion=Executor::version($service,$data);$methodVersion=$execution?'groq-worker-'.substr(hash('sha256',$baseVersion.'|'.($execution['task_contract_version']??'legacy-generic')),0,24):$baseVersion;$digest=hash('sha256',\AIVisiory\Serialization\Json::encode([$service,$urlId,$context['url']??null,$data,$lang,$methodVersion],JSON_THROW_ON_ERROR),true);$q=$db->prepare('SELECT id,input_sha256 FROM service_runs WHERE tenant_id=? AND project_id=? AND user_id=? AND request_key=? FOR UPDATE');$q->execute([$tenant,$project,$user,$key]);$old=$q->fetch(\PDO::FETCH_ASSOC);if($old){if(!hash_equals($old['input_sha256'],$digest))throw new \DomainException('IDEMPOTENCY_CONFLICT');if(!$join)$db->commit();return ['report_id'=>(int)$old['id'],'replayed'=>true];}
+   $baseVersion=Executor::version($service,$data);$methodVersion=$execution?'groq-worker-'.substr(hash('sha256',$baseVersion.'|'.($execution['task_contract_version']??'legacy-generic')),0,24):$baseVersion;$digest=hash('sha256',\AIVisiory\Serialization\Json::encode([$service,$urlId,$context['url']??null,$data,$lang,$methodVersion],JSON_THROW_ON_ERROR),true);
+   // Membership and project rows already serialize this scope. In a fresh transaction
+   // this is the first consistent read. Locking a missing unique key would also lock
+   // the gap shared by unrelated tenants. A caller-owned transaction may have an
+   // older snapshot, so keep the current read there.
+   $lookup='SELECT id,input_sha256 FROM service_runs WHERE tenant_id=? AND project_id=? AND user_id=? AND request_key=?';
+   $q=$db->prepare($lookup.($join?' FOR UPDATE':''));
+   $q->execute([$tenant,$project,$user,$key]);
+   $old=$q->fetch(\PDO::FETCH_ASSOC);
+   if($old){
+    if(!hash_equals($old['input_sha256'],$digest))throw new \DomainException('IDEMPOTENCY_CONFLICT');
+    if(!$join)$db->commit();
+    return ['report_id'=>(int)$old['id'],'replayed'=>true];
+   }
    $q=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=? AND project_id=? AND user_id=? AND created_at>=DATE_SUB(UTC_TIMESTAMP(),INTERVAL 10 MINUTE)');$q->execute([$tenant,$project,$user]);if((int)$q->fetchColumn()>=60)throw new \RuntimeException('LOCAL_ANALYSIS_RATE_LIMIT');
    if(in_array($service,['reports','seo_copilot','fix_verification'],true)&&$data!==[]){$id=Input::integer($data['report_id']??null,1);$context['report']=self::get($db,$tenant,$user,$project,$id);if($service==='fix_verification'&&($context['report']['result']['url']??null)!==($context['url']??null))throw new \InvalidArgumentException('BASELINE_URL_MISMATCH');}
    if($service==='history')$context['records']=self::page($db,$tenant,$user,$project,1,'all')['items'];

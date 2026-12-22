@@ -41,3 +41,9 @@ footer{justify-content:center;padding:1rem}
 @media(max-width:560px){label,button{flex-basis:100%}article{padding:1rem;gap:.6rem}nav{gap:.5rem}nav a{padding:.8rem}main{margin-top:1.2rem}}
 #plan-filters summary{cursor:pointer;color:#4932bc;font-weight:600;padding:.7rem 0;min-height:44px}
 @media(min-width:561px){#plan-filters[open] summary{display:none}}
+.task-proof{margin:.65rem 0}
+.task-proof summary{cursor:pointer;color:#4832a9;padding:.65rem 0;font-weight:600}
+.task-proof p{margin:.35rem 0}
+.task-proof[open],.retry{background:#f4f3ff;padding:.25rem .85rem;border-radius:.65rem}
+.retry{background:#fff5e4;color:#65380d;padding:1rem}
+.retry a{font-weight:700;margin-right:.6rem}

@@ -24,6 +24,7 @@ $statuses=[
  'DISMISSED'=>$tr('Отложено','Відкладено','Dismissed')
 ];
 $tabs=['open'=>$tr('Открытые','Відкриті','Open'),'late'=>$tr('Просрочено','Прострочено','Overdue')]+$statuses+
+ ['retry'=>$tr('Нужна доработка','Потрібне доопрацювання','Needs another fix')]+
  ['fixed'=>$tr('Подтверждено','Підтверджено','Verified fixes'),'all'=>$tr('Все задачи','Усі завдання','All tasks')];
 $priorities=['critical'=>$tr('Критический','Критичний','Critical'),'high'=>$tr('Высокий','Високий','High'),
  'medium'=>$tr('Средний','Середній','Medium'),'low'=>$tr('Низкий','Низький','Low')];
@@ -64,6 +65,10 @@ $save=$tr('Сохранить','Зберегти','Save');
 <p class="muted"><?=$tr('«Подтверждено» учитывает только переход от ошибки к успешной проверке в двух последних HTML-отчётах. Сроки считаются по UTC.',
 '«Підтверджено» враховує лише перехід від помилки до успіху в останніх двох HTML-звітах. Терміни за UTC.',
 'Verified fixes require a failed check followed by a pass in the two latest HTML reports. Dates use UTC.')?></p>
+<?php if($count['retry']):?>
+<p class="retry"><a href="<?=$e($link(['filter'=>'retry','search'=>'']))?>"><?=$tabs['retry']?> · <?=$count['retry']?></a>
+<?=$tr('После отметки о выполнении ошибка найдена снова. Задача также показана в открытых.','Після позначки про виконання помилку виявлено знову. Завдання також у відкритих.','A later check found the issue again. These tasks also appear in Open.')?></p>
+<?php endif?>
 <details id="plan-filters" open><summary><?=$tr('Поиск и сортировка','Пошук і сортування','Search and sort')?></summary>
 <form class="filters" method="get" action="<?=$route?>">
 <?php foreach($base+['plan'=>1] as $k=>$v):?><input type="hidden" name="<?=$k?>" value="<?=$v?>"><?php endforeach?>
@@ -93,10 +98,13 @@ $save=$tr('Сохранить','Зберегти','Save');
 <h3>✓ <?=$e($id)?> · <?=$tabs['fixed']?></h3>
 <?php else:?>
 <h3 data-finding="<?=$e($id)?>"><?=$e($item['action'])?></h3>
+<?php if($item['retry']):?><span class="tag critical" data-retry><?=$tabs['retry']?></span><?php endif?>
 <span class="tag <?=$e($item['priority'])?>"><?=$e($priorities[$item['priority']]??$item['priority'])?></span>
 <?php if($item['late']):?><span class="tag critical"><?=$tabs['late']?></span><?php endif?>
 <?php if($item['outcome']==='STILL_PRESENT'):?><?=$tr('Ошибка сохраняется','Помилка залишається','Issue still present')?><?php endif?>
 <?php if($item['outcome']==='REGRESSION'):?><?=$tr('Новая ошибка','Нова помилка','New issue')?><?php endif?>
+<details class="task-proof"><summary><?=$tr('Что найдено и как проверить','Що виявлено та як перевірити','Evidence and verification')?></summary>
+<p data-proof><?=$e($item['evidence'])?></p><p data-verify><?=$e($item['verification'])?></p></details>
 <?php endif?>
 <small><?=$e($item['time'])?><?php if($filter!=='fixed'):?> · <?=$e($id)?><?php endif?></small></div>
 <?php if($filter!=='fixed'):?>

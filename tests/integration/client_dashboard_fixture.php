@@ -78,6 +78,16 @@ try{
    $extraId=(int)$db->lastInsertId();
    $extra=AIVisiory\Seo\PageAnalyzer::analyze($html,$extraUrl,$i===11?404:200);
    AIVisiory\Seo\PageCheckHistory::save($db,$t,$p,$extraId,$u,$extra);
+   if($i===2){
+    require_once 'src/Seo/ProjectPlan.php';
+    $plan=AIVisiory\Seo\StoredActionPlan::prepare($extra);
+    $repo=new AIVisiory\Seo\ActionProgressRepository($db);
+    $repo->save($t,$p,$extraId,$u,$plan,'h1','DONE');
+    $db->prepare("UPDATE seo_action_progress SET updated_at='2020-01-01 00:00:00'
+        WHERE tenant_id=? AND project_id=? AND user_id=? AND url_id=? AND finding_id='h1'")
+       ->execute([$t,$p,$u,$extraId]);
+    AIVisiory\Seo\PageCheckHistory::save($db,$t,$p,$extraId,$u,$extra);
+   }
   }
   exec('python3 tests/integration/project_plan_browser.py',$lines,$exit);
  }

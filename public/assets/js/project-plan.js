@@ -3,7 +3,16 @@ const filters=document.querySelector('#plan-filters');
 if(matchMedia('(max-width:560px)').matches&&!filters.querySelector('input[type=search]').value)filters.open=false;
 const feedback=document.querySelector('#feedback');
 for(const title of document.querySelectorAll('[data-finding]')){
- title.textContent=window.AIVisioryCheckText.localStep({finding_id:title.dataset.finding,action:title.textContent,evidence:''}).action;
+ const card=title.closest('article');
+ const proof=card.querySelector('[data-proof]');
+ const verify=card.querySelector('[data-verify]');
+ const step=window.AIVisioryCheckText.localStep({
+  finding_id:title.dataset.finding,action:title.textContent,
+  evidence:proof.textContent,verification:verify.textContent
+ });
+ title.textContent=step.action;
+ proof.textContent=step.evidence;
+ verify.textContent=step.verification;
 }
 if(location.hash==='#saved'){
  feedback.textContent=feedback.dataset.ok;

@@ -56,6 +56,14 @@ with sync_playwright() as pw:
     p.locator('[data-tab=fixed]').click()
     assert p.locator('article').count()==1 and not p.locator('article form').count()
     assert 'http_status' in p.locator('article').inner_text()
+    p.goto(route+project+'&filter=retry')
+    assert p.locator('article').count()==1 and '/plan-2/' in p.locator('article').inner_text()
+    assert p.locator('[data-retry]').count()==1
+    assert p.locator('article select').input_value()=='DONE'
+    p.locator('.task-proof summary').press('Enter')
+    assert p.locator('[data-proof]').inner_text() and p.locator('[data-verify]').inner_text()
+    p.goto(route+project+'&search=/plan-2/')
+    assert p.locator('[data-retry]').count()==1
     p.goto(route+project+'&search=/plan-1/')
     assert p.locator('article').count()==7
     card=p.locator('article').filter(has=p.locator('[data-finding=h1]'))
