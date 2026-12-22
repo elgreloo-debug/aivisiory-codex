@@ -126,6 +126,8 @@ with sync_playwright() as pw:
     p.goto(root+'dashboard?lang=ru&project_id='+project)
     assert '/plan-1/' in p.inner_text('.v-today') and '2020-02-29' in p.inner_text('.v-today')
     p.click('.v-today .v-primary')
+    p.wait_for_url(re.compile(r'[?&]filter=late&.*#task-[0-9]+-h1$'), wait_until='load')
+    p.locator('article:target [data-finding=h1]').wait_for(state='visible')
     assert 'filter=late' in p.url and p.locator('article:target [data-finding=h1]').count()==1
     assert p.goto(root+'dashboard?lang=ru&project_id='+env['OTHER']).ok
     assert '/plan-1/' not in p.inner_text('.v-today')
