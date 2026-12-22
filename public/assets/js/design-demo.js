@@ -31,7 +31,6 @@ window.showCabinetDemo=({main,rail,icon,trend,ring,distribution,node,link})=>{
     total=urls.length;
     selected=urls.includes(site.selected)?site.selected:'/';
     seo=85-index*7%23;geo=82-index*11%28;
-    score=seo+2-urls.indexOf(selected)%8;
     series[0]=[66,71,75,76,80,79,82,82,85,85,85].map(n=>Math.max(60,n+seo-85));
     series[1]=[63,66,70,71,75,74,75,77,80,81,82].map(n=>Math.max(60,n+geo-82));
   }
@@ -43,6 +42,10 @@ window.showCabinetDemo=({main,rail,icon,trend,ring,distribution,node,link})=>{
     const result=trend(series,['SEO-оценка','AI-видимость'],periods,60,100);
     result.querySelector('h2').textContent='Динамика оптимизации сайта';
     result.id='trend';
+    const details=node('details','ux-chart-data');
+    details.innerHTML='<summary>Показатели по датам</summary><table><thead><tr><th>Дата</th><th>SEO</th><th>Видимость в ИИ</th></tr></thead><tbody>'+
+      periods.map((d,i)=>'<tr><th scope="row">'+d+'</th><td>'+series[0][i]+'</td><td>'+series[1][i]+'</td></tr>').join('')+'</tbody></table>';
+    result.append(details);
     return result;
   }
   function spark(i){
@@ -61,7 +64,7 @@ window.showCabinetDemo=({main,rail,icon,trend,ring,distribution,node,link})=>{
     const problems=issues.map((label,i)=>action(`<i class="${i<2?'red':'amber'}">⚠</i><span>${label}</span>${badge(i<2?'Критичная':'Важная',i<2?'red':'amber')} ›`,'advice','row')).join('');
     const table=projectRows();
     const wallet=`<div class="money">${action('Пополнить','wallet','primary')}<strong>${money()}</strong><br>Доступно кредитов</div><p class="row">${symbol('wallet')}<span>Тариф: Pay-as-you-go</span>${action('Детали тарифа →','wallet')}</p><div class="expenses"><span>Потрачено<b>$12.60</b></span><span>Резерв<b>$0.00</b></span></div>`;
-    main.innerHTML=`<header><div><h1>Добро пожаловать, ${esc(state.name)}! 👋</h1>Обзор проектов, результатов анализов и рекомендаций</div><span class="period">▣　 15 ноя — 15 дек</span>${avatar(esc(state.name[0]))}</header>${tiles(false)}<div class="v-pair"></div><div class="v-pair v-equal">${card('Последние анализы'+action('Смотреть все →','latest','more'),latest,'latest')}${card('Топ проблем, требующих внимания'+more,problems,'alerts')}</div><div class="v-pair bottom">${card('Ваши проекты ('+state.sites.length+')'+action('＋ Создать проект','new','primary'),' '+table,'projects')}${card('Баланс и тариф',wallet,'wallet')}</div>`;
+    main.innerHTML=`<header><div><h1>Здравствуйте, ${esc(state.name)}! 👋</h1>Здесь видно, как меняется видимость сайта в поиске и ответах ИИ.</div><span class="period">▣　 15 ноя — 15 дек</span></header>${tiles(false)}<div class="v-pair"></div><div class="v-pair v-equal">${card('Последние анализы'+action('Смотреть все →','latest','more'),latest,'latest')}${card('Топ проблем, требующих внимания'+more,problems,'alerts')}</div><div class="v-pair bottom">${card('Ваши проекты ('+state.sites.length+')'+action('＋ Создать проект','new','primary'),' '+table,'projects')}${card('Баланс и тариф',wallet,'wallet')}</div>`;
     const dist=distribution('Распределение проблем (349 факторов)',['Критичные','Важные','Средние','Выполнено'],[24,56,73,196],['#df2025','#fc7600','#ffc000','#00b35a']);
     dist.querySelector('.v-ring b').append(node('small','','факторов'));
     main.querySelector('.v-pair').append(chart(),dist);
@@ -133,7 +136,14 @@ window.showCabinetDemo=({main,rail,icon,trend,ring,distribution,node,link})=>{
   }
   const domainForm=()=>form('create','Создать проект','<label>Домен или URL сайта<input name="domain" placeholder="example.com" required maxlength="253"></label>');
   function catalog(){
-    return `<div class="catalog">${[...names].filter(([id])=>section==='search'||reports[id]).map(([id,label])=>action(`<i>${symbol(id>=73?'star':id>=60?'compare':'trend')}</i><span><b>${esc(label)}</b><small>${esc(reports[id]?.[1]||host)}</small></span>›`,id,'row')).join('')}</div>`;
+    const groups=new Map();
+    for(const [id,label] of names){
+      if(section!=='search'&&!reports[id])continue;
+      const title=!reports[id]?'Разделы кабинета':id<44?'Исследования':id<52?'Позиции и конкуренты':id<60?'Поисковые запросы':id<71?'Обратные ссылки':id<78?'Видимость и реклама':id<81?'Локальное SEO':id<87?'Контент':'Прогнозы и планирование';
+      if(!groups.has(title))groups.set(title,[]);
+      groups.get(title).push([id,label]);
+    }
+    return [...groups].map(([title,items])=>`<details class="ux-group" ${section==='search'||title==='Позиции и конкуренты'?'open':''}><summary>${title} · ${items.length}</summary><div class="catalog">${items.map(([id,label])=>action(`<i>${symbol(id>=73?'star':id>=60?'compare':'trend')}</i><span><b>${esc(label)}</b><small>${esc(reports[id]?.[1]||host)}</small></span>›`,id,'row')).join('')}</div></details>`).join('');
   }
   function setupTable(head,rows){
     const box=node('section','v-card results');
@@ -151,18 +161,30 @@ window.showCabinetDemo=({main,rail,icon,trend,ring,distribution,node,link})=>{
     direction.onclick=()=>{dir*=-1;direction.textContent=dir===1?'↑':'↓';draw();};
     const more=box.querySelector('.tool-row:last-child button');
     const compare=new Intl.Collator('ru',{numeric:true});
+    const empty=node('div','ux-empty');
+    empty.innerHTML=notice('info','Нет подходящих строк','Проверьте написание или сбросьте фильтр, чтобы увидеть все данные.','<button class="outline" type="button">Сбросить фильтр</button>');
+    empty.querySelector('button').onclick=()=>{input.value='';input.oninput();input.focus();};
+    box.querySelector('.scroll').after(empty);
+    box.querySelector('.tool-row:last-child span').setAttribute('role','status');
     function draw(){
       visible=rows.filter(row=>row.join(' ').toLowerCase().includes(input.value.toLowerCase().trim()));
       if(order>=0)visible.sort((a,b)=>dir*compare.compare(a[order],b[order]));
-      box.querySelector('tbody').innerHTML=visible.slice(0,limit).map(row=>'<tr>'+row.map((v,i)=>'<td data-label="'+esc(head[i])+'">'+esc(v||'—')+'</td>').join('')+'</tr>').join('');
-      box.querySelector('span').textContent=`Показано ${Math.min(limit,visible.length)} из ${visible.length}`;
+      box.querySelector('tbody').innerHTML=visible.slice(0,limit).map(row=>'<tr>'+row.map((v,i)=>'<td data-label="'+esc(head[i])+'">'+paint(v)+'</td>').join('')+'</tr>').join('');
+      box.querySelector('.tool-row:last-child span').textContent=`Показано ${Math.min(limit,visible.length)} из ${visible.length}`;
+      empty.hidden=visible.length>0;
+      box.querySelector('.scroll').hidden=!visible.length;
+      box.querySelector('.tool-row button').disabled=!visible.length;
       more.hidden=limit>=visible.length;
     }
     input.oninput=()=>{limit=8;draw();};
     more.onclick=()=>{limit+=8;draw();};
     box.querySelectorAll('.sort').forEach((btn,i)=>btn.onclick=()=>{
       dir=order===i?-dir:1;order=i;sort.value=String(i);direction.textContent=dir===1?'↑':'↓';
-      box.querySelectorAll('.sort').forEach((b,j)=>b.textContent=head[j]+(i!==j?' ↕':dir===1?' ↑':' ↓'));
+      box.querySelectorAll('.sort').forEach((b,j)=>{
+        b.textContent=head[j]+(i!==j?' ↕':dir===1?' ↑':' ↓');
+        if(i===j)b.parentElement.setAttribute('aria-sort',dir===1?'ascending':'descending');
+        else b.parentElement.removeAttribute('aria-sort');
+      });
       draw();
     });
     box.querySelector('button').onclick=()=>{
@@ -184,15 +206,108 @@ window.showCabinetDemo=({main,rail,icon,trend,ring,distribution,node,link})=>{
       return;
     }
     const [head,...rows]=data.map(row=>row.map(v=>v.replaceAll('large.example',site.host)));
-    main.insertAdjacentHTML('beforeend',card('Что проверить в первую очередь',`<p>${esc(tip||about)}</p>${action('Перейти к рекомендациям →','advice')}`));
+    main.insertAdjacentHTML('beforeend',notice('info','Как читать отчёт',tip||'Сравните строки и откройте план улучшений. Заголовки столбцов меняют сортировку.',action('План улучшений','advice','outline')));
     setupTable(head,rows);
   }
 
 
   const services=['Google Analytics 4','Google Search Console','Merchant Center'];
+
+  const pageViews=new Set(['audit','categories','technical','content','factors','geo']);
+  const viewCopy={
+    categories:'Оцените, насколько легко найти страницу в Google. Начните с разделов с самой низкой оценкой.',
+    technical:'Проверьте скорость и доступность страницы. Строки «Исправить» показывают, что мешает посетителям.',
+    content:'Откройте рекомендацию, чтобы увидеть причину проблемы и способ улучшить текст страницы.',
+    factors:'Найдите проверку по коду или названию. Начните с критичных проблем, затем перейдите к важным.',
+    geo:'Сравните долю упоминаний в ответах ИИ. Откройте связанные отчёты, чтобы проверить источники.'
+  };
+  function notice(type,title,body,cta=''){
+    const glyph={info:'ⓘ',error:'!',warning:'⚠',success:'✓'}[type];
+    return `<div class="ux-note ux-${type}"><span aria-hidden="true">${glyph}</span><div><strong>${esc(title)}</strong><div>${esc(body)}</div></div>${cta}</div>`;
+  }
+  function paint(value){
+    const v=String(value??'').trim();
+    const states={'Да':['✓','purple'],'Нет':['−','sky'],'Пройдено':['✓','ok'],'Выполнено':['✓','ok'],
+      'Исправить':['!','red'],'Критичная':['!','red'],'Важная':['⚠','amber'],'Средняя':['•','sky']};
+    if(!Object.hasOwn(states,v))return esc(v||'—');
+    const [mark,color]=states[v];
+    return badge(`<span aria-hidden="true">${mark}</span> ${esc(v)}`,color);
+  }
+  function pagePicker(){
+    const picker=node('label','ux-picker');
+    picker.append(node('span','','Выбрать страницу'));
+    const select=node('select');
+    select.id='demo-page-picker';
+    if(!pageViews.has(section))select.add(new Option('Открыть отчёт по URL…','',true,true));
+    urls.forEach(path=>select.add(new Option(path==='/'?'Главная страница  /':path,path,false,pageViews.has(section)&&path===selected)));
+    picker.append(select);
+    select.onchange=()=>{
+      if(!select.value)return;
+      site.selected=select.value;save();
+      if(pageViews.has(section)){
+        show();
+        main.querySelector('#demo-page-picker').focus({preventScroll:true});
+        main.querySelector('.ux-live').textContent='Открыта страница '+site.host+site.selected;
+      }else go('audit');
+    };
+    return picker;
+  }
+  function toolbar(){
+    const bar=node('div','demo-bar');
+    bar.innerHTML=action(symbol('folder')+' '+host,'projects','ux-host')+badge('Демо','purple');
+    bar.append(pagePicker());
+    bar.insertAdjacentHTML('beforeend',action(symbol('search')+' Поиск','search','lookup')+
+      avatar(esc(state.name[0])));
+    main.prepend(bar);
+    const live=node('div','ux-live');
+    live.setAttribute('role','status');main.prepend(live);
+    const header=main.querySelector('header,.title');
+    if(!header)return;
+    const intro=node('div','ux-intro');
+    if(section==='home'){
+      intro.innerHTML=`<section class="ux-start"><div><h2>С чего начать</h2><p>Выберите страницу вверху или откройте аудит главной. Затем проверьте ошибки и отметьте исправления в плане.</p></div><nav aria-label="Первые шаги">${action('1　Аудит главной','page/'+urls.indexOf('/'),'primary')}${action('2　Проверки','factors','outline')}${action('3　План работ','advice','outline')}</nav></section>`;
+    }else if(section==='audit'){
+      intro.innerHTML=notice('error','Ошибка · нет разметки организации','Добавьте данные о компании в JSON-LD. Поисковику будет проще определить, кто владеет сайтом.',action('Как исправить','advice','outline'))+
+        notice('warning','Предупреждение · LCP 3,8 с','Основной элемент появляется с задержкой. Проверьте размер обложки и время ответа сервера.',action('Проверить скорость','technical','outline'));
+    }else if(section==='google'&&!site.sources.some(Boolean)){
+      intro.innerHTML=notice('warning','Источники пока не подключены','Сначала выберите ресурс Search Console для проверки запросов. Затем подключите GA4 для анализа посещений.');
+    }else if(section==='advice'){
+      intro.innerHTML=done.length===tasks.length?notice('success','Все задачи отмечены','Повторите аудит, чтобы проверить эффект изменений.',action('Открыть аудит','audit','outline')):
+        notice('info','Следующий шаг',tasks.find((_,i)=>!done.includes(i)),action('Как исправить','content','outline'));
+    }else if(section==='pages'){
+      intro.innerHTML=notice('info','Как открыть отчёт','Выберите адрес в списке вверху. Если нужной страницы нет, добавьте её по полному адресу или пути, например /catalog.');
+    }
+    if(intro.childElementCount)header.after(intro);
+    if(pageViews.has(section)||reports[section]||['home','pages','advice','latest','trend'].includes(section)){
+      const scope=pageViews.has(section)?'Страница · '+site.host+selected:'Весь проект · '+site.host;
+      const context=node('div','ux-scope',scope);
+      header.querySelector('h1').before(context);
+    }
+  }
+  function explainForm(f,message,type='error'){
+    const out=f.querySelector('output');
+    out.setAttribute('role',type==='error'?'alert':'status');
+    out.innerHTML=notice(type,type==='error'?'Проверьте ввод':type==='success'?'Готово':'Подсказка',message);
+    const field=f.querySelector('input,textarea,select');
+    if(field&&type==='error'){
+      field.setAttribute('aria-invalid','true');
+      out.id=f.id+'-feedback';
+      field.setAttribute('aria-describedby',out.id);
+      field.focus();
+    }
+  }
+  main.addEventListener('input',e=>{
+    const field=e.target;
+    if(field.form&&field.getAttribute('aria-invalid')==='true'){
+      field.removeAttribute('aria-invalid');field.removeAttribute('aria-describedby');
+      field.form.querySelector('output').replaceChildren();
+    }
+  });
+
+
   function render(){
-    const pagesForm=form('add-url','Анализировать','<label>Страница сайта<input name="url" placeholder="https://'+host+'/catalog" required maxlength="500"></label>');
-    if(reports[section])return report();
+    const pagesForm=form('add-url','Открыть отчёт','<label>URL новой страницы<input name="url" placeholder="https://'+host+'/catalog" required maxlength="500"></label>');
+    if(Object.hasOwn(reports,section))return report();
     switch(section){
       case 'home':dashboard();break;
       case 'new':screen('Добавьте домен. Для него появится отдельный набор демонстрационных страниц и задач.',card('Создание проекта',domainForm()));break;
@@ -213,7 +328,7 @@ window.showCabinetDemo=({main,rail,icon,trend,ring,distribution,node,link})=>{
         const root=main.querySelector(section==='geo'?'#geo':section==='content'?'#advice':'#categories');
         const tabs=main.querySelector('.v-tabs');
         tabs.querySelectorAll('a').forEach(a=>a.hash==='#'+section?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-        screen('Проверяем https://'+site.host+selected+' · откройте детализацию или выберите другую страницу.',action('Выбрать страницу','pages','outline'));
+        screen(viewCopy[section],'');
         main.append(tabs,root);
         const links=section==='geo'?[11,12,73,74,88]:section==='content'?[81,83,84,85,86]:[44,51,60,67];
         main.insertAdjacentHTML('beforeend',card('Связанные отчёты',links.map(id=>action(esc(reports[id][0])+' →',id,'row')).join('')));
@@ -236,8 +351,8 @@ window.showCabinetDemo=({main,rail,icon,trend,ring,distribution,node,link})=>{
       case 'wallet':
         screen('Тестовый баланс без списаний с карты. Тариф Pay-as-you-go.',card('Доступно · '+money(),form('deposit','Пополнить в демо','<label>Сумма, USD<input type="number" min="1" max="1000" name="amount" value="25" required></label>')));
         setupTable(['Дата','Операция','USD'],[...state.payments,['15 дек.','Аудиты','−12.60'],['1 дек.','Пополнение','40.00']]);break;
-      case 'profile':screen('Имя используется в приветствии кабинета.',card('Личные данные',form('name','Сохранить','<label>Имя<input name="display" required maxlength="40" value="'+esc(state.name)+'"></label>')));break;
-      case 'settings':screen('Настройки сохраняются в этом браузере отдельно для каждого проекта.',card('Мониторинг',form('settings','Сохранить','<label>Частота тестовых проверок<select name="period">'+['Ежедневно','Раз в неделю','Вручную'].map((v,i)=>`<option value="${i}" ${site.period===String(i)?'selected':''}>${v}</option>`).join('')+'</select></label>'))+card('Источники данных',action('Настроить интеграции Google →','google')));break;
+      case 'profile':screen('Имя используется в приветствии кабинета.',card('Личные данные',form('name','Сохранить имя','<label>Имя<input name="display" required maxlength="40" value="'+esc(state.name)+'"></label>')));break;
+      case 'settings':screen('Настройки сохраняются в этом браузере отдельно для каждого проекта.',card('Мониторинг',form('settings','Сохранить настройки','<label>Частота тестовых проверок<select name="period">'+['Ежедневно','Раз в неделю','Вручную'].map((v,i)=>`<option value="${i}" ${site.period===String(i)?'selected':''}>${v}</option>`).join('')+'</select></label>'))+card('Источники данных',action('Настроить интеграции Google →','google')));break;
       case 'help':screen('Как работать в демонстрационном кабинете.',card('Быстрый старт',[['Добавьте сайт кнопкой + рядом с проектом','new'],['Выберите URL для анализа','pages'],['Отметьте выполненные рекомендации','advice'],['Изучите подробные отчёты','tools']].map(([v,id])=>action(v+' →',id,'row')).join('')));break;
     }
   }
@@ -266,18 +381,21 @@ window.showCabinetDemo=({main,rail,icon,trend,ring,distribution,node,link})=>{
     navigation();
     main.dataset.screen=section;
     main.classList.toggle('audit',section==='audit');
+    score=seo+2-urls.indexOf(selected)%8;
     render();
-    const bar=node('div','demo-bar');
-    bar.innerHTML=`${action(symbol('folder')+' '+host,'projects')}${badge('Демо','purple')}${action(symbol('search')+' Поиск','search','lookup')}${action('＋ Анализ URL','pages','primary')}`;
-    if(section!=='home')bar.insertAdjacentHTML('beforeend',avatar(esc(state.name[0])));
-    main.prepend(bar);
+    toolbar();
     const search=main.querySelector('#filter-tools');
     if(search){
+      main.querySelector('#matches').setAttribute('role','status');
       search.oninput=()=>{
         const list=main.querySelectorAll('.catalog a');
         let count=0;
         list.forEach(a=>{a.hidden=!a.textContent.toLowerCase().includes(search.value.trim().toLowerCase());if(!a.hidden)count++;});
-        main.querySelector('#matches').textContent=count?'Найдено · '+count:'Ничего не найдено';
+        for(const group of main.querySelectorAll('.ux-group')){
+          group.hidden=!group.querySelector('a:not([hidden])');
+          if(search.value.trim())group.open=true;
+        }
+        main.querySelector('#matches').textContent=count?'Найдено · '+count:'Совпадений нет. Сократите запрос или очистите поле поиска.';
       };
       search.oninput();
       if(section==='search')search.focus();
@@ -305,12 +423,12 @@ window.showCabinetDemo=({main,rail,icon,trend,ring,distribution,node,link})=>{
         const domain=data.get('domain').trim();
         const url=new URL(domain.includes('://')?domain:'https://'+domain);
         if(!/^https?:$/.test(url.protocol)||url.username||url.password||!/^([a-z0-9-]+\.)+[a-z]{2,}$/i.test(url.hostname))throw Error();
-        if(state.sites.some(s=>s.host===url.hostname)){status.textContent='Этот проект уже есть в списке.';return;}
+        if(state.sites.some(s=>s.host===url.hostname)){explainForm(f,'Этот домен уже добавлен. Выберите его в списке проектов под логотипом.');return;}
         state.active=state.sites.push({host:url.hostname})-1;save();go('home');return;
       }
       if(f.id==='add-url'){
         const lines=data.get('url').trim().split(/\s+/);
-        if(lines.length>100)throw Error();
+        if(lines.length>100){explainForm(f,'Добавляйте до 100 адресов за один раз. Разделите список на части.');return;}
         const paths=lines.map(v=>{
           const u=new URL(v.startsWith('/')?v:v.includes('://')?v:'https://'+v,'https://'+site.host);
           if(!/^https?:$/.test(u.protocol)||u.host!==site.host||u.username||u.password||u.search)throw Error();
@@ -324,15 +442,22 @@ window.showCabinetDemo=({main,rail,icon,trend,ring,distribution,node,link})=>{
         status.textContent='Пример для '+site.host+' · '+tasks[value.includes('скор')?2:value.includes('ссыл')?4:1];return;
       }
       if(f.id==='name'){state.name=data.get('display').trim()||'Mahdi';save();go('home');return;}
-      if(f.id==='settings'){site.period=data.get('period');save();status.textContent='Сохранено';return;}
+      if(f.id==='settings'){site.period=data.get('period');save();explainForm(f,'Настройки мониторинга сохранены.','success');return;}
       if(f.id.startsWith('service'))site.sources[+f.id.slice(-1)]=true;
       if(f.id==='deposit'){
         const amount=Number(data.get('amount'));
         state.balance+=amount*100;state.payments.unshift([new Date().toLocaleDateString('ru-RU'),'Демо-пополнение',amount.toFixed(2)]);
       }
       save();show();
-    }catch{status.textContent=f.id==='create'?'Введите корректный домен, например example.com':'Укажите URL текущего домена без параметров или путь с /';}
+    }catch{explainForm(f,f.id==='create'?'Укажите домен, например example.com. Логин и пароль вводить не нужно.':'Укажите адрес сайта '+site.host+' без параметров или путь, например /catalog. Для другого домена переключите проект.');}
   };
-  window.addEventListener('hashchange',show);
+  // Individual offline entries share the same route renderer.
+  const initial=document.body.dataset.demoPage;
+  if(!location.hash&&initial&&names.has(initial))history.replaceState(null,'','#'+initial);
+  window.addEventListener('hashchange',()=>{
+    show();
+    const heading=main.querySelector('h1');
+    heading.tabIndex=-1;heading.focus({preventScroll:true});
+  });
   show();
 };

@@ -83,6 +83,14 @@ with subprocess.Popen([env['PHP_BIN'],'-d','display_errors=stderr','tests/integr
                 if showcase:
                     if key in auth:
                         page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
+                    if key=='analysis-workspace':
+                        picker=page.locator('#workspace-page-picker')
+                        initial=picker.input_value()
+                        assert picker.locator('option').count()>1
+                        picker.select_option(index=1)
+                        assert picker.input_value()==page.locator('#selected-url-id').input_value()
+                        assert picker.locator('option:checked').inner_text()==page.locator('#selected-url').inner_text()
+                        picker.select_option(initial)
                     if key=='create':
                         page.locator('#create-site').evaluate("n=>{n.open=true;n.scrollIntoView()}")
                         focus[key]='#create-site'

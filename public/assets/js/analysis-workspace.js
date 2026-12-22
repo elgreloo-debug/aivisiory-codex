@@ -25,6 +25,29 @@
   for(const p of pages){const b=add(nav,'button',p,'secondary');b.type='button';b.dataset.list=kind;b.dataset.page=String(p);if(p===data.page)b.setAttribute('aria-current','page');}
   if(data.page<data.pages){const b=add(nav,'button',t.more,'secondary');b.type='button';b.dataset.list=kind;b.dataset.page=String(data.page+1);b.dataset.append='1';}
  }
+ // The existing list remains authoritative, including filtering and pagination.
+ const picker=document.createElement('select');
+ const selectedId=byId('selected-url-id'),selectedUrl=byId('selected-url');
+ if(selectedId&&selectedUrl){
+  const label=document.createElement('label');label.className='ux-picker';
+  add(label,'span',({ru:'Выбрать страницу',uk:'Вибрати сторінку'})[c.lang]||'Select page');
+  picker.id='workspace-page-picker';label.append(picker);selectedUrl.before(label);
+  picker.addEventListener('change',()=>{
+   const match=[...byId('url-list').querySelectorAll('.select-url')].find(b=>b.dataset.urlId===picker.value);
+   if(match)match.click();
+  });
+  refreshPicker();
+ }
+ function refreshPicker(){
+  if(!picker.isConnected)return;
+  const entries=new Map();
+  if(Number(selectedId.value)>0)entries.set(selectedId.value,selectedUrl.textContent);
+  for(const b of byId('url-list').querySelectorAll('.select-url'))entries.set(b.dataset.urlId,b.dataset.url);
+  picker.replaceChildren();
+  if(!entries.size||!Number(selectedId.value))picker.add(new Option(entries.size?t.select:t.empty,''));
+  for(const [id,url] of entries)picker.add(new Option(url,id,false,id===selectedId.value));
+  picker.disabled=!entries.size;
+ }
  function renderRows(kind,items,append){
   const list=byId(kind==='urls'?'url-list':'report-list');if(!append)list.replaceChildren();for(const old of list.querySelectorAll('.empty'))old.remove();
   const seen=new Set([...list.querySelectorAll('[data-row]')].map(n=>n.dataset.row));
@@ -33,6 +56,7 @@
    else{add(li,'small',t.date+': '+row.created_at+' · '+t.issues+': '+row.issues);const a=add(li,'a',t.open);a.href=reportUrl(row.id);}
   }
   if(!list.children.length)add(list,'li',t.empty,'empty');
+  if(kind==='urls')refreshPicker();
  }
  async function load(kind,page=1,append=false){
   const state=states[kind];if(state.busy&&append)return;if(state.controller)state.controller.abort();state.controller=new AbortController();state.busy=true;const serial=++state.sequence;
@@ -46,7 +70,8 @@
   const p=event.target.closest('button[data-list]');if(p&&['urls','reports'].includes(p.dataset.list)){load(p.dataset.list,Number(p.dataset.page),p.dataset.append==='1');return;}
   const b=event.target.closest('.select-url');if(b){const googlePage=byId('google-page');
    if(googlePage){googlePage.href=googlePage.dataset.base+'&url_id='+encodeURIComponent(b.dataset.urlId);googlePage.hidden=!b.dataset.url.startsWith('https://'+googlePage.dataset.host+'/');}
-   byId('selected-url-id').value=b.dataset.urlId;byId('selected-url').textContent=b.dataset.url;byId('analyze-save').disabled=false;}
+   byId('selected-url-id').value=b.dataset.urlId;byId('selected-url').textContent=b.dataset.url;byId('analyze-save').disabled=false;
+   refreshPicker();selectedId.dispatchEvent(new Event('change'));}
  });
  const intake=byId('intake-form'),saveUrls=byId('save-urls');
  intake.addEventListener('input',()=>{previewReady=false;saveUrls.disabled=true;});intake.addEventListener('change',()=>{previewReady=false;saveUrls.disabled=true;});

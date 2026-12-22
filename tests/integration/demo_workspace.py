@@ -15,6 +15,18 @@ def exercise(page):
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),key
     for key in nav.locator('a').evaluate_all("links=>links.map(a=>a.hash.slice(1))"):
         visit(key)
+    visit('pages')
+    page.select_option('#demo-page-picker','/catalog')
+    page.wait_for_selector('#gauge')
+    assert page.inner_text('.url').endswith('/catalog')
+    page.click('a[href="#technical"]')
+    page.wait_for_selector('.results')
+    page.select_option('#demo-page-picker','/delivery')
+    assert page.url.endswith('#technical') and '/delivery' in page.inner_text('.ux-scope')
+    page.fill('.results input','no-matching-rows-here')
+    assert page.locator('.ux-empty').is_visible()
+    page.locator('.ux-empty button').press('Enter')
+    assert page.locator('tbody tr').count()>0
     visit('new')
     page.fill('[name=domain]','https://demo.example/catalog')
     page.click('#create button')

@@ -525,3 +525,20 @@ body main :is(td,th,.metric,.v-ring,.tile,.money,progress){font-variant-numeric:
 body nav.client-rail a{font-size:.915rem;line-height:1.42;letter-spacing:0;font-weight:470}
 body nav.client-rail .cr-brand{font-size:1.27rem;font-weight:680;letter-spacing:-.035em}
 body nav.client-rail a[aria-current]{font-weight:610}
+
+/* Consistent focus, feedback and page selection in the signed-in workspace. */
+body :is(main,nav) :is(a,button,summary,input,textarea,select,[tabindex]):focus-visible{
+ outline:3px solid #4830b9;outline-offset:3px;box-shadow:0 0 0 3px white}
+body .client-rail :focus-visible{outline-color:#fff}
+body main :is(a,button,summary):active{filter:brightness(.88)}
+body main .ux-picker{display:flex;align-items:center;gap:10px;min-width:0;font-size:.9rem;font-weight:570;color:#424963}
+body main .ux-picker select{flex:1;min-width:0;width:100%;min-height:44px;padding:8px 12px;border:1px solid #868aa7;border-radius:9px;font:500 1rem/1.4 "Cabinet Inter",system-ui,sans-serif}
+#project-pages .ux-picker{margin-block:14px;flex-wrap:wrap}
+#project-pages .ux-picker select{flex-basis:220px}
+#workflow-message:not(:empty){margin-block:12px;padding:12px 16px;border-radius:10px;border-inline-start:4px solid #406ec4;color:#24417d;background:#edf4ff}
+#workflow-message.error:not(:empty){color:#8f2433;border-inline-start-color:#cc354c;background:#fff1f1}
+body main [aria-invalid=true]{outline:2px solid #b32239;outline-offset:2px}
+@media(max-width:600px){
+ body main .ux-picker{flex-direction:column;gap:4px;align-items:stretch}
+ #project-pages .ux-picker select{flex-basis:auto}
+}

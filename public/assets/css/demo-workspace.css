@@ -107,3 +107,86 @@ body.design-demo main .v-card h2{font-size:1.17rem;line-height:1.38;margin-botto
  .design-demo .tile{padding:12px}
  .design-demo .tile .spark{width:32%}
 }
+
+/* One predictable toolbar and one location for guidance on every screen. */
+.demo-bar{gap:16px}
+.demo-bar .ux-picker{flex:1 1 260px;max-width:540px}
+.demo-bar .ux-picker span{white-space:nowrap}
+.demo-bar .user{gap:10px}
+.demo-bar .user a{align-items:center;justify-content:center;min-width:44px;min-height:44px}
+.demo-bar .user span:not(.sr-only){height:38px;width:38px;font-size:16px}
+body.design-demo .demo-bar a,.design-demo main :is(.outline,.primary,.v-tabs a,.more,.row,button,summary),body.design-demo nav.client-rail a{min-height:44px}
+.design-demo main :is(.outline,.primary,.more,.v-tabs a){display:inline-flex;align-items:center;justify-content:center}
+.demo-bar .ux-host{max-width:16rem}
+.design-demo .demo-bar .lookup{gap:6px}
+.design-demo .ux-scope{font-size:.875rem;color:#565f7d;margin-bottom:4px;font-weight:500;overflow-wrap:anywhere}
+.ux-intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:12px;margin-bottom:16px}
+.ux-start,.ux-note{border-radius:14px;display:flex;gap:16px;align-items:center;padding:16px 20px;min-width:0}
+.ux-start{justify-content:space-between;background:linear-gradient(110deg,#f0ecff,#f7faff);border:1px solid #d8cdfd}
+.ux-start nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex-shrink:0}
+.ux-start h2,.ux-start p{margin:0}
+.ux-start p{font-size:.95rem;color:#454566;max-width:69ch}
+.ux-note{--tone:#2454a1;--panel:#edf5ff;--edge:#c5dafb;border:1px solid var(--edge);background:var(--panel);color:#363e55;font-size:.95rem;line-height:1.5;gap:12px}
+.ux-error{--tone:#a51e39;--panel:#fff3f4;--edge:#f6cbd2}
+.ux-warning{--tone:#874306;--panel:#fff8e8;--edge:#f1d699}
+.ux-success{--tone:#086747;--panel:#e6f9f1;--edge:#b9e7ce}
+.ux-note>span{font:700 1.2rem/1 system-ui;display:grid;place-items:center;align-self:flex-start;flex:none;background:white;border-radius:50%;width:30px;height:30px;color:var(--tone)}
+.ux-note>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.ux-note strong{display:block;color:var(--tone);margin-bottom:4px;font-weight:675}
+body.design-demo main .ux-note .outline,.ux-start .outline{background:#fff;border:1px solid #c2c6df;color:#3f3782;box-shadow:none;white-space:normal;text-align:center}
+.design-demo main>.ux-note,.design-demo main>.v-tabs{margin-bottom:16px}
+.ux-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.design-demo .demo-form output:empty{display:none}
+.design-demo .ux-group summary{font-size:1rem;font-weight:600;color:#32375e;min-height:54px}
+.ux-group summary:before{content:'+';color:#5634cd;font-size:1.2rem}
+.ux-group[open] summary:before{content:'−'}
+.ux-group .catalog{margin-bottom:20px}
+.design-demo .results .sort{white-space:nowrap;font-size:.91rem}
+.design-demo .results td{max-width:26rem}
+.design-demo main .tool-row button:disabled{cursor:not-allowed;background:#eceef6;color:#535976}
+.design-demo main .row,.design-demo main summary{gap:10px}
+.design-demo .v-head{flex-wrap:wrap}
+.design-demo .v-card h2:has(.more,.primary){display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.design-demo .v-card h2 :is(.more,.primary){float:none;margin:0}
+@media(max-width:1350px){
+ .ux-start{flex-wrap:wrap}
+ .ux-start nav{flex-shrink:1}
+ .demo-bar{flex-wrap:wrap;gap:10px}
+ .demo-bar .ux-picker{max-width:none}
+ .demo-bar .ux-picker span{white-space:normal}
+}
+@media(max-width:960px){
+ .ux-note{flex-wrap:wrap}
+ .ux-note>div{flex-basis:calc(100% - 48px)}
+ .demo-bar .ux-picker{order:3;flex-basis:100%}
+ .demo-bar .user{display:flex}
+}
+@media(max-width:700px){
+ .design-demo .demo-bar{display:grid;grid-template-columns:1fr auto auto;gap:6px 10px}
+ .demo-bar .ux-picker{grid-column:1/-1;grid-row:2}
+ .design-demo .demo-bar .lookup{margin-left:0}
+ .design-demo .demo-bar .user{display:none}
+ .demo-bar a.primary{grid-column:1/-1;grid-row:3;margin:4px 0 0;justify-content:center}
+ .ux-start,.ux-note{padding:14px;gap:10px}
+ .ux-start nav,.ux-start nav a{width:100%}
+ .design-demo main .ux-start nav a{justify-content:flex-start}
+ .design-demo .ux-scope{font-size:.83rem}
+ .design-demo .results td .tag{width:fit-content}
+ .design-demo main .v-card h2{overflow-wrap:normal}
+}
+.design-demo main h1[tabindex="-1"]:focus{outline:none;box-shadow:none}
+.design-demo .ux-chart-data summary{color:#4831ac;font-weight:550}
+.design-demo .ux-chart-data summary:before{content:'＋'}
+.design-demo .ux-chart-data[open] summary:before{content:'−'}
+.ux-chart-data table{white-space:normal}
+@media(max-width:600px){
+ .design-demo #trend>svg{width:100%;min-width:0;height:auto;aspect-ratio:620/160}
+ .design-demo #trend>svg text{font-size:20px}
+ .design-demo #trend>svg text[y="154"]{display:none}
+ .design-demo #trend>svg text[y="154"]:nth-last-child(5n+1){display:block}
+ .design-demo .ux-start nav{display:grid;grid-template-columns:1fr 1fr}
+ .design-demo .ux-start nav a{padding:8px 9px;white-space:normal;font-size:.875rem}
+ .design-demo .ux-start nav .primary{grid-column:1/-1}
+ .design-demo .ux-start nav a{justify-content:center}
+ .design-demo .ux-start p{font-size:.925rem}
+}
