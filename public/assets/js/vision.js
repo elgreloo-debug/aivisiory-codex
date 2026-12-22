@@ -22,6 +22,10 @@ const svg=(tag,attrs)=>{
   return el;
 };
 const paths={
+ alert:'M12 3 2 21h20L12 3ZM12 9v5m0 3v.4',
+ compare:'M3 7h18l-4-4m4 14H3l4 4M8 11v2m8-2v2',
+ fall:'M2 6l7 8 4-4 8 10m-6 0h6v-6',
+ check:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM7 12l3 3 7-7',
  home:'M3 10l9-7 9 7v11h-6v-7H9v7H3z',
  folder:'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v10H2zM2 10h20',
  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6',
@@ -267,6 +271,49 @@ if(document.body.classList.contains('design-demo')&&typeof window.showCabinetDem
   window.showCabinetDemo({main,rail,icon,trend,ring,distribution,node,link});
   return;
 }
+// Present the same server totals visually. Only draw a ring for disjoint groups.
+function reportVisuals(){
+  const stats=q('.v-site .metrics,.study-client .v-facts');
+  if(stats){
+    const icons=stats.matches('.signal-stats')?['doc','alert','compare','trend','fall']:
+      stats.matches('.plan-stats')?['doc','search','rank','clock','check']:['folder','rank','alert','clock'];
+    Array.from(stats.children).forEach((card,i)=>{
+      if(!icons[i])return;
+      const mark=node('span','report-mark');
+      mark.append(icon(icons[i]));
+      card.prepend(mark);
+    });
+  }
+  const plot=q('.overview-plot');
+  if(!plot)return;
+  const heading=q('h2',plot);
+  heading.prepend(icon('rank'));
+  const lines=all('.overview-line',plot);
+  if(!lines.length)return;
+  const tip=q('.overview-tip');
+  const focus=q('.study-focus',tip);
+  if(focus){
+    const data=q('b',focus);
+    if(data)data.prepend(icon('search'));
+  }
+  const suggestion=q('p',tip);
+  if(suggestion)suggestion.prepend(icon('star'));
+  const counts=lines.map(line=>Number(q('progress',line).value));
+  const total=counts.reduce((sum,v)=>sum+v,0);
+  if(!q('.v-site .signal-stats,.study-client .v-facts')||lines.length<2||
+      !total||total!==q('progress',plot).max||q('small',plot))return;
+  const colors=lines[0].classList.contains('better')?['#0bb47f','#ee4768','#3982ff','#a6b2cb']:['#7745f6','#16a4cc'];
+  if(lines.length>colors.length)return;
+  const chart=ring(counts,colors,total);
+  chart.setAttribute('aria-hidden','true');
+  q('b',chart).append(node('small','',t('всего','усього','total')));
+  const grid=node('div','report-composition');
+  const legend=node('div','report-legend');
+  legend.append(...lines);
+  grid.append(chart,legend);
+  heading.after(grid);
+}
+reportVisuals();
 const summary=q('.client-dashboard .summary');
 if(summary){
   const rows=all('#recent-reports tbody tr').filter(r=>r.cells.length>=6).map(r=>({
@@ -389,6 +436,9 @@ if(report){
       if(!raw.some(el=>el.textContent.startsWith('P'+i+':'))){
         card.replaceChildren(node('b','',t('Рекомендации','Рекомендації','Recommendations')),node('div','v-num',all('.recommendation',report).length));
       }
+      const mark=node('span','report-mark');
+      mark.append(icon(['alert','alert','clock','star'][i]));
+      q('b',card).prepend(mark);
       cards.append(card);
     });
     const lower=node('div','v-pair v-equal');
@@ -400,7 +450,11 @@ if(report){
       if(!label)continue;
       item.id='v-action-'+i;
       const a=link(label.textContent,'#'+item.id,'v-row');
-      a.prepend(icon('star'));
+      const priority=label.textContent.match(/^P([0-3])\s*[·:–-]\s*/);
+      if(priority){
+        a.textContent=label.textContent.slice(priority[0].length);
+        a.prepend(node('b','v-priority v-p'+priority[1],'P'+priority[1]));
+      }else a.prepend(icon('star'));
       a.onclick=()=>{if(item.tagName==='DETAILS')item.open=true;};
       findings.append(a);
     }

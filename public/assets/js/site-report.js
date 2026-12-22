@@ -15,7 +15,13 @@ if(layoutSwitch){
   table.classList.toggle('cards',cards);
   layoutSwitch.textContent=cards?layoutSwitch.dataset.table:layoutSwitch.dataset.cards;
  };
- setCards(window.matchMedia('(max-width: 720px)').matches);
+ const compact=window.matchMedia('(max-width: 720px)');
+ const adapt=()=>setCards(compact.matches);
+ adapt();
+ compact.addEventListener('change',adapt);
  layoutSwitch.hidden=false;
- layoutSwitch.addEventListener('click',()=>setCards(!table.classList.contains('cards')));
+ layoutSwitch.addEventListener('click',()=>{
+   compact.removeEventListener('change',adapt);
+   setCards(!table.classList.contains('cards'));
+ });
 }

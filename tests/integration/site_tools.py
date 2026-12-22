@@ -66,7 +66,13 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
             assert page.locator('tbody td').all_text_contents()[4:8]==['40','2026-01-01','55','-15']
             assert page.locator('main p b').count()==0
             assert page.locator('#site-table.cards').count()==1
+            page.set_viewport_size(dict(width=1440,height=960))
+            page.wait_for_selector('#site-table:not(.cards)')
+            page.set_viewport_size(dict(width=375,height=812))
+            page.wait_for_selector('#site-table.cards')
             page.locator('.layout-toggle').click()
+            page.set_viewport_size(dict(width=1440,height=960))
+            page.set_viewport_size(dict(width=375,height=812))
             assert page.locator('#site-table.cards').count()==0
             page.locator('.layout-toggle').press('Enter')
             assert page.locator('#site-table.cards').count()==1

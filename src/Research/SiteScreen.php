@@ -69,13 +69,14 @@ final class SiteScreen
 <link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script>
 <script defer src="/aivisiory/assets/js/report-csv.js"></script><script defer src="/aivisiory/assets/js/site-report.js"></script>
 <?php if($id===85):?><script defer src="/aivisiory/assets/js/research.js"></script><?php endif?></head>
-<body><main><header id="report-context"><a class="back" href="<?=$href($base)?>">← AIVisiory</a><b><?=$e($host)?></b>
+<body class="v-site"><main><header id="report-context"><a class="back" href="<?=$href($base)?>">← AIVisiory</a><b><?=$e($host)?></b>
 <a href="<?=$href($base+['research'=>$id,'view'=>'demo'])?>"><?=$t('Открыть пример|Відкрити приклад|Open sample')?></a></header>
 <?=ProjectBar::render($options,$project,$lang,'research',$id,true)?>
+<div class="report-title"><div><h1><?=$e($title)?></h1><p class="page-purpose"><?=$e(Help::about($lang,$id))?></p></div>
 <form class="line" method="get"><input type="hidden" name="project_id" value="<?=$project?>"><input type="hidden" name="lang" value="<?=$lang?>"><input type="hidden" name="view" value="site">
 <label><?=$t('Инструмент|Інструмент|Tool')?> <select name="research"><?php foreach($catalog as $n=>$item):?><option value="<?=$n?>" <?=$id===$n?'selected':''?>><?=$e($item[$lang])?></option><?php endforeach?></select></label>
 <button><?=$t('Открыть|Відкрити|Open')?></button></form>
-<h1><?=$e($title)?></h1><p class="page-purpose"><?=$e(Help::about($lang,$id))?></p>
+</div>
 <?php if($kind&&$versions&&!$failure):
 $related=array_filter(array_keys($catalog),static fn($other)=>$other!==$id&&SiteMetrics::source($other)===$kind);
 ?>
@@ -109,7 +110,7 @@ $related=array_filter(array_keys($catalog),static fn($other)=>$other!==$id&&Site
 <p><?=$t('Загрузите свои данные. Для сравнения нужны две даты при одинаковых условиях.|Завантажте свої дані. Для порівняння потрібні дві дати за однакових умов.|Import your data. Compare two dates under matching conditions.')?></p></section>
 <?php elseif($failure):?><p role="alert"><?=$t('Противоречивые замеры за один день. Проверьте источник.|Суперечливі дані за день. Перевірте джерело.|Conflicting observations on the same day. Review the source.')?></p>
 <?php else:?>
-<p><?=$t('Импорт клиента, без проверки поставщиком|Імпорт клієнта без перевірки постачальником|Client imports, not verified by provider')?> · <?php foreach($versions as $v):?> #<?=$v['id']?> <?=$e($v['label'])?> <?php endforeach?></p>
+<p class="sources-note"><?=$t('Импорт клиента, без проверки поставщиком|Імпорт клієнта без перевірки постачальником|Client imports, not verified by provider')?> · <?php foreach($versions as $v):?> #<?=$v['id']?> <?=$e($v['label'])?> <?php endforeach?></p>
 <?php endif;endif?>
 <?php if($id===85):?>
 <section id="editor"><h2><?=$t('Проверка черновика|Перевірка чернетки|Draft check')?></h2>
@@ -120,7 +121,7 @@ $related=array_filter(array_keys($catalog),static fn($other)=>$other!==$id&&Site
 <output id="feedback" aria-live="polite"></output></section>
 <?php endif?>
 <?php if(!$kind||($versions&&!$failure)):?>
-<div class="metrics"><?php foreach($stats as $label=>$value):?><div><?=$label?><strong><?=$value?></strong></div><?php endforeach?></div>
+<div class="metrics <?=$kind?'signal-stats':'plan-stats'?>"><?php foreach($stats as $label=>$value):?><div><?=$label?><strong><?=$value?></strong></div><?php endforeach?></div>
 <section id="report-results">
 <form method="get" class="line"><?php foreach($base+['research'=>$id,'view'=>'site'] as $key=>$value):?><input type="hidden" name="<?=$key?>" value="<?=$value?>"><?php endforeach?>
 <label><?=$kind?$t('Поиск по отчёту|Пошук у звіті|Search report'):'URL'?> <input name="find" type="search" value="<?=$e($filter)?>"></label>
