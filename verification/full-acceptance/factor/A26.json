@@ -1,14 +1,15 @@
 {
     "object": "factor/A26",
     "reviewer": "Codex · техническая повторная проверка на синтетических данных",
-    "sha": "5b4cea0114c6b335d39ad684b183f08714719dab",
+    "sha": "dea4efcd1a23a989345587e24612f803245500e8",
     "ci": {
-        "sha": "5b4cea0114c6b335d39ad684b183f08714719dab",
+        "sha": "dea4efcd1a23a989345587e24612f803245500e8",
         "status": "PASS",
-        "evidence": "verification/rechecks/5b4cea0114c6b335d39ad684b183f08714719dab.json"
+        "evidence": "verification/rechecks/dea4efcd1a23a989345587e24612f803245500e8.json"
     },
     "sources": {
-        "src/Dashboard/DashboardView.php": "a6f8321b2f69a7b02c2437b34916c009326192565306fca5772b558369154190",
+        "src/Dashboard/DashboardView.php": "e60caeda8d7ac321998ff200741d03b18d8a1d6056b8e30bce5306f30749da15",
+        "src/Dashboard/ProjectRepository.php": "c19ff34272e4d47d5bd7c0c790dee299b75f857fd9a194ad70813f9378fdb7a6",
         "config/data_lifecycle_policy.json": "60bf1c2aac3bf4ada6cb258958fc6200138b645aa8063e0122fb5a7cfda041fc",
         "public/analysis_workspace.php": "2bc88aa7d6d927f2a724f3566342df75b8ac29963e23f296806b9d7c0c1a7e14",
         "src/Research/Menu.php": "3dee8d3d73a42f1b29bd2b298ff4ef3f883dc2cede06e8f14fa5a935f1718e70",
@@ -34,7 +35,6 @@
         "src/Auth.php": "fb1b18498ec94f2a8042a23c5f7376f75f81fea2904a92939a9912db2a4c80c6",
         "src/Crawl/RobotsPolicy.php": "efe72220dac9dd626be1c077cdde1c6ce80ba51fed939d51a01fb2b11fb071a7",
         "src/Crawl/UrlReference.php": "5ffa1eb5968077529cc24cdf096d1c4bce5c670e82aa103f91a53417ccbc1700",
-        "src/Dashboard/ProjectRepository.php": "c010b9ae6c545fbd8cff81e6ac88c69ca6d5ac0b89dfd312d0af3bf683804225",
         "src/DataLifecycle/ReviewPolicy.php": "5992a74aa69c82a2b37e4350dc2584d5db4a21195856b5626fe38e8ca0b0f080",
         "src/Seo/CanonicalFactorCatalog.php": "2d41c5b047f60016e3a5e03b2f11e7baf4a5ab6ebce58ff5ca620f438516438e",
         "src/Seo/DeclarationFactorEvidence.php": "98a11d808577d05f7271ea99e420f541a8b849cdf0da2875b52c1abc58d74fcd",
@@ -112,27 +112,28 @@
         "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json": "3abe12c002bbe257f6b4b71dfb564457e9166cec7c71b0b0569c4c7d78d7b756",
         "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json": "f2b8b82a8141908c81d3804a93fc2545d87a9602a4eebd2cb64f3c765de84ac9",
         "verification/rechecks/2284e34ed0f54d9d95fce1aaf840c81638230283.json": "dc26407234cf9be56ea548bcdd311b903d492ca451035c079a4aca518d7e0719",
-        "verification/rechecks/5b4cea0114c6b335d39ad684b183f08714719dab.json": "cf4df6e11e136dac188034954d7bbde48c1253c23f8e1cb1dffa9577195c5b14"
+        "verification/rechecks/5b4cea0114c6b335d39ad684b183f08714719dab.json": "cf4df6e11e136dac188034954d7bbde48c1253c23f8e1cb1dffa9577195c5b14",
+        "verification/rechecks/dea4efcd1a23a989345587e24612f803245500e8.json": "75ecad3435988b5c04a4df4766e36b2c445ecbd78bc9abc3330624ad8be52daa"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/5b4cea0114c6b335d39ad684b183f08714719dab.json",
+            "evidence": "verification/rechecks/dea4efcd1a23a989345587e24612f803245500e8.json",
             "recheck_group": "verification/p0-20261218/acceptance.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/5b4cea0114c6b335d39ad684b183f08714719dab.json",
+            "evidence": "verification/rechecks/dea4efcd1a23a989345587e24612f803245500e8.json",
             "recheck_group": "verification/p0-20261218/acceptance.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/5b4cea0114c6b335d39ad684b183f08714719dab.json",
+            "evidence": "verification/rechecks/dea4efcd1a23a989345587e24612f803245500e8.json",
             "recheck_group": "verification/p0-20261218/review.json"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/5b4cea0114c6b335d39ad684b183f08714719dab.json",
+            "evidence": "verification/rechecks/dea4efcd1a23a989345587e24612f803245500e8.json",
             "recheck_group": "verification/p0-20261218/review.json"
         }
     }

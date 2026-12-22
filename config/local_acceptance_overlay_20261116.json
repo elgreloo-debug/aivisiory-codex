@@ -58,16 +58,16 @@
       "next_action": "Решение владельца касается только пересмотра. Удаление не разрешено. Не отключать запреты и защиту аудита."
     },
     "imports:native-cli": {
-      "receipt": "verification/import-65220dc4/review.json",
+      "receipt": "verification/import-711264a0/review.json",
       "proof_check": {
         "state": "VERIFIED_SCOPED",
         "full_acceptance": false,
-        "source_hashes": "verification/import-65220dc4/review.json#/general/imports:million-json",
+        "source_hashes": "verification/import-711264a0/review.json#/general/imports:million-json",
         "validation": "php scripts/verify_launch_report.php"
       },
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/import-65220dc4/review.json",
+      "evidence": "verification/import-711264a0/review.json",
       "next_action": "Повторить локальные профили native и canonical при изменении зависимостей. Облачный запуск на новой ревизии отдельно."
     },
     "service:decline_detection:repeat_cancel_retry": {
@@ -225,7 +225,7 @@
     "imports:million-json": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/import-65220dc4/review.json",
+      "evidence": "verification/import-711264a0/review.json",
       "next_action": "Повторить локальные профили native и canonical при изменении зависимостей. Облачный запуск на новой ревизии отдельно."
     },
     "production:local": {
@@ -237,19 +237,19 @@
     "backup:recovery": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/recovery-16db543a/review.json",
+      "evidence": "verification/recovery-dea4efcd/review.json",
       "next_action": "На целевом хостинге проверить реальную маршрутизацию, внешний журнал, ключи, восстановление и фактические RPO/RTO."
     },
     "imports:schemas": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/import-schemas-16db543a/review.json",
+      "evidence": "verification/import-schemas-711264a0/review.json",
       "next_action": "Повторить матрицу при изменении форматов и правил. Реальные выгрузки проверяются отдельно по imports:real-examples."
     },
     "imports:factor-chain": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/import-factors-7537c29a/review.json",
+      "evidence": "verification/import-factors-711264a0/review.json",
       "next_action": "Для новых измерений повторить сверку обычного и большого отчётов. Проверку дополнительных схем вести отдельно."
     }
   },

@@ -1,0 +1,325 @@
+{
+    "target": "dea4efcd1a23a989345587e24612f803245500e8",
+    "affected": {
+        "factor": 12,
+        "service": 0,
+        "gates": 48
+    },
+    "changed_sources": {
+        "public/seo_action_workspace.php": 1,
+        "public/seo_preview.php": 1,
+        "src/Dashboard/DashboardView.php": 3,
+        "src/Dashboard/HistoryReturn.php": 1,
+        "src/Dashboard/ProjectRepository.php": 12,
+        "src/Dashboard/RecentReports.php": 1,
+        "src/Seo/ProjectPlan.php": 1,
+        "src/Seo/ProjectPlanScreen.php": 1,
+        "tests/integration/client_dashboard_browser.py": 1,
+        "tests/integration/project_plan_browser.py": 1
+    },
+    "objects_by_source": {
+        "public/seo_action_workspace.php": [
+            "factor/A01"
+        ],
+        "public/seo_preview.php": [
+            "factor/A01"
+        ],
+        "src/Dashboard/DashboardView.php": [
+            "factor/A08",
+            "factor/A09",
+            "factor/A26"
+        ],
+        "src/Dashboard/HistoryReturn.php": [
+            "factor/A01"
+        ],
+        "src/Dashboard/ProjectRepository.php": [
+            "factor/A01",
+            "factor/A04",
+            "factor/A05",
+            "factor/A06",
+            "factor/A08",
+            "factor/A09",
+            "factor/A10",
+            "factor/A12",
+            "factor/A13",
+            "factor/A26",
+            "factor/A32",
+            "factor/A35"
+        ],
+        "src/Dashboard/RecentReports.php": [
+            "factor/A01"
+        ],
+        "src/Seo/ProjectPlan.php": [
+            "factor/A01"
+        ],
+        "src/Seo/ProjectPlanScreen.php": [
+            "factor/A01"
+        ],
+        "tests/integration/client_dashboard_browser.py": [
+            "factor/A01"
+        ],
+        "tests/integration/project_plan_browser.py": [
+            "factor/A01"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex · техническая повторная проверка на синтетических данных",
+    "jobs": {
+        "verification/address-return-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A10": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A12": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A13": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50976029204,
+                ".github/workflows/dashboard-metrics.yml": 50976034215,
+                ".github/workflows/decline-pdf.yml": 50976038939
+            },
+            "results": {
+                "positive": "Проверен путь от доступного домена к сохранённым отчётам и плану. Последние снимки URL учитываются с равным весом, контрольная оценка 12,5.",
+                "negative": "Отозванный и архивный проекты недоступны. При пустом выборе отчёты первого домена не открываются. Контроль доступа и повторной проверки сохранён.",
+                "integration": "MySQL и браузер на синтетических проектах, навигация по отчётам и приоритетам плана, проверка истории и PDF. Правила расчёта исходного SEO-фактора не менялись."
+            },
+            "sources": []
+        },
+        "verification/address-return-20261218/review.json": {
+            "coverage": {
+                "factor/A10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A12": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50976029204,
+                ".github/workflows/dashboard-metrics.yml": 50976034215,
+                ".github/workflows/decline-pdf.yml": 50976038939
+            },
+            "results": {
+                "positive": "Проверен путь от доступного домена к сохранённым отчётам и плану. Последние снимки URL учитываются с равным весом, контрольная оценка 12,5.",
+                "negative": "Отозванный и архивный проекты недоступны. При пустом выборе отчёты первого домена не открываются. Контроль доступа и повторной проверки сохранён.",
+                "integration": "MySQL и браузер на синтетических проектах, навигация по отчётам и приоритетам плана, проверка истории и PDF. Правила расчёта исходного SEO-фактора не менялись."
+            },
+            "sources": []
+        },
+        "verification/crawl-access-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A06": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A32": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50976029204,
+                ".github/workflows/dashboard-metrics.yml": 50976034215,
+                ".github/workflows/decline-pdf.yml": 50976038939
+            },
+            "results": {
+                "positive": "Проверен путь от доступного домена к сохранённым отчётам и плану. Последние снимки URL учитываются с равным весом, контрольная оценка 12,5.",
+                "negative": "Отозванный и архивный проекты недоступны. При пустом выборе отчёты первого домена не открываются. Контроль доступа и повторной проверки сохранён.",
+                "integration": "MySQL и браузер на синтетических проектах, навигация по отчётам и приоритетам плана, проверка истории и PDF. Правила расчёта исходного SEO-фактора не менялись."
+            },
+            "sources": []
+        },
+        "verification/crawl-access-20261218/review.json": {
+            "coverage": {
+                "factor/A05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A32": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50976029204,
+                ".github/workflows/dashboard-metrics.yml": 50976034215,
+                ".github/workflows/decline-pdf.yml": 50976038939
+            },
+            "results": {
+                "positive": "Проверен путь от доступного домена к сохранённым отчётам и плану. Последние снимки URL учитываются с равным весом, контрольная оценка 12,5.",
+                "negative": "Отозванный и архивный проекты недоступны. При пустом выборе отчёты первого домена не открываются. Контроль доступа и повторной проверки сохранён.",
+                "integration": "MySQL и браузер на синтетических проектах, навигация по отчётам и приоритетам плана, проверка истории и PDF. Правила расчёта исходного SEO-фактора не менялись."
+            },
+            "sources": []
+        },
+        "verification/growth-20261217/acceptance.json": {
+            "coverage": {
+                "factor/A01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50976029204,
+                ".github/workflows/dashboard-metrics.yml": 50976034215,
+                ".github/workflows/decline-pdf.yml": 50976038939
+            },
+            "results": {
+                "positive": "Проверен путь от доступного домена к сохранённым отчётам и плану. Последние снимки URL учитываются с равным весом, контрольная оценка 12,5.",
+                "negative": "Отозванный и архивный проекты недоступны. При пустом выборе отчёты первого домена не открываются. Контроль доступа и повторной проверки сохранён.",
+                "integration": "MySQL и браузер на синтетических проектах, навигация по отчётам и приоритетам плана, проверка истории и PDF. Правила расчёта исходного SEO-фактора не менялись."
+            },
+            "sources": []
+        },
+        "verification/html9-20261217/acceptance.md": {
+            "coverage": {
+                "factor/A01": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50976029204,
+                ".github/workflows/dashboard-metrics.yml": 50976034215,
+                ".github/workflows/decline-pdf.yml": 50976038939
+            },
+            "results": {
+                "positive": "Проверен путь от доступного домена к сохранённым отчётам и плану. Последние снимки URL учитываются с равным весом, контрольная оценка 12,5.",
+                "negative": "Отозванный и архивный проекты недоступны. При пустом выборе отчёты первого домена не открываются. Контроль доступа и повторной проверки сохранён.",
+                "integration": "MySQL и браузер на синтетических проектах, навигация по отчётам и приоритетам плана, проверка истории и PDF. Правила расчёта исходного SEO-фактора не менялись."
+            },
+            "sources": []
+        },
+        "verification/p0-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A08": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A09": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A26": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50976029204,
+                ".github/workflows/dashboard-metrics.yml": 50976034215,
+                ".github/workflows/decline-pdf.yml": 50976038939
+            },
+            "results": {
+                "positive": "Проверен путь от доступного домена к сохранённым отчётам и плану. Последние снимки URL учитываются с равным весом, контрольная оценка 12,5.",
+                "negative": "Отозванный и архивный проекты недоступны. При пустом выборе отчёты первого домена не открываются. Контроль доступа и повторной проверки сохранён.",
+                "integration": "MySQL и браузер на синтетических проектах, навигация по отчётам и приоритетам плана, проверка истории и PDF. Правила расчёта исходного SEO-фактора не менялись."
+            },
+            "sources": []
+        },
+        "verification/p0-20261218/review.json": {
+            "coverage": {
+                "factor/A08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A26": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50976029204,
+                ".github/workflows/dashboard-metrics.yml": 50976034215,
+                ".github/workflows/decline-pdf.yml": 50976038939
+            },
+            "results": {
+                "positive": "Проверен путь от доступного домена к сохранённым отчётам и плану. Последние снимки URL учитываются с равным весом, контрольная оценка 12,5.",
+                "negative": "Отозванный и архивный проекты недоступны. При пустом выборе отчёты первого домена не открываются. Контроль доступа и повторной проверки сохранён.",
+                "integration": "MySQL и браузер на синтетических проектах, навигация по отчётам и приоритетам плана, проверка истории и PDF. Правила расчёта исходного SEO-фактора не менялись."
+            },
+            "sources": []
+        },
+        "verification/robots-return-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A35": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50976029204,
+                ".github/workflows/dashboard-metrics.yml": 50976034215,
+                ".github/workflows/decline-pdf.yml": 50976038939
+            },
+            "results": {
+                "positive": "Проверен путь от доступного домена к сохранённым отчётам и плану. Последние снимки URL учитываются с равным весом, контрольная оценка 12,5.",
+                "negative": "Отозванный и архивный проекты недоступны. При пустом выборе отчёты первого домена не открываются. Контроль доступа и повторной проверки сохранён.",
+                "integration": "MySQL и браузер на синтетических проектах, навигация по отчётам и приоритетам плана, проверка истории и PDF. Правила расчёта исходного SEO-фактора не менялись."
+            },
+            "sources": []
+        },
+        "verification/robots-return-20261218/review.json": {
+            "coverage": {
+                "factor/A04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A35": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50976029204,
+                ".github/workflows/dashboard-metrics.yml": 50976034215,
+                ".github/workflows/decline-pdf.yml": 50976038939
+            },
+            "results": {
+                "positive": "Проверен путь от доступного домена к сохранённым отчётам и плану. Последние снимки URL учитываются с равным весом, контрольная оценка 12,5.",
+                "negative": "Отозванный и архивный проекты недоступны. При пустом выборе отчёты первого домена не открываются. Контроль доступа и повторной проверки сохранён.",
+                "integration": "MySQL и браузер на синтетических проектах, навигация по отчётам и приоритетам плана, проверка истории и PDF. Правила расчёта исходного SEO-фактора не менялись."
+            },
+            "sources": []
+        }
+    }
+}
