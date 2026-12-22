@@ -51,7 +51,7 @@
         "src/ServiceWorkbench/ReportComparison.php": "fe687da3515e61fcbf7af90943ca6a1820245e2a49032c67c4de70b13249dfd6",
         "src/ServiceWorkbench/Analytics.php": "18440b37325fc61b3aca95f85d9db29e29fc85c7e2b42e161f4920b174832108",
         "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
-        "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
+        "src/ServiceWorkbench/Store.php": "59789f85f2a6c35358c700d2a4b4b5b5a1cec5e292ffd71500acbc257c253f1f",
         "src/ServiceWorkbench/MetricContract.php": "40be57afda5b10825249a67bbf9e4a46eff398d3a40ceb420afedcf8d5391c34"
     },
     "current": {
@@ -192,5 +192,38 @@
             "PASS 11 page services, 13 datasets, 192 HTML/PDF views, 72 identity refusals, 77 scope refusals, exact and empty filters, immutable MySQL reports"
         ],
         "scope": "Current comparison display and binding only. Prior local runs preserved."
+    },
+    "store_recheck": {
+        "revision": "ac2aaf8ced0b0e49847f09a124a7913fadd538ae",
+        "ci": {
+            "databaseId": 51007080687,
+            "headSha": "ac2aaf8ced0b0e49847f09a124a7913fadd538ae",
+            "conclusion": "success",
+            "status": "completed",
+            "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/51007080687",
+            "name": "History presentation"
+        },
+        "previous_digest": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
+        "checks": [
+            "tests/dataset_comparison_20261105.php True",
+            "tests/comparison_source_context_20261110.php True",
+            "tests/comparison_calendar_20261122.php True",
+            "tests/report_comparison_v514.php True",
+            "tests/report_comparison_reason_text_v522.php True",
+            "tests/comparison_display_labels_20261115.php True",
+            "tests/decline_comparison_semantics_20261117.php True",
+            "tests/decline_content_comparison_20261115.php True",
+            "tests/integration/dataset_comparison_20261105.php True",
+            "tests/history_matrix.php True"
+        ],
+        "description": "Same ten history tests on a disposable MySQL instance and scoped save and replay tests",
+        "parallel": {
+            "databaseId": 51006994749,
+            "headSha": "ac2aaf8ced0b0e49847f09a124a7913fadd538ae",
+            "conclusion": "success",
+            "status": "completed",
+            "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/51006994749",
+            "name": "Service acceptance matrix"
+        }
     }
 }
