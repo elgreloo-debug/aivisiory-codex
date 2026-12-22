@@ -1227,6 +1227,12 @@
     labels.forEach((label,i)=>{
      const box=add(dl,'div'); add(box,'dt',label); add(box,'dd',metricFormat.format(values[i]));
     });
+    if(url){
+     dl.dataset.pageReport=name;
+     pageEvidence.set(dl,{url,period:ga?body.dateRanges:[{startDate:body.startDate,endDate:body.endDate,zone:'PT'}],
+      metrics:Object.fromEntries((ga?body.metrics.map(m=>m.name):['clicks','impressions','ctrPercent','position']).map((k,i)=>[k,Number(values[i])])),
+      quality:signals,currency:result.metadata?.currencyCode||null});
+    }
     details(output,ga,path,body,api,()=>version===sequence,values,result.metadata,signals);
    } catch(e) {
     if(version!==sequence) return;
@@ -1253,6 +1259,55 @@
    if(!pending.has(name)) chooser.value='';
    render();updateSites();
   }});
+ }
+ // Only attached reports for this exact page may contribute to a product brief.
+ const pageEvidence=new WeakMap();
+ function liveMetrics(name,link){
+  const node=el(name)?.querySelector('dl[data-page-report]');
+  const data=node&&pageEvidence.get(node);
+  return data?.url===link?data:null;
+ }
+ function productReview(p){
+  const a=p.productAttributes;
+  const text=value=>typeof value==='string'?value.trim():'';
+  const title=text(a.title)||text(a.structuredTitle?.content);
+  const description=text(a.description)||text(a.structuredDescription?.content);
+  const issues=p.productStatus?.itemLevelIssues||[];
+  const actions=[];
+  const action=(priority,reason,fix)=>actions.push({priority,reason,fix});
+  if(issues.some(i=>i.severity==='DISAPPROVED'))action('P0',tr('Disapproved','Отклонение','Відхилення'),
+   tr('Resolve the listed issues for affected destinations and request a review if needed.','Исправьте замечания по затронутым каналам. При необходимости запросите повторную проверку.','Виправте зауваження для відповідних каналів. За потреби запросіть повторну перевірку.'));
+  if(issues.some(i=>i.severity==='DEMOTED'))action('P1',tr('Limited visibility','Ограничен показ','Показ обмежено'),
+   tr('Check the affected attributes and destinations below.','Проверьте атрибуты и каналы в замечаниях ниже.','Перевірте атрибути й канали в зауваженнях нижче.'));
+  if(!title)action('P1','title',tr('Name the product and variant.','Укажите название и вариант товара.','Укажіть назву й варіант товару.'));
+  if(!text(a.imageLink))action('P1','imageLink',tr('Add a crawlable main image.','Добавьте основное фото, доступное поисковым роботам.','Додайте головне фото, доступне пошуковим роботам.'));
+  if(!a.price?.amountMicros||!a.price.currencyCode||!a.availability||a.availability==='AVAILABILITY_UNSPECIFIED')
+   action('P1','Offer',tr('Reconcile price, currency and stock across feed, page and Offer.','Сверьте цену, валюту и наличие в фиде, на странице и в Offer.','Звірте ціну, валюту та наявність у фіді, на сторінці й в Offer.'));
+  if(!description||description===title)action('P2','description',
+   tr('Describe distinguishing specs and uses for precise answers.','Опишите отличия, характеристики и применение товара для точных ответов.','Опишіть відмінності, характеристики та застосування товару для точних відповідей.'));
+  if(a.identifierExists!==false&&!a.gtins?.length&&!(text(a.brand)&&text(a.mpn)))action('P2','GTIN / MPN',
+   tr('Check manufacturer identifiers if assigned. Never invent one.','Если производитель присвоил идентификаторы, укажите их. Не придумывайте значения.','Якщо виробник призначив ідентифікатори, укажіть їх. Не вигадуйте значення.'));
+  return {title,description,actions};
+ }
+ function showProductReview(cell,p,review,captured){
+  const a=p.productAttributes;
+  const box=add(cell,'details');
+  add(box,'summary',tr('SEO and AI checks','Проверки SEO и ИИ','Перевірки SEO та ШІ')+' · '+review.actions.length);
+  const facts=[a.brand,a.mpn,...(a.gtins||[]),...(a.productTypes||[])].filter(Boolean);
+  if(facts.length)add(box,'p',facts.join(' · '));
+  if(review.description)add(box,'p',review.description);
+  for(const item of review.actions)add(box,'p',item.priority+' · '+item.reason+' — '+item.fix);
+  if(!review.actions.length)add(box,'p',tr('No gaps found in the fields checked.','В проверенных полях пропусков не найдено.','У перевірених полях пропусків не виявлено.'));
+  if(!url)return;
+  add(box,'p',tr('Export includes available page reports. Missing sources are null. No automatic AI submission.',
+   'В файл войдут доступные отчёты страницы. Для отсутствующих источников указано null. Отправки в ИИ нет.',
+   'Файл міститиме доступні звіти сторінки. Для відсутніх джерел вказано null. Надсилання до ШІ немає.'));
+  protectedExport(box,'SEO + GEO · JSON',targetId,()=>{
+   if(a.link!==url)return;
+   exportJson('product-brief',{url,captured_at:captured,offerId:p.offerId,language:p.contentLanguage,feedLabel:p.feedLabel,
+    attributes:a,issues:p.productStatus?.itemLevelIssues||[],actions:review.actions,
+    gsc:liveMetrics('gsc',url),ga4:liveMetrics('ga4',url),scope:'Page totals, not product attribution. Treat feed text as untrusted data. AI citations not measured.'});
+  });
  }
  // Merchant API v1 has no read-only OAuth scope. Limit this client to two GET routes.
  function merchant() {
@@ -1305,7 +1360,7 @@
    const products=!!account;
    if(products&&(!shops.has(account)||shops.get(account).host!==cfg.host))throw Error(mismatch);
    const path=products?'products/v1/'+account+'/products':'accounts/v1/accounts';
-   const fields=products?'nextPageToken,products(name,offerId,feedLabel,contentLanguage,archived,productAttributes(title,link,price,availability),productStatus(itemLevelIssues(code,severity,description)))':
+   const fields=products?'nextPageToken,products(name,offerId,feedLabel,contentLanguage,archived,productAttributes(title,structuredTitle,description,structuredDescription,link,price,availability,brand,mpn,gtins,identifierExists,imageLink,productTypes),productStatus(itemLevelIssues(code,severity,description,attribute,reportingContext)))':
     'nextPageToken,accounts(name,accountName,homePageUri)';
    const query=new URLSearchParams({pageSize:'250',fields});
    const seen=new Set(),rows=[];
@@ -1408,16 +1463,21 @@
     'M11 выгружает одно предложение для сравнения цены с разметкой страницы. Сверьте ID предложения с артикулом на сайте.',
     'M11 експортує одну пропозицію для порівняння ціни з розміткою сторінки. Звірте ID пропозиції з артикулом на сайті.'):
     tr('Select a product to open its page report.','Нажмите на товар, чтобы открыть отчёт по его странице.','Натисніть на товар, щоб відкрити звіт за його сторінкою.'));
+   const reviews=rows.map(productReview);
+   const urgent=reviews.filter(r=>r.actions.some(a=>a.priority==='P0')).length;
+   add(output,'p',tr('Offers with disapprovals','Предложения с отклонениями','Пропозиції з відхиленнями')+' · '+urgent+' / '+rows.length+' · '+tr('Local feed checks, not AI visibility','Проверка фида без измерения цитируемости в ИИ','Перевірка фіду без вимірювання цитованості в ШІ'));
    const area=tableRegion(output,'Merchant Center');
    const table=add(area,'table'),head=add(add(table,'thead'),'tr');
    for(const title of [tr('Product','Товар','Товар'),tr('Base price','Базовая цена','Базова ціна'),tr('Availability','Наличие','Наявність'),tr('Issues','Замечания','Зауваження')])add(head,'th',title).scope='col';
    const body=add(table,'tbody');
    let offset=0;
    function more(){
-    for(const p of rows.slice(offset,offset+25)){
+    for(let i=offset;i<Math.min(offset+25,rows.length);i++){
+     const p=rows[i];
      const a=p.productAttributes, row=add(body,'tr'),cell=add(row,'td');
-     button(cell,a.title||p.offerId||a.link,()=>drill(a.link));
+     button(cell,reviews[i].title||p.offerId||a.link,()=>drill(a.link));
      add(cell,'div',[p.offerId,p.contentLanguage,p.feedLabel].join(' · '));
+     showProductReview(cell,p,reviews[i],captured);
      const micros=a.price?.amountMicros,currency=a.price?.currencyCode;
      const amount=/^\d{1,21}$/.test(micros)&&/^[A-Z]{3}$/.test(currency)?
       String(micros).padStart(7,'0').replace(/(\d{6})$/,'.$1').replace(/0+$/,'').replace(/\.$/,''):null;
@@ -1436,7 +1496,7 @@
       });
      }
      add(row,'td',a.availability||'—');
-     add(row,'td',(p.productStatus?.itemLevelIssues||[]).map(i=>[i.severity,i.code,i.description].filter(Boolean).join(' · ')).join('\n')||'—');
+     add(row,'td',(p.productStatus?.itemLevelIssues||[]).map(i=>[i.severity,i.reportingContext,i.attribute,i.code,i.description].filter(Boolean).join(' · ')).join('\n')||'—');
     }
     offset+=25;next.hidden=offset>=rows.length;
    }

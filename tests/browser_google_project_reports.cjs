@@ -146,7 +146,7 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  assert.equal(new URL(p.url()).searchParams.get('project_id'),String(fixture.first));
  assert.equal(await p.locator('#heading').innerText(),'one.test');
  assert(await p.locator('#page-insights').isHidden());
- await require('./merchant_reports.cjs')(p,first,second,fixture.first);
+ const combinedBrief=await require('./merchant_reports.cjs')(p,first,second,fixture.first);
  await p.clock.setFixedTime(new Date('2026-07-01T04:00:00Z'));
  for(const lang of ['ru','uk','en']){
   await p.goto(first+'&google=1&lang='+lang);
@@ -227,6 +227,7 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  assert.equal(calls[1].body.dateRanges[0].startDate,'2015-08-14');
  assert.equal(calls[1].body.metrics.length,10);
  assert.equal(await p.locator('#ga4 dd').count(),10);
+ await combinedBrief();
  await p.getByText('seo query',{exact:true}).waitFor();
  await p.getByText('google / organic',{exact:true}).waitFor();
  const range=(Date.parse(calls[0].body.endDate)-Date.parse(calls[0].body.startDate))/86400000;

@@ -5,7 +5,7 @@ module.exports=async function merchantTest(p,first,second,project) {
  const pattern='https://merchantapi.googleapis.com/**';
  const calls=[];
  let denied=false;
- await p.route(pattern,async r=>{
+ const respond=async r=>{
   const request=r.request(),u=new URL(request.url());
   assert.equal(request.method(),'GET');
   assert.equal(request.headers().authorization,'Bearer mock');
@@ -17,14 +17,16 @@ module.exports=async function merchantTest(p,first,second,project) {
     {accounts:[{name:'accounts/8',homePageUri:'https://one.test.evil.test/'}],nextPageToken:'two'};
   }else{
    assert.equal(u.pathname,'/products/v1/accounts/7/products');
+   assert.match(u.searchParams.get('fields'),/structuredDescription.*gtins/);
    const product=(sku,link)=>({name:'accounts/7/products/en~US~'+sku,offerId:sku,feedLabel:'US',contentLanguage:'en',
-    productAttributes:{title:'Sample '+sku,link,price:{amountMicros:'25990000',currencyCode:'USD'},availability:'IN_STOCK'},
-    productStatus:{itemLevelIssues:[{code:'image',description:'<strong>unsafe</strong>'}]}});
+    productAttributes:{title:'Sample '+sku,structuredDescription:{content:'<strong>sample</strong>'},brand:'Demo',mpn:'MPN-A',link,price:{amountMicros:'25990000',currencyCode:'USD'},availability:'IN_STOCK'},
+    productStatus:{itemLevelIssues:[{code:'image',severity:'DISAPPROVED',description:'<strong>unsafe</strong>'}]}});
    json=u.searchParams.has('pageToken')?{products:[product('B','https://one.test/other')]}:
     {products:[product('A','https://one.test/item?x=21'),product('C','https://two.test/other')],nextPageToken:'more'};
   }
   await r.fulfill({status:denied?403:200,json:denied?{}:json,headers:{'Access-Control-Allow-Origin':'*'}});
- });
+ };
+ await p.route(pattern,respond);
  const card=p.locator('#merchant'),select=card.locator('select');
  await p.goto(first.split('project_id=')[0]+'google=1');
  await card.locator('button').first().click();
@@ -53,6 +55,18 @@ module.exports=async function merchantTest(p,first,second,project) {
  await card.getByText('M11 · JSON').waitFor();
  assert.equal(await card.locator('tbody tr').count(),1);
  assert.match(await card.innerText(),/25\.99 USD/);
+ await card.locator('details summary').click();
+ assert.match(await card.innerText(),/P0/);
+ assert.equal(await card.locator('strong').count(),0);
+ const [brief]=await Promise.all([p.waitForEvent('download'),card.getByText('SEO + GEO · JSON').click()]);
+ const content=require('node:fs').readFileSync(await brief.path(),'utf8');
+ assert(!content.includes('mock')&&!content.includes('two.test'));
+ const product=JSON.parse(content);
+ assert.equal(product.url,'https://one.test/item?x=21');
+ assert.equal(product.offerId,'A');
+ assert.equal(product.gsc,null);
+ assert.equal(product.ga4,null);
+ assert.deepEqual(product.actions.map(a=>a.priority),['P0','P1']);
  const [file]=await Promise.all([p.waitForEvent('download'),card.getByText('M11 · JSON').click()]);
  const raw=require('node:fs').readFileSync(await file.path(),'utf8');
  assert(!raw.includes('mock'));
@@ -78,4 +92,23 @@ module.exports=async function merchantTest(p,first,second,project) {
  await card.getByText(/accounts\/7/).waitFor({state:'hidden'});
  await p.unroute(pattern);
  console.log('PASS Merchant consent, paginated shops and products, exact URL, M11 PHP, 403, isolation, disconnect');
+ return async()=>{
+  denied=false;
+  await p.route(pattern,respond);
+  await card.locator('button').first().click();
+  await select.selectOption('accounts/7');
+  await card.locator('details summary').click();
+  const [combined]=await Promise.all([p.waitForEvent('download'),card.getByText('SEO + GEO · JSON').click()]);
+  const data=JSON.parse(require('node:fs').readFileSync(await combined.path(),'utf8'));
+  assert.equal(data.url,'https://one.test/item?x=21');
+  assert.equal(data.ga4.url,data.url);
+  assert.equal(data.gsc.url,data.url);
+  assert.equal(data.ga4.metrics.sessions,51);
+  assert.equal(data.gsc.metrics.clicks,17);
+  assert.equal(data.gsc.metrics.impressions,42);
+  await card.locator('button').filter({hasText:/Disconnect|Отключить/}).click();
+  await card.getByText(/accounts\/7/).waitFor({state:'hidden'});
+  await p.unroute(pattern);
+  console.log('PASS Merchant page brief with GSC and GA4 for the same URL');
+ };
 };

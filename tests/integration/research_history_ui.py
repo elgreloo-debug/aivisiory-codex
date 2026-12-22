@@ -157,13 +157,22 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                             page.locator('#upload-error').wait_for()
                             assert '500 / 501' in page.inner_text('#batch-status')
                             page.click('#upload-error a')
-                            assert page.locator('tbody tr').count()==500
+                            assert page.locator('tbody tr').count()==25
+                            assert page.inner_text('.grid-tools b')=='1–25 / 500'
+                            page.click('.grid-more')
+                            assert page.locator('tbody tr').count()==50
                             page.click('#import summary')
                             page.fill('[name=rows]',json.dumps([dict(row,query='topic-500')]))
                             page.check('[name=append]')
                             with page.expect_navigation():
                                 page.locator('#save button:not([type])').click()
-                            assert page.locator('tbody tr').count()==501
+                            assert page.inner_text('.grid-tools b').endswith(' / 501')
+                            for n in (500,501):
+                                from urllib.parse import urlsplit,parse_qsl,urlencode
+                                link=urlsplit(page.url)
+                                params=dict(parse_qsl(link.query),grid_page=str((n-1)//25+1),grid_blocks='1')
+                                assert page.goto(link._replace(query=urlencode(params)).geturl()).ok
+                                assert page.locator('tbody tr').count()==(25 if n==500 else 1)
                             page.goto(route)
                         if kind==13:
                             page.locator('details:last-child summary').last.click()
