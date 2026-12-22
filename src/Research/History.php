@@ -99,23 +99,26 @@ final class History {
     public function observations(int $kind):array {
         require_once __DIR__.'/ProjectSignals.php';
         if(!isset(Study::TYPES[$kind])&&!isset(ProjectSignals::FIELDS[$kind]))throw new \InvalidArgumentException();
-        return $this->transaction(function()use($kind){
-            $q=$this->query('SELECT id,payload FROM research_history WHERE '.self::SCOPE.' AND kind=? ORDER BY id DESC LIMIT 2',[$kind]);
-            $versions=[];
-            $study=new Study($this->host);
-            while($record=$q->fetch(\PDO::FETCH_ASSOC)){
-                $data=json_decode($record['payload'],true,16,JSON_THROW_ON_ERROR);
-                if(str_starts_with($data['label'],'DEMO · '))break;
-                if(isset(Study::TYPES[$kind])){
-                    $parsed=$study->run($kind,$data['rows']);
-                    if($parsed['rows']==$study->run($kind,$study->examples($kind))['rows'])break;
-                    $rows=$parsed['result'];
-                }else $rows=ProjectSignals::validate($kind,$this->host,$data['rows']);
-                $versions[]=['id'=>(int)$record['id'],'label'=>$data['label'],'rows'=>$rows];
-                if(!empty($data['base']))break;
-            }
-            return $versions;
+        // Keep the membership lock only while taking the scoped snapshot.
+        $records=$this->transaction(function()use($kind){
+            $limit=$kind===109?7:2;
+            return $this->query('SELECT id,payload FROM research_history WHERE '.self::SCOPE.
+                " AND kind=? ORDER BY id DESC LIMIT $limit",[$kind])->fetchAll(\PDO::FETCH_ASSOC);
         });
+        $versions=[];
+        $study=new Study($this->host);
+        foreach($records as $record){
+            $data=json_decode($record['payload'],true,16,JSON_THROW_ON_ERROR);
+            if(str_starts_with($data['label'],'DEMO · '))break;
+            if(isset(Study::TYPES[$kind])){
+                $parsed=$study->run($kind,$data['rows']);
+                if($parsed['rows']==$study->run($kind,$study->examples($kind))['rows'])break;
+                $rows=$parsed['result'];
+            }else $rows=ProjectSignals::validate($kind,$this->host,$data['rows']);
+            $versions[]=['id'=>(int)$record['id'],'label'=>$data['label'],'rows'=>$rows];
+            if(!empty($data['base']))break;
+        }
+        return $versions;
     }
 
     public function saveStudy(int $type,string $label,array $rows,int $append=0):int {

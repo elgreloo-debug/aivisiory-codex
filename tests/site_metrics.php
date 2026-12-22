@@ -71,3 +71,12 @@ $before=$observed[102][0];
 $demand=[['rows'=>[['date'=>'2026-03-02','cpc'=>'0']+$before,$before]]];
 verifyMetric(SiteMetrics::report(55,$demand,'',false,'en','changed')['rows'][0][10]==='Changed','neutral');
 echo "PASS change filters, language, unit boundaries and zero costs\n";
+$geo=$observed[105][0];
+foreach([74,88] as $tool){
+    foreach([['1','negative','complaint'],['0','neutral','gaps'],['1','neutral','evidence']] as [$seen,$tone,$tip]){
+        $row=['mentioned'=>$seen,'tone'=>$tone]+$geo;
+        $result=SiteMetrics::report($tool,[['rows'=>[$row]]]);
+        verifyMetric(str_contains($result['rows'][0][9],$tip),'GEO action');
+    }
+}
+echo "PASS GEO recommendations for negative, missing and supported mentions\n";

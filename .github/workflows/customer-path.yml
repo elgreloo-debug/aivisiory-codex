@@ -41,6 +41,14 @@ jobs:
           AIVISIORY_DB_PASSWORD: local_only_test
         run: |
           set -eu
+          if [[ "$UI_ENGINE" == chromium ]]; then
+            releases=$(mktemp -d)
+            bash scripts/prepare_release.sh "$GITHUB_SHA" "$releases"
+            candidate="$releases/$GITHUB_SHA"
+            (cd "$candidate" && sha256sum -c --quiet SHA256SUMS)
+            if bash scripts/prepare_release.sh "$GITHUB_SHA" "$releases"; then exit 1; fi
+            php "$candidate/scripts/migrate.php" --apply > "$RUNNER_TEMP/staged-migrations.log"
+          fi
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
           if [[ "$UI_ENGINE" == chromium ]]; then php tests/integration/operator_scope.php; fi
           if [[ "$UI_ENGINE" == chromium ]]; then

@@ -128,17 +128,18 @@ final class SiteMetrics
         if($id===91){
             if($r['cost']==0)return 'Проверьте полноту расходов. ROI при нулевых расходах не определён.|Перевірте повноту витрат. ROI за нульових витрат не визначений.|Check for missing costs. ROI is undefined with zero costs.';
             if($bad)return 'Сравните стоимость привлечения и выручку на заказ за те же даты.|Порівняйте вартість залучення й виторг на замовлення за ті самі дати.|Compare acquisition cost and revenue per order for these dates.';
-            if($r['revenue']>=$r['cost'])return 'Сверьте возвраты и себестоимость перед увеличением бюджета.|Звірте повернення й собівартість перед збільшенням бюджету.|Check refunds and cost of goods before raising the budget.';
+            if($r['revenue']<$r['cost'])return 'Проверьте затраты и возвраты до роста бюджета.|Звірте витрати й повернення до збільшення бюджету.|Reconcile costs and refunds before raising spend.';
+            return 'Сверьте возвраты и себестоимость перед увеличением бюджета.|Звірте повернення й собівартість перед збільшенням бюджету.|Check refunds and cost of goods before raising the budget.';
+        }
+        if($id===74||$id===88){
+            if($r['tone']==='negative')return 'Проверьте претензию в источнике и уточните спорный факт на странице.|Перевірте скаргу в джерелі й уточніть спірний факт на сторінці.|Check the complaint against its source and clarify the disputed fact on the page.';
+            if(!$r['mentioned'])return 'Сравните источники ответа с этой страницей. Добавьте недостающие факты и повторите запрос в той же модели.|Порівняйте джерела відповіді зі сторінкою. Додайте відсутні факти й повторіть запит у тій самій моделі.|Compare cited sources with this page. Fill factual gaps and repeat the prompt in the same model.';
+            return 'Сохраните источник и повторите запрос после обновления страницы.|Збережіть джерело й повторіть запит після оновлення сторінки.|Keep the evidence and repeat the prompt after the page update.';
         }
         if($id===73){
             if($r['conflict'])return 'Исправьте расхождение с эталоном и повторите запрос.|Усуньте розбіжність з еталоном і повторіть запит.|Resolve the discrepancy and repeat the prompt.';
             if(!$r['cited'])return 'Проверьте источник ответа и доступность страницы для индексации.|Перевірте джерело й доступність сторінки для індексації.|Check the cited evidence and indexability of your page.';
             return 'Сохраните запрос для повторной проверки цитаты.|Збережіть запит для перевірки цитати.|Keep this prompt to retest the citation.';
-        }
-        if($id===91){
-            return $r['revenue']<$r['cost']
-                ?'Проверьте затраты и возвраты до роста бюджета.|Звірте витрати й повернення до збільшення бюджету.|Reconcile costs and refunds before raising spend.'
-                :'Проверьте маржу и затраты за следующий период.|Перевірте маржу й витрати за наступний період.|Recheck margin and costs next period.';
         }
         if(self::source($id)===10){
             if($r['pages']>1||$r['conflict'])return 'Сопоставьте все URL по запросу и выберите целевую страницу.|Зіставте URL запиту та оберіть цільову сторінку.|Compare the ranking URLs and select a target.';
@@ -150,6 +151,8 @@ final class SiteMetrics
             if(!$r['live'])return 'Свяжитесь с владельцем после сверки целевого URL.|Зверніться до власника після перевірки URL.|Verify the target before contacting the publisher.';
             if($r['signal'])return 'Проверьте связанные домены вручную до любых действий.|Перевірте пов’язані домени вручну.|Check related domains manually before acting.';
         }
+        if(self::source($id)===14&&!$bad&&$r['rank']>10&&$r['rank']<=20)
+            return 'Сравните ответ с первой десяткой и добавьте внутреннюю ссылку с релевантной страницы. Перепроверьте позицию.|Порівняйте відповідь з першою десяткою та додайте внутрішнє посилання. Перевірте позицію знову.|Compare intent with the top ten and add a relevant internal link. Recheck rank.';
         if(self::source($id)===14&&$bad)return 'Сверьте изменения выдачи и страницы между датами.|Зіставте зміни видачі й сторінки між датами.|Compare SERP and page changes between measurements.';
         return self::guide($id)[1];
     }

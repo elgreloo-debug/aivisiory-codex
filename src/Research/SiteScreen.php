@@ -73,6 +73,17 @@ final class SiteScreen
 <label><?=$t('Инструмент|Інструмент|Tool')?> <select name="research"><?php foreach($catalog as $n=>$item):?><option value="<?=$n?>" <?=$id===$n?'selected':''?>><?=$e($item[$lang])?></option><?php endforeach?></select></label>
 <button><?=$t('Открыть|Відкрити|Open')?></button></form>
 <h1><?=$e($title)?></h1>
+<?php if($kind&&$versions&&!$failure):
+$related=array_filter(array_keys($catalog),static fn($other)=>$other!==$id&&SiteMetrics::source($other)===$kind);
+?>
+<nav class="quick" aria-label="<?=$t('В отчёте|У звіті|Report navigation')?>">
+<a href="#report-results"><?=$t('К результатам|До результатів|View results')?> ↓</a>
+<a href="<?=$e($plan)?>"><?=$t('План проекта|План проєкту|Project plan')?></a>
+<?php if($related):?><details><summary><?=$t('Ещё по этим данным|Ще за цими даними|More from this source')?></summary>
+<?php foreach($related as $other):?><a href="<?=$href($base+['research'=>$other,'view'=>'site'])?>"><?=$e($catalog[$other][$lang])?></a><?php endforeach?>
+</details><?php endif?></nav>
+<?php endif?>
+<?php if($id===87):?><p><?=$t('Для прогноза нужны 7 дней подряд по одному URL и рынку. Учитываются последние 7 загрузок. MAE показывает среднюю ошибку в визитах.|Для прогнозу потрібні 7 днів поспіль для однієї URL та ринку. Враховано останні 7 завантажень. MAE показує середню похибку у візитах.|Forecasts need 7 consecutive days for the same URL and market. The last 7 uploads are used. MAE is the mean absolute error in visits.')?></p><?php endif?>
 <?php if(in_array($id,[44,45,46,47,50,57,73],true))SerpPanel::show($project,$host,$lang); ?>
 <?php if($kind):?>
 <?php if($kind<100):?>
@@ -138,10 +149,12 @@ if($risk)foreach($rows as $candidate){
 <p><?=$t('Изменение показателя само по себе не доказывает эффект правки.|Зміна показника сама собою не доводить ефект правки.|A change alone does not establish the effect of an edit.')?></p>
 <p><?=$t('Δ = последнее значение минус предыдущее. Пропуск не равен нулю.|Δ = останнє значення мінус попереднє. Пропуск не дорівнює нулю.|Δ = latest minus previous. Missing values are not zero.')?></p>
 <?=$grid->controls($route,count($rows))?>
-<div class="scroll" tabindex="0" role="region" aria-label="<?=$e($title)?>"><table><thead><tr><?php foreach($labels as $label):?><th scope="col"><?=$e($label)?></th><?php endforeach?></tr></thead>
-<tbody><?php foreach($visible as $row):?><tr><?php foreach($row as $i=>$value):?><td><?=$i===0?($value?$t('Да|Так|Yes'):$t('Нет|Ні|No')):$e($value??'—')?></td><?php endforeach?></tr><?php endforeach?></tbody></table></div>
+<button type="button" class="layout-toggle" hidden aria-controls="site-table" data-cards="<?=$t('Показать карточки|Показати картки|Show cards')?>" data-table="<?=$t('Показать таблицу|Показати таблицю|Show table')?>"></button>
+<div class="scroll" tabindex="0" role="region" aria-label="<?=$e($title)?>"><table id="site-table" role="table"><thead role="rowgroup"><tr role="row"><?php foreach($labels as $label):?><th role="columnheader" scope="col"><?=$e($label)?></th><?php endforeach?></tr></thead>
+<tbody role="rowgroup"><?php foreach($visible as $row):?><tr role="row" class="<?=$row[0]?'flagged':'normal'?>"><?php foreach($row as $i=>$value):?><td role="cell" data-caption="<?=$e($labels[$i])?>"><?=$i===0?($value?$t('Да|Так|Yes'):$t('Нет|Ні|No')):$e($value??'—')?></td><?php endforeach?></tr><?php endforeach?></tbody></table></div>
 <button type="button" id="export-visible"><?=$t('Видимые строки|Видимі рядки|Visible rows')?> · CSV</button>
-<?php else:?><p><?=$t('Нет подходящих измерений. Проверьте фильтры и поля источника.|Немає відповідних даних. Перевірте фільтри й поля джерела.|No matching measurements. Check filters and source fields.')?></p><?php endif?>
+<?php else:?><p><?=$t('Нет подходящих измерений. Проверьте фильтры и поля источника.|Немає відповідних даних. Перевірте фільтри й поля джерела.|No matching measurements. Check filters and source fields.')?></p>
+<?php if($only||$filter!==''||$outcome!==''):?><a href="<?=$href($base+['research'=>$id,'view'=>'site'])?>#report-results"><?=$t('Сбросить фильтры|Скинути фільтри|Reset filters')?></a><?php endif?><?php endif?>
 <?php endif?></section>
 <?php endif?>
 </main></body></html>

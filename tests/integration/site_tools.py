@@ -65,6 +65,11 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
             report(91)
             assert page.locator('tbody td').all_text_contents()[4:8]==['40','2026-01-01','55','-15']
             assert page.locator('main p b').count()==0
+            assert page.locator('#site-table.cards').count()==1
+            page.locator('.layout-toggle').click()
+            assert page.locator('#site-table.cards').count()==0
+            page.locator('.layout-toggle').press('Enter')
+            assert page.locator('#site-table.cards').count()==1
             assert page.locator('tbody td').nth(10).inner_text()=='Ухудшение'
             assert '55 → 40' in page.inner_text('.study-focus')
             report(91,'&outcome=better')
@@ -77,6 +82,14 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
             assert upload(data.replace('USD','EUR')).ok
             report(91)
             assert page.locator('tbody td').nth(7).inner_text()=='—'
+            for day in range(1,8):
+                body=f'date,url,market,visits\n2026-01-{day:02},https://large.example/a,US,{100+day}'
+                assert page.request.post(url+'&study=10&signal=87',form={'csrf':csrf,'label':'US','signals':body}).ok
+            report(87)
+            assert 'MAE 1 · n=6' in page.inner_text('tbody')
+            report(87,'&outcome=worse')
+            page.locator('#report-results a').first.click()
+            assert 'MAE 1 · n=6' in page.inner_text('tbody')
             for kind in (10,11,13,14,19,20):
                 study=url+'&study='+str(kind)
                 assert page.goto(study).ok
