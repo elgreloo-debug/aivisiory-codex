@@ -42,6 +42,20 @@ final class ProjectBar
             if ($key==='research')$extra='&amp;research=44';
             $html.='<a '.($key===$mode?'aria-current="page" ':'').'href="/aivisiory/'.$path.'?project_id='.$active.'&amp;lang='.$lang.$extra.'">'.$text.'</a>';
         }
+        if ($mode==='research' && $service && !in_array($service,[48,49,75,76,77,89,90,92],true)) {
+            $study=match(true) {
+                in_array($service,[44,45,46,47,57,58,59,82],true)=>14,
+                $service>=60&&$service<=70=>13,
+                in_array($service,[72,91],true)=>15,
+                $service===87=>16, $service===80=>19, $service===78||$service===79=>20,
+                in_array($service,[73,74,88],true)=>11,
+                default=>10
+            };
+            $action=match($lang){'ru'=>'Загрузить свои данные','uk'=>'Завантажити власні дані',default=>'Import your data'};
+            require_once __DIR__.'/../Research/Study.php';
+            $section=explode('|',\AIVisiory\Research\Study::TYPES[$study])[['ru'=>0,'uk'=>1,'en'=>2][$lang]];
+            $html.='<a class="own-study" href="/aivisiory/analysis-workspace?project_id='.$active.'&amp;lang='.$lang.'&amp;study='.$study.'#import">'.$action.' · '.$section.'</a>';
+        }
         return $html.'</nav><details><summary>'.$about.'</summary><p>'.$help.'</p></details></section>';
     }
 }

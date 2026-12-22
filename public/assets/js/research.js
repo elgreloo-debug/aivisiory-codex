@@ -94,32 +94,53 @@
   if (draft) {
     const headline = byId('headline');
     const normalize = text => text.normalize('NFC').trim().toLowerCase().replace(/\s+/gu,' ');
-    const phrase = normalize(draft.dataset.keyword);
-    const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-    const exact = new RegExp('(?:^|[^\\p{L}\\p{M}\\p{N}_])'+escaped+'(?![\\p{L}\\p{M}\\p{N}_])','gu');
-    const count = text => (normalize(text).match(exact)||[]).length;
+    const target=document.createElement('input');
+    target.id='draft-keyword';
+    target.maxLength=160;
+    target.value=draft.dataset.keyword;
+    target.autocomplete='off';
+    const label=document.createElement('label');
+    label.append(t('Ваш поисковый запрос','Ваш пошуковий запит','Your target query'),target);
+    headline.closest('label').before(label);
+    const note=document.createElement('p');
+    note.textContent=t('Проверка в этой вкладке. При смене запроса демоплан H2 отключается. Скопируйте текст перед уходом.',
+      'Перевірка в цій вкладці. При зміні запиту демоплан H2 вимикається. Скопіюйте текст перед виходом.',
+      'Checked in this tab. Changing the query disables the demo H2 outline. Copy your draft before leaving.');
+    label.before(note);
     const expected = [...byId('report-results').querySelectorAll('tbody tr')]
       .filter(row=>row.cells[0].textContent==='H2').map(row=>row.cells[1].textContent);
     function check() {
+      const phrase = normalize(target.value);
+      const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+      const exact = new RegExp('(?:^|[^\\p{L}\\p{M}\\p{N}_])'+escaped+'(?![\\p{L}\\p{M}\\p{N}_])','gu');
+      const count = text => phrase && (normalize(text).match(exact)||[]).length;
+      const outline=phrase===normalize(draft.dataset.keyword)?expected:[];
       const words = (draft.value.match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*(?:['’‑-][\p{L}\p{N}\p{M}]+)*/gu)||[]).length;
       const headings = draft.value.split(/\r?\n/).map(normalize).filter(line=>line.startsWith('## ')).map(line=>line.slice(3));
       const unique = new Set(headings);
-      const missing = expected.filter(title=>!unique.has(normalize(title)));
+      const missing = outline.filter(title=>!unique.has(normalize(title)));
       const mentions = count(draft.value);
-      const tips = [words+' '+t('слов','слів','words'), 'H2 × '+headings.length, phrase+' × '+mentions];
-      if(!count(headline.value)) tips.push(t('Проверьте тему H1','Перевірте тему H1','Check H1 relevance'));
+      const tips = [words+' '+t('слов','слів','words'), 'H2 × '+headings.length, phrase?phrase+' × '+mentions:t('Введите запрос','Введіть запит','Enter a query')];
+      if(phrase&&!count(headline.value)) tips.push(t('Проверьте тему H1','Перевірте тему H1','Check H1 relevance'));
       if(!headings.length) tips.push(t('Добавьте подзаголовки','Додайте підзаголовки','Add headings'));
-      if(!mentions) tips.push(t('Раскройте тему запроса','Розкрийте тему запиту','Address the target query'));
-      if(expected.length) tips.push(t('Совпадения H2 с ТЗ','Збіги H2 з ТЗ','Matching brief headings')+' '+(expected.length-missing.length)+'/'+expected.length);
+      if(phrase&&!mentions) tips.push(t('Раскройте тему запроса','Розкрийте тему запиту','Address the target query'));
+      if(outline.length) tips.push(t('Совпадения H2 с ТЗ','Збіги H2 з ТЗ','Matching brief headings')+' '+(outline.length-missing.length)+'/'+outline.length);
       if(missing.length) tips.push(t('Сверьте с планом','Звірте з планом','Check against outline')+' — '+missing.join(', '));
       if(unique.size<headings.length) tips.push(t('Проверьте повторяющиеся H2','Перевірте повтори H2','Review duplicate headings'));
       byId('feedback').textContent = tips.join(' · ');
     }
-    for(const node of [draft,headline]) node.addEventListener('input',check);
+    for(const node of [draft,headline,target]) node.addEventListener('input',check);
     check();
   }
   const question = byId('question');
   if(question) {
+    const notice=document.createElement('p');
+    notice.id='chat-scope';
+    notice.textContent=t('Демо по четырём темам ниже. Ответы берутся из примера. Вопросы не отправляются в ИИ.',
+      'Демо за чотирма темами нижче. Відповіді з прикладу. Запитання не надсилаються до ШІ.',
+      'Four demo topics below. Answers use sample data. Questions are not sent to an AI model.');
+    byId('dialog').before(notice);
+    question.setAttribute('aria-describedby',notice.id);
     const buttons = [...document.querySelectorAll('[data-answer]')];
     // This offline demo knows one query, one competitor position and project links.
     // Refuse unsupported scope instead of extracting an unrelated number from a sentence.

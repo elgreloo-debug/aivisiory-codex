@@ -104,6 +104,12 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                     response=page.goto(route)
                     assert response.ok,(kind,response.status,page.inner_text('body')[:120])
                     assert page.locator('#results tbody tr').count()>=1
+                    if kind==11:
+                        assert page.locator('.study-focus').count()==1
+                        page.click('.study-focus a')
+                        assert 'focus=review' in page.url and page.locator('tbody tr').count()==1
+                        page.click('.study-focus a')
+                        assert 'focus=review' not in page.url and page.locator('tbody tr').count()==2
                     if kind==21:
                         page.select_option('#location','1')
                         assert 'Manchester' in page.inner_text('tbody tr:visible')
@@ -190,6 +196,14 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                         page.locator('#import').evaluate('(d)=>d.open=true')
                         issues=page.evaluate("async()=> (await axe.run()).violations.map(v=>v.id)")
                         assert not issues,(lang,kind,issues)
+                page.goto(f'{base}/aivisiory/analysis-workspace?project_id={p}&lang={lang}&research=85')
+                page.fill('#draft-keyword','C++')
+                page.fill('#draft','C++ c++ C++17')
+                assert 'c++ × 2' in page.inner_text('#feedback')
+                page.fill('#draft-keyword','')
+                assert '× 3' not in page.inner_text('#feedback')
+                page.click('.own-study')
+                assert 'study=10' in page.url and page.locator('#import[open]').count()==1
             assert not errors,errors
             print('PASS history UI')
             browser.close()

@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-use AIVisiory\Research\{Study,StudySources};
+use AIVisiory\Research\{Study,StudySources,StudyFocus};
 use AIVisiory\Security\Security;
 
 $type=$integer('study');
@@ -71,11 +71,15 @@ require_once __DIR__.'/../Ui/ProjectBar.php';
 $pick=\AIVisiory\Ui\ProjectBar::options($db,$id['tenant_id'],$id['user_id']);
 $bar=\AIVisiory\Ui\ProjectBar::render($pick,$project,$lang,'study',$type);
 $tools='';
-$shown=$results;
+require_once __DIR__.'/StudyFocus.php';
+[$priority,$focusTip]=StudyFocus::select($type,$results);
+$focus=($_GET['focus']??'')==='review'&&$priority;
+$shown=$focus?$priority:$results;
+$gridBase=['project_id'=>$project,'lang'=>$lang,'study'=>$type]+($version?['version'=>$version]:[]);
 if($results){
     $titles=array_map(static fn($k)=>isset($labels[$k])?$tr($labels[$k]):$k,array_keys($results[0]));
-    [$shown,$tools]=\AIVisiory\Ui\Grid::computed($db,$_GET,$lang,$titles,$results,
-        ['project_id'=>$project,'lang'=>$lang,'study'=>$type]+($version?['version'=>$version]:[]));
+    [$shown,$tools]=\AIVisiory\Ui\Grid::computed($db,$_GET,$lang,$titles,$shown,
+        $gridBase+($focus?['focus'=>'review']:[]));
     $shown=array_values($shown);
 }
 $name=$selected['label']??'DEMO';
@@ -145,11 +149,18 @@ echo \AIVisiory\Navigation\ClientRail::html('study',$lang,$project,$active['host
 <p role="status"><?=$tr('GA4 · данные ограничены. PARTIAL — часть строк, THRESHOLDED — пороги, SAMPLED — выборка, GROUPED — объединение строк. Не используйте их как полный итог.|GA4 · дані обмежено. PARTIAL — частина рядків, THRESHOLDED — пороги, SAMPLED — вибірка, GROUPED — об’єднання рядків. Не вважайте їх повним підсумком.|GA4 data limitations. PARTIAL — missing rows, THRESHOLDED — privacy thresholds, SAMPLED — sampling, GROUPED — grouped rows. Do not treat these as complete totals.')?></p>
 <?php endif?>
 <?php if($version):?><p>#<?=$version?> · <?=$tr('Дубли исключены|Дублі вилучено|Duplicates removed')?> <?=$selected['duplicates']?></p><?php endif?>
+<?php if($priority):?>
+<div class="study-focus">
+<strong><?=$selected?'':'DEMO · '?><?=$tr('Проверить в первую очередь|Перевірити насамперед|Check first')?> · <?=count($priority)?> / <?=count($results)?></strong>
+<p><?=$tr($focusTip)?></p>
+<a href="?<?=$e(http_build_query($gridBase+($focus?[]:['focus'=>'review'])))?>#results"><?=$focus?$tr('Все строки|Усі рядки|All rows'):$tr('Только для проверки|Лише для перевірки|Only flagged rows')?></a>
+</div>
+<?php endif?>
 <?=$tools?><?php if($type===21):?><label><?=$tr('Филиал|Філія|Branch')?> <select id="location"><?php foreach($shown as $i=>$item):?><option value="<?=$i?>"><?=$e($item['branch'].' · '.$item['location'])?></option><?php endforeach?></select></label><?php endif?>
 <div class="table-actions">
 <details class="study-columns" hidden><summary><?=$tr('Столбцы|Стовпці|Columns')?></summary>
 <div><button type="button" id="all-columns"><?=$tr('Показать все|Показати всі|Show all')?></button></div></details><button type="button" id="csv"><?=$tr('Скачать|Завантажити|Download')?> CSV</button>
-<label><?=$tr('Поиск в отчёте|Пошук у звіті|Search report')?> <input type="search" id="filter"></label> <output id="count" aria-live="polite"></output></div>
+<label><?=$tr('Поиск на странице|Пошук на сторінці|Search this page')?> <input type="search" id="filter"></label> <output id="count" aria-live="polite"></output></div>
 <div id="study-grid" role="region" tabindex="0" aria-label="<?=$title?>">
 <table><caption><?=$title?></caption><thead><tr><?php foreach(array_keys($results[0]) as $k):?><th scope="col" data-key="<?=$e($k)?>"><?=$e(isset($labels[$k])?$tr($labels[$k]):$k)?></th><?php endforeach?></tr></thead>
 <tbody><?php foreach($shown as $r):?><tr><?php foreach($r as $v):?><td><?=$v===null?'—':(is_bool($v)?($v?$tr('Да|Так|Yes'):$tr('Нет|Ні|No')):$e($v))?></td><?php endforeach?></tr><?php endforeach?></tbody></table></div>

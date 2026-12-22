@@ -21,3 +21,7 @@
 .start-features p{color:#46486a;line-height:1.6}
 .client-dashboard .start-features .panel{margin:0}
 .project-grade small{display:inline}
+.study-focus{background:#f4f2ff;color:#24234a;border-inline-start:4px solid #6244ca;padding:1rem;border-radius:10px;margin:1rem 0}
+.study-focus p{margin:.45rem 0;line-height:1.5}
+.study-focus a,.project-bar nav .own-study{display:inline-flex;align-items:center;min-height:44px;color:#45299e;text-decoration:underline;text-underline-offset:.18em;font-weight:600}
+#feedback{display:block;overflow-wrap:anywhere;line-height:1.7}

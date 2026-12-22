@@ -1,4 +1,9 @@
 'use strict';
+if(location.hash==='#import'){
+  const entry=document.getElementById('import');
+  entry.open=true;
+  entry.querySelector('summary').focus();
+}
 const filter=document.querySelector('#filter');
 const entries=Array.from(document.querySelectorAll('tbody tr'),tr=>[tr,Array.from(tr.cells,c=>c.textContent.toLowerCase())]);
 filter?.addEventListener('input',()=>{
