@@ -44,3 +44,26 @@ foreach (['','site:example.org','one OR two','"exact"'] as $bad) {
     catch (InvalidArgumentException) {}
 }
 echo "PASS SERP attribution, localization, indirect domains, query and cost guards\n";
+$copy=$receipt;
+$ref=&$copy['tasks'][0]['result'][0]['items'][2]['references'][0];
+$ref['source']='demo.example';
+foreach(['https://demo.example.org/','https://user@demo.example/','https://demo.example@other.example/','ftp://demo.example/','https://google.com/url?q=demo.example'] as $foreign){
+    $ref['url']=$foreign;
+    checkSerp(!$parse($copy)['report']['domain_cited']);
+}
+$ref['url']='https://DEMO.example/shop?ref=private';
+$current=['at'=>$row['at']]+$parse($copy)['report'];
+checkSerp($current['domain_cited']&&!str_contains(json_encode($current),'private'));
+$older=['position'=>1,'at'=>'2026-12-18 03:00:00']+$current;
+$render=static function(array $list):string{
+    ob_start();
+    SerpPanel::panel($list,'demo.example','en');
+    return ob_get_clean();
+};
+$html=$render([$current,['keyword'=>'other']+$older,$older]);
+checkSerp(str_contains($html,'Dropped 1')&&str_contains($html,'Project domain cited'));
+foreach([['position'=>null],['suggestion'=>'spell'],['at'=>$current['at']]] as $missing){
+    checkSerp(!str_contains($render([$current,$missing+$older]),'rank-change'));
+}
+checkSerp(!str_contains($render([$current,['at'=>'2026-12-19 03:00:00','position'=>null]+$older,$older]),'rank-change'));
+echo "PASS observed ranking changes and exact-host AI Overview references\n";

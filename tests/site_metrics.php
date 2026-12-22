@@ -60,3 +60,14 @@ foreach(range(44,92) as $id){
     if($id===73)verifyMetric($row[4]===1&&$row[7]==1,'citation');
 }
 echo "PASS 46 measurement tools, nine input schemas, invalid hosts, conflicts, comparison and forecast\n";
+$today=['date'=>'2026-03-02','cost'=>'0']+$observed[108][0];
+$profit=[['rows'=>[$today]],['rows'=>$observed[108]]];
+$up=SiteMetrics::report(91,$profit,'',false,'en','better');
+verifyMetric($up['improved']===1&&$up['rows'][0][10]==='Improved'&&str_contains($up['rows'][0][9],'undefined'),'ROI zero');
+verifyMetric(!SiteMetrics::report(91,$profit,'',false,'ru','worse')['rows'],'filter outcome');
+$profit[0]['rows'][0]['currency']='GBP';
+verifyMetric(SiteMetrics::report(91,$profit,'',false,'uk','baseline')['measured']===0,'cross-currency');
+$before=$observed[102][0];
+$demand=[['rows'=>[['date'=>'2026-03-02','cpc'=>'0']+$before,$before]]];
+verifyMetric(SiteMetrics::report(55,$demand,'',false,'en','changed')['rows'][0][10]==='Changed','neutral');
+echo "PASS change filters, language, unit boundaries and zero costs\n";

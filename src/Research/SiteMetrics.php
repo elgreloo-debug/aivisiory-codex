@@ -125,6 +125,11 @@ final class SiteMetrics
 
     private static function advice(int $id,array $r,bool $bad):string
     {
+        if($id===91){
+            if($r['cost']==0)return 'Проверьте полноту расходов. ROI при нулевых расходах не определён.|Перевірте повноту витрат. ROI за нульових витрат не визначений.|Check for missing costs. ROI is undefined with zero costs.';
+            if($bad)return 'Сравните стоимость привлечения и выручку на заказ за те же даты.|Порівняйте вартість залучення й виторг на замовлення за ті самі дати.|Compare acquisition cost and revenue per order for these dates.';
+            if($r['revenue']>=$r['cost'])return 'Сверьте возвраты и себестоимость перед увеличением бюджета.|Звірте повернення й собівартість перед збільшенням бюджету.|Check refunds and cost of goods before raising the budget.';
+        }
         if($id===73){
             if($r['conflict'])return 'Исправьте расхождение с эталоном и повторите запрос.|Усуньте розбіжність з еталоном і повторіть запит.|Resolve the discrepancy and repeat the prompt.';
             if(!$r['cited'])return 'Проверьте источник ответа и доступность страницы для индексации.|Перевірте джерело й доступність сторінки для індексації.|Check the cited evidence and indexability of your page.';
@@ -149,8 +154,21 @@ final class SiteMetrics
         return self::guide($id)[1];
     }
 
-    public static function report(int $id,array $versions,string $filter='',bool $onlyFlags=false,string $lang='en'):array
+    public static function outcomes(int $risk):array
     {
+        return [''=>'Все результаты|Усі результати|All results',
+            'baseline'=>'Нет предыдущего значения|Немає попереднього значення|No previous value',
+            'same'=>'Без изменений|Без змін|Unchanged']+($risk?[
+            'better'=>'Улучшение|Покращення|Improved',
+            'worse'=>'Ухудшение|Погіршення|Worse'
+        ]:['changed'=>'Изменение|Зміна|Changed']);
+    }
+
+    public static function report(int $id,array $versions,string $filter='',bool $onlyFlags=false,string $lang='en',string $outcome=''):array
+    {
+        $risk=self::guide($id)[2];
+        $labels=self::outcomes($risk);
+        if(!isset($labels[$outcome]))throw new \InvalidArgumentException('OUTCOME');
         $series=[];$skipped=0;
         foreach($versions as $index=>$version){
             foreach($version['rows'] as $raw){
@@ -169,7 +187,6 @@ final class SiteMetrics
             }
         }
         $rows=[];$improved=$worse=$flags=$measured=0;
-        $risk=self::guide($id)[2];
         foreach($series as $points){
             krsort($points,SORT_STRING);
             $days=array_values($points);
@@ -211,7 +228,15 @@ final class SiteMetrics
             if($id===84)$p['note']='H1 · '.$r['query'].' / H2 · '.$r['related'].' / '.$r['language'].' · '.$r['target'];
             if($id===91&&$r['cost']>0)$p['note'].=' · ROI '.round(100*$p['value']/$r['cost'],2).'%';
 
-            $bad=$risk&&$delta!==null&&$delta*$risk>0;
+            $status=match(true){
+                !$prior=>'baseline',
+                $delta==0=>'same',
+                !$risk=>'changed',
+                $delta*$risk>0=>'worse',
+                default=>'better'
+            };
+            if($outcome!==''&&$status!==$outcome)continue;
+            $bad=$status==='worse';
             $flag=$p['flag']||$bad;
             if($id===46)$flag=$bad;
             if($onlyFlags&&!$flag)continue;
@@ -221,7 +246,8 @@ final class SiteMetrics
                 if($bad)$worse++;elseif($delta*$risk<0)$improved++;
             }
             $tip=explode('|',self::advice($id,$r,$bad))[['ru'=>0,'uk'=>1,'en'=>2][$lang]];
-            $rows[]=[(int)$flag,$needle,$p['url'],$p['date'],$p['value'],$prior['date']??null,$prior['value']??null,$delta,$p['note'],$tip];
+            $result=explode('|',$labels[$status])[['ru'=>0,'uk'=>1,'en'=>2][$lang]];
+            $rows[]=[(int)$flag,$needle,$p['url'],$p['date'],$p['value'],$prior['date']??null,$prior['value']??null,$delta,$p['note'],$tip,$result];
         }
         return compact('rows','flags','measured','improved','worse','skipped');
     }

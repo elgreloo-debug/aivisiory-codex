@@ -37,8 +37,12 @@ final class SiteScreen
         $failure=false;
         if($kind){
             [$metric,,$risk]=SiteMetrics::guide($id);
-            $labels=[$t('Проверить|Перевірити|Review'),$t('Объект|Об’єкт|Item'),'URL',$t('Дата|Дата|Date'),$t($metric),$t('Прошлая дата|Минула дата|Previous date'),$t('Было|Було|Previous'),'Δ',$t('Основание|Підстава|Evidence'),$t('Следующий шаг|Наступний крок|Next action')];
-            try{$report=SiteMetrics::report($id,$versions,$filter,$only,$lang);}
+            $outcomes=SiteMetrics::outcomes($risk);
+            $outcome=$params['outcome']??'';
+            if(!is_string($outcome)||!isset($outcomes[$outcome]))throw new \InvalidArgumentException();
+            $route['outcome']=$outcome;
+            $labels=[$t('Проверить|Перевірити|Review'),$t('Объект|Об’єкт|Item'),'URL',$t('Дата|Дата|Date'),$t($metric),$t('Прошлая дата|Минула дата|Previous date'),$t('Было|Було|Previous'),'Δ',$t('Основание|Підстава|Evidence'),$t('Следующий шаг|Наступний крок|Next action'),$t('Результат|Результат|Outcome')];
+            try{$report=SiteMetrics::report($id,$versions,$filter,$only,$lang,$outcome);}
             catch(\InvalidArgumentException){$failure=true;}
             $rows=$report['rows']??[];
             $columns=[];
@@ -106,7 +110,11 @@ final class SiteScreen
 <section id="report-results">
 <form method="get" class="line"><?php foreach($base+['research'=>$id,'view'=>'site'] as $key=>$value):?><input type="hidden" name="<?=$key?>" value="<?=$value?>"><?php endforeach?>
 <label><?=$kind?$t('Поиск по отчёту|Пошук у звіті|Search report'):'URL'?> <input name="find" type="search" value="<?=$e($filter)?>"></label>
-<?php if($kind):?><label><input type="checkbox" name="review" value="1" <?=$only?'checked':''?>> <?=$t('Только для проверки|Лише для перевірки|Flagged only')?></label>
+<?php if($kind):?>
+<label><?=$t('Динамика|Динаміка|Change')?> <select name="outcome">
+<?php foreach($outcomes as $key=>$label):?><option value="<?=$key?>" <?=$key===$outcome?'selected':''?>><?=$t($label)?></option><?php endforeach?>
+</select></label>
+<label><input type="checkbox" name="review" value="1" <?=$only?'checked':''?>> <?=$t('Только для проверки|Лише для перевірки|Flagged only')?></label>
 <?php else:?><label><?=$t('Вопрос по проекту|Запитання про проєкт|Project question')?> <select name="answer">
 <?php foreach(['open'=>'Что исправить?|Що виправити?|What needs fixing?','late'=>'Что просрочено?|Що прострочено?|What is overdue?','fixed'=>'Что исправлено повторной проверкой?|Що підтверджено перевіркою?|What fixes were verified?','IN_PROGRESS'=>'Что в работе?|Що в роботі?|What is in progress?'] as $key=>$name):?>
 <option value="<?=$key?>" <?=$key===$choice?'selected':''?>><?=$t($name)?></option><?php endforeach?></select></label><?php endif?>
@@ -122,8 +130,12 @@ final class SiteScreen
 <?php else:?>
 <?php if($report['skipped']):?><p><?=$t('Без измерения или вне охвата|Без вимірювання або поза охопленням|Missing measurement or outside scope')?> · <?=$report['skipped']?></p><?php endif?>
 <?php if($rows):?>
-<?php $first=$rows[array_search(1,array_column($rows,0),true)?:0];?>
-<div class="study-focus"><strong><?=$e($first[1])?> · <?=$e($first[2])?></strong><p><?=$t($metric)?> · <?=$e($first[4])?> · <?=$e($first[3])?></p><?=$e($first[9])?></div>
+<?php $first=$rows[array_search(1,array_column($rows,0),true)?:0];
+if($risk)foreach($rows as $candidate){
+    if($candidate[7]*$risk>max(0,$first[7]*$risk)&&($id!==91||$first[1]===$candidate[1]))$first=$candidate;
+}?>
+<div class="study-focus"><strong><?=$e($first[1])?> · <?=$e($first[2])?></strong><p><?=$t($metric)?> · <?php if($first[6]!==null):?><?=$e($first[6])?> → <?php endif?><?=$e($first[4])?> · <?=$e($first[3])?> · <?=$e($first[10])?></p><?=$e($first[9])?></div>
+<p><?=$t('Изменение показателя само по себе не доказывает эффект правки.|Зміна показника сама собою не доводить ефект правки.|A change alone does not establish the effect of an edit.')?></p>
 <p><?=$t('Δ = последнее значение минус предыдущее. Пропуск не равен нулю.|Δ = останнє значення мінус попереднє. Пропуск не дорівнює нулю.|Δ = latest minus previous. Missing values are not zero.')?></p>
 <?=$grid->controls($route,count($rows))?>
 <div class="scroll" tabindex="0" role="region" aria-label="<?=$e($title)?>"><table><thead><tr><?php foreach($labels as $label):?><th scope="col"><?=$e($label)?></th><?php endforeach?></tr></thead>

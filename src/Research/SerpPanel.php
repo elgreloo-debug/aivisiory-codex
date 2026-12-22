@@ -19,6 +19,19 @@ final class SerpPanel
         self::panel($rows,$host,$lang);
     }
 
+    // Rows are ordered newest first. Never jump over an unconfirmed result.
+    private static function previous(array $rows,int $index):?array
+    {
+        $current=$rows[$index];
+        if(!isset($current['position'])||$current['suggestion']!=='')return null;
+        foreach(array_slice($rows,$index+1) as $prior){
+            if($prior['keyword']!==$current['keyword'])continue;
+            if($prior['at']>=$current['at']||$prior['suggestion']!==''||!isset($prior['position']))return null;
+            return $prior;
+        }
+        return null;
+    }
+
     public static function panel(array $rows,string $host,string $lang):void
     {
         $t=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk'=>$uk,default=>$en};
@@ -34,6 +47,18 @@ final class SerpPanel
 <p><?=$t('Google предложил вариант','Google запропонував варіант','Google suggested')?> «<?=$e($r['suggestion'])?>».</p>
 <?php endif; ?>
 <p><?=$t('Позиция домена','Позиція домену','Domain rank')?> · <strong><?=isset($r["position"])?(int)$r["position"]:$t('не подтверждена','не підтверджено','unconfirmed')?></strong></p>
+<?php if($prior=self::previous($rows,$index)):
+$gain=$prior['position']-$r['position']; ?>
+<p class="rank-change"><?=$e($prior['at'])?> UTC · #<?=(int)$prior['position']?> → #<?=(int)$r['position']?> ·
+<?=$gain>0?$t('Рост','Зростання','Improved'):($gain<0?$t('Падение','Падіння','Dropped'):$t('Без изменений','Без змін','Unchanged'))?> <?=abs($gain)?></p>
+<?php if($gain<0):?><p><?=$t('Сверьте клики и показы по этому запросу в GSC. Проверьте, какая страница отвечает на запрос у лидера.',
+'Звірте кліки й покази за цим запитом у GSC. Перевірте сторінку лідера.',
+'Compare query clicks and impressions in GSC and inspect the leading result.')?></p><?php endif;endif?>
+<?php if(in_array('ai_overview',$r['features']??[],true)):?>
+<p>AI Overview · <?=($r['domain_cited']??false)===true
+?$t('Есть ссылка на домен проекта','Є посилання на домен проєкту','Project domain cited')
+:$t('Ссылка на домен не подтверждена','Посилання на домен не підтверджено','Domain citation unconfirmed')?></p>
+<?php endif?>
 <h3><?=$t('Органические результаты','Органічні результати','Organic results')?> · <?=count($r['organic'])?></h3>
 <ol>
 <?php foreach ($r['organic'] as [$rank,$domain,$title,$indirect]): ?>

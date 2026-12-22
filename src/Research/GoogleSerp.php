@@ -40,6 +40,7 @@ final class GoogleSerp
         if (!$time || $time->format('Y-m-d H:i:s P')!==$r['datetime']) throw new \UnexpectedValueException('INVALID_DATE');
         $rows=$questions=$related=$sources=$features=[];
         $position=null;
+        $domainCited=false;
         $suggestion=$r['spell']['keyword']??'';
         foreach ($r['items'] as $item) {
             $type=$item['type'];
@@ -56,7 +57,7 @@ final class GoogleSerp
                     $domain=strtolower((string)parse_url($crumb,PHP_URL_HOST));
                 }
                 if (!filter_var($domain,FILTER_VALIDATE_DOMAIN,FILTER_FLAG_HOSTNAME)) $domain='';
-                if (!$redirect && $domain===$host && $suggestion==='' && preg_match('~^https?://~i',$url)) {
+                if (!$redirect && $suggestion==='' && self::directHost($url)===$host) {
                     $position=min($position??11,$rank);
                 }
                 $rows[$rank]=[$rank,$domain,$item['title']??'',$redirect];
@@ -65,7 +66,11 @@ final class GoogleSerp
             } elseif ($type==='related_searches') {
                 $related=$item['items']??[];
             } elseif ($type==='ai_overview') {
-                foreach ($item['references']??[] as $ref) $sources[]=$ref['source']??'';
+                foreach ($item['references']??[] as $ref) {
+                    $sources[]=$ref['source']??'';
+                    // A source label alone is not evidence. Keep no reference URLs or tracking parameters.
+                    if($suggestion==='' && self::directHost($ref['url']??null)===$host)$domainCited=true;
+                }
             }
         }
         ksort($rows);
@@ -75,7 +80,16 @@ final class GoogleSerp
         foreach ($rows as $row) if (!is_string($row[2])) throw new \UnexpectedValueException('INVALID_TITLE');
         return ['task'=>$task['id'],'cost'=>$cost,'at'=>gmdate('Y-m-d H:i:s',$time->getTimestamp()),
             'report'=>['keyword'=>$keyword,'suggestion'=>$suggestion,'position'=>$position,'organic'=>array_values($rows),
-                'questions'=>$questions,'related'=>$related,'sources'=>$sources,'features'=>array_keys($features)]];
+                'questions'=>$questions,'related'=>$related,'sources'=>$sources,'domain_cited'=>$domainCited,'features'=>array_keys($features)]];
+    }
+
+    private static function directHost(mixed $url):?string
+    {
+        if(!is_string($url)||!filter_var($url,FILTER_VALIDATE_URL)||str_contains($url,'\\'))return null;
+        $parts=parse_url($url);
+        if(!isset($parts['host'],$parts['scheme'])||isset($parts['user'])||isset($parts['pass'])
+            ||!in_array(strtolower($parts['scheme']),['http','https'],true))return null;
+        return strtolower($parts['host']);
     }
 
     /** One reservation per day, project and phrase. Never retry an uncertain payment. */

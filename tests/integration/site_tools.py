@@ -65,6 +65,13 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
             report(91)
             assert page.locator('tbody td').all_text_contents()[4:8]==['40','2026-01-01','55','-15']
             assert page.locator('main p b').count()==0
+            assert page.locator('tbody td').nth(10).inner_text()=='Ухудшение'
+            assert '55 → 40' in page.inner_text('.study-focus')
+            report(91,'&outcome=better')
+            assert not page.locator('tbody tr').count()
+            report(91,'&outcome=worse&site_sort=c10')
+            assert page.locator('tbody tr').count()==1
+            assert 'outcome=worse' in page.locator('.grid-tools a').first.get_attribute('href')
             assert page.goto(root+str(second)+'&research=91&view=site').ok
             assert not page.locator('tbody tr').count()
             assert upload(data.replace('USD','EUR')).ok
