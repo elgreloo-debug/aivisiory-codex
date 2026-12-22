@@ -28,6 +28,10 @@ try {
 
  $role=ProjectRepository::membershipRole($db,$identity['tenant_id'],$identity['user_id']);
  if($role===null)dashboardError(403,$locale,['en'=>'Access denied','ru'=>'Нет доступа','uk'=>'Немає доступу'][$locale]);
+ if(($_SERVER['REQUEST_METHOD']??'')==='GET' && ($_GET['demo']??'')==='overview'){
+  require __DIR__.'/../src/Dashboard/DesignDemo.php';
+  exit;
+ }
  // Each GET form carries only the other panel's filters under distinct names.
  require_once __DIR__.'/../src/Ui/ProjectBar.php';
  $input=['lang'=>$locale]+$_GET;

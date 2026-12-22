@@ -200,6 +200,7 @@ final class DashboardView {
    $planLabel=['ru'=>'SEO-план проекта','en'=>'Project SEO plan','uk'=>'SEO-план проєкту'][$locale];
    $workspaceNav.='<a id="project-plan" href="/aivisiory/seo-action-workspace'.$e($projectQuery).'&amp;plan=1">'.$planLabel.'</a>';
   }
+  $demo=$locale==='ru'?' <a href="/aivisiory/dashboard?lang=ru&amp;demo=overview">Демо кабинета</a>':'';
   $workspaceNav.='</nav>';
   if(isset($scope['all_options'])){
    $options='';
@@ -273,13 +274,13 @@ final class DashboardView {
     default=>['What is holding your site back in search?','AIVisiory helps you check pages, spot traffic drops and plan fixes. Choose a site above or add a project.','Add project',['Page audits'=>'Check headings, descriptions, availability and markup.','Search and AI'=>'Explore queries, AI visibility and data from connected GSC and GA4 accounts.','Action plan'=>'Set priorities and deadlines, then verify your fixes.']]
    };
    $html=str_replace('class="skip-reports" href="#recent-reports"','class="skip-reports" href="#projects"',$html);
-   $html.='<section class="start-project" id="recent-reports"><h1>'.$hero.'</h1><p>'.$intro.'</p>';
+   $html.='<section class="start-project" id="recent-reports"><h1>'.$hero.'</h1><p>' .$intro.'</p>'.$demo;
    if($forms!=='')$html.='<a class="go-audit" href="#create-site">＋ '.$cta.'</a>';
    $html.='</section><div class="start-features">';
    foreach($features as $label=>$text)$html.='<section class="panel"><h2>'.$label.'</h2><p>'.$text.'</p></section>';
    $html.='</div>'.DashboardLocalization::translate($forms,$locale);
   } else {
-  $html.='<div class="cr-lead"><div class="intro"><p class="eyebrow">'.$dashboardLabel.'</p><h1>'.$e($title).'</h1><p>'.$e($desc).'</p></div>'.$quick.'</div>'.self::traffic($scope['traffic_alerts']??[],$selectedId,$locale).'<div class="summary"><section class="metric"><span>'.$e($d['projects_count']).'</span><strong>'.(int)($scope['total']??count($validProjects)).'</strong><small>'.$totalLabel.'</small></section><section class="metric"><span>'.$e($d['analyses']).'</span><strong>'.$analyses.'</strong><small>'.$name.'</small></section><section class="metric"><span>'.$urlLabel.'</span><strong>'.$urls.'</strong><small>'.$name.'</small></section></div>'.'<p class="project-grade">HTML · '.CheckScore::badge($selected,$locale,true).'</p>'.$workspaceNav;
+  $html.='<div class="cr-lead"><div class="intro"><p class="eyebrow">'.$dashboardLabel.'</p><h1>'.$e($title).'</h1><p>'.$e($desc).'</p>'.$demo.'</div>'.$quick.'</div>'.self::traffic($scope['traffic_alerts']??[],$selectedId,$locale).'<div class="summary"><section class="metric"><span>'.$e($d['projects_count']).'</span><strong>'.(int)($scope['total']??count($validProjects)).'</strong><small>'.$totalLabel.'</small></section><section class="metric"><span>'.$e($d['analyses']).'</span><strong>'.$analyses.'</strong><small>'.$name.'</small></section><section class="metric"><span>'.$urlLabel.'</span><strong>'.$urls.'</strong><small>'.$name.'</small></section></div>'.'<p class="project-grade">HTML · '.CheckScore::badge($selected,$locale,true).'</p>'.$workspaceNav;
   $html.=self::services($scope['services']??[],$selectedId,$locale,$scope['history']??[],$seo);
   $html.=RecentReports::render($recentReports,$selectedId,$locale,$reportUrl,$reportStatus,$reportTotal,$reportPage,$reportPages,$reportFrom,$reportTo,$reportSort,$serviceQuery,$scope['report_blocks']??1);
 

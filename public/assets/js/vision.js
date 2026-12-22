@@ -225,7 +225,7 @@ function distribution(title,labels,values,colors){
   panel.append(node('h2','',title),wrap);
   return panel;
 }
-function trend(values,labels,dates){
+function trend(values,labels,dates,minimum=0,maximum=null){
   const panel=node('section','v-card');
   const head=node('div','v-head');
   head.append(node('h2','',t('Динамика проверок','Динаміка перевірок','Check trends')));
@@ -237,16 +237,16 @@ function trend(values,labels,dates){
   }
   const description=dates.map((date,i)=>date+' — '+labels.map((label,k)=>label+' '+values[k][i]).join(', '));
   const s=svg('svg',{viewBox:'0 0 620 160',role:'img','aria-label':description.join('. ')});
-  const max=Math.ceil(Math.max(1,...values.flat())/4)*4;
+  const max=maximum??Math.ceil(Math.max(1,...values.flat())/4)*4;
   const x=i=>34+i*560/(dates.length-1);
-  const y=v=>132-120*v/max;
+  const y=v=>132-120*(v-minimum)/(max-minimum);
   const text=(a,b,v)=>{
     const el=svg('text',{x:a,y:b,'text-anchor':'middle',fill:'#414365','font-size':12});
     el.textContent=v;s.append(el);
   };
   for(let i=0;i<=4;i++){
     s.append(svg('path',{d:'M32 '+(12+i*30)+'h564',stroke:'#e5e7f2'}));
-    text(15,16+i*30,max*(4-i)/4);
+    text(15,16+i*30,minimum+(max-minimum)*(4-i)/4);
   }
   values.forEach((series,k)=>{
     const pts=series.map((v,i)=>x(i)+','+y(v)).join(' ');
@@ -258,10 +258,14 @@ function trend(values,labels,dates){
       dot.append(title);s.append(dot);
     });
   });
-  dates.forEach((d,i)=>{if(i%Math.ceil(dates.length/8)===0||i===dates.length-1&&dates.length%2===0)text(x(i),154,d.slice(5,10));});
+  dates.forEach((d,i)=>{if(maximum!==null)text(x(i),154,d);else if(i%Math.ceil(dates.length/8)===0||i===dates.length-1&&dates.length%2===0)text(x(i),154,d.slice(5,10));});
   panel.tabIndex=0;
   panel.append(s);
   return panel;
+}
+if(document.body.classList.contains('design-demo')&&typeof window.showCabinetDemo==='function'){
+  window.showCabinetDemo({main,rail,icon,trend,ring,distribution,node,link});
+  return;
 }
 const summary=q('.client-dashboard .summary');
 if(summary){

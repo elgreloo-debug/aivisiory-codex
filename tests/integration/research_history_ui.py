@@ -33,10 +33,12 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 assert page.locator('.client-rail [aria-current=page]').is_visible()
                 issues=page.evaluate("async()=> (await axe.run('.client-rail')).violations.map(v=>v.id)")
                 assert not issues,issues
+                page.locator(".client-rail .v-shortcuts > summary").click()
                 page.locator('.client-rail a[href="#recent-reports"]').click()
                 assert page.evaluate("document.activeElement.id==='recent-reports'")
                 page.locator('.go-audit').click()
                 assert f'project_id={p}' in page.url and ('lang='+('uk' if lang=='ua' else lang)) in page.url
+                page.locator(".client-rail .v-shortcuts > summary").click()
                 page.locator('.client-rail a[href="#seo-menu"]').click()
                 assert page.locator('#seo-menu details[open]').count()
                 page.set_viewport_size({'width':375,'height':812})

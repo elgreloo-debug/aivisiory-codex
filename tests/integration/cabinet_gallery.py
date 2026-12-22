@@ -36,6 +36,18 @@ with subprocess.Popen([env['PHP_BIN'],'-d','display_errors=stderr','tests/integr
             page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
             errors=[]
             page.on('pageerror',lambda e:errors.append(str(e)))
+            assert page.goto(base+'/aivisiory/dashboard?lang=ru').ok
+            page.get_by_text('Демо кабинета',exact=True).click()
+            page.locator('#latest .row').first.click()
+            page.locator('#advice summary').first.click()
+            assert page.locator('#advice details[open] p').is_visible()
+            for fragment in ('home','audit'):
+                page.evaluate('hash=>location.hash=hash',fragment)
+                page.wait_for_selector('#gauge' if fragment=='audit' else '#latest')
+                for width in (1536,1280,390,320):
+                    page.set_viewport_size(dict(width=width,height=844))
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(fragment,width)
+            assert not errors,errors
             for key,path in routes.items():
                 url=base+'/aivisiory'+path.replace('{id}',str(report if key=='page_report' else project))
                 url+=f'?lang=ru&project_id={project}'
