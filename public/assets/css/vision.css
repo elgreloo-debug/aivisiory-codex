@@ -542,3 +542,9 @@ body main [aria-invalid=true]{outline:2px solid #b32239;outline-offset:2px}
  body main .ux-picker{flex-direction:column;gap:4px;align-items:stretch}
  #project-pages .ux-picker select{flex-basis:auto}
 }
+
+.service-next{border-inline-start:4px solid #6246cc;background:#f4f2ff;color:#202046;padding:1rem 1.25rem;border-radius:.8rem;margin:1rem 0;overflow-wrap:anywhere}
+.service-next h4{color:#423194;margin:0 0 .6rem;font-size:1.08rem}
+.service-next p{max-width:78ch;margin:.5rem 0;line-height:1.55}
+.service-next a{display:inline-flex;align-items:center;min-height:44px;color:#4629b8;font-weight:600}
+.service-next .line{display:flex;gap:.5rem 1.2rem;flex-wrap:wrap}

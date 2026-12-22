@@ -30,7 +30,7 @@ final class CanonicalFactorCatalog {
   $factors = $observations['factors'] ?? [];
   if (!is_array($factors)) throw new \InvalidArgumentException('INVALID_OBSERVATIONS');
   foreach ($factors as $id => $item) {
-   if (!isset($registry[$id]) || !is_array($item) || ($item['factor_id'] ?? null) !== $id || !in_array($item['status'] ?? null, self::ALLOWED_STATUSES, true) || !isset($item['evidence']) || !is_array($item['evidence']) || !is_string($item['source'] ?? null) || !in_array($item['source'], ['HTML_ONLY', 'HTTP_CAPTURE', 'USER_IMPORTED_DATA'], true) || (isset($item['limitation']) && !is_string($item['limitation']))) throw new \InvalidArgumentException('UNTRUSTED_FACTOR_OBSERVATION');
+   if (!isset($registry[$id]) || !is_array($item) || ($item['factor_id'] ?? null) !== $id || !in_array($item['status'] ?? null, self::ALLOWED_STATUSES, true) || !isset($item['evidence']) || !is_array($item['evidence']) || ($item['status']!=='NOT_MEASURED' && !$item['evidence']) || !is_string($item['source'] ?? null) || !in_array($item['source'], ['HTML_ONLY', 'HTTP_CAPTURE', 'USER_IMPORTED_DATA'], true) || (isset($item['limitation']) && !is_string($item['limitation']))) throw new \InvalidArgumentException('UNTRUSTED_FACTOR_OBSERVATION');
   }
   $out = []; $counts = ['OBSERVED'=>0, 'NEEDS_REVIEW'=>0, 'NOT_MEASURED'=>0];
   foreach ($registry as $id => $row) {

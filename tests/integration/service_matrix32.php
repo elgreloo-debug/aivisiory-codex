@@ -8,6 +8,8 @@ require_once __DIR__.'/../../src/Security.php';
 require_once __DIR__.'/../../src/ServiceWorkbench/Store.php';
 require_once __DIR__.'/../../src/ServiceWorkbench/View.php';
 require_once __DIR__.'/../support/ServiceCases32.php';
+require_once __DIR__.'/../../src/ServiceWorkbench/ServiceJourney.php';
+use AIVisiory\ServiceWorkbench\ServiceJourney;
 function verify32(bool $ok,string $why):void{if(!$ok)throw new RuntimeException($why);}
 function denied32(callable $op,string $reason):void{
     try{$op();}catch(Throwable $e){if($e->getMessage()===$reason)return;throw $e;}
@@ -71,6 +73,15 @@ foreach(['en','ru','ua'] as $lang){
             $get=static fn()=>Store::get($reader,$t,$u,$p,$rid);
             $history=static fn()=>Store::page($reader,$t,$u,$p,1,$id,'all','newest',(string)$rid);
             $stored=$get();
+            $guided=ServiceJourney::read($reader,$t,$u,$p,$rid,$lang);
+            verify32($guided['result']===$stored['result'],'immutable source');
+            if(ServiceJourney::group($id)){
+                verify32(!empty($guided['journey']['action'])&&!empty($guided['journey']['tip']),'journey '.$name);
+                if($id==='page_seo'&&$name==='page_seo/base'){
+                    verify32($guided['journey']['previous']===$baseline,'previous report');
+                    verify32(!empty($guided['journey']['changes']),'page comparison');
+                }
+            }
             if(str_ends_with($name,'/numeric')){
                 $words=array_column($stored['result']['detail']['gap_evidence'],'keyword');
                 verify32($words===['0','07','123','7'],'numeric keyword type or order lost');

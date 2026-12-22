@@ -55,6 +55,13 @@ with sync_playwright() as pw:
     p.unroute('**/aivisiory/page-check',check_page)
     invalid=dict(project_id=env['OTHER'],url_id=env['URLID'],csrf=calls[0]['csrf'][0])
     assert p.request.post(root+'page-check',form=invalid).status==403
+    report_url=root+'analysis-workspace?lang=ru&project_id='+project+'&service_report_id='+env['REPORT']
+    assert p.goto(report_url).status==200
+    p.click('.service-next a[href*="plan=1"]')
+    assert p.locator('#service-step .step-action').inner_text()
+    assert p.request.get(route+project+'&from_report='+env['FOREIGN']).status!=200
+    p.click('#service-step > a')
+    assert p.locator('.service-next h4').inner_text()=='Следующий шаг'
     p.goto(root+'dashboard?lang=ru&project_id='+project)
     p.click('#project-plan')
     assert p.locator('article').count()==25,p.locator('body').inner_text()[:300]
@@ -79,13 +86,25 @@ with sync_playwright() as pw:
     assert 'http_status' in p.locator('article').inner_text()
     assert '404' in p.locator('.plan-change dd').first.inner_text()
     assert '200' in p.locator('.plan-change dd').last.inner_text()
+    p.clock.set_fixed_time("2032-01-01T12:00:00Z")
+    p.click('.impact summary')
+    panel=p.locator('.impact')
+    for i,value in enumerate(['0','3','12','8','','','1.5','2','10','17']):
+        panel.locator('input').nth(i).fill(value)
+    panel.locator('button').click()
+    assert '4 / 5' in panel.locator('[role=status]').inner_text()
+    assert 'Рост 4' in panel.locator('.impact-row span').nth(1).inner_text()
+    assert '7 п. п.' in panel.inner_text()
+    panel.locator('input').last.fill('101')
+    panel.locator('button').click()
+    assert panel.locator('input:invalid').count()==1 and not panel.locator('[role=status]').inner_text()
     p.locator('article a').click()
     p.locator('[data-selected-finding=http_status]').wait_for()
     p.goto(route+project+'&filter=retry')
     assert p.locator('article').count()==1 and '/plan-2/' in p.locator('article').inner_text()
     assert p.locator('[data-retry]').count()==1
     assert p.locator('article select').input_value()=='DONE'
-    p.locator('.task-proof summary').press('Enter')
+    p.locator('article .task-proof summary').press('Enter')
     assert p.locator('[data-proof]').inner_text() and p.locator('[data-verify]').inner_text()
     p.goto(route+project+'&search=/plan-2/')
     assert p.locator('[data-retry]').count()==1

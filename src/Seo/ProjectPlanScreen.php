@@ -4,6 +4,8 @@ use AIVisiory\Security\Security;
 use AIVisiory\Ui\{CheckScore,ProjectBar};
 require_once __DIR__.'/../Ui/CheckScore.php';
 use AIVisiory\Seo\ProjectPlan;
+use AIVisiory\ServiceWorkbench\{ServiceJourney,Store as ServiceStore,Catalog as ServiceCatalog};
+require_once __DIR__.'/../ServiceWorkbench/ServiceJourney.php';
 require_once __DIR__.'/ProjectPlan.php';
 require_once __DIR__.'/../Db.php';
 
@@ -33,8 +35,12 @@ if (!$blocks||!$project||!is_string($filter)||!isset($tabs[$filter])||!is_string
 try {
  $identity=Security::requireIdentity($_SESSION);
  $data=(new ProjectPlan($db,$identity['tenant_id'],$project,$identity['user_id']))->read($filter,trim($search),$sort,$page,$blocks);
+ $recent=ServiceStore::page($db,$identity['tenant_id'],$identity['user_id'],$project);
+ $from=filter_var($_GET['from_report']??0,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+ $source=$from?ServiceStore::get($db,$identity['tenant_id'],$identity['user_id'],$project,$from):null;
+ $step=$source&&ServiceJourney::group($source['service_id'])?ServiceJourney::guide($source['result'],$lang):null;
 } catch (Throwable $err) {
- $code=Security::errorCode($err);
+ $code=$err->getMessage()==='LOCAL_REPORT_NOT_FOUND'?404:Security::errorCode($err);
  http_response_code($code===500?503:$code);
  echo $tr('План недоступен. Проверьте доступ к проекту.','План недоступний. Перевірте доступ до проєкту.','Plan unavailable. Check project access.');
  exit;
@@ -87,6 +93,24 @@ $focus=in_array($filter,['pending','retry','fixed'],true)&&$data['total']?$filte
 <a href="<?=$e($link(['filter'=>$focus,'search'=>'']))?>"><?=$tabs[$focus]?> · <?=$count[$focus]?> →</a>
 <?php endif?>
 </section>
+<?php if($recent['items']):
+ $catalog=ServiceCatalog::all();
+ $returnTo=static fn($rid)=>'/aivisiory/analysis-workspace?'.http_build_query($base+['service_report_id'=>$rid]).'#service-content';
+?>
+<section id="service-step" tabindex="-1">
+<?php if($step):?>
+<h2><?=$e(ServiceCatalog::title($source['service_id'],$lang,$catalog))?> · #<?=$from?></h2>
+<?php if($source['page_url']):?><p><?=$e($source['page_url'])?></p><?php endif?>
+<strong class="step-action"><?=$e($step['action'])?></strong>
+<p><?=$e($step['tip'])?></p>
+<a href="<?=$e($returnTo($from))?>"><?=$tr('Вернуться к отчёту','Повернутися до звіту','Back to report')?> →</a>
+<?php endif?>
+<details class="task-proof"><summary><?=$tr('Последние отчёты сервисов','Останні звіти сервісів','Recent service reports')?></summary>
+<?php foreach($recent['items'] as $run):?>
+<a href="<?=$e($returnTo($run['id']))?>"><?=$e(ServiceCatalog::title($run['service_id'],$lang,$catalog))?> · #<?=(int)$run['id']?> · <?=$e($run['created_at'])?></a>
+<?php endforeach?>
+</details></section>
+<?php endif?>
 <nav><?php foreach(['open','late','IN_PROGRESS','pending','fixed'] as $key):?>
 <a href="<?=$e($link(['filter'=>$key,'search'=>'']))?>" data-tab="<?=$key?>" <?=$filter===$key?'aria-current="page"':''?>>
 <?=$tabs[$key]?><strong><?=$count[$key]?></strong></a><?php endforeach?></nav>
@@ -131,6 +155,10 @@ $focus=in_array($filter,['pending','retry','fixed'],true)&&$data['total']?$filte
 <dd data-observation="<?=$e($id)?>"><?=$e($item[$side]===''?'—':$item[$side])?></dd>
 <?php endforeach?>
 </dl>
+<details class="task-proof impact" data-before="<?=$e($item['before_time'])?>" data-after="<?=$e($item['time'])?>">
+<summary><?=$tr('Что изменилось после исправления','Що змінилося після виправлення','What changed after the fix')?></summary>
+<p><?=$tr('Введите данные только для этой страницы. Возьмите одинаковые фильтры, событие конверсии и набор вопросов для одной модели ИИ. Значения остаются в этой вкладке до перезагрузки.','Введіть дані лише цієї сторінки. Використайте ті самі фільтри, подію конверсії та запитання для однієї моделі ШІ. Значення залишаться у вкладці до перезавантаження.','Use only this URL, identical filters, conversion event and questions for one AI model. Entries stay in this tab until reload.')?></p>
+</details>
 <?php else:?>
 <h3 data-finding="<?=$e($id)?>"><?=$e($item['action'])?></h3>
 <?php if(!$item['comparable']):?>

@@ -1,0 +1,119 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\ServiceWorkbench;
+
+require_once __DIR__.'/SavedMetricComparison.php';
+require_once __DIR__.'/DatasetComparison.php';
+require_once __DIR__.'/ComparisonPresentation.php';
+
+/** Derived at read time. Never write comparison hints into immutable reports. */
+final class ServiceJourney
+{
+    private const GROUPS=[
+        'html'=>'page_seo technical_seo metadata content mobile schema images internal_links broken_links indexability robots_sitemap fix_verification',
+        'keywords'=>'keyword_recommendations competitor_analysis content_gaps search_intent',
+        'search'=>'gsc_queries rank_tracking gsc ctr_opportunities ranking_opportunities',
+        'geo'=>'ai_page_analysis geo_readiness ai_mentions',
+        'speed'=>'pagespeed',
+        'links'=>'backlinks',
+        'business'=>'ga4 conversion_opportunities post_fix_impact',
+        'trend'=>'decline_detection growth_opportunities monitoring',
+        'plan'=>'action_plan history reports'
+    ];
+
+    public static function group(string $service):?string
+    {
+        foreach(self::GROUPS as $group=>$ids)if(in_array($service,explode(' ',$ids),true))return $group;
+        return null;
+    }
+
+    public static function read(\PDO $db,int $tenant,int $user,int $project,int $id,string $lang):array
+    {
+        $saved=Store::get($db,$tenant,$user,$project,$id);
+        $r=$saved['result'];
+        if(!self::group($r['service']))return $saved;
+        $saved['journey']=self::guide($r,$lang);
+        if($saved['journey']['needs_data'])return $saved;
+        $q=$db->prepare('SELECT id FROM service_runs WHERE tenant_id=? AND user_id=? AND project_id=?
+            AND service_id=? AND url_id <=> ? AND id<? ORDER BY id DESC LIMIT 1');
+        $q->execute([$tenant,$user,$project,$r['service'],$saved['url_id'],$id]);
+        $previous=(int)$q->fetchColumn();
+        if(!$previous)return $saved;
+        $saved['journey']['previous']=$previous;
+        try{
+            $before=Store::get($db,$tenant,$user,$project,$previous);
+            $saved['journey']['changes']=self::measure($before,$saved,$project,$lang);
+        }catch(\InvalidArgumentException|\JsonException){
+            // Old formats or incompatible inputs cannot establish a change.
+        }
+        return $saved;
+    }
+
+    public static function measure(array $before,array $current,int $project,string $lang):array
+    {
+        $a=$before['result']; $b=$current['result'];
+        foreach([$a,$b] as $row){
+            if(($row['project_id']??null)!==$project||($row['status']??null)!=='PARTIAL'
+                ||!empty($row['detail']['data_quality']['recommendations_suppressed']))return [];
+        }
+        $service=$b['service'];
+        if($service!==$a['service']||($before['url_id']??null)!==($current['url_id']??null)
+            ||($before['page_url']??null)!==($current['page_url']??null))return [];
+        if(isset(DatasetComparison::DIMENSIONS[$service])){
+            $comparison=DatasetComparison::compare($a,$b,['url']);
+        }elseif(in_array($service,SavedMetricComparison::SERVICES,true)){
+            if(in_array($service,SavedDatasetScope::PAGE_BOUND,true)){
+                if(empty($current['page_url']))return [];
+                $a['url']=$b['url']=$current['page_url'];
+            }
+            $comparison=SavedMetricComparison::compare($a,$b);
+        }else return [];
+        if(!in_array($comparison['status'],['COMPARABLE','PARTIAL_COMPARISON'],true))return [];
+        $changes=[];
+        foreach($comparison['groups'] as $group){
+            foreach($group['changes']??[$group['change']??null] as $row){
+                if(!is_array($row)||!isset($row['before'],$row['after']))continue;
+                $prefix=isset($group['dimensions']['url'])?$group['dimensions']['url'].' · ':'';
+                $changes[]=$prefix.ComparisonPresentation::measurement($row,$lang);
+                if(count($changes)===4)return $changes;
+            }
+        }
+        return $changes;
+    }
+
+    public static function guide(array $r,string $lang):array
+    {
+        $i=match($lang){'ru'=>0,'uk','ua'=>1,default=>2};
+        $tips=[
+          'html'=>['После публикации проверьте тот же URL и сравните ошибки в HTML.','Після публікації перевірте ту саму URL-адресу й порівняйте помилки в HTML.','Check the same URL after publishing and compare HTML issues.'],
+          'keywords'=>['Сравните охват тех же запросов для одной страницы, страны и языка.','Порівняйте охоплення тих самих запитів для однієї сторінки, країни й мови.','Compare coverage for the same queries, page, country and language.'],
+          'search'=>['Сравните клики и позицию по тем же запросам, стране и устройству. Меньший номер позиции лучше.','Порівняйте кліки й позицію за тими самими запитами, країною та пристроєм. Менший номер позиції кращий.','Compare clicks and rank for the same queries, country and device. A lower rank number is better.'],
+          'geo'=>['Повторите те же вопросы в той же модели. Считайте долю ответов со ссылкой на страницу отдельно от оценки текста.','Повторіть ті самі запитання в тій самій моделі. Рахуйте частку відповідей із посиланням окремо від оцінки тексту.','Repeat the same prompts on the same model. Measure the share of answers citing the page separately from content readiness.'],
+          'speed'=>['Повторите замер на том же устройстве. Сравнивайте лабораторные и полевые данные отдельно.','Повторіть вимірювання на тому самому пристрої. Порівнюйте лабораторні й польові дані окремо.','Retest on the same device. Keep lab and field measurements separate.'],
+          'links'=>['Сравните ссылающиеся домены для того же адреса в одном ссылочном индексе.','Порівняйте домени-донори для тієї самої адреси в одному індексі посилань.','Compare referring domains for the same target in one link index.'],
+          'business'=>['Сравните сеансы и конверсии за равные периоды с одинаковым событием и моделью атрибуции.','Порівняйте сеанси й конверсії за рівні періоди з однаковою подією та моделлю атрибуції.','Compare sessions and conversions over equal periods with the same event and attribution model.'],
+          'trend'=>['Сравните полные недели без пересечений. Проверьте сезонность и пропуски в данных.','Порівняйте повні тижні без перетинів. Перевірте сезонність і прогалини в даних.','Compare complete non-overlapping weeks. Check for seasonality and data gaps.'],
+          'plan'=>['Откройте план проекта и проверьте, какие исправления подтверждены повторным анализом.','Відкрийте план проєкту й перевірте, які виправлення підтверджено повторним аналізом.','Open the project plan to see which fixes were verified by a recheck.']
+        ];
+        $needed=in_array($r['status'],['NEEDS_DATA','NEEDS_CONNECTION'],true)||!empty($r['detail']['data_quality']['recommendations_suppressed']);
+        $rec=null;
+        foreach($needed?[]:($r['recommendations']??[]) as $item){
+            if(empty($item['recommended_fix']))continue;
+            if(!$rec||($item['priority']??'P9')<($rec['priority']??'P9'))$rec=$item;
+        }
+        return [
+            'needs_data'=>$needed,
+            'action'=>$needed?['Проверьте источник и добавьте полные данные для этого отчёта.','Перевірте джерело й додайте повні дані для цього звіту.','Check the source and provide complete data for this report.'][$i]:
+              ($rec['recommended_fix']??['Сверьте источник и период перед повторным анализом.','Звірте джерело та період перед повторним аналізом.','Review the source and dates before repeating this analysis.'][$i]),
+            'problem'=>$rec['problem']??'','tip'=>$tips[self::group($r['service'])][$i],
+            'changes'=>[],'previous'=>null,
+            'labels'=>[
+                ['Следующий шаг','Наступний крок','Next step'][$i],
+                ['План проекта','План проєкту','Project plan'][$i],
+                ['Предыдущий отчёт','Попередній звіт','Previous report'][$i],
+                ['Нет сопоставимых измерений. Результат не подтверждён.','Немає зіставних вимірювань. Результат не підтверджено.','No comparable measurements. Outcome unverified.'][$i],
+                ['Примеры изменений. Причина не установлена.','Приклади змін. Причину не встановлено.','Selected measurements. Cause not established.'][$i]
+            ]
+        ];
+    }
+}

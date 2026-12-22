@@ -56,3 +56,10 @@ footer{justify-content:center;padding:1rem}
 .plan-change dd{margin:.2rem 0;font-weight:600}
 .plan-change dd+dt{margin-top:.7rem}
 .plan-change dd:last-child{color:#11663f}
+.impact fieldset{min-width:0;border:0;padding:0;margin:.75rem 0}
+.impact-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));align-items:center;gap:.75rem;padding:.8rem 0;border-top:1px solid #d8d6ed}
+.impact-row input{width:100%;min-width:0}
+.impact-row label{font-size:.87rem}
+.impact-row span{font-weight:600;color:#433185}
+#service-step a{display:flex;align-items:center;min-height:44px}
+#service-step .step-action{font-size:1rem}

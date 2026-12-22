@@ -369,7 +369,37 @@
    add(root,'p',labels[5],'decline-source-warning');
   }
  }
- function render(saved){const root=by('service-content'),r=saved.result;root.replaceChildren();add(root,'h3',t.report+' #'+saved.id+' · '+serviceTitle(r.service));add(root,'p',state(r.status));renderReportSource(root,r);
+ function journey(root,guide,report){
+  if(!guide||!root)return;
+  const [title,plan,previous,missing,measured]=guide.labels;
+  const box=add(root,'section','','service-next');
+  add(box,'h4',title);
+  if(guide.problem)add(box,'strong',guide.problem);
+  add(box,'p',guide.action);
+  add(box,'p',guide.tip);
+  if(guide.previous){
+   const a=add(box,'a',previous+' #'+guide.previous);
+   a.href=url(guide.previous)+'#service-content';
+   add(box,'p',guide.changes.length?measured:missing);
+   if(guide.changes.length){
+    const list=add(box,'ul','');
+    for(const line of guide.changes)add(list,'li',line);
+   }
+  }
+  const nav=add(box,'div','','line');
+  const run=add(nav,'a',t.recheck);
+  run.href='#service-form';
+  run.addEventListener('click',()=>by('service-select').focus());
+  const tasks=add(nav,'a',plan+' →');
+  tasks.href='/aivisiory/seo-action-workspace?'+new URLSearchParams({project_id:c.project,lang:c.lang,plan:'1',from_report:report})+'#service-step';
+ }
+ if(c.service_journey){
+  const root=by('service-content');
+  const about=root?.querySelector('.service-about');
+  journey(root,c.service_journey,c.journey_report);
+  if(about)about.before(root.querySelector('.service-next'));
+ }
+ function render(saved){const root=by('service-content'),r=saved.result;root.replaceChildren();add(root,'h3',t.report+' #'+saved.id+' · '+serviceTitle(r.service));add(root,'p',state(r.status));renderReportSource(root,r);journey(root,saved.journey,saved.id);
   if(c.service_help?.[r.service]){
    const explanation=add(root,'details','','service-about');
    add(explanation,'summary',c.help_labels[0]);

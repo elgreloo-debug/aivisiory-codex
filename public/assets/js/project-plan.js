@@ -63,3 +63,73 @@ for(const node of document.querySelectorAll('[data-check-name]')){
 for(const node of document.querySelectorAll('[data-observation]')){
  node.textContent=window.AIVisioryCheckText.localCheck({id:node.dataset.observation,evidence:node.textContent},{}).evidence;
 }
+
+// The edit itself may have happened anywhere between the two observations.
+// Exclude both boundary dates and the entire uncertain interval.
+const impactText=(ru,uk,en)=>({ru,uk}[document.documentElement.lang]||en);
+for(const panel of document.querySelectorAll('details.impact')){
+ panel.addEventListener('toggle',()=>{
+  if(!panel.open||panel.querySelector('fieldset'))return;
+  const tr=impactText;
+  function node(parent,tag,text=''){
+   const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;
+  }
+  const day=86400000;
+  const shift=(date,n)=>new Date(Date.parse(date.slice(0,10)+'T00:00:00Z')+day*n).toISOString().slice(0,10);
+  const start=panel.dataset.before,end=panel.dataset.after;
+  const complete=shift(end,7)<new Date().toISOString().slice(0,10);
+  const ranges=[shift(start,-7)+' — '+shift(start,-1),shift(end,1)+' — '+shift(end,7)];
+  node(panel,'p',tr('По 7 дней до обнаружения и после подтверждения, UTC. Время самого исправления неизвестно.','По 7 днів до виявлення й після підтвердження, UTC. Час зміни невідомий.','Seven days before detection and after verification, UTC. The edit time is unknown.'));
+  const grid=node(panel,'fieldset');
+  node(grid,'legend',tr('Ручное сравнение','Ручне порівняння','Manual comparison'));
+  if(!complete){
+   node(grid,'p',tr('Дождитесь окончания периода по ','Дочекайтеся кінця періоду до ','Wait for the period ending ')+ranges[1]);
+   return;
+  }
+  const metrics=[
+   [tr('Переходы из поиска','Кліки з пошуку','Search clicks')+' · GSC',0,1],
+   [tr('Средняя позиция','Середня позиція','Average position')+' · GSC',1,'any'],
+   [tr('Сеансы','Сеанси','Sessions')+' · GA4',0,1],
+   [tr('Конверсии','Конверсії','Conversions')+' · GA4',0,'any'],
+   [tr('Доля ответов со ссылкой, %','Частка відповідей із посиланням, %','Share of answers citing this URL, %')+' · GEO',0,'any',100]
+  ];
+  const fields=metrics.map(([name,min,step,max])=>{
+   const row=node(grid,'div');row.className='impact-row';
+   node(row,'b',name);
+   const inputs=ranges.map(range=>{
+    const label=node(row,'label',range);
+    const input=node(label,'input');input.type='number';input.min=min;input.step=step;
+    input.setAttribute('aria-label',name+' '+range);
+    if(max!==undefined)input.max=max;
+    return input;
+   });
+   return {inputs,out:node(row,'span')};
+  });
+  const calculate=node(grid,'button',tr('Сравнить показатели','Порівняти показники','Compare metrics'));
+  calculate.type='button';
+  const status=node(grid,'p');status.setAttribute('role','status');
+  const clear=()=>{status.textContent='';for(const f of fields)f.out.textContent='';};
+  grid.addEventListener('input',clear);
+  calculate.addEventListener('click',()=>{
+   clear();
+   const invalid=grid.querySelector('input:invalid');
+   if(invalid){invalid.reportValidity();return;}
+   let count=0;
+   fields.forEach(({inputs,out},i)=>{
+    if(inputs.some(x=>x.value==='')){
+     out.textContent=tr('Нет пары значений','Немає пари значень','Missing pair');return;
+    }
+    const [a,b]=inputs.map(x=>x.valueAsNumber);
+    if(Math.max(a,b)>Number.MAX_SAFE_INTEGER){out.textContent=tr('Слишком большое число','Завелике число','Value too large');return;}
+    const change=i===1?a-b:b-a;
+    const unit=i===4?tr(' п. п.',' в. п.',' pp'):'';
+    const direction=change===0?tr('Без изменений','Без змін','Unchanged'):
+     change>0?tr('Рост','Зростання','Increase'):tr('Снижение','Зниження','Decrease');
+    out.textContent=a+' → '+b+' · '+direction+(change?' '+Number(Math.abs(change).toPrecision(12))+unit:'');
+    count++;
+   });
+   status.textContent=tr('Сравнено','Порівняно','Compared')+' '+count+' / '+fields.length+
+    tr('. Причинная связь с исправлением не установлена.','. Причинний зв’язок із виправленням не встановлено.','. This does not establish causality.');
+  });
+ });
+}

@@ -90,6 +90,8 @@ with sync_playwright() as pw:
         verify(listed()==[ids[11]],'inclusive end date')
         navigate('.service-reports div a')
         verify(p.locator('#service-content').count()==1,'open service report')
+        verify(p.locator('.service-next h4').inner_text()=={'en':'Next step','ru':'Следующий шаг','uk':'Наступний крок'}[code],'localized next step')
+        verify('project_id='+project in p.locator('.service-next a[href*="plan=1"]').get_attribute('href'),'project plan scope')
         verify(p.evaluate('document.body.scrollWidth<=innerWidth'),'mobile service report width')
         back=p.locator('header nav a').first
         back.focus()
