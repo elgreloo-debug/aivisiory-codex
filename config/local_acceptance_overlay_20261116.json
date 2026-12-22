@@ -58,16 +58,16 @@
       "next_action": "Решение владельца касается только пересмотра. Удаление не разрешено. Не отключать запреты и защиту аудита."
     },
     "imports:native-cli": {
-      "receipt": "verification/import-711264a0/review.json",
+      "receipt": "verification/import-5ff88a4a/review.json",
       "proof_check": {
         "state": "VERIFIED_SCOPED",
         "full_acceptance": false,
-        "source_hashes": "verification/import-711264a0/review.json#/general/imports:million-json",
+        "source_hashes": "verification/import-5ff88a4a/review.json#/general/imports:million-json",
         "validation": "php scripts/verify_launch_report.php"
       },
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/import-711264a0/review.json",
+      "evidence": "verification/import-5ff88a4a/review.json",
       "next_action": "Повторить локальные профили native и canonical при изменении зависимостей. Облачный запуск на новой ревизии отдельно."
     },
     "service:decline_detection:repeat_cancel_retry": {
@@ -225,25 +225,25 @@
     "imports:million-json": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/import-711264a0/review.json",
+      "evidence": "verification/import-5ff88a4a/review.json",
       "next_action": "Повторить локальные профили native и canonical при изменении зависимостей. Облачный запуск на новой ревизии отдельно."
     },
     "production:local": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL_REVIEW",
-      "evidence": "verification/client-security-3fa90720/review.json",
+      "evidence": "verification/client-security-5ff88a4a/review.json",
       "next_action": "Перед допуском проверить реальный хостинг, ключи, внешние предупреждения и согласовать правила. NO-GO."
     },
     "backup:recovery": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/recovery-45dad356/review.json",
+      "evidence": "verification/recovery-5ff88a4a/review.json",
       "next_action": "На целевом хостинге проверить реальную маршрутизацию, внешний журнал, ключи, восстановление и фактические RPO/RTO."
     },
     "imports:schemas": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/import-schemas-ac2aaf8c/review.json",
+      "evidence": "verification/import-schemas-5ff88a4a/review.json",
       "next_action": "Повторить матрицу при изменении форматов и правил. Реальные выгрузки проверяются отдельно по imports:real-examples."
     },
     "imports:factor-chain": {
