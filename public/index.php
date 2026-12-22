@@ -66,6 +66,8 @@ try {
  $result=$active?RecentReports::pageForProject($db,$identity['tenant_id'],$identity['user_id'],$active,$page,20,$reportUrl,$reportStatus,$from,$to,$sort,$blocks):['rows'=>[],'total'=>0,'page'=>1,'pages'=>1];
  if ($active && $scope['explicit_project']) {
   require_once __DIR__.'/../src/Seo/ProjectPlan.php';
+  require_once __DIR__.'/../src/Dashboard/DailyTask.php';
+  $scope['due_task']=\AIVisiory\Dashboard\DailyTask::find($db,$identity['tenant_id'],$active,$identity['user_id']);
   $plan=new \AIVisiory\Seo\ProjectPlan($db,$identity['tenant_id'],$active,$identity['user_id']);
   $scope['latest']=$plan->read('open','','priority',1,1,true)['counts'];
   if (\AIVisiory\Google\ProjectReports::client()) {

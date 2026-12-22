@@ -7,6 +7,7 @@ use AIVisiory\Seo\ProjectPlan;
 use AIVisiory\ServiceWorkbench\{ServiceJourney,Store as ServiceStore,Catalog as ServiceCatalog};
 require_once __DIR__.'/../ServiceWorkbench/ServiceJourney.php';
 require_once __DIR__.'/ProjectPlan.php';
+require_once __DIR__.'/../Google/ProjectReports.php';
 require_once __DIR__.'/../Db.php';
 
 if ($_SERVER['REQUEST_METHOD']!=='GET') { header('Allow: GET'); http_response_code(405); exit; }
@@ -157,6 +158,10 @@ $focus=in_array($filter,['pending','retry','fixed'],true)&&$data['total']?$filte
 </dl>
 <details class="task-proof impact" data-before="<?=$e($item['before_time'])?>" data-after="<?=$e($item['time'])?>">
 <summary><?=$tr('Что изменилось после исправления','Що змінилося після виправлення','What changed after the fix')?></summary>
+<?php if(\AIVisiory\Google\ProjectReports::client()):?>
+<a href="/aivisiory/analysis-workspace?google=1&amp;project_id=<?=$project?>&amp;lang=<?=$lang?>&amp;url_id=<?=$item['uid']?>&amp;fix_check=<?=$item['check']?>"><?=$tr('Сравнить по данным Google','Порівняти за даними Google','Compare using Google data')?> →</a>
+<p><?=$tr('Выберите ресурс и нажмите «Сравнить после исправления» в отчёте.','Виберіть ресурс і натисніть «Порівняти після виправлення» у звіті.','Choose a resource and select Compare after a fix in its report.')?></p>
+<?php endif?>
 <p><?=$tr('Введите данные только для этой страницы. Возьмите одинаковые фильтры, событие конверсии и набор вопросов для одной модели ИИ. Значения остаются в этой вкладке до перезагрузки.','Введіть дані лише цієї сторінки. Використайте ті самі фільтри, подію конверсії та запитання для однієї моделі ШІ. Значення залишаться у вкладці до перезавантаження.','Use only this URL, identical filters, conversion event and questions for one AI model. Entries stay in this tab until reload.')?></p>
 </details>
 <?php else:?>

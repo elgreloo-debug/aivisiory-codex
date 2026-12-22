@@ -98,7 +98,7 @@ with sync_playwright() as pw:
     panel.locator('input').last.fill('101')
     panel.locator('button').click()
     assert panel.locator('input:invalid').count()==1 and not panel.locator('[role=status]').inner_text()
-    p.locator('article a').click()
+    p.locator('article a[href*="auto_verify=1"]').click()
     p.locator('[data-selected-finding=http_status]').wait_for()
     p.goto(route+project+'&filter=retry')
     assert p.locator('article').count()==1 and '/plan-2/' in p.locator('article').inner_text()
@@ -123,6 +123,13 @@ with sync_playwright() as pw:
     with p.expect_navigation():
         form.locator('button').click()
     assert values()['due_on']=='2020-02-29'
+    p.goto(root+'dashboard?lang=ru&project_id='+project)
+    assert '/plan-1/' in p.inner_text('.v-today') and '2020-02-29' in p.inner_text('.v-today')
+    p.click('.v-today .v-primary')
+    assert 'filter=late' in p.url and p.locator('article:target [data-finding=h1]').count()==1
+    assert p.goto(root+'dashboard?lang=ru&project_id='+env['OTHER']).ok
+    assert '/plan-1/' not in p.inner_text('.v-today')
+    p.goto(route+project+'&search=/plan-1/')
     assert p.request.post(endpoint,form=before).status==409
     p.goto(route+project+'&sort=date')
     assert '/plan-1/' in p.locator('article').first.inner_text()

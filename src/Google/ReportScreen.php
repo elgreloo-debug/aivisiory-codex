@@ -91,7 +91,12 @@ try {
         if (isset($_GET['check'])) {
             Security::requireCsrf($_SERVER['HTTP_X_REPORT_SESSION']??null);
             header('Content-Type: application/json');
-            echo json_encode(['url'=>$url,'host'=>$host,'choices'=>$choices],JSON_THROW_ON_ERROR); exit;
+            $response=compact('url','host','choices');
+            if (($_GET['impact']??'')==='1' && $page) {
+                require_once __DIR__.'/FixWindow.php';
+                $response['window']=\AIVisiory\Google\FixWindow::forPage($db,$tenant,$project,$page,$url);
+            }
+            echo json_encode($response,JSON_THROW_ON_ERROR); exit;
         }
     }
 } catch (Throwable $e) {

@@ -105,6 +105,19 @@ $db->exec("UPDATE projects SET archived_at=NOW() WHERE id=$b");
 expectBlocked(fn()=>$write($t,$b,$u,'ga4','properties/1'));
 $db->exec("UPDATE projects SET archived_at=NULL WHERE id=$b");
 if(getenv('REPORT_BROWSER_SESSION')==='1'){
+    require_once __DIR__.'/../../src/Google/FixWindow.php';
+    require_once __DIR__.'/../../src/Seo/PageAnalyzer.php';
+    $address='https://one.test/item?x=1';
+    $pageId=(int)$db->query("SELECT id FROM project_urls WHERE project_id=$a AND url='$address'")->fetchColumn();
+    foreach (['2026-05-10'=>'','2026-05-15'=>'<h1>Product</h1>'] as $day=>$heading) {
+        $sample=\AIVisiory\Seo\PageAnalyzer::analyze('<html><body>'.$heading.'</body></html>',$address);
+        $check=\AIVisiory\Seo\PageCheckHistory::save($db,$t,$a,$pageId,$u,$sample);
+        $db->prepare('UPDATE seo_page_checks SET checked_at=? WHERE id=?')->execute([$day.' 11:00:00',$check]);
+    }
+    $window=\AIVisiory\Google\FixWindow::forPage($db,$t,$a,$pageId,$address);
+    if (($window['available']??'')!=='2026-05-27' ||
+        \AIVisiory\Google\FixWindow::forPage($db,$t,$b,$pageId,$address) ||
+        \AIVisiory\Google\FixWindow::forPage($db,$t,$a,$pageId,$address.'0')) throw new RuntimeException('Impact scope');
     session_start(Security::sessionOptions(false));
     $_SESSION=['credentials_version'=>1,'authenticated_at'=>time(),'last_seen_at'=>time(),'user_id'=>$u,'tenant_id'=>$t];
     echo json_encode(['session'=>session_id(),'first'=>$a,'second'=>$b,'foreign'=>$foreign]);

@@ -13,6 +13,7 @@ final class Today
         $plan='/aivisiory/seo-action-workspace?lang='.$lang.'&project_id='.$id.'&plan=1&filter=';
         $c=$scope['latest']??[];
         $url=$c['url']??'';
+        $due=$scope['due_task']??null;
         $sources=isset($scope['sources']);
         $chosen=array_intersect(['ga4','gsc'],$scope['sources']??[]);
         $audit=$base.($urls?'#check-page':'#page-intake');
@@ -30,6 +31,16 @@ final class Today
         $hint=$urls?$t('Выберите страницу и нажмите «Проверить на сайте».','Виберіть сторінку й натисніть «Перевірити на сайті».','Choose a page and run a live check.'):$t('Начните с главной страницы или страницы, на которой клиенты делают заказ.','Почніть із головної сторінки або сторінки замовлення.','Start with your homepage or a page where customers order.');
         if (!$id) {
             $step=0;
+        } elseif ($due) {
+            $step=4;
+            $url=$due['url'];
+            $late=$due['due']<gmdate('Y-m-d');
+            $hint=($late?$t('Срок прошёл','Термін минув','Past due'):$t('Срок сегодня','Термін сьогодні','Due today')).' · '.$due['due'].' UTC. '.
+                $t('Внесите правку на сайте и отметьте задачу выполненной.','Внесіть зміни на сайті й позначте завдання виконаним.','Apply the fix to your site and mark the task done.');
+            $action=$t('Открыть задачу','Відкрити завдання','View task');
+            $steps[4][1]=$plan.($late?'late':'open').'&sort=date';
+            if (strlen($url)<=512) $steps[4][1].='&'.http_build_query(['search'=>$url]);
+            $steps[4][1].='#task-'.$due['uid'].'-'.rawurlencode($due['id']);
         } elseif (!empty($c['invalid'])) {
             $hint=$t('Последний отчёт нельзя проверить. Повторите аудит опубликованной страницы.','Останній звіт не вдалося перевірити. Повторіть аудит сторінки.','The latest report could not be validated. Run a fresh live check.');
         } elseif ($url!=='') {
@@ -64,7 +75,7 @@ final class Today
         $out='<section class="v-today" data-step="'.($step+1).'">';
         if ($id) {
             $out.='<div class="v-today-row"><div><h2>'.$t('Что делать сегодня?','Що робити сьогодні?','What should I do today?').'</h2>';
-            if($url!=='')$out.='<small>'.$t('Последняя проверка','Остання перевірка','Last check').' · '.$e($url).'</small>';
+            if($url!=='')$out.='<small>'.($due?$t('Задача для страницы','Завдання для сторінки','Task for page'):$t('Последняя проверка','Остання перевірка','Last check')).' · '.$e($url).'</small>';
             $out.='<p>'.$hint.'</p></div><a class="button v-primary" href="'.$e($steps[$step][1]).'">'.$action.' →</a></div>';
         }
         $out.='<ol>';

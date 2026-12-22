@@ -338,6 +338,29 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  await p.selectOption('#target',{index:2});
  await p.locator('#gsc dl').waitFor();await p.locator('#ga4 dl').waitFor();
  assert.equal(calls.findLast(c=>!c.ga).body.dimensionFilterGroups[0].filters[0].expression,'https://one.test/item?x=1');
+ for(const name of ['gsc','ga4']){
+  const box=p.locator('#'+name+' .fix-comparison');
+  await box.locator('button').click();
+  await box.locator('b').waitFor();
+  assert.match(await box.innerText(),/2026-05-02 — 2026-05-08 → 2026-05-17 — 2026-05-23/);
+  const pair=calls.filter(c=>c.ga===(name==='ga4')).slice(-2);
+  assert.deepEqual(pair.map(c=>(c.ga?c.body.dateRanges[0]:c.body).startDate),['2026-05-02','2026-05-17']);
+  for(const c of pair) {
+   if(c.ga)assert.equal(c.body.dimensionFilter.andGroup.expressions[1].filter.stringFilter.value,'/item?x=1');
+   else assert.equal(c.body.dimensionFilterGroups[0].filters[0].expression,'https://one.test/item?x=1');
+  }
+  assert.equal(await box.locator('p').count(),4);
+ }
+ mode='empty';
+ await p.locator('#gsc .fix-comparison button').click();
+ await p.locator('#gsc .fix-comparison').getByText(/Недостаточно сопоставимых/).waitFor();
+ assert.equal(await p.locator('#gsc .fix-comparison b').count(),0);
+ mode='limited';
+ await p.locator('#ga4 .fix-comparison button').click();
+ await p.locator('#ga4 .fix-comparison').getByText(/Недостаточно сопоставимых/).waitFor();
+ assert.equal(await p.locator('#ga4 .fix-comparison b').count(),0);
+ mode='ok';
+ console.log('PASS fix comparison, exact URL, periods, missing rows');
  for(const n of [2,1]) {
   const opts=await p.locator('#target option').evaluateAll(list=>list.slice(1).map(opt=>({id:opt.value,url:opt.text})));
   for(const opt of opts) {

@@ -64,11 +64,11 @@
    'Некоректна відповідь Google. Завантажте список ресурсів знову.');
   return err.status || err.message===mismatch ? err.message : tr('Request failed. Check your connection.','Ошибка запроса. Проверьте соединение.','Помилка запиту. Перевірте з’єднання.');
  }
- async function check(id) {
+ async function check(id,impact=false) {
   const guards=sources.map(source=>source.guard());
   let data;
   try {
-   data=await request(endpoint+'&check=1&url_id='+encodeURIComponent(id==='live'?'0':id),{headers:{'X-Report-Session':cfg.csrf}});
+   data=await request(endpoint+(impact?'&impact=1':'')+'&check=1&url_id='+encodeURIComponent(id==='live'?'0':id),{headers:{'X-Report-Session':cfg.csrf}});
   } catch(err) {
    // Loss of cabinet access invalidates both reports, even with valid Google tokens.
    if(err.status===401||err.status===403) {
@@ -79,6 +79,7 @@
   }
   if(data.host!==cfg.host || (id!=='0' && id!=='live' && data.url!==url)) throw Error(mismatch);
   for(const guard of guards) guard(data.choices);
+  return data.window;
  }
  const unsaved=add(el('saved-pages'),'div');
  unsaved.hidden=true;
@@ -1095,6 +1096,71 @@
     throw e;
    }
   }
+  function impact(output,version) {
+   const page=targetId, address=url, resource=key;
+   if(!address||!Number(page))return;
+   const current=()=>version===sequence&&page===targetId&&url===address&&resource===key&&!!token&&output.isConnected;
+   const box=add(output,'section','','fix-comparison');
+   const run=button(box,tr('Compare after a fix','Сравнить после исправления','Порівняти після виправлення'),async()=>{
+    if(!current()||run.disabled)return;
+    run.disabled=true;
+    result.replaceChildren();
+    result.textContent=loading;
+    try{
+     const comparison=await check(page,true);
+     if(!current())return;
+     const original=new URLSearchParams(location.search);
+     if(original.get('url_id')===String(page)&&original.has('fix_check')&&original.get('fix_check')!==String(comparison?.check)){
+      result.textContent=tr('The check changed. Reopen the plan.','Проверка изменилась. Откройте план заново.','Перевірка змінилася. Відкрийте план знову.');
+      return;
+     }
+     if(!comparison){
+      result.textContent=tr('The last two live checks must confirm a fix.','Нужно подтверждённое исправление в двух последних проверках страницы.','Потрібне підтверджене виправлення у двох останніх перевірках сторінки.');
+      return;
+     }
+     if(comparison.available>new Date().toISOString().slice(0,10)){
+      result.textContent=tr('Wait for complete data until ','Данные можно сравнить с ','Порівняння доступне з ')+comparison.available;
+      return;
+     }
+     const values=[];
+     for(const dates of comparison.periods){
+      const [path,body]=query(ga,resource,7,address);
+      if(ga)body.dateRanges=[dates];
+      else Object.assign(body,dates,{dataState:'final'});
+      const data=await api(path,body);
+      if(!current())return;
+      const latest=await check(page,true);
+      if(!current())return;
+      if(latest?.check!==comparison.check)throw Error(mismatch);
+      const {rows,signals}=readReport(data,ga);
+      const metrics=rows.length===1?pageMetrics(ga,rows[0]):null;
+      if(!metrics||signals.length||(ga&&(data.rowCount>1||metrics.length!==10))||
+         (!ga&&(!metrics[1]||metrics[3]<1))){
+       result.textContent=tr('Incomplete data. No change calculated.','Недостаточно сопоставимых данных. Изменение не рассчитано.','Недостатньо зіставних даних. Зміну не обчислено.');
+       return;
+      }
+      values.push(metrics.map(Number));
+     }
+     const labels=ga?gaLabels:gscLabels;
+     result.replaceChildren();
+     add(result,'b',comparison.periods.map(d=>d.startDate+' — '+d.endDate).join(' → '));
+     const format=new Intl.NumberFormat(cfg.lang,{maximumFractionDigits:4});
+     for(const i of (ga?[0,1,4,8]:[0,1,2,3])){
+      const a=values[0][i],b=values[1][i];
+      const delta=Number((b-a).toFixed(4));
+      const unit=!ga&&i===2?tr(' pp',' п. п.',' в. п.'):'';
+      add(result,'p',labels[i]+' · '+format.format(a)+' → '+format.format(b)+' ('+(delta>0?'+':'')+format.format(delta)+unit+')');
+     }
+     if(!ga)add(result,'small',tr('A lower position number is better. ','Чем меньше номер позиции, тем лучше. ','Менший номер позиції означає кращий результат. '));
+     add(result,'small',tr('Two weeks of seven days each, in source time. One buffer day on each side. Changes do not prove causation.',
+      'Две недели по календарю источника. По одному дню запаса с каждой стороны. Изменение не доказывает эффект правки.',
+      'Два тижні за календарем джерела. По одному дню запасу з кожного боку. Зміна не доводить ефект правки.'));
+    } catch(e){if(current())result.textContent=failure(e);}
+    finally{if(current())run.disabled=false;}
+   });
+   const result=add(box,'div');
+   result.setAttribute('role','status');
+  }
   async function api(path,body) {
    const active=generation;
    try {return await send(path,body);}
@@ -1212,6 +1278,7 @@
     const {rows,signals}=readReport(result,ga);
     if(rows.length>1||(ga&&result.rowCount>1)) throw Error();
     showQuality(output,signals);
+    impact(output,version);
     const row=rows[0];
     if(!row) {
      status.textContent=tr('No data.','Нет данных.','Немає даних.')+(days===28?tr(' Try 90 days.',' Попробуйте 90 дней.',' Спробуйте 90 днів.'):'');
