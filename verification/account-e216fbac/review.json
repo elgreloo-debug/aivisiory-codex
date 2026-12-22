@@ -1,0 +1,69 @@
+{
+  "criterion": "data:account",
+  "revision": "e216fbacfafa034dfb07ff7ca3f8d7fed689e61a",
+  "previous_evidence": "verification/account-16db543a/review.json",
+  "ci": [
+    {
+      "conclusion": "success",
+      "databaseId": 50972452710,
+      "headSha": "e216fbacfafa034dfb07ff7ca3f8d7fed689e61a",
+      "name": "Account closure and text retention",
+      "status": "completed",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50972452710"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50972458023,
+      "headSha": "e216fbacfafa034dfb07ff7ca3f8d7fed689e61a",
+      "name": "Local retention and access",
+      "status": "completed",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50972458023"
+    }
+  ],
+  "sources": {
+    ".github/workflows/account-lifecycle.yml": "28d997d21cfcebcb2ed38806aea8c5db5acc3292d7239da9568b3018410d3350",
+    ".github/workflows/retention-access.yml": "56eab70c30c74ff4dd9a86ba9ecfe593f93776ebfe2623def2d744a99ecadbbb",
+    "config/erasure_fields.json": "0ae3aa968ca7da6c2129796d9671173862e77366da02c1c6914fd714a0caee7c",
+    "config/retention_payload_fields.json": "fc8a10753947baef286ab71e78d531b86f1b1484c2bf0024d09f7ce3744ea041",
+    "config/data_lifecycle_policy.json": "60bf1c2aac3bf4ada6cb258958fc6200138b645aa8063e0122fb5a7cfda041fc",
+    "config/customer_retention_review.json": "1c45d602c18e3b78e762cbfb2df0cadc47d8b7bd0152f143bc97b93b02720649",
+    "src/DataLifecycle/AccountErasure.php": "d0e2f832ff86fe5a68aa2836420af5462f6e965710677b5a63faaa4329306eec",
+    "src/DataLifecycle/AccountScope.php": "711846903196664634d5f0b5b1d2eda9459944142aa5c9dca990cf7a0243508d",
+    "src/DataLifecycle/DeletionEdges.php": "91892c0ff62c97fa06b70b5bf234859b6ded4fd8580a705a19edce64a68adb6d",
+    "src/DataLifecycle/ErasureFields.php": "77f4b767be17956a2bd8560ea41052d485564acf781a5d4e299240ad09d1a145",
+    "src/DataLifecycle/LegalHold.php": "0367a2baa83869fa712bab6ad88c070f15d59b9a9a3aed45d97d98de56d17395",
+    "src/DataLifecycle/PayloadFieldReview.php": "62ffd6f1a82ed78ec2531a212311d6286f391bec08bf02ffddbff5d26001a304",
+    "src/DataLifecycle/Policy.php": "eef12feda74df27dda1b2293efa795809218b0544ffdc0e25dd59b13fdffb6b8",
+    "src/DataLifecycle/ProjectErasure.php": "e32ae2b6f9bc6cfbb1ef1ecff22cd821d18f7250375118460d1d2f8c4e4452f0",
+    "src/DataLifecycle/RetentionInventory.php": "19e1e404c741ba31e8b209a2cc089165c1525138254951c03e71df997642f813",
+    "tests/integration/account_scope.php": "7df04c1d8b6703c17fc3cc1cc955453a29173b9d9200d6af41ac8f29fa6d04ba",
+    "tests/integration/account_personal_rows.php": "85724d6b0496c95d1900b5b493b6d7a453c203022c9e0fc1fd0282a3a9ccafb6",
+    "tests/integration/account_closure_fields.php": "2c92a6f54b783c769e73fb02b4351f8dd06a9676e464dd02a8a5a81781b55f0b",
+    "tests/integration/registry_closure.php": "488dfc5469cde871a2b0ebacc48277ad051d09a4b26f1fb0adc9088f15d77676",
+    "tests/integration/deletion_edges.php": "a0da45e6ff6ff8c7c57d391422aff7fcde50fba02b5d04ae0e9b3da2b63eade2",
+    "tests/integration/payload_field_review.php": "74dc8dcb5a34bd849724a7f3b1ec84a58809065b85d0f84a4c6d390c5da97ea6",
+    "tests/integration/data_lifecycle.php": "04f4dbda367bbdc89a0216acc6bb99a16fcd58d592b97cdab1854d1ed62aeac7",
+    "tests/integration/closed_account_restore.py": "8117e459f3a370f3102382b6ec3e40710600b094a090f7a3b29f53ae445d50df",
+    "tests/integration/disposable_pitr.py": "fbc254bf6c59a7d4cde8bc18c91fbebd89a1152f31dff8284ed32b4d4b961d2b",
+    "tests/integration/project_purge_restore.py": "0089dfdb824e05d38a5aef39f2f05a84547af6545eaaee6dde97258931c92388",
+    "tests/integration/export_scope.py": "038652c7a6c74d6510903495686912be0fe1e7de56430375526742b272bae612",
+    "tests/integration/closed_exports.py": "6cea1a9f53864e99a9d25ed9baa8aa493135ec1eb4528aad1337da951ce9fcdb",
+    "tests/integration/free_text_lifecycle.py": "ab131bfc0600272e9c475aacf6aaeb6cad0fe1c22497ee261cf7ef6fde7502fc",
+    "tests/integration/retention_concurrency.py": "73a3ea40146f7a7df9cade6846bc0878009e83d48405b7f38fce1ce1add8450d"
+  },
+  "scope": "synthetic_mysql",
+  "status": "COMPLETE_LOCAL",
+  "automatic_deletion": false,
+  "production_verified": false,
+  "external": [
+    "privileged trigger inventory",
+    "external storage and remote revocation",
+    "hosting and backup"
+  ],
+  "local": [
+    "PASS 10 free text fields, closure, purge, neighbor, same URL across tenants, event isolation, 5 trigger guards",
+    "PASS personal report isolation after recovery",
+    "PASS restored closure, two revoked memberships, owner, audit, project hold and review",
+    "PASS 8 tenants, 12 expired + purged, 4 preserved, 24 audit events, 9 reviews, mixed retry, PITR, 3 schedule previews"
+  ]
+}

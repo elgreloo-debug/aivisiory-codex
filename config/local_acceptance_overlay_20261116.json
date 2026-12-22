@@ -18,7 +18,7 @@
     "data:account": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/account-16db543a/review.json",
+      "evidence": "verification/account-e216fbac/review.json",
       "next_action": "На хостинге отдельно проверить видимость триггеров, внешние хранилища, отзыв разрешений и резервные копии."
     },
     "data:cleanup": {
