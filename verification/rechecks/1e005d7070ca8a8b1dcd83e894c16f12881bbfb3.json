@@ -1,0 +1,206 @@
+{
+    "target": "1e005d7070ca8a8b1dcd83e894c16f12881bbfb3",
+    "affected": {
+        "factor": 4,
+        "service": 0,
+        "gates": 16
+    },
+    "changed_sources": {
+        "public/index.php": 3,
+        "src/Dashboard/Today.php": 3,
+        "src/Seo/ProjectPlanScreen.php": 1,
+        "tests/integration/project_plan_browser.py": 1
+    },
+    "objects_by_source": {
+        "public/index.php": [
+            "factor/A08",
+            "factor/A09",
+            "factor/A26"
+        ],
+        "src/Dashboard/Today.php": [
+            "factor/A08",
+            "factor/A09",
+            "factor/A26"
+        ],
+        "src/Seo/ProjectPlanScreen.php": [
+            "factor/A01"
+        ],
+        "tests/integration/project_plan_browser.py": [
+            "factor/A01"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex · техническая проверка изменений клиентского кабинета на изолированных данных",
+    "jobs": {
+        "verification/growth-20261217/acceptance.json": {
+            "coverage": {
+                "factor/A01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 51130260594,
+                ".github/workflows/dashboard-metrics.yml": 51130287637,
+                ".github/workflows/import-factors.yml": 51130316531,
+                ".github/workflows/mobile-webkit.yml": 51130324516,
+                ".github/workflows/retention-access.yml": 51130249448,
+                ".github/workflows/service-rules.yml": 51130332941
+            },
+            "results": {
+                "positive": "HTTP, HTML и импорт показателей скорости по URL. Повторная проверка прежнего объёма на синтетических входах. Профиль service-rules dashboard-metrics import-factors.",
+                "negative": "Контрольные ограничения — неполный снимок и отсутствие замеров. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Проверены изменения относительно verification/growth-20261217/acceptance.json на 1e005d70. Применены профильные проверки из runs, включая рабочий кабинет и матрицу MySQL. На изолированной MySQL проверены план на 13 URL, приоритет задачи со сроком и выбор страницы. В браузере проверены сравнение после исправления и отказ при недостатке данных на тестовых ответах Google. Новые условия, ручная приёмка и достоверность внешних данных не утверждались."
+            },
+            "sources": {
+                "factor/A01": [
+                    "src/Seo/ProjectPlanScreen.php",
+                    "tests/integration/project_plan_browser.py",
+                    "src/Google/FixWindow.php",
+                    "src/Google/ReportScreen.php",
+                    "public/assets/js/google-reports.js",
+                    "tests/browser_google_project_reports.cjs"
+                ]
+            }
+        },
+        "verification/html9-20261217/acceptance.md": {
+            "coverage": {
+                "factor/A01": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 51130260594,
+                ".github/workflows/dashboard-metrics.yml": 51130287637,
+                ".github/workflows/import-factors.yml": 51130316531,
+                ".github/workflows/mobile-webkit.yml": 51130324516,
+                ".github/workflows/retention-access.yml": 51130249448,
+                ".github/workflows/service-rules.yml": 51130332941
+            },
+            "results": {
+                "positive": "HTTP, HTML и импорт показателей скорости по URL. Повторная проверка прежнего объёма на синтетических входах. Профиль service-rules dashboard-metrics import-factors.",
+                "negative": "Контрольные ограничения — неполный снимок и отсутствие замеров. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Проверены изменения относительно verification/html9-20261217/acceptance.md на 1e005d70. Применены профильные проверки из runs, включая рабочий кабинет и матрицу MySQL. На изолированной MySQL проверены план на 13 URL, приоритет задачи со сроком и выбор страницы. В браузере проверены сравнение после исправления и отказ при недостатке данных на тестовых ответах Google. Новые условия, ручная приёмка и достоверность внешних данных не утверждались."
+            },
+            "sources": {
+                "factor/A01": [
+                    "src/Seo/ProjectPlanScreen.php",
+                    "tests/integration/project_plan_browser.py",
+                    "src/Google/FixWindow.php",
+                    "src/Google/ReportScreen.php",
+                    "public/assets/js/google-reports.js",
+                    "tests/browser_google_project_reports.cjs"
+                ]
+            }
+        },
+        "verification/p0-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A08": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A09": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A26": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/account-lifecycle.yml": 51130277751,
+                ".github/workflows/backup-local.yml": 51130269614,
+                ".github/workflows/customer-path.yml": 51130260594,
+                ".github/workflows/dashboard-metrics.yml": 51130287637,
+                ".github/workflows/decline-pdf.yml": 51130298105,
+                ".github/workflows/decline-workspace.yml": 51130307727,
+                ".github/workflows/mobile-webkit.yml": 51130324516,
+                ".github/workflows/retention-access.yml": 51130249448,
+                ".github/workflows/service-rules.yml": 51130332941
+            },
+            "results": {
+                "positive": "Цепочка 301 → 200, цикл и конечный статус. Повторная проверка прежнего объёма на синтетических входах. Профиль decline-pdf decline-workspace service-rules retention-access backup-local account-lifecycle dashboard-metrics.",
+                "negative": "Контрольные ограничения — неполная цепочка и недопустимые переходы. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Проверены изменения относительно verification/p0-20261218/acceptance.md на 1e005d70. Применены профильные проверки из runs, включая рабочий кабинет и матрицу MySQL. На изолированной MySQL проверены план на 13 URL, приоритет задачи со сроком и выбор страницы. В браузере проверены сравнение после исправления и отказ при недостатке данных на тестовых ответах Google. Новые условия, ручная приёмка и достоверность внешних данных не утверждались."
+            },
+            "sources": {
+                "factor/A08": [
+                    "src/Dashboard/Today.php",
+                    "src/Dashboard/DailyTask.php",
+                    "public/index.php",
+                    "tests/integration/project_plan_browser.py"
+                ],
+                "factor/A09": [
+                    "src/Dashboard/Today.php",
+                    "src/Dashboard/DailyTask.php",
+                    "public/index.php",
+                    "tests/integration/project_plan_browser.py"
+                ],
+                "factor/A26": [
+                    "src/Dashboard/Today.php",
+                    "src/Dashboard/DailyTask.php",
+                    "public/index.php",
+                    "tests/integration/project_plan_browser.py"
+                ]
+            }
+        },
+        "verification/p0-20261218/review.json": {
+            "coverage": {
+                "factor/A08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A26": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/account-lifecycle.yml": 51130277751,
+                ".github/workflows/backup-local.yml": 51130269614,
+                ".github/workflows/customer-path.yml": 51130260594,
+                ".github/workflows/dashboard-metrics.yml": 51130287637,
+                ".github/workflows/decline-pdf.yml": 51130298105,
+                ".github/workflows/decline-workspace.yml": 51130307727,
+                ".github/workflows/mobile-webkit.yml": 51130324516,
+                ".github/workflows/retention-access.yml": 51130249448,
+                ".github/workflows/service-rules.yml": 51130332941
+            },
+            "results": {
+                "positive": "Цепочка 301 → 200, цикл и конечный статус. Повторная проверка прежнего объёма на синтетических входах. Профиль decline-pdf decline-workspace service-rules retention-access backup-local account-lifecycle dashboard-metrics.",
+                "negative": "Контрольные ограничения — неполная цепочка и недопустимые переходы. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Проверены изменения относительно verification/p0-20261218/review.json на 1e005d70. Применены профильные проверки из runs, включая рабочий кабинет и матрицу MySQL. На изолированной MySQL проверены план на 13 URL, приоритет задачи со сроком и выбор страницы. В браузере проверены сравнение после исправления и отказ при недостатке данных на тестовых ответах Google. Новые условия, ручная приёмка и достоверность внешних данных не утверждались."
+            },
+            "sources": {
+                "factor/A08": [
+                    "src/Dashboard/Today.php",
+                    "src/Dashboard/DailyTask.php",
+                    "public/index.php",
+                    "tests/integration/project_plan_browser.py"
+                ],
+                "factor/A09": [
+                    "src/Dashboard/Today.php",
+                    "src/Dashboard/DailyTask.php",
+                    "public/index.php",
+                    "tests/integration/project_plan_browser.py"
+                ],
+                "factor/A26": [
+                    "src/Dashboard/Today.php",
+                    "src/Dashboard/DailyTask.php",
+                    "public/index.php",
+                    "tests/integration/project_plan_browser.py"
+                ]
+            }
+        }
+    }
+}
