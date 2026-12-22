@@ -9,6 +9,12 @@ $base=$registry['base_path'];
 if(!str_starts_with($path,$base.'/')){http_response_code(404);exit;}
 $relative=substr($path,strlen($base));
 if(preg_match('~(?:^|/)\.|[\\\\\x00-\x1f]~',$relative)){http_response_code(403);exit;}
+// Browser-only demo. This CLI router never creates a user session for it.
+if($relative==='/demo' && $_SERVER['REQUEST_METHOD']==='GET'){
+ header('Cache-Control: no-store');
+ header("Content-Security-Policy: default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'");
+ require $root.'/src/Dashboard/DesignDemo.php';return;
+}
 foreach($registry['routes'] as $route){
  $routePattern=preg_quote((string)$route['path'],'~');
  if(str_contains($routePattern,'\\{id\\}'))$routePattern=str_replace('\\{id\\}','([1-9][0-9]*)',$routePattern);
