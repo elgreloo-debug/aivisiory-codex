@@ -103,11 +103,14 @@ for(const change of result.changes||[]){if(!Object.hasOwn(stateNames,change.outc
  outcomeByFinding.set(String(change.finding_id),change.outcome);guidanceByFinding.set(String(change.finding_id),nextSteps[change.outcome]);
  const box=el('article','','item');
  if(change.outcome==='VERIFIED_FIXED')box.dataset.fixed=change.finding_id;
- box.append(el('h3',String(change.finding_id)+' · '+stateNames[change.outcome]));
+ box.append(el('h3',window.AIVisioryCheckText.describe(change.finding_id).name+' ('+change.finding_id+')'+' · '+stateNames[change.outcome]));
  box.append(el('p',comparisonLabels.before+': '+String(change.before_status||'—')+' · '+localCheck({id:change.finding_id,evidence:change.before_evidence||'—'},{}).evidence,'meta'));
  box.append(el('p',comparisonLabels.after+': '+String(change.after_status||'—')+' · '+localCheck({id:change.finding_id,evidence:change.after_evidence||'—'},{}).evidence,'meta'));
  box.append(el('p',nextSteps[change.outcome],'notice'));
- vDetails.append(box);
+ if(query.get('finding')===change.finding_id){
+  box.dataset.selectedFinding=change.finding_id;
+  vDetails.prepend(box);
+ }else vDetails.append(box);
 }
 
 for(const entry of result.verified||[]){if(entry.status!=='VERIFIED_FIXED')continue;verifiedFindingIds.add(String(entry.finding_id));vDetails.append(el('p','✓ '+vt.fixed+': '+String(entry.finding_id)+' · '+String(entry.verified_at),'ok'));}
@@ -125,13 +128,16 @@ recheckButton.addEventListener('click',async()=>{
   try{
     const body=new URLSearchParams({project_id:query.get('project_id'),url_id:query.get('url_id'),csrf});
     const response=await fetch('/aivisiory/page-check',{method:'POST',credentials:'same-origin',headers:{Accept:'application/json'},body});
+    if(response.status===429)throw Error('LIMIT');
     let payload;try{payload=await response.json();}catch{throw Error('INVALID_RESPONSE');}
     if(!response.ok||payload.status!=='SAVED_CHECK'||!Number.isSafeInteger(Number(payload.check_id))||Number(payload.check_id)<1)throw Error(String(payload.error||'CHECK_UNAVAILABLE'));
     vMessage.textContent=rt.saved;
-    const next=new URL(location.href);next.searchParams.set('check_id',String(payload.check_id));next.searchParams.set('auto_verify','1');
+    const next=new URL(location.href);next.searchParams.set('check_id',String(payload.check_id));next.searchParams.set('auto_verify','1');next.hash='verification';
     // Navigation loads the new persisted report; verification compares two most recent checks.
     location.assign(next.href);
-  }catch(error){vMessage.textContent=rt.failed+String(error.message||'CHECK_UNAVAILABLE');recheckButton.disabled=false;vButton.disabled=false;}
+  }catch(error){vMessage.textContent=rt.failed+(error.message==='LIMIT'
+    ?({ru:'Достигнут лимит. Повторите через 15 минут.',uk:'Ліміт вичерпано. Повторіть через 15 хвилин.',en:'Limit reached. Try again in 15 minutes.'})[lang]
+    :({ru:'Проверьте доступ к странице и повторите позже.',uk:'Перевірте доступ до сторінки й повторіть пізніше.',en:'Check page access and try again later.'})[lang]);recheckButton.disabled=false;vButton.disabled=false;}
 });
 
 const endpoint='/aivisiory/action-progress?lang='+encodeURIComponent(document.documentElement.lang);
@@ -310,6 +316,8 @@ list.append(card);}
 if((c.stale_progress||[]).length){list.prepend(el('p',t.stale,'error'));}}
 request(null).then(data=>{
  render(data);
+ if(location.hash==='#recheck-run')recheckButton.focus();
+ if(location.hash==='#verification')document.getElementById('verification').scrollIntoView();
  if(location.hash.startsWith('#action-')){
   const target=document.getElementById(location.hash.slice(1));
   if(target?.parentNode===document.getElementById('actions'))target.focus();

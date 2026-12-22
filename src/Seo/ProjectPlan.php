@@ -69,7 +69,7 @@ final class ProjectPlan
                 ['id'=>(int)$row['prior'],'checked_at'=>$row['prior_time'],'report'=>$before],
                 ['id'=>(int)$row['id'],'checked_at'=>$row['checked_at'],'report'=>$current]
             );
-            return array_column($diff['changes'],'outcome','finding_id');
+            return array_column($diff['changes'],null,'finding_id');
         } catch (\InvalidArgumentException|\JsonException) {
             return [];
         }
@@ -79,7 +79,7 @@ final class ProjectPlan
     {
         $host=$this->access();
         $today=gmdate('Y-m-d');
-        $counts=array_fill_keys(['pages','missing','invalid','open','late','IN_PROGRESS','DONE','DISMISSED','fixed','retry'],0);
+        $counts=array_fill_keys(['pages','missing','invalid','open','late','IN_PROGRESS','DONE','DISMISSED','fixed','retry','pending'],0);
         // PHP verifies evidence and fingerprints. MySQL orders compact candidate keys.
         $candidates=[];
         $keys=[];
@@ -107,10 +107,11 @@ final class ProjectPlan
                 ?100*$report['passed']/($report['issues']+$report['passed']):null;
             $base=['check_score'=>$score,'passed'=>$report['passed'],'issues'=>$report['issues'],'url'=>$row['url'],'uid'=>(int)$row['uid'],'check'=>(int)$row['id'],'time'=>$row['checked_at']];
             $matches=$search===''||mb_stripos($row['url'],$search)!==false;
-            foreach ($outcomes as $id=>$outcome) {
-                if ($outcome!=='VERIFIED_FIXED') continue;
+            foreach ($outcomes as $id=>$change) {
+                if ($change['outcome']!=='VERIFIED_FIXED') continue;
                 $counts['fixed']++;
-                if ($matches && $filter==='fixed') $add($base+['id'=>$id,'rank'=>[0,0,'',0,-$base['check'],$id]]);
+                if ($matches && $filter==='fixed') $add($base+['id'=>$id,'before_time'=>$row['prior_time'],'before'=>$change['before_evidence'],
+                    'after'=>$change['after_evidence'],'rank'=>[0,0,'',0,-$base['check'],$id]]);
             }
             foreach ($plan['action_plan'] as $step) {
                 $id=$step['finding_id'];
@@ -121,6 +122,8 @@ final class ProjectPlan
                 // timestamps are ambiguous, so only a strictly newer HTML check can reopen it.
                 $retry=$status==='DONE' && isset($step['status_updated_at'],$issues[$id])
                     && $report['source']==='LIVE_HTML' && $row['checked_at']>$step['status_updated_at'];
+                $pending=$status==='DONE' && !$retry;
+                if($pending)$counts['pending']++;
                 if($retry)$counts['retry']++;
                 $open=$retry||in_array($status,['NOT_STARTED','IN_PROGRESS'],true);
                 $late=$open && $due && $due<$today;
@@ -128,14 +131,15 @@ final class ProjectPlan
                 if ($late) $counts['late']++;
                 if ($status!=='NOT_STARTED') $counts[$status]++;
                 if (!$matches || !match ($filter) {
-                    'open'=>$open,'retry'=>$retry,'late'=>$late,'all'=>true,default=>$filter===$status
+                    'pending'=>$pending,'open'=>$open,'retry'=>$retry,'late'=>$late,'all'=>true,default=>$filter===$status
                 }) continue;
                 $priority=self::PRIORITY[$step['priority']]??4;
                 $deadline=$due??'9999-99-99';
 
                 $add($base+['id'=>$id,'action'=>$step['action'],'priority'=>$step['priority'],
                     'verification'=>$step['verification'],'evidence'=>$step['evidence'],
-                    'retry'=>$retry,'status'=>$status,'due'=>$due,'late'=>$late,'outcome'=>$outcomes[$id]??'',
+                    'comparable'=>isset($issues[$id])&&$report['source']==='LIVE_HTML',
+                    'retry'=>$retry,'status'=>$status,'due'=>$due,'late'=>$late,'outcome'=>$outcomes[$id]['outcome']??'',
                     'revision'=>ActionProgressRepository::revision($state),
                     'rank'=>[(int)!$open,$priority,$deadline,(int)($status!=='IN_PROGRESS'),$base['uid'],$id]]);
             }

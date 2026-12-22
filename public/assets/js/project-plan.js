@@ -51,3 +51,15 @@ for(const form of document.querySelectorAll('article form')){
   }
  });
 }
+for(const node of document.querySelectorAll('[data-impact]')){
+ node.textContent=window.AIVisioryCheckText.describe(node.dataset.impact).impact;
+ node.hidden=!node.textContent;
+}
+for(const node of document.querySelectorAll('[data-check-name]')){
+ const id=node.dataset.checkName;
+ const name=window.AIVisioryCheckText.describe(id).name;
+ if(name!==id)node.textContent=name+' ('+id+')';
+}
+for(const node of document.querySelectorAll('[data-observation]')){
+ node.textContent=window.AIVisioryCheckText.localCheck({id:node.dataset.observation,evidence:node.textContent},{}).evidence;
+}

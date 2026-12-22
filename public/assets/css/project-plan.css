@@ -47,3 +47,12 @@ footer{justify-content:center;padding:1rem}
 .task-proof[open],.retry{background:#f4f3ff;padding:.25rem .85rem;border-radius:.65rem}
 .retry{background:#fff5e4;color:#65380d;padding:1rem}
 .retry a{font-weight:700;margin-right:.6rem}
+.plan-guide{background:#f1efff;border-left:4px solid #6946db;border-radius:12px;padding:1rem 1.25rem}
+.plan-guide strong{font-size:1.05rem;color:#392288;margin:0}
+.plan-guide p,.plan-impact{margin:.35rem 0;max-width:70ch}
+.plan-guide a,.plan-recheck{display:flex;align-items:center;min-height:44px;font-weight:600}
+.plan-change{padding:.8rem 1rem;background:#f5f6fc;border-radius:12px}
+.plan-change dt{font-size:.875rem;color:#48516c}
+.plan-change dd{margin:.2rem 0;font-weight:600}
+.plan-change dd+dt{margin-top:.7rem}
+.plan-change dd:last-child{color:#11663f}

@@ -34,6 +34,27 @@ with sync_playwright() as pw:
     for denied in ('ARCHIVED','REVOKED'):
         assert p.request.get(route+env[denied]).status==403,denied
     assert p.goto(route+env['OTHER']).status==200 and not p.locator('article').count()
+    from urllib.parse import parse_qs
+    p.goto(root+'analysis-workspace?lang=ru&project_id='+project)
+    p.locator('#workspace-page-picker').select_option(env['URLID'])
+    assert p.locator('#selected-url').inner_text()=='https://large.example/saved'
+    calls=[]
+    def check_page(r):
+        calls.append(parse_qs(r.request.post_data))
+        if len(calls)==1:
+            r.fulfill(status=429,json={'error':'SEO_CHECK_RATE_LIMIT'})
+        else:
+            r.fulfill(json={'status':'SAVED_CHECK','check_id':int(env['SAVED_CHECK']),'report':{'url':'https://large.example/saved'}})
+    p.route('**/aivisiory/page-check',check_page)
+    p.click('#check-published')
+    p.locator('#check-feedback',has_text='15 минут').wait_for()
+    p.click('#check-published')
+    p.locator('#check-feedback a').click()
+    assert len(calls)==2 and all(v['url_id']==[env['URLID']] and v['project_id']==[project] and v['csrf'] for v in calls)
+    p.locator('#action-h1').wait_for()
+    p.unroute('**/aivisiory/page-check',check_page)
+    invalid=dict(project_id=env['OTHER'],url_id=env['URLID'],csrf=calls[0]['csrf'][0])
+    assert p.request.post(root+'page-check',form=invalid).status==403
     p.goto(root+'dashboard?lang=ru&project_id='+project)
     p.click('#project-plan')
     assert p.locator('article').count()==25,p.locator('body').inner_text()[:300]
@@ -56,6 +77,10 @@ with sync_playwright() as pw:
     p.locator('[data-tab=fixed]').click()
     assert p.locator('article').count()==1 and not p.locator('article form').count()
     assert 'http_status' in p.locator('article').inner_text()
+    assert '404' in p.locator('.plan-change dd').first.inner_text()
+    assert '200' in p.locator('.plan-change dd').last.inner_text()
+    p.locator('article a').click()
+    p.locator('[data-selected-finding=http_status]').wait_for()
     p.goto(route+project+'&filter=retry')
     assert p.locator('article').count()==1 and '/plan-2/' in p.locator('article').inner_text()
     assert p.locator('[data-retry]').count()==1
@@ -99,6 +124,13 @@ with sync_playwright() as pw:
         form.locator('input[type=date]').fill('')
         form.locator('button').click()
     assert values()['due_on']==''
+    p.locator('[data-tab=pending]').click()
+    pending=card.filter(has_text='/plan-1/')
+    assert pending.count()==1 and 'заголовку' in pending.locator('[data-impact]').inner_text()
+    assert not p.locator('[data-retry]').count()
+    pending.locator('.plan-recheck').click()
+    p.locator("#recheck-run:focus").wait_for()
+    assert 'finding=h1' in p.url
     login('READER')
     for lang in ('en','ua'):
         p.goto(route.replace('lang=ru','lang='+lang)+project+'&search=/plan-1/')

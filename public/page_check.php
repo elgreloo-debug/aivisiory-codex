@@ -11,8 +11,9 @@ try{
  $db=SessionGuard::touchAndConnect();$identity=Security::requireIdentity($_SESSION);Security::requireCsrf($_POST['csrf']??null);
  $project=filter_var($_POST['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);$urlId=filter_var($_POST['url_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
  if(!$project||!$urlId)throw new \InvalidArgumentException('INVALID_SELECTION');
- if(!ProjectRepository::activeProject($db,$identity['tenant_id'],$identity['user_id'],$project)||!Security::urlAccess($db,$identity['tenant_id'],$project,$urlId))throw new \RuntimeException('FORBIDDEN');
- $q=$db->prepare('SELECT url FROM project_urls WHERE id=:id AND project_id=:p AND tenant_id=:t LIMIT 1');$q->execute(['id'=>$urlId,'p'=>$project,'t'=>$identity['tenant_id']]);$url=$q->fetchColumn();if(!is_string($url))throw new \RuntimeException('FORBIDDEN');
+ $active=ProjectRepository::activeProject($db,$identity['tenant_id'],$identity['user_id'],$project);
+ if(!$active||!Security::urlAccess($db,$identity['tenant_id'],$project,$urlId))throw new \RuntimeException('FORBIDDEN');
+ $q=$db->prepare('SELECT url FROM project_urls WHERE id=:id AND project_id=:p AND tenant_id=:t LIMIT 1');$q->execute(['id'=>$urlId,'p'=>$project,'t'=>$identity['tenant_id']]);$url=$q->fetchColumn();if(!is_string($url)||strcasecmp((string)parse_url($url,PHP_URL_HOST),$active['hostname'])!==0)throw new \RuntimeException('FORBIDDEN');
  \AIVisiory\Seo\SeoRuntimeGate::assertReady();
  PageCheckLimiter::reserve($db,$identity['tenant_id'],$identity['user_id'],$urlId);
  // Release the PHP session lock before a potentially slow remote HTTP request.

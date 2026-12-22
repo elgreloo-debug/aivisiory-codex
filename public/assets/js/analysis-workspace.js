@@ -73,6 +73,39 @@
    byId('selected-url-id').value=b.dataset.urlId;byId('selected-url').textContent=b.dataset.url;byId('analyze-save').disabled=false;
    refreshPicker();selectedId.dispatchEvent(new Event('change'));}
  });
+ const live=byId('check-published');
+ if(live){
+  const note=byId('check-feedback');
+  const words={
+   ru:['Выберите сохранённый адрес или добавьте страницу выше.','Проверяем страницу…','Открыть результаты и задачи','Лимит проверок исчерпан. Повторите через 15 минут.','Проверьте доступ к проекту и обновите страницу.','Не удалось получить отчёт. Проверьте доступность адреса и повторите позже.'],
+   uk:['Виберіть збережену адресу або додайте сторінку вище.','Перевіряємо сторінку…','Відкрити результати й завдання','Ліміт перевірок вичерпано. Повторіть через 15 хвилин.','Перевірте доступ до проєкту й оновіть сторінку.','Не вдалося отримати звіт. Перевірте доступність адреси й повторіть пізніше.'],
+   en:['Select a saved URL or add a page above.','Checking page…','View results and tasks','Check limit reached. Try again in 15 minutes.','Check your project access and reload the page.','Report unavailable. Check the URL and try again later.']
+  }[c.lang];
+  let busy=false;
+  const sync=()=>{
+   live.disabled=busy||!Number(selectedId.value);
+   note.textContent=busy?words[1]:live.disabled?words[0]:'';
+  };
+  selectedId.addEventListener('change',sync);
+  sync();
+  live.addEventListener('click',async()=>{
+   if(live.disabled)return;
+   const url_id=selectedId.value,url=selectedUrl.textContent,project_id=String(c.project);
+   busy=true;sync();
+   try{
+    const body=new URLSearchParams({project_id,url_id,csrf:byId('intake-form').elements.csrf.value});
+    const res=await fetch('/aivisiory/page-check',{method:'POST',credentials:'same-origin',body});
+    if(!res.ok){note.textContent=words[res.status===429?3:res.status===403?4:5];return;}
+    const data=await res.json();
+    if(data.status!=='SAVED_CHECK'||data.report?.url!==url||!Number.isSafeInteger(data.check_id)||data.check_id<1)throw Error();
+    const params=new URLSearchParams({project_id,url_id,lang:c.lang,check_id:String(data.check_id)});
+    const href='/aivisiory/seo-action-workspace?'+params;
+    note.textContent=url+' · ';
+    const link=add(note,'a',words[2]);link.href=href;
+   }catch{note.textContent=words[5];}
+   finally{busy=false;live.disabled=!Number(selectedId.value);}
+  });
+ }
  const intake=byId('intake-form'),saveUrls=byId('save-urls');
  intake.addEventListener('input',()=>{previewReady=false;saveUrls.disabled=true;});intake.addEventListener('change',()=>{previewReady=false;saveUrls.disabled=true;});
  async function importUrls(mode){

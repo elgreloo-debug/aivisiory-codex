@@ -48,5 +48,19 @@ function localStep(step){
  const verification=row&&step.verification===row[0]?row[locale==='ru'?1:locale==='uk'?2:0]:step.verification;
  return {...step,verification,action:check.recommendation,evidence:check.evidence};
 }
-window.AIVisioryCheckText=Object.freeze({localCheck,localStep});
+const meanings={
+ http_status:[['Доступность страницы','Доступність сторінки','Page availability'],['При ошибке сервера посетитель и поисковый робот могут не получить содержимое страницы.','Через помилку сервера відвідувач і пошуковий робот можуть не отримати вміст сторінки.','A failed response can prevent people and crawlers from accessing the page.']],
+ title:[['Заголовок вкладки','Заголовок вкладки','Page title'],['Заголовок помогает отличить страницу в поиске и среди открытых вкладок.','Заголовок допомагає розрізняти сторінки в пошуку й серед вкладок.','The title helps people identify this page in search and in browser tabs.']],
+ meta_description:[['Описание страницы','Опис сторінки','Page description'],['Поисковик может показать это описание под ссылкой в результатах поиска.','Пошуковик може показати цей опис під посиланням у результатах пошуку.','Search engines may display this description below your link.']],
+ h1:[['Главный заголовок','Головний заголовок','Main heading'],['По главному заголовку читатель понимает, о чём страница.','Головний заголовок допомагає читачеві зрозуміти тему сторінки.','The main heading tells readers what the page is about.']],
+ canonical:[['Основной адрес','Основна адреса','Canonical URL'],['Если контент доступен по разным адресам, этот тег подсказывает поисковику предпочтительный адрес.','Якщо вміст доступний за різними адресами, цей тег підказує пошуковику основну адресу.','When several URLs have the same content, this tag suggests a preferred address to search engines.']],
+ image_alt:[['Описания изображений','Описи зображень','Image descriptions'],['Текст alt передаёт смысл изображения тем, кто его не видит. Для декора оставьте alt пустым.','Текст alt передає зміст зображення тим, хто його не бачить. Для декору залиште alt порожнім.','Alt text explains images to people who cannot see them. Use empty alt text for decorative images.']],
+ html_lang:[['Язык страницы','Мова сторінки','Page language'],['Язык страницы помогает программам чтения с экрана выбрать произношение.','Мова сторінки допомагає екранним читачам обрати вимову.','The page language helps screen readers choose the right pronunciation.']],
+ viewport:[['Отображение на телефоне','Вигляд на телефоні','Mobile layout'],['Без настройки ширины экрана текст на телефоне может выглядеть слишком мелким.','Без налаштування ширини екрана текст на телефоні може бути надто дрібним.','Without a viewport setting, text can appear too small on phones.']]
+};
+function describe(id){
+ const i=locale==='ru'?0:locale==='uk'?1:2;
+ return Object.hasOwn(meanings,id)?{name:meanings[id][0][i],impact:meanings[id][1][i]}:{name:id,impact:''};
+}
+window.AIVisioryCheckText=Object.freeze({localCheck,localStep,describe});
 })();

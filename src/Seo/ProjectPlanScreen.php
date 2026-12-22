@@ -24,7 +24,7 @@ $statuses=[
  'DISMISSED'=>$tr('Отложено','Відкладено','Dismissed')
 ];
 $tabs=['open'=>$tr('Открытые','Відкриті','Open'),'late'=>$tr('Просрочено','Прострочено','Overdue')]+$statuses+
- ['retry'=>$tr('Нужна доработка','Потрібне доопрацювання','Needs another fix')]+
+ ['pending'=>$tr('Ждут проверки','Очікують перевірки','Awaiting recheck'),'retry'=>$tr('Нужна доработка','Потрібне доопрацювання','Needs another fix')]+
  ['fixed'=>$tr('Подтверждено','Підтверджено','Verified fixes'),'all'=>$tr('Все задачи','Усі завдання','All tasks')];
 $priorities=['critical'=>$tr('Критический','Критичний','Critical'),'high'=>$tr('Высокий','Високий','High'),
  'medium'=>$tr('Средний','Середній','Medium'),'low'=>$tr('Низкий','Низький','Low')];
@@ -59,7 +59,35 @@ $save=$tr('Сохранить','Зберегти','Save');
 <?=$tr('Страниц в плане','Сторінок у плані','Pages covered')?> <b><?=$count['pages']-$count['missing']-$count['invalid']?> / <?=$count['pages']?></b>
 <?php if($count['missing']):?> · <?=$tr('Без проверки','Без перевірки','Unchecked')?> <?=$count['missing']?><?php endif?>
 <?php if($count['invalid']):?> · <?=$tr('Отчёт недоступен','Звіт недоступний','Unavailable report')?> <?=$count['invalid']?><?php endif?></p>
-<nav><?php foreach(['open','late','IN_PROGRESS','DONE','fixed'] as $key):?>
+<?php
+$audit='/aivisiory/analysis-workspace?'.http_build_query($base).($count['pages']?'#check-page':'#page-intake');
+$next=match(true){
+ $count['retry']>0=>'retry',
+ $count['pending']>0=>'pending',
+ $count['open']>0=>'open',
+ $count['missing']+$count['invalid']>0=>'audit',
+ $count['fixed']>0=>'fixed',
+ default=>'audit'
+};
+$guide=[
+ 'audit'=>$tr('Выберите страницу и запустите анализ. Здесь появятся задачи по найденным проблемам.','Виберіть сторінку й запустіть аналіз. Тут з’являться завдання за виявленими проблемами.','Choose a page and run an audit to create tasks for issues found.'),
+ 'open'=>$tr('Начните с первой задачи. Внесите изменения на сайте, отметьте выполнение и проверьте страницу повторно.','Почніть із першого завдання. Внесіть зміни на сайті, позначте виконання й перевірте сторінку повторно.','Start with the first task. Edit your site, mark the task done and recheck the page.'),
+ 'pending'=>$tr('Вы отметили задачи выполненными. Повторная проверка покажет, исчезла ли проблема на сайте.','Ви позначили завдання виконаними. Повторна перевірка покаже, чи зникла проблема на сайті.','You marked tasks done. Recheck the page to see if the issue is gone.'),
+ 'retry'=>$tr('Проверка снова нашла ошибку. Убедитесь, что изменения опубликованы по нужному адресу.','Перевірка знову знайшла помилку. Переконайтеся, що зміни опубліковано за потрібною адресою.','The issue persists. Check that your changes are live at the right URL.'),
+ 'fixed'=>$tr('Сравните результаты двух проверок. Влияние на трафик оценивайте отдельно.','Порівняйте результати двох перевірок. Вплив на трафік оцінюйте окремо.','Compare the two checks. Assess traffic impact separately.')
+];
+$focus=in_array($filter,['pending','retry','fixed'],true)&&$data['total']?$filter:$next;
+?>
+<section class="plan-guide">
+<strong><?=$tr('Следующий шаг','Наступний крок','Next step')?></strong>
+<p><?=$guide[$focus]?></p>
+<?php if($focus==='audit'):?>
+<a href="<?=$e($audit)?>"><?=$tr('Открыть аудит','Відкрити аудит','Open audit')?> →</a>
+<?php elseif($filter!==$focus||$search!==''):?>
+<a href="<?=$e($link(['filter'=>$focus,'search'=>'']))?>"><?=$tabs[$focus]?> · <?=$count[$focus]?> →</a>
+<?php endif?>
+</section>
+<nav><?php foreach(['open','late','IN_PROGRESS','pending','fixed'] as $key):?>
 <a href="<?=$e($link(['filter'=>$key,'search'=>'']))?>" data-tab="<?=$key?>" <?=$filter===$key?'aria-current="page"':''?>>
 <?=$tabs[$key]?><strong><?=$count[$key]?></strong></a><?php endforeach?></nav>
 <p class="muted"><?=$tr('«Подтверждено» учитывает только переход от ошибки к успешной проверке в двух последних HTML-отчётах. Сроки считаются по UTC.',
@@ -83,21 +111,32 @@ $save=$tr('Сохранить','Зберегти','Save');
  data-conflict="<?=$tr('Данные изменились. Обновите план.','Дані змінилися. Оновіть план.','Data changed. Refresh the plan.')?>"
  data-error="<?=$tr('Сохранить не удалось. Проверьте дату и доступ.','Не вдалося зберегти. Перевірте дату й доступ.','Could not save. Check the date and your access.')?>"></p>
 <h2><?=$tabs[$filter]?> · <?=$data['total']?></h2>
-<?php if(!$data['items']):?>
+<?php if(!$data['items']&&($search!==''||$filter!=='open'||$count['open'])):?>
 <p><?=$tr('Нет записей для этого отбора.','Немає записів для цього відбору.','No matching records.')?>
 <a href="<?=$e($link(['filter'=>'all','search'=>'']))?>"><?=$tabs['all']?></a></p>
 <?php endif?>
 <?php foreach($data['items'] as $item):
  $id=$item['id'];
  $href=$route.'?'.http_build_query($base+['url_id'=>$item['uid'],'check_id'=>$item['check']]);
- $href.=$filter==='fixed'?'&auto_verify=1#verification':'#action-'.rawurlencode($id);
+ $recheck=$href.'&finding='.rawurlencode($id).'#recheck-run';
+ $href.=$filter==='fixed'?'&auto_verify=1&finding='.rawurlencode($id).'#verification':'#action-'.rawurlencode($id);
 ?>
 <article id="task-<?=$item['uid']?>-<?=$e($id)?>">
 <div><a href="<?=$e($href)?>"><?=$e($item['url'])?> →</a> <?=CheckScore::badge($item,$lang)?>
 <?php if($filter==='fixed'):?>
-<h3>✓ <?=$e($id)?> · <?=$tabs['fixed']?></h3>
+<h3>✓ <span data-check-name="<?=$e($id)?>"><?=$e($id)?></span> · <?=$tabs['fixed']?></h3>
+<dl class="plan-change">
+<?php foreach(['before','after'] as $side):?>
+<dt><?=$side==='before'?$tr('Было','Було','Before'):$tr('Стало','Стало','After')?> · <?=$e($side==='before'?$item['before_time']:$item['time'])?> UTC</dt>
+<dd data-observation="<?=$e($id)?>"><?=$e($item[$side]===''?'—':$item[$side])?></dd>
+<?php endforeach?>
+</dl>
 <?php else:?>
 <h3 data-finding="<?=$e($id)?>"><?=$e($item['action'])?></h3>
+<?php if(!$item['comparable']):?>
+<p><?=$tr('Проверьте результат вручную. Для этой задачи нет автоматического подтверждения по двум HTML-отчётам.','Перевірте результат вручну. Для цього завдання немає автоматичного підтвердження за двома HTML-звітами.','Check this result manually. Two HTML reports cannot automatically verify this task.')?></p>
+<?php endif?>
+<p class="plan-impact" data-impact="<?=$e($id)?>" hidden></p>
 <?php if($item['retry']):?><span class="tag critical" data-retry><?=$tabs['retry']?></span><?php endif?>
 <span class="tag <?=$e($item['priority'])?>"><?=$e($priorities[$item['priority']]??$item['priority'])?></span>
 <?php if($item['late']):?><span class="tag critical"><?=$tabs['late']?></span><?php endif?>
@@ -105,8 +144,11 @@ $save=$tr('Сохранить','Зберегти','Save');
 <?php if($item['outcome']==='REGRESSION'):?><?=$tr('Новая ошибка','Нова помилка','New issue')?><?php endif?>
 <details class="task-proof"><summary><?=$tr('Что найдено и как проверить','Що виявлено та як перевірити','Evidence and verification')?></summary>
 <p data-proof><?=$e($item['evidence'])?></p><p data-verify><?=$e($item['verification'])?></p></details>
+<small><?=$e($item['time'])?> UTC · <?=$e($id)?></small>
+<?php if($item['status']==='DONE'):?>
+<a class="plan-recheck" href="<?=$e($recheck)?>"><?=$tr('Перейти к повторной проверке','Перейти до повторної перевірки','Go to recheck')?> →</a>
 <?php endif?>
-<small><?=$e($item['time'])?><?php if($filter!=='fixed'):?> · <?=$e($id)?><?php endif?></small></div>
+<?php endif?></div>
 <?php if($filter!=='fixed'):?>
 <form method="post" action="/aivisiory/action-progress?lang=<?=$lang?>">
 <?php foreach(['csrf'=>$csrf,'project_id'=>$project,'check_id'=>$item['check'],'url_id'=>$item['uid'],'finding_id'=>$id,'revision'=>$item['revision']] as $key=>$value):?>
