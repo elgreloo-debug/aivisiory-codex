@@ -57,3 +57,53 @@ body nav.client-rail .project-switch a{background:var(--v-action);font-size:22px
  .results td:before{content:attr(data-label);color:#575779;font-weight:600}
  .results td:last-child{border-bottom:none}
 }
+
+/* Text hierarchy for dashboard, reports, menus and forms. */
+body.design-demo{font-size:1rem;line-height:1.55;color:#242940}
+.design-demo main header,.design-demo .title{line-height:1.55;color:#515872}
+body.design-demo main h1{font-size:clamp(1.48rem,2vw,1.85rem);margin-bottom:.32rem;letter-spacing:-.024em;line-height:1.24;font-weight:700}
+body.design-demo main .v-card h2{font-size:1.17rem;line-height:1.38;margin-bottom:.7rem;font-weight:660;letter-spacing:-.016em}
+.design-demo :is(b,strong){font-weight:620}
+.design-demo :is(.row,summary,.finding,table,.bar,.note,.tile b,.v-hero p,.demo-form label,#geo .bar){font-size:.95rem;line-height:1.5;letter-spacing:normal}
+.design-demo :is(.tile b,.demo-form label,th){font-weight:570}
+.design-demo .tile strong,.design-demo .money strong{font-weight:710;letter-spacing:-.03em;line-height:1.3}
+.design-demo :is(.row small,.tag,footer,.tile em,.more,.period,.v-hero small:not(.v-cover small)){font-size:.875rem;line-height:1.48}
+.design-demo .row small{color:#505972}
+.design-demo .row b,.design-demo .url{color:#3449b7;font-weight:560}
+.design-demo :is(.tag,.primary,.outline,button,.demo-bar>a){font-weight:570}
+.design-demo .tile b{letter-spacing:-.01em}
+.design-demo .row,.design-demo .audit-pair summary{padding-block:.6rem}
+.design-demo .audit-pair .bar,.design-demo .finding{padding-block:.24rem}
+.design-demo .audit-pair .note{padding:.8rem 1rem}
+.design-demo main .results td{line-height:1.55;padding:14px 10px}
+.design-demo .results th{padding:10px}
+.design-demo :is(.row,.bar,.finding,summary){color:#282e47}
+.design-demo .catalog small{line-height:1.55}
+.design-demo .demo-form :is(input,textarea,select){font-size:1rem;font-weight:440}
+.design-demo header>div:first-child,.design-demo .title>div:first-child{max-width:78ch;text-wrap:pretty}
+.design-demo .title>div:first-child{margin-right:auto}
+.design-demo .tile .spark{width:42%;bottom:8px}
+@media(min-width:701px){
+ .design-demo .tile{min-height:152px}
+ .design-demo .tile .spark{max-height:42px}
+ .design-demo .tile b{gap:9px}
+ .design-demo .tile em{margin-left:7px}
+ .design-demo .results td:nth-child(2){min-width:218px}
+}
+@media(max-width:700px){
+ body.design-demo:has(>.client-rail)>main{padding-inline:14px}
+ .design-demo .tile b{font-size:.9rem;line-height:1.4;display:grid;align-content:start;min-height:84px}
+ .design-demo .tile em,.design-demo .tag{font-size:.825rem}
+ .design-demo .tile{padding-inline:12px}
+ .design-demo .tile .spark{max-height:27px}
+ .design-demo :is(.bar,#geo .bar){font-size:.9rem}
+ body.design-demo main .v-card h2{font-size:1.1rem}
+ .design-demo .title a,.design-demo .title button{font-size:.875rem;white-space:normal}
+ .design-demo main .results td:nth-child(n){padding:.65rem 0}
+}
+@media(max-width:360px){
+ .design-demo .tiles{grid-template-columns:minmax(0,1fr)}
+ .design-demo .tile b{min-height:0;display:flex;flex-wrap:nowrap}
+ .design-demo .tile{padding:12px}
+ .design-demo .tile .spark{width:32%}
+}
