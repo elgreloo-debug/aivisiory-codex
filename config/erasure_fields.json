@@ -291,6 +291,7 @@
     "url_id": "bigint"
   },
   "seo_action_progress": {
+    "due_on": "date",
     "finding_id": "varchar",
     "fingerprint": "char",
     "project_id": "bigint",

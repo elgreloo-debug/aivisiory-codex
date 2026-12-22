@@ -1,0 +1,44 @@
+'use strict';
+const filters=document.querySelector('#plan-filters');
+if(matchMedia('(max-width:560px)').matches&&!filters.querySelector('input[type=search]').value)filters.open=false;
+const feedback=document.querySelector('#feedback');
+for(const title of document.querySelectorAll('[data-finding]')){
+ title.textContent=window.AIVisioryCheckText.localStep({finding_id:title.dataset.finding,action:title.textContent,evidence:''}).action;
+}
+if(location.hash==='#saved'){
+ feedback.textContent=feedback.dataset.ok;
+ history.replaceState(null,'',location.pathname+location.search);
+}
+const dirty=new Set();
+for(const form of document.querySelectorAll('article form')){
+ form.addEventListener('input',()=>dirty.add(form));
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const button=form.querySelector('button'),error=form.querySelector('[role=alert]');
+  if(button.disabled)return;
+  const body=new URLSearchParams(new FormData(form));
+  error.textContent='';
+  dirty.add(form);
+  for(const control of form.elements)control.disabled=true;
+  try{
+   const response=await fetch(form.action,{method:'POST',body,credentials:'same-origin'});
+   if(!response.ok|| (await response.json()).status!=='OK'){
+    error.textContent=response.status===409?feedback.dataset.conflict:feedback.dataset.error;
+    return;
+   }
+   dirty.delete(form);
+   if(dirty.size){
+    error.textContent=feedback.dataset.ok;
+    return;
+   }
+   const url=new URL(location.href);
+   url.hash='saved';
+   history.replaceState(null,'',url);
+   location.reload();
+  }catch{
+   error.textContent=feedback.dataset.error;
+  }finally{
+   if(dirty.has(form))for(const control of form.elements)control.disabled=false;
+  }
+ });
+}

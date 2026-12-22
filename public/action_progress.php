@@ -45,20 +45,8 @@ try {
  if(!$active->fetchColumn())throw new RuntimeException('FORBIDDEN');
  $stored=PageCheckHistory::reportById($db,$tenant,$project,$url,$ids['check_id']);
  if($stored===null){http_response_code(404);echo json_encode(['error'=>'REPORT_NOT_FOUND']);exit;}
- $report=$stored['report'];
- // Keep the original snapshot intact and support both action-plan layouts.
- if(!isset($report['action_plan'])&&is_array($report['actionable_summary']['action_plan']??null)){
-  $report['action_plan']=$report['actionable_summary']['action_plan'];
- }
- // Legacy PageAnalyzer snapshots have checks but no precomputed action plan.
- // Rebuild only validated plans in memory, retaining the original evidence and identifiers.
- if(!array_key_exists('action_plan',$report)&&!isset($report['actionable_summary'])&&($report['source']??null)==='LIVE_HTML'){
-  require_once __DIR__.'/../src/Seo/PageReportPresenter.php';
-  try{
-   \AIVisiory\Seo\PageReportIntegrity::validate($report);
-   $report['action_plan']=\AIVisiory\Seo\PageReportPresenter::build($report)['action_plan'];
-  }catch(InvalidArgumentException $invalid){/* Unsupported historical format. */}
- }
+ require_once __DIR__.'/../src/Seo/StoredActionPlan.php';
+ $report=\AIVisiory\Seo\StoredActionPlan::prepare($stored['report']);
  require_once __DIR__.'/../src/Seo/A01Presentation.php';
  $lang=match($_GET['lang']??'en'){'ru'=>'ru','ua','uk'=>'uk',default=>'en'};
  $latest=ActionReportFreshness::latestCheckId($db,$tenant,$project,$url);
@@ -90,7 +78,7 @@ try {
    $last->execute([$tenant,$project,$url]);
    $latest=(int)$last->fetchColumn();
    ActionReportFreshness::requireLatest($ids['check_id'],$latest);
-   $report=$repo->save($tenant,$project,$url,$user,$report,$finding,$status);
+   $report=$repo->save($tenant,$project,$url,$user,$report,$finding,$status,array_key_exists('due_on',$input)?$input:[]);
    $db->commit();
   }catch(Throwable $failure){
    if($db->inTransaction())$db->rollBack();

@@ -1,0 +1,89 @@
+"""Synthetic project and two cookie sessions from client_dashboard_fixture.php."""
+import os
+import re
+from playwright.sync_api import sync_playwright
+
+env=os.environ
+assert re.fullmatch(r'127\.0\.0\.1:[0-9]+',env['DASHBOARD_ADDRESS'])
+base='http://'+env['DASHBOARD_ADDRESS']
+root=base+'/aivisiory/'
+project=env['PROJECT']
+route=root+'seo-action-workspace?plan=1&lang=ru&project_id='
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=env['CHROME_BIN'])
+    p=browser.new_page(viewport={'width':360,'height':800})
+    p.set_default_timeout(6000)
+    p.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
+    if env.get('AXE_SCRIPT'):
+        p.add_init_script(path=env['AXE_SCRIPT'])
+    errors=[]
+    p.on('pageerror',lambda err:errors.append(str(err)))
+    def login(key):
+        p.context.clear_cookies()
+        p.context.add_cookies([dict(name='PHPSESSID',value=env[key],url=base)])
+    login('SID')
+    for denied in ('ARCHIVED','REVOKED'):
+        assert p.request.get(route+env[denied]).status==403,denied
+    assert p.goto(route+env['OTHER']).status==200 and not p.locator('article').count()
+    p.goto(root+'dashboard?lang=ru&project_id='+project)
+    p.click('#project-plan')
+    assert p.locator('article').count()==25,p.locator('body').inner_text()[:300]
+    assert p.locator('article').first.locator('.critical').count()==1
+    assert '/plan-11/' in p.locator('article').first.inner_text()
+    assert p.evaluate('document.body.scrollWidth<=innerWidth')
+    for width in (320,390,768,1360):
+        p.set_viewport_size({'width':width,'height':840})
+        assert p.evaluate('document.body.scrollWidth<=innerWidth'),width
+    if env.get('AXE_SCRIPT'):
+        violations=p.evaluate('''async()=> (await axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21aa"]}})).violations.map(x=>[x.id,x.nodes[0].target])''')
+        assert not violations,violations
+    p.set_viewport_size({'width':360,'height':800})
+    assert p.locator('[data-tab=fixed] strong').inner_text()=='1'
+    p.locator('footer a').last.click()
+    assert 'page=2' in p.url
+    p.locator('[data-tab=fixed]').click()
+    assert p.locator('article').count()==1 and not p.locator('article form').count()
+    assert 'http_status' in p.locator('article').inner_text()
+    p.goto(route+project+'&search=/plan-1/')
+    assert p.locator('article').count()==7
+    card=p.locator('article').filter(has=p.locator('[data-finding=h1]'))
+    form=card.locator('form')
+    def values():
+        return form.evaluate('f=>Object.fromEntries(new FormData(f))')
+    before=values()
+    endpoint=root+'action-progress?lang=ru'
+    assert p.request.post(endpoint,form={**before,'due_on':'2027-02-29'}).status==422
+    assert p.request.post(endpoint,form={**before,'csrf':'bad'}).status==403
+    form.locator('select').select_option('IN_PROGRESS')
+    form.locator('input[type=date]').fill('2020-02-29')
+    with p.expect_navigation():
+        form.locator('button').click()
+    assert values()['due_on']=='2020-02-29'
+    assert p.request.post(endpoint,form=before).status==409
+    p.goto(route+project+'&sort=date')
+    assert '/plan-1/' in p.locator('article').first.inner_text()
+    p.locator('[data-tab=late]').click()
+    assert p.locator('article').count()==1
+    card.locator('a').click()
+    status=p.locator('#action-h1 select')
+    assert status.input_value()=='IN_PROGRESS'
+    assert p.evaluate('document.activeElement.id')=='action-h1'
+    with p.expect_response(lambda r:'/action-progress?' in r.url and r.request.method=='POST') as saved:
+        status.select_option('DONE')
+    assert saved.value.status==200
+    p.goto(route+project+'&filter=DONE&search=/plan-1/')
+    assert values()['due_on']=='2020-02-29'
+    assert p.locator('[data-tab=late] strong').inner_text()=='0'
+    assert p.locator('[data-tab=fixed] strong').inner_text()=='1'
+    with p.expect_navigation():
+        form.locator('input[type=date]').fill('')
+        form.locator('button').click()
+    assert values()['due_on']==''
+    login('READER')
+    for lang in ('en','ua'):
+        p.goto(route.replace('lang=ru','lang='+lang)+project+'&search=/plan-1/')
+        assert values()['status']=='NOT_STARTED' and not values()['due_on']
+        assert p.evaluate('document.body.scrollWidth<=innerWidth')
+    assert not errors,errors
+    print('PASS project plan: 13 URLs, priority, paging, status, dates, conflicts, verification, access and locales')
+    browser.close()

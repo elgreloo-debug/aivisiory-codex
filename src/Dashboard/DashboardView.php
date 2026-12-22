@@ -187,7 +187,12 @@ final class DashboardView {
   // Only an explicitly chosen, accessible project can bypass the project picker.
   $workflowLink='/aivisiory/analysis-workspace?'.http_build_query(['lang'=>$locale]+($firstId?['project_id'=>$firstId]:[]));
   $menuTitle=['ru'=>'Меню аккаунта','uk'=>'Меню акаунта','en'=>'Account menu'][$locale];
-  $workspaceNav='<nav class="workspace-nav" aria-label="'.$e($productText['spaces']).'"><strong>'.$e($productText['spaces']).'</strong><a href="#service-history">'.(['ru'=>'Мои отчёты','en'=>'My reports','uk'=>'Мої звіти'][$locale]).'</a><a href="#recent-reports">'.(['ru'=>'История SEO','en'=>'SEO history','uk'=>'Історія SEO'][$locale]).'</a><a href="'.$e($workflowLink).'">'.$e($productText['optimizer']).'</a><a href="/aivisiory/project-seo-comparison'.$e($projectQuery).'">'.$e($productText['competitors']).'</a><a href="/aivisiory/seo-reports'.$e($projectQuery).'">'.$e($productText['results']).'</a></nav>';
+  $workspaceNav='<nav class="workspace-nav" aria-label="'.$e($productText['spaces']).'"><strong>'.$e($productText['spaces']).'</strong><a href="#service-history">'.(['ru'=>'Мои отчёты','en'=>'My reports','uk'=>'Мої звіти'][$locale]).'</a><a href="#recent-reports">'.(['ru'=>'История SEO','en'=>'SEO history','uk'=>'Історія SEO'][$locale]).'</a><a href="'.$e($workflowLink).'">'.$e($productText['optimizer']).'</a><a href="/aivisiory/project-seo-comparison'.$e($projectQuery).'">'.$e($productText['competitors']).'</a><a href="/aivisiory/seo-reports'.$e($projectQuery).'">'.$e($productText['results']).'</a>';
+  if ($selectedId) {
+   $planLabel=['ru'=>'SEO-план проекта','en'=>'Project SEO plan','uk'=>'SEO-план проєкту'][$locale];
+   $workspaceNav.='<a id="project-plan" href="/aivisiory/seo-action-workspace'.$e($projectQuery).'&amp;plan=1">'.$planLabel.'</a>';
+  }
+  $workspaceNav.='</nav>';
   $manualOptions='<option value="" disabled selected>'.$e($d['select_project']).'</option>'.$options;
   if($selectedId>0){$options=str_replace('<option value="'.$selectedId.'">','<option value="'.$selectedId.'" selected>',$options);}
   $options='<option value="" disabled'.($selectedId===0?' selected':'').'>'.$e($d['select_project']).'</option>'.$options;

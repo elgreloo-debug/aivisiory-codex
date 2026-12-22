@@ -1,0 +1,113 @@
+<?php
+declare(strict_types=1);
+use AIVisiory\Security\Security;
+use AIVisiory\Infrastructure\Db;
+use AIVisiory\Seo\ProjectPlan;
+require_once __DIR__.'/ProjectPlan.php';
+require_once __DIR__.'/../Db.php';
+
+if ($_SERVER['REQUEST_METHOD']!=='GET') { header('Allow: GET'); http_response_code(405); exit; }
+$project=filter_var($_GET['project_id']??0,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+$filter=$_GET['filter']??'open';
+$search=$_GET['search']??'';
+$sort=$_GET['sort']??'priority';
+$page=filter_var($_GET['page']??1,FILTER_VALIDATE_INT);
+$tr=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk'=>$uk,default=>$en};
+$e=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+$title=$tr('SEO-план проекта','SEO-план проєкту','Project SEO plan');
+$statuses=[
+ 'NOT_STARTED'=>$tr('Не начато','Не розпочато','Not started'),
+ 'IN_PROGRESS'=>$tr('В работе','У роботі','In progress'),
+ 'DONE'=>$tr('Отмечено выполненным','Позначено виконаним','Marked done'),
+ 'DISMISSED'=>$tr('Отложено','Відкладено','Dismissed')
+];
+$tabs=['open'=>$tr('Открытые','Відкриті','Open'),'late'=>$tr('Просрочено','Прострочено','Overdue')]+$statuses+
+ ['fixed'=>$tr('Подтверждено','Підтверджено','Verified fixes'),'all'=>$tr('Все задачи','Усі завдання','All tasks')];
+$priorities=['critical'=>$tr('Критический','Критичний','Critical'),'high'=>$tr('Высокий','Високий','High'),
+ 'medium'=>$tr('Средний','Середній','Medium'),'low'=>$tr('Низкий','Низький','Low')];
+if (!$project||!is_string($filter)||!isset($tabs[$filter])||!is_string($search)||strlen($search)>512||
+    !in_array($sort,['date','priority'],true)||!$page||$page<1) { http_response_code(422); exit; }
+try {
+ $identity=Security::requireIdentity($_SESSION);
+ $data=(new ProjectPlan(Db::connect(),$identity['tenant_id'],$project,$identity['user_id']))->read($filter,trim($search),$sort,$page);
+} catch (Throwable $err) {
+ $code=Security::errorCode($err);
+ http_response_code($code===500?503:$code);
+ echo $tr('План недоступен. Проверьте доступ к проекту.','План недоступний. Перевірте доступ до проєкту.','Plan unavailable. Check project access.');
+ exit;
+}
+$count=$data['counts'];
+$route='/aivisiory/seo-action-workspace';
+$base=['lang'=>$lang,'project_id'=>$project];
+$link=static fn(array $params)=>$route.'?'.http_build_query($base+$params+['plan'=>'1','filter'=>$filter,'sort'=>$sort,'search'=>$search]);
+$save=$tr('Сохранить','Зберегти','Save');
+?>
+<!doctype html>
+<html lang="<?=$lang?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><?=$title?> · <?=$e($data['host'])?></title>
+<link rel="stylesheet" href="/aivisiory/assets/css/project-plan.css">
+<script defer src="/aivisiory/assets/js/seo-check-text.js"></script>
+<script defer src="/aivisiory/assets/js/project-plan.js"></script></head>
+<body><header><a href="/aivisiory/dashboard?<?=$e(http_build_query($base))?>">← AIVisiory</a> / <?=$e($data['host'])?></header>
+<main>
+<h1><?=$title?></h1>
+<p><?=$tr('Мои задачи по последним отчётам','Мої завдання за останніми звітами','My tasks from the latest reports')?> ·
+<?=$tr('Страниц в плане','Сторінок у плані','Pages covered')?> <b><?=$count['pages']-$count['missing']-$count['invalid']?> / <?=$count['pages']?></b>
+<?php if($count['missing']):?> · <?=$tr('Без проверки','Без перевірки','Unchecked')?> <?=$count['missing']?><?php endif?>
+<?php if($count['invalid']):?> · <?=$tr('Отчёт недоступен','Звіт недоступний','Unavailable report')?> <?=$count['invalid']?><?php endif?></p>
+<nav><?php foreach(['open','late','IN_PROGRESS','DONE','fixed'] as $key):?>
+<a href="<?=$e($link(['filter'=>$key,'search'=>'']))?>" data-tab="<?=$key?>" <?=$filter===$key?'aria-current="page"':''?>>
+<?=$tabs[$key]?><strong><?=$count[$key]?></strong></a><?php endforeach?></nav>
+<p class="muted"><?=$tr('«Подтверждено» учитывает только переход от ошибки к успешной проверке в двух последних HTML-отчётах. Сроки считаются по UTC.',
+'«Підтверджено» враховує лише перехід від помилки до успіху в останніх двох HTML-звітах. Терміни за UTC.',
+'Verified fixes require a failed check followed by a pass in the two latest HTML reports. Dates use UTC.')?></p>
+<details id="plan-filters" open><summary><?=$tr('Поиск и сортировка','Пошук і сортування','Search and sort')?></summary>
+<form class="filters" method="get" action="<?=$route?>">
+<?php foreach($base+['plan'=>1] as $k=>$v):?><input type="hidden" name="<?=$k?>" value="<?=$v?>"><?php endforeach?>
+<label>URL<input type="search" name="search" value="<?=$e($search)?>" placeholder="/catalog/"></label>
+<label><?=$tr('Показать','Показати','Show')?><select name="filter"><?php foreach($tabs as $k=>$v):?>
+<option value="<?=$k?>" <?=$filter===$k?'selected':''?>><?=$v?></option><?php endforeach?></select></label>
+<label><?=$tr('Сортировка','Сортування','Order by')?><select name="sort">
+<option value="priority"><?=$tr('По приоритету','За пріоритетом','Priority')?></option>
+<option value="date" <?=$sort==='date'?'selected':''?>><?=$tr('По сроку','За терміном','Due date')?></option></select></label>
+<button><?=$tr('Применить','Застосувати','Apply')?></button></form></details>
+<p role="status" id="feedback" data-ok="<?=$tr('Изменения сохранены','Зміни збережено','Changes saved')?>"
+ data-conflict="<?=$tr('Данные изменились. Обновите план.','Дані змінилися. Оновіть план.','Data changed. Refresh the plan.')?>"
+ data-error="<?=$tr('Сохранить не удалось. Проверьте дату и доступ.','Не вдалося зберегти. Перевірте дату й доступ.','Could not save. Check the date and your access.')?>"></p>
+<h2><?=$tabs[$filter]?> · <?=$data['total']?></h2>
+<?php if(!$data['items']):?>
+<p><?=$tr('Нет записей для этого отбора.','Немає записів для цього відбору.','No matching records.')?>
+<a href="<?=$e($link(['filter'=>'all','search'=>'']))?>"><?=$tabs['all']?></a></p>
+<?php endif?>
+<?php foreach($data['items'] as $item):
+ $id=$item['id'];
+ $href=$route.'?'.http_build_query($base+['url_id'=>$item['uid'],'check_id'=>$item['check']]);
+ $href.=$filter==='fixed'?'&auto_verify=1#verification':'#action-'.rawurlencode($id);
+?>
+<article id="task-<?=$item['uid']?>-<?=$e($id)?>">
+<div><a href="<?=$e($href)?>"><?=$e($item['url'])?> →</a>
+<?php if($filter==='fixed'):?>
+<h3>✓ <?=$e($id)?> · <?=$tabs['fixed']?></h3>
+<?php else:?>
+<h3 data-finding="<?=$e($id)?>"><?=$e($item['action'])?></h3>
+<span class="tag <?=$e($item['priority'])?>"><?=$e($priorities[$item['priority']]??$item['priority'])?></span>
+<?php if($item['late']):?><span class="tag critical"><?=$tabs['late']?></span><?php endif?>
+<?php if($item['outcome']==='STILL_PRESENT'):?><?=$tr('Ошибка сохраняется','Помилка залишається','Issue still present')?><?php endif?>
+<?php if($item['outcome']==='REGRESSION'):?><?=$tr('Новая ошибка','Нова помилка','New issue')?><?php endif?>
+<?php endif?>
+<small><?=$e($item['time'])?><?php if($filter!=='fixed'):?> · <?=$e($id)?><?php endif?></small></div>
+<?php if($filter!=='fixed'):?>
+<form method="post" action="/aivisiory/action-progress?lang=<?=$lang?>">
+<?php foreach(['csrf'=>$csrf,'project_id'=>$project,'check_id'=>$item['check'],'url_id'=>$item['uid'],'finding_id'=>$id,'revision'=>$item['revision']] as $key=>$value):?>
+<input type="hidden" name="<?=$key?>" value="<?=$e($value)?>"><?php endforeach?>
+<label><?=$tr('Статус','Статус','Status')?><select name="status"><?php foreach($statuses as $key=>$text):?>
+<option value="<?=$key?>" <?=$key===$item['status']?'selected':''?>><?=$text?></option><?php endforeach?></select></label>
+<label><?=$tr('Срок','Термін','Due date')?><input type="date" min="1000-01-01" max="9999-12-31" name="due_on" value="<?=$e($item['due'])?>"></label>
+<button><?=$save?></button><span role="alert"></span>
+</form><?php endif?></article>
+<?php endforeach?>
+<footer><?php foreach([-1,1] as $offset):
+ $n=$data['page']+$offset;
+ if($n>0&&$n<=$data['pages']):?><a href="<?=$e($link(['page'=>$n]))?>"><?=$offset<0?'← '.$tr('Назад','Назад','Previous'):$tr('Далее','Далі','Next').' →'?></a><?php endif;endforeach?>
+<?=$data['page']?> / <?=$data['pages']?></footer>
+</main></body></html>

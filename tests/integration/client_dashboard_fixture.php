@@ -69,6 +69,18 @@ try{
  if(!$probe)throw new RuntimeException('SERVER_NOT_READY');
  putenv("DASHBOARD_ADDRESS=$address");
  exec('python3 tests/integration/client_dashboard_browser.py',$lines,$exit);
+ if ($exit===0) {
+  // More than one read batch and one result page. Keep the original dashboard totals intact.
+  for ($i=1;$i<=11;$i++) {
+   $extraUrl='https://large.example/plan-'.$i.'/';
+   $db->prepare('INSERT INTO project_urls (tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')
+    ->execute([$t,$p,$extraUrl,hash('sha256',$extraUrl,true)]);
+   $extraId=(int)$db->lastInsertId();
+   $extra=AIVisiory\Seo\PageAnalyzer::analyze($html,$extraUrl,$i===11?404:200);
+   AIVisiory\Seo\PageCheckHistory::save($db,$t,$p,$extraId,$u,$extra);
+  }
+  exec('python3 tests/integration/project_plan_browser.py',$lines,$exit);
+ }
  $snapshot->execute([$check,$t]);
  if(!$before||$before!==$snapshot->fetchColumn())throw new RuntimeException('REPORT_CHANGED');
 }finally{
