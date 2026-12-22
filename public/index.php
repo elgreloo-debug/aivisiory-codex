@@ -29,9 +29,10 @@ try {
  $role=ProjectRepository::membershipRole($db,$identity['tenant_id'],$identity['user_id']);
  if($role===null)dashboardError(403,$locale,['en'=>'Access denied','ru'=>'Нет доступа','uk'=>'Немає доступу'][$locale]);
  // Each GET form carries only the other panel's filters under distinct names.
- $input=$_GET;
+ require_once __DIR__.'/../src/Ui/ProjectBar.php';
+ $input=['lang'=>$locale]+$_GET;
  foreach(['report_url','report_status','report_sort','report_from','report_to','report_page',
-          'service_kind','service_number','service_state','service_order','service_from','service_to','service_page'] as $key){
+          'service_kind','service_number','service_state','service_order','service_from','service_to','service_page','service_blocks','report_blocks'] as $key){
   if(!isset($input[$key])&&isset($input['keep_'.$key]))$input[$key]=$input['keep_'.$key];
  }
  $integer=static function(string $key,int $default)use($input):int {
@@ -44,6 +45,7 @@ try {
  if(!$scope)dashboardError(404,$locale,['en'=>'Project unavailable','ru'=>'Проект недоступен','uk'=>'Проєкт недоступний'][$locale]);
  $scope['explicit_project']=$integer('project_id',0);
  $active=$scope['active'];
+ $scope['all_options']=\AIVisiory\Ui\ProjectBar::options($db,$identity['tenant_id'],$identity['user_id']);
  foreach(['report_url','report_status','report_sort','report_from','report_to'] as $key){
   if(isset($input[$key])&&!is_string($input[$key]))throw new InvalidArgumentException('INVALID_FILTER');
  }
@@ -53,8 +55,11 @@ try {
  $to=$input['report_to']??'';
  $sort=$input['report_sort']??'newest';
  $page=$integer('report_page',1);
- if(!in_array($sort,['newest','oldest','most_issues','fewest_issues'],true))throw new InvalidArgumentException('INVALID_SORT');
- $result=$active?RecentReports::pageForProject($db,$identity['tenant_id'],$identity['user_id'],$active,$page,20,$reportUrl,$reportStatus,$from,$to,$sort):['rows'=>[],'total'=>0,'page'=>1,'pages'=>1];
+ $blocks=$integer('report_blocks',1);
+ if($blocks>5)throw new InvalidArgumentException('INVALID_FILTER');
+ $scope['report_blocks']=$blocks;
+ if(!in_array($sort,['newest','oldest','most_issues','fewest_issues','url','url_desc','score','low_score','passed','progress','done'],true))throw new InvalidArgumentException('INVALID_SORT');
+ $result=$active?RecentReports::pageForProject($db,$identity['tenant_id'],$identity['user_id'],$active,$page,20,$reportUrl,$reportStatus,$from,$to,$sort,$blocks):['rows'=>[],'total'=>0,'page'=>1,'pages'=>1];
  if ($active && \AIVisiory\Google\ProjectReports::client()) {
   require_once __DIR__.'/../src/Google/TrendHistory.php';
   $scope['traffic_alerts']=\AIVisiory\Google\TrendHistory::alerts($db,$identity['tenant_id'],$active,$identity['user_id']);

@@ -11,6 +11,7 @@ require_once __DIR__."/SandboxFeed.php";
 
 final class Page {
     public static function render(int $project,string $host,string $lang,array $params,?array $history=null):void {
+        $tableRows=[];$tools=$bar='';
         $catalog=json_decode(file_get_contents(__DIR__.'/../../config/research_services.json'),true,16,JSON_THROW_ON_ERROR);
         $num=static function(string $key,int $default=0)use($params):int{
             $x=$params[$key]??(string)$default;
@@ -45,13 +46,25 @@ final class Page {
         };
         $term=$s->ideas[$s->q]['keyword'];
         $source=$id>=81?'Groq · '.$t('локальный расчёт без модели|локальний розрахунок без моделі|local rules without model'):'DataForSEO · '.$t('пример данных|приклад даних|sample data');
+        $tableRows=$rows;
+        if(PHP_SAPI!=='cli'){
+            require_once __DIR__.'/../Ui/Grid.php';
+            require_once __DIR__.'/../Ui/ProjectBar.php';
+            $connection=\AIVisiory\Infrastructure\Db::connect();
+            $who=\AIVisiory\Security\Security::requireIdentity($_SESSION);
+            $options=\AIVisiory\Ui\ProjectBar::options($connection,$who['tenant_id'],$who['user_id']);
+            $bar=\AIVisiory\Ui\ProjectBar::render($options,$project,$lang,'research',$id);
+            $baseParams=['lang'=>$lang,'project_id'=>$project,'research'=>$id,'market'=>$s->market,'device'=>$s->device,'term'=>$s->q,'rival'=>$s->rival,'depth'=>$s->depth];
+            if(isset($params['version'])&&is_scalar($params['version']))$baseParams['version']=(int)$params['version'];
+            [$tableRows,$tools]=\AIVisiory\Ui\Grid::computed($connection,$params,$lang,array_map($t,$headers),$rows,$baseParams);
+        }
         ?>
 <!doctype html>
 <html lang="<?=$lang?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?=$e($title)?> · AIVisiory</title>
 <link rel="stylesheet" href="/aivisiory/assets/css/research.css">
 <script defer src="/aivisiory/assets/js/report-csv.js"></script>
-<script defer src="/aivisiory/assets/js/research.js"></script><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script></head>
+<script defer src="/aivisiory/assets/js/research.js"></script><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script><link rel="stylesheet" href="/aivisiory/assets/css/grid.css"></head>
 <body>
 <a class="skip-report" href="#research-main"><?=$t('К содержанию|До вмісту|Skip to content')?></a>
 <aside><a class="brand" href="<?=$e($base)?>">AIVisiory<span>.</span></a>
@@ -63,7 +76,7 @@ final class Page {
 <?php foreach($ids as $n):?>
 <a href="<?=$url($n)?>" <?=$id===$n?'aria-current="page"':''?>><small><?=$n?></small> <?=$e($ordered[$n])?></a>
 <?php endforeach?></details><?php endforeach?></nav></details></aside>
-<main id="research-main" tabindex="-1">
+<main id="research-main" tabindex="-1"><?=$bar?>
 <header id="report-context" data-date="2026-11-28" data-project="<?=$project?>"><b><?=$e($host)?></b><span><?=$history===null?'DEMO · 28.11.2026':$t('Личные данные и пример DEMO|Приватні дані та приклад DEMO|Private data and DEMO example')?></span></header>
 <h1><?=$e($title)?></h1>
 <?php if(in_array($id,[44,45,46,47,50,57,73],true)) SerpPanel::show($project,$host,$lang); ?>
@@ -94,9 +107,9 @@ foreach(array_diff_key($remember,$visible) as $name=>$value)
 <div class="bar"><h2><?=$t('Результаты|Результати|Results')?> · <?=count($rows)?></h2>
 <button type="button" id="download" aria-describedby="filter-status" data-file="demo-<?=$id?>">↓ CSV</button></div>
 <?php if($note!==''):?><p><?=$e($note)?></p><?php endif?>
-<div class="scroll" tabindex="0" role="region" aria-label="<?=$e($title)?>">
+<?=$tools?><div class="scroll" tabindex="0" role="region" aria-label="<?=$e($title)?>">
 <table><thead><tr><?php foreach($headers as $h):?><th scope="col"><?=$e($t($h))?></th><?php endforeach?></tr></thead>
-<tbody><?php $rowNumber=0; foreach($rows as $row): ++$rowNumber;
+<tbody><?php foreach($tableRows as $original=>$row): $rowNumber=$original+1;
 $anchor=match(true){
     $id>=81=>'advice-row-'.$rowNumber,
     $id===50=>'comparison-row-'.$rowNumber,

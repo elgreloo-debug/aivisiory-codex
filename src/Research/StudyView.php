@@ -66,6 +66,18 @@ try{
 }
 $title=$tr(Study::TYPES[$type]);
 $labels=require __DIR__.'/StudyLabels.php';
+require_once __DIR__.'/../Ui/Grid.php';
+require_once __DIR__.'/../Ui/ProjectBar.php';
+$pick=\AIVisiory\Ui\ProjectBar::options($db,$id['tenant_id'],$id['user_id']);
+$bar=\AIVisiory\Ui\ProjectBar::render($pick,$project,$lang,'study',$type);
+$tools='';
+$shown=$results;
+if($results){
+    $titles=array_map(static fn($k)=>isset($labels[$k])?$tr($labels[$k]):$k,array_keys($results[0]));
+    [$shown,$tools]=\AIVisiory\Ui\Grid::computed($db,$_GET,$lang,$titles,$results,
+        ['project_id'=>$project,'lang'=>$lang,'study'=>$type]+($version?['version'=>$version]:[]));
+    $shown=array_values($shown);
+}
 $name=$selected['label']??'DEMO';
 $hint=match($type){
 10=>'GSC · query + url + clicks. Для zero и searches нужен отдельный источник измерений.|GSC · query + url + clicks. Для zero та searches потрібне окреме джерело.|GSC · query + url + clicks. Use measured search behavior for zero and searches.',
@@ -86,10 +98,10 @@ $hint=match($type){
 <title><?=$e($title)?> · AIVisiory</title>
 <link rel="stylesheet" href="/aivisiory/assets/css/study.css">
 <script src="/aivisiory/assets/js/report-csv.js" defer></script>
-<script src="/aivisiory/assets/js/study.js" defer></script><link rel="stylesheet" href="/aivisiory/assets/css/cabinet.css"><script src="/aivisiory/assets/js/cabinet.js" defer></script><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script></head>
+<script src="/aivisiory/assets/js/study.js" defer></script><link rel="stylesheet" href="/aivisiory/assets/css/cabinet.css"><script src="/aivisiory/assets/js/cabinet.js" defer></script><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script><link rel="stylesheet" href="/aivisiory/assets/css/grid.css"></head>
 <body class="study-client"><?php require_once __DIR__.'/../Navigation/ClientRail.php';
 echo \AIVisiory\Navigation\ClientRail::html('study',$lang,$project,$active['hostname']);?><header><a href="<?=$e($back)?>">← <?=$e($active['hostname'])?></a> · AIVisiory</header>
-<main>
+<main><?=$bar?>
 <form method="get"><input type="hidden" name="project_id" value="<?=$project?>"><input type="hidden" name="lang" value="<?=$lang?>">
 <label><?=$tr('Раздел|Розділ|Section')?> <select name="study">
 <?php foreach(Study::TYPES as $k=>$text):?><option value="<?=$k?>" <?=$type===$k?'selected':''?>><?=$tr($text)?></option><?php endforeach?>
@@ -133,14 +145,14 @@ echo \AIVisiory\Navigation\ClientRail::html('study',$lang,$project,$active['host
 <p role="status"><?=$tr('GA4 · данные ограничены. PARTIAL — часть строк, THRESHOLDED — пороги, SAMPLED — выборка, GROUPED — объединение строк. Не используйте их как полный итог.|GA4 · дані обмежено. PARTIAL — частина рядків, THRESHOLDED — пороги, SAMPLED — вибірка, GROUPED — об’єднання рядків. Не вважайте їх повним підсумком.|GA4 data limitations. PARTIAL — missing rows, THRESHOLDED — privacy thresholds, SAMPLED — sampling, GROUPED — grouped rows. Do not treat these as complete totals.')?></p>
 <?php endif?>
 <?php if($version):?><p>#<?=$version?> · <?=$tr('Дубли исключены|Дублі вилучено|Duplicates removed')?> <?=$selected['duplicates']?></p><?php endif?>
-<?php if($type===21):?><label><?=$tr('Филиал|Філія|Branch')?> <select id="location"><?php foreach($results as $i=>$item):?><option value="<?=$i?>"><?=$e($item['branch'].' · '.$item['location'])?></option><?php endforeach?></select></label><?php endif?>
+<?=$tools?><?php if($type===21):?><label><?=$tr('Филиал|Філія|Branch')?> <select id="location"><?php foreach($shown as $i=>$item):?><option value="<?=$i?>"><?=$e($item['branch'].' · '.$item['location'])?></option><?php endforeach?></select></label><?php endif?>
 <div class="table-actions">
 <details class="study-columns" hidden><summary><?=$tr('Столбцы|Стовпці|Columns')?></summary>
 <div><button type="button" id="all-columns"><?=$tr('Показать все|Показати всі|Show all')?></button></div></details><button type="button" id="csv"><?=$tr('Скачать|Завантажити|Download')?> CSV</button>
 <label><?=$tr('Поиск в отчёте|Пошук у звіті|Search report')?> <input type="search" id="filter"></label> <output id="count" aria-live="polite"></output></div>
 <div id="study-grid" role="region" tabindex="0" aria-label="<?=$title?>">
 <table><caption><?=$title?></caption><thead><tr><?php foreach(array_keys($results[0]) as $k):?><th scope="col" data-key="<?=$e($k)?>"><?=$e(isset($labels[$k])?$tr($labels[$k]):$k)?></th><?php endforeach?></tr></thead>
-<tbody><?php foreach($results as $r):?><tr><?php foreach($r as $v):?><td><?=$v===null?'—':(is_bool($v)?($v?$tr('Да|Так|Yes'):$tr('Нет|Ні|No')):$e($v))?></td><?php endforeach?></tr><?php endforeach?></tbody></table></div>
+<tbody><?php foreach($shown as $r):?><tr><?php foreach($r as $v):?><td><?=$v===null?'—':(is_bool($v)?($v?$tr('Да|Так|Yes'):$tr('Нет|Ні|No')):$e($v))?></td><?php endforeach?></tr><?php endforeach?></tbody></table></div>
 </section><?php endif?>
 <?php if($results&&$version&&$type===13):?><details><summary>Disavow</summary><form id="disavow" method="post"><p role="alert" hidden><?=$tr("Проверьте выбор и доступ|Перевірте вибір і доступ|Check selection and access")?></p><?=$csrf?>
 <?php foreach(array_unique(array_column($results,'domain')) as $d):if($d===$active['hostname'])continue;?>

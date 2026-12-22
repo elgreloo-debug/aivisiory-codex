@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Dashboard;
+require_once __DIR__.'/../Ui/CheckScore.php';
+require_once __DIR__.'/../Ui/Grid.php';
+use AIVisiory\Ui\{CheckScore,Grid};
 final class ProjectRepository {
  public static function listForUser(\PDO $db,int $tenant,int $user,int $limit=20,int $offset=0):array {
   if($tenant<1||$user<1)throw new \InvalidArgumentException('INVALID_SCOPE');
@@ -34,24 +37,41 @@ final class ProjectRepository {
  /** Resolve a deep link within the caller's active projects, including later pages. */
  public static function dashboardPage(\PDO $db,int $tenant,int $user,int $requested,int $page,array $filters=[]):array {
   if(min($tenant,$user,$page)<1||$requested<0)throw new \InvalidArgumentException('INVALID_SCOPE');
-  $scope=' FROM projects p
+  $joins=' FROM projects p
    JOIN project_memberships pm ON pm.tenant_id=p.tenant_id AND pm.project_id=p.id AND pm.user_id=? AND pm.revoked_at IS NULL
-   JOIN tenant_memberships tm ON tm.tenant_id=p.tenant_id AND tm.user_id=pm.user_id AND tm.revoked_at IS NULL
-   WHERE p.tenant_id=? AND p.archived_at IS NULL';
-  $q=$db->prepare('SELECT COUNT(*) AS total,COUNT(CASE WHEN p.id>? THEN 1 END) AS newer'.$scope);
-  $q->execute([$requested,$user,$tenant]);
+   JOIN tenant_memberships tm ON tm.tenant_id=p.tenant_id AND tm.user_id=pm.user_id AND tm.revoked_at IS NULL';
+  $conditions=' WHERE p.tenant_id=? AND p.archived_at IS NULL';
+  $scope=$joins.$conditions;
+  $lang=in_array($filters['lang']??'', ['ru','uk','en'],true)?$filters['lang']:'ru';
+  $grid=new Grid($filters,$lang,20,['added'=>['ru'=>'Дата','uk'=>'Дата','en'=>'Date'][$lang],'site'=>'URL',
+    'score'=>['ru'=>'Оценка','uk'=>'Оцінка','en'=>'Score'][$lang],'urls'=>'URL ×','checks'=>['ru'=>'Анализы','uk'=>'Аналізи','en'=>'Checks'][$lang]],'project');
+  $order=$grid->order(['added'=>'created_at','site'=>'hostname','score'=>'check_score','urls'=>'url_count','checks'=>'analysis_count'],'id DESC');
+  if($grid->sort==='score')$order='check_score IS NULL,'.$order;
+  $base='SELECT p.id,p.hostname,p.created_at,
+   (SELECT COUNT(*) FROM seo_page_checks c WHERE c.tenant_id=p.tenant_id AND c.project_id=p.id) AS analysis_count,
+   stats.url_count,stats.rated,stats.check_score '. $joins.
+    ' JOIN LATERAL (SELECT COUNT(*) AS url_count,COUNT('.CheckScore::VALUE.') AS rated,AVG('.CheckScore::VALUE.') AS check_score
+     FROM project_urls pu '.CheckScore::LATEST.' WHERE pu.tenant_id=p.tenant_id AND pu.project_id=p.id) stats ON TRUE'.$conditions;
+  $ranked='WITH active_projects AS ('.$base.'), numbered AS
+    (SELECT active_projects.*,ROW_NUMBER() OVER (ORDER BY '.$order.') AS rn FROM active_projects) ';
+  if ($requested) {
+   $q=$db->prepare($ranked.'SELECT COUNT(*) AS total,MAX(IF(id=?,rn,NULL)) AS pos FROM numbered');
+   $q->execute([$user,$tenant,$requested]);
+  } else {
+   $q=$db->prepare('SELECT COUNT(*) AS total'.$scope);
+   $q->execute([$user,$tenant]);
+  }
   $counts=$q->fetch(\PDO::FETCH_ASSOC);
+  if($requested&&!$counts['pos'])return [];
   $total=(int)$counts['total'];
   $pages=max(1,(int)ceil($total/20));
-  $page=$requested?intdiv((int)$counts['newer'],20)+1:min($page,$pages);
-  $q=$db->prepare('SELECT p.id,p.hostname,p.created_at,
-   (SELECT COUNT(*) FROM seo_page_checks c WHERE c.tenant_id=p.tenant_id AND c.project_id=p.id) AS analysis_count,
-   (SELECT COUNT(*) FROM project_urls pu WHERE pu.tenant_id=p.tenant_id AND pu.project_id=p.id) AS url_count
-   '.$scope.' ORDER BY p.id DESC LIMIT 20 OFFSET '.(($page-1)*20));
+  $page=$requested?intdiv((int)$counts['pos']-1,20)+1:min($page,$pages);
+  $q=$db->prepare($ranked.'SELECT * FROM numbered ORDER BY rn LIMIT '.$grid->limit.' OFFSET '.(($page-1)*20));
   $q->execute([$user,$tenant]);
   $rows=$q->fetchAll(\PDO::FETCH_ASSOC);
+  $grid=new Grid(['project_page'=>$page]+$filters,$lang,20,$grid->labels(),'project');
   $ids=array_map('intval',array_column($rows,'id'));
-  $active=$requested?:($ids[0]??0);
+  $active=$requested;
   if($requested&&!in_array($requested,$ids,true))return [];
   $search=[];
   $term=$filters['project_search']??'';
@@ -74,10 +94,10 @@ final class ProjectRepository {
   }
   $history=$active?self::serviceHistory($db,$tenant,$user,$active,$filters):[];
   $services=$history['rows']??[];
-  return compact('rows','total','page','pages','active','services','history','search');
+  return compact('grid','rows','total','page','pages','active','services','history','search');
  }
  private static function serviceHistory(\PDO $db,int $tenant,int $user,int $project,array $input):array {
-  $defaults=['service_kind'=>'','service_state'=>'','service_number'=>'','service_from'=>'','service_to'=>'','service_order'=>'newest','service_page'=>'1'];
+  $defaults=['service_kind'=>'','service_state'=>'','service_number'=>'','service_from'=>'','service_to'=>'','service_order'=>'newest','service_page'=>'1','service_blocks'=>'1'];
   $f=array_intersect_key($input,$defaults)+$defaults;
   foreach($f as $value)if(!is_string($value)||strlen($value)>64)throw new \InvalidArgumentException('INVALID_FILTER');
   $order=['newest'=>'r.created_at DESC,r.id DESC','oldest'=>'r.created_at,r.id','issues'=>'r.issues DESC,r.id DESC'];
@@ -114,12 +134,14 @@ final class ProjectRepository {
    $q->execute($params);
    $total=(int)$q->fetchColumn();
   }
+  if(!preg_match('/^[1-5]$/D',$f['service_blocks']))throw new \InvalidArgumentException('INVALID_PAGE');
+  $blocks=(int)$f['service_blocks'];
   $size=5;
   $pages=max(1,(int)ceil($total/$size));
   $page=min($pages,(int)$f['service_page']);
   $f['service_page']=(string)$page;
   $query=array_diff_assoc($f,$defaults);
-  $q=$db->prepare('SELECT r.id,r.service_id,r.created_at,r.state,r.issues'.$where.' ORDER BY '.$order[$f['service_order']].' LIMIT '.$size.' OFFSET '.(($page-1)*$size));
+  $q=$db->prepare('SELECT r.id,r.service_id,r.created_at,r.state,r.issues'.$where.' ORDER BY '.$order[$f['service_order']].' LIMIT '.($size*$blocks).' OFFSET '.(($page-1)*$size));
   $q->execute($params);
   $rows=$q->fetchAll(\PDO::FETCH_ASSOC);
   return compact('rows','kinds','query','page','pages','total');
@@ -127,8 +149,9 @@ final class ProjectRepository {
  public static function membershipRole(\PDO $db,int $tenant,int $user):?string {
   $q=$db->prepare('SELECT role FROM tenant_memberships WHERE tenant_id=:t AND user_id=:u AND revoked_at IS NULL LIMIT 1');$q->execute(['t'=>$tenant,'u'=>$user]);$role=$q->fetchColumn();return is_string($role)?$role:null;
  }
- public static function listArchivedForManager(\PDO $db,int $tenant,int $user,int $limit=50):array {
+ public static function listArchivedForManager(\PDO $db,int $tenant,int $user,int $limit=50,?Grid $grid=null):array {
   if($tenant<1||$user<1)throw new \InvalidArgumentException('INVALID_SCOPE');$role=self::membershipRole($db,$tenant,$user);if(!in_array($role,['owner','admin'],true))throw new \RuntimeException('FORBIDDEN');
-  $q=$db->prepare('SELECT id,hostname,created_at,archived_at,archived_by_user_id FROM projects WHERE tenant_id=? AND archived_at IS NOT NULL ORDER BY archived_at DESC,id DESC LIMIT '.max(1,min(50,$limit)));$q->execute([$tenant]);return $q->fetchAll(\PDO::FETCH_ASSOC);
+  $order=$grid?->order(['date'=>'archived_at','host'=>'hostname'],'id DESC')??'archived_at DESC,id DESC';
+  $q=$db->prepare('SELECT COUNT(*) OVER() AS total,id,hostname,created_at,archived_at,archived_by_user_id FROM projects WHERE tenant_id=? AND archived_at IS NOT NULL ORDER BY '.$order.' LIMIT '.($grid?->limit??max(1,min(50,$limit))).' OFFSET '.($grid?->offset??0));$q->execute([$tenant]);return $q->fetchAll(\PDO::FETCH_ASSOC);
  }
 }

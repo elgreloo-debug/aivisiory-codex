@@ -1,0 +1,23 @@
+.grid-tools,.project-bar form,.project-bar nav{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.75rem 0}
+.project-bar{padding:0 0 1rem;min-width:0}
+.project-bar form{align-items:end}
+.project-bar label{flex:1 1 240px;max-width:34rem;min-width:0}
+.project-bar select{display:block;width:100%;min-width:0;max-width:100%;font:inherit;color:#191939;padding:.55rem;border:1px solid #9296ae;border-radius:9px;background:white;min-height:44px}
+.project-bar nav{grid-template-columns:none}
+.project-bar nav a,.grid-tools a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:.5rem .8rem;border:1px solid #d4d7eb;background:#fff;color:#413698;border-radius:10px;font-size:.94rem;text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+.project-bar nav a[aria-current],.grid-tools a[aria-current],.grid-tools a.grid-more{background:#5236ba;color:#fff}
+.project-bar a:hover,.grid-tools a:hover{text-decoration:underline}
+.project-bar summary{cursor:pointer;color:#4932bc}
+.check-score{display:inline-block;padding:.16rem .55rem;font-weight:700;border-radius:9px;background:#eceff6;color:#394462;font-size:.92rem;white-space:nowrap}
+.check-score.good{background:#ddf8eb;color:#075a3b}.check-score.fair{background:#fff0cf;color:#774000}.check-score.poor{background:#ffe6e4;color:#92221b}
+.check-score+small{display:block;color:#48516e}
+.grid-tools b{font-variant-numeric:tabular-nums}
+.client-dashboard .start-project{margin:1.25rem auto;text-align:center;padding:clamp(1.4rem,5vw,4rem) 1.3rem;background:linear-gradient(135deg,#fff,#f0edff);border:1px solid #dddaf6;border-radius:22px}
+.start-project h1{font-size:clamp(1.55rem,3vw,2.5rem);line-height:1.2;letter-spacing:-.03em;color:#151532;max-width:22em;margin:auto}
+.start-project p{max-width:39rem;margin:1.2rem auto;color:#48496b;line-height:1.65}
+.client-dashboard .start-project .go-audit{display:inline-flex;align-items:center;justify-content:center;padding:.8rem 1.3rem;background:#5737ce;color:white;border-radius:12px;text-decoration:none;font-weight:700}
+.start-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:1rem}
+.start-features h2{font-size:1.1rem}
+.start-features p{color:#46486a;line-height:1.6}
+.client-dashboard .start-features .panel{margin:0}
+.project-grade small{display:inline}

@@ -27,10 +27,11 @@ final class ProjectLifecycle {
 
   }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
  }
- public static function events(\PDO $db,int $tenant,int $user,int $project,int $limit=20,int $beforeId=PHP_INT_MAX):array {
+ public static function events(\PDO $db,int $tenant,int $user,int $project,int $limit=20,int $beforeId=PHP_INT_MAX,?\AIVisiory\Ui\Grid $grid=null):array {
   if(!Security::projectAccess($db,$tenant,$user,$project)||!in_array(ProjectRepository::membershipRole($db,$tenant,$user),['owner','admin'],true))throw new \RuntimeException('FORBIDDEN');
   if($beforeId<1)throw new \InvalidArgumentException('INVALID_CURSOR');$limit=max(1,min(50,$limit));
-  $q=$db->prepare('SELECT e.id,e.event_type,e.actor_user_id,e.before_archived_at,e.after_archived_at,e.before_archived_by_user_id,e.after_archived_by_user_id,e.recorded_at FROM project_lifecycle_events e JOIN tenant_memberships tm ON tm.tenant_id=e.tenant_id AND tm.user_id=? AND tm.revoked_at IS NULL AND tm.role IN (\'owner\',\'admin\') JOIN project_memberships pm ON pm.tenant_id=e.tenant_id AND pm.project_id=e.project_id AND pm.user_id=tm.user_id AND pm.revoked_at IS NULL WHERE e.tenant_id=? AND e.project_id=? AND e.id<? ORDER BY e.id DESC LIMIT '.$limit);
+  $order=$grid?->order(['at'=>'e.recorded_at','action'=>'e.event_type','actor'=>'e.actor_user_id','before'=>'e.before_archived_at','after'=>'e.after_archived_at'],'e.id DESC')??'e.id DESC';
+  $q=$db->prepare('SELECT COUNT(*) OVER() AS total,e.id,e.event_type,e.actor_user_id,e.before_archived_at,e.after_archived_at,e.before_archived_by_user_id,e.after_archived_by_user_id,e.recorded_at FROM project_lifecycle_events e JOIN tenant_memberships tm ON tm.tenant_id=e.tenant_id AND tm.user_id=? AND tm.revoked_at IS NULL AND tm.role IN (\'owner\',\'admin\') JOIN project_memberships pm ON pm.tenant_id=e.tenant_id AND pm.project_id=e.project_id AND pm.user_id=tm.user_id AND pm.revoked_at IS NULL WHERE e.tenant_id=? AND e.project_id=? AND e.id<? ORDER BY '.$order.' LIMIT '.($grid?->limit??$limit).' OFFSET '.($grid?->offset??0));
   $q->execute([$user,$tenant,$project,$beforeId]);return $q->fetchAll(\PDO::FETCH_ASSOC);
  }
  public static function archive(\PDO $db,int $tenant,int $user,int $project):void {

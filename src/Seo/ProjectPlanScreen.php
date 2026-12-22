@@ -1,7 +1,8 @@
 <?php
 declare(strict_types=1);
 use AIVisiory\Security\Security;
-use AIVisiory\Infrastructure\Db;
+use AIVisiory\Ui\{CheckScore,ProjectBar};
+require_once __DIR__.'/../Ui/CheckScore.php';
 use AIVisiory\Seo\ProjectPlan;
 require_once __DIR__.'/ProjectPlan.php';
 require_once __DIR__.'/../Db.php';
@@ -11,6 +12,7 @@ $project=filter_var($_GET['project_id']??0,FILTER_VALIDATE_INT,['options'=>['min
 $filter=$_GET['filter']??'open';
 $search=$_GET['search']??'';
 $sort=$_GET['sort']??'priority';
+$blocks=filter_var($_GET['blocks']??1,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>5]]);
 $page=filter_var($_GET['page']??1,FILTER_VALIDATE_INT);
 $tr=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk'=>$uk,default=>$en};
 $e=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
@@ -25,11 +27,11 @@ $tabs=['open'=>$tr('Открытые','Відкриті','Open'),'late'=>$tr('П
  ['fixed'=>$tr('Подтверждено','Підтверджено','Verified fixes'),'all'=>$tr('Все задачи','Усі завдання','All tasks')];
 $priorities=['critical'=>$tr('Критический','Критичний','Critical'),'high'=>$tr('Высокий','Високий','High'),
  'medium'=>$tr('Средний','Середній','Medium'),'low'=>$tr('Низкий','Низький','Low')];
-if (!$project||!is_string($filter)||!isset($tabs[$filter])||!is_string($search)||strlen($search)>512||
+if (!$blocks||!$project||!is_string($filter)||!isset($tabs[$filter])||!is_string($search)||strlen($search)>512||
     !in_array($sort,['date','priority'],true)||!$page||$page<1) { http_response_code(422); exit; }
 try {
  $identity=Security::requireIdentity($_SESSION);
- $data=(new ProjectPlan(Db::connect(),$identity['tenant_id'],$project,$identity['user_id']))->read($filter,trim($search),$sort,$page);
+ $data=(new ProjectPlan($db,$identity['tenant_id'],$project,$identity['user_id']))->read($filter,trim($search),$sort,$page,$blocks);
 } catch (Throwable $err) {
  $code=Security::errorCode($err);
  http_response_code($code===500?503:$code);
@@ -47,9 +49,10 @@ $save=$tr('Сохранить','Зберегти','Save');
 <title><?=$title?> · <?=$e($data['host'])?></title>
 <link rel="stylesheet" href="/aivisiory/assets/css/project-plan.css">
 <script defer src="/aivisiory/assets/js/seo-check-text.js"></script>
-<script defer src="/aivisiory/assets/js/project-plan.js"></script></head>
+<script defer src="/aivisiory/assets/js/project-plan.js"></script><link rel="stylesheet" href="/aivisiory/assets/css/grid.css"></head>
 <body><header><a href="/aivisiory/dashboard?<?=$e(http_build_query($base))?>">← AIVisiory</a> / <?=$e($data['host'])?></header>
 <main>
+<?=ProjectBar::render($projectOptions,$project,$lang,'plan')?>
 <h1><?=$title?></h1>
 <p><?=$tr('Мои задачи по последним отчётам','Мої завдання за останніми звітами','My tasks from the latest reports')?> ·
 <?=$tr('Страниц в плане','Сторінок у плані','Pages covered')?> <b><?=$count['pages']-$count['missing']-$count['invalid']?> / <?=$count['pages']?></b>
@@ -85,7 +88,7 @@ $save=$tr('Сохранить','Зберегти','Save');
  $href.=$filter==='fixed'?'&auto_verify=1#verification':'#action-'.rawurlencode($id);
 ?>
 <article id="task-<?=$item['uid']?>-<?=$e($id)?>">
-<div><a href="<?=$e($href)?>"><?=$e($item['url'])?> →</a>
+<div><a href="<?=$e($href)?>"><?=$e($item['url'])?> →</a> <?=CheckScore::badge($item,$lang)?>
 <?php if($filter==='fixed'):?>
 <h3>✓ <?=$e($id)?> · <?=$tabs['fixed']?></h3>
 <?php else:?>
@@ -106,8 +109,11 @@ $save=$tr('Сохранить','Зберегти','Save');
 <button><?=$save?></button><span role="alert"></span>
 </form><?php endif?></article>
 <?php endforeach?>
-<footer><?php foreach([-1,1] as $offset):
+<footer><?php foreach([-1,$blocks] as $offset):
  $n=$data['page']+$offset;
  if($n>0&&$n<=$data['pages']):?><a href="<?=$e($link(['page'=>$n]))?>"><?=$offset<0?'← '.$tr('Назад','Назад','Previous'):$tr('Далее','Далі','Next').' →'?></a><?php endif;endforeach?>
+<?php if($blocks<5&&$data['page']+$blocks<=$data['pages']):?>
+<a class="grid-more" href="<?=$e($link(['page'=>$data['page'],'blocks'=>$blocks+1]))?>"><?=$tr('Показать ещё','Показати ще','Show more')?></a>
+<?php endif?>
 <?=$data['page']?> / <?=$data['pages']?></footer>
 </main></body></html>

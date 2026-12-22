@@ -22,6 +22,15 @@ with sync_playwright() as pw:
         p.context.clear_cookies()
         p.context.add_cookies([dict(name='PHPSESSID',value=env[key],url=base)])
     login('SID')
+    assert p.goto(root+'dashboard?lang=ru').status==200
+    p.click('.start-project .go-audit')
+    assert p.url.endswith('#create-site') and p.locator('#hostname').is_visible()
+    assert p.evaluate('document.body.scrollWidth<=innerWidth')
+    for view in ('seo-preview?', 'analysis-workspace?research=44&','analysis-workspace?study=10&'):
+        assert p.goto(root+view+'lang=ru&project_id='+project).status==200,view
+        if 'research' in view:
+            p.locator('.grid-tools a').nth(1).click()
+            assert 'sort=' in p.url
     for denied in ('ARCHIVED','REVOKED'):
         assert p.request.get(route+env[denied]).status==403,denied
     assert p.goto(route+env['OTHER']).status==200 and not p.locator('article').count()
@@ -39,7 +48,10 @@ with sync_playwright() as pw:
         assert not violations,violations
     p.set_viewport_size({'width':360,'height':800})
     assert p.locator('[data-tab=fixed] strong').inner_text()=='1'
-    p.locator('footer a').last.click()
+    p.locator('footer .grid-more').click()
+    assert p.locator('article').count()==50
+    p.go_back()
+    p.locator('footer a:not(.grid-more)').last.click()
     assert 'page=2' in p.url
     p.locator('[data-tab=fixed]').click()
     assert p.locator('article').count()==1 and not p.locator('article form').count()

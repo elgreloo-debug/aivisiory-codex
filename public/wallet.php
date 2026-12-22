@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../src/Ui/Grid.php';
+use AIVisiory\Ui\Grid;
+
 require_once __DIR__.'/../src/Security.php';
 require_once __DIR__.'/../src/SessionGuard.php';
 require_once __DIR__.'/../src/Finance/WalletReadRepository.php';
@@ -31,6 +34,17 @@ try{
   http_response_code(503);$message=$t['disabled'];
  }
  $data=WalletReadRepository::read($db,$identity['user_id'],(int)$before);
+ $grid=new Grid($_GET,$lang,20,['date'=>$t['date'],'type'=>$t['type'],'change'=>$t['change'],'reserve'=>$t['reserve_change']]);
+ if($data['rows']){
+  $order=$grid->order(['date'=>'l.created_at','type'=>'l.event_type','change'=>'l.available_delta_cents','reserve'=>'l.reserved_delta_cents'],'l.id DESC');
+  $stmt=$db->prepare("SELECT COUNT(*) OVER() AS total,l.id,l.created_at,l.event_type,l.available_delta_cents,l.reserved_delta_cents
+     FROM wallet_ledger l JOIN wallet_accounts a ON a.id=l.wallet_id WHERE a.user_id=? AND a.currency='USD' AND l.id<?
+     ORDER BY $order LIMIT $grid->limit OFFSET $grid->offset");
+  $stmt->execute([$identity['user_id'],$before?:PHP_INT_MAX]);
+  $data['rows']=$stmt->fetchAll(PDO::FETCH_ASSOC);
+  $data['tools']=$grid->controls(['lang'=>$lang,'before'=>$before],(int)($data['rows'][0]['total']??0));
+  $data['next']=0;
+ }
 }catch(Throwable $e){
  http_response_code($e->getMessage()==='CSRF_INVALID'?403:($e instanceof InvalidArgumentException?422:503));
  $message=$t[$e->getMessage()==='CSRF_INVALID'?'csrf':($e instanceof InvalidArgumentException?'invalid':'unavailable')];

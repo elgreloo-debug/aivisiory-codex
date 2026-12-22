@@ -75,19 +75,18 @@ final class ProjectPlan
         }
     }
 
-    public function read(string $filter,string $search,string $sort,int $page):array
+    public function read(string $filter,string $search,string $sort,int $page,int $blocks=1):array
     {
         $host=$this->access();
         $today=gmdate('Y-m-d');
         $counts=array_fill_keys(['pages','missing','invalid','open','late','IN_PROGRESS','DONE','DISMISSED','fixed'],0);
-        // Keep only the requested prefix, not every recommendation in the project.
-        $keep=new \SplPriorityQueue();
-        $total=0;
-        $limit=max(1,$page)*self::SIZE;
-        $add=static function(array $item) use ($keep,$limit,&$total):void {
-            $total++;
-            $keep->insert($item,$item['rank']);
-            if ($keep->count()>$limit) $keep->extract();
+        // PHP verifies evidence and fingerprints. MySQL orders compact candidate keys.
+        $candidates=[];
+        $keys=[];
+        $add=static function(array $item) use (&$candidates,&$keys):void {
+            $keys[]=$item['rank'];
+            unset($item['rank']);
+            $candidates[]=$item;
         };
         foreach ($this->pages() as [$row,$saved]) {
             $counts['pages']++;
@@ -100,12 +99,14 @@ final class ProjectPlan
                 continue;
             }
             $outcomes=self::results($row,$report);
-            $base=['url'=>$row['url'],'uid'=>(int)$row['uid'],'check'=>(int)$row['id'],'time'=>$row['checked_at']];
+            $score=$report['source']==='LIVE_HTML'&&($report['issues']+$report['passed'])>0
+                ?100*$report['passed']/($report['issues']+$report['passed']):null;
+            $base=['check_score'=>$score,'passed'=>$report['passed'],'issues'=>$report['issues'],'url'=>$row['url'],'uid'=>(int)$row['uid'],'check'=>(int)$row['id'],'time'=>$row['checked_at']];
             $matches=$search===''||mb_stripos($row['url'],$search)!==false;
             foreach ($outcomes as $id=>$outcome) {
                 if ($outcome!=='VERIFIED_FIXED') continue;
                 $counts['fixed']++;
-                if ($matches && $filter==='fixed') $add($base+['id'=>$id,'rank'=>[-$base['check'],$id]]);
+                if ($matches && $filter==='fixed') $add($base+['id'=>$id,'rank'=>[0,0,'',0,-$base['check'],$id]]);
             }
             foreach ($plan['action_plan'] as $step) {
                 $id=$step['finding_id'];
@@ -122,20 +123,29 @@ final class ProjectPlan
                 }) continue;
                 $priority=self::PRIORITY[$step['priority']]??4;
                 $deadline=$due??'9999-99-99';
-                $rank=$sort==='date'?[$deadline,$priority]:[$priority,$deadline];
+
                 $add($base+['id'=>$id,'action'=>$step['action'],'priority'=>$step['priority'],
                     'status'=>$status,'due'=>$due,'late'=>$late,'outcome'=>$outcomes[$id]??'',
                     'revision'=>ActionProgressRepository::revision($state),
-                    'rank'=>[!$open,...$rank,$status!=='IN_PROGRESS',$base['uid'],$id]]);
+                    'rank'=>[(int)!$open,$priority,$deadline,(int)($status!=='IN_PROGRESS'),$base['uid'],$id]]);
             }
         }
         $this->access();
 
+        $total=count($keys);
         $pages=max(1,(int)ceil($total/self::SIZE));
         $page=min($pages,max(1,$page));
+        $limit=self::SIZE*max(1,min(5,$blocks));
+        $offset=($page-1)*self::SIZE;
+        $order=$sort==='date'?'deadline,severity':'severity,deadline';
+        $q=$this->db->prepare("SELECT seq FROM JSON_TABLE(?, '$[*]' COLUMNS(
+            seq FOR ORDINALITY, closed_flag INT PATH '$[0]',severity INT PATH '$[1]',
+            deadline CHAR(10) PATH '$[2]', pending_flag INT PATH '$[3]',
+            uid BIGINT PATH '$[4]',finding VARCHAR(191) PATH '$[5]')) AS tasks
+            ORDER BY closed_flag,$order,pending_flag,uid,finding,seq LIMIT $limit OFFSET $offset");
+        $q->execute([json_encode($keys,JSON_THROW_ON_ERROR)]);
         $items=[];
-        while ($keep->count()>($page-1)*self::SIZE) $items[]=$keep->extract();
-        $items=array_reverse($items);
+        foreach ($q->fetchAll(\PDO::FETCH_COLUMN) as $seq) $items[]=$candidates[$seq-1];
         return compact('host','items','counts','total','page','pages','today');
     }
 }
