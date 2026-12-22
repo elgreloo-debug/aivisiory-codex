@@ -47,6 +47,10 @@ with subprocess.Popen([env['PHP_BIN'],'-d','display_errors=stderr','tests/integr
                     assert page.goto(base+f'/aivisiory/analysis-workspace?lang=ru&project_id={project}&research=47').ok
                 if key=='recommendations':
                     assert page.goto(base+f'/aivisiory/seo-reports?lang=ru&project_id={project}&actions=1').ok
+                if key.isdigit() and int(key)>=44:
+                    first=page.locator('#report-table tbody tr').first
+                    shown=page.locator('.v-preview dd').all_text_contents()
+                    assert shown==first.locator('td').all_text_contents()[:4],key
                 if key=='seo-action-workspace':
                     assert page.locator('article').count()>0
                 if key=='page_report':

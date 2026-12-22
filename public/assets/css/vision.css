@@ -304,3 +304,32 @@ body main header.project-bar form select{flex:1 1 8rem;width:auto}
 body main header.project-bar form button{flex:0 0 auto}
 body main .project-bar nav a{margin:0}
 body main header.project-bar nav a:not([aria-current]){color:#443395}
+/* Surface a row of the current SQL page without implying a ranking or total. */
+#research-main .project-bar form{background:transparent;box-shadow:none;border:none;padding:0}
+#research-main .project-bar form label{min-width:0}
+#research-main #report-context{padding-bottom:.5rem}
+#research-main h1{margin-top:.65rem}
+#research-main #report-about p{margin-bottom:.3rem}
+#research-main .study-focus{margin:.45rem 0;padding:.4rem .8rem}
+#research-main .study-focus p{display:inline;font-size:.9rem}
+#research-main #report-filters{margin:.6rem 0;padding:.8rem;gap:.8rem}
+#research-main #filter-status:empty{margin:0}
+#research-main #report-source{margin:.5rem 0;font-size:.88rem}
+#research-main #report-results{margin-top:.75rem}
+.v-preview>a{font-weight:650;font-size:.9rem}
+.v-preview dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.7rem;margin:.65rem 0}
+.v-preview dl div{border-radius:10px;border:1px solid #e1e2f5;background:#f7f6ff;padding:.75rem;min-width:0;overflow-wrap:anywhere}
+.v-preview dt{font-size:.85rem;color:#505371}
+.v-preview dd{font-size:1.08rem;font-weight:700;color:#2e256b;margin:.3rem 0 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.v-preview dl div:nth-child(2){background:#edfbf4;border-color:#cbeede}
+.v-preview dl div:nth-child(2) dd{color:#066443}
+.v-preview dl div:nth-child(3){background:#edf5ff;border-color:#d9ecff}
+.v-jumps{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:.5rem 0;font-size:.88rem}
+.v-jumps b{margin-left:.4rem}
+.v-jumps a{padding:.4rem 0}
+@media(max-width:650px){
+ .v-preview dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #research-main .project-bar form{gap:.45rem}
+ #research-main .project-bar form label{flex:1 1 7rem}
+ #research-main .project-bar form select{flex-basis:7rem}
+}

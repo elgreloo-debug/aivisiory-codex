@@ -115,8 +115,15 @@ foreach(array_diff_key($remember,$visible) as $name=>$value)
 </form>
 <section id="report-results" aria-describedby="filter-status">
 <?php $insight=Insights::panel($s,$id,$rows); ?>
-<div class="v-facts">
- <a href="#report-context"><?=$t('Источник|Джерело|Source')?><b>DEMO</b></a>
+<?php if($tableRows): $firstRow=reset($tableRows); ?>
+<div class="v-preview">
+ <a href="#report-table">DEMO · <?=$t('Первая строка выборки|Перший рядок вибірки|First row on this page')?> ↓</a>
+ <dl><?php foreach(array_slice($firstRow,0,4) as $column=>$value):?>
+ <div><dt><?=$e($t($headers[$column]))?></dt><dd><?=$e($value)?></dd></div>
+ <?php endforeach?></dl>
+</div>
+<?php endif?>
+<div class="v-jumps">
  <a href="#report-table"><?=$t('Строк на странице|Рядків на сторінці|Rows on page')?><b><?=count($tableRows)?> / <?=count($rows)?></b></a>
  <?php if($insight):?><a href="#project-insight"><?=$t('Выводы|Висновки|Insights')?><b><?=$e($insight[0])?> ↓</b></a><?php endif?>
  <?php if($fix!==null):?><a href="#report-fix"><?=$e($fixLabel)?><b><?=$t('К советам|До порад|View advice')?> ↓</b></a><?php endif?>
