@@ -19,15 +19,15 @@ final class ProjectAudit {
  <div id="audit-content"></div>
  <noscript><?=$t('Для просмотра нужен JavaScript','Для перегляду потрібен JavaScript','Enable JavaScript to see metrics')?></noscript>
  <div class="audit-links">
- <a href="<?=$base?>&amp;research=46">SERP →</a>
- <a href="<?=$base?>&amp;research=60"><?=$t('Обратные ссылки','Зворотні посилання','Backlinks')?> →</a>
- <a href="<?=$base?>&amp;research=73">AI Overviews →</a>
- <a id="research-link" href="<?=$base?>&amp;research=44"><?=$t('Все 49 сервисов','Усі 49 сервісів','All 49 services')?> · DEMO →</a>
+ <a href="<?=$base?>&amp;view=site&amp;research=46">SERP →</a>
+ <a href="<?=$base?>&amp;view=site&amp;research=60"><?=$t('Обратные ссылки','Зворотні посилання','Backlinks')?> →</a>
+ <a href="<?=$base?>&amp;view=site&amp;research=73">AI Overviews →</a>
+ <a id="research-link" href="<?=$base?>&amp;view=site&amp;research=44"><?=$t('Все 49 сервисов','Усі 49 сервісів','All 49 services')?> →</a>
  </div>
  <details><summary><?=$t('Источники и импорт JSON','Джерела та імпорт JSON','Sources & JSON import')?></summary>
- <p><?=$t('DA и Spam Score требуют данных Moz. Link propensity берётся из выгрузки. Исследования используют отдельную демовыборку.',
- 'DA та Spam Score потребують даних Moz. Link propensity береться з експорту. Дослідження мають окрему демовибірку.',
- 'DA and Spam Score require Moz data. Link propensity is supplied by the source. Research uses a separate demo sample.')?></p>
+ <p><?=$t('DA и Spam Score требуют данных Moz. Link propensity берётся из выгрузки. В инструментах открываются данные проекта. Примеры доступны отдельно.',
+ 'DA та Spam Score потребують даних Moz. Link propensity береться з експорту. Інструменти використовують дані проєкту. Приклади доступні окремо.',
+ 'DA and Spam Score require Moz data. Link propensity is supplied by the source. Tools open project reports. Samples are available separately.')?></p>
  <button type="button" id="audit-example"><?=$t('Скачать пример','Завантажити приклад','Download sample')?></button>
  <button type="button" id="audit-reset"><?=$t('Вернуть демо','Повернути демо','Reset demo')?></button>
  <label>JSON · 64 KiB<input type="file" accept=".json,application/json" id="audit-file"></label>

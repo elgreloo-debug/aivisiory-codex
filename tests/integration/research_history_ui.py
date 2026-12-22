@@ -196,7 +196,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                         page.locator('#import').evaluate('(d)=>d.open=true')
                         issues=page.evaluate("async()=> (await axe.run()).violations.map(v=>v.id)")
                         assert not issues,(lang,kind,issues)
-                page.goto(f'{base}/aivisiory/analysis-workspace?project_id={p}&lang={lang}&research=85')
+                page.goto(f'{base}/aivisiory/analysis-workspace?project_id={p}&lang={lang}&research=85&view=demo')
                 page.fill('#draft-keyword','C++')
                 page.fill('#draft','C++ c++ C++17')
                 assert 'c++ × 2' in page.inner_text('#feedback')

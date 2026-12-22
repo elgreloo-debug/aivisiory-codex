@@ -138,6 +138,12 @@ async function journey(browser,lang){
   const researchUrl=new URL(await p.locator('#research-link').getAttribute('href'),base);
   assert.equal(researchUrl.searchParams.get('project_id'),project);
   await research.setViewportSize({width:390,height:844});
+  assert.equal(researchUrl.searchParams.get('view'),'site');
+  assert.equal((await research.goto(researchUrl.href)).status(),200);
+  assert.equal(await research.locator('#report-results table').count(),0);
+  await research.locator('#report-context a').last().click();
+  assert.equal(new URL(research.url()).searchParams.get('view'),'demo');
+  researchUrl.searchParams.set('view','demo');
   const visit=async n=>{
    researchUrl.searchParams.set('research',String(n));
    const res=await research.goto(researchUrl.href);

@@ -20,6 +20,14 @@ final class Page {
         };
         $id=$num('research',44);
         if(!isset($catalog[$id]))throw new \InvalidArgumentException('INVALID_REQUEST');
+        $liveLink='';
+        if(PHP_SAPI!=='cli'){
+            require_once __DIR__.'/SiteScreen.php';
+            $connection=\AIVisiory\Infrastructure\Db::connect();
+            $who=\AIVisiory\Security\Security::requireIdentity($_SESSION);
+            if(SiteScreen::show($connection,$who,$project,$host,$lang,$id,$catalog,$params))return;
+            $liveLink='?'.http_build_query(['project_id'=>$project,'lang'=>$lang,'research'=>$id,'view'=>'site']);
+        }
         $s=new Reports($host,$num('market'),$num('device'),$num('term'),$num('rival'),$num('depth',10),$lang);
         [$headers,$rows,$note]=$s->report($id);
         $plans=Requests::plan($s,$id,$catalog);
@@ -50,11 +58,9 @@ final class Page {
         if(PHP_SAPI!=='cli'){
             require_once __DIR__.'/../Ui/Grid.php';
             require_once __DIR__.'/../Ui/ProjectBar.php';
-            $connection=\AIVisiory\Infrastructure\Db::connect();
-            $who=\AIVisiory\Security\Security::requireIdentity($_SESSION);
             $options=\AIVisiory\Ui\ProjectBar::options($connection,$who['tenant_id'],$who['user_id']);
             $bar=\AIVisiory\Ui\ProjectBar::render($options,$project,$lang,'research',$id);
-            $baseParams=['lang'=>$lang,'project_id'=>$project,'research'=>$id,'market'=>$s->market,'device'=>$s->device,'term'=>$s->q,'rival'=>$s->rival,'depth'=>$s->depth];
+            $baseParams=['view'=>'demo','lang'=>$lang,'project_id'=>$project,'research'=>$id,'market'=>$s->market,'device'=>$s->device,'term'=>$s->q,'rival'=>$s->rival,'depth'=>$s->depth];
             if(isset($params['version'])&&is_scalar($params['version']))$baseParams['version']=(int)$params['version'];
             [$tableRows,$tools]=\AIVisiory\Ui\Grid::computed($connection,$params,$lang,array_map($t,$headers),$rows,$baseParams);
         }
@@ -79,6 +85,8 @@ final class Page {
 <main id="research-main" tabindex="-1"><?=$bar?>
 <header id="report-context" data-date="2026-11-28" data-project="<?=$project?>"><b><?=$e($host)?></b><span><?=$history===null?'DEMO · 28.11.2026':$t('Личные данные и пример DEMO|Приватні дані та приклад DEMO|Private data and DEMO example')?></span></header>
 <h1><?=$e($title)?></h1>
+<?php if($liveLink):?><div class="study-focus"><a href="<?=$e($liveLink)?>"><?=$t('Анализировать свой сайт|Аналізувати свій сайт|Analyze my site')?> · <?=$e($host)?> →</a>
+<p><?=$t('Ниже показан пример. Для отчёта по своему домену откройте анализ проекта.|Нижче наведено приклад. Для свого домену відкрийте аналіз проєкту.|The sample below is illustrative. Open project analysis for your domain.')?></p></div><?php endif?>
 <?php if(in_array($id,[44,45,46,47,50,57,73],true)) SerpPanel::show($project,$host,$lang); ?>
 <?php if($history!==null)require __DIR__.'/HistoryView.php'; ?>
 <?php if($history!==null):?><h2 class="sample-title"><?=$t('Пример отчёта|Приклад звіту|Sample report')?> · DEMO · 28.11.2026</h2><?php endif?>

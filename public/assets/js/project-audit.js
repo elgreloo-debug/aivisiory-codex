@@ -7,6 +7,12 @@
   const t=(ru,uk,en)=>({ru,uk,en})[lang];
   const search=$('service-search');
   if(search){
+    for(const link of $('seo-menu').querySelectorAll('a[data-demo]')){
+      const href=link.getAttribute('href');
+      if(!href.includes('&view='))link.setAttribute('href',href+'&view=site');
+      const tag=link.querySelector('small');
+      if(tag) tag.textContent=t('Проект','Проєкт','Project');
+    }
     search.parentElement.hidden=false;
     const groups=[...$('seo-menu').querySelectorAll('.seo-groups > div')];
     const normalize=value=>value.toLowerCase().replace(/[_-]+/g,' ').trim();

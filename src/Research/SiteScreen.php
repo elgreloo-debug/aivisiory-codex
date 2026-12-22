@@ -1,0 +1,138 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\Research;
+use AIVisiory\Security\Security;
+use AIVisiory\Ui\{Grid,ProjectBar};
+require_once __DIR__.'/History.php';
+require_once __DIR__.'/SiteMetrics.php';
+require_once __DIR__.'/ProjectSignals.php';
+require_once __DIR__.'/../Ui/ProjectBar.php';
+require_once __DIR__.'/../Ui/Grid.php';
+
+final class SiteScreen
+{
+    public static function show(\PDO $db,array $who,int $project,string $host,string $lang,int $id,array $catalog,array $params):bool
+    {
+        $mode=$params['view']??'auto';
+        if(!in_array($mode,['site','auto','demo'],true))throw new \InvalidArgumentException();
+        if($mode==='demo'||($mode==='auto'&&isset($params['version'])))return false;
+        $kind=SiteMetrics::source($id);
+        $history=new History($db,$who['tenant_id'],$who['user_id'],$project,$host);
+        $versions=$kind?$history->observations($kind):[];
+        if($mode==='auto'&&!$versions)return false;
+        $e=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+        $t=static fn($s)=>explode('|',$s)[['ru'=>0,'uk'=>1,'en'=>2][$lang]]??$s;
+        $base=['project_id'=>$project,'lang'=>$lang];
+        $route=$base+['research'=>$id,'view'=>'site'];
+        $href=static fn($args)=>$e('?'.http_build_query($args));
+        $options=ProjectBar::options($db,$who['tenant_id'],$who['user_id']);
+        if(!in_array($project,array_map('intval',array_column($options,'id')),true))throw new \RuntimeException('FORBIDDEN');
+        $title=$catalog[$id][$lang];
+        $plan='/aivisiory/seo-action-workspace?'.http_build_query($base+['plan'=>1]);
+        $filter=$params['find']??'';
+        if(!is_string($filter)||strlen($filter)>512||!mb_check_encoding($filter,'UTF-8'))throw new \InvalidArgumentException();
+        $filter=trim($filter);
+        $only=($params['review']??'')==='1';
+        $route+=['find'=>$filter,'review'=>(int)$only];
+        $failure=false;
+        if($kind){
+            [$metric,,$risk]=SiteMetrics::guide($id);
+            $labels=[$t('Проверить|Перевірити|Review'),$t('Объект|Об’єкт|Item'),'URL',$t('Дата|Дата|Date'),$t($metric),$t('Прошлая дата|Минула дата|Previous date'),$t('Было|Було|Previous'),'Δ',$t('Основание|Підстава|Evidence'),$t('Следующий шаг|Наступний крок|Next action')];
+            try{$report=SiteMetrics::report($id,$versions,$filter,$only,$lang);}
+            catch(\InvalidArgumentException){$failure=true;}
+            $rows=$report['rows']??[];
+            $columns=[];
+            foreach($labels as $k=>$label)$columns['c'.$k]=$label;
+            $grid=new Grid($params,$lang,25,$columns,'site');
+            $visible=$grid->slice($db,$rows);
+            $stats=[$t('Строки|Рядки|Rows')=>count($rows),$labels[0]=>$report['flags']??0,$t('Есть сравнение|Є порівняння|Comparable')=>$report['measured']??0];
+            if($risk)$stats+=[$t('Улучшения|Покращення|Improved')=>$report['improved']??0,$t('Ухудшения|Погіршення|Worse')=>$report['worse']??0];
+        }else{
+            require_once __DIR__.'/../Seo/ProjectPlan.php';
+            $choice=$params['answer']??'open';
+            if(!in_array($choice,['open','late','fixed','IN_PROGRESS'],true))throw new \InvalidArgumentException();
+            $data=(new \AIVisiory\Seo\ProjectPlan($db,$who['tenant_id'],$project,$who['user_id']))->read($choice,$filter,'priority',1);
+            $counts=$data['counts'];
+            $stats=[$t('Страницы|Сторінки|Pages')=>$counts['pages'],$t('Нет проверки|Немає перевірки|Unchecked')=>$counts['missing'],
+                $t('Открыто|Відкрито|Open')=>$counts['open'],$t('Просрочено|Прострочено|Overdue')=>$counts['late'],$t('Подтверждено|Підтверджено|Verified fixes')=>$counts['fixed']];
+        }
+        ?>
+<!doctype html><html lang="<?=$lang?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><?=$e($title)?> · <?=$e($host)?></title>
+<link rel="stylesheet" href="/aivisiory/assets/css/grid.css"><link rel="stylesheet" href="/aivisiory/assets/css/site-report.css">
+<script defer src="/aivisiory/assets/js/report-csv.js"></script><script defer src="/aivisiory/assets/js/site-report.js"></script>
+<?php if($id===85):?><script defer src="/aivisiory/assets/js/research.js"></script><?php endif?></head>
+<body><main><header id="report-context"><a class="back" href="<?=$href($base)?>">← AIVisiory</a><b><?=$e($host)?></b>
+<a href="<?=$href($base+['research'=>$id,'view'=>'demo'])?>"><?=$t('Открыть пример|Відкрити приклад|Open sample')?></a></header>
+<?=ProjectBar::render($options,$project,$lang,'research',$id,true)?>
+<form class="line" method="get"><input type="hidden" name="project_id" value="<?=$project?>"><input type="hidden" name="lang" value="<?=$lang?>"><input type="hidden" name="view" value="site">
+<label><?=$t('Инструмент|Інструмент|Tool')?> <select name="research"><?php foreach($catalog as $n=>$item):?><option value="<?=$n?>" <?=$id===$n?'selected':''?>><?=$e($item[$lang])?></option><?php endforeach?></select></label>
+<button><?=$t('Открыть|Відкрити|Open')?></button></form>
+<h1><?=$e($title)?></h1>
+<?php if(in_array($id,[44,45,46,47,50,57,73],true))SerpPanel::show($project,$host,$lang); ?>
+<?php if($kind):?>
+<?php if($kind<100):?>
+<a class="primary" href="<?=$href($base+['study'=>$kind,'from_tool'=>$id])?>#import"><?=$t('Загрузить данные|Завантажити дані|Import data')?> · <?=$e($t(Study::TYPES[$kind]))?></a>
+<?php else:?>
+<details id="import-signals" <?=!$versions||isset($params['invalid'])?'open':''?>><summary><?=$t('Загрузить измерения|Завантажити вимірювання|Import observations')?></summary>
+<?php if(isset($params['invalid'])):?><p role="alert"><?=$t('Данные не сохранены. Проверьте заголовки, формат, домен и повторы.|Дані не збережено. Перевірте заголовки, формат, домен і повтори.|Not saved. Check headers, format, host and duplicates.')?></p><?php endif?>
+<form method="post" enctype="multipart/form-data" action="<?=$href($base+['study'=>10,'signal'=>$id])?>">
+<input type="hidden" name="csrf" value="<?=$e(Security::csrfToken())?>">
+<p>CSV / TSV / JSON · 1 MiB · ≤ 1 000 · YYYY-MM-DD · URL = <?=$e($host)?></p>
+<button type="button" id="template">CSV · <?=$t('Шаблон|Шаблон|Template')?></button> <code id="fields"><?=implode(',',ProjectSignals::fields($kind))?></code>
+<p><?=$t('Один источник и период на рынок. Доли и индексы от 0 до 100. Флаги 0/1.|Одне джерело і період на ринок. Частки й індекси від 0 до 100. Прапорці 0/1.|Use consistent periods and sources per market. Scores 0–100. Flags 0/1.')?>
+<?=match($kind){101=>'ownRank = 0 ('.$t('вне выборки|поза вибіркою|outside sample').')',105=>'tone: positive / neutral / negative / unknown',106=>'scope: domain / page',102,108=>'currency: USD, EUR, …',default=>''}?></p>
+<label><?=$t('Источник и версия|Джерело та версія|Source and version')?> <input required name="label" maxlength="100"></label>
+<label><?=$t('Файл|Файл|File')?> <input name="dataset" type="file" accept=".csv,.tsv,.json,.ndjson"></label>
+<label><?=$t('Или вставьте строки с заголовком|Або вставте рядки із заголовком|Or paste rows including headers')?><textarea name="signals" rows="4"></textarea></label>
+<button><?=$t('Сохранить и проверить|Зберегти й перевірити|Save and review')?></button></form></details>
+<?php endif?>
+<?php if(!$versions):?><section id="report-results"><h2><?=$t('Нет измерений для этого проекта|Немає вимірювань для цього проєкту|No observations for this project')?></h2>
+<p><?=$t('Загрузите свои данные. Для сравнения нужны две даты при одинаковых условиях.|Завантажте свої дані. Для порівняння потрібні дві дати за однакових умов.|Import your data. Compare two dates under matching conditions.')?></p></section>
+<?php elseif($failure):?><p role="alert"><?=$t('Противоречивые замеры за один день. Проверьте источник.|Суперечливі дані за день. Перевірте джерело.|Conflicting observations on the same day. Review the source.')?></p>
+<?php else:?>
+<p><?=$t('Импорт клиента, без проверки поставщиком|Імпорт клієнта без перевірки постачальником|Client imports, not verified by provider')?> · <?php foreach($versions as $v):?> #<?=$v['id']?> <?=$e($v['label'])?> <?php endforeach?></p>
+<?php endif;endif?>
+<?php if($id===85):?>
+<section id="editor"><h2><?=$t('Проверка черновика|Перевірка чернетки|Draft check')?></h2>
+<p><?=$t('Текст остаётся в этой вкладке. Перед уходом скопируйте его.|Текст залишається у вкладці. Скопіюйте його перед виходом.|Text stays in this tab. Copy it before leaving.')?></p>
+<label><?=$t('Целевой запрос|Цільовий запит|Target query')?> <input type="text" id="keyword" maxlength="180" value="<?=$e($versions[0]['rows'][0]['query']??'')?>"></label>
+<label>H1 <input id="headline" maxlength="200"></label>
+<label><?=$t('Текст · подзаголовки с ##|Текст · підзаголовки з ##|Text · use ## for headings')?><textarea id="draft" rows="8" maxlength="20000"></textarea></label>
+<output id="feedback" aria-live="polite"></output></section>
+<?php endif?>
+<?php if(!$kind||($versions&&!$failure)):?>
+<div class="metrics"><?php foreach($stats as $label=>$value):?><div><?=$label?><strong><?=$value?></strong></div><?php endforeach?></div>
+<section id="report-results">
+<form method="get" class="line"><?php foreach($base+['research'=>$id,'view'=>'site'] as $key=>$value):?><input type="hidden" name="<?=$key?>" value="<?=$value?>"><?php endforeach?>
+<label><?=$kind?$t('Поиск по отчёту|Пошук у звіті|Search report'):'URL'?> <input name="find" type="search" value="<?=$e($filter)?>"></label>
+<?php if($kind):?><label><input type="checkbox" name="review" value="1" <?=$only?'checked':''?>> <?=$t('Только для проверки|Лише для перевірки|Flagged only')?></label>
+<?php else:?><label><?=$t('Вопрос по проекту|Запитання про проєкт|Project question')?> <select name="answer">
+<?php foreach(['open'=>'Что исправить?|Що виправити?|What needs fixing?','late'=>'Что просрочено?|Що прострочено?|What is overdue?','fixed'=>'Что исправлено повторной проверкой?|Що підтверджено перевіркою?|What fixes were verified?','IN_PROGRESS'=>'Что в работе?|Що в роботі?|What is in progress?'] as $key=>$name):?>
+<option value="<?=$key?>" <?=$key===$choice?'selected':''?>><?=$t($name)?></option><?php endforeach?></select></label><?php endif?>
+<button><?=$t('Показать|Показати|Show')?></button></form>
+<?php if(!$kind):?>
+<p><?=$t('По сохранённым проверкам, без вызова ИИ|За збереженими перевірками, без виклику ШІ|Saved audits, no model call')?> · <?=$data['total']?></p>
+<?php foreach(array_slice($data['items'],0,5) as $item):?>
+<article><b><?=$e($item['url'])?></b><p><?=$e($item['action']??$item['id'])?></p>
+<small><?=$e($item['time'])?> · #<?=$item['check']?> · <?=$e($item['due']??'—')?>
+<?php if($id===92&&isset($item['priority'])):?> · <?=$t('Предлагаемый срок|Пропонований строк|Suggested deadline')?> <?=gmdate('Y-m-d',strtotime($data['today'].' +'.match($item['priority']){'critical','high'=>30,'medium'=>60,default=>90}.' days UTC'))?><?php endif?></small></article>
+<?php endforeach?>
+<a href="<?=$e($plan.'&'.http_build_query(['filter'=>$choice,'search'=>$filter]))?>"><?=$t('Весь план и сроки|Увесь план і строки|Full plan and deadlines')?> →</a>
+<?php else:?>
+<?php if($report['skipped']):?><p><?=$t('Без измерения или вне охвата|Без вимірювання або поза охопленням|Missing measurement or outside scope')?> · <?=$report['skipped']?></p><?php endif?>
+<?php if($rows):?>
+<?php $first=$rows[array_search(1,array_column($rows,0),true)?:0];?>
+<div class="study-focus"><strong><?=$e($first[1])?> · <?=$e($first[2])?></strong><p><?=$t($metric)?> · <?=$e($first[4])?> · <?=$e($first[3])?></p><?=$e($first[9])?></div>
+<p><?=$t('Δ = последнее значение минус предыдущее. Пропуск не равен нулю.|Δ = останнє значення мінус попереднє. Пропуск не дорівнює нулю.|Δ = latest minus previous. Missing values are not zero.')?></p>
+<?=$grid->controls($route,count($rows))?>
+<div class="scroll" tabindex="0" role="region" aria-label="<?=$e($title)?>"><table><thead><tr><?php foreach($labels as $label):?><th scope="col"><?=$e($label)?></th><?php endforeach?></tr></thead>
+<tbody><?php foreach($visible as $row):?><tr><?php foreach($row as $i=>$value):?><td><?=$i===0?($value?$t('Да|Так|Yes'):$t('Нет|Ні|No')):$e($value??'—')?></td><?php endforeach?></tr><?php endforeach?></tbody></table></div>
+<button type="button" id="export-visible"><?=$t('Видимые строки|Видимі рядки|Visible rows')?> · CSV</button>
+<?php else:?><p><?=$t('Нет подходящих измерений. Проверьте фильтры и поля источника.|Немає відповідних даних. Перевірте фільтри й поля джерела.|No matching measurements. Check filters and source fields.')?></p><?php endif?>
+<?php endif?></section>
+<?php endif?>
+</main></body></html>
+<?php return true;
+    }
+}

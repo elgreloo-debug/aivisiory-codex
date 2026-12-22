@@ -4,12 +4,19 @@ use AIVisiory\Research\{Study,StudySources,StudyFocus};
 use AIVisiory\Security\Security;
 
 $type=$integer('study');
+if(isset($_GET["signal"])){require __DIR__."/SignalForm.php";exit;}
 $version=isset($_GET['version'])?$integer('version'):0;
 $before=isset($_GET['before'])?$integer('before'):0;
 $study=new Study($active['hostname']);
 $sample=$study->examples($type);
 $back='/aivisiory/analysis-workspace?project_id='.$project.'&lang='.$lang;
 $url=$back.'&study='.$type;
+$fromTool=isset($_GET['from_tool'])?$integer('from_tool'):0;
+if($fromTool){
+    require_once __DIR__.'/SiteMetrics.php';
+    if(\AIVisiory\Research\SiteMetrics::source($fromTool)!==$type)throw new InvalidArgumentException();
+    $url.='&from_tool='.$fromTool;
+}
 $error=false;
 $session=$store->studyPage($type,$version,$before);
 if($historyPost){
@@ -110,7 +117,8 @@ echo \AIVisiory\Navigation\ClientRail::html('study',$lang,$project,$active['host
 <label><?=$tr('Раздел|Розділ|Section')?> <select name="study">
 <?php foreach(Study::TYPES as $k=>$text):?><option value="<?=$k?>" <?=$type===$k?'selected':''?>><?=$tr($text)?></option><?php endforeach?>
 </select></label> <button><?=$tr('Открыть|Відкрити|Open')?></button></form>
-<h1><?=$title?></h1><p><?=$tr($hint)?></p>
+<h1><?=$title?></h1>
+<?php if($fromTool):?><a class="study-return" href="<?=$e($back.'&research='.$fromTool.'&view=site')?>"><?=$tr('К анализу проекта|До аналізу проєкту|Return to project analysis')?> →</a><?php endif?><p><?=$tr($hint)?></p>
 <?php if($error):?><p role="alert"><?=$tr('Проверьте поля, домен, формат и дубли. Данные не изменены.|Перевірте поля, домен, формат та дублі. Дані без змін.|Check fields, host, format and duplicates. No changes saved.')?></p><?php endif?>
 <details id="import" <?=$error?'open':''?>><summary><?=$tr('Импорт и редактирование|Імпорт і редагування|Import and edit')?></summary>
 <form method="post" enctype="multipart/form-data" id="save">
@@ -144,7 +152,7 @@ echo \AIVisiory\Navigation\ClientRail::html('study',$lang,$project,$active['host
 <?php if(!empty($m['failed'])):?><p>#<?=$m['version']?> · <?=$tr('Ошибка формата. Нужен новый файл.|Помилка формату. Потрібен новий файл.|Invalid format. Upload a new file.')?></p><?php continue;endif?>
 <p><a href="<?=$e($url)?>&amp;version=<?=$m['version']?>">#<?=$m['version']?></a> · <?=$alert['created_at']?> UTC · <?=$tr('Проверить|Перевірити|Review')?> <?=$m['count']?> · <?=$tr('Повторить|Повторити|Retry')?> <?=$m['retry']?></p>
 <?php endforeach?></details><?php endif?>
-<?php if($results):?><section id="results"><h2><?=$e($name)?> · <?=count($results)?></h2>
+<?php if($results):?><section id="results"><?php if($fromTool&&$version):?><a href="<?=$e($back.'&research='.$fromTool.'&view=site')?>"><?=$tr('Открыть последний расчёт|Відкрити останній розрахунок|Open latest calculation')?> →</a><?php endif?><h2><?=$e($name)?> · <?=count($results)?></h2>
 <?php if($type===12&&array_filter(array_column($results,'quality'))):?>
 <p role="status"><?=$tr('GA4 · данные ограничены. PARTIAL — часть строк, THRESHOLDED — пороги, SAMPLED — выборка, GROUPED — объединение строк. Не используйте их как полный итог.|GA4 · дані обмежено. PARTIAL — частина рядків, THRESHOLDED — пороги, SAMPLED — вибірка, GROUPED — об’єднання рядків. Не вважайте їх повним підсумком.|GA4 data limitations. PARTIAL — missing rows, THRESHOLDED — privacy thresholds, SAMPLED — sampling, GROUPED — grouped rows. Do not treat these as complete totals.')?></p>
 <?php endif?>

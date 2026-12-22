@@ -36,6 +36,8 @@ async function check(engine) {
           assert.equal(u.searchParams.get('project_id'),'431');
         }
         await page.addScriptTag({path:'public/assets/js/project-audit.js'});
+        const expected=before.map(href=>href.includes('&research=')?href+'&view=site':href);
+        assert.equal(expected.filter(href=>href.endsWith('&view=site')).length,49);
         const input = page.locator('#service-search');
         assert(await input.isVisible());
         for (const {id} of catalog) {
@@ -48,7 +50,7 @@ async function check(engine) {
         assert.equal(await page.locator('#seo-menu a:visible').count(),0);
         await input.press('Escape');
         assert.equal(await page.locator('#seo-menu a:visible').count(),88);
-        assert.deepEqual(await links.evaluateAll(items => items.map(a=>a.getAttribute('href'))),before);
+        assert.deepEqual(await links.evaluateAll(items => items.map(a=>a.getAttribute('href'))),expected);
         assert.deepEqual(errors,[]);
         console.log('PASS',engine,lang,width,catalog.length,'services, 88 links');
       }

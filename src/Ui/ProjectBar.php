@@ -14,7 +14,7 @@ final class ProjectBar
         return $q->fetchAll(\PDO::FETCH_ASSOC);
     }
 
-    public static function render(array $projects,int $active,string $lang,string $mode,int $service=0):string
+    public static function render(array $projects,int $active,string $lang,string $mode,int $service=0,bool $site=false):string
     {
         if (!$projects) return '';
         [$label,$submit,$overview,$plan,$reports,$actions,$about,$help]=match($lang){
@@ -31,6 +31,7 @@ final class ProjectBar
             $html.='<option value="'.$id.'"'.($id===$active?' selected':'').'>'.htmlspecialchars($p['hostname'],ENT_QUOTES,'UTF-8').'</option>';
         }
         $html.='</select></label><input type="hidden" name="lang" value="'.$lang.'">';
+        if ($site)$html.='<input type="hidden" name="view" value="site">';
         if ($service)$html.='<input type="hidden" name="'.$mode.'" value="'.$service.'">';
         if (in_array($mode,['plan','actions'],true)) $html.='<input type="hidden" name="'.$mode.'" value="1">';
         $tabs['study']=['analysis-workspace',match($lang){'ru'=>'Исследования','uk'=>'Дослідження',default=>'Research'}];
@@ -39,10 +40,10 @@ final class ProjectBar
         foreach ($tabs as $key=>[$path,$text]) {
             $extra=in_array($key,['plan','actions'],true)?'&amp;'.$key.'=1':'';
             if ($key==='study')$extra='&amp;study=10';
-            if ($key==='research')$extra='&amp;research=44';
+            if ($key==='research')$extra='&amp;research=44&amp;view=site';
             $html.='<a '.($key===$mode?'aria-current="page" ':'').'href="/aivisiory/'.$path.'?project_id='.$active.'&amp;lang='.$lang.$extra.'">'.$text.'</a>';
         }
-        if ($mode==='research' && $service && !in_array($service,[48,49,75,76,77,89,90,92],true)) {
+        if (!$site && $mode==='research' && $service && !in_array($service,[48,49,75,76,77,89,90,92],true)) {
             $study=match(true) {
                 in_array($service,[44,45,46,47,57,58,59,82],true)=>14,
                 $service>=60&&$service<=70=>13,
