@@ -83,7 +83,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 print('PASS audit CSV, JSON isolation, domain refusal and reset',lang,flush=True)
                 keyboard_tables=0
                 for n in range(44,93):
-                    response=page.goto(f'{base}/aivisiory/analysis-workspace?project_id={p}&lang={lang}&research={n}&market=1&depth=100'+('&rival=1' if n==91 else ''))
+                    response=page.goto(f'{base}/aivisiory/analysis-workspace?project_id={p}&lang={lang}&research={n}&market=1&depth=100&grid_blocks=5'+('&rival=1' if n==91 else ''))
                     assert response.ok,(n,response.status)
                     # Start at the actual export control, then navigate without a mouse.
                     page.locator('#download').press('Tab')

@@ -104,10 +104,11 @@ foreach(array_diff_key($remember,$visible) as $name=>$value)
 <p id="filter-status" role="status" aria-atomic="true"></p>
 </form>
 <section id="report-results" aria-describedby="filter-status">
+<?=$tools?>
 <div class="bar"><h2><?=$t('Результаты|Результати|Results')?> · <?=count($rows)?></h2>
 <button type="button" id="download" aria-describedby="filter-status" data-file="demo-<?=$id?>">↓ CSV</button></div>
 <?php if($note!==''):?><p><?=$e($note)?></p><?php endif?>
-<?=$tools?><div class="scroll" tabindex="0" role="region" aria-label="<?=$e($title)?>">
+<div class="scroll" tabindex="0" role="region" aria-label="<?=$e($title)?>">
 <table><thead><tr><?php foreach($headers as $h):?><th scope="col"><?=$e($t($h))?></th><?php endforeach?></tr></thead>
 <tbody><?php foreach($tableRows as $original=>$row): $rowNumber=$original+1;
 $anchor=match(true){

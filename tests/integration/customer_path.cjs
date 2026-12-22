@@ -135,14 +135,14 @@ async function journey(browser,lang){
    researchUrl.searchParams.set('research',String(n));
    const res=await research.goto(researchUrl.href);
    assert.equal(res.status(),200,'research '+n);
-   assert.equal(await research.locator('[name=research] option').count(),49);
-   assert.equal(await research.locator('[name=research]').inputValue(),String(n));
+   assert.equal(await research.locator('#report-filters [name=research] option').count(),49);
+   assert.equal(await research.locator('#report-filters [name=research]').inputValue(),String(n));
    assert.ok((await research.locator('header').innerText()).includes('DEMO'));
    assert.ok(await research.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+n);
   };
   await visit(44);
   assert.equal(await research.locator('tbody tr').count(),7);
-  await research.selectOption('[name=research]','46');
+  await research.selectOption('#report-filters [name=research]','46');
   assert(await research.locator('#undo-filters').isVisible());
   await submit(research,'#report-filters button[type="submit"]');
   assert(await research.locator('#undo-filters').isHidden());
@@ -152,7 +152,12 @@ async function journey(browser,lang){
   await submit(research,'#report-filters button[type="submit"]');
   assert(await research.locator('#undo-filters').isHidden());
   assert.equal(await research.locator('select[name=research]').inputValue(),'46');
-  assert.equal(await research.locator('tbody tr').count(),100);
+  assert.equal(await research.locator('tbody tr').count(),25);
+  for (const expected of [50,75,100]) {
+   await submit(research,'.grid-more');
+   assert.equal(await research.locator('tbody tr').count(),expected);
+  }
+  assert.equal(await research.locator('.grid-more').count(),0);
   await visit(67);
   assert.equal(await research.locator('.remedy').count(),1);
   await visit(85);
