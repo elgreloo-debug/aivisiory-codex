@@ -36,7 +36,11 @@ final class WorkspaceView {
   foreach($recs as $rec){
    if(!is_array($rec))continue;
    $priority=strtoupper((string)($rec['priority']??$rec['severity']??'P2'));
-   $code=$rec['action_code']??$rec['title']??null;
+   $code=$rec['action_code']??$rec['title']??$rec['problem']??null;
+   $rule=$rec['evidence']['rule']??null;
+   if(is_string($rule)&&in_array($rule,\AIVisiory\Audit\RuleBook::codes(),true)){
+    $code=\AIVisiory\Audit\RuleBook::rule($rule,$locale)['title'];
+   }
    if(!is_string($code)||$code==='')continue;
    $label=$actions[$code]??$code;
    if(!is_string($label))continue;

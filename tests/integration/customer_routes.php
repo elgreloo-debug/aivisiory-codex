@@ -22,21 +22,52 @@ try {
     $f->db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')
         ->execute([$f->tenant,$p,$url,hash('sha256',$url,true)]);
     $id=(int)$f->db->lastInsertId();
+    $initialUrlId=$id;
     $html='<html><body><main>This sample is used for the private customer workspace URL checks.</main></body></html>';
+    // Optional populated gallery. This fixture is CLI-only on a disposable database.
+    $gallery=getenv('AIV_GALLERY')==='1';
+    if($gallery){
+        $f->db->prepare("INSERT INTO support_tickets(tenant_id,user_id,subject,status) VALUES(?,?,?,'open')")
+            ->execute([$f->tenant,$f->user,'Как сравнить позиции до и после изменения заголовка?']);
+        $ticket=(int)$f->db->lastInsertId();
+        $f->db->prepare("INSERT INTO support_ticket_messages(ticket_id,tenant_id,customer_user_id,author_type,body) VALUES(?,?,?,'customer',?)")
+            ->execute([$ticket,$f->tenant,$f->user,'Хочу сравнить клики по странице каталога за два периода.']);
+
+        $html='<html lang="ru"><head><title>Выбираем кофейную воронку для дома — Север</title><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><main><h1>Как выбрать воронку для кофе</h1><p>Для одной чашки используйте 15 г кофе и 250 мл воды. Керамика медленнее прогревается, пластик лучше подходит для поездок.</p><img src="/pour-over.jpg"><a href="/catalog">Каталог воронок</a></main></body></html>';
+    }
     $report=LocalReportStore::save($f->db,$f->tenant,$f->user,$p,$id,$html,bin2hex(random_bytes(16)));
     // A populated dashboard exercises real tenant-scoped pagination and charts.
     $insert=$f->db->prepare("INSERT INTO seo_page_checks(tenant_id,project_id,url_id,user_id,checked_at,http_status,issues,passed,report_json) VALUES(?,?,?,?,?,200,?,?,?)");
     foreach ([4,5,6,6,8,7,9,10,10,11,12] as $i=>$passes) {
+        if($gallery && $i%3===0){
+            $url='https://large.example/'.['catalog','guides/grind','delivery','coffee/ethiopia'][intdiv($i,3)];
+            $f->db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')
+                ->execute([$f->tenant,$p,$url,hash('sha256',$url,true)]);
+            $id=(int)$f->db->lastInsertId();
+        }
+        if($gallery){
+            require_once __DIR__.'/../../src/Seo/PageAnalyzer.php';
+            require_once __DIR__.'/../../src/Seo/PageCheckHistory.php';
+            $page=str_replace('Выбираем кофейную воронку для дома', ['Каталог кофе','Как выбрать помол','Доставка кофе','Кофе из Эфиопии'][intdiv($i,3)],$html);
+            if($i<4)$page=str_replace(' lang="ru"','',$page);
+            if($i>=5)$page=str_replace('<img ', '<img alt="Кофе" ',$page);
+            if($i>=8)$page=str_replace('</head>','<link rel="canonical" href="'.$url.'"></head>',$page);
+            $snapshot=AIVisiory\Seo\PageAnalyzer::analyze($page,$url,$i===0?404:200);
+            $check=AIVisiory\Seo\PageCheckHistory::save($f->db,$f->tenant,$p,$id,$f->user,$snapshot);
+            $f->db->prepare('UPDATE seo_page_checks SET checked_at=? WHERE tenant_id=? AND id=?')
+                ->execute([sprintf('2026-11-%02d 12:00:00',$i+1),$f->tenant,$check]);
+            continue;
+        }
         $issues=max(1,6-intdiv($i,2));
         $checks=[];
         for($j=0;$j<$passes+$issues;$j++)$checks[]=['id'=>'sample_'.$j,'status'=>$j<$issues?'ISSUE':'PASS'];
         $payload=json_encode(['source'=>'LIVE_HTML','url'=>$url,'checks'=>$checks,'passed'=>$passes,'issues'=>$issues,'http_status'=>200],JSON_THROW_ON_ERROR);
         $insert->execute([$f->tenant,$p,$id,$f->user,sprintf('2026-11-%02d 12:00:00',$i+1),$issues,$passes,$payload]);
     }
-    echo json_encode([$sessions,$p,$report['report_id'],$id],JSON_THROW_ON_ERROR),"\n";
+    echo json_encode([$sessions,$p,$report['report_id'],$initialUrlId],JSON_THROW_ON_ERROR),"\n";
     fgets(STDIN);
 } finally {
-    foreach (['user_notifications','local_page_reports','seo_page_checks','project_urls'] as $table)
+    foreach (['support_ticket_messages','support_tickets','user_notifications','local_page_reports','seo_page_checks','project_urls'] as $table)
         $f->db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$f->tenant]);
     $f->cleanup();
 }

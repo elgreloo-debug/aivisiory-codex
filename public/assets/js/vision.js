@@ -119,7 +119,7 @@ if(!q('body>aside')){
   rail.replaceChildren(brand,...items);
   if(shortcuts.length){
     const local=node('details','v-shortcuts');
-    local.open=true;
+    local.open=false;
     local.append(node('summary','',t('На странице','На сторінці','On this page')),...shortcuts);
     rail.append(local);
   }
@@ -165,6 +165,33 @@ if(!q('body>aside')){
     notify.className='v-bell';
     top.querySelector('.account-links').before(notify);
   }
+}
+// Only link to existing account actions. No project data is copied across routes.
+const path=location.pathname;
+const settings=['settings',t('Язык кабинета','Мова кабінету','Workspace language'),t('Изменить язык интерфейса','Змінити мову інтерфейсу','Change interface language'),account('settings')];
+const help=['help',t('Поддержка','Підтримка','Support'),t('Написать в поддержку','Написати до підтримки','Contact support'),account('support')];
+const security=['wallet',t('Безопасность','Безпека','Security'),t('Проверить способы входа','Перевірити способи входу','Review sign-in methods'),base+'account-security?lang='+lang];
+const inbox=['bell',t('Уведомления','Сповіщення','Notifications'),t('Открыть отчёты и ответы','Відкрити звіти й відповіді','View reports and replies'),account('notifications')];
+const related={
+ [dash+'/settings']:[security,inbox,help],
+ [base+'account-security']:[settings,help],
+ [dash+'/support']:[inbox,security],
+ [dash+'/notifications']:[help,settings],
+ [dash+'/wallet']:[help,inbox],
+ [dash+'/transactions']:[help,inbox],
+ [base+'project-archives']:[['folder',t('Активные проекты','Активні проєкти','Active projects'),t('Выбрать сайт для анализа','Вибрати сайт для аналізу','Choose a site to analyze'),home+'#projects'],help],
+ [base+'project-history']:[['trend',t('История проверок','Історія перевірок','Check history'),t('Сравнить отчёты страниц','Порівняти звіти сторінок','Compare page reports'),workspace+'#project-reports'],help]
+}[path];
+if(related){
+  const group=node('div','v-related');
+  for(const [key,label,desc,to] of related){
+    const a=link('',to);
+    a.append(icon(key),node('b','',label+' →'),node('span','',desc));
+    group.append(a);
+  }
+  main.append(group);
+  if(path===dash+'/settings')q('main form')?.classList.add('v-pane');
+  if(path===dash+'/notifications')q('main ol')?.classList.add('v-inbox');
 }
 const palette=['#6641f6','#1874ff','#00aa54','#ff9715','#e62d34'];
 function ring(values,colors,label){
@@ -284,6 +311,10 @@ if(summary){
       if(!data.length)panel.append(node('p','',t('Проблем не найдено','Проблем не виявлено','No issues found')));
     }
     lists.append(latest,priority);
+    for(const panel of [latest,priority]){
+      const title=q('h2',panel);
+      title.append(link(t('Смотреть все','Переглянути всі','View all')+' →','#recent-reports','v-more'));
+    }
     summary.after(scope,pair,lists);
   }else if(project&&q('.go-audit')&&!q('#recent-reports .report-reset')){
     const guide=node('section','v-card v-start');
@@ -317,6 +348,18 @@ if(report){
     const cover=node('div','v-cover');
     cover.setAttribute('aria-hidden','true');
     try{cover.append(node('span','v-logo'),node('b','',new URL(url.textContent).hostname));}catch{cover.hidden=true;}
+    // Only binary checks contribute. Unmeasured factors and manual reviews are excluded.
+    const diagnostics=q('.diagnostics',report);
+    const passed=Number(diagnostics?.dataset.pass),issues=Number(diagnostics?.dataset.issues);
+    const measured=passed+issues;
+    if(measured>0){
+      const percent=Math.round(100*passed/measured);
+      count.replaceChildren(node('b','',t('Проверки пройдены','Перевірки пройдено','Checks passed')),
+        ring([passed,issues],[percent>=80?'#00a657':'#cc7100','#e6e9f5'],percent+'%'),
+        node('span',percent>=80?'v-ok':'v-warn',passed+' / '+measured));
+    }
+    const title=q(':scope > dl.metrics dd',report)?.textContent.trim();
+    if(title&&title!=='—')q('.v-url',copy).after(node('strong','v-page-title',title));
     const source=q('p.notice',report);
     if(source)copy.append(node('p','v-note',source.textContent));
     header.append(cover,copy,count);
@@ -332,7 +375,7 @@ if(report){
         else a.removeAttribute('aria-current');
       }
     };
-    selectTab(targets.some(([id])=>'#'+id===location.hash)?location.hash:'#saved-report');
+
     tabs.onclick=e=>{if(e.target.hash)selectTab(e.target.hash);};
     values.forEach((v,i)=>{
       const card=node('div','v-card v-p'+i);
@@ -369,9 +412,30 @@ if(report){
       row.append(node('span','',dt.textContent),bar,node('b','',passed+' / '+checked));
       dimensions.append(row);
     }
-    if(findings.children.length>1)lower.append(findings);
+    if(suggestions.length){
+      findings.id='v-tasks';
+      tabs.append(link(t('Рекомендации','Рекомендації','Recommendations')+' ('+suggestions.length+')','#v-tasks'));
+      lower.append(findings);
+    }
+    if(dimensions.children.length>1){
+      dimensions.id='v-categories';
+      tabs.append(link(t('Категории','Категорії','Categories'),'#v-categories'));
+    }
+    selectTab([...tabs.children].some(a=>a.hash===location.hash)?location.hash:'#saved-report');
     if(dimensions.children.length>1)lower.append(dimensions);
     view.append(header,tabs,cards,lower);
+    if(project){
+      const next=node('section','v-card v-follow');
+      next.append(node('h2','',t('Как проверить результат','Як перевірити результат','Verify the outcome')));
+      for(const [key,label,desc,to] of [
+        ['rank','Google Search Console · GA4',t('Сопоставьте клики и сеансы страницы','Зіставте кліки та сеанси сторінки','Compare page clicks and sessions'),workspace+'&google=1'],
+        ['star','AI Visibility (GEO)',t('Проверьте упоминания в ответах ИИ','Перевірте згадки у відповідях ШІ','Review mentions in AI answers'),workspace+'&study=11'],
+        ['doc',t('План проекта','План проєкту','Project plan'),t('Отследите исправления по всем URL','Відстежте виправлення за всіма URL','Track fixes across URLs'),base+'seo-action-workspace?lang='+lang+'&project_id='+project+'&plan=1']
+      ]){
+        const a=link('',to);a.append(icon(key),node('b','',label+' →'),node('span','',desc));next.append(a);
+      }
+      view.append(next);
+    }
     report.before(view);
   }
   if(q('h2',report)&&q('#seo-menu'))q('#seo-menu').after(report.parentElement);

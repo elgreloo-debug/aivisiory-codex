@@ -132,6 +132,14 @@ echo \AIVisiory\Navigation\ClientRail::html('study',$lang,$project,$active['host
 <?php foreach(Study::TYPES as $k=>$text):?><option value="<?=$k?>" <?=$type===$k?'selected':''?>><?=$tr($text)?></option><?php endforeach?>
 </select></label> <button><?=$tr('Открыть|Відкрити|Open')?></button></form>
 <h1><?=$title?></h1><p class="page-purpose"><?=$tr($purpose)?></p>
+<div class="v-facts">
+ <a href="#import"><?=$tr('Источник|Джерело|Source')?><b><?=$e($name)?> ↗</b></a>
+ <?php if($results):?>
+ <a href="#results"><?=$tr('Результаты|Результати|Results')?><b><?=count($results)?></b></a>
+ <a href="#results"><?=$tr('Требуют проверки|Потребують перевірки|Need review')?><b><?=count($priority)?> / <?=count($results)?></b></a>
+ <?php endif?>
+ <a href="#versions"><?=$tr('История данных|Історія даних|Data history')?><b><?=$tr('Мои версии|Мої версії|My versions')?> →</b></a>
+</div>
 <?php if($fromTool):?><a class="study-return" href="<?=$e($back.'&research='.$fromTool.'&view=site')?>"><?=$tr('К анализу проекта|До аналізу проєкту|Return to project analysis')?> →</a><?php endif?>
 <?php if($error):?><p role="alert"><?=$tr('Проверьте поля, домен, формат и дубли. Данные не изменены.|Перевірте поля, домен, формат та дублі. Дані без змін.|Check fields, host, format and duplicates. No changes saved.')?></p><?php endif?>
 <details id="import" <?=$error||($_GET['open_import']??'')==='1'?'open':''?>><summary><?=$tr('Импорт и редактирование|Імпорт і редагування|Import and edit')?></summary><p><?=$tr($hint)?></p>

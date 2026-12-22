@@ -124,7 +124,7 @@
       const original = Array.from(select.options).find(option => option.defaultSelected);
       if (original) metadata.push([select.labels[0].firstChild.textContent, original.textContent]);
     }
-    const notes = [[about.querySelector('summary').textContent, about.querySelector('p').textContent]];
+    const notes = [[about.getAttribute('aria-label')||about.querySelector('summary')?.textContent||'', about.querySelector('p').textContent]];
     for (const p of results.querySelectorAll(':scope > p')) notes.push([p.textContent]);
     for (const block of document.querySelectorAll('main > .remedy')) {
       for (const note of block.querySelectorAll('p')) {

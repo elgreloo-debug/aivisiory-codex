@@ -65,6 +65,7 @@ final class SiteScreen
 <!doctype html><html lang="<?=$lang?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?=$e($title)?> · <?=$e($host)?></title>
 <link rel="stylesheet" href="/aivisiory/assets/css/grid.css"><link rel="stylesheet" href="/aivisiory/assets/css/site-report.css">
+<link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script>
 <script defer src="/aivisiory/assets/js/report-csv.js"></script><script defer src="/aivisiory/assets/js/site-report.js"></script>
 <?php if($id===85):?><script defer src="/aivisiory/assets/js/research.js"></script><?php endif?></head>
 <body><main><header id="report-context"><a class="back" href="<?=$href($base)?>">← AIVisiory</a><b><?=$e($host)?></b>

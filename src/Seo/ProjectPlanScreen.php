@@ -50,7 +50,7 @@ $save=$tr('Сохранить','Зберегти','Save');
 <title><?=$title?> · <?=$e($data['host'])?></title>
 <link rel="stylesheet" href="/aivisiory/assets/css/project-plan.css">
 <script defer src="/aivisiory/assets/js/seo-check-text.js"></script>
-<script defer src="/aivisiory/assets/js/project-plan.js"></script><link rel="stylesheet" href="/aivisiory/assets/css/grid.css"></head>
+<script defer src="/aivisiory/assets/js/project-plan.js"></script><link rel="stylesheet" href="/aivisiory/assets/css/grid.css"><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script></head>
 <body><header><a href="/aivisiory/dashboard?<?=$e(http_build_query($base))?>">← AIVisiory</a> / <?=$e($data['host'])?></header>
 <main>
 <?=ProjectBar::render($projectOptions,$project,$lang,'plan')?>

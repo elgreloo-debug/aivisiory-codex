@@ -9,4 +9,7 @@ if(strpos($html,'Fix H1')===false||strpos($html,'Findings: 2')===false)throw new
 $escaped=WorkspaceView::actionOverview(['recommendations'=>[['priority'=>'P1','action_code'=>'<script>alert(1)</script>']]],[],[],'ru');
 if(strpos($escaped,'<script>')!==false||strpos($escaped,'&lt;script&gt;')===false)throw new RuntimeException('Unescaped action');
 if(strpos(WorkspaceView::actionOverview(['recommendations'=>[]],[],[],'uk'),'немає рекомендацій')===false)throw new RuntimeException('Empty localization');
+$saved=['recommendations'=>[['priority'=>'P1','problem'=>'Old title','evidence'=>['rule'=>'MISSING_DESCRIPTION']]]];
+$overview=WorkspaceView::actionOverview($saved,[],[],'ru');
+if(!str_contains($overview,'Проблем: 1')||!str_contains($overview,\AIVisiory\Audit\RuleBook::rule('MISSING_DESCRIPTION','ru')['title']))throw new RuntimeException('Diagnostic recommendation missing');
 echo "PASS workspace action overview v305\n";

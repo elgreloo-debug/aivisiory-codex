@@ -47,7 +47,7 @@ final class Page {
         foreach(Menu::groups($lang) as [$group,,$ids])foreach($ids as $key)$ordered[$key]=$catalog[$key][$lang];
         $order=array_keys($ordered);
         $at=array_search($id,$order,true);
-        [,$fixLabel]=Help::labels($lang);
+        [$about,$fixLabel]=Help::labels($lang);
         $fix=$id===80?$s->reviewAdvice($rows):Help::fix($s,$id,$rows);
         $reference=static fn(int $dest)=>$url($dest).match($dest){
             50=>$id===90?'#comparison-row-'.($s->q+1):'#report-results',56=>'#latest-demand',default=>'#report-results'
@@ -84,7 +84,9 @@ final class Page {
 <?php endforeach?></details><?php endforeach?></nav></details></aside>
 <main id="research-main" tabindex="-1"><?=$bar?>
 <header id="report-context" data-date="2026-11-28" data-project="<?=$project?>"><b><?=$e($host)?></b><span><?=$history===null?'DEMO · 28.11.2026':$t('Личные данные и пример DEMO|Приватні дані та приклад DEMO|Private data and DEMO example')?></span></header>
-<h1><?=$e($title)?></h1><div id="report-about"><p class="page-purpose"><?=$e(Help::about($lang,$id))?></p></div>
+<h1><?=$e($title)?></h1><div id="report-about" role="note" aria-label="<?=$e($about)?>"><p class="page-purpose"><?=$e(Help::about($lang,$id))?></p>
+<details><summary><?=$t('Как пользоваться примером|Як користуватися прикладом|How to use the sample')?></summary>
+<p><?=$t('Измените фильтры и нажмите «Показать». Сверьте вывод с таблицей. В CSV попадут применённые фильтры и строки текущей страницы.|Змініть фільтри й натисніть «Показати». Звірте висновок з таблицею. CSV містить застосовані фільтри й рядки поточної сторінки.|Change the filters and select Show. Compare the insight with the table. The CSV includes applied filters and rows on this page.')?></p></details></div>
 <?php if($liveLink):?><div class="study-focus"><a href="<?=$e($liveLink)?>"><?=$t('Анализировать свой сайт|Аналізувати свій сайт|Analyze my site')?> · <?=$e($host)?> →</a>
 <p><?=$t('Ниже показан пример. Для отчёта по своему домену откройте анализ проекта.|Нижче наведено приклад. Для свого домену відкрийте аналіз проєкту.|The sample below is illustrative. Open project analysis for your domain.')?></p></div><?php endif?>
 <?php if(in_array($id,[44,45,46,47,50,57,73],true)) SerpPanel::show($project,$host,$lang); ?>
@@ -112,11 +114,18 @@ foreach(array_diff_key($remember,$visible) as $name=>$value)
 <p id="filter-status" role="status" aria-atomic="true"></p>
 </form>
 <section id="report-results" aria-describedby="filter-status">
+<?php $insight=Insights::panel($s,$id,$rows); ?>
+<div class="v-facts">
+ <a href="#report-context"><?=$t('Источник|Джерело|Source')?><b>DEMO</b></a>
+ <a href="#report-table"><?=$t('Строк на странице|Рядків на сторінці|Rows on page')?><b><?=count($tableRows)?> / <?=count($rows)?></b></a>
+ <?php if($insight):?><a href="#project-insight"><?=$t('Выводы|Висновки|Insights')?><b><?=$e($insight[0])?> ↓</b></a><?php endif?>
+ <?php if($fix!==null):?><a href="#report-fix"><?=$e($fixLabel)?><b><?=$t('К советам|До порад|View advice')?> ↓</b></a><?php endif?>
+</div>
 <?=$tools?>
 <div class="bar"><h2><?=$t('Результаты|Результати|Results')?> · <?=count($rows)?></h2>
 <button type="button" id="download" aria-describedby="filter-status" data-file="demo-<?=$id?>">↓ CSV</button></div>
 <?php if($note!==''):?><p><?=$e($note)?></p><?php endif?>
-<div class="scroll" tabindex="0" role="region" aria-label="<?=$e($title)?>">
+<div class="scroll" id="report-table" tabindex="0" role="region" aria-label="<?=$e($title)?>">
 <table><thead><tr><?php foreach($headers as $h):?><th scope="col"><?=$e($t($h))?></th><?php endforeach?></tr></thead>
 <tbody><?php foreach($tableRows as $original=>$row): $rowNumber=$original+1;
 $anchor=match(true){
@@ -128,7 +137,7 @@ $anchor=match(true){
 </div>
 <?php if(!$rows):?><p><?=$t('Совпадений нет|Збігів немає|No matches')?></p><?php endif?>
 </section>
-<?php if($insight=Insights::panel($s,$id,$rows)): ?>
+<?php if($insight): ?>
 <section id="project-insight" aria-labelledby="insight-title">
 <h2 id="insight-title"><?=$e($insight[0])?> · DEMO</h2>
 <p><?=$e($insight[2])?></p>
@@ -137,7 +146,7 @@ $anchor=match(true){
 </section>
 <?php endif?>
 <?php if($id===50)require __DIR__."/KeywordsView.php"; if($id===73)require __DIR__."/GeoView.php"; ?>
-<?php if($fix!==null):?><section class="remedy"><h2><?=$e($fixLabel)?></h2><p><?=$e($fix)?></p></section><?php endif?>
+<?php if($fix!==null):?><section class="remedy" id="report-fix"><h2><?=$e($fixLabel)?></h2><p><?=$e($fix)?></p></section><?php endif?>
 <?php if($id>=81): [$sourceId,,$hint]=AdviceEvidence::guide($id); ?>
 <section class="remedy"><h2><?=$t('Как проверить вывод|Як перевірити висновок|How to verify')?></h2>
 <p><?=$e($t($hint))?></p>

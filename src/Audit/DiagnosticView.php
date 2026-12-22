@@ -8,7 +8,8 @@ final class DiagnosticView {
   $t=RuleBook::text($lang);$labels=RuleBook::labels($lang);$e=static fn(mixed $v):string=>self::e($v);
   $network=in_array($r['source']??null,['NETWORK_HTTP','CONTROLLED_HTTP_TEST'],true);$nt=\AIVisiory\NetworkAnalysis\NetworkText::get($lang);if($network){$t['scope']=$nt['limit'];$t['confidence_note']=$r['source']==='CONTROLLED_HTTP_TEST'?$nt['controlled']:$nt['limit'];}
   $provenance=$network?$r['source']:('USER_SUPPLIED_HTML'.(!empty($r['http_evidence'])?' + USER_SUPPLIED_HTTP_CAPTURE':'').(!empty($r['technical_evidence'])?' + USER_SUPPLIED_CRAWL_CAPTURE':''));
-  $out='<section class="diagnostics"><h3>'.$e($t['heading']).'</h3><p class="notice">'.$e($t['scope']).' '.$e($t['review']).'</p><p>'.$e($t['provenance']).': '.$e($provenance).' · '.$e($r['version']).'</p>';
+  $states=array_count_values(array_column($r['checks']??[],'status'));
+  $out='<section class="diagnostics" data-pass="'.($states['PASS']??0).'" data-issues="'.($states['ISSUE']??0).'"><h3>'.$e($t['heading']).'</h3><p class="notice">'.$e($t['scope']).' '.$e($t['review']).'</p><p>'.$e($t['provenance']).': '.$e($provenance).' · '.$e($r['version']).'</p>';
   if(!empty($r['http_metric_provenance'])){$out.='<details><summary>'.$e($t['provenance']).': HTTP</summary><dl class="metrics">';foreach($r['http_metric_provenance'] as $name=>$metric)$out.='<div><dt>'.$e($name).'</dt><dd>'.$e($metric['value']).' '.$e($metric['unit']).' · '.$e($metric['period']['start']).' · '.$e($metric['source']).'</dd></div>';$out.='</dl></details>';}
   $out.='<details><summary>'.$e($t['dimensions']).'</summary><dl class="metrics">';
   foreach($r['dimensions'] as $dim)$out.='<div><dt>'.$e($labels[$dim['dimension']]??$dim['dimension']).'</dt><dd>'.$e($labels[$dim['status']]??$dim['status']).' · '.(int)$dim['checks'].' / '.(int)$dim['issues'].'</dd></div>';
