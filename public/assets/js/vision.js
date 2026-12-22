@@ -314,6 +314,24 @@ function reportVisuals(){
   heading.after(grid);
 }
 reportVisuals();
+// Keep transactional screens recognisable without changing their form controls.
+const screenIcon={
+  settings:'settings','account-security':'settings',support:'help',notifications:'bell',
+  wallet:'wallet',transactions:'wallet','project-archives':'folder','project-history':'clock',
+  'seo-action-workspace':'check','large-datasets':'doc','local-page-workspace':'search',
+  'seo-preview':'search','ai-demo':'star','seo-reports':'doc','project-seo-comparison':'compare',
+  'project-delete':'alert','account-delete':'alert'
+}[path.split('/').pop()];
+const heading=q('h1',main);
+if(screenIcon&&heading){
+  main.classList.add('v-subpage');
+  const badge=node('span','report-mark');
+  badge.append(icon(screenIcon));
+  heading.prepend(badge);
+  if(screenIcon==='alert')badge.classList.add('v-warning');
+}
+const wordmark=q('body>aside a.brand');
+if(wordmark&&!q('.v-logo',wordmark))wordmark.prepend(node('span','v-logo'));
 const summary=q('.client-dashboard .summary');
 if(summary){
   const rows=all('#recent-reports tbody tr').filter(r=>r.cells.length>=6).map(r=>({

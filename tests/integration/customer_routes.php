@@ -64,9 +64,17 @@ try {
         $payload=json_encode(['source'=>'LIVE_HTML','url'=>$url,'checks'=>$checks,'passed'=>$passes,'issues'=>$issues,'http_status'=>200],JSON_THROW_ON_ERROR);
         $insert->execute([$f->tenant,$p,$id,$f->user,sprintf('2026-11-%02d 12:00:00',$i+1),$issues,$passes,$payload]);
     }
-    echo json_encode([$sessions,$p,$report['report_id'],$initialUrlId],JSON_THROW_ON_ERROR),"\n";
+    $response=[$sessions,$p,$report['report_id'],$initialUrlId];
+    if($gallery&&getenv('AIV_SHOWCASE')==='1'){
+        require_once __DIR__.'/../support/CabinetShowcase.php';
+        $showcase=new CabinetShowcase($f);
+        $showcase->seed();
+        $response[]=$showcase->versions;
+    }
+    echo json_encode($response,JSON_THROW_ON_ERROR),"\n";
     fgets(STDIN);
 } finally {
+    if(isset($showcase))$showcase->cleanup();
     foreach (['support_ticket_messages','support_tickets','user_notifications','local_page_reports','seo_page_checks','project_urls'] as $table)
         $f->db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$f->tenant]);
     $f->cleanup();

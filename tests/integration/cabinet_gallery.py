@@ -23,17 +23,26 @@ routes['google']='/analysis-workspace'
 focus={'pages':'#project-pages','history':'#project-reports','monitoring':'#monitor-panel',
        'reports':'#recent-reports','project':'#project-audit','projects':'#project-search',
        'transactions':'#payment-status'}
+showcase=os.getenv('AIV_SHOWCASE')=='1'
+auth=('login','register','forgot-password','resend-verification','reset-password','verify-email')
+if showcase:
+    routes.update({k:'/'+k for k in (*auth,'ai-demo','seo-preview')})
+    routes.update({'welcome':'/dashboard','pick-project':'/analysis-workspace','google-setup':'/analysis-workspace',
+                   'ticket':'/dashboard/support','create':'/dashboard','plan-fixed':'/seo-action-workspace'})
+    routes.update({f'site-{n}':'/analysis-workspace' for n in range(44,93)})
+    routes.update({f'import-{n}':'/analysis-workspace' for n in range(10,22)})
 env=dict(os.environ,AIV_GALLERY='1')
 with subprocess.Popen([env['PHP_BIN'],'-d','display_errors=stderr','tests/integration/customer_routes.php'],
                       env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as proc:
     try:
-        (sid,_),project,report,url_id=json.loads(proc.stdout.readline())
+        (sid,_),project,report,url_id,*extra=json.loads(proc.stdout.readline())
         with sync_playwright() as pw:
             browser=pw.chromium.launch(executable_path=env['CHROME_BIN'])
             page=browser.new_page()
-            page.set_default_timeout(7000)
+            page.set_default_timeout(20000)
             page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
             page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
+            titles={}
             errors=[]
             page.on('pageerror',lambda e:errors.append(str(e)))
             assert page.goto(base+'/aivisiory/dashboard?lang=ru').ok
@@ -46,6 +55,8 @@ with subprocess.Popen([env['PHP_BIN'],'-d','display_errors=stderr','tests/integr
                 page.wait_for_selector('#gauge' if fragment=='audit' else '#latest')
                 for width in (1536,1280,390,320):
                     page.set_viewport_size(dict(width=width,height=844))
+                    if showcase and width in (1536,390):
+                        page.screenshot(path=str(out/f'demo-{fragment}-{width}.jpg'),quality=86,full_page=True)
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(fragment,width)
             assert not errors,errors
             for key,path in routes.items():
@@ -54,9 +65,44 @@ with subprocess.Popen([env['PHP_BIN'],'-d','display_errors=stderr','tests/integr
                 if key.isdigit():
                     url+='&'+('study' if int(key)<44 else 'research')+'='+key
                 url+={'seo-action-workspace':'&plan=1','site':'&research=44&view=site','google':'&google=1'}.get(key,'')
-                assert page.goto(url).ok,key
+                if showcase:
+                    if key in auth:
+                        page.context.clear_cookies()
+                        url=base+'/aivisiory'+path+'?lang=ru'
+                        if key in ('reset-password','verify-email'):
+                            url+='&token='+'0'*64
+                    if key in ('welcome','pick-project','google-setup','create'):
+                        url=base+'/aivisiory'+path+'?lang=ru'+('&google=1' if key=='google-setup' else '')
+                    if key=='plan-fixed':url+='&plan=1&filter=fixed'
+                    if key=='site':url+='&find=no-matches.example'
+                    if key.startswith('site-'):url+='&research='+key[5:]+'&view=site'
+                    if key.startswith('import-'):url+='&study='+key[7:]+'&open_import=1&version='+str(extra[0][key[7:]])
+                    if key.isdigit() and int(key)>=44:url+='&view=demo'
+                response=page.goto(url)
+                assert response.ok,(key,response.status)
+                if showcase:
+                    if key in auth:
+                        page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
+                    if key=='create':
+                        page.locator('#create-site').evaluate("n=>{n.open=true;n.scrollIntoView()}")
+                        focus[key]='#create-site'
+                    if key=='ticket':
+                        page.locator('a[href*="ticket_id="]').first.click()
+                    if key=='ai-demo':
+                        page.fill('#observation','На странице каталога отсутствует описание для поисковой выдачи.')
+                        page.fill('#objective','Повысить CTR каталога кофе')
+                        page.click('#submit-demo')
+                    if key=='local-page-workspace':
+                        page.fill('#project',str(project))
+                        page.fill('#url','https://large.example/catalog')
+                        page.fill('#html','<html lang="ru"><head><title>Каталог кофе</title></head><body><h1>Кофе в зернах</h1><p>Кофе свежей обжарки с доставкой.</p></body></html>')
+                        page.click('#run')
+                    if key.startswith('site-'):
+                        assert page.locator('main .report-overview').count()==1,key
+                    if key.startswith('import-'):focus[key]='#import'
+                    assert page.locator('link[href*="vision.css"]').count(),key
                 if key=='competitors':
-                    assert page.goto(base+f'/aivisiory/analysis-workspace?lang=ru&project_id={project}&research=47').ok
+                    assert page.goto(base+f'/aivisiory/analysis-workspace?lang=ru&project_id={project}&research=47&view=demo').ok
                 if key=='recommendations':
                     assert page.goto(base+f'/aivisiory/seo-reports?lang=ru&project_id={project}&actions=1').ok
                 if key.isdigit():
@@ -79,13 +125,18 @@ with subprocess.Popen([env['PHP_BIN'],'-d','display_errors=stderr','tests/integr
                     if key in focus:
                         page.evaluate('s=>document.querySelector(s)?.scrollIntoView()',focus[key])
                     if w!=320:
-                        page.screenshot(path=str(out/f'{key}-{w}.jpg'),quality=86)
+                        full=showcase and key not in focus and page.evaluate('document.documentElement.scrollHeight<=6000')
+                        page.screenshot(path=str(out/f'{key}-{w}.jpg'),quality=86,full_page=full)
                     excess=page.evaluate('document.documentElement.scrollWidth-innerWidth')
                     if excess>0:
                         errors.append((key,w,excess))
-                print('OK',key,page.locator('h1').first.inner_text()[:100],flush=True)
+                titles[key]=page.locator('h1').first.inner_text()[:100]
+                print('OK',key,titles[key],flush=True)
             assert not errors,errors
             browser.close()
+            if showcase:
+                from showcase_index import build
+                build(out,titles)
     finally:
         proc.stdin.close()
         assert proc.wait(timeout=10)==0

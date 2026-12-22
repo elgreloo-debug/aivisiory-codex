@@ -11,7 +11,7 @@ final class ProjectHistoryView {
  public static function render(array $events,int $project,string $lang,bool $hasMore=false,string $tools=''):string {
   $lang=ProjectArchiveView::locale($lang);$d=self::words($lang);$e=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');$back=ProjectArchiveView::words($lang)['back'];
   $body='<p>'.$e($d['empty']).'</p>';
-  if($events!==[]){$body=$tools.'<div class="table-scroll"><table><caption>'.$e($d['title']).' #'.$project.'</caption><thead><tr>';foreach(['action','actor','before','after','at'] as $key)$body.='<th scope="col">'.$e($d[$key]).'</th>';$body.='</tr></thead><tbody>';
+  if($events!==[]){$body=$tools.'<div class="table-scroll" tabindex="0"><table><caption>'.$e($d['title']).' #'.$project.'</caption><thead><tr>';foreach(['action','actor','before','after','at'] as $key)$body.='<th scope="col">'.$e($d[$key]).'</th>';$body.='</tr></thead><tbody>';
    foreach($events as $row){$body.='<tr><th scope="row">'.$e($d[$row['event_type']]??$row['event_type']).'</th><td>'.$e($row['actor_user_id']).'</td><td>'.$e($row['before_archived_at']??'—').'</td><td>'.$e($row['after_archived_at']??'—').'</td><td>'.$e($row['recorded_at']).'</td></tr>';}$body.='</tbody></table></div>';
    if($hasMore){$cursor=(int)$events[count($events)-1]['id'];$body.='<a href="'.$e('/aivisiory/project-history?'.http_build_query(['project_id'=>$project,'lang'=>$lang,'before_id'=>$cursor])).'">'.$e($d['next']).'</a>';}
   }

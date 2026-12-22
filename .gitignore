@@ -16,3 +16,4 @@ client_secret*.json
 **/service_account*.json
 /AIVisiory*.zip
 /deliverables/
+/verification/cabinet-gallery/
