@@ -46,6 +46,7 @@ with subprocess.Popen([env['PHP_BIN'],'-d','display_errors=stderr','tests/integr
             errors=[]
             page.on('pageerror',lambda e:errors.append(str(e)))
             assert page.goto(base+'/aivisiory/dashboard?lang=ru').ok
+            page.locator('.account-links > summary').click()
             page.get_by_text('Демо кабинета',exact=True).click()
             page.locator('#latest .row').first.click()
             page.locator('#advice summary').first.click()
