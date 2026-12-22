@@ -45,6 +45,13 @@ async function workspace(p,project,lang){
   return;
  }
  assert.equal(new URL(p.url()).pathname,'/aivisiory/dashboard');
+ if(!new URL(p.url()).searchParams.has('project_id')){
+  assert.equal(await p.locator('#active-project').inputValue(),'');
+  assert.ok(await p.locator('.start-project .go-audit').isVisible());
+  await p.selectOption('#active-project',project);
+  await submit(p,'.project-switcher button');
+  assert.equal(new URL(p.url()).searchParams.get('project_id'),project);
+ }
  const links=p.locator('a[href*="/analysis-workspace?"][href*="project_id='+project+'"]');
  const target=await links.evaluateAll((nodes,{project,locale})=>nodes.map(a=>new URL(a.href))
   .find(u=>u.searchParams.get('project_id')===project&&u.searchParams.get('lang')===locale)?.href,{project,locale});
