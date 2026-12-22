@@ -1,0 +1,152 @@
+{
+    "target": "5b4cea0114c6b335d39ad684b183f08714719dab",
+    "affected": {
+        "factor": 4,
+        "service": 0,
+        "gates": 16
+    },
+    "changed_sources": {
+        "public/action_progress.php": 1,
+        "public/seo_action_workspace.php": 1,
+        "src/Dashboard/DashboardView.php": 3,
+        "src/Seo/ActionProgressRepository.php": 1,
+        "tests/integration/client_dashboard_fixture.php": 1
+    },
+    "objects_by_source": {
+        "public/action_progress.php": [
+            "factor/A01"
+        ],
+        "public/seo_action_workspace.php": [
+            "factor/A01"
+        ],
+        "src/Dashboard/DashboardView.php": [
+            "factor/A08",
+            "factor/A09",
+            "factor/A26"
+        ],
+        "src/Seo/ActionProgressRepository.php": [
+            "factor/A01"
+        ],
+        "tests/integration/client_dashboard_fixture.php": [
+            "factor/A01"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex · техническая повторная проверка на синтетических данных",
+    "jobs": {
+        "verification/growth-20261217/acceptance.json": {
+            "coverage": {
+                "factor/A01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50971813853,
+                ".github/workflows/dashboard-metrics.yml": 50971821274,
+                ".github/workflows/decline-pdf.yml": 50971827184
+            },
+            "results": {
+                "positive": "Пройден локальный тест A01 для отчётов и транспорта. План использует общий адаптер сохранённых задач, не меняет исходное наблюдение.",
+                "negative": "Проверены таймаут, отсутствие наблюдения и противоречивые данные A01. Отдельно протестированы недопустимая дата, конфликт версии, неверный CSRF и отозванный доступ.",
+                "integration": "Проверены переход с панели в план проекта, 13 URL, сроки, статусы и проверка результатов, в том числе переход в отчёт с фокусом на задаче. Chromium и локальный WebKit. Ручной iPhone и PDF/UA не проверялись."
+            },
+            "sources": {
+                "factor/A01": [
+                    "src/Seo/StoredActionPlan.php",
+                    "src/Seo/ProjectPlan.php",
+                    "src/Seo/ProjectPlanScreen.php",
+                    "public/assets/js/project-plan.js",
+                    "sql/068_seo_action_due.sql",
+                    "tests/integration/project_plan_browser.py"
+                ]
+            }
+        },
+        "verification/html9-20261217/acceptance.md": {
+            "coverage": {
+                "factor/A01": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50971813853,
+                ".github/workflows/dashboard-metrics.yml": 50971821274,
+                ".github/workflows/decline-pdf.yml": 50971827184
+            },
+            "results": {
+                "positive": "Пройден локальный тест A01 для отчётов и транспорта. План использует общий адаптер сохранённых задач, не меняет исходное наблюдение.",
+                "negative": "Проверены таймаут, отсутствие наблюдения и противоречивые данные A01. Отдельно протестированы недопустимая дата, конфликт версии, неверный CSRF и отозванный доступ.",
+                "integration": "Проверены переход с панели в план проекта, 13 URL, сроки, статусы и проверка результатов, в том числе переход в отчёт с фокусом на задаче. Chromium и локальный WebKit. Ручной iPhone и PDF/UA не проверялись."
+            },
+            "sources": {
+                "factor/A01": [
+                    "src/Seo/StoredActionPlan.php",
+                    "src/Seo/ProjectPlan.php",
+                    "src/Seo/ProjectPlanScreen.php",
+                    "public/assets/js/project-plan.js",
+                    "sql/068_seo_action_due.sql",
+                    "tests/integration/project_plan_browser.py"
+                ]
+            }
+        },
+        "verification/p0-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A08": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A09": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A26": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50971813853,
+                ".github/workflows/dashboard-metrics.yml": 50971821274,
+                ".github/workflows/decline-pdf.yml": 50971827184
+            },
+            "results": {
+                "positive": "php tests/response_chain.php подтвердил A08, A09, A26 на 12 цепочках и четырёх отдельных ответах. Меню панели дополнено переходом к плану выбранного проекта.",
+                "negative": "Шесть некорректных снимков в tests/response_chain.php. Доступ к архивному и отозванному проекту запрещён. Ручная отметка не подтверждает исправление.",
+                "integration": "Проверены переход с панели в план проекта, 13 URL, сроки, статусы и проверка результатов, в том числе переход в отчёт с фокусом на задаче. Chromium и локальный WebKit. Ручной iPhone и PDF/UA не проверялись."
+            },
+            "sources": []
+        },
+        "verification/p0-20261218/review.json": {
+            "coverage": {
+                "factor/A08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A26": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/retention-access.yml": 50971813853,
+                ".github/workflows/dashboard-metrics.yml": 50971821274,
+                ".github/workflows/decline-pdf.yml": 50971827184
+            },
+            "results": {
+                "positive": "php tests/response_chain.php подтвердил A08, A09, A26 на 12 цепочках и четырёх отдельных ответах. Меню панели дополнено переходом к плану выбранного проекта.",
+                "negative": "Шесть некорректных снимков в tests/response_chain.php. Доступ к архивному и отозванному проекту запрещён. Ручная отметка не подтверждает исправление.",
+                "integration": "Проверены переход с панели в план проекта, 13 URL, сроки, статусы и проверка результатов, в том числе переход в отчёт с фокусом на задаче. Chromium и локальный WebKit. Ручной iPhone и PDF/UA не проверялись."
+            },
+            "sources": []
+        }
+    }
+}
