@@ -150,7 +150,9 @@ async function journey(browser,lang){
    assert.equal(res.status(),200,'research '+n);
    assert.equal(await research.locator('#report-filters [name=research] option').count(),49);
    assert.equal(await research.locator('#report-filters [name=research]').inputValue(),String(n));
-   assert.ok((await research.locator('header').innerText()).includes('DEMO'));
+   const contextHeader=research.locator('header#report-context');
+   assert.ok(await contextHeader.isVisible());
+   assert.ok((await contextHeader.innerText()).includes('DEMO'));
    assert.ok(await research.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+n);
   };
   await visit(44);
