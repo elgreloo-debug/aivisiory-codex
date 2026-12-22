@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace AIVisiory\Research;
 use AIVisiory\Security\Security;
 use AIVisiory\Ui\{Grid,ProjectBar};
+require_once __DIR__.'/ReportOverview.php';
 require_once __DIR__.'/History.php';
 require_once __DIR__.'/Help.php';
 require_once __DIR__.'/SiteMetrics.php';
@@ -133,13 +134,14 @@ $related=array_filter(array_keys($catalog),static fn($other)=>$other!==$id&&Site
 <option value="<?=$key?>" <?=$key===$choice?'selected':''?>><?=$t($name)?></option><?php endforeach?></select></label><?php endif?>
 <button><?=$t('Показать|Показати|Show')?></button></form>
 <?php if(!$kind):?>
+<?=ReportOverview::plan($counts,$t)?>
 <p><?=$t('По сохранённым проверкам, без вызова ИИ|За збереженими перевірками, без виклику ШІ|Saved audits, no model call')?> · <?=$data['total']?></p>
 <?php foreach(array_slice($data['items'],0,5) as $item):?>
 <article><b><?=$e($item['url'])?></b><p><?=$e($item['action']??$item['id'])?></p>
 <small><?=$e($item['time'])?> · #<?=$item['check']?> · <?=$e($item['due']??'—')?>
 <?php if($id===92&&isset($item['priority'])):?> · <?=$t('Предлагаемый срок|Пропонований строк|Suggested deadline')?> <?=gmdate('Y-m-d',strtotime($data['today'].' +'.match($item['priority']){'critical','high'=>30,'medium'=>60,default=>90}.' days UTC'))?><?php endif?></small></article>
 <?php endforeach?>
-<a href="<?=$e($plan.'&'.http_build_query(['filter'=>$choice,'search'=>$filter]))?>"><?=$t('Весь план и сроки|Увесь план і строки|Full plan and deadlines')?> →</a>
+<a id="tasks-link" href="<?=$e($plan.'&'.http_build_query(['filter'=>$choice,'search'=>$filter]))?>"><?=$t('Весь план и сроки|Увесь план і строки|Full plan and deadlines')?> →</a>
 <?php else:?>
 <?php if($report['skipped']):?><p><?=$t('Без измерения или вне охвата|Без вимірювання або поза охопленням|Missing measurement or outside scope')?> · <?=$report['skipped']?></p><?php endif?>
 <?php if($rows):?>
@@ -147,7 +149,7 @@ $related=array_filter(array_keys($catalog),static fn($other)=>$other!==$id&&Site
 if($risk)foreach($rows as $candidate){
     if($candidate[7]*$risk>max(0,$first[7]*$risk)&&($id!==91||$first[1]===$candidate[1]))$first=$candidate;
 }?>
-<div class="study-focus"><strong><?=$e($first[1])?> · <?=$e($first[2])?></strong><p><?=$t($metric)?> · <?php if($first[6]!==null):?><?=$e($first[6])?> → <?php endif?><?=$e($first[4])?> · <?=$e($first[3])?> · <?=$e($first[10])?></p><?=$e($first[9])?></div>
+<?=ReportOverview::site($report,$t,$risk,$t($metric),$first)?>
 <p><?=$t('Изменение показателя само по себе не доказывает эффект правки.|Зміна показника сама собою не доводить ефект правки.|A change alone does not establish the effect of an edit.')?></p>
 <p><?=$t('Δ = последнее значение минус предыдущее. Пропуск не равен нулю.|Δ = останнє значення мінус попереднє. Пропуск не дорівнює нулю.|Δ = latest minus previous. Missing values are not zero.')?></p>
 <?=$grid->controls($route,count($rows))?>

@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Research;
+require_once __DIR__.'/ReportOverview.php';
 require_once __DIR__."/SerpPanel.php";
 require_once __DIR__.'/Reports.php';
 require_once __DIR__.'/Insights.php';
@@ -115,13 +116,14 @@ foreach(array_diff_key($remember,$visible) as $name=>$value)
 </form>
 <section id="report-results" aria-describedby="filter-status">
 <?php $insight=Insights::panel($s,$id,$rows); ?>
+<?=ReportOverview::sample($id,$headers,$rows,$t,$insight[2]??$fix)?>
 <?php if($tableRows): $firstRow=reset($tableRows); ?>
-<div class="v-preview">
+<details class="v-preview"><summary><?=$t('Первая строка после сортировки|Перший рядок після сортування|First row after sorting')?></summary>
  <a href="#report-table">DEMO · <?=$t('Первая строка выборки|Перший рядок вибірки|First row on this page')?> ↓</a>
  <dl><?php foreach(array_slice($firstRow,0,4) as $column=>$value):?>
  <div><dt><?=$e($t($headers[$column]))?></dt><dd><?=$e($value)?></dd></div>
  <?php endforeach?></dl>
-</div>
+</details>
 <?php endif?>
 <div class="v-jumps">
  <a href="#report-table"><?=$t('Строк на странице|Рядків на сторінці|Rows on page')?><b><?=count($tableRows)?> / <?=count($rows)?></b></a>

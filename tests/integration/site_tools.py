@@ -99,6 +99,8 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 report(n)
                 if n in [44,52,60,73,80,91]:
                     assert page.locator('tbody tr').count(),n
+                    assert page.locator('.overview-plot progress').count()>=2,n
+                    assert 'DEMO' not in page.locator('.overview-plot h2').inner_text(),n
                 if n in [89,90,92]:
                     assert 'https://large.example/a' in page.inner_text('article:first-of-type')
                 if n in [44,91,92]:

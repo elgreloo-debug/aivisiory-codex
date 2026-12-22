@@ -59,7 +59,12 @@ with subprocess.Popen([env['PHP_BIN'],'-d','display_errors=stderr','tests/integr
                     assert page.goto(base+f'/aivisiory/analysis-workspace?lang=ru&project_id={project}&research=47').ok
                 if key=='recommendations':
                     assert page.goto(base+f'/aivisiory/seo-reports?lang=ru&project_id={project}&actions=1').ok
+                if key.isdigit():
+                    assert page.locator('.overview-plot progress').count() in range(1,8),key
+                    assert page.locator('.overview-tip a').is_visible(),key
+                    assert page.locator('.overview-plot h2').inner_text().startswith('DEMO'),key
                 if key.isdigit() and int(key)>=44:
+                    assert page.locator('.overview-tip p').inner_text().strip(),key
                     first=page.locator('#report-table tbody tr').first
                     shown=page.locator('.v-preview dd').all_text_contents()
                     assert shown==first.locator('td').all_text_contents()[:4],key

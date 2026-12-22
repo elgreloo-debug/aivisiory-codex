@@ -333,3 +333,29 @@ body main header.project-bar nav a:not([aria-current]){color:#443395}
  #research-main .project-bar form label{flex:1 1 7rem}
  #research-main .project-bar form select{flex-basis:7rem}
 }
+
+/* Filtered results and next action share a row above the paged table. */
+.report-overview{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:16px;margin:16px 0}
+.report-overview>div{min-width:0;overflow-wrap:anywhere;padding:17px 20px;border:1px solid var(--border);border-radius:13px;background:#fff;box-shadow:var(--v-shadow)}
+body main .overview-plot h2{font-size:1.05rem;line-height:1.3;margin:0 0 12px}
+.overview-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(3rem,auto);align-items:center;gap:12px;padding:5px 0;font-size:.9rem;color:#33355a}
+.overview-line b{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.overview-line progress{display:block;appearance:none;height:10px;width:100%;border:0;border-radius:12px;overflow:hidden;background:#edeef9;accent-color:#6841ed}
+.overview-line progress::-webkit-progress-bar{background:#edeef9}
+.overview-line progress::-webkit-progress-value{background:linear-gradient(105deg,#8968fb,#5833dc);border-radius:12px}
+.overview-line progress::-moz-progress-bar{background:#6942e9;border-radius:12px}
+.overview-plot small{display:block;margin-top:8px;color:#535676}
+.report-overview .overview-tip{display:flex;flex-direction:column;justify-content:center;gap:12px;background:linear-gradient(115deg,#f1edff,#fafaff 85%);color:#33355a;font-size:.94rem}
+.overview-tip>div{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;font-weight:600}
+.overview-tip strong{color:#4822bc;font-size:1.65rem;line-height:1.1}
+body main .overview-tip p{margin:0;color:#33355a;line-height:1.5}
+body main .overview-tip a{font-weight:600;color:#4a22ba;align-self:flex-start}
+.v-preview summary{cursor:pointer;font-weight:600}
+@media(max-width:980px){.report-overview{grid-template-columns:minmax(0,1fr);gap:10px}.report-overview>div{padding:13px}.overview-line{font-size:.85rem;gap:8px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(2rem,auto)}}
+.report-overview .overview-tip>.study-focus{display:block;padding:0;margin:0;border:0;background:none;color:var(--ink);font-weight:400}
+.overview-line.better{--fill:#008750}
+.overview-line.worse{--fill:#c83c32}
+.overview-line.stable{--fill:#3162cd}
+.overview-line.unknown{--fill:#697590}
+.overview-line:is(.better,.worse,.stable,.unknown) progress::-webkit-progress-value{background:var(--fill)}
+.overview-line:is(.better,.worse,.stable,.unknown) progress::-moz-progress-bar{background:var(--fill)}
