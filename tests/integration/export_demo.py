@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 
 def bundle():
     markup = subprocess.check_output(['php', 'src/Dashboard/DesignDemo.php']).decode()
-    markup = re.sub('<link rel="icon".*?>', '', markup)
+    markup = re.sub('<link rel="(?:icon|preload)".*?>', '', markup)
     styles = re.findall('<link rel="stylesheet" href="/aivisiory/(.*?)">', markup)
     scripts = re.findall('<script defer src="/aivisiory/(.*?)"></script>', markup)
     markup = re.sub('<link rel="stylesheet".*?>|<script defer .*?</script>', '', markup)
