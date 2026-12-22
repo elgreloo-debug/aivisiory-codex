@@ -62,6 +62,8 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 page.locator('#audit-source',has_text='2026-10-01').wait_for()
                 draft=page.locator('#analysis-html')
                 draft_text='draft for A'
+                assert not draft.is_visible()
+                page.locator('#advanced-copy > summary').click()
                 draft.fill(draft_text)
                 selector.select_option(second)
                 cancel=page.locator('#project-switch-cancel')

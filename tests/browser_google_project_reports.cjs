@@ -141,7 +141,7 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
   await r.fulfill({status,json,headers:{'Access-Control-Allow-Origin':'*'}});
  });
  await p.goto(base+'/aivisiory/dashboard?lang=ru&project_id='+fixture.first);
- await p.locator('.v-start a').click();
+ await p.locator('.v-today a[href*="google=1"]').click();
  await p.locator('#target option').nth(1).waitFor({state:'attached'});
  assert.equal(new URL(p.url()).searchParams.get('project_id'),String(fixture.first));
  assert.equal(await p.locator('#heading').innerText(),'one.test');

@@ -121,7 +121,7 @@ $focus=in_array($filter,['pending','retry','fixed'],true)&&$data['total']?$filte
 <p class="retry"><a href="<?=$e($link(['filter'=>'retry','search'=>'']))?>"><?=$tabs['retry']?> · <?=$count['retry']?></a>
 <?=$tr('После отметки о выполнении ошибка найдена снова. Задача также показана в открытых.','Після позначки про виконання помилку виявлено знову. Завдання також у відкритих.','A later check found the issue again. These tasks also appear in Open.')?></p>
 <?php endif?>
-<details id="plan-filters" open><summary><?=$tr('Поиск и сортировка','Пошук і сортування','Search and sort')?></summary>
+<details id="plan-filters"<?=$search!==''||$sort!=='priority'?' open':''?>><summary><?=$tr('Поиск и сортировка','Пошук і сортування','Search and sort')?></summary>
 <form class="filters" method="get" action="<?=$route?>">
 <?php foreach($base+['plan'=>1] as $k=>$v):?><input type="hidden" name="<?=$k?>" value="<?=$v?>"><?php endforeach?>
 <label>URL<input type="search" name="search" value="<?=$e($search)?>" placeholder="/catalog/"></label>

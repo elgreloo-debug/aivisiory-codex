@@ -168,17 +168,10 @@ body.analysis-client main #audit-csv{background:var(--v-action);color:#fff}
 .client-dashboard .summary .metric :is(strong,.v-rate){font-variant-numeric:tabular-nums;text-align:left;align-self:start}
 .client-dashboard .summary .metric small{line-height:1.4;color:#505374}
 .client-dashboard .summary .metric span{line-height:1.35}
-.client-dashboard .v-start{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:1rem 0;background:linear-gradient(115deg,#fff,#f3f1ff)}
-.client-dashboard .v-start div{flex:1 1 25rem}
-.client-dashboard .v-start h2{font-size:1.12rem;margin:0 0 .4rem}
-.client-dashboard .v-start p{margin:0;color:#4d506e;font-size:.95rem;line-height:1.55;max-width:75ch}
-.client-dashboard .v-start a{display:inline-flex;min-height:44px;align-items:center;padding:.55rem .9rem;border-radius:10px;font-weight:600;background:white;border:1px solid #c6bbef;text-decoration:none}
-.client-dashboard .v-start a:hover{background:#efebff;text-decoration:underline}
 @media(max-width:44rem){
  .client-dashboard .summary .metric span{display:grid;grid-template-columns:1fr;align-content:start}
  .client-dashboard .summary .metric strong{width:auto}
  .client-dashboard .summary .metric small{margin-top:auto}
- .client-dashboard .v-start a{width:100%;justify-content:center}
 }
 
 /* Keep project controls above the page title, including without JavaScript. */
@@ -548,3 +541,38 @@ body main [aria-invalid=true]{outline:2px solid #b32239;outline-offset:2px}
 .service-next p{max-width:78ch;margin:.5rem 0;line-height:1.55}
 .service-next a{display:inline-flex;align-items:center;min-height:44px;color:#4629b8;font-weight:600}
 .service-next .line{display:flex;gap:.5rem 1.2rem;flex-wrap:wrap}
+
+/* Project guidance and shared, keyboard-operated disclosures */
+body nav.client-rail .v-nav-group{padding:0;margin:2px 0;background:transparent;border:0;box-shadow:none;color:#fff}
+body nav.client-rail .v-nav-group summary{cursor:pointer;min-height:44px;padding:11px 10px;font:600 .91rem/1.5 "Cabinet Inter",sans-serif;color:#f1efff;border-radius:8px}
+body nav.client-rail .v-nav-group summary::marker{color:#bbb0ff}
+body nav.client-rail .v-nav-group summary:hover{background:#272951}
+body nav.client-rail .v-nav-group a{padding-left:16px;font-size:.88rem}
+body nav.client-rail :is(a,details,.v-foot){flex-shrink:0}
+body main .v-today{margin:0 0 1rem;padding:clamp(.9rem,1.5vw,1.4rem);background:linear-gradient(115deg,#fff 35%,#f3f0ff);border:1px solid #d7d2f6;border-radius:14px;color:#171739;box-shadow:0 3px 10px #25225c09;text-align:start}
+.v-today-row{display:flex;align-items:center;gap:1rem;justify-content:space-between;flex-wrap:wrap;margin-bottom:.85rem}
+.v-today-row>div{flex:1 1 26rem;min-width:0}
+body main .v-today h2{margin:0 0 .35rem;font-size:1.22rem}
+body main .v-today p,body main .v-guide p{margin:.25rem 0;max-width:79ch;line-height:1.55;font-size:.94rem;color:#414365}
+.v-today small{color:#555573;overflow-wrap:anywhere}
+body main .v-today .v-primary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;padding:.65rem 1rem;font-weight:600;font-size:.95rem}
+body main .v-today ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(8.6rem,1fr));padding:0;margin:0;gap:5px}
+body main .v-today li{margin:0;padding:0;min-width:0}
+body main .v-today li :is(a,span){display:flex;align-items:center;gap:.45rem;background:#f0f2fb;color:#464d6f;padding:7px;border-radius:8px;font-size:.85rem;min-height:44px;height:100%;box-sizing:border-box}
+body main .v-today li a{color:#3d36a4;text-decoration:none}
+body main .v-today li a:hover{text-decoration:underline;background:#e5e5ff}
+.v-today li b{display:grid;place-items:center;flex:none;border-radius:50%;width:23px;height:23px;background:white;font-size:.8rem}
+body main .v-today li[aria-current] span{background:#e6deff;color:#3c208d;font-weight:650}
+.v-today li[aria-current] b{background:#5935c8;color:white}
+body main :is(.v-today details,.v-guide){padding:0;margin:.4rem 0 0;border:0;box-shadow:none;background:transparent}
+body main :is(.v-today,.v-guide,#advanced-copy) summary{font-size:.92rem;color:#443595;cursor:pointer;padding:.65rem 0;min-height:44px;box-sizing:border-box;font-weight:600}
+body.client-dashboard main .cr-lead .go-audit{background:transparent;color:#443595;border:1px solid #bab5dd;box-shadow:none}
+body main .v-guide{margin:0 0 .9rem;padding:0 1rem;border:1px solid #dddff1;background:#fff;border-radius:10px}
+body main .v-guide p:last-child{padding-bottom:.85rem}
+body main .v-today :is(a,summary),body main .v-guide summary{scroll-margin-top:12rem}
+@media(max-width:680px){
+ body main .v-today ol{grid-template-columns:1fr 1fr}
+ body main .v-today li :is(a,span){font-size:.82rem;overflow-wrap:anywhere;gap:.3rem}
+ body main .v-today .v-primary{width:100%}
+ body main .v-today-row{gap:.55rem}
+}

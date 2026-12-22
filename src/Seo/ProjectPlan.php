@@ -24,7 +24,7 @@ final class ProjectPlan
     }
 
     /** Keyset batches bound the amount of raw report JSON in memory. */
-    private function pages():\Generator
+    private function pages(bool $latestOnly):\Generator
     {
         $q=$this->db->prepare('SELECT u.id AS uid,u.url,c.id,c.checked_at,c.report_json,
              b.id AS prior,b.checked_at AS prior_time,b.report_json AS prior_json
@@ -33,16 +33,16 @@ final class ProjectPlan
              WHERE x.tenant_id=u.tenant_id AND x.project_id=u.project_id AND x.url_id=u.id ORDER BY x.id DESC LIMIT 1)
           LEFT JOIN seo_page_checks b ON b.id=(SELECT y.id FROM seo_page_checks y
              WHERE y.tenant_id=u.tenant_id AND y.project_id=u.project_id AND y.url_id=u.id AND y.id<c.id ORDER BY y.id DESC LIMIT 1)
-          WHERE u.tenant_id=? AND u.project_id=? AND u.id>? ORDER BY u.id LIMIT 10');
+          WHERE u.tenant_id=? AND u.project_id=? AND u.id>? '.($latestOnly?'AND u.id=(SELECT z.url_id FROM seo_page_checks z WHERE z.tenant_id=? AND z.project_id=? ORDER BY z.id DESC LIMIT 1) ':'').'ORDER BY u.id LIMIT 10');
         $progress=$this->db->prepare('SELECT url_id,finding_id,status,fingerprint,updated_at,due_on FROM seo_action_progress
           WHERE tenant_id=? AND project_id=? AND user_id=? AND url_id>? AND url_id<=?');
         $cursor=0;
         do {
-            $q->execute([$this->tenant,$this->project,$cursor]);
+            $q->execute(array_merge([$this->tenant,$this->project,$cursor],$latestOnly?[$this->tenant,$this->project]:[]));
             $batch=$q->fetchAll(\PDO::FETCH_ASSOC);
             if (!$batch) break;
             $last=(int)end($batch)['uid'];
-            $progress->execute([$this->tenant,$this->project,$this->user,$cursor,$last]);
+            $progress->execute([$this->tenant,$this->project,$this->user,$latestOnly?$last-1:$cursor,$last]);
             $saved=[];
             while ($r=$progress->fetch(\PDO::FETCH_ASSOC)) $saved[$r['url_id']][$r['finding_id']]=$r;
             foreach ($batch as $row) yield [$row,$saved[$row['uid']]??[]];
@@ -75,7 +75,7 @@ final class ProjectPlan
         }
     }
 
-    public function read(string $filter,string $search,string $sort,int $page,int $blocks=1):array
+    public function read(string $filter,string $search,string $sort,int $page,int $blocks=1,bool $latestOnly=false):array
     {
         $host=$this->access();
         $today=gmdate('Y-m-d');
@@ -88,7 +88,7 @@ final class ProjectPlan
             unset($item['rank']);
             $candidates[]=$item;
         };
-        foreach ($this->pages() as [$row,$saved]) {
+        foreach ($this->pages($latestOnly) as [$row,$saved]) {
             $counts['pages']++;
             if (!$row['id']) { $counts['missing']++; continue; }
             try {
@@ -97,6 +97,11 @@ final class ProjectPlan
             } catch (\InvalidArgumentException|\JsonException) {
                 $counts['invalid']++;
                 continue;
+            }
+            if ($latestOnly) {
+                $counts['url']=$row['url'];
+                $counts['issues']=$report['issues'];
+                $counts['live']=$report['source']==='LIVE_HTML';
             }
             $outcomes=self::results($row,$report);
             $issues=[];
@@ -130,7 +135,7 @@ final class ProjectPlan
                 if ($open) $counts['open']++;
                 if ($late) $counts['late']++;
                 if ($status!=='NOT_STARTED') $counts[$status]++;
-                if (!$matches || !match ($filter) {
+                if ($latestOnly || !$matches || !match ($filter) {
                     'pending'=>$pending,'open'=>$open,'retry'=>$retry,'late'=>$late,'all'=>true,default=>$filter===$status
                 }) continue;
                 $priority=self::PRIORITY[$step['priority']]??4;

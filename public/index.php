@@ -64,6 +64,14 @@ try {
  $scope['report_blocks']=$blocks;
  if(!in_array($sort,['newest','oldest','most_issues','fewest_issues','url','url_desc','score','low_score','passed','progress','done'],true))throw new InvalidArgumentException('INVALID_SORT');
  $result=$active?RecentReports::pageForProject($db,$identity['tenant_id'],$identity['user_id'],$active,$page,20,$reportUrl,$reportStatus,$from,$to,$sort,$blocks):['rows'=>[],'total'=>0,'page'=>1,'pages'=>1];
+ if ($active && $scope['explicit_project']) {
+  require_once __DIR__.'/../src/Seo/ProjectPlan.php';
+  $plan=new \AIVisiory\Seo\ProjectPlan($db,$identity['tenant_id'],$active,$identity['user_id']);
+  $scope['latest']=$plan->read('open','','priority',1,1,true)['counts'];
+  if (\AIVisiory\Google\ProjectReports::client()) {
+   $scope['sources']=array_keys(\AIVisiory\Google\ProjectReports::choices($db,$identity['tenant_id'],$active,$identity['user_id']));
+  }
+ }
  if ($active && \AIVisiory\Google\ProjectReports::client()) {
   require_once __DIR__.'/../src/Google/TrendHistory.php';
   $scope['traffic_alerts']=\AIVisiory\Google\TrendHistory::alerts($db,$identity['tenant_id'],$active,$identity['user_id']);

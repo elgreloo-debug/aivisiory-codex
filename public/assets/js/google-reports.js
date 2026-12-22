@@ -1227,6 +1227,26 @@
     labels.forEach((label,i)=>{
      const box=add(dl,'div'); add(box,'dt',label); add(box,'dd',metricFormat.format(values[i]));
     });
+    const help=add(output,'details','','v-guide');
+    add(help,'summary',tr('How to read these numbers','Как читать показатели','Як читати показники'));
+    const notes=ga?[
+      tr('Visits started','Начавшиеся посещения','Розпочаті відвідування'),
+      tr('Distinct users active under GA4 rules','Уникальные посетители с активностью по правилам GA4','Унікальні відвідувачі з активністю за правилами GA4'),
+      tr('First-time visitors','Посетители, пришедшие впервые','Відвідувачі, які прийшли вперше'),
+      tr('Distinct users with any event','Уникальные посетители хотя бы с одним событием','Унікальні відвідувачі хоча б з однією подією'),
+      tr('Page and screen views, including repeats','Просмотры страниц и экранов, включая повторы','Перегляди сторінок і екранів із повторами'),
+      tr('Visits meeting the time threshold, with a key event or at least two views','Посещения с достаточной длительностью, ключевым событием или двумя и более просмотрами','Візити достатньої тривалості, з ключовою подією або двома чи більше переглядами'),
+      tr('Average visit length in seconds','Среднее время посещения в секундах','Середня тривалість візиту в секундах'),
+      tr('Recorded actions, including automatic events','Все записанные действия, включая автоматические','Усі записані дії, включно з автоматичними'),
+      tr('Events marked as important in GA4','Действия, отмеченные как важные в GA4','Дії, позначені важливими в GA4'),
+      tr('Revenue reported by GA4, before business costs','Доход по данным GA4 без вычета расходов бизнеса','Дохід за даними GA4 без віднімання витрат бізнесу')
+    ]:[
+      tr('Clicks from Google Search','Переходы из поиска Google','Переходи з пошуку Google'),
+      tr('Appearances in search results','Появления в результатах поиска','Появи в результатах пошуку'),
+      tr('Clicks divided by impressions, as a percentage','Клики, делённые на показы, в процентах','Кліки, поділені на покази, у відсотках'),
+      tr('Average top result position. Lower is better','Среднее место самого высокого результата. Чем меньше число, тем лучше','Середня позиція найвищого результату. Менше число означає кращу позицію')
+    ];
+    labels.forEach((label,i)=>add(help,'p',label+' — '+notes[i]+'.'));
     if(url){
      dl.dataset.pageReport=name;
      pageEvidence.set(dl,{url,period:ga?body.dateRanges:[{startDate:body.startDate,endDate:body.endDate,zone:'PT'}],

@@ -84,11 +84,11 @@ if(!q('body>aside')){
     anchor('project-audit',t('SEO-аудит','SEO-аудит','SEO audit'),'search')
   ];
   function projectTools(project,workspace){
-    return [nav('star','AI Visibility (GEO)',workspace+'&study=11'),
+    return [nav('star',t('Упоминания в ИИ','Згадки в ШІ','AI mentions'),workspace+'&study=11'),
       nav('rank',t('Проверка позиций','Перевірка позицій','Rank tracking'),workspace+'&study=14'),
       nav('people',t('Конкуренты','Конкуренти','Competitors'),workspace+'&research=47'),
       nav('doc',t('Внутренние ссылки','Внутрішні посилання','Internal links'),base+'project-seo-comparison?lang='+lang+'&project_id='+project),
-      nav('doc',t('Семантика','Семантика','Keywords'),workspace+'&study=10'),
+      nav('doc',t('Поисковые запросы','Пошукові запити','Keywords'),workspace+'&study=10'),
       nav('folder',t('SEO-отчёты','SEO-звіти','SEO reports'),base+'seo-reports?lang='+lang+'&project_id='+project)];
   }
   if(project)items.push(...projectTools(project,workspace));
@@ -120,7 +120,43 @@ if(!q('body>aside')){
   if(selected)selected.setAttribute('aria-current','page');
   const shortcuts=all('.cr-anchor',rail);
   const host=q('.cr-host',rail);
-  rail.replaceChildren(brand,...items);
+  const group=(label,links)=>{
+    const box=node('details','v-nav-group');
+    box.append(node('summary','',label),...links);
+    box.open=!!q('[aria-current]',box);
+    return box;
+  };
+  const [overview,sites,pages,monitor,tasks,history,,audit,...tools]=items;
+  rail.replaceChildren(brand,overview,sites);
+  if(project){
+    const plan=nav('check',t('План исправлений','План виправлень','Fix plan'),
+      base+'seo-action-workspace?lang='+lang+'&project_id='+project+'&plan=1');
+    if(location.pathname===base+'seo-action-workspace')plan.setAttribute('aria-current','page');
+    const reports=tools.pop();
+    rail.append(pages,plan,
+      group(t('Анализ сайта','Аналіз сайту','Site analysis'),[audit,...tools]),
+      group(t('Отчёты и контроль','Звіти й контроль','Reports and tracking'),[tasks,monitor,history,reports]));
+    if(location.pathname===base+'analysis-workspace'&&['#monitor-panel','#project-audit','#project-reports'].includes(location.hash)){
+      const target=all('a',rail).find(a=>a.hash===location.hash);
+      if(target){
+        selected?.removeAttribute('aria-current');
+        target.setAttribute('aria-current','page');
+        target.closest('details').open=true;
+      }
+    }
+  }else if(q('#report-config')){
+    rail.append(...items.slice(2));
+  }else if(q('#create-site')){
+    rail.append(nav('folder',t('Добавить сайт','Додати сайт','Add site'),'#create-site'));
+  }
+  if(!project||q('#project-jump')){
+    // Keep quick links only when their destination exists in this view.
+    for(let i=shortcuts.length-1;i>=0;i--){
+      const a=shortcuts[i];
+      if(!document.getElementById(a.hash.slice(1))||(!project&&a.hash==='#create-site')||
+         (project&&all('a',rail).some(x=>x.hash===a.hash&&x.pathname===location.pathname)))shortcuts.splice(i,1);
+    }
+  }
   if(shortcuts.length){
     const local=node('details','v-shortcuts');
     local.open=false;
@@ -142,9 +178,10 @@ if(!q('body>aside')){
       'large-datasets':workspace,'batch-imports':workspace,'local-page-workspace':workspace
     }[location.pathname.split('/').pop()];
     const parent=all('a',rail).find(a=>a.getAttribute('href')===section);
-    if(parent)parent.setAttribute('aria-current','true');
+    if(parent){parent.setAttribute('aria-current','true');const box=parent.closest('details');if(box)box.open=true;}
     else if(section===account('notifications'))foot.prepend(nav('bell',t('Уведомления','Сповіщення','Notifications'),section));
   }
+  if(!q('[aria-current]',rail)&&!project)sites.setAttribute('aria-current','true');
   const open=node('button','v-toggle',t('☰  Меню','☰  Меню','☰  Menu'));
   open.type='button';
   rail.id='vision-menu';
@@ -385,20 +422,36 @@ if(summary){
       title.append(link(t('Смотреть все','Переглянути всі','View all')+' →','#recent-reports','v-more'));
     }
     summary.after(scope,pair,lists);
-  }else if(project&&q('.go-audit')&&!q('#recent-reports .report-reset')){
-    const guide=node('section','v-card v-start');
-    const copy=node('div');
-    copy.append(node('h2','',t('Какие страницы проверить первыми?','Які сторінки перевірити першими?','Which pages should you check first?')),
-      node('p','',t('Выберите сайт в Search Console, чтобы найти показы без кликов. В GA4 проверьте, где есть трафик без ключевых событий.',
-        'Виберіть сайт у Search Console, щоб знайти покази без кліків. У GA4 перевірте, де є трафік без ключових подій.',
-        'Select a site in Search Console to find impressions without clicks. Check GA4 for pages with traffic but no key events.')));
-    const target=new URL(q('.go-audit').href);
-    target.searchParams.set('google','1');
-    target.hash='ga4';
-    guide.append(copy,link(t('Открыть отчёты Google','Відкрити звіти Google','Open Google reports')+' →',target.href));
-    summary.after(guide);
   }
 }
+// Short definitions stay next to the data, including in keyboard-only use.
+function explain(target,notes){
+  if(!target)return;
+  const box=node('details','v-guide');
+  box.append(node('summary','',t('Как читать показатели','Як читати показники','How to read these numbers')));
+  for(const note of notes)box.append(node('p','',note));
+  target.after(box);
+}
+explain(q('.client-dashboard .summary'),[
+  t('Проекты — доступные вам сайты. Анализы — все сохранённые проверки выбранного сайта, включая повторы. Адреса страниц (URL) считаются отдельно.',
+    'Проєкти — доступні вам сайти. Аналізи — усі збережені перевірки вибраного сайту з повторами. Адреси сторінок (URL) рахуємо окремо.',
+    'Projects are sites you can access. Analyses include repeat checks on this site. Page addresses (URLs) are counted separately.'),
+  t('Успешные проверки — доля пройденных проверок среди успешных и проблемных. Графики и процент зависят от фильтров и страницы истории. Прочерк означает, что данных пока недостаточно.',
+    'Успішні перевірки — частка пройдених серед успішних і проблемних. Графіки й відсоток залежать від фільтрів і сторінки історії. Риска означає брак даних.',
+    'Pass rate divides passed checks by passed checks plus issues. Charts and rate reflect the visible history page and filters. A dash means insufficient data.'),
+  t('Оценка HTML — средний балл последних проверок кода опубликованных страниц. Рядом показано, сколько страниц учтено. Балл не предсказывает позицию в Google.',
+    'Оцінка HTML — середній бал останніх перевірок коду опублікованих сторінок. Поруч вказано кількість оцінених сторінок. Бал не прогнозує позицію в Google.',
+    'HTML score averages the latest eligible live page scores. Coverage shows how many pages contributed. The score does not predict Google ranking.')
+]);
+explain(q('.study-client .v-facts'),[t('Источник показывает, откуда взяты данные. Результаты — найденные записи. Дробь показывает, сколько из них нужно проверить. В истории можно выбрать другую версию.',
+  'Джерело показує походження даних. Результати — знайдені записи. Дріб показує, скільки з них варто перевірити. В історії можна вибрати іншу версію.',
+  'Source shows where the data came from. Results count records. The fraction shows how many need review. Choose another version in history.')]);
+explain(q('.v-site .signal-stats'),[t('Строки — записи в отчёте. Сравнение возможно только при наличии сопоставимых наблюдений. Улучшения и ухудшения показывают направление изменения, но не его причину.',
+  'Рядки — записи звіту. Для порівняння потрібні зіставні спостереження. Покращення й погіршення показують напрямок зміни, але не її причину.',
+  'Rows count records. Comparisons need comparable observations. Improvements and declines show direction only, not cause.')]);
+explain(q('.v-site .plan-stats'),[t('Для страниц без проверки нужен первый аудит. Открытые задачи требуют работы, у просроченных уже прошла дата выполнения. Подтверждённые исправления прошли повторную проверку.',
+  'Неперевіреним сторінкам потрібен аудит. Відкриті завдання потребують роботи, у прострочених минув термін. Підтверджені виправлення пройшли повторну перевірку.',
+  'Unchecked pages need an audit. Open tasks need work. Overdue tasks have passed their due date. Verified fixes passed a recheck.')]);
 const report=q('#report-content');
 if(report){
   function update(){
