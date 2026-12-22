@@ -202,7 +202,9 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 assert 'c++ × 2' in page.inner_text('#feedback')
                 page.fill('#draft-keyword','')
                 assert '× 3' not in page.inner_text('#feedback')
-                page.click('.own-study')
+                with page.expect_navigation(wait_until='domcontentloaded'):
+                    page.click('.own-study')
+                assert 'open_import=1' in page.url
                 assert 'study=10' in page.url and page.locator('#import[open]').count()==1
             assert not errors,errors
             print('PASS history UI')

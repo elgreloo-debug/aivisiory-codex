@@ -55,7 +55,7 @@ final class ProjectBar
             $action=match($lang){'ru'=>'Загрузить свои данные','uk'=>'Завантажити власні дані',default=>'Import your data'};
             require_once __DIR__.'/../Research/Study.php';
             $section=explode('|',\AIVisiory\Research\Study::TYPES[$study])[['ru'=>0,'uk'=>1,'en'=>2][$lang]];
-            $html.='<a class="own-study" href="/aivisiory/analysis-workspace?project_id='.$active.'&amp;lang='.$lang.'&amp;study='.$study.'#import">'.$action.' · '.$section.'</a>';
+            $html.='<a class="own-study" href="/aivisiory/analysis-workspace?project_id='.$active.'&amp;lang='.$lang.'&amp;study='.$study.'&amp;open_import=1#import">'.$action.' · '.$section.'</a>';
         }
         return $html.'</nav><details><summary>'.$about.'</summary><p>'.$help.'</p></details></section>';
     }

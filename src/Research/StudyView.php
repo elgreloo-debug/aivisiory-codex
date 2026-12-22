@@ -120,7 +120,7 @@ echo \AIVisiory\Navigation\ClientRail::html('study',$lang,$project,$active['host
 <h1><?=$title?></h1>
 <?php if($fromTool):?><a class="study-return" href="<?=$e($back.'&research='.$fromTool.'&view=site')?>"><?=$tr('К анализу проекта|До аналізу проєкту|Return to project analysis')?> →</a><?php endif?><p><?=$tr($hint)?></p>
 <?php if($error):?><p role="alert"><?=$tr('Проверьте поля, домен, формат и дубли. Данные не изменены.|Перевірте поля, домен, формат та дублі. Дані без змін.|Check fields, host, format and duplicates. No changes saved.')?></p><?php endif?>
-<details id="import" <?=$error?'open':''?>><summary><?=$tr('Импорт и редактирование|Імпорт і редагування|Import and edit')?></summary>
+<details id="import" <?=$error||($_GET['open_import']??'')==='1'?'open':''?>><summary><?=$tr('Импорт и редактирование|Імпорт і редагування|Import and edit')?></summary>
 <form method="post" enctype="multipart/form-data" id="save">
 <?=$csrf?>
 <label><?=$tr('Название версии|Назва версії|Version name')?> <input name="label" maxlength="100" value="<?=$e(is_string($_POST['label']??null)?$_POST['label']:$name)?>" required></label>

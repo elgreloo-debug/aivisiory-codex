@@ -72,7 +72,7 @@ final class SiteScreen
 <?php if(in_array($id,[44,45,46,47,50,57,73],true))SerpPanel::show($project,$host,$lang); ?>
 <?php if($kind):?>
 <?php if($kind<100):?>
-<a class="primary" href="<?=$href($base+['study'=>$kind,'from_tool'=>$id])?>#import"><?=$t('Загрузить данные|Завантажити дані|Import data')?> · <?=$e($t(Study::TYPES[$kind]))?></a>
+<a class="primary" href="<?=$href($base+['study'=>$kind,'from_tool'=>$id,'open_import'=>1])?>#import"><?=$t('Загрузить данные|Завантажити дані|Import data')?> · <?=$e($t(Study::TYPES[$kind]))?></a>
 <?php else:?>
 <details id="import-signals" <?=!$versions||isset($params['invalid'])?'open':''?>><summary><?=$t('Загрузить измерения|Завантажити вимірювання|Import observations')?></summary>
 <?php if(isset($params['invalid'])):?><p role="alert"><?=$t('Данные не сохранены. Проверьте заголовки, формат, домен и повторы.|Дані не збережено. Перевірте заголовки, формат, домен і повтори.|Not saved. Check headers, format, host and duplicates.')?></p><?php endif?>
