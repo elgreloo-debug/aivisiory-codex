@@ -58,6 +58,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-r',fixture],stdin=subprocess.PIPE
             run=page.locator('#service-run')
             run.press('Enter')
             page.locator('#service-message[role=alert]').wait_for()
+            assert page.locator('#project-start[data-stage="ready"]').count()==1
             assert len(attempts)==1 and json.loads(raw.input_value())==data and run.is_enabled()
             run.press('Enter')
             page.locator('#service-permalink:visible').wait_for()
@@ -65,8 +66,9 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-r',fixture],stdin=subprocess.PIPE
             child.stdin.write('read\n')
             child.stdin.flush()
             assert json.loads(child.stdout.readline())[-1]==1
-            page.reload()
-            page.locator('#report-overview').wait_for()
+            assert page.locator('#report-overview a[href="#service-content"]').count()==1
+            page.locator('#report-overview a[href*="service_report_id="]').click()
+            page.locator('#report-overview summary').wait_for()
             assert not page.locator('#project-start').count()
             browser.close()
         print('PASS committed response lost, draft retained, explicit retry, one saved report')

@@ -101,7 +101,7 @@ final class ServiceDigest
         $t=static fn(...$labels)=>$labels[$i];
         $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
         $catalog=self::tools();
-        $links=[];$next=null;$count=0;
+        $links=[];$next=null;$incomplete=null;$count=0;
         foreach($catalog as $tool=>$definition){
             $title=$e(Catalog::title($tool,$lang,$catalog));
             $row=$rows[$tool]??null;
@@ -117,6 +117,9 @@ final class ServiceDigest
                 $need=$row['state']!=='PARTIAL'||!in_array($row['suppressed'],[null,'false','0'],true);
                 $label=$need?$t('Добавьте данные','Додайте дані','Add data'):$t('Посмотреть отчёт','Переглянути звіт','View report');
                 $order=$need?4:5;
+                if($need && (int)$row['id']>($incomplete['id']??0)){
+                    $incomplete=['id'=>(int)$row['id'],'title'=>$title,'href'=>$e($href)];
+                }
                 if(!$need && in_array($row['source'],['USER_SUPPLIED_HTML','USER_SUPPLIED_DATA','USER_IMPORTED','USER_IMPORTED_DATA','USER_IMPORTED_AI_OBSERVATIONS'],true)
                     && is_string($fix['recommended_fix']??null) && trim($fix['recommended_fix'])!==''
                     && in_array($fix['priority']??null,['P0','P1','P2','P3'],true)){
@@ -142,8 +145,19 @@ final class ServiceDigest
         ksort($links);
         $heading=$count?$t('Приоритет по последним отчётам','Пріоритет за останніми звітами','Priority from recent reports')
             :$t('Следующий шаг','Наступний крок','Next step');
-        $body=$next['html']??($count?'<p>'.$t('Проверьте данные и даты отчётов перед выбором задачи.','Перевірте дані та дати звітів перед вибором завдання.','Check report inputs and dates before choosing a task.').'</p>'
-            :self::welcome($start,$project,$lang,$t,$e));
+        if($next){
+            $body=$next['html'];
+        }elseif($incomplete){
+            $body='<p><strong>'.$incomplete['title'].'</strong> · '
+                .$t('Данных пока недостаточно для вывода. Проверьте, чего не хватает в отчёте.',
+                    'Даних поки недостатньо для висновку. Перевірте, чого бракує у звіті.',
+                    'There is not enough evidence for a conclusion yet. Check the report for missing inputs.')
+                .'</p><a href="'.$incomplete['href'].'">'.$t('Проверить данные','Перевірити дані','Check inputs').'</a>';
+        }elseif($count){
+            $body='<p>'.$t('Проверьте данные и даты отчётов перед выбором задачи.','Перевірте дані та дати звітів перед вибором завдання.','Check report inputs and dates before choosing a task.').'</p>';
+        }else{
+            $body=self::welcome($start,$project,$lang,$t,$e);
+        }
         return '<section class="panel" id="report-overview"><h2>'.$heading.'</h2>'.$body
             .'<details><summary>'.$t('Последний отчёт каждого сервиса','Останній звіт кожного сервісу','Latest report per service')
             .' · '.$count.' / '.array_sum(array_map('count',$links)).'</summary><ul>'.implode('',array_merge(...array_values($links))).'</ul></details></section>';

@@ -54,6 +54,49 @@
     }
     updatePage();
   }
+  // A successful save invalidates the server-rendered priority and counts.
+  // Keep the draft and keyboard focus in place until the user follows a link.
+  const overview=$('report-overview');
+  if(overview){
+    document.addEventListener('workbench-saved',event=>{
+      const id=Number(event.detail?.report_id);
+      if(!Number.isSafeInteger(id) || id<1)return;
+      const params=new URLSearchParams({project_id:root.dataset.project,lang,service_report_id:String(id)});
+      const heading=document.createElement('h2');
+      heading.textContent=t('Отчёт сохранён','Звіт збережено','Report saved');
+      const jump=document.createElement('a');
+      jump.href='#service-content';
+      jump.textContent=t('Перейти к результатам','Перейти до результатів','Go to results');
+      const refresh=document.createElement('a');
+      refresh.href='/aivisiory/analysis-workspace?'+params+'#report-overview';
+      refresh.textContent=t('Обновить сводку проекта','Оновити зведення проєкту','Refresh project summary');
+      const links=document.createElement('div');
+      links.className='line';
+      links.append(jump,refresh);
+      overview.replaceChildren(heading,links);
+    });
+  }
+  if(start){
+    const result=(href,label)=>{
+      if(!start.isConnected)return;
+      const link=document.createElement('a');
+      link.href=href;
+      link.textContent=label;
+      start.dataset.stage='checked';
+      start.replaceChildren(link);
+    };
+    const copy=$('report-permalink');
+    if(copy)new MutationObserver(()=>{
+      if(!copy.hidden && copy.search.includes('report_id=')){
+        result(copy.href+'#saved-report',t('Открыть отчёт по копии HTML','Відкрити звіт за копією HTML','Open saved HTML report'));
+      }
+    }).observe(copy,{attributes:true,attributeFilter:['href']});
+    const feedback=$('check-feedback');
+    if(feedback)new MutationObserver(()=>{
+      const link=feedback.querySelector('a[href]');
+      if(link)result(link.href,link.textContent);
+    }).observe(feedback,{childList:true});
+  }
   const search=$('service-search');
   if(search){
     for(const link of $('seo-menu').querySelectorAll('a[data-demo]')){
