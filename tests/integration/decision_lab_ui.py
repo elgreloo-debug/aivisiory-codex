@@ -29,6 +29,9 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 res=page.goto(url)
                 print(study,res.status,page.title(),flush=True)
                 assert res.ok
+                page.set_viewport_size({'width':320,'height':800})
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),study
+                page.set_viewport_size({'width':360,'height':800})
                 toggle=page.locator('.v-toggle')
                 toggle.press('Enter')
                 current=page.locator('#vision-menu [aria-current]')

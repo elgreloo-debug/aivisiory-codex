@@ -634,3 +634,15 @@ body main #project-decisions summary{padding:.7rem 0;color:#4935ab;cursor:pointe
  body:is(.study-client,.v-site) main header.project-bar .v-project-links nav a{min-height:44px;white-space:normal}
 }
 body.v-site main #import-signals>summary{min-height:44px;padding-block:.6rem;box-sizing:border-box;font-weight:600}
+
+/* WebKit counts the full native option text even when the control fits. */
+body main .ux-picker,body.study-client main>form label:has(select[name=study]){
+ overflow:clip;overflow-clip-margin:6px
+}
+body main .ux-picker:focus-within,body.study-client main>form label:has(select[name=study]:focus-visible){
+ outline:3px solid #4d36ce;outline-offset:3px;border-radius:8px
+}
+body main .ux-picker select:focus-visible,body.study-client main>form label select[name=study]:focus-visible{outline:none;box-shadow:none}
+@media(max-width:440px){
+ .analysis-client #project-jump summary{white-space:normal;overflow-wrap:anywhere}
+}

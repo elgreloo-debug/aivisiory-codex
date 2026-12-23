@@ -74,6 +74,11 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                         purpose=page.locator('main h1 + p')
                         assert purpose.is_visible() and purpose.inner_text().strip(),(lang,key)
                         assert picker.bounding_box()['y'] < purpose.bounding_box()['y'],(lang,key)
+                    if key in ('analysis-workspace','page_report'):
+                        for width in (320,768,820):
+                            page.set_viewport_size({'width':width,'height':800})
+                            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,key,width)
+                        page.set_viewport_size({'width':360,'height':800})
                     if key=='page_report':
                         page.evaluate('window.scrollTo(0, 700)')
                         page.wait_for_function('window.scrollY > 500')
