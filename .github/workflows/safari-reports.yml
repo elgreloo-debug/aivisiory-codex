@@ -2,6 +2,10 @@ name: Safari report checks in Apple Simulator
 on:
   workflow_dispatch:
     inputs:
+      runner:
+        type: choice
+        options: [macos-15, macos-15-intel]
+        default: macos-15
       target:
         type: choice
         options: [all, '16', '17', '18']
@@ -17,7 +21,7 @@ jobs:
           - {ios: '16', runtime: '16.4', device: iPhone-14}
           - {ios: '17', runtime: '17.5', device: iPhone-15-Pro}
           - {ios: '18', runtime: '18.5', device: iPhone-16}
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner == 'macos-15-intel' && 'macos-15-intel' || 'macos-15' }}
     timeout-minutes: 22
     env:
       IOS: ${{ matrix.ios }}
