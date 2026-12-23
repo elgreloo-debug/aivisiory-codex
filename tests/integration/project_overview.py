@@ -63,7 +63,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     modal.locator('input').nth(1).fill('102')
                     assert '500' not in modal.locator('output').inner_text()
                     page.keyboard.press('Escape')
-                    assert modal.count()==0
+                    modal.wait_for(state='detached',timeout=3000)
             assert not errors,errors
             print('PASS dashboard and recommendation workflow')
             browser.close()
