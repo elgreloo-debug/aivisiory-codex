@@ -20,7 +20,16 @@ final class ServiceDigest
     public static function read(\PDO $db,int $tenant,int $user,int $project):array
     {
         LocalReportStore::project($db,$tenant,$user,$project);
-        $q=$db->prepare(<<<'SQL'
+        // Resolve a fixed number of single-row index ranges before joining the JSON payloads.
+        // A correlated JSON_TABLE plan can scan all historical rows on MySQL 8.
+        $parts=$args=[];
+        foreach(array_keys(self::tools()) as $tool){
+            $parts[]='(SELECT id FROM service_runs FORCE INDEX (idx_service_owner_latest)
+                WHERE tenant_id=? AND project_id=? AND user_id=? AND service_id=? ORDER BY id DESC LIMIT 1)';
+            array_push($args,$tenant,$project,$user,$tool);
+        }
+        $latest=implode(' UNION ALL ',$parts);
+        $q=$db->prepare(<<<SQL
             SELECT r.id,r.service_id,r.created_at,r.state,r.source,u.url,
                 JSON_EXTRACT(r.report_json,'$.recommendations[0]') AS fix,
                 JSON_EXTRACT(r.report_json,'$.detail.data_quality.recommendations_suppressed') AS suppressed,
@@ -28,16 +37,12 @@ final class ServiceDigest
                 JSON_UNQUOTE(JSON_EXTRACT(r.report_json,'$.project_id')) AS scope_id,
                 JSON_UNQUOTE(JSON_EXTRACT(r.report_json,'$.source')) AS origin,
                 JSON_UNQUOTE(JSON_EXTRACT(r.report_json,'$.status')) AS status
-            FROM JSON_TABLE(?, '$[*]' COLUMNS(tool_id VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin PATH '$')) AS tools
-            JOIN service_runs r ON r.id=(
-                SELECT s.id FROM service_runs s FORCE INDEX (idx_service_owner_latest)
-                WHERE s.tenant_id=? AND s.project_id=? AND s.user_id=? AND s.service_id=tools.tool_id
-                ORDER BY s.id DESC LIMIT 1
-            )
+            FROM ($latest) latest
+            STRAIGHT_JOIN service_runs r ON r.id=latest.id
             LEFT JOIN project_urls u ON u.id=r.url_id AND u.tenant_id=r.tenant_id AND u.project_id=r.project_id
             WHERE r.url_id IS NULL OR u.id IS NOT NULL
             SQL);
-        $q->execute([json_encode(array_keys(self::tools()),JSON_THROW_ON_ERROR),$tenant,$project,$user]);
+        $q->execute($args);
         $rows=[];
         foreach($q as $row){
             if((string)$row['scope_id']!==(string)$project || $row['tool']!==$row['service_id']
