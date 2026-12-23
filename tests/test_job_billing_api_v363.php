@@ -11,5 +11,19 @@ file_put_contents($path,json_encode(['services'=>['seo_audit'=>['verified'=>fals
 try{FixedJobQuoteRegistry::resolve('seo_audit',$path);throw new RuntimeException('UNVERIFIED_ACCEPTED');}catch(DomainException $e){}
 unlink($path);
 $api=file_get_contents(__DIR__.'/../public/api/job-billing.php');
-foreach(['requireCsrf','projectAccess','QuoteConfirmation::issue','ConfirmedJobReservation::execute','FixedJobQuoteRegistry'] as $required)if(!str_contains($api,$required)&&$required!=='FixedJobQuoteRegistry')throw new RuntimeException('MISSING_API_GUARD_'.$required);
+foreach(['requireCsrf','ProjectRepository::activeProject','Pricing::commercial','QuoteConfirmation::issue','ConfirmedJobReservation::execute','FixedJobQuoteRegistry'] as $required)if(!str_contains($api,$required))throw new RuntimeException('MISSING_API_GUARD_'.$required);
 echo "PASS v363 fixed-price fail-closed registry and API contract\n";
+$entry=['verified'=>true,'currency'=>'USD','billing_model'=>'FIXED_PRICE','client_price_cents'=>10,
+ 'max_variable_cost_micro_usd'=>30000,'valid_until_utc'=>gmdate('Y-m-d')];
+$path=tempnam(sys_get_temp_dir(),'commercial');
+try{
+ foreach([[[],30000,null],[[],30001,'COST_NOT_VERIFIED'],[['valid_until_utc'=>'2001-01-01'],1,'STALE_PRICE'],
+          [['max_variable_cost_micro_usd'=>30001],1,'MARGIN_BELOW_TARGET'],[['max_variable_cost_micro_usd'=>0],0,'COST_NOT_VERIFIED']] as [$patch,$floor,$error]){
+  file_put_contents($path,json_encode(['services'=>['page_seo'=>array_replace($entry,$patch)]]));
+  try{
+   $q=FixedJobQuoteRegistry::commercial('page_seo',$path,$floor);
+   if($error!==null||$q['client_price_cents']!==10)throw new RuntimeException('UNSAFE_PRICE');
+  }catch(DomainException $e){if($e->getMessage()!==$error)throw $e;}
+ }
+}finally{unlink($path);}
+echo "PASS 70% floor, expiry and provider cost caps\n";

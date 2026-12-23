@@ -76,6 +76,7 @@ jobs:
             php tests/client_research.php
             php tests/research_scope.php
             php tests/study.php
+            php tests/growth_brief.php
             php tests/site_metrics.php
             php tests/research_discovery.php
             php tests/customer_requirements.php

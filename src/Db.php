@@ -17,6 +17,7 @@ final class Db {
         ]);
         if(class_exists('AIVisiory\\Http\\HttpWallDeadline',false))\AIVisiory\Http\HttpWallDeadline::trackConnection($db);
         MySqlServerPolicy::assertConnection($db);
+        $db->exec("SET SESSION time_zone = '+00:00'");
         return $db;
         });
     }

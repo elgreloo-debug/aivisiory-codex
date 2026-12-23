@@ -38,6 +38,9 @@ jobs:
         run: |
           set -eu
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
+          php tests/test_job_billing_api_v363.php
+          php tests/receipt_shape.php
+          php tests/integration/operation_budget.php
           export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
           timeout 130 php tests/integration/wallet_disconnect.php mysql
           timeout 110 php tests/integration/wallet_disconnect.php network

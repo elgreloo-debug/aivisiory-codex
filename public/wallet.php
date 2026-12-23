@@ -29,9 +29,19 @@ try{
  if($method==='POST'){
   Security::requireCsrf($_POST['csrf']??null);
   if(!preg_match('~^application/x-www-form-urlencoded(?:\s*;|$)~i',(string)($_SERVER['CONTENT_TYPE']??'')))throw new InvalidArgumentException('INVALID_FORM');
+  if (($_POST['action']??'')==='limit') {
+   try {
+    \AIVisiory\Finance\SpendingLimit::update($db,$identity['user_id'],$_POST['monthly_limit']??null,$_POST['version']??null);
+    $message=match($lang){'ru'=>'Лимит сохранён.','uk'=>'Ліміт збережено.',default=>'Limit saved.'};
+   } catch (InvalidArgumentException|DomainException $error) {
+    http_response_code($error instanceof DomainException?409:422);
+    $message=match($lang){'ru'=>'Лимит не сохранён. Проверьте текущий баланс и сумму от 0 до 1 000 000 USD, затем повторите.','uk'=>'Ліміт не збережено. Перевірте баланс і суму від 0 до 1 000 000 USD та повторіть.',default=>'Limit not saved. Check the current balance and enter 0 to 1,000,000 USD, then retry.'};
+   }
+  } else {
   WalletTopUpRepository::amount($_POST['amount']??null);
   // No intent, provider call, or credit is created while the payment adapter is disabled.
   http_response_code(503);$message=$t['disabled'];
+  }
  }
  $data=WalletReadRepository::read($db,$identity['user_id'],(int)$before);
  $grid=new Grid($_GET,$lang,20,['date'=>$t['date'],'type'=>$t['type'],'change'=>$t['change'],'reserve'=>$t['reserve_change']]);

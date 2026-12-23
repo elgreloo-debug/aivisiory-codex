@@ -40,6 +40,14 @@ try:
   status,_,_=request('/aivisiory/dashboard/wallet',{'amount':amount,'csrf':csrf});check('invalid amount '+amount,status==422)
  status,body,_=request('/aivisiory/dashboard/wallet',{'amount':'10.00','csrf':csrf,'user_id':'1','wallet_id':'1'});check('valid amount cannot credit without provider',status==503 and 'Payments are not connected' in body)
  check('no wallet or intent from HTTP',php('$q=$db->prepare("SELECT COUNT(*) FROM wallet_accounts WHERE user_id=?");$q->execute(['+str(ids['user'])+']);echo $q->fetchColumn();').strip()=='0')
+ php('$db->prepare("INSERT INTO wallet_accounts(user_id) VALUES(?)")->execute(['+str(ids['user'])+']);')
+ status,body,_=request('/aivisiory/dashboard/wallet')
+ version=re.search('name="version" value="([0-9]+)"',body).group(1)
+ form={'csrf':csrf,'action':'limit','monthly_limit':'25,30','version':version,'user_id':'1'}
+ status,_,_=request('/aivisiory/dashboard/wallet',dict(form,csrf='bad'));check('limit CSRF',status==403)
+ status,_,_=request('/aivisiory/dashboard/wallet',dict(form,monthly_limit='-1'));check('invalid limit',status==422)
+ status,body,_=request('/aivisiory/dashboard/wallet',form);check('personal limit saved',status==200 and 'value="25.30"' in body)
+ status,_,_=request('/aivisiory/dashboard/wallet',form);check('outdated limit rejected',status==409)
  for cursor in ['1 OR 1=1','-1','99999999999999999999999','<svg>']:
   status,_,_=request('/aivisiory/dashboard/transactions?'+urllib.parse.urlencode({'before':cursor}));check('invalid cursor '+cursor,status==422)
  status,_,_=request('/aivisiory/dashboard/transactions?before[]=1');check('array cursor rejected',status==422)

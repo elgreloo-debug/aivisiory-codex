@@ -74,6 +74,8 @@ trait StudyRevenue {
             $unit=$r['conversion']*$r['average']*$r['margin'];
             $diff=$r['complete']&&$r['seasonal']>0?round(100*($r['actual']/$r['seasonal']-1),2):null;
             $out[]=['date'=>$r['date'],'currency'=>$r['currency'],'forecast'=>round($unit*$r['visits']-$r['cost'],$digits),
+                'lowProfit'=>round($unit*$r['lowVisits']-$r['cost'],$digits),
+                'highProfit'=>round($unit*$r['highVisits']-$r['cost'],$digits),
                 'low'=>round(max(0,$r['lowVisits']-$r['visits'])*$unit,$digits),'high'=>round(max(0,$r['highVisits']-$r['visits'])*$unit,$digits),
                 'seasonal Δ %'=>$diff,'action'=>!$r['complete']?'check collection':($diff===null?'no baseline':(abs($diff)>=20?'review':'monitor'))]+$r;
         }

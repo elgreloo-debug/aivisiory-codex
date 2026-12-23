@@ -175,3 +175,25 @@ if(columns&&grid){
     for(const box of choices)if(!box.checked)box.click();
   };
 }
+
+;(() => {
+    const brief = document.getElementById('growth-brief');
+    if (!brief) return;
+    const button = brief.querySelector('[data-copy-brief]');
+    const text = brief.querySelector('textarea');
+    const status = brief.querySelector('[role=status]');
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+        button.disabled = true;
+        try {
+            await navigator.clipboard.writeText(text.value);
+            status.textContent = status.dataset.success;
+        } catch {
+            text.focus();
+            text.select();
+            status.textContent = status.dataset.manual;
+        } finally {
+            button.disabled = false;
+        }
+    });
+})();

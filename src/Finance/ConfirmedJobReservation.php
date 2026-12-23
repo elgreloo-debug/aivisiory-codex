@@ -4,9 +4,10 @@ namespace AIVisiory\Finance;
 require_once __DIR__.'/QuoteConfirmation.php';
 require_once __DIR__.'/JobBillingPolicy.php';
 require_once __DIR__.'/CanonicalJson.php';
+require_once __DIR__.'/SpendingLimit.php';
 /** Atomically reserve a fixed, server-priced quote and bind it to a tenant-scoped job. */
 final class ConfirmedJobReservation {
- public static function execute(\PDO $db,int $userId,int $projectId,string $jobId,array $serverQuote,string $confirmationToken,int $now,string $secret):array {
+ public static function execute(\PDO $db,int $userId,int $projectId,string $jobId,array $serverQuote,string $confirmationToken,int $now,string $secret,?int $tenantId=null):array {
   if($db->getAttribute(\PDO::ATTR_DRIVER_NAME)!=='mysql')throw new \DomainException('MYSQL_REQUIRED');
   if($db->inTransaction())throw new \DomainException('NESTED_CONFIRMATION_TRANSACTION');
   QuoteConfirmation::verify($confirmationToken,$userId,$projectId,$jobId,$serverQuote,$now,$secret);
@@ -18,7 +19,8 @@ final class ConfirmedJobReservation {
   $key=JobBillingPolicy::bindingKey($userId,$projectId,$jobId);
   $db->beginTransaction();
   try {
-   $s=$db->prepare('SELECT id,available_cents FROM wallet_accounts WHERE user_id=? AND currency=? FOR UPDATE');$s->execute([$userId,'USD']);$wallet=$s->fetch(\PDO::FETCH_ASSOC);
+   if($tenantId!==null)\AIVisiory\Security\Security::lockProjectAccess($db,$tenantId,$userId,$projectId,activeOnly:true);
+   $s=$db->prepare('SELECT id,available_cents,reserved_cents,monthly_limit_cents FROM wallet_accounts WHERE user_id=? AND currency=? FOR UPDATE');$s->execute([$userId,'USD']);$wallet=$s->fetch(\PDO::FETCH_ASSOC);
    if(!$wallet)throw new \DomainException('WALLET_NOT_FOUND');$wid=JobBillingPolicy::parseDatabaseCents($wallet['id']);
    $available=JobBillingPolicy::parseDatabaseNonnegativeCents($wallet['available_cents']);
    $s=$db->prepare('SELECT id,service_id,idempotency_key,quote_cents,quote_snapshot_json,state,charged_cents FROM billable_operations WHERE wallet_id=? AND idempotency_key=? FOR UPDATE');$s->execute([$wid,$key]);$op=$s->fetch(\PDO::FETCH_ASSOC)?:null;
@@ -45,6 +47,7 @@ final class ConfirmedJobReservation {
    if($linked!==false)throw new \DomainException('JOB_ALREADY_BOUND');
    JobBillingPolicy::assertBinding($job,['state'=>'RESERVED','service_id'=>$serviceId,'idempotency_key'=>$key,'quote_cents'=>$amount],$serverQuote);
    if($available<$amount)throw new \DomainException('INSUFFICIENT_FUNDS');
+   SpendingLimit::check($db,$wallet,$amount);
    $s=$db->prepare('UPDATE wallet_accounts SET available_cents=available_cents-?,reserved_cents=reserved_cents+?,version=version+1 WHERE id=? AND available_cents>=?');$s->execute([$amount,$amount,$wid,$amount]);if($s->rowCount()!==1)throw new \RuntimeException('WALLET_WRITE_CONFLICT');
    $s=$db->prepare("INSERT INTO billable_operations(wallet_id,service_id,idempotency_key,quote_snapshot_json,quote_cents,reserved_cents,state) VALUES(?,?,?,?,?,?,'RESERVED')");$s->execute([$wid,$serviceId,$key,$json,$amount,$amount]);$operationId=(int)$db->lastInsertId();
    $s=$db->prepare('INSERT INTO wallet_ledger(wallet_id,operation_id,event_key,event_type,available_delta_cents,reserved_delta_cents) VALUES(?,?,?,?,?,?)');$s->execute([$wid,$operationId,'reserve:'.$operationId,'RESERVE',-$amount,$amount]);

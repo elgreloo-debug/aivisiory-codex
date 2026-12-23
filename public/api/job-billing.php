@@ -38,7 +38,7 @@ try {
  $job=Jobs::read($db,$identity['user_id'],$project,$jobId);
  if(!$job||($action==='quote'&&!in_array($job['status'],['CREATED','VALIDATED'],true)))throw new \DomainException('JOB_NOT_QUOTABLE');
  $mock=\AIVisiory\Finance\MockWorkflow::enabled($db)&&str_starts_with($jobId,'report-');
- $quote=$mock?\AIVisiory\Finance\MockWorkflow::quote($job['service']):Pricing::resolve($job['service'],__DIR__.'/../../config/verified_fixed_prices.json');
+ $quote=$mock?\AIVisiory\Finance\MockWorkflow::quote($job['service']):Pricing::commercial($job['service'],__DIR__.'/../../config/verified_fixed_prices.json');
  $secret=$mock?\AIVisiory\Finance\MockWorkflow::secret():(string)getenv('AIVISIORY_QUOTE_SIGNING_SECRET');
  if(strlen($secret)<32)throw new \DomainException('QUOTE_SIGNING_NOT_CONFIGURED');
  if($action==='quote'){
@@ -48,11 +48,11 @@ try {
  }else{
   $token=$req['confirmation_token']??null;
   if(!is_string($token))throw new \InvalidArgumentException('MISSING_CONFIRMATION');
-  $result=ConfirmedJobReservation::execute($db,$identity['user_id'],$project,$jobId,$quote,$token,time(),$secret);
+  $result=ConfirmedJobReservation::execute($db,$identity['user_id'],$project,$jobId,$quote,$token,time(),$secret,$identity['tenant_id']);
   echo json_encode(['reservation'=>$result,'charged_cents'=>0],JSON_THROW_ON_ERROR);
  }
 }catch(\InvalidArgumentException|\JsonException $e){http_response_code(422);echo '{"error":"INVALID_REQUEST"}';}
-catch(\DomainException $e){if($e->getMessage()==='CONFIRMATION_MISMATCH_OR_EXPIRED'){http_response_code(409);echo '{"error":"CONFIRMATION_EXPIRED"}';exit;}$status=$e->getMessage()==='FORBIDDEN'?403:409;http_response_code($status);echo json_encode(['error'=>$status===403?'FORBIDDEN':'QUOTE_OR_RESERVATION_UNAVAILABLE']);}
+catch(\DomainException $e){if($e->getMessage()==='MONTHLY_LIMIT_EXCEEDED'){http_response_code(409);echo '{"error":"MONTHLY_LIMIT_EXCEEDED"}';exit;}if($e->getMessage()==='CONFIRMATION_MISMATCH_OR_EXPIRED'){http_response_code(409);echo '{"error":"CONFIRMATION_EXPIRED"}';exit;}$status=$e->getMessage()==='FORBIDDEN'?403:409;http_response_code($status);echo json_encode(['error'=>$status===403?'FORBIDDEN':'QUOTE_OR_RESERVATION_UNAVAILABLE']);}
 catch(\Throwable $e){
  $status=Security::errorCode($e);if($status===500)$status=503;
  http_response_code($status);

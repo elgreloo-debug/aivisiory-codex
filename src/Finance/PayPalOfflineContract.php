@@ -20,13 +20,13 @@ final class PayPalOfflineContract {
  public static function validateOrder(array $response,int $topupId,int $amountCents):array {
   $expected=self::orderPayload($topupId,$amountCents);
   $unit=$response['purchase_units'][0]??null;
-  if(!self::id($response['id']??null)||($response['status']??null)!=='CREATED'||($response['intent']??null)!=='CAPTURE'||!is_array($unit)||($unit['reference_id']??null)!==$expected['purchase_units'][0]['reference_id']||($unit['amount']['currency_code']??null)!=='USD'||($unit['amount']['value']??null)!==$expected['purchase_units'][0]['amount']['value'])throw new \DomainException('PAYPAL_ORDER_INTENT_MISMATCH');
+  if(!is_array($response['purchase_units']??null)||!array_is_list($response['purchase_units'])||count($response['purchase_units'])!==1||!self::id($response['id']??null)||($response['status']??null)!=='CREATED'||($response['intent']??null)!=='CAPTURE'||!is_array($unit)||($unit['reference_id']??null)!==$expected['purchase_units'][0]['reference_id']||($unit['amount']['currency_code']??null)!=='USD'||($unit['amount']['value']??null)!==$expected['purchase_units'][0]['amount']['value'])throw new \DomainException('PAYPAL_ORDER_INTENT_MISMATCH');
   return ['order_id'=>$response['id'],'status'=>'CREATED','reference_id'=>$unit['reference_id'],'amount_cents'=>$amountCents,'currency'=>'USD'];
  }
  /** Convert a full, single completed capture into the receipt expected by TopUpGateway. */
  public static function validateCapture(array $response,string $expectedOrderId,int $expectedAmountCents):array {
   $unit=$response['purchase_units'][0]??null;$captures=$unit['payments']['captures']??null;
-  if(!self::id($expectedOrderId)||!is_array($captures)||!array_is_list($captures)||count($captures)!==1)throw new \DomainException('PAYPAL_CAPTURE_SHAPE_INVALID');
+  if(!is_array($response['purchase_units']??null)||!array_is_list($response['purchase_units'])||count($response['purchase_units'])!==1||($captures[0]['final_capture']??true)!==true||!self::id($expectedOrderId)||!is_array($captures)||!array_is_list($captures)||count($captures)!==1)throw new \DomainException('PAYPAL_CAPTURE_SHAPE_INVALID');
   $capture=$captures[0];$amount=$capture['amount']??[];
   $cents=is_array($amount)?self::parseDecimal($amount['value']??null):null;
   if(($response['id']??null)!==$expectedOrderId||($response['status']??null)!=='COMPLETED'||($capture['status']??null)!=='COMPLETED'||!self::id($capture['id']??null)||($amount['currency_code']??null)!=='USD'||$cents!==$expectedAmountCents)throw new \DomainException('PAYPAL_CAPTURE_RECEIPT_MISMATCH');

@@ -4,6 +4,7 @@ use AIVisiory\Research\{Study,StudySources,StudyFocus};
 use AIVisiory\Security\Security;
 
 require_once __DIR__.'/ReportOverview.php';
+require_once __DIR__.'/GrowthBrief.php';
 $type=$integer('study');
 if(isset($_GET["signal"])){require __DIR__."/SignalForm.php";exit;}
 $version=isset($_GET['version'])?$integer('version'):0;
@@ -142,6 +143,7 @@ echo \AIVisiory\Navigation\ClientRail::html('study',$lang,$project,$active['host
  <a href="#versions"><?=$tr('История данных|Історія даних|Data history')?><b><?=$tr('Мои версии|Мої версії|My versions')?> →</b></a>
 </div>
 <?=\AIVisiory\Research\ReportOverview::study($type,$results,$priority,$tr,$focusTip,!$selected)?>
+<?=\AIVisiory\Research\GrowthBrief::render($type,$results,$priority,$tr,$focusTip,!$selected,$labels)?>
 <?php if($fromTool):?><a class="study-return" href="<?=$e($back.'&research='.$fromTool.'&view=site')?>"><?=$tr('К анализу проекта|До аналізу проєкту|Return to project analysis')?> →</a><?php endif?>
 <?php if($error):?><p role="alert"><?=$tr('Проверьте поля, домен, формат и дубли. Данные не изменены.|Перевірте поля, домен, формат та дублі. Дані без змін.|Check fields, host, format and duplicates. No changes saved.')?></p><?php endif?>
 <details id="import" <?=$error||($_GET['open_import']??'')==='1'?'open':''?>><summary><?=$tr('Импорт и редактирование|Імпорт і редагування|Import and edit')?></summary><p><?=$tr($hint)?></p>

@@ -27,3 +27,6 @@ tbody tr:hover{background:#e9f6f8}
 #fields label{min-width:0}
 #line{width:7rem}
 #row-editor{padding:.5rem;background:#f1f6fb;border-radius:.6rem}
+
+#growth-brief textarea {display:block;width:100%;box-sizing:border-box;resize:vertical;line-height:1.55;margin:.75rem 0;font:inherit}
+#growth-brief [role=status] {margin-inline-start:.6rem}

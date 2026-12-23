@@ -20,7 +20,7 @@ final class StudyFocus
                 'Сравните сдвиг относительно конкурента в том же регионе и на том же устройстве.|Зіставте зміну щодо конкурента в тому ж регіоні й на тому ж пристрої.|Review changes versus the competitor in the same region and device group.'],
             15=>[fn($r)=>$r['model']==='net'&&$r['amount']<=0,
                 'Проверьте возвраты по URL. Сравнивайте суммы в одной валюте.|Перевірте повернення за URL. Порівнюйте суми в одній валюті.|Check refunds per URL. Compare amounts within one currency.'],
-            16=>[fn($r)=>$r['action']!=='monitor'||$r['low']<0,
+            16=>[fn($r)=>$r['action']!=='monitor'||($r['lowProfit']??$r['low'])<0,
                 'Проверьте полноту данных, сезонную базу и риск убытка в нижнем сценарии.|Перевірте повноту даних, сезонну базу й ризик збитку в нижньому сценарії.|Check completeness, seasonal baseline and downside risk.'],
             17=>[fn($r)=>$r['effect']<0,
                 'Изменение ниже контрольного. Проверьте направление метрики и сопоставимость групп.|Зміна нижча за контрольну. Перевірте напрям показника й порівнюваність груп.|Change below control. Check metric direction and group comparability.'],

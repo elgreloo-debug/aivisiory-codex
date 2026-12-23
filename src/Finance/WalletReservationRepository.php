@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace AIVisiory\Finance;
 require_once __DIR__.'/WalletWorkflow.php';
 require_once __DIR__.'/CanonicalJson.php';
+require_once __DIR__.'/SpendingLimit.php';
 /** Transactional wallet boundary. No provider dispatch; integration needs real MySQL tests. */
 final class WalletReservationRepository {
  private static function transaction(\PDO $db, callable $fn,bool $join=false): array {
@@ -30,7 +31,7 @@ final class WalletReservationRepository {
   if(($snapshot['currency']??null)!=='USD'||($snapshot['service_id']??null)!==$serviceId||($snapshot['client_price_cents']??null)!==$quoteCents||($snapshot['price_status']??null)!=='ESTIMATE_VERIFIED_INPUTS')throw new \DomainException('QUOTE_NOT_VERIFIED');
   $json=json_encode($snapshot,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);if(strlen($json)>65535)throw new \DomainException('QUOTE_TOO_LARGE');
   return self::transaction($db,static function()use($db,$userId,$serviceId,$key,$quoteCents,$json,$snapshot){
-   $wallet=self::one($db,'SELECT id,available_cents,reserved_cents FROM wallet_accounts WHERE user_id=? AND currency=? FOR UPDATE',[$userId,'USD']);
+   $wallet=self::one($db,'SELECT id,available_cents,reserved_cents,monthly_limit_cents FROM wallet_accounts WHERE user_id=? AND currency=? FOR UPDATE',[$userId,'USD']);
    if(!$wallet)throw new \DomainException('WALLET_NOT_FOUND');
    $wid=(int)$wallet['id'];
    $old=self::one($db,'SELECT id,service_id,quote_cents,quote_snapshot_json,state,reserved_cents FROM billable_operations WHERE wallet_id=? AND idempotency_key=? FOR UPDATE',[$wid,$key]);
@@ -39,6 +40,7 @@ final class WalletReservationRepository {
     return ['operation_id'=>(int)$old['id'],'state'=>$old['state'],'replayed'=>true];
    }
    if((int)$wallet['available_cents']<$quoteCents)throw new \DomainException('INSUFFICIENT_FUNDS');
+   SpendingLimit::check($db,$wallet,$quoteCents);
    self::write($db,'UPDATE wallet_accounts SET available_cents=available_cents-?,reserved_cents=reserved_cents+?,version=version+1 WHERE id=? AND available_cents>=?',[$quoteCents,$quoteCents,$wid,$quoteCents]);
    self::write($db,"INSERT INTO billable_operations(wallet_id,service_id,idempotency_key,quote_snapshot_json,quote_cents,reserved_cents,state) VALUES(?,?,?,?,?,?,'RESERVED')",[$wid,$serviceId,$key,$json,$quoteCents,$quoteCents]);
    $op=(int)$db->lastInsertId();
