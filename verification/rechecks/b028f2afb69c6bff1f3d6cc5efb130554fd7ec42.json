@@ -1,0 +1,108 @@
+{
+    "target": "b028f2afb69c6bff1f3d6cc5efb130554fd7ec42",
+    "affected": {
+        "factor": 3,
+        "service": 0,
+        "gates": 12
+    },
+    "changed_sources": {
+        "src/Dashboard/ProjectSnapshot.php": 3,
+        "tests/project_snapshot.php": 3
+    },
+    "objects_by_source": {
+        "src/Dashboard/ProjectSnapshot.php": [
+            "factor/A08",
+            "factor/A09",
+            "factor/A26"
+        ],
+        "tests/project_snapshot.php": [
+            "factor/A08",
+            "factor/A09",
+            "factor/A26"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex · Повторная приёмка собственных позиций проекта, страницы отчётов и плана исправлений",
+    "jobs": {
+        "verification/p0-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A08": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A09": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A26": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/service-rules.yml": 51304088280,
+                ".github/workflows/retention-access.yml": 51304098186
+            },
+            "results": {
+                "positive": "Проверены A08, A09 и A26, 12 цепочек, четыре одиночных ответа, границы и финальный статус в tests/response_chain.php. Расчёты факторов не менялись.",
+                "negative": "Шесть некорректных снимков и исключение данных другого домена, позиций конкурентов, повторов, нулевых позиций, разных выборок, пропусков и демонстрационных записей в tests/project_snapshot.php.",
+                "integration": "Сохранён путь через PHP dashboard к отчётам и плану, фильтрам и повторной проверке в изолированной MySQL. Проверены HTML и PDF на трёх языках. Новые агрегаты не меняют результат анализа URL."
+            },
+            "sources": {
+                "factor/A08": [
+                    "src/Dashboard/ProjectSnapshot.php",
+                    "tests/project_snapshot.php"
+                ],
+                "factor/A09": [
+                    "src/Dashboard/ProjectSnapshot.php",
+                    "tests/project_snapshot.php"
+                ],
+                "factor/A26": [
+                    "src/Dashboard/ProjectSnapshot.php",
+                    "tests/project_snapshot.php"
+                ]
+            }
+        },
+        "verification/p0-20261218/review.json": {
+            "coverage": {
+                "factor/A08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A26": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/service-rules.yml": 51304088280,
+                ".github/workflows/retention-access.yml": 51304098186
+            },
+            "results": {
+                "positive": "Проверены A08, A09 и A26, 12 цепочек, четыре одиночных ответа, границы и финальный статус в tests/response_chain.php. Расчёты факторов не менялись.",
+                "negative": "Шесть некорректных снимков и исключение данных другого домена, позиций конкурентов, повторов, нулевых позиций, разных выборок, пропусков и демонстрационных записей в tests/project_snapshot.php.",
+                "integration": "Сохранён путь через PHP dashboard к отчётам и плану, фильтрам и повторной проверке в изолированной MySQL. Проверены HTML и PDF на трёх языках. Новые агрегаты не меняют результат анализа URL."
+            },
+            "sources": {
+                "factor/A08": [
+                    "src/Dashboard/ProjectSnapshot.php",
+                    "tests/project_snapshot.php"
+                ],
+                "factor/A09": [
+                    "src/Dashboard/ProjectSnapshot.php",
+                    "tests/project_snapshot.php"
+                ],
+                "factor/A26": [
+                    "src/Dashboard/ProjectSnapshot.php",
+                    "tests/project_snapshot.php"
+                ]
+            }
+        }
+    }
+}
