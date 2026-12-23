@@ -36,6 +36,12 @@ try{
         throw new RuntimeException('zero preview');
     $quote=$post(200,['services'=>['page_seo']])['quote'];
     if($quote['estimated_price_cents']<=0||$quote['can_charge']!==false)throw new RuntimeException('paid preview');
+    $ids=array_column(json_decode(file_get_contents(__DIR__.'/../../config/services.json'),true,32,JSON_THROW_ON_ERROR),'id');
+    $all=$post(200,['services'=>$ids])['quote'];
+    if(count($all['items'])!==35||$all['can_confirm']||$all['can_reserve']||$all['can_charge'])
+        throw new RuntimeException('unsafe full catalogue');
+    $post(422,['services'=>['page_seo','page_seo']]);
+    $post(422,['services'=>['page_seo','not_a_service']]);
     $db->prepare('UPDATE projects SET archived_at=UTC_TIMESTAMP() WHERE id=?')->execute([$project]);
     $post(403);
     $db->prepare('UPDATE projects SET archived_at=NULL WHERE id=?')->execute([$project]);

@@ -32,6 +32,187 @@
       "cost_microusd": 22000,
       "per": "url",
       "enabled": true
+    },
+    "metadata": {
+      "name": "Мета-теги и сниппеты",
+      "cost_microusd": 3000,
+      "per": "url",
+      "enabled": true
+    },
+    "content": {
+      "name": "Анализ контента",
+      "cost_microusd": 3000,
+      "per": "url",
+      "enabled": true
+    },
+    "gsc_queries": {
+      "name": "Текущие запросы Google",
+      "cost_microusd": 6000,
+      "per": "url",
+      "enabled": true
+    },
+    "rank_tracking": {
+      "name": "Проверка позиций",
+      "cost_microusd": 18000,
+      "per": "url",
+      "enabled": true
+    },
+    "competitor_analysis": {
+      "name": "Анализ конкурентов",
+      "cost_microusd": 18000,
+      "per": "url",
+      "enabled": true
+    },
+    "content_gaps": {
+      "name": "Контентные пробелы",
+      "cost_microusd": 18000,
+      "per": "url",
+      "enabled": true
+    },
+    "search_intent": {
+      "name": "Поисковое намерение",
+      "cost_microusd": 18000,
+      "per": "url",
+      "enabled": true
+    },
+    "geo_readiness": {
+      "name": "AI Visibility / GEO",
+      "cost_microusd": 18000,
+      "per": "url",
+      "enabled": true
+    },
+    "ai_mentions": {
+      "name": "Мониторинг AI-упоминаний",
+      "cost_microusd": 18000,
+      "per": "url",
+      "enabled": true
+    },
+    "mobile": {
+      "name": "Мобильная оптимизация",
+      "cost_microusd": 3000,
+      "per": "url",
+      "enabled": true
+    },
+    "schema": {
+      "name": "Schema.org",
+      "cost_microusd": 3000,
+      "per": "url",
+      "enabled": true
+    },
+    "images": {
+      "name": "Изображения",
+      "cost_microusd": 3000,
+      "per": "url",
+      "enabled": true
+    },
+    "internal_links": {
+      "name": "Внутренние ссылки",
+      "cost_microusd": 3000,
+      "per": "url",
+      "enabled": true
+    },
+    "broken_links": {
+      "name": "Битые ссылки и редиректы",
+      "cost_microusd": 3000,
+      "per": "url",
+      "enabled": true
+    },
+    "indexability": {
+      "name": "Индексируемость",
+      "cost_microusd": 3000,
+      "per": "url",
+      "enabled": true
+    },
+    "robots_sitemap": {
+      "name": "Robots и Sitemap",
+      "cost_microusd": 3000,
+      "per": "project",
+      "enabled": true
+    },
+    "backlinks": {
+      "name": "Backlinks",
+      "cost_microusd": 18000,
+      "per": "project",
+      "enabled": true
+    },
+    "gsc": {
+      "name": "Google Search Console",
+      "cost_microusd": 6000,
+      "per": "project",
+      "enabled": true
+    },
+    "ga4": {
+      "name": "Google Analytics 4",
+      "cost_microusd": 6000,
+      "per": "project",
+      "enabled": true
+    },
+    "ctr_opportunities": {
+      "name": "Возможности CTR",
+      "cost_microusd": 6000,
+      "per": "url",
+      "enabled": true
+    },
+    "ranking_opportunities": {
+      "name": "Возможности позиций",
+      "cost_microusd": 6000,
+      "per": "url",
+      "enabled": true
+    },
+    "conversion_opportunities": {
+      "name": "Трафик без результата",
+      "cost_microusd": 6000,
+      "per": "url",
+      "enabled": true
+    },
+    "decline_detection": {
+      "name": "Обнаружение падений",
+      "cost_microusd": 6000,
+      "per": "url",
+      "enabled": true
+    },
+    "growth_opportunities": {
+      "name": "Новые возможности роста",
+      "cost_microusd": 6000,
+      "per": "url",
+      "enabled": true
+    },
+    "action_plan": {
+      "name": "План рекомендаций",
+      "cost_microusd": 3000,
+      "per": "project",
+      "enabled": true
+    },
+    "fix_verification": {
+      "name": "Проверка исправлений",
+      "cost_microusd": 3000,
+      "per": "url",
+      "enabled": true
+    },
+    "post_fix_impact": {
+      "name": "Результаты оптимизации",
+      "cost_microusd": 6000,
+      "per": "url",
+      "enabled": true
+    },
+    "history": {
+      "name": "История анализов",
+      "cost_microusd": 3000,
+      "per": "project",
+      "enabled": true
+    },
+    "monitoring": {
+      "name": "Мониторинг и уведомления",
+      "cost_microusd": 18000,
+      "per": "project",
+      "enabled": true
+    },
+    "reports": {
+      "name": "Отчёты и PDF",
+      "cost_microusd": 3000,
+      "per": "project",
+      "enabled": true
     }
-  }
+  },
+  "assumptions": "Synthetic inputs only. Local processing 3000, imported data 6000, research 18000 micro-USD per unit for added services. Not supplier rates."
 }

@@ -44,5 +44,18 @@ jobs:
           php tests/integration/paypal_sandbox.php
           php tests/integration/operation_budget.php
           export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
+          php tests/quote_catalogue.php
+          php tests/quote_boundaries.php
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/007_demo_pricing.sql
+          sessions=$(mktemp -d)
+          php -d session.save_path="$sessions" -S 127.0.0.1:8169 -t public >"$RUNNER_TEMP/quote.log" 2>&1 &
+          web=$!
+          trap 'kill "$web" 2>/dev/null || true' EXIT
+          curl --retry 5 --retry-connrefused -sS -o /dev/null http://127.0.0.1:8169/quote_preview.php
+          php -d session.save_path="$sessions" tests/integration/quote_preview.php
+          python3 tests/integration/wallet_concurrency_v268.py
+          AIVISIORY_PAID_WORKFLOW_OUT=verification/ci-wallet php tests/integration/paid_workflow_v516.php
+          php tests/integration/shared_queue_budget_20261115.php
+          php tests/integration/queue_selection_contention_20261115.php
           timeout 130 php tests/integration/wallet_disconnect.php mysql
           timeout 110 php tests/integration/wallet_disconnect.php network

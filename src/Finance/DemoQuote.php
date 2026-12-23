@@ -18,12 +18,17 @@ final class DemoQuote {
  public static function calculate(int $urlCount,array $selected,array $catalogue,array $overrides=[]):array {
   if($urlCount<1||$urlCount>10000)throw new \InvalidArgumentException('INVALID_URL_COUNT');
   self::validateSelection($selected);
+  if(($catalogue['status']??null)!=='DEMO'||($catalogue['currency']??null)!=='USD')
+   throw new \InvalidArgumentException('INVALID_CATALOGUE');
   $margin=$catalogue['margin_bps']??null;
   if(!is_int($margin)||$margin<0||$margin>=10000)throw new \InvalidArgumentException('INVALID_MARGIN');
   $items=[];$total=0;
   foreach($selected as $id){
    if(!isset($catalogue['services'][$id]))throw new \InvalidArgumentException('UNKNOWN_SERVICE');
-   $row=$catalogue['services'][$id];$enabled=$overrides[$id]['enabled']??$row['enabled'];
+   $row=$catalogue['services'][$id];
+   if(!is_array($row)||!in_array($row['per']??null,['url','project'],true)||!is_string($row['name']??null))
+    throw new \InvalidArgumentException('INVALID_SERVICE_ROW');
+   $enabled=$overrides[$id]['enabled']??$row['enabled'];
    $micro=$overrides[$id]['cost_microusd']??$row['cost_microusd'];
    if($enabled!==true && $enabled!==1)throw new \DomainException('SERVICE_DISABLED');
    if(!is_int($micro)||$micro<0||$micro>100000000)throw new \InvalidArgumentException('INVALID_COST');
@@ -32,7 +37,7 @@ final class DemoQuote {
    $line=$units*$micro;
    if($total>PHP_INT_MAX-$line)throw new \OverflowException('COST_OVERFLOW');
    $total+=$line;
-   $items[]=['service_id'=>$id,'name'=>$row['name'],'units'=>$units,'unit_cost_microusd'=>$micro,'estimated_cost_microusd'=>$line,'source'=>'DEMO'];
+   $items[]=['service_id'=>$id,'name'=>$row['name'],'per'=>$row['per'],'units'=>$units,'unit_cost_microusd'=>$micro,'estimated_cost_microusd'=>$line,'source'=>'DEMO'];
   }
   $marginAudit=TargetMarginPolicy::demoAtTarget($total,$margin);
   $priceCents=$marginAudit['client_price_cents'];
