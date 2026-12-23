@@ -33,6 +33,20 @@ final class ProviderResponseNormalizer {
    unset($shape);
   }
   ProviderProtocolContracts::validateResponse($provider,$data);
+  if($provider==='paypal'){
+   $token=$data['access_token'];
+   if(!is_string($token)||!preg_match('/^[A-Za-z0-9._~+\/-]+=*$/D',$token)
+       ||(array_key_exists('token_type',$data)&&(!is_string($data['token_type'])||strcasecmp($data['token_type'],'Bearer')!==0))
+       ||(array_key_exists('expires_in',$data)&&(!is_int($data['expires_in'])||$data['expires_in']<1)))
+    throw new \UnexpectedValueException('INVALID_PAYPAL_TOKEN');
+  }
+  if(in_array($provider,['groq','anthropic'],true)){
+   $field=$provider==='groq'?'choices':'content';
+   $shape=json_decode($json);
+   if(!is_array($shape->$field)||!$shape->$field||!is_object($shape->usage))
+    throw new \UnexpectedValueException('INVALID_AI_RESPONSE');
+   foreach($shape->$field as $entry)if(!is_object($entry))throw new \UnexpectedValueException('INVALID_AI_ENTRY');
+  }
   if(in_array($provider,['google_gsc','google_ga4'],true)){
    $data['rows']=$data['rows']??[];
    return ['ok'=>true,'http_status'=>$httpStatus,'empty'=>$data['rows']===[],'data'=>$data];

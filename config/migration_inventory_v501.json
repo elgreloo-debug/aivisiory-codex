@@ -60,7 +60,10 @@
     "063_retire_site_connections.sql",
     "064_project_report_choices.sql",
     "065_google_serp_snapshots.sql",
-    "066_research_history.sql"
+    "066_research_history.sql",
+    "067_merchant_report_choice.sql",
+    "068_seo_action_due.sql",
+    "069_wallet_month_limit.sql"
   ],
   "missing_versions_033_038": {
     "state": "ABSENT_NOT_FABRICATED",

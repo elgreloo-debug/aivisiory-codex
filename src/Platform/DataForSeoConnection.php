@@ -36,10 +36,19 @@ final class DataForSeoConnection
         return $operation==='account' ? ['connected'=>true] : $result;
     }
 
-    private static function exchange(string $url,?array $body): array
+    public static function credentialsConfigured(): bool
+    {
+        try{self::credentials();return true;}
+        catch(\RuntimeException){return false;}
+    }
+
+    private static function credentials():array
     {
         $file = getenv('DATAFORSEO_CREDENTIALS_FILE');
-        if (!$file || !is_file($file) || !is_readable($file) || (fileperms($file) & 0077)
+        $public=realpath(__DIR__.'/../../public');
+        if (!$file || !str_starts_with($file,'/') || is_link($file)
+            || ($public && str_starts_with((string)realpath($file),$public.'/'))
+            || !is_file($file) || !is_readable($file) || (fileperms($file) & 0077)
             || filesize($file) > 4096) {
             throw new \RuntimeException('PRIVATE_CREDENTIALS_REQUIRED');
         }
@@ -48,6 +57,12 @@ final class DataForSeoConnection
             || str_contains($lines[0], ':') || trim($lines[1])==='') {
             throw new \RuntimeException('INVALID_CREDENTIALS_FILE');
         }
+        return $lines;
+    }
+
+    private static function exchange(string $url,?array $body): array
+    {
+        $lines=self::credentials();
         $ch = curl_init($url);
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER=>true, CURLOPT_FOLLOWLOCATION=>false,

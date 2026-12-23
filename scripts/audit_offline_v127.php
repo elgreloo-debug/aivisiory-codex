@@ -33,7 +33,7 @@ foreach($routes as $r){
   }
  }
 }
-$check(str_contains($htRoot,'RewriteRule \.(?:php|html?|cgi|pl|asp|aspx)$ - [F,L,NC]'),'Root DocumentRoot must deny direct PHP');
+$check(str_contains($htRoot,'RewriteRule \.(?:php|html?|cgi|pl|asp|aspx)$ - [F,END,NC]'),'Root DocumentRoot must deny direct PHP');
 $check(str_contains($htPublic,'RewriteRule \\.php$ - [F,END,NC]'),'Public DocumentRoot must deny direct PHP');
 foreach(glob($root.'/public/assets/js/*.js')?:[] as $file){
  $source=(string)file_get_contents($file);

@@ -23,7 +23,7 @@ final class StubStatement225 extends PDOStatement {
 }
 final class StubPDO225 extends PDO {
  public bool $active=false,$failWrite=false;public int $begins=0,$commits=0,$rollbacks=0;public array $queries=[];
- public ?array $wallet=['id'=>7,'available_cents'=>2000,'reserved_cents'=>0];public ?array $operation=null;
+ public ?array $wallet=['id'=>7,'monthly_limit_cents'=>null,'available_cents'=>2000,'reserved_cents'=>0];public ?array $operation=null;
  public function __construct(){}
  public function getAttribute(int $attribute):mixed{if($attribute===PDO::ATTR_DRIVER_NAME)return 'unit-test-double';throw new LogicException('Unsupported test PDO attribute');}
  public function beginTransaction():bool {if($this->active)throw new RuntimeException('nested');$this->active=true;$this->begins++;return true;}
