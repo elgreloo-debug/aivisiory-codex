@@ -467,6 +467,13 @@ function reviewServiceReport(root){
     observed_duplicate_occurrences:t('Повторные вхождения URL','Повторні входження URL','Duplicate URL occurrences'),
     observed_duplicate_url_groups:t('Группы дубликатов URL','Групи дублікатів URL','Duplicate URL groups')
   };
+  // The same missing-period notice can describe both the date and reliability.
+  for(const note of all('dl.metrics dd > small',root)){
+    const parts=note.textContent.split(' · ');
+    if(!note.childElementCount && parts.length===3 && parts[0] && parts[0]===parts[2]){
+      note.textContent=parts.slice(1).join(' · ');
+    }
+  }
   for(const caption of all('dl.metrics dt',root)){
     const key=caption.textContent.trim();
     if(Object.hasOwn(labels,key))caption.textContent=labels[key];
@@ -503,6 +510,11 @@ function reviewServiceReport(root){
     const jump=link(t('К показателям ↓','До показників ↓','View metrics ↓'),'#service-measures');
     metrics.id='service-measures';
     metrics.tabIndex=-1;
+    const heading=metrics.previousElementSibling;
+    if(heading?.matches('h4')){
+      heading.id ||= 'service-measures-title';
+      metrics.setAttribute('aria-labelledby',heading.id);
+    }
     card.append(jump);
   }
   const anchor=q('.service-about',root)||metrics?.previousElementSibling;

@@ -14,12 +14,19 @@
       menu.add(new Option(title, id));
       for (const item of root.querySelectorAll('details')) item.open = true;
       await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+      for (const note of root.querySelectorAll('dl.metrics dd > small')) {
+        const parts = note.textContent.split(' · ');
+        if (parts.length === 3 && parts[0] === parts[2]) errors.push(id + ' repeated notice');
+      }
       if (!title || !root.querySelector('h3').offsetHeight) errors.push(id + ' heading');
       if (document.documentElement.scrollWidth > innerWidth + 1) errors.push(id + ' overflow');
       if (['keyword_research','seo_copilot','revenue_attribution','cannibalization'].includes(id)) {
         const link = root.querySelector('.service-next a[href="#service-measures"]');
         if (!link) errors.push(id + ' link');
         else {
+          const target = root.querySelector('#service-measures');
+          const label = document.getElementById(target?.getAttribute('aria-labelledby'));
+          if (!label?.textContent.trim() || label !== target.previousElementSibling) errors.push(id + ' metrics label');
           history.replaceState(null, '', location.pathname);
           link.click();
           await new Promise(done => requestAnimationFrame(done));
