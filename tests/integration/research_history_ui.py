@@ -155,6 +155,20 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                         assert 'version=' in page.url,(kind,page.url,page.inner_text('body')[:100])
                         assert '<b>Unsafe</b>' in page.inner_text('#results h2')
                         assert not page.locator('#results h2 b').count()
+                        if kind==16 and lang=='ru':
+                            from urllib.parse import parse_qs, urlsplit
+                            previous=parse_qs(urlsplit(page.url).query)['version'][0]
+                            observation=json.loads(page.input_value('[name=rows]'))[1]
+                            observation.update(complete=True,actual=800)
+                            response=page.request.post(route,form={'csrf':page.input_value('#save [name=csrf]'),
+                                'label':'actual visits','rows':json.dumps([observation])})
+                            assert response.ok and 'version=' in response.url
+                            page.goto(response.url)
+                            page.locator('#versions').evaluate('(el)=>el.open=true')
+                            page.locator(f'#versions a[href*="forecast_version={previous}#"]').click()
+                            panel=page.locator('#traffic-check')
+                            assert panel.locator('dd').all_text_contents()==['200','200','25%','0 / 1']
+                            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                         if kind==10 and lang=='ru':
                             page.click('#import summary')
                             row=json.loads(page.input_value('[name=rows]'))[0]

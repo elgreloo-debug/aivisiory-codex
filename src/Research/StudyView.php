@@ -22,7 +22,8 @@ if($fromTool){
     $url.='&from_tool='.$fromTool;
 }
 $error=false;
-$session=$store->studyPage($type,$version,$before);
+$planId=$type===16 && $version && isset($_GET['forecast_version'])?$integer('forecast_version'):0;
+$session=$store->studyPage($type,$version,$before,$planId);
 if($historyPost){
     Security::requireCsrf($_POST['csrf']??null);
     try{
@@ -70,6 +71,11 @@ $selected=$session['selected'];
 $rows=$selected['rows']??$sample;
 try{
     $results=$study->run($type,$rows)['result'];
+    if($planId){
+        require_once __DIR__.'/TrafficBacktest.php';
+        $planned=$study->run(16,$session['plan']['rows'])['result'];
+        $accuracy=\AIVisiory\Research\TrafficBacktest::compare($planned,$results);
+    }
 }catch(InvalidArgumentException|TypeError){
     if(!$selected)throw new InvalidArgumentException('INVALID_SAMPLE');
     $results=[];
@@ -87,6 +93,7 @@ require_once __DIR__.'/StudyFocus.php';
 $focus=($_GET['focus']??'')==='review'&&$priority;
 $shown=$focus?$priority:$results;
 $gridBase=['project_id'=>$project,'lang'=>$lang,'study'=>$type]+($version?['version'=>$version]:[]);
+if($planId)$gridBase['forecast_version']=$planId;
 if($results){
     $titles=array_map(static fn($k)=>isset($labels[$k])?$tr($labels[$k]):$k,array_keys($results[0]));
     [$shown,$tools]=\AIVisiory\Ui\Grid::computed($db,$_GET,$lang,$titles,$shown,
@@ -171,6 +178,9 @@ echo \AIVisiory\Navigation\ClientRail::html('study',$lang,$project,$active['host
 <a href="<?=$e($url)?>">DEMO</a>
 <?php foreach(array_slice($session['versions'],0,20) as $v):?>
 <p><a href="<?=$e($url)?>&amp;version=<?=$v['id']?>">#<?=$v['id']?> · <?=$e($v['label'])?> · <?=$v['size']?> · <?=$v['created_at']?> UTC</a></p>
+<?php if($type===16 && $version>(int)$v['id']):?>
+<a href="<?=$e($url)?>&amp;version=<?=$version?>&amp;forecast_version=<?=(int)$v['id']?>#traffic-check"><?=$tr('Сверить с прогнозом|Звірити з прогнозом|Compare with forecast')?> #<?=(int)$v['id']?></a>
+<?php endif?>
 <?php endforeach;if(count($session['versions'])>20):?><a href="<?=$e($url)?>&amp;before=<?=$session['versions'][19]['id']?>">← <?=$tr('Ранее|Раніше|Earlier')?></a><?php endif?>
 </details>
 <?php if(in_array($type,[11,13,14],true)):?>
@@ -182,6 +192,7 @@ echo \AIVisiory\Navigation\ClientRail::html('study',$lang,$project,$active['host
 <p><a href="<?=$e($url)?>&amp;version=<?=$m['version']?>">#<?=$m['version']?></a> · <?=$alert['created_at']?> UTC · <?=$tr('Проверить|Перевірити|Review')?> <?=$m['count']?> · <?=$tr('Повторить|Повторити|Retry')?> <?=$m['retry']?></p>
 <?php endforeach?></details><?php endif?>
 <?php if($results):?><section id="results"><?php if($fromTool&&$version):?><a href="<?=$e($back.'&research='.$fromTool.'&view=site')?>"><?=$tr('Открыть последний расчёт|Відкрити останній розрахунок|Open latest calculation')?> →</a><?php endif?><h2><?=$e($name)?> · <?=count($results)?></h2>
+<?php if($type===16)require __DIR__.'/TrafficBacktestView.php';?>
 <?php if($type===12&&array_filter(array_column($results,'quality'))):?>
 <p role="status"><?=$tr('GA4 · данные ограничены. PARTIAL — часть строк, THRESHOLDED — пороги, SAMPLED — выборка, GROUPED — объединение строк. Не используйте их как полный итог.|GA4 · дані обмежено. PARTIAL — частина рядків, THRESHOLDED — пороги, SAMPLED — вибірка, GROUPED — об’єднання рядків. Не вважайте їх повним підсумком.|GA4 data limitations. PARTIAL — missing rows, THRESHOLDED — privacy thresholds, SAMPLED — sampling, GROUPED — grouped rows. Do not treat these as complete totals.')?></p>
 <?php endif?>

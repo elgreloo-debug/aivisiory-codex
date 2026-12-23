@@ -58,6 +58,16 @@ try{
         refuseHistory(fn()=>$h->studyPage($type===10?11:10,$v,0));
         $peer=new History($db,$f->tenant,$f->other,$f->projects[0],'large.example');
         refuseHistory(fn()=>$peer->studyPage($type,$v,0));
+        if($type===16){
+            $plan=$h->saveStudy(16,'earlier forecast',[$rows[1]]);
+            $actual=$h->saveStudy(16,'completed',[array_replace($rows[1],['actual'=>800,'complete'=>true])]);
+            $pair=$h->studyPage(16,$actual,0,$plan);
+            verifyHistory($pair['plan']['label']==='earlier forecast' && $pair['selected']['label']==='completed');
+            refuseHistory(fn()=>$h->studyPage(16,$actual,0,$actual));
+            refuseHistory(fn()=>$h->studyPage(16,$plan,0,$actual));
+            refuseHistory(fn()=>$h->studyPage(16,$actual,0,$id));
+            refuseHistory(fn()=>$peer->studyPage(16,$actual,0,$plan));
+        }
         if($type===10){
             $more=$h->saveStudy(10,'new',[$rows[0],array_replace($rows[0],['query'=>'coffee 2'])],$v);
             $new=$h->studyPage(10,$more,0)['selected'];
