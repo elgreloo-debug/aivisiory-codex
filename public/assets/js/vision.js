@@ -374,6 +374,12 @@ function distribution(title,labels,values,colors){
   panel.append(node('h2','',title),wrap);
   return panel;
 }
+function reportLabel(field,id){
+  const label=node('label','',field.getAttribute('aria-label'));
+  label.htmlFor=field.id=id;
+  label.hidden=true;
+  return label;
+}
 function trend(values,labels,dates,minimum=0,maximum=null){
   const panel=node('section','v-card');
   const head=node('div','v-head');
@@ -428,7 +434,7 @@ function trend(values,labels,dates,minimum=0,maximum=null){
       show(Math.max(0,Math.min(dates.length-1,Math.round((x-34)*(dates.length-1)/560))));
     };
     const line=node('div','av-inspect');
-    line.append(picker,readout);panel.append(line);
+    line.append(reportLabel(picker,"av-report-date"),picker,readout);panel.append(line);
   }
   return panel;
 }
@@ -715,7 +721,7 @@ function projectKpis(){
     const go=link(t('Открыть отчёт','Відкрити звіт','Open report'),'#recent-reports');
     go.hidden=true;
     selector.onchange=()=>{go.hidden=!selector.value;go.href=selector.value||'#recent-reports';};
-    row.append(scope,selector,go,options);
+    row.append(scope,reportLabel(selector,"av-report-page"),selector,go,options);
   }
 }
 function reportControls(){
