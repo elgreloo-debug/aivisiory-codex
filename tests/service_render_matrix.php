@@ -7,6 +7,7 @@ use AIVisiory\ServiceWorkbench\{Catalog,Executor,View,Pdf};
 
 $fixture=json_decode(file_get_contents(__DIR__.'/fixtures/service_inputs_v276.json'),true,32,JSON_THROW_ON_ERROR);
 $count=0;
+$export=PHP_SAPI==='cli' && ($argv[1]??null)==='--html-fixtures';
 foreach(['ru','uk','en'] as $lang){
     $context=['url'=>$fixture['url']];
     $base=Executor::run('page_seo',$fixture['inputs']['page_seo'],7,$lang,$context);
@@ -21,8 +22,9 @@ foreach(['ru','uk','en'] as $lang){
             ||$result['status']!=='PARTIAL'||trim(strip_tags($html))===''
             ||!mb_check_encoding($html,'UTF-8')||!str_starts_with($pdf,'%PDF-')
             ||!str_ends_with(rtrim($pdf),'%%EOF'))throw new RuntimeException($lang.' '.$id);
+        if($export)echo json_encode([$lang,$id,$html],JSON_THROW_ON_ERROR)."\n";
         $count++;
     }
 }
 if($count!==117)throw new RuntimeException('Unexpected service count');
-echo "PASS 117 partial reports (35 services + 4 modes, RU/UK/EN), HTML and PDF structure only\n";
+if(!$export)echo "PASS 117 partial reports (35 services + 4 modes, RU/UK/EN), HTML and PDF structure only\n";

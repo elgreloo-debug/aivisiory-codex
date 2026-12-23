@@ -443,6 +443,35 @@ if(document.body.classList.contains('design-demo')&&typeof window.showCabinetDem
   return;
 }
 // Present the same server totals visually. Only draw a ring for disjoint groups.
+// Let keyboard users scroll expanded evidence without adding stops to short snippets.
+const serviceContent=q('#service-content');
+if(serviceContent){
+  let pending=0;
+  const refreshEvidence=()=>{
+    if(pending)return;
+    pending=requestAnimationFrame(()=>{
+      pending=0;
+      const blocks=all('.service-evidence pre',serviceContent);
+      const scrollable=blocks.map(el=>el.clientHeight>0&&
+        (el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1));
+      blocks.forEach((el,i)=>{
+        if(scrollable[i]){
+          el.tabIndex=0;
+          el.setAttribute('role','group');
+          el.setAttribute('aria-label',t('Данные проверки с прокруткой','Дані перевірки з прокручуванням','Scrollable check details'));
+        }else if(el.hasAttribute('tabindex')){
+          el.removeAttribute('tabindex');
+          el.removeAttribute('role');
+          el.removeAttribute('aria-label');
+        }
+      });
+    });
+  };
+  serviceContent.addEventListener('toggle',refreshEvidence,true);
+  window.addEventListener('resize',refreshEvidence);
+  new MutationObserver(refreshEvidence).observe(serviceContent,{childList:true,subtree:true});
+  refreshEvidence();
+}
 function reportVisuals(){
   const stats=q('.v-site .metrics,.study-client .v-facts');
   if(stats){
@@ -825,7 +854,7 @@ function reportControls(){
   const keep=node('button','secondary',t('Сохранить на вкладке','Зберегти у вкладці','Save in tab'));
   keep.type='button';
   const note=node('span','');
-  note.setAttribute('role','status');
+  note.setAttribute('aria-live','polite');
   const restore=()=>{
     try{
       const fields=JSON.parse(sessionStorage.getItem(key)||'null');
