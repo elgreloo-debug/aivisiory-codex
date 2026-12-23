@@ -31,5 +31,7 @@
   } catch (error) {
     errors.push(String(error).slice(0, 150));
   }
-  await fetch('/result', {method:'POST', body:JSON.stringify([lang, count, errors])});
+  const response = await fetch('/result', {method:'POST', body:JSON.stringify([lang, count, errors])});
+  const next = {ru: 'uk', uk: 'en'}[lang];
+  if (response.ok && next && count === 39 && !errors.length) location.replace(next + '.html');
 })();

@@ -37,14 +37,18 @@ def run(folder):
 <div id="service-content"></div></section></main>
 <script src="vision.js"></script><script src="safari_reports.js"></script></body></html>""")
 
+    loaded = {key: Event() for key in cases}
+    results = {key: [] for key in cases}
+
     class Handler(SimpleHTTPRequestHandler):
         def __init__(self, *args):
             super().__init__(*args, directory=str(folder))
 
         def do_GET(self):
             super().do_GET()
-            if self.path == f'/{lang}.json':
-                loaded.set()
+            for key in cases:
+                if self.path == f'/{key}.json':
+                    loaded[key].set()
 
         def do_POST(self):
             if self.path != '/result' or not 0 < int(self.headers.get('Content-Length', 0)) <= 4096:
@@ -54,22 +58,21 @@ def run(folder):
             print(self.headers.get('User-Agent'), result, flush=True)
             self.send_response(204)
             self.end_headers()
-            results.append(result)
+            results[result[0]].append(result)
 
     with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server:
         Thread(target=server.serve_forever, daemon=True).start()
+        # Repeated simctl openurl calls can leave Safari on the first tab on iOS 16.
+        url = f'http://127.0.0.1:{server.server_port}/ru.html'
+        subprocess.run(['xcrun', 'simctl', 'openurl', os.environ['DEVICE_ID'], url], check=True)
         for lang in cases:
-            loaded = Event()
-            results = []
-            url = f'http://127.0.0.1:{server.server_port}/{lang}.html'
-            subprocess.run(['xcrun', 'simctl', 'openurl', os.environ['DEVICE_ID'], url], check=True)
             # Safari's first cold start can consume the entire report timeout.
-            if not loaded.wait(240):
+            if not loaded[lang].wait(240):
                 raise RuntimeError(f'{lang} Safari did not load report data')
             deadline = time.monotonic() + 180
-            while not results and time.monotonic() < deadline:
+            while not results[lang] and time.monotonic() < deadline:
                 time.sleep(.25)
-            if not results or results[0] != [lang, 39, []]:
+            if results[lang] != [[lang, 39, []]]:
                 raise RuntimeError(f'{lang} incomplete or failed: {results}')
         print('PASS Safari 117 synthetic reports')
 
