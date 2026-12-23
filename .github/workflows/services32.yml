@@ -35,6 +35,7 @@ jobs:
           AIVISIORY_DB_PASSWORD: local_only_test
         run: |
           set -eu
+          bash scripts/rehearse_client_release.sh "$GITHUB_SHA" "$(mktemp -d)"
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
           command -v pdftotext || sudo apt-get install -y poppler-utils
           php tests/score_boundaries.php
@@ -42,6 +43,7 @@ jobs:
           timeout 60s php tests/integration/client_parallel.php
           php tests/service_outcomes.php
           php tests/service_cases32.php
+          php tests/service_launch_pairs.php
           php tests/service_signal_regression.php
           php -d memory_limit=128M tests/service_oracles32.php
           php tests/content_gap_evidence_v292.php
