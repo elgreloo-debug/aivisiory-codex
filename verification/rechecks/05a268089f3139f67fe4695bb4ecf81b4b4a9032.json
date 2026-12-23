@@ -1,0 +1,168 @@
+{
+    "target": "05a268089f3139f67fe4695bb4ecf81b4b4a9032",
+    "affected": {
+        "factor": 4,
+        "service": 0,
+        "gates": 16
+    },
+    "changed_sources": {
+        "public/assets/js/analysis-workspace.js": 3,
+        "public/assets/js/google-reports.js": 1,
+        "src/Google/ReportScreen.php": 1,
+        "tests/browser_google_project_reports.cjs": 1
+    },
+    "objects_by_source": {
+        "public/assets/js/analysis-workspace.js": [
+            "factor/A10",
+            "factor/A12",
+            "factor/A13"
+        ],
+        "public/assets/js/google-reports.js": [
+            "factor/A01"
+        ],
+        "src/Google/ReportScreen.php": [
+            "factor/A01"
+        ],
+        "tests/browser_google_project_reports.cjs": [
+            "factor/A01"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex · техническая проверка изменений клиентского кабинета на изолированных данных",
+    "jobs": {
+        "verification/address-return-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A10": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A12": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A13": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/dashboard-metrics.yml": 51250778989,
+                ".github/workflows/decline-pdf.yml": 51250794007,
+                ".github/workflows/mobile-webkit.yml": 51250772603
+            },
+            "results": {
+                "positive": "Возврат к отчёту по адресу страницы. Повторная проверка прежнего объёма на синтетических входах. Профиль decline-pdf mobile-webkit.",
+                "negative": "Контрольные ограничения — несовпадающий источник или адрес. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Проверены изменения относительно verification/address-return-20261218/acceptance.md на 05a26808. В браузере на тестовых ответах Google проверены отчёты для страницы и домена, точный адрес входа с параметрами, разделение двух проектов, права и отзыв. Проверены доли каналов, точная страница входа, локальные данные DataForSEO и очистка при смене адреса. Проверки расчётов проведены по указанным профилям CI. Новая внешняя или ручная приёмка не заявлена."
+            },
+            "sources": {
+                "factor/A10": [
+                    "public/assets/js/analysis-workspace.js"
+                ],
+                "factor/A12": [
+                    "public/assets/js/analysis-workspace.js"
+                ],
+                "factor/A13": [
+                    "public/assets/js/analysis-workspace.js"
+                ]
+            }
+        },
+        "verification/address-return-20261218/review.json": {
+            "coverage": {
+                "factor/A10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A12": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/dashboard-metrics.yml": 51250778989,
+                ".github/workflows/decline-pdf.yml": 51250794007,
+                ".github/workflows/mobile-webkit.yml": 51250772603
+            },
+            "results": {
+                "positive": "Возврат к отчёту по адресу страницы. Повторная проверка прежнего объёма на синтетических входах. Профиль decline-pdf mobile-webkit.",
+                "negative": "Контрольные ограничения — несовпадающий источник или адрес. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Проверены изменения относительно verification/address-return-20261218/review.json на 05a26808. В браузере на тестовых ответах Google проверены отчёты для страницы и домена, точный адрес входа с параметрами, разделение двух проектов, права и отзыв. Проверены доли каналов, точная страница входа, локальные данные DataForSEO и очистка при смене адреса. Проверки расчётов проведены по указанным профилям CI. Новая внешняя или ручная приёмка не заявлена."
+            },
+            "sources": {
+                "factor/A10": [
+                    "public/assets/js/analysis-workspace.js"
+                ],
+                "factor/A12": [
+                    "public/assets/js/analysis-workspace.js"
+                ],
+                "factor/A13": [
+                    "public/assets/js/analysis-workspace.js"
+                ]
+            }
+        },
+        "verification/growth-20261217/acceptance.json": {
+            "coverage": {
+                "factor/A01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/dashboard-metrics.yml": 51250778989,
+                ".github/workflows/import-factors.yml": 51250784116,
+                ".github/workflows/mobile-webkit.yml": 51250772603,
+                ".github/workflows/service-rules.yml": 51250789080
+            },
+            "results": {
+                "positive": "HTTP, HTML и импорт показателей скорости по URL. Повторная проверка прежнего объёма на синтетических входах. Профиль service-rules dashboard-metrics import-factors.",
+                "negative": "Контрольные ограничения — неполный снимок и отсутствие замеров. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Проверены изменения относительно verification/growth-20261217/acceptance.json на 05a26808. В браузере на тестовых ответах Google проверены отчёты для страницы и домена, точный адрес входа с параметрами, разделение двух проектов, права и отзыв. Проверены доли каналов, точная страница входа, локальные данные DataForSEO и очистка при смене адреса. Проверки расчётов проведены по указанным профилям CI. Новая внешняя или ручная приёмка не заявлена."
+            },
+            "sources": {
+                "factor/A01": [
+                    "public/assets/js/google-reports.js",
+                    "src/Google/ReportScreen.php",
+                    "tests/browser_google_project_reports.cjs",
+                    "public/assets/js/traffic-evidence.js",
+                    "tests/traffic_evidence.cjs"
+                ]
+            }
+        },
+        "verification/html9-20261217/acceptance.md": {
+            "coverage": {
+                "factor/A01": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/dashboard-metrics.yml": 51250778989,
+                ".github/workflows/import-factors.yml": 51250784116,
+                ".github/workflows/mobile-webkit.yml": 51250772603,
+                ".github/workflows/service-rules.yml": 51250789080
+            },
+            "results": {
+                "positive": "HTTP, HTML и импорт показателей скорости по URL. Повторная проверка прежнего объёма на синтетических входах. Профиль service-rules dashboard-metrics import-factors.",
+                "negative": "Контрольные ограничения — неполный снимок и отсутствие замеров. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Проверены изменения относительно verification/html9-20261217/acceptance.md на 05a26808. В браузере на тестовых ответах Google проверены отчёты для страницы и домена, точный адрес входа с параметрами, разделение двух проектов, права и отзыв. Проверены доли каналов, точная страница входа, локальные данные DataForSEO и очистка при смене адреса. Проверки расчётов проведены по указанным профилям CI. Новая внешняя или ручная приёмка не заявлена."
+            },
+            "sources": {
+                "factor/A01": [
+                    "public/assets/js/google-reports.js",
+                    "src/Google/ReportScreen.php",
+                    "tests/browser_google_project_reports.cjs",
+                    "public/assets/js/traffic-evidence.js",
+                    "tests/traffic_evidence.cjs"
+                ]
+            }
+        }
+    }
+}
