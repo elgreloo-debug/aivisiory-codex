@@ -37,6 +37,7 @@ jobs:
           set -eu
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
           php tests/internal_launch.php
+          php tests/service_inventory_v151.php
           php tests/test_wallet_available_ledger_reconciliation_v467.php
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/007_demo_pricing.sql
           (

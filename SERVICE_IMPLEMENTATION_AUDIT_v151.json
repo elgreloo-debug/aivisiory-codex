@@ -118,7 +118,7 @@
       "title": "Текущие запросы Google",
       "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
       "evidence_files": [
-        "src/Google/GoogleMetrics.php"
+        "public/assets/js/google-reports.js"
       ],
       "api_dependencies": [
         "google_gsc"
@@ -468,8 +468,8 @@
       "title": "Google Search Console",
       "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
       "evidence_files": [
-        "src/Google/GoogleMetrics.php",
-        "src/Google/GoogleConnections.php"
+        "public/assets/js/google-reports.js",
+        "src/Google/ProjectReports.php"
       ],
       "api_dependencies": [
         "google_gsc"
@@ -490,8 +490,8 @@
       "title": "Google Analytics 4",
       "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
       "evidence_files": [
-        "src/Google/GoogleMetrics.php",
-        "src/Google/GoogleConnections.php"
+        "public/assets/js/google-reports.js",
+        "src/Google/ProjectReports.php"
       ],
       "api_dependencies": [
         "google_ga4"
@@ -660,7 +660,8 @@
       "title": "Результаты оптимизации",
       "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
       "evidence_files": [
-        "src/Growth/LiveImpactService.php"
+        "src/Services/LocalDataProcessors.php",
+        "src/ServiceWorkbench/SavedMetricComparison.php"
       ],
       "api_dependencies": [
         "google_ga4"
