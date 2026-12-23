@@ -11,16 +11,20 @@ final class TargetMarginPolicy {
  public static function demoAtTarget(int $cost,int $target):array {
   return self::estimate($cost,null,$target);
  }
+ public static function marginBps(int $estimatedCostMicroUsd,int $clientPriceCents):?int {
+  if($estimatedCostMicroUsd<0||$clientPriceCents<0)throw new \InvalidArgumentException('INVALID_MARGIN_INPUT');
+  // One cent is 10,000 micro-USD. Divide first to avoid overflow and
+  // round the margin down, including a loss smaller than one basis point.
+  return $clientPriceCents===0?null:10000-intdiv($estimatedCostMicroUsd,$clientPriceCents)
+      -(($estimatedCostMicroUsd%$clientPriceCents)!==0?1:0);
+ }
  private static function estimate(int $estimatedCostMicroUsd,?int $clientPriceCents,int $targetMarginBps):array {
   if($estimatedCostMicroUsd<0||$estimatedCostMicroUsd>900000000000000||$targetMarginBps<0||$targetMarginBps>=10000)
    throw new \InvalidArgumentException('INVALID_MARGIN_INPUT');
   $denominator=10000-$targetMarginBps;
   $minimumPriceCents=intdiv($estimatedCostMicroUsd,$denominator)+(($estimatedCostMicroUsd%$denominator)!==0?1:0);
   $clientPriceCents??=$minimumPriceCents;
-  // One cent is 10,000 micro-USD. Divide first to avoid overflow and
-  // round the margin down, including a loss smaller than one basis point.
-  $marginBps=$clientPriceCents===0?null:10000-intdiv($estimatedCostMicroUsd,$clientPriceCents)
-      -(($estimatedCostMicroUsd%$clientPriceCents)!==0?1:0);
+  $marginBps=self::marginBps($estimatedCostMicroUsd,$clientPriceCents);
   return [
    'status'=>'ESTIMATE_ONLY','estimated_cost_microusd'=>$estimatedCostMicroUsd,
    'client_price_cents'=>$clientPriceCents,'estimated_margin_bps'=>$marginBps,

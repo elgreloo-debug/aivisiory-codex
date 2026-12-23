@@ -50,6 +50,36 @@ const dash=base+'dashboard';
 const account=path=>dash+'/'+path+'?lang='+lang;
 const main=q('main');
 if(!main)return;
+// Browser connectivity is only a hint. Never replay an operation or assume it failed.
+function connectionNotice(){
+  let notice;
+  function disconnected(){
+    if(!notice){
+      notice=node('aside','v-connection');
+      notice.setAttribute('role','status');
+      notice.setAttribute('aria-live','polite');
+      main.prepend(notice);
+    }
+    notice.replaceChildren(node('span','',t(
+      'Нет сети. Оставьте страницу открытой. Сохранение изменений может не завершиться.',
+      'Немає мережі. Залиште сторінку відкритою. Зміни можуть не зберегтися.',
+      'You appear offline. Keep this page open. Changes may not be saved.')));
+  }
+  function reconnected(){
+    if(!notice)return;
+    const close=node('button','',t('Закрыть','Закрити','Dismiss'));
+    close.type='button';
+    close.addEventListener('click',()=>{notice.remove();notice=null;});
+    notice.replaceChildren(node('span','',t(
+      'Сеть снова доступна. Проверьте историю перед повторным запуском операции.',
+      'Мережа знову доступна. Перевірте історію перед повторним запуском операції.',
+      'Back online. Check your history before repeating an operation.')),close);
+  }
+  window.addEventListener('offline',disconnected);
+  window.addEventListener('online',reconnected);
+  if(navigator.onLine===false)disconnected();
+}
+connectionNotice();
 // Move the original controls so form values and help state survive rotation.
 const bar=q('header.project-bar',main);
 if(bar){

@@ -24,7 +24,7 @@ final class PartialQuote
         $price=TargetMarginPolicy::demoAtTarget($cost,$quote['target_margin_bps'])['client_price_cents'];
         // Stress case: the provider billed even failed calls.
         $full=$quote['estimated_cost_microusd'];
-        $margin=$price?10000-intdiv($full,$price)-(int)(($full%$price)!==0):null;
+        $margin=TargetMarginPolicy::marginBps($full,$price);
         return ['status'=>'DEMO_NOT_PAYABLE','delivered_units'=>$remaining,'delivered_price_cents'=>$price,
             'price_reduction_cents'=>$quote['estimated_price_cents']-$price,
             'worst_case_margin_bps'=>$margin,'worst_case_loss_microusd'=>max(0,$full-10000*$price),

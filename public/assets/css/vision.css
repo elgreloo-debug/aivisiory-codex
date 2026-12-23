@@ -803,3 +803,6 @@ body main details.av-table-options .av-choices input[type=checkbox]{flex:0 0 20p
 #report-overview ul {list-style:none; padding:0; display:grid; gap:.5rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
 #report-overview li a {display:flex; align-items:center; min-height:44px; padding:.5rem .75rem; background:var(--surface); border-radius:.6rem; line-height:1.5}
 #report-overview :is(a,summary):focus-visible {outline:3px solid var(--ink); outline-offset:2px}
+main > .v-connection {display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; grid-column:1/-1; margin-block:.5rem; padding:.8rem 1rem; border-radius:.75rem; background:#fff3ce; color:#563400; line-height:1.5}
+.v-connection span {flex:1 1 18rem}
+.v-connection button {min-height:44px}
