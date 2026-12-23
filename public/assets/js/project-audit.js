@@ -61,7 +61,9 @@
     document.addEventListener('workbench-saved',event=>{
       const id=Number(event.detail?.report_id);
       if(!Number.isSafeInteger(id) || id<1)return;
-      const params=new URLSearchParams({project_id:root.dataset.project,lang,service_report_id:String(id)});
+      // The workbench replaces the current URL with the saved report permalink.
+      // Return to the project so this is a new GET, not a hash-only navigation.
+      const params=new URLSearchParams({project_id:root.dataset.project,lang});
       const heading=document.createElement('h2');
       heading.textContent=t('Отчёт сохранён','Звіт збережено','Report saved');
       const jump=document.createElement('a');

@@ -67,8 +67,12 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-r',fixture],stdin=subprocess.PIPE
             child.stdin.flush()
             assert json.loads(child.stdout.readline())[-1]==1
             assert page.locator('#report-overview a[href="#service-content"]').count()==1
-            page.locator('#report-overview a[href*="service_report_id="]').click()
+            from urllib.parse import parse_qs, urlparse
+            saved_id=int(parse_qs(urlparse(page.url).query)['service_report_id'][0])
+            with page.expect_navigation(wait_until='load'):
+                page.locator('#report-overview a[href$="#report-overview"]').click()
             page.locator('#report-overview summary').wait_for()
+            assert page.locator(f'#report-overview li a[href*="service_report_id={saved_id}#"]').count()==1
             assert not page.locator('#project-start').count()
             browser.close()
         print('PASS committed response lost, draft retained, explicit retry, one saved report')

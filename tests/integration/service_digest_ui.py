@@ -64,7 +64,7 @@ with sync_playwright() as pw:
         assert 'check_id=9' in page.locator('#project-start a').get_attribute('href')
         page.evaluate("""()=>document.dispatchEvent(new CustomEvent('workbench-saved',{detail:{report_id:42}}))""")
         assert page.locator('#report-overview a').last.get_attribute('href').endswith(
-            f'project_id=7&lang={lang}&service_report_id=42#report-overview')
+            f'project_id=7&lang={lang}#report-overview')
         assert not page.locator('#project-start').count()
     assert not errors, errors
     browser.close()
