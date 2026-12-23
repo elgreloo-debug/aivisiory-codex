@@ -9,6 +9,8 @@ if not __debug__ or os.environ.get('AIVISIORY_ENV')!='test' or os.environ.get('A
     raise RuntimeError('Test fixture required')
 base='http://127.0.0.1:'+str(int(os.environ['PUBLIC_TEST_PORT']))
 fixture=fixture.replace("['service_import_sessions','service_runs']","['service_import_sessions','service_runs','project_urls']")
+# CLI messages must not send PHP headers before session cleanup.
+fixture=fixture.replace('echo json_encode(', 'fwrite(STDOUT,json_encode(').replace(r')."\n";', ').PHP_EOL);')
 with subprocess.Popen([os.environ['PHP_BIN'],'-r',fixture],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as child:
     try:
         sid,_,project=json.loads(child.stdout.readline())
