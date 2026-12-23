@@ -47,6 +47,7 @@ jobs:
             trap 'kill "$preview" 2>/dev/null || true' EXIT
             curl --retry 5 --retry-connrefused -sS -o /dev/null http://127.0.0.1:8169/quote_preview.php
             php -d session.save_path="$sessions" tests/integration/partial_quote.php
+            php -d session.save_path="$sessions" tests/integration/batch_partial.php
           )
           php tests/integration/service_digest.php
           php tests/integration/completed_reviews.php
