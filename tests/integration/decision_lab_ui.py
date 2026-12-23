@@ -51,6 +51,14 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                         page.locator('#edit-input form button:not([type])').click()
                     assert reply.value.status==422 and page.locator('[role=alert]').count()>0
                     assert page.locator('[data-decision]').count()==0
+                    assert page.locator('#decision-fields input[type=url]').first.input_value()=='https://foreign.invalid/'
+                    assert page.locator('textarea[name=rows]').is_hidden()
+                    assert 'Строка 1' in page.locator('[role=alert]').first.inner_text()
+                    page.locator('#decision-fields input[type=url]').first.fill('https://large.example/coffee')
+                    page.get_by_text('Импорт JSON',exact=True).click()
+                    page.get_by_text('Вернуться к полям',exact=True).click()
+                    with page.expect_navigation():page.locator('#edit-input form button:not([type])').click()
+                    assert original==page.url
             print('PASS decisions')
             assert not errors,errors
             browser.close()

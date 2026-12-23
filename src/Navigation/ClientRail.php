@@ -41,7 +41,7 @@ final class ClientRail {
             $out.='<div class="cr-heading">'.$text('На странице','На сторінці','On this page').'</div>';
             foreach($shortcuts as $id=>$label)$out.='<a class="cr-anchor" href="#'.$id.'">'.$label.'</a>';
         }
-        if($project)$out.='<div class="cr-host">'.$text('Проект','Проєкт','Project').'<strong>'.$escape($host).'</strong></div>';
+        if($project)$out.='<div class="cr-host">'.$text('Проект','Проєкт','Project').'<strong>'.str_replace(['.','-'],['.<wbr>','-<wbr>'],$escape($host)).'</strong></div>';
         return $out.'</nav>';
     }
 }

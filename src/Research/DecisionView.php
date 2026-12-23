@@ -17,6 +17,7 @@ $version=isset($_GET['version'])?$integer('version'):0;
 $before=isset($_GET['before'])?$integer('before'):0;
 [$versions,$saved]=$store->decisions($type,$version,$before);
 $error=false;
+$failure=null;
 $source='';
 if($historyPost){
     Security::requireCsrf($_POST['csrf']??null);
@@ -28,7 +29,7 @@ if($historyPost){
         if(!is_array($input)||!str_starts_with(ltrim($source),'['))throw new InvalidArgumentException();
         $new=$store->saveDecision($type,$input);
         header('Location: '.$link.'&version='.$new.'#decision-result',true,303);exit;
-    }catch(JsonException|InvalidArgumentException){
+    }catch(JsonException|InvalidArgumentException $failure){
         $error=true;http_response_code(422);
     }
 }
@@ -43,8 +44,24 @@ if($saved){
     }
     unset($observation);
 }
-$report=$rows&&!$error?DecisionLab::run($type,$host,$rows,$lang):null;
-if(!$error)$source=json_encode($rows,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
+// Older saved imports can contain duplicates accepted before URL normalization.
+$report=null;
+if($rows&&!$error){
+    try{$report=DecisionLab::run($type,$host,$rows,$lang);}
+    catch(InvalidArgumentException $failure){$error=true;}
+}
+if($error){
+    $reason=match($failure->getMessage()){
+        'SAME_PAGE'=>$tr('Укажите две разные страницы.|Укажіть дві різні сторінки.|Choose two different pages.'),
+        'DUPLICATE_ROW'=>$tr('Повтор записи. Удалите дубль или исправьте данные.|Повтор запису. Видаліть дублікат або виправте дані.|Duplicate entry. Remove it or correct the data.'),
+        'PROJECT_URL'=>$tr('Укажите полный URL без # на сайте |Укажіть повну URL без # на сайті |Enter a full URL without # on ').$host,
+        'EXTERNAL_URL'=>$tr('Проверьте внешний URL. Уберите #.|Перевірте зовнішню URL. Видаліть #.|Check the external URL and remove #.'),
+        default=>$failure instanceof JsonException?$tr('Проверьте синтаксис JSON.|Перевірте синтаксис JSON.|Check the JSON syntax.'):''
+    };
+    if($reason!==''&&$failure instanceof InvalidArgumentException&&$failure->getCode()>0)
+        $reason=$tr('Строка |Рядок |Row ').$failure->getCode().' · '.$reason;
+}
+if(!$historyPost)$source=json_encode($rows,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
 $bar=ProjectBar::render(ProjectBar::options($db,$id['tenant_id'],$id['user_id']),$project,$lang,'study',$type);
 ?>
 <!doctype html><html lang="<?=$e($lang)?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -64,10 +81,10 @@ $bar=ProjectBar::render(ProjectBar::options($db,$id['tenant_id'],$id['user_id'])
 <h1><?=$title?></h1><p class="page-purpose"><?=$tr(DecisionLab::HELP[$type])?></p>
 <?php if($test):?>
 <p class="notice"><?=$version?$tr('Тестовый импорт|Тестовий імпорт|Test import').' #'.$version:'DEMO · '.$tr('Вымышленные данные|Вигадані дані|Fictional observations')?> · <?=$tr('Без запросов к API и списаний.|Без запитів до API та списань.|No API calls or charges.')?></p>
-<?php if($error):?><p role="alert"><?=$tr('Расчёт не сохранён. Проверьте поля, адреса проекта, даты и дубли. До 100 строк одного периода.|Розрахунок не збережено. Перевірте поля, адреси, дати й дублікати. До 100 рядків одного періоду.|Not saved. Check fields, project URLs, dates and duplicates. Up to 100 rows for one period.')?></p><?php endif?>
+<?php if($error):?><p role="alert"><?=$reason!==''?$e($reason):$tr('Расчёт не сохранён. Проверьте поля, адреса проекта, даты и дубли. До 100 строк одного периода.|Розрахунок не збережено. Перевірте поля, адреси, дати й дублікати. До 100 рядків одного періоду.|Not saved. Check fields, project URLs, dates and duplicates. Up to 100 rows for one period.')?></p><?php endif?>
 <details class="panel" id="edit-input" <?=$error?'open':''?>><summary><?=$tr('Изменить данные и пересчитать|Змінити дані й перерахувати|Edit and recalculate')?></summary>
 <form method="post" action="<?=$e($link)?>"><input type="hidden" name="csrf" value="<?=$e(Security::csrfToken())?>">
-<div id="decision-fields"></div><label id="decision-json">JSON · <?=$tr('до 100 записей|до 100 записів|up to 100 records')?><textarea name="rows" required rows="12" maxlength="500000"><?=$e($source)?></textarea></label>
+<div id="decision-fields" data-shape="<?=$e(json_encode(DecisionLab::sample($type,$host)[0],JSON_THROW_ON_ERROR))?>"></div><label id="decision-json">JSON · <?=$tr('до 100 записей|до 100 записів|up to 100 records')?><textarea name="rows" required rows="12" maxlength="500000"><?=$e($source)?></textarea></label>
 <button><?=$tr('Рассчитать и сохранить|Розрахувати й зберегти|Calculate and save')?></button></form></details>
 <?php elseif(!$report):?><p role="status"><?=$tr('Приём заказов закрыт до проверки оплаты. Списаний нет.|Прийом замовлень закрито до перевірки оплати. Списань немає.|Orders are closed pending payment verification. No charge.')?></p><?php endif?>
 <?php if($report):?>

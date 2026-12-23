@@ -13,6 +13,15 @@ function refusedDecision(int $type,array $rows):void{
 }
 $examples=fn($id)=>Lab::sample($id,'example.org');
 $run=fn($id,$rows)=>Lab::run($id,'example.org',$rows,'ru');
+$distinct=[];
+$coffee=$examples(22)[0];
+$alias='https://EXAMPLE.org/coffee';
+refusedDecision(22,[$coffee,['url'=>$alias]+$coffee]);
+refusedDecision(22,[['url'=>'https://example.org']+$coffee,['url'=>'https://EXAMPLE.org/']+$coffee]);
+foreach([24=>'controlUrl',27=>'linkFrom',28=>'secondUrl'] as $type=>$field)
+    refusedDecision($type,[[$field=>$alias]+$examples($type)[0]]);
+foreach(['/Coffee','/coffee?A','/coffee?a'] as $path)$distinct[]=['url'=>'https://example.org'.$path]+$coffee;
+verifyDecision(count($run(22,[$coffee,...$distinct])['items'])===4);
 foreach(Lab::NAMES as $id=>$label){
     $rows=$examples($id);
     foreach(['ru','en','uk'] as $lang){

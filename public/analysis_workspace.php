@@ -183,11 +183,11 @@ $destinations=[
 if(\AIVisiory\Google\ProjectReports::client())$destinations['google-sources']='GSC · GA4';
 ?>
 <?php if(!$saved&&!$serviceSaved&&!$setSaved):?>
-<nav class="line" aria-label="<?=$jump('Порядок работы','Порядок роботи','Workflow')?>">
+<nav class="line workflow-start" aria-label="<?=$jump('Порядок работы','Порядок роботи','Workflow')?>">
+<a class="button" href="<?=$selected['id']?'#check-page':'#page-intake'?>"><?=$selected['id']?$jump('Проверить страницу','Перевірити сторінку','Check a page'):$jump('Добавить первую страницу','Додати першу сторінку','Add the first page')?></a>
 <?php if(!$selected['id']&&isset($destinations['google-sources'])):?>
 <a href="/aivisiory/analysis-workspace?google=1&amp;project_id=<?=$project?>&amp;lang=<?=$e($lang)?>"><?=$jump('Выбрать сайт в Google (по желанию)','Вибрати сайт у Google (за бажанням)','Choose your site in Google (optional)')?></a>
 <?php endif?>
-<a class="button" href="<?=$selected['id']?'#check-page':'#page-intake'?>"><?=$selected['id']?$jump('Проверить страницу','Перевірити сторінку','Check a page'):$jump('Добавить первую страницу','Додати першу сторінку','Add the first page')?></a>
 <a href="/aivisiory/seo-action-workspace?plan=1&amp;project_id=<?=$project?>&amp;lang=<?=$e($lang)?>"><?=$jump('Задачи и подтверждённые исправления','Завдання й підтверджені виправлення','Tasks and verified fixes')?> →</a>
 </nav>
 <?php endif?>

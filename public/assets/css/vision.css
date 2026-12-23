@@ -37,7 +37,11 @@ body nav.client-rail .cr-anchor{min-height:34px;font-size:13px;color:#dedffb}
 .client-rail .cr-anchor:before{content:"";width:5px;height:5px;background:#aaa8e1;border-radius:50%;flex:none}
 .v-foot{margin-top:auto;padding-top:18px}
 .v-foot .cr-host{margin:0 2px 10px;padding:11px 12px;background:#ffffff0c;border:1px solid #565875;border-radius:12px;color:#d4d4ea;font-size:13px}
-.v-foot .cr-host strong{display:block;color:#fff;overflow-wrap:anywhere}
+.v-foot .cr-host strong{display:block;color:#fff;overflow-wrap:anywhere;font-size:.875rem;line-height:1.45;hyphens:manual}
+.workflow-start{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.workflow-start a.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:9px;background:#5335cc;color:white;font-weight:600;text-decoration:none}
+.workflow-start a.button:hover{background:#4023ad}
+@media(max-width:600px){.workflow-start a.button{width:100%;box-sizing:border-box}}
 body .v-toggle{display:none}
 @media(min-width:70rem){
  body:has(>.client-rail){padding-inline-start:var(--rail)}

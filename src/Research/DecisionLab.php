@@ -50,13 +50,21 @@ final class DecisionLab
         if(!$ok)throw new \InvalidArgumentException('INVALID_OBSERVATION');
     }
 
+    // Compare validated URLs without changing case-sensitive paths or query values.
+    private static function pageKey(string $url):string
+    {
+        $p=parse_url($url);
+        return $p['scheme'].'://'.strtolower($p['host']).($p['path']??'/')
+            .(isset($p['query'])?'?'.$p['query']:'');
+    }
+
     public static function run(int $type,string $host,array $rows,string $lang):array
     {
         $tr=static fn($s)=>explode('|',$s)[match($lang){'ru'=>0,'ua','uk'=>1,default=>2}];
         $shape=self::sample($type,$host)[0];
         self::valid(array_is_list($rows)&&count($rows)>0&&count($rows)<=100);
         $results=$seen=[];$context=null;$total=0;
-        foreach($rows as $row){
+        foreach($rows as $index=>$row){
             self::valid(is_array($row)&&count($row)===count($shape));
             foreach($shape as $k=>$value){
                 self::valid(array_key_exists($k,$row));
@@ -68,8 +76,14 @@ final class DecisionLab
                     $v=$row[$k]=ResearchImport::text($v,512);
                     if(in_array($k,['url','secondUrl','controlUrl','linkFrom','citation','rivalUrl'],true)){
                         $external=in_array($k,['citation','rivalUrl'],true);
-                        ResearchImport::url($v,$external?null:$host);
-                        self::valid(!str_contains($v,'#')&&($k==='url'||$v!==$row['url']));
+                        try{
+                            ResearchImport::url($v,$external?null:$host);
+                            self::valid(!str_contains($v,'#'));
+                        }catch(\InvalidArgumentException){
+                            throw new \InvalidArgumentException($external?'EXTERNAL_URL':'PROJECT_URL',$index+1);
+                        }
+                        if($k!=='url'&&self::pageKey($v)===self::pageKey($row['url']))
+                            throw new \InvalidArgumentException('SAME_PAGE',$index+1);
                         if($k==='rivalUrl')self::valid(strtolower(parse_url($v,PHP_URL_HOST))!==$host);
                     }
                     if($k==='date'||$k==='previousDate')self::valid(preg_match('/^20\d\d-\d\d-\d\d$/D',$v)===1&&gmdate('Y-m-d',strtotime($v.' UTC')?:0)===$v);
@@ -89,8 +103,9 @@ final class DecisionLab
                 22=>['url','channel'],25=>['model','market','prompt','rival'],26=>['item','variant'],
                 28=>['query','market','device'],29=>['query','market','device','rivalUrl'],default=>['url']
             };
-            $key=json_encode(array_map(fn($k)=>$row[$k],$keys),JSON_THROW_ON_ERROR);
-            self::valid(!isset($seen[$key]));$seen[$key]=true;
+            $key=json_encode(array_map(fn($k)=>in_array($k,['url','rivalUrl'],true)?self::pageKey($row[$k]):$row[$k],$keys),JSON_THROW_ON_ERROR);
+            if(isset($seen[$key]))throw new \InvalidArgumentException('DUPLICATE_ROW',$index+1);
+            $seen[$key]=true;
             [$score,$fact,$action]=self::evaluate($type,$row,$tr);
             if($type===22)$total+=$score;
             $entry=['url'=>$row['url'],'score'=>$score,'fact'=>$fact,'action'=>$action];

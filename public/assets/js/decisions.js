@@ -38,9 +38,22 @@
         show();
     }
     const root = document.getElementById('decision-fields');
-    if (!root || document.querySelector('#decisions [role="alert"]')) return;
+    if (!root) return;
     const raw = document.querySelector('#decision-json textarea');
-    const data = JSON.parse(raw.value);
+    const shape=JSON.parse(root.dataset.shape);
+    let data;
+    const readRows=()=>{
+        let rows;
+        try { rows=JSON.parse(raw.value); } catch { return false; }
+        const fields=Object.keys(shape);
+        if (!Array.isArray(rows)||!rows.length||rows.length>100||!rows.every(row=>
+            row && Object.keys(row).length===fields.length && fields.every(key=>
+                typeof row[key]===typeof shape[key] ||
+                (row[key]===null && ['conversionPct','marginPerLead','fixCost'].includes(key))
+            ))) return false;
+        data=rows;
+        return true;
+    };
     const names = {
         url:'Страница|Сторінка',date:'Конец периода|Кінець періоду',days:'Дней в периоде|Днів у періоді',
         channel:'Канал|Канал',sessionsBefore:'Сеансы до|Сеанси до',sessionsAfter:'Сеансы после|Сеанси після',
@@ -68,7 +81,14 @@
         el.textContent=text;
         return el;
     };
-    const sync = () => raw.value = JSON.stringify(data,null,2);
+    const result=document.getElementById('decision-result');
+    const invalidate=()=>{
+        if(result)result.hidden=true;
+        if(more)more.hidden=true;
+        raw.setCustomValidity('');
+    };
+    raw.addEventListener('input',invalidate);
+    const sync = () => { invalidate(); raw.value = JSON.stringify(data,null,2); };
     const render = () => {
         root.replaceChildren();
         data.forEach((row,index) => {
@@ -126,14 +146,23 @@
     };
     const toggle=node('button',t('Импорт JSON','Імпорт JSON','Import JSON'));
     toggle.type='button';
+    const mode=fields=>{
+        root.hidden=!fields;
+        raw.parentElement.hidden=fields;
+        raw.required=!fields;
+        toggle.textContent=fields?t('Импорт JSON','Імпорт JSON','Import JSON'):t('Вернуться к полям','Повернутися до полів','Back to fields');
+        if(fields)render();
+        else root.replaceChildren();
+    };
     toggle.addEventListener('click',()=>{
-        root.hidden=true;
-        root.querySelectorAll('input').forEach(i=>i.disabled=true);
-        raw.parentElement.hidden=false;
-        raw.focus();
-        toggle.hidden=true;
+        if(root.hidden&&!readRows()){
+            raw.setCustomValidity(t('Проверьте JSON и состав полей в каждой строке.','Перевірте JSON і поля кожного рядка.','Check JSON and the fields in each row.'));
+            raw.reportValidity();
+            return;
+        }
+        mode(root.hidden);
+        (root.hidden?raw:root.querySelector('input')).focus();
     });
-    render();
-    raw.parentElement.hidden=true;
+    mode(readRows());
     root.after(toggle);
 })();

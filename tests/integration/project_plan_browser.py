@@ -153,7 +153,9 @@ with sync_playwright() as pw:
         form.locator('button').click()
     assert values()['due_on']==''
     p.locator('[data-tab=pending]').click()
+    p.locator('[data-tab=pending][aria-current=page]').wait_for()
     pending=card.filter(has_text='/plan-1/')
+    pending.locator('[data-impact]').wait_for(state='visible')
     assert pending.count()==1 and 'заголовку' in pending.locator('[data-impact]').inner_text()
     assert not p.locator('[data-retry]').count()
     pending.locator('.plan-recheck').click()
