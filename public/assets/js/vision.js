@@ -1421,6 +1421,11 @@ function savedTrafficTrend(){
       if(change.delta<0)box.append(node('p','',parts.impressions<parts.ctr
         ?t('Сравните позиции и спрос по запросам с потерей показов.','Порівняйте позиції та попит за запитами зі спадом показів.','Check rankings and demand for queries losing impressions.')
         :t('Проверьте заголовки и описания по запросам со снижением CTR.','Перевірте заголовки та описи за запитами зі спадом CTR.','Review titles and descriptions for queries losing CTR.')));
+      if(parts.recoverable_at_previous_ctr>0){
+        box.append(node('p','',t('При прежнем CTR и текущем числе показов расчётная прибавка кликов составила бы ',
+          'За попереднього CTR та поточної кількості показів розрахункова прибавка кліків становила б ',
+          'At the previous CTR and current impressions, estimated additional clicks would be ')+number.format(parts.recoverable_at_previous_ctr)+'.'));
+      }
       chart.prepend(box);
     }
     status.textContent=show(change.before)+' → '+show(change.after)+' ('+delta+'). '+t('Причина изменения не установлена.','Причину зміни не встановлено.','The cause of the change is unknown.');

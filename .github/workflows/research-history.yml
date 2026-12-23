@@ -79,3 +79,4 @@ jobs:
           php tests/observed_impact.php
           php tests/impact_trends_v191.php
           python3 tests/integration/page_daily_impact.py
+          python3 tests/integration/lost_response.py

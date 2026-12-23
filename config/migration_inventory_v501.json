@@ -64,7 +64,9 @@
     "067_merchant_report_choice.sql",
     "068_seo_action_due.sql",
     "069_wallet_month_limit.sql",
-    "070_php_mail.sql"
+    "070_php_mail.sql",
+    "071_service_digest.sql",
+    "072_completed_reviews.sql"
   ],
   "missing_versions_033_038": {
     "state": "ABSENT_NOT_FABRICATED",

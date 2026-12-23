@@ -11,9 +11,12 @@ try{
     $tools=array_keys(array_filter(Catalog::all(),fn($tool)=>!isset($tool['parent_id'])));
     $insert=$db->prepare("INSERT INTO service_runs(tenant_id,project_id,user_id,service_id,request_key,input_sha256,analyzer_version,source,state,issues,report_json)
         VALUES (?,?,?,?,?,?,'fixture','USER_IMPORTED','PARTIAL',0,?)");
+    $urlInsert=$db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)');
     $latest=[];
     $db->beginTransaction();
     for($i=0;$i<10000;$i++){
+        $url=sprintf('https://large.example/item-%05d',$i);
+        $urlInsert->execute([$t,$p,$url,hash('sha256',$url,true)]);
         $tool=$tools[$i%count($tools)];
         $insert->execute([$t,$p,$u,$tool,bin2hex(random_bytes(16)),random_bytes(32),json_encode([
             'project_id'=>$p,'service'=>$tool,'source'=>'USER_IMPORTED','status'=>'PARTIAL'
@@ -21,6 +24,13 @@ try{
         $latest[$tool]=(int)$db->lastInsertId();
     }
     $db->commit();
+    $list=fn($page,$query,$order)=>AIVisiory\LocalAnalysis\LocalReportStore::page($db,$t,$u,$p,'urls',$page,$query,'all',$order);
+    $first=$list(1,'','newest');$last=$list(500,'','newest');$filtered=$list(1,'item-09999','oldest');
+    if($first['total']!==10000||$last['pages']!==500||count($last['items'])!==20||
+        $first['items'][0]['url']!=='https://large.example/item-09999'||$last['items'][19]['url']!=='https://large.example/item-00000'
+        ||$filtered['total']!==1||$filtered['items'][0]['url']!==$first['items'][0]['url'])
+        throw new RuntimeException('large URL set pagination');
+    echo "PASS 10000 URLs, first and last of 500 pages, filters and sort\n";
     // Sample from a second connection so the probe never counts its own status-table scans.
     $probe=AIVisiory\Infrastructure\Db::connect();
     $connection=(int)$db->query('SELECT CONNECTION_ID()')->fetchColumn();
@@ -36,5 +46,6 @@ try{
 }finally{
     if($db->inTransaction())$db->rollBack();
     $db->prepare('DELETE FROM service_runs WHERE tenant_id=?')->execute([$t]);
+    $db->prepare('DELETE FROM project_urls WHERE tenant_id=?')->execute([$t]);
     $f->cleanup();
 }

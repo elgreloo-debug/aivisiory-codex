@@ -67,7 +67,8 @@ final class ImpactDashboard {
                         $oldVolume=array_sum(array_column($beforeRows,'impressions'));
                         $newVolume=array_sum(array_column($afterRows,'impressions'));
                         $volume=($newVolume-$oldVolume)*$oldCtr['value'];
-                        $trend['click_components']=['impressions'=>$volume,'ctr'=>$comparison['delta']-$volume];
+                        $trend['click_components']=['impressions'=>$volume,'ctr'=>$comparison['delta']-$volume,
+                            'recoverable_at_previous_ctr'=>round(max(0,($oldCtr['value']-$newCtr['value'])*$newVolume),2)];
                     }
                 }
                 foreach([$beforeRows,$afterRows] as $rows){

@@ -21,6 +21,7 @@ foreach([[[10,100],[3,50],[-5,-2]],[[3,100],[6,200],[3,0]],[[0,0],[6,200],null],
     $store->pairs=[$a,$b];
     $data=$api->report($auth,$query);
     $parts=$data['click_components']??null;
+    if($expected!==null&&$parts['recoverable_at_previous_ctr']!==round(max(0,-$expected[1]),2))throw new RuntimeException('hypothetical CTR gap');
     if($expected===null?$parts!==null:([$parts['impressions'],$parts['ctr']]!=$expected))throw new RuntimeException('click components');
 }
 $input=json_decode(file_get_contents('tests/fixtures/service_inputs_v276.json'),true)['inputs']['ai_mentions'];
