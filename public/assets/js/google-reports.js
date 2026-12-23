@@ -123,6 +123,7 @@
   el('scope').textContent=url||'';
   el('direct-url').value=url||homepage();
   rememberTarget();
+  showEvidence();
   showInsights();
   for(const s of sources) s.refresh();
  };
@@ -212,10 +213,82 @@
   a.download=cfg.host+'-'+filename+'.json';a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),10000);
  }
+ // A transparent projection of GA4 sessionSourceMedium, independent of Google's own channel rules.
+ const percent=new Intl.NumberFormat(cfg.lang,{style:'percent',maximumFractionDigits:2});
+ function share(value,total){
+  if(!Number.isSafeInteger(total)||total<=0)return '—';
+  if(value>0&&value/total<0.0001)return '<'+percent.format(.0001);
+  return percent.format(value/total);
+ }
+ function trafficChannels(parent,rows,denominator) {
+  const labels={
+   search:tr('Organic search','Органический поиск','Органічний пошук'),
+   ai:tr('AI assistants','ИИ-ассистенты','ШІ-асистенти'),
+   paid:tr('Paid traffic','Реклама','Реклама'),
+   social:tr('Social networks','Социальные сети','Соціальні мережі'),
+   referral:tr('Referring sites','Переходы с сайтов','Переходи із сайтів'),
+   email:tr('Email','Почтовые рассылки','Поштові розсилки'),
+   direct:tr('Direct','Прямые заходы','Прямі заходи'),
+   other:tr('Other channels','Другие каналы','Інші канали'),
+   unknown:tr('Unassigned','Не определено','Не визначено')
+  };
+  function channel(label) {
+   const parts=label.toLowerCase().split(' / ');
+   if(parts.length!==2)return 'unknown';
+   const [source,medium]=parts.map(v=>v.trim());
+   if(/^(cpc|ppc|cpm|cpv|cpa|paid([_ -]?(social|search|video|shopping|media))?|display|retargeting|banner)$/.test(medium))return 'paid';
+   if(/^(email|e-mail|newsletter)$/.test(medium))return 'email';
+   if(source==='(direct)'&&['(none)','(not set)'].includes(medium))return 'direct';
+   const domain=source.replace(/^https?:\/\//,'').split('/')[0].replace(/\.$/,'');
+   if(['chatgpt.com','chat.openai.com','perplexity.ai','claude.ai','gemini.google.com','copilot.microsoft.com','grok.com','chat.deepseek.com'].some(s=>within(domain,s))||
+      ['chatgpt','perplexity','claude','gemini','copilot'].includes(source))return 'ai';
+   if(/^(social|social-network|social-media|sm|organic_social)$/.test(medium)||
+      ['facebook.com','instagram.com','linkedin.com','x.com','twitter.com','t.co','tiktok.com','youtube.com','reddit.com','pinterest.com','vk.com'].some(s=>within(domain,s)))return 'social';
+   if(medium==='organic')return 'search';
+   if(!source||['(other)','(not set)','(data not available)'].includes(source))return 'unknown';
+   if(medium==='referral')return 'referral';
+   return !medium||medium.startsWith('(')?'unknown':'other';
+  }
+  const buckets=new Map();
+  for(const [name,value] of rows){
+   const id=channel(name);
+   if(!buckets.has(id))buckets.set(id,{id,total:0,items:[]});
+   const bucket=buckets.get(id);
+   bucket.total+=Number(value);
+   bucket.items.push([name,Number(value)]);
+  }
+  add(parent,'h4',tr('Sessions by channel','Сеансы по каналам','Сеанси за каналами'));
+  add(parent,'small',tr(
+   'Grouped by source and medium in loaded rows. AI counts only identifiable referrals. Open a channel for details. Google’s rules may differ.',
+   'Группировка по источнику и каналу среди загруженных строк. ИИ виден только при известном источнике. Раскройте канал для просмотра сайтов. Правила GA4 могут отличаться.',
+   'Групування за джерелом і каналом серед завантажених рядків. ШІ видно лише за відомим джерелом. Розкрийте канал для перегляду сайтів. Правила GA4 можуть відрізнятися.'));
+  const list=add(parent,'div','','traffic-channels');
+  for(const {id,total,items} of [...buckets.values()].sort((a,b)=>b.total-a.total)){
+   const group=add(list,'details');
+   group.dataset.channel=id;
+   const summary=add(group,'summary',labels[id]);
+   add(summary,'b',metricFormat.format(total)+' · '+share(total,denominator));
+   items.sort((a,b)=>b[1]-a[1]);
+   const sources=add(group,'ol');
+   let shown=0;
+   function more(){
+    for(const [label,count] of items.slice(shown,shown+20)){
+     const item=add(sources,'li');
+     add(item,'strong',label||tr('Unknown','Не определено','Не визначено'));
+     add(item,'span',metricFormat.format(count)+' · '+share(count,denominator)+tr(' of loaded sessions',' загруженных сеансов',' завантажених сеансів'));
+     add(item,'small',share(count,total)+tr(' within channel',' внутри канала',' у каналі'));
+    }
+    shown+=20;
+    next.hidden=shown>=items.length;
+   }
+   const next=button(group,tr('More sources','Ещё источники','Ще джерела'),more);
+   more();
+  }
+ }
  function details(parent,ga,path,base,api,valid,summary,metadata,quality) {
   const groups=ga?{
-   sessionSourceMedium:tr('Source / medium','Источник / канал','Джерело / канал'),
-   sessionDefaultChannelGroup:tr('Channels','Группы каналов','Групи каналів'),
+   sessionSourceMedium:tr('Sources','Источники','Джерела'),
+   sessionDefaultChannelGroup:tr('GA4 channels','Каналы GA4','Канали GA4'),
    sessionCampaignName:tr('Campaigns','Кампании','Кампанії'),
    eventName:tr('Events','События','Події'),city:tr('Cities','Города','Міста'),
    browser:tr('Browsers','Браузеры','Браузери'),operatingSystem:'OS'
@@ -277,15 +350,23 @@
    add(box,'p',text).setAttribute('role','status');
    showQuality(box,state.signals);
    if(rows.length) {
+    const denominator=rows.reduce((sum,row)=>sum+Number(row[1]),0);
     if(shortcuts.has(dimension)){
+     const unit=ga?gaLabels[0]:gscLabels[0];
+     const scope=add(box,'p',tr('Share of loaded rows','Доли по загруженным строкам','Частки за завантаженими рядками')+' · '+unit+' · '+metricFormat.format(denominator),'traffic-base');
+     if(state.more||state.error||state.signals.length||quality.length)
+      add(scope,'small',tr('Partial data. Shares may change.','Данные неполные. Доли могут измениться.','Дані неповні. Частки можуть змінитися.'));
+    }
+    if(ga&&['sessionSourceMedium','entrances'].includes(dimension))trafficChannels(box,rows,denominator);
+    else if(shortcuts.has(dimension)){
      const top=rows.slice().sort((a,b)=>Number(b[1])-Number(a[1])).slice(0,5);
      add(box,'b',tr('Top results in loaded rows','Лидеры среди загруженных строк','Лідери серед завантажених рядків')+' · '+(ga?gaLabels:gscLabels)[0]);
      const list=add(box,'ol','','traffic-ranking');
      for(const [name,count] of top){
       const item=add(list,'li');
-      add(item,'span',name+' · '+metricFormat.format(count));
+      add(item,'span',name+' · '+metricFormat.format(count)+' · '+share(Number(count),denominator));
       const bar=add(item,'progress');
-      bar.max=Math.max(1,Number(top[0][1]));
+      bar.max=Math.max(1,denominator);
       bar.value=Number(count);
       bar.setAttribute('aria-hidden','true');
      }
@@ -294,10 +375,12 @@
     const table=add(tableRegion(box,label),'table');
     const head=add(add(table,'thead'),'tr');
     for(const title of [groups[dimension],...(ga?gaLabels:gscLabels).slice(0,rows[0].length-1)]) add(head,'th',title).scope='col';
+    if(shortcuts.has(dimension))add(head,'th',tr('Share','Доля','Частка')).scope='col';
     const body=add(table,'tbody');
     for(const row of rows.slice(state.start,state.start+20)){
      const line=add(body,'tr');
      row.forEach((value,i)=>add(line,'td',i?metricFormat.format(value):value));
+     if(shortcuts.has(dimension))add(line,'td',share(Number(row[1]),denominator));
     }
    }
    const controls=add(box,'div','','line');
@@ -956,6 +1039,7 @@
    history.replaceState(null,'',endpoint);
    document.dispatchEvent(new CustomEvent('aivisiory:google-project',{detail:cfg.project}));
    showProject();
+   showEvidence();
    for(const s of sources) s.bind();
    for(const apply of pending.values()) apply();
    pending.clear();
@@ -1642,8 +1726,93 @@
    };
   }});
  }
- showProject();source('gsc');source('ga4');merchant();
- const endSession=()=>sources.forEach(s=>s.clear());
+ let evidenceGeneration=0;
+ function showEvidence(){
+  const section=el('traffic-evidence');
+  section.replaceChildren();
+  const generation=++evidenceGeneration;
+  section.hidden=!cfg.project;
+  if(!cfg.project)return;
+  add(section,'h2',tr('DataForSEO · Search and links','DataForSEO · Поиск и ссылки','DataForSEO · Пошук і посилання'));
+  add(section,'strong',url||cfg.host);
+  add(section,'p',tr('ETV estimates monthly search traffic. A backlink does not prove a visit.',
+    'ETV — оценка поискового трафика за месяц. Наличие ссылки не подтверждает переход. Эти данные не входят в доли GA4.',
+    'ETV — оцінка пошукового трафіку за місяць. Наявність посилання не підтверджує перехід. Ці дані не входять до часток GA4.'));
+  const query=tr('Query','Запрос','Запит'),position=tr('Position','Позиция','Позиція');
+  const overview=['URL',tr('Keywords','Ключевые слова','Ключові слова'),'ETV','1','2–3','4–10',tr('Paid equivalent','Стоимость аналогичной рекламы','Вартість аналогічної реклами')];
+  const links=[tr('Source','Источник','Джерело'),tr('Links','Ссылки','Посилання'),tr('Domains','Домены','Домени'),'Rank','Spam %',tr('Broken','Битые','Биті')];
+  const columns={
+   keywords:[query,'URL',position,tr('Volume','Частотность','Частотність'),'ETV','CPC',tr('Difficulty','Сложность','Складність')],
+   serp:[query,'URL',position,tr('Absolute position','Абсолютная позиция','Абсолютна позиція'),'ETV'],
+   pages:overview,overview,domains:links,summary:links,
+   links:[links[0],'URL',tr('Anchor','Анкор','Анкор'),'Rank','Spam %',tr('First seen','Впервые найдена','Вперше знайдено')]
+  };
+  function draw(parent,headers,rows){
+   if(!rows.length){add(parent,'p',tr('No matching rows','Нет строк для выбранного адреса','Немає рядків для вибраної адреси'));return;}
+   const table=add(tableRegion(parent,'DataForSEO · '+(url||cfg.host)),'table');
+   const head=add(add(table,'thead'),'tr'),body=add(table,'tbody');
+   let sort=-1,dir=1,visible=20;
+   const more=button(parent,tr('Show more','Показать ещё','Показати ще'),()=>{visible+=20;render();});
+   headers.forEach((name,i)=>{
+    const th=add(head,'th');th.scope='col';
+    button(th,name,()=>{
+     dir=sort===i?-dir:1;sort=i;
+     for(const cell of head.cells)cell.removeAttribute('aria-sort');
+     th.setAttribute('aria-sort',dir===1?'ascending':'descending');
+     rows.sort((a,b)=>dir*(typeof a[i]==='number'&&typeof b[i]==='number'
+      ?a[i]-b[i]:String(a[i]).localeCompare(String(b[i]),cfg.lang,{numeric:true})));
+     render();
+    });
+   });
+   function render(){
+    body.replaceChildren();
+    for(const row of rows.slice(0,visible)){
+     const line=add(body,'tr');
+     for(const v of row)add(line,'td',typeof v==='number'?metricFormat.format(v):v);
+    }
+    more.hidden=visible>=rows.length;
+   }
+   render();
+  }
+  if(!url&&cfg.searchHistory?.length){
+   add(section,'h3',tr('Saved Google Top 10 · US, desktop','Сохранённый топ-10 Google · США, компьютер','Збережений топ-10 Google · США, комп’ютер'));
+   draw(section,[query,position,'UTC',tr('Related searches','Связанные запросы','Пов’язані запити')],
+    cfg.searchHistory.map(r=>[r.keyword,r.position??'—',r.at,r.related.join(', ')]));
+  }
+  const label=add(section,'label',tr('Local DataForSEO JSON · up to 5 MB','Загрузить JSON DataForSEO · до 5 МБ','Завантажити JSON DataForSEO · до 5 МБ'));
+  const file=add(label,'input');file.type='file';file.accept='.json,application/json';
+  add(section,'small','Ranked Keywords · Relevant Pages · Domain Rank Overview · Google Organic Advanced · Backlinks · Referring Domains · Backlinks Summary');
+  const output=add(section,'div');output.setAttribute('role','status');
+  let revision=0;
+  file.onchange=async()=>{
+   const selected=file.files[0],version=++revision;
+   output.replaceChildren();
+   if(!selected)return;
+   try{
+    if(selected.size>5*1024*1024)throw Error();
+    output.textContent=loading;
+    const text=await selected.text();
+    if(generation!==evidenceGeneration||version!==revision)return;
+    const report=trafficEvidence(JSON.parse(text),cfg.host,url);
+    await check(targetId);
+    if(generation!==evidenceGeneration||version!==revision)return;
+    output.replaceChildren();
+    add(output,'h3',tr('Local import · unverified','Локальный импорт · источник не подтверждён','Локальний імпорт · джерело не підтверджено')+' · '+report.rows.length);
+    add(output,'small',report.market);
+    draw(output,columns[report.kind],report.rows);
+   }catch{
+    if(generation===evidenceGeneration&&version===revision)output.textContent=tr('Check access, target and JSON format. Use one successful task under 5 MB.',
+    'Проверьте доступ, адрес и формат JSON. Нужен один успешный ответ API до 5 МБ. Для сводки по домену выберите весь проект.',
+    'Перевірте доступ, адресу й формат JSON. Потрібна одна успішна відповідь API до 5 МБ. Для домену виберіть весь проєкт.');
+   }
+  };
+ }
+ showEvidence();showProject();source('gsc');source('ga4');merchant();
+ const endSession=()=>{
+  sources.forEach(s=>s.clear());
+  evidenceGeneration++;
+  el('traffic-evidence').replaceChildren();
+ };
  window.addEventListener('pagehide',endSession);
  document.addEventListener('visibilitychange',async()=>{
   if(document.hidden||!cfg.project) return;

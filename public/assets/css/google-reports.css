@@ -157,3 +157,20 @@ h1,#scope{overflow-wrap:anywhere}
 .traffic-ranking{padding:0;list-style:none;display:grid;gap:.7rem}
 .traffic-ranking li{display:grid;gap:.3rem;min-width:0}
 .traffic-ranking progress{accent-color:#5234cf;height:.65rem;width:100%;border:0}
+.traffic-channels{display:grid;gap:.4rem;margin:1rem 0}
+.traffic-channels details{background:#f6f7fc;color:#202442;border-radius:.6rem;border-left:4px solid #687392}
+.traffic-channels [data-channel=ai]{border-color:#793ad6}
+.traffic-channels [data-channel=search]{border-color:#07864f}
+.traffic-channels [data-channel=paid]{border-color:#c17608}
+.traffic-channels [data-channel=social]{border-color:#2672ce}
+.traffic-channels summary{padding:.75rem;min-height:44px;cursor:pointer}
+.traffic-channels summary b{margin-left:auto;font-variant-numeric:tabular-nums}
+.traffic-channels li{padding:.25rem .65rem}
+.traffic-channels li>*, .traffic-base small{display:block}
+.traffic-channels summary{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;justify-content:space-between}
+.traffic-channels summary::before{content:'▸'}
+.traffic-channels details[open] summary::before{content:'▾'}
+#traffic-evidence{min-width:0;overflow-wrap:anywhere}
+#traffic-evidence input{display:block;max-width:100%;margin:.5rem 0}
+#traffic-evidence th[aria-sort=ascending] button::after{content:' ↑'}
+#traffic-evidence th[aria-sort=descending] button::after{content:' ↓'}

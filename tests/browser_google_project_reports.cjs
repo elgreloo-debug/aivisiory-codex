@@ -67,6 +67,11 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
     detailCalls.push(body);
     json={rows:[ga?{dimensionValues:[{value:'google / organic'}],metricValues:metrics.slice(0,body.metrics.length)}:
      {keys:['seo query'],clicks:3,impressions:30,ctr:0.1,position:3}]};
+    if(mode==='channels'&&ga&&body.dimensions[0].name==='sessionSourceMedium'){
+     json.rows=[['google / organic',40],['bing / organic',10],['chatgpt.com / referral',15],['chatgpt.com / cpc',5],
+      ['instagram.com / referral',10],['chatgpt.com.other.test / referral',8],['digest / email',5],
+      ['(direct) / (none)',4],['(not set)',3]].map(([value,count])=>({dimensionValues:[{value}],metricValues:[{value:String(count)},...metrics.slice(1,body.metrics.length)]}));
+    }
     if((ga?body.dimensions[0].name:body.dimensions[0])==='country'){
      json.rows=Array.from({length:21},(_,i)=>ga?
       {...json.rows[0],dimensionValues:[{value:'area-'+i}]}:{...json.rows[0],keys:['area-'+i]});
@@ -169,6 +174,7 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  assert.equal(await p.locator('.sources button:visible').count(),2);
  await p.goto(first);
  await p.locator('.select-url').nth(1).click();
+ assert.match(await p.locator('#google-page').getAttribute('href'),/url_id=\d+#traffic$/);
  await p.locator('#google-page').click();
  await p.locator('#target option').nth(20).waitFor({state:'attached'});
  assert.equal(await p.locator('#scope').textContent(),'https://one.test/item?x=21');
@@ -229,10 +235,10 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  assert.equal(await p.locator('#ga4 dd').count(),10);
  await combinedBrief();
  await p.getByText('seo query',{exact:true}).waitFor();
- await p.getByText('google / organic',{exact:true}).waitFor();
+ await p.getByRole('cell',{name:'google / organic',exact:true}).waitFor();
  const traffic=p.locator('#ga4 .traffic');
  await traffic.locator('.traffic-tabs button[aria-pressed=true]').waitFor();
- assert.match(await traffic.locator('.traffic-ranking').innerText(),/google .*51/);
+ assert.match(await traffic.locator('[data-channel=search] summary').innerText(),/51.*100\s*%/);
  await traffic.getByRole('button',{name:'Входы на страницу'}).click();
  await traffic.locator('tbody tr').first().waitFor();
  const landing=detailCalls.at(-1);
@@ -240,7 +246,17 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  assert.deepEqual(landing.dimensionFilter.andGroup.expressions.map(x=>[x.filter.fieldName,x.filter.stringFilter.value]),
   [['hostName','one.test'],['landingPagePlusQueryString','/item?x=21']]);
  assert.deepEqual(landing.metrics.map(m=>m.name),['sessions','activeUsers']);
- assert.equal(await traffic.locator('tbody td').count(),3);
+ assert.equal(await traffic.locator('tbody td').count(),4);
+ const dfs=p.locator('#traffic-evidence');
+ const exportRows=['https://one.test/item?x=21','https://one.test/item?x=210','https://evil.test/item?x=21'];
+ await dfs.locator('input').setInputFiles({name:'traffic.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({
+  status_code:20000,tasks_error:0,tasks:[{status_code:20000,path:['v3','backlinks','backlinks','live'],
+  result:[{target:'one.test',items:exportRows.map(url_to=>({url_to,url_from:'https://ref.test/guide?x=1',anchor:'Guide'}))}]}]}))});
+ await dfs.locator('tbody tr').first().waitFor();
+ assert.equal(await dfs.locator('tbody tr').count(),1);
+ assert.equal(await dfs.locator('td').first().textContent(),'https://ref.test/guide');
+ await dfs.locator('th button').first().click();
+ assert.equal(await dfs.locator('th').first().getAttribute('aria-sort'),'ascending');
  const range=(Date.parse(calls[0].body.endDate)-Date.parse(calls[0].body.startDate))/86400000;
  assert(range>475&&range<500);
  assert.equal(calls[0].body.endDate,'2026-06-29');
@@ -339,17 +355,28 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  mode='403';await period('gsc',90);await p.getByText(/HTTP 403/).waitFor();
  assert.equal(await p.locator('#ga4 dl').count(),1);
  mode='slow';await Promise.all([p.waitForRequest('**/searchAnalytics/query'),period('gsc',28)]);
- mode='ok';await p.selectOption('#target','0');
+ mode='channels';await p.selectOption('#target','0');
  await p.locator('#gsc dl').waitFor();await p.locator('#ga4 dl').waitFor();
  await p.waitForTimeout(500);
  assert.equal(await p.locator('#gsc dd').first().innerText(),'17');
  assert.equal(calls.findLast(c=>c.ga).body.dimensionFilter.filter.fieldName,'hostName');
  assert.equal(calls.findLast(c=>!c.ga).body.dimensionFilterGroups[0].filters[0].operator,'includingRegex');
  assert.equal(await traffic.getByRole('button',{name:'Входы на страницу'}).count(),0);
+ assert.equal(await dfs.locator('tbody tr').count(),0);
  await traffic.locator('.traffic-tabs button').first().click();
  await traffic.locator('tbody tr').first().waitFor();
  assert.equal(detailCalls.at(-1).dimensionFilter.filter.stringFilter.value,'one.test');
  assert.equal(detailCalls.at(-1).dimensions[0].name,'sessionSourceMedium');
+ const grouped=traffic.locator('.traffic-channels');
+ for(const [id,count] of Object.entries({search:50,ai:15,paid:5,social:10,referral:8,email:5,direct:4,unknown:3})){
+  const text=await grouped.locator('[data-channel='+id+'] summary b').innerText();
+  assert.equal(text.replace(/\s/g,''),count+'·'+count+'%');
+ }
+ await grouped.locator('[data-channel=search] summary').press('Enter');
+ const firstSource=await grouped.locator('[data-channel=search] li').first().innerText();
+ assert.match(firstSource,/google \/ organic[\s\S]*40\s*%[\s\S]*80\s*%/);
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ mode='ok';
  console.log('PASS traffic sources, exact landing URL, domain and page separation');
  await p.click('#next'); await p.getByText(/2 \/ 2/).waitFor();
  await p.selectOption('#target',{index:2});

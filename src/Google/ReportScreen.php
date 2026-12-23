@@ -82,6 +82,12 @@ try {
         $url=ProjectReports::target($db,$tenant,$project,$host,$page);
         $choices=ProjectReports::choices($db,$tenant,$project,$user);
         $config=compact('client','host','project','lang','csrf','page','url','choices');
+        if (!isset($_GET['list']) && !isset($_GET['check']) && getenv('AIVISIORY_SERP_REPORTS')==='1') {
+            require_once __DIR__.'/../Research/GoogleSerp.php';
+            $config['searchHistory']=array_map(static fn($row)=>[
+                'keyword'=>$row['keyword'],'at'=>$row['at'],'position'=>$row['position'],'related'=>$row['related']
+            ],\AIVisiory\Research\GoogleSerp::history($db,$tenant,$user,$project,$host));
+        }
         if (isset($_GET['list'])) {
             if (!is_string($_GET['q']??'')) throw new InvalidArgumentException();
             $rows=ProjectReports::pages($db,$tenant,$project,$host,$number('page',1),$_GET['q']??'');
@@ -138,9 +144,11 @@ $t=WorkspaceText::get($lang);
 <p><?=$e(match($lang){"ru"=>"Выберите проект или страницу выше. В отчёте GA4 откройте источник или кампанию, в Search Console — поисковые запросы.","uk"=>"Виберіть проєкт або сторінку вище. У звіті GA4 відкрийте джерело чи кампанію, у Search Console — пошукові запити.",default=>"Choose a project or page above. Open sources or campaigns in GA4 and queries in Search Console."})?></p>
 <div class="sources"><section class="panel" id="ga4"><h2>Google Analytics 4</h2></section>
 <section class="panel" id="gsc"><h2>Google Search Console</h2></section></div>
+<section class="panel" id="traffic-evidence" hidden></section>
 <section class="panel" id="merchant"><h2>Google Merchant Center</h2></section>
 <section id="google-pages" class="panel"></section>
 <script type="application/json" id="report-config"><?=json_encode($config,JSON_HEX_TAG|JSON_THROW_ON_ERROR)?></script>
+<script src="/aivisiory/assets/js/traffic-evidence.js?v=<?=substr(hash_file('sha256',__DIR__.'/../../public/assets/js/traffic-evidence.js'),0,12)?>"></script>
 <script src="/aivisiory/assets/js/google-reports.js?v=<?=substr(hash_file('sha256',__DIR__.'/../../public/assets/js/google-reports.js'),0,12)?>"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </main></html>

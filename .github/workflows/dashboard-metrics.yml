@@ -55,6 +55,7 @@ jobs:
           for check in method_changed_message report_preparation_races stale_confirmation stale_quote; do
             timeout 100s node "tests/browser_${check}_20261122.cjs"
           done
+          node tests/traffic_evidence.cjs
           timeout 100s node tests/browser_google_project_reports.cjs
           if grep -Eiq "(warning|fatal error|notice|deprecated|parse error):" "$RUNNER_TEMP/dashboard.log"; then
             grep -Eih "(warning|notice|deprecated|fatal error|parse error):" "$RUNNER_TEMP/dashboard.log" |
