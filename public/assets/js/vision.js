@@ -75,8 +75,7 @@ if(bar){
 }
 // Use the server-selected tool, never a pending change to the filter.
 const purpose=q('#report-about .page-purpose, .v-site .report-title .page-purpose');
-if(purpose){
-  const id=q('select[name=research] option[selected]',main)?.value;
+function reportHint(id){
   const tips={
     44: ['Сравните позиции одного запроса по дням. Проверьте, какая страница потеряла место.', 'Порівняйте позиції запиту за днями. Знайдіть сторінку, яка втратила місце.', 'Compare daily ranks for one query and identify the page that lost ground.'],
     45: ['Сравните один запрос в разных регионах и на разных устройствах.', 'Порівняйте один запит у різних регіонах і на різних пристроях.', 'Compare the same query across regions and devices.'],
@@ -128,7 +127,11 @@ if(purpose){
     91: ['Сравните возможную прибыль с затратами и проверьте исходные допущения.', 'Порівняйте можливий прибуток із витратами та перевірте припущення.', 'Compare potential profit against costs and check the assumptions.'],
     92: ['Разделите задачи на три этапа и назначьте дату проверки результата каждого этапа.', 'Поділіть завдання на три етапи й призначте дати перевірки результатів.', 'Split tasks into three phases and set a review date for each.'],
   };
-  if(tips[id])purpose.textContent=t(...tips[id]);
+  return tips[id]?t(...tips[id]):'';
+}
+if(purpose){
+  const hint=reportHint(q('select[name=research] option[selected]',main)?.value);
+  if(hint)purpose.textContent=hint;
 }
 const old=q('.client-rail');
 const rail=old||node('nav','client-rail');
@@ -407,10 +410,30 @@ function trend(values,labels,dates,minimum=0,maximum=null){
   dates.forEach((d,i)=>{if(maximum!==null)text(x(i),154,d);else if(i%Math.ceil(dates.length/8)===0||i===dates.length-1&&dates.length%2===0)text(x(i),154,d.slice(5,10));});
   panel.tabIndex=0;
   panel.append(s);
+  if(!document.body.classList.contains('design-demo')){
+    const picker=node('select','av-query');
+    picker.setAttribute('aria-label',t('Результат по дате','Результат за датою','Result by date'));
+    const readout=node('output','av-output');
+    dates.forEach((date,i)=>picker.add(new Option(date+' · #'+(i+1),i)));
+    const show=i=>{
+      picker.selectedIndex=i;
+      readout.textContent=labels.map((label,k)=>label+' '+values[k][i]).join(' · ');
+      all('circle',s).forEach((el,n)=>el.setAttribute('r',n%dates.length===i?'5.5':'3.4'));
+    };
+    show(dates.length-1);
+    picker.onchange=()=>show(picker.selectedIndex);
+    s.onclick=e=>{
+      const rect=s.getBoundingClientRect();
+      const x=(e.clientX-rect.left)/rect.width*620;
+      show(Math.max(0,Math.min(dates.length-1,Math.round((x-34)*(dates.length-1)/560))));
+    };
+    const line=node('div','av-inspect');
+    line.append(picker,readout);panel.append(line);
+  }
   return panel;
 }
 if(document.body.classList.contains('design-demo')&&typeof window.showCabinetDemo==='function'){
-  window.showCabinetDemo({main,rail,icon,trend,ring,distribution,node,link});
+  window.showCabinetDemo({main,rail,icon,trend,ring,distribution,node,link,reportHint,opportunity});
   return;
 }
 // Present the same server totals visually. Only draw a ring for disjoint groups.
@@ -557,9 +580,361 @@ explain(q('.v-site .signal-stats'),[t('Строки — записи в отчё
 explain(q('.v-site .plan-stats'),[t('Для страниц без проверки нужен первый аудит. Открытые задачи требуют работы, у просроченных уже прошла дата выполнения. Подтверждённые исправления прошли повторную проверку.',
   'Неперевіреним сторінкам потрібен аудит. Відкриті завдання потребують роботи, у прострочених минув термін. Підтверджені виправлення пройшли повторну перевірку.',
   'Unchecked pages need an audit. Open tasks need work. Overdue tasks have passed their due date. Verified fixes passed a recheck.')]);
+// Persistent presentation preferences never include project names, filters or report content.
+function preference(key,initial=true){
+  try{return localStorage.getItem('av.ui.'+key)===null?initial:localStorage.getItem('av.ui.'+key)==='1';}
+  catch{return initial;}
+}
+function choice(box,label,key,apply){
+  const line=node('label'),cb=node('input');
+  cb.type='checkbox';
+  cb.checked=preference(key);
+  line.append(cb,document.createTextNode(label));
+  box.append(line);
+  const update=()=>apply(cb.checked);
+  cb.onchange=()=>{
+    try{localStorage.setItem('av.ui.'+key,cb.checked?'1':'0');}catch{}
+    update();
+  };
+  update();
+}
+function menuOptions(title){
+  const d=node('details','av-options');
+  d.append(node('summary','',title));
+  return d;
+}
+function projectKpis(){
+  const data=JSON.parse(summary.dataset.observations||'{}');
+  const board=node('section','av-kpis');
+  const head=q('.cr-lead');
+  const grade=q('.project-grade');
+  if(!head||!grade)return;
+  const finder=q('#project-search'), picker=q('#active-project');
+  if(finder&&picker&&picker.options.length<=21&&!q('.clear-search',finder)&&location.pathname!==dash+'/projects'){
+    const more=menuOptions(t('Поиск по домену','Пошук за доменом','Search domains'));
+    more.classList.add('av-find');
+    finder.before(more);more.append(finder);
+    const reveal=()=>{if(location.hash==='#project-search')more.open=true;};
+    reveal();window.addEventListener('hashchange',reveal);
+  }
+  board.setAttribute('aria-label',t('Показатели проекта','Показники проєкту','Project performance'));
+  const subtitle=q('.intro p:last-child',head);
+  if(subtitle)subtitle.textContent=t('Сравните последние измерения и выберите, что исправить сегодня.','Порівняйте останні виміри й виберіть, що виправити сьогодні.','Review the latest measurements and choose what to fix today.');
+  const definitions=[
+    [0,'check',t('SEO · HTML','SEO · HTML','SEO · HTML'),'#recent-reports',t('Среднее последних проверок URL','Середнє останніх перевірок URL','Average of latest URL checks')],
+    [105,'star',t('Упоминания в ИИ','Згадки в ШІ','AI mentions'),'&research=74&view=site',t('Доля ответов с упоминанием','Частка відповідей зі згадкою','Share of answers mentioning you')],
+    [109,'trend',t('Визиты','Візити','Visits'),'&research=87&view=site',t('Сумма визитов по URL','Сума візитів за URL','Visits across URLs')],
+    [14,'rank',t('Средняя позиция','Середня позиція','Average rank'),'&research=44&view=site',t('Ближе к 1 — лучше','Ближче до 1 — краще','Closer to 1 is better')],
+    [15,'wallet',t('Заказы','Замовлення','Orders'),'&study=15#import',t('Уникальные транзакции','Унікальні транзакції','Distinct transactions')]
+  ];
+  for(const [kind,key,label,href,help] of definitions){
+    const card=link('',kind?workspace+href:href,'av-kpi');
+    const cap=node('span','av-label',label);
+    cap.prepend(icon(key));
+    const points=Object.entries(data[kind]||{}).filter(([date,v])=>/^\d{4}-\d\d-\d\d$/.test(date)&&Number.isFinite(v));
+    const fmt=v=>v.toLocaleString(lang,{maximumFractionDigits:1});
+    const value=node('b','av-value');
+    const foot=node('small');
+    card.title=help;
+    if(!kind){
+      value.textContent=q('.check-score',grade)?.textContent||'—';
+      foot.textContent=q('small',grade)?.textContent||t('Проверить URL','Перевірити URL','Check URLs');
+      grade.hidden=true;
+    }else if(points.length){
+      const [[date,v]]=points;
+      value.textContent=fmt(v)+(kind===105?'%':'');
+      foot.textContent=t('Импорт','Імпорт','Import')+' · '+date;
+      if(points.length>1){
+        const delta=Math.round((v-points[1][1])*10)/10;
+        const good=kind===14?delta<0:delta>0;
+        const change=node('span',delta?(good?'av-up':'av-down'):'', (delta>0?'↑ ':delta<0?'↓ ':'= ')+fmt(Math.abs(delta))+(kind===105?t(' п.п.',' в.п.',' pp'):''));
+        value.append(change);
+        card.title+=' · '+points[1][0]+' → '+date;
+        const series=points.map(p=>p[1]).reverse();
+        const max=Math.max(...series),min=Math.min(...series);
+        const chart=svg('svg',{viewBox:'0 0 120 24','aria-hidden':'true',class:'av-spark'});
+        chart.append(svg('polyline',{points:series.map((v,i)=>i*120/(series.length-1)+','+(max===min?12:2+20*(kind===14?v-min:max-v)/(max-min))).join(' '),fill:'none',stroke:'currentColor','stroke-width':2}));
+        card.append(chart);
+      }
+    }else{
+      value.textContent='—';
+      foot.textContent=data[kind]?.invalid?t('Проверить импорт','Перевірити імпорт','Review import'):t('Добавить данные →','Додати дані →','Add data →');
+    }
+    card.prepend(cap,value,foot);
+    board.append(card);
+  }
+  head.after(board);
+  const guide=menuOptions(t('Источники и сравнение','Джерела й порівняння','Sources and comparison'));
+  const description=node('div','av-source');
+  for(const [kind,,label,,help] of definitions){
+    const text=node('p');
+    const values=Object.entries(data[kind]||{}).filter(([,n])=>Number.isFinite(n));
+    text.append(node('b','',label+' · '),help);
+    if(values.length)text.append(node('small','',values.map(([d,v])=>d+' · '+v).join('  /  ')));
+    description.append(text);
+  }
+  guide.append(node('p','',t('Для каждого импорта показан последний день. Изменение — к предыдущему дню при том же наборе наблюдений. Прочерк означает отсутствие измерения.','Для кожного імпорту показано останній день. Зміна за добу для тих самих спостережень. Риска означає відсутність виміру.','Each import uses its latest day. Changes compare consecutive days with matching coverage. A dash means no measurement.')),description);
+  board.after(guide);
+  const tabs=node('nav','av-sections');
+  tabs.setAttribute('aria-label',t('Разделы аудита','Розділи аудиту','Audit sections'));
+  for(const [name,target] of [
+    [t('Обзор','Огляд','Overview'),'#av-start'],['SEO',workspace+'#project-audit'],['AI / GEO',workspace+'&research=74&view=site'],
+    [t('Трафик','Трафік','Traffic'),workspace+'&google=1'],[t('Ссылки','Посилання','Backlinks'),workspace+'&research=60&view=site'],
+    [t('Конкуренты','Конкуренти','Competitors'),workspace+'&research=47&view=site'],[t('Страницы','Сторінки','Pages'),'#recent-reports'],
+    [t('План','План','Plan'),base+'seo-action-workspace?lang='+lang+'&project_id='+project+'&plan=1']
+  ])tabs.append(link(name,target));
+  board.id='av-start';
+  const localTab=()=>{
+    for(const a of tabs.children)a.removeAttribute('aria-current');
+    const selected=[...tabs.children].find(a=>a.getAttribute('href')===location.hash);
+    (selected||tabs.firstChild).setAttribute('aria-current','location');
+  };
+  localTab();window.addEventListener('hashchange',localTab);
+  guide.after(tabs);
+  const today=q('.v-today'), pair=q('.v-pair'), scope=q('.v-scope');
+  if(today&&pair&&scope){
+    tabs.after(scope,pair,today);
+    const lists=q('.v-equal');
+    if(lists)today.after(lists);
+    const options=menuOptions(t('Настроить обзор','Налаштувати огляд','Customize overview'));
+    const inputs=node('div','av-choices');
+    options.append(inputs);
+    choice(inputs,t('Графики','Графіки','Charts'),'graphs',v=>{pair.hidden=!v;});
+    choice(inputs,t('Списки страниц','Списки сторінок','Page lists'),'lists',v=>{if(lists)lists.hidden=!v;});
+    const row=node('div','av-options-row');
+    scope.before(row);
+    const selector=node('select','av-history-select');
+    const caption=t('Страницы в выборке','Сторінки у вибірці','Pages in selection');
+    selector.setAttribute('aria-label',caption);
+    selector.add(new Option(caption,''));
+    for(const tr of all('#recent-reports tbody tr')){
+      const a=q('a',tr);
+      if(!a||tr.cells.length<2)continue;
+      selector.add(new Option(tr.cells[0].textContent+' · '+tr.cells[1].textContent,a.href));
+    }
+    const go=link(t('Открыть отчёт','Відкрити звіт','Open report'),'#recent-reports');
+    go.hidden=true;
+    selector.onchange=()=>{go.hidden=!selector.value;go.href=selector.value||'#recent-reports';};
+    row.append(scope,selector,go,options);
+  }
+}
+function reportControls(){
+  const section=q('#recent-reports'),form=section&&q('form',section),table=section&&q('table',section);
+  if(!form||!form.elements.report_from)return;
+  const quick=node('div','av-presets');
+  const fixed=link(t('С проблемами','З проблемами','With issues'),'');
+  const preset=(a,days)=>{
+    const url=new URL(form.action);
+    url.search=new URLSearchParams(new FormData(form)).toString();
+    url.searchParams.delete('report_page');
+    url.searchParams.delete('report_blocks');
+    if(days){
+      const end=new Date();
+      url.searchParams.set('report_to',end.toISOString().slice(0,10));
+      end.setUTCDate(end.getUTCDate()-days+1);
+      url.searchParams.set('report_from',end.toISOString().slice(0,10));
+    }else url.searchParams.set('report_status','issues');
+    a.href=url.href;
+  };
+  for(const n of [7,30,90]){
+    const a=link(n+t(' дней',' днів',' days'),'');
+    preset(a,n);quick.append(a);
+  }
+  preset(fixed,0);
+
+  quick.append(fixed);
+
+  form.before(quick);
+  if(!table||!table.tHead)return;
+  const opts=menuOptions(t('Столбцы','Стовпці','Columns'));
+  const inputs=node('div','av-choices');
+  opts.append(inputs);
+  const headers=[...table.tHead.rows[0].cells];
+  headers.forEach((th,i)=>{
+    if(i===0||i===headers.length-1||headers.length!==8)return;
+    choice(inputs,th.textContent,'history.'+i,v=>{
+      for(const row of table.rows)if(row.cells.length===headers.length)row.cells[i].hidden=!v;
+    });
+  });
+  quick.append(opts);
+  const saved=menuOptions(t('Запомнить фильтры','Запам’ятати фільтри','Save filters'));
+  const controls=node('div','av-choices');
+  saved.append(controls);
+  const key='av.history.'+project;
+  const keep=node('button','secondary',t('Сохранить на вкладке','Зберегти у вкладці','Save in tab'));
+  keep.type='button';
+  const note=node('span','');
+  note.setAttribute('role','status');
+  const restore=()=>{
+    try{
+      const fields=JSON.parse(sessionStorage.getItem(key)||'null');
+      if(!fields)return;
+      const result=new URL(form.action);
+      result.search=new URLSearchParams(new FormData(form)).toString();
+      for(const [name,value] of Object.entries(fields))if(['report_status','report_sort','report_from','report_to'].includes(name))result.searchParams.set(name,value);
+      result.searchParams.delete('report_url');
+      const a=link(t('Применить сохранённые','Застосувати збережені','Apply saved filters'),result.href,'av-restore');
+      q('.av-restore',controls)?.remove();
+      controls.append(a);
+    }catch{}
+  };
+  keep.onclick=()=>{
+    try{
+      const fields={};
+      for(const k of ['report_status','report_sort','report_from','report_to'])fields[k]=form.elements[k].value;
+      sessionStorage.setItem(key,JSON.stringify(fields));
+      restore();
+      note.textContent=t('Сохранено','Збережено','Saved');
+    }catch{note.textContent=t('Хранилище недоступно','Сховище недоступне','Storage unavailable');}
+  };
+  controls.append(node('small','',t('Статус, порядок и даты без URL','Статус, порядок і дати без URL','Status, order and dates only')),keep,note);
+  restore();
+  form.after(saved);
+  // The original GET form owns filtering, sorting, and pagination.
+  for(const [i,sorts] of [[0,['url','url_desc']],[1,['newest','oldest']],[2,['most_issues','fewest_issues']],[4,['score','low_score']]]){
+    const th=headers[i];
+    if(!th||q('a,button',th))continue;
+    const target=new URL(form.action);
+    const params=new URLSearchParams(new FormData(form));
+    const current=params.get('report_sort');
+    const reverse=current===sorts[0];
+    params.set('report_sort',sorts[reverse?1:0]);params.delete('report_page');params.delete('report_blocks');
+    target.search=params.toString();
+    const asc=i===0?reverse:!reverse;
+    if(sorts.includes(current))th.setAttribute('aria-sort',asc?'ascending':'descending');
+    const a=link(th.textContent+' '+(sorts.includes(current)?asc?'↑':'↓':'↕'),target.href);
+    th.replaceChildren(a);
+  }
+}
+if(project&&summary){
+  projectKpis();
+  reportControls();
+}
+
+// A scenario based on customer assumptions is never a measured loss or a charge.
+function opportunity(){
+  const box=menuOptions(t('Оценить возможные потери','Оцінити можливі втрати','Estimate potential losses'));
+  const form=node('div','av-model');
+  const fields=[
+    t('Недополученные визиты','Втрачені візити','Missed visits'),
+    t('Конверсия, %','Конверсія, %','Conversion, %'),
+    t('Маржа с заказа','Маржа з замовлення','Margin per order'),
+    t('Расходы на исправление','Витрати на виправлення','Cost to fix')
+  ].map((title,i)=>{
+    const l=node('label','',title),f=node('input');
+    f.type='number';f.min='0';f.max=i===1?'100':'100000000';f.step=i===0?'1':'0.01';
+    f.inputMode=i===0?'numeric':'decimal';
+    l.append(f);form.append(l);
+    return f;
+  });
+  const note=t('Сценарий по вашим данным за один период в одной валюте. Не доказывает причину падения.','Сценарій за вашими даними за один період в одній валюті. Не доводить причину падіння.','One period and currency, using your assumptions. This does not establish causation.');
+  const result=node('output','',note);
+  form.oninput=()=>{
+    if(fields.some(f=>!f.validity.valid)){
+      result.textContent=t('Введите неотрицательные значения и конверсию до 100%.','Введіть невід’ємні значення та конверсію до 100%.','Use non-negative values and conversion up to 100%.');
+      return;
+    }
+    if(fields.some(f=>f.value==='')){result.textContent=note;return;}
+    const [visits,rate,margin,cost]=fields.map(f=>f.valueAsNumber);
+    const orders=visits*rate/100;
+    const fmt=n=>n.toLocaleString(lang,{maximumFractionDigits:2});
+    result.textContent=t('Оценка заказов','Оцінка замовлень','Estimated orders')+' ≈ '+fmt(orders)+' · '+
+      t('Маржа после расходов','Маржа після витрат','Margin after costs')+' ≈ '+fmt(orders*margin-cost);
+  };
+  box.append(form,result);
+  return box;
+}
+function impactFor(item){
+  const title=q('summary,h4',item)?.textContent.replace(/^P\d\s*·\s*/,'');
+  const config=q('#workspace-config');
+  if(!config)return '';
+  const rules=JSON.parse(config.textContent).diagnostic_rules||{};
+  const code=Object.keys(rules).find(k=>rules[k].title===title)||'';
+  if(/ALT_ATTRIBUTE/.test(code))return t('Без описания человек с экранным диктором может пропустить смысл изображения.','Без опису користувач екранного читача може пропустити зміст зображення.','Screen reader users can miss information conveyed by an image.');
+  if(/TITLE|DESCRIPTION/.test(code))return t('В поиске может быть трудно отличить эту страницу от других результатов.','У пошуку може бути складно відрізнити цю сторінку від інших результатів.','Searchers may have trouble distinguishing this result from others.');
+  if(/HEADING|H1_COUNT|CONTENT/.test(code))return t('Читателю сложнее быстро определить тему и найти нужную часть страницы.','Читачу складніше зрозуміти тему й знайти потрібну частину сторінки.','Readers may struggle to identify the topic or find the right section.');
+  if(/LANGUAGE|HREFLANG/.test(code))return t('Браузер или поисковик может неверно определить язык или регион страницы.','Браузер або пошуковик може неправильно визначити мову чи регіон.','Browsers or search engines may detect the wrong language or region.');
+  if(/ROBOTS|NOINDEX|CANONICAL|SITEMAP/.test(code))return t('Поисковик может пропустить URL или выбрать другую версию. Сначала проверьте, должна ли страница попадать в поиск.','Пошуковик може пропустити URL або обрати іншу версію. Перевірте, чи потрібна сторінка у пошуку.','Search engines may skip the URL or pick another version. Check whether indexing is intended.');
+  if(/VIEWPORT|OVERFLOW|IMAGE|CWV/.test(code))return t('На телефоне содержимое может загружаться медленно или выходить за границы экрана.','На телефоні вміст може завантажуватися повільно або виходити за межі екрана.','On phones the page may load slowly or overflow the viewport.');
+  if(/SCHEMA/.test(code))return t('Поисковик может не распознать данные для расширенного результата.','Пошуковик може не розпізнати дані для розширеного результату.','A search engine may miss data needed for a rich result.');
+  if(/HTTP|REDIRECT|BROKEN_LINK/.test(code))return t('Пользователь или поисковый робот может не попасть на нужную страницу.','Відвідувач або пошуковий робот може не потрапити на потрібну сторінку.','Visitors or crawlers may fail to reach the intended page.');
+  return '';
+}
+function issuePanel(item,address){
+  const modal=node('dialog','av-drawer');
+  modal.setAttribute('aria-labelledby','av-issue-title');
+  const close=node('button','secondary',t('Закрыть ×','Закрити ×','Close ×'));
+  close.type='button';close.onclick=()=>modal.close();
+  const heading=node('h2','',q('summary,h4',item).textContent);
+  heading.id='av-issue-title';
+  modal.append(close,heading);
+  const part=(name,body)=>{
+    modal.append(node('h3','',name),typeof body==='string'?node('p','',body):body);
+  };
+  part(t('Где обнаружено','Де виявлено','Affected page'),address);
+  const evidence=q('pre',item);
+  if(evidence){
+    const details=menuOptions(t('Данные проверки','Дані перевірки','Check evidence'));
+    details.append(node('pre','',evidence.textContent));
+    modal.append(details);
+  }
+  const steps=q('ol',item);
+  const info=all(':scope>p',item).map(p=>p.textContent);
+  part(t('Почему это важно','Чому це важливо','Why this matters'),impactFor(item)||info.find(s=>/^(why|почему|чому)/i.test(s))||info[0]||heading.textContent);
+  const instructions=node('div');
+  if(info[0])instructions.append(node('p','',info[0]));
+  if(steps)instructions.append(steps.cloneNode(true));
+  const draft=all('pre',item)[1];
+  if(draft)instructions.append(node('pre','',draft.textContent));
+  part(t('Как исправить','Як виправити','How to fix'),instructions);
+  part(t('Трафик и прибыль','Трафік і прибуток','Traffic and profit'),t('Одного HTML-аудита недостаточно. Сравните клики в GSC и заказы в GA4 за равные периоды.','Одного HTML-аудиту недостатньо. Порівняйте кліки GSC й замовлення GA4 за однакові періоди.','HTML alone cannot quantify losses. Compare GSC clicks and GA4 purchases over equal periods.'));
+  modal.append(opportunity());
+  part(t('Стоимость','Вартість','Cost'),t('Просмотр отчёта не запускает новую операцию. Цена повторной проверки здесь недоступна.','Перегляд звіту не запускає нову операцію. Ціна повторної перевірки тут недоступна.','Viewing this report starts no new job. A recheck quote is unavailable here.'));
+  const verify=steps?.nextElementSibling;
+  const proof=steps&&info.length>=4?info[info.length-3]:verify?.tagName==='P'?verify.textContent:info.find(s=>/^(verification|how to verify|провер|как проверить|перевір|як перевір)/i.test(s));
+  part(t('Как проверить результат','Як перевірити результат','Verify the fix'),proof||t('Повторите проверку того же URL и сравните найденные проблемы.','Повторіть перевірку тієї самої URL й порівняйте проблеми.','Recheck the same URL and compare issues.'));
+  const original=link(t('К полной рекомендации →','До повної поради →','Full recommendation →'),'#'+item.id);
+  original.onclick=()=>{modal.close();if(item.matches('details'))item.open=true;};
+  if(q('#offline-billing-panel')){
+    const quote=link(t('Проверить стоимость операции →','Перевірити вартість операції →','Check operation price →'),'#offline-billing-panel');
+    quote.onclick=()=>modal.close();
+    modal.append(quote);
+  }
+  modal.append(original);
+  modal.onclose=()=>modal.remove();
+  document.body.append(modal);
+  modal.showModal();
+}
+
+function reportIndex(){
+  const context=q('#research-main #report-about,.v-site .report-title,.study-client .page-purpose');
+  if(!context)return;
+  const targets=[
+    ['report-results','Результаты','Результати','Results'],['results','Результаты','Результати','Results'],
+    ['report-fix','Как исправить','Як виправити','How to fix'],['report-filters','Фильтры','Фільтри','Filters'],
+    ['import-signals','Загрузить данные','Завантажити дані','Import data'],['import','Импорт','Імпорт','Import'],
+    ['versions','История','Історія','History'],['edit-input','Изменить данные','Змінити дані','Edit inputs']
+  ];
+  const nav=node('nav','av-shortcuts');
+  nav.setAttribute('aria-label',t('В отчёте','У звіті','Report sections'));
+  for(const [id,...labels] of targets){
+    const section=document.getElementById(id);
+    if(!section||section.hidden)continue;
+    const a=link(t(...labels),'#'+id);
+    a.onclick=()=>{
+      if(section.tagName==='DETAILS')section.open=true;
+      if(!section.hasAttribute('tabindex'))section.tabIndex=-1;
+      section.focus({preventScroll:true});
+    };
+    nav.append(a);
+  }
+  if(nav.children.length>1&&!q('.v-facts,.quick',main))context.after(nav);
+}
+reportIndex();
 const report=q('#report-content');
 if(report){
   function update(){
+    q('dialog.av-drawer[open]')?.close();
     q('.v-audit')?.remove();
     const raw=all('.counts span',report);
     const url=q('h2+p',report);
@@ -622,7 +997,7 @@ if(report){
     const findings=node('section','v-card');
     findings.append(node('h2','',t('Рекомендации','Рекомендації','Recommendations')));
     const suggestions=all('.recommendation',report);
-    for(const [i,item] of suggestions.slice(0,4).entries()){
+    for(const [i,item] of suggestions.entries()){
       const label=q('summary,h4',item);
       if(!label)continue;
       item.id='v-action-'+i;
@@ -632,7 +1007,11 @@ if(report){
         a.textContent=label.textContent.slice(priority[0].length);
         a.prepend(node('b','v-priority v-p'+priority[1],'P'+priority[1]));
       }else a.prepend(icon('star'));
-      a.onclick=()=>{if(item.tagName==='DETAILS')item.open=true;};
+      a.onclick=e=>{
+        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+        e.preventDefault();
+        issuePanel(item,url.textContent);
+      };
       findings.append(a);
     }
     const dimensions=node('section','v-card');
@@ -673,7 +1052,10 @@ if(report){
     }
     report.before(view);
   }
-  if(q('h2',report)&&q('#seo-menu'))q('#seo-menu').after(report.parentElement);
+  if(q('h2',report)&&q('#seo-menu')){
+    const intro=q('main>h1+.page-purpose');
+    if(intro)intro.after(report.parentElement);
+  }
   update();
   new MutationObserver(update).observe(report,{childList:true});
 }

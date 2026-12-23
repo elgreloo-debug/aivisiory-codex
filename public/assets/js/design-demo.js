@@ -1,5 +1,5 @@
 /* Synthetic sample only. Never merge these values into project records or exports. */
-window.showCabinetDemo=({main,rail,icon,trend,ring,distribution,node,link})=>{
+window.showCabinetDemo=({main,rail,icon,trend,ring,distribution,node,link,reportHint,opportunity})=>{
   const symbol=key=>icon(key).outerHTML;
   const action=(label,href,cls='')=>`<a class="${cls}" href="#${href}">${label}</a>`;
   const card=(title,body,id='')=>`<section class="v-card" ${id?'id="'+id+'"':''}><h2>${title}</h2>${body}</section>`;
@@ -68,6 +68,22 @@ window.showCabinetDemo=({main,rail,icon,trend,ring,distribution,node,link})=>{
     const dist=distribution('Распределение проблем (349 факторов)',['Критичные','Важные','Средние','Выполнено'],[24,56,73,196],['#df2025','#fc7600','#ffc000','#00b35a']);
     dist.querySelector('.v-ring b').append(node('small','','факторов'));
     main.querySelector('.v-pair').append(chart(),dist);
+    const metrics=[
+      ['SEO · HTML',seo+'/100','audit','search'],['Видимость в ИИ',geo+'/100','geo','star'],
+      ['Визиты',(43055-index*540%13000).toLocaleString('ru'),'google','trend'],
+      ['Средняя позиция',(12.4+index%8).toLocaleString('ru'),'44','rank'],
+      ['Заказы',String(1245-index*57%600),'91','wallet']
+    ];
+    const tilesBox=main.querySelector('.tiles');
+    tilesBox.className='av-kpis';
+    tilesBox.innerHTML=metrics.map(([name,value,href,key])=>action(
+      '<span class="av-label">'+symbol(key)+name+'</span><b class="av-value">'+value+'</b><small>Демо · 15 дек</small>',href,'av-kpi')).join('');
+    tilesBox.insertAdjacentHTML('afterend','<nav class="av-sections" aria-label="Разделы проекта">'+
+      [['Обзор','home'],['SEO','audit'],['AI / GEO','geo'],['Трафик','google'],['Ссылки','60'],['Конкуренты','47'],['Страницы','pages'],['План','advice']].map(([label,id])=>action(label,id)).join('')+'</nav>');
+    const daily=node('section','v-card av-daily');
+    daily.innerHTML='<h2>Что исправить сегодня</h2>'+action(esc(tasks.find((_,i)=>!done.includes(i))||'Проверить результат исправлений')+' →','advice','row');
+    daily.append(opportunity());
+    main.querySelector('.v-pair').after(daily);
   }
   function audit(){
     const rows=(names,values)=>names.map((label,i)=>`<div class="bar"><span>${label}</span>${progress(label,values[i])}<b>${values[i]}%</b></div>`).join('');
@@ -199,7 +215,7 @@ window.showCabinetDemo=({main,rail,icon,trend,ring,distribution,node,link})=>{
   }
   function report(){
     const [,about,tip,data]=reports[section];
-    screen(about,`<nav class="v-tabs">${action('Все инструменты','tools')}${action('План проекта','advice')}${action('Страницы','pages')}</nav>`);
+    screen(reportHint(section)||about,`<nav class="v-tabs">${action('Все инструменты','tools')}${action('План проекта','advice')}${action('Страницы','pages')}</nav>`);
     if(!data.length){
       main.insertAdjacentHTML('beforeend',plan());
       if(section!=='92')main.insertAdjacentHTML('beforeend',card('Подсказка по проекту',form('ask','Показать рекомендацию','<label>Тема вопроса<input required name="question" placeholder="Скорость, ссылки или контент"></label>')));
@@ -277,7 +293,10 @@ window.showCabinetDemo=({main,rail,icon,trend,ring,distribution,node,link})=>{
     }else if(section==='pages'){
       intro.innerHTML=notice('info','Как открыть отчёт','Выберите адрес в списке вверху. Если нужной страницы нет, добавьте её по полному адресу или пути, например /catalog.');
     }
-    if(intro.childElementCount)header.after(intro);
+    if(intro.childElementCount){
+      const summary=main.querySelector('.av-daily,.audit-pair');
+      if(summary)summary.after(intro);else header.after(intro);
+    }
     if(pageViews.has(section)||reports[section]||['home','pages','advice','latest','trend'].includes(section)){
       const scope=pageViews.has(section)?'Страница · '+site.host+selected:'Весь проект · '+site.host;
       const context=node('div','ux-scope',scope);
