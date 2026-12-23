@@ -4,6 +4,16 @@
  const c=JSON.parse(configNode.textContent);if(!c.project)return;
  const t=c.text,byId=id=>document.getElementById(id),message=byId('workflow-message');
  const add=(parent,tag,text,className='')=>{const node=document.createElement(tag);node.textContent=String(text);if(className)node.className=className;parent.append(node);return node;};
+ const googleLink=byId('google-page');
+ if(googleLink){
+  const domainLink=byId('google-sources')?.querySelector('a:not(#google-page)');
+  if(domainLink){
+   domainLink.hash='traffic';
+   domainLink.textContent=({ru:'Источники трафика домена',uk:'Джерела трафіку домену'})[c.lang]||'Domain traffic sources';
+  }
+  googleLink.textContent=({ru:'Источники трафика страницы',uk:'Джерела трафіку сторінки'})[c.lang]||'Page traffic sources';
+  googleLink.hash='traffic';
+ }
  const retry=globalThis.AIVPendingRequests?.forWorkspace(c,'page');
  let plan=c.initialPlan||'',previewReady=false,intakeBusy=false;
  const states={urls:{...c.urls,busy:false,sequence:0},reports:{...c.reports,busy:false,sequence:0}};
@@ -69,7 +79,7 @@
  document.addEventListener('click',event=>{
   const p=event.target.closest('button[data-list]');if(p&&['urls','reports'].includes(p.dataset.list)){load(p.dataset.list,Number(p.dataset.page),p.dataset.append==='1');return;}
   const b=event.target.closest('.select-url');if(b){const googlePage=byId('google-page');
-   if(googlePage){googlePage.href=googlePage.dataset.base+'&url_id='+encodeURIComponent(b.dataset.urlId);googlePage.hidden=!b.dataset.url.startsWith('https://'+googlePage.dataset.host+'/');}
+   if(googlePage){googlePage.href=googlePage.dataset.base+'&url_id='+encodeURIComponent(b.dataset.urlId)+'#traffic';googlePage.hidden=!b.dataset.url.startsWith('https://'+googlePage.dataset.host+'/');}
    byId('selected-url-id').value=b.dataset.urlId;byId('selected-url').textContent=b.dataset.url;byId('analyze-save').disabled=false;
    refreshPicker();selectedId.dispatchEvent(new Event('change'));}
  });

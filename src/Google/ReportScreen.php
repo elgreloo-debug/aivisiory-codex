@@ -134,6 +134,8 @@ $t=WorkspaceText::get($lang);
 <form class="line" id="direct"><label><?=$e(match($lang){'ru'=>'URL страницы (пустое поле — главная)','uk'=>'URL сторінки (порожнє поле — головна)',default=>'Page URL (blank for homepage)'})?><input type="url" id="direct-url" maxlength="2048"></label>
 <button><?=$e(match($lang){'ru'=>'Анализировать страницу','uk'=>'Аналізувати сторінку',default=>'Analyze page'})?></button></form>
 <p id="scope" role="status"></p></section>
+<h2 id="traffic"><?=$e(match($lang){"ru"=>"Источники трафика","uk"=>"Джерела трафіку",default=>"Traffic sources"})?></h2>
+<p><?=$e(match($lang){"ru"=>"Выберите проект или страницу выше. В отчёте GA4 откройте источник или кампанию, в Search Console — поисковые запросы.","uk"=>"Виберіть проєкт або сторінку вище. У звіті GA4 відкрийте джерело чи кампанію, у Search Console — пошукові запити.",default=>"Choose a project or page above. Open sources or campaigns in GA4 and queries in Search Console."})?></p>
 <div class="sources"><section class="panel" id="ga4"><h2>Google Analytics 4</h2></section>
 <section class="panel" id="gsc"><h2>Google Search Console</h2></section></div>
 <section class="panel" id="merchant"><h2>Google Merchant Center</h2></section>

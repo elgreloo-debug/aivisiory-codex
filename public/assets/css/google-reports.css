@@ -150,3 +150,10 @@ h1,#scope{overflow-wrap:anywhere}
 .fix-comparison [role=status] p{padding-block:.5rem;margin:0;border-bottom:1px solid #dcdaf0}
 .fix-comparison [role=status] small{display:block;margin-top:.5rem;color:#474563}
 .fix-comparison button{min-height:44px;white-space:normal}
+.sources .traffic{margin-top:1rem;padding-top:1rem;border-top:1px solid #d9dcee}
+.traffic-tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}
+.traffic-tabs button{min-height:44px;white-space:normal;max-width:100%}
+.traffic-tabs button[aria-pressed=true]{background:#5234cf;color:#fff;border-color:#5234cf}
+.traffic-ranking{padding:0;list-style:none;display:grid;gap:.7rem}
+.traffic-ranking li{display:grid;gap:.3rem;min-width:0}
+.traffic-ranking progress{accent-color:#5234cf;height:.65rem;width:100%;border:0}

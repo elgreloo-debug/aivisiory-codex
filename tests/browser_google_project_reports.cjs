@@ -65,7 +65,7 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
     } else json={rows:(['loop-streams','second-stream'].includes(mode)?[]:['one.test','two.test']).map(value=>({dimensionValues:[{value}]}))};
    } else if(body.dimensions?.length===1&&body.dimensions[0]!=='page') {
     detailCalls.push(body);
-    json={rows:[ga?{dimensionValues:[{value:'google / organic'}],metricValues:metrics}:
+    json={rows:[ga?{dimensionValues:[{value:'google / organic'}],metricValues:metrics.slice(0,body.metrics.length)}:
      {keys:['seo query'],clicks:3,impressions:30,ctr:0.1,position:3}]};
     if((ga?body.dimensions[0].name:body.dimensions[0])==='country'){
      json.rows=Array.from({length:21},(_,i)=>ga?
@@ -230,6 +230,17 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  await combinedBrief();
  await p.getByText('seo query',{exact:true}).waitFor();
  await p.getByText('google / organic',{exact:true}).waitFor();
+ const traffic=p.locator('#ga4 .traffic');
+ await traffic.locator('.traffic-tabs button[aria-pressed=true]').waitFor();
+ assert.match(await traffic.locator('.traffic-ranking').innerText(),/google .*51/);
+ await traffic.getByRole('button',{name:'Входы на страницу'}).click();
+ await traffic.locator('tbody tr').first().waitFor();
+ const landing=detailCalls.at(-1);
+ assert.equal(landing.dimensions[0].name,'sessionSourceMedium');
+ assert.deepEqual(landing.dimensionFilter.andGroup.expressions.map(x=>[x.filter.fieldName,x.filter.stringFilter.value]),
+  [['hostName','one.test'],['landingPagePlusQueryString','/item?x=21']]);
+ assert.deepEqual(landing.metrics.map(m=>m.name),['sessions','activeUsers']);
+ assert.equal(await traffic.locator('tbody td').count(),3);
  const range=(Date.parse(calls[0].body.endDate)-Date.parse(calls[0].body.startDate))/86400000;
  assert(range>475&&range<500);
  assert.equal(calls[0].body.endDate,'2026-06-29');
@@ -334,6 +345,12 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  assert.equal(await p.locator('#gsc dd').first().innerText(),'17');
  assert.equal(calls.findLast(c=>c.ga).body.dimensionFilter.filter.fieldName,'hostName');
  assert.equal(calls.findLast(c=>!c.ga).body.dimensionFilterGroups[0].filters[0].operator,'includingRegex');
+ assert.equal(await traffic.getByRole('button',{name:'Входы на страницу'}).count(),0);
+ await traffic.locator('.traffic-tabs button').first().click();
+ await traffic.locator('tbody tr').first().waitFor();
+ assert.equal(detailCalls.at(-1).dimensionFilter.filter.stringFilter.value,'one.test');
+ assert.equal(detailCalls.at(-1).dimensions[0].name,'sessionSourceMedium');
+ console.log('PASS traffic sources, exact landing URL, domain and page separation');
  await p.click('#next'); await p.getByText(/2 \/ 2/).waitFor();
  await p.selectOption('#target',{index:2});
  await p.locator('#gsc dl').waitFor();await p.locator('#ga4 dl').waitFor();

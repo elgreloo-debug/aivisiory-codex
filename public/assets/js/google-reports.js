@@ -220,10 +220,30 @@
    eventName:tr('Events','События','Події'),city:tr('Cities','Города','Міста'),
    browser:tr('Browsers','Браузеры','Браузери'),operatingSystem:'OS'
   }:{query:tr('Search queries','Поисковые запросы','Пошукові запити')};
+  if(ga&&url) groups.entrances=tr('Landing sessions','Входы на страницу','Входи на сторінку');
   groups.date=tr('Days','По дням','За днями');
   groups.country=tr('Countries','Страны','Країни');
   groups[ga?'deviceCategory':'device']=tr('Devices','Устройства','Пристрої');
+  parent=add(parent,'section','','traffic');
+  const title=add(parent,'h3',ga?tr('Traffic sources','Источники трафика','Джерела трафіку'):tr('Google search traffic','Переходы из поиска Google','Переходи з пошуку Google'));
+  title.id=ga?'traffic-ga4':'traffic-gsc';
+  parent.setAttribute('aria-labelledby',title.id);
+  add(parent,'strong',url||cfg.host);
+  add(parent,'p',ga?(url?tr('Session sources for visits that included this page. Choose landing sessions to see where visits started.',
+    'Показаны источники сеансов с этой страницей. Чтобы увидеть, откуда пришли сразу на неё, выберите «Входы на страницу».',
+    'Джерела сеансів із цією сторінкою. Виберіть «Входи на сторінку», щоб побачити, звідки прийшли одразу на неї.'):
+    tr('Session sources across this domain. Direct means GA4 could not identify a source.',
+    'Источники сеансов на домене. Direct означает, что GA4 не определил источник.',
+    'Джерела сеансів на домені. Direct означає, що GA4 не визначив джерело.')):
+    tr('Google hides some queries. Do not add clicks to GA4 sessions.',
+    'Google скрывает часть запросов. Клики и сеансы GA4 нельзя складывать.',
+    'Google приховує частину запитів. Кліки й сеанси GA4 не можна додавати.'));
+  const tabs=add(parent,'div','','traffic-tabs');
   const select=add(parent,'select');
+  const shortcuts=new Map();
+  for(const key of ga?['sessionSourceMedium','sessionDefaultChannelGroup','entrances','sessionCampaignName']:['query']){
+   if(groups[key]) shortcuts.set(key,button(tabs,groups[key],()=>{select.value=key;display();}));
+  }
   select.setAttribute('aria-label',tr('Breakdown','Детализация','Деталізація'));
   select.add(new Option(tr('Breakdown','Детализация','Деталізація'),''));
   for(const [id,title] of Object.entries(groups)) select.add(new Option(title,id));
@@ -243,6 +263,7 @@
   function display() {
    box.replaceChildren();
    const dimension=select.value;
+   for(const [key,b] of shortcuts)b.setAttribute('aria-pressed',String(dimension===key));
    if(!dimension||!valid()) return;
    if(!cache.has(dimension)) {
     const rows=data.groups[dimension]=[];
@@ -256,6 +277,19 @@
    add(box,'p',text).setAttribute('role','status');
    showQuality(box,state.signals);
    if(rows.length) {
+    if(shortcuts.has(dimension)){
+     const top=rows.slice().sort((a,b)=>Number(b[1])-Number(a[1])).slice(0,5);
+     add(box,'b',tr('Top results in loaded rows','Лидеры среди загруженных строк','Лідери серед завантажених рядків')+' · '+(ga?gaLabels:gscLabels)[0]);
+     const list=add(box,'ol','','traffic-ranking');
+     for(const [name,count] of top){
+      const item=add(list,'li');
+      add(item,'span',name+' · '+metricFormat.format(count));
+      const bar=add(item,'progress');
+      bar.max=Math.max(1,Number(top[0][1]));
+      bar.value=Number(count);
+      bar.setAttribute('aria-hidden','true');
+     }
+    }
     const label=(ga?'GA4':'GSC')+' · '+groups[dimension]+' · '+(state.start+1)+'–'+Math.min(state.start+20,rows.length)+' / '+rows.length;
     const table=add(tableRegion(box,label),'table');
     const head=add(add(table,'thead'),'tr');
@@ -281,9 +315,17 @@
    const size=ga?10000:25000;
    state.busy=true;state.error='';display();
    try {
-    const body={...base,...(ga?{dimensions:[{name:dimension}],limit:String(size),offset:String(state.rows.length),
-     orderBys:dimension==='date'?[{dimension:{dimensionName:dimension}}]:[{metric:{metricName:'sessions'},desc:true},{dimension:{dimensionName:dimension}}]}:
+    const field=dimension==='entrances'?'sessionSourceMedium':dimension;
+    const body={...base,...(ga?{dimensions:[{name:field}],limit:String(size),offset:String(state.rows.length),
+     orderBys:dimension==='date'?[{dimension:{dimensionName:dimension}}]:[{metric:{metricName:'sessions'},desc:true},{dimension:{dimensionName:field}}]}:
      {dimensions:[dimension],rowLimit:size,startRow:state.rows.length})};
+    if(dimension==='entrances'){
+     const landing=new URL(data.url);
+     body.dimensionFilter={andGroup:{expressions:[
+      exact('hostName',landing.hostname),exact('landingPagePlusQueryString',landing.pathname+landing.search)
+     ]}};
+     body.metrics=base.metrics.slice(0,2);
+    }
     await check(targetId);if(!valid()) return;
     const result=await api(path,body);
     if(!valid()) return;
@@ -294,7 +336,7 @@
     const values=rows.map(r=>{
      const label=ga?r.dimensionValues?.[0]?.value:r.keys?.[0];
      const metrics=pageMetrics(ga,r);
-     if(label==null||!metrics||metrics.length!==fields.length) throw Error();
+     if(typeof label!=='string'||!metrics||metrics.length!==fields.length) throw Error();
      return [label,...metrics];
     });
     for(const row of values) state.rows.push(row);
@@ -306,7 +348,7 @@
    if(valid()) display();
   }
   select.onchange=display;
-  if(url){select.selectedIndex=1;display();}
+  if(url||location.hash==='#traffic'){select.selectedIndex=1;display();}
  }
  function query(ga,key,days,selected=url) {
   if(selected&&!validPage(selected)) throw Error(mismatch);
