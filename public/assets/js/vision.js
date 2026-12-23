@@ -445,6 +445,46 @@ if(document.body.classList.contains('design-demo')&&typeof window.showCabinetDem
 // Present the same server totals visually. Only draw a ring for disjoint groups.
 // A report may be replaced without reloading the page. Match its own title, never
 // the current form selection, which may already point to a different service.
+// Only the open report's next step belongs in a brief. Keep raw evidence and billing out.
+function addReportBrief(root,heading,card){
+  if(q('.report-brief',card))return;
+  const paragraphs=all(':scope > p',card);
+  const action=paragraphs[0]?.textContent.trim();
+  if(!action)return;
+  const verify=paragraphs[1]?.textContent.trim() || t(
+    'Повторите анализ того же URL с тем же источником и сравните показатели за равные периоды.',
+    'Повторіть аналіз тієї самої URL-адреси з тим самим джерелом і порівняйте показники за рівні періоди.',
+    'Repeat the analysis for the same URL and source. Compare metrics over equal periods.');
+  const title=t('Задание исполнителю','Завдання виконавцю','Task brief');
+  const wrapper=node('details','report-brief');
+  const field=node('textarea');
+  field.rows=7;
+  field.readOnly=true;
+  field.setAttribute('aria-label',title);
+  const lines=[heading.textContent,q(':scope > p',root)?.textContent,
+    q(':scope > strong',card)?.textContent,
+    t('Что сделать','Що зробити','Action')+' — '+action,
+    t('Как проверить','Як перевірити','How to verify')+' — '+verify];
+  field.value=lines.filter(Boolean).map(line=>line.replace(/[\r\n\t]+/g,' ').trim()).join('\n');
+  const copy=node('button','secondary',t('Скопировать задание','Скопіювати завдання','Copy task'));
+  copy.type='button';
+  const message=node('span');
+  message.setAttribute('role','status');
+  copy.addEventListener('click',async()=>{
+    message.textContent='';
+    try{
+      await navigator.clipboard.writeText(field.value);
+      message.textContent=t('Скопировано','Скопійовано','Copied');
+    }catch{
+      if(!field.isConnected||!wrapper.open)return;
+      field.focus();
+      field.select();
+      message.textContent=t('Скопируйте выделенный текст','Скопіюйте виділений текст','Copy the selected text');
+    }
+  });
+  wrapper.append(node('summary','',title),field,copy,message);
+  card.append(wrapper);
+}
 function reviewServiceReport(root){
   const heading=q(':scope > h3',root);
   if(!heading)return;
@@ -485,7 +525,8 @@ function reviewServiceReport(root){
       'Немає числових показників. Перевірте, які дані ви передали для аналізу.',
       'No numeric metrics. Check the data supplied for analysis.')));
   }
-  if(q('.service-next',root))return;
+  const guide=q('.service-next',root);
+  if(guide)return addReportBrief(root,heading,guide);
   const steps={
     keyword_research:t('Выберите группу близких запросов. Сверьте регион и период, затем назначьте группе целевую страницу.',
       'Виберіть групу схожих запитів. Звірте регіон і період, а потім призначте групі цільову сторінку.',
@@ -518,7 +559,10 @@ function reviewServiceReport(root){
     card.append(jump);
   }
   const anchor=q('.service-about',root)||metrics?.previousElementSibling;
-  if(anchor)anchor.before(card);
+  if(anchor){
+    addReportBrief(root,heading,card);
+    anchor.before(card);
+  }
 }
 
 // Let keyboard users scroll expanded evidence without adding stops to short snippets.

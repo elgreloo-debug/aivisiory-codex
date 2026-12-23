@@ -66,3 +66,20 @@ jobs:
           set -eu
           export PATH="/usr/sbin:$PATH"
           python3 -B tests/integration/report_access_cycle.py
+      - name: Check report briefs and authenticated report navigation
+        env:
+          AIVISIORY_ENV: test
+          AIVISIORY_DISPOSABLE_DB: 'YES'
+          AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
+          AIVISIORY_DB_USER: root
+          AIVISIORY_DB_PASSWORD: local_only_test
+        run: |
+          set -eu
+          python3 -m venv "$RUNNER_TEMP/briefs"
+          source "$RUNNER_TEMP/briefs/bin/activate"
+          python3 -m pip install -q playwright==1.56.0
+          export CHROME_BIN="$(command -v google-chrome)"
+          export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
+          php tests/growth_brief.php
+          python3 tests/integration/report_briefs.py
+          php -d session.save_path="$(mktemp -d)" tests/integration/client_services_fixture.php

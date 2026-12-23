@@ -782,3 +782,9 @@ body main details.av-table-options .av-choices>*{grid-area:auto;min-width:0;max-
 body main details.av-table-options .av-choices label{display:flex;align-items:center;gap:.6rem}
 body main details.av-table-options .av-choices input[type=checkbox]{flex:0 0 20px;width:20px;height:20px;min-height:20px;margin:0}
 #service-content pre[tabindex]:focus-visible{outline:3px solid #5431c6;outline-offset:2px}
+.service-next .report-brief{margin-block-start:.6rem;border-block-start:1px solid #d8d4ee}
+.service-next .report-brief summary{cursor:pointer;min-height:44px;padding-block:.75rem;font-weight:600;color:#422987}
+.service-next .report-brief textarea{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:.8rem;font:inherit;font-size:1rem;line-height:1.55;resize:vertical;color:#19203a;background:white;border:1px solid #76718f;border-radius:.5rem}
+.service-next .report-brief button{min-height:44px;max-width:100%;white-space:normal;margin-block:.6rem}
+.service-next .report-brief [role=status]{display:block;overflow-wrap:anywhere}
+.service-next .report-brief :focus-visible{outline:3px solid #5431c6;outline-offset:2px}
