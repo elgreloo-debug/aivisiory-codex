@@ -788,3 +788,10 @@ body main details.av-table-options .av-choices input[type=checkbox]{flex:0 0 20p
 .service-next .report-brief button{min-height:44px;max-width:100%;white-space:normal;margin-block:.6rem}
 .service-next .report-brief [role=status]{display:block;overflow-wrap:anywhere}
 .service-next .report-brief :focus-visible{outline:3px solid #5431c6;outline-offset:2px}
+.saved-trend .trend-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem;align-items:end}
+.saved-trend summary{min-height:44px;cursor:pointer;font-weight:650;padding-block:.6rem}
+.saved-trend :is(input,select,button){display:block;box-sizing:border-box;min-height:44px;width:100%;min-width:0;font:inherit;font-size:1rem}
+.saved-trend table{width:100%;table-layout:fixed}
+.saved-trend :is(td,th){padding:.4rem;text-align:start;overflow-wrap:anywhere}
+.saved-trend :is(small,strong,meter){display:block;width:100%}
+.saved-trend meter{accent-color:#4c35b6}

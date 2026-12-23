@@ -54,3 +54,6 @@ jobs:
           web=$!
           trap 'kill "$web" 2>/dev/null || true' EXIT
           python3 tests/integration/research_history_ui.py
+          php tests/impact_integrity.php
+          php tests/impact_trends_v191.php
+          python3 tests/integration/page_daily_impact.py

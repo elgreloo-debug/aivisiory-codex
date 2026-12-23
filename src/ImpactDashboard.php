@@ -26,7 +26,7 @@ final class ImpactDashboard {
         if (!is_callable($auth['owns_url']??null) || !($auth['owns_url'])($tenant,$project,$url)) throw new \RuntimeException('FORBIDDEN');
         $source=$request['source']??'gsc';$metric=$request['metric']??'clicks';
         $valid=['gsc'=>['clicks','impressions','ctr','average_position'],'ga4'=>['organic_sessions','key_events','revenue']];
-        if (!in_array($metric,$valid[$source]??[],true)) throw new \InvalidArgumentException('Invalid metric');
+        if (!is_string($source) || !in_array($metric,$valid[$source]??[],true)) throw new \InvalidArgumentException('Invalid metric');
         $country=$request['country']??'ALL';$device=$request['device']??'ALL';$searchType=$source==='gsc'?($request['search_type']??'web'):'web';
         $definition=$request['metric_definition']??'default';$version=$request['method_version']??'v1';
         foreach ([$country,$device,$searchType,$definition,$version] as $v) if (!is_string($v)||!preg_match('/^[A-Za-z0-9_-]{1,32}$/D',$v)) throw new \InvalidArgumentException('Invalid dimension');
@@ -56,7 +56,22 @@ final class ImpactDashboard {
         $base=['project_id'=>$project,'url_id'=>$url,'source'=>$source,'device'=>$device,'country'=>$country,'search_type'=>$searchType,'metric_definition'=>$definition,'method_version'=>$version,'days'=>$daysA];
         $comparison=ImpactCalculator::compare($before,$after,$metric,['before'=>$base+['complete'=>$firstComplete],'after'=>$base+['complete'=>$lastComplete]]);
         if($currencyMismatch)$comparison['reason']='Missing or inconsistent currency';
-        return ['currency'=>$currency,'status'=>$comparison['status'],'source'=>strtoupper($source),'metric'=>$metric,'project_id'=>$project,'url_id'=>$url,'before_period'=>[$start,$end],'after_period'=>[$nextStart,$nextEnd],'before'=>$before,'after'=>$after,'comparison'=>$comparison,'note'=>'Observed change, not proof of causation; GSC and GA4 are distinct measurement systems.'];
+        $trend=[];
+        if(($request['daily']??null)==='1'){
+            $trend=['row_count'=>[count($beforeRows),count($afterRows)],
+                'organic_only'=>$source==='ga4' && $metric==='organic_sessions','daily'=>[]];
+            if($comparison['status']==='OBSERVED_CHANGE'){
+                foreach([$beforeRows,$afterRows] as $rows){
+                    $series=[];
+                    foreach($rows as $row){
+                        $point=self::summarizeSafe([$row],$source,$metric,true);
+                        $series[]=['date'=>$row['metric_date'],'value'=>$point['value']];
+                    }
+                    $trend['daily'][]=$series;
+                }
+            }
+        }
+        return $trend+['currency'=>$currency,'status'=>$comparison['status'],'source'=>strtoupper($source),'metric'=>$metric,'project_id'=>$project,'url_id'=>$url,'before_period'=>[$start,$end],'after_period'=>[$nextStart,$nextEnd],'before'=>$before,'after'=>$after,'comparison'=>$comparison,'note'=>'Observed change, not proof of causation; GSC and GA4 are distinct measurement systems.'];
     }
     private static function summarizeSafe(array $rows,string $source,string $metric,bool $complete):array {
         if (!$complete) return ['status'=>'INSUFFICIENT_DATA','value'=>null,'coverage'=>count($rows)];

@@ -1292,4 +1292,101 @@ if(report){
   update();
   new MutationObserver(update).observe(report,{childList:true});
 }
+// Compare adjacent complete windows of saved daily observations for a single URL.
+function savedTrafficTrend(){
+  const anchor=q('#project-progress');
+  if(!anchor||!q('#snapshot'))return;
+  const params=new URLSearchParams(location.search);
+  const project=params.get('project_id'),url=params.get('url_id');
+  if(![project,url].every(id=>/^[1-9]\d{0,17}$/.test(id)))return;
+  const panel=node('details','panel saved-trend');
+  panel.append(node('summary','',t('Динамика трафика страницы','Динаміка трафіку сторінки','Page traffic trends')));
+  const controls=node('div','trend-controls');
+  function field(title,el){
+    const label=node('label','',title);
+    label.append(el);
+    controls.append(label);
+    return el;
+  }
+  const days=field(t('Дней в каждом периоде','Днів у кожному періоді','Days per period'),node('select'));
+  days.id='impact-days';
+  for(const n of [7,14,28,90])days.add(new Option(String(n),String(n)));
+  const metric=field(t('Показатель','Показник','Metric'),node('select'));
+  metric.add(new Option('GSC · '+t('Клики','Кліки','Clicks'),'clicks'));
+  metric.add(new Option('GA4 · '+t('Органические сеансы','Органічні сеанси','Organic sessions'),'organic_sessions'));
+  const end=field(t('Последний день','Останній день','End date'),node('input'));
+  const shifted=(ms,n)=>new Date(ms+n*86400000).toISOString().slice(0,10);
+  end.type='date';end.required=true;end.min='2000-07-01';
+  end.max=shifted(Date.now(),-1);
+  end.value=shifted(Date.now(),-3);
+  const button=node('button','secondary',t('Сравнить периоды','Порівняти періоди','Compare periods'));
+  button.type='button';controls.append(button);
+  const dates=node('p'),status=node('p'),chart=node('div');
+  dates.id='impact-dates';chart.id='impact-charts';status.setAttribute('role','status');
+  const google=link(t('Открыть отчёты Google','Відкрити звіти Google','Open Google reports'),
+    '/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:project,url_id:url,google:'1',lang}));
+  panel.append(controls,dates,status,chart,google);
+  anchor.after(panel);
+  let seq=0,period;
+  function reset(){
+    ++seq;button.disabled=!end.validity.valid;chart.replaceChildren();status.textContent='';dates.textContent='';
+    if(button.disabled){status.textContent=t('Выберите завершённый день','Виберіть завершений день','Choose a completed day');return;}
+    const n=Number(days.value),date=end.valueAsNumber;
+    period={before_start:shifted(date,1-2*n),before_end:shifted(date,-n),after_start:shifted(date,1-n),after_end:end.value};
+    dates.textContent=period.before_start+' — '+period.before_end+' → '+period.after_start+' — '+period.after_end;
+  }
+  controls.addEventListener('input',reset);
+  controls.addEventListener('change',reset);
+  reset();
+  function renderTrend(data){
+    const table=node('table');
+    const head=table.createTHead().insertRow();
+    for(const label of [t('До','До','Before'),t('После','Після','After')]){
+      const th=node('th','',label);th.scope='col';head.append(th);
+    }
+    const body=table.createTBody();
+    const peak=Math.max(1,...data.daily.flat().map(point=>point.value));
+    const number=new Intl.NumberFormat(lang);
+    for(let i=0;i<Number(days.value);i++){
+      const row=body.insertRow();
+      for(const series of data.daily){
+        const point=series[i],cell=row.insertCell();
+        const bar=node('meter');bar.min=0;bar.max=peak;bar.value=point.value;bar.setAttribute('aria-hidden','true');
+        cell.append(node('small','',point.date),node('strong','',number.format(point.value)),bar);
+      }
+    }
+    const view=node('details');
+    view.append(node('summary','',t('По дням','За днями','Daily values')),table);
+    chart.append(view);
+    const change=data.comparison;
+    status.textContent=number.format(change.before)+' → '+number.format(change.after)+' ('+
+      (change.delta>0?'+':'')+number.format(change.delta)+'). '+t('Причина изменения не установлена.','Причину зміни не встановлено.','The cause of the change is unknown.');
+  }
+  button.addEventListener('click',async()=>{
+    if(button.disabled)return;
+    const request=++seq;
+    button.disabled=true;chart.replaceChildren();
+    status.textContent=t('Загрузка…','Завантаження…','Loading…');
+    const source=metric.value==='clicks'?'gsc':'ga4';
+    try{
+      const query=new URLSearchParams({...period,project_id:project,url_id:url,source,metric:metric.value,daily:'1'});
+      const response=await fetch('/aivisiory/api/impact?'+query,{credentials:'same-origin',cache:'no-store'});
+      if(!response.ok)throw Error();
+      const data=await response.json();
+      if(request!==seq)return;
+      if(String(data.url_id)!==url||String(data.project_id)!==project||data.metric!==metric.value||
+        data.source!==source.toUpperCase()||(source==='ga4'&&!data.organic_only))throw Error();
+      if(data.status!=='OBSERVED_CHANGE'){
+        status.textContent=t('Недостаточно полных данных. Дней в базе','Недостатньо повних даних. Днів у базі','Incomplete data. Days on file')+' · '+data.row_count.join(' / ');
+        return;
+      }
+      if(data.daily.length!==2||data.daily.some(series=>series.length!==Number(days.value)||
+        series.some(point=>!Number.isFinite(point.value))))throw Error();
+      renderTrend(data);
+    }catch{
+      if(request===seq)status.textContent=t('Не удалось загрузить данные. Проверьте доступ и повторите.','Не вдалося отримати дані. Перевірте доступ і повторіть.','Could not load data. Check access and retry.');
+    }finally{if(request===seq)button.disabled=false;}
+  });
+}
+savedTrafficTrend();
 })();
