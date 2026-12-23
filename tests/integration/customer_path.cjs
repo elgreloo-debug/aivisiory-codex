@@ -141,12 +141,16 @@ async function journey(browser,lang){
   assert.equal(researchUrl.searchParams.get('view'),'site');
   assert.equal((await research.goto(researchUrl.href)).status(),200);
   assert.equal(await research.locator('#report-results table').count(),0);
-  await research.locator('#report-context a').last().click();
-  assert.equal(new URL(research.url()).searchParams.get('view'),'demo');
+  // Verify the actual sample link. A second navigation here can interrupt WebKit.
+  const [sample]=await Promise.all([
+   research.waitForNavigation({waitUntil:'load'}),
+   research.locator('#report-context a').last().click()
+  ]);
+  const sampleUrl=new URL(research.url());
+  assert.equal(sampleUrl.searchParams.get('view'),'demo');
+  assert.equal(sampleUrl.searchParams.get('project_id'),project);
   researchUrl.searchParams.set('view','demo');
-  const visit=async n=>{
-   researchUrl.searchParams.set('research',String(n));
-   const res=await research.goto(researchUrl.href);
+  const verifyReport=async (n,res)=>{
    assert.equal(res.status(),200,'research '+n);
    assert.equal(await research.locator('#report-filters [name=research] option').count(),49);
    assert.equal(await research.locator('#report-filters [name=research]').inputValue(),String(n));
@@ -155,7 +159,11 @@ async function journey(browser,lang){
    assert.ok((await contextHeader.innerText()).includes('DEMO'));
    assert.ok(await research.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+n);
   };
-  await visit(44);
+  const visit=async n=>{
+   researchUrl.searchParams.set('research',String(n));
+   await verifyReport(n,await research.goto(researchUrl.href));
+  };
+  await verifyReport(44,sample);
   assert.equal(await research.locator('tbody tr').count(),7);
   await research.selectOption('#report-filters [name=research]','46');
   assert(await research.locator('#undo-filters').isVisible());
@@ -197,7 +205,14 @@ async function journey(browser,lang){
   assert.equal(await research.locator('#dialog p').count(),3);
   assert.equal(await research.locator('#dialog a').count(),1);
   if(engine==='chromium'&&lang==='ru'){
-   for(let n=44;n<=92;n++)await visit(n);
+   const purposes=new Set();
+   for(let n=44;n<=92;n++){
+    await visit(n);
+    const purpose=(await research.locator('#report-about .page-purpose').innerText()).trim();
+    assert.ok(purpose.length>0);
+    purposes.add(purpose);
+   }
+   assert.equal(purposes.size,49);
   }
   assert.equal((await customer.request.get(researchUrl.href+'&term=900')).status(),422);
   const focus=new URL(await p.locator('#seo-menu [data-service="indexability"]').getAttribute('href'),base);
