@@ -11,6 +11,11 @@ require_once __DIR__.'/../LocalAnalysis/LocalReportStore.php';
 
 final class ServiceDigest
 {
+    private static function tools():array
+    {
+        return array_filter(Catalog::all(),static fn(array $definition)=>!isset($definition['parent_id']));
+    }
+
     /** One last run per tool, never a site-wide severity estimate. Executor sorts fixes by priority. */
     public static function read(\PDO $db,int $tenant,int $user,int $project):array
     {
@@ -23,13 +28,16 @@ final class ServiceDigest
                 JSON_UNQUOTE(JSON_EXTRACT(r.report_json,'$.project_id')) AS scope_id,
                 JSON_UNQUOTE(JSON_EXTRACT(r.report_json,'$.source')) AS origin,
                 JSON_UNQUOTE(JSON_EXTRACT(r.report_json,'$.status')) AS status
-            FROM (SELECT MAX(id) AS latest FROM service_runs
-                  WHERE tenant_id=? AND project_id=? AND user_id=? GROUP BY service_id) s
-            JOIN service_runs r ON r.id=s.latest
+            FROM JSON_TABLE(?, '$[*]' COLUMNS(tool_id VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin PATH '$')) AS tools
+            JOIN service_runs r ON r.id=(
+                SELECT s.id FROM service_runs s
+                WHERE s.tenant_id=? AND s.project_id=? AND s.user_id=? AND s.service_id=tools.tool_id
+                ORDER BY s.id DESC LIMIT 1
+            )
             LEFT JOIN project_urls u ON u.id=r.url_id AND u.tenant_id=r.tenant_id AND u.project_id=r.project_id
             WHERE r.url_id IS NULL OR u.id IS NOT NULL
             SQL);
-        $q->execute([$tenant,$project,$user]);
+        $q->execute([json_encode(array_keys(self::tools()),JSON_THROW_ON_ERROR),$tenant,$project,$user]);
         $rows=[];
         foreach($q as $row){
             if((string)$row['scope_id']!==(string)$project || $row['tool']!==$row['service_id']
@@ -44,10 +52,9 @@ final class ServiceDigest
         $i=match($lang){'ru'=>0,'uk','ua'=>1,default=>2};
         $t=static fn(...$labels)=>$labels[$i];
         $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
-        $catalog=Catalog::all();
+        $catalog=self::tools();
         $links=[];$next=null;$count=0;
         foreach($catalog as $tool=>$definition){
-            if(isset($definition['parent_id']))continue;
             $title=$e(Catalog::title($tool,$lang,$catalog));
             $row=$rows[$tool]??null;
             $href=Text::link($project,$lang);
@@ -70,10 +77,14 @@ final class ServiceDigest
                     $rank=[$order,-(int)$row['id']];
                     if(!$next||$rank<$next['rank']){
                         $guide=ServiceJourney::guide(['service'=>$tool,'status'=>'PARTIAL','recommendations'=>[$fix]],$lang);
+                        $plan='/aivisiory/seo-action-workspace?'.http_build_query([
+                            'project_id'=>$project,'lang'=>$lang,'plan'=>1,'from_report'=>(int)$row['id']
+                        ]).'#service-step';
                         $next=['rank'=>$rank,'html'=>'<p><strong>'.$label.' · '.$title.'</strong> · '.$e(Text::source($row['source'],$lang))
                             .' · '.$e($row['created_at']).'</p>'.($row['url']?'<p dir="auto">'.$e($row['url']).'</p>':'')
                             .'<p>'.$e($guide['problem']).' <strong>'.$e($guide['action']).'</strong></p><p>'.$e($guide['tip']).'</p>'
-                            .'<a class="button" href="'.$e($href).'">'.$t('Проверить рекомендацию','Перевірити рекомендацію','Review recommendation').'</a>'];
+                            .'<div class="line"><a class="button" href="'.$e($plan).'">'.$t('Открыть задачу в плане','Відкрити завдання в плані','Open task in plan').'</a>'
+                            .'<a href="'.$e($href).'">'.$t('Проверить рекомендацию','Перевірити рекомендацію','Review recommendation').'</a></div>'];
                     }
                 }
                 $label.=' · '.substr($row['created_at'],0,10);
