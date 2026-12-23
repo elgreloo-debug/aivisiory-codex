@@ -17,7 +17,7 @@ trait StudyRevenue {
         self::check($paid===$cents);
         return $parts;
     }
-    private static function precision(string $currency):int {
+    public static function precision(string $currency):int {
         return match($currency){
             'BIF','CLP','DJF','GNF','ISK','JPY','KMF','KRW','PYG','RWF','UGX','VND','VUV','XAF','XOF','XPF'=>0,
             'BHD','IQD','JOD','KWD','LYD','OMR','TND'=>3,

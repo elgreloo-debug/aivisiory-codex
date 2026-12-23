@@ -197,3 +197,41 @@ if(columns&&grid){
         }
     });
 })();
+
+;(() => {
+    const panel = document.getElementById('page-profit');
+    if (!panel || typeof BigInt !== 'function') return;
+    const select = panel.querySelector('select');
+    const inputs = [...panel.querySelectorAll('input')];
+    const output = panel.querySelector('output');
+    function recalculate() {
+        const {digits, amount, unit} = select.selectedOptions[0].dataset;
+        const precision = Number(digits);
+        const minor = value => {
+            const [whole, fraction = ''] = value.split('.');
+            return BigInt(whole + fraction.padEnd(precision, '0'));
+        };
+        let profit = minor(amount);
+        let invalid = false;
+        let missing = false;
+        for (const input of inputs) {
+            const raw = input.value.trim().replace(',', '.');
+            const bad = raw !== '' && (!/^\d+(\.\d+)?$/.test(raw) || (raw.split('.')[1] || '').length > precision);
+            input.setAttribute('aria-invalid', String(bad));
+            if (bad) invalid = true;
+            else if (!raw) missing = true;
+            else profit -= minor(raw);
+        }
+        const unsigned = String(profit < 0 ? -profit : profit).padStart(precision + 1, '0');
+        const formatted = precision ? unsigned.slice(0,-precision) + '.' + unsigned.slice(-precision) : unsigned;
+        output.value = invalid ? output.dataset.error + ' — ' + digits
+            : missing ? output.dataset.empty : (profit < 0 ? '−' : '') + formatted + ' ' + unit;
+    }
+    select.addEventListener('change', () => {
+        for (const input of inputs) input.value = '';
+        recalculate();
+    });
+    inputs.forEach(input => input.addEventListener('input', recalculate));
+    recalculate();
+    panel.hidden = false;
+})();

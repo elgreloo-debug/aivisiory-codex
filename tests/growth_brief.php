@@ -25,3 +25,9 @@ $rows=[['date'=>'2026-01-01','query'=>'before'],['date'=>'2026-01-02','query'=>'
 $html=GrowthBrief::render(10,$rows,[],$tr,'',false,$labels);
 if(str_contains($html,'<script>')||str_contains($html,'before')||!str_contains($html,'&lt;script&gt;'))throw new RuntimeException('Unsafe or stale brief');
 echo "PASS 36 briefs, downside loss, escaped latest row\n";
+require_once __DIR__.'/../src/Research/PageProfit.php';
+$rows=$study->run(15,$study->examples(15))['result'];
+$form=AIVisiory\Research\PageProfit::render($rows,$tr,true);
+if(substr_count($form,'<option')!==1||!str_contains($form,'data-amount="120.00"'))throw new RuntimeException('Duplicate attribution');
+if(Study::precision('JPY')!==0||Study::precision('KWD')!==3)throw new RuntimeException('Currency precision');
+echo "PASS single revenue row across attribution models\n";

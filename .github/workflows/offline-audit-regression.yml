@@ -242,6 +242,7 @@ jobs:
       - name: Create disposable import schema and lifecycle guards
         run: |
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_import_ci < sql/001_foundation.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_import_ci < sql/049_project_archive.sql
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_import_ci < sql/028_service_runs.sql
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_import_ci < sql/048_batch_imports.sql
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_import_ci -e "CREATE TABLE data_lifecycle_mutex(id TINYINT UNSIGNED PRIMARY KEY); INSERT INTO data_lifecycle_mutex VALUES(1); CREATE TABLE data_legal_holds(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,scope VARCHAR(16) NOT NULL,subject_id BIGINT UNSIGNED NOT NULL,tenant_id BIGINT UNSIGNED NULL,released_at DATETIME NULL);"
@@ -304,6 +305,7 @@ jobs:
         run: |
           set -e
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/001_foundation.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/049_project_archive.sql
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/028_service_runs.sql
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/029_offline_analysis_jobs.sql
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/030_offline_analysis_job_results.sql

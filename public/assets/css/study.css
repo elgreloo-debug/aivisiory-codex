@@ -30,3 +30,6 @@ tbody tr:hover{background:#e9f6f8}
 
 #growth-brief textarea {display:block;width:100%;box-sizing:border-box;resize:vertical;line-height:1.55;margin:.75rem 0;font:inherit}
 #growth-brief [role=status] {margin-inline-start:.6rem}
+#page-profit label {display:grid;gap:.35rem;margin-block:.8rem;grid-template-columns:minmax(0,1fr)}
+#page-profit :is(input,select) {box-sizing:border-box;min-width:0;width:100%;min-height:44px}
+#page-profit output {font-weight:650;font-variant-numeric:tabular-nums}
