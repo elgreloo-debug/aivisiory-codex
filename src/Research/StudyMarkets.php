@@ -100,6 +100,9 @@ trait StudyMarkets {
                 $range=max(0,$prediction-max($errors)).' – '.min(100,$prediction+max($errors));
             }
             $out[]=['date'=>$r['date'],'engine'=>$r['engine'],'query'=>$r['query'],'rank'=>$r['rank']?:null,
+                'previousDate'=>$old['date']??null,
+                'ownMovement'=>$old&&$old['rank']&&$r['rank']?$old['rank']-$r['rank']:null,
+                'rankDeficit'=>$r['rank']&&$r['rivalRank']?max(0,$r['rank']-$r['rivalRank']):null,
                 'rival Δ'=>$delta,'alert'=>$delta!==null&&abs($delta)>=$r['threshold'],'previous block'=>$old['block']??null,
                 'previous owned'=>$old['owned']??null,'update'=>$update,'gscClicks'=>$r['engine']==='Google'?$r['gscClicks']:null,
                 'visibility +1d'=>$prediction,'range'=>$range,'MAE'=>$error,'review date'=>gmdate('Y-m-d',strtotime($r['date'].' UTC')+180*86400)]+$r;

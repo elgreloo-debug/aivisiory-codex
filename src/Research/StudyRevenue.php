@@ -72,8 +72,13 @@ trait StudyRevenue {
             self::check($r['lowVisits']<=$r['highVisits']&&$r['margin']<=1&&$r['conversion']<=1&&(!$r['complete']||$r['actual']!==null));
             $digits=self::precision($r['currency']);
             $unit=$r['conversion']*$r['average']*$r['margin'];
+            $threshold=$unit>0?$r['cost']/$unit:null;
+            // Keep an unreachable break-even distinct from zero visits.
+            $breakEven=$r['cost']==0?0:($threshold!==null&&$threshold<PHP_INT_MAX?(int)ceil(round($threshold,10)):null);
             $diff=$r['complete']&&$r['seasonal']>0?round(100*($r['actual']/$r['seasonal']-1),2):null;
             $out[]=['date'=>$r['date'],'currency'=>$r['currency'],'forecast'=>round($unit*$r['visits']-$r['cost'],$digits),
+                'breakEvenVisits'=>$breakEven,
+                'extraVisits'=>$breakEven===null?null:max(0,$breakEven-$r['visits']),
                 'lowProfit'=>round($unit*$r['lowVisits']-$r['cost'],$digits),
                 'highProfit'=>round($unit*$r['highVisits']-$r['cost'],$digits),
                 'low'=>round(max(0,$r['lowVisits']-$r['visits'])*$unit,$digits),'high'=>round(max(0,$r['highVisits']-$r['visits'])*$unit,$digits),

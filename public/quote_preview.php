@@ -25,6 +25,16 @@ try {
   throw $error;
  }
  $quote=DemoQuote::calculate($count,$selected,$cat,$overrides);
+ if(array_key_exists('failed_units',$_POST)){
+  require_once __DIR__.'/../src/Finance/PartialQuote.php';
+  if(!is_array($_POST['failed_units']))throw new InvalidArgumentException('INVALID_FAILED_COUNT');
+  $failed=[];
+  foreach($_POST['failed_units'] as $service=>$raw){
+   if(!is_string($raw)||!preg_match('/^(0|[1-9][0-9]{0,4})$/D',$raw))throw new InvalidArgumentException('INVALID_FAILED_COUNT');
+   $failed[$service]=(int)$raw;
+  }
+  $quote['partial_scenario']=\AIVisiory\Finance\PartialQuote::preview($count,$selected,$cat,$overrides,$failed);
+ }
  echo json_encode(['project_id'=>$project,'quote'=>$quote,'notice'=>'ДЕМО: это предварительный расчёт по условным затратам; оплатить или запустить анализ нельзя.'],JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
 } catch(InvalidArgumentException|DomainException $e){http_response_code(422);echo json_encode(['error'=>$e->getMessage()]);}
 catch(Throwable $e){

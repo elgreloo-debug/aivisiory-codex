@@ -36,6 +36,8 @@ jobs:
         run: |
           set -eu
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
+          php tests/internal_launch.php
+          php tests/integration/service_digest.php
           php tests/traffic_backtest.php
           php tests/study.php
           php tests/study_focus.php
@@ -53,6 +55,7 @@ jobs:
           php -S "127.0.0.1:$PUBLIC_TEST_PORT" -t public scripts/dev_router.php >"$RUNNER_TEMP/history.log" 2>&1 &
           web=$!
           trap 'kill "$web" 2>/dev/null || true' EXIT
+          python3 tests/integration/service_digest_ui.py
           python3 tests/integration/research_history_ui.py
           php tests/impact_integrity.php
           php tests/impact_trends_v191.php

@@ -5,6 +5,16 @@ require_once __DIR__."/SerpPanel.php";
 final class ProjectAudit {
     public static function render(int $project,string $host,string $lang):void {
         $t=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk'=>$uk,default=>$en};
+        require_once __DIR__.'/ServiceDigest.php';
+        try {
+            $identity=\AIVisiory\Security\Security::requireIdentity($_SESSION);
+            // Reuse the workspace connection when dispatched at top level.
+            $connection=($GLOBALS['db']??null) instanceof \PDO ? $GLOBALS['db'] : \AIVisiory\Infrastructure\Db::connect();
+            $reports=ServiceDigest::read($connection,$identity['tenant_id'],$identity['user_id'],$project);
+            echo ServiceDigest::render($reports,$project,$lang);
+        } catch (\RuntimeException) {
+            echo '<p role="alert">',$t('Сводка отчётов недоступна. Обновите страницу.','Зведення звітів недоступне. Оновіть сторінку.','Reports unavailable. Reload this page.'),'</p>';
+        }
         $safe=htmlspecialchars($host,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
         $base='/aivisiory/analysis-workspace?project_id='.$project.'&amp;lang='.$lang;
         require_once __DIR__.'/DecisionLab.php';
