@@ -102,7 +102,7 @@
     "resilience:faults": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/worker-1ea8ad50/faults.json",
+      "evidence": "verification/worker-270ca5c8/faults.json",
       "next_action": "Повторить при изменении профиля или исходников. Рабочий сервер и внешние оповещения проверяются отдельно.",
       "previous_evidence": "verification/local-pack-20261218/review.json",
       "earlier_evidence": "docs/EXECUTION_QUEUE_RU.md; verification/http-before-write-disconnect-2026-11-16/receipt.json; verification/http-precommit-disconnect-2026-11-16/receipt.json; verification/http-commit-ack-loss-2026-11-16/receipt.json"
