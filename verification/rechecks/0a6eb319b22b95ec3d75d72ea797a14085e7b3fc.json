@@ -1,0 +1,2077 @@
+{
+    "target": "0a6eb319b22b95ec3d75d72ea797a14085e7b3fc",
+    "affected": {
+        "factor": 45,
+        "service": 35,
+        "gates": 460
+    },
+    "changed_sources": {
+        ".github/workflows/decline-acceptance.yml": 12,
+        ".github/workflows/decline-recovery.yml": 1,
+        ".github/workflows/offline-audit-regression.yml": 34,
+        "src/Db.php": 58
+    },
+    "objects_by_source": {
+        ".github/workflows/decline-acceptance.yml": [
+            "factor/B26",
+            "factor/E12",
+            "factor/F01",
+            "factor/F02",
+            "factor/F05",
+            "factor/G20",
+            "factor/G21",
+            "factor/I01",
+            "factor/J15",
+            "factor/J18",
+            "factor/P07",
+            "service/decline_detection"
+        ],
+        ".github/workflows/decline-recovery.yml": [
+            "service/decline_detection"
+        ],
+        ".github/workflows/offline-audit-regression.yml": [
+            "factor/B26",
+            "factor/C01",
+            "factor/C02",
+            "factor/C03",
+            "factor/C04",
+            "factor/C05",
+            "factor/C06",
+            "factor/E12",
+            "factor/F01",
+            "factor/F02",
+            "factor/F05",
+            "factor/G20",
+            "factor/G21",
+            "factor/H25",
+            "factor/H27",
+            "factor/H31",
+            "factor/I01",
+            "factor/J15",
+            "factor/J18",
+            "factor/K01",
+            "factor/K02",
+            "factor/K03",
+            "factor/K04",
+            "factor/K05",
+            "factor/K06",
+            "factor/K07",
+            "factor/K08",
+            "factor/O11",
+            "factor/O13",
+            "factor/P01",
+            "factor/P02",
+            "factor/P05",
+            "factor/P07",
+            "service/decline_detection"
+        ],
+        "src/Db.php": [
+            "factor/B26",
+            "factor/E12",
+            "factor/F01",
+            "factor/F02",
+            "factor/F03",
+            "factor/F04",
+            "factor/F05",
+            "factor/F06",
+            "factor/F07",
+            "factor/F08",
+            "factor/F09",
+            "factor/F10",
+            "factor/F11",
+            "factor/F12",
+            "factor/F13",
+            "factor/F14",
+            "factor/F15",
+            "factor/G20",
+            "factor/G21",
+            "factor/I01",
+            "factor/J15",
+            "factor/J18",
+            "factor/P05",
+            "factor/P07",
+            "service/action_plan",
+            "service/ai_mentions",
+            "service/ai_page_analysis",
+            "service/backlinks",
+            "service/broken_links",
+            "service/competitor_analysis",
+            "service/content",
+            "service/content_gaps",
+            "service/conversion_opportunities",
+            "service/ctr_opportunities",
+            "service/fix_verification",
+            "service/ga4",
+            "service/geo_readiness",
+            "service/growth_opportunities",
+            "service/gsc",
+            "service/gsc_queries",
+            "service/history",
+            "service/images",
+            "service/indexability",
+            "service/internal_links",
+            "service/keyword_recommendations",
+            "service/metadata",
+            "service/mobile",
+            "service/monitoring",
+            "service/page_seo",
+            "service/pagespeed",
+            "service/post_fix_impact",
+            "service/rank_tracking",
+            "service/ranking_opportunities",
+            "service/reports",
+            "service/robots_sitemap",
+            "service/schema",
+            "service/search_intent",
+            "service/technical_seo"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex · техническая проверка изменений клиентского кабинета на изолированных данных",
+    "jobs": {
+        "verification/backlink-history-20261218/review.json": {
+            "coverage": {
+                "factor/F04": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F06": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F08": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 51256114440,
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/service-rules.yml": 51256129734,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "Точные множества между снимками. Повторная проверка прежнего объёма на синтетических входах. Профиль backlinks service-rules.",
+                "negative": "Контрольные ограничения — частичное покрытие и повторы. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/backlink-history-20261218/review.json на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "factor/F04": [
+                    "src/Db.php"
+                ],
+                "factor/F06": [
+                    "src/Db.php"
+                ],
+                "factor/F07": [
+                    "src/Db.php"
+                ],
+                "factor/F08": [
+                    "src/Db.php"
+                ]
+            }
+        },
+        "verification/backlink-patterns-20261218/review.json": {
+            "coverage": {
+                "factor/F09": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 51256114440,
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/service-rules.yml": 51256129734,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "Пересечения F09 и F15 до и после исправления. Повторная проверка прежнего объёма на синтетических входах. Профиль backlinks service-rules.",
+                "negative": "Контрольные ограничения — недостаточная выборка и лимит хостов. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/backlink-patterns-20261218/review.json на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "factor/F09": [
+                    "src/Db.php"
+                ],
+                "factor/F15": [
+                    "src/Db.php"
+                ]
+            }
+        },
+        "verification/backlink-topics-20261218/review.json": {
+            "coverage": {
+                "factor/F03": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 51256114440,
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/service-rules.yml": 51256129734,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "Классификация тем F03. Повторная проверка прежнего объёма на синтетических входах. Профиль backlinks service-rules.",
+                "negative": "Контрольные ограничения — пустые и ошибочные наборы. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/backlink-topics-20261218/review.json на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "factor/F03": [
+                    "src/Db.php"
+                ]
+            }
+        },
+        "verification/backlinks-chain-20261218/review.json": {
+            "coverage": {
+                "service/backlinks": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 51256114440,
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/service-rules.yml": 51256129734,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "Повторная оценка и рекомендации по ссылкам. Повторная проверка прежнего объёма на синтетических входах. Профиль backlinks service-rules.",
+                "negative": "Контрольные ограничения — выборочные данные. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/backlinks-chain-20261218/review.json на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "service/backlinks": [
+                    "src/Db.php"
+                ]
+            }
+        },
+        "verification/backlinks-service-20261218/review.json": {
+            "coverage": {
+                "service/backlinks": [
+                    "invalid_empty_boundary",
+                    "persistence_and_access",
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 51256114440,
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/service-rules.yml": 51256129734,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "Запись и повтор результатов по двум источникам. Повторная проверка прежнего объёма на синтетических входах. Профиль backlinks service-rules.",
+                "negative": "Контрольные ограничения — неверная структура и повтор задачи. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/backlinks-service-20261218/review.json на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "service/backlinks": [
+                    "src/Db.php"
+                ]
+            }
+        },
+        "verification/brief-20261218/acceptance.md": {
+            "coverage": {
+                "service/growth_opportunities": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/history": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/indexability": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/post_fix_impact": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/rank_tracking": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/robots_sitemap": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/seven33.yml": 51256129911,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "Структура брифа до и после исправления. Повторная проверка прежнего объёма на синтетических входах. Профиль seven33.",
+                "negative": "Контрольные ограничения — скрытые узлы и неоднозначные списки. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/brief-20261218/acceptance.md на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "service/growth_opportunities": [
+                    "src/Db.php"
+                ],
+                "service/history": [
+                    "src/Db.php"
+                ],
+                "service/indexability": [
+                    "src/Db.php"
+                ],
+                "service/post_fix_impact": [
+                    "src/Db.php"
+                ],
+                "service/rank_tracking": [
+                    "src/Db.php"
+                ],
+                "service/robots_sitemap": [
+                    "src/Db.php"
+                ]
+            }
+        },
+        "verification/decline-contract-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "complete_specification",
+                    "persistence_and_access"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/decline-acceptance.yml": 51256119419,
+                ".github/workflows/decline-pdf.yml": 51256119163,
+                ".github/workflows/decline-recovery.yml": 51256119467,
+                ".github/workflows/decline-source-ui.yml": 51256123615,
+                ".github/workflows/decline-workspace.yml": 51256123868,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "Хранение отчёта и доступ к форме. Повторная проверка прежнего объёма на синтетических входах. Профиль decline-acceptance decline-source-ui decline-pdf decline-workspace decline-recovery.",
+                "negative": "Контрольные ограничения — отзыв прав и чужой проект. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/decline-contract-20261217/review.json на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "service/decline_detection": [
+                    ".github/workflows/decline-acceptance.yml",
+                    ".github/workflows/decline-recovery.yml",
+                    ".github/workflows/offline-audit-regression.yml"
+                ]
+            }
+        },
+        "verification/decline-inputs-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "all_branch_oracles",
+                    "invalid_empty_boundary"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/decline-acceptance.yml": 51256119419,
+                ".github/workflows/decline-pdf.yml": 51256119163,
+                ".github/workflows/decline-recovery.yml": 51256119467,
+                ".github/workflows/decline-source-ui.yml": 51256123615,
+                ".github/workflows/decline-workspace.yml": 51256123868,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "Сравнение вариантов ввода и результатов. Повторная проверка прежнего объёма на синтетических входах. Профиль decline-acceptance decline-source-ui decline-pdf decline-workspace decline-recovery.",
+                "negative": "Контрольные ограничения — ошибки JSON и повторные строки. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/decline-inputs-20261217/review.json на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "service/decline_detection": [
+                    ".github/workflows/decline-acceptance.yml",
+                    ".github/workflows/decline-recovery.yml",
+                    ".github/workflows/offline-audit-regression.yml"
+                ]
+            }
+        },
+        "verification/decline-pdf-20261218/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/decline-acceptance.yml": 51256119419,
+                ".github/workflows/decline-pdf.yml": 51256119163,
+                ".github/workflows/decline-recovery.yml": 51256119467,
+                ".github/workflows/decline-source-ui.yml": 51256123615,
+                ".github/workflows/decline-workspace.yml": 51256123868,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "Порядок текста и точность в локализованном PDF. Повторная проверка прежнего объёма на синтетических входах. Профиль decline-acceptance decline-source-ui decline-pdf decline-workspace decline-recovery.",
+                "negative": "Контрольные ограничения — границы длины и округления. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/decline-pdf-20261218/review.json на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "service/decline_detection": [
+                    ".github/workflows/decline-acceptance.yml",
+                    ".github/workflows/decline-recovery.yml",
+                    ".github/workflows/offline-audit-regression.yml"
+                ]
+            }
+        },
+        "verification/decline-recovery-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/decline-acceptance.yml": 51256119419,
+                ".github/workflows/decline-pdf.yml": 51256119163,
+                ".github/workflows/decline-recovery.yml": 51256119467,
+                ".github/workflows/decline-source-ui.yml": 51256123615,
+                ".github/workflows/decline-workspace.yml": 51256123868,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "Повтор фонового задания и восстановление. Повторная проверка прежнего объёма на синтетических входах. Профиль decline-acceptance decline-source-ui decline-pdf decline-workspace decline-recovery.",
+                "negative": "Контрольные ограничения — конкуренция и ограничения очереди. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/decline-recovery-20261217/review.json на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "service/decline_detection": [
+                    ".github/workflows/decline-acceptance.yml",
+                    ".github/workflows/decline-recovery.yml",
+                    ".github/workflows/offline-audit-regression.yml"
+                ]
+            }
+        },
+        "verification/ga4-20261217/acceptance.md": {
+            "coverage": {
+                "factor/H25": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/H27": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/H31": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/O11": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/O13": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/import-factors.yml": 51256124419,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/service-rules.yml": 51256129734,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "GA4, доля конверсионных сеансов и доход. Повторная проверка прежнего объёма на синтетических входах. Профиль service-rules dashboard-metrics import-factors.",
+                "negative": "Контрольные ограничения — нулевые сеансы и неподходящая группировка. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/ga4-20261217/acceptance.md на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "factor/H25": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/H27": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/H31": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/O11": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/O13": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ]
+            }
+        },
+        "verification/growth-20261217/acceptance.json": {
+            "coverage": {
+                "factor/C01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H25": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H27": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H31": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K07": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/import-factors.yml": 51256124419,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/service-rules.yml": 51256129734,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "HTTP, HTML и импорт показателей скорости по URL. Повторная проверка прежнего объёма на синтетических входах. Профиль service-rules dashboard-metrics import-factors.",
+                "negative": "Контрольные ограничения — неполный снимок и отсутствие замеров. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/growth-20261217/acceptance.json на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "factor/C01": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/C02": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/C03": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/C04": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/C05": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/C06": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/H25": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/H27": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/H31": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/K01": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/K02": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/K03": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/K04": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/K05": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/K06": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/K07": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/K08": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/O11": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/O13": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ]
+            }
+        },
+        "verification/gsc-20261217/acceptance.md": {
+            "coverage": {
+                "factor/K01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K06": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K07": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K08": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/import-factors.yml": 51256124419,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/service-rules.yml": 51256129734,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "GSC K01–K08 на строках выбранного ресурса. Повторная проверка прежнего объёма на синтетических входах. Профиль service-rules dashboard-metrics import-factors.",
+                "negative": "Контрольные ограничения — неполные строки и несовпадающие срезы. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/gsc-20261217/acceptance.md на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "factor/K01": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/K02": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/K03": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/K04": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/K05": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/K06": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/K07": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/K08": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ]
+            }
+        },
+        "verification/p0-20261218/review.json": {
+            "coverage": {
+                "service/backlinks": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/account-lifecycle.yml": 51256114361,
+                ".github/workflows/backup-local.yml": 51256109500,
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/decline-pdf.yml": 51256119163,
+                ".github/workflows/decline-workspace.yml": 51256123868,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/retention-access.yml": 51256129075,
+                ".github/workflows/service-rules.yml": 51256129734,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "Цепочка 301 → 200, цикл и конечный статус. Повторная проверка прежнего объёма на синтетических входах. Профиль decline-pdf decline-workspace service-rules retention-access backup-local account-lifecycle dashboard-metrics.",
+                "negative": "Контрольные ограничения — неполная цепочка и недопустимые переходы. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/p0-20261218/review.json на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "service/backlinks": [
+                    "src/Db.php"
+                ]
+            }
+        },
+        "verification/p05-20261217/acceptance.json": {
+            "coverage": {
+                "factor/B26": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G20": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G21": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/I01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J18": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/decline-acceptance.yml": 51256119419,
+                ".github/workflows/decline-pdf.yml": 51256119163,
+                ".github/workflows/decline-recovery.yml": 51256119467,
+                ".github/workflows/decline-source-ui.yml": 51256123615,
+                ".github/workflows/decline-workspace.yml": 51256123868,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "Изменения по дням и числовым примерам. Повторная проверка прежнего объёма на синтетических входах. Профиль decline-acceptance decline-source-ui decline-pdf decline-workspace decline-recovery.",
+                "negative": "Контрольные ограничения — нулевая база и пропуски дат. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/p05-20261217/acceptance.json на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "factor/B26": [
+                    ".github/workflows/decline-acceptance.yml",
+                    ".github/workflows/offline-audit-regression.yml",
+                    "src/Db.php"
+                ],
+                "factor/E12": [
+                    ".github/workflows/decline-acceptance.yml",
+                    ".github/workflows/offline-audit-regression.yml",
+                    "src/Db.php"
+                ],
+                "factor/F01": [
+                    ".github/workflows/decline-acceptance.yml",
+                    ".github/workflows/offline-audit-regression.yml",
+                    "src/Db.php"
+                ],
+                "factor/F02": [
+                    ".github/workflows/decline-acceptance.yml",
+                    ".github/workflows/offline-audit-regression.yml",
+                    "src/Db.php"
+                ],
+                "factor/F05": [
+                    ".github/workflows/decline-acceptance.yml",
+                    ".github/workflows/offline-audit-regression.yml",
+                    "src/Db.php"
+                ],
+                "factor/G20": [
+                    ".github/workflows/decline-acceptance.yml",
+                    ".github/workflows/offline-audit-regression.yml",
+                    "src/Db.php"
+                ],
+                "factor/G21": [
+                    ".github/workflows/decline-acceptance.yml",
+                    ".github/workflows/offline-audit-regression.yml",
+                    "src/Db.php"
+                ],
+                "factor/I01": [
+                    ".github/workflows/decline-acceptance.yml",
+                    ".github/workflows/offline-audit-regression.yml",
+                    "src/Db.php"
+                ],
+                "factor/J15": [
+                    ".github/workflows/decline-acceptance.yml",
+                    ".github/workflows/offline-audit-regression.yml",
+                    "src/Db.php"
+                ],
+                "factor/J18": [
+                    ".github/workflows/decline-acceptance.yml",
+                    ".github/workflows/offline-audit-regression.yml",
+                    "src/Db.php"
+                ],
+                "factor/P01": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/P02": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/P05": [
+                    ".github/workflows/offline-audit-regression.yml",
+                    "src/Db.php"
+                ],
+                "factor/P07": [
+                    ".github/workflows/decline-acceptance.yml",
+                    ".github/workflows/offline-audit-regression.yml",
+                    "src/Db.php"
+                ]
+            }
+        },
+        "verification/pagespeed-20261217/acceptance.md": {
+            "coverage": {
+                "factor/C01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C06": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/import-factors.yml": 51256124419,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/service-rules.yml": 51256129734,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "HTTP, HTML и импорт показателей скорости по URL. Повторная проверка прежнего объёма на синтетических входах. Профиль service-rules dashboard-metrics import-factors.",
+                "negative": "Контрольные ограничения — неполный снимок и отсутствие замеров. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/pagespeed-20261217/acceptance.md на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "factor/C01": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/C02": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/C03": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/C04": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/C05": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ],
+                "factor/C06": [
+                    ".github/workflows/offline-audit-regression.yml"
+                ]
+            }
+        },
+        "verification/publications-20261218/review.json": {
+            "coverage": {
+                "factor/F10": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F11": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F13": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F14": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 51256114440,
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/service-rules.yml": 51256129734,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "Пересчёт публикаций F10–F14. Повторная проверка прежнего объёма на синтетических входах. Профиль backlinks service-rules.",
+                "negative": "Контрольные ограничения — неполная выборка и ошибки полей. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/publications-20261218/review.json на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "factor/F10": [
+                    "src/Db.php"
+                ],
+                "factor/F11": [
+                    "src/Db.php"
+                ],
+                "factor/F12": [
+                    "src/Db.php"
+                ],
+                "factor/F13": [
+                    "src/Db.php"
+                ],
+                "factor/F14": [
+                    "src/Db.php"
+                ]
+            }
+        },
+        "verification/resilience-20261218/review.json": {
+            "coverage": {
+                "service/action_plan": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/ai_mentions": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/ai_page_analysis": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/broken_links": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/competitor_analysis": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/content": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/content_gaps": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/conversion_opportunities": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/ctr_opportunities": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/fix_verification": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/ga4": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/geo_readiness": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/growth_opportunities": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/gsc": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/gsc_queries": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/history": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/images": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/indexability": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/internal_links": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/keyword_recommendations": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/metadata": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/mobile": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/monitoring": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/page_seo": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/pagespeed": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/post_fix_impact": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/rank_tracking": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/ranking_opportunities": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/reports": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/robots_sitemap": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/schema": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/search_intent": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ],
+                "service/technical_seo": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 51256114766,
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/queue-alerts.yml": 51256128707,
+                ".github/workflows/services32.yml": 51256109382,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "Завершение и повтор задачи в очереди. Повторная проверка прежнего объёма на синтетических входах. Профиль services32 queue-alerts customer-recovery.",
+                "negative": "Контрольные ограничения — превышение лимита, отмена и отзыв прав. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/resilience-20261218/review.json на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "service/action_plan": [
+                    "src/Db.php"
+                ],
+                "service/ai_mentions": [
+                    "src/Db.php"
+                ],
+                "service/ai_page_analysis": [
+                    "src/Db.php"
+                ],
+                "service/broken_links": [
+                    "src/Db.php"
+                ],
+                "service/competitor_analysis": [
+                    "src/Db.php"
+                ],
+                "service/content": [
+                    "src/Db.php"
+                ],
+                "service/content_gaps": [
+                    "src/Db.php"
+                ],
+                "service/conversion_opportunities": [
+                    "src/Db.php"
+                ],
+                "service/ctr_opportunities": [
+                    "src/Db.php"
+                ],
+                "service/fix_verification": [
+                    "src/Db.php"
+                ],
+                "service/ga4": [
+                    "src/Db.php"
+                ],
+                "service/geo_readiness": [
+                    "src/Db.php"
+                ],
+                "service/growth_opportunities": [
+                    "src/Db.php"
+                ],
+                "service/gsc": [
+                    "src/Db.php"
+                ],
+                "service/gsc_queries": [
+                    "src/Db.php"
+                ],
+                "service/history": [
+                    "src/Db.php"
+                ],
+                "service/images": [
+                    "src/Db.php"
+                ],
+                "service/indexability": [
+                    "src/Db.php"
+                ],
+                "service/internal_links": [
+                    "src/Db.php"
+                ],
+                "service/keyword_recommendations": [
+                    "src/Db.php"
+                ],
+                "service/metadata": [
+                    "src/Db.php"
+                ],
+                "service/mobile": [
+                    "src/Db.php"
+                ],
+                "service/monitoring": [
+                    "src/Db.php"
+                ],
+                "service/page_seo": [
+                    "src/Db.php"
+                ],
+                "service/pagespeed": [
+                    "src/Db.php"
+                ],
+                "service/post_fix_impact": [
+                    "src/Db.php"
+                ],
+                "service/rank_tracking": [
+                    "src/Db.php"
+                ],
+                "service/ranking_opportunities": [
+                    "src/Db.php"
+                ],
+                "service/reports": [
+                    "src/Db.php"
+                ],
+                "service/robots_sitemap": [
+                    "src/Db.php"
+                ],
+                "service/schema": [
+                    "src/Db.php"
+                ],
+                "service/search_intent": [
+                    "src/Db.php"
+                ],
+                "service/technical_seo": [
+                    "src/Db.php"
+                ]
+            }
+        },
+        "verification/rules-20261218/review.json": {
+            "coverage": {
+                "service/action_plan": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/ai_mentions": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/ai_page_analysis": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/broken_links": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/competitor_analysis": [
+                    "complete_specification",
+                    "recommendation_chain"
+                ],
+                "service/content": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/content_gaps": [
+                    "complete_specification",
+                    "recommendation_chain"
+                ],
+                "service/conversion_opportunities": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/ctr_opportunities": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/fix_verification": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/ga4": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/geo_readiness": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/growth_opportunities": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/gsc": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/gsc_queries": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/history": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/images": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/indexability": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/internal_links": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/keyword_recommendations": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/metadata": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/mobile": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/monitoring": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/page_seo": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/pagespeed": [
+                    "complete_specification",
+                    "recommendation_chain"
+                ],
+                "service/post_fix_impact": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/rank_tracking": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/ranking_opportunities": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/reports": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/robots_sitemap": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/schema": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/search_intent": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ],
+                "service/technical_seo": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/service-rules.yml": 51256129734,
+                ".github/workflows/services32.yml": 51256109382,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "Расчёты, ветвления и подбор рекомендаций. Повторная проверка прежнего объёма на синтетических входах. Профиль services32 service-rules.",
+                "negative": "Контрольные ограничения — пограничные случаи и недопустимые входы. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/rules-20261218/review.json на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "service/action_plan": [
+                    "src/Db.php"
+                ],
+                "service/ai_mentions": [
+                    "src/Db.php"
+                ],
+                "service/ai_page_analysis": [
+                    "src/Db.php"
+                ],
+                "service/broken_links": [
+                    "src/Db.php"
+                ],
+                "service/competitor_analysis": [
+                    "src/Db.php"
+                ],
+                "service/content": [
+                    "src/Db.php"
+                ],
+                "service/content_gaps": [
+                    "src/Db.php"
+                ],
+                "service/conversion_opportunities": [
+                    "src/Db.php"
+                ],
+                "service/ctr_opportunities": [
+                    "src/Db.php"
+                ],
+                "service/fix_verification": [
+                    "src/Db.php"
+                ],
+                "service/ga4": [
+                    "src/Db.php"
+                ],
+                "service/geo_readiness": [
+                    "src/Db.php"
+                ],
+                "service/growth_opportunities": [
+                    "src/Db.php"
+                ],
+                "service/gsc": [
+                    "src/Db.php"
+                ],
+                "service/gsc_queries": [
+                    "src/Db.php"
+                ],
+                "service/history": [
+                    "src/Db.php"
+                ],
+                "service/images": [
+                    "src/Db.php"
+                ],
+                "service/indexability": [
+                    "src/Db.php"
+                ],
+                "service/internal_links": [
+                    "src/Db.php"
+                ],
+                "service/keyword_recommendations": [
+                    "src/Db.php"
+                ],
+                "service/metadata": [
+                    "src/Db.php"
+                ],
+                "service/mobile": [
+                    "src/Db.php"
+                ],
+                "service/monitoring": [
+                    "src/Db.php"
+                ],
+                "service/page_seo": [
+                    "src/Db.php"
+                ],
+                "service/pagespeed": [
+                    "src/Db.php"
+                ],
+                "service/post_fix_impact": [
+                    "src/Db.php"
+                ],
+                "service/rank_tracking": [
+                    "src/Db.php"
+                ],
+                "service/ranking_opportunities": [
+                    "src/Db.php"
+                ],
+                "service/reports": [
+                    "src/Db.php"
+                ],
+                "service/robots_sitemap": [
+                    "src/Db.php"
+                ],
+                "service/schema": [
+                    "src/Db.php"
+                ],
+                "service/search_intent": [
+                    "src/Db.php"
+                ],
+                "service/technical_seo": [
+                    "src/Db.php"
+                ]
+            }
+        },
+        "verification/services32-20261218/review.json": {
+            "coverage": {
+                "service/action_plan": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/ai_mentions": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/ai_page_analysis": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/broken_links": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/competitor_analysis": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary",
+                    "all_branch_oracles"
+                ],
+                "service/content": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/content_gaps": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary",
+                    "all_branch_oracles"
+                ],
+                "service/conversion_opportunities": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/ctr_opportunities": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/fix_verification": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/ga4": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/geo_readiness": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/growth_opportunities": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/gsc": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/gsc_queries": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/history": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/images": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/indexability": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/internal_links": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/keyword_recommendations": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/metadata": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/mobile": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/monitoring": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/page_seo": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/pagespeed": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary",
+                    "all_branch_oracles"
+                ],
+                "service/post_fix_impact": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/rank_tracking": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/ranking_opportunities": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/reports": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/robots_sitemap": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/schema": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/search_intent": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ],
+                "service/technical_seo": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-recovery.yml": 51256114766,
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/services32.yml": 51256109382,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "Сохранение результата и получение отчёта. Повторная проверка прежнего объёма на синтетических входах. Профиль services32 customer-recovery.",
+                "negative": "Контрольные ограничения — отозванные права и ошибки входа. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/services32-20261218/review.json на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "service/action_plan": [
+                    "src/Db.php"
+                ],
+                "service/ai_mentions": [
+                    "src/Db.php"
+                ],
+                "service/ai_page_analysis": [
+                    "src/Db.php"
+                ],
+                "service/broken_links": [
+                    "src/Db.php"
+                ],
+                "service/competitor_analysis": [
+                    "src/Db.php"
+                ],
+                "service/content": [
+                    "src/Db.php"
+                ],
+                "service/content_gaps": [
+                    "src/Db.php"
+                ],
+                "service/conversion_opportunities": [
+                    "src/Db.php"
+                ],
+                "service/ctr_opportunities": [
+                    "src/Db.php"
+                ],
+                "service/fix_verification": [
+                    "src/Db.php"
+                ],
+                "service/ga4": [
+                    "src/Db.php"
+                ],
+                "service/geo_readiness": [
+                    "src/Db.php"
+                ],
+                "service/growth_opportunities": [
+                    "src/Db.php"
+                ],
+                "service/gsc": [
+                    "src/Db.php"
+                ],
+                "service/gsc_queries": [
+                    "src/Db.php"
+                ],
+                "service/history": [
+                    "src/Db.php"
+                ],
+                "service/images": [
+                    "src/Db.php"
+                ],
+                "service/indexability": [
+                    "src/Db.php"
+                ],
+                "service/internal_links": [
+                    "src/Db.php"
+                ],
+                "service/keyword_recommendations": [
+                    "src/Db.php"
+                ],
+                "service/metadata": [
+                    "src/Db.php"
+                ],
+                "service/mobile": [
+                    "src/Db.php"
+                ],
+                "service/monitoring": [
+                    "src/Db.php"
+                ],
+                "service/page_seo": [
+                    "src/Db.php"
+                ],
+                "service/pagespeed": [
+                    "src/Db.php"
+                ],
+                "service/post_fix_impact": [
+                    "src/Db.php"
+                ],
+                "service/rank_tracking": [
+                    "src/Db.php"
+                ],
+                "service/ranking_opportunities": [
+                    "src/Db.php"
+                ],
+                "service/reports": [
+                    "src/Db.php"
+                ],
+                "service/robots_sitemap": [
+                    "src/Db.php"
+                ],
+                "service/schema": [
+                    "src/Db.php"
+                ],
+                "service/search_intent": [
+                    "src/Db.php"
+                ],
+                "service/technical_seo": [
+                    "src/Db.php"
+                ]
+            }
+        },
+        "verification/tri-20261218/acceptance.md": {
+            "coverage": {
+                "service/action_plan": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/ai_mentions": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/ai_page_analysis": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/broken_links": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/competitor_analysis": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/content": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/content_gaps": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/conversion_opportunities": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/ctr_opportunities": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/fix_verification": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/ga4": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/geo_readiness": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/gsc": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/gsc_queries": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/images": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/internal_links": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/keyword_recommendations": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/metadata": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/mobile": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/monitoring": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/page_seo": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/pagespeed": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/ranking_opportunities": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/reports": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/schema": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/search_intent": [
+                    "visual_pdf_and_reading_order"
+                ],
+                "service/technical_seo": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/dashboard-metrics.yml": 51256118764,
+                ".github/workflows/mobile-webkit.yml": 51256109400,
+                ".github/workflows/offline-audit-regression.yml": 51256109485,
+                ".github/workflows/pdf-visual.yml": 51256124733,
+                ".github/workflows/wallet-recovery.yml": 51256114266
+            },
+            "results": {
+                "positive": "Экспорт локализованных отчётов, исходные макеты сохранены. Повторная проверка прежнего объёма на синтетических входах. Профиль pdf-visual.",
+                "negative": "Контрольные ограничения — границы страниц и длинные строки. Проверки пустых входов и недействительных источников в tests/service_outcomes.php.",
+                "integration": "Для verification/tri-20261218/acceptance.md на 0a6eb319 проверены соединения MySQL в UTC и схемы с архивированием и месячным лимитом. Изолированные проверки на синтетических данных — 153 комбинации режимов, 35 сервисов на трёх языках, 349 проверок отсутствующих данных. У 1 745 некорректных наблюдений получен ожидаемый отказ. Профили CI указаны в runs. Внешнее подключение и ручная приёмка в результат не входят."
+            },
+            "sources": {
+                "service/action_plan": [
+                    "src/Db.php"
+                ],
+                "service/ai_mentions": [
+                    "src/Db.php"
+                ],
+                "service/ai_page_analysis": [
+                    "src/Db.php"
+                ],
+                "service/broken_links": [
+                    "src/Db.php"
+                ],
+                "service/competitor_analysis": [
+                    "src/Db.php"
+                ],
+                "service/content": [
+                    "src/Db.php"
+                ],
+                "service/content_gaps": [
+                    "src/Db.php"
+                ],
+                "service/conversion_opportunities": [
+                    "src/Db.php"
+                ],
+                "service/ctr_opportunities": [
+                    "src/Db.php"
+                ],
+                "service/fix_verification": [
+                    "src/Db.php"
+                ],
+                "service/ga4": [
+                    "src/Db.php"
+                ],
+                "service/geo_readiness": [
+                    "src/Db.php"
+                ],
+                "service/gsc": [
+                    "src/Db.php"
+                ],
+                "service/gsc_queries": [
+                    "src/Db.php"
+                ],
+                "service/images": [
+                    "src/Db.php"
+                ],
+                "service/internal_links": [
+                    "src/Db.php"
+                ],
+                "service/keyword_recommendations": [
+                    "src/Db.php"
+                ],
+                "service/metadata": [
+                    "src/Db.php"
+                ],
+                "service/mobile": [
+                    "src/Db.php"
+                ],
+                "service/monitoring": [
+                    "src/Db.php"
+                ],
+                "service/page_seo": [
+                    "src/Db.php"
+                ],
+                "service/pagespeed": [
+                    "src/Db.php"
+                ],
+                "service/ranking_opportunities": [
+                    "src/Db.php"
+                ],
+                "service/reports": [
+                    "src/Db.php"
+                ],
+                "service/schema": [
+                    "src/Db.php"
+                ],
+                "service/search_intent": [
+                    "src/Db.php"
+                ],
+                "service/technical_seo": [
+                    "src/Db.php"
+                ]
+            }
+        }
+    }
+}

@@ -7,6 +7,7 @@ require_once __DIR__.'/GoogleSerp.php';
 require_once __DIR__.'/ResearchImport.php';
 
 require_once __DIR__.'/Study.php';
+require_once __DIR__.'/DecisionLab.php';
 final class History {
     private const SCOPE='tenant_id=? AND user_id=? AND project_id=? AND hostname=?';
     public function __construct(private \PDO $db,private int $tenant,private int $user,private int $project,private string $host){}
@@ -121,6 +122,23 @@ final class History {
         return $versions;
     }
 
+    public function saveDecision(int $type,array $rows):int {
+        if(getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES')throw new \RuntimeException('FORBIDDEN');
+        $analysis=DecisionLab::run($type,$this->host,$rows,'en');
+        // MySQL JSON may reorder keys. Replaying the same input must reuse its saved version.
+        foreach($rows as &$row)ksort($row,SORT_STRING);
+        unset($row);
+        $payload=['label'=>$analysis['date'],'rows'=>$rows,'algorithm'=>1];
+        return $this->transaction(fn()=>$this->write($type,$payload,hash('sha256',serialize($payload))));
+    }
+    public function decisions(int $type,int $version,int $before):array {
+        if(!isset(DecisionLab::NAMES[$type]))throw new \InvalidArgumentException();
+        return $this->transaction(function()use($type,$version,$before){
+            $versions=$this->query("SELECT id,created_at,JSON_UNQUOTE(payload->'$.label') label,JSON_LENGTH(payload,'$.rows') size
+                FROM research_history WHERE ".self::SCOPE.' AND kind=? AND (?=0 OR id<?) ORDER BY id DESC LIMIT 11',[$type,$before,$before])->fetchAll(\PDO::FETCH_ASSOC);
+            return [$versions,$version?$this->read($version,$type):null];
+        });
+    }
     public function saveStudy(int $type,string $label,array $rows,int $append=0):int {
         $study=new Study($this->host);
         $label=ResearchImport::text($label,100);

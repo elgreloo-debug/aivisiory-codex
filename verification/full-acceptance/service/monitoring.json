@@ -1,13 +1,14 @@
 {
     "object": "service/monitoring",
-    "sha": "5ff88a4a538994a7f1adb8173302f3db35744502",
+    "sha": "0a6eb319b22b95ec3d75d72ea797a14085e7b3fc",
     "reviewer": "Codex · техническая проверка изменений клиентского кабинета на изолированных данных",
     "ci": {
-        "sha": "5ff88a4a538994a7f1adb8173302f3db35744502",
+        "sha": "0a6eb319b22b95ec3d75d72ea797a14085e7b3fc",
         "status": "PASS",
-        "evidence": "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json"
+        "evidence": "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json"
     },
     "sources": {
+        "src/Db.php": "4cc4f1e27eede2ab99a1acb6b66da5dc5b9de733f19a42da52ac60f867d0f228",
         "public/assets/js/service-workbench.js": "d670459f8995df449b32f018e1229f1f4728f7a6d6bcb471f54949fdd5abdd9a",
         "tests/integration/service_matrix32.php": "357ba38586d06e34afe04699f8875abec09e4aed117e362c19578e1903ffaff3",
         "src/ServiceWorkbench/Store.php": "59789f85f2a6c35358c700d2a4b4b5b5a1cec5e292ffd71500acbc257c253f1f",
@@ -24,7 +25,6 @@
         "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
         "scripts/probe_mysql_connection.php": "abae52a3870b36f972c3d43bc637e6ae68621a07fbcd6030634abec328d1ffb4",
         "scripts/run_claimed_job.php": "40db6324758c6390064a7fce3bbff046506513ec78d9d84fad333f38c8b6bddc",
-        "src/Db.php": "d4906ec42f10cf1e404ac0449fdc89e720bcdbf92bad7425d6cbd405214e84b0",
         "src/Finance/OfflineJobPostRun.php": "33f7fb80dd44a11492670d517c9c4d6bc1e9cece43bd5b76d57c24c74b669397",
         "src/Security.php": "6796cfb1d24f05f6bd34e036902d75b6a4f3c0a4f6968a7cd6fb8080fadc87b5",
         "src/ServiceWorkbench/Analyses.php": "68ebd9390a31d5b055f652e426dc489a3c5e36053ea7f0552a1feea828b8bf08",
@@ -124,47 +124,48 @@
         "verification/rechecks/45f1ab5c6bd8d845fdb37e24ab79849ea88995a7.json": "8fc0f2469ae268c1420bcb3da9cb66564e02f4ccf918992040e7f30c24421835",
         "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json": "f2b8b82a8141908c81d3804a93fc2545d87a9602a4eebd2cb64f3c765de84ac9",
         "verification/rechecks/ac2aaf8ced0b0e49847f09a124a7913fadd538ae.json": "f944dc3ecd410878fc1ad0ef2df17cbb8a08169dfd6bdaa455c36c2bdad6a67d",
-        "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json": "817b05fde3bd61f4d264a269c6a2700d8532184191df591103d80f5cf5c6876e"
+        "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json": "817b05fde3bd61f4d264a269c6a2700d8532184191df591103d80f5cf5c6876e",
+        "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json": "9a8762615dfca9fe5eb0e6a67b6edc3077c8d31564c9a9b90eed72159327dddc"
     },
     "gates": {
         "persistence_and_access": {
             "status": "PASS",
-            "evidence": "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json",
+            "evidence": "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json",
             "recheck_group": "verification/services32-20261218/review.json"
         },
         "invalid_empty_boundary": {
             "status": "PASS",
-            "evidence": "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json",
+            "evidence": "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json",
             "recheck_group": "verification/services32-20261218/review.json"
         },
         "row_size_time_limits": {
             "status": "PASS",
-            "evidence": "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json",
+            "evidence": "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json",
             "recheck_group": "verification/resilience-20261218/review.json"
         },
         "repeat_cancel_retry": {
             "status": "PASS",
-            "evidence": "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json",
+            "evidence": "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json",
             "recheck_group": "verification/resilience-20261218/review.json"
         },
         "complete_specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json",
+            "evidence": "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json",
             "recheck_group": "verification/rules-20261218/review.json"
         },
         "all_branch_oracles": {
             "status": "PASS",
-            "evidence": "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json",
+            "evidence": "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json",
             "recheck_group": "verification/rules-20261218/review.json"
         },
         "recommendation_chain": {
             "status": "PASS",
-            "evidence": "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json",
+            "evidence": "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json",
             "recheck_group": "verification/rules-20261218/review.json"
         },
         "visual_pdf_and_reading_order": {
             "status": "PASS",
-            "evidence": "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json",
+            "evidence": "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json",
             "recheck_group": "verification/tri-20261218/acceptance.md"
         }
     }

@@ -1,13 +1,14 @@
 {
     "object": "factor/F04",
-    "sha": "2f0a99239225620b3fd2e38d6e4fef11448bc3cf",
+    "sha": "0a6eb319b22b95ec3d75d72ea797a14085e7b3fc",
     "reviewer": "Codex · техническая проверка изменений клиентского кабинета на изолированных данных",
     "ci": {
-        "sha": "2f0a99239225620b3fd2e38d6e4fef11448bc3cf",
+        "sha": "0a6eb319b22b95ec3d75d72ea797a14085e7b3fc",
         "status": "PASS",
-        "evidence": "verification/rechecks/2f0a99239225620b3fd2e38d6e4fef11448bc3cf.json"
+        "evidence": "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json"
     },
     "sources": {
+        "src/Db.php": "4cc4f1e27eede2ab99a1acb6b66da5dc5b9de733f19a42da52ac60f867d0f228",
         "public/analysis_workspace.php": "de8e8ef7b62add274bfda9f959bd5c0313b30cfdcfc62a5a506249b893cc57ca",
         "public/assets/js/service-workbench.js": "d670459f8995df449b32f018e1229f1f4728f7a6d6bcb471f54949fdd5abdd9a",
         "public/api/local_reports.php": "c9f9721e44540a218f17d6c53da338f21f1cea5ab03b0cb178110d12830fb705",
@@ -28,7 +29,6 @@
         "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
         "src/Audit/DiagnosticReport.php": "5bb569e2683cd94b19e7599faee4e0d9dbfb6b47d8dd0aa4777e0298c8e0c7f4",
         "src/Crawl/UrlReference.php": "5ffa1eb5968077529cc24cdf096d1c4bce5c670e82aa103f91a53417ccbc1700",
-        "src/Db.php": "d4906ec42f10cf1e404ac0449fdc89e720bcdbf92bad7425d6cbd405214e84b0",
         "src/Json.php": "41ad785873b82b7f5ec44164cf0bc83d452c6ed1d8967c6419d9094d11bbf8d9",
         "src/Security.php": "6796cfb1d24f05f6bd34e036902d75b6a4f3c0a4f6968a7cd6fb8080fadc87b5",
         "src/Seo/DatasetFactorEvidence.php": "b561be25b48fb956ad89eb13415a41a4791bab368d0aec55c7d5fd5f46f30595",
@@ -145,27 +145,28 @@
         "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json": "f2b8b82a8141908c81d3804a93fc2545d87a9602a4eebd2cb64f3c765de84ac9",
         "verification/rechecks/ac2aaf8ced0b0e49847f09a124a7913fadd538ae.json": "f944dc3ecd410878fc1ad0ef2df17cbb8a08169dfd6bdaa455c36c2bdad6a67d",
         "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json": "817b05fde3bd61f4d264a269c6a2700d8532184191df591103d80f5cf5c6876e",
-        "verification/rechecks/2f0a99239225620b3fd2e38d6e4fef11448bc3cf.json": "71345afa38ea0e3a7289aa5e851d9f9068691a8a53262cda187ed6f60dca3ee1"
+        "verification/rechecks/2f0a99239225620b3fd2e38d6e4fef11448bc3cf.json": "71345afa38ea0e3a7289aa5e851d9f9068691a8a53262cda187ed6f60dca3ee1",
+        "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json": "9a8762615dfca9fe5eb0e6a67b6edc3077c8d31564c9a9b90eed72159327dddc"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2f0a99239225620b3fd2e38d6e4fef11448bc3cf.json",
+            "evidence": "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json",
             "recheck_group": "verification/backlink-history-20261218/review.json"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2f0a99239225620b3fd2e38d6e4fef11448bc3cf.json",
+            "evidence": "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json",
             "recheck_group": "verification/backlink-history-20261218/review.json"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2f0a99239225620b3fd2e38d6e4fef11448bc3cf.json",
+            "evidence": "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json",
             "recheck_group": "verification/backlink-history-20261218/review.json"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2f0a99239225620b3fd2e38d6e4fef11448bc3cf.json",
+            "evidence": "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json",
             "recheck_group": "verification/backlink-history-20261218/review.json"
         }
     }

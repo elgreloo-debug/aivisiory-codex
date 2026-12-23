@@ -77,6 +77,7 @@ jobs:
             php tests/research_scope.php
             php tests/study.php
             php tests/growth_brief.php
+            php tests/decision_lab.php
             php tests/site_metrics.php
             php tests/research_discovery.php
             php tests/customer_requirements.php
@@ -139,6 +140,7 @@ jobs:
             timeout 240s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/page_history_ui.py
             export AXE_SCRIPT="$RUNNER_TEMP/ui/node_modules/axe-core/axe.min.js"
             timeout 120s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/site_tools.py
+            timeout 120s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/decision_lab_ui.py
             timeout 240s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/research_history_ui.py
             timeout 300s "$RUNNER_TEMP/csv-check/bin/python" -B tests/integration/research_csv.py
           fi

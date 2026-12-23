@@ -79,6 +79,33 @@ foreach ($general as $id=>[, $score]) {
             'src/Platform/OperationsReadModel.php','public/platform-admin/operations.php','tests/integration/wallet_report_balance.php',
             'tests/integration/platform_admin_http_v486.py','tests/integration/wallet_reconciliation_mysql_v143.php'] as $file)
             if (!isset($proof['sources'][$file])) throw new RuntimeException("Missing financial evidence $file");
+        // A wallet change needs its own revision-bound access and recovery runs.
+        // Keep the original release proof and its archive plans independently verifiable.
+        if (isset($entry['wallet_review'])) {
+            $walletPath=$entry['wallet_review'];
+            if(!preg_match('~^verification/operator-review-([a-f0-9]{8})/wallet\.json$~D',$walletPath,$walletParts))
+                throw new RuntimeException('Invalid wallet supplement');
+            $wallet=json_decode(file_get_contents("$root/$walletPath"),true,32,JSON_THROW_ON_ERROR);
+            if(!hash_equals($wallet['base_sha256'],hash_file('sha256',"$root/$path"))
+                || !preg_match('/^[a-f0-9]{40}$/D',$wallet['revision']) || substr($wallet['revision'],0,8)!==$walletParts[1]
+                || array_column($wallet['ci'],'name')!==['Customer path from registration to report recovery','Isolated wallet recovery']
+                || array_column($wallet['archives'],'rows')!==[205,100000]
+                || $wallet['archives'][0]['checks']<867 || $wallet['archives'][1]['checks']<1148
+                || array_column($wallet['roles'],'status')!==array_fill(0,78,'PASS')
+                || count(array_unique(array_column($wallet['roles'],'test')))!==78 || count($wallet['checks'])<7)
+                throw new RuntimeException('Incomplete wallet supplement');
+            foreach($wallet['ci'] as $run)
+                if($run['headSha']!==$wallet['revision']||$run['status']!=='completed'||$run['conclusion']!=='success'
+                    ||$run['url']!=='https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/'.$run['databaseId'])
+                    throw new RuntimeException('Invalid wallet run');
+            foreach (['src/Finance/WalletReadRepository.php','src/Finance/WalletReservationRepository.php',
+                'src/Finance/SpendingLimit.php','src/Finance/ConfirmedJobReservation.php','src/Finance/CommercialReport.php',
+                'sql/069_wallet_month_limit.sql','tests/integration/operation_budget.php','src/Db.php'] as $file) {
+                if(!isset($wallet['sources'][$file])||!hash_equals($wallet['sources'][$file],hash_file('sha256',"$root/$file")))
+                    throw new RuntimeException("Stale wallet supplement $file");
+                $proof['sources'][$file]=$wallet['sources'][$file];
+            }
+        }
         foreach ($proof['sources'] as $file=>$digest)
             if (!preg_match('~^(?:src|public/platform-admin|tests|sql)/[a-zA-Z0-9_/-]+\.(?:php|py|sql)$~D',$file)
                 || !hash_equals($digest,hash_file('sha256',"$root/$file"))) throw new RuntimeException("Stale financial review $file");

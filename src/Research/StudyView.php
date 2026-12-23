@@ -7,6 +7,7 @@ require_once __DIR__.'/ReportOverview.php';
 require_once __DIR__.'/GrowthBrief.php';
 require_once __DIR__.'/PageProfit.php';
 $type=$integer('study');
+if(isset(\AIVisiory\Research\DecisionLab::NAMES[$type])){require __DIR__.'/DecisionView.php';return;}
 if(isset($_GET["signal"])){require __DIR__."/SignalForm.php";exit;}
 $version=isset($_GET['version'])?$integer('version'):0;
 $before=isset($_GET['before'])?$integer('before'):0;
@@ -132,7 +133,7 @@ echo \AIVisiory\Navigation\ClientRail::html('study',$lang,$project,$active['host
 <main><?=$bar?>
 <form method="get"><input type="hidden" name="project_id" value="<?=$project?>"><input type="hidden" name="lang" value="<?=$lang?>">
 <label><?=$tr('Раздел|Розділ|Section')?> <select name="study">
-<?php foreach(Study::TYPES as $k=>$text):?><option value="<?=$k?>" <?=$type===$k?'selected':''?>><?=$tr($text)?></option><?php endforeach?>
+<?php foreach(Study::TYPES+\AIVisiory\Research\DecisionLab::NAMES as $k=>$text):?><option value="<?=$k?>" <?=$type===$k?'selected':''?>><?=$tr($text)?></option><?php endforeach?>
 </select></label> <button><?=$tr('Открыть|Відкрити|Open')?></button></form>
 <h1><?=$title?></h1><p class="page-purpose"><?=$tr($purpose)?></p>
 <div class="v-facts">

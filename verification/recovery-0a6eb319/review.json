@@ -1,0 +1,42 @@
+{
+  "criterion": "backup:recovery",
+  "revision": "0a6eb319b22b95ec3d75d72ea797a14085e7b3fc",
+  "previous_evidence": "verification/recovery-5ff88a4a/review.json",
+  "ci": {
+    "conclusion": "success",
+    "databaseId": 51256114766,
+    "headSha": "0a6eb319b22b95ec3d75d72ea797a14085e7b3fc",
+    "name": "Customer recovery and import contracts",
+    "status": "completed",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/51256114766"
+  },
+  "sources": {
+    "tests/integration/closed_account_restore.py": "8117e459f3a370f3102382b6ec3e40710600b094a090f7a3b29f53ae445d50df",
+    "tests/integration/disposable_pitr.py": "fbc254bf6c59a7d4cde8bc18c91fbebd89a1152f31dff8284ed32b4d4b961d2b",
+    "docs/CUSTOMER_RECOVERY_RU.md": "77c9c1b2c60fd0dc4a5a5b1ee85a93f0f38830f84edde018241f6e24bd4f1b48",
+    "config/backup_objectives.json": "c216e248192f8059d3c7d177ab8800adb61bcd77db6eda26dbeba47455511ce3",
+    ".github/workflows/customer-recovery.yml": "f91fe47a0b05e7818ba713f22c04dd268b1f8e71ee479fcec7a0f32bf50e5d30",
+    "src/Research/Page.php": "9078e45e852f888e3b255eb96002ee1a74d7e5482cb5fa0d955e107971b900ff",
+    "src/DataLifecycle/AccountErasure.php": "d0e2f832ff86fe5a68aa2836420af5462f6e965710677b5a63faaa4329306eec",
+    "src/AI/ModelRegistryReviewStore.php": "6e6bb293ba3ae2847d9fb85a0645425a37ecb51a0603961d9b847f45ef7da887",
+    "verification/backup-local-202612230530/review.json": "fb3a08379b7ca3cd9511cdc84610dc858602a1d343a891008aad076fe8c0a91e"
+  },
+  "scope": "Synthetic recovery to a transaction boundary on isolated MySQL with local backup reviewed on the same commit.",
+  "local": {
+    "status": "PASS",
+    "scope": "isolated local MySQL checkpoint",
+    "workspace_switched": true,
+    "import_digests": 2,
+    "import_payloads": 2,
+    "journal_segments": 2,
+    "writable": true,
+    "checkpoint_age_seconds": 0.018,
+    "recovery_seconds": 7.466,
+    "retention_replay": true,
+    "snapshot_bytes": 122883,
+    "start": 133922,
+    "stop": 770,
+    "source_offline": true,
+    "network": false
+  }
+}

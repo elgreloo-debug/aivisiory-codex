@@ -33,3 +33,13 @@ tbody tr:hover{background:#e9f6f8}
 #page-profit label {display:grid;gap:.35rem;margin-block:.8rem;grid-template-columns:minmax(0,1fr)}
 #page-profit :is(input,select) {box-sizing:border-box;min-width:0;width:100%;min-height:44px}
 #page-profit output {font-weight:650;font-variant-numeric:tabular-nums}
+#decisions {overflow-wrap:anywhere}
+#decisions :is(input,select,textarea){max-width:100%;box-sizing:border-box;min-width:0}
+#decisions textarea {display:block;width:100%}
+#decisions article {margin-block:.8rem;border-inline-start:4px solid #6846e4}
+#decisions article p:last-child {padding:.75rem;background:#f0edff;color:#32226e;border-radius:.6rem}
+#decisions :is(button,select,input:not([type=checkbox])) {min-height:44px}
+#decision-fields fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));min-width:0;align-items:end;gap:.8rem;border:1px solid #d6dcec;border-radius:.8rem;padding:1rem;margin:.9rem 0}
+#decision-fields label{display:grid;gap:.35rem;min-width:0;font-weight:550}
+#decision-fields input[type=checkbox]{width:24px;height:24px;accent-color:#5632d6}
+#decisions [hidden]{display:none!important}

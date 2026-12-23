@@ -1,0 +1,48 @@
+{
+  "scope": "Isolated worker and MySQL checks. No production traffic.",
+  "reviewer": "Codex technical review",
+  "ci": {
+    "worker": {
+      "conclusion": "success",
+      "databaseId": 51257900020,
+      "headSha": "0a6eb319b22b95ec3d75d72ea797a14085e7b3fc",
+      "name": "Disposable container worker recovery (no external APIs)",
+      "status": "completed",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/51257900020"
+    },
+    "wallet": {
+      "conclusion": "success",
+      "databaseId": 51256114266,
+      "headSha": "0a6eb319b22b95ec3d75d72ea797a14085e7b3fc",
+      "name": "Isolated wallet recovery",
+      "status": "completed",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/51256114266"
+    }
+  },
+  "checks": {
+    "worker": {
+      "kill": 13,
+      "oom": 13,
+      "cpu": 1,
+      "memory_mib": 256,
+      "scratch_mib": 8,
+      "invalid_attestations_rejected": 5
+    },
+    "wallet": {
+      "mysql": 8,
+      "network": 8
+    }
+  },
+  "general": {
+    "resilience:faults": {
+      "tests/integration/container_worker_recovery_20261115.php": "eff55e5cd1601d1103108c3def28b6ab240a780a0b8ab08f133522d1116a0f1a",
+      "tests/integration/db_fault_wallet_20261115.php": "253121f28c0cdb3d6589dbe2bac6117577b864be0aafdfa5314f92b5582da79d",
+      "tests/integration/wallet_disconnect.php": "c430fc395fe20b77bf448eb4d91814c56f4e3ec73b7e7985581753e4c4c2d4f4",
+      ".github/workflows/container-worker-recovery.yml": "d3e8b491266b7c871f2d29b29253a1847d25267e53370dba68cda269f851af38",
+      ".github/workflows/wallet-recovery.yml": "f07c86e2f013f1102a51495d1cc503576bc254792da2f72b7fcef20a10d562ad",
+      "src/Finance/WalletReservationRepository.php": "dd6789b181f4d2d3c877a78a0f3847704f9f6ddcd292f176d56397109fc1dc28",
+      "src/Services/OfflineJobQueue.php": "0dddec60c6a13bc5d260fb485abd58fb27fefa99e4199876107ca6ac559bf6f9"
+    }
+  },
+  "previous": "verification/worker-5e7b2bd1/faults.json"
+}

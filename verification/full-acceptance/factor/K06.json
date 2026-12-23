@@ -1,13 +1,14 @@
 {
     "object": "factor/K06",
     "reviewer": "Codex · техническая проверка изменений клиентского кабинета на изолированных данных",
-    "sha": "5ff88a4a538994a7f1adb8173302f3db35744502",
+    "sha": "0a6eb319b22b95ec3d75d72ea797a14085e7b3fc",
     "ci": {
-        "sha": "5ff88a4a538994a7f1adb8173302f3db35744502",
+        "sha": "0a6eb319b22b95ec3d75d72ea797a14085e7b3fc",
         "status": "PASS",
-        "evidence": "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json"
+        "evidence": "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json"
     },
     "sources": {
+        ".github/workflows/offline-audit-regression.yml": "72121c194e7f4dc3227665877de61f2d7c6751d044cf02536dd22424a95c744e",
         "src/Seo/CanonicalFactorCatalog.php": "fb6339975e7eda3ea5328c54f73183a30bfd79119addeb7ea7d82090c824d4db",
         "src/ServiceWorkbench/Store.php": "59789f85f2a6c35358c700d2a4b4b5b5a1cec5e292ffd71500acbc257c253f1f",
         "src/Research/Menu.php": "3dee8d3d73a42f1b29bd2b298ff4ef3f883dc2cede06e8f14fa5a935f1718e70",
@@ -18,7 +19,6 @@
         "src/ServiceWorkbench/ServiceInputProtocol.php": "4138338895ee59c42da5ee5e3ec20bad6e4fb590be3293844a49b75133b6b270",
         "src/Seo/ComparisonChecks.php": "e4eb27b539fd9c380bed38d0d3d1210fbbaab598b9ff771a8879d202f7a41432",
         "tests/comparison_checks.php": "5cf3246e0545c43ec5d64467819c7b270bc873abd9fd3c8f53ff128c343cf899",
-        ".github/workflows/offline-audit-regression.yml": "91b86d9a91bc0d4474c378df7a25cc68d5aeee3c2ac790a761f3936c2adbf918",
         "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
         "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
         "config/factor_display_20261103.json": "865b9bcfce105c82985eed4c2adf9b29447fc9cb15102598d0ae2dc9b3a82f82",
@@ -118,27 +118,28 @@
         "verification/rechecks/c66ca9ddb50ced2b9405abe039379403e0df5e1a.json": "3abe12c002bbe257f6b4b71dfb564457e9166cec7c71b0b0569c4c7d78d7b756",
         "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json": "f2b8b82a8141908c81d3804a93fc2545d87a9602a4eebd2cb64f3c765de84ac9",
         "verification/rechecks/ac2aaf8ced0b0e49847f09a124a7913fadd538ae.json": "f944dc3ecd410878fc1ad0ef2df17cbb8a08169dfd6bdaa455c36c2bdad6a67d",
-        "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json": "817b05fde3bd61f4d264a269c6a2700d8532184191df591103d80f5cf5c6876e"
+        "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json": "817b05fde3bd61f4d264a269c6a2700d8532184191df591103d80f5cf5c6876e",
+        "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json": "9a8762615dfca9fe5eb0e6a67b6edc3077c8d31564c9a9b90eed72159327dddc"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json",
+            "evidence": "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json",
             "recheck_group": "verification/gsc-20261217/acceptance.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json",
+            "evidence": "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json",
             "recheck_group": "verification/gsc-20261217/acceptance.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json",
+            "evidence": "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json",
             "recheck_group": "verification/growth-20261217/acceptance.json"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json",
+            "evidence": "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json",
             "recheck_group": "verification/growth-20261217/acceptance.json"
         }
     }

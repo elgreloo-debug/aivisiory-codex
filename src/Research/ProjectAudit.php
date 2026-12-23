@@ -7,6 +7,15 @@ final class ProjectAudit {
         $t=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk'=>$uk,default=>$en};
         $safe=htmlspecialchars($host,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
         $base='/aivisiory/analysis-workspace?project_id='.$project.'&amp;lang='.$lang;
+        require_once __DIR__.'/DecisionLab.php';
+        $locale=match($lang){'ru'=>0,'uk','ua'=>1,default=>2};
+        echo '<section class="panel" id="project-decisions"><h2>'.$t('Что проверить сегодня','Що перевірити сьогодні','What to check today').'</h2>';
+        echo '<p>'.$t('Выберите вопрос о сайте. В тестовом режиме доступны примеры и свои данные.','Виберіть питання про сайт. У тестовому режимі доступні приклади та власні дані.','Choose a question. Examples and custom inputs are available in test mode.').'</p>';
+        foreach(DecisionLab::NAMES as $number=>$label){
+            if($number===25)echo '<details><summary>'.$t('Ещё 5 проверок','Ще 5 перевірок','5 more checks').'</summary>';
+            echo '<p><a href="'.$base.'&amp;study='.$number.'">'.explode('|',$label)[$locale].' →</a></p>';
+        }
+        echo '</details></section>';
         SerpPanel::show($project,$host,$lang);
         ?>
 <section class="panel" id="project-audit" data-host="<?=$safe?>" data-project="<?=$project?>">

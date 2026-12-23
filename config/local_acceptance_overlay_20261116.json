@@ -7,12 +7,14 @@
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
       "evidence": "verification/operator-review-623f4ff0/review.json",
+      "wallet_review": "verification/operator-review-4989f55d/wallet.json",
       "next_action": "На целевом хостинге проверить планы и задержки при рабочем распределении данных."
     },
     "operators:finance": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
       "evidence": "verification/operator-review-623f4ff0/review.json",
+      "wallet_review": "verification/operator-review-4989f55d/wallet.json",
       "next_action": "До включения платежей отдельно утвердить политику возвратов и сверить реальные операции с поставщиком."
     },
     "data:account": {
@@ -48,7 +50,7 @@
     "backup:local": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/backup-local-202612211330/review.json",
+      "evidence": "verification/backup-local-202612230530/review.json",
       "next_action": "Повторить локальную проверку при изменении зависимостей. Внешняя копия и переключение проверяются отдельно."
     },
     "data:retention-approval": {
@@ -100,7 +102,7 @@
     "resilience:faults": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/worker-5e7b2bd1/faults.json",
+      "evidence": "verification/worker-0a6eb319/faults.json",
       "next_action": "Повторить при изменении профиля или исходников. Рабочий сервер и внешние оповещения проверяются отдельно.",
       "previous_evidence": "verification/local-pack-20261218/review.json",
       "earlier_evidence": "docs/EXECUTION_QUEUE_RU.md; verification/http-before-write-disconnect-2026-11-16/receipt.json; verification/http-precommit-disconnect-2026-11-16/receipt.json; verification/http-commit-ack-loss-2026-11-16/receipt.json"
@@ -115,7 +117,7 @@
     "resilience:soak": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/worker-5e7b2bd1/soak.json",
+      "evidence": "verification/worker-0a6eb319/soak.json",
       "next_action": "Повторить при изменении профиля или исходников. Рабочий сервер и внешние оповещения проверяются отдельно.",
       "previous_evidence": "verification/market-review-2555dcf1/operations.json"
     },
@@ -237,13 +239,13 @@
     "backup:recovery": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/recovery-5ff88a4a/review.json",
+      "evidence": "verification/recovery-0a6eb319/review.json",
       "next_action": "На целевом хостинге проверить реальную маршрутизацию, внешний журнал, ключи, восстановление и фактические RPO/RTO."
     },
     "imports:schemas": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/import-schemas-5ff88a4a/review.json",
+      "evidence": "verification/import-schemas-0a6eb319/review.json",
       "next_action": "Повторить матрицу при изменении форматов и правил. Реальные выгрузки проверяются отдельно по imports:real-examples."
     },
     "imports:factor-chain": {
