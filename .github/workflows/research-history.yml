@@ -49,6 +49,7 @@ jobs:
             php -d session.save_path="$sessions" tests/integration/partial_quote.php
           )
           php tests/integration/service_digest.php
+          php tests/integration/completed_reviews.php
           php tests/integration/digest_scale.php
           php tests/integration/wallet_refund_snapshot.php
           php tests/integration/monitor_owner.php

@@ -15,6 +15,15 @@ final class ProjectAudit {
         } catch (\RuntimeException) {
             echo '<p role="alert">',$t('Сводка отчётов недоступна. Обновите страницу.','Зведення звітів недоступне. Оновіть сторінку.','Reports unavailable. Reload this page.'),'</p>';
         }
+        if(isset($reports)){
+            require_once __DIR__.'/CompletedReviews.php';
+            try{
+                $reviews=CompletedReviews::recent($connection,$identity['tenant_id'],$identity['user_id'],$project);
+                echo CompletedReviews::render($reviews,$project,$lang);
+            }catch(\RuntimeException){
+                echo '<p role="alert">',$t('Проверки задач недоступны','Перевірки завдань недоступні','Task checks unavailable'),'</p>';
+            }
+        }
         $safe=htmlspecialchars($host,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
         $base='/aivisiory/analysis-workspace?project_id='.$project.'&amp;lang='.$lang;
         require_once __DIR__.'/DecisionLab.php';

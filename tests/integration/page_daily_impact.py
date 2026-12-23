@@ -28,7 +28,7 @@ seed=r"""
  fwrite(STDOUT,json_encode([$sid,$f->projects[0],$id,$f->projects[1]]).PHP_EOL);
 """
 script=fixture.replace(r'echo json_encode([$sid,$csrf,$f->projects[0]])."\n";',seed).replace(
-    "foreach(['service_import_sessions','service_runs']", "foreach(['impact_daily_metrics','project_urls','service_import_sessions','service_runs']")
+    "foreach(['service_import_sessions','service_runs']", "foreach(['impact_daily_metrics','service_import_sessions','service_runs','project_urls']")
 with subprocess.Popen([os.environ['PHP_BIN'],'-r',script],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as child:
     try:
         sid,project,url,other=json.loads(child.stdout.readline())
@@ -66,7 +66,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-r',script],stdin=subprocess.PIPE,
                 assert not panel.locator('tbody').count()
             assert p.request.get(f'{base}/aivisiory/api/impact?project_id={other}&url_id={url}').status==403
             b.close()
-            print('PASS saved GSC and organic GA4 trends, three languages, missing days and project boundary')
+            print('PASS GSC, GA4 and matched GEO trends, three languages, missing days and project boundary')
     finally:
         child.stdin.close()
         if child.wait(timeout=10):raise RuntimeError('Fixture failed')
