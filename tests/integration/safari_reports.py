@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from threading import Thread
+from threading import Event, Thread
 
 assets = pathlib.Path('public/assets')
 cases = {lang: {} for lang in ('ru', 'uk', 'en')}
@@ -41,6 +41,11 @@ def run(folder):
         def __init__(self, *args):
             super().__init__(*args, directory=str(folder))
 
+        def do_GET(self):
+            super().do_GET()
+            if self.path == f'/{lang}.json':
+                loaded.set()
+
         def do_POST(self):
             if self.path != '/result' or not 0 < int(self.headers.get('Content-Length', 0)) <= 4096:
                 self.send_error(400)
@@ -54,10 +59,14 @@ def run(folder):
     with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server:
         Thread(target=server.serve_forever, daemon=True).start()
         for lang in cases:
+            loaded = Event()
             results = []
             url = f'http://127.0.0.1:{server.server_port}/{lang}.html'
             subprocess.run(['xcrun', 'simctl', 'openurl', os.environ['DEVICE_ID'], url], check=True)
-            deadline = time.monotonic() + 90
+            # Safari's first cold start can consume the entire report timeout.
+            if not loaded.wait(240):
+                raise RuntimeError(f'{lang} Safari did not load report data')
+            deadline = time.monotonic() + 180
             while not results and time.monotonic() < deadline:
                 time.sleep(.25)
             if not results or results[0] != [lang, 39, []]:
