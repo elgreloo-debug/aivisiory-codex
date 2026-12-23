@@ -45,6 +45,15 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     for(const detail of root.querySelectorAll('details'))detail.open=true;
                 }""",html)
                 assert root.locator('h3').first.is_visible(),mode
+                if mode in {'keyword_research','cannibalization','seo_copilot','revenue_attribution'}:
+                    guide=root.locator('.service-next')
+                    assert guide.count()==1,(lang,mode)
+                    assert guide.locator('h4').inner_text()=={'ru':'Следующий шаг','uk':'Наступний крок','en':'Next step'}[lang]
+                    guide.locator('a[href="#service-measures"]').click()
+                    assert page.evaluate("document.activeElement.id==='service-measures'"),(lang,mode)
+                assert not root.locator('dl.metrics dt').evaluate_all(
+                    r"els=>els.some(el=>/^[a-z]+(_[a-z]+)+$/.test(el.textContent.trim()))"),(lang,mode)
+
                 for width in (320,1366):
                     page.set_viewport_size({'width':width,'height':850})
                     page.evaluate('new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))')

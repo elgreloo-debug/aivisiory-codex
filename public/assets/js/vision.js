@@ -443,9 +443,77 @@ if(document.body.classList.contains('design-demo')&&typeof window.showCabinetDem
   return;
 }
 // Present the same server totals visually. Only draw a ring for disjoint groups.
+// A report may be replaced without reloading the page. Match its own title, never
+// the current form selection, which may already point to a different service.
+function reviewServiceReport(root){
+  const heading=q(':scope > h3',root);
+  if(!heading)return;
+  const labels={
+    content_width:t('Ширина содержимого','Ширина вмісту','Content width'),
+    viewport_width:t('Ширина экрана','Ширина екрана','Viewport width'),
+    horizontal_overflow:t('Горизонтальная прокрутка','Горизонтальне прокручування','Horizontal overflow'),
+    lighthouse_performance:t('Быстродействие Lighthouse','Швидкодія Lighthouse','Lighthouse performance'),
+    ctr:t('Доля кликов (CTR)','Частка кліків (CTR)','Click-through rate (CTR)'),
+    cls:t('Смещение элементов (CLS)','Зсув елементів (CLS)','Cumulative layout shift (CLS)'),
+    inp_ms:t('Отклик на действие (INP)','Відгук на дію (INP)','Interaction to next paint (INP)'),
+    lcp_ms:t('Загрузка основного элемента (LCP)','Завантаження основного елемента (LCP)','Largest contentful paint (LCP)'),
+    overlap_contexts:t('Пересечения страниц','Перетини сторінок','Overlapping contexts'),
+    queries_with_multiple_pages:t('Запросы с несколькими страницами','Запити з кількома сторінками','Queries with multiple pages'),
+    configured_rules:t('Настроенные правила','Налаштовані правила','Configured rules'),
+    exported_reports:t('Выгруженные отчёты','Експортовані звіти','Exported reports'),
+    records:t('Записи','Записи','Records'),
+    provided_records:t('Загруженные записи','Завантажені записи','Imported records'),
+    unique_normalized_urls:t('Уникальные URL после обработки','Унікальні URL після обробки','Unique normalized URLs'),
+    observed_duplicate_occurrences:t('Повторные вхождения URL','Повторні входження URL','Duplicate URL occurrences'),
+    observed_duplicate_url_groups:t('Группы дубликатов URL','Групи дублікатів URL','Duplicate URL groups')
+  };
+  for(const caption of all('dl.metrics dt',root)){
+    const key=caption.textContent.trim();
+    if(Object.hasOwn(labels,key))caption.textContent=labels[key];
+  }
+  const empty=q('dl.metrics:not(:has(dt))',root);
+  if(empty&&!q('.av-missing-values',root)){
+    empty.after(node('p','av-missing-values',t(
+      'Нет числовых показателей. Проверьте, какие данные вы передали для анализа.',
+      'Немає числових показників. Перевірте, які дані ви передали для аналізу.',
+      'No numeric metrics. Check the data supplied for analysis.')));
+  }
+  if(q('.service-next',root))return;
+  const steps={
+    keyword_research:t('Выберите группу близких запросов. Сверьте регион и период, затем назначьте группе целевую страницу.',
+      'Виберіть групу схожих запитів. Звірте регіон і період, а потім призначте групі цільову сторінку.',
+      'Pick a group of related queries. Check the region and dates, then choose a target page for the group.'),
+    cannibalization:t('Сравните страницы по одному запросу в одной стране и на одном устройстве. Объединяйте страницы только при совпадении цели поиска.',
+      'Порівняйте сторінки за одним запитом у тій самій країні й на тому самому пристрої. Об’єднуйте сторінки лише за однакової мети пошуку.',
+      'Compare pages for the same query, country and device. Only consider merging pages that serve the same search intent.'),
+    seo_copilot:t('Откройте исходный отчёт и сверьте совет с данными страницы. После одной правки повторите проверку того же URL.',
+      'Відкрийте вихідний звіт і звірте пораду з даними сторінки. Після однієї зміни повторіть перевірку цієї URL-адреси.',
+      'Check the advice against the original page report. Make one change and check the same URL again.'),
+    revenue_attribution:t('Сверьте валюту, модель и сумму заказов. Проверьте, что распределённые доли в сумме дают исходную выручку.',
+      'Звірте валюту, модель і суму замовлень. Перевірте, що розподілені частки в сумі дають вихідний дохід.',
+      'Check the currency, attribution model and order total. The allocated shares should add up to the original revenue.')
+  };
+  const name=heading.textContent.split(' · ').slice(1).join(' · ').trim();
+  const matches=all('#service-filter select[name=service] option').filter(o=>o.textContent.trim()===name);
+  if(matches.length!==1||!Object.hasOwn(steps,matches[0].value))return;
+  const card=node('section','service-next');
+  card.append(node('h4','',t('Следующий шаг','Наступний крок','Next step')),node('p','',steps[matches[0].value]));
+  const metrics=q('dl.metrics',root);
+  if(metrics?.children.length){
+    const jump=link(t('К показателям ↓','До показників ↓','View metrics ↓'),'#service-measures');
+    metrics.id='service-measures';
+    metrics.tabIndex=-1;
+    card.append(jump);
+  }
+  const anchor=q('.service-about',root)||metrics?.previousElementSibling;
+  if(anchor)anchor.before(card);
+}
+
 // Let keyboard users scroll expanded evidence without adding stops to short snippets.
 const serviceContent=q('#service-content');
 if(serviceContent){
+  reviewServiceReport(serviceContent);
+  new MutationObserver(()=>reviewServiceReport(serviceContent)).observe(serviceContent,{childList:true});
   let pending=0;
   const refreshEvidence=()=>{
     if(pending)return;
