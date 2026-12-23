@@ -9,6 +9,11 @@ final class PartialQuote
 {
     public static function preview(int $urls,array $services,array $catalogue,array $overrides,array $failed):array
     {
+        return self::withScenario($urls,$services,$catalogue,$overrides,$failed)['partial_scenario'];
+    }
+
+    public static function withScenario(int $urls,array $services,array $catalogue,array $overrides,array $failed):array
+    {
         $quote=DemoQuote::calculate($urls,$services,$catalogue,$overrides);
         if(array_diff_key($failed,array_flip($services)))throw new \InvalidArgumentException('UNKNOWN_SERVICE');
         $cost=0;
@@ -25,9 +30,10 @@ final class PartialQuote
         // Stress case: the provider billed even failed calls.
         $full=$quote['estimated_cost_microusd'];
         $margin=TargetMarginPolicy::marginBps($full,$price);
-        return ['status'=>'DEMO_NOT_PAYABLE','delivered_units'=>$remaining,'delivered_price_cents'=>$price,
+        $quote['partial_scenario']=['status'=>'DEMO_NOT_PAYABLE','delivered_units'=>$remaining,'delivered_price_cents'=>$price,
             'price_reduction_cents'=>$quote['estimated_price_cents']-$price,
             'worst_case_margin_bps'=>$margin,'worst_case_loss_microusd'=>max(0,$full-10000*$price),
             'can_charge'=>false,'can_refund'=>false];
+        return $quote;
     }
 }

@@ -54,6 +54,7 @@ jobs:
           php tests/integration/digest_scale.php
           php tests/integration/wallet_refund_snapshot.php
           php tests/integration/monitor_owner.php
+          php tests/integration/partial_worker.php
           php tests/traffic_backtest.php
           php tests/study.php
           php tests/study_focus.php
