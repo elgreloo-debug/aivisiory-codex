@@ -17,7 +17,7 @@ final class ProjectSnapshot
             JOIN research_history h ON h.project_id=p.id AND h.tenant_id=p.tenant_id
               AND h.user_id=m.user_id AND h.hostname=p.hostname
             WHERE p.tenant_id=? AND p.id=? AND m.user_id=? AND p.archived_at IS NULL
-              AND m.revoked_at IS NULL AND t.revoked_at IS NULL AND h.kind IN (105,107,109,15)
+              AND m.revoked_at IS NULL AND t.revoked_at IS NULL AND h.kind IN (105,14,109,15)
               AND h.id=(SELECT MAX(s.id) FROM research_history s WHERE s.project_id=p.id
                 AND s.tenant_id=p.tenant_id AND s.user_id=m.user_id AND s.hostname=p.hostname AND s.kind=h.kind)');
         $query->execute([$tenant,$project,$user]);
@@ -38,10 +38,10 @@ final class ProjectSnapshot
 
     public static function daily(int $kind,string $host,array $rows):array
     {
-        if($kind===15){
+        if($kind===15||$kind===14){
             $study=new Study($host);
-            $rows=$study->run(15,$rows)['rows'];
-            if($rows==$study->run(15,$study->examples(15))['rows'])return [];
+            $rows=$study->run($kind,$rows)['rows'];
+            if($rows==$study->run($kind,$study->examples($kind))['rows'])return [];
         }else{
             $rows=ProjectSignals::validate($kind,$host,$rows);
         }
@@ -51,24 +51,29 @@ final class ProjectSnapshot
             if($date>gmdate('Y-m-d'))continue;
             $key=match($kind){
                 105=>[$r['url'],$r['market'],$r['engine'],$r['query']],
-                107=>[$r['url'],$r['market'],$r['query'],$r['landing']],
+                14=>[$r['engine'],$r['country'],$r['language'],$r['device'],$r['query'],$r['screen'],$r['video'],$r['channel']],
                 109=>[$r['url'],$r['market']],
                 15=>[$r['transaction']]
             };
-            $days[$date][json_encode($key,JSON_THROW_ON_ERROR)]=match($kind){
-                105=>100*(int)$r['mentioned'],107=>(int)$r['rank'],109=>(int)$r['visits'],15=>1
+            // Competitor rows can repeat a query. Do not weight it multiple times.
+            $key=json_encode($key,JSON_THROW_ON_ERROR);
+            if($kind===14&&isset($days[$date][$key])&&$days[$date][$key]!==$r['rank'])throw new \InvalidArgumentException();
+            $days[$date][$key]=match($kind){
+                105=>100*(int)$r['mentioned'],14=>(int)$r['rank'],109=>(int)$r['visits'],15=>1
             };
         }
         krsort($days);
         $series=[];
         $baseline=null;
         foreach($days as $date=>$values){
+            // Rank 0 means unranked. Never convert it into a top position.
+            if($kind===14&&in_array(0,$values,true))break;
             ksort($values);
             // No delta across different cohorts or a missing calendar day.
             if($baseline!==null && (($kind!==15 && $baseline!==array_keys($values))
                 || strtotime(array_key_last($series).' UTC')-strtotime($date.' UTC')!==86400))break;
             $baseline=array_keys($values);
-            $series[$date]=round(array_sum($values)/(in_array($kind,[105,107],true)?count($values):1),1);
+            $series[$date]=round(array_sum($values)/(in_array($kind,[105,14],true)?count($values):1),1);
             if(count($series)===14)break;
         }
         return $series;

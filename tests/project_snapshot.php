@@ -12,7 +12,11 @@ expectSeries(109,[$a+['visits'=>45],array_replace($b,['market'=>'CA','visits'=>1
 expectSeries(109,[$a+['visits'=>45],array_replace($b,['date'=>'2025-01-01','visits'=>42])],['2025-01-03'=>45.0]);
 $geo=$a+['engine'=>'Answer','tone'=>'neutral','evidence'=>'https://evidence.test/x'];
 expectSeries(105,[$geo+['query'=>'red','mentioned'=>1],$geo+['query'=>'blue','mentioned'=>0]],['2025-01-03'=>50.0]);
-expectSeries(107,[$a+['query'=>'red','landing'=>$a['url'],'rank'=>4],$a+['query'=>'blue','landing'=>$a['url'],'rank'=>7]],['2025-01-03'=>5.5]);
+$rank=(new AIVisiory\Research\Study('shop.test'))->examples(14)[0];
+$other=array_replace($rank,['query'=>'tea','rank'=>4,'rivalRank'=>90]);
+expectSeries(14,[$rank,$other],['2026-03-01'=>5.5]);
+expectSeries(14,[$rank,$other,array_replace($other,['competitor'=>'other.example'])],['2026-03-01'=>5.5]);
+expectSeries(14,[array_replace($rank,['rank'=>0])],[]);
 $examples=(new AIVisiory\Research\Study('shop.test'))->examples(15);
 expectSeries(15,$examples,[]);
 $examples[0]['transaction']='order-A';
