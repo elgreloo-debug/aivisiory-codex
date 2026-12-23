@@ -1,0 +1,115 @@
+{
+    "target": "a9c93e1f66f1d9ed7c75934af0064778fc2de5d6",
+    "affected": {
+        "factor": 4,
+        "service": 0,
+        "gates": 16
+    },
+    "changed_sources": {
+        "tests/integration/project_plan_browser.py": 4
+    },
+    "objects_by_source": {
+        "tests/integration/project_plan_browser.py": [
+            "factor/A01",
+            "factor/A08",
+            "factor/A09",
+            "factor/A26"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex · повторная проверка ожидания вкладки и пояснения для H1 в плане проекта",
+    "jobs": {
+        "verification/growth-20261217/acceptance.json": {
+            "coverage": {
+                "factor/A01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/service-rules.yml": 51275311430,
+                ".github/workflows/retention-access.yml": 51275272181
+            },
+            "results": {
+                "positive": "A01 · отчёт по снимку страницы и переходу, tests/a01_page_report.php",
+                "negative": "Проверены отсутствующий снимок, границы и противоречивые данные.",
+                "integration": "Проверены 13 URL, смена статуса, срок, конфликт и переход к повторной проверке. Тест дожидается активной вкладки и видимого пояснения до чтения текста. Проверка текста сохранена. Расчёты факторов не изменялись."
+            },
+            "sources": []
+        },
+        "verification/html9-20261217/acceptance.md": {
+            "coverage": {
+                "factor/A01": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/service-rules.yml": 51275311430,
+                ".github/workflows/retention-access.yml": 51275272181
+            },
+            "results": {
+                "positive": "A01 · отчёт по снимку страницы и переходу, tests/a01_page_report.php",
+                "negative": "Проверены отсутствующий снимок, границы и противоречивые данные.",
+                "integration": "Проверены 13 URL, смена статуса, срок, конфликт и переход к повторной проверке. Тест дожидается активной вкладки и видимого пояснения до чтения текста. Проверка текста сохранена. Расчёты факторов не изменялись."
+            },
+            "sources": []
+        },
+        "verification/p0-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A08": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A09": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A26": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/service-rules.yml": 51275311430,
+                ".github/workflows/retention-access.yml": 51275272181
+            },
+            "results": {
+                "positive": "A08, A09, A26 · 12 цепочек, конечный ответ и проверка повторного URL, tests/response_chain.php",
+                "negative": "Шесть некорректных снимков, циклы, клиентские и серверные HTTP-ошибки.",
+                "integration": "Проверены 13 URL, смена статуса, срок, конфликт и переход к повторной проверке. Тест дожидается активной вкладки и видимого пояснения до чтения текста. Проверка текста сохранена. Расчёты факторов не изменялись."
+            },
+            "sources": []
+        },
+        "verification/p0-20261218/review.json": {
+            "coverage": {
+                "factor/A08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A26": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/service-rules.yml": 51275311430,
+                ".github/workflows/retention-access.yml": 51275272181
+            },
+            "results": {
+                "positive": "A08, A09, A26 · 12 цепочек, конечный ответ и проверка повторного URL, tests/response_chain.php",
+                "negative": "Шесть некорректных снимков, циклы, клиентские и серверные HTTP-ошибки.",
+                "integration": "Проверены 13 URL, смена статуса, срок, конфликт и переход к повторной проверке. Тест дожидается активной вкладки и видимого пояснения до чтения текста. Проверка текста сохранена. Расчёты факторов не изменялись."
+            },
+            "sources": []
+        }
+    }
+}
