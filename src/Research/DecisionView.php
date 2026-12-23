@@ -72,10 +72,14 @@ $bar=ProjectBar::render(ProjectBar::options($db,$id['tenant_id'],$id['user_id'])
 <?php elseif(!$report):?><p role="status"><?=$tr('Приём заказов закрыт до проверки оплаты. Списаний нет.|Прийом замовлень закрито до перевірки оплати. Списань немає.|Orders are closed pending payment verification. No charge.')?></p><?php endif?>
 <?php if($report):?>
 <section id="decision-result" tabindex="-1"><h2><?=$tr('Результат|Результат|Result')?> · <?=$e($report['date'])?></h2>
-<?php if(isset($rows[0]['days'])):?><p><?=$tr('Два соседних периода, дней в каждом|Два сусідні періоди, днів у кожному|Adjacent periods, days each')?> — <?=$rows[0]['days']?></p><?php endif?>
+<?php if($report['periods']):?><p><?=$tr('Сравниваемые периоды|Періоди порівняння|Compared periods')?> · <?=$e(implode(' / ',$report['periods']))?></p><?php endif?>
 <?php if($report['total']!==null):?><p class="notice"><?=$tr('Изменение заявок по введённым строкам|Зміна заявок за введеними рядками|Lead change across supplied rows')?> <strong><?=$report['total']?></strong></p><?php endif?>
 <?php foreach($report['items'] as $i=>$item):?><article class="panel" data-decision><h3><?=$i+1?> · <?=$e($item['url'])?></h3>
-<p><?=$e($item['fact'])?></p><p><strong><?=$tr('Следующий шаг|Наступний крок|Next step')?></strong> · <?=$e($item['action'])?></p></article><?php endforeach?>
+<p><?=$e($item['fact'])?></p><p><strong><?=$tr('Следующий шаг|Наступний крок|Next step')?></strong> · <?=$e($item['action'])?></p>
+<?php if(isset($item['schema'])):?><details><summary><?=$tr('Черновик разметки WebPage|Чернетка розмітки WebPage|Draft WebPage markup')?></summary>
+<p><?=$tr('Сверьте заголовок с видимым текстом. Проверьте, нет ли этой разметки на странице.|Звірте заголовок з текстом. Перевірте наявну розмітку.|Match the title to visible content. Check existing markup before adding.')?></p>
+<textarea readonly rows="7" aria-label="JSON-LD"><?=$e($item['schema'])?></textarea></details><?php endif?>
+</article><?php endforeach?>
 </section>
 <?php if(count($rows)>10):?><button type="button" id="decision-more" hidden><?=$tr('Показать ещё|Показати ще|Show more')?></button><?php endif?>
 <?php endif?>

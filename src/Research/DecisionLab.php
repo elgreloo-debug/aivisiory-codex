@@ -61,6 +61,8 @@ final class DecisionLab
             foreach($shape as $k=>$value){
                 self::valid(array_key_exists($k,$row));
                 $v=$row[$k];
+                if($k==='issue'&&$type===26&&$row['approved']===true&&$v==='')continue;
+                if($k==='citation'&&$type===25&&$v==='')continue;
                 if($v===null&&$type===23&&in_array($k,['marginPerLead','fixCost','conversionPct'],true))continue;
                 if(is_string($value)){
                     $v=$row[$k]=ResearchImport::text($v,512);
@@ -91,10 +93,23 @@ final class DecisionLab
             self::valid(!isset($seen[$key]));$seen[$key]=true;
             [$score,$fact,$action]=self::evaluate($type,$row,$tr);
             if($type===22)$total+=$score;
-            $results[]=['url'=>$row['url'],'score'=>$score,'fact'=>$fact,'action'=>$action];
+            $entry=['url'=>$row['url'],'score'=>$score,'fact'=>$fact,'action'=>$action];
+            if($type===27){
+                $entry['schema']=json_encode(['@context'=>'https://schema.org','@type'=>'WebPage',
+                    'name'=>$row['topic'].' — '.$row['brand'],'url'=>$row['url']],
+                    JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_THROW_ON_ERROR);
+            }
+            $results[]=$entry;
         }
         usort($results,fn($a,$b)=>$type===22?$a['score']<=>$b['score']:$b['score']<=>$a['score']);
-        return ['items'=>$results,'total'=>$type===22?$total:null,'date'=>$context[0]];
+        $periods=null;
+        if($context[1]){
+            $end=strtotime($context[0].' UTC');
+            $span=$context[1]*86400;
+            $periods=[gmdate('Y-m-d',$end-2*$span+86400).' – '.gmdate('Y-m-d',$end-$span),
+                gmdate('Y-m-d',$end-$span+86400).' – '.$context[0]];
+        }
+        return ['items'=>$results,'total'=>$type===22?$total:null,'date'=>$context[0],'periods'=>$periods];
     }
 
     private static function evaluate(int $type,array $r,callable $t):array
@@ -105,7 +120,7 @@ final class DecisionLab
             case 22:
                 $a=$r['sessionsBefore'];$b=$r['sessionsAfter'];$x=$r['leadsBefore'];$y=$r['leadsAfter'];
                 self::valid(($a||!$x)&&($b||!$y));
-                $fact=$r['channel']." · $x → $y (Δ ".($y-$x).")";
+                $fact=$r['channel'].' · '.$t('Сеансы|Сеанси|Sessions')." $a → $b · ".$t('Заявки|Заявки|Leads')." $x → $y (Δ ".($y-$x).")";
                 if(!$a||!$b)return [$y-$x,$fact,$t('Нет сеансов в одном периоде. Проверьте сбор данных.|Немає сеансів за один період. Перевірте збір даних.|Missing sessions in one period. Check tracking.')];
                 $volume=($b-$a)*$x/$a;
                 $rate=$y-$x-$volume;
@@ -125,14 +140,14 @@ final class DecisionLab
                 return [$low,$t('Сценарий|Сценарій|Scenario').' '.$n($low).' … '.$n($high).' '.($cash?$r['currency']:($lead?$t('заявок|заявок|leads'):$t('кликов|кліків|clicks'))),
                     $low<=0?$t('Проверьте допущения до вложений.|Перевірте припущення до інвестицій.|Review assumptions before investing.'):$t('Проверьте заголовок в выдаче и повторите замер CTR.|Перевірте заголовок і повторіть замір CTR.|Review the search title and remeasure CTR.')];
             case 24:
-                $fact=$r['metric'].' · '.$t('Исправлено|Виправлено|Fixed').' '.$question($r['fixed']).' · '.$r['before'].' → '.$r['after'].' · '.$r['controlUrl'];
+                $fact=$r['metric'].' · '.$t('Исправлено|Виправлено|Fixed').' '.$question($r['fixed']).' · '.$r['before'].' → '.$r['after'].' · '.$r['controlUrl'].' · '.$r['controlBefore'].' → '.$r['controlAfter'];
                 if(!$r['before']||!$r['controlBefore'])return [0,$fact,$t('Нет базы для сравнения. Соберите ещё один период.|Немає бази. Зберіть ще один період.|No baseline. Collect another period.')];
                 $delta=100*($r['after']/$r['before']-$r['controlAfter']/$r['controlBefore']);
                 return [$delta,$fact.' · Δ '.$n($delta).$t(' п. п.| в. п.| pp'),
                     !$r['fixed']?$t('Сначала подтвердите исправление.|Спершу підтвердьте виправлення.|Verify the fix first.'):$t('Разница темпов роста не доказывает причину. Проверьте сезонность и объём выборки.|Різниця темпів не доводить причину. Перевірте сезонність та обсяг вибірки.|Growth difference does not establish cause. Check seasonality and sample size.')];
             case 25:
                 $gap=$r['recommendedRival']&&!$r['mentioned'];
-                return [(int)$gap,implode(' · ',[$r['model'],$r['market'],$r['prompt'],$t('Наш бренд|Наш бренд|Our brand').' '.$question($r['mentioned']),$r['rival'].' '.$question($r['recommendedRival']),$r['citation']]),
+                return [(int)$gap,implode(' · ',[$r['model'],$r['market'],$r['prompt'],$t('Наш бренд|Наш бренд|Our brand').' '.$question($r['mentioned']),$r['rival'].' '.$question($r['recommendedRival']),$r['citation']?:$t('Источник не указан|Джерело не вказано|No citation recorded')]),
                     ($gap?$t('Проверьте источник и дополните страницу подтверждённым фактом|Перевірте джерело й додайте підтверджений факт|Check the source and add the verified fact').' — '.$r['missingFact'].'. ':'').$t('Повторите вопрос в этой модели.|Повторіть питання в цій моделі.|Repeat the prompt in this model.')];
             case 26:
                 [$score,$action]=match(true){
@@ -141,7 +156,7 @@ final class DecisionLab
                     $r['clicks']>0&&!$r['orders']=>[1,$t('Проверьте цену, доставку и отслеживание покупок.|Перевірте ціну, доставку й облік покупок.|Review pricing, delivery and purchase tracking.')],
                     default=>[0,$t('Сверьте покупки с магазином.|Звірте покупки з магазином.|Check orders against store records.')]
                 };
-                return [$score,$r['item'].' · '.$r['variant'].' · '.$t('Клики / заказы|Кліки / замовлення|Clicks / orders').' '.$r['clicks'].' / '.$r['orders'],$action];
+                return [$score,$r['item'].' · '.$r['variant'].' · '.$t('Допуск|Допуск|Approval').' '.$question($r['approved']).' · '.$t('Наличие|Наявність|Stock').' '.$question($r['inStock']).' · '.$t('Клики / заказы|Кліки / замовлення|Clicks / orders').' '.$r['clicks'].' / '.$r['orders'],$action];
             case 27:
                 $title=$r['topic'].' — '.$r['brand'];
                 return [(int)($title!==$r['title']),$r['title'].' → '.$title,
@@ -149,7 +164,7 @@ final class DecisionLab
             case 28:
                 $swapped=($r['before']<=>$r['secondBefore'])*($r['after']<=>$r['secondAfter'])<0;
                 $delta=$r['after']+$r['secondAfter']-$r['before']-$r['secondBefore'];
-                return [(int)$swapped,$r['query'].' · '.$r['secondUrl'].' · Δ '.$t('кликов|кліків|clicks').' '.$delta,
+                return [(int)$swapped,$r['query'].' · '.$r['market'].' · '.$r['device'].' · '.$r['before'].' → '.$r['after'].' · '.$r['secondUrl'].' · '.$r['secondBefore'].' → '.$r['secondAfter'].' · Δ '.$t('кликов|кліків|clicks').' '.$delta,
                     $swapped?$t('Сменился лидер. Сравните намерения и внутренние ссылки обеих страниц.|Змінився лідер. Зіставте наміри й посилання обох сторінок.|Leader switched. Compare intent and internal links on both pages.'):$t('Смены лидера нет. Проверьте суммарные клики.|Лідер не змінився. Перевірте сумарні кліки.|No reversal. Review total clicks.')];
             case 29:
                 self::valid($r['previousDate']<$r['date']);

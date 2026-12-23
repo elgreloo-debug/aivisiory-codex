@@ -43,3 +43,12 @@ tbody tr:hover{background:#e9f6f8}
 #decision-fields label{display:grid;gap:.35rem;min-width:0;font-weight:550}
 #decision-fields input[type=checkbox]{width:24px;height:24px;accent-color:#5632d6}
 #decisions [hidden]{display:none!important}
+@media(max-width:720px) {
+    #decisions .project-bar form,#decisions>form {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.5rem}
+    #decisions .project-bar form label,#decisions>form label {min-width:0;display:grid;gap:.3rem}
+    #decisions header.project-bar form select,#decisions>form select {width:100%;min-width:0}
+    #decisions header.project-bar nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem}
+    #decisions header.project-bar nav a {white-space:normal;min-height:44px;text-align:center}
+    #decisions .project-bar {padding:.7rem}
+}
+#decisions header.project-bar form label {color:#1b2342}

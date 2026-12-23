@@ -1,4 +1,25 @@
 (() => {
+    const bar=document.querySelector('#decisions .project-bar');
+    if(bar){
+        const menu=bar.querySelector('nav');
+        const help=bar.querySelector('details');
+        const narrow=window.matchMedia('(max-width:720px)');
+        const group=document.createElement('details');
+        const label=document.createElement('summary');
+        label.textContent=({ru:'Разделы проекта и помощь',uk:'Розділи проєкту та допомога',ua:'Розділи проєкту та допомога'})[document.documentElement.lang]||'Project sections and help';
+        group.append(label);
+        const layout=()=>{
+            if(narrow.matches){
+                group.append(menu,help);
+                bar.append(group);
+            } else {
+                bar.append(menu,help);
+                group.remove();
+            }
+        };
+        layout();
+        narrow.addEventListener('change',layout);
+    }
     const all = [...document.querySelectorAll('[data-decision]')];
     const more = document.getElementById('decision-more');
     if (more) {
@@ -63,7 +84,7 @@
                     input.type='checkbox';
                     input.checked=value;
                 } else {
-                    input.required=!optional;
+                    input.required=!optional && key!=='issue' && key!=='citation';
                     if (typeof value==='number'||value===null) {
                         input.type='number';
                         input.step=optional||key.endsWith('Pct')?'any':'1';
