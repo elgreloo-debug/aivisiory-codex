@@ -5,6 +5,55 @@
   if(!root)return;
   const lang=document.documentElement.lang;
   const t=(ru,uk,en)=>({ru,uk,en})[lang];
+  const selected=$('selected-url-id');
+  const list=$('url-list');
+  const start=$('project-start');
+  const workflow=$('project-jump')?.previousElementSibling;
+  const primary=workflow?.matches('nav.line') && workflow.querySelector('a.button');
+  if(start && primary) workflow.before($('report-overview'));
+  if(selected && list){
+    const form=$('service-form');
+    const context=document.createElement('p');
+    context.id='service-page-context';
+    context.setAttribute('aria-live','polite');
+    form?.prepend(context);
+    const updatePage=()=>{
+      const picked=Number(selected.value)>0;
+      const available=picked || Boolean(list.querySelector('.select-url'));
+      const target=picked?'#check-page':available?'#project-pages':'#page-intake';
+      if(primary && available){
+        primary.href=target;
+        primary.textContent=picked?t('Проверить страницу','Перевірити сторінку','Check a page')
+          :t('Выбрать страницу','Вибрати сторінку','Choose a page');
+      }
+      if(start && start.dataset.stage==='empty' && available){
+        start.dataset.stage='ready';
+        start.querySelector('[data-step=empty]').hidden=true;
+        start.querySelector('[data-step=ready]').hidden=false;
+      }
+      const link=document.createElement('a');
+      link.href=target;
+      link.textContent=picked?t('Сменить страницу','Змінити сторінку','Change page')
+        :available?t('Выбрать страницу','Вибрати сторінку','Choose a page')
+        :t('Добавить страницу','Додати сторінку','Add a page');
+      if(picked){
+        const address=document.createElement('bdi');
+        address.textContent=$('selected-url').textContent;
+        context.replaceChildren(t('Выбрана страница','Вибрано сторінку','Selected page')+' · ',address,' ',link);
+      }else context.replaceChildren(link);
+    };
+    selected.addEventListener('change',updatePage);
+    if(!Number(selected.value)){
+      const observer=new MutationObserver(()=>{
+        if(list.querySelector('.select-url')){
+          observer.disconnect();
+          updatePage();
+        }
+      });
+      observer.observe(list,{childList:true});
+    }
+    updatePage();
+  }
   const search=$('service-search');
   if(search){
     for(const link of $('seo-menu').querySelectorAll('a[data-demo]')){

@@ -11,7 +11,8 @@ final class ProjectAudit {
             // Reuse the workspace connection when dispatched at top level.
             $connection=($GLOBALS['db']??null) instanceof \PDO ? $GLOBALS['db'] : \AIVisiory\Infrastructure\Db::connect();
             $reports=ServiceDigest::read($connection,$identity['tenant_id'],$identity['user_id'],$project);
-            echo ServiceDigest::render($reports,$project,$lang);
+            $start=$reports?[]:ServiceDigest::startState($connection,$identity['tenant_id'],$identity['user_id'],$project);
+            echo ServiceDigest::render($reports,$project,$lang,$start);
         } catch (\RuntimeException) {
             echo '<p role="alert">',$t('Сводка отчётов недоступна. Обновите страницу.','Зведення звітів недоступне. Оновіть сторінку.','Reports unavailable. Reload this page.'),'</p>';
         }

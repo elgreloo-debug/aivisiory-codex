@@ -52,7 +52,50 @@ final class ServiceDigest
         return $rows;
     }
 
-    public static function render(array $rows,int $project,string $lang):string
+    /** First service visit. Pages are shared, checks and saved copies are personal. */
+    public static function startState(\PDO $db,int $tenant,int $user,int $project):array
+    {
+        LocalReportStore::project($db,$tenant,$user,$project);
+        $q=$db->prepare("SELECT EXISTS(SELECT 1 FROM project_urls WHERE tenant_id=? AND project_id=?) AS has_page,
+            (SELECT id FROM seo_page_checks WHERE tenant_id=? AND project_id=? AND user_id=? ORDER BY id DESC LIMIT 1) AS check_id,
+            (SELECT id FROM local_page_reports WHERE tenant_id=? AND project_id=? AND user_id=? ORDER BY id DESC LIMIT 1) AS copy_id");
+        $q->execute([$tenant,$project,$tenant,$project,$user,$tenant,$project,$user]);
+        $state=$q->fetch(\PDO::FETCH_ASSOC);
+        if(!$state['has_page'])return ['stage'=>'empty'];
+        if(!$state['check_id']&&!$state['copy_id'])return ['stage'=>'ready'];
+        $sql=[];
+        $args=[];
+        foreach(['check_id'=>['seo_page_checks','checked_at'],'copy_id'=>['local_page_reports','created_at']] as $key=>[$table,$date]){
+            if(!$state[$key])continue;
+            $sql[]="SELECT r.id,r.url_id,u.url,r.$date AS stamp,'$key' AS kind FROM $table r
+                JOIN project_urls u ON u.id=r.url_id AND u.tenant_id=r.tenant_id AND u.project_id=r.project_id
+                WHERE r.id=? AND r.tenant_id=? AND r.project_id=? AND r.user_id=?";
+            array_push($args,$state[$key],$tenant,$project,$user);
+        }
+        $q=$db->prepare(implode(' UNION ALL ',$sql).' ORDER BY stamp DESC,kind LIMIT 1');
+        $q->execute($args);
+        $row=$q->fetch(\PDO::FETCH_ASSOC);
+        return $row?['stage'=>'checked']+$row:['stage'=>'ready'];
+    }
+
+    private static function welcome(array $state,int $project,string $lang,callable $t,callable $e):string
+    {
+        $stage=$state['stage']??'empty';
+        $html='<div id="project-start" data-stage="'.$e($stage).'" aria-live="polite">';
+        if($stage==='checked'){
+            $check=$state['kind']==='check_id';
+            $query=['project_id'=>$project,'lang'=>$lang];
+            $link=$check?'/aivisiory/seo-action-workspace?'.http_build_query($query+['url_id'=>$state['url_id'],'check_id'=>$state['id']])
+                :'/aivisiory/analysis-workspace?'.http_build_query($query+['report_id'=>$state['id']]).'#saved-report';
+            return $html.'<p>'.($check?$t('Проверка страницы','Перевірка сторінки','Page check'):$t('Анализ копии HTML','Аналіз копії HTML','Saved HTML analysis'))
+                .' · '.$e($state['stamp']).'<br><bdi>'.$e($state['url']).'</bdi></p><a href="'.$e($link).'">'
+                .($check?$t('Посмотреть проблемы и задачи','Переглянути проблеми й завдання','Review issues and tasks'):$t('Открыть отчёт по копии','Відкрити звіт за копією','Open saved HTML report')).'</a></div>';
+        }
+        return $html.'<p data-step="empty"'.($stage==='empty'?'':' hidden').'>'.$t('Добавьте адрес одной страницы сайта, чтобы узнать, что мешает её продвижению.','Додайте адресу однієї сторінки сайту, щоб з’ясувати, що заважає її просуванню.','Add one page URL to find out what could limit its visibility.').'</p>'
+            .'<p data-step="ready"'.($stage==='ready'?'':' hidden').'>'.$t('Выберите сохранённую страницу и запустите проверку. В отчёте вы увидите проблемы и способы их исправить.','Виберіть збережену сторінку й запустіть перевірку. У звіті ви побачите проблеми та способи їх усунення.','Choose a saved page and run a check to see issues and how to fix them.').'</p></div>';
+    }
+
+    public static function render(array $rows,int $project,string $lang,array $start=[]):string
     {
         $i=match($lang){'ru'=>0,'uk','ua'=>1,default=>2};
         $t=static fn(...$labels)=>$labels[$i];
@@ -97,10 +140,11 @@ final class ServiceDigest
             $links[$order][]='<li><a href="'.$e($href).'">'.$title.' — '.$e($label).'</a></li>';
         }
         ksort($links);
-        $fallback=$count?$t('Проверьте данные и даты отчётов перед выбором задачи.','Перевірте дані та дати звітів перед вибором завдання.','Check report inputs and dates before choosing a task.')
-            :$t('Начните с проверки одной страницы.','Почніть з перевірки однієї сторінки.','Start by checking one page.').' <a href="#page-intake">'.$t('Добавить URL','Додати URL','Add a URL').'</a>';
-        return '<section class="panel" id="report-overview"><h2>'
-            .$t('Приоритет по последним отчётам','Пріоритет за останніми звітами','Priority from recent reports').'</h2>'.($next['html']??'<p>'.$fallback.'</p>')
+        $heading=$count?$t('Приоритет по последним отчётам','Пріоритет за останніми звітами','Priority from recent reports')
+            :$t('Следующий шаг','Наступний крок','Next step');
+        $body=$next['html']??($count?'<p>'.$t('Проверьте данные и даты отчётов перед выбором задачи.','Перевірте дані та дати звітів перед вибором завдання.','Check report inputs and dates before choosing a task.').'</p>'
+            :self::welcome($start,$project,$lang,$t,$e));
+        return '<section class="panel" id="report-overview"><h2>'.$heading.'</h2>'.$body
             .'<details><summary>'.$t('Последний отчёт каждого сервиса','Останній звіт кожного сервісу','Latest report per service')
             .' · '.$count.' / '.array_sum(array_map('count',$links)).'</summary><ul>'.implode('',array_merge(...array_values($links))).'</ul></details></section>';
     }

@@ -8,6 +8,7 @@ from local_browser_fixture import fixture
 if not __debug__ or os.environ.get('AIVISIORY_ENV')!='test' or os.environ.get('AIVISIORY_DISPOSABLE_DB')!='YES':
     raise RuntimeError('Test fixture required')
 base='http://127.0.0.1:'+str(int(os.environ['PUBLIC_TEST_PORT']))
+fixture=fixture.replace("['service_import_sessions','service_runs']","['service_import_sessions','service_runs','project_urls']")
 with subprocess.Popen([os.environ['PHP_BIN'],'-r',fixture],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as child:
     try:
         sid,_,project=json.loads(child.stdout.readline())
@@ -30,6 +31,20 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-r',fixture],stdin=subprocess.PIPE
             page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
             page.route('**/*',intercept)
             page.goto(f'{base}/aivisiory/analysis-workspace?project_id={project}&lang=ru')
+            page.locator('#project-start[data-stage="empty"]').wait_for()
+            page.locator('#intake-form textarea').fill('https://large.example/alpha\nhttps://large.example/beta')
+            page.locator('#intake-form [data-mode=preview]').click()
+            page.locator('#save-urls').click()
+            page.locator('#project-start[data-stage="ready"]').wait_for()
+            page.locator('nav.line a.button[href="#project-pages"]').click()
+            options=page.locator('#url-list .select-url')
+            assert options.count()==2
+            for option in options.all():
+                option.press('Enter')
+                assert page.locator('#service-page-context bdi').text_content()==option.get_attribute('data-url')
+            assert page.locator('nav.line a.button[href="#check-page"]').count()==1
+            page.reload()
+            page.locator('#project-start[data-stage="ready"]').wait_for()
             details=page.locator('#service-workbench > details').first
             if not details.evaluate('e=>e.open'):
                 details.locator('summary').first.press('Enter')
@@ -50,6 +65,9 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-r',fixture],stdin=subprocess.PIPE
             child.stdin.write('read\n')
             child.stdin.flush()
             assert json.loads(child.stdout.readline())[-1]==1
+            page.reload()
+            page.locator('#report-overview').wait_for()
+            assert not page.locator('#project-start').count()
             browser.close()
         print('PASS committed response lost, draft retained, explicit retry, one saved report')
     finally:
