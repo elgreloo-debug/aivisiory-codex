@@ -17,7 +17,12 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
         (sid,other),project,report,url_id=json.loads(proc.stdout.readline())
         with sync_playwright() as pw:
             browser=getattr(pw,engine).launch(**({'executable_path':os.environ['CHROME_BIN']} if engine=='chromium' else {}))
-            page=browser.new_page(viewport={'width':360,'height':800})
+            mobile=os.getenv('REPORT_MOBILE')=='1'
+            if mobile:
+                assert engine in ('webkit','chromium'),engine
+            profile=pw.devices['iPhone 14'] if mobile else {'viewport':{'width':360,'height':800}}
+            page=browser.new_page(**profile)
+            sizes=[(844,390),(390,844)] if mobile else [(320,850),(1366,850)]
             axe=Path(os.environ['AXE_SCRIPT'])
             assert axe.is_file()
 
@@ -49,14 +54,19 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     guide=root.locator('.service-next')
                     assert guide.count()==1,(lang,mode)
                     assert guide.locator('h4').inner_text()=={'ru':'Следующий шаг','uk':'Наступний крок','en':'Next step'}[lang]
-                    guide.locator('a[href="#service-measures"]').click()
+                    jump=guide.locator('a[href="#service-measures"]')
+                    if mobile:
+                        jump.tap()
+                    else:
+                        jump.click()
                     assert page.evaluate("document.activeElement.id==='service-measures'"),(lang,mode)
                 assert not root.locator('dl.metrics dt').evaluate_all(
                     r"els=>els.some(el=>/^[a-z]+(_[a-z]+)+$/.test(el.textContent.trim()))"),(lang,mode)
 
-                for width in (320,1366):
-                    page.set_viewport_size({'width':width,'height':850})
+                for width,height in sizes:
+                    page.set_viewport_size({'width':width,'height':height})
                     page.evaluate('new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))')
+                    assert page.evaluate('innerWidth')==width,(lang,mode,width)
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,mode,width)
                     assert root.evaluate('''el=>[...el.querySelectorAll('.service-evidence pre')].every(n=>
                         n.scrollHeight<=n.clientHeight+1 || (n.tabIndex===0 && n.getAttribute('aria-label')))'''),(lang,mode,width)
@@ -64,7 +74,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 assert not violations,(lang,mode,violations)
                 seen.add((lang,mode))
             assert len(seen)==117 and not errors,errors
-            print('PASS',engine,'117 HTML reports, 320/1366 widths and axe on expanded desktop report')
+            print('PASS',engine,'117 HTML reports', '844/390 and mobile axe' if mobile else '320/1366 and desktop axe')
             browser.close()
     finally:
         proc.stdin.close()
