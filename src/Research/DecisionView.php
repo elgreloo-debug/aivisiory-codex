@@ -70,6 +70,7 @@ $bar=ProjectBar::render(ProjectBar::options($db,$id['tenant_id'],$id['user_id'])
 <link rel="stylesheet" href="/aivisiory/assets/css/cabinet.css">
 <link rel="stylesheet" href="/aivisiory/assets/css/vision.css">
 <script defer src="/aivisiory/assets/js/cabinet.js"></script>
+<script defer src="/aivisiory/assets/js/vision.js"></script>
 <script defer src="/aivisiory/assets/js/decisions.js"></script>
 </head><body class="study-client"><?=ClientRail::html('study',$lang,$project,$host)?>
 <header><a href="<?=$e($base)?>#project-decisions">← <?=$e($host)?></a> · AIVisiory</header>

@@ -29,6 +29,23 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 res=page.goto(url)
                 print(study,res.status,page.title(),flush=True)
                 assert res.ok
+                toggle=page.locator('.v-toggle')
+                toggle.press('Enter')
+                current=page.locator('#vision-menu [aria-current]')
+                assert current.count()==1 and current.is_visible()
+                assert current.evaluate('a=>document.activeElement===a && a.hash==="#project-decisions"')
+                page.keyboard.press('Escape')
+                assert toggle.evaluate('b=>document.activeElement===b && b.getAttribute("aria-expanded")==="false"')
+                assert page.locator('#vision-menu').is_hidden()
+                if study==22:
+                    page.locator('.v-project-links>summary').press('Enter')
+                    assert page.locator('.project-bar nav').is_visible()
+                    page.set_viewport_size({'width':1366,'height':820})
+                    page.locator('.project-bar>nav').wait_for()
+                    assert current.is_visible() and toggle.is_hidden()
+                    page.set_viewport_size({'width':360,'height':800})
+                    page.locator('.v-project-links>summary').wait_for()
+                    assert page.locator('.project-bar select').input_value()==str(project)
                 page.locator('#edit-input summary').click()
                 assert page.locator('#decision-fields input').count()>0
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')

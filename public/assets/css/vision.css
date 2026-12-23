@@ -580,3 +580,57 @@ body main .v-today :is(a,summary),body main .v-guide summary{scroll-margin-top:1
  body main .v-today .v-primary{width:100%}
  body main .v-today-row{gap:.55rem}
 }
+
+/* Consistent form targets, including text inputs without an explicit type. */
+body main form :is(input:not([type=checkbox],[type=radio],[type=hidden]),select,textarea,button){
+ min-height:44px;max-width:100%;box-sizing:border-box
+}
+body main form input:not([type]){
+ display:block;width:100%;margin-block:.35rem .85rem;border:1px solid #8485a3;border-radius:9px;padding:.6rem .75rem;font:inherit;color:#171839;background:#fff
+}
+body :is(main,.top,.client-rail) :focus-visible,body .v-toggle:focus-visible{
+ outline:3px solid #4d36ce;outline-offset:3px;box-shadow:0 0 0 3px white
+}
+body .client-rail :focus-visible{outline-color:#bcb0ff;box-shadow:none}
+body main header.project-bar form label,body main header.project-bar select{min-width:0}
+body main header.project-bar summary{padding-block:.5rem;cursor:pointer;color:#4935ab}
+body main #project-decisions p:has(>a){margin:.5rem 0}
+body main #project-decisions p>a{
+ display:flex;align-items:center;min-height:44px;padding:.65rem .9rem;box-sizing:border-box;
+ border:1px solid #dfdff4;border-radius:10px;background:#f6f6ff;color:#36268c;font-weight:600;text-decoration:none
+}
+body main #project-decisions p>a:hover{border-color:#9783ed;background:#efebff;text-decoration:underline}
+body main #project-decisions summary{padding:.7rem 0;color:#4935ab;cursor:pointer}
+@media(max-width:69.999rem){
+ .client-dashboard header.top{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:6px;flex-wrap:wrap}
+ .client-dashboard header.top .v-toggle{margin:0;min-height:44px}
+ .client-dashboard header.top .v-bell{margin-inline-start:auto}
+ body nav.client-rail.v-open{max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain}
+}
+@media(max-width:720px){
+ .client-dashboard header.top .brand{display:none}
+ body main form :is(input,select,textarea){font-size:16px}
+ body main header.project-bar .v-project-links{margin:4px 0 0;padding:0;border:0;box-shadow:none;background:transparent}
+ body main header.project-bar .v-project-links>summary{min-height:44px;box-sizing:border-box;padding:.65rem .3rem}
+ body main header.project-bar nav a{min-height:44px}
+ body main header.project-bar form,body main#decisions>form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.5rem}
+ body main header.project-bar form label,body main#decisions>form label{display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem;min-width:0}
+ body main header.project-bar select,body main#decisions>form select{width:100%;text-overflow:ellipsis}
+ .line:has(>a.button:is([href="#page-intake"],[href="#check-page"])) a:not(.button){
+   display:block;width:100%;padding:.6rem .5rem;text-align:center;box-sizing:border-box;background:#fff;border:1px solid #cbc7e8;border-radius:9px;text-wrap:balance
+ }
+}
+@media(max-width:69.999rem){
+ body.study-client>header:has(.v-toggle),.analysis-client main>header:has(.v-toggle){
+   display:flex;flex-flow:row wrap;align-items:center;gap:.5rem;padding:.5rem .75rem
+ }
+ body.study-client>header .v-toggle,.analysis-client main>header .v-toggle{margin:0;min-height:44px}
+ body.study-client>header a{min-width:0;overflow-wrap:anywhere}
+ .analysis-client main>header:has(.v-toggle) .brand{display:none}
+ .analysis-client main>header:has(.v-toggle) nav{margin-inline-start:auto;flex-wrap:wrap}
+}
+@media(max-width:720px){
+ body:is(.study-client,.v-site) main header.project-bar .v-project-links nav{flex-wrap:wrap;gap:6px}
+ body:is(.study-client,.v-site) main header.project-bar .v-project-links nav a{min-height:44px;white-space:normal}
+}
+body.v-site main #import-signals>summary{min-height:44px;padding-block:.6rem;box-sizing:border-box;font-weight:600}

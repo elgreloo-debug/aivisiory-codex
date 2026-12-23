@@ -50,6 +50,86 @@ const dash=base+'dashboard';
 const account=path=>dash+'/'+path+'?lang='+lang;
 const main=q('main');
 if(!main)return;
+// Move the original controls so form values and help state survive rotation.
+const bar=q('header.project-bar',main);
+if(bar){
+  const menu=q(':scope > nav',bar);
+  const help=q(':scope > details',bar);
+  if(menu&&help){
+    const narrow=matchMedia('(max-width:720px)');
+    const group=node('details','v-project-links');
+    group.append(node('summary','',t('Разделы проекта и помощь','Розділи проєкту та допомога','Project sections and help')));
+    const layout=()=>{
+      if(narrow.matches){
+        group.open=help.open||menu.contains(document.activeElement);
+        group.append(menu,help);
+        bar.append(group);
+      }else{
+        bar.append(menu,help);
+        group.remove();
+      }
+    };
+    layout();
+    narrow.addEventListener('change',layout);
+  }
+}
+// Use the server-selected tool, never a pending change to the filter.
+const purpose=q('#report-about .page-purpose, .v-site .report-title .page-purpose');
+if(purpose){
+  const id=q('select[name=research] option[selected]',main)?.value;
+  const tips={
+    44: ['Сравните позиции одного запроса по дням. Проверьте, какая страница потеряла место.', 'Порівняйте позиції запиту за днями. Знайдіть сторінку, яка втратила місце.', 'Compare daily ranks for one query and identify the page that lost ground.'],
+    45: ['Сравните один запрос в разных регионах и на разных устройствах.', 'Порівняйте один запит у різних регіонах і на різних пристроях.', 'Compare the same query across regions and devices.'],
+    46: ['Посмотрите, какие страницы входят в первую десятку Google и чем они отличаются от вашей.', 'Порівняйте свою сторінку з першою десяткою Google.', 'Compare your page with the top ten Google results.'],
+    47: ['Найдите сайты, с которыми вы чаще всего конкурируете за одни и те же запросы.', 'Знайдіть сайти, з якими ви конкуруєте за ті самі запити.', 'Find the sites competing for the same search queries as yours.'],
+    48: ['Сравните оценки посещаемости конкурентов. Сверяйте свой трафик с аналитикой сайта.', 'Порівняйте оцінки трафіку конкурентів. Звірте свій трафік з аналітикою сайту.', 'Compare competitor traffic estimates. Check your own traffic against site analytics.'],
+    49: ['Найдите сильные страницы конкурента и сравните их содержание со своим.', 'Знайдіть сильні сторінки конкурента й порівняйте їх зі своїми.', 'Compare a competitor’s leading pages with your own content.'],
+    50: ['Выберите конкурента и найдите запросы, по которым его страницы видны в поиске.', 'Виберіть конкурента й знайдіть запити, за якими видно його сторінки.', 'Find the queries that surface a competitor’s pages.'],
+    51: ['Найдите запросы, по которым конкуренты уже видны, а ваш сайт пока нет.', 'Знайдіть запити, за якими вже видно конкурентів, але ще не ваш сайт.', 'Find queries where competitors appear but your site is missing.'],
+    52: ['Соберите варианты ключевых слов и оставьте те, которые подходят вашим клиентам.', 'Зберіть варіанти ключових слів і залиште доречні для клієнтів.', 'Collect keyword ideas and keep those relevant to your customers.'],
+    53: ['Сравните, как часто люди ищут каждую фразу. Это спрос, а не число визитов.', 'Порівняйте попит на фрази. Частота пошуку не дорівнює кількості візитів.', 'Compare how often people search each phrase. Search volume differs from visits.'],
+    54: ['Сопоставьте спрос и сложность выхода в топ, чтобы выбрать достижимые запросы.', 'Порівняйте попит і складність просування, щоб обрати досяжні запити.', 'Weigh demand against ranking difficulty to select attainable queries.'],
+    55: ['Сравните примерную стоимость рекламного перехода по ключевым словам.', 'Порівняйте орієнтовну ціну рекламного переходу за ключовими словами.', 'Compare estimated advertising costs per click across keywords.'],
+    56: ['Проверьте сезонность спроса, прежде чем объяснять падение визитов ошибками сайта.', 'Перевірте сезонність попиту перед пошуком причин падіння трафіку.', 'Check whether seasonal demand could explain a drop in visits.'],
+    57: ['Сравните выдачу в разные дни и найдите страницы, которые сменили лидеров.', 'Порівняйте видачу за різні дні й знайдіть нових лідерів.', 'Compare results across dates to see which pages took the lead.'],
+    58: ['Оцените, насколько заметен сайт по выбранным запросам. Сравнивайте одинаковые наборы фраз.', 'Оцініть видимість сайту за тим самим набором запитів.', 'Compare site visibility using a consistent set of search terms.'],
+    59: ['Сравните свою долю видимости с конкурентами в одном регионе.', 'Порівняйте свою частку видимості з конкурентами в одному регіоні.', 'Compare your share of search visibility with competitors in one region.'],
+    60: ['Узнайте, какие сайты ссылаются на вас и на какие страницы ведут ссылки.', 'Знайдіть сайти, які посилаються на вас, і цільові сторінки.', 'See who links to you and where each link leads.'],
+    61: ['Проверьте потерянные ссылки и выберите те, которые стоит восстановить.', 'Перевірте втрачені посилання й виберіть важливі для відновлення.', 'Review lost links and decide which are worth recovering.'],
+    62: ['Сравните число разных сайтов, ссылающихся на вас, с общим числом ссылок.', 'Порівняйте кількість сайтів, які посилаються на вас, із кількістю посилань.', 'Compare unique referring sites with total backlinks.'],
+    63: ['Проверьте, совпадает ли текст ссылки с содержанием целевой страницы.', 'Звірте текст посилання зі змістом цільової сторінки.', 'Check whether each link’s wording matches its destination.'],
+    64: ['Откройте источник и проверьте контекст ссылки до решения о её удалении.', 'Перевірте джерело й контекст посилання перед видаленням.', 'Check the source and context before removing any flagged link.'],
+    65: ['Найдите сайты, которые ссылаются на конкурентов и пока не ссылаются на вас.', 'Знайдіть сайти, які посилаються на конкурентів, але ще не на вас.', 'Find sites linking to competitors but not to you.'],
+    66: ['Выберите тематические площадки, читателям которых пригодится ваш материал.', 'Оберіть майданчики, читачам яких буде корисний ваш матеріал.', 'Choose relevant sites whose readers could benefit from your content.'],
+    67: ['Найдите внешние ссылки на недоступные страницы. Проверьте адрес перед настройкой перенаправления.', 'Знайдіть посилання на недоступні сторінки й перевірте адресу перед перенаправленням.', 'Find links to unavailable pages and verify the destination before redirecting.'],
+    68: ['Сравните приобретённые и потерянные ссылки за один период.', 'Порівняйте нові й втрачені посилання за один період.', 'Compare links gained and lost over the same period.'],
+    69: ['Сравните силу ссылочного профиля доменов по одной шкале. Это оценка сервиса, а не Google.', 'Порівняйте профілі доменів за шкалою сервісу. Це не оцінка Google.', 'Compare domain link profiles on the same provider scale. This is not a Google score.'],
+    70: ['Найдите страницы с сильными внешними ссылками и проверьте, куда они ведут пользователей дальше.', 'Знайдіть сторінки із сильними зовнішніми посиланнями й перевірте переходи з них.', 'Find pages with strong backlinks and review their outgoing links.'],
+    71: ['Найдите материалы по теме и проверьте, на какие вопросы они ещё не ответили.', 'Знайдіть матеріали за темою й визначте питання без відповіді.', 'Find relevant articles and identify unanswered questions.'],
+    72: ['Оцените, сколько могли бы стоить похожие переходы из рекламы. Это не выручка.', 'Оцініть вартість подібних рекламних переходів. Це не дохід.', 'Estimate the ad cost of similar traffic. This is not revenue.'],
+    73: ['Проверьте, есть ли у запроса обзор Google AI и упоминается ли в нём ваш сайт.', 'Перевірте наявність огляду Google AI та згадку вашого сайту.', 'Check whether a Google AI Overview appears and cites your site.'],
+    74: ['Найдите упоминания бренда и проверьте контекст каждого источника.', 'Знайдіть згадки бренду й перевірте контекст джерел.', 'Find brand mentions and check their context.'],
+    75: ['Узнайте, кто размещает рекламу по вашим запросам.', 'Дізнайтеся, хто рекламується за вашими запитами.', 'See who advertises for your target queries.'],
+    76: ['Найдите фразы, по которым конкуренты показывают рекламу.', 'Знайдіть фрази, за якими конкуренти показують рекламу.', 'Find the terms competitors advertise on.'],
+    77: ['Сравните предложения в объявлениях с содержанием своих посадочных страниц.', 'Порівняйте пропозиції в рекламі зі своїми цільовими сторінками.', 'Compare ad offers with your landing page content.'],
+    78: ['Проверьте, какие компании видны в Картах Google рядом с клиентом.', 'Перевірте, які компанії видно на Картах Google поблизу клієнта.', 'See which businesses appear on Google Maps near the customer.'],
+    79: ['Сравните позиции по точкам на карте и найдите районы со слабой видимостью.', 'Порівняйте позиції на карті й знайдіть райони з низькою видимістю.', 'Compare map positions to identify areas with low visibility.'],
+    80: ['Начните с повторяющихся жалоб и отзывов, которым нужен ответ.', 'Почніть із повторюваних скарг і відгуків, що потребують відповіді.', 'Start with recurring complaints and reviews that need a reply.'],
+    81: ['Определите, хочет человек узнать, сравнить или купить. Проверьте, отвечает ли страница этой цели.', 'Визначте мету пошуку й перевірте, чи відповідає їй сторінка.', 'Check whether the page helps visitors learn, compare or buy as intended.'],
+    82: ['Сравните темы и форматы конкурента со своими. Выберите одно отличие для проверки.', 'Порівняйте теми й формати конкурента зі своїми. Оберіть одну відмінність для перевірки.', 'Compare topics and formats with a competitor and pick one difference to test.'],
+    83: ['Расставьте темы по приоритету и выберите материал для ближайшей публикации.', 'Розставте пріоритети тем і виберіть наступну публікацію.', 'Prioritize topics and choose your next publication.'],
+    84: ['Проверьте цель материала, структуру и вопросы, на которые должен ответить автор.', 'Перевірте мету, структуру й питання для автора.', 'Review the article goal, outline and questions for the writer.'],
+    85: ['Проверьте черновик и заголовок. После правок повторите проверку текста.', 'Перевірте чернетку й заголовок. Повторіть перевірку після змін.', 'Check the draft and title, then review the revised copy again.'],
+    86: ['Сравните содержание страницы с темами, которые важны для читателя.', 'Порівняйте зміст сторінки з темами, важливими для читача.', 'Check which topics your page covers and what readers still need.'],
+    87: ['Проверьте исходные допущения перед использованием прогноза посещаемости.', 'Перевірте вихідні припущення прогнозу відвідуваності.', 'Check the underlying assumptions before using the traffic forecast.'],
+    88: ['Прочитайте примеры упоминаний и проверьте, верно ли определён их тон.', 'Перегляньте згадки й перевірте правильність оцінки їхнього тону.', 'Read sample mentions to verify their sentiment labels.'],
+    89: ['Выберите рекомендацию и сверьте её с данными проекта перед изменениями.', 'Виберіть пораду й звірте її з даними проєкту перед змінами.', 'Check a recommendation against project data before acting.'],
+    90: ['Сформулируйте вопрос об одной странице и укажите период для сравнения.', 'Поставте питання про одну сторінку й зазначте період порівняння.', 'Ask about one page and specify a comparison period.'],
+    91: ['Сравните возможную прибыль с затратами и проверьте исходные допущения.', 'Порівняйте можливий прибуток із витратами та перевірте припущення.', 'Compare potential profit against costs and check the assumptions.'],
+    92: ['Разделите задачи на три этапа и назначьте дату проверки результата каждого этапа.', 'Поділіть завдання на три етапи й призначте дати перевірки результатів.', 'Split tasks into three phases and set a review date for each.'],
+  };
+  if(tips[id])purpose.textContent=t(...tips[id]);
+}
 const old=q('.client-rail');
 const rail=old||node('nav','client-rail');
 const routeProject=new URLSearchParams(location.search).get('project_id');
@@ -117,6 +197,7 @@ if(!q('body>aside')){
   if(params.get('research')==='47')selected=items.find(a=>a.href?.endsWith('&research=47'));
   if(location.pathname===dash+'/recommendations')selected=items[4];
   if(location.pathname===dash+'/competitors')selected=items.find(a=>a.href?.endsWith('&research=47'))||selected;
+  if(project&&study&&!selected)selected=items[2];
   if(selected)selected.setAttribute('aria-current','page');
   const shortcuts=all('.cr-anchor',rail);
   const host=q('.cr-host',rail);
@@ -133,23 +214,20 @@ if(!q('body>aside')){
       base+'seo-action-workspace?lang='+lang+'&project_id='+project+'&plan=1');
     if(location.pathname===base+'seo-action-workspace')plan.setAttribute('aria-current','page');
     const reports=tools.pop();
-    rail.append(pages,plan,
-      group(t('Анализ сайта','Аналіз сайту','Site analysis'),[audit,...tools]),
-      group(t('Отчёты и контроль','Звіти й контроль','Reports and tracking'),[tasks,monitor,history,reports]));
-    if(location.pathname===base+'analysis-workspace'&&['#monitor-panel','#project-audit','#project-reports'].includes(location.hash)){
-      const target=all('a',rail).find(a=>a.hash===location.hash);
-      if(target){
-        selected?.removeAttribute('aria-current');
-        target.setAttribute('aria-current','page');
-        target.closest('details').open=true;
-      }
+    const checks=anchor('project-decisions',t('Что проверить сегодня','Що перевірити сьогодні','What to check today'),'check');
+    if(q('#decisions')){
+      selected?.removeAttribute('aria-current');
+      checks.setAttribute('aria-current','page');
     }
+    rail.append(pages,plan,
+      group(t('Анализ сайта','Аналіз сайту','Site analysis'),[audit,checks,...tools]),
+      group(t('Отчёты и контроль','Звіти й контроль','Reports and tracking'),[tasks,monitor,history,reports]));
   }else if(q('#report-config')){
     rail.append(...items.slice(2));
   }else if(q('#create-site')){
     rail.append(nav('folder',t('Добавить сайт','Додати сайт','Add site'),'#create-site'));
   }
-  if(!project||q('#project-jump')){
+  if(!project||q('#project-jump, #decisions')){
     // Keep quick links only when their destination exists in this view.
     for(let i=shortcuts.length-1;i>=0;i--){
       const a=shortcuts[i];
@@ -182,6 +260,20 @@ if(!q('body>aside')){
     else if(section===account('notifications'))foot.prepend(nav('bell',t('Уведомления','Сповіщення','Notifications'),section));
   }
   if(!q('[aria-current]',rail)&&!project)sites.setAttribute('aria-current','true');
+  // Same-document navigation must also follow Back and Forward.
+  const initial=q('[aria-current=page]',rail)||q('[aria-current]',rail);
+  const syncNavigation=()=>{
+    const local=location.hash&&document.getElementById(location.hash.slice(1))&&
+      all('a',rail).find(a=>a.pathname===location.pathname&&a.hash===location.hash);
+    const target=local||initial;
+    if(!target)return;
+    for(const a of all('[aria-current]',rail))a.removeAttribute('aria-current');
+    target.setAttribute('aria-current',local?'location':'page');
+    const group=target.closest('details');
+    if(group)group.open=true;
+  };
+  syncNavigation();
+  window.addEventListener('hashchange',syncNavigation);
   const open=node('button','v-toggle',t('☰  Меню','☰  Меню','☰  Menu'));
   open.type='button';
   rail.id='vision-menu';
@@ -189,17 +281,30 @@ if(!q('body>aside')){
   const toggle=show=>{
     rail.classList.toggle('v-open',show);
     open.setAttribute('aria-expanded',String(show));
+    if(show){
+      const current=q('[aria-current]',rail)||brand;
+      const group=current.closest('details');
+      if(group)group.open=true;
+      current.focus({preventScroll:true});
+      current.scrollIntoView({block:'nearest'});
+    }
   };
   toggle(false);
   open.onclick=()=>toggle(!rail.classList.contains('v-open'));
-  rail.before(open);
+  const top=q('.client-dashboard header.top');
+  const toolbar=top||q('.study-client>header, .analysis-client main>header:has(.brand)');
+  if(toolbar)toolbar.prepend(open);
+  else rail.before(open);
+  matchMedia('(min-width:70rem)').addEventListener('change',()=>toggle(false));
+  document.addEventListener('focusin',e=>{
+    if(rail.classList.contains('v-open')&&!rail.contains(e.target)&&e.target!==open)toggle(false);
+  });
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&rail.classList.contains('v-open')){toggle(false);open.focus();}
   });
   document.addEventListener('click',e=>{
     if(e.target!==open&&(!rail.contains(e.target)||e.target.closest('a')))toggle(false);
   });
-  const top=q('.client-dashboard header.top');
   if(top){
     const notify=nav('bell','',account('notifications'));
     notify.setAttribute('aria-label',t('Уведомления','Сповіщення','Notifications'));
@@ -498,7 +603,8 @@ if(report){
       }
     };
 
-    tabs.onclick=e=>{if(e.target.hash)selectTab(e.target.hash);};
+    const syncTab=()=>selectTab([...tabs.children].some(a=>a.hash===location.hash)?location.hash:'#saved-report');
+    window.addEventListener('hashchange',syncTab);
     values.forEach((v,i)=>{
       const card=node('div','v-card v-p'+i);
       const bar=node('progress');bar.max=total||1;bar.value=v;
@@ -550,7 +656,7 @@ if(report){
       dimensions.id='v-categories';
       tabs.append(link(t('Категории','Категорії','Categories'),'#v-categories'));
     }
-    selectTab([...tabs.children].some(a=>a.hash===location.hash)?location.hash:'#saved-report');
+    syncTab();
     if(dimensions.children.length>1)lower.append(dimensions);
     view.append(header,tabs,cards,lower);
     if(project){
