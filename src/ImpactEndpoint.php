@@ -13,6 +13,10 @@ final class ImpactEndpoint {
   $project=self::id($query['project_id']??null);
   $url=self::id($query['url_id']??null);
   if(!Security::projectAccess($db,$identity['tenant_id'],$identity['user_id'],$project)||!Security::urlAccess($db,$identity['tenant_id'],$project,$url))throw new \RuntimeException('FORBIDDEN');
+  if(($query['source']??null)==='geo'&&($query['metric']??null)==='page_citations'){
+   require_once __DIR__.'/PageCitations.php';
+   return \AIVisiory\Impact\PageCitations::read($db,$identity['tenant_id'],$identity['user_id'],$project,$url,$query);
+  }
   $allowed=[$project];
   $auth=['tenant_id'=>$identity['tenant_id'],'allowed_project_ids'=>$allowed,'owns_url'=>fn(int $t,int $p,int $u):bool=>Security::urlAccess($db,$t,$p,$u)];
   $request=$query;

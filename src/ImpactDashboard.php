@@ -30,10 +30,7 @@ final class ImpactDashboard {
         $country=$request['country']??'ALL';$device=$request['device']??'ALL';$searchType=$source==='gsc'?($request['search_type']??'web'):'web';
         $definition=$request['metric_definition']??'default';$version=$request['method_version']??'v1';
         foreach ([$country,$device,$searchType,$definition,$version] as $v) if (!is_string($v)||!preg_match('/^[A-Za-z0-9_-]{1,32}$/D',$v)) throw new \InvalidArgumentException('Invalid dimension');
-        $start=self::date($request['before_start']??null);$end=self::date($request['before_end']??null);$nextStart=self::date($request['after_start']??null);$nextEnd=self::date($request['after_end']??null);
-        $daysA=self::days($start,$end);$daysB=self::days($nextStart,$nextEnd);
-        if ($daysA!==$daysB || $daysA>90) throw new \InvalidArgumentException('Windows must have equal length <=90 days');
-        if ($end >= $nextStart) throw new \InvalidArgumentException('Overlapping or reversed windows');
+        [$start,$end,$nextStart,$nextEnd,$daysA]=self::windows($request);
         $fetch=fn($a,$b)=>$this->store->read($tenant,$project,$url,strtoupper($source),$a,$b,$country,$device,$searchType,$definition,$version);
         $beforeRows=$fetch($start,$end);$afterRows=$fetch($nextStart,$nextEnd);
         $currency=null;
@@ -61,6 +58,18 @@ final class ImpactDashboard {
             $trend=['row_count'=>[count($beforeRows),count($afterRows)],
                 'organic_only'=>$source==='ga4' && $metric==='organic_sessions','daily'=>[]];
             if($comparison['status']==='OBSERVED_CHANGE'){
+                // Decompose clicks using the initial CTR, then change CTR at the new volume.
+                // Both terms are observations, never attribution to a particular fix.
+                if($source==='gsc'&&$metric==='clicks'){
+                    $oldCtr=self::summarizeSafe($beforeRows,$source,'ctr',true);
+                    $newCtr=self::summarizeSafe($afterRows,$source,'ctr',true);
+                    if($oldCtr['status']==='OK'&&$newCtr['status']==='OK'){
+                        $oldVolume=array_sum(array_column($beforeRows,'impressions'));
+                        $newVolume=array_sum(array_column($afterRows,'impressions'));
+                        $volume=($newVolume-$oldVolume)*$oldCtr['value'];
+                        $trend['click_components']=['impressions'=>$volume,'ctr'=>$comparison['delta']-$volume];
+                    }
+                }
                 foreach([$beforeRows,$afterRows] as $rows){
                     $series=[];
                     foreach($rows as $row){
@@ -73,6 +82,14 @@ final class ImpactDashboard {
         }
         return $trend+['currency'=>$currency,'status'=>$comparison['status'],'source'=>strtoupper($source),'metric'=>$metric,'project_id'=>$project,'url_id'=>$url,'before_period'=>[$start,$end],'after_period'=>[$nextStart,$nextEnd],'before'=>$before,'after'=>$after,'comparison'=>$comparison,'note'=>'Observed change, not proof of causation; GSC and GA4 are distinct measurement systems.'];
     }
+    public static function windows(array $request):array {
+        $start=self::date($request['before_start']??null);$end=self::date($request['before_end']??null);$nextStart=self::date($request['after_start']??null);$nextEnd=self::date($request['after_end']??null);
+        $daysA=self::days($start,$end);$daysB=self::days($nextStart,$nextEnd);
+        if ($daysA!==$daysB || $daysA>90) throw new \InvalidArgumentException('Windows must have equal length <=90 days');
+        if ($end >= $nextStart) throw new \InvalidArgumentException('Overlapping or reversed windows');
+        return [$start,$end,$nextStart,$nextEnd,$daysA];
+    }
+
     private static function summarizeSafe(array $rows,string $source,string $metric,bool $complete):array {
         if (!$complete) return ['status'=>'INSUFFICIENT_DATA','value'=>null,'coverage'=>count($rows)];
         foreach ($rows as &$row) $row['source']=strtolower((string)$row['source']); unset($row);

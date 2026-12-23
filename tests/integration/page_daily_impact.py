@@ -16,6 +16,15 @@ seed=r"""
  $insert=$f->db->prepare("INSERT INTO impact_daily_metrics(tenant_id,project_id,url_id,source,metric_date,data_state,clicks,organic_sessions) VALUES(?,?,?,?,?,'OK',?,?)");
  foreach(['GA4','GSC'] as $src)for($i=1;$i<=14;$i++)
      $insert->execute([$f->tenant,$f->projects[0],$id,$src,sprintf('2025-01-%02d',$i),$i,3]);
+ $f->db->prepare("UPDATE impact_daily_metrics SET impressions=100,position_weighted_sum=400,key_events=2,revenue=11,currency='USD' WHERE tenant_id=?")->execute([$f->tenant]);
+ require_once 'src/ServiceWorkbench/Store.php';
+ $input=json_decode(file_get_contents('tests/fixtures/service_inputs_v276.json'),true)['inputs']['ai_mentions'];
+ foreach(['2025-01-03','2025-01-10'] as $i=>$day){
+     $data=['entity'=>$input['entity'],'responses'=>[$input['responses'][0]]];
+     $data['responses'][0]['observed_at']=$day.'T10:00:00Z';
+     $data['responses'][0]['citations']=$i?[$url]:[];
+     AIVisiory\ServiceWorkbench\Store::save($f->db,$f->tenant,$f->user,$f->projects[0],'ai_mentions',$data,bin2hex(random_bytes(16)),'ru',$id);
+ }
  fwrite(STDOUT,json_encode([$sid,$f->projects[0],$id,$f->projects[1]]).PHP_EOL);
 """
 script=fixture.replace(r'echo json_encode([$sid,$csrf,$f->projects[0]])."\n";',seed).replace(
@@ -36,6 +45,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-r',script],stdin=subprocess.PIPE,
                 panel.locator('input').fill('2025-01-14')
                 panel.locator('button').click()
                 panel.get_by_text('28 → 77',exact=False).first.wait_for()
+                assert panel.locator('.click-components').count()==1
                 panel.locator('#impact-charts summary').click()
                 assert panel.locator('tbody tr').count()==7
                 assert panel.evaluate('el=>el.scrollWidth<=el.clientWidth+1')
@@ -43,6 +53,13 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-r',script],stdin=subprocess.PIPE,
                 assert not panel.locator('tbody').count()
                 panel.locator('button').click()
                 panel.get_by_text('21 → 21',exact=False).first.wait_for()
+                for option,text in [('impressions','700 → 700'),('ctr','4% → 11%'),('average_position','4 → 4'),('key_events','14 → 14'),('revenue','77 USD → 77 USD'),('page_citations','0/1')]:
+                    panel.locator('select').last.select_option(option)
+                    panel.locator('button').click()
+                    panel.get_by_text(text,exact=False).first.wait_for()
+                    assert panel.evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+                assert panel.locator('#impact-charts a').count()==2
+                panel.locator('select').last.select_option('clicks')
                 panel.locator('#impact-days').select_option('14')
                 panel.locator('button').click()
                 panel.get_by_text('0 / 14',exact=False).first.wait_for()

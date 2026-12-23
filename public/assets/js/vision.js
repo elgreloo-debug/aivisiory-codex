@@ -1344,6 +1344,12 @@ function savedTrafficTrend(){
   const metric=field(t('Показатель','Показник','Metric'),node('select'));
   metric.add(new Option('GSC · '+t('Клики','Кліки','Clicks'),'clicks'));
   metric.add(new Option('GA4 · '+t('Органические сеансы','Органічні сеанси','Organic sessions'),'organic_sessions'));
+  metric.add(new Option('GSC · '+t('Показы','Покази','Impressions'),'impressions'));
+  metric.add(new Option('GSC · CTR','ctr'));
+  metric.add(new Option('GSC · '+t('Средняя позиция','Середня позиція','Average position'),'average_position'));
+  metric.add(new Option('GA4 · '+t('Ключевые события','Ключові події','Key events'),'key_events'));
+  metric.add(new Option('GA4 · '+t('Выручка','Виторг','Revenue'),'revenue'));
+  metric.add(new Option('GEO · '+t('Упоминания и ссылки','Згадки та посилання','Mentions and citations'),'page_citations'));
   const end=field(t('Последний день','Останній день','End date'),node('input'));
   const shifted=(ms,n)=>new Date(ms+n*86400000).toISOString().slice(0,10);
   end.type='date';end.required=true;end.min='2000-07-01';
@@ -1375,29 +1381,56 @@ function savedTrafficTrend(){
       const th=node('th','',label);th.scope='col';head.append(th);
     }
     const body=table.createTBody();
-    const peak=Math.max(1,...data.daily.flat().map(point=>point.value));
-    const number=new Intl.NumberFormat(lang);
+    const ctr=data.metric==='ctr',rank=data.metric==='average_position';
+    const peak=Math.max(ctr?0.01:1,...data.daily.flat().map(point=>point.value??0));
+    const number=new Intl.NumberFormat(lang,{maximumFractionDigits:4});
+    const money=data.metric==='revenue'?' '+data.currency:'';
+    const show=value=>number.format(ctr?100*value:value)+(ctr?'%':money);
     for(let i=0;i<Number(days.value);i++){
       const row=body.insertRow();
       for(const series of data.daily){
         const point=series[i],cell=row.insertCell();
-        const bar=node('meter');bar.min=0;bar.max=peak;bar.value=point.value;bar.setAttribute('aria-hidden','true');
-        cell.append(node('small','',point.date),node('strong','',number.format(point.value)),bar);
+        cell.append(node('small','',point.date));
+        if(point.value===null){
+          cell.append(node('span','',t('Нет показов','Немає показів','No impressions')));
+          continue;
+        }
+        cell.append(node('strong','',show(point.value)));
+        if(!rank){
+          const bar=node('meter');bar.min=0;bar.max=peak;bar.value=point.value;bar.setAttribute('aria-hidden','true');
+          cell.append(bar);
+        }
       }
     }
     const view=node('details');
     view.append(node('summary','',t('По дням','За днями','Daily values')),table);
     chart.append(view);
     const change=data.comparison;
-    status.textContent=number.format(change.before)+' → '+number.format(change.after)+' ('+
-      (change.delta>0?'+':'')+number.format(change.delta)+'). '+t('Причина изменения не установлена.','Причину зміни не встановлено.','The cause of the change is unknown.');
+    const signed=v=>(v>0?'+':'')+number.format(v);
+    const delta=ctr?signed(change.percentage_points)+t(' п. п.',' в. п.',' pp'):signed(change.delta)+money;
+    if(rank)chart.prepend(node('p','',t('Чем меньше номер позиции, тем лучше.','Що менший номер позиції, то краще.','A lower position number is better.')));
+    if(data.source==='GA4'&&!data.organic_only)chart.prepend(node('p','',t(
+      'События и выручка по загруженной выборке. Доля органического поиска неизвестна.',
+      'Події та виторг за завантаженою вибіркою. Частка органічного пошуку невідома.',
+      'Events and revenue cover the supplied sample. Organic share is unknown.')));
+    const parts=data.click_components;
+    if(data.metric==='clicks'&&Number.isFinite(parts?.impressions)&&Number.isFinite(parts?.ctr)){
+      const box=node('div','click-components');
+      box.append(node('strong','',t('Из чего сложилось изменение кликов','З чого складається зміна кліків','Clicks breakdown')),
+        node('p','',t('Показы при прежнем CTR','Покази за попереднього CTR','Impressions at previous CTR')+' '+signed(parts.impressions)+' · CTR '+signed(parts.ctr)));
+      if(change.delta<0)box.append(node('p','',parts.impressions<parts.ctr
+        ?t('Сравните позиции и спрос по запросам с потерей показов.','Порівняйте позиції та попит за запитами зі спадом показів.','Check rankings and demand for queries losing impressions.')
+        :t('Проверьте заголовки и описания по запросам со снижением CTR.','Перевірте заголовки та описи за запитами зі спадом CTR.','Review titles and descriptions for queries losing CTR.')));
+      chart.prepend(box);
+    }
+    status.textContent=show(change.before)+' → '+show(change.after)+' ('+delta+'). '+t('Причина изменения не установлена.','Причину зміни не встановлено.','The cause of the change is unknown.');
   }
   button.addEventListener('click',async()=>{
     if(button.disabled)return;
     const request=++seq;
     button.disabled=true;chart.replaceChildren();
     status.textContent=t('Загрузка…','Завантаження…','Loading…');
-    const source=metric.value==='clicks'?'gsc':'ga4';
+    const source=metric.value==='page_citations'?'geo':['clicks','impressions','ctr','average_position'].includes(metric.value)?'gsc':'ga4';
     try{
       const query=new URLSearchParams({...period,project_id:project,url_id:url,source,metric:metric.value,daily:'1'});
       const response=await fetch('/aivisiory/api/impact?'+query,{credentials:'same-origin',cache:'no-store'});
@@ -1405,15 +1438,39 @@ function savedTrafficTrend(){
       const data=await response.json();
       if(request!==seq)return;
       if(String(data.url_id)!==url||String(data.project_id)!==project||data.metric!==metric.value||
-        data.source!==source.toUpperCase()||(source==='ga4'&&!data.organic_only))throw Error();
+        data.source!==source.toUpperCase()||(metric.value==='organic_sessions'&&!data.organic_only))throw Error();
+      if(source==='geo'){
+        if(data.status!=='OBSERVED_CHANGE'){
+          status.textContent=t('Нужны два последних отчёта «Упоминания в ИИ» для этого URL, по одному за каждый период. Используйте одинаковые вопросы, бренд и модели.',
+            'Потрібні два останні звіти про згадки ШІ для цієї URL-адреси, по одному за кожен період. Збережіть ті самі запитання, бренд і моделі.',
+            'Use two latest AI mention reports for this URL, one per period, with identical questions, brand and models.');
+          return;
+        }
+        const c=data.comparison;
+        if(!Number.isInteger(c.sample)||c.sample<1||c.sample>100)throw Error();
+        const share=n=>n+'/'+c.sample+' ('+new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:1}).format(n/c.sample)+')';
+        for(const [label,values] of [[t('Упоминания','Згадки','Mentions'),c.mentions],[t('Ссылки на этот URL','Посилання на цю URL-адресу','Links to this URL'),c.links]]){
+          if(!Array.isArray(values)||values.length!==2||values.some(n=>!Number.isInteger(n)||n<0||n>c.sample))throw Error();
+          chart.append(node('p','',label+' · '+values.map(share).join(' → ')));
+        }
+        data.reports.forEach((id,i)=>{
+          if(!Number.isSafeInteger(id)||id<1)throw Error();
+          chart.append(link((i?t('После','Після','After'):t('До','До','Before'))+' #'+id,
+            '/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:project,service_report_id:id,lang})+'#service-content'),document.createTextNode(' '));
+        });
+        status.textContent=t('Только загруженные ответы ИИ. Изменение не доказывает эффект правки.','Лише завантажені відповіді ШІ. Зміна не доводить ефект правки.','Supplied AI responses only. Changes do not establish causality.');
+        return;
+      }
       if(data.status!=='OBSERVED_CHANGE'){
         status.textContent=t('Недостаточно полных данных. Дней в базе','Недостатньо повних даних. Днів у базі','Incomplete data. Days on file')+' · '+data.row_count.join(' / ');
         return;
       }
+      if(metric.value==='revenue'&&!/^[A-Z]{3}$/.test(data.currency))throw Error();
       if(data.daily.length!==2||data.daily.some(series=>series.length!==Number(days.value)||
-        series.some(point=>!Number.isFinite(point.value))))throw Error();
+        series.some(point=>!Number.isFinite(point.value)&&!(point.value===null&&['average_position','ctr'].includes(metric.value)))))throw Error();
       renderTrend(data);
     }catch{
+      if(request===seq)chart.replaceChildren();
       if(request===seq)status.textContent=t('Не удалось загрузить данные. Проверьте доступ и повторите.','Не вдалося отримати дані. Перевірте доступ і повторіть.','Could not load data. Check access and retry.');
     }finally{if(request===seq)button.disabled=false;}
   });

@@ -73,5 +73,6 @@ jobs:
           python3 tests/integration/research_history_ui.py
           php tests/integration/internal_repeat.php
           php tests/impact_integrity.php
+          php tests/observed_impact.php
           php tests/impact_trends_v191.php
           python3 tests/integration/page_daily_impact.py
