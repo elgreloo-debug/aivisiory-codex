@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Seo;
+use AIVisiory\Impact\ImpactCalculator;
+require_once __DIR__.'/../ImpactCalculator.php';
 require_once __DIR__.'/PageCheckDiff.php';
 /** Unified post-fix outcomes. Technical verification and business metrics remain distinct. */
 final class SeoOutcomeReport {
@@ -16,9 +18,8 @@ final class SeoOutcomeReport {
    if(!is_array($comparison)||!in_array($comparison['status']??null,['OBSERVED_CHANGE','INSUFFICIENT_DATA','NOT_COMPARABLE'],true))throw new \InvalidArgumentException('INVALID_COMPARISON');
    $item=['source'=>strtoupper($source),'metric'=>$metric,'status'=>$comparison['status'],'before_period'=>$r['before_period']??null,'after_period'=>$r['after_period']??null];
    if($comparison['status']==='OBSERVED_CHANGE'){
-    foreach(['before','after','delta'] as $key){if(!isset($comparison[$key])||!is_numeric($comparison[$key])||!is_finite((float)$comparison[$key]))throw new \InvalidArgumentException('INVALID_METRIC_VALUE');$item[$key]=(float)$comparison[$key];}
-    $item['relative_pct']=isset($comparison['relative_pct'])&&is_numeric($comparison['relative_pct'])&&is_finite((float)$comparison['relative_pct'])?(float)$comparison['relative_pct']:null;
-    $item['direction']=$comparison['direction']??'UNKNOWN';
+    $change=ImpactCalculator::change($comparison['before']??null,$comparison['after']??null,$metric);
+    foreach(['before','after','delta','relative_pct','direction','percentage_points'] as $field)$item[$field]=$change[$field];
    }else{$item['reason']=$comparison['reason']??'Insufficient comparable verified data';}
    $out[]=$item;
   }

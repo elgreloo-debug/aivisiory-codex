@@ -724,6 +724,62 @@ function projectKpis(){
     row.append(scope,reportLabel(selector,"av-report-page"),selector,go,options);
   }
 }
+// Retain only positional preferences for a known report type. Headers can contain customer domains.
+function columnMenu(table,key,history=false){
+  const head=table.tHead;
+  if(!head||head.rows.length!==1||!table.tBodies.length)return null;
+  const headers=[...head.rows[0].cells];
+  const rows=[...table.rows];
+  if(headers.length<3||rows.length<2||rows.some(r=>r.cells.length!==headers.length||
+    [...r.cells].some(c=>c.colSpan!==1||c.rowSpan!==1)))return null;
+  const opts=menuOptions(t('Столбцы','Стовпці','Columns'));
+  const controls=node('div','av-choices');
+  const count=node('small','av-count');
+  const reset=node('button','secondary',t('Показать все столбцы','Показати всі стовпці','Show all columns'));
+  reset.type='button';
+  const refresh=()=>{
+    const visible=headers.filter(h=>!h.hidden).length;
+    count.textContent=visible+' / '+headers.length;
+    reset.disabled=visible===headers.length;
+  };
+  headers.forEach((th,i)=>{
+    const label=th.textContent.trim().replace(/\s*[↑↓↕]$/,'');
+    if(!i||!label||th.hidden||(history&&i===headers.length-1))return;
+    if(rows.some(r=>q('input,button,select,textarea,form,details',r.cells[i])))return;
+    choice(controls,label,key+'.'+i,visible=>{
+      for(const row of rows)row.cells[i].hidden=!visible;
+      refresh();
+    });
+  });
+  if(!controls.children.length)return null;
+  reset.onclick=()=>{
+    for(const input of all('input:not(:checked)',controls)){
+      input.checked=true;
+      input.onchange();
+    }
+    q('summary',opts).focus();
+  };
+  q('summary',opts).append(count);
+  controls.append(reset);
+  opts.append(controls);
+  return opts;
+}
+function workspaceColumns(){
+  const params=new URLSearchParams(location.search);
+  const field=params.has('research')?'research':'study';
+  const id=params.get(field);
+  if(!/^\d{1,3}$/.test(id||''))return;
+  all('table',main).forEach((table,i)=>{
+    if(table.closest('#recent-reports,#study-grid,form')||!table.tHead)return;
+    const control=columnMenu(table,field+'.'+id+'.'+i+'.'+table.tHead.rows[0]?.cells.length);
+    if(!control)return;
+    const anchor=table.closest('.scroll,.table-scroll,.page-scroll')||
+      (table.parentElement.childElementCount===1&&table.parentElement.tagName==='DIV'?table.parentElement:table);
+    control.classList.add('av-table-options');
+    anchor.before(control);
+  });
+}
+workspaceColumns();
 function reportControls(){
   const section=q('#recent-reports'),form=section&&q('form',section),table=section&&q('table',section);
   if(!form||!form.elements.report_from)return;
@@ -752,17 +808,9 @@ function reportControls(){
 
   form.before(quick);
   if(!table||!table.tHead)return;
-  const opts=menuOptions(t('Столбцы','Стовпці','Columns'));
-  const inputs=node('div','av-choices');
-  opts.append(inputs);
   const headers=[...table.tHead.rows[0].cells];
-  headers.forEach((th,i)=>{
-    if(i===0||i===headers.length-1||headers.length!==8)return;
-    choice(inputs,th.textContent,'history.'+i,v=>{
-      for(const row of table.rows)if(row.cells.length===headers.length)row.cells[i].hidden=!v;
-    });
-  });
-  quick.append(opts);
+  const opts=columnMenu(table,'history',true);
+  if(opts)quick.append(opts);
   const saved=menuOptions(t('Запомнить фильтры','Запам’ятати фільтри','Save filters'));
   const controls=node('div','av-choices');
   saved.append(controls);
@@ -778,7 +826,7 @@ function reportControls(){
       const result=new URL(form.action);
       result.search=new URLSearchParams(new FormData(form)).toString();
       for(const [name,value] of Object.entries(fields))if(['report_status','report_sort','report_from','report_to'].includes(name))result.searchParams.set(name,value);
-      result.searchParams.delete('report_url');
+      for(const key of ['report_url','report_page','report_blocks'])result.searchParams.delete(key);
       const a=link(t('Применить сохранённые','Застосувати збережені','Apply saved filters'),result.href,'av-restore');
       q('.av-restore',controls)?.remove();
       controls.append(a);
@@ -1002,7 +1050,8 @@ if(report){
     const lower=node('div','v-pair v-equal');
     const findings=node('section','v-card');
     findings.append(node('h2','',t('Рекомендации','Рекомендації','Recommendations')));
-    const suggestions=all('.recommendation',report);
+    const order=item=>Number(q('summary,h4',item)?.textContent.trim().match(/^P([0-3])\b/)?.[1]??4);
+    const suggestions=all('.recommendation',report).sort((a,b)=>order(a)-order(b));
     for(const [i,item] of suggestions.entries()){
       const label=q('summary,h4',item);
       if(!label)continue;

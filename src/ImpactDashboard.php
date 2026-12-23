@@ -36,12 +36,27 @@ final class ImpactDashboard {
         if ($end >= $nextStart) throw new \InvalidArgumentException('Overlapping or reversed windows');
         $fetch=fn($a,$b)=>$this->store->read($tenant,$project,$url,strtoupper($source),$a,$b,$country,$device,$searchType,$definition,$version);
         $beforeRows=$fetch($start,$end);$afterRows=$fetch($nextStart,$nextEnd);
-        $complete=fn($rows,$a,$b)=>self::complete($rows,$a,$b);
-        $before=self::summarizeSafe($beforeRows,$source,$metric,$complete($beforeRows,$start,$end));
-        $after=self::summarizeSafe($afterRows,$source,$metric,$complete($afterRows,$nextStart,$nextEnd));
+        $currency=null;
+        $currencyMismatch=false;
+        if($metric==='revenue'){
+            foreach([...$beforeRows,...$afterRows] as $row){
+                $code=$row['currency']??null;
+                if(!is_string($code)||!preg_match('/^[A-Z]{3}$/D',$code)||($currency!==null&&$currency!==$code)){
+                    $currencyMismatch=true;
+                    $currency=null;
+                    break;
+                }
+                $currency=$code;
+            }
+        }
+        $firstComplete=!$currencyMismatch && self::complete($beforeRows,$start,$end);
+        $lastComplete=!$currencyMismatch && self::complete($afterRows,$nextStart,$nextEnd);
+        $before=self::summarizeSafe($beforeRows,$source,$metric,$firstComplete);
+        $after=self::summarizeSafe($afterRows,$source,$metric,$lastComplete);
         $base=['project_id'=>$project,'url_id'=>$url,'source'=>$source,'device'=>$device,'country'=>$country,'search_type'=>$searchType,'metric_definition'=>$definition,'method_version'=>$version,'days'=>$daysA];
-        $comparison=ImpactCalculator::compare($before,$after,$metric,['before'=>$base+['complete'=>$complete($beforeRows,$start,$end)],'after'=>$base+['complete'=>$complete($afterRows,$nextStart,$nextEnd)]]);
-        return ['status'=>$comparison['status'],'source'=>strtoupper($source),'metric'=>$metric,'project_id'=>$project,'url_id'=>$url,'before_period'=>[$start,$end],'after_period'=>[$nextStart,$nextEnd],'before'=>$before,'after'=>$after,'comparison'=>$comparison,'note'=>'Observed change, not proof of causation; GSC and GA4 are distinct measurement systems.'];
+        $comparison=ImpactCalculator::compare($before,$after,$metric,['before'=>$base+['complete'=>$firstComplete],'after'=>$base+['complete'=>$lastComplete]]);
+        if($currencyMismatch)$comparison['reason']='Missing or inconsistent currency';
+        return ['currency'=>$currency,'status'=>$comparison['status'],'source'=>strtoupper($source),'metric'=>$metric,'project_id'=>$project,'url_id'=>$url,'before_period'=>[$start,$end],'after_period'=>[$nextStart,$nextEnd],'before'=>$before,'after'=>$after,'comparison'=>$comparison,'note'=>'Observed change, not proof of causation; GSC and GA4 are distinct measurement systems.'];
     }
     private static function summarizeSafe(array $rows,string $source,string $metric,bool $complete):array {
         if (!$complete) return ['status'=>'INSUFFICIENT_DATA','value'=>null,'coverage'=>count($rows)];

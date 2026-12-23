@@ -162,9 +162,15 @@ if(columns&&grid){
     const label=document.createElement('label');
     const box=document.createElement('input');
     box.type='checkbox';
+    const study=document.querySelector('[name=study]')?.value;
+    const key=/^\d{1,3}$/.test(study)?'av.ui.study.grid.'+study+'.'+grid.rows[0].cells.length+'.'+index:null;
     box.checked=true;
+    try{if(key)box.checked=localStorage.getItem(key)!=='0';}catch{}
+    const apply=()=>{for(const row of grid.rows)row.cells[index].hidden=!box.checked;};
+    apply();
     box.addEventListener('change',()=>{
-      for(const row of grid.rows)row.cells[index].hidden=!box.checked;
+      try{if(key)localStorage.setItem(key,box.checked?'1':'0');}catch{}
+      apply();
       if(filter.value)filter.dispatchEvent(new Event("input"));
     });
     label.append(box,header.textContent);

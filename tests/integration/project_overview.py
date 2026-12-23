@@ -64,6 +64,20 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     assert '500' not in modal.locator('output').inner_text()
                     page.keyboard.press('Escape')
                     modal.wait_for(state='detached',timeout=3000)
+            for kind in ('study=10','research=47'):
+                page.goto(f'{base}/aivisiory/analysis-workspace?lang=ru&project_id={project}&{kind}')
+                options=page.locator('.av-table-options,.study-columns')
+                assert options.count()==1
+                options.locator('summary').click(timeout=3000)
+                options.locator('input').first.uncheck()
+                hidden=page.locator('main table thead th[hidden]')
+                assert hidden.count()==1
+                page.reload()
+                assert hidden.count()==1
+                options.locator('summary').click()
+                options.locator('button').click()
+                assert not hidden.count()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             assert not errors,errors
             print('PASS dashboard and recommendation workflow')
             browser.close()
