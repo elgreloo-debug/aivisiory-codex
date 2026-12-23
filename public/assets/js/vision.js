@@ -776,7 +776,9 @@ function workspaceColumns(){
     const anchor=table.closest('.scroll,.table-scroll,.page-scroll')||
       (table.parentElement.childElementCount===1&&table.parentElement.tagName==='DIV'?table.parentElement:table);
     control.classList.add('av-table-options');
-    anchor.before(control);
+    // Keep export and the scrollable table adjacent in the keyboard sequence.
+    const toolbar=table.closest('#report-results')?.querySelector('#download')?.parentElement;
+    (toolbar||anchor).before(control);
   });
 }
 workspaceColumns();
