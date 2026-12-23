@@ -806,7 +806,7 @@ function reportControls(){
 
   quick.append(fixed);
 
-  form.before(quick);
+  form.after(quick);
   if(!table||!table.tHead)return;
   const headers=[...table.tHead.rows[0].cells];
   const opts=columnMenu(table,'history',true);
