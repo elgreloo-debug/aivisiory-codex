@@ -57,5 +57,7 @@ jobs:
           AIVISIORY_PAID_WORKFLOW_OUT=verification/ci-wallet php tests/integration/paid_workflow_v516.php
           php tests/integration/shared_queue_budget_20261115.php
           php tests/integration/queue_selection_contention_20261115.php
+          php tests/integration/groq_job_core_20261111.php
+          AIVISIORY_GROQ_RACE_OUT=verification/ci-wallet-groq-race python3 tests/integration/groq_job_race_20261111.py
           timeout 130 php tests/integration/wallet_disconnect.php mysql
           timeout 110 php tests/integration/wallet_disconnect.php network
