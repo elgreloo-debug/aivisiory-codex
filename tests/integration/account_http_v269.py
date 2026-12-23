@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Real local account lifecycle against migrated disposable MySQL/MariaDB. Loopback SMTP only, no external APIs."""
+"""Real local account lifecycle against migrated disposable MySQL/MariaDB. PHP mail() to a private file sink only, no external APIs."""
 import contextlib,hashlib,http.cookiejar,json,os,pathlib,re,socket,subprocess,tempfile,time,urllib.request,urllib.parse,urllib.error
-from local_mail_capture import deliver
+from email import policy
+from email.parser import BytesParser
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 if os.getenv('AIVISIORY_DISPOSABLE_DB')!='YES' or not re.search(r'(?:^|;)dbname=aivisiory_integration_test(?:;|$)',os.getenv('AIVISIORY_DSN','')[6:]):
  print('SKIP: exact disposable database required');raise SystemExit(77)
@@ -35,16 +36,19 @@ def form(c,path,data):
  return request(c,path,{'csrf':csrf,**data})
 def user(address=email):
  return php('$q=$db->prepare("SELECT id,email_verification_required,email_verified_at,credentials_version,password_hash FROM users WHERE email=?");$q->execute(['+json.dumps(address)+']);echo json_encode($q->fetch());')
-received={}
+binary=subprocess.check_output(['php','-r','echo PHP_BINARY;'],text=True)
+worker=['php','-d','sendmail_path='+binary+' '+str(ROOT/'tests/fixtures/php_mail_sink.php'),'scripts/mail_outbox.php','--send']
+mail_env=dict(os.environ,AIVISIORY_MAIL_TRANSPORT='php',AIVISIORY_MAIL_FROM='no-reply@example.invalid',PHP_MAIL_CAPTURE_DIR=private.name)
 def export_links():
- p=subprocess.run(['php','scripts/mail_outbox.php','--export-local',private.name],cwd=ROOT,text=True,capture_output=True)
+ p=subprocess.run(worker,cwd=ROOT,env=mail_env,text=True,capture_output=True)
  assert p.returncode==0,p.stderr
  links=[]
- for file in sorted(pathlib.Path(private.name).glob('mail-*.json'),key=lambda x:int(x.stem.split('-')[1])):
-  message=json.loads(file.read_text())
-  if file not in received:
-   received[file]=deliver(message)
-  url=re.search(r'https?://\S+',received[file]).group(0);links.append((message['to'],urllib.parse.urlsplit(url).path.replace('/aivisiory','',1)+'?'+urllib.parse.urlsplit(url).query))
+ for file in sorted(pathlib.Path(private.name).glob('*.eml')):
+  message=BytesParser(policy=policy.default).parsebytes(file.read_bytes())
+  assert message['From'].addresses[0].addr_spec=='no-reply@example.invalid' and message['Subject']
+  assert message.get_content_charset()=='utf-8'
+  url=re.search(r'https?://\S+',message.get_content()).group(0)
+  links.append((str(message['To']),urllib.parse.urlsplit(url).path.replace('/aivisiory','',1)+'?'+urllib.parse.urlsplit(url).query))
  return links
 try:
  for _ in range(50):
@@ -108,13 +112,29 @@ try:
  status,_,headers=form(a,'/resend-verification',{'email':email2});check('mail request rate limit',status==429 and headers.get('Retry-After')=='900')
  status,_,headers=request(a,'/register',method='DELETE');check('account method allowlist',status==405 and headers.get('Allow')=='GET, POST')
  p=subprocess.run(['php','scripts/mail_outbox.php','--export-local',str(ROOT/'public')],cwd=ROOT,text=True,capture_output=True);check('mail export forbidden inside public directory',p.returncode!=0)
- check('local export directory private',pathlib.Path(private.name).stat().st_mode&0o777==0o700)
- check('local exports have private permissions',all(f.stat().st_mode&0o777==0o600 for f in pathlib.Path(private.name).glob('*.json')))
+ before=len(list(pathlib.Path(private.name).glob('*.eml')))
+ rejected=subprocess.run(worker,cwd=ROOT,env=dict(mail_env,PHP_MAIL_REJECT='YES'),text=True,capture_output=True)
+ check('temporary rejection and stale token',rejected.returncode==1 and json.loads(rejected.stdout)['retry']==1 and json.loads(rejected.stdout)['obsolete']>=1)
+ check('delayed retry',len(export_links())==before)
+ php('$db->exec("UPDATE account_mail_outbox SET mail_next_at=UTC_TIMESTAMP() WHERE user_id='+str(u['id'])+' AND mail_state=0");echo "true";')
+ workers=[subprocess.Popen(worker,cwd=ROOT,env=mail_env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True) for _ in range(2)]
+ stats=[json.loads(w.communicate(timeout=15)[0]) for w in workers]
+ check('parallel PHP workers hand off once',sum(s['accepted'] for s in stats)==1 and len(export_links())==before+1)
+ for language,subject in [('ru','восстановление пароля'),('uk','відновлення пароля')]:
+  php('$address='+json.dumps(email2)+';\\AIVisiory\\Account\\AccountLifecycle::request($db,$address,"reset","'+language+'");echo "true";')
+  links=export_links()
+  captured=max(pathlib.Path(private.name).glob('*.eml'),key=lambda f:int(f.stem))
+  decoded=BytesParser(policy=policy.default).parsebytes(captured.read_bytes())
+  check('localized PHP mail '+language,str(decoded['Subject'])=='AIVisiory — '+subject and links[-1][1].endswith('lang='+language))
+ for env in [dict(mail_env,AIVISIORY_MAIL_FROM='user@example.invalid\nBcc: hidden@example.invalid'),dict(mail_env,AIVISIORY_MAIL_TRANSPORT='off')]:
+  check('unsafe configuration blocked',subprocess.run(worker,cwd=ROOT,env=env,capture_output=True).returncode==1)
+ check('private mail directory',pathlib.Path(private.name).stat().st_mode&0o777==0o700)
+ check('captured mail has private permissions',all(f.stat().st_mode&0o777==0o600 for f in pathlib.Path(private.name).glob('*.eml')))
 finally:
  server.terminate();server.wait(timeout=5);serverlog.seek(0);log=serverlog.read();serverlog.close();private.cleanup()
  for uid,address in created:
   php('$u='+str(uid)+';$db->beginTransaction();$q=$db->prepare("SELECT tenant_id FROM tenant_memberships WHERE user_id=?");$q->execute([$u]);$tenants=$q->fetchAll(PDO::FETCH_COLUMN);foreach(["account_mail_outbox","account_tokens","wallet_accounts","tenant_memberships"] as $t)$db->prepare("DELETE FROM $t WHERE user_id=?")->execute([$u]);$db->prepare("DELETE FROM users WHERE id=?")->execute([$u]);foreach($tenants as $t)$db->prepare("DELETE FROM tenants WHERE id=?")->execute([$t]);$db->commit();echo "null";')
- out=ROOT/os.getenv('AIVISIORY_AUDIT_DIR','audit/v269');out.mkdir(parents=True,exist_ok=True);(out/'account_http.json').write_text(json.dumps({'scope':'real PHP + DB + encrypted mail queue + private local export; loopback SMTP, no external APIs','cases':rows},indent=2)+'\n')
+ out=ROOT/os.getenv('AIVISIORY_AUDIT_DIR','audit/v269');out.mkdir(parents=True,exist_ok=True);(out/'account_http.json').write_text(json.dumps({'scope':'real PHP + DB + encrypted mail queue + PHP mail() with local process capture, no external APIs','cases':rows},indent=2)+'\n')
  if 'PHP Warning' in log or 'PHP Fatal' in log:
   # Do not expose token URLs, mail payloads, passwords or cookies in CI.
   locations=set(re.findall(r'PHP (?:Warning|Fatal).*? in (?:.*/)?([A-Za-z0-9_.-]+) on line ([0-9]+)',log))

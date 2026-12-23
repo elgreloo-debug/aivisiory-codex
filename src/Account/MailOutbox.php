@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace AIVisiory\Account;
 require_once __DIR__.'/AccountText.php';
-/** Encrypted durable mail queue. Local export is explicit; it never claims SMTP delivery. */
+/** Encrypted durable mail queue. Local export and PHP handoff are separate operations. */
 final class MailOutbox {
  private static function key():string {
   $key=(string)(getenv('AIVISIORY_MAIL_ENCRYPTION_KEY')?:'');
@@ -43,7 +43,7 @@ final class MailOutbox {
   for($i=0;$i<max(1,min($limit,100));$i++){
    $db->beginTransaction();$tmp=null;
    try {
-    $row=$db->query('SELECT id,payload_ciphertext FROM account_mail_outbox WHERE local_exported_at IS NULL ORDER BY id LIMIT 1 FOR UPDATE')->fetch(\PDO::FETCH_ASSOC);
+    $row=$db->query('SELECT id,payload_ciphertext FROM account_mail_outbox WHERE local_exported_at IS NULL AND mail_state=0 ORDER BY id LIMIT 1 FOR UPDATE')->fetch(\PDO::FETCH_ASSOC);
     if(!$row){$db->commit();break;}
     $data=json_encode(self::decode($row['payload_ciphertext']),JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT)."\n";
     $target=$real.DIRECTORY_SEPARATOR.'mail-'.(int)$row['id'].'.json';

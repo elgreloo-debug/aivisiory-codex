@@ -24,13 +24,13 @@ Public URL is explicitly configured, never taken from the Host header. The curre
 
 Mail payloads (including raw links) are AES-256-GCM encrypted in `account_mail_outbox`. Tokens in `account_tokens` are stored only as SHA-256 digests. The mail key stays outside the database and source. Token GET pages disable caching and referrer forwarding. Deployment logs must avoid retaining raw token query strings.
 
-**Production SMTP delivery is not implemented or enabled by this package.** A queued item is not a delivered email. No external mail/API connection or credentials are requested. This is an open deployment requirement, not a completed delivery integration.
+Account verification and password resets use PHP mail() via the encrypted outbox. See [configuration and cron](PHP_MAIL_RU.md). Acceptance by the local mailer does not prove inbox delivery.
 
 For local tests only: create a private directory outside the entire project; enable `AIVISIORY_ENV=test` or `development` and `AIVISIORY_ALLOW_LOCAL_MAIL=YES`; then run `php scripts/mail_outbox.php --export-local /absolute/private/directory`. Files are 0600 and the directory is 0700. Output reports `smtp_sent: 0`. The tool refuses project/public directories. Exported messages contain real local reset/verification links and must stay private and be removed after testing. Do not include them in a project archive. Local export does not mark a message as sent over SMTP.
 
 ## Validation
 
-`python3 scripts/audit_v269.py` runs standalone PHP tests with assertions and lint. `bash scripts/run_audit_v269.sh` requires the exact disposable `aivisiory_integration_test` DSN and opt-in used by v268. The new HTTP test configures a temporary local mail key/URL itself, uses the actual web routes, reads private exports and tests reset replay/concurrency. It does not call providers or SMTP.
+`python3 scripts/audit_v269.py` runs standalone PHP tests with assertions and lint. `bash scripts/run_audit_v269.sh` requires the exact disposable `aivisiory_integration_test` DSN and opt-in used by v268. The new HTTP test configures a temporary local mail key/URL itself, uses the actual web routes, reads MIME messages captured from PHP mail() and tests reset replay/concurrency. It does not call providers or SMTP.
 
 Queue tests need a separate `aivisiory_test_*` schema. The upgrade test needs a separate EMPTY `aivisiory_test_upgrade` schema via `AIV_TEST_UPGRADE_DSN`, plus `AIV_TEST_ALLOW_DESTRUCTIVE=YES`. It installs migrations 001–023, creates an account and funded wallet, then applies 024 twice and verifies data/login compatibility. That fixture schema must be recreated empty for another upgrade-test run. These tests are never appropriate for user or production databases.
 

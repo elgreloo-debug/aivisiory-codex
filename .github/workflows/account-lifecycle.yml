@@ -19,5 +19,6 @@ jobs:
           set -eu
           export PATH="/usr/sbin:$PATH"
           command -v mysqlbinlog >/dev/null || sudo apt-get install -y mysql-server-core-8.0
+          python3 -B tests/integration/php_mail_mysql.py
           python3 -B tests/integration/free_text_lifecycle.py
           python3 -B tests/integration/closed_account_restore.py

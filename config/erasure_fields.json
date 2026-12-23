@@ -3,6 +3,11 @@
     "created_at": "datetime",
     "id": "bigint",
     "local_exported_at": "datetime",
+    "mail_accepted_at": "datetime",
+    "mail_attempts": "tinyint",
+    "mail_claimed_at": "datetime",
+    "mail_next_at": "datetime",
+    "mail_state": "tinyint",
     "payload_ciphertext": "mediumblob",
     "user_id": "bigint"
   },
