@@ -108,16 +108,23 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                     assert page.locator('#results tbody tr').count()>=1
                     if kind==11:
                         assert page.locator('.study-focus').count()==1
-                        page.click('.study-focus a')
+                        with page.expect_navigation(wait_until='load'):
+                            page.click('.study-focus a')
                         assert 'focus=review' in page.url and page.locator('tbody tr').count()==1
-                        page.click('.study-focus a')
+                        with page.expect_navigation(wait_until='load'):
+                            page.click('.study-focus a')
                         assert 'focus=review' not in page.url and page.locator('tbody tr').count()==2
                     if kind==21:
                         page.select_option('#location','1')
                         assert 'Manchester' in page.inner_text('tbody tr:visible')
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                     page.fill('#filter','nothing-never-here')
-                    assert not page.locator('tbody tr:visible').count()
+                    assert not page.locator('tbody tr:visible').count(), (lang,kind,page.input_value('#filter'),page.inner_text('#count'))
+                    assert page.inner_text('#count').startswith('0 / ')
+                    if kind==11:
+                        page.evaluate('''()=>{document.querySelector('#filter').value='';
+                            window.dispatchEvent(new Event('pageshow'))}''')
+                        assert page.locator('#study-grid tbody tr:visible').count()==2
                     page.fill('#filter','')
                     if kind==10 and lang=='ru':
                         payload=page.input_value('[name=rows]')

@@ -5,8 +5,10 @@ if(location.hash==='#import'){
   entry.querySelector('summary').focus();
 }
 const filter=document.querySelector('#filter');
-const entries=Array.from(document.querySelectorAll('tbody tr'),tr=>[tr,Array.from(tr.cells,c=>c.textContent.toLowerCase())]);
-filter?.addEventListener('input',()=>{
+const grid=document.querySelector('#study-grid table');
+const branch=document.querySelector('#location');
+const entries=Array.from(grid?.querySelectorAll('tbody tr')??[],tr=>[tr,Array.from(tr.cells,c=>c.textContent.toLowerCase())]);
+function applyStudyFilter(){
   const term=filter.value.toLowerCase().trim();
   let visible=0;
   for(const [index,[tr,text]] of entries.entries()){
@@ -14,7 +16,8 @@ filter?.addEventListener('input',()=>{
     if(!tr.hidden)visible++;
   }
   document.querySelector('#count').textContent=visible+' / '+entries.length;
-});
+}
+filter?.addEventListener('input',applyStudyFilter);
 document.querySelector('#save').addEventListener('submit',async event=>{
   const form=event.currentTarget;
   const progress=form.querySelector('progress');
@@ -67,13 +70,9 @@ document.querySelector('#save').addEventListener('submit',async event=>{
     delete form.dataset.busy;
   }
 });
-const branch=document.querySelector('#location');
-if(branch){
-  branch.addEventListener('change',()=>filter.dispatchEvent(new Event('input')));
-  filter.dispatchEvent(new Event('input'));
-}
-if(filter)document.querySelector('#csv').onclick=()=>{
-  const table=document.querySelector('table');
+branch?.addEventListener('change',applyStudyFilter);
+if(filter&&grid)document.querySelector('#csv').onclick=()=>{
+  const table=grid;
   const lines=Array.from(table.rows).filter(row=>!row.hidden).map(row=>Array.from(row.cells).filter(c=>!c.hidden).map(c=>c.textContent));
   window.downloadReportCsv('AIVisiory-'+document.querySelector('[name=study]').value,lines,lines[0].length);
 };
@@ -153,7 +152,6 @@ document.querySelector('#disavow')?.addEventListener('submit',async event=>{
 });
 // Keep the identifying column visible. CSV follows the user's active column set.
 const columns=document.querySelector('.study-columns');
-const grid=document.querySelector('#study-grid table');
 if(columns&&grid){
   columns.hidden=false;
   const choices=[];
@@ -241,3 +239,9 @@ if(columns&&grid){
     recalculate();
     panel.hidden = false;
 })();
+
+// Reapply text entered before deferred scripts ran or restored by browser history.
+if(filter&&grid){
+  applyStudyFilter();
+  window.addEventListener('pageshow',applyStudyFilter);
+}
