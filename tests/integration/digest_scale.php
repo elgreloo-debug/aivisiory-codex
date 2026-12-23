@@ -21,12 +21,17 @@ try{
         $latest[$tool]=(int)$db->lastInsertId();
     }
     $db->commit();
-    $reads=static fn()=>array_sum($db->query("SHOW SESSION STATUS LIKE 'Handler_read_%'")->fetchAll(PDO::FETCH_COLUMN,1));
+    // Sample from a second connection so the probe never counts its own status-table scans.
+    $probe=AIVisiory\Infrastructure\Db::connect();
+    $connection=(int)$db->query('SELECT CONNECTION_ID()')->fetchColumn();
+    $reads=static fn()=>(int)$probe->query("SELECT SUM(s.VARIABLE_VALUE) FROM performance_schema.status_by_thread s
+        JOIN performance_schema.threads t ON t.THREAD_ID=s.THREAD_ID
+        WHERE t.PROCESSLIST_ID=$connection AND s.VARIABLE_NAME LIKE 'Handler_read_%'")->fetchColumn();
     $start=$reads();
     $rows=ServiceDigest::read($db,$t,$u,$p);
     $cost=$reads()-$start;
     foreach($latest as $tool=>$id)if((int)($rows[$tool]['id']??0)!==$id)throw new RuntimeException('latest '.$tool);
-    if(count($rows)!==35||$cost>1500)throw new RuntimeException("Excessive reads: $cost");
+    if(count($rows)!==35||$cost<35||$cost>1500)throw new RuntimeException("Excessive reads: $cost");
     echo "PASS 10000 rows, 35 latest reports, $cost handler reads\n";
 }finally{
     if($db->inTransaction())$db->rollBack();

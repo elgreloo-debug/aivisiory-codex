@@ -30,7 +30,7 @@ final class ServiceDigest
                 JSON_UNQUOTE(JSON_EXTRACT(r.report_json,'$.status')) AS status
             FROM JSON_TABLE(?, '$[*]' COLUMNS(tool_id VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin PATH '$')) AS tools
             JOIN service_runs r ON r.id=(
-                SELECT s.id FROM service_runs s
+                SELECT s.id FROM service_runs s FORCE INDEX (idx_service_owner_latest)
                 WHERE s.tenant_id=? AND s.project_id=? AND s.user_id=? AND s.service_id=tools.tool_id
                 ORDER BY s.id DESC LIMIT 1
             )
