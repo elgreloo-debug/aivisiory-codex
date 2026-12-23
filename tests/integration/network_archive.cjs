@@ -84,6 +84,23 @@ const words={ru:['Всего','Запрос не выполнен.','Запис�
     await p.locator('#network-history-message[role=status]').waitFor();
     assert.equal(await search.inputValue(),'/archive/20');
    }
+   // The visible tab must authorize the list again after a session change.
+   fault=403;
+   await p.evaluate(()=>{
+    Object.defineProperty(document,'hidden',{configurable:true,value:true});
+    document.dispatchEvent(new Event('visibilitychange'));
+   });
+   assert.equal(await list.locator('strong').count(),0);
+   assert.equal(await nav.locator('button').count(),0);
+   await p.evaluate(()=>{
+    delete document.hidden;
+    document.dispatchEvent(new Event('visibilitychange'));
+   });
+   await p.locator('#network-history-message[role=alert]').waitFor();
+   assert.equal(await list.locator('strong').count(),0);
+   await enter(p.locator('#network-history-retry'));
+   await list.getByText('https://large.example/archive/20',{exact:true}).waitFor();
+   assert.equal(await list.locator('strong').count(),1);
    await p.goto(base+'/aivisiory/analysis-workspace?project_id='+project+'&lang='+lang+'&research=44');
    const menu=p.locator('#research-menu'),toggle=menu.locator(':scope > summary');
    if(width<820){

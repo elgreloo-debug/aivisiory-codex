@@ -787,32 +787,37 @@ function reportControls(){
   if(!form||!form.elements.report_from)return;
   const quick=node('div','av-presets');
   const fixed=link(t('С проблемами','З проблемами','With issues'),'');
-  const preset=(a,days)=>{
+  const presets=[7,30,90].map(days=>{
+    const a=link(days+t(' дней',' днів',' days'),'');
+    quick.append(a);
+    return [a,days];
+  });
+  presets.push([fixed,0]);
+  quick.append(fixed);
+  form.after(quick);
+  const from=form.elements.report_from,to=form.elements.report_to;
+  const updatePresets=()=>{
     const url=new URL(form.action);
     url.search=new URLSearchParams(new FormData(form)).toString();
-    url.searchParams.delete('report_page');
-    url.searchParams.delete('report_blocks');
-    if(days){
-      const end=new Date();
-      url.searchParams.set('report_to',end.toISOString().slice(0,10));
-      end.setUTCDate(end.getUTCDate()-days+1);
-      url.searchParams.set('report_from',end.toISOString().slice(0,10));
-    }else url.searchParams.set('report_status','issues');
-    a.href=url.href;
+    for(const key of ['report_page','report_blocks'])url.searchParams.delete(key);
+    for(const [a,days] of presets){
+      const target=new URL(url);
+      if(days){
+        const end=new Date();
+        target.searchParams.set('report_to',end.toISOString().slice(0,10));
+        end.setUTCDate(end.getUTCDate()-days+1);
+        target.searchParams.set('report_from',end.toISOString().slice(0,10));
+      }else target.searchParams.set('report_status','issues');
+      a.href=target.href;
+    }
+    const reversed=from.value&&to.value&&from.value>to.value;
+    to.setCustomValidity(reversed?t('Конец периода должен быть не раньше начала.',
+      'Кінець періоду має бути не раніше початку.','End date must be on or after the start date.'):'');
+    fixed.hidden=!!reversed;
   };
-  for(const n of [7,30,90]){
-    const a=link(n+t(' дней',' днів',' days'),'');
-    preset(a,n);quick.append(a);
-  }
-  preset(fixed,0);
-
-  quick.append(fixed);
-
-  form.after(quick);
-  if(!table||!table.tHead)return;
-  const headers=[...table.tHead.rows[0].cells];
-  const opts=columnMenu(table,'history',true);
-  if(opts)quick.append(opts);
+  form.addEventListener('input',updatePresets);
+  window.addEventListener('pageshow',updatePresets);
+  updatePresets();
   const saved=menuOptions(t('Запомнить фильтры','Запам’ятати фільтри','Save filters'));
   const controls=node('div','av-choices');
   saved.append(controls);
@@ -831,10 +836,22 @@ function reportControls(){
       for(const key of ['report_url','report_page','report_blocks'])result.searchParams.delete(key);
       const a=link(t('Применить сохранённые','Застосувати збережені','Apply saved filters'),result.href,'av-restore');
       q('.av-restore',controls)?.remove();
-      controls.append(a);
+      controls.append(a);forget.hidden=false;
     }catch{}
   };
+  const forget=node('button','secondary',t('Забыть фильтры','Забути фільтри','Forget filters'));
+  forget.type='button';
+  forget.onclick=()=>{
+    try{
+      sessionStorage.removeItem(key);
+      q('.av-restore',controls)?.remove();
+      forget.hidden=true;
+      keep.focus();
+      note.textContent=t('Фильтры удалены','Фільтри видалено','Saved filters cleared');
+    }catch{note.textContent=t('Хранилище недоступно','Сховище недоступне','Storage unavailable');}
+  };
   keep.onclick=()=>{
+    if(!form.reportValidity())return;
     try{
       const fields={};
       for(const k of ['report_status','report_sort','report_from','report_to'])fields[k]=form.elements[k].value;
@@ -844,8 +861,14 @@ function reportControls(){
     }catch{note.textContent=t('Хранилище недоступно','Сховище недоступне','Storage unavailable');}
   };
   controls.append(node('small','',t('Статус, порядок и даты без URL','Статус, порядок і дати без URL','Status, order and dates only')),keep,note);
+  forget.hidden=true;
+  controls.append(forget);
   restore();
   form.after(saved);
+  if(!table?.tHead)return;
+  const headers=[...table.tHead.rows[0].cells];
+  const opts=columnMenu(table,'history',true);
+  if(opts)quick.append(opts);
   // The original GET form owns filtering, sorting, and pagination.
   for(const [i,sorts] of [[0,['url','url_desc']],[1,['newest','oldest']],[2,['most_issues','fewest_issues']],[4,['score','low_score']]]){
     const th=headers[i];

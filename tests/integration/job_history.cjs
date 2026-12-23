@@ -18,13 +18,19 @@ const words={
   p.setDefaultTimeout(6000);
   p.on('pageerror',e=>errors.push(e.name));
   await p.context().addCookies([{name:'PHPSESSID',value:sid,url:base}]);
-  let fail=false,hold,denied;
+  let fail=false,hold,denied,fault;
   const requests=[];
   await p.route('**/*',async route=>{
    const url=new URL(route.request().url());
    if(url.origin!==base)return route.abort();
    if(url.pathname.endsWith('/offline-jobs')&&url.searchParams.get('action')==='list'){
     requests.push(url.searchParams.get('status')+':'+url.searchParams.get('page'));
+    if(fault){
+     const action=fault;fault=null;
+     if(action==='offline')return route.abort('internetdisconnected');
+     const item={job_id:'duplicate',status:'VALIDATED'};
+     return route.fulfill({json:{items:[item,item],total:2,page:1,pages:1}});
+    }
     if(denied){
      const status=denied;denied=null;
      return route.fulfill({status,json:{error:'denied'}});
@@ -158,6 +164,13 @@ const words={
    await check('1 / 3 · 41');
    await next.press('Enter');
    await check('2 / 3 · 41');
+   for(const action of ['duplicate','offline']){
+    fault=action;
+    await next.press('Enter');
+    await root.locator('[role=alert]').waitFor();
+    assert.equal(await rows.count(),20);
+    assert.equal((await message.textContent())===error,action==='duplicate');
+   }
    const beforeRestore=requests.length;
    denied=403;
    await p.evaluate(()=>{

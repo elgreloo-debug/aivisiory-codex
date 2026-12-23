@@ -2,7 +2,7 @@
 (()=>{
  const cfg=document.getElementById('workspace-config'),nav=document.getElementById('network-pages'),list=document.getElementById('network-report-list');if(!cfg||!nav||!list)return;
  const filter=document.getElementById('network-filter');
- const c=JSON.parse(cfg.textContent),t=c.text,nt=c.network_text;let busy=false;
+ const c=JSON.parse(cfg.textContent),t=c.text,nt=c.network_text;let active=null,suspended=false;
  nav.setAttribute('aria-label',nt.history);
  const historyMessage=document.createElement('p');
  historyMessage.id='network-history-message';historyMessage.setAttribute('role','status');filter.after(historyMessage);
@@ -35,9 +35,9 @@
   return true;
  }
  async function load(button,filters=appliedFilters){
-  if(!button||busy)return;
-  busy=true;
+  if(!button||active||suspended)return;
   const request=new AbortController();
+  active=request;
   const timer=setTimeout(()=>request.abort(),20000);
   const page=Number(button.dataset.page);
   list.setAttribute('aria-busy','true');
@@ -48,7 +48,14 @@
   try{
    const query=new URLSearchParams({...Object.fromEntries(filters),project_id:c.project,report_kind:'network',page});
    const response=await fetch('/aivisiory/api/local-reports?'+query,{credentials:'same-origin',cache:'no-store',signal:request.signal});
+   if(active!==request)return;
    if(response.status===401||response.status===403){
+    queued=null;
+    if(nav.contains(document.activeElement)){
+     retry.hidden=false;
+     retry.removeAttribute('aria-disabled');
+     retry.focus();
+    }
     list.replaceChildren();
     nav.replaceChildren();
     failure=response.status===401?signIn:denied;
@@ -56,7 +63,7 @@
    }
    if(!response.ok)throw Error('REQUEST_FAILED');
    const data=await response.json();
-   if(queued)return;
+   if(active!==request||queued)return;
    if(!valid(data,page))throw Error('INVALID_HISTORY');
    const restoreFocus=nav.contains(document.activeElement)||document.activeElement===retry;
    retry.hidden=true;
@@ -74,8 +81,9 @@
     (button.dataset.append && firstNew ? firstNew : current)?.focus();
    }
   }catch(error){
-   if(!queued){
-    failed={button,filters};
+   if(active===request&&!queued){
+    // A revoked session has no previously loaded pages left to append to.
+    failed={button:failure===signIn||failure===denied?{dataset:{page:'1'}}:button,filters};
     historyMessage.setAttribute('role','alert');
     historyMessage.textContent=request.signal.aborted?timeout:
       failure===t.error&&(!navigator.onLine||error.name==='TypeError')?offline:failure;
@@ -83,7 +91,8 @@
    }
   }finally{
    clearTimeout(timer);
-   busy=false;
+   if(active!==request)return;
+   active=null;
    retry.removeAttribute('aria-disabled');
    list.removeAttribute('aria-busy');
    if(queued){
@@ -93,11 +102,33 @@
    }
   }
  }
+ // Retire outstanding responses even if their body was already being decoded.
+ function suspend(){
+  suspended=true;
+  active?.abort();
+  active=null;
+  failed=queued=null;
+  if(nav.contains(document.activeElement)||list.contains(document.activeElement)||document.activeElement===retry)
+   filter.querySelector('input[name=q]')?.focus({preventScroll:true});
+  list.replaceChildren();
+  nav.replaceChildren();
+  list.removeAttribute('aria-busy');
+  historyMessage.textContent='';
+  retry.hidden=true;
+ }
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)suspend();
+  else if(suspended){
+   suspended=false;
+   load({dataset:{page:'1'}},appliedFilters);
+  }
+ });
+ window.addEventListener('pagehide',suspend);
  retry.addEventListener('click',()=>{if(failed)load(failed.button,failed.filters);});
  nav.addEventListener('click',event=>load(event.target.closest('button[data-page]')));
  filter.addEventListener('submit',event=>{
   event.preventDefault();
-  if(busy)queued=formData();
+  if(active)queued=formData();
   else load({dataset:{page:'1'}},formData());
  });
 })();

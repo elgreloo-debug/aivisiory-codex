@@ -35,6 +35,16 @@ def check(path, expected):
         assert text.startswith(title+' #') and '\ufffd' not in text
         if mode == 'decline_detection':
             advice = {'en':'Shared recommendation terms','ru':'Общие условия рекомендаций','uk':'Спільні умови рекомендацій'}[lang]
+        elif mode in {'keyword_recommendations','keyword_research','schema','internal_links',
+                      'gsc_queries','geo_readiness','gsc','ga4','ai_mentions'}:
+            # These fixtures put advice immediately after the evidence for each check.
+            advice, label = {
+                'en': ('Evidence and checks', 'Recommendation'),
+                'ru': ('Доказательства и результаты проверок', 'Рекомендация'),
+                'uk': ('Докази та результати перевірок', 'Рекомендація')
+            }[lang]
+            assert any(line.startswith(label + ': ') and line[len(label)+2:].strip()
+                       for line in body[body.index(advice)+1:]), (path.stem, 'inline advice')
         assert body.index(metrics) < body.index(advice)
         compact = ''.join(text.split())
         for field in expected:

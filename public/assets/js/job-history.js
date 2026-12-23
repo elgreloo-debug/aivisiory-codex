@@ -15,6 +15,23 @@ nav.setAttribute('aria-label',labels[0]);
 const states={all:labels[2],CREATED:created,VALIDATED:validated,RUNNING:labels[10],SUCCEEDED:labels[11],FAILED:labels[12],REJECTED:labels[13],REVIEW_REQUIRED:labels[14],REFUNDED:lang==='ru'?'Возврат':lang==='uk'?'Повернення':'Refunded'};for(const [v,t] of Object.entries(states)){const o=add(select,'option',t);o.value=v;}
 let page=1,pages=1,active=null,refreshTimer=null,refreshPending=false,suspended=false;
 const storageKey=`aivisiory:job:${c.identity_user}:${c.project}`;
+const offline={
+ ru:'Нет связи. Проверьте подключение и нажмите «Обновить».',
+ uk:'Немає зв’язку. Перевірте підключення та натисніть «Оновити».',
+ en:'You are offline. Check your connection and select Refresh.'
+}[lang];
+function validPage(data,target){
+ if(!data||!Number.isSafeInteger(data.total)||data.total<0||
+    data.pages!==Math.max(1,Math.ceil(data.total/20))||data.page!==Math.min(target,data.pages)||
+    !Array.isArray(data.items)||data.items.length!==Math.min(20,data.total-20*(data.page-1)))return false;
+ const ids=new Set();
+ for(const job of data.items){
+  if(!job||typeof job.job_id!=='string'||!/^[a-zA-Z0-9_-]{1,64}$/.test(job.job_id)||ids.has(job.job_id)||
+     typeof job.status!=='string'||!Object.hasOwn(states,job.status)||job.status==='all')return false;
+  ids.add(job.job_id);
+ }
+ return true;
+}
 function renderJob(job){
  const li=add(list,'li',''),state=states[job.status]||job.status;
  const billing=job.refunded_cents>0?states.REFUNDED:job.billing_status==='REVIEW_REQUIRED'?states.REVIEW_REQUIRED:'';
@@ -67,9 +84,7 @@ async function load(target=page,background=false){
   if(!response.ok)throw Error();
   const data=await response.json();
   if(active!==request)return;
-  if(!Array.isArray(data.items)||!Number.isInteger(data.page)||!Number.isInteger(data.pages)
-    ||data.page<1||data.page>data.pages||!Number.isInteger(data.total)||data.total<0
-    ||data.items.some(job=>!job||typeof job.job_id!=='string'||typeof job.status!=='string'))throw Error();
+  if(!validPage(data,target))throw Error('INVALID_HISTORY');
   const focused=document.activeElement;
   const focusedLink=list.contains(focused)?focused.href:null;
   page=data.page;
@@ -82,10 +97,10 @@ async function load(target=page,background=false){
   if((focused===previous&&page===1)||(focused===next&&page===pages)){
    (list.querySelector('a')||button).focus();
   }
- }catch{
+ }catch(error){
   if(active!==request)return;
   message.setAttribute('role','alert');
-  message.textContent=request.signal.aborted?timedOut:labels[7];
+  message.textContent=request.signal.aborted?timedOut:(!navigator.onLine||error.name==='TypeError')?offline:labels[7];
  }finally{
   clearTimeout(timer);
   if(active===request){
