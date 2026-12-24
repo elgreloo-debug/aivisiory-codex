@@ -36,4 +36,16 @@ foreach (['en','ru','uk'] as $lang) {
         integrityCheck(is_string($value) && trim($value) !== '' && preg_match('//u', $value) === 1, "Invalid translation $lang:$key");
     }
 }
+require_once $root.'/src/ServiceWorkbench/Catalog.php';
+require_once $root.'/src/Locale/Translator.php';
+$actual = \AIVisiory\ServiceWorkbench\Catalog::all();
+integrityCheck(!array_diff_key($actual,$ids) && !array_diff_key($ids,$actual), 'Runtime catalog mismatch');
+foreach ($actual as $id => $entry) {
+    foreach (['en'=>'en','ru'=>'ru','ua'=>'uk','uk'=>'uk'] as $locale=>$suffix) {
+        integrityCheck(\AIVisiory\ServiceWorkbench\Catalog::title($id,$locale,$actual)===$entry['title_'.$suffix], "Runtime title mismatch $id:$locale");
+    }
+}
+foreach (['/'=>'en','/ru'=>'ru','/ua'=>'uk','/ua/features'=>'uk'] as $path=>$locale) {
+    integrityCheck(\AIVisiory\Locale\Translator::fromPath($path)===$locale, "Locale route mismatch $path");
+}
 echo "PASS 35 main services, 39 tools, 117 titles, fixture parity and core dictionaries\n";
