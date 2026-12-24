@@ -18,13 +18,13 @@ function pdfManual(array $files,string $review):array {
         [$name,$pages,$hash,$visual,$reader,$device,$page,$result,$person]=$row;
         pdfRequire(isset($files[$name])&&!isset($seen[$name])&&ctype_digit($pages)&&(int)$pages>0,'Unexpected review file');
         $seen[$name]=true;
+        foreach([$visual,$reader] as $state)pdfRequire(in_array($state,['PASS','FAIL','PENDING'],true),'Invalid review status');
         if(!hash_equals($files[$name],$hash)){
             $todo['stale'][]=$name;
             $visual=$reader='PENDING';
         }
         foreach(['visual'=>$visual,'reader'=>$reader] as $field=>$state){
-            pdfRequire(in_array($state,['PASS','FAIL','PENDING'],true),'Invalid review status');
-            if($state==='FAIL')$todo['failed'][]=$name;
+            if($state==='FAIL'&&!in_array($name,$todo['failed'],true))$todo['failed'][]=$name;
             if($state!=='PASS'||trim($person)===''||trim($device)===''||trim($result)==='')$todo[$field][]=$name;
         }
     }
