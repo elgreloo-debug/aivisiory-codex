@@ -6,9 +6,8 @@ final class Analyses {
  /** Match a supplied entity as a complete Unicode phrase, not inside another word.
   * This remains a literal observation, not semantic endorsement or entity resolution. */
  private static function entityMention(string $answer,string $entity):bool {
-  $escaped=preg_quote(trim($entity),'~');
+  $escaped=implode('\\s+',array_map(static fn(string $part):string=>preg_quote($part,'~'),preg_split('/[\\p{Z}\\s]+/u',trim($entity),-1,PREG_SPLIT_NO_EMPTY)?:[]));
   if($escaped==='')return false;
-  $escaped=preg_replace('/\\\s+/u','\\s+', $escaped) ?? $escaped;
   return preg_match('~(?<![\p{L}\p{N}\p{M}_])'.$escaped.'(?![\p{L}\p{N}\p{M}_])~iu',$answer)===1;
  }
  public static function run(string $id,array $d,array $context=[]):array {
