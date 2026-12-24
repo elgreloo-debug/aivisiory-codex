@@ -13,6 +13,13 @@ try{
     file_put_contents($csv,$header.str_replace('PASS,PASS','PASS,FAIL',$line));
     $failed=pdfManual($files,$csv);
     pdfRequire(!$failed['visual']&&$failed['reader']===[$name]&&$failed['failed']===[$name],'Independent decisions');
+    file_put_contents($csv,$header.str_replace('PASS,PASS','FAIL,FAIL',$line));
+    $both=pdfManual($files,$csv);
+    pdfRequire($both['failed']===[$name]&&$both['visual']===[$name]&&$both['reader']===[$name],'Count failed file once');
+    file_put_contents($csv,$header.str_replace('PASS,PASS','INVALID,PASS',$line));
+    $rejected=false;
+    try{pdfManual([$name=>hash('sha256','v2')],$csv);}catch(RuntimeException){$rejected=true;}
+    pdfRequire($rejected,'Reject malformed stale decisions');
     file_put_contents($csv,$header.str_replace('reviewer','',$line));
     pdfRequire(pdfManual($files,$csv)['visual']===[$name],'Missing reviewer');
     file_put_contents($csv,$header);
@@ -29,5 +36,5 @@ try{
         try{$case();}catch(RuntimeException){continue;}
         throw new RuntimeException("Invalid result accepted $i");
     }
-    echo "PASS 13 PDF release controls\n";
+    echo "PASS 15 PDF release controls\n";
 }finally{unlink($csv);}
