@@ -167,6 +167,15 @@ foreach(['ru','en','ua'] as $lang){
             }
             $html=View::render(['id'=>3,'created_at'=>'2026-10-27 10:00:00','result'=>$r],$lang);
             if(trim(strip_tags($html))==='')throw new RuntimeException("$id empty view");
+            $dom=new DOMDocument();
+            if(!$dom->loadHTML('<?xml encoding="UTF-8"><html><body>'.$html.'</body></html>',LIBXML_NONET|LIBXML_NOERROR|LIBXML_NOWARNING))throw new RuntimeException("$lang $name invalid report markup");
+            $xpath=new DOMXPath($dom);
+            foreach($xpath->query('//a|//summary|//button') as $control){
+                if(trim($control->textContent)===''&&trim($control->getAttribute('aria-label'))==='')throw new RuntimeException("$lang $name unnamed report control");
+            }
+            $heading=$xpath->query('//h3')->item(0);
+            $expectedTitle=\AIVisiory\ServiceWorkbench\Catalog::title($id,$lang);
+            if(!$heading||!str_contains($heading->textContent,$expectedTitle))throw new RuntimeException("$lang $name missing localized report heading");
         }
         echo "PASS $lang $name $path\n";
     }
