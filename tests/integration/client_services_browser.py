@@ -122,6 +122,9 @@ with sync_playwright() as pw:
         verify(visit(q+'&service_from=2026-01-01&service_to=2026-01-01')==200 and listed()==ids[:1],'inclusive start')
         for bad in ['project_search[]=a','project_search=x&search_page=-1','project_search='+'x'*254,'service_number=0','service_number[]=1','service_number=1e2','service_kind=bad%20id','service_state=x','service_order=x','service_from=2026-02-30','service_from=2026-03-02&service_to=2026-03-01','service_page=-1','keep_service_page[]=1']:
             verify(visit(q+'&'+bad)==400 and p.locator('[role=alert]').count()==1,'invalid '+bad)
+            alert=p.locator('[role=alert]')
+            verify(alert.is_visible() and bool(alert.inner_text().strip()),'visible nonempty error '+bad)
+            verify(p.locator('html').get_attribute('lang')==code,'error page locale '+bad)
         verify(visit('project_id='+os.environ['OTHER'])==200 and not listed(),'other project')
         advice={'en':'Check the source export','ru':'Проверьте исходную выгрузку','uk':'Перевірте вихідне вивантаження'}[code]
         for amount in ('80','81'):
