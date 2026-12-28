@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
-require_once __DIR__.'/GrowthPresentation.php';
+require_once __DIR__.'/GrowthPresentation.php';require_once __DIR__.'/ReportLocale.php';
 require_once __DIR__.'/ComparisonPresentation.php';
 require_once __DIR__.'/DeclineContentContext.php';
 require_once __DIR__.'/DeclinePdfSections.php';require_once __DIR__.'/PdfPagination.php';require_once __DIR__.'/RecommendationValueText.php';require_once __DIR__.'/PdfBudget.php';require_once __DIR__.'/SupplementalEvidence.php';require_once __DIR__.'/PdfUnicodeFont.php';
@@ -14,7 +14,7 @@ final class Pdf {
   // Keep the stored reason code unchanged, but render a human explanation in
   // the PDF. This mirrors the HTML workbench and keeps exports understandable.
   if(is_array($saved['result']['detail']['metric_comparison']['not_measured']??null))foreach($saved['result']['detail']['metric_comparison']['not_measured'] as &$missing)if(is_array($missing))$missing['reason']=ReportComparison::reasonText((string)($missing['reason']??'NOT_MEASURED'),$lang);unset($missing);
-  $r=GrowthPresentation::localize(GroqExecutionPresentation::limits($saved['result'],$lang),$lang);$labels=match($lang){'ru'=>['Отчёт сервиса','Рекомендации','Данные','Источник','Страница'],'uk','ua'=>['Звіт сервісу','Рекомендації','Дані','Джерело','Сторінка'],default=>['Service report','Recommendations','Metrics','Source','Page']};$definition=Catalog::get($r['service']);$name=$definition['title_'.($lang==='ua'?'uk':$lang)]??$definition['title_ru']??$r['service'];
+  $r=GrowthPresentation::localize(GroqExecutionPresentation::limits(ReportLocale::result($saved['result'],$lang),$lang),$lang);$labels=match($lang){'ru'=>['Отчёт сервиса','Рекомендации','Данные','Источник','Страница'],'uk','ua'=>['Звіт сервісу','Рекомендації','Дані','Джерело','Сторінка'],default=>['Service report','Recommendations','Metrics','Source','Page']};$definition=Catalog::get($r['service']);$name=$definition['title_'.($lang==='ua'?'uk':$lang)]??$definition['title_ru']??$r['service'];
   $checkStarts=[];$raw=[$labels[0].' #'.$saved['id'],$name,$saved['created_at'],$labels[3].': '.PdfText::source($r['source'],$lang),($lang==='ru'?'Состояние: ':($lang==='uk'||$lang==='ua'?'Стан: ':'Status: ')).\AIVisiory\ServiceWorkbench\Text::state($r['status'],\AIVisiory\ServiceWorkbench\Text::get($lang))];if(is_array($r['billing']??null)&&!GroqExecutionPresentation::has($r))$raw[]=match($lang){'ru'=>'Оплата не активирована; этот отчёт не списывает средства','uk','ua'=>'Оплату не активовано; цей звіт не списує кошти',default=>'Billing is inactive; this report does not charge funds'};if($r['url'])$raw[]=$r['url'];$raw[]='';$raw[]=$labels[2];
   if(empty($r['metric_provenance']))$raw[]=match($lang){
    'ru'=>'В этом отчёте нет отдельных числовых показателей.',

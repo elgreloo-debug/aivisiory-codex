@@ -44,6 +44,9 @@ jobs:
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
           php tests/locale_inventory.php
           if [[ "$UI_ENGINE" == chromium ]]; then
+            python3 tests/service_page_copy_static_20261228.py
+            node tests/service_page_copy_ui_20261228.cjs
+            php tests/service_page_copy_20261228.php
             php -d memory_limit=128M tests/server_file_preflight_20261115.php
             php tests/pilot_row_limits_20261112.php
             node tests/source_file_preflight_20261113.cjs

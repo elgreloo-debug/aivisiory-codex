@@ -2,6 +2,9 @@
 declare(strict_types=1);
 namespace AIVisiory\Research;
 
+require_once __DIR__.'/../ServiceWorkbench/ServicePageCopy.php';
+use AIVisiory\ServiceWorkbench\ServicePageCopy;
+
 final class Help {
     public static function labels(string $lang):array {
         return match($lang){
@@ -11,6 +14,7 @@ final class Help {
         };
     }
     public static function about(string $lang,int|string $key):string {
+        if(is_string($key)&&($copy=ServicePageCopy::forService($key,$lang)))return $copy['about'];
         $group=is_int($key)?match(true){
             in_array($key,[73,74,88])=>'ai',in_array($key,[51,82,83,84,85,86])=>'content',
             in_array($key,[48,72,87,91])=>'money',$key<=59=>'serp',$key<=70=>'links',

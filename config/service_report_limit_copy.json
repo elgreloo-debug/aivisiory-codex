@@ -1,0 +1,37 @@
+[
+  {
+    "ru": "Сигналы описывают падение не менее 20% между соседними переданными наблюдениями. Отсутствие сигналов не исключает общего снижения или других проблем. Сигнал не устанавливает причину, статистически значимый тренд, качество контента или успешное исправление. Подлинность и актуальность источника не подтверждены.",
+    "uk": "Сигнали описують падіння щонайменше на 20% між сусідніми переданими спостереженнями. Відсутність сигналів не виключає загального зниження чи інших проблем. Сигнал не встановлює причину, статистично значущий тренд, якість контенту або успішне виправлення. Справжність і актуальність джерела не підтверджені.",
+    "en": "Alerts describe a drop of at least 20% between adjacent supplied observations. No alerts does not rule out an overall decline or other problems. A signal does not establish its cause, a statistically significant trend, content quality or a successful fix. Source authenticity and freshness are unverified."
+  },
+  {
+    "ru": "Есть непроверенные правила: для них не предоставлены показатели. Отсутствие предупреждения не означает нормальное состояние.",
+    "uk": "Є неперевірені правила: для них не надано показників. Відсутність попередження не означає нормальний стан.",
+    "en": "Some rules were not evaluated because their readings were not supplied. An absent alert does not establish a healthy state."
+  },
+  {
+    "ru": "Данные отмечены как неполные или выборочные. Рекомендации по снижению отключены; наблюдения описывают только предоставленные данные. Отсутствие рекомендаций не означает отсутствие снижения. Полнота источника независимо не проверена.",
+    "uk": "Дані позначено як неповні або вибіркові. Рекомендації щодо зниження вимкнено; спостереження описують лише надані дані. Відсутність рекомендацій не означає відсутність зниження. Повноту джерела незалежно не перевірено.",
+    "en": "Data is declared incomplete or sampled. Decline recommendations are disabled; observations describe only the supplied data. No recommendations does not mean no decline. Source completeness has not been independently verified."
+  },
+  {
+    "ru": "Данные отмечены как неполные или выборочные. Рекомендации по конверсии отключены; показатели описывают только предоставленные данные. Полнота источника независимо не проверена.",
+    "uk": "Дані позначено як неповні або вибіркові. Рекомендації щодо конверсії вимкнено; показники описують лише надані дані. Повноту джерела незалежно не перевірено.",
+    "en": "Data is declared incomplete or sampled. Conversion recommendations are disabled; metrics describe only the supplied data. Source completeness has not been independently verified."
+  },
+  {
+    "ru": "Данные отмечены как неполные или выборочные. Рекомендации CTR/позиций отключены; показатели описывают только предоставленные данные. Полнота источника независимо не проверена.",
+    "uk": "Дані позначено як неповні або вибіркові. Рекомендації CTR/позицій вимкнено; показники описують лише надані дані. Повноту джерела незалежно не перевірено.",
+    "en": "Data is declared incomplete or sampled. CTR/ranking recommendations are disabled; metrics describe only the supplied data. Source completeness has not been independently verified."
+  },
+  {
+    "ru": "Проверены предоставленные данные; внешние API, модель и браузер не вызывались, изменения не применялись автоматически.",
+    "uk": "Перевірено надані дані; зовнішні API, модель і браузер не викликалися, зміни не застосовувалися автоматично.",
+    "en": "Provided evidence only; no external API/model/browser called or automatic application."
+  },
+  {
+    "ru": "Частичный результат относится к измеренной части; полный анализ, платный запуск и проверка внешнего источника ещё не завершены.",
+    "uk": "Частковий результат стосується виміряної частини; повний аналіз, платний запуск та перевірка зовнішнього джерела ще не завершені.",
+    "en": "PARTIAL covers measured output only; full factors, paid dispatch and external-source verification remain open."
+  }
+]

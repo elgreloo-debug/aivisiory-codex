@@ -61,6 +61,21 @@ final class FormSchemas {
     break;
    }
   }
+  // Explicit forms for the two modes previously exposed only as manual JSON.
+  $out['seo_copilot']=['branches'=>[['properties'=>[
+   'report_id'=>['type'=>'integer','minimum'=>1,'title'=>['en'=>'Saved report ID','ru'=>'ID сохранённого отчёта','uk'=>'ID збереженого звіту']],
+   'intent'=>['type'=>'string','enum'=>['priorities','critical','summary'],'title'=>['en'=>'Review intent','ru'=>'Цель просмотра','uk'=>'Мета перегляду'],'enum_labels'=>[
+    'priorities'=>['en'=>'Priorities','ru'=>'Приоритеты','uk'=>'Пріоритети'],'critical'=>['en'=>'Critical issues','ru'=>'Критические проблемы','uk'=>'Критичні проблеми'],'summary'=>['en'=>'Summary','ru'=>'Сводка','uk'=>'Підсумок']]]
+  ],'required'=>['report_id'],'label'=>[]]]];
+  $out['revenue_attribution']=['branches'=>[['properties'=>[
+   'start'=>['type'=>'string','format'=>'date'],'end'=>['type'=>'string','format'=>'date'],
+   'currency'=>['type'=>'string','maxLength'=>3],
+   'model'=>['type'=>'string','enum'=>['last_touch','first_touch','linear'],'title'=>['en'=>'Attribution model','ru'=>'Модель атрибуции','uk'=>'Модель атрибуції'],'enum_labels'=>[
+    'first_touch'=>['en'=>'First touch','ru'=>'Первое касание','uk'=>'Перший контакт'],'last_touch'=>['en'=>'Last touch','ru'=>'Последнее касание','uk'=>'Останній контакт'],'linear'=>['en'=>'Linear','ru'=>'Линейная','uk'=>'Лінійна']]],
+   'orders'=>['type'=>'array','title'=>['en'=>'Orders and touchpoints (JSON)','ru'=>'Заказы и точки контакта (JSON)','uk'=>'Замовлення й точки контакту (JSON)'],
+    'description'=>['en'=>'Use order ID, UTC time, revenue in minor currency units and the observed touchpoints. Replace the example with supplied data.','ru'=>'Укажите ID заказа, время UTC, выручку в минимальной единице валюты и наблюдаемые точки контакта. Замените пример своими данными.','uk'=>'Укажіть ID замовлення, час UTC, виторг у мінімальній одиниці валюти й спостережувані точки контакту. Замініть приклад власними даними.'],
+    'example'=>[['id'=>'order1','occurred_at'=>'2026-10-26T10:00:00Z','revenue_cents'=>101,'touchpoints'=>[['id'=>'t1','occurred_at'=>'2026-10-26T09:00:00Z','url'=>'https://example.org/page','channel'=>'organic_search']]]]]
+  ],'required'=>['start','end','currency','orders'],'label'=>[]]]];
   return $out;
  }
 }

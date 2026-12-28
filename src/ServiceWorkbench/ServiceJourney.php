@@ -5,20 +5,22 @@ namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/SavedMetricComparison.php';
 require_once __DIR__.'/DatasetComparison.php';
 require_once __DIR__.'/ComparisonPresentation.php';
+require_once __DIR__.'/ServicePageCopy.php';
+require_once __DIR__.'/ReportLocale.php';
 
 /** Derived at read time. Never write comparison hints into immutable reports. */
 final class ServiceJourney
 {
     private const GROUPS=[
         'html'=>'page_seo technical_seo metadata content mobile schema images internal_links broken_links indexability robots_sitemap fix_verification',
-        'keywords'=>'keyword_recommendations competitor_analysis content_gaps search_intent',
-        'search'=>'gsc_queries rank_tracking gsc ctr_opportunities ranking_opportunities',
+        'keywords'=>'keyword_recommendations keyword_research competitor_analysis content_gaps search_intent',
+        'search'=>'gsc_queries rank_tracking gsc ctr_opportunities ranking_opportunities cannibalization',
         'geo'=>'ai_page_analysis geo_readiness ai_mentions',
         'speed'=>'pagespeed',
         'links'=>'backlinks',
-        'business'=>'ga4 conversion_opportunities post_fix_impact',
+        'business'=>'ga4 conversion_opportunities post_fix_impact revenue_attribution',
         'trend'=>'decline_detection growth_opportunities monitoring',
-        'plan'=>'action_plan history reports'
+        'plan'=>'action_plan history reports seo_copilot'
     ];
 
     public static function group(string $service):?string
@@ -33,6 +35,7 @@ final class ServiceJourney
         $r=$saved['result'];
         if(!self::group($r['service']))return $saved;
         $saved['journey']=self::guide($r,$lang);
+        $saved['presentation']=ReportLocale::patch($r,$lang);
         if($saved['journey']['needs_data'])return $saved;
         $q=$db->prepare('SELECT id FROM service_runs WHERE tenant_id=? AND user_id=? AND project_id=?
             AND service_id=? AND url_id <=> ? AND id<? ORDER BY id DESC LIMIT 1');
@@ -83,6 +86,7 @@ final class ServiceJourney
 
     public static function guide(array $r,string $lang):array
     {
+        $r=ReportLocale::result($r,$lang);
         $i=match($lang){'ru'=>0,'uk','ua'=>1,default=>2};
         $tips=[
           'html'=>['После публикации проверьте тот же URL и сравните ошибки в HTML.','Після публікації перевірте ту саму URL-адресу й порівняйте помилки в HTML.','Check the same URL after publishing and compare HTML issues.'],
@@ -105,7 +109,7 @@ final class ServiceJourney
             'needs_data'=>$needed,
             'action'=>$needed?['Проверьте источник и добавьте полные данные для этого отчёта.','Перевірте джерело й додайте повні дані для цього звіту.','Check the source and provide complete data for this report.'][$i]:
               ($rec['recommended_fix']??['Сверьте источник и период перед повторным анализом.','Звірте джерело та період перед повторним аналізом.','Review the source and dates before repeating this analysis.'][$i]),
-            'problem'=>$rec['problem']??'','tip'=>$tips[self::group($r['service'])][$i],
+            'problem'=>$rec['problem']??'','tip'=>(ServicePageCopy::forService($r['service'],$lang)['next']??$tips[self::group($r['service'])][$i]),
             'changes'=>[],'previous'=>null,
             'labels'=>[
                 ['Следующий шаг','Наступний крок','Next step'][$i],

@@ -90,7 +90,7 @@
       }
     ],
     "title_en": "Keyword recommendations",
-    "title_uk": "Рекомендації ключових слів"
+    "title_uk": "Рекомендації щодо ключових слів"
   },
   {
     "id": "gsc_queries",
@@ -420,8 +420,8 @@
     "billing": "quote_required_if_paid",
     "status": "planned",
     "evidence": "source_and_timestamp_required",
-    "title_en": "Google Analytics4",
-    "title_uk": "Google Analytics4"
+    "title_en": "Google Analytics 4",
+    "title_uk": "Google Analytics 4"
   },
   {
     "id": "ctr_opportunities",

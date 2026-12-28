@@ -1,0 +1,95 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\ServiceWorkbench;
+
+require_once __DIR__.'/../Audit/RuleBook.php';
+require_once __DIR__.'/RecommendationPolicy.php';
+require_once __DIR__.'/DeclineRecommendations.php';
+require_once __DIR__.'/ServicePageCopy.php';
+
+use AIVisiory\Audit\RuleBook;
+
+/** Translate only known deterministic wording. Never change the stored report, facts or source text. */
+final class ReportLocale
+{
+    private const LANGS=['en','ru','uk'];
+    private const FIELDS=['problem','recommended_fix','implementation_steps','verification_method','expected_outcome'];
+
+    public static function recommendation(array $rec,string $lang,?array $check=null):array
+    {
+        $lang=ServicePageCopy::locale($lang);
+        $code=$rec['evidence']['rule']??null;
+        if(!is_string($code)||$code==='IMPORTED_AI_SUGGESTION')return $rec;
+        $standard=[];$adapted=[];
+        static $rules=[],$texts=[];
+        foreach(self::LANGS as $locale){
+            try{
+                $rule=$rules[$locale][$code]??=RuleBook::rule($code,$locale);
+                $candidate=$rec;
+                $candidate['problem']=$rule['title'];
+                $candidate['recommended_fix']=$rule['fix'];
+                $candidate['implementation_steps']=$rule['steps'];
+                $candidate['verification_method']=$rule['verification'];
+                if(is_array($candidate['expected_outcome']??null))$candidate['expected_outcome']['text']=($texts[$locale]??=RuleBook::text($locale))['outcome_note'];
+                $standard[$locale]=$candidate;
+                if($check!==null && isset($check['severity'],$check['category'],$check['source'],$check['code'],$check['factors'])){
+                    $candidate=RecommendationPolicy::apply($candidate,$check,$locale);
+                    if(($rec['service']??null)==='decline_detection'&&$code==='SERVICE_OPPORTUNITY')
+                        $candidate=DeclineRecommendations::apply($candidate,$check['evidence'],$locale);
+                    $adapted[$locale]=$candidate;
+                }
+            }catch(\InvalidArgumentException|\TypeError){continue;}
+        }
+        // Per-field exact equality protects original suggestions and historical method variants.
+        foreach([$adapted,$standard] as $variants){
+            if(!isset($variants[$lang]))continue;
+            foreach(self::FIELDS as $field){
+                if(!array_key_exists($field,$rec))continue;
+                if($field==='expected_outcome'){
+                    if(!is_array($rec[$field])||!isset($rec[$field]['text'],$variants[$lang][$field]['text']))continue;
+                    foreach($variants as $variant)if(($variant[$field]['text']??null)===$rec[$field]['text']){
+                        $rec[$field]['text']=$variants[$lang][$field]['text'];break;
+                    }
+                }else foreach($variants as $variant)if(array_key_exists($field,$variant)&&$variant[$field]===$rec[$field]){
+                    $rec[$field]=$variants[$lang][$field];break;
+                }
+            }
+        }
+        return $rec;
+    }
+
+    public static function patch(array $r,string $lang):array
+    {
+        $lang=ServicePageCopy::locale($lang);
+        $checks=[];
+        foreach($r['checks']??[] as $check)if(is_array($check)&&is_string($check['code']??null)){
+            $signature=hash('sha256',serialize($check['evidence']??null));
+            $checks[$check['code']][$signature]=$check;
+        }
+        $patch=[];
+        foreach($r['recommendations']??[] as $i=>$rec){
+            if(!is_array($rec))continue;
+            $code=$rec['evidence']['rule']??null;
+            if(!is_string($code))continue;
+            $observations=$rec['evidence']['observations']??null;
+            $candidate=$checks[$code][hash('sha256',serialize($observations))]??null;
+            $check=is_array($candidate)&&($candidate['evidence']??null)===$observations?$candidate:null;
+            $localized=self::recommendation($rec,$lang,$check);
+            foreach(self::FIELDS as $field)if(($localized[$field]??null)!==($rec[$field]??null))$patch['recommendations'][$i][$field]=$localized[$field];
+        }
+        static $limits=null;
+        $limits??=json_decode((string)file_get_contents(__DIR__.'/../../config/service_report_limit_copy.json'),true,16,JSON_THROW_ON_ERROR);
+        foreach($r['limits']??[] as $i=>$limit)foreach($limits as $row)if(in_array($limit,$row,true)){
+            if($limit!==$row[$lang])$patch['limits'][$i]=$row[$lang];break;
+        }
+        return $patch;
+    }
+
+    public static function result(array $r,string $lang):array
+    {
+        $patch=self::patch($r,$lang);
+        foreach($patch['recommendations']??[] as $i=>$fields)$r['recommendations'][$i]=array_replace($r['recommendations'][$i],$fields);
+        foreach($patch['limits']??[] as $i=>$value)$r['limits'][$i]=$value;
+        return $r;
+    }
+}

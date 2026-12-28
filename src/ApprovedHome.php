@@ -39,6 +39,10 @@ final class ApprovedHome {
   if(!in_array($lang,['en','ru','ua'],true)||!preg_match('~^/[a-z0-9/_-]+$~D',$base))throw new \InvalidArgumentException('INVALID_PUBLIC_CONTEXT');
   $data=json_decode((string)file_get_contents(__DIR__.'/../content/public/approved_home_v813.json'),true,32,JSON_THROW_ON_ERROR);
   $body=$data['fragments'][$lang]??throw new \RuntimeException('APPROVED_HOME_UNAVAILABLE');
+  // Keep the immutable approved design, but localize its six previously untranslated outcome labels.
+  if($lang!=='ru')$body=str_replace(['Результат: страница выбрана для проверки.','Результат: понятно, что стоит улучшить.','Результат: есть порядок действий.','Результат: изменения внедряются под вашим контролем.','Результат: изменения можно сравнить с данными.','Результат: понятен следующий приоритет.'],
+   $lang==='ua'?['Результат: сторінку вибрано для перевірки.','Результат: зрозуміло, що варто покращити.','Результат: є план дій.','Результат: зміни впроваджуються під вашим контролем.','Результат: зміни можна порівняти з даними.','Результат: зрозумілий наступний пріоритет.']:
+    ['Outcome: a page is selected for review.','Outcome: you know what to improve.','Outcome: you have an action plan.','Outcome: changes remain under your control.','Outcome: changes can be compared with data.','Outcome: the next priority is clear.'],$body);
   $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
   $locale=$lang==='ua'?'uk':$lang;$links='';
   foreach(['en','ru','ua'] as $l)$links.='<link rel="alternate" hreflang="'.($l==='ua'?'uk-UA':$l).'" href="'.PublicUrls::canonical($l,'').'">';

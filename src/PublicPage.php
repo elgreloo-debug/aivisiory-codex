@@ -29,10 +29,28 @@ final class PublicPage {
   $process='';foreach($steps[$lang] as $step){$process.='<div class="step">'.$e($step).'</div>';}
   $details='';foreach(($t['sections']??[]) as $section){$details.='<section class="detail"><h2>'.$e($section['heading']).'</h2><p>'.$e($section['body']).'</p></section>';}
   if(!empty($t['faq'])){$details.='<section class="faq"><h2>'.$e(['ru'=>'Частые вопросы','en'=>'Frequently asked questions','ua'=>'Поширені запитання'][$lang]).'</h2>';foreach($t['faq'] as $faq){$details.='<details><summary>'.$e($faq['q']).'</summary><p>'.$e($faq['a']).'</p></details>';}$details.='</section>';}
-  $related='';if($page!=='features'){$related='<section><h2>'.$e(['ru'=>'Связанные инструменты','en'=>'Related tools','ua'=>'Пов’язані інструменти'][$lang]).'</h2><div class="tiles">'. $features .'</div></section>';}
+  // Service landing pages link to relevant published tools, not to every tool or themselves.
+  require_once __DIR__.'/ServiceWorkbench/ServicePageCopy.php';
+  $servicePages=['competitor'=>'competitor_analysis','feature_seo-page-analysis'=>'page_seo','feature_keyword-recommendations'=>'keyword_recommendations','feature_content-analysis'=>'content','feature_pagespeed'=>'pagespeed','feature_google-search-console'=>'gsc','feature_google-analytics'=>'ga4','feature_ai-visibility'=>'geo_readiness','feature_post-fix-impact'=>'post_fix_impact','feature_keyword-research'=>'keyword_research','feature_ai-seo-analysis'=>'ai_page_analysis','feature_backlink-analysis'=>'backlinks','feature_internal-linking'=>'internal_links','feature_keyword-rank-tracking'=>'rank_tracking','feature_meta-tags'=>'metadata','feature_seo-monitoring'=>'monitoring','feature_seo-reports'=>'reports','feature_technical-seo'=>'technical_seo'];
+  $related='';
+  if(isset($servicePages[$page])){
+   $service=$servicePages[$page];$byService=array_flip($servicePages);
+   $copy=\AIVisiory\ServiceWorkbench\ServicePageCopy::forService($service,$lang);
+   $candidates=$copy['related']??[];
+   // Use second-order related tools if a specific internal mode has no public landing.
+   foreach($copy['related']??[] as $id){$further=\AIVisiory\ServiceWorkbench\ServicePageCopy::forService($id,$lang);$candidates=array_merge($candidates,$further['related']??[]);}
+   $tiles='';$count=0;
+   foreach(array_unique($candidates) as $id){
+    if($id===$service||!isset($byService[$id]))continue;
+    $dest=$byService[$id];$slug=$dest==='competitor'?'competitor-analysis':substr($dest,8);
+    $tiles.='<a class="tile" href="'.$e($url($lang,'features/'.$slug)).'"><strong>'.$e($all[$dest][$lang]['title']).'</strong><span>'.$e($all[$dest][$lang]['description']).'</span></a>';
+    if(++$count===3)break;
+   }
+   if($tiles)$related='<section><h2>'.$e(['ru'=>'Связанные инструменты','en'=>'Related tools','ua'=>'Пов’язані інструменти'][$lang]).'</h2><div class="tiles">'.$tiles.'</div></section>';
+  }elseif($page!=='features')$related='<section><h2>'.$e(['ru'=>'Связанные инструменты','en'=>'Related tools','ua'=>'Пов’язані інструменти'][$lang]).'</h2><div class="tiles">'.$features.'</div></section>';
   $body=$page==='features'?'<section><h2>'.$e($intro[$lang]).'</h2><div class="tiles">'.$features.'</div></section>':'<section><h2>'.$e($intro[$lang]).'</h2><div class="steps">'.$process.'</div><p>'.$e($disclaimer[$lang]).'</p></section>';
   $footerLabels=['ru'=>['privacy'=>'Конфиденциальность','terms'=>'Условия'],'en'=>['privacy'=>'Privacy','terms'=>'Terms'],'ua'=>['privacy'=>'Конфіденційність','terms'=>'Умови']];
-  $legacy='<!doctype html><html lang="'.$htmlLang.'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.$e($t['title']).' | AIVisiory</title><meta name="description" content="'.$e($t['description']).'"><link rel="canonical" href="'.$e($canonical).'">'.$links.'<link rel="stylesheet" href="'.$e($base.'/assets/css/public.css').'"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"></head><body><header><a class="brand" href="'.$e($url($lang,'')).'">AIVisiory<span>.com</span></a><nav>'.$nav.'</nav><div class="languages">'.$switch.'</div></header><main>'.$crumbs.'<div class="hero"><p class="eyebrow">AIVisiory.com</p><h1>'.$e($t['title']).'</h1><p>'.$e($t['description']).'</p><a class="primary" href="'.$e($base.'/login').'">'.$e(['ru'=>'Войти в кабинет','en'=>'Open dashboard','ua'=>'Увійти в кабінет'][$lang]).'</a></div>'.$body.$details.$related.'</main><footer>© AIVisiory.com · <a href="'.$e($url($lang,'faq')).'">'.$e($all['faq'][$lang]['title']).'</a> · <a href="'.$e($url($lang,'privacy')).'">'.$e($footerLabels[$lang]['privacy']).'</a> · <a href="'.$e($url($lang,'terms')).'">'.$e($footerLabels[$lang]['terms']).'</a></footer></body></html>';
+  $legacy='<!doctype html><html lang="'.$htmlLang.'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.$e($t['title']).' | AIVisiory</title><meta name="description" content="'.$e($t['description']).'"><link rel="canonical" href="'.$e($canonical).'">'.$links.'<link rel="stylesheet" href="'.$e($base.'/assets/css/public.css').'"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"></head><body><header><a class="brand" href="'.$e($url($lang,'')).'">AIVisiory<span>.com</span></a><nav>'.$nav.'</nav><div class="languages">'.$switch.'</div></header><main>'.$crumbs.'<div class="hero"><p class="eyebrow">AIVisiory.com</p><h1>'.$e($t['title']).'</h1><p>'.$e($t['description']).'</p><a class="primary" href="'.$e($base.'/login?lang='.($lang==='ua'?'uk':$lang)).'">'.$e(['ru'=>'Войти в кабинет','en'=>'Open dashboard','ua'=>'Увійти в кабінет'][$lang]).'</a></div>'.$body.$details.$related.'</main><footer>© AIVisiory.com · <a href="'.$e($url($lang,'faq')).'">'.$e($all['faq'][$lang]['title']).'</a> · <a href="'.$e($url($lang,'privacy')).'">'.$e($footerLabels[$lang]['privacy']).'</a> · <a href="'.$e($url($lang,'terms')).'">'.$e($footerLabels[$lang]['terms']).'</a></footer></body></html>';
   return ApprovedHome::interior($legacy,$lang,$base,$path);
  }
 }
