@@ -50,11 +50,12 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     for(const detail of root.querySelectorAll('details'))detail.open=true;
                 }""",html)
                 assert root.locator('h3').first.is_visible(),mode
-                if mode in {'keyword_research','cannibalization','seo_copilot','revenue_attribution'}:
-                    guide=root.locator('.service-next')
-                    assert guide.count()==1,(lang,mode)
-                    assert guide.locator('h4').inner_text()=={'ru':'Следующий шаг','uk':'Наступний крок','en':'Next step'}[lang]
+                guide=root.locator('.service-next')
+                assert guide.count()==1,(lang,mode)
+                assert guide.locator('h4').inner_text()=={'ru':'Следующий шаг','uk':'Наступний крок','en':'Next step'}[lang]
+                if root.locator(':scope > dl.metrics dt').count():
                     jump=guide.locator('a[href="#service-measures"]')
+                    assert jump.count()==1,(lang,mode)
                     if mobile:
                         jump.tap()
                     else:

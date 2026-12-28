@@ -130,8 +130,8 @@ final class ServicePageCopy
         [$title,$plan,$previous,$missing,$measured]=$guide['labels'];
         $t=self::labels($lang);
         $out='<section class="service-next"><h4>'.self::e($title).'</h4>';
-        if(!empty($guide['problem']))$out.='<p><strong>'.self::e($guide['problem']).'</strong></p>';
-        $out.='<p>'.self::e($guide['action']).'</p><p>'.self::e($guide['tip']).'</p>';
+        if(!empty($guide['problem']))$out.='<strong data-brief-role="problem">'.self::e($guide['problem']).'</strong>';
+        $out.='<p data-brief-role="action">'.self::e($guide['action']).'</p><p data-brief-role="verification">'.self::e($guide['tip']).'</p>';
         if(!empty($guide['previous'])){
             $out.='<a href="'.self::e(Text::link($project,$lang,(int)$guide['previous']).'#service-content').'">'.self::e($previous.' #'.$guide['previous']).'</a>'
                 .'<p>'.self::e(empty($guide['changes'])?$missing:$measured).'</p>';

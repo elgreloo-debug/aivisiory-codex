@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-28",
+  "baseline": "89d12ff957f2e4b022a627ba22e90beb1dbe95ef",
+  "method": "Read current Git tree and every review record, compare SHA-256 of the exact Git blob src/Research/Help.php to its stored source digests. This checks one necessary condition, not the full acceptance matrix.",
+  "path": "src/Research/Help.php",
+  "git_blob": "ab5c240a654065a7b0511e4b600c36f4c2389cd9",
+  "actual_sha256": "0788a2fe6fd01cef3a5747ee6947370cacf3974c9df9a3bfaba8c85ca24a7be8",
+  "recorded_sha256": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
+  "records_read": 384,
+  "stale_records": 384,
+  "by_object": {
+    "service": 35,
+    "factor": 349,
+    "previousGateClaims": 1673
+  },
+  "full_kpi_executed": false,
+  "no_external_product_api": true,
+  "ci_dispatched": false
+}

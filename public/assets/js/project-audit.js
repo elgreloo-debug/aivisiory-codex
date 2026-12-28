@@ -75,6 +75,7 @@
       const links=document.createElement('div');
       links.className='line';
       links.append(jump,refresh);
+      overview.dataset.state='refresh-required';
       overview.replaceChildren(heading,links);
     });
   }

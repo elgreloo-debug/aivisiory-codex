@@ -14,9 +14,10 @@ if ($batch) {
     }
 }
 $extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
+$reportPages=preg_match('/^report-pages-(chromium|firefox|webkit|iphone)$/D',$profile,$reportParts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !in_array($profile, ['pilot-store','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php pilot-store|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !$reportPages && !in_array($profile, ['pilot-store','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php pilot-store|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -88,6 +89,40 @@ function browserLocal(string $engine, string $dir, &$web, bool $batch=false, str
     }
 }
 
+// PHP subprocesses used by browser fixtures must share the private session path.
+function localResearchWeb(string $dir, int $port, &$web, bool $router):void {
+    $sessions="$dir/sessions";
+    if(!is_dir($sessions)&&!mkdir($sessions,0700))throw new RuntimeException('Cannot create session directory');
+    $address="127.0.0.1:$port";
+    $probe=@stream_socket_server("tcp://$address",$errno,$error);
+    if(!$probe)throw new RuntimeException("Local port $port is already in use or unavailable");
+    fclose($probe);
+    $php=[PHP_BINARY,'-d',"session.save_path=$sessions"];
+    putenv("PUBLIC_TEST_PORT=$port");
+    putenv('AIVISIORY_RATE_SECRET='.bin2hex(random_bytes(32)));
+    $web=launchLocal([...$php,'-S',$address,'-t','public',...($router?['scripts/dev_router.php']:[])],"$dir/http.log",true);
+    $ready=false;
+    for($i=0;$i<50&&proc_get_status($web)['running'];$i++){
+        usleep(100000);
+        $socket=@stream_socket_client("tcp://$address",$errno,$error,0.2);
+        if($socket){fclose($socket);$ready=true;break;}
+    }
+    if(!$ready||!proc_get_status($web)['running'])throw new RuntimeException("Local HTTP unavailable on $port");
+    // PHP_BIN is one executable path in Python's subprocess.Popen, not a shell command.
+    $wrapper="$dir/php-with-test-sessions";
+    $script="#!/bin/sh\nexec ".escapeshellarg(PHP_BINARY)." -d ".escapeshellarg("session.save_path=$sessions").' "$@"'."\n";
+    if(file_put_contents($wrapper,$script)!==strlen($script)||!chmod($wrapper,0700))
+        throw new RuntimeException('Cannot create PHP test wrapper');
+    putenv("PHP_BIN=$wrapper");
+}
+function localResearchBrowser(string $dir,string $engine,bool $mobile=false):void {
+    if($engine==='chromium'&&(!getenv('CHROME_BIN')||!is_executable(getenv('CHROME_BIN'))))
+        throw new RuntimeException('Set CHROME_BIN to a local Chromium executable');
+    if(!getenv('AXE_SCRIPT')||!is_file(getenv('AXE_SCRIPT')))throw new RuntimeException('Set AXE_SCRIPT to local axe.min.js');
+    putenv("UI_ENGINE=$engine");
+    putenv('REPORT_MOBILE='.($mobile?'1':'0'));
+    // Do not acquire dependencies or use a system/web driver outside the local test environment.
+}
 $server=$web=null;
 $dir=rtrim(sys_get_temp_dir(),'/').'/aiv-ci-'.bin2hex(random_bytes(6));
 if (!mkdir($dir,0700)) exit(1);
@@ -110,6 +145,11 @@ try {
             if (!preg_match('/^[a-zA-Z0-9_-]+$/D',$name)) throw new RuntimeException('Invalid suite');
             launchLocal(['php','-d','zend.assertions=1','-d','assert.exception=1','-d','memory_limit=256M',"tests/$name.php"],$log);
         }
+    } elseif ($profile==='service-pages') {
+        launchLocal(['python3','-B','tests/service_page_copy_static_20261228.py'],$log);
+        launchLocal(['node','tests/service_page_copy_ui_20261228.cjs'],$log);
+        launchLocal(['node','tests/service_brief_semantics_20261228.cjs'],$log);
+        runLocalTests(['tests/service_page_copy_20261228.php','tests/service_render_matrix.php'],$log);
     } elseif ($profile==='pdf') {
         launchLocal(['php','tests/pdf_tail32.php'],$log);
         foreach (['catalog'=>'pdf_catalog_order','extra'=>'pdf_other_modes'] as $mode=>$test) {
@@ -147,6 +187,34 @@ try {
             launchLocal(["php","-d","sys_temp_dir=$dir","tests/integration/mock_operator_v517.php","--local-proof"],$log);
             if (!str_contains(file_get_contents($log),'PASS refund snapshot') || preg_match('/Warning:|Notice:|Fatal error:/',file_get_contents($log)))
                 throw new RuntimeException('Incomplete wallet checks');
+        } elseif ($profile==='research-db') {
+            // Same synthetic database scenarios as research-history.yml, without package installation.
+            runLocalTests(['tests/internal_launch.php','tests/service_inventory_v151.php','tests/test_wallet_available_ledger_reconciliation_v467.php'],$log);
+            localResearchWeb($dir,8169,$web,false);
+            foreach(['partial_quote','batch_partial'] as $test)
+                launchLocal([getenv('PHP_BIN'),"tests/integration/$test.php"],$log);
+            stopLocal($web);$web=null;
+            runLocalTests(['tests/integration/service_digest.php','tests/integration/completed_reviews.php','tests/integration/digest_scale.php',
+                'tests/integration/wallet_refund_snapshot.php','tests/integration/monitor_owner.php','tests/integration/partial_worker.php',
+                'tests/traffic_backtest.php','tests/study.php','tests/study_focus.php','tests/research_insights.php','tests/advice_evidence.php',
+                'tests/groq_seo_geo_demo.php','tests/integration/research_history.php',
+                'tests/impact_integrity.php','tests/observed_impact.php','tests/impact_trends_v191.php'],$log);
+            localResearchWeb($dir,8183,$web,true);
+            launchLocal([getenv('PHP_BIN'),'tests/integration/internal_repeat.php'],$log);
+            stopLocal($web);$web=null;
+        } elseif ($profile==='research-browser') {
+            localResearchBrowser($dir,'chromium');
+            localResearchWeb($dir,8183,$web,true);
+            foreach(['service_digest_ui','research_history_ui','page_daily_impact','lost_response'] as $test)
+                launchLocal(['timeout','900s','python3','-B',"tests/integration/$test.py"],$log);
+        } elseif ($reportPages) {
+            $mobile=$reportParts[1]==='iphone';
+            $engine=$mobile?'webkit':$reportParts[1];
+            localResearchBrowser($dir,$engine,$mobile);
+            localResearchWeb($dir,8183,$web,true);
+            launchLocal(['timeout','900s','python3','-B','tests/integration/report_layout_matrix.py'],$log);
+            if(in_array($engine,['chromium','webkit'],true))
+                launchLocal(['timeout','900s','python3','-B','tests/integration/report_briefs.py'],$log);
         } elseif (in_array($profile,['native','native-http','canonical'],true)) {
             putenv('AIVISIORY_RATE_SECRET='.bin2hex(random_bytes(32)));
             putenv('AIVISIORY_LARGE_DATASET_ENABLED=YES');

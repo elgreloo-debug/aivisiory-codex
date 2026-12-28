@@ -421,9 +421,9 @@
   const [title,plan,previous,missing,measured]=guide.labels;
   const box=add(root,'section','','service-next');
   add(box,'h4',title);
-  if(guide.problem)add(box,'strong',guide.problem);
-  add(box,'p',guide.action);
-  add(box,'p',guide.tip);
+  if(guide.problem)add(box,'strong',guide.problem).dataset.briefRole='problem';
+  add(box,'p',guide.action).dataset.briefRole='action';
+  add(box,'p',guide.tip).dataset.briefRole='verification';
   if(guide.previous){
    const a=add(box,'a',previous+' #'+guide.previous);
    a.href=url(guide.previous)+'#service-content';

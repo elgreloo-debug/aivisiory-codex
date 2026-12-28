@@ -38,14 +38,6 @@ with sync_playwright() as pw:
             el.innerHTML=html;
             const title=el.querySelector('h3').textContent.split(' · ').slice(1).join(' · ');
             document.querySelector('select').add(new Option(title,id));
-            if(g){
-                const card=document.createElement('section');
-                card.className='service-next';
-                for(const [tag,text] of [['h4',g.labels[0]],['strong',g.problem],['p',g.action],['p',g.tip]]){
-                    if(text){const n=document.createElement(tag);n.textContent=text;card.append(n)}
-                }
-                el.querySelector('.service-about').before(card);
-            }
             window.copied=null;window.denied=false;
         }""", [fragment, mode, guide])
         brief = root.locator('.report-brief')
@@ -54,7 +46,14 @@ with sync_playwright() as pw:
         value = field.input_value()
         assert root.locator('h3').first.inner_text() in value and field.evaluate('e=>e.readOnly'), mode
         if guide:
+            assert root.locator('.service-next').count()==1, (lang,mode)
+            assert root.locator('[data-brief-role=action]').inner_text()==guide['action'], (lang,mode)
+            assert root.locator('[data-brief-role=verification]').inner_text()==guide['tip'], (lang,mode)
             assert guide['action'].strip() in value and guide['tip'] in value, mode
+            labels={'en':('Action','How to verify'),'ru':('Что сделать','Как проверить'),'uk':('Що зробити','Як перевірити')}[lang]
+            normalize=lambda text:' '.join(text.split())
+            assert normalize(labels[0]+' — '+guide['action']) in normalize(value), (lang,mode,'action')
+            assert normalize(labels[1]+' — '+guide['tip']) in normalize(value), (lang,mode,'verification')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), mode
         brief.locator('button').tap()
         assert page.evaluate('window.copied') == value, mode

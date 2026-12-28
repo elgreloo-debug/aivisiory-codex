@@ -11,6 +11,10 @@
 | `php scripts/local_ci.php native` | [Повтор GSC и GA4](../verification/native-cli-replay/README.md), ошибки и 50 000 строк GSC |
 | `php scripts/local_ci.php canonical` | Проверка общего JSON на 1 000 000 строк в отдельной MySQL |
 | `php scripts/local_ci.php history` | Сравнение разрезов, фильтры, причины отказов и сохранение в изолированной MySQL. [Границы проверки](../verification/history-review/README.md) |
+| `php scripts/local_ci.php service-pages` | 39 инструментов × 3 языка: копия, смысл задания исполнителю, ссылки, HTML/PDF. Без MySQL и внешних API. |
+| `php scripts/local_ci.php research-db` | Синтетическая MySQL: частичный пакет, сводка, сохранение, повтор, прогноз, история и кошелёк. Порт 8169. |
+| `php scripts/local_ci.php research-browser` | Chromium, восстановление после потери ответа, ежедневные показатели, история и сводка. Порт 8183. |
+| `php scripts/local_ci.php report-pages-chromium` / `report-pages-firefox` / `report-pages-webkit` / `report-pages-iphone` | Изолированные 117 отчётов, клавиатура, axe. Последний — эмуляция iPhone в WebKit, не реальный Safari. Порт 8183. |
 | `php scripts/local_ci.php report` | Изменились реестр, расчёт процентов или доказательства. Требуется предыдущая ревизия из ссылки в отчёте |
 | `php scripts/local_ci.php rules` | Изменились вычисления, схемы или рекомендации. Перечень берётся из service-rules.yml |
 | `php scripts/local_ci.php pdf` | Изменились подписи, шрифты или генерация PDF. Проверяются оба набора и рендер при двух разрешениях |
@@ -38,6 +42,9 @@ export PLAYWRIGHT_BROWSERS_PATH="$tools/browsers"
 export CHROME_BIN="$(command -v chromium || command -v google-chrome)"
 "$tools/node_modules/.bin/playwright-core" install firefox webkit
 ```
+
+## Пакет до подключения API
+`php scripts/offline_package.php release-local` выполняет независимые профили последовательно, включая строгую сверку до и после, сервисы, факторы, кошелёк, импорт, кабинет, отчёты, PDF, историю и браузеры. Требуются полный чистый checkout и зависимости выше. Для новых Python-профилей нужны установленный Playwright 1.56, локальные браузеры и `AXE_SCRIPT` с путём к axe.min.js. Порты 8169, 8183, 8123 должны быть свободны. Процессы используют приватный каталог сессий и временную MySQL, не подключают рабочую БД. Запуск не скачивает зависимости и не публикует CI. В режиме `release-local` отдельный исторический кандидат batch10 проверяется только если явно указан доверенный worktree. Отсутствие внешних источников, физического iPhone или PDF/UA не превращается в PASS. `summary.json` — протокол выполнения, не реестр принятия.
 
 ## Если GitHub не выделяет машину
 

@@ -13,8 +13,14 @@ final class ProjectAudit {
             $reports=ServiceDigest::read($connection,$identity['tenant_id'],$identity['user_id'],$project);
             $start=$reports?[]:ServiceDigest::startState($connection,$identity['tenant_id'],$identity['user_id'],$project);
             echo ServiceDigest::render($reports,$project,$lang,$start);
-        } catch (\RuntimeException) {
-            echo '<p role="alert">',$t('Сводка отчётов недоступна. Обновите страницу.','Зведення звітів недоступне. Оновіть сторінку.','Reports unavailable. Reload this page.'),'</p>';
+        } catch (\RuntimeException|\InvalidArgumentException|\JsonException $error) {
+            // No personal data, query text or credentials in diagnostics.
+            $code=(string)$error->getCode();
+            error_log('PROJECT_DIGEST_UNAVAILABLE '.get_class($error).' '.(preg_match('/^[A-Z0-9]{1,5}$/D',$code)?$code:'UNKNOWN'));
+            echo '<section class="panel" id="report-overview" data-state="unavailable"><p role="alert">',
+                $t('Сводка отчётов недоступна. Обновите страницу.','Зведення звітів недоступне. Оновіть сторінку.','Reports unavailable. Reload this page.'),
+                '</p><a href="/aivisiory/analysis-workspace?project_id=',$project,'&amp;lang=',htmlspecialchars($lang,ENT_QUOTES,'UTF-8'),'#report-overview">',
+                $t('Обновить сводку проекта','Оновити зведення проєкту','Refresh project summary'),'</a></section>';
         }
         if(isset($reports)){
             require_once __DIR__.'/CompletedReviews.php';

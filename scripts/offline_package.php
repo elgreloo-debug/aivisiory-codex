@@ -6,8 +6,8 @@ require_once __DIR__.'/AcceptanceBatch.php';
 umask(0077);
 $mode=$argv[1]??'core';
 $target=isset($argv[2])?realpath($argv[2]):false;
-if(!in_array($mode,['core','imports','all'],true)||$argc>3||($mode!=='all'&&$argc>2)){
-    fwrite(STDERR,"Usage: php scripts/offline_package.php core | imports | all /trusted/batch10/worktree\n");
+if(!in_array($mode,['core','imports','all','release-local'],true)||$argc>3||(!in_array($mode,['all','release-local'],true)&&$argc>2)){
+    fwrite(STDERR,"Usage: php scripts/offline_package.php core | imports | all /trusted/batch10/worktree | release-local [/trusted/batch10/worktree]\n");
     exit(64);
 }
 chdir(dirname(__DIR__));
@@ -36,7 +36,13 @@ foreach($mode==='imports'?$imports:array_merge($imports,$core) as $path){
     $jobs[basename($path,'.php')]=['timeout','240s',PHP_BINARY,$path,...$args];
 }
 $candidate=null;
-if($mode==='all'){
+if($mode==='release-local'){
+    $jobs=['acceptance-before'=>['python3','-B','scripts/acceptance_kpi.py']]+$jobs;
+    foreach(['service-pages','rules','wallet','services','native','canonical','history','ui','pdf','research-db','research-browser',
+        'report-pages-chromium','report-pages-firefox','report-pages-webkit','report-pages-iphone',
+        'chromium','firefox','webkit'] as $profile)$jobs[$profile]=[PHP_BINARY,'scripts/local_ci.php',$profile];
+}
+if(in_array($mode,['all','release-local'],true)){
     foreach(['recovery','drafts','journey-chromium','journey-firefox','journey-webkit','iphone-webkit',
         'coverage-chromium','coverage-firefox','coverage-webkit'] as $profile)$jobs[$profile]=[PHP_BINARY,'scripts/local_ci.php',$profile];
     if($target){
@@ -44,9 +50,11 @@ if($mode==='all'){
     }
     foreach(['chromium','firefox','webkit'] as $engine){
         $jobs["preview-$engine"]=['timeout','180s','env',"UI_ENGINE=$engine",'node','tests/integration/workbook_layout.cjs'];
-        $jobs["batch10-$engine"]=$candidate?[PHP_BINARY,'scripts/local_ci.php',"batch10-$engine",$target]:null;
+        // The ten-factor worktree is a separate candidate; do not silently substitute HEAD.
+        if($mode==='all'||$argc>2)$jobs["batch10-$engine"]=$candidate?[PHP_BINARY,'scripts/local_ci.php',"batch10-$engine",$target]:null;
     }
 }
+if($mode==='release-local')$jobs['acceptance-after']=['python3','-B','scripts/acceptance_kpi.py'];
 $results=[];$failed=0;
 foreach($jobs as $name=>$cmd){
     $file="$dir/$name.log";$exit=null;
@@ -61,8 +69,8 @@ foreach($jobs as $name=>$cmd){
     $results[$name]=['status'=>$state,'exit'=>$exit,'log_sha256'=>is_file($file)?hash_file('sha256',$file):null];
     echo "$state $name\n";
 }
-$stable=revisionAt('.')===$sha && (!$candidate || revisionAt($target)===$candidate);
-$summary=['scope'=>'LOCAL_ONLY','sha'=>$sha,'candidate'=>$candidate,'unchanged'=>$stable,'php'=>PHP_VERSION,
+try{$stable=revisionAt('.')===$sha && (!$candidate || revisionAt($target)===$candidate);}catch(Throwable $e){$stable=false;}
+$summary=['scope'=>'LOCAL_ONLY','mode'=>$mode,'sha'=>$sha,'candidate'=>$candidate,'unchanged'=>$stable,'php'=>PHP_VERSION,
     'accepted'=>false,'ci_verified'=>false,'jobs'=>$results];
 $out=json_encode($summary,JSON_THROW_ON_ERROR|JSON_PRETTY_PRINT)."\n";
 if(file_put_contents("$dir/summary.json",$out)!==strlen($out))exit(1);

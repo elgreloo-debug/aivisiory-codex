@@ -478,10 +478,11 @@ if(document.body.classList.contains('design-demo')&&typeof window.showCabinetDem
 // Only the open report's next step belongs in a brief. Keep raw evidence and billing out.
 function addReportBrief(root,heading,card){
   if(q('.report-brief',card))return;
-  const paragraphs=all(':scope > p',card);
-  const action=paragraphs[0]?.textContent.trim();
+  const paragraphs=all(':scope > p',card).filter(p=>!p.querySelector(':scope > strong')&&!p.dataset.briefRole);
+  const fieldText=role=>q(':scope > [data-brief-role="'+role+'"]',card)?.textContent.trim();
+  const action=fieldText('action')||paragraphs[0]?.textContent.trim();
   if(!action)return;
-  const verify=paragraphs[1]?.textContent.trim() || t(
+  const verify=fieldText('verification')||paragraphs[1]?.textContent.trim() || t(
     'Повторите анализ того же URL с тем же источником и сравните показатели за равные периоды.',
     'Повторіть аналіз тієї самої URL-адреси з тим самим джерелом і порівняйте показники за рівні періоди.',
     'Repeat the analysis for the same URL and source. Compare metrics over equal periods.');
@@ -492,7 +493,7 @@ function addReportBrief(root,heading,card){
   field.readOnly=true;
   field.setAttribute('aria-label',title);
   const lines=[heading.textContent,q(':scope > p',root)?.textContent,
-    q(':scope > strong',card)?.textContent,
+    fieldText('problem')||q(':scope > strong',card)?.textContent||q(':scope > p > strong',card)?.textContent,
     t('Что сделать','Що зробити','Action')+' — '+action,
     t('Как проверить','Як перевірити','How to verify')+' — '+verify];
   field.value=lines.filter(Boolean).map(line=>line.replace(/[\r\n\t]+/g,' ').trim()).join('\n');
@@ -514,6 +515,25 @@ function addReportBrief(root,heading,card){
   });
   wrapper.append(node('summary','',title),field,copy,message);
   card.append(wrapper);
+}
+// Keep the metrics shortcut for server-rendered and refreshed reports alike.
+function addServiceMeasuresJump(root,card){
+  const metrics=q(':scope > dl.metrics',root);
+  if(!metrics?.children.length)return;
+  metrics.id='service-measures';
+  metrics.tabIndex=-1;
+  const heading=metrics.previousElementSibling;
+  if(heading?.matches('h4,h5')){
+    heading.id ||= 'service-measures-title';
+    metrics.setAttribute('aria-labelledby',heading.id);
+  }
+  if(q('a[href="#service-measures"]',card))return;
+  const jump=link(t('К показателям ↓','До показників ↓','View metrics ↓'),'#service-measures');
+  jump.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    metrics.focus({preventScroll:true});
+  });
+  card.append(jump);
 }
 function reviewServiceReport(root){
   const heading=q(':scope > h3',root);
@@ -556,7 +576,7 @@ function reviewServiceReport(root){
       'No numeric metrics. Check the data supplied for analysis.')));
   }
   const guide=q('.service-next',root);
-  if(guide)return addReportBrief(root,heading,guide);
+  if(guide){addServiceMeasuresJump(root,guide);return addReportBrief(root,heading,guide);}
   const steps={
     keyword_research:t('Выберите группу близких запросов. Сверьте регион и период, затем назначьте группе целевую страницу.',
       'Виберіть групу схожих запитів. Звірте регіон і період, а потім призначте групі цільову сторінку.',
@@ -577,17 +597,7 @@ function reviewServiceReport(root){
   const card=node('section','service-next');
   card.append(node('h4','',t('Следующий шаг','Наступний крок','Next step')),node('p','',steps[matches[0].value]));
   const metrics=q('dl.metrics',root);
-  if(metrics?.children.length){
-    const jump=link(t('К показателям ↓','До показників ↓','View metrics ↓'),'#service-measures');
-    metrics.id='service-measures';
-    metrics.tabIndex=-1;
-    const heading=metrics.previousElementSibling;
-    if(heading?.matches('h4')){
-      heading.id ||= 'service-measures-title';
-      metrics.setAttribute('aria-labelledby',heading.id);
-    }
-    card.append(jump);
-  }
+  addServiceMeasuresJump(root,card);
   const anchor=q('.service-about',root)||metrics?.previousElementSibling;
   if(anchor){
     addReportBrief(root,heading,card);

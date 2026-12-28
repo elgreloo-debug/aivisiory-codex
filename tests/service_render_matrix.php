@@ -6,7 +6,7 @@ require_once __DIR__.'/../src/ServiceWorkbench/Pdf.php';
 use AIVisiory\ServiceWorkbench\{Catalog,Executor,View,Pdf};
 
 $briefs=PHP_SAPI==='cli' && ($argv[1]??null)==='--brief-fixtures';
-if($briefs)require_once __DIR__.'/../src/ServiceWorkbench/ServiceJourney.php';
+require_once __DIR__.'/../src/ServiceWorkbench/ServiceJourney.php';
 $fixture=json_decode(file_get_contents(__DIR__.'/fixtures/service_inputs_v276.json'),true,32,JSON_THROW_ON_ERROR);
 $count=0;
 $export=PHP_SAPI==='cli' && ($argv[1]??null)==='--html-fixtures';
@@ -18,6 +18,9 @@ foreach(['ru','uk','en'] as $lang){
     foreach(Catalog::all() as $id=>$definition){
         $result=Executor::run($id,$fixture['inputs'][$id],7,$lang,$context);
         $saved=['id'=>7,'created_at'=>'2026-12-21 00:00:00','result'=>$result];
+        $guide=AIVisiory\ServiceWorkbench\ServiceJourney::group($id)
+            ? AIVisiory\ServiceWorkbench\ServiceJourney::guide($result,$lang) : null;
+        if($guide)$saved['journey']=$guide;
         $html=View::render($saved,$lang);
         $pdf=Pdf::render($saved,$lang);
         if($result['service']!==$id||$result['billing_status']!=='NOT_BILLABLE'
@@ -25,8 +28,6 @@ foreach(['ru','uk','en'] as $lang){
             ||!mb_check_encoding($html,'UTF-8')||!str_starts_with($pdf,'%PDF-')
             ||!str_ends_with(rtrim($pdf),'%%EOF'))throw new RuntimeException($lang.' '.$id);
         if($briefs){
-            $guide=AIVisiory\ServiceWorkbench\ServiceJourney::group($id)
-                ? AIVisiory\ServiceWorkbench\ServiceJourney::guide($result,$lang) : null;
             echo json_encode([$lang,$id,$html,$guide],JSON_THROW_ON_ERROR)."\n";
         }
         if($export)echo json_encode([$lang,$id,$html],JSON_THROW_ON_ERROR)."\n";
