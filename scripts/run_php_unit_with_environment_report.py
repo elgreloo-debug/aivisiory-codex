@@ -2,9 +2,17 @@
 """Run PHP test scripts without misreporting missing PHP extensions as code failures."""
 import json, subprocess, pathlib, sys, os, secrets, shutil, tempfile
 root = pathlib.Path(__file__).resolve().parents[1]
-php = subprocess.run(['php','-m'], capture_output=True, text=True)
-if php.returncode != 0:
-    raise SystemExit('PHP executable unavailable')
+try:
+    php = subprocess.run(['php','-m'], capture_output=True, text=True, timeout=15)
+    blocked = 'PHP_MODULE_PROBE_FAILED' if php.returncode else None
+except subprocess.TimeoutExpired:
+    blocked = 'PHP_MODULE_PROBE_TIMEOUT'
+except (OSError, UnicodeError):
+    blocked = 'PHP_EXECUTABLE_UNAVAILABLE'
+if blocked:
+    print(json.dumps({'status':'BLOCKED_ENV','reason':blocked,'tests_run':0,
+                      'discovered':len(list((root/'tests').glob('*.php')))}))
+    raise SystemExit(2)
 mods = {line.strip().lower() for line in php.stdout.splitlines()}
 missing = sorted({'dom','mbstring'} - mods)
 from regression_stages import MYSQL_CASES, STORAGE_CASES
