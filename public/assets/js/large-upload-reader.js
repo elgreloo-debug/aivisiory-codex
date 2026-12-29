@@ -57,15 +57,18 @@
    if(rows.length&&(rows.length===500||bytes+n>200000)){if(++parts>1000)fail('limit');yield part();rows=[];bytes=overhead;}rows.push(item.raw_row);bytes+=n;
   }if(rows.length){if(++parts>1000)fail('limit');yield part();}}catch(e){nativeError(e);}
  }
- async function* chunks(file,stop,onBytes,info=null){if(info?.native){yield* nativeChunks(file,info,stop);return;}if(format(file)==='json'){yield* jsonChunks(file,stop,onBytes);return;}const csv=format(file)==='csv';let header=null,rows=[],bytes=2,count=0;
+ async function* chunks(file,stop,onBytes,info=null){if(info?.native){yield* nativeChunks(file,info,stop);return;}if(format(file)==='json'){yield* jsonChunks(file,stop,onBytes);return;}const csv=format(file)==='csv';let header=null,rows=[],base=encoder.encode(JSON.stringify({rows:[]})).length,bytes=base,count=0;
   const part=()=>csv?{csv:header+'\n'+rows.join('\n')+'\n'}:{rows};
   for await(let record of records(file,stop,onBytes)){
-   if(header===null){record=record.replace(/^\uFEFF/,'');if(csv){header=record;if(encoder.encode(header).length>8192)fail('record');continue;}header='';}
+   if(header===null){record=record.replace(/^\uFEFF/,'');if(csv){header=record;if(encoder.encode(header).length>8192)fail('record');base=bytes=encoder.encode(JSON.stringify({csv:header+'\n'})).length;continue;}header='';}
    let row=record;if(!csv){try{row=JSON.parse(record);}catch{fail('format');}if(!row||Array.isArray(row)||typeof row!=='object')fail('format');}
-   const n=encoder.encode(JSON.stringify(csv?record:row)).length+1;
-   if(n+encoder.encode(JSON.stringify(header)).length+2>BUDGET)fail('record');if(++count>1000000)fail('limit');
-   if(rows.length&&(rows.length===500||bytes+n>BUDGET)){yield {payload:part(),rows:rows.length};rows=[];bytes=2;}
-   rows.push(row);bytes+=n;
+   // For CSV, the two JSON quotes account for the escaped line feed.
+   const n=encoder.encode(JSON.stringify(row)).length;
+   if(base+n>BUDGET)fail('record');if(++count>1000000)fail('limit');
+   if(rows.length&&(rows.length===500||bytes+n+(csv?0:1)>BUDGET)){
+    yield {payload:part(),rows:rows.length};rows=[];bytes=base;
+   }
+   bytes+=n+(!csv&&rows.length?1:0);rows.push(row);
   }
   if(rows.length)yield {payload:part(),rows:rows.length};if(count===0)fail('empty');
  }

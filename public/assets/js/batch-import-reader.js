@@ -60,7 +60,28 @@
  async function nativeInfo(file){check(file);if(!file.name.toLowerCase().endsWith('.json'))return null;if(file.size>SMALL_JSON){const info=await largeManifest(file);return info.native?{service:info.header.provider==='google_gsc'?'gsc':'ga4',native:{header:info.header,rows:info.count}}:null;}const data=await json(file);if(!data||Array.isArray(data)||typeof data!=='object')throw Error('CANONICAL_JSON_REQUIRED');if(!Object.hasOwn(data,'provider'))return null;if(!['google_gsc','google_ga4'].includes(data.provider))throw Error('NATIVE_PROVIDER_UNSUPPORTED');if(!data.response||!Array.isArray(data.response.rows))throw Error('INVALID_NATIVE_MANIFEST');const rows=data.response.rows.length;if(rows<1)throw Error('IMPORT_EMPTY');if(rows>MAX_ROWS)throw Error('IMPORT_TOTAL_LIMIT');const header={...data,response:{...data.response,rows:[]}};return {service:data.provider==='google_gsc'?'gsc':'ga4',native:{header,rows}};}
  async function* records(file){const decoder=new TextDecoder('utf-8',{fatal:true}),reader=file.stream().getReader();let row='',quoted=false,skipLf=false;try{for(;;){const {done,value}=await reader.read();const text=decoder.decode(value||new Uint8Array(),{stream:!done});for(const char of text){if(skipLf){skipLf=false;if(char==='\n')continue;}if(char==='"')quoted=!quoted;if(!quoted&&(char==='\r'||char==='\n')){if(row.trim())yield row;row='';skipLf=char==='\r';}else row+=char;if(row.length>131072)throw Error('IMPORT_RECORD_LIMIT');}if(done)break;}if(quoted)throw Error('CSV_QUOTE');if(row.trim())yield row;}finally{await reader.cancel().catch(()=>{});reader.releaseLock();}}
  async function* chunks(file,metadata){check(file);const budget=metadata._reader?.chunk_bytes===200000||metadata._native?MAX_BATCH:400000;let count=0;
-  if(file.name.toLowerCase().endsWith('.csv')){if(metadata._native)throw Error('NATIVE_CHUNK_REQUIRED');let header=null,headerBytes=0,rows=[],bytes=0;for await(const record of records(file)){if(header===null){header=record.replace(/^\uFEFF/,'');headerBytes=encoder.encode(header).length;if(headerBytes>8192)throw Error('CSV_HEADER');continue;}const n=encoder.encode(record).length+1;if(n+headerBytes>budget)throw Error('IMPORT_RECORD_LIMIT');if(++count>MAX_ROWS)throw Error('IMPORT_TOTAL_LIMIT');if(rows.length&&(rows.length>=500||bytes+n+headerBytes>budget)){yield {payload:{csv:header+'\n'+rows.join('\n')+'\n'},rows:rows.length};rows=[];bytes=0;}rows.push(record);bytes+=n;}if(rows.length)yield {payload:{csv:header+'\n'+rows.join('\n')+'\n'},rows:rows.length};}
+  if(file.name.toLowerCase().endsWith('.csv')){
+   if(metadata._native)throw Error('NATIVE_CHUNK_REQUIRED');
+   let header=null,headerBytes=0,rows=[],bytes=0;
+   const payload=()=>({csv:header+'\n'+rows.join('\n')+'\n'});
+   for await(const record of records(file)){
+    if(header===null){
+     header=record.replace(/^\uFEFF/,'');
+     if(encoder.encode(header).length>8192)throw Error('CSV_HEADER');
+     headerBytes=encoder.encode(JSON.stringify({csv:header+'\n'})).length;
+     continue;
+    }
+    // A JSON string's two quotes cost the same as the escaped line feed.
+    const n=encoder.encode(JSON.stringify(record)).length;
+    if(n+headerBytes>budget)throw Error('IMPORT_RECORD_LIMIT');
+    if(++count>MAX_ROWS)throw Error('IMPORT_TOTAL_LIMIT');
+    if(rows.length&&(rows.length>=500||bytes+n+headerBytes>budget)){
+     yield {payload:payload(),rows:rows.length};rows=[];bytes=0;
+    }
+    rows.push(record);bytes+=n;
+   }
+   if(rows.length)yield {payload:payload(),rows:rows.length};
+  }
   else if(file.name.toLowerCase().endsWith('.json')){
    if(file.size>SMALL_JSON){
     const {header,count:total,native}=await largeManifest(file);let overhead=2;

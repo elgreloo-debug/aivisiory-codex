@@ -1,7 +1,8 @@
 'use strict';
 window.downloadReportCsv = (filename, rows, width) => {
-    const cell = text => {
-      const safe = /^[\s]*[=+@-]/.test(text) ? "'"+text : text;
+    const cell = value => {
+      const text = String(value);
+      const safe = typeof value === 'string' && /^[\s\p{Cc}\p{Cf}]*[=+@＝＋＠－-]/u.test(text) ? "'"+text : text;
       return '"'+safe.replaceAll('"','""')+'"';
     };
     const csv = rows
