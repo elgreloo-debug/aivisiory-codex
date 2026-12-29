@@ -50,3 +50,44 @@ test('keyword import enforces 300 row limit',()=>{
  assert.equal(read('keyword_research',csv(...rows.slice(0,300))).rows.length,300);
  assert.throws(()=>read('keyword_research',csv(...rows)),/CSV_SIZE/);
 });
+const service='keyword_recommendations';
+const branches=require('../config/service_p0_contracts_20261106.json').services[service].branches;
+const observation={start:day,end:'2026-12-31',...keyword};
+test('recommendations map period and observations to declared branch',()=>{
+ const data=read(service,csv(observation,{...observation,keyword:'oil',volume:0}));
+ const schema=branches.find(b=>b.properties.rows);
+ assert.deepEqual(Object.keys(data).sort(),[...schema.required].sort());
+ assert.equal(data.start,day);assert.equal(data.end,observation.end);
+ assert.deepEqual(Object.keys(data.rows[0]).sort(),Object.keys(schema.properties.rows.items.properties).sort());
+ assert.equal(data.rows[0].intent,'commercial');assert.equal(data.rows[1].volume,0);
+});
+test('unknown keyword metrics stay absent',()=>{
+ const data=read(service,csv({start:day,end:day,keyword:'шини'}));
+ assert.deepEqual({...data.rows[0]},{keyword:'шини'});
+});
+for(const [label,row,error] of [
+ ['no period',keyword,/CSV_REQUIRED/],['invalid date',{...observation,end:'2026-02-29'},/CSV_DATE/],
+ ['inverted range',{...observation,end:'2026-11-30'},/CSV_PERIOD/],
+ ['mixed branches',{...observation,topic:'test'},/CSV_COLUMNS_UNKNOWN/],
+ ['invalid difficulty',{...observation,difficulty:101},/CSV_VALUE/]
+])test('recommendations reject '+label,()=>assert.throws(()=>read(service,csv(row)),error));
+test('recommendations reject mixed periods',()=>assert.throws(()=>read(service,csv(observation,{...observation,start:'2026-12-02',keyword:'oil'})),/CSV_PERIOD/));
+test('recommendations only expose CSV on the observations branch',()=>{
+ const snippet=js.slice(js.indexOf(' const csvTemplates='),js.indexOf("csvTemplate.addEventListener('click'"));
+ for(const branch of branches){
+  const button={};
+  const columns=vm.runInNewContext(snippet+';syncCsvTemplate();csvTemplates.keyword_recommendations',
+   {by:id=>id==='service-select'?{value:service}:button,profileSchema:()=>branch});
+  assert.equal(button.hidden,!branch.properties.rows);
+  assert.deepEqual([...columns],Object.keys(observation));
+ }
+});
+test('keyword branch switches cannot silently discard submitted observations or a topic',()=>{
+ for(const branch of branches){
+  const guard=vm.runInNewContext(part('preflightDeclineBranch','historyDecimal')+'\npreflightDeclineBranch',{profileSchema:()=>branch});
+  const imported=read(service,csv(observation)),topic={url,topic:'oil'};
+  guard(service,branch.properties.rows?imported:topic);
+  assert.throws(()=>guard(service,branch.properties.rows?topic:imported),/INPUT_BRANCH_MISMATCH/);
+  assert.throws(()=>guard(service,{...topic,...imported}),/INPUT_BRANCH_MISMATCH/);
+ }
+});
