@@ -18,8 +18,35 @@ document.addEventListener('workbench-saved',e=>{selectionGeneration++;source=e.d
 prepare.addEventListener('click',()=>action(prepare,async()=>{if(!source)return;const selected=source,generation=selectionGeneration;let data;try{data=await request('offline-jobs',{action:'from_report',...selected});}catch(e){if(generation!==selectionGeneration)return;throw e;}if(generation!==selectionGeneration)return;reset();job.value=data.job.job_id;status.textContent=t[6];job.focus();watch();}));
 cancel.addEventListener('click',()=>action(cancel,async()=>{if(!job.reportValidity())return;const selectedJob=job.value.trim(),generation=selectionGeneration;try{await request('offline-jobs',{action:'cancel',job_id:selectedJob});}catch(e){if(generation!==selectionGeneration||selectedJob!==job.value.trim()){notePreviousOutcome(selectedJob,previousCancellationMessage);return;}throw e;}if(generation!==selectionGeneration||selectedJob!==job.value.trim()){notePreviousOutcome(selectedJob,previousCancellationMessage);return;}reset();status.textContent=t[7];watch();}));
 job.addEventListener('input',()=>{selectionGeneration++;lastBilling=null;if(run)run.disabled=review.disabled=true;reset();status.textContent='';});consent.addEventListener('change',()=>{confirm.disabled=!pending||!consent.checked||Date.now()>=pending.expires_at*1000;});
-form.addEventListener('submit',e=>{e.preventDefault();action(quote,async()=>{reset();const selectedJob=job.value.trim(),generation=selectionGeneration;let data;try{data=await request('job-billing',{action:'quote'});}catch(e){if(generation!==selectionGeneration||selectedJob!==job.value.trim())return;throw e;}if(generation!==selectionGeneration||selectedJob!==job.value.trim())return;if(!Number.isSafeInteger(data.quote?.client_price_cents)||typeof data.confirmation_token!=='string'||!Number.isSafeInteger(data.expires_at))throw Error();pending={token:data.confirmation_token,expires_at:data.expires_at,job:selectedJob};price.textContent=(data.mock?'DEMO · ':'')+new Intl.NumberFormat(lang==='ru'?'ru-RU':lang==='uk'?'uk-UA':'en-US',{style:'currency',currency:'USD'}).format(data.quote.client_price_cents/100);details.hidden=false;status.textContent='';expiry=setInterval(()=>{if(pending&&Date.now()>=pending.expires_at*1000){reset();status.textContent=t[3];}},250);});});
-confirm.addEventListener('click',()=>{if(!pending||!consent.checked||pending.job!==job.value.trim())return;if(Date.now()>=pending.expires_at*1000){reset();status.textContent=t[3];return;}const token=pending.token,selectedJob=pending.job,generation=selectionGeneration;action(confirm,async()=>{try{await request('job-billing',{action:'confirm',job_id:selectedJob,confirmation_token:token});}catch(e){if(generation!==selectionGeneration||selectedJob!==job.value.trim()){notePreviousOutcome(selectedJob);return;}throw e;}if(generation!==selectionGeneration||selectedJob!==job.value.trim()){notePreviousOutcome(selectedJob);return;}reset();status.textContent=t[2];watch();});});
+function usd(cents){
+ return new Intl.NumberFormat(lang==='ru'?'ru-RU':lang==='uk'?'uk-UA':'en-US',{style:'currency',currency:'USD'}).format(cents/100);
+}
+function outcome(reservation,amount){
+ const uncertain={en:'Check the operation in wallet history before retrying.',ru:'Перед повтором проверьте операцию в истории кошелька.',uk:'Перед повтором перевірте операцію в історії гаманця.'};
+ const unknown=uncertain[lang]||uncertain.en;
+ if(!Number.isSafeInteger(reservation?.operation_id)||reservation.operation_id<1||
+    typeof reservation.replayed!=='boolean')return unknown;
+ const {state,charged_cents:cents,replayed}=reservation;
+ if(state==='RESERVED'&&cents===0)return t[2];
+ if(!replayed||!Number.isSafeInteger(cents)||cents<0||cents>amount)return unknown;
+ if(state==='CHARGED'&&cents>0){
+  const label={en:'Previously charged',ru:'Ранее списано',uk:'Раніше списано'};
+  return (label[lang]||label.en)+' '+usd(cents);
+ }
+ if(cents!==0)return unknown;
+ if(state==='CANCELLED')return t[7];
+ if(state==='REVIEW_REQUIRED')return t[13];
+ if(state==='RUNNING')return {ru:'Задание выполняется.',uk:'Завдання виконується.'}[lang]||'Job in progress.';
+ return unknown;
+}
+form.addEventListener('submit',e=>{e.preventDefault();action(quote,async()=>{reset();const selectedJob=job.value.trim(),generation=selectionGeneration;let data;try{data=await request('job-billing',{action:'quote'});}catch(e){if(generation!==selectionGeneration||selectedJob!==job.value.trim())return;throw e;}if(generation!==selectionGeneration||selectedJob!==job.value.trim())return;if(!Number.isSafeInteger(data.quote?.client_price_cents)||data.quote.client_price_cents<1||
+ data.quote.currency!=='USD'||data.requires_explicit_confirmation!==true||typeof data.mock!=='boolean'||
+ typeof data.confirmation_token!=='string'||!data.confirmation_token.trim()||!Number.isSafeInteger(data.expires_at))throw Error();
+ if(Date.now()>=data.expires_at*1000)throw Error('CONFIRMATION_EXPIRED');
+ pending={token:data.confirmation_token,expires_at:data.expires_at,job:selectedJob,amount:data.quote.client_price_cents,mock:data.mock};
+ price.textContent=(data.mock?'DEMO · ':'')+usd(pending.amount);
+ details.hidden=false;status.textContent='';expiry=setInterval(()=>{if(pending&&Date.now()>=pending.expires_at*1000){reset();status.textContent=t[3];}},250);});});
+confirm.addEventListener('click',()=>{if(!pending||!consent.checked||pending.job!==job.value.trim())return;if(Date.now()>=pending.expires_at*1000){reset();status.textContent=t[3];return;}const {token,amount,mock}=pending,selectedJob=pending.job,generation=selectionGeneration;action(confirm,async()=>{let response;try{response=await request('job-billing',{action:'confirm',job_id:selectedJob,confirmation_token:token});}catch(e){if(generation!==selectionGeneration||selectedJob!==job.value.trim()){notePreviousOutcome(selectedJob);return;}throw e;}if(generation!==selectionGeneration||selectedJob!==job.value.trim()){notePreviousOutcome(selectedJob);return;}reset();status.textContent=(mock?'DEMO · ':'')+outcome(response?.reservation,amount);watch();});});
 document.addEventListener('workbench-job-watch',e=>{if(job.value.trim()!==e.detail.job_id){selectionGeneration++;reset();job.value=e.detail.job_id;status.textContent=t[16];}});
 let run=null,review=null;
 if(c.mock_enabled){const banner=document.createElement('p');banner.textContent=t[8];banner.id='billing-mock-banner';form.before(banner);const fund=document.createElement('button');fund.type='button';fund.id='billing-mock-fund';fund.textContent=t[9];form.append(fund);fund.addEventListener('click',()=>action(fund,async()=>{await request('offline-jobs',{action:'fund_mock_wallet'});status.textContent=t[10];}));
