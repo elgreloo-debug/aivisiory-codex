@@ -41,3 +41,43 @@ test('GA4 repeated page between offsets preserves first result',async()=>{
  assert.equal(state.failed,true);assert.equal(state.rows.size,1);
  assert.equal(state.rows.get('https://one.test/a')[0],'12');
 });
+const nextTurn=()=>new Promise(resolve=>setImmediate(resolve));
+function report(path){
+ return {rowCount:2,rows:[ga(path,3)],metadata:{timeZone:'Europe/Kyiv',currencyCode:'UAH'},
+  dimensionHeaders:[{name:'hostName'},{name:'pagePathPlusQueryString'}],
+  metricHeaders:[{name:'sessions'},{name:'activeUsers'}]};
+}
+for(const [name,alter] of [
+ ['row count',d=>d.rowCount++],['timezone',d=>d.metadata.timeZone='UTC'],
+ ['currency',d=>d.metadata.currencyCode='USD'],['reordered metrics',d=>d.metricHeaders.reverse()],
+ ['dimension mismatch',d=>d.dimensionHeaders.pop()],['malformed metric header',d=>d.metricHeaders=null]
+]){
+ test('GA4 prevents mixed pages on '+name,async()=>{
+  const f=fixture(),pages=[report('/a'),report('/b')];alter(pages[1]);
+  f.loadPages('ga4','key',7,async()=>pages.shift());await nextTurn();
+  const state=f.rowsBySource.ga4;await state.more();
+  assert.equal(state.failed,true);assert.equal(state.rows.size,1);assert.ok(state.rows.has('https://one.test/a'));
+ });
+}
+test('GA4 keeps the same report over two offsets and ignores repeated clicks',async()=>{
+ const f=fixture(),offsets=[];
+ f.loadPages('ga4','key',7,async(_,body)=>{offsets.push(body.offset);return report(body.offset==='0'?'/a':'/b');});
+ await nextTurn();const state=f.rowsBySource.ga4,more=state.more;
+ await Promise.all([more(),more()]);await more();
+ assert.deepEqual(offsets,['0','1']);assert.equal(state.rows.size,2);
+ assert.equal(state.more,null);assert.equal(state.failed,false);
+});
+test('GA4 does not append relative dates across midnight',async()=>{
+ const f=fixture(),pages=[report('/a'),report('/b')];
+ const OriginalDate=Date;
+ let now=OriginalDate.parse('2026-12-01T23:59:00Z');
+ const context={URL,Date:class extends OriginalDate{constructor(...args){super(...(args.length?args:[now]));}},
+  rowsBySource:f.rowsBySource,cfg:{host:'one.test'},gaNames:['sessions','activeUsers'],duration:()=>'',tr:s=>s,
+  loading:'loading',paint(){},combine:()=>[],check:async()=>{},failure:()=>'invalid',
+  query:()=>['local',{metrics:[{name:'sessions'},{name:'activeUsers'}]}]};
+ const helpers=vm.runInNewContext(code,context);
+ helpers.loadPages('ga4','key',7,async()=>{const d=pages.shift();d.metadata.timeZone='UTC';return d;});
+ await nextTurn();now+=120000;
+ const state=f.rowsBySource.ga4;await state.more();
+ assert.equal(state.failed,true);assert.equal(state.rows.size,1);
+});

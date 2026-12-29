@@ -741,7 +741,7 @@
    }
    el(rule.source).querySelector('.jump-insights').hidden=false;
    const card=add(insights.lastChild,'article','',rule.id);
-   add(card,'small',[state.label,state.more?tr('Partial','Часть страниц','Частина сторінок'):'',qualityNote(state.signals)].filter(Boolean).join(' · '));
+   add(card,'small',[state.label,(state.more||state.failed||state.loading)?tr('Partial','Часть страниц','Частина сторінок'):'',qualityNote(state.signals)].filter(Boolean).join(' · '));
    add(card,'h3',label);
    add(card,'p',rule.hint);
    const [raw,m]=rule.best.pair;
@@ -929,7 +929,7 @@
  function loadPages(name,key,days,api) {
   const ga=name==='ga4';
   const state=rowsBySource[name]={signals:[],loading:false,failed:false,metrics:ga?gaNames:['clicks','impressions','ctrPercent','position'],label:name.toUpperCase()+' · '+duration(ga,days),rows:new Map()};
-  let path,baseBody;
+  let path,baseBody,snapshot;
   const size=ga?10000:25000;
   state.name=name;
   state.key=key;
@@ -957,7 +957,24 @@
    await check('0');
    if(!current()) return;
    const {rows,signals,more}=readReport(data,ga,start,size);
-   if(ga&&start&&body.metrics.length!==state.metrics.length) throw Error();
+   if(ga){
+    // The table interprets each value by column index. Never mix schemas or
+    // relative date ranges between pages of a report.
+    for(const [key,requested] of [['metricHeaders',body.metrics],['dimensionHeaders',body.dimensions]]){
+     if(!Object.hasOwn(data,key)) continue;
+     const headers=data[key];
+     if(!Array.isArray(headers)||headers.length!==requested.length||
+        headers.some((header,i)=>header?.name!==requested[i].name)) throw Error();
+    }
+    if(!previous){
+     const zone=data.metadata?.timeZone,currency=data.metadata?.currencyCode;
+     const day=localDay(started,zone);
+     if(day!==localDay(new Date(),zone)) throw Error();
+     const identity=JSON.stringify([day,zone,currency,data.rowCount,body.metrics.map(m=>m.name)]);
+     if(start&&identity!==snapshot) throw Error();
+     if(!start) snapshot=identity;
+    }
+   }
    const accepted=new Map();
    for(const row of rows){
     const dims=row.dimensionValues;
@@ -1017,7 +1034,10 @@
     state.signals=combine(state.signals,signals);
     for(const [raw,values] of accepted) state.rows.set(raw,values);
     start+=count;
-    if(more) state.more=next;
+    if(more){
+     const offset=start;
+     state.more=()=>{if(current()&&!state.loading&&state.more&&start===offset) return next();};
+    }
     state.message=state.rows.size?state.rows.size+' URL':tr('No pages for this host','Нет страниц этого домена','Немає сторінок цього домену');
    } catch(e) {
     if(rowsBySource[name]!==state) return;
