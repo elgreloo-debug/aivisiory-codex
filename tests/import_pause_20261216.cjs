@@ -7,7 +7,7 @@ const defer=()=>{let resolve;const promise=new Promise(r=>{resolve=r;});return {
 const until=async fn=>{for(let i=0;i<200;i++){if(fn())return;await new Promise(r=>setImmediate(r));}throw Error('condition not reached');};
 let checks=0,failures=0;
 async function profile(name,test){let timer;try{await Promise.race([test(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('profile timeout')),3000);})]);checks++;console.log('PASS '+name);}catch(e){failures++;console.error('FAIL '+name+': '+e.message);}finally{clearTimeout(timer);}}
-function harness(kind,{raw=false,hold=null,preexisting=false,finalRead=false,saved=null,listed=null}={}){
+function harness(kind,{raw=false,hold=null,preexisting=false,finalRead=false,saved=null,listed=null,realReceipt=false}={}){
  const large=kind==='large',els=new Map(),requests=[],writes=[],storage=new Map(),gate=defer(),started=defer();
  const pause=large?'upload-pause':'import-pause',status=large?'upload-status':'import-progress',submit=large?'dataset-upload':'batch-import-form';
  function element(id){if(!els.has(id))els.set(id,{id,disabled:false,hidden:false,value:'',textContent:'',checked:false,options:[],files:[{name:'rows.csv',size:100}],validity:{valid:true},parentNode:{},events:{},addEventListener(k,fn){this.events[k]=fn;},append(o){this.options.push(o);},attributes:new Map(),
@@ -33,6 +33,24 @@ function harness(kind,{raw=false,hold=null,preexisting=false,finalRead=false,sav
  BatchImportReader:{nativeInfo:async()=>null,async *chunks(){yield {rows:1,payload:{}};if(finalRead)await stall('eof');}},
  LargeUploadReader:{inspect:async()=>({hash,rows:1,chunks:1}),format:()=> 'csv',async *chunks(){yield {rows:1,payload:{}};if(finalRead)await stall('eof');}},
  RawSourceUpload:{hash:async()=>{await stall('hash');return hash;},send:async()=>{requests.push('raw');await stall('raw');return {result:{...state,state:'COMPLETED'}};}}});
+ if(realReceipt){
+  Object.assign(ctx,{URL,Blob,location:{href:'https://example.test/'},LargeUploadReader:{
+   ...ctx.LargeUploadReader,SHA256:class{update(){}hex(){return hash;}}
+  }});
+  const original=ctx.fetch;
+  const input=Object.assign(new Blob(['example']),{name:'rows.csv'});
+  element(large?'upload-file':'import-file').files=[input];
+  ctx.fetch=async(url,opts)=>{
+   if(!(opts?.body instanceof Blob))return original(url,opts);
+   const header=JSON.parse((await opts.body.text()).split('\n')[0]);
+   writes.push(header);
+   const receipt={sha256:hash,request_key:header.request_key,format:'csv',bytes:input.size};
+   const result={...state,id:'d'.repeat(32),state:'COMPLETED',source_file:receipt,
+    metadata:{...m,_source_file:receipt},report_id:10};
+   return response({result,source_file:writes.length===1?null:receipt});
+  };
+  run('raw-source-upload',ctx);
+ }
  run('source-file-preflight',ctx);run(large?'large-upload':'batch-imports',ctx);
  return {element,requests,writes,storage,started,gate,pause:()=>element(pause).events.click(),pauseDisabled:()=>element(pause).disabled,
   begin:()=>element(submit).events.submit({preventDefault(){}}),message:()=>element(status).textContent,
@@ -72,6 +90,21 @@ function harness(kind,{raw=false,hold=null,preexisting=false,finalRead=false,sav
  await profile('large pause while reconciling open dataset prevents writes',async()=>{
   const h=harness('large',{preexisting:true,hold:'status'});h.begin();await h.started.promise;h.pause();h.gate.resolve();await h.completed();assert.match(h.message(),/paused/);assert.ok(!h.requests.some(x=>['create','append','finish','raw'].includes(x)));
  });
+ for(const kind of ['batch','large']){
+  await profile(kind+' receipt mismatch retains key until confirmed retry',async()=>{
+   const h=harness(kind,{raw:true,realReceipt:true});
+   h.begin();await h.completed();
+   const slot=()=>Array.from(h.storage.keys()).find(k=>kind==='large'?k.startsWith('aivisiory:large-upload:'):k.endsWith(':raw'));
+   assert.ok(slot());
+   assert.match(kind==='large'?h.element('upload-error').textContent:h.message(),/Check history/);
+   h.begin();await h.completed();
+   assert.equal(h.writes.length,2);
+   assert.match(h.writes[0].request_key,/^[0-9a-f]{32}$/);
+   assert.equal(h.writes[0].request_key,h.writes[1].request_key);
+   assert.match(h.message(),/done|Import completed/);
+   assert.equal(slot(),undefined);
+  });
+ }
  for(const [label,options,erase] of [
   ['missing saved id',{preexisting:true,saved:{id:'gone'}},false],
   ['different file',{preexisting:true,saved:{id:'test-id',hash:'c'.repeat(64)}},false],

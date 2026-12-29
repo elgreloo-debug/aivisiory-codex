@@ -29,7 +29,7 @@
    const candidate={version:1,key:random(),hash:info.hash,service,metadata};if(pending&&!same(pending,candidate))throw new UploadError(t.mismatch,'upload-file');
    if(!pending){const open=c.items.find(item=>item.state==='OPEN');if(open){const state=await api('status',{id:open.id},false);checkPause();if(state.source_sha256!==info.hash||open.service!==service||open.period.start!==metadata.start||open.period.end!==metadata.end||(open.currency||null)!==(metadata.currency||null))throw new UploadError(t.mismatch,'upload-file');candidate.id=open.id;}pending=candidate;save();}
    checkPause();if(c.raw_source){if(pending.id){const prior=await api('status',{id:pending.id},false);if(!prior.source_file)throw new UploadError(c.raw_source_error,'upload-file');pending.key=prior.source_file.request_key;}
-    lockPause();const done=await RawSourceUpload.send('/aivisiory/api/large-datasets',{csrf:c.csrf,project_id:c.project_id,service,metadata,request_key:pending.key,format:R.format(file),lang:c.lang,sha256:info.hash},file);pending.id=done.result.id;save();pending=null;save();by('upload-progress').value=100;message(t.done);await refresh();return;}
+    lockPause();const done=await RawSourceUpload.send('/aivisiory/api/large-datasets',{csrf:c.csrf,project_id:c.project_id,service,metadata,request_key:pending.key,format:R.format(file),lang:c.lang,sha256:info.hash},file,{kind:'large',id:pending.id,rows:info.rows});pending.id=done.result.id;save();pending=null;save();by('upload-progress').value=100;message(t.done);await refresh();return;}
    const state=pending.id?await api('status',{id:pending.id},false):await api('create',{service,metadata:createMetadata,source_sha256:info.hash,request_key:pending.key});pending.id=state.id;save();if(state.source_sha256!==info.hash)throw new UploadError(t.mismatch,'upload-file');
    if(state.state!=='COMPLETED'){
     checkPause();let sequence=0,count=0;by('upload-progress').value=0;
@@ -37,7 +37,7 @@
     lockPause();await api('finish',{id:pending.id,rows:info.rows,chunks:info.chunks,source_sha256:info.hash});
    }
    pausable=false;by('upload-pause').disabled=true;pending=null;save();by('upload-progress').value=100;message(t.done);await refresh();
-  }catch(err){working(false);if(err.message==='paused'){message(t.paused);}else error(err);}finally{working(false);}
+  }catch(err){working(false);if(err.message==='paused'){message(t.paused);}else error(err.message==='IMPORT_RECEIPT_MISMATCH'?new UploadError(err.userMessage):err);}finally{working(false);}
  });
  by('upload-pause').addEventListener('click',()=>{if(!busy||!pausable||stopped)return;stopped=true;by('upload-pause').disabled=true;});
  by('upload-discard-form').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;clear();if(!by('upload-confirm').checked){error(new UploadError(t.cancel_needed,'upload-confirm'));return;}working(true);try{
