@@ -54,6 +54,11 @@ final class Analytics {
     'same_context_overlap'=>isset($overlapQueries[$key])];
   }
   usort($summaries,static fn(array $a,array $b):int=>($b['total_page_impressions']<=>$a['total_page_impressions'])?:strcmp($a['query'],$b['query']));
+  if(!$contexts){
+   return ['period'=>$g['period'],'status'=>'NEEDS_DATA','overlaps'=>[],'query_page_summaries'=>[],
+    'metrics'=>['overlap_contexts'=>null,'queries_with_multiple_pages'=>null,'queries_with_same_context_overlap'=>null],
+    'reason'=>'No query and page observations with positive impressions were provided.'];
+  }
   return ['period'=>$g['period'],'overlaps'=>$overlaps,'query_page_summaries'=>$summaries,
    'metrics'=>['overlap_contexts'=>count($overlaps),'queries_with_multiple_pages'=>count($summaries),
     'queries_with_same_context_overlap'=>count($overlapQueries)],

@@ -15,3 +15,29 @@ $g['request_context']['timezone']='bad/timezone';try{Executor::run('gsc',$g,1);t
 $bad=$ga;$bad['response']['dimensionHeaders']='bad';try{Executor::run('ga4',$bad,1);throw new LogicException('bad headers accepted');}catch(InvalidArgumentException $e){}
 $bad=$g;$bad['request_context']['timezone']='Europe/Kyiv';$bad['response']['rows'][0]['keys']=['named'=>'wrong'];try{Executor::run('gsc',$bad,1);throw new LogicException('bad native keys accepted');}catch(InvalidArgumentException $e){}
 echo "PASS native GSC/GA4 weighted results, minor units, timezone, sampling/completeness safeguards\n";
+
+foreach(['en','ru','ua'] as $locale){
+    $sample=$g;
+    $sample['request_context']['timezone']='UTC';
+    $sample['response']=[];
+    $one=['keys'=>['parts','https://example.org/a','2026-10-20'],'clicks'=>0,'impressions'=>0];
+    foreach([[],['rows'=>[]],['rows'=>[$one]]] as $response){
+        $sample['response']=$response;
+        $result=Executor::run('cannibalization',$sample,1,$locale);
+        if($result['status']!=='NEEDS_DATA'||count($result['metrics'])!==3||
+            array_filter($result['metrics'],static fn($value)=>$value!==null)||
+            $result['detail']['metrics']!==$result['metrics']||$result['recommendations'])
+            throw new RuntimeException('Missing impressions reported as measured overlap');
+    }
+    $one['impressions']=5;$one['position']=2;
+    $sample['response']=['rows'=>[$one]];
+    $actual=Executor::run('cannibalization',$sample,1,$locale);
+    if($actual['status']!=='PARTIAL'||$actual['metrics']['overlap_contexts']!==0)
+        throw new RuntimeException('Observed zero overlap lost');
+    $otherPage=$one;$otherPage['keys'][1]='https://example.org/b';
+    $sample['response']['rows'][]=$otherPage;
+    $actual=Executor::run('cannibalization',$sample,1,$locale);
+    if($actual['metrics']['overlap_contexts']!==1||$actual['metrics']['queries_with_multiple_pages']!==1)
+        throw new RuntimeException('Observed overlap lost');
+}
+echo "PASS 15 multilingual missing, zero and positive overlap cases\n";

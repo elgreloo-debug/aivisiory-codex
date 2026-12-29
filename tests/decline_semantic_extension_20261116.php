@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+// Keep timestamps and derived recommendation IDs fixed across a UTC second boundary.
+namespace AIVisiory\ServiceWorkbench { function gmdate(string $format):string {return \gmdate($format,1795392000);} }
+namespace {
 require_once __DIR__.'/../src/ServiceWorkbench/Executor.php';
 use AIVisiory\ServiceWorkbench\Executor;
 $f=json_decode(file_get_contents(__DIR__.'/fixtures/decline_semantic_extension_20261116.json'),true,64,JSON_THROW_ON_ERROR);$n=0;
@@ -22,3 +25,5 @@ foreach($f['cases'] as $c)foreach(['clicks','impressions','sessions','page_views
  extension(Executor::run('decline_detection',$d,7,$lang)===$r,$name.'/deterministic');
 }
 echo json_encode(['status'=>'PASS','checks'=>$n,'cases'=>count($f['cases']),'metrics'=>4,'locales'=>3,'scope'=>'Additional independent semantic examples;not source authenticity/full semantic/manual acceptance']).PHP_EOL;
+
+}

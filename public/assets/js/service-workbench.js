@@ -603,10 +603,13 @@
   if(Object.hasOwn(request,offset))pageCount(request[offset],0);
   if(Object.hasOwn(request,limit))pageCount(request[limit],1);
   if(Object.hasOwn(response,'rowCount'))pageCount(response.rowCount,response.rows?.length??0);
+  // Empty Google reports may omit rows. An explicit null or non-list is malformed.
+  const observations=Object.hasOwn(response,'rows')?response.rows:[];
+  if(!Array.isArray(observations)||observations.length>1000)invalid();
   if(data.provider==='google_gsc'){
-   if(!['gsc','gsc_queries','cannibalization'].includes(service)||!Array.isArray(data.request_context?.dimensions)||!Array.isArray(data.response.rows))throw Error('JSON_PROVIDER_CONTEXT');
-   const dims=data.request_context.dimensions,allowedDims=new Set(['date','query','page','device','country']);if(dims.some(name=>typeof name!=='string'||!allowedDims.has(name))||new Set(dims).size!==dims.length)throw Error('JSON_PROVIDER_CONTEXT');const index=Object.fromEntries(dims.map((name,i)=>[name,i]));if(!['date','query','page'].every(k=>Number.isInteger(index[k]))||data.response.rows.length>1000)throw Error('JSON_PROVIDER_CONTEXT');
-   const rows=data.response.rows.map(row=>{
+   if(!['gsc','gsc_queries','cannibalization'].includes(service)||!Array.isArray(data.request_context?.dimensions))throw Error('JSON_PROVIDER_CONTEXT');
+   const dims=data.request_context.dimensions,allowedDims=new Set(['date','query','page','device','country']);if(dims.some(name=>typeof name!=='string'||!allowedDims.has(name))||new Set(dims).size!==dims.length)throw Error('JSON_PROVIDER_CONTEXT');const index=Object.fromEntries(dims.map((name,i)=>[name,i]));if(!['date','query','page'].every(k=>Number.isInteger(index[k])))throw Error('JSON_PROVIDER_CONTEXT');
+   const rows=observations.map(row=>{
     if(!Array.isArray(row?.keys)||row.keys.length!==dims.length)invalid();
     const date=row.keys[index.date],query=field(row.keys[index.query],500),url=page(row.keys[index.page]);
     const device=index.device===undefined?'all':field(row.keys[index.device],20);
@@ -621,8 +624,8 @@
    return {start:period.start,end:period.end,rows};
   }
   if(data.provider==='google_ga4'){
-   if(service!=='ga4'||!Array.isArray(data.response.dimensionHeaders)||!Array.isArray(data.response.metricHeaders)||!Array.isArray(data.response.rows))throw Error('JSON_PROVIDER_CONTEXT');
-   const dims=data.response.dimensionHeaders.map(x=>x?.name),metrics=data.response.metricHeaders.map(x=>x?.name),allowedDims=new Set(['date','pageLocation','sessionDefaultChannelGroup']),allowedMetrics=new Set(['sessions','totalRevenue','conversions','keyEvents','sessionsWithKeyEvents']);if(dims.some(name=>typeof name!=='string'||!allowedDims.has(name))||metrics.some(name=>typeof name!=='string'||!allowedMetrics.has(name))||new Set(dims).size!==dims.length||new Set(metrics).size!==metrics.length)throw Error('JSON_PROVIDER_CONTEXT');const di=Object.fromEntries(dims.map((x,i)=>[x,i])),mi=Object.fromEntries(metrics.map((x,i)=>[x,i]));if(!['date','pageLocation','sessionDefaultChannelGroup'].every(k=>Number.isInteger(di[k]))||!['sessions','totalRevenue'].every(k=>Number.isInteger(mi[k]))||(!Number.isInteger(mi.conversions)&&!Number.isInteger(mi.keyEvents))||data.response.rows.length>1000)throw Error('JSON_PROVIDER_CONTEXT');
+   if(service!=='ga4'||!Array.isArray(data.response.dimensionHeaders)||!Array.isArray(data.response.metricHeaders))throw Error('JSON_PROVIDER_CONTEXT');
+   const dims=data.response.dimensionHeaders.map(x=>x?.name),metrics=data.response.metricHeaders.map(x=>x?.name),allowedDims=new Set(['date','pageLocation','sessionDefaultChannelGroup']),allowedMetrics=new Set(['sessions','totalRevenue','conversions','keyEvents','sessionsWithKeyEvents']);if(dims.some(name=>typeof name!=='string'||!allowedDims.has(name))||metrics.some(name=>typeof name!=='string'||!allowedMetrics.has(name))||new Set(dims).size!==dims.length||new Set(metrics).size!==metrics.length)throw Error('JSON_PROVIDER_CONTEXT');const di=Object.fromEntries(dims.map((x,i)=>[x,i])),mi=Object.fromEntries(metrics.map((x,i)=>[x,i]));if(!['date','pageLocation','sessionDefaultChannelGroup'].every(k=>Number.isInteger(di[k]))||!['sessions','totalRevenue'].every(k=>Number.isInteger(mi[k]))||(!Number.isInteger(mi.conversions)&&!Number.isInteger(mi.keyEvents)))throw Error('JSON_PROVIDER_CONTEXT');
    const currency=data.response.metadata?.currencyCode;
    if(typeof currency!=='string')invalid();
    const digits=currencyMinorDigits(currency);
@@ -640,7 +643,7 @@
     if(Math.abs(amount)>1e12)invalid();
     return amount||0;
    };
-   const rows=data.response.rows.map(row=>{
+   const rows=observations.map(row=>{
     if(!Array.isArray(row?.dimensionValues)||!Array.isArray(row.metricValues)||
        row.dimensionValues.length!==dims.length||row.metricValues.length!==metrics.length)invalid();
     const metric=name=>field(row.metricValues[mi[name]]?.value,100);

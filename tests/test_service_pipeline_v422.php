@@ -94,8 +94,12 @@ foreach($services as $s){
     foreach([$labels['report'].' #1',$labels['source'].': '.$source,$labels['recheck']] as $marker)
      if($marker===''||!str_contains($rendered,$escape($marker)))throw new RuntimeException('CLIENT_REPORT_RENDER_MISSING_'.$lang.'_'.$marker);
     $expectedCount=count($translated['recommendations']);
+    $pageLabels=\AIVisiory\ServiceWorkbench\ServicePageCopy::labels($lang);
+    $headingHtml='<h4>'.$escape($labels['recommendations'].' · '.$pageLabels['recommendations']).'</h4>';
+    $emptyHtml='<p>'.$escape($pageLabels['no_recs']).'</p>';
     if(substr_count($rendered,'<details class="recommendation">')!==$expectedCount
-       ||str_contains($rendered,'<h4>'.$escape($labels['recommendations']).'</h4>')!==($expectedCount>0))
+       ||substr_count($rendered,$headingHtml)!==1
+       ||substr_count($rendered,$emptyHtml)!==($expectedCount===0?1:0))
      throw new RuntimeException('CLIENT_RECOMMENDATION_COUNT_'.$lang);
     $presented=\AIVisiory\ServiceWorkbench\GrowthPresentation::localize($translated,$lang);
     if(in_array($id,['ctr_opportunities','ranking_opportunities'],true)){

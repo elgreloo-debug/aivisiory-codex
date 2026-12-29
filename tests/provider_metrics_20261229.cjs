@@ -104,3 +104,11 @@ test('invalid pasted Google JSON clears stale rows and blocks submission without
  await submit({preventDefault(){}});assert.equal(error,'JSON_PROVIDER_CONTEXT');
  raw.value='';sync();assert.equal(row.disabled,false);
 });
+for(const [service,make] of [['gsc',gsc],['gsc_queries',gsc],['cannibalization',gsc],['ga4',ga4]]){
+ test(service+' supports omitted rows without mutating the source or accepting malformed lists',()=>{
+  const d=make();delete d.response.rows;
+  assert.equal(normalize(service,d).rows.length,0);
+  assert.equal(Object.hasOwn(d.response,'rows'),false);
+  for(const value of [null,{},'']){d.response.rows=value;reject(d,service);}
+ });
+}
