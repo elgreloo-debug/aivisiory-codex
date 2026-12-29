@@ -59,6 +59,27 @@ async function upload(resume){if(busy)return;resetError();interacted=true;busy=t
 by('batch-import-form').addEventListener('input',event=>{if(!busy&&(!invalid||invalid===event.target||invalid.id==='import-end'&&event.target.id==='import-start'))resetError();interacted=true;});
 by('import-file').addEventListener('change',async()=>{interacted=true;const file=by('import-file').files[0];if(!file||busy)return;by('import-report').hidden=true;busy=true;controls();try{if(file?.size===0)throw Error('FILE_EMPTY');SourceFilePreflight.validate(file,c.source_file_bytes);const info=await BatchImportReader.nativeInfo(file);if(info){SourceFilePreflight.rowCount(info.native.rows,c.row_limit);const probe=await request('inspect',{service:info.service,native:info.native});fill(probe.metadata,probe.service);const ctx=probe.metadata._source_context||{},eligible=typeof ctx.property==='string'&&typeof ctx.timezone==='string'&&ctx.sampled===false&&ctx.complete===true;by('import-progress').textContent=eligible?({en:'File metadata loaded; supplied source is not independently verified.',ru:'Метаданные файла загружены; источник не проверен независимо.',uk:'Метадані файлу завантажено; джерело не перевірене незалежно.'}[c.lang]):({en:'Source context is incomplete, unknown or sampled; comparisons are unavailable.',ru:'Контекст источника неполон, неизвестен или содержит выборку; сравнение недоступно.',uk:'Контекст джерела неповний, невідомий або містить вибірку; порівняння недоступне.'}[c.lang]);}}catch(e){const index=c.lang==='ru'?1:c.lang==='uk'?2:0;busy=false;controls();fail(e,words[3]+' '+(e.userMessage||errors[e.message]?.[index]||''));}finally{busy=false;controls();}});
 by('batch-import-form').addEventListener('submit',e=>{e.preventDefault();upload(false);});by('import-resume').addEventListener('click',()=>upload(true));by('import-pause').addEventListener('click',()=>{if(!busy||!pausable||paused)return;paused=true;controls();});by('import-cancel').addEventListener('click',async()=>{if(busy||!selected)return;busy=true;controls();try{show(await request('cancel',{id:selected.id}));by('import-progress').textContent=words[5];}catch(e){const index=c.lang==='ru'?1:c.lang==='uk'?2:0;by('import-progress').textContent=words[3]+' '+(e.userMessage||errors[e.message]?.[index]||'');}finally{busy=false;controls();}});by('import-delete-report').addEventListener('click',async()=>{if(busy||!selected||selected.state!=='COMPLETED'||!selected.report_id)return;const ask={en:'Delete this completed report and its retained import metadata?',ru:'Удалить этот завершённый отчёт и сохранённые метаданные импорта?',uk:'Видалити цей завершений звіт і збережені метадані імпорту?'}[c.lang]||'Delete this completed report and its retained import metadata?';if(!window.confirm(ask))return;busy=true;controls();try{const removed=await request('delete_completed',{id:selected.id});by('import-sessions').querySelector(`option[value="${CSS.escape(removed.id)}"]`)?.remove();selected=null;by('import-report').hidden=true;by('import-progress').textContent={en:'Completed report deleted.',ru:'Завершённый отчёт удалён.',uk:'Завершений звіт видалено.'}[c.lang]||'Completed report deleted.';}catch(e){const index=c.lang==='ru'?1:c.lang==='uk'?2:0;by('import-progress').textContent=words[3]+' '+(e.userMessage||errors[e.message]?.[index]||'');}finally{busy=false;controls();}});
-by('import-sessions').addEventListener('change',async()=>{if(busy)return;const id=by('import-sessions').value;if(!id)return;try{const r=await fetch(api+'?'+new URLSearchParams({project_id:c.project,id,lang:c.lang}),{credentials:'same-origin'});const body=await r.json();if(!r.ok)throw serverError(body);show(body);}catch(e){const index=c.lang==='ru'?1:c.lang==='uk'?2:0;by('import-progress').textContent=words[3]+' '+(e.userMessage||errors[e.message]?.[index]||'');}});
+by('import-sessions').addEventListener('change',async()=>{
+ if(busy)return;
+ interacted=true;
+ const select=by('import-sessions'),id=select.value;
+ selected=null;by('import-report').hidden=true;
+ try{sessionStorage.removeItem(key);}catch{}
+ resetError();progress.textContent='';
+ if(!id){controls();return;}
+ busy=true;pausable=false;controls();
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),30000);
+ try{
+  const r=await fetch(api+'?'+new URLSearchParams({project_id:c.project,id,lang:c.lang}),{credentials:'same-origin',signal:ctl.signal});
+  const body=await r.json();
+  if(!r.ok)throw serverError(body);
+  if(body?.id!==id)throw Error('IMPORT_NOT_FOUND');
+  show(body);
+ }catch(e){
+  selected=null;select.value='';
+  const index=c.lang==='ru'?1:c.lang==='uk'?2:0;
+  fail(e,words[3]+' '+(e.userMessage||errors[e.message]?.[index]||''));
+ }finally{clearTimeout(timer);busy=false;controls();}
+});
 let saved=null;try{saved=sessionStorage.getItem(key);}catch{}fetch(api+'?'+new URLSearchParams({action:'list',project_id:c.project,lang:c.lang}),{credentials:'same-origin'}).then(async r=>{if(!r.ok)return;const data=await r.json();for(const s of data.items){if(Array.from(by('import-sessions').options).some(o=>o.value===s.id))continue;const option=document.createElement('option');option.value=s.id;option.textContent=`${s.service} · ${s.state} · ${s.rows} · ${s.id}`;by('import-sessions').append(option);}const initial=data.items.find(s=>s.id===saved)||data.items.find(s=>s.state==='OPEN');if(initial&&!busy&&!interacted)show(initial);}).catch(()=>{});controls();
 })();

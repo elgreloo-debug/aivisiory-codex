@@ -41,11 +41,27 @@
  });
  by('upload-pause').addEventListener('click',()=>{if(!busy||!pausable||stopped)return;stopped=true;by('upload-pause').disabled=true;});
  by('upload-discard-form').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;clear();if(!by('upload-confirm').checked){error(new UploadError(t.cancel_needed,'upload-confirm'));return;}working(true);try{
-  // Reconcile a lost create response without creating data just to discard it.
-  await refresh();let id=pending?.id;if(id&&!c.items.some(item=>item.id===id)){pending=null;id=null;save();}
-  if(pending&&!id){const open=c.items.find(item=>item.state==='OPEN');if(!open){pending=null;save();by('upload-confirm').checked=false;message(t.discarded);return;}const state=await api('status',{id:open.id},false);if(state.source_sha256!==pending.hash)throw new UploadError(t.mismatch);id=open.id;}
-  if(!id)id=c.items.find(item=>item.state==='OPEN')?.id;if(!id)throw new UploadError(t.no_pending);
-  const state=await api('status',{id},false);if(state.state!=='OPEN')throw new UploadError(t.no_pending);
+  // Consume confirmation once. A refreshed list must never retarget it.
+  by('upload-confirm').checked=false;
+  const visible=c.items.filter(item=>item.state==='OPEN');
+  const expected=pending?.id||(visible.length===1?visible[0].id:null);
+  await refresh();
+  const open=c.items.filter(item=>item.state==='OPEN');
+  if(expected&&!open.some(item=>item.id===expected)){
+   if(pending?.id===expected){pending=null;save();}
+   throw new UploadError(t.no_pending);
+  }
+  if(!expected&&!pending)throw new UploadError(t.no_pending);
+  if(!expected&&!open.length){pending=null;save();message(t.discarded);return;}
+  if(!expected&&open.length!==1)throw new UploadError(t.mismatch);
+  const item=expected?open.find(row=>row.id===expected):open[0];
+  const id=item.id;
+  if(pending&&(pending.service!==item.service||pending.metadata?.start!==item.period?.start||
+     pending.metadata?.end!==item.period?.end||(pending.metadata?.currency||null)!==(item.currency||null)))
+   throw new UploadError(t.mismatch);
+  const state=await api('status',{id},false);
+  if(state.id!==id||state.state!=='OPEN'||state.service!==item.service)throw new UploadError(t.no_pending);
+  if(pending&&state.source_sha256!==pending.hash)throw new UploadError(t.mismatch);
   await api('erase',{id,confirmation:'DELETE LARGE DATASET'});pending=null;save();by('upload-confirm').checked=false;by('upload-progress').value=0;await refresh();message(t.discarded);
  }catch(err){error(err);}finally{working(false);}});
  window.addEventListener('offline',()=>{if(busy&&pausable){stopped=true;by('upload-pause').disabled=true;}});if(pending)message(t.paused);

@@ -7,7 +7,7 @@ const defer=()=>{let resolve;const promise=new Promise(r=>{resolve=r;});return {
 const until=async fn=>{for(let i=0;i<200;i++){if(fn())return;await new Promise(r=>setImmediate(r));}throw Error('condition not reached');};
 let checks=0,failures=0;
 async function profile(name,test){let timer;try{await Promise.race([test(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('profile timeout')),3000);})]);checks++;console.log('PASS '+name);}catch(e){failures++;console.error('FAIL '+name+': '+e.message);}finally{clearTimeout(timer);}}
-function harness(kind,{raw=false,hold=null,preexisting=false,finalRead=false}={}){
+function harness(kind,{raw=false,hold=null,preexisting=false,finalRead=false,saved=null,listed=null}={}){
  const large=kind==='large',els=new Map(),requests=[],storage=new Map(),gate=defer(),started=defer();
  const pause=large?'upload-pause':'import-pause',status=large?'upload-status':'import-progress',submit=large?'dataset-upload':'batch-import-form';
  function element(id){if(!els.has(id))els.set(id,{id,disabled:false,hidden:false,value:'',textContent:'',checked:false,options:[],files:[{name:'rows.csv',size:100}],validity:{valid:true},parentNode:{},events:{},addEventListener(k,fn){this.events[k]=fn;},append(o){this.options.push(o);},attributes:new Map(),
@@ -19,6 +19,9 @@ function harness(kind,{raw=false,hold=null,preexisting=false,finalRead=false}={}
  }
  const m={start:'2026-10-01',end:'2026-10-31'},hash='a'.repeat(64),state={id:'test-id',service:'gsc',state:'OPEN',metadata:m,rows:1,source_sha256:hash};
  const open={...state,period:m,currency:null};
+ if(saved)storage.set('aivisiory:large-upload:v1:1:1:2',JSON.stringify({
+  version:1,key:'b'.repeat(32),hash,metadata:m,service:'gsc',...saved
+ }));
  for(const [id,value] of Object.entries({'import-service':'gsc','import-start':m.start,'import-end':m.end,'upload-service':'gsc','upload-start':m.start,'upload-end':m.end}))element(id).value=value;
  const config={lang:'en',user:1,project:2,tenant_id:1,user_id:1,project_id:2,csrf:'mock',row_limit:10,source_file_bytes:1000,raw_source:raw,items:preexisting?[open]:[],upload:{scan:'scan',done:'done',paused:'paused',sending:'sending',settings:'settings'},text:{offline:'offline'},fallback:'error'};
  element(large?'large-dataset-config':'batch-config').textContent=JSON.stringify(config);
@@ -26,7 +29,7 @@ function harness(kind,{raw=false,hold=null,preexisting=false,finalRead=false}={}
  const stall=async action=>{if(hold===action){started.resolve();await gate.promise;}};
  const store={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
  const ctx=vm.createContext({document:{getElementById:element,createElement:()=>element('option'+els.size)},sessionStorage:store,localStorage:store,navigator:{onLine:true},window:{addEventListener(){},dispatchEvent(){},confirm:()=>true},CustomEvent:class{},URLSearchParams,AbortController,setTimeout:(fn,ms)=>{const t=setTimeout(fn,ms);t.unref();return t;},clearTimeout,crypto:require('node:crypto').webcrypto,console,
- fetch:async(url,opts={})=>{const data=opts.body?JSON.parse(opts.body):Object.fromEntries(new URL(url,'https://example.test').searchParams),action=data.action||'status';requests.push(action);await stall(action);return response(action==='list'?{items:preexisting?[open]:[]}:action==='finish'?{...state,state:'COMPLETED'}:state);},
+ fetch:async(url,opts={})=>{const data=opts.body?JSON.parse(opts.body):Object.fromEntries(new URL(url,'https://example.test').searchParams),action=data.action||'status';requests.push(action);await stall(action);return response(action==='list'?{items:listed??(preexisting?[open]:[])}:action==='finish'?{...state,state:'COMPLETED'}:state);},
  BatchImportReader:{nativeInfo:async()=>null,async *chunks(){yield {rows:1,payload:{}};if(finalRead)await stall('eof');}},
  LargeUploadReader:{inspect:async()=>({hash,rows:1,chunks:1}),format:()=> 'csv',async *chunks(){yield {rows:1,payload:{}};if(finalRead)await stall('eof');}},
  RawSourceUpload:{hash:async()=>{await stall('hash');return hash;},send:async()=>{requests.push('raw');await stall('raw');return {result:{...state,state:'COMPLETED'}};}}});
@@ -68,6 +71,38 @@ function harness(kind,{raw=false,hold=null,preexisting=false,finalRead=false}={}
  });
  await profile('large pause while reconciling open dataset prevents writes',async()=>{
   const h=harness('large',{preexisting:true,hold:'status'});h.begin();await h.started.promise;h.pause();h.gate.resolve();await h.completed();assert.match(h.message(),/paused/);assert.ok(!h.requests.some(x=>['create','append','finish','raw'].includes(x)));
+ });
+ for(const [label,options,erase] of [
+  ['missing saved id',{preexisting:true,saved:{id:'gone'}},false],
+  ['different file',{preexisting:true,saved:{id:'test-id',hash:'c'.repeat(64)}},false],
+  ['same file with different period',{preexisting:true,saved:{metadata:{start:'2026-09-01',end:'2026-09-30'}}},false],
+  ['replacement after confirmation',{preexisting:true,listed:[{id:'other',state:'OPEN'}]},false],
+  ['visible open upload',{preexisting:true},true],
+  ['verified saved id',{preexisting:true,saved:{id:'test-id'}},true],
+  ['lost create response',{preexisting:true,saved:{}},true]
+ ]){
+  await profile('discard '+label,async()=>{
+   const h=harness('large',options);
+   h.element('upload-confirm').checked=true;
+   await h.element('upload-discard-form').events.submit({preventDefault(){}});
+   assert.equal(h.requests.filter(a=>a==='erase').length,erase?1:0);
+   assert.equal(h.element('upload-confirm').checked,false);
+  });
+ }
+ await profile('batch locks cancel while switching sessions',async()=>{
+  const h=harness('batch',{preexisting:true,hold:'status'});
+  const select=h.element('import-sessions');
+  await until(()=>select.value==='test-id');
+  select.value='other';
+  const switching=select.events.change();
+  await h.started.promise;
+  const locked=h.element('import-cancel').disabled;
+  await h.element('import-cancel').events.click();
+  h.gate.resolve();await switching;
+  assert.equal(locked,true);
+  assert.ok(!h.requests.includes('cancel'));
+  assert.equal(select.value,'');
+  assert.equal(h.element('import-resume').disabled,true);
  });
  console.log(JSON.stringify({status:failures?'FAIL':'PASS',profiles:checks,failures,scope:'real JavaScript in Node, deferred transport/DOM doubles; no PHP/MySQL/browser'}));if(failures)process.exitCode=1;
 })().catch(e=>{console.error(e);process.exitCode=1;});
