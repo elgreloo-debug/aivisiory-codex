@@ -11,6 +11,7 @@ Human review establishes proof quality and CI authenticity. This offline
 checker verifies completeness, references and hashes, not remote CI.
 """
 import hashlib
+import argparse
 import json
 import re
 from pathlib import Path
@@ -58,14 +59,74 @@ def check(root, record, expected):
     return set(gates)
 
 
-def report(root):
-    inventory = validate_matrix(root)
+def expected_objects(root):
     overlay = json.loads((root / 'config/local_acceptance_overlay_20261116.json').read_bytes())
     objects = {}
     for row in json.loads(artifact(root, overlay['baseline']).read_bytes())['criteria']:
         if row['id'].startswith(('service:', 'factor:')):
             kind, key, gate = row['id'].split(':')
             objects.setdefault(f'{kind}/{key}', set()).add(gate)
+    return objects
+
+
+def source_impact(root, reference):
+    """Check one exact source on all review records, without granting acceptance.
+
+    Runs even in a limited snapshot containing the canonical matrix, reviews and
+    requested source. It cannot establish completeness of other dependencies,
+    runtime results or CI. The caller must establish the snapshot revision.
+    """
+    validate_matrix(root)
+    objects = expected_objects(root)
+    current = hashlib.sha256(artifact(root, reference).read_bytes()).hexdigest()
+    rows = {}
+    counts = {kind: dict(matching=0, stale=0, not_referenced=0, missing=0,
+                        invalid=0, stale_gate_claims=0)
+              for kind in ('service', 'factor')}
+    for key, expected in sorted(objects.items()):
+        bucket = counts[key.split('/')[0]]
+        path = f'{REVIEWS}/{key}.json'
+        if not (root / path).exists():
+            rows[key] = {'status': 'missing'}
+            bucket['missing'] += 1
+            continue
+        try:
+            record = json.loads(artifact(root, path).read_bytes(), object_pairs_hook=unique)
+            sources, gates = record['sources'], record['gates']
+            if record['object'] != key or not isinstance(sources, dict) or not sources:
+                raise ValueError('invalid source record')
+            if not isinstance(gates, dict) or not gates.keys() <= expected:
+                raise ValueError('invalid gate set')
+            if reference not in sources:
+                status = 'not_referenced'
+                row = {'status': status}
+            else:
+                digest = sources[reference]
+                if not isinstance(digest, str) or not re.fullmatch('[0-9a-f]{64}', digest):
+                    raise ValueError('invalid source digest')
+                status = 'matching' if digest == current else 'stale'
+                row = {'status': status, 'recorded_sha256': digest,
+                       'historical_gate_claims': len(gates)}
+                if status == 'stale':
+                    bucket['stale_gate_claims'] += len(gates)
+        except (KeyError, ValueError, TypeError, AttributeError, OSError) as exc:
+            status = 'invalid'
+            row = {'status': status, 'error': str(exc)}
+        rows[key] = row
+        bucket[status] += 1
+    unexpected = sorted(path.relative_to(root / REVIEWS).with_suffix('').as_posix()
+                        for path in (root / REVIEWS).rglob('*.json')
+                        if path.relative_to(root / REVIEWS).with_suffix('').as_posix() not in objects)
+    return {'scope': 'ONE_SOURCE_HASH_ONLY_NOT_ACCEPTANCE', 'source': reference,
+            'actual_sha256': current, 'expected_records': len(objects),
+            'counts': counts, 'records': rows, 'unexpected_records': unexpected,
+            'requires_review': bool(unexpected or any(
+                bucket['stale'] or bucket['missing'] or bucket['invalid'] for bucket in counts.values()))}
+
+
+def report(root):
+    inventory = validate_matrix(root)
+    objects = expected_objects(root)
     passed = {}
     errors = {}
     for path in sorted((root / REVIEWS).rglob('*.json')):
@@ -92,6 +153,10 @@ def report(root):
 
 
 if __name__ == '__main__':
-    summary = report(ROOT)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source-impact', metavar='REPO_PATH',
+                        help='Diagnostic only: compare one source hash across all review records')
+    args = parser.parse_args()
+    summary = source_impact(ROOT, args.source_impact) if args.source_impact else report(ROOT)
     print(json.dumps(summary, indent=2, ensure_ascii=False))
-    raise SystemExit(int(bool(summary['errors'])))
+    raise SystemExit(int(summary['requires_review'] if args.source_impact else bool(summary['errors'])))

@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.acceptance_kpi import ROOT, REVIEWS, report
+from scripts.acceptance_kpi import ROOT, REVIEWS, report, source_impact
 
 
 class AcceptanceKPI(unittest.TestCase):
@@ -64,3 +64,37 @@ class AcceptanceKPI(unittest.TestCase):
             self.record('service/page_seo')
             (self.root / file).write_text('changed')
             self.assertIn('service/page_seo', report(self.root)['errors'])
+
+    def test_source_impact_distinguishes_matching_and_stale(self):
+        self.record('service/page_seo')
+        path, data = self.record('factor/A01')
+        data['sources']['source'] = 'b'*64
+        path.write_text(json.dumps(data))
+        result = source_impact(self.root, 'source')
+        self.assertEqual(result['scope'], 'ONE_SOURCE_HASH_ONLY_NOT_ACCEPTANCE')
+        self.assertEqual(result['expected_records'], 384)
+        self.assertEqual(result['counts']['service']['matching'], 1)
+        self.assertEqual(result['counts']['factor']['stale'], 1)
+        self.assertEqual(result['counts']['factor']['stale_gate_claims'], 4)
+        self.assertEqual(result['counts']['service']['missing'], 34)
+        self.assertTrue(result['requires_review'])
+        # A match for one source cannot validate an independently changed evidence file.
+        (self.root / 'run').write_text('changed')
+        self.assertEqual(source_impact(self.root, 'source')['counts']['service']['matching'], 1)
+        self.assertEqual(report(self.root)['service']['accepted'], 0)
+
+    def test_source_impact_invalid_and_unreferenced(self):
+        path, data = self.record('service/page_seo')
+        data['sources'] = {'another': 'a'*64}
+        path.write_text(json.dumps(data))
+        self.assertEqual(source_impact(self.root, 'source')['records']['service/page_seo']['status'], 'not_referenced')
+        data['sources']['source'] = 'invalid-digest'
+        path.write_text(json.dumps(data))
+        self.assertEqual(source_impact(self.root, 'source')['records']['service/page_seo']['status'], 'invalid')
+        path.write_text('{"object":"service/page_seo","object":"service/page_seo"}')
+        self.assertEqual(source_impact(self.root, 'source')['records']['service/page_seo']['status'], 'invalid')
+        extra = path.with_name('not_in_catalog.json')
+        extra.write_text('{}')
+        self.assertEqual(source_impact(self.root, 'source')['unexpected_records'], ['service/not_in_catalog'])
+        with self.assertRaises(ValueError):
+            source_impact(self.root, '../source')
