@@ -921,7 +921,8 @@
   const {clicks,impressions,ctr,position}=row;
   if(![clicks,impressions,ctr,position].every(Number.isFinite)
     ||!Number.isSafeInteger(clicks)||!Number.isSafeInteger(impressions)
-    ||clicks<0||impressions<0||ctr<0||ctr>1||position<0
+    ||clicks<0||clicks>impressions||impressions<0||ctr<0||ctr>1||position<0
+    ||(impressions>0&&position<1)
     ||(!impressions&&clicks!==0)||Math.abs(ctr-(impressions?clicks/impressions:0))>0.00005) return null;
   return [clicks,impressions,ctr*100,position];
  }
@@ -965,6 +966,9 @@
     if(!validPage(raw)) continue;
     const values=pageMetrics(ga,row);
     if(!values||(ga&&values.length!==body.metrics.length)) throw Error();
+    // Only page dimensions were requested. Repeated keys indicate a
+    // conflicting result or an unstable offset. Do not overwrite valid data.
+    if(accepted.has(raw)||(!previous&&state.rows.has(raw)))throw Error();
     accepted.set(raw,previous?Number(values[0]):values);
    }
    return {accepted,signals,more,body,count:rows.length,zone:data.metadata?.timeZone};

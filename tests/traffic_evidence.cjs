@@ -31,3 +31,29 @@ for(const name of ['relevant_pages','domain_rank_overview']){
  assert.throws(()=>parse(input,host,''));
 }
 console.log('PASS seven DataForSEO JSON formats, exact scope, missing and invalid values');
+const test=require('node:test');
+for(const [label,base,mutate] of [
+ ['zero rank',keywords,r=>r.items[0].ranked_serp_element.serp_item.rank_group=0],
+ ['fractional absolute position',serp,r=>r.items[0].rank_absolute=1.5],
+ ['invalid spam percentage',ref,r=>r.items[0].backlink_spam_score=101],
+ ['invalid difficulty',keywords,r=>r.items[0].keyword_data.keyword_properties={keyword_difficulty:110}],
+ ['fractional search volume',keywords,r=>r.items[0].keyword_data.keyword_info.search_volume=12.25],
+ ['conflicting keyword',serp,(r,t)=>t.data={keyword:'another query'}],
+ ['conflicting market',serp,(r,t)=>{r.location_code=2804;t.data={location_code:2124};}],
+ ['conflicting language',keywords,(r,t)=>{r.language_code='uk';t.data={language_code:'en'};}],
+ ['declared task count differs',keywords,(r,t,d)=>d.tasks_count=2],
+ ['wrong item type',ref,r=>r.items=[null]]
+]){
+ test(label,()=>{
+  const data=structuredClone(base),t=data.tasks[0];
+  mutate(t.result[0],t,data);
+  assert.throws(()=>parse(data,host,page),/INVALID_TRAFFIC_EVIDENCE/);
+ });
+}
+test('counts, costs and estimates have different units',()=>{
+ const data=structuredClone(keywords),row=data.tasks[0].result[0].items[0];
+ row.keyword_data.keyword_info.search_volume=0;
+ row.keyword_data.keyword_properties={keyword_difficulty:100};
+ row.ranked_serp_element.serp_item.etv=0.625;
+ assert.deepEqual(parse(data,host,page).rows,[['parts',page,3,0,0.625,1.1,100]]);
+});
