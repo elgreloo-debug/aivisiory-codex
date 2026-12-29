@@ -8,7 +8,7 @@ const until=async fn=>{for(let i=0;i<200;i++){if(fn())return;await new Promise(r
 let checks=0,failures=0;
 async function profile(name,test){let timer;try{await Promise.race([test(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('profile timeout')),3000);})]);checks++;console.log('PASS '+name);}catch(e){failures++;console.error('FAIL '+name+': '+e.message);}finally{clearTimeout(timer);}}
 function harness(kind,{raw=false,hold=null,preexisting=false,finalRead=false,saved=null,listed=null}={}){
- const large=kind==='large',els=new Map(),requests=[],storage=new Map(),gate=defer(),started=defer();
+ const large=kind==='large',els=new Map(),requests=[],writes=[],storage=new Map(),gate=defer(),started=defer();
  const pause=large?'upload-pause':'import-pause',status=large?'upload-status':'import-progress',submit=large?'dataset-upload':'batch-import-form';
  function element(id){if(!els.has(id))els.set(id,{id,disabled:false,hidden:false,value:'',textContent:'',checked:false,options:[],files:[{name:'rows.csv',size:100}],validity:{valid:true},parentNode:{},events:{},addEventListener(k,fn){this.events[k]=fn;},append(o){this.options.push(o);},attributes:new Map(),
   setAttribute(key,value){this.attributes.set(key,String(value));},
@@ -29,12 +29,12 @@ function harness(kind,{raw=false,hold=null,preexisting=false,finalRead=false,sav
  const stall=async action=>{if(hold===action){started.resolve();await gate.promise;}};
  const store={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
  const ctx=vm.createContext({document:{getElementById:element,createElement:()=>element('option'+els.size)},sessionStorage:store,localStorage:store,navigator:{onLine:true},window:{addEventListener(){},dispatchEvent(){},confirm:()=>true},CustomEvent:class{},URLSearchParams,AbortController,setTimeout:(fn,ms)=>{const t=setTimeout(fn,ms);t.unref();return t;},clearTimeout,crypto:require('node:crypto').webcrypto,console,
- fetch:async(url,opts={})=>{const data=opts.body?JSON.parse(opts.body):Object.fromEntries(new URL(url,'https://example.test').searchParams),action=data.action||'status';requests.push(action);await stall(action);return response(action==='list'?{items:listed??(preexisting?[open]:[])}:action==='finish'?{...state,state:'COMPLETED'}:state);},
+ fetch:async(url,opts={})=>{const data=opts.body?JSON.parse(opts.body):Object.fromEntries(new URL(url,'https://example.test').searchParams),action=data.action||'status';requests.push(action);if(opts.body)writes.push(data);await stall(action);return response(action==='list'?{items:listed??(preexisting?[open]:[])}:action==='finish'?{...state,state:'COMPLETED'}:state);},
  BatchImportReader:{nativeInfo:async()=>null,async *chunks(){yield {rows:1,payload:{}};if(finalRead)await stall('eof');}},
  LargeUploadReader:{inspect:async()=>({hash,rows:1,chunks:1}),format:()=> 'csv',async *chunks(){yield {rows:1,payload:{}};if(finalRead)await stall('eof');}},
  RawSourceUpload:{hash:async()=>{await stall('hash');return hash;},send:async()=>{requests.push('raw');await stall('raw');return {result:{...state,state:'COMPLETED'}};}}});
  run('source-file-preflight',ctx);run(large?'large-upload':'batch-imports',ctx);
- return {element,requests,storage,started,gate,pause:()=>element(pause).events.click(),pauseDisabled:()=>element(pause).disabled,
+ return {element,requests,writes,storage,started,gate,pause:()=>element(pause).events.click(),pauseDisabled:()=>element(pause).disabled,
   begin:()=>element(submit).events.submit({preventDefault(){}}),message:()=>element(status).textContent,
   completed:()=>until(()=>element(large?'upload-controls':'import-new').disabled===false)};
 }
@@ -86,6 +86,11 @@ function harness(kind,{raw=false,hold=null,preexisting=false,finalRead=false,sav
    h.element('upload-confirm').checked=true;
    await h.element('upload-discard-form').events.submit({preventDefault(){}});
    assert.equal(h.requests.filter(a=>a==='erase').length,erase?1:0);
+   if(erase){
+    const request=h.writes.find(data=>data.action==='erase');
+    assert.equal(request.id,'test-id');
+    assert.equal(request.expected_state,'OPEN');
+   }
    assert.equal(h.element('upload-confirm').checked,false);
   });
  }

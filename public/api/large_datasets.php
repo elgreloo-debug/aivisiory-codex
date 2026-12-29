@@ -22,7 +22,7 @@ try{
  }
  session_write_close();$project=filter_var($r['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if(!$project)throw new InvalidArgumentException('INVALID_PROJECT');
  $action=$r['action']??'summary';$id=$r['id']??'';if(!is_string($action)||!is_string($id))throw new InvalidArgumentException('INVALID_BODY');
- $base=['csrf','project_id','action','id','lang'];$fields=match($action){'create'=>['service','metadata','source_sha256','request_key'],'append'=>['sequence','rows','csv','json_rows','native','native_json'],'finish'=>['rows','chunks','source_sha256'],'rows'=>['after','limit'],'groups'=>['dimension','after','limit'],'erase'=>['confirmation'],'factors'=>['dimensions'],'status','summary','list'=>[],default=>throw new InvalidArgumentException('INVALID_ACTION')};
+ $base=['csrf','project_id','action','id','lang'];$fields=match($action){'create'=>['service','metadata','source_sha256','request_key'],'append'=>['sequence','rows','csv','json_rows','native','native_json'],'finish'=>['rows','chunks','source_sha256'],'rows'=>['after','limit'],'groups'=>['dimension','after','limit'],'erase'=>['confirmation','expected_state'],'factors'=>['dimensions'],'status','summary','list'=>[],default=>throw new InvalidArgumentException('INVALID_ACTION')};
  if(array_diff(array_keys($r),array_merge($base,$fields)))throw new InvalidArgumentException('UNKNOWN_DATASET_FIELD');
  $db=Db::connect();$t=$who['tenant_id'];$u=$who['user_id'];
  if($method==='POST'&&\AIVisiory\ServiceWorkbench\PilotLimits::enabled()&&in_array($action,['create','append','finish'],true)){if(!Security::projectAccess($db,$t,$u,$project))throw new RuntimeException('FORBIDDEN');throw new DomainException('RAW_SOURCE_REQUIRED');}
@@ -40,7 +40,12 @@ try{
   if($action==='create'){if(!is_array($r['metadata']??null)||array_is_list($r['metadata']))throw new InvalidArgumentException('INVALID_BODY');$result=D::create($db,$t,$u,$project,$text('service'),$r['metadata'],$text('source_sha256'),$text('request_key'));}
   elseif($action==='append'){if(!is_int($r['sequence']??null))throw new InvalidArgumentException('INVALID_BODY');if(array_key_exists('native_json',$r)){if(array_key_exists('native',$r)||array_key_exists('rows',$r)||array_key_exists('csv',$r)||array_key_exists('json_rows',$r)||!is_string($r['native_json'])||strlen($r['native_json'])>200000)throw new InvalidArgumentException('INVALID_BODY');D::status($db,$t,$u,$project,$id);$r['native']=json_decode($r['native_json'],true,24,JSON_THROW_ON_ERROR|JSON_BIGINT_AS_STRING);}if(array_key_exists('native',$r)){if(array_key_exists('rows',$r)||array_key_exists('csv',$r)||array_key_exists('json_rows',$r)||!is_array($r['native']))throw new InvalidArgumentException('INVALID_BODY');$result=D::appendNative($db,$t,$u,$project,$id,$r['sequence'],$r['native']);}else{if(array_key_exists('json_rows',$r)){if(array_key_exists('rows',$r)||array_key_exists('csv',$r))throw new InvalidArgumentException('INVALID_BODY');D::status($db,$t,$u,$project,$id);$r['rows']=AIVisiory\ServiceWorkbench\JsonDatasetChunk::decode($r['json_rows']);}elseif(array_key_exists('csv',$r)){if(array_key_exists('rows',$r)||!is_string($r['csv'])||strlen($r['csv'])>400000)throw new InvalidArgumentException('INVALID_BODY');$state=D::status($db,$t,$u,$project,$id);$r['rows']=AIVisiory\ServiceWorkbench\CsvDataset::parse($state['service'],$r['csv'])['rows'];}if(!is_array($r['rows']??null))throw new InvalidArgumentException('INVALID_BODY');$result=D::append($db,$t,$u,$project,$id,$r['sequence'],$r['rows']);}}
   elseif($action==='finish'){if(!is_int($r['rows']??null)||!is_int($r['chunks']??null))throw new InvalidArgumentException('INVALID_BODY');$result=D::finish($db,$t,$u,$project,$id,$r['rows'],$r['chunks'],$text('source_sha256'));}
-  elseif($action==='erase'){if(($r['confirmation']??null)!=='DELETE LARGE DATASET')throw new InvalidArgumentException('CONFIRMATION_REQUIRED');D::erase($db,$t,$u,$project,$id);$result=['deleted'=>true];}
+  elseif($action==='erase'){if(($r['confirmation']??null)!=='DELETE LARGE DATASET')throw new InvalidArgumentException('CONFIRMATION_REQUIRED');
+   $openOnly=array_key_exists('expected_state',$r);
+   if($openOnly&&$r['expected_state']!=='OPEN')throw new InvalidArgumentException('INVALID_BODY');
+   D::erase($db,$t,$u,$project,$id,$openOnly);
+   $result=['deleted'=>true];
+  }
   else throw new InvalidArgumentException('INVALID_WRITE_ACTION');
  }
  echo \AIVisiory\Serialization\Json::encode($result,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);

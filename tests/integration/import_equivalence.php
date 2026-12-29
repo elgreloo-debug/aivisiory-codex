@@ -67,6 +67,14 @@ foreach(['ga4','gsc'] as $service){
                 checkResult($state['state']==='COMPLETED'&&$receipt['source_file']['sha256']===$h['sha256'],'receipt');
                 checkResult(importDocument($args,$kind,$h,$bytes)['result']['id']===$id,'replay');
                 if($kind==='large'){
+                    // Simulate a discard sent before finish but received after commit.
+                    try {
+                        LargeDataset::erase(...[...$scope,$id,true]);
+                        throw new RuntimeException('Discard removed a completed dataset');
+                    } catch (DomainException $e) {
+                        checkResult($e->getMessage()==='LARGE_NOT_OPEN','stale discard conflict');
+                    }
+                    checkResult(!$db->inTransaction(),'discard rollback');
                     $report=LargeDataset::summary(...[...$scope,$id]);
                     $factors=LargeDataset::factors(...[...$scope,$id]);
                     checkResult(count($factors['factors'])===4&&!$factors['fully_accepted'],'factor scope');

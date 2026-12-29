@@ -149,8 +149,11 @@ final class LargeDataset {
   }
   $catalog=\AIVisiory\Seo\CanonicalFactorCatalog::load(dirname(__DIR__,2).'/config/factors.json');$report=\AIVisiory\Seo\CanonicalFactorCatalog::report($catalog,['factors'=>$items]);return ['source_context'=>$s['source_context'],'version'=>self::VERSION,'factors'=>array_intersect_key($report['factors'],$items),'fully_accepted'=>false];
  }
- public static function erase(\PDO $db,int $t,int $u,int $p,string $id):void{
-  try{self::begin($db,$t,$u,$p);LegalHold::assertUnheld($db,$t,$p);$s=self::read($db,$t,$u,$p,$id,true);$plan=['dataset_id'=>$id,'rows'=>(int)$s['row_count'],'bytes'=>(int)$s['byte_count']];
+ public static function erase(\PDO $db,int $t,int $u,int $p,string $id,bool $openOnly=false):void{
+  try{self::begin($db,$t,$u,$p);LegalHold::assertUnheld($db,$t,$p);$s=self::read($db,$t,$u,$p,$id,true);
+   // A concurrent finish may have committed since the browser checked status.
+   if($openOnly&&$s['state']!=='OPEN')throw new \DomainException('LARGE_NOT_OPEN');
+   $plan=['dataset_id'=>$id,'rows'=>(int)$s['row_count'],'bytes'=>(int)$s['byte_count']];
    $db->prepare('DELETE FROM large_datasets WHERE id=?')->execute([$id]);Policy::audit($db,$t,'PROJECT',$p,$u,null,'LARGE_DATASET_DELETED',bin2hex(random_bytes(16)),Policy::hash($plan),$plan);$db->commit();
   }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
  }

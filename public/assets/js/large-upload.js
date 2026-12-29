@@ -62,7 +62,7 @@
   const state=await api('status',{id},false);
   if(state.id!==id||state.state!=='OPEN'||state.service!==item.service)throw new UploadError(t.no_pending);
   if(pending&&state.source_sha256!==pending.hash)throw new UploadError(t.mismatch);
-  await api('erase',{id,confirmation:'DELETE LARGE DATASET'});pending=null;save();by('upload-confirm').checked=false;by('upload-progress').value=0;await refresh();message(t.discarded);
+  await api('erase',{id,expected_state:'OPEN',confirmation:'DELETE LARGE DATASET'});pending=null;save();by('upload-confirm').checked=false;by('upload-progress').value=0;await refresh();message(t.discarded);
  }catch(err){error(err);}finally{working(false);}});
  window.addEventListener('offline',()=>{if(busy&&pausable){stopped=true;by('upload-pause').disabled=true;}});if(pending)message(t.paused);
 })();
