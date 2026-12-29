@@ -30,15 +30,38 @@ function checkDisposableMysqlSocket(string $dir): void {
 function disposableMysql(string $dir, &$server): void {
     if (!extension_loaded('pdo_mysql')) throw new RuntimeException('pdo_mysql required');
     if (disk_free_space($dir) < 3 * 1024 ** 3) throw new RuntimeException('Need 3 GiB free');
-    $socket = "$dir/mysql.sock";
-    if (strlen($socket) > 100 || str_contains($socket,';')) throw new RuntimeException('Choose a shorter TMPDIR without semicolons');
-    checkDisposableMysqlSocket($dir);
+    $transport = getenv('LOCAL_MYSQL_TRANSPORT');
+    if ($transport === false) $transport = 'unix';
+    if (!in_array($transport, ['unix','loopback'], true)) throw new RuntimeException('Unsupported local MySQL transport');
+    $loopback = $transport === 'loopback';
+    $user = 'root';
+    $password = '';
+    if ($loopback) {
+        // Explicit opt-in only. Never accept a caller-provided host, port or DSN.
+        $listener = @stream_socket_server('tcp://127.0.0.1:0', $errno, $error);
+        if (!$listener) throw new RuntimeException('Local TCP unavailable');
+        $address = stream_socket_get_name($listener, false);
+        fclose($listener);
+        if (!$address || !preg_match('/^127[.]0[.]0[.]1:([1-9][0-9]{0,4})$/D', $address, $match))
+            throw new RuntimeException('Invalid local TCP address');
+        $port = (int)$match[1];
+        $network = ['--bind-address=127.0.0.1', "--port=$port", '--socket=', '--skip-name-resolve'];
+        $dsn = "mysql:host=127.0.0.1;port=$port";
+        $user = 'aiv_test';
+        $password = bin2hex(random_bytes(32));
+    } else {
+        $socket = "$dir/mysql.sock";
+        if (strlen($socket) > 100 || str_contains($socket,';')) throw new RuntimeException('Choose a shorter TMPDIR without semicolons');
+        checkDisposableMysqlSocket($dir);
+        $network = ['--skip-networking', "--socket=$socket"];
+        $dsn = "mysql:unix_socket=$socket";
+    }
     $base = realpath(getenv('LOCAL_MYSQL_BASE') ?: '/usr');
     if (!$base) throw new RuntimeException('Set LOCAL_MYSQL_BASE to a MySQL installation');
     $exe = getenv('LOCAL_MYSQLD') ?: "$base/sbin/mysqld";
     $options = [$exe,'--no-defaults',"--basedir=$base","--datadir=$dir/data",
-        '--skip-networking','--mysqlx=OFF','--secure-file-priv=NULL','--skip-log-bin',
-        "--socket=$socket","--pid-file=$dir/mysql.pid","--log-error=$dir/mysql.log",
+        ...$network,'--mysqlx=OFF','--secure-file-priv=NULL','--skip-log-bin',
+        "--pid-file=$dir/mysql.pid","--log-error=$dir/mysql.log",
         '--innodb-buffer-pool-size=128M'];
     foreach (['mysql-8.4','mysql-8.0'] as $share) {
         if (is_dir("$base/share/$share/english")) {
@@ -48,23 +71,47 @@ function disposableMysql(string $dir, &$server): void {
         }
     }
     launchLocal([...$options,'--initialize-insecure'], "$dir/init.log");
-    $server = launchLocal($options, "$dir/init.log", true);
-    $dsn = "mysql:unix_socket=$socket";
-    for ($i=0; $i<150 && proc_get_status($server)['running']; $i++) {
-        try {
-            $pdo = new PDO($dsn,'root','',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
-            break;
-        } catch (PDOException) { usleep(200000); }
+    if ($loopback) {
+        // MySQL runs the private init file before accepting client connections.
+        $init = "$dir/init.sql";
+        $sql = "ALTER USER 'root'@'localhost' ACCOUNT LOCK;\n"
+            ."CREATE DATABASE aivisiory_integration_test CHARACTER SET utf8mb4;\n"
+            ."CREATE USER 'aiv_test'@'127.0.0.1' IDENTIFIED BY '$password';\n"
+            ."GRANT SELECT ON performance_schema.status_by_thread TO 'aiv_test'@'127.0.0.1';\n"
+            ."GRANT SELECT ON performance_schema.threads TO 'aiv_test'@'127.0.0.1';\n"
+            ."GRANT SELECT ON performance_schema.data_lock_waits TO 'aiv_test'@'127.0.0.1';\n"
+            ."GRANT ALL ON `aivisiory\\_integration\\_test`.* TO 'aiv_test'@'127.0.0.1';\n";
+        if (file_put_contents($init, $sql) !== strlen($sql)) throw new RuntimeException('Cannot initialize test user');
+        $options[] = "--init-file=$init";
+    }
+    try {
+        $server = launchLocal($options, "$dir/init.log", true);
+        for ($i=0; $i<150 && proc_get_status($server)['running']; $i++) {
+            try {
+                $pdo = new PDO($dsn,$user,$password,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
+                break;
+            } catch (PDOException) { usleep(200000); }
+        }
+    } finally {
+        if (isset($init) && is_file($init)) unlink($init);
     }
     if (!isset($pdo)) throw new RuntimeException("MySQL did not start. See $dir/mysql.log");
     $version = $pdo->query('SELECT VERSION()')->fetchColumn();
     if (!str_starts_with($version,'8.')) throw new RuntimeException('MySQL 8 required');
     echo "LOCAL disposable MySQL $version\n";
-    $pdo->exec('CREATE DATABASE aivisiory_integration_test CHARACTER SET utf8mb4');
+    if ($loopback) {
+        $expected = realpath("$dir/data");
+        $settings = $pdo->query('SELECT @@datadir, @@port, @@bind_address, CURRENT_USER()')->fetch(PDO::FETCH_NUM);
+        if (!$expected || !$settings || realpath($settings[0]) !== $expected || (int)$settings[1] !== $port
+            || $settings[2] !== '127.0.0.1' || $settings[3] !== 'aiv_test@127.0.0.1')
+            throw new RuntimeException('Unexpected local MySQL instance');
+    } else {
+        $pdo->exec('CREATE DATABASE aivisiory_integration_test CHARACTER SET utf8mb4');
+    }
     putenv('AIVISIORY_ENV=test');
     putenv('AIVISIORY_DISPOSABLE_DB=YES');
     putenv("AIVISIORY_DSN=$dsn;dbname=aivisiory_integration_test;charset=utf8mb4");
-    putenv('AIVISIORY_DB_USER=root');
-    putenv('AIVISIORY_DB_PASSWORD=');
+    putenv("AIVISIORY_DB_USER=$user");
+    putenv("AIVISIORY_DB_PASSWORD=$password");
     launchLocal(['php','scripts/migrate.php','--apply'], "$dir/migrate.log");
 }

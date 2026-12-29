@@ -16,8 +16,8 @@ if ($batch) {
 $extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 $reportPages=preg_match('/^report-pages-(chromium|firefox|webkit|iphone)$/D',$profile,$reportParts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !$reportPages && !in_array($profile, ['p0-offline','pilot-store','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php p0-offline|pilot-store|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !$reportPages && !in_array($profile, ['p0-offline','browser-history','pilot-store','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php p0-offline|browser-history|pilot-store|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -177,7 +177,29 @@ try {
         }
     } else {
         disposableMysql($dir,$server);
-        if ($profile==='pilot-store') {
+        if ($profile==='browser-history') {
+            if (!is_executable(getenv('CHROME_BIN') ?: '/usr/bin/chromium'))
+                throw new RuntimeException('Set CHROME_BIN to a local Chromium executable');
+            // Both fixture and browser must use the locally owned database and host.
+            putenv('AIVISIORY_BROWSER_CONTAINER');
+            putenv('AIVISIORY_BROWSER_HOST');
+            putenv('AIVISIORY_BROWSER_BIND');
+            mkdir("$dir/sessions", 0700);
+            mkdir("$dir/ini", 0700);
+            $sessions = "$dir/sessions";
+            if (strpbrk($sessions, "\r\n\"$;:") !== false) throw new RuntimeException('Unsafe session directory');
+            file_put_contents("$dir/ini/sessions.ini", "session.save_path=\"$sessions\"\n");
+            putenv('PHP_INI_SCAN_DIR='.(getenv('PHP_INI_SCAN_DIR') ?: '').":$dir/ini");
+            foreach (['authenticated_history','report_preparation_races','workbench_save_races','decline_history_cap'] as $test) {
+                $output = "$dir/$test.json";
+                launchLocal(['timeout','300s','node',"tests/browser_{$test}_20261122.cjs"], $output);
+                $result = json_decode(file_get_contents($output), true, 32, JSON_THROW_ON_ERROR);
+                if (($result['status']??null)!=='PASS' || !is_int($result['checks']??null) || $result['checks']<1
+                    || ($result['locales']??[])!==['en','ru','uk','ua'])
+                    throw new RuntimeException("Incomplete browser history checks in $output");
+                echo "$test PASS ", $result['checks'], " checks\n";
+            }
+        } elseif ($profile==='pilot-store') {
             require_once 'tests/support/P2ServiceFixture_20261109.php';
             $manifest=json_decode(file_get_contents('config/service_input_modes_20261106.json'),true,64,JSON_THROW_ON_ERROR);
             $expected=P2ServiceFixture::selectedModes($manifest,null);
@@ -276,7 +298,9 @@ try {
             $yaml=file_get_contents('.github/workflows/services32.yml');
             $marker="          php tests/service_cases32.php";
             if (!str_contains($yaml,$marker)) throw new RuntimeException('Check services workflow');
-            $lines=explode("\n",trim(substr($yaml,strpos($yaml,$marker))));
+            // Only consume the PHP block. Later workflow steps provision separate environments.
+            $block = preg_split('/\R      - /', substr($yaml, strpos($yaml, $marker)), 2)[0];
+            $lines = explode("\n", trim($block));
             runLocalTests(array_map(static function($line){
                 $line=trim($line);
                 if (!str_starts_with($line,'php ')) throw new RuntimeException('Unexpected workflow step');
