@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.acceptance_kpi import ROOT, REVIEWS, report, source_impact, sources_impact
+from scripts.acceptance_kpi import ROOT, REVIEWS, binding_drift, report, source_impact, sources_impact
 
 
 class AcceptanceKPI(unittest.TestCase):
@@ -35,6 +35,41 @@ class AcceptanceKPI(unittest.TestCase):
                            for g in self.base['missing'][key]})
         path.write_text(json.dumps(data))
         return path, data
+
+    def test_drift_reports_all_bindings_without_double_counting(self):
+        keys = ['factor/A01', 'service/page_seo']
+        for key in keys:
+            self.record(key)
+        (self.root / 'source').write_text('changed')
+        (self.root / 'run').unlink()
+        result = binding_drift(self.root)
+        self.assertTrue(result['requires_review'])
+        self.assertEqual(result['affected_records'], keys)
+        self.assertEqual(result['unique_paths'], 3)
+        self.assertEqual(len(result['invalid_records']), 382)
+        for kind, name, reason in [('sources', 'source', 'digest'), ('evidence', 'run', 'unavailable')]:
+            stats = result['groups'][kind]
+            self.assertEqual(stats['mismatches'], 2)
+            self.assertEqual(stats['files'][name], dict(reason=reason, objects=keys))
+
+    def test_drift_invalid_path_duplicate_and_unexpected(self):
+        path, data = self.record('factor/A01')
+        data['sources']['../outside'] = None
+        path.write_text(json.dumps(data))
+        duplicate, _ = self.record('factor/A02')
+        duplicate.write_text('{"object":"factor/A02","object":"factor/A02"}')
+        path.with_name('Z99.json').write_text('{}')
+        result = binding_drift(self.root)
+        self.assertEqual(result['unexpected_records'], ['factor/Z99'])
+        self.assertIn('duplicate', result['invalid_records']['factor/A02'])
+        self.assertEqual(result['groups']['sources']['files']['../outside']['reason'], 'unavailable')
+
+    def test_drift_does_not_override_acceptance(self):
+        path, data = self.record('factor/A01')
+        data['gates'] = {}
+        path.write_text(json.dumps(data))
+        self.assertFalse(binding_drift(self.root)['affected_records'])
+        self.assertEqual(report(self.root)['factor']['accepted'], 0)
 
     def test_full_and_partial(self):
         self.assertEqual(len(self.base['missing']), 384)

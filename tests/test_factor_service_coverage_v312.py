@@ -42,6 +42,16 @@ class Coverage(unittest.TestCase):
         self.assertNotEqual((audit.OUT / 'factor_service_coverage.json').resolve(),
                             audit.BASELINE.resolve())
 
+    def test_current_links_do_not_rewrite_the_baseline(self):
+        rows = audit.review_unmapped(self.report)
+        links = {row['service']: row['static_factor_ids'] for row in rows if row['static_factor_ids']}
+        self.assertEqual(len(rows), 8)
+        self.assertEqual(links, {'ranking_opportunities': ['P02'],
+                                 'fix_verification': ['B01', 'B02', 'B03', 'B04']})
+        self.assertEqual(sum(not r['mapped_factors'] for r in self.report['services']), 8)
+        with self.assertRaisesRegex(ValueError, 'REVIEW_UNMAPPED'):
+            audit.review_unmapped({'services': []})
+
     def test_duplicate_and_unknown(self):
         for key, error in [('A10', 'DUPLICATE'), ('A24', 'DUPLICATE'), ('Z99', 'UNKNOWN_EVIDENCE_ID')]:
             with self.subTest(key=key), self.assertRaisesRegex(ValueError, error):

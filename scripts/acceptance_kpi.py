@@ -195,6 +195,53 @@ def sources_impact(root, references):
             'requires_review': any(r['requires_review'] for r in results)}
 
 
+def binding_drift(root):
+    """Compare every binding once per path. This diagnostic grants no gates."""
+    expected = expected_objects(root)
+    hashes, invalid, affected = {}, {}, set()
+    groups = {kind: {'references': 0, 'mismatches': 0, 'files': {}}
+              for kind in ('sources', 'evidence')}
+    for key in sorted(expected):
+        try:
+            record = json.loads(artifact(root, f'{REVIEWS}/{key}.json').read_bytes(),
+                                object_pairs_hook=unique)
+            if not isinstance(record, dict) or record.get('object') != key:
+                raise ValueError('wrong object')
+        except (OSError, ValueError, RuntimeError) as exc:
+            invalid[key] = str(exc)
+            continue
+        for kind, stats in groups.items():
+            files = record.get(kind)
+            if not isinstance(files, dict) or not files:
+                invalid[key] = f'missing {kind}'
+                continue
+            for name, target in files.items():
+                stats['references'] += 1
+                if name not in hashes:
+                    try:
+                        with artifact(root, name).open('rb') as stream:
+                            digest = hashlib.sha256()
+                            for block in iter(lambda: stream.read(65536), b''):
+                                digest.update(block)
+                            hashes[name] = digest.hexdigest()
+                    except (OSError, ValueError, RuntimeError):
+                        hashes[name] = None
+                if hashes[name] is not None and target == hashes[name]:
+                    continue
+                stats['mismatches'] += 1
+                affected.add(key)
+                entry = stats['files'].setdefault(name, {
+                    'reason': 'unavailable' if hashes[name] is None else 'digest',
+                    'objects': []})
+                entry['objects'].append(key)
+    extras = sorted(path.relative_to(root / REVIEWS).with_suffix('').as_posix()
+                    for path in (root / REVIEWS).rglob('*.json')
+                    if path.relative_to(root / REVIEWS).with_suffix('').as_posix() not in expected)
+    return dict(scope='file hashes only', unique_paths=len(hashes), groups=groups,
+                affected_records=sorted(affected), invalid_records=invalid,
+                unexpected_records=extras, requires_review=bool(affected or invalid or extras))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -202,13 +249,17 @@ if __name__ == '__main__':
                         help='Diagnostic only: compare one source hash across all review records')
     mode.add_argument('--sources-impact', nargs='+', metavar='REPO_PATH',
                       help='Diagnostic only: count distinct impacted objects across selected sources')
+    mode.add_argument('--binding-drift', action='store_true',
+                      help='List every stale source and evidence binding without granting acceptance')
     args = parser.parse_args()
-    if args.sources_impact:
+    if args.binding_drift:
+        summary = binding_drift(ROOT)
+    elif args.sources_impact:
         summary = sources_impact(ROOT, args.sources_impact)
     elif args.source_impact:
         summary = source_impact(ROOT, args.source_impact)
     else:
         summary = report(ROOT)
     print(json.dumps(summary, indent=2, ensure_ascii=False))
-    raise SystemExit(int(summary['requires_review'] if (args.source_impact or args.sources_impact)
+    raise SystemExit(int(summary['requires_review'] if (args.binding_drift or args.source_impact or args.sources_impact)
                          else bool(summary['errors'])))

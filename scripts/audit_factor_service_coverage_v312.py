@@ -55,8 +55,52 @@ def build(backlog, php):
         'factors': factor_rows, 'services': service_rows,
     }
 
+def review_unmapped(report, root=ROOT):
+    """Supplement v307 without changing its links or the certification counters."""
+    roles = {
+        'rank_tracking': ('ServiceWorkbench/Analyses', 'rank observations'),
+        'ranking_opportunities': ('Seo/ImportedFactorMeasurements', 'ranking candidates'),
+        'decline_detection': ('Services/LocalDataProcessors', 'history alerts'),
+        'action_plan': ('Services/LocalDataProcessors', 'prioritized findings'),
+        'fix_verification': ('ServiceWorkbench/Executor', 'baseline comparison'),
+        'post_fix_impact': ('Services/LocalDataProcessors', 'before and after metrics'),
+        'monitoring': ('ServiceWorkbench/Analyses', 'rules and alerts'),
+        'reports': ('ServiceWorkbench/Analyses', 'authorized stored report'),
+    }
+    unmapped = {row['id'] for row in report['services'] if not row['mapped_factors']}
+    if unmapped != roles.keys():
+        raise ValueError('REVIEW_UNMAPPED_SERVICES')
+    catalog = {row['ID'] for row in json.loads((root / 'config/factors.json').read_bytes())}
+    contracts = {row['service_id']: row for row in json.loads(
+        (root / 'config/service_io_contracts_v511.json').read_bytes())}
+    rows = []
+    for key, (module, result) in roles.items():
+        path = 'src/' + module + '.php'
+        source = (root / path).read_text(encoding='utf-8')
+        if key not in contracts or f"'{key}'" not in source:
+            raise ValueError('SERVICE_SOURCE_CHANGED:' + key)
+        ids = []
+        if key == 'fix_verification':
+            match = re.search(r"\$metadataIds=match\([^;]*?'fix_verification'=>\[([^\]]+)\]", source)
+            ids = re.findall(r"'([A-Z][0-9]{2})'", match[1]) if match else []
+            if not ids:
+                raise ValueError('METADATA_MAPPING_CHANGED')
+        elif key == 'ranking_opportunities':
+            match = re.search(r"'ranking_opportunities'\],true\)\)\{\s*\$g=Analyses::run\([^;]+;"
+                              r"\$id=\$service==='ctr_opportunities'\?'P01':'([A-Z][0-9]{2})';", source)
+            if not match:
+                raise ValueError('RANK_MAPPING_CHANGED')
+            ids = [match[1]]
+        if not set(ids) <= catalog or len(set(ids)) != len(ids):
+            raise ValueError('INVALID_FACTOR_LINK:' + key)
+        rows.append(dict(service=key, source=path, result=result, static_factor_ids=ids,
+                         status='STATIC_ONLY' if ids else 'NO_DIRECT_LINK_CONFIRMED'))
+    return rows
+
+
 def main():
     report = build(json.loads(BASE.read_text(encoding='utf-8')), SOURCE.read_text(encoding='utf-8'))
+    report["unmapped_review"] = review_unmapped(report)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT/'factor_service_coverage.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     print(json.dumps(report['totals'], ensure_ascii=False))
