@@ -15,18 +15,21 @@ final class FakeAccessStatement extends PDOStatement {
  public function fetch(int $mode=PDO::FETCH_DEFAULT,int $cursorOrientation=PDO::FETCH_ORI_NEXT,int $cursorOffset=0):mixed {
   $a=$this->args;
   if(str_contains($this->sql,'FROM tenant_memberships'))return $this->db->tenantActive((int)$a[0],(int)$a[1])?['revoked_at'=>null]:false;
-  if(str_contains($this->sql,'FROM project_memberships'))return $this->db->granted((int)$a[0],(int)$a[2],(int)$a[1])?['revoked_at'=>null]:false;
+  if(str_contains($this->sql,'FROM project_memberships'))return $this->db->projectRow((int)$a[0],(int)$a[2],(int)$a[1]);
   throw new LogicException('Unexpected lock SQL');
  }
 }
 final class FakeAccessDb extends PDO {
  public bool $tx=false;
+ public bool $revoked=false;
+ public bool $archived=false;
  public array $prepared=[];
  public function __construct(){}
  public function prepare(string $query,array $options=[]):PDOStatement|false {$this->prepared[]=$query;return new FakeAccessStatement($this,$query);}
  public function inTransaction():bool{return $this->tx;}
  public function tenantActive(int $tenant,int $user):bool{return $tenant===7&&$user===11;}
- public function granted(int $tenant,int $user,int $project):bool{return $this->tenantActive($tenant,$user)&&$project===19;}
+ public function granted(int $tenant,int $user,int $project):bool{return $this->tenantActive($tenant,$user)&&$project===19&&!$this->revoked;}
+ public function projectRow(int $tenant,int $user,int $project):array|false {return $this->tenantActive($tenant,$user)&&$project===19?['membership_revoked_at'=>$this->revoked?'2026-12-29':null,'archived_at'=>$this->archived?'2026-12-29':null]:false;}
  public function urlGranted(int $tenant,int $project,int $url):bool{return $tenant===7&&$project===19&&$url===29;}
 }
 function check(bool $ok,string $label):void{if(!$ok)throw new RuntimeException('FAIL '.$label);echo "PASS $label\n";}
@@ -47,6 +50,13 @@ Security::lockProjectAccess($db,7,11,19);check(true,'lock active member');
 check(throws(fn()=>Security::lockProjectAccess($db,8,11,19),'FORBIDDEN'),'lock other tenant denied');
 check(throws(fn()=>Security::lockProjectAccess($db,7,12,19),'FORBIDDEN'),'lock other user denied');
 check(throws(fn()=>Security::lockProjectAccess($db,7,11,20),'FORBIDDEN'),'lock other project denied');
+$db->revoked=true;
+check(!Security::projectAccess($db,7,11,19),'revoked project member denied');
+check(throws(fn()=>Security::lockProjectAccess($db,7,11,19),'FORBIDDEN'),'lock revoked member denied');
+$db->revoked=false;$db->archived=true;
+check(throws(fn()=>Security::lockProjectAccess($db,7,11,19,true),'FORBIDDEN'),'active-only lock rejects archive');
+Security::lockProjectAccess($db,7,11,19,false);check(true,'historical lock permits archive');
+$db->archived=false;
 check(count(array_filter($db->prepared,fn($s)=>str_contains($s,'FOR UPDATE')))>=2,'locking queries use FOR UPDATE');
 check(Security::requireIdentity(['user_id'=>11,'tenant_id'=>7])===['user_id'=>11,'tenant_id'=>7],'valid identity');
 check(throws(fn()=>Security::requireIdentity(['user_id'=>'11','tenant_id'=>7]),'UNAUTHENTICATED'),'string identity denied');

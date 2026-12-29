@@ -16,8 +16,8 @@ if ($batch) {
 $extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 $reportPages=preg_match('/^report-pages-(chromium|firefox|webkit|iphone)$/D',$profile,$reportParts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !$reportPages && !in_array($profile, ['pilot-store','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php pilot-store|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !$reportPages && !in_array($profile, ['p0-offline','pilot-store','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php p0-offline|pilot-store|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -145,6 +145,22 @@ try {
             if (!preg_match('/^[a-zA-Z0-9_-]+$/D',$name)) throw new RuntimeException('Invalid suite');
             launchLocal(['php','-d','zend.assertions=1','-d','assert.exception=1','-d','memory_limit=256M',"tests/$name.php"],$log);
         }
+    } elseif ($profile==='p0-offline') {
+        // Run independent P0 checks even when disposable MySQL cannot start.
+        if (!mkdir("$dir/sessions",0700)) throw new RuntimeException('Cannot create private session directory');
+        $names=['safe_url_dns_ranges_20261229','security_v27','test_security_regression_v383',
+            'safe_fetch_proxy_guard_v167','autonomous_csrf_session_v264','local_contract_security_v236',
+            'local_security_v233','local_security_v242','test_autonomous_security_finance_v438',
+            'test_offline_security_recommendations_v445','test_project_link_security_v397',
+            'webroot_security_v56','auth_contract','seo_queue_access_v85','import_stream_boundaries',
+            'access_control_mock_v263'];
+        foreach ($names as $name) {
+            launchLocal([PHP_BINARY,'-d','zend.assertions=1','-d','assert.exception=1',
+                '-d','memory_limit=128M','-d',"session.save_path=$dir/sessions","tests/$name.php"],$log);
+        }
+        if (preg_match('/(?:Warning|Notice|Fatal error|Deprecated):/',file_get_contents($log)))
+            throw new RuntimeException("PHP diagnostics in $log");
+        echo "P0 offline checks: ".count($names)." suites; static/mock evidence only where applicable\n";
     } elseif ($profile==='service-pages') {
         launchLocal(['python3','-B','tests/service_page_copy_static_20261228.py'],$log);
         launchLocal(['node','tests/service_page_copy_ui_20261228.cjs'],$log);

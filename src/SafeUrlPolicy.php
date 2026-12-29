@@ -27,11 +27,21 @@ final class SafeUrlPolicy {
     private static function specialRange(string $ip): bool {
         if (filter_var($ip,FILTER_VALIDATE_IP,FILTER_FLAG_IPV4)) {
             $n = unpack('N',inet_pton($ip))[1];
-            foreach ([[0x64400000,0xffc00000],[0xc0000200,0xffffff00],[0xc0000000,0xffffff00],[0xc6336400,0xffffff00],[0xc6120000,0xfffe0000],[0xcb007100,0xffffff00],[0xe0000000,0xf0000000]] as [$network,$mask]) {
+            foreach ([[0x64400000,0xffc00000],[0xc0000200,0xffffff00],[0xc0000000,0xffffff00],[0xc0586300,0xffffff00],[0xc6336400,0xffffff00],[0xc6120000,0xfffe0000],[0xcb007100,0xffffff00],[0xe0000000,0xf0000000],[0xf0000000,0xf0000000]] as [$network,$mask]) {
                 if (($n & $mask) === $network) return true;
             }
+            return false;
         }
-        return false;
+        // Only IPv6 global unicast is eligible. Exclude special-use blocks
+        // inside it too; do not let transition/translation addresses reach
+        // non-public IPv4 peers through a network gateway.
+        $words = unpack('n2', inet_pton($ip));
+        $first = $words[1];
+        $second = $words[2];
+        if (($first & 0xe000) !== 0x2000) return true;
+        return ($first === 0x2001 && ($second < 0x0200 || $second === 0x0db8))
+            || $first === 0x2002
+            || ($first === 0x3fff && ($second & 0xf000) === 0);
     }
     /** Reject entire DNS answer if ANY address is unsafe. Fail closed. */
     public static function verifyAddresses(array $addresses): array {
