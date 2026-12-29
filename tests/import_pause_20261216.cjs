@@ -4,10 +4,10 @@ const root=process.env.AIVISIORY_TEST_SOURCE_ROOT||path.resolve(__dirname,'..');
 const source=name=>fs.readFileSync(path.join(root,'public/assets/js',name+'.js'),'utf8');
 const run=(name,ctx)=>vm.runInContext(source(name),ctx,{filename:name+'.js'});
 const defer=()=>{let resolve;const promise=new Promise(r=>{resolve=r;});return {promise,resolve};};
-const until=async fn=>{for(let i=0;i<200;i++){if(fn())return;await new Promise(r=>setImmediate(r));}throw Error('condition not reached');};
+const until=async fn=>{for(let i=0;i<1500;i++){if(fn())return;await new Promise(r=>setTimeout(r,1));}throw Error('condition not reached');};
 let checks=0,failures=0;
 async function profile(name,test){let timer;try{await Promise.race([test(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('profile timeout')),3000);})]);checks++;console.log('PASS '+name);}catch(e){failures++;console.error('FAIL '+name+': '+e.message);}finally{clearTimeout(timer);}}
-function harness(kind,{raw=false,hold=null,preexisting=false,finalRead=false,saved=null,listed=null,realReceipt=false}={}){
+function harness(kind,{raw=false,hold=null,preexisting=false,finalRead=false,saved=null,listed=null,realReceipt=false,incomplete=1}={}){
  const large=kind==='large',els=new Map(),requests=[],writes=[],storage=new Map(),gate=defer(),started=defer();
  const pause=large?'upload-pause':'import-pause',status=large?'upload-status':'import-progress',submit=large?'dataset-upload':'batch-import-form';
  function element(id){if(!els.has(id))els.set(id,{id,disabled:false,hidden:false,value:'',textContent:'',checked:false,options:[],files:[{name:'rows.csv',size:100}],validity:{valid:true},parentNode:{},events:{},addEventListener(k,fn){this.events[k]=fn;},append(o){this.options.push(o);},attributes:new Map(),
@@ -22,13 +22,13 @@ function harness(kind,{raw=false,hold=null,preexisting=false,finalRead=false,sav
  if(saved)storage.set('aivisiory:large-upload:v1:1:1:2',JSON.stringify({
   version:1,key:'b'.repeat(32),hash,metadata:m,service:'gsc',...saved
  }));
- for(const [id,value] of Object.entries({'import-service':'gsc','import-start':m.start,'import-end':m.end,'upload-service':'gsc','upload-start':m.start,'upload-end':m.end}))element(id).value=value;
+ for(const [id,value] of Object.entries({'import-service':'gsc','import-currency':'USD','import-start':m.start,'import-end':m.end,'upload-service':'gsc','upload-start':m.start,'upload-end':m.end}))element(id).value=value;
  const config={lang:'en',user:1,project:2,tenant_id:1,user_id:1,project_id:2,csrf:'mock',row_limit:10,source_file_bytes:1000,raw_source:raw,items:preexisting?[open]:[],upload:{scan:'scan',done:'done',paused:'paused',sending:'sending',settings:'settings'},text:{offline:'offline'},fallback:'error'};
  element(large?'large-dataset-config':'batch-config').textContent=JSON.stringify(config);
  const response=body=>({ok:true,json:async()=>body});
  const stall=async action=>{if(hold===action){started.resolve();await gate.promise;}};
  const store={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
- const ctx=vm.createContext({document:{getElementById:element,createElement:()=>element('option'+els.size)},sessionStorage:store,localStorage:store,navigator:{onLine:true},window:{addEventListener(){},dispatchEvent(){},confirm:()=>true},CustomEvent:class{},URLSearchParams,AbortController,setTimeout:(fn,ms)=>{const t=setTimeout(fn,ms);t.unref();return t;},clearTimeout,crypto:require('node:crypto').webcrypto,console,
+ const ctx=vm.createContext({document:{getElementById:id=>id==='workspace-sign-in'?null:element(id),createElement:()=>element('option'+els.size)},sessionStorage:store,localStorage:store,navigator:{onLine:true},window:{addEventListener(){},dispatchEvent(){},confirm:()=>true},CustomEvent:class{},URLSearchParams,AbortController,setTimeout:(fn,ms)=>{const t=setTimeout(fn,ms);t.unref();return t;},clearTimeout,crypto:require('node:crypto').webcrypto,console,
  fetch:async(url,opts={})=>{const data=opts.body?JSON.parse(opts.body):Object.fromEntries(new URL(url,'https://example.test').searchParams),action=data.action||'status';requests.push(action);if(opts.body)writes.push(data);await stall(action);return response(action==='list'?{items:listed??(preexisting?[open]:[])}:action==='finish'?{...state,state:'COMPLETED'}:state);},
  BatchImportReader:{nativeInfo:async()=>null,async *chunks(){yield {rows:1,payload:{}};if(finalRead)await stall('eof');}},
  LargeUploadReader:{inspect:async()=>({hash,rows:1,chunks:1}),format:()=> 'csv',async *chunks(){yield {rows:1,payload:{}};if(finalRead)await stall('eof');}},
@@ -45,12 +45,14 @@ function harness(kind,{raw=false,hold=null,preexisting=false,finalRead=false,sav
    const header=JSON.parse((await opts.body.text()).split('\n')[0]);
    writes.push(header);
    const receipt={sha256:hash,request_key:header.request_key,format:'csv',bytes:input.size};
-   const result={...state,id:'d'.repeat(32),state:'COMPLETED',source_file:receipt,
-    metadata:{...m,_source_file:receipt},report_id:10};
-   return response({result,source_file:writes.length===1?null:receipt});
+   const result={...state,service:header.service,id:'d'.repeat(32),state:'COMPLETED',source_file:receipt,
+    metadata:{...header.metadata,_source_file:receipt},report_id:10};
+   return response({result,source_file:writes.length<=incomplete?null:receipt});
   };
   run('raw-source-upload',ctx);
  }
+ ctx.TextEncoder=TextEncoder;
+ if(!large)run('pending-request',ctx);
  run('source-file-preflight',ctx);run(large?'large-upload':'batch-imports',ctx);
  return {element,requests,writes,storage,started,gate,pause:()=>element(pause).events.click(),pauseDisabled:()=>element(pause).disabled,
   begin:()=>element(submit).events.submit({preventDefault(){}}),message:()=>element(status).textContent,
@@ -103,6 +105,22 @@ function harness(kind,{raw=false,hold=null,preexisting=false,finalRead=false,sav
    assert.equal(h.writes[0].request_key,h.writes[1].request_key);
    assert.match(h.message(),/done|Import completed/);
    assert.equal(slot(),undefined);
+  });
+ }
+ for(const [field,next] of [['start','2026-09-01'],['service','ga4'],['context','{"property":"private.test"}']]){
+  await profile('batch independent keys for changed '+field,async()=>{
+   const h=harness('batch',{raw:true,realReceipt:true,incomplete:2});
+   const input=h.element('import-'+field),original=input.value;
+   const send=async()=>{h.begin();await h.completed();};
+   await send();input.value=next;await send();
+   assert.equal(h.writes.length,2);
+   assert.notEqual(h.writes[0].request_key,h.writes[1].request_key);
+   assert.ok(!JSON.stringify([...h.storage]).includes('private.test'));
+   input.value=original;await send();
+   assert.equal(h.writes[2].request_key,h.writes[0].request_key);
+   input.value=next;await send();
+   assert.equal(h.writes[3].request_key,h.writes[1].request_key);
+   assert.ok(![...h.storage.keys()].some(k=>k.endsWith(':raw')));
   });
  }
  for(const [label,options,erase] of [

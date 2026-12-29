@@ -43,13 +43,46 @@ function metadata(){const m={start:by('import-start').value,end:by('import-end')
   if(!context||typeof context!=='object'||Array.isArray(context))throw Error('CONTEXT_OBJECT');
   m._source_context=context;
  }return m;}
+errors.PENDING_STATE_INVALID=errors.PENDING_STATE_UNAVAILABLE=[
+ 'Check import history. The retry key could not be saved or recovered.',
+ 'Проверьте историю импортов. Не удалось сохранить или восстановить ключ повтора.',
+ 'Перевірте історію імпортів. Не вдалося зберегти або відновити ключ повтору.'
+];
+let attempts;
+function rawAttempts(){
+ if(!attempts){
+  if(!globalThis.AIVPendingRequests)throw Error('PENDING_STATE_UNAVAILABLE');
+  attempts=AIVPendingRequests.create({name:key+':v2:raw',crypto,storage:()=>sessionStorage,confirmReset:()=>false});
+ }
+ return attempts;
+}
 async function rawUpload(file,resume){
  const info=await BatchImportReader.nativeInfo(file),meta=metadata(),service=by('import-service').value;
  const readerMeta={...meta,...(info?{_native:{provider:info.native.header.provider,expected_rows:info.native.rows}}:{})};const rows=await SourceFilePreflight.countChunks(BatchImportReader.chunks(file,readerMeta),c.row_limit,()=>paused);
- const sha256=await RawSourceUpload.hash(file,()=>paused);checkPause();let previous=null;try{previous=JSON.parse(sessionStorage.getItem(key+':raw')||'null');}catch{}
- const receipt=resume?selected?.metadata?._source_file:null;if(resume&&!receipt)throw Error('RAW_SOURCE_REQUIRED');if(receipt&&receipt.sha256!==sha256)throw Error('IMPORT_METADATA_MISMATCH');
- const request_key=receipt?.request_key||(previous?.sha256===sha256?previous.request_key:null)||Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');try{sessionStorage.setItem(key+':raw',JSON.stringify({sha256,request_key}));}catch{}
- lockPause();const result=await RawSourceUpload.send(api,{csrf:c.csrf,project_id:c.project,service,metadata:meta,request_key,format:file.name.toLowerCase().endsWith('.csv')?'csv':'json',lang:c.lang,sha256},file,{kind:'batch',id:resume?selected.id:null,rows});show(result.result);if(result.result.state==='COMPLETED'){try{sessionStorage.removeItem(key+':raw');}catch{}by('import-progress').textContent=words[1]+` · ${words[0]}: ${result.result.rows}`;}
+ const sha256=await RawSourceUpload.hash(file,()=>paused);checkPause();
+ const format=file.name.toLowerCase().endsWith('.csv')?'csv':'json';
+ const receipt=resume?selected?.metadata?._source_file:null;
+ if(resume&&!receipt)throw Error('RAW_SOURCE_REQUIRED');
+ if(receipt&&(receipt.sha256!==sha256||receipt.format!==format||receipt.bytes!==file.size||
+    selected.service!==service||selected.metadata.start!==meta.start||selected.metadata.end!==meta.end||
+    selected.metadata.currency!==meta.currency))throw Error('IMPORT_METADATA_MISMATCH');
+ // Preserve an unresolved request from the previous single-key client.
+ let previous=null;
+ try{previous=JSON.parse(sessionStorage.getItem(key+':raw')||'null');}
+ catch{if(!receipt)throw Error('PENDING_STATE_UNAVAILABLE');}
+ const legacy=previous?.sha256===sha256?previous.request_key:null;
+ const request_key=receipt?.request_key||legacy||await rawAttempts().keyFor(
+  JSON.stringify([service,format,c.lang,sha256,meta]));
+ if(typeof request_key!=='string'||!/^[0-9a-f]{32}$/.test(request_key))throw Error('PENDING_STATE_INVALID');
+ lockPause();
+ const result=await RawSourceUpload.send(api,{csrf:c.csrf,project_id:c.project,service,metadata:meta,
+  request_key,format,lang:c.lang,sha256},file,{kind:'batch',id:resume?selected.id:null,rows});
+ show(result.result);
+ if(result.result.state==='COMPLETED'){
+  if(legacy===request_key){try{sessionStorage.removeItem(key+':raw');}catch{}}
+  else rawAttempts().complete(request_key);
+  by('import-progress').textContent=words[1]+` · ${words[0]}: ${result.result.rows}`;
+ }
 }
 async function upload(resume){if(busy)return;resetError();interacted=true;busy=true;paused=false;pausable=true;controls();by('import-progress').textContent=words[7];try{const file=by('import-file').files[0];if(file?.size===0)throw Error('FILE_EMPTY');SourceFilePreflight.validate(file,c.source_file_bytes);if(!resume)metadata();if(c.raw_source){await rawUpload(file,resume);return;}if(resume){if(!selected)throw Error('IMPORT_NOT_FOUND');const response=await fetch(api+'?'+new URLSearchParams({project_id:c.project,id:selected.id,lang:c.lang}),{credentials:'same-origin'});const s=await response.json();if(!response.ok)throw serverError(s);show(s);if(s.state!=='OPEN')throw Error(s.state==='EXPIRED'?'IMPORT_EXPIRED':'IMPORT_NOT_OPEN');}else{const info=await BatchImportReader.nativeInfo(file),meta=metadata();if(info)meta.native=info.native;await SourceFilePreflight.countChunks(BatchImportReader.chunks(file,{...meta,...(info?{_native:{provider:info.native.header.provider,expected_rows:info.native.rows}}:{})}),c.row_limit,()=>paused);checkPause();const requestKey=crypto.getRandomValues(new Uint8Array(16));show(await request('create',{service:by('import-service').value,metadata:meta,request_key:Array.from(requestKey,x=>x.toString(16).padStart(2,'0')).join(''),lang:c.lang}));}
  checkPause();if(resume)await SourceFilePreflight.countChunks(BatchImportReader.chunks(file,selected.metadata),c.row_limit,()=>paused);
