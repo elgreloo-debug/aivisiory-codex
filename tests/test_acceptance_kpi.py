@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.acceptance_kpi import ROOT, REVIEWS, report, source_impact
+from scripts.acceptance_kpi import ROOT, REVIEWS, report, source_impact, sources_impact
 
 
 class AcceptanceKPI(unittest.TestCase):
@@ -98,3 +98,30 @@ class AcceptanceKPI(unittest.TestCase):
         self.assertEqual(source_impact(self.root, 'source')['unexpected_records'], ['service/not_in_catalog'])
         with self.assertRaises(ValueError):
             source_impact(self.root, '../source')
+
+    def test_sources_impact_deduplicates_objects_and_claims(self):
+        path, data = self.record('factor/A01')
+        (self.root / 'another').write_text('new')
+        data['sources'] = {'source': 'b'*64, 'another': 'c'*64}
+        path.write_text(json.dumps(data))
+        self.record('service/page_seo')
+        result = sources_impact(self.root, ['source', 'another'])
+        self.assertEqual(result['counts']['factor']['stale_bindings'], 2)
+        self.assertEqual(result['counts']['factor']['stale_objects'], 1)
+        self.assertEqual(result['counts']['factor']['historical_gate_claims'], 4)
+        self.assertEqual(result['affected_records']['factor/A01']['sources'], ['another', 'source'])
+        self.assertEqual(result['counts']['service']['stale_objects'], 0)
+        self.assertEqual(len(result['blocked_records']), 382)
+        self.assertTrue(result['requires_review'])
+
+    def test_sources_impact_rejects_bad_inputs_and_keeps_blockers(self):
+        path, data = self.record('factor/A01')
+        (self.root / 'another').write_text('new')
+        data['sources']['another'] = 'bad'
+        path.write_text(json.dumps(data))
+        result = sources_impact(self.root, ['source', 'another'])
+        self.assertIn('factor/A01', result['blocked_records'])
+        self.assertEqual(result['counts']['factor']['stale_objects'], 0)
+        for paths in ([], ['source', 'source'], ['source', '../another'], ['missing']):
+            with self.assertRaises(ValueError):
+                sources_impact(self.root, paths)

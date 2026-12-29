@@ -152,11 +152,63 @@ def report(root):
     return result
 
 
+def sources_impact(root, references):
+    """Aggregate selected sources without double-counting historical claims.
+
+    A matching selected hash is NOT acceptance. Missing/invalid records and
+    unexpected files remain blockers. Other source and evidence hashes, tests,
+    reviewer quality and CI still require the normal acceptance procedure.
+    """
+    references = list(references)
+    if not references or len(set(references)) != len(references):
+        raise ValueError('provide distinct source paths')
+    results = [source_impact(root, reference) for reference in sorted(references)]
+    affected = {}
+    counts = {kind: dict(stale_objects=0, stale_bindings=0,
+                        historical_gate_claims=0, blocked_objects=0)
+              for kind in ('service', 'factor')}
+    blocked = set()
+    for result in results:
+        for key, row in result['records'].items():
+            status = row['status']
+            if status in ('missing', 'invalid'):
+                blocked.add(key)
+            if status != 'stale':
+                continue
+            item = affected.setdefault(key, {'sources': [], 'historical_gate_claims':
+                                             row['historical_gate_claims']})
+            item['sources'].append(result['source'])
+    for key, item in affected.items():
+        bucket = counts[key.split('/')[0]]
+        bucket['stale_objects'] += 1
+        bucket['stale_bindings'] += len(item['sources'])
+        bucket['historical_gate_claims'] += item['historical_gate_claims']
+    for key in blocked:
+        counts[key.split('/')[0]]['blocked_objects'] += 1
+    return {'scope': 'SELECTED_SOURCE_HASHES_ONLY_NOT_ACCEPTANCE',
+            'expected_records': results[0]['expected_records'],
+            'source_count': len(results), 'counts': counts,
+            'sources': {r['source']: {'actual_sha256': r['actual_sha256'],
+                                      'counts': r['counts']} for r in results},
+            'affected_records': affected, 'blocked_records': sorted(blocked),
+            'unexpected_records': sorted({p for r in results for p in r['unexpected_records']}),
+            'requires_review': any(r['requires_review'] for r in results)}
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--source-impact', metavar='REPO_PATH',
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--source-impact', metavar='REPO_PATH',
                         help='Diagnostic only: compare one source hash across all review records')
+    mode.add_argument('--sources-impact', nargs='+', metavar='REPO_PATH',
+                      help='Diagnostic only: count distinct impacted objects across selected sources')
     args = parser.parse_args()
-    summary = source_impact(ROOT, args.source_impact) if args.source_impact else report(ROOT)
+    if args.sources_impact:
+        summary = sources_impact(ROOT, args.sources_impact)
+    elif args.source_impact:
+        summary = source_impact(ROOT, args.source_impact)
+    else:
+        summary = report(ROOT)
     print(json.dumps(summary, indent=2, ensure_ascii=False))
-    raise SystemExit(int(summary['requires_review'] if args.source_impact else bool(summary['errors'])))
+    raise SystemExit(int(summary['requires_review'] if (args.source_impact or args.sources_impact)
+                         else bool(summary['errors'])))

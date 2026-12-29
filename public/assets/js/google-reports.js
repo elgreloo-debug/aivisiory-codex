@@ -461,6 +461,26 @@
    dimensionFilterGroups:[{filters:[{dimension:'page',...filter}]}]
   }];
  }
+ // Generative AI contract: intentionally separate from the standard GSC report.
+ function generativeRequest(body) {
+  const first='2026-05-18';
+  const startDate=body.startDate<first?first:body.startDate;
+  if(startDate>body.endDate) return null;
+  return {startDate,endDate:body.endDate,type:'web',scope:'generativeAi',
+   dimensionFilterGroups:body.dimensionFilterGroups};
+ }
+ function generativeMetrics(data) {
+  if(!data||typeof data!=='object'||Array.isArray(data)||'error' in data) throw Error('Invalid AI report');
+  const rows=data.rows===undefined?[]:data.rows;
+  if(!Array.isArray(rows)||rows.length>1) throw Error('Invalid AI report rows');
+  if(!rows.length) return null;
+  const row=rows[0];
+  if(!row||!Number.isSafeInteger(row.clicks)||row.clicks<0||!Number.isSafeInteger(row.impressions)||row.impressions<0||
+     typeof row.ctr!=='number'||!Number.isFinite(row.ctr)||row.ctr<0||row.ctr>1||
+     (row.keys!==undefined&&(!Array.isArray(row.keys)||row.keys.length))) throw Error('Invalid AI metrics');
+  return [row.clicks,row.impressions,row.ctr*100];
+ }
+ // End generative AI contract.
  const panel=el('google-pages');
  const pagesTitle=add(panel,'h2',tr('Pages for analysis','Страницы для анализа','Сторінки для аналізу')+' · '+cfg.host);
  const info=add(panel,'p');
@@ -1395,6 +1415,36 @@
    status.textContent=loading;
    try {
     const [path,body]=query(ga,key,days);
+    if(!ga) {
+     const ai=add(output,'section','','v-guide');
+     add(ai,'h3',tr('Google Search generative AI','Генеративный ИИ в Поиске Google','Генеративний ШІ в Пошуку Google'));
+     add(ai,'p',tr('Separate Google AI metrics only. Included in ordinary Search totals; do not add them. Not a measure of ChatGPT or other AI citations.',
+      'Отдельные показатели ИИ Google. Они входят в общие итоги Поиска: не суммируйте. Это не измерение цитат ChatGPT и других ИИ.',
+      'Окремі показники ШІ Google. Вони входять до загальних підсумків Пошуку: не додавайте їх. Це не вимірювання цитат ChatGPT та інших ШІ.'));
+     const aiBody=generativeRequest(body);
+     const aiStatus=add(ai,'div'); aiStatus.setAttribute('role','status');
+     const aiResult=add(ai,'div');
+     const current=()=>version===sequence&&!!token&&!!key&&!chooser.disabled&&ai.isConnected;
+     const run=button(ai,tr('Load AI metrics','Загрузить показатели ИИ','Завантажити показники ШІ'),async()=>{
+      if(!current()||!aiBody) return;
+      run.disabled=true; aiResult.replaceChildren();aiStatus.textContent=loading;
+      try {
+       await check(targetId);
+       if(!current()) return;
+       const data=await api(path,aiBody);
+       if(!current()) return;
+       await check(targetId);
+       if(!current()) return;
+       const values=generativeMetrics(data);
+       aiStatus.textContent=aiBody.startDate+' — '+aiBody.endDate+' PT · '+(values?tr('Report received','Отчёт получен','Звіт отримано'):tr('No AI data returned','Нет данных ИИ','Немає даних ШІ'));
+       if(!values) return;
+       const dl=add(aiResult,'dl');
+       gscLabels.slice(0,3).forEach((label,i)=>{const box=add(dl,'div');add(box,'dt',label);add(box,'dd',metricFormat.format(values[i]));});
+      } catch(e) {if(current()) aiStatus.textContent=failure(e);}
+      finally {if(current()) run.disabled=false;}
+     });
+     if(!aiBody){run.disabled=true;aiStatus.textContent=tr('Data starts May 18, 2026.','Данные доступны с 18 мая 2026 года.','Дані доступні з 18 травня 2026 року.');}
+    }
     await check(targetId);
     if(version!==sequence) return;
     const result=await api(path,body);
