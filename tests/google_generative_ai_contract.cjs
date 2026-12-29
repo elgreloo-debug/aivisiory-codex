@@ -25,9 +25,12 @@ assert.equal(generativeMetrics({rows:[]}),null);
 for(const bad of [null,[],{error:{}},{rows:null},{rows:[{},{}]},{rows:[null]},
  {rows:[{clicks:-1,impressions:10,ctr:0}]},{rows:[{clicks:1,impressions:1.5,ctr:0.5}]},
  {rows:[{clicks:'1',impressions:100,ctr:0.01}]},{rows:[{clicks:1,impressions:100,ctr:1.1}]},
- {rows:[{clicks:1,impressions:100,ctr:NaN}]},{rows:[{clicks:1,impressions:100,ctr:0.01,keys:['https://other.example/']}]}]) {
+ {rows:[{clicks:1,impressions:100,ctr:NaN}]},{rows:[{clicks:1,impressions:100,ctr:0.01,keys:['https://other.example/']}]},
+ {rows:[{clicks:10,impressions:100,ctr:0.95}]},{rows:[{clicks:1,impressions:0,ctr:0}]},
+ {rows:[{clicks:0,impressions:0,ctr:0.1}]},{rows:[{clicks:101,impressions:100,ctr:1}]}]) {
  assert.throws(()=>generativeMetrics(bad));
 }
 // A standard report's position is never added to the AI metric result.
 assert.deepEqual(plain(generativeMetrics({rows:[{clicks:1,impressions:100,ctr:0.01,position:9}]})),[1,100,1]);
-console.log('Google generative AI contract: PASS (offline, 22 assertions)');
+assert.deepEqual(plain(generativeMetrics({rows:[{clicks:1,impressions:3,ctr:0.3333}]})),[1,3,33.33]);
+console.log('Google generative AI contract: PASS (offline, 27 assertions)');

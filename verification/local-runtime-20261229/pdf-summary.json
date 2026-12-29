@@ -1,0 +1,28 @@
+{
+  "scope": "LOCAL_SYNTHETIC_PDF_ONLY_NOT_ACCEPTANCE",
+  "base_sha": "4a4fa0af1dc9f40a7a53975a73d0101a670795ff",
+  "generated_files": 161,
+  "rendered_pages_72_and_144_dpi": 804,
+  "word_regions_with_ink": 184878,
+  "pdfua_a01": {
+    "tool": "veraPDF 1.30.4",
+    "status": "FAILED",
+    "passed_rules": 105,
+    "failed_rules": 1,
+    "passed_checks": 847,
+    "failed_checks": 1,
+    "failed_clause": "ISO 14289-1:2014 5 test 1"
+  },
+  "log_sha256": {
+    "pdf-catalog-visible.log": "8d7235441d901af04cb9b47fae8f48ee46f73386f6d3e8401072c09619cba09a",
+    "pdf-extra-visible.log": "6f43896600ace020b148a7c92c48e38c3a688ff93946e66838562ec0dd10b12f",
+    "pdf-extra-generation.log": "c4fee1554692414b2f3d4f93c6cf0c3ba024b69f25fe7c59e334024ef5ebb2f0",
+    "pdf-extra-technical.log": "81bdd4ee02c25f6fa3afa27d334cd116655e3eabcfe7b637694ac9bae5964134",
+    "pdf-extra-packet.log": "3fb3faecc759bb99aebb9d26b5bf841db2242bec2078805ac8515e5cdc44361e",
+    "verapdf-a01.xml": "2a84ee74fd262427236a13f74da5c437e910cade25f9050860462b70a31725ec",
+    "pdf-catalog-technical.log": "d8afd1d8f30cbe6de6e5a7257f631c7ee86491200133af0e76caa376215b1ca7",
+    "pdf-catalog-packet.log": "9fd4d283fc7452af344e2a5f51eeab8f1fc20f65f6e75b7bf895f8102b1f0cdb"
+  },
+  "technical_values_status": "PASS",
+  "review_packet_status": "PASS"
+}

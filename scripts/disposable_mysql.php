@@ -16,11 +16,23 @@ function stopLocal($process): void {
     proc_close($process);
 }
 
+function checkDisposableMysqlSocket(string $dir): void {
+    // Fail before allocating a database if the executor cannot listen on a
+    // private UNIX socket. Never fall back to another host or production DB.
+    $probe = "$dir/sock.probe";
+    if (file_exists($probe) || is_link($probe)) throw new RuntimeException('MySQL socket probe already exists');
+    $listener = @stream_socket_server("unix://$probe", $errno, $error);
+    if (!$listener) throw new RuntimeException("Local UNIX socket unavailable ($errno): $error; use an isolated environment with UNIX socket support");
+    fclose($listener);
+    if (!unlink($probe)) throw new RuntimeException('Cannot clean up MySQL socket probe');
+}
+
 function disposableMysql(string $dir, &$server): void {
     if (!extension_loaded('pdo_mysql')) throw new RuntimeException('pdo_mysql required');
     if (disk_free_space($dir) < 3 * 1024 ** 3) throw new RuntimeException('Need 3 GiB free');
     $socket = "$dir/mysql.sock";
     if (strlen($socket) > 100 || str_contains($socket,';')) throw new RuntimeException('Choose a shorter TMPDIR without semicolons');
+    checkDisposableMysqlSocket($dir);
     $base = realpath(getenv('LOCAL_MYSQL_BASE') ?: '/usr');
     if (!$base) throw new RuntimeException('Set LOCAL_MYSQL_BASE to a MySQL installation');
     $exe = getenv('LOCAL_MYSQLD') ?: "$base/sbin/mysqld";
@@ -28,7 +40,13 @@ function disposableMysql(string $dir, &$server): void {
         '--skip-networking','--mysqlx=OFF','--secure-file-priv=NULL','--skip-log-bin',
         "--socket=$socket","--pid-file=$dir/mysql.pid","--log-error=$dir/mysql.log",
         '--innodb-buffer-pool-size=128M'];
-    if (is_dir("$base/share/mysql-8.0/english")) $options[]="--lc-messages-dir=$base/share/mysql-8.0";
+    foreach (['mysql-8.4','mysql-8.0'] as $share) {
+        if (is_dir("$base/share/$share/english")) {
+            $options[]="--lc-messages-dir=$base/share/$share";
+            if (is_dir("$base/share/$share/charsets")) $options[]="--character-sets-dir=$base/share/$share/charsets";
+            break;
+        }
+    }
     launchLocal([...$options,'--initialize-insecure'], "$dir/init.log");
     $server = launchLocal($options, "$dir/init.log", true);
     $dsn = "mysql:unix_socket=$socket";

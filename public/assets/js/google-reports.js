@@ -477,6 +477,7 @@
   const row=rows[0];
   if(!row||!Number.isSafeInteger(row.clicks)||row.clicks<0||!Number.isSafeInteger(row.impressions)||row.impressions<0||
      typeof row.ctr!=='number'||!Number.isFinite(row.ctr)||row.ctr<0||row.ctr>1||
+     row.clicks>row.impressions||Math.abs(row.ctr-(row.impressions?row.clicks/row.impressions:0))>0.00005||
      (row.keys!==undefined&&(!Array.isArray(row.keys)||row.keys.length))) throw Error('Invalid AI metrics');
   return [row.clicks,row.impressions,row.ctr*100];
  }

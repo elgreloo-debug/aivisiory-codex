@@ -1,0 +1,182 @@
+{
+    "scope": "LOCAL_ONLY",
+    "mode": "core",
+    "sha": "4a4fa0af1dc9f40a7a53975a73d0101a670795ff",
+    "candidate": null,
+    "unchanged": true,
+    "php": "8.4.29",
+    "accepted": false,
+    "ci_verified": false,
+    "jobs": {
+        "ga4_session_traffic": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "b27e1d4a8750f86ab1d3cdf06f9238e1077c4c0bb6bb848cbafbcbc6273eaad3"
+        },
+        "ai_visibility_sample": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "2ff012d74dbf843fd69735097a3dde247d6fea45fd8fca813e892e34531dbf10"
+        },
+        "serp_fixture_scope": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "f7ea0db701df8bbc113e633da9ef27efe2ff52df960e28eda7f9859919498061"
+        },
+        "provider_shapes": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "c828e49f008637d47cea1df1577fc6a83ab12646ca87ddb6f7ba58c01668c2df"
+        },
+        "provider_response_normalizer_v155": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "76a38c7abaee30488215b231b66dbbf40f4f5b0afd711b6d8a103d945cfd2ba1"
+        },
+        "offline_pagespeed": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "f0558ae175f87eb95bebfd34ccb26b7f8be68d287e7c6609bd9a3fb0e7267918"
+        },
+        "native_response_guard": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "a09a2022fffae394da031818a50b24f1b1f89f74e2a8f079ae553db4d7825056"
+        },
+        "native_manifest_precision_20261123": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "fe4699c54fd62df2144b97596d00592b43c8cc0aa0c5e9806fd3a3f6f94b6ef8"
+        },
+        "order_snapshot": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "c1834960042f337fd231385d465be4761bd854efde8cd6a9b3e766439c9b48f9"
+        },
+        "funnel_analytics_local": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "dc1e12f72928c67330305ca97f7da17fdbb5e1220534b320e596255a5cd39df3"
+        },
+        "funnel_sample": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "6f8555f265f6801b16f3498697146cacd4e016d254fb63eab09aa0de01a6c527"
+        },
+        "keyword_review": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "0ff3c2dceffe0978a2528964219099c8a734d54b7afe5ae600d3d0dcf17894ba"
+        },
+        "sample_commands": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "77bca7643b283a37c9657a90b64e0f633bc6198f8cbcb8ed99ee0de1310729f2"
+        },
+        "factor_pairs": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "fe6a7dc33a97c5dcdcb5c46bdad3d4c7a2e18a773adc00bcb896f33c9c1f0268"
+        },
+        "acceptance_regression": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "1a8c54756231d44ddde0f7577eaf9ee9ba3aa7e108c77b8ce5cf7df84d7d0488"
+        },
+        "pdf_release_check": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "aa975f801dbd28ff254f84e06fd4ba3faff09b470d7f06e610363c356f7a9b80"
+        },
+        "review_definitions": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "48ef93aa6ea66db5017952a8554605d701d778e5fc6abccf6b467a03cb5bd75e"
+        },
+        "comparison_contract": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "3d096800c165a29a560422a26dd6f907b0f4be9046347e87aff2b68105a3874c"
+        },
+        "schema_value_boundaries": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "57535d58aab4c86b526582aa6fab6c44325223b0781ae70f4f45dc0795d8d04e"
+        },
+        "check_offline_plan": {
+            "status": "FAILED",
+            "exit": 255,
+            "log_sha256": "60d18ce45b4d492a9cb019893b4babeeb97ff55b1376e8520bf7bd83546b65a7"
+        },
+        "recheck_acceptance": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "37af233f5137e0a66654e4092d53749fad625b80fa53eb653cda656623af78f7"
+        },
+        "locale_inventory": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "c9592b0fe4aa4ea5d23df47034270309de6b57a84e77516f11e28a3c04ce6488"
+        },
+        "local_language": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "3db753b42fb0ab47a9fd7cdf1385cbd8b6814d2975892ff0286c6cec427514b8"
+        },
+        "mail": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "a41aaf3f571f46f07dfd75853b005e13225f2064543add17b9fdc4bd10054600"
+        },
+        "eight33": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "f5e755201e0bf2a71b0554a332b61d410ef1c01c84840e2f8b329abd4b0fa376"
+        },
+        "store_exports_local": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "f7e4e542cf6ae888af9b0764f251b7481a2bfdb7b6bd5b24fc92587a4f09bb6b"
+        },
+        "comparison_windows": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "5a23a3c259b910e072b4f27448e34d5abc711b2e2f807ac34771673959732550"
+        },
+        "pilot_window_boundary": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "1e659e7e71e8073e249de8ca2862ce00ceb7550e1979e0df14b1e838e17ebec3"
+        },
+        "backlink_chain": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "0b450b8baddb3106dcfbcb0d981efb55eb65849f7cb8c583426da3fb8182c7e8"
+        },
+        "test_blog": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "2c7c735f233839fd8e46692a23a3b9c68f9d45aa8f57289d097a5c8b2b38b9ca"
+        },
+        "blog_seo_20261112": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "eca80f029327a61278a8d03646bc4ef1995ffae74b003bac2ddeb0bd243764d0"
+        },
+        "blog_workbook": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "321fca90ec7afb2e51d1c7dc92a564ceca82c331c99f923ec106c7ac0886b92b"
+        },
+        "blog_readiness": {
+            "status": "PASS",
+            "exit": 0,
+            "log_sha256": "d7624431069decfcdfc6e1ad8b06004f86cf19d1356183c098222cc5b7d14d02"
+        },
+        "verify_launch_report": {
+            "status": "FAILED",
+            "exit": 1,
+            "log_sha256": "8d47ef1e3feb1e2abb555597611cf0e81e030bb7e84512cf38ff4f462b2e36f7"
+        }
+    }
+}
