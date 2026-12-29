@@ -40,10 +40,12 @@ final class OfflineServiceGateway {
  }
  public function ids():array{return array_keys($this->services);}
  /** Explicit readiness metadata; no claims of external availability or billability. */
+ private const GOOGLE_IMPORTS=['gsc','gsc_queries','ga4'];
  public function readiness():array {
   $result=[];
   foreach($this->ids() as $id){
    if(in_array($id,['monitoring','reports','content_gaps'],true))$state='LOCAL_EVIDENCE_PROCESSOR';
+   elseif(in_array($id,self::GOOGLE_IMPORTS,true))$state='USER_IMPORT_ONLY';
    elseif(in_array($id,LocalOperationalProcessors::SUPPORTED,true))$state='PREPARATION_ONLY';
    elseif(in_array($id,LocalPageAnalyzer::SUPPORTED,true)||in_array($id,LocalDataProcessors::SUPPORTED,true)||in_array($id,LocalAdditionalProcessors::SUPPORTED,true))$state='LOCAL_PROCESSOR';
    elseif(in_array($id,['rank_tracking','competitor_analysis','pagespeed','backlinks'],true))$state='BOUND_FIXTURE_ONLY';
@@ -60,6 +62,22 @@ final class OfflineServiceGateway {
   */
  public function executeVerified(string $id,array $input,?array $fixture=null):array {
   if(!isset($this->services[$id]))throw new \InvalidArgumentException('UNKNOWN_SERVICE');
+  if(in_array($id,self::GOOGLE_IMPORTS,true)&&array_key_exists('rows',$input)){
+   if($fixture!==null)throw new \InvalidArgumentException('LOCAL_SERVICE_REJECTS_FIXTURE');
+   require_once __DIR__.'/../ServiceWorkbench/Analytics.php';
+   $ga=$id==='ga4';
+   $fields=$ga?['start','end','currency','rows']:['start','end','rows'];
+   $columns=$ga?['date','url','channel','sessions','converted_sessions','conversions','revenue_cents','currency']
+               :['date','query','url','device','country','clicks','impressions','position'];
+   if(array_diff(array_keys($input),$fields))throw new \InvalidArgumentException('UNEXPECTED_IMPORT_FIELD');
+   foreach(\AIVisiory\ServiceWorkbench\Input::rows($input['rows'],1000,true) as $row){
+    if(array_diff(array_keys($row),$columns))throw new \InvalidArgumentException('UNEXPECTED_IMPORT_COLUMN');
+   }
+   $result=$ga?\AIVisiory\ServiceWorkbench\Analytics::ga4($input):\AIVisiory\ServiceWorkbench\Analytics::gsc($input);
+   if(!$result['rows'])$result['metrics']=array_fill_keys(array_keys($result['metrics']),null);
+   return OfflineResultMetadata::attach($result+['service'=>$id,'source'=>'USER_SUPPLIED_DATA',
+    'status'=>$result['rows']?'LOCAL_ANALYSIS_NOT_LIVE':'NEEDS_DATA','observed_at'=>null],'USER_IMPORT_ONLY');
+  }
   if(in_array($id,['monitoring','reports','content_gaps'],true)){
    if($fixture!==null)throw new \InvalidArgumentException('LOCAL_SERVICE_REJECTS_FIXTURE');
    foreach($this->services[$id]['inputs'] as $field){
