@@ -53,3 +53,22 @@ foreach(['ru','uk','en'] as $lang){
     }
 }
 echo "PASS 35 tools x 3 locales, 420 unsupported fixes withheld, 105 mixed batch adjustments, forecast and competitor boundaries\n";
+$catalog=AIVisiory\ServiceWorkbench\Catalog::all();
+$modes=0;
+foreach($catalog as $mode=>$definition){
+    if(!isset($definition['parent_id']))continue;
+    ++$modes;
+    $parent=$definition['parent_id'];
+    $latest=array_replace($rows[$parent],['id'=>501,'fix'=>json_encode(['priority'=>'P1','recommended_fix'=>'New mode'])]);
+    $older=array_replace($rows[$parent],['id'=>405,'fix'=>json_encode(['priority'=>'P0','recommended_fix'=>'Old mode'])]);
+    foreach(['en','ru','ua'] as $lang){
+        foreach([[$mode=>$latest],[$parent=>$older,$mode=>$latest],[$mode=>$older,$parent=>$latest]] as $sample){
+            $view=ServiceDigest::render($sample,7,$lang);
+            verifyInternal(str_contains($view,'1 / 35')&&substr_count($view,'focus_service=')===34);
+            verifyInternal(str_contains($view,'service_report_id=501#service-content')&&!str_contains($view,'service_report_id=405'));
+            verifyInternal(str_contains($view,'New mode')&&!str_contains($view,'Old mode'));
+        }
+    }
+}
+verifyInternal($modes===4);
+echo "PASS 4 child modes, 3 locales, 36 latest-report and count scenarios\n";

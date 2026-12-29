@@ -23,7 +23,7 @@ final class ServiceDigest
         // Resolve a fixed number of single-row index ranges before joining the JSON payloads.
         // A correlated JSON_TABLE plan can scan all historical rows on MySQL 8.
         $parts=$args=[];
-        foreach(array_keys(self::tools()) as $tool){
+        foreach(array_keys(Catalog::all()) as $tool){
             $parts[]='(SELECT id FROM service_runs FORCE INDEX (idx_service_owner_latest)
                 WHERE tenant_id=? AND project_id=? AND user_id=? AND service_id=? ORDER BY id DESC LIMIT 1)';
             array_push($args,$tenant,$project,$user,$tool);
@@ -100,11 +100,23 @@ final class ServiceDigest
         $i=match($lang){'ru'=>0,'uk','ua'=>1,default=>2};
         $t=static fn(...$labels)=>$labels[$i];
         $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+        // Keep one card per parent, but link to the latest report in its family.
+        // Child modes retain their own identifiers for guidance and saved-report lookup.
         $catalog=self::tools();
+        $all=Catalog::all();
+        $selected=[];
+        foreach($rows as $mode=>$candidate){
+            $parent=$all[$mode]['parent_id']??$mode;
+            if(!isset($catalog[$parent]))continue;
+            if(!isset($selected[$parent])||(int)$candidate['id']>(int)$rows[$selected[$parent]]['id'])
+                $selected[$parent]=$mode;
+        }
         $links=[];$next=null;$incomplete=null;$count=0;
         foreach($catalog as $tool=>$definition){
             $title=$e(Catalog::title($tool,$lang,$catalog));
-            $row=$rows[$tool]??null;
+            $mode=$selected[$tool]??$tool;
+            $row=$rows[$mode]??null;
+            if($mode!==$tool)$title.=' · '.$e(Catalog::title($mode,$lang,$all));
             $href=Text::link($project,$lang);
             $label=$t('Начать','Розпочати','Start');
             $order=6;
@@ -127,7 +139,7 @@ final class ServiceDigest
                     $order=(int)$label[1];
                     $rank=[$order,-(int)$row['id']];
                     if(!$next||$rank<$next['rank']){
-                        $guide=ServiceJourney::guide(['service'=>$tool,'status'=>'PARTIAL','recommendations'=>[$fix]],$lang);
+                        $guide=ServiceJourney::guide(['service'=>$mode,'status'=>'PARTIAL','recommendations'=>[$fix]],$lang);
                         $plan='/aivisiory/seo-action-workspace?'.http_build_query([
                             'project_id'=>$project,'lang'=>$lang,'plan'=>1,'from_report'=>(int)$row['id']
                         ]).'#service-step';
