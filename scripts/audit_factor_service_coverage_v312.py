@@ -7,7 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / 'verification/v307/implementation_backlog.json'
 SOURCE = ROOT / 'src/Seo/FactorEvidence.php'
-OUT = ROOT / 'verification/v312'
+BASELINE = ROOT / 'verification/v312/factor_service_coverage.json'
+OUT = ROOT / 'audit/current'
 
 def build(backlog, php):
     factors = backlog['factors']
