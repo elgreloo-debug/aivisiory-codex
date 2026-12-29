@@ -50,3 +50,57 @@ for(const [service,make] of [['gsc',gsc],['ga4',ga4]]){
  test(service+' rejects inconsistent row count',()=>{const d=make();d.response.rowCount=0;reject(d,service);});
  test(service+' rejects duplicate dimensions',()=>{const d=make();d.response.rows.push(structuredClone(d.response.rows[0]));reject(d,service);});
 }
+const envelopes=[
+ ['error response',d=>d.response.error={code:403}],
+ ['null metadata',d=>d.response.metadata=null],
+ ['false threshold string',d=>d.response.metadata.subjectToThresholding='false'],
+ ['malformed grouping',d=>d.response.metadata.dataLossFromOtherRow=1],
+ ['malformed sample',d=>d.response.metadata.samplingMetadatas={n:5}],
+ ['conflicting zones',d=>{d.request_context.timezone='UTC';d.response.metadata.timeZone='Europe/Kyiv';}],
+ ['invalid completeness',d=>d.request_context.complete='true'],
+ ['invalid sampled',d=>d.request_context.sampled=0],
+ ['invalid filters',d=>d.request_context.filters='organic'],
+ ['negative offset',(d,ga)=>d.request_context[ga?'offset':'startRow']=-1],
+ ['empty limit',(d,ga)=>d.request_context[ga?'limit':'rowLimit']='0'],
+ ['valid partial report',(d,ga)=>{d.response.rowCount='14';d.request_context[ga?'offset':'startRow']='1';},true],
+ ['valid metadata',d=>Object.assign(d.response.metadata,{subjectToThresholding:false,samplingMetadatas:[]}),true]
+];
+const batch=[];
+for(const [service,make] of [['gsc',gsc],['ga4',ga4]]){
+ for(const [label,mutate,ok=false] of envelopes){
+  const data=make();data.response.metadata??={};mutate(data,service==='ga4');
+  batch.push([service,data,ok]);
+  test(service+' envelope '+label,()=>ok?assert.equal(normalize(service,data).rows.length,1):reject(data,service));
+ }
+}
+if(process.argv.includes('--php'))test('PHP NativeImport independently verifies all envelope decisions',()=>{
+ const source=String.raw`
+ require 'src/ServiceWorkbench/NativeImport.php';
+ $out=[];
+ foreach(json_decode(stream_get_contents(STDIN),true,64,JSON_THROW_ON_ERROR) as [$service,$data]){
+  try{$result=AIVisiory\ServiceWorkbench\NativeImport::normalize($service,$data);$out[]=count($result['rows'])===1;}
+  catch(InvalidArgumentException $e){$out[]=false;}
+ }
+ echo json_encode($out,JSON_THROW_ON_ERROR);`;
+ const result=require('node:child_process').execFileSync('php',['-r',source],{input:JSON.stringify(batch),encoding:'utf8'});
+ assert.deepEqual(JSON.parse(result),batch.map(([, ,ok])=>ok));
+});
+test('invalid pasted Google JSON clears stale rows and blocks submission without rewriting the draft',async()=>{
+ const valid=ga4(),bad=ga4('USD','12.30',{conversions:'7'});
+ const raw={value:JSON.stringify(valid)},row={value:'',dataset:{profileField:'rows'}},fields={
+  'service-data':raw,'service-html':{dataset:{}},'service-select':{value:'ga4'},
+  'service-data-file':{checkValidity:()=>true},
+  'service-message':{getAttribute:()=>''},'service-profile-fields':{querySelectorAll:()=>[row]}
+ };
+ let error;const scope={by:id=>fields[id],normalizeProviderJson:normalize,checkHistoryJson(){},
+  syncContentFields(){},syncSourceBuilder(){},clearFieldError(){},busy:false,fileLoading:false,fail:e=>error=e};
+ const sync=vm.runInNewContext(piece('profileValue','sourceScopeBuilder')+'\nsyncProfileFields',scope);
+ sync();assert.equal(JSON.parse(row.value)[0].sessions,5);assert.equal(row.disabled,true);
+ raw.value=JSON.stringify(bad);sync();
+ assert.equal(row.value,'');assert.equal(raw.value,JSON.stringify(bad));
+ const start=js.indexOf("by('service-form').addEventListener('submit',"),end=js.indexOf("const service=by('service-select').value;if(service==='search_intent'",start);
+ assert.ok(start>=0&&end>start);
+ const submit=vm.runInNewContext('('+js.slice(js.indexOf('async event=>',start),end)+'})',scope);
+ await submit({preventDefault(){}});assert.equal(error,'JSON_PROVIDER_CONTEXT');
+ raw.value='';sync();assert.equal(row.disabled,false);
+});
