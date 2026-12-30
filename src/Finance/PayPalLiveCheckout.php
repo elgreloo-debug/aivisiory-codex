@@ -35,12 +35,7 @@ final class PayPalLiveCheckout
         $catalog=json_decode(file_get_contents(__DIR__.'/../../config/services.json'),true,64,JSON_THROW_ON_ERROR);
         $ids=array_column($catalog,'id');
         if(count(array_unique($ids))!==35||count($ids)!==35)throw new \DomainException('INVALID_SERVICE_CATALOG');
-        $blocks=[];
-        foreach($ids as $id){
-            try{FixedJobQuoteRegistry::commercial($id,$path);}
-            catch(\DomainException $e){$blocks[$id]=$e->getMessage();}
-        }
-        return $blocks;
+        return FixedJobQuoteRegistry::commercialBlocks($ids,$path);
     }
 
     public static function enabled(\PDO $db):bool

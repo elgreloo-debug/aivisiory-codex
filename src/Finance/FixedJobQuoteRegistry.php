@@ -12,12 +12,31 @@ final class FixedJobQuoteRegistry {
  }
  private static function read(string $serviceId,string $configPath,?int $ceiling):array {
   if(!preg_match('/^[a-z][a-z0-9_]*$/D',$serviceId))throw new \DomainException('INVALID_SERVICE');
+  return self::validate($serviceId,self::snapshot($configPath)[$serviceId]??null,$ceiling);
+ }
+ private static function snapshot(string $configPath):array {
   if(!is_file($configPath)||!is_readable($configPath))throw new \DomainException('VERIFIED_PRICING_NOT_CONFIGURED');
-  $raw=file_get_contents($configPath);
+  $raw=file_get_contents($configPath,false,null,0,65537);
   if(!is_string($raw)||strlen($raw)>65536)throw new \DomainException('INVALID_PRICING_CONFIG');
   try{$config=json_decode($raw,true,16,JSON_THROW_ON_ERROR);}catch(\JsonException $e){throw new \DomainException('INVALID_PRICING_CONFIG',0,$e);}
   if(!is_array($config)||!is_array($config['services']??null))throw new \DomainException('INVALID_PRICING_CONFIG');
-  $item=$config['services'][$serviceId]??null;
+  return $config['services'];
+ }
+ public static function commercialBlocks(array $ids,string $path):array {
+  try{$prices=self::snapshot($path);}
+  catch(\DomainException $e){return array_fill_keys($ids,$e->getMessage());}
+  $blocks=[];
+  foreach($ids as $id){
+   try{self::checkCommercialItem($id,$prices[$id]??null);}
+   catch(\DomainException $e){$blocks[$id]=$e->getMessage();}
+  }
+  return $blocks;
+ }
+ public static function checkCommercialItem(string $id,mixed $item):void {
+  if(!preg_match('/^[a-z][a-z0-9_]*$/D',$id))throw new \DomainException('INVALID_SERVICE');
+  self::validate($id,$item,0);
+ }
+ private static function validate(string $serviceId,mixed $item,?int $ceiling):array {
   if(!is_array($item)||($item['verified']??null)!==true||($item['billing_model']??null)!=='FIXED_PRICE'||($item['currency']??null)!=='USD'||!is_int($item['client_price_cents']??null)||$item['client_price_cents']<1||$item['client_price_cents']>100000000)throw new \DomainException('FIXED_PRICE_NOT_VERIFIED');
   if($ceiling!==null){
    $cost=$item['max_variable_cost_micro_usd']??null;

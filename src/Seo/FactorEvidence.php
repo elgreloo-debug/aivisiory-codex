@@ -299,6 +299,14 @@ final class FactorEvidence {
    }
    $add($id,$review?'NEEDS_REVIEW':'OBSERVED',$proof,$scope);
   }
+  $placement=self::obj($extra,'E14');
+  $inside=self::number($placement,'internal_count');
+  $body=self::number($placement,'in_body_paragraphs');
+  $invalid=self::number($placement,'unresolved_hrefs');
+  if($inside>0&&$body!==null&&$body<=$inside&&$invalid!==null){
+   $add('E14','OBSERVED',['internal_count'=>$inside,'in_body_paragraphs'=>$body,'unresolved_hrefs'=>$invalid,
+    'measurement_version'=>'page-elements-20261218'],'Same-origin links in supplied markup only. Relevance and rendered visibility were not verified.');
+  }
   $items['D18']=ModifiedDateEvidence::fromSignals($signals);
   return ['version'=>self::VERSION,'source'=>'HTML_ONLY','coverage'=>['evidenced'=>count($items),'canonical_total'=>349,'certified'=>0],'factors'=>$items];
  }

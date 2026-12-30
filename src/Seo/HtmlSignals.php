@@ -13,19 +13,21 @@ require_once __DIR__.'/TrustProvenanceEvidence.php';
 require_once __DIR__.'/AnswerStructureEvidence.php';
 require_once __DIR__.'/BrandConsistencyEvidence.php';
 require_once __DIR__.'/CaptureSignals.php';
+require_once __DIR__.'/ContextualLinks.php';
 final class HtmlSignals {
  // Run last on the private DOM. No extra parse, copy or network requests.
  private static function pageExtras(\DOMXPath $xp,string $base):array {
   $remove=static function(string $query)use($xp):void{
    foreach(iterator_to_array($xp->query($query)) as $node)$node->parentNode?->removeChild($node);
   };
+  $url=$base;
   $remove('//noscript');
   $ref=trim($xp->evaluate('string(//base[@href]/@href)'));
   if($ref!=='')try{$base=\AIVisiory\Crawl\UrlReference::resolve($base,$ref);}
   catch(\InvalidArgumentException){return [];}
   $fonts=CaptureSignals::fonts($xp,$base);
   $remove('//script|//style|//*[@hidden or @aria-hidden="true" or @inert]');
-  return ['C15'=>$fonts[1],'D12'=>CaptureSignals::citations($xp,$base)[1],
+  return ['E14'=>ContextualLinks::inspect($xp,$url,$base),'C15'=>$fonts[1],'D12'=>CaptureSignals::citations($xp,$base)[1],
           'H11'=>CaptureSignals::navigation($xp,$base)[1]];
  }
  public static function inspect(string $html,string $url,?string $verifiedBrand=null,?string $effectiveUrl=null,bool $inspectModificationDates=false,bool $allowUnavailableDates=false):array {

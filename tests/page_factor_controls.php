@@ -174,16 +174,24 @@ foreach($extraRules as $code=>[$field]){
  }
  if(count(array_unique($advice))!==3)throw new RuntimeException('Untranslated advice '.$code);
 }
+$article=pairReport('<article><p><a href="/a">Guide</a></p></article>','https://example.org/docs/page');
+controls($article,$y,['E14'=>['in_body_paragraphs',1,0,O,O]]);
 require_once __DIR__.'/../src/ServiceWorkbench/Executor.php';
+$placementAdvice=[];
 foreach(['en','uk','ru'] as $locale){
  $input=['html'=>'<html><head><title>Guide</title>'.$font.$font.'</head><body><nav><a href="/a">More</a></nav><cite>Text</cite></body></html>'];
  $work=AIVisiory\ServiceWorkbench\Executor::run('page_seo',$input,1,$locale,['url'=>'https://example.org/docs/page']);
+ $placed=array_values(array_filter($work['checks'],static fn($row)=>$row['code']==='E14'));
+ if(count($placed)!==1||$placed[0]['status']!==O||$placed[0]['evidence']['in_body_paragraphs']!==0)
+  throw new RuntimeException('Invalid placement observation');
+ $placementAdvice[]=AIVisiory\Seo\FactorPresentation::check($placed[0],$locale)['recommendation'];
  foreach(array_keys($extraRules) as $code){
   $matches=array_values(array_filter($work['checks'],static fn($row)=>$row['code']===$code));
   if(count($matches)!==1||$matches[0]['status']!==R||$work['detail']['html_factor_observations'][$code]['evidence']!==$matches[0]['evidence'])
    throw new RuntimeException('Workbench mismatch '.$code);
  }
 }
+if(count(array_unique($placementAdvice))!==3)throw new RuntimeException('Missing E14 translation');
 $ghost='<meta name="robots" content="noindex"><img src="/ghost.jpg"><a href="/ghost">Test</a>';
 foreach([true,false] as $inert){
  $markup='<html><head><title>Example</title></head><body><h1>Title</h1>'.

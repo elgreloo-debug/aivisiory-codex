@@ -10,6 +10,7 @@ require_once __DIR__.'/../Audit/SchemaAudit.php';
 require_once __DIR__.'/LocaleCluster.php';
 require_once __DIR__.'/NavigationEvidence.php';
 require_once __DIR__.'/TopicMap.php';
+require_once __DIR__.'/ContextualLinks.php';
 final class PageElements {
  public const VERSION='page-elements-20261218';
  private static function words(string $s):array {
@@ -81,7 +82,7 @@ final class PageElements {
   $limit=array_key_exists('internal_link_limit',$data)?Input::integer($data['internal_link_limit'],1,10000):null;
   $stop=explode(' ','a an the and in on of at to for with or by is в и на о а с по для из от к у или за до про та й з із у від чи');
   $review=$confirmed=0;
-  $inside=$outside=$empty=$generic=$matched=$compared=$context=$invalid=0;
+  $inside=$outside=$empty=$generic=$matched=$compared=$invalid=0;
   $seen=[];$visible=[];
   foreach($xp->query('//a[@href and not(ancestor::template)]') as $link){
    $ref=trim($link->getAttribute('href'));
@@ -101,7 +102,6 @@ final class PageElements {
     if(TopicMap::review($words,$titleWords,$stop,$allowed,isset($approved[$target])))$review++;
     elseif($allowed)$confirmed++;
    }
-   if($xp->evaluate('boolean(ancestor::p and (ancestor::article or ancestor::main) and not(ancestor::nav or ancestor::footer or ancestor::header or ancestor::aside))',$link))$context++;
   }
   if(array_diff_key($titles,$seen))throw new \InvalidArgumentException('INVALID_HTML_INPUT');
   $common=['internal_count'=>$inside,'unresolved_hrefs'=>$invalid];
@@ -110,7 +110,8 @@ final class PageElements {
   if(array_key_exists("topic_map",$data))TopicMap::analyze($url,$data["topic_map"],$visible,$add);
   $extra=$compared?['approved_matches'=>$confirmed,'review_anchors'=>$review]:[];
   $add('E09',$compared?$review>0:null,$common+$extra+['compared_anchors'=>$compared,'common_word_count'=>$matched,'title_input_sha256'=>hash('sha256',json_encode($approved?[$titles,$approved]:$titles,JSON_THROW_ON_ERROR))]);
-  $add('E14',$inside?false:null,$common+['in_body_paragraphs'=>$context]);
+  $context=ContextualLinks::inspect($xp,$url,$base);
+  $add('E14',($context['internal_count']??0)>0?false:null,$context);
   $add('E16',$limit===null||($invalid&&$inside<=$limit)?null:$inside>$limit,$common+['declared_link_limit'=>$limit,'unique_link_count'=>count($seen)]);
   if(array_key_exists('page_review',$data))PageBrief::analyze($xp,$url,$data["page_review"],$visible,$invalid,$add);
   if(array_key_exists("locale_cluster",$data["page_review"]??[]))LocaleCluster::check($url,$data["html"],$data["page_review"]["locale_cluster"],$add);

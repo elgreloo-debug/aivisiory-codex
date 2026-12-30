@@ -218,7 +218,7 @@ try {
             putenv("AIVISIORY_AUDIT_DIR=$dir/account");
             $php=['php','-d','zend.assertions=1','-d','assert.exception=1','-d',"session.save_path=$dir/sessions"];
             foreach (['test_systematic_35_349_v402','test_service_pipeline_v422','html_url_binding',
-                       'html_comment_budget','page_metadata_consistency','page_factor_controls','import_factor_controls','client_capture_controls','schema_page_destinations','page_broken_link_location','integration/client_provider_scope','integration/selected_page_scope','integration/page_seo_resources',
+                       'html_comment_budget','page_metadata_consistency','page_factor_controls','page_contextual_links','import_factor_controls','client_capture_controls','schema_page_destinations','page_broken_link_location','integration/client_provider_scope','integration/selected_page_scope','integration/page_seo_resources',
                        'integration/page_seo_http_limits','integration/client_audit'] as $test) {
                 launchLocal([...$php,"tests/$test.php"],$log);
             }
@@ -278,7 +278,7 @@ try {
                 'tests/test_wallet_topup_v453.php','tests/integration/wallet_client_paging.php',
                 'tests/integration/operation_budget.php','tests/integration/wallet_topup_v453.php',
                 'tests/integration/paypal_sandbox.php','tests/integration/wallet_refund_snapshot.php',
-                'tests/client_paypal_web.php','tests/client_paypal_http.php','tests/client_paypal_live_webhook.php','tests/client_paypal_live_checkout.php','tests/live_checkout_preflight.php',
+                'tests/client_paypal_web.php','tests/client_paypal_http.php','tests/client_paypal_live_webhook.php','tests/client_paypal_live_checkout.php','tests/live_checkout_preflight.php','tests/service_prices.php',
                 'tests/test_wallet_available_ledger_reconciliation_v467.php'],$log);
             if (!str_contains(file_get_contents($log),'PASS authenticated client wallet') ||
                 !str_contains(file_get_contents($log),'PASS simulated PayPal') ||
