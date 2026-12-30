@@ -25,7 +25,7 @@ final class SerpPanel
         $current=$rows[$index];
         if(!isset($current['position'])||$current['suggestion']!=='')return null;
         foreach(array_slice($rows,$index+1) as $prior){
-            if($prior['keyword']!==$current['keyword'])continue;
+            if(($prior['market']??'US/en')!==($current['market']??'US/en')||$prior['keyword']!==$current['keyword'])continue;
             if($prior['at']>=$current['at']||$prior['suggestion']!==''||!isset($prior['position']))return null;
             return $prior;
         }
@@ -39,10 +39,10 @@ final class SerpPanel
         ?>
 <section class="panel" id="serp-snapshots">
 <h2>Google · <?=$e($host)?> · DataForSEO</h2>
-<p><?=$t('Сохранённая выдача','Збережена видача','Saved results')?> · US / English / Desktop · TOP 10</p>
+<p><?=$t('Сохранённая выдача','Збережена видача','Saved results')?> · Desktop · TOP 10</p>
 <?php foreach ($rows as $index=>$r): ?>
-<details data-serp-query="<?=$e($r['keyword'])?>" data-serp-time="<?=$e($r['at'])?>" data-serp-corrected="<?=$r['suggestion']!==''?1:0?>" <?=$index===0?'open':''?>>
-<summary><?=$e($r['keyword'])?> · <?=$e($r['at'])?> UTC</summary>
+<details data-serp-market="<?=$e($r['market']??'US/en')?>" data-serp-query="<?=$e($r['keyword'])?>" data-serp-time="<?=$e($r['at'])?>" data-serp-corrected="<?=$r['suggestion']!==''?1:0?>" <?=$index===0?'open':''?>>
+<summary><?=$e($r['keyword'])?> · <?=$e($r['market']??'US/en')?> · <?=$e($r['at'])?> UTC</summary>
 <?php if ($r['suggestion']!==''): ?>
 <p><?=$t('Google предложил вариант','Google запропонував варіант','Google suggested')?> «<?=$e($r['suggestion'])?>».</p>
 <?php endif; ?>

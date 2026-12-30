@@ -105,16 +105,16 @@ final class DataForSeoConnection
         return 0.002;
     }
 
-    public static function collectSerp(\PDO $db,int $tenant,int $user,int $project,string $host,string $keyword):array
+    public static function collectSerp(\PDO $db,int $tenant,int $user,int $project,string $host,string $keyword,string $market='US/en'):array
     {
         require_once __DIR__.'/../Research/GoogleSerp.php';
-        $scope=json_encode([$tenant,$user,$project,$host,$keyword,'US/en/desktop/10',gmdate('Y-m-d'),'0.002'],JSON_THROW_ON_ERROR);
+        $scope=\AIVisiory\Research\GoogleSerp::approvalScope($tenant,$user,$project,$host,$keyword,$market);
         if (PHP_SAPI!=='cli' || !hash_equals(hash('sha256',$scope),(string)getenv('DATAFORSEO_APPROVED_SHA256'))) {
             throw new \RuntimeException('APPROVAL_REQUIRED');
         }
         return \AIVisiory\Research\GoogleSerp::collect($db,$tenant,$user,$project,$host,$keyword,
             static fn(array $task):array=>self::exchange(self::API.'serp/google/organic/live/advanced',[$task]),
-            static fn():float=>self::quote());
+            static fn():float=>self::quote(),$market);
     }
 
     public static function validate(array $data): array

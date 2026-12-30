@@ -163,8 +163,9 @@
   const own=new Set(words(title)),seen=new Set(),out=[];
   if(!own.size)return out;
   for(const snapshot of snapshots){
-   if(!snapshot.query||seen.has(snapshot.query))continue;
-   seen.add(snapshot.query);
+   const market=snapshot.market||'US/en',key=JSON.stringify([market,snapshot.query]);
+   if(!snapshot.query||seen.has(key))continue;
+   seen.add(key);
    if(snapshot.corrected)continue;
    const terms=new Set(words(snapshot.query));
    const coverage=set=>[...terms].filter(w=>set.has(w)).length;
@@ -175,7 +176,7 @@
     rows.push({...entry,hits:coverage(values)});
     for(const term of values)if(term.length>=3&&!own.has(term))counts.set(term,(counts.get(term)||0)+1);
    }
-   if(rows.length)out.push({query:snapshot.query,at:snapshot.at,total:terms.size,own:coverage(own),rows,
+   if(rows.length)out.push({market,query:snapshot.query,at:snapshot.at,total:terms.size,own:coverage(own),rows,
     gaps:[...counts].filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]).slice(0,10)});
   }
   return out;

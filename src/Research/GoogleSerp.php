@@ -8,17 +8,28 @@ use AIVisiory\Dashboard\ProjectRepository;
 
 final class GoogleSerp
 {
-    public static function task(string $keyword): array
+    public static function approvalScope(int $tenant,int $user,int $project,string $host,string $keyword,string $market):string
+    {
+        self::task($keyword,$market);
+        return json_encode([$tenant,$user,$project,$host,$keyword,$market.'/desktop/10',gmdate('Y-m-d'),'0.002'],JSON_THROW_ON_ERROR);
+    }
+
+    public static function task(string $keyword,string $market='US/en'): array
     {
         // Plain phrases only. Search operators and optional chargeable features are excluded.
         if (!preg_match('/^[\pL\pN]+(?: [\pL\pN]+)*$/uD',$keyword) || strlen($keyword)>120
             || preg_match('/\b(?:OR|AND|NOT|AROUND)\b/i',$keyword)) {
             throw new \InvalidArgumentException('INVALID_PHRASE');
         }
-        return ['keyword'=>$keyword,'location_code'=>2840,'language_code'=>'en','device'=>'desktop','depth'=>10];
+        [$country,$lang]=match($market){
+            'US/en'=>[2840,'en'],
+            'UA/uk'=>[2804,'uk'],
+            default=>throw new \InvalidArgumentException('INVALID_MARKET')
+        };
+        return ['keyword'=>$keyword,'location_code'=>$country,'language_code'=>$lang,'device'=>'desktop','depth'=>10];
     }
 
-    public static function parse(array $data,string $keyword,string $host): array
+    public static function parse(array $data,string $keyword,string $host,string $market='US/en'): array
     {
         $task=$data['tasks'][0]??[];
         $r=$task['result'][0]??[];
@@ -32,7 +43,7 @@ final class GoogleSerp
             || !is_array($r['items']??null) || count($r['items'])!==($r['items_count']??null)) {
             throw new \UnexpectedValueException('INVALID_RECEIPT');
         }
-        foreach (self::task($keyword) as $k=>$v) {
+        foreach (self::task($keyword,$market) as $k=>$v) {
             if (($task['data'][$k]??null)!==$v || (in_array($k,['keyword','location_code','language_code'],true)
                 && ($r[$k]??null)!==$v)) throw new \UnexpectedValueException('WRONG_QUERY');
         }
@@ -79,7 +90,7 @@ final class GoogleSerp
         }
         foreach ($rows as $row) if (!is_string($row[2])) throw new \UnexpectedValueException('INVALID_TITLE');
         return ['task'=>$task['id'],'cost'=>$cost,'at'=>gmdate('Y-m-d H:i:s',$time->getTimestamp()),
-            'report'=>['keyword'=>$keyword,'suggestion'=>$suggestion,'position'=>$position,'organic'=>array_values($rows),
+            'report'=>['market'=>$market,'keyword'=>$keyword,'suggestion'=>$suggestion,'position'=>$position,'organic'=>array_values($rows),
                 'questions'=>$questions,'related'=>$related,'sources'=>$sources,'domain_cited'=>$domainCited,'features'=>array_keys($features)]];
     }
 
@@ -93,13 +104,13 @@ final class GoogleSerp
     }
 
     /** One reservation per day, project and phrase. Never retry an uncertain payment. */
-    public static function collect(\PDO $db,int $tenant,int $user,int $project,string $host,string $keyword,callable $send,?callable $preflight=null): array
+    public static function collect(\PDO $db,int $tenant,int $user,int $project,string $host,string $keyword,callable $send,?callable $preflight=null,string $market='US/en'): array
     {
         if (PHP_SAPI!=='cli' || $db->inTransaction() || !$db->getAttribute(\PDO::ATTR_AUTOCOMMIT)
             || (ProjectRepository::activeProject($db,$tenant,$user,$project)['hostname']??null)!==$host) {
             throw new \RuntimeException('INVALID_SCOPE');
         }
-        $input=self::task($keyword);
+        $input=self::task($keyword,$market);
         $key=hash('sha256',json_encode([$tenant,$project,$host,$input,gmdate('Y-m-d')],JSON_THROW_ON_ERROR));
         // Never hold database locks over a network request. Check permission again on arrival.
         $guard=static function(callable $write)use($db,$tenant,$user,$project,$host):void {
@@ -145,7 +156,7 @@ final class GoogleSerp
                 VALUES (UNHEX(?),?,?,?,?)')->execute([$key,$tenant,$user,$project,$host]);
         });
         if ($cached!==null) return $cached;
-        $parsed=self::parse($send($input),$keyword,$host);
+        $parsed=self::parse($send($input),$keyword,$host,$market);
         $mismatch=$expected!==null && $parsed['cost']!==$expected;
         $guard(static function()use($db,$parsed,$key,$mismatch) {
             $save=$db->prepare('UPDATE google_serp_snapshots SET task_id=?,measured_at=?,cost_usd=?,report=?

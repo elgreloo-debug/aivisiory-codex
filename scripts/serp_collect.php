@@ -10,7 +10,7 @@ require_once __DIR__.'/../src/Db.php';
 require_once __DIR__.'/../src/Research/GoogleSerp.php';
 require_once __DIR__.'/../src/Platform/DataForSeoConnection.php';
 try {
-    if ($argc!==7 || !in_array($argv[1],['quote','collect'],true)) throw new InvalidArgumentException();
+    if (!in_array($argc,[7,8],true) || !in_array($argv[1],['quote','collect'],true)) throw new InvalidArgumentException();
     [, $mode,$tenant,$user,$project,$host,$phrase]=$argv;
     foreach ([$tenant,$user,$project] as $v) {
         if (!preg_match('/^[1-9][0-9]{0,9}$/D',$v)) throw new InvalidArgumentException();
@@ -18,14 +18,14 @@ try {
     [$tenant,$user,$project]=array_map('intval',[$tenant,$user,$project]);
     $db=Db::connect();
     if ((ProjectRepository::activeProject($db,$tenant,$user,$project)['hostname']??null)!==$host) throw new RuntimeException();
-    GoogleSerp::task($phrase);
+    $market=$argv[7]??'US/en';
+    $scope=GoogleSerp::approvalScope($tenant,$user,$project,$host,$phrase,$market);
     if ($mode==='quote') {
         $price=DataForSeoConnection::quote();
-        $scope=json_encode([$tenant,$user,$project,$host,$phrase,'US/en/desktop/10',gmdate('Y-m-d'),'0.002'],JSON_THROW_ON_ERROR);
         echo $scope," USD ",$price,"\n",hash('sha256',$scope),"\n";
         exit;
     }
-    $r=DataForSeoConnection::collectSerp($db,$tenant,$user,$project,$host,$phrase);
+    $r=DataForSeoConnection::collectSerp($db,$tenant,$user,$project,$host,$phrase,$market);
     echo 'Saved ',count($r['report']['organic']),' organic results, USD ',$r['cost'],"\n";
 } catch (Throwable $e) {
     fwrite(STDERR,"Request blocked or unresolved. Check scope, approval and receipt before any further action.\n");

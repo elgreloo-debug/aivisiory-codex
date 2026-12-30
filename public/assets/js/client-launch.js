@@ -188,11 +188,11 @@
    for(const [key,value] of [['<head>',draft.head],['<body>',draft.body]]){add(d,'strong',key);add(d,'pre',value);}
   }
   const snapshots=[...document.querySelectorAll('#serp-snapshots details[data-serp-query]')].map(d=>({
-   query:d.dataset.serpQuery,at:d.dataset.serpTime,corrected:d.dataset.serpCorrected==='1',
+   query:d.dataset.serpQuery,market:d.dataset.serpMarket||'US/en',at:d.dataset.serpTime,corrected:d.dataset.serpCorrected==='1',
    rows:[...d.querySelectorAll('li[data-competitor]')].map(li=>({rank:li.value,host:li.dataset.competitor,title:li.querySelector('span').textContent}))
   }));
   for(const s of insights.compareTitles(extracted.title,snapshots)){
-   const d=panel(output,'Google TOP 10 · '+s.query+' · '+s.at+' UTC · US / EN / Desktop');
+   const d=panel(output,'Google TOP 10 · '+s.query+' · '+s.at+' UTC · '+s.market+' / Desktop');
    add(d,'p',t('Query words in your title','Слова запроса в вашем Title','Слова запиту у вашому Title')+' · '+s.own+'/'+s.total);
    for(const r of s.rows)add(d,'p','#'+r.rank+' · '+r.host+' · '+r.hits+'/'+s.total+' · '+r.title);
    if(s.gaps.length)add(d,'p',t('Repeated terms absent from your title','Частые слова, которых нет в вашем Title','Часті слова, яких немає у вашому Title')+' · '+s.gaps.map(([term,n])=>term+' × '+n).join(', '));

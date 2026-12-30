@@ -40,6 +40,22 @@ try{
  try{$request($preflight,$send);throw new LogicException('Duplicate cost');}
  catch(RuntimeException $e){verifySerp($e->getMessage()==='RECONCILE'&&$quotes===3&&$calls===3);}
  verifySerp((int)$db->query("SELECT COUNT(*) FROM google_serp_snapshots WHERE project_id=$project AND report IS NULL AND cost_usd=0.003")->fetchColumn()===1);
+ $ua=fn()=>GoogleSerp::collect($db,$f->tenant,$f->user,$project,'large.example','tea',$send,$preflight,'UA/uk');
+ $local=$ua();
+ verifySerp($local['report']['market']==='UA/uk'&&$local['task']!==$first['task']&&$ua()['cached']&&$calls===4);
+ $args=[$f->tenant,$f->user,$project,'large.example','tea'];
+ verifySerp(GoogleSerp::approvalScope(...[...$args,'UA/uk'])!==GoogleSerp::approvalScope(...[...$args,'US/en']));
+ $phrase='автозапчастини оптом';
+ $task=GoogleSerp::task($phrase,'UA/uk');
+ verifySerp($task['location_code']===2804&&$task['language_code']==='uk'&&$task['depth']===10);
+ $receipt=$send($task);
+ verifySerp(GoogleSerp::parse($receipt,$phrase,'large.example','UA/uk')['report']['market']==='UA/uk');
+ try{GoogleSerp::parse($receipt,$phrase,'large.example','US/en');throw new LogicException('Mixed markets');}
+ catch(UnexpectedValueException $e){verifySerp($e->getMessage()==='WRONG_QUERY');}
+ try{GoogleSerp::task($phrase,'invalid');throw new LogicException('Unknown market');}
+ catch(InvalidArgumentException $e){verifySerp($e->getMessage()==='INVALID_MARKET');}
+ ob_start();SerpPanel::panel([['at'=>'2026-12-02']+$local['report'],['at'=>'2026-12-01']+$first['report']],'large.example','uk');$markets=ob_get_clean();
+ verifySerp(str_contains($markets,'data-serp-market="UA/uk"')&&!str_contains($markets,'rank-change'));
  echo "PASS SERP cache, receipt cost, tenant scope, pending reconciliation, competitor titles\n";
 }finally{
  $db->prepare('DELETE FROM google_serp_snapshots WHERE project_id=?')->execute([$project]);$f->cleanup();

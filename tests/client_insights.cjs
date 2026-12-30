@@ -55,3 +55,6 @@ for(const rows of [[a],[a,a],[a,{...b,channel:'direct'}],[a,{...b,url:url+'?othe
 }
 assert.deepEqual(observed([make('gsc',[a])],{url,project:2}),{});
 console.log('PASS project and URL isolation, GSC CTR, complete equal GA4 windows, duplicates and missing days');
+
+const markets=compareTitles('Tea store',[...serps,{...serps[0],market:'UA/uk'},{...serps[0],market:'US/en'}]);
+assert.deepEqual(markets.map(x=>x.market),['US/en','UA/uk']);
