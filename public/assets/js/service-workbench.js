@@ -22,7 +22,7 @@
   let google=false,external=false;
   for(const key of copy.sources){
    if(key==='local')add(list,'li',l.local);
-   else if(key==='smtp')add(list,'li',l.smtp);
+   else if(key==='php_mail')add(list,'li',l.php_mail);
    else if(Object.hasOwn(names,key)){add(list,'li',l.external+': '+names[key]);if(['gsc','ga4'].includes(key))google=true;else external=true;}
   }
   if(google){const link=add(root,'a',l.google,'button secondary');link.href='/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:c.project,lang:c.lang,google:1});add(root,'p',l.google_note,'muted');}

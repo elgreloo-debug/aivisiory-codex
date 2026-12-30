@@ -13,7 +13,7 @@ services = data("config/services.json")
 catalog = {v["id"]: v for row in services for v in [row, *row.get("features", [])]}
 copy = data("config/service_page_copy.json")
 assert len(services)==35 and len(catalog)==39 and set(copy)==set(catalog)
-allowed = {"local", "gsc", "ga4", "dataforseo", "ai", "pagespeed", "smtp"}
+allowed = {"local", "gsc", "ga4", "dataforseo", "ai", "pagespeed", "php_mail"}
 for lang in ("en","ru","uk"):
     assert len({row[lang]["about"] for row in copy.values()})==39
     for id, row in copy.items():

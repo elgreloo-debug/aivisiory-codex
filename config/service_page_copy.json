@@ -837,7 +837,7 @@
   "monitoring": {
     "sources": [
       "local",
-      "smtp"
+      "php_mail"
     ],
     "related": [
       "decline_detection",

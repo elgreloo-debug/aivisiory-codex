@@ -15,7 +15,7 @@ class Element{
 const add=(p,tag,text,cls='')=>{const n=new Element(tag,String(text),cls);p.append(n);return n;};
 let tests=0;
 for(const lang of ['en','ru','uk']){
- const labels={about:'ABOUT',input:'INPUT',sources:'SOURCES',local:'LOCAL',external:'EXTERNAL',google:'GOOGLE',google_note:'GOOGLE_NOTE',provider_note:'PROVIDER_NOTE',smtp:'SMTP',conclusion:'CONCLUSION',needs:'NEEDS',partial:'COUNT %d',next:'NEXT',related:'RELATED'};
+ const labels={about:'ABOUT',input:'INPUT',sources:'SOURCES',local:'LOCAL',external:'EXTERNAL',google:'GOOGLE',google_note:'GOOGLE_NOTE',provider_note:'PROVIDER_NOTE',php_mail:'PHP mail()',conclusion:'CONCLUSION',needs:'NEEDS',partial:'COUNT %d',next:'NEXT',related:'RELATED'};
  const c={lang,project:7,service_page_labels:labels,service_page_copy:Object.fromEntries(Object.entries(copy).map(([id,x])=>[id,{...x[lang],sources:x.sources,related:x.related}]))};
  const selected={value:''},intro=new Element('section');
  const env={c,by:id=>id==='service-intro'?intro:id==='service-select'?selected:null,add,serviceTitle:id=>catalog.find(x=>x.id===id)['title_'+lang],document:{createTextNode:s=>String(s)},URLSearchParams,Number};

@@ -333,7 +333,7 @@ if(!q('body>aside')){
           const note=kind==='feature'?t('Функция','Функція','Feature'):
             kind==='research'?t('Проект','Проєкт','Project'):'';
           if(note)a.append(node('small','',note));
-          const sources=(entry.sources||[]).map(k=>({gsc:'GSC',ga4:'GA4',dataforseo:'DataForSEO',ai:'AI / Groq',pagespeed:'PageSpeed',smtp:'SMTP'})[k]).filter(Boolean);
+          const sources=(entry.sources||[]).map(k=>({gsc:'GSC',ga4:'GA4',dataforseo:'DataForSEO',ai:'AI / Groq',pagespeed:'PageSpeed',php_mail:'PHP mail()'})[k]).filter(Boolean);
           if(sources.length)a.append(node('small','',t('Данные','Дані','Data')+' · '+sources.join(', ')));
           a.dataset.keywords=normalize([name,id,section.title,note,...sources].join(' '));
           const activeTool=location.pathname===base+'analysis-workspace'&&
