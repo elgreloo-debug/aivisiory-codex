@@ -16,8 +16,8 @@ if ($batch) {
 $extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 $reportPages=preg_match('/^report-pages-(chromium|firefox|webkit|iphone)$/D',$profile,$reportParts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !$reportPages && !in_array($profile, ['p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !$reportPages && !in_array($profile, ['page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -177,7 +177,34 @@ try {
         }
     } else {
         disposableMysql($dir,$server);
-        if ($profile==='browser-history') {
+        if ($profile==='page-url') {
+            // One fresh, migrated database. Keep all receipts outside the checkout.
+            mkdir("$dir/sessions",0700);
+            putenv('AIVISIORY_RATE_SECRET='.bin2hex(random_bytes(32)));
+            putenv("AIVISIORY_AUDIT_DIR=$dir/account");
+            $php=['php','-d','zend.assertions=1','-d','assert.exception=1','-d',"session.save_path=$dir/sessions"];
+            foreach (['test_systematic_35_349_v402','test_service_pipeline_v422','html_url_binding',
+                       'html_comment_budget','integration/selected_page_scope','integration/page_seo_resources',
+                       'integration/page_seo_http_limits','integration/client_audit'] as $test) {
+                launchLocal([...$php,"tests/$test.php"],$log);
+            }
+            foreach (['services'=>'service_acceptance_v515','factors'=>'factor_persistence_v513'] as $name=>$test) {
+                launchLocal([...$php,"tests/integration/$test.php",'--json'],"$dir/$name.json");
+                $rows=json_decode(file_get_contents("$dir/$name.json"),true,128,JSON_THROW_ON_ERROR)[$name]??[];
+                $ids=array_column($rows,$name==='services'?'service':'factor_id');
+                $catalog=json_decode(file_get_contents("config/$name.json"),true,128,JSON_THROW_ON_ERROR);
+                $expected=array_column($catalog,$name==='services'?'id':'ID');
+                sort($ids,SORT_STRING);
+                sort($expected,SORT_STRING);
+                if ($ids!==$expected || count($rows)!==($name==='services'?35:349) || count(array_unique($ids))!==count($rows))
+                    throw new RuntimeException("Unexpected $name inventory");
+            }
+            launchLocal([...$php,'scripts/run_factor_pairs.php','--strict'],"$dir/pairs.json");
+            launchLocal(['python3','-B','tests/integration/account_http_v269.py'],"$dir/mail.log");
+            if (preg_match('/(?:Warning|Notice|Fatal error|Deprecated):/',file_get_contents($log)))
+                throw new RuntimeException("PHP diagnostics in $log");
+            echo "35 service cases, 349 persisted entries, factor pairs, account and local mail only. No live certification.\n";
+        } elseif ($profile==='browser-history') {
             if (!is_executable(getenv('CHROME_BIN') ?: '/usr/bin/chromium'))
                 throw new RuntimeException('Set CHROME_BIN to a local Chromium executable');
             // Both fixture and browser must use the locally owned database and host.

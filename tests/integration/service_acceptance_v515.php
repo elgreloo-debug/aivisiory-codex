@@ -28,7 +28,13 @@ try{
   // Keep rate-limit behavior intact; dispose each isolated case, retaining the shared baseline.
   $db->prepare('DELETE FROM service_alerts WHERE project_id=?')->execute([$p]);$db->prepare('DELETE FROM service_monitor_rules WHERE project_id=?')->execute([$p]);$db->prepare('DELETE FROM service_runs WHERE id IN (?,?,?)')->execute([$rid,$recheck,$empty]);
  }
- file_put_contents(__DIR__.'/../../verification/v515/services-35.json',json_encode(['scope'=>'35 individual local integration cases; provider functionality remains unaccepted','services'=>$rows],JSON_PRETTY_PRINT));echo 'PASS '.count($rows)." individual bounded service cases\n";
+ // Keep historical review fixtures immutable. The caller owns new evidence files.
+ if(count($rows)!==35||count(array_unique(array_column($rows,'service')))!==35)
+  throw new RuntimeException('SERVICE_INVENTORY_MISMATCH');
+ if(in_array('--json',$argv,true)){
+  echo json_encode(['scope'=>'35 individual local integration cases; provider functionality remains unaccepted',
+   'services'=>$rows],JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR),"\n";
+ }else echo 'PASS '.count($rows)." individual bounded service cases\n";
 }finally{
  if($p){foreach(['service_alerts','service_monitor_rules','service_runs','project_urls','project_memberships'] as $table)$db->prepare('DELETE FROM '.$table.' WHERE project_id=?')->execute([$p]);$db->prepare('DELETE FROM projects WHERE id=?')->execute([$p]);}if($t)$db->prepare('DELETE FROM tenant_memberships WHERE tenant_id=?')->execute([$t]);if($u)$db->prepare('DELETE FROM users WHERE id=?')->execute([$u]);if($t)$db->prepare('DELETE FROM tenants WHERE id=?')->execute([$t]);
 }
