@@ -144,6 +144,13 @@ try {
  $config['service_page_copy']=\AIVisiory\ServiceWorkbench\ServicePageCopy::all($lang);
  $config['service_page_labels']=\AIVisiory\ServiceWorkbench\ServicePageCopy::labels($lang);
  $config['service_code_labels']=\AIVisiory\ServiceWorkbench\ServicePageCopy::codeLabels($lang);
+ require_once __DIR__.'/../src/ServiceWorkbench/BillingPolicy.php';
+ // No provider credentials, internal costs or unverified prices in the browser.
+ $config['batch_prices']=[];
+ foreach(array_keys($catalog) as $sid){
+  $preview=\AIVisiory\ServiceWorkbench\BillingPolicy::describe($sid);
+  if($preview['state']==='QUOTE_REQUIRED')$config['batch_prices'][$sid]=$preview['quote']['client_price_cents'];
+ }
  $config['service_help']=array_combine(array_keys($catalog),array_map(fn($key)=>\AIVisiory\Research\Help::about($lang,$key),array_keys($catalog)));
  $config['help_labels']=\AIVisiory\Research\Help::labels($lang);
  $config['decline_context_labels']=\AIVisiory\ServiceWorkbench\DeclineContentContext::labels($lang);
@@ -239,7 +246,7 @@ if(\AIVisiory\Google\ProjectReports::client())$destinations['google-sources']='G
 <p><?=$jump('Проверим опубликованную страницу и добавим найденные проблемы в план проекта.','Перевіримо опубліковану сторінку й додамо виявлені проблеми до плану проєкту.','Check the published page and add any issues to the project plan.')?></p>
 <button type="button" id="check-published" disabled><?=$jump('Проверить на сайте','Перевірити на сайті','Check live page')?></button>
 <p id="check-feedback" role="status"></p>
-<details id="advanced-copy"><summary><?=$jump('12 проверок по HTML · $0','12 перевірок за HTML · $0','12 HTML checks · $0')?></summary>
+<details id="advanced-copy"><summary><?=$jump('Пакет проверок · HTML и данные','Пакет перевірок · HTML і дані','Batch checks · HTML and data')?></summary>
 <p><?=$jump('Для черновиков и расширенной диагностики. Этот отчёт не подтверждает изменения на сайте.','Для чернеток і розширеної діагностики. Цей звіт не підтверджує зміни на сайті.','For drafts and extended diagnostics. This report cannot verify changes on the site.')?></p>
 <form id="saved-analysis-form"><input id="selected-url-id" type="hidden" value="<?=(int)$selected['id']?>"><label><?=$e($t['html'])?><textarea id="analysis-html" required rows="10" maxlength="1048576" spellcheck="false"></textarea></label><details><summary><?=$e($config['diagnostic_text']['http_input'])?></summary><p><?=$e($config['diagnostic_text']['http_help'])?></p><label><?=$e($config['diagnostic_text']['http_input'])?><textarea id="http-evidence" rows="4" maxlength="8192" spellcheck="false" placeholder='{"status":200,"observed_at":"2026-10-23T12:00:00Z","headers":{"X-Robots-Tag":"index"}}'></textarea></label></details><details><summary><?=$e($config['diagnostic_text']['crawl_input'])?></summary><p><?=$e($config['diagnostic_text']['crawl_help'])?></p><label><?=$e($config['diagnostic_text']['crawl_input'])?><textarea id="crawl-evidence" rows="5" maxlength="524288" spellcheck="false"></textarea></label></details><p class="muted"><?=$e($t['limit'])?></p><button id="analyze-save"<?=$selected['id']?'':' disabled'?>><?=$e($t['run'])?></button></form><div id="client-launch"></div></details></section></div>
 <section class="panel" id="saved-report"><div id="report-content"><?=View::report($saved,$t,$actions,$metricLabels,$lang)?></div><p><a id="report-permalink"<?=$saved?'':' hidden'?> href="<?=$saved?$e($savedLink($lang)):'#'?>"><?=$e($t['open'])?></a></p><button id="copy-saved-plan" type="button" class="secondary"<?=$saved?'':' hidden'?>><?=$e($t['copy'])?></button></section>
