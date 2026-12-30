@@ -14,7 +14,13 @@ trait PayPalOrderReader
         private int $topup,private int $cents,#[\SensitiveParameter] string $id,#[\SensitiveParameter] string $secret)
     {
         PayPalOfflineContract::orderPayload($topup,$cents);
-        foreach([$merchant,$id,$secret] as $value){
+        if(!preg_match('/^[A-Za-z0-9._-]{6,512}$/D',$merchant))throw new \DomainException('PAYPAL_CONFIG_REQUIRED');
+        $this->token=self::authorize($transport,$id,$secret);
+    }
+
+    private static function authorize(\Closure $transport,#[\SensitiveParameter] string $id,#[\SensitiveParameter] string $secret):string
+    {
+        foreach([$id,$secret] as $value){
             if(!preg_match('/^[A-Za-z0-9._-]{6,512}$/D',$value))throw new \DomainException('PAYPAL_CONFIG_REQUIRED');
         }
         [$status,$body]=$transport('POST','/v1/oauth2/token',[
@@ -25,7 +31,7 @@ trait PayPalOrderReader
         $auth=ProviderResponseNormalizer::normalize('paypal',$status,$body);
         if(!$auth['ok']||isset($auth['data']['_fixture'])||!isset($auth['data']['token_type'],$auth['data']['expires_in']))
             throw new \DomainException('PAYPAL_AUTH_INVALID');
-        $this->token=$auth['data']['access_token'];
+        return $auth['data']['access_token'];
     }
 
     private static function send(string $method,string $path,#[\SensitiveParameter] array $headers,string $data):array

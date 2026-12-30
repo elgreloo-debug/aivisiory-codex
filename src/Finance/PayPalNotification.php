@@ -8,6 +8,17 @@ trait PayPalNotification
 {
     use PayPalTopUpLookup;
 
+    public static function captureEvents():array
+    {
+        return [
+            'PAYMENT.CAPTURE.COMPLETED'=>'COMPLETED',
+            'PAYMENT.CAPTURE.PENDING'=>'PENDING',
+            'PAYMENT.CAPTURE.DECLINED'=>'DECLINED',
+            'PAYMENT.CAPTURE.REFUNDED'=>'REFUNDED',
+            'PAYMENT.CAPTURE.REVERSED'=>'REVERSED',
+        ];
+    }
+
     private function processNotification(array $headers,string $body,string $webhook):string
     {
         $raw=json_decode($body,true,40,JSON_THROW_ON_ERROR);
@@ -39,14 +50,9 @@ trait PayPalNotification
             throw new \DomainException('WRONG_PAYMENT_ENVIRONMENT');
         $gateway=$this->provider($row);
         $event=$gateway->signedEvent($headers,$body,$webhook);
-        $type=match($event->event_type??null){
-            'PAYMENT.CAPTURE.COMPLETED'=>'COMPLETED',
-            'PAYMENT.CAPTURE.PENDING'=>'PENDING',
-            'PAYMENT.CAPTURE.DECLINED'=>'DECLINED',
-            'PAYMENT.CAPTURE.REFUNDED'=>'REFUNDED',
-            'PAYMENT.CAPTURE.REVERSED'=>'REVERSED',
-            default=>throw new \InvalidArgumentException('UNSUPPORTED_EVENT')
-        };
+        $name=$event->event_type??null;
+        if(!is_string($name))throw new \InvalidArgumentException('UNSUPPORTED_EVENT');
+        $type=self::captureEvents()[$name]??throw new \InvalidArgumentException('UNSUPPORTED_EVENT');
         $provider=(self::LIVE?'pp-live:':'pp-sb:').$row['id'];
         $digest=hash('sha256',$body);
         $stmt=$this->db->prepare('SELECT payload_sha256,verification_state FROM payment_webhook_events WHERE provider=? AND provider_event_id=?');

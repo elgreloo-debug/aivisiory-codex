@@ -44,7 +44,16 @@ final class SafePageFetcher {
    if(isset($hop['location']))$hopHeaders['location']=[(string)$hop['location']];
    if($index===array_key_last($hops))foreach(['content-type','x-robots-tag','location'] as $name)if(isset($headers[$name]))$hopHeaders[$name]=$headers[$name];
    $entry=['url'=>$hop['url'],'status'=>$hop['status'],'headers'=>$hopHeaders];
-   if(!$failure&&$index===array_key_last($hops)){$entry['ttfb_ms']=(float)($response['ttfb_ms']??0);$entry['duration_ms']=(float)($response['response_ms']??0);}
+   if(!$failure&&$index===array_key_last($hops)){
+    // A missing measurement must not become a measured response of zero milliseconds.
+    foreach(['ttfb_ms'=>'ttfb_ms','response_ms'=>'duration_ms'] as $key=>$target){
+     if(!isset($response[$key]))continue;
+     $value=$response[$key];
+     if((!is_int($value)&&!is_float($value))||!is_finite($value)||$value<0||$value>3600000)
+      throw new \RuntimeException('INVALID_CAPTURE_TIMING');
+     $entry[$target]=(float)$value;
+    }
+   }
    $responses[]=$entry;
   }
   return ['html'=>$body,'status'=>$status,'content_type'=>$type,'effective_url'=>(string)($response['url']??''),

@@ -11,6 +11,36 @@ final class PayPalLiveReader implements TopUpGateway
     use PayPalOrderReader;
     private const API='https://api-m.paypal.com';
 
+    public static function verifyRegistration():array
+    {
+        if(PHP_SAPI!=='cli'||!PayPalLiveWebhook::configured())throw new \DomainException('LIVE_DISABLED');
+        return self::registration(self::send(...),(string)getenv('PAYPAL_LIVE_CLIENT_ID'),
+            (string)getenv('PAYPAL_LIVE_CLIENT_SECRET'),(string)getenv('PAYPAL_LIVE_WEBHOOK_ID'));
+    }
+
+    private static function registration(\Closure $transport,#[\SensitiveParameter] string $id,
+        #[\SensitiveParameter] string $secret,string $webhook):array
+    {
+        $token=self::authorize($transport,$id,$secret);
+        [$status,$body]=$transport('GET','/v1/notifications/webhooks/'.rawurlencode($webhook),
+            ['Authorization: Bearer '.$token,'Accept: application/json'],'');
+        if($status!==200)throw new \DomainException('REGISTRATION_UNAVAILABLE');
+        $record=json_decode($body,false,32,JSON_THROW_ON_ERROR);
+        if(($record->id??null)!==$webhook||!is_array($record->event_types??null))
+            throw new \DomainException('INVALID_REGISTRATION');
+        $names=[];
+        foreach($record->event_types as $event){
+            if(!is_string($event->name??null))throw new \DomainException('INVALID_EVENT');
+            $names[]=$event->name;
+        }
+        $required=array_keys(PayPalLiveWebhook::captureEvents());
+        $url=($record->url??null)==='https://app.aivisiory.com/api/paypal/live/webhook';
+        $missing=array_values(array_diff($required,$names));
+        $extra=count(array_diff($names,$required));
+        return ['url_matches'=>$url,'missing_events'=>$missing,'unexpected_events'=>$extra,
+            'matches'=>$url&&!$missing&&!$extra];
+    }
+
     public static function forOrder(\PDO $db,int $id,int $cents,?\Closure $fixture):self
     {
         if($fixture!==null){

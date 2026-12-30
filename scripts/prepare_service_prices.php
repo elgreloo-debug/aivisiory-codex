@@ -41,15 +41,14 @@ foreach($ids as $id){
  $minimum=null;
  if(!preg_match('/^[1-9][0-9]{0,14}$/D',$cost)||(int)$cost>900000000000000)$errors[]='INVALID_COST';
  else $minimum=TargetMarginPolicy::demoAtTarget((int)$cost,7000)['minimum_price_cents_for_target'];
- if(!preg_match('/^[A-Za-z0-9][A-Za-z0-9._-]{2,63}$/D',$row['cost_reference'])||
-    preg_match('/^(demo|example|test|mock|fixture|unknown|tbd)/i',$row['cost_reference']))$errors[]='COST_REFERENCE_REQUIRED';
+ if(!FixedJobQuoteRegistry::validCostReference($row['cost_reference']))$errors[]='COST_REFERENCE_REQUIRED';
  if($row['approval']!=='APPROVED')$errors[]='APPROVAL_REQUIRED';
  $item=['verified'=>true,'billing_model'=>'FIXED_PRICE','currency'=>'USD',
   'client_price_cents'=>preg_match('/^[1-9][0-9]{0,8}$/D',$price)?(int)$price:null,
   'max_variable_cost_micro_usd'=>$minimum===null?null:(int)$cost,'valid_until_utc'=>$row['valid_until_utc'],
   'cost_reference'=>$row['cost_reference']];
  try{FixedJobQuoteRegistry::checkCommercialItem($id,$item);}
- catch(DomainException $e){$errors[]=$e->getMessage();}
+ catch(DomainException $e){if(!in_array($e->getMessage(),$errors,true))$errors[]=$e->getMessage();}
  if(!$errors)$prices[$id]=$item;
  $report[$id]=['minimum_price_cents'=>$minimum,'errors'=>$errors];
 }

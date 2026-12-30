@@ -36,9 +36,14 @@ final class FixedJobQuoteRegistry {
   if(!preg_match('/^[a-z][a-z0-9_]*$/D',$id))throw new \DomainException('INVALID_SERVICE');
   self::validate($id,$item,0);
  }
+ public static function validCostReference(mixed $reference):bool {
+  return is_string($reference)&&preg_match('/^[A-Za-z0-9][A-Za-z0-9._-]{2,63}$/D',$reference)
+    &&!preg_match('/^(demo|example|test|mock|fixture|unknown|tbd)/i',$reference);
+ }
  private static function validate(string $serviceId,mixed $item,?int $ceiling):array {
   if(!is_array($item)||($item['verified']??null)!==true||($item['billing_model']??null)!=='FIXED_PRICE'||($item['currency']??null)!=='USD'||!is_int($item['client_price_cents']??null)||$item['client_price_cents']<1||$item['client_price_cents']>100000000)throw new \DomainException('FIXED_PRICE_NOT_VERIFIED');
   if($ceiling!==null){
+   if(!self::validCostReference($item['cost_reference']??null))throw new \DomainException('COST_REFERENCE_REQUIRED');
    $cost=$item['max_variable_cost_micro_usd']??null;
    $expiry=$item['valid_until_utc']??null;
    if(!is_int($cost)||$cost<=0||$cost>900000000000000||$ceiling<0||$cost<$ceiling)throw new \DomainException('COST_NOT_VERIFIED');

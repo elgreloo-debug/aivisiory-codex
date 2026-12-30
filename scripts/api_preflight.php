@@ -13,18 +13,24 @@ $read=static fn($file)=>json_decode(file_get_contents(__DIR__.'/../config/'.$fil
 $report=IntegrationReadiness::report($read('services.json'),$read('service_execution_contracts_v42.json'),OfflineAIService::SUPPORTED);
 $invalid=array_column(array_filter($report['services'],fn($s)=>!$s['contract_complete']),'id');
 try{GoogleSignIn::config();$login=true;}catch(RuntimeException){$login=false;}
-$live=in_array('--live',$argv,true);
+$commercial=in_array('--commercial',$argv,true);
+$live=$commercial||in_array('--live',$argv,true);
 $paypal=PayPalSandbox::configuration();
-$groq=$live?null:GroqRuntimeSecret::status();
+$providers=!$live||$commercial;
+$groq=!$providers?null:GroqRuntimeSecret::status();
 $checks=['google_signin_config'=>$login,'google_signin_enabled'=>GoogleSignIn::available(),
     'google_reports_client_id'=>ProjectReports::client()!=='',
-    'groq_format'=>!$live&&$groq['status']==='CONFIGURED_FORMAT_VALID',
-    'dataforseo_file'=>!$live&&DataForSeoConnection::credentialsConfigured(),
+    'groq_format'=>$providers&&$groq['status']==='CONFIGURED_FORMAT_VALID',
+    'dataforseo_file'=>$providers&&DataForSeoConnection::credentialsConfigured(),
     'paypal_sandbox_fields'=>!$paypal['missing_or_invalid'],'paypal_webhook_id'=>$paypal['webhook_id_present']];
 if($live){
     require_once __DIR__.'/../src/Finance/PayPalLiveCheckout.php';
     // No DB connections or API probes. Check the worker and web processes separately.
-    unset($checks['paypal_sandbox_fields'],$checks['paypal_webhook_id'],$checks['dataforseo_file'],$checks['groq_format']);
+    unset($checks['paypal_sandbox_fields'],$checks['paypal_webhook_id']);
+    if($commercial){
+        require_once __DIR__.'/../src/Integration/ExternalIntegrationPolicy.php';
+        $checks['groq_jobs']=\AIVisiory\Integration\ExternalIntegrationPolicy::approved('groq_jobs');
+    }else unset($checks['dataforseo_file'],$checks['groq_format']);
     $blocked=PayPalLiveCheckout::priceBlocks(__DIR__.'/../config/verified_fixed_prices.json');
     $checks['paypal_live_webhook_config']=PayPalLiveWebhook::configured();
     $checks['paypal_live_checkout_flag']=getenv('AIVISIORY_PAYPAL_LIVE_CHECKOUT')==='YES';

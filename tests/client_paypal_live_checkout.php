@@ -22,7 +22,7 @@ try{
     $blocks=PayPalLiveCheckout::priceBlocks($prices);
     demand(count($blocks)===35);
     $items=array_fill_keys(array_keys($blocks),['verified'=>true,'billing_model'=>'FIXED_PRICE','currency'=>'USD',
-        'client_price_cents'=>10,'max_variable_cost_micro_usd'=>30000,'valid_until_utc'=>gmdate('Y-m-d')]);
+        'client_price_cents'=>10,'cost_reference'=>'receipt-123','max_variable_cost_micro_usd'=>30000,'valid_until_utc'=>gmdate('Y-m-d')]);
     file_put_contents($prices,json_encode(['services'=>$items]));
     demand(!PayPalLiveCheckout::priceBlocks($prices));
     $items['page_seo']['max_variable_cost_micro_usd']++;

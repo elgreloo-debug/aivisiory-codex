@@ -12,8 +12,10 @@ try{
  foreach($files as $name)if(!copy(__DIR__.'/../src/'.$name,$root.'/src/'.$name))throw new RuntimeException('Copy failure');
  require $root.'/src/ServiceWorkbench/BillingPolicy.php';
  $base=['verified'=>true,'billing_model'=>'FIXED_PRICE','currency'=>'USD','client_price_cents'=>10,
-        'max_variable_cost_micro_usd'=>30000,'valid_until_utc'=>gmdate('Y-m-d',time()+86400)];
+        'cost_reference'=>'receipt-123','max_variable_cost_micro_usd'=>30000,'valid_until_utc'=>gmdate('Y-m-d',time()+86400)];
  $cases=[
+  'missing_reference'=>['cost_reference'=>null],
+  'demo_reference'=>['cost_reference'=>'Demo-123'],
   'expired'=>['valid_until_utc'=>'2001-01-01'],
   'invalid_calendar'=>['valid_until_utc'=>'2099-02-29'],
   'above_cost_cap'=>['max_variable_cost_micro_usd'=>30001],
