@@ -17,7 +17,7 @@ final class PageReportPresenter {
   $signals=$report['html_signals']??null;
   if(is_array($signals)){
    if(($signals['noindex_meta_detected']??false)===true)$findings[]=self::item('robots_noindex','critical','В HTML обнаружена директива noindex.','Проверьте, намеренно ли страница закрыта от индексации; дополнительно проверьте HTTP X-Robots-Tag.','HTML_META');
-   if(count($signals['canonical_links']??[])>1)$findings[]=self::item('multiple_canonicals','high','Обнаружено несколько canonical-ссылок.','Оставьте одну согласованную canonical-ссылку.','HTML_LINK');
+   if(count($signals['canonical_links']??[])>1&&!isset($issuesSeen['canonical']))$findings[]=self::item('multiple_canonicals','high','Обнаружено несколько canonical-ссылок.','Оставьте одну согласованную canonical-ссылку.','HTML_LINK');
    if(($signals['images']['missing_alt_attribute']??0)>0&&!isset($issuesSeen['image_alt']))$findings[]=self::item('missing_image_alt','medium','Есть изображения без атрибута alt.','Добавьте alt: содержательный для информативных изображений, пустой для декоративных.','HTML_IMG');
    if(($signals['headings']['h1']??0)>1&&!isset($issuesSeen['h1']))$findings[]=self::item('multiple_h1','medium','На странице несколько H1.','Проверьте иерархию заголовков и смысловую структуру страницы.','HTML_HEADING');
    $invalid=$signals['structured_data']['invalid_json']??0;

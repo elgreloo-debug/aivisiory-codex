@@ -1,0 +1,96 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/Seo/PageReportPipeline.php';
+use AIVisiory\Seo\{PageReportPipeline,HttpFactorEvidence};
+// Two contrasting documents. Assert the exact evidence, not just a nonempty row.
+// OBSERVED means the value was measured, not that it meets a target.
+$a='<html lang="en"><head><title>Example booking service</title><meta name="description" content="Visit us to book a suitable workshop appointment today."><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Maria"><meta name="robots" content="index, follow"><link rel="canonical" href="https://example.org/path/"><link rel="alternate" hreflang="uk" href="https://example.org/ua/"><link rel="next" href="/next"></head><body><h1>Workshop</h1><h2>FAQ</h2><p>How can I book?</p><ul><li>Book online</li></ul><a href="/pricing">View prices</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of service</a><a href="mailto:test@example.org">Contact</a><a href="https://other.example.org/a">References</a><img alt="engine" loading="lazy" src="/engine.webp"><button>Buy now</button><input aria-label="Search"></body></html>';
+$b='<html><head><link rel="alternate" hreflang="uk" href="https://example.org/uk/"><link rel="alternate" hreflang="uk" href="https://example.org/uk2/"><meta name="robots" content="index,noindex"><script type="application/ld+json">{</script><script src="http://other.example.org/a.js"></script><link rel="stylesheet" href="/a.css"></head><body><h1> </h1><h4>Skip</h4><a href="/pricing"></a><img src="http://example.org/image.jpg"><input></body></html>';
+function pairReport($html,$url){return PageReportPipeline::analyze($html,$url)['canonical_factor_report']['factors'];}
+$x=pairReport($a,'https://example.org/path/');$y=pairReport($b,'https://example.org/other/?x=1');
+const O='OBSERVED', R='NEEDS_REVIEW', N='NOT_MEASURED';
+$seen=[];
+function controls(array $left,array $right,array $rows,string $source='HTML_ONLY'):void{
+ global $seen;
+ foreach($rows as $id=>[$field,$first,$second,$state1,$state2]){
+  if(isset($seen[$id])||$first===$second)throw new RuntimeException("Invalid pair $id");
+  foreach([[$left,$first,$state1],[$right,$second,$state2]] as [$report,$value,$state]){
+   $item=$report[$id]??[];
+   if(($item['status']??null)!==$state||($item['source']??null)!==$source||
+      !array_key_exists($field,$item['evidence']??[])||$item['evidence'][$field]!==$value)
+    throw new RuntimeException("$id $field expected ".json_encode([$value,$state])." got ".json_encode([$item['evidence'][$field]??null,$item['status']??null,$item['source']??null]));
+  }
+  $seen[$id]=true;
+ }
+}
+controls($x,$y,[
+ 'A03'=>['meta_noindex',false,true,O,R],
+ 'A07'=>['canonical_link_count',1,0,O,R],
+ 'A11'=>['http_on_https_candidates',0,2,O,R],
+ 'A12'=>['url_path','/path/','/other/',O,O],
+ 'A13'=>['has_query',false,true,O,O],
+ 'A22'=>['hreflang_entries',1,2,O,R],
+ 'A23'=>['next_count',1,0,O,O],
+ 'A24'=>['invalid_json_blocks',0,1,R,R],
+ 'A27'=>['supplied_page_internal_links',3,1,O,O],
+ 'A28'=>['unlabelled_form_controls',0,1,O,R],
+ 'A29'=>['mixed_content_candidates',0,2,O,R],
+ 'A31'=>['resolved_unique_targets',1,0,O,N],
+ 'A35'=>['literal_opposition_count',0,2,O,R],
+ 'B01'=>['title_count',1,0,O,R],
+ 'B02'=>['description_count',1,0,O,R],
+ 'B03'=>['empty_h1_count',0,1,O,R],
+ 'B04'=>['heading_level_jumps',0,1,O,R],
+ 'B10'=>['visible_word_count_estimate',14,1,O,O],
+ 'B14'=>['missing_alt_attribute',0,1,O,R],
+ 'B15'=>['generic_or_opaque_filename_count',0,1,O,R],
+ 'B16'=>['empty_text_anchors',0,1,O,R],
+ 'B17'=>['external_links',1,0,O,O],
+ 'B18'=>['paragraphs',1,0,O,O],
+ 'B22'=>['sentences_with_4plus_words',2,0,O,N],
+ 'C07'=>['synchronous_head_scripts',0,1,O,R],
+ 'C08'=>['stylesheet_references',0,1,O,O],
+ 'C09'=>['external_script_references',0,1,O,O],
+ 'C11'=>['webp_src_references',1,0,O,O],
+ 'C12'=>['lazy_loading_attribute_count',1,0,O,O],
+ 'C16'=>['supplied_html_bytes',strlen($a),strlen($b),O,O],
+ 'C19'=>['third_party_script_references',0,1,O,R],
+ 'C20'=>['selected_resource_url_references_in_markup',1,3,O,O],
+ 'D05'=>['declared_author_count',1,0,O,R],
+ 'D07'=>['contact_link_candidates',1,0,O,N],
+ 'D08'=>['privacy_link_count',1,0,O,N],
+ 'D09'=>['terms_link_count',1,0,O,N],
+ 'E01'=>['empty_internal_anchors',0,1,O,R],
+ 'E17'=>['rel_next_count',1,0,O,N],
+ 'G14'=>['empty_headings',0,1,O,R],
+ 'G27'=>['automated_issue_count',0,3,O,R],
+ 'G30'=>['structural_issue_count',0,1,N,R],
+ 'H02'=>['cta_label_candidates',2,0,O,N],
+ 'H10'=>['contact_link_candidates',1,0,O,N],
+ 'H16'=>['unnamed_links_or_buttons',0,1,O,R],
+ 'I01'=>['viewport_meta_declarations',1,0,O,R],
+ 'I02'=>['sentences_with_4plus_words',2,0,O,N],
+ 'I03'=>['heading_level_jumps',0,1,O,R],
+ 'I05'=>['unlabelled_form_controls',0,1,O,R],
+ 'I07'=>['search_control_candidates',1,0,O,N],
+ 'N10'=>['declared_hreflang_links',1,2,O,R],
+ 'N11'=>['hreflang_declarations',1,2,O,R],
+ 'N15'=>['canonical_declarations',1,0,O,R],
+]);
+$plain=pairReport($a,'http://example.org/path/');
+controls($x,$plain,['A10'=>['declared_url_scheme','https','http',O,R]]);
+$url='https://example.org/';
+$http=static fn($responses)=>HttpFactorEvidence::fromCapture(['source'=>'HTTP_CAPTURE','responses'=>$responses])['factors'];
+$ok=$http([['url'=>$url,'status'=>200,'ttfb_ms'=>0]]);
+$bad=$http([['url'=>$url,'status'=>302,'headers'=>['Location'=>'/other']],
+ ['url'=>$url.'other','status'=>301,'headers'=>['Location'=>'/']],
+ ['url'=>$url,'status'=>503,'headers'=>['X-Robots-Tag'=>'noindex']]]);
+controls($ok,$bad,[
+ 'A01'=>['terminal_success',true,false,O,R],
+ 'A04'=>['potential_restrictions',[],['noindex'],O,R],
+ 'A08'=>['redirect_hops',0,2,O,O],
+ 'A09'=>['repeated_url_in_capture',false,true,O,R],
+ 'A26'=>['error_response_count',0,1,O,R],
+ 'C04'=>['captured_ttfb_ms',0,null,O,N],
+],'HTTP_CAPTURE');
+echo 'PASS '.count($seen).' factor pairs '.implode(',',array_keys($seen))."\n";

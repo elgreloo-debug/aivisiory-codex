@@ -12,9 +12,27 @@ const advice={
  html_lang:['Укажите lang на элементе html.','Set the lang attribute on the html element.','Укажіть атрибут lang для елемента html.'],
  viewport:['Добавьте meta viewport для адаптивного отображения.','Add a viewport meta tag for responsive display.','Додайте метатег viewport для адаптивного відображення.']
 };
+const variants={
+ title:[['Несколько элементов title.','Оставьте один информативный title в head.'],['Multiple title elements.','Keep one descriptive title in the head.'],['Кілька елементів title.','Залиште один змістовний title у head.']],
+ meta_description:[['Несколько метаописаний.','Оставьте одно метаописание в head.'],['Multiple meta descriptions.','Keep one meta description in the head.'],['Кілька метаописів.','Залиште один метаопис у head.']],
+ canonical:[['Несколько ссылок canonical.','Оставьте одну согласованную ссылку canonical.'],['Multiple canonical links.','Keep a single consistent canonical link.'],['Кілька посилань canonical.','Залиште одне узгоджене посилання canonical.']],
+ h1:[['Пустой заголовок H1.','Добавьте содержательный текст в H1.'],['Empty H1 heading.','Add descriptive text to the H1.'],['Порожній заголовок H1.','Додайте змістовний текст у H1.']],
+ robots_noindex:[['В HTML обнаружена директива noindex.','Проверьте, намеренно ли страница закрыта от индексации; дополнительно проверьте HTTP X-Robots-Tag.'],['The HTML contains noindex.','Check whether noindex is intentional and inspect the HTTP X-Robots-Tag header.'],['HTML містить директиву noindex.','Перевірте, чи навмисно заборонено індексацію, а також заголовок HTTP X-Robots-Tag.']],
+ multiple_canonicals:[['Обнаружено несколько canonical-ссылок.','Оставьте одну согласованную canonical-ссылку.'],['Multiple canonical links.','Keep a single consistent canonical link.'],['Кілька канонічних посилань.','Залиште одне узгоджене канонічне посилання.']],
+};
 function localCheck(c,report){
  const column=locale==='en'?1:locale==='uk'?2:0;
- if(!column||!Object.hasOwn(advice,c.id))return c;
+ if(!column)return c;
+ const variant=Object.hasOwn(variants,c.id)&&variants[c.id];
+ if(variant&&c.evidence===variant[0][0]&&c.recommendation===variant[0][1]){
+  return {...c,evidence:variant[column][0],recommendation:variant[column][1]};
+ }
+ if(c.id==='structured_data_json'&&/^Невалидных блоков JSON-LD: [0-9]+$/.test(c.evidence)&&
+    c.recommendation==='Исправьте синтаксис JSON-LD и проверьте разметку валидатором.'){
+  return {...c,evidence:c.evidence.replace('Невалидных блоков JSON-LD',column===1?'Invalid JSON-LD blocks':'Некоректні блоки JSON-LD'),
+   recommendation:column===1?'Correct the JSON-LD syntax and validate the markup.':'Виправте синтаксис JSON-LD і перевірте розмітку валідатором.'};
+ }
+ if(!Object.hasOwn(advice,c.id))return c;
  const copy={...c},phrases=advice[c.id],uk=column===2;
  if(c.recommendation===phrases[0])copy.recommendation=phrases[column];
  const text=String(c.evidence);
