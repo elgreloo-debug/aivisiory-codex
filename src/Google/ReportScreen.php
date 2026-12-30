@@ -49,6 +49,22 @@ try {
         $host=$active['hostname'];
         $lang=WorkspaceText::locale($_GET['lang']??'en');
         $csrf=Security::csrfToken();
+        if (($_GET['psi']??null)==='1') {
+            require_once __DIR__.'/PageSpeedPanel.php';
+            $psi=new \AIVisiory\Google\ClientPageSpeed($db,$tenant,$user,$project);
+            $isPost=$_SERVER['REQUEST_METHOD']==='POST';
+            $page=filter_var(($isPost?$_POST['page']??0:$_GET['url_id']??0),FILTER_VALIDATE_INT,['options'=>['min_range'=>0]]);
+            if($page===false)throw new InvalidArgumentException();
+            $url=ProjectReports::target($db,$tenant,$project,$host,$page);
+            if($isPost)\AIVisiory\Google\PageSpeedPanel::post($psi,$project,$lang,true);
+            if(($_SERVER['HTTP_X_PAGESPEED_PANEL']??'')==='1'){
+                header('Content-Type: text/html; charset=utf-8');
+                \AIVisiory\Google\PageSpeedPanel::render($psi,$project,['id'=>$page,'url'=>$url],$csrf,$lang,true,true);
+                exit;
+            }
+            header('Location: /aivisiory/analysis-workspace?'.http_build_query(['google'=>1,'project_id'=>$project,'lang'=>$lang,'url_id'=>$page]).'#pagespeed-connect',true,303);
+            exit;
+        }
         if ($_SERVER['REQUEST_METHOD']==='POST') {
             Security::requireCsrf($_POST['csrf']??null);
             if (isset($_POST['trend'])) {
@@ -109,6 +125,14 @@ try {
     $status=$e instanceof InvalidArgumentException ? 422 : Security::errorCode($e);
     http_response_code($status===500?503:$status); exit;
 }
+$psiHtml='';
+if($project){
+    require_once __DIR__.'/PageSpeedPanel.php';
+    ob_start();
+    \AIVisiory\Google\PageSpeedPanel::render(new \AIVisiory\Google\ClientPageSpeed($db,$tenant,$user,$project),
+        $project,['id'=>$page,'url'=>$url],$csrf,$lang,true,true);
+    $psiHtml=ob_get_clean();
+}
 session_write_close();
 header('Content-Type: text/html; charset=utf-8');
 header('Cross-Origin-Opener-Policy: same-origin-allow-popups');
@@ -146,6 +170,10 @@ $t=WorkspaceText::get($lang);
 <section class="panel" id="gsc"><h2>Google Search Console</h2></section></div>
 <section class="panel" id="traffic-evidence" hidden></section>
 <section class="panel" id="merchant"><h2>Google Merchant Center</h2></section>
+<div id="google-speed">
+<?php if(!$project):?><section class="panel" id="speed-placeholder"><h2>Google PageSpeed Insights</h2>
+<p><?=$e(match($lang){'ru'=>'Откройте проект выше, чтобы добавить личный ключ.','uk'=>'Відкрийте проєкт вище, щоб додати особистий ключ.',default=>'Open a project above to add your own key.'})?></p></section><?php endif?>
+<?=$psiHtml?></div><p id="google-speed-status" role="status"></p>
 <section id="google-pages" class="panel"></section>
 <script type="application/json" id="report-config"><?=json_encode($config,JSON_HEX_TAG|JSON_THROW_ON_ERROR)?></script>
 <script src="/aivisiory/assets/js/traffic-evidence.js?v=<?=substr(hash_file('sha256',__DIR__.'/../../public/assets/js/traffic-evidence.js'),0,12)?>"></script>

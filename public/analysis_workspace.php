@@ -19,8 +19,10 @@ require_once __DIR__.'/../src/Account/WorkspaceReturn.php';
 require_once __DIR__.'/../src/Account/SessionTabs.php';
 use AIVisiory\Account\WorkspaceReturn;
 Security::headers();header('Content-Type: text/html; charset=UTF-8');header('Cache-Control: no-store');
+$psiPost=($_SERVER['REQUEST_METHOD']??'')==='POST'&&($_GET['psi']??null)==='1'
+ &&isset($_GET['project_id'])&&!array_diff(array_keys($_GET),['psi','project_id','lang'])&&!isset($_SERVER['HTTP_X_WORKSPACE_RETURN']);
 $historyPost=($_SERVER['REQUEST_METHOD']??'')==='POST'&&(in_array($_GET['research']??null,['50','73'],true)||isset($_GET['study']))&&isset($_GET['project_id'])&&!isset($_SERVER['HTTP_X_WORKSPACE_RETURN']);
-if(!$historyPost&&($_SERVER['REQUEST_METHOD']??'')!=='GET'){http_response_code(405);header('Allow: GET');exit;}
+if(!$psiPost&&!$historyPost&&($_SERVER['REQUEST_METHOD']??'')!=='GET'){http_response_code(405);header('Allow: GET');exit;}
 session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
 if(isset($_SERVER['HTTP_X_WORKSPACE_RETURN'])){
  // A visibility check must not extend an idle session or return any report data.
@@ -44,6 +46,9 @@ try {
  $projectPage=ProjectRepository::activePage($db,$id['tenant_id'],$id['user_id'],$integer('project_page'));
  $project=isset($_GET['project_id'])?$integer('project_id'):(int)($projectPage['items'][0]['id']??0);$active=$project>0?ProjectRepository::activeProject($db,$id['tenant_id'],$id['user_id'],$project):null;
  if($project&&!$active)throw new RuntimeException('FORBIDDEN');
+ require_once __DIR__.'/../src/Google/PageSpeedPanel.php';
+ if($project)$psiClient=new \AIVisiory\Google\ClientPageSpeed($db,$id['tenant_id'],$id['user_id'],$project);
+ if($psiPost)\AIVisiory\Google\PageSpeedPanel::post($psiClient,$project,$lang);
  if(isset($_GET['client_directory'])){
   if(!$active||!isset($_GET['project_id'])||$_GET['client_directory']!=='1'||$_SERVER['REQUEST_METHOD']!=='GET')throw new InvalidArgumentException('INVALID_REQUEST');
   require_once __DIR__.'/../src/Research/Menu.php';
@@ -199,6 +204,7 @@ $destinations=[
  'saved-report'=>$jump('Отчёт страницы','Звіт сторінки','Page report'),
  'project-reports'=>$jump('История','Історія','History'),
  'service-workbench'=>$jump('Анализ данных','Аналіз даних','Analyze data'),
+ 'pagespeed-connect'=>'Google PageSpeed Insights',
  'monitor-panel'=>$jump('Мониторинг','Моніторинг','Monitoring')
 ];
 if(\AIVisiory\Google\ProjectReports::client())$destinations['google-sources']='GSC · GA4';
@@ -220,6 +226,7 @@ if(\AIVisiory\Google\ProjectReports::client())$destinations['google-sources']='G
 <?php \AIVisiory\Research\Menu::display($project,$lang,$catalog,(int)$selected['id']);
 ?><p class="study-access"><a class="button" href="/aivisiory/analysis-workspace?project_id=<?=$project?>&amp;lang=<?=$e($lang)?>&amp;study=10"><?=$jump('Расширенный анализ и импорт','Розширений аналіз та імпорт','Advanced analysis and import')?></a></p><?php
 \AIVisiory\Research\ProjectAudit::render($project,$active['hostname'],$lang); ?>
+<?php \AIVisiory\Google\PageSpeedPanel::render($psiClient,$project,$selected,$csrf,$lang,$focus==='pagespeed'); ?>
 <?php if(\AIVisiory\Google\ProjectReports::client()):
  $googleHref='/aivisiory/analysis-workspace?google=1&project_id='.$project.'&lang='.$lang;?>
 <section class="panel" id="google-sources"><h2>Google Search Console · Google Analytics 4</h2>

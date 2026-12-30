@@ -1,0 +1,91 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\Google;
+use AIVisiory\ServiceWorkbench\Store;
+require_once __DIR__.'/../../scripts/assert_disposable_mysql_v228.php';
+require_once __DIR__.'/../support/LargeDatasetFixture.php';
+require_once __DIR__.'/../../src/Google/PageSpeedPanel.php';
+require_once __DIR__.'/../../src/ServiceWorkbench/View.php';
+require_once __DIR__.'/../../src/ServiceWorkbench/Pdf.php';
+function checkPsi(bool $ok,string $case):void{if(!$ok)throw new \RuntimeException($case);}
+function rejectsPsi(\Closure $fn,string $code):void{
+ try{$fn();}catch(\Throwable $e){if($e->getMessage()===$code)return;throw $e;}
+ throw new \RuntimeException('Expected '.$code);
+}
+// Capture the real request builder without allowing network activity.
+function curl_init($url){return (object)['url'=>$url];}
+function curl_setopt_array($ch,$opts){$ch->opts=$opts;return true;}
+function curl_getinfo($ch,$field){return $GLOBALS['http'];}
+function curl_exec($ch){
+ global $key,$target,$device,$wrong,$requests,$during;
+ ++$requests;
+ checkPsi(str_starts_with($ch->url,'https://www.googleapis.com/pagespeedonline/v5/runPagespeed?')
+   &&!str_contains($ch->url,$key)&&!$ch->opts[CURLOPT_FOLLOWLOCATION]
+   &&in_array('X-Goog-Api-Key: '.$key,$ch->opts[CURLOPT_HTTPHEADER],true),'Credential transport');
+ parse_str(parse_url($ch->url,PHP_URL_QUERY),$args);
+ checkPsi($args['url']===$target&&$args['strategy']===$device,'Request selection');
+ if($during)$during();
+ $body=json_encode(['lighthouseResult'=>['requestedUrl'=>$target,'finalUrl'=>$wrong?$target.'2':$target,
+  'fetchTime'=>gmdate('Y-m-d\TH:i:s.000\Z'),'configSettings'=>['formFactor'=>$device],
+  'categories'=>['performance'=>['score'=>0.83]],'audits'=>['largest-contentful-paint'=>['numericValue'=>2345,'numericUnit'=>'millisecond']]]]);
+ return $ch->opts[CURLOPT_WRITEFUNCTION]($ch,$body)===strlen($body);
+}
+putenv('AIVISIORY_PLATFORM_ENCRYPTION_KEY='.bin2hex(random_bytes(32)));
+$f=new \LargeDatasetFixture();
+$db=$f->db;$t=$f->tenant;$u=$f->user;$p=$f->projects[0];
+$target='https://large.example/p?item=42&lang=uk';$key=bin2hex(random_bytes(20));
+$device='mobile';$wrong=false;$http=200;$requests=0;$during=null;
+try{
+ $db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')->execute([$t,$p,$target,hash('sha256',$target,true)]);
+ $page=(int)$db->lastInsertId();
+ $a=new ClientPageSpeed($db,$t,$u,$p);
+ $b=new ClientPageSpeed($db,$t,$f->other,$p);
+ $c=new ClientPageSpeed($db,$t,$u,$f->projects[1]);
+ rejectsPsi(fn()=>$a->save('invalid'),'KEY_FORMAT');
+ $a->save($key);
+ checkPsi($a->state()==='saved'&&$b->state()==='empty'&&$c->state()==='empty','Member/project isolation');
+ rejectsPsi(fn()=>$b->run($page,$device,'en'),'NO_PERSONAL_KEY');
+ rejectsPsi(fn()=>$c->run($page,$device,'en'),'FORBIDDEN');
+ rejectsPsi(fn()=>$a->run($page,'tablet','en'),'INVALID_STRATEGY');
+ checkPsi($requests===0,'Unexpected request');
+ $q=$db->prepare('SELECT sealed_key FROM client_pagespeed_keys WHERE project_id=? AND user_id=?');
+ $q->execute([$p,$u]);$sealed=$q->fetchColumn();
+ checkPsi(!str_contains($sealed,$key),'Plaintext key');
+ $b->save(bin2hex(random_bytes(20)));
+ $db->prepare('UPDATE client_pagespeed_keys SET sealed_key=? WHERE project_id=? AND user_id=?')->execute([$sealed,$p,$f->other]);
+ rejectsPsi(fn()=>$b->run($page,$device,'en'),'DECRYPT_FAILED');
+ $b->remove();
+ $reset=fn()=>$db->prepare('UPDATE client_pagespeed_keys SET next_run=NULL WHERE project_id=? AND user_id=?')->execute([$p,$u]);
+ foreach(['mobile','desktop'] as $device){
+  $reset();
+  $run=$a->run($page,$device,'ru');
+  $stored=Store::get($db,$t,$u,$p,$run['id']);
+  checkPsi($a->state()==='verified'&&$run['score']==83&&$run['lcp']==2345&&$stored['result']['url']===$target
+   &&$stored['result']['detail']['pagespeed_lab']['device']===$device&&!str_contains(json_encode($stored),$key),'Stored measurement');
+  $html=\AIVisiory\ServiceWorkbench\View::render($stored,'ru');
+  checkPsi(str_contains($html,'Lighthouse · '.$device.' · 83/100 · LCP 2345 ms')&&!str_contains($html,$key),'Report HTML');
+  $pdf=\AIVisiory\ServiceWorkbench\Pdf::render($stored,'ru');
+  checkPsi(str_starts_with($pdf,'%PDF-1.4')&&str_ends_with($pdf,"%%EOF\n"),'PDF');
+  rejectsPsi(fn()=>$a->run($page,$device,'ru'),'PSI_WAIT');
+ }
+ foreach(['ru','uk','en'] as $lang){
+  ob_start();PageSpeedPanel::render($a,$p,['id'=>$page,'url'=>$target],str_repeat('f',64),$lang,true);$html=ob_get_clean();
+  checkPsi(!str_contains($html,$key)&&str_contains($html,'type="password"')&&str_contains($html,'value="remove"')
+   &&str_contains($html,'item=42&amp;lang=uk'),'Key exposure or bad controls');
+ }
+ foreach([403=>'PSI_ACCESS',429=>'PSI_QUOTA',500=>'PSI_NETWORK'] as $http=>$error){
+  $reset();rejectsPsi(fn()=>$a->run($page,$device,'en'),$error);
+ }
+ $http=200;$wrong=true;$reset();rejectsPsi(fn()=>$a->run($page,$device,'en'),'PAGESPEED_SCOPE_MISMATCH');
+ $wrong=false;$reset();$during=fn()=>$a->remove();
+ rejectsPsi(fn()=>$a->run($page,$device,'en'),'PSI_CHANGED');
+ checkPsi($a->state()==='empty','Disconnect');
+ $q=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE project_id=?');$q->execute([$p]);
+ checkPsi((int)$q->fetchColumn()===2,'Unexpected history entry');
+ $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE user_id=? AND project_id=?')->execute([$u,$p]);
+ rejectsPsi(fn()=>$a->save($key),'FORBIDDEN');
+ echo "PASS isolated personal PageSpeed keys, device, scope, report, quota, revoke and disconnect\n";
+}finally{
+ foreach(['service_runs','project_urls'] as $table)$db->prepare("DELETE FROM $table WHERE project_id=?")->execute([$p]);
+ $f->cleanup();
+}

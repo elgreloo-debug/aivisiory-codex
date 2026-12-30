@@ -81,6 +81,50 @@
   for(const guard of guards) guard(data.choices);
   return data.window;
  }
+ // Keep the other Google connections alive while changing a personal PageSpeed key.
+ const speedRoot=el('google-speed'),speedStatus=el('google-speed-status');
+ let speedBusy=false;
+ function syncSpeedPanel(){
+  if(!speedRoot)return;
+  const saved=Number(targetId)>0;
+  speedRoot.querySelectorAll('.psi-page').forEach(field=>field.value=saved?targetId:'0');
+  if(el('psi-target'))el('psi-target').textContent=saved?url:'';
+  if(el('psi-select'))el('psi-select').hidden=saved;
+  if(el('psi-run'))el('psi-run').disabled=!saved||speedBusy;
+ }
+ async function updateSpeedPanel(body){
+  if(!speedRoot||speedBusy||!cfg.project)return;
+  const selected=targetId,project=cfg.project;
+  speedBusy=true;
+  speedRoot.querySelectorAll('button').forEach(button=>button.disabled=true);
+  speedStatus.textContent=loading;
+  try{
+   const response=await fetch(endpoint+'&psi=1&url_id='+(Number(selected)>0?selected:'0'),{
+    method:body?'POST':'GET',body,headers:{'X-PageSpeed-Panel':'1'},redirect:'error',
+    signal:AbortSignal.timeout(70000)
+   });
+   if(!response.ok||project!==cfg.project)throw Error();
+   const fragment=new DOMParser().parseFromString(await response.text(),'text/html').getElementById('pagespeed-connect');
+   if(!fragment)throw Error();
+   if(selected!==targetId)fragment.querySelector('.psi-result')?.remove();
+   speedRoot.replaceChildren(fragment);
+   speedStatus.textContent='';
+  }catch{
+   speedStatus.textContent=tr('Unable to refresh PageSpeed. Check your session.','Не удалось обновить PageSpeed. Проверьте сеанс.','Не вдалося оновити PageSpeed. Перевірте сеанс.');
+  }finally{
+   speedBusy=false;
+   speedRoot.querySelectorAll('button').forEach(button=>button.disabled=false);
+   syncSpeedPanel();
+  }
+ }
+ speedRoot?.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(speedBusy)return;
+  const form=event.target,body=new FormData(form);
+  body.set('action',form.querySelector('button[name="action"]').value);
+  if(form.elements.key)form.elements.key.value='';
+  updateSpeedPanel(body);
+ });
  const unsaved=add(el('saved-pages'),'div');
  unsaved.hidden=true;
  add(unsaved,'p',tr('Unsaved URL. Reloading will reset the selection.',
@@ -88,10 +132,13 @@
   'URL не збережено. Після оновлення вибір скинеться.'));
  const saveDirect=button(unsaved,tr('Save page','Сохранить страницу','Зберегти сторінку'),()=>savePage(url,saveDirect));
  function rememberTarget(){
+  syncSpeedPanel();
+  speedRoot?.querySelector('.psi-result')?.remove();
   unsaved.hidden=targetId!=='live';
   history.replaceState(null,'',endpoint+(targetId==='live'?'':'&url_id='+targetId));
  }
  function options(rows) {
+  syncSpeedPanel();
   page.replaceChildren(new Option(projectLabel(),'0'));
   if(targetId==='live') {const found=rows.find(item=>item.url===url);if(found){targetId=String(found.id);rememberTarget();}}
   if(url && !rows.some(item=>String(item.id)===targetId)) page.add(new Option(url,targetId));
@@ -1121,6 +1168,7 @@
    const result=await request(endpoint,{method:'POST',body:new URLSearchParams({csrf:cfg.csrf,domain:host})});
    Object.assign(cfg,result);
    endpoint+='&project_id='+cfg.project;
+   updateSpeedPanel();
    history.replaceState(null,'',endpoint);
    document.dispatchEvent(new CustomEvent('aivisiory:google-project',{detail:cfg.project}));
    showProject();

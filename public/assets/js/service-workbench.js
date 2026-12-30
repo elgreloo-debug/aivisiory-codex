@@ -26,6 +26,10 @@
    else if(Object.hasOwn(names,key)){add(list,'li',l.external+': '+names[key]);if(['gsc','ga4'].includes(key))google=true;else external=true;}
   }
   if(google){const link=add(root,'a',l.google,'button secondary');link.href='/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:c.project,lang:c.lang,google:1});add(root,'p',l.google_note,'muted');}
+  if(copy.sources.includes('pagespeed')){
+   const psi=add(root,'a','Google PageSpeed Insights','button secondary');
+   psi.href='#pagespeed-connect';
+  }
   if(external)add(root,'p',l.provider_note,'muted');
  }
  function localizedResult(saved){
@@ -484,6 +488,7 @@
   if(related)related.before(root.querySelector('.service-next'));
  }
  function render(saved){const root=by('service-content'),r=localizedResult(saved),l=pageLabels();root.replaceChildren();add(root,'h3',t.report+' #'+saved.id+' · '+serviceTitle(r.service));add(root,'p',state(r.status));renderReportSource(root,r);
+  if(r.detail?.pagespeed_lab?.summary)add(root,'p',r.detail.pagespeed_lab.summary);
   if(c.service_help?.[r.service]){
    const explanation=add(root,'details','','service-about');
    add(explanation,'summary',c.help_labels[0]);

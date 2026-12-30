@@ -4,6 +4,12 @@
  const c=JSON.parse(configNode.textContent);if(!c.project)return;
  const t=c.text,byId=id=>document.getElementById(id),message=byId('workflow-message');
  const add=(parent,tag,text,className='')=>{const node=document.createElement(tag);node.textContent=String(text);if(className)node.className=className;parent.append(node);return node;};
+ function openPageSpeed(){
+  const panel=byId('pagespeed-connect');
+  if(panel&&location.hash==='#pagespeed-connect')panel.querySelector('details').open=true;
+ }
+ window.addEventListener('hashchange',openPageSpeed);
+ openPageSpeed();
  const googleLink=byId('google-page');
  if(googleLink){
   const domainLink=byId('google-sources')?.querySelector('a:not(#google-page)');
@@ -85,6 +91,9 @@
  });
  let selectionRevision=0,savingPage=false;
  selectedId.addEventListener('change',()=>{
+  document.querySelectorAll('#pagespeed-connect .psi-page').forEach(field=>field.value=selectedId.value);
+  if(byId('psi-target'))byId('psi-target').textContent=selectedUrl.textContent;
+  if(byId('psi-run'))byId('psi-run').disabled=!Number(selectedId.value);
   selectionRevision++;
   if(savingPage){
    byId('analyze-save').disabled=true;

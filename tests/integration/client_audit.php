@@ -27,6 +27,8 @@ function startAuditServer(bool $offline):array {
  $address=stream_socket_get_name($socket,false);
  fclose($socket);
  $env=getenv();
+ $env['AIVISIORY_GOOGLE_REPORTS_CLIENT_ID']='1234-test.apps.googleusercontent.com';
+ $env['AIVISIORY_PLATFORM_ENCRYPTION_KEY']=bin2hex(random_bytes(32));
  if($offline)$env['AIVISIORY_DSN']='intentionally-unavailable';
  $server=proc_open([PHP_BINARY,'-d','session.save_path='.session_save_path(),'-S',$address,'-t','public','scripts/dev_router.php'],[],$pipes,null,$env);
  if(!is_resource($server))throw new RuntimeException('SERVER_START_FAILED');
@@ -38,9 +40,10 @@ function startAuditServer(bool $offline):array {
  proc_terminate($server);proc_close($server);
  throw new RuntimeException('SERVER_NOT_READY');
 }
-function auditHttp(string $path,array $post=[],bool $auth=true):array {
+function auditHttp(string $path,array $post=[],bool $auth=true,bool $panel=false):array {
  global $base,$sid;
  $opts=['follow_location'=>0,'ignore_errors'=>true,'timeout'=>8,'header'=>$auth?"Cookie: PHPSESSID=$sid\r\n":''];
+ if($panel)$opts['header'].="X-PageSpeed-Panel: 1\r\n";
  if($post){
   $opts['method']='POST';
   $opts['header'].="Content-Type: application/x-www-form-urlencoded\r\n";
@@ -95,6 +98,32 @@ try{
  }
  if((int)$db->query("SELECT COUNT(*) FROM seo_jobs WHERE status IN ('queued','running')")->fetchColumn())throw new RuntimeException('IDLE_DISPOSABLE_SEO_QUEUE_REQUIRED');
  $url=(int)$db->query("SELECT id FROM project_urls WHERE project_id=$p")->fetchColumn();
+ $psi='analysis-workspace?psi=1&project_id='.$p.'&lang=ru';
+ $secret=bin2hex(random_bytes(22));
+ $saveKey=['action'=>'save','page'=>$url,'key'=>$secret,'csrf'=>$token];
+ checkAudit(auditHttp($psi,['csrf'=>'bad']+$saveKey)[0]===403,'PageSpeed CSRF');
+ checkAudit(auditHttp($psi,$saveKey)[0]===303,'PageSpeed save');
+ foreach(['ru','uk','en'] as $locale){
+  [$status,$screen]=auditHttp('analysis-workspace?project_id='.$p.'&url_id='.$url.'&focus_service=pagespeed&lang='.$locale);
+  checkAudit($status===200&&str_contains($screen,'id="psi-run"')&&str_contains($screen,'id="pagespeed-connect"')
+   &&!str_contains($screen,$secret),'PageSpeed private panel '.$locale);
+ }
+ checkAudit(auditHttp($psi,['csrf'=>$token,'page'=>$url,'action'=>'remove'])[0]===303,'PageSpeed remove');
+ checkAudit(!str_contains(auditHttp('analysis-workspace?project_id='.$p)[1],'id="psi-run"'),'PageSpeed disconnected');
+ $google='analysis-workspace?google=1&project_id='.$p.'&url_id='.$url;
+ foreach(['ru','uk','en'] as $locale){
+  [$status,$screen]=auditHttp($google.'&lang='.$locale);
+  checkAudit($status===200&&str_contains($screen,'id="ga4"')&&str_contains($screen,'id="gsc"')&&str_contains($screen,'id="merchant"')
+    &&str_contains($screen,'id="pagespeed-connect"')&&str_contains($screen,'name="key"'),'Same Google screen '.$locale.' '.$status);
+ }
+ $fragment=$google.'&lang=ru&psi=1';
+ checkAudit(auditHttp($fragment,['csrf'=>'bad']+$saveKey,true,true)[0]===403,'Google PageSpeed CSRF');
+ [$status,$panel]=auditHttp($fragment,$saveKey,true,true);
+ checkAudit($status===200&&str_contains($panel,'id="psi-run"')&&!str_contains($panel,'id="ga4"')&&!str_contains($panel,$secret),'Inline save '.$status);
+ [$status,$panel]=auditHttp($fragment,[],true,true);
+ checkAudit($status===200&&str_contains($panel,'id="psi-target"')&&str_contains($panel,'/one'),'Refresh selected PageSpeed URL');
+ [$status,$panel]=auditHttp($fragment,['action'=>'remove','csrf'=>$token,'page'=>$url],true,true);
+ checkAudit($status===200&&!str_contains($panel,'id="psi-run"'),'Inline removal');
  $post=['project_id'=>$p,'csrf'=>$token,'url_id'=>$url,'url_ids'=>json_encode([$url,$url])];
  checkAudit(auditHttp('page-check-enqueue',['url_id'=>0]+$post)[0]===422,'invalid single ID');
  foreach([['bad'],json_encode((object)[0=>$url]),'[]','[true]'] as $bad){

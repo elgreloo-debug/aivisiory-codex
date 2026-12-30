@@ -88,6 +88,7 @@ final class ServicePageCopy
             if($project>0)$out.='<a class="button secondary" href="'.self::e('/aivisiory/analysis-workspace?'.http_build_query(['project_id'=>$project,'lang'=>self::locale($lang),'google'=>1])).'">'.self::e($t['google']).'</a>';
             $out.='<p class="muted">'.self::e($t['google_note']).'</p>';
         }
+        if($project>0&&in_array('pagespeed',$sources,true))$out.='<a class="button secondary" href="#pagespeed-connect">Google PageSpeed Insights</a>';
         if($external)$out.='<p class="muted">'.self::e($t['provider_note']).'</p>';
         return $out;
     }
