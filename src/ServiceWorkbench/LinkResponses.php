@@ -6,7 +6,7 @@ require_once __DIR__.'/../Seo/HtmlEvidenceInput.php';
 use AIVisiory\Crawl\UrlReference;
 /** Classify supplied HTTP observations only. No requests, redirect following or live validation. */
 final class LinkResponses {
- public const VERSION='service-workbench-20261109-link-factors';
+ public const VERSION='service-workbench-20261230-link-location';
  public static function limitation(string $lang):string {return match($lang){
   'ru'=>'Только предоставленные HTTP-наблюдения (USER_IMPORTED_DATA): подлинность и актуальность не проверены.404/410 означают отсутствие цели в этом наблюдении; ограничения доступа,429, ошибки сервера и неподтверждённые редиректы не доказывают битую или исправную ссылку. Отсутствующие ответы остаются неизвестными. Статус2xx не подтверждает содержимое, фрагмент, отсутствие soft404 или здоровье ссылок всего сайта.',
   'uk','ua'=>'Лише надані HTTP-спостереження (USER_IMPORTED_DATA): справжність та актуальність не перевірено.404/410 означають відсутність цілі в цьому спостереженні; обмеження доступу,429, помилки сервера та непідтверджені редиректи не доводять битого чи справного посилання. Відсутні відповіді залишаються невідомими. Статус2xx не підтверджує вміст, фрагмент, відсутність soft404 чи стан посилань усього сайту.',
@@ -16,15 +16,28 @@ final class LinkResponses {
   $doc=new \DOMDocument();$prior=libxml_use_internal_errors(true);try{$doc->loadHTML('<?xml encoding="UTF-8">'.$html,LIBXML_NONET|LIBXML_NOERROR|LIBXML_NOWARNING);}finally{libxml_clear_errors();libxml_use_internal_errors($prior);}
   $xp=new \DOMXPath($doc);$base=$url;$baseNode=$xp->query('//base[@href]')->item(0);
   if($baseNode!==null)try{$base=UrlReference::resolve($url,trim($baseNode->getAttribute('href')));}catch(\InvalidArgumentException $e){throw new \InvalidArgumentException('INVALID_LINK_BASE');}
-  $targets=[];
-  foreach($xp->query('//a[@href]') as $a){$ref=trim($a->getAttribute('href'));if($ref===''||str_starts_with($ref,'#'))continue;try{$targets[UrlReference::resolve($base,$ref)]=true;}catch(\InvalidArgumentException $e){}}
+  // Count a[href] in DOM order, including fragment links, so the position can be reproduced.
+  // Keep the raw href, anchor text and fragments out of persisted location evidence.
+  $targets=[];$position=0;
+  foreach($xp->query('//a[@href]') as $a){
+   ++$position;
+   $ref=trim($a->getAttribute('href'));
+   if($ref===''||str_starts_with($ref,'#'))continue;
+   try{$target=UrlReference::resolve($base,$ref);}catch(\InvalidArgumentException $e){continue;}
+   $targets[$target]??=[
+    'first_link_position'=>$position,
+    'first_path_relative'=>!preg_match('~^(?:[a-z][a-z0-9+.-]*:|/|\?)~i',$ref),
+    'link_occurrences'=>0,
+   ];
+   ++$targets[$target]['link_occurrences'];
+  }
   $seen=[];$observations=[];$broken=[];$times=[];$available=0;$unresolved=0;
   foreach($rows as $row){
    $target=Input::url($row['url']??null);if(!isset($targets[$target])||isset($seen[$target]))throw new \InvalidArgumentException('UNLINKED_OR_DUPLICATE_RESPONSE');$seen[$target]=true;
    $status=Input::integer($row['status']??null,100,599);$at=Input::stamp($row['observed_at']??null);$times[]=$at;
    $classification=match(true){$status>=200&&$status<300=>'AVAILABLE',in_array($status,[404,410],true)=>'NOT_FOUND',in_array($status,[401,403,407],true)=>'ACCESS_RESTRICTED',$status===429=>'RATE_LIMITED',$status>=500=>'SERVER_ERROR',$status>=300&&$status<400&&$status!==304=>'REDIRECT_UNVERIFIED',default=>'HTTP_UNRESOLVED'};
    $item=['url'=>$target,'status'=>$status,'observed_at'=>$at,'classification'=>$classification,'internal'=>UrlReference::origin($target)===UrlReference::origin($url)];$observations[]=$item;
-   if($classification==='NOT_FOUND')$broken[]=$item;elseif($classification==='AVAILABLE')$available++;else $unresolved++;
+   if($classification==='NOT_FOUND')$broken[]=$item+$targets[$target];elseif($classification==='AVAILABLE')$available++;else $unresolved++;
   }
   $keys=array_keys($targets);sort($keys,SORT_STRING);$observedTargets=array_keys($seen);sort($observedTargets,SORT_STRING);sort($times,SORT_STRING);
   $internalTargets=count(array_filter($keys,static fn($target)=>UrlReference::origin($target)===UrlReference::origin($url)));$internalResponses=count(array_filter($observations,static fn($row)=>$row['internal']));

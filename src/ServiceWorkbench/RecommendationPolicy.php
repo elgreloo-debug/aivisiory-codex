@@ -42,6 +42,34 @@ final class RecommendationPolicy {
     'После изменения повторите проверку по тем же показателям. Наблюдения не доказывают причину и не гарантируют улучшения.',
     'Після зміни повторіть перевірку за тими самими показниками. Спостереження не доводять причину й не гарантують поліпшення.'
    ][$locale];
+   if($check['code']==='BROKEN_LINK_TARGET'&&isset($check['evidence']['first_link_position'])){
+    $link=$check['evidence'];
+    $locate=[
+     'Find link %d among a[href] elements in the source HTML. Number of links to this destination in the HTML is %d.',
+     'Найдите ссылку №%d среди элементов a[href] в исходном HTML. Число ссылок на этот адрес в HTML — %d.',
+     'Знайдіть посилання №%d серед елементів a[href] у вихідному HTML. Кількість посилань на цю адресу в HTML — %d.',
+    ][$locale];
+    $reason=[
+     'The supplied HTTP response was %d. Verify the destination and update href if necessary.',
+     'В полученном ответе зафиксирован HTTP %d. Проверьте адрес назначения и при необходимости измените href.',
+     'У наданій відповіді зафіксовано HTTP %d. Перевірте адресу призначення та за потреби змініть href.',
+    ][$locale];
+    $relative=[
+     'The first link uses a relative path. Check the document base URL. For a path from the site root, start with /.',
+     'Указанная ссылка использует относительный путь. Проверьте базовый URL документа. Путь от корня сайта начинается с /.',
+     'Вказане посилання використовує відносний шлях. Перевірте базову URL-адресу документа. Шлях від кореня сайту починається з /.',
+    ][$locale];
+    $verify=[
+     'Follow the link from the original page, confirm the intended content and repeat the check with fresh HTTP responses.',
+     'Перейдите по ссылке с исходной страницы, проверьте содержимое и повторите анализ со свежими HTTP-ответами.',
+     'Перейдіть за посиланням із вихідної сторінки, перевірте вміст і повторіть аналіз із новими HTTP-відповідями.',
+    ][$locale];
+    $find=sprintf($locate,$link['first_link_position'],$link['link_occurrences']);
+    $action=sprintf($reason,$link['status']).($link['first_path_relative']?' '.$relative:'');
+    $rec['recommended_fix']=$find.' '.$action;
+    $rec['implementation_steps']=[$find,$action,$verify];
+    $rec['verification_method']=$verify;
+   }
    if($check['code']==='SERVICE_OPPORTUNITY'){
     $action=match($check['factors'][0]??null){
      'P01'=>[
