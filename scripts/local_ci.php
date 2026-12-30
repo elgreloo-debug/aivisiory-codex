@@ -16,8 +16,8 @@ if ($batch) {
 $extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 $reportPages=preg_match('/^report-pages-(chromium|firefox|webkit|iphone)$/D',$profile,$reportParts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !$reportPages && !in_array($profile, ['page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !$reportPages && !in_array($profile, ['client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php client-journey|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -162,6 +162,7 @@ try {
             throw new RuntimeException("PHP diagnostics in $log");
         echo "P0 offline checks: ".count($names)." suites; static/mock evidence only where applicable\n";
     } elseif ($profile==='service-pages') {
+        launchLocal(['php','tests/cabinet_design_contract.php'],$log);
         launchLocal(['python3','-B','tests/service_page_copy_static_20261228.py'],$log);
         launchLocal(['node','tests/service_page_copy_ui_20261228.cjs'],$log);
         launchLocal(['node','tests/service_brief_semantics_20261228.cjs'],$log);
@@ -177,7 +178,24 @@ try {
         }
     } else {
         disposableMysql($dir,$server);
-        if ($profile==='page-url') {
+        if (in_array($profile,['client-journey','cabinet-gallery'],true)) {
+            $port=$profile==='cabinet-gallery'?8137:8123;
+            if($profile==='cabinet-gallery')putenv('AIVISIORY_LARGE_DATASET_ENABLED=YES');
+            putenv('AIVISIORY_MAIL_ENCRYPTION_KEY='.bin2hex(random_bytes(32)));
+            putenv("AIVISIORY_PUBLIC_URL=http://127.0.0.1:$port/aivisiory");
+            putenv("DASHBOARD_ADDRESS=127.0.0.1:$port");
+            putenv('AIVISIORY_PRACTICE_WALLET=YES');
+            localResearchWeb($dir,$port,$web,true);
+            if ($profile==='client-journey') {
+                launchLocal(['php','tests/practice_wallet.php'],$log);
+                launchLocal(['node','tests/integration/client_signup_journey.cjs'],$log);
+            } else {
+                putenv("AIV_GALLERY_DIR=$dir/gallery");
+                launchLocal(['python3','-B','tests/integration/cabinet_gallery.py'],$log);
+            }
+            if (preg_match('/(?:Warning|Notice|Fatal error|Deprecated|Parse error):/i',file_get_contents("$dir/http.log")))
+                throw new RuntimeException('PHP diagnostics during browser run');
+        } elseif ($profile==='page-url') {
             // One fresh, migrated database. Keep all receipts outside the checkout.
             mkdir("$dir/sessions",0700);
             putenv('AIVISIORY_RATE_SECRET='.bin2hex(random_bytes(32)));

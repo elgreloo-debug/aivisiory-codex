@@ -44,7 +44,8 @@ final class ClientRail {
         if($project)$out.='<div class="cr-host">'.$text('Проект','Проєкт','Project').'<strong>'.str_replace(['.','-'],['.<wbr>','-<wbr>'],$escape($host)).'</strong></div>';
         if($project){
             require_once __DIR__.'/../Research/Menu.php';
-            $out.='<script type="application/json" id="client-tool-directory">'.json_encode(
+            $large=getenv('AIVISIORY_ENV')==='test' && getenv('AIVISIORY_LARGE_DATASET_ENABLED')==='YES';
+            $out.='<script type="application/json" id="client-tool-directory"'.($large?' data-large-enabled="yes"':'').'>'.json_encode(
                 \AIVisiory\Research\Menu::directory($lang),JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP
             ).'</script>';
         }

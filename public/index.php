@@ -20,7 +20,7 @@ function dashboardError(int $status,string $locale,string $message,int $project=
  http_response_code($status);
  $url='/aivisiory/dashboard?lang='.$locale.($project?'&amp;project_id='.$project:'');
  $label=['en'=>'Back to dashboard','ru'=>'Вернуться в кабинет','uk'=>'Повернутися до кабінету'][$locale];
- echo '<!doctype html><html lang="'.$locale.'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.$label.'</title><main><h1 role="alert">'.$message.'</h1><a href="'.$url.'">'.$label.'</a></main></html>';
+ echo '<!doctype html><html lang="'.$locale.'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.$label.'</title><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><body class="cabinet-access"><main><header><strong>AIVisiory.com</strong></header><section class="card"><h1 role="alert">'.$message.'</h1><a href="'.$url.'">'.$label.'</a></section></main></body></html>';
  exit;
 }
 $active=0;

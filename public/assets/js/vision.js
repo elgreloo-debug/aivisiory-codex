@@ -273,11 +273,11 @@ if(!q('body>aside')){
       quick('page-set-panel',t('Сравнение страниц','Порівняння сторінок','Compare pages')),
       quick('network-history',t('История HTTP-проверок','Історія HTTP-перевірок','HTTP check history')),
       link(t('Импорт GSC и GA4','Імпорт GSC і GA4','Import GSC and GA4'),base+'batch-imports?lang='+lang+'&project_id='+project),
-      link(t('Большие наборы данных','Великі набори даних','Large datasets'),base+'large-datasets?lang='+lang+'&project_id='+project),
+      ...(directorySource?.dataset.largeEnabled==='yes'?[link(t('Большие наборы данных','Великі набори даних','Large datasets'),base+'large-datasets?lang='+lang+'&project_id='+project)]:[]),
       quick('groq-import',t('Импорт ответов ИИ','Імпорт відповідей ШІ','Import AI responses')),
       quick('groq-job',t('Задания Groq','Завдання Groq','Groq jobs'))
     ]);
-    pages.after(menu,factors,inputs);
+    history.after(menu,factors,inputs);
     const tools=[];
     const updateLinks=()=>{
       for(const a of all('[data-page-target]',rail)){
@@ -377,9 +377,8 @@ if(!q('body>aside')){
       selected?.removeAttribute('aria-current');
       checks.setAttribute('aria-current','page');
     }
-    rail.append(pages,plan,
-      group(t('Анализ сайта','Аналіз сайту','Site analysis'),[audit,checks,...tools]),
-      group(t('Отчёты и контроль','Звіти й контроль','Reports and tracking'),[tasks,monitor,history,reports]));
+    rail.append(pages,monitor,tasks,history,items[6],audit,...tools,
+      group(t('Отчёты и план','Звіти й план','Reports and plan'),[reports,plan,checks]));
     addDirectory();
   }else if(q('#report-config')){
     rail.append(...items.slice(2));
@@ -410,6 +409,12 @@ if(!q('body>aside')){
     link(t('Уведомления','Сповіщення','Notifications'),account('notifications')),
     link(t('Безопасность','Безпека','Security'),base+'account-security?lang='+lang)
   ]));
+  const balance=foot.querySelector('a[href*="/dashboard/wallet"]');
+  if(balance){
+    balance.classList.add('v-wallet-link');
+    const amount=q('#available-balance')?.textContent.trim();
+    if(amount&&/^\$[0-9]+\.[0-9]{2}$/.test(amount))balance.append(node('strong','',amount));
+  }
   rail.append(foot);
   if(!q('[aria-current]',rail)){
     const section={

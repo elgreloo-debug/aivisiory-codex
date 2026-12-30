@@ -14,6 +14,8 @@ use AIVisiory\Infrastructure\Db;
 use AIVisiory\Finance\WalletReadRepository;
 use AIVisiory\Finance\WalletTopUpRepository;
 use AIVisiory\Finance\WalletPage;
+require_once __DIR__.'/../src/Finance/PracticeWallet.php';
+use AIVisiory\Finance\PracticeWallet;
 Security::headers();header('Content-Type: text/html; charset=UTF-8');header('Cache-Control: no-store');
 $method=$_SERVER['REQUEST_METHOD']??'';
 if(!in_array($method,['GET','POST'],true)){http_response_code(405);header('Allow: GET, POST');exit;}
@@ -33,7 +35,12 @@ try{
  if($method==='POST'){
   Security::requireCsrf($_POST['csrf']??null);
   if(!preg_match('~^application/x-www-form-urlencoded(?:\s*;|$)~i',(string)($_SERVER['CONTENT_TYPE']??'')))throw new InvalidArgumentException('INVALID_FORM');
-  if (($_POST['action']??'')==='limit') {
+  if (($_POST['action']??'')==='practice') {
+   if (!PracticeWallet::enabled()) throw new InvalidArgumentException('DEMO_DISABLED');
+   PracticeWallet::handle($_SESSION,$identity,$_POST);
+   header('Location: /aivisiory/dashboard/wallet?lang='.$lang.'#practice-wallet',true,303);
+   exit;
+  } elseif (($_POST['action']??'')==='limit') {
    try {
     \AIVisiory\Finance\SpendingLimit::update($db,$identity['user_id'],$_POST['monthly_limit']??null,$_POST['version']??null);
     $message=match($lang){'ru'=>'Лимит сохранён.','uk'=>'Ліміт збережено.',default=>'Limit saved.'};
@@ -48,6 +55,7 @@ try{
   }
  }
  $data=WalletReadRepository::read($db,$identity['user_id'],(int)$before,$grid,(int)$through);
+ if(PracticeWallet::enabled())$data['practice']=PracticeWallet::handle($_SESSION,$identity,[]);
  if($data['reset']??false)$grid=new Grid(['grid_page'=>'1']+$_GET,$lang,20,$columns);
  if($data['rows'])$data['tools']=$grid->controls(['lang'=>$lang,'before'=>$before,'through'=>$data['through']],$data['total']);
  if(($data['newer']??false)||$before!=='0'){
@@ -59,6 +67,6 @@ try{
  $message=$t[$e->getMessage()==='CSRF_INVALID'?'csrf':($e instanceof InvalidArgumentException?'invalid':'unavailable')];
  $data=['available_cents'=>0,'reserved_cents'=>0,'rows'=>[],'topups'=>[],'next'=>0];
  // On failed reads do not display fabricated zero balances.
- echo '<!doctype html><html lang="'.$lang.'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.htmlspecialchars($t['title'],ENT_QUOTES,'UTF-8').'</title><p role="alert">'.htmlspecialchars($message,ENT_QUOTES,'UTF-8').'</p></html>';exit;
+ echo '<!doctype html><html lang="'.$lang.'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.htmlspecialchars($t['title'],ENT_QUOTES,'UTF-8').'</title><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><body class="cabinet-access"><main><header><strong>AIVisiory.com</strong></header><section class="card"><p role="alert">'.htmlspecialchars($message,ENT_QUOTES,'UTF-8').'</p></section></main></body></html>';exit;
 }
 echo WalletPage::render($data,$lang,Security::csrfToken(),$message);

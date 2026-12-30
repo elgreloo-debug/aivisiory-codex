@@ -818,3 +818,23 @@ body nav.client-rail .v-tool-links a{align-items:start;flex-direction:column;gap
 body nav.client-rail .v-tool-links small{color:#babbed;font-size:.74rem}
 body nav.client-rail .v-tool-links a[aria-current] small{color:white}
 body nav.client-rail #client-services[open]{border-bottom:1px solid #444468;padding-bottom:.6rem}
+
+/* A separate sandbox example, never a replacement for the ledger. */
+#practice-wallet{border-inline-start:4px solid var(--blue);margin-block:1rem;padding:clamp(.85rem,2vw,1.5rem)}
+#practice-wallet dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr));gap:.65rem}
+#practice-wallet dl div{background:#f2f0ff;color:#4224ac;border-radius:10px;padding:.85rem}
+#practice-wallet dt{font-size:.88rem}
+#practice-wallet dd{margin:.3rem 0 0;font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
+#practice-wallet button{white-space:normal;overflow-wrap:anywhere;min-height:44px;max-width:100%}
+
+/* Client screens share the same rail, surface and focus treatment. */
+body nav.client-rail .cr-heading{border-top:1px solid #393953;margin:.65rem .25rem 0;padding:1rem .4rem .5rem}
+body nav.client-rail a.v-wallet-link{border:1px solid #555673;background:#ffffff0d;border-radius:12px;padding:12px;flex-wrap:wrap}
+body nav.client-rail a.v-wallet-link strong{display:block;width:100%;padding-inline-start:1.7rem;overflow-wrap:anywhere}
+body nav.client-rail a.v-wallet-link:is(:hover,[aria-current]){background:#362979}
+body.cabinet-access main{padding-inline:clamp(.65rem,3vw,1.25rem);box-sizing:border-box}
+body.cabinet-access .card{background:white;border-radius:14px;overflow-wrap:anywhere;color:var(--ink)}
+body.cabinet-access .card :is(input,button,select){min-width:0;max-width:100%;box-sizing:border-box}
+body.cabinet-access .card a{color:#4527bd}
+body.cabinet-access main .card h1{margin-top:0}
+body.cabinet-access main header strong{display:block;color:white;font-size:1.35rem;padding-block:1rem}

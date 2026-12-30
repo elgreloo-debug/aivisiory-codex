@@ -23,7 +23,7 @@ final class BatchImportText {
   $lang=self::locale($lang);$code=match($status){401=>'UNAUTHENTICATED',403=>'FORBIDDEN',404=>'NOT_FOUND',405=>'METHOD_NOT_ALLOWED',422=>'INVALID_PROJECT',default=>'SERVICE_UNAVAILABLE'};
   $message=$code==='INVALID_PROJECT'?match($lang){'ru'=>'Выберите допустимый проект.','uk'=>'Виберіть допустимий проєкт.',default=>'Select a valid project.'}:self::message($code,$lang);
   $e=static fn(string $v):string=>htmlspecialchars($v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
-  return '<!doctype html><html lang="'.$e($lang).'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.$e($message).' | AIVisiory</title></head><body><main><h1>'.$e($message).'</h1></main></body></html>';
+  return '<!doctype html><html lang="'.$e($lang).'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.$e($message).' | AIVisiory</title><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"></head><body class="cabinet-access"><main><header><strong>AIVisiory.com</strong></header><section class="card"><h1>'.$e($message).'</h1></section></main></body></html>';
  }
  public static function sourceFileError(int $bytes,string $lang):string{
   if(!in_array($bytes,[16777216,67108864],true))throw new \InvalidArgumentException('INVALID_SOURCE_FILE_LIMIT');

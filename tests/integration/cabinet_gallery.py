@@ -81,6 +81,9 @@ with subprocess.Popen([env['PHP_BIN'],'-d','display_errors=stderr','tests/integr
                     if key.isdigit() and int(key)>=44:url+='&view=demo'
                 response=page.goto(url)
                 assert response.ok,(key,response.status)
+                assert page.locator('link[href*="vision.css"]').count(),key
+                if key=='dashboard' and os.getenv('AIVISIORY_LARGE_DATASET_ENABLED')=='YES':
+                    assert page.locator('.client-rail a[href*="large-datasets?"]').count()==1
                 if showcase:
                     if key in auth:
                         page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
@@ -109,7 +112,6 @@ with subprocess.Popen([env['PHP_BIN'],'-d','display_errors=stderr','tests/integr
                     if key.startswith('site-'):
                         assert page.locator('main .report-overview').count()==1,key
                     if key.startswith('import-'):focus[key]='#import'
-                    assert page.locator('link[href*="vision.css"]').count(),key
                 if key=='competitors':
                     assert page.goto(base+f'/aivisiory/analysis-workspace?lang=ru&project_id={project}&research=47&view=demo').ok
                 if key=='recommendations':
