@@ -81,3 +81,44 @@ test('GA4 does not append relative dates across midnight',async()=>{
  const state=f.rowsBySource.ga4;await state.more();
  assert.equal(state.failed,true);assert.equal(state.rows.size,1);
 });
+const contract=()=>vm.runInNewContext(part(' function readReport(',' const combine=')+'\n({reportShape,groupPage})');
+const body={metrics:[{name:'sessions'},{name:'activeUsers'}]};
+function breakdown(label,overrides={}){
+ return {rowCount:2,metricHeaders:body.metrics,dimensionHeaders:[{name:'city'}],
+  metadata:{timeZone:'Europe/Kyiv',currencyCode:'UAH'},
+  rows:[{dimensionValues:[{value:label}],metricValues:[{value:'12'},{value:'8'}]}],...overrides};
+}
+const breakdownBody={...body,dimensions:[{name:'city'}]};
+test('totals do not interpret a different metric order or an unexpected breakdown',()=>{
+ const {reportShape}=contract();
+ const totals={metricHeaders:body.metrics,rows:[{metricValues:ga('/x',10).metricValues}]};
+ reportShape(totals,true,body);
+ assert.throws(()=>reportShape({...totals,metricHeaders:[...body.metrics].reverse()},true,body));
+ assert.throws(()=>reportShape(breakdown('A'),true,body));
+ assert.throws(()=>reportShape({rows:[gsc()]},false,{}));
+});
+for(const [reason,change] of Object.entries({
+ duplicate:d=>d.rows[0].dimensionValues[0].value='Kyiv',
+ field:d=>d.dimensionHeaders=[{name:'country'}],
+ extra:d=>d.rows[0].dimensionValues.push({value:'new'}),
+ currency:d=>d.metadata.currencyCode='USD',
+ timezone:d=>d.metadata.timeZone='UTC',
+ count:d=>d.rowCount=99,
+ metric:d=>d.metricHeaders=[...body.metrics].reverse(),
+ malformed:d=>d.metadata.timeZone={},
+})){
+ test('reject split breakdown on '+reason+' without discarding the prior page',()=>{
+  const {groupPage}=contract(),first=breakdown('Kyiv'),state={seen:new Set(['Kyiv'])};
+  state.snapshot=groupPage(first,true,breakdownBody,{},first.metadata).snapshot;
+  const second=breakdown('Lviv');change(second);
+  assert.throws(()=>groupPage(second,true,breakdownBody,state,first.metadata));
+  assert.deepEqual([...state.seen],['Kyiv']);
+  assert.deepEqual([...groupPage(breakdown('Lviv'),true,breakdownBody,state,first.metadata).labels],['Lviv']);
+ });
+}
+test('GSC grouped queries reject duplicate, malformed and repeated offsets',()=>{
+ const {groupPage}=contract(),query={dimensions:['query']},row={...gsc(),keys:['brakes']};
+ for(const rows of [[row,row],[{...row,keys:[]}],[{...row,keys:['q','x']}],[{...row,keys:'bad'}]])
+  assert.throws(()=>groupPage({rows},false,query,{}));
+ assert.throws(()=>groupPage({rows:[row]},false,query,{seen:new Set(['brakes'])}));
+});

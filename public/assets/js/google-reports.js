@@ -193,6 +193,50 @@
   }
   return {rows,signals,more};
  }
+ // A report is positional. A valid number in the wrong column is still a wrong result.
+ function reportShape(data,ga,body) {
+  const dimensions=body.dimensions??[];
+  if(ga){
+   for(const [key,requested] of [['metricHeaders',body.metrics],['dimensionHeaders',dimensions]]){
+    if(!Object.hasOwn(data,key)) continue;
+    const headers=data[key];
+    if(!Array.isArray(headers)||headers.length!==requested.length||
+       headers.some((header,i)=>header?.name!==requested[i].name)) throw Error();
+   }
+   const meta=data.metadata??{};
+   if('currencyCode' in meta&&(typeof meta.currencyCode!=='string'||!/^[A-Z]{3}$/.test(meta.currencyCode))) throw Error();
+   if('timeZone' in meta&&(typeof meta.timeZone!=='string'||!meta.timeZone.trim())) throw Error();
+  }
+  for(const row of data.rows??[]){
+   const key=ga?'dimensionValues':'keys';
+   const values=Object.hasOwn(row,key)?row[key]:[];
+   if(!Array.isArray(values)||values.length!==dimensions.length||
+      values.some(v=>typeof (ga?v?.value:v)!=='string')) throw Error();
+  }
+ }
+ // Validate the entire response before committing any rows to a visible group or export.
+ function groupPage(data,ga,body,state,summary) {
+  reportShape(data,ga,body);
+  const labels=new Set();
+  for(const row of data.rows??[]){
+   const value=ga?row.dimensionValues[0].value:row.keys[0];
+   if(labels.has(value)||state.seen?.has(value)) throw Error();
+   labels.add(value);
+  }
+  let snapshot;
+  if(ga){
+   const {timeZone,currencyCode}=data.metadata??{};
+   for(const key of ['currencyCode','timeZone']){
+    if(summary?.[key]!==undefined&&summary[key]!==data.metadata?.[key]) throw Error();
+   }
+   const localDay=new Intl.DateTimeFormat('sv-SE',{timeZone:timeZone||'UTC'});
+   const day=localDay.format(new Date());
+   if(state.started&&day!==localDay.format(state.started)) throw Error();
+   snapshot=JSON.stringify([day,timeZone,currencyCode,data.rowCount,body.metrics.map(m=>m.name)]);
+   if(state.snapshot!==undefined&&state.snapshot!==snapshot) throw Error();
+  }
+  return {labels,snapshot};
+ }
  const combine=(prior,next)=>[...new Set([...prior,...next])];
  // Revalidate even if the tab stayed in the foreground since the last report.
  function protectedExport(parent,label,id,download) {
@@ -285,7 +329,7 @@
    more();
   }
  }
- function details(parent,ga,path,base,api,valid,summary,metadata,quality) {
+ function details(parent,ga,path,base,api,valid,summary,metadata,quality,started) {
   const groups=ga?{
    sessionSourceMedium:tr('Sources','Источники','Джерела'),
    sessionDefaultChannelGroup:tr('GA4 channels','Каналы GA4','Канали GA4'),
@@ -340,7 +384,7 @@
    if(!dimension||!valid()) return;
    if(!cache.has(dimension)) {
     const rows=data.groups[dimension]=[];
-    cache.set(dimension,{rows,signals:[],more:true,start:0,error:'',busy:false});
+    cache.set(dimension,{rows,seen:new Set(),started,signals:[],more:true,start:0,error:'',busy:false});
     load(dimension);return;
    }
    const state=cache.get(dimension);
@@ -414,6 +458,7 @@
     if(!valid()) return;
     await check(targetId);if(!valid()) return;
     const {rows,signals,more}=readReport(result,ga,state.rows.length,size);
+    const page=groupPage(result,ga,body,state,metadata);
     const fields=ga?body.metrics.map(m=>m.name):data.metrics;
     if(state.rows.length&&data.groupMetrics[dimension].length!==fields.length) throw Error();
     const values=rows.map(r=>{
@@ -422,6 +467,8 @@
      if(typeof label!=='string'||!metrics||metrics.length!==fields.length) throw Error();
      return [label,...metrics];
     });
+    for(const label of page.labels) state.seen.add(label);
+    state.snapshot=page.snapshot;
     for(const row of values) state.rows.push(row);
     data.groupMetrics[dimension]=fields;
     state.signals=combine(state.signals,signals);
@@ -957,15 +1004,8 @@
    await check('0');
    if(!current()) return;
    const {rows,signals,more}=readReport(data,ga,start,size);
+   reportShape(data,ga,body);
    if(ga){
-    // The table interprets each value by column index. Never mix schemas or
-    // relative date ranges between pages of a report.
-    for(const [key,requested] of [['metricHeaders',body.metrics],['dimensionHeaders',body.dimensions]]){
-     if(!Object.hasOwn(data,key)) continue;
-     const headers=data[key];
-     if(!Array.isArray(headers)||headers.length!==requested.length||
-        headers.some((header,i)=>header?.name!==requested[i].name)) throw Error();
-    }
     if(!previous){
      const zone=data.metadata?.timeZone,currency=data.metadata?.currencyCode;
      const day=localDay(started,zone);
@@ -1294,6 +1334,7 @@
       return;
      }
      const values=[];
+     let scope;
      for(const dates of comparison.periods){
       const [path,body]=query(ga,resource,7,address);
       if(ga)body.dateRanges=[dates];
@@ -1304,6 +1345,12 @@
       if(!current())return;
       if(latest?.check!==comparison.check)throw Error(mismatch);
       const {rows,signals}=readReport(data,ga);
+      reportShape(data,ga,body);
+      if(ga){
+       const currentScope=JSON.stringify([data.metadata?.timeZone,data.metadata?.currencyCode]);
+       if(scope!==undefined&&currentScope!==scope) throw Error();
+       scope=currentScope;
+      }
       const metrics=rows.length===1?pageMetrics(ga,rows[0]):null;
       if(!metrics||signals.length||(ga&&(data.rowCount>1||metrics.length!==10))||
          (!ga&&(!metrics[1]||metrics[3]<1))){
@@ -1439,6 +1486,7 @@
    if(reloadPages) loadPages(name,key,days,api);
    status.textContent=loading;
    try {
+    const requestedAt=new Date();
     const [path,body]=query(ga,key,days);
     if(!ga) {
      const ai=add(output,'section','','v-guide');
@@ -1477,6 +1525,7 @@
     await check(targetId);
     if(version!==sequence) return;
     const {rows,signals}=readReport(result,ga);
+    reportShape(result,ga,body);
     if(rows.length>1||(ga&&result.rowCount>1)) throw Error();
     showQuality(output,signals);
     impact(output,version);
@@ -1521,7 +1570,7 @@
       metrics:Object.fromEntries((ga?body.metrics.map(m=>m.name):['clicks','impressions','ctrPercent','position']).map((k,i)=>[k,Number(values[i])])),
       quality:signals,currency:result.metadata?.currencyCode||null});
     }
-    details(output,ga,path,body,api,()=>version===sequence,values,result.metadata,signals);
+    details(output,ga,path,body,api,()=>version===sequence,values,result.metadata,signals,requestedAt);
    } catch(e) {
     if(version!==sequence) return;
     status.textContent=failure(e);

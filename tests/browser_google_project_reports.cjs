@@ -67,6 +67,8 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
     detailCalls.push(body);
     json={rows:[ga?{dimensionValues:[{value:'google / organic'}],metricValues:metrics.slice(0,body.metrics.length)}:
      {keys:['seo query'],clicks:3,impressions:30,ctr:0.1,position:3}]};
+    if(mode==='limited'&&ga&&body.offset==='1')json.rows[0].dimensionValues=[{value:'bing / organic'}];
+    if(mode==='duplicate-group'&&ga)json.rowCount=2;
     if(mode==='channels'&&ga&&body.dimensions[0].name==='sessionSourceMedium'){
      json.rows=[['google / organic',40],['bing / organic',10],['chatgpt.com / referral',15],['chatgpt.com / cpc',5],
       ['instagram.com / referral',10],['chatgpt.com.other.test / referral',8],['digest / email',5],
@@ -142,6 +144,10 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
    if(ga) json.rows[0].metricValues=[{value:' '},...metrics.slice(1)];
    else json.rows[0].ctr=null;
   }
+  if(mode==='wrong-columns'&&!req.postDataJSON().dimensions){
+   if(ga)json.metricHeaders=[...req.postDataJSON().metrics].reverse();
+   else json.rows[0].keys=['unexpected'];
+  }
   if(mode==='bad-envelope'&&!req.postDataJSON().dimensions)json={error:{code:429}};
   await r.fulfill({status,json,headers:{'Access-Control-Allow-Origin':'*'}});
  });
@@ -171,6 +177,9 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  await p.click('[name=connect_google]');
  await p.locator('#target').waitFor();
  assert.equal(await p.locator('h1').innerText(),'three.test');
+ await p.locator('.sources button:visible').nth(1).waitFor().catch(err=>{
+  console.error('Google controls',errors, p.url());throw err;
+ });
  assert.equal(await p.locator('.sources button:visible').count(),2);
  await p.goto(first);
  await p.locator('.select-url').nth(1).click();
@@ -335,7 +344,16 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  const pages=await downloadReport(p.locator('#google-pages').getByText(/JSON/));
  assert.deepEqual(pages.sources.map(s=>s.quality).flat().sort(),['GROUPED','PROVISIONAL']);
  assert.deepEqual(Object.keys(pages.pages),['https://one.test/found?ref=a']);
- for(mode of ['bad-metric','inconsistent']){
+ mode='duplicate-group';
+ await period('ga4',90);
+ const groupCard=p.locator('#ga4');
+ await groupCard.getByText('Загрузить ещё',{exact:true}).click();
+ await groupCard.locator('[role=status]').filter({hasText:/Ошибка запроса/}).waitFor();
+ const afterDuplicate=await downloadReport(groupCard.getByText(/JSON/));
+ assert.equal(afterDuplicate.groups.sessionSourceMedium.length,1);
+ assert.equal(afterDuplicate.groupQuality.sessionSourceMedium.failed,true);
+ console.log('PASS rejected duplicate breakdown without polluting exported Google metrics');
+ for(mode of ['bad-metric','inconsistent','wrong-columns']){
  for(const source of ['gsc','ga4']){
   await period(source,90);
   await p.locator('#'+source+' [role=status]').filter({hasText:/Ошибка запроса/}).waitFor();
