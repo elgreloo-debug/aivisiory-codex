@@ -23,3 +23,20 @@ foreach([[],['internal_count'=>1,'in_body_paragraphs'=>2,'unresolved_hrefs'=>0]]
  if(isset(FactorEvidence::fromSignals($signals)['factors']['E14']))throw new RuntimeException('Invalid placement accepted');
 }
 echo "PASS contextual links\n";
+foreach([
+ ['<picture><img alt="АвтоНова-Д"></picture>',0],
+ ['<img alt="">',1],
+ ['<img hidden alt="Hidden">',1],
+ ['<span aria-hidden="true"><img alt="Hidden"></span>',1],
+ ['<img alt=" ">Каталог',0],
+ ['<span hidden>Text</span>',1],
+] as [$content,$expected]){
+ $html='<main><a href="/">'.$content.'</a></main>';
+ $factors=PageReportPipeline::analyze($html,$url)['canonical_factor_report']['factors'];
+ $links=array_column(PageElements::checks('internal_links',$url,['html'=>$html],'ru'),null,'code');
+ if($factors['B16']['evidence']['empty_text_anchors']!==$expected||
+    $factors['E01']['evidence']['empty_internal_anchors']!==$expected||
+    $links['B16']['evidence']['blank_anchors']!==$expected)
+  throw new RuntimeException('Inconsistent image anchor evidence');
+}
+echo "PASS image anchor text\n";

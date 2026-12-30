@@ -72,7 +72,7 @@ final class HtmlSignals {
   }
   $internalLinking['unique_raw_internal_hrefs']=count($internalHrefs);
   $internalLinking['repeated_raw_internal_hrefs']=$internalLinking['internal_links']-count($internalHrefs);
-  $linkEntries=[];foreach($xp->query('//a[@href]') as $node)$linkEntries[]=['href'=>$node->getAttribute('href'),'text'=>$node->textContent,'rel'=>$node->getAttribute('rel')];
+  $linkEntries=[];foreach($xp->query('//a[@href]') as $node)$linkEntries[]=['href'=>$node->getAttribute('href'),'text'=>ContextualLinks::linkText($node),'rel'=>$node->getAttribute('rel')];
   $normalizedInternalLinks=InternalLinkEvidence::inspect($baseUrl,$linkEntries);
   $scripts=[];
   foreach($xp->query('//script[@type and not(ancestor::template or ancestor::noscript)]') as $node){

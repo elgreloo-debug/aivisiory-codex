@@ -17,14 +17,6 @@ final class PageElements {
   preg_match_all('/[\p{L}\p{M}\p{N}]+/u',mb_strtolower($s,'UTF-8'),$matches);
   return $matches[0];
  }
- private static function linkText(\DOMNode $node):string {
-  if($node instanceof \DOMText)return $node->textContent;
-  if(!$node instanceof \DOMElement||$node->hasAttribute('hidden')||in_array($node->tagName,['script','style','template'],true))return '';
-  if($node->tagName==='img')return $node->getAttribute('alt');
-  $text='';
-  foreach($node->childNodes as $child)$text.=' '.self::linkText($child);
-  return $text;
- }
  public static function checks(string $service,string $url,array $data,string $lang):array {
   $doc=new \DOMDocument();
   $prior=libxml_use_internal_errors(true);
@@ -91,7 +83,7 @@ final class PageElements {
    if(Url::origin($target)!==$origin){$outside++;continue;}
    $inside++;$seen[$target]=true;
    if((isset($data["page_review"])||isset($data["topic_map"]))&&!$xp->evaluate("boolean(ancestor-or-self::*[@hidden or @aria-hidden='true' or self::noscript])",$link))$visible[$target]=true;
-   $label=self::linkText($link);$words=self::words($label);
+   $label=ContextualLinks::linkText($link);$words=self::words($label);
    if(!$words)$empty++;
    elseif(in_array(implode(' ',$words),['click here','read more','learn more','here','more','подробнее','читать далее','здесь','детальніше','читати далі'],true))$generic++;
    if(isset($titles[$target])&&$words){
@@ -115,7 +107,7 @@ final class PageElements {
   $add('E16',$limit===null||($invalid&&$inside<=$limit)?null:$inside>$limit,$common+['declared_link_limit'=>$limit,'unique_link_count'=>count($seen)]);
   if(array_key_exists('page_review',$data))PageBrief::analyze($xp,$url,$data["page_review"],$visible,$invalid,$add);
   if(array_key_exists("locale_cluster",$data["page_review"]??[]))LocaleCluster::check($url,$data["html"],$data["page_review"]["locale_cluster"],$add);
-  NavigationEvidence::analyze($xp,$url,$base,self::linkText(...),$add);
+  NavigationEvidence::analyze($xp,$url,$base,ContextualLinks::linkText(...),$add);
   return $out;
  }
  public static function labels(string $lang):array {

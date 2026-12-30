@@ -5,6 +5,17 @@ use AIVisiory\Crawl\UrlReference as Url;
 require_once __DIR__.'/../Crawl/UrlReference.php';
 
 final class ContextualLinks {
+ /** Text and image alternatives in supplied markup. CSS visibility is unknown. */
+ public static function linkText(\DOMNode $node):string {
+  if($node instanceof \DOMText)return $node->textContent;
+  if(!$node instanceof \DOMElement||$node->hasAttribute('hidden')||$node->hasAttribute('inert')
+    ||strtolower(trim($node->getAttribute('aria-hidden')))==='true'
+    ||in_array($node->tagName,['script','style','template'],true))return '';
+  if($node->tagName==='img')return $node->getAttribute('alt');
+  $text='';
+  foreach($node->childNodes as $child)$text.=' '.self::linkText($child);
+  return $text;
+ }
  /** Resolve against the document base, but compare origins against the page. */
  public static function inspect(\DOMXPath $xp,string $url,string $base):array {
   $inside=$context=$invalid=0;
