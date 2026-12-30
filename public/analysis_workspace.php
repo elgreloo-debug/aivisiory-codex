@@ -185,7 +185,8 @@ echo \AIVisiory\Navigation\ClientRail::html('audit',$lang,$project,$active['host
 $jump=static fn(string $ru,string $uk,string $en)=>match($lang){'ru'=>$ru,'uk'=>$uk,default=>$en};
 $destinations=[
  'project-audit'=>$jump('Аудит','Аудит','Audit'),
- 'seo-menu'=>$jump('Поиск сервиса','Пошук сервісу','Find a service'),
+ 'seo-menu'=>$jump('Сервисы по приоритету','Сервіси за пріоритетом','Services by priority'),
+ 'page-factor-index'=>$jump('Все факторы страницы','Усі фактори сторінки','All page factors'),
  'page-intake'=>$jump('Добавить страницы','Додати сторінки','Add pages'),
  'project-pages'=>$jump('Мои страницы','Мої сторінки','My pages'),
  'saved-report'=>$jump('Отчёт страницы','Звіт сторінки','Page report'),
@@ -209,7 +210,7 @@ if(\AIVisiory\Google\ProjectReports::client())$destinations['google-sources']='G
 <nav aria-label="<?=$jump('Разделы проекта','Розділи проєкту','Project sections')?>">
 <?php foreach($destinations as $targetId=>$targetName):?><a href="#<?=$targetId?>"><?=$e($targetName)?></a><?php endforeach?>
 </nav></details>
-<?php \AIVisiory\Research\Menu::display($project,$lang,$catalog);
+<?php \AIVisiory\Research\Menu::display($project,$lang,$catalog,(int)$selected['id']);
 ?><p class="study-access"><a class="button" href="/aivisiory/analysis-workspace?project_id=<?=$project?>&amp;lang=<?=$e($lang)?>&amp;study=10"><?=$jump('Расширенный анализ и импорт','Розширений аналіз та імпорт','Advanced analysis and import')?></a></p><?php
 \AIVisiory\Research\ProjectAudit::render($project,$active['hostname'],$lang); ?>
 <?php if(\AIVisiory\Google\ProjectReports::client()):

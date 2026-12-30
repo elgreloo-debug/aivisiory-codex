@@ -163,15 +163,19 @@ function renderFactorCoverage(data){const section=document.getElementById('facto
  const search=document.getElementById('factor-search'),status=document.getElementById('factor-status'),list=document.getElementById('factor-catalog-list');
  document.getElementById('factor-search-label').textContent=factorLabels.search;document.getElementById('factor-status-label').textContent=factorLabels.status;
  for(const option of status.options){if(option.value==='all')option.textContent=<?=json_encode(['en'=>'All','ru'=>'Все','uk'=>'Усі'][$lang])?>;else option.textContent=option.value==='OBSERVED'?factorLabels.measured:option.value==='NEEDS_REVIEW'?factorLabels.review:factorLabels.missing;}
- const draw=()=>{const query=search.value.trim().toLocaleLowerCase();const filtered=rows.filter(row=>(status.value==='all'||row.status===status.value)&&(!query||(String(row.factor_id)+' '+String(row.name)+' '+String(row.category)).toLocaleLowerCase().includes(query)));list.replaceChildren();document.getElementById('factor-filter-count').textContent=factorLabels.showing+': '+filtered.length+' / 349';
+ const order={NEEDS_REVIEW:0,OBSERVED:1,NOT_MEASURED:2};
+ const ordered=[...rows].sort((a,b)=>order[a.status]-order[b.status]);
+ const draw=()=>{const query=search.value.trim().toLocaleLowerCase();const filtered=ordered.filter(row=>(status.value==='all'||row.status===status.value)&&(!query||(String(row.factor_id)+' '+String(row.name)+' '+String(row.category)).toLocaleLowerCase().includes(query)));list.replaceChildren();document.getElementById('factor-filter-count').textContent=factorLabels.showing+': '+filtered.length+' / 349';
   if(!filtered.length){list.append(el('p',factorLabels.none,'meta'));return;}
-  for(const row of filtered){const card=el('details','','item');card.append(el('summary',String(row.factor_id)+' · '+String(row.name)+' — '+String(row.status)));
+  for(const row of filtered){const card=el('details','','item');card.id='factor-'+row.factor_id;
+   const statusText=[...status.options].find(opt=>opt.value===row.status)?.textContent||row.status;
+   card.append(el('summary',String(row.factor_id)+' · '+String(row.name)+' — '+statusText));
    card.append(el('p',factorLabels.source+': '+String(row.source||'—'),'meta'));
    card.append(el('p',factorLabels.evidence+': '+(Object.keys(row.evidence||{}).length?JSON.stringify(row.evidence):'—')));
    card.append(el('p',factorLabels.recommendation+': '+String(row.recommendation||'—')));
    card.append(el('p',factorLabels.limitation+': '+String(row.limitation||'—'),'meta'));list.append(card);}
  };
- if(search.dataset.factorBound!=='1'){search.addEventListener('input',draw);status.addEventListener('change',draw);search.dataset.factorBound='1';}draw();
+ search.oninput=draw;status.onchange=draw;draw();
 }
 function renderSnapshot(data){
  const section=document.getElementById('snapshot'),snapshot=data.snapshot;
@@ -316,6 +320,12 @@ list.append(card);}
 if((c.stale_progress||[]).length){list.prepend(el('p',t.stale,'error'));}}
 request(null).then(data=>{
  render(data);
+ if(/^#factor-(catalog|[A-P][0-9]{2})$/.test(location.hash)){
+  const catalog=document.getElementById('factor-catalog'),item=document.getElementById(location.hash.slice(1));
+  if(!catalog.hidden&&item&&catalog.contains(item)){
+   catalog.open=true;item.open=true;item.querySelector('summary').focus();item.scrollIntoView({block:'start'});
+  }
+ }
  if(location.hash==='#recheck-run')recheckButton.focus();
  if(location.hash==='#verification')document.getElementById('verification').scrollIntoView();
  if(location.hash.startsWith('#action-')){

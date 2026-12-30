@@ -13,6 +13,7 @@ with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=env['CHROME_BIN'])
     p=browser.new_page(viewport={'width':360,'height':800})
     p.set_default_timeout(6000)
+    p.set_default_navigation_timeout(25000)
     p.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
     if env.get('AXE_SCRIPT'):
         p.add_init_script(path=env['AXE_SCRIPT'])
@@ -43,6 +44,26 @@ with sync_playwright() as pw:
         link=p.locator('header nav a',has_text='UA' if lang=='uk' else 'EN').first
         assert parse_qs(link.get_attribute('href').split('?',1)[1].split('#')[0])['url_id']==[env['URLID']]
     assert p.locator('#selected-url').inner_text()=='https://large.example/saved'
+    menu=p.locator('#seo-menu')
+    assert menu.locator('[data-kind=core]').count()==35
+    def links_keep(expected):
+        return menu.locator('a[data-service]').evaluate_all(
+            "(links,id)=>links.length===39 && links.every(a=>new URL(a.href).searchParams.get('url_id')===id)",expected)
+    assert links_keep(env['URLID'])
+    p.locator('#page-factor-index summary').click()
+    p.wait_for_selector('#factor-open:visible')
+    assert p.locator('#factor-index-rows a').count()==349
+    factor=p.locator('#factor-lookup')
+    factor.fill('A01')
+    assert p.locator('#factor-index-rows a').count()==1
+    path=p.locator('#factor-index-rows a').first.get_attribute('href')
+    assert path.endswith('#factor-A01') and 'url_id='+env['URLID'] in path
+    assert p.goto(path).status==200
+    p.wait_for_selector('#factor-catalog[open] #factor-A01[open]')
+    assert p.locator('#factor-catalog-list details').count()==349
+    assert p.goto(selected).status==200
+    assert p.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+    print('PASS page menu, 349 factors, evidence link and page identity')
     # A response for A must neither overwrite B nor present a link for A under B.
     picker=p.locator('#workspace-page-picker')
     other_id=picker.locator('option').evaluate_all('(opts,id)=>opts.find(o=>o.value&&o.value!==id).value',env['URLID'])
@@ -54,6 +75,7 @@ with sync_playwright() as pw:
         with p.expect_request('**/aivisiory/page-check'):
             p.click('#check-published')
         picker.select_option(other_id)
+        assert links_keep(other_id)
         assert len(pending)==1
         pending[0].fulfill(status=status,json={'status':'SAVED_CHECK','check_id':int(env['SAVED_CHECK']),
                                               'report':{'url':'https://large.example/saved'}})

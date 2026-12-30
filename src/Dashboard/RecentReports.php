@@ -27,7 +27,12 @@ final class RecentReports {
   $count=$db->prepare('SELECT COUNT(*) '.$where);$count->execute($params);$total=max(0,(int)$count->fetchColumn());
   $pages=max(1,(int)ceil($total/$perPage));$page=min($page,$pages);
   $order=self::sortSql($sort);
-  $sql='SELECT c.id AS check_id,c.url_id,c.checked_at,c.issues,c.passed,pu.url,'.CheckScore::VALUE.' AS check_score, (SELECT COUNT(*) FROM seo_action_progress ap WHERE ap.tenant_id=c.tenant_id AND ap.project_id=c.project_id AND ap.url_id=c.url_id AND ap.user_id=:progress_user AND ap.status=\'DONE\') AS marked_done, (SELECT COUNT(*) FROM seo_action_progress ap WHERE ap.tenant_id=c.tenant_id AND ap.project_id=c.project_id AND ap.url_id=c.url_id AND ap.user_id=:progress_user2 AND ap.status=\'IN_PROGRESS\') AS in_progress '.$where.' ORDER BY '.$order.' LIMIT '.($perPage*max(1,min(5,$blocks))).' OFFSET '.(($page-1)*$perPage);
+  // MySQL can copy the entire JSON document into filesort even for a scalar CASE.
+  // Correlate one exact snapshot by primary key. Only the score enters the sorted result.
+  $score='(SELECT '.str_replace('c.report_json','payload.report_json',CheckScore::VALUE).'
+      FROM seo_page_checks payload WHERE payload.id=c.id AND payload.tenant_id=c.tenant_id
+       AND payload.project_id=c.project_id AND payload.url_id=c.url_id)';
+  $sql='SELECT c.id AS check_id,c.url_id,c.checked_at,c.issues,c.passed,pu.url,'.$score.' AS check_score, (SELECT COUNT(*) FROM seo_action_progress ap WHERE ap.tenant_id=c.tenant_id AND ap.project_id=c.project_id AND ap.url_id=c.url_id AND ap.user_id=:progress_user AND ap.status=\'DONE\') AS marked_done, (SELECT COUNT(*) FROM seo_action_progress ap WHERE ap.tenant_id=c.tenant_id AND ap.project_id=c.project_id AND ap.url_id=c.url_id AND ap.user_id=:progress_user2 AND ap.status=\'IN_PROGRESS\') AS in_progress '.$where.' ORDER BY '.$order.' LIMIT '.($perPage*max(1,min(5,$blocks))).' OFFSET '.(($page-1)*$perPage);
   $params['progress_user']=$user;$params['progress_user2']=$user;$q=$db->prepare($sql);$q->execute($params);
   return ['rows'=>$q->fetchAll(\PDO::FETCH_ASSOC),'total'=>$total,'page'=>$page,'pages'=>$pages];
  }

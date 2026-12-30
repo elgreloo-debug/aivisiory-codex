@@ -5,9 +5,10 @@ const assert = require('node:assert/strict');
 const pw = require('playwright-core');
 const catalog = require('../../config/services.json');
 const render = String.raw`
+$_SESSION=[];
 require 'src/Research/Menu.php';
 require 'src/Research/ProjectAudit.php';
-require 'src/ServiceWorkbench/Catalog.php';
+require_once 'src/ServiceWorkbench/Catalog.php';
 AIVisiory\Research\Menu::display(431,$argv[1],AIVisiory\ServiceWorkbench\Catalog::all());
 AIVisiory\Research\ProjectAudit::render(431,'test.example',$argv[1]);
 `;
@@ -38,6 +39,20 @@ async function check(engine) {
         await page.addScriptTag({path:'public/assets/js/project-audit.js'});
         const expected=before.map(href=>href.includes('&research=')?href+'&view=site':href);
         assert.equal(expected.filter(href=>href.endsWith('&view=site')).length,49);
+        const kind=page.locator('#menu-kind');
+        for(const [value,total] of [['core',35],['feature',4],['project',49],['all',88]]){
+          await kind.selectOption(value);
+          assert.equal(await page.locator('#seo-menu a:visible').count(),total);
+        }
+        const union=[];
+        for(const step of [1,2,3]){
+          await page.locator('#menu-steps button[data-tier="'+step+'"]').click();
+          union.push(...await page.locator('#seo-menu a:visible').evaluateAll(items=>items.map(a=>a.href)));
+        }
+        assert.equal(union.length,88);
+        assert.equal(new Set(union).size,88);
+        await page.locator('#menu-steps button[data-tier="0"]').click();
+        assert.equal(await page.evaluate(()=>Object.keys(JSON.parse(document.getElementById('factor-index-data').textContent)).length),349);
         const input = page.locator('#service-search');
         assert(await input.isVisible());
         for (const {id} of catalog) {

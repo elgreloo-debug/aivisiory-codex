@@ -127,6 +127,7 @@
     const href='/aivisiory/seo-action-workspace?'+params;
     note.textContent=url+' · ';
     const link=add(note,'a',words[2]);link.href=href;
+    document.dispatchEvent(new Event('aiv:page-check-saved'));
    }catch{if(current())note.textContent=words[5];}
    finally{busy=false;live.disabled=!Number(selectedId.value);}
   });

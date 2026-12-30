@@ -29,29 +29,77 @@ final class Menu {
         }
         return $groups;
     }
-    public static function display(int $project,string $lang,array $catalog):void {
+    public static function display(int $project,string $lang,array $catalog,int $urlId=0):void {
         $demo=json_decode(file_get_contents(__DIR__.'/../../config/research_services.json'),true,16,JSON_THROW_ON_ERROR);
         $base='/aivisiory/analysis-workspace?project_id='.$project.'&amp;lang='.$lang;
         $e=static fn($s)=>htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
-        $label=match($lang){'ru'=>'Сервисы по приоритету SEO','uk'=>'Сервіси за пріоритетом SEO',default=>'Services by SEO priority'};
+        $t=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk','ua'=>$uk,default=>$en};
+        $label=$t('Сервисы по приоритету','Сервіси за пріоритетом','Services by priority');
+        $tiers=[
+            1=>$t('Сначала проверить','Перевірити насамперед','Check first'),
+            2=>$t('Найти точки роста','Знайти можливості зростання','Find opportunities'),
+            3=>$t('Проверить результат','Перевірити результат','Verify results'),
+        ];
+        $primary=count(array_filter($catalog,static fn($r)=>!isset($r['parent_id'])));
+        $factors=json_decode(file_get_contents(__DIR__.'/../../config/factors.json'),true,16,JSON_THROW_ON_ERROR);
+        $ids=$urlId>0?'&amp;url_id='.$urlId:'';
         ?>
 <nav id="seo-menu" aria-label="<?=$label?>">
-<details><summary><?=$label?></summary>
+<details><summary><?=$label?> <span class="menu-total"><?=$primary?> · <?=$t('основных','основних','core')?></span></summary>
+<p class="menu-purpose"><?=$t('Выберите задачу для текущей страницы. Открытие сервиса не запускает платный анализ.',
+    'Виберіть завдання для поточної сторінки. Відкриття сервісу не запускає платний аналіз.',
+    'Choose a task for this page. Opening a service does not start a paid analysis.')?></p>
+<div class="menu-steps" id="menu-steps" hidden role="group" aria-label="<?=$label?>">
+<?php foreach([0=>$t('Все','Усі','All')]+$tiers as $num=>$name):?>
+<button type="button" data-tier="<?=$num?>" aria-pressed="<?=$num?'false':'true'?>"><?=$num?$num.' · ':''?><?=$name?></button>
+<?php endforeach?>
+</div>
+<label for="menu-kind" hidden><?=$t('Показывать','Показувати','Show')?>
+<select id="menu-kind">
+<option value="all"><?=$t('Все инструменты','Усі інструменти','All tools')?></option>
+<option value="core"><?=$t('Основные сервисы','Основні сервіси','Core services')?> · <?=$primary?></option>
+<option value="feature"><?=$t('Вложенные функции','Вкладені функції','Additional features')?> · <?=count($catalog)-$primary?></option>
+<option value="project"><?=$t('Анализ проекта','Аналіз проєкту','Project tools')?> · <?=count($demo)?></option>
+</select></label>
 <label for="service-search" hidden><?=match($lang){'ru'=>'Найти сервис','uk'=>'Знайти сервіс',default=>'Find a service'}?>
 <input id="service-search" type="search" maxlength="80" placeholder="GSC, GA4, GEO…" autocomplete="off"></label>
 <span id="service-count" role="status"></span>
 <div class="seo-groups">
-<?php foreach(self::groups($lang) as [$group,$core,$labs]):?>
-<div><h3><?=$e($group)?></h3>
+<?php foreach(self::groups($lang) as $index=>[$group,$core,$labs]):
+    $tier=match($index){0=>1,6,8=>3,default=>2};
+?>
+<div data-group-tier="<?=$tier?>"><h3><span><?=$tiers[$tier]?></span><?=$e($group)?></h3>
 <?php foreach($core as $key):?>
-<a data-service="<?=$e($key)?>" href="<?=$base?>&amp;focus_service=<?=$e($key)?>#service-workbench"><?=$e($catalog[$key]['title_'.$lang]??$catalog[$key]['title_ru'])?></a>
+<a data-service="<?=$e($key)?>" data-kind="<?=isset($catalog[$key]['parent_id'])?'feature':'core'?>" href="<?=$base?><?=$ids?>&amp;focus_service=<?=$e($key)?>#service-workbench"><?=$e($catalog[$key]['title_'.$lang]??$catalog[$key]['title_ru'])?><?php if(isset($catalog[$key]['parent_id'])):?><small> · <?=$t('Функция','Функція','Feature')?></small><?php endif?></a>
 <?php endforeach?>
 <?php foreach($labs as $n):?>
-<a data-demo="<?=$n?>" href="<?=$base?>&amp;research=<?=$n?>"><?=$e($demo[$n][$lang])?> <small>DEMO</small></a>
+<a data-kind="project" data-demo="<?=$n?>" href="<?=$base?>&amp;research=<?=$n?>"><?=$e($demo[$n][$lang])?> <small>DEMO</small></a>
 <?php endforeach?>
 </div>
 <?php endforeach?>
 </div></details></nav>
+<details id="page-factor-index" class="panel">
+<summary><?=$t('Все факторы страницы','Усі фактори сторінки','All page factors')?> <span class="menu-total"><?=count($factors)?></span></summary>
+<p id="factor-page-name" dir="auto"></p>
+<p id="factor-page-note" role="status"><?=$t('Каталог проверок. Для результатов нужна сохранённая проверка страницы.',
+    'Каталог перевірок. Для результатів потрібна збережена перевірка сторінки.',
+    'Check catalog. Results require a saved page check.')?></p>
+<div class="factor-links"><a id="factor-run" href="<?=$urlId?'#check-page':'#page-intake'?>"><?=$t('Перейти к проверке','Перейти до перевірки','Go to page check')?></a>
+<a id="factor-open" hidden><?=$t('Открыть доказательства','Відкрити докази','Open evidence')?></a></div>
+<div class="factor-tools" hidden>
+<label><?=$t('Найти фактор','Знайти фактор','Find a factor')?><input type="search" id="factor-lookup" placeholder="A01, HTTP, CTR…" maxlength="80" autocomplete="off"></label>
+<label><?=$t('Результат','Результат','Result')?><select id="factor-state" disabled>
+<option value="all"><?=$t('Все факторы','Усі фактори','All factors')?></option>
+<option value="NEEDS_REVIEW"><?=$t('Проверить вручную','Перевірити вручну','Review needed')?></option>
+<option value="OBSERVED"><?=$t('Есть данные','Є дані','Observed')?></option>
+<option value="NOT_MEASURED"><?=$t('Нет измерения','Немає вимірювання','Not measured')?></option>
+</select></label>
+</div>
+<p id="factor-matches" role="status"></p>
+<ol id="factor-index-rows"></ol>
+<script type="application/json" id="factor-index-data"><?=json_encode(array_column($factors,'Factor','ID'),JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE)?></script>
+<noscript><ol><?php foreach($factors as $f):?><li><?=$e($f['ID'].' · '.$f['Factor'])?></li><?php endforeach?></ol></noscript>
+</details>
 <?php
     }
 }

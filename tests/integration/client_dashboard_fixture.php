@@ -31,7 +31,8 @@ try{
  $db->prepare('INSERT INTO project_urls (tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')->execute([$t,$p,$url,hash('sha256',$url,true)]);
  $urlId=(int)$db->lastInsertId();
  $html='<html><head><title>Example title</title></head><body><img src="/test.png"></body></html>';
- $sample=AIVisiory\Seo\PageAnalyzer::analyze($html,$url);
+ require_once 'src/Seo/PageReportPipeline.php';
+ $sample=AIVisiory\Seo\PageReportPipeline::analyze($html,$url);
  $prior=AIVisiory\Seo\PageAnalyzer::analyze($html,$url,404);
  $old=AIVisiory\Seo\PageCheckHistory::save($db,$t,$p,$urlId,$u,$prior);
  putenv("BASELINE=$old");
@@ -89,6 +90,16 @@ try{
     AIVisiory\Seo\PageCheckHistory::save($db,$t,$p,$extraId,$u,$extra);
    }
   }
+  require_once 'src/Dashboard/RecentReports.php';
+  // A full 349-factor JSON can be larger than the default MySQL sort buffer.
+  foreach(['newest','oldest','most_issues','fewest_issues','url','url_desc','score','low_score','passed','progress','done'] as $sort) {
+   $recent=AIVisiory\Dashboard\RecentReports::pageForProject($db,$t,$u,$p,1,100,'','all','','',$sort);
+   $byCheck=array_column($recent['rows'],null,'check_id');
+   if(count($byCheck)!==$recent['total']||!isset($byCheck[$check]['check_score'])||
+      abs((float)$byCheck[$check]['check_score']-100*$sample['passed']/count($sample['checks']))>0.01)
+       throw new RuntimeException('RECENT_SCORE_'.$sort);
+  }
+  $lines[]='PASS full report in all 11 dashboard sort orders';
   exec('python3 tests/integration/project_plan_browser.py',$lines,$exit);
  }
  $snapshot->execute([$check,$t]);

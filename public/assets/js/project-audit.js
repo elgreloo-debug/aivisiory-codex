@@ -19,6 +19,12 @@
     form?.prepend(context);
     const updatePage=()=>{
       const picked=Number(selected.value)>0;
+      for(const a of document.querySelectorAll('#seo-menu a[data-service]')){
+        const u=new URL(a.getAttribute('href'),location.origin);
+        if(picked)u.searchParams.set('url_id',selected.value);
+        else u.searchParams.delete('url_id');
+        a.setAttribute('href',u.pathname+u.search+u.hash);
+      }
       const available=picked || Boolean(list.querySelector('.select-url'));
       const target=picked?'#check-page':available?'#project-pages':'#page-intake';
       if(primary && available){
@@ -100,6 +106,92 @@
       if(link)result(link.href,link.textContent);
     }).observe(feedback,{childList:true});
   }
+  const index=$('page-factor-index');
+  if(index && selected){
+    const names=JSON.parse($('factor-index-data').textContent);
+    const ids=Object.keys(names),lookup=$('factor-lookup'),state=$('factor-state');
+    const note=$('factor-page-note'),open=$('factor-open'),list=$('factor-index-rows');
+    const labels=Object.fromEntries([...state.options].map(o=>[o.value,o.textContent]));
+    const rank={NEEDS_REVIEW:0,OBSERVED:1,NOT_MEASURED:2};
+    let results=null,request=null;
+    const draw=()=>{
+      const query=lookup.value.trim().toLowerCase();
+      const matches=ids.filter(id=>(state.value==='all'||results?.[id]?.status===state.value)
+        &&(id+' '+names[id]).toLowerCase().includes(query));
+      if(results)matches.sort((a,b)=>rank[results[a].status]-rank[results[b].status]);
+      const items=document.createDocumentFragment();
+      for(const id of matches){
+        const item=document.createElement('li'),title=document.createElement(results?'a':'span');
+        if(results)title.href=open.href.split('#')[0]+'#factor-'+id;
+        const code=document.createElement('b');code.textContent=id;
+        title.append(code,' ',names[id]);item.append(title);
+        if(results){
+          const pill=document.createElement('small');
+          pill.dataset.result=results[id].status;pill.textContent=labels[pill.dataset.result];item.append(pill);
+        }
+        items.append(item);
+      }
+      list.replaceChildren(items);
+      $('factor-matches').textContent=t('Показано','Показано','Showing')+' '+matches.length+' / '+ids.length;
+    };
+    const reset=()=>{
+      request?.abort();request=null;results=null;state.disabled=true;state.value='all';
+      open.hidden=true;open.removeAttribute('href');list.replaceChildren();
+      $('factor-page-name').textContent=$('selected-url')?.textContent||'';
+      $('factor-run').href=Number(selected.value)>0?'#check-page':'#page-intake';
+      note.textContent=t('Выберите страницу для проверки.','Виберіть сторінку для перевірки.','Choose a page to check.');
+      if(index.open)draw();
+    };
+    const load=async()=>{
+      reset();
+      const id=selected.value,url=$('factor-page-name').textContent;
+      if(!index.open||!/^[1-9][0-9]*$/.test(id))return;
+      const current=request=new AbortController();
+      const params=new URLSearchParams({project_id:root.dataset.project,url_id:id});
+      const get=async()=>{
+        const response=await fetch('/aivisiory/page-check-history?'+params,{signal:current.signal,credentials:'same-origin',cache:'no-store'});
+        if(!response.ok)throw Error();
+        return response.json();
+      };
+      note.textContent=t('Загружаем последнюю проверку…','Завантажуємо останню перевірку…','Loading the latest check…');
+      try{
+        const {history}=await get();
+        if(current!==request)return;
+        if(!Array.isArray(history))throw Error();
+        if(!history.length){
+          note.textContent=t('Для этого URL ещё нет сохранённой проверки. Показаны все факторы без оценок.',
+            'Для цієї сторінки ще немає збереженої перевірки. Показано всі фактори без оцінок.',
+            'No saved check for this URL. All factors are listed without scores.');
+          return;
+        }
+        const check=String(history[0].id);
+        if(!/^[1-9][0-9]*$/.test(check))throw Error();
+        params.set('check_id',check);
+        const data=await get();
+        if(current!==request)return;
+        if(String(data.id)!==check||data.report?.url!==url)throw Error();
+        const factors=data.report.canonical_factor_report?.factors;
+        if(!factors||Object.keys(factors).length!==ids.length||
+          !ids.every(key=>factors[key]?.factor_id===key&&Object.hasOwn(rank,factors[key].status)))throw Error();
+        results=factors;state.disabled=false;
+        params.set('lang',lang);
+        open.href='/aivisiory/seo-action-workspace?'+params+'#factor-catalog';open.hidden=false;
+        note.textContent=[data.checked_at,...Object.keys(rank).map(k=>labels[k]+' '+ids.filter(key=>results[key].status===k).length)].join(' · ');
+        draw();
+      }catch{
+        if(current!==request)return;
+        reset();
+        note.textContent=t('Результаты недоступны. Список показан без оценок.','Результати недоступні. Список показано без оцінок.',
+          'Results unavailable. The catalog is shown without scores.');
+      }
+    };
+    index.querySelector('.factor-tools').hidden=false;
+    lookup.addEventListener('input',draw);state.addEventListener('change',draw);
+    selected.addEventListener('change',load);
+    index.addEventListener('toggle',load);
+    document.addEventListener('aiv:page-check-saved',()=>{if(index.open)load();});
+    if(location.hash==='#page-factor-index')index.open=true;
+  }
   const search=$('service-search');
   if(search){
     for(const link of $('seo-menu').querySelectorAll('a[data-demo]')){
@@ -111,6 +203,8 @@
     search.parentElement.hidden=false;
     const groups=[...$('seo-menu').querySelectorAll('.seo-groups > div')];
     const normalize=value=>value.toLowerCase().replace(/[_-]+/g,' ').trim();
+    const steps=$('menu-steps'),kind=$('menu-kind');
+    let tier='0';
     const filter=()=>{
       const words=normalize(search.value).split(/\s+/);
       let count=0;
@@ -121,7 +215,9 @@
           const extra=link.dataset.demo==='50'?'keywords семантика ключевые слова ключові слова':
             link.dataset.demo==='73'?'geo ai overview чатгпт chatgpt':'';
           const text=normalize([title,link.textContent,link.dataset.service,link.dataset.demo,extra].join(' '));
-          link.hidden=!words.every(word=>text.includes(word));
+          link.hidden=(tier!=='0'&&group.dataset.groupTier!==tier)
+            ||(kind&&kind.value!=='all'&&kind.value!==link.dataset.kind)
+            ||!words.every(word=>text.includes(word));
           if(!link.hidden)visible++;
         }
         group.hidden=!visible;
@@ -130,9 +226,19 @@
       $('service-count').textContent=count?t('Найдено','Знайдено','Found')+' · '+count:
         t('Нет совпадений. Сократите запрос.','Немає збігів. Скоротіть запит.','No matches. Try a shorter search.');
     };
+    const choose=value=>{
+      tier=value;
+      for(const b of steps.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.tier===tier));
+      filter();
+    };
+    if(steps&&kind){
+      steps.hidden=false;kind.parentElement.hidden=false;
+      kind.addEventListener('change',filter);
+      for(const b of steps.querySelectorAll('button'))b.addEventListener('click',()=>choose(b.dataset.tier));
+    }
     search.addEventListener('input',filter);
     search.addEventListener('keydown',event=>{
-      if(event.key==='Escape'){event.preventDefault();search.value='';filter();}
+      if(event.key==='Escape'){event.preventDefault();search.value='';if(kind&&steps){kind.value='all';choose('0');}else filter();}
     });
     filter();
   }
