@@ -9,7 +9,7 @@ require_once __DIR__.'/StoreJourney.php';
 require_once __DIR__.'/StoreReferences.php';
 require_once __DIR__.'/SchemaValues.php';
 final class SchemaReview {
- public const VERSION='schema-review-20261220-values';
+ public const VERSION='schema-review-20261230-offers';
  public const EXTRA=[
   'Service'=>['name','provider'],'WebPage'=>['name','url'],'CollectionPage'=>['name','url'],
   'ItemList'=>['itemListElement'],'ProductGroup'=>['name','hasVariant','variesBy'],
@@ -83,7 +83,7 @@ final class SchemaReview {
   foreach(iterator_to_array($xp->query('//script|//style|//template|//noscript|//*[@hidden or @aria-hidden="true"]')) as $n)$n->parentNode?->removeChild($n);
   $body=self::text(implode(' ',array_map(fn($n)=>$n->textContent,iterator_to_array($xp->query('//body//text()')))));
   $texts=PageElements::texts($lang);
-  $exports=isset($r['exports'])?StoreReferences::exports($r['exports'],$r,$project):[];
+  $exports=isset($r['exports'])?StoreReferences::exports($r['exports'],$r,$project,$url):[];
   $emit=static function($id,?int $errors,int $count,array $more=[])use(&$out,$canonical,$texts,$data,$r,$exports){
    $more+=($exports[$id]??[]);
    $factor=$canonical[$id];
@@ -140,11 +140,7 @@ final class SchemaReview {
   if(isset($r["store"])||isset($groups["Product"])||isset($groups["ProductGroup"])||isset($groups["Offer"]))self::store($xp,$valid?$groups:[],$body,$r,$emit,$url);
  }
  private static function price(mixed $p):bool {
-  return (is_int($p)||is_float($p)||is_string($p))&&preg_match('/^\d{1,15}(?:\.\d{1,6})?$/D',(string)$p);
- }
- private static function decimal(mixed $v):string {
-  [$integer,$fraction]=explode('.',(string)$v,2)+[1=>''];
-  return ltrim($integer,'0').'.'.rtrim($fraction,'0');
+  return StoreExportPreflight::amount($p)!==null;
  }
  private static function available(mixed $s):bool {
   return is_string($s)&&preg_match('~^(?:https?://schema\.org/)?(?:InStock|OutOfStock|PreOrder|BackOrder|Discontinued|InStoreOnly|LimitedAvailability|OnlineOnly|PreSale|SoldOut|Reserved|MadeToOrder)$~D',$s);
@@ -243,9 +239,17 @@ final class SchemaReview {
    $list=self::listOf($rows[0]['offers']??null);
    $o=$list[0]??null;
    $known=isset($r[$prefix.'_sku'])&&count($rows)===1&&count($list)===1&&is_array($o);
-   $ok=$known&&($prefix==='feed'?($o['priceCurrency']??null)===$r['feed_currency']&&self::price($o['price']??null)&&self::decimal($o['price'])===self::decimal($r['feed_price']):
-    self::available($o['availability']??null)&&basename($o['availability'])===basename($r['stock_status']));
-   $emit($id,$known?(int)!$ok:null,$known?1:0);
+   $details=[];
+   if($known){
+    $details['offer_sku_conflicts']=(int)(array_key_exists('sku',$o)&&$o['sku']!==$r[$prefix.'_sku']);
+    if($prefix==='feed'){
+     $details['currency_conflicts']=(int)(($o['priceCurrency']??null)!==$r['feed_currency']);
+     $details['price_conflicts']=(int)(StoreExportPreflight::amount($o['price']??null)!==StoreExportPreflight::amount($r['feed_price']));
+    }else{
+     $details['availability_conflicts']=(int)(!self::available($o['availability']??null)||basename($o['availability'])!==basename($r['stock_status']));
+    }
+   }
+   $emit($id,$known?(int)(array_sum($details)>0):null,$known?1:0,$details);
   }
   foreach(['registration'=>'M12','quote'=>'M13','lead'=>'M14'] as $key=>$id){
    $forms=[];
@@ -266,6 +270,7 @@ final class SchemaReview {
    if($flow[$i]>$flow[$i-1])$bad[22]++;
    $losses[['cart_loss','checkout_loss','order_loss'][$i-1]]=$flow[$i-1]-$flow[$i];
   }
+  if($flow)$losses+=array_combine(['funnel_views','funnel_carts','funnel_checkouts','funnel_purchases'],$flow);
   $emit('M22',$flow&&($flow[0]||$bad[22])?$bad[22]:null,$flow?4:0,$bad[22]?[]:$losses);
  }
 }

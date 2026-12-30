@@ -88,6 +88,7 @@
   if(!speedRoot)return;
   const saved=Number(targetId)>0;
   speedRoot.querySelectorAll('.psi-page').forEach(field=>field.value=saved?targetId:'0');
+  speedRoot.querySelectorAll('.psi-result').forEach(result=>result.hidden=!saved||result.dataset.page!==String(targetId));
   if(el('psi-target'))el('psi-target').textContent=saved?url:'';
   if(el('psi-select'))el('psi-select').hidden=saved;
   if(el('psi-run'))el('psi-run').disabled=!saved||speedBusy;
@@ -1870,11 +1871,12 @@
      const variant=[p.contentLanguage,p.feedLabel].join(':');
      if(url&&amount&&/^[a-zA-Z0-9._:-]{1,80}$/.test(p.offerId||'')&&variant.length<=80&&/^[a-zA-Z0-9._-]+:[a-zA-Z0-9._-]+$/.test(variant)){
       protectedExport(price,'M11 · JSON',targetId,async()=>{
-       const reference={factor:'M11',project:String(cfg.project),source:selected.replace('/',':'),captured_at:captured};
+       if(a.link!==url||!cell.isConnected)return;
+       const reference={factor:'M11',project:String(cfg.project),page_url:a.link,source:selected.replace('/',':'),captured_at:captured};
        const item={sku:p.offerId,variant,price:amount,currency};
        const json=JSON.stringify({...reference,rows:[item]});
        const sha=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(json));
-       if(!cell.isConnected)return;
+       if(!cell.isConnected||a.link!==url||reference.project!==String(cfg.project)||reference.source!==selected.replace('/',':'))return;
        const sha256=Array.from(new Uint8Array(sha),b=>b.toString(16).padStart(2,'0')).join('');
        const manifest={...reference,...item,row_count:1,max_age_seconds:86400,sha256};
        exportJson('M11',{store:true,feed_sku:p.offerId,feed_price:amount,feed_currency:currency,exports:{M11:{manifest,json}}});

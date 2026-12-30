@@ -31,6 +31,18 @@ final class StoreExportPreflight {
    self::guard(in_array($row['status']??null,['InStock','OutOfStock','BackOrder','PreOrder'],true),'stock');
   }
  }
+ // Compare money without converting decimal strings to binary floats.
+ public static function amount(mixed $value):?string {
+  if(is_float($value)){
+   if(!is_finite($value)||$value<0)return null;
+   $value=json_encode($value,JSON_THROW_ON_ERROR);
+   if(preg_match('/^([1-9])(?:\.(\d+))?e-([1-6])$/D',$value,$m))
+    $value='0.'.str_repeat('0',(int)$m[3]-1).$m[1].rtrim($m[2],'0');
+  }
+  if(!(is_int($value)||is_string($value))||!preg_match('/^\d{1,15}(?:\.\d{1,6})?$/D',(string)$value))return null;
+  [$whole,$fraction]=explode('.',(string)$value,2)+[1=>''];
+  return (ltrim($whole,'0')?:'0').'.'.rtrim($fraction,'0');
+ }
  public static function check(array $m,string $bytes,int $now):array {
   self::guard(strlen($bytes)<=1048576&&($m['sha256']??null)===hash('sha256',$bytes),'digest');
   $export=json_decode($bytes,true,12,JSON_THROW_ON_ERROR);
@@ -40,6 +52,13 @@ final class StoreExportPreflight {
   self::guard(in_array($kind,['M11','M18','M22'],true),'factor');
   // Only normalized shop data belongs here. Do not accept raw customer profiles.
   $common=['factor','project','source','captured_at'];
+  if(array_key_exists('page_url',$m)||array_key_exists('page_url',$export)){
+   $url=$m['page_url']??null;
+   self::guard(is_string($url)&&strlen($url)<=2048&&filter_var($url,FILTER_VALIDATE_URL)
+    &&parse_url($url,PHP_URL_SCHEME)==='https'&&parse_url($url,PHP_URL_USER)===null
+    &&parse_url($url,PHP_URL_FRAGMENT)===null,'page_url');
+   $common[]='page_url';
+  }
   $specific=match($kind){
    'M11'=>['sku','variant','price','currency'],
    'M18'=>['sku','warehouse','status'],
@@ -59,6 +78,7 @@ final class StoreExportPreflight {
    self::guard($from<$to&&$to<=$at,'period');
    self::id($m['cohort']??null);
    $orders=[];$visits=[];$events=[];
+   $timeline=[];
    foreach($export['rows'] as $e){
     self::fields($e,['event','visit','cohort','stage','at','order']);
     self::guard(($e['stage']??null)==='purchase'||!array_key_exists('order',$e),'unexpected_order');
@@ -68,6 +88,11 @@ final class StoreExportPreflight {
     self::id($e['event']??null);self::id($e['visit']??null);
     self::guard(!isset($events[$e['event']]),'duplicate_event');
     $events[$e['event']]=true;
+    $timeline[]=[$t,$e];
+   }
+   // Stable sort preserves the original order when timestamps are tied.
+   usort($timeline,static fn($a,$b)=>$a[0]<=>$b[0]);
+   foreach($timeline as [$t,$e]){
     $v=$e['visit'];
     $stage=array_search($e['stage']??null,['view','cart','checkout','purchase'],true);
     self::guard($stage!==false&&$stage===($visits[$v]['next']??0)&&$t>=($visits[$v]['last']??0),'sequence');
@@ -95,7 +120,7 @@ final class StoreExportPreflight {
    }
    self::guard(count($match)===1,'ambiguous_sku');
    if($kind==='M11'){
-    self::guard($m['currency']===($match[0]['currency']??null)&&$m['price']===($match[0]['price']??null),'amount');
+    self::guard($m['currency']===($match[0]['currency']??null)&&self::amount($m['price'])===self::amount($match[0]['price']),'amount');
    }else{
     self::guard($m['status']===($match[0]['status']??null),'stock');
    }

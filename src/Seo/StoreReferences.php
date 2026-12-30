@@ -67,22 +67,28 @@ final class StoreReferences {
   }
   return ['reference_rows'=>count($table['pairs']),'unknown_pairs'=>$unknown,'model_conflicts'=>$conflicts];
  }
- public static function exports(mixed $set,array $r,int $project):array {
+ public static function exports(mixed $set,array $r,int $project,?string $url=null):array {
   self::requireThat(is_array($set)&&$set&&!array_diff(array_keys($set),['M11','M18','M22']));
   $facts=[];
   foreach($set as $id=>$row){
    self::requireThat(is_array($row)&&!array_diff(array_keys($row),['manifest','json'])&&is_array($row['manifest']??null)&&is_string($row['json']??null));
    $m=$row['manifest'];
    self::requireThat(($m['factor']??null)===$id&&($m['project']??null)===(string)$project);
+   if(isset($m['page_url']))self::requireThat($m['page_url']===$url);
    $fields=match($id){
     'M11'=>['sku'=>'feed_sku','price'=>'feed_price','currency'=>'feed_currency'],
     'M18'=>['sku'=>'stock_sku','status'=>'stock_status'],
     'M22'=>['funnel'=>'funnel']
    };
-   foreach($fields as $key=>$input)self::requireThat(isset($r[$input])&&($m[$key]??null)===$r[$input]);
+   foreach($fields as $key=>$input){
+    self::requireThat(isset($r[$input],$m[$key]));
+    self::requireThat($key==='price'?StoreExportPreflight::amount($m[$key])===StoreExportPreflight::amount($r[$input]):$m[$key]===$r[$input]);
+   }
    try{$result=StoreExportPreflight::check($m,$row['json'],time());}
    catch(\JsonException|\InvalidArgumentException $e){throw new \InvalidArgumentException('INVALID_SERVICE_INPUT',0,$e);}
-   $facts[$id]=['reference_rows'=>$result['rows'],'provider_verified'=>false];
+   $facts[$id]=['reference_rows'=>$result['rows'],'provider_verified'=>false,
+    'reference_at'=>$m['captured_at'],'page_bound'=>(int)isset($m['page_url'])];
+   if($id==='M22')$facts[$id]+=['period_start'=>$m['from'],'period_end_exclusive'=>$m['to']];
   }
   return $facts;
  }

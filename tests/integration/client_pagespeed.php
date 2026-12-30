@@ -54,6 +54,9 @@ try{
  $b->save(bin2hex(random_bytes(20)));
  $db->prepare('UPDATE client_pagespeed_keys SET sealed_key=? WHERE project_id=? AND user_id=?')->execute([$sealed,$p,$f->other]);
  rejectsPsi(fn()=>$b->run($page,$device,'en'),'DECRYPT_FAILED');
+ checkPsi($b->state()==='unreadable','Wrong owner must require key replacement');
+ ob_start();PageSpeedPanel::render($b,$p,['id'=>$page,'url'=>$target],str_repeat('f',64),'en',true);$broken=ob_get_clean();
+ checkPsi(!str_contains($broken,'id="psi-run"')&&str_contains($broken,'value="remove"'),'Invalid key actions');
  $b->remove();
  $reset=fn()=>$db->prepare('UPDATE client_pagespeed_keys SET next_run=NULL WHERE project_id=? AND user_id=?')->execute([$p,$u]);
  foreach(['mobile','desktop'] as $device){
@@ -68,9 +71,16 @@ try{
   checkPsi(str_starts_with($pdf,'%PDF-1.4')&&str_ends_with($pdf,"%%EOF\n"),'PDF');
   rejectsPsi(fn()=>$a->run($page,$device,'ru'),'PSI_WAIT');
  }
+ $master=getenv('AIVISIORY_PLATFORM_ENCRYPTION_KEY');
+ putenv('AIVISIORY_PLATFORM_ENCRYPTION_KEY');
+ rejectsPsi(fn()=>$a->state(),'PLATFORM_KEY_REQUIRED');
+ putenv('AIVISIORY_PLATFORM_ENCRYPTION_KEY='.bin2hex(random_bytes(32)));
+ checkPsi($a->state()==='unreadable','Rotated key must not appear verified');
+ putenv('AIVISIORY_PLATFORM_ENCRYPTION_KEY='.$master);
  foreach(['ru','uk','en'] as $lang){
+  $_SESSION['psi'][$p]=[$page,$run];
   ob_start();PageSpeedPanel::render($a,$p,['id'=>$page,'url'=>$target],str_repeat('f',64),$lang,true);$html=ob_get_clean();
-  checkPsi(!str_contains($html,$key)&&str_contains($html,'type="password"')&&str_contains($html,'value="remove"')
+  checkPsi(str_contains($html,'data-page="'.$page.'"')&&!str_contains($html,$key)&&str_contains($html,'type="password"')&&str_contains($html,'value="remove"')
    &&str_contains($html,'item=42&amp;lang=uk'),'Key exposure or bad controls');
  }
  foreach([403=>'PSI_ACCESS',429=>'PSI_QUOTA',500=>'PSI_NETWORK'] as $http=>$error){

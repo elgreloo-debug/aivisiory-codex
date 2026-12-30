@@ -38,6 +38,7 @@ final class PageSpeedPanel {
   if($last!==$page)$flash=[];
   try{$state=$client->state();}catch(\Throwable){$state='offline';}
   $texts=[
+   'unreadable'=>$t('Cannot read saved key. Replace or delete it.','Не удалось прочитать ключ. Замените или удалите его.','Не вдалося прочитати ключ. Замініть або видаліть його.'),
    'empty'=>$t('No key','Ключ не добавлен','Ключ не додано'),
    'saved'=>$t('Key saved. Run a test to verify it.','Ключ сохранён. Запустите проверку.','Ключ збережено. Запустіть перевірку.'),
    'verified'=>$t('Previously verified','Ключ ранее проверен','Ключ раніше перевірено'),
@@ -58,7 +59,7 @@ final class PageSpeedPanel {
   <section class="panel" id="pagespeed-connect"><details <?=($open||$flash)?'open':''?>>
    <summary>Google PageSpeed Insights · <?=$e($texts[$state])?></summary>
    <?php if(isset($flash['notice'])&&$flash['notice']!==$state):?><p role="status"><?=$e($texts[$flash['notice']]??$texts['failure'])?></p><?php endif?>
-   <?php if(isset($flash['id'])):?><p class="psi-result" role="status">Lighthouse · <?=$e($flash['device'])?> · <?=$e($flash['score'])?>/100
+   <?php if(isset($flash['id'])):?><p class="psi-result" data-page="<?=$page?>" role="status">Lighthouse · <?=$e($flash['device'])?> · <?=$e($flash['score'])?>/100
     <?=$flash['lcp']!==null?' · LCP '.$e($flash['lcp']).' ms':''?>
     <a href="<?=$e(Text::link($project,$lang,$flash['id']).'#service-content')?>"><?=$t('Open report','Открыть отчёт','Відкрити звіт')?></a></p><?php endif?>
    <?php if($state!=='offline'):?>
@@ -72,6 +73,7 @@ final class PageSpeedPanel {
    </form>
    <?php if($state!=='empty'):?>
    <form method="post" action="<?=$action?>"><?=$common?><button class="secondary" name="action" value="remove"><?=$t('Disconnect and delete key','Отключить и удалить ключ','Відключити й видалити ключ')?></button></form>
+   <?php if($state!=='unreadable'):?>
    <p><?=$t('Google receives this full URL. Use public pages only. One run uses your quota.','Google получит полный URL. Выбирайте только публичные страницы. Проверка использует вашу квоту.','Google отримає повний URL. Обирайте лише публічні сторінки. Перевірка використовує вашу квоту.')?></p>
    <p id="psi-select" <?=$page?'hidden':''?>><?=$t('Select a saved page above.','Выберите сохранённую страницу выше.','Виберіть збережену сторінку вище.')?></p>
    <p id="psi-target"><?=$e($selected['url'])?></p>
@@ -79,7 +81,7 @@ final class PageSpeedPanel {
     <label><?=$t('Device','Устройство','Пристрій')?> <select name="device"><option value="mobile"><?=$t('Mobile','Телефон','Телефон')?></option><option value="desktop"><?=$t('Desktop','Компьютер','Комп’ютер')?></option></select></label>
     <button id="psi-run" name="action" value="run" <?=$page?'':'disabled'?>><?=$t('Test selected page','Проверить выбранную страницу','Перевірити вибрану сторінку')?></button>
    </form>
-   <?php endif;endif?>
+   <?php endif;endif;endif?>
   </details></section>
   <?php
  }

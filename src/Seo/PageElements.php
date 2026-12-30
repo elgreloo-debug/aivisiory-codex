@@ -123,6 +123,7 @@ final class PageElements {
    'snapshots','capture_issues','response_code','robots_denial','meta_denial','header_denial','canonical_difference','mixed_resources','insecure_forms','unparsed_resources','changed_title','changed_h','changed_text','changed_links','changed_canonical','changed_noindex','script_text_change','script_links','empty_render','script_metadata','viewport_missing','mobile_overflow','mobile_links_lost','mobile_content_change','mobile_metadata',
    'trail_candidates','trail_levels','trail_issues','menu_entries','menu_depth','menu_issues','pager_directions','pager_issues',
    'locale_pages','missing_snapshots','flagged_languages','alternate_errors','outside_cluster','return_errors','canonical_errors','translation_canonical_errors','nodes','invalid_values','missing_advisory_fields','profile_issues',
+   'reference_at','page_bound','period_start','period_end_exclusive','offer_sku_conflicts','currency_conflicts','price_conflicts','availability_conflicts','funnel_views','funnel_carts','funnel_checkouts','funnel_purchases',
    'reference_rows','seller_conflicts','unknown_pairs','model_conflicts','topic_count','hub_errors','unreachable_pages','missing_hub_links',
    'journey_records','rejection_errors','delivery_errors','retry_errors','binding_errors','payload_errors','path_errors',
    'checked_items','review_errors','absent_types','unprofiled_types','bad_profiles','label_conflicts','cart_loss','checkout_loss','order_loss',

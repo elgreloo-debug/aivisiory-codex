@@ -92,6 +92,8 @@
  let selectionRevision=0,savingPage=false;
  selectedId.addEventListener('change',()=>{
   document.querySelectorAll('#pagespeed-connect .psi-page').forEach(field=>field.value=selectedId.value);
+  document.querySelectorAll('#pagespeed-connect .psi-result').forEach(result=>result.hidden=result.dataset.page!==selectedId.value);
+  if(byId('psi-select'))byId('psi-select').hidden=Number(selectedId.value)>0;
   if(byId('psi-target'))byId('psi-target').textContent=selectedUrl.textContent;
   if(byId('psi-run'))byId('psi-run').disabled=!Number(selectedId.value);
   selectionRevision++;

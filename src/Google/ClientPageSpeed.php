@@ -28,10 +28,22 @@ final class ClientPageSpeed {
   $q->execute([...$extra,...$this->scope]);return $q;
  }
  private function aad():string{return 'pagespeed:v1:'.implode(':',$this->scope);}
+ private function decrypt(string $sealed):string {
+  if(strlen($sealed)<58||strlen($sealed)>156)throw new \RuntimeException('DECRYPT_FAILED');
+  $key=openssl_decrypt(substr($sealed,28),'aes-256-gcm',PlatformAuth::key(),OPENSSL_RAW_DATA,
+      substr($sealed,0,12),substr($sealed,12,16),$this->aad());
+  if(!is_string($key)||$key==='')throw new \RuntimeException('DECRYPT_FAILED');
+  return $key;
+ }
  public function state():string {
   return $this->locked(function(){
-   $row=$this->query('SELECT checked_at FROM client_pagespeed_keys')->fetch(\PDO::FETCH_ASSOC);
-   if(!$row)return 'empty';
+   $row=$this->query('SELECT checked_at,sealed_key FROM client_pagespeed_keys')->fetch(\PDO::FETCH_ASSOC);
+   if(!$row){PlatformAuth::key();return 'empty';}
+   try{$this->decrypt($row['sealed_key']);}
+   catch(\RuntimeException $e){
+    if($e->getMessage()==='DECRYPT_FAILED')return 'unreadable';
+    throw $e;
+   }
    return $row['checked_at']?'verified':'saved';
   });
  }
@@ -73,17 +85,15 @@ final class ClientPageSpeed {
  }
  public function run(int $page,string $device,string $lang):array {
   if(!in_array($device,['mobile','desktop'],true))throw new \InvalidArgumentException('INVALID_STRATEGY');
-  [$url,$sealed]=$this->locked(function()use($page){
+  [$url,$sealed,$key]=$this->locked(function()use($page){
    $url=$this->target($page);
    $row=$this->query('SELECT sealed_key,next_run>UTC_TIMESTAMP() AS busy FROM client_pagespeed_keys')->fetch(\PDO::FETCH_ASSOC);
    if(!$row)throw new \RuntimeException('NO_PERSONAL_KEY');
    if($row['busy'])throw new \RuntimeException('PSI_WAIT');
+   $key=$this->decrypt($row['sealed_key']);
    $this->query('UPDATE client_pagespeed_keys SET next_run=DATE_ADD(UTC_TIMESTAMP(),INTERVAL 60 SECOND)');
-   return [$url,$row['sealed_key']];
+   return [$url,$row['sealed_key'],$key];
   });
-  $key=openssl_decrypt(substr($sealed,28),'aes-256-gcm',PlatformAuth::key(),OPENSSL_RAW_DATA,
-      substr($sealed,0,12),substr($sealed,12,16),$this->aad());
-  if(!is_string($key)||$key==='')throw new \RuntimeException('DECRYPT_FAILED');
   // No database locks held across Google requests. Never retry without a client action.
   [$http,$body]=self::fetch($url,$device,$key);
   if($http!==200)throw new \RuntimeException(match($http){400,401,403=>'PSI_ACCESS',429=>'PSI_QUOTA',default=>'PSI_NETWORK'});
