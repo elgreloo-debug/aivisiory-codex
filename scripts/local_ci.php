@@ -180,7 +180,12 @@ try {
         disposableMysql($dir,$server);
         if (in_array($profile,['client-journey','cabinet-gallery'],true)) {
             $port=$profile==='cabinet-gallery'?8137:8123;
-            if($profile==='cabinet-gallery')putenv('AIVISIORY_LARGE_DATASET_ENABLED=YES');
+            if ($profile==='cabinet-gallery') {
+                putenv('AIVISIORY_LARGE_DATASET_ENABLED=YES');
+                // Synthetic ID to render the optional Google connection screen only.
+                // Browser interception blocks all non-loopback requests, no credentials.
+                putenv('AIVISIORY_GOOGLE_REPORTS_CLIENT_ID=123-ci.apps.googleusercontent.com');
+            }
             putenv('AIVISIORY_MAIL_ENCRYPTION_KEY='.bin2hex(random_bytes(32)));
             putenv("AIVISIORY_PUBLIC_URL=http://127.0.0.1:$port/aivisiory");
             putenv("DASHBOARD_ADDRESS=127.0.0.1:$port");

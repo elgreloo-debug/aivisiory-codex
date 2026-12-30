@@ -19,7 +19,7 @@ for path in ('account-security','analysis-workspace','project-seo-comparison','s
 for i in [*range(10,22),*range(44,93)]:
     routes[str(i)]='/analysis-workspace'
 routes['site']='/analysis-workspace'
-routes['google']='/analysis-workspace'
+routes={'google':'/analysis-workspace',**routes}
 focus={'pages':'#project-pages','history':'#project-reports','monitoring':'#monitor-panel',
        'reports':'#recent-reports','project':'#project-audit','projects':'#project-search',
        'transactions':'#payment-status'}
