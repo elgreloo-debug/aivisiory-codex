@@ -18,6 +18,14 @@ if(($argv[1]??'')==='writer'){
  $n=match($profile){'dense'=>intdiv($remaining,$bytes),'over'=>2000,default=>1999};
  $input['html']=str_replace('</body>',str_repeat($block,$n).str_repeat(' ',$remaining-$n*$bytes).'</body>',$input['html']);
  if(strlen(json_encode($input,JSON_THROW_ON_ERROR))!==1048576)throw new LogicException('SIZE');
+ if($profile==='oom'){
+  // A fixed 8 MiB process limit can kill fixture construction or let the entire
+  // write complete, depending on OPcache. Constrain only the actual save.
+  $cap=memory_get_usage(true)+2*1024*1024;
+  if(ini_set('memory_limit',(string)$cap)===false)throw new LogicException('LIMIT');
+  $pressure=[];
+  while(memory_get_usage(false)<$cap-512*1024)$pressure[]=str_repeat('x',16384);
+ }
  echo "READY\n";fflush(STDOUT);
  $start=hrtime(true);
  try{
@@ -38,9 +46,9 @@ try{
  $payload=json_encode([$f->tenant,$f->user,$p,(int)$db->lastInsertId(),bin2hex(random_bytes(16))],JSON_THROW_ON_ERROR);
  $count=static fn()=>(int)$db->query('SELECT COUNT(*) FROM service_runs WHERE project_id='.$p)->fetchColumn();
  $results=[];
- foreach([-2=>'64M',-1=>'64M',0=>'8M',1=>'64M',2=>'64M'] as $i=>$limit){
+ foreach([-2=>'64M',-1=>'64M',0=>'64M',1=>'64M',2=>'64M'] as $i=>$limit){
   $err=tmpfile();
-  $proc=proc_open(['timeout','18',getenv('PHP_BIN')?:PHP_BINARY,'-d','display_errors=stderr','-d','memory_limit='.$limit,__FILE__,'writer',match($i){-2=>'dense',-1=>'over',default=>'normal'}],[['pipe','r'],['pipe','w'],$err],$pipes);
+  $proc=proc_open(['timeout','18',getenv('PHP_BIN')?:PHP_BINARY,'-d','display_errors=stderr','-d','memory_limit='.$limit,__FILE__,'writer',match($i){-2=>'dense',-1=>'over',0=>'oom',default=>'normal'}],[['pipe','r'],['pipe','w'],$err],$pipes);
   if(!is_resource($proc))throw new RuntimeException('START');
   fwrite($pipes[0],$payload."\n");fclose($pipes[0]);
   $ready=fgets($pipes[1]);$out=stream_get_contents($pipes[1]);fclose($pipes[1]);
@@ -51,7 +59,7 @@ try{
    continue;
   }
   if($i===0){
-   if($exit!==255||!str_contains($log,'Allowed memory size')||$count()!==0)throw new LogicException("LOSS $exit $out $log");
+   if($exit!==255||!str_contains($log,'Allowed memory size')||str_contains($log,__FILE__.' on line')||$count()!==0)throw new LogicException("LOSS $exit $out $log");
    continue;
   }
   if($exit!==0||$log!==''||$count()!==1)throw new LogicException("RETRY $exit $log");
