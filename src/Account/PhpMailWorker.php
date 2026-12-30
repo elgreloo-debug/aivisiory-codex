@@ -73,8 +73,20 @@ final class PhpMailWorker
                     ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED')->fetch(\PDO::FETCH_ASSOC);
                 if(!$row){$db->commit();break;}
                 $id=(int)$row['id'];
-                $message=MailOutbox::decode($row['payload_ciphertext']);
-                if(!self::current($db,(int)$row['user_id'],$message)){
+                try{
+                    $message=MailOutbox::decode($row['payload_ciphertext']);
+                    $current=self::current($db,(int)$row['user_id'],$message);
+                }catch(\RuntimeException $error){
+                    if($error->getMessage()!=='INVALID_MAIL_PAYLOAD')throw $error;
+                    // A wrong/rotating key or malformed message must not starve later resets.
+                    // Keep ciphertext recoverable. No send was attempted. Report a nonzero worker exit.
+                    $db->prepare('UPDATE account_mail_outbox SET mail_next_at=DATE_ADD(UTC_TIMESTAMP(),INTERVAL 5 MINUTE)
+                        WHERE id=? AND mail_state=0')->execute([$id]);
+                    $db->commit();
+                    $stats['retry']++;
+                    continue;
+                }
+                if(!$current){
                     $db->prepare('UPDATE account_mail_outbox SET mail_state=3 WHERE id=?')->execute([$id]);
                     $db->commit();
                     $stats['obsolete']++;

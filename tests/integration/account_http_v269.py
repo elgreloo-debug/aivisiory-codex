@@ -126,6 +126,16 @@ try:
   captured=max(pathlib.Path(private.name).glob('*.eml'),key=lambda f:int(f.stem))
   decoded=BytesParser(policy=policy.default).parsebytes(captured.read_bytes())
   check('localized PHP mail '+language,str(decoded['Subject'])=='AIVisiory — '+subject and links[-1][1].endswith('lang='+language))
+ # A message from a previous key must not block the next customer's reset.
+ before=len(export_links())
+ bad_id=php('$db->prepare("INSERT INTO account_mail_outbox(user_id,payload_ciphertext,created_at) VALUES(?,?,UTC_TIMESTAMP())")->execute(['+str(u['id'])+',random_bytes(64)]);echo $db->lastInsertId();')
+ php('\\AIVisiory\\Account\\AccountLifecycle::request($db,'+json.dumps(email2)+',"reset","en");echo "true";')
+ isolated=subprocess.run(worker,cwd=ROOT,env=mail_env,text=True,capture_output=True)
+ check('unreadable payload reported, later reset delivered',isolated.returncode==1 and isolated.stdout and json.loads(isolated.stdout)['accepted']==1 and json.loads(isolated.stdout)['retry']==1)
+ deferred=php('echo json_encode($db->query("SELECT COUNT(*) FROM account_mail_outbox WHERE id='+str(bad_id)+' AND mail_state=0 AND mail_attempts=0 AND mail_next_at>UTC_TIMESTAMP() AND mail_accepted_at IS NULL")->fetchColumn());')
+ check('unreadable message retained and deferred without sending',int(deferred)==1)
+ links=export_links()
+ check('deferred mail does not duplicate a valid reset',len(links)==before+1 and links[-1][0]==email2 and links[-1][1].startswith('/reset-password'))
  for env in [dict(mail_env,AIVISIORY_MAIL_FROM='user@example.invalid\nBcc: hidden@example.invalid'),dict(mail_env,AIVISIORY_MAIL_TRANSPORT='off')]:
   check('unsafe configuration blocked',subprocess.run(worker,cwd=ROOT,env=env,capture_output=True).returncode==1)
  check('private mail directory',pathlib.Path(private.name).stat().st_mode&0o777==0o700)
