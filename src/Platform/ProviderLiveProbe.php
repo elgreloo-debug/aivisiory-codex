@@ -31,7 +31,8 @@ final class ProviderLiveProbe {
   if($http!==200)return $result;
   $decoded=json_decode($body,true);
   // Both provider model-list endpoints return a top-level array named data.
-  if(!is_array($decoded)||!isset($decoded['data'])||!is_array($decoded['data']))return ['status'=>'error','code'=>'UNEXPECTED_RESPONSE','message'=>'API ответил, но структура ответа не соответствует ожидаемой.','connection_tested'=>true];
+  if(!is_array($decoded)||!is_array($decoded['data']??null)||!array_is_list($decoded['data'])
+    ||!is_string($decoded['data'][0]['id']??null)||trim($decoded['data'][0]['id'])==='')return ['status'=>'error','code'=>'UNEXPECTED_RESPONSE','message'=>'API ответил, но структура ответа не соответствует ожидаемой.','connection_tested'=>true];
   return ['status'=>'connected','code'=>'AUTHENTICATED','message'=>'Авторизация API подтверждена ответом списка моделей. Генерация текста и платные операции не проверялись.','connection_tested'=>true,'authenticated'=>true];
  }
 }

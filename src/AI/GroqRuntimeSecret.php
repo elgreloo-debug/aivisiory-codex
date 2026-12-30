@@ -5,6 +5,11 @@ namespace AIVisiory\AI;
 final class GroqRuntimeSecret {
  public static function load():string {
   $env=getenv('GROQ_API_KEY');$path=getenv('GROQ_API_KEY_FILE');$hasEnv=is_string($env)&&$env!=='';$hasFile=is_string($path)&&$path!=='';
+  // Legacy settings are valid only in an isolated test and only for the fixed Groq endpoint.
+  if(!$hasEnv&&!$hasFile&&getenv('AIVISIORY_ENV')==='test'&&getenv('AIVISIORY_DISPOSABLE_DB')==='YES'
+    &&getenv('AI_API_URL')==='https://api.groq.com/openai/v1/chat/completions'){
+   $env=getenv('AI_API_KEY');$hasEnv=is_string($env)&&$env!=='';
+  }
   if($hasEnv&&$hasFile)throw new \RuntimeException('GROQ_SECRET_AMBIGUOUS');
   if(!$hasEnv&&!$hasFile)throw new \RuntimeException('GROQ_SECRET_NOT_CONFIGURED');
   if($hasFile){

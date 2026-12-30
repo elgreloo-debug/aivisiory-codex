@@ -278,7 +278,7 @@ try {
                 'tests/test_wallet_topup_v453.php','tests/integration/wallet_client_paging.php',
                 'tests/integration/operation_budget.php','tests/integration/wallet_topup_v453.php',
                 'tests/integration/paypal_sandbox.php','tests/integration/wallet_refund_snapshot.php',
-                'tests/client_paypal_web.php','tests/client_paypal_http.php','tests/client_paypal_live_webhook.php','tests/client_paypal_live_checkout.php','tests/live_checkout_preflight.php','tests/service_prices.php',
+                'tests/client_paypal_web.php','tests/client_paypal_http.php','tests/client_paypal_live_webhook.php','tests/client_paypal_live_checkout.php','tests/live_checkout_preflight.php','tests/api_auth_check.php','tests/service_prices.php',
                 'tests/test_wallet_available_ledger_reconciliation_v467.php'],$log);
             if (!str_contains(file_get_contents($log),'PASS authenticated client wallet') ||
                 !str_contains(file_get_contents($log),'PASS simulated PayPal') ||

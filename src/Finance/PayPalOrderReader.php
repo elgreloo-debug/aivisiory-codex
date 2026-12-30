@@ -21,7 +21,7 @@ trait PayPalOrderReader
             'Authorization: Basic '.base64_encode($id.':'.$secret),
             'Content-Type: application/x-www-form-urlencoded'
         ],'grant_type=client_credentials');
-        if($status!==200)throw new \DomainException('PAYPAL_AUTH_FAILED');
+        if($status!==200)throw new \DomainException('PAYPAL_AUTH_FAILED',(int)$status);
         $auth=ProviderResponseNormalizer::normalize('paypal',$status,$body);
         if(!$auth['ok']||isset($auth['data']['_fixture'])||!isset($auth['data']['token_type'],$auth['data']['expires_in']))
             throw new \DomainException('PAYPAL_AUTH_INVALID');

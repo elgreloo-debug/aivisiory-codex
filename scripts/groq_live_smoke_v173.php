@@ -5,8 +5,10 @@ require_once __DIR__.'/../src/AI/GroqTransport.php';
 use AIVisiory\AI\GroqTransport;
 use AIVisiory\AI\GroqIntegrationContract;
 if(PHP_SAPI!=='cli'){http_response_code(403);exit(1);}
-$key=getenv('GROQ_API_KEY');
-if(!is_string($key)||$key===''){fwrite(STDERR,"BLOCKED: GROQ_API_KEY environment variable not set\n");exit(2);}
+require_once __DIR__.'/../src/AI/GroqRuntimeSecret.php';
+ini_set('zend.exception_ignore_args','1');
+try{$key=\AIVisiory\AI\GroqRuntimeSecret::load();}
+catch(RuntimeException $e){fwrite(STDERR,"BLOCKED: ".$e->getMessage()."\n");exit(2);}
 if(!extension_loaded('curl')){fwrite(STDERR,"BLOCKED: PHP cURL extension missing\n");exit(2);}
 $model=getenv('GROQ_TEST_MODEL')?:'openai/gpt-oss-120b';
 try{
