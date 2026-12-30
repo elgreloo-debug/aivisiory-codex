@@ -16,8 +16,8 @@ if ($batch) {
 $extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 $reportPages=preg_match('/^report-pages-(chromium|firefox|webkit|iphone)$/D',$profile,$reportParts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !$reportPages && !in_array($profile, ['p0-offline','browser-history','pilot-store','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php p0-offline|browser-history|pilot-store|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !$reportPages && !in_array($profile, ['p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -211,6 +211,16 @@ try {
             if ($report['status']!=='PASS'||$report['failures']!==[]||$report['selected_modes']!==$expected||
                 count($report['modes'])!==count($expected)||preg_match('/Warning:|Notice:|Fatal error:/',file_get_contents($log)))
                 throw new RuntimeException('Incomplete pilot storage tests');
+        } elseif ($profile==='client-wallet') {
+            putenv('AIVISIORY_RATE_SECRET='.bin2hex(random_bytes(32)));
+            runLocalTests(['tests/test_wallet_topup_v453.php','tests/integration/wallet_client_paging.php',
+                'tests/integration/operation_budget.php','tests/integration/wallet_topup_v453.php',
+                'tests/integration/paypal_sandbox.php','tests/integration/wallet_refund_snapshot.php',
+                'tests/test_wallet_available_ledger_reconciliation_v467.php'],$log);
+            if (!str_contains(file_get_contents($log),'PASS authenticated client wallet') ||
+                !str_contains(file_get_contents($log),'PASS simulated PayPal') ||
+                preg_match('/Warning:|Notice:|Fatal error:/',file_get_contents($log)))
+                throw new RuntimeException('Incomplete client wallet checks');
         } elseif ($profile==='wallet') {
             foreach (["wallet_integrity_v144","wallet_integrity_hardening_v145","wallet_audit_strict_v260","wallet_ledger_order","wallet_reservation_v137","wallet_settlement_v140"] as $test)
                 launchLocal(["php","tests/$test.php"],$log);

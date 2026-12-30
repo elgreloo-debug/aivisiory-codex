@@ -2,22 +2,44 @@
 declare(strict_types=1);
 namespace AIVisiory\Finance;
 require_once __DIR__.'/SpendingLimit.php';
+use AIVisiory\Ui\Grid;
 final class WalletReadRepository {
  /** One consistent snapshot, keyset pagination, and user identity supplied only by the session. */
- public static function read(\PDO $db,int $userId,int $before=0): array {
-  if($userId<1||$before<0)throw new \InvalidArgumentException('INVALID_WALLET_QUERY');
+ public static function read(\PDO $db,int $userId,int $before=0,?Grid $grid=null,int $through=0): array {
+  if($userId<1||$before<0||$through<0)throw new \InvalidArgumentException('INVALID_WALLET_QUERY');
   if($db->inTransaction())throw new \DomainException('NESTED_WALLET_TRANSACTION');
+  if($grid)$db->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
   $db->beginTransaction();try{
    $q=$db->prepare("SELECT id,available_cents,reserved_cents,monthly_limit_cents,version FROM wallet_accounts WHERE user_id=? AND currency='USD'");$q->execute([$userId]);$w=$q->fetch(\PDO::FETCH_ASSOC);
-   $rows=[];$topups=[];
+   $rows=[];$topups=[];$paging=[];
    if($w){
+    if($grid){
+     // Keep the history cut stable across requests, even for non-date sorts.
+     // The balance and budget always describe the current account snapshot.
+     $where='wallet_id=?'; $args=[$w['id']];
+     if($before>0){$where.=' AND id<?';$args[]=$before;}
+     $q=$db->prepare("SELECT MAX(id) FROM wallet_ledger WHERE $where");
+     $q->execute($args);$latest=(int)$q->fetchColumn();
+     $cut=$through>0?min($through,$latest):$latest;
+     $where.=' AND id<=?';$args[]=$cut;
+     $q=$db->prepare("SELECT COUNT(*) FROM wallet_ledger WHERE $where");
+     $q->execute($args);$total=(int)$q->fetchColumn();
+     $reset=$grid->offset>0&&$grid->offset>=$total;
+     $offset=$reset?0:$grid->offset;
+     $order=$grid->order(['date'=>'created_at','type'=>'event_type','change'=>'available_delta_cents','reserve'=>'reserved_delta_cents'],'id DESC');
+     $q=$db->prepare("SELECT id,event_type,available_delta_cents,reserved_delta_cents,created_at
+       FROM wallet_ledger WHERE $where ORDER BY $order LIMIT $grid->limit OFFSET $offset");
+     $q->execute($args);$rows=$q->fetchAll(\PDO::FETCH_ASSOC);
+     $paging=['total'=>$total,'through'=>$cut,'newer'=>$latest>$cut||$before>0,'reset'=>$reset];
+    }else{
     $q=$db->prepare('SELECT id,event_type,available_delta_cents,reserved_delta_cents,created_at FROM wallet_ledger WHERE wallet_id=?'.($before>0?' AND id<?':'').' ORDER BY id DESC LIMIT 21');$q->execute($before>0?[$w['id'],$before]:[$w['id']]);$rows=$q->fetchAll(\PDO::FETCH_ASSOC);
+    }
     $q=$db->prepare('SELECT id,amount_cents,state,created_at FROM wallet_topups WHERE wallet_id=? ORDER BY id DESC LIMIT 20');$q->execute([$w['id']]);$topups=$q->fetchAll(\PDO::FETCH_ASSOC);
    }
-   $more=count($rows)>20;if($more)array_pop($rows);
+   $more=!$grid&&count($rows)>20;if($more)array_pop($rows);
    $budget=$w?['limit'=>$w['monthly_limit_cents']===null?null:(int)$w['monthly_limit_cents'],'version'=>$w['version'],
     'used'=>SpendingLimit::used($db,(int)$w['id']),'reserved'=>(int)$w['reserved_cents']]:null;
-   $db->commit();return ['budget'=>$budget,'available_cents'=>(int)($w['available_cents']??0),'reserved_cents'=>(int)($w['reserved_cents']??0),'rows'=>$rows,'topups'=>$topups,'next'=>$more?(int)$rows[19]['id']:0];
+   $db->commit();return $paging+['budget'=>$budget,'available_cents'=>(int)($w['available_cents']??0),'reserved_cents'=>(int)($w['reserved_cents']??0),'rows'=>$rows,'topups'=>$topups,'next'=>$more?(int)$rows[19]['id']:0];
   }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
  }
 }

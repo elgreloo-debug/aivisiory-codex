@@ -26,6 +26,10 @@ $message='';
 try{
  $db=Db::connect();$before=$_GET['before']??'0';
  if(!is_string($before)||!preg_match('/^(0|[1-9][0-9]*)$/D',$before)||filter_var($before,FILTER_VALIDATE_INT)===false)throw new InvalidArgumentException('INVALID_CURSOR');
+ $through=$_GET['through']??'0';
+ if(!is_string($through)||!preg_match('/^(0|[1-9][0-9]*)$/D',$through)||filter_var($through,FILTER_VALIDATE_INT)===false)throw new InvalidArgumentException('INVALID_CURSOR');
+ $columns=['date'=>$t['date'],'type'=>$t['type'],'change'=>$t['change'],'reserve'=>$t['reserve_change']];
+ $grid=new Grid($_GET,$lang,20,$columns);
  if($method==='POST'){
   Security::requireCsrf($_POST['csrf']??null);
   if(!preg_match('~^application/x-www-form-urlencoded(?:\s*;|$)~i',(string)($_SERVER['CONTENT_TYPE']??'')))throw new InvalidArgumentException('INVALID_FORM');
@@ -43,17 +47,12 @@ try{
   http_response_code(503);$message=$t['disabled'];
   }
  }
- $data=WalletReadRepository::read($db,$identity['user_id'],(int)$before);
- $grid=new Grid($_GET,$lang,20,['date'=>$t['date'],'type'=>$t['type'],'change'=>$t['change'],'reserve'=>$t['reserve_change']]);
- if($data['rows']){
-  $order=$grid->order(['date'=>'l.created_at','type'=>'l.event_type','change'=>'l.available_delta_cents','reserve'=>'l.reserved_delta_cents'],'l.id DESC');
-  $stmt=$db->prepare("SELECT COUNT(*) OVER() AS total,l.id,l.created_at,l.event_type,l.available_delta_cents,l.reserved_delta_cents
-     FROM wallet_ledger l JOIN wallet_accounts a ON a.id=l.wallet_id WHERE a.user_id=? AND a.currency='USD' AND l.id<?
-     ORDER BY $order LIMIT $grid->limit OFFSET $grid->offset");
-  $stmt->execute([$identity['user_id'],$before?:PHP_INT_MAX]);
-  $data['rows']=$stmt->fetchAll(PDO::FETCH_ASSOC);
-  $data['tools']=$grid->controls(['lang'=>$lang,'before'=>$before],(int)($data['rows'][0]['total']??0));
-  $data['next']=0;
+ $data=WalletReadRepository::read($db,$identity['user_id'],(int)$before,$grid,(int)$through);
+ if($data['reset']??false)$grid=new Grid(['grid_page'=>'1']+$_GET,$lang,20,$columns);
+ if($data['rows'])$data['tools']=$grid->controls(['lang'=>$lang,'before'=>$before,'through'=>$data['through']],$data['total']);
+ if(($data['newer']??false)||$before!=='0'){
+  $label=match($lang){'ru'=>'Показать последние операции','uk'=>'Показати останні операції',default=>'Show latest transactions'};
+  $data['tools']='<p><a href="?lang='.$lang.'#grid_rows">'.$label.'</a></p>'.($data['tools']??'');
  }
 }catch(Throwable $e){
  http_response_code($e->getMessage()==='CSRF_INVALID'?403:($e instanceof InvalidArgumentException?422:503));
