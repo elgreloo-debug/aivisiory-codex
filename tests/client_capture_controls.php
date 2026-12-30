@@ -17,6 +17,12 @@ foreach([false,true] as $bad){
  'observations'=>[['url'=>$address,'status'=>200,'at'=>'2026-01-09T00:00:00Z'],['url'=>$address,'status'=>$bad?503:200,'at'=>'2026-01-10T00:00:00Z']]];
  $http=['status'=>200,'headers'=>['cache-control'=>[$bad?'max-age=invalid':'max-age=600']],'observed_at'=>'2026-01-10T00:00:00Z'];
  $rows=PageCapture::analyze($address,['html'=>$html,'page_capture'=>$capture],$http,'en');
+ $run=AIVisiory\ServiceWorkbench\Executor::run('page_seo',['html'=>$html,'page_capture'=>$capture,'http_evidence'=>$http],1,'en',['url'=>$address]);
+ foreach(['C15','D12','H11'] as $code){
+  $matching=array_values(array_filter($run['checks'],static fn($item)=>$item['code']===$code));
+  if(count($matching)!==1||$matching[0]['source']!=='USER_IMPORTED_DATA'||isset($run['detail']['html_factor_observations'][$code]))
+    throw new RuntimeException('Duplicate or lost capture source '.$code);
+ }
  $reports[]=array_column($rows,null,'code');
 }
 $ids=[];

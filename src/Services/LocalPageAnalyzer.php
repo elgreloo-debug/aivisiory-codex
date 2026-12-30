@@ -43,7 +43,7 @@ final class LocalPageAnalyzer {
   }
   if(!class_exists('DOMDocument')||!class_exists('DOMXPath'))throw new \RuntimeException('PHP_DOM_EXTENSION_REQUIRED');
   $previous=libxml_use_internal_errors(true);
-  try {$doc=new \DOMDocument();$doc->loadHTML('<?xml encoding="utf-8"?>'.$html,LIBXML_NONET|LIBXML_NOERROR|LIBXML_NOWARNING);$xp=new \DOMXPath($doc);
+  try {$doc=new \DOMDocument();$doc->loadHTML('<?xml encoding="utf-8"?>'.$html,LIBXML_NONET|LIBXML_NOERROR|LIBXML_NOWARNING);$xp=\AIVisiory\Seo\OnPageMetadata::analysisDom($doc);
    $metadata=\AIVisiory\Seo\OnPageMetadata::fromDom($xp);$title=$metadata['title_texts'][0]??'';$description=$metadata['description_texts'][0]??'';
    $h1=count($metadata['h1_texts']);$images=(int)$xp->evaluate('count(//img)');$missingAlt=(int)$xp->evaluate(!empty($input['decorative_alt_allowed'])?'count(//img[not(@alt)])':'count(//img[not(@alt) or normalize-space(@alt)=""])');
    $links=(int)$xp->evaluate('count(//a)');$emptyLinks=(int)$xp->evaluate('count(//a[not(@href) or normalize-space(@href)="" or @href="#"])');

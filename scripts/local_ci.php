@@ -16,8 +16,8 @@ if ($batch) {
 $extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 $reportPages=preg_match('/^report-pages-(chromium|firefox|webkit|iphone)$/D',$profile,$reportParts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !$reportPages && !in_array($profile, ['client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php client-journey|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !$reportPages && !in_array($profile, ['client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php client-restore|client-journey|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -161,6 +161,17 @@ try {
         if (preg_match('/(?:Warning|Notice|Fatal error|Deprecated):/',file_get_contents($log)))
             throw new RuntimeException("PHP diagnostics in $log");
         echo "P0 offline checks: ".count($names)." suites; static/mock evidence only where applicable\n";
+    } elseif ($profile==='client-restore') {
+        putenv('LOCAL_MYSQL_TRANSPORT=loopback');
+        $schema='aivisiory_restore_'.bin2hex(random_bytes(6));
+        disposableMysql($dir,$server,$schema);
+        launchLocal(['php','tests/integration/backup_local.php'],$log);
+        putenv('AIVISIORY_STREAM_RESTORE_DRILL=YES');
+        launchLocal(['php','tests/integration/p05_stream_restore.php',$schema],"$dir/restore.json");
+        $receipt=json_decode(file_get_contents("$dir/restore.json"),true,32,JSON_THROW_ON_ERROR);
+        if (($receipt['status']??null)!=='PASS'||$receipt['report_bytes']<=4194304)
+            throw new RuntimeException('Missing recovery evidence');
+        echo count($receipt['checks'])." restore checks, ".$receipt['report_bytes']." bytes verified\n";
     } elseif ($profile==='service-pages') {
         launchLocal(['php','tests/cabinet_design_contract.php'],$log);
         launchLocal(['python3','-B','tests/service_page_copy_static_20261228.py'],$log);

@@ -153,4 +153,52 @@ controls($full,$minimal,[
  'M20'=>['breadcrumb_markup_candidates',1,0,O,N],
  'M21'=>['offers_property_declarations',1,0,O,O],
 ]);
+// These checks must work from ordinary HTML without a rendering capture.
+$extras=static fn(string $head,string $body)=>pairReport('<html><head><title>Guide</title>'.$head.'</head><body><h1>Guide</h1>'.$body.'</body></html>','https://example.org/docs/page');
+$font='<link rel="preload" as="font" href="a.woff2" crossorigin>';
+$extraOk=$extras($font,'<nav><a href="/">Home</a></nav><blockquote cite="/source">Quote</blockquote>');
+$extraBad=$extras('<base href="/font/">'.$font.'<link rel="preload" as="font" href="/font/a.woff2">',
+ '<nav><a href="/">Home</a><a href="/contact">Home</a></nav><cite>Unlinked</cite>');
+$extraAbsent=$extras('', '<template>'.$font.'</template><nav hidden><a href="/">Home</a></nav><div inert><cite>X</cite></div>');
+$extraRules=['C15'=>['font_duplicates',0,1,O,R],'D12'=>['citation_unlinked',0,1,O,R],'H11'=>['menu_conflicts',0,1,O,R]];
+controls($extraOk,$extraBad,$extraRules);
+require_once __DIR__.'/../src/Seo/FactorPresentation.php';
+foreach($extraRules as $code=>[$field]){
+ if($extraAbsent[$code]['status']!==N||($extraBad[$code]['recommendation']['trigger']??null)!==['field'=>$field,'count'=>1])
+  throw new RuntimeException('Unexpected evidence trigger '.$code);
+ $advice=[];
+ foreach(['en','ru','uk'] as $locale){
+  $row=AIVisiory\Seo\FactorPresentation::check(['code'=>$code]+$extraBad[$code],$locale);
+  if(empty($row['display_status'])||empty($row['limitation'])||empty($row['recommendation']))throw new RuntimeException('Missing advice '.$code);
+  $advice[]=$row['recommendation'];
+ }
+ if(count(array_unique($advice))!==3)throw new RuntimeException('Untranslated advice '.$code);
+}
+require_once __DIR__.'/../src/ServiceWorkbench/Executor.php';
+foreach(['en','uk','ru'] as $locale){
+ $input=['html'=>'<html><head><title>Guide</title>'.$font.$font.'</head><body><nav><a href="/a">More</a></nav><cite>Text</cite></body></html>'];
+ $work=AIVisiory\ServiceWorkbench\Executor::run('page_seo',$input,1,$locale,['url'=>'https://example.org/docs/page']);
+ foreach(array_keys($extraRules) as $code){
+  $matches=array_values(array_filter($work['checks'],static fn($row)=>$row['code']===$code));
+  if(count($matches)!==1||$matches[0]['status']!==R||$work['detail']['html_factor_observations'][$code]['evidence']!==$matches[0]['evidence'])
+   throw new RuntimeException('Workbench mismatch '.$code);
+ }
+}
+$ghost='<meta name="robots" content="noindex"><img src="/ghost.jpg"><a href="/ghost">Test</a>';
+foreach([true,false] as $inert){
+ $markup='<html><head><title>Example</title></head><body><h1>Title</h1>'.
+     ($inert?'<template><template>'.$ghost.'</template></template>':$ghost).'</body></html>';
+ $url='https://example.org/docs/';
+ $analysis=PageReportPipeline::analyze($markup,$url);
+ $facts=$analysis['canonical_factor_report']['factors'];
+ $size=$inert?0:1;
+ if($analysis['noindex_meta_detected']!==!$inert||$facts['A03']['evidence']['meta_noindex']!==!$inert
+    ||$facts['B14']['evidence']['missing_alt_attribute']!==$size
+    ||$facts['A27']['evidence']['supplied_page_internal_links']!==$size)
+  throw new RuntimeException('Template changed page diagnostics');
+ $work=AIVisiory\ServiceWorkbench\Executor::run('page_seo',['html'=>$markup],1,'ru',['url'=>$url]);
+ $checks=array_column($work['checks'],null,'code');
+ if($checks['MISSING_ALT_ATTRIBUTE']['evidence']['images']!==$size
+    ||$checks['A03']['evidence']['meta_noindex']!==!$inert)throw new RuntimeException('Template leaked into workbench');
+}
 echo 'PASS '.count($seen).' factor pairs '.implode(',',array_keys($seen))."\n";

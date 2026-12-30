@@ -4,6 +4,14 @@ namespace AIVisiory\Seo;
 /** Parsed declarations only; no computed visibility, intent or ranking inference. */
 final class OnPageMetadata {
  public const VERSION='on-page-metadata-20261103';
+ /** DOMDocument treats template content as children, unlike a browser.
+  * Only call on a private analysis document. Keep the original input for hashes. */
+ public static function analysisDom(\DOMDocument $doc):\DOMXPath {
+  $xp=new \DOMXPath($doc);
+  foreach(iterator_to_array($xp->query('//template[not(ancestor::template)]')) as $template)
+   $template->parentNode?->removeChild($template);
+  return $xp;
+ }
  public static function text(string $text):string {
   return trim(preg_replace('/[\p{Z}\s]+/u',' ',$text)??'');
  }

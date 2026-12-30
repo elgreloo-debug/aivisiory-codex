@@ -72,6 +72,19 @@ try{
    if(PageCheckHistory::reportById($db,$t,$p,$u,$expectedId)!==null)throw new RuntimeException('A01_SCOPE_LEAK');
   }
  }
+ // Verify optional markup survives a real save without mutating the original snapshot.
+ $markup=str_replace(['</head>','</main>'],[
+  '<link rel="preload" as="font" href="/regular.woff2"></head>',
+  '<nav><a href="/more">More</a></nav><cite>Unlinked source</cite></main>'
+ ],$html);
+ $enhanced=PageReportPipeline::analyze($markup,$url);
+ $extraId=PageCheckHistory::save($db,$tenant,$project,$urlId,$user,$enhanced);
+ $read=PageCheckHistory::reportById($db,$tenant,$project,$urlId,$extraId)['report'];
+ foreach(['C15','H11','D12'] as $code){
+  $row=$read['canonical_factor_report']['factors'][$code];
+  if($row['status']!=='NEEDS_REVIEW'||$row['source']!=='HTML_ONLY'||$row!=$enhanced['canonical_factor_report']['factors'][$code]
+    ||$row['recommendation']['trigger']['count']!==1)throw new RuntimeException('OPTIONAL_MARKUP_'.$code);
+ }
  if(PageCheckHistory::reportById($db,$tenant,$project,$urlId,$id)['report']!=$report)throw new RuntimeException('ORIGINAL_REPORT_CHANGED');
  $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$tenant,$project,$user]);
  try{PageCheckHistory::save($db,$tenant,$project,$urlId,$user,$report);throw new LogicException('REVOKED_MEMBER_ACCEPTED');}catch(RuntimeException $e){if($e->getMessage()!=='FORBIDDEN')throw $e;}

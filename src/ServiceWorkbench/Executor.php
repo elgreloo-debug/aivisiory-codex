@@ -74,6 +74,12 @@ final class Executor {
      \AIVisiory\Seo\SchemaReview::apply($detail['schema_factor_observations'],$canonical['factors'],$data,$lang,$url,$project);
      foreach($detail['schema_factor_observations'] as $factor)$checks[]=['code'=>$factor['factor_id'],'status'=>$factor['status'],'severity'=>'low','source'=>$factor['source'],'evidence'=>$factor['evidence'],'limitation'=>$factor['limitation'],'recommendation_type'=>$factor['recommendation']['type'],'recommendation'=>$factor['recommendation']['text'],'verification_method'=>$factor['recommendation']['verification_method']];
     }
+    // A supplied capture already emits these checks with capture provenance.
+    if($service==='page_seo'&&!array_key_exists('page_capture',$data)){
+     foreach(['C15','D12','H11'] as $id){
+      if(isset($observations['factors'][$id]))$htmlIds[]=$id;
+     }
+    }
     if($htmlIds){
      $detail['html_factor_observations']=array_intersect_key($canonical['factors'],array_flip($htmlIds));
      $detail['html_factor_version']=\AIVisiory\Seo\FactorEvidence::VERSION;

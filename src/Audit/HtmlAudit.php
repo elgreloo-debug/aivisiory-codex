@@ -11,7 +11,7 @@ final class HtmlAudit {
   if(strlen($url)>2048||!filter_var($url,FILTER_VALIDATE_URL)||!in_array(strtolower((string)parse_url($url,PHP_URL_SCHEME)),['https','http'],true)||parse_url($url,PHP_URL_USER)!==null||parse_url($url,PHP_URL_PASS)!==null||preg_match('/[\x00-\x1f\x7f]/',$url))throw new \InvalidArgumentException('INVALID_URL');
   $old=libxml_use_internal_errors(true);$doc=new \DOMDocument();
   try{$doc->loadHTML('<?xml encoding="UTF-8">'.$html,LIBXML_NONET|LIBXML_NOERROR|LIBXML_NOWARNING);}finally{libxml_clear_errors();libxml_use_internal_errors($old);}
-  $xp=new \DOMXPath($doc);$checks=[];
+  $xp=\AIVisiory\Seo\OnPageMetadata::analysisDom($doc);$checks=[];
   $add=static function(string $code,array $factors,string $status,array $evidence,string $severity='medium')use(&$checks):void{$checks[]=['code'=>$code,'factors'=>$factors,'status'=>$status,'evidence'=>$evidence,'severity'=>$severity,'source'=>'USER_SUPPLIED_HTML'];};
   $clip=static fn(string $v):string=>mb_substr(trim($v),0,300,'UTF-8');
   $headValues=static function(string $query,string $attribute='')use($xp,$clip):array{$a=[];foreach($xp->query($query) as $n)$a[]=trim($attribute!==''?$n->getAttribute($attribute):$n->textContent);return $a;};

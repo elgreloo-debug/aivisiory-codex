@@ -12,7 +12,7 @@ final class PageAnalyzer {
   $doc=new \DOMDocument();$previous=libxml_use_internal_errors(true);
   try {$doc->loadHTML('<?xml encoding="UTF-8">'.$html,LIBXML_NONET|LIBXML_NOERROR|LIBXML_NOWARNING);}
   finally {libxml_clear_errors();libxml_use_internal_errors($previous);}
-  $xpath=new \DOMXPath($doc);
+  $xpath=\AIVisiory\Seo\OnPageMetadata::analysisDom($doc);
   $attr=static function(string $expression,string $name)use($xpath):string{$n=$xpath->query($expression)->item(0);return $n instanceof \DOMElement?trim($n->getAttribute($name)):'';};
   $metadata=OnPageMetadata::fromDom($xpath);
   $title=$metadata['title_texts'][0]??'';

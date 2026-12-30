@@ -27,7 +27,9 @@ function checkDisposableMysqlSocket(string $dir): void {
     if (!unlink($probe)) throw new RuntimeException('Cannot clean up MySQL socket probe');
 }
 
-function disposableMysql(string $dir, &$server): void {
+function disposableMysql(string $dir, &$server, ?string $restoreSchema=null): void {
+    if ($restoreSchema!==null && (!preg_match('/^aivisiory_restore_[0-9a-f]{12}$/D',$restoreSchema)
+        || getenv('LOCAL_MYSQL_TRANSPORT')!=='loopback')) throw new InvalidArgumentException('Isolated loopback restore required');
     if (!extension_loaded('pdo_mysql')) throw new RuntimeException('pdo_mysql required');
     if (disk_free_space($dir) < 3 * 1024 ** 3) throw new RuntimeException('Need 3 GiB free');
     $transport = getenv('LOCAL_MYSQL_TRANSPORT');
@@ -81,6 +83,11 @@ function disposableMysql(string $dir, &$server): void {
             ."GRANT SELECT ON performance_schema.threads TO 'aiv_test'@'127.0.0.1';\n"
             ."GRANT SELECT ON performance_schema.data_lock_waits TO 'aiv_test'@'127.0.0.1';\n"
             ."GRANT ALL ON `aivisiory\\_integration\\_test`.* TO 'aiv_test'@'127.0.0.1';\n";
+        if ($restoreSchema!==null) {
+            // MySQL interprets underscores as wildcards in database grants.
+            $exact=str_replace('_','\\_',$restoreSchema);
+            $sql.="GRANT ALL ON `$exact`.* TO 'aiv_test'@'127.0.0.1';\n";
+        }
         if (file_put_contents($init, $sql) !== strlen($sql)) throw new RuntimeException('Cannot initialize test user');
         $options[] = "--init-file=$init";
     }

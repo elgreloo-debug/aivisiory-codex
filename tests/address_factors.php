@@ -35,7 +35,7 @@ foreach($cases as [$url,$scheme,$path,$bytes,$query])
 foreach([null,[],false,'','/relative','ftp://example.org','https://user:pass@example.org','https://bad host/x','http://example.org:0','https://example.org/%xy','https://example.org/'.str_repeat('x',2029)] as $bad)
     addressOracle(FactorEvidence::fromSignals(['source'=>'HTML_ONLY','url'=>$bad])['factors'],null,null,null,null);
 try{FactorEvidence::fromSignals(['source'=>'WRONG','url'=>$cases[0][0]]);throw new RuntimeException('Source accepted');}catch(InvalidArgumentException){}
-$input=['html'=>'<html><head><title>Example</title><link rel="canonical" href="https://other.example/test"></head><body><h1>Example</h1></body></html>'];
+$input=['html'=>'<html><head><title>Example</title><link rel="canonical" href="https://other.example/test"><link rel="preload" as="font" href="/a.woff2"></head><body><h1>Example</h1><nav><a href="/help">More</a></nav><cite>Guide</cite></body></html>'];
 try{Executor::run('page_seo',$input+['url'=>$cases[1][0]],7,'en',['url'=>$cases[0][0]]);throw new RuntimeException('Source mismatch accepted');}catch(InvalidArgumentException){}
 foreach(['en'=>['Address only','Path length in bytes','Query length in bytes'],'ru'=>['Проверен только адрес','Длина пути в байтах','Длина строки запроса в байтах'],'ua'=>['Перевірено лише адресу','Довжина шляху в байтах','Довжина рядка запиту в байтах']] as $lang=>$phrases){
     foreach([0,1] as $i){
@@ -57,8 +57,13 @@ foreach(['en'=>['Address only','Path length in bytes','Query length in bytes'],'
             foreach([$id,$phrases[$j],$shown['recommendation']] as $text)
                 verifyAddress(str_contains($html,$text)&&str_contains($pdf,$text),"$lang $i $id $text");
         }
+        foreach(['C15','D12','H11'] as $code){
+            $shown=FactorPresentation::check($checks[$code],$lang);
+            foreach([$html,$pdf] as $text)verifyAddress(str_contains($text,$code)
+                &&str_contains($text,$shown['recommendation']),"Missing $code advice in $lang");
+        }
         verifyAddress($saved===$copy,'render mutated the report');
     }
     foreach(['A10','A13'] as $id)verifyAddress($advice[0][$id]!==$advice[1][$id],"stale $id");
 }
-echo "PASS A10 A12 A13, 9 addresses, 11 invalid inputs, wrong source, URL mismatch, six HTML and PDF reports EN RU UA\n";
+echo "PASS A10 A12 A13 C15 D12 H11, 9 addresses, 11 invalid inputs, wrong source, URL mismatch, six HTML and PDF reports EN RU UA\n";

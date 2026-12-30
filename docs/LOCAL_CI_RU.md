@@ -12,6 +12,7 @@
 | `php scripts/local_ci.php native` | [Повтор GSC и GA4](../verification/native-cli-replay/README.md), ошибки и 50 000 строк GSC |
 | `php scripts/local_ci.php canonical` | Проверка общего JSON на 1 000 000 строк в отдельной MySQL |
 | `php scripts/local_ci.php history` | Сравнение разрезов, фильтры, причины отказов и сохранение в изолированной MySQL. [Границы проверки](../verification/history-review/README.md) |
+| `php scripts/local_ci.php client-restore` | Создаёт одноразовый MySQL на 127.0.0.1 с отдельной случайной схемой восстановления. Проверяет расписание, повтор, ключ, изоляцию, восстановление зашифрованного снимка и повтор запроса отчёта P05 размером более 4 МиБ. Требует 3 ГиБ свободного места. |
 | `php scripts/local_ci.php service-pages` | 39 инструментов × 3 языка: копия, смысл задания исполнителю, ссылки, HTML/PDF. Без MySQL и внешних API. |
 | `php scripts/local_ci.php research-db` | Синтетическая MySQL: частичный пакет, сводка, сохранение, повтор, прогноз, история и кошелёк. Порт 8169. |
 | `php scripts/local_ci.php research-browser` | Chromium, восстановление после потери ответа, ежедневные показатели, история и сводка. Порт 8183. |

@@ -12,14 +12,29 @@ require_once __DIR__.'/EntityEvidence.php';
 require_once __DIR__.'/TrustProvenanceEvidence.php';
 require_once __DIR__.'/AnswerStructureEvidence.php';
 require_once __DIR__.'/BrandConsistencyEvidence.php';
+require_once __DIR__.'/CaptureSignals.php';
 final class HtmlSignals {
+ // Run last on the private DOM. No extra parse, copy or network requests.
+ private static function pageExtras(\DOMXPath $xp,string $base):array {
+  $remove=static function(string $query)use($xp):void{
+   foreach(iterator_to_array($xp->query($query)) as $node)$node->parentNode?->removeChild($node);
+  };
+  $remove('//noscript');
+  $ref=trim($xp->evaluate('string(//base[@href]/@href)'));
+  if($ref!=='')try{$base=\AIVisiory\Crawl\UrlReference::resolve($base,$ref);}
+  catch(\InvalidArgumentException){return [];}
+  $fonts=CaptureSignals::fonts($xp,$base);
+  $remove('//script|//style|//*[@hidden or @aria-hidden="true" or @inert]');
+  return ['C15'=>$fonts[1],'D12'=>CaptureSignals::citations($xp,$base)[1],
+          'H11'=>CaptureSignals::navigation($xp,$base)[1]];
+ }
  public static function inspect(string $html,string $url,?string $verifiedBrand=null,?string $effectiveUrl=null,bool $inspectModificationDates=false,bool $allowUnavailableDates=false):array {
   if(strlen($html)>2097152)throw new \InvalidArgumentException('HTML_TOO_LARGE');
   if(!class_exists('DOMDocument'))throw new \RuntimeException('DOM_EXTENSION_REQUIRED');
   $baseUrl=$effectiveUrl??$url;$base=parse_url($baseUrl);if(!is_array($base)||!isset($base['scheme'],$base['host'])||trim((string)$base['host'])===''||isset($base['user'])||isset($base['pass'])||!in_array(strtolower($base['scheme']),['https','http'],true))throw new \InvalidArgumentException('INVALID_BASE_URL');
   $doc=new \DOMDocument();$old=libxml_use_internal_errors(true);
   try{$doc->loadHTML('<?xml encoding="UTF-8">'.$html,LIBXML_NONET|LIBXML_NOERROR|LIBXML_NOWARNING);}finally{libxml_clear_errors();libxml_use_internal_errors($old);}
-  $xp=new \DOMXPath($doc);$links=['internal'=>0,'external'=>0,'fragment'=>0,'non_http'=>0,'invalid'=>0];$origin=strtolower(rtrim($base['host'],'.'));
+  $xp=\AIVisiory\Seo\OnPageMetadata::analysisDom($doc);$links=['internal'=>0,'external'=>0,'fragment'=>0,'non_http'=>0,'invalid'=>0];$origin=strtolower(rtrim($base['host'],'.'));
   foreach($xp->query('//a[@href]') as $a){$href=trim($a->getAttribute('href'));
    if($href===''||preg_match('/[\x00-\x1f\x7f]/',$href)){$links['invalid']++;continue;}
    if($href[0]==='#'){$links['fragment']++;continue;}
@@ -308,7 +323,9 @@ final class HtmlSignals {
     if(!$allowUnavailableDates||!in_array($failure->getMessage(),['DECLARATION_LIMIT','MODIFICATION_DATE_LIMIT'],true))throw $failure;
    }
   }
-  return ['modified_date_evidence'=>$modifiedDates,'declaration_factor_evidence'=>DeclarationFactorEvidence::inspect($xp,$baseUrl),'url'=>$url,'source'=>'HTML_ONLY','links'=>$links,'internal_linking'=>$internalLinking,'normalized_internal_link_evidence'=>$normalizedInternalLinks,'structured_data'=>$schema,'structured_data_diagnostics'=>$schemaDiagnostics,'entity_evidence'=>$entityEvidence,'trust_provenance_evidence'=>TrustProvenanceEvidence::inspect($xp,$baseUrl),'answer_structure_evidence'=>AnswerStructureEvidence::inspect($xp),'brand_consistency_evidence'=>BrandConsistencyEvidence::inspect($verifiedBrand,['html_title'=>$onpage['title_text']??null,'og_title'=>$meta['og:title']??null,'twitter_title'=>$meta['twitter:title']??null]),'robots_meta'=>$robots,'headings'=>$headings,'metadata'=>$meta,'hreflang'=>$alternates,'canonical_links'=>$canonical,'international_seo_evidence'=>InternationalSeoEvidence::inspect($url,$canonical,$alternates),'images'=>$images,'resource_hints'=>$resource,'markup_observations'=>$markup,'on_page'=>$onpage,'content_structure'=>$contentStructure,'content_evidence'=>ContentEvidence::inspect($joined,$headingSequence,$sharedText['sentence_text']),'content'=>['visible_word_count_estimate'=>$wordCount,'text_method'=>$sharedText['method'],'text_scope'=>$sharedText['scope'],'text_sha256'=>$sharedText['sha256'],'ambiguous_main'=>$sharedText['ambiguous_main'],'limitation'=>$sharedText['limitation']],'technical'=>$technical,'content_formatting'=>$formatting,'pagination_links'=>$pagination,'transport_hints'=>$transport,'noindex_meta_detected'=>$noindex,'nofollow_meta_detected'=>$robotsPolicy['nofollow'],'robots_directives'=>$robotsPolicy['directives'],'indexability_status'=>'NOT_VERIFIED','broken_links_status'=>'NOT_CHECKED','sitemap_status'=>'NOT_CHECKED'];
+  $result=['modified_date_evidence'=>$modifiedDates,'declaration_factor_evidence'=>DeclarationFactorEvidence::inspect($xp,$baseUrl),'url'=>$url,'source'=>'HTML_ONLY','links'=>$links,'internal_linking'=>$internalLinking,'normalized_internal_link_evidence'=>$normalizedInternalLinks,'structured_data'=>$schema,'structured_data_diagnostics'=>$schemaDiagnostics,'entity_evidence'=>$entityEvidence,'trust_provenance_evidence'=>TrustProvenanceEvidence::inspect($xp,$baseUrl),'answer_structure_evidence'=>AnswerStructureEvidence::inspect($xp),'brand_consistency_evidence'=>BrandConsistencyEvidence::inspect($verifiedBrand,['html_title'=>$onpage['title_text']??null,'og_title'=>$meta['og:title']??null,'twitter_title'=>$meta['twitter:title']??null]),'robots_meta'=>$robots,'headings'=>$headings,'metadata'=>$meta,'hreflang'=>$alternates,'canonical_links'=>$canonical,'international_seo_evidence'=>InternationalSeoEvidence::inspect($url,$canonical,$alternates),'images'=>$images,'resource_hints'=>$resource,'markup_observations'=>$markup,'on_page'=>$onpage,'content_structure'=>$contentStructure,'content_evidence'=>ContentEvidence::inspect($joined,$headingSequence,$sharedText['sentence_text']),'content'=>['visible_word_count_estimate'=>$wordCount,'text_method'=>$sharedText['method'],'text_scope'=>$sharedText['scope'],'text_sha256'=>$sharedText['sha256'],'ambiguous_main'=>$sharedText['ambiguous_main'],'limitation'=>$sharedText['limitation']],'technical'=>$technical,'content_formatting'=>$formatting,'pagination_links'=>$pagination,'transport_hints'=>$transport,'noindex_meta_detected'=>$noindex,'nofollow_meta_detected'=>$robotsPolicy['nofollow'],'robots_directives'=>$robotsPolicy['directives'],'indexability_status'=>'NOT_VERIFIED','broken_links_status'=>'NOT_CHECKED','sitemap_status'=>'NOT_CHECKED'];
+  $result['page_extras']=self::pageExtras($xp,$baseUrl);
+  return $result;
  }
  private static function collectTypes(array $data,array &$types,int $depth):void {if($depth>12)return;if(isset($data['@type'])){foreach((array)$data['@type'] as $type)if(is_string($type)&&strlen($type)<=120)$types[]=$type;}foreach($data as $value)if(is_array($value)){if(array_is_list($value)){foreach($value as $entry)if(is_array($entry))self::collectTypes($entry,$types,$depth+1);}else self::collectTypes($value,$types,$depth+1);}}
 }

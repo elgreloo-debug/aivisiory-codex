@@ -156,6 +156,16 @@ final class FactorRecommendationRules {
    return self::action('Review canonical and hreflang declarations for this page, then verify regional targets and reciprocal links across pages.','canonical_declarations',$evidence['canonical_declarations']);
   if($id==='I01'&&is_int($evidence['viewport_meta_declarations']??null)&&$evidence['viewport_meta_declarations']===0)
    return self::action('Add a standard viewport declaration, then verify responsive layout, zoom and overflow in a browser.','viewport_meta_declarations',0);
+  if(in_array($id,['C15','D12','H11'],true)){
+   require_once __DIR__.'/PageElements.php';
+   $fields=match($id){
+    'C15'=>['font_bad_urls','font_duplicates','font_cors_review'],
+    'D12'=>['citation_unlinked'],
+    'H11'=>['menu_missing_names','menu_conflicts','menu_vague'],
+   };
+   foreach($fields as $field)if(is_int($evidence[$field]??null)&&$evidence[$field]>0)
+    return self::action(PageElements::texts('en')[$id],$field,$evidence[$field]);
+  }
   if($id==='A29'){
    $rules=[
     'mixed_content_candidates'=>'Review HTTP resource references on this HTTPS page and confirm the browser behavior.',

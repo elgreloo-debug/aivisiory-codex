@@ -274,6 +274,31 @@ final class FactorEvidence {
   }
   foreach(DeclarationFactorEvidence::fromSignals($signals) as $id=>$observation){if(isset($items[$id]))throw new \DomainException('DUPLICATE_HTML_FACTOR_EVIDENCE');$items[$id]=$observation;}
   foreach(['G09','G14','G15','G16','G18','B10','I02','I03','I04'] as $id)$items[$id]['evidence']['measurement_version']='page-elements-20261218';
+  $extra=self::obj($signals,'page_extras');
+  foreach([
+   'C15'=>['font_preloads',['font_bad_urls','font_duplicates','font_cors_review'],'Preload declarations only. Font downloads and timing are unknown.'],
+   'D12'=>['citation_refs',['citation_unlinked'],'Citation links only. The sources and claims have not been verified.'],
+   'H11'=>['menu_links_checked',['menu_missing_names','menu_vague','menu_conflicts'],'Menu labels in markup only. Layout and interactions have not been tested.'],
+  ] as $id=>[$totalKey,$fields,$scope]){
+   $facts=self::obj($extra,$id);
+   $total=self::number($facts,$totalKey);
+   if(!$total)continue;
+   $proof=[$totalKey=>$total,'measurement_version'=>'page-elements-20261218'];
+   $review=false;
+   foreach($fields as $field){
+    $value=self::number($facts,$field);
+    if($value===null||$value>$total)continue 2;
+    $proof[$field]=$value;
+    $review=$review||$value>0;
+   }
+   if($id==='D12'){
+    $targets=self::number($facts,'citation_targets');
+    $linked=$total-$proof['citation_unlinked'];
+    if($targets===null||$targets>$linked||($linked>0&&$targets===0))continue;
+    $proof['citation_targets']=$targets;
+   }
+   $add($id,$review?'NEEDS_REVIEW':'OBSERVED',$proof,$scope);
+  }
   $items['D18']=ModifiedDateEvidence::fromSignals($signals);
   return ['version'=>self::VERSION,'source'=>'HTML_ONLY','coverage'=>['evidenced'=>count($items),'canonical_total'=>349,'certified'=>0],'factors'=>$items];
  }

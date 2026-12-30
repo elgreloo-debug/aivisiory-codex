@@ -13,10 +13,12 @@ if(getenv('AIVISIORY_DISPOSABLE_DB')!=='YES'
     ||getenv('AIVISIORY_STREAM_RESTORE_DRILL')!=='YES'
     ||!preg_match('/^mysql:host=127\.0\.0\.1;port=[0-9]+;dbname=aivisiory_integration_test;charset=utf8mb4$/D',$dsn))exit(77);
 
+$targetSchema=$argv[1]??('aivisiory_restore_'.bin2hex(random_bytes(6)));
+if(!preg_match('/^aivisiory_restore_[0-9a-f]{12}$/D',$targetSchema))exit(77);
 $fixture=new LargeDatasetFixture();
 $db=$fixture->db;
 $project=$fixture->projects[0];
-$schema='aivisiory_restore_'.bin2hex(random_bytes(6));
+$schema=$targetSchema;
 $dir=sys_get_temp_dir().'/p05-restore-'.bin2hex(random_bytes(8));
 $archive=$dir.'/snapshot.aivs';
 $restored=false;
