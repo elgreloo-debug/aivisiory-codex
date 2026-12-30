@@ -17,7 +17,8 @@ use AIVisiory\Finance\WalletPage;
 require_once __DIR__.'/../src/Finance/PracticeWallet.php';
 use AIVisiory\Finance\PracticeWallet;
 require_once __DIR__.'/../src/Finance/SandboxCheckout.php';
-use AIVisiory\Finance\{SandboxCheckout,PayPalSandbox};
+require_once __DIR__.'/../src/Finance/PayPalLiveCheckout.php';
+use AIVisiory\Finance\{SandboxCheckout,PayPalSandbox,PayPalLiveCheckout};
 Security::headers();header('Content-Type: text/html; charset=UTF-8');header('Cache-Control: no-store');
 $method=$_SERVER['REQUEST_METHOD']??'';
 if(!in_array($method,['GET','POST'],true)){http_response_code(405);header('Allow: GET, POST');exit;}
@@ -35,12 +36,16 @@ try{
  $columns=['date'=>$t['date'],'type'=>$t['type'],'change'=>$t['change'],'reserve'=>$t['reserve_change']];
  $grid=new Grid($_GET,$lang,20,$columns);
  $sandbox=PayPalSandbox::webEnabled($db);
+ $live=!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'
+    &&strtolower((string)($_SERVER['HTTP_HOST']??''))==='app.aivisiory.com'
+    &&PayPalLiveCheckout::enabled($db);
+ $actionPrefix=$live?'paypal_live_':'paypal_';
  $notice='';
  if($method==='POST'){
   Security::requireCsrf($_POST['csrf']??null);
   if(!preg_match('~^application/x-www-form-urlencoded(?:\s*;|$)~i',(string)($_SERVER['CONTENT_TYPE']??'')))throw new InvalidArgumentException('INVALID_FORM');
   if (($_POST['action']??'')==='practice') {
-   if (!PracticeWallet::enabled()) throw new InvalidArgumentException('DEMO_DISABLED');
+   if ($live||!PracticeWallet::enabled()) throw new InvalidArgumentException('DEMO_DISABLED');
    PracticeWallet::handle($_SESSION,$identity,$_POST);
    header('Location: /aivisiory/dashboard/wallet?lang='.$lang.'#practice-wallet',true,303);
    exit;
@@ -52,10 +57,10 @@ try{
     http_response_code($error instanceof DomainException?409:422);
     $message=match($lang){'ru'=>'Лимит не сохранён. Проверьте текущий баланс и сумму от 0 до 1 000 000 USD, затем повторите.','uk'=>'Ліміт не збережено. Перевірте баланс і суму від 0 до 1 000 000 USD та повторіть.',default=>'Limit not saved. Check the current balance and enter 0 to 1,000,000 USD, then retry.'};
    }
-  } elseif($sandbox && in_array($_POST['action']??'', ['paypal_start','paypal_confirm'],true)) {
-   $checkout=new SandboxCheckout($db);
+  } elseif(($sandbox||$live) && in_array($_POST['action']??'', [$actionPrefix.'start',$actionPrefix.'confirm'],true)) {
+   $checkout=$live?new PayPalLiveCheckout($db):new SandboxCheckout($db);
    try{
-    if($_POST['action']==='paypal_start'){
+    if($_POST['action']===$actionPrefix.'start'){
      $key=$_POST['key']??null;
      if(!is_string($key))throw new InvalidArgumentException('INVALID_KEY');
      $order=$checkout->begin($identity['user_id'],$_POST['amount']??null,$key,$lang);
@@ -79,7 +84,7 @@ try{
   }
  }
  $data=WalletReadRepository::read($db,$identity['user_id'],(int)$before,$grid,(int)$through);
- if($sandbox){
+ if($sandbox||$live){
   $mode=$_GET['paypal']??'';
   if($notice===''&&($_SESSION['paypal_paid']??null)===$identity['user_id'])$notice='paid';
   unset($_SESSION['paypal_paid']);
@@ -87,16 +92,19 @@ try{
   $selected=$mode==='approve'?($_SESSION['paypal_order']??null):($_GET['token']??null);
   $pending=$db->prepare("SELECT t.provider_order_id,t.amount_cents FROM wallet_topups t
     JOIN wallet_accounts w ON w.id=t.wallet_id WHERE w.user_id=? AND t.state='PENDING'
-    AND t.provider_order_id IS NOT NULL ORDER BY t.id DESC LIMIT 20");
-  $pending->execute([$identity['user_id']]);
+    AND t.idempotency_key LIKE ? AND t.provider_order_id IS NOT NULL
+    AND NOT EXISTS (SELECT 1 FROM payment_webhook_events e WHERE e.provider=CONCAT(?,t.id)
+      AND e.verification_state='DECLINED') ORDER BY t.id DESC LIMIT 20");
+  $provider=$live?'pp-live:':'pp-sb:';
+  $pending->execute([$identity['user_id'],$live?'live:%':'web:%',$provider]);
   $events=$db->prepare("SELECT e.verification_state,t.provider_order_id FROM payment_webhook_events e
-    JOIN wallet_topups t ON e.provider=CONCAT('pp-sb:',t.id)
+    JOIN wallet_topups t ON e.provider=CONCAT(?,t.id)
     JOIN wallet_accounts w ON w.id=t.wallet_id WHERE w.user_id=? AND e.verification_state IN ('REVIEW','DECLINED','REFUNDED','REVERSED')
     ORDER BY e.id DESC LIMIT 5");
-  $events->execute([$identity['user_id']]);
-  $data['sandbox']=['events'=>$events->fetchAll(PDO::FETCH_ASSOC),'pending'=>$pending->fetchAll(PDO::FETCH_ASSOC),'selected'=>$selected,'notice'=>$notice];
+  $events->execute([$provider,$identity['user_id']]);
+  $data[$live?'live':'sandbox']=['events'=>$events->fetchAll(PDO::FETCH_ASSOC),'pending'=>$pending->fetchAll(PDO::FETCH_ASSOC),'selected'=>$selected,'notice'=>$notice];
  }
- if(PracticeWallet::enabled())$data['practice']=PracticeWallet::handle($_SESSION,$identity,[]);
+ if(!$live&&PracticeWallet::enabled())$data['practice']=PracticeWallet::handle($_SESSION,$identity,[]);
  if($data['reset']??false)$grid=new Grid(['grid_page'=>'1']+$_GET,$lang,20,$columns);
  if($data['rows'])$data['tools']=$grid->controls(['lang'=>$lang,'before'=>$before,'through'=>$data['through']],$data['total']);
  if(($data['newer']??false)||$before!=='0'){

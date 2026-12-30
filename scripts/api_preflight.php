@@ -5,7 +5,7 @@ ini_set('zend.exception_ignore_args','1');
 use AIVisiory\Platform\{DataForSeoConnection,IntegrationReadiness};
 use AIVisiory\Google\{GoogleSignIn,ProjectReports};
 use AIVisiory\AI\{GroqRuntimeSecret,OfflineAIService};
-use AIVisiory\Finance\PayPalSandbox;
+use AIVisiory\Finance\{PayPalSandbox,PayPalLiveWebhook,PayPalLiveCheckout};
 foreach(['Finance/PayPalSandbox','Platform/DataForSeoConnection','Platform/IntegrationReadiness',
     'Google/GoogleSignIn','Google/ProjectReports','AI/GroqRuntimeSecret','AI/OfflineAIService'] as $file)
     require_once __DIR__.'/../src/'.$file.'.php';
@@ -13,13 +13,27 @@ $read=static fn($file)=>json_decode(file_get_contents(__DIR__.'/../config/'.$fil
 $report=IntegrationReadiness::report($read('services.json'),$read('service_execution_contracts_v42.json'),OfflineAIService::SUPPORTED);
 $invalid=array_column(array_filter($report['services'],fn($s)=>!$s['contract_complete']),'id');
 try{GoogleSignIn::config();$login=true;}catch(RuntimeException){$login=false;}
+$live=in_array('--live',$argv,true);
 $paypal=PayPalSandbox::configuration();
-$groq=GroqRuntimeSecret::status();
+$groq=$live?null:GroqRuntimeSecret::status();
 $checks=['google_signin_config'=>$login,'google_signin_enabled'=>GoogleSignIn::available(),
     'google_reports_client_id'=>ProjectReports::client()!=='',
-    'groq_format'=>$groq['status']==='CONFIGURED_FORMAT_VALID',
-    'dataforseo_file'=>DataForSeoConnection::credentialsConfigured(),
+    'groq_format'=>!$live&&$groq['status']==='CONFIGURED_FORMAT_VALID',
+    'dataforseo_file'=>!$live&&DataForSeoConnection::credentialsConfigured(),
     'paypal_sandbox_fields'=>!$paypal['missing_or_invalid'],'paypal_webhook_id'=>$paypal['webhook_id_present']];
+if($live){
+    require_once __DIR__.'/../src/Finance/PayPalLiveCheckout.php';
+    // No DB connections or API probes. Check the worker and web processes separately.
+    unset($checks['paypal_sandbox_fields'],$checks['paypal_webhook_id'],$checks['dataforseo_file'],$checks['groq_format']);
+    $blocked=PayPalLiveCheckout::priceBlocks(__DIR__.'/../config/verified_fixed_prices.json');
+    $checks['paypal_live_webhook_config']=PayPalLiveWebhook::configured();
+    $checks['paypal_live_checkout_flag']=getenv('AIVISIORY_PAYPAL_LIVE_CHECKOUT')==='YES';
+    $checks['quote_signing_secret']=strlen((string)getenv('AIVISIORY_QUOTE_SIGNING_SECRET'))>=32;
+    $checks['prices_verified']=!$blocked;
+    $checks['public_url']=rtrim((string)getenv('AIVISIORY_PUBLIC_URL'),'/')==='https://app.aivisiory.com/aivisiory';
+    $paypal=['mode'=>'live','db_checked'=>false,'checkout_tested'=>false,'webhook_delivery_tested'=>false,
+        'verified_prices'=>35-count($blocked),'blocked_prices'=>$blocked];
+}
 $missing=array_values(array_filter(['curl','json','openssl','mbstring','pdo_mysql'],fn($ext)=>!extension_loaded($ext)));
 $broken=$report['global_issues']||$invalid||$missing||$report['service_count']!==35;
 echo json_encode(['scope'=>'offline_config_only','network_called'=>false,'authentication_verified'=>false,

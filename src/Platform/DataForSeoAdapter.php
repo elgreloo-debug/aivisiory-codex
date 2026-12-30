@@ -220,7 +220,7 @@ final class DataForSeoAdapter {
     $info=$row['keyword_info']??[];
     $volume=is_int($info['search_volume']??null)?$info['search_volume']:null;
     if($volume!==null&&$volume<0)throw new \UnexpectedValueException('INVALID_SEARCH_VOLUME');
-    $items[]=['keyword'=>$row['keyword'],'search_volume'=>$volume,'competition_level'=>is_string($info['competition_level']??null)?substr($info['competition_level'],0,40):null,'cpc_usd'=>self::finiteOrNull($info['cpc']??null),'trend'=>is_array($info['monthly_searches']??null)?array_slice($info['monthly_searches'],0,24):null,'source'=>'DataForSEO Keyword Ideas'];
+    $items[]=['keyword'=>$row['keyword'],'search_volume'=>$volume,'competition_level'=>is_string($info['competition_level']??null)?mb_strcut($info['competition_level'],0,40,'UTF-8'):null,'cpc_usd'=>self::finiteOrNull($info['cpc']??null),'trend'=>is_array($info['monthly_searches']??null)?array_slice($info['monthly_searches'],0,24):null,'source'=>'DataForSEO Keyword Ideas'];
     if(count($items)>=200)break 2;
    }
   }
@@ -255,7 +255,7 @@ final class DataForSeoAdapter {
     if(!is_int($rank)||$rank<1||$rank>1000||!is_string($row['url']??null))throw new \UnexpectedValueException('INVALID_ORGANIC_RESULT');
     $url=self::providerUrl($row['url']);
     if($url===null)throw new \UnexpectedValueException('INVALID_ORGANIC_URL');
-    $items[]=['position'=>$rank,'url'=>$url,'domain'=>is_string($row['domain']??null)?substr($row['domain'],0,253):null,'title'=>is_string($row['title']??null)?substr($row['title'],0,1000):null,'snippet'=>is_string($row['description']??null)?substr($row['description'],0,3000):null,'type'=>'organic'];
+    $items[]=['position'=>$rank,'url'=>$url,'domain'=>is_string($row['domain']??null)?mb_strcut($row['domain'],0,253,'UTF-8'):null,'title'=>is_string($row['title']??null)?mb_strcut($row['title'],0,1000,'UTF-8'):null,'snippet'=>is_string($row['description']??null)?mb_strcut($row['description'],0,3000,'UTF-8'):null,'type'=>'organic'];
     if(count($items)>=100)break 2;
    }
   }
@@ -289,7 +289,7 @@ final class DataForSeoAdapter {
   return $v;
  }
  private static function safeMessage(mixed $value):string {
-  return is_string($value)?substr(preg_replace('/[\x00-\x1F\x7F]/',' ',trim($value))??'Provider error',0,300):'Provider error';
+  return is_string($value)?mb_strcut(preg_replace('/[\x00-\x1F\x7F]/',' ',trim($value))??'Provider error',0,300,'UTF-8'):'Provider error';
  }
  private static function providerUrl(string $value):?string {
   if(strlen($value)>2048||preg_match('/[\x00-\x20\x7F]/',$value))return null;

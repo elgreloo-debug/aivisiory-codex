@@ -1,0 +1,54 @@
+<?php
+declare(strict_types=1);
+use AIVisiory\Platform\DataForSeoAdapter;
+use AIVisiory\Google\ProjectReports;
+use AIVisiory\Dashboard\UrlIntake;
+if(PHP_SAPI!=='cli'||getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES')exit(77);
+require_once 'tests/support/LargeDatasetFixture.php';
+foreach(['Security','Google/ProjectReports','Dashboard/UrlIntake','Platform/DataForSeoAdapter'] as $file)
+    require_once 'src/'.$file.'.php';
+function scopeCheck(bool $ok):void{
+    if(!$ok)throw new RuntimeException('Scope check line '.debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS,1)[0]['line']);
+}
+function rejectScope(Closure $call):void{
+    try{$call();}catch(InvalidArgumentException|DomainException $error){return;}
+    catch(RuntimeException $error){if($error->getMessage()==='FORBIDDEN')return;throw $error;}
+    throw new RuntimeException('Invalid scope accepted');
+}
+$url='https://large.example/clients/start/?lang=uk';
+$scope=['keyword'=>'запчастини','location_name'=>'Ukraine','language_name'=>'Ukrainian','device'=>'mobile','depth'=>10];
+$task=DataForSeoAdapter::prepare('organic_serp',$scope);
+scopeCheck(!$task['send_allowed']&&!$task['network_called']);
+$items=[['type'=>'paid'],['type'=>'organic','url'=>$url,'rank_absolute'=>2,
+    'title'=>'X'.str_repeat('ї',520),'description'=>'X'.str_repeat('ю',1510)]];
+$data=['_fixture'=>['status'=>'DEMO','provider'=>'dataforseo','live'=>false,'cost_is_synthetic'=>true],
+    'status_code'=>20000,'cost'=>0,'tasks'=>[['data'=>$task['body'][0],'status_code'=>20000,'result'=>[['items'=>$items]]]]];
+$result=DataForSeoAdapter::scopedSerpFixture($scope,$data);
+scopeCheck(!$result['billing_eligible']&&count($result['items'])===1&&$result['items'][0]['url']===$url);
+scopeCheck($result['items'][0]['position']===2&&strlen($result['items'][0]['title'])<=1000);
+json_encode($result,JSON_THROW_ON_ERROR);
+rejectScope(fn()=>DataForSeoAdapter::scopedSerpFixture(['device'=>'desktop']+$scope,$data));
+$f=new LargeDatasetFixture();
+$db=$f->db;$tenant=$f->tenant;$project=$f->projects[0];$user=$f->user;
+try{
+    UrlIntake::store($db,$tenant,$user,$project,[$url,'https://large.example/']);
+    $pages=ProjectReports::pages($db,$tenant,$project,'large.example',1,'/clients/start/');
+    scopeCheck($pages['total']===1);
+    $id=(int)$pages['items'][0]['id'];
+    scopeCheck(ProjectReports::target($db,$tenant,$project,'large.example',$id)===$url);
+    rejectScope(fn()=>ProjectReports::target($db,$tenant,$f->projects[1],'second.example',$id));
+    $save=fn($source,$key)=>ProjectReports::save($db,$tenant,$project,$user,'large.example',$source,$key);
+    $save('gsc','sc-domain:large.example');
+    $save('ga4','properties/123');
+    rejectScope(fn()=>$save('gsc','sc-domain:other.example'));
+    rejectScope(fn()=>$save('ga4','properties/0'));
+    scopeCheck(ProjectReports::choices($db,$tenant,$project,$f->other)===[]);
+    $save('ga4','');
+    scopeCheck(ProjectReports::choices($db,$tenant,$project,$user)===['gsc'=>'sc-domain:large.example']);
+    $db->prepare('UPDATE project_memberships SET revoked_at=NOW() WHERE project_id=? AND user_id=?')->execute([$project,$user]);
+    rejectScope(fn()=>$save('ga4','properties/456'));
+}finally{
+    $db->prepare('DELETE FROM project_urls WHERE project_id=?')->execute([$project]);
+    $f->cleanup();
+}
+echo "PASS synthetic SERP UTF-8 and exact URL, Google choices, isolation, disconnect and revoked access\n";

@@ -6,7 +6,7 @@ require_once __DIR__.'/PayPalOfflineContract.php';
 require_once __DIR__.'/../Platform/ProviderResponseNormalizer.php';
 use AIVisiory\Platform\ProviderResponseNormalizer;
 
-// Both environments verify the same order contract. Only Sandbox exposes order creation and capture.
+// Both environments verify the same order contract. Webhook readers have no order creation or capture methods.
 trait PayPalOrderReader
 {
     private string $token;

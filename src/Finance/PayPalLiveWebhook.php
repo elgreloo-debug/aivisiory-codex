@@ -34,19 +34,24 @@ final class PayPalLiveWebhook
             && $db->query('SELECT DATABASE()')->fetchColumn()==='aivisiory_integration_test';
     }
 
-    public static function enabled(\PDO $db):bool
+    public static function configured():bool
     {
         if(getenv('AIVISIORY_ENV')!=='production'||getenv('AIVISIORY_DISPOSABLE_DB')==='YES'
             ||getenv('AIVISIORY_PAYPAL_SANDBOX_WEB')==='YES'||getenv('AIVISIORY_PAYPAL_LIVE_WEBHOOK')!=='YES'
             ||!extension_loaded('curl'))return false;
         $name=(string)getenv('AIVISIORY_PAYPAL_LIVE_DB');
-        if(!preg_match('/^[A-Za-z0-9_]{1,64}$/D',$name)||$name==='aivisiory_integration_test'
-            ||$db->query('SELECT DATABASE()')->fetchColumn()!==$name)return false;
+        if(!preg_match('/^[A-Za-z0-9_]{1,64}$/D',$name)||$name==='aivisiory_integration_test')return false;
         foreach(['CLIENT_ID','CLIENT_SECRET','MERCHANT_ID','WEBHOOK_ID'] as $field){
             $value=(string)getenv('PAYPAL_LIVE_'.$field);
             if(!preg_match('/^[A-Za-z0-9._-]{8,512}$/D',$value)||$value===getenv('PAYPAL_SANDBOX_'.$field))return false;
         }
         return true;
+    }
+
+    public static function enabled(\PDO $db):bool
+    {
+        return self::configured()
+            && $db->query('SELECT DATABASE()')->fetchColumn()===getenv('AIVISIORY_PAYPAL_LIVE_DB');
     }
 
     public function __construct(private \PDO $db,private ?\Closure $fixture=null)
