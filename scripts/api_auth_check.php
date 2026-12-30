@@ -10,20 +10,21 @@ foreach(['AI/GroqRuntimeSecret','Platform/ProviderProfiles','Platform/ProviderCo
  'Platform/ProviderLiveProbe','Platform/DataForSeoConnection','Finance/PayPalSandbox'] as $file)
  require_once __DIR__.'/../src/'.$file.'.php';
 
-if($argc!==2||!in_array($argv[1],['--check','--authenticate'],true)){
- fwrite(STDERR,"Usage: php scripts/api_auth_check.php --check | --authenticate\n");exit(64);
+$analysis=$argc===3&&$argv[2]==='--analysis-only';
+if((!$analysis&&$argc!==2)||!in_array($argv[1],['--check','--authenticate'],true)){
+ fwrite(STDERR,"Usage: php scripts/api_auth_check.php --check | --authenticate [--analysis-only]\n");exit(64);
 }
 $send=$argv[1]==='--authenticate';
 if($send&&(getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES')){
  fwrite(STDERR,"ISOLATED_TEST_REQUIRED\n");exit(77);
 }
 $groq=GroqRuntimeSecret::status();
-$paypal=PayPalSandbox::configuration();
+$paypal=$analysis?null:PayPalSandbox::configuration();
 $ready=[
  'groq'=>$groq['status']==='CONFIGURED_FORMAT_VALID'?null:$groq['status'],
  'dataforseo'=>DataForSeoConnection::credentialsConfigured()?null:'PRIVATE_CREDENTIALS_REQUIRED',
- 'paypal_sandbox'=>$paypal['missing_or_invalid']?'PAYPAL_CONFIG_REQUIRED':(!$paypal['sandbox_approved']?'SANDBOX_DISABLED':null),
 ];
+if(!$analysis)$ready['paypal_sandbox']=$paypal['missing_or_invalid']?'PAYPAL_CONFIG_REQUIRED':(!$paypal['sandbox_approved']?'SANDBOX_DISABLED':null);
 $rows=[];
 foreach($ready as $id=>$block){
  $code=$block??'NOT_TESTED';
@@ -54,7 +55,21 @@ foreach($ready as $id=>$block){
  $rows[$id]=['configured'=>$block===null,'code'=>$code,'authenticated'=>$code==='AUTHENTICATED'];
 }
 $authenticated=count(array_filter(array_column($rows,'authenticated')));
-echo json_encode(['scope'=>'operator_auth_only','providers'=>$rows,'authenticated_count'=>$authenticated,
- 'paypal_missing_or_invalid'=>$paypal['missing_or_invalid'],'webhook_tested'=>false,'google_consent_tested'=>false,
- 'model_generation_requested'=>false,'payments_requested'=>false,'commercial_acceptance'=>false],JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR)."\n";
+$result=['scope'=>'operator_auth_only','providers'=>$rows,'authenticated_count'=>$authenticated,
+ 'webhook_tested'=>false,'google_consent_tested'=>false,
+ 'model_generation_requested'=>false,'payments_requested'=>false,'commercial_acceptance'=>false];
+if(!$analysis){
+ $result['paypal_missing_or_invalid']=$paypal['missing_or_invalid'];
+}else{
+ require_once __DIR__.'/../src/Google/GoogleSignIn.php';
+ require_once __DIR__.'/../src/Google/ProjectReports.php';
+ $result['scope']='analysis_provider_auth_only';
+ $result['google']=[
+  'reports_client_configured'=>\AIVisiory\Google\ProjectReports::client()!=='',
+  'signin_enabled'=>\AIVisiory\Google\GoogleSignIn::available(),
+  'client_consent_required'=>['gsc','ga4','merchant'],
+  'verified_grants'=>[],
+ ];
+}
+echo json_encode($result,JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR)."\n";
 exit($send?($authenticated===count($rows)?0:2):(array_filter($ready)?2:0));

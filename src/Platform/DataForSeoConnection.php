@@ -45,6 +45,17 @@ final class DataForSeoConnection
     private static function credentials():array
     {
         $file = getenv('DATAFORSEO_CREDENTIALS_FILE');
+        // Operator-only alternative for isolated CLI tests without a persistent secret file.
+        if(PHP_SAPI==='cli' && getenv('AIVISIORY_ENV')==='test' && getenv('AIVISIORY_DISPOSABLE_DB')==='YES'){
+            $login=(string)getenv('DATAFORSEO_LOGIN');
+            $password=(string)getenv('DATAFORSEO_PASSWORD');
+            if($login!=='' || $password!==''){
+                if((string)$file!=='' || !filter_var($login,FILTER_VALIDATE_EMAIL) || str_contains($login,':')
+                    || trim($password)==='' || strlen($password)>1024 || strpbrk($password,"\r\n")!==false)
+                    throw new \RuntimeException('INVALID_CREDENTIALS_CONFIG');
+                return [$login,$password];
+            }
+        }
         $public=realpath(__DIR__.'/../../public');
         if (!$file || !str_starts_with($file,'/') || is_link($file)
             || ($public && str_starts_with((string)realpath($file),$public.'/'))
