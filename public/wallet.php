@@ -16,6 +16,8 @@ use AIVisiory\Finance\WalletTopUpRepository;
 use AIVisiory\Finance\WalletPage;
 require_once __DIR__.'/../src/Finance/PracticeWallet.php';
 use AIVisiory\Finance\PracticeWallet;
+require_once __DIR__.'/../src/Finance/SandboxCheckout.php';
+use AIVisiory\Finance\{SandboxCheckout,PayPalSandbox};
 Security::headers();header('Content-Type: text/html; charset=UTF-8');header('Cache-Control: no-store');
 $method=$_SERVER['REQUEST_METHOD']??'';
 if(!in_array($method,['GET','POST'],true)){http_response_code(405);header('Allow: GET, POST');exit;}
@@ -32,6 +34,8 @@ try{
  if(!is_string($through)||!preg_match('/^(0|[1-9][0-9]*)$/D',$through)||filter_var($through,FILTER_VALIDATE_INT)===false)throw new InvalidArgumentException('INVALID_CURSOR');
  $columns=['date'=>$t['date'],'type'=>$t['type'],'change'=>$t['change'],'reserve'=>$t['reserve_change']];
  $grid=new Grid($_GET,$lang,20,$columns);
+ $sandbox=PayPalSandbox::webEnabled($db);
+ $notice='';
  if($method==='POST'){
   Security::requireCsrf($_POST['csrf']??null);
   if(!preg_match('~^application/x-www-form-urlencoded(?:\s*;|$)~i',(string)($_SERVER['CONTENT_TYPE']??'')))throw new InvalidArgumentException('INVALID_FORM');
@@ -48,6 +52,26 @@ try{
     http_response_code($error instanceof DomainException?409:422);
     $message=match($lang){'ru'=>'Лимит не сохранён. Проверьте текущий баланс и сумму от 0 до 1 000 000 USD, затем повторите.','uk'=>'Ліміт не збережено. Перевірте баланс і суму від 0 до 1 000 000 USD та повторіть.',default=>'Limit not saved. Check the current balance and enter 0 to 1,000,000 USD, then retry.'};
    }
+  } elseif($sandbox && in_array($_POST['action']??'', ['paypal_start','paypal_confirm'],true)) {
+   $checkout=new SandboxCheckout($db);
+   try{
+    if($_POST['action']==='paypal_start'){
+     $key=$_POST['key']??null;
+     if(!is_string($key))throw new InvalidArgumentException('INVALID_KEY');
+     $order=$checkout->begin($identity['user_id'],$_POST['amount']??null,$key,$lang);
+     $_SESSION['paypal_order']=$order;
+     header('Location: /aivisiory/dashboard/wallet?lang='.$lang.'&paypal=approve',true,303);
+    }else{
+     $token=$_POST['order']??null;
+     if(!is_string($token)||!preg_match('/^[A-Za-z0-9_-]{8,128}$/D',$token))throw new InvalidArgumentException('INVALID_ORDER');
+     $checkout->confirm($identity['user_id'],$token);
+     unset($_SESSION['paypal_order']);
+     $_SESSION['paypal_paid']=$identity['user_id'];
+     header('Location: /aivisiory/dashboard/wallet?lang='.$lang,true,303);
+    }
+    exit;
+   }catch(InvalidArgumentException $error){throw $error;}
+   catch(Throwable $error){http_response_code(503);$notice='retry';}
   } else {
   WalletTopUpRepository::amount($_POST['amount']??null);
   // No intent, provider call, or credit is created while the payment adapter is disabled.
@@ -55,6 +79,23 @@ try{
   }
  }
  $data=WalletReadRepository::read($db,$identity['user_id'],(int)$before,$grid,(int)$through);
+ if($sandbox){
+  $mode=$_GET['paypal']??'';
+  if($notice===''&&($_SESSION['paypal_paid']??null)===$identity['user_id'])$notice='paid';
+  unset($_SESSION['paypal_paid']);
+  if($mode==='cancel')$notice='cancel';
+  $selected=$mode==='approve'?($_SESSION['paypal_order']??null):($_GET['token']??null);
+  $pending=$db->prepare("SELECT t.provider_order_id,t.amount_cents FROM wallet_topups t
+    JOIN wallet_accounts w ON w.id=t.wallet_id WHERE w.user_id=? AND t.state='PENDING'
+    AND t.provider_order_id IS NOT NULL ORDER BY t.id DESC LIMIT 20");
+  $pending->execute([$identity['user_id']]);
+  $events=$db->prepare("SELECT e.verification_state,t.provider_order_id FROM payment_webhook_events e
+    JOIN wallet_topups t ON e.provider=CONCAT('pp-sb:',t.id)
+    JOIN wallet_accounts w ON w.id=t.wallet_id WHERE w.user_id=? AND e.verification_state IN ('REVIEW','DECLINED','REFUNDED','REVERSED')
+    ORDER BY e.id DESC LIMIT 5");
+  $events->execute([$identity['user_id']]);
+  $data['sandbox']=['events'=>$events->fetchAll(PDO::FETCH_ASSOC),'pending'=>$pending->fetchAll(PDO::FETCH_ASSOC),'selected'=>$selected,'notice'=>$notice];
+ }
  if(PracticeWallet::enabled())$data['practice']=PracticeWallet::handle($_SESSION,$identity,[]);
  if($data['reset']??false)$grid=new Grid(['grid_page'=>'1']+$_GET,$lang,20,$columns);
  if($data['rows'])$data['tools']=$grid->controls(['lang'=>$lang,'before'=>$before,'through'=>$data['through']],$data['total']);

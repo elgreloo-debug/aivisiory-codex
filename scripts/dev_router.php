@@ -6,6 +6,7 @@ $root=dirname(__DIR__);
 $registry=json_decode((string)file_get_contents($root.'/config/app_clean_routes_v119.json'),true,512,JSON_THROW_ON_ERROR);
 $path=rawurldecode((string)parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH));
 $base=$registry['base_path'];
+if($path==='/api/paypal/webhook')$path=$base.$path;
 if(!str_starts_with($path,$base.'/')){http_response_code(404);exit;}
 $relative=substr($path,strlen($base));
 if(preg_match('~(?:^|/)\.|[\\\\\x00-\x1f]~',$relative)){http_response_code(403);exit;}

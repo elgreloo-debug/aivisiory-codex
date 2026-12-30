@@ -51,6 +51,22 @@ final class PayPalSandbox implements TopUpGateway
             'live_enabled'=>false];
     }
 
+    public static function webEnabled(\PDO $db):bool
+    {
+        $config=self::configuration();
+        return getenv('AIVISIORY_ENV')==='test' && getenv('AIVISIORY_DISPOSABLE_DB')==='YES'
+            && getenv('AIVISIORY_PAYPAL_SANDBOX_WEB')==='YES' && $config['sandbox_approved']
+            && !$config['missing_or_invalid'] && $config['webhook_id_present'] && extension_loaded('curl')
+            && $db->query('SELECT DATABASE()')->fetchColumn()==='aivisiory_integration_test';
+    }
+
+    public static function forWeb(\PDO $db,int $topup,int $cents):self
+    {
+        if(!self::webEnabled($db))throw new \DomainException('SANDBOX_DISABLED');
+        return new self(self::send(...),(string)getenv('PAYPAL_SANDBOX_MERCHANT_ID'),$topup,$cents,
+            (string)getenv('PAYPAL_SANDBOX_CLIENT_ID'),(string)getenv('PAYPAL_SANDBOX_CLIENT_SECRET'));
+    }
+
     public static function connect(int $topup,int $cents):self
     {
         self::isolated();
@@ -100,10 +116,23 @@ final class PayPalSandbox implements TopUpGateway
             throw new \DomainException('PAYPAL_AMOUNT_BINDING');
     }
 
-    public function createOrder():array
+    public function createOrder(?string $locale=null):array
     {
-        $order=$this->request('POST','/v2/checkout/orders',PayPalOfflineContract::orderPayload($this->topup,$this->cents),
+        $payload=PayPalOfflineContract::orderPayload($this->topup,$this->cents);
+        if($locale!==null){
+            if(!in_array($locale,['en','uk','ru'],true))throw new \InvalidArgumentException('INVALID_LANGUAGE');
+            $url='https://app.aivisiory.com/aivisiory/dashboard/wallet?lang='.$locale;
+            $payload['payment_source']['paypal']['experience_context']=[
+                'shipping_preference'=>'NO_SHIPPING','user_action'=>'CONTINUE',
+                'return_url'=>$url.'&paypal=return','cancel_url'=>$url.'&paypal=cancel'
+            ];
+        }
+        $order=$this->request('POST','/v2/checkout/orders',$payload,
             PayPalOfflineContract::orderRequestId($this->topup));
+        if($locale!==null && !isset($order['purchase_units']) && is_string($order['id']??null)){
+            $order=$this->read($order['id']);
+        }
+        if($locale!==null && ($order['status']??null)==='PAYER_ACTION_REQUIRED')$order['status']='CREATED';
         $result=PayPalOfflineContract::validateOrder($order,$this->topup,$this->cents);
         $this->bound($order,$result['order_id']);
         // Construct the approval link on a fixed host. Never navigate to arbitrary response URLs.
@@ -132,6 +161,37 @@ final class PayPalSandbox implements TopUpGateway
         return $this->capturedPayment($id);
     }
 
+    /** Cumulative confirmed refunds from a fresh PayPal order, never from browser input. */
+    public function refundedCents(string $orderId,string $captureId):int
+    {
+        $order=$this->read($orderId);
+        $payments=$order['purchase_units'][0]['payments']??[];
+        $captures=$payments['captures']??[];
+        if(count($captures)!==1||($captures[0]['id']??null)!==$captureId)
+            throw new \DomainException('PAYPAL_CAPTURE_CONFLICT');
+        $status=$captures[0]['status']??null;
+        $expected=PayPalOfflineContract::orderPayload($this->topup,$this->cents)['purchase_units'][0]['amount'];
+        foreach($expected as $field=>$value){
+            if(($captures[0]['amount'][$field]??null)!==$value)throw new \DomainException('PAYPAL_AMOUNT_BINDING');
+        }
+        if($status==='REFUNDED')return $this->cents;
+        if($status!=='PARTIALLY_REFUNDED')return 0;
+        $total=0;
+        $seen=[];
+        foreach($payments['refunds']??[] as $refund){
+            if(($refund['status']??null)!=='COMPLETED')continue;
+            $id=$refund['id']??'';
+            $amount=$refund['amount']??[];
+            if(!$id||isset($seen[$id])||($amount['currency_code']??null)!=='USD'
+                ||!preg_match('/^([0-9]{1,7})\.([0-9]{2})$/D',$amount['value']??'',$m))
+                throw new \DomainException('PAYPAL_REFUND_REVIEW');
+            $seen[$id]=true;
+            $total+=(int)$m[1]*100+(int)$m[2];
+        }
+        if($total>=$this->cents)throw new \DomainException('PAYPAL_REFUND_REVIEW');
+        return $total;
+    }
+
     private function receipt(array $order,string $id):array
     {
         $payments=$order['purchase_units'][0]['payments']??[];
@@ -144,8 +204,7 @@ final class PayPalSandbox implements TopUpGateway
         return $this->receipt($this->read($orderId),$orderId);
     }
 
-    /** Verify a sandbox notification before re-reading the bound order. Never credit event amounts. */
-    public function verifyEvent(array $headers,string $body,string $webhookId,string $orderId):array
+    public function signedEvent(array $headers,string $body,string $webhookId):object
     {
         if(!preg_match('/^[A-Za-z0-9_-]{8,128}$/D',$webhookId)||strlen($body)>262144)
             throw new \DomainException('PAYPAL_WEBHOOK_CONFIG');
@@ -158,7 +217,14 @@ final class PayPalSandbox implements TopUpGateway
             $payload[$field]=$v;
         }
         $verify=$this->request('POST','/v1/notifications/verify-webhook-signature',$payload);
-        if(($verify['verification_status']??null)!=='SUCCESS'||($event->event_type??null)!=='PAYMENT.CAPTURE.COMPLETED'
+        if(($verify['verification_status']??null)!=='SUCCESS'||!is_object($event))throw new \DomainException('PAYPAL_EVENT_REJECTED');
+        return $event;
+    }
+
+    public function verifyEvent(array $headers,string $body,string $webhookId,string $orderId):array
+    {
+        $event=$this->signedEvent($headers,$body,$webhookId);
+        if(($event->event_type??null)!=='PAYMENT.CAPTURE.COMPLETED'
             ||($event->resource->supplementary_data->related_ids->order_id??null)!==$orderId)
             throw new \DomainException('PAYPAL_EVENT_REJECTED');
         $receipt=$this->capturedPayment($orderId);

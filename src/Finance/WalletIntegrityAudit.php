@@ -83,7 +83,23 @@ final class WalletIntegrityAudit {
    // Credits are not billable operations: reconcile them to their own payment records.
    $q=$db->prepare("SELECT id,amount_cents,provider_capture_id FROM wallet_topups WHERE wallet_id=? AND state='COMPLETED'");$q->execute([$walletId]);
    $credits=[];foreach($q->fetchAll(\PDO::FETCH_ASSOC) as $topup)$credits['topup:'.$topup['id']]=$topup;
+   $originals=$credits;
+   $returned=[];
    foreach($byOperation[0]??[] as $credit){
+    if($credit['event_type']==='TOPUP_RETURN'){
+     $key=$credit['event_key']??'';
+     if(!preg_match('/^return:([1-9][0-9]*):([1-9][0-9]*)$/D',$key,$match)){
+      $issues[]='INVALID_TOPUP_RETURN';continue;
+     }
+     $id=$match[1];$topup=$originals['topup:'.$id]??null;
+     $delta=(int)$credit['available_delta_cents'];
+     if(!$topup||isset($credits['topup:'.$id])||$delta>=0||(int)$credit['reserved_delta_cents']!==0
+       ||$credit['external_reference']!==$topup['provider_capture_id']
+       ||(int)$match[2]>(int)$topup['amount_cents']||($returned[$id]??0)-$delta!==(int)$match[2])
+       $issues[]='INVALID_TOPUP_RETURN';
+     $returned[$id]=(int)$match[2];
+     continue;
+    }
     $key=$credit['event_key']??'';$topup=$credits[$key]??null;
     if(!$topup||$credit['event_type']!=='TOPUP'||($credit['external_reference']??null)!==$topup['provider_capture_id']||!self::integerField($credit['available_delta_cents'])||!self::integerField($credit['reserved_delta_cents'])||(int)$credit['available_delta_cents']!==(int)$topup['amount_cents']||(int)$credit['reserved_delta_cents']!==0)$issues[]='INVALID_TOPUP_LEDGER';
     unset($credits[$key]);

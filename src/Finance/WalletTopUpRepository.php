@@ -67,4 +67,27 @@ final class WalletTopUpRepository {
    return ['id'=>$id,'state'=>'COMPLETED','replayed'=>false];
   });
  }
+
+ /** Called inside the verified webhook transaction. Lock the original wallet before computing the delta. */
+ public static function applySandboxReturn(\PDO $db,int $topup,string $capture,int $total):bool {
+  if(!$db->inTransaction()||getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES'
+     ||$db->query('SELECT DATABASE()')->fetchColumn()!=='aivisiory_integration_test')throw new \DomainException('SANDBOX_ONLY');
+  $row=self::one($db,"SELECT t.id,t.provider_capture_id,t.wallet_id,t.amount_cents,w.available_cents
+    FROM wallet_topups t JOIN wallet_accounts w ON t.wallet_id=w.id
+    WHERE t.id=? AND t.provider_capture_id=? AND t.state='COMPLETED' AND w.currency='USD' AND t.currency='USD' FOR UPDATE",[$topup,$capture]);
+  if(!$row||$total<1||$total>(int)$row['amount_cents'])throw new \DomainException('INVALID_RETURN');
+  $available=$row['available_cents'];
+  $q=$db->prepare("SELECT COALESCE(-SUM(available_delta_cents),0) FROM wallet_ledger
+      WHERE wallet_id=? AND event_type='TOPUP_RETURN' AND external_reference=?");
+  $q->execute([$row['wallet_id'],$row['provider_capture_id']]);
+  $delta=$total-(int)$q->fetchColumn();
+  if($delta>(int)$available)return false;
+  elseif($delta>0){
+      $db->prepare('UPDATE wallet_accounts SET available_cents=available_cents-?,version=version+1 WHERE id=?')
+          ->execute([$delta,$row['wallet_id']]);
+      $db->prepare("INSERT INTO wallet_ledger(wallet_id,event_key,event_type,available_delta_cents,reserved_delta_cents,external_reference)
+          VALUES(?,?,'TOPUP_RETURN',?,0,?)")->execute([$row['wallet_id'],'return:'.$row['id'].':'.$total,-$delta,$row['provider_capture_id']]);
+  }
+  return true;
+ }
 }
