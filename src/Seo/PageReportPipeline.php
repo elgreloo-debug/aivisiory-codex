@@ -54,7 +54,7 @@ final class PageReportPipeline {
   $score=PageScore::calculate($report);
   $effectiveUrl=null;
   if($httpCapture!==null){HttpCaptureBinding::assertMatches($httpCapture,$report['url'],$httpStatus);$effectiveUrl=$httpCapture['responses'][count($httpCapture['responses'])-1]['url'];}
-  $signals=HtmlSignals::inspect($html,$url,$verifiedBrand,$effectiveUrl);
+  $signals=HtmlSignals::inspect($html,$url,$verifiedBrand,$effectiveUrl,inspectModificationDates:true,allowUnavailableDates:true);
   if($signals['url']!==$report['url'])throw new \LogicException('URL_MISMATCH');
   if($signals['robots_meta']!==$report['robots_meta']||$signals['noindex_meta_detected']!==$report['noindex_meta_detected']||$signals['nofollow_meta_detected']!==$report['nofollow_meta_detected'])throw new \LogicException('ROBOTS_POLICY_MISMATCH');
   $htmlEvidence=FactorEvidence::fromSignals($signals);

@@ -32,7 +32,8 @@ try{
  $urlId=(int)$db->lastInsertId();
  $html='<html><head><title>Example title</title></head><body><img src="/test.png"></body></html>';
  require_once 'src/Seo/PageReportPipeline.php';
- $sample=AIVisiory\Seo\PageReportPipeline::analyze($html,$url);
+ // Legacy report must be exercised without a persisted action plan.
+ $sample=AIVisiory\Seo\PageAnalyzer::analyze($html,$url);
  $prior=AIVisiory\Seo\PageAnalyzer::analyze($html,$url,404);
  $old=AIVisiory\Seo\PageCheckHistory::save($db,$t,$p,$urlId,$u,$prior);
  putenv("BASELINE=$old");
@@ -71,6 +72,15 @@ try{
  putenv("DASHBOARD_ADDRESS=$address");
  exec('python3 tests/integration/client_dashboard_browser.py',$lines,$exit);
  if ($exit===0) {
+  $legacyCheck=$check;
+  // The plan compares the most recent two checks. Reproduce the same
+  // 404 -> 200 recovery for the full report after testing legacy history.
+  AIVisiory\Seo\PageCheckHistory::save($db,$t,$p,$urlId,$u,$prior);
+  $sample=AIVisiory\Seo\PageReportPipeline::analyze($html,$url);
+  $check=AIVisiory\Seo\PageCheckHistory::save($db,$t,$p,$urlId,$u,$sample);
+  putenv("SAVED_CHECK=$check");
+  $snapshot->execute([$check,$t]);
+  $fullBefore=$snapshot->fetchColumn();
   // More than one read batch and one result page. Keep the original dashboard totals intact.
   for ($i=1;$i<=11;$i++) {
    $extraUrl='https://large.example/plan-'.$i.'/';
@@ -103,7 +113,11 @@ try{
   exec('python3 tests/integration/client_directory_browser.py',$lines,$exit);
   if(!$exit)exec('python3 tests/integration/project_plan_browser.py',$lines,$exit);
  }
- $snapshot->execute([$check,$t]);
+ if(isset($legacyCheck)){
+  $snapshot->execute([$check,$t]);
+  if(!$fullBefore||$fullBefore!==$snapshot->fetchColumn())throw new RuntimeException('FULL_REPORT_CHANGED');
+ }
+ $snapshot->execute([$legacyCheck??$check,$t]);
  if(!$before||$before!==$snapshot->fetchColumn())throw new RuntimeException('REPORT_CHANGED');
 }finally{
  if(is_resource($server)){proc_terminate($server);proc_close($server);}

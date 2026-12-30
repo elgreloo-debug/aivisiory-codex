@@ -1,6 +1,8 @@
 from playwright.sync_api import sync_playwright
-import os
+import os,re
 e=os.environ
+if not re.fullmatch(r'127\.0\.0\.1:[0-9]+',e['DASHBOARD_ADDRESS']):
+ raise ValueError('Expected local dashboard fixture')
 base='http://'+e['DASHBOARD_ADDRESS']
 url=base+'/aivisiory/'
 query='?lang=ru&project_id='+e['PROJECT']+'&url_id='+e['URLID']
@@ -16,6 +18,20 @@ with sync_playwright() as pw:
   print(href.split('/aivisiory/')[-1],r.status,flush=True)
   assert r.status==200
   p.wait_for_selector('#client-services',state='attached',timeout=5000)
+ for lang in ('en','uk','ru'):
+  response=p.goto(url+'seo-preview'+query.replace('lang=ru','lang='+lang)+'&check_id='+e['SAVED_CHECK']+'#result')
+  assert response.status==200
+  p.wait_for_selector('#result .next-action',timeout=15000)
+  assert p.locator('#result > ul.result-list > li:has(> strong):has(> p.fact)').count()==8
+  assert p.locator('#result > ul.result-list').nth(0).locator('li').count()==8
+  assert p.locator('#result > ol.result-list li').count()>=7
+  copy=p.locator('#result').inner_text()
+  assert 'Example title' in copy
+  if lang!='ru':
+   assert not any(s in copy for s in ('Используйте','отсутствует','Добавьте','Язык HTML'))
+  first=p.locator('#result > ol.result-list li').first.locator('p').last.inner_text()
+  assert first and first in p.locator('#result .next-action').inner_text()
+ print('PASS full saved findings and next step in three locales')
  go(url+'analysis-workspace'+query)
  assert not (p.locator('[data-page-target]').evaluate_all("as=>as.filter(a=>!document.getElementById(a.dataset.pageTarget)).map(a=>a.dataset.pageTarget)"))
  p.locator('#client-services>summary').click()

@@ -93,4 +93,33 @@ controls($ok,$bad,[
  'A26'=>['error_response_count',0,1,O,R],
  'C04'=>['captured_ttfb_ms',0,null,O,N],
 ],'HTTP_CAPTURE');
+foreach([false,true] as $bad){
+ $record=['@context'=>'https://schema.org','@type'=>'Organization','name'=>$bad?'Other':'Example','dateModified'=>$bad?'not-a-date':'2026-01-02','citation'=>$bad?'javascript:invalid':'https://example.org/sources'];
+ if($bad)unset($record['name']);
+ $label=$bad?'Other':'Example';
+ $html='<html><head><title>'.$label.' customer support</title><meta property="og:site_name" content="'.$label.'"><meta property="article:modified_time" content="'.$record['dateModified'].'"><script type="application/ld+json">'.json_encode($record).'</script></head><body>'
+ .($bad?'<nav><a href=""></a></nav><form><input type="email" required><button></button></form><h2>Why?</h2>':'<nav></nav><nav aria-label="breadcrumb"><a href="/">Home</a></nav><blockquote cite="https://example.org/source">Text</blockquote><form><input type="email" required name="email" aria-label="Email"><button>Subscribe</button></form><h2>Why?</h2><p>Here is our sample answer for this service and all our customers.</p><h2>How?</h2><p>Use this form to book your visit.</p><a href="/test">Details</a><a href="/about">About</a><a href="/contact">Contact</a>').'</body></html>';
+ $f=PageReportPipeline::analyze($html,'https://example.org/page',200,null,'Example')['canonical_factor_report']['factors'];
+ $documents[]=$f;
+}
+controls($documents[0],$documents[1],[
+ 'B19'=>['nearby_answer_candidates',2,0,O,R],
+ 'D06'=>['named_organizations',1,0,O,R],
+ 'D18'=>['invalid_declarations',0,1,O,R],
+ 'E03'=>['breadcrumb_markup_candidates',1,0,O,N],
+ 'E04'=>['navigation_elements',2,1,O,O],
+ 'G09'=>['declared_named_entities',1,0,O,R],
+ 'G15'=>['matching_title_declarations',1,0,O,R],
+ 'G16'=>['citation_markup_count',1,0,O,N],
+ 'G18'=>['timeline_issues',0,1,O,R],
+ 'H05'=>['required_unlabelled',0,1,O,R],
+ 'H18'=>['lead_issues',0,1,O,R],
+ 'I04'=>['nav_faults',0,1,O,R],
+ 'I06'=>['unlabelled_form_controls',0,1,O,R],
+]);
+foreach(['<meta property="article:modified_time" content="'.str_repeat('x',65).'">',
+ str_repeat('<meta property="article:modified_time" content="2026-01-02">',101)] as $large){
+ $f=pairReport(str_replace('</head>',$large.'</head>',$a),$url);
+ if($f['D18']['status']!==N||$f['B01']['status']!==O)throw new RuntimeException('Date evidence limit isolation');
+}
 echo 'PASS '.count($seen).' factor pairs '.implode(',',array_keys($seen))."\n";

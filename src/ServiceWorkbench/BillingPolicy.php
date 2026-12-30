@@ -9,11 +9,11 @@ require_once __DIR__.'/../Finance/FixedJobQuoteRegistry.php';
  * creating a charge. A persisted local report is never proof of a reservation.
  */
 final class BillingPolicy {
- public const VERSION='workbench-billing-gate-v511-static';
+ public const VERSION='workbench-billing-gate-v511-commercial-preview';
 
  public static function describe(string $service):array {
   try {
-   $quote=\AIVisiory\Finance\FixedJobQuoteRegistry::resolve($service,__DIR__.'/../../config/verified_fixed_prices.json');
+   $quote=\AIVisiory\Finance\FixedJobQuoteRegistry::commercial($service,__DIR__.'/../../config/verified_fixed_prices.json');
    $secret=(string)getenv('AIVISIORY_QUOTE_SIGNING_SECRET');
    if(strlen($secret)<32)return ['state'=>'BILLING_CONFIGURATION_BLOCKED','billable'=>false,'charged_cents'=>0,'quote'=>null,
     'quote_endpoint'=>'/aivisiory/api/job-billing','required_actions'=>['configure_quote_signing_secret','create_linked_job','request_quote','explicit_confirmation','reserve_before_dispatch','settle_from_actual_cost'],
