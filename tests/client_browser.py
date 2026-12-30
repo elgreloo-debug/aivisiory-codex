@@ -51,29 +51,38 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     for text in ['CSV','Excel XML']:
                         with tab.expect_download() as download:panel.get_by_text(text,exact=True).click()
                         assert 'large.example/page' in download.value.path().read_text()
-                    if requests:
-                        baseline=int(panel.locator('ol li a').first.inner_text().split('#')[-1])
-                        pack=json.loads(pathlib.Path('tests/fixtures/service_inputs_v276.json').read_text().replace('https://example.org/','https://large.example/'))
-                        data=pack['inputs']
-                        for service in ('ga4','gsc','gsc_queries'):
-                            data[service]['rows']=[r for r in data[service]['rows'] if r['url']==pack['url']]
-                        for service in ('reports','seo_copilot','fix_verification'):
-                            data[service]['report_id']=baseline
-                        tab.fill('#analysis-html',data['page_seo']['html'])
-                        tab.locator('#client-bundle').evaluate('(n)=>n.parentElement.parentElement.open=true')
-                        payload={'project_id':project,'url':pack['url'],'inputs':data}
-                        tab.fill('#client-bundle',json.dumps(dict(payload,project_id=0)))
-                        assert panel.locator('button').first.is_disabled()
-                        tab.fill('#client-bundle',json.dumps(payload))
-                        assert '35/35' in panel.inner_text(),panel.inner_text()[:480]
-                        assert panel.locator('button').first.is_enabled(),panel.inner_text()[:500]
-                        panel.locator('button').first.click()
-                        tab.locator('#client-launch progress[value="100"]').wait_for(timeout=90000)
-                        assert requests[12:]==[201]*39,(requests[12:],panel.locator('ol').inner_text()[:1500])
-                        assert panel.locator('ol li a').count()==39,panel.locator('ol').inner_text()[:1500]
-                        assert 'MISSING_TITLE' in panel.locator('#client-brief').inner_text()
-                        assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth+2'), 'Horizontal overflow'
-                        print('PASS Chromium 35 services + 4 modes, wrong project blocked',flush=True)
+                    assert '<title>Tea</title>' in panel.locator('pre').nth(1).text_content()
+                    # Chromium print rendering, not only a check of the export button.
+                    tab.evaluate('''() => {
+                        document.querySelectorAll('#client-brief details').forEach(d=>d.open=true);
+                        document.body.classList.add('printing-brief');
+                    }''')
+                    pdf=tab.pdf(format='A4',print_background=True)
+                    text=subprocess.check_output(['pdftotext','-','-'],input=pdf).decode()
+                    assert 'large.example/page' in text and 'JSON [{' not in text,'Invalid print view'
+                    tab.evaluate("document.body.classList.remove('printing-brief')")
+                    baseline=int(panel.locator('ol li a').first.inner_text().split('#')[-1])
+                    pack=json.loads(pathlib.Path('tests/fixtures/service_inputs_v276.json').read_text().replace('https://example.org/','https://large.example/'))
+                    data=pack['inputs']
+                    for service in ('ga4','gsc','gsc_queries'):
+                        data[service]['rows']=[r for r in data[service]['rows'] if r['url']==pack['url']]
+                    for service in ('reports','seo_copilot','fix_verification'):
+                        data[service]['report_id']=baseline
+                    tab.fill('#analysis-html',data['page_seo']['html'])
+                    tab.locator('#client-bundle').evaluate('(n)=>n.parentElement.parentElement.open=true')
+                    payload={'project_id':project,'url':pack['url'],'inputs':data}
+                    tab.fill('#client-bundle',json.dumps(dict(payload,project_id=0)))
+                    assert panel.locator('button').first.is_disabled()
+                    tab.fill('#client-bundle',json.dumps(payload))
+                    assert '35/35' in panel.inner_text(),panel.inner_text()[:480]
+                    assert panel.locator('button').first.is_enabled(),panel.inner_text()[:500]
+                    panel.locator('button').first.click()
+                    tab.locator('#client-launch progress[value="100"]').wait_for(timeout=90000)
+                    assert requests[12:]==[201]*39,(requests[12:],panel.locator('ol').inner_text()[:1500])
+                    assert panel.locator('ol li a').count()==39,panel.locator('ol').inner_text()[:1500]
+                    assert 'MISSING_TITLE' in panel.locator('#client-brief').inner_text()
+                    assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth+2'), 'Horizontal overflow'
+                    print('PASS Chromium 35 services + 4 modes, wrong project blocked',flush=True)
                     assert not errors,errors
                     print('PASS',locale,width,'HTML batch and downloads',flush=True)
                     ctx.close()

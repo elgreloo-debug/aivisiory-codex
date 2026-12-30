@@ -16,7 +16,9 @@ try{
   return ['status_code'=>20000,'tasks_error'=>0,'cost'=>0.002,'tasks'=>[['data'=>$input,'id'=>bin2hex(random_bytes(18)),
     'status_code'=>20000,'cost'=>0.002,'path'=>['v3','serp','google','organic','live','advanced'],'result'=>[$result]]]];
  };
- $run=fn($user,$keyword)=>GoogleSerp::collect($db,$f->tenant,$user,$project,'large.example',$keyword,$send);
+ $quotes=0;
+ $preflight=static function()use(&$quotes,$db){verifySerp(!$db->inTransaction());$quotes++;return 0.002;};
+ $run=fn($user,$keyword)=>GoogleSerp::collect($db,$f->tenant,$user,$project,'large.example',$keyword,$send,$preflight);
  $first=$run($f->user,'tea');$again=$run($f->user,'tea');
  verifySerp($calls===1&&$first['cost']===0.002&&$again['cached']&&$again['cost']===0.0&&$again['original_cost_usd']===0.002&&$first['task']===$again['task']);
  $history=GoogleSerp::history($db,$f->tenant,$f->user,$project,'large.example');
@@ -26,7 +28,18 @@ try{
   try{$run($user,$query);throw new LogicException('Duplicate dispatch');}
   catch(RuntimeException $e){verifySerp($e->getMessage()===$expected);}
  }
- verifySerp($calls===2);
+ verifySerp($calls===2&&$quotes===2);
+ $request=fn($quote,$transport)=>GoogleSerp::collect($db,$f->tenant,$f->user,$project,'large.example','cost test',$transport,$quote);
+ try{$request(fn()=>0.003,$send);throw new LogicException('Unapproved rate');}
+ catch(RuntimeException $e){verifySerp($e->getMessage()==='PRICE_REVIEW_REQUIRED'&&$calls===2);}
+ $changed=static function($input)use($send){
+  $r=$send($input);$r['cost']=$r['tasks'][0]['cost']=0.003;return $r;
+ };
+ try{$request($preflight,$changed);throw new LogicException('Unapproved receipt');}
+ catch(RuntimeException $e){verifySerp($e->getMessage()==='PRICE_REVIEW_REQUIRED');}
+ try{$request($preflight,$send);throw new LogicException('Duplicate cost');}
+ catch(RuntimeException $e){verifySerp($e->getMessage()==='RECONCILE'&&$quotes===3&&$calls===3);}
+ verifySerp((int)$db->query("SELECT COUNT(*) FROM google_serp_snapshots WHERE project_id=$project AND report IS NULL AND cost_usd=0.003")->fetchColumn()===1);
  echo "PASS SERP cache, receipt cost, tenant scope, pending reconciliation, competitor titles\n";
 }finally{
  $db->prepare('DELETE FROM google_serp_snapshots WHERE project_id=?')->execute([$project]);$f->cleanup();

@@ -182,7 +182,10 @@
   }
   if(draft){
    const d=panel(output,t('Drafts · verify before use','Черновики · проверьте перед публикацией','Чернетки · перевірте перед публікацією'));
-   for(const [k,v] of Object.entries(draft))if(v){add(d,'strong',k);add(d,'pre',v);}
+   add(d,'p',t('Check the existing tags first. Replace duplicates and merge WebPage data into existing markup.',
+    'Сначала проверьте существующие теги. Удалите дубли и объедините данные WebPage с текущей разметкой.',
+    'Спочатку перевірте наявні теги. Видаліть дублікати й об’єднайте дані WebPage з поточною розміткою.'));
+   for(const [key,value] of [['<head>',draft.head],['<body>',draft.body]]){add(d,'strong',key);add(d,'pre',value);}
   }
   const snapshots=[...document.querySelectorAll('#serp-snapshots details[data-serp-query]')].map(d=>({
    query:d.dataset.serpQuery,at:d.dataset.serpTime,corrected:d.dataset.serpCorrected==='1',
@@ -221,6 +224,8 @@
    const r=insights.intent(q,page.body);if(!r)return null;const types={learn:t('Learn','Узнать','Дізнатися'),buy:t('Buy','Купить','Купити'),compare:t('Compare','Сравнить','Порівняти')};
    return r&&(r.types.map(k=>types[k]).join(', ')||'—')+' · '+t('Absent words','Нет слов','Немає слів')+' '+(r.missing.join(', ')||'—');
   });
+  form(t('Missing named entities','Недостающие сущности','Відсутні сутності'),
+   ['JSON [{"url":"https://example.org/product","entities":["Green Tea","Kyiv"]}]'],raw=>insights.entityGaps(page,JSON.parse(raw),address).map(([s,n])=>s+' × '+n).join(' · ')||'—',true);
   form(t('Missing terms · up to 10 supplied pages','Недостающие фразы · до 10 загруженных страниц','Відсутні фрази · до 10 завантажених сторінок'),
    ['JSON [{"url":"https://example.org/page","keywords":["tea"]}]'],raw=>insights.topics(page.body,JSON.parse(raw),address).map(([s,n])=>s+' × '+n).join(' · ')||'—',true);
  }

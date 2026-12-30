@@ -112,9 +112,9 @@ final class DataForSeoConnection
         if (PHP_SAPI!=='cli' || !hash_equals(hash('sha256',$scope),(string)getenv('DATAFORSEO_APPROVED_SHA256'))) {
             throw new \RuntimeException('APPROVAL_REQUIRED');
         }
-        self::quote();
         return \AIVisiory\Research\GoogleSerp::collect($db,$tenant,$user,$project,$host,$keyword,
-            static fn(array $task):array=>self::exchange(self::API.'serp/google/organic/live/advanced',[$task]));
+            static fn(array $task):array=>self::exchange(self::API.'serp/google/organic/live/advanced',[$task]),
+            static fn():float=>self::quote());
     }
 
     public static function validate(array $data): array

@@ -32,3 +32,12 @@ assert.equal(signals.SCHEMA_SYNTAX,null);assert.equal(signals.dated,false);asser
 const good=citation({date:'2024-02-29',sources:['https://source.example/']},url,[]);
 assert(good.dated&&good.links);
 console.log('PASS citation indicators distinguish absent, failed and unknown evidence');
+const {entities,entityGaps}=require('../public/assets/js/client-insights.js');
+const names=entities(['not json',JSON.stringify({'@graph':[{'@type':'Brand',name:'Acme'},{'@type':'WebPage',name:'Page'}, {'@type':'Product',name:'Green Tea'}]})]);
+assert.deepEqual(names.sort(),['Acme','Green Tea']);
+assert.deepEqual(entityGaps({entities:names,body:'York New'},[{url:'https://shop.example/item',entities:['Acme','New York','New York']}],url),[['new york',1]]);
+assert.throws(()=>entityGaps({body:''},[{url,entities:['X']}],url));
+assert.equal((d.head.match(/<\/script>/g)||[]).length,1);
+assert(d.body.includes('&lt;/script&gt;'));
+assert(draft({heading:'A&B',summary:'"quoted" text'},url).head.includes('&quot;quoted&quot;'));
+console.log('PASS schema entities, phrase order, escaped head and body drafts');

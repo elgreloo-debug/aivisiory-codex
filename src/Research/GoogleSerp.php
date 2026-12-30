@@ -93,7 +93,7 @@ final class GoogleSerp
     }
 
     /** One reservation per day, project and phrase. Never retry an uncertain payment. */
-    public static function collect(\PDO $db,int $tenant,int $user,int $project,string $host,string $keyword,callable $send): array
+    public static function collect(\PDO $db,int $tenant,int $user,int $project,string $host,string $keyword,callable $send,?callable $preflight=null): array
     {
         if (PHP_SAPI!=='cli' || $db->inTransaction() || !$db->getAttribute(\PDO::ATTR_AUTOCOMMIT)
             || (ProjectRepository::activeProject($db,$tenant,$user,$project)['hostname']??null)!==$host) {
@@ -117,7 +117,7 @@ final class GoogleSerp
             }
         };
         $cached=null;
-        $guard(static function()use($db,$key,$tenant,$user,$project,$host,&$cached) {
+        $lookup=static function()use($db,$key,$tenant,$user,$project,$host,&$cached) {
             // Project access is locked. A pending receipt must never trigger a second provider call.
             $q=$db->prepare('SELECT user_id,task_id,measured_at,cost_usd,report FROM google_serp_snapshots
                 WHERE request_hash=UNHEX(?) AND tenant_id=? AND project_id=? AND BINARY hostname=? FOR UPDATE');
@@ -129,17 +129,32 @@ final class GoogleSerp
                     'original_cost_usd'=>(float)$row['cost_usd'],'report'=>json_decode($row['report'],true,16,JSON_THROW_ON_ERROR)];
                 return;
             }
+        };
+        // Recheck after the price request. Another worker may have finished in the meantime.
+        $expected=null;
+        if ($preflight!==null) {
+            $guard($lookup);
+            if ($cached!==null) return $cached;
+            $expected=$preflight();
+            if ($expected!==0.002) throw new \RuntimeException('PRICE_REVIEW_REQUIRED');
+        }
+        $guard(static function()use($db,$key,$tenant,$user,$project,$host,$lookup,&$cached){
+            $lookup();
+            if ($cached!==null) return;
             $db->prepare('INSERT INTO google_serp_snapshots (request_hash,tenant_id,user_id,project_id,hostname)
                 VALUES (UNHEX(?),?,?,?,?)')->execute([$key,$tenant,$user,$project,$host]);
         });
         if ($cached!==null) return $cached;
         $parsed=self::parse($send($input),$keyword,$host);
-        $guard(static function()use($db,$parsed,$key) {
+        $mismatch=$expected!==null && $parsed['cost']!==$expected;
+        $guard(static function()use($db,$parsed,$key,$mismatch) {
             $save=$db->prepare('UPDATE google_serp_snapshots SET task_id=?,measured_at=?,cost_usd=?,report=?
                 WHERE request_hash=UNHEX(?) AND report IS NULL');
-            $save->execute([$parsed['task'],$parsed['at'],$parsed['cost'],json_encode($parsed['report'],JSON_THROW_ON_ERROR),$key]);
+            $save->execute([$parsed['task'],$parsed['at'],$parsed['cost'],$mismatch?null:json_encode($parsed['report'],JSON_THROW_ON_ERROR),$key]);
             if ($save->rowCount()!==1) throw new \RuntimeException('RECONCILE');
         });
+        // Keep the receipt for reconciliation. Never display or retry an unapproved cost.
+        if ($mismatch) throw new \RuntimeException('PRICE_REVIEW_REQUIRED');
         return $parsed;
     }
 

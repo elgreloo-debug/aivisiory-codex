@@ -3,11 +3,28 @@
  const clean=s=>String(s||'').normalize('NFC').replace(/\s+/gu,' ').trim();
  const words=s=>clean(s).toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];
  const shorten=(s,n)=>Array.from(clean(s)).slice(0,n).join('').replace(/\s+\S*$/u,m=>Array.from(clean(s)).length>n?'':m).trim();
+ function entities(blocks){
+  const names=new Set();
+  for(const raw of blocks.slice(0,50)){
+   if(raw.length>262144)continue;
+   let graph;try{graph=JSON.parse(raw);}catch{continue;}
+   const stack=[graph];let visited=0;
+   while(stack.length&&visited++<2000&&names.size<100){
+    const obj=stack.pop();if(!obj||typeof obj!=='object')continue;
+    if(typeof obj.name==='string'&&clean(obj.name)&&obj.name.length<=120&&
+      [obj['@type']].flat().some(k=>typeof k==='string'&&/^(?:https?:\/\/schema\.org\/)?(?:Person|Place|Organization|Brand|Product|Service|LocalBusiness|Thing|SoftwareApplication|Event)$/.test(k)))
+     names.add(clean(obj.name));
+    for(const v of Object.values(obj))if(v&&typeof v==='object'&&stack.length<2000)stack.push(v);
+   }
+  }
+  return [...names];
+ }
  function extract(html){
   // Never attach untrusted markup to a live document or request its resources.
   const template=document.createElement('template');
   template.innerHTML=html;
   const doc=template.content;
+  const named=entities([...doc.querySelectorAll('script[type="application/ld+json" i]')].map(el=>el.textContent));
   doc.querySelectorAll('script,style,noscript,template,svg,nav,footer,form,[hidden],[aria-hidden="true"]').forEach(n=>n.remove());
   const main=doc.querySelector('main,article')||doc;
   const author=clean(doc.querySelector('meta[name="author" i]')?.getAttribute('content'))||
@@ -16,7 +33,7 @@
    main.querySelector('time[datetime]')?.getAttribute('datetime');
   const sources=[...main.querySelectorAll('a[href]')].filter(a=>clean(a.textContent)).map(a=>a.getAttribute('href'));
   const text=tag=>clean(main.querySelector(tag)?.textContent);
-  return {heading:text('h1'),sub:text('h2'),title:clean(doc.querySelector('title')?.textContent),
+  return {entities:named,heading:text('h1'),sub:text('h2'),title:clean(doc.querySelector('title')?.textContent),
    summary:[...main.querySelectorAll('p')].map(p=>clean(p.textContent)).find(s=>s.length>=40)||'',
    body:[...main.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,td,dd,dt,figcaption,blockquote')].map(x=>x.textContent).join(' ')||main.textContent,
    author,date,sources};
@@ -46,7 +63,12 @@
   const title=shorten(h1,60),description=shorten(page.summary,155);
   const schema={'@context':'https://schema.org','@type':'WebPage',url,name:h1};
   if(description)schema.description=description;
-  return {title,description,h1,schema:JSON.stringify(schema,null,2).replaceAll('<','\\u003c')};
+  const json=JSON.stringify(schema,null,2).replaceAll('<','\\u003c');
+  const escape=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  const head=['<title>'+escape(title)+'</title>'];
+  if(description)head.push('<meta name="description" content="'+escape(description)+'">');
+  head.push('<script type="application/ld+json">'+json+'</script>');
+  return {title,description,h1,schema:json,head:head.join('\n'),body:'<h1>'+escape(h1)+'</h1>'};
  }
  function scenario(impressions,ctr,target){
   if([impressions,ctr,target].some(v=>!String(v).trim()||!Number.isFinite(+v)||+v<0)||
@@ -73,6 +95,23 @@
     if(words(key).some(w=>!own.has(w)))phrases.add(key);
    }
    for(const key of phrases)counts.set(key,(counts.get(key)||0)+1);
+  }
+  return [...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+ }
+ function entityGaps(page,rows,selected){
+  if(!Array.isArray(rows)||!rows.length||rows.length>10)throw Error('INPUT');
+  const normalized=rows.map(row=>{
+   if(!Array.isArray(row.entities)||row.entities.length>100)throw Error('INPUT');
+   return {url:row.url,keywords:row.entities};
+  });
+  // Match contiguous names. Having "York" and "New" separately cannot establish "New York".
+  topics('',normalized,selected);
+  const own=new Set((page.entities||[]).map(n=>words(n).join(' ')));
+  const text=' '+words(page.body).join(' ')+' ',counts=new Map();
+  for(const row of normalized){
+   for(const name of new Set(row.keywords.map(n=>words(n).join(' ')))){
+    if(name&&!own.has(name)&&!text.includes(' '+name+' '))counts.set(name,(counts.get(name)||0)+1);
+   }
   }
   return [...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
  }
@@ -105,6 +144,6 @@
   }
   return out;
  }
- const api={citation,compareTitles,extract,draft,scenario,trend,topics,intent};
+ const api={entities,entityGaps,citation,compareTitles,extract,draft,scenario,trend,topics,intent};
  if(typeof module!=='undefined')module.exports=api;else root.AIVClientInsights=api;
 })(globalThis);
