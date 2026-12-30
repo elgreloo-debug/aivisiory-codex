@@ -34,7 +34,19 @@ try{
   if($key==='M11')$b['rows'][0]['price']='0.0';
   if($key==='M22')$b['rows']=array_reverse($b['rows']);
  });
- $result=$read($save($data));
+ $token=bin2hex(random_bytes(16));
+ $submit=static fn($id,$key)=>Store::save($db,$t,$u,$p,'schema',$data,$key,'ru',$id);
+ $first=$submit($page,$token);
+ $repeat=$submit($page,$token);
+ verifyShop(!$first['replayed']&&$repeat['replayed']&&$first['report_id']===$repeat['report_id'],'duplicate submission');
+ $other=strtolower($url);
+ $db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')->execute([$t,$p,$other,hash('sha256',$other,true)]);
+ $otherId=(int)$db->lastInsertId();
+ try{$submit($otherId,$token);throw new RuntimeException('Replay reused across pages');}
+ catch(DomainException $e){verifyShop($e->getMessage()==='IDEMPOTENCY_CONFLICT','replay conflict');}
+ try{$submit($otherId,bin2hex(random_bytes(16)));throw new RuntimeException('Export accepted for another page');}
+ catch(InvalidArgumentException $e){verifyShop($e->getMessage()==='INVALID_SERVICE_INPUT','page scope');}
+ $result=$read($first['report_id']);
  foreach(['M11','M18','M22'] as $key){
   $row=$result[$key];
   verifyShop($row['status']==='OBSERVED'&&$row['evidence']['page_bound']===1&&$row['evidence']['provider_verified']===false,$key);
@@ -43,6 +55,12 @@ try{
  verifyShop($result['M22']['evidence']['funnel_purchases']===1,'purchases');
  $bad=$data;$bad['html']=$html('T2');$result=$read($save($bad));
  foreach(['M11','M18'] as $key)verifyShop($result[$key]['status']==='NEEDS_REVIEW'&&$result[$key]['evidence']['offer_sku_conflicts']===1,'offer mismatch');
+ $rerun=$submit($page,bin2hex(random_bytes(16)));
+ verifyShop(!$rerun['replayed']&&$rerun['report_id']!==$first['report_id'],'independent reanalysis');
+ $again=$read($rerun['report_id']);
+ foreach(['M11','M18','M22'] as $key){
+  verifyShop($again[$key]['evidence']===$read($first['report_id'])[$key]['evidence'],'unstable evidence '.$key);
+ }
  $cases=[
   ['M11',static function(&$b,&$m){$b['page_url']=$m['page_url']=strtolower($m['page_url']);}],
   ['M18',static function(&$b){unset($b['page_url']);}],
@@ -59,8 +77,8 @@ try{
   try{$save($bad);throw new RuntimeException('Accepted invalid export '.$i);}
   catch(InvalidArgumentException $e){if($e->getMessage()!=='INVALID_SERVICE_INPUT')throw $e;}
  }
- verifyShop((int)$db->query("SELECT COUNT(*) FROM service_runs WHERE project_id=$p")->fetchColumn()===2,'invalid writes');
- echo "PASS store evidence M11 M18 M22, 2 persisted reports, 9 rejected exports\n";
+ verifyShop((int)$db->query("SELECT COUNT(*) FROM service_runs WHERE project_id=$p")->fetchColumn()===3,'invalid writes');
+ echo "PASS store evidence M11 M18 M22, 3 persisted reports, replay, cross-page conflict, 10 rejected exports\n";
 }finally{
  foreach(['service_runs','project_urls'] as $table)$db->prepare("DELETE FROM $table WHERE project_id=?")->execute([$p]);
  $f->cleanup();

@@ -771,7 +771,11 @@
   data.factor_context=options;
  }
  by('service-select').addEventListener('change',renderPageOptions);
- by('selected-url-id').addEventListener('change',renderPageOptions);
+ // An in-flight file belongs to the selection at the time it was picked.
+ by('selected-url-id').addEventListener('change',()=>{
+  if(fileLoading)invalidateFileRead();
+  renderPageOptions();
+ });
  renderPageOptions();
  by('service-data-file').addEventListener('change',async()=>{const field=by('service-data-file'),generation=++fileGeneration,f=field.files[0],service=by('service-select').value;field.setCustomValidity('');fileLoading=false;by('service-run').disabled=busy;if(!f){invalidateFileRead();return;}if(!f.size||f.size>1048576){const code=f.size?'FILE_SIZE':'FILE_EMPTY';field.setCustomValidity(errorMessage(code));fail(code,field);return;}fileLoading=true;by('service-run').disabled=true;try{const bytes=await f.arrayBuffer();if(generation!==fileGeneration||service!==by('service-select').value)return;let text;try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch(_){throw Error('FILE_ENCODING');}if(!text.trim())throw Error('FILE_EMPTY');if(/\.csv$/i.test(f.name)){const data=normalizeCsv(service,parseCsv(text,csvRowLimit(service)));preflightDeclineBranch(service,data);preflightHistory(service,data);preflightDeclineImportDates(service,data);by('service-data').value=JSON.stringify(data,null,2);}else{let data;try{data=JSON.parse(text);}catch(_){throw Error('INVALID_JSON');}checkHistoryJson(service,text);if(!data||Array.isArray(data)||typeof data!=='object')throw Error('INVALID_REQUEST');// Keep original Google wrappers so server checks cannot be bypassed by preview normalization.
 data=storeFile(service,data,c.project);
