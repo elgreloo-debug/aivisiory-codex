@@ -40,14 +40,14 @@ function startAuditServer(bool $offline):array {
  proc_terminate($server);proc_close($server);
  throw new RuntimeException('SERVER_NOT_READY');
 }
-function auditHttp(string $path,array $post=[],bool $auth=true,bool $panel=false):array {
+function auditHttp(string $path,array $post=[],bool $auth=true,bool $panel=false,bool $jsonBody=false):array {
  global $base,$sid;
  $opts=['follow_location'=>0,'ignore_errors'=>true,'timeout'=>8,'header'=>$auth?"Cookie: PHPSESSID=$sid\r\n":''];
  if($panel)$opts['header'].="X-PageSpeed-Panel: 1\r\n";
  if($post){
   $opts['method']='POST';
-  $opts['header'].="Content-Type: application/x-www-form-urlencoded\r\n";
-  $opts['content']=http_build_query($post);
+  $opts['header'].=$jsonBody?"Content-Type: application/json\r\n":"Content-Type: application/x-www-form-urlencoded\r\n";
+  $opts['content']=$jsonBody?json_encode($post,JSON_THROW_ON_ERROR):http_build_query($post);
  }
  $body=file_get_contents($base.$path,false,stream_context_create(['http'=>$opts]));
  if($body===false)throw new RuntimeException('LOCAL_REQUEST_FAILED');
@@ -107,6 +107,7 @@ try{
   [$status,$screen]=auditHttp('analysis-workspace?project_id='.$p.'&url_id='.$url.'&focus_service=pagespeed&lang='.$locale);
   checkAudit($status===200&&str_contains($screen,'id="psi-run"')&&str_contains($screen,'id="pagespeed-connect"')
    &&!str_contains($screen,$secret),'PageSpeed private panel '.$locale);
+  checkAudit(str_contains($screen,'id="client-launch"')&&str_contains($screen,'/client-launch.js?v='),'Local batch panel '.$locale);
  }
  checkAudit(auditHttp($psi,['csrf'=>$token,'page'=>$url,'action'=>'remove'])[0]===303,'PageSpeed remove');
  checkAudit(!str_contains(auditHttp('analysis-workspace?project_id='.$p)[1],'id="psi-run"'),'PageSpeed disconnected');
@@ -173,6 +174,19 @@ try{
  }
  checkAudit(rejectedAudit(fn()=>UrlFileParser::textRows(str_repeat("/a\n",500000)),'TOO_MANY_URLS'),'bounded oversized list');
  checkAudit(UrlFileParser::textRows("a\n\nb\n")===['a','','b'],'preserve internal line positions');
+ $target=$db->query("SELECT url FROM project_urls WHERE id=$url")->fetchColumn();
+ foreach(['page_seo','technical_seo','metadata','content','geo_readiness','mobile','schema','images','internal_links','broken_links','indexability','robots_sitemap'] as $mode){
+  $payload=['csrf'=>$token,'project_id'=>$p,'url_id'=>$url,'report_kind'=>'service','service'=>$mode,'request_key'=>bin2hex(random_bytes(16)),
+    'lang'=>'ru','data'=>['html'=>'<html><body><h1>Tea</h1></body></html>']];
+  foreach([201,200] as $expected){
+   [$status,$body]=auditHttp('api/local-reports',$payload,true,false,true);
+   $data=json_decode($body,true);$result=$data['saved']['result']??[];
+   checkAudit($status===$expected&&($result['url']??null)===$target&&$result['service']===$mode&&$result['project_id']===$p
+    &&$result['status']==='PARTIAL'&&$result['billing_status']==='NOT_BILLABLE'&&$data['charged_cents']===0
+    &&$data['replayed']===($expected===200),'HTML batch '.$mode.' '.$expected.' got '.$status);
+  }
+ }
+ checkAudit((int)$db->query("SELECT COUNT(*) FROM service_runs WHERE project_id=$p")->fetchColumn()===12,'One report per mode');
  proc_terminate($server);proc_close($server);
  [$server,$base]=startAuditServer(true);
  foreach(['dashboard','seo-preview','project-seo-comparison','ai-demo','account/admin'] as $path){
@@ -186,7 +200,7 @@ try{
  if(isset($url)&&$url>0)foreach(PageCheckLimiter::dimensions($t,$u,$url,time()) as $d){
   $db->prepare('DELETE FROM seo_check_limits WHERE scope_key=?')->execute([$d['key']]);
  }
- foreach(['seo_jobs','seo_page_checks','seo_page_text_snapshots','seo_page_link_snapshots'] as $table){
+ foreach(['service_alerts','service_runs','seo_jobs','seo_page_checks','seo_page_text_snapshots','seo_page_link_snapshots'] as $table){
   $db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$t]);
  }
  $db->prepare('DELETE FROM project_urls WHERE tenant_id=?')->execute([$t]);

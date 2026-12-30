@@ -1,0 +1,28 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {modes,create,tasks,compare,exportTable}=require('../public/assets/js/client-batch.js');
+const input={url_id:8,url:'https://example.org/item?sku=1',html:'<p>Tea</p>',project:7};
+const result=service=>({id:1,result:{service,url:input.url,project_id:7,version:'v1',scope:'page',source:'html',billing_status:'NOT_BILLABLE',status:'PARTIAL',checks:[{code:'TITLE',status:'ISSUE'}],recommendations:[{problem:'title',priority:'P1',evidence:{rule:'MISSING_TITLE'}}]}});
+(async()=>{
+ const b=create(input);let calls=0;
+ const send=async(s,id)=>{calls++;if(calls===2)throw Error('secret');return result(id);};
+ const run=fn=>b.run(fn,()=>{},()=>true);
+ await Promise.all([run(send),run(send)]);
+ assert.equal(calls,12);assert.equal(b.rows.filter(r=>r.state==='failed').length,1);
+ assert(!JSON.stringify(b.rows).includes('secret'));
+ await run(send);assert.equal(calls,13);assert.equal(tasks(b.rows).length,1);
+ const before=structuredClone(b.rows);
+ b.rows[0].saved.result.checks[0].status='PASS';
+ assert.equal(compare(before,b.rows)[0].fixed,true);
+ before[0].saved.result.url+='2';assert.equal(compare(before,b.rows).length,0);
+ const stop=create(input);
+ await stop.run(async()=>{throw {status:429};},()=>{},()=>true);
+ assert.equal(stop.rows.filter(r=>r.state==='waiting').length,11);
+ await stop.run(async(s,id)=>{const out=result(id);out.result.url+='2';return out;},()=>{},()=>true);
+ assert(stop.rows.every(r=>r.state==='failed'));
+ const csv=exportTable([[' =HYPERLINK(1)','a"b']],false);
+ assert(csv.includes("' =")&&csv.includes('a""b'));
+ assert(exportTable([['<b>&']],true).includes('&lt;b&gt;&amp;'));
+ assert.throws(()=>create({...input,html:''}));
+ console.log('PASS 12 modes, double click, selective retry, rate limit, scope, comparison, deduplication and safe exports');
+})().catch(e=>{console.error(e);process.exitCode=1;});

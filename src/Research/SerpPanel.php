@@ -41,7 +41,7 @@ final class SerpPanel
 <h2>Google · <?=$e($host)?> · DataForSEO</h2>
 <p><?=$t('Сохранённая выдача','Збережена видача','Saved results')?> · US / English / Desktop · TOP 10</p>
 <?php foreach ($rows as $index=>$r): ?>
-<details <?=$index===0?'open':''?>>
+<details data-serp-query="<?=$e($r['keyword'])?>" data-serp-time="<?=$e($r['at'])?>" data-serp-corrected="<?=$r['suggestion']!==''?1:0?>" <?=$index===0?'open':''?>>
 <summary><?=$e($r['keyword'])?> · <?=$e($r['at'])?> UTC</summary>
 <?php if ($r['suggestion']!==''): ?>
 <p><?=$t('Google предложил вариант','Google запропонував варіант','Google suggested')?> «<?=$e($r['suggestion'])?>».</p>
@@ -62,7 +62,7 @@ $gain=$prior['position']-$r['position']; ?>
 <h3><?=$t('Органические результаты','Органічні результати','Organic results')?> · <?=count($r['organic'])?></h3>
 <ol>
 <?php foreach ($r['organic'] as [$rank,$domain,$title,$indirect]): ?>
-<li value="<?=(int)$rank?>"><b><?=$e($domain?:'—')?><?=$indirect?' *':''?></b> · <?=$e($title)?></li>
+<li value="<?=(int)$rank?>" data-competitor="<?=$e(!$indirect&&$domain!==$host?$domain:'')?>"><b><?=$e($domain?:'—')?><?=$indirect?' *':''?></b> · <span><?=$e($title)?></span></li>
 <?php endforeach; ?>
 </ol>
 <?php if (in_array(true,array_column($r['organic'],3),true)): ?>

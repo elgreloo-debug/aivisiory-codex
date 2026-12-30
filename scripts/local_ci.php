@@ -218,7 +218,7 @@ try {
             putenv("AIVISIORY_AUDIT_DIR=$dir/account");
             $php=['php','-d','zend.assertions=1','-d','assert.exception=1','-d',"session.save_path=$dir/sessions"];
             foreach (['test_systematic_35_349_v402','test_service_pipeline_v422','html_url_binding',
-                       'html_comment_budget','page_metadata_consistency','page_factor_controls','page_contextual_links','import_factor_controls','client_capture_controls','schema_page_destinations','page_broken_link_location','integration/client_provider_scope','integration/selected_page_scope','integration/client_pagespeed','integration/client_store_evidence','integration/page_seo_resources',
+                       'html_comment_budget','page_metadata_consistency','page_factor_controls','page_contextual_links','import_factor_controls','client_capture_controls','schema_page_destinations','page_broken_link_location','integration/client_provider_scope','integration/selected_page_scope','integration/client_pagespeed','integration/client_store_evidence','integration/client_serp_cache','integration/page_seo_resources',
                        'integration/page_seo_http_limits','integration/client_audit'] as $test) {
                 launchLocal([...$php,"tests/$test.php"],$log);
             }
@@ -274,7 +274,7 @@ try {
                 throw new RuntimeException('Incomplete pilot storage tests');
         } elseif ($profile==='client-wallet') {
             putenv('AIVISIORY_RATE_SECRET='.bin2hex(random_bytes(32)));
-            runLocalTests(['tests/client_price_preview.php','tests/payment_boundary.php','tests/quote_catalogue.php',
+            runLocalTests(['tests/client_price_preview.php','tests/client_launch_guards.php','tests/payment_boundary.php','tests/quote_catalogue.php',
                 'tests/test_wallet_topup_v453.php','tests/integration/wallet_client_paging.php',
                 'tests/integration/operation_budget.php','tests/integration/wallet_topup_v453.php',
                 'tests/integration/paypal_sandbox.php','tests/integration/wallet_refund_snapshot.php',

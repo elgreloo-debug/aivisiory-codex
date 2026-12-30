@@ -1,0 +1,14 @@
+#client-launch {margin-block:1rem;overflow-wrap:anywhere}
+#client-launch button {margin:0 .4rem .5rem 0}
+#client-launch [hidden] {display:none!important}
+#client-launch progress {width:100%;accent-color:#087569;height:1rem}
+#client-launch details {border-top:1px solid #cddce6;padding:.6rem 0}
+#client-launch summary {cursor:pointer;font-weight:600}
+#client-launch li {margin-block:.4rem}
+#client-launch pre {white-space:pre-wrap;overflow-wrap:anywhere}
+#client-launch input,#client-launch textarea {width:100%;box-sizing:border-box}
+@media print {
+ body.printing-brief *:not(:has(#client-brief),#client-brief,#client-brief *) {display:none!important}
+ body.printing-brief *:has(#client-brief) {display:block!important;overflow:visible!important;max-height:none!important;width:auto!important;border:none!important;box-shadow:none!important}
+ #client-brief details {break-inside:avoid}
+}

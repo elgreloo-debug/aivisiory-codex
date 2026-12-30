@@ -27,7 +27,7 @@ final class GoogleSerp
             || count($data['tasks']??[])!==1 || ($task['status_code']??null)!==20000
             || ($task['path']??null)!==['v3','serp','google','organic','live','advanced']
             || !preg_match('/^[a-f0-9-]{36}$/D',$task['id']??'')
-            || (!is_float($cost) && !is_int($cost)) || $cost<=0 || $cost>0.01 || $cost!==($data['cost']??null)
+            || (!is_float($cost) && !is_int($cost)) || !is_finite($cost) || round($cost,6)!=(float)$cost || $cost<=0 || $cost>0.01 || $cost!==($data['cost']??null)
             || count($task['result']??[])!==1 || ($r['type']??null)!=='organic'
             || !is_array($r['items']??null) || count($r['items'])!==($r['items_count']??null)) {
             throw new \UnexpectedValueException('INVALID_RECEIPT');
@@ -116,10 +116,23 @@ final class GoogleSerp
                 throw $error;
             }
         };
-        $guard(static function()use($db,$key,$tenant,$user,$project,$host) {
+        $cached=null;
+        $guard(static function()use($db,$key,$tenant,$user,$project,$host,&$cached) {
+            // Project access is locked. A pending receipt must never trigger a second provider call.
+            $q=$db->prepare('SELECT user_id,task_id,measured_at,cost_usd,report FROM google_serp_snapshots
+                WHERE request_hash=UNHEX(?) AND tenant_id=? AND project_id=? AND BINARY hostname=? FOR UPDATE');
+            $q->execute([$key,$tenant,$project,$host]);
+            if ($row=$q->fetch(\PDO::FETCH_ASSOC)) {
+                if ((int)$row['user_id']!==$user || !$row['report'] || !$row['task_id'] || !$row['measured_at']
+                    || (float)$row['cost_usd']<=0) throw new \RuntimeException('RECONCILE');
+                $cached=['task'=>$row['task_id'],'at'=>$row['measured_at'],'cost'=>0.0,'cached'=>true,
+                    'original_cost_usd'=>(float)$row['cost_usd'],'report'=>json_decode($row['report'],true,16,JSON_THROW_ON_ERROR)];
+                return;
+            }
             $db->prepare('INSERT INTO google_serp_snapshots (request_hash,tenant_id,user_id,project_id,hostname)
                 VALUES (UNHEX(?),?,?,?,?)')->execute([$key,$tenant,$user,$project,$host]);
         });
+        if ($cached!==null) return $cached;
         $parsed=self::parse($send($input),$keyword,$host);
         $guard(static function()use($db,$parsed,$key) {
             $save=$db->prepare('UPDATE google_serp_snapshots SET task_id=?,measured_at=?,cost_usd=?,report=?

@@ -1,0 +1,173 @@
+'use strict';
+(()=>{
+ const by=id=>document.getElementById(id),box=by('client-launch');
+ if(!box)return;
+ const c=JSON.parse(by('workspace-config').textContent),batch=globalThis.AIVClientBatch,insights=globalThis.AIVClientInsights;
+ const html=by('analysis-html'),page=by('selected-url-id'),url=by('selected-url');
+ if(!c.project||!html||!page||!batch||!insights)return;
+ const lang=c.lang==='ua'?'uk':c.lang,t=(en,ru,uk)=>lang==='ru'?ru:lang==='uk'?uk:en;
+ const add=(parent,tag,text='')=>{const n=document.createElement(tag);n.textContent=text;parent.append(n);return n;};
+ const button=(p,label,fn)=>{const b=add(p,'button',label);b.type='button';b.onclick=fn;return b;};
+ const link=(p,label,href)=>{const a=add(p,'a',label);a.href=href;return a;};
+ const name=id=>c.service_catalog?.[id]?.['title_'+lang]||id;
+ const panel=(parent,label)=>{const d=add(parent,'details');add(d,'summary',label);return d;};
+ const status=p=>{const n=add(p,'p');n.setAttribute('role','status');return n;};
+ const title=t('Run all HTML checks','Запустить все проверки HTML','Запустити всі перевірки HTML');
+ add(box,'h3',title);
+ add(box,'p',t('12 local modes · $0.00 · no external requests. Use the page copy above. Server and analytics data require separate checks.',
+ '12 локальных режимов · $0,00 · без обращений к внешним API. Вставьте копию страницы. Данные сервера и аналитики проверяются отдельно.',
+ '12 локальних режимів · $0,00 · без запитів до зовнішніх API. Вставте копію сторінки. Дані сервера й аналітики перевіряються окремо.'));
+ const links=add(box,'p');
+ link(links,t('Spending limit','Лимит расходов','Ліміт витрат'),'/aivisiory/dashboard/wallet?lang='+lang);
+ links.append(' · ');link(links,t('Notifications','Уведомления','Сповіщення'),'/aivisiory/dashboard/notifications?lang='+lang);
+ const actions=add(box,'div'),start=button(actions,title,()=>launch(false));
+ const retry=button(actions,t('Retry unfinished','Повторить незавершённые','Повторити незавершені'),()=>launch(true));retry.hidden=true;
+ const stop=button(actions,t('Stop after current check','Остановить после текущей проверки','Зупинити після поточної перевірки'),()=>{paused=true;stop.disabled=true;});stop.hidden=true;
+ const progress=add(box,'progress');progress.max=100;progress.value=0;progress.setAttribute('aria-label',title);
+ const note=status(box),list=panel(box,t('Check results','Результаты проверок','Результати перевірок')),details=add(list,'ol'),output=add(box,'div');
+ const labels={done:t('Report saved','Отчёт сохранён','Звіт збережено'),running:t('Running','Выполняется','Виконується'),waiting:t('Waiting','Ожидает','Очікує'),failed:t('Failed','Ошибка','Помилка')};
+ let active=null,previous=[],busy=false,paused=false,revision=0;
+ const refresh=()=>{
+  start.disabled=busy||needsEdit||!Number(page.value)||!html.value.trim();
+  retry.disabled=busy;stop.hidden=!busy;
+ };
+ function reset(switched){
+  revision++;active=null;output.replaceChildren();details.replaceChildren();note.textContent='';progress.value=0;retry.hidden=true;
+  if(switched){previous=[];needsEdit=Boolean(html.value);if(needsEdit)note.textContent=t('Page changed. Update the HTML.','Страница изменилась. Обновите HTML.','Сторінка змінилась. Оновіть HTML.');}else needsEdit=false;
+  refresh();
+ }
+ let last=page.value,needsEdit=false;
+ page.addEventListener('change',()=>{if(last!==page.value){last=page.value;reset(true);}});
+ html.addEventListener('input',()=>reset(false));
+ function paint(rows){
+  details.replaceChildren();
+  let done=0,failed=0;
+  for(const row of rows){
+   const li=add(details,'li',name(row.service)+' · ');
+   if(row.state==='done'){
+    done++;
+    link(li,labels.done+' #'+row.saved.id,'/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:c.project,lang,service_report_id:row.saved.id})+'#service-content');
+   }else{
+    if(row.state==='failed')failed++;
+    li.append(labels[row.state]+(row.error?' · HTTP '+row.error:''));
+   }
+  }
+  progress.value=Math.round(100*(done+failed)/rows.length);
+  note.textContent=progress.value+'% · '+labels.done+' '+done+'/'+rows.length+' · '+labels.failed+' '+failed;
+ }
+ const controllers=new Map();
+ async function send(scope,service){
+  const pending=globalThis.AIVPendingRequests;
+  if(!controllers.has(service))controllers.set(service,pending.forWorkspace(c,'batch-'+service));
+  const controller=controllers.get(service);
+  const body={project_id:scope.project,url_id:scope.url_id,report_kind:'service',service,lang:c.lang,data:{html:scope.html}};
+  const key=await controller.keyFor(JSON.stringify(body));
+  if(active?.scope!==scope){controller.rejected(key,0);throw Error();}
+  const res=await fetch('/aivisiory/api/local-reports',{method:'POST',credentials:'same-origin',redirect:'error',
+   headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,request_key:key,csrf:c.csrf}),signal:AbortSignal.timeout(65000)});
+  if(!res.ok){
+   controller.rejected(key,res.status);
+   throw {status:res.status};
+  }
+  const result=await res.json();
+  if(!pending.confirmed(res.status,result)||result.saved.result.url!==scope.url||result.saved.result.service!==service||
+     Number(result.saved.result.project_id)!==Number(scope.project))throw Error();
+  controller.complete(key);
+  return result.saved;
+ }
+ async function launch(resume){
+  if(busy||needsEdit||!Number(page.value)||!html.value.trim())return;
+  const rev=revision;
+  try{
+   if(!resume){
+    if(active?.rows.some(row=>row.state==='done'))previous=active.rows;
+    active=batch.create({project:c.project,url_id:Number(page.value),url:url.textContent,html:html.value});
+   }
+   const job=active;
+   if(!job||job.scope.html!==html.value||job.scope.url!==url.textContent||job.scope.url_id!==Number(page.value))return;
+   const current=()=>revision===rev&&job===active;
+   busy=true;paused=false;stop.disabled=false;refresh();output.replaceChildren();list.open=true;
+   await job.run(send,paint,current,()=>paused);
+   if(!current())return;
+   for(const row of job.rows)if(row.state==='running')row.state='waiting';
+   paint(job.rows);retry.hidden=job.rows.every(row=>row.state==='done');
+   if(!retry.hidden)note.textContent+=t(' · Check your session, limits and input before retrying.',' · Проверьте сеанс, лимиты и данные перед повтором.',' · Перевірте сеанс, ліміти й дані перед повтором.');
+   if(job.rows.some(row=>row.saved))render(job);
+  }catch{if(rev===revision)note.textContent=t('Check the URL and HTML size.','Проверьте адрес и размер HTML.','Перевірте адресу й розмір HTML.');}
+  finally{busy=false;refresh();}
+ }
+ function render(job){
+  const items=batch.tasks(job.rows),changes=batch.compare(previous,job.rows);
+  const title=t('Developer brief','Задание разработчику','Завдання розробнику');
+  const brief=add(output,'section');brief.id='client-brief';add(brief,'h3',title+' · '+items.length);add(brief,'p',job.scope.url);
+  if(changes.length){
+   const diff=add(brief,'ul');
+   for(const change of changes)add(diff,'li',name(change.service)+' · '+change.code+' · '+(change.fixed?t('Fixed in HTML','Исправлено в HTML','Виправлено в HTML'):t('New issue','Новая ошибка','Нова помилка')));
+  }
+  const cols=['URL',t('Priority','Приоритет','Пріоритет'),t('Effort estimate','Оценка сложности','Оцінка складності'),t('Problem','Проблема','Проблема'),t('Fix','Исправление','Виправлення'),t('Steps','Шаги','Кроки'),t('Verify','Проверка','Перевірка'),'ID'];
+  const levels=[t('Review','Уточнить','Уточнити'),t('Low','Низкая','Низька'),t('Medium','Средняя','Середня'),t('High','Высокая','Висока')];
+  const rows=[cols];
+  for(const item of items){
+   const row=[job.scope.url,item.priority,levels[item.complexity],item.problem,item.fix,item.steps,item.test,item.report];
+   rows.push(row);
+   const task=panel(brief,row.slice(1,4).join(' · '));
+   for(const i of [4,5,6,7])if(row[i])add(task,'p',cols[i]+' — '+row[i]);
+  }
+  if(items.length){
+   for(const excel of [false,true])button(output,excel?'Excel XML':'CSV',()=>{
+    const blob=new Blob([batch.exportTable(rows,excel)],{type:excel?'application/xml':'text/csv;charset=utf-8'});
+    const a=link(output,'',URL.createObjectURL(blob));a.download='AIVisiory-'+job.scope.url_id+(excel?'.xml':'.csv');a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+   });
+   button(output,t('Print / Save PDF','Печать / Сохранить PDF','Друк / Зберегти PDF'),()=>{
+    const open=[...brief.querySelectorAll('details')].filter(d=>!d.open);
+    open.forEach(d=>d.open=true);document.body.classList.add('printing-brief');
+    try{window.print();}finally{document.body.classList.remove('printing-brief');open.forEach(d=>d.open=false);}
+   });
+  }
+  const extracted=insights.extract(job.scope.html),draft=insights.draft(extracted,job.scope.url);
+  if(draft){
+   const d=panel(output,t('Drafts · verify before use','Черновики · проверьте перед публикацией','Чернетки · перевірте перед публікацією'));
+   for(const [k,v] of Object.entries(draft))if(v){add(d,'strong',k);add(d,'pre',v);}
+  }
+  const snapshots=[...document.querySelectorAll('#serp-snapshots details[data-serp-query]')].map(d=>({
+   query:d.dataset.serpQuery,at:d.dataset.serpTime,corrected:d.dataset.serpCorrected==='1',
+   rows:[...d.querySelectorAll('li[data-competitor]')].map(li=>({rank:li.value,host:li.dataset.competitor,title:li.querySelector('span').textContent}))
+  }));
+  for(const s of insights.compareTitles(extracted.title,snapshots)){
+   const d=panel(output,'Google TOP 10 · '+s.query+' · '+s.at+' UTC · US / EN / Desktop');
+   add(d,'p',t('Query words in your title','Слова запроса в вашем Title','Слова запиту у вашому Title')+' · '+s.own+'/'+s.total);
+   for(const r of s.rows)add(d,'p','#'+r.rank+' · '+r.host+' · '+r.hits+'/'+s.total+' · '+r.title);
+   if(s.gaps.length)add(d,'p',t('Repeated terms absent from your title','Частые слова, которых нет в вашем Title','Часті слова, яких немає у вашому Title')+' · '+s.gaps.map(([term,n])=>term+' × '+n).join(', '));
+  }
+  tools(extracted,job.scope.url);
+ }
+ function tools(page,address){
+  function form(label,names,fn,area=false){
+   const container=panel(output,label),fields=names.map(n=>{
+    const f=add(add(container,'label',n),area?'textarea':'input');f.maxLength=area?50000:160;return f;
+   });
+   const result=status(container);
+   button(container,t('Calculate','Рассчитать','Розрахувати'),()=>{
+    try{const values=fields.map(f=>f.value.trim());if(values.includes(''))throw Error();
+     const v=fn(...values);if(v==null)throw Error();result.textContent=v;
+    }catch{result.textContent=t('Check the input','Проверьте данные','Перевірте дані');}
+   });
+   for(const f of fields)f.oninput=()=>result.textContent='';
+  }
+  form(t('Click scenario · fixed impressions','Сценарий кликов при тех же показах','Сценарій кліків за тих самих показів'),
+   [t('Impressions','Показы','Покази'),'CTR %',t('Target CTR %','Целевой CTR %','Цільовий CTR %')],(...v)=>{
+    const n=insights.scenario(...v.map(x=>x.replace(',','.')));return n===null?null:'Δ '+n;
+   });
+  form(t('Conversion change · equal periods','Изменение конверсий за равные периоды','Зміна конверсій за рівні періоди'),
+   [t('Visits before','Визиты до','Візити до'),t('Converted visits before','Визиты с конверсией до','Візити з конверсією до'),t('Visits after','Визиты после','Візити після'),t('Converted visits after','Визиты с конверсией после','Візити з конверсією після')],(...v)=>{
+    const d=insights.trend(...v.map(Number));return d&&('Δ '+d.total+' · '+t('Traffic','Трафик','Трафік')+' '+d.traffic.toFixed(2)+' · CR '+d.rate.toFixed(2));
+   });
+  form(t('Query intent · word clues','Интент запроса по словам','Намір запиту за словами'),[t('Query','Запрос','Запит')],q=>{
+   const r=insights.intent(q,page.body);if(!r)return null;const types={learn:t('Learn','Узнать','Дізнатися'),buy:t('Buy','Купить','Купити'),compare:t('Compare','Сравнить','Порівняти')};
+   return r&&(r.types.map(k=>types[k]).join(', ')||'—')+' · '+t('Absent words','Нет слов','Немає слів')+' '+(r.missing.join(', ')||'—');
+  });
+  form(t('Missing terms · up to 10 supplied pages','Недостающие фразы · до 10 загруженных страниц','Відсутні фрази · до 10 завантажених сторінок'),
+   ['JSON [{"url":"https://example.org/page","keywords":["tea"]}]'],raw=>insights.topics(page.body,JSON.parse(raw),address).map(([s,n])=>s+' × '+n).join(' · ')||'—',true);
+ }
+ refresh();
+})();
