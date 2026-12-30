@@ -20,6 +20,17 @@ final class StoreExportPreflight {
  private static function id(mixed $id):void {
   self::guard(is_string($id)&&preg_match('/^[a-zA-Z0-9._:-]{1,80}$/D',$id)===1,'identifier');
  }
+ private static function fields(mixed $record,array $allowed):void {
+  self::guard(is_array($record)&&!array_is_list($record)&&!array_diff(array_keys($record),$allowed),'unexpected_fields');
+ }
+ private static function item(array $row,bool $feed):void {
+  if($feed){
+   self::guard(is_string($row['currency']??null)&&preg_match('/^[A-Z]{3}$/D',$row['currency'])===1&&
+    is_string($row['price']??null)&&preg_match('/^\d{1,15}(?:\.\d{1,6})?$/D',$row['price'])===1,'price');
+  }else{
+   self::guard(in_array($row['status']??null,['InStock','OutOfStock','BackOrder','PreOrder'],true),'stock');
+  }
+ }
  public static function check(array $m,string $bytes,int $now):array {
   self::guard(strlen($bytes)<=1048576&&($m['sha256']??null)===hash('sha256',$bytes),'digest');
   $export=json_decode($bytes,true,12,JSON_THROW_ON_ERROR);
@@ -27,7 +38,16 @@ final class StoreExportPreflight {
   \AIVisiory\ServiceWorkbench\Input::clean($export);
   $kind=$m['factor']??null;
   self::guard(in_array($kind,['M11','M18','M22'],true),'factor');
-  foreach(['factor','project','source','captured_at'] as $k)
+  // Only normalized shop data belongs here. Do not accept raw customer profiles.
+  $common=['factor','project','source','captured_at'];
+  $specific=match($kind){
+   'M11'=>['sku','variant','price','currency'],
+   'M18'=>['sku','warehouse','status'],
+   'M22'=>['from','to','cohort','funnel']
+  };
+  self::fields($export,[...$common,'rows']);
+  self::fields($m,[...$common,...$specific,'max_age_seconds','row_count','sha256']);
+  foreach($common as $k)
    self::guard(isset($m[$k])&&$m[$k]===($export[$k]??null),'binding');
   self::id($m['project']);self::id($m['source']);
   $at=self::instant($m['captured_at']);
@@ -40,6 +60,8 @@ final class StoreExportPreflight {
    self::id($m['cohort']??null);
    $orders=[];$visits=[];$events=[];
    foreach($export['rows'] as $e){
+    self::fields($e,['event','visit','cohort','stage','at','order']);
+    self::guard(($e['stage']??null)==='purchase'||!array_key_exists('order',$e),'unexpected_order');
     self::guard(($e['cohort']??null)===$m['cohort'],'cohort');
     $t=self::instant($e['at']??null);
     self::guard($t>=$from&&$t<$to,'outside_period');
@@ -61,19 +83,21 @@ final class StoreExportPreflight {
    self::id($m['sku']??null);
    $dimension=$kind==='M11'?'variant':'warehouse';
    self::id($m[$dimension]??null);
-   $match=[];
+   $match=[];$seen=[];
+   self::item($m,$kind==='M11');
    foreach($export['rows'] as $r){
+    self::fields($r,$specific);
+    self::item($r,$kind==='M11');
     self::id($r['sku']??null);self::id($r[$dimension]??null);
+    self::guard(!isset($seen[$r['sku']][$r[$dimension]]),'ambiguous_sku');
+    $seen[$r['sku']][$r[$dimension]]=true;
     if($r['sku']===$m['sku']&&$r[$dimension]===$m[$dimension])$match[]=$r;
    }
    self::guard(count($match)===1,'ambiguous_sku');
    if($kind==='M11'){
-    self::guard(is_string($m['currency']??null)&&preg_match('/^[A-Z]{3}$/D',$m['currency'])===1&&
-     is_string($m['price']??null)&&preg_match('/^\d{1,15}(?:\.\d{1,6})?$/D',$m['price'])===1,'price');
     self::guard($m['currency']===($match[0]['currency']??null)&&$m['price']===($match[0]['price']??null),'amount');
    }else{
-    self::guard(in_array($m['status']??null,['InStock','OutOfStock','BackOrder','PreOrder'],true)&&
-     $m['status']===($match[0]['status']??null),'stock');
+    self::guard($m['status']===($match[0]['status']??null),'stock');
    }
   }
   return ['factor'=>$kind,'consistent'=>true,'provider_verified'=>false,'rows'=>count($export['rows'])];

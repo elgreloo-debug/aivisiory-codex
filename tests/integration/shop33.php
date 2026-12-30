@@ -25,7 +25,8 @@ try{
     putenv('SID='.session_id());
     session_write_close();
     putenv('PROJECT='.$f->projects[0]);
-    passthru('node tests/integration/shop33.cjs',$exit);
+    if(($argv[1]??'')==='--store-file')passthru('node tests/integration/store_file.cjs',$exit);
+    else passthru('node tests/integration/shop33.cjs',$exit);
     if($exit!==0)throw new RuntimeException('browser checks');
 }finally{
     if(session_id()!==''){session_start(Security::sessionOptions(false));$_SESSION=[];session_destroy();}

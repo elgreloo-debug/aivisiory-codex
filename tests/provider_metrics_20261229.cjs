@@ -8,6 +8,7 @@ function piece(from,to){
 const normalize=vm.runInNewContext(js.split('\n').find(s=>s.includes('const calendarDateOk='))+'\n'+
  piece('attributedCountValue','csvRowLimit')+piece('normalizeProviderJson','invalidateFileRead')+
  '\nnormalizeProviderJson',{URL,TextEncoder});
+const storeFile=vm.runInNewContext(piece('storeFile','invalidateFileRead')+'\nstoreFile');
 const period={start:'2026-12-01',end:'2026-12-10'};
 function ga4(currencyCode='USD',totalRevenue='12.30',extra={}){
  const metrics={sessions:'5',totalRevenue,keyEvents:'1.50',conversions:'1.5',sessionsWithKeyEvents:'2',...extra};
@@ -92,7 +93,7 @@ test('invalid pasted Google JSON clears stale rows and blocks submission without
   'service-data-file':{checkValidity:()=>true},
   'service-message':{getAttribute:()=>''},'service-profile-fields':{querySelectorAll:()=>[row]}
  };
- let error;const scope={by:id=>fields[id],normalizeProviderJson:normalize,checkHistoryJson(){},
+ let error;const scope={storeFile,c:{project:7},by:id=>fields[id],normalizeProviderJson:normalize,checkHistoryJson(){},
   syncContentFields(){},syncSourceBuilder(){},clearFieldError(){},busy:false,fileLoading:false,fail:e=>error=e};
  const sync=vm.runInNewContext(piece('profileValue','sourceScopeBuilder')+'\nsyncProfileFields',scope);
  sync();assert.equal(JSON.parse(row.value)[0].sessions,5);assert.equal(row.disabled,true);
@@ -110,5 +111,21 @@ for(const [service,make] of [['gsc',gsc],['gsc_queries',gsc],['cannibalization',
   assert.equal(normalize(service,d).rows.length,0);
   assert.equal(Object.hasOwn(d.response,'rows'),false);
   for(const value of [null,{},'']){d.response.rows=value;reject(d,service);}
+ });
+}
+
+for(const factor of ['M11','M18','M22']){
+ test(factor+' downloads map to the schema field without losing the source bytes',()=>{
+  const manifest={factor,project:'7'},item={manifest,json:'{"rows": []}'};
+  const review={store:true,exports:{[factor]:item}};
+  assert.deepEqual(JSON.parse(JSON.stringify(storeFile('schema',review,7))),{schema_review:review});
+  const wrapped={html:'<main>SKU</main>',schema_review:review};
+  assert.equal(storeFile('schema',wrapped,7),wrapped);
+  assert.deepEqual(JSON.parse(JSON.stringify(storeFile('schema',{html:wrapped.html,...review},7))),wrapped);
+  assert.throws(()=>storeFile('schema',review,9),/STORE_FILE_CONTEXT/);
+  assert.throws(()=>storeFile('images',review,7),/STORE_FILE_CONTEXT/);
+  assert.throws(()=>storeFile('schema',{...wrapped,...review},7),/STORE_FILE_CONTEXT/);
+  assert.throws(()=>storeFile('schema',{...review,provider:'google_gsc'},7),/STORE_FILE_CONTEXT/);
+  assert.equal(item.json,'{"rows": []}');
  });
 }

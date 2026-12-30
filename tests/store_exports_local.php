@@ -33,3 +33,34 @@ try{
     foreach(glob("$dir/*.json") as $path)unlink($path);
     rmdir($dir);
 }
+
+// A correct digest must not make unrelated columns or ambiguous records admissible.
+$denied=0;
+$invalid=static function(string $factor,Closure $mutate)use(&$denied):void {
+    $sample=eight33(7)['reference_after']['schema_review']['exports'][$factor];
+    $m=$sample['manifest'];
+    $json=json_decode($sample['json'],true,12,JSON_THROW_ON_ERROR);
+    $mutate($m,$json);
+    $bytes=json_encode($json,JSON_THROW_ON_ERROR);
+    $m['sha256']=hash('sha256',$bytes);
+    $m['row_count']=count($json['rows']);
+    try{\AIVisiory\Seo\StoreExportPreflight::check($m,$bytes,time());}
+    catch(InvalidArgumentException){$denied++;return;}
+    throw new RuntimeException('Unexpected private or malformed export accepted '.$factor);
+};
+require_once __DIR__.'/../src/ServiceWorkbench/Input.php';
+require_once __DIR__.'/../src/Seo/StoreExportPreflight.php';
+foreach(['M11','M18','M22'] as $kind){
+ $invalid($kind,static function(&$m,&$j){$j['rows'][0]['customer_email']='example@example.invalid';});
+ $invalid($kind,static function(&$m,&$j){$m['operator_name']='unneeded';});
+ $invalid($kind,static function(&$m,&$j){$j['phone']='unneeded';});
+ $invalid($kind,static function(&$m,&$j){$j['rows'][]=null;});
+}
+foreach(['M11','M18'] as $kind){
+ $invalid($kind,static function(&$m,&$j){$j['rows'][]=['sku'=>'other']+$j['rows'][0];$j['rows'][]=$j['rows'][1];});
+ $invalid($kind,static function(&$m,&$j){$j['rows'][]=['sku'=>'other','variant'=>'red','warehouse'=>'a'];});
+}
+$invalid('M11',static function(&$m,&$j){$j['rows'][]=['price'=>'bad','sku'=>'other']+$j['rows'][0];});
+$invalid('M18',static function(&$m,&$j){$j['rows'][]=['status'=>'unknown','sku'=>'other']+$j['rows'][0];});
+$invalid('M22',static function(&$m,&$j){$j['rows'][0]['order']='premature';});
+echo "PASS $denied malformed or overbroad exports rejected after independent digest checks\n";
