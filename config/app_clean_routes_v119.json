@@ -153,6 +153,11 @@
       "zone": "customer_or_api"
     },
     {
+      "path": "/api/paypal/live/webhook",
+      "script": "public/api/paypal-live-webhook.php",
+      "zone": "customer_or_api"
+    },
+    {
       "path": "/api/paypal/webhook",
       "script": "public/api/paypal-webhook.php",
       "zone": "customer_or_api"

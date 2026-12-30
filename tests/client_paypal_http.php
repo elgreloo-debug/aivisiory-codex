@@ -19,7 +19,7 @@ try{
     $host=stream_socket_get_name($socket,false);
     fclose($socket);
     // Never call an external provider, even if validation regresses.
-    $env=['AIVISIORY_PAYPAL_SANDBOX_WEB'=>'YES','AIVISIORY_PAYPAL_SANDBOX_APPROVED'=>'YES',
+    $env=['AIVISIORY_PAYPAL_LIVE_WEBHOOK'=>'NO','AIVISIORY_PAYPAL_SANDBOX_WEB'=>'YES','AIVISIORY_PAYPAL_SANDBOX_APPROVED'=>'YES',
         'https_proxy'=>'http://127.0.0.1:1','no_proxy'=>''];
     foreach(['CLIENT_ID','CLIENT_SECRET','MERCHANT_ID','WEBHOOK_ID'] as $field)$env['PAYPAL_SANDBOX_'.$field]='fixture-only';
     $web=proc_open([PHP_BINARY,'-d','session.save_path='.$dir,'-S',$host,'-t','public','scripts/dev_router.php'],
@@ -42,6 +42,9 @@ try{
             throw new RuntimeException('Untrusted return or missing checkout form');
     }
     $request('dashboard/wallet',403,'action=paypal_confirm&order=FAKEORDER','application/x-www-form-urlencoded');
+    $request('/api/paypal/live/webhook',405);
+    $request('/api/paypal/live/webhook',404,'{}');
+    $request('api/paypal/live/webhook',404,'{}');
     $request('/api/paypal/webhook',400,'{}');
     $request('api/paypal/webhook',405);
     $request('api/paypal/webhook',415,'{}','text/plain');

@@ -42,7 +42,7 @@ final class WalletTopUpRepository {
    $db->prepare('UPDATE wallet_topups SET provider_order_id=? WHERE id=?')->execute([$order,$id]);return [];
   });
  }
- public static function complete(\PDO $db,int $userId,int $id,TopUpGateway $gateway): array {
+ public static function complete(\PDO $db,int $userId,int $id,TopUpGateway $gateway,?string $expectedCapture=null): array {
   if($db->inTransaction())throw new \DomainException('NESTED_WALLET_TRANSACTION');
   $t=self::one($db,'SELECT t.* FROM wallet_topups t JOIN wallet_accounts w ON w.id=t.wallet_id WHERE t.id=? AND w.user_id=?',[$id,$userId]);
   if(!$t)throw new \DomainException('TOPUP_NOT_FOUND');
@@ -50,6 +50,7 @@ final class WalletTopUpRepository {
   // Provider access, when explicitly enabled in a future adapter, happens outside DB locks.
   $r=$gateway->capturedPayment($t['provider_order_id']);
   if(($r['status']??null)!=='COMPLETED'||($r['currency']??null)!=='USD'||($r['order_id']??null)!==$t['provider_order_id']||($r['amount_cents']??null)!==(int)$t['amount_cents']||!is_string($r['capture_id']??null)||!preg_match('/^[A-Za-z0-9_-]{8,128}$/D',$r['capture_id']))throw new \DomainException('PAYMENT_RECEIPT_MISMATCH');
+  if($expectedCapture!==null&&$r['capture_id']!==$expectedCapture)throw new \DomainException('INVALID_CAPTURE');
   return self::transaction($db,static function()use($db,$userId,$id,$r){
    $w=self::one($db,"SELECT id,available_cents FROM wallet_accounts WHERE user_id=? AND currency='USD' FOR UPDATE",[$userId]);
    $t=$w?self::one($db,'SELECT * FROM wallet_topups WHERE id=? AND wallet_id=? FOR UPDATE',[$id,$w['id']]):null;
@@ -69,13 +70,14 @@ final class WalletTopUpRepository {
  }
 
  /** Called inside the verified webhook transaction. Lock the original wallet before computing the delta. */
- public static function applySandboxReturn(\PDO $db,int $topup,string $capture,int $total):bool {
-  if(!$db->inTransaction()||getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES'
-     ||$db->query('SELECT DATABASE()')->fetchColumn()!=='aivisiory_integration_test')throw new \DomainException('SANDBOX_ONLY');
-  $row=self::one($db,"SELECT t.id,t.provider_capture_id,t.wallet_id,t.amount_cents,w.available_cents
+ public static function applyProviderReturn(\PDO $db,int $topup,string $capture,int $total,bool $live):bool {
+  $test=getenv('AIVISIORY_ENV')==='test'&&getenv('AIVISIORY_DISPOSABLE_DB')==='YES'
+      &&$db->query('SELECT DATABASE()')->fetchColumn()==='aivisiory_integration_test'&&(!$live||PHP_SAPI==='cli');
+  if(!$db->inTransaction()||(!$test&&(!$live||!PayPalLiveWebhook::enabled($db))))throw new \DomainException('RETURN_DISABLED');
+  $row=self::one($db,"SELECT t.id,t.idempotency_key,t.provider_capture_id,t.wallet_id,t.amount_cents,w.available_cents
     FROM wallet_topups t JOIN wallet_accounts w ON t.wallet_id=w.id
     WHERE t.id=? AND t.provider_capture_id=? AND t.state='COMPLETED' AND w.currency='USD' AND t.currency='USD' FOR UPDATE",[$topup,$capture]);
-  if(!$row||$total<1||$total>(int)$row['amount_cents'])throw new \DomainException('INVALID_RETURN');
+  if(!$row||str_starts_with($row['idempotency_key'],'live:')!==$live||$total<1||$total>(int)$row['amount_cents'])throw new \DomainException('INVALID_RETURN');
   $available=$row['available_cents'];
   $q=$db->prepare("SELECT COALESCE(-SUM(available_delta_cents),0) FROM wallet_ledger
       WHERE wallet_id=? AND event_type='TOPUP_RETURN' AND external_reference=?");
