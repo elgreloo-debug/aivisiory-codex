@@ -58,3 +58,24 @@ console.log('PASS project and URL isolation, GSC CTR, complete equal GA4 windows
 
 const markets=compareTitles('Tea store',[...serps,{...serps[0],market:'UA/uk'},{...serps[0],market:'US/en'}]);
 assert.deepEqual(markets.map(x=>x.market),['US/en','UA/uk']);
+
+const ten=Array.from({length:11},(_,i)=>({host:'site'+i+'.example',rank:i+1,title:i===10?'Outside':'Tea price'}));
+const [top]=compareTitles('Tea store',[{query:'tea price',rows:ten}]);
+assert.deepEqual(top.rows.map(x=>x.rank),[1,2,3,4,5,6,7,8,9,10]);
+assert.equal(top.own,1);
+assert.deepEqual(top.gaps,[['price',10]]);
+assert.ok(top.rows.every(x=>x.hits===2));
+const windowed=(start,end,dates)=>{
+ const sample=make('ga4',dates.map((date,i)=>({...(i%2?b:a),date})));
+ sample.saved.result.detail.period={start,end};
+ return observed([sample],scope);
+};
+const leap=Array.from({length:14},(_,i)=>new Date(Date.UTC(2024,1,23+i)).toISOString().slice(0,10));
+assert.deepEqual(windowed(leap[0],leap[13],leap).ga4.totals,[640,52,620,46]);
+assert.deepEqual(windowed('2026-02-30','2026-03-03',['2026-03-02','2026-03-03']),{});
+assert.deepEqual(windowed('2026-03-02','2026-03-03',['2026-02-30','2026-03-03']),{});
+assert.deepEqual(observed([make('ga4',[a,null])],scope),{});
+const incomplete=make('gsc',[a]);
+delete incomplete.saved.result.metrics;
+assert.deepEqual(observed([null,incomplete,make('ga4',[a,b])],scope),{ga4:calc.ga4});
+console.log('PASS full organic top ten, leap day, impossible dates and damaged records');

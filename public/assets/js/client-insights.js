@@ -84,15 +84,15 @@
  function observed(rows,scope){
   const result={};
   const get=id=>{
-   const r=rows.find(row=>row.service===id&&row.state==='done')?.saved?.result;
+   const r=rows.find(row=>row?.service===id&&row.state==='done')?.saved?.result;
    if(!r||r.service!==id||r.project_id!==scope.project||r.url!==scope.url||
       r.scope!=='SELECTED_SUPPLIED_PAGE'||r.detail?.data_quality?.recommendations_suppressed)return null;
    const data=r.detail?.rows;
-   return Array.isArray(data)&&data.length&&data.every(x=>x.url===scope.url)?r:null;
+   return Array.isArray(data)&&data.length&&data.every(x=>x?.url===scope.url)?r:null;
   };
   const valid=n=>Number.isSafeInteger(n)&&n>=0;
   const search=get('gsc');
-  if(search){
+  if(search?.metrics){
    const {impressions,clicks}=search.metrics;
    if(valid(clicks)&&valid(impressions)&&impressions&&clicks<=impressions)
     result.gsc={impressions,clicks,ctr:100*clicks/impressions,period:search.detail.period};
@@ -100,13 +100,18 @@
   const ga=get('ga4');
   if(!ga)return result;
   const period=ga.detail.period;
-  const start=Date.parse(period?.start),end=Date.parse(period?.end);
+  const calendarDay=value=>{
+   if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return NaN;
+   const ms=Date.parse(value);
+   return Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===value?ms:NaN;
+  };
+  const start=calendarDay(period?.start),end=calendarDay(period?.end);
   const count=(end-start)/86400000+1;
   if(!valid(count)||!count||count%2||count>ga.detail.rows.length)return result;
   const days=new Set(),totals=[0,0,0,0];
   for(const r of ga.detail.rows){
    if(r.channel!=='organic_search')continue;
-   const i=(Date.parse(r.date)-start)/86400000;
+   const i=(calendarDay(r.date)-start)/86400000;
    if(!valid(i)||i>=count||days.has(i)||!valid(r.sessions)||!valid(r.converted_sessions)||r.converted_sessions>r.sessions)return result;
    days.add(i);
    const offset=i<count/2?0:2;
