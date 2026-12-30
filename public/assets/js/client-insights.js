@@ -10,10 +10,35 @@
   const doc=template.content;
   doc.querySelectorAll('script,style,noscript,template,svg,nav,footer,form,[hidden],[aria-hidden="true"]').forEach(n=>n.remove());
   const main=doc.querySelector('main,article')||doc;
+  const author=clean(doc.querySelector('meta[name="author" i]')?.getAttribute('content'))||
+   clean(main.querySelector('[rel~="author"],[itemprop="author"]')?.textContent);
+  const date=doc.querySelector('meta[property="article:modified_time"],meta[property="article:published_time"]')?.getAttribute('content')||
+   main.querySelector('time[datetime]')?.getAttribute('datetime');
+  const sources=[...main.querySelectorAll('a[href]')].filter(a=>clean(a.textContent)).map(a=>a.getAttribute('href'));
   const text=tag=>clean(main.querySelector(tag)?.textContent);
   return {heading:text('h1'),sub:text('h2'),title:clean(doc.querySelector('title')?.textContent),
    summary:[...main.querySelectorAll('p')].map(p=>clean(p.textContent)).find(s=>s.length>=40)||'',
-   body:main.textContent};
+   body:[...main.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,td,dd,dt,figcaption,blockquote')].map(x=>x.textContent).join(' ')||main.textContent,
+   author,date,sources};
+ }
+ function citation(page,url,checks){
+  const site=new URL(url);
+  const external=new Set();
+  for(const raw of page.sources||[]){
+   try{
+    const u=new URL(raw,site);
+    if(['https:','http:'].includes(u.protocol)&&!u.username&&!u.password&&u.hostname!==site.hostname)external.add(u.hostname);
+   }catch{}
+  }
+  const day=(page.date||'').split('T')[0];
+  const timestamp=Date.parse(day);
+  const dated=/^\d{4}-\d{2}-\d{2}$/.test(day)&&Number.isFinite(timestamp)&&timestamp<=Date.now()&&new Date(timestamp).toISOString().slice(0,10)===day;
+  const flags={summary:Boolean(page.summary),byline:Boolean(page.author),dated,links:external.size>0};
+  for(const code of ['H1_COUNT','HEADING_STRUCTURE','NOINDEX_META','SCHEMA_SYNTAX']){
+   const status=checks.find(c=>c.code===code)?.status;
+   flags[code]=status==='PASS'?true:status==='ISSUE'?false:null;
+  }
+  return flags;
  }
  function draft(page,url){
   const h1=shorten(page.heading||page.sub||page.title,100);
@@ -80,6 +105,6 @@
   }
   return out;
  }
- const api={compareTitles,extract,draft,scenario,trend,topics,intent};
+ const api={citation,compareTitles,extract,draft,scenario,trend,topics,intent};
  if(typeof module!=='undefined')module.exports=api;else root.AIVClientInsights=api;
 })(globalThis);

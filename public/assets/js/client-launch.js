@@ -125,6 +125,27 @@
    });
   }
   const extracted=insights.extract(job.scope.html),draft=insights.draft(extracted,job.scope.url);
+  const geo=job.rows.find(r=>r.service==='geo_readiness')?.saved;
+  if(geo){
+   const signals=insights.citation(extracted,job.scope.url,geo.result.checks);
+   const labels={
+    summary:t('Paragraph of at least 40 characters','Абзац от 40 символов','Абзац від 40 символів'),
+    byline:t('Author markup','Разметка авторства','Розмітка авторства'),
+    dated:t('Visible date marker or article metadata','Метка даты или метаданные статьи','Позначка дати або метадані статті'),
+    links:t('Named external link','Внешняя ссылка с текстом','Зовнішнє посилання з текстом'),
+    H1_COUNT:t('One H1','Один H1','Один H1'),
+    HEADING_STRUCTURE:t('Heading hierarchy','Иерархия заголовков','Ієрархія заголовків'),
+    NOINDEX_META:t('No meta noindex','Нет запрета meta noindex','Немає заборони meta noindex'),
+    SCHEMA_SYNTAX:t('Schema syntax','Синтаксис разметки','Синтаксис розмітки')
+   };
+   const flags=Object.values(signals);
+   const card=panel(output,t('AI citation signals','Признаки готовности к цитированию ИИ','Ознаки готовності до цитування ШІ')+
+    ' · '+flags.filter(Boolean).length+'/'+flags.filter(v=>v!==null).length);
+   add(card,'p',t('HTML observations only. Source quality and actual citations are unverified.',
+    'Проверена только копия HTML. Качество источников и цитирование в ИИ требуют отдельной проверки.',
+    'Перевірено лише копію HTML. Якість джерел і цитування в ШІ потребують окремої перевірки.'));
+   for(const [key,ok] of Object.entries(signals))add(card,'p',labels[key]+' · '+(ok===null?t('Unknown','Нет оценки','Без оцінки'):ok?t('Yes','Да','Так'):t('No','Нет','Ні')));
+  }
   if(draft){
    const d=panel(output,t('Drafts · verify before use','Черновики · проверьте перед публикацией','Чернетки · перевірте перед публікацією'));
    for(const [k,v] of Object.entries(draft))if(v){add(d,'strong',k);add(d,'pre',v);}

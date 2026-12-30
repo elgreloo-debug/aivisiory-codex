@@ -24,3 +24,11 @@ assert.equal(diff[0].own,1);assert.equal(diff[0].rows[0].hits,2);
 assert.deepEqual(diff[0].gaps,[['price',2]]);
 assert.deepEqual(compareTitles('Tea store',[{...serps[0],corrected:true},...serps]),[]);
 console.log('PASS latest exact query comparison, repeated title terms, redirects and TOP 10 bounds');
+const {citation}=require('../public/assets/js/client-insights.js');
+const signals=citation({summary:'Text',author:'John',date:'2024-02-30',sources:['/a','https://example.org/b','javascript:void(0)']},url,
+ [{code:'H1_COUNT',status:'PASS'},{code:'SCHEMA_SYNTAX',status:'NOT_APPLICABLE'},{code:'NOINDEX_META',status:'ISSUE'}]);
+assert.equal(signals.H1_COUNT,true);assert.equal(signals.NOINDEX_META,false);
+assert.equal(signals.SCHEMA_SYNTAX,null);assert.equal(signals.dated,false);assert.equal(signals.links,false);
+const good=citation({date:'2024-02-29',sources:['https://source.example/']},url,[]);
+assert(good.dated&&good.links);
+console.log('PASS citation indicators distinguish absent, failed and unknown evidence');
