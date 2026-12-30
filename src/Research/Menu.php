@@ -29,6 +29,36 @@ final class Menu {
         }
         return $groups;
     }
+    /** Same catalog as the workspace. Only public labels and stable keys, never client data. */
+    public static function directory(string $lang):array {
+        require_once __DIR__.'/Study.php';
+        require_once __DIR__.'/DecisionLab.php';
+        $lang=$lang==='ua'?'uk':$lang;
+        $index=match($lang){'ru'=>0,'uk'=>1,default=>2};
+        $catalog=\AIVisiory\ServiceWorkbench\Catalog::all();
+        $labs=json_decode(file_get_contents(__DIR__.'/../../config/research_services.json'),true,16,JSON_THROW_ON_ERROR);
+        $sections=[];
+        foreach(self::groups($lang) as [$title,$services,$numbers]){
+            $entries=[];
+            foreach($services as $key){
+                $entry=$catalog[$key];
+                $entries[]=['kind'=>isset($entry['parent_id'])?'feature':'service','id'=>$key,
+                    'name'=>\AIVisiory\ServiceWorkbench\Catalog::title($key,$lang,$catalog),
+                    'sources'=>\AIVisiory\ServiceWorkbench\ServicePageCopy::forService($key,$lang)['sources']??[]];
+            }
+            foreach($numbers as $n)$entries[]=['kind'=>'research','id'=>$n,'name'=>$labs[$n][$lang]];
+            $sections[]=['title'=>$title,'entries'=>$entries];
+        }
+        foreach([
+            [['Исследования и импорт','Дослідження та імпорт','Research and imports'],Study::TYPES],
+            [['Бизнес-задачи','Бізнес-завдання','Business questions'],DecisionLab::NAMES]
+        ] as [$head,$types]){
+            $entries=[];
+            foreach($types as $id=>$names)$entries[]=['kind'=>'study','id'=>$id,'name'=>explode('|',$names)[$index]];
+            $sections[]=['title'=>$head[$index],'entries'=>$entries];
+        }
+        return $sections;
+    }
     public static function display(int $project,string $lang,array $catalog,int $urlId=0):void {
         $demo=json_decode(file_get_contents(__DIR__.'/../../config/research_services.json'),true,16,JSON_THROW_ON_ERROR);
         $base='/aivisiory/analysis-workspace?project_id='.$project.'&amp;lang='.$lang;

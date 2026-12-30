@@ -806,3 +806,15 @@ body main details.av-table-options .av-choices input[type=checkbox]{flex:0 0 20p
 main > .v-connection {display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; grid-column:1/-1; margin-block:.5rem; padding:.8rem 1rem; border-radius:.75rem; background:#fff3ce; color:#563400; line-height:1.5}
 .v-connection span {flex:1 1 18rem}
 .v-connection button {min-height:44px}
+
+/* Project catalog in the shared client rail */
+body nav.client-rail #client-services [hidden]{display:none!important}
+body nav.client-rail #client-services .v-tool-number{float:right;background:#493992;color:white;font-size:.78rem;border-radius:1rem;padding:0 .48rem}
+body nav.client-rail .v-tool-search{box-sizing:border-box;width:100%;min-width:0;min-height:42px;border:1px solid #8184aa;background:#fff;color:#12132f;border-radius:.5rem;padding:.55rem;font:inherit;font-size:1rem}
+body nav.client-rail .v-tool-count{color:#d0cdeb;font-size:.8rem;padding:.45rem .25rem}
+body nav.client-rail .v-tool-links summary{font-size:.86rem;border-top:1px solid #38395b}
+body nav.client-rail .v-tool-links details[open]>summary{color:#c6c1ff;background:#25244b}
+body nav.client-rail .v-tool-links a{align-items:start;flex-direction:column;gap:2px;overflow-wrap:anywhere;min-height:42px;padding:10px 8px 10px 16px}
+body nav.client-rail .v-tool-links small{color:#babbed;font-size:.74rem}
+body nav.client-rail .v-tool-links a[aria-current] small{color:white}
+body nav.client-rail #client-services[open]{border-bottom:1px solid #444468;padding-bottom:.6rem}

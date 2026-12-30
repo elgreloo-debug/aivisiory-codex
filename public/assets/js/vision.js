@@ -240,6 +240,131 @@ if(!q('body>aside')){
     box.open=!!q('[aria-current]',box);
     return box;
   };
+  const directorySource=q('#client-tool-directory',rail);
+  function addDirectory(){
+    const menu=group(t('Все сервисы','Усі сервіси','All services'),[]);
+    menu.id='client-services';
+    const head=q('summary',menu);
+    const search=node('input','v-tool-search');
+    search.type='search';search.maxLength=80;
+    search.placeholder=t('Поиск по меню','Пошук у меню','Search tools');
+    search.setAttribute('aria-label',search.placeholder);
+    const status=node('div','v-tool-count');
+    status.setAttribute('role','status');
+    const links=node('div','v-tool-links');
+    menu.append(search,status,links);
+    const pageId=()=>{
+      const value=q('#selected-url-id')?.value||(!q('#selected-url-id')&&params.get('url_id'));
+      return /^[1-9]\d*$/.test(value)?'&url_id='+value:'';
+    };
+    const pageHref=key=>workspace+pageId()+'&focus_service='+encodeURIComponent(key)+'#service-workbench';
+    const quick=(id,label)=>{
+      const a=link(label,'#'+id);
+      a.dataset.pageTarget=id;
+      return a;
+    };
+    const factors=quick('page-factor-index',t('Факторы страницы','Фактори сторінки','Page factors'));
+    factors.prepend(icon('check'));
+    const inputs=group(t('Страницы и данные','Сторінки й дані','Pages and data'),[
+      quick('page-intake',t('Добавить URL','Додати URL','Add URLs')),
+      quick('project-pages',t('Мои страницы','Мої сторінки','My pages')),
+      quick('check-page',t('Проверить страницу','Перевірити сторінку','Check page')),
+      quick('advanced-copy',t('Проверить HTML','Перевірити HTML','Check HTML')),
+      quick('page-set-panel',t('Сравнение страниц','Порівняння сторінок','Compare pages')),
+      quick('network-history',t('История HTTP-проверок','Історія HTTP-перевірок','HTTP check history')),
+      link(t('Импорт GSC и GA4','Імпорт GSC і GA4','Import GSC and GA4'),base+'batch-imports?lang='+lang+'&project_id='+project),
+      link(t('Большие наборы данных','Великі набори даних','Large datasets'),base+'large-datasets?lang='+lang+'&project_id='+project),
+      quick('groq-import',t('Импорт ответов ИИ','Імпорт відповідей ШІ','Import AI responses')),
+      quick('groq-job',t('Задания Groq','Завдання Groq','Groq jobs'))
+    ]);
+    pages.after(menu,factors,inputs);
+    const tools=[];
+    const updateLinks=()=>{
+      for(const a of all('[data-page-target]',rail)){
+        const id=a.dataset.pageTarget;
+        a.href=(q('#project-audit')&&document.getElementById(id)?'':workspace+pageId())+'#'+id;
+      }
+      for(const a of tools)if(a.dataset.key)a.href=pageHref(a.dataset.key);
+    };
+    q('#selected-url-id')?.addEventListener('change',updateLinks);
+    updateLinks();
+    const expand=hash=>{
+      const panel=hash&&document.getElementById(hash.slice(1));
+      if(!panel||!['#page-factor-index','#advanced-copy','#page-set-panel','#groq-import','#groq-job','#seo-menu','#monitor-panel'].includes(hash))return;
+      const disclosure=panel.matches('details')?panel:q(':scope > details',panel);
+      if(disclosure)disclosure.open=true;
+    };
+    expand(location.hash);
+    addEventListener('hashchange',()=>expand(location.hash));
+    rail.addEventListener('click',e=>{
+      const a=e.target.closest('[data-page-target]');
+      if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)expand(a.hash);
+    });
+    const normalize=s=>s.toLowerCase().replace(/[_-]/g,' ').trim();
+    const filter=()=>{
+      const words=normalize(search.value).split(/\s+/).filter(Boolean);
+      let count=0;
+      for(const a of tools){
+        a.hidden=!words.every(w=>a.dataset.keywords.includes(w));
+        if(!a.hidden)count++;
+      }
+      for(const g of all('details',links)){
+        g.hidden=!q('a:not([hidden])',g);
+        g.open=!g.hidden&&(words.length>0||!!q('[aria-current]',g));
+      }
+      status.textContent=count?t('Найдено','Знайдено','Found')+' · '+count:t('Нет совпадений','Немає збігів','No matches');
+    };
+    search.addEventListener('input',filter);
+    search.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&search.value){e.preventDefault();e.stopPropagation();search.value='';filter();}
+    });
+    const build=sections=>{
+      const core=sections.flatMap(s=>s.entries).filter(e=>e.kind==='service').length;
+      head.append(node('span','v-tool-number',String(core)));
+      for(const section of sections){
+        const list=[];
+        for(const entry of section.entries){
+          const {id,name,kind}=entry;
+          const href=kind==='research'?workspace+'&research='+id+'&view=site':
+            kind==='study'?workspace+'&study='+id:pageHref(id);
+          const a=link(name,href);
+          a.dataset.tool=kind;
+          if(kind==='service'||kind==='feature')a.dataset.key=id;
+          const note=kind==='feature'?t('Функция','Функція','Feature'):
+            kind==='research'?t('Проект','Проєкт','Project'):'';
+          if(note)a.append(node('small','',note));
+          const sources=(entry.sources||[]).map(k=>({gsc:'GSC',ga4:'GA4',dataforseo:'DataForSEO',ai:'AI / Groq',pagespeed:'PageSpeed',smtp:'SMTP'})[k]).filter(Boolean);
+          if(sources.length)a.append(node('small','',t('Данные','Дані','Data')+' · '+sources.join(', ')));
+          a.dataset.keywords=normalize([name,id,section.title,note,...sources].join(' '));
+          const activeTool=location.pathname===base+'analysis-workspace'&&
+            (a.dataset.key?params.get('focus_service')===id:params.get(kind)===String(id));
+          if(activeTool){
+            for(const other of all('[aria-current]',rail))other.removeAttribute('aria-current');
+            a.setAttribute('aria-current','page');
+            menu.open=true;
+          }
+          tools.push(a);list.push(a);
+        }
+        links.append(group(section.title,list));
+      }
+      filter();
+    };
+    if(directorySource)build(JSON.parse(directorySource.textContent));
+    else{
+      let busy=false;
+      menu.addEventListener('toggle',async()=>{
+        if(!menu.open||busy||tools.length)return;
+        busy=true;status.textContent=t('Загрузка…','Завантаження…','Loading…');
+        try{
+          const response=await fetch(workspace+'&client_directory=1',{credentials:'same-origin',cache:'no-store'});
+          if(!response.ok)throw Error();
+          build(await response.json());
+        }catch{
+          status.replaceChildren(link(t('Перейти к сервисам','Перейти до сервісів','Open services'),workspace+'#seo-menu'));
+        }finally{busy=false;}
+      });
+    }
+  }
   const [overview,sites,pages,monitor,tasks,history,,audit,...tools]=items;
   rail.replaceChildren(brand,overview,sites);
   if(project){
@@ -255,6 +380,7 @@ if(!q('body>aside')){
     rail.append(pages,plan,
       group(t('Анализ сайта','Аналіз сайту','Site analysis'),[audit,checks,...tools]),
       group(t('Отчёты и контроль','Звіти й контроль','Reports and tracking'),[tasks,monitor,history,reports]));
+    addDirectory();
   }else if(q('#report-config')){
     rail.append(...items.slice(2));
   }else if(q('#create-site')){
@@ -279,6 +405,11 @@ if(!q('body>aside')){
   foot.append(nav('wallet',t('Баланс и тариф','Баланс і тариф','Balance & plan'),account('wallet')),
     nav('settings',t('Настройки','Налаштування','Settings'),account('settings')),
     nav('help',t('Помощь','Допомога','Support'),account('support')));
+  foot.prepend(group(t('Аккаунт','Обліковий запис','Account'),[
+    link(t('История операций','Історія операцій','Transactions'),account('transactions')),
+    link(t('Уведомления','Сповіщення','Notifications'),account('notifications')),
+    link(t('Безопасность','Безпека','Security'),base+'account-security?lang='+lang)
+  ]));
   rail.append(foot);
   if(!q('[aria-current]',rail)){
     const section={
@@ -302,8 +433,7 @@ if(!q('body>aside')){
     if(!target)return;
     for(const a of all('[aria-current]',rail))a.removeAttribute('aria-current');
     target.setAttribute('aria-current',local?'location':'page');
-    const group=target.closest('details');
-    if(group)group.open=true;
+    for(let parent=target.closest('details');parent;parent=parent.parentElement.closest('details'))parent.open=true;
   };
   syncNavigation();
   window.addEventListener('hashchange',syncNavigation);

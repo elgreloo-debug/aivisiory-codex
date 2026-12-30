@@ -100,7 +100,8 @@ try{
        throw new RuntimeException('RECENT_SCORE_'.$sort);
   }
   $lines[]='PASS full report in all 11 dashboard sort orders';
-  exec('python3 tests/integration/project_plan_browser.py',$lines,$exit);
+  exec('python3 tests/integration/client_directory_browser.py',$lines,$exit);
+  if(!$exit)exec('python3 tests/integration/project_plan_browser.py',$lines,$exit);
  }
  $snapshot->execute([$check,$t]);
  if(!$before||$before!==$snapshot->fetchColumn())throw new RuntimeException('REPORT_CHANGED');

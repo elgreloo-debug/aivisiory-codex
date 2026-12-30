@@ -44,6 +44,13 @@ try {
  $projectPage=ProjectRepository::activePage($db,$id['tenant_id'],$id['user_id'],$integer('project_page'));
  $project=isset($_GET['project_id'])?$integer('project_id'):(int)($projectPage['items'][0]['id']??0);$active=$project>0?ProjectRepository::activeProject($db,$id['tenant_id'],$id['user_id'],$project):null;
  if($project&&!$active)throw new RuntimeException('FORBIDDEN');
+ if(isset($_GET['client_directory'])){
+  if(!$active||!isset($_GET['project_id'])||$_GET['client_directory']!=='1'||$_SERVER['REQUEST_METHOD']!=='GET')throw new InvalidArgumentException('INVALID_REQUEST');
+  require_once __DIR__.'/../src/Research/Menu.php';
+  header('Content-Type: application/json; charset=UTF-8');
+  echo json_encode(\AIVisiory\Research\Menu::directory($lang),JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
+  exit;
+ }
  if(isset($_GET['study'])){
   if(!$active||!isset($_GET['project_id'])||isset($_GET['research']))throw new InvalidArgumentException('INVALID_REQUEST');
   require_once __DIR__.'/../src/Research/History.php';
