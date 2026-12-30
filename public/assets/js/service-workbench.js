@@ -300,6 +300,11 @@
  window.addEventListener('pagehide',()=>{selectionGeneration++;});window.addEventListener('pageshow',e=>{if(e.persisted)selectionGeneration++;});
  function fieldErrorText(code){
   const language=c.lang==='ua'?'uk':c.lang;
+  if(code==='SELECTED_PAGE_MISMATCH')return pageLabel(
+   'Choose a saved report for the selected page. Check the path and query parameters.',
+   'Выберите отчёт для этой страницы. Сверьте путь и параметры URL.',
+   'Виберіть звіт для цієї сторінки. Звірте шлях і параметри URL.'
+  );
   if(code==='INVALID_HISTORY'&&by('service-select').value==='decline_detection'&&profileSchema().properties?.content_context){
    return ({
     en:'Enter 2 to 365 consecutive days in YYYY-MM-DD order. Use a nonnegative whole number for each day. Check missing or duplicate dates.',
