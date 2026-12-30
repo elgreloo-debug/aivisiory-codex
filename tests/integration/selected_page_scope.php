@@ -38,13 +38,18 @@ try{
         $check($denied && !$db->inTransaction() && $total()===$n,$service.' mismatch refused without writes');
     };
     for($i=0;$i<21;$i++)$other=$save('mobile',$input['mobile'],$second);
-    $records=$get($save('history',[],$first))['detail']['records'];
+    $one=$get($save('history',[],$first));
+    $check($one['url']===$a && $one['scope']==='SELECTED_SUPPLIED_PAGE','selected history result identity');
+    $records=$one['detail']['records'];
     $check(array_map('intval',array_column($records,'id'))===[$reference],'filter history before LIMIT');
-    $all=$get($save('history',[],null))['detail']['records'];
+    $projectHistory=$get($save('history',[],null));
+    $check($projectHistory['url']===null && $projectHistory['scope']==='SUPPLIED_DATASET','project history has no page');
+    $all=$projectHistory['detail']['records'];
     $check(count($all)===20 && in_array($other,array_map('intval',array_column($all,'id')),true),'project history');
     foreach(['reports','seo_copilot'] as $service){
         $deny($service,['report_id'=>$other]);
-        $check($save($service,['report_id'=>$reference],$first)>0,$service.' correct report');
+        $linked=$get($save($service,['report_id'=>$reference],$first));
+        $check($linked['url']===$a && $linked['scope']==='SELECTED_SUPPLIED_PAGE',$service.' keeps source page');
     }
     foreach(['gsc','gsc_queries','ga4'] as $service){
         $data=$input[$service]; $row=$data['rows'][0];
@@ -61,7 +66,9 @@ try{
     $deny('backlinks',$links,'INVALID_SOURCE_CONTEXT');
     $check($save('backlinks',$links,$second)>0,'external referring page allowed');
     $input['competitor_analysis']['pages'][0]['url']=$a;
-    $check($save('competitor_analysis',$input['competitor_analysis'],$first)>0,'multi-page comparison retained');
+    $multi=$save('competitor_analysis',$input['competitor_analysis'],$first);
+    $check($get($multi)['url']===null,'multi-page comparison retained');
+    $check($get($save('reports',['report_id'=>$multi],$first))['url']===null,'dataset export keeps its original scope');
     if($failed)throw new RuntimeException(implode(', ',$failed));
     echo "PASS $count selected-page checks\n";
 }finally{
