@@ -83,6 +83,14 @@
    byId('selected-url-id').value=b.dataset.urlId;byId('selected-url').textContent=b.dataset.url;byId('analyze-save').disabled=false;
    refreshPicker();selectedId.dispatchEvent(new Event('change'));}
  });
+ let selectionRevision=0,savingPage=false;
+ selectedId.addEventListener('change',()=>{
+  selectionRevision++;
+  if(savingPage){
+   byId('analyze-save').disabled=true;
+   show('');
+  }
+ });
  const live=byId('check-published');
  if(live){
   const note=byId('check-feedback');
@@ -96,23 +104,30 @@
    live.disabled=busy||!Number(selectedId.value);
    note.textContent=busy?words[1]:live.disabled?words[0]:'';
   };
-  selectedId.addEventListener('change',sync);
+  selectedId.addEventListener('change',()=>{
+   if(busy)note.textContent='';
+   else sync();
+  });
   sync();
   live.addEventListener('click',async()=>{
    if(live.disabled)return;
    const url_id=selectedId.value,url=selectedUrl.textContent,project_id=String(c.project);
+   const revision=selectionRevision;
+   const current=()=>revision===selectionRevision&&selectedId.value===url_id&&selectedUrl.textContent===url;
    busy=true;sync();
    try{
     const body=new URLSearchParams({project_id,url_id,csrf:byId('intake-form').elements.csrf.value});
     const res=await fetch('/aivisiory/page-check',{method:'POST',credentials:'same-origin',body});
+    if(!current())return;
     if(!res.ok){note.textContent=words[res.status===429?3:res.status===403?4:5];return;}
     const data=await res.json();
+    if(!current())return;
     if(data.status!=='SAVED_CHECK'||data.report?.url!==url||!Number.isSafeInteger(data.check_id)||data.check_id<1)throw Error();
     const params=new URLSearchParams({project_id,url_id,lang:c.lang,check_id:String(data.check_id)});
     const href='/aivisiory/seo-action-workspace?'+params;
     note.textContent=url+' · ';
     const link=add(note,'a',words[2]);link.href=href;
-   }catch{note.textContent=words[5];}
+   }catch{if(current())note.textContent=words[5];}
    finally{busy=false;live.disabled=!Number(selectedId.value);}
   });
  }
@@ -175,6 +190,9 @@
  }
  byId('saved-analysis-form').addEventListener('submit',async event=>{
   event.preventDefault();const button=byId('analyze-save');if(button.disabled)return;const origin=document.activeElement;button.disabled=true;show(t.loading);
+  savingPage=true;
+  const revision=selectionRevision,pageUrl=selectedUrl.textContent;
+  const current=()=>revision===selectionRevision&&Number(selectedId.value)===urlId&&selectedUrl.textContent===pageUrl;
   const urlId=Number(byId('selected-url-id').value),html=byId('analysis-html').value,httpRaw=byId('http-evidence')?.value||'',crawlRaw=byId('crawl-evidence')?.value||'';
   try{
    const payload={project_id:c.project,url_id:urlId,html,lang:c.lang,http_evidence:httpRaw.trim()?JSON.parse(httpRaw):[],crawl_evidence:crawlRaw.trim()?JSON.parse(crawlRaw):[]};
@@ -183,13 +201,16 @@
    if(!response.ok){
     const pending=globalThis.AIVPendingRequests;
     const code=await pending.refusal(response,retry,key,'workflow-message');
-    show(pending.refusalText(c,code)||(response.status===409?t.conflict:t.save_failed),true,origin);
+    if(current())show(pending.refusalText(c,code)||(response.status===409?t.conflict:t.save_failed),true,origin);
     return;
    }
    const data=await response.json();
    if(!globalThis.AIVPendingRequests.confirmed(response.status,data)||data.saved.result.source!=='USER_SUPPLIED_HTML')throw Error('REQUEST_FAILED');
-   retry.complete(key);renderReport(data.saved);show(t.saved);await load('reports');
-  }catch(_){show(t.save_failed,true,origin);}finally{button.disabled=false;}
+   if(data.saved.url!==pageUrl)throw Error('REPORT_PAGE_MISMATCH');
+   retry.complete(key);
+   if(current()){renderReport(data.saved);show(t.saved);}
+   await load('reports');
+  }catch(_){if(current())show(t.save_failed,true,origin);}finally{savingPage=false;button.disabled=!Number(selectedId.value);}
  });
  byId('copy-saved-plan').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(plan);show(t.copied);}catch(_){show(t.copy_error,true);}});
 })();

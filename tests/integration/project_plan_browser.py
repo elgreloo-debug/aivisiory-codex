@@ -35,9 +35,33 @@ with sync_playwright() as pw:
         assert p.request.get(route+env[denied]).status==403,denied
     assert p.goto(route+env['OTHER']).status==200 and not p.locator('article').count()
     from urllib.parse import parse_qs
-    p.goto(root+'analysis-workspace?lang=ru&project_id='+project)
-    p.locator('#workspace-page-picker').select_option(env['URLID'])
+    selected=root+'analysis-workspace?lang=ru&project_id='+project+'&url_id='+env['URLID']
+    assert p.goto(selected).status==200
+    assert p.locator('#workspace-page-picker').input_value()==env['URLID']
+    assert p.request.get(selected.replace('project_id='+project+'&','project_id='+env['OTHER']+'&')).status==422
+    for lang in ('en','uk'):
+        link=p.locator('header nav a',has_text='UA' if lang=='uk' else 'EN').first
+        assert parse_qs(link.get_attribute('href').split('?',1)[1].split('#')[0])['url_id']==[env['URLID']]
     assert p.locator('#selected-url').inner_text()=='https://large.example/saved'
+    # A response for A must neither overwrite B nor present a link for A under B.
+    picker=p.locator('#workspace-page-picker')
+    other_id=picker.locator('option').evaluate_all('(opts,id)=>opts.find(o=>o.value&&o.value!==id).value',env['URLID'])
+    for status in (200,429):
+        pending=[]
+        def delay(r):
+            pending.append(r)
+        p.route('**/aivisiory/page-check',delay)
+        with p.expect_request('**/aivisiory/page-check'):
+            p.click('#check-published')
+        picker.select_option(other_id)
+        assert len(pending)==1
+        pending[0].fulfill(status=status,json={'status':'SAVED_CHECK','check_id':int(env['SAVED_CHECK']),
+                                              'report':{'url':'https://large.example/saved'}})
+        p.wait_for_selector('#check-published:enabled')
+        assert p.locator('#check-feedback').inner_text()=='' and picker.input_value()==other_id, status
+        p.unroute('**/aivisiory/page-check',delay)
+        picker.select_option(env['URLID'])
+    print('PASS published check ignored stale success and refusal after a page change')
     calls=[]
     def check_page(r):
         calls.append(parse_qs(r.request.post_data))
