@@ -66,6 +66,9 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     data=pack['inputs']
                     for service in ('ga4','gsc','gsc_queries'):
                         data[service]['rows']=[r for r in data[service]['rows'] if r['url']==pack['url']]
+                    ga=data['ga4']
+                    ga.update(start='2026-10-20',end='2026-10-21')
+                    ga['rows'].append(dict(ga['rows'][0],date='2026-10-21',sessions=50,converted_sessions=1,conversions=1))
                     for service in ('reports','seo_copilot','fix_verification'):
                         data[service]['report_id']=baseline
                     tab.fill('#analysis-html',data['page_seo']['html'])
@@ -80,6 +83,12 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     tab.locator('#client-launch progress[value="100"]').wait_for(timeout=90000)
                     assert requests[12:]==[201]*39,(requests[12:],panel.locator('ol').inner_text()[:1500])
                     assert panel.locator('ol li a').count()==39,panel.locator('ol').inner_text()[:1500]
+                    assert 'GA4 · organic_search' in panel.inner_text()
+                    projection=panel.locator('details').filter(has=tab.locator('summary').filter(has_text='GSC · 2026-10-01')).last
+                    projection.locator('summary').click()
+                    projection.locator('input').fill('5')
+                    projection.locator('button').click()
+                    assert projection.locator('[role=status]').inner_text().endswith('· 3')
                     assert 'MISSING_TITLE' in panel.locator('#client-brief').inner_text()
                     assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth+2'), 'Horizontal overflow'
                     print('PASS Chromium 35 services + 4 modes, wrong project blocked',flush=True)

@@ -197,9 +197,9 @@
    for(const r of s.rows)add(d,'p','#'+r.rank+' · '+r.host+' · '+r.hits+'/'+s.total+' · '+r.title);
    if(s.gaps.length)add(d,'p',t('Repeated terms absent from your title','Частые слова, которых нет в вашем Title','Часті слова, яких немає у вашому Title')+' · '+s.gaps.map(([term,n])=>term+' × '+n).join(', '));
   }
-  tools(extracted,job.scope.url);
+  tools(extracted,job.scope.url,insights.observed(job.rows,job.scope));
  }
- function tools(page,address){
+ function tools(page,address,observed){
   function form(label,names,fn,area=false){
    const container=panel(output,label),fields=names.map(n=>{
     const f=add(add(container,'label',n),area?'textarea':'input');f.maxLength=area?50000:160;return f;
@@ -211,6 +211,22 @@
     }catch{result.textContent=t('Check the input','Проверьте данные','Перевірте дані');}
    });
    for(const f of fields)f.oninput=()=>result.textContent='';
+  }
+  if(observed.gsc){
+   const {impressions,clicks,ctr,period}=observed.gsc;
+   form('GSC · '+period.start+' – '+period.end+' · '+clicks+' / '+impressions+' · CTR '+ctr.toFixed(2)+'%',
+    [t('Scenario target CTR %','Целевой CTR для сценария, %','Цільовий CTR для сценарію, %')],value=>{
+     const n=insights.scenario(impressions,ctr,value.replace(',','.'));
+     return n===null?null:t('Click change at the same impressions','Изменение кликов при тех же показах','Зміна кліків за тих самих показів')+' · '+n;
+    });
+  }
+  if(observed.ga4){
+   const {period,days,totals,change}=observed.ga4;
+   const block=panel(output,'GA4 · organic_search · '+period.start+' – '+period.end+' · 2 × '+days+' '+t('days','дн.','дн.'));
+   add(block,'p',t('Converted sessions / sessions','Визиты с конверсией / всего','Візити з конверсією / усього')+
+    ' · '+totals[1]+'/'+totals[0]+' → '+totals[3]+'/'+totals[2]);
+   add(block,'p','Δ '+change.total+' · '+t('Traffic','Трафик','Трафік')+' '+change.traffic.toFixed(2)+' · CR '+change.rate.toFixed(2));
+   add(block,'p',t('Arithmetic breakdown only. It cannot establish causation.','Расчёт показывает вклад трафика и конверсии. Причину изменений нужно проверить отдельно.','Розрахунок показує внесок трафіку та конверсії. Причину змін потрібно перевірити окремо.'));
   }
   form(t('Click scenario · fixed impressions','Сценарий кликов при тех же показах','Сценарій кліків за тих самих показів'),
    [t('Impressions','Показы','Покази'),'CTR %',t('Target CTR %','Целевой CTR %','Цільовий CTR %')],(...v)=>{

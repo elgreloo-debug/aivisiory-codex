@@ -41,3 +41,17 @@ assert.equal((d.head.match(/<\/script>/g)||[]).length,1);
 assert(d.body.includes('&lt;/script&gt;'));
 assert(draft({heading:'A&B',summary:'"quoted" text'},url).head.includes('&quot;quoted&quot;'));
 console.log('PASS schema entities, phrase order, escaped head and body drafts');
+const {observed}=require('../public/assets/js/client-insights.js');
+const make=(service,rows)=>({service,state:'done',saved:{result:{service,url,scope:'SELECTED_SUPPLIED_PAGE',project_id:7,
+ metrics:{clicks:2,impressions:100},detail:{period:{start:'2026-01-01',end:'2026-01-02'},rows}}}});
+const a={url,date:'2026-01-01',channel:'organic_search',sessions:100,converted_sessions:10};
+const b={...a,date:'2026-01-02',sessions:80,converted_sessions:4};
+const scope={url,project:7};
+const calc=observed([make('gsc',[a]),make('ga4',[b,a])],scope);
+assert.equal(calc.gsc.ctr,2);
+assert.deepEqual(calc.ga4.change,{total:-6,traffic:-2,rate:-4});
+for(const rows of [[a],[a,a],[a,{...b,channel:'direct'}],[a,{...b,url:url+'?other'}]]){
+ assert.deepEqual(observed([make('ga4',rows)],scope),{});
+}
+assert.deepEqual(observed([make('gsc',[a])],{url,project:2}),{});
+console.log('PASS project and URL isolation, GSC CTR, complete equal GA4 windows, duplicates and missing days');

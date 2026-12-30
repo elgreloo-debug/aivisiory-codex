@@ -80,6 +80,42 @@
   const traffic=(now-visits)*orders/visits;
   return {traffic,rate:sales-orders-traffic,total:sales-orders};
  }
+ // Only accepted, page-bound rows. Do not equate GSC clicks with GA4 sessions.
+ function observed(rows,scope){
+  const result={};
+  const get=id=>{
+   const r=rows.find(row=>row.service===id&&row.state==='done')?.saved?.result;
+   if(!r||r.service!==id||r.project_id!==scope.project||r.url!==scope.url||
+      r.scope!=='SELECTED_SUPPLIED_PAGE'||r.detail?.data_quality?.recommendations_suppressed)return null;
+   const data=r.detail?.rows;
+   return Array.isArray(data)&&data.length&&data.every(x=>x.url===scope.url)?r:null;
+  };
+  const valid=n=>Number.isSafeInteger(n)&&n>=0;
+  const search=get('gsc');
+  if(search){
+   const {impressions,clicks}=search.metrics;
+   if(valid(clicks)&&valid(impressions)&&impressions&&clicks<=impressions)
+    result.gsc={impressions,clicks,ctr:100*clicks/impressions,period:search.detail.period};
+  }
+  const ga=get('ga4');
+  if(!ga)return result;
+  const period=ga.detail.period;
+  const start=Date.parse(period?.start),end=Date.parse(period?.end);
+  const count=(end-start)/86400000+1;
+  if(!valid(count)||!count||count%2||count>ga.detail.rows.length)return result;
+  const days=new Set(),totals=[0,0,0,0];
+  for(const r of ga.detail.rows){
+   if(r.channel!=='organic_search')continue;
+   const i=(Date.parse(r.date)-start)/86400000;
+   if(!valid(i)||i>=count||days.has(i)||!valid(r.sessions)||!valid(r.converted_sessions)||r.converted_sessions>r.sessions)return result;
+   days.add(i);
+   const offset=i<count/2?0:2;
+   totals[offset]+=r.sessions;totals[offset+1]+=r.converted_sessions;
+  }
+  if(days.size===count&&totals[0]>0&&totals[2]>0&&totals.every(valid))
+   result.ga4={period,days:count/2,totals,change:trend(...totals)};
+  return result;
+ }
  function topics(content,competitors,selected){
   const own=new Set(words(content)),counts=new Map(),seen=new Set();
   if(!Array.isArray(competitors)||competitors.length>10)throw Error('INPUT');
@@ -144,6 +180,6 @@
   }
   return out;
  }
- const api={entities,entityGaps,citation,compareTitles,extract,draft,scenario,trend,topics,intent};
+ const api={observed,entities,entityGaps,citation,compareTitles,extract,draft,scenario,trend,topics,intent};
  if(typeof module!=='undefined')module.exports=api;else root.AIVClientInsights=api;
 })(globalThis);
