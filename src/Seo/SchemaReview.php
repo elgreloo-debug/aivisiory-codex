@@ -2,6 +2,8 @@
 declare(strict_types=1);
 namespace AIVisiory\Seo;
 use AIVisiory\Audit\SchemaAudit;
+use AIVisiory\Crawl\UrlReference;
+require_once __DIR__.'/../Crawl/UrlReference.php';
 require_once __DIR__.'/StoreJourney.php';
 
 require_once __DIR__.'/StoreReferences.php';
@@ -147,6 +149,16 @@ final class SchemaReview {
  private static function available(mixed $s):bool {
   return is_string($s)&&preg_match('~^(?:https?://schema\.org/)?(?:InStock|OutOfStock|PreOrder|BackOrder|Discontinued|InStoreOnly|LimitedAvailability|OnlineOnly|PreSale|SoldOut|Reserved|MadeToOrder)$~D',$s);
  }
+ // Match the rendered destination, including query and fragment. Never fetch it.
+ private static function destination(string $raw,?string $base=null):?string {
+  $ref=trim($raw);
+  if($ref==='')return null;
+  try{
+   $target=$base===null?UrlReference::absolute($ref):UrlReference::resolve($base,$ref);
+   $hash=strpos($ref,'#');
+   return $target.($hash===false?'':substr($ref,$hash));
+  }catch(\InvalidArgumentException){return null;}
+ }
  private static function store(\DOMXPath $xp,array $groups,string $body,array $r,callable $emit,string $url):void {
   $products=$groups['Product']??[];
   $n=count($products);
@@ -154,8 +166,19 @@ final class SchemaReview {
   $h1=self::text($xp->evaluate('string(//h1)'));
   $unique=$xp->evaluate('count(//title)=1 and count(//h1)=1');
   $images=[];$links=[];
-  foreach($xp->query('//img[@src and @alt]') as $img)if(self::text($img->getAttribute('alt'))!=='')$images[$img->getAttribute('src')]=true;
-  foreach($xp->query('//a[@href]') as $a)if(self::text($a->textContent)!=='')$links[$a->getAttribute('href')]=true;
+  $baseTag=$xp->query('//base[@href]')->item(0);
+  $baseRef=$baseTag?trim($baseTag->getAttribute('href')):'';
+  $base=$baseRef===''?$url:self::destination($baseRef,$url);
+  foreach($xp->query('//img[@src and @alt]') as $img){
+   if(self::text($img->getAttribute('alt'))==='')continue;
+   $src=self::destination($img->getAttribute('src'),$base);
+   if($src!==null)$images[$src]=true;
+  }
+  foreach($xp->query('//a[@href]') as $a){
+   if(self::text($a->textContent)==='')continue;
+   $href=self::destination($a->getAttribute('href'),$base);
+   if($href!==null)$links[$href]=true;
+  }
   $match=fn($s)=>self::text($s)!==''&&str_contains($body,self::text($s));
   $bad=array_fill(1,22,0);$offers=[];$skus=[];
   // Cap repeated text searches independently of the overall HTML size limit.
@@ -172,7 +195,7 @@ final class SchemaReview {
     (self::text($a['value']??null)!==''||is_numeric($a['value']??null))))$bad[3]++;
    if(!self::every($p['image']??null,static function($i)use($images){
     $src=is_array($i)?($i['contentUrl']??$i['url']??null):$i;
-    return self::url($src)&&isset($images[$src]);
+    return self::url($src)&&isset($images[self::destination($src)]);
    }))$bad[6]++;
    if(!self::every($p['review']??null,fn($a)=>self::field('author',$a['author']??null)&&self::text($a['reviewBody']??null)!==''))$bad[7]++;
    if(!self::every($p['isAccessoryOrSparePartFor']??null,fn($a)=>self::text($a['sku']??null)!==''&&$a['sku']!==$sku))$bad[19]++;
@@ -203,7 +226,7 @@ final class SchemaReview {
   $categories=$groups['ItemList']??[];
   $items=$categories[0]['itemListElement']??[];
   $ok=$unique&&isset($r['category'])&&str_contains($title,self::text($r['category']))&&str_contains($h1,self::text($r['category']))
-   &&self::every($items,fn($i)=>self::url($i['item']??null)&&isset($links[$i['item']]));
+   &&self::every($items,fn($i)=>self::url($i['item']??null)&&isset($links[self::destination($i['item'])]));
   $emit('M08',isset($r['category'])&&count($categories)===1?(int)!$ok:null,count($categories));
   $canon=$xp->query('//head/link[translate(normalize-space(@rel),"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="canonical"]');
   $emit('M09',isset($r['facet_canonical'])?(int)!($canon->length===1&&$canon->item(0)->getAttribute('href')===$r['facet_canonical']):null,$canon->length);
@@ -237,7 +260,7 @@ final class SchemaReview {
   $known=$orgBound&&$orgs&&(!$seller||count($orgs)===1);
   $emit('M17',$known?$bad[17]+($seller['seller_conflicts']??0):null,count($orgs),$seller);
   foreach(['catalog'=>'M20','checkout'=>'M21'] as $key=>$id)
-   $emit($id,isset($r[$key])?(int)!isset($links[$r[$key]]):null,count($links),StoreJourney::compare($key,$r,$skus));
+   $emit($id,isset($r[$key])?(int)!isset($links[self::destination($r[$key])]):null,count($links),StoreJourney::compare($key,$r,$skus));
   $flow=$r['funnel']??null;$losses=[];
   if($flow)for($i=1;$i<4;$i++){
    if($flow[$i]>$flow[$i-1])$bad[22]++;

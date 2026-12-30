@@ -140,4 +140,40 @@ compareRows($snapshots,[
  'B20'=>['equal_hash_groups',[],$dupes,O,R],
  'E10'=>['link_distribution.@incoming',1,0],
 ]);
+require_once __DIR__.'/../src/Seo/UrlInventoryEvidence.php';
+$inventory=[];
+foreach([$target.'/',$target] as $second){
+ $input=['root'=>$root,'observed_at'=>$time,'inventory_complete'=>true,
+  'records'=>[['url'=>$target],['url'=>$second]]];
+ $inventory[]=AIVisiory\Seo\UrlInventoryEvidence::analyze($input)['url_inventory_factor_observations'];
+}
+compareRows($inventory,['A14'=>['duplicate_url_groups',0,1,O,R]]);
+// Same scope and equally spaced snapshots. Different sources, identical totals.
+$links=[];
+foreach([false,true] as $changed){
+ $sample=$inputs['backlinks']+['scope'=>'whole','complete'=>true];
+ $previous=$sample;
+ $previous['observed_at']='2026-10-25T10:00:00Z';
+ if($changed)$previous['rows'][0]['source_url']='https://news.example/before';
+ $baseline=$previous;
+ $baseline['observed_at']='2026-10-24T10:00:00Z';
+ $sample['link_history']=['scope'=>'whole','complete'=>true,'previous'=>$previous,'baseline'=>$baseline];
+ $sample['publications']=['brand'=>'Example','competitor_url'=>'https://rival.example/','pages'=>[
+  ['source_url'=>$sample['rows'][0]['source_url'],'excerpt'=>'Example shop','editorial'=>!$changed,
+   'author'=>'Editor','competitor_link'=>$changed],
+  ['source_url'=>'https://news.example/story','excerpt'=>$changed?'Example store':'Other store',
+   'target_link'=>false,'editorial'=>false,'competitor_link'=>false],
+ ]];
+ $links[]=$sample;
+}
+compareImports('backlinks',$links[0],$links[1],[
+ 'F06'=>['lost_links',0,1],
+ 'F07'=>['added_links',0,1],
+ 'F08'=>['added_delta',0,1],
+ 'F10'=>['brand_pages',1,2],
+ 'F11'=>['editorial_mentions',1,0],
+ 'F12'=>['competitor_links',0,1],
+ 'F13'=>['unlinked_mentions',0,1,O,R],
+ 'F14'=>['attributed_hosts',1,null,O,N],
+]);
 echo 'PASS '.count($ids).' imported pairs '.implode(',',array_keys($ids))."\n";

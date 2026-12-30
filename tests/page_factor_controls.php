@@ -122,4 +122,35 @@ foreach(['<meta property="article:modified_time" content="'.str_repeat('x',65).'
  $f=pairReport(str_replace('</head>',$large.'</head>',$a),$url);
  if($f['D18']['status']!==N||$f['B01']['status']!==O)throw new RuntimeException('Date evidence limit isolation');
 }
+$schemaTypes=['Organization','LocalBusiness','Product','Offer','AggregateRating','BreadcrumbList','Article','BlogPosting','VideoObject','Recipe','Event','JobPosting','SoftwareApplication','FAQPage','Book'];
+function schemaPage(array $list):array{
+ $data=['@context'=>'https://schema.org','@graph'=>$list];
+ return PageReportPipeline::analyze('<html><head><script type="application/ld+json">'.json_encode($data,JSON_THROW_ON_ERROR).'</script></head><body><h1>Brake disc</h1></body></html>','https://example.org/catalog/disc')['canonical_factor_report']['factors'];
+}
+$product=['@type'=>'Product','name'=>'Brake disc','description'=>'Steel disc','image'=>'https://example.org/disc.jpg','additionalProperty'=>'Steel','isAccessoryOrSparePartFor'=>'Example car','isVariantOf'=>'Disc group','review'=>'Good','offers'=>['@id'=>'#offer']];
+$offer=['@type'=>'Offer','@id'=>'#offer','price'=>15,'priceCurrency'=>'USD','availability'=>'https://schema.org/InStock','hasMerchantReturnPolicy'=>'https://example.org/returns'];
+$full=schemaPage(array_map(static fn($t)=>match($t){'Product'=>$product,'Offer'=>$offer,default=>['@type'=>$t]},$schemaTypes));
+$minimal=schemaPage([['@type'=>'Product'],['@type'=>'Offer']]);
+// A declaration is not evidence of eligibility for a rich search result.
+$none=schemaPage([]);
+$typeCases=[];
+foreach(array_slice($schemaTypes,0,14) as $i=>$type)
+ $typeCases[sprintf('L%02d',$i+1)]=['declared_schema_types',[$type],[],O,N];
+$typeCases['L15']=['other_declared_types',['Book'],[],O,N];
+controls($full,$none,$typeCases);
+controls($full,$minimal,[
+ 'M01'=>['product_name_declarations',1,0,O,R],
+ 'M02'=>['product_description_declarations',1,0,O,R],
+ 'M03'=>['product_specification_property_declarations',1,0,O,N],
+ 'M04'=>['availability_declarations',1,0,O,R],
+ 'M05'=>['price_declarations',1,0,O,R],
+ 'M06'=>['product_image_property_declarations',1,0,O,R],
+ 'M07'=>['review_or_rating_declarations',2,0,O,N],
+ 'M10'=>['product_variant_property_declarations',1,0,O,N],
+ 'M16'=>['return_or_warranty_property_declarations',1,0,O,N],
+ 'M18'=>['availability_declarations',1,0,O,R],
+ 'M19'=>['compatibility_property_declarations',1,0,O,N],
+ 'M20'=>['breadcrumb_markup_candidates',1,0,O,N],
+ 'M21'=>['offers_property_declarations',1,0,O,O],
+]);
 echo 'PASS '.count($seen).' factor pairs '.implode(',',array_keys($seen))."\n";
