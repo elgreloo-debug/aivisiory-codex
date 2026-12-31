@@ -528,6 +528,28 @@
   select.onchange=display;
   if(url||location.hash==='#traffic'){select.selectedIndex=1;display();}
  }
+ function periodQuery(ga,key,page,startDate,endDate){
+  const date=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().startsWith(s);
+  if(!date(startDate)||!date(endDate)||startDate>endDate||!page) throw Error();
+  const [path,body]=query(ga,key,28,page);
+  if(!ga){
+   const {type,dimensionFilterGroups}=body;
+   return [path,{startDate,endDate,type,dimensionFilterGroups}];
+  }
+  const u=new URL(page);
+  return [path,{dateRanges:[{startDate,endDate}],metrics:[0,3,8,9].map(i=>({name:gaNames[i]})),
+   dimensionFilter:{andGroup:{expressions:[exact('hostName',u.hostname),
+    exact('landingPagePlusQueryString',u.pathname+u.search),exact('sessionDefaultChannelGroup','Organic Search')]}}}];
+ }
+ function periodValues(ga,data,body){
+  const {rows,signals}=readReport(data,ga);
+  reportShape(data,ga,body);
+  if(!rows.length)return {signals};
+  if(ga&&(!data.metricHeaders||data.rowCount>1))throw Error();
+  const values=pageMetrics(ga,rows[0],true);
+  if(!values)throw Error();
+  return {signals,values};
+ }
  function query(ga,key,days,selected=url) {
   if(selected&&!validPage(selected)) throw Error(mismatch);
   if(ga) {
@@ -1004,13 +1026,14 @@
   }));
   for(const s of states) if(s.more) button(footer,tr('Load more ','Загрузить ещё ','Завантажити ще ')+s.label,s.more);
  }
- function pageMetrics(ga,row) {
+ function pageMetrics(ga,row,organic=false) {
   if(ga){
-   if(!Array.isArray(row.metricValues)||![2,10].includes(row.metricValues.length)) return null;
+   if(!Array.isArray(row.metricValues)||!(organic?[4]:[2,10]).includes(row.metricValues.length)) return null;
    const vals=row.metricValues.map(m=>m?.value);
    if(vals.some(v=>typeof v!=='string'||!/^-?\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(v)||!Number.isFinite(Number(v)))) return null;
    // Only revenue may be negative. Duration and attributed key events may be fractional.
-   if(vals.some((v,i)=>i!==9&&(Number(v)<0||(![6,8].includes(i)&&!Number.isSafeInteger(Number(v)))))) return null;
+   const indexes=organic?[0,3,8,9]:vals.map((_,i)=>i);
+   if(vals.some((v,j)=>{const i=indexes[j];return i!==9&&(Number(v)<0||(![6,8].includes(i)&&!Number.isSafeInteger(Number(v))));})) return null;
    return vals;
   }
   const {clicks,impressions,ctr,position}=row;
@@ -1527,6 +1550,52 @@
     }
    }
   }
+  function periodPanel(version,page,property){
+   const panel=add(output,'details','','v-guide');
+   add(panel,'summary',ga?tr('Organic Search · exact landing page','Органический поиск · точная страница входа','Органічний пошук · точна сторінка входу'):
+    tr('Web search · exact URL','Веб-поиск · точный URL','Вебпошук · точна URL-адреса'));
+   add(panel,'p',page+' · '+property);
+   const line=add(panel,'div','','line');
+   const dates=[tr('From','С','З'),tr('Through','По','До')].map(label=>{
+    const input=add(add(line,'label',label+' '),'input');
+    input.type='date';input.required=true;
+    return input;
+   });
+   const note=add(panel,'p');note.setAttribute('role','status');
+   const result=add(panel,'div');
+   let serial=0;
+   const valid=()=>version===sequence&&token&&key===property&&page===url&&!chooser.disabled&&panel.isConnected;
+   const run=button(line,tr('Get report','Получить отчёт','Отримати звіт'),async()=>{
+    if(!valid()||run.disabled)return;
+    const [start,end]=dates.map(d=>d.value);
+    const requestId=++serial,current=()=>valid()&&serial===requestId;
+    result.replaceChildren();
+    if(!start||!end||start>end){note.textContent=tr('Check dates','Проверьте даты','Перевірте дати');return;}
+    run.disabled=true;note.textContent=loading;
+    try{
+     const [path,body]=periodQuery(ga,property,page,start,end);
+     await check(targetId);
+     if(!current())return;
+     const data=await send(path,body);
+     if(!current())return;
+     await check(targetId);
+     if(!current())return;
+     const {signals,values}=periodValues(ga,data,body);
+     const zone=ga?data.metadata?.timeZone:'PT';
+     note.textContent=start+' — '+end+(zone?' · '+zone:'');
+     showQuality(result,signals);
+     if(!values){add(result,'p',tr('No data.','Нет данных.','Немає даних.'));return;}
+     const labels=ga?[0,3,8,9].map(i=>gaLabels[i]):gscLabels;
+     if(ga&&data.metadata?.currencyCode)labels[3]+=' · '+data.metadata.currencyCode;
+     const dl=add(result,'dl');
+     labels.forEach((label,i)=>{
+      const box=add(dl,'div');add(box,'dt',label);add(box,'dd',metricFormat.format(values[i]));
+     });
+    }catch(e){if(current()){result.replaceChildren();note.textContent=failure(e);}}
+    finally{if(current())run.disabled=false;}
+   });
+   for(const input of dates)input.oninput=()=>{serial++;run.disabled=false;note.textContent='';result.replaceChildren();};
+  }
   async function refresh(reloadPages=false) {
    const version=++sequence;
    output.replaceChildren();
@@ -1537,6 +1606,7 @@
    try {
     const requestedAt=new Date();
     const [path,body]=query(ga,key,days);
+    if(url)periodPanel(version,url,key);
     if(!ga) {
      const ai=add(output,'section','','v-guide');
      add(ai,'h3',tr('Google Search generative AI','Генеративный ИИ в Поиске Google','Генеративний ШІ в Пошуку Google'));
@@ -1750,6 +1820,7 @@
     'nextPageToken,accounts(name,accountName,homePageUri)';
    const query=new URLSearchParams({pageSize:'250',fields});
    const seen=new Set(),rows=[];
+   let scanned=0;
    for(let i=0;i<40;i++) {
     if(version!==v||!token)return;
     const data=await request('https://merchantapi.googleapis.com/'+path+'?'+query,{
@@ -1757,8 +1828,11 @@
      signal:AbortSignal.any([controller.signal,AbortSignal.timeout(25000)]),headers:{Authorization:'Bearer '+token}});
     if(version!==v)return;
     if(!data||typeof data!=='object'||Array.isArray(data))throw Error();
-    const list=data[products?'products':'accounts']??[];
+    const field=products?'products':'accounts';
+    if('error' in data)throw Error();
+    const list=Object.hasOwn(data,field)?data[field]:[];
     if(!Array.isArray(list)||list.length>250)throw Error();
+    scanned+=list.length;
     for(const row of list) {
      if(products) {
       if(!row?.name?.startsWith(account+'/products/'))throw Error(mismatch);
@@ -1772,7 +1846,7 @@
      }
     }
     const next=data.nextPageToken;
-    if(!next)return rows;
+    if(next===undefined||next==='')return {rows,scanned};
     if(typeof next!=='string'||seen.has(next))throw Error();
     seen.add(next);query.set('pageToken',next);
    }
@@ -1792,9 +1866,9 @@
       try{
        if(cfg.project)await check(targetId);
        if(v!==version)return;
-       const rows=await collect('',v);
+       const catalog=await collect('',v);
        if(v!==version)return;
-       for(const row of rows){
+       for(const row of catalog.rows){
         if(shops.has(row.key))continue;
         shops.set(row.key,row);
         select.add(new Option([row.title,row.host,row.key].filter(Boolean).join(' · '),row.key));
@@ -1833,17 +1907,23 @@
    try {
     await check(targetId);
     if(version!==v)return;
-    const rows=await collect(selected,v);
+    const catalog=await collect(selected,v);
     if(version!==v)return;
     await check(targetId);
     if(version!==v)return;
-    display(rows);
+    display(catalog);
    }catch(e){if(version===v){output.replaceChildren();fail(e,v);}}
   }
-  function display(rows) {
+  function display({rows,scanned}) {
+   if(!rows.length){
+    const reason=scanned?tr('No active products match this selection.','Нет активных товаров для выбранного адреса.','Немає активних товарів для вибраної адреси.'):
+     tr('Google returned an empty catalog.','Google вернул пустой каталог.','Google повернув порожній каталог.');
+    status.textContent=(url||cfg.host)+' · '+tr('Products','Товары','Товари')+' — 0 · '+reason;
+    return;
+   }
    const problems=rows.filter(p=>p.productStatus?.itemLevelIssues?.length).length;
    status.textContent=(url||cfg.host)+' · '+tr('Products','Товары','Товари')+' — '+rows.length+' · '+tr('With issues','С замечаниями','Із зауваженнями')+' — '+problems;
-   if(!rows.length)return;
+
    const captured=new Date().toISOString().slice(0,19)+'Z';
    add(output,'p',url?tr('M11 exports a single offer for a price comparison with page markup. Verify that the offer ID is the page SKU.',
     'M11 выгружает одно предложение для сравнения цены с разметкой страницы. Сверьте ID предложения с артикулом на сайте.',
