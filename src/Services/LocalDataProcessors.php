@@ -156,7 +156,7 @@ final class LocalDataProcessors {
   } else {
    $baseline=$input['baseline']??null;$gsc=$input['gsc']??null;$ga4=$input['ga4']??null;
    if(!is_array($baseline)||!is_array($gsc)||!is_array($ga4)||!is_array($baseline['gsc']??null)||!is_array($baseline['ga4']??null))throw new \InvalidArgumentException('INVALID_IMPACT_DATA');
-   if(array_key_exists('baseline_period',$input)||array_key_exists('current_period',$input)){
+   if(array_key_exists('change_date',$input)||array_key_exists('baseline_period',$input)||array_key_exists('current_period',$input)){
     if(!is_array($input['baseline_period']??null)||!is_array($input['current_period']??null))throw new \InvalidArgumentException('COMPARISON_PERIODS_REQUIRED');
     $beforePeriod=\AIVisiory\ServiceWorkbench\Input::period($input['baseline_period']);$afterPeriod=\AIVisiory\ServiceWorkbench\Input::period($input['current_period']);
     if($beforePeriod['end']>=$afterPeriod['start'])throw new \InvalidArgumentException('OVERLAPPING_COMPARISON_PERIODS');
@@ -171,6 +171,17 @@ final class LocalDataProcessors {
    }
    foreach(['before','after'] as $side)if($delta['gsc']['clicks'][$side]>$delta['gsc']['impressions'][$side])throw new \InvalidArgumentException('INCONSISTENT_METRICS');
    $result['result']=['metrics'=>$delta,'attribution'=>'NOT_ESTABLISHED'];
+   if(isset($beforePeriod)){
+    $result['result']+=['baseline_period'=>$beforePeriod,'current_period'=>$afterPeriod];
+    if(array_key_exists('change_date',$input)){
+     $date=\AIVisiory\ServiceWorkbench\Input::date($input['change_date']);
+     $day=static fn(string $iso):int=>(int)(strtotime($iso.' UTC')/86400);
+     $width=$day($date)-$day($beforePeriod['start']);
+     if($day($beforePeriod['end'])!==$day($date)-1||$day($afterPeriod['start'])!==$day($date)+1||
+        $day($afterPeriod['end'])-$day($date)!==$width)throw new \InvalidArgumentException('INVALID_CHANGE_WINDOWS');
+     $result['result']+=['change_date'=>$date,'days_per_period'=>$width];
+    }
+   }
   }
   $result['method_version']=self::VERSION;$result['result']['method_version']=self::VERSION;
   return $result;

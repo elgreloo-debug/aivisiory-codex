@@ -18,6 +18,14 @@ function rejectScope(Closure $call):void{
 $url='https://large.example/clients/start/?lang=uk';
 require_once 'src/ServiceWorkbench/Executor.php';
 $runTab=static fn($service,$data)=>\AIVisiory\ServiceWorkbench\Executor::run($service,$data,1,'en',['url'=>$url]);
+$sample=['gsc'=>['clicks'=>1,'impressions'=>5],'ga4'=>['sessions'=>1,'conversions'=>0]];
+$impact=$sample+['baseline'=>$sample,'change_date'=>'2026-02-01','baseline_period'=>['start'=>'2026-01-30','end'=>'2026-01-31'],'current_period'=>['start'=>'2026-02-02','end'=>'2026-02-03']];
+$comparison=$runTab('post_fix_impact',$impact);
+scopeCheck($comparison['status']==='PARTIAL'&&str_contains(json_encode($comparison),'"days_per_period":2'));
+foreach(['2026-01-31','2026-02-02','2026-02-30'] as $bad)
+ rejectScope(fn()=>$runTab('post_fix_impact',array_replace($impact,['change_date'=>$bad])));
+$impact['current_period']['end']='2026-02-04';
+rejectScope(fn()=>$runTab('post_fix_impact',$impact));
 $day=['url'=>$url,'date'=>'2026-01-01','clicks'=>2,'impressions'=>10,'position'=>4];
 $export=['gsc_export'=>'date','start'=>'2026-01-01','end'=>'2026-01-02','factor_context'=>[],
  'rows'=>[$day,['date'=>'2026-01-02','clicks'=>0,'impressions'=>30,'position'=>8]+$day]];

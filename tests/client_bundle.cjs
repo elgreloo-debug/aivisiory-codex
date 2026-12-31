@@ -42,6 +42,14 @@ console.log('PASS verified cents only, incomplete or invalid tariff withheld');
  const get=id=>data.rows.find(r=>r.service===id).data;
  assert.equal(get('post_fix_impact').baseline.gsc.clicks,3);
  assert.equal(get('post_fix_impact').ga4.sessions,12);
+ const extend=x=>({...x,end:'2026-12-04',rows:x.rows.concat({...x.rows[2],date:'2026-12-04'})});
+ for(const i of [1,2]){
+  const impact=make({gsc:extend(gsc),ga4:extend(ga4)},{...enable,fix_date:dates[i]}).rows.find(r=>r.service==='post_fix_impact').data;
+  assert.equal(impact.change_date,dates[i]);
+  assert.equal(impact.baseline.ga4.sessions,9+i);
+  assert.equal(impact.ga4.sessions,12);
+  assert.equal(impact.current_period.start,impact.current_period.end);
+ }
  assert.equal(get('conversion_opportunities').ga4.sessions,33);
  assert.equal(get('decline_detection').history[2].value,1);
  assert.equal(make({gsc,ga4}).derived.length,0);

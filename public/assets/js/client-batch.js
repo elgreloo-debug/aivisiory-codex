@@ -65,9 +65,10 @@
     if(pack.fix_date!==undefined){
      date(pack.fix_date);
      const i=dates.indexOf(pack.fix_date);
-     guard(i>0&&i*2===days-1);
-     put('post_fix_impact',{baseline:totals(dates.slice(0,i)),...totals(dates.slice(i+1)),
-      baseline_period:{start,end:dates[i-1]},current_period:{start:dates[i+1],end}});
+     const width=Math.min(i,days-i-1);
+     guard(width>0);
+     put('post_fix_impact',{change_date:dates[i],baseline:totals(dates.slice(i-width,i)),...totals(dates.slice(i+1,i+1+width)),
+      baseline_period:{start:dates[i-width],end:dates[i-1]},current_period:{start:dates[i+1],end:dates[i+width]}});
     }
    }
   }
