@@ -78,6 +78,11 @@ $draft=json_decode(sheet('--usage-draft',json_encode([$usage,
  ['receipt_id'=>'request-2','kind'=>'REPORTED_TASK','micro_usd'=>1]+$usage,
  ['run_id'=>'run-2','receipt_id'=>'request-3','micro_usd'=>2800]+$usage])),true,64,JSON_THROW_ON_ERROR);
 $price=$draft['services']['page_seo'];
+if($draft['receipt_count']!==3||$draft['services_with_receipts']!==1||
+ $draft['reported_task_micro_usd']!==1||$draft['estimated_token_micro_usd']!==5800||
+ $draft['included_micro_usd']!==5801||$price['estimated_token_micro_usd']!==5800||
+ $draft['services']['reports']['reported_task_micro_usd']!==null)
+ throw new RuntimeException('Reported and estimated usage must stay separate');
 if(count($draft['services'])!==35||$draft['billable']!==false||$price['max_observed_micro_usd']!==3001||
  $price['runs']!==2||$price['minimum_price_cents']!==2||$draft['services']['reports']['minimum_price_cents']!==null)
  throw new RuntimeException('Unsafe usage draft');

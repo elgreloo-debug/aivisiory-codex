@@ -21,6 +21,11 @@
       "row_micro_usd": 120,
       "source": "https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api"
     },
+    "backlinks/backlinks/live": {
+      "task_micro_usd": 24000,
+      "row_micro_usd": 36,
+      "source": "https://dataforseo.com/pricing/backlinks/backlinks"
+    },
     "backlinks/summary/live": {
       "task_micro_usd": 24000,
       "row_micro_usd": 36,

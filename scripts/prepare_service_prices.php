@@ -43,7 +43,8 @@ if($mode==='--usage-draft'){
  try{$records=json_decode($raw,true,8,JSON_THROW_ON_ERROR);}
  catch(JsonException){rejectSheet('INVALID_USAGE_LIST');}
  if(!is_array($records)||!array_is_list($records)||!$records)rejectSheet('INVALID_USAGE_LIST');
- $seen=$runs=[];
+ $seen=$runs=$byService=[];
+ $totals=['REPORTED_TASK'=>0,'TOKEN_ESTIMATE'=>0];
  foreach($records as $record){
   if(!is_array($record)||array_diff(array_keys($record),['service_id','run_id','receipt_id','kind','micro_usd','reference_date','billable']))
    rejectSheet('INVALID_USAGE_ROW');
@@ -60,6 +61,11 @@ if($mode==='--usage-draft'){
   $receipt=$record['receipt_id'];$run=$record['run_id'];
   if(isset($seen[$receipt]))rejectSheet('DUPLICATE_RECEIPT');
   $seen[$receipt]=true;
+  $kind=$record['kind'];
+  $totals[$kind]+=$cost;
+  if(array_sum($totals)>900000000000000)rejectSheet('COST_OVERFLOW');
+  $byService[$id]??=array_fill_keys(array_keys($totals),0);
+  $byService[$id][$kind]+=$cost;
   $sum=($runs[$id][$run]??0)+$cost;
   if($sum>900000000000000)rejectSheet('COST_OVERFLOW');
   $runs[$id][$run]=$sum;
@@ -68,10 +74,17 @@ if($mode==='--usage-draft'){
  foreach($ids as $id){
   $series=$runs[$id]??[];
   $max=$series?max($series):null;
-  $draft[$id]=['runs'=>count($series),'max_observed_micro_usd'=>$max,
+  $draft[$id]=['runs'=>count($series),
+    'reported_task_micro_usd'=>$byService[$id]['REPORTED_TASK']??null,
+    'estimated_token_micro_usd'=>$byService[$id]['TOKEN_ESTIMATE']??null,
+    'max_observed_micro_usd'=>$max,
     'minimum_price_cents'=>$max===null?null:TargetMarginPolicy::demoAtTarget($max,7000)['minimum_price_cents_for_target']];
  }
- echo json_encode(['billable'=>false,'approval_required'=>true,'services'=>$draft],JSON_THROW_ON_ERROR|JSON_PRETTY_PRINT)."\n";
+ echo json_encode(['billable'=>false,'approval_required'=>true,
+  'receipt_count'=>count($seen),'services_with_receipts'=>count($byService),
+  'reported_task_micro_usd'=>$totals['REPORTED_TASK'],
+  'estimated_token_micro_usd'=>$totals['TOKEN_ESTIMATE'],
+  'included_micro_usd'=>array_sum($totals),'services'=>$draft],JSON_THROW_ON_ERROR|JSON_PRETTY_PRINT)."\n";
  exit;
 }
 // The public spreadsheet controls only retail prices. All cost evidence stays private.

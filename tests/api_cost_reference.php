@@ -14,6 +14,11 @@ $api='serp/google/organic/live/advanced';
 $task=['cost'=>0.004,'status_code'=>20000,'path'=>explode('/','v3/'.$api)];
 $data=['cost'=>0.004,'status_code'=>20000,'tasks_error'=>0,'tasks'=>[$task]];
 checkReceipt('dataforseo',$api,$data,4000);
+$links='backlinks/backlinks/live';
+$emptyLinks=['cost'=>0.024,'tasks'=>[['cost'=>0.024,'path'=>explode('/','v3/'.$links),
+ 'result'=>[['total_count'=>0,'items_count'=>0,'items'=>null]]]+$task]]+$data;
+checkReceipt('dataforseo',$links,$emptyLinks,24000);
+checkReceipt('dataforseo','backlinks/summary/live',$emptyLinks,null,true);
 checkReceipt('dataforseo',$api,['cost'=>0.002]+$data,null,true);
 checkReceipt('dataforseo',$api,['tasks'=>[$task,$task]]+$data,null,true);
 checkReceipt('dataforseo',$api,['_fixture'=>true]+$data,null,true);
