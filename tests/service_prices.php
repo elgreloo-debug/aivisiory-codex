@@ -103,3 +103,15 @@ sheet('--usage-draft',json_encode([$usage,['purpose'=>'control']+$usage]),2);
 sheet('--usage-draft',json_encode([['purpose'=>null]+$usage]),2);
 sheet('--usage-draft',json_encode([['purpose'=>'unknown']+$usage]),2);
 echo "PASS control costs isolated from quote, run maxima and service coverage\n";
+
+$failure=['kind'=>'UNPRICED','micro_usd'=>null,'receipt_id'=>'failure-1']+$usage;
+$partial=json_decode(sheet('--usage-draft',json_encode([$failure,$usage])),true,64,JSON_THROW_ON_ERROR);
+$item=$partial['services']['page_seo'];
+if($partial['receipt_count']!==1||$partial['unpriced_count']!==1||$partial['included_micro_usd']!==3000||
+ $item['minimum_price_cents']!==null||$item['max_observed_micro_usd']!==null||$item['reported_task_micro_usd']!==null||
+ $item['evidence']!=='INCOMPLETE'||$partial['services']['reports']['evidence']!=='NO_DIRECT_RECEIPT'||
+ $price['evidence']!=='MIXED'||$split['services']['page_seo']['evidence']!=='ESTIMATE_ONLY')
+ throw new RuntimeException('Missing usage turned into a price');
+foreach([[$failure,$failure],[['purpose'=>'control']+$failure],[['micro_usd'=>0]+$failure]] as $invalid)
+ sheet('--usage-draft',json_encode($invalid),2);
+echo "PASS unknown costs suppress pricing after retries, missing provider amounts remain null\n";

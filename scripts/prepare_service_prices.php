@@ -43,7 +43,7 @@ if($mode==='--usage-draft'){
  try{$records=json_decode($raw,true,8,JSON_THROW_ON_ERROR);}
  catch(JsonException){rejectSheet('INVALID_USAGE_LIST');}
  if(!is_array($records)||!array_is_list($records)||!$records)rejectSheet('INVALID_USAGE_LIST');
- $seen=$runs=$byService=[];
+ $seen=$runs=$byService=$missing=[];
  $totals=['REPORTED_TASK'=>0,'TOKEN_ESTIMATE'=>0];
  $controls=$totals;$controlCount=0;
  foreach($records as $record){
@@ -54,9 +54,12 @@ if($mode==='--usage-draft'){
   $cost=$record['micro_usd']??null;
   foreach(['run_id','receipt_id'] as $key)
    if(!is_string($record[$key]??null)||!preg_match('/^[a-zA-Z0-9_.:-]{1,100}$/D',$record[$key]))rejectSheet('INVALID_USAGE_ID');
+  // A failed call with unknown usage must block the proposed price even after a successful retry.
+  $unknown=($record['kind']??null)==='UNPRICED';
   if(!in_array($id,$ids,true)||($record['billable']??null)!==false||
-     !in_array($record['kind']??null,['TOKEN_ESTIMATE','REPORTED_TASK'],true)||
-     !is_int($cost)||$cost<=0||$cost>900000000000000||
+     ($unknown?(!array_key_exists('micro_usd',$record)||$cost!==null||($record['purpose']??'service')!=='service'):
+      (!in_array($record['kind']??null,['TOKEN_ESTIMATE','REPORTED_TASK'],true)||
+       !is_int($cost)||$cost<=0||$cost>900000000000000))||
      !is_string($date)||!preg_match('/^(20\d\d)-(\d\d)-(\d\d)$/D',$date,$m)||
      !checkdate((int)$m[2],(int)$m[3],(int)$m[1])||$date>gmdate('Y-m-d'))rejectSheet('INVALID_USAGE_ROW');
   $receipt=$record['receipt_id'];$run=$record['run_id'];
@@ -72,10 +75,13 @@ if($mode==='--usage-draft'){
    if(array_sum($controls)+array_sum($totals)>900000000000000)rejectSheet('COST_OVERFLOW');
    continue;
   }
+  if($unknown){
+   $missing[$id]=($missing[$id]??0)+1;
+   continue;
+  }
   $totals[$kind]+=$cost;
   if(array_sum($controls)+array_sum($totals)>900000000000000)rejectSheet('COST_OVERFLOW');
-  $byService[$id]??=array_fill_keys(array_keys($totals),0);
-  $byService[$id][$kind]+=$cost;
+  $byService[$id][$kind]=($byService[$id][$kind]??0)+$cost;
   $sum=($runs[$id][$run]??0)+$cost;
   if($sum>900000000000000)rejectSheet('COST_OVERFLOW');
   $runs[$id][$run]=$sum;
@@ -83,15 +89,21 @@ if($mode==='--usage-draft'){
  $draft=[];
  foreach($ids as $id){
   $series=$runs[$id]??[];
-  $max=$series?max($series):null;
-  $draft[$id]=['runs'=>count($series),
+  $max=$series&&!isset($missing[$id])?max($series):null;
+  $evidence=isset($missing[$id])?'INCOMPLETE':match(true){
+   isset($byService[$id]['TOKEN_ESTIMATE'],$byService[$id]['REPORTED_TASK'])=>'MIXED',
+   isset($byService[$id]['TOKEN_ESTIMATE'])=>'ESTIMATE_ONLY',
+   isset($byService[$id]['REPORTED_TASK'])=>'REPORTED_ONLY',
+   default=>'NO_DIRECT_RECEIPT',
+  };
+  $draft[$id]=['runs'=>count($series),'evidence'=>$evidence,'unpriced_count'=>$missing[$id]??0,
     'reported_task_micro_usd'=>$byService[$id]['REPORTED_TASK']??null,
     'estimated_token_micro_usd'=>$byService[$id]['TOKEN_ESTIMATE']??null,
     'max_observed_micro_usd'=>$max,
     'minimum_price_cents'=>$max===null?null:TargetMarginPolicy::demoAtTarget($max,7000)['minimum_price_cents_for_target']];
  }
  echo json_encode(['billable'=>false,'approval_required'=>true,
-  'receipt_count'=>count($seen),'control_receipt_count'=>$controlCount,
+  'receipt_count'=>count($seen)-array_sum($missing),'unpriced_count'=>array_sum($missing),'control_receipt_count'=>$controlCount,
   'control_reported_micro_usd'=>$controls['REPORTED_TASK'],'control_estimated_micro_usd'=>$controls['TOKEN_ESTIMATE'],
   'services_with_receipts'=>count($byService),
   'reported_task_micro_usd'=>$totals['REPORTED_TASK'],
