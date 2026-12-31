@@ -59,6 +59,48 @@ function receiptCost(array $rates,string $provider,string $key,array $body):arra
 }
 try{
  $rates=json_decode(file_get_contents(__DIR__.'/../config/api_rate_reference.json'),true,32,JSON_THROW_ON_ERROR);
+ if($argc===2&&$argv[1]==='--scenario'){
+  // One page, one query, text only. This is an operator worksheet, not a dispatch plan.
+  require_once __DIR__.'/../src/Finance/TargetMarginPolicy.php';
+  $catalog=json_decode(file_get_contents(__DIR__.'/../config/services.json'),true,64,JSON_THROW_ON_ERROR);
+  $keys=array_column($catalog,'id');
+  if(count($catalog)!==35||count(array_unique($keys))!==35)throw new DomainException('INVALID_CATALOG');
+  $dfs=[
+   'keyword_recommendations'=>['dataforseo_labs/google/keyword_ideas/live',10],
+   'rank_tracking'=>['serp/google/organic/live/advanced',0],
+   'ai_mentions'=>['ai_optimization/llm_mentions/target_metrics/live',1],
+   'backlinks'=>['backlinks/summary/live',1],
+  ];
+  $ai=['content','keyword_recommendations','content_gaps','search_intent','ai_page_analysis','geo_readiness','action_plan'];
+  $model='openai/gpt-oss-20b';
+  [, $text]=receiptCost($rates,'groq',$model,['model'=>$model,'usage'=>['prompt_tokens'=>2000,'completion_tokens'=>500,'total_tokens'=>2500]]);
+  $reuse=['competitor_analysis'=>'rank_tracking','growth_opportunities'=>'rank_tracking','fix_verification'=>'history','page_seo'=>'local'];
+  $rows=[];$total=0;
+  foreach($catalog as $item){
+   $id=$item['id'];$cost=0;$items=[];
+   if(isset($dfs[$id])){
+    [$endpoint,$n]=$dfs[$id];$rate=$rates['dataforseo'][$endpoint];
+    $v=positiveUnits($rate['task_micro_usd'])+positiveUnits($rate['row_micro_usd'])*$n;
+    $items[]=['operation'=>$endpoint,'tasks'=>1,'rows'=>$n,'micro_usd'=>$v,'source'=>$rate['source']];
+    $cost+=$v;
+   }
+   if(in_array($id,$ai,true)){
+    $items[]=['operation'=>'Groq '.$model,'input'=>2000,'output'=>500,'micro_usd'=>$text,'source'=>$rates['groq'][$model]['source']];
+    $cost+=$text;
+   }
+   $inputs=array_values(array_intersect($item['sources'],['gsc','ga4','pagespeed']));
+   if(isset($reuse[$id]))$inputs[]=$reuse[$id];
+   $rows[$id]=['title'=>$item['title_ru'],'cost_micro_usd'=>$cost,'actual_micro_usd'=>null,
+     'minimum_api_only_cents'=>$cost?AIVisiory\Finance\TargetMarginPolicy::demoAtTarget($cost,7000)['minimum_price_cents_for_target']:null,
+     'calls'=>$items,'existing_inputs'=>$inputs,'approved'=>false];
+   $total+=$cost;
+  }
+  if(array_diff(array_merge(array_keys($dfs),$ai,array_keys($reuse)),$keys))throw new DomainException('INVALID_SCENARIO');
+  echo json_encode(['scope'=>'ONE_PAGE_ESTIMATE_ONLY','rates_as_of'=>$rates['as_of'],'currency'=>'USD','billable'=>false,
+   'assumptions'=>'Imported Google data. Reuse one SERP. No retries, optional features, infrastructure, monthly minimums or payment fees.',
+   'estimated_micro_usd'=>$total,'actual_micro_usd'=>null,'services'=>$rows],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT)."\n";
+  exit;
+ }
  if($argc===2&&$argv[1]==='--csv'){
   fputcsv(STDOUT,['Провайдер','Операция или модель','Статья расходов','USD за единицу','Дата тарифа','Источник'],',','"','');
   $labels=['task_micro_usd'=>'Задача','row_micro_usd'=>'Строка результата','additional_ten_micro_usd'=>'Ещё 10 результатов',

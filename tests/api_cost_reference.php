@@ -46,3 +46,14 @@ checkReceipt('google','merchant',[],null);
 $csv=shell_exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg(__DIR__.'/../scripts/api_cost_reference.php').' --csv');
 if(!$csv||substr_count($csv,'anthropic,claude-')!==15||!str_contains($csv,'groq,')||substr_count($csv,'openai,gpt-5.4')!==9)throw new RuntimeException('Invalid provider export');
 echo "PASS offline provider cost classification and rejection tests\n";
+$plan=json_decode(shell_exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg(__DIR__.'/../scripts/api_cost_reference.php').' --scenario'),true,32,JSON_THROW_ON_ERROR);
+$rows=$plan['services'];
+if(count($rows)!==35||$plan['estimated_micro_usd']!==145876||$plan['billable']!==false||
+ $rows['keyword_recommendations']['cost_micro_usd']!==13720||$rows['backlinks']['cost_micro_usd']!==24036||
+ $rows['ai_mentions']['minimum_api_only_cents']!==34||$rows['technical_seo']['minimum_api_only_cents']!==null||
+ $rows['competitor_analysis']['existing_inputs']!==['rank_tracking'])throw new RuntimeException('Scenario mismatch, review prices');
+foreach($rows as $row){
+ if($row['actual_micro_usd']!==null||$row['approved']!==false||array_sum(array_column($row['calls'],'micro_usd'))!==$row['cost_micro_usd'])
+  throw new RuntimeException('Unverified price or invalid allocation');
+}
+echo "PASS 35-service estimate, provider allocation, shared inputs and non-billable totals\n";
