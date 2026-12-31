@@ -30,6 +30,10 @@ checkReceipt('dataforseo',$api,['_fixture'=>true]+$data,null,true);
 $model='openai/gpt-oss-120b';
 $usage=['prompt_tokens'=>1000,'completion_tokens'=>1000,'total_tokens'=>2000,'prompt_tokens_details'=>['cached_tokens'=>500]];
 checkReceipt('groq',$model,compact('model','usage'),960);
+checkReceipt('groq',$model,['service_tier'=>'on_demand']+compact('model','usage'),960);
+foreach([['service_tier'=>'flex'],['service_tier'=>null],['executed_tools'=>[['type'=>'search']]],
+ ['usage_breakdown'=>[['model'=>'unknown']]],['usage'=>['completion_tokens_details'=>['audio_tokens'=>10]]+$usage]] as $extra)
+ checkReceipt('groq',$model,$extra+compact('model','usage'),null,true);
 foreach(['gpt-5.4-nano'=>1360,'gpt-5.4-mini'=>4913,'gpt-5.4'=>16375] as $key=>$estimate){
  checkReceipt('openai',$key,['model'=>$key,'usage'=>$usage],$estimate);
  checkReceipt('openai',$key,['model'=>$key,'usage'=>$usage,'service_tier'=>'priority'],null,true);
@@ -58,8 +62,9 @@ if(!$csv||substr_count($csv,'anthropic,claude-')!==15||!str_contains($csv,'groq,
 echo "PASS offline provider cost classification and rejection tests\n";
 $plan=json_decode(shell_exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg(__DIR__.'/../scripts/api_cost_reference.php').' --scenario'),true,32,JSON_THROW_ON_ERROR);
 $rows=$plan['services'];
-if(count($rows)!==35||$plan['estimated_micro_usd']!==145876||$plan['billable']!==false||
- $rows['keyword_recommendations']['cost_micro_usd']!==13720||$rows['backlinks']['cost_micro_usd']!==24036||
+if(count($rows)!==35||$plan['estimated_micro_usd']!==146200||$plan['billable']!==false||
+ $rows['keyword_recommendations']['cost_micro_usd']!==13720||$rows['backlinks']['cost_micro_usd']!==24360||
+ $rows['backlinks']['calls'][0]['operation']!==$links||
  $rows['ai_mentions']['minimum_api_only_cents']!==34||$rows['technical_seo']['minimum_api_only_cents']!==null||
  $rows['competitor_analysis']['existing_inputs']!==['rank_tracking'])throw new RuntimeException('Scenario mismatch, review prices');
 foreach($rows as $row){

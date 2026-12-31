@@ -28,6 +28,12 @@ function receiptCost(array $rates,string $provider,string $key,array $body):arra
      $cost!==($body['cost']??null))throw new DomainException('REVIEW_TASK');
   return ['REPORTED_TASK',(int)round($cost*1000000)];
  }
+ if($provider==='groq'&&(
+    (array_key_exists('service_tier',$body)&&$body['service_tier']!=='on_demand')||
+    !empty($body['usage_breakdown'])||!empty($body['executed_tools'])||
+    !empty($body['usage']['prompt_tokens_details']['audio_tokens'])||
+    !empty($body['usage']['completion_tokens_details']['audio_tokens'])
+ ))throw new DomainException('REVIEW_GROQ_USAGE');
  $models=[$key];
  if($provider==='anthropic'&&isset($rate['snapshot']))$models[]=$rate['snapshot'];
  if($provider==='openai'){
@@ -62,7 +68,7 @@ function receiptCost(array $rates,string $provider,string $key,array $body):arra
 try{
  $rates=json_decode(file_get_contents(__DIR__.'/../config/api_rate_reference.json'),true,32,JSON_THROW_ON_ERROR);
  if($argc===2&&$argv[1]==='--scenario'){
-  // One page, one query, text only. This is an operator worksheet, not a dispatch plan.
+  // One page, one query, text only. Budget ten link rows from the same endpoint as the client importer. This is an operator worksheet, not a dispatch plan.
   require_once __DIR__.'/../src/Finance/TargetMarginPolicy.php';
   $catalog=json_decode(file_get_contents(__DIR__.'/../config/services.json'),true,64,JSON_THROW_ON_ERROR);
   $keys=array_column($catalog,'id');
@@ -71,7 +77,7 @@ try{
    'keyword_recommendations'=>['dataforseo_labs/google/keyword_ideas/live',10],
    'rank_tracking'=>['serp/google/organic/live/advanced',0],
    'ai_mentions'=>['ai_optimization/llm_mentions/target_metrics/live',1],
-   'backlinks'=>['backlinks/summary/live',1],
+   'backlinks'=>['backlinks/backlinks/live',10],
   ];
   $ai=['content','keyword_recommendations','content_gaps','search_intent','ai_page_analysis','geo_readiness','action_plan'];
   $model='openai/gpt-oss-20b';
