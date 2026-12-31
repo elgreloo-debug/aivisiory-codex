@@ -178,15 +178,37 @@ try{
  foreach(['page_seo','technical_seo','metadata','content','geo_readiness','mobile','schema','images','internal_links','broken_links','indexability','robots_sitemap'] as $mode){
   $payload=['csrf'=>$token,'project_id'=>$p,'url_id'=>$url,'report_kind'=>'service','service'=>$mode,'request_key'=>bin2hex(random_bytes(16)),
     'lang'=>'ru','data'=>['html'=>'<html><body><h1>Tea</h1></body></html>']];
+  $firstId=null;
   foreach([201,200] as $expected){
    [$status,$body]=auditHttp('api/local-reports',$payload,true,false,true);
    $data=json_decode($body,true);$result=$data['saved']['result']??[];
+   $firstId??=$data['report_id']??null;
+   checkAudit(is_int($firstId)&&$firstId>0&&($data['saved']['id']??null)===$firstId
+    &&($data['report_id']??null)===$firstId&&($data['saved']['page_url']??null)===$target
+    &&(int)($data['saved']['url_id']??0)===$url,'Saved page identity '.$mode.' '.$expected);
+   if($mode==='page_seo'){$baseline=$data['saved'];$seoPayload=$payload;}
    checkAudit($status===$expected&&($result['url']??null)===$target&&$result['service']===$mode&&$result['project_id']===$p
     &&$result['status']==='PARTIAL'&&$result['billing_status']==='NOT_BILLABLE'&&$data['charged_cents']===0
     &&$data['replayed']===($expected===200),'HTML batch '.$mode.' '.$expected.' got '.$status);
   }
  }
  checkAudit((int)$db->query("SELECT COUNT(*) FROM service_runs WHERE project_id=$p")->fetchColumn()===12,'One report per mode');
+ // Verify the change by reading both stored reports after an independent rerun.
+ $seoPayload['request_key']=bin2hex(random_bytes(16));
+ $seoPayload['data']['html']='<html><head><title>Tea</title></head><body><h1>Tea</h1></body></html>';
+ checkAudit(auditHttp('api/local-reports',['csrf'=>'invalid']+$seoPayload,true,false,true)[0]===403,'Reject rerun without CSRF');
+ [$status,$body]=auditHttp('api/local-reports',$seoPayload,true,false,true);
+ $rerun=json_decode($body,true,128,JSON_THROW_ON_ERROR);
+ checkAudit($status===201&&$rerun['report_id']!==$baseline['id']&&$rerun['charged_cents']===0,'Separate free rerun');
+ foreach([[$baseline,'ISSUE'],[$rerun['saved'],'PASS']] as [$report,$expected]){
+  $query='api/local-reports?report_kind=service&report_id='.$report['id'].'&project_id=';
+  [$status,$body]=auditHttp($query.$p);
+  $record=json_decode($body,true,128,JSON_THROW_ON_ERROR);
+  $storedChecks=array_column($record['result']['checks']??[],null,'code');
+  checkAudit($status===200&&$record['page_url']===$target&&$record['result']===$report['result']
+   &&($storedChecks['MISSING_TITLE']['status']??null)===$expected,'Title history '.$expected);
+  checkAudit(auditHttp($query.$f->projects[1])[0]===404,'No cross-project read '.$expected);
+ }
  proc_terminate($server);proc_close($server);
  [$server,$base]=startAuditServer(true);
  foreach(['dashboard','seo-preview','project-seo-comparison','ai-demo','account/admin'] as $path){
