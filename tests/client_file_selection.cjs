@@ -30,3 +30,28 @@ fragment(' // An in-flight file',' const csvTemplates=');
  assert(!button.disabled&&!ctx.fileLoading);
  console.log('PASS pending imports cannot overwrite a new page draft or unlock a newer import');
 })().catch(err=>{console.error(err);process.exitCode=1;});
+
+const html={value:'<h1>A</h1>',addEventListener:(_,fn)=>html.edit=fn};
+ui['service-html']=html;
+ui['selected-url']={textContent:'https://example.org/a'};
+page.value='1';
+fragment(' function servicePageKey()', ' // An in-flight file');
+const htmlAllowed=new Set(['html']);
+const data={};
+ctx.collectServiceHtml(data,htmlAllowed);
+assert.equal(data.html,html.value);
+page.value='2';
+assert.throws(()=>ctx.collectServiceHtml({},htmlAllowed),/STALE_PAGE_HTML/);
+page.value='1';ui['selected-url'].textContent+='?new';
+assert.throws(()=>ctx.collectServiceHtml({},htmlAllowed),/STALE_PAGE_HTML/);
+html.value='<h1>New</h1>';html.edit();
+ctx.collectServiceHtml(data,htmlAllowed);
+assert.equal(data.html,html.value);
+html.value='';html.edit();ctx.collectServiceHtml(data,htmlAllowed);
+assert(!Object.hasOwn(data,'html'));
+const record={url_id:1,page_url:ui['selected-url'].textContent,result:{service:'metadata',project_id:7}};
+assert(ctx.matchesService(record,'metadata',7,1,record.page_url));
+for(const wrong of [{page_url:'https://example.org/a'},{url_id:2},{url_id:[1]},{result:{service:'metadata',project_id:8}},{result:{service:'schema',project_id:7}}])
+ assert(!ctx.matchesService({...record,...wrong},'metadata',7,1,record.page_url));
+assert(ctx.matchesService({...record,url_id:null,page_url:null},'metadata',7,0,''));
+console.log('PASS service HTML ownership and saved report project, service and page binding');
