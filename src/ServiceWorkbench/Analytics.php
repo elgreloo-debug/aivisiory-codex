@@ -7,6 +7,42 @@ require_once __DIR__.'/Input.php';
 final class Analytics {
  public const ATTRIBUTION_VERSION='revenue-attribution-20261109-signed';
  private static function sum(int $a,int $b):int {if($a<0||$b<0||$a>9007199254740991-$b)throw new \InvalidArgumentException('METRIC_TOTAL_TOO_LARGE');return $a+$b;}
+ /** Search Console spreadsheet tabs are independent projections. Never join queries to dates. */
+ public static function searchExport(string $service,array $data,?string $selected):array {
+  $dimension=match($service){
+   'gsc'=>'date','gsc_queries'=>'query',default=>throw new \InvalidArgumentException('INVALID_EXPORT_SERVICE')
+  };
+  if(!$selected||($data['gsc_export']??null)!==$dimension||($data['factor_context']??null)!==[]||
+    array_diff(array_keys($data),['start','end','rows','gsc_export','factor_context']))
+   throw new \InvalidArgumentException('INVALID_EXPORT_SCOPE');
+  $period=Input::period($data);
+  $url=Input::url($selected);
+  $rows=[];$keys=[];$clicks=$impressions=0;$weighted=0.0;
+  foreach(Input::rows($data['rows']??null,1000) as $row){
+   if(!is_array($row)||array_diff(array_keys($row),[$dimension,'url','clicks','impressions','position'])||
+      Input::url($row['url']??null)!==$url)throw new \InvalidArgumentException('INVALID_EXPORT_ROW');
+   if($dimension==='date'){
+    $value=Input::date($row['date']??null);
+    if($value<$period['start']||$value>$period['end'])throw new \InvalidArgumentException('ROW_OUTSIDE_PERIOD');
+   }else $value=Input::text($row['query']??null);
+   $key=Input::key($value);
+   if(isset($keys[$key]))throw new \InvalidArgumentException('DUPLICATE_GSC_ROW');
+   $keys[$key]=true;
+   $c=Input::integer($row['clicks']??null);
+   $i=Input::integer($row['impressions']??null);
+   $position=$row['position']??null;
+   if($c>$i||($i?Input::number($position,1000)<1:$position!==null))
+    throw new \InvalidArgumentException('INCONSISTENT_GSC');
+   $clicks=self::sum($clicks,$c);$impressions=self::sum($impressions,$i);
+   $weighted+=($position??0)*$i;
+   if(!is_finite($weighted)||$weighted>9007199254740991)throw new \InvalidArgumentException('METRIC_TOTAL_TOO_LARGE');
+   $rows[]=['url'=>$url,$dimension=>$value,'clicks'=>$c,'impressions'=>$i,'position'=>$position];
+  }
+  $metrics=['clicks'=>$clicks,'impressions'=>$impressions,'ctr'=>$impressions?$clicks/$impressions:null,
+    'position'=>$impressions?$weighted/$impressions:null];
+  return ['period'=>$period,'rows'=>$rows,'metrics'=>$metrics,'dimension'=>$dimension,
+   'method'=>$dimension==='date'?'DAILY_PAGE_TOTALS_WEIGHTED_ROUNDED_POSITIONS':'DISCLOSED_QUERY_TOTALS_ONLY'];
+ }
  public static function gsc(array $d):array {
   $period=Input::period($d);$rows=Input::rows($d['rows']??null,1000,true);$seen=[];$out=[];$clicks=0;$impressions=0;$weighted=0;
   foreach($rows as $r){$date=Input::date($r['date']??null);if($date<$period['start']||$date>$period['end'])throw new \InvalidArgumentException('ROW_OUTSIDE_PERIOD');$query=Input::text($r['query']??null);$url=Input::url($r['url']??null);$device=Input::text($r['device']??'all',20);$country=Input::text($r['country']??'all',20);$c=Input::integer($r['clicks']??null);$i=Input::integer($r['impressions']??null);if($c>$i)throw new \InvalidArgumentException('INCONSISTENT_GSC');$p=$r['position']??null;if($i>0){$p=Input::number($p,1000);if($p<1)throw new \InvalidArgumentException('INVALID_POSITION');}elseif($p!==null)throw new \InvalidArgumentException('POSITION_WITHOUT_IMPRESSIONS');

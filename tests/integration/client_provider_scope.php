@@ -16,6 +16,22 @@ function rejectScope(Closure $call):void{
     throw new RuntimeException('Invalid scope accepted');
 }
 $url='https://large.example/clients/start/?lang=uk';
+require_once 'src/ServiceWorkbench/Executor.php';
+$runTab=static fn($service,$data)=>\AIVisiory\ServiceWorkbench\Executor::run($service,$data,1,'en',['url'=>$url]);
+$day=['url'=>$url,'date'=>'2026-01-01','clicks'=>2,'impressions'=>10,'position'=>4];
+$export=['gsc_export'=>'date','start'=>'2026-01-01','end'=>'2026-01-02','factor_context'=>[],
+ 'rows'=>[$day,['date'=>'2026-01-02','clicks'=>0,'impressions'=>30,'position'=>8]+$day]];
+$summary=$runTab('gsc',$export);
+scopeCheck($summary['metrics']['position']==7&&$summary['metrics']['ctr']===0.05&&$summary['url']===$url);
+$term=['query'=>'example','url'=>$url,'clicks'=>0,'impressions'=>1,'position'=>3];
+$queries=['gsc_export'=>'query','rows'=>[$term]]+$export;
+scopeCheck($runTab('gsc_queries',$queries)['metrics']['impressions']===1);
+rejectScope(fn()=>$runTab('gsc',$queries));
+rejectScope(fn()=>$runTab('gsc_queries',['rows'=>[$term,$term]]+$queries));
+foreach([['date'=>'2025-12-31'],['query'=>'mixed'],['url'=>$url.'x'],['clicks'=>11],['position'=>0]] as $bad)
+ rejectScope(fn()=>$runTab('gsc',['rows'=>[$bad+$day]]+$export));
+rejectScope(fn()=>$runTab('gsc',['factor_context'=>['baseline'=>[]]]+$export));
+echo "PASS separate GSC tabs, exact URL, duplicate and date checks\n";
 $scope=['keyword'=>'запчастини','location_name'=>'Ukraine','language_name'=>'Ukrainian','device'=>'mobile','depth'=>10];
 $task=DataForSeoAdapter::prepare('organic_serp',$scope);
 scopeCheck(!$task['send_allowed']&&!$task['network_called']);

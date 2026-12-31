@@ -14,6 +14,7 @@ require_once __DIR__.'/../Seo/PageCapture.php';
 final class Executor {
  public const VERSION='service-workbench-20261105-html';
  public static function version(string $service,?array $data=null):string {
+  if($data!==null&&array_key_exists('gsc_export',$data))return 'gsc-separate-export-20261231';
   if($data!==null&&array_key_exists('factor_context',$data)){
    if(!in_array($service,['ga4','gsc','gsc_queries','backlinks'],true)||array_key_exists('_groq_import',$data))
     throw new \InvalidArgumentException('INVALID_SOURCE_CONTEXT');
@@ -27,7 +28,11 @@ final class Executor {
   if(array_key_exists('site_graph',$data)&&($service!=='technical_seo'||array_key_exists('html',$data)))throw new \InvalidArgumentException('GRAPH_BRANCH_CONFLICT');
   if($service==='decline_detection'&&array_key_exists('_input_origin',$data)&&$data['_input_origin']!=='USER_IMPORTED')throw new \InvalidArgumentException('INVALID_INPUT_ORIGIN');
   $inputOrigin=$data['_input_origin']??null;if($inputOrigin!==null&&!in_array($inputOrigin,['USER_IMPORTED'],true))throw new \InvalidArgumentException('INVALID_INPUT_ORIGIN');unset($data['_input_origin']);$analyzedAt=gmdate('Y-m-d\TH:i:s\Z');$now=$analyzedAt;$source=$inputOrigin==='USER_IMPORTED'?'USER_IMPORTED':'USER_SUPPLIED_DATA';$metrics=[];$recommendations=[];$checks=[];$status='PARTIAL';$detail=[];
-  if($data===[]&&$service!=='history'){$status=in_array($service,['gsc','gsc_queries','ga4','rank_tracking','pagespeed','backlinks','ai_mentions','ai_page_analysis','search_intent'],true)?'NEEDS_CONNECTION':'NEEDS_DATA';$detail=['reason'=>'Supply the documented evidence or configure the required source. No analysis was performed.'];}
+  $tab=array_key_exists('gsc_export',$data);
+  if($tab){
+   $detail=Analytics::searchExport($service,$data,$context['url']??null);
+   $metrics=$detail['metrics'];
+  }elseif($data===[]&&$service!=='history'){$status=in_array($service,['gsc','gsc_queries','ga4','rank_tracking','pagespeed','backlinks','ai_mentions','ai_page_analysis','search_intent'],true)?'NEEDS_CONNECTION':'NEEDS_DATA';$detail=['reason'=>'Supply the documented evidence or configure the required source. No analysis was performed.'];}
   elseif(isset($data['html'])){
    if(!is_string($data['html']))throw new \InvalidArgumentException('INVALID_HTML');$url=Input::url($context['url']??$data['url']??null);if(in_array($service,['metadata','content'],true)&&isset($data['url'])&&$data['url']!==$url)throw new \InvalidArgumentException('INVALID_HTML_INPUT');$source='USER_SUPPLIED_HTML';
    HtmlServiceInput::bindUrl($service,$data,$url);
@@ -166,9 +171,9 @@ final class Executor {
    if(in_array($service,['history','reports','seo_copilot'],true))$source='PROJECT_STORED_REPORTS';
    if(array_key_exists('_groq_import',$data)||in_array($service,['ai_page_analysis','search_intent','ai_mentions'],true))$source='USER_IMPORTED_AI_OBSERVATIONS';
   }
-  if(!array_key_exists('_groq_import',$data)&&$status==='PARTIAL'&&!array_key_exists('html',$data)&&in_array($service,['gsc','gsc_queries','cannibalization','pagespeed','ga4','backlinks','keyword_research','keyword_recommendations','ai_mentions','ctr_opportunities','ranking_opportunities','mobile'],true)){require_once __DIR__.'/../Seo/DatasetFactorEvidence.php';$full=\AIVisiory\Seo\DatasetFactorEvidence::build($service,$data);$detail['dataset_factor_observations']=array_filter($full['factors'],static fn($f)=>$f['source']==='USER_IMPORTED_DATA');$detail['dataset_factor_counts']=$full['counts'];}
+  if(!$tab&&!array_key_exists('_groq_import',$data)&&$status==='PARTIAL'&&!array_key_exists('html',$data)&&in_array($service,['gsc','gsc_queries','cannibalization','pagespeed','ga4','backlinks','keyword_research','keyword_recommendations','ai_mentions','ctr_opportunities','ranking_opportunities','mobile'],true)){require_once __DIR__.'/../Seo/DatasetFactorEvidence.php';$full=\AIVisiory\Seo\DatasetFactorEvidence::build($service,$data);$detail['dataset_factor_observations']=array_filter($full['factors'],static fn($f)=>$f['source']==='USER_IMPORTED_DATA');$detail['dataset_factor_counts']=$full['counts'];}
   foreach($detail['dataset_factor_observations']??[] as $factor)$checks[]=['code'=>$factor['factor_id'],'status'=>$factor['status'],'severity'=>'low','source'=>$factor['source'],'evidence'=>$factor['evidence'],'limitation'=>$factor['limitation'],'recommendation'=>$factor['recommendation']['text'],'verification_method'=>$factor['recommendation']['verification_method']];
-  if(array_key_exists('factor_context',$data)){
+  if(!$tab&&array_key_exists('factor_context',$data)){
    array_push($checks,...PageFactors::build($service,$data,$detail,$context['url']??null,$analyzedAt,$lang));
   }
   // Bind declared source scope once; repeat only its digest in each decline observation.
