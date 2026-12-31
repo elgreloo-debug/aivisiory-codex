@@ -37,6 +37,10 @@ function renderJob(job){
  const billing=job.refunded_cents>0?states.REFUNDED:job.billing_status==='REVIEW_REQUIRED'?states.REVIEW_REQUIRED:'';
  const a=add(li,'a',[job.job_id,state,billing].filter(Boolean).join(' · '));
  a.href='/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:c.project,lang:c.lang,job_id:job.job_id})+'#offline-job-lookup';
+ if(job.status==='SUCCEEDED'&&job.billing_status==='CHARGED'&&Number(job.charged_cents)>0&&Number(job.refunded_cents)===0&&/^report-[1-9][0-9]*$/.test(job.job_id)){
+  const pdf=add(li,'a',' · '+(c.mock_enabled?'DEMO ':'')+'PDF · '+job.service_id);
+  pdf.href='/aivisiory/api/offline-jobs?'+new URLSearchParams({project_id:c.project,job_id:job.job_id,lang,format:'charged_pdf'});
+ }
  a.addEventListener('click',e=>{
   e.preventDefault();
   document.dispatchEvent(new CustomEvent('workbench-job-watch',{detail:{job_id:job.job_id}}));

@@ -29,8 +29,21 @@ final class JobBridge {
    $jobId='report-'.$reportId;
    $q=$db->prepare('SELECT snapshot_json FROM offline_analysis_jobs WHERE user_id=? AND project_id=? AND job_id=? FOR UPDATE');$q->execute([$user,$project,$jobId]);$old=$q->fetchColumn();
    if(is_string($old)){$db->commit();return Lifecycle::decodeSnapshot($old);}
-   if(in_array($service,['reports','seo_copilot','fix_verification'],true)&&$data!==[])$context['report']=Store::get($db,$tenant,$user,$project,Input::integer($data['report_id']??null,1));
-   if($service==='history')$context['records']=Store::page($db,$tenant,$user,$project,1,'all')['items'];
+   if(in_array($service,['reports','seo_copilot','fix_verification'],true)&&$data!==[]){
+    $reference=Store::get($db,$tenant,$user,$project,Input::integer($data['report_id']??null,1));
+    if($service==='fix_verification'){
+     if(($reference['result']['url']??null)!==($context['url']??null))throw new \InvalidArgumentException('BASELINE_URL_MISMATCH');
+    }else{
+     if($urlId!==null&&((int)$reference['url_id']!==$urlId||$reference['page_url']!==$context['url']
+         ||($reference['result']['url']??$context['url'])!==$context['url']))throw new \InvalidArgumentException('SELECTED_PAGE_MISMATCH');
+     $context['stored_page_scope']=$urlId!==null&&($reference['result']['url']??null)===$context['url'];
+    }
+    $context['report']=$reference;
+   }
+   if($service==='history'){
+    $context['records']=Store::page($db,$tenant,$user,$project,urlId:$urlId)['items'];
+    $context['stored_page_scope']=$urlId!==null;
+   }
    // Freeze the authorized context, including baseline/history, at preparation time.
    $input=Queue::encodeInput(['workbench_version'=>$method,'report_id'=>$reportId,'data'=>$data,'lang'=>$lang,'context'=>$context]);
    \AIVisiory\Services\ProjectQueueLimits::capacity($db,'offline',$project,false);$record=Lifecycle::advance(Lifecycle::create($jobId,$service),'VALIDATED');

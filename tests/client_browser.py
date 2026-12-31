@@ -18,6 +18,12 @@ try{
  $_SESSION=['tenant_id'=>$t,'user_id'=>$u,'authenticated_at'=>time(),'last_seen_at'=>time(),'credentials_version'=>1,'csrf'=>bin2hex(random_bytes(32))];
  session_write_close();echo json_encode([$p,$id,session_id()]).PHP_EOL;flush();
  while(($line=fgets(STDIN))!==false){
+  if(trim($line)==='refund'){
+   require_once 'src/Finance/WalletRefund.php';
+   $first=$db->prepare('SELECT operation_id FROM offline_job_billing_links WHERE user_id=? AND project_id=? ORDER BY operation_id LIMIT 1');
+   $first->execute([$u,$p]);
+   \\AIVisiory\\Finance\\WalletRefund::credit($db,$u,(int)$first->fetchColumn(),125,bin2hex(random_bytes(16)));
+  }
   if(trim($line)==='cap')$db->prepare('UPDATE wallet_accounts SET monthly_limit_cents=130 WHERE user_id=?')->execute([$u]);
   if(trim($line)==='clear')$db->prepare('UPDATE wallet_accounts SET monthly_limit_cents=NULL WHERE user_id=?')->execute([$u]);
   $q=$db->prepare("SELECT available_cents,reserved_cents,(SELECT count(*) FROM billable_operations WHERE wallet_id=w.id) FROM wallet_accounts w WHERE user_id=?");
@@ -82,6 +88,8 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                         assert offer.get('mock') and offer['quote']['client_price_cents']==count*125,offer.get('error')
                         ids=list(offer['items'])
                         assert len(ids)==count
+                        base_pdf=f'{base}/aivisiory/api/offline-jobs?format=charged_pdf&project_id={project}&job_id='
+                        assert ctx.request.get(base_pdf+ids[0]).status==409
                         req=dict(action='batch_confirm',job_ids=ids,url_id=page,consent=True,confirmation_token=offer['confirmation_token'])
                         def attempt(**changes):
                             return post('job-billing',{**req,**changes})[0]
@@ -106,9 +114,22 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                         area=panel.locator('section[data-completed]')
                         area.wait_for(timeout=115000)
                         assert area.get_attribute('data-completed')==str(count),area.inner_text()[:80]
+                        links=area.locator('a[data-receipt]').evaluate_all('(a)=>a.map(link=>link.href)')
+                        assert len(links)==count
+                        for href in links:
+                            r=ctx.request.get(href)
+                            assert r.status==200 and r.headers.get('content-type')=='application/pdf',(r.status,offer['items'][ids[links.index(href)]]['service_id'])
+                            assert 'DEMO-' in r.headers['content-disposition'] and 'no-store' in r.headers['cache-control']
+                            body=subprocess.check_output(['pdftotext','-','-'],input=r.body()).decode()
+                            assert 'DEMO' in body and 'USD 1.25' in body and 'Billing is inactive' not in body
+                            r.dispose()
+                        assert ctx.request.get(links[0].replace('project_id='+str(project),'project_id=999999999')).status==403
+                        print('PASS charged PDFs',count,flush=True)
                         code,replay=post('job-billing',req)
                         assert code==200 and all(r['replayed'] and r['charged_cents']==125 for r in replay['reservations'].values())
                         assert balance('check')==[5000-count*125,0,count]
+                        assert balance('refund')==[5000-(count-1)*125,0,count]
+                        assert ctx.request.get(links[0]).status==409
                         print('PASS wallet',count,'jobs, consent, binding, reservations, worker settlement and replay',flush=True)
                     if mock and locale=='ru':
                         paid(12)

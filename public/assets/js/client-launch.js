@@ -190,6 +190,11 @@
         const receipt=await response.json();
         if(receipt.job?.job_id!==id||receipt.billing_status!=='CHARGED'||receipt.charged_cents!==offer.items[id].client_price_cents)throw Error();
         charged+=receipt.charged_cents;completed++;
+        if(!receipt.refunded_cents){
+         const pdf=link(area,'DEMO PDF · '+name(offer.items[id].service_id),'/aivisiory/api/offline-jobs?'+
+          new URLSearchParams({project_id:job.scope.project,job_id:id,lang,format:'charged_pdf'}));
+         pdf.dataset.receipt=id;pdf.style.display='block';
+        }
        }catch{ /* An uncertain result requires reconciliation, never another automatic charge. */ }
        message.textContent='DEMO · '+completed+'/'+ids.length+' · '+money(charged);
       }

@@ -50,6 +50,51 @@ try {
  }
  $jobId=$request['job_id']??null;
  if(!is_string($jobId)||!preg_match('/^[A-Za-z0-9_-]{1,64}$/D',$jobId))throw new InvalidArgumentException('INVALID_JOB_ID');
+ if($method==='GET'&&($request['format']??null)==='charged_pdf'){
+  if(!preg_match('/^report-([1-9][0-9]{0,18})$/D',$jobId,$match))throw new DomainException('REPORT_UNAVAILABLE');
+  $lang=$request['lang']??'en';
+  if(!in_array($lang,['en','ru','uk','ua'],true))throw new InvalidArgumentException('INVALID_LANGUAGE');
+  require_once __DIR__.'/../../src/ServiceWorkbench/Store.php';
+  require_once __DIR__.'/../../src/ServiceWorkbench/Pdf.php';
+  $user=$identity['user_id'];$tenant=$identity['tenant_id'];
+  $id=(int)$match[1];
+  session_write_close();
+  $db->beginTransaction();
+  try{
+   Security::lockProjectAccess($db,$tenant,$user,$project,activeOnly:true);
+   // Job, ledger and saved page must all belong to this account. Never render the free preview as a paid result.
+   $q=$db->prepare("SELECT o.id,o.charged_cents,o.quote_snapshot_json,j.service_id,r.created_at
+    FROM offline_job_billing_links l
+    JOIN wallet_accounts w ON w.user_id=l.user_id AND w.currency='USD'
+    JOIN billable_operations o ON o.id=l.operation_id AND o.wallet_id=w.id
+    JOIN offline_analysis_jobs j ON j.user_id=l.user_id AND j.project_id=l.project_id AND j.job_id=l.job_id
+    JOIN offline_analysis_job_results r ON r.user_id=j.user_id AND r.project_id=j.project_id AND r.job_id=j.job_id
+    JOIN service_runs s ON s.id=? AND s.tenant_id=? AND s.project_id=l.project_id AND s.user_id=l.user_id AND s.service_id=j.service_id
+    WHERE l.user_id=? AND l.project_id=? AND l.job_id=? AND j.status='SUCCEEDED' AND o.state='CHARGED'
+     AND o.service_id=j.service_id AND o.charged_cents=o.quote_cents AND o.charged_cents>0 AND o.reserved_cents=0
+     AND (SELECT COUNT(*) FROM wallet_ledger x WHERE x.wallet_id=w.id AND x.operation_id=o.id AND x.event_type='CHARGE_AND_RELEASE')=1
+     AND (SELECT SUM(-x.available_delta_cents-x.reserved_delta_cents) FROM wallet_ledger x WHERE x.wallet_id=w.id AND x.operation_id=o.id AND x.event_type='CHARGE_AND_RELEASE')=o.charged_cents
+     AND NOT EXISTS(SELECT 1 FROM wallet_ledger x WHERE x.wallet_id=w.id AND x.operation_id=o.id AND x.event_type='REFUND')");
+   $q->execute([$id,$tenant,$user,$project,$jobId]);$paid=$q->fetch(PDO::FETCH_ASSOC);
+   if(!$paid)throw new DomainException('REPORT_UNAVAILABLE');
+   $quote=json_decode($paid['quote_snapshot_json'],true,64,JSON_THROW_ON_ERROR);
+   $demo=($quote['mock']??false)===true;
+   $result=\AIVisiory\Services\OfflineJobResultStore::read($db,$user,$project,$jobId);
+   if(!$result||($result['service']??null)!==$paid['service_id']||($result['project_id']??null)!==$project
+    ||($quote['service_id']??null)!==$paid['service_id']||($quote['client_price_cents']??null)!==(int)$paid['charged_cents']
+    ||($quote['currency']??null)!=='USD'||($demo?!\AIVisiory\Finance\MockWorkflow::enabled($db):
+        !\AIVisiory\Finance\OfflineJobSettlement::eligible($result,$paid['service_id'],$project)))
+     throw new DomainException('REPORT_UNAVAILABLE');
+   $saved=\AIVisiory\ServiceWorkbench\Store::get($db,$tenant,$user,$project,$id);
+   if(($result['url']??null)!==($saved['result']['url']??null))throw new DomainException('REPORT_SCOPE_CHANGED');
+   $db->commit();
+  }catch(Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
+  $saved['result']=$result;$saved['created_at']=$paid['created_at'];
+  $pdf=\AIVisiory\ServiceWorkbench\Pdf::render($saved,$lang,['demo'=>$demo,'id'=>(int)$paid['id'],'cents'=>(int)$paid['charged_cents']]);
+  header('Content-Type: application/pdf');
+  header('Content-Disposition: attachment; filename="AIVisiory-'.($demo?'DEMO-':'').$jobId.'.pdf"');
+  echo $pdf;exit;
+ }
  if($method==='GET'){$record=Jobs::read($db,$identity['user_id'],$project,$jobId);if($record===null)throw new RuntimeException('JOB_NOT_FOUND');
   if(($request['include_result']??null)==='1' && $record['status']==='SUCCEEDED')$result=\AIVisiory\Services\OfflineJobResultStore::read($db,$identity['user_id'],$project,$jobId);}
  else {

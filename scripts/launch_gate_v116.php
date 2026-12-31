@@ -74,7 +74,9 @@ if(in_array('--client-local',$argv,true)){
             if($name==='browser'){
                 if(substr_count($out,'HTML batch and downloads')!==3||!str_contains($out,'PASS wallet 12 jobs')||
                    !str_contains($out,'PASS wallet 35 jobs'))throw new RuntimeException();
+                if(!str_contains($out,'PASS charged PDFs 12')||!str_contains($out,'PASS charged PDFs 35'))throw new RuntimeException();
                 $stats['demo_batch_sizes']=[12,35];
+                $stats['demo_pdf_downloads']=47;
             }
             if($name==='batch_release'&&!str_contains($out,'three releases'))throw new RuntimeException();
             if($name==='factor_controls'||$name==='factor_history'||$name==='services'||$name==='account'){
