@@ -11,7 +11,7 @@
       "providers"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Page analysis",
     "title_uk": "Аналіз сторінки"
@@ -27,7 +27,7 @@
       "local"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Technical SEO",
     "title_uk": "Технічне SEO"
@@ -43,7 +43,7 @@
       "local"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Metadata",
     "title_uk": "Мета-теги"
@@ -60,7 +60,7 @@
       "ai"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Content analysis",
     "title_uk": "Аналіз контенту"
@@ -79,7 +79,7 @@
       "ai"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "features": [
       {
@@ -104,7 +104,7 @@
       "gsc"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Google search queries",
     "title_uk": "Пошукові запити Google"
@@ -121,7 +121,7 @@
       "dataforseo"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Rank tracking",
     "title_uk": "Перевірка позицій"
@@ -139,7 +139,7 @@
       "providers"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Competitor analysis",
     "title_uk": "Аналіз конкурентів"
@@ -157,7 +157,7 @@
       "ai"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Content gaps",
     "title_uk": "Контентні прогалини"
@@ -174,7 +174,7 @@
       "ai"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Search intent",
     "title_uk": "Пошуковий намір"
@@ -190,7 +190,7 @@
       "ai"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "features": [
       {
@@ -215,7 +215,7 @@
       "ai"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "AI visibility readiness",
     "title_uk": "Готовність до AI-пошуку"
@@ -232,7 +232,7 @@
       "provider"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "AI mentions",
     "title_uk": "AI-згадки"
@@ -248,7 +248,7 @@
       "pagespeed"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "PageSpeed and CWV",
     "title_uk": "PageSpeed та CWV"
@@ -265,7 +265,7 @@
       "local"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Mobile observations",
     "title_uk": "Мобільні спостереження"
@@ -281,7 +281,7 @@
       "local"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Structured data",
     "title_uk": "Структуровані дані"
@@ -297,7 +297,7 @@
       "local"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Images",
     "title_uk": "Зображення"
@@ -313,7 +313,7 @@
       "local"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "features": [
       {
@@ -337,7 +337,7 @@
       "local"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Broken links",
     "title_uk": "Неробочі посилання"
@@ -354,7 +354,7 @@
       "gsc"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Indexability",
     "title_uk": "Індексованість"
@@ -370,7 +370,7 @@
       "local"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Robots and sitemap",
     "title_uk": "Robots та sitemap"
@@ -386,7 +386,7 @@
       "provider"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Backlinks",
     "title_uk": "Зворотні посилання"
@@ -402,7 +402,7 @@
       "gsc"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Search Console",
     "title_uk": "Search Console"
@@ -418,7 +418,7 @@
       "ga4"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Google Analytics 4",
     "title_uk": "Google Analytics 4"
@@ -435,7 +435,7 @@
       "local"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "CTR opportunities",
     "title_uk": "Можливості CTR"
@@ -452,7 +452,7 @@
       "local"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Ranking opportunities",
     "title_uk": "Можливості позицій"
@@ -471,7 +471,7 @@
       "local"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Conversion opportunities",
     "title_uk": "Можливості конверсії"
@@ -487,7 +487,7 @@
       "local"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Decline detection",
     "title_uk": "Виявлення падіння"
@@ -505,7 +505,7 @@
       "providers"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Growth opportunities",
     "title_uk": "Можливості зростання"
@@ -522,7 +522,7 @@
       "ai"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Action plan",
     "title_uk": "План дій"
@@ -540,7 +540,7 @@
       "providers"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Fix verification",
     "title_uk": "Перевірка виправлень"
@@ -558,7 +558,7 @@
       "local"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "features": [
       {
@@ -582,7 +582,7 @@
       "local"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Analysis history",
     "title_uk": "Історія аналізів"
@@ -599,7 +599,7 @@
       "smtp"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Monitoring",
     "title_uk": "Моніторинг"
@@ -615,7 +615,7 @@
       "php"
     ],
     "billing": "quote_required_if_paid",
-    "status": "planned",
+    "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Reports and PDF",
     "title_uk": "Звіти та PDF"

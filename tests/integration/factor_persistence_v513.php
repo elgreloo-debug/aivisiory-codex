@@ -72,6 +72,24 @@ try{
    if(PageCheckHistory::reportById($db,$t,$p,$u,$expectedId)!==null)throw new RuntimeException('A01_SCOPE_LEAK');
   }
  }
+ // A failed capture must not borrow HTML observations from a previous report.
+ $statusOnly=PageReportPipeline::fromPageCheck(['status'=>404,'html'=>$html,
+  'http_capture'=>['observed_at'=>gmdate('Y-m-d\TH:i:s\Z'),'source'=>'HTTP_CAPTURE','requested_url'=>$url,'responses'=>[['url'=>$url,'status'=>404]]]],$url);
+ $statusId=PageCheckHistory::save($db,$tenant,$project,$urlId,$user,$statusOnly);
+ $after=PageCheckHistory::reportById($db,$tenant,$project,$urlId,$statusId)['report'];
+ foreach($expectedIds as $fid){
+  $state=$after['canonical_factor_report']['factors'][$fid];
+  if($fid==='A01'){
+   if(($state['evidence']['final_status']??null)!==404)throw new RuntimeException('MISSING_STATUS');
+   continue;
+  }
+  if($state['status']!=='NOT_MEASURED'||$state['source']!==null||$state['evidence']!==[]
+     ||$state['recommendation']['type']!=='COLLECT_EVIDENCE'
+     ||$state['recommendation']['claim']!=='UNVERIFIED')
+   throw new RuntimeException('FALSE_EVIDENCE_AFTER_404_'.$fid);
+ }
+ if(PageCheckHistory::reportById($db,$tenant,$project,$urlId,$id)['report']!=$report)
+  throw new RuntimeException('HISTORY_CHANGED_AFTER_FAILURE');
  // Verify optional markup survives a real save without mutating the original snapshot.
  $markup=str_replace(['</head>','</main>'],[
   '<link rel="preload" as="font" href="/regular.woff2"></head>',
@@ -88,7 +106,7 @@ try{
  if(PageCheckHistory::reportById($db,$tenant,$project,$urlId,$id)['report']!=$report)throw new RuntimeException('ORIGINAL_REPORT_CHANGED');
  $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$tenant,$project,$user]);
  try{PageCheckHistory::save($db,$tenant,$project,$urlId,$user,$report);throw new LogicException('REVOKED_MEMBER_ACCEPTED');}catch(RuntimeException $e){if($e->getMessage()!=='FORBIDDEN')throw $e;}
- $output=['scope'=>'DEMO real PHP analyzer + MySQL roundtrip for 349 entries; NOT full factor E2E acceptance','report_bytes'=>strlen(json_encode($report)),'checks'=>['a01_reanalysis_404_to_200'=>true,'a01_scope_isolation'=>true,'a01_corrupt_write_rejected'=>true,'canonical_rows_preserved'=>count($rows)===349,'wrong_url_rejected'=>true,'oversize_rejected'=>true,'revoked_writer_rejected'=>true,'rerun_history_pair'=>true,'snapshot_order'=>true,'unknown_report_rejected'=>true],'factors'=>$rows];
+ $output=['scope'=>'DEMO real PHP analyzer + MySQL roundtrip for 349 entries; NOT full factor E2E acceptance','report_bytes'=>strlen(json_encode($report)),'checks'=>['status_only_349_no_carryover'=>true,'a01_reanalysis_404_to_200'=>true,'a01_scope_isolation'=>true,'a01_corrupt_write_rejected'=>true,'canonical_rows_preserved'=>count($rows)===349,'wrong_url_rejected'=>true,'oversize_rejected'=>true,'revoked_writer_rejected'=>true,'rerun_history_pair'=>true,'snapshot_order'=>true,'unknown_report_rejected'=>true],'factors'=>$rows];
  // Keep verification history immutable. A caller can redirect the full receipt to a fresh path.
  $receipt=in_array('--json',$argv,true)
      ? $output
