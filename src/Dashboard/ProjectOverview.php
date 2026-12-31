@@ -93,7 +93,7 @@ final class ProjectOverview
                 ($done?$t('Повторить','Повторити','Recheck'):$t('Проверить','Перевірити','Analyze')).' →</a>';
             if(isset($row['coverage'])){
                 $coverage=$row['coverage'];
-                $out.='<div class="av-factor-links"><a href="'.$href.'#factor-catalog">'.
+                $out.='<div class="av-factor-links"><a href="'.$href.'#factor-measured">'.
                     $t('Измерено факторов','Виміряно факторів','Factors measured').' · '.$coverage['measured'].'/349</a>';
                 foreach(['needs_review'=>['review',$t('Требуют внимания','Потребують уваги','To review')],
                          'not_measured'=>['missing',$t('Нужны данные','Потрібні дані','Data needed')]] as $key=>[$hash,$label]){

@@ -1143,3 +1143,6 @@ body nav.client-rail #current-results a span{margin-left:auto;background:var(--r
  body.client-dashboard .av-mast #projects{order:0;flex:1 1 12rem}
  body.client-dashboard #project-overview,body.client-dashboard .v-pair{grid-template-columns:minmax(0,1fr)}
 }
+#factor-coverage-metrics a.metric{color:var(--ink);text-decoration:none}
+#factor-coverage-metrics a.metric span{color:var(--blue);text-decoration:underline;text-underline-offset:.2em}
+#factor-coverage-metrics a.metric:hover{border-color:var(--blue)}

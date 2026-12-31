@@ -48,7 +48,7 @@ main{overflow-wrap:anywhere}button,.status{font:inherit;min-height:44px}button{b
 .plan-counts{display:flex;gap:.5rem;flex-wrap:wrap}
 .plan-counts span{padding:.25rem .7rem;border-radius:.65rem;font-size:.92rem;background:#eef2f8;color:#344567}
 .plan-counts span:first-child{background:#eeeaff;color:#49319a}
-</style><script src="/aivisiory/assets/js/seo-check-text.js"></script><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script><link rel="stylesheet" href="/aivisiory/assets/css/grid.css"></head><body><main><nav aria-label="Language"><a href="?<?=htmlspecialchars(http_build_query(array_merge($_GET,['lang'=>'en'])),ENT_QUOTES,'UTF-8')?>">EN</a> · <a href="?<?=htmlspecialchars(http_build_query(array_merge($_GET,['lang'=>'ru'])),ENT_QUOTES,'UTF-8')?>">RU</a> · <a href="?<?=htmlspecialchars(http_build_query(array_merge($_GET,['lang'=>'uk'])),ENT_QUOTES,'UTF-8')?>">UA</a></nav><?=\AIVisiory\Ui\ProjectBar::render($projectOptions,(int)($_GET['project_id']??0),$lang,'reports')?><h1><?=htmlspecialchars($dict['title'],ENT_QUOTES,'UTF-8')?></h1><p><?=htmlspecialchars($dict['subtitle'],ENT_QUOTES,'UTF-8')?></p><div id="message" role="status" aria-live="polite"><?=htmlspecialchars($dict['loading'],ENT_QUOTES,'UTF-8')?></div><section class="panel" id="snapshot" hidden></section><section class="panel" id="overview" hidden><h2><?=htmlspecialchars($dict['progress'],ENT_QUOTES,'UTF-8')?></h2><div class="grid" id="metrics"></div></section><section class="panel" id="a01" hidden></section><section class="panel" id="factor-coverage" hidden><h2 id="factor-coverage-heading"></h2><p id="factor-coverage-description" class="meta"></p><div class="grid" id="factor-coverage-metrics"></div><div id="factor-coverage-categories"></div><details id="factor-catalog" hidden><summary id="factor-catalog-summary"></summary><div class="grid"><label id="factor-search-label" for="factor-search"></label><input class="status" id="factor-search" type="search"><label id="factor-status-label" for="factor-status"></label><select class="status" id="factor-status"><option value="all"></option><option value="OBSERVED">OBSERVED</option><option value="NEEDS_REVIEW">NEEDS_REVIEW</option><option value="NOT_MEASURED">NOT_MEASURED</option></select></div><p id="factor-filter-count" class="meta" role="status" aria-live="polite"></p><div id="factor-catalog-list"></div></details></section><section class="panel" id="findings" hidden><h2><?=htmlspecialchars($dict['findings'],ENT_QUOTES,'UTF-8')?></h2><div class="action-filters" id="action-filters"><label id="priority-filter-label" for="priority-filter"></label> <select id="priority-filter" class="status"><option value="all"></option><option value="critical"></option><option value="high"></option><option value="medium"></option><option value="low"></option></select> <label id="status-filter-label" for="status-filter"></label> <select id="status-filter" class="status"><option value="all"></option><option value="NOT_STARTED"></option><option value="IN_PROGRESS"></option><option value="DONE"></option><option value="DISMISSED"></option></select> <label id="verification-filter-label" for="verification-filter"></label> <select id="verification-filter" class="status"><option value="all"></option><option value="verified"></option><option value="unverified"></option></select><p id="filtered-count" class="meta" role="status" aria-live="polite"></p></div><button id="filters-reset" type="button"></button><div id="actions"></div></section><section class="panel" id="verification" hidden><h2 id="verification-heading"></h2><p id="verification-description" class="meta"></p><button type="button" id="recheck-run"></button> <button type="button" id="verification-load"></button><p id="verification-message" role="status" aria-live="polite"></p><div id="verification-summary" class="grid"></div><div id="verification-details"></div></section><section class="panel"><h2><?=htmlspecialchars($dict['limitations'],ENT_QUOTES,'UTF-8')?></h2><p class="notice"><?=htmlspecialchars($dict['limitations_text'],ENT_QUOTES,'UTF-8')?></p></section><section class="panel" id="project-progress" hidden><h2 id="project-progress-title"></h2><button type="button" id="project-progress-load"></button><p id="project-progress-message" role="status" aria-live="polite"></p><div id="project-progress-metrics" class="grid"></div><p id="project-progress-limit" class="meta"></p></section></main>
+</style><script src="/aivisiory/assets/js/seo-check-text.js"></script><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script><link rel="stylesheet" href="/aivisiory/assets/css/grid.css"></head><body><main><nav aria-label="Language"><a href="?<?=htmlspecialchars(http_build_query(array_merge($_GET,['lang'=>'en'])),ENT_QUOTES,'UTF-8')?>">EN</a> · <a href="?<?=htmlspecialchars(http_build_query(array_merge($_GET,['lang'=>'ru'])),ENT_QUOTES,'UTF-8')?>">RU</a> · <a href="?<?=htmlspecialchars(http_build_query(array_merge($_GET,['lang'=>'uk'])),ENT_QUOTES,'UTF-8')?>">UA</a></nav><?=\AIVisiory\Ui\ProjectBar::render($projectOptions,(int)($_GET['project_id']??0),$lang,'reports')?><h1><?=htmlspecialchars($dict['title'],ENT_QUOTES,'UTF-8')?></h1><p><?=htmlspecialchars($dict['subtitle'],ENT_QUOTES,'UTF-8')?></p><div id="message" role="status" aria-live="polite"><?=htmlspecialchars($dict['loading'],ENT_QUOTES,'UTF-8')?></div><section class="panel" id="snapshot" hidden></section><section class="panel" id="overview" hidden><h2><?=htmlspecialchars($dict['progress'],ENT_QUOTES,'UTF-8')?></h2><div class="grid" id="metrics"></div></section><section class="panel" id="a01" hidden></section><section class="panel" id="factor-coverage" hidden><h2 id="factor-coverage-heading"></h2><p id="factor-coverage-description" class="meta"></p><div class="grid" id="factor-coverage-metrics"></div><div id="factor-coverage-categories"></div><details id="factor-catalog" hidden><summary id="factor-catalog-summary"></summary><div class="grid"><label id="factor-search-label" for="factor-search"></label><input class="status" id="factor-search" type="search"><label id="factor-status-label" for="factor-status"></label><select class="status" id="factor-status"><option value="all"></option><option value="measured"></option><option value="OBSERVED">OBSERVED</option><option value="NEEDS_REVIEW">NEEDS_REVIEW</option><option value="NOT_MEASURED">NOT_MEASURED</option></select></div><p id="factor-filter-count" class="meta" role="status" aria-live="polite"></p><div id="factor-catalog-list"></div></details></section><section class="panel" id="findings" hidden><h2><?=htmlspecialchars($dict['findings'],ENT_QUOTES,'UTF-8')?></h2><div class="action-filters" id="action-filters"><label id="priority-filter-label" for="priority-filter"></label> <select id="priority-filter" class="status"><option value="all"></option><option value="critical"></option><option value="high"></option><option value="medium"></option><option value="low"></option></select> <label id="status-filter-label" for="status-filter"></label> <select id="status-filter" class="status"><option value="all"></option><option value="NOT_STARTED"></option><option value="IN_PROGRESS"></option><option value="DONE"></option><option value="DISMISSED"></option></select> <label id="verification-filter-label" for="verification-filter"></label> <select id="verification-filter" class="status"><option value="all"></option><option value="verified"></option><option value="unverified"></option></select><p id="filtered-count" class="meta" role="status" aria-live="polite"></p></div><button id="filters-reset" type="button"></button><div id="actions"></div></section><section class="panel" id="verification" hidden><h2 id="verification-heading"></h2><p id="verification-description" class="meta"></p><button type="button" id="recheck-run"></button> <button type="button" id="verification-load"></button><p id="verification-message" role="status" aria-live="polite"></p><div id="verification-summary" class="grid"></div><div id="verification-details"></div></section><section class="panel"><h2><?=htmlspecialchars($dict['limitations'],ENT_QUOTES,'UTF-8')?></h2><p class="notice"><?=htmlspecialchars($dict['limitations_text'],ENT_QUOTES,'UTF-8')?></p></section><section class="panel" id="project-progress" hidden><h2 id="project-progress-title"></h2><button type="button" id="project-progress-load"></button><p id="project-progress-message" role="status" aria-live="polite"></p><div id="project-progress-metrics" class="grid"></div><p id="project-progress-limit" class="meta"></p></section></main>
 <script nonce="<?=htmlspecialchars($cspNonce,ENT_QUOTES,'UTF-8')?>">
 (()=>{'use strict';
 const t=<?=json_encode($dict,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE)?>;
@@ -173,13 +173,8 @@ function issueLinks(card,key,rows,guide=null){
   a.onclick=event=>{
    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
    event.preventDefault();
-   if(!document.getElementById(id)){
-    document.getElementById('factor-search').value='';
-    const status=document.getElementById('factor-status');status.value='all';status.onchange();
-   }
-   const item=document.getElementById(id);if(!item)return;
-   document.getElementById('factor-catalog').open=true;item.open=true;
-   location.hash=id;item.querySelector('summary').focus();item.scrollIntoView({block:'start'});
+   if(location.hash===a.hash)openFactorTarget();
+   else location.hash=id;
   };links.append(a);
  }
  if(links.childElementCount)card.append(links);
@@ -189,7 +184,15 @@ function renderFactorCoverage(data){const section=document.getElementById('facto
  section.hidden=false;document.getElementById('factor-coverage-heading').textContent=factorLabels.heading;
  document.getElementById('factor-coverage-description').textContent=factorLabels.description;
  const metrics=document.getElementById('factor-coverage-metrics');metrics.replaceChildren();
- for(const [label,value] of [[factorLabels.measured,coverage.measured],[factorLabels.missing,coverage.not_measured],[factorLabels.review,coverage.needs_review]]){const node=el('div','','metric');node.append(el('strong',String(value)),el('span',label));metrics.append(node);}
+ const complete=coverage.factors?.length===349;
+ for(const [suffix,label,value] of [['measured',factorLabels.measured,coverage.measured],['missing',factorLabels.missing,coverage.not_measured],['review',factorLabels.review,coverage.needs_review]]){
+  const node=el(complete?'a':'div','','metric');
+  if(complete){
+   node.href='#factor-'+suffix;
+   node.onclick=()=>{if(location.hash===node.hash)openFactorTarget()};
+  }
+  node.append(el('strong',String(value)),el('span',label));metrics.append(node);
+ }
  const categories=document.getElementById('factor-coverage-categories');categories.replaceChildren();
  categories.append(el('h3',factorLabels.categories));
  for(const [name,entry] of Object.entries(coverage.by_category||{})){categories.append(el('p',name+': '+String(entry.measured)+' / '+String(entry.total),'meta'));}
@@ -198,10 +201,10 @@ function renderFactorCoverage(data){const section=document.getElementById('facto
  document.getElementById('factor-catalog-summary').textContent=factorLabels.catalog;
  const search=document.getElementById('factor-search'),status=document.getElementById('factor-status'),list=document.getElementById('factor-catalog-list');
  document.getElementById('factor-search-label').textContent=factorLabels.search;document.getElementById('factor-status-label').textContent=factorLabels.status;
- for(const option of status.options){if(option.value==='all')option.textContent=<?=json_encode(['en'=>'All','ru'=>'Все','uk'=>'Усі'][$lang])?>;else option.textContent=option.value==='OBSERVED'?factorLabels.measured:option.value==='NEEDS_REVIEW'?factorLabels.review:factorLabels.missing;}
+ for(const option of status.options){if(option.value==='all')option.textContent=<?=json_encode(['en'=>'All','ru'=>'Все','uk'=>'Усі'][$lang])?>;else option.textContent=option.value==='measured'?factorLabels.measured:option.value==='OBSERVED'?({ru:'Наблюдения',uk:'Спостереження',en:'Observations'})[lang]:option.value==='NEEDS_REVIEW'?factorLabels.review:factorLabels.missing;}
  const order={NEEDS_REVIEW:0,OBSERVED:1,NOT_MEASURED:2};
  const ordered=[...rows].sort((a,b)=>order[a.status]-order[b.status]);
- const draw=()=>{const term=search.value.trim().toLocaleLowerCase();const filtered=ordered.filter(row=>(status.value==='all'||row.status===status.value)&&(!term||(String(row.factor_id)+' '+String(row.name)+' '+String(row.category)).toLocaleLowerCase().includes(term)));list.replaceChildren();document.getElementById('factor-filter-count').textContent=factorLabels.showing+': '+filtered.length+' / 349';
+ const draw=()=>{const term=search.value.trim().toLocaleLowerCase();const filtered=ordered.filter(row=>(status.value==='all'||row.status===status.value||(status.value==='measured'&&['OBSERVED','NEEDS_REVIEW'].includes(row.status)))&&(!term||(String(row.factor_id)+' '+String(row.name)+' '+String(row.category)).toLocaleLowerCase().includes(term)));list.replaceChildren();document.getElementById('factor-filter-count').textContent=factorLabels.showing+': '+filtered.length+' / 349';
   if(!filtered.length){list.append(el('p',factorLabels.none,'meta'));return;}
   for(const row of filtered){const card=el('details','','item');card.id='factor-'+row.factor_id;
    const statusText=[...status.options].find(opt=>opt.value===row.status)?.textContent||row.status;
@@ -369,25 +372,28 @@ const historical=findingHistory[String(step.finding_id)];
 if(historical){const hLabel=({en:'History',ru:'История',uk:'Історія'})[<?=json_encode($lang)?>];const repeatLabel=({en:'Problem reappeared after a verified fix',ru:'Проблема появилась снова после подтверждённого исправления',uk:'Проблема з’явилася знову після підтвердженого виправлення'})[<?=json_encode($lang)?>];card.append(el('p',hLabel+': '+historical.transition_count+' · '+historical.last_checked_at,'meta'));if(historical.reappeared)card.append(el('p',repeatLabel,'error'));}
 list.append(card);}
 if((c.stale_progress||[]).length){list.prepend(el('p',t.stale,'error'));}}
+function openFactorTarget(){
+ const catalog=document.getElementById('factor-catalog');
+ if(catalog.hidden||document.getElementById('factor-coverage').hidden)return;
+ const modes={'#factor-catalog':'all','#factor-review':'NEEDS_REVIEW','#factor-missing':'NOT_MEASURED','#factor-measured':'measured'};
+ const mode=modes[location.hash];
+ if(!mode&&!/^#factor-[A-P][0-9]{2}$/.test(location.hash))return;
+ const filter=document.getElementById('factor-status');
+ const targetId=location.hash.slice(1);
+ if(mode||!document.getElementById(targetId)){
+  document.getElementById('factor-search').value='';
+  filter.value=mode||'all';filter.dispatchEvent(new Event('change'));
+ }
+ const item=mode?catalog:document.getElementById(targetId);
+ if(!item||!catalog.contains(item))return;
+ catalog.open=true;item.open=true;
+ (mode&&mode!=='all'?filter:item.querySelector('summary')).focus({preventScroll:true});
+ item.scrollIntoView({block:'start'});
+}
 request(null).then(data=>{
  render(data);
- if(['#factor-review','#factor-missing'].includes(location.hash)){
-  const catalog=document.getElementById('factor-catalog');
-  if(data.factor_coverage?.factors?.length===349&&!catalog.hidden){
-   const filter=document.getElementById('factor-status');
-   catalog.open=true;
-   filter.value=location.hash==='#factor-review'?'NEEDS_REVIEW':'NOT_MEASURED';
-   filter.dispatchEvent(new Event('change'));
-   filter.focus({preventScroll:true});
-   catalog.scrollIntoView({block:'start'});
-  }
- }
- if(/^#factor-(catalog|[A-P][0-9]{2})$/.test(location.hash)){
-  const catalog=document.getElementById('factor-catalog'),item=document.getElementById(location.hash.slice(1));
-  if(!catalog.hidden&&item&&catalog.contains(item)){
-   catalog.open=true;item.open=true;item.querySelector('summary').focus();item.scrollIntoView({block:'start'});
-  }
- }
+ window.addEventListener('hashchange',openFactorTarget);
+ openFactorTarget();
  if(location.hash==='#recheck-run')recheckButton.focus();
  if(location.hash==='#verification')document.getElementById('verification').scrollIntoView();
  if(location.hash.startsWith('#action-')){
