@@ -1,7 +1,20 @@
 <?php if(PHP_SAPI!=='cli-server'||!isset($nonce)||empty($google)){http_response_code(404);exit;} ?>
 <h1>Проверка Google</h1>
+<?php if($loginClient!==''): ?>
+<p>Серверная проверка входа AIVisiory. Профиль и токены не сохраняются.</p>
+<strong role="status"><?=htmlspecialchars($loginStatus,ENT_QUOTES,'UTF-8')?></strong>
+<?php if($redirectReady): ?>
+<form method="post" action="/google/start"><input type="hidden" name="csrf" value="<?=$csrf?>"><button>Войти через Google</button></form>
+<?php else: ?>
+<p>В JSON отсутствует Authorized redirect URI. Добавьте его в Google Cloud и скачайте обновлённый JSON.</p>
+<code><?=htmlspecialchars($redirect,ENT_QUOTES,'UTF-8')?></code>
+<?php endif; ?>
+<?php if(!$originReady): ?>
+<p>Для отчётов добавьте в Authorized JavaScript origins адрес <code>http://localhost:8787</code> и обновите JSON.</p>
+<?php return; endif; ?>
+<?php endif; ?>
 <p>Для веб-клиента OAuth укажите <code>http://localhost:8787</code> в Authorized JavaScript origins. Используйте публичный Client ID, без Client Secret.</p>
-<label>Google · Client ID<input id="client" autocomplete="off" placeholder="…apps.googleusercontent.com"></label>
+<label>Google · Client ID<input id="client" value="<?=htmlspecialchars($loginClient,ENT_QUOTES,'UTF-8')?>" autocomplete="off" placeholder="…apps.googleusercontent.com"></label>
 <p>Выберите нужные сервисы по очереди. Google запросит согласие отдельно. Для Merchant Center запрашивается разрешение content. Проверка только читает список магазинов.</p>
 <section></section>
 <small>Результат показывает доступ к первой странице списка. Загружать статистику или менять данные эта проверка не будет. Для завершения закройте вкладку.</small>
