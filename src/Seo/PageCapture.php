@@ -140,7 +140,10 @@ final class PageCapture {
   }
   if(array_key_exists('content_review',$capture)){
    self::check(is_array($raw['review']));
-   $out=ContentReview::analyze($capture['content_review'],$raw['review'],$url,$status,$raw['noindex'],(bool)$header,$basis,$lang,$raw['botMeta']||$botHeader);
+  }
+  if(isset($capture['content_review'])||$status===200){
+   $out=ContentReview::analyze($capture['content_review']??[],$raw['review']??[],$url,$status,
+    $raw['noindex'],(bool)$header,$basis,$lang,$raw['botMeta']||$botHeader);
   }
   $canon=(int)($raw['canonical']&&$raw['canonical']!==[$url]);
   $block=(int)($status!==null&&$status!==200)+(int)$header+(int)$raw['noindex']+$canon+($policy??0);

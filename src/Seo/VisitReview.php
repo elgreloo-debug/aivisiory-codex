@@ -24,22 +24,29 @@ final class VisitReview
                 case 'layout':
                     $width=Input::integer($r['width']??null,1,20000);
                     $height=Input::integer($r['height']??null,1,20000);
-                    $top=self::coord($r['top']??null);
-                    $bottom=self::coord($r['bottom']??null);
-                    Evidence::valid($bottom>$top);
-                    $facts=compact('width','height','top','bottom');
-                    $emit('H04',($r['scroll']??null)===0?$top>=0&&$bottom<=$height:null,$facts);
-                    $emit('P18',$width<=480?self::coord($r['right']??null)>$width:null,$facts);
+                    // Each measurement is independent. An unobserved control has no result.
+                    $facts=compact('width','height');
+                    $inside=null;
+                    if(isset($r['top'],$r['bottom'])){
+                        $top=self::coord($r['top']);
+                        $bottom=self::coord($r['bottom']);
+                        Evidence::valid($bottom>$top);
+                        $facts+=compact('top','bottom');
+                        if(($r['scroll']??null)===0)$inside=$top>=0&&$bottom<=$height;
+                    }
+                    $emit('H04',$inside,$facts);
+                    $right=isset($r['right'])?self::coord($r['right']):null;
+                    $emit('P18',$width<=480&&$right!==null?$right>$width:null,$facts+['right'=>$right]);
                     $stable=($r['width_after']??null)===$width&&($r['height_after']??null)===$height
-                        &&isset($r['scroll'],$r['scroll_after'],$r['y'],$r['y_after'])&&$r['scroll']===$r['scroll_after'];
+                        &&isset($r['scroll'],$r['scroll_after'],$r['y'],$r['y_after'])&&is_int($r['scroll'])&&$r['scroll']===$r['scroll_after'];
                     $emit('I09',$stable?self::coord($r['y_after'])-self::coord($r['y']):null,$facts+['unit'=>'css_px']);
                     $known=is_bool($r['actions']??null)&&isset($r['content_width']);
                     $emit('I16',$known?$r['actions']&&Input::integer($r['content_width'],1)<=$width:null,$facts);
-                    $labels=$r['labels']??null;
+                    $labels=$r['labels']??[];
                     Evidence::valid(is_array($labels)&&array_is_list($labels)&&count($labels)<=200);
                     $empty=0;
                     foreach($labels as $label)if(Input::text($label,200,true)==='')++$empty;
-                    $emit('I18',$empty,['labels'=>count($labels)]);
+                    $emit('I18',$labels?$empty:null,['labels'=>count($labels)]);
                     break;
                 case 'traffic':
                     $channel=Input::key(Input::text($r['channel']??null,80,true));

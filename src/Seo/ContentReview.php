@@ -248,6 +248,9 @@ final class ContentReview
                 'recommendation'=>"$id · $label. $tip",'verification_method'=>$tip,
                 'limitation'=>['Supplied data only.','Только переданные данные.','Лише надані дані.'][$i]];
         };
+        $block=$status===200?($meta||$header):null;
+        $add('P11',$block,['http_status'=>$status,'meta_noindex'=>$meta,'header_noindex'=>$status===200?$header:null],$block===true);
+        if(!$input)return $out;
         if(array_key_exists('observed',$input))PageObservations::analyze($input['observed'],$url,$text,$add,$status,$botNoindex);
         if(array_key_exists('market_review',$input))MarketReview::analyze($input['market_review'],$url,$text,$add);
         if(array_key_exists('editorial',$input))EditorialReview::analyze($input['editorial'],$text,$add);
@@ -323,8 +326,6 @@ final class ContentReview
             $add('P08',$weak,$links,$weak===true);
             $add('P13',$topics,$map,(bool)($topics||$map['multiple_hubs']));
         }
-        $block=$status===200?($meta||$header):null;
-        $add('P11',$block,['http_status'=>$status,'meta_noindex'=>$meta,'header_noindex'=>$status===200?$header:null],$block===true);
         return $out;
     }
 }

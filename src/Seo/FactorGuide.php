@@ -17,8 +17,9 @@ final class FactorGuide
         'graph'=>'A18 A19 A30 B20 E06 E07 E10',
         'links'=>'A21 E08',
         'searchbot'=>'G02',
+        'indexrules'=>'P11',
         'observations'=>'A33 G03 G04 G05 G06 G07 G08 G10 G11 G12 G13 G17 G19 G22 G23 G24 G25 G26 G28 G29 H01 H03 H04 H06 H07 H08 H09 H12 H14 H15 H17 H19 H21 H22 H23 H24 H28 H29 H30 H32 I08 I09 I10 I11 I12 I13 I14 I15 I16 I17 I18 K10 K11 K12 K13 K14 K17 N01 N02 N03 N07 N08 N09 N13 N14 O04 O06 O07 O08 O09 O10 O12 P09 P10 P12 P15 P17 P18 P19 P20',
-        'content'=>'B07 B08 B09 B21 B23 B24 B28 B29 B30 B31 B32 C10 C14 C17 C18 C21 D01 D02 D03 D04 D10 D11 D13 D14 D15 D16 D17 D19 D20 D21 J01 J02 J03 J04 J05 J06 J09 J10 J11 J12 J14 J16 J17 O03 P04 P06 P08 P11 P13 P16',
+        'content'=>'B07 B08 B09 B21 B23 B24 B28 B29 B30 B31 B32 C10 C14 C17 C18 C21 D01 D02 D03 D04 D10 D11 D13 D14 D15 D16 D17 D19 D20 D21 J01 J02 J03 J04 J05 J06 J09 J10 J11 J12 J14 J16 J17 O03 P04 P06 P08 P13 P16',
         'data_cannibalization'=>'B26 E12 P07',
         'competitors'=>'B27 J07',
         'data_pagespeed'=>'C01 C02 C03 C05 C06',
@@ -52,6 +53,7 @@ final class FactorGuide
             $hint=match($kind){
                 'page'=>['HTML страницы','HTML сторінки','Page HTML'],
                 'http'=>['Ответы HTTP и переходы','Відповіді HTTP та переходи','HTTP responses and redirects'],
+                'indexrules'=>['HTML и HTTP 200 с заголовками ответа','HTML і HTTP 200 із заголовками відповіді','Page HTML and HTTP 200 with response headers'],
                 'searchbot'=>['HTML страницы, HTTP-ответ и robots.txt для OAI-SearchBot','HTML сторінки, HTTP-відповідь і robots.txt для OAI-SearchBot','Page HTML, HTTP response and robots.txt for OAI-SearchBot'],
                 'capture'=>['Снимки страницы','Знімки сторінки','Page captures'],
                 'crawl'=>['robots.txt и карта сайта','robots.txt та мапа сайту','robots.txt and sitemap'],
@@ -67,7 +69,7 @@ final class FactorGuide
                 'data'=>['Данные проекта за выбранный период','Дані проєкту за вибраний період','Project data for the selected period']
             };
             $field=match($kind){
-                'http'=>'http_evidence','capture','searchbot'=>'page_capture','crawl'=>'crawl_evidence',
+                'http'=>'http_evidence','capture','searchbot','indexrules'=>'page_capture','crawl'=>'crawl_evidence',
                 'inventory'=>'url_inventory','graph'=>'site_graph','links'=>'link_responses',
                 'content'=>'page_capture.content_review','observations'=>'page_capture.content_review.observed',
                 'store'=>'schema_review.exports','scope'=>'factor_context',default=>''

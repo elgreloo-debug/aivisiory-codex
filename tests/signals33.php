@@ -111,7 +111,13 @@ foreach(['ru','ua','en'] as $lang){
    case 'malformed':$d['page_capture']['robots']['body']="User-agent: *\nDisallow: bad path";break;
    case 'no-http':unset($d['http_evidence']);break;
   }
-  $rows=array_values(array_filter(signalsRun($d,$lang)['checks'],fn($row)=>$row['code']==='G02'));
+  $checks=signalsRun($d,$lang)['checks'];
+  $rows=array_values(array_filter($checks,fn($row)=>$row['code']==='G02'));
+  $indexRules=array_values(array_filter($checks,fn($row)=>$row['code']==='P11'));
+  if($scenario!=='no-http'){
+   $indexStatus=in_array($scenario,['google','global-meta'],true)?'NEEDS_REVIEW':'OBSERVED';
+   pdfCheck(count($indexRules)===1&&$indexRules[0]['status']===$indexStatus,"P11 $lang $scenario");
+  }else pdfCheck(!$indexRules||$indexRules[0]['status']==='NOT_MEASURED','P11 requires HTTP');
   pdfCheck(count($rows)===1&&$rows[0]['status']===$want&&str_contains($rows[0]['recommendation'],'OAI-SearchBot'),"G02 $lang $scenario");
  }
 }

@@ -36,7 +36,11 @@ final class PageObservations
         self::valid(is_array($records)&&!array_is_list($records));
         $emit=static function(string $code,mixed $value,array $facts=[])use($add,$time,$origin){
             $add($code,$value,['observed_at'=>$time,'origin'=>$origin]+$facts,
-                in_array($code,['P18','H23','P15','P20'],true)?$value===true:$value===false);
+                match($code){
+                    'I18'=>is_int($value)&&$value>0,
+                    'P18','H23','P15','P20'=>$value===true,
+                    default=>$value===false,
+                });
         };
         $simple=explode(' ',self::SIMPLE);
         foreach($records as $id=>$row){

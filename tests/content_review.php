@@ -191,4 +191,26 @@ foreach([['search.result.region','Kyiv','O04',false],['search.result.region','Ky
     ['answers.responses.0.links',['https://example.org/else'],'G03',false]] as [$path,$v,$id,$want])
     $expect($value($changeObservation('records.'.$path,$v),$id),$want,$id);
 $expect($value($changeObservation('origin','user_export'),'O06'),true,'declared import');
+$viewport=['width'=>390,'height'=>844];
+foreach([
+    [[],[]],
+    [['labels'=>[]],[]],
+    [['labels'=>['Home','']],['I18'=>1]],
+    [['right'=>391],['P18'=>true]],
+    [['width'=>1024,'right'=>1025],[]],
+    [['top'=>10,'bottom'=>801,'scroll'=>0],['H04'=>true]],
+    [['top'=>10,'bottom'=>801,'scroll'=>12],[]],
+    [['actions'=>false,'content_width'=>390],['I16'=>false]],
+    [['width_after'=>390,'height_after'=>844,'scroll'=>0,'scroll_after'=>0,'y'=>107,'y_after'=>94],['I09'=>-13]],
+    [['width_after'=>390,'height_after'=>844,'scroll'=>'0','scroll_after'=>'0','y'=>107,'y_after'=>94],[]],
+] as [$fields,$wanted]){
+    $result=$run($changeObservation('records.visits.layout',$fields+$viewport));
+    foreach(['H04','P18','I09','I16','I18'] as $id){
+        $expect($result[$id]['evidence']['value'],$wanted[$id]??null,"layout $id");
+        if(!isset($wanted[$id]))$expect($result[$id]['status'],'NOT_MEASURED',"missing $id");
+    }
+}
+$reject($changeObservation('records.visits.layout',['top'=>300,'bottom'=>20]+$viewport));
+$unnamed=$run($changeObservation('records.visits.layout',['labels'=>['home','']]+$viewport));
+$expect($unnamed['I18']['status'],'NEEDS_REVIEW','missing control name');
 echo "PASS $n content review checks\n";
