@@ -6,7 +6,7 @@ function positiveUnits(mixed $value):int{
  if(!is_int($value)||$value<0||$value>100000000)throw new DomainException('INVALID_USAGE');
  return $value;
 }
-function receiptCost(array $rates,string $provider,string $key,array $body):array{
+function receiptCost(array $rates,string $provider,string $key,array $body,?int &$pico=null):array{
  if($provider==='claude')$provider='anthropic';
  $rate=$rates[$provider][$key]??null;
  if($provider==='paypal'&&$key==='capture'){
@@ -63,10 +63,66 @@ function receiptCost(array $rates,string $provider,string $key,array $body):arra
  $sum=0;
  foreach($parts as $type=>$tokens)$sum+=positiveUnits($tokens)*positiveUnits($rate[$type.'_per_million_micro_usd']??null);
  if(!$sum)throw new DomainException('EMPTY_USAGE');
+ $pico=$sum;
  return ['TOKEN_ESTIMATE',intdiv($sum+999999,1000000)];
+}
+// Offline comparison of saved on-demand calls with request-level USD statement lines.
+// Never infer an invoice from token usage or allocate an account-wide total to one client.
+function reconcileGroq(array $rates,array $input):array {
+ $calls=$input['calls']??null;$statement=$input['statement']??null;
+ if(!is_array($calls)||!array_is_list($calls)||!$calls||count($calls)>1000||
+    !is_array($statement)||!array_is_list($statement)||count($statement)>1000)
+  throw new DomainException('INVALID_LEDGER');
+ $catalog=json_decode(file_get_contents(__DIR__.'/../config/services.json'),true,64,JSON_THROW_ON_ERROR);
+ $services=array_fill_keys(array_column($catalog,'id'),['calls'=>0,'matched'=>0,'estimated_pico_usd'=>null,'statement_pico_usd'=>null]);
+ $links=[];$rows=[];$total=0;$actual=0;
+ foreach($calls as $i=>$call){
+  $service=$call['service_id']??null;$response=$call['response']??null;
+  $model=$response['model']??null;$id=$response['id']??null;$request=$response['x_groq']['id']??null;
+  if(!isset($services[$service])||!is_string($model)||!is_string($id)||!is_string($request)||
+     !preg_match('/^chatcmpl-[a-zA-Z0-9_-]{1,120}$/D',$id)||!preg_match('/^req_[a-zA-Z0-9_-]{1,120}$/D',$request)||
+     isset($links[$id])||isset($links[$request])||($response['service_tier']??null)!=='on_demand')
+   throw new DomainException('INVALID_CALL');
+  $pico=null;
+  receiptCost($rates,'groq',$model,$response,$pico);
+  if(!is_int($pico)||$pico<1||$pico>1000000000000000)throw new DomainException('INVALID_COST');
+  $links[$id]=$links[$request]=$i;
+  $rows[]=['service_id'=>$service,'model'=>$model,'receipt_id'=>hash('sha256',$id),
+   'estimated_pico_usd'=>$pico,'statement_pico_usd'=>null,'difference_pico_usd'=>null];
+  $services[$service]['calls']++;
+  $services[$service]['estimated_pico_usd']=($services[$service]['estimated_pico_usd']??0)+$pico;
+  $total+=$pico;
+ }
+ foreach($statement as $line){
+  $key=$line['request_id']??null;$usd=$line['amount_usd']??null;
+  if(!is_string($key)||!isset($links[$key])||!is_string($usd)||
+     !preg_match('/^(0|[1-9][0-9]{0,2})(?:\.([0-9]{1,12}))?$/D',$usd,$m))
+   throw new DomainException('UNMATCHED_CHARGE');
+  $i=$links[$key];$row=$rows[$i];$service=$row['service_id'];
+  if($row['statement_pico_usd']!==null||($line['model']??null)!==$row['model'])
+   throw new DomainException('AMBIGUOUS_CHARGE');
+  $cost=(int)$m[1]*1000000000000+(int)str_pad($m[2]??'',12,'0');
+  $rows[$i]['statement_pico_usd']=$cost;
+  $rows[$i]['difference_pico_usd']=$cost-$row['estimated_pico_usd'];
+  $actual+=$cost;$services[$service]['matched']++;
+  $services[$service]['statement_pico_usd']=($services[$service]['statement_pico_usd']??0)+$cost;
+ }
+ foreach($services as &$service){
+  if($service['matched']!==$service['calls'])$service['statement_pico_usd']=null;
+ }
+ unset($service);
+ return ['scope'=>'USER_SUPPLIED_GROQ_STATEMENT','billable'=>false,'calls'=>count($rows),'matched'=>count($statement),
+  'estimated_pico_usd'=>$total,'statement_pico_usd'=>count($rows)===count($statement)?$actual:null,
+  'services'=>$services,'rows'=>$rows];
 }
 try{
  $rates=json_decode(file_get_contents(__DIR__.'/../config/api_rate_reference.json'),true,32,JSON_THROW_ON_ERROR);
+ if($argc===2&&$argv[1]==='--reconcile-groq'){
+  $raw=stream_get_contents(STDIN,4194305);
+  if(strlen($raw)>4194304)throw new DomainException('INPUT_TOO_LARGE');
+  echo json_encode(reconcileGroq($rates,json_decode($raw,true,64,JSON_THROW_ON_ERROR)),JSON_THROW_ON_ERROR|JSON_PRETTY_PRINT)."\n";
+  exit;
+ }
  if($argc===2&&$argv[1]==='--scenario'){
   // One page, one query, text only. Budget ten link rows from the same endpoint as the client importer. This is an operator worksheet, not a dispatch plan.
   require_once __DIR__.'/../src/Finance/TargetMarginPolicy.php';

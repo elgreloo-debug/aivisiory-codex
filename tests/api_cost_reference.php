@@ -72,3 +72,31 @@ foreach($rows as $row){
   throw new RuntimeException('Unverified price or invalid allocation');
 }
 echo "PASS 35-service estimate, provider allocation, shared inputs and non-billable totals\n";
+
+function compareStatement(array $calls,array $statement,bool $invalid=false):array{
+ $p=proc_open([PHP_BINARY,'scripts/api_cost_reference.php','--reconcile-groq'],[['pipe','r'],['pipe','w'],['pipe','w']],$pipes,dirname(__DIR__));
+ fwrite($pipes[0],json_encode(compact('calls','statement'),JSON_THROW_ON_ERROR));fclose($pipes[0]);
+ $out=stream_get_contents($pipes[1]);fclose($pipes[1]);
+ $error=stream_get_contents($pipes[2]);fclose($pipes[2]);
+ if(proc_close($p)!==($invalid?2:0)||($invalid&&$out!=='')||preg_match('/sensitive|chatcmpl-|req_private/',$out.$error))
+  throw new RuntimeException('Unsafe Groq reconciliation');
+ return $invalid?[]:json_decode($out,true,64,JSON_THROW_ON_ERROR);
+}
+$model='openai/gpt-oss-20b';
+$call=static fn($n)=>['service_id'=>'content','response'=>['model'=>$model,'service_tier'=>'on_demand',
+ 'id'=>'chatcmpl-'.$n,'x_groq'=>['id'=>'req_private'.$n],'choices'=>[['text'=>'sensitive']],
+ 'usage'=>['prompt_tokens'=>1,'completion_tokens'=>1,'total_tokens'=>2]]];
+$calls=[$call(1),$call(2)];
+$one=['request_id'=>'req_private1','model'=>$model,'amount_usd'=>'0.00000053'];
+$alias=['request_id'=>'chatcmpl-1']+$one;
+$two=['request_id'=>'chatcmpl-2','amount_usd'=>'0']+$one;
+$partial=compareStatement($calls,[$one]);
+$full=compareStatement($calls,[$two,$alias]);
+if($partial['statement_pico_usd']!==null||$partial['services']['content']['statement_pico_usd']!==null||
+ $full['statement_pico_usd']!==530000||$full['estimated_pico_usd']!==1060000||$full['billable']||
+ $full['rows'][1]['difference_pico_usd']!==-530000||count($full['services'])!==35)
+ throw new RuntimeException('Groq precision or matching');
+foreach([[$one,$alias],[['amount_usd'=>'-1']+$one],[['request_id'=>'other']+$one],[['model'=>'other']+$one]] as $bad)
+ compareStatement($calls,$bad,true);
+compareStatement([$call(1),$call(1)],[],true);
+echo "PASS Groq exact statement matching, precision, zero charge, duplicates, redaction and incomplete totals\n";
