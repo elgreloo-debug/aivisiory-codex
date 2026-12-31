@@ -190,7 +190,7 @@
   }
   const snapshots=[...document.querySelectorAll('#serp-snapshots details[data-serp-query]')].map(d=>({
    query:d.dataset.serpQuery,market:d.dataset.serpMarket||'US/en',at:d.dataset.serpTime,corrected:d.dataset.serpCorrected==='1',
-   rows:[...d.querySelectorAll('li[data-competitor]')].map(li=>({rank:li.value,host:li.dataset.competitor,title:li.querySelector('span').textContent}))
+   rows:[...d.querySelectorAll('li[data-competitor]')].map(li=>({rank:li.value,host:li.dataset.competitor,title:li.querySelector('span')?.textContent}))
   }));
   for(const s of insights.compareTitles(extracted.title,snapshots)){
    const d=panel(output,'Google TOP 10 · '+s.query+' · '+s.at+' UTC · '+s.market+' / Desktop');
@@ -217,7 +217,7 @@
    const {impressions,clicks,ctr,period}=observed.gsc;
    form('GSC · '+period.start+' – '+period.end+' · '+clicks+' / '+impressions+' · CTR '+ctr.toFixed(2)+'%',
     [t('Scenario target CTR %','Целевой CTR для сценария, %','Цільовий CTR для сценарію, %')],value=>{
-     const n=insights.scenario(impressions,ctr,value.replace(',','.'));
+     const n=insights.scenario(impressions,ctr,value,clicks);
      return n===null?null:t('Click change at the same impressions','Изменение кликов при тех же показах','Зміна кліків за тих самих показів')+' · '+n;
     });
   }
@@ -231,11 +231,11 @@
   }
   form(t('Click scenario · fixed impressions','Сценарий кликов при тех же показах','Сценарій кліків за тих самих показів'),
    [t('Impressions','Показы','Покази'),'CTR %',t('Target CTR %','Целевой CTR %','Цільовий CTR %')],(...v)=>{
-    const n=insights.scenario(...v.map(x=>x.replace(',','.')));return n===null?null:'Δ '+n;
+    const n=insights.scenario(...v);return n===null?null:'Δ '+n;
    });
   form(t('Conversion change · equal periods','Изменение конверсий за равные периоды','Зміна конверсій за рівні періоди'),
    [t('Visits before','Визиты до','Візити до'),t('Converted visits before','Визиты с конверсией до','Візити з конверсією до'),t('Visits after','Визиты после','Візити після'),t('Converted visits after','Визиты с конверсией после','Візити з конверсією після')],(...v)=>{
-    const d=insights.trend(...v.map(Number));return d&&('Δ '+d.total+' · '+t('Traffic','Трафик','Трафік')+' '+d.traffic.toFixed(2)+' · CR '+d.rate.toFixed(2));
+    const d=insights.trend(...v);return d&&('Δ '+d.total+' · '+t('Traffic','Трафик','Трафік')+' '+d.traffic.toFixed(2)+' · CR '+d.rate.toFixed(2));
    });
   form(t('Query intent · word clues','Интент запроса по словам','Намір запиту за словами'),[t('Query','Запрос','Запит')],q=>{
    const r=insights.intent(q,page.body);if(!r)return null;const types={learn:t('Learn','Узнать','Дізнатися'),buy:t('Buy','Купить','Купити'),compare:t('Compare','Сравнить','Порівняти')};

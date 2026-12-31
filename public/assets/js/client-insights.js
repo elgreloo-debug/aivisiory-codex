@@ -47,9 +47,10 @@
     if(['https:','http:'].includes(u.protocol)&&!u.username&&!u.password&&u.hostname!==site.hostname)external.add(u.hostname);
    }catch{}
   }
-  const day=(page.date||'').split('T')[0];
-  const timestamp=Date.parse(day);
-  const dated=/^\d{4}-\d{2}-\d{2}$/.test(day)&&Number.isFinite(timestamp)&&timestamp<=Date.now()&&new Date(timestamp).toISOString().slice(0,10)===day;
+  const raw=typeof page.date==='string'?page.date.trim():'';
+  const day=raw.slice(0,10),timestamp=Date.parse(day);
+  const dated=/^\d{4}-\d{2}-\d{2}(?:[T ](?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-](?:[01]\d|2[0-3]):?[0-5]\d)?)?$/i.test(raw)
+   &&Number.isFinite(timestamp)&&new Date(timestamp).toISOString().slice(0,10)===day&&Date.parse(raw)<=Date.now();
   const flags={summary:Boolean(page.summary),byline:Boolean(page.author),dated,links:external.size>0};
   for(const code of ['H1_COUNT','HEADING_STRUCTURE','NOINDEX_META','SCHEMA_SYNTAX']){
    const status=checks.find(c=>c.code===code)?.status;
@@ -70,12 +71,37 @@
   head.push('<script type="application/ld+json">'+json+'</script>');
   return {title,description,h1,schema:json,head:head.join('\n'),body:'<h1>'+escape(h1)+'</h1>'};
  }
- function scenario(impressions,ctr,target){
-  if([impressions,ctr,target].some(v=>!String(v).trim()||!Number.isFinite(+v)||+v<0)||
-    !Number.isSafeInteger(+impressions)||+ctr>100||+target>100)return null;
-  return Math.round(+impressions*(+target- +ctr)/100);
+ function count(value){
+  if(typeof value==='string'&&/^\d+$/.test(value.trim()))value=Number(value);
+  return Number.isSafeInteger(value)&&value>=0?value:null;
+ }
+ function percent(value){
+  if(typeof value!=='string'&&typeof value!=='number')return null;
+  const text=String(value).trim().replace(',','.');
+  if(text.length>160||!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(text))return null;
+  const [whole,fraction='']=text.split('.');
+  const numerator=BigInt(whole+fraction),denominator=100n*10n**BigInt(fraction.length);
+  return numerator<=denominator?{numerator,denominator}:null;
+ }
+ // Keep decimal rates exact until rounding the change, with ties away from zero.
+ function scenario(impressions,ctr,target,actualClicks=null){
+  const n=count(impressions),to=percent(target);
+  if(n===null||!to)return null;
+  let delta=BigInt(n)*to.numerator,scale=to.denominator;
+  if(actualClicks!==null){
+   const clicks=count(actualClicks);
+   if(clicks===null||clicks>n)return null;
+   delta-=BigInt(clicks)*scale;
+  }else{
+   const from=percent(ctr);
+   if(!from)return null;
+   delta=delta*from.denominator-BigInt(n)*from.numerator*scale;
+   scale*=from.denominator;
+  }
+  return Number((delta+(delta<0n?-1n:1n)*(scale/2n))/scale);
  }
  function trend(visits,orders,now,sales){
+  [visits,orders,now,sales]=[visits,orders,now,sales].map(count);
   if(![visits,orders,now,sales].every(n=>Number.isSafeInteger(n)&&n>=0)||!visits||orders>visits||sales>now)return null;
   const traffic=(now-visits)*orders/visits;
   return {traffic,rate:sales-orders-traffic,total:sales-orders};
@@ -94,7 +120,7 @@
   const search=get('gsc');
   if(search?.metrics){
    const {impressions,clicks}=search.metrics;
-   if(valid(clicks)&&valid(impressions)&&impressions&&clicks<=impressions)
+   if(valid(clicks)&&valid(impressions)&&impressions&&clicks<=impressions&&search.detail.period?.start&&search.detail.period?.end)
     result.gsc={impressions,clicks,ctr:100*clicks/impressions,period:search.detail.period};
   }
   const ga=get('ga4');
@@ -122,18 +148,19 @@
   return result;
  }
  function topics(content,competitors,selected){
-  const own=new Set(words(content)),counts=new Map(),seen=new Set();
+  const own=' '+words(content).join(' ')+' ',counts=new Map(),seen=new Set();
+  const target=new URL(selected);target.hash='';
   if(!Array.isArray(competitors)||competitors.length>10)throw Error('INPUT');
   for(const row of competitors){
    const u=new URL(row.url);u.hash='';
-   if(!['https:','http:'].includes(u.protocol)||u.username||u.password||seen.has(u.href)||u.href===new URL(selected).href||
+   if(!['https:','http:'].includes(u.protocol)||u.username||u.password||seen.has(u.href)||u.href===target.href||
       !Array.isArray(row.keywords)||row.keywords.length>200)throw Error('INPUT');
    seen.add(u.href);
    const phrases=new Set();
    for(const term of row.keywords){
     if(typeof term!=='string'||!clean(term)||term.length>180)throw Error('INPUT');
     const key=words(term).join(' ');
-    if(words(key).some(w=>!own.has(w)))phrases.add(key);
+    if(key&&!own.includes(' '+key+' '))phrases.add(key);
    }
    for(const key of phrases)counts.set(key,(counts.get(key)||0)+1);
   }
@@ -166,21 +193,26 @@
  }
  function compareTitles(title,snapshots){
   const own=new Set(words(title)),seen=new Set(),out=[];
-  if(!own.size)return out;
+  if(!own.size||!Array.isArray(snapshots))return out;
   for(const snapshot of snapshots){
+   if(typeof snapshot?.query!=='string'||!clean(snapshot.query))continue;
    const market=snapshot.market||'US/en',key=JSON.stringify([market,snapshot.query]);
-   if(!snapshot.query||seen.has(key))continue;
+   if(seen.has(key))continue;
    seen.add(key);
-   if(snapshot.corrected)continue;
+   if(snapshot.corrected||!Array.isArray(snapshot.rows))continue;
    const terms=new Set(words(snapshot.query));
    const coverage=set=>[...terms].filter(w=>set.has(w)).length;
-   const rows=[],counts=new Map();
+   if(!terms.size)continue;
+   const rows=[],counts=new Map(),ranks=new Set();
    for(const entry of snapshot.rows){
-    if(!entry.host||!entry.title||!Number.isInteger(entry.rank)||entry.rank<1||entry.rank>10)continue;
+    if(typeof entry?.host!=='string'||!clean(entry.host)||typeof entry.title!=='string'||!clean(entry.title)
+      ||!Number.isInteger(entry.rank)||entry.rank<1||entry.rank>10||ranks.has(entry.rank))continue;
+    ranks.add(entry.rank);
     const values=new Set(words(entry.title));
     rows.push({...entry,hits:coverage(values)});
     for(const term of values)if(term.length>=3&&!own.has(term))counts.set(term,(counts.get(term)||0)+1);
    }
+   rows.sort((a,b)=>a.rank-b.rank);
    if(rows.length)out.push({market,query:snapshot.query,at:snapshot.at,total:terms.size,own:coverage(own),rows,
     gaps:[...counts].filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]).slice(0,10)});
   }

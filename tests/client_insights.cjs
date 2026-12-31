@@ -79,3 +79,31 @@ const incomplete=make('gsc',[a]);
 delete incomplete.saved.result.metrics;
 assert.deepEqual(observed([null,incomplete,make('ga4',[a,b])],scope),{ga4:calc.ga4});
 console.log('PASS full organic top ten, leap day, impossible dates and damaged records');
+
+assert.equal(scenario('1000','2.2','2.25'),1);
+assert.equal(scenario('1000','2.25','2.2'),-1);
+assert.equal(scenario('1000','2.2','2.24999999999999999'),0);
+assert.equal(scenario('1000','2,2','2,25'),1);
+assert.equal(scenario('1000','0','100.000000000000000001'),null);
+for(const bad of ['0xff','1e3','100.5',true,[100],null])assert.equal(scenario(bad,'0','100'),null);
+assert.equal(scenario('100','0','.5'),1);
+assert.equal(trend('0x10','1','50','1'),null);
+assert.deepEqual(trend('100','20','50','5'),trend(100,20,50,5));
+assert.deepEqual(topics('Чай из Китая. Зелёный цвет.',rows,url),[['зелёный чай',2]]);
+assert.deepEqual(topics('ЗЕЛЁНЫЙ-чай',rows,url),[]);
+assert.throws(()=>topics('coffee',[{url:url+'#intro',keywords:['tea']}],url+'#title'));
+for(const date of ['2024-02-29Twrong','2024-02-29T29:00:00Z','2024-02-29T']){
+ assert.equal(citation({date},url,[]).dated,false);
+}
+assert(citation({date:'2024-02-29T10:00:00+02:00'},url,[]).dated);
+console.log('PASS decimal CTR boundaries, literal phrases, fragment exclusion and full timestamp validation');
+assert.equal(scenario(3,33.33,'50',1),1);
+assert.equal(scenario(3,33.33,'50',4),null);
+const missingPeriod=make('gsc',[a]);
+delete missingPeriod.saved.result.detail.period;
+assert.deepEqual(observed([missingPeriod],scope),{});
+const dirty=[null,{query:'broken'}, {query:'tea price',rows:[ten[2],null,ten[0],ten[0],{...ten[1],title:'   '},...ten]}];
+const [unique]=compareTitles('Tea store',dirty);
+assert.deepEqual(unique.rows.map(r=>r.rank),[1,2,3,4,5,6,7,8,9,10]);
+assert.deepEqual(unique.gaps,[['price',10]]);
+console.log('PASS exact observed click baseline and incomplete or repeated SERP ranks');
