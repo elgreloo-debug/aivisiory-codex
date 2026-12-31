@@ -69,7 +69,6 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     assert res.status==200,res.status
                     tab.locator('#advanced-copy').evaluate('(n)=>n.open=true')
                     if '--source-journey' in sys.argv:
-                        from playwright.sync_api import expect
                         labels=json.loads(tab.locator('#factor-index-data').text_content())
                         assert len(labels)==349 and labels['A01']=={'ru':'Коды ответа HTTP','uk':'Коди відповіді HTTP','en':'HTTP status codes'}[locale],labels['A01']
                         panel=tab.locator('#client-launch')
@@ -79,9 +78,14 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                             expect(tab.locator('#analysis-html')).to_have_value(html)
                             panel.locator('button').first.click()
                         else:
+                            calls=[]
                             def capture(route):
+                                calls.append(route.request.url)
                                 assert 'batch_copy=1' in route.request.post_data
-                                route.fulfill(json={'status':'SAVED_CHECK','check_id':5,'report':{'url':'https://large.example/page'},'batch_html':html})
+                                report={'url':'https://large.example/page','source':'LIVE_HTML',
+                                        'data_provenance':{'page_html':'CAPTURE_BOUND_HTML','http_observed_at':'2026-12-01T12:00:00Z'},
+                                        'canonical_factor_report':{'factors':{'B03':{'status':'NEEDS_REVIEW','evidence':{'h1_count':0}}}}}
+                                route.fulfill(json={'status':'SAVED_CHECK','check_id':5,'report':report,'batch_html':html})
                             tab.route('**/page-check',capture)
                             tab.locator('#check-with-batch').click()
                         tab.locator('#client-follow-up').wait_for(timeout=60000)
@@ -89,8 +93,23 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                         assert tab.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),locale
                         tab.locator('#client-follow-up').locator('..').locator('input').fill('Tea')
                         tab.locator('#client-follow-up').click()
-                        panel.locator("ol a[href*=service_report_id]").nth(15).wait_for(timeout=60000)
-                        assert requests==[201]*16,requests
+                        count=16 if locale=='ru' else 17
+                        panel.locator("ol a[href*=service_report_id]").nth(count-1).wait_for(timeout=60000)
+                        assert requests==[201]*count,requests
+                        if locale!='ru':
+                            rerun=tab.locator('#check-with-batch')
+                            old=panel.locator('ol a[href*=service_report_id]').first.get_attribute('href')
+                            html=html.replace('Tea is a drink.', 'Updated page.')
+                            rerun.click()
+                            expect(tab.locator('#analysis-html')).to_have_value(html)
+                            tab.locator('#client-follow-up').wait_for(timeout=60000)
+                            assert len(calls)==2 and requests==[201]*29,(calls,requests)
+                            assert panel.locator('ol a[href*=service_report_id]').first.get_attribute('href')!=old
+                            tab.fill('#analysis-html','<p>Private draft</p>')
+                            rerun.click()
+                            expect(tab.locator('#analysis-html')).to_have_value('<p>Private draft</p>')
+                            assert len(calls)==2 and len(requests)==29
+                            print('PASS',locale,'fresh batch and draft protection',flush=True)
                         assert not errors,errors
                         print('PASS',locale,width,'12 modes + plan, query, history, report',flush=True)
                         ctx.close()
@@ -98,9 +117,16 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     html='<html><body><main><h1>Tea</h1><p>Tea is a drink made by infusing leaves in hot water.</p></main></body></html>'
                     tab.fill('#analysis-html',html)
                     panel=tab.locator('#client-launch')
+                    caption={'ru':'Выбрать файл','uk':'Вибрати файл','en':'Choose file'}[locale]
+                    assert panel.locator('.client-file-picker > span').all_text_contents()==[caption]*3
+                    if width>=1024:
+                        assert tab.locator('#check-page').bounding_box()['width']>=tab.locator('#project-pages').bounding_box()['width']*.99
                     panel.locator('button').first.click()
                     tab.locator('#client-launch progress[value="100"]').wait_for(timeout=60000)
                     assert requests==[201]*12,requests
+                    assert '12/12' in panel.locator('#client-run-status').inner_text()
+                    assert panel.locator('#client-result-list ol li').count()==12
+                    if locale=='ru':assert 'Видимость в ИИ (GEO)' in panel.locator('#client-result-list').inner_text()
                     assert panel.locator('#client-brief').count()==1
                     def paid(count):
                         def post(path,body):

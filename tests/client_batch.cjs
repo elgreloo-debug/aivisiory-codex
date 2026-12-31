@@ -1,8 +1,16 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {modes,matches,create,tasks,compare,exportTable}=require('../public/assets/js/client-batch.js');
+const {modes,matches,create,tasks,headingReading,compare,exportTable}=require('../public/assets/js/client-batch.js');
 const input={url_id:8,url:'https://example.org/item?sku=1',html:'<p>Tea</p>',project:7};
 const result=service=>({id:1,url_id:input.url_id,page_url:input.url,result:{service,url:input.url,project_id:7,version:'v1',scope:'page',source:'html',billing_status:'NOT_BILLABLE',status:'PARTIAL',checks:[{code:'TITLE',status:'ISSUE'}],recommendations:[{problem:'title',priority:'P1',evidence:{rule:'MISSING_TITLE'}}]}});
+const reading={url:input.url,source:'LIVE_HTML',data_provenance:{page_html:'CAPTURE_BOUND_HTML',http_observed_at:'2026-12-01T12:00:00Z'},
+ canonical_factor_report:{factors:{B03:{status:'NEEDS_REVIEW',evidence:{h1_count:0}}}}};
+assert.equal(headingReading(reading,input.url).readings.headings,0);
+assert.equal(headingReading(reading,input.url+'x'),null);
+assert.equal(headingReading({...reading,source:'HTTP_STATUS_ONLY'},input.url),null);
+assert.equal(headingReading(null,input.url),null);
+reading.data_provenance.http_observed_at='2026-02-30T12:00:00Z';
+assert.equal(headingReading(reading,input.url),null);
 (async()=>{
  const page={service:'page_seo'}, saved=result(page.service);
  assert(matches(input,page,saved));

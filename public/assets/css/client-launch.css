@@ -20,3 +20,16 @@
 #client-launch ol{padding-inline-start:1.6rem}
 #client-launch ol li{padding:.35rem 0;border-bottom:1px solid #e6e7f4}
 @media(max-width:575px){#check-page :is(#check-with-batch,#check-published,#client-follow-up){width:100%;margin-inline:0}}
+/* Keep the expanded report across the available width, below the URL picker. */
+.columns:has(>#check-page #advanced-copy[open]){display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+#client-launch{scroll-margin-top:5rem}
+#client-launch .client-file-picker{position:relative;display:inline-flex;align-items:center;justify-content:center;width:fit-content;min-height:44px;padding:.55rem 1rem;border-radius:9px;background:#e7e2ff;color:#392099;font-weight:600;cursor:pointer}
+#client-launch .client-file-picker:hover{background:#dbd3ff}
+#client-launch .client-file-picker:focus-within{outline:3px solid #5936de;outline-offset:3px}
+#client-launch .client-file-picker input[type=file]{position:absolute;inset:0;opacity:0;margin:0;min-height:0;height:100%;cursor:pointer}
+#client-launch #client-run-status:not(:empty){font-weight:600;color:#402880;margin:.5rem 0 1rem}
+#client-launch #client-result-list ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem;padding:0;list-style:none}
+#client-launch #client-result-list li{background:#f8f8ff;border:1px solid #e2e3f6;border-radius:12px;padding:.85rem 1rem;margin:0;font-weight:600;min-width:0}
+#client-launch #client-result-list li a{display:block;font-weight:500;margin-top:.35rem;text-underline-offset:.2rem}
+#client-launch #client-result-list li:focus-within{border-color:#6134df}
+@media(min-width:740px){#client-launch label:has(.client-file-picker){display:flex;flex-wrap:wrap;gap:.75rem;justify-content:space-between;align-items:center}}

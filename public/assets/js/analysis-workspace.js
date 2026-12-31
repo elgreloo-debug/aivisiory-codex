@@ -139,7 +139,7 @@
    uk:['Спершу збережіть або очистьте чернетку та додаткові дані.', 'Перевірку збережено. Для пакета потрібна сторінка без переспрямування, у UTF-8, до 1 МіБ.'],
    en:['Save or clear your draft and additional data first.', 'Check saved. Batch analysis needs a UTF-8 page up to 1 MiB without redirects.']
   }[c.lang==='ua'?'uk':c.lang];
-  const occupied=()=>[...draftFields,byId('client-bundle')].some(field=>field?.value.trim());
+  const occupied=()=>!batch?.canRefresh?.()||draftFields.some(field=>field.id!=='analysis-html'&&field.value.trim());
   const words={
    ru:['Выберите сохранённый адрес или добавьте страницу выше.','Проверяем страницу…','Открыть результаты и задачи','Лимит проверок исчерпан. Повторите через 15 минут.','Проверьте доступ к проекту и обновите страницу.','Не удалось получить отчёт. Проверьте доступность адреса и повторите позже.'],
    uk:['Виберіть збережену адресу або додайте сторінку вище.','Перевіряємо сторінку…','Відкрити результати й завдання','Ліміт перевірок вичерпано. Повторіть через 15 хвилин.','Перевірте доступ до проєкту й оновіть сторінку.','Не вдалося отримати звіт. Перевірте доступність адреси й повторіть пізніше.'],
@@ -182,7 +182,7 @@
     if(withBatch){
      if(occupied())note.append(' '+copyLabel[0]);
      else if(!data.batch_html)note.append(' '+copyLabel[1]);
-     else await batch.runCopy(data.batch_html);
+     else if(!await batch.runCopy(data.batch_html,data.report)&&current())note.append(' '+copyLabel[0]);
     }
    }catch{if(current())note.textContent=words[5];}
    finally{busy=false;live.disabled=!Number(selectedId.value);if(batch)batch.disabled=live.disabled||!batch.runCopy;}

@@ -31,8 +31,18 @@
  const example=add(extra,'pre');
  const bundle=add(add(extra,'label',t('Paste data','Вставьте данные','Вставте дані')),'textarea');
  bundle.id='client-bundle';bundle.maxLength=4194304;bundle.rows=6;bundle.spellcheck=false;
+ // Native file captions use the browser locale, which may differ from the account language.
+ function fileCaption(input){
+  if(!input.parentElement)return;
+  const holder=add(input.parentElement,'span');
+  holder.className='client-file-picker';
+  add(holder,'span',t('Choose file','Выбрать файл','Вибрати файл'));
+  holder.append(input);
+  input.setAttribute('aria-label',input.parentElement.parentElement.firstChild.textContent);
+ }
  const lab=add(add(extra,'label',t('Import Lighthouse JSON for this page','Импорт Lighthouse JSON для этой страницы','Імпорт Lighthouse JSON для цієї сторінки')),'input');
  lab.type='file';lab.id='client-lighthouse';lab.accept='.json,application/json';lab.setAttribute('style','max-width:100%');
+ fileCaption(lab);
  const labStatus=status(extra);
  let fileRevision=0;
  lab.addEventListener('change',async()=>{
@@ -43,11 +53,18 @@
    if(file.size>16777216)throw Error();
    const raw=await file.text();
    if(seq!==fileRevision||version!==revision||prior!==bundle.value||busy)return;
-   bundle.value=batch.lighthouseBundle(raw,prior,{url:url.textContent,project:Number(c.project)});
+   const values=[];
+   bundle.value=batch.lighthouseBundle(raw,prior,{url:url.textContent,project:Number(c.project)},(score,metrics)=>{
+    values.push('Lighthouse '+score+'/100');
+    for(const [key,value] of Object.entries(metrics)){
+     const cls=key==='CLS';
+     values.push(key+' '+value.toLocaleString(lang,{maximumFractionDigits:cls?3:0})+(cls?'':t(' ms',' мс',' мс')));
+    }
+   });
    bundle.dispatchEvent(new Event('input'));
-   labStatus.textContent=t('Lab score added. Review the estimate before starting.',
-    'Лабораторная оценка добавлена. Проверьте стоимость до запуска.',
-    'Лабораторну оцінку додано. Перевірте вартість перед запуском.');
+   labStatus.textContent=values.join(' · ')+' — '+t('Only the lab score will be saved. Review the estimate before starting.',
+    'Сохранится только лабораторная оценка. Проверьте стоимость до запуска.',
+    'Збережеться лише лабораторна оцінка. Перевірте вартість перед запуском.');
   }catch{
    if(seq===fileRevision&&version===revision)labStatus.textContent=t(
     'Check the JSON, URL, date and 16 MiB limit. Existing PageSpeed data is protected.',
@@ -58,6 +75,7 @@
  const backlinks=add(add(extra,'label',t('DataForSEO backlinks JSON · file date','Обратные ссылки DataForSEO JSON · дата файла','Зворотні посилання DataForSEO JSON · дата файлу')),'input');
  backlinks.type='file';backlinks.id='client-backlinks';backlinks.accept=lab.accept;backlinks.setAttribute('style','max-width:100%');
  const linkStatus=status(extra);
+ fileCaption(backlinks);
  backlinks.addEventListener('change',async()=>{
   const file=backlinks.files?.[0],seq=++fileRevision,version=revision,prior=bundle.value;
   backlinks.value='';linkStatus.textContent='';
@@ -84,6 +102,8 @@
  const stop=button(actions,t('Stop after current check','Остановить после текущей проверки','Зупинити після поточної перевірки'),()=>{paused=true;stop.disabled=true;});stop.hidden=true;
  const progress=add(box,'progress');progress.max=100;progress.value=0;progress.setAttribute('aria-label',title);
  const note=status(box),list=panel(box,t('Check results','Результаты проверок','Результати перевірок')),details=add(list,'ol'),output=add(box,'div');
+ list.id='client-result-list';
+ note.id='client-run-status';
  const labels={done:t('Report saved','Отчёт сохранён','Звіт збережено'),running:t('Running','Выполняется','Виконується'),waiting:t('Waiting','Ожидает','Очікує'),failed:t('Failed','Ошибка','Помилка')};
  let active=null,previous=[],busy=false,paused=false,revision=0;
  const payload=()=>({project:c.project,url_id:Number(page.value),url:url.textContent,html:html.value,
@@ -95,7 +115,7 @@
   try{
    const plan=batch.plan(input.bundle||JSON.stringify({project_id:c.project,url:input.url,inputs:{}}),input,input.catalog);
    const counts=plan.rows.reduce((a,r)=>{a.add(c.service_catalog?.[r.service]?.parent_id||r.service);return a;},new Set());
-   estimate.textContent=t('Services','Сервисы','Сервіси')+' '+counts.size+'/35 · '+t('Reports','Отчёты','Звіти')+' '+plan.rows.length+' · USD 0.00';
+   estimate.textContent=t('Next batch · Services','Следующий запуск · Сервисы','Наступний запуск · Сервіси')+' '+counts.size+'/35 · '+t('Reports','Отчёты','Звіти')+' '+plan.rows.length+' · '+t('Free','Бесплатно','Безплатно');
    if(plan.derived?.length)estimate.textContent+=' · '+t('From Google data','Из данных Google','З даних Google')+' — '+plan.derived.map(name).join(', ');
    const total=batch.preview(plan.rows,c.batch_prices);
    estimate.textContent+=' · '+(total===null?t('Paid estimate unavailable','Платный тариф не подтверждён','Платний тариф не підтверджено'):
@@ -132,16 +152,16 @@
  const pageKey=()=>JSON.stringify([page.value,url.textContent]);
  let last=pageKey(),needsEdit=false;
  page.addEventListener('change',()=>{if(last!==pageKey()){last=pageKey();reset(true);}});
- html.addEventListener('input',()=>reset(false));
+ html.addEventListener('input',()=>{publicCopies.delete(pageKey());reset(false);});
  bundle.addEventListener('input',()=>{const stale=needsEdit;reset(false);needsEdit=stale;refresh();});
  function paint(rows){
   details.replaceChildren();
   let done=0,failed=0;
   for(const row of rows){
-   const li=add(details,'li',name(row.service)+' · ');
+   const li=add(details,'li',name(row.service)+(row.state==='done'?'':' · '));
    if(row.state==='done'){
     done++;
-    if(row.page===false)li.append(t('Dataset','Набор данных','Набір даних')+' · ');
+    if(row.page===false)li.append(' · '+t('Dataset','Набор данных','Набір даних'));
     link(li,labels.done+' #'+row.saved.id,'/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:c.project,lang,service_report_id:row.saved.id})+'#service-content');
    }else{
     if(row.state==='failed')failed++;
@@ -149,23 +169,29 @@
    }
   }
   progress.value=Math.round(100*(done+failed)/rows.length);
-  note.textContent=progress.value+'% · '+labels.done+' '+done+'/'+rows.length+' · '+labels.failed+' '+failed;
+  note.textContent=progress.value+'% · '+t('Saved','Сохранено','Збережено')+' '+done+'/'+rows.length+' · '+t('Errors','Ошибок','Помилок')+' '+failed;
  }
+ // Keep ownership of untouched public copies only in this tab, scoped like the draft cache.
  const liveBatch=by('check-with-batch');
+ const publicCopies=new Map();
  if(liveBatch){
-  liveBatch.runCopy=async markup=>{
-   if(busy||html.value.trim()||bundle.value.trim()||typeof markup!=='string')return;
+  liveBatch.canRefresh=()=>!busy&&!bundle.value.trim()&&(!html.value.trim()||publicCopies.get(pageKey())===html.value);
+  liveBatch.runCopy=async (markup,report)=>{
+   if(!liveBatch.canRefresh()||typeof markup!=='string'||!markup.trim())return false;
    html.value=markup;
    html.dispatchEvent(new Event('input',{bubbles:true}));
+   publicCopies.set(pageKey(),html.value);
    by('advanced-copy').open=true;
    box.scrollIntoView({block:'start'});
-   await launch(false);
+   await launch(false,batch.headingReading(report,url.textContent));
+   return true;
   };
   liveBatch.disabled=!Number(page.value);
  }
  if(liveBatch){
   const file=add(add(box,'label',t('Or load a saved HTML file','Или загрузите сохранённую страницу HTML','Або завантажте збережену сторінку HTML')),'input');
   actions.before(file.parentElement);
+  fileCaption(file);
   file.type='file';file.accept='.html,.htm,text/html';file.id='client-html-copy';
   file.addEventListener('change',async()=>{
    const copy=file.files[0],rev=revision;
@@ -200,13 +226,13 @@
   controller.complete(key);
   return result.saved;
  }
- async function launch(resume){
+ async function launch(resume,heading=null){
   if(busy||needsEdit||!Number(page.value)||!html.value.trim())return;
   const rev=revision;
   try{
    if(!resume){
     if(active?.rows.some(row=>row.state==='done'))previous=active.rows;
-    active=batch.create(payload());
+    active=batch.create({...payload(),heading});
    }
    const job=active;
    if(!job||job.scope.html!==html.value||job.scope.url!==url.textContent||job.scope.url_id!==Number(page.value))return;
@@ -300,6 +326,9 @@
  function followUp(job){
   if(!liveBatch||job.rows.some(row=>row.state!=='done')||!batch.nextReports(job,'query').length)return;
   const form=add(output,'section');
+  if(batch.nextReports(job).some(row=>row.service==='monitoring')){
+   add(form,'p',t('One-time check for a missing H1. No schedule will be created.','Разовая проверка отсутствия H1. Регулярные проверки не включаются.','Разова перевірка відсутності H1. Регулярні перевірки не вмикаються.'));
+  }
   const label=add(form,'label',t('Optional search query for a relevance check','Запрос для проверки релевантности (необязательно)','Запит для перевірки релевантності (необов’язково)'));
   const field=add(label,'input');field.type='text';field.maxLength=120;
   const go=button(form,'',async()=>{

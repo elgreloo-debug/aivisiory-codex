@@ -68,6 +68,13 @@ console.log('PASS verified cents only, incomplete or invalid tariff withheld');
   categories:{performance:{score:0}},audits:{private:'DO_NOT_SAVE'}};
  const raw=JSON.stringify(lab);
  const out=lighthouseBundle(raw,'',scope);
+ const audits={'largest-contentful-paint':{numericUnit:'millisecond',numericValue:1234},
+  'cumulative-layout-shift':{numericUnit:'unitless',numericValue:0},
+  'total-blocking-time':{numericUnit:'millisecond',numericValue:-1},
+  'first-contentful-paint':{numericUnit:'seconds',numericValue:3}};
+ let view;
+ assert.equal(lighthouseBundle(JSON.stringify({...lab,audits}),'',scope,(score,metrics)=>{view={score,metrics};}),out);
+ assert.deepEqual(view,{score:0,metrics:{LCP:1234,CLS:0}});
  assert(!out.includes('DO_NOT_SAVE'));
  assert.equal(JSON.parse(out).inputs.pagespeed.lighthouse_performance,0);
  assert.equal(lighthouseBundle(JSON.stringify({lighthouseResult:lab}),'',scope),out);

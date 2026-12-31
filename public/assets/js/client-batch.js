@@ -156,7 +156,7 @@
   return output;
  }
  // Never retain Lighthouse screenshots, request logs, cookies or unrelated audits.
- function lighthouseBundle(raw,existing,scope){
+ function lighthouseBundle(raw,existing,scope,previewLab){
   const fail=()=>{throw Error('LIGHTHOUSE');};
   const input=JSON.parse(raw),report=input?.lighthouseResult??input;
   const score=report?.categories?.performance?.score,at=report?.fetchTime;
@@ -174,6 +174,16 @@
   pack.inputs.pagespeed={observed_at:at.slice(0,19)+'Z',kind:'lab',lighthouse_performance:score};
   const output=JSON.stringify(pack);
   if(output.length>4194304||new TextEncoder().encode(output).length>4194304)fail();
+  // Display optional lab timings locally. Never turn them into field samples.
+  if(typeof previewLab==='function'){
+   const metrics={};
+   for(const [id,label,unit] of [['largest-contentful-paint','LCP','millisecond'],['first-contentful-paint','FCP','millisecond'],['total-blocking-time','TBT','millisecond'],['cumulative-layout-shift','CLS','unitless']]){
+    const audit=report.audits?.[id];
+    if(audit?.numericUnit===unit&&Number.isFinite(audit.numericValue)&&audit.numericValue>=0&&audit.scoreDisplayMode!=='error')
+     metrics[label]=audit.numericValue;
+   }
+   previewLab(Math.round(score*100),metrics);
+  }
   return output;
  }
  function preview(rows,prices){
@@ -244,6 +254,17 @@
   return [...map.values()].sort((a,b)=>a.priority.localeCompare(b.priority)||(a.complexity||4)-(b.complexity||4));
  }
  // Reuse only the saved analyses of this batch. Do not infer traffic or revenue.
+ // The timestamp must come from the captured response, never the user's clock or file metadata.
+ function headingReading(report,url){
+  const at=report?.data_provenance?.http_observed_at;
+  const row=report?.canonical_factor_report?.factors?.B03;
+  const count=row?.evidence?.h1_count;
+  if(!url||report?.url!==url||report?.source!=='LIVE_HTML'||report?.data_provenance?.page_html!=='CAPTURE_BOUND_HTML'||
+     !['OBSERVED','NEEDS_REVIEW'].includes(row?.status)||!Number.isSafeInteger(count)||count<0||
+     typeof at!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(at)||
+     !Number.isFinite(Date.parse(at))||new Date(at).toISOString()!==at.slice(0,-1)+'.000Z')return null;
+  return {observed_at:at,readings:{headings:count},rules:[{id:'missing-h1',metric:'headings',operator:'lt',threshold:1}]};
+ }
  function nextReports(job,query=''){
   const existing=new Set(job.rows.map(row=>row.service));
   const source=job.rows.find(row=>row.service==='page_seo'&&row.state==='done');
@@ -264,6 +285,7 @@
   }
   if(issues.size)put('action_plan',{findings:[...issues.values()]},false);
   if(query.trim())put('search_intent',{query:query.trim(),html:job.scope.html});
+  if(job.scope.heading)put('monitoring',job.scope.heading,false);
   put('history',{});
   put('reports',{report_id:source.saved.id});
   return next;
@@ -295,6 +317,6 @@
    rows.map(row=>'<Row>'+row.map(v=>'<Cell><Data ss:Type="String">'+xml(v)+'</Data></Cell>').join('')+'</Row>').join('')+
    '</Table></Worksheet></Workbook>';
  }
- const api={modes,plan,backlinkBundle,lighthouseBundle,preview,matches,create,tasks,nextReports,compare,exportTable};
+ const api={modes,plan,backlinkBundle,lighthouseBundle,preview,matches,create,tasks,headingReading,nextReports,compare,exportTable};
  if(typeof module!=='undefined')module.exports=api;else root.AIVClientBatch=api;
 })(globalThis);

@@ -205,7 +205,7 @@
   },
   {
     "id": "geo_readiness",
-    "title_ru": "AI Visibility / GEO",
+    "title_ru": "Видимость в ИИ (GEO)",
     "inputs": [
       "url"
     ],
@@ -218,7 +218,7 @@
     "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "AI visibility readiness",
-    "title_uk": "Готовність до AI-пошуку"
+    "title_uk": "Видимість у ШІ (GEO)"
   },
   {
     "id": "ai_mentions",
