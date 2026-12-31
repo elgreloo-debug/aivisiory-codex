@@ -6,6 +6,7 @@ require_once __DIR__.'/../Ui/CheckScore.php';
 use AIVisiory\Seo\ProjectPlan;
 use AIVisiory\ServiceWorkbench\{ServiceJourney,Store as ServiceStore,Catalog as ServiceCatalog};
 require_once __DIR__.'/../ServiceWorkbench/ServiceJourney.php';
+require_once __DIR__.'/IssueLinks.php';
 require_once __DIR__.'/ProjectPlan.php';
 require_once __DIR__.'/../Google/ProjectReports.php';
 require_once __DIR__.'/../Db.php';
@@ -177,6 +178,7 @@ $focus=in_array($filter,['pending','retry','fixed'],true)&&$data['total']?$filte
 <?php if($item['outcome']==='REGRESSION'):?><?=$tr('Новая ошибка','Нова помилка','New issue')?><?php endif?>
 <details class="task-proof"><summary><?=$tr('Что найдено и как проверить','Що виявлено та як перевірити','Evidence and verification')?></summary>
 <p data-proof><?=$e($item['evidence'])?></p><p data-verify><?=$e($item['verification'])?></p></details>
+<?=\AIVisiory\Seo\IssueLinks::html($id,(int)$project,(int)$item['uid'],$lang)?>
 <small><?=$e($item['time'])?> UTC · <?=$e($id)?></small>
 <?php if($item['status']==='DONE'):?>
 <a class="plan-recheck" href="<?=$e($recheck)?>"><?=$tr('Перейти к повторной проверке','Перейти до повторної перевірки','Go to recheck')?> →</a>

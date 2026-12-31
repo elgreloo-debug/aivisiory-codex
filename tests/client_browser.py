@@ -103,16 +103,24 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                         count=17 if locale=='ru' else 18
                         panel.locator("ol a[href*=service_report_id]").nth(count-1).wait_for(timeout=60000)
                         assert requests==[201]*count,requests
+                        shortcuts=tab.locator('#current-results a[href*=service_report_id]')
+                        expect(shortcuts).to_have_count(count)
+                        assert shortcuts.evaluate_all('(a)=>a.map(x=>x.href)')==panel.locator('#client-result-list ol a').evaluate_all('(a)=>a.map(x=>x.href)')
+                        tab.locator('#current-results a[href="#batch-issue-1"]').evaluate('(a)=>a.click()')
+                        expect(tab.locator('#batch-issue-1')).to_have_attribute('open','')
                         expect(panel.locator('#client-keyword-groups')).to_contain_text('TITLE · Tea')
                         if locale!='ru':
                             rerun=tab.locator('#check-with-batch')
-                            old=panel.locator('ol a[href*=service_report_id]').first.get_attribute('href')
+                            counts=panel.locator('#client-result-list li').evaluate_all('(rows)=>rows.map(r=>Number(r.dataset.findings))')
+                            assert len(counts)==count and counts==sorted(counts,reverse=True) and counts[0]>0
+                            seo=panel.locator('#client-result-list li[data-service=page_seo] a')
+                            old=seo.get_attribute('href')
                             html=html.replace('Tea is a drink.', 'Updated page.').replace('<main>','<main><h1>Tea</h1>')
                             rerun.click()
                             expect(tab.locator('#analysis-html')).to_have_value(html)
                             tab.locator('#client-follow-up').wait_for(timeout=60000)
                             assert len(calls)==2 and requests==[201]*30,(calls,requests)
-                            assert panel.locator('ol a[href*=service_report_id]').first.get_attribute('href')!=old
+                            assert seo.get_attribute('href')!=old
                             expect(panel.locator('#client-brief')).to_contain_text('Fixed in HTML' if locale=='en' else 'Виправлено в HTML')
                             expect(tab.locator('#client-follow-up').locator('..')).to_contain_text(
                                 'Compare this HTML with saved page report' if locale=='en' else 'Порівняти поточний HTML зі звітом сторінки')

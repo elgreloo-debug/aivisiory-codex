@@ -59,7 +59,7 @@ final class WorkspaceView {
   }else $out.='<p>'.self::e($labels['none']).'</p>';
   return $out.'<p class="muted">'.self::e($labels['note']).'</p></section>';
  }
- public static function report(?array $saved,array $t,array $actions,array $metrics,string $lang='en'):string {
+ public static function report(?array $saved,array $t,array $actions,array $metrics,string $lang='en',int $project=0):string {
   if(!$saved)return '<p>'.self::e($t['empty']).'</p>';
   $r=$saved['result']??[];if(!is_array($r))$r=[];if(in_array($r['source']??null,['NETWORK_HTTP','CONTROLLED_HTTP_TEST'],true)){$nt=\AIVisiory\NetworkAnalysis\NetworkText::get($lang);$t=array_replace($t,$nt);if($r['source']==='CONTROLLED_HTTP_TEST')$t['limit']=$nt['controlled'].' '.$nt['limit'];}$out='<h2>'.self::e($t['report_prefix']).' #'.(int)$saved['id'].'</h2><p>'.self::e($saved['url']).'</p><p class="muted">'.self::e($t['date']).': '.self::e($saved['created_at']).' · '.self::e($t['version']).': '.self::e($saved['analyzer_version']).'</p><p class="notice">'.self::e($t['limit']).'</p><h3>'.self::e($t['summary']).'</h3><div class="counts">';
   if(isset($r['capture_summary'])){$out.='<p class="notice">HTTP: '.self::e($r['capture_summary']['html_state']).' · '.self::e($r['capture_summary']['page_state']).'</p><p>'.self::e($r['url']).'</p><pre>'.self::e(json_encode(['errors'=>$r['capture_summary']['errors'],'notes'=>$r['capture_summary']['notes']],JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT)).'</pre>';}
@@ -73,6 +73,6 @@ final class WorkspaceView {
   foreach((isset($r['diagnostics'])?[]:(is_array($r['recommendations']??null)?$r['recommendations']:[])) as $rec){if(!is_array($rec))continue;$evidence=[];foreach((is_array($rec['evidence']??null)?$rec['evidence']:[]) as $key=>$v)$evidence[]=($metrics[$key]??$key).': '.(is_bool($v)?($v?$t['yes']:$t['no']):$v);$out.='<article class="recommendation"><strong>'.self::e($t['priority']).': '.self::e($rec['priority']).'</strong><h4>'.self::e($actions[$rec['action_code']]??$rec['action_code']).'</h4><pre>'.self::e($t['evidence']).': '.self::e(implode('; ',$evidence)).'</pre></article>';}
   $out.='<h3>'.self::e($t['metrics']).'</h3><dl class="metrics">';
   foreach((is_array($r['metrics']??null)?$r['metrics']:[]) as $key=>$v)$out.='<div><dt>'.self::e($metrics[$key]??$key).'</dt><dd>'.self::e(is_bool($v)?($v?$t['yes']:$t['no']):($v===''?'—':$v)).'</dd></div>';
-  return $out.'</dl>'.(is_array($r['diagnostics']??null)?\AIVisiory\Audit\DiagnosticView::render($r['diagnostics']+['recommendations'=>(is_array($r['recommendations']??null)?$r['recommendations']:[])],$lang):'');
+  return $out.'</dl>'.(is_array($r['diagnostics']??null)?\AIVisiory\Audit\DiagnosticView::render($r['diagnostics']+['recommendations'=>(is_array($r['recommendations']??null)?$r['recommendations']:[])],$lang,$project,(int)($saved['url_id']??0)):'');
  }
 }

@@ -187,7 +187,8 @@ with sync_playwright() as pw:
     assert '/plan-1/' in p.locator('article').first.inner_text()
     p.locator('[data-tab=late]').click()
     assert p.locator('article').count()==1
-    card.locator('a').click()
+    assert card.locator('.av-issue-links a').count()==2
+    card.locator('a[href$="#action-h1"]').click()
     status=p.locator('#action-h1 select')
     assert status.input_value()=='IN_PROGRESS'
     assert p.evaluate('document.activeElement.id')=='action-h1'

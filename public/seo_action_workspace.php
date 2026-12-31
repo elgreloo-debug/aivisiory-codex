@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/../src/Dashboard/HistoryReturn.php';
+require_once __DIR__.'/../src/Seo/IssueLinks.php';
 require_once __DIR__.'/../src/Seo/FactorGuide.php';
 use AIVisiory\Dashboard\HistoryReturn;
 require_once __DIR__.'/../src/Security.php';
@@ -150,6 +151,39 @@ if(data.error==='ACTION_PLAN_NOT_AVAILABLE')throw Error(planMissing);
 if(!res.ok||data.status!=='OK')throw Error(t.api_error+(data.error||res.status));return data;}
 const factorLabels={ru:{heading:'Покрытие 349 SEO/GEO-факторов',description:'Измерения — не подтверждение полного SEO-соответствия. Отсутствие данных не означает, что ошибок нет.',measured:'Измерено',missing:'Нет измерений',review:'Требуют проверки',categories:'Категории',catalog:'Все 349 факторов: доказательства и рекомендации',search:'Поиск факторов',status:'Статус фактора',showing:'Показано',source:'Источник',evidence:'Доказательства',recommendation:'Рекомендация',limitation:'Ограничение',none:'Измените поиск или фильтр.'},uk:{heading:'Покриття 349 SEO/GEO-факторів',description:'Вимірювання не доводять повної SEO-відповідності. Відсутність даних не означає відсутність проблем.',measured:'Виміряно',missing:'Без вимірювань',review:'Потребують перевірки',categories:'Категорії',catalog:'Усі 349 факторів: докази та рекомендації',search:'Пошук факторів',status:'Статус фактора',showing:'Показано',source:'Джерело',evidence:'Докази',recommendation:'Рекомендація',limitation:'Обмеження',none:'Змініть пошук або фільтр.'},en:{heading:'Coverage of 349 SEO/GEO factors',description:'Measurements do not prove complete SEO compliance. Missing data does not mean a factor passed.',measured:'Measured',missing:'Not measured',review:'Needs review',categories:'Categories',catalog:'All 349 factors: evidence and recommendations',search:'Search factors',status:'Factor status',showing:'Showing',source:'Source',evidence:'Evidence',recommendation:'Recommendation',limitation:'Limitation',none:'Change the search or filter.'}}[<?=json_encode($lang)?>];
 const factorGuide=<?=json_encode(\AIVisiory\Seo\FactorGuide::routes($lang),JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE)?>;
+const issueServices=<?=json_encode(\AIVisiory\Seo\IssueLinks::routes(),JSON_THROW_ON_ERROR)?>;
+const serviceNames=<?=json_encode(array_map(static fn($s)=>\AIVisiory\ServiceWorkbench\Catalog::title($s['id'],$lang,[$s['id']=>$s]),\AIVisiory\ServiceWorkbench\Catalog::all()),JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE)?>;
+function issueLinks(card,key,rows,guide=null){
+ const links=el('div','','av-issue-links'),services=issueServices[key]||[];
+ const current=rows.find(row=>row.factor_id===key);
+ const targets=services.length?services:(guide?[guide.service]:[]);
+ for(const service of targets){
+  if(current?.status==='NOT_MEASURED'&&service===guide?.service)continue;
+  const params=new URLSearchParams({project_id:query.get('project_id'),lang,focus_service:service});
+  if((services.length||guide?.page)&&query.get('url_id'))params.set('url_id',query.get('url_id'));
+  const a=el('a',serviceNames[service]+' →');
+  a.href='/aivisiory/analysis-workspace?'+params+'#service-workbench';links.append(a);
+ }
+ const primary={http_status:'A01',title:'B01',meta_description:'B02',h1:'B03',canonical:'A07',image_alt:'B14',html_lang:'N11',viewport:'A16'}[key];
+ const peers=rows.filter(row=>row.factor_id!==key&&row.status==='NEEDS_REVIEW'&&
+  (services.length?issueServices[row.factor_id]?.[0]===services[0]:guide&&factorGuide[row.factor_id]?.service===guide.service));
+ const target=rows.find(row=>row.factor_id===primary);
+ for(const row of (target?[target,...peers.filter(peer=>peer!==target)]:peers).slice(0,2)){
+  const id='factor-'+row.factor_id,a=el('a',row.factor_id+' · '+row.name+' →');a.href='#'+id;
+  a.onclick=event=>{
+   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();
+   if(!document.getElementById(id)){
+    document.getElementById('factor-search').value='';
+    const status=document.getElementById('factor-status');status.value='all';status.onchange();
+   }
+   const item=document.getElementById(id);if(!item)return;
+   document.getElementById('factor-catalog').open=true;item.open=true;
+   location.hash=id;item.querySelector('summary').focus();item.scrollIntoView({block:'start'});
+  };links.append(a);
+ }
+ if(links.childElementCount)card.append(links);
+}
 function renderFactorCoverage(data){const section=document.getElementById('factor-coverage'),coverage=data.factor_coverage;
  if(!coverage||coverage.total!==349){section.hidden=true;return;}
  section.hidden=false;document.getElementById('factor-coverage-heading').textContent=factorLabels.heading;
@@ -182,6 +216,7 @@ function renderFactorCoverage(data){const section=document.getElementById('facto
     link.href='/aivisiory/analysis-workspace?'+params+'#service-workbench';
     tip.append(' · ',link);card.append(tip);
    }
+   issueLinks(card,row.factor_id,rows,guide);
    const sources={HTML_ONLY:'HTML',HTTP_CAPTURE:({ru:'Ответ сервера',uk:'Відповідь сервера',en:'HTTP response'})[lang]};
    card.append(el('p',factorLabels.source+': '+(sources[row.source]||guide?.input||'—'),'meta'));
    if(Object.keys(row.evidence||{}).length){
@@ -300,6 +335,7 @@ if(verificationLoaded&&filterNodes.verification.value==='verified'&&filterNodes.
 }
 if(!plan.length){list.append(el('p',data.action_plan.length?empty:t.no_findings));return;}
 for(const raw of plan){const step=localStep(raw);const card=el('article','','item');card.id='action-'+step.finding_id;card.tabIndex=-1;card.append(el('div',(priority[step.priority]||step.priority)+' · '+step.finding_id,'priority'),el('h3',step.finding_id==='http_status'&&data.a01?data.a01.action:step.action),el('p',t.evidence+step.evidence),el('p',t.verify+step.verification,'meta'));
+issueLinks(card,step.finding_id,data.factor_coverage?.factors||[]);
 if(step.status==='DONE'&&step.status_updated_at){card.append(el('p',({en:'Marked complete: ',ru:'Отмечено выполненным: ',uk:'Позначено виконаним: '})[<?=json_encode($lang)?>]+step.status_updated_at+' · '+({en:'Not independently verified',ru:'Не подтверждено повторной проверкой',uk:'Не підтверджено повторною перевіркою'})[<?=json_encode($lang)?>],'meta'));}
 const select=el('select','','status');select.setAttribute('aria-label',t.status+step.finding_id);
 for(const [value,label] of Object.entries(labels)){const option=el('option',label);option.value=value;select.append(option);}select.value=labels[step.status]?step.status:'NOT_STARTED';

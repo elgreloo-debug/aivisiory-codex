@@ -143,9 +143,40 @@
   start.disabled=!estimatePlan()||busy||needsEdit||!Number(page.value)||!html.value.trim();
   retry.disabled=busy;stop.hidden=!busy;
  };
+ function resultMenu(){
+  const rail=document.querySelector?.('nav.client-rail');
+  if(!rail)return;
+  const rows=Array.from(details.querySelectorAll('li[data-findings]'));
+  const tasks=Array.from(output.querySelectorAll('#client-brief > details'));
+  const host=add(rail,'div');host.id='current-results';
+  const group=(label,count,expanded)=>{
+   const section=panel(host,label+' · '+count);
+   section.className='v-nav-group';section.open=expanded;return section;
+  };
+  if(tasks.length){
+   const issues=group(t('Issues on this page','Ошибки страницы','Помилки сторінки'),tasks.length,true);
+   for(const [index,task] of tasks.entries()){
+    task.id='batch-issue-'+(index+1);
+    const label=task.querySelector('summary').textContent.split(' · ').slice(2).join(' · ');
+    const a=link(issues,label||task.querySelector('summary').textContent,'#'+task.id);
+    a.onclick=()=>{
+     for(let ancestor=task;ancestor;ancestor=ancestor.parentElement?.closest('details'))ancestor.open=true;
+     task.querySelector('summary').focus({preventScroll:true});task.scrollIntoView({block:'start'});
+    };
+   }
+  }
+  const reports=group(t('Saved reports','Отчёты проверки','Звіти перевірки'),rows.length,!tasks.length);
+  for(const row of rows){
+   const a=link(reports,name(row.dataset.service),row.querySelector('a').href);
+   if(Number(row.dataset.findings)>=0)add(a,'span',row.dataset.findings);
+  }
+  const pivot=rail.querySelector('.cr-brand + a');
+  if(pivot)pivot.after(host);
+ }
  function reset(switched){
   if(!switched&&active?.rows.some(row=>row.state==='done'))previous=active.rows;
   labStatus.textContent='';linkStatus.textContent='';
+  by('current-results')?.remove();
   revision++;active=null;output.replaceChildren();details.replaceChildren();note.textContent='';progress.value=0;retry.hidden=true;
   if(switched){previous=[];bundle.value='';needsEdit=Boolean(html.value)&&page.dataset?.restoredDraft!=='1';if(needsEdit)note.textContent=t('Page changed. Update the HTML.','Страница изменилась. Обновите HTML.','Сторінка змінилась. Оновіть HTML.');}else needsEdit=false;
   refresh();
@@ -158,12 +189,22 @@
  function paint(rows){
   details.replaceChildren();
   let done=0,failed=0;
-  for(const row of rows){
-   const li=add(details,'li',name(row.service)+(row.state==='done'?'':' · '));
+  // Sort the presentation only. Batch execution and retries keep their original order.
+  function findings(row){
+   if(row.state!=='done')return -2;
+   const m=row.saved.result?.metrics||{};
+   const count=m.issues??m.findings_count??m.alerts;
+   return Number.isInteger(count)&&count>=0?count:-1;
+  }
+  for(const row of [...rows].sort((a,b)=>findings(b)-findings(a))){
+   const li=add(details,'li',row.state==='done'?'':name(row.service)+' · ');
    if(row.state==='done'){
     done++;
+    li.setAttribute('data-findings',String(findings(row)));
+    li.setAttribute('data-service',row.service);
+    if(findings(row)>=0)li.append(t('Findings','Замечания','Зауваження')+' '+findings(row)+' · ');
     if(row.page===false)li.append(' · '+t('Dataset','Набор данных','Набір даних'));
-    link(li,labels.done+' #'+row.saved.id,'/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:c.project,lang,service_report_id:row.saved.id})+'#service-content');
+    link(li,name(row.service)+' · '+labels.done+' #'+row.saved.id,'/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:c.project,lang,service_report_id:row.saved.id})+'#service-content');
    }else{
     if(row.state==='failed')failed++;
     li.append(labels[row.state]+(row.error?' · HTTP '+row.error:''));
@@ -238,6 +279,7 @@
    const job=active;
    if(!job||job.scope.html!==html.value||job.scope.url!==url.textContent||job.scope.url_id!==Number(page.value))return;
    const current=()=>revision===rev&&job===active;
+   by('current-results')?.remove();
    busy=true;paused=false;stop.disabled=false;refresh();output.replaceChildren();list.open=true;
    await job.run(send,paint,current,()=>paused);
    if(!current())return;
@@ -393,8 +435,14 @@
    const row=[item.dataset?name(item.dataset):job.scope.url,item.priority,levels[item.complexity],item.problem,item.fix,item.steps,item.test,item.report];
    rows.push(row);
    const task=panel(brief,(item.dataset?name(item.dataset)+' · ':'')+row.slice(1,4).join(' · '));
-   for(const i of [4,5,6,7])if(row[i])add(task,'p',cols[i]+' — '+row[i]);
+   const related=add(task,'div');related.className='av-issue-links';
+   link(related,t('Report','Отчёт','Звіт')+' #'+item.report,'/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:c.project,lang,service_report_id:item.report})+'#service-content');
+   if(!item.dataset)for(const id of c.issue_links?.[item.rule]||[]){
+    link(related,name(id)+' →','/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:c.project,lang,url_id:job.scope.url_id,focus_service:id})+'#service-workbench');
+   }
+   for(const i of [4,5,6])if(row[i])add(task,'p',cols[i]+' — '+row[i]);
   }
+  resultMenu();
   if(items.length){
    for(const excel of [false,true])button(output,excel?'Excel XML':'CSV',()=>{
     const blob=new Blob([batch.exportTable(rows,excel)],{type:excel?'application/xml':'text/csv;charset=utf-8'});
