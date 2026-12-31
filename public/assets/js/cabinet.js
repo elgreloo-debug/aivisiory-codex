@@ -35,10 +35,21 @@
   sync();
   const picker=document.getElementById('active-project');
   if(picker){
-    const selected=picker.value;
+    // The browser may restore the previous form draft over the server's selected project.
+    const selected=picker.querySelector('option[selected]')?.value??picker.value;
     const update=()=>document.body.toggleAttribute('data-picking',picker.value!==selected);
     picker.addEventListener('change',update);
-    window.addEventListener('pageshow',update);
+    const restore=()=>{
+      picker.value=selected;
+      update();
+    };
+    window.addEventListener('pageshow',restore);
+    picker.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&picker.value!==selected){
+        event.preventDefault();
+        restore();
+      }
+    });
   }
   const menu=document.querySelector('.account-links');
   if(menu){

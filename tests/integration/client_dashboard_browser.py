@@ -1,7 +1,7 @@
 """Invoked by client_dashboard_fixture.php on a fresh loopback server."""
 import os
 import re
-from urllib.parse import urlencode
+from urllib.parse import parse_qs, urlencode, urlsplit
 from playwright.sync_api import sync_playwright
 address=os.environ['DASHBOARD_ADDRESS']
 if not re.fullmatch(r'127\.0\.0\.1:[0-9]+',address):
@@ -185,6 +185,30 @@ with sync_playwright() as pw:
         navigate('.project-switcher button')
         verify('/saved' not in today.inner_text() and today.get_attribute('data-step') in ('2','3'),'no carry-over to empty project')
         verify(p.locator('.summary strong').all_text_contents()==['53','0','0'] and p.locator('.service-reports').count()==0,'empty project')
+        # A browser can restore an unsubmitted choice over a different server-rendered report.
+        p.set_viewport_size({'width':{'en':1366,'ru':390,'uk':320}[code],'height':844})
+        verify(visit(q+'&queue=issues&report_sort=oldest')==200,'filtered project')
+        picker=p.locator('#active-project')
+        other=os.environ['OTHER']
+        def check_selection(expected,host):
+            verify(picker.input_value()==expected and p.locator('h1').first.inner_text()==host,'project matches report')
+            verify(p.locator('body[data-picking]').count()==0,'no restored pending selection')
+            verify(p.evaluate('document.documentElement.scrollWidth<=innerWidth'),'switcher fits')
+            target=p.locator('.client-rail .cr-brand').first.get_attribute('href')
+            verify(parse_qs(urlsplit(target).query).get('project_id')==[expected],'sidebar matches report')
+            verify(p.locator('html').get_attribute('lang')==code,'switch preserves language')
+        picker.select_option(other)
+        picker.press('Escape')
+        check_selection(project,'large.example')
+        picker.select_option(other)
+        navigate('.project-switcher button')
+        check_selection(other,'second.example')
+        verify('report_sort=' not in p.url and 'queue=' not in p.url,'reset project filters')
+        p.go_back()
+        check_selection(project,'large.example')
+        verify('queue=issues' in p.url and 'report_sort=oldest' in p.url,'restore original filters')
+        p.go_forward()
+        check_selection(other,'second.example')
         p.set_viewport_size({'width':1280,'height':860})
         verify(visit(q)==200 and p.evaluate('document.body.scrollWidth<=innerWidth'),'desktop width')
         p.keyboard.press('Tab')

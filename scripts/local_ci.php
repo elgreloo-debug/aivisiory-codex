@@ -178,7 +178,7 @@ try {
         if ($profile==='google-import') {
             launchLocal(['python3','-B','tests/client_browser.py','--google-import'],$log);
         } elseif ($profile==='client-dashboard') {
-            foreach (['project_lifecycle_v523','dashboard_latest','google_project_reports','client_dashboard_fixture'] as $test)
+            foreach (['project_lifecycle_v523','dashboard_latest','project_report_scope','google_project_reports','client_dashboard_fixture'] as $test)
                 launchLocal([PHP_BINARY,"tests/integration/$test.php"],$log);
             if (preg_match('/(?:Warning|Notice|Fatal error|Deprecated|Parse error):/i',file_get_contents($log)))
                 throw new RuntimeException('PHP diagnostics during dashboard verification');

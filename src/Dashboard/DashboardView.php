@@ -213,7 +213,7 @@ final class DashboardView {
   $disabled=$validProjects===[]?' disabled':'';
   $title=$locale==='en'?'Your projects':($locale==='uk'?'Ваші проєкти':'Ваши проекты');$desc=$locale==='en'?'Select a project to view its saved URLs, analyses and reports.':($locale==='uk'?'Виберіть проєкт, щоб переглянути його URL, аналізи й звіти.':'Выберите проект, чтобы посмотреть его URL, анализы и отчёты.');
   $crumbs=Breadcrumbs::render([Breadcrumbs::home($locale),['label'=>$locale==='en'?'Dashboard':($locale==='uk'?'Панель':'Личный кабинет')]],$locale);
-  $switcher='<form method="get" action="/aivisiory/dashboard" class="project-switcher" id="projects" tabindex="-1"><input type="hidden" name="lang" value="'.$e($locale).'"><label for="active-project">'.$e($d['select_project']).'</label><select id="active-project" name="project_id"'.$disabled.'>'.$options.'</select><button type="submit"'.$disabled.'>'.$e($locale==='en'?'Select':($locale==='uk'?'Обрати':'Выбрать')).'</button></form>';
+  $switcher='<form method="get" action="/aivisiory/dashboard" class="project-switcher" id="projects" tabindex="-1" autocomplete="off"><input type="hidden" name="lang" value="'.$e($locale).'"><label for="active-project">'.$e($d['select_project']).'</label><select id="active-project" name="project_id"'.$disabled.'>'.$options.'</select><button type="submit"'.$disabled.'>'.$e($locale==='en'?'Select':($locale==='uk'?'Обрати':'Выбрать')).'</button></form>';
   $publicLang=$locale==='uk'?'ua':$locale;
   $dashboardLabel=['en'=>'Dashboard','ru'=>'Личный кабинет','uk'=>'Особистий кабінет'][$locale];
   $languageLabel=['en'=>'Language','ru'=>'Язык','uk'=>'Мова'][$locale];

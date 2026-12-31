@@ -1058,7 +1058,7 @@ if(summary){
     }
     const pair=node('div','v-pair');
     pair.append(trend([ordered.map(r=>r.passed),ordered.map(r=>r.issues)],names,ordered.map(r=>r.date)),
-      distribution(t('Результаты проверок','Результати перевірок','Check results'),names,[passed,issues],[palette[2],palette[3]]));
+      distribution(t('Результаты проверок','Результати перевірок','Check results'),names,[passed,issues],[palette[0],palette[3]]));
     const scope=link(t('По текущей странице истории · Изменить фильтры →','За сторінкою історії · Змінити фільтри →','Current history page · Edit filters →'),'#recent-reports','v-scope');
     summary.after(scope,pair);
   }
@@ -1552,7 +1552,7 @@ if(report){
     if(measured>0){
       const percent=Math.round(100*passed/measured);
       count.replaceChildren(node('b','',t('Проверки пройдены','Перевірки пройдено','Checks passed')),
-        ring([passed,issues],[percent>=80?'#00a657':'#cc7100','#e6e9f5'],percent+'%'),
+        ring([passed,issues],[percent>=80?palette[0]:'#cc7100','#e6e9f5'],percent+'%'),
         node('span',percent>=80?'v-ok':'v-warn',passed+' / '+measured));
     }
     const title=q(':scope > dl.metrics dd',report)?.textContent.trim();

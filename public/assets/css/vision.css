@@ -984,8 +984,8 @@ body .av-mast :is(.av-balance,.v-bell,details.account-links>summary){
 }
 body .av-mast .av-balance{color:#565477;font-size:13px;margin-inline-start:auto}
 body .av-mast .av-balance strong{font-size:16px;color:#17172f;letter-spacing:-.025em}
-body .av-mast .av-balance svg,
-body nav.client-rail a.v-wallet-link:not(:hover,[aria-current]) svg{color:#087950}
+body .av-mast .av-balance svg{color:#087950}
+body nav.client-rail a.v-wallet-link:not(:hover,[aria-current]) svg{color:#6450d6}
 body .av-mast .v-bell{width:40px;justify-content:center;margin:0;padding:0}
 body .av-mast :is(.av-balance,.v-bell) svg{width:21px;height:21px;flex:none}
 body .av-mast :is(.av-balance,.v-bell):hover{color:#5226de}
@@ -1192,14 +1192,14 @@ body main details.av-help-note{
  background:var(--hint-bg);border-color:var(--hint-edge);color:#29455c
 }
 body main details.av-help-note:is([data-topic=sources],[data-topic=wallet],[data-topic=speed]){
- --hint-ink:#08655f;--hint-edge:#bce6dd;--hint-bg:#eefbf7
+ --hint-ink:#4936a9;--hint-edge:#ded8fa;--hint-bg:#f6f5ff
 }
 body main details.av-help-note:is([data-topic=delete],[data-topic=security],[data-topic=monitor],[data-topic=demo]){
  --hint-ink:#854509;--hint-edge:#f4d9ab;--hint-bg:#fff8e9
 }
 body main details.av-help-note>summary,body main details.av-help-note strong{color:var(--hint-ink)}
-body main #project-sources a.av-source{color:#08655f}
-body.client-dashboard main .av-kpi:first-child .av-label svg{color:#176ab3;background:#e7f3ff}
+body main #project-sources a.av-source{color:#5040b2}
+body.client-dashboard main .av-kpi:first-child .av-label svg{color:#6049d5;background:#efecff}
 body.client-dashboard main .cr-lead .go-audit{color:#14568d;border-color:#b7d6f0;background:#f5fbff}
 body.client-dashboard main .cr-lead .go-audit:hover{background:#e1f1ff;color:#104975}
 body.client-dashboard main .av-filters a:not([aria-current]):not(.active){background:#edf5fb;color:#20577d}
@@ -1211,7 +1211,7 @@ body.client-dashboard main .av-filters a:not([aria-current]):not(.active){backgr
 #project-highlights b{flex:none}
 #project-overview .av-unrated,#project-highlights .av-unrated{background:#edf2f8;color:#435266;border-radius:7px;padding:4px 8px;font-size:.8rem}
 #project-highlights .v-row b.v-ok{background:#def7ed;color:#096346}
-#project-highlights .v-card:first-child .v-row svg{background:#def7ed;color:#08734d}
+#project-highlights .v-card:first-child .v-row svg{background:#efecff;color:#614bd7}
 #project-highlights .v-card h2{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px}
 body main #service-intro .av-help-note p strong{display:block;margin-bottom:.2rem}
 @media(max-width:420px){

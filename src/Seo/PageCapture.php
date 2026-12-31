@@ -11,7 +11,7 @@ require_once __DIR__.'/ContentReview.php';
 
 /** Compare bounded observations. Never execute client HTML or fetch a URL here. */
 final class PageCapture {
- public const VERSION='page-capture-content-20261220-v1';
+ public const VERSION='page-capture-content-20261231-v2';
  private static function check(bool $ok):void {
   if(!$ok)throw new \InvalidArgumentException('INVALID_HTML_INPUT');
  }
