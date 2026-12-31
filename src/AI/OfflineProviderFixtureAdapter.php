@@ -7,10 +7,9 @@ require_once dirname(__DIR__).'/Platform/OfflineProviderTransport.php';
 /** Connects only allowlisted DEMO response fixtures to the existing AI schema validator. */
 final class OfflineProviderFixtureAdapter {
  public static function normalize(array $prepared,string $provider,string $case='success',?\AIVisiory\Platform\OfflineProviderTransport $transport=null):array {
-  if(!in_array($provider,['groq','claude','anthropic'],true))throw new \InvalidArgumentException('UNKNOWN_AI_PROVIDER');
+  if($provider!=='groq')throw new \InvalidArgumentException('UNKNOWN_AI_PROVIDER');
   if(!in_array($case,['success','error'],true))throw new \InvalidArgumentException('UNKNOWN_FIXTURE_CASE');
-  $canonical=$provider==='groq'?'groq':'anthropic';
-  $operation=$canonical==='groq'?($case==='error'?'groq.chat_completions.error':'groq.chat_completions'):($case==='error'?'anthropic.messages.error':'anthropic.messages');
+  $operation=$case==='error'?'groq.chat_completions.error':'groq.chat_completions';
   $transport??=new \AIVisiory\Platform\OfflineProviderTransport();
   $response=$transport->request($operation);
   if($response['http_status']<200||$response['http_status']>=300){

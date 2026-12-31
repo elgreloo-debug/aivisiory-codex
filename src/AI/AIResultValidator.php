@@ -9,7 +9,7 @@ final class AIResultValidator {
   if(($prepared['execution_mode']??null)!=='OFFLINE_PREPARATION'||!in_array($prepared['service_id']??null,OfflineAIService::SUPPORTED,true))throw new \InvalidArgumentException('Invalid preparation contract');
   if(strlen($json)>131072)throw new \InvalidArgumentException('Response too large');
   try{$data=json_decode($json,true,32,JSON_THROW_ON_ERROR);}catch(\JsonException $e){throw new \InvalidArgumentException('Invalid JSON',0,$e);}
-  // Both Groq JSON-object mode and Claude use the same canonical {findings:[...]} contract.
+  // Groq and OpenAI use the same canonical {findings:[...]} contract.
   // Reject unknown envelope keys and legacy bare arrays rather than silently changing the schema.
   if(!is_array($data)||array_is_list($data)||array_keys($data)!==['findings']||!is_array($data['findings'])||!array_is_list($data['findings'])||count($data['findings'])>30)throw new \InvalidArgumentException('Expected findings object with a list of at most 30 findings');
   $data=$data['findings'];
