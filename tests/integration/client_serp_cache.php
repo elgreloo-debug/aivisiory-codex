@@ -71,6 +71,29 @@ try{
  $display['organic']=[[1,'other.example','Title',true],[2,'www.large.example','Own',true]];
  ob_start();SerpPanel::panel([['at'=>'2026-12-03']+$display],'large.example','uk');$markup=ob_get_clean();
  verifySerp(str_contains($markup,'data-competitor="other.example"')&&!str_contains($markup,'data-competitor="www.large.example"'));
+ $brand='АвтоНова-Д';
+ $sample=$send(GoogleSerp::task($brand,'UA/uk'));
+ $goto='https://google.com/goto?url=abc';
+ $sample['tasks'][0]['result'][0]['items'][1]['url']=$goto;
+ $page='https://large.example/tea';
+ $conversion=['status_code'=>20000,'tasks_error'=>0,'tasks'=>[['status_code'=>20000,
+  'path'=>['v3','appendix','goto_url_converter'],'data'=>['goto_urls'=>[$goto]],'result_count'=>1,
+  'result'=>[['goto'=>$goto,'url'=>$page.'?srsltid=A-b_9']]]]];
+ $exact=GoogleSerp::pageInput($sample,$conversion,$brand,'UA/uk',$page);
+ verifySerp($exact['rows'][0]['position']===2&&$exact['rows'][0]['url']===$page&&!str_contains(json_encode($exact),'srsltid'));
+ foreach([$page.'/other',$page.'?sku=2',$page.'?srsltid=X&sku=3',$page.'#hide',null] as $wrong){
+  $invalid=$conversion;
+  $invalid['tasks'][0]['result'][0]['url']=$wrong;
+  try{GoogleSerp::pageInput($sample,$invalid,$brand,'UA/uk',$page);throw new LogicException('Wrong page');}
+  catch(UnexpectedValueException $e){verifySerp($e->getMessage()==='PAGE_POSITION_UNCONFIRMED');}
+ }
+ $invalid=$conversion;
+ $invalid['tasks'][0]['result'][0]['goto'].='mismatch';
+ try{GoogleSerp::pageInput($sample,$invalid,$brand,'UA/uk',$page);throw new LogicException('Unrelated conversion');}
+ catch(UnexpectedValueException $e){verifySerp($e->getMessage()==='UNBOUND_REDIRECT');}
+ foreach(['-word','word -exclude','site:example.com'] as $invalid){
+  try{GoogleSerp::task($invalid);throw new LogicException('Search operator');}catch(InvalidArgumentException $e){}
+ }
  echo "PASS SERP cache, receipt cost, tenant scope, pending reconciliation, competitor titles\n";
 }finally{
  $db->prepare('DELETE FROM google_serp_snapshots WHERE project_id=?')->execute([$project]);$f->cleanup();

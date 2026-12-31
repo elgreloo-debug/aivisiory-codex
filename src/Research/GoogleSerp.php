@@ -20,7 +20,7 @@ final class GoogleSerp
     public static function task(string $keyword,string $market='US/en'): array
     {
         // Plain phrases only. Search operators and optional chargeable features are excluded.
-        if (!preg_match('/^[\pL\pN]+(?: [\pL\pN]+)*$/uD',$keyword) || strlen($keyword)>120
+        if (!preg_match('/^[\pL\pN]+(?:[ -][\pL\pN]+)*$/uD',$keyword) || strlen($keyword)>120
             || preg_match('/\b(?:OR|AND|NOT|AROUND)\b/i',$keyword)) {
             throw new \InvalidArgumentException('INVALID_PHRASE');
         }
@@ -92,6 +92,58 @@ final class GoogleSerp
         return ['task'=>$task['id'],'cost'=>$cost,'at'=>gmdate('Y-m-d H:i:s',$time->getTimestamp()),
             'report'=>['market'=>$market,'keyword'=>$keyword,'suggestion'=>$suggestion,'position'=>$position,'organic'=>array_values($rows),
                 'questions'=>$questions,'related'=>$related,'sources'=>$sources,'domain_cited'=>$domainCited,'features'=>array_keys($features)]];
+    }
+
+    // Offline, caller-supplied evidence. Never follow, persist or display a Google redirect.
+    public static function pageInput(array $receipt,array $conversion,string $keyword,string $market,string $page):array
+    {
+        $host=self::directHost($page);
+        if(!$host||str_contains($page,'#'))throw new \InvalidArgumentException('INVALID_PAGE');
+        $parsed=self::parse($receipt,$keyword,$host,$market);
+        if($parsed['report']['suggestion']!=='')throw new \UnexpectedValueException('CORRECTED_QUERY');
+        $items=$receipt['tasks'][0]['result'][0]['items'];
+        $redirects=$destinations=[];
+        foreach($items as $item){
+            if($item['type']!=='organic')continue;
+            $url=$item['url']??'';
+            if(in_array(self::directHost($url),['google.com','www.google.com'],true)&&parse_url($url,PHP_URL_PATH)==='/goto')
+                $redirects[$url]=true;
+        }
+        if($conversion!==[]){
+            $task=$conversion['tasks'][0]??[];
+            $requested=$task['data']['goto_urls']??[];
+            $results=$task['result']??[];
+            if(isset($conversion['_fixture'])||($conversion['status_code']??null)!==20000||
+                ($conversion['tasks_error']??null)!==0||count($conversion['tasks']??[])!==1||
+                ($task['status_code']??null)!==20000||($task['path']??null)!==['v3','appendix','goto_url_converter']||
+                !is_array($requested)||!array_is_list($requested)||!$requested||count($requested)>10||
+                !is_array($results)||!array_is_list($results)||count($requested)!==count($results)||
+                count($results)!==($task['result_count']??null))throw new \UnexpectedValueException('BAD_CONVERSION');
+            foreach($results as $row){
+                $key=$row['goto']??null;
+                if(!is_string($key)||!isset($redirects[$key])||!in_array($key,$requested,true)||
+                    array_key_exists($key,$destinations)||!array_key_exists('url',$row))
+                    throw new \UnexpectedValueException('UNBOUND_REDIRECT');
+                $destinations[$key]=$row['url'];
+            }
+        }
+        $match=null;
+        foreach($items as $item){
+            if($item['type']!=='organic')continue;
+            $url=$item['url']??'';
+            $to=isset($redirects[$url])?($destinations[$url]??null):$url;
+            if(self::directHost($to)!==$host)continue;
+            // Only an appended Google tracking parameter may differ. Preserve business parameters verbatim.
+            $suffix=str_contains($page,'?')?'&':'?';
+            if($to!==$page&&!(str_starts_with($to,$page.$suffix)&&
+                preg_match('/^srsltid=[a-zA-Z0-9_-]{1,256}$/D',substr($to,strlen($page)+1))&&
+                !preg_match('/[?&]srsltid=/i',$page)))continue;
+            $position=$item['rank_group'];
+            if($match===null||$position<$match['position'])$match=['url'=>$page,'position'=>$position,'title'=>$item['title']??''];
+        }
+        if(!$match)throw new \UnexpectedValueException('PAGE_POSITION_UNCONFIRMED');
+        return ['observed_at'=>str_replace(' ','T',$parsed['at']).'Z','keyword'=>$keyword,
+            'location'=>$market.' desktop','rows'=>[$match]];
     }
 
     // Read provider labels, never fetch a redirect or infer the rank of a specific URL.
