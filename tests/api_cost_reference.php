@@ -20,16 +20,24 @@ checkReceipt('dataforseo',$api,['_fixture'=>true]+$data,null,true);
 $model='openai/gpt-oss-120b';
 $usage=['prompt_tokens'=>1000,'completion_tokens'=>1000,'total_tokens'=>2000,'prompt_tokens_details'=>['cached_tokens'=>500]];
 checkReceipt('groq',$model,compact('model','usage'),960);
+foreach(['gpt-5.4-nano'=>1360,'gpt-5.4-mini'=>4913,'gpt-5.4'=>16375] as $key=>$estimate){
+ checkReceipt('openai',$key,['model'=>$key,'usage'=>$usage],$estimate);
+ checkReceipt('openai',$key,['model'=>$key,'usage'=>$usage,'service_tier'=>'priority'],null,true);
+}
+checkReceipt('openai','gpt-5.4-mini',['model'=>'gpt-5.4-mini-2026-03-17','usage'=>$usage],4913);
+checkReceipt('openai','gpt-5.4-mini',compact('model','usage'),null,true);
 $usage['total_tokens']=0;
 checkReceipt('groq',$model,compact('model','usage'),null,true);
 $model='claude-sonnet-4-6';
 $usage=['input_tokens'=>1000,'output_tokens'=>1000];
-checkReceipt('anthropic',$model,compact('model','usage'),18000);
-$usage['cache_creation_input_tokens']=100;
+checkReceipt('claude',$model,compact('model','usage'),null,true);
+
 checkReceipt('anthropic',$model,compact('model','usage'),null,true);
 $payment=['status'=>'COMPLETED','seller_receivable_breakdown'=>['paypal_fee'=>['currency_code'=>'USD','value'=>'0.49']]];
 checkReceipt('paypal','capture',$payment,490000);
 checkReceipt('paypal','capture',['status'=>'PENDING']+$payment,null,true);
 checkReceipt('google','gsc',[],0);
 checkReceipt('google','merchant',[],null);
+$csv=shell_exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg(__DIR__.'/../scripts/api_cost_reference.php').' --csv');
+if(!$csv||preg_match('/anthropic|claude/i',$csv)||!str_contains($csv,'groq,')||substr_count($csv,'openai,gpt-5.4')!==9)throw new RuntimeException('Invalid provider export');
 echo "PASS offline provider cost classification and rejection tests\n";
