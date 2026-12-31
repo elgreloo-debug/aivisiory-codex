@@ -55,6 +55,28 @@
     'Перевірте JSON, адресу, дату й розмір до 16 МіБ. Наявні дані PageSpeed не замінюються.');
   }
  });
+ const backlinks=add(add(extra,'label',t('DataForSEO backlinks JSON · file date','Обратные ссылки DataForSEO JSON · дата файла','Зворотні посилання DataForSEO JSON · дата файлу')),'input');
+ backlinks.type='file';backlinks.id='client-backlinks';backlinks.accept=lab.accept;backlinks.setAttribute('style','max-width:100%');
+ const linkStatus=status(extra);
+ backlinks.addEventListener('change',async()=>{
+  const file=backlinks.files?.[0],seq=++fileRevision,version=revision,prior=bundle.value;
+  backlinks.value='';linkStatus.textContent='';
+  if(!file||busy)return;
+  try{
+   if(file.size>16777216)throw Error();
+   const raw=await file.text();
+   if(seq!==fileRevision||version!==revision||prior!==bundle.value||busy)return;
+   const next=batch.backlinkBundle(raw,prior,{url:url.textContent,project:Number(c.project)},file.lastModified);
+   if(next===null){
+    linkStatus.textContent=t('No rows in this index sample. No check added.','В выборке индекса нет строк. Проверка не добавлена.','У вибірці індексу немає рядків. Перевірку не додано.');
+    return;
+   }
+   bundle.value=next;bundle.dispatchEvent(new Event('input'));
+   linkStatus.textContent=t('Links added. Review the estimate.','Ссылки добавлены. Проверьте стоимость.','Посилання додано. Перевірте вартість.');
+  }catch{
+   if(seq===fileRevision&&version===revision)linkStatus.textContent=t('Check exact URL, JSON and duplicates.','Проверьте точный URL, JSON и дубли.','Перевірте точну URL, JSON і дублікати.');
+  }
+ });
  const estimate=status(box),availability=panel(extra,t('Missing inputs','Каких данных не хватает','Яких даних бракує'));
  const gaps=add(availability,'ul');
  const actions=add(box,'div'),start=button(actions,title,()=>launch(false));
@@ -94,7 +116,7 @@
  };
  function reset(switched){
   if(!switched&&active?.rows.some(row=>row.state==='done'))previous=active.rows;
-  labStatus.textContent='';
+  labStatus.textContent='';linkStatus.textContent='';
   revision++;active=null;output.replaceChildren();details.replaceChildren();note.textContent='';progress.value=0;retry.hidden=true;
   if(switched){previous=[];bundle.value='';needsEdit=Boolean(html.value)&&page.dataset?.restoredDraft!=='1';if(needsEdit)note.textContent=t('Page changed. Update the HTML.','Страница изменилась. Обновите HTML.','Сторінка змінилась. Оновіть HTML.');}else needsEdit=false;
   refresh();

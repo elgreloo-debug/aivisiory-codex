@@ -119,6 +119,42 @@
   }
   return {rows,derived,missing:allowed.filter(id=>!all.has(id))};
  }
+ // Only keep page-level evidence. An empty index result cannot start a paid run.
+ function backlinkBundle(raw,existing,scope,modified){
+  const check=ok=>{if(!ok)throw Error('BACKLINKS');};
+  const body=JSON.parse(raw),task=body?.tasks?.[0],result=task?.result?.[0];
+  const target=scope.url,host=new URL(target).hostname.replace(/^www\./,'');
+  check(Number.isSafeInteger(scope.project)&&scope.project>0&&Number.isSafeInteger(modified)&&
+   modified>=Date.UTC(2000,0,1)&&modified<=Date.now()+300000);
+  check(body.status_code===20000&&Array.isArray(body.tasks)&&body.tasks.length===1&&task?.status_code===20000&&
+   JSON.stringify(task.path)==='["v3","backlinks","backlinks","live"]'&&task.data?.target===target&&
+   (task.data.backlinks_status_type??'live')==='live'&&Array.isArray(task.result)&&task.result.length===1&&
+   result?.target===target&&Number.isSafeInteger(result.total_count)&&result.total_count>=0);
+  const items=result.items===null?[]:result.items;
+  check(Array.isArray(items)&&items.length===result.items_count&&items.length<=1000&&
+   result.total_count>=items.length&&(items.length>0||result.total_count===0));
+  const pack=existing.trim()?JSON.parse(existing):{project_id:scope.project,url:target,inputs:{}};
+  check(pack?.project_id===scope.project&&pack.url===target&&pack.inputs&&typeof pack.inputs==='object'&&
+   !Array.isArray(pack.inputs)&&!Object.hasOwn(pack.inputs,'backlinks'));
+  if(!items.length)return null;
+  const rows=[],seen=new Set();
+  for(const item of items){
+   check(item.url_to===target&&item.is_lost===false&&typeof item.url_from==='string'&&
+    item.url_from.length<=2048&&!/[?#]/.test(item.url_from));
+   const from=new URL(item.url_from),domain=from.hostname.replace(/^www\./,'');
+   check(['http:','https:'].includes(from.protocol)&&!from.username&&!from.password&&domain!==host&&
+    !domain.endsWith('.'+host)&&!host.endsWith('.'+domain)&&!seen.has(from.href));
+   seen.add(from.href);
+   check(item.dofollow==null||typeof item.dofollow==='boolean');
+   check(item.anchor==null||(typeof item.anchor==='string'&&item.anchor.length<=500));
+   rows.push({source_url:from.href,target_url:target,anchor:item.anchor??null,nofollow:item.dofollow==null?null:!item.dofollow});
+  }
+  pack.inputs.backlinks={target_url:target,rows,observed_at:new Date(modified).toISOString().slice(0,19)+'Z',
+   scope:'DataForSEO exact URL (file timestamp)',complete:false,sampled:true};
+  const output=JSON.stringify(pack);
+  check(new TextEncoder().encode(output).length<=4194304);
+  return output;
+ }
  // Never retain Lighthouse screenshots, request logs, cookies or unrelated audits.
  function lighthouseBundle(raw,existing,scope){
   const fail=()=>{throw Error('LIGHTHOUSE');};
@@ -234,6 +270,6 @@
    rows.map(row=>'<Row>'+row.map(v=>'<Cell><Data ss:Type="String">'+xml(v)+'</Data></Cell>').join('')+'</Row>').join('')+
    '</Table></Worksheet></Workbook>';
  }
- const api={modes,plan,lighthouseBundle,preview,matches,create,tasks,compare,exportTable};
+ const api={modes,plan,backlinkBundle,lighthouseBundle,preview,matches,create,tasks,compare,exportTable};
  if(typeof module!=='undefined')module.exports=api;else root.AIVClientBatch=api;
 })(globalThis);

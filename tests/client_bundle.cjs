@@ -77,3 +77,22 @@ console.log('PASS verified cents only, incomplete or invalid tariff withheld');
    assert.throws(()=>lighthouseBundle(JSON.stringify({...lab,...patch}),'',scope));
  console.log('PASS exact Lighthouse URL, scope and date, duplicate exclusion and redaction');
 }
+{
+ const {backlinkBundle}=require('../public/assets/js/client-batch.js');
+ const row={url_to:url,url_from:'https://other.test/page',is_lost:false,dofollow:true,extra:'omit-me'};
+ const build=(items,total=items?.length??0)=>JSON.stringify({status_code:20000,tasks:[{status_code:20000,
+  path:['v3','backlinks','backlinks','live'],data:{target:url},result:[{target:url,items,total_count:total,items_count:items?.length??0}]}]});
+ const read=(raw,prior='')=>backlinkBundle(raw,prior,scope,Date.now());
+ const good=read(build([row],15));
+ assert(!good.includes('omit-me'));
+ const data=plan(good,scope,catalog).rows.find(r=>r.service==='backlinks').data;
+ assert.equal(data.rows[0].nofollow,false);
+ assert.equal(data.complete,false);
+ assert.equal(read(build(null)),null);
+ assert.throws(()=>read(build(null,2)));
+ assert.throws(()=>read(build([row]),good));
+ assert.throws(()=>read(build([row,row])));
+ for(const patch of [{url_to:url+'wrong'},{url_from:url},{is_lost:true},{url_from:'https://a.test/?key=1'},{dofollow:1}])
+  assert.throws(()=>read(build([{...row,...patch}])));
+ console.log('PASS scoped backlink sample, empty response, redaction, duplicates and relations');
+}
