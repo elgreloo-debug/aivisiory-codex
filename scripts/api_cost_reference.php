@@ -93,6 +93,33 @@ function reconcileGroq(array $rates,array $input):array {
   $services[$service]['estimated_pico_usd']=($services[$service]['estimated_pico_usd']??0)+$pico;
   $total+=$pico;
  }
+ // Normalized console logs provide evidence of usage, never a per-request invoice.
+ $logs=$input['usage_log']??[];
+ if(!is_array($logs)||!array_is_list($logs)||count($logs)>1000)throw new DomainException('INVALID_LOG');
+ $index=[];$used=[];$matchedLogs=0;
+ foreach($logs as $j=>$log){
+  $suffix=$log['request_suffix']??null;
+  if(!is_string($suffix)||!preg_match('/^[a-zA-Z0-9]{4}$/D',$suffix)||!is_int($log['utc']??null)||
+     !is_string($log['model']??null)||!is_int($log['status']??null)||$log['status']<100||$log['status']>599)
+   throw new DomainException('INVALID_LOG');
+  positiveUnits($log['input']??null);positiveUnits($log['output']??null);
+  if($log['status']===200)$index[$suffix][]=$j;
+ }
+ foreach($calls as $i=>$call){
+  $r=$call['response'];$rows[$i]['usage_log_matched']=false;
+  $matches=[];
+  foreach($index[substr($r['x_groq']['id'],-4)]??[] as $j){
+   $log=$logs[$j];
+   if(is_int($r['created']??null)&&$r['created']>0&&abs($r['created']-$log['utc'])<=5&&
+      $r['model']===$log['model']&&$r['usage']['prompt_tokens']===$log['input']&&
+      $r['usage']['completion_tokens']===$log['output'])$matches[]=$j;
+  }
+  if(!$matches)continue;
+  if(count($matches)!==1||isset($used[$matches[0]]))throw new DomainException('AMBIGUOUS_LOG');
+  $used[$matches[0]]=true;
+  $rows[$i]['usage_log_matched']=true;
+  ++$matchedLogs;
+ }
  foreach($statement as $line){
   $key=$line['request_id']??null;$usd=$line['amount_usd']??null;
   if(!is_string($key)||!isset($links[$key])||!is_string($usd)||
@@ -111,7 +138,8 @@ function reconcileGroq(array $rates,array $input):array {
   if($service['matched']!==$service['calls'])$service['statement_pico_usd']=null;
  }
  unset($service);
- return ['scope'=>'USER_SUPPLIED_GROQ_STATEMENT','billable'=>false,'calls'=>count($rows),'matched'=>count($statement),
+ return ['usage_log_matched'=>$matchedLogs,'unmatched_log_rows'=>count($logs)-$matchedLogs,
+  'scope'=>'USER_SUPPLIED_GROQ_STATEMENT','billable'=>false,'calls'=>count($rows),'matched'=>count($statement),
   'estimated_pico_usd'=>$total,'statement_pico_usd'=>count($rows)===count($statement)?$actual:null,
   'services'=>$services,'rows'=>$rows];
 }

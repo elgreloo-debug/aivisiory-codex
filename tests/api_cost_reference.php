@@ -73,9 +73,9 @@ foreach($rows as $row){
 }
 echo "PASS 35-service estimate, provider allocation, shared inputs and non-billable totals\n";
 
-function compareStatement(array $calls,array $statement,bool $invalid=false):array{
+function compareStatement(array $calls,array $statement,bool $invalid=false,array $usage_log=[]):array{
  $p=proc_open([PHP_BINARY,'scripts/api_cost_reference.php','--reconcile-groq'],[['pipe','r'],['pipe','w'],['pipe','w']],$pipes,dirname(__DIR__));
- fwrite($pipes[0],json_encode(compact('calls','statement'),JSON_THROW_ON_ERROR));fclose($pipes[0]);
+ fwrite($pipes[0],json_encode(compact('calls','statement','usage_log'),JSON_THROW_ON_ERROR));fclose($pipes[0]);
  $out=stream_get_contents($pipes[1]);fclose($pipes[1]);
  $error=stream_get_contents($pipes[2]);fclose($pipes[2]);
  if(proc_close($p)!==($invalid?2:0)||($invalid&&$out!=='')||preg_match('/sensitive|chatcmpl-|req_private/',$out.$error))
@@ -100,3 +100,13 @@ foreach([[$one,$alias],[['amount_usd'=>'-1']+$one],[['request_id'=>'other']+$one
  compareStatement($calls,$bad,true);
 compareStatement([$call(1),$call(1)],[],true);
 echo "PASS Groq exact statement matching, precision, zero charge, duplicates, redaction and incomplete totals\n";
+$timed=$call(1);
+$timed['response']['created']=1790000000;
+$log=['request_suffix'=>'ate1','utc'=>1789999999,'input'=>1,'output'=>1,'model'=>$model,'status'=>200];
+$observed=compareStatement([$timed],[],false,[$log]);
+if($observed['usage_log_matched']!==1||$observed['matched']!==0||$observed['statement_pico_usd']!==null)
+ throw new RuntimeException('Log treated as invoice');
+foreach([['input'=>2],['utc'=>1789999990],['model'=>'unrelated'],['status'=>400],['request_suffix'=>'abcd']]as $patch)
+ if(compareStatement([$timed],[],false,[$patch+$log])['usage_log_matched']!==0)throw new RuntimeException('Wrong log match');
+compareStatement([$timed],[],true,[$log,$log]);
+echo "PASS Groq log matching independent from charges, mismatches and collisions\n";
