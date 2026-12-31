@@ -40,9 +40,13 @@ with sync_playwright() as pw:
     assert p.goto(selected).status==200
     assert p.locator('#workspace-page-picker').input_value()==env['URLID']
     assert p.request.get(selected.replace('project_id='+project+'&','project_id='+env['OTHER']+'&')).status==422
+    languages=p.locator('.av-language')
+    languages.locator('summary').click()
     for lang in ('en','uk'):
-        link=p.locator('header nav a',has_text='UA' if lang=='uk' else 'EN').first
+        link=languages.locator(f'.locale-switch a[lang="{lang}"]')
+        assert link.is_visible() and link.inner_text()=={'en':'English','uk':'Українська'}[lang]
         assert parse_qs(link.get_attribute('href').split('?',1)[1].split('#')[0])['url_id']==[env['URLID']]
+    languages.locator('summary').click()
     assert p.locator('#selected-url').inner_text()=='https://large.example/saved'
     menu=p.locator('#seo-menu')
     assert menu.locator('[data-kind=core]').count()==35
@@ -60,7 +64,7 @@ with sync_playwright() as pw:
     assert path.endswith('#factor-A01') and 'url_id='+env['URLID'] in path
     assert p.goto(path).status==200
     p.wait_for_selector('#factor-catalog[open] #factor-A01[open]')
-    assert p.locator('#factor-catalog-list details').count()==349
+    assert p.locator('#factor-catalog-list > details').count()==349
     assert p.goto(selected).status==200
     assert p.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
     print('PASS page menu, 349 factors, evidence link and page identity')

@@ -325,32 +325,52 @@
   quote.id='batch-quote';
  }
  function followUp(job){
-  if(!liveBatch||job.rows.some(row=>row.state!=='done')||!batch.nextReports(job,'query').length)return;
+  const next=query=>batch.nextReports(job,query,previous);
+  if(!liveBatch||job.rows.some(row=>row.state!=='done')||!next('query').length)return;
   const form=add(output,'section');
-  if(batch.nextReports(job).some(row=>row.service==='keyword_recommendations')){
+  if(next().some(row=>row.service==='keyword_recommendations')){
    add(form,'p',t('Group phrases from the title and H1–H3. Search volume is unavailable.','Сгруппируем фразы из названия страницы и заголовков H1–H3. Частотность запросов неизвестна.','Згрупуємо фрази з назви сторінки й заголовків H1–H3. Частотність запитів невідома.'));
   }
-  if(batch.nextReports(job).some(row=>row.service==='monitoring')){
+  const verification=next().find(row=>row.service==='fix_verification');
+  if(verification){
+   add(form,'p',t('Compare this HTML with saved page report','Сравнить текущий HTML с отчётом страницы','Порівняти поточний HTML зі звітом сторінки')+' #'+verification.data.report_id);
+  }
+  if(next().some(row=>row.service==='monitoring')){
    add(form,'p',t('One-time check for a missing H1. No schedule will be created.','Разовая проверка отсутствия H1. Регулярные проверки не включаются.','Разова перевірка відсутності H1. Регулярні перевірки не вмикаються.'));
   }
   const label=add(form,'label',t('Optional search query for a relevance check','Запрос для проверки релевантности (необязательно)','Запит для перевірки релевантності (необов’язково)'));
   const field=add(label,'input');field.type='text';field.maxLength=120;
   const go=button(form,'',async()=>{
    if(busy||active!==job)return;
-   const rows=batch.nextReports(job,field.value);
+   const rows=next(field.value);
    if(!rows.length)return;
    job.rows.push(...rows);
    await launch(true);
   });
   go.id='client-follow-up';
   const describe=()=>{
-   const rows=batch.nextReports(job,field.value);
+   const rows=next(field.value);
    go.disabled=!rows.length;
    go.textContent=t('Run','Запустить','Запустити')+' · '+rows.map(r=>name(r.service)).join(' · ');
   };
   field.addEventListener('input',describe);describe();
  }
  function render(job){
+  const verification=job.rows.find(row=>row.service==='fix_verification'&&row.state==='done');
+  const delta=verification?.saved?.result?.detail?.comparison;
+  if(delta?.status==='COMPARABLE'&&[delta.new_issues,delta.resolved_issues,delta.persistent_issues].every(Array.isArray)){
+   const box=panel(output,t('Repeat HTML check','Повторная проверка HTML','Повторна перевірка HTML'));
+   box.id='client-verification';
+   add(box,'p',[
+    t('Resolved','Исправлено','Виправлено')+' · '+delta.resolved_issues.length,
+    t('New','Новых','Нових')+' · '+delta.new_issues.length,
+    t('Still present','Осталось','Залишилося')+' · '+delta.persistent_issues.length
+   ].join('   /   '));
+   for(const [id,title] of [[verification.data.report_id,t('Before','До','До')],[verification.saved.id,t('After','После','Після')]]){
+    link(box,title+' #'+id,'/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:c.project,lang,service_report_id:id})+'#service-content');
+    box.append(document.createTextNode(' '));
+   }
+  }
   const phrases=job.rows.find(row=>row.service==='keyword_recommendations'&&row.state==='done')?.saved?.presentation?.heading_phrases;
   if(phrases){
    const section=panel(output,phrases.title);

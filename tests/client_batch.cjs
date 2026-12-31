@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {modes,matches,create,tasks,headingReading,compare,exportTable}=require('../public/assets/js/client-batch.js');
+const {modes,matches,create,nextReports,tasks,headingReading,compare,exportTable}=require('../public/assets/js/client-batch.js');
 const input={url_id:8,url:'https://example.org/item?sku=1',html:'<p>Tea</p>',project:7};
 const result=service=>({id:1,url_id:input.url_id,page_url:input.url,result:{service,url:input.url,project_id:7,version:'v1',scope:'SELECTED_SUPPLIED_PAGE',source:'USER_SUPPLIED_HTML',billing_status:'NOT_BILLABLE',status:'PARTIAL',checks:[{code:'TITLE',status:'ISSUE'}],recommendations:[{problem:'title',priority:'P1',evidence:{rule:'MISSING_TITLE'}}]}});
 const reading={url:input.url,source:'LIVE_HTML',data_provenance:{page_html:'CAPTURE_BOUND_HTML',http_observed_at:'2026-12-01T12:00:00Z'},
@@ -37,10 +37,16 @@ assert.equal(headingReading(reading,input.url),null);
  b.rows[0].saved.id=2;
  b.rows[0].saved.result.checks[0].status='PASS';
  assert.equal(compare(before,b.rows)[0].fixed,true);
+ const repeated={scope:{...input,catalog:{fix_verification:{}}},rows:b.rows};
+ const verify=prior=>nextReports(repeated,'',prior).find(row=>row.service==='fix_verification');
+ assert.deepEqual(verify(before).data,{report_id:1,html:input.html});
+ assert.equal(verify([]),undefined);
+ assert.equal(verify([...before,...before]),undefined);
+ assert.equal(verify(b.rows),undefined);
  for(const tamper of [r=>r.saved.url_id=9,r=>r.saved.page_url+='2',r=>r.saved.id=2,r=>r.saved.result.version='v2',
   r=>r.saved.result.service='content',r=>r.saved.result.project_id=8,r=>r.state='failed',r=>r.page=false,
   r=>r.data={html:input.html,http_evidence:{}},r=>r.saved.result.checks.push(r.saved.result.checks[0])]){
-  const wrong=structuredClone(before);tamper(wrong[0]);assert.deepEqual(compare(wrong,b.rows),[]);
+  const wrong=structuredClone(before);tamper(wrong[0]);assert.deepEqual(compare(wrong,b.rows),[]);assert.equal(verify(wrong),undefined);
  }
  before[0].saved.result.url+='2';assert.equal(compare(before,b.rows).length,0);
  const stop=create(input);

@@ -81,6 +81,8 @@ try{
   putenv("SAVED_CHECK=$check");
   $snapshot->execute([$check,$t]);
   $fullBefore=$snapshot->fetchColumn();
+  exec("python3 tests/integration/dashboard_factor_links.py",$lines,$factorExit);
+  if($factorExit)throw new RuntimeException("DASHBOARD_FACTOR_LINKS");
   // More than one read batch and one result page. Keep the original dashboard totals intact.
   for ($i=1;$i<=11;$i++) {
    $extraUrl='https://large.example/plan-'.$i.'/';

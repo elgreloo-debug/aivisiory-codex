@@ -335,6 +335,17 @@ list.append(card);}
 if((c.stale_progress||[]).length){list.prepend(el('p',t.stale,'error'));}}
 request(null).then(data=>{
  render(data);
+ if(['#factor-review','#factor-missing'].includes(location.hash)){
+  const catalog=document.getElementById('factor-catalog');
+  if(data.factor_coverage?.factors?.length===349&&!catalog.hidden){
+   const filter=document.getElementById('factor-status');
+   catalog.open=true;
+   filter.value=location.hash==='#factor-review'?'NEEDS_REVIEW':'NOT_MEASURED';
+   filter.dispatchEvent(new Event('change'));
+   filter.focus({preventScroll:true});
+   catalog.scrollIntoView({block:'start'});
+  }
+ }
  if(/^#factor-(catalog|[A-P][0-9]{2})$/.test(location.hash)){
   const catalog=document.getElementById('factor-catalog'),item=document.getElementById(location.hash.slice(1));
   if(!catalog.hidden&&item&&catalog.contains(item)){

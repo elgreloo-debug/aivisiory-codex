@@ -1108,3 +1108,6 @@ body .av-mast details.account-links>summary{border-radius:22px}
 #project-overview div.av-source span{color:#63657b}
 @media(max-width:58rem){#project-overview{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:44rem),(min-width:70rem) and (max-width:78rem){.av-url{grid-template-columns:1fr auto;gap:.5rem;justify-items:start}.av-url a:first-child{grid-column:1/-1;max-width:100%}}
+#project-overview .av-factor-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.35rem .95rem;justify-self:stretch;font-size:.8rem}
+#project-overview .av-factor-links a:first-child{grid-column:auto;white-space:normal;color:#4b486f}
+#project-overview .av-factor-links a[href$="#factor-review"]{color:#a13e00}

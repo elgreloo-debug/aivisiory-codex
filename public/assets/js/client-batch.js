@@ -267,7 +267,7 @@
      !Number.isFinite(Date.parse(at))||new Date(at).toISOString()!==at.slice(0,-1)+'.000Z')return null;
   return {observed_at:at,readings:{headings:count},rules:[{id:'missing-h1',metric:'headings',operator:'lt',threshold:1}]};
  }
- function nextReports(job,query=''){
+ function nextReports(job,query='',previous=[]){
   const existing=new Set(job.rows.map(row=>row.service));
   const source=job.rows.find(row=>row.service==='page_seo'&&row.state==='done');
   if(!source||!matches(job.scope,source,source.saved))return [];
@@ -289,13 +289,15 @@
   put('keyword_recommendations',{html:job.scope.html,heading_phrases:true});
   if(query.trim())put('search_intent',{query:query.trim(),html:job.scope.html});
   if(job.scope.heading)put('monitoring',job.scope.heading,false);
+  const prior=comparableBaseline(previous,source);
+  if(prior){
+   const data={html:job.scope.html,report_id:prior.id};
+   if(new TextEncoder().encode(JSON.stringify(data)).length<=1048576)put('fix_verification',data);
+  }
   put('history',{});
   put('reports',{report_id:source.saved.id});
   return next;
  }
- function compare(previous,rows){
-  const changes=[];
-  // The quick comparison only covers equivalent HTML-only runs. Dataset reports have their own scope rules.
   function eligible(row){
    const saved=row?.saved,r=saved?.result;
    if(row?.state!=='done'||row.page===false||!modes.includes(row.service)||!r||
@@ -306,15 +308,22 @@
    if(row.data&&Object.keys(row.data).some(key=>key!=='html'))return false;
    return r.checks.every(c=>typeof c?.code==='string'&&c.code.length>0)&&new Set(r.checks.map(c=>c.code)).size===r.checks.length;
   }
+ function comparableBaseline(previous,row){
+  if(!eligible(row))return null;
+  const prior=previous.filter(p=>p.service===row.service);
+  if(prior.length!==1||!eligible(prior[0]))return null;
+  const base=prior[0].saved,saved=row.saved;
+  if(String(base.url_id)!==String(saved.url_id)||base.id>=saved.id)return null;
+  if(['url','project_id','version'].some(k=>!base.result[k]||base.result[k]!==saved.result[k]))return null;
+  return base;
+ }
+ function compare(previous,rows){
+  const changes=[];
+  // The quick comparison only covers equivalent HTML-only runs. Dataset reports have their own scope rules.
   for(const row of rows){
-   if(!eligible(row))continue;
-   const {service,saved}=row;
-   const prior=previous.filter(p=>p.service===service);
-   if(prior.length!==1||!eligible(prior[0]))continue;
-   const base=prior[0].saved;
-   if(String(base.url_id)!==String(saved.url_id)||base.id>=saved.id)continue;
-   const r=saved.result,b=base.result;
-   if(['url','project_id','version'].some(k=>!b[k]||b[k]!==r[k]))continue;
+   const base=comparableBaseline(previous,row);
+   if(!base)continue;
+   const {service,saved}=row,r=saved.result,b=base.result;
    const old=new Map(b.checks.map(c=>[c.code,c.status]));
    for(const c of r.checks){
     const before=old.get(c.code);

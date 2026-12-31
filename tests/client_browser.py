@@ -114,10 +114,23 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                             assert len(calls)==2 and requests==[201]*30,(calls,requests)
                             assert panel.locator('ol a[href*=service_report_id]').first.get_attribute('href')!=old
                             expect(panel.locator('#client-brief')).to_contain_text('Fixed in HTML' if locale=='en' else 'Виправлено в HTML')
+                            expect(tab.locator('#client-follow-up').locator('..')).to_contain_text(
+                                'Compare this HTML with saved page report' if locale=='en' else 'Порівняти поточний HTML зі звітом сторінки')
+                            with tab.expect_response(lambda r:r.url.endswith('/api/local-reports') and r.request.method=='POST'
+                                    and r.request.post_data_json.get('service')=='fix_verification',timeout=60000) as verification:
+                                tab.locator('#client-follow-up').click()
+                            assert verification.value.status==201
+                            assert 'service_report_id='+str(verification.value.request.post_data_json['data']['report_id']) in old
+                            panel.locator('ol a[href*=service_report_id]').nth(17).wait_for(timeout=60000)
+                            assert requests==[201]*36,requests
+                            changes=panel.locator('#client-verification')
+                            expect(changes.locator('a')).to_have_count(2)
+                            assert changes.locator('a').first.get_attribute('href')==old
+                            expect(changes).to_contain_text(re.compile(r'(Resolved|Виправлено) · [1-9]'))
                             tab.fill('#analysis-html','<p>Private draft</p>')
                             rerun.click()
                             expect(tab.locator('#analysis-html')).to_have_value('<p>Private draft</p>')
-                            assert len(calls)==2 and len(requests)==30
+                            assert len(calls)==2 and len(requests)==36
                             print('PASS',locale,'fresh batch and draft protection',flush=True)
                         assert not errors,errors
                         print('PASS',locale,width,'12 modes + plan, phrases, query, history, report',flush=True)

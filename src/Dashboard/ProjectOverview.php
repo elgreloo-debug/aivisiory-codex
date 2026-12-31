@@ -3,6 +3,8 @@ declare(strict_types=1);
 namespace AIVisiory\Dashboard;
 
 use AIVisiory\Ui\CheckScore;
+use AIVisiory\Seo\StoredFactorCoverage;
+require_once __DIR__.'/../Seo/StoredFactorCoverage.php';
 
 final class ProjectOverview
 {
@@ -25,6 +27,27 @@ final class ProjectOverview
             ' AND '.$filters[$queue].' ORDER BY c.issues DESC,pu.id DESC LIMIT 4 OFFSET '.(($page-1)*4));
         $q->execute([$tenant,$project]);
         $rows=$q->fetchAll(\PDO::FETCH_ASSOC);
+        // Read only the four visible snapshot summaries, without sorting full reports.
+        $ids=array_values(array_filter(array_column($rows,'check_id')));
+        if($ids){
+            $marks=implode(',',array_fill(0,count($ids),'?'));
+            $q=$db->prepare("SELECT c.id,c.url_id,c.report_json->'$.factor_coverage_summary' AS summary
+              FROM seo_page_checks c JOIN project_urls u ON u.id=c.url_id
+                AND u.project_id=c.project_id AND u.tenant_id=c.tenant_id
+              WHERE c.tenant_id=? AND c.project_id=? AND c.id IN ($marks)
+                AND BINARY (c.report_json->>'$.url')=BINARY u.url
+                AND JSON_LENGTH(c.report_json,'$.canonical_factor_report.factors')=349");
+            $q->execute([$tenant,$project,...$ids]);
+            while($entry=$q->fetch(\PDO::FETCH_ASSOC)){
+                $coverage=StoredFactorCoverage::read(['factor_coverage_summary'=>json_decode((string)$entry['summary'],true)]);
+                if(!$coverage)continue;
+                foreach($rows as $index=>$row){
+                    if($row['check_id']===$entry['id']&&$row['id']===$entry['url_id']){
+                        $rows[$index]['coverage']=array_intersect_key($coverage,array_flip(['measured','needs_review','not_measured']));
+                    }
+                }
+            }
+        }
         $q=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=? AND project_id=? AND user_id=?');
         $q->execute([$tenant,$project,$user]);
         $reports=(int)$q->fetchColumn();
@@ -67,7 +90,18 @@ final class ProjectOverview
                 ($row['issues']?$t('Ошибки','Помилки','Issues').' · '.(int)$row['issues']:$t('Нет ошибок','Без помилок','No issues'));
             $out.='<div class="av-url"><a href="'.$href.'">'.$e($row['url']).'</a><a class="'.(!$done?'av-pending':($row['issues']?'av-issues':'av-clear')).'" href="'.$href.'">'.$status.
                 ($row['score']===null?'':' · '.round((float)$row['score']).'/100').'</a><a href="'.$run.'">'.
-                ($done?$t('Повторить','Повторити','Recheck'):$t('Проверить','Перевірити','Analyze')).' →</a></div>';
+                ($done?$t('Повторить','Повторити','Recheck'):$t('Проверить','Перевірити','Analyze')).' →</a>';
+            if(isset($row['coverage'])){
+                $coverage=$row['coverage'];
+                $out.='<div class="av-factor-links"><a href="'.$href.'#factor-catalog">'.
+                    $t('Измерено факторов','Виміряно факторів','Factors measured').' · '.$coverage['measured'].'/349</a>';
+                foreach(['needs_review'=>['review',$t('Требуют внимания','Потребують уваги','To review')],
+                         'not_measured'=>['missing',$t('Нужны данные','Потрібні дані','Data needed')]] as $key=>[$hash,$label]){
+                    if($coverage[$key])$out.='<a href="'.$href.'#factor-'.$hash.'">'.$label.' · '.$coverage[$key].'</a>';
+                }
+                $out.='</div>';
+            }
+            $out.='</div>';
         }
         if(!$data['rows'])$out.='<p>'.$t('Нет страниц для этого фильтра.','Немає сторінок для цього фільтра.','No pages match this filter.').'</p>';
         $out.='<div class="av-pages-head"><a href="'.$action.'&amp;plan=1">'.$t('План исправлений','План виправлень','Fix plan') .' →</a>';

@@ -19,6 +19,18 @@ try{
  $check=\AIVisiory\Seo\PageCheckHistory::save($db,$tenant,$project,$overview['home'],$owner,$report);
  $issues=\AIVisiory\Dashboard\ProjectOverview::load($db,$tenant,$owner,$project,'issues',1);
  ok523($issues['stats']['pending']===0&&(int)$issues['rows'][0]['check_id']===$check,'pending to issues');
+ ok523(!isset($issues['rows'][0]['coverage']),'no inferred factors on old report');
+ require_once __DIR__.'/../../src/Seo/PageReportPipeline.php';
+ $full=\AIVisiory\Seo\PageReportPipeline::analyze('<html><head><title>Tea</title></head><body>Test</body></html>',$address);
+ $next=\AIVisiory\Seo\PageCheckHistory::save($db,$tenant,$project,$overview['home'],$owner,$full);
+ $updated=\AIVisiory\Dashboard\ProjectOverview::load($db,$tenant,$owner,$project,'all',1);
+ $row=$updated['rows'][0];
+ ok523($row['check_id']===$next&&$row['coverage']['measured']===$full['factor_coverage_summary']['measured_total']&&
+     $row['coverage']['needs_review']===$full['factor_coverage_summary']['review_count']&&
+     $row['coverage']['not_measured']+$row['coverage']['measured']===349,'current coverage');
+ \AIVisiory\Seo\PageCheckHistory::save($db,$tenant,$project,$overview['home'],$owner,$report);
+ $again=\AIVisiory\Dashboard\ProjectOverview::load($db,$tenant,$owner,$project,'all',1);
+ ok523(!isset($again['rows'][0]['coverage']),'no stale factors on repeat');
  try{ProjectLifecycle::archive($db,$tenant,$member,$project);throw new RuntimeException('member archive accepted');}catch(RuntimeException $e){ok523($e->getMessage()==='FORBIDDEN','member rejected');}
  ProjectLifecycle::archive($db,$tenant,$owner,$project);$q=$db->prepare('SELECT COUNT(*) FROM projects WHERE id=? AND archived_at IS NOT NULL');$q->execute([$project]);ok523((int)$q->fetchColumn()===1,'owner archived');
  $q=$db->prepare('SELECT archived_at,archived_by_user_id FROM projects WHERE id=?');$q->execute([$project]);$row=$q->fetch(PDO::FETCH_ASSOC);ok523($row['archived_at']!==null&&(int)$row['archived_by_user_id']===$owner,'archive audit fields');
