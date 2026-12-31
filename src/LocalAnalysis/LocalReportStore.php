@@ -63,7 +63,7 @@ final class LocalReportStore {
   if(!in_array($sort,['newest','oldest','most_issues','fewest_issues'],true)||$page<1||$page>100000)throw new \InvalidArgumentException('INVALID_PAGE');
   $q=$db->prepare('SELECT COUNT(*) '.$from);$q->execute($params);$total=(int)$q->fetchColumn();$pages=max(1,(int)ceil($total/20));$page=min($page,$pages);
   $alias=$kind==='urls'?'pu':'r';$order=match($sort){'oldest'=>$alias.'.id ASC','most_issues'=>$kind==='reports'?'r.issues DESC,r.id DESC':'pu.id DESC','fewest_issues'=>$kind==='reports'?'r.issues ASC,r.id DESC':'pu.id DESC',default=>$alias.'.id DESC'};
-  $select=$kind==='urls'?'pu.id,pu.url,pu.created_at':'r.id,r.url_id,pu.url,r.created_at,r.issues,r.source,r.analyzer_version';
+  $select=$kind==='urls'?'pu.id,pu.url,pu.created_at,EXISTS(SELECT 1 FROM seo_page_checks sc WHERE sc.tenant_id=pu.tenant_id AND sc.project_id=pu.project_id AND sc.url_id=pu.id) AS has_check':'r.id,r.url_id,pu.url,r.created_at,r.issues,r.source,r.analyzer_version';
   $q=$db->prepare('SELECT '.$select.' '.$from.' ORDER BY '.$order.' LIMIT 20 OFFSET '.(($page-1)*20));$q->execute($params);
   return ['items'=>$q->fetchAll(\PDO::FETCH_ASSOC),'total'=>$total,'page'=>$page,'pages'=>$pages,'per_page'=>20];
  }

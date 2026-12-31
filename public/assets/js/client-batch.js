@@ -286,6 +286,7 @@
    }
   }
   if(issues.size)put('action_plan',{findings:[...issues.values()]},false);
+  put('keyword_recommendations',{html:job.scope.html,heading_phrases:true});
   if(query.trim())put('search_intent',{query:query.trim(),html:job.scope.html});
   if(job.scope.heading)put('monitoring',job.scope.heading,false);
   put('history',{});

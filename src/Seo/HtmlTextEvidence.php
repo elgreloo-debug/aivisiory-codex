@@ -31,12 +31,22 @@ final class HtmlTextEvidence {
    ||preg_match('/(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important\s*)?(?:;|$)/i',$node->getAttribute('style'));
  }
  public static function visibleHeading(\DOMElement $node):bool {
+  return self::headingText($node)!=='';
+ }
+ public static function headingText(\DOMElement $node,bool $sectionHeaders=false):string {
   $count=0;
-  if(trim(self::walk($node,'body',0,$count))==='')return false;
+  $text=trim(self::walk($node,'body',0,$count));
   for($p=$node->parentNode;$p instanceof \DOMElement;$p=$p->parentNode){
-   if(self::excluded($p,'body'))return false;
+   // A header inside editorial content can carry the article's own heading.
+   $scope='body';
+   if($sectionHeaders&&strtolower($p->tagName)==='header'){
+    for($a=$p->parentNode;$a instanceof \DOMElement;$a=$a->parentNode){
+     if(in_array(strtolower($a->tagName),['article','section','main'],true)){$scope='main';break;}
+    }
+   }
+   if(self::excluded($p,$scope))return '';
   }
-  return true;
+  return $text;
  }
  private static function walk(\DOMNode $node,string $scope,int $depth,int &$count):string {
   if($depth>128||++$count>50000)throw new \InvalidArgumentException('HTML_COMPLEXITY_LIMIT');

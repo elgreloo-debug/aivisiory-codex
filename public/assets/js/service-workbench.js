@@ -518,6 +518,8 @@
  }
  function render(saved){const root=by('service-content'),r=localizedResult(saved),l=pageLabels();root.replaceChildren();add(root,'h3',t.report+' #'+saved.id+' · '+serviceTitle(r.service));add(root,'p',state(r.status));renderReportSource(root,r);
   if(r.detail?.pagespeed_lab?.summary)add(root,'p',r.detail.pagespeed_lab.summary);
+  const phrases=saved.presentation?.heading_phrases;
+  if(phrases){add(root,'h4',phrases.title);for(const line of phrases.lines)add(root,'p',line);}
   if(c.service_help?.[r.service]){
    const explanation=add(root,'details','','service-about');
    add(explanation,'summary',c.help_labels[0]);

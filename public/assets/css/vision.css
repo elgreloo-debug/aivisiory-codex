@@ -1087,3 +1087,24 @@ body .av-mast .av-pop nav button.av-more-links:hover{background:#f1eeff}
 body .av-mast .av-pop nav svg{width:18px;height:18px;flex:none;color:#6944da}
 body .av-mast .av-pop form{position:sticky;bottom:0}
 body .av-mast details.account-links>summary{border-radius:22px}
+
+/* Project-wide totals stay independent of the history date range. */
+#project-overview{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(19rem,1fr);gap:1rem;margin:.8rem 0;scroll-margin-top:6rem;font-size:.875rem}
+#project-overview section{background:white;border:1px solid #dedff0;border-radius:15px;padding:1rem 1.15rem;box-shadow:0 3px 7px #2020660b;min-width:0;overflow-wrap:anywhere;scroll-margin-top:6rem}
+#project-overview h2{font-size:1.17rem;letter-spacing:-.02em;margin:0 0 .45rem}
+#project-overview a{color:#5034bd;text-decoration:none;font-weight:550}
+#project-overview a:hover{text-decoration:underline}
+.av-pages-head,.av-counts,.av-filters,#project-overview .av-source{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem 1rem;justify-content:space-between}
+.av-pages-head:last-child{padding-top:.75rem}
+.av-counts,.av-filters{margin:.6rem 0;justify-content:flex-start;gap:.4rem}
+.av-counts a,.av-filters a{background:#f4f4fc;border-radius:8px;padding:.4rem .55rem;font-size:.82rem}
+#project-overview .av-filters a[aria-current]{color:#fff;background:#5f39dc}
+.av-url,#project-overview .av-source{border-top:1px solid #ebeaf5;padding:.5rem 0}
+.av-url{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:.8rem}
+#project-overview .av-url a:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#20213c}
+#project-overview .av-pending,.av-pending,#project-overview .av-issues,#project-overview .av-clear{border-radius:6px;padding:.22rem .45rem;font-size:.8rem;color:#875000;background:#fff4df}
+#project-overview .av-issues{color:#a52132;background:#ffeded}
+#project-overview .av-clear{color:#0b6849;background:#daf9ef}
+#project-overview div.av-source span{color:#63657b}
+@media(max-width:58rem){#project-overview{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:44rem),(min-width:70rem) and (max-width:78rem){.av-url{grid-template-columns:1fr auto;gap:.5rem;justify-items:start}.av-url a:first-child{grid-column:1/-1;max-width:100%}}

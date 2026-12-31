@@ -67,6 +67,10 @@ final class ReportLocale
             $checks[$check['code']][$signature]=$check;
         }
         $patch=[];
+        if(($r['service']??null)==='keyword_recommendations'){
+            require_once __DIR__.'/HeadingPhrases.php';
+            if(($r['detail']['method']??null)===HeadingPhrases::VERSION)$patch['heading_phrases']=HeadingPhrases::section($r['detail'],$lang);
+        }
         $lab=$r['detail']['pagespeed_lab']??null;
         if(($r['service']??null)==='pagespeed'&&($lab['origin']??null)==='USER_IMPORTED'
             &&isset($lab['device'],$lab['version'],$lab['score_percent'])){

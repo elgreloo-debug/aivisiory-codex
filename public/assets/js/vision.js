@@ -378,12 +378,24 @@ if(!q('body>aside')){
       checks.setAttribute('aria-current','page');
     }
     rail.append(pages,monitor,tasks,history,items[6],audit,...tools,
-      group(t('Отчёты и план','Звіти й план','Reports and plan'),[reports,plan,checks]));
+      group(t('Отчёты и план','Звіти й план','Reports and plan'),[reports,checks]));
+    history.after(
+      nav('doc',t('Страницы и ошибки','Сторінки й помилки','Pages and issues'),home+'#project-overview'),
+      anchor('page-intake',t('Добавить страницы','Додати сторінки','Add pages'),'folder'),
+      nav('rank',t('Подключения','Підключення','Connections'),home+'#project-sources'),plan);
     addDirectory();
   }else if(q('#report-config')){
     rail.append(...items.slice(2));
   }else if(q('#create-site')){
     rail.append(nav('folder',t('Добавить сайт','Додати сайт','Add site'),'#create-site'));
+  }
+  if(!project&&!q('#report-config')){
+    rail.append(nav('search',t('Выбрать сайт для анализа','Вибрати сайт для аналізу','Select site for analysis'),workspace),
+      node('div','cr-heading',t('Личный кабинет','Особистий кабінет','Account')),
+      nav('people',t('Профиль','Профіль','Profile'),account('settings')+'#profile'),
+      nav('bell',t('Уведомления','Сповіщення','Notifications'),account('notifications')),
+      nav('clock',t('История операций','Історія операцій','Transactions'),account('transactions')),
+      nav('check',t('Безопасность','Безпека','Security'),base+'account-security?lang='+lang));
   }
   if(!project||q('#project-jump, #decisions')){
     // Keep quick links only when their destination exists in this view.
@@ -404,7 +416,7 @@ if(!q('body>aside')){
   foot.append(nav('wallet',t('Баланс и тариф','Баланс і тариф','Balance & plan'),account('wallet')),
     nav('settings',t('Настройки','Налаштування','Settings'),account('settings')),
     nav('help',t('Помощь','Допомога','Support'),account('support')));
-  foot.prepend(group(t('Аккаунт','Обліковий запис','Account'),[
+  if(project||q('#report-config'))foot.prepend(group(t('Аккаунт','Обліковий запис','Account'),[
     link(t('История операций','Історія операцій','Transactions'),account('transactions')),
     link(t('Уведомления','Сповіщення','Notifications'),account('notifications')),
     link(t('Безопасность','Безпека','Security'),base+'account-security?lang='+lang)
@@ -1154,6 +1166,7 @@ function projectKpis(){
     if(!kind){
       value.textContent=q('.check-score',grade)?.textContent||'—';
       foot.textContent=q('small',grade)?.textContent||t('Проверить URL','Перевірити URL','Check URLs');
+      if(!q('small',grade)&&project)card.href=q('.av-url a:last-child')?.href||workspace+'#page-intake';
       grade.hidden=true;
     }else if(points.length){
       const [[date,v]]=points;
@@ -1209,6 +1222,8 @@ function projectKpis(){
   const today=q('.v-today'), pair=q('.v-pair'), scope=q('.v-scope');
   if(today&&pair&&scope){
     tabs.after(scope,pair,today);
+    const overview=q('#project-overview');
+    if(overview)tabs.after(overview);
     const lists=q('.v-equal');
     if(lists)today.after(lists);
     const options=menuOptions(t('Настроить обзор','Налаштувати огляд','Customize overview'));

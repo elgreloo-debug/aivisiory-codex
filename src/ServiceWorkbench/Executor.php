@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/../Seo/PageElements.php';
 require_once __DIR__.'/LighthouseImport.php';
+require_once __DIR__.'/HeadingPhrases.php';
 require_once __DIR__.'/../Seo/SchemaReview.php';
 require_once __DIR__.'/../Seo/CrawlCaptureText.php';
 require_once __DIR__.'/../Seo/ResponseChain.php';
@@ -15,6 +16,10 @@ require_once __DIR__.'/../Seo/PageCapture.php';
 final class Executor {
  public const VERSION='service-workbench-20261105-html';
  public static function version(string $service,?array $data=null):string {
+  if($data!==null&&array_key_exists('heading_phrases',$data)){
+   if($service!=='keyword_recommendations')throw new \InvalidArgumentException('KEYWORD_BRANCH_CONFLICT');
+   return HeadingPhrases::VERSION;
+  }
   if($data!==null&&array_key_exists('lighthouse',$data)){
    if($service!=='pagespeed')throw new \InvalidArgumentException('INVALID_LAB_RECORD');
    return LighthouseImport::VERSION;
@@ -35,7 +40,11 @@ final class Executor {
   $inputOrigin=$data['_input_origin']??null;if($inputOrigin!==null&&!in_array($inputOrigin,['USER_IMPORTED'],true))throw new \InvalidArgumentException('INVALID_INPUT_ORIGIN');unset($data['_input_origin']);$analyzedAt=gmdate('Y-m-d\TH:i:s\Z');$now=$analyzedAt;$source=$inputOrigin==='USER_IMPORTED'?'USER_IMPORTED':'USER_SUPPLIED_DATA';$metrics=[];$recommendations=[];$checks=[];$status='PARTIAL';$detail=[];
   $importedLab=$version===LighthouseImport::VERSION?LighthouseImport::read($data,$context['url']??null,$lang):null;
   $tab=array_key_exists('gsc_export',$data);
-  if($tab){
+  if($version===HeadingPhrases::VERSION){
+   $url=Input::url($context['url']??$data['url']??null);
+   $detail=HeadingPhrases::analyze($data,$url);
+   $metrics=$detail['metrics'];$source='USER_SUPPLIED_HTML';
+  }elseif($tab){
    $detail=Analytics::searchExport($service,$data,$context['url']??null);
    $metrics=$detail['metrics'];
   }elseif($data===[]&&$service!=='history'){$status=in_array($service,['gsc','gsc_queries','ga4','rank_tracking','pagespeed','backlinks','ai_mentions','ai_page_analysis','search_intent'],true)?'NEEDS_CONNECTION':'NEEDS_DATA';$detail=['reason'=>'Supply the documented evidence or configure the required source. No analysis was performed.'];}

@@ -181,7 +181,7 @@
   },
   {
     "id": "ai_page_analysis",
-    "title_ru": "AI-анализ страницы",
+    "title_ru": "Анализ страницы с ИИ",
     "inputs": [
       "url"
     ],
@@ -201,7 +201,7 @@
       }
     ],
     "title_en": "AI page analysis",
-    "title_uk": "AI-аналіз сторінки"
+    "title_uk": "Аналіз сторінки за допомогою ШІ"
   },
   {
     "id": "geo_readiness",
@@ -222,7 +222,7 @@
   },
   {
     "id": "ai_mentions",
-    "title_ru": "Мониторинг AI-упоминаний",
+    "title_ru": "Упоминания в ИИ",
     "inputs": [
       "entity",
       "prompts"
@@ -235,7 +235,7 @@
     "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "AI mentions",
-    "title_uk": "AI-згадки"
+    "title_uk": "Згадки в ШІ"
   },
   {
     "id": "pagespeed",
@@ -361,7 +361,7 @@
   },
   {
     "id": "robots_sitemap",
-    "title_ru": "Robots и Sitemap",
+    "title_ru": "Правила обхода и карта сайта",
     "inputs": [
       "url"
     ],
@@ -373,11 +373,11 @@
     "status": "local_partial",
     "evidence": "source_and_timestamp_required",
     "title_en": "Robots and sitemap",
-    "title_uk": "Robots та sitemap"
+    "title_uk": "Правила обходу й карта сайту"
   },
   {
     "id": "backlinks",
-    "title_ru": "Backlinks",
+    "title_ru": "Обратные ссылки",
     "inputs": [
       "domain_or_url"
     ],

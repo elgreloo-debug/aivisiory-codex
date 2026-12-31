@@ -12,6 +12,11 @@ final class ServiceBranchContracts {
    elseif(!array_key_exists('html',$data))throw new \InvalidArgumentException('INVALID_TECHNICAL_BRANCH');
    elseif(array_intersect(array_keys($data),['rows','topic']))throw new \InvalidArgumentException('GRAPH_BRANCH_CONFLICT');
   }
+  if($service==='keyword_recommendations'&&array_key_exists('heading_phrases',$data)){
+   if($data['heading_phrases']!==true||!is_string($data['html']??null)||array_diff(array_keys($data),['html','url','heading_phrases']))
+    throw new \InvalidArgumentException('KEYWORD_BRANCH_CONFLICT');
+   return;
+  }
   if($service==='keyword_recommendations'){
    $rows=array_key_exists('rows',$data);$allowed=$rows?['start','end','rows','_source_context','_input_origin']:['url','topic','_input_origin'];
    if(array_diff(array_keys($data),$allowed))throw new \InvalidArgumentException('KEYWORD_BRANCH_CONFLICT');

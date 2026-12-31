@@ -9,6 +9,7 @@ final class WorkspaceView {
  public static function rows(array $items,string $kind,array $t,int $project,string $lang):string {
   if(!$items)return '<li class="empty">'.self::e($t['empty']).'</li>';
   $out='';foreach($items as $row){$id=(int)$row['id'];$out.='<li data-row="'.$id.'"><strong>'.self::e($row['url']).'</strong>';
+   if($kind==='urls'&&isset($row['has_check'])&&!$row['has_check'])$out.='<small class="av-pending">'.match($lang){'ru'=>'Ожидает анализа сайта','uk','ua'=>'Очікує аналізу сайту',default=>'Awaiting site analysis'}.'</small>';
    if($kind==='urls')$out.='<button type="button" class="secondary select-url" data-url-id="'.$id.'" data-url="'.self::e($row['url']).'">'.self::e($t['select']).'</button>';
    else $out.='<small>'.self::e($t['date']).': '.self::e($row['created_at']).' · '.self::e($t['issues']).': '.(int)$row['issues'].'</small><a href="'.self::e(self::link($project,$lang,$id)).'">'.self::e($t['open']).'</a>';
    $out.='</li>';

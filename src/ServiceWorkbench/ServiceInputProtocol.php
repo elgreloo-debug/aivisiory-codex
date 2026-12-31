@@ -5,7 +5,7 @@ require_once __DIR__.'/HtmlServiceInput.php';require_once __DIR__.'/NativeImport
 /** Common validation precedes source normalization and branch discrimination. Algorithms unchanged. */
 final class ServiceInputProtocol {
  public const VERSION='service-input-protocol-20261106-p1';
- public const HTML_SERVICES=['page_seo','technical_seo','metadata','content','geo_readiness','schema','images','internal_links','indexability','robots_sitemap','fix_verification','broken_links','mobile','search_intent'];
+ public const HTML_SERVICES=['page_seo','technical_seo','metadata','content','geo_readiness','schema','images','internal_links','indexability','robots_sitemap','fix_verification','broken_links','mobile','search_intent','keyword_recommendations'];
  private static function basic(array $data):void {
   if($data!==[]&&array_is_list($data))throw new \InvalidArgumentException('INVALID_SERVICE_INPUT');Input::clean($data);
   if(strlen(json_encode($data,JSON_THROW_ON_ERROR))>1048576)throw new \InvalidArgumentException('INPUT_TOO_LARGE');

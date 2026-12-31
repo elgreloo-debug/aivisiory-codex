@@ -68,7 +68,9 @@
   const list=byId(kind==='urls'?'url-list':'report-list');if(!append)list.replaceChildren();for(const old of list.querySelectorAll('.empty'))old.remove();
   const seen=new Set([...list.querySelectorAll('[data-row]')].map(n=>n.dataset.row));
   for(const row of items){if(seen.has(String(row.id)))continue;const li=add(list,'li','');li.dataset.row=String(row.id);add(li,'strong',row.url);
-   if(kind==='urls'){const b=add(li,'button',t.select,'secondary select-url');b.type='button';b.dataset.urlId=String(row.id);b.dataset.url=row.url;}
+   if(kind==='urls'){
+    if(Number(row.has_check)===0)add(li,'small',({ru:'Ожидает анализа сайта',uk:'Очікує аналізу сайту',ua:'Очікує аналізу сайту'})[c.lang]||'Awaiting site analysis','av-pending');
+    const b=add(li,'button',t.select,'secondary select-url');b.type='button';b.dataset.urlId=String(row.id);b.dataset.url=row.url;}
    else{add(li,'small',t.date+': '+row.created_at+' · '+t.issues+': '+row.issues);const a=add(li,'a',t.open);a.href=reportUrl(row.id);}
   }
   if(!list.children.length)add(list,'li',t.empty,'empty');
@@ -178,6 +180,9 @@
     const href='/aivisiory/seo-action-workspace?'+params;
     note.textContent=url+' · ';
     const link=add(note,'a',words[2]);link.href=href;
+    for(const item of byId('url-list').querySelectorAll('[data-row]')){
+     if(item.dataset.row===url_id)item.querySelector('.av-pending')?.remove();
+    }
     document.dispatchEvent(new Event('aiv:page-check-saved'));
     if(withBatch){
      if(occupied())note.append(' '+copyLabel[0]);

@@ -26,6 +26,10 @@ final class ProjectCreator {
    $q=$db->prepare('INSERT INTO projects (tenant_id,hostname) VALUES (:t,:h)');$q->execute(['t'=>$tenant,'h'=>$host]);
    $id=(int)$db->lastInsertId();
    $q=$db->prepare('INSERT INTO project_memberships (tenant_id,project_id,user_id) VALUES (:t,:p,:u)');$q->execute(['t'=>$tenant,'p'=>$id,'u'=>$user]);
+   require_once __DIR__.'/UrlIntake.php';
+   $url=UrlIntake::normalize('/',$host);
+   $db->prepare('INSERT INTO project_urls (tenant_id,project_id,url,url_hash) VALUES (?,?,?,?)')
+      ->execute([$tenant,$id,$url,hash('sha256',$url,true)]);
    $db->commit();return $id;
   }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
  }

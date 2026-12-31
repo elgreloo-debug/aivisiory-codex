@@ -327,6 +327,9 @@
  function followUp(job){
   if(!liveBatch||job.rows.some(row=>row.state!=='done')||!batch.nextReports(job,'query').length)return;
   const form=add(output,'section');
+  if(batch.nextReports(job).some(row=>row.service==='keyword_recommendations')){
+   add(form,'p',t('Group phrases from the title and H1–H3. Search volume is unavailable.','Сгруппируем фразы из названия страницы и заголовков H1–H3. Частотность запросов неизвестна.','Згрупуємо фрази з назви сторінки й заголовків H1–H3. Частотність запитів невідома.'));
+  }
   if(batch.nextReports(job).some(row=>row.service==='monitoring')){
    add(form,'p',t('One-time check for a missing H1. No schedule will be created.','Разовая проверка отсутствия H1. Регулярные проверки не включаются.','Разова перевірка відсутності H1. Регулярні перевірки не вмикаються.'));
   }
@@ -348,6 +351,12 @@
   field.addEventListener('input',describe);describe();
  }
  function render(job){
+  const phrases=job.rows.find(row=>row.service==='keyword_recommendations'&&row.state==='done')?.saved?.presentation?.heading_phrases;
+  if(phrases){
+   const section=panel(output,phrases.title);
+   section.id='client-keyword-groups';
+   for(const line of phrases.lines)add(section,'p',line);
+  }
   followUp(job);
   walletBatch(job);
   const items=batch.tasks(job.rows),changes=batch.compare(previous,job.rows);
@@ -424,10 +433,10 @@
    rows:[...d.querySelectorAll('li[data-competitor]')].map(li=>({rank:li.value,host:li.dataset.competitor,title:li.querySelector('span')?.textContent}))
   }));
   for(const s of insights.compareTitles(extracted.title,snapshots)){
-   const d=panel(output,'Google TOP 10 · '+s.query+' · '+s.at+' UTC · '+s.market+' / Desktop');
-   add(d,'p',t('Query words in your title','Слова запроса в вашем Title','Слова запиту у вашому Title')+' · '+s.own+'/'+s.total);
+   const d=panel(output,t('Google top 10','Первая десятка Google','Перша десятка Google')+' · '+s.query+' · '+s.at+' UTC · '+s.market+' / '+t('Desktop','Компьютер','Комп’ютер'));
+   add(d,'p',t('Query words in your title','Слова запроса в названии страницы','Слова запиту в назві сторінки')+' · '+s.own+'/'+s.total);
    for(const r of s.rows)add(d,'p','#'+r.rank+' · '+r.host+' · '+r.hits+'/'+s.total+' · '+r.title);
-   if(s.gaps.length)add(d,'p',t('Repeated terms absent from your title','Частые слова, которых нет в вашем Title','Часті слова, яких немає у вашому Title')+' · '+s.gaps.map(([term,n])=>term+' × '+n).join(', '));
+   if(s.gaps.length)add(d,'p',t('Repeated terms absent from your title','Частые слова, которых нет в названии страницы','Часті слова, яких немає в назві сторінки')+' · '+s.gaps.map(([term,n])=>term+' × '+n).join(', '));
   }
   tools(extracted,job.scope.url,insights.observed(job.rows,job.scope));
  }
@@ -454,7 +463,7 @@
   }
   if(observed.ga4){
    const {period,days,totals,change}=observed.ga4;
-   const block=panel(output,'GA4 · organic_search · '+period.start+' – '+period.end+' · 2 × '+days+' '+t('days','дн.','дн.'));
+   const block=panel(output,'GA4 · '+t('Organic search','Органический поиск','Органічний пошук')+' · '+period.start+' – '+period.end+' · 2 × '+days+' '+t('days','дн.','дн.'));
    add(block,'p',t('Converted sessions / sessions','Визиты с конверсией / всего','Візити з конверсією / усього')+
     ' · '+totals[1]+'/'+totals[0]+' → '+totals[3]+'/'+totals[2]);
    add(block,'p','Δ '+change.total+' · '+t('Traffic','Трафик','Трафік')+' '+change.traffic.toFixed(2)+' · CR '+change.rate.toFixed(2));
@@ -468,7 +477,7 @@
    [t('Visits before','Визиты до','Візити до'),t('Converted visits before','Визиты с конверсией до','Візити з конверсією до'),t('Visits after','Визиты после','Візити після'),t('Converted visits after','Визиты с конверсией после','Візити з конверсією після')],(...v)=>{
     const d=insights.trend(...v);return d&&('Δ '+d.total+' · '+t('Traffic','Трафик','Трафік')+' '+d.traffic.toFixed(2)+' · CR '+d.rate.toFixed(2));
    });
-  form(t('Query intent · word clues','Интент запроса по словам','Намір запиту за словами'),[t('Query','Запрос','Запит')],q=>{
+  form(t('Query intent · word clues','Цель запроса по словам','Намір запиту за словами'),[t('Query','Запрос','Запит')],q=>{
    const r=insights.intent(q,page.body);if(!r)return null;const types={learn:t('Learn','Узнать','Дізнатися'),buy:t('Buy','Купить','Купити'),compare:t('Compare','Сравнить','Порівняти')};
    return r&&(r.types.map(k=>types[k]).join(', ')||'—')+' · '+t('Absent words','Нет слов','Немає слів')+' '+(r.missing.join(', ')||'—');
   });

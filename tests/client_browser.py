@@ -65,7 +65,14 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     tab.on('pageerror',lambda e:errors.append(str(e)[:140]))
                     tab.on('response',lambda r:requests.append(r.status) if r.request.method=='POST' and r.url.endswith('/api/local-reports') else None)
                     tab.set_default_timeout(12000)
+                    tab.goto(f'{base}/aivisiory/dashboard?lang={locale}')
+                    assert tab.locator('.client-rail a').count()>=8
+                    tab.goto(f'{base}/aivisiory/dashboard?project_id={project}&lang={locale}&queue=pending')
+                    assert tab.locator('#project-overview .av-pending').count()==2
+                    assert tab.locator('#project-sources .av-source').count()==4
+                    assert tab.evaluate('document.documentElement.scrollWidth<=innerWidth')
                     res=tab.goto(f'{base}/aivisiory/analysis-workspace?project_id={project}&url_id={page}&lang={locale}')
+                    assert tab.locator('#url-list .av-pending').count()==2
                     assert res.status==200,res.status
                     tab.locator('#advanced-copy').evaluate('(n)=>n.open=true')
                     if '--source-journey' in sys.argv:
@@ -93,9 +100,10 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                         assert tab.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),locale
                         tab.locator('#client-follow-up').locator('..').locator('input').fill('Tea')
                         tab.locator('#client-follow-up').click()
-                        count=16 if locale=='ru' else 17
+                        count=17 if locale=='ru' else 18
                         panel.locator("ol a[href*=service_report_id]").nth(count-1).wait_for(timeout=60000)
                         assert requests==[201]*count,requests
+                        expect(panel.locator('#client-keyword-groups')).to_contain_text('TITLE · Tea')
                         if locale!='ru':
                             rerun=tab.locator('#check-with-batch')
                             old=panel.locator('ol a[href*=service_report_id]').first.get_attribute('href')
@@ -103,16 +111,16 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                             rerun.click()
                             expect(tab.locator('#analysis-html')).to_have_value(html)
                             tab.locator('#client-follow-up').wait_for(timeout=60000)
-                            assert len(calls)==2 and requests==[201]*29,(calls,requests)
+                            assert len(calls)==2 and requests==[201]*30,(calls,requests)
                             assert panel.locator('ol a[href*=service_report_id]').first.get_attribute('href')!=old
                             expect(panel.locator('#client-brief')).to_contain_text('Fixed in HTML' if locale=='en' else 'Виправлено в HTML')
                             tab.fill('#analysis-html','<p>Private draft</p>')
                             rerun.click()
                             expect(tab.locator('#analysis-html')).to_have_value('<p>Private draft</p>')
-                            assert len(calls)==2 and len(requests)==29
+                            assert len(calls)==2 and len(requests)==30
                             print('PASS',locale,'fresh batch and draft protection',flush=True)
                         assert not errors,errors
-                        print('PASS',locale,width,'12 modes + plan, query, history, report',flush=True)
+                        print('PASS',locale,width,'12 modes + plan, phrases, query, history, report',flush=True)
                         ctx.close()
                         continue
                     html='<html><body><main><h1>Tea</h1><p>Tea is a drink made by infusing leaves in hot water.</p></main></body></html>'
@@ -256,7 +264,7 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     assert panel.locator('ol li a').count()==39,panel.locator('ol').inner_text()[:1500]
                     if mock and locale=='uk':
                         paid(35)
-                    assert 'GA4 · organic_search' in panel.inner_text()
+                    assert ('GA4 · '+{'ru':'Органический поиск','uk':'Органічний пошук','en':'Organic search'}[locale]) in panel.inner_text()
                     projection=panel.locator('details').filter(has=tab.locator('summary').filter(has_text='GSC · 2026-10-01')).last
                     projection.locator('summary').click()
                     projection.locator('input').fill('5')

@@ -112,7 +112,11 @@ final class Analytics {
   if(array_sum(array_column($alloc,'revenue_cents'))!==$total)throw new \LogicException('ATTRIBUTION_CONSERVATION');return ['period'=>$period,'currency'=>$currency,'model'=>$model,'allocations'=>array_values($alloc),'metrics'=>['orders'=>count($orders),'revenue_cents'=>$total],'method'=>'Descriptive allocation of supplied touchpoints, not incremental/causal revenue; signed minor units, including supplied adjustments; linear remainder assigned symmetrically by timestamp/id order'];
  }
  public static function keywords(array $d):array {
-  $period=Input::period($d);$rows=Input::rows($d['rows']??null,300,true);$map=[];$tokens=[];
+  $period=Input::period($d);
+  return ['period'=>$period]+self::clusterKeywords(Input::rows($d['rows']??null,300,true))+['method'=>'Deterministic lexical Jaccard>=0.5 connected components; transitive lexical candidates, not verified semantic intent; imported volume/difficulty/intent only'];
+ }
+ public static function clusterKeywords(array $rows):array {
+  $map=[];$tokens=[];
   foreach($rows as $r){
    $q=Input::text($r['keyword']??null);$key=Input::key($q);
    if(isset($map[$key]))throw new \InvalidArgumentException('DUPLICATE_KEYWORD');
@@ -134,6 +138,6 @@ final class Analytics {
   foreach($keys as $i=>$key){$r=$root($i);if(!isset($clusterIds[$r])){$clusterIds[$r]=count($groups);$groups[]=['id'=>$clusterIds[$r],'tokens'=>[],'keywords'=>[]];}
    $id=$clusterIds[$r];$map[$key]['cluster']=$id;$groups[$id]['keywords'][]=$map[$key]['keyword'];$groups[$id]['tokens']=array_values(array_unique(array_merge($groups[$id]['tokens'],$tokens[$key])));
   }
-  return ['period'=>$period,'keywords'=>array_values($map),'clusters'=>$groups,'metrics'=>['keywords'=>count($map),'clusters'=>count($groups)],'method'=>'Deterministic lexical Jaccard>=0.5 connected components; transitive lexical candidates, not verified semantic intent; imported volume/difficulty/intent only'];
+  return ['keywords'=>array_values($map),'clusters'=>$groups,'metrics'=>['keywords'=>count($map),'clusters'=>count($groups)]];
  }
 }

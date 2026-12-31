@@ -80,6 +80,8 @@ try {
  $result=$active?RecentReports::pageForProject($db,$identity['tenant_id'],$identity['user_id'],$active,$page,20,$reportUrl,$reportStatus,$from,$to,$sort,$blocks):['rows'=>[],'total'=>0,'page'=>1,'pages'=>1];
  if ($active && $scope['explicit_project']) {
   require_once __DIR__.'/../src/Dashboard/ProjectSnapshot.php';
+  require_once __DIR__.'/../src/Dashboard/ProjectOverview.php';
+  $scope['overview']=\AIVisiory\Dashboard\ProjectOverview::load($db,$identity['tenant_id'],$identity['user_id'],$active,$input['queue']??'all',$integer('queue_page',1));
   $scope['snapshot']=\AIVisiory\Dashboard\ProjectSnapshot::load($db,$identity['tenant_id'],$identity['user_id'],$active);
   require_once __DIR__.'/../src/Seo/ProjectPlan.php';
   require_once __DIR__.'/../src/Dashboard/DailyTask.php';
