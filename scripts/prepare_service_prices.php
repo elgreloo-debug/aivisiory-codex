@@ -7,8 +7,8 @@ require_once __DIR__.'/../src/Finance/FixedJobQuoteRegistry.php';
 // Offline only. Never writes the active registry or contacts a provider.
 $mode=$argv[1]??'';
 $merge=$argc===3&&$mode==='--merge-public';
-if(!$merge&&($argc!==2||!in_array($mode,['--template','--public-template','--check','--candidate'],true))){
- fwrite(STDERR,"Usage: php scripts/prepare_service_prices.php --template | --public-template | --check | --candidate | --merge-public private.csv < public.csv\n");exit(64);
+if(!$merge&&($argc!==2||!in_array($mode,['--usage-draft','--template','--public-template','--check','--candidate'],true))){
+ fwrite(STDERR,"Usage: php scripts/prepare_service_prices.php --usage-draft | --template | --public-template | --check | --candidate | --merge-public private.csv < public.csv\n");exit(64);
 }
 $catalog=json_decode(file_get_contents(__DIR__.'/../config/services.json'),true,64,JSON_THROW_ON_ERROR);
 $ids=array_column($catalog,'id');
@@ -37,6 +37,43 @@ function rejectSheet(string $error):never{
 }
 $raw=stream_get_contents(STDIN,65537);
 if(!is_string($raw)||strlen($raw)>65536||str_contains($raw,"\0"))rejectSheet('INVALID_INPUT');
+// Input is a JSON list of redacted api_cost_reference outputs with three IDs.
+// One run may include several API calls. Observed cost is not an approved ceiling.
+if($mode==='--usage-draft'){
+ try{$records=json_decode($raw,true,8,JSON_THROW_ON_ERROR);}
+ catch(JsonException){rejectSheet('INVALID_USAGE_LIST');}
+ if(!is_array($records)||!array_is_list($records)||!$records)rejectSheet('INVALID_USAGE_LIST');
+ $seen=$runs=[];
+ foreach($records as $record){
+  if(!is_array($record)||array_diff(array_keys($record),['service_id','run_id','receipt_id','kind','micro_usd','reference_date','billable']))
+   rejectSheet('INVALID_USAGE_ROW');
+  $id=$record['service_id']??null;
+  $date=$record['reference_date']??null;
+  $cost=$record['micro_usd']??null;
+  foreach(['run_id','receipt_id'] as $key)
+   if(!is_string($record[$key]??null)||!preg_match('/^[a-zA-Z0-9_.:-]{1,100}$/D',$record[$key]))rejectSheet('INVALID_USAGE_ID');
+  if(!in_array($id,$ids,true)||($record['billable']??null)!==false||
+     !in_array($record['kind']??null,['TOKEN_ESTIMATE','REPORTED_TASK'],true)||
+     !is_int($cost)||$cost<=0||$cost>900000000000000||
+     !is_string($date)||!preg_match('/^(20\d\d)-(\d\d)-(\d\d)$/D',$date,$m)||
+     !checkdate((int)$m[2],(int)$m[3],(int)$m[1])||$date>gmdate('Y-m-d'))rejectSheet('INVALID_USAGE_ROW');
+  $receipt=$record['receipt_id'];$run=$record['run_id'];
+  if(isset($seen[$receipt]))rejectSheet('DUPLICATE_RECEIPT');
+  $seen[$receipt]=true;
+  $sum=($runs[$id][$run]??0)+$cost;
+  if($sum>900000000000000)rejectSheet('COST_OVERFLOW');
+  $runs[$id][$run]=$sum;
+ }
+ $draft=[];
+ foreach($ids as $id){
+  $series=$runs[$id]??[];
+  $max=$series?max($series):null;
+  $draft[$id]=['runs'=>count($series),'max_observed_micro_usd'=>$max,
+    'minimum_price_cents'=>$max===null?null:TargetMarginPolicy::demoAtTarget($max,7000)['minimum_price_cents_for_target']];
+ }
+ echo json_encode(['billable'=>false,'approval_required'=>true,'services'=>$draft],JSON_THROW_ON_ERROR|JSON_PRETTY_PRINT)."\n";
+ exit;
+}
 // The public spreadsheet controls only retail prices. All cost evidence stays private.
 $retail=[];
 if($merge){

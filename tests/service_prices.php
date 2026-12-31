@@ -71,3 +71,19 @@ sheet('--candidate',str_replace('6000,2','6001,2',$boundary),2);
 putenv('AIVISIORY_PAYMENT_COST_BPS');
 if(hash_file('sha256',$path)!==$before)throw new RuntimeException('Active prices modified');
 echo "PASS 35-service sheet, approval, rounding, expiry, duplicates, registry and provider cap\n";
+
+$usage=['service_id'=>'page_seo','run_id'=>'run-1','receipt_id'=>'request-1',
+ 'kind'=>'TOKEN_ESTIMATE','micro_usd'=>3000,'billable'=>false,'reference_date'=>gmdate('Y-m-d')];
+$draft=json_decode(sheet('--usage-draft',json_encode([$usage,
+ ['receipt_id'=>'request-2','kind'=>'REPORTED_TASK','micro_usd'=>1]+$usage,
+ ['run_id'=>'run-2','receipt_id'=>'request-3','micro_usd'=>2800]+$usage])),true,64,JSON_THROW_ON_ERROR);
+$price=$draft['services']['page_seo'];
+if(count($draft['services'])!==35||$draft['billable']!==false||$price['max_observed_micro_usd']!==3001||
+ $price['runs']!==2||$price['minimum_price_cents']!==2||$draft['services']['reports']['minimum_price_cents']!==null)
+ throw new RuntimeException('Unsafe usage draft');
+foreach([[],[$usage,$usage],[['kind'=>'PAYMENT_FEE']+$usage],[['micro_usd'=>0]+$usage],
+ [['reference_date'=>'2026-02-30']+$usage],[['service_id'=>'unknown']+$usage],[['billable'=>true]+$usage],
+ [['micro_usd'=>0.5]+$usage],[['kind'=>'REFERENCE_ONLY']+$usage]] as $bad)
+ sheet('--usage-draft',json_encode($bad),2);
+if(hash_file('sha256',$path)!==$before)throw new RuntimeException('Active prices modified');
+echo "PASS usage aggregation, independent runs, duplicate rejection, no payment fee or invented price\n";
