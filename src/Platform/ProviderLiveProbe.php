@@ -22,7 +22,7 @@ final class ProviderLiveProbe {
   $handle=curl_init($plan['url']);
   if($handle===false)return ['status'=>'error','code'=>'CURL_UNAVAILABLE','message'=>'Не удалось запустить проверку API.','connection_tested'=>false];
   $body='';
-  curl_setopt_array($handle,[CURLOPT_HTTPHEADER=>$plan['headers'],CURLOPT_RETURNTRANSFER=>false,CURLOPT_HEADER=>false,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>3,CURLOPT_TIMEOUT=>7,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS,CURLOPT_MAXREDIRS=>0,CURLOPT_USERAGENT=>'AIVisiory-Provider-Diagnostics/1.0',CURLOPT_WRITEFUNCTION=>static function($ch,string $chunk)use(&$body):int {if(strlen($body)+strlen($chunk)>65536)return 0;$body.=$chunk;return strlen($chunk);}]);
+  curl_setopt_array($handle,[CURLOPT_HTTPHEADER=>$plan['headers'],CURLOPT_RETURNTRANSFER=>false,CURLOPT_HEADER=>false,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>(PHP_SAPI==='cli'?10:3),CURLOPT_TIMEOUT=>(PHP_SAPI==='cli'?30:7),CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS,CURLOPT_MAXREDIRS=>0,CURLOPT_USERAGENT=>'AIVisiory-Provider-Diagnostics/1.0',CURLOPT_WRITEFUNCTION=>static function($ch,string $chunk)use(&$body):int {if(strlen($body)+strlen($chunk)>65536)return 0;$body.=$chunk;return strlen($chunk);}]);
   try {
    $ok=curl_exec($handle);$http=(int)curl_getinfo($handle,CURLINFO_HTTP_CODE);$errno=curl_errno($handle);
   }finally{curl_close($handle);}
