@@ -62,7 +62,7 @@ $gain=$prior['position']-$r['position']; ?>
 <h3><?=$t('Органические результаты','Органічні результати','Organic results')?> · <?=count($r['organic'])?></h3>
 <ol>
 <?php foreach ($r['organic'] as [$rank,$domain,$title,$indirect]): ?>
-<li value="<?=(int)$rank?>" data-competitor="<?=$e(!$indirect&&$domain!==$host?$domain:'')?>"><b><?=$e($domain?:'—')?><?=$indirect?' *':''?></b> · <span><?=$e($title)?></span></li>
+<li value="<?=(int)$rank?>" data-competitor="<?=$e(preg_replace('~^www\.~i','',$domain)!==preg_replace('~^www\.~i','',$host)?$domain:'')?>"><b><?=$e($domain?:'—')?><?=$indirect?' *':''?></b> · <span><?=$e($title)?></span></li>
 <?php endforeach; ?>
 </ol>
 <?php if (in_array(true,array_column($r['organic'],3),true)): ?>

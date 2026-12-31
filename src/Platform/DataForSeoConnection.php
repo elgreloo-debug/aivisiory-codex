@@ -113,7 +113,11 @@ final class DataForSeoConnection
                 throw new \RuntimeException('PRICE_REVIEW_REQUIRED');
             }
         }
-        return 0.002;
+        // Account lists the base rate. The default Live first SERP costs twice that.
+        require_once __DIR__.'/../Research/GoogleSerp.php';
+        $effective=2*$rates['priority_normal'][0]['cost'];
+        if($effective!==\AIVisiory\Research\GoogleSerp::LIVE_USD)throw new \RuntimeException('PRICE_REVIEW_REQUIRED');
+        return $effective;
     }
 
     public static function collectSerp(\PDO $db,int $tenant,int $user,int $project,string $host,string $keyword,string $market='US/en'):array

@@ -8,10 +8,13 @@ use AIVisiory\Dashboard\ProjectRepository;
 
 final class GoogleSerp
 {
+    // Live desktop first ten, with automatic poisoned-result resolution.
+    public const LIVE_USD=0.004;
+
     public static function approvalScope(int $tenant,int $user,int $project,string $host,string $keyword,string $market):string
     {
         self::task($keyword,$market);
-        return json_encode([$tenant,$user,$project,$host,$keyword,$market.'/desktop/10',gmdate('Y-m-d'),'0.002'],JSON_THROW_ON_ERROR);
+        return json_encode([$tenant,$user,$project,$host,$keyword,$market.'/desktop/10',gmdate('Y-m-d'),number_format(self::LIVE_USD,3,'.','')],JSON_THROW_ON_ERROR);
     }
 
     public static function task(string $keyword,string $market='US/en'): array
@@ -60,13 +63,10 @@ final class GoogleSerp
                 $rank=$item['rank_group']??null;
                 if (!is_int($rank)||$rank<1||$rank>10||isset($rows[$rank])) throw new \UnexpectedValueException('INVALID_RANK');
                 $url=$item['url']??'';
-                $domain=strtolower((string)parse_url($url,PHP_URL_HOST));
+                $domain=self::directHost($url)??'';
                 $redirect=in_array($domain,['google.com','www.google.com'],true)
                     && in_array(parse_url($url,PHP_URL_PATH),['/goto','/url'],true);
-                if ($redirect) {
-                    $crumb=preg_split('/\s/u',$item['breadcrumb']??'')[0];
-                    $domain=strtolower((string)parse_url($crumb,PHP_URL_HOST));
-                }
+                if($redirect)$domain=self::displayDomain($item);
                 if (!filter_var($domain,FILTER_VALIDATE_DOMAIN,FILTER_FLAG_HOSTNAME)) $domain='';
                 if (!$redirect && $suggestion==='' && self::directHost($url)===$host) {
                     $position=min($position??11,$rank);
@@ -92,6 +92,24 @@ final class GoogleSerp
         return ['task'=>$task['id'],'cost'=>$cost,'at'=>gmdate('Y-m-d H:i:s',$time->getTimestamp()),
             'report'=>['market'=>$market,'keyword'=>$keyword,'suggestion'=>$suggestion,'position'=>$position,'organic'=>array_values($rows),
                 'questions'=>$questions,'related'=>$related,'sources'=>$sources,'domain_cited'=>$domainCited,'features'=>array_keys($features)]];
+    }
+
+    // Read provider labels, never fetch a redirect or infer the rank of a specific URL.
+    private static function displayDomain(array $item):string
+    {
+        $hosts=[];
+        foreach(['domain','breadcrumb'] as $key){
+            $label=$item[$key]??'';
+            if(!is_string($label))continue;
+            $first=preg_split('/[\s›»]+/u',trim($label))[0]??'';
+            $host=self::directHost(str_contains($first,'://')?$first:'https://'.$first);
+            if(!$host||!str_contains($host,'.')||filter_var($host,FILTER_VALIDATE_IP)
+                ||!filter_var($host,FILTER_VALIDATE_DOMAIN,FILTER_FLAG_HOSTNAME))continue;
+            $host=preg_replace('/^www\./','',$host);
+            if($host==='google.com'||str_ends_with($host,'.google.com'))continue;
+            $hosts[$host]=true;
+        }
+        return count($hosts)===1?array_key_first($hosts):'';
     }
 
     private static function directHost(mixed $url):?string
@@ -147,7 +165,7 @@ final class GoogleSerp
             $guard($lookup);
             if ($cached!==null) return $cached;
             $expected=$preflight();
-            if ($expected!==0.002) throw new \RuntimeException('PRICE_REVIEW_REQUIRED');
+            if ($expected!==self::LIVE_USD) throw new \RuntimeException('PRICE_REVIEW_REQUIRED');
         }
         $guard(static function()use($db,$key,$tenant,$user,$project,$host,$lookup,&$cached){
             $lookup();
