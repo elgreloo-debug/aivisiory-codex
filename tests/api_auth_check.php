@@ -28,6 +28,11 @@ try{
   $rows=$run(['FIXTURE_HTTP'=>(string)$http],$http===200?0:2);
   if(count($rows)!==3||array_unique(array_column($rows,'code'))!==[$expected])throw new RuntimeException('Incorrect HTTP classification');
  }
+ foreach([28=>'CONNECTION_TIMEOUT',6=>'DNS_FAILURE',60=>'TLS_FAILURE',7=>'CONNECTION_FAILED'] as $errno=>$expected){
+  $rows=$run(['FIXTURE_ERRNO'=>(string)$errno,'FIXTURE_HTTP'=>'0'],2);
+  if(count($rows)!==3||$rows['groq']['code']!==$expected||array_filter(array_column($rows,'authenticated')))
+   throw new RuntimeException('Transport failure accepted or misclassified');
+ }
  $run(['AIVISIORY_ENV'=>'production'],77);
  foreach([$run([],0,'--check'),$run(['MALFORMED'=>'1'],2),
    $run(['GROQ_API_KEY_FILE'=>'','PAYPAL_SANDBOX_CLIENT_SECRET'=>'','DATAFORSEO_CREDENTIALS_FILE'=>''],2)] as $rows)

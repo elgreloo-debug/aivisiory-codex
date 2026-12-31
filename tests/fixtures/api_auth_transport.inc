@@ -3,9 +3,10 @@ namespace AIVisiory\Platform {
  function curl_init($url){return (object)['url'=>$url,'options'=>[]];}
  function curl_setopt_array($ch,$options){$ch->options=$options;return true;}
  function curl_getinfo($ch,$opt){return (int)getenv('FIXTURE_HTTP');}
- function curl_errno($ch){return 0;}
+ function curl_errno($ch){return (int)getenv('FIXTURE_ERRNO');}
  function curl_close($ch){}
  function curl_exec($ch){
+  if(curl_errno($ch)!==0)return false;
   $o=$ch->options;
   $headers=$o[CURLOPT_HTTPHEADER]??[];
   if(($o[CURLOPT_FOLLOWLOCATION]??true)!==false)throw new \Exception('Redirect');
