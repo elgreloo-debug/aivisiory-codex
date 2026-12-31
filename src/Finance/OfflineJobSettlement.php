@@ -6,6 +6,13 @@ require_once __DIR__.'/JobBillingPolicy.php';
 require_once __DIR__.'/WalletWorkflow.php';
 /** Fixed-price settlement of a verified, completed offline job. No external billing. */
 final class OfflineJobSettlement {
+ public static function eligible(array $result,string $service,int $project):bool {
+  return ($result['service']??null)===$service&&($result['project_id']??null)===$project
+   &&($result['status']??null)==='COMPLETE'&&($result['billing_status']??null)==='BILLABLE'
+   &&($result['billing_eligible']??null)===true&&($result['fixture_only']??false)===false
+   &&($result['result_metadata']['verified_for_production']??null)===true
+   &&($result['result_metadata']['billing_eligible']??null)===true;
+ }
  public static function fixedPriceDecision(array $quote,int $reserved):int {
   if(($quote['currency']??null)!=='USD'||($quote['price_status']??null)!=='ESTIMATE_VERIFIED_INPUTS'||($quote['billing_model']??null)!=='FIXED_PRICE'||($quote['client_price_cents']??null)!==$reserved||$reserved<1)throw new \DomainException('FIXED_PRICE_NOT_VERIFIED');
   return $reserved;
@@ -42,6 +49,25 @@ final class OfflineJobSettlement {
    if(!is_array($result))throw new \DomainException('RESULT_INVALID');
    $evidence=VerifiedJobEvidence::digest($job,$result);
    $reserved=(int)$op['reserved_cents'];if($reserved<$charge||$reserved>(int)$op['quote_cents'])throw new \DomainException('RESERVATION_MISMATCH');
+   // A technically successful worker may still have produced a partial report.
+   // Test funds are only available on the isolated, opt-in demo database.
+   $demo=false;
+   if(($quote['mock']??false)===true){
+    require_once __DIR__.'/MockWorkflow.php';
+    $demo=MockWorkflow::enabled($db);
+   }
+   if(!$demo&&(!self::eligible($result,$job['service_id'],$projectId)||isset($quote['mock']))){
+    $s=$db->prepare("UPDATE billable_operations SET state='CANCELLED',reserved_cents=0 WHERE id=? AND wallet_id=? AND state='RUNNING' AND reserved_cents=?");
+    $s->execute([$operationId,$wid,$reserved]);
+    if($s->rowCount()!==1)throw new \RuntimeException('RELEASE_CONFLICT');
+    $s=$db->prepare('UPDATE wallet_accounts SET available_cents=available_cents+?,reserved_cents=reserved_cents-?,version=version+1 WHERE id=? AND reserved_cents>=?');
+    $s->execute([$reserved,$reserved,$wid,$reserved]);
+    if($s->rowCount()!==1)throw new \RuntimeException('WALLET_CONFLICT');
+    $s=$db->prepare("INSERT INTO wallet_ledger(wallet_id,operation_id,event_key,event_type,available_delta_cents,reserved_delta_cents) VALUES(?,?,?,'RELEASE',?,?)");
+    $s->execute([$wid,$operationId,'ineligible-job-release:'.$operationId,$reserved,-$reserved]);
+    $db->commit();
+    return ['operation_id'=>$operationId,'state'=>'CANCELLED','charged_cents'=>0,'released_cents'=>$reserved,'replayed'=>false];
+   }
    $release=$reserved-$charge;
    $s=$db->prepare("UPDATE billable_operations SET state='CHARGED',reserved_cents=0,charged_cents=? WHERE id=? AND wallet_id=? AND state='RUNNING'");$s->execute([$charge,$operationId,$wid]);if($s->rowCount()!==1)throw new \RuntimeException('SETTLEMENT_CONFLICT');
    $s=$db->prepare('UPDATE wallet_accounts SET available_cents=available_cents+?,reserved_cents=reserved_cents-?,version=version+1 WHERE id=? AND reserved_cents>=?');$s->execute([$release,$reserved,$wid,$reserved]);if($s->rowCount()!==1)throw new \RuntimeException('WALLET_CONFLICT');
