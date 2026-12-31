@@ -15,6 +15,25 @@ with sync_playwright() as pw:
     p.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base+'/') else r.abort())
     for lang, suffix, mode in [('ru','review','NEEDS_REVIEW'), ('uk','missing','NOT_MEASURED'), ('en','catalog','all')]:
         assert p.goto(f"{base}/aivisiory/dashboard?lang={lang}&project_id={env['PROJECT']}").status == 200
+        cards = p.locator('.av-kpis > .av-kpi')
+        expect(cards).to_have_count(5)
+        p.evaluate('document.fonts.ready')
+        for width in (320, 390, 720, 768, 851, 900, 1024, 1120, 1200, 1280, 1536, 360):
+            p.set_viewport_size({'width': width, 'height': 800})
+            if width == 900:
+                expect(p.locator('nav.client-rail')).to_be_visible()
+                expect(p.locator('button.v-toggle')).to_be_hidden()
+                expect(p.locator('header.top')).to_have_css('background-color', 'rgb(255, 255, 255)')
+                expect(p.locator('nav.client-rail')).to_have_css('background-color', 'rgb(255, 255, 255)')
+                assert cards.nth(1).bounding_box()['y'] == cards.nth(2).bounding_box()['y']
+            assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'), (lang, width)
+            # overflow:hidden on a card can hide text without growing the document.
+            assert cards.evaluate_all('''nodes => nodes.every(card => {
+                const icon = card.querySelector('.av-label svg')?.getBoundingClientRect();
+                const bounds = card.getBoundingClientRect();
+                return icon && icon.width > 0 && icon.left >= bounds.left && icon.right <= bounds.right &&
+                    card.scrollWidth <= card.clientWidth + 1 && card.scrollHeight <= card.clientHeight + 1;
+            })'''), (lang, width)
         link = p.locator(f'.av-factor-links a[href$="#factor-{suffix}"]')
         expect(link).to_have_count(1)
         params = parse_qs(urlsplit(link.get_attribute('href')).query)

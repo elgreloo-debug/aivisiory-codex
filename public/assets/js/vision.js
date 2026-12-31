@@ -171,7 +171,8 @@ const home=q('.cr-brand',rail)?.getAttribute('href')||dash+'?lang='+lang+extra;
 const project=new URL(home,location.href).searchParams.get('project_id');
 const workspace=base+'analysis-workspace?lang='+lang+(project?'&project_id='+project:'');
 const brand=link('AIVisiory.com',home,'cr-brand');
-brand.prepend(node('span','v-logo'));
+brand.replaceChildren(node('span','v-logo'),node('span','v-wordmark','AIVisiory'));
+brand.lastChild.append(node('span','v-zone','.com'));
 const nav=(key,label,href)=>{
   const a=link(label,href);
   a.prepend(icon(key));
@@ -475,7 +476,7 @@ if(!q('body>aside')){
   const toolbar=top||q('.study-client>header, .analysis-client main>header:has(.brand)');
   if(toolbar)toolbar.prepend(open);
   else rail.before(open);
-  matchMedia('(min-width:70rem)').addEventListener('change',()=>toggle(false));
+  matchMedia(top?'(min-width:851px)':'(min-width:70rem)').addEventListener('change',()=>toggle(false));
   document.addEventListener('focusin',e=>{
     if(rail.classList.contains('v-open')&&!rail.contains(e.target)&&e.target!==open)toggle(false);
   });
