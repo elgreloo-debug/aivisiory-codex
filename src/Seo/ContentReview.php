@@ -228,7 +228,7 @@ final class ContentReview
             $mapped&&$seen?$missing:null,['multiple_hubs'=>$multiple,'pages'=>count($seen)]];
     }
 
-    public static function analyze(mixed $input,array $text,string $url,?int $status,bool $meta,bool $header,array $basis,string $lang):array
+    public static function analyze(mixed $input,array $text,string $url,?int $status,bool $meta,bool $header,array $basis,string $lang,bool $botNoindex):array
     {
         self::check(is_array($input)&&!array_diff(array_keys($input),['keywords','attributes','comparison','graph','entities','topic_map','answer','intent','structure','market_review','editorial','observed']));
         $i=match($lang){'ru'=>1,'ua','uk'=>2,default=>0};
@@ -248,7 +248,7 @@ final class ContentReview
                 'recommendation'=>"$id · $label. $tip",'verification_method'=>$tip,
                 'limitation'=>['Supplied data only.','Только переданные данные.','Лише надані дані.'][$i]];
         };
-        if(array_key_exists('observed',$input))PageObservations::analyze($input['observed'],$url,$text,$add,$status,$meta||$header);
+        if(array_key_exists('observed',$input))PageObservations::analyze($input['observed'],$url,$text,$add,$status,$botNoindex);
         if(array_key_exists('market_review',$input))MarketReview::analyze($input['market_review'],$url,$text,$add);
         if(array_key_exists('editorial',$input))EditorialReview::analyze($input['editorial'],$text,$add);
         $body=Input::key($text['text']);

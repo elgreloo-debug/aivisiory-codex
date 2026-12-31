@@ -23,10 +23,12 @@ final class HttpEvidence {
   if(strlen(json_encode($out,JSON_THROW_ON_ERROR))>8192)throw new \InvalidArgumentException('INVALID_HTTP_EVIDENCE');
   return $out;
  }
- public static function checks(array $evidence,array $htmlChecks):array {
-  if(!$evidence)return [];
+ public static function disallowsIndex(array $evidence,string $agent):bool {
+  $tokens=self::robotTokens($evidence,$agent);
+  return isset($tokens['none'])||isset($tokens['noindex']);
+ }
+ private static function robotTokens(array $evidence,string $agent):array {
   // Each repeated header starts with a global scope. Never copy raw header data into a report.
-  $headers=$evidence['headers'];
   $tokens=[];
   foreach($evidence['headers']['x-robots-tag']??[] as $line){
    $applies=true;
@@ -34,7 +36,7 @@ final class HttpEvidence {
     $part=trim($part);
     if(preg_match('/^([^\s:]+)\s*:\s*(.*)$/D',$part,$match)){
      if(in_array($match[1],['unavailable_after','max-snippet','max-image-preview','max-video-preview'],true))continue;
-     $applies=$match[1]==='googlebot';
+     $applies=$match[1]===strtolower(trim($agent));
      $part=$match[2];
     }
     if(!$applies)continue;
@@ -43,6 +45,12 @@ final class HttpEvidence {
     }
    }
   }
+  return $tokens;
+ }
+ public static function checks(array $evidence,array $htmlChecks):array {
+  if(!$evidence)return [];
+  $headers=$evidence['headers'];
+  $tokens=self::robotTokens($evidence,'googlebot');
   $meta=[];
   foreach($htmlChecks as $row){
    if($row['code']==='ROBOTS_CONFLICT')$meta=array_filter(explode(',',$row['evidence']['directives']??''));

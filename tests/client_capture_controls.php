@@ -18,7 +18,7 @@ foreach([false,true] as $bad){
  $http=['status'=>200,'headers'=>['cache-control'=>[$bad?'max-age=invalid':'max-age=600']],'observed_at'=>'2026-01-10T00:00:00Z'];
  $rows=PageCapture::analyze($address,['html'=>$html,'page_capture'=>$capture],$http,'en');
  $run=AIVisiory\ServiceWorkbench\Executor::run('page_seo',['html'=>$html,'page_capture'=>$capture,'http_evidence'=>$http],1,'en',['url'=>$address]);
- foreach(['C15','D12','H11'] as $code){
+ foreach(['C15','D12','H11','G02'] as $code){
   $matching=array_values(array_filter($run['checks'],static fn($item)=>$item['code']===$code));
   if(count($matching)!==1||$matching[0]['source']!=='USER_IMPORTED_DATA'||isset($run['detail']['html_factor_observations'][$code]))
     throw new RuntimeException('Duplicate or lost capture source '.$code);
@@ -37,7 +37,7 @@ function checkCapture(string $id,int $issues,array $reports):void{
  $ids[$id]=true;
 }
 foreach(['A02'=>1,'A20'=>1,'A34'=>3,'A15'=>3,'A16'=>1,'A17'=>2,'A25'=>2,'C15'=>1,
- 'B11'=>1,'B06'=>1,'D12'=>1,'H11'=>1,'G01'=>4,'C13'=>1,'B05'=>1,'B12'=>2] as $id=>$issues)
+ 'B11'=>1,'B06'=>1,'D12'=>1,'H11'=>1,'G01'=>4,'G02'=>1,'C13'=>1,'B05'=>1,'B12'=>2] as $id=>$issues)
  checkCapture($id,$issues,$reports);
 $repeat=PageCapture::analyze($address,['html'=>str_replace('Parts parts','Brake disc brake disc',$html),'page_capture'=>$capture],$http,'en');
 checkCapture('B13',1,[$reports[0],array_column($repeat,null,'code')]);

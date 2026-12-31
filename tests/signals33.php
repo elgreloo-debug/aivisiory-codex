@@ -88,3 +88,39 @@ pdfCheck($c['B13']['evidence']['phrase_hits']===2&&$c['B13']['evidence']['phrase
 pdfCheck($c['D12']['evidence']['citation_unlinked']===1&&$c['C15']['evidence']['font_bad_urls']===1,'bad addresses');
 pdfCheck($c['H11']['evidence']['menu_conflicts']===0,'same destination');
 echo "PASS signal boundaries, absent data, date, privacy, bot rules, invalid input and hidden content\n";
+
+// A URL-bound capture can establish the declared access policy without a second bot import.
+foreach(['ru','ua','en'] as $lang){
+ foreach(['allow','google','deny','agent-header','global-meta','agent-meta','outage','malformed','no-http'] as $scenario){
+  $d=$good;
+  $want=match($scenario){
+   'allow','google'=>'OBSERVED',
+   'outage','malformed','no-http'=>'NOT_MEASURED',
+   default=>'NEEDS_REVIEW'
+  };
+  switch($scenario){
+   case 'google':
+    $d['http_evidence']['headers']['x-robots-tag']='googlebot: noindex';
+    $d['html']='<meta name="googlebot" content="none">'.$d['html'];
+    break;
+   case 'deny':$d['page_capture']['robots']['body']="User-agent: OAI-SearchBot\nDisallow: /page";break;
+   case 'agent-header':$d['http_evidence']['headers']['x-robots-tag']=['Googlebot: index','OAI-SEARCHBOT: none'];break;
+   case 'global-meta':$d['html']='<meta name="robots" content="noindex">'.$d['html'];break;
+   case 'agent-meta':$d['html']='<meta name="oai-searchbot" content="noindex">'.$d['html'];break;
+   case 'outage':$d['page_capture']['robots']['status']=503;break;
+   case 'malformed':$d['page_capture']['robots']['body']="User-agent: *\nDisallow: bad path";break;
+   case 'no-http':unset($d['http_evidence']);break;
+  }
+  $rows=array_values(array_filter(signalsRun($d,$lang)['checks'],fn($row)=>$row['code']==='G02'));
+  pdfCheck(count($rows)===1&&$rows[0]['status']===$want&&str_contains($rows[0]['recommendation'],'OAI-SearchBot'),"G02 $lang $scenario");
+ }
+}
+$d=$good;
+$d['page_capture']['content_review']['observed']=['origin'=>'manual_capture','url'=>'https://example.org/page',
+ 'observed_at'=>'2026-02-01T12:00:00Z','records'=>['bot'=>['agent'=>'PerplexityBot','http_status'=>200,'robots'=>"User-agent: *\nAllow: /"]]];
+$d['http_evidence']['headers']['x-robots-tag']='PerplexityBot: noindex';
+$rows=signalsRun($d)['checks'];
+pdfCheck(count(array_filter($rows,fn($row)=>$row['code']==='G02'))===1,'G02 explicit source is unique');
+$c=array_column($rows,null,'code');
+pdfCheck($c['G02']['status']==='NEEDS_REVIEW'&&$c['P11']['status']==='OBSERVED','G02 manual agent scope');
+echo "PASS G02 URL policy, missing evidence, overrides and bot scopes\n";

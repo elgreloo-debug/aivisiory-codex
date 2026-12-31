@@ -66,7 +66,7 @@ final class PageObservations
                 $body=Input::text($row['robots']??null,32768,true);
                 $rule=RobotsPolicy::evaluate($body,$url,Input::text($agent,64),Input::integer($row['http_status']??null,100,599));
                 $decision=$rule['decision'];
-                $known=in_array(strtolower($agent),['oai-searchbot','perplexitybot'],true)&&$status===200&&in_array($decision,['ALLOWED','DISALLOWED'],true);
+                $known=!$rule['warnings']&&in_array(strtolower($agent),['oai-searchbot','perplexitybot'],true)&&$status===200&&in_array($decision,['ALLOWED','DISALLOWED'],true);
                 $emit('G02',$known?$decision==='ALLOWED'&&!$noindex:null,compact('decision','agent','noindex'));
             }elseif($id==='annual'){
                 $context=[];

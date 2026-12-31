@@ -50,6 +50,12 @@ final class PageCapture {
     if($attr==='action')$forms++;else $mixed++;
    }
   }
+  $botMeta=false;
+  if(isset($focus['robots'])||isset($focus['content_review']['observed']['records']['bot'])){
+   $agent=$focus['content_review']['observed']['records']['bot']['agent']??'OAI-SearchBot';
+   self::check(is_string($agent));
+   $botMeta=RobotsMetaPolicy::inspect(RobotsMetaPolicy::fromDom($xp,$agent),$agent)['noindex'];
+  }
   $noindex=RobotsMetaPolicy::inspect(RobotsMetaPolicy::fromDom($xp))['noindex'];
   foreach($xp->query('//head/meta[@name]') as $el)
    if(strtolower(trim($el->getAttribute('name')))==='viewport'&&preg_match('/(?:^|[,;\s])width\s*=\s*device-width(?:[,;\s]|$)/i',$el->getAttribute('content')))$viewport=true;
@@ -89,7 +95,7 @@ final class PageCapture {
   $signal=false;
   foreach(array_merge([$title],$h,[$text]) as $label)
    if(preg_match('~^(?:(?:error|ошибка|помилка)\s*)?(?:404|(?:404\s*[:|–—-]?\s*)?(?:page not found|not found|страница не найдена|страницу не нашли|сторінку не знайдено|сторінка не знайдена))(?:\s*[.!]?|\s*[|–—-]\s*[^\n]{1,80})$~iuD',$label))$signal=true;
-  return compact('review','placement','assets','title','h','text','links','canonical','noindex','mixed','forms','malformed','signal','viewport');
+  return compact('botMeta','review','placement','assets','title','h','text','links','canonical','noindex','mixed','forms','malformed','signal','viewport');
  }
  public static function analyze(string $url,array $data,array $http,string $lang):array {
   $capture=$data['page_capture'];
@@ -123,9 +129,18 @@ final class PageCapture {
     'severity'=>'medium','source'=>'USER_IMPORTED_DATA','evidence'=>$basis+['capture_issues'=>$count]+$facts,
     'recommendation'=>$texts[$id],'limitation'=>$texts['capture_limit']];
   };
+  // A supplied bot observation takes precedence. Never combine Google-only bans with AI agents.
+  $bot=$capture['content_review']['observed']['records']['bot']??null;
+  $botHeader=HttpEvidence::disallowsIndex($http,$bot['agent']??'OAI-SearchBot');
+  if($bot===null&&isset($capture['robots'])){
+   $denied=$raw['assets']['G01'][1]['deny_oaisearchbot'];
+   $issues=$status===200&&$denied!==null?$denied+(int)$raw['botMeta']+(int)$botHeader:null;
+   $raw['assets']['G02']=[$issues,['response_code'=>$status,'deny_oaisearchbot'=>$denied,
+    'meta_denial'=>(int)$raw['botMeta'],'header_denial'=>(int)$botHeader]];
+  }
   if(array_key_exists('content_review',$capture)){
    self::check(is_array($raw['review']));
-   $out=ContentReview::analyze($capture['content_review'],$raw['review'],$url,$status,$raw['noindex'],(bool)$header,$basis,$lang);
+   $out=ContentReview::analyze($capture['content_review'],$raw['review'],$url,$status,$raw['noindex'],(bool)$header,$basis,$lang,$raw['botMeta']||$botHeader);
   }
   $canon=(int)($raw['canonical']&&$raw['canonical']!==[$url]);
   $block=(int)($status!==null&&$status!==200)+(int)$header+(int)$raw['noindex']+$canon+($policy??0);
