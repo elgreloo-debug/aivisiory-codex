@@ -10,7 +10,7 @@ use AIVisiory\Google\OfflinePageSpeed;
 /** Only the reduced, explicitly imported lab record. No field samples or provider credentials. */
 final class LighthouseImport
 {
-    public const VERSION='imported-lighthouse-page-v1';
+    public const VERSION='imported-lighthouse-page-v2';
 
     public static function read(array $data,?string $selected,string $lang):array
     {

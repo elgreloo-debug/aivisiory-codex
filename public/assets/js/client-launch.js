@@ -203,7 +203,7 @@
     li.setAttribute('data-findings',String(findings(row)));
     li.setAttribute('data-service',row.service);
     if(findings(row)>=0)li.append(t('Findings','Замечания','Зауваження')+' '+findings(row)+' · ');
-    if(row.page===false)li.append(' · '+t('Dataset','Набор данных','Набір даних'));
+    if(row.page===false)li.append(t('Dataset','Набор данных','Набір даних')+' · ');
     link(li,name(row.service)+' · '+labels.done+' #'+row.saved.id,'/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:c.project,lang,service_report_id:row.saved.id})+'#service-content');
    }else{
     if(row.state==='failed')failed++;

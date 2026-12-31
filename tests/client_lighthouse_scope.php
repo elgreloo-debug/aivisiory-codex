@@ -34,3 +34,33 @@ foreach([[],['device'=>'desktop'],['version'=>'13.0.0'],['throttling'=>'provided
 unset($data['lighthouse']);
 if($run($data)['url']!==null)throw new RuntimeException('Unbound score assigned to page');
 echo "PASS URL, device, version, throttling, zero CLS, separate lab measurements and legacy input\n";
+
+require_once __DIR__.'/../src/Seo/FactorPresentation.php';
+use AIVisiory\Seo\FactorPresentation;
+use AIVisiory\Seo\LabFactorEvidence;
+
+$observed=static function(array $r):array{
+    $checks=array_filter($r['checks'],static fn($x)=>$x['source']==='USER_IMPORTED_DATA'&&$x['status']==='OBSERVED');
+    return array_column($checks,null,'code');
+};
+$checks=$observed($baseline);
+if(array_keys($checks)!==['C01','C03','C05','C06','C17','C21'])throw new LogicException('Incomplete lab factors');
+foreach(['C01'=>['lcp_ms',5953.488],'C03'=>['cls',0],'C05'=>['fcp_ms',3357.188],'C17'=>['lcp_ms',5953.488],'C21'=>['tbt_ms',5934.7]] as $code=>[$name,$value]){
+    $e=$checks[$code]['evidence'];
+    if($e[$name]!==$value||$e['statistic']!=='single'||$e['device']!=='mobile'||$e['kind']!=='lab'
+        ||$e['target_sha256']!==hash('sha256',$url)||$e['observed_at']!==$data['observed_at']
+        ||array_key_exists('p75',$e)||isset($e['assessment']))throw new LogicException('Lab evidence '.$code);
+    foreach(['ru','en','uk']as $lang){
+        $view=FactorPresentation::check($checks[$code],$lang);
+        $text=LabFactorEvidence::labels($lang);
+        if($view['limitation']!==$text['limit']||!str_contains($view['recommendation'],$text[$code]))
+            throw new LogicException('Missing lab localization '.$code);
+    }
+}
+if(array_keys($observed($run($data)))!==['C06'])throw new LogicException('Bare score cannot supply a lab metric');
+foreach([['mobile',[],['C06']],['desktop',['LCP'=>0],['C01','C06']],['mobile',['TBT'=>0],['C06','C21']],
+    ['mobile',['CLS'=>0],['C03','C06']],['mobile',['FCP'=>0],['C05','C06']]] as [$device,$values,$expected]){
+    $candidate=$data+['lighthouse'=>['url'=>$url,'device'=>$device,'version'=>'12.8.2','throttling'=>'simulate','metrics'=>$values]];
+    if(array_keys($observed($run($candidate)))!==$expected)throw new LogicException('Missing metric became zero');
+}
+echo "PASS single-run C01 C03 C05 C17 C21, no inferred INP, TTFB or desktop field p75\n";

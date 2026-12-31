@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Seo;
+require_once __DIR__.'/LabFactorEvidence.php';
 require_once __DIR__.'/PageElements.php';
 require_once __DIR__.'/GraphAdvice.php';
 require_once __DIR__.'/CrawlCaptureText.php';
@@ -50,7 +51,7 @@ final class FactorPresentation {
     'review'=>'Check matching passages and common templates before merging pages. Repeat the comparison after editing.',
     'clear'=>'Check sample coverage before drawing conclusions about other pages.']
   };
-  return ['elementLabels'=>PageElements::labels($lang),'elements'=>PageElements::texts($lang),'inventory'=>$inventory[$lang],'httpLinks'=>$http[$lang],'overlap'=>$overlap,'robotsCapture'=>RobotsCaptureText::dictionary($lang),'address'=>UrlFactorText::dictionary($lang),'html_modified_dates'=>$dates[$lang],'site_graph'=>['advice'=>GraphAdvice::dictionary($lang),'limitations'=>$graphLimits,'recommendations'=>$recommendations],'html_local'=>$html[$lang],'html_schema'=>$schema[$lang],'limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
+  return ['lab'=>LabFactorEvidence::labels($lang),'elementLabels'=>PageElements::labels($lang),'elements'=>PageElements::texts($lang),'inventory'=>$inventory[$lang],'httpLinks'=>$http[$lang],'overlap'=>$overlap,'robotsCapture'=>RobotsCaptureText::dictionary($lang),'address'=>UrlFactorText::dictionary($lang),'html_modified_dates'=>$dates[$lang],'site_graph'=>['advice'=>GraphAdvice::dictionary($lang),'limitations'=>$graphLimits,'recommendations'=>$recommendations],'html_local'=>$html[$lang],'html_schema'=>$schema[$lang],'limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
  }
  public static function check(array $check,string $lang):array {
   if(($check['evidence']['measurement_version']??null)===PageElements::VERSION){
@@ -128,6 +129,16 @@ final class FactorPresentation {
   }
   if(($check['source']??null)!=='USER_IMPORTED_DATA')return $check;
   $dictionary=self::dictionary($lang);$id=$check['code']??'';$status=$check['status']??'';
+  $e=$check['evidence']??[];
+  if(($e['measurement_version']??null)===LabFactorEvidence::VERSION&&isset($dictionary['lab'][$id])&&$status==='OBSERVED'
+   &&is_string($e['metric']??null)&&is_numeric($e[$e['metric']]??null)){
+   $lab=$dictionary['lab'];$metric=$e['metric'];
+   $value=rtrim(rtrim(number_format($e[$metric],$metric==='cls'?6:2,'.',''),'0'),'.');
+   $check['recommendation']=strtoupper(explode('_',$metric)[0]).' · '.$value.($metric==='cls'?'':' '.$lab['ms']).'. '.$lab[$id];
+   $check['limitation']=$lab['limit'];
+   $check['display_status']=$dictionary['states'][$status];
+   return $check;
+  }
   if(($check['evidence']['measurement_version']??null)==='site-graph-20261105'){
    static $graph=null;$graph??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/site_graph_display_20261105.json'),true,512,JSON_THROW_ON_ERROR);
    $locale=$lang==='ua'?'uk':$lang;if(!in_array($locale,['en','ru','uk'],true))$locale='en';

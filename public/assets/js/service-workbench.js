@@ -363,6 +363,12 @@
  }
  if(check.source==='USER_IMPORTED_DATA'&&fp?.states?.[check.status]){
   const e=check.evidence, version=e?.measurement_version;
+  if(fp.lab&&version===fp.lab.version&&fp.lab[check.code]&&check.status==='OBSERVED'&&Number.isFinite(e[e.metric])){
+   const key=e.metric,value=Number(e[key].toFixed(key==='cls'?6:2));
+   check.recommendation=key.split('_')[0].toUpperCase()+' · '+value+(key==='cls'?'':' '+fp.lab.ms)+'. '+fp.lab[check.code];
+   check.limitation=fp.lab.limit;
+   check.display_status=fp.states[check.status];
+  }
   const labels=check.code==='A14'&&version==='url-inventory-20261106'?fp.inventory:
    ['A21','E08'].includes(check.code)&&version==='link-response-factors-20261109'?fp.httpLinks:null;
   if(labels?.[check.status]){

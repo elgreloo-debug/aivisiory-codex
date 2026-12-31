@@ -4,7 +4,7 @@ namespace AIVisiory\Seo;
 require_once __DIR__.'/ImportedFactorMeasurements.php';require_once __DIR__.'/CanonicalFactorCatalog.php';require_once __DIR__.'/../ServiceWorkbench/Analytics.php';require_once __DIR__.'/../ServiceWorkbench/Analyses.php';
 /** Explicit imported metrics only, never ranking effects or externally verified facts. */
 final class DatasetFactorEvidence {
- public static function build(string $service,array $data):array {
+ public static function build(string $service,array $data,?string $selectedUrl=null):array {
   $items=[];$add=static function(string $id,array $evidence,bool $measured=true)use(&$items):void{$items[$id]=['factor_id'=>$id,'status'=>$measured?'OBSERVED':'NOT_MEASURED','source'=>'USER_IMPORTED_DATA','evidence'=>$evidence,'limitation'=>'Supplied dataset only; property, freshness, sampling and provider authenticity are not independently verified. No ranking or causal claim.'];};
   if(in_array($service,['gsc','gsc_queries','cannibalization'],true)){
    $g=\AIVisiory\ServiceWorkbench\Analytics::gsc($data);$present=count($g['rows'])>0;
@@ -17,6 +17,15 @@ final class DatasetFactorEvidence {
   }elseif($service==='pagespeed'){
    $p=\AIVisiory\ServiceWorkbench\Analyses::run('pagespeed',$data);
    foreach(['C01'=>'lcp_ms','C02'=>'inp_ms','C03'=>'cls','C04'=>'ttfb_ms','C05'=>'fcp_ms','C06'=>'lighthouse_performance'] as $id=>$metric){$v=$p['metrics'][$metric]??null;$add($id,[$metric=>$v,'assessment'=>$p['assessments'][$metric]??null,'kind'=>$p['kind']],$v!==null);}
+   if(array_key_exists('lighthouse',$data)){
+    require_once __DIR__.'/../ServiceWorkbench/LighthouseImport.php';
+    require_once __DIR__.'/LabFactorEvidence.php';
+    $lab=\AIVisiory\ServiceWorkbench\LighthouseImport::read($data,$selectedUrl,'en');
+    foreach(LabFactorEvidence::observations($lab,$p['observed_at']) as $id=>$evidence){
+     $add($id,$evidence);
+     $items[$id]['limitation']=LabFactorEvidence::labels('en')['limit'];
+    }
+   }
   }elseif(!in_array($service,ImportedFactorMeasurements::SERVICES,true))throw new \InvalidArgumentException('UNSUPPORTED_DATASET_FACTOR_SOURCE');
   if(in_array($service,ImportedFactorMeasurements::SERVICES,true))$items+=ImportedFactorMeasurements::build($service,$data);
   $registry=CanonicalFactorCatalog::load(__DIR__.'/../../config/factors.json');$report=CanonicalFactorCatalog::report($registry,['factors'=>$items]);$report['sources']=['USER_IMPORTED_DATA'];$report['measured_count']=$report['counts']['OBSERVED']+$report['counts']['NEEDS_REVIEW'];return $report;
