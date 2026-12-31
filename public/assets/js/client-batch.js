@@ -1,6 +1,79 @@
 'use strict';
 ((root)=>{
  const modes=Object.freeze(['page_seo','technical_seo','metadata','content','geo_readiness','mobile','schema','images','internal_links','broken_links','indexability','robots_sitemap']);
+ // Optional enrichment from a single page export. Never infer zeros for omitted dates.
+ function deriveGoogle(pack,url,guard){
+  const supplied=pack.inputs,g=supplied.gsc,a=supplied.ga4,derived=[];
+  const put=(id,data)=>{
+   if(Object.hasOwn(supplied,id))return;
+   supplied[id]=data;derived.push(id);
+  };
+  const date=value=>{
+   guard(typeof value==='string'&&/^20\d\d-\d\d-\d\d$/.test(value));
+   const ms=Date.parse(value);
+   guard(Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===value);
+   return ms/86400000;
+  };
+  const count=n=>Number.isSafeInteger(n)&&n>=0;
+  const sum=(x,y)=>{guard(count(x)&&count(y)&&count(x+y));return x+y;};
+  guard(g&&Array.isArray(g.rows)&&g.rows.length>0&&g.rows.length<=1000);
+  const {start,end}=g,days=date(end)-date(start)+1;
+  guard(days>0&&days<=365);
+  const daily=new Map(),queries=new Set(),seen=new Set();
+  const checkRow=r=>guard(r.url===url&&date(r.date)>=date(start)&&r.date<=end);
+  for(const r of g.rows){
+   checkRow(r);
+   guard(typeof r.query==='string'&&r.query.trim()&&
+    [r.device,r.country].every(s=>s===undefined||s==='all')&&
+    count(r.clicks)&&count(r.impressions)&&r.clicks<=r.impressions&&
+    (r.impressions?Number.isFinite(r.position)&&r.position>=1&&r.position<=1000:r.position==null));
+   const key=r.date+'|'+r.query.trim().normalize('NFC').toLowerCase();
+   guard(!seen.has(key));seen.add(key);queries.add(r.query.trim());
+   const point=daily.get(r.date)||{clicks:0,impressions:0};
+   for(const k of ['clicks','impressions'])point[k]=sum(point[k],r[k]);
+   daily.set(r.date,point);
+  }
+  put('gsc_queries',g);
+  const metrics=g.rows.filter(r=>r.impressions>0);
+  if(metrics.length)for(const id of ['ctr_opportunities','ranking_opportunities'])
+   put(id,{start,end,gsc_metrics:metrics});
+  const dates=[...daily.keys()].sort();
+  if(days===daily.size&&days>=2){
+   const history=dates.map(date=>({date,value:daily.get(date).clicks}));
+   put('decline_detection',{history});
+   if(queries.size<=500)put('growth_opportunities',{history,keywords:[...queries]});
+  }
+  if(a){
+   guard(a.start===start&&a.end===end&&Array.isArray(a.rows)&&a.rows.length<=1000);
+   const organic=new Map();
+   for(const r of a.rows){
+    checkRow(r);
+    if(r.channel!=='organic_search')continue;
+    guard(!organic.has(r.date)&&count(r.sessions)&&count(r.conversions));
+    organic.set(r.date,r);
+   }
+   if(daily.size===days&&organic.size===days){
+    const totals=range=>{
+     const total={gsc:{clicks:0,impressions:0},ga4:{sessions:0,conversions:0}};
+     for(const d of range){
+      for(const k of Object.keys(total.gsc))total.gsc[k]=sum(total.gsc[k],daily.get(d)[k]);
+      for(const k of Object.keys(total.ga4))total.ga4[k]=sum(total.ga4[k],organic.get(d)[k]);
+     }
+     return total;
+    };
+    put('conversion_opportunities',{start,end,...totals(dates)});
+    if(pack.fix_date!==undefined){
+     date(pack.fix_date);
+     const i=dates.indexOf(pack.fix_date);
+     guard(i>0&&i*2===days-1);
+     put('post_fix_impact',{baseline:totals(dates.slice(0,i)),...totals(dates.slice(i+1)),
+      baseline_period:{start,end:dates[i-1]},current_period:{start:dates[i+1],end}});
+    }
+   }
+  }
+  if(pack.fix_date!==undefined)guard(derived.includes('post_fix_impact'));
+  return derived;
+ }
  // Data bundles never select a project, URL, payment mode, network operation or recurring schedule.
  function plan(raw,input,catalog){
   const object=v=>v&&typeof v==='object'&&!Array.isArray(v);
@@ -8,8 +81,11 @@
   const bytes=v=>new TextEncoder().encode(v).length;
   guard(typeof raw==='string'&&bytes(raw)<=4194304);
   const pack=JSON.parse(raw);
-  guard(object(pack)&&Object.keys(pack).every(k=>['project_id','url','inputs'].includes(k))&&
+  guard(object(pack)&&Object.keys(pack).every(k=>['project_id','url','inputs','derive_from_google','fix_date'].includes(k))&&
    pack.project_id===Number(input.project)&&pack.url===input.url&&object(pack.inputs));
+  guard(pack.derive_from_google===undefined||pack.derive_from_google===true);
+  guard(pack.fix_date===undefined||pack.derive_from_google);
+  const derived=pack.derive_from_google?deriveGoogle(pack,input.url,guard):[];
   const supplied=pack.inputs;
   const allowed=Object.keys(catalog);
   guard(Object.keys(supplied).every(id=>allowed.includes(id)));
@@ -40,7 +116,7 @@
    const page=Object.hasOwn(data,'html')||Object.hasOwn(data,'factor_context')||['history','reports','seo_copilot'].includes(service);
    rows.push({service,data,page});
   }
-  return {rows,missing:allowed.filter(id=>!all.has(id))};
+  return {rows,derived,missing:allowed.filter(id=>!all.has(id))};
  }
  function preview(rows,prices){
   let total=0;

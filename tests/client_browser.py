@@ -88,6 +88,9 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                         assert offer.get('mock') and offer['quote']['client_price_cents']==count*125,offer.get('error')
                         ids=list(offer['items'])
                         assert len(ids)==count
+                        if count==35:
+                            expected={row['id'] for row in json.loads(pathlib.Path('config/services.json').read_text())}
+                            assert {item['service_id'] for item in offer['items'].values()}==expected
                         base_pdf=f'{base}/aivisiory/api/offline-jobs?format=charged_pdf&project_id={project}&job_id='
                         assert ctx.request.get(base_pdf+ids[0]).status==409
                         req=dict(action='batch_confirm',job_ids=ids,url_id=page,consent=True,confirmation_token=offer['confirmation_token'])
@@ -169,6 +172,16 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     tab.fill('#analysis-html',data['page_seo']['html'])
                     tab.locator('#client-bundle').evaluate('(n)=>n.parentElement.parentElement.open=true')
                     payload={'project_id':project,'url':pack['url'],'inputs':data}
+                    if locale=='uk':
+                        # Derive six reports from two daily exports inside the paid rehearsal.
+                        for key in ('gsc_queries','ctr_opportunities','ranking_opportunities','conversion_opportunities','decline_detection','growth_opportunities'):
+                            del data[key]
+                        payload['derive_from_google']=True
+                        ga['start'],ga['end']='2026-10-01','2026-10-02'
+                        for n,row in enumerate(ga['rows']):row['date']=[ga['start'],ga['end']][n]
+                        source=data['gsc']
+                        source.update(start=ga['start'],end=ga['end'],rows=[
+                            dict(source['rows'][0],date=day,clicks=1,impressions=50) for day in (ga['start'],ga['end'])])
                     tab.fill('#client-bundle',json.dumps(dict(payload,project_id=0)))
                     assert panel.locator('button').first.is_disabled()
                     tab.fill('#client-bundle',json.dumps(payload))

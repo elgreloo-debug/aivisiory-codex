@@ -24,6 +24,10 @@
  add(extra,'p',t('Optional JSON, up to 4 MiB. Use the input format of each tool. Do not include credentials. A dataset is not a page measurement.',
  'JSON до 4 МиБ по форматам отдельных инструментов. Не вставляйте секреты. Отчёты по наборам данных отмечены отдельно.',
  'JSON до 4 МіБ у форматах окремих інструментів. Не вставляйте секрети. Звіти за наборами даних позначено окремо.'));
+ add(extra,'p',t(
+  'For up to seven extra reports add "derive_from_google":true beside inputs. Use daily GSC queries for this URL without segments and matching GA4 organic_search rows. For before/after add "fix_date":"YYYY-MM-DD" in the middle of the period. The change day is excluded.',
+  'Для расчёта до семи отчётов добавьте "derive_from_google":true рядом с inputs. Нужны запросы GSC по дням для этого URL без сегментов и строки GA4 organic_search за те же дни. Для сравнения добавьте "fix_date":"ГГГГ-ММ-ДД" в середине периода. День изменения исключается.',
+  'Для розрахунку до семи звітів додайте "derive_from_google":true поруч з inputs. Потрібні запити GSC за днями для цієї URL без сегментів і рядки GA4 organic_search за ті самі дні. Для порівняння додайте "fix_date":"РРРР-ММ-ДД" посередині періоду. День зміни виключається.'));
  const example=add(extra,'pre');
  const bundle=add(add(extra,'label',t('Paste data','Вставьте данные','Вставте дані')),'textarea');
  bundle.id='client-bundle';bundle.maxLength=4194304;bundle.rows=6;bundle.spellcheck=false;
@@ -46,6 +50,7 @@
    const plan=batch.plan(input.bundle||JSON.stringify({project_id:c.project,url:input.url,inputs:{}}),input,input.catalog);
    const counts=plan.rows.reduce((a,r)=>{a.add(c.service_catalog?.[r.service]?.parent_id||r.service);return a;},new Set());
    estimate.textContent=t('Services','Сервисы','Сервіси')+' '+counts.size+'/35 · '+t('Reports','Отчёты','Звіти')+' '+plan.rows.length+' · USD 0.00';
+   if(plan.derived?.length)estimate.textContent+=' · '+t('From Google data','Из данных Google','З даних Google')+' — '+plan.derived.map(name).join(', ');
    const total=batch.preview(plan.rows,c.batch_prices);
    estimate.textContent+=' · '+(total===null?t('Paid estimate unavailable','Платный тариф не подтверждён','Платний тариф не підтверджено'):
     t('Separate paid estimate','Отдельная оценка платного запуска','Окрема оцінка платного запуску')+' USD '+(total/100).toFixed(2));

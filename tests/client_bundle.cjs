@@ -31,3 +31,26 @@ assert.equal(preview(full.rows,{...prices,gsc:0}),null);
 assert.equal(preview(full.rows,{...prices,gsc:null}),null);
 assert.equal(preview(full.rows,{...prices,gsc:1.5}),null);
 console.log('PASS verified cents only, incomplete or invalid tariff withheld');
+{
+ const dates=['2026-12-01','2026-12-02','2026-12-03'];
+ const period={start:dates[0],end:dates[2]};
+ const gsc={...period,rows:dates.map((date,i)=>({...inputs.gsc.rows[0],date,clicks:3-i}))};
+ const ga4={...period,rows:dates.map((date,i)=>({...inputs.ga4.rows[0],date,sessions:i+10}))};
+ const enable={derive_from_google:true,fix_date:dates[1]};
+ const data=make({gsc,ga4},enable);
+ assert.equal(data.derived.length,7);
+ const get=id=>data.rows.find(r=>r.service===id).data;
+ assert.equal(get('post_fix_impact').baseline.gsc.clicks,3);
+ assert.equal(get('post_fix_impact').ga4.sessions,12);
+ assert.equal(get('conversion_opportunities').ga4.sessions,33);
+ assert.equal(get('decline_detection').history[2].value,1);
+ assert.equal(make({gsc,ga4}).derived.length,0);
+ for(const fix_date of [dates[0],'2026-02-30'])assert.throws(()=>make({gsc,ga4},{...enable,fix_date}));
+ for(const patch of [{clicks:2000},{url:url+'/'},{date:'2026-02-30'},{device:'mobile'}])
+  assert.throws(()=>make({gsc:{...gsc,rows:[{...gsc.rows[0],...patch}]}},{derive_from_google:true}));
+ assert.throws(()=>make({gsc,ga4:{...ga4,rows:ga4.rows.concat(ga4.rows[0])}},enable));
+ assert.throws(()=>make({gsc,ga4:{...ga4,end:dates[1]}},enable));
+ assert.equal(make({gsc:{...gsc,rows:gsc.rows.slice(1)},ga4},{derive_from_google:true}).derived.length,3);
+ assert(!make({gsc,ga4,ctr_opportunities:inputs.ctr_opportunities},enable).derived.includes('ctr_opportunities'));
+ console.log('PASS page-bound Google derivation, seven reports, gaps, duplicates, before/after windows');
+}
