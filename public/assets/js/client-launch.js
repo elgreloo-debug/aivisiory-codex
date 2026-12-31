@@ -66,11 +66,12 @@
  function reset(switched){
   if(!switched&&active?.rows.some(row=>row.state==='done'))previous=active.rows;
   revision++;active=null;output.replaceChildren();details.replaceChildren();note.textContent='';progress.value=0;retry.hidden=true;
-  if(switched){previous=[];bundle.value='';needsEdit=Boolean(html.value);if(needsEdit)note.textContent=t('Page changed. Update the HTML.','Страница изменилась. Обновите HTML.','Сторінка змінилась. Оновіть HTML.');}else needsEdit=false;
+  if(switched){previous=[];bundle.value='';needsEdit=Boolean(html.value)&&page.dataset?.restoredDraft!=='1';if(needsEdit)note.textContent=t('Page changed. Update the HTML.','Страница изменилась. Обновите HTML.','Сторінка змінилась. Оновіть HTML.');}else needsEdit=false;
   refresh();
  }
- let last=page.value,needsEdit=false;
- page.addEventListener('change',()=>{if(last!==page.value){last=page.value;reset(true);}});
+ const pageKey=()=>JSON.stringify([page.value,url.textContent]);
+ let last=pageKey(),needsEdit=false;
+ page.addEventListener('change',()=>{if(last!==pageKey()){last=pageKey();reset(true);}});
  html.addEventListener('input',()=>reset(false));
  bundle.addEventListener('input',()=>{const stale=needsEdit;reset(false);needsEdit=stale;refresh();});
  function paint(rows){

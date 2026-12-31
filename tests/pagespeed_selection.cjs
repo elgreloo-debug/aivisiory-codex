@@ -28,3 +28,53 @@ for(const id of ['42','43','live','0','42']){
  assert.equal(controls['psi-run'].disabled,!(Number(id)>0));
 }
 console.log('PASS Google connections PageSpeed result binding');
+
+const drafts=['analysis-html','http-evidence','crawl-evidence'];
+const ui=Object.fromEntries([...drafts,'analyze-save','report-permalink','copy-saved-plan','report-content'].map(id=>[id,{value:'',hidden:false}]));
+ui['report-content'].replaceChildren=()=>{ui.cleared=true;};
+const field={value:'1',dataset:{},addEventListener:(_,fn)=>field.change=fn};
+const page={textContent:'https://example.org/a'};
+const state={selectedId:field,selectedUrl:page,document,byId:id=>ui[id],plan:'A',show(){},
+ location:{href:'https://app.example/analysis-workspace?project_id=1&report_id=123&lang=ru'},
+ history:{replaceState:(_,__,href)=>{state.location.href=String(href);}},URL};
+vm.runInNewContext(js.slice(start,end),state);
+function switchPage(id,slug){field.value=id;page.textContent='https://example.org/'+slug;field.change();}
+const values=()=>drafts.map(id=>ui[id].value);
+drafts.forEach(id=>ui[id].value=id+' A');
+switchPage('1','a');
+assert.deepEqual(values(),drafts.map(id=>id+' A'));
+switchPage('2','b');
+assert.deepEqual(values(),['','','']);
+assert(ui.cleared&&ui['report-permalink'].hidden&&ui['copy-saved-plan'].hidden&&!state.plan);
+assert(!new URL(state.location.href).searchParams.has('report_id'));
+assert.equal(new URL(state.location.href).searchParams.get('url_id'),'2');
+ui['analysis-html'].value='B';
+switchPage('1','a');
+assert.deepEqual(values(),drafts.map(id=>id+' A'));
+switchPage('2','b');
+assert.deepEqual(values(),['B','','']);
+assert.equal(field.dataset.restoredDraft,'1');
+switchPage('2','renamed');
+assert.deepEqual(values(),['','','']);
+console.log('PASS page drafts isolated by ID and URL, previous report and copy action cleared');
+
+(async()=>{
+ let submit,sent=0,rendered=0,completed=0,abandoned=0;
+ ui['saved-analysis-form']={addEventListener:(_,handler)=>submit=handler};
+ ui['selected-url-id']=field;
+ ui['analysis-html'].value='<p>Draft B</p>';
+ let replyId='1';
+ const ctx={...state,message:{textContent:'loading'},selectionRevision:1,savingPage:false,c:{project:1},t:{loading:'loading'},AIVPendingRequests:{confirmed:()=>true},
+  retry:{async keyFor(){return 'test';},rejected(){abandoned++;},complete(){completed++;}},
+  async fetch(){sent++;return {ok:true,status:201,json:async()=>({saved:{url_id:replyId,url:page.textContent,result:{source:'USER_SUPPLIED_HTML'}}})};},
+  renderReport(){rendered++;},async load(){}};
+ const a=js.indexOf(" byId('saved-analysis-form').addEventListener"),b=js.indexOf(" byId('copy-saved-plan').addEventListener",a);
+ vm.runInNewContext(js.slice(a,b),ctx);
+ const save=()=>submit({preventDefault(){}});
+ const stale=save();ui['analysis-html'].value='new';await stale;
+ assert.equal(sent,0);assert.equal(abandoned,1);
+ await save();assert.equal(sent,1);assert.equal(completed,0);assert.equal(rendered,0);
+ replyId=field.value;await save();assert.equal(completed,1);assert.equal(rendered,1);
+ assert.equal(ui['analyze-save'].disabled,false);
+ console.log('PASS stale draft cancelled before dispatch, mismatched saved identity rejected, valid reply rendered');
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -84,13 +84,42 @@
  for(const [kind,form] of [['urls','url-filter'],['reports','report-filter']])byId(form).addEventListener('submit',event=>{event.preventDefault();load(kind);});
  document.addEventListener('click',event=>{
   const p=event.target.closest('button[data-list]');if(p&&['urls','reports'].includes(p.dataset.list)){load(p.dataset.list,Number(p.dataset.page),p.dataset.append==='1');return;}
-  const b=event.target.closest('.select-url');if(b){const googlePage=byId('google-page');
+  const b=event.target.closest('.select-url');if(b){
+   if(selectedId.value===b.dataset.urlId&&selectedUrl.textContent===b.dataset.url)return;
+   const googlePage=byId('google-page');
    if(googlePage){googlePage.href=googlePage.dataset.base+'&url_id='+encodeURIComponent(b.dataset.urlId)+'#traffic';googlePage.hidden=!b.dataset.url.startsWith('https://'+googlePage.dataset.host+'/');}
    byId('selected-url-id').value=b.dataset.urlId;byId('selected-url').textContent=b.dataset.url;byId('analyze-save').disabled=false;
    refreshPicker();selectedId.dispatchEvent(new Event('change'));}
  });
  let selectionRevision=0,savingPage=false;
+ // Keep unsaved source material in this tab only, never in persistent storage.
+ const drafts=new Map(),draftFields=['analysis-html','http-evidence','crawl-evidence'].map(byId).filter(Boolean);
+ const draftKey=()=>JSON.stringify([selectedId.value,selectedUrl.textContent]);
+ let draftPage=draftKey();
  selectedId.addEventListener('change',()=>{
+  const next=draftKey();
+  if(next===draftPage)return;
+  if(draftFields.length){
+   const values=draftFields.map(f=>f.value);
+   if(values.some(Boolean))drafts.set(draftPage,values);
+   const restored=drafts.get(next);
+   draftFields.forEach((field,i)=>{field.value=restored?.[i]??'';});
+   selectedId.dataset.restoredDraft=restored?'1':'0';
+   drafts.delete(next);
+   draftPage=next;
+   plan='';
+   byId('report-content').replaceChildren();
+   byId('report-permalink').hidden=true;
+   byId('copy-saved-plan').hidden=true;
+   show('');
+   const address=new URL(location.href);
+   if(!['service_report_id','network_report_id','set_report_id'].some(k=>address.searchParams.has(k))){
+    address.searchParams.delete('report_id');
+    if(Number(selectedId.value)>0)address.searchParams.set('url_id',selectedId.value);
+    else address.searchParams.delete('url_id');
+    history.replaceState(null,'',address.href);
+   }
+  }
   document.querySelectorAll('#pagespeed-connect .psi-page').forEach(field=>field.value=selectedId.value);
   document.querySelectorAll('#pagespeed-connect .psi-result').forEach(result=>result.hidden=result.dataset.page!==selectedId.value);
   if(byId('psi-select'))byId('psi-select').hidden=Number(selectedId.value)>0;
@@ -204,11 +233,13 @@
   event.preventDefault();const button=byId('analyze-save');if(button.disabled)return;const origin=document.activeElement;button.disabled=true;show(t.loading);
   savingPage=true;
   const revision=selectionRevision,pageUrl=selectedUrl.textContent;
-  const current=()=>revision===selectionRevision&&Number(selectedId.value)===urlId&&selectedUrl.textContent===pageUrl;
+  const current=()=>revision===selectionRevision&&Number(selectedId.value)===urlId&&selectedUrl.textContent===pageUrl
+   &&byId('analysis-html').value===html&&(byId('http-evidence')?.value||'')===httpRaw&&(byId('crawl-evidence')?.value||'')===crawlRaw;
   const urlId=Number(byId('selected-url-id').value),html=byId('analysis-html').value,httpRaw=byId('http-evidence')?.value||'',crawlRaw=byId('crawl-evidence')?.value||'';
   try{
    const payload={project_id:c.project,url_id:urlId,html,lang:c.lang,http_evidence:httpRaw.trim()?JSON.parse(httpRaw):[],crawl_evidence:crawlRaw.trim()?JSON.parse(crawlRaw):[]};
    const key=await retry.keyFor(JSON.stringify(payload));
+   if(!current()){retry.rejected(key,0);return;}
    const response=await fetch('/aivisiory/api/local-reports',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,csrf:c.csrf,request_key:key})});
    if(!response.ok){
     const pending=globalThis.AIVPendingRequests;
@@ -218,11 +249,11 @@
    }
    const data=await response.json();
    if(!globalThis.AIVPendingRequests.confirmed(response.status,data)||data.saved.result.source!=='USER_SUPPLIED_HTML')throw Error('REQUEST_FAILED');
-   if(data.saved.url!==pageUrl)throw Error('REPORT_PAGE_MISMATCH');
+   if(data.saved.url!==pageUrl||String(data.saved.url_id)!==String(urlId))throw Error('REPORT_PAGE_MISMATCH');
    retry.complete(key);
    if(current()){renderReport(data.saved);show(t.saved);}
    await load('reports');
-  }catch(_){if(current())show(t.save_failed,true,origin);}finally{savingPage=false;button.disabled=!Number(selectedId.value);}
+  }catch(_){if(current())show(t.save_failed,true,origin);}finally{savingPage=false;button.disabled=!Number(selectedId.value);if(!current()&&message.textContent===t.loading)show('');}
  });
  byId('copy-saved-plan').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(plan);show(t.copied);}catch(_){show(t.copy_error,true);}});
 })();

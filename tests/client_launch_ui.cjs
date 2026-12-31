@@ -41,5 +41,7 @@ async function check(lang){
  assert(retry.hidden);assert.equal(root.all().find(n=>n.tag==='progress').value,100);
  page.value='6';page.events.change();
  assert(start.disabled);assert(!root.all().some(n=>n.id==='client-brief'));
+ page.value='5';page.dataset={restoredDraft:'1'};page.events.change();assert(!start.disabled);
+ ids['selected-url'].textContent+='?variant=2';page.dataset.restoredDraft='0';page.events.change();assert(start.disabled);
 }
 (async()=>{for(const lang of ['en','uk','ru'])await check(lang);console.log('PASS client launch EN UK RU, report rendering, retry key, page reset');})().catch(e=>{console.error(e);process.exitCode=1;});
