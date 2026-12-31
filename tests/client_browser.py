@@ -216,7 +216,7 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     tab.fill('#analysis-html',html)
                     panel=tab.locator('#client-launch')
                     caption={'ru':'Выбрать файл','uk':'Вибрати файл','en':'Choose file'}[locale]
-                    assert panel.locator('.client-file-picker > span').all_text_contents()==[caption]*3
+                    assert panel.locator('.client-file-picker > span').all_text_contents()==[caption]*4
                     if width>=1024:
                         assert tab.locator('#check-page').bounding_box()['width']>=tab.locator('#project-pages').bounding_box()['width']*.99
                     panel.locator('button').first.click()
@@ -343,6 +343,12 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     expect(tab.locator('#client-bundle')).to_have_value(re.compile('lighthouse_performance'))
                     imported=tab.input_value('#client-bundle')
                     assert 'DO_NOT_RETAIN' not in imported
+                    observations={'page_url':pack['url']+'?other=1','link_responses':[
+                        {'url':'https://large.example/test','status':200,'observed_at':lab['fetchTime']}]}
+                    panel.locator('#client-link-responses').set_input_files(
+                        {'name':'links.json','mimeType':'application/json','buffer':json.dumps(observations).encode()})
+                    expect(panel.locator('[role=status]').filter(has_text='200').filter(has_text='URL')).to_have_count(1)
+                    assert tab.input_value('#client-bundle')==imported
                     if locale=='uk':data['pagespeed']=json.loads(imported)['inputs']['pagespeed']
                     tab.fill('#client-bundle',json.dumps(payload))
                     assert '35/35' in panel.inner_text(),panel.inner_text()[:480]
