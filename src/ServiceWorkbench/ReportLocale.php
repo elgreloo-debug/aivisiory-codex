@@ -67,6 +67,13 @@ final class ReportLocale
             $checks[$check['code']][$signature]=$check;
         }
         $patch=[];
+        $lab=$r['detail']['pagespeed_lab']??null;
+        if(($r['service']??null)==='pagespeed'&&($lab['origin']??null)==='USER_IMPORTED'
+            &&isset($lab['device'],$lab['version'],$lab['score_percent'])){
+            require_once __DIR__.'/LighthouseImport.php';
+            $summary=LighthouseImport::summary($lab,$lang);
+            if(($lab['summary']??null)!==$summary)$patch['lab_summary']=$summary;
+        }
         foreach($r['recommendations']??[] as $i=>$rec){
             if(!is_array($rec))continue;
             $code=$rec['evidence']['rule']??null;
@@ -88,6 +95,7 @@ final class ReportLocale
     public static function result(array $r,string $lang):array
     {
         $patch=self::patch($r,$lang);
+        if(isset($patch['lab_summary']))$r['detail']['pagespeed_lab']['summary']=$patch['lab_summary'];
         foreach($patch['recommendations']??[] as $i=>$fields)$r['recommendations'][$i]=array_replace($r['recommendations'][$i],$fields);
         foreach($patch['limits']??[] as $i=>$value)$r['limits'][$i]=$value;
         return $r;

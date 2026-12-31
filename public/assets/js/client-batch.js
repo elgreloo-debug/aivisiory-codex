@@ -94,6 +94,7 @@
   const pageData=['gsc','gsc_queries','ga4','backlinks'];
   for(const [id,data] of Object.entries(supplied)){
    guard(object(data)&&!['schedule','_groq_import','_input_origin','request_key','csrf','project_id','url_id'].some(k=>Object.hasOwn(data,k)));
+   if(Object.hasOwn(data,'lighthouse'))guard(id==='pagespeed'&&data.kind==='lab'&&data.lighthouse?.url===input.url);
    if(Object.hasOwn(data,'url'))guard(data.url===input.url);
    if(Object.hasOwn(data,'html'))guard((modes.includes(id)||id==='fix_verification')&&data.html===input.html);
    if(!Object.keys(data).length&&id!=='history')continue;
@@ -114,7 +115,7 @@
   const rows=[];
   for(const [service,data] of all){
    guard(bytes(JSON.stringify(data))<=1048576);
-   const page=Object.hasOwn(data,'html')||Object.hasOwn(data,'factor_context')||['history','reports','seo_copilot'].includes(service);
+   const page=Object.hasOwn(data,'lighthouse')||Object.hasOwn(data,'html')||Object.hasOwn(data,'factor_context')||['history','reports','seo_copilot'].includes(service);
    rows.push({service,data,page});
   }
   return {rows,derived,missing:allowed.filter(id=>!all.has(id))};
@@ -172,18 +173,19 @@
   if(pack?.project_id!==scope.project||pack.url!==scope.url||!pack.inputs||
     typeof pack.inputs!=='object'||Array.isArray(pack.inputs)||Object.hasOwn(pack.inputs,'pagespeed'))fail();
   pack.inputs.pagespeed={observed_at:at.slice(0,19)+'Z',kind:'lab',lighthouse_performance:score};
+  const metrics={};
+  for(const [id,label,unit] of [['largest-contentful-paint','LCP','millisecond'],['first-contentful-paint','FCP','millisecond'],['total-blocking-time','TBT','millisecond'],['cumulative-layout-shift','CLS','unitless']]){
+   const audit=report.audits?.[id];
+   if(audit?.numericUnit===unit&&Number.isFinite(audit.numericValue)&&audit.numericValue>=0&&audit.numericValue<=3600000&&
+      audit.errorMessage==null&&audit.scoreDisplayMode!=='error')metrics[label]=audit.numericValue;
+  }
+  const device=report.configSettings?.formFactor,throttling=report.configSettings?.throttlingMethod;
+  const version=report.lighthouseVersion;
+  const complete=['desktop','mobile'].includes(device)&&['simulate','devtools','provided'].includes(throttling)&&/^\d{1,3}(?:\.\d{1,4}){1,3}$/.test(version);
+  if(complete)pack.inputs.pagespeed.lighthouse={url:scope.url,device,throttling,version,metrics};
   const output=JSON.stringify(pack);
   if(output.length>4194304||new TextEncoder().encode(output).length>4194304)fail();
-  // Display optional lab timings locally. Never turn them into field samples.
-  if(typeof previewLab==='function'){
-   const metrics={};
-   for(const [id,label,unit] of [['largest-contentful-paint','LCP','millisecond'],['first-contentful-paint','FCP','millisecond'],['total-blocking-time','TBT','millisecond'],['cumulative-layout-shift','CLS','unitless']]){
-    const audit=report.audits?.[id];
-    if(audit?.numericUnit===unit&&Number.isFinite(audit.numericValue)&&audit.numericValue>=0&&audit.scoreDisplayMode!=='error')
-     metrics[label]=audit.numericValue;
-   }
-   previewLab(Math.round(score*100),metrics);
-  }
+  if(typeof previewLab==='function')previewLab(Math.round(score*100),metrics,complete);
   return output;
  }
  function preview(rows,prices){
@@ -292,10 +294,26 @@
  }
  function compare(previous,rows){
   const changes=[];
-  for(const {service,saved} of rows){
-   if(!modes.includes(service))continue;
-   const r=saved?.result,b=previous.find(p=>p.service===service)?.saved?.result;
-   if(!r||!b||['url','project_id','version','service','scope','source'].some(k=>!b[k]||b[k]!==r[k]))continue;
+  // The quick comparison only covers equivalent HTML-only runs. Dataset reports have their own scope rules.
+  function eligible(row){
+   const saved=row?.saved,r=saved?.result;
+   if(row?.state!=='done'||row.page===false||!modes.includes(row.service)||!r||
+      r.service!==row.service||!r.url||saved.page_url!==r.url||!Number.isSafeInteger(Number(saved.url_id))||
+      Number(saved.url_id)<1||!Number.isSafeInteger(saved.id)||saved.id<1||
+      r.scope!=='SELECTED_SUPPLIED_PAGE'||r.source!=='USER_SUPPLIED_HTML'||
+      r.status!=='PARTIAL'||r.billing_status!=='NOT_BILLABLE'||!Array.isArray(r.checks))return false;
+   if(row.data&&Object.keys(row.data).some(key=>key!=='html'))return false;
+   return r.checks.every(c=>typeof c?.code==='string'&&c.code.length>0)&&new Set(r.checks.map(c=>c.code)).size===r.checks.length;
+  }
+  for(const row of rows){
+   if(!eligible(row))continue;
+   const {service,saved}=row;
+   const prior=previous.filter(p=>p.service===service);
+   if(prior.length!==1||!eligible(prior[0]))continue;
+   const base=prior[0].saved;
+   if(String(base.url_id)!==String(saved.url_id)||base.id>=saved.id)continue;
+   const r=saved.result,b=base.result;
+   if(['url','project_id','version'].some(k=>!b[k]||b[k]!==r[k]))continue;
    const old=new Map(b.checks.map(c=>[c.code,c.status]));
    for(const c of r.checks){
     const before=old.get(c.code);

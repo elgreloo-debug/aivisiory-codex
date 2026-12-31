@@ -164,6 +164,16 @@ final class SavedDatasetScope {
                 $keys=array_keys($metrics);
                 sort($keys,SORT_STRING);
                 if($kind==='lab'?$keys!==['lighthouse_performance']:array_diff($keys,['lcp_ms','inp_ms','cls','ttfb_ms','fcp_ms']))return null;
+                if($kind==='lab'&&array_key_exists('pagespeed_lab',$d)){
+                    $lab=$d['pagespeed_lab'];
+                    if(!is_array($lab)||!in_array($lab['device']??null,['desktop','mobile'],true))return null;
+                    if(($lab['origin']??null)==='USER_IMPORTED'){
+                        if(($lab['target_sha256']??null)!==hash('sha256',$url)
+                            ||!self::present($lab['version']??null)||!self::present($lab['throttling']??null))return null;
+                        return [$url,$kind,$keys,$lab['device'],$lab['version'],$lab['throttling']];
+                    }
+                    return [$url,$kind,$keys,$lab['device']];
+                }
                 return [$url,$kind,$keys];
             case 'rank_tracking':
                 if(!self::present($d['keyword']??null)||!self::present($d['location']??null)

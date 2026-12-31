@@ -1,7 +1,8 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Google;
-use AIVisiory\ServiceWorkbench\Store;
+use AIVisiory\ServiceWorkbench\{Store,SavedMetricComparison};
+require_once __DIR__.'/../../src/ServiceWorkbench/SavedMetricComparison.php';
 require_once __DIR__.'/../../scripts/assert_disposable_mysql_v228.php';
 require_once __DIR__.'/../support/LargeDatasetFixture.php';
 require_once __DIR__.'/../../src/Google/PageSpeedPanel.php';
@@ -110,6 +111,23 @@ try{
  checkPsi($a->state()==='empty','Disconnect');
  $q=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE project_id=?');$q->execute([$p]);
  checkPsi((int)$q->fetchColumn()===2,'Unexpected history entry');
+ $lab=['kind'=>'lab','lighthouse_performance'=>0.34,'observed_at'=>'2025-01-01T00:00:00Z',
+  'lighthouse'=>['device'=>'mobile','version'=>'12.8.2','throttling'=>'simulate','url'=>$target,'metrics'=>['LCP'=>5953,'CLS'=>0]]];
+ $save=fn($data)=>Store::save($db,$t,$u,$p,'pagespeed',$data,bin2hex(random_bytes(16)),'ru',$page)['report_id'];
+ $wrongPage=$lab;$wrongPage['lighthouse']['url'].='2';
+ rejectsPsi(fn()=>$save($wrongPage),'SELECTED_PAGE_MISMATCH');
+ $first=$save($lab);
+ $saved=Store::get($db,$t,$u,$p,$first);
+ checkPsi($saved['result']['url']===$target&&$saved['result']['detail']['pagespeed_lab']['lab_metrics']['cls']===0
+  &&str_contains(\AIVisiory\ServiceWorkbench\View::render($saved,'ru'),'LCP 5953'),'Imported lab history');
+ $lab['observed_at']='2025-01-02T00:00:00Z';
+ $lab['lighthouse_performance']=0.56;
+ $second=$save($lab);
+ checkPsi(SavedMetricComparison::get($db,$t,$u,$p,$first,$second)['status']==='COMPARABLE','Same lab settings');
+ $lab['lighthouse']['device']='desktop';
+ $third=$save($lab);
+ checkPsi(SavedMetricComparison::get($db,$t,$u,$p,$first,$third)['status']==='INCOMPARABLE','Changed device');
+ $q->execute([$p]);checkPsi((int)$q->fetchColumn()===5,'Rejected comparison input persisted');
  $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE user_id=? AND project_id=?')->execute([$u,$p]);
  rejectsPsi(fn()=>$a->save($key),'FORBIDDEN');
  echo "PASS isolated personal PageSpeed keys, device, scope, report, quota, revoke and disconnect\n";

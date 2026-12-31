@@ -53,8 +53,9 @@
    if(file.size>16777216)throw Error();
    const raw=await file.text();
    if(seq!==fileRevision||version!==revision||prior!==bundle.value||busy)return;
-   const values=[];
-   bundle.value=batch.lighthouseBundle(raw,prior,{url:url.textContent,project:Number(c.project)},(score,metrics)=>{
+   const values=[];let scoped=false;
+   bundle.value=batch.lighthouseBundle(raw,prior,{url:url.textContent,project:Number(c.project)},(score,metrics,complete)=>{
+    scoped=complete;
     values.push('Lighthouse '+score+'/100');
     for(const [key,value] of Object.entries(metrics)){
      const cls=key==='CLS';
@@ -62,9 +63,9 @@
     }
    });
    bundle.dispatchEvent(new Event('input'));
-   labStatus.textContent=values.join(' · ')+' — '+t('Only the lab score will be saved. Review the estimate before starting.',
+   labStatus.textContent=values.join(' · ')+' — '+(scoped?t('Lab metrics will be saved for this URL and device.','Лабораторные показатели сохранятся для этого адреса и устройства.','Лабораторні показники збережуться для цієї адреси й пристрою.'):t('Only the lab score will be saved. Review the estimate before starting.',
     'Сохранится только лабораторная оценка. Проверьте стоимость до запуска.',
-    'Збережеться лише лабораторна оцінка. Перевірте вартість перед запуском.');
+    'Збережеться лише лабораторна оцінка. Перевірте вартість перед запуском.'));
   }catch{
    if(seq===fileRevision&&version===revision)labStatus.textContent=t(
     'Check the JSON, URL, date and 16 MiB limit. Existing PageSpeed data is protected.',

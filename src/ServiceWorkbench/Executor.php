@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/../Seo/PageElements.php';
+require_once __DIR__.'/LighthouseImport.php';
 require_once __DIR__.'/../Seo/SchemaReview.php';
 require_once __DIR__.'/../Seo/CrawlCaptureText.php';
 require_once __DIR__.'/../Seo/ResponseChain.php';
@@ -14,6 +15,10 @@ require_once __DIR__.'/../Seo/PageCapture.php';
 final class Executor {
  public const VERSION='service-workbench-20261105-html';
  public static function version(string $service,?array $data=null):string {
+  if($data!==null&&array_key_exists('lighthouse',$data)){
+   if($service!=='pagespeed')throw new \InvalidArgumentException('INVALID_LAB_RECORD');
+   return LighthouseImport::VERSION;
+  }
   if($data!==null&&array_key_exists('gsc_export',$data))return 'gsc-separate-export-20261231';
   if($data!==null&&array_key_exists('factor_context',$data)){
    if(!in_array($service,['ga4','gsc','gsc_queries','backlinks'],true)||array_key_exists('_groq_import',$data))
@@ -28,6 +33,7 @@ final class Executor {
   if(array_key_exists('site_graph',$data)&&($service!=='technical_seo'||array_key_exists('html',$data)))throw new \InvalidArgumentException('GRAPH_BRANCH_CONFLICT');
   if($service==='decline_detection'&&array_key_exists('_input_origin',$data)&&$data['_input_origin']!=='USER_IMPORTED')throw new \InvalidArgumentException('INVALID_INPUT_ORIGIN');
   $inputOrigin=$data['_input_origin']??null;if($inputOrigin!==null&&!in_array($inputOrigin,['USER_IMPORTED'],true))throw new \InvalidArgumentException('INVALID_INPUT_ORIGIN');unset($data['_input_origin']);$analyzedAt=gmdate('Y-m-d\TH:i:s\Z');$now=$analyzedAt;$source=$inputOrigin==='USER_IMPORTED'?'USER_IMPORTED':'USER_SUPPLIED_DATA';$metrics=[];$recommendations=[];$checks=[];$status='PARTIAL';$detail=[];
+  $importedLab=$version===LighthouseImport::VERSION?LighthouseImport::read($data,$context['url']??null,$lang):null;
   $tab=array_key_exists('gsc_export',$data);
   if($tab){
    $detail=Analytics::searchExport($service,$data,$context['url']??null);
@@ -218,7 +224,8 @@ final class Executor {
    'ru'=>'Данные отмечены как неполные или выборочные. Рекомендации CTR/позиций отключены; показатели описывают только предоставленные данные. Полнота источника независимо не проверена.',
    'uk','ua'=>'Дані позначено як неповні або вибіркові. Рекомендації CTR/позицій вимкнено; показники описують лише надані дані. Повноту джерела незалежно не перевірено.',
    default=>'Data is declared incomplete or sampled. CTR/ranking recommendations are disabled; metrics describe only the supplied data. Source completeness has not been independently verified.'});
-  $pageScope=isset($data['html'])||isset($data['factor_context'])
+  if($importedLab!==null)$detail['pagespeed_lab']=$importedLab;
+  $pageScope=$importedLab!==null||isset($data['html'])||isset($data['factor_context'])
    ||($source==='PROJECT_STORED_REPORTS'&&($context['stored_page_scope']??false)===true);
   if(in_array($service,['metadata','content'],true))$detail['input_contract_version']=HtmlServiceInput::VERSION;return ['version'=>$version,'service'=>$service,'parent_service'=>$definition['parent_id']??$service,'project_id'=>$project,'url'=>$pageScope?($context['url']??null):null,'scope'=>$pageScope?'SELECTED_SUPPLIED_PAGE':'SUPPLIED_DATASET','source'=>$source,'input_provenance'=>['origin'=>$inputOrigin??(isset($data['html'])?'USER_SUPPLIED_HTML':'USER_SUPPLIED_DATA'),'independently_verified'=>false,'fixture_is_demo'=>$source==='DEMO'],'status'=>$status,'observed_at'=>$now,'analyzed_at'=>$analyzedAt,'metric_provenance'=>$provenance,'metrics'=>$metrics,'checks'=>$checks,'recommendations'=>$recommendations,'detail'=>$detail,'billing_status'=>'NOT_BILLABLE','billing'=>$billing,'limits'=>array_merge($qualityLimits,match($lang){'ru'=>['Проверены предоставленные данные; внешние API, модель и браузер не вызывались, изменения не применялись автоматически.','Частичный результат относится к измеренной части; полный анализ, платный запуск и проверка внешнего источника ещё не завершены.'],'uk','ua'=>['Перевірено надані дані; зовнішні API, модель і браузер не викликалися, зміни не застосовувалися автоматично.','Частковий результат стосується виміряної частини; повний аналіз, платний запуск та перевірка зовнішнього джерела ще не завершені.'],default=>['Provided evidence only; no external API/model/browser called or automatic application.','PARTIAL covers measured output only; full factors, paid dispatch and external-source verification remain open.']})];
  }

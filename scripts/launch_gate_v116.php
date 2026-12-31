@@ -37,7 +37,7 @@ if(in_array('--client-local',$argv,true)){
       'browser'=>['python3','tests/client_browser.py','--wallet-rehearsal']];
     foreach(['client_pagespeed','client_store_evidence','client_provider_scope','client_audit','wallet_mysql_v142','wallet_reconciliation_mysql_v143','operation_budget','selected_page_scope'] as $test)
         $cases[$test]=[PHP_BINARY,'-d','zend.assertions=1','tests/integration/'.$test.'.php'];
-    foreach(['client_virtual_matrix','client_provider_allowlist','service_prices','api_cost_reference','client_price_preview','client_paypal_live_checkout','client_paypal_live_webhook','client_paypal_http','client_paypal_web'] as $test)
+    foreach(['client_lighthouse_scope','factor_locale','client_virtual_matrix','client_provider_allowlist','service_prices','api_cost_reference','client_price_preview','client_paypal_live_checkout','client_paypal_live_webhook','client_paypal_http','client_paypal_web'] as $test)
         $cases[$test]=[PHP_BINARY,'-d','zend.assertions=1','tests/'.$test.'.php'];
     foreach(['client_batch','client_bundle','client_file_selection','client_insights','client_launch_ui','google_period','merchant_export','pagespeed_selection','service_page_copy_ui_20261228'] as $test)
         $cases[$test]=['node','tests/'.$test.'.cjs'];

@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const {modes,matches,create,tasks,headingReading,compare,exportTable}=require('../public/assets/js/client-batch.js');
 const input={url_id:8,url:'https://example.org/item?sku=1',html:'<p>Tea</p>',project:7};
-const result=service=>({id:1,url_id:input.url_id,page_url:input.url,result:{service,url:input.url,project_id:7,version:'v1',scope:'page',source:'html',billing_status:'NOT_BILLABLE',status:'PARTIAL',checks:[{code:'TITLE',status:'ISSUE'}],recommendations:[{problem:'title',priority:'P1',evidence:{rule:'MISSING_TITLE'}}]}});
+const result=service=>({id:1,url_id:input.url_id,page_url:input.url,result:{service,url:input.url,project_id:7,version:'v1',scope:'SELECTED_SUPPLIED_PAGE',source:'USER_SUPPLIED_HTML',billing_status:'NOT_BILLABLE',status:'PARTIAL',checks:[{code:'TITLE',status:'ISSUE'}],recommendations:[{problem:'title',priority:'P1',evidence:{rule:'MISSING_TITLE'}}]}});
 const reading={url:input.url,source:'LIVE_HTML',data_provenance:{page_html:'CAPTURE_BOUND_HTML',http_observed_at:'2026-12-01T12:00:00Z'},
  canonical_factor_report:{factors:{B03:{status:'NEEDS_REVIEW',evidence:{h1_count:0}}}}};
 assert.equal(headingReading(reading,input.url).readings.headings,0);
@@ -34,8 +34,14 @@ assert.equal(headingReading(reading,input.url),null);
  assert(!JSON.stringify(b.rows).includes('secret'));
  await run(send);assert.equal(calls,13);assert.equal(tasks(b.rows).length,1);
  const before=structuredClone(b.rows);
+ b.rows[0].saved.id=2;
  b.rows[0].saved.result.checks[0].status='PASS';
  assert.equal(compare(before,b.rows)[0].fixed,true);
+ for(const tamper of [r=>r.saved.url_id=9,r=>r.saved.page_url+='2',r=>r.saved.id=2,r=>r.saved.result.version='v2',
+  r=>r.saved.result.service='content',r=>r.saved.result.project_id=8,r=>r.state='failed',r=>r.page=false,
+  r=>r.data={html:input.html,http_evidence:{}},r=>r.saved.result.checks.push(r.saved.result.checks[0])]){
+  const wrong=structuredClone(before);tamper(wrong[0]);assert.deepEqual(compare(wrong,b.rows),[]);
+ }
  before[0].saved.result.url+='2';assert.equal(compare(before,b.rows).length,0);
  const stop=create(input);
  await stop.run(async()=>{throw {status:429};},()=>{},()=>true);

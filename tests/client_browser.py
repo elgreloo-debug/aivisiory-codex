@@ -99,12 +99,13 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                         if locale!='ru':
                             rerun=tab.locator('#check-with-batch')
                             old=panel.locator('ol a[href*=service_report_id]').first.get_attribute('href')
-                            html=html.replace('Tea is a drink.', 'Updated page.')
+                            html=html.replace('Tea is a drink.', 'Updated page.').replace('<main>','<main><h1>Tea</h1>')
                             rerun.click()
                             expect(tab.locator('#analysis-html')).to_have_value(html)
                             tab.locator('#client-follow-up').wait_for(timeout=60000)
                             assert len(calls)==2 and requests==[201]*29,(calls,requests)
                             assert panel.locator('ol a[href*=service_report_id]').first.get_attribute('href')!=old
+                            expect(panel.locator('#client-brief')).to_contain_text('Fixed in HTML' if locale=='en' else 'Виправлено в HTML')
                             tab.fill('#analysis-html','<p>Private draft</p>')
                             rerun.click()
                             expect(tab.locator('#analysis-html')).to_have_value('<p>Private draft</p>')

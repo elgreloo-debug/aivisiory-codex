@@ -34,6 +34,7 @@
  }
  function localizedResult(saved){
   const r={...saved.result},patch=saved.presentation||{};
+  if(patch.lab_summary&&r.detail?.pagespeed_lab)r.detail={...r.detail,pagespeed_lab:{...r.detail.pagespeed_lab,summary:patch.lab_summary}};
   r.recommendations=(r.recommendations||[]).map((rec,i)=>({...rec,...(patch.recommendations?.[i]||{})}));
   r.limits=(r.limits||[]).map((value,i)=>patch.limits?.[i]??value);
   return r;
