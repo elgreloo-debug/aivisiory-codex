@@ -54,3 +54,18 @@ console.log('PASS verified cents only, incomplete or invalid tariff withheld');
  assert(!make({gsc,ga4,ctr_opportunities:inputs.ctr_opportunities},enable).derived.includes('ctr_opportunities'));
  console.log('PASS page-bound Google derivation, seven reports, gaps, duplicates, before/after windows');
 }
+{
+ const {lighthouseBundle}=require('../public/assets/js/client-batch.js');
+ const lab={requestedUrl:url,finalUrl:url,lighthouseVersion:'13.0',fetchTime:'2025-01-02T00:10:30.111Z',
+  categories:{performance:{score:0}},audits:{private:'DO_NOT_SAVE'}};
+ const raw=JSON.stringify(lab);
+ const out=lighthouseBundle(raw,'',scope);
+ assert(!out.includes('DO_NOT_SAVE'));
+ assert.equal(JSON.parse(out).inputs.pagespeed.lighthouse_performance,0);
+ assert.equal(lighthouseBundle(JSON.stringify({lighthouseResult:lab}),'',scope),out);
+ assert.throws(()=>lighthouseBundle(raw,out,scope));
+ for(const patch of [{requestedUrl:url+'x'},{finalUrl:url+'x'},{finalDisplayedUrl:url+'x'},
+    {fetchTime:'2025-02-30T00:00:00Z'},{runtimeError:{code:'FAILED'}},{categories:{performance:{score:1.01}}}])
+   assert.throws(()=>lighthouseBundle(JSON.stringify({...lab,...patch}),'',scope));
+ console.log('PASS exact Lighthouse URL, scope and date, duplicate exclusion and redaction');
+}

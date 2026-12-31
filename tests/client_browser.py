@@ -1,6 +1,7 @@
 """Offline end-to-end checks. Run in the disposable MySQL environment from the repository root."""
 import sys,secrets,json,os,pathlib,subprocess,socket,tempfile,time
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright,expect
+import re
 root=pathlib.Path(__file__).resolve().parents[1]
 os.chdir(root)
 if os.getenv('AIVISIORY_DISPOSABLE_DB')!='YES' or 'dbname=aivisiory_integration_test;' not in os.getenv('AIVISIORY_DSN',''):
@@ -184,6 +185,14 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                             dict(source['rows'][0],date=day,clicks=1,impressions=50) for day in (ga['start'],ga['end'])])
                     tab.fill('#client-bundle',json.dumps(dict(payload,project_id=0)))
                     assert panel.locator('button').first.is_disabled()
+                    lab={'requestedUrl':pack['url'],'finalUrl':pack['url'],'fetchTime':'2025-01-01T00:00:00Z',
+                         'lighthouseVersion':'13.0','categories':{'performance':{'score':0.56}},'private':'DO_NOT_RETAIN'}
+                    tab.fill('#client-bundle','')
+                    tab.locator('#client-lighthouse').set_input_files({'name':'audit.json','mimeType':'application/json','buffer':json.dumps(lab).encode()})
+                    expect(tab.locator('#client-bundle')).to_have_value(re.compile('lighthouse_performance'))
+                    imported=tab.input_value('#client-bundle')
+                    assert 'DO_NOT_RETAIN' not in imported
+                    if locale=='uk':data['pagespeed']=json.loads(imported)['inputs']['pagespeed']
                     tab.fill('#client-bundle',json.dumps(payload))
                     assert '35/35' in panel.inner_text(),panel.inner_text()[:480]
                     assert panel.locator('button').first.is_enabled(),panel.inner_text()[:500]

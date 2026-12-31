@@ -31,6 +31,30 @@
  const example=add(extra,'pre');
  const bundle=add(add(extra,'label',t('Paste data','Вставьте данные','Вставте дані')),'textarea');
  bundle.id='client-bundle';bundle.maxLength=4194304;bundle.rows=6;bundle.spellcheck=false;
+ const lab=add(add(extra,'label',t('Import Lighthouse JSON for this page','Импорт Lighthouse JSON для этой страницы','Імпорт Lighthouse JSON для цієї сторінки')),'input');
+ lab.type='file';lab.id='client-lighthouse';lab.accept='.json,application/json';lab.setAttribute('style','max-width:100%');
+ const labStatus=status(extra);
+ let fileRevision=0;
+ lab.addEventListener('change',async()=>{
+  const file=lab.files?.[0],seq=++fileRevision,version=revision,prior=bundle.value;
+  lab.value='';labStatus.textContent='';
+  if(!file||busy)return;
+  try{
+   if(file.size>16777216)throw Error();
+   const raw=await file.text();
+   if(seq!==fileRevision||version!==revision||prior!==bundle.value||busy)return;
+   bundle.value=batch.lighthouseBundle(raw,prior,{url:url.textContent,project:Number(c.project)});
+   bundle.dispatchEvent(new Event('input'));
+   labStatus.textContent=t('Lab score added. Review the estimate before starting.',
+    'Лабораторная оценка добавлена. Проверьте стоимость до запуска.',
+    'Лабораторну оцінку додано. Перевірте вартість перед запуском.');
+  }catch{
+   if(seq===fileRevision&&version===revision)labStatus.textContent=t(
+    'Check the JSON, URL, date and 16 MiB limit. Existing PageSpeed data is protected.',
+    'Проверьте JSON, адрес, дату и размер до 16 МиБ. Существующие данные PageSpeed не заменяются.',
+    'Перевірте JSON, адресу, дату й розмір до 16 МіБ. Наявні дані PageSpeed не замінюються.');
+  }
+ });
  const estimate=status(box),availability=panel(extra,t('Missing inputs','Каких данных не хватает','Яких даних бракує'));
  const gaps=add(availability,'ul');
  const actions=add(box,'div'),start=button(actions,title,()=>launch(false));
@@ -70,6 +94,7 @@
  };
  function reset(switched){
   if(!switched&&active?.rows.some(row=>row.state==='done'))previous=active.rows;
+  labStatus.textContent='';
   revision++;active=null;output.replaceChildren();details.replaceChildren();note.textContent='';progress.value=0;retry.hidden=true;
   if(switched){previous=[];bundle.value='';needsEdit=Boolean(html.value)&&page.dataset?.restoredDraft!=='1';if(needsEdit)note.textContent=t('Page changed. Update the HTML.','Страница изменилась. Обновите HTML.','Сторінка змінилась. Оновіть HTML.');}else needsEdit=false;
   refresh();

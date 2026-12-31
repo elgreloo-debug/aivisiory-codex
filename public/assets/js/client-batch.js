@@ -118,6 +118,27 @@
   }
   return {rows,derived,missing:allowed.filter(id=>!all.has(id))};
  }
+ // Never retain Lighthouse screenshots, request logs, cookies or unrelated audits.
+ function lighthouseBundle(raw,existing,scope){
+  const fail=()=>{throw Error('LIGHTHOUSE');};
+  const input=JSON.parse(raw),report=input?.lighthouseResult??input;
+  const score=report?.categories?.performance?.score,at=report?.fetchTime;
+  if(!scope.url||!Number.isSafeInteger(scope.project)||scope.project<1||
+    report?.requestedUrl!==scope.url||report.finalUrl!==scope.url||
+    (report.finalDisplayedUrl!=null&&report.finalDisplayedUrl!==scope.url)||
+    report.runtimeError||typeof report.lighthouseVersion!=='string'||!report.lighthouseVersion||
+    !Number.isFinite(score)||score<0||score>1||typeof at!=='string'||
+    !/^20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?Z$/.test(at)||
+    !Number.isFinite(Date.parse(at))||new Date(at).toISOString().slice(0,19)!==at.slice(0,19)||
+    Date.parse(at)>Date.now()+300000)fail();
+  const pack=existing.trim()?JSON.parse(existing):{project_id:scope.project,url:scope.url,inputs:{}};
+  if(pack?.project_id!==scope.project||pack.url!==scope.url||!pack.inputs||
+    typeof pack.inputs!=='object'||Array.isArray(pack.inputs)||Object.hasOwn(pack.inputs,'pagespeed'))fail();
+  pack.inputs.pagespeed={observed_at:at.slice(0,19)+'Z',kind:'lab',lighthouse_performance:score};
+  const output=JSON.stringify(pack);
+  if(output.length>4194304||new TextEncoder().encode(output).length>4194304)fail();
+  return output;
+ }
  function preview(rows,prices){
   let total=0;
   for(const row of rows){
@@ -212,6 +233,6 @@
    rows.map(row=>'<Row>'+row.map(v=>'<Cell><Data ss:Type="String">'+xml(v)+'</Data></Cell>').join('')+'</Row>').join('')+
    '</Table></Worksheet></Workbook>';
  }
- const api={modes,plan,preview,matches,create,tasks,compare,exportTable};
+ const api={modes,plan,lighthouseBundle,preview,matches,create,tasks,compare,exportTable};
  if(typeof module!=='undefined')module.exports=api;else root.AIVClientBatch=api;
 })(globalThis);
