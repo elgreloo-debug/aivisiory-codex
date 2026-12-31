@@ -18,6 +18,19 @@ function rejectScope(Closure $call):void{
 $url='https://large.example/clients/start/?lang=uk';
 require_once 'src/ServiceWorkbench/Executor.php';
 $runTab=static fn($service,$data)=>\AIVisiory\ServiceWorkbench\Executor::run($service,$data,1,'en',['url'=>$url]);
+$probe=static function(int $status)use($runTab){
+ $html='<html><head><title>Links</title></head><body><a href="/ok">One</a><a href="https://example.org/test">Two</a></body></html>';
+ $at='2026-01-01T10:00:00Z';
+ return $runTab('broken_links',['html'=>$html,'link_responses'=>[
+  ['url'=>'https://large.example/ok','status'=>200,'observed_at'=>$at],
+  ['url'=>'https://example.org/test','status'=>$status,'observed_at'=>$at],
+ ]]);
+};
+$links=$probe(999);
+scopeCheck($links['metrics']['unresolved_link_responses']===1&&$links['metrics']['available_link_observations']===1&&
+ $links['metrics']['broken_observations']===0&&str_contains(json_encode($links),'HTTP_UNRESOLVED'));
+scopeCheck($probe(404)['metrics']['broken_observations']===1);
+foreach([99,600,998,1000] as $invalid)rejectScope(fn()=>$probe($invalid));
 $sample=['gsc'=>['clicks'=>1,'impressions'=>5],'ga4'=>['sessions'=>1,'conversions'=>0]];
 $impact=$sample+['baseline'=>$sample,'change_date'=>'2026-02-01','baseline_period'=>['start'=>'2026-01-30','end'=>'2026-01-31'],'current_period'=>['start'=>'2026-02-02','end'=>'2026-02-03']];
 $comparison=$runTab('post_fix_impact',$impact);

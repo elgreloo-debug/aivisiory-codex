@@ -6,7 +6,7 @@ require_once __DIR__.'/../Seo/HtmlEvidenceInput.php';
 use AIVisiory\Crawl\UrlReference;
 /** Classify supplied HTTP observations only. No requests, redirect following or live validation. */
 final class LinkResponses {
- public const VERSION='service-workbench-20261230-link-location';
+ public const VERSION='service-workbench-20261231-link-999';
  public static function limitation(string $lang):string {return match($lang){
   'ru'=>'Только предоставленные HTTP-наблюдения (USER_IMPORTED_DATA): подлинность и актуальность не проверены.404/410 означают отсутствие цели в этом наблюдении; ограничения доступа,429, ошибки сервера и неподтверждённые редиректы не доказывают битую или исправную ссылку. Отсутствующие ответы остаются неизвестными. Статус2xx не подтверждает содержимое, фрагмент, отсутствие soft404 или здоровье ссылок всего сайта.',
   'uk','ua'=>'Лише надані HTTP-спостереження (USER_IMPORTED_DATA): справжність та актуальність не перевірено.404/410 означають відсутність цілі в цьому спостереженні; обмеження доступу,429, помилки сервера та непідтверджені редиректи не доводять битого чи справного посилання. Відсутні відповіді залишаються невідомими. Статус2xx не підтверджує вміст, фрагмент, відсутність soft404 чи стан посилань усього сайту.',
@@ -34,8 +34,10 @@ final class LinkResponses {
   $seen=[];$observations=[];$broken=[];$times=[];$available=0;$unresolved=0;
   foreach($rows as $row){
    $target=Input::url($row['url']??null);if(!isset($targets[$target])||isset($seen[$target]))throw new \InvalidArgumentException('UNLINKED_OR_DUPLICATE_RESPONSE');$seen[$target]=true;
-   $status=Input::integer($row['status']??null,100,599);$at=Input::stamp($row['observed_at']??null);$times[]=$at;
-   $classification=match(true){$status>=200&&$status<300=>'AVAILABLE',in_array($status,[404,410],true)=>'NOT_FOUND',in_array($status,[401,403,407],true)=>'ACCESS_RESTRICTED',$status===429=>'RATE_LIMITED',$status>=500=>'SERVER_ERROR',$status>=300&&$status<400&&$status!==304=>'REDIRECT_UNVERIFIED',default=>'HTTP_UNRESOLVED'};
+   // Some external sites return non-standard 999. Preserve the observation without
+   // calling the page broken or discarding the other HTTP results in this batch.
+   $status=($row['status']??null)===999?999:Input::integer($row['status']??null,100,599);$at=Input::stamp($row['observed_at']??null);$times[]=$at;
+   $classification=match(true){$status===999=>'HTTP_UNRESOLVED',$status>=200&&$status<300=>'AVAILABLE',in_array($status,[404,410],true)=>'NOT_FOUND',in_array($status,[401,403,407],true)=>'ACCESS_RESTRICTED',$status===429=>'RATE_LIMITED',$status>=500=>'SERVER_ERROR',$status>=300&&$status<400&&$status!==304=>'REDIRECT_UNVERIFIED',default=>'HTTP_UNRESOLVED'};
    $item=['url'=>$target,'status'=>$status,'observed_at'=>$at,'classification'=>$classification,'internal'=>UrlReference::origin($target)===UrlReference::origin($url)];$observations[]=$item;
    if($classification==='NOT_FOUND')$broken[]=$item+$targets[$target];elseif($classification==='AVAILABLE')$available++;else $unresolved++;
   }
