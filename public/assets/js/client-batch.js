@@ -243,6 +243,31 @@
   }
   return [...map.values()].sort((a,b)=>a.priority.localeCompare(b.priority)||(a.complexity||4)-(b.complexity||4));
  }
+ // Reuse only the saved analyses of this batch. Do not infer traffic or revenue.
+ function nextReports(job,query=''){
+  const existing=new Set(job.rows.map(row=>row.service));
+  const source=job.rows.find(row=>row.service==='page_seo'&&row.state==='done');
+  if(!source||!matches(job.scope,source,source.saved))return [];
+  const next=[];
+  const put=(service,data,page=true)=>{
+   if(!existing.has(service)&&Object.hasOwn(job.scope.catalog||{},service))
+    next.push({service,data,page,state:'waiting'});
+  };
+  const issues=new Map(),levels=['critical','high','medium','low'];
+  for(const row of job.rows){
+   if(!modes.includes(row.service)||row.state!=='done'||!matches(job.scope,row,row.saved))continue;
+   for(const {code,status,severity} of row.saved.result.checks||[]){
+    if(status!=='ISSUE'||!levels.includes(severity)||!/^[A-Z][A-Z0-9_]{1,63}$/.test(code))continue;
+    if(!issues.has(code)||levels.indexOf(severity)<levels.indexOf(issues.get(code).severity))
+     issues.set(code,{code,severity});
+   }
+  }
+  if(issues.size)put('action_plan',{findings:[...issues.values()]},false);
+  if(query.trim())put('search_intent',{query:query.trim(),html:job.scope.html});
+  put('history',{});
+  put('reports',{report_id:source.saved.id});
+  return next;
+ }
  function compare(previous,rows){
   const changes=[];
   for(const {service,saved} of rows){
@@ -270,6 +295,6 @@
    rows.map(row=>'<Row>'+row.map(v=>'<Cell><Data ss:Type="String">'+xml(v)+'</Data></Cell>').join('')+'</Row>').join('')+
    '</Table></Worksheet></Workbook>';
  }
- const api={modes,plan,backlinkBundle,lighthouseBundle,preview,matches,create,tasks,compare,exportTable};
+ const api={modes,plan,backlinkBundle,lighthouseBundle,preview,matches,create,tasks,nextReports,compare,exportTable};
  if(typeof module!=='undefined')module.exports=api;else root.AIVClientBatch=api;
 })(globalThis);

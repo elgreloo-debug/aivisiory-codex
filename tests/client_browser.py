@@ -68,6 +68,33 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     res=tab.goto(f'{base}/aivisiory/analysis-workspace?project_id={project}&url_id={page}&lang={locale}')
                     assert res.status==200,res.status
                     tab.locator('#advanced-copy').evaluate('(n)=>n.open=true')
+                    if '--source-journey' in sys.argv:
+                        from playwright.sync_api import expect
+                        labels=json.loads(tab.locator('#factor-index-data').text_content())
+                        assert len(labels)==349 and labels['A01']=={'ru':'Коды ответа HTTP','uk':'Коди відповіді HTTP','en':'HTTP status codes'}[locale],labels['A01']
+                        panel=tab.locator('#client-launch')
+                        html='<html><head><title>Tea</title></head><body><main><p>Tea is a drink.</p><img src="/image.jpg"></main></body></html>'
+                        if locale=='ru':
+                            tab.set_input_files('#client-html-copy',dict(name='text.html',mimeType='text/html',buffer=html.encode()))
+                            expect(tab.locator('#analysis-html')).to_have_value(html)
+                            panel.locator('button').first.click()
+                        else:
+                            def capture(route):
+                                assert 'batch_copy=1' in route.request.post_data
+                                route.fulfill(json={'status':'SAVED_CHECK','check_id':5,'report':{'url':'https://large.example/page'},'batch_html':html})
+                            tab.route('**/page-check',capture)
+                            tab.locator('#check-with-batch').click()
+                        tab.locator('#client-follow-up').wait_for(timeout=60000)
+                        assert requests==[201]*12,(requests,errors)
+                        assert tab.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),locale
+                        tab.locator('#client-follow-up').locator('..').locator('input').fill('Tea')
+                        tab.locator('#client-follow-up').click()
+                        panel.locator("ol a[href*=service_report_id]").nth(15).wait_for(timeout=60000)
+                        assert requests==[201]*16,requests
+                        assert not errors,errors
+                        print('PASS',locale,width,'12 modes + plan, query, history, report',flush=True)
+                        ctx.close()
+                        continue
                     html='<html><body><main><h1>Tea</h1><p>Tea is a drink made by infusing leaves in hot water.</p></main></body></html>'
                     tab.fill('#analysis-html',html)
                     panel=tab.locator('#client-launch')

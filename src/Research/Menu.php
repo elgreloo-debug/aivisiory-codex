@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace AIVisiory\Research;
 require_once __DIR__.'/Help.php';
+require_once __DIR__.'/../Seo/FactorLocale.php';
 require_once __DIR__.'/../Seo/FactorGuide.php';
 
 final class Menu {
@@ -72,7 +73,7 @@ final class Menu {
             3=>$t('Проверить результат','Перевірити результат','Verify results'),
         ];
         $primary=count(array_filter($catalog,static fn($r)=>!isset($r['parent_id'])));
-        $factors=json_decode(file_get_contents(__DIR__.'/../../config/factors.json'),true,16,JSON_THROW_ON_ERROR);
+        $factors=\AIVisiory\Seo\FactorLocale::names($lang);
         $ids=$urlId>0?'&amp;url_id='.$urlId:'';
         ?>
 <nav id="seo-menu" aria-label="<?=$label?>">
@@ -130,8 +131,8 @@ final class Menu {
 <p id="factor-input-guide" hidden></p>
 <script type="application/json" id="factor-input-data"><?=json_encode(\AIVisiory\Seo\FactorGuide::routes($lang),JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE)?></script>
 <ol id="factor-index-rows"></ol>
-<script type="application/json" id="factor-index-data"><?=json_encode(array_column($factors,'Factor','ID'),JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE)?></script>
-<noscript><ol><?php foreach($factors as $f):?><li><?=$e($f['ID'].' · '.$f['Factor'])?></li><?php endforeach?></ol></noscript>
+<script type="application/json" id="factor-index-data"><?=json_encode($factors,JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE)?></script>
+<noscript><ol><?php foreach($factors as $id=>$name):?><li><?=$e($id.' · '.$name)?></li><?php endforeach?></ol></noscript>
 </details>
 <?php
     }

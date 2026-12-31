@@ -167,7 +167,7 @@ function renderFactorCoverage(data){const section=document.getElementById('facto
  for(const option of status.options){if(option.value==='all')option.textContent=<?=json_encode(['en'=>'All','ru'=>'Все','uk'=>'Усі'][$lang])?>;else option.textContent=option.value==='OBSERVED'?factorLabels.measured:option.value==='NEEDS_REVIEW'?factorLabels.review:factorLabels.missing;}
  const order={NEEDS_REVIEW:0,OBSERVED:1,NOT_MEASURED:2};
  const ordered=[...rows].sort((a,b)=>order[a.status]-order[b.status]);
- const draw=()=>{const query=search.value.trim().toLocaleLowerCase();const filtered=ordered.filter(row=>(status.value==='all'||row.status===status.value)&&(!query||(String(row.factor_id)+' '+String(row.name)+' '+String(row.category)).toLocaleLowerCase().includes(query)));list.replaceChildren();document.getElementById('factor-filter-count').textContent=factorLabels.showing+': '+filtered.length+' / 349';
+ const draw=()=>{const term=search.value.trim().toLocaleLowerCase();const filtered=ordered.filter(row=>(status.value==='all'||row.status===status.value)&&(!term||(String(row.factor_id)+' '+String(row.name)+' '+String(row.category)).toLocaleLowerCase().includes(term)));list.replaceChildren();document.getElementById('factor-filter-count').textContent=factorLabels.showing+': '+filtered.length+' / 349';
   if(!filtered.length){list.append(el('p',factorLabels.none,'meta'));return;}
   for(const row of filtered){const card=el('details','','item');card.id='factor-'+row.factor_id;
    const statusText=[...status.options].find(opt=>opt.value===row.status)?.textContent||row.status;
@@ -182,8 +182,11 @@ function renderFactorCoverage(data){const section=document.getElementById('facto
     link.href='/aivisiory/analysis-workspace?'+params+'#service-workbench';
     tip.append(' · ',link);card.append(tip);
    }
-   card.append(el('p',factorLabels.source+': '+String(row.source||'—'),'meta'));
-   card.append(el('p',factorLabels.evidence+': '+(Object.keys(row.evidence||{}).length?JSON.stringify(row.evidence):'—')));
+   const sources={HTML_ONLY:'HTML',HTTP_CAPTURE:({ru:'Ответ сервера',uk:'Відповідь сервера',en:'HTTP response'})[lang]};
+   card.append(el('p',factorLabels.source+': '+(sources[row.source]||guide?.input||'—'),'meta'));
+   if(Object.keys(row.evidence||{}).length){
+    const facts=el('details','');facts.append(el('summary',factorLabels.evidence+' (JSON)'),el('p',JSON.stringify(row.evidence)));card.append(facts);
+   }
    card.append(el('p',factorLabels.recommendation+': '+String(row.recommendation||'—')));
    card.append(el('p',factorLabels.limitation+': '+String(row.limitation||'—'),'meta'));list.append(card);}
  };

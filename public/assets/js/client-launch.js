@@ -101,7 +101,15 @@
    estimate.textContent+=' · '+(total===null?t('Paid estimate unavailable','Платный тариф не подтверждён','Платний тариф не підтверджено'):
     t('Separate paid estimate','Отдельная оценка платного запуска','Окрема оцінка платного запуску')+' USD '+(total/100).toFixed(2));
    for(const id of plan.missing){
-    const li=add(gaps,'li',name(id)+' ('+id+') · ');
+    const li=add(gaps,'li',name(id)+' · ');
+    if(['gsc','gsc_queries','ga4'].includes(id)&&by('google-page')){
+     link(li,t('Connect Google','Подключить Google','Підключити Google'),by('google-page').href);
+     li.append(' · ');
+    }
+    if(id==='pagespeed'){
+     link(li,t('Connect PageSpeed','Подключить PageSpeed','Підключити PageSpeed'),'#pagespeed-connect');
+     li.append(' · ');
+    }
     link(li,t('Input format','Формат данных','Формат даних'),'/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:c.project,lang,focus_service:id,url_id:page.value})+'#service-workbench').target='_blank';
    }
    return true;
@@ -142,6 +150,36 @@
   }
   progress.value=Math.round(100*(done+failed)/rows.length);
   note.textContent=progress.value+'% · '+labels.done+' '+done+'/'+rows.length+' · '+labels.failed+' '+failed;
+ }
+ const liveBatch=by('check-with-batch');
+ if(liveBatch){
+  liveBatch.runCopy=async markup=>{
+   if(busy||html.value.trim()||bundle.value.trim()||typeof markup!=='string')return;
+   html.value=markup;
+   html.dispatchEvent(new Event('input',{bubbles:true}));
+   by('advanced-copy').open=true;
+   box.scrollIntoView({block:'start'});
+   await launch(false);
+  };
+  liveBatch.disabled=!Number(page.value);
+ }
+ if(liveBatch){
+  const file=add(add(box,'label',t('Or load a saved HTML file','Или загрузите сохранённую страницу HTML','Або завантажте збережену сторінку HTML')),'input');
+  actions.before(file.parentElement);
+  file.type='file';file.accept='.html,.htm,text/html';file.id='client-html-copy';
+  file.addEventListener('change',async()=>{
+   const copy=file.files[0],rev=revision;
+   file.value='';
+   if(!copy||busy)return;
+   try{
+    if(!Number(page.value)||copy.size>1048576||html.value.trim()||bundle.value.trim())throw Error();
+    const text=new TextDecoder('utf-8',{fatal:true}).decode(await copy.arrayBuffer());
+    if(revision!==rev||busy)return;
+    if(!/<[a-z][^>]*>/i.test(text)||new TextEncoder().encode(JSON.stringify({html:text})).length>1048576)throw Error();
+    html.value=text;html.dispatchEvent(new Event('input',{bubbles:true}));
+    note.textContent=t('Confirm this file belongs to ','Проверьте, что файл относится к странице ','Перевірте, що файл належить сторінці ')+url.textContent;
+   }catch{note.textContent=t('Choose a page and clear drafts. Use UTF-8 HTML up to 1 MiB.','Выберите страницу и очистите черновики. Нужен HTML в UTF-8 до 1 МиБ.','Виберіть сторінку й очистьте чернетки. Потрібен HTML у UTF-8 до 1 МіБ.');}
+  });
  }
  const controllers=new Map();
  async function send(scope,service,row){
@@ -259,7 +297,28 @@
   });
   quote.id='batch-quote';
  }
+ function followUp(job){
+  if(!liveBatch||job.rows.some(row=>row.state!=='done')||!batch.nextReports(job,'query').length)return;
+  const form=add(output,'section');
+  const label=add(form,'label',t('Optional search query for a relevance check','Запрос для проверки релевантности (необязательно)','Запит для перевірки релевантності (необов’язково)'));
+  const field=add(label,'input');field.type='text';field.maxLength=120;
+  const go=button(form,'',async()=>{
+   if(busy||active!==job)return;
+   const rows=batch.nextReports(job,field.value);
+   if(!rows.length)return;
+   job.rows.push(...rows);
+   await launch(true);
+  });
+  go.id='client-follow-up';
+  const describe=()=>{
+   const rows=batch.nextReports(job,field.value);
+   go.disabled=!rows.length;
+   go.textContent=t('Run','Запустить','Запустити')+' · '+rows.map(r=>name(r.service)).join(' · ');
+  };
+  field.addEventListener('input',describe);describe();
+ }
  function render(job){
+  followUp(job);
   walletBatch(job);
   const items=batch.tasks(job.rows),changes=batch.compare(previous,job.rows);
   const title=t('Developer brief','Задание разработчику','Завдання розробнику');

@@ -37,7 +37,15 @@ try{
   $linkSnapshotSaved=true;
  } catch(\Throwable $linkError){error_log('SEO_LINK_SNAPSHOT_WRITE_FAILED: '.get_class($linkError));}
  }
- echo json_encode(['link_snapshot_saved'=>$linkSnapshotSaved,'status'=>'SAVED_CHECK','charged'=>false,'saved'=>true,'snapshot_saved'=>$snapshotSaved,'check_id'=>$checkId,'report'=>$report],JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);
+ // Only an explicit request for the batch form can receive the public page copy.
+ // Never include headers, cookies or error pages. The copy is not stored in the report.
+ $batch=[];
+ if(($_POST['batch_copy']??null)==='1'&&$report['source']==='LIVE_HTML'&&$page['status']<300
+    &&($page['effective_url']??'')===$url&&mb_check_encoding($page['html'],'UTF-8')
+    &&strlen(json_encode(['html'=>$page['html']],JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR))<=1048576){
+  $batch['batch_html']=$page['html'];
+ }
+ echo json_encode($batch+['link_snapshot_saved'=>$linkSnapshotSaved,'status'=>'SAVED_CHECK','charged'=>false,'saved'=>true,'snapshot_saved'=>$snapshotSaved,'check_id'=>$checkId,'report'=>$report],JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);
 }catch(\InvalidArgumentException $e){http_response_code(422);echo json_encode(['error'=>'INVALID_REQUEST']);}
 catch(\RuntimeException $e){if($e->getMessage()==='SEO_RUNTIME_UNAVAILABLE'){http_response_code(503);header('Retry-After: 3600');echo json_encode(['error'=>'SEO_RUNTIME_UNAVAILABLE']);}elseif($e->getMessage()==='SEO_CHECK_RATE_LIMIT'){http_response_code(429);header('Retry-After: 900');echo json_encode(['error'=>'SEO_CHECK_RATE_LIMIT']);}else{$code=Security::errorCode($e);http_response_code($code===500?503:$code);echo json_encode(['error'=>$code===500?'CHECK_UNAVAILABLE':$e->getMessage()]);}}
 catch(\Throwable $e){$code=Security::errorCode($e);http_response_code($code===500?503:$code);echo json_encode(['error'=>$code===500?'CHECK_UNAVAILABLE':$e->getMessage()]);}

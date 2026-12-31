@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../src/Seo/FactorLocale.php';
 require_once __DIR__.'/../src/Security.php';
 require_once __DIR__.'/../src/SessionGuard.php';
 require_once __DIR__.'/../src/Db.php';
@@ -92,7 +93,7 @@ try {
  }
  echo json_encode(['status'=>'OK','check_id'=>$ids['check_id'],'latest_check_id'=>$latest,
   'snapshot'=>['url'=>$report['url']??'','checked_at'=>$stored['checked_at'],'checks'=>$checks],
-  'action_plan'=>$report['action_plan'],'completion'=>$report['completion'],'a01'=>$a01,'factor_coverage'=>StoredFactorCoverage::read($report)],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
+  'action_plan'=>$report['action_plan'],'completion'=>$report['completion'],'a01'=>$a01,'factor_coverage'=>\AIVisiory\Seo\FactorLocale::coverage(StoredFactorCoverage::read($report),$lang)],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
 }catch(\DomainException $e){http_response_code(409);echo json_encode(['error'=>'STALE_REPORT']);}
 catch(InvalidArgumentException $e){http_response_code(422);echo json_encode(['error'=>'INVALID_REQUEST']);}
 catch(Throwable $e){

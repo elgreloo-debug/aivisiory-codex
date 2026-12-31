@@ -15,9 +15,9 @@
   const domainLink=byId('google-sources')?.querySelector('a:not(#google-page)');
   if(domainLink){
    domainLink.hash='traffic';
-   domainLink.textContent=({ru:'Источники трафика домена',uk:'Джерела трафіку домену'})[c.lang]||'Domain traffic sources';
+   domainLink.textContent=({ru:'Источники трафика домена',uk:'Джерела трафіку домену'})[c.lang==='ua'?'uk':c.lang]||'Domain traffic sources';
   }
-  googleLink.textContent=({ru:'Источники трафика страницы',uk:'Джерела трафіку сторінки'})[c.lang]||'Page traffic sources';
+  googleLink.textContent=({ru:'Источники трафика страницы',uk:'Джерела трафіку сторінки'})[c.lang==='ua'?'uk':c.lang]||'Page traffic sources';
   googleLink.hash='traffic';
  }
  const retry=globalThis.AIVPendingRequests?.forWorkspace(c,'page');
@@ -46,7 +46,7 @@
  const selectedId=byId('selected-url-id'),selectedUrl=byId('selected-url');
  if(selectedId&&selectedUrl){
   const label=document.createElement('label');label.className='ux-picker';
-  add(label,'span',({ru:'Выбрать страницу',uk:'Вибрати сторінку'})[c.lang]||'Select page');
+  add(label,'span',({ru:'Выбрать страницу',uk:'Вибрати сторінку'})[c.lang==='ua'?'uk':c.lang]||'Select page');
   picker.id='workspace-page-picker';label.append(picker);selectedUrl.before(label);
   picker.addEventListener('change',()=>{
    const match=[...byId('url-list').querySelectorAll('.select-url')].find(b=>b.dataset.urlId===picker.value);
@@ -133,15 +133,22 @@
  });
  const live=byId('check-published');
  if(live){
-  const note=byId('check-feedback');
+  const note=byId('check-feedback'),batch=byId('check-with-batch');
+  const copyLabel={
+   ru:['Сначала сохраните или очистите черновик и дополнительные данные.', 'Проверка сохранена. Для пакета нужна страница без перенаправления, в UTF-8, до 1 МиБ.'],
+   uk:['Спершу збережіть або очистьте чернетку та додаткові дані.', 'Перевірку збережено. Для пакета потрібна сторінка без переспрямування, у UTF-8, до 1 МіБ.'],
+   en:['Save or clear your draft and additional data first.', 'Check saved. Batch analysis needs a UTF-8 page up to 1 MiB without redirects.']
+  }[c.lang==='ua'?'uk':c.lang];
+  const occupied=()=>[...draftFields,byId('client-bundle')].some(field=>field?.value.trim());
   const words={
    ru:['Выберите сохранённый адрес или добавьте страницу выше.','Проверяем страницу…','Открыть результаты и задачи','Лимит проверок исчерпан. Повторите через 15 минут.','Проверьте доступ к проекту и обновите страницу.','Не удалось получить отчёт. Проверьте доступность адреса и повторите позже.'],
    uk:['Виберіть збережену адресу або додайте сторінку вище.','Перевіряємо сторінку…','Відкрити результати й завдання','Ліміт перевірок вичерпано. Повторіть через 15 хвилин.','Перевірте доступ до проєкту й оновіть сторінку.','Не вдалося отримати звіт. Перевірте доступність адреси й повторіть пізніше.'],
    en:['Select a saved URL or add a page above.','Checking page…','View results and tasks','Check limit reached. Try again in 15 minutes.','Check your project access and reload the page.','Report unavailable. Check the URL and try again later.']
-  }[c.lang];
+  }[c.lang==='ua'?'uk':c.lang];
   let busy=false;
   const sync=()=>{
    live.disabled=busy||!Number(selectedId.value);
+   if(batch)batch.disabled=live.disabled||!batch.runCopy;
    note.textContent=busy?words[1]:live.disabled?words[0]:'';
   };
   selectedId.addEventListener('change',()=>{
@@ -149,14 +156,18 @@
    else sync();
   });
   sync();
-  live.addEventListener('click',async()=>{
-   if(live.disabled)return;
+  live.addEventListener('click',()=>check(false));
+  batch?.addEventListener('click',()=>check(true));
+  async function check(withBatch){
+   if(live.disabled||withBatch&&batch.disabled)return;
+   if(withBatch&&occupied()){note.textContent=copyLabel[0];return;}
    const url_id=selectedId.value,url=selectedUrl.textContent,project_id=String(c.project);
    const revision=selectionRevision;
    const current=()=>revision===selectionRevision&&selectedId.value===url_id&&selectedUrl.textContent===url;
    busy=true;sync();
    try{
     const body=new URLSearchParams({project_id,url_id,csrf:byId('intake-form').elements.csrf.value});
+    if(withBatch)body.set('batch_copy','1');
     const res=await fetch('/aivisiory/page-check',{method:'POST',credentials:'same-origin',body});
     if(!current())return;
     if(!res.ok){note.textContent=words[res.status===429?3:res.status===403?4:5];return;}
@@ -168,9 +179,14 @@
     note.textContent=url+' · ';
     const link=add(note,'a',words[2]);link.href=href;
     document.dispatchEvent(new Event('aiv:page-check-saved'));
+    if(withBatch){
+     if(occupied())note.append(' '+copyLabel[0]);
+     else if(!data.batch_html)note.append(' '+copyLabel[1]);
+     else await batch.runCopy(data.batch_html);
+    }
    }catch{if(current())note.textContent=words[5];}
-   finally{busy=false;live.disabled=!Number(selectedId.value);}
-  });
+   finally{busy=false;live.disabled=!Number(selectedId.value);if(batch)batch.disabled=live.disabled||!batch.runCopy;}
+  }
  }
  const intake=byId('intake-form'),saveUrls=byId('save-urls');
  intake.addEventListener('input',()=>{previewReady=false;saveUrls.disabled=true;});intake.addEventListener('change',()=>{previewReady=false;saveUrls.disabled=true;});
