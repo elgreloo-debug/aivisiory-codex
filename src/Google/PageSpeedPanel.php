@@ -61,11 +61,15 @@ final class PageSpeedPanel {
    <?php if(isset($flash['notice'])&&$flash['notice']!==$state):?><p role="status"><?=$e($texts[$flash['notice']]??$texts['failure'])?></p><?php endif?>
    <?php if(isset($flash['id'])):?><p class="psi-result" data-page="<?=$page?>" role="status">Lighthouse · <?=$e($flash['device'])?> · <?=$e($flash['score'])?>/100
     <?=$flash['lcp']!==null?' · LCP '.$e($flash['lcp']).' ms':''?>
+    <?=$e(OfflinePageSpeed::metricSuffix($flash['lab_metrics']??[]))?>
     <a href="<?=$e(Text::link($project,$lang,$flash['id']).'#service-content')?>"><?=$t('Open report','Открыть отчёт','Відкрити звіт')?></a></p><?php endif?>
    <?php if($state!=='offline'):?>
    <p><?=$t('Use your own Google Cloud key restricted to PageSpeed Insights API. Only this project and your account can use it.',
     'Создайте свой ключ Google Cloud и ограничьте его сервисом PageSpeed Insights API. Он доступен только вам в этом проекте.',
     'Створіть власний ключ Google Cloud та обмежте його сервісом PageSpeed Insights API. Він доступний лише вам у цьому проєкті.')?>
+   <?=$t('The server sends this request. Website-restricted browser keys cannot be used here.',
+    'Запрос отправляет сервер. Ключ с ограничением Websites для браузера здесь не подходит.',
+    'Запит надсилає сервер. Ключ з обмеженням Websites для браузера тут не підходить.')?>
    <a rel="noopener noreferrer" target="_blank" href="https://developers.google.com/speed/docs/insights/v5/get-started#APIKey"><?=$t('Get a key','Получить ключ','Отримати ключ')?></a></p>
    <form method="post" class="line" action="<?=$action?>" autocomplete="off"><?=$common?>
     <label>Google PageSpeed API key <input type="password" autocomplete="new-password" name="key" required minlength="30" maxlength="128"></label>

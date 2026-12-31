@@ -58,7 +58,15 @@ final class Store {
     $result['scope']='SELECTED_SUPPLIED_PAGE';
     $lcp=$psi['lcp'][$psi['device'].'_lab_ms'];
     $summary='Google PageSpeed Insights · Lighthouse · '.$psi['device'].' · '.$psi['score_percent'].'/100'.($lcp===null?'':' · LCP '.$lcp.' ms');
-    $result['detail']['pagespeed_lab']=['summary'=>$summary,'device'=>$psi['device'],'score_percent'=>$psi['score_percent'],'lcp'=>$psi['lcp']];
+    $lab=$psi['lab_metrics']??[];
+    require_once __DIR__.'/../Google/OfflinePageSpeed.php';
+    $summary.=\AIVisiory\Google\OfflinePageSpeed::metricSuffix($lab);
+    $summary.=' · '.match($lang){
+     'ru'=>'Это один лабораторный замер. Для C01–C05 нужны полевые данные реальных пользователей (p75).',
+     'uk','ua'=>'Це один лабораторний вимір. Для C01–C05 потрібні польові дані реальних користувачів (p75).',
+     default=>'This is a single lab test. C01–C05 require field data from real users (p75).'
+    };
+    $result['detail']['pagespeed_lab']=['summary'=>$summary,'lab_metrics'=>$lab,'device'=>$psi['device'],'score_percent'=>$psi['score_percent'],'lcp'=>$psi['lcp']];
    }
    if($execution){$execution['base_analysis_version']=$baseVersion;$result['version']=$methodVersion;foreach($result['recommendations'] as &$rec)$rec['analysis_version']=$methodVersion;unset($rec);$result['detail']['provider_execution']=$execution;if(is_int($execution['client_charge_cents']??null)){$test=($execution['test_only']??true)===true;$result['billing_status']=$test?'TEST_SETTLED':'CHARGED';$result['billing']=['state'=>$result['billing_status'],'charged_cents'=>$execution['client_charge_cents'],'currency'=>'USD','customer_money'=>!$test];}require_once __DIR__.'/GroqExecutionPresentation.php';$result=GroqExecutionPresentation::limits($result,$lang);$result['detail']['method']=($execution['transport']??null)==='INJECTED_TEST'?'Synthetic injected response for disposable acceptance; not a live provider result.':'Server-captured Groq response; supplied input truth not independently verified; human review required.';}$json=\AIVisiory\Serialization\Json::encode($result,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);ReportBudget::assertFits($service,$result,$json,$execution!==[]);$q=$db->prepare('INSERT INTO service_runs(tenant_id,project_id,user_id,url_id,service_id,request_key,input_sha256,analyzer_version,source,state,issues,report_json) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)');$q->execute([$tenant,$project,$user,$urlId,$service,$key,$digest,$methodVersion,$result['source'],$result['status'],count($result['recommendations']),$json]);$id=(int)$db->lastInsertId();
    if($service==='monitoring')foreach($result['detail']['alerts']??[] as $alert){$hash=hash('sha256',\AIVisiory\Serialization\Json::encode([$result['url'],$alert],JSON_THROW_ON_ERROR),true);$q=$db->prepare('INSERT INTO service_alerts(tenant_id,project_id,run_id,event_sha256,evidence_json) VALUES(?,?,?,?,?) ON DUPLICATE KEY UPDATE id=id');$q->execute([$tenant,$project,$id,$hash,\AIVisiory\Serialization\Json::encode($alert,JSON_THROW_ON_ERROR)]);}

@@ -104,7 +104,7 @@ final class ClientPageSpeed {
     throw new \RuntimeException('PSI_CHANGED');
    $saved=Store::savePageSpeedResult($this->db,$this->tenant,$this->user,$this->project,$page,$result,$lang);
    $this->query('UPDATE client_pagespeed_keys SET checked_at=UTC_TIMESTAMP()');
-   return ['id'=>$saved['report_id'],'score'=>$result['score_percent'],'device'=>$result['device'],
+   return ['id'=>$saved['report_id'],'score'=>$result['score_percent'],'lab_metrics'=>$result['lab_metrics'],'device'=>$result['device'],
     'lcp'=>$result['lcp'][$result['device'].'_lab_ms']];
   });
  }

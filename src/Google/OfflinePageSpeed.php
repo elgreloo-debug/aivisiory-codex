@@ -36,8 +36,31 @@ final class OfflinePageSpeed
                 throw new \UnexpectedValueException('INVALID_LCP_AUDIT');
             $metrics=self::lcp($strategy,'lab','single',$lcp['numericValue']);
         }elseif($lcp!==null&&!is_array($lcp))throw new \UnexpectedValueException('INVALID_LCP_AUDIT');
-        return $base+['available'=>true,'http_status'=>$http,'workbench'=>$workbench,'lcp'=>$metrics,
+        // Keep optional lab audits separate from field data and preserve measured zeroes.
+        $extra=[];
+        foreach(['fcp_ms'=>'first-contentful-paint','cls'=>'cumulative-layout-shift','tbt_ms'=>'total-blocking-time'] as $field=>$id){
+            $audit=$lab['audits'][$id]??null;
+            $extra[$field]=null;
+            if($audit===null)continue;
+            if(!is_array($audit))throw new \UnexpectedValueException('INVALID_LAB_AUDIT');
+            if(!isset($audit['numericValue'])||isset($audit['errorMessage'])||($audit['scoreDisplayMode']??'')==='error')continue;
+            if(($audit['numericUnit']??null)!==($field==='cls'?'unitless':'millisecond'))
+                throw new \UnexpectedValueException('INVALID_LAB_UNIT');
+            $extra[$field]=Input::number($audit['numericValue'],3600000);
+        }
+        return $base+['lab_metrics'=>$extra,'available'=>true,'http_status'=>$http,'workbench'=>$workbench,'lcp'=>$metrics,
             'score_percent'=>round($score*100,2),'band'=>$report['assessments']['lighthouse_performance']['band']];
+    }
+
+    public static function metricSuffix(array $metrics):string
+    {
+        $suffix='';
+        foreach(['fcp_ms'=>'FCP','cls'=>'CLS','tbt_ms'=>'TBT'] as $field=>$label){
+            if(!isset($metrics[$field]))continue;
+            $value=$metrics[$field];
+            $suffix.=' · '.$label.' '.($field==='cls'?round($value,4):round($value).' ms');
+        }
+        return $suffix;
     }
 
     /** A field percentile must come from a separately scoped field dataset. */

@@ -27,7 +27,11 @@ function curl_exec($ch){
  if($during)$during();
  $body=json_encode(['lighthouseResult'=>['requestedUrl'=>$target,'finalUrl'=>$wrong?$target.'2':$target,
   'fetchTime'=>gmdate('Y-m-d\TH:i:s.000\Z'),'configSettings'=>['formFactor'=>$device],
-  'categories'=>['performance'=>['score'=>0.83]],'audits'=>['largest-contentful-paint'=>['numericValue'=>2345,'numericUnit'=>'millisecond']]]]);
+  'categories'=>['performance'=>['score'=>0.83]],'audits'=>[
+   'first-contentful-paint'=>['numericValue'=>1400.25,'numericUnit'=>'millisecond'],
+   'cumulative-layout-shift'=>['numericValue'=>0.001,'numericUnit'=>'unitless'],
+   'total-blocking-time'=>['numericValue'=>0,'numericUnit'=>'millisecond'],
+   'largest-contentful-paint'=>['numericValue'=>2345,'numericUnit'=>'millisecond']]]]);
  return $ch->opts[CURLOPT_WRITEFUNCTION]($ch,$body)===strlen($body);
 }
 putenv('AIVISIORY_PLATFORM_ENCRYPTION_KEY='.bin2hex(random_bytes(32)));
@@ -67,10 +71,23 @@ try{
    &&$stored['result']['detail']['pagespeed_lab']['device']===$device&&!str_contains(json_encode($stored),$key),'Stored measurement');
   $html=\AIVisiory\ServiceWorkbench\View::render($stored,'ru');
   checkPsi(str_contains($html,'Lighthouse · '.$device.' · 83/100 · LCP 2345 ms')&&!str_contains($html,$key),'Report HTML');
+  $savedMetrics=$stored['result']['detail']['pagespeed_lab']['lab_metrics'];
+  ksort($savedMetrics);
+  checkPsi($run['lab_metrics']===['fcp_ms'=>1400.25,'cls'=>0.001,'tbt_ms'=>0]
+   &&$savedMetrics===['cls'=>0.001,'fcp_ms'=>1400.25,'tbt_ms'=>0]
+   &&str_contains($html,'FCP 1400 ms · CLS 0.001 · TBT 0 ms'),'Lab metrics lost or wrong units');
+  checkPsi(str_contains($html,'полевые данные реальных пользователей (p75)'),'Lab and field scope');
   $pdf=\AIVisiory\ServiceWorkbench\Pdf::render($stored,'ru');
   checkPsi(str_starts_with($pdf,'%PDF-1.4')&&str_ends_with($pdf,"%%EOF\n"),'PDF');
   rejectsPsi(fn()=>$a->run($page,$device,'ru'),'PSI_WAIT');
  }
+ $sample=['requestedUrl'=>$target,'finalUrl'=>$target,'fetchTime'=>gmdate('Y-m-d\TH:i:s.000\Z'),
+  'configSettings'=>['formFactor'=>'mobile'],'categories'=>['performance'=>['score'=>0.9]]];
+ $read=fn($audits)=>OfflinePageSpeed::read(200,json_encode(['lighthouseResult'=>$sample+['audits'=>$audits]]),$target,'mobile');
+ checkPsi(OfflinePageSpeed::metricSuffix($read([])['lab_metrics'])==='','Missing audits must not show as zero');
+ $err=['errorMessage'=>'missing','numericValue'=>0,'numericUnit'=>'millisecond'];
+ checkPsi($read(['total-blocking-time'=>$err])['lab_metrics']['tbt_ms']===null,'Failed audit must not show as zero');
+ rejectsPsi(fn()=>$read(['cumulative-layout-shift'=>['numericValue'=>1,'numericUnit'=>'millisecond']]),'INVALID_LAB_UNIT');
  $master=getenv('AIVISIORY_PLATFORM_ENCRYPTION_KEY');
  putenv('AIVISIORY_PLATFORM_ENCRYPTION_KEY');
  rejectsPsi(fn()=>$a->state(),'PLATFORM_KEY_REQUIRED');
@@ -80,6 +97,7 @@ try{
  foreach(['ru','uk','en'] as $lang){
   $_SESSION['psi'][$p]=[$page,$run];
   ob_start();PageSpeedPanel::render($a,$p,['id'=>$page,'url'=>$target],str_repeat('f',64),$lang,true);$html=ob_get_clean();
+  checkPsi(str_contains($html,'FCP 1400 ms · CLS 0.001 · TBT 0 ms'),'Missing panel metrics');
   checkPsi(str_contains($html,'data-page="'.$page.'"')&&!str_contains($html,$key)&&str_contains($html,'type="password"')&&str_contains($html,'value="remove"')
    &&str_contains($html,'item=42&amp;lang=uk'),'Key exposure or bad controls');
  }
