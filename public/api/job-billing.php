@@ -29,6 +29,15 @@ try {
  if(!is_array($req)||array_is_list($req))throw new \InvalidArgumentException('INVALID_BODY');
  Security::requireCsrf($req['csrf']??null);
  $project=filter_var($req['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+ if(in_array($req['action']??null,['batch_quote','batch_confirm'],true)){
+  if(!$project||!is_int($req['url_id']??null)||!is_array($req['job_ids']??null))throw new \InvalidArgumentException('INVALID_BATCH');
+  $confirm=$req['action']==='batch_confirm';
+  if($confirm&&(!is_string($req['confirmation_token']??null)||($req['consent']??null)!==true))throw new \InvalidArgumentException('EXPLICIT_CONSENT_REQUIRED');
+  $db=Db::connect();
+  if(!\AIVisiory\Dashboard\ProjectRepository::activeProject($db,$identity['tenant_id'],$identity['user_id'],$project))throw new \DomainException('FORBIDDEN');
+  $result=ConfirmedJobReservation::batch($db,$identity['tenant_id'],$identity['user_id'],$project,$req['url_id'],$req['job_ids'],$confirm?$req['confirmation_token']:null);
+  echo json_encode($result,JSON_THROW_ON_ERROR);exit;
+ }
  $jobId=$req['job_id']??null;
  if(!$project||!is_string($jobId)||!preg_match('/^[A-Za-z0-9_-]{1,64}$/D',$jobId))throw new \InvalidArgumentException('INVALID_IDENTITY');
  $action=$req['action']??null;

@@ -16,8 +16,20 @@ try{
  $db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')->execute([$t,$p,$other,hash('sha256',$other,true)]);
  session_start(\\AIVisiory\\Security\\Security::sessionOptions(false));
  $_SESSION=['tenant_id'=>$t,'user_id'=>$u,'authenticated_at'=>time(),'last_seen_at'=>time(),'credentials_version'=>1,'csrf'=>bin2hex(random_bytes(32))];
- session_write_close();echo json_encode([$p,$id,session_id()]).PHP_EOL;flush();fgets(STDIN);
+ session_write_close();echo json_encode([$p,$id,session_id()]).PHP_EOL;flush();
+ while(($line=fgets(STDIN))!==false){
+  if(trim($line)==='cap')$db->prepare('UPDATE wallet_accounts SET monthly_limit_cents=130 WHERE user_id=?')->execute([$u]);
+  if(trim($line)==='clear')$db->prepare('UPDATE wallet_accounts SET monthly_limit_cents=NULL WHERE user_id=?')->execute([$u]);
+  $q=$db->prepare("SELECT available_cents,reserved_cents,(SELECT count(*) FROM billable_operations WHERE wallet_id=w.id) FROM wallet_accounts w WHERE user_id=?");
+  $q->execute([$u]);echo json_encode(array_map('intval',$q->fetch(PDO::FETCH_NUM))).PHP_EOL;flush();
+ }
 }finally{
+ foreach(['offline_job_billing_links','offline_analysis_job_results','offline_analysis_job_inputs','offline_analysis_job_large_inputs','offline_analysis_jobs'] as $table)$db->prepare("DELETE FROM $table WHERE user_id=? AND project_id=?")->execute([$u,$p]);
+ $q=$db->prepare("SELECT id FROM wallet_accounts WHERE user_id=?");$q->execute([$u]);$wid=$q->fetchColumn();
+ if($wid){
+  foreach(['wallet_ledger','wallet_topups','billable_operations'] as $table)$db->prepare("DELETE FROM $table WHERE wallet_id=?")->execute([$wid]);
+  $db->prepare('DELETE FROM wallet_accounts WHERE id=?')->execute([$wid]);
+ }
  foreach(['service_alerts','service_monitor_rules','service_runs','project_urls'] as $table)$db->prepare("DELETE FROM $table WHERE project_id=?")->execute([$p]);
  $f->cleanup();
 }"""
@@ -25,6 +37,7 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
     sock.bind(('127.0.0.1',0));address='127.0.0.1:'+str(sock.getsockname()[1]);sock.close()
     base='http://'+address
     args=[php,'-d','display_errors=stderr','-d','session.save_path='+tmp]
+    mock=os.getenv('AIVISIORY_ENABLE_MOCK_WORKFLOW')=='YES'
     server=subprocess.Popen(args+['-S',address,'-t','public','scripts/dev_router.php'],stderr=subprocess.DEVNULL)
     try:
         with sync_playwright() as pw:
@@ -50,6 +63,52 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     tab.locator('#client-launch progress[value="100"]').wait_for(timeout=60000)
                     assert requests==[201]*12,requests
                     assert panel.locator('#client-brief').count()==1
+                    def paid(count):
+                        def post(path,body):
+                            return tab.evaluate('''async ([path,body])=>{
+                             const c=JSON.parse(document.querySelector('#workspace-config').textContent);
+                             const r=await fetch('/aivisiory/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},
+                              body:JSON.stringify({csrf:c.csrf,project_id:c.project,...body})});
+                             return [r.status,await r.json()];
+                            }''',[path,body])
+                        with tab.expect_response(lambda r:r.url.endswith('/api/job-billing'),timeout=50000) as response:
+                            panel.locator('#batch-quote').click()
+                        offer=response.value.json()
+                        assert offer.get('mock') and offer['quote']['client_price_cents']==count*125,offer.get('error')
+                        ids=list(offer['items'])
+                        assert len(ids)==count
+                        req=dict(action='batch_confirm',job_ids=ids,url_id=page,consent=True,confirmation_token=offer['confirmation_token'])
+                        def attempt(**changes):
+                            return post('job-billing',{**req,**changes})[0]
+                        assert attempt(consent=False)==422
+                        assert attempt(job_ids=ids[::-1])==409
+                        assert attempt(job_ids=ids[:-1])==409
+                        assert attempt(job_ids=[ids[0]]*2)==422
+                        assert attempt(url_id=page+1)==409
+                        assert attempt()==409
+                        assert post('offline-jobs',{'action':'fund_mock_wallet'})[1]['credited_cents']==5000
+                        def balance(action):
+                            db.stdin.write(action+'\n');db.stdin.flush()
+                            return json.loads(db.stdout.readline())
+                        assert balance('cap')==[5000,0,0]
+                        assert post('job-billing',req)==[409,{'error':'MONTHLY_LIMIT_EXCEEDED'}]
+                        assert balance('clear')==[5000,0,0]
+                        with tab.expect_response(lambda r:r.url.endswith('/api/job-billing')) as answer:
+                            panel.locator('#batch-confirm').click()
+                        receipt=answer.value.json()
+                        assert receipt.get('total_cents')==count*125,receipt.get('error')
+                        assert all(r['state']=='RESERVED' and not r['replayed'] for r in receipt['reservations'].values())
+                        area=panel.locator('section[data-completed]')
+                        area.wait_for(timeout=115000)
+                        assert area.get_attribute('data-completed')==str(count),area.inner_text()[:80]
+                        code,replay=post('job-billing',req)
+                        assert code==200 and all(r['replayed'] and r['charged_cents']==125 for r in replay['reservations'].values())
+                        assert balance('check')==[5000-count*125,0,count]
+                        print('PASS batch consent, binding, reservations, worker settlement and replay',flush=True)
+                    if mock and locale=='ru':
+                        paid(12)
+                    elif not mock:
+                        assert not panel.locator('#batch-quote').count()
                     for text in ['CSV','Excel XML']:
                         with tab.expect_download() as download:panel.get_by_text(text,exact=True).click()
                         assert 'large.example/page' in download.value.path().read_text()
@@ -85,6 +144,8 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     tab.locator('#client-launch progress[value="100"]').wait_for(timeout=90000)
                     assert requests[12:]==[201]*39,(requests[12:],panel.locator('ol').inner_text()[:1500])
                     assert panel.locator('ol li a').count()==39,panel.locator('ol').inner_text()[:1500]
+                    if mock and locale=='uk':
+                        paid(35)
                     assert 'GA4 · organic_search' in panel.inner_text()
                     projection=panel.locator('details').filter(has=tab.locator('summary').filter(has_text='GSC · 2026-10-01')).last
                     projection.locator('summary').click()

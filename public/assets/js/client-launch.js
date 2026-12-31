@@ -131,7 +131,79 @@
   }catch{if(rev===revision)note.textContent=t('Check the URL and HTML size.','Проверьте адрес и размер HTML.','Перевірте адресу й розмір HTML.');}
   finally{busy=false;refresh();}
  }
+ // Local wallet rehearsal is opt-in. Never turn a free PARTIAL result into a live charge.
+ function walletBatch(job){
+  if(c.mock_enabled!==true||!Array.isArray(c.demo_batch_services))return;
+  const selected=job.rows.filter(row=>c.demo_batch_services.includes(row.service));
+  if(!selected.length||selected.some(row=>row.state!=='done'))return;
+  const area=add(output,'section'),message=status(area),rev=revision;
+  const current=()=>rev===revision&&active===job&&area.isConnected;
+  const send=async(path,data)=>{
+   const res=await fetch('/aivisiory/api/'+path,{method:'POST',credentials:'same-origin',redirect:'error',
+    headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(65000),
+    body:JSON.stringify({...data,csrf:c.csrf,project_id:job.scope.project})});
+   if(!res.ok)throw Error();
+   return res.json();
+  };
+  const money=n=>new Intl.NumberFormat(lang,{style:'currency',currency:'USD'}).format(n/100);
+  const fail=()=>{message.textContent=t('Check jobs and test balance before retrying.','Проверьте задания и тестовый баланс перед повтором.','Перевірте завдання й тестовий баланс перед повтором.');};
+  const quote=button(area,t('DEMO · Price batch','ДЕМО · Рассчитать пакет','ДЕМО · Розрахувати пакет'),async()=>{
+   if(!current()||quote.disabled)return;
+   quote.disabled=true;
+   try{
+    const ids=[];
+    for(const row of selected){
+     if(!current())return;
+     const id='report-'+row.saved.id;
+     const prepared=await send('offline-jobs',{action:'from_report',report_id:row.saved.id,data:row.data??{html:job.scope.html},lang:c.lang});
+     if(prepared.job?.job_id!==id||prepared.job.service!==row.service||prepared.job.status!=='VALIDATED')throw Error();
+     ids.push(id);
+    }
+    const group={job_ids:ids,url_id:job.scope.url_id};
+    const offer=await send('job-billing',{action:'batch_quote',...group});
+    if(!current())return;
+    const amount=offer.quote?.client_price_cents;
+    if(!offer.mock||!offer.requires_explicit_confirmation||offer.quote?.currency!=='USD'||!Number.isSafeInteger(amount)||amount<=0||
+       !offer.confirmation_token||ids.reduce((sum,id,i)=>{
+        const item=offer.items[id];
+        if(item.service_id!==selected[i].service||item.currency!=='USD'||!Number.isSafeInteger(item.client_price_cents)||item.client_price_cents<1)throw Error();
+        return sum+item.client_price_cents;
+       },0)!==amount)throw Error();
+    message.textContent='DEMO · '+selected.length+'/'+job.rows.length+' · '+job.scope.url+' · '+money(amount);
+    const details=add(area,'ul');
+    for(const id of ids)add(details,'li',name(offer.items[id].service_id)+' · '+money(offer.items[id].client_price_cents));
+    const confirm=button(area,t('Confirm test reservation','Подтвердить тестовый резерв','Підтвердити тестовий резерв')+' · '+money(amount),async()=>{
+     if(!current()||confirm.disabled)return;
+     confirm.disabled=true;
+     if(Date.now()>=offer.expires_at*1000){details.remove();confirm.remove();quote.disabled=false;fail();return;}
+     try{
+      const reserved=await send('job-billing',{action:'batch_confirm',...group,consent:true,confirmation_token:offer.confirmation_token});
+      if(!reserved.mock||reserved.total_cents!==amount)throw Error();
+      let charged=0,completed=0;
+      for(const id of ids){
+       try{
+        const line=reserved.reservations[id];
+        if(line.state==='RESERVED')await send('offline-jobs',{action:'run_mock',job_id:id});
+        const response=await fetch('/aivisiory/api/offline-jobs?'+new URLSearchParams({project_id:job.scope.project,job_id:id}),
+         {credentials:'same-origin',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)});
+        if(!response.ok)throw Error();
+        const receipt=await response.json();
+        if(receipt.job?.job_id!==id||receipt.billing_status!=='CHARGED'||receipt.charged_cents!==offer.items[id].client_price_cents)throw Error();
+        charged+=receipt.charged_cents;completed++;
+       }catch{ /* An uncertain result requires reconciliation, never another automatic charge. */ }
+       message.textContent='DEMO · '+completed+'/'+ids.length+' · '+money(charged);
+      }
+      if(completed!==ids.length)message.textContent+=t(' · Check job history',' · Проверьте историю заданий',' · Перевірте історію завдань');
+      area.dataset.completed=String(completed);
+     }catch{fail();confirm.disabled=false;}
+    });
+    confirm.id='batch-confirm';
+   }catch{fail();quote.disabled=false;}
+  });
+  quote.id='batch-quote';
+ }
  function render(job){
+  walletBatch(job);
   const items=batch.tasks(job.rows),changes=batch.compare(previous,job.rows);
   const title=t('Developer brief','Задание разработчику','Завдання розробнику');
   const brief=add(output,'section');brief.id='client-brief';add(brief,'h3',title+' · '+items.length);add(brief,'p',job.scope.url);

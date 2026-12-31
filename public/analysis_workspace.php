@@ -146,6 +146,10 @@ try {
  $config['service_code_labels']=\AIVisiory\ServiceWorkbench\ServicePageCopy::codeLabels($lang);
  require_once __DIR__.'/../src/ServiceWorkbench/BillingPolicy.php';
  // No provider credentials, internal costs or unverified prices in the browser.
+ if($config['mock_enabled']){
+  require_once __DIR__.'/../src/Finance/ConfirmedJobReservation.php';
+  $config['demo_batch_services']=\AIVisiory\Finance\ConfirmedJobReservation::batchServices();
+ }
  $config['batch_prices']=[];
  foreach(array_keys($catalog) as $sid){
   $preview=\AIVisiory\ServiceWorkbench\BillingPolicy::describe($sid);
