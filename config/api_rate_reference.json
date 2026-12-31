@@ -1,0 +1,101 @@
+{
+  "as_of": "2026-12-31",
+  "status": "REFERENCE_ONLY",
+  "currency": "USD",
+  "units": "1 USD = 1000000 micro USD. Public rates only. Never use these as evidence of account charges.",
+  "dataforseo": {
+    "serp/google/organic/live/advanced": {
+      "task_micro_usd": 4000,
+      "row_micro_usd": 0,
+      "source": "https://dataforseo.com/pricing/google-serp/google-organic-serp-api",
+      "first_results": 10,
+      "additional_ten_micro_usd": 2000
+    },
+    "keywords_data/google_ads/search_volume/live": {
+      "task_micro_usd": 90000,
+      "row_micro_usd": 0,
+      "source": "https://dataforseo.com/pricing/keywords-data/google-ads"
+    },
+    "dataforseo_labs/google/keyword_ideas/live": {
+      "task_micro_usd": 12000,
+      "row_micro_usd": 120,
+      "source": "https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api"
+    },
+    "backlinks/summary/live": {
+      "task_micro_usd": 24000,
+      "row_micro_usd": 36,
+      "source": "https://dataforseo.com/pricing/backlinks/backlinks"
+    },
+    "ai_optimization/llm_mentions/target_metrics/live": {
+      "task_micro_usd": 100000,
+      "row_micro_usd": 1000,
+      "source": "https://dataforseo.com/pricing/ai-optimization/llm-mentions"
+    }
+  },
+  "groq": {
+    "openai/gpt-oss-120b": {
+      "input_per_million_micro_usd": 330000,
+      "cached_per_million_micro_usd": 170000,
+      "output_per_million_micro_usd": 710000,
+      "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+    },
+    "openai/gpt-oss-20b": {
+      "input_per_million_micro_usd": 170000,
+      "cached_per_million_micro_usd": 90000,
+      "output_per_million_micro_usd": 360000,
+      "source": "https://console.groq.com/docs/model/openai/gpt-oss-20b"
+    }
+  },
+  "google": {
+    "gsc": {
+      "request_micro_usd": 0,
+      "source": "https://developers.google.com/webmaster-tools/pricing"
+    },
+    "ga4": {
+      "request_micro_usd": null,
+      "source": "https://developers.google.com/analytics/devguides/reporting/data/v1/quotas"
+    },
+    "merchant": {
+      "request_micro_usd": null,
+      "source": "https://developers.google.com/merchant/api/guides/quotas-limits/overview"
+    },
+    "pagespeed": {
+      "request_micro_usd": null,
+      "source": "https://developers.google.com/speed/docs/insights/faq"
+    },
+    "oauth": {
+      "request_micro_usd": null
+    }
+  },
+  "paypal": {
+    "source": "https://developer.paypal.com/sdk/orders/v2/definitions/seller_receivable_breakdown",
+    "field": "seller_receivable_breakdown.paypal_fee",
+    "allocation": "per capture, never per analysis"
+  },
+  "anthropic": {
+    "claude-haiku-4-5": {
+      "input_per_million_micro_usd": 1000000,
+      "output_per_million_micro_usd": 5000000,
+      "cached_per_million_micro_usd": 100000,
+      "cache_write_5m_per_million_micro_usd": 1250000,
+      "cache_write_1h_per_million_micro_usd": 2000000,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    "claude-sonnet-4-6": {
+      "input_per_million_micro_usd": 3000000,
+      "output_per_million_micro_usd": 15000000,
+      "cached_per_million_micro_usd": 300000,
+      "cache_write_5m_per_million_micro_usd": 3750000,
+      "cache_write_1h_per_million_micro_usd": 6000000,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    "claude-opus-4-6": {
+      "input_per_million_micro_usd": 5000000,
+      "output_per_million_micro_usd": 25000000,
+      "cached_per_million_micro_usd": 500000,
+      "cache_write_5m_per_million_micro_usd": 6250000,
+      "cache_write_1h_per_million_micro_usd": 10000000,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    }
+  }
+}

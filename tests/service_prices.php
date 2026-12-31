@@ -2,12 +2,12 @@
 declare(strict_types=1);
 use AIVisiory\Finance\FixedJobQuoteRegistry;
 require_once __DIR__.'/../src/Finance/FixedJobQuoteRegistry.php';
-function sheet(string $mode,string $input='',int $expected=0):string {
- $p=proc_open([PHP_BINARY,'scripts/prepare_service_prices.php',$mode],[['pipe','r'],['pipe','w'],['pipe','w']],$pipes,dirname(__DIR__));
+function sheet(string|array $mode,string $input='',int $expected=0):string {
+ $p=proc_open([PHP_BINARY,'scripts/prepare_service_prices.php',...((array)$mode)],[['pipe','r'],['pipe','w'],['pipe','w']],$pipes,dirname(__DIR__));
  fwrite($pipes[0],$input);fclose($pipes[0]);
  $output=stream_get_contents($pipes[1]);fclose($pipes[1]);
  $err=stream_get_contents($pipes[2]);fclose($pipes[2]);
- if(proc_close($p)!==$expected||($expected&&$mode==='--candidate'&&$output!==''))throw new RuntimeException('Unexpected sheet result '.$err);
+ if(proc_close($p)!==$expected||($expected&&($mode==='--candidate'||is_array($mode))&&$output!==''))throw new RuntimeException('Unexpected sheet result '.$err);
  return $output;
 }
 $path=__DIR__.'/../config/verified_fixed_prices.json';
@@ -26,6 +26,29 @@ sheet('--candidate',$csv.explode("\n",$csv)[1]."\n",2);
 sheet('--candidate',substr($csv,0,strrpos(trim($csv),"\n")),2);
 $tmp=tempnam(sys_get_temp_dir(),'quote-');
 try{
+ $public=sheet('--public-template');
+ if(str_contains($public,'cost_reference')||str_contains($public,'max_variable_cost'))throw new RuntimeException('Private columns');
+ $lines=explode("\n",trim($public));
+ $titles=array_column(json_decode(file_get_contents(__DIR__.'/../config/services.json'),true),'title_ru','id');
+ $header=array_shift($lines);
+ $out=fopen('php://memory','w+');
+ fwrite($out,$header."\n");
+ foreach(array_reverse($lines) as $line){
+  [$id,$label]=str_getcsv($line,',','"','');
+  if($titles[$id]!==$label)throw new RuntimeException('Service mismatch');
+  fputcsv($out,[$id,$label,$id==='page_seo'?'0,03':'0.02'],',','"','');
+ }
+ rewind($out);$edited=stream_get_contents($out);fclose($out);
+ file_put_contents($tmp,$csv);
+ $merge=['--merge-public',$tmp];
+ $ready=sheet($merge,"\xEF\xBB\xBF".$edited);
+ $items=json_decode($ready,true,64,JSON_THROW_ON_ERROR)['services'];
+ if(count($items)!==35||$items['page_seo']['client_price_cents']!==3||$items['reports']['client_price_cents']!==2)
+  throw new RuntimeException('Invalid retail import');
+ foreach(['0.01','-1','0','0.001','=1+1',''] as $bad)sheet($merge,str_replace('0.02',$bad,$edited),2);
+ sheet($merge,str_replace('page_seo','reports',$edited),2);
+ file_put_contents($tmp,$template);
+ sheet($merge,$edited,2);
  file_put_contents($tmp,sheet('--candidate',$csv));
  $ids=array_keys($report['services']);
  if(FixedJobQuoteRegistry::commercialBlocks($ids,$tmp)!==[])throw new RuntimeException('Mismatch with registry');
