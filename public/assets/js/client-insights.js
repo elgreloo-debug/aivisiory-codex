@@ -218,6 +218,17 @@
   }
   return out;
  }
- const api={observed,entities,entityGaps,citation,compareTitles,extract,draft,scenario,trend,topics,intent};
+ function validateMetadata(raw){
+  if(typeof raw!=='string'||raw.length>8192)return null;
+  try{
+   const value=JSON.parse(raw);
+   if(typeof value?.title!=='string'||typeof value.description!=='string')return null;
+   const title=clean(value.title),description=clean(value.description);
+   if(!title||[...title].length>65||[...description].length<90||[...description].length>160||
+      /[<>\p{Cc}\p{Cf}]/u.test(title+description))return null;
+   return {title,description};
+  }catch{return null;}
+ }
+ const api={validateMetadata,observed,entities,entityGaps,citation,compareTitles,extract,draft,scenario,trend,topics,intent};
  if(typeof module!=='undefined')module.exports=api;else root.AIVClientInsights=api;
 })(globalThis);

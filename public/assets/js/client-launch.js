@@ -263,6 +263,18 @@
    add(d,'p',t('Check the existing tags first. Replace duplicates and merge WebPage data into existing markup.',
     'Сначала проверьте существующие теги. Удалите дубли и объедините данные WebPage с текущей разметкой.',
     'Спочатку перевірте наявні теги. Видаліть дублікати й об’єднайте дані WebPage з поточною розміткою.'));
+   const review=add(d,'details');
+   add(review,'summary',t('Check AI draft','Проверить черновик ИИ','Перевірити чернетку ШІ'));
+   add(review,'p',t('Format only. Verify claims before publishing.','Проверяется только формат. Сверьте обещания с фактами перед публикацией.','Перевіряється лише формат. Звірте обіцянки з фактами перед публікацією.'));
+   const label=add(review,'label','JSON · title (1–65), description (90–160)');
+   const field=add(label,'textarea'),preview=add(review,'pre');
+   field.maxLength=8192;
+   preview.setAttribute('aria-live','polite');
+   field.addEventListener('input',()=>{
+    const item=insights.validateMetadata(field.value);
+    preview.textContent=!field.value?'':item?item.title+'\n'+item.description:
+     t('Check JSON, plain text and lengths.','Проверьте JSON, отсутствие разметки и длину текста.','Перевірте JSON, відсутність розмітки та довжину тексту.');
+   });
    for(const [key,value] of [['<head>',draft.head],['<body>',draft.body]]){add(d,'strong',key);add(d,'pre',value);}
   }
   const snapshots=[...document.querySelectorAll('#serp-snapshots details[data-serp-query]')].map(d=>({

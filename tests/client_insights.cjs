@@ -107,3 +107,11 @@ const [unique]=compareTitles('Tea store',dirty);
 assert.deepEqual(unique.rows.map(r=>r.rank),[1,2,3,4,5,6,7,8,9,10]);
 assert.deepEqual(unique.gaps,[['price',10]]);
 console.log('PASS exact observed click baseline and incomplete or repeated SERP ranks');
+{
+ const {validateMetadata:check}=require('../public/assets/js/client-insights.js');
+ const input=(n,title=' Тест   1 ' )=>JSON.stringify({title,description:'ї'.repeat(n)});
+ for(const v of ['','null','[]',input(87),input(89),input(161),input(203),input(90,' '),input(90,'<i>'),input(90,'a'.repeat(66)),input(90,123)])assert.equal(check(v),null);
+ assert.equal(check(input(90)).title,'Тест 1');
+ assert.equal(check(input(160,'😀'.repeat(65))).description.length,160);
+ console.log('PASS AI metadata boundaries, malformed JSON, markup, Unicode');
+}
