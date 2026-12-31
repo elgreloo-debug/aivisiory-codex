@@ -6,11 +6,20 @@ require_once __DIR__.'/../Http/BoundedResponse.php';
 
 /** Transport for Google account sign-in only. */
 final class GoogleOAuth {
+ public const USERINFO='https://openidconnect.googleapis.com/v1/userinfo';
+ public static function bearer(array $response):string {
+  $token=$response['access_token']??null;
+  if(!is_string($token)||strlen($token)>8192||!preg_match('~^[A-Za-z0-9._+/\x7E-]+=*$~D',$token)
+   ||!is_string($response['token_type']??null)||strcasecmp($response['token_type'],'Bearer')!==0
+   ||array_key_exists('error',$response)||!is_int($response['expires_in']??null)||$response['expires_in']<1)
+   throw new \RuntimeException('GOOGLE_LOGIN_TOKEN_INVALID');
+  return $token;
+ }
  public static function base64url(string $bytes):string{return rtrim(strtr(base64_encode($bytes),'+/','-_'),'=');}
  public static function request(string $url,?array $form=null,?string $token=null):array {
   \AIVisiory\Integration\ExternalIntegrationPolicy::assertApproved('google_signin');
   if(!($url==='https://oauth2.googleapis.com/token' && ($form['grant_type']??null)==='authorization_code' && $token===null)
-     && !($url==='https://www.googleapis.com/oauth2/v3/userinfo' && $form===null && $token!==null))
+     && !($url===self::USERINFO && $form===null && $token!==null))
       throw new \RuntimeException('GOOGLE_ENDPOINT_INVALID');
   $headers=['Accept: application/json'];if($token!==null)$headers[]='Authorization: Bearer '.$token;
   if($form!==null)$headers[]='Content-Type: application/x-www-form-urlencoded';

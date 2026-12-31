@@ -15,6 +15,28 @@ function rejectScope(Closure $call):void{
     catch(RuntimeException $error){if($error->getMessage()==='FORBIDDEN')return;throw $error;}
     throw new RuntimeException('Invalid scope accepted');
 }
+require_once 'src/Google/GoogleSignIn.php';
+use AIVisiory\Google\GoogleOAuth;
+use AIVisiory\Google\GoogleSignIn;
+function denyGoogle(Closure $call,string $reason):void{
+ try{$call();}catch(RuntimeException $e){scopeCheck($e->getMessage()===$reason);return;}
+ throw new RuntimeException('Expected Google denial');
+}
+$token=['access_token'=>'offline-test.123','token_type'=>'Bearer','expires_in'=>3600];
+scopeCheck(GoogleOAuth::bearer($token)==='offline-test.123');
+foreach([['access_token'=>''],['access_token'=>"x\r\ny"],['token_type'=>'Basic'],['expires_in'=>0],['error'=>'invalid_grant']] as $bad)
+ denyGoogle(fn()=>GoogleOAuth::bearer($bad+$token),'GOOGLE_LOGIN_TOKEN_INVALID');
+$profile=['sub'=>'123456789','email'=>'Test@example.test','email_verified'=>true];
+scopeCheck(GoogleSignIn::verifiedProfile($profile)===['123456789','test@example.test']);
+denyGoogle(fn()=>GoogleSignIn::verifiedProfile(['email_verified'=>false]+$profile),'GOOGLE_LOGIN_IDENTITY_INVALID');
+$session=['google_login_pending'=>['state'=>'single-use','created'=>time(),'verifier'=>str_repeat('a',43)]];
+scopeCheck(GoogleSignIn::consume($session,'single-use')===str_repeat('a',43));
+denyGoogle(fn()=>GoogleSignIn::consume($session,'single-use'),'GOOGLE_LOGIN_STATE_INVALID');
+foreach([time()-601,time()+60] as $invalidTime){
+ $session=['google_login_pending'=>['state'=>'expired','created'=>$invalidTime,'verifier'=>str_repeat('a',43)]];
+ denyGoogle(fn()=>GoogleSignIn::consume($session,'expired'),'GOOGLE_LOGIN_STATE_INVALID');
+}
+echo "PASS Google login bearer, verified profile, expired, future and replayed states\n";
 $url='https://large.example/clients/start/?lang=uk';
 require_once 'src/ServiceWorkbench/Executor.php';
 $runTab=static fn($service,$data)=>\AIVisiory\ServiceWorkbench\Executor::run($service,$data,1,'en',['url'=>$url]);

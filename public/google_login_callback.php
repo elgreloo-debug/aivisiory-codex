@@ -9,8 +9,7 @@ try{
  if(isset($_GET['error']))throw new RuntimeException('GOOGLE_LOGIN_DENIED');
  $code=is_string($_GET['code']??null)?$_GET['code']:'';if(strlen($code)<8||strlen($code)>4096)throw new RuntimeException('GOOGLE_LOGIN_CODE_INVALID');
  $tokens=GoogleSignIn::exchange($code,$pending['verifier']);
- if(!is_string($tokens['access_token']??null))throw new RuntimeException('GOOGLE_LOGIN_TOKEN_INVALID');
- $profile=GoogleOAuth::request('https://www.googleapis.com/oauth2/v3/userinfo',null,$tokens['access_token']);
+ $profile=GoogleOAuth::request(GoogleOAuth::USERINFO,null,GoogleOAuth::bearer($tokens));
  [$sub,$email]=GoogleSignIn::verifiedProfile($profile);
  if(is_array($pending['link_identity']??null)){
   SessionGuard::touch();$identity=SessionGuard::validate($_SESSION,time());

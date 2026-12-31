@@ -62,6 +62,9 @@ try:
  check('login only, separate from analytics grants',status==303 and destination.netloc=='accounts.google.com' and params['scope']==['openid email'] and params['prompt']==['select_account'] and params['code_challenge_method']==['S256'])
  status,_,_=request(a,'/oauth/google/login-callback?error=access_denied&state='+params['state'][0])
  check('consent denial blocked',status==403)
+ check('exact Google login redirect and S256 format',params['redirect_uri']==[os.environ['AIVISIORY_GOOGLE_LOGIN_REDIRECT_URI']] and bool(re.fullmatch('[a-zA-Z0-9_-]{43}',params['code_challenge'][0])) and 'client_secret' not in params)
+ status,_,_=request(a,'/oauth/google/login-callback?state='+params['state'][0]+'&code=expired-test-code')
+ check('denied state cannot be replayed',status==403)
  for lang in ['en','ru','ua']:
   for route in ['/login','/register','/forgot-password','/resend-verification','/verify-email','/reset-password']:
    status,body,headers=request(a,route+'?lang='+lang);check('localized '+route+' '+lang,status==200 and '<html lang="'+('uk' if lang=='ua' else lang)+'"' in body and 'Warning' not in body)
