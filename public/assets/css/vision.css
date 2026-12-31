@@ -667,9 +667,9 @@ body main [hidden]:is(.v-pair,.project-grade,td,th){display:none!important}
  border-radius:12px;padding:15px;text-decoration:none;color:var(--ink)
 }
 .av-kpi:nth-child(2){--badge:#fa784a;--accent:#195cd9;--tint:#e9f2ff}
-.av-kpi:nth-child(3){--badge:#dc48a6;--accent:#05794d;--tint:#dbfaed}
+.av-kpi:nth-child(3){--badge:#087950;--accent:#05794d;--tint:#dbfaed}
 .av-kpi:nth-child(4){--badge:#00a2c9;--accent:#a5480a;--tint:#fff0dd}
-.av-kpi:nth-child(5){--badge:#099775;--accent:#a2266f;--tint:#ffe8f6}
+.av-kpi:nth-child(5){--badge:#ba397f;--accent:#a2266f;--tint:#ffe8f6}
 .av-kpis .av-kpi:hover{border-color:var(--accent);box-shadow:0 4px 10px #1b175311}
 .av-kpi .av-label{display:flex;gap:8px;align-items:center;font-weight:600;font-size:.9rem;line-height:1.25}
 .av-kpi .av-label svg{background:var(--badge,#6857de);color:white;width:32px;height:32px;flex:none;padding:7px;border-radius:50%;box-shadow:0 4px 9px #29326a12}
@@ -984,7 +984,8 @@ body .av-mast :is(.av-balance,.v-bell,details.account-links>summary){
 }
 body .av-mast .av-balance{color:#565477;font-size:13px;margin-inline-start:auto}
 body .av-mast .av-balance strong{font-size:16px;color:#17172f;letter-spacing:-.025em}
-body .av-mast .av-balance svg{color:#603af2}
+body .av-mast .av-balance svg,
+body nav.client-rail a.v-wallet-link:not(:hover,[aria-current]) svg{color:#087950}
 body .av-mast .v-bell{width:40px;justify-content:center;margin:0;padding:0}
 body .av-mast :is(.av-balance,.v-bell) svg{width:21px;height:21px;flex:none}
 body .av-mast :is(.av-balance,.v-bell):hover{color:#5226de}
@@ -1115,6 +1116,9 @@ body .av-mast details.account-links>summary{border-radius:22px}
 #project-overview .av-pending,.av-pending,#project-overview .av-issues,#project-overview .av-clear{border-radius:6px;padding:.22rem .45rem;font-size:.8rem;color:#875000;background:#fff4df}
 #project-overview .av-issues{color:#a52132;background:#ffeded}
 #project-overview .av-clear{color:#0b6849;background:#daf9ef}
+#project-overview .av-source[data-selected="true"] span{
+ color:#096346;background:#def7ed;border-radius:8px;padding:3px 8px;font-weight:600
+}
 #project-overview div.av-source span{color:#63657b}
 @media(max-width:58rem){#project-overview{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:44rem),(min-width:70rem) and (max-width:78rem){.av-url{grid-template-columns:1fr auto;gap:.5rem;justify-items:start}.av-url a:first-child{grid-column:1/-1;max-width:100%}}
@@ -1207,7 +1211,7 @@ body.client-dashboard main .av-filters a:not([aria-current]):not(.active){backgr
 #project-highlights b{flex:none}
 #project-overview .av-unrated,#project-highlights .av-unrated{background:#edf2f8;color:#435266;border-radius:7px;padding:4px 8px;font-size:.8rem}
 #project-highlights .v-row b.v-ok{background:#def7ed;color:#096346}
-#project-highlights .v-card:first-child .v-row svg{background:#e7f3ff;color:#14669f}
+#project-highlights .v-card:first-child .v-row svg{background:#def7ed;color:#08734d}
 #project-highlights .v-card h2{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px}
 body main #service-intro .av-help-note p strong{display:block;margin-bottom:.2rem}
 @media(max-width:420px){

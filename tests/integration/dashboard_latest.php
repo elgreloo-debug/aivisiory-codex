@@ -58,6 +58,13 @@ try {
             array_column($data['priority'],'check_id')!==[$ids[3],$ids[1],$ids[0]]||
             $data['stats']['unrated']!==1)throw new LogicException("Current project highlights $queue/$page");
         foreach(['ru'=>'Нет оценки','uk'=>'Немає оцінки','en'=>'Not scored'] as $lang=>$label){
+            $project=['id'=>$active,'hostname'=>'date.example','created_at'=>'2025-12-31','analysis_count'=>12];
+            foreach([[],['sources'=>[]],['sources'=>['ga4']]] as $scope){
+                $view=ProjectOverview::render($scope+['overview'=>$data],$project,$lang);
+                if(substr_count($view,'data-selected="true"')!==count($scope['sources']??[])||
+                    (!empty($scope['sources'])&&!preg_match('/data-selected="true"[^>]*>Google Analytics 4</',$view)))
+                    throw new LogicException("Source status $lang");
+            }
             $html=ProjectOverview::highlights($data,$active,$lang);
             if(!str_contains($html,$label)||substr_count($html,'#result')!==6||
                 !str_contains($html,'queue=issues#project-overview')||

@@ -200,10 +200,11 @@ final class ProjectOverview
                 $out.='<a class="av-source" href="'.$work.'&amp;focus_service='.$key.'#service-workbench">'.$label.'<span>'.$t('Импорт','Імпорт','Import').' →</span></a>';
                 continue;
             }
+            $selected=$enabled&&in_array($key,$scope['sources'],true);
             $state=!$enabled?$t('Недоступно','Недоступно','Unavailable'):
-                (in_array($key,$scope['sources'],true)?$t('Выбрано','Вибрано','Selected'):$t('Настроить','Налаштувати','Set up'));
+                ($selected?$t('Выбрано','Вибрано','Selected'):$t('Настроить','Налаштувати','Set up'));
             $tag=$enabled?'a':'div';
-            $out.='<'.$tag.' class="av-source"'.($enabled?' href="'.$work.'&amp;google=1"':'').'>'.$label.'<span>'.$state.'</span></'.$tag.'>';
+            $out.='<'.$tag.' class="av-source"'.($selected?' data-selected="true"':'').($enabled?' href="'.$work.'&amp;google=1"':'').'>'.$label.'<span>'.$state.'</span></'.$tag.'>';
         }
         return $out.'<a class="av-source" href="'.$work.'#pagespeed-connect">PageSpeed Insights<span>'.$t('Открыть','Відкрити','Open').' →</span></a></section></div>';
     }
