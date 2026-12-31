@@ -4,7 +4,7 @@ namespace AIVisiory\AI;
 require_once __DIR__.'/ProviderExecutionPlan.php';
 /** Server-owned, deterministic offline model routing. Never calls providers or changes balances. */
 final class OfflineModelRouter {
- public static function choose(array $prepared,array $catalog,int $budgetMicroUsd,int $reservedMicroUsd=0,string $complexity='simple',?\DateTimeImmutable $now=null):array {
+ public static function choose(array $prepared,array $catalog,int $budgetMicroUsd,int $reservedMicroUsd=0,string $complexity='simple',?\DateTimeImmutable $now=null,?string $requestedModelId=null):array {
   $now=($now??new \DateTimeImmutable('now',new \DateTimeZone('UTC')))->setTimezone(new \DateTimeZone('UTC'));
   if(!in_array($complexity,['simple','complex'],true))throw new \InvalidArgumentException('Invalid complexity');
   if($budgetMicroUsd<0||$reservedMicroUsd<0||$reservedMicroUsd>$budgetMicroUsd)throw new \InvalidArgumentException('Invalid budget');
@@ -13,6 +13,11 @@ final class OfflineModelRouter {
   foreach($catalog as $i=>$entry){
    if(!is_array($entry))throw new \InvalidArgumentException('Invalid catalog row');
    $id=(string)$i;
+   // An explicit server-side choice must still satisfy every approval and budget guard.
+   if($requestedModelId!==null&&$requestedModelId!==$id){$rejected[$id]='NOT_REQUESTED';continue;}
+   if($requestedModelId===null&&in_array($entry['provider']??null,['claude','anthropic'],true)){
+    $rejected[$id]='EXPLICIT_SELECTION_REQUIRED';continue;
+   }
    try {
     if(($entry['enabled']??null)!==true||($entry['admin_approved']??null)!==true||($entry['privacy_approved']??null)!==true) { $rejected[$id]='NOT_APPROVED';continue; }
     if(($entry['price_status']??null)!=='VERIFIED'||!is_string($entry['verified_at']??null)||!preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/D',$entry['verified_at'])){$rejected[$id]='PRICE_NOT_VERIFIED';continue;}

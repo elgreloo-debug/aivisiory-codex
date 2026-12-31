@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 use AIVisiory\AI\{ModelRegistry,ProviderRequestBuilder,ProviderExecutionPlan,ProviderResponseNormalizer,OfflineProviderFixtureAdapter};
-foreach(['ModelRegistry','ProviderRequestBuilder','OfflineProviderFixtureAdapter'] as $name)require_once __DIR__."/../src/AI/$name.php";
+foreach(['OfflineModelRouter','ModelRegistry','ProviderRequestBuilder','OfflineProviderFixtureAdapter'] as $name)require_once __DIR__."/../src/AI/$name.php";
 function mustRejectProvider(callable $call):void{
  try{$call();}catch(InvalidArgumentException $e){return;}
  throw new LogicException('Unsupported provider accepted');
@@ -20,7 +20,24 @@ foreach(['groq'=>'api.groq.com','openai'=>'api.openai.com'] as $provider=>$host)
  if(parse_url($request['endpoint'],PHP_URL_HOST)!==$host||$request['send_allowed']!==false)throw new LogicException('Unsafe template');
  ProviderResponseNormalizer::normalize($prepared,$provider,$response);
 }
-foreach(['anthropic','claude','other'] as $blocked){
+$claudeResponse=json_encode(['stop_reason'=>'end_turn','content'=>[['type'=>'text','text'=>'{"findings":[]}']],
+ 'usage'=>['input_tokens'=>10,'output_tokens'=>10]],JSON_THROW_ON_ERROR);
+$prepared['facts']=[['source'=>'html','field'=>'title','observed_at'=>'2026-12-30T10:00:00Z','value'=>'Guide']];
+foreach(['anthropic','claude'] as $provider){
+ $item=['provider'=>$provider,'model'=>'claude-sonnet-4-6','enabled'=>true,'admin_approved'=>true,
+  'privacy_approved'=>true,'price_status'=>'VERIFIED','verified_at'=>gmdate('Y-m-d\TH:i:s\Z')]+$row;
+ $catalog=$registry($item);
+ $choose=fn($catalog,$id=null)=>AIVisiory\AI\OfflineModelRouter::choose($prepared,$catalog,100,0,'simple',null,$id);
+ if($choose($catalog)['selection']!==null)throw new LogicException('Automatic Claude selection');
+ $route=$choose($catalog,'model_a');
+ if($route['selection']['provider']!==$provider||$route['can_execute'])throw new LogicException('Explicit route');
+ $request=ProviderRequestBuilder::build($prepared,$route['selection']['preflight']);
+ if($request['endpoint']!=='https://api.anthropic.com/v1/messages'||$request['send_allowed']!==false)throw new LogicException('Claude template');
+ ProviderResponseNormalizer::normalize($prepared,$provider,$claudeResponse);
+ $catalog['model_a']['enabled']=false;
+ if($choose($catalog,'model_a')['selection']!==null)throw new LogicException('Disabled route');
+}
+foreach(['other'] as $blocked){
  $item=['provider'=>$blocked,'model'=>'demo-model']+$row;
  mustRejectProvider(fn()=>$registry($item));
  mustRejectProvider(fn()=>ProviderExecutionPlan::build($prepared,$item,100));

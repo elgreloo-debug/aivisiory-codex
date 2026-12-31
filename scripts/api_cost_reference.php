@@ -7,6 +7,7 @@ function positiveUnits(mixed $value):int{
  return $value;
 }
 function receiptCost(array $rates,string $provider,string $key,array $body):array{
+ if($provider==='claude')$provider='anthropic';
  $rate=$rates[$provider][$key]??null;
  if($provider==='paypal'&&$key==='capture'){
   $fee=$body['seller_receivable_breakdown']['paypal_fee']??[];
@@ -26,6 +27,7 @@ function receiptCost(array $rates,string $provider,string $key,array $body):arra
   return ['REPORTED_TASK',(int)round($cost*1000000)];
  }
  $models=[$key];
+ if($provider==='anthropic'&&isset($rate['snapshot']))$models[]=$rate['snapshot'];
  if($provider==='openai'){
   $models[]=$rate['snapshot'];
   if(!in_array($body['service_tier']??'default',['default','standard'],true))throw new DomainException('REVIEW_TIER');
@@ -42,6 +44,13 @@ function receiptCost(array $rates,string $provider,string $key,array $body):arra
   $out=positiveUnits($u['completion_tokens']??null);
   if($cached>$in||($u['total_tokens']??null)!==$in+$out)throw new DomainException('INVALID_USAGE');
   $parts=['input'=>$in-$cached,'cached'=>$cached,'output'=>$out];
+ }elseif($provider==='anthropic'){
+  $writes=$u['cache_creation']??[];
+  $short=positiveUnits($writes['ephemeral_5m_input_tokens']??0);
+  $long=positiveUnits($writes['ephemeral_1h_input_tokens']??0);
+  if(($u['cache_creation_input_tokens']??0)!==$short+$long)throw new DomainException('UNKNOWN_CACHE_TERM');
+  $parts=['input'=>$u['input_tokens']??null,'output'=>$u['output_tokens']??null,'cached'=>$u['cache_read_input_tokens']??0,
+    'cache_write_5m'=>$short,'cache_write_1h'=>$long];
  }else throw new DomainException('UNKNOWN_PROVIDER');
  $sum=0;
  foreach($parts as $type=>$tokens)$sum+=positiveUnits($tokens)*positiveUnits($rate[$type.'_per_million_micro_usd']??null);
@@ -54,8 +63,9 @@ try{
   fputcsv(STDOUT,['Провайдер','Операция или модель','Статья расходов','USD за единицу','Дата тарифа','Источник'],',','"','');
   $labels=['task_micro_usd'=>'Задача','row_micro_usd'=>'Строка результата','additional_ten_micro_usd'=>'Ещё 10 результатов',
     'input_per_million_micro_usd'=>'1 млн входных токенов','output_per_million_micro_usd'=>'1 млн выходных токенов',
-    'cached_per_million_micro_usd'=>'1 млн токенов из кеша','request_micro_usd'=>'Запрос'];
-  foreach(['openai','groq','dataforseo','google'] as $provider)foreach($rates[$provider] as $key=>$rate){
+    'cached_per_million_micro_usd'=>'1 млн токенов из кеша','cache_write_5m_per_million_micro_usd'=>'1 млн токенов записи на 5 мин',
+    'cache_write_1h_per_million_micro_usd'=>'1 млн токенов записи на 1 час','request_micro_usd'=>'Запрос'];
+  foreach(['openai','groq','anthropic','dataforseo','google'] as $provider)foreach($rates[$provider] as $key=>$rate){
    foreach($labels as $field=>$label){
     if(!array_key_exists($field,$rate)||($field==='row_micro_usd'&&!$rate[$field]))continue;
     $value=$rate[$field]===null?'':number_format($rate[$field]/1000000,6,'.','');
