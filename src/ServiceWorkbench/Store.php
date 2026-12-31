@@ -8,7 +8,7 @@ use AIVisiory\LocalAnalysis\LocalReportStore;
 use AIVisiory\Security\Security;
 final class Store {
  public static function save(\PDO $db,int $tenant,int $user,int $project,string $service,array $data,string $key,string $lang='en',?int $urlId=null):array {return self::saveInternal($db,$tenant,$user,$project,$service,$data,$key,$lang,$urlId,false,[]);}
- public static function saveWithinTransaction(\PDO $db,int $tenant,int $user,int $project,string $service,array $data,string $key,string $lang='en',array $execution=[]):array{return self::saveInternal($db,$tenant,$user,$project,$service,$data,$key,$lang,null,true,$execution);}
+ public static function saveWithinTransaction(\PDO $db,int $tenant,int $user,int $project,string $service,array $data,string $key,string $lang='en',array $execution=[],?int $urlId=null):array{return self::saveInternal($db,$tenant,$user,$project,$service,$data,$key,$lang,$urlId,true,$execution);}
  public static function savePageSpeedResult(\PDO $db,int $tenant,int $user,int $project,int $page,array $result,string $lang):array {
   return self::saveInternal($db,$tenant,$user,$project,'pagespeed',$result['workbench'],bin2hex(random_bytes(16)),$lang,$page,true,[],$result);
  }
