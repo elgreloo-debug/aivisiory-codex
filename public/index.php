@@ -28,6 +28,13 @@ try {
 
  $role=ProjectRepository::membershipRole($db,$identity['tenant_id'],$identity['user_id']);
  if($role===null)dashboardError(403,$locale,['en'=>'Access denied','ru'=>'Нет доступа','uk'=>'Немає доступу'][$locale]);
+ if(($_SERVER['REQUEST_METHOD']??'')==='GET' && ($_GET['project_menu']??'')==='1'){
+  require_once __DIR__.'/../src/Ui/ProjectBar.php';
+  $items=\AIVisiory\Ui\ProjectBar::options($db,$identity['tenant_id'],$identity['user_id']);
+  header('Content-Type: application/json; charset=utf-8');
+  echo json_encode(['projects'=>$items,'create'=>in_array($role,['owner','admin','member'],true)],JSON_THROW_ON_ERROR);
+  exit;
+ }
  if(($_SERVER['REQUEST_METHOD']??'')==='GET' && ($_GET['demo']??'')==='overview'){
   require __DIR__.'/../src/Dashboard/DesignDemo.php';
   exit;

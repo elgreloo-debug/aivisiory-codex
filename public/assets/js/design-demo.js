@@ -119,15 +119,17 @@ window.showCabinetDemo=({main,rail,icon,trend,ring,distribution,node,link,report
   const names=new Map([...menu.map(([,name,id])=>[id,name]),...Object.entries(extra),...Object.entries(reports).map(([id,r])=>[id,r[0]])]);
   const brand=rail.querySelector('.cr-brand');
   brand.href='#home';
-  function navigation(){
-    rail.replaceChildren(brand);
-    const box=node('div','project-switch');
-    box.innerHTML=`<select aria-label="Текущий проект">${state.sites.map((s,i)=>`<option value="${i}" ${i===index?'selected':''}>${esc(s.host)}</option>`).join('')}</select><a href="#new" aria-label="Создать проект" title="Создать проект">+</a>`;
+  function projectSwitch(){
+    const box=node('div','av-switch d-flex align-items-center gap-2');
+    box.innerHTML=`<select class="form-control" aria-label="Текущий проект">${state.sites.map((s,i)=>`<option value="${i}" ${i===index?'selected':''}>${esc(s.host)}</option>`).join('')}</select><a class="btn btn-solid av-add" href="#new" aria-label="Добавить проект">+<span class="d-none md:d-inline">Добавить проект</span></a>`;
     box.querySelector('select').onchange=e=>{
       state.active=Number(e.target.value);save();go(section==='new'?'home':section);
       document.querySelector('.v-toggle[aria-expanded="true"]')?.click();
     };
-    rail.append(box);
+    return box;
+  }
+  function navigation(){
+    rail.replaceChildren(brand);
     menu.forEach(([key,label,id],i)=>{
       if(i===6)rail.append(node('div','cr-heading','Инструменты'));
       if(i===14)rail.append(node('div','cr-heading','Аккаунт'));
@@ -270,7 +272,8 @@ window.showCabinetDemo=({main,rail,icon,trend,ring,distribution,node,link,report
   }
   function toolbar(){
     const bar=node('div','demo-bar');
-    bar.innerHTML=action(symbol('folder')+' '+host,'projects','ux-host')+badge('Демо','purple');
+    bar.innerHTML=badge('Демо','purple');
+    bar.prepend(projectSwitch());
     bar.append(pagePicker());
     bar.insertAdjacentHTML('beforeend',action(symbol('search')+' Поиск','search','lookup')+
       avatar(esc(state.name[0])));

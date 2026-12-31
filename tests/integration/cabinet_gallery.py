@@ -45,7 +45,34 @@ with subprocess.Popen([env['PHP_BIN'],'-d','display_errors=stderr','tests/integr
             titles={}
             errors=[]
             page.on('pageerror',lambda e:errors.append(str(e)))
+            def check_switch(width,key):
+                bar=page.locator('.av-switch')
+                bar.locator('.av-add').wait_for(state='visible')
+                assert bar.count()==1,key
+                select=bar.locator('select')
+                assert select.is_visible() and select.locator('option').count()>=(1 if showcase else 2),key
+                add=bar.locator('.av-add')
+                assert add.get_attribute('aria-label')=='Добавить проект',key
+                assert add.locator('span').is_visible()==(width>=768),(key,width)
+                a,b=select.bounding_box(),add.bounding_box()
+                assert a['width']>=80 and b['x']>=a['x']+a['width']-1 and b['x']+b['width']<=width+1,(key,width,a,b)
             assert page.goto(base+'/aivisiory/dashboard?lang=ru').ok
+            page.locator('header.top .av-add').click()
+            assert page.locator('#hostname').evaluate('n=>n===document.activeElement')
+            if not showcase:
+                page.select_option('#active-project',label='second.example')
+                page.locator('#projects button').click()
+                assert page.locator('#active-project option:checked').inner_text()=='second.example'
+                page.locator('.av-language > summary').click()
+                page.locator('.av-language a[lang=uk]').click()
+                assert page.locator('html').get_attribute('lang')=='uk'
+                assert page.locator('#active-project option:checked').inner_text()=='second.example'
+            assert page.goto(base+'/aivisiory/dashboard?lang=ru').ok
+            page.locator('.av-language > summary').click()
+            page.locator('.av-language a[lang=en]').click()
+            assert page.locator('html').get_attribute('lang')=='en'
+            page.locator('.av-language > summary').click()
+            page.locator('.av-language a[lang=ru]').click()
             page.locator('.account-links > summary').click()
             page.get_by_text('Демо кабинета',exact=True).click()
             page.locator('#latest .row').first.click()
@@ -56,6 +83,7 @@ with subprocess.Popen([env['PHP_BIN'],'-d','display_errors=stderr','tests/integr
                 page.wait_for_selector('#gauge' if fragment=='audit' else '#latest')
                 for width in (1536,1280,390,320):
                     page.set_viewport_size(dict(width=width,height=844))
+                    check_switch(width,fragment)
                     if showcase and width in (1536,390):
                         page.screenshot(path=str(out/f'demo-{fragment}-{width}.jpg'),quality=86,full_page=True)
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(fragment,width)
@@ -132,6 +160,7 @@ with subprocess.Popen([env['PHP_BIN'],'-d','display_errors=stderr','tests/integr
                     assert page.locator('.recommendation-overview li').count()==page.locator('#report-content .recommendation').count()>0
                 for w,h in [(1536,1024),(390,844),(320,740)]:
                     page.set_viewport_size(dict(width=w,height=h))
+                    if key not in auth:check_switch(w,key)
                     page.evaluate('window.scrollTo(0,0)')
                     if key in focus:
                         page.evaluate('s=>document.querySelector(s)?.scrollIntoView()',focus[key])

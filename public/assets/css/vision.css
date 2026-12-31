@@ -1,3 +1,5 @@
+/* Bootstrap 6.0.0-alpha.2, local MIT distribution. Keep product styles above framework defaults. */
+@import url("../vendor/bootstrap/bootstrap.min.css") layer(bootstrap);
 /* Inter Variable 5.3.2 via Fontsource, SIL OFL 1.1. Served locally. */
 @font-face{font-family:"Cabinet Inter";font-weight:100 900;font-display:swap;src:url(../fonts/inter/inter-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Cabinet Inter";font-weight:100 900;font-display:swap;src:url(../fonts/inter/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-02FF,U+1E00-1EFF,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -838,3 +840,126 @@ body.cabinet-access .card :is(input,button,select){min-width:0;max-width:100%;bo
 body.cabinet-access .card a{color:#4527bd}
 body.cabinet-access main .card h1{margin-top:0}
 body.cabinet-access main header strong{display:block;color:white;font-size:1.35rem;padding-block:1rem}
+
+/* Project controls use Bootstrap 6 utilities and follow the cabinet palette. */
+:root{color-scheme:light}
+body :is(main,header.top) .av-switch{min-width:0;max-width:100%;flex:1 1 16rem}
+body :is(main,header.top) .av-switch :is(label,select.form-control){flex:1 1 0;min-width:0;width:100%;margin:0}
+body :is(main,header.top #projects) .av-switch select.form-control{
+ box-sizing:border-box;height:44px;min-height:44px;appearance:none;color:var(--ink);
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='%23efeaff' stroke='%23633cf3' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M2 7V5a2 2 0 012-2h5l3 3h8a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2Z'/%3E%3Cpath d='M2 10h20'/%3E%3C/svg%3E") 13px center no-repeat,
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%23393660' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") right 13px center no-repeat,#fff;
+ box-shadow:0 2px 5px #27265a0b;cursor:pointer;
+ border:1px solid #c5c8e3;border-radius:9px;padding:0 38px 0 45px;font:620 15px "Cabinet Inter",sans-serif;text-overflow:ellipsis
+}
+body :is(main,header.top) .av-switch a.av-add{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;white-space:nowrap;
+ background:var(--v-action);color:white;font:450 22px/1 "Cabinet Inter",sans-serif;text-decoration:none;
+ padding:0 14px;border-radius:9px;border:0;min-height:44px;box-shadow:0 2px 5px #5932e929
+}
+body :is(main,header.top) .av-switch .av-add span{font:600 14px/1.2 "Cabinet Inter",sans-serif}
+body :is(main,header.top) .av-switch .av-add:hover{filter:brightness(.91)}
+body main .av-global{display:block;max-width:34rem;margin:0 0 1rem}
+body main header.project-bar form:has(.av-switch){align-items:end;gap:8px;min-width:0;flex:1 0 100%}
+body main header.project-bar .av-switch label{display:block}
+body main .project-tools .line:has(.av-switch){display:flex;flex-wrap:nowrap;gap:8px;min-width:0}
+body main .project-tools form:has(.av-switch){min-width:0}
+body main :is(.project-tools,.project-bar,#projects) .av-switch~button:not([disabled]){
+ background:#edeaff;color:#4926c1;min-height:44px;border:1px solid #dad3ff;flex:none;width:auto
+}
+@media(max-width:767.98px){
+ body :is(main,header.top) .av-switch a.av-add{width:44px;padding:0}
+ body :is(main,header.top #projects) .av-switch select.form-control{font-size:16px;padding:0 30px 0 38px;background-position:9px center,right 8px center}
+ body :is(main,header.top) .av-switch~button{padding-inline:8px;font-size:14px}
+ body main header.project-bar .av-switch{align-items:end}
+ .design-demo main .demo-bar .av-switch{grid-column:1/-1}
+ .design-demo main .demo-bar .ux-picker{grid-row:auto}
+}
+@media print{.av-global,.av-switch{display:none!important}}
+body.client-dashboard header.top:has(#projects){
+ display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:72px;height:auto;
+ max-width:94rem;margin:auto;background:transparent;border:none
+}
+body.client-dashboard .top:has(#projects) .brand,.client-dashboard .cr-picker:empty,
+body.client-dashboard:not([data-picking]) .top #projects button{display:none}
+body.client-dashboard header.top #projects{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;flex:1 1 32rem;min-width:0;margin:0;max-width:35rem}
+body.client-dashboard .top #projects button{width:auto;min-height:44px;padding:0 12px;flex:none}
+body.client-dashboard .top .v-bell{margin-inline-start:auto}
+body.client-dashboard .cr-tools .av-find{margin:0}
+body.client-dashboard .cr-tools .av-find[open]{flex-basis:100%}
+body.client-dashboard .cr-tools .av-find form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+body.client-dashboard .cr-tools .av-find input{min-width:0;flex:1 1 10rem}
+body.client-dashboard .cr-tools .locale-switch{margin-left:auto}
+body.client-dashboard:has(.top #projects) main.shell{padding-top:0}
+body :is(main,header.top #projects) .av-switch select.form-control:hover{border-color:#906ff8}
+@media(max-width:69.999rem){
+ body.client-dashboard header.top:has(#projects){padding:10px 14px;gap:8px}
+ body.client-dashboard header.top #projects{flex-basis:21rem}
+}
+@media(max-width:767.98px){
+ body.client-dashboard header.top #projects{order:5;flex-basis:100%;max-width:none}
+ body main :is(.project-bar,.project-tools,.picker) .av-switch~button{
+  width:44px;min-width:44px;font-size:0!important;padding:0;min-height:44px
+ }
+ body main :is(.project-bar,.project-tools,.picker) .av-switch~button:after{content:"→";font-size:20px}
+}
+@media(max-width:365px){
+ body :is(main,header.top #projects) .av-switch select.form-control{padding-left:8px;background-position:-35px center,right 7px center}
+}
+.design-demo .row>*{width:auto;flex-shrink:1}
+body main header.project-bar form:has(.av-switch){
+ display:grid;grid-template-columns:minmax(0,1fr) max-content;width:100%;max-width:43rem
+}
+body main header.project-bar form .av-switch{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%
+}
+body main header.project-bar form .av-switch~button{width:auto;max-width:100%;margin:0;min-height:44px}
+@media(max-width:767.98px){
+ body main header.project-bar form:has(.av-switch){grid-template-columns:minmax(0,1fr) 44px}
+}
+
+/* Language list stays at the inline end, outside the project picker. */
+body :is(header.top,main,.project-bar form) details.av-language{
+ position:relative;flex:none;align-self:center;margin:0 0 0 auto;padding:0;border:0;box-shadow:none;
+ background:transparent;width:max-content;overflow:visible;z-index:10
+}
+body details.av-language>summary{
+ display:flex;align-items:center;gap:9px;list-style:none;min-height:44px;padding:0 12px;border-radius:10px;
+ border:1px solid #d3d5ee;color:#25234a;background:white;cursor:pointer;font:650 14px "Cabinet Inter",sans-serif
+}
+body details.av-language>summary::-webkit-details-marker{display:none}
+body details.av-language>summary:after{content:"";width:8px;height:8px;transform:rotate(45deg);border:solid currentColor;border-width:0 2px 2px 0;margin-top:-4px}
+body details.av-language[open]>summary{color:#5331d8;border-color:#957aff}
+body :is(.top,main,header.project-bar) details.av-language>.locale-switch{
+ display:grid;grid-template-columns:1fr;position:absolute;right:0;top:calc(100% + 6px);width:176px;
+ margin:0;gap:2px;padding:6px;background:white;border-radius:12px;border:1px solid #dfe1f4;
+ box-shadow:0 12px 32px #19164b24;overflow:visible
+}
+body :is(.top,main,header.project-bar) details.av-language>.locale-switch>a{
+ display:flex;justify-content:space-between;align-items:center;min-height:44px;margin:0;padding:0 12px;
+ font:550 14px "Cabinet Inter",sans-serif;color:#232040;background:white;border:0;border-radius:8px;text-decoration:none
+}
+body :is(.top,main,header.project-bar) details.av-language>.locale-switch>a:is(:hover,[aria-current]){
+ background:#f0edff;color:#5430d8
+}
+.av-language a[aria-current]:after{content:"✓"}
+body.client-dashboard header.top details.av-language{margin-left:0}
+body main .av-global:has(.av-language){display:flex;gap:10px;align-items:center;max-width:none}
+body main .av-global .av-switch{max-width:34rem}
+body main:is(#decisions,main) header.project-bar form:has(.av-language){max-width:none;grid-template-columns:minmax(0,min(34rem,60%)) auto 1fr}
+body main header.project-bar form:has(.av-language) details.av-language{align-self:end}
+@media(max-width:900px){
+ body main:is(#decisions,main) header.project-bar form:has(.av-language){grid-template-columns:minmax(0,1fr) auto auto}
+}
+@media(max-width:767.98px){
+ body main:is(#decisions,main) header.project-bar form:has(.av-language){grid-template-columns:minmax(0,1fr) 44px auto}
+ body details.av-language>summary{padding:0 8px;gap:6px}
+ body.client-dashboard .top .account-links:not([open]) summary{font-size:0;display:grid;place-items:center;padding:0;width:40px}
+ body.client-dashboard .top .account-links:not([open]) summary:before{
+  content:"";height:36px;width:36px;border-radius:50%;background:#6945ef url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='white' stroke-width='1.7' fill='none'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E") center/22px no-repeat
+ }
+ body.client-dashboard header.top .account-links[open]{order:6}
+}
+@media print{.av-language{display:none}}
+body main form.picker.av-global{flex-direction:row;gap:6px}
+body main form.picker.av-global select.form-control{max-width:none}

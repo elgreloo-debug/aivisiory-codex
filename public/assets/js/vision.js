@@ -607,6 +607,125 @@ if(document.body.classList.contains('design-demo')&&typeof window.showCabinetDem
   window.showCabinetDemo({main,rail,icon,trend,ring,distribution,node,link,reportHint,opportunity});
   return;
 }
+// Preserve each screen's GET form, including the explicit confirmation of a project change.
+async function projectMenu(){
+  const label=t('Добавить проект','Додати проєкт','Add project');
+  const choose=t('Выберите проект','Оберіть проєкт','Select project');
+  const dashboard=q('#active-project');
+  const audit=q('#project-selector');
+  const preview=q('form.picker select#project_id');
+  let picker=dashboard||audit||preview||q('header.project-bar select[name="project_id"]');
+  let create=!!q('#create-site');
+  if(!dashboard){
+    try{
+      const response=await fetch(dash+'?project_menu=1',{cache:'no-store',redirect:'error'});
+      if(!response.ok)throw Error();
+      const data=await response.json();
+      create=data.create;
+      if(!picker){
+        const group=node('div','av-global');
+        picker=node('select');
+        picker.setAttribute('aria-label',choose);
+        picker.add(new Option(choose,'',true,true));
+        picker.options[0].disabled=true;
+        for(const item of data.projects){
+          const active=String(item.id)===project;
+          picker.add(new Option(item.hostname,item.id,active,active));
+        }
+        picker.disabled=!data.projects.length;
+        picker.addEventListener('change',()=>{
+          if(picker.value)location.assign(dash+'?'+new URLSearchParams({lang,project_id:picker.value}));
+        });
+        group.append(picker);
+        main.prepend(group);
+      }else if(audit){
+        const visible=new Set(Array.from(picker.options,o=>o.value));
+        for(const item of data.projects){
+          if(!visible.has(String(item.id)))picker.add(new Option(item.hostname,item.id));
+        }
+      }
+    }catch{
+      if(!picker)main.prepend(link(choose,dash+'?lang='+lang+'#projects','av-global'));
+      return;
+    }
+  }
+  if(preview){
+    preview.form.classList.add('av-global');
+    q('label',preview.form).classList.add('visually-hidden');
+    main.prepend(preview.form);
+  }
+  const group=picker.closest('label')||picker;
+  const row=node('div','av-switch d-flex align-items-center gap-2');
+  group.before(row);
+  row.append(group);
+  picker.classList.add('form-control');
+  if(dashboard){
+    const top=q('header.top');
+    const form=dashboard.form;
+    q('label',form).classList.add('visually-hidden');
+    top.insertBefore(form,q('.v-bell',top));
+  }
+  if(!create)return;
+  const add=link('+',dashboard?'#create-site':dash+'?lang='+lang+'#create-site','btn btn-solid av-add');
+  add.setAttribute('aria-label',label);
+  add.title=label;
+  add.append(node('span','d-none md:d-inline',label));
+  row.append(add);
+  const details=q('.project-tools details:has(input[name=hostname])');
+  if(details){
+    details.id='av-create';
+    add.href='#av-create';
+    add.addEventListener('click',e=>{
+      e.preventDefault();
+      details.open=true;
+      q('input[name=hostname]',details).focus();
+    });
+  }
+  if(dashboard){
+    const focus=()=>{if(location.hash==='#create-site')q('#hostname')?.focus();};
+    window.addEventListener('hashchange',focus);
+    focus();
+  }
+}
+// Reuse server links for saved reports and paginated histories.
+function languageMenu(){
+  if(location.pathname===base+'ai-demo')return;
+  const title=t('Язык','Мова','Language');
+  const menu=node('details','av-language');
+  const current=node('summary','',lang==='uk'?'UA':lang.toUpperCase());
+  current.setAttribute('aria-label',title+' · '+current.textContent);
+  const list=node(bar?'div':'nav','locale-switch');
+  if(bar)list.setAttribute('role','navigation');
+  list.setAttribute('aria-label',title);
+  const existing=q('nav.locale-switch');
+  const audit=q('.analysis-client main>header>nav');
+  const oldLinks=all('a[href]',existing||audit||document).filter(a=>
+    /^(RU|UA|EN)$/.test(a.textContent.trim())&&a.pathname===location.pathname);
+  for(const [code,name] of [['ru','Русский'],['uk','Українська'],['en','English']]){
+    const previous=oldLinks.find(a=>a.lang===code||a.textContent.trim()===(code==='uk'?'UA':code.toUpperCase()));
+    const url=new URL(location.href);
+    url.searchParams.set('lang',code);
+    const a=previous||link(name,url.href);
+    a.lang=code;
+    a.textContent=name;
+    if(code===lang)a.setAttribute('aria-current','page');
+    list.append(a);
+  }
+  existing?.remove();
+  menu.append(current,list);
+  const top=q('.client-dashboard header.top');
+  if(top)top.append(menu);
+  else if(audit)audit.append(menu);
+  else if(bar&&q('form',bar))q('form',bar).append(menu);
+  else if(q('.av-global'))q('.av-global').append(menu);
+  else main.prepend(menu);
+  document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false;});
+  menu.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){menu.open=false;current.focus();}
+  });
+  menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))menu.open=false;});
+}
+projectMenu().then(languageMenu);
 // Present the same server totals visually. Only draw a ring for disjoint groups.
 // A report may be replaced without reloading the page. Match its own title, never
 // the current form selection, which may already point to a different service.
@@ -947,7 +1066,7 @@ function projectKpis(){
   if(finder&&picker&&picker.options.length<=21&&!q('.clear-search',finder)&&location.pathname!==dash+'/projects'){
     const more=menuOptions(t('Поиск по домену','Пошук за доменом','Search domains'));
     more.classList.add('av-find');
-    finder.before(more);more.append(finder);
+    q('.cr-tools').append(more);more.append(finder);
     const reveal=()=>{if(location.hash==='#project-search')more.open=true;};
     reveal();window.addEventListener('hashchange',reveal);
   }
