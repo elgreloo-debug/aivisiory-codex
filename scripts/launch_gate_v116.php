@@ -16,6 +16,7 @@ if(in_array('--client-local',$argv,true)){
     try{
         $db=AIVisiory\Infrastructure\Db::connect();
         if($db->query('SELECT DATABASE()')->fetchColumn()!=='aivisiory_integration_test')throw new RuntimeException();
+        $mysqlVersion=$db->getAttribute(PDO::ATTR_SERVER_VERSION);
         $db=null;
     }catch(Throwable){fwrite(STDERR,"TEST_DATABASE_UNAVAILABLE\n");exit(77);}
     $run=static function(array $args)use($root):string{
@@ -39,6 +40,22 @@ if(in_array('--client-local',$argv,true)){
     foreach(['client_batch','client_bundle','client_file_selection','client_insights','client_launch_ui','merchant_export','pagespeed_selection','service_page_copy_ui_20261228'] as $test)
         $cases[$test]=['node','tests/'.$test.'.cjs'];
     $cases['pdf_reading_order']=['python3','tests/decline_percent_presentation_20261122.py'];
+    // Identify the tested files even when the deployment archive omits .git.
+    $snapshot=static function()use($root):array{
+        $hashes=[];
+        foreach(['src','public','sql','tests','scripts','config','resources'] as $dir){
+            foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root.'/'.$dir,FilesystemIterator::SKIP_DOTS)) as $file){
+                if($file->isLink()||!$file->isFile()||!in_array($file->getExtension(),['php','js','cjs','py','css','sql','json','html','csv'],true))continue;
+                $path=$file->getPathname();
+                $digest=hash_file('sha256',$path);
+                if($digest===false)throw new RuntimeException('Unreadable source');
+                $hashes[substr($path,strlen($root)+1)]=$digest;
+            }
+        }
+        ksort($hashes,SORT_STRING);
+        return ['files'=>count($hashes),'sha256'=>hash('sha256',json_encode($hashes,JSON_THROW_ON_ERROR))];
+    };
+    $source=$snapshot();
     $results=[];$stats=[];
     foreach($cases as $name=>$command){
         if($name!=='migration_status'&&$results['migration_status']!=='PASS'){
@@ -81,8 +98,10 @@ if(in_array('--client-local',$argv,true)){
         }catch(Throwable){$results[$name]='FAIL';}
     }
     $prices=AIVisiory\Finance\PayPalLiveCheckout::priceBlocks($root.'/config/verified_fixed_prices.json');
+    $results['stable_sources']=$source===$snapshot()?'PASS':'FAIL';
     $ok=array_unique(array_values($results))===['PASS'];
     echo json_encode(['scope'=>'CLIENT_LOCAL_ONLY','status'=>$ok?'PASS_LOCAL':'BLOCKED_LOCAL',
+      'source'=>$source,'runtime'=>['php'=>PHP_VERSION,'mysql'=>$mysqlVersion],
       'checked_at_utc'=>gmdate('c'),'checks'=>$results,'statistics'=>$stats,
       'price_blocks'=>$prices,'commercial_status'=>'UNVERIFIED',
       'not_run'=>['live_provider_costs','live_oauth','paypal_sandbox_network','paypal_live','production_host','secret_rotation']],
