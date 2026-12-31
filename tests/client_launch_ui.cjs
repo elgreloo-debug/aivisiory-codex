@@ -25,7 +25,7 @@ async function check(lang){
    if(calls.length===2)return {ok:false,status:500};
    const result={project_id:7,url:ids['selected-url'].textContent,service:input.service,status:'PARTIAL',billing_status:'NOT_BILLABLE',
     checks:[],recommendations:[{evidence:{rule:'MISSING_TITLE'},problem:'Missing title',priority:'P1',recommended_fix:'Write a title'}]};
-   return {ok:true,status:201,json:async()=>({saved:{result,id:3},report_id:3,replayed:false,billing_status:'NOT_BILLABLE',charged_cents:0})};
+   return {ok:true,status:201,json:async()=>({saved:{result,id:3,url_id:input.url_id,page_url:result.url},report_id:3,replayed:false,billing_status:'NOT_BILLABLE',charged_cents:0})};
   }};
  vm.createContext(context);
  for(const file of ['pending-request','client-batch','client-insights','client-launch'])vm.runInContext(read(file),context);

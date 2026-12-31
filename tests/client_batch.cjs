@@ -1,9 +1,23 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {modes,create,tasks,compare,exportTable}=require('../public/assets/js/client-batch.js');
+const {modes,matches,create,tasks,compare,exportTable}=require('../public/assets/js/client-batch.js');
 const input={url_id:8,url:'https://example.org/item?sku=1',html:'<p>Tea</p>',project:7};
-const result=service=>({id:1,result:{service,url:input.url,project_id:7,version:'v1',scope:'page',source:'html',billing_status:'NOT_BILLABLE',status:'PARTIAL',checks:[{code:'TITLE',status:'ISSUE'}],recommendations:[{problem:'title',priority:'P1',evidence:{rule:'MISSING_TITLE'}}]}});
+const result=service=>({id:1,url_id:input.url_id,page_url:input.url,result:{service,url:input.url,project_id:7,version:'v1',scope:'page',source:'html',billing_status:'NOT_BILLABLE',status:'PARTIAL',checks:[{code:'TITLE',status:'ISSUE'}],recommendations:[{problem:'title',priority:'P1',evidence:{rule:'MISSING_TITLE'}}]}});
 (async()=>{
+ const page={service:'page_seo'}, saved=result(page.service);
+ assert(matches(input,page,saved));
+ for(const invalid of [{url_id:9},{url_id:[8]},{url_id:null},{page_url:input.url+'2'},{page_url:null}]){
+  assert.equal(matches(input,page,{...saved,...invalid}),false,JSON.stringify(invalid));
+ }
+ const interrupted=create(input);
+ let current=true;
+ await interrupted.run(async(s,id)=>{current=false;return result(id);},()=>{},()=>current);
+ assert(interrupted.rows.every(r=>r.state==='waiting'&&!r.saved));
+ await interrupted.run(async(s,id)=>result(id),()=>{},()=>true);
+ assert(interrupted.rows.every(r=>r.state==='done'));
+ const errors=create(input);
+ await errors.run(async()=>{throw {status:422};},()=>{},()=>true);
+ assert(errors.rows.every(r=>r.state==='failed'&&r.error===422));
  const b=create(input);let calls=0;
  const send=async(s,id)=>{calls++;if(calls===2)throw Error('secret');return result(id);};
  const run=fn=>b.run(fn,()=>{},()=>true);

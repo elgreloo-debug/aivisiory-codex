@@ -54,8 +54,10 @@
  function matches(scope,row,saved){
   const r=saved?.result;
   if(!Number.isSafeInteger(saved?.id)||saved.id<1||r?.service!==row.service||
-     String(r.project_id)!==String(scope.project)||r.billing_status!=='NOT_BILLABLE'||r.status!=='PARTIAL')return false;
-  if(row.page===false)return r.url===null&&r.scope==='SUPPLIED_DATASET'&&Number(saved.url_id)===scope.url_id&&saved.page_url===scope.url;
+     !Number.isSafeInteger(scope.url_id)||scope.url_id<1||
+     (saved.url_id!==scope.url_id&&saved.url_id!==String(scope.url_id))||saved.page_url!==scope.url||
+     !['string','number'].includes(typeof r.project_id)||String(r.project_id)!==String(scope.project)||r.billing_status!=='NOT_BILLABLE'||r.status!=='PARTIAL')return false;
+  if(row.page===false)return r.url===null&&r.scope==='SUPPLIED_DATASET';
   return r.url===scope.url;
  }
  function create(input){
@@ -71,17 +73,17 @@
     for(const row of rows){
      if(!current()||stopped())break;
      if(row.state==='done')continue;
-     row.state='running';notify(rows);
+     row.state='running';delete row.error;notify(rows);
      try{
       const saved=await send(scope,row.service,row);
-      if(!current())break;
+      if(!current()){row.state='waiting';break;}
       if(!matches(scope,row,saved))throw Error('SCOPE');
       row.saved=saved;row.state='done';delete row.error;
      }catch(e){
-      if(!current())break;
+      if(!current()){row.state='waiting';break;}
       row.state='failed';
-      row.error=[401,403,413,429,503].includes(e?.status)?e.status:0;
-      if(row.error){notify(rows);break;}
+      row.error=Number.isInteger(e?.status)&&e.status>=400&&e.status<=599?e.status:0;
+      if([401,403,413,429,503].includes(row.error)){notify(rows);break;}
      }
      notify(rows);
     }
