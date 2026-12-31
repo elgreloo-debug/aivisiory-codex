@@ -3,6 +3,14 @@ declare(strict_types=1);
 require_once __DIR__.'/../../src/Db.php';require_once __DIR__.'/../../src/ServiceWorkbench/Store.php';require_once __DIR__.'/../../src/ServiceWorkbench/Pdf.php';
 use AIVisiory\ServiceWorkbench\{Store,Pdf};
 if(PHP_SAPI!=='cli'||getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES'||!str_contains((string)getenv('AIVISIORY_DSN'),'dbname=aivisiory_integration_test;'))exit(77);
+// Measure only the marginal API calls of local processing, never the purchase of source data.
+$isolated=in_array('--offline-cost', $argv,true);
+if($isolated){
+ if(!in_array('--json',$argv,true)||in_array('--visual',$argv,true)||ini_get('allow_url_fopen'))exit(77);
+ foreach(['curl_init','curl_exec','curl_multi_init','fsockopen','pfsockopen','stream_socket_client',
+          'socket_create','exec','system','passthru','popen','shell_exec','proc_open'] as $fn)
+  if(function_exists($fn))exit(77);
+}
 $db=\AIVisiory\Infrastructure\Db::connect();$tag=bin2hex(random_bytes(8));$t=$u=$p=0;$rows=[];
 function assertService515(bool $ok,string $message):void{if(!$ok)throw new RuntimeException($message);}
 use AIVisiory\Finance\{QuoteConfirmation,WalletReservationRepository as Wallet};
@@ -155,6 +163,9 @@ try{
   try{Store::get($db,$t,$u,$p,$rid);throw new LogicException('revoked access accepted');}catch(RuntimeException $e){assertService515($e->getMessage()==='FORBIDDEN',$id.' ACL failure');}
   $db->prepare('UPDATE project_memberships SET revoked_at=NULL WHERE project_id=? AND user_id=?')->execute([$p,$u]);
   $rows[]=['service'=>$id,'wallet_rehearsal'=>'PASS_ROLLED_BACK','finding_control'=>$stored['result']['recommendations']?'EVIDENCE_CHECKED':'EXPECTED_NO_ISSUE','fixture_sha256'=>hash('sha256',json_encode($data)),'valid_and_persisted'=>'PASS','idempotency'=>'PASS','repeat_analysis'=>'PASS','empty_state'=>$er['status'],'recommendations_checked'=>count($stored['result']['recommendations']),'invalid_secret_input'=>'REJECTED','revoked_access'=>'DENIED','rendered_pages'=>$rendered,'localized_pdf_bytes'=>$pdfs,'coverage'=>'BOUNDED_LOCAL_FIXTURE; all provider/semantic branches NOT certified'];
+  if($isolated)$rows[array_key_last($rows)]['local_processing']=[
+   'scope'=>'OFFLINE_FIXTURE_ONLY','additional_provider_micro_usd'=>0,
+   'source_acquisition_micro_usd'=>null,'billable'=>false];
   // Keep rate-limit behavior intact; dispose each isolated case, retaining the shared baseline.
   $db->prepare('DELETE FROM service_alerts WHERE project_id=?')->execute([$p]);$db->prepare('DELETE FROM service_monitor_rules WHERE project_id=?')->execute([$p]);$db->prepare('DELETE FROM service_runs WHERE id IN (?,?,?)')->execute([$rid,$recheck,$empty]);
  }

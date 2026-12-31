@@ -15,6 +15,8 @@ function receiptCost(array $rates,string $provider,string $key,array $body):arra
       !preg_match('/^(0|[1-9][0-9]{0,8})\.([0-9]{2})$/D',$fee['value'],$m))throw new DomainException('REVIEW_PAYMENT');
   return ['PAYMENT_FEE',((int)$m[1]*100+(int)$m[2])*10000];
  }
+ // The converter posts a separate receipt. Only accept its reported amount, never infer a unit rate.
+ if($provider==='dataforseo'&&$key==='appendix/goto_url_converter')$rate=[];
  if(!is_array($rate))throw new DomainException('NO_RATE');
  if($provider==='google')return ['REFERENCE_ONLY',$rate['request_micro_usd']];
  if($provider==='dataforseo'){
