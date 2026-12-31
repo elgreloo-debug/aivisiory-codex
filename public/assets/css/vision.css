@@ -1199,3 +1199,18 @@ body.client-dashboard main .av-kpi:first-child .av-label svg{color:#176ab3;backg
 body.client-dashboard main .cr-lead .go-audit{color:#14568d;border-color:#b7d6f0;background:#f5fbff}
 body.client-dashboard main .cr-lead .go-audit:hover{background:#e1f1ff;color:#104975}
 body.client-dashboard main .av-filters a:not([aria-current]):not(.active){background:#edf5fb;color:#20577d}
+
+/* Project highlights remain readable with long URLs and second-level timestamps. */
+#project-highlights .v-row{display:flex;flex-wrap:nowrap;align-items:center}
+#project-highlights .v-row span{overflow-wrap:anywhere;line-height:1.4}
+#project-highlights time{display:block;margin-top:.25rem;color:#56637a;font-size:.79rem;font-weight:450}
+#project-highlights b{flex:none}
+#project-overview .av-unrated,#project-highlights .av-unrated{background:#edf2f8;color:#435266;border-radius:7px;padding:4px 8px;font-size:.8rem}
+#project-highlights .v-row b.v-ok{background:#def7ed;color:#096346}
+#project-highlights .v-card:first-child .v-row svg{background:#e7f3ff;color:#14669f}
+#project-highlights .v-card h2{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px}
+body main #service-intro .av-help-note p strong{display:block;margin-bottom:.2rem}
+@media(max-width:420px){
+ #project-highlights .v-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start}
+ #project-highlights .v-row b{grid-column:2;justify-self:start}
+}

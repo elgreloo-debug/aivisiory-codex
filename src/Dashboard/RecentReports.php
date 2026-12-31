@@ -15,7 +15,7 @@ final class RecentReports {
   $params=['u'=>$user,'u2'=>$user,'t'=>$tenant,'p'=>$project];
   if($urlFilter!==''){$where.=" AND pu.url LIKE :url ESCAPE '!'";$params['url']='%'.str_replace(['!','%','_'],['!!','!%','!_'],$urlFilter).'%';}
   if($status==='issues')$where.=' AND c.issues > 0';
-  if($status==='passed')$where.=' AND c.issues = 0';
+  if($status==='passed')$where.=' AND c.issues = 0 AND c.passed > 0';
   if($from!==''){$where.=' AND c.checked_at >= :from_date';$params['from_date']=$from.' 00:00:00';}
   if($to!==''&&$to!=='9999-12-31'){$where.=' AND c.checked_at < :to_date';$params['to_date']=(new \DateTimeImmutable($to))->modify('+1 day')->format('Y-m-d').' 00:00:00';}
   return [$where,$params];
@@ -63,7 +63,7 @@ final class RecentReports {
    foreach($reports as $r){$url=$r['url']??'';$urlId=filter_var($r['url_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);$checkId=filter_var($r['check_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if(!$urlId||!$checkId||!is_string($url))continue;
     $filters=['report_url'=>$urlFilter,'report_status'=>$status,'report_from'=>$from,'report_to'=>$to,'report_sort'=>$sort,'report_page'=>$page]+$serviceQuery;
     $href='/aivisiory/seo-action-workspace?'.http_build_query(['project_id'=>$project,'url_id'=>$urlId,'check_id'=>$checkId,'lang'=>$lang]+$filters);
-    $html.='<tr><td>'.$e($url).'</td><td>'.$e($r['checked_at']??'—').'</td><td>'.max(0,(int)($r['issues']??0)).'</td><td>'.max(0,(int)($r['passed']??0)).'</td><td>'.CheckScore::badge($r,$lang).'</td><td>'.max(0,(int)($r['in_progress']??0)).'</td><td>'.max(0,(int)($r['marked_done']??0)).'</td><td>'.\AIVisiory\Seo\ReportListText::savedLink($project,$urlId,$checkId,$lang,$filters).' · <a href="'.$e($href).'">'.$e($d['open']).'</a></td></tr>';
+    $html.='<tr data-check-id="'.$checkId.'"><td>'.$e($url).'</td><td>'.$e($r['checked_at']??'—').'</td><td>'.max(0,(int)($r['issues']??0)).'</td><td>'.max(0,(int)($r['passed']??0)).'</td><td>'.CheckScore::badge($r,$lang).'</td><td>'.max(0,(int)($r['in_progress']??0)).'</td><td>'.max(0,(int)($r['marked_done']??0)).'</td><td>'.\AIVisiory\Seo\ReportListText::savedLink($project,$urlId,$checkId,$lang,$filters).' · <a href="'.$e($href).'">'.$e($d['open']).'</a></td></tr>';
    }$html.='</tbody></table></div>';
   }
   if($pages>1){$html.='<nav aria-label="'.$e($d['pagination']).'">';foreach([[$page-1,'previous'],[$page+$blocks,'next']] as [$target,$key]){if($target<1||$target>$pages)continue;$qs=http_build_query(['project_id'=>$project,'lang'=>$lang,'report_url'=>$urlFilter,'report_status'=>$status,'report_from'=>$from,'report_to'=>$to,'report_sort'=>$sort,'report_page'=>$target]+$serviceQuery);$html.='<a href="/aivisiory/dashboard?'.$e($qs).'#recent-reports">'.$e($d[$key]).'</a> ';}if($page+$blocks<=$pages&&$blocks<5){

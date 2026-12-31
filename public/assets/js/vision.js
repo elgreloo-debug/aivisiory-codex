@@ -1028,9 +1028,9 @@ if(wordmark&&!q('.v-logo',wordmark))wordmark.prepend(node('span','v-logo'));
 const summary=q('.client-dashboard .summary');
 if(summary){
   const rows=all('#recent-reports tbody tr').filter(r=>r.cells.length>=6).map(r=>({
-    url:r.cells[0].textContent,date:r.cells[1].textContent,issues:Number(r.cells[2].textContent),passed:Number(r.cells[3].textContent),href:q('a',r)?.href
+    id:(r.dataset.checkId||'').padStart(20,'0'),url:r.cells[0].textContent,date:r.cells[1].textContent,issues:Number(r.cells[2].textContent),passed:Number(r.cells[3].textContent)
   })).filter(r=>Number.isFinite(r.issues+r.passed));
-  const ordered=rows.slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const ordered=rows.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
   const passed=rows.reduce((n,r)=>n+r.passed,0), issues=rows.reduce((n,r)=>n+r.issues,0);
   const names=[t('Пройдено','Пройдено','Passed'),t('Проблемы','Проблеми','Issues')];
   const metric=node('section','metric');
@@ -1060,24 +1060,7 @@ if(summary){
     pair.append(trend([ordered.map(r=>r.passed),ordered.map(r=>r.issues)],names,ordered.map(r=>r.date)),
       distribution(t('Результаты проверок','Результати перевірок','Check results'),names,[passed,issues],[palette[2],palette[3]]));
     const scope=link(t('По текущей странице истории · Изменить фильтры →','За сторінкою історії · Змінити фільтри →','Current history page · Edit filters →'),'#recent-reports','v-scope');
-    const lists=node('div','v-pair v-equal');
-    const latest=node('section','v-card'),priority=node('section','v-card');
-    latest.append(node('h2','',t('Последние анализы','Останні аналізи','Latest analyses')));
-    priority.append(node('h2','',t('Страницы с проблемами','Сторінки з проблемами','Pages with issues')));
-    for(const [panel,data] of [[latest,ordered.slice().reverse()],[priority,Array.from(new Map(ordered.map(r=>[r.url,r])).values()).filter(r=>r.issues).sort((a,b)=>b.issues-a.issues)]]){
-      for(const r of data.slice(0,3)){
-        const row=link('',r.href||'#recent-reports','v-row');
-        row.append(icon(panel===latest?'doc':'search'),node('span','',r.url),node('small','',r.date.slice(0,10)),node('b',r.issues?'v-warn':'v-ok',names[1]+' · '+r.issues));
-        panel.append(row);
-      }
-      if(!data.length)panel.append(node('p','',t('Проблем не найдено','Проблем не виявлено','No issues found')));
-    }
-    lists.append(latest,priority);
-    for(const panel of [latest,priority]){
-      const title=q('h2',panel);
-      title.append(link(t('Смотреть все','Переглянути всі','View all')+' →','#recent-reports','v-more'));
-    }
-    summary.after(scope,pair,lists);
+    summary.after(scope,pair);
   }
 }
 // Short definitions stay next to the data, including in keyboard-only use.
@@ -1220,20 +1203,28 @@ function projectKpis(){
   };
   localTab();window.addEventListener('hashchange',localTab);
   guide.after(tabs);
-  const today=q('.v-today'), pair=q('.v-pair'), scope=q('.v-scope');
-  if(today&&pair&&scope){
-    tabs.after(scope,pair,today);
+  const today=q('.v-today'), pair=q('.v-pair:not(.v-equal)'), scope=q('.v-scope');
+  const lists=q('#project-highlights');
+  if(lists){
+    for(const a of all('.v-row',lists))a.prepend(icon(a.closest('section').matches(':first-child')?'doc':'search'));
+  }
+  if(today&&(lists||pair)){
+    const row=node('div','av-options-row');
+    tabs.after(row);
+    row.after(today);
+    if(pair)row.after(pair);
     const overview=q('#project-overview');
     if(overview)tabs.after(overview);
-    const lists=q('.v-equal');
     if(lists)today.after(lists);
     const options=menuOptions(t('Настроить обзор','Налаштувати огляд','Customize overview'));
     const inputs=node('div','av-choices');
     options.append(inputs);
-    choice(inputs,t('Графики','Графіки','Charts'),'graphs',v=>{pair.hidden=!v;});
-    choice(inputs,t('Списки страниц','Списки сторінок','Page lists'),'lists',v=>{if(lists)lists.hidden=!v;});
-    const row=node('div','av-options-row');
-    scope.before(row);
+    if(pair)choice(inputs,t('Графики','Графіки','Charts'),'graphs',v=>{pair.hidden=!v;});
+    if(lists)choice(inputs,t('Списки страниц','Списки сторінок','Page lists'),'lists',v=>{lists.hidden=!v;});
+    if(!scope){
+      row.append(link(t('Изменить фильтры истории →','Змінити фільтри історії →','Edit history filters →'),'#recent-reports','v-scope'),options);
+      return;
+    }
     const selector=node('select','av-history-select');
     const caption=t('Страницы в выборке','Сторінки у вибірці','Pages in selection');
     selector.setAttribute('aria-label',caption);

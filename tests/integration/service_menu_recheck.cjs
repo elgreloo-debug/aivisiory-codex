@@ -25,7 +25,7 @@ async function check(engine) {
         const body = execFileSync('php',['-r',render,lang],{encoding:'utf8'});
         await page.setContent(`<!doctype html><html lang="${lang}"><main>${body}</main></html>`);
         await page.addStyleTag({path:'public/assets/css/project-audit.css'});
-        await page.locator('#seo-menu summary').click();
+        await page.locator('#seo-menu > details > summary').click();
         const links = page.locator('#seo-menu a');
         const before = await links.evaluateAll(items => items.map(a=>a.getAttribute('href')));
         assert.equal(new Set(before).size,88);

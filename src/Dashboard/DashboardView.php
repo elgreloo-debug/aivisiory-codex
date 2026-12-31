@@ -283,6 +283,7 @@ final class DashboardView {
    $html.='</div>'.DashboardLocalization::translate($forms,$locale);
   } else {
   $html.='<div class="cr-lead"><div class="intro"><p class="eyebrow">'.$dashboardLabel.'</p><h1>'.$e($title).'</h1><p>'.$e($desc).'</p></div>'.$quick.'</div>'.($firstId&&isset($scope['overview'])?ProjectOverview::render($scope,$selected,$locale):'').$today.self::traffic($scope['traffic_alerts']??[],$selectedId,$locale,isset($scope['sources'])).'<div class="summary" data-observations="'.$e(json_encode($scope['snapshot']??[],JSON_THROW_ON_ERROR)).'"><section class="metric"><span>'.$e($d['projects_count']).'</span><strong>'.(int)($scope['total']??count($validProjects)).'</strong><small>'.$totalLabel.'</small></section><section class="metric"><span>'.$e($d['analyses']).'</span><strong>'.$analyses.'</strong><small>'.$name.'</small></section><section class="metric"><span>'.$urlLabel.'</span><strong>'.$urls.'</strong><small>'.$name.'</small></section></div>'.'<p class="project-grade">HTML · '.CheckScore::badge($selected,$locale,true).'</p>'.$workspaceNav;
+  if($firstId&&isset($scope['overview']))$html.=ProjectOverview::highlights($scope['overview'],$firstId,$locale);
   $html.=self::services($scope['services']??[],$selectedId,$locale,$scope['history']??[],$seo);
   $html.=RecentReports::render($recentReports,$selectedId,$locale,$reportUrl,$reportStatus,$reportTotal,$reportPage,$reportPages,$reportFrom,$reportTo,$reportSort,$serviceQuery,$scope['report_blocks']??1);
 

@@ -11,7 +11,7 @@ final class ProjectOverview
     /** Called only for the accessible project resolved by ProjectRepository. */
     public static function load(\PDO $db,int $tenant,int $user,int $project,mixed $queue,int $page):array
     {
-        $filters=['all'=>'1','pending'=>'c.id IS NULL','issues'=>'c.issues>0','clear'=>'c.issues=0 AND c.passed>0'];
+        $filters=['all'=>'1','pending'=>'c.id IS NULL','issues'=>'c.issues>0','clear'=>'c.issues=0 AND c.passed>0','unrated'=>'c.issues=0 AND c.passed=0'];
         if(!is_string($queue)||!isset($filters[$queue]))throw new \InvalidArgumentException('INVALID_FILTER');
         $from=' FROM project_urls pu '.CheckScore::LATEST.' WHERE pu.tenant_id=? AND pu.project_id=?';
         $q=$db->prepare('SELECT COUNT(*) AS total,COUNT(c.id) AS checked,
@@ -20,13 +20,32 @@ final class ProjectOverview
         $q->execute([$tenant,$project]);
         $stats=$q->fetch(\PDO::FETCH_ASSOC);
         $stats['all']=$stats['total'];
+        $stats['unrated']=$stats['checked']-$stats['clear']-$stats['issues'];
         $stats['pending']=$stats['total']-$stats['checked'];
         $pages=max(1,(int)ceil($stats[$queue]/4));
         $page=min($page,$pages);
-        $q=$db->prepare('SELECT pu.id,pu.url,c.id AS check_id,c.issues,c.checked_at,'.CheckScore::VALUE.' AS score'.$from.
+        $q=$db->prepare('SELECT pu.id,pu.url,c.id AS check_id,c.issues,c.passed,c.checked_at,'.CheckScore::VALUE.' AS score'.$from.
             ' AND '.$filters[$queue].' ORDER BY c.issues DESC,c.checked_at DESC,c.id DESC,pu.id DESC LIMIT 4 OFFSET '.(($page-1)*4));
         $q->execute([$tenant,$project]);
         $rows=$q->fetchAll(\PDO::FETCH_ASSOC);
+        // One current snapshot per URL, independent of the queue and history filters.
+        // Fetch only scalar columns. Never copy report payloads into these lists.
+        $recent=$priority=[];
+        if($stats['checked']){
+            $select='SELECT pu.id,pu.url,c.id AS check_id,c.checked_at,c.issues,c.passed'.$from;
+            $q=$db->prepare($select.' AND c.id IS NOT NULL ORDER BY c.checked_at DESC,c.id DESC LIMIT 3');
+            $q->execute([$tenant,$project]);
+            $recent=$q->fetchAll(\PDO::FETCH_ASSOC);
+            if($stats['issues']){
+                if($page===1&&in_array($queue,['all','issues'],true)){
+                    foreach(array_slice($rows,0,3) as $row)if($row['issues'])$priority[]=$row;
+                }else{
+                    $q=$db->prepare($select.' AND c.issues>0 ORDER BY c.issues DESC,c.checked_at DESC,c.id DESC LIMIT 3');
+                    $q->execute([$tenant,$project]);
+                    $priority=$q->fetchAll(\PDO::FETCH_ASSOC);
+                }
+            }
+        }
         // Read only the four visible snapshot summaries, without sorting full reports.
         $ids=array_values(array_filter(array_column($rows,'check_id')));
         if($ids){
@@ -57,7 +76,59 @@ final class ProjectOverview
           WHERE p.tenant_id=? AND p.id=?");
         $q->execute([$tenant,$project]);
         $home=(int)$q->fetchColumn();
-        return compact('home','stats','rows','reports','page','pages','queue');
+        return compact('home','stats','rows','reports','page','pages','queue','recent','priority');
+    }
+
+    private static function reportUrl(int $project,array $row,string $lang):string
+    {
+        return '/aivisiory/seo-preview?'.http_build_query(['project_id'=>$project,'url_id'=>$row['id'],
+            'check_id'=>$row['check_id'],'lang'=>$lang]).'#result';
+    }
+
+    public static function highlights(array $data,int $project,string $lang):string
+    {
+        if(empty($data['recent']))return '';
+        $t=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk'=>$uk,default=>$en};
+        $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+        $base='/aivisiory/dashboard?'.http_build_query(['project_id'=>$project,'lang'=>$lang]);
+        $out='<div class="v-pair v-equal" id="project-highlights">';
+        foreach(['recent','priority'] as $kind){
+            $priority=$kind==='priority';
+            $title=$priority?$t('Страницы с проблемами','Сторінки з проблемами','Pages with issues'):
+                $t('Последние анализы','Останні аналізи','Latest analyses');
+            $all=$base.($priority?'&queue=issues#project-overview':'#recent-reports');
+            $out.='<section class="v-card"><h2>'.$title.'<a class="v-more" href="'.$e($all).'">'.
+                $t('Смотреть все','Переглянути всі','View all').' →</a></h2>';
+            $description=$priority?
+                $t('Сначала страницы с наибольшим числом ошибок HTML.','Спочатку сторінки з найбільшою кількістю помилок HTML.','Pages with the most HTML issues appear first.'):
+                $t('Последняя проверка каждого адреса по дате.','Остання перевірка кожної адреси за датою.','The latest check for each URL, newest first.');
+            $hint=$priority?
+                $t('Откройте отчёт, исправьте замечания и повторите проверку. После успешной проверки страница исчезнет из этого списка.',
+                   'Відкрийте звіт, виправте помилки й повторіть перевірку. Після успішної перевірки сторінка зникне з цього списку.',
+                   'Open the report, fix the issues and check the page again. Pages leave this list after a successful recheck.'):
+                $t('Здесь собраны результаты по всему проекту. Фильтры истории меняют графики и таблицу ниже, но не этот список.',
+                   'Тут зібрано результати всього проєкту. Фільтри історії змінюють графіки й таблицю, але не цей список.',
+                   'These results cover the entire project. History filters affect the charts and table while this list stays current.');
+            $out.='<p class="av-help-subtitle">'.$description.'</p><details class="av-help-note" data-topic="'.
+                ($priority?'monitor':'audit').'"><summary>'.$t('Что это и для чего','Що це і для чого','What it is and why it matters').
+                '</summary><p>'.$hint.'</p></details>';
+            foreach($data[$kind] as $row){
+                $href=self::reportUrl($project,$row,$lang);
+                $issues=(int)$row['issues'];
+                $known=$issues>0||$row['passed']>0;
+                $badge=$known?$t('Ошибки','Помилки','Issues').' · '.$issues:$t('Нет оценки','Немає оцінки','Not scored');
+                $out.='<a class="v-row" href="'.$e($href).'"><span>'.$e($row['url']).'<time datetime="'.
+                    $e(str_replace(' ','T',$row['checked_at'])).'Z">'.$e($row['checked_at']).' UTC</time></span><b class="'.
+                    ($issues?'v-warn':($known?'v-ok':'av-unrated')).'">'.$badge.'</b></a>';
+            }
+            if(!$data[$kind]&&empty($data['stats']['clear'])){
+                $out.='<p>'.$t('Нет проверок с оценкой.','Немає перевірок з оцінкою.','No scored checks yet.').'</p>';
+            }elseif(!$data[$kind]){
+                $out.='<p>'.$t('В последних проверках страниц ошибок не найдено.','В останніх перевірках сторінок помилок не знайдено.','No issues found in the latest page checks.').'</p>';
+            }
+            $out.='</section>';
+        }
+        return $out.'</div>';
     }
 
     public static function render(array $scope,array $project,string $lang):string
@@ -73,13 +144,17 @@ final class ProjectOverview
         $out='<div id="project-overview"><section class="av-pages"><div class="av-pages-head"><h2>'.
             $t('Страницы сайта','Сторінки сайту','Site pages').'</h2><a href="'.$work.'#page-intake">＋ '.
             $t('Добавить страницы','Додати сторінки','Add pages').'</a></div><div class="av-filters">';
-        foreach(['all'=>$t('Все','Усі','All'),'issues'=>$t('С ошибками','З помилками','With issues'),
-            'pending'=>$t('Без проверки','Без перевірки','Unchecked'),'clear'=>$t('Без ошибок','Без помилок','Clear')] as $key=>$label){
+        $labels=['all'=>$t('Все','Усі','All'),'issues'=>$t('С ошибками','З помилками','With issues'),
+            'pending'=>$t('Без проверки','Без перевірки','Unchecked'),'clear'=>$t('Без ошибок','Без помилок','Clear')];
+        if(!empty($stats['unrated'])||$data['queue']==='unrated')$labels['unrated']=$t('Нет оценки','Немає оцінки','Not scored');
+        foreach($labels as $key=>$label){
             $out.='<a href="'.$filter($key).'"'.($key===$data['queue']?' aria-current="true"':'').'>'.$label.' <b>'.(int)$stats[$key].'</b></a>';
         }
         $out.='</div>';
         if($stats['latest']){
-            $out.='<a class="av-latest" href="#recent-reports">'.$t('Последняя проверка','Остання перевірка','Latest check').' · '.$e($stats['latest']).' UTC</a> <span> · '.$t('Ошибок на проверенных страницах','Помилок на перевірених сторінках','Issues across pages').' '.(int)$stats['findings'].'</span>';
+            $latest=$data['recent'][0]??null;
+            $href=$latest?self::reportUrl((int)$project['id'],$latest,$lang):'#recent-reports';
+            $out.='<a class="av-latest" href="'.$e($href).'">'.$t('Последняя проверка','Остання перевірка','Latest check').' · '.$e($latest['checked_at']??$stats['latest']).' UTC</a> <span> · '.$t('Ошибок на проверенных страницах','Помилок на перевірених сторінках','Issues across pages').' '.(int)$stats['findings'].'</span>';
         }
         foreach($data['rows'] as $row){
             $id=(int)$row['id'];
@@ -88,9 +163,11 @@ final class ProjectOverview
             $href=$done?$action.'&amp;url_id='.$id.'&amp;check_id='.(int)$row['check_id']:$run;
             $status=!$done?$t('Ожидает анализа','Очікує аналізу','Awaiting analysis'):
                 ($row['issues']?$t('Ошибки','Помилки','Issues').' · '.(int)$row['issues']:$t('Нет ошибок','Без помилок','No issues'));
+            $unrated=$done&&!$row['issues']&&!$row['passed'];
+            if($unrated)$status=$t('Нет оценки','Немає оцінки','Not scored');
             $date=$done&&!empty($row['checked_at'])?
                 '<time datetime="'.$e(str_replace(' ','T',$row['checked_at'])).'Z">'.$e($row['checked_at']).' UTC</time>':'';
-            $out.='<div class="av-url"><a href="'.$href.'">'.$e($row['url']).$date.'</a><a class="'.(!$done?'av-pending':($row['issues']?'av-issues':'av-clear')).'" href="'.$href.'">'.$status.
+            $out.='<div class="av-url"><a href="'.$href.'">'.$e($row['url']).$date.'</a><a class="'.(!$done?'av-pending':($row['issues']?'av-issues':($unrated?'av-unrated':'av-clear'))).'" href="'.$href.'">'.$status.
                 ($row['score']===null?'':' · '.round((float)$row['score']).'/100').'</a><a href="'.$run.'">'.
                 ($done?$t('Повторить','Повторити','Recheck'):$t('Проверить','Перевірити','Analyze')).' →</a>';
             if(isset($row['coverage'])){

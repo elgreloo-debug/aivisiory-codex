@@ -40,6 +40,34 @@ try {
     if(array_column($overview['rows'],'checked_at')!==['2025-12-31 11:05:00','2025-12-31 09:10:00'])
         throw new LogicException('Latest snapshots not ordered');
     echo "PASS project ranking, latest checks, membership and pagination\n";
+    require_once __DIR__.'/../../src/Dashboard/RecentReports.php';
+    $ids=[];
+    foreach([4,7,3,12,1,0] as $rank=>$count){
+        $url='https://date-0.example/report-'.$rank;
+        $urls->execute([$t,$active,$url,hash('sha256',$url,true)]);
+        $uid=(int)$db->lastInsertId();
+        // A previous, more severe report must not be shown after a recheck in the same second.
+        foreach([50,$count] as $n){
+            $check->execute([$t,$active,$uid,$u,'2025-12-31 12:00:00',$n,0,'{}']);
+            $ids[$rank]=(int)$db->lastInsertId();
+        }
+    }
+    foreach([['all',1],['all',2],['pending',1],['clear',1],['issues',1],['issues',2],['unrated',1]] as [$queue,$page]){
+        $data=ProjectOverview::load($db,$t,$u,$active,$queue,$page);
+        if(array_column($data['recent'],'check_id')!==[$ids[5],$ids[4],$ids[3]]||
+            array_column($data['priority'],'check_id')!==[$ids[3],$ids[1],$ids[0]]||
+            $data['stats']['unrated']!==1)throw new LogicException("Current project highlights $queue/$page");
+        foreach(['ru'=>'Нет оценки','uk'=>'Немає оцінки','en'=>'Not scored'] as $lang=>$label){
+            $html=ProjectOverview::highlights($data,$active,$lang);
+            if(!str_contains($html,$label)||substr_count($html,'#result')!==6||
+                !str_contains($html,'queue=issues#project-overview')||
+                !str_contains($html,'check_id='.$ids[5].'&amp;lang='.$lang.'#result'))
+                throw new LogicException("Highlight links $lang");
+        }
+    }
+    $passed=\AIVisiory\Dashboard\RecentReports::pageForProject($db,$t,$u,$active,1,20,'','passed');
+    if($passed['total']!==2)throw new LogicException('Empty check must not count as passed');
+    echo "PASS project-wide current highlights, tie order, rechecks, filters and unrated rows\n";
 } finally {
     $f->cleanup();
 }

@@ -54,7 +54,7 @@ with sync_playwright() as pw:
         return menu.locator('a[data-service]').evaluate_all(
             "(links,id)=>links.length===39 && links.every(a=>new URL(a.href).searchParams.get('url_id')===id)",expected)
     assert links_keep(env['URLID'])
-    p.locator('#page-factor-index summary').click()
+    p.locator('#page-factor-index > summary').click()
     p.wait_for_selector('#factor-open:visible')
     assert p.locator('#factor-index-rows a').count()==349
     factor=p.locator('#factor-lookup')
