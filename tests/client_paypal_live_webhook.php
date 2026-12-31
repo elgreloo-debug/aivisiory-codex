@@ -2,9 +2,10 @@
 declare(strict_types=1);
 use AIVisiory\Finance\{PayPalLiveWebhook,PayPalOfflineContract,WalletTopUpRepository as Wallet,WalletIntegrityAudit,SandboxCheckout};
 use AIVisiory\Infrastructure\Db;
+use AIVisiory\Finance\{WalletReadRepository,WalletPage};
 
 if(PHP_SAPI!=='cli'||getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES')exit(77);
-foreach(['Db','Finance/PayPalLiveWebhook','Finance/WalletIntegrityAudit','Finance/SandboxCheckout'] as $file)
+foreach(['Db','Finance/PayPalLiveWebhook','Finance/WalletIntegrityAudit','Finance/SandboxCheckout','Finance/WalletReadRepository','Finance/WalletPage'] as $file)
     require_once __DIR__.'/../src/'.$file.'.php';
 $db=Db::connect();
 if(!PayPalLiveWebhook::isolated($db))exit(77);
@@ -49,6 +50,10 @@ $live=new PayPalLiveWebhook($db,$transport);
 $headers=array_fill_keys(['paypal-auth-algo','paypal-cert-url','paypal-transmission-id','paypal-transmission-sig','paypal-transmission-time'],'mock');
 $body=fn($type,$num,$target=null)=>json_encode(['id'=>$prefix.$num,'event_type'=>'PAYMENT.CAPTURE.'.$type,
     'resource'=>['id'=>$capture,'status'=>$type,'supplementary_data'=>['related_ids'=>['order_id'=>$target??$order]]]]);
+$history=function(string $label)use($db,$user):void{
+    $data=WalletReadRepository::read($db,$user);
+    expectLive(str_contains(WalletPage::render($data,'ru','test'),$label));
+};
 $done=$body('COMPLETED',1);
 rejectLive(fn()=>$live->notify([],$done),'PAYPAL_MISSING_SIGNATURE');
 rejectLive(fn()=>$live->notify($headers,$done),'PAYPAL_EVENT_REJECTED');
@@ -65,7 +70,9 @@ $unit['amount']['value']='10.00';
 rejectLive(fn()=>$live->notify($headers,str_replace($capture,'OTHER_CAPTURE',$done)),'INVALID_CAPTURE');
 expectLive($live->notify($headers,$body('PENDING',3))==='PENDING');
 expectLive($live->notify($headers,$body('DECLINED',4))==='DECLINED'&&$balance()===0);
+$history('Платёж отклонён');
 expectLive($live->notify($headers,$done)==='COMPLETED'&&$balance()===1000);
+$history('Завершено');
 expectLive($live->notify($headers,$done)==='REPLAY'&&$balance()===1000);
 rejectLive(fn()=>$live->notify($headers,$body('PENDING',1)),'EVENT_CONFLICT');
 $unit['payments']['captures'][0]['status']='PARTIALLY_REFUNDED';
@@ -74,10 +81,12 @@ $refund=json_encode(['id'=>$prefix.'5','event_type'=>'PAYMENT.CAPTURE.REFUNDED',
     'resource'=>['id'=>'REFUND001','links'=>[['rel'=>'up','href'=>'https://api.paypal.com/v2/payments/captures/'.$capture]]]]);
 rejectLive(fn()=>$live->notify($headers,str_replace('api.paypal','api.sandbox.paypal',$refund)),'INVALID_REFERENCE');
 expectLive($live->notify($headers,$refund)==='REFUNDED'&&$balance()===695);
+$history('Частичный возврат $3.05');
 expectLive($live->notify($headers,$refund)==='REPLAY'&&$balance()===695);
 expectLive($live->notify($headers,$body('REVERSED',6))==='REVIEW'&&$balance()===695);
 $unit['payments']['captures'][0]['status']='REFUNDED';
 expectLive($live->notify($headers,$body('REVERSED',6))==='REVERSED'&&$balance()===0);
 expectLive($live->notify($headers,$body('COMPLETED',7))==='COMPLETED'&&$balance()===0);
+$history('Полный возврат $10.00');
 expectLive(WalletIntegrityAudit::inspect($db,$wallet)['ok']);
 echo "PASS PayPal Live webhook contract, isolated MySQL, simulated provider, five events, replay and ledger\n";

@@ -90,16 +90,19 @@ try{
   unset($_SESSION['paypal_paid']);
   if($mode==='cancel')$notice='cancel';
   $selected=$mode==='approve'?($_SESSION['paypal_order']??null):($_GET['token']??null);
+  if(!is_string($selected)||!preg_match('/^[A-Za-z0-9_-]{8,128}$/D',$selected))$selected=null;
   $pending=$db->prepare("SELECT t.provider_order_id,t.amount_cents FROM wallet_topups t
     JOIN wallet_accounts w ON w.id=t.wallet_id WHERE w.user_id=? AND t.state='PENDING'
     AND t.idempotency_key LIKE ? AND t.provider_order_id IS NOT NULL
     AND NOT EXISTS (SELECT 1 FROM payment_webhook_events e WHERE e.provider=CONCAT(?,t.id)
-      AND e.verification_state='DECLINED') ORDER BY t.id DESC LIMIT 20");
+      AND e.verification_state='DECLINED')
+    ORDER BY (t.provider_order_id=?) DESC,t.id DESC LIMIT 20");
   $provider=$live?'pp-live:':'pp-sb:';
-  $pending->execute([$identity['user_id'],$live?'live:%':'web:%',$provider]);
+  $pending->execute([$identity['user_id'],$live?'live:%':'web:%',$provider,$selected]);
   $events=$db->prepare("SELECT e.verification_state,t.provider_order_id FROM payment_webhook_events e
     JOIN wallet_topups t ON e.provider=CONCAT(?,t.id)
-    JOIN wallet_accounts w ON w.id=t.wallet_id WHERE w.user_id=? AND e.verification_state IN ('REVIEW','DECLINED','REFUNDED','REVERSED')
+    JOIN wallet_accounts w ON w.id=t.wallet_id WHERE w.user_id=? AND (t.state='PENDING' OR e.verification_state<>'DECLINED')
+    AND e.verification_state IN ('REVIEW','DECLINED','REFUNDED','REVERSED')
     ORDER BY e.id DESC LIMIT 5");
   $events->execute([$provider,$identity['user_id']]);
   $data[$live?'live':'sandbox']=['events'=>$events->fetchAll(PDO::FETCH_ASSOC),'pending'=>$pending->fetchAll(PDO::FETCH_ASSOC),'selected'=>$selected,'notice'=>$notice];

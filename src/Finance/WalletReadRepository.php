@@ -34,7 +34,23 @@ final class WalletReadRepository {
     }else{
     $q=$db->prepare('SELECT id,event_type,available_delta_cents,reserved_delta_cents,created_at FROM wallet_ledger WHERE wallet_id=?'.($before>0?' AND id<?':'').' ORDER BY id DESC LIMIT 21');$q->execute($before>0?[$w['id'],$before]:[$w['id']]);$rows=$q->fetchAll(\PDO::FETCH_ASSOC);
     }
-    $q=$db->prepare('SELECT id,amount_cents,state,created_at FROM wallet_topups WHERE wallet_id=? ORDER BY id DESC LIMIT 20');$q->execute([$w['id']]);$topups=$q->fetchAll(\PDO::FETCH_ASSOC);
+    // Only posted wallet returns change the amount displayed as refunded.
+    // A later successful capture supersedes a previously declined attempt.
+    $q=$db->prepare("SELECT t.id,t.amount_cents,t.state,t.created_at,
+        COALESCE(r.returned_cents,0) AS returned_cents,
+        (t.state='PENDING' AND EXISTS (
+          SELECT 1 FROM payment_webhook_events e
+          WHERE e.provider=CONCAT(IF(t.idempotency_key LIKE 'live:%','pp-live:','pp-sb:'),t.id)
+            AND e.verification_state='DECLINED'
+        )) AS declined
+      FROM wallet_topups t LEFT JOIN (
+        SELECT CAST(external_reference AS BINARY) AS capture_id,-SUM(available_delta_cents) AS returned_cents
+        FROM wallet_ledger WHERE wallet_id=? AND event_type='TOPUP_RETURN'
+        GROUP BY CAST(external_reference AS BINARY)
+      ) r ON r.capture_id=t.provider_capture_id
+      WHERE t.wallet_id=? ORDER BY t.id DESC LIMIT 20");
+    $q->execute([$w['id'],$w['id']]);
+    $topups=$q->fetchAll(\PDO::FETCH_ASSOC);
    }
    $more=!$grid&&count($rows)>20;if($more)array_pop($rows);
    $budget=$w?['limit'=>$w['monthly_limit_cents']===null?null:(int)$w['monthly_limit_cents'],'version'=>$w['version'],

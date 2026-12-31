@@ -4,6 +4,8 @@ if(PHP_SAPI!=='cli'||getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_DISPOSA
 require_once __DIR__.'/support/LargeDatasetFixture.php';
 require_once __DIR__.'/../src/Security.php';
 use AIVisiory\Security\Security;
+require_once __DIR__.'/../src/Finance/WalletTopUpRepository.php';
+use AIVisiory\Finance\WalletTopUpRepository as TopUp;
 $fixture=new LargeDatasetFixture();
 $dir=sys_get_temp_dir().'/sandbox-http-'.bin2hex(random_bytes(8));
 mkdir($dir,0700);
@@ -41,6 +43,23 @@ try{
         if(!str_contains($html,'paypal_start')||str_contains($html,'UNKNOWN_ORDER')||str_contains($html,'fixture-only'))
             throw new RuntimeException('Untrusted return or missing checkout form');
     }
+    // An approved order must remain reachable after twenty newer attempts.
+    $orders=[];
+    for($i=0;$i<23;$i++){
+        $user=$i===22?$fixture->other:$fixture->user;
+        $key=($i===21?'live:':'web:').bin2hex(random_bytes(16));
+        $intent=TopUp::create($fixture->db,$user,1000,$key);
+        $orders[$i]=strtoupper(bin2hex(random_bytes(10)));
+        TopUp::attachOrder($fixture->db,$user,$intent['id'],$orders[$i]);
+    }
+    $return='dashboard/wallet?paypal=return&token=';
+    $html=$request($return.$orders[0],200);
+    if(!str_contains($html,'→ $10.00 · '.$orders[0])||substr_count($html,'value="paypal_confirm"')!==20)
+        throw new RuntimeException('Selected pending order lost at pagination boundary');
+    foreach([$orders[21],$orders[22]] as $foreign){
+        if(str_contains($request($return.$foreign,200),$foreign))throw new RuntimeException('Wrong checkout scope');
+    }
+    $request($return.'bad&token[]=invalid',200);
     $request('dashboard/wallet',403,'action=paypal_confirm&order=FAKEORDER','application/x-www-form-urlencoded');
     $request('/api/paypal/live/webhook',405);
     $request('/api/paypal/live/webhook',404,'{}');
@@ -52,6 +71,10 @@ try{
     echo "PASS wallet Sandbox HTTP EN/RU/UA, untrusted return, CSRF, webhook verb/type/signature\n";
 }finally{
     if(is_resource($web)){proc_terminate($web);proc_close($web);}
+    foreach([$fixture->user,$fixture->other] as $user){
+        $fixture->db->prepare('DELETE t FROM wallet_topups t JOIN wallet_accounts w ON w.id=t.wallet_id WHERE w.user_id=?')->execute([$user]);
+        $fixture->db->prepare('DELETE FROM wallet_accounts WHERE user_id=?')->execute([$user]);
+    }
     $fixture->cleanup();
     foreach(glob($dir.'/*') as $file)unlink($file);
     rmdir($dir);
