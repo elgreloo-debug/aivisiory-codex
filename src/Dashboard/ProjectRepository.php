@@ -47,11 +47,14 @@ final class ProjectRepository {
     'score'=>['ru'=>'Оценка','uk'=>'Оцінка','en'=>'Score'][$lang],'urls'=>'URL ×','checks'=>['ru'=>'Анализы','uk'=>'Аналізи','en'=>'Checks'][$lang]],'project');
   $order=$grid->order(['added'=>'created_at','site'=>'hostname','score'=>'check_score','urls'=>'url_count','checks'=>'analysis_count'],'id DESC');
   if($grid->sort==='score')$order='check_score IS NULL,'.$order;
-  $base='SELECT p.id,p.hostname,p.created_at,
-   (SELECT COUNT(*) FROM seo_page_checks c WHERE c.tenant_id=p.tenant_id AND c.project_id=p.id) AS analysis_count,
-   stats.url_count,stats.rated,stats.check_score '. $joins.
-    ' JOIN LATERAL (SELECT COUNT(*) AS url_count,COUNT('.CheckScore::VALUE.') AS rated,AVG('.CheckScore::VALUE.') AS check_score
-     FROM project_urls pu '.CheckScore::LATEST.' WHERE pu.tenant_id=p.tenant_id AND pu.project_id=p.id) stats ON TRUE'.$conditions;
+  // For date/domain order, paginate authorized project IDs before reading URL history.
+  $deferStats=in_array($grid->sort,['added','site'],true);
+  $metrics='(SELECT COUNT(*) FROM seo_page_checks c WHERE c.tenant_id=p.tenant_id AND c.project_id=p.id) AS analysis_count,
+   stats.url_count,stats.rated,stats.check_score';
+  $statsJoin=' JOIN LATERAL (SELECT COUNT(*) AS url_count,COUNT('.CheckScore::VALUE.') AS rated,AVG('.CheckScore::VALUE.') AS check_score
+     FROM project_urls pu '.CheckScore::LATEST.' WHERE pu.tenant_id=p.tenant_id AND pu.project_id=p.id) stats ON TRUE';
+  $base='SELECT p.id,p.hostname,p.created_at'.($deferStats?',p.tenant_id':','.$metrics).
+    $joins.($deferStats?'':$statsJoin).$conditions;
   $ranked='WITH active_projects AS ('.$base.'), numbered AS
     (SELECT active_projects.*,ROW_NUMBER() OVER (ORDER BY '.$order.') AS rn FROM active_projects) ';
   if ($requested) {
@@ -66,7 +69,9 @@ final class ProjectRepository {
   $total=(int)$counts['total'];
   $pages=max(1,(int)ceil($total/20));
   $page=$requested?intdiv((int)$counts['pos']-1,20)+1:min($page,$pages);
-  $q=$db->prepare($ranked.'SELECT * FROM numbered ORDER BY rn LIMIT '.$grid->limit.' OFFSET '.(($page-1)*20));
+  $slice='SELECT * FROM numbered ORDER BY rn LIMIT '.$grid->limit.' OFFSET '.(($page-1)*20);
+  $q=$db->prepare($ranked.($deferStats?
+    'SELECT p.id,p.hostname,p.created_at,'.$metrics.',p.rn FROM ('.$slice.') p'.$statsJoin.' ORDER BY p.rn':$slice));
   $q->execute([$user,$tenant]);
   $rows=$q->fetchAll(\PDO::FETCH_ASSOC);
   $grid=new Grid(['project_page'=>$page]+$filters,$lang,20,$grid->labels(),'project');

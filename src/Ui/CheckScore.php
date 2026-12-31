@@ -10,8 +10,12 @@ final class CheckScore
         AND JSON_LENGTH(c.report_json,'$.checks')=c.passed+c.issues
         AND c.report_json->>'$.passed'=c.passed AND c.report_json->>'$.issues'=c.issues
         THEN 100.0*c.passed/NULLIF(c.passed+c.issues,0) END";
-    public const LATEST=' LEFT JOIN seo_page_checks c ON c.id=(SELECT s.id FROM seo_page_checks s
-        WHERE s.tenant_id=pu.tenant_id AND s.project_id=pu.project_id AND s.url_id=pu.id ORDER BY s.id DESC LIMIT 1) ';
+    // Resolve the indexed snapshot once per URL without materializing report JSON in the derived table.
+    public const LATEST=' LEFT JOIN LATERAL (
+        SELECT s.id FROM seo_page_checks s FORCE INDEX (idx_seo_history_scope)
+        WHERE s.tenant_id=pu.tenant_id AND s.project_id=pu.project_id AND s.url_id=pu.id
+        ORDER BY s.id DESC LIMIT 1
+    ) latest_check ON TRUE LEFT JOIN seo_page_checks c ON c.id=latest_check.id ';
 
     public static function badge(array $row,string $lang,bool $project=false):string
     {

@@ -24,7 +24,7 @@ final class ProjectOverview
         $pages=max(1,(int)ceil($stats[$queue]/4));
         $page=min($page,$pages);
         $q=$db->prepare('SELECT pu.id,pu.url,c.id AS check_id,c.issues,c.checked_at,'.CheckScore::VALUE.' AS score'.$from.
-            ' AND '.$filters[$queue].' ORDER BY c.issues DESC,pu.id DESC LIMIT 4 OFFSET '.(($page-1)*4));
+            ' AND '.$filters[$queue].' ORDER BY c.issues DESC,c.checked_at DESC,c.id DESC,pu.id DESC LIMIT 4 OFFSET '.(($page-1)*4));
         $q->execute([$tenant,$project]);
         $rows=$q->fetchAll(\PDO::FETCH_ASSOC);
         // Read only the four visible snapshot summaries, without sorting full reports.
@@ -88,7 +88,9 @@ final class ProjectOverview
             $href=$done?$action.'&amp;url_id='.$id.'&amp;check_id='.(int)$row['check_id']:$run;
             $status=!$done?$t('Ожидает анализа','Очікує аналізу','Awaiting analysis'):
                 ($row['issues']?$t('Ошибки','Помилки','Issues').' · '.(int)$row['issues']:$t('Нет ошибок','Без помилок','No issues'));
-            $out.='<div class="av-url"><a href="'.$href.'">'.$e($row['url']).'</a><a class="'.(!$done?'av-pending':($row['issues']?'av-issues':'av-clear')).'" href="'.$href.'">'.$status.
+            $date=$done&&!empty($row['checked_at'])?
+                '<time datetime="'.$e(str_replace(' ','T',$row['checked_at'])).'Z">'.$e($row['checked_at']).' UTC</time>':'';
+            $out.='<div class="av-url"><a href="'.$href.'">'.$e($row['url']).$date.'</a><a class="'.(!$done?'av-pending':($row['issues']?'av-issues':'av-clear')).'" href="'.$href.'">'.$status.
                 ($row['score']===null?'':' · '.round((float)$row['score']).'/100').'</a><a href="'.$run.'">'.
                 ($done?$t('Повторить','Повторити','Recheck'):$t('Проверить','Перевірити','Analyze')).' →</a>';
             if(isset($row['coverage'])){

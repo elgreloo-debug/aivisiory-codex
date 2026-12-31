@@ -32,6 +32,12 @@ def google_import(tab,ctx,project,page,locale,errors):
         parsed=json.loads(check.locator('#service-data').input_value())
         assert parsed['rows'][0]['url']=='https://large.example/page'
         assert parsed['rows'][0]['sessions' if source=='ga4' else 'clicks']==(101 if source=='ga4' else 10)
+        def inspect_busy(route):
+            trigger=check.locator('button[aria-busy="true"]')
+            assert trigger.count()==1 and trigger.is_disabled()
+            assert trigger.evaluate("n=>getComputedStyle(n,'::after').animationName")=='av-request-spin'
+            route.continue_()
+        check.route('**/api/local-reports',inspect_busy,times=1)
         with check.expect_response(lambda r:r.request.method=='POST' and r.url.endswith('/api/local-reports')) as reply:
             check.locator('#service-run').click()
         assert reply.value.status==201,(reply.value.status,check.locator('#service-message').inner_text())
@@ -40,6 +46,20 @@ def google_import(tab,ctx,project,page,locale,errors):
         metrics=saved['result']['metrics']
         assert metrics['sessions' if source=='ga4' else 'clicks']==(101 if source=='ga4' else 10)
         expect(check.locator('#service-permalink')).to_be_visible()
+        expect(check.locator('#service-run')).to_be_enabled()
+        if source=='ga4':
+            check.emulate_media(reduced_motion='reduce')
+            repeat=check.locator('#service-repeat')
+            expect(repeat).to_be_visible()
+            def reject_repeat(route):
+                assert repeat.get_attribute('aria-busy')=='true'
+                assert repeat.evaluate("n=>getComputedStyle(n,'::after').animationName")=='none'
+                route.abort()
+            check.route('**/api/local-reports',reject_repeat,times=1)
+            with check.expect_event('requestfailed',predicate=lambda r:r.url.endswith('/api/local-reports')):
+                repeat.click()
+            expect(repeat).to_be_enabled()
+            expect(repeat).to_have_attribute('aria-busy','false')
         assert check.goto(check.locator('#service-permalink').evaluate('(a)=>a.href')).status==200
         expect(check.locator('#service-content')).to_contain_text('2025-01-02')
         assert check.evaluate('document.documentElement.scrollWidth<=innerWidth+1')

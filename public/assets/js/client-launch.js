@@ -271,7 +271,7 @@
  }
  async function launch(resume,heading=null){
   if(busy||needsEdit||!Number(page.value)||!html.value.trim())return;
-  const rev=revision;
+  const rev=revision,trigger=resume&&!retry.hidden?retry:start;
   try{
    if(!resume){
     if(active?.rows.some(row=>row.state==='done'))previous=active.rows;
@@ -281,6 +281,7 @@
    if(!job||job.scope.html!==html.value||job.scope.url!==url.textContent||job.scope.url_id!==Number(page.value))return;
    const current=()=>revision===rev&&job===active;
    by('current-results')?.remove();
+   trigger.setAttribute('aria-busy','true');
    busy=true;paused=false;stop.disabled=false;refresh();output.replaceChildren();list.open=true;
    await job.run(send,paint,current,()=>paused);
    if(!current())return;
@@ -289,7 +290,7 @@
    if(!retry.hidden)note.textContent+=t(' · Check your session, limits and input before retrying.',' · Проверьте сеанс, лимиты и данные перед повтором.',' · Перевірте сеанс, ліміти й дані перед повтором.');
    if(job.rows.some(row=>row.saved))render(job);
   }catch{if(rev===revision)note.textContent=t('Check the URL and HTML size.','Проверьте адрес и размер HTML.','Перевірте адресу й розмір HTML.');}
-  finally{busy=false;refresh();}
+  finally{busy=false;trigger.setAttribute('aria-busy','false');refresh();}
  }
  // Local wallet rehearsal is opt-in. Never turn a free PARTIAL result into a live charge.
  function walletBatch(job){

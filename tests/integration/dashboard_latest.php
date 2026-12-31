@@ -1,0 +1,45 @@
+<?php
+declare(strict_types=1);
+use AIVisiory\Dashboard\{ProjectRepository,ProjectOverview};
+require_once __DIR__.'/../support/LargeDatasetFixture.php';
+require_once __DIR__.'/../../src/Dashboard/ProjectRepository.php';
+require_once __DIR__.'/../../src/Dashboard/ProjectOverview.php';
+$f=new LargeDatasetFixture();
+$db=$f->db;
+$t=$f->tenant;
+$u=$f->user;
+$db->beginTransaction();
+try {
+    $host=$db->prepare('INSERT INTO projects(tenant_id,hostname) VALUES(?,?)');
+    $member=$db->prepare('INSERT INTO project_memberships(tenant_id,project_id,user_id) VALUES(?,?,?)');
+    for($i=0;$i<23;$i++){
+        $host->execute([$t,"date-$i.example"]);
+        $id=(int)$db->lastInsertId();
+        $member->execute([$t,$id,$u]);
+        if($i===0)$active=$id;
+    }
+    $urls=$db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)');
+    $check=$db->prepare('INSERT INTO seo_page_checks(tenant_id,project_id,url_id,user_id,checked_at,http_status,issues,passed,report_json) VALUES(?,?,?,?,?,200,?,?,?)');
+    foreach(['alpha','beta'] as $name){
+        $url='https://date-0.example/'.$name;
+        $urls->execute([$t,$active,$url,hash('sha256',$url,true)]);
+        $uid=(int)$db->lastInsertId();
+        foreach(['08:00:00',($name==='alpha'?'11:05:00':'09:10:00')] as $n=>$clock){
+            $report=['source'=>'LIVE_HTML','url'=>$url,'passed'=>$n,'issues'=>1-$n,'checks'=>[['id'=>'A01']]];
+            $check->execute([$t,$active,$uid,$u,'2025-12-31 '.$clock,1-$n,$n,json_encode($report,JSON_THROW_ON_ERROR)]);
+        }
+    }
+    foreach(['added','site','score','urls','checks'] as $sort)foreach(['asc','desc'] as $direction){
+        $grid=ProjectRepository::dashboardPage($db,$t,$u,$active,1,['project_sort'=>$sort,'project_dir'=>$direction]);
+        $row=array_column($grid['rows'],null,'id')[$active]??[];
+        if($grid['total']!==25||$grid['pages']!==2||$row['analysis_count']!=4||$row['url_count']!=2||
+            $row['rated']!=2||$row['check_score']!=100)throw new LogicException("Project statistics $sort/$direction");
+    }
+    if(ProjectRepository::dashboardPage($db,$t,$f->other,$active,1)!==[])throw new LogicException('Membership scope');
+    $overview=ProjectOverview::load($db,$t,$u,$active,'all',1);
+    if(array_column($overview['rows'],'checked_at')!==['2025-12-31 11:05:00','2025-12-31 09:10:00'])
+        throw new LogicException('Latest snapshots not ordered');
+    echo "PASS project ranking, latest checks, membership and pagination\n";
+} finally {
+    $f->cleanup();
+}

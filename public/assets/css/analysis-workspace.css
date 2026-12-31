@@ -43,3 +43,55 @@ header .brand > span { color: #0078a9; }
 #google-sources [data-google-import] strong {color:var(--ink,inherit)}
 #google-sources [data-google-import] span {font-size:.875rem}
 #google-sources [data-google-import]:is(:hover,:focus-visible) span {text-decoration:underline}
+
+/* Keep the label and the original button dimensions throughout the request. */
+body button[aria-busy="true"] {
+ position:relative;
+ cursor:progress;
+ isolation:isolate;
+ opacity:1;
+}
+button[aria-busy="true"]::before,
+button[aria-busy="true"]::after {
+ content:"";
+ position:absolute;
+ pointer-events:none;
+}
+button[aria-busy="true"]::before {
+ z-index:1;
+ inset:0;
+ border-radius:inherit;
+ background:#5946ce;
+}
+button[aria-busy="true"]::after {
+ z-index:2;
+ inset:0;
+ margin:auto;
+ width:1.1rem;
+ height:1.1rem;
+ box-sizing:border-box;
+ border:2px solid #ffffff65;
+ border-top-color:white;
+ border-right-color:white;
+ border-radius:50%;
+ animation:av-request-spin .75s linear infinite;
+}
+@keyframes av-request-spin {to {transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce) {
+ button[aria-busy="true"]::before {display:none}
+ button[aria-busy="true"]::after {
+  animation:none;
+  width:70%;
+  height:2px;
+  inset:auto 0 3px;
+  border:0;
+  background:currentColor;
+ }
+}
+
+#google-sources [data-google-import] svg, #service-repeat svg {
+ vertical-align:-.18em;
+ margin-inline-end:.45rem;
+ flex-shrink:0;
+}
+#google-sources [data-google-import] svg {color:#7966e5}

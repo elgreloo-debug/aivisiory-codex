@@ -1146,3 +1146,13 @@ body nav.client-rail #current-results a span{margin-left:auto;background:var(--r
 #factor-coverage-metrics a.metric{color:var(--ink);text-decoration:none}
 #factor-coverage-metrics a.metric span{color:var(--blue);text-decoration:underline;text-underline-offset:.2em}
 #factor-coverage-metrics a.metric:hover{border-color:var(--blue)}
+
+#project-overview .av-url time {
+ display:block;
+ font-size:.78rem;
+ font-weight:400;
+ font-variant-numeric:tabular-nums;
+ margin-top:.15rem;
+ opacity:.85;
+ white-space:normal;
+}

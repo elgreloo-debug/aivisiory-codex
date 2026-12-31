@@ -32,10 +32,17 @@ async function check(lang){
  const [start,retry]=root.all().filter(n=>n.tag==='button');
  assert(start.disabled);
  html.value='<h1>Tea</h1>';html.events.input();assert(!start.disabled);
+ const launching=start.onclick();
+ assert.equal(start['aria-busy'],'true');
  await start.onclick();
+ await launching;
+ assert.equal(start['aria-busy'],'false');
  assert.equal(calls.length,12);assert(!retry.hidden);
  assert(root.all().some(n=>n.id==='client-brief'));
- await retry.onclick();assert.equal(calls.length,13);
+ const resuming=retry.onclick();
+ assert.equal(retry['aria-busy'],'true');
+ await resuming;
+ assert.equal(retry['aria-busy'],'false');assert.equal(calls.length,13);
  assert.equal(calls[1].service,calls[12].service);
  assert.equal(calls[1].request_key,calls[12].request_key);
  assert(retry.hidden);assert.equal(root.all().find(n=>n.tag==='progress').value,100);
