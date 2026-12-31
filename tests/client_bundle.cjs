@@ -120,3 +120,20 @@ console.log('PASS verified cents only, incomplete or invalid tariff withheld');
   assert.throws(()=>read(build([{...row,...patch}])));
  console.log('PASS scoped backlink sample, empty response, redaction, duplicates and relations');
 }
+{
+ const {linkResponseBundle}=require('../public/assets/js/client-batch.js');
+ const row={url:'https://example.org/coffee',status:200,observed_at:'2025-05-12T09:15:00Z',headers:'private'};
+ const pack={url,project_id:scope.project,inputs:{history:{}}};
+ const add=(rows,o={},prior=pack)=>linkResponseBundle(JSON.stringify({page_url:url,link_responses:rows,...o}),JSON.stringify(prior),scope);
+ const next=add([row]);
+ assert(!next.includes('private'));
+ assert.deepEqual(JSON.parse(next).inputs.history,{});
+ assert.equal(plan(next,scope,catalog).rows.find(r=>r.service==='broken_links').data.html,scope.html);
+ assert.throws(()=>add([row],{page_url:url+'?other'}));
+ assert.throws(()=>add([row],{},JSON.parse(next)));
+ assert.throws(()=>add([row],{},{...pack,project_id:scope.project+1}));
+ for(const rows of [[],[row,row],Array(201).fill(row),[{...row,status:600}],[{...row,url:'https://user:pass@example.org/'}],
+  [{...row,observed_at:'2025-02-30T01:00:00Z'}],[{...row,observed_at:'2099-05-05T00:00:00Z'}]])assert.throws(()=>add(rows));
+ assert.equal(JSON.parse(add([{...row,status:999}])).inputs.broken_links.link_responses[0].status,999);
+ console.log('PASS per-page HTTP observations, redaction, repeated import, scope and invalid rows');
+}

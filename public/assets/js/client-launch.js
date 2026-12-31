@@ -97,6 +97,28 @@
    if(seq===fileRevision&&version===revision)linkStatus.textContent=t('Check exact URL, JSON and duplicates.','Проверьте точный URL, JSON и дубли.','Перевірте точну URL, JSON і дублікати.');
   }
  });
+ const responses=add(add(extra,'label',t('HTTP responses for links on this page (JSON)',
+  'HTTP-ответы для ссылок на странице (JSON)','HTTP-відповіді для посилань на сторінці (JSON)')),'input');
+ responses.type='file';responses.id='client-link-responses';responses.accept=lab.accept;
+ fileCaption(responses);
+ const responseStatus=status(extra);
+ responses.addEventListener('change',async()=>{
+  const file=responses.files?.[0],seq=++fileRevision,version=revision,prior=bundle.value;
+  responses.value='';responseStatus.textContent='';
+  if(!file||busy)return;
+  try{
+   if(file.size>1048576)throw Error();
+   const raw=await file.text();
+   if(seq!==fileRevision||version!==revision||prior!==bundle.value||busy)return;
+   const next=batch.linkResponseBundle(raw,prior,{url:url.textContent,project:Number(c.project)});
+   const count=JSON.parse(next).inputs.broken_links.link_responses.length;
+   bundle.value=next;bundle.dispatchEvent(new Event('input'));
+   responseStatus.textContent=t('HTTP responses to match with the HTML','HTTP-ответы для сверки с HTML','HTTP-відповіді для звірки з HTML')+' · '+count;
+  }catch{
+   if(seq===fileRevision&&version===revision)responseStatus.textContent=t('Check page URL, dates, duplicate links and the 200-row limit.',
+    'Проверьте URL страницы, даты, дубли ссылок и лимит в 200 строк.','Перевірте URL сторінки, дати, дублікати посилань і ліміт у 200 рядків.');
+  }
+ });
  const estimate=status(box),availability=panel(extra,t('Missing inputs','Каких данных не хватает','Яких даних бракує'));
  const gaps=add(availability,'ul');
  const actions=add(box,'div'),start=button(actions,title,()=>launch(false));
@@ -176,7 +198,7 @@
  }
  function reset(switched){
   if(!switched&&active?.rows.some(row=>row.state==='done'))previous=active.rows;
-  labStatus.textContent='';linkStatus.textContent='';
+  labStatus.textContent='';linkStatus.textContent='';responseStatus.textContent='';
   by('current-results')?.remove();
   revision++;active=null;output.replaceChildren();details.replaceChildren();note.textContent='';progress.value=0;retry.hidden=true;
   if(switched){previous=[];bundle.value='';needsEdit=Boolean(html.value)&&page.dataset?.restoredDraft!=='1';if(needsEdit)note.textContent=t('Page changed. Update the HTML.','Страница изменилась. Обновите HTML.','Сторінка змінилась. Оновіть HTML.');}else needsEdit=false;

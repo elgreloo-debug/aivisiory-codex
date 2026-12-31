@@ -156,6 +156,34 @@
   check(new TextEncoder().encode(output).length<=4194304);
   return output;
  }
+ // Import a compact per-page record. The server matches each destination against the supplied HTML.
+ function linkResponseBundle(raw,existing,scope){
+  const check=ok=>{if(!ok)throw Error('LINK_RESPONSES');};
+  const record=JSON.parse(raw);
+  check(scope.url&&Number.isSafeInteger(scope.project)&&scope.project>0&&record?.page_url===scope.url);
+  const rows=record.link_responses;
+  check(Array.isArray(rows)&&rows.length>0&&rows.length<=200);
+  const seen=new Set();
+  const responses=rows.map(row=>{
+   const {url,status,observed_at}=row;
+   check(typeof url==='string'&&url.length<=2048&&url.trim()===url);
+   const target=new URL(url);
+   check(['https:','http:'].includes(target.protocol)&&!target.username&&!target.password&&!url.includes('#'));
+   check(!seen.has(target.href));seen.add(target.href);
+   check(Number.isInteger(status)&&((status>=100&&status<=599)||status===999));
+   check(typeof observed_at==='string'&&/^20\d\d-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(observed_at)&&
+    Number.isFinite(Date.parse(observed_at))&&new Date(observed_at).toISOString()===observed_at.replace('Z','.000Z')&&
+    Date.parse(observed_at)<=Date.now()+300000);
+   return {url,status,observed_at};
+  });
+  const pack=existing.trim()?JSON.parse(existing):{project_id:scope.project,url:scope.url,inputs:{}};
+  check(pack?.project_id===scope.project&&pack.url===scope.url&&pack.inputs&&typeof pack.inputs==='object'&&
+   !Array.isArray(pack.inputs)&&!Object.hasOwn(pack.inputs,'broken_links'));
+  pack.inputs.broken_links={link_responses:responses};
+  const output=JSON.stringify(pack);
+  check(new TextEncoder().encode(output).length<=4194304);
+  return output;
+ }
  // Never retain Lighthouse screenshots, request logs, cookies or unrelated audits.
  function lighthouseBundle(raw,existing,scope,previewLab){
   const fail=()=>{throw Error('LIGHTHOUSE');};
@@ -352,6 +380,6 @@
    rows.map(row=>'<Row>'+row.map(v=>'<Cell><Data ss:Type="String">'+xml(v)+'</Data></Cell>').join('')+'</Row>').join('')+
    '</Table></Worksheet></Workbook>';
  }
- const api={modes,plan,backlinkBundle,lighthouseBundle,preview,matches,create,tasks,headingReading,nextReports,compare,exportTable};
+ const api={modes,plan,backlinkBundle,lighthouseBundle,preview,matches,create,tasks,linkResponseBundle,headingReading,nextReports,compare,exportTable};
  if(typeof module!=='undefined')module.exports=api;else root.AIVClientBatch=api;
 })(globalThis);

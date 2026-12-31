@@ -71,8 +71,10 @@ console.log('PASS page drafts isolated by ID and URL, previous report and copy a
  const a=js.indexOf(" byId('saved-analysis-form').addEventListener"),b=js.indexOf(" byId('copy-saved-plan').addEventListener",a);
  vm.runInNewContext(js.slice(a,b),ctx);
  const save=()=>submit({preventDefault(){}});
- const stale=save();ui['analysis-html'].value='new';await stale;
+ ui['analyze-save'].setAttribute=function(name,value){this[name]=value;};
+ const stale=save();assert.equal(ui['analyze-save']['aria-busy'],'true');ui['analysis-html'].value='new';await stale;
  assert.equal(sent,0);assert.equal(abandoned,1);
+ assert.equal(ui['analyze-save']['aria-busy'],'false');
  await save();assert.equal(sent,1);assert.equal(completed,0);assert.equal(rendered,0);
  replyId=field.value;await save();assert.equal(completed,1);assert.equal(rendered,1);
  assert.equal(ui['analyze-save'].disabled,false);
