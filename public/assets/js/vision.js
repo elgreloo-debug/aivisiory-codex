@@ -618,10 +618,14 @@ async function projectMenu(){
   let create=!!q('#create-site');
   if(!dashboard){
     try{
-      const response=await fetch(dash+'?project_menu=1',{cache:'no-store',redirect:'error'});
+      const response=await fetch(dash+'?project_menu=1&lang='+lang+extra,{cache:'no-store',redirect:'error'});
       if(!response.ok)throw Error();
       const data=await response.json();
       create=data.create;
+      const fragment=new DOMParser().parseFromString(data.menu,'text/html');
+      const container=node('div','av-account');
+      container.append(...fragment.body.children);
+      main.prepend(container);
       if(!picker){
         const group=node('div','av-global');
         picker=node('select');
@@ -725,7 +729,65 @@ function languageMenu(){
   });
   menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))menu.open=false;});
 }
-projectMenu().then(languageMenu);
+function accountHeader(){
+  const top=q('.client-dashboard header.top');
+  const controls=q('.av-account')||top;
+  if(!controls)return;
+  const menu=q('details.account-links',controls);
+  if(!menu)return;
+  const balance=q('.av-balance',controls);
+  balance.prepend(icon('wallet'));
+  if(top){
+    top.insertBefore(balance,q('.v-bell',top));
+    top.classList.add('av-mast');
+  }else{
+    const bell=link('',account('notifications'),'v-bell');
+    bell.setAttribute('aria-label',t('Уведомления','Сповіщення','Notifications'));
+    bell.append(icon('bell'));
+    menu.before(bell);
+    const language=q('.av-language');
+    if(language)controls.append(language);
+    const mast=node('div','av-mast');
+    const global=q('.av-global');
+    const audit=q('.project-tools');
+    if(bar){
+      const form=q('form',bar);
+      form.before(mast);
+      mast.append(form);
+    }else if(audit){
+      audit.before(mast);
+      mast.append(audit);
+    }else if(global){
+      global.before(mast);
+      mast.append(global);
+    }else main.prepend(mast);
+    mast.append(controls);
+    const toggle=q('button.v-toggle');
+    if(toggle)mast.prepend(toggle);
+  }
+  const summary=q('summary',menu);
+  const items=all('.av-pop nav a',menu);
+  const symbols=['people','wallet','settings','check','bell','help'];
+  for(const [i,key] of symbols.entries())items[i]?.prepend(icon(key));
+  const more=node('button','av-more-links',t('Ещё','Ще','More'));
+  more.type='button';
+  more.prepend(icon('folder'));
+  items[6]?.before(more);
+  function expand(show){
+    more.setAttribute('aria-expanded',String(show));
+    items.slice(6).forEach(a=>a.hidden=!show);
+  }
+  expand(false);
+  more.onclick=()=>expand(more.getAttribute('aria-expanded')!=='true');
+  menu.addEventListener('toggle',()=>{if(!menu.open)expand(false);});
+  const dismiss=()=>{menu.open=false;};
+  menu.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){dismiss();summary.focus();}
+  });
+  document.addEventListener('click',e=>{if(!menu.contains(e.target))dismiss();});
+  menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))dismiss();});
+}
+projectMenu().then(()=>{languageMenu();accountHeader();});
 // Present the same server totals visually. Only draw a ring for disjoint groups.
 // A report may be replaced without reloading the page. Match its own title, never
 // the current form selection, which may already point to a different service.

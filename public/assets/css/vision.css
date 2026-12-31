@@ -274,7 +274,7 @@ body main .v-tabs a:focus-visible{outline-offset:-2px}
  body main header.project-bar{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem}
  body main header.project-bar form{flex:1 1 23rem}
  body main header.project-bar nav{margin:0}
- body main header.project-bar details[open]{flex-basis:100%}
+ body main header.project-bar details[open]:not(.account-links){flex-basis:100%}
 }
 @media(max-width:650px){
  .v-follow,.v-related{grid-template-columns:1fr}
@@ -963,3 +963,127 @@ body main header.project-bar form:has(.av-language) details.av-language{align-se
 @media print{.av-language{display:none}}
 body main form.picker.av-global{flex-direction:row;gap:6px}
 body main form.picker.av-global select.form-control{max-width:none}
+
+/* Shared client header. Keep project controls and billing separate from report forms. */
+body .av-mast,body .av-account{display:flex;align-items:center;gap:12px;min-width:0;flex-wrap:wrap}
+body .av-mast{width:100%;margin:0 auto 16px;box-sizing:border-box}
+body .av-account{margin-inline-start:auto;flex:none;flex-wrap:nowrap}
+body .av-mast :is(.av-balance,.v-bell,details.account-links>summary){
+ display:inline-flex;align-items:center;gap:9px;min-height:44px;margin:0;padding:0;border:none;
+ font:600 14px/1.3 "Cabinet Inter",sans-serif;color:#252347;text-decoration:none;cursor:pointer;
+ background:transparent;box-sizing:border-box;list-style:none;white-space:nowrap
+}
+body .av-mast .av-balance{color:#565477;font-size:13px;margin-inline-start:auto}
+body .av-mast .av-balance strong{font-size:16px;color:#17172f;letter-spacing:-.025em}
+body .av-mast .av-balance svg{color:#603af2}
+body .av-mast .v-bell{width:40px;justify-content:center;margin:0;padding:0}
+body .av-mast :is(.av-balance,.v-bell) svg{width:21px;height:21px;flex:none}
+body .av-mast :is(.av-balance,.v-bell):hover{color:#5226de}
+body .av-mast details.account-links,body.client-dashboard header.top .account-links[open]{
+ position:relative;display:block;flex:0 0 auto;min-width:0;width:auto;margin:0;order:0;
+ padding:0;background:none;border:0;box-shadow:none;overflow:visible;z-index:19
+}
+body .av-mast details.account-links>summary::-webkit-details-marker{display:none}
+body .av-mast details.account-links>summary:before{display:none!important}
+.av-mast .av-initial{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:linear-gradient(130deg,#957eff,#643df2);font:650 18px "Cabinet Inter",sans-serif;color:white}
+.av-mast .av-name{max-width:clamp(9rem,14vw,17rem);overflow:hidden;text-overflow:ellipsis}
+.av-mast .av-name:after{content:"⌄";margin-left:9px;color:#58567b}
+body .av-mast .av-pop{
+ box-sizing:border-box;position:absolute;right:0;top:calc(100% + 6px);width:min(278px,calc(100vw - 96px));
+ max-height:65vh;overflow:auto;overscroll-behavior:contain;border:1px solid #dfe1f4;box-shadow:0 12px 34px #19164b24;
+ padding:8px;background:#fff;border-radius:14px;color:#181834;text-align:left;font:500 14px/1.4 "Cabinet Inter",sans-serif
+}
+body .av-mast .av-pop>strong{display:block;padding:9px 11px;overflow-wrap:anywhere}
+body .av-mast .av-pop nav,body .av-mast .av-pop form{
+ display:grid;grid-template-columns:1fr;gap:0;margin:0;padding:3px 0;border:none;
+ background:white;box-shadow:none;min-width:0;width:100%;border-radius:0;border-top:1px solid #e7e6f7
+}
+body .av-mast .av-pop nav a,body .av-mast .av-pop form button[type=submit]{
+ display:flex;align-items:center;justify-content:flex-start;min-height:40px;padding:6px 11px;color:#242442;
+ width:100%;max-width:none;margin:0;border:0;border-radius:8px;background:none;box-shadow:none;white-space:normal;
+ text-decoration:none;font:inherit;box-sizing:border-box
+}
+body .av-mast .av-pop form button[type=submit]{color:#ba253e}
+body .av-mast .av-pop :is(nav a,form button[type=submit]):hover{background:#f1eeff;color:#532edd}
+body .av-mast .av-pop nav a:nth-child(7){border-top:1px solid #eceaf8}
+body.client-dashboard .av-mast .av-balance{margin-left:auto}
+body.client-dashboard header.top.av-mast .v-bell{margin-left:0;padding:0}
+body.client-dashboard header.top.av-mast #projects{flex:1 1 20rem}
+body main .av-mast>.av-global,body main header.project-bar .av-mast>form,body main>header .av-mast>.project-tools{
+ flex:1 1 24rem;margin:0;min-width:0;max-width:37rem
+}
+body main header.project-bar .av-mast>form{grid-template-columns:minmax(0,1fr) auto}
+body main header.project-bar .av-mast{margin:0;flex-basis:100%}
+body main .av-mast>.av-global{max-width:33rem}
+body main>header .av-mast>.project-tools{padding:0;background:none;border:0;box-shadow:none}
+body main>header .av-mast>.project-tools>form{flex:1 1 100%}
+body main>header .av-mast>.project-tools>form>label{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+body.analysis-client main>header:has(.av-mast){display:flex;flex-flow:row wrap;align-items:center;gap:6px;margin:0 0 14px;padding:0 0 10px;background:transparent}
+body.analysis-client main>header:has(.av-mast)>.brand{display:none}
+body.analysis-client main>header:has(.av-mast)>nav{order:2;margin:0}
+body.analysis-client main>header .av-mast{margin:0}
+body .av-mast .v-toggle{margin:0;align-self:center}
+body main form.av-profile-form{display:grid;gap:18px;max-width:48rem;padding:clamp(16px,3vw,30px)}
+body main form.av-profile-form label{display:grid;gap:6px;font-weight:600}
+body main form.av-profile-form input,body main form.av-profile-form select{width:100%;min-height:44px;padding:8px 12px}
+body main form.av-profile-form button{justify-self:start;border-radius:9px;padding:11px 18px}
+body main form.av-profile-form h2{margin:0}
+@media(max-width:1250px){
+ .av-mast .av-balance span{display:none}
+ body .av-mast,body .av-account{gap:8px}
+}
+@media(max-width:1119px){
+ body .av-mast .av-name{display:none}
+ body .av-mast>.av-global,body main header.project-bar .av-mast>form,body main>header .av-mast>.project-tools{order:3}
+ body .av-mast .av-account{margin-left:auto}
+}
+@media(max-width:860px){
+ body.client-dashboard header.top.av-mast #projects,body main .av-mast>.av-global,body main header.project-bar .av-mast>form,body main>header .av-mast>.project-tools{flex-basis:100%;max-width:none;order:5}
+ body .av-mast .av-pop nav a{min-height:44px}
+ body .av-mast .av-initial{height:36px;width:36px}
+ body main .av-profile-form .row{row-gap:14px}
+}
+@media(max-width:540px){
+ body .av-mast,body .av-account,body.client-dashboard header.top.av-mast{gap:6px}
+ body .av-mast .av-balance{gap:5px}
+ body .av-mast .av-balance strong{font-size:14px}
+ body .av-mast .v-bell{width:32px}
+ body .av-mast .v-toggle{width:40px;min-width:40px;min-height:42px;padding:0;font-size:0!important}
+ body .av-mast .v-toggle:before{content:"☰";font-size:18px}
+ body .av-mast .av-balance svg{width:17px}
+}
+@media(max-width:380px){
+ body .av-mast .av-account{gap:4px}
+ body .av-mast .av-balance svg{display:none}
+ body .av-mast .av-initial{width:32px;height:32px}
+}
+@media print{.av-account,.av-balance,.account-links{display:none!important}}
+body main>header .av-mast:has(.project-tools){align-items:flex-start}
+body .av-mast .project-tools:has(.av-add) #av-create:not([open]){display:none}
+body .av-mast .project-tools #project-switch-status:empty{display:none}
+body .av-mast .project-tools #project-switch-cancel[hidden]{display:none}
+body .av-mast .project-tools form:first-child .line{margin:0}
+body main header.project-bar:has(.av-mast){
+ background:transparent;padding:0 0 12px;border:0;border-bottom:1px solid #dfdef0;box-shadow:none;border-radius:0
+}
+body main header.project-bar .av-mast .av-switch label{font-size:0}
+body main header.project-bar .av-mast .av-switch label select{font-size:15px}
+body:has(.av-mast) > header:not(.av-mast):has(.brand){background:transparent;border:0;min-height:0;padding-block:4px}
+body .av-mast .av-balance strong{white-space:nowrap}
+@media(max-width:767.98px){
+ body main header.project-bar .av-mast .av-switch label select{font-size:16px}
+ body .av-account{max-width:100%;flex-wrap:wrap;justify-content:flex-end}
+ body .av-mast .av-pop{max-width:calc(100vw - 108px)}
+}
+body .av-mast .av-pop nav a[hidden]{display:none}
+body .av-mast .av-pop nav a,body .av-mast .av-pop nav button.av-more-links{gap:10px}
+body .av-mast .av-pop nav button.av-more-links{
+ display:flex;align-items:center;justify-content:flex-start;width:100%;padding:6px 11px;
+ background:transparent;border:none;box-shadow:none;text-align:left;font:inherit;color:#242442;min-height:44px;margin:0
+}
+body .av-mast .av-pop nav button.av-more-links:hover{background:#f1eeff}
+.av-more-links:after{content:"+";margin-left:auto;font-size:18px}
+.av-more-links[aria-expanded=true]:after{content:"−"}
+body .av-mast .av-pop nav svg{width:18px;height:18px;flex:none;color:#6944da}
+body .av-mast .av-pop form{position:sticky;bottom:0}
+body .av-mast details.account-links>summary{border-radius:22px}

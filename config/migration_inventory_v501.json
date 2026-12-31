@@ -67,7 +67,8 @@
     "070_php_mail.sql",
     "071_service_digest.sql",
     "072_completed_reviews.sql",
-    "073_client_pagespeed.sql"
+    "073_client_pagespeed.sql",
+    "074_profile_names.sql"
   ],
   "missing_versions_033_038": {
     "state": "ABSENT_NOT_FABRICATED",

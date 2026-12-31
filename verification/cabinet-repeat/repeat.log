@@ -1,0 +1,25 @@
+PASS session simulation, disabled by default, tenant change, insufficient funds, replay, hold/cancel/finish
+ru PASS signup verification login
+PASS saved profile and available balance ru
+PASS mobile demo funds, replay, cancellation, CSRF, real wallet unchanged
+PASS project
+POST 201
+PASS three independent reports, double clicks, original PDF ru
+PASS analysis save reopen PDF
+PASS private PDF
+en PASS signup verification login
+PASS saved profile and available balance en
+PASS mobile demo funds, replay, cancellation, CSRF, real wallet unchanged
+PASS project
+POST 201
+PASS three independent reports, double clicks, original PDF en
+PASS analysis save reopen PDF
+PASS private PDF
+ua PASS signup verification login
+PASS saved profile and available balance ua
+PASS mobile demo funds, replay, cancellation, CSRF, real wallet unchanged
+PASS project
+POST 201
+PASS three independent reports, double clicks, original PDF ua
+PASS analysis save reopen PDF
+PASS private PDF

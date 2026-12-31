@@ -109,6 +109,7 @@
   const index=$('page-factor-index');
   if(index && selected){
     const names=JSON.parse($('factor-index-data').textContent);
+    const guide=$('factor-input-guide'),routes=JSON.parse($('factor-input-data')?.textContent||'{}');
     const ids=Object.keys(names),lookup=$('factor-lookup'),state=$('factor-state');
     const note=$('factor-page-note'),open=$('factor-open'),list=$('factor-index-rows');
     const labels=Object.fromEntries([...state.options].map(o=>[o.value,o.textContent]));
@@ -130,6 +131,18 @@
           pill.dataset.result=results[id].status;pill.textContent=labels[pill.dataset.result];item.append(pill);
         }
         items.append(item);
+      }
+      if(guide){
+        const route=matches.length===1?routes[matches[0]]:null;
+        guide.hidden=!route;guide.replaceChildren();
+        if(route){
+          const link=document.createElement('a');
+          const params=new URLSearchParams({project_id:root.dataset.project,lang,focus_service:route.service});
+          if(route.page&&Number(selected.value)>0)params.set('url_id',selected.value);
+          link.href='/aivisiory/analysis-workspace?'+params+'#service-workbench';
+          link.textContent=route.title+' →';
+          guide.append(route.input+' · ',link);
+        }
       }
       list.replaceChildren(items);
       $('factor-matches').textContent=t('Показано','Показано','Showing')+' '+matches.length+' / '+ids.length;

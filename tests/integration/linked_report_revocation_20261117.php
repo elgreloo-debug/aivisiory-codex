@@ -10,7 +10,11 @@ require_once __DIR__.'/../../src/Services/OfflineJobResultStore.php';
 use AIVisiory\Finance\{ConfirmedJobReservation,QuoteConfirmation,OfflineJobStart,OfflineJobSettlement,WalletIntegrityAudit};
 use AIVisiory\ServiceWorkbench\{Store,JobBridge};
 use AIVisiory\Services\{MySqlOfflineJobRepository as Repo,OfflineJobResultStore as Results};
-$f=new LargeDatasetFixture();$db=$f->db;$p=$f->projects[0];$u=$f->user;$wallet=0;$n=0;
+require_once __DIR__.'/../../src/Finance/MockWorkflow.php';
+putenv('AIVISIORY_ENABLE_MOCK_WORKFLOW=YES');
+$f=new LargeDatasetFixture();
+\AIVisiory\Finance\MockWorkflow::guard($f->db);
+$db=$f->db;$p=$f->projects[0];$u=$f->user;$wallet=0;$n=0;
 function linkedCheck(bool $ok,string $name):void{global $n;if(!$ok)throw new RuntimeException($name);$n++;}
 function financialState(PDO $db,int $wallet):array{
  $out=[];foreach(['wallet_accounts','billable_operations','wallet_ledger'] as $table){$column=$table==='wallet_accounts'?'id':'wallet_id';$q=$db->prepare('SELECT * FROM '.$table.' WHERE '.$column.'=? ORDER BY id');$q->execute([$wallet]);$out[$table]=$q->fetchAll(PDO::FETCH_ASSOC);}return $out;
@@ -23,7 +27,7 @@ try{
  foreach(['project_memberships','tenant_memberships'] as $membership){
   $data=['history'=>[['date'=>'2026-01-01','value'=>100],['date'=>'2026-01-02','value'=>80]]];
   $save=Store::save($db,$f->tenant,$u,$p,'decline_detection',$data,bin2hex(random_bytes(16)));$job=JobBridge::prepare($db,$f->tenant,$u,$p,$save['report_id'],$data);$id=$job['job_id'];
-  $quote=['service_id'=>'decline_detection','currency'=>'USD','price_status'=>'ESTIMATE_VERIFIED_INPUTS','billing_model'=>'FIXED_PRICE','client_price_cents'=>125];$secret=random_bytes(32);$now=time();$token=QuoteConfirmation::issue($u,$p,$id,$quote,$now+600,$secret);
+  $quote=\AIVisiory\Finance\MockWorkflow::quote('decline_detection');$secret=random_bytes(32);$now=time();$token=QuoteConfirmation::issue($u,$p,$id,$quote,$now+600,$secret);
   ConfirmedJobReservation::execute($db,$u,$p,$id,$quote,$token,$now,$secret);$before=financialState($db,$wallet);
   $where=$membership==='project_memberships'?'tenant_id=? AND user_id=? AND project_id=?':'tenant_id=? AND user_id=?';$args=[$f->tenant,$u];if($membership==='project_memberships')$args[]=$p;
   $db->prepare('UPDATE '.$membership.' SET revoked_at=UTC_TIMESTAMP() WHERE '.$where)->execute($args);

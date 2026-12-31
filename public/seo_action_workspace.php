@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/../src/Dashboard/HistoryReturn.php';
+require_once __DIR__.'/../src/Seo/FactorGuide.php';
 use AIVisiory\Dashboard\HistoryReturn;
 require_once __DIR__.'/../src/Security.php';
 require_once __DIR__.'/../src/SessionGuard.php';
@@ -148,6 +149,7 @@ if(data.error==='STALE_REPORT')throw Error(vt.outdated);
 if(data.error==='ACTION_PLAN_NOT_AVAILABLE')throw Error(planMissing);
 if(!res.ok||data.status!=='OK')throw Error(t.api_error+(data.error||res.status));return data;}
 const factorLabels={ru:{heading:'Покрытие 349 SEO/GEO-факторов',description:'Измерения — не подтверждение полного SEO-соответствия. Отсутствие данных не означает, что ошибок нет.',measured:'Измерено',missing:'Нет измерений',review:'Требуют проверки',categories:'Категории',catalog:'Все 349 факторов: доказательства и рекомендации',search:'Поиск факторов',status:'Статус фактора',showing:'Показано',source:'Источник',evidence:'Доказательства',recommendation:'Рекомендация',limitation:'Ограничение',none:'Измените поиск или фильтр.'},uk:{heading:'Покриття 349 SEO/GEO-факторів',description:'Вимірювання не доводять повної SEO-відповідності. Відсутність даних не означає відсутність проблем.',measured:'Виміряно',missing:'Без вимірювань',review:'Потребують перевірки',categories:'Категорії',catalog:'Усі 349 факторів: докази та рекомендації',search:'Пошук факторів',status:'Статус фактора',showing:'Показано',source:'Джерело',evidence:'Докази',recommendation:'Рекомендація',limitation:'Обмеження',none:'Змініть пошук або фільтр.'},en:{heading:'Coverage of 349 SEO/GEO factors',description:'Measurements do not prove complete SEO compliance. Missing data does not mean a factor passed.',measured:'Measured',missing:'Not measured',review:'Needs review',categories:'Categories',catalog:'All 349 factors: evidence and recommendations',search:'Search factors',status:'Factor status',showing:'Showing',source:'Source',evidence:'Evidence',recommendation:'Recommendation',limitation:'Limitation',none:'Change the search or filter.'}}[<?=json_encode($lang)?>];
+const factorGuide=<?=json_encode(\AIVisiory\Seo\FactorGuide::routes($lang),JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE)?>;
 function renderFactorCoverage(data){const section=document.getElementById('factor-coverage'),coverage=data.factor_coverage;
  if(!coverage||coverage.total!==349){section.hidden=true;return;}
  section.hidden=false;document.getElementById('factor-coverage-heading').textContent=factorLabels.heading;
@@ -170,6 +172,16 @@ function renderFactorCoverage(data){const section=document.getElementById('facto
   for(const row of filtered){const card=el('details','','item');card.id='factor-'+row.factor_id;
    const statusText=[...status.options].find(opt=>opt.value===row.status)?.textContent||row.status;
    card.append(el('summary',String(row.factor_id)+' · '+String(row.name)+' — '+statusText));
+   const guide=factorGuide[row.factor_id];
+   if(row.status==='NOT_MEASURED'&&guide){
+    const params=new URLSearchParams({project_id:query.get('project_id'),lang,focus_service:guide.service});
+    if(guide.page&&query.get('url_id'))params.set('url_id',query.get('url_id'));
+    const tip=el('p',({ru:'Для расчёта нужны ',uk:'Для розрахунку потрібні ',en:'Required input · '})[lang]+guide.input);
+    if(guide.field)tip.append(' ',el('code',guide.field));
+    const link=el('a',guide.title+' →');
+    link.href='/aivisiory/analysis-workspace?'+params+'#service-workbench';
+    tip.append(' · ',link);card.append(tip);
+   }
    card.append(el('p',factorLabels.source+': '+String(row.source||'—'),'meta'));
    card.append(el('p',factorLabels.evidence+': '+(Object.keys(row.evidence||{}).length?JSON.stringify(row.evidence):'—')));
    card.append(el('p',factorLabels.recommendation+': '+String(row.recommendation||'—')));

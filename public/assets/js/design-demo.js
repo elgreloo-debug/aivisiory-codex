@@ -9,7 +9,7 @@ window.showCabinetDemo=({main,rail,icon,trend,ring,distribution,node,link,report
   const series=[[66,71,75,76,80,79,82,82,85,85,85],[63,66,70,71,75,74,75,77,80,81,82]];
   const esc=value=>node('span','',String(value)).innerHTML.replaceAll('"','&quot;');
   const reports=window.cabinetSamples;
-  const defaults={active:0,name:'Mahdi',balance:2740,payments:[],sites:['sever.coffee','roast.example','kofe-shop.example'].map(host=>({host}))};
+  const defaults={active:0,name:'Анна Соколова',balance:2740,payments:[],sites:['sever.coffee','roast.example','kofe-shop.example'].map(host=>({host}))};
   const storageKey='aivisiory.workspace.demo.v1';
   let state=defaults;
   try{state=JSON.parse(localStorage.getItem(storageKey))||defaults;}catch{}
@@ -37,7 +37,12 @@ window.showCabinetDemo=({main,rail,icon,trend,ring,distribution,node,link,report
   const issues=['Отсутствует Schema.org (Organization)','Низкая скорость загрузки (LCP: 3.8 сек)','Дублирующиеся мета-описания (3 страницы)','Недостаточно внутренних ссылок (4 страницы)'];
   const tasks=['Добавьте структурированные данные Schema.org (Organization, WebSite, SoftwareApplication)','Улучшите мета-описание с конкретным призывом к действию','Оптимизируйте изображения (WebP, alt-текст, размер)','Добавьте раздел FAQ с ключевыми вопросами','Усильте внутреннюю перелинковку со связанными инструментами'];
   const more=action('Смотреть все →','advice','more');
-  const avatar=letter=>`<div class="user">${action(symbol('bell')+'<span class="sr-only">Уведомления</span>','alerts')}${action('<span>'+letter+'</span>','profile')}</div>`;
+  const avatar=letter=>`<div class="av-mast">
+    ${action(symbol('wallet')+'<strong>'+money()+'</strong>','wallet','av-balance')}
+    ${action(symbol('bell'),'alerts','v-bell')}
+    <details class="account-links"><summary aria-label="Профиль"><span class="av-initial">${letter}</span><span class="av-name">${esc(state.name)}</span></summary>
+    <div class="av-pop"><strong>${esc(state.name)}</strong><nav>${action('Профиль','profile')}${action('Баланс и тариф','wallet')}${action('Настройки','settings')}${action('Помощь','help')}</nav></div>
+    </details></div>`;
   function chart(){
     const result=trend(series,['SEO-оценка','AI-видимость'],periods,60,100);
     result.querySelector('h2').textContent='Динамика оптимизации сайта';

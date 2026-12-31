@@ -27,6 +27,11 @@ try {
     // Optional populated gallery. This fixture is CLI-only on a disposable database.
     $gallery=getenv('AIV_GALLERY')==='1';
     if($gallery){
+        $f->db->prepare('INSERT INTO user_preferences(user_id,locale,first_name,last_name) VALUES(?,?,?,?)')
+            ->execute([$f->user,'ru','Анна','Соколова']);
+        if(getenv('AIV_SHOWCASE')!=='1'){
+            $f->db->prepare('INSERT INTO wallet_accounts(user_id,available_cents,reserved_cents) VALUES(?,2740,300)')->execute([$f->user]);
+        }
         $f->db->prepare("INSERT INTO support_tickets(tenant_id,user_id,subject,status) VALUES(?,?,?,'open')")
             ->execute([$f->tenant,$f->user,'Как сравнить позиции до и после изменения заголовка?']);
         $ticket=(int)$f->db->lastInsertId();
@@ -77,5 +82,9 @@ try {
     if(isset($showcase))$showcase->cleanup();
     foreach (['support_ticket_messages','support_tickets','user_notifications','local_page_reports','seo_page_checks','project_urls'] as $table)
         $f->db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$f->tenant]);
+    if($gallery??false){
+        $f->db->prepare('DELETE FROM user_preferences WHERE user_id=?')->execute([$f->user]);
+        if(getenv('AIV_SHOWCASE')!=='1')$f->db->prepare('DELETE FROM wallet_accounts WHERE user_id=?')->execute([$f->user]);
+    }
     $f->cleanup();
 }

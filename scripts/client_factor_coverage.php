@@ -38,6 +38,14 @@ foreach(['page_factor_controls'=>'page','import_factor_controls'=>'import','clie
   $matrix[$id][]=$label;
  }
 }
+require_once 'src/Seo/FactorGuide.php';
+foreach(['ru','uk','en'] as $lang){
+ $routes=\AIVisiory\Seo\FactorGuide::routes($lang);
+ if(count($routes)!==349||array_diff_key($matrix,$routes))throw new RuntimeException("Missing input route $lang");
+ foreach($routes as $id=>$route){
+  if(trim($route['title'])===''||trim($route['input'])==='')throw new RuntimeException("Missing guidance $id");
+ }
+}
 $covered=count(array_filter($matrix));
 if($covered!==count($matrix))throw new RuntimeException('Coverage regression');
 echo json_encode(['scope'=>'LOCAL_SYNTHETIC','commercial_acceptance'=>false,'covered'=>$covered,'total'=>count($matrix),

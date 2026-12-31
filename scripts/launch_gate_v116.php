@@ -29,6 +29,7 @@ if(in_array('--client-local',$argv,true)){
     };
     $cases=['migration_status'=>[PHP_BINARY,'scripts/migrate.php','--status'],
       'factor_controls'=>[PHP_BINARY,'scripts/client_factor_coverage.php'],
+      'workbench_history'=>[PHP_BINARY,'tests/integration/workbench_factor_history.php'],
       'factor_history'=>[PHP_BINARY,'tests/integration/factor_persistence_v513.php','--json'],
       'services'=>[PHP_BINARY,'tests/integration/service_acceptance_v515.php','--json','--visual'],
       'account'=>['python3','tests/integration/account_http_v269.py'],
@@ -77,6 +78,11 @@ if(in_array('--client-local',$argv,true)){
                 if(!str_contains($out,'PASS charged PDFs 12')||!str_contains($out,'PASS charged PDFs 35'))throw new RuntimeException();
                 $stats['demo_batch_sizes']=[12,35];
                 $stats['demo_pdf_downloads']=47;
+            }
+            if($name==='workbench_history'){
+                $reports=json_decode($out,true,128,JSON_THROW_ON_ERROR)['workbench'];
+                if(!isset($referenceIds)||count($reports)!==160||array_diff($referenceIds,array_keys($reports)))throw new RuntimeException();
+                $stats['workbench_factor_history']=count($reports);
             }
             if($name==='batch_release'&&!str_contains($out,'three releases'))throw new RuntimeException();
             if($name==='factor_controls'||$name==='factor_history'||$name==='services'||$name==='account'){

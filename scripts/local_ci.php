@@ -16,8 +16,8 @@ if ($batch) {
 $extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 $reportPages=preg_match('/^report-pages-(chromium|firefox|webkit|iphone)$/D',$profile,$reportParts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !$reportPages && !in_array($profile, ['client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php client-restore|client-journey|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !$reportPages && !in_array($profile, ['client-launch','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php client-launch|client-restore|client-journey|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -161,6 +161,21 @@ try {
         if (preg_match('/(?:Warning|Notice|Fatal error|Deprecated):/',file_get_contents($log)))
             throw new RuntimeException("PHP diagnostics in $log");
         echo "P0 offline checks: ".count($names)." suites; static/mock evidence only where applicable\n";
+    } elseif ($profile==='client-launch') {
+        putenv('LOCAL_MYSQL_TRANSPORT=loopback');
+        disposableMysql($dir,$server);
+        foreach (['DSN'=>'DSN','USER'=>'DB_USER','PASSWORD'=>'DB_PASSWORD'] as $alias=>$key)
+            putenv("AIV_TEST_MYSQL_$alias=".getenv("AIVISIORY_$key"));
+        putenv("AIVISIORY_AUDIT_DIR=$dir/account");
+        putenv('AIVISIORY_RATE_SECRET='.bin2hex(random_bytes(32)));
+        putenv('AIVISIORY_MAIL_ENCRYPTION_KEY='.bin2hex(random_bytes(32)));
+        if(getenv('CHROME_BIN'))putenv('CHROMIUM_PATH='.getenv('CHROME_BIN'));
+        mkdir("$dir/sessions",0700);
+        mkdir("$dir/ini",0700);
+        if (strpbrk($dir, "\r\n\"$;:")!==false)throw new RuntimeException('Unsafe session directory');
+        file_put_contents("$dir/ini/sessions.ini","session.save_path=\"$dir/sessions\"\n");
+        putenv('PHP_INI_SCAN_DIR='.(getenv('PHP_INI_SCAN_DIR') ?: '').":$dir/ini");
+        launchLocal([PHP_BINARY,'scripts/launch_gate_v116.php','--client-local'],$log);
     } elseif ($profile==='client-restore') {
         putenv('LOCAL_MYSQL_TRANSPORT=loopback');
         $schema='aivisiory_restore_'.bin2hex(random_bytes(6));

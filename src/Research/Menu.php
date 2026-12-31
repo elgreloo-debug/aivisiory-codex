@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace AIVisiory\Research;
 require_once __DIR__.'/Help.php';
+require_once __DIR__.'/../Seo/FactorGuide.php';
 
 final class Menu {
     /** UI priority only. No effect on service IDs, pricing or issue severity. */
@@ -126,6 +127,8 @@ final class Menu {
 </select></label>
 </div>
 <p id="factor-matches" role="status"></p>
+<p id="factor-input-guide" hidden></p>
+<script type="application/json" id="factor-input-data"><?=json_encode(\AIVisiory\Seo\FactorGuide::routes($lang),JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE)?></script>
 <ol id="factor-index-rows"></ol>
 <script type="application/json" id="factor-index-data"><?=json_encode(array_column($factors,'Factor','ID'),JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE)?></script>
 <noscript><ol><?php foreach($factors as $f):?><li><?=$e($f['ID'].' · '.$f['Factor'])?></li><?php endforeach?></ol></noscript>

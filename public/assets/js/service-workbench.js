@@ -438,7 +438,7 @@
   add(note,'p',detail.period.start+' → '+detail.period.end+' · '+series.first+' → '+series.last);
   add(note,'p',scope);
  }
- function reportNavigation(){
+ function reportNavigation(generation=null){
   const root=by('service-content'),heading=root?.querySelector('h3');
   if(!heading||!by('service-permalink')||root.querySelector('#service-jump'))return;
   heading.id='service-heading';
@@ -452,6 +452,29 @@
   jump.setAttribute('aria-controls','service-permalink service-pdf service-csv');
   jump.addEventListener('click',()=>by('service-permalink').focus());
   heading.after(jump);
+  // Keep uploaded data in the current form only. An archived result is not input.
+  const repeat=document.createElement('button');
+  repeat.id='service-repeat';repeat.type='button';
+  const labels={
+   ru:['Повторить анализ','Запустить новый анализ','Проверьте страницу и укажите актуальные данные. Результат сохранится отдельно.'],
+   uk:['Повторити аналіз','Запустити новий аналіз','Перевірте сторінку й укажіть актуальні дані. Результат збережеться окремо.'],
+   en:['Repeat analysis','Start a new analysis','Check the page and supply current data. The result will be saved separately.']
+  };
+  const copy=labels[c.lang==='ua'?'uk':c.lang]||labels.en;
+  const form=by('service-form'),select=by('service-select');
+  const currentService=select.value,currentPage=by('selected-url-id').value;
+  const sameInput=()=>generation!==null&&generation===selectionGeneration&&
+    currentService===select.value&&currentPage===by('selected-url-id').value;
+  repeat.textContent=generation===null?copy[1]:copy[0];
+  repeat.addEventListener('click',()=>{
+   if(busy||fileLoading)return;
+   if(!sameInput()){
+    for(let panel=select.closest('details');panel;panel=panel.parentElement?.closest('details'))panel.open=true;
+    show(copy[2]);select.focus();return;
+   }
+   form.requestSubmit(by('service-run'));
+  });
+  jump.after(repeat);
  }
  reportNavigation();
  const sourceName=key=>Object.hasOwn(c.service_sources||{},key)?c.service_sources[key]:key;
@@ -814,16 +837,16 @@ if(['google_gsc','google_ga4'].includes(data.provider)){normalizeProviderJson(se
  by('service-form').addEventListener('invalid',event=>{if(event.target===by('service-html')){event.preventDefault();fail('REQUIRED_HTML',event.target);}},true);
   by('service-form').addEventListener('submit',async event=>{event.preventDefault();if(busy||fileLoading)return;if(!by('service-data-file').checkValidity()){by('service-data-file').reportValidity();return;}let data;try{try{data=by('service-data').value.trim()?JSON.parse(by('service-data').value):{};}catch(_){throw Error('INVALID_JSON');}checkHistoryJson(by('service-select').value,by('service-data').value);if(!data||Array.isArray(data)||typeof data!=='object')throw Error('INVALID_REQUEST');data=storeFile(by('service-select').value,data,c.project);if(['google_gsc','google_ga4'].includes(data.provider)){
    normalizeProviderJson(by('service-select').value,data);
-  }else data=collectProfileData(data);preflightDeclineBranch(by('service-select').value,data);const profile=profileSchema(),allowed=new Set(Object.keys(profile.properties||{}));for(const branch of profile.branches||[])for(const key of Object.keys(branch.properties||{}))if(!allowed.has(key))delete data[key];collectServiceHtml(data,allowed);if(inputOrigin)data._input_origin=inputOrigin;collectPageOptions(data);preflightHistory(by('service-select').value,data);if(profileSchema().properties?.content_context)preflightDeclineImportDates(by('service-select').value,data);}catch(error){fail(error?.message||'INVALID_REQUEST',error.field);return;}const service=by('service-select').value;if(service==='search_intent'&&Number(branchSelections[by('service-select').value]||0)===0){data.query=by('service-query').value.trim();if(typeof data.html!=='string'||!data.html.trim()){fail('REQUIRED_HTML');by('service-html').focus();return;}}const body={csrf:c.csrf,project_id:c.project,report_kind:'service',service,data,lang:c.lang},selected=Number(by('selected-url-id').value);if(selected)body.url_id=selected;const fingerprint=JSON.stringify({...body,csrf:undefined});if(new Blob([JSON.stringify({...body,request_key:'0'.repeat(32)})]).size>1100000){fail('REQUEST_TOO_LARGE');return;}const pageUrl=by('selected-url').textContent,generation=selectionGeneration,isCurrent=()=>generation===selectionGeneration&&by('selected-url').textContent===pageUrl&&service===by('service-select').value&&selected===Number(by('selected-url-id').value);if(navigator.onLine===false){fail('OFFLINE');return;}const initiatedHere=event.currentTarget.contains(document.activeElement);let dispatched=false;busy=true;by('service-form').setAttribute('aria-busy','true');by('service-run').disabled=true;show(t.loading);
+  }else data=collectProfileData(data);preflightDeclineBranch(by('service-select').value,data);const profile=profileSchema(),allowed=new Set(Object.keys(profile.properties||{}));for(const branch of profile.branches||[])for(const key of Object.keys(branch.properties||{}))if(!allowed.has(key))delete data[key];collectServiceHtml(data,allowed);if(inputOrigin)data._input_origin=inputOrigin;collectPageOptions(data);preflightHistory(by('service-select').value,data);if(profileSchema().properties?.content_context)preflightDeclineImportDates(by('service-select').value,data);}catch(error){fail(error?.message||'INVALID_REQUEST',error.field);return;}const service=by('service-select').value;if(service==='search_intent'&&Number(branchSelections[by('service-select').value]||0)===0){data.query=by('service-query').value.trim();if(typeof data.html!=='string'||!data.html.trim()){fail('REQUIRED_HTML');by('service-html').focus();return;}}const body={csrf:c.csrf,project_id:c.project,report_kind:'service',service,data,lang:c.lang},selected=Number(by('selected-url-id').value);if(selected)body.url_id=selected;const fingerprint=JSON.stringify({...body,csrf:undefined});if(new Blob([JSON.stringify({...body,request_key:'0'.repeat(32)})]).size>1100000){fail('REQUEST_TOO_LARGE');return;}const pageUrl=by('selected-url').textContent,generation=selectionGeneration,isCurrent=()=>generation===selectionGeneration&&by('selected-url').textContent===pageUrl&&service===by('service-select').value&&selected===Number(by('selected-url-id').value);if(navigator.onLine===false){fail('OFFLINE');return;}const initiatedHere=event.currentTarget.contains(document.activeElement)||document.activeElement===by('service-repeat');let dispatched=false;busy=true;by('service-form').setAttribute('aria-busy','true');by('service-run').disabled=true;if(by('service-repeat'))by('service-repeat').disabled=true;show(t.loading);
   try{if(!retry)throw Error('PENDING_STATE_UNAVAILABLE');body.request_key=await retry.keyFor(fingerprint);if(!isCurrent()){retry.rejected(body.request_key,0);return;}dispatched=true;const response=await fetch(api,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!response.ok){throw Error(await globalThis.AIVPendingRequests.refusal(response,retry,body.request_key,'service-message'));}const saved=await response.json();if(!globalThis.AIVPendingRequests.confirmed(response.status,saved)
     ||!matchesService(saved.saved,service,c.project,selected,pageUrl))throw Error('SERVICE_UNAVAILABLE');
-   retry.complete(body.request_key);if(!isCurrent()){backgroundStatus.textContent=backgroundText[0];await history(1,false,true);return;}render(saved.saved);reportNavigation();document.dispatchEvent(new CustomEvent('workbench-saved',{detail:{report_id:saved.report_id,data,lang:c.lang}}));by('service-permalink').hidden=false;by('service-permalink').href=url(saved.report_id);by('service-pdf').hidden=false;by('service-pdf').href=api+'?'+new URLSearchParams({project_id:c.project,report_kind:'service',report_id:saved.report_id,format:'pdf',lang:c.lang});by('service-csv').hidden=false;by('service-csv').href=api+'?'+new URLSearchParams({project_id:c.project,report_kind:'service',report_id:saved.report_id,format:'csv'});window.history.replaceState(null,'',url(saved.report_id));show(t.saved);
+   retry.complete(body.request_key);if(!isCurrent()){backgroundStatus.textContent=backgroundText[0];await history(1,false,true);return;}render(saved.saved);reportNavigation(generation);document.dispatchEvent(new CustomEvent('workbench-saved',{detail:{report_id:saved.report_id,data,lang:c.lang}}));by('service-permalink').hidden=false;by('service-permalink').href=url(saved.report_id);by('service-pdf').hidden=false;by('service-pdf').href=api+'?'+new URLSearchParams({project_id:c.project,report_kind:'service',report_id:saved.report_id,format:'pdf',lang:c.lang});by('service-csv').hidden=false;by('service-csv').href=api+'?'+new URLSearchParams({project_id:c.project,report_kind:'service',report_id:saved.report_id,format:'csv'});window.history.replaceState(null,'',url(saved.report_id));show(t.saved);
   // The disabled submit button loses focus. Respect navigation during the request.
   if(initiatedHere&&[document.body,by('service-run')].includes(document.activeElement)){
    const heading=by('service-content').querySelector('h3');
    if(heading){heading.tabIndex=-1;heading.focus();}
   }
-  await history();}catch(error){if(!isCurrent()){if(dispatched){backgroundStatus.textContent=backgroundText[1];await history(1,false,true);}return;}fail((error instanceof TypeError||error?.message==='Failed to fetch')?'NETWORK':(error?.message||'SERVICE_UNAVAILABLE'));}finally{busy=false;by('service-form').setAttribute('aria-busy','false');by('service-run').disabled=fileLoading;}
+  await history();}catch(error){if(!isCurrent()){if(dispatched){backgroundStatus.textContent=backgroundText[1];await history(1,false,true);}return;}fail((error instanceof TypeError||error?.message==='Failed to fetch')?'NETWORK':(error?.message||'SERVICE_UNAVAILABLE'));}finally{busy=false;by('service-form').setAttribute('aria-busy','false');by('service-run').disabled=fileLoading;if(by('service-repeat'))by('service-repeat').disabled=false;}
  });
  historyForm.addEventListener('submit',event=>{
   event.preventDefault();submittedHistoryFilters=readHistoryFilters();historyFilterGeneration++;

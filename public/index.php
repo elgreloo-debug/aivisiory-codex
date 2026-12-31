@@ -2,6 +2,8 @@
 declare(strict_types=1);
 require_once __DIR__.'/../src/Security.php';require_once __DIR__.'/../src/SessionGuard.php';require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/Dashboard/ProjectRepository.php';require_once __DIR__.'/../src/Dashboard/DashboardView.php';require_once __DIR__.'/../src/Navigation/Breadcrumbs.php';require_once __DIR__.'/../src/Dashboard/RecentReports.php';
 use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Dashboard\RecentReports;use AIVisiory\Dashboard\ProjectRepository;use AIVisiory\Dashboard\DashboardView;
+require_once __DIR__.'/../src/Account/CabinetMenu.php';
+use AIVisiory\Account\CabinetMenu;
 Security::headers();header('Content-Type: text/html; charset=UTF-8');header('Cache-Control: no-store');session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
 if(($_SERVER['REQUEST_METHOD']??'')==='GET'&&isset($_SERVER['HTTP_X_DASHBOARD_TAB'])){
  $status=403;
@@ -31,8 +33,12 @@ try {
  if(($_SERVER['REQUEST_METHOD']??'')==='GET' && ($_GET['project_menu']??'')==='1'){
   require_once __DIR__.'/../src/Ui/ProjectBar.php';
   $items=\AIVisiory\Ui\ProjectBar::options($db,$identity['tenant_id'],$identity['user_id']);
+  $account=CabinetMenu::load($db,$identity['user_id']);
+  $selected=(int)($_GET['project_id']??0);
+  if(!in_array($selected,array_map('intval',array_column($items,'id')),true))$selected=0;
+  $menu=CabinetMenu::render($account,$locale,$role,Security::csrfToken(),$selected);
   header('Content-Type: application/json; charset=utf-8');
-  echo json_encode(['projects'=>$items,'create'=>in_array($role,['owner','admin','member'],true)],JSON_THROW_ON_ERROR);
+  echo json_encode(['projects'=>$items,'menu'=>$menu,'create'=>in_array($role,['owner','admin','member'],true)],JSON_THROW_ON_ERROR);
   exit;
  }
  if(($_SERVER['REQUEST_METHOD']??'')==='GET' && ($_GET['demo']??'')==='overview'){
@@ -56,6 +62,7 @@ try {
  if(!$scope)dashboardError(404,$locale,['en'=>'Project unavailable','ru'=>'Проект недоступен','uk'=>'Проєкт недоступний'][$locale]);
  $scope['explicit_project']=$integer('project_id',0);
  $active=$scope['active'];
+ $scope['account']=CabinetMenu::load($db,$identity['user_id']);
  $scope['all_options']=\AIVisiory\Ui\ProjectBar::options($db,$identity['tenant_id'],$identity['user_id']);
  foreach(['report_url','report_status','report_sort','report_from','report_to'] as $key){
   if(isset($input[$key])&&!is_string($input[$key]))throw new InvalidArgumentException('INVALID_FILTER');

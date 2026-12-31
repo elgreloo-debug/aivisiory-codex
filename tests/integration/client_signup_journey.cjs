@@ -103,6 +103,18 @@ const shot=async(name)=>{
  if(lang==='ru'&&dir)await p.screenshot({path:dir+'/'+name+'.png'});
 };
 await shot('dashboard-mobile');
+assert.equal(await p.locator('.av-balance strong').innerText(),'$0.00');
+await p.locator('.av-mast .account-links summary').click();
+await p.locator('.av-pop a[href$="#profile"]').click();
+await p.fill('[name=first_name]','Анна');
+await p.fill('[name=last_name]','Соколова');
+await submit(p,'.av-profile-form button');
+await p.locator('.av-mast .av-initial').waitFor();
+assert.equal(await p.locator('.av-mast .av-initial').textContent(),'А');
+assert.equal(await p.locator('.av-mast .av-name').textContent(),'Анна Соколова');
+await p.goto(dashboard);
+assert.equal(await p.locator('.av-mast .av-name').textContent(),'Анна Соколова');
+console.log('PASS saved profile and available balance',lang);
 await p.goto(app+'/dashboard/wallet?lang='+lang);
 await checkView();
 const balance=async()=>Promise.all(['free','held','spent'].map(k=>p.locator('#practice-'+k).innerText()));
@@ -128,12 +140,48 @@ await p.goto(dashboard);
 await p.fill('#hostname',person.host);await submit(p,'form.create-project button[type=submit]:not([name=connect_google])');
 const project=new URL(p.url()).searchParams.get('project_id');assert.ok(project);
 await workspace(p,project,lang);await checkView();assert.equal(await p.locator('#service-select option').count(),39);console.log("PASS project");
+const factorIndex=p.locator('#page-factor-index');
+await factorIndex.evaluate(n=>n.open=true);
+await p.locator('#factor-lookup').fill('K01');
+const route=p.locator('#factor-input-guide a');
+await route.waitFor({state:'attached'});
+const target=new URL(await route.evaluate(a=>a.href));
+assert.equal(target.searchParams.get('focus_service'),'gsc');
+assert.equal(target.searchParams.get('project_id'),project);
+await factorIndex.evaluate(n=>n.open=false);
 await upload(p); const result=await analyze(p); console.log("POST",result.status());assert.equal(result.status(),201);
 const body=await result.json(),id=String(body.report_id);
 assert.equal(body.charged_cents,0);
 assert.equal(body.saved.result.source,'USER_IMPORTED');
 assert.equal(body.saved.result.detail.alerts[0].current,80);
-await p.waitForSelector('#service-permalink:visible'); const pdf=await p.locator('#service-pdf').evaluate(n=>n.href);assert.equal(new URL(pdf).searchParams.get('report_id'),id);const original=await pdfText(customer,pdf,id);const link=await p.locator('#service-permalink').evaluate(n=>n.href); await p.goto(link,{waitUntil:'load'}); const reopened=await p.locator('#service-pdf').evaluate(n=>n.href); assert.equal(await pdfText(customer,reopened,id),original);assert.deepEqual(errors,[]);console.log("PASS analysis save reopen PDF");
+await p.waitForSelector('#service-permalink:visible');
+const firstLink=await p.locator('#service-permalink').evaluate(n=>n.href);
+const firstPdf=await p.locator('#service-pdf').evaluate(n=>n.href);
+const firstText=await pdfText(customer,firstPdf,id);
+const ids=new Set([id]);
+let posts=0;
+p.on('request',req=>{if(req.url()===api&&req.method()==='POST')posts++;});
+for(let i=0;i<2;i++){
+ await p.waitForFunction(()=>document.querySelector('#service-form').getAttribute('aria-busy')==='false');
+ const [response]=await Promise.all([
+  p.waitForResponse(r=>r.url()===api&&r.request().method()==='POST'),
+  p.locator('#service-repeat').evaluate(button=>{button.click();button.click();})
+ ]);
+ assert.equal(response.status(),201);
+ const again=await response.json();
+ assert.equal(again.charged_cents,0);
+ assert.equal(again.saved.result.detail.alerts[0].current,80);
+ ids.add(String(again.report_id));
+}
+await p.waitForFunction(()=>document.querySelector('#service-form').getAttribute('aria-busy')==='false');
+assert.equal(posts,2);assert.equal(ids.size,3);
+await p.goto(firstLink);
+await p.locator('#service-repeat').click();
+assert.equal(await p.evaluate(()=>document.activeElement.id),'service-select');
+assert.equal(posts,2);
+assert.equal(await pdfText(customer,firstPdf,id),firstText);
+console.log('PASS three independent reports, double clicks, original PDF',lang);
+const pdf=await p.locator('#service-pdf').evaluate(n=>n.href);assert.equal(new URL(pdf).searchParams.get('report_id'),id);const original=await pdfText(customer,pdf,id);const link=await p.locator('#service-permalink').evaluate(n=>n.href); await p.goto(link,{waitUntil:'load'}); const reopened=await p.locator('#service-pdf').evaluate(n=>n.href); assert.equal(await pdfText(customer,reopened,id),original);assert.deepEqual(errors,[]);console.log("PASS analysis save reopen PDF");
 await customer.clearCookies();
 assert.equal((await customer.request.get(wallet,{maxRedirects:0})).status(),303);
 assert.equal((await customer.request.get(pdf,{maxRedirects:0})).status(),401);

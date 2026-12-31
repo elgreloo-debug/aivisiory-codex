@@ -74,6 +74,7 @@ with subprocess.Popen([env['PHP_BIN'],'-d','display_errors=stderr','tests/integr
             page.locator('.av-language > summary').click()
             page.locator('.av-language a[lang=ru]').click()
             page.locator('.account-links > summary').click()
+            page.locator('.account-links .av-more-links').click()
             page.get_by_text('Демо кабинета',exact=True).click()
             page.locator('#latest .row').first.click()
             page.locator('#advice summary').first.click()
@@ -110,6 +111,10 @@ with subprocess.Popen([env['PHP_BIN'],'-d','display_errors=stderr','tests/integr
                 response=page.goto(url)
                 assert response.ok,(key,response.status)
                 assert page.locator('link[href*="vision.css"]').count(),key
+                if key not in auth:
+                    page.locator('.av-mast .av-initial').wait_for()
+                    assert page.locator('.av-mast .av-name').text_content()=='Анна Соколова',key
+                    assert page.locator('.av-mast .av-balance strong').inner_text()==('$75.00' if showcase else '$27.40'),key
                 if key=='dashboard' and os.getenv('AIVISIORY_LARGE_DATASET_ENABLED')=='YES':
                     assert page.locator('.client-rail a[href*="large-datasets?"]').count()==1
                 if showcase:
@@ -167,6 +172,15 @@ with subprocess.Popen([env['PHP_BIN'],'-d','display_errors=stderr','tests/integr
                     if w!=320:
                         full=showcase and key not in focus and page.evaluate('document.documentElement.scrollHeight<=6000')
                         page.screenshot(path=str(out/f'{key}-{w}.jpg'),quality=86,full_page=full)
+                    if key in ('dashboard','seo-reports'):
+                        menu=page.locator('.av-mast .account-links')
+                        menu.locator('summary').click()
+                        assert menu.locator('a[href$="#profile"]').is_visible()
+                        rect=menu.locator('.av-pop').bounding_box()
+                        assert rect['x']>=0 and rect['x']+rect['width']<=w,(key,w,rect)
+                        if key=='dashboard' and w!=320:page.screenshot(path=str(out/f'profile-menu-{w}.jpg'),quality=94)
+                        page.keyboard.press('Escape')
+                        assert not menu.evaluate('el=>el.open')
                     excess=page.evaluate('document.documentElement.scrollWidth-innerWidth')
                     if excess>0:
                         errors.append((key,w,excess))
