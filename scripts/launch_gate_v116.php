@@ -76,9 +76,15 @@ if(in_array('--client-local',$argv,true)){
                 if($name==='factor_controls'){
                     if($data['covered']!==349||$data['uncovered']!==[])throw new RuntimeException();
                     $stats['paired_factors']=$data['covered'];
-                    $stats['reference_only']=count(array_filter($data['sources'],static fn($v)=>$v===['reference']));
+                    $referenceIds=array_keys(array_filter($data['sources'],static fn($v)=>$v===['reference']));
                 }elseif($name==='factor_history'){
                     if(count($data['factors'])!==349||!($data['checks']['status_only_349_no_carryover']??false))throw new RuntimeException();
+                    $history=$data['application_history']??[];
+                    if(!isset($referenceIds)||count($history)!==160||array_diff($referenceIds,array_keys($history)))throw new RuntimeException();
+                    foreach($history as $pair){
+                        if(array_keys($pair)!==['A','B','missing']||$pair['missing']!=='NOT_MEASURED')throw new RuntimeException();
+                    }
+                    $stats['adapter_import_history_controls']=count($history);
                     $stats['sample_measurements']=array_count_values(array_column($data['factors'],'measurement_status'));
                 }elseif($name==='services'){
                     if(count($data['services'])!==35)throw new RuntimeException();

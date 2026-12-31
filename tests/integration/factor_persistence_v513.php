@@ -104,9 +104,66 @@ try{
     ||$row['recommendation']['trigger']['count']!==1)throw new RuntimeException('OPTIONAL_MARKUP_'.$code);
  }
  if(PageCheckHistory::reportById($db,$tenant,$project,$urlId,$id)['report']!=$report)throw new RuntimeException('ORIGINAL_REPORT_CHANGED');
+ // Test actual adapter outputs, not the reference calculator's values. Keep these
+ // synthetic imports separate from the page's authoritative HTML/HTTP evidence.
+ require_once __DIR__.'/../../src/Seo/FactorPresentation.php';
+ require_once __DIR__.'/../../src/Finance/CanonicalJson.php';
+ $root=dirname(__DIR__,2);
+ $proc=proc_open([PHP_BINARY,'scripts/run_factor_pairs.php','--strict'],[1=>['pipe','w'],2=>STDERR],$pipes,$root);
+ $json=stream_get_contents($pipes[1]);fclose($pipes[1]);
+ if(proc_close($proc)!==0)throw new RuntimeException('APPLICATION_PAIRS_FAILED');
+ $cases=json_decode($json,true,128,JSON_THROW_ON_ERROR)['cases'];
+ $registry=AIVisiory\Seo\CanonicalFactorCatalog::load($root.'/config/factors.json');
+ $inputs=json_decode(file_get_contents($root.'/tests/fixtures/local/factor_inputs.json'),true,64,JSON_THROW_ON_ERROR);
+ $pairs=[];$seenInputs=[];$snapshotsBySide=[];
+ foreach(['A','B','missing'] as $side){
+  $items=[];
+  foreach($inputs as $code=>$fixtures){
+   if(in_array($code,['G30','M18'],true)||$side==='missing')continue;
+   $case=$cases[$code.'.'.$side];$app=$case['application'];
+   [$args,$expected]=$fixtures[$side==='A'?0:1];
+   if($app['status']!=='PASS'||$case['input']!==$args||($seenInputs[$code]??null)===$args)throw new RuntimeException('INPUT_'.$code);
+   $seenInputs[$code]=$args;
+   if($case['type']==='EXPORT_PREFLIGHT'){
+    // These controls invoke StoreExportPreflight::check directly.
+    $value=$case['actual'];$state=$value==='consistent'?'OBSERVED':'NEEDS_REVIEW';
+   }else{
+    if(!array_key_exists('actual',$app))throw new RuntimeException('OUTPUT_'.$code);
+    $value=$app['actual'];$expected=$app['expected']??$expected;
+    $state=$value===null?'NOT_MEASURED':($value['state']??'OBSERVED');
+    if(($app['source']??'')==='LOCAL_OBSERVATIONS')$state=$app['evidence'];
+   }
+   if(json_encode($value,JSON_THROW_ON_ERROR)!==json_encode($expected,JSON_THROW_ON_ERROR))throw new RuntimeException('ORACLE_'.$code);
+   $items[$code]=['factor_id'=>$code,'source'=>'USER_IMPORTED_DATA','status'=>$state,
+     'evidence'=>['value'=>$value,'input_sha256'=>hash('sha256',json_encode($args,JSON_THROW_ON_ERROR))],
+     'limitation'=>'Isolated application control'];
+  }
+  $catalog=AIVisiory\Seo\CanonicalFactorCatalog::report($registry,['factors'=>$items]);
+  $demo=$report;
+  $demo['fixture_import']=$catalog;
+  $runId=PageCheckHistory::save($db,$tenant,$project,$urlId,$user,$demo);
+  $snapshotsBySide[$side]=$runId;
+  $loaded=PageCheckHistory::reportById($db,$tenant,$project,$urlId,$runId)['report']['fixture_import'];
+  foreach($seenInputs as $code=>$_){
+   $item=$loaded['factors'][$code];$state=$items[$code]['status']??'NOT_MEASURED';
+   $evidence=$items[$code]['evidence']??[];
+   if($item['factor_id']!==$code||$item['source']!==($items[$code]['source']??null)||$item['status']!==$state
+     ||$item['certified']!==false||$item['recommendation']['recommendation_id']!=='factor-recommendation-'.$code
+     ||$item['recommendation']['business_impact']['status']!=='NOT_ESTIMATED'
+     ||!AIVisiory\Finance\CanonicalJson::storedValueMatches(json_encode($item['evidence'],JSON_THROW_ON_ERROR),$evidence))
+      throw new RuntimeException('ROUNDTRIP_'.$code.'_'.$side);
+   foreach(['en','ru','uk'] as $lang){
+    $display=AIVisiory\Seo\FactorPresentation::check(['code'=>$code]+$item,$lang);
+    if($display['evidence']!==$item['evidence']||$display['status']!==$state||$display['code']!==$code)
+      throw new RuntimeException('PRESENTATION_'.$code);
+   }
+   $pairs[$code][$side]=$state;
+  }
+ }
+ if(count($pairs)!==160||count(array_unique($snapshotsBySide))!==3)throw new RuntimeException('INCOMPLETE_IMPORT_HISTORY');
  $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$tenant,$project,$user]);
  try{PageCheckHistory::save($db,$tenant,$project,$urlId,$user,$report);throw new LogicException('REVOKED_MEMBER_ACCEPTED');}catch(RuntimeException $e){if($e->getMessage()!=='FORBIDDEN')throw $e;}
- $output=['scope'=>'DEMO real PHP analyzer + MySQL roundtrip for 349 entries; NOT full factor E2E acceptance','report_bytes'=>strlen(json_encode($report)),'checks'=>['status_only_349_no_carryover'=>true,'a01_reanalysis_404_to_200'=>true,'a01_scope_isolation'=>true,'a01_corrupt_write_rejected'=>true,'canonical_rows_preserved'=>count($rows)===349,'wrong_url_rejected'=>true,'oversize_rejected'=>true,'revoked_writer_rejected'=>true,'rerun_history_pair'=>true,'snapshot_order'=>true,'unknown_report_rejected'=>true],'factors'=>$rows];
+ $output=['application_history'=>$pairs,'scope'=>'DEMO real PHP analyzer + MySQL roundtrip for 349 entries; NOT full factor E2E acceptance','report_bytes'=>strlen(json_encode($report)),'checks'=>['status_only_349_no_carryover'=>true,'a01_reanalysis_404_to_200'=>true,'a01_scope_isolation'=>true,'a01_corrupt_write_rejected'=>true,'canonical_rows_preserved'=>count($rows)===349,'wrong_url_rejected'=>true,'oversize_rejected'=>true,'revoked_writer_rejected'=>true,'rerun_history_pair'=>true,'snapshot_order'=>true,'unknown_report_rejected'=>true],'factors'=>$rows];
  // Keep verification history immutable. A caller can redirect the full receipt to a fresh path.
  $receipt=in_array('--json',$argv,true)
      ? $output
