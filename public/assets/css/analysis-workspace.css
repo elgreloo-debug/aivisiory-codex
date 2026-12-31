@@ -22,3 +22,24 @@ header .brand > span { color: #0078a9; }
 #service-content { min-width: 0; overflow-wrap: anywhere; }
 #service-content .service-evidence small { max-width: 100%; }
 #service-content .metrics { grid-template-columns: repeat(auto-fit,minmax(min(220px,100%),1fr)); }
+
+#google-sources nav.line {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));
+ gap:.75rem;
+}
+#google-sources [data-google-import] {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:.25rem .75rem;
+ min-height:48px;
+ padding:.65rem .9rem;
+ border:1px solid currentColor;
+ border-radius:.6rem;
+ text-decoration:none;
+}
+#google-sources [data-google-import] strong {color:var(--ink,inherit)}
+#google-sources [data-google-import] span {font-size:.875rem}
+#google-sources [data-google-import]:is(:hover,:focus-visible) span {text-decoration:underline}

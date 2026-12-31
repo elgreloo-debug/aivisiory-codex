@@ -2,6 +2,49 @@
 import sys,secrets,json,os,pathlib,subprocess,socket,tempfile,time
 from playwright.sync_api import sync_playwright,expect
 import re
+
+def google_import(tab,ctx,project,page,locale,errors):
+    assert tab.locator('#google-sources').count()==1
+    picker=tab.locator('#workspace-page-picker')
+    alternate=picker.locator(f'option:not([value="{page}"])').last.get_attribute('value')
+    picker.select_option(value=alternate)
+    for link in tab.locator('[data-google-import]').all():
+        assert f'url_id={alternate}' in link.get_attribute('href')
+    picker.select_option(value=str(page))
+    for source in ('ga4','gsc'):
+        link=tab.locator(f'[data-google-import="{source}"]')
+        target=link.evaluate('(a)=>a.href')
+        assert f'url_id={page}' in target and f'lang={locale}' in target
+        assert f'project_id={project}' in target and f'focus_service={source}' in target
+        check=ctx.new_page()
+        check.on('pageerror',lambda e:errors.append(str(e)[:140]))
+        assert check.goto(target).status==200
+        expect(check.locator('#service-select')).to_have_value(source)
+        expect(check.locator('#service-csv-template')).to_be_visible(timeout=5000)
+        with check.expect_download() as template:
+            check.locator('#service-csv-template').click()
+        header=template.value.path().read_text(encoding='utf-8-sig').strip()
+        row=('2025-01-02,https://large.example/page,Organic Search,101,3,4,2050,USD' if source=='ga4'
+             else '2025-01-02,tea,https://large.example/page,10,100,2.4,mobile,USA')
+        check.set_input_files('#service-data-file',dict(name=source+'.csv',mimeType='text/csv',
+            buffer=(header+'\n'+row+'\n').encode()))
+        expect(check.locator('#service-data')).to_have_value(re.compile('2025-01-02'))
+        parsed=json.loads(check.locator('#service-data').input_value())
+        assert parsed['rows'][0]['url']=='https://large.example/page'
+        assert parsed['rows'][0]['sessions' if source=='ga4' else 'clicks']==(101 if source=='ga4' else 10)
+        with check.expect_response(lambda r:r.request.method=='POST' and r.url.endswith('/api/local-reports')) as reply:
+            check.locator('#service-run').click()
+        assert reply.value.status==201,(reply.value.status,check.locator('#service-message').inner_text())
+        saved=reply.value.json()['saved']
+        assert saved['result']['service']==source
+        metrics=saved['result']['metrics']
+        assert metrics['sessions' if source=='ga4' else 'clicks']==(101 if source=='ga4' else 10)
+        expect(check.locator('#service-permalink')).to_be_visible()
+        assert check.goto(check.locator('#service-permalink').evaluate('(a)=>a.href')).status==200
+        expect(check.locator('#service-content')).to_contain_text('2025-01-02')
+        assert check.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        check.close()
+
 root=pathlib.Path(__file__).resolve().parents[1]
 os.chdir(root)
 if os.getenv('AIVISIORY_DISPOSABLE_DB')!='YES' or 'dbname=aivisiory_integration_test;' not in os.getenv('AIVISIORY_DSN',''):
@@ -73,6 +116,11 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     assert tab.evaluate('document.documentElement.scrollWidth<=innerWidth')
                     res=tab.goto(f'{base}/aivisiory/analysis-workspace?project_id={project}&url_id={page}&lang={locale}')
                     assert tab.locator('#url-list .av-pending').count()==2
+                    if '--google-import' in sys.argv:
+                        google_import(tab,ctx,project,page,locale,errors)
+                        assert not errors,errors
+                        print('PASS GSC and GA4 CSV',locale,flush=True)
+                        continue
                     assert res.status==200,res.status
                     tab.locator('#advanced-copy').evaluate('(n)=>n.open=true')
                     if '--source-journey' in sys.argv:

@@ -93,6 +93,14 @@
    byId('selected-url-id').value=b.dataset.urlId;byId('selected-url').textContent=b.dataset.url;byId('analyze-save').disabled=false;
    refreshPicker();selectedId.dispatchEvent(new Event('change'));}
  });
+ selectedId.addEventListener('change',()=>{
+  for(const link of document.querySelectorAll('#google-sources [data-google-import]')){
+   const target=new URL(link.href);
+   if(Number(selectedId.value)>0)target.searchParams.set('url_id',selectedId.value);
+   else target.searchParams.delete('url_id');
+   link.href=target.href;
+  }
+ });
  let selectionRevision=0,savingPage=false;
  // Keep unsaved source material in this tab only, never in persistent storage.
  const drafts=new Map(),draftFields=['analysis-html','http-evidence','crawl-evidence'].map(byId).filter(Boolean);

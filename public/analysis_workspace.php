@@ -220,11 +220,12 @@ $destinations=[
  'pagespeed-connect'=>'Google PageSpeed Insights',
  'monitor-panel'=>$jump('Мониторинг','Моніторинг','Monitoring')
 ];
-if(\AIVisiory\Google\ProjectReports::client())$destinations['google-sources']='GSC · GA4';
+$googleEnabled=(bool)\AIVisiory\Google\ProjectReports::client();
+$destinations['google-sources']='GSC · GA4';
 ?>
 <?php if(!$saved&&!$serviceSaved&&!$setSaved):?>
 <nav class="line" aria-label="<?=$jump('Порядок работы','Порядок роботи','Workflow')?>">
-<?php if(!$selected['id']&&isset($destinations['google-sources'])):?>
+<?php if(!$selected['id']&&$googleEnabled):?>
 <a href="/aivisiory/analysis-workspace?google=1&amp;project_id=<?=$project?>&amp;lang=<?=$e($lang)?>"><?=$jump('Выбрать сайт в Google (по желанию)','Вибрати сайт у Google (за бажанням)','Choose your site in Google (optional)')?></a>
 <?php endif?>
 <a class="button" href="<?=$selected['id']?'#check-page':'#page-intake'?>"><?=$selected['id']?$jump('Проверить страницу','Перевірити сторінку','Check a page'):$jump('Добавить первую страницу','Додати першу сторінку','Add the first page')?></a>
@@ -240,12 +241,23 @@ if(\AIVisiory\Google\ProjectReports::client())$destinations['google-sources']='G
 ?><p class="study-access"><a class="button" href="/aivisiory/analysis-workspace?project_id=<?=$project?>&amp;lang=<?=$e($lang)?>&amp;study=10"><?=$jump('Расширенный анализ и импорт','Розширений аналіз та імпорт','Advanced analysis and import')?></a></p><?php
 \AIVisiory\Research\ProjectAudit::render($project,$active['hostname'],$lang); ?>
 <?php \AIVisiory\Google\PageSpeedPanel::render($psiClient,$project,$selected,$csrf,$lang,$focus==='pagespeed'); ?>
-<?php if(\AIVisiory\Google\ProjectReports::client()):
+<section class="panel" id="google-sources"><h2><?=$jump('Данные Google','Дані Google','Google data')?></h2>
+<?php if($googleEnabled):
  $googleHref='/aivisiory/analysis-workspace?google=1&project_id='.$project.'&lang='.$lang;?>
-<section class="panel" id="google-sources"><h2>Google Search Console · Google Analytics 4</h2>
 <div class="line"><a href="<?=$e($googleHref)?>"><?=$e(match($lang){'ru'=>'Подключить Google и посмотреть статистику проекта','uk'=>'Підключити Google і переглянути статистику проєкту',default=>'Connect Google and view project statistics'})?></a>
-<a id="google-page" data-host="<?=$e($active['hostname'])?>" data-base="<?=$e($googleHref)?>" href="<?=$e($googleHref)?>&amp;url_id=<?=(int)$selected['id']?>" <?=($selected['id'] && parse_url($selected['url'],PHP_URL_HOST)===$active['hostname'])?'':'hidden'?>><?=$e(match($lang){'ru'=>'Статистика выбранной страницы','uk'=>'Статистика вибраної сторінки',default=>'Selected page statistics'})?></a></div></section>
+<a id="google-page" data-host="<?=$e($active['hostname'])?>" data-base="<?=$e($googleHref)?>" href="<?=$e($googleHref)?>&amp;url_id=<?=(int)$selected['id']?>" <?=($selected['id'] && parse_url($selected['url'],PHP_URL_HOST)===$active['hostname'])?'':'hidden'?>><?=$e(match($lang){'ru'=>'Статистика выбранной страницы','uk'=>'Статистика вибраної сторінки',default=>'Selected page statistics'})?></a></div>
+<?php else:?>
+<p><?=$jump('Прямое подключение Google недоступно. Скачайте шаблон CSV в выбранном сервисе и заполните его данными из выгрузки.',
+'Пряме підключення Google недоступне. Завантажте шаблон CSV у вибраному сервісі та заповніть його даними з експорту.',
+'Direct Google access is unavailable. Download the CSV template in the selected tool and fill it with your exported data.')?></p>
 <?php endif;?>
+<nav class="line" aria-label="<?=$jump('Импорт данных Google','Імпорт даних Google','Import Google data')?>">
+<?php foreach(['gsc'=>'Search Console','ga4'=>'GA4'] as $sourceId=>$sourceName):
+ $params=['project_id'=>$project,'lang'=>$lang,'focus_service'=>$sourceId];
+ if($selected['id'])$params['url_id']=(int)$selected['id'];?>
+<a data-google-import="<?=$sourceId?>" href="/aivisiory/analysis-workspace?<?=$e(http_build_query($params))?>#service-workbench"><strong><?=$sourceName?></strong><span><?=$jump('Импорт CSV','Імпорт CSV','Import CSV')?> →</span></a>
+<?php endforeach;?>
+</nav></section>
 <section class="panel" tabindex="-1" id="page-intake"><h2><?=$e($t['add'])?></h2><p><?=$e($t['preview_note'])?></p><form id="intake-form" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=$e($csrf)?>"><input type="hidden" name="project_id" value="<?=$project?>"><label><?=$e($t['urls'])?><textarea name="urls" rows="4" maxlength="200000" placeholder="https://<?=$e($active['hostname'])?>/"></textarea></label><label><?=$e($t['file'])?><input name="file" type="file" accept=".txt,.csv,.xlsx"></label><div class="line"><button type="submit" data-mode="preview"><?=$e($t['preview'])?></button><button id="save-urls" type="button" disabled><?=$e($t['save_urls'])?></button></div></form><p id="intake-preview" role="status"></p></section>
 <div class="columns"><section class="panel" tabindex="-1" id="project-pages"><h2><?=$e($t['saved_urls'])?></h2><form id="url-filter" class="line"><label><?=$e($t['search'])?><input name="q" type="search" maxlength="200" value="<?=$e($_GET['url_search']??'')?>"></label><button><?=$e($t['apply'])?></button></form><ul id="url-list" class="records"><?=View::rows($urls['items'],'urls',$t,$project,$lang)?></ul><nav id="url-pages" class="pagination" aria-label="<?=$e($t['saved_urls'])?>"><?=View::pagination($urls,'urls',$t)?></nav></section>
 <section class="panel" id="check-page" tabindex="-1"><h2><?=$e($t['selected'])?></h2><p id="selected-url"><?=$e($selected['url'])?></p>

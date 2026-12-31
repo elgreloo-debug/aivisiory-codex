@@ -126,7 +126,7 @@ final class DashboardView {
   }
   return $html.'</section>';
  }
- private static function traffic(array $rows,int $project,string $locale):string {
+ private static function traffic(array $rows,int $project,string $locale,bool $googleEnabled):string {
   if (!$rows || !$project) return '';
   $tr=static fn($ru,$uk,$en)=>match($locale){'ru'=>$ru,'uk'=>$uk,default=>$en};
   $groups=[
@@ -144,12 +144,13 @@ final class DashboardView {
    $before=(int)$r['previous_value'];
    $now=(int)$r['current_value'];
    $drop=round(100*($before-$now)/$before,1);
-   $href='/aivisiory/analysis-workspace?lang='.$locale.'&amp;project_id='.$project.'&amp;google=1#'.($ga?'ga4':'gsc');
+   $href='/aivisiory/analysis-workspace?lang='.$locale.'&amp;project_id='.$project.
+    ($googleEnabled?'&amp;google=1#'.($ga?'ga4':'gsc'):'&amp;focus_service='.($ga?'ga4':'gsc').'#service-workbench');
    $html.='<div class="watch-item"><div><strong>−'.$drop.'%</strong> '.$metric.' · '.$before.' → '.$now
     .'<br>'.$groups[$r['group']].' · '.(int)$r['matched_pages'].' / '.(int)$r['total_pages'].' URL'
     .($r['limited']?$tr(' · неполные данные',' · неповні дані',' · partial data'):'')
     .'<br>'.(int)$r['days'].$tr(' дней по ',' днів до ',' days ending ').htmlspecialchars($r['period_end'],ENT_QUOTES,'UTF-8')
-    .'</div><a href="'.$href.'">'.$tr('Проверить в ','Перевірити в ','Review in ').($ga?'GA4':'GSC').' →</a></div>';
+    .'</div><a href="'.$href.'">'.($googleEnabled?$tr('Проверить в ','Перевірити в ','Review in '):$tr('Импорт ','Імпорт ','Import ')).($ga?'GA4':'GSC').' →</a></div>';
   }
   return $html.(count($rows)>1?'</details>':'').'</section>';
  }
@@ -281,7 +282,7 @@ final class DashboardView {
    foreach($features as $label=>$text)$html.='<section class="panel"><h2>'.$label.'</h2><p>'.$text.'</p></section>';
    $html.='</div>'.DashboardLocalization::translate($forms,$locale);
   } else {
-  $html.='<div class="cr-lead"><div class="intro"><p class="eyebrow">'.$dashboardLabel.'</p><h1>'.$e($title).'</h1><p>'.$e($desc).'</p></div>'.$quick.'</div>'.($firstId&&isset($scope['overview'])?ProjectOverview::render($scope,$selected,$locale):'').$today.self::traffic($scope['traffic_alerts']??[],$selectedId,$locale).'<div class="summary" data-observations="'.$e(json_encode($scope['snapshot']??[],JSON_THROW_ON_ERROR)).'"><section class="metric"><span>'.$e($d['projects_count']).'</span><strong>'.(int)($scope['total']??count($validProjects)).'</strong><small>'.$totalLabel.'</small></section><section class="metric"><span>'.$e($d['analyses']).'</span><strong>'.$analyses.'</strong><small>'.$name.'</small></section><section class="metric"><span>'.$urlLabel.'</span><strong>'.$urls.'</strong><small>'.$name.'</small></section></div>'.'<p class="project-grade">HTML · '.CheckScore::badge($selected,$locale,true).'</p>'.$workspaceNav;
+  $html.='<div class="cr-lead"><div class="intro"><p class="eyebrow">'.$dashboardLabel.'</p><h1>'.$e($title).'</h1><p>'.$e($desc).'</p></div>'.$quick.'</div>'.($firstId&&isset($scope['overview'])?ProjectOverview::render($scope,$selected,$locale):'').$today.self::traffic($scope['traffic_alerts']??[],$selectedId,$locale,isset($scope['sources'])).'<div class="summary" data-observations="'.$e(json_encode($scope['snapshot']??[],JSON_THROW_ON_ERROR)).'"><section class="metric"><span>'.$e($d['projects_count']).'</span><strong>'.(int)($scope['total']??count($validProjects)).'</strong><small>'.$totalLabel.'</small></section><section class="metric"><span>'.$e($d['analyses']).'</span><strong>'.$analyses.'</strong><small>'.$name.'</small></section><section class="metric"><span>'.$urlLabel.'</span><strong>'.$urls.'</strong><small>'.$name.'</small></section></div>'.'<p class="project-grade">HTML · '.CheckScore::badge($selected,$locale,true).'</p>'.$workspaceNav;
   $html.=self::services($scope['services']??[],$selectedId,$locale,$scope['history']??[],$seo);
   $html.=RecentReports::render($recentReports,$selectedId,$locale,$reportUrl,$reportStatus,$reportTotal,$reportPage,$reportPages,$reportFrom,$reportTo,$reportSort,$serviceQuery,$scope['report_blocks']??1);
 

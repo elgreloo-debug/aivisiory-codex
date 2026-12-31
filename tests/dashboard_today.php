@@ -20,6 +20,8 @@ foreach(['en','uk','ru'] as $lang){
         [['latest'=>$counts],2,3,'#project-pages']
     ] as [$scope,$urls,$step,$destination]){
         $html=Today::render($lang,7,$scope,$urls,false);
+        if(!isset($scope['sources'])&&!str_contains($html,'project_id=7#google-sources'))
+            throw new RuntimeException('Missing Google import link');
         if(!str_contains($html,'data-step="'.$step.'"')||substr_count($html,'aria-current="step"')!==1||
            str_contains($html,'<script>')||str_contains($html,'#create-site')||
            !preg_match('/v-primary" href="([^"]+)"/',$html,$a)||!str_contains($a[1],$destination)||

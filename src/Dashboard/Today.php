@@ -19,7 +19,7 @@ final class Today
         $audit=$base.($urls?'#check-page':'#page-intake');
         $steps=[
           [$t('Добавить сайт','Додати сайт','Add site'),$create?'#create-site':'#projects'],
-          [$t('Источники','Джерела','Data sources'),$sources?$google:''],
+          [$t('Источники','Джерела','Data sources'),$sources?$google:$base.'#google-sources'],
           [$t('Аудит','Аудит','Audit'),$audit],
           [$t('Проблемы','Проблеми','Issues'),$plan.'open'],
           [$t('Исправления','Виправлення','Fixes'),$plan.'IN_PROGRESS'],
