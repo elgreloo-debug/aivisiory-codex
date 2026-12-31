@@ -21,7 +21,7 @@ for lang in ("en","ru","uk"):
         assert len(row["related"])>=2 and len(set(row["related"]))==len(row["related"])
         assert id not in row["related"] and set(row["related"])<=set(catalog)
         assert row["sources"] and set(row["sources"])<=allowed
-        assert set(row[lang])=={"about","input","next"}
+        assert set(row[lang])=={"about","purpose","input","next"}
         for field, v in row[lang].items():
             assert len(v)>=20, (id,lang,field)
             for regex in {"en":[r"[А-Яа-яІіЇїЄєҐґ]"],"ru":[r"[ІіЇїЄєҐґ]"],"uk":[r"[ЫыЭэЪъЁё]"]}[lang]:

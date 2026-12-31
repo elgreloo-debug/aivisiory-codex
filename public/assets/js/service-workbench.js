@@ -17,7 +17,11 @@
   const root=by('service-intro'),id=by('service-select')?.value,copy=pageCopy(id),l=pageLabels();
   if(!root||!copy)return;
   root.replaceChildren();
-  add(root,'h3',serviceTitle(id));add(root,'h4',l.about);add(root,'p',copy.about);add(root,'h4',l.input);add(root,'p',copy.input);add(root,'h4',l.sources);
+  add(root,'h3',serviceTitle(id));add(root,'p',copy.about,'av-help-subtitle');
+  const hint=add(root,'details','','av-help-note');hint.open=true;
+  add(hint,'summary',l.about);add(hint,'p',copy.purpose);
+  const next=add(hint,'p','');add(next,'strong',l.next);next.append(document.createTextNode(' '+copy.next));
+  add(root,'h4',l.input);add(root,'p',copy.input);add(root,'h4',l.sources);
   const list=add(root,'ul',''),names={gsc:'Google Search Console',ga4:'Google Analytics 4',dataforseo:'DataForSEO',ai:'AI / Groq',pagespeed:'PageSpeed Insights'};
   let google=false,external=false;
   for(const key of copy.sources){

@@ -1156,3 +1156,46 @@ body nav.client-rail #current-results a span{margin-left:auto;background:var(--r
  opacity:.85;
  white-space:normal;
 }
+
+/* In-place guidance shares the same structure in server and client service views. */
+body main p.av-help-subtitle,body main h1+p:has(+.av-help-note):not([role]){
+ margin:.25rem 0 .55rem;padding:0;border:0;background:none;color:#515974;
+ max-width:78ch;font-size:.94rem;line-height:1.5;overflow-wrap:anywhere
+}
+body main details.av-help-note{
+ display:block;width:100%;min-width:0;max-width:82ch;box-sizing:border-box;
+ margin:.55rem 0 .9rem;padding:0 .9rem;border:1px solid #dedff8;border-radius:10px;
+ background:#f6f6ff;color:#363954;box-shadow:none;overflow-wrap:anywhere;text-align:start
+}
+body main details.av-help-note>summary{
+ display:flex;align-items:center;gap:.5rem;cursor:pointer;min-height:44px;line-height:1.4;
+ padding:.4rem 0;margin:0;box-sizing:border-box;list-style:none;color:#4936a8;
+ font-size:.88rem;font-weight:650;background:transparent
+}
+body main .av-help-note>summary::-webkit-details-marker{display:none}
+body main .av-help-note>summary svg{width:17px;height:17px;flex:none}
+body main details.av-help-note>summary:before{content:none}
+body main details.av-help-note>summary:after{content:'';margin-inline-start:auto;flex:none;
+ width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+ transform:rotate(45deg);transition:transform .15s ease}
+body main details.av-help-note[open]>summary:after{transform:rotate(225deg)}
+body main details.av-help-note>summary:focus-visible{outline:2px solid #6656df;outline-offset:2px}
+body main details.av-help-note>p{margin:0;padding:0 0 .8rem;font-size:.9rem;line-height:1.52;color:inherit}
+@media(prefers-reduced-motion:reduce){body main details.av-help-note>summary:after{transition:none}}
+@media print{body main details.av-help-note{display:none}}
+body main details.av-help-note{
+ --hint-ink:#14568d;--hint-edge:#cbe3f7;--hint-bg:#eff8ff;
+ background:var(--hint-bg);border-color:var(--hint-edge);color:#29455c
+}
+body main details.av-help-note:is([data-topic=sources],[data-topic=wallet],[data-topic=speed]){
+ --hint-ink:#08655f;--hint-edge:#bce6dd;--hint-bg:#eefbf7
+}
+body main details.av-help-note:is([data-topic=delete],[data-topic=security],[data-topic=monitor],[data-topic=demo]){
+ --hint-ink:#854509;--hint-edge:#f4d9ab;--hint-bg:#fff8e9
+}
+body main details.av-help-note>summary,body main details.av-help-note strong{color:var(--hint-ink)}
+body main #project-sources a.av-source{color:#08655f}
+body.client-dashboard main .av-kpi:first-child .av-label svg{color:#176ab3;background:#e7f3ff}
+body.client-dashboard main .cr-lead .go-audit{color:#14568d;border-color:#b7d6f0;background:#f5fbff}
+body.client-dashboard main .cr-lead .go-audit:hover{background:#e1f1ff;color:#104975}
+body.client-dashboard main .av-filters a:not([aria-current]):not(.active){background:#edf5fb;color:#20577d}

@@ -98,7 +98,8 @@ final class ServicePageCopy
         $copy=self::forService($id,$lang);
         if(!$copy)return '';
         $t=self::labels($lang);
-        return '<h3>'.self::e(Catalog::title($id,$lang)).'</h3><h4>'.self::e($t['about']).'</h4><p>'.self::e($copy['about']).'</p>'
+        return '<h3>'.self::e(Catalog::title($id,$lang)).'</h3><p class="av-help-subtitle">'.self::e($copy['about']).'</p>'
+            .'<details open class="av-help-note"><summary>'.self::e($t['about']).'</summary><p>'.self::e($copy['purpose']).'</p><p><strong>'.self::e($t['next']).'</strong> '.self::e($copy['next']).'</p></details>'
             .'<h4>'.self::e($t['input']).'</h4><p>'.self::e($copy['input']).'</p><h4>'.self::e($t['sources']).'</h4>'
             .self::sources($copy['sources'],$project,$lang);
     }

@@ -131,6 +131,14 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     tab.goto(f'{base}/aivisiory/dashboard?lang={locale}')
                     assert tab.locator('.client-rail a').count()>=8
                     tab.goto(f'{base}/aivisiory/dashboard?project_id={project}&lang={locale}&queue=pending')
+                    help_title={'ru':'Что это и для чего','uk':'Що це і для чого','en':'What it is and why it matters'}[locale]
+                    guide=tab.locator('.cr-lead .av-help-note')
+                    expect(guide.locator('summary')).to_have_text(help_title)
+                    assert guide.evaluate('n=>n.open')
+                    guide.locator('summary').press('Enter')
+                    assert not guide.evaluate('n=>n.open')
+                    guide.locator('summary').press('Space')
+                    assert guide.evaluate('n=>n.open')
                     assert tab.locator('#project-overview .av-pending').count()==2
                     assert tab.locator('#project-sources .av-source').count()==4
                     assert tab.evaluate('document.documentElement.scrollWidth<=innerWidth')

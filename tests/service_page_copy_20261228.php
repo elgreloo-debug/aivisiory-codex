@@ -20,9 +20,9 @@ foreach(['en','ru','uk'] as $lang){
     checkCopy(array_diff_key($catalog,$copy)===[]&&array_diff_key($copy,$catalog)===[],'copy coverage');
     checkCopy(count(array_unique(array_column($copy,'about')))===39,'unique descriptions '.$lang);
     foreach($copy as $id=>$row){
-        foreach(['about','input','next'] as $field)checkCopy(is_string($row[$field])&&trim($row[$field])!=='',"$lang $id $field");
+        foreach(['about','purpose','input','next'] as $field)checkCopy(is_string($row[$field])&&trim($row[$field])!=='',"$lang $id $field");
         $intro=ServicePageCopy::intro($id,7,$lang);
-        checkCopy(str_contains($intro,Catalog::title($id,$lang))&&str_contains($intro,$labels['input'])&&str_contains($intro,$row['about']),"intro $id $lang");
+        checkCopy(str_contains($intro,Catalog::title($id,$lang))&&str_contains($intro,$labels['input'])&&str_contains($intro,$row['about'])&&str_contains($intro,htmlspecialchars($row['purpose'],ENT_QUOTES,'UTF-8')),"intro $id $lang");
         foreach($row['related'] as $other){
             checkCopy(isset($catalog[$other])&&$other!==$id,"related $id");
             $link=ServicePageCopy::serviceUrl(7,$lang,$other,11);

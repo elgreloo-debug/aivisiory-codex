@@ -1823,4 +1823,123 @@ function savedTrafficTrend(){
   });
 }
 savedTrafficTrend();
+// Keep help adjacent to the existing heading. No user data or storage is needed.
+function cabinetGuides(){
+ const topics={
+  dashboard:t('Сводка по выбранному домену.|Откройте страницу с большим числом замечаний. После исправлений повторите проверку того же адреса и сравните результаты.',
+    'Зведення за вибраним доменом.|Відкрийте сторінку з найбільшою кількістю зауважень. Після змін повторіть перевірку тієї самої адреси й порівняйте результати.',
+    'An overview of the selected domain.|Open a page with many findings. After making changes, check the same URL again and compare the results.'),
+  projects:t('Список сайтов в вашем кабинете.|Выберите домен перед запуском проверки, чтобы результаты попали в историю нужного проекта.',
+    'Список сайтів у вашому кабінеті.|Виберіть домен перед перевіркою, щоб результати потрапили до історії потрібного проєкту.',
+    'Sites in your workspace.|Choose a domain before running a check so the results go into the right project history.'),
+  create:t('Новый проект объединяет страницы одного сайта.|Укажите домен. Начните с главной страницы, затем добавьте адреса товаров и категорий.',
+    'Новий проєкт об’єднує сторінки одного сайту.|Укажіть домен. Почніть із головної сторінки, потім додайте адреси товарів і категорій.',
+    'A project groups pages from one site.|Enter the domain. Start with the homepage, then add product and category URLs.'),
+  audit:t('Проверка выбранных страниц сайта.|Выберите URL и проверьте источник данных. Сначала откройте замечания с примерами, чтобы найти конкретный элемент на странице.',
+    'Перевірка вибраних сторінок сайту.|Виберіть URL і перевірте джерело даних. Спершу відкрийте зауваження з прикладами, щоб знайти конкретний елемент на сторінці.',
+    'Checks for selected pages on your site.|Choose a URL and verify the data source. Start with findings that include examples so you can locate the affected element.'),
+  pages:t('Адреса страниц выбранного проекта.|Выберите нужный URL. Для сравнения до и после исправлений используйте один и тот же адрес, включая параметры.',
+    'Адреси сторінок вибраного проєкту.|Виберіть URL. Для порівняння до й після виправлень використовуйте ту саму адресу з усіма параметрами.',
+    'Page URLs in the selected project.|Select a URL. Use the exact same address, including query parameters, for a before and after comparison.'),
+  upload:t('Подготовка данных для анализа.|Проверьте домен и несколько строк перед загрузкой. Удалите пароли, ключи доступа и персональные данные.',
+    'Підготовка даних для аналізу.|Перевірте домен і кілька рядків перед завантаженням. Вилучіть паролі, ключі доступу й персональні дані.',
+    'Prepare data for analysis.|Check the domain and sample rows before importing. Remove passwords, access keys and personal information.'),
+  sources:t('Источники статистики проекта.|Search Console показывает запросы и клики из поиска. GA4 показывает посещения и события на сайте. Сверьте домен и период в обоих источниках.',
+    'Джерела статистики проєкту.|Search Console показує запити й кліки з пошуку. GA4 показує відвідування та події на сайті. Звірте домен і період в обох джерелах.',
+    'Project data sources.|Search Console shows queries and clicks from search. GA4 shows visits and events on the site. Check that both sources cover the same domain and dates.'),
+  services:t('Проверки по направлениям и доступные результаты.|Откройте сервис с замечаниями. Если замера нет, проверьте, какие данные запрашивает сервис. Отсутствие замера не означает, что ошибок нет.',
+    'Перевірки за напрямами й доступні результати.|Відкрийте сервіс із зауваженнями. Якщо виміру немає, перевірте, які дані потрібні сервісу. Відсутність виміру не означає, що помилок немає.',
+    'Available checks and results by service.|Open a service with findings. If a measurement is missing, check the required inputs. Missing data does not mean the page passed.'),
+  history:t('Сохранённые результаты предыдущих запусков.|Начните с последнего отчёта. Сравнивайте одинаковые адреса и источники, чтобы увидеть, какие замечания остались.',
+    'Збережені результати попередніх запусків.|Почніть з останнього звіту. Порівнюйте однакові адреси та джерела, щоб побачити, які зауваження залишилися.',
+    'Results from previous runs.|Start with the latest report. Compare matching URLs and sources to see which findings remain.'),
+  plan:t('Задачи по результатам проверок.|Начните с проблемы, которая затрагивает больше страниц. После исправления повторите анализ и проверьте, исчезло ли замечание.',
+    'Завдання за результатами перевірок.|Почніть із проблеми, яка стосується більшої кількості сторінок. Після виправлення повторіть аналіз і перевірте, чи зникло зауваження.',
+    'Tasks based on audit findings.|Start with an issue that affects many pages. Run the analysis again after the fix to verify that the issue is gone.'),
+  compare:t('Сравнение двух наборов данных.|Сверьте периоды, адреса и единицы измерения. Разница показывает, где искать причину изменения.',
+    'Порівняння двох наборів даних.|Звірте періоди, адреси й одиниці вимірювання. Різниця підказує, де шукати причину зміни.',
+    'Compare two sets of data.|Check dates, URLs and units. The difference points to where you can investigate the cause.'),
+  study:t('Исследование на основе выбранных данных.|Проверьте источник и дату. Откройте строки, которые повлияли на вывод, прежде чем менять сайт.',
+    'Дослідження на основі вибраних даних.|Перевірте джерело й дату. Перегляньте рядки, які вплинули на висновок, перш ніж змінювати сайт.',
+    'An analysis of the selected data.|Check the source and date. Review the rows behind the conclusion before making changes to your site.'),
+  demo:t('Пример работы с отчётом.|Измените фильтры и посмотрите, как меняется результат. Для решений по своему сайту используйте собственные данные.',
+    'Приклад роботи зі звітом.|Змініть фільтри й перегляньте результат. Для рішень щодо свого сайту використовуйте власні дані.',
+    'A sample report.|Try changing filters to see how the results change. Use your own data when making decisions about your site.'),
+  wallet:t('Баланс и операции по счёту.|Сверьте доступную сумму и резерв. Если сумма не совпадает с ожидаемой, найдите операцию по дате перед повторной оплатой.',
+    'Баланс та операції за рахунком.|Звірте доступну суму й резерв. Якщо сума відрізняється від очікуваної, знайдіть операцію за датою перед повторною оплатою.',
+    'Account balance and transactions.|Check available funds and reservations. If a charge looks unexpected, find the transaction by date before paying again.'),
+  settings:t('Настройки интерфейса кабинета.|Выберите удобный язык. Язык интерфейса можно изменить независимо от языка анализируемой страницы.',
+    'Налаштування інтерфейсу кабінету.|Виберіть зручну мову. Мову інтерфейсу можна змінити незалежно від мови сторінки, яку ви перевіряєте.',
+    'Workspace preferences.|Choose your preferred language. The interface language is independent of the page you are checking.'),
+  security:t('Способы входа в аккаунт.|Проверьте, каким способом вы сможете войти снова, прежде чем отключать связанный аккаунт.',
+    'Способи входу в обліковий запис.|Перш ніж від’єднати зв’язаний обліковий запис, перевірте, як ви зможете ввійти знову.',
+    'Account sign-in methods.|Before disconnecting a linked account, check how you will sign in again.'),
+  notifications:t('Сообщения о событиях в кабинете.|Откройте последнее сообщение по нужному проекту. Сверьте дату, чтобы не принять старое замечание за новое.',
+    'Повідомлення про події в кабінеті.|Відкрийте останнє повідомлення потрібного проєкту. Звірте дату, щоб відрізнити старе зауваження від нового.',
+    'Workspace notifications.|Open the latest message for your project and check its date to distinguish new issues from older ones.'),
+  support:t('Обращения в поддержку.|Укажите адрес страницы, время и действие, после которого возникла ошибка. Не отправляйте пароли и ключи.',
+    'Звернення до підтримки.|Укажіть адресу сторінки, час і дію, після якої сталася помилка. Не надсилайте паролі й ключі.',
+    'Support requests.|Include the page URL, time and step that triggered the problem. Keep passwords and keys private.'),
+  archive:t('Архив проектов.|Сверьте домен перед восстановлением, чтобы вернуться к нужной истории проверок.',
+    'Архів проєктів.|Звірте домен перед відновленням, щоб повернутися до потрібної історії перевірок.',
+    'Archived projects.|Verify the domain before restoring a project to reopen the right audit history.')
+ };
+ topics.delete=t('Удаление данных.|Проверьте, какие данные будут удалены. Сохраните нужные отчёты перед подтверждением.','Видалення даних.|Перевірте, які дані буде видалено. Збережіть потрібні звіти перед підтвердженням.','Data deletion.|Review which data will be removed and save any reports you need before confirming.');
+ topics.speed=t('Скорость загрузки страницы.|Сравнивайте замеры одного URL на одинаковых устройствах. Один тест Lighthouse не показывает опыт всех посетителей.','Швидкість завантаження сторінки.|Порівнюйте виміри одного URL на однакових пристроях. Один тест Lighthouse не відображає досвід усіх відвідувачів.','Page loading speed.|Compare the same URL on the same device type. A single Lighthouse test cannot represent all visitors.');
+ topics.monitor=t('Наблюдение за изменениями.|Сверьте дату последнего замера и порог срабатывания, чтобы понять, почему появилось уведомление.','Спостереження за змінами.|Звірте дату останнього виміру й поріг спрацювання, щоб зрозуміти причину сповіщення.','Track changes over time.|Check the latest reading and the alert threshold to understand why a notification appeared.');
+ const route=path.split('/').filter(Boolean).pop();
+ let topic=({
+  'analysis-workspace':'audit','seo-reports':'history','project-history':'history','project-archives':'archive',
+  'project-seo-comparison':'compare','seo-action-workspace':'plan','project-plan':'plan',recommendations:'plan',
+  'large-datasets':'upload','batch-imports':'upload','account-security':'security','ai-demo':'demo',
+  'local-page-workspace':'audit','seo-preview':'audit',transactions:'wallet','account-delete':'delete','project-delete':'delete',
+  'google-reports':'sources',competitors:'study'
+ })[route]||route;
+ if(q('#research-main #report-about'))topic='demo';
+ else if(q('.study-client,.v-site .report-title'))topic='study';
+ else if(q('script[src$="/project-plan.js"]'))topic='plan';
+ else if(q('script[src$="/google-reports.js"]'))topic='sources';
+ else if(q('.start-project'))topic='create';
+ else if(q('#saved-report h2,#service-result h2'))topic='history';
+ else if(q('.client-dashboard')&&!Object.hasOwn(topics,topic))topic='dashboard';
+ else if(q('.analysis-client')&&!Object.hasOwn(topics,topic))topic='audit';
+ const label=t('Что это и для чего','Що це і для чого','What it is and why it matters');
+ function insert(title,key,primary=false){
+  if(!title||!Object.hasOwn(topics,key)||title.closest('nav,dialog,[role=dialog]'))return;
+  const [subtitle,advice]=topics[key].split('|');
+  const sibling=title.nextElementSibling;
+  let anchor=title;
+  if(primary&&sibling?.matches('#report-about'))anchor=q('.page-purpose',sibling)||sibling;
+  else if(sibling?.matches('p:not([role],[id],.notice,.error,.alert):not(:empty)')&&!q('a,button,input',sibling))anchor=sibling;
+  if(anchor.nextElementSibling?.matches('.av-help-note'))return;
+  if(anchor===title){
+   anchor=node('p','av-help-subtitle',subtitle);
+   title.after(anchor);
+  }
+  const box=node('details','av-help-note');
+  box.open=primary;
+  box.dataset.topic=key;
+  const summary=node('summary','');
+  summary.append(icon('help'),node('span','',label));
+  box.append(summary,node('p','',anchor.classList.contains('av-help-subtitle')?advice:subtitle+' '+advice));
+  anchor.after(box);
+ }
+ insert(heading,topic,true);
+ insert(q('#project-overview .av-pages-head'),'pages');
+ const sections={
+  'project-sources':'sources','service-history':'services','recent-reports':'history','create-site':'create',
+  'project-audit':'audit','project-decisions':'plan','google-sources':'sources','page-intake':'upload',
+  'project-pages':'pages','check-page':'audit','project-reports':'history','network-history':'history',
+  'offline-billing-panel':'wallet','pagespeed-connect':'speed','monitor-panel':'monitor',
+  'service-workbench':'services','seo-menu':'services','page-factor-index':'services'
+ };
+ for(const [id,key] of Object.entries(sections)){
+  const section=document.getElementById(id);
+  if(!section||section.contains(heading))continue;
+  const h=q(':scope > h2,:scope > summary,:scope > details > summary',section);
+  if(h)insert(h,key);
+  else if(id==='project-audit')insert(q('.audit-head',section),'demo');
+ }
+}
+cabinetGuides();
 })();

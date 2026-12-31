@@ -24,6 +24,9 @@ for(const lang of ['en','ru','uk']){
  for(const id of Object.keys(copy)){
   selected.value=id;env.renderIntro();
   assert(intro.all().some(n=>n.textContent===copy[id][lang].about));
+  const hints=intro.all().filter(n=>n.className==='av-help-note');
+  assert.equal(hints.length,1);
+  assert(hints[0].open && hints[0].all().some(n=>n.textContent===copy[id][lang].purpose));
   assert(intro.all().some(n=>n.textContent===copy[id][lang].input));
   const google=intro.all().find(n=>n.textContent==='GOOGLE');
   assert.equal(Boolean(google),copy[id].sources.some(x=>['gsc','ga4'].includes(x)));

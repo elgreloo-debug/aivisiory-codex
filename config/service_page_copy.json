@@ -11,16 +11,19 @@
     ],
     "en": {
       "about": "Review a selected page for SEO issues in the supplied evidence.",
+      "purpose": "This summary highlights elements that can make the page harder for search engines to understand.",
       "input": "Select a saved URL and provide HTML; add captured HTTP or crawl evidence if available.",
       "next": "Review measured checks and priorities, then repeat the same URL after changes."
     },
     "ru": {
       "about": "Проверьте SEO выбранной страницы по предоставленным данным.",
+      "purpose": "Сводка помогает найти элементы страницы, которые мешают поисковику понять её содержание.",
       "input": "Выберите сохранённый URL и добавьте HTML; при наличии приложите HTTP-ответ и данные обхода.",
       "next": "Изучите проверенные факторы и приоритеты, после изменений повторите проверку URL."
     },
     "uk": {
       "about": "Перевірте SEO вибраної сторінки за наданими даними.",
+      "purpose": "Зведення допомагає знайти елементи сторінки, які заважають пошуковику зрозуміти її зміст.",
       "input": "Виберіть збережену URL-адресу й додайте HTML; за наявності додайте HTTP-відповідь і дані сканування.",
       "next": "Перегляньте перевірені фактори та пріоритети, після змін повторіть перевірку URL."
     }
@@ -37,16 +40,19 @@
     ],
     "en": {
       "about": "Find technical obstacles to accessing and processing pages.",
+      "purpose": "Technical checks help determine whether crawlers can retrieve a page and process its code.",
       "input": "Provide page HTML, a URL inventory or a site-link graph for the selected mode.",
       "next": "Review only measured technical checks; investigate indexability and link errors separately."
     },
     "ru": {
       "about": "Найдите технические препятствия для доступа и обработки страниц.",
+      "purpose": "Техническая проверка помогает понять, могут ли роботы получить страницу и обработать её код.",
       "input": "Предоставьте HTML, список URL или граф ссылок сайта в выбранном режиме.",
       "next": "Изучите измеренные технические проверки; отдельно проверьте индексацию и ошибки ссылок."
     },
     "uk": {
       "about": "Знайдіть технічні перешкоди для доступу й обробки сторінок.",
+      "purpose": "Технічна перевірка допомагає з’ясувати, чи можуть роботи отримати сторінку й обробити її код.",
       "input": "Надайте HTML, список URL-адрес або граф посилань сайту у вибраному режимі.",
       "next": "Перегляньте виміряні технічні перевірки; окремо перевірте індексацію та помилки посилань."
     }
@@ -62,16 +68,19 @@
     ],
     "en": {
       "about": "Review title, description and canonical signals for a page.",
+      "purpose": "The title and description help people decide whether a search result fits their needs.",
       "input": "Select the URL and supply its HTML; use actual query data separately to evaluate snippets.",
       "next": "Inspect the recorded metadata issues and update only the affected elements."
     },
     "ru": {
       "about": "Проверьте title, description и сигналы canonical конкретной страницы.",
+      "purpose": "Заголовок и описание подсказывают, что увидит человек при выборе результата поиска.",
       "input": "Выберите URL и передайте его HTML; реальные запросы используйте отдельно для оценки сниппета.",
       "next": "Изучите найденные проблемы с метаданными и измените только затронутые элементы."
     },
     "uk": {
       "about": "Перевірте title, description і сигнали canonical конкретної сторінки.",
+      "purpose": "Заголовок і опис підказують, що побачить людина, обираючи результат пошуку.",
       "input": "Виберіть URL-адресу й надайте її HTML; реальні запити використовуйте окремо для оцінки сніпета.",
       "next": "Перегляньте виявлені проблеми з метаданими й змініть лише відповідні елементи."
     }
@@ -87,16 +96,19 @@
     ],
     "en": {
       "about": "Review the page text, headings and measured content signals.",
+      "purpose": "A content review helps spot repetition and places where readers may need more detail.",
       "input": "Provide HTML for the chosen URL; use actual queries and comparison pages in related tools.",
       "next": "Inspect gaps and structure; validate suggested content manually before publishing."
     },
     "ru": {
       "about": "Проверьте текст, заголовки и измеряемые сигналы контента страницы.",
+      "purpose": "Разбор текста помогает заметить повторы и понять, где читателю не хватает объяснений.",
       "input": "Передайте HTML выбранного URL; реальные запросы и страницы сравнения анализируйте в связанных сервисах.",
       "next": "Изучите пробелы и структуру; проверяйте предложенные изменения вручную перед публикацией."
     },
     "uk": {
       "about": "Перевірте текст, заголовки й вимірювані сигнали вмісту сторінки.",
+      "purpose": "Аналіз тексту допомагає помітити повтори та зрозуміти, де читачеві бракує пояснень.",
       "input": "Надайте HTML вибраної URL-адреси; реальні запити та сторінки порівняння аналізуйте в пов’язаних сервісах.",
       "next": "Перегляньте прогалини й структуру; перевіряйте запропоновані зміни вручну перед публікацією."
     }
@@ -113,16 +125,19 @@
     ],
     "en": {
       "about": "Find relevant query ideas for a page without treating estimates as verified demand.",
+      "purpose": "Phrase suggestions help you describe the page in the words your customers use.",
       "input": "Enter a URL and topic or import dated keyword rows with their source.",
       "next": "Review ideas and source metrics; validate demand and relevance before choosing target queries."
     },
     "ru": {
       "about": "Подберите идеи запросов для страницы, не принимая оценки за подтверждённый спрос.",
+      "purpose": "Подсказки по фразам помогают точнее назвать тему страницы словами клиентов.",
       "input": "Укажите URL и тему или импортируйте строки ключевых слов с периодом и источником.",
       "next": "Изучите идеи и показатели источника; проверьте спрос и релевантность перед выбором запросов."
     },
     "uk": {
       "about": "Доберіть ідеї запитів для сторінки, не сприймаючи оцінки як підтверджений попит.",
+      "purpose": "Поради щодо фраз допомагають точніше описати тему сторінки словами клієнтів.",
       "input": "Укажіть URL-адресу й тему або імпортуйте рядки ключових слів із періодом і джерелом.",
       "next": "Перегляньте ідеї та показники джерела; перевірте попит і релевантність перед вибором запитів."
     }
@@ -138,16 +153,19 @@
     ],
     "en": {
       "about": "Understand which Google queries bring impressions and clicks.",
+      "purpose": "Queries show which searches displayed your site in Google and which led to clicks.",
       "input": "Import GSC rows for a defined period including query, page, clicks and impressions.",
       "next": "Compare queries within the same segment; use CTR and rank opportunities for follow-up."
     },
     "ru": {
       "about": "Узнайте, по каким запросам Google происходят показы и клики.",
+      "purpose": "Запросы показывают, по каким словам сайт появлялся в Google и какие из них принесли клики.",
       "input": "Импортируйте строки GSC за известный период: запрос, страницу, клики и показы.",
       "next": "Сравнивайте запросы в одном сегменте; затем изучите возможности CTR и позиций."
     },
     "uk": {
       "about": "Дізнайтеся, за якими запитами Google відбуваються покази й кліки.",
+      "purpose": "Запити показують, за якими словами сайт з’являвся в Google і які з них принесли кліки.",
       "input": "Імпортуйте рядки GSC за визначений період: запит, сторінку, кліки й покази.",
       "next": "Порівнюйте запити в одному сегменті; далі перегляньте можливості CTR і позицій."
     }
@@ -163,16 +181,19 @@
     ],
     "en": {
       "about": "Track observed search-result positions for a query and location.",
+      "purpose": "Ranking history helps identify searches where your site has lost visibility.",
       "input": "Import a dated SERP snapshot with query, location, URLs and positions; keep source context.",
       "next": "Compare like-for-like positions; an imported snapshot is not independently verified."
     },
     "ru": {
       "about": "Отслеживайте наблюдаемые позиции выдачи по запросу и региону.",
+      "purpose": "История позиций помогает заметить потерю видимости по важным запросам.",
       "input": "Импортируйте датированный снимок выдачи: запрос, регион, URL и позиции; сохраните сведения об источнике.",
       "next": "Сравнивайте сопоставимые позиции; импортированный снимок независимо не проверен."
     },
     "uk": {
       "about": "Відстежуйте спостережувані позиції видачі за запитом і регіоном.",
+      "purpose": "Історія позицій допомагає помітити втрату видимості за важливими запитами.",
       "input": "Імпортуйте датований знімок видачі: запит, регіон, URL-адреси й позиції; збережіть відомості про джерело.",
       "next": "Порівнюйте зіставні позиції; імпортований знімок незалежно не перевірено."
     }
@@ -188,16 +209,19 @@
     ],
     "en": {
       "about": "Compare the supplied pages and keywords of competitors.",
+      "purpose": "Comparing competing sites helps identify pages and topics worth improving.",
       "input": "Import pages and keywords with a common period and source; use the comparison scope consistently.",
       "next": "Review differences in supplied coverage; validate specific opportunities against the pages."
     },
     "ru": {
       "about": "Сравните предоставленные данные страниц и запросов конкурентов.",
+      "purpose": "Сравнение с конкурентами помогает выбрать страницы и темы, которые стоит доработать.",
       "input": "Импортируйте страницы и запросы за общий период из сопоставимого источника.",
       "next": "Изучите различия в охвате; проверьте конкретные возможности по самим страницам."
     },
     "uk": {
       "about": "Порівняйте надані дані сторінок і запитів конкурентів.",
+      "purpose": "Порівняння з конкурентами допомагає вибрати сторінки й теми для доопрацювання.",
       "input": "Імпортуйте сторінки й запити за спільний період із зіставного джерела.",
       "next": "Перегляньте відмінності в охопленні; перевірте конкретні можливості за самими сторінками."
     }
@@ -213,16 +237,19 @@
     ],
     "en": {
       "about": "Identify missing query or topic coverage in the supplied comparison.",
+      "purpose": "Content gaps highlight visitor questions your site may leave unanswered.",
       "input": "Provide pages and keyword observations for the same period and comparable scope.",
       "next": "Prioritize relevant gaps; check intent and avoid adding irrelevant text."
     },
     "ru": {
       "about": "Найдите пробелы в охвате запросов или тем по переданным данным сравнения.",
+      "purpose": "Пробелы в контенте подсказывают, какие вопросы посетителей остались без ответа.",
       "input": "Предоставьте страницы и наблюдения по запросам за один период и сопоставимый охват.",
       "next": "Выберите релевантные пробелы; проверьте намерение пользователя и не добавляйте лишний текст."
     },
     "uk": {
       "about": "Знайдіть прогалини в охопленні запитів або тем за наданими даними порівняння.",
+      "purpose": "Прогалини в матеріалах підказують, які запитання відвідувачів залишилися без відповіді.",
       "input": "Надайте сторінки й спостереження за запитами за один період і зіставне охоплення.",
       "next": "Виберіть релевантні прогалини; перевірте намір користувача й не додавайте зайвий текст."
     }
@@ -238,16 +265,19 @@
     ],
     "en": {
       "about": "Check whether page content addresses the supplied search query or review imported AI observations.",
+      "purpose": "Search intent helps you choose a useful format, such as a guide or a product listing.",
       "input": "Provide HTML and query for exact word matching, or dated AI evidence with provider and model.",
       "next": "Distinguish exact word coverage from semantic intent; review suggestions against evidence."
     },
     "ru": {
       "about": "Оцените соответствие страницы запросу или изучите импортированные наблюдения ИИ.",
+      "purpose": "Цель запроса помогает выбрать подходящий формат страницы, например инструкцию или каталог.",
       "input": "Передайте HTML и запрос для точного сопоставления слов либо датированные данные ИИ с указанием провайдера и модели.",
       "next": "Отделяйте точное совпадение слов от смыслового намерения; проверяйте рекомендации по доказательствам."
     },
     "uk": {
       "about": "Оцініть відповідність сторінки запиту або перегляньте імпортовані спостереження ШІ.",
+      "purpose": "Мета запиту допомагає вибрати доречний формат сторінки, наприклад інструкцію або каталог.",
       "input": "Надайте HTML і запит для точного зіставлення слів або датовані дані ШІ із зазначенням провайдера й моделі.",
       "next": "Відокремлюйте точний збіг слів від змістового наміру; перевіряйте рекомендації за доказами."
     }
@@ -263,16 +293,19 @@
     ],
     "en": {
       "about": "Review imported AI suggestions against page facts rather than treating model output as proof.",
+      "purpose": "An AI review suggests potential changes. Check each suggestion against the original text.",
       "input": "Supply dated observations, provider, model, facts and suggestions linked to those facts.",
       "next": "Review only supported suggestions and validate proposed edits on the page."
     },
     "ru": {
       "about": "Изучите предложения ИИ по фактам страницы, не принимая ответ модели за доказательство.",
+      "purpose": "Разбор с помощью ИИ даёт гипотезы для правок. Сверяйте их с исходным текстом.",
       "input": "Предоставьте датированные наблюдения, провайдера, модель, факты и предложения, связанные с фактами.",
       "next": "Проверьте обоснованные предложения и вручную оцените изменения на странице."
     },
     "uk": {
       "about": "Перегляньте пропозиції ШІ за фактами сторінки, не сприймаючи відповідь моделі як доказ.",
+      "purpose": "Аналіз за допомогою ШІ дає ідеї для змін. Звіряйте їх з оригінальним текстом.",
       "input": "Надайте датовані спостереження, провайдера, модель, факти й пропозиції, пов’язані з фактами.",
       "next": "Перевірте обґрунтовані пропозиції та вручну оцініть зміни на сторінці."
     }
@@ -289,16 +322,19 @@
     ],
     "en": {
       "about": "Review page signals that may help answer systems understand content.",
+      "purpose": "This check looks at how easy it is to identify facts and sources. It cannot guarantee a citation in AI answers.",
       "input": "Select a URL and provide HTML; actual AI mentions require separate observations.",
       "next": "Review readiness signals separately from measured citations or mentions."
     },
     "ru": {
       "about": "Проверьте сигналы страницы, помогающие системам ответов понимать контент.",
+      "purpose": "Проверка показывает, насколько легко выделить факты и источники на странице. Попадание в ответы ИИ не гарантировано.",
       "input": "Выберите URL и добавьте HTML; реальные упоминания ИИ требуют отдельных наблюдений.",
       "next": "Оценивайте готовность отдельно от измеренных цитат и упоминаний."
     },
     "uk": {
       "about": "Перевірте сигнали сторінки, які допомагають системам відповідей розуміти вміст.",
+      "purpose": "Перевірка показує, наскільки легко знайти факти та джерела на сторінці. Потрапляння у відповіді ШІ не гарантоване.",
       "input": "Виберіть URL-адресу й додайте HTML; реальні згадки ШІ потребують окремих спостережень.",
       "next": "Оцінюйте готовність окремо від виміряних цитат і згадок."
     }
@@ -314,16 +350,19 @@
     ],
     "en": {
       "about": "Measure brand mentions and supplied citations in a set of AI answers.",
+      "purpose": "Mentions show which of the collected AI responses refer to your brand.",
       "input": "Provide the entity and dated answers, prompts, providers, models and citations.",
       "next": "Compare equivalent prompts and models; a mention is not the same as a citation."
     },
     "ru": {
       "about": "Измерьте упоминания бренда и переданные цитаты в наборе ответов ИИ.",
+      "purpose": "Упоминания показывают, в каких из собранных ответов ИИ встречается ваш бренд.",
       "input": "Передайте сущность и датированные ответы, запросы, провайдеров, модели и ссылки.",
       "next": "Сравнивайте одинаковые запросы и модели; упоминание не равно цитированию."
     },
     "uk": {
       "about": "Виміряйте згадки бренду й надані цитати в наборі відповідей ШІ.",
+      "purpose": "Згадки показують, у яких зі зібраних відповідей ШІ трапляється ваш бренд.",
       "input": "Надайте сутність і датовані відповіді, запити, провайдерів, моделі та посилання.",
       "next": "Порівнюйте однакові запити й моделі; згадка не дорівнює цитуванню."
     }
@@ -339,16 +378,19 @@
     ],
     "en": {
       "about": "Review performance and Core Web Vitals from supplied measurements.",
+      "purpose": "Performance metrics help distinguish slow loading from delays when people interact with the page.",
       "input": "Import dated lab or field observations with available LCP, INP, CLS or other supported metrics.",
       "next": "Compare lab and field data separately and retest the same device after changes."
     },
     "ru": {
       "about": "Проверьте производительность и Core Web Vitals по переданным измерениям.",
+      "purpose": "Замеры помогают отличить медленную загрузку от задержек при взаимодействии со страницей.",
       "input": "Импортируйте датированные лабораторные или полевые данные с доступными LCP, INP, CLS и другими поддерживаемыми метриками.",
       "next": "Разделяйте лабораторные и полевые данные; после изменений повторите замер на том же устройстве."
     },
     "uk": {
       "about": "Перевірте продуктивність і Core Web Vitals за наданими вимірюваннями.",
+      "purpose": "Виміри допомагають відрізнити повільне завантаження від затримок під час взаємодії зі сторінкою.",
       "input": "Імпортуйте датовані лабораторні або польові дані з доступними LCP, INP, CLS та іншими підтримуваними метриками.",
       "next": "Розрізняйте лабораторні й польові дані; після змін повторіть вимір на тому самому пристрої."
     }
@@ -365,16 +407,19 @@
     ],
     "en": {
       "about": "Review mobile markup or supplied viewport and content-width observations.",
+      "purpose": "Mobile checks highlight possible obstacles to reading and navigation on small screens.",
       "input": "Provide HTML or dated viewport and content widths for the selected mode.",
       "next": "Review measured signals; test layout and interactions on a real mobile device."
     },
     "ru": {
       "about": "Проверьте мобильную разметку или переданные измерения ширины экрана и контента.",
+      "purpose": "Мобильная проверка помогает найти препятствия для чтения и навигации на небольшом экране.",
       "input": "Предоставьте HTML либо датированные значения viewport и ширины контента в выбранном режиме.",
       "next": "Изучите измеренные сигналы; проверьте отображение и взаимодействие на реальном мобильном устройстве."
     },
     "uk": {
       "about": "Перевірте мобільну розмітку або надані вимірювання ширини екрана й вмісту.",
+      "purpose": "Мобільна перевірка допомагає знайти перешкоди для читання й навігації на малому екрані.",
       "input": "Надайте HTML або датовані значення viewport і ширини вмісту у вибраному режимі.",
       "next": "Перегляньте виміряні сигнали; перевірте відображення та взаємодію на реальному мобільному пристрої."
     }
@@ -390,16 +435,19 @@
     ],
     "en": {
       "about": "Check structured-data markup and its measured issues.",
+      "purpose": "Structured data describes entities on a page, such as products or organizations, for search engines.",
       "input": "Select a page and supply HTML containing the existing structured data.",
       "next": "Review syntax and relevant properties; validity does not guarantee rich results."
     },
     "ru": {
       "about": "Проверьте разметку структурированных данных и обнаруженные проблемы.",
+      "purpose": "Структурированные данные поясняют поисковику, какие объекты описаны на странице, например товары или организации.",
       "input": "Выберите страницу и передайте HTML с существующей структурированной разметкой.",
       "next": "Проверьте синтаксис и нужные свойства; корректная разметка не гарантирует расширенный результат."
     },
     "uk": {
       "about": "Перевірте розмітку структурованих даних і виявлені проблеми.",
+      "purpose": "Структуровані дані пояснюють пошуковику, які об’єкти описано на сторінці, наприклад товари чи організації.",
       "input": "Виберіть сторінку й надайте HTML з наявною структурованою розміткою.",
       "next": "Перевірте синтаксис і потрібні властивості; коректна розмітка не гарантує розширений результат."
     }
@@ -415,16 +463,19 @@
     ],
     "en": {
       "about": "Review image-related markup including available alt, size and format signals.",
+      "purpose": "Find images that may need descriptive text or dimensions to prevent layout shifts.",
       "input": "Provide the selected page HTML; use separate performance evidence to measure actual loading.",
       "next": "Fix confirmed markup issues and retest image accessibility and loading."
     },
     "ru": {
       "about": "Проверьте разметку изображений, включая доступные сигналы alt, размеров и форматов.",
+      "purpose": "Проверка помогает найти изображения без полезной подписи или размеров, из-за которых может сдвигаться текст.",
       "input": "Передайте HTML страницы; используйте отдельные данные производительности для измерения загрузки.",
       "next": "Исправьте подтверждённые проблемы разметки и перепроверьте доступность и загрузку изображений."
     },
     "uk": {
       "about": "Перевірте розмітку зображень, зокрема доступні сигнали alt, розмірів і форматів.",
+      "purpose": "Перевірка допомагає знайти зображення без корисного опису чи розмірів, через які може зміщуватися текст.",
       "input": "Надайте HTML сторінки; використовуйте окремі дані продуктивності для вимірювання завантаження.",
       "next": "Виправте підтверджені проблеми розмітки й повторно перевірте доступність і завантаження зображень."
     }
@@ -440,16 +491,19 @@
     ],
     "en": {
       "about": "Find internal-link signals and opportunities from the supplied page data.",
+      "purpose": "Internal links reveal the paths visitors and crawlers can follow to reach a page.",
       "input": "Provide HTML for the selected URL and relevant page evidence where supported.",
       "next": "Inspect anchors and targets; verify that relevant links work before updating the site."
     },
     "ru": {
       "about": "Найдите сигналы внутренних ссылок и возможности улучшения по данным страницы.",
+      "purpose": "Связи между страницами показывают, как посетители и роботы могут попасть в нужный раздел.",
       "input": "Передайте HTML выбранного URL и, если поддерживается, данные связанных страниц.",
       "next": "Изучите анкоры и цели; проверьте работоспособность релевантных ссылок перед изменениями."
     },
     "uk": {
       "about": "Знайдіть сигнали внутрішніх посилань і можливості покращення за даними сторінки.",
+      "purpose": "Зв’язки між сторінками показують, як відвідувачі й роботи можуть дістатися потрібного розділу.",
       "input": "Надайте HTML вибраної URL-адреси й, якщо підтримується, дані пов’язаних сторінок.",
       "next": "Перегляньте анкори й цілі; перевірте працездатність релевантних посилань перед змінами."
     }
@@ -465,16 +519,19 @@
     ],
     "en": {
       "about": "Review broken-link and redirect observations rather than guessing live HTTP status.",
+      "purpose": "Response codes help locate broken destinations. Links without a recorded response remain unverified.",
       "input": "Provide page HTML and dated HTTP responses for link targets if available.",
       "next": "Fix confirmed target errors; unresolved links still require a real response check."
     },
     "ru": {
       "about": "Проверьте наблюдения по битым ссылкам и редиректам, не угадывая HTTP-статус сайта.",
+      "purpose": "Коды ответа помогают найти неработающие переходы. Ссылки без ответа остаются непроверенными.",
       "input": "Передайте HTML и при наличии датированные HTTP-ответы целевых ссылок.",
       "next": "Исправьте подтверждённые ошибки целей; для неизмеренных ссылок нужна проверка HTTP-ответа."
     },
     "uk": {
       "about": "Перевірте спостереження щодо неробочих посилань і перенаправлень, не вгадуючи HTTP-стан сайту.",
+      "purpose": "Коди відповіді допомагають знайти несправні переходи. Посилання без відповіді залишаються неперевіреними.",
       "input": "Надайте HTML і за наявності датовані HTTP-відповіді цільових посилань.",
       "next": "Виправте підтверджені помилки цілей; для невиміряних посилань потрібна перевірка HTTP-відповіді."
     }
@@ -491,16 +548,19 @@
     ],
     "en": {
       "about": "Review directives and evidence that can affect indexing.",
+      "purpose": "Directives can restrict a page from appearing in search. Confirm actual indexing separately.",
       "input": "Provide URL HTML and available HTTP or crawl evidence; use GSC for separate search observations.",
       "next": "Check conflicting directives; a page eligible for indexing is not proof that it is indexed."
     },
     "ru": {
       "about": "Проверьте директивы и данные, которые могут влиять на индексацию.",
+      "purpose": "Директивы показывают, есть ли ограничения на появление страницы в поиске. Фактическую индексацию нужно подтвердить отдельно.",
       "input": "Передайте HTML URL и доступные HTTP-ответы или данные обхода; используйте GSC для отдельных наблюдений.",
       "next": "Проверьте конфликтующие директивы; возможность индексации не доказывает наличие страницы в индексе."
     },
     "uk": {
       "about": "Перевірте директиви й дані, які можуть впливати на індексацію.",
+      "purpose": "Директиви показують, чи є обмеження для появи сторінки в пошуку. Фактичну індексацію слід підтвердити окремо.",
       "input": "Надайте HTML URL-адреси й доступні HTTP-відповіді або дані сканування; використовуйте GSC для окремих спостережень.",
       "next": "Перевірте суперечливі директиви; можливість індексації не доводить наявність сторінки в індексі."
     }
@@ -516,16 +576,19 @@
     ],
     "en": {
       "about": "Review supplied robots.txt and sitemap evidence for the selected page.",
+      "purpose": "robots.txt defines crawl rules. A sitemap helps crawlers discover important URLs.",
       "input": "Provide HTML and available crawl evidence; do not infer missing files from HTML alone.",
       "next": "Check access and sitemap consistency, then verify the actual files after changes."
     },
     "ru": {
       "about": "Проверьте предоставленные данные robots.txt и sitemap для выбранной страницы.",
+      "purpose": "robots.txt задаёт правила обхода, а карта сайта помогает роботам обнаружить важные URL.",
       "input": "Передайте HTML и доступные данные обхода; не делайте вывод об отсутствии файлов только по HTML.",
       "next": "Изучите доступность и согласованность sitemap, затем перепроверьте реальные файлы."
     },
     "uk": {
       "about": "Перевірте надані дані robots.txt і sitemap для вибраної сторінки.",
+      "purpose": "robots.txt визначає правила сканування, а карта сайту допомагає роботам знайти важливі URL.",
       "input": "Надайте HTML і доступні дані сканування; не робіть висновок про відсутність файлів лише за HTML.",
       "next": "Перегляньте доступність і узгодженість sitemap, потім повторно перевірте реальні файли."
     }
@@ -541,16 +604,19 @@
     ],
     "en": {
       "about": "Review available observations of links to the target domain or page.",
+      "purpose": "Backlinks show which sites link to you and which pages receive those links.",
       "input": "Import the target URL, date, referring links and available link history or scope information.",
       "next": "Review link observations and coverage; no score alone proves a penalty."
     },
     "ru": {
       "about": "Изучите доступные наблюдения о внешних ссылках на домен или страницу.",
+      "purpose": "Внешние ссылки показывают, какие сайты ссылаются на ваши страницы и какие адреса получают ссылки.",
       "input": "Импортируйте целевой URL, дату, ссылки-доноры и доступную историю или сведения об охвате.",
       "next": "Изучите наблюдения и охват; отдельная оценка не доказывает санкцию."
     },
     "uk": {
       "about": "Перегляньте доступні спостереження щодо зовнішніх посилань на домен або сторінку.",
+      "purpose": "Зовнішні посилання показують, які сайти посилаються на ваші сторінки та куди ведуть посилання.",
       "input": "Імпортуйте цільову URL-адресу, дату, посилання-донори й доступну історію або відомості про охоплення.",
       "next": "Перегляньте спостереження й охоплення; окрема оцінка не доводить санкцію."
     }
@@ -566,16 +632,19 @@
     ],
     "en": {
       "about": "Analyze supplied Google Search Console search-performance data.",
+      "purpose": "Google search data helps distinguish fewer impressions from a lower click-through rate.",
       "input": "Choose the GSC property in project statistics or import dated search rows with scope.",
       "next": "Review clicks, impressions, CTR and positions for comparable periods and segments."
     },
     "ru": {
       "about": "Проанализируйте предоставленную поисковую статистику Google Search Console.",
+      "purpose": "Статистика Google помогает отличить снижение числа показов от снижения доли кликов.",
       "input": "Выберите ресурс GSC в статистике проекта или импортируйте строки поиска с периодом и охватом.",
       "next": "Изучите клики, показы, CTR и позиции по сопоставимым периодам и сегментам."
     },
     "uk": {
       "about": "Проаналізуйте надану пошукову статистику Google Search Console.",
+      "purpose": "Статистика Google допомагає відрізнити спад показів від зменшення частки кліків.",
       "input": "Виберіть ресурс GSC у статистиці проєкту або імпортуйте рядки пошуку з періодом і охопленням.",
       "next": "Перегляньте кліки, покази, CTR і позиції за зіставними періодами й сегментами."
     }
@@ -591,16 +660,19 @@
     ],
     "en": {
       "about": "Review supplied GA4 traffic, events and revenue observations.",
+      "purpose": "Visit and event data show what people do after reaching your site.",
       "input": "Choose GA4 property in project statistics or import dated rows with channel, sessions, events and currency.",
       "next": "Review separate session and event metrics; check tracking and attribution scope."
     },
     "ru": {
       "about": "Изучите предоставленные наблюдения GA4 по трафику, событиям и выручке.",
+      "purpose": "Данные о посещениях и событиях помогают понять, что делают люди после перехода на сайт.",
       "input": "Выберите ресурс GA4 в статистике проекта или импортируйте строки с периодом, каналами, сеансами, событиями и валютой.",
       "next": "Изучите сеансы и события отдельно; проверьте сбор данных и область атрибуции."
     },
     "uk": {
       "about": "Перегляньте надані спостереження GA4 щодо трафіку, подій і виторгу.",
+      "purpose": "Дані про відвідування й події допомагають зрозуміти, що роблять люди після переходу на сайт.",
       "input": "Виберіть ресурс GA4 у статистиці проєкту або імпортуйте рядки з періодом, каналами, сеансами, подіями й валютою.",
       "next": "Перегляньте сеанси й події окремо; перевірте збір даних та область атрибуції."
     }
@@ -616,16 +688,19 @@
     ],
     "en": {
       "about": "Find queries with potential click-through improvements in the supplied GSC metrics.",
+      "purpose": "CTR is the share of impressions that lead to clicks. Review search listings with many impressions and a low CTR.",
       "input": "Import query, clicks, impressions and position for the same comparable segment.",
       "next": "Review CTR candidates; test one snippet change and compare similar positions."
     },
     "ru": {
       "about": "Найдите запросы с возможностью улучшения CTR по переданным метрикам GSC.",
+      "purpose": "CTR — доля показов с кликом. Страницы с большим числом показов и низким CTR стоит проверить в выдаче.",
       "input": "Импортируйте запросы, клики, показы и позиции в одном сопоставимом сегменте.",
       "next": "Изучите кандидатов; измените один элемент сниппета и сравните CTR при близких позициях."
     },
     "uk": {
       "about": "Знайдіть запити з можливістю покращення CTR за наданими метриками GSC.",
+      "purpose": "CTR — частка показів із кліком. Перевірте у видачі сторінки з багатьма показами й низьким CTR.",
       "input": "Імпортуйте запити, кліки, покази й позиції в одному зіставному сегменті.",
       "next": "Перегляньте кандидатів; змініть один елемент сніпета й порівняйте CTR за близьких позицій."
     }
@@ -641,16 +716,19 @@
     ],
     "en": {
       "about": "Find opportunities to improve positions based on supplied search metrics.",
+      "purpose": "This report highlights queries where better rankings could bring more visitors.",
       "input": "Import query metrics with clicks, impressions and positions for a defined scope.",
       "next": "Review candidates and ranking URLs; compare the same query and segment after edits."
     },
     "ru": {
       "about": "Найдите возможности улучшения позиций по предоставленным поисковым метрикам.",
+      "purpose": "Отчёт помогает выбрать запросы, по которым улучшение позиции может привлечь больше посетителей.",
       "input": "Импортируйте показатели запросов с кликами, показами и позициями для определённого охвата.",
       "next": "Изучите кандидатов и URL в выдаче; после изменений сравните тот же запрос и сегмент."
     },
     "uk": {
       "about": "Знайдіть можливості покращення позицій за наданими пошуковими метриками.",
+      "purpose": "Звіт допомагає вибрати запити, за якими вища позиція може залучити більше відвідувачів.",
       "input": "Імпортуйте показники запитів із кліками, показами й позиціями для визначеного охоплення.",
       "next": "Перегляньте кандидатів та URL-адреси у видачі; після змін порівняйте той самий запит і сегмент."
     }
@@ -667,16 +745,19 @@
     ],
     "en": {
       "about": "Find traffic and conversion observations that warrant review.",
+      "purpose": "Comparing visits and conversions highlights pages where few visitors complete a purchase or enquiry.",
       "input": "Provide comparable GSC and GA4 extracts for the same scope and period.",
       "next": "Verify event collection before suggesting a page change; never equate clicks and sessions."
     },
     "ru": {
       "about": "Найдите наблюдения по трафику и конверсиям, требующие проверки.",
+      "purpose": "Сравнение посещений и целевых действий помогает найти страницы, где посетители редко завершают заказ или заявку.",
       "input": "Предоставьте сопоставимые выгрузки GSC и GA4 за один период и охват.",
       "next": "Проверьте регистрацию событий до изменения страницы; не приравнивайте клики к сеансам."
     },
     "uk": {
       "about": "Знайдіть спостереження щодо трафіку й конверсій, які потребують перевірки.",
+      "purpose": "Порівняння відвідувань і цільових дій допомагає знайти сторінки, де рідко завершують замовлення чи заявку.",
       "input": "Надайте зіставні вивантаження GSC і GA4 за один період та охоплення.",
       "next": "Перевірте реєстрацію подій до зміни сторінки; не прирівнюйте кліки до сеансів."
     }
@@ -693,16 +774,19 @@
     ],
     "en": {
       "about": "Detect decreases in supplied time-series observations without inferring their cause.",
+      "purpose": "Comparing periods highlights declines and helps prioritize pages for investigation.",
       "input": "Provide ordered dated values; for the daily page mode include complete consecutive days and context.",
       "next": "Review individual alerts and sustained decreases, then investigate source changes and seasonality."
     },
     "ru": {
       "about": "Найдите снижения в переданном временном ряду без предположения об их причине.",
+      "purpose": "Сравнение периодов показывает, где началось снижение и какие страницы стоит проверить первыми.",
       "input": "Передайте упорядоченные значения с датами; для дневного режима страницы добавьте полные последовательные дни и контекст.",
       "next": "Изучите отдельные сигналы и длительные снижения, затем проверьте изменения источника и сезонность."
     },
     "uk": {
       "about": "Знайдіть зниження в наданому часовому ряді без припущення про їх причину.",
+      "purpose": "Порівняння періодів показує, де почався спад і які сторінки варто перевірити першими.",
       "input": "Надайте впорядковані значення з датами; для денного режиму сторінки додайте повні послідовні дні й контекст.",
       "next": "Перегляньте окремі сигнали й тривалі зниження, потім перевірте зміни джерела та сезонність."
     }
@@ -719,16 +803,19 @@
     ],
     "en": {
       "about": "Review supplied trends and query ideas to identify possible growth actions.",
+      "purpose": "Use the report to decide where to focus on visibility, clicks or the checkout experience.",
       "input": "Provide dated history and keyword data with their measurement scope.",
       "next": "Distinguish observed growth from opportunities; test promising tasks in the plan."
     },
     "ru": {
       "about": "Изучите переданные тренды и идеи запросов для выбора возможных действий роста.",
+      "purpose": "Отчёт помогает выбрать, где полезнее улучшить видимость, повысить долю кликов или упростить заказ.",
       "input": "Предоставьте датированную историю и данные ключевых слов с областью измерения.",
       "next": "Отделите наблюдаемый рост от возможностей; проверьте перспективные задачи в плане."
     },
     "uk": {
       "about": "Перегляньте надані тенденції та ідеї запитів для вибору можливих дій зростання.",
+      "purpose": "Звіт допомагає вибрати, де варто поліпшити видимість, збільшити частку кліків чи спростити замовлення.",
       "input": "Надайте датовану історію й дані ключових слів з областю вимірювання.",
       "next": "Відокремте спостережуване зростання від можливостей; перевірте перспективні завдання у плані."
     }
@@ -744,16 +831,19 @@
     ],
     "en": {
       "about": "Turn supplied findings into a prioritized action plan.",
+      "purpose": "The plan turns findings into tasks and helps you decide what to fix first.",
       "input": "Provide findings with their codes and severity; verify evidence before acting.",
       "next": "Review priorities and responsibilities, implement fixes on the site and record a recheck."
     },
     "ru": {
       "about": "Преобразуйте предоставленные проблемы в приоритетный план действий.",
+      "purpose": "План превращает замечания в список задач и помогает определить порядок исправлений.",
       "input": "Предоставьте проблемы с кодами и важностью; проверьте доказательства перед исправлением.",
       "next": "Изучите приоритеты и ответственность, внесите изменения на сайте и зафиксируйте перепроверку."
     },
     "uk": {
       "about": "Перетворіть надані проблеми на пріоритетний план дій.",
+      "purpose": "План перетворює зауваження на завдання й допомагає визначити порядок виправлень.",
       "input": "Надайте проблеми з кодами й важливістю; перевірте докази перед виправленням.",
       "next": "Перегляньте пріоритети й відповідальність, внесіть зміни на сайті та зафіксуйте повторну перевірку."
     }
@@ -769,16 +859,19 @@
     ],
     "en": {
       "about": "Compare fresh evidence with a saved baseline to verify individual fixes.",
+      "purpose": "A recheck shows which findings were resolved, which remain and which are new.",
       "input": "Select the same URL, enter the saved report ID and provide new HTML.",
       "next": "Review resolved, persistent and unmeasured checks; do not equate a missing measurement with a fix."
     },
     "ru": {
       "about": "Сравните свежие данные с сохранённым отчётом, чтобы перепроверить отдельные исправления.",
+      "purpose": "Повторная проверка показывает, какие замечания устранены, какие остались и какие появились впервые.",
       "input": "Выберите тот же URL, укажите ID исходного отчёта и передайте новый HTML.",
       "next": "Изучите устранённые, оставшиеся и неизмеренные проверки; отсутствие измерения не равно исправлению."
     },
     "uk": {
       "about": "Порівняйте свіжі дані зі збереженим звітом, щоб повторно перевірити окремі виправлення.",
+      "purpose": "Повторна перевірка показує, які зауваження усунено, які залишилися та які з’явилися вперше.",
       "input": "Виберіть ту саму URL-адресу, укажіть ID базового звіту й надайте новий HTML.",
       "next": "Перегляньте усунені, залишені й невиміряні перевірки; відсутність вимірювання не дорівнює виправленню."
     }
@@ -795,16 +888,19 @@
     ],
     "en": {
       "about": "Compare supplied before-and-after search and traffic metrics.",
+      "purpose": "Before and after metrics show what changed. Other events may also have affected the result.",
       "input": "Provide the baseline and comparable GSC and GA4 observations with period and scope.",
       "next": "Review measured changes; these alone cannot establish that the fix caused them."
     },
     "ru": {
       "about": "Сравните предоставленные поисковые показатели и трафик до и после изменений.",
+      "purpose": "Сравнение до и после правки показывает изменение метрик. На результат могли повлиять и другие события.",
       "input": "Предоставьте исходные данные и сопоставимые наблюдения GSC и GA4 с периодом и охватом.",
       "next": "Изучите измеренные изменения; сами по себе они не доказывают влияние исправления."
     },
     "uk": {
       "about": "Порівняйте надані пошукові показники й трафік до та після змін.",
+      "purpose": "Порівняння до та після зміни показує динаміку показників. На результат могли вплинути й інші події.",
       "input": "Надайте базові дані й зіставні спостереження GSC і GA4 з періодом та охопленням.",
       "next": "Перегляньте виміряні зміни; самі по собі вони не доводять вплив виправлення."
     }
@@ -820,16 +916,19 @@
     ],
     "en": {
       "about": "Find saved analyses in the current project and revisit their evidence.",
+      "purpose": "Run history helps you trace when an issue first appeared.",
       "input": "Select the authorized project; no external source is needed.",
       "next": "Open the relevant saved report and compare only compatible evidence."
     },
     "ru": {
       "about": "Найдите сохранённые анализы текущего проекта и вернитесь к их доказательствам.",
+      "purpose": "История хранит результаты разных запусков и помогает установить, когда появилась проблема.",
       "input": "Выберите доступный проект; внешний источник не требуется.",
       "next": "Откройте нужный отчёт и сравнивайте только сопоставимые данные."
     },
     "uk": {
       "about": "Знайдіть збережені аналізи поточного проєкту й поверніться до їхніх доказів.",
+      "purpose": "Історія зберігає результати різних запусків і допомагає з’ясувати, коли виникла проблема.",
       "input": "Виберіть доступний проєкт; зовнішнє джерело не потрібне.",
       "next": "Відкрийте потрібний звіт і порівнюйте лише зіставні дані."
     }
@@ -846,16 +945,19 @@
     ],
     "en": {
       "about": "Evaluate selected monitoring rules using supplied readings or configure a local schedule.",
+      "purpose": "Monitoring helps you spot a metric that has crossed the selected threshold.",
       "input": "Provide rules and dated readings, or rules and a supported schedule. Scheduled execution requires the operator worker.",
       "next": "Review alerts and unmeasured rules; verify delivery separately when notifications are configured."
     },
     "ru": {
       "about": "Проверьте правила мониторинга по переданным показателям или настройте локальное расписание.",
+      "purpose": "Отслеживание изменений помогает заметить, что показатель вышел за выбранный предел.",
       "input": "Передайте правила и датированные показатели либо правила и поддерживаемое расписание. Для расписания нужен рабочий процесс оператора.",
       "next": "Изучите предупреждения и неизмеренные правила; доставку уведомлений проверьте отдельно при подключении."
     },
     "uk": {
       "about": "Перевірте правила моніторингу за наданими показниками або налаштуйте локальний розклад.",
+      "purpose": "Відстеження змін допомагає помітити, коли показник вийшов за вибрану межу.",
       "input": "Надайте правила й датовані показники або правила та підтримуваний розклад. Для розкладу потрібен робочий процес оператора.",
       "next": "Перегляньте попередження й невиміряні правила; доставлення сповіщень перевірте окремо після підключення."
     }
@@ -871,16 +973,19 @@
     ],
     "en": {
       "about": "Open an authorized saved analysis and export its available results.",
+      "purpose": "A saved report records the page at the time of analysis and helps your team discuss fixes.",
       "input": "Provide a saved report ID from the current project.",
       "next": "Review evidence and limitations before sharing the PDF or CSV; open the original report for rechecking."
     },
     "ru": {
       "about": "Откройте доступный сохранённый анализ и экспортируйте его результаты.",
+      "purpose": "Сохранённый отчёт фиксирует состояние страницы на дату анализа. Его можно использовать для обсуждения правок.",
       "input": "Укажите ID сохранённого отчёта текущего проекта.",
       "next": "Изучите доказательства и ограничения перед отправкой PDF или CSV; для перепроверки откройте исходный отчёт."
     },
     "uk": {
       "about": "Відкрийте доступний збережений аналіз та експортуйте його результати.",
+      "purpose": "Збережений звіт фіксує стан сторінки на дату аналізу. Його можна використати для обговорення змін.",
       "input": "Укажіть ID збереженого звіту поточного проєкту.",
       "next": "Перегляньте докази й обмеження перед надсиланням PDF або CSV; для повторної перевірки відкрийте вихідний звіт."
     }
@@ -897,16 +1002,19 @@
     ],
     "en": {
       "about": "Explore imported query demand and difficulty for a selected scope.",
+      "purpose": "Groups of similar searches help you decide which topics deserve dedicated pages.",
       "input": "Import dated keyword rows and available demand, difficulty, intent and target URL.",
       "next": "Review source estimates and choose relevant queries rather than assuming future traffic."
     },
     "ru": {
       "about": "Изучите импортированные данные спроса по запросам и сложности для выбранного охвата.",
+      "purpose": "Группы похожих запросов помогают понять, каким темам нужны отдельные страницы.",
       "input": "Импортируйте датированные ключевые слова с доступными показателями спроса, сложности, намерения и целевым URL.",
       "next": "Изучите оценки источника и выберите релевантные запросы, не предполагая будущий трафик."
     },
     "uk": {
       "about": "Перегляньте імпортовані дані попиту за запитами й складності для вибраного охоплення.",
+      "purpose": "Групи схожих запитів допомагають зрозуміти, для яких тем потрібні окремі сторінки.",
       "input": "Імпортуйте датовані ключові слова з доступними показниками попиту, складності, наміру й цільовою URL-адресою.",
       "next": "Перегляньте оцінки джерела й виберіть релевантні запити, не припускаючи майбутній трафік."
     }
@@ -922,16 +1030,19 @@
     ],
     "en": {
       "about": "Find query overlap between pages in supplied search data.",
+      "purpose": "When several URLs appear for the same search, check whether your pages compete with each other.",
       "input": "Import dated GSC rows with query, URL, clicks and impressions in comparable segments.",
       "next": "Review overlapping URLs and intent; overlap alone does not prove a ranking problem."
     },
     "ru": {
       "about": "Найдите пересечения запросов между страницами по переданным поисковым данным.",
+      "purpose": "Если по одному запросу появляются разные URL сайта, проверьте, не конкурируют ли страницы между собой.",
       "input": "Импортируйте датированные строки GSC с запросами, URL, кликами и показами по сопоставимым сегментам.",
       "next": "Изучите пересекающиеся URL и намерение; само пересечение не доказывает проблему ранжирования."
     },
     "uk": {
       "about": "Знайдіть перетини запитів між сторінками за наданими пошуковими даними.",
+      "purpose": "Якщо за одним запитом з’являються різні URL сайту, перевірте, чи не конкурують сторінки між собою.",
       "input": "Імпортуйте датовані рядки GSC із запитами, URL-адресами, кліками й показами за зіставними сегментами.",
       "next": "Перегляньте URL-адреси, що перетинаються, та намір; сам перетин не доводить проблему ранжування."
     }
@@ -947,16 +1058,19 @@
     ],
     "en": {
       "about": "Allocate supplied order revenue to observed touchpoints using a selected attribution model.",
+      "purpose": "Linking orders to visit sources helps estimate how much revenue came from search traffic.",
       "input": "Provide a period, currency, supported model and orders with revenue and dated touchpoints.",
       "next": "Review allocation and model limits; allocation is not proof of incremental revenue."
     },
     "ru": {
       "about": "Распределите предоставленную выручку заказов по наблюдаемым точкам контакта в выбранной модели атрибуции.",
+      "purpose": "Связь заказов с источниками посещений помогает оценить вклад поискового трафика в выручку.",
       "input": "Предоставьте период, валюту, поддерживаемую модель и заказы с выручкой и датированными точками контакта.",
       "next": "Изучите распределение и ограничения модели; атрибуция не доказывает прирост выручки."
     },
     "uk": {
       "about": "Розподіліть наданий виторг замовлень за спостережуваними точками контакту у вибраній моделі атрибуції.",
+      "purpose": "Зв’язок замовлень із джерелами відвідувань допомагає оцінити внесок пошукового трафіку в дохід.",
       "input": "Надайте період, валюту, підтримувану модель й замовлення з виторгом і датованими точками контакту.",
       "next": "Перегляньте розподіл та обмеження моделі; атрибуція не доводить приріст виторгу."
     }
@@ -972,16 +1086,19 @@
     ],
     "en": {
       "about": "Review priorities and evidence from an existing saved report.",
+      "purpose": "The assistant suggests actions based on your analysis. Review the evidence for each recommendation.",
       "input": "Provide the current project report ID and a supported review intent.",
       "next": "Review report-based guidance; use the project plan to act on confirmed findings."
     },
     "ru": {
       "about": "Изучите приоритеты и доказательства существующего сохранённого отчёта.",
+      "purpose": "Помощник предлагает варианты действий по результатам анализа. Проверьте основания каждой рекомендации.",
       "input": "Укажите ID отчёта текущего проекта и поддерживаемую цель просмотра.",
       "next": "Изучите подсказки по отчёту; используйте план проекта для работы с подтверждёнными проблемами."
     },
     "uk": {
       "about": "Перегляньте пріоритети й докази наявного збереженого звіту.",
+      "purpose": "Помічник пропонує варіанти дій за результатами аналізу. Перевірте підстави кожної рекомендації.",
       "input": "Укажіть ID звіту поточного проєкту й підтримувану мету перегляду.",
       "next": "Перегляньте підказки за звітом; використовуйте план проєкту для роботи з підтвердженими проблемами."
     }
