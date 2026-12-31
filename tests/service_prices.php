@@ -10,7 +10,6 @@ function sheet(string|array $mode,string $input='',int $expected=0):string {
  if(proc_close($p)!==$expected||($expected&&($mode==='--candidate'||is_array($mode))&&$output!==''))throw new RuntimeException('Unexpected sheet result '.$err);
  return $output;
 }
-putenv('AIVISIORY_PAYMENT_COST_BPS');
 $path=__DIR__.'/../config/verified_fixed_prices.json';
 $before=hash_file('sha256',$path);
 $template=sheet('--template');
@@ -58,25 +57,17 @@ try{
  file_put_contents($tmp,'{');
  if(count(FixedJobQuoteRegistry::commercialBlocks($ids,$tmp))!==35)throw new RuntimeException('Invalid registry');
 }finally{unlink($tmp);}
-// Synthetic blended rate, unrelated to any merchant's actual PayPal tariff.
+// A payment receipt must never influence the 35 retail quotes or their margin floor.
+putenv('AIVISIORY_PAYMENT_COST_BPS=0');
+$boundary=str_replace('3001,2','6000,2',$csv);
+$withoutFees=sheet('--candidate',$boundary);
 putenv('AIVISIORY_PAYMENT_COST_BPS=400');
-$boundary=str_replace('3001,2','5200,2',$csv);
-$withFees=json_decode(sheet('--candidate',$boundary),true,64,JSON_THROW_ON_ERROR);
-if(count($withFees['services'])!==35)throw new RuntimeException('Partial price sheet');
-foreach($withFees['services'] as $id=>$item){
- if($item['payment_cost_bps']!==400||$item['client_price_cents']!==2)throw new RuntimeException('Fee not preserved');
- $item['max_variable_cost_micro_usd']++;
- try{FixedJobQuoteRegistry::checkCommercialItem($id,$item);throw new RuntimeException('Fee bypass');}
- catch(DomainException $e){if($e->getMessage()!=='MARGIN_BELOW_TARGET')throw $e;}
+if(sheet('--candidate',$boundary)!==$withoutFees)throw new RuntimeException('Payment cost changed retail prices');
+foreach(json_decode($withoutFees,true,64,JSON_THROW_ON_ERROR)['services'] as $id=>$item){
+ if(array_key_exists('payment_cost_bps',$item))throw new RuntimeException('Payment cost leaked into price');
+ FixedJobQuoteRegistry::checkCommercialItem($id,$item+['payment_cost_bps'=>400]);
 }
-$below=str_replace('5200,2','5201,2',$boundary);
-sheet('--candidate',$below,2);
-$floor=json_decode(sheet('--check',$below,2),true,64,JSON_THROW_ON_ERROR);
-if($floor['services']['page_seo']['minimum_price_cents']!==3)throw new RuntimeException('Fee rounding');
-foreach(['-1','3000','4%','2.5',''] as $bad){
- putenv('AIVISIORY_PAYMENT_COST_BPS='.$bad);
- sheet('--candidate',$csv,2);
-}
+sheet('--candidate',str_replace('6000,2','6001,2',$boundary),2);
 putenv('AIVISIORY_PAYMENT_COST_BPS');
 if(hash_file('sha256',$path)!==$before)throw new RuntimeException('Active prices modified');
 echo "PASS 35-service sheet, approval, rounding, expiry, duplicates, registry and provider cap\n";

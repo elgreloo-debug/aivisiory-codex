@@ -49,8 +49,7 @@ final class FixedJobQuoteRegistry {
    if(!is_int($cost)||$cost<=0||$cost>900000000000000||$ceiling<0||$cost<$ceiling)throw new \DomainException('COST_NOT_VERIFIED');
    if(!is_string($expiry)||!preg_match('/^(20[0-9]{2})-([0-9]{2})-([0-9]{2})$/D',$expiry,$date)
       ||!checkdate((int)$date[2],(int)$date[3],(int)$date[1])||$expiry<gmdate('Y-m-d'))throw new \DomainException('STALE_PRICE');
-   $processing=array_key_exists('payment_cost_bps',$item)?$item['payment_cost_bps']:0;
-   if($item['client_price_cents']<TargetMarginPolicy::serviceFloor($cost,$processing))throw new \DomainException('MARGIN_BELOW_TARGET');
+   if(!TargetMarginPolicy::calculate($cost,$item['client_price_cents'],7000)['target_met'])throw new \DomainException('MARGIN_BELOW_TARGET');
   }
   return ['service_id'=>$serviceId,'currency'=>'USD','price_status'=>'ESTIMATE_VERIFIED_INPUTS','billing_model'=>'FIXED_PRICE','client_price_cents'=>$item['client_price_cents']];
  }

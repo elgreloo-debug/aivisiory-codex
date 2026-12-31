@@ -66,11 +66,6 @@ foreach($lines as $line){
  $rows[$fields[0]]=array_combine($header,$fields);
 }
 if(count($rows)!==count($ids))rejectSheet('INCOMPLETE_CATALOG');
-// Private pricing input only. 100 bps = 1% of gross receipts, including fixed fees.
-// Measure across all funding methods. Exclude these fees from variable service costs.
-$rate=getenv('AIVISIORY_PAYMENT_COST_BPS');
-if($rate!==false&&(!preg_match('/^(0|[1-9][0-9]{0,3})$/D',$rate)||(int)$rate>=3000))rejectSheet('INVALID_PROCESSING_RATE');
-$processing=(int)$rate;
 $prices=$report=[];
 foreach($ids as $id){
  $row=$rows[$id];
@@ -79,10 +74,10 @@ foreach($ids as $id){
  $errors=[];
  $minimum=null;
  if(!preg_match('/^[1-9][0-9]{0,14}$/D',$cost)||(int)$cost>900000000000000)$errors[]='INVALID_COST';
- else $minimum=TargetMarginPolicy::serviceFloor((int)$cost,$processing);
+ else $minimum=TargetMarginPolicy::demoAtTarget((int)$cost,7000)['minimum_price_cents_for_target'];
  if(!FixedJobQuoteRegistry::validCostReference($row['cost_reference']))$errors[]='COST_REFERENCE_REQUIRED';
  if($row['approval']!=='APPROVED')$errors[]='APPROVAL_REQUIRED';
- $item=['verified'=>true,'payment_cost_bps'=>$processing,'billing_model'=>'FIXED_PRICE','currency'=>'USD',
+ $item=['verified'=>true,'billing_model'=>'FIXED_PRICE','currency'=>'USD',
   'client_price_cents'=>preg_match('/^[1-9][0-9]{0,8}$/D',$price)?(int)$price:null,
   'max_variable_cost_micro_usd'=>$minimum===null?null:(int)$cost,'valid_until_utc'=>$row['valid_until_utc'],
   'cost_reference'=>$row['cost_reference']];
@@ -93,6 +88,6 @@ foreach($ids as $id){
 }
 $ok=count($prices)===count($ids);
 if($mode==='--candidate'&&!$ok)rejectSheet('BLOCKED_USE_CHECK');
-$result=$mode==='--candidate'?['services'=>$prices]:['payment_cost_bps'=>$rate===false?null:$processing,'approved_rows'=>count($prices),'services'=>$report];
+$result=$mode==='--candidate'?['services'=>$prices]:['approved_rows'=>count($prices),'services'=>$report];
 echo json_encode($result,JSON_THROW_ON_ERROR|JSON_PRETTY_PRINT)."\n";
 exit($ok?0:2);
