@@ -1,5 +1,5 @@
 """Offline end-to-end checks. Run in the disposable MySQL environment from the repository root."""
-import json,os,pathlib,subprocess,socket,tempfile,time
+import sys,secrets,json,os,pathlib,subprocess,socket,tempfile,time
 from playwright.sync_api import sync_playwright
 root=pathlib.Path(__file__).resolve().parents[1]
 os.chdir(root)
@@ -37,7 +37,12 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
     sock.bind(('127.0.0.1',0));address='127.0.0.1:'+str(sock.getsockname()[1]);sock.close()
     base='http://'+address
     args=[php,'-d','display_errors=stderr','-d','session.save_path='+tmp]
-    mock=os.getenv('AIVISIORY_ENABLE_MOCK_WORKFLOW')=='YES'
+    mock='--wallet-rehearsal' in sys.argv or os.getenv('AIVISIORY_ENABLE_MOCK_WORKFLOW')=='YES'
+    if mock:
+        if os.getenv('AIVISIORY_ENV')!='test' or not os.getenv('AIVISIORY_DSN','').startswith('mysql:host=127.0.0.1;'):
+            raise SystemExit('Loopback test database required')
+        os.environ.update(AIVISIORY_ENABLE_MOCK_WORKFLOW='YES',AIVISIORY_MOCK_QUOTE_TTL='600',
+                          AIVISIORY_RATE_SECRET=secrets.token_hex(32))
     server=subprocess.Popen(args+['-S',address,'-t','public','scripts/dev_router.php'],stderr=subprocess.DEVNULL)
     try:
         with sync_playwright() as pw:
@@ -104,7 +109,7 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                         code,replay=post('job-billing',req)
                         assert code==200 and all(r['replayed'] and r['charged_cents']==125 for r in replay['reservations'].values())
                         assert balance('check')==[5000-count*125,0,count]
-                        print('PASS batch consent, binding, reservations, worker settlement and replay',flush=True)
+                        print('PASS wallet',count,'jobs, consent, binding, reservations, worker settlement and replay',flush=True)
                     if mock and locale=='ru':
                         paid(12)
                     elif not mock:

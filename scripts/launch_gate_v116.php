@@ -32,7 +32,8 @@ if(in_array('--client-local',$argv,true)){
       'factor_history'=>[PHP_BINARY,'tests/integration/factor_persistence_v513.php','--json'],
       'services'=>[PHP_BINARY,'tests/integration/service_acceptance_v515.php','--json','--visual'],
       'account'=>['python3','tests/integration/account_http_v269.py'],
-      'browser'=>['python3','tests/client_browser.py']];
+      'batch_release'=>[PHP_BINARY,'tests/integration/partial_worker.php'],
+      'browser'=>['python3','tests/client_browser.py','--wallet-rehearsal']];
     foreach(['client_audit','wallet_mysql_v142','wallet_reconciliation_mysql_v143','operation_budget','selected_page_scope'] as $test)
         $cases[$test]=[PHP_BINARY,'-d','zend.assertions=1','tests/integration/'.$test.'.php'];
     foreach(['service_prices','api_cost_reference','client_price_preview','client_paypal_live_checkout','client_paypal_live_webhook','client_paypal_http','client_paypal_web'] as $test)
@@ -70,7 +71,12 @@ if(in_array('--client-local',$argv,true)){
                 if(!MigrationInventory::matches($files)||explode("\n",trim($out))!==$expected)throw new RuntimeException();
                 $stats['applied_migrations']=count($files);
             }
-            if($name==='browser'&&substr_count($out,'HTML batch and downloads')!==3)throw new RuntimeException();
+            if($name==='browser'){
+                if(substr_count($out,'HTML batch and downloads')!==3||!str_contains($out,'PASS wallet 12 jobs')||
+                   !str_contains($out,'PASS wallet 35 jobs'))throw new RuntimeException();
+                $stats['demo_batch_sizes']=[12,35];
+            }
+            if($name==='batch_release'&&!str_contains($out,'three releases'))throw new RuntimeException();
             if($name==='factor_controls'||$name==='factor_history'||$name==='services'||$name==='account'){
                 $data=json_decode($out,true,128,JSON_THROW_ON_ERROR);
                 if($name==='factor_controls'){
