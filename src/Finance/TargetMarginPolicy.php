@@ -4,6 +4,13 @@ namespace AIVisiory\Finance;
 
 /** Estimate-only margin arithmetic; it cannot authorize a customer charge. */
 final class TargetMarginPolicy {
+ // One blended processing cost for all retail prices, never a checkout surcharge.
+ // Include fixed fees in the aggregate rate once, not once per wallet operation.
+ public static function serviceFloor(int $costMicroUsd,mixed $processingBps):int {
+  if(!is_int($processingBps)||$processingBps<0||$processingBps>=3000)
+   throw new \DomainException('INVALID_PROCESSING_RATE');
+  return self::demoAtTarget($costMicroUsd,7000+$processingBps)['minimum_price_cents_for_target'];
+ }
  public static function calculate(int $estimatedCostMicroUsd,int $clientPriceCents,int $targetMarginBps=7000):array {
   if($clientPriceCents<1||$clientPriceCents>100000000)throw new \InvalidArgumentException('INVALID_MARGIN_INPUT');
   return self::estimate($estimatedCostMicroUsd,$clientPriceCents,$targetMarginBps);

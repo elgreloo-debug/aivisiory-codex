@@ -40,6 +40,12 @@ final class WalletPage {
   $message=match($data['notice']){'paid'=>$paid,'cancel'=>$cancel,'retry'=>$retry,default=>''};
   $form='<form method="post" action="/aivisiory/dashboard/wallet?lang='.$lang.'"><input type="hidden" name="csrf" value="'.htmlspecialchars($csrf,ENT_QUOTES).'">';
   $html='<h3>PayPal '.($live?'Live':'Sandbox').'</h3><p role="status">'.$label.' '.$message.'</p>';
+  $creditNotice=match($lang){
+   'ru'=>'AIVisiory зачислит всю подтверждённую сумму в USD. Доплаты за PayPal нет.',
+   'uk'=>'AIVisiory зарахує всю підтверджену суму в USD. Доплати за PayPal немає.',
+   default=>'AIVisiory credits the full confirmed USD amount. There is no extra charge for PayPal.'
+  };
+  $html.='<p class="wallet-credit-notice">'.$creditNotice.'</p>';
   $statuses=match($lang){
    'ru'=>['REVIEW'=>'Требуется сверка','DECLINED'=>'Платёж отклонён','REFUNDED'=>'Возврат учтён','REVERSED'=>'Платёж отозван'],
    'uk'=>['REVIEW'=>'Потрібне звіряння','DECLINED'=>'Платіж відхилено','REFUNDED'=>'Повернення враховано','REVERSED'=>'Платіж відкликано'],

@@ -86,6 +86,7 @@ demand(WalletIntegrityAudit::inspect($db,$wallet)['ok']);
 foreach(['en','ru','ua'] as $lang){
     $html=WalletPage::render(['rows'=>[],'topups'=>[],'available_cents'=>0,'reserved_cents'=>0,'next'=>0,
         'live'=>['pending'=>[['provider_order_id'=>$orderId,'amount_cents'=>1025]],'selected'=>$orderId,'notice'=>'']],$lang,'csrf');
+    demand(substr_count($html,'wallet-credit-notice')===1);
     demand(str_contains($html,'paypal_live_confirm')&&str_contains($html,'paypal_live_start')&&str_contains($html,'10.25'));
     demand(str_contains($html,'https://www.paypal.com/checkoutnow?token='.$orderId)&&!str_contains($html,'Sandbox'));
 }
