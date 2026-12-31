@@ -134,7 +134,7 @@ final class FactorPresentation {
    &&is_string($e['metric']??null)&&is_numeric($e[$e['metric']]??null)){
    $lab=$dictionary['lab'];$metric=$e['metric'];
    $value=rtrim(rtrim(number_format($e[$metric],$metric==='cls'?6:2,'.',''),'0'),'.');
-   $check['recommendation']=strtoupper(explode('_',$metric)[0]).' · '.$value.($metric==='cls'?'':' '.$lab['ms']).'. '.$lab[$id];
+   $check['recommendation']=($metric==='response_ms'?$lab['response']:strtoupper(explode('_',$metric)[0])).' · '.$value.($metric==='cls'?'':' '.$lab['ms']).'. '.$lab[$id];
    $check['limitation']=$lab['limit'];
    $check['display_status']=$dictionary['states'][$status];
    return $check;

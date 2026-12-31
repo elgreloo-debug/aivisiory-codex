@@ -365,7 +365,7 @@
   const e=check.evidence, version=e?.measurement_version;
   if(fp.lab&&version===fp.lab.version&&fp.lab[check.code]&&check.status==='OBSERVED'&&Number.isFinite(e[e.metric])){
    const key=e.metric,value=Number(e[key].toFixed(key==='cls'?6:2));
-   check.recommendation=key.split('_')[0].toUpperCase()+' · '+value+(key==='cls'?'':' '+fp.lab.ms)+'. '+fp.lab[check.code];
+   check.recommendation=(key==='response_ms'?fp.lab.response:key.split('_')[0].toUpperCase())+' · '+value+(key==='cls'?'':' '+fp.lab.ms)+'. '+fp.lab[check.code];
    check.limitation=fp.lab.limit;
    check.display_status=fp.states[check.status];
   }

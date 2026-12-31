@@ -63,4 +63,18 @@ foreach([['mobile',[],['C06']],['desktop',['LCP'=>0],['C01','C06']],['mobile',['
     $candidate=$data+['lighthouse'=>['url'=>$url,'device'=>$device,'version'=>'12.8.2','throttling'=>'simulate','metrics'=>$values]];
     if(array_keys($observed($run($candidate)))!==$expected)throw new LogicException('Missing metric became zero');
 }
+foreach(['desktop'=>0,'mobile'=>933.61] as $device=>$ms){
+    $timed=$candidate;
+    $timed['lighthouse']['device']=$device;
+    $timed['lighthouse']['metrics']=['response_ms'=>$ms];
+    $found=$observed($run($timed));
+    if(array_keys($found)!==['C06','C22']||$found['C22']['evidence']['response_ms']!=$ms)
+        throw new LogicException('Document response scope');
+    foreach(['ru','uk','en'] as $lang){
+        $view=FactorPresentation::check($found['C22'],$lang);
+        if(!str_starts_with($view['recommendation'],LabFactorEvidence::labels($lang)['response'].' · '.$ms))
+            throw new LogicException('Response label '.$lang);
+    }
+}
+echo "PASS document response C22 with zero and separate from TTFB\n";
 echo "PASS single-run C01 C03 C05 C17 C21, no inferred INP, TTFB or desktop field p75\n";

@@ -122,3 +122,29 @@ function disposableMysql(string $dir, &$server, ?string $restoreSchema=null): vo
     putenv("AIVISIORY_DB_PASSWORD=$password");
     launchLocal(['php','scripts/migrate.php','--apply'], "$dir/migrate.log");
 }
+
+// Called only for this process's successful local_ci run, after proc_close.
+function retireLocalMysqlData(string $dir): void {
+    $data="$dir/data";
+    $base=realpath(sys_get_temp_dir());
+    if (!$base || !preg_match('/^aiv-ci-[a-f0-9]{12}$/D',basename($dir))
+        || is_link($dir) || realpath($dir)!==$base.'/'.basename($dir)
+        || is_link($data) || realpath($data)!==realpath($dir).'/data'
+        || !is_dir($data) || file_exists("$dir/mysql.pid") || is_link("$dir/mysql.pid")
+        || !is_file("$data/auto.cnf") || !is_dir("$data/mysql")
+        || !str_contains((string)file_get_contents("$dir/mysql.log"),'[MY-010910]')) {
+        throw new RuntimeException('Cannot confirm stopped disposable MySQL directory');
+    }
+    $entries=new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($data,FilesystemIterator::SKIP_DOTS),
+        RecursiveIteratorIterator::CHILD_FIRST
+    );
+    foreach ($entries as $entry) {
+        $path=$entry->getPathname();
+        if ($entry->isLink() || $entry->isFile()) $ok=unlink($path);
+        elseif ($entry->isDir()) $ok=rmdir($path);
+        else $ok=false;
+        if (!$ok) throw new RuntimeException('Cannot retire disposable MySQL files');
+    }
+    if (!rmdir($data)) throw new RuntimeException('Cannot retire disposable MySQL directory');
+}

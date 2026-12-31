@@ -76,6 +76,17 @@ console.log('PASS verified cents only, incomplete or invalid tariff withheld');
  assert.equal(lighthouseBundle(JSON.stringify({...lab,audits}),'',scope,(score,metrics)=>{view={score,metrics};}),out);
  assert.deepEqual(view,{score:0,metrics:{LCP:1234,CLS:0}});
  const bound=lighthouseBundle(JSON.stringify({...lab,audits,configSettings:{formFactor:'mobile',throttlingMethod:'simulate'}}),'',scope);
+ const response={numericUnit:'millisecond',numericValue:933.61,
+  details:{items:[{url,responseTime:933.61}],overallSavingsMs:833.61}};
+ const timed=patch=>JSON.parse(lighthouseBundle(JSON.stringify({...lab,
+  configSettings:{formFactor:'desktop',throttlingMethod:'simulate'},
+  audits:{'server-response-time':{...response,...patch}}}),'',scope)).inputs.pagespeed.lighthouse.metrics;
+ assert.deepEqual(timed({}),{response_ms:933.61});
+ assert.deepEqual(timed({numericValue:0,details:{items:[{url,responseTime:0}]}}),{response_ms:0});
+ for(const patch of [{numericUnit:'second'},{numericValue:833.61},{scoreDisplayMode:'error'},
+  {details:{items:[{url:url+'other',responseTime:933.61}]}},{details:{items:[]}},
+  {details:{items:[null]}},{details:{items:[...response.details.items,...response.details.items]}}])
+  assert.deepEqual(timed(patch),{});
  const imported=JSON.parse(bound).inputs;
  assert.deepEqual(imported.pagespeed.lighthouse.metrics,{LCP:1234,CLS:0});
  assert.equal(make(imported).rows.find(r=>r.service==='pagespeed').page,true);

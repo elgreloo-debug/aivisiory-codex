@@ -429,6 +429,10 @@ try {
 } finally {
     stopLocal($web);
     stopLocal($server);
+    if ($status===0 && $server!==null && getenv("LOCAL_KEEP_MYSQL_DATA")!=="1") {
+        try { retireLocalMysqlData($dir); }
+        catch (Throwable $e) { fwrite(STDERR,"Local cleanup skipped: ".$e->getMessage()."\n"); }
+    }
 }
 if (!$status) echo "PASS LOCAL $profile ",trim(file_get_contents("$dir/revision")),"\n";
 exit($status);

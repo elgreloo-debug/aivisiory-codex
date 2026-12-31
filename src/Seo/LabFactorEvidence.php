@@ -15,6 +15,7 @@ final class LabFactorEvidence
             'C01'=>['lcp_ms',$lcp],
             'C03'=>['cls',$lab['lab_metrics']['cls']],
             'C05'=>['fcp_ms',$lab['lab_metrics']['fcp_ms']],
+            'C22'=>['response_ms',$lab['lab_metrics']['response_ms']??null],
             'C21'=>['tbt_ms',$lab['lab_metrics']['tbt_ms']],
         ];
         if($device==='mobile')$values['C17']=['lcp_ms',$lcp];
@@ -50,6 +51,10 @@ final class LabFactorEvidence
             'C17'=>['Сравните мобильный LCP при тех же настройках замедления. Это тот же замер, что в C01.',
                 'Порівняйте мобільний LCP за тих самих налаштувань уповільнення. Це той самий вимір, що у C01.',
                 'Compare mobile LCP under the same throttling settings. This is the same measurement as C01.'],
+            'response'=>['Ответ сервера','Відповідь сервера','Server response'],
+            'C22'=>['Сравните время ответа основного документа при повторной загрузке. Это один запрос Lighthouse.',
+                'Порівняйте час відповіді основного документа під час повторного завантаження. Це один запит Lighthouse.',
+                'Compare the main document response time on reload. This measures one Lighthouse request.'],
             'C21'=>['Проверьте долгие задачи в основном потоке. TBT отражает суммарное время блокировки, а не INP.',
                 'Перевірте довгі завдання в основному потоці. TBT показує сумарний час блокування, а не INP.',
                 'Inspect long main-thread tasks. TBT measures total blocking time and cannot establish INP.'],

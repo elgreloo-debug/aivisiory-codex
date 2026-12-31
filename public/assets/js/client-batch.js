@@ -179,6 +179,13 @@
    if(audit?.numericUnit===unit&&Number.isFinite(audit.numericValue)&&audit.numericValue>=0&&audit.numericValue<=3600000&&
       audit.errorMessage==null&&audit.scoreDisplayMode!=='error')metrics[label]=audit.numericValue;
   }
+  // Only accept the document's measured duration, never the estimated savings.
+  const response=report.audits?.['server-response-time'],items=response?.details?.items;
+  if(response?.numericUnit==='millisecond'&&response.errorMessage==null&&
+     !['error','notApplicable','manual'].includes(response.scoreDisplayMode)&&
+     Array.isArray(items)&&items.length===1&&items[0]?.url===scope.url&&
+     Number.isFinite(response.numericValue)&&response.numericValue>=0&&response.numericValue<=3600000&&
+     items[0].responseTime===response.numericValue)metrics.response_ms=response.numericValue;
   const device=report.configSettings?.formFactor,throttling=report.configSettings?.throttlingMethod;
   const version=report.lighthouseVersion;
   const complete=['desktop','mobile'].includes(device)&&['simulate','devtools','provided'].includes(throttling)&&/^\d{1,3}(?:\.\d{1,4}){1,3}$/.test(version);

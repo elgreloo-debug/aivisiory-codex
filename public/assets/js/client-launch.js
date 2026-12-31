@@ -59,7 +59,8 @@
     values.push('Lighthouse '+score+'/100');
     for(const [key,value] of Object.entries(metrics)){
      const cls=key==='CLS';
-     values.push(key+' '+value.toLocaleString(lang,{maximumFractionDigits:cls?3:0})+(cls?'':t(' ms',' мс',' мс')));
+     const label=key==='response_ms'?t('Server response','Ответ сервера','Відповідь сервера'):key;
+     values.push(label+' '+value.toLocaleString(lang,{maximumFractionDigits:cls?3:0})+(cls?'':t(' ms',' мс',' мс')));
     }
    });
    bundle.dispatchEvent(new Event('input'));
