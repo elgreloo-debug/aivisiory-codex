@@ -12,6 +12,8 @@ try{
  $url='https://large.example/page';
  $db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')->execute([$t,$p,$url,hash('sha256',$url,true)]);
  $id=(int)$db->lastInsertId();
+ $other=$url.'?variant=2';
+ $db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')->execute([$t,$p,$other,hash('sha256',$other,true)]);
  session_start(\\AIVisiory\\Security\\Security::sessionOptions(false));
  $_SESSION=['tenant_id'=>$t,'user_id'=>$u,'authenticated_at'=>time(),'last_seen_at'=>time(),'credentials_version'=>1,'csrf'=>bin2hex(random_bytes(32))];
  session_write_close();echo json_encode([$p,$id,session_id()]).PHP_EOL;flush();fgets(STDIN);
@@ -91,6 +93,20 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     assert projection.locator('[role=status]').inner_text().endswith('· 3')
                     assert 'MISSING_TITLE' in panel.locator('#client-brief').inner_text()
                     assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth+2'), 'Horizontal overflow'
+                    for w in (360,768,1440):
+                        tab.set_viewport_size({'width':w,'height':900})
+                        assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth+2'), (locale,w)
+                    assert panel.get_by_role('progressbar').get_attribute('aria-label')
+                    assert panel.locator('button').evaluate_all('(buttons)=>buttons.every(b=>b.textContent.trim() || b.getAttribute("aria-label"))')
+                    # Exercise actual event ordering across all workspace scripts.
+                    picker=tab.locator('#workspace-page-picker')
+                    other=picker.locator('option').evaluate_all('(rows)=>rows.find(r=>r.textContent.includes("variant=2")).value')
+                    picker.select_option(other)
+                    assert tab.input_value('#analysis-html')=='' and tab.input_value('#client-bundle')==''
+                    assert panel.locator('button').first.is_disabled() and not panel.locator('#client-brief').count()
+                    picker.select_option(str(page))
+                    assert tab.input_value('#analysis-html')==data['page_seo']['html']
+                    assert panel.locator('button').first.is_enabled()
                     print('PASS Chromium 35 services + 4 modes, wrong project blocked',flush=True)
                     assert not errors,errors
                     print('PASS',locale,width,'HTML batch and downloads',flush=True)

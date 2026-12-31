@@ -40,6 +40,45 @@ function verifyFindings515(string $id,array $result):void{
   &&$result['recommendations']===[],$id.' unexpected findings');
 }
 
+// Optional Poppler checks, without retaining client documents or invoking a shell.
+function render515(string $pdf,string $id,string $lang):int{
+ $file=tmpfile();
+ if(!$file||fwrite($file,$pdf)!==strlen($pdf))throw new RuntimeException('PDF_TEMPFILE');
+ try{
+  $run=static function(array $args)use($file):string{
+   $args[]=stream_get_meta_data($file)['uri'];
+   $process=proc_open($args,[0=>['file','/dev/null','r'],1=>['pipe','w'],2=>STDERR],$pipes);
+   if(!is_resource($process))throw new RuntimeException('POPPLER_UNAVAILABLE');
+   $out=stream_get_contents($pipes[1]);fclose($pipes[1]);
+   if(proc_close($process)!==0||!is_string($out))throw new RuntimeException('PDF_TOOL_FAILURE');
+   return $out;
+  };
+  $heading=['ru'=>'Отчёт сервиса','uk'=>'Звіт сервісу','en'=>'Service report'][$lang];
+  $tree=$run(['pdfinfo','-struct-text']);
+  assertService515(str_contains($tree,'H1 (block)')&&str_contains($tree,$heading)
+   &&!str_contains($tree,"\u{FFFD}"),$id.' '.$lang.' tags or text');
+  $images=$run(['pdftoppm','-scale-to','420','-gray']);
+  $offset=$pages=0;
+  while($offset<strlen($images)){
+   if(!preg_match('/\GP5\s+(\d+)\s+(\d+)\s+255\s/',$images,$m,0,$offset))
+    throw new RuntimeException('BAD_RASTER');
+   $offset+=strlen($m[0]);$w=(int)$m[1];$h=(int)$m[2];
+   $pixels=substr($images,$offset,$w*$h);$offset+=$w*$h;$pages++;
+   assertService515(strlen($pixels)===$w*$h&&$h===420&&$w>250,$id.' raster size');
+   $ink=0;
+   for($y=0;$y<$h;$y++){
+    $line=substr($pixels,$y*$w,$w);
+    $white=substr_count($line,"\xff");$ink+=$w-$white;
+    if($white!==$w)assertService515($y>1&&$y<$h-2&&substr($line,0,2)==="\xff\xff"
+     &&substr($line,-2)==="\xff\xff",$id.' '.$lang.' ink at page edge');
+   }
+   assertService515($ink>50,$id.' blank page');
+  }
+  assertService515($pages>0,$id.' missing pages');
+  return $pages;
+ }finally{fclose($file);}
+}
+
 // Test money in a transaction which is always rolled back. A partial report
 // must never become authorization for charging a real user's wallet.
 function rehearsal515(PDO $db,int $t,int $u,int $p,int $urlId,string $id,array $data):void{
@@ -107,13 +146,15 @@ try{
   try{Store::save($db,$t,$u,$p,$id,$data,$key,'ru',$urlId);throw new LogicException('Changed input replayed');}
   catch(DomainException $e){assertService515($e->getMessage()==='IDEMPOTENCY_CONFLICT',$id.' replay conflict');}
   foreach($stored['result']['recommendations'] as $r)assertService515(isset($r['evidence'],$r['verification_method'],$r['recommendation_id'])&&$r['project_id']===$p,$id.' recommendations');
-  $pdfs=[];foreach(['en','ru','uk'] as $lang){$pdf=Pdf::render($stored,$lang);assertService515(str_starts_with($pdf,'%PDF-1.4')&&str_ends_with($pdf,"%%EOF\n")&&str_contains($pdf,'/ToUnicode')&&strlen($pdf)>10000,$id.' PDF '.$lang);$pdfs[$lang]=strlen($pdf);}
+  $rendered=[];$pdfs=[];foreach(['en','ru','uk'] as $lang){$pdf=Pdf::render($stored,$lang);assertService515(str_starts_with($pdf,'%PDF-1.4')&&str_ends_with($pdf,"%%EOF\n")&&str_contains($pdf,'/ToUnicode')&&strlen($pdf)>10000,$id.' PDF '.$lang);$pdfs[$lang]=strlen($pdf);
+   if(in_array('--visual',$argv,true))$rendered[$lang]=render515($pdf,$id,$lang);
+  }
   $empty=Store::save($db,$t,$u,$p,$id,[],bin2hex(random_bytes(16)),'en',$urlId)['report_id'];$er=Store::get($db,$t,$u,$p,$empty)['result'];assertService515($id==='history'||in_array($er['status'],['NEEDS_DATA','NEEDS_CONNECTION'],true),$id.' empty state');
   try{Store::save($db,$t,$u,$p,$id,['access_token'=>'DEMO_BLOCKED'],bin2hex(random_bytes(16)),'en',$urlId);throw new LogicException('secret accepted');}catch(InvalidArgumentException $e){}
   $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE project_id=? AND user_id=?')->execute([$p,$u]);
   try{Store::get($db,$t,$u,$p,$rid);throw new LogicException('revoked access accepted');}catch(RuntimeException $e){assertService515($e->getMessage()==='FORBIDDEN',$id.' ACL failure');}
   $db->prepare('UPDATE project_memberships SET revoked_at=NULL WHERE project_id=? AND user_id=?')->execute([$p,$u]);
-  $rows[]=['service'=>$id,'wallet_rehearsal'=>'PASS_ROLLED_BACK','finding_control'=>$stored['result']['recommendations']?'EVIDENCE_CHECKED':'EXPECTED_NO_ISSUE','fixture_sha256'=>hash('sha256',json_encode($data)),'valid_and_persisted'=>'PASS','idempotency'=>'PASS','repeat_analysis'=>'PASS','empty_state'=>$er['status'],'recommendations_checked'=>count($stored['result']['recommendations']),'invalid_secret_input'=>'REJECTED','revoked_access'=>'DENIED','localized_pdf_bytes'=>$pdfs,'coverage'=>'BOUNDED_LOCAL_FIXTURE; all provider/semantic branches NOT certified'];
+  $rows[]=['service'=>$id,'wallet_rehearsal'=>'PASS_ROLLED_BACK','finding_control'=>$stored['result']['recommendations']?'EVIDENCE_CHECKED':'EXPECTED_NO_ISSUE','fixture_sha256'=>hash('sha256',json_encode($data)),'valid_and_persisted'=>'PASS','idempotency'=>'PASS','repeat_analysis'=>'PASS','empty_state'=>$er['status'],'recommendations_checked'=>count($stored['result']['recommendations']),'invalid_secret_input'=>'REJECTED','revoked_access'=>'DENIED','rendered_pages'=>$rendered,'localized_pdf_bytes'=>$pdfs,'coverage'=>'BOUNDED_LOCAL_FIXTURE; all provider/semantic branches NOT certified'];
   // Keep rate-limit behavior intact; dispose each isolated case, retaining the shared baseline.
   $db->prepare('DELETE FROM service_alerts WHERE project_id=?')->execute([$p]);$db->prepare('DELETE FROM service_monitor_rules WHERE project_id=?')->execute([$p]);$db->prepare('DELETE FROM service_runs WHERE id IN (?,?,?)')->execute([$rid,$recheck,$empty]);
  }
