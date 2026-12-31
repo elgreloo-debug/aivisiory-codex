@@ -267,8 +267,9 @@
    add(review,'summary',t('Check AI draft','Проверить черновик ИИ','Перевірити чернетку ШІ'));
    add(review,'p',t('Format only. Verify claims before publishing.','Проверяется только формат. Сверьте обещания с фактами перед публикацией.','Перевіряється лише формат. Звірте обіцянки з фактами перед публікацією.'));
    const label=add(review,'label','JSON · title (1–65), description (90–160)');
-   const field=add(label,'textarea'),preview=add(review,'pre');
+   const field=add(label,'textarea'),preview=add(review,'output');
    field.maxLength=8192;
+   preview.style.whiteSpace='pre-wrap';preview.style.overflowWrap='anywhere';
    preview.setAttribute('aria-live','polite');
    field.addEventListener('input',()=>{
     const item=insights.validateMetadata(field.value);

@@ -138,7 +138,15 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     for text in ['CSV','Excel XML']:
                         with tab.expect_download() as download:panel.get_by_text(text,exact=True).click()
                         assert 'large.example/page' in download.value.path().read_text()
-                    assert '<title>Tea</title>' in panel.locator('pre').nth(1).text_content()
+                    assert panel.locator('pre').filter(has_text='<title>Tea</title>').count()==1
+                    review=panel.locator('details:has(> label > textarea[maxlength="8192"])')
+                    review.evaluate("(n) => {for(;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true}")
+                    field=review.locator('textarea')
+                    field.fill(json.dumps({'title':'Tea','description':'a'*90}))
+                    assert review.locator('output').text_content()=='Tea\n'+'a'*90
+                    field.fill(json.dumps({'title':'<b>Tea</b>','description':'a'*90}))
+                    assert 'Tea' not in review.locator('output').text_content()
+                    field.fill('')
                     # Chromium print rendering, not only a check of the export button.
                     tab.evaluate('''() => {
                         document.querySelectorAll('#client-brief details').forEach(d=>d.open=true);
