@@ -45,8 +45,9 @@ if($mode==='--usage-draft'){
  if(!is_array($records)||!array_is_list($records)||!$records)rejectSheet('INVALID_USAGE_LIST');
  $seen=$runs=$byService=[];
  $totals=['REPORTED_TASK'=>0,'TOKEN_ESTIMATE'=>0];
+ $controls=$totals;$controlCount=0;
  foreach($records as $record){
-  if(!is_array($record)||array_diff(array_keys($record),['service_id','run_id','receipt_id','kind','micro_usd','reference_date','billable']))
+  if(!is_array($record)||array_diff(array_keys($record),['service_id','run_id','receipt_id','kind','micro_usd','reference_date','billable','purpose']))
    rejectSheet('INVALID_USAGE_ROW');
   $id=$record['service_id']??null;
   $date=$record['reference_date']??null;
@@ -62,8 +63,17 @@ if($mode==='--usage-draft'){
   if(isset($seen[$receipt]))rejectSheet('DUPLICATE_RECEIPT');
   $seen[$receipt]=true;
   $kind=$record['kind'];
+  // Control runs can use a different URL. Audit the expense without inflating the service price.
+  if(array_key_exists('purpose',$record)&&!in_array($record['purpose'],['service','control'],true))
+   rejectSheet('INVALID_USAGE_PURPOSE');
+  if(($record['purpose']??'service')==='control'){
+   $controlCount++;
+   $controls[$kind]+=$cost;
+   if(array_sum($controls)+array_sum($totals)>900000000000000)rejectSheet('COST_OVERFLOW');
+   continue;
+  }
   $totals[$kind]+=$cost;
-  if(array_sum($totals)>900000000000000)rejectSheet('COST_OVERFLOW');
+  if(array_sum($controls)+array_sum($totals)>900000000000000)rejectSheet('COST_OVERFLOW');
   $byService[$id]??=array_fill_keys(array_keys($totals),0);
   $byService[$id][$kind]+=$cost;
   $sum=($runs[$id][$run]??0)+$cost;
@@ -81,7 +91,9 @@ if($mode==='--usage-draft'){
     'minimum_price_cents'=>$max===null?null:TargetMarginPolicy::demoAtTarget($max,7000)['minimum_price_cents_for_target']];
  }
  echo json_encode(['billable'=>false,'approval_required'=>true,
-  'receipt_count'=>count($seen),'services_with_receipts'=>count($byService),
+  'receipt_count'=>count($seen),'control_receipt_count'=>$controlCount,
+  'control_reported_micro_usd'=>$controls['REPORTED_TASK'],'control_estimated_micro_usd'=>$controls['TOKEN_ESTIMATE'],
+  'services_with_receipts'=>count($byService),
   'reported_task_micro_usd'=>$totals['REPORTED_TASK'],
   'estimated_token_micro_usd'=>$totals['TOKEN_ESTIMATE'],
   'included_micro_usd'=>array_sum($totals),'services'=>$draft],JSON_THROW_ON_ERROR|JSON_PRETTY_PRINT)."\n";

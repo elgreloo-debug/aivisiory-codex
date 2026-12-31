@@ -92,3 +92,14 @@ foreach([[],[$usage,$usage],[['kind'=>'PAYMENT_FEE']+$usage],[['micro_usd'=>0]+$
  sheet('--usage-draft',json_encode($bad),2);
 if(hash_file('sha256',$path)!==$before)throw new RuntimeException('Active prices modified');
 echo "PASS usage aggregation, independent runs, duplicate rejection, no payment fee or invented price\n";
+
+$control=['service_id'=>'backlinks','receipt_id'=>'control-1','purpose'=>'control','kind'=>'REPORTED_TASK']+$usage;
+$split=json_decode(sheet('--usage-draft',json_encode([$usage,$control])),true,64,JSON_THROW_ON_ERROR);
+if($split['control_receipt_count']!==1||$split['receipt_count']!==2||$split['services_with_receipts']!==1||
+ $split['control_reported_micro_usd']!==3000||$split['control_estimated_micro_usd']!==0||
+ $split['included_micro_usd']!==3000||$split['services']['backlinks']['minimum_price_cents']!==null)
+ throw new RuntimeException('Control receipt affected service pricing');
+sheet('--usage-draft',json_encode([$usage,['purpose'=>'control']+$usage]),2);
+sheet('--usage-draft',json_encode([['purpose'=>null]+$usage]),2);
+sheet('--usage-draft',json_encode([['purpose'=>'unknown']+$usage]),2);
+echo "PASS control costs isolated from quote, run maxima and service coverage\n";
