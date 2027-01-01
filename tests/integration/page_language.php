@@ -32,7 +32,14 @@ try {
             $ids[$path]=(int)$db->lastInsertId();
         }
         $html='<html lang="'.$lang.'"><head><meta charset="utf-8"></head><body><main>'.$text.'</main></body></html>';
+        if($path==='/ru/contacts/'){
+            $head='<title>Как связаться с отделом продаж</title><meta name="viewport" content="width=device-width, initial-scale=1">'.
+                '<meta name="description" content="Адрес, телефон и часы работы отдела продаж, информация об оформлении заказа и доставке.">'.
+                '<link rel="canonical" href="'.$url.'">';
+            $html=str_replace('</head><body>',$head.'</head><body><h1>Контакты</h1>',$html);
+        }
         $report=AIVisiory\Seo\PageReportPipeline::analyze($html,$url);
+        if($path==='/ru/contacts/' && $report['issues']!==0)throw new RuntimeException('Expected passing base HTML checks');
         AIVisiory\Seo\PageCheckHistory::save($db,$f->tenant,$p,$ids[$path],$f->user,$report);
         AIVisiory\Seo\ProjectTextSnapshotRepository::storeAnalyzedText($db,$f->tenant,$p,$f->user,$ids[$path],$report,
             AIVisiory\Seo\TrustedVisibleText::extract($html));

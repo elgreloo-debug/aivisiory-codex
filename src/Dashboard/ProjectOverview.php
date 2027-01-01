@@ -211,7 +211,7 @@ final class ProjectOverview
             if(!$data[$kind]&&empty($data['stats']['clear'])){
                 $out.='<p>'.$t('Нет проверок с оценкой.','Немає перевірок з оцінкою.','No scored checks yet.').'</p>';
             }elseif(!$data[$kind]){
-                $out.='<p>'.$t('В последних проверках страниц ошибок не найдено.','В останніх перевірках сторінок помилок не знайдено.','No issues found in the latest page checks.').'</p>';
+                $out.='<p>'.$t('Последние проверки HTML пройдены.','Останні перевірки HTML пройдено.','The latest HTML checks passed.').'</p>';
             }
             $out.='</section>';
         }
@@ -235,8 +235,8 @@ final class ProjectOverview
         $total=(int)$stats[$data['queue']];
         $first=$total?($page-1)*self::SIZE+1:0;
         $out='<div id="av-page-results" data-page="'.$page.'" data-first="'.$first.'" data-total="'.$total.'"><div class="av-filters">';
-        $labels=['all'=>$t('Все','Усі','All'),'issues'=>$t('С ошибками','З помилками','With issues'),
-            'pending'=>$t('Без проверки','Без перевірки','Unchecked'),'clear'=>$t('Без ошибок','Без помилок','Clear')];
+        $labels=['all'=>$t('Все','Усі','All'),'issues'=>$t('Ошибки HTML','Помилки HTML','HTML issues'),
+            'pending'=>$t('Без проверки','Без перевірки','Unchecked'),'clear'=>$t('Без ошибок HTML','Без помилок HTML','No HTML issues')];
         if(!empty($stats['unrated'])||$data['queue']==='unrated')$labels['unrated']=$t('Нет оценки','Немає оцінки','Not scored');
         foreach($labels as $key=>$label){
             $out.='<a data-queue-nav="filter" data-key="'.$key.'" href="'.$filter(['queue'=>$key]).'"'.
@@ -254,6 +254,13 @@ final class ProjectOverview
                 ($active?' aria-current="true"':'').'>'.$label.($active?($asc?' ↓':' ↑'):'').'</a>';
         }
         $out.='</nav>';
+        if($data['queue']==='clear' && $total){
+            $out.='<p class="av-check-scope">'.$t(
+                'Оценка учитывает базовые проверки HTML. Дубли текста и язык страницы проверяются отдельно.',
+                'Оцінка враховує базові перевірки HTML. Дублі тексту й мову сторінки перевіряємо окремо.',
+                'The score covers basic HTML checks. Duplicate text and page language are checked separately.'
+            ).'</p>';
+        }
         if($data['rows']&&!$stats['checked']&&$params['queue_search']===''&&$page===1){
             $out.='<div class="av-first-page"><strong>'.$t('Страницы готовы к проверке','Сторінки готові до перевірки','Pages ready to check').'</strong><p>'.
                 $t('Выберите страницу ниже и нажмите «Проверить». Здесь появятся её SEO-оценка и список ошибок.',
@@ -267,14 +274,14 @@ final class ProjectOverview
             $done=$row['check_id']!==null;
             $href=$done?$action.'&amp;url_id='.$id.'&amp;check_id='.(int)$row['check_id']:$run;
             $status=!$done?$t('Ожидает анализа','Очікує аналізу','Awaiting analysis'):
-                ($row['issues']?$t('Ошибки','Помилки','Issues').' · '.(int)$row['issues']:$t('Нет ошибок','Без помилок','No issues'));
+                ($row['issues']?$t('Ошибки','Помилки','Issues').' · '.(int)$row['issues']:$t('HTML в норме','HTML у нормі','HTML passed'));
             $review=isset($row['duplicate'])||isset($row['text_language'])||isset($row['language_conflict']);
-            if($done && !$row['issues'] && $review)$status=$t('Проверить','Перевірити','Review');
+            if($done && !$row['issues'] && $review)$status='HTML';
             $unrated=$done&&!$row['issues']&&!$row['passed'];
             if($unrated)$status=$t('Нет оценки','Немає оцінки','Not scored');
             $date=$done&&!empty($row['checked_at'])?
                 '<time datetime="'.$e(str_replace(' ','T',$row['checked_at'])).'Z">'.$e($row['checked_at']).' UTC</time>':'';
-            $out.='<div class="av-url" data-page-id="'.$id.'"><a href="'.$href.'">'.$e($row['url']).$date.'</a><a class="'.(!$done?'av-pending':($row['issues']||$review?'av-issues':($unrated?'av-unrated':'av-clear'))).'" href="'.$href.'">'.$status.
+            $out.='<div class="av-url" data-page-id="'.$id.'"><a href="'.$href.'">'.$e($row['url']).$date.'</a><a class="'.(!$done?'av-pending':($row['issues']?'av-issues':($unrated?'av-unrated':'av-clear'))).'" href="'.$href.'">'.$status.
                 ($row['score']===null?'':' · '.round((float)$row['score']).'/100').'</a><a href="'.$run.'">'.
                 ($done?$t('Повторить','Повторити','Recheck'):$t('Проверить','Перевірити','Analyze')).' →</a>';
             $out.='<div class="av-factor-links"><a href="'.$work.'&amp;url_id='.$id.'#page-keywords">'.
@@ -340,7 +347,7 @@ final class ProjectOverview
         if($stats['latest']){
             $latest=$data['recent'][0]??null;
             $href=$latest?self::reportUrl((int)$project['id'],$latest,$lang):'#recent-reports';
-            $out.='<a class="av-latest" href="'.$e($href).'">'.$t('Последняя проверка','Остання перевірка','Latest check').' · '.$e($latest['checked_at']??$stats['latest']).' UTC</a> <span> · '.$t('Ошибок на проверенных страницах','Помилок на перевірених сторінках','Issues across pages').' '.(int)$stats['findings'].'</span>';
+            $out.='<a class="av-latest" href="'.$e($href).'">'.$t('Последняя проверка','Остання перевірка','Latest check').' · '.$e($latest['checked_at']??$stats['latest']).' UTC</a> <span> · '.$t('Ошибок HTML','Помилок HTML','HTML issues').' '.(int)$stats['findings'].'</span>';
         }
         $searchLabel=$t('Поиск по адресу страницы','Пошук за адресою сторінки','Search by page URL');
         $out.='<form id="av-page-search" role="search" aria-label="'.$searchLabel.'" method="get" action="/aivisiory/dashboard#project-overview">';

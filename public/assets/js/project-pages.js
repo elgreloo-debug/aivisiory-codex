@@ -72,7 +72,10 @@
     }else{
       list.replaceChildren(...next.childNodes);
       list.dataset.first=next.dataset.first;
-      if(trigger?.dataset.key)focus=list.querySelector('[data-key="'+trigger.dataset.key+'"]');
+      // The Issues filter and sort share a key. Restore the same control.
+      if(trigger?.dataset.key)focus=Array.from(list.querySelectorAll('[data-queue-nav]')).find(
+        a=>a.dataset.queueNav===trigger.dataset.queueNav&&a.dataset.key===trigger.dataset.key
+      );
     }
     list.dataset.page=next.dataset.page;
     list.dataset.total=String(total);

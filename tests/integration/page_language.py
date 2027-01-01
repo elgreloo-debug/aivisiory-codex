@@ -59,6 +59,24 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 expect(page.locator('#av-page-results')).to_have_attribute('aria-busy','false')
                 assert page.locator('.av-url').count()==1 and row.locator('.page-warning').count()==2
                 assert not errors,errors
+                sort=page.locator('[data-queue-nav=sort][data-key=issues]')
+                sort.focus()
+                with page.expect_response(lambda r:'queue_fragment=1' in r.url) as ordered:
+                    sort.press('Enter')
+                assert ordered.value.json()['query']['queue_sort']=='issues'
+                expect(page.locator('#av-page-results')).to_have_attribute('aria-busy','false')
+                assert sort.evaluate('e=>e===document.activeElement'),page.evaluate('document.activeElement.outerHTML.slice(0,230)')
+                clear=page.locator('[data-queue-nav=filter][data-key=clear]')
+                with page.expect_response(lambda r:'queue_fragment=1' in r.url) as filtered:
+                    clear.press('Enter')
+                assert filtered.value.json()['query']['queue']=='clear'
+                expect(clear).to_have_attribute('aria-current','true')
+                assert 'HTML' in clear.inner_text(),clear.inner_text()
+                assert row.locator('.page-warning').count()==2
+                assert page.locator('#av-page-results .av-check-scope').is_visible()
+                assert row.locator('a.av-clear').inner_text()=='HTML · 100/100'
+                assert clear.evaluate('e=>document.activeElement===e')
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
                 peer=row.locator('a.page-warning')
                 href=peer.evaluate('a=>a.href')
                 with page.expect_navigation() as jump:
