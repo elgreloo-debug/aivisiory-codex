@@ -262,6 +262,7 @@ if(!q('body>aside')){
     return box;
   };
   const directorySource=q('#client-tool-directory',rail);
+  let activeService=null;
   function addDirectory(){
     const menu=group(t('Все сервисы','Усі сервіси','All services'),[]);
     menu.id='client-services';
@@ -312,7 +313,28 @@ if(!q('body>aside')){
       }
       for(const a of tools)if(a.dataset.key)a.href=pageHref(a.dataset.key);
     };
-    q('#selected-url-id')?.addEventListener('change',updateLinks);
+    const select=q('#service-select');
+    const syncSelection=()=>{
+      const active=tools.find(a=>a.dataset.key===select?.value&&a.dataset.key);
+      if(!active)return;
+      activeService=active;
+      for(const a of all('[aria-current]',rail))a.removeAttribute('aria-current');
+      active.setAttribute('aria-current','page');
+      active.closest('details').open=true;
+      // The archive heading disappears when the user starts another draft.
+      if(location.hash==='#service-heading'&&!new URLSearchParams(location.search).has('service_report_id')&&!q('#service-heading')&&q('#service-workbench')){
+        const target=new URL(location.href);
+        target.hash='service-workbench';
+        window.history.replaceState(window.history.state,'',target);
+      }
+    };
+    const afterSelection=()=>queueMicrotask(syncSelection);
+    select?.addEventListener('change',afterSelection);
+    q('#selected-url-id')?.addEventListener('change',()=>{
+      updateLinks();
+      // The workbench restores each page's last service during this event.
+      afterSelection();
+    });
     updateLinks();
     const expand=hash=>{
       const panel=hash&&document.getElementById(hash.slice(1));
@@ -365,6 +387,7 @@ if(!q('body>aside')){
           const activeTool=location.pathname===base+'analysis-workspace'&&
             (a.dataset.key?params.get('focus_service')===id:params.get(kind)===String(id));
           if(activeTool){
+            if(a.dataset.key)activeService=a;
             for(const other of all('[aria-current]',rail))other.removeAttribute('aria-current');
             a.setAttribute('aria-current','page');
             menu.open=true;
@@ -372,6 +395,11 @@ if(!q('body>aside')){
           tools.push(a);list.push(a);
         }
         links.append(group(section.title,list));
+      }
+      if(params.has('service_report_id')){
+        // The workbench initializes the saved service after this script.
+        if(document.readyState==='complete')syncSelection();
+        else window.addEventListener('load',syncSelection,{once:true});
       }
       filter();
     };
@@ -472,9 +500,11 @@ if(!q('body>aside')){
   const initial=(q('#decisions')&&q('a[href$="#project-decisions"]',rail))||
     q('[aria-current=page]',rail)||q('[aria-current]',rail);
   const syncNavigation=()=>{
-    const local=location.hash&&document.getElementById(location.hash.slice(1))&&
+    // All service links share one fragment, so a hash alone cannot identify the tool.
+    const local=location.hash==='#service-workbench'?activeService:
+      location.hash&&document.getElementById(location.hash.slice(1))&&
       all('a',rail).find(a=>a.pathname===location.pathname&&a.hash===location.hash);
-    const target=local||initial;
+    const target=local||activeService||initial;
     if(!target)return;
     for(const a of all('[aria-current]',rail))a.removeAttribute('aria-current');
     target.setAttribute('aria-current',local?'location':'page');
@@ -1213,6 +1243,15 @@ function reviewServiceReport(root){
 // Let keyboard users scroll expanded evidence without adding stops to short snippets.
 const serviceContent=q('#service-content');
 if(serviceContent){
+  // The archive heading receives its ID after parsing, so WebKit can miss
+  // native fragment focus. Respect an existing focus and back/forward restores.
+  if(location.hash==='#service-heading'){
+    window.addEventListener('pageshow',event=>{
+      if(!event.persisted&&location.hash==='#service-heading'&&document.activeElement===document.body){
+        q('#service-heading',serviceContent)?.focus();
+      }
+    },{once:true});
+  }
   // Both saved and newly rendered checks use the workspace's translated
   // status line. Only decorate exact known labels, leaving other rows intact.
   const config=q('#workspace-config');

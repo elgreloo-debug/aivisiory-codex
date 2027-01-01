@@ -40,6 +40,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     expect(heading).to_be_focused()
                     assert row[lang] in heading.inner_text(),(service,lang)
                     assert page.input_value('#service-select')==service,(service,lang)
+                    expect(page.locator('#client-services a[aria-current]')).to_have_attribute('data-key',service)
                     assert page.inner_text('#selected-url')==fixture['url'],(service,lang)
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(service,lang)
                     page.keyboard.press('Tab')

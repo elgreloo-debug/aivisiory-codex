@@ -26,6 +26,11 @@ try {
     $db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')
         ->execute([$f->tenant,$p,$url,hash('sha256',$url,true)]);
     $urlId=(int)$db->lastInsertId();
+    if(($argv[1]??'')==='switch'){
+        $secondUrl='https://example.org/second-page';
+        $db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')
+            ->execute([$f->tenant,$p,$secondUrl,hash('sha256',$secondUrl,true)]);
+    }
     $save=fn($key,$input)=>Store::save($db,$f->tenant,$f->user,$p,$key,$input,bin2hex(random_bytes(16)),'en',$urlId)['report_id'];
     $baseline=$save('page_seo',$fixture['inputs']['page_seo']);
     $empty=($argv[1]??'')==='empty';

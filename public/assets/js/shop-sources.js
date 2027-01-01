@@ -99,6 +99,7 @@ export function mountShopSources(service,t){
       else html.removeAttribute('aria-describedby');
     };
     service.addEventListener('change',sync);
+    by('selected-url-id')?.addEventListener('change',()=>queueMicrotask(sync));
     sync();
   }
   if(!globalThis.DataTransfer)return;
