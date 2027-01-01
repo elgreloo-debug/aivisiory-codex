@@ -17,6 +17,8 @@ require_once __DIR__.'/../Seo/PageCapture.php';
 final class Executor {
  public const VERSION='service-workbench-20261105-html';
  public static function version(string $service,?array $data=null):string {
+  if($service==='technical_seo'&&$data!==null&&array_key_exists('url_inventory',$data)&&!array_key_exists('_groq_import',$data))
+   return \AIVisiory\Seo\UrlInventoryEvidence::REPORT_VERSION;
   if($data!==null&&array_key_exists('heading_phrases',$data)){
    if($service!=='keyword_recommendations')throw new \InvalidArgumentException('KEYWORD_BRANCH_CONFLICT');
    return HeadingPhrases::VERSION;

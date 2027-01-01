@@ -98,6 +98,13 @@ final class ReportBudget {
   return min(6291456,self::DEFAULT_BYTES+strlen($json)*12+count($a['broken_links'])*6144);
  }
  public static function limit(string $service,array $report,bool $providerExecution=false):int{
+  if(!$providerExecution&&$service==='technical_seo'&&isset($report['detail']['duplicate_addresses'])){
+   require_once __DIR__.'/InventoryGrid.php';
+   if(InventoryGrid::eligible($report)){
+    $bytes=strlen(json_encode($report['detail']['duplicate_addresses'],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE));
+    return min(2*1048576,self::DEFAULT_BYTES+$bytes);
+   }
+  }
   if(!$providerExecution&&$service==='action_plan'){
    require_once __DIR__.'/ActionPlanRows.php';
    if(($report['version']??null)===ActionPlanRows::VERSION&&ActionPlanRows::eligible($report))

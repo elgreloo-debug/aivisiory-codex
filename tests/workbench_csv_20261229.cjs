@@ -118,3 +118,39 @@ for(const service of ['gsc','gsc_queries','cannibalization']){
   assert.equal(read(service,csv({...row,device:''},{...row,country:'pol'})).rows.length,2);
  });
 }
+const readInventory=vm.runInNewContext(part('historyDecimal','checkHistoryJson')+part('attributedCountValue','collectProfileData')+
+ "\ntext=>normalizeCsv('technical_seo',parseCsv(text,csvRowLimit('technical_seo')))",{URL});
+const inventoryHeader='url,observed_at,inventory_complete\n';
+test('A14 preserves duplicates, row order and the exact URL supplied to PHP',()=>{
+ const raw='HTTPS://ONE.TEST:443/a/../b#top';
+ const source=inventoryHeader+raw+','+at+',TRUE\n"'+url+'one,two",,\n'+raw+',,';
+ const result=readInventory(source).url_inventory;
+ assert.equal(result.root,url);
+ assert.equal(result.observed_at,at);
+ assert.equal(result.inventory_complete,true);
+ assert.deepEqual(Array.from(result.records,r=>r.url),[raw,url+'one,two',raw]);
+ assert.equal(readInventory('URL;observed_at\n'+url+';'+at).url_inventory.inventory_complete,false);
+});
+test('A14 requires consistent addresses, timestamps and scope',()=>{
+ const source=inventoryHeader+url+','+at+',false\n';
+ for(const [row,why] of [
+  ['https://another.test/,,','URL'],['http://one.test/,,','URL'],['https://one.test:8000/,,','URL'],
+  ['https://user@one.test/,,','URL'],['not a URL,,','URL'],[url+',2026-12-02T12:30:00Z,','TIME'],
+  [url+',,true','COMPLETE'],[url+',,partial','COMPLETE']])
+  assert.throws(()=>readInventory(source+row),new RegExp('INVENTORY_CSV_'+why));
+ for(const wrong of ['','2026-02-30T00:00:00Z','2026-12-01'])assert.throws(()=>readInventory(inventoryHeader+url+','+wrong+','),/INVENTORY_CSV_TIME/);
+ assert.throws(()=>readInventory('URL,url,observed_at\n'+url+','+url+','+at),/CSV_HEADER/);
+ assert.throws(()=>readInventory('url,observed_at,unexpected\n'+url+','+at+',x'),/CSV_HEADER/);
+});
+test('A14 import accepts 5000 rows, rejects 5001 and isolates the inventory form',()=>{
+ const source=inventoryHeader+url+','+at+',false\n'+(url+',,\n').repeat(4999);
+ const data=readInventory(source);
+ assert.equal(data.url_inventory.records.length,5000);
+ assert.throws(()=>readInventory(source+url+',,'),/CSV_SIZE/);
+ for(const key of ['html','url_inventory','site_graph']){
+  const guard=vm.runInNewContext(part('preflightDeclineBranch','historyDecimal')+'\npreflightDeclineBranch',
+    {profileSchema:()=>({properties:{[key]:{}}})});
+  if(key==='url_inventory')guard('technical_seo',data);
+  else assert.throws(()=>guard('technical_seo',data),/INPUT_BRANCH_MISMATCH/);
+ }
+});

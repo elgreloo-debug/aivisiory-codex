@@ -13,6 +13,7 @@ final class ReportDetailGrid
     private const SETS=[
         'broken_links'=>'link_responses',
         'action_plan'=>'actions',
+        'technical_seo'=>'duplicate_addresses',
         'decline_detection'=>'alerts',
         'revenue_attribution'=>'allocations',
         'rank_tracking'=>'observations',
@@ -88,6 +89,18 @@ final class ReportDetailGrid
             AND JSON_TYPE(r.report_json->'$.detail.broken_links')='ARRAY'
             AND JSON_TYPE(r.report_json->'$.detail.link_response_analysis.observations')='ARRAY'
             AND JSON_LENGTH(r.report_json,'$.detail.link_response_analysis.observations') BETWEEN 1 AND 200))
+        AND (r.service_id<>'technical_seo' OR (
+            BINARY r.source='USER_IMPORTED' AND r.state='PARTIAL'
+            AND BINARY (r.report_json->>'$.status')='PARTIAL'
+            AND BINARY (r.report_json->>'$.version')='technical-inventory-rows-v1'
+            AND BINARY (r.report_json->>'$.scope')='SUPPLIED_DATASET'
+            AND BINARY (r.report_json->>'$.detail.scope')='SUPPLIED_URL_INVENTORY_ONLY'
+            AND BINARY (r.report_json->>'$.detail.method')='url-inventory-20261106'
+            AND BINARY (r.report_json->>'$.checks[0].code')='A14'
+            AND JSON_CONTAINS_PATH(r.report_json,'one','$.detail.provider_execution','$.detail.groq_import_receipt')=0
+            AND JSON_TYPE(r.report_json->'$.detail.duplicate_addresses')='ARRAY'
+            AND JSON_LENGTH(r.report_json,'$.detail.duplicate_addresses') BETWEEN 1 AND 2500
+            AND JSON_LENGTH(r.report_json,'$.detail.duplicate_addresses')=r.report_json->'$.metrics.observed_duplicate_url_groups'))
         AND (r.service_id<>'action_plan' OR (
             BINARY r.source IN ('USER_IMPORTED','USER_SUPPLIED_DATA') AND r.state='PARTIAL'
             AND BINARY (r.report_json->>'$.status')='PARTIAL'
@@ -111,6 +124,10 @@ final class ReportDetailGrid
     public static function eligible(?array $saved):bool
     {
         $key=self::rowKey($saved['service_id']??'');
+        if($key==='duplicate_addresses'){
+            require_once __DIR__.'/InventoryGrid.php';
+            return InventoryGrid::eligible($saved['result']??[]);
+        }
         if($key==='actions'){
             require_once __DIR__.'/ActionPlanRows.php';
             return ActionPlanRows::eligible($saved['result']??[]);
@@ -214,6 +231,10 @@ final class ReportDetailGrid
             return OverlapGrid::render($db,$scope,$lang,$input,$record);
         }
         if(isset($input['overlap_fragment']))throw new \InvalidArgumentException('INVALID_REQUEST');
+        if($service==='technical_seo'){
+            require_once __DIR__.'/InventoryGrid.php';
+            return InventoryGrid::render($db,$scope,$lang,$input);
+        }
         if($service==='broken_links'){
             require_once __DIR__.'/LinkResponseGrid.php';
             return LinkResponseGrid::render($db,$scope,$lang,$input);

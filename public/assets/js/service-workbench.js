@@ -82,6 +82,8 @@
  const syncQueryField=()=>{const active=by('service-select').value==='search_intent'&&Number(branchSelections[by('service-select').value]||0)===0,field=by('service-query-field'),input=by('service-query');field.hidden=!active;input.required=active;if(active&&!input.value.trim()){try{const data=by('service-data').value.trim()?JSON.parse(by('service-data').value):{};if(typeof data.query==='string')input.value=data.query;}catch(_){}}};
  function profileSchema(){const schema=(c.service_form_schemas||{})[by('service-select').value]||{branches:[{properties:{},required:[]}]};const branches=schema.branches||[{properties:schema.properties||{},required:schema.required||[]}];const service=by('service-select').value,index=Math.max(0,Math.min(Number(branchSelections[service]||0),branches.length-1));return {...schema,...branches[index],branches,branchIndex:index};}
  function preflightDeclineBranch(service,data){
+  if(service==='technical_seo'&&Object.hasOwn(data,'url_inventory')&&!profileSchema().properties?.url_inventory)
+   throw Error('INPUT_BRANCH_MISMATCH');
   if(service==='keyword_recommendations'){
    const incompatible=profileSchema().properties?.rows?['url','topic']:['rows','start','end'];
    if(incompatible.some(key=>Object.hasOwn(data,key)))throw Error('INPUT_BRANCH_MISMATCH');
@@ -237,7 +239,7 @@
   const units={USD:2,EUR:2,UAH:2,GBP:2,CAD:2,AUD:2,CHF:2,CNY:2,JPY:0,KRW:0,KWD:3,BHD:3};
   return Object.hasOwn(units,code)?units[code]:undefined;
  }
- function csvRowLimit(service){return service==='ai_mentions'?100:['keyword_research','keyword_recommendations'].includes(service)?300:1000;}
+ function csvRowLimit(service){return service==='technical_seo'?5000:service==='ai_mentions'?100:['keyword_research','keyword_recommendations'].includes(service)?300:1000;}
  const googleCsvServices=new Set(['ga4','gsc','gsc_queries','cannibalization']);
  const googleCsvHeaders={
   __proto__:null,
@@ -256,7 +258,44 @@
   'загальний дохід':'revenue','общий доход':'revenue',
   'валюта':'currency','код валюти':'currency','код валюты':'currency',
  };
+ function inventoryCsv(rows){
+  // Preserve original addresses and duplicate rows. The PHP audit handles normalization.
+  const records=[];
+  let root='',stamp='',complete='';
+  for(const row of rows){
+   const item=Object.create(null);
+   for(const [header,value] of Object.entries(row)){
+    const key=header.toLowerCase();
+    if(!['url','observed_at','inventory_complete'].includes(key)||Object.hasOwn(item,key))throw Error('CSV_HEADER');
+    item[key]=value;
+   }
+   if(!item.url||!/^https?:\/\/[^/?#]+/i.test(item.url)||item.url.length>2048||
+       /[\\\u0000-\u0020\u007f]/.test(item.url))throw Error('INVENTORY_CSV_URL');
+   let parsed;
+   try{parsed=new URL(item.url);}catch{throw Error('INVENTORY_CSV_URL');}
+   if(parsed.username||parsed.password)throw Error('INVENTORY_CSV_URL');
+   const origin=parsed.origin.replace(/\.(?=:\d+$|$)/,'')+'/';
+   if(root&&root!==origin)throw Error('INVENTORY_CSV_URL');
+   root=origin;
+   if(item.observed_at){
+    const at=item.observed_at;
+    if((stamp&&stamp!==at)||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(at)||
+        !Number.isFinite(Date.parse(at))||new Date(at).toISOString().replace('.000Z','Z')!==at)
+     throw Error('INVENTORY_CSV_TIME');
+    stamp=at;
+   }
+   if(item.inventory_complete){
+    const flag=item.inventory_complete.toLowerCase();
+    if(!['true','false'].includes(flag)||(complete&&flag!==complete))throw Error('INVENTORY_CSV_COMPLETE');
+    complete=flag;
+   }
+   records.push({url:item.url});
+  }
+  if(!stamp)throw Error('INVENTORY_CSV_TIME');
+  return {url_inventory:{root,observed_at:stamp,inventory_complete:complete==='true',records}};
+ }
  function normalizeCsv(service,rows){
+  if(service==='technical_seo')return inventoryCsv(rows);
   const google=googleCsvServices.has(service);
   const aliases={__proto__:null,'page':'url','page location':'url','session default channel group':'channel','key events':'conversions','total revenue':'revenue','converted sessions':'converted_sessions'};rows=rows.map(row=>{const out=Object.create(null);for(const [key,value] of Object.entries(row)){const lower=key.toLowerCase().replace(/\s+/gu,' '),name=aliases[lower]||(google&&googleCsvHeaders[lower])||lower;if(Object.hasOwn(out,name))throw Error('CSV_HEADER');out[name]=value;}delete out.ctr;
   // Match CsvDataset. Three digits after a comma are ambiguous.
@@ -352,6 +391,9 @@
  const edited=()=>{selectionGeneration++;if(busy)show('');};for(const event of ['input','change']){by('service-form').addEventListener(event,edited);by('selected-url-id').addEventListener(event,edited);}
  window.addEventListener('pagehide',()=>{selectionGeneration++;});window.addEventListener('pageshow',e=>{if(e.persisted)selectionGeneration++;});
  function fieldErrorText(code){
+  if(code==='INVENTORY_CSV_URL')return pageLabel('Use full URLs with the same scheme, domain and port.','Укажите полные URL с одинаковыми протоколом, доменом и портом.','Укажіть повні URL з однаковими протоколом, доменом і портом.');
+  if(code==='INVENTORY_CSV_TIME')return pageLabel('Set one UTC time for the list in observed_at, for example 2026-12-01T10:00:00Z.','Укажите одно время сбора списка в observed_at по UTC, например 2026-12-01T10:00:00Z.','Укажіть один час збору списку в observed_at за UTC, наприклад 2026-12-01T10:00:00Z.');
+  if(code==='INVENTORY_CSV_COMPLETE')return pageLabel('Use true or false consistently for inventory_complete.','Укажите одно значение inventory_complete для всего списка, true или false.','Укажіть одне значення inventory_complete для всього списку, true або false.');
   const language=c.lang==='ua'?'uk':c.lang;
   const overlap=/^OVERLAPPING_GSC_ROWS(?:_(\d+)_(\d+))?$/.exec(code);
   if(overlap){
@@ -646,7 +688,7 @@
   const label=s=>s.slice(0,-1).replace('T',' ');
   return label(start)+(start===end?'':' – '+(start.slice(0,10)===end.slice(0,10)?end.slice(11,-1):label(end)))+' UTC';
  }
- const detailKeys={action_plan:'actions',broken_links:'link_responses',decline_detection:'alerts',revenue_attribution:'allocations',rank_tracking:'observations',ai_mentions:'observations',
+ const detailKeys={technical_seo:'duplicate_addresses',action_plan:'actions',broken_links:'link_responses',decline_detection:'alerts',revenue_attribution:'allocations',rank_tracking:'observations',ai_mentions:'observations',
   keyword_research:'keywords',keyword_recommendations:'keywords',backlinks:'links',
   content_gaps:'gap_evidence',competitor_analysis:'gap_evidence',cannibalization:'query_page_summaries',
   gsc:'rows',gsc_queries:'rows',ga4:'rows',ctr_opportunities:'opportunities',ranking_opportunities:'opportunities'};
@@ -690,7 +732,7 @@
  function compactDetails(saved,r){
   const meta=saved.detail_grid;
   return !!meta&&Object.hasOwn(detailKeys,r.service)&&meta.key===detailKeys[r.service]&&
-   Number.isSafeInteger(meta.count)&&(meta.count>20||(meta.key==='link_responses'&&meta.count>0)||(importedList(r.service)&&meta.count>0)||
+   Number.isSafeInteger(meta.count)&&(meta.count>20||(['link_responses','duplicate_addresses'].includes(meta.key)&&meta.count>0)||(importedList(r.service)&&meta.count>0)||
     (['actions','opportunities'].includes(meta.key)&&meta.count>0&&meta.recommendations_count===meta.count))&&
    !Array.isArray(r.detail?.[meta.key]);
  }
@@ -741,6 +783,16 @@
  function renderDetailGrid(root,saved,r){
   detailRequest?.abort();
   if(!c.live_report_details||!saved.id||!Object.hasOwn(detailKeys,r.service)||suppressedOpportunities(r))return false;
+  if(r.service==='technical_seo'&&!compactDetails(saved,r)){
+   const evidence=r.detail?.inventory;
+   if(!Array.isArray(r.detail?.duplicate_addresses)&&(evidence?.examples_truncated||
+       (Array.isArray(evidence?.examples)&&evidence.examples.some(item=>item?.record_numbers_truncated)))){
+    const notice={ru:'В этом отчёте сохранены только примеры. Для поиска по всем повторам загрузите исходный список и повторите анализ.',
+     uk:'У цьому звіті збережено лише приклади. Щоб шукати серед усіх повторів, завантажте початковий список і повторіть аналіз.'};
+    add(root,'p',notice[c.lang==='ua'?'uk':c.lang]||'This report contains examples only. Upload the original list and rerun the analysis to search all repeated addresses.','av-help-note');
+   }
+   return false;
+  }
   if(r.service==='action_plan'&&!compactDetails(saved,r))return false;
   if(r.service==='ai_mentions'&&!importedMentions(r))return false;
   if(importedList(r.service)&&!supportsImportedList(saved,r))return false;
@@ -1161,7 +1213,7 @@
  by('service-data-file').addEventListener('change',async()=>{const field=by('service-data-file'),generation=++fileGeneration,f=field.files[0],service=by('service-select').value;field.setCustomValidity('');fileLoading=false;by('service-run').disabled=busy;if(!f){invalidateFileRead();return;}if(!f.size||f.size>1048576){const code=f.size?'FILE_SIZE':'FILE_EMPTY';field.setCustomValidity(errorMessage(code));fail(code,field);return;}fileLoading=true;by('service-run').disabled=true;try{const bytes=await f.arrayBuffer();if(generation!==fileGeneration||service!==by('service-select').value)return;let text;try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch(_){throw Error('FILE_ENCODING');}if(!text.trim())throw Error('FILE_EMPTY');if(/\.csv$/i.test(f.name)){const data=normalizeCsv(service,parseCsv(text,csvRowLimit(service)));preflightDeclineBranch(service,data);preflightHistory(service,data);preflightDeclineImportDates(service,data);by('service-data').value=JSON.stringify(data,null,2);}else{let data;try{data=JSON.parse(text);}catch(_){throw Error('INVALID_JSON');}checkHistoryJson(service,text);if(!data||Array.isArray(data)||typeof data!=='object')throw Error('INVALID_REQUEST');// Keep original Google wrappers so server checks cannot be bypassed by preview normalization.
 data=storeFile(service,data,c.project);
 if(['google_gsc','google_ga4'].includes(data.provider)){normalizeProviderJson(service,data);}else data=normalizeProviderJson(service,data);preflightDeclineBranch(service,data);preflightHistory(service,data);preflightDeclineImportDates(service,data);preflightDeclineContent(service,data);preflightDeclineSource(service,data);by('service-data').value=JSON.stringify(data,null,2);}clearFieldError(field);inputOrigin='USER_IMPORTED';syncQueryField();syncProfileFields();if(by('service-html').dataset.profileFromJson==='1')bindServiceHtml();show('');}catch(error){if(generation!==fileGeneration)return;const code=error?.message||'INVALID_REQUEST';field.setCustomValidity(fieldErrorText(code));fail(code,field);}finally{if(generation===fileGeneration){fileLoading=false;by('service-run').disabled=busy;}}});
- const csvTemplates={gsc:['date','query','url','clicks','impressions','position','device','country'],gsc_queries:['date','query','url','clicks','impressions','position','device','country'],cannibalization:['date','query','url','clicks','impressions','position','device','country'],ga4:['date','url','channel','sessions','converted_sessions','conversions','revenue_cents','currency'],rank_tracking:['observed_at','keyword','location','source_label','url','position','title','snippet','features'],backlinks:['source_url','target_url','anchor','nofollow'],ctr_opportunities:['query','clicks','impressions','position'],ranking_opportunities:['query','clicks','impressions','position'],pagespeed:['observed_at','kind','lcp_ms','inp_ms','cls','ttfb_ms','fcp_ms','lighthouse_performance'],ai_mentions:['provider','model','observed_at','prompt','answer','citations'],competitor_analysis:['start','end','url','keyword'],content_gaps:['start','end','url','keyword'],decline_detection:['date','value'],growth_opportunities:['date','value'],action_plan:['code','severity'],keyword_research:['keyword','volume','difficulty','intent','target_url'],keyword_recommendations:['start','end','keyword','volume','difficulty','intent','target_url'],post_fix_impact:['baseline_gsc_clicks','baseline_gsc_impressions','baseline_ga4_sessions','baseline_ga4_conversions','current_gsc_clicks','current_gsc_impressions','current_ga4_sessions','current_ga4_conversions']};
+ const csvTemplates={technical_seo:['url','observed_at','inventory_complete'],gsc:['date','query','url','clicks','impressions','position','device','country'],gsc_queries:['date','query','url','clicks','impressions','position','device','country'],cannibalization:['date','query','url','clicks','impressions','position','device','country'],ga4:['date','url','channel','sessions','converted_sessions','conversions','revenue_cents','currency'],rank_tracking:['observed_at','keyword','location','source_label','url','position','title','snippet','features'],backlinks:['source_url','target_url','anchor','nofollow'],ctr_opportunities:['query','clicks','impressions','position'],ranking_opportunities:['query','clicks','impressions','position'],pagespeed:['observed_at','kind','lcp_ms','inp_ms','cls','ttfb_ms','fcp_ms','lighthouse_performance'],ai_mentions:['provider','model','observed_at','prompt','answer','citations'],competitor_analysis:['start','end','url','keyword'],content_gaps:['start','end','url','keyword'],decline_detection:['date','value'],growth_opportunities:['date','value'],action_plan:['code','severity'],keyword_research:['keyword','volume','difficulty','intent','target_url'],keyword_recommendations:['start','end','keyword','volume','difficulty','intent','target_url'],post_fix_impact:['baseline_gsc_clicks','baseline_gsc_impressions','baseline_ga4_sessions','baseline_ga4_conversions','current_gsc_clicks','current_gsc_impressions','current_ga4_sessions','current_ga4_conversions']};
  const csvTemplate=by('service-csv-template');
  const csvHelp=document.createElement('small');
  csvHelp.id='service-google-csv-help';
@@ -1175,11 +1227,20 @@ if(['google_gsc','google_ga4'].includes(data.provider)){normalizeProviderJson(se
   const service=by('service-select').value;
   csvHelp.hidden=!googleCsvServices.has(service);
   csvHelp.textContent=csvHelp.hidden?'':[csvGuidance[0],csvGuidance[service==='ga4'?1:2],csvGuidance[3]].join(' ');
+  const inventory=service==='technical_seo'&&!!profileSchema().properties?.url_inventory;
+  if(inventory){
+   csvHelp.hidden=false;
+   csvHelp.textContent=pageLabel(
+    'Use one full URL per row, up to 5,000 rows. Enter the UTC capture time once in observed_at, for example 2026-12-01T10:00:00Z. Set inventory_complete to true only for a complete list.',
+    'Укажите по одному полному URL в строке, до 5 000 строк. Время сбора по UTC укажите один раз в observed_at, например 2026-12-01T10:00:00Z. В inventory_complete укажите true только для полного списка.',
+    'Укажіть по одній повній URL-адресі в рядку, до 5 000 рядків. Час збору за UTC укажіть один раз в observed_at, наприклад 2026-12-01T10:00:00Z. Укажіть true у полі inventory_complete лише для повного списку.'
+   );
+  }
   const file=by('service-data-file');
   const ids=new Set((file.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean));
   if(csvHelp.hidden)ids.delete(csvHelp.id);else ids.add(csvHelp.id);
   if(ids.size)file.setAttribute('aria-describedby',[...ids].join(' '));else file.removeAttribute('aria-describedby');
-  csvTemplate.hidden=!Object.hasOwn(csvTemplates,service)||(service==='keyword_recommendations'&&!profileSchema().properties?.rows);};csvTemplate.addEventListener('click',()=>{const service=by('service-select').value,columns=csvTemplates[service];if(!columns)return;const blob=new Blob(['\uFEFF'+columns.join(',')+'\r\n'],{type:'text/csv;charset=utf-8'}),href=URL.createObjectURL(blob),link=document.createElement('a');link.href=href;link.download=service+'_template.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);});
+  csvTemplate.hidden=!Object.hasOwn(csvTemplates,service)||(service==='technical_seo'&&!inventory)||(service==='keyword_recommendations'&&!profileSchema().properties?.rows);};csvTemplate.addEventListener('click',()=>{const service=by('service-select').value,columns=csvTemplates[service];if(!columns)return;const blob=new Blob(['\uFEFF'+columns.join(',')+'\r\n'],{type:'text/csv;charset=utf-8'}),href=URL.createObjectURL(blob),link=document.createElement('a');link.href=href;link.download=service+'_template.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);});
  by('service-data').addEventListener('input',()=>{
   const before=by('service-html').value;
   syncQueryField();syncProfileFields();

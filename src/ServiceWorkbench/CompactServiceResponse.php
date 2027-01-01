@@ -139,6 +139,10 @@ final class CompactServiceResponse
         if(!is_string($service)||($saved['result']['service']??null)!==$service)return $saved;
         $key=ReportDetailGrid::rowKey($service);
         if($key===null)return $saved;
+        if($key==='duplicate_addresses'){
+            require_once __DIR__.'/InventoryGrid.php';
+            return InventoryGrid::compact($saved);
+        }
         if($key==='actions'){
             require_once __DIR__.'/ActionPlanRows.php';
             return ActionPlanRows::compact($saved);
