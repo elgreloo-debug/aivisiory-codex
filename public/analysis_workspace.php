@@ -61,9 +61,9 @@ try {
  $projectPage=ProjectRepository::activePage($db,$id['tenant_id'],$id['user_id'],$integer('project_page'));
  $project=isset($_GET['project_id'])?$integer('project_id'):(int)($projectPage['items'][0]['id']??0);$active=$project>0?ProjectRepository::activeProject($db,$id['tenant_id'],$id['user_id'],$project):null;
  if($project&&!$active)throw new RuntimeException('FORBIDDEN');
- if(isset($_GET['detail_fragment'])||isset($_GET['detail_only'])||isset($_GET['overlap_fragment'])){
-  $prefix=isset($_GET['overlap_fragment'])?'overlap_':'detail_';
-  $route=$prefix==='overlap_'?'overlap_fragment':(isset($_GET['detail_only'])?'detail_only':'detail_fragment');
+ if(isset($_GET['detail_fragment'])||isset($_GET['detail_only'])||isset($_GET['overlap_fragment'])||isset($_GET['hosts_fragment'])){
+  $prefix=isset($_GET['hosts_fragment'])?'hosts_':(isset($_GET['overlap_fragment'])?'overlap_':'detail_');
+  $route=$prefix==='detail_'&&isset($_GET['detail_only'])?'detail_only':$prefix.'fragment';
   if($_SERVER['REQUEST_METHOD']!=='GET'||!$active||!isset($_GET['project_id'],$_GET['service_report_id'])
    ||$_GET[$route]!=='1'||array_diff(array_keys($_GET),['lang','project_id','service_report_id',$route,
       $prefix.'sort',$prefix.'dir',$prefix.'q',$prefix.'page',$prefix.'blocks'])||($_GET[$prefix.'blocks']??'1')!=='1')
@@ -375,8 +375,13 @@ $destinations['google-sources']='GSC · GA4';
 <input type="hidden" name="link_import" value="1">
 <label><?=$jump('Последние ссылки','Останні посилання','Latest links')?> (CSV)<input type="file" name="latest" accept=".csv"></label>
 <label><?=$jump('Дополнительные примеры','Додаткові приклади','More sample links')?> (CSV)<input type="file" name="sample" accept=".csv"></label>
-<label><input type="checkbox" name="save_links" value="1"> <?=$jump('Сохранить итоги и 10 ведущих хостов в истории. Полные URL остаются только в предпросмотре.','Зберегти підсумки й 10 провідних хостів в історії. Повні URL доступні лише в попередньому перегляді.','Save totals and the top 10 hosts to history. Full URLs are only shown in the preview.')?></label>
-<button type="submit"><?=$jump('Объединить и проверить','Об’єднати й перевірити','Merge and review')?></button>
+<label><input type="checkbox" name="save_links" value="1"> <?=$jump('Сохранить сводку и 10 ведущих хостов без адресов страниц','Зберегти підсумки й 10 провідних хостів без адрес сторінок','Save the summary and top 10 hosts without page URLs')?></label>
+<label><input type="checkbox" name="full_link_preview" value="1"> <?=$jump('Показать все строки в предпросмотре. По умолчанию по 20 строк.','Показати всі рядки в попередньому перегляді. Типово по 20 рядків.','Show all rows in the preview. The default is 20 per table.')?></label>
+<button type="submit" class="secondary"><?=$jump('Открыть предпросмотр','Відкрити попередній перегляд','Open preview')?></button>
+<p id="save-link-note"><?=$jump('Для поиска и сортировки сохраните подробный отчёт. В историю войдут все URL источников, включая параметры адресов, и даты обхода. Проверьте, что в ссылках нет личных данных и ключей.',
+'Для пошуку й сортування збережіть докладний звіт. В історію увійдуть усі URL джерел, включно з параметрами адрес, і дати обходу. Перевірте, чи немає в посиланнях особистих даних і ключів.',
+'Save a detailed report for search and sorting. History will include all source URLs, including query parameters, and crawl dates. Check the links for personal data and keys first.')?></p>
+<button name="save_link_sources" value="1" aria-describedby="save-link-note"><?=$jump('Сохранить все URL и открыть отчёт','Зберегти всі URL і відкрити звіт','Save all URLs and open report')?></button>
 </form></details></section>
 
 <section class="panel" tabindex="-1" id="page-intake"><h2><?=$e($t['add'])?></h2><p><?=$e($t['preview_note'])?></p><form id="intake-form" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=$e($csrf)?>"><input type="hidden" name="project_id" value="<?=$project?>"><label><?=$e($t['urls'])?><textarea name="urls" rows="4" maxlength="200000" placeholder="https://<?=$e($active['hostname'])?>/"></textarea></label><label><?=$e($t['file'])?><input name="file" type="file" accept=".txt,.csv,.xlsx"></label><div class="line"><button type="submit" data-mode="preview"><?=$e($t['preview'])?></button><button id="save-urls" type="button" disabled><?=$e($t['save_urls'])?></button></div></form><p id="intake-preview" role="status"></p></section>

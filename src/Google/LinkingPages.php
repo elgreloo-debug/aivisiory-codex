@@ -108,6 +108,7 @@ final class LinkingPages
         arsort($hosts,SORT_NUMERIC);
         ksort($pages,SORT_STRING);
         arsort($pages,SORT_STRING);
-        return compact('pages','hosts','rows','overlap','dated');
+        ksort($presence,SORT_STRING);
+        return compact('pages','hosts','rows','overlap','dated','presence')+['project_host'=>$host];
     }
 }

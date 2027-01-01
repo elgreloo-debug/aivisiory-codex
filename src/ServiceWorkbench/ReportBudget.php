@@ -125,7 +125,15 @@ final class ReportBudget {
   if(self::isContentDecline($service,$report,$providerExecution))return 6291456;
   return self::isCurrentLocalDecline($service,$report,$providerExecution)?self::DECLINE_BYTES:self::DEFAULT_BYTES;
  }
- public static function assertFits(string $service,array $report,string $json,bool $providerExecution=false):void{
-  if(strlen($json)>self::limit($service,$report,$providerExecution))throw new \InvalidArgumentException('REPORT_TOO_LARGE');
+ public static function assertFits(string $service,array $report,string $json,bool $providerExecution=false,
+   ?\AIVisiory\Google\LinkInventory $linkInventory=null):void{
+  $limit=self::limit($service,$report,$providerExecution);
+  if($linkInventory!==null){
+   if($service!=='backlinks'||$providerExecution||!$linkInventory::eligible($report)
+      ||$report['detail']['source_inventory']!==$linkInventory->lists)
+    throw new \InvalidArgumentException('INVALID_LINKING_PAGES');
+   $limit=self::DEFAULT_BYTES+$linkInventory->bytes;
+  }
+  if(strlen($json)>$limit)throw new \InvalidArgumentException('REPORT_TOO_LARGE');
  }
 }

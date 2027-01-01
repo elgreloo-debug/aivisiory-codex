@@ -16,13 +16,15 @@ final class Grid
     private string $prefix;
 
     public function __construct(private array $query,private string $lang,private int $size,
-                                private array $columns,string $prefix='grid',string $default='desc',bool $live=false)
+                                private array $columns,string $prefix='grid',string $default='desc',bool $live=false,
+                                public readonly int $searchLimit=100)
     {
+        if ($searchLimit<1||$searchLimit>254) throw new \InvalidArgumentException('INVALID_GRID');
         $this->prefix=$prefix.'_';
         $term=$live?($query[$this->prefix.'q']??''):'';
         $fragment=$live?($query[$this->prefix.'fragment']??'0'):'0';
-        if ($live&&(!is_string($term)||strlen($term)>400||!mb_check_encoding($term,'UTF-8')||
-            mb_strlen($term,'UTF-8')>100||preg_match('/\p{Cc}/u',$term)||!in_array($fragment,['0','1'],true)))
+        if ($live&&(!is_string($term)||strlen($term)>4*$searchLimit||!mb_check_encoding($term,'UTF-8')||
+            mb_strlen($term,'UTF-8')>$searchLimit||preg_match('/\p{Cc}/u',$term)||!in_array($fragment,['0','1'],true)))
             throw new \InvalidArgumentException('INVALID_FILTER');
         $this->search=trim($term);
         $this->fragment=$fragment==='1';
@@ -47,11 +49,11 @@ final class Grid
     public function labels():array { return $this->columns; }
 
     /** Opt-in only. Ordinary grids and computed reports retain their own search semantics. */
-    public static function live(array $query,string $lang,int $size,array $columns,string $prefix='grid',string $default='desc'):self
+    public static function live(array $query,string $lang,int $size,array $columns,string $prefix='grid',string $default='desc',int $searchLimit=100):self
     {
         if (!preg_match('/^[a-z][a-z0-9_]*$/iD',$prefix)||$size<1||$size>250)
             throw new \InvalidArgumentException('INVALID_GRID');
-        return new self($query,$lang,$size,$columns,$prefix,$default,true);
+        return new self($query,$lang,$size,$columns,$prefix,$default,true,$searchLimit);
     }
 
     /** Only trusted SQL expressions go in $fields. User input stays in positional bindings.

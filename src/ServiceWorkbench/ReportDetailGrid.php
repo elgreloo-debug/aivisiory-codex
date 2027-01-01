@@ -43,12 +43,25 @@ final class ReportDetailGrid
             AND COALESCE(JSON_TYPE(r.report_json->'$.detail.provider_execution'),'NULL')='NULL'
             AND COALESCE(JSON_TYPE(r.report_json->'$.detail.groq_import_receipt'),'NULL')='NULL'
             AND IF(r.service_id='backlinks',
-                COALESCE(r.report_json->>'$.version','')<>'gsc-link-sources-v1'
+                ((BINARY r.source='USER_IMPORTED' AND r.url_id IS NULL
+                AND BINARY (r.report_json->>'$.version')='gsc-link-sources-v1'
+                AND BINARY (r.report_json->>'$.scope')='SUPPLIED_DATASET'
+                AND BINARY (r.report_json->>'$.billing_status')='NOT_BILLABLE'
+                AND BINARY (r.report_json->>'$.detail.method')='GSC_LINKING_PAGES'
+                AND BINARY (r.report_json->>'$.detail.source_inventory.version')='gsc-source-lists-v1'
+                AND JSON_TYPE(r.report_json->'$.detail.source_inventory.hosts')='ARRAY'
+                AND JSON_TYPE(r.report_json->'$.detail.source_inventory.pages')='ARRAY'
+                AND JSON_LENGTH(r.report_json,'$.detail.source_inventory.hosts') BETWEEN 1 AND 20000
+                AND JSON_LENGTH(r.report_json,'$.detail.source_inventory.pages') BETWEEN 1 AND 20000
+                AND JSON_LENGTH(r.report_json,'$.detail.source_inventory.hosts')=r.report_json->'$.metrics.source_hosts'
+                AND JSON_LENGTH(r.report_json,'$.detail.source_inventory.pages')=r.report_json->'$.metrics.source_pages'
+                AND JSON_CONTAINS_PATH(r.report_json,'one','$.detail.links','$.detail.target_url')=0)
+                OR (COALESCE(r.report_json->>'$.version','')<>'gsc-link-sources-v1'
                 AND COALESCE(r.report_json->>'$.detail.method','')<>'GSC_LINKING_PAGES'
                 AND JSON_TYPE(r.report_json->'$.detail.target_url')='STRING'
                 AND JSON_TYPE(r.report_json->'$.detail.observed_at')='STRING'
                 AND JSON_TYPE(r.report_json->'$.detail.links')='ARRAY'
-                AND JSON_TYPE(r.report_json->'$.detail.links[0].source_url')='STRING',
+                AND JSON_TYPE(r.report_json->'$.detail.links[0].source_url')='STRING')),
                 JSON_TYPE(r.report_json->'$.detail.period.start')='STRING'
                 AND JSON_TYPE(r.report_json->'$.detail.period.end')='STRING'
                 AND JSON_TYPE(r.report_json->'$.detail.clusters')='ARRAY'
@@ -132,6 +145,11 @@ final class ReportDetailGrid
     public static function eligible(?array $saved):bool
     {
         $key=self::rowKey($saved['service_id']??'');
+        if($key==='links'&&isset($saved['result']['detail']['source_inventory'])){
+            require_once __DIR__.'/../Google/LinkInventory.php';
+            return ($saved['state']??'PARTIAL')==='PARTIAL'&&!isset($saved['url_id'])
+                &&\AIVisiory\Google\LinkInventory::eligible($saved['result']);
+        }
         if($key==='duplicate_addresses'){
             if(isset($saved['result']['detail']['graph_pages'])){
                 require_once __DIR__.'/GraphPages.php';
@@ -219,6 +237,7 @@ final class ReportDetailGrid
         $scope=[$tenant,$user,$project,$id];
         $meta=$db->prepare("SELECT r.service_id,r.report_json->>'$.detail.currency' AS currency,
             r.report_json->>'$.detail.scope' AS data_scope,
+            r.report_json->>'$.detail.method' AS detail_method,
             JSON_TYPE(r.report_json->'$.metrics.equal_hash_groups')='INTEGER' AS hash_coverage,
             IF(r.service_id='decline_detection',JSON_LENGTH(r.report_json,'$.detail.alerts')>20
                 AND r.report_json->>'$.detail.data_quality.recommendations_suppressed'='false'
@@ -240,6 +259,13 @@ final class ReportDetailGrid
         $record=$meta->fetch(\PDO::FETCH_ASSOC);
         $service=$record['service_id']??'';
         if(!isset(self::SETS[$service]))throw new \RuntimeException('LOCAL_REPORT_NOT_FOUND');
+        if($service==='backlinks'&&($record['detail_method']??null)==='GSC_LINKING_PAGES'){
+            if(isset($input['overlap_fragment'])||isset($input['detail_fragment'],$input['hosts_fragment']))
+                throw new \InvalidArgumentException('INVALID_REQUEST');
+            require_once __DIR__.'/LinkInventoryGrid.php';
+            return LinkInventoryGrid::render($db,$scope,$lang,$input);
+        }
+        if(isset($input['hosts_fragment']))throw new \InvalidArgumentException('INVALID_REQUEST');
         if($service==='cannibalization'){
             require_once __DIR__.'/OverlapGrid.php';
             return OverlapGrid::render($db,$scope,$lang,$input,$record);

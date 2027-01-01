@@ -46,12 +46,14 @@ final class ExportReport
         $confirmPageDays=array_key_exists('confirm_page_days',$_POST);
         $saveGa=isset($_POST['save_ga4']);
         $saveConversion=isset($_POST['save_conversion']);
-        $saveLinks=isset($_POST['save_links']);
+        $saveSources=array_key_exists('save_link_sources',$_POST);
+        $saveLinks=isset($_POST['save_links'])||$saveSources;
         if ($saveSearch || $saveGa || $saveConversion || $saveLinks || $confirmPageDays) {
 
             if ($confirmPageDays && (!$saveSearch || $_POST['confirm_page_days']!=='1')) {
                 $status='page_days';
-            } elseif (($saveLinks && ($_POST['save_links']!=='1' || empty($reports['links']))) ||
+            } elseif (($saveLinks && (empty($reports['links'])||($_POST['save_links']??'1')!=='1')) ||
+                ($saveSources && ($_POST['save_link_sources']!=='1'||$saveSearch||$saveGa||$saveConversion)) ||
                 ($saveSearch && ($_POST['save_search']!=='1' || empty($reports['gsc']))) ||
                 ($saveGa && ($_POST['save_ga4']!=='1' || empty($reports['ga4']))) ||
                 ($saveConversion && ($_POST['save_conversion']!=='1' || empty($reports['landing']) || empty($reports['gsc']))) ||
@@ -63,7 +65,12 @@ final class ExportReport
                     $saved=SearchExportHistory::save($db,$tenant,$user,$project,$host,$lang,
                         $saveSearch?$reports['gsc']:null,$_POST['export_key'],$saveGa?$reports['ga4']:null,
                         $saveConversion?['search'=>$reports['gsc'],'landing'=>$reports['landing']]:null,
-                        $saveLinks?$reports['links']:null,$confirmPageDays);
+                        $saveLinks?$reports['links']:null,$confirmPageDays,$saveSources);
+                    if($saveSources){
+                        $query=http_build_query(['project_id'=>$project,'lang'=>$lang,'service_report_id'=>$saved[0]['id']]);
+                        header('Location: /aivisiory/analysis-workspace?'.$query.'#hosts_rows',true,303);
+                        return;
+                    }
                 } catch (\InvalidArgumentException|\DomainException $e) {
                     $status=match($e->getMessage()){
                         SearchExportScope::FILTERED=>'filtered',
@@ -80,11 +87,12 @@ final class ExportReport
         }
         if ($status==='limited') http_response_code(429);
         elseif ($status || !array_filter($reports)) http_response_code(422);
-        self::render($reports,$host,$lang,false,$project,$saved,$status,$missingDates);
+        self::render($reports,$host,$lang,false,$project,$saved,$status,$missingDates,
+            ($_POST['full_link_preview']??'')==='1');
     }
 
     public static function render(array $reports,string $host,string $lang,bool $offline=false,
-        int $project=0,array $saved=[],?string $status=null,bool $missingDates=false): void
+        int $project=0,array $saved=[],?string $status=null,bool $missingDates=false,bool $fullLinks=false): void
     {
         $t=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk'=>$uk,default=>$en};
         $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
@@ -207,6 +215,7 @@ $href=\AIVisiory\ServiceWorkbench\Text::link($project,$lang,$item['id']).'#servi
 $hostLabel=$t('Хосты','Хости','Hosts');
 $sourceLabel=$t('Страницы со ссылками','Сторінки з посиланнями','Linking pages');
 $crawlDates=array_filter($links['pages'],'is_string');
+$limitPreview=!$offline&&!$fullLinks;
 ?>
 <section id="ge-links" data-unique="<?=count($links['pages'])?>" data-hosts="<?=count($links['hosts'])?>" data-overlap="<?=$links['overlap']?>" data-dated="<?=$links['dated']?>">
 <h2><?=$linkTitle?></h2>
@@ -220,10 +229,17 @@ $card($t('В обоих файлах','В обох файлах','In both files'
 $card($t('С датой обхода','З датою обходу','With crawl date'),$n($links['dated']));
 ?></div>
 <p><?=$e(LinkSummary::note($lang))?></p>
+<?php if ($limitPreview&&count($links['pages'])>20): ?>
+<p data-link-preview-limit="20"><?=$t(
+    'Предпросмотр показывает до 20 строк в каждой таблице. Итоги рассчитаны по всем строкам. Чтобы найти нужный адрес, вернитесь к файлам и сохраните подробный отчёт.',
+    'Попередній перегляд показує до 20 рядків у кожній таблиці. Підсумки охоплюють усі рядки. Щоб знайти потрібну адресу, поверніться до файлів і збережіть докладний звіт.',
+    'The preview shows up to 20 rows per table. Totals include every row. To search all URLs, return to the upload form and save a detailed report.'
+)?></p>
+<?php endif ?>
 <?php foreach (['hosts'=>[$hostLabel,$sourceLabel],'pages'=>[$sourceLabel,$t('Последнее сканирование','Останнє сканування','Last crawled')]] as $key=>[$label,$value]): ?>
 <details <?=$key==='hosts'?'open':''?>><summary><?=$label?> · <?=$n(count($links[$key]))?></summary>
 <div class="scroll" tabindex="0"><table><thead><tr><th><?=$label?></th><th><?=$value?></th></tr></thead><tbody>
-<?php foreach ($links[$key] as $source=>$stat): ?>
+<?php foreach (($limitPreview?array_slice($links[$key],0,20,true):$links[$key]) as $source=>$stat): ?>
 <tr><td><?=$e($source)?></td><td><?=$key==='hosts'?$n($stat):($stat===null?'—':$date($stat))?></td></tr>
 <?php endforeach ?>
 </tbody></table></div></details>

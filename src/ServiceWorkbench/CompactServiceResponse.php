@@ -141,6 +141,10 @@ final class CompactServiceResponse
             require_once __DIR__.'/GraphPages.php';
             return GraphPages::compact($saved);
         }
+        if($service==='backlinks'&&isset($saved['result']['detail']['source_inventory'])){
+            require_once __DIR__.'/../Google/LinkInventory.php';
+            return \AIVisiory\Google\LinkInventory::compact($saved);
+        }
         $key=ReportDetailGrid::rowKey($service);
         if($key===null)return $saved;
         if($key==='duplicate_addresses'){

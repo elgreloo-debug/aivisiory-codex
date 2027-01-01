@@ -16,7 +16,7 @@
     function enhanceMore() {
       // Reflow long rows without hiding any data or creating a second copy of the list.
       const table=result.querySelector('table');
-      if (table && ['project_', 'archive_', 'urls_', 'changes_', 'saved_', 'versions_', 'detail_', 'overlap_', 'comparison_', 'notice_', 'tickets_', 'thread_', 'pick_'].includes(p)) {
+      if (table && ['project_', 'archive_', 'urls_', 'changes_', 'saved_', 'versions_', 'detail_', 'hosts_', 'overlap_', 'comparison_', 'notice_', 'tickets_', 'thread_', 'pick_'].includes(p)) {
         table.classList.add('aiv-responsive');
         table.setAttribute('role','table');
         const labels=[...table.tHead.rows[0].cells].map(th=>{
@@ -152,6 +152,18 @@
       refresh(query());
     });
     root.addEventListener('click', event => {
+      const host = p === 'hosts_' && event.target.closest('a[data-source-host]');
+      if (host && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) {
+        const pages = root.closest('[data-report-detail]')?.querySelector('[data-grid="detail_"][data-ready="1"]');
+        const field = pages?.querySelector('input[type="search"]');
+        if (!field) return;
+        event.preventDefault();
+        field.value = host.dataset.sourceHost;
+        field.dispatchEvent(new Event('input', {bubbles:true}));
+        pages.scrollIntoView({block:'start'});
+        field.focus({preventScroll:true});
+        return;
+      }
       const action = event.target.closest('[data-grid-sort],[data-grid-more],[data-grid-prev]');
       if (!action || !result.contains(action)) return;
       if (action.tagName === 'A' && (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)) return;

@@ -78,7 +78,7 @@ final class GridTable
             .'<script defer src="/aivisiory/assets/js/live-grid.js"></script>'
             .'<div class="aiv-live-grid" id="'.$p.'rows" data-grid="'.$p.'" data-failed="'.$failed.'" data-busy="'.$busy.'">'
             .'<form role="search" aria-label="'.$title.'" class="aiv-grid-search" method="get" action="#'.$p.'rows">'
-            .$hidden.'<input type="search" autocomplete="off" maxlength="100" name="'.$p.'q" aria-label="'.$find.' · '.$title
+            .$hidden.'<input type="search" autocomplete="off" maxlength="'.$grid->searchLimit.'" name="'.$p.'q" aria-label="'.$find.' · '.$title
             .'" placeholder="'.self::e($hint!==''?$hint:$find).'" value="'.self::e($grid->search).'">'
             .'<button type="submit">'.$find.'</button></form>'
             .'<div class="aiv-grid-feedback" role="status" aria-live="polite" aria-atomic="true"></div>'

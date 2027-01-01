@@ -56,18 +56,18 @@
 .analysis-client #service-content [data-google-metrics]>div{background:#f6f6fe;border:1px solid #e8e8fa}
 .analysis-client #service-content [data-google-metrics]>div:nth-child(2){background:#f0faf6;border-color:#dbeee6}
 .analysis-client #service-content [data-google-metrics]>div:nth-child(3){background:#f1f7ff;border-color:#e1ebfb}
-.analysis-client #service-content :is([data-grid=detail_],[data-grid=overlap_]) .google-metric-number{font-variant-numeric:tabular-nums}
+.analysis-client #service-content :is([data-grid=detail_],[data-grid=hosts_],[data-grid=overlap_]) .google-metric-number{font-variant-numeric:tabular-nums}
 @media(min-width:721px){
- .analysis-client #service-content :is([data-grid=detail_],[data-grid=overlap_]) th:has(>a:is(
+ .analysis-client #service-content :is([data-grid=detail_],[data-grid=hosts_],[data-grid=overlap_]) th:has(>a:is(
   [data-grid-sort=weighted_average_position],[data-grid-sort=observed_days],[data-grid-sort=impression_share_percent],
   [data-grid-sort=clicks],[data-grid-sort=impressions],[data-grid-sort=position],[data-grid-sort=competitor_pages],[data-grid-sort=competitor_coverage_percent],
   [data-grid-sort=volume],[data-grid-sort=difficulty],[data-grid-sort=cluster]
  )){text-align:right}
- .analysis-client #service-content :is([data-grid=detail_],[data-grid=overlap_]) .google-metric-number{text-align:right;white-space:nowrap}
- .analysis-client #service-content :is([data-grid=detail_],[data-grid=overlap_]) tbody tr:hover{background:#f8f8ff}
+ .analysis-client #service-content :is([data-grid=detail_],[data-grid=hosts_],[data-grid=overlap_]) .google-metric-number{text-align:right;white-space:nowrap}
+ .analysis-client #service-content :is([data-grid=detail_],[data-grid=hosts_],[data-grid=overlap_]) tbody tr:hover{background:#f8f8ff}
 }
 @media(max-width:720px){
- .analysis-client #service-content :is([data-grid=detail_],[data-grid=overlap_]) .google-metric-url{grid-column:1/-1;overflow-wrap:anywhere}
+ .analysis-client #service-content :is([data-grid=detail_],[data-grid=hosts_],[data-grid=overlap_]) .google-metric-url{grid-column:1/-1;overflow-wrap:anywhere}
 }
 .analysis-client #service-content .opportunity-query{font-weight:600;min-width:11rem;white-space:normal}
 .analysis-client #service-content .plan-row-code{font-size:.78rem;color:#596185;font-weight:500;overflow-wrap:anywhere}
@@ -113,7 +113,7 @@
 .analysis-client #service-content details.ai-citations li+li{border-top:1px solid #e2e6f5}
 .analysis-client #service-content details.ai-citations a{font-size:.9rem;white-space:normal}
 @media(max-width:720px){
- .analysis-client #service-content :is([data-grid=detail_],[data-grid=overlap_]) .ai-citation-count{grid-column:1/-1;min-width:0}
+ .analysis-client #service-content :is([data-grid=detail_],[data-grid=hosts_],[data-grid=overlap_]) .ai-citation-count{grid-column:1/-1;min-width:0}
  .analysis-client #service-content details.ai-citations>ul{min-width:0}
 }
 

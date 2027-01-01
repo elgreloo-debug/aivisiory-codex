@@ -696,13 +696,13 @@
   return ['keywords','links','gap_evidence','query_page_summaries'].includes(detailKeys[service]);
  }
  function supportsImportedList(saved,r){
-  // Separate Search Console exports and topic-based recommendations have no
-  // row-level links or imported keyword measurements to display.
+  // A GSC host summary is distinct from opt-in sources and observed link pairs.
   const d=r.detail;
   if(!d||r.status!=='PARTIAL'||(saved.state??'PARTIAL')!=='PARTIAL'||
      (saved.service_id??r.service)!==r.service||!['USER_IMPORTED','USER_SUPPLIED_DATA'].includes(r.source)||
      d.provider_execution!=null||d.groq_import_receipt!=null)return false;
   const compact=compactDetails(saved,r);
+  if(r.service==='backlinks'&&d.method==='GSC_LINKING_PAGES')return compact&&saved.detail_grid.key==='source_inventory';
   if(r.service==='backlinks')return r.version!=='gsc-link-sources-v1'&&d.method!=='GSC_LINKING_PAGES'&&
    typeof d.target_url==='string'&&typeof d.observed_at==='string'&&(compact||typeof d.links?.[0]?.source_url==='string');
   if(typeof d.period?.start!=='string'||typeof d.period?.end!=='string')return false;
@@ -731,6 +731,10 @@
  }
  function compactDetails(saved,r){
   const meta=saved.detail_grid;
+  if(meta?.key==='source_inventory')return r.service==='backlinks'&&r.version==='gsc-link-sources-v1'&&
+   r.detail?.method==='GSC_LINKING_PAGES'&&r.source==='USER_IMPORTED'&&!r.detail.source_inventory&&
+   Number.isSafeInteger(meta.count)&&meta.count>0&&meta.count===r.metrics?.source_pages&&
+   Number.isSafeInteger(meta.hosts_count)&&meta.hosts_count>0&&meta.hosts_count===r.metrics?.source_hosts;
   if(meta?.key==='graph_pages')return r.service==='technical_seo'&&r.version==='technical-graph-pages-v1'&&
    r.detail?.scope==='SUPPLIED_SITE_GRAPH'&&Number.isSafeInteger(meta.count)&&meta.count>0&&
    meta.count===r.metrics?.provided_pages&&!Array.isArray(r.detail.graph_pages);

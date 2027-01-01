@@ -62,9 +62,15 @@ final class SearchExportHistory
 
     public static function save(\PDO $db,int $tenant,int $user,int $project,string $host,
         string $lang,?array $search,string $nonce,?array $ga=null,?array $conversion=null,?array $links=null,
-        bool $confirmPageDays=false): array
+        bool $confirmPageDays=false,bool $saveLinkSources=false): array
     {
         if (($search===null && $ga===null && $conversion===null && $links===null) || !preg_match('/^[a-f0-9]{32}$/D',$nonce)) throw new \InvalidArgumentException('INVALID_EXPORT_KEY');
+        if($saveLinkSources&&($links['project_host']??null)!==$host)throw new \InvalidArgumentException('INVALID_LINKING_PAGES');
+        $inventory=null;
+        if($saveLinkSources){
+            require_once __DIR__.'/LinkInventory.php';
+            $inventory=LinkInventory::fromParsed($links);
+        }
         $saved=[];
         $identity=$search===null?'':hash('sha256',json_encode([$nonce,$search['days'],$search['queries']],JSON_THROW_ON_ERROR));
         $db->beginTransaction();
@@ -123,8 +129,9 @@ final class SearchExportHistory
             if ($links!==null) {
                 require_once __DIR__.'/LinkSummary.php';
                 $data=LinkSummary::input($links);
-                $key=substr(hash('sha256','gsc-links/'.$nonce.'/'.json_encode($data,JSON_THROW_ON_ERROR)),0,32);
-                $result=Store::saveWithinTransaction($db,$tenant,$user,$project,'backlinks',$data,$key,$lang);
+                $key=substr(hash('sha256','gsc-links/'.$nonce.'/'.json_encode($data,JSON_THROW_ON_ERROR)
+                    .($inventory===null?'':'/'.LinkInventory::VERSION.'/'.$inventory->digest)),0,32);
+                $result=Store::saveWithinTransaction($db,$tenant,$user,$project,'backlinks',$data,$key,$lang,linkInventory:$inventory);
                 $saved[]=['service'=>'backlinks','id'=>$result['report_id'],'replayed'=>$result['replayed']];
             }
             $db->commit();
