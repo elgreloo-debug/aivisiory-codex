@@ -1,14 +1,14 @@
 {
     "object": "factor/C21",
-    "reviewer": "Codex · повторная техническая проверка на изолированных данных PHP/MySQL и в браузерах",
-    "sha": "14f31de39a756bc2d47308da1fee03bc44168be6",
+    "reviewer": "Codex · проверка зависимостей, результатов GitHub Actions и локальных контрольных сценариев",
+    "sha": "ca24a5b881861501b556c7cad5d266b632bdbc62",
     "ci": {
-        "sha": "14f31de39a756bc2d47308da1fee03bc44168be6",
+        "sha": "ca24a5b881861501b556c7cad5d266b632bdbc62",
         "status": "PASS",
-        "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json"
+        "evidence": "verification/rechecks/ca24a5b881861501b556c7cad5d266b632bdbc62.json"
     },
     "sources": {
-        "public/analysis_workspace.php": "5b94551e87fc0bca78c3cec65873625a1a88d761de14e876812f3e19baa3a3ee",
+        "public/analysis_workspace.php": "c0fb210555f99247b0659a6266ac234157aed49fa87a8c7174712e914f6e1baa",
         "public/assets/js/service-workbench.js": "a6985ce294317a027062713d1cc8d8930c75c271e47a256d711ce00c4e3104c0",
         "src/ServiceWorkbench/Store.php": "e3275d4cb662356daed7685877b460e97a228fbf01e1f04d93ee1c9bb98a2a7e",
         "src/Research/Menu.php": "ae9dc6774e349f0c9f3b324723c6ba0f7c74ae5df67ad727f4d268cef641c70b",
@@ -46,7 +46,9 @@
         "src/Crawl/UrlReference.php": "5ffa1eb5968077529cc24cdf096d1c4bce5c670e82aa103f91a53417ccbc1700",
         "src/Seo/ObservationReview.php": "2e5a949a8c9a8b9d64b28adabe2eb027ba083ba91bc63dd434bdc1e05943f5ae",
         "tests/support/ObservationCases.php": "f1b51f443d820f4802fcf9534dafb76d5ebfdc60e75e8baf00625f43a33806a6",
-        "tests/service_outcomes.php": "93efc358aafdc840862fc58d030a22b0ff0ff9e305fb3622429898d63fa3c921"
+        "tests/service_outcomes.php": "93efc358aafdc840862fc58d030a22b0ff0ff9e305fb3622429898d63fa3c921",
+        "src/Ui/CabinetAssets.php": "7c271c985503ef888a4234e10fbea4d7a74fde498a9fb1065200b51b9fca69d0",
+        "tests/cabinet_preload.php": "b2d534bb0695de54fde76bbcb6043138a2c3b50a85e7d9ef1945d0d9976ffb2e"
     },
     "evidence": {
         "verification/specs-c1bc5c3c/run.json": "5eb35d13b16406681fcd0bc2fd9dd2e0c7dec9f86614e0f977a153c49a55cef1",
@@ -63,27 +65,28 @@
         "verification/rechecks/ac2aaf8ced0b0e49847f09a124a7913fadd538ae.json": "f944dc3ecd410878fc1ad0ef2df17cbb8a08169dfd6bdaa455c36c2bdad6a67d",
         "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json": "817b05fde3bd61f4d264a269c6a2700d8532184191df591103d80f5cf5c6876e",
         "verification/rechecks/2f0a99239225620b3fd2e38d6e4fef11448bc3cf.json": "71345afa38ea0e3a7289aa5e851d9f9068691a8a53262cda187ed6f60dca3ee1",
-        "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json": "774f73f183ef23fb2f430746c47c7c155e74be82bb3e60ec87941ecc15276b79"
+        "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json": "774f73f183ef23fb2f430746c47c7c155e74be82bb3e60ec87941ecc15276b79",
+        "verification/rechecks/ca24a5b881861501b556c7cad5d266b632bdbc62.json": "1a3a48bae7128e47a90f20157c5f785e1ad14aa266eded473f2bb193df6a6a76"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json",
+            "evidence": "verification/rechecks/ca24a5b881861501b556c7cad5d266b632bdbc62.json",
             "recheck_group": "verification/specs-c1bc5c3c/README.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json",
+            "evidence": "verification/rechecks/ca24a5b881861501b556c7cad5d266b632bdbc62.json",
             "recheck_group": "verification/market-review-2555dcf1/README.md"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json",
+            "evidence": "verification/rechecks/ca24a5b881861501b556c7cad5d266b632bdbc62.json",
             "recheck_group": "verification/market-review-2555dcf1/README.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json",
+            "evidence": "verification/rechecks/ca24a5b881861501b556c7cad5d266b632bdbc62.json",
             "recheck_group": "docs/MARKET_REVIEW_RU.md"
         }
     }
