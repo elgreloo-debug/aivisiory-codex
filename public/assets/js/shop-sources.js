@@ -131,10 +131,17 @@ export function mountShopSources(service,t){
   const label=add('label',t('Файлы магазина','Файли магазину','Store files'));
   const input=document.createElement('input');
   input.type='file';input.multiple=true;input.accept='.json,application/json';
-  input.setAttribute('aria-describedby',tip.id);label.append(input);
+  label.append(input);
   const button=add('button',t('Подставить в форму','Підставити у форму','Use in form'));
   button.type='button';button.className='secondary';
-  const status=add('p','');status.setAttribute('role','status');
+  const discard=add('button',t('Отменить замену','Скасувати заміну','Cancel replacement'));
+  discard.id='shop-discard';discard.type='button';discard.className='secondary';
+  const status=add('p','');status.id='shop-file-status';status.setAttribute('role','status');
+  input.setAttribute('aria-describedby',tip.id+' '+status.id);
+  const pending=t(
+    'Подставьте выбранные файлы в форму или отмените замену.',
+    'Підставте вибрані файли у форму або скасуйте заміну.',
+    'Apply the selected files or cancel the replacement.');
   const errors={
     files:t('Проверьте список и имена файлов.','Перевірте список і назви файлів.','Check the list and file names.'),
     scope:t('Выберите файлы для текущего проекта и URL.','Виберіть файли для поточного проєкту та URL.','Choose files for the current project and URL.'),
@@ -148,11 +155,28 @@ export function mountShopSources(service,t){
   let generation=0;
   const reset=()=>{
     generation++;panel.hidden=service.value!=='schema';
-    status.textContent='';input.removeAttribute('aria-invalid');
-    panel.removeAttribute('aria-busy');button.disabled=!input.files.length;
+    const hasFiles=input.files.length>0;
+    status.textContent=hasFiles?pending:'';
+    input.setCustomValidity(status.textContent);
+    input.removeAttribute('aria-invalid');
+    panel.removeAttribute('aria-busy');button.disabled=!hasFiles;discard.hidden=!hasFiles;
   };
+  // Staging a replacement is not a manual edit to the accepted import.
+  input.addEventListener('input',event=>event.stopPropagation());
   input.addEventListener('change',reset);
+  input.addEventListener('invalid',event=>{
+    event.preventDefault();
+    panel.open=true;
+    input.setAttribute('aria-invalid','true');
+    input.focus();
+  });
   const clear=()=>{input.value='';reset();};
+  discard.addEventListener('click',()=>{
+    clear();
+    status.textContent=t('Замена отменена. Данные в форме сохранены.',
+      'Заміну скасовано. Дані у формі збережено.','Replacement cancelled. Form data is unchanged.');
+    input.focus();
+  });
   for(const target of [service,by('selected-url-id'),original])target?.addEventListener('change',clear);
   draft.addEventListener('input',clear);
   button.addEventListener('click',async()=>{
@@ -179,7 +203,10 @@ export function mountShopSources(service,t){
     }catch(error){
       if(ticket!==generation)return;
       input.setAttribute('aria-invalid','true');
-      status.textContent=Object.hasOwn(errors,error.message)?errors[error.message]:errors.format;
+      const reason=Object.hasOwn(errors,error.message)?errors[error.message]:errors.format;
+      status.textContent=reason+' '+t('Исправьте файлы или отмените замену.',
+        'Виправте файли або скасуйте заміну.','Correct the files or cancel the replacement.');
+      input.setCustomValidity(status.textContent);
       input.focus();
     }finally{
       if(ticket===generation){

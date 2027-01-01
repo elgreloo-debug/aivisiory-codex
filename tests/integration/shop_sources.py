@@ -96,7 +96,7 @@ def upload(page, files):
     panel = page.locator('#shop-sources')
     panel.locator('input').set_input_files([{'name':name,'mimeType':'application/json','buffer':s.encode()}
                                              for name,s in reversed(list(files.items()))])
-    panel.locator('button').click()
+    panel.locator('button').first.click()
     page.wait_for_function("""()=>!document.querySelector('#shop-sources').hasAttribute('aria-busy')
         && document.querySelector('#shop-sources [role=status]').textContent
         && !document.querySelector('#service-run').disabled""")
@@ -218,6 +218,31 @@ def run(page, landing, lang, data, seen):
         upload(page,native if fixed else files)
         assert json.loads(draft.input_value())==expected and page.input_value('#service-html')==html
         assert not panel.locator('input').get_attribute('aria-invalid')
+        if fixed:
+            # A failed replacement must never submit the previous valid batch.
+            previous=draft.input_value()
+            staged=panel.locator('input')
+            upload(page,failures[0])
+            assert draft.input_value()==previous
+            assert staged.evaluate('e=>e.validity.customError'), 'stale draft can still be submitted'
+            assert page.locator('#service-data-file').evaluate('e=>e.files.length')==1
+            attempts=[]
+            def watch(req):
+                if req.method=='POST' and 'local-reports' in req.url:
+                    attempts.append(req.method)
+            page.on('request',watch)
+            panel.locator('summary').click()
+            page.locator('#service-run').click()
+            page.wait_for_function("()=>document.activeElement===document.querySelector('#shop-sources input')")
+            assert not attempts and panel.evaluate('e=>e.open')
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+            assert 'shop-file-status' in staged.get_attribute('aria-describedby').split()
+            page.remove_listener('request',watch)
+            panel.locator('#shop-discard').click()
+            assert not staged.evaluate('e=>e.validity.customError') and draft.input_value()==previous
+            assert page.input_value('#service-html')==html
+            assert staged.evaluate('e=>e.files.length')==0 and panel.locator('#shop-discard').is_hidden()
+            print('PASS',engine,lang,'invalid replacement blocked, draft preserved',flush=True)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
         violations=panel.evaluate("""async e=>(await axe.run(e,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>v.id)""")
         assert not violations,violations

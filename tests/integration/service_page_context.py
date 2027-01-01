@@ -41,6 +41,9 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 page.locator('#shop-scope').wait_for(state='visible')
                 field=page.locator('#service-html')
                 field.fill('<h1>First</h1>')
+                staged=page.locator('#shop-sources input')
+                staged.set_input_files({'name':'M11.json','mimeType':'application/json','buffer':b'{}'})
+                assert staged.evaluate('e=>e.validity.customError')
                 page.locator('#service-pages-shared').evaluate('el=>el.open=true')
                 buttons=page.locator('#shared-page-results .select-url')
                 expect(buttons).to_have_count(2)
@@ -50,6 +53,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     expect(page.locator('#selected-url-id')).to_have_value(uid)
                 choose(second)
                 assert field.input_value()==''
+                assert staged.evaluate('e=>!e.files.length && !e.validity.customError')
                 tool.select_option('metadata')
                 field.fill('<h1>Second</h1>')
                 for uid,key,draft in [(first,'schema','First'),(second,'metadata','Second')]:
