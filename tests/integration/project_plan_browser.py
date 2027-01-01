@@ -1,7 +1,7 @@
 """Synthetic project and two cookie sessions from client_dashboard_fixture.php."""
 import os
 import re
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 env=os.environ
 assert re.fullmatch(r'127\.0\.0\.1:[0-9]+',env['DASHBOARD_ADDRESS'])
@@ -34,6 +34,9 @@ with sync_playwright() as pw:
             assert 'sort=' in p.url
     for denied in ('ARCHIVED','REVOKED'):
         assert p.request.get(route+env[denied]).status==403,denied
+        assert p.request.get(route+env[denied]+'&plan_fragment=1').status==403,denied
+    for invalid in ('plan_fragment=1&blocks=2','plan_fragment[]=1','plan_fragment=1&sort=bad','plan_fragment=1&search[]=bad'):
+        assert p.request.get(route+project+'&'+invalid).status==422,invalid
     assert p.goto(route+env['OTHER']).status==200 and not p.locator('article').count()
     from urllib.parse import parse_qs
     selected=root+'analysis-workspace?lang=ru&project_id='+project+'&url_id='+env['URLID']
@@ -126,10 +129,56 @@ with sync_playwright() as pw:
         assert not violations,violations
     p.set_viewport_size({'width':360,'height':800})
     assert p.locator('[data-tab=fixed] strong').inner_text()=='1'
-    p.locator('footer .grid-more').click()
-    assert p.locator('article').count()==50
-    p.go_back()
-    p.locator('footer a:not(.grid-more)').last.click()
+    assert p.request.get(route+project+'&blocks=2').text().count('<article id="task-')==50
+    plan=p.locator('#plan-results')
+    cards=plan.locator('article')
+    tools=p.locator('#plan-filters')
+    expect(tools.locator('form')).to_have_attribute('data-live','1')
+    filters=tools.locator('form')
+    search=filters.locator('[name=search]')
+    marker=p.evaluate('performance.timeOrigin')
+    def update(trigger,expected):
+        with p.expect_response(lambda r:'plan_fragment=1' in r.url) as part:
+            trigger()
+        res=part.value
+        assert res.ok and res.request.method=='GET',(res.status,res.url)
+        body=res.text()
+        assert '<!doctype' not in body.lower() and 'id="plan-results"' in body
+        assert 'id="service-step"' not in body and 'id="plan-filters"' not in body
+        assert body.count('<article id="task-')<=25
+        expect(plan).to_have_attribute('aria-busy','false')
+        expect(cards).to_have_count(expected)
+        assert p.evaluate('performance.timeOrigin')==marker and 'plan_fragment' not in p.url
+        return parse_qs(res.url.split('?',1)[1])
+    kept=cards.first.locator('[name=due_on]')
+    kept.fill('2030-04-25')
+    q=update(plan.locator('button.grid-more').click,50)
+    assert q['page']==['2'] and 'blocks' not in q and kept.input_value()=='2030-04-25'
+    assert len(set(cards.evaluate_all('(list)=>list.map(a=>a.id)')))==50
+    kept.fill('')
+    added=plan.locator('article[data-page="2"] form:has(option[value=NOT_STARTED][selected])').first
+    assert added.locator('[name=csrf]').input_value() and added.locator('[name=project_id]').input_value()==project
+    with p.expect_navigation(),p.expect_response(lambda r:'/action-progress?' in r.url and r.request.method=='POST') as saved:
+        added.locator('button').click()
+    assert saved.value.ok and 'blocks=2' in p.url
+    expect(cards).to_have_count(50)
+    marker=p.evaluate('performance.timeOrigin')
+    if not tools.evaluate('el=>el.open'):
+        tools.locator('summary').click()
+    q=update(lambda:search.fill('/plan-1/'),7)
+    assert q['search']==['/plan-1/'] and all('/plan-1/' in text for text in cards.all_inner_texts())
+    q=update(lambda:filters.locator('[name=sort]').select_option('date'),7)
+    assert q['sort']==['date'] and q['search']==['/plan-1/']
+    assert 'sort=date' in p.locator('.locale-switch a[lang=en]').get_attribute('href')
+    update(lambda:search.fill('missing_%'),0)
+    update(lambda:search.fill(''),25)
+    update(lambda:filters.locator('[name=filter]').select_option('fixed'),1)
+    assert plan.locator('.impact').count()==1 and not plan.locator('article form').count()
+    assert p.locator('[data-tab=fixed]').get_attribute('aria-current')=='page'
+    update(lambda:filters.locator('[name=filter]').select_option('open'),25)
+    update(lambda:filters.locator('[name=sort]').select_option('priority'),25)
+    assert '/plan-11/' in cards.first.inner_text()
+    p.locator('footer a[rel=next]').click()
     assert 'page=2' in p.url
     p.locator('[data-tab=fixed]').click()
     assert p.locator('article').count()==1 and not p.locator('article form').count()

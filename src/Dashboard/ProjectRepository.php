@@ -43,8 +43,10 @@ final class ProjectRepository {
   $conditions=' WHERE p.tenant_id=? AND p.archived_at IS NULL';
   $scope=$joins.$conditions;
   $lang=in_array($filters['lang']??'', ['ru','uk','en'],true)?$filters['lang']:'ru';
-  $grid=new Grid($filters,$lang,20,['added'=>['ru'=>'Дата','uk'=>'Дата','en'=>'Date'][$lang],'site'=>'URL',
+  $grid=Grid::live($filters,$lang,20,['added'=>['ru'=>'Дата','uk'=>'Дата','en'=>'Date'][$lang],'site'=>'URL',
     'score'=>['ru'=>'Оценка','uk'=>'Оцінка','en'=>'Score'][$lang],'urls'=>'URL ×','checks'=>['ru'=>'Анализы','uk'=>'Аналізи','en'=>'Checks'][$lang]],'project');
+  $bindings=[$user,$tenant];
+  $conditions.=$grid->filter(['p.hostname','p.created_at'],$bindings);
   $order=$grid->order(['added'=>'created_at','site'=>'hostname','score'=>'check_score','urls'=>'url_count','checks'=>'analysis_count'],'id DESC');
   if($grid->sort==='score')$order='check_score IS NULL,'.$order;
   // For date/domain order, paginate authorized project IDs before reading URL history.
@@ -59,27 +61,28 @@ final class ProjectRepository {
     (SELECT active_projects.*,ROW_NUMBER() OVER (ORDER BY '.$order.') AS rn FROM active_projects) ';
   if ($requested) {
    $q=$db->prepare($ranked.'SELECT COUNT(*) AS total,MAX(IF(id=?,rn,NULL)) AS pos FROM numbered');
-   $q->execute([$user,$tenant,$requested]);
+   $q->execute([...$bindings,$requested]);
   } else {
-   $q=$db->prepare('SELECT COUNT(*) AS total'.$scope);
-   $q->execute([$user,$tenant]);
+   $q=$db->prepare('SELECT COUNT(*) AS total'.$joins.$conditions);
+   $q->execute($bindings);
   }
   $counts=$q->fetch(\PDO::FETCH_ASSOC);
   if($requested&&!$counts['pos'])return [];
   $total=(int)$counts['total'];
   $pages=max(1,(int)ceil($total/20));
   $page=$requested?intdiv((int)$counts['pos']-1,20)+1:min($page,$pages);
-  $slice='SELECT * FROM numbered ORDER BY rn LIMIT '.$grid->limit.' OFFSET '.(($page-1)*20);
-  $q=$db->prepare($ranked.($deferStats?
-    'SELECT p.id,p.hostname,p.created_at,'.$metrics.',p.rn FROM ('.$slice.') p'.$statsJoin.' ORDER BY p.rn':$slice));
-  $q->execute([$user,$tenant]);
+  // A direct link needs a rank only to locate its page. Browsing only reads that page.
+  $slice=$base.' ORDER BY '.$order.' LIMIT '.$grid->limit.' OFFSET '.(($page-1)*20);
+  $q=$db->prepare($deferStats?
+    'SELECT p.id,p.hostname,p.created_at,'.$metrics.' FROM ('.$slice.') p'.$statsJoin.' ORDER BY '.$order:$slice);
+  $q->execute($bindings);
   $rows=$q->fetchAll(\PDO::FETCH_ASSOC);
-  $grid=new Grid(['project_page'=>$page]+$filters,$lang,20,$grid->labels(),'project');
+  $grid=Grid::live(['project_page'=>$page]+$filters,$lang,20,$grid->labels(),'project');
   $ids=array_map('intval',array_column($rows,'id'));
   $active=$requested;
   if($requested&&!in_array($requested,$ids,true))return [];
   $search=[];
-  $term=$filters['project_search']??'';
+  $term=$grid->fragment?'':($filters['project_search']??'');
   if(!is_string($term)||!mb_check_encoding($term,'UTF-8')||mb_strlen($term,'UTF-8')>253||preg_match('/[[:cntrl:]]/u',$term))throw new \InvalidArgumentException('INVALID_FILTER');
   $term=trim($term);
   if($term!==''){
@@ -101,12 +104,17 @@ final class ProjectRepository {
   $services=$history['rows']??[];
   return compact('grid','rows','total','page','pages','active','services','history','search');
  }
- private static function serviceHistory(\PDO $db,int $tenant,int $user,int $project,array $input):array {
-  $defaults=['service_kind'=>'','service_state'=>'','service_number'=>'','service_from'=>'','service_to'=>'','service_order'=>'newest','service_page'=>'1','service_blocks'=>'1'];
+ public static function serviceHistory(\PDO $db,int $tenant,int $user,int $project,array $input):array {
+  require_once __DIR__.'/../ServiceWorkbench/HistoryFilters.php';
+  require_once __DIR__.'/DashboardLocalization.php';
+  $defaults=['service_q'=>'','service_kind'=>'','service_state'=>'','service_number'=>'','service_from'=>'','service_to'=>'','service_order'=>'newest','service_page'=>'1','service_blocks'=>'1'];
   $f=array_intersect_key($input,$defaults)+$defaults;
-  foreach($f as $value)if(!is_string($value)||strlen($value)>64)throw new \InvalidArgumentException('INVALID_FILTER');
-  $order=['newest'=>'r.created_at DESC,r.id DESC','oldest'=>'r.created_at,r.id','issues'=>'r.issues DESC,r.id DESC'];
-  if(!isset($order[$f['service_order']])||!in_array($f['service_state'],['','PARTIAL','NEEDS_DATA','NEEDS_CONNECTION'],true)
+  foreach($f as $key=>$value)if(!is_string($value)||strlen($value)>($key==='service_q'?800:64))throw new \InvalidArgumentException('INVALID_FILTER');
+  $sort=$f['service_order']==='issues'?'most_issues':$f['service_order'];
+  $lang=DashboardLocalization::locale($input['lang']??null);
+  $filter=\AIVisiory\ServiceWorkbench\HistoryFilters::compile($lang,$f['service_q'],$sort);
+  $f['service_q']=trim($f['service_q']);
+  if(!in_array($f['service_state'],['','PARTIAL','NEEDS_DATA','NEEDS_CONNECTION'],true)
     ||!preg_match('/^[a-zA-Z0-9_-]{0,64}$/D',$f['service_kind']))throw new \InvalidArgumentException('INVALID_FILTER');
   foreach(['service_number','service_page'] as $key){
    if($key==='service_number'&&$f[$key]==='')continue;
@@ -134,7 +142,9 @@ final class ProjectRepository {
    $where.=' AND r.'.$condition.' ?';
    $params[]=$f[$key].match($key){'service_from'=>' 00:00:00','service_to'=>' 23:59:59',default=>''};
   }
-  if(count($params)>3){
+  $where.=$filter['where'];
+  array_push($params,...$filter['params']);
+  if(count($params)>3||$filter['where']!==''){
    $q=$db->prepare('SELECT COUNT(*)'.$where);
    $q->execute($params);
    $total=(int)$q->fetchColumn();
@@ -146,8 +156,8 @@ final class ProjectRepository {
   $page=min($pages,(int)$f['service_page']);
   $f['service_page']=(string)$page;
   $query=array_diff_assoc($f,$defaults);
-  $q=$db->prepare('SELECT r.id,r.service_id,r.created_at,r.state,r.issues'.$where.' ORDER BY '.$order[$f['service_order']].' LIMIT '.($size*$blocks).' OFFSET '.(($page-1)*$size));
-  $q->execute($params);
+  $q=$db->prepare('SELECT r.id,r.service_id,r.created_at,r.state,r.issues'.$where.' ORDER BY '.$filter['order'].' LIMIT '.($size*$blocks).' OFFSET '.(($page-1)*$size));
+  $q->execute([...$params,...$filter['orderParams']]);
   $rows=$q->fetchAll(\PDO::FETCH_ASSOC);
   return compact('rows','kinds','query','page','pages','total');
  }
@@ -157,6 +167,13 @@ final class ProjectRepository {
  public static function listArchivedForManager(\PDO $db,int $tenant,int $user,int $limit=50,?Grid $grid=null):array {
   if($tenant<1||$user<1)throw new \InvalidArgumentException('INVALID_SCOPE');$role=self::membershipRole($db,$tenant,$user);if(!in_array($role,['owner','admin'],true))throw new \RuntimeException('FORBIDDEN');
   $order=$grid?->order(['date'=>'archived_at','host'=>'hostname'],'id DESC')??'archived_at DESC,id DESC';
-  $q=$db->prepare('SELECT COUNT(*) OVER() AS total,id,hostname,created_at,archived_at,archived_by_user_id FROM projects WHERE tenant_id=? AND archived_at IS NOT NULL ORDER BY '.$order.' LIMIT '.($grid?->limit??max(1,min(50,$limit))).' OFFSET '.($grid?->offset??0));$q->execute([$tenant]);return $q->fetchAll(\PDO::FETCH_ASSOC);
+  $args=[$tenant,$user];
+  $filter=$grid?->filter(['hostname','archived_at'],$args)??'';
+  $q=$db->prepare("SELECT COUNT(*) OVER() AS total,id,hostname,created_at,archived_at,archived_by_user_id
+    FROM projects p WHERE tenant_id=? AND archived_at IS NOT NULL
+    AND EXISTS (SELECT 1 FROM tenant_memberships tm WHERE tm.tenant_id=p.tenant_id AND tm.user_id=?
+      AND tm.revoked_at IS NULL AND tm.role IN ('owner','admin'))".$filter.' ORDER BY '.$order.
+    ' LIMIT '.($grid?->limit??max(1,min(50,$limit))).' OFFSET '.($grid?->offset??0));
+  $q->execute($args);return $q->fetchAll(\PDO::FETCH_ASSOC);
  }
 }

@@ -6,7 +6,7 @@
  nav.setAttribute('aria-label',nt.history);
  const historyMessage=document.createElement('p');
  historyMessage.id='network-history-message';historyMessage.setAttribute('role','status');filter.after(historyMessage);
- const formData=()=>new URLSearchParams(new FormData(filter));
+ const formData=()=>new URLSearchParams([...new FormData(filter)].filter(([name])=>['q','sort','state'].includes(name)));
  let appliedFilters=formData(),queued=null,failed=null;
  const copy={
   en:['Loading reports…','Retry','You are offline. Check your connection.','Sign in again to see reports.','Access to these reports is unavailable.','Request timed out.'],
@@ -63,7 +63,7 @@
    }
    if(!response.ok)throw Error('REQUEST_FAILED');
    const data=await response.json();
-   if(active!==request||queued)return;
+   if(active!==request||queued||filters.toString()!==formData().toString())return;
    if(!valid(data,page))throw Error('INVALID_HISTORY');
    const restoreFocus=nav.contains(document.activeElement)||document.activeElement===retry;
    retry.hidden=true;
@@ -120,12 +120,21 @@
   if(document.hidden)suspend();
   else if(suspended){
    suspended=false;
-   load({dataset:{page:'1'}},appliedFilters);
+   load({dataset:{page:'1'}},formData());
   }
  });
  window.addEventListener('pagehide',suspend);
- retry.addEventListener('click',()=>{if(failed)load(failed.button,failed.filters);});
- nav.addEventListener('click',event=>load(event.target.closest('button[data-page]')));
+ retry.addEventListener('click',()=>{
+  if(!failed)return;
+  if(formData().toString()!==failed.filters.toString())filter.requestSubmit();
+  else load(failed.button,failed.filters);
+ });
+ nav.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-page]');
+  if(!button)return;
+  if(formData().toString()!==appliedFilters.toString())filter.requestSubmit();
+  else load(button);
+ });
  filter.addEventListener('submit',event=>{
   event.preventDefault();
   if(active)queued=formData();

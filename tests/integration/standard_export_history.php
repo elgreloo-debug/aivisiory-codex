@@ -98,6 +98,41 @@ try {
         && !isset($row['result']['metrics']['sessions']));
     $both=$saveGa($input,$ga,$key);
     assertSearchHistory($count()===13 && count(array_filter(array_column($both,'replayed')))===7);
+    require_once __DIR__.'/../../src/Seo/PageKeywordStore.php';
+    require_once __DIR__.'/../../src/Dashboard/ProjectOverview.php';
+    $url='https://large.example/Tea';
+    $pageInput=['scope'=>['kind'=>'page','url'=>$url]]+$input;
+    $db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')
+        ->execute([$f->tenant,$project,$url,hash('sha256',$url,true)]);
+    $id=(int)$db->lastInsertId();
+    foreach ([['kind'=>'filtered'],['kind'=>'page','url'=>strtolower($url)]] as $badScope) {
+        try {
+            $save(['scope'=>$badScope]+$input,$key);
+            throw new LogicException('Accepted ambiguous page assignment');
+        } catch (InvalidArgumentException $error) {
+            assertSearchHistory(in_array($error->getMessage(),['GSC_FILTERED_PREVIEW','GSC_PAGE_NOT_REGISTERED'],true));
+        }
+        assertSearchHistory(!$db->inTransaction() && $count()===13);
+    }
+    try {
+        SearchExportHistory::save($db,$f->tenant,$f->user,$project,'large.example','ru',$pageInput,$key,null,['search'=>$pageInput,'landing'=>[]]);
+        throw new LogicException('Mixed project and page inputs');
+    } catch (InvalidArgumentException $error) {
+        assertSearchHistory($error->getMessage()==='GSC_MIXED_SCOPE');
+    }
+    $pageRuns=$save($pageInput,$key);
+    assertSearchHistory($count()===15 && array_column($pageRuns,'service')===['gsc','gsc_queries']);
+    $repeat=$save($pageInput,$key);
+    assertSearchHistory(array_column($repeat,'id')===array_column($pageRuns,'id') && count(array_filter(array_column($repeat,'replayed')))===2);
+    foreach ($pageRuns as $savedRun) {
+        $pageRow=Store::get($db,$f->tenant,$f->user,$project,$savedRun['id']);
+        assertSearchHistory((int)$pageRow['url_id']===$id && $pageRow['result']['url']===$url && $pageRow['source']==='USER_IMPORTED');
+    }
+    $keywordState=\AIVisiory\Seo\PageKeywordStore::read($db,$f->tenant,$f->user,$project,$id);
+    assertSearchHistory($keywordState['queries']===['tea']);
+    $overview=\AIVisiory\Dashboard\ProjectOverview::load($db,$f->tenant,$f->user,$project,'all',1);
+    assertSearchHistory((int)$overview['imports']['gsc']['id']!==$pageRuns[0]['id']);
+    echo "PASS Exact GSC URL, same-page keyword suggestions, independent imports and safe replay\n";
     foreach (['second.example','large.example'] as $host) {
         if ($host==='large.example') {
             $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE project_id=? AND user_id=?')
@@ -109,11 +144,12 @@ try {
         } catch (RuntimeException $error) {
             assertSearchHistory($error->getMessage()==='FORBIDDEN');
         }
-        assertSearchHistory(!$db->inTransaction() && $count()===13);
+        assertSearchHistory(!$db->inTransaction() && $count()===15);
     }
     echo "PASS Search Console transaction, rollback, duplicate, new run, origin, access and billing\n";
 } finally {
     if ($db->inTransaction()) $db->rollBack();
     $db->prepare('DELETE FROM service_runs WHERE project_id=?')->execute([$project]);
+    $db->prepare('DELETE FROM project_urls WHERE project_id=?')->execute([$project]);
     $f->cleanup();
 }

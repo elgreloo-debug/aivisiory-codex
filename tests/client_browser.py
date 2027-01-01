@@ -291,7 +291,9 @@ def google_import(tab,ctx,project,page,locale,errors):
         expect(check.locator('#service-content')).to_contain_text('2025-01-02')
         assert check.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
         assert check.goto(f'{base}/aivisiory/dashboard?project_id={project}&lang={locale}').status==200
-        entry=check.locator(f'#project-sources [data-import="{source}"]')
+        entry=check.locator(f'#project-sources [data-import="{source}_page"]')
+        expect(entry).to_contain_text(f"#{page} ·")
+        expect(check.locator(f'#project-sources [data-import="{source}"]')).not_to_contain_text("2025-01-02")
         expect(entry).to_be_visible(timeout=5000)
         expect(entry).to_contain_text('2025-01-02')
         expect(entry).to_contain_text('101' if source=='ga4' else '10 /')

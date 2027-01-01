@@ -62,7 +62,12 @@ final class ExportReport
                         $saveConversion?['search'=>$reports['gsc'],'landing'=>$reports['landing']]:null,
                         $saveLinks?$reports['links']:null);
                 } catch (\InvalidArgumentException|\DomainException $e) {
-                    $status='failed';
+                    $status=match($e->getMessage()){
+                        SearchExportScope::FILTERED=>'filtered',
+                        SearchExportScope::UNREGISTERED=>'unregistered',
+                        SearchExportScope::MIXED=>'mixed',
+                        default=>'failed'
+                    };
                 } catch (\RuntimeException $e) {
                     if ($e->getMessage()!=='LOCAL_ANALYSIS_RATE_LIMIT') throw $e;
                     $status='limited';
@@ -163,6 +168,9 @@ $href=\AIVisiory\ServiceWorkbench\Text::link($project,$lang,$item['id']).'#servi
 <p><?=$t('Данные из файлов. Отчёт не сохраняется в истории.','Дані з файлів. Звіт не зберігається в історії.','File data. This report is not saved in history.')?></p>
 <?php if ($status): ?>
 <p role="alert"><?=match($status){
+    'filtered'=>$t('Фильтры ограничивают выборку. Для сохранения выберите веб-поиск без дополнительных фильтров или укажите один точный URL.','Фільтри обмежують вибірку. Для збереження виберіть веб-пошук без додаткових фільтрів або вкажіть одну точну URL-адресу.','This export is filtered. To save it, use Web search with no extra filters or one exact URL.'),
+    'mixed'=>$t('Для сравнения с GA4 нужен отчёт Search Console по всему проекту. Снимите отметку «Трафик без результата», чтобы сохранить отчёт страницы отдельно.','Для порівняння з GA4 потрібен звіт Search Console за всім проєктом. Зніміть позначку «Трафік без результату», щоб зберегти звіт сторінки окремо.','The GA4 comparison requires a project-wide Search Console report. Deselect the conversion comparison to save the page separately.'),
+    'unregistered'=>$t('Сначала добавьте точный адрес из отчёта в проект, затем повторите импорт.','Спочатку додайте точну адресу зі звіту до проєкту, потім повторіть імпорт.','Add the exact URL from this report to the project, then retry the import.'),
     'invalid'=>$t('Проверьте файлы для выбранных источников.','Перевірте файли для вибраних джерел.','Check the files for the selected sources.'),
     'limited'=>$t('Достигнут лимит запусков. Повторите через 10 минут.','Досягнуто ліміту запусків. Повторіть через 10 хвилин.','Run limit reached. Retry in 10 minutes.'),
     default=>$t('Проверки не сохранены. Проверьте файл и повторите.','Перевірки не збережено. Перевірте файл і повторіть.','Checks were not saved. Check the file and retry.')
@@ -210,7 +218,15 @@ $card($t('С датой обхода','З датою обходу','With crawl d
 <p role="alert"><?=$t('У источников разные периоды.','Джерела мають різні періоди.','The sources cover different periods.')?></p>
 <?php endif ?>
 <?php if ($search): ?>
-<section id="ge-search"><h2>Search Console</h2><p><?=$period($search)?></p><div class="cards">
+<section id="ge-search"><h2>Search Console</h2><p><?=$period($search)?></p>
+<?php $kind=$search['scope']['kind']??'unspecified'; ?>
+<p class="ge-scope" data-gsc-scope="<?=$e($kind)?>"><?php
+echo match($kind){
+    'page'=>$t('Фильтр по странице. Дни и запросы относятся к этому URL.','Фільтр за сторінкою. Дні та запити належать цій URL-адресі.','Page filter. Days and queries are scoped to this URL.').' <b>'.$e($search['scope']['url']).'</b>',
+    'filtered'=>$t('Ограниченная выборка. Доступен только просмотр. Проверьте фильтры и итоговые значения в Search Console.','Обмежена вибірка. Доступний лише перегляд. Перевірте фільтри та підсумки в Search Console.','Filtered sample. Preview only. Check filters and totals in Search Console.'),
+    'project'=>$t('Веб-поиск по проекту. Дневные итоги не показывают динамику отдельной страницы.','Веб-пошук за проєктом. Щоденні підсумки не показують динаміку окремої сторінки.','Project web search. Daily totals do not measure trends for individual pages.'),
+    default=>$t('Сведения о фильтрах отсутствуют. Итоги файла не привязаны к отдельной странице.','Відомості про фільтри відсутні. Підсумки файлу не прив’язані до окремої сторінки.','No filter details. Totals are not attributed to an individual page.')
+}; ?></p><div class="cards">
 <?php
 $card($clickLabel,$n($search['clicks']));
 $card($impressionLabel,$n($search['impressions']));
@@ -236,6 +252,21 @@ $line=implode(' ',$points); ?>
 <div><span><?=$date($search['start'])?></span><span><?=$date($search['end'])?></span></div>
 </figure>
 <?php endif ?>
+<?php if(!empty($search['calendar_weeks'])): ?>
+<div id="ge-calendar" class="ge-week">
+<h3><?=$t('Две последние полные недели','Два останні повні тижні','Last two full weeks')?></h3>
+<p><?=$t('С понедельника по воскресенье в выгрузке. Чем меньше номер позиции, тем выше результат.','З понеділка до неділі у файлі. Що менший номер позиції, то вищий результат.','Monday through Sunday within the export. A lower position number means a higher ranking.')?></p>
+<?php [$a,$b]=$search['calendar_weeks']; ?>
+<p><?=$period($a)?> → <?=$period($b)?></p>
+<?php foreach (['clicks'=>$clickLabel,'impressions'=>$impressionLabel,'ctr'=>'CTR','position'=>'≈ '.$positionLabel] as $key=>$label):
+    $format=static fn($v)=>$v===null?'—':$n($v,in_array($key,['ctr','position'],true)?2:0).($key==='ctr'?'%':'');
+    $delta=$a[$key]===null||$b[$key]===null?null:$b[$key]-$a[$key];
+    $precision=in_array($key,['ctr','position'],true)?2:0;
+    $delta=$delta===null?null:round($delta,$precision);
+    $bad=$delta!==null&&($key==='position'?$delta>0:$delta<0); ?>
+<div class="item" data-metric="<?=$key?>"><span><?=$label?></span><span><?=$format($a[$key])?> → <?=$format($b[$key])?></span><b class="<?=$bad?'ge-fall':''?>"><?=$delta===null?'—':(($delta>0?'+':'').$n($delta,$precision).($key==='ctr'?$t(' п. п.',' в. п.',' pp'):''))?></b></div>
+<?php endforeach ?></div>
+<?php endif ?>
 <?php if(isset($search['windows'])): ?>
 <div class="ge-week">
 <h3><?=$t('Первые и последние 7 дней','Перші й останні 7 днів','First and last 7 days')?></h3>
@@ -257,7 +288,15 @@ if (empty($search[$key])) continue;
 $rows=$search[$key];
 uasort($rows,static fn($a,$b)=>$b['impressions']<=>$a['impressions']); ?>
 <details><summary><?=$label?> · <?=count($rows)?></summary><?php $table($label,$rows);?></details>
-<?php endforeach ?></section>
+<?php endforeach ?>
+<?php if(!empty($search['appearance'])):
+    $label=$t('Вид в поиске','Вигляд у пошуку','Search appearance');
+    $rows=$search['appearance'];
+    uasort($rows,static fn($a,$b)=>$b['impressions']<=>$a['impressions']);?>
+<details id="ge-appearance"><summary><?=$label?> · <?=count($rows)?></summary>
+<p><?=$t('Один показ может относиться к нескольким типам. Строки нельзя суммировать.','Один показ може належати до кількох типів. Рядки не можна підсумовувати.','One impression may belong to multiple formats. Do not add these rows together.')?></p>
+<?php $table($label,$rows); ?></details>
+<?php endif ?></section>
 <section id="ge-queries"><h2><?=$t('Запросы для проверки','Запити для перевірки','Queries to review')?></h2>
 <?php $unique=array_unique(array_column(array_merge($search['ctr_opportunities'],$search['ranking_opportunities']),'query'));?>
 <p><?=count($unique)?> / <?=count($search['queries'])?> · <?=$t('Группы могут пересекаться. Доступна только выборка запросов.','Групи можуть перетинатися. Доступна лише вибірка запитів.','Groups can overlap. Only disclosed queries are included.')?></p>

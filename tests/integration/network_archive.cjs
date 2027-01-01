@@ -44,6 +44,40 @@ const words={ru:['Всего','Запрос не выполнен.','Запис�
    await message.waitFor({state:'attached'});
    assert.equal(await nav.getAttribute('aria-label'),await p.locator('#network-history h2').textContent());
    assert.equal(await list.locator('[data-row]').count(),20);
+   // Live list controls must not select a different URL or navigate away from the current report.
+   const picked=await p.inputValue('#selected-url-id'),initial=p.url();
+   const pages=p.locator('#url-list'),urlFilter=p.locator('#url-filter input[type=search]');
+   const pageRequest=async (action,path,attrs)=>{
+    const [response]=await Promise.all([p.waitForResponse(r=>{
+     const u=new URL(r.url());
+     return u.pathname.endsWith('/api/'+path)&&u.searchParams.get('project_id')===project&&
+       Object.entries(attrs).every(([key,value])=>u.searchParams.get(key)===value);
+    }),action()]);
+    assert.equal(response.status(),200);
+    return response.json();
+   };
+   const next=await pageRequest(()=>p.locator('#url-pages button[data-append]').click(),'project-urls',{page:'2'});
+   assert.equal(next.items.length,1);
+   await pages.locator('li:nth-child(21)').waitFor();
+   assert.equal(new Set(await pages.locator('strong').allTextContents()).size,21);
+   await urlFilter.fill('/archive/20');
+   await pages.getByText('https://large.example/archive/20',{exact:true}).waitFor();
+   await p.waitForFunction(()=>document.querySelectorAll('#url-list [data-row]').length===1);
+   assert.equal(await p.inputValue('#workspace-page-picker'),picked);
+   await urlFilter.fill('');
+   await p.locator('#url-filter select[name=sort]').selectOption('oldest');
+   await pages.locator('li:first-child').getByText('https://large.example/archive/1',{exact:true}).waitFor();
+   await pageRequest(()=>p.locator('#report-filter input[type=search]').fill('no-match'),'local-reports',{page:'1',q:'no-match'});
+   await p.locator('#report-list .empty').waitFor();
+   await search.fill('/archive/20');
+   await p.waitForFunction(()=>document.querySelectorAll('#network-report-list [data-row]').length===1);
+   await search.fill('');
+   await p.locator('#network-filter select[name=sort]').selectOption('url');
+   await list.locator('li:first-child').getByText('https://large.example/archive/1',{exact:true}).waitFor();
+   await p.locator('#network-filter select[name=sort]').selectOption('newest');
+   await list.locator('li:first-child').getByText('https://large.example/archive/21',{exact:true}).waitFor();
+   assert.equal(await p.inputValue('#selected-url-id'),picked);
+   assert.equal(p.url(),initial);
    fail=true;
    await enter(turn(2));
    await p.locator('#network-history-message[role=alert]').waitFor();
@@ -111,7 +145,7 @@ const words={ru:['Всего','Запрос не выполнен.','Запис�
    await menu.locator('a[aria-current="page"]').waitFor();
    await enter(p.locator('.skip-report'));
    await p.locator('#research-main:focus').waitFor();
-   const summary=p.locator('#report-about summary');
+   const summary=p.locator('#report-about summary').filter({hasText:/Как пользоваться примером|Як користуватися прикладом|How to use the sample/});
    await summary.hover();
    assert(await summary.evaluate(el=>{
     const css=getComputedStyle(el);

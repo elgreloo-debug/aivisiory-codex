@@ -16,23 +16,33 @@ final class SiteScreen
     public static function show(\PDO $db,array $who,int $project,string $host,string $lang,int $id,array $catalog,array $params):bool
     {
         $mode=$params['view']??'auto';
+        $fragment=isset($params['site_fragment']);
+        if($fragment&&($mode!=='site'||$params['site_fragment']!=='1'||($_SERVER['REQUEST_METHOD']??'')!=='GET'
+           ||($params['site_blocks']??'1')!=='1'))throw new \InvalidArgumentException();
+        if($fragment)session_write_close();
         if(!in_array($mode,['site','auto','demo'],true))throw new \InvalidArgumentException();
         if($mode==='demo'||($mode==='auto'&&isset($params['version'])))return false;
         $kind=SiteMetrics::source($id);
         $history=new History($db,$who['tenant_id'],$who['user_id'],$project,$host);
         $versions=$kind?$history->observations($kind):[];
+        $snapshot=implode(',',array_column($versions,'id'));
+        if($fragment&&isset($params['site_snapshot'])&&$params['site_snapshot']!==$snapshot){
+            http_response_code(409);
+            return true;
+        }
         if($mode==='auto'&&!$versions)return false;
         $e=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
         $t=static fn($s)=>explode('|',$s)[['ru'=>0,'uk'=>1,'en'=>2][$lang]]??$s;
         $base=['project_id'=>$project,'lang'=>$lang];
         $route=$base+['research'=>$id,'view'=>'site'];
         $href=static fn($args)=>$e('?'.http_build_query($args));
-        $options=ProjectBar::options($db,$who['tenant_id'],$who['user_id']);
+        $options=ProjectBar::options($db,$who['tenant_id'],$who['user_id'],$project);
         if(!in_array($project,array_map('intval',array_column($options,'id')),true))throw new \RuntimeException('FORBIDDEN');
         $title=$catalog[$id][$lang];
         $plan='/aivisiory/seo-action-workspace?'.http_build_query($base+['plan'=>1]);
         $filter=$params['find']??'';
-        if(!is_string($filter)||strlen($filter)>512||!mb_check_encoding($filter,'UTF-8'))throw new \InvalidArgumentException();
+        if(!is_string($filter)||strlen($filter)>512||!mb_check_encoding($filter,'UTF-8')||preg_match('/\p{Cc}/u',$filter)
+            ||!in_array($params['review']??'',['','0','1'],true))throw new \InvalidArgumentException();
         $filter=trim($filter);
         $only=($params['review']??'')==='1';
         $route+=['find'=>$filter,'review'=>(int)$only];
@@ -44,12 +54,15 @@ final class SiteScreen
             if(!is_string($outcome)||!isset($outcomes[$outcome]))throw new \InvalidArgumentException();
             $route['outcome']=$outcome;
             $labels=[$t('Проверить|Перевірити|Review'),$t('Объект|Об’єкт|Item'),'URL',$t('Дата|Дата|Date'),$t($metric),$t('Прошлая дата|Минула дата|Previous date'),$t('Было|Було|Previous'),'Δ',$t('Основание|Підстава|Evidence'),$t('Следующий шаг|Наступний крок|Next action'),$t('Результат|Результат|Outcome')];
-            try{$report=SiteMetrics::report($id,$versions,$filter,$only,$lang,$outcome);}
+            try{$report=SiteMetrics::report($id,$versions,$filter,$only,$lang,$outcome,$db);}
             catch(\InvalidArgumentException){$failure=true;}
+            if($fragment&&(!$versions||$failure))throw new \InvalidArgumentException();
             $rows=$report['rows']??[];
             $columns=[];
             foreach($labels as $k=>$label)$columns['c'.$k]=$label;
             $grid=new Grid($params,$lang,25,$columns,'site');
+            if(!$fragment&&$grid->offset>=count($rows)&&$grid->page>1)
+                $grid=new Grid(['site_page'=>1]+$params,$lang,25,$columns,'site');
             $visible=$grid->slice($db,$rows);
             $stats=[$t('Строки|Рядки|Rows')=>count($rows),$labels[0]=>$report['flags']??0,$t('Есть сравнение|Є порівняння|Comparable')=>$report['measured']??0];
             if($risk)$stats+=[$t('Улучшения|Покращення|Improved')=>$report['improved']??0,$t('Ухудшения|Погіршення|Worse')=>$report['worse']??0];
@@ -57,11 +70,17 @@ final class SiteScreen
             require_once __DIR__.'/../Seo/ProjectPlan.php';
             $choice=$params['answer']??'open';
             if(!in_array($choice,['open','late','fixed','IN_PROGRESS'],true))throw new \InvalidArgumentException();
-            $data=(new \AIVisiory\Seo\ProjectPlan($db,$who['tenant_id'],$project,$who['user_id']))->read($choice,$filter,'priority',1);
-            $counts=$data['counts'];
-            $stats=[$t('Страницы|Сторінки|Pages')=>$counts['pages'],$t('Нет проверки|Немає перевірки|Unchecked')=>$counts['missing'],
-                $t('Открыто|Відкрито|Open')=>$counts['open'],$t('Просрочено|Прострочено|Overdue')=>$counts['late'],$t('Подтверждено|Підтверджено|Verified fixes')=>$counts['fixed']];
+            $tasks=new \AIVisiory\Seo\ProjectPlan($db,$who['tenant_id'],$project,$who['user_id']);
+            if($fragment)$data=$tasks->listPage($choice,$filter,'priority',1);
+            else{
+                $data=$tasks->read($choice,$filter,'priority',1);
+                $counts=$data['counts'];
+                $stats=[$t('Страницы|Сторінки|Pages')=>$counts['pages'],$t('Нет проверки|Немає перевірки|Unchecked')=>$counts['missing'],
+                    $t('Открыто|Відкрито|Open')=>$counts['open'],$t('Просрочено|Прострочено|Overdue')=>$counts['late'],$t('Подтверждено|Підтверджено|Verified fixes')=>$counts['fixed']];
+            }
         }
+        header('Content-Type: text/html; charset=utf-8');
+        if(!$fragment):
         ?>
 <!doctype html><html lang="<?=$lang?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?=$e($title)?> · <?=$e($host)?></title>
@@ -123,9 +142,10 @@ $related=array_filter(array_keys($catalog),static fn($other)=>$other!==$id&&Site
 <?php if(!$kind||($versions&&!$failure)):?>
 <div class="metrics <?=$kind?'signal-stats':'plan-stats'?>"><?php foreach($stats as $label=>$value):?><div><?=$label?><strong><?=$value?></strong></div><?php endforeach?></div>
 <section id="report-results">
-<form method="get" class="line"><?php foreach($base+['research'=>$id,'view'=>'site'] as $key=>$value):?><input type="hidden" name="<?=$key?>" value="<?=$value?>"><?php endforeach?>
-<label><?=$kind?$t('Поиск по отчёту|Пошук у звіті|Search report'):'URL'?> <input name="find" type="search" value="<?=$e($filter)?>"></label>
+<form method="get" class="line" id="site-filters"><?php foreach($base+['research'=>$id,'view'=>'site'] as $key=>$value):?><input type="hidden" name="<?=$key?>" value="<?=$value?>"><?php endforeach?>
+<label><?=$kind?$t('Поиск по отчёту|Пошук у звіті|Search report'):'URL'?> <input name="find" type="search" maxlength="512" value="<?=$e($filter)?>" aria-controls="site-results"></label>
 <?php if($kind):?>
+<input type="hidden" name="site_sort" value="<?=$grid->sort?>"><input type="hidden" name="site_dir" value="<?=strtolower($grid->direction)?>">
 <label><?=$t('Динамика|Динаміка|Change')?> <select name="outcome">
 <?php foreach($outcomes as $key=>$label):?><option value="<?=$key?>" <?=$key===$outcome?'selected':''?>><?=$t($label)?></option><?php endforeach?>
 </select></label>
@@ -134,8 +154,13 @@ $related=array_filter(array_keys($catalog),static fn($other)=>$other!==$id&&Site
 <?php foreach(['open'=>'Что исправить?|Що виправити?|What needs fixing?','late'=>'Что просрочено?|Що прострочено?|What is overdue?','fixed'=>'Что исправлено повторной проверкой?|Що підтверджено перевіркою?|What fixes were verified?','IN_PROGRESS'=>'Что в работе?|Що в роботі?|What is in progress?'] as $key=>$name):?>
 <option value="<?=$key?>" <?=$key===$choice?'selected':''?>><?=$t($name)?></option><?php endforeach?></select></label><?php endif?>
 <button><?=$t('Показать|Показати|Show')?></button></form>
+<p id="site-status" role="status" aria-atomic="true"></p>
+<?php if(!$kind)echo ReportOverview::plan($counts,$t);?>
+<?php endif;endif?>
+<?php if(!$kind||($versions&&!$failure)):?>
+<div id="site-results" data-project="<?=$project?>" data-tool="<?=$id?>" data-language="<?=$lang?>" data-snapshot="<?=$e($snapshot)?>"
+ data-total="<?=$kind?count($rows):$data['total']?>" data-offset="<?=$kind?$grid->offset:0?>" data-size="25">
 <?php if(!$kind):?>
-<?=ReportOverview::plan($counts,$t)?>
 <p><?=$t('По сохранённым проверкам, без вызова ИИ|За збереженими перевірками, без виклику ШІ|Saved audits, no model call')?> · <?=$data['total']?></p>
 <?php foreach(array_slice($data['items'],0,5) as $item):?>
 <article><b><?=$e($item['url'])?></b><p><?=$e($item['action']??$item['id'])?></p>
@@ -144,6 +169,9 @@ $related=array_filter(array_keys($catalog),static fn($other)=>$other!==$id&&Site
 <?php endforeach?>
 <a id="tasks-link" href="<?=$e($plan.'&'.http_build_query(['filter'=>$choice,'search'=>$filter]))?>"><?=$t('Весь план и сроки|Увесь план і строки|Full plan and deadlines')?> →</a>
 <?php else:?>
+<?php if($fragment):?>
+<div class="metrics signal-stats"><?php foreach($stats as $label=>$value):?><div><?=$label?><strong><?=$value?></strong></div><?php endforeach?></div>
+<?php endif?>
 <?php if($report['skipped']):?><p><?=$t('Без измерения или вне охвата|Без вимірювання або поза охопленням|Missing measurement or outside scope')?> · <?=$report['skipped']?></p><?php endif?>
 <?php if($rows):?>
 <?php $first=$rows[array_search(1,array_column($rows,0),true)?:0];
@@ -155,12 +183,17 @@ if($risk)foreach($rows as $candidate){
 <p><?=$t('Δ = последнее значение минус предыдущее. Пропуск не равен нулю.|Δ = останнє значення мінус попереднє. Пропуск не дорівнює нулю.|Δ = latest minus previous. Missing values are not zero.')?></p>
 <?=$grid->controls($route,count($rows))?>
 <button type="button" class="layout-toggle" hidden aria-controls="site-table" data-cards="<?=$t('Показать карточки|Показати картки|Show cards')?>" data-table="<?=$t('Показать таблицу|Показати таблицю|Show table')?>"></button>
-<div class="scroll" tabindex="0" role="region" aria-label="<?=$e($title)?>"><table id="site-table" role="table"><thead role="rowgroup"><tr role="row"><?php foreach($labels as $label):?><th role="columnheader" scope="col"><?=$e($label)?></th><?php endforeach?></tr></thead>
+<div class="scroll" tabindex="0" role="region" aria-label="<?=$e($title)?>"><table id="site-table" role="table"><thead role="rowgroup"><tr role="row"><?php foreach($labels as $index=>$label):
+$key='c'.$index;$active=$grid->sort===$key;$asc=$active&&$grid->direction==='ASC';
+$target=$href($route+['site_sort'=>$key,'site_dir'=>$asc?'desc':'asc']);
+?><th role="columnheader" scope="col" data-label="<?=$e($label)?>" <?=$active?'aria-sort="'.($asc?'ascending':'descending').'"':''?>><a data-site-sort="<?=$key?>" href="<?=$target?>#site_rows"><?=$e($label)?> <span aria-hidden="true"><?=$active?($asc?'↑':'↓'):'↕'?></span></a></th><?php endforeach?></tr></thead>
 <tbody role="rowgroup"><?php foreach($visible as $row):?><tr role="row" class="<?=$row[0]?'flagged':'normal'?>"><?php foreach($row as $i=>$value):?><td role="cell" data-caption="<?=$e($labels[$i])?>"><?=$i===0?($value?$t('Да|Так|Yes'):$t('Нет|Ні|No')):$e($value??'—')?></td><?php endforeach?></tr><?php endforeach?></tbody></table></div>
 <button type="button" id="export-visible"><?=$t('Видимые строки|Видимі рядки|Visible rows')?> · CSV</button>
 <?php else:?><p><?=$t('Нет подходящих измерений. Проверьте фильтры и поля источника.|Немає відповідних даних. Перевірте фільтри й поля джерела.|No matching measurements. Check filters and source fields.')?></p>
 <?php if($only||$filter!==''||$outcome!==''):?><a href="<?=$href($base+['research'=>$id,'view'=>'site'])?>#report-results"><?=$t('Сбросить фильтры|Скинути фільтри|Reset filters')?></a><?php endif?><?php endif?>
-<?php endif?></section>
+<?php endif?></div>
+<?php if($fragment)return true;?>
+</section>
 <?php endif?>
 </main></body></html>
 <?php return true;

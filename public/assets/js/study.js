@@ -5,9 +5,10 @@ if(location.hash==='#import'){
   entry.querySelector('summary').focus();
 }
 const filter=document.querySelector('#filter');
-const grid=document.querySelector('#study-grid table');
+const savedStudy=document.querySelector('#study-grid[data-saved-study]');
+let grid=document.querySelector('#study-grid table');
 const branch=document.querySelector('#location');
-const entries=Array.from(grid?.querySelectorAll('tbody tr')??[],tr=>[tr,Array.from(tr.cells,c=>c.textContent.toLowerCase())]);
+const entries=Array.from(filter&&grid?grid.querySelectorAll('tbody tr'):[],tr=>[tr,Array.from(tr.cells,c=>c.textContent.toLowerCase())]);
 function applyStudyFilter(){
   const term=filter.value.toLowerCase().trim();
   let visible=0;
@@ -71,13 +72,27 @@ document.querySelector('#save').addEventListener('submit',async event=>{
   }
 });
 branch?.addEventListener('change',applyStudyFilter);
-if(filter&&grid)document.querySelector('#csv').onclick=()=>{
-  const table=grid;
-  const lines=Array.from(table.rows).filter(row=>!row.hidden).map(row=>Array.from(row.cells).filter(c=>!c.hidden).map(c=>c.textContent));
+const csvButton=document.querySelector('#csv');
+if(csvButton)csvButton.onclick=()=>{
+  if(!grid||savedStudy?.querySelector('[aria-busy="true"]'))return;
+  const lines=Array.from(grid.rows).filter(row=>!row.hidden)
+    .map(row=>Array.from(row.cells).filter(c=>!c.hidden).map(c=>c.dataset.label??c.textContent));
   window.downloadReportCsv('AIVisiory-'+document.querySelector('[name=study]').value,lines,lines[0].length);
 };
 const editor=document.querySelector('#row-editor');
 const raw=document.querySelector('[name=rows]');
+const sourceLink=document.querySelector('[data-study-source]');
+if(sourceLink){
+  // A full editor navigation must not discard a new file or a typed draft.
+  const form=raw.form;
+  const updateSourceLink=()=>{
+    sourceLink.hidden=!!(raw.value||form.elements.data.files.length||
+      form.elements.label.value!==form.elements.label.defaultValue||
+      form.elements.append.checked||form.elements.owner?.checked);
+  };
+  form.addEventListener('input',updateSourceLink);
+  window.addEventListener('pageshow',updateSourceLink);
+}
 const line=document.querySelector('#line');
 const fields=document.querySelector('#fields');
 let dataset=[];
@@ -89,7 +104,8 @@ function draw(){
   if(!row)return;
   for(const [key,value] of Object.entries(row)){
     const label=document.createElement('label');
-    label.textContent=document.querySelector('[data-key="'+CSS.escape(key)+'"]')?.textContent||key;
+    const heading=grid?.querySelector('th[data-key="'+CSS.escape(key)+'"]');
+    label.textContent=heading?.dataset.label||heading?.textContent||key;
     const input=document.createElement(typeof value==='boolean'?'select':'input');
     if(typeof value==='boolean'){
       input.add(new Option('true','true'));
@@ -114,7 +130,8 @@ function read(){
     editor.hidden=false;
   }catch{ /* Non-JSON input stays in the server-validated text editor. */ }
 }
-raw.addEventListener('change',read);
+// Update before a click can blur the editor and move the append checkbox under the pointer.
+raw.addEventListener('input',read);
 line.addEventListener('change',draw);
 document.querySelector('#add').onclick=()=>{
   if(!line.checkValidity()||!line.value)return;
@@ -152,9 +169,17 @@ document.querySelector('#disavow')?.addEventListener('submit',async event=>{
 });
 // Keep the identifying column visible. CSV follows the user's active column set.
 const columns=document.querySelector('.study-columns');
-if(columns&&grid){
-  columns.hidden=false;
-  const choices=[];
+const studyChoices=[];
+function refreshStudyColumns(){
+  if(csvButton)csvButton.disabled=!grid;
+  if(!columns)return;
+  columns.hidden=!grid;
+  if(!grid)return;
+  // An authorized saved version has a stable schema. Reapply choices to every returned page.
+  if(studyChoices.length){
+    for(const choice of studyChoices)choice.apply();
+    return;
+  }
   Array.from(grid.rows[0].cells).forEach((header,index)=>{
     if(index===0||header.dataset.key==='quality')return;
     const label=document.createElement('label');
@@ -169,16 +194,28 @@ if(columns&&grid){
     box.addEventListener('change',()=>{
       try{if(key)localStorage.setItem(key,box.checked?'1':'0');}catch{}
       apply();
-      if(filter.value)filter.dispatchEvent(new Event("input"));
+      if(filter?.value)filter.dispatchEvent(new Event("input"));
     });
-    label.append(box,header.textContent);
-    choices.push(box);
+    label.append(box,header.dataset.label||header.textContent);
+    studyChoices.push({box,apply});
     columns.querySelector('div').append(label);
   });
   document.querySelector('#all-columns').onclick=()=>{
-    for(const box of choices)if(!box.checked)box.click();
+    for(const {box} of studyChoices)if(!box.checked)box.click();
   };
 }
+refreshStudyColumns();
+savedStudy?.addEventListener('aiv-grid-updated',event=>{
+  grid=event.detail.result.querySelector('table');
+  refreshStudyColumns();
+  const focus=document.querySelector('.study-focus a');
+  if(focus){
+    const url=new URL(focus.href);
+    const form=savedStudy.querySelector('.aiv-grid-search');
+    for(const field of ['grid_q','grid_sort','grid_dir'])url.searchParams.set(field,form.elements.namedItem(field).value);
+    focus.href=url.href;
+  }
+});
 
 ;(() => {
     const brief = document.getElementById('growth-brief');

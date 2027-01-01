@@ -10,6 +10,9 @@ $type=$integer('study');
 if(isset(\AIVisiory\Research\DecisionLab::NAMES[$type])){require __DIR__.'/DecisionView.php';return;}
 if(isset($_GET["signal"])){require __DIR__."/SignalForm.php";exit;}
 $version=isset($_GET['version'])?$integer('version'):0;
+$liveStudy=$version>0&&$type>=10&&$type<=21;
+if(isset($_GET['grid_fragment'])&&(!$liveStudy||$historyPost||$_GET['grid_fragment']!=='1'))
+    throw new InvalidArgumentException('INVALID_REQUEST');
 $before=isset($_GET['before'])?$integer('before'):0;
 $study=new Study($active['hostname']);
 $sample=$study->examples($type);
@@ -84,9 +87,6 @@ try{
 $title=$tr(Study::TYPES[$type]);
 $labels=require __DIR__.'/StudyLabels.php';
 require_once __DIR__.'/../Ui/Grid.php';
-require_once __DIR__.'/../Ui/ProjectBar.php';
-$pick=\AIVisiory\Ui\ProjectBar::options($db,$id['tenant_id'],$id['user_id']);
-$bar=\AIVisiory\Ui\ProjectBar::render($pick,$project,$lang,'study',$type);
 $tools='';
 require_once __DIR__.'/StudyFocus.php';
 [$priority,$focusTip]=StudyFocus::select($type,$results);
@@ -94,12 +94,26 @@ $focus=($_GET['focus']??'')==='review'&&$priority;
 $shown=$focus?$priority:$results;
 $gridBase=['project_id'=>$project,'lang'=>$lang,'study'=>$type]+($version?['version'=>$version]:[]);
 if($planId)$gridBase['forecast_version']=$planId;
+if($before)$gridBase['before']=$before;
+if($fromTool)$gridBase['from_tool']=$fromTool;
+if(!$results&&isset($_GET['grid_fragment']))throw new InvalidArgumentException('INVALID_REQUEST');
 if($results){
     $titles=array_map(static fn($k)=>isset($labels[$k])?$tr($labels[$k]):$k,array_keys($results[0]));
-    [$shown,$tools]=\AIVisiory\Ui\Grid::computed($db,$_GET,$lang,$titles,$shown,
-        $gridBase+($focus?['focus'=>'review']:[]));
-    $shown=array_values($shown);
+    $gridScope=$gridBase+($focus?['focus'=>'review']:[]);
+    if($liveStudy){
+        require_once __DIR__.'/StudyResultTable.php';
+        [$studyGrid,$studyTable]=\AIVisiory\Research\StudyResultTable::render(
+            $db,$_GET,$lang,$gridScope,$title,$titles,$shown);
+        if($studyGrid->fragment){echo $studyTable;return;}
+        $gridBase+=['grid_q'=>$studyGrid->search,'grid_sort'=>$studyGrid->sort,'grid_dir'=>strtolower($studyGrid->direction)];
+    }else{
+        [$shown,$tools]=\AIVisiory\Ui\Grid::computed($db,$_GET,$lang,$titles,$shown,$gridScope);
+        $shown=array_values($shown);
+    }
 }
+require_once __DIR__.'/../Ui/ProjectBar.php';
+$pick=\AIVisiory\Ui\ProjectBar::options($db,$id['tenant_id'],$id['user_id'],$project);
+$bar=\AIVisiory\Ui\ProjectBar::render($pick,$project,$lang,'study',$type);
 $name=$selected['label']??'DEMO';
 $purpose=match($type){
 10=>'Сопоставьте запросы со страницами и найдите темы, которые стоит раскрыть подробнее.|Зіставте запити зі сторінками й знайдіть теми, які варто розкрити докладніше.|Match queries to pages and find topics worth covering in more detail.',
@@ -126,7 +140,7 @@ $hint=match($type){
 17=>'Разница средних изменений на URL. Сопоставьте периоды и группы. Причинность не подтверждена.|Різниця середніх змін на URL. Зіставте періоди та групи. Причинність не доведена.|Difference in mean changes per URL. Match groups and periods. Not causal evidence.',
 18=>'Сверьте названия, адреса и телефоны с эталоном филиала. Данные из файла.|Зіставте назви, адреси та телефони з еталоном філії. Дані з файлу.|Compare directory entries with branch details from your file.',
 19=>'Черновики для проверки. Публикация отключена.|Чернетки для перевірки. Публікацію вимкнено.|Review drafts. Publishing disabled.',
-21=>'Выберите филиал из файла владельца. Нет подключения к Google Business Profile. Запись изменений отключена.|Виберіть філію з файлу власника. Google Business Profile не підключено. Зміни вимкнено.|Select a location from the owner’s file. Google Business Profile is offline. No publishing.',
+21=>'Найдите филиал по названию, ID или адресу в файле владельца. Нет подключения к Google Business Profile. Запись изменений отключена.|Знайдіть філію за назвою, ID або адресою у файлі власника. Google Business Profile не підключено. Зміни вимкнено.|Find a branch by name, ID or address in the owner’s file. Google Business Profile is offline. No publishing.',
 20=>'Сравнение только в одной точке с одинаковым радиусом и запросом.|Лише однакові координати, радіус і запит.|Match exact coordinates, radius and query.'
 };
 ?>
@@ -169,7 +183,13 @@ echo \AIVisiory\Navigation\ClientRail::html('study',$lang,$project,$active['host
 <button type="button" id="add"><?=$tr('Дублировать строку|Дублювати рядок|Duplicate row')?></button>
 <button type="button" id="remove"><?=$tr('Убрать строку|Видалити рядок|Remove row')?></button>
 <div id="fields"></div></div>
-<label><?=$tr('Строки и поля|Рядки та поля|Rows and fields')?> <textarea name="rows" spellcheck="false"><?=$e(is_string($_POST['rows']??null)?$_POST['rows']:json_encode($rows,JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT))?></textarea></label>
+<?php
+// Avoid embedding a second, unpaged copy of a large source inside the closed editor.
+$deferRows=$liveStudy&&count($rows)>25&&($_GET['open_import']??'')!=='1'&&!$historyPost;
+if($deferRows):?>
+<p data-study-source><a href="?<?=$e(http_build_query($gridBase+($focus?['focus'=>'review']:[])+['open_import'=>'1']))?>#import"><?=$tr('Загрузить исходные строки для редактирования|Завантажити вихідні рядки для редагування|Load source rows to edit')?> (<?=count($rows)?>)</a></p>
+<?php endif?>
+<label><?=$tr('Строки и поля|Рядки та поля|Rows and fields')?> <textarea name="rows" spellcheck="false"><?=$e(is_string($_POST['rows']??null)?$_POST['rows']:($deferRows?'':json_encode($rows,JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT)))?></textarea></label>
 <?php if($version):?><label><input type="checkbox" name="append"> <?=$tr('Продолжить версию|Продовжити версію|Append to version')?> #<?=$version?></label><?php endif?>
 <button><?=$tr('Сохранить новую версию|Зберегти нову версію|Save new version')?></button>
 <p role="alert" id="upload-error" hidden><?=$tr('Пакет отклонён. Проверьте формат, затем откройте последнюю сохранённую версию для продолжения.|Пакет відхилено. Перевірте формат та відкрийте останню збережену версію.|Batch failed. Check the format and reopen the latest saved version to continue.')?> <a href="<?=$e($url)?>#versions"><?=$tr('Версии|Версії|Versions')?></a></p>
@@ -204,14 +224,16 @@ echo \AIVisiory\Navigation\ClientRail::html('study',$lang,$project,$active['host
 <a href="?<?=$e(http_build_query($gridBase+($focus?[]:['focus'=>'review'])))?>#results"><?=$focus?$tr('Все строки|Усі рядки|All rows'):$tr('Только для проверки|Лише для перевірки|Only flagged rows')?></a>
 </div>
 <?php endif?>
-<?=$tools?><?php if($type===21):?><label><?=$tr('Филиал|Філія|Branch')?> <select id="location"><?php foreach($shown as $i=>$item):?><option value="<?=$i?>"><?=$e($item['branch'].' · '.$item['location'])?></option><?php endforeach?></select></label><?php endif?>
+<?=$tools?><?php if($type===21&&!$liveStudy):?><label><?=$tr('Филиал|Філія|Branch')?> <select id="location"><?php foreach($shown as $i=>$item):?><option value="<?=$i?>"><?=$e($item['branch'].' · '.$item['location'])?></option><?php endforeach?></select></label><?php endif?>
 <div class="table-actions">
 <details class="study-columns" hidden><summary><?=$tr('Столбцы|Стовпці|Columns')?></summary>
 <div><button type="button" id="all-columns"><?=$tr('Показать все|Показати всі|Show all')?></button></div></details><button type="button" id="csv"><?=$tr('Скачать|Завантажити|Download')?> CSV</button>
-<label><?=$tr('Поиск на странице|Пошук на сторінці|Search this page')?> <input type="search" id="filter"></label> <output id="count" aria-live="polite"></output></div>
-<div id="study-grid" role="region" tabindex="0" aria-label="<?=$title?>">
+<?php if($liveStudy):?><small><?=$tr('CSV содержит загруженные строки и видимые столбцы.|CSV містить завантажені рядки й видимі стовпці.|CSV includes loaded rows and visible columns.')?></small>
+<?php else:?><label><?=$tr('Поиск на странице|Пошук на сторінці|Search this page')?> <input type="search" id="filter"></label> <output id="count" aria-live="polite"></output><?php endif?></div>
+<?php if($liveStudy):?><div id="study-grid" data-saved-study><?=$studyTable?></div>
+<?php else:?><div id="study-grid" role="region" tabindex="0" aria-label="<?=$title?>">
 <table><caption><?=$title?></caption><thead><tr><?php foreach(array_keys($results[0]) as $k):?><th scope="col" data-key="<?=$e($k)?>"><?=$e(isset($labels[$k])?$tr($labels[$k]):$k)?></th><?php endforeach?></tr></thead>
-<tbody><?php foreach($shown as $r):?><tr><?php foreach($r as $v):?><td><?=$v===null?'—':(is_bool($v)?($v?$tr('Да|Так|Yes'):$tr('Нет|Ні|No')):$e($v))?></td><?php endforeach?></tr><?php endforeach?></tbody></table></div>
+<tbody><?php foreach($shown as $r):?><tr><?php foreach($r as $v):?><td><?=$v===null?'—':(is_bool($v)?($v?$tr('Да|Так|Yes'):$tr('Нет|Ні|No')):$e($v))?></td><?php endforeach?></tr><?php endforeach?></tbody></table></div><?php endif?>
 </section><?php endif?>
 <?php if($results&&$version&&$type===13):?><details><summary>Disavow</summary><form id="disavow" method="post"><p role="alert" hidden><?=$tr("Проверьте выбор и доступ|Перевірте вибір і доступ|Check selection and access")?></p><?=$csrf?>
 <?php foreach(array_unique(array_column($results,'domain')) as $d):if($d===$active['hostname'])continue;?>

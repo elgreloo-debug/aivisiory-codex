@@ -18,7 +18,8 @@ session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTP
 try {
  $db=SessionGuard::touchAndConnect();$identity=Security::requireIdentity($_SESSION);
  require_once __DIR__.'/../src/Ui/ProjectBar.php';
- $projectOptions=\AIVisiory\Ui\ProjectBar::options($db,$identity['tenant_id'],$identity['user_id']);
+ $selected=filter_var($_GET['project_id']??0,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]])?:0;
+ $projectOptions=\AIVisiory\Ui\ProjectBar::options($db,$identity['tenant_id'],$identity['user_id'],$selected);
  $csrf=Security::csrfToken();
 } catch (Throwable $e) {http_response_code(403);echo 'Access denied';exit;}
 $lang=$_GET['lang']??($_SESSION['locale']??'en');

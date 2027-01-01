@@ -4,13 +4,46 @@ namespace AIVisiory\Ui;
 
 final class ProjectBar
 {
-    public static function options(\PDO $db,int $tenant,int $user):array
+    private const SIZE=20;
+
+    public static function options(\PDO $db,int $tenant,int $user,int $selected=0):array
     {
-        $q=$db->prepare('SELECT p.id,p.hostname FROM projects p
+        return self::fetch($db,$tenant,$user,$selected,'',1,false);
+    }
+
+    public static function search(\PDO $db,int $tenant,int $user,int $selected,mixed $term,mixed $number):array
+    {
+        $page=filter_var($number,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>100000]]);
+        if(!$page||!is_string($term)||!mb_check_encoding($term,'UTF-8')||strlen($term)>2048||preg_match('/[[:cntrl:]]/u',$term))
+            throw new \InvalidArgumentException('INVALID_FILTER');
+        $term=trim($term);
+        if(preg_match('~^(?:https?:)?//~i',$term))$term=parse_url($term,PHP_URL_HOST)?:throw new \InvalidArgumentException('INVALID_FILTER');
+        if(mb_strlen($term,'UTF-8')>253)throw new \InvalidArgumentException('INVALID_FILTER');
+        $projects=self::fetch($db,$tenant,$user,$selected,$term,$page,true);
+        $more=(int)($projects[0]['project_total']??0)>$page*self::SIZE;
+        foreach($projects as $i=>$row)$projects[$i]=['id'=>(string)$row['id'],'hostname'=>$row['hostname']];
+        return compact('projects','page','more');
+    }
+
+    private static function fetch(\PDO $db,int $tenant,int $user,int $selected,string $term,int $page,bool $withCount):array
+    {
+        $sql='SELECT p.id,p.hostname'.($withCount?',COUNT(*) OVER() AS project_total':'').' FROM projects p
             JOIN project_memberships m ON m.tenant_id=p.tenant_id AND m.project_id=p.id AND m.user_id=? AND m.revoked_at IS NULL
             JOIN tenant_memberships t ON t.tenant_id=m.tenant_id AND t.user_id=m.user_id AND t.revoked_at IS NULL
-            WHERE p.tenant_id=? AND p.archived_at IS NULL ORDER BY p.hostname,p.id');
-        $q->execute([$user,$tenant]);
+            WHERE p.tenant_id=? AND p.archived_at IS NULL';
+        $args=[$user,$tenant];
+        if($term!==''){
+            $sql.=" AND p.hostname LIKE ? ESCAPE '!'";
+            $args[]='%'.strtr($term,['!'=>'!!','%'=>'!%','_'=>'!_']).'%';
+        }
+        // Pin only an accessible match. The same ordering applies to every batch.
+        $sql.=' ORDER BY ';
+        if($selected>0){
+            $sql.='(p.id=?) DESC,';
+            $args[]=$selected;
+        }
+        $q=$db->prepare($sql.'p.hostname,p.id LIMIT '.self::SIZE.' OFFSET '.(($page-1)*self::SIZE));
+        $q->execute($args);
         return $q->fetchAll(\PDO::FETCH_ASSOC);
     }
 

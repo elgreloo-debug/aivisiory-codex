@@ -63,3 +63,12 @@ footer{justify-content:center;padding:1rem}
 .impact-row span{font-weight:600;color:#433185}
 #service-step a{display:flex;align-items:center;min-height:44px}
 #service-step .step-action{font-size:1rem}
+.plan-guide a[hidden]{display:none}
+#plan-status:empty{margin:0}
+#plan-results>article{border-radius:13px;box-shadow:var(--v-shadow);padding:clamp(.85rem,1.6vw,1.35rem);margin:.75rem 0}
+#plan-results .grid-more{display:inline-flex;gap:.5rem;justify-content:center;align-items:center;min-height:44px;border-radius:10px;padding:.6rem 1rem;background:#5435c8;color:white;font-weight:600;text-decoration:none}
+#plan-results .grid-more:hover{background:#402598}
+#plan-results .grid-more span{line-height:1;font-size:1.2em}
+#plan-results[aria-busy=true] .grid-more span{display:block;width:1em;height:1em;border:2px solid;border-right-color:transparent;border-radius:50%;color:transparent;border-color:#fff #fff #fff transparent}
+@media(prefers-reduced-motion:no-preference){#plan-results[aria-busy=true] .grid-more span{animation:plan-spinner .8s linear infinite}}
+@keyframes plan-spinner{to{transform:rotate(1turn)}}

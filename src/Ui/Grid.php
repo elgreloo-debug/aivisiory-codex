@@ -11,12 +11,21 @@ final class Grid
     public readonly int $limit;
     public readonly string $sort;
     public readonly string $direction;
+    public readonly string $search;
+    public readonly bool $fragment;
     private string $prefix;
 
     public function __construct(private array $query,private string $lang,private int $size,
-                                private array $columns,string $prefix='grid',string $default='desc')
+                                private array $columns,string $prefix='grid',string $default='desc',bool $live=false)
     {
         $this->prefix=$prefix.'_';
+        $term=$live?($query[$this->prefix.'q']??''):'';
+        $fragment=$live?($query[$this->prefix.'fragment']??'0'):'0';
+        if ($live&&(!is_string($term)||strlen($term)>400||!mb_check_encoding($term,'UTF-8')||
+            mb_strlen($term,'UTF-8')>100||preg_match('/\p{Cc}/u',$term)||!in_array($fragment,['0','1'],true)))
+            throw new \InvalidArgumentException('INVALID_FILTER');
+        $this->search=trim($term);
+        $this->fragment=$fragment==='1';
         $num=function($name,$max) {
             $v=filter_var($this->query[$this->prefix.$name]??1,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>$max]]);
             if (!$v) throw new \InvalidArgumentException('INVALID_PAGE');
@@ -24,6 +33,7 @@ final class Grid
         };
         $this->page=$num('page',100000);
         $this->blocks=$num('blocks',5);
+        if ($this->fragment&&$this->blocks!==1) throw new \InvalidArgumentException('INVALID_PAGE');
         $this->limit=$size*$this->blocks;
         $this->offset=($this->page-1)*$size;
         $sort=$query[$this->prefix.'sort']??array_key_first($columns);
@@ -35,6 +45,53 @@ final class Grid
     }
 
     public function labels():array { return $this->columns; }
+
+    /** Opt-in only. Ordinary grids and computed reports retain their own search semantics. */
+    public static function live(array $query,string $lang,int $size,array $columns,string $prefix='grid',string $default='desc'):self
+    {
+        if (!preg_match('/^[a-z][a-z0-9_]*$/iD',$prefix)||$size<1||$size>250)
+            throw new \InvalidArgumentException('INVALID_GRID');
+        return new self($query,$lang,$size,$columns,$prefix,$default,true);
+    }
+
+    /** Only trusted SQL expressions go in $fields. User input stays in positional bindings.
+     * LOCATE treats %, _ and backslashes literally, including for localized labels and dates.
+     */
+    public function filter(array $fields,array &$params):string
+    {
+        if ($this->search==='') return '';
+        if (!$fields||!array_is_list($params)) throw new \InvalidArgumentException('INVALID_FILTER_FIELDS');
+        $terms=[];
+        foreach ($fields as $sql) {
+            $terms[]="LOCATE(?, CONVERT(($sql) USING utf8mb4) COLLATE utf8mb4_unicode_ci)>0";
+            $params[]=$this->search;
+        }
+        return ' AND ('.implode(' OR ',$terms).')';
+    }
+
+    public function language():string { return $this->lang; }
+
+    /** Sort and match a finite event enum using its visible localized names. */
+    public static function eventLabels(\PDO $db,string $field,array $labels):string
+    {
+        if (!$labels) return $field;
+        $sql='CASE '.$field;
+        foreach ($labels as $code=>$label) {
+            if ($code==='unknown') continue;
+            $sql.=' WHEN '.$db->quote($code).' THEN '.$db->quote($label);
+        }
+        return $sql.' ELSE '.(isset($labels['unknown'])?$db->quote($labels['unknown']):$field).' END';
+    }
+
+    /** Supply escaped <tr> elements, optional safe notice HTML, and a whitelist of GET filters.
+     * Unregistered columns (e.g. actions) are intentionally not sortable.
+     */
+    public function liveTable(array $base,int $total,string $caption,array $headings,string $rowsHtml,
+                              string $empty,string $hint='',string $noticeHtml='',array $columnKeys=[]):string
+    {
+        require_once __DIR__.'/GridTable.php';
+        return GridTable::render($this,$this->prefix,$base,$total,$caption,$headings,$rowsHtml,$empty,$hint,$noticeHtml,$columnKeys);
+    }
 
     public function order(array $fields,string $tie):string
     {

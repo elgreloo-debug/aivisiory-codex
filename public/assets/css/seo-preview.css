@@ -6,3 +6,8 @@
 button,.batch-actions button{background:#006995}
 a{color:#00638e}
 :focus-visible{outline:3px solid #164a88;outline-offset:3px}
+
+/* Keep action labels and hit areas separate even inside a narrow, scrolling list. */
+body main .url-actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;min-width:8.5rem}
+body main .url-actions button{min-width:max-content;min-height:44px;line-height:1.25;margin:0}
+body main .url-actions :is(button.history,button.diff):not([disabled]){background:#f3f1ff;color:#4932b2;border:1px solid #dcd5ff;box-shadow:none}

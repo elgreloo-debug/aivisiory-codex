@@ -41,3 +41,17 @@ th{background:#efedfc;color:#30266e}
 #site-table.cards td::before{content:attr(data-caption);color:#505577;font-weight:500}
 #site-table.cards td:last-child{border:none}
 @media(max-width:720px){.quick>*{width:100%}.grid-tools{flex-wrap:nowrap;overflow:auto;padding:.3rem}.grid-tools>*{flex:none}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#site-results,#site-results .scroll{min-width:0;max-width:100%}
+#site-table th a{display:inline-flex;gap:.4rem;align-items:center;min-height:44px;color:#362679;font-weight:650;text-decoration:none}
+#site-table th[aria-sort] a,#site-table th a:hover{text-decoration:underline;text-underline-offset:.2rem}
+#site-table th a span{font-size:1.1rem;color:#5e42d0}
+#site-table.cards td[hidden]{display:none}
+#site-status:empty{margin:0}
+.site-pager{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.55rem 1rem;margin:1rem 0}
+.site-pager b{font-variant-numeric:tabular-nums}
+.site-pager a,.site-pager .grid-more{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:.5rem}
+.site-pager .grid-more span{font-size:1.15em;line-height:1}
+#site-results button:disabled{opacity:.65;cursor:wait}
+.site-pager .grid-more:disabled span{color:transparent;border:2px solid #fff;border-right-color:transparent;border-radius:50%;width:1em;height:1em}
+@media(prefers-reduced-motion:no-preference){.site-pager .grid-more:disabled span{animation:site-loader .8s linear infinite}}
+@keyframes site-loader{to{transform:rotate(1turn)}}

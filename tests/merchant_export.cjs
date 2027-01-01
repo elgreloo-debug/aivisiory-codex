@@ -13,6 +13,7 @@ const ctx={url:link,a:{link},cfg:{project:12},selected:'accounts/312',cell:{isCo
  by:id=>id==='selected-url-id'?{value:ctx.targetId}:{textContent:ctx.url}};
 vm.createContext(ctx);
 vm.runInContext(google.slice(start,end)+'\n});',ctx);
+vm.runInContext(work.slice(work.indexOf(' function selectedPageUrl()'),work.indexOf(' function servicePageKey()')),ctx);
 vm.runInContext(work.slice(work.indexOf(' function storeFile('),work.indexOf(' function invalidateFileRead(')),ctx);
 (async()=>{
  await ctx.download();

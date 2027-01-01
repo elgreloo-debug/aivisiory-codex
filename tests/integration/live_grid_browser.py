@@ -1,0 +1,155 @@
+"""Exercise MySQL paging in real dashboard fragments over HTTP, with no external requests."""
+import os
+import json
+import subprocess
+from urllib.parse import parse_qs, urlsplit
+from playwright.sync_api import sync_playwright, expect
+from local_browser_fixture import fixture
+
+if not __debug__ or os.environ.get('AIVISIORY_ENV') != 'test' or os.getenv('AIVISIORY_DISPOSABLE_DB') != 'YES':
+    raise RuntimeError('Test environment required')
+base = 'http://127.0.0.1:' + str(int(os.environ['PUBLIC_TEST_PORT']))
+setup = r"""
+ $p=$f->projects[0];
+ $db=$f->db;
+ $insert=$db->prepare("INSERT INTO project_urls (tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)");
+ $check=$db->prepare("INSERT INTO seo_page_checks(tenant_id,project_id,url_id,user_id,checked_at,http_status,issues,passed,report_json) VALUES(?,?,?,?,?,200,?,?,?)");
+ for($i=1;$i<=57;$i++){
+   $url='https://large.example/'.sprintf('%02d',$i).($i===1?'/Київ_%25':'/');
+   $insert->execute([$f->tenant,$p,$url,hash('sha256',$url,true)]);
+   $id=$db->lastInsertId();$issues=$i%10;
+   $data=['source'=>'LIVE_HTML','url'=>$url,'checks'=>array_fill(0,10,[]),'passed'=>10-$issues,'issues'=>$issues];
+   $check->execute([$f->tenant,$p,$id,$f->user,sprintf('2026-02-01 14:%02d:00',$i),$issues,10-$issues,json_encode($data)]);
+ }
+ for($i=1;$i<=24;$i++){
+   $db->prepare('INSERT INTO projects(tenant_id,hostname) VALUES(?,?)')->execute([$f->tenant,"site$i.example"]);
+   $extra=(int)$db->lastInsertId();$f->projects[]=$extra;
+   if($i<24)$db->prepare('INSERT INTO project_memberships(tenant_id,project_id,user_id) VALUES(?,?,?)')->execute([$f->tenant,$extra,$f->user]);
+ }
+"""
+cleanup = r"""
+ foreach(['seo_page_checks','project_urls'] as $table)
+  $f->db->prepare("DELETE FROM $table WHERE tenant_id=? AND project_id=?")->execute([$f->tenant,$f->projects[0]]);
+"""
+script = fixture.replace('// CLI_FIXTURE_SETUP', setup).replace(' $f->cleanup();', cleanup+' $f->cleanup();')
+with subprocess.Popen([os.environ['PHP_BIN'], '-r', script], stdin=subprocess.PIPE,
+                      stdout=subprocess.PIPE, text=True) as proc:
+    sid, _, project = json.loads(proc.stdout.readline())
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=os.environ['CHROME_BIN'])
+        p=browser.new_page()
+        p.set_default_timeout(6000)
+        p.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base+'/') else r.abort())
+        p.context.add_cookies([dict(name='PHPSESSID', value=sid, url=base)])
+        errors=[]
+        p.on('pageerror',lambda e:errors.append(str(e)))
+        for lang,width in [('ru',1366),('uk',390),('en',320)]:
+            p.set_viewport_size({'width':width,'height':810})
+            for route,prefix,size,total,sorters in [
+                ('seo-preview','urls_',20,57,['url','date','score']),
+                ('seo-reports','archive_',50,57,['url','date','issues','passed','score']),
+                ('dashboard','project_',20,25,['site','added','checks','urls','score'])]:
+                path=f'{base}/aivisiory/{route}?lang={lang}&project_id={project}'
+                if route=='dashboard':
+                    assert p.goto(path).status==200
+                    assert p.locator('[data-grid="project_"] tbody tr').count()==5
+                    queue=p.locator('#av-page-results .av-url[data-page-id]')
+                    expect(queue).to_have_count(4)
+                    for count in (8,12,16,20,24):
+                        with p.expect_response(lambda r:'queue_fragment=1' in r.url) as more_queue:
+                            p.locator('#av-page-results .av-page-more').click()
+                        assert more_queue.value.json()['html'].count('data-page-id=')==4
+                        expect(queue).to_have_count(count)
+                    assert len(set(queue.evaluate_all('rows=>rows.map(r=>r.dataset.pageId)')))==24
+                    p.locator('#av-page-query').fill('Київ_%25')
+                    expect(queue).to_have_count(1)
+                    expect(queue.first).to_contain_text('Київ_%25')
+                    with p.expect_response(lambda r:'queue_fragment=1' in r.url) as order:
+                        p.locator('[data-queue-nav=sort][data-key=date]').click()
+                    assert order.value.json()['query']['queue_sort']=='date'
+                    expect(p.locator('#av-page-results')).to_have_attribute('aria-busy','false')
+                    # The independent history filter must not clear the selected page filter.
+                    listing=p.locator('#recent-reports tbody tr')
+                    p.locator('#recent-reports [name=report_url]').fill('Київ_%25')
+                    expect(listing).to_have_count(1)
+                    expect(p.locator('.av-history-select option')).to_have_count(2)
+                    expect(queue).to_have_count(1)
+                    assert 'queue_search=' in p.url and 'report_url=' in p.url
+                    p.locator('#recent-reports [name=report_url]').fill('')
+                    expect(listing).to_have_count(20)
+                    for key in ('least_done','least_progress','fewest_passed'):
+                        column={'least_done':6,'least_progress':5,'fewest_passed':3}[key]
+                        header=p.locator('#recent-reports th').nth(column)
+                        header.locator('a').click()
+                        expect(header).to_have_attribute('aria-sort','descending')
+                        header.locator('a').click()
+                        expect(header).to_have_attribute('aria-sort','ascending')
+                        assert p.locator('#recent-reports [name=report_sort]').input_value()==key
+                    print('PASS',lang,'6 page batches, 2 independent filters and all progress sorts',flush=True)
+                    path=path.split('&project_id=')[0]
+                assert p.goto(path).status==200,(path,p.locator('body').inner_text()[:100])
+                root=p.locator(f'[data-grid="{prefix}"]')
+                rows=root.locator('tbody tr')
+                expect(root).to_have_attribute('data-ready','1')
+                expect(rows).to_have_count(size)
+                assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(route,width)
+                if os.getenv('AIV_GRID_SCREENSHOTS'):
+                    root.locator('input[type=search]').evaluate("el=>el.scrollIntoView({block:'center'})")
+                    p.screenshot(path=os.path.join(os.environ['AIV_GRID_SCREENSHOTS'],f'{lang}-{route}.png'))
+                def request(trigger):
+                    with p.expect_response(lambda r:prefix+'fragment=1' in r.url) as response:
+                        trigger()
+                    res=response.value
+                    assert res.status==200 and '<!doctype' not in res.text().lower(),(res.status,res.url)
+                    assert res.text().count('data-row-id=')<=size
+                    expect(root).not_to_have_attribute('aria-busy','true')
+                    return parse_qs(urlsplit(res.url).query)
+                if prefix=='urls_':
+                    root.locator('input.batch-url').first.check()
+                more=root.locator('button[data-grid-more]')
+                for page in range(2,(total-1)//size+2):
+                    query=request(more.click)
+                    assert query[prefix+'page']==[str(page)]
+                    expect(rows).to_have_count(min(total,size*page))
+                expect(more).to_have_count(0)
+                assert len(set(rows.evaluate_all('list=>list.map(r=>r.dataset.rowId)')))==total
+                if prefix=='urls_':
+                    expect(root.locator('input.batch-url').first).to_be_checked()
+                    root.locator('input.batch-url').last.check()
+                    assert p.locator('#select-visible').evaluate('el=>el.indeterminate')
+                    action=rows.last.locator('button.history')
+                    action.scroll_into_view_if_needed()
+                    expect(action).to_be_in_viewport()
+                    assert not errors,errors
+                    writes=[]
+                    p.on('request',lambda r:writes.append(r.url) if r.method=='POST' else None)
+                    with p.expect_response(lambda r:'page-check-history' in r.url) as resp:
+                        action.click()
+                    assert resp.value.status==200 and not writes
+                for key in sorters:
+                    sort=root.locator(f'[data-grid-sort="{key}"]')
+                    for direction in ('asc','desc'):
+                        q=request(sort.click)
+                        assert q[prefix+'dir']==[direction] and q[prefix+'sort']==[key],(prefix,key,q)
+                        expect(rows).to_have_count(size)
+                        if key in ('issues','passed','checks','urls'):
+                            col=sort.evaluate('a=>a.parentElement.cellIndex')
+                            nums=[int(v) for v in rows.evaluate_all('(r,c)=>r.map(t=>t.cells[c].innerText.match(/\\d+/)?.[0]||0)',col)]
+                            assert nums==sorted(nums,reverse=direction=='desc')
+                search=root.locator('input[type=search]')
+                needle='second.example' if prefix=='project_' else 'київ_%25'
+                request(lambda:search.fill(needle))
+                expect(rows).to_have_count(1)
+                expect(rows).to_contain_text(['second.example' if prefix=='project_' else 'Київ_%25'])
+                request(lambda:search.fill('site24.example' if prefix=='project_' else 'not-present.invalid'))
+                expect(rows).to_have_count(0)
+                request(lambda:search.fill(''))
+                expect(rows).to_have_count(size)
+                assert p.request.get(path+'&'+prefix+'fragment=1&'+prefix+'sort=unknown').status in (400,422)
+                assert p.request.get(path+'&'+prefix+'fragment=1&'+prefix+'blocks=5').status in (400,422)
+                assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                assert not errors,errors
+                print('PASS',lang,route,'MySQL search, sort, append, limits',flush=True)
+        browser.close()
+    proc.stdin.close()
+    assert proc.wait(timeout=30)==0

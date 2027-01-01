@@ -35,6 +35,13 @@ try{
   $report=AIVisiory\ServiceWorkbench\Store::save($db,$t,$u,$contentProject,'decline_detection',$content,bin2hex(random_bytes(16)));
   putenv('CONTENT_'.$amount.'='.$report['report_id']);
  }
+ // Exercise two extra loads past the maximum SQL batch, including a partial final page.
+ $longProject=$f->projects[3];$longIds=[];
+ for($i=0;$i<31;$i++){
+  $longIds[]=AIVisiory\ServiceWorkbench\Store::save($db,$t,$u,$longProject,'decline_detection',$payload,bin2hex(random_bytes(16)))['report_id'];
+ }
+ putenv('LONG_SERVICE_PROJECT='.$longProject);
+ putenv('LONG_SERVICE_IDS='.implode(',',$longIds));
  putenv('CONTENT_PROJECT='.$contentProject);
  putenv('SERVICE_IDS='.implode(',',$ids));
  session_start(Security::sessionOptions(false));$sid=session_id();$_SESSION=['tenant_id'=>$t,'user_id'=>$u,'authenticated_at'=>time(),'last_seen_at'=>time(),'credentials_version'=>1,'csrf'=>bin2hex(random_bytes(32))];session_write_close();

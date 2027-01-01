@@ -1,0 +1,153 @@
+'use strict';
+(() => {
+  const form=document.getElementById('av-page-search');
+  const list=document.getElementById('av-page-results');
+  if(!form||!list)return;
+  const notice=document.getElementById('av-page-notice');
+  const field=name=>form.elements.namedItem(name);
+  const search=field('queue_search'),project=field('project_id').value,lang=field('lang').value;
+  const t=(ru,uk,en)=>lang==='ru'?ru:lang==='uk'?uk:en;
+  const keys=['queue','queue_sort','queue_dir','queue_search'];
+  const params=()=>new URLSearchParams(keys.map(key=>[key,field(key).value.trim()]));
+  let shown=params().toString();
+  let timer,active;
+
+  function cancel(){
+    clearTimeout(timer);
+    active?.abort();
+    active=null;
+    list.setAttribute('aria-busy','false');
+    form.setAttribute('aria-busy','false');
+    notice.textContent='';
+    notice.removeAttribute('data-error');
+  }
+
+  // Change only this list's query. Keep other panels' filters, the URL fragment and the user's focus.
+  function remember(query){
+    const update=url=>{
+      for(const [key,value] of Object.entries(query))url.searchParams.set(key,value);
+      return url;
+    };
+    const current=update(new URL(location.href));
+    history.replaceState(history.state,'',current);
+    for(const a of document.querySelectorAll('.locale-switch a[lang]')){
+      const url=new URL(a.href);
+      if(url.pathname===current.pathname&&url.searchParams.get('project_id')===project)a.href=update(url);
+    }
+    // Keep opening a filter in a separate tab equivalent to inline navigation.
+    for(const a of list.querySelectorAll('a[data-queue-nav]')){
+      const target=new URL(a.href);
+      for(const [name,value] of new FormData(form)){
+        if(!target.searchParams.has(name))target.searchParams.set(name,value);
+      }
+      a.href=target;
+    }
+  }
+
+  function render(next,append,trigger){
+    const rows=next.querySelector('.av-page-rows');
+    const total=Number(next.dataset.total);
+    if(!rows||!Number.isSafeInteger(total)||total<0||!next.querySelector('.av-page-range'))throw Error();
+    let focus;
+    if(append){
+      const current=list.querySelector('.av-page-rows');
+      const ids=new Set(Array.from(current.children,row=>row.dataset.pageId));
+      // Rechecks in another tab can move a URL across an offset boundary.
+      for(const row of Array.from(rows.children)){
+        const id=row.dataset.pageId;
+        if(!id||ids.has(id))continue;
+        ids.add(id);
+        current.append(row);
+        focus??=row.querySelector('a');
+      }
+      for(const a of list.querySelectorAll('[data-queue-nav="filter"]')){
+        const count=next.querySelector('[data-key="'+a.dataset.key+'"] b');
+        if(count)a.querySelector('b').textContent=count.textContent;
+      }
+      const more=next.querySelector('.av-page-more');
+      if(more)trigger.href=more.href;
+      else trigger.remove();
+      const start=Number(list.dataset.first);
+      list.querySelector('.av-page-range').textContent=start+'–'+(start+ids.size-1)+' / '+total;
+    }else{
+      list.replaceChildren(...next.childNodes);
+      list.dataset.first=next.dataset.first;
+      if(trigger?.dataset.key)focus=list.querySelector('[data-key="'+trigger.dataset.key+'"]');
+    }
+    list.dataset.page=next.dataset.page;
+    list.dataset.total=String(total);
+    if(trigger&&(!document.activeElement||document.activeElement===document.body||document.activeElement===trigger)){
+      (focus||search).focus({preventScroll:true});
+    }
+    notice.textContent=t('Страницы','Сторінки','Pages')+' · '+list.querySelector('.av-page-range').textContent;
+  }
+
+  async function load(trigger=null){
+    cancel();
+    const request=params();
+    const append=trigger?.dataset.queueNav==='more'&&shown===request.toString();
+    const page=append?Number(list.dataset.page)+1:trigger?.dataset.queueNav==='back'&&shown===request.toString()?
+      Number(new URL(trigger.href).searchParams.get('queue_page')):1;
+    const task=active=new AbortController();
+    const timeout=setTimeout(()=>task.abort(),20000);
+    list.setAttribute('aria-busy','true');
+    form.setAttribute('aria-busy','true');
+    notice.textContent=t('Загружаем страницы…','Завантажуємо сторінки…','Loading pages…');
+    const url=new URL(form.action);
+    url.hash='';
+    url.search=new URLSearchParams({project_id:project,lang,queue_fragment:'1',queue_page:String(page),...Object.fromEntries(request)});
+    try{
+      const response=await fetch(url,{cache:'no-store',credentials:'same-origin',redirect:'error',signal:task.signal});
+      if(task!==active)return;
+      if(response.status===401||response.status===403){
+        list.replaceChildren();
+        notice.dataset.error='true';
+        notice.textContent=t('Проверьте доступ к проекту и войдите снова.','Перевірте доступ до проєкту й увійдіть знову.','Check your project access and sign in again.');
+        return;
+      }
+      if(!response.ok)throw Error();
+      const data=await response.json();
+      if(task!==active)return;
+      if(data.project!==project||data.lang!==lang||typeof data.html!=='string'||
+         keys.some(key=>data.query?.[key]!==request.get(key)))throw Error();
+      const next=new DOMParser().parseFromString(data.html,'text/html').getElementById('av-page-results');
+      if(!next||Number(next.dataset.page)!==data.query.queue_page)throw Error();
+      if(append&&data.query.queue_page!==page)throw Error();
+      render(next,append,trigger);
+      shown=request.toString();
+      remember(data.query);
+    }catch{
+      if(task!==active)return;
+      notice.dataset.error='true';
+      notice.textContent=t('Не удалось обновить список. Повторите поиск.','Не вдалося оновити список. Повторіть пошук.','Could not refresh the list. Search again.');
+    }finally{
+      clearTimeout(timeout);
+      if(task===active){
+        active=null;
+        list.setAttribute('aria-busy','false');
+        form.setAttribute('aria-busy','false');
+      }
+    }
+  }
+  function debounce(event){
+    cancel();
+    if(!event.isComposing)timer=setTimeout(()=>load(),250);
+  }
+  search.addEventListener('input',debounce);
+  search.addEventListener('compositionend',debounce);
+  form.addEventListener('submit',event=>{event.preventDefault();load();});
+  list.addEventListener('click',event=>{
+    const a=event.target.closest('a[data-queue-nav]');
+    if(!a||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    const action=a.dataset.queueNav;
+    if(action==='filter')field('queue').value=a.dataset.key;
+    if(action==='sort'){
+      field('queue_sort').value=a.dataset.key;
+      field('queue_dir').value=new URL(a.href).searchParams.get('queue_dir');
+    }
+    if(active&&(action==='more'||action==='back'))return;
+    load(a);
+  });
+  window.addEventListener('pagehide',cancel);
+})();

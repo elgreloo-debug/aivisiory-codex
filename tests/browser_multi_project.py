@@ -78,9 +78,10 @@ with tempfile.TemporaryDirectory() as work:
                             expect(page.locator('body')).to_contain_text(url)
                             expect(page.locator('body')).not_to_contain_text('https://'+other+'/same-path')
                             page.locator('.workspace-nav a[href*="seo-reports"]').click()
-                            expect(page.locator('article')).to_have_count(1)
-                            expect(page.locator('article strong')).to_have_text(url)
-                            report_link=page.locator('article a').first
+                            reports=page.locator('[data-grid="archive_"] tbody tr')
+                            expect(reports).to_have_count(1)
+                            expect(reports.locator('td:first-child')).to_have_text(url)
+                            report_link=reports.locator('a').first
                             expect(report_link).to_have_text({'en':'Open report','ru':'Открыть отчёт','uk':'Відкрити звіт'}[lang])
                             report_link.focus()
                             page.keyboard.press('Enter')

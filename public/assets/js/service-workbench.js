@@ -663,38 +663,73 @@
   uk:['Завантажуємо історію звітів…','Не вдалося завантажити історію звітів. Повторіть спробу.','Сеанс завершено. Увійдіть знову.']
  }[c.lang==='ua'?'uk':c.lang==='ru'?'ru':c.lang==='uk'?'uk':'en'];
  const readHistoryFilters=()=>new URLSearchParams(new FormData(historyForm));
- let submittedHistoryFilters=readHistoryFilters(),displayedHistoryFilters=submittedHistoryFilters;
+ let submittedHistoryFilters=readHistoryFilters(),displayedHistoryFilters=submittedHistoryFilters,historyTimer=0;
+ const markMore=button=>{
+  if(!button)return;
+  const icon=document.createElement('span');
+  icon.setAttribute('aria-hidden','true');icon.textContent='↓';
+  button.replaceChildren(icon,document.createTextNode(' '+t.more));
+  button.setAttribute('aria-controls',historyList.id);
+ };
+ markMore(historyNav.querySelector('button[data-append]'));
  function showHistoryStatus(message,failed=false){
   historyStatus.setAttribute('role',failed?'alert':'status');
   historyStatus.textContent=message;
  }
- async function history(page=1,append=false,quiet=false,filters=submittedHistoryFilters){
-  if(historyBusy){if(quiet&&!historyRefreshPending)historyRefreshPending='quiet';return;}
+ function validHistory(data,page){
+  if(!Array.isArray(data?.items)||!Number.isSafeInteger(data.total)||data.total<0||
+    data.pages!==Math.max(1,Math.ceil(data.total/20))||data.page!==Math.min(page,data.pages)||
+    data.items.length!==Math.min(20,data.total-20*(data.page-1)))return false;
+  const seen=new Set();
+  for(const row of data.items){
+   const id=Number(row?.id);
+   if(!Number.isSafeInteger(id)||id<1||seen.has(id)||typeof row.service_id!=='string'||
+      typeof row.created_at!=='string'||typeof row.state!=='string'||!Number.isSafeInteger(Number(row.issues))||Number(row.issues)<0)return false;
+   seen.add(id);
+  }
+  return true;
+ }
+ async function history(page=1,append=false,quiet=false,filters=submittedHistoryFilters,trigger=null){
+  if(historyTimer)return;
+  if(historyBusy){
+   if(!trigger&&(!quiet||!historyRefreshPending))historyRefreshPending=quiet?'quiet':'explicit';
+   return;
+  }
   historyBusy=true;
   const generation=historyFilterGeneration;
+  const request=new AbortController(),timeout=setTimeout(()=>request.abort(),15000);
+  const restoreFocus=trigger&&trigger===document.activeElement;
+  trigger?.setAttribute('aria-busy','true');
+  for(const button of historyNav.querySelectorAll('button'))button.disabled=true;
   historyList.setAttribute('aria-busy','true');
   if(!quiet)showHistoryStatus(historyLabels[0]);
   try{
    const p=new URLSearchParams(filters);
-   p.set('project_id',c.project);p.set('report_kind','service');p.set('page',page);
-   const response=await fetch(api+'?'+p,{credentials:'same-origin'});
+   p.set('project_id',c.project);p.set('report_kind','service');p.set('page',page);p.set('lang',c.lang);
+   if(trigger&&Number(historyNav.dataset.snapshot)>0)p.set('snapshot',historyNav.dataset.snapshot);
+   const response=await fetch(api+'?'+p,{credentials:'same-origin',cache:'no-store',signal:request.signal});
    if(!response.ok)throw Error(response.status===401?'SESSION_EXPIRED':'REQUEST');
    const data=await response.json();
    if(generation!==historyFilterGeneration)return;
-   if(!Array.isArray(data.items)||!Number.isInteger(data.page)||!Number.isInteger(data.pages)||!Number.isInteger(data.total))throw Error('INVALID_HISTORY');
+   if(!validHistory(data,page))throw Error('INVALID_HISTORY');
    displayedHistoryFilters=filters;
    if(!append)historyList.replaceChildren();
    for(const node of historyList.querySelectorAll('.empty'))node.remove();
    const seen=new Set([...historyList.querySelectorAll('[data-row]')].map(node=>node.dataset.row));
+   let firstLink;
    for(const row of data.items){
     if(seen.has(String(row.id)))continue;
     const node=add(historyList,'li','');node.dataset.row=String(row.id);node.dataset.service=String(row.service_id);
     add(node,'strong',serviceTitle(row.service_id)+' #'+row.id);
-    add(node,'small',row.created_at+' · '+state(row.state));
-    add(node,'a',t.open).href=url(row.id);
+    add(node,'small',row.created_at+' · '+state(row.state)+' · '+t.recommendations+' '+row.issues);
+    const link=add(node,'a',t.open);link.href=url(row.id);firstLink??=link;
    }
-   if(!historyList.children.length)add(historyList,'li',t.empty,'empty');
+   if(!historyList.children.length){
+    const filtered=filters.get('q')||filters.get('state')!=='all'||filters.get('service')!=='all';
+    add(historyList,'li',filtered&&historyList.dataset.none||t.empty,'empty');
+   }
    historyNav.replaceChildren();
+   historyNav.dataset.snapshot=String(data.snapshot||0);
    add(historyNav,'span',c.text.total+': '+data.total);
    for(const number of [...new Set([1,data.page-1,data.page,data.page+1,data.pages].filter(p=>p>0&&p<=data.pages))].sort((a,b)=>a-b)){
     const button=add(historyNav,'button',number,'secondary');
@@ -702,14 +737,19 @@
     if(number===data.page)button.setAttribute('aria-current','page');
    }
    if(data.page<data.pages){
-    const button=add(historyNav,'button',c.text.more||t.more,'secondary');
+    const button=add(historyNav,'button','','secondary');
     button.type='button';button.dataset.page=String(data.page+1);button.dataset.append='1';
+    markMore(button);
    }
+   if(restoreFocus&&document.activeElement===document.body)firstLink?.focus();
    showHistoryStatus('');
   }catch(error){
    if(!quiet&&generation===historyFilterGeneration)showHistoryStatus(historyLabels[error.message==='SESSION_EXPIRED'?2:1],true);
   }finally{
+   clearTimeout(timeout);
    historyBusy=false;
+   trigger?.removeAttribute('aria-busy');
+   for(const button of historyNav.querySelectorAll('button'))button.disabled=false;
    historyList.removeAttribute('aria-busy');
    if(historyRefreshPending){
     const mode=historyRefreshPending;historyRefreshPending=false;
@@ -844,7 +884,7 @@
    if(!['M11','M18','M22'].includes(factor)||item?.manifest?.factor!==factor||
       item.manifest.project!==String(project)||typeof item.json!=='string')invalid();
    if(Object.hasOwn(item.manifest,'page_url')&&(!Number(by('selected-url-id').value)||
-      item.manifest.page_url!==by('selected-url').textContent))invalid();
+      item.manifest.page_url!==selectedPageUrl()))invalid();
   }
   if(!bare)return data;
   const {html,...schema_review}=data;
@@ -929,8 +969,10 @@
   }
   data.factor_context=options;
  }
+ // The project-level history can open without a selected URL.
+ function selectedPageUrl(){return by('selected-url')?.textContent??'';}
  function servicePageKey(){
-  return JSON.stringify([by('selected-url-id').value,by('selected-url').textContent]);
+  return JSON.stringify([by('selected-url-id').value,selectedPageUrl()]);
  }
  let htmlOwner=servicePageKey();
  function bindServiceHtml(){htmlOwner=servicePageKey();}
@@ -1079,7 +1121,7 @@ if(['google_gsc','google_ga4'].includes(data.provider)){normalizeProviderJson(se
  by('service-form').addEventListener('invalid',event=>{if(event.target===by('service-html')){event.preventDefault();fail('REQUIRED_HTML',event.target);}},true);
   by('service-form').addEventListener('submit',async event=>{event.preventDefault();if(busy||fileLoading)return;if(!by('service-data-file').checkValidity()){by('service-data-file').reportValidity();return;}let data;try{try{data=by('service-data').value.trim()?JSON.parse(by('service-data').value):{};}catch(_){throw Error('INVALID_JSON');}checkHistoryJson(by('service-select').value,by('service-data').value);if(!data||Array.isArray(data)||typeof data!=='object')throw Error('INVALID_REQUEST');data=storeFile(by('service-select').value,data,c.project);if(['google_gsc','google_ga4'].includes(data.provider)){
    normalizeProviderJson(by('service-select').value,data);
-  }else data=collectProfileData(data);preflightDeclineBranch(by('service-select').value,data);const profile=profileSchema(),allowed=new Set(Object.keys(profile.properties||{}));for(const branch of profile.branches||[])for(const key of Object.keys(branch.properties||{}))if(!allowed.has(key))delete data[key];collectServiceHtml(data,allowed);if(inputOrigin)data._input_origin=inputOrigin;collectPageOptions(data);preflightHistory(by('service-select').value,data);if(profileSchema().properties?.content_context)preflightDeclineImportDates(by('service-select').value,data);}catch(error){fail(error?.message||'INVALID_REQUEST',error.field);return;}const service=by('service-select').value;if(service==='search_intent'&&Number(branchSelections[by('service-select').value]||0)===0){data.query=by('service-query').value.trim();if(typeof data.html!=='string'||!data.html.trim()){fail('REQUIRED_HTML');by('service-html').focus();return;}}const body={csrf:c.csrf,project_id:c.project,report_kind:'service',service,data,lang:c.lang},selected=Number(by('selected-url-id').value);if(selected)body.url_id=selected;const fingerprint=JSON.stringify({...body,csrf:undefined});if(new Blob([JSON.stringify({...body,request_key:'0'.repeat(32)})]).size>1100000){fail('REQUEST_TOO_LARGE');return;}const pageUrl=by('selected-url').textContent,generation=selectionGeneration,isCurrent=()=>generation===selectionGeneration&&by('selected-url').textContent===pageUrl&&service===by('service-select').value&&selected===Number(by('selected-url-id').value);if(navigator.onLine===false){fail('OFFLINE');return;}const initiatedHere=event.currentTarget.contains(document.activeElement)||document.activeElement===by('service-repeat');let dispatched=false;const trigger=document.activeElement?.id==='service-repeat'?document.activeElement:by('service-run');
+  }else data=collectProfileData(data);preflightDeclineBranch(by('service-select').value,data);const profile=profileSchema(),allowed=new Set(Object.keys(profile.properties||{}));for(const branch of profile.branches||[])for(const key of Object.keys(branch.properties||{}))if(!allowed.has(key))delete data[key];collectServiceHtml(data,allowed);if(inputOrigin)data._input_origin=inputOrigin;collectPageOptions(data);preflightHistory(by('service-select').value,data);if(profileSchema().properties?.content_context)preflightDeclineImportDates(by('service-select').value,data);}catch(error){fail(error?.message||'INVALID_REQUEST',error.field);return;}const service=by('service-select').value;if(service==='search_intent'&&Number(branchSelections[by('service-select').value]||0)===0){data.query=by('service-query').value.trim();if(typeof data.html!=='string'||!data.html.trim()){fail('REQUIRED_HTML');by('service-html').focus();return;}}const body={csrf:c.csrf,project_id:c.project,report_kind:'service',service,data,lang:c.lang},selected=Number(by('selected-url-id').value);if(selected)body.url_id=selected;const fingerprint=JSON.stringify({...body,csrf:undefined});if(new Blob([JSON.stringify({...body,request_key:'0'.repeat(32)})]).size>1100000){fail('REQUEST_TOO_LARGE');return;}const pageUrl=selectedPageUrl();if(selected&&!pageUrl){fail('INVALID_SOURCE_CONTEXT');return;}const generation=selectionGeneration,isCurrent=()=>generation===selectionGeneration&&selectedPageUrl()===pageUrl&&service===by('service-select').value&&selected===Number(by('selected-url-id').value);if(navigator.onLine===false){fail('OFFLINE');return;}const initiatedHere=event.currentTarget.contains(document.activeElement)||document.activeElement===by('service-repeat');let dispatched=false;const trigger=document.activeElement?.id==='service-repeat'?document.activeElement:by('service-run');
   trigger.setAttribute('aria-busy','true');busy=true;by('service-form').setAttribute('aria-busy','true');by('service-run').disabled=true;if(by('service-repeat'))by('service-repeat').disabled=true;show(t.loading);
   try{if(!retry)throw Error('PENDING_STATE_UNAVAILABLE');body.request_key=await retry.keyFor(fingerprint);if(!isCurrent()){retry.rejected(body.request_key,0);return;}dispatched=true;const response=await fetch(api,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!response.ok){throw Error(await globalThis.AIVPendingRequests.refusal(response,retry,body.request_key,'service-message'));}const saved=await response.json();if(!globalThis.AIVPendingRequests.confirmed(response.status,saved)
     ||!matchesService(saved.saved,service,c.project,selected,pageUrl))throw Error('SERVICE_UNAVAILABLE');
@@ -1091,13 +1133,26 @@ if(['google_gsc','google_ga4'].includes(data.provider)){normalizeProviderJson(se
   }
   await history();}catch(error){if(!isCurrent()){if(dispatched){backgroundStatus.textContent=backgroundText[1];await history(1,false,true);}return;}fail((error instanceof TypeError||error?.message==='Failed to fetch')?'NETWORK':(error?.message||'SERVICE_UNAVAILABLE'));}finally{busy=false;trigger.setAttribute('aria-busy','false');by('service-form').setAttribute('aria-busy','false');by('service-run').disabled=fileLoading;if(by('service-repeat'))by('service-repeat').disabled=false;}
  });
- historyForm.addEventListener('submit',event=>{
-  event.preventDefault();submittedHistoryFilters=readHistoryFilters();historyFilterGeneration++;
-  if(historyBusy)historyRefreshPending='explicit';else history();
+ function filterHistory(delay=0){
+  clearTimeout(historyTimer);historyTimer=0;
+  // Invalidate any earlier response before debouncing the next request.
+  historyFilterGeneration++;
+  submittedHistoryFilters=readHistoryFilters();
+  historyRefreshPending=false;
+  if(delay)historyTimer=setTimeout(()=>{historyTimer=0;history();},delay);
+  else history();
+ }
+ historyForm.addEventListener('submit',event=>{event.preventDefault();filterHistory();});
+ historyForm.addEventListener('input',event=>{
+  if(event.target.name==='q'&&!event.isComposing)filterHistory(250);
  });
+ historyForm.addEventListener('compositionend',event=>{if(event.target.name==='q')filterHistory(250);});
+ historyForm.addEventListener('change',event=>{if(event.target.matches('select'))filterHistory();});
  historyNav.addEventListener('click',event=>{
   const button=event.target.closest('button[data-page]');
-  if(button)history(Number(button.dataset.page),!!button.dataset.append,false,displayedHistoryFilters);
+  if(!button||historyBusy||historyTimer)return;
+  if(displayedHistoryFilters.toString()!==submittedHistoryFilters.toString()){filterHistory();return;}
+  history(Number(button.dataset.page),!!button.dataset.append,false,displayedHistoryFilters,button);
  });
  // A saved decline report opened by its URL starts at the report heading.
  if(by('service-select').value==='decline_detection'&&new URLSearchParams(location.search).has('service_report_id')){

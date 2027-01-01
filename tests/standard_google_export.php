@@ -271,3 +271,42 @@ rejectedExport(fn()=>Executor::run('ga4',$totals+['sessions'=>8],1));
 rejectedExport(fn()=>Executor::run('gsc',['rows'=>[['url'=>'https://large.example/']+$daily['rows'][0]]]+$daily,1));
 rejectedExport(fn()=>Executor::run('gsc',['rows'=>[['query'=>'tea']+$daily['rows'][0]]]+$daily,1));
 echo "PASS project totals reject page association, mixed dimensions and missing import origin\n";
+
+// A page row alone does not bind the daily or query tabs to that page.
+verifyExport($s['scope']['kind']==='unspecified');
+$onlyPage="Top pages,Clicks,Impressions,CTR,Position\nhttps://large.example/Tea,105,1400,7.5%,7.5\n";
+$scoped=['pages'=>$onlyPage]+$tables;
+foreach (['en'=>['Filter,Value','Search type,Web','Page','Page filter.'],
+          'ru'=>['Фильтр,Значение','Тип поиска,Веб-поиск (текст)','Страница','Фильтр по странице.'],
+          'uk'=>['Фільтр,Значення','Тип пошуку,Веб-пошук','Сторінка','Фільтр за сторінкою.']] as $lang=>[$title,$web,$pageName,$copy]) {
+    $meta="$title\n$web\n";
+    verifyExport(parseExport(['filters'=>$meta]+$scoped)['scope']['kind']==='project');
+    $filter=$meta.$pageName.",https://large.example/Tea\n";
+    $limited=parseExport(['filters'=>$filter]+$scoped);
+    verifyExport($limited['scope']===['kind'=>'page','url'=>'https://large.example/Tea']);
+    verifyExport(str_contains($renderDates(['gsc'=>$limited],$lang),$copy));
+    foreach ([$filter."Country,Ukraine\n",$filter.$web."\n",str_replace('/Tea','/tea',$filter),
+        str_replace('https://','contains https://',$filter),"Filter,Value\nSearch type,Video\n"] as $bad)
+        verifyExport(parseExport(['filters'=>$bad]+$scoped)['scope']['kind']==='filtered');
+    foreach ([str_replace('105,1400,7.5%,7.5','104,1400,7.43%,7.5',$onlyPage),
+        str_replace('7.5%,7.5','7.5%,5',$onlyPage),$onlyPage."https://large.example/tea,1,10,10%,1\n"] as $bad)
+        verifyExport(parseExport(['filters'=>$filter,'pages'=>$bad]+$scoped)['scope']['kind']==='filtered');
+}
+$chart="Date,Clicks,Impressions,CTR,Position\n";
+for ($day=1;$day<=31;$day++) {
+    $chart.=sprintf('2026-12-%02d,',$day).($day<21?'1,10,10%,4':($day===21?'0,0,0%,0':'3,15,20%,1'))."\n";
+}
+$cal=parseExport(['chart'=>$chart,'appearance'=>"Search appearance,Clicks,Impressions,CTR,Position\n<script>,1,20,5%,2\n"]+$tables);
+[$first,$last]=$cal['calendar_weeks'];
+verifyExport($first['start']==='2026-12-14' && $first['end']==='2026-12-20' && $first['clicks']===7 &&
+    $last['start']==='2026-12-21' && $last['end']==='2026-12-27' && $last['clicks']===18 &&
+    $last['impressions']===90 && $last['ctr']==20 && $last['position']==1);
+verifyExport(!isset($cal['projections']['appearance']) && !$s['calendar_weeks']);
+foreach (['en','ru','uk'] as $lang) {
+    $html=$renderDates(['gsc'=>$cal],$lang);
+    verifyExport(str_contains($html,'id="ge-calendar"') && str_contains($html,'&lt;script&gt;') && !str_contains($html,'<script>'));
+}
+$decline=Executor::run('decline_detection',['history'=>[['date'=>'2026-12-01','value'=>100],['date'=>'2026-12-02','value'=>80]],'_input_origin'=>'USER_IMPORTED'],1);
+verifyExport(count($decline['recommendations'])===1 && $decline['recommendations'][0]['factor']===[]
+    && $decline['checks'][0]['factors']===[]);
+echo "PASS GSC filters, separate page and project totals, adjacent calendar weeks, scoped decline alerts\n";

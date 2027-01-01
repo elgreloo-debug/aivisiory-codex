@@ -5,47 +5,66 @@ namespace AIVisiory\Dashboard;
 use AIVisiory\Ui\CheckScore;
 use AIVisiory\Seo\StoredFactorCoverage;
 require_once __DIR__.'/../Seo/StoredFactorCoverage.php';
+require_once __DIR__.'/../Ui/CheckScore.php';
 
 final class ProjectOverview
 {
-    /** Called only for the accessible project resolved by ProjectRepository. */
-    public static function load(\PDO $db,int $tenant,int $user,int $project,mixed $queue,int $page):array
+    private const SIZE=4;
+    private const FROM=' FROM project_urls pu '.CheckScore::LATEST.' WHERE pu.tenant_id=? AND pu.project_id=?';
+    private const FILTERS=[
+        'all'=>'1','pending'=>'c.id IS NULL','issues'=>'c.issues>0',
+        'clear'=>'c.issues=0 AND c.passed>0','unrated'=>'c.issues=0 AND c.passed=0'
+    ];
+
+    private static function counts(\PDO $db,string $from,array $args):array
     {
-        $filters=['all'=>'1','pending'=>'c.id IS NULL','issues'=>'c.issues>0','clear'=>'c.issues=0 AND c.passed>0','unrated'=>'c.issues=0 AND c.passed=0'];
-        if(!is_string($queue)||!isset($filters[$queue]))throw new \InvalidArgumentException('INVALID_FILTER');
-        $from=' FROM project_urls pu '.CheckScore::LATEST.' WHERE pu.tenant_id=? AND pu.project_id=?';
         $q=$db->prepare('SELECT COUNT(*) AS total,COUNT(c.id) AS checked,
             COUNT(IF(c.issues>0,1,NULL)) AS issues,COUNT(IF(c.issues=0 AND c.passed>0,1,NULL)) AS clear,
             SUM(c.issues) AS findings,MAX(c.checked_at) AS latest'.$from);
-        $q->execute([$tenant,$project]);
-        $stats=$q->fetch(\PDO::FETCH_ASSOC);
-        $stats['all']=$stats['total'];
-        $stats['unrated']=$stats['checked']-$stats['clear']-$stats['issues'];
-        $stats['pending']=$stats['total']-$stats['checked'];
-        $pages=max(1,(int)ceil($stats[$queue]/4));
-        $page=min($page,$pages);
-        $q=$db->prepare('SELECT pu.id,pu.url,c.id AS check_id,c.issues,c.passed,c.checked_at,'.CheckScore::VALUE.' AS score'.$from.
-            ' AND '.$filters[$queue].' ORDER BY c.issues DESC,c.checked_at DESC,c.id DESC,pu.id DESC LIMIT 4 OFFSET '.(($page-1)*4));
-        $q->execute([$tenant,$project]);
-        $rows=$q->fetchAll(\PDO::FETCH_ASSOC);
-        // One current snapshot per URL, independent of the queue and history filters.
-        // Fetch only scalar columns. Never copy report payloads into these lists.
-        $recent=$priority=[];
-        if($stats['checked']){
-            $select='SELECT pu.id,pu.url,c.id AS check_id,c.checked_at,c.issues,c.passed'.$from;
-            $q=$db->prepare($select.' AND c.id IS NOT NULL ORDER BY c.checked_at DESC,c.id DESC LIMIT 3');
-            $q->execute([$tenant,$project]);
-            $recent=$q->fetchAll(\PDO::FETCH_ASSOC);
-            if($stats['issues']){
-                if($page===1&&in_array($queue,['all','issues'],true)){
-                    foreach(array_slice($rows,0,3) as $row)if($row['issues'])$priority[]=$row;
-                }else{
-                    $q=$db->prepare($select.' AND c.issues>0 ORDER BY c.issues DESC,c.checked_at DESC,c.id DESC LIMIT 3');
-                    $q->execute([$tenant,$project]);
-                    $priority=$q->fetchAll(\PDO::FETCH_ASSOC);
-                }
-            }
+        $q->execute($args);
+        $counts=$q->fetch(\PDO::FETCH_ASSOC);
+        $counts['all']=$counts['total'];
+        $counts['unrated']=$counts['checked']-$counts['clear']-$counts['issues'];
+        $counts['pending']=$counts['total']-$counts['checked'];
+        return $counts;
+    }
+
+    /** One bounded page, after the dashboard has verified active project membership. */
+    public static function pageList(\PDO $db,int $tenant,int $project,array $input):array
+    {
+        $queue=$input['queue']??'all';
+        $search=$input['queue_search']??'';
+        $sort=$input['queue_sort']??'issues';
+        $direction=$input['queue_dir']??'desc';
+        $page=filter_var($input['queue_page']??1,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+        if(!$page||!is_string($queue)||!isset(self::FILTERS[$queue])||
+           !is_string($search)||!mb_check_encoding($search,'UTF-8')||mb_strlen($search,'UTF-8')>2048||
+           preg_match('/[[:cntrl:]]/u',$search)||!in_array($direction,['asc','desc'],true))
+            throw new \InvalidArgumentException('INVALID_FILTER');
+        $search=trim($search);
+        $dir=$direction==='asc'?'ASC':'DESC';
+        // Keep missing scores, unchecked URLs and unrated checks after measured values.
+        $order=match($sort){
+            'url'=>"pu.url $dir",
+            'issues'=>"c.id IS NULL,(c.issues+c.passed=0),c.issues $dir,c.checked_at DESC",
+            'score'=>"score IS NULL,score $dir,c.checked_at DESC",
+            'date'=>"c.checked_at IS NULL,c.checked_at $dir",
+            default=>throw new \InvalidArgumentException('INVALID_SORT')
+        };
+        $from=self::FROM;
+        $args=[$tenant,$project];
+        if($search!==''){
+            $from.=" AND pu.url LIKE ? ESCAPE '!'";
+            $args[]='%'.strtr($search,['!'=>'!!','%'=>'!%','_'=>'!_']).'%';
         }
+        $counts=self::counts($db,$from,$args);
+        $pages=max(1,(int)ceil($counts[$queue]/self::SIZE));
+        $page=min($page,$pages);
+        $offset=($page-1)*self::SIZE;
+        $q=$db->prepare('SELECT pu.id,pu.url,c.id AS check_id,c.issues,c.passed,c.checked_at,'.CheckScore::VALUE.' AS score'.$from.
+            ' AND '.self::FILTERS[$queue].' ORDER BY '.$order.',c.id DESC,pu.id DESC LIMIT '.self::SIZE.' OFFSET '.$offset);
+        $q->execute($args);
+        $rows=$q->fetchAll(\PDO::FETCH_ASSOC);
         // Read only the four visible snapshot summaries, without sorting full reports.
         $ids=array_values(array_filter(array_column($rows,'check_id')));
         if($ids){
@@ -67,6 +86,36 @@ final class ProjectOverview
                 }
             }
         }
+        $query=['queue'=>$queue,'queue_page'=>$page,'queue_search'=>$search,'queue_sort'=>$sort,'queue_dir'=>$direction];
+        return compact('counts','rows','page','pages','queue','query');
+    }
+
+    /** Called only for the accessible project resolved by ProjectRepository. */
+    public static function load(\PDO $db,int $tenant,int $user,int $project,mixed $queue,int $page,array $input=[]):array
+    {
+        $list=self::pageList($db,$tenant,$project,['queue'=>$queue,'queue_page'=>$page]+$input);
+        $query=$list['query'];
+        $from=self::FROM;
+        $stats=$query['queue_search']===''?$list['counts']:self::counts($db,$from,[$tenant,$project]);
+        // One current snapshot per URL, independent of the queue and history filters.
+        // Fetch only scalar columns. Never copy report payloads into these lists.
+        $recent=$priority=[];
+        if($stats['checked']){
+            $select='SELECT pu.id,pu.url,c.id AS check_id,c.checked_at,c.issues,c.passed'.$from;
+            $q=$db->prepare($select.' AND c.id IS NOT NULL ORDER BY c.checked_at DESC,c.id DESC LIMIT 3');
+            $q->execute([$tenant,$project]);
+            $recent=$q->fetchAll(\PDO::FETCH_ASSOC);
+            if($stats['issues']){
+                if($list['page']===1&&in_array($queue,['all','issues'],true)&&$query['queue_search']===''&&
+                    $query['queue_sort']==='issues'&&$query['queue_dir']==='desc'){
+                    foreach(array_slice($list['rows'],0,3) as $row)if($row['issues'])$priority[]=$row;
+                }else{
+                    $q=$db->prepare($select.' AND c.issues>0 ORDER BY c.issues DESC,c.checked_at DESC,c.id DESC LIMIT 3');
+                    $q->execute([$tenant,$project]);
+                    $priority=$q->fetchAll(\PDO::FETCH_ASSOC);
+                }
+            }
+        }
         $q=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=? AND project_id=? AND user_id=?');
         $q->execute([$tenant,$project,$user]);
         $reports=(int)$q->fetchColumn();
@@ -77,13 +126,13 @@ final class ProjectOverview
         $q->execute([$tenant,$project]);
         $home=(int)$q->fetchColumn();
         $imports=$reports?self::imports($db,$tenant,$user,$project):[];
-        return compact('imports','home','stats','rows','reports','page','pages','queue','recent','priority');
+        return $list+compact('imports','home','stats','reports','recent','priority');
     }
 
     /** Each link represents one private import, never the sum of different uploads. */
     private static function imports(\PDO $db,int $tenant,int $user,int $project):array
     {
-        $q=$db->prepare("SELECT r.id,r.import_period_end AS end_day,
+        $q=$db->prepare("SELECT r.id,r.url_id,r.import_period_end AS end_day,
             r.report_json->>'$.detail.period.start' AS start_day,
             r.report_json->>'$.metrics.sessions' AS sessions,
             r.report_json->>'$.metrics.views' AS views,
@@ -96,11 +145,11 @@ final class ProjectOverview
               AND pm.user_id=r.user_id AND pm.revoked_at IS NULL
             JOIN tenant_memberships tm ON tm.tenant_id=r.tenant_id AND tm.user_id=r.user_id AND tm.revoked_at IS NULL
             WHERE r.tenant_id=? AND r.project_id=? AND r.user_id=? AND r.service_id=?
-              AND r.import_period_end<=UTC_DATE()
+              AND (r.url_id IS NOT NULL)=? AND r.import_period_end<=UTC_DATE()
             ORDER BY r.import_period_end DESC,r.id DESC LIMIT 1");
         $imports=[];
-        foreach(['ga4'=>['sessions'],'gsc'=>['clicks','impressions']] as $key=>$fields){
-            $q->execute([$tenant,$project,$user,$key]);
+        foreach([0,1] as $pageOnly)foreach(['ga4'=>['sessions'],'gsc'=>['clicks','impressions']] as $key=>$fields){
+            $q->execute([$tenant,$project,$user,$key,$pageOnly]);
             $row=$q->fetch(\PDO::FETCH_ASSOC);
             if(!$row)continue;
             foreach(['start_day','end_day'] as $day){
@@ -110,7 +159,7 @@ final class ProjectOverview
             if($row['start_day']>$row['end_day'])continue;
             if($key==='ga4' && $row['method']==='PROJECT_TITLE_TOTALS')$fields=['views'];
             foreach($fields as $field)if(!ctype_digit((string)$row[$field]))continue 2;
-            $imports[$key]=$row;
+            $imports[$pageOnly?$key.'_page':$key]=$row;
         }
         return $imports;
     }
@@ -167,31 +216,42 @@ final class ProjectOverview
         return $out.'</div>';
     }
 
-    public static function render(array $scope,array $project,string $lang):string
+    /** Shared by the initial dashboard and the scoped JSON response. */
+    public static function listContent(array $data,int $project,string $lang):string
     {
         $t=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk'=>$uk,default=>$en};
         $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
-        $data=$scope['overview'];
-        $stats=$data['stats'];
-        $query='?lang='.$lang.'&amp;project_id='.(int)$project['id'];
+        $stats=$data['counts']??$data['stats'];
+        $page=$data['page']??1;
+        $params=$data['query']??['queue'=>$data['queue'],'queue_sort'=>'issues','queue_dir'=>'desc','queue_search'=>''];
+        $base=['lang'=>$lang,'project_id'=>$project];
+        $query='?'.$e(http_build_query($base));
         $work='/aivisiory/analysis-workspace'.$query;
         $action='/aivisiory/seo-action-workspace'.$query;
-        $filter=static fn($key,$page=1)=>'/aivisiory/dashboard'.$query.'&amp;queue='.$key.'&amp;queue_page='.$page.'#project-overview';
-        $out='<div id="project-overview"><section class="av-pages"><div class="av-pages-head"><h2>'.
-            $t('Страницы сайта','Сторінки сайту','Site pages').'</h2><a href="'.$work.'#page-intake">＋ '.
-            $t('Добавить страницы','Додати сторінки','Add pages').'</a></div><div class="av-filters">';
+        $filter=static fn(array $overrides)=>'/aivisiory/dashboard?'.$e(http_build_query(
+            $base+$overrides+['queue_page'=>1]+$params+($data['keep']??[]))).'#project-overview';
+        $total=(int)$stats[$data['queue']];
+        $first=$total?($page-1)*self::SIZE+1:0;
+        $out='<div id="av-page-results" data-page="'.$page.'" data-first="'.$first.'" data-total="'.$total.'"><div class="av-filters">';
         $labels=['all'=>$t('Все','Усі','All'),'issues'=>$t('С ошибками','З помилками','With issues'),
             'pending'=>$t('Без проверки','Без перевірки','Unchecked'),'clear'=>$t('Без ошибок','Без помилок','Clear')];
         if(!empty($stats['unrated'])||$data['queue']==='unrated')$labels['unrated']=$t('Нет оценки','Немає оцінки','Not scored');
         foreach($labels as $key=>$label){
-            $out.='<a href="'.$filter($key).'"'.($key===$data['queue']?' aria-current="true"':'').'>'.$label.' <b>'.(int)$stats[$key].'</b></a>';
+            $out.='<a data-queue-nav="filter" data-key="'.$key.'" href="'.$filter(['queue'=>$key]).'"'.
+                ($key===$data['queue']?' aria-current="true"':'').'>'.$label.' <b>'.(int)$stats[$key].'</b></a>';
         }
-        $out.='</div>';
-        if($stats['latest']){
-            $latest=$data['recent'][0]??null;
-            $href=$latest?self::reportUrl((int)$project['id'],$latest,$lang):'#recent-reports';
-            $out.='<a class="av-latest" href="'.$e($href).'">'.$t('Последняя проверка','Остання перевірка','Latest check').' · '.$e($latest['checked_at']??$stats['latest']).' UTC</a> <span> · '.$t('Ошибок на проверенных страницах','Помилок на перевірених сторінках','Issues across pages').' '.(int)$stats['findings'].'</span>';
+        $out.='</div><nav class="av-page-sort" aria-label="'.$t('Сортировка страниц','Сортування сторінок','Sort pages').'">';
+        $columns=['url'=>'URL','issues'=>$t('Ошибки','Помилки','Issues'),
+            'score'=>$t('Оценка','Оцінка','Score'),'date'=>$t('Дата проверки','Дата перевірки','Check date')];
+        foreach($columns as $key=>$label){
+            $active=$params['queue_sort']===$key;
+            $asc=$active?$params['queue_dir']==='desc':$key==='url';
+            $title=$label.' · '.($asc?$t('По возрастанию','За зростанням','Ascending'):$t('По убыванию','За спаданням','Descending'));
+            $href=$filter(['queue_sort'=>$key,'queue_dir'=>$asc?'asc':'desc']);
+            $out.='<a data-queue-nav="sort" data-key="'.$key.'" href="'.$href.'" title="'.$title.'"'.
+                ($active?' aria-current="true"':'').'>'.$label.($active?($asc?' ↓':' ↑'):'').'</a>';
         }
+        $out.='</nav><div class="av-page-rows">';
         foreach($data['rows'] as $row){
             $id=(int)$row['id'];
             $run=$work.'&amp;url_id='.$id.'#check-page';
@@ -203,7 +263,7 @@ final class ProjectOverview
             if($unrated)$status=$t('Нет оценки','Немає оцінки','Not scored');
             $date=$done&&!empty($row['checked_at'])?
                 '<time datetime="'.$e(str_replace(' ','T',$row['checked_at'])).'Z">'.$e($row['checked_at']).' UTC</time>':'';
-            $out.='<div class="av-url"><a href="'.$href.'">'.$e($row['url']).$date.'</a><a class="'.(!$done?'av-pending':($row['issues']?'av-issues':($unrated?'av-unrated':'av-clear'))).'" href="'.$href.'">'.$status.
+            $out.='<div class="av-url" data-page-id="'.$id.'"><a href="'.$href.'">'.$e($row['url']).$date.'</a><a class="'.(!$done?'av-pending':($row['issues']?'av-issues':($unrated?'av-unrated':'av-clear'))).'" href="'.$href.'">'.$status.
                 ($row['score']===null?'':' · '.round((float)$row['score']).'/100').'</a><a href="'.$run.'">'.
                 ($done?$t('Повторить','Повторити','Recheck'):$t('Проверить','Перевірити','Analyze')).' →</a>';
             $out.='<div class="av-factor-links"><a href="'.$work.'&amp;url_id='.$id.'#page-keywords">'.
@@ -220,14 +280,47 @@ final class ProjectOverview
             $out.='</div></div>';
         }
         if(!$data['rows'])$out.='<p>'.$t('Нет страниц для этого фильтра.','Немає сторінок для цього фільтра.','No pages match this filter.').'</p>';
-        $out.='<div class="av-pages-head"><a href="'.$action.'&amp;plan=1">'.$t('План исправлений','План виправлень','Fix plan') .' →</a>';
-        if($data['pages']>1){
-            $page=$data['page'];
-            if($page>1)$out.='<a href="'.$filter($data['queue'],$page-1).'">← '.$t('Назад','Назад','Back').'</a>';
-            $out.='<span>'.$page.' / '.$data['pages'].'</span>';
-            if($page<$data['pages'])$out.='<a href="'.$filter($data['queue'],$page+1).'">'.$t('Далее','Далі','Next').' →</a>';
+        $out.='</div><div class="av-pages-head av-page-foot"><a href="'.$action.'&amp;plan=1">'.
+            $t('План исправлений','План виправлень','Fix plan').' →</a>';
+        if($page>1)$out.='<a href="'.$filter(['queue_page'=>$page-1]).'" data-queue-nav="back">← '.$t('Назад','Назад','Back').'</a>';
+        $out.='<span class="av-page-range">'.($total?$first.'–'.min($total,$page*self::SIZE).' / ':'').$total.'</span>';
+        if($page<$data['pages']){
+            $out.='<a class="av-page-more" data-queue-nav="more" href="'.$filter(['queue_page'=>$page+1]).'">'.
+                '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 6 6 6-6M6 13l6 6 6-6"/></svg>'.
+                $t('Показать ещё','Показати ще','Show more').'</a>';
         }
-        $out.='</div></section><section id="project-sources"><h2>'.$t('Домен и подключения','Домен і підключення','Domain and connections').'</h2>'.
+        return $out.'</div></div>';
+    }
+
+    public static function render(array $scope,array $project,string $lang):string
+    {
+        $t=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk'=>$uk,default=>$en};
+        $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+        $data=$scope['overview'];
+        $stats=$data['stats'];
+        $query='?lang='.$lang.'&amp;project_id='.(int)$project['id'];
+        $work='/aivisiory/analysis-workspace'.$query;
+        $params=$data['query']??['queue'=>$data['queue'],'queue_sort'=>'issues','queue_dir'=>'desc','queue_search'=>''];
+        $out='<div id="project-overview"><section class="av-pages"><div class="av-pages-head"><h2>'.
+            $t('Страницы сайта','Сторінки сайту','Site pages').'</h2><a href="'.$work.'#page-intake">＋ '.
+            $t('Добавить страницы','Додати сторінки','Add pages').'</a></div>';
+        if($stats['latest']){
+            $latest=$data['recent'][0]??null;
+            $href=$latest?self::reportUrl((int)$project['id'],$latest,$lang):'#recent-reports';
+            $out.='<a class="av-latest" href="'.$e($href).'">'.$t('Последняя проверка','Остання перевірка','Latest check').' · '.$e($latest['checked_at']??$stats['latest']).' UTC</a> <span> · '.$t('Ошибок на проверенных страницах','Помилок на перевірених сторінках','Issues across pages').' '.(int)$stats['findings'].'</span>';
+        }
+        $searchLabel=$t('Поиск по адресу страницы','Пошук за адресою сторінки','Search by page URL');
+        $out.='<form id="av-page-search" role="search" aria-label="'.$searchLabel.'" method="get" action="/aivisiory/dashboard#project-overview">';
+        $hidden=['lang'=>$lang,'project_id'=>(int)$project['id']]+$params;
+        foreach($data['keep']??[] as $name=>$value)$hidden['keep_'.$name]=$value;
+        unset($hidden['queue_page'],$hidden['queue_search']);
+        foreach($hidden as $key=>$value)$out.='<input type="hidden" name="'.$e($key).'" value="'.$e($value).'">';
+        $out.='<input id="av-page-query" type="search" name="queue_search" value="'.$e($params['queue_search']).
+            '" maxlength="2048" aria-label="'.$searchLabel.'" placeholder="'.$searchLabel.'" autocomplete="off" spellcheck="false" aria-controls="av-page-results">'.
+            '<button type="submit" aria-label="'.$t('Найти страницы','Знайти сторінки','Find pages').'">'.
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button></form>'.
+            '<div id="av-page-notice" role="status" aria-live="polite"></div>'.self::listContent($data,(int)$project['id'],$lang);
+        $out.='</section><section id="project-sources"><h2>'.$t('Домен и подключения','Домен і підключення','Domain and connections').'</h2>'.
             ($data['home']?'<a href="'.$work.'&amp;url_id='.$data['home'].'#check-page">'.$e($project['hostname']).' →</a>':'<strong>'.$e($project['hostname']).'</strong>').' · '.$t('добавлен','додано','added').' '.$e(substr($project['created_at'],0,10)).
             '<div class="av-counts"><a href="#recent-reports">'.$t('Проверки','Перевірки','Checks').' · '.(int)$project['analysis_count'].'</a>'.
             '<a href="#service-history">'.$t('Мои отчёты','Мої звіти','My reports').' · '.$data['reports'].'</a>'.
@@ -244,9 +337,10 @@ final class ProjectOverview
                 '<img src="/aivisiory/assets/vendor/simple-icons/google.svg" alt="" width="17" height="17">'.$cta.'</a>';
         }
         foreach($services as $key=>$label){
-            $import=$data['imports'][$key]??null;
             $summary='';
-            if($import){
+            foreach(['','_page'] as $suffix){
+                $import=$data['imports'][$key.$suffix]??null;
+                if(!$import)continue;
                 $format=static fn($n)=>number_format((int)$n,0,'.',$lang==='en'?',':"\u{00A0}");
                 $values=$key==='ga4'
                     ?(($import['method']??null)==='PROJECT_TITLE_TOTALS'
@@ -255,8 +349,9 @@ final class ProjectOverview
                     :$t('Клики','Кліки','Clicks').' · '.$format($import['clicks']).' / '.
                         $t('Показы','Покази','Impressions').' · '.$format($import['impressions']);
                 $period=$import['start_day']===$import['end_day']?$import['end_day']:$import['start_day'].' – '.$import['end_day'];
-                $summary='<a class="av-import-summary" data-import="'.$key.'" href="'.$work.'&amp;service_report_id='.(int)$import['id'].'">'.
-                    '<strong>'.$values.' →</strong><small>'.$t('Данные из файла','Дані з файлу','Imported data').' · '.$e($period).'</small></a>';
+                $scopeLabel=$suffix?$t('Страница','Сторінка','Page').' #'.(int)$import['url_id']:$t('Проект','Проєкт','Project');
+                $summary.='<a class="av-import-summary" data-import="'.$key.$suffix.'" href="'.$work.'&amp;service_report_id='.(int)$import['id'].'">'.
+                    '<strong>'.$scopeLabel.' · '.$values.' →</strong><small>'.$t('Данные из файла','Дані з файлу','Imported data').' · '.$e($period).'</small></a>';
             }
             if(!$enabled&&$key!=='merchant'){
                 $out.='<a class="av-source" href="'.$work.'&amp;focus_service='.$key.'#service-workbench">'.$label.'<span>'.$t('Импорт','Імпорт','Import').' →</span></a>'.$summary;

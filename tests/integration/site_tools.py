@@ -4,7 +4,8 @@ import io
 import json
 import os
 import subprocess
-from playwright.sync_api import sync_playwright
+from urllib.parse import parse_qs, urlsplit
+from playwright.sync_api import expect, sync_playwright
 from local_browser_fixture import fixture
 
 if not __debug__ or os.environ.get('AIVISIORY_ENV')!='test' or os.environ.get('AIVISIORY_DISPOSABLE_DB')!='YES':
@@ -12,7 +13,7 @@ if not __debug__ or os.environ.get('AIVISIORY_ENV')!='test' or os.environ.get('A
 base='http://127.0.0.1:'+str(int(os.environ['PUBLIC_TEST_PORT']))
 script=fixture.replace(r'echo json_encode([$sid,$csrf,$f->projects[0]])."\n";',
                        'fwrite(STDOUT,json_encode([$sid,$csrf,$f->projects[0],$f->projects[1]]).PHP_EOL);')
-script=script.replace(' session_start(Security::sessionOptions(false));',r"""
+script=script.replace('// CLI_FIXTURE_SETUP',r"""
  require_once 'src/Seo/PageAnalyzer.php';
  require_once 'src/Seo/PageCheckHistory.php';
  $url='https://large.example/a';
@@ -23,8 +24,8 @@ script=script.replace(' session_start(Security::sessionOptions(false));',r"""
     $snapshot=AIVisiory\Seo\PageAnalyzer::analyze('<html><head><title>Project test</title></head><body><img src="/picture.png"></body></html>',$url,$code);
     AIVisiory\Seo\PageCheckHistory::save($f->db,$f->tenant,$f->projects[0],$uid,$f->user,$snapshot);
  }
- session_start(Security::sessionOptions(false));""",1)
-script=script.replace("['service_import_sessions','service_runs']", "['seo_page_checks','project_urls','service_import_sessions','service_runs']")
+ """,1)
+script=script.replace("['service_import_sessions','service_runs']", "['research_history','seo_page_checks','project_urls','service_import_sessions','service_runs']")
 with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',script],
                       stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as proc:
     try:
@@ -45,9 +46,12 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 assert response.ok,(n,response.status,page.inner_text('body')[:140])
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),n
             assert page.goto(url).ok
-            page.locator('#seo-menu summary').first.click()
-            page.locator('#seo-menu [data-demo="91"]').click()
+            page.set_viewport_size(dict(width=1440,height=960))
+            page.locator('#client-services > summary').click()
+            page.locator('.v-tool-search').fill('91')
+            page.locator('#client-services a[data-tool=research][href*="research=91&"]').click()
             assert 'view=site' in page.url
+            page.set_viewport_size(dict(width=375,height=812))
             report(85)
             page.fill('#keyword','C++')
             page.fill('#draft','C++ C++17')
@@ -88,6 +92,86 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
             assert upload(data.replace('USD','EUR')).ok
             report(91)
             assert page.locator('tbody td').nth(7).inner_text()=='—'
+            # Two immutable uploads, with both outcomes, a zero delta and three result pages.
+            for day in (1,2):
+                rows=['date,url,market,revenue,cost,currency']
+                rows.extend(f'2026-02-{day:02},https://large.example/batch-{i:03}/,US,{80 if day==1 else 2*i},30,USD'
+                            for i in range(1,58))
+                version=upload('\n'.join(rows))
+                assert version.ok and 'invalid=1' not in version.url
+            report(91)
+            origin=page.evaluate('performance.timeOrigin')
+            form=page.locator('#site-filters')
+            result=page.locator('#site-results')
+            records=result.locator('tbody tr')
+            search=form.locator('[name=find]')
+            stats=page.locator('.signal-stats strong')
+            expect(form).to_have_attribute('data-live','1')
+            assert stats.all_text_contents()==['57','39','57','17','39']
+            assert records.count()==25
+            page.locator('#import-signals textarea').evaluate("el=>el.value='private-draft-marker'")
+            def update(trigger,expected):
+                with page.expect_response(lambda r:'site_fragment=1' in r.url) as response:
+                    trigger()
+                res=response.value
+                assert res.ok and res.request.method=='GET',(res.status,res.url)
+                body=res.text()
+                assert 'id="site-results"' in body and '<html' not in body and '<form' not in body
+                assert 'private-draft-marker' not in res.url and 'csrf' not in res.url
+                assert body.count('<tr role="row" class=')<=25
+                expect(result).to_have_attribute('aria-busy','false')
+                expect(records).to_have_count(expected)
+                assert page.evaluate('performance.timeOrigin')==origin and 'site_fragment' not in page.url
+                return parse_qs(urlsplit(res.url).query)
+            update(lambda:search.fill('/batch-057/'),1)
+            assert stats.all_text_contents()==['1','0','1','1','0']
+            assert '50 → 84' in result.locator('.study-focus').inner_text()
+            assert result.locator('#site-table.cards').count()==1
+            update(lambda:search.fill('missing_%'),0)
+            assert stats.all_text_contents()==['0']*5
+            update(lambda:search.fill(''),25)
+            update(form.locator('[name=review]').check,25)
+            assert stats.all_text_contents()==['39','39','39','0','39']
+            update(form.locator('[name=review]').uncheck,25)
+            update(lambda:form.locator('[name=outcome]').select_option('better'),17)
+            update(lambda:form.locator('[name=outcome]').select_option(''),25)
+            result.locator('.layout-toggle').click()
+            sort=result.locator('[data-site-sort=c4]')
+            q=update(sort.click,25)
+            assert q['site_sort']==['c4'] and q['site_dir']==['asc']
+            assert records.first.locator('td').nth(4).inner_text()=='-28'
+            update(sort.click,25)
+            assert records.first.locator('td').nth(4).inner_text()=='84'
+            options=result.locator('.av-table-options')
+            options.locator('summary').click()
+            options.locator('input[type=checkbox]').first.uncheck()
+            q=update(result.locator('button.grid-more').click,50)
+            assert q['site_page']==['2'] and 'site_blocks' not in q and q['site_dir']==['desc']
+            assert result.locator('tbody td[hidden]').count()==50
+            assert result.locator('#site-table.cards').count()==0
+            assert result.locator('.site-pager b').inner_text()=='1–50 / 57'
+            with page.expect_download() as export:
+                result.locator('#export-visible').click()
+            output=list(csv.reader(io.StringIO(export.value.path().read_text(encoding='utf-8-sig'))))
+            assert len(output)==51 and all(len(row)==10 for row in output)
+            assert all('↕' not in v and '↓' not in v for v in output[0])
+            assert output[1][1]=='https://large.example/batch-057/'
+            update(result.locator('button.grid-more').click,57)
+            assert not result.locator('button.grid-more').count()
+            assert [int(n) for n in records.locator('td:nth-child(5)').all_text_contents()]==list(range(84,-29,-2))
+            assert page.input_value('#import-signals textarea')=='private-draft-marker'
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            assert page.request.get(url+'&research=91&view=site&site_fragment=1&site_snapshot=invalid').status==409
+            for bad in ('site_sort=unknown','site_blocks=2','find[]=unsafe','site_page=0'):
+                assert page.request.get(url+'&research=91&view=site&site_fragment=1&'+bad).status==422
+            for locale,label in [('ru','Улучшение'),('uk','Покращення'),('en','Improved')]:
+                translated=page.request.get(root.split('?',1)[0],params={
+                    'project_id':p,'research':91,'view':'site','lang':locale,'find':label.lower(),'site_fragment':1})
+                assert translated.ok and translated.text().count('<tr role="row" class=')==17,(locale,translated.status)
+                assert 'data-language="'+locale+'"' in translated.text() and label in translated.text()
+            fallback=page.request.get(url+'&research=91&view=site&site_sort=c4&site_blocks=2')
+            assert fallback.ok and fallback.text().count('<tr role="row" class=')==50
+            print('PASS live report search, summary, sort, CSV, paging, columns and drafts',flush=True)
             for day in range(1,8):
                 body=f'date,url,market,visits\n2026-01-{day:02},https://large.example/a,US,{100+day}'
                 assert page.request.post(url+'&study=10&signal=87',form={'csrf':csrf,'label':'US','signals':body}).ok

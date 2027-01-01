@@ -725,14 +725,27 @@ async function projectMenu(){
         group.append(picker);
         main.prepend(group);
       }else if(audit){
-        const visible=new Set(Array.from(picker.options,o=>o.value));
+        // Some audit screens include the active domain in addition to a full batch.
+        const visible=Array.from(picker.options).filter(o=>o.value);
+        while(visible.length>20){
+          const index=visible.findLastIndex(o=>!o.selected&&!o.defaultSelected);
+          if(index<0)break;
+          visible.splice(index,1)[0].remove();
+        }
+        const ids=new Set(visible.map(o=>o.value));
         for(const item of data.projects){
-          if(!visible.has(String(item.id)))picker.add(new Option(item.hostname,item.id));
+          if(ids.size>=20)break;
+          if(!ids.has(String(item.id))){
+            picker.add(new Option(item.hostname,item.id));
+            ids.add(String(item.id));
+          }
         }
       }
     }catch{
-      if(!picker)main.prepend(link(choose,dash+'?lang='+lang+'#projects','av-global'));
-      return;
+      if(!picker){
+        main.prepend(link(choose,dash+'?lang='+lang+'#projects','av-global'));
+        return;
+      }
     }
   }
   if(preview){
@@ -745,6 +758,14 @@ async function projectMenu(){
   group.before(row);
   row.append(group);
   picker.classList.add('form-control');
+  if(Array.from(picker.options).filter(o=>o.value).length>=20){
+    const fields=dashboard?[picker,...all('select#quote-project,select#project_id')]:[picker];
+    import('./project-picker.js').then(module=>module.projectSearch(fields,{dash,lang,t,node,icon}))
+      .catch(()=>{
+        const fallback=link(t('Поиск','Пошук','Search'),dash+'?lang='+lang+extra+'#project-search');
+        row.append(fallback);
+      });
+  }
   if(dashboard){
     const top=q('header.top');
     const form=dashboard.form;
@@ -1076,6 +1097,7 @@ function reportVisuals(){
   heading.after(grid);
 }
 reportVisuals();
+if(document.body.classList.contains('v-site'))document.addEventListener('aiv-site-updated',reportVisuals);
 // Keep transactional screens recognisable without changing their form controls.
 const screenIcon={
   settings:'settings','account-security':'settings',support:'help',notifications:'bell',
@@ -1095,7 +1117,8 @@ if(screenIcon&&heading){
 const wordmark=q('body>aside a.brand');
 if(wordmark&&!q('.v-logo',wordmark))wordmark.prepend(node('span','v-logo'));
 const summary=q('.client-dashboard .summary');
-if(summary){
+let reportPair,userChartVisibility;
+function drawReportCharts(){
   const rows=all('#recent-reports tbody tr').filter(r=>r.cells.length>=6).map(r=>({
     href:q('a[href*="seo-preview?"]',r)?.href,
     id:(r.dataset.checkId||'').padStart(20,'0'),url:r.cells[0].textContent,date:r.cells[1].textContent,issues:Number(r.cells[2].textContent),passed:Number(r.cells[3].textContent)
@@ -1103,12 +1126,30 @@ if(summary){
   const ordered=rows.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
   const passed=rows.reduce((n,r)=>n+r.passed,0), issues=rows.reduce((n,r)=>n+r.issues,0);
   const names=[t('Пройдено','Пройдено','Passed'),t('Проблемы','Проблеми','Issues')];
+  const previous=q('.v-rate',summary);
+  if(previous){
+    previous.textContent=passed+issues?Math.round(passed*100/(passed+issues))+'%':'—';
+    for(const spark of all('.v-spark',summary))spark.remove();
+    const selector=q('.av-history-select');
+    if(selector){
+      selector.options.length=1;
+      for(const r of rows)if(r.href)selector.add(new Option(r.url+' · '+r.date,r.href));
+      selector.onchange();
+    }
+  }else{
   const metric=node('section','metric');
   metric.append(node('span','',t('Успешные проверки','Успішні перевірки','Checks passed')),
     node('b','v-rate',passed+issues?Math.round(passed*100/(passed+issues))+'%':'—'),
     node('small','',t('На странице истории','На сторінці історії','Current history page')));
   summary.append(metric);
   all('.metric',summary).forEach((m,i)=>q('span',m).prepend(icon(['folder','trend','doc','rank'][i])));
+  }
+  if(reportPair){
+    if(!reportPair.dataset.empty)userChartVisibility=reportPair.hidden;
+    reportPair.replaceChildren();
+    reportPair.hidden=!rows.length||!!userChartVisibility;
+    reportPair.dataset.empty=rows.length?'':'1';
+  }
   if(rows.length){
     if(ordered.length>1){
       const runs=ordered.map((r,i)=>i+1);
@@ -1126,13 +1167,17 @@ if(summary){
         info.title=[t('Накоплено анализов','Накопичено аналізів','Cumulative analyses'),t('Уникальные URL','Унікальні URL','Unique URLs'),t('Доля пройденных проверок','Частка успішних перевірок','Pass rate')][j];
       }
     }
-    const pair=node('div','v-pair');
+    const pair=reportPair||node('div','v-pair');
     pair.append(trend([ordered.map(r=>r.passed),ordered.map(r=>r.issues)],names,ordered.map(r=>r.date),0,null,ordered),
       distribution(t('Результаты проверок','Результати перевірок','Check results'),names,[passed,issues],[palette[0],palette[3]]));
+    if(!reportPair){
+      reportPair=pair;
     const scope=link(t('По текущей странице истории · Изменить фильтры →','За сторінкою історії · Змінити фільтри →','Current history page · Edit filters →'),'#recent-reports','v-scope');
     summary.after(scope,pair);
+    }
   }
 }
+if(summary)drawReportCharts();
 // Short definitions stay next to the data, including in keyboard-only use.
 function explain(target,notes){
   if(!target)return;
@@ -1191,7 +1236,7 @@ function projectKpis(){
   const grade=q('.project-grade');
   if(!head||!grade)return;
   const finder=q('#project-search'), picker=q('#active-project');
-  if(finder&&picker&&picker.options.length<=21&&!q('.clear-search',finder)&&location.pathname!==dash+'/projects'){
+  if(finder&&picker&&Number(picker.dataset.projectCount??picker.options.length-1)<=20&&!q('.clear-search',finder)&&location.pathname!==dash+'/projects'){
     const more=menuOptions(t('Поиск по домену','Пошук за доменом','Search domains'));
     more.classList.add('av-find');
     q('.cr-tools').append(more);more.append(finder);
@@ -1368,8 +1413,12 @@ function workspaceColumns(){
   });
 }
 workspaceColumns();
+if(document.body.classList.contains('v-site'))document.addEventListener('aiv-site-updated',()=>{
+  for(const control of all('.av-table-options',main))control.remove();
+  workspaceColumns();
+});
 function reportControls(){
-  const section=q('#recent-reports'),form=section&&q('form',section),table=section&&q('table',section);
+  const section=q('#recent-reports'),form=section&&q('form',section);
   if(!form||!form.elements.report_from)return;
   const quick=node('div','av-presets');
   const fixed=link(t('С проблемами','З проблемами','With issues'),'');
@@ -1451,25 +1500,125 @@ function reportControls(){
   controls.append(forget);
   restore();
   form.after(saved);
-  if(!table?.tHead)return;
-  const headers=[...table.tHead.rows[0].cells];
-  const opts=columnMenu(table,'history',true);
-  if(opts)quick.append(opts);
-  // The original GET form owns filtering, sorting, and pagination.
-  for(const [i,sorts] of [[0,['url','url_desc']],[1,['newest','oldest']],[2,['most_issues','fewest_issues']],[4,['score','low_score']]]){
-    const th=headers[i];
-    if(!th||q('a,button',th))continue;
-    const target=new URL(form.action);
-    const params=new URLSearchParams(new FormData(form));
-    const current=params.get('report_sort');
-    const reverse=current===sorts[0];
-    params.set('report_sort',sorts[reverse?1:0]);params.delete('report_page');params.delete('report_blocks');
-    target.search=params.toString();
-    const asc=i===0?reverse:!reverse;
-    if(sorts.includes(current))th.setAttribute('aria-sort',asc?'ascending':'descending');
-    const a=link(th.textContent+' '+(sorts.includes(current)?asc?'↑':'↓':'↕'),target.href);
-    th.replaceChildren(a);
+  let results=q('[data-recent-results]',section);
+  let choices,revision=0,timer,controller;
+  function columns(){
+    choices?.remove();
+    const grid=q('table',results);
+    choices=grid&&columnMenu(grid,'history',true);
+    if(choices)quick.append(choices);
   }
+  if(!results)return;
+  columns();
+  if(!window.AbortController||!window.fetch)return;
+  const feedback=node('div','av-report-feedback');
+  feedback.setAttribute('aria-live','polite');
+  results.before(feedback);
+  const fields=['report_url','report_from','report_to','report_sort','report_status','report_page'];
+  function remember(params){
+    const apply=url=>{
+      for(const field of [...fields,'report_blocks']){
+        url.searchParams.delete('keep_'+field);
+        url.searchParams.delete(field);
+        if(params.get(field))url.searchParams.set(field,params.get(field));
+      }
+      return url;
+    };
+    history.replaceState(history.state,'',apply(new URL(location.href)));
+    for(const anchor of all('.locale-switch a[href]')){
+      const target=new URL(anchor.href);
+      if(target.origin===location.origin&&target.pathname===location.pathname)anchor.href=apply(target).href;
+    }
+    const other=q('#service-history-filter');
+    if(!other)return;
+    for(const field of [...fields,'report_blocks']){
+      const name='keep_'+field;
+      const input=other.elements.namedItem(name);
+      if(!params.get(field)){input?.remove();continue;}
+      const item=input||node('input');
+      item.type='hidden';item.name=name;item.value=params.get(field);
+      if(!input)other.append(item);
+    }
+  }
+  function cancel(){
+    ++revision;
+    clearTimeout(timer);timer=null;
+    controller?.abort();
+    results.removeAttribute('aria-busy');
+    feedback.textContent='';
+  }
+  async function load(append=false,focusColumn=-1){
+    cancel();
+    if(!form.checkValidity())return;
+    const url=new URL(form.action);
+    const params=new URLSearchParams(new FormData(form));
+    const existing=q('tbody',results);
+    const page=+results.dataset.reportPage;
+    if(append)params.set('report_page',String(page+existing.rows.length/20));
+    url.search=params;
+    url.searchParams.set('report_fragment','1');
+    url.hash='';
+    const id=revision,task=controller=new AbortController();
+    const timeout=setTimeout(()=>task.abort(),15000);
+    results.setAttribute('aria-busy','true');
+    feedback.textContent=t('Загрузка…','Завантаження…','Loading…');
+    try{
+      const res=await fetch(url,{credentials:'same-origin',cache:'no-store',redirect:'error',signal:task.signal});
+      if(!res.ok)throw Error();
+      const body=new DOMParser().parseFromString(await res.text(),'text/html').body;
+      if(id!==revision)return;
+      const next=q('#recent-reports [data-recent-results]',body);
+      if(!next||q('script,iframe,object,embed',next)||q('[name=project_id]',body)?.value!==form.elements.project_id.value)throw Error();
+      let added;
+      const left=q('.table-scroll',results)?.scrollLeft||0;
+      if(append){
+        const more=q('tbody',next);
+        const ids=new Set([...existing.rows].map(row=>row.dataset.checkId));
+        if(next.dataset.total!==results.dataset.total||!more||next.dataset.reportPage!==params.get('report_page')||
+           [...more.rows].some(row=>ids.has(row.dataset.checkId)))return load();
+        added=more.rows[0];
+        // Retain individual return links for the page each check originally belonged to.
+        more.prepend(...existing.rows);
+        next.dataset.reportPage=String(page);
+        params.set('report_page',String(page));
+      }
+      results.replaceWith(next);
+      results=next;
+      columns();
+      const scroll=q('.table-scroll',results);
+      if(scroll)scroll.scrollLeft=left;
+      if(added){added.tabIndex=-1;added.focus({preventScroll:true});}
+      if(focusColumn>=0)all('[data-report-sort]',results)[focusColumn]?.focus({preventScroll:true});
+      updatePresets();
+      remember(params);
+      drawReportCharts();
+      feedback.textContent='';
+    }catch{
+      if(revision===id)feedback.textContent=t('Не удалось обновить отчёты. Повторите поиск.',
+        'Не вдалося оновити звіти. Повторіть пошук.','Could not refresh reports. Try searching again.');
+    }finally{
+      clearTimeout(timeout);
+      if(revision===id)results.removeAttribute('aria-busy');
+    }
+  }
+  function schedule(event){
+    cancel();
+    if(!event.isComposing)timer=setTimeout(()=>load(),280);
+  }
+  form.addEventListener('input',schedule);
+  form.addEventListener('compositionend',schedule);
+  form.addEventListener('submit',event=>{event.preventDefault();load();});
+  section.addEventListener('click',event=>{
+    const a=event.target.closest('[data-report-more],[data-report-sort]');
+    if(!a||event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    if(a.hasAttribute('data-report-more')){
+      if(!timer&&!results.hasAttribute('aria-busy'))load(true);
+      return;
+    }
+    form.elements.report_sort.value=a.dataset.reportSort;
+    load(false,a.parentElement.cellIndex);
+  });
 }
 if(project&&summary){
   projectKpis();

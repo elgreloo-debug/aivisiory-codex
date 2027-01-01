@@ -1,0 +1,162 @@
+(() => {
+  'use strict';
+  if (!window.fetch || !window.AbortController || !window.DOMParser) return;
+  for (const root of document.querySelectorAll('.aiv-live-grid[data-grid]')) {
+    if (root.dataset.ready) continue;
+    const p = root.dataset.grid;
+    const form = root.querySelector('form.aiv-grid-search');
+    const input = form.querySelector('input[type="search"]');
+    const feedback = root.querySelector('.aiv-grid-feedback');
+    let result = root.querySelector('[data-grid-result]');
+    let request, delay, revision = 0;
+    let activeQuery = input.value.trim();
+    root.dataset.ready = '1';
+
+    // Keep ordinary GET links as a non-JavaScript fallback, including rel="next".
+    function enhanceMore() {
+      // Reflow long rows without hiding any data or creating a second copy of the list.
+      const table=result.querySelector('table');
+      if (table && ['project_', 'archive_', 'urls_'].includes(p)) {
+        table.classList.add('aiv-responsive');
+        table.setAttribute('role','table');
+        const labels=[...table.tHead.rows[0].cells].map(th=>{
+          th.setAttribute('role','columnheader');
+          return th.textContent.replace(/[↑↓↕]$/u,'').trim();
+        });
+        for (const group of [table.tHead,table.tBodies[0]]) group.setAttribute('role','rowgroup');
+        table.tHead.rows[0].setAttribute('role','row');
+        for (const row of table.querySelectorAll('tbody tr:not([role])')) {
+          row.setAttribute('role','row');
+          for (const cell of row.cells) {
+            cell.setAttribute('role','cell');
+            cell.dataset.caption=labels[cell.cellIndex];
+          }
+        }
+      }
+      const link = result.querySelector('a[data-grid-more]');
+      if (!link) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = link.className;
+      button.dataset.gridMore = link.href;
+      button.append(...link.childNodes);
+      link.replaceWith(button);
+    }
+    enhanceMore();
+    function cancel() {
+      ++revision;
+      clearTimeout(delay);
+      request?.abort();
+      root.removeAttribute('aria-busy');
+      feedback.textContent = '';
+      feedback.classList.remove('aiv-grid-announcement');
+      const more = result.querySelector('[data-grid-more]');
+      if (more) more.disabled = false;
+    }
+    function query() {
+      const url = new URL(location.pathname, location.origin);
+      url.search = new URLSearchParams(new FormData(form)).toString();
+      return url;
+    }
+    async function refresh(url, append = false, focusKey = '') {
+      if (url.origin !== location.origin || url.pathname !== location.pathname) return;
+      if (append && activeQuery !== input.value.trim()) return refresh(query());
+      cancel();
+      const id = revision;
+      const controller = request = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      const button = result.querySelector('[data-grid-more]');
+      if (button) button.disabled = true;
+      root.setAttribute('aria-busy', 'true');
+      feedback.textContent = root.dataset.busy;
+      url.searchParams.set(p + 'fragment', '1');
+      url.searchParams.set(p + 'q', input.value.trim());
+      url.hash = '';
+      try {
+        const response = await fetch(url, {
+          credentials: 'same-origin', mode: 'same-origin', redirect: 'error', cache: 'no-store',
+          headers: {Accept:'text/html'}, signal:controller.signal
+        });
+        if (revision !== id) return;
+        if (response.status === 401 || response.status === 403) result.replaceChildren();
+        if (!response.ok || !/^text\/html\b/i.test(response.headers.get('content-type') || '')) throw Error();
+        const body = new DOMParser().parseFromString(await response.text(), 'text/html').body;
+        if (revision !== id) return;
+        const next = body.firstElementChild;
+        if (body.childElementCount !== 1 || next?.dataset.gridResult !== p ||
+            !next.querySelector('[data-grid-count]') || next.querySelector('script,iframe,object,embed,base')) throw Error();
+        const oldScroll = result.querySelector('.table-scroll')?.scrollLeft || 0;
+        let firstAdded;
+        if (append) {
+          const currentRows = result.querySelector('tbody');
+          const moreRows = next.querySelector('tbody');
+          // Never splice pages from a changed list or a reset cursor into an older snapshot.
+          if (!currentRows || !moreRows || next.dataset.total !== result.dataset.total ||
+              +next.dataset.offset !== +result.dataset.offset + currentRows.rows.length ||
+              next.dataset.sort !== result.dataset.sort || next.dataset.dir !== result.dataset.dir) {
+            return refresh(query());
+          }
+          const seen = new Set([...currentRows.rows].map(r => r.dataset.rowId).filter(Boolean));
+          if ([...moreRows.rows].some(r => seen.has(r.dataset.rowId))) return refresh(query());
+          firstAdded = moreRows.rows[0];
+          currentRows.append(...moreRows.children);
+          next.querySelector('[data-grid-start]').textContent = result.querySelector('[data-grid-start]').textContent;
+          const prev = result.querySelector('[data-grid-prev]');
+          if (prev) next.querySelector('[data-grid-prev]')?.replaceWith(prev);
+          else next.querySelector('[data-grid-prev]')?.remove();
+          // Reuse the original table so interactive controls and keyboard state survive.
+          next.querySelector('.table-scroll').replaceWith(result.querySelector('.table-scroll'));
+          next.dataset.offset = result.dataset.offset;
+        }
+        result.replaceWith(next);
+        result = next;
+        enhanceMore();
+        form.elements.namedItem(p + 'sort').value = result.dataset.sort;
+        form.elements.namedItem(p + 'dir').value = result.dataset.dir;
+        const scroll = result.querySelector('.table-scroll');
+        if (scroll) scroll.scrollLeft = oldScroll;
+        if (focusKey) {
+          const focus = [...result.querySelectorAll('[data-grid-sort]')].find(a => a.dataset.gridSort === focusKey);
+          focus?.focus({preventScroll:true});
+        } else if (firstAdded) {
+          firstAdded.tabIndex = -1;
+          firstAdded.focus({preventScroll:true});
+        }
+        feedback.textContent = result.querySelector('[data-grid-count]').textContent;
+        feedback.classList.add('aiv-grid-announcement');
+        activeQuery = input.value.trim();
+        root.dispatchEvent(new CustomEvent('aiv-grid-updated', {bubbles:true, detail:{append, prefix:p, result}}));
+      } catch {
+        if (revision === id) {
+          feedback.classList.remove('aiv-grid-announcement');
+          feedback.textContent = root.dataset.failed;
+        }
+      } finally {
+        clearTimeout(timeout);
+        if (revision === id) {
+          root.removeAttribute('aria-busy');
+          if (button) button.disabled = false;
+        }
+      }
+    }
+    function schedule(event) {
+      cancel();
+      const more = result.querySelector('[data-grid-more]');
+      if (more) more.disabled = true;
+      if (!event.isComposing) delay = setTimeout(() => refresh(query()), 280);
+    }
+    input.addEventListener('input', schedule);
+    input.addEventListener('compositionend', schedule);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      refresh(query());
+    });
+    root.addEventListener('click', event => {
+      const action = event.target.closest('[data-grid-sort],[data-grid-more],[data-grid-prev]');
+      if (!action || !result.contains(action)) return;
+      if (action.tagName === 'A' && (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)) return;
+      event.preventDefault();
+      refresh(new URL(action.href || action.dataset.gridMore), action.hasAttribute('data-grid-more'), action.dataset.gridSort);
+    });
+  }
+})();

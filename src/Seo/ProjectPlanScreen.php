@@ -16,6 +16,7 @@ $project=filter_var($_GET['project_id']??0,FILTER_VALIDATE_INT,['options'=>['min
 $filter=$_GET['filter']??'open';
 $search=$_GET['search']??'';
 $sort=$_GET['sort']??'priority';
+$fragment=($_GET['plan_fragment']??'')==='1';
 $blocks=filter_var($_GET['blocks']??1,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>5]]);
 $page=filter_var($_GET['page']??1,FILTER_VALIDATE_INT);
 $tr=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk'=>$uk,default=>$en};
@@ -33,25 +34,32 @@ $tabs=['open'=>$tr('Открытые','Відкриті','Open'),'late'=>$tr('П
 $priorities=['critical'=>$tr('Критический','Критичний','Critical'),'high'=>$tr('Высокий','Високий','High'),
  'medium'=>$tr('Средний','Середній','Medium'),'low'=>$tr('Низкий','Низький','Low')];
 if (!$blocks||!$project||!is_string($filter)||!isset($tabs[$filter])||!is_string($search)||strlen($search)>512||
+    !mb_check_encoding($search,'UTF-8')||preg_match('/\p{Cc}/u',$search)||
+    (isset($_GET['plan_fragment'])&&(!$fragment||$blocks!==1))||
     !in_array($sort,['date','priority'],true)||!$page||$page<1) { http_response_code(422); exit; }
 try {
  $identity=Security::requireIdentity($_SESSION);
- $data=(new ProjectPlan($db,$identity['tenant_id'],$project,$identity['user_id']))->read($filter,trim($search),$sort,$page,$blocks);
- $recent=ServiceStore::page($db,$identity['tenant_id'],$identity['user_id'],$project);
+ if($fragment)session_write_close();
+ $plan=new ProjectPlan($db,$identity['tenant_id'],$project,$identity['user_id']);
+ $data=$fragment?$plan->listPage($filter,trim($search),$sort,$page):$plan->read($filter,trim($search),$sort,$page,$blocks);
+ if(!$fragment)$recent=ServiceStore::page($db,$identity['tenant_id'],$identity['user_id'],$project);
  $from=filter_var($_GET['from_report']??0,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
  $source=$from?ServiceStore::get($db,$identity['tenant_id'],$identity['user_id'],$project,$from):null;
- $step=$source&&ServiceJourney::group($source['service_id'])?ServiceJourney::guide($source['result'],$lang):null;
+ $step=!$fragment&&$source&&ServiceJourney::group($source['service_id'])?ServiceJourney::guide($source['result'],$lang):null;
 } catch (Throwable $err) {
  $code=$err->getMessage()==='LOCAL_REPORT_NOT_FOUND'?404:Security::errorCode($err);
  http_response_code($code===500?503:$code);
  echo $tr('План недоступен. Проверьте доступ к проекту.','План недоступний. Перевірте доступ до проєкту.','Plan unavailable. Check project access.');
  exit;
 }
-$count=$data['counts'];
 $route='/aivisiory/seo-action-workspace';
 $base=['lang'=>$lang,'project_id'=>$project];
-$link=static fn(array $params)=>$route.'?'.http_build_query($base+$params+['plan'=>'1','filter'=>$filter,'sort'=>$sort,'search'=>$search]);
+$planBase=$base+['plan'=>1]+($from?['from_report'=>$from]:[]);
+$link=static fn(array $params)=>$route.'?'.http_build_query($planBase+$params+['filter'=>$filter,'sort'=>$sort,'search'=>$search]);
 $save=$tr('Сохранить','Зберегти','Save');
+header('Content-Type: text/html; charset=utf-8');
+if(!$fragment):
+$count=$data['counts'];
 ?>
 <!doctype html>
 <html lang="<?=$lang?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -86,14 +94,13 @@ $guide=[
 ];
 $focus=in_array($filter,['pending','retry','fixed'],true)&&$data['total']?$filter:$next;
 ?>
-<section class="plan-guide">
+<section class="plan-guide" data-next="<?=$next?>" data-guide="<?=$e(json_encode($guide,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR))?>">
 <strong><?=$tr('Следующий шаг','Наступний крок','Next step')?></strong>
 <p><?=$guide[$focus]?></p>
-<?php if($focus==='audit'):?>
-<a href="<?=$e($audit)?>"><?=$tr('Открыть аудит','Відкрити аудит','Open audit')?> →</a>
-<?php elseif($filter!==$focus||$search!==''):?>
-<a href="<?=$e($link(['filter'=>$focus,'search'=>'']))?>"><?=$tabs[$focus]?> · <?=$count[$focus]?> →</a>
-<?php endif?>
+<a data-audit href="<?=$e($audit)?>" <?=$focus!=='audit'?'hidden':''?>><?=$tr('Открыть аудит','Відкрити аудит','Open audit')?> →</a>
+<?php foreach(array_unique([$next,'pending','retry','fixed']) as $key):if($key==='audit')continue;?>
+<a data-focus="<?=$key?>" href="<?=$e($link(['filter'=>$key,'search'=>'']))?>" <?=$focus===$key&&($filter!==$focus||$search!=='')?'':'hidden'?>><?=$tabs[$key]?> · <?=$count[$key]?> →</a>
+<?php endforeach?>
 </section>
 <?php if($recent['items']):
  $catalog=ServiceCatalog::all();
@@ -125,8 +132,8 @@ $focus=in_array($filter,['pending','retry','fixed'],true)&&$data['total']?$filte
 <?php endif?>
 <details id="plan-filters"<?=$search!==''||$sort!=='priority'?' open':''?>><summary><?=$tr('Поиск и сортировка','Пошук і сортування','Search and sort')?></summary>
 <form class="filters" method="get" action="<?=$route?>">
-<?php foreach($base+['plan'=>1] as $k=>$v):?><input type="hidden" name="<?=$k?>" value="<?=$v?>"><?php endforeach?>
-<label>URL<input type="search" name="search" value="<?=$e($search)?>" placeholder="/catalog/"></label>
+<?php foreach($planBase as $k=>$v):?><input type="hidden" name="<?=$k?>" value="<?=$v?>"><?php endforeach?>
+<label>URL<input type="search" name="search" maxlength="512" value="<?=$e($search)?>" placeholder="/catalog/" aria-controls="plan-results"></label>
 <label><?=$tr('Показать','Показати','Show')?><select name="filter"><?php foreach($tabs as $k=>$v):?>
 <option value="<?=$k?>" <?=$filter===$k?'selected':''?>><?=$v?></option><?php endforeach?></select></label>
 <label><?=$tr('Сортировка','Сортування','Order by')?><select name="sort">
@@ -136,18 +143,21 @@ $focus=in_array($filter,['pending','retry','fixed'],true)&&$data['total']?$filte
 <p role="status" id="feedback" data-ok="<?=$tr('Изменения сохранены','Зміни збережено','Changes saved')?>"
  data-conflict="<?=$tr('Данные изменились. Обновите план.','Дані змінилися. Оновіть план.','Data changed. Refresh the plan.')?>"
  data-error="<?=$tr('Сохранить не удалось. Проверьте дату и доступ.','Не вдалося зберегти. Перевірте дату й доступ.','Could not save. Check the date and your access.')?>"></p>
+<p id="plan-status" role="status" aria-atomic="true"></p>
+<?php endif?>
+<div id="plan-results" data-project="<?=$project?>" data-lang="<?=$lang?>" data-filter="<?=$filter?>" data-search="<?=$e($search)?>" data-sort="<?=$sort?>" data-page="<?=$data['page']?>" data-total="<?=$data['total']?>" data-size="<?=ProjectPlan::SIZE?>">
 <h2><?=$tabs[$filter]?> · <?=$data['total']?></h2>
-<?php if(!$data['items']&&($search!==''||$filter!=='open'||$count['open'])):?>
+<?php if(!$data['items']&&($search!==''||$filter!=='open')):?>
 <p><?=$tr('Нет записей для этого отбора.','Немає записів для цього відбору.','No matching records.')?>
 <a href="<?=$e($link(['filter'=>'all','search'=>'']))?>"><?=$tabs['all']?></a></p>
 <?php endif?>
-<?php foreach($data['items'] as $item):
+<?php foreach($data['items'] as $index=>$item):
  $id=$item['id'];
  $href=$route.'?'.http_build_query($base+['url_id'=>$item['uid'],'check_id'=>$item['check']]);
  $recheck=$href.'&finding='.rawurlencode($id).'#recheck-run';
  $href.=$filter==='fixed'?'&auto_verify=1&finding='.rawurlencode($id).'#verification':'#action-'.rawurlencode($id);
 ?>
-<article id="task-<?=$item['uid']?>-<?=$e($id)?>">
+<article id="task-<?=$item['uid']?>-<?=$e($id)?>" data-page="<?=$data['page']+intdiv($index,ProjectPlan::SIZE)?>">
 <div><a href="<?=$e($href)?>"><?=$e($item['url'])?> →</a> <?=CheckScore::badge($item,$lang)?>
 <?php if($filter==='fixed'):?>
 <h3>✓ <span data-check-name="<?=$e($id)?>"><?=$e($id)?></span> · <?=$tabs['fixed']?></h3>
@@ -196,9 +206,11 @@ $focus=in_array($filter,['pending','retry','fixed'],true)&&$data['total']?$filte
 <?php endforeach?>
 <footer><?php foreach([-1,$blocks] as $offset):
  $n=$data['page']+$offset;
- if($n>0&&$n<=$data['pages']):?><a href="<?=$e($link(['page'=>$n]))?>"><?=$offset<0?'← '.$tr('Назад','Назад','Previous'):$tr('Далее','Далі','Next').' →'?></a><?php endif;endforeach?>
+ if($n>0&&$n<=$data['pages']):?><a rel="<?=$offset<0?'prev':'next'?>" href="<?=$e($link(['page'=>$n]))?>"><?=$offset<0?'← '.$tr('Назад','Назад','Previous'):$tr('Далее','Далі','Next').' →'?></a><?php endif;endforeach?>
 <?php if($blocks<5&&$data['page']+$blocks<=$data['pages']):?>
-<a class="grid-more" href="<?=$e($link(['page'=>$data['page'],'blocks'=>$blocks+1]))?>"><?=$tr('Показать ещё','Показати ще','Show more')?></a>
+<a class="grid-more" href="<?=$e($link(['page'=>$data['page'],'blocks'=>$blocks+1]))?>"><span aria-hidden="true">↓</span> <?=$tr('Показать ещё','Показати ще','Show more')?></a>
 <?php endif?>
-<?=$data['page']?> / <?=$data['pages']?></footer>
+<?=min($data['pages'],$data['page']+$blocks-1)?> / <?=$data['pages']?></footer>
+</div>
+<?php if($fragment)return;?>
 </main></body></html>

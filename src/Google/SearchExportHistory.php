@@ -6,10 +6,23 @@ use AIVisiory\Security\Security;
 use AIVisiory\ServiceWorkbench\Store;
 
 require_once __DIR__.'/../ServiceWorkbench/Store.php';
+require_once __DIR__.'/SearchExportScope.php';
 
 /** Save only the project analyses an authenticated user requested, never the archive or GA4 titles. */
 final class SearchExportHistory
 {
+    /** Bind both projections to a URL only after validating the page filter and the stored address. */
+    private static function pageInputs(array $search,string $url): \Generator
+    {
+        $period=['start'=>$search['start'],'end'=>$search['end'],'factor_context'=>[]];
+        foreach (['date'=>'gsc','query'=>'gsc_queries'] as $field=>$service) {
+            $rows=[];
+            foreach ($search[$field==='date'?'days':'queries'] as $label=>$row)
+                $rows[]=['url'=>$url,$field=>(string)$label]+$row;
+            yield [$service,$period+['gsc_export'=>$field,'rows'=>$rows]];
+        }
+    }
+
     private static function inputs(array $search): \Generator
     {
         $metrics=[];
@@ -56,11 +69,28 @@ final class SearchExportHistory
             $query=$db->prepare('SELECT hostname FROM projects WHERE tenant_id=? AND id=? FOR UPDATE');
             $query->execute([$tenant,$project]);
             if ($query->fetchColumn()!==$host) throw new \RuntimeException('FORBIDDEN');
-            foreach (($search===null?[]:self::inputs($search)) as $index=>[$service,$data]) {
+            $scope=$search['scope']['kind']??'unspecified';
+            $urlId=null;
+            $inputs=[];
+            if ($conversion!==null && !in_array($conversion['search']['scope']['kind']??'unspecified',['project','unspecified'],true))
+                throw new \InvalidArgumentException(SearchExportScope::MIXED);
+            if ($search!==null && $scope==='page') {
+                $url=$search['scope']['url'];
+                $registered=$db->prepare('SELECT id FROM project_urls WHERE tenant_id=? AND project_id=? AND url_hash=? AND BINARY url=? FOR UPDATE');
+                $registered->execute([$tenant,$project,hash('sha256',$url,true),$url]);
+                $urlId=(int)$registered->fetchColumn();
+                if (!$urlId) throw new \InvalidArgumentException(SearchExportScope::UNREGISTERED);
+                $identity=hash('sha256','page/'.$urlId.'/'.$identity);
+                $inputs=self::pageInputs($search,$url);
+            } elseif ($search!==null) {
+                if (!in_array($scope,['project','unspecified'],true)) throw new \InvalidArgumentException(SearchExportScope::FILTERED);
+                $inputs=self::inputs($search);
+            }
+            foreach ($inputs as $index=>[$service,$data]) {
                 $suffix=isset($data['projections'])?'/'.hash('sha256',json_encode($data['projections'],JSON_THROW_ON_ERROR)):'';
                 $key=substr(hash('sha256',"gsc-export/$identity/$index/$service".$suffix),0,32);
                 $data['_input_origin']='USER_IMPORTED';
-                $result=Store::saveWithinTransaction($db,$tenant,$user,$project,$service,$data,$key,$lang);
+                $result=Store::saveWithinTransaction($db,$tenant,$user,$project,$service,$data,$key,$lang,urlId:$urlId);
                 $saved[]=['service'=>$service,'id'=>$result['report_id'],'replayed'=>$result['replayed']];
             }
             if ($ga!==null) {

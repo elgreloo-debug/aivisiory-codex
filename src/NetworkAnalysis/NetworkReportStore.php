@@ -55,8 +55,19 @@ final class NetworkReportStore {
   unset($row['report_json']);$row['result']=$result;return $row;
  }
  public static function page(\PDO $db,int $tenant,int $user,int $project,int $page=1,string $search='',string $state='all',string $sort='newest'):array {
-  LocalReportStore::project($db,$tenant,$user,$project);if($page<1||$page>100000||strlen($search)>200||!in_array($state,['all','issues','clear'],true)||!in_array($sort,['newest','oldest','most_issues','fewest_issues'],true))throw new \InvalidArgumentException('INVALID_PAGE');
-  $from=" FROM network_analysis_runs n JOIN project_urls pu ON pu.id=n.url_id AND pu.tenant_id=n.tenant_id AND pu.project_id=n.project_id WHERE n.tenant_id=? AND n.project_id=? AND n.user_id=? AND n.state='COMPLETE'";$params=[$tenant,$project,$user];if($search!==''){$from.=" AND pu.url LIKE ? ESCAPE '!'";$params[]='%'.str_replace(['!','%','_'],['!!','!%','!_'],$search).'%';}if($state!=='all')$from.=$state==='issues'?' AND n.issues>0':' AND n.issues=0';$order=match($sort){'oldest'=>'n.id ASC','most_issues'=>'n.issues DESC,n.id DESC','fewest_issues'=>'n.issues ASC,n.id DESC',default=>'n.id DESC'};$q=$db->prepare('SELECT COUNT(*)'.$from);$q->execute($params);$total=(int)$q->fetchColumn();$pages=max(1,(int)ceil($total/20));$page=min($page,$pages);
+  LocalReportStore::project($db,$tenant,$user,$project);
+  if($page<1||$page>100000||!mb_check_encoding($search,'UTF-8')||mb_strlen($search,'UTF-8')>200||
+    preg_match('/[[:cntrl:]]/u',$search)||!in_array($state,['all','issues','clear'],true))
+    throw new \InvalidArgumentException('INVALID_PAGE');
+  $order=match($sort){
+   'newest'=>'n.created_at DESC,n.id DESC','oldest'=>'n.created_at ASC,n.id ASC',
+   'url'=>'pu.url ASC,n.id DESC','url_desc'=>'pu.url DESC,n.id DESC',
+   'most_issues'=>'n.issues DESC,n.id DESC','fewest_issues'=>'n.issues ASC,n.id DESC',
+   'source'=>'n.source ASC,n.id DESC','source_desc'=>'n.source DESC,n.id DESC',
+   default=>throw new \InvalidArgumentException('INVALID_PAGE')
+  };
+  $from=" FROM network_analysis_runs n JOIN project_urls pu ON pu.id=n.url_id AND pu.tenant_id=n.tenant_id AND pu.project_id=n.project_id WHERE n.tenant_id=? AND n.project_id=? AND n.user_id=? AND n.state='COMPLETE'";$params=[$tenant,$project,$user];if($search!==''){$from.=" AND pu.url LIKE ? ESCAPE '!'";$params[]='%'.str_replace(['!','%','_'],['!!','!%','!_'],$search).'%';}if($state!=='all')$from.=$state==='issues'?' AND n.issues>0':' AND n.issues=0';
+  $q=$db->prepare('SELECT COUNT(*)'.$from);$q->execute($params);$total=(int)$q->fetchColumn();$pages=max(1,(int)ceil($total/20));$page=min($page,$pages);
   $q=$db->prepare('SELECT n.id,pu.url,n.created_at,n.issues,n.source'.$from.' ORDER BY '.$order.' LIMIT 20 OFFSET '.(($page-1)*20));$q->execute($params);return ['items'=>$q->fetchAll(\PDO::FETCH_ASSOC),'total'=>$total,'page'=>$page,'pages'=>$pages,'per_page'=>20];
  }
 }

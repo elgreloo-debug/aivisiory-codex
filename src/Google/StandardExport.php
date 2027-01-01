@@ -6,6 +6,7 @@ use AIVisiory\Services\LocalDataProcessors as Processor;
 use AIVisiory\ServiceWorkbench\Input;
 require_once __DIR__.'/../Services/LocalDataProcessors.php';
 require_once __DIR__.'/LandingFactors.php';
+require_once __DIR__.'/SearchExportScope.php';
 
 /** Read independent Google report dimensions. Never infer a URL from a title or query. */
 final class StandardExport
@@ -161,7 +162,7 @@ final class StandardExport
         self::check(filesize($path)<=2097152 && class_exists(\ZipArchive::class));
         $zip=new \ZipArchive();
         self::check($zip->open($path,\ZipArchive::RDONLY)===true);
-        $tables=[];
+        $tables=[];$filters=null;
         $remaining=8388608;
         try {
             self::check($zip->numFiles<=20);
@@ -175,12 +176,19 @@ final class StandardExport
                 self::check(is_string($text) && strlen($text)===$info['size'] && crc32($text)===$info['crc']);
                 $rows=self::rows($text);
                 $header=$rows->current();
+                $isFilter=in_array($header[0]??'',['Filter','Фильтр','Фільтр'],true);
+                if ($isFilter || in_array(mb_strtolower(basename($name)),['filters.csv','фильтры.csv','фільтри.csv'],true)) {
+                    self::check($isFilter && count($header)===2 && in_array($header[1],['Value','Значение','Значення'],true) && $filters===null);
+                    $filters=SearchExportScope::filters($rows);
+                    continue;
+                }
                 $type=match($header[0]??''){
                     'Дата','Date'=>'days',
                     'Популярные запросы','Найпопулярніші запити','Top queries'=>'queries',
                     'Популярные страницы','Найпопулярніші сторінки','Top pages'=>'pages',
                     'Страна','Країна','Country'=>'countries',
                     'Устройство','Пристрій','Device'=>'devices',
+                    'Вид в поиске','Вигляд у пошуку','Вигляд у результатах пошуку','Search appearance'=>'appearance',
                     default=>null
                 };
                 if (!$type) continue;
@@ -220,6 +228,7 @@ final class StandardExport
                     }
                     $table[$label]=compact('clicks','impressions','position');
                 }
+                if ($type==='appearance' && !$table) continue;
                 self::check((bool)$table);
                 $tables[$type]=$table;
             }
@@ -243,6 +252,9 @@ final class StandardExport
         $position/=$impressions;
         foreach ($queries as $query=>$row) $metrics[]=['query'=>(string)$query]+$row;
         $result=compact('start','end','clicks','impressions','position','days','pages','queries');
+        $result['scope']=SearchExportScope::classify($filters,$pages,$clicks,$impressions,$position);
+        $result['calendar_weeks']=SearchExportScope::weeks($days);
+        if (isset($tables['appearance'])) $result['appearance']=$tables['appearance'];
         // Labels are preview-only. A page, country or device table is never joined to dates or queries.
         foreach (['page'=>'pages','device'=>'devices','country'=>'countries'] as $dimension=>$key) {
             if (!isset($tables[$key])) continue;

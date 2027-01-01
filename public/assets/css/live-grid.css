@@ -1,0 +1,61 @@
+.aiv-live-grid{min-width:0;max-width:100%;scroll-margin-top:6rem;margin:1rem 0}
+body main .aiv-live-grid .aiv-grid-search{display:flex;flex-flow:row nowrap;align-items:center;gap:.5rem;max-width:34rem;margin:.5rem 0 .75rem;padding:0;border:none;background:transparent}
+body main .aiv-live-grid .aiv-grid-search input{flex:1 1 auto;min-width:0;width:100%;min-height:42px;border:1px solid #c9cee6;border-radius:.6rem;padding:.65rem .8rem;font:inherit;font-size:max(1em,16px);background:#fff;color:#20213d}
+body main .aiv-live-grid .aiv-grid-search button,body main .aiv-live-grid .grid-more{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;width:auto;min-height:42px;white-space:nowrap;padding:.55rem 1rem;border:1px solid #cfcaff;border-radius:.6rem;background:#f5f3ff;color:#4931b9;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+body main .aiv-live-grid .grid-more{background:#5b48d6;border-color:#5b48d6;color:white}
+body main .aiv-live-grid .grid-more:disabled{opacity:.7;cursor:progress}
+body main .aiv-live-grid .aiv-grid-search button:hover,body main .aiv-live-grid .grid-more:not(:disabled):hover{background:#4935be;color:#fff}
+.aiv-live-grid :is(button,a,input):focus-visible{outline:3px solid #7163e9;outline-offset:2px}
+.aiv-live-grid .table-scroll{max-width:100%;overflow:auto}
+.aiv-live-grid table{width:100%;font-variant-numeric:tabular-nums}
+.aiv-live-grid th>a[data-grid-sort]{display:inline-flex;align-items:center;gap:.35rem;min-height:36px;color:#343758;text-decoration:none;font-weight:600}
+.aiv-live-grid th[aria-sort]>a[data-grid-sort],.aiv-live-grid th>a[data-grid-sort]:hover{color:#5134c7}
+.aiv-live-grid th>a[data-grid-sort] span{color:#6955d4}
+.aiv-live-grid .aiv-grid-pager{display:flex;align-items:center;justify-content:flex-end;gap:.8rem;flex-wrap:wrap;margin-top:.85rem}
+.aiv-live-grid [data-grid-count]{margin-right:auto;color:#565d7d;font-variant-numeric:tabular-nums}
+.aiv-live-grid .aiv-grid-feedback:not(:empty){color:#aa2d38;margin:.4rem 0}
+.aiv-live-grid[aria-busy] .aiv-grid-feedback,.aiv-live-grid .aiv-grid-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.aiv-live-grid[aria-busy] .aiv-grid-search button:before,.aiv-live-grid[aria-busy] .grid-more span{content:"";box-sizing:border-box;display:inline-block;width:1rem;height:1rem;font-size:0;border:.15rem solid currentColor;border-right-color:transparent;border-radius:50%;animation:aiv-grid-spin .7s linear infinite}
+@keyframes aiv-grid-spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.aiv-live-grid[aria-busy] .aiv-grid-search button:before,.aiv-live-grid[aria-busy] .grid-more span{animation:none}}
+
+body main .aiv-live-grid .table-scroll{border:1px solid #e1e4f4;background:white;border-radius:12px}
+body main .aiv-live-grid table{border-collapse:collapse;margin:0;text-align:start;font-size:.9rem;line-height:1.5}
+body main .aiv-live-grid caption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+body main .aiv-live-grid :is(th,td){border:none;border-bottom:1px solid #e8eaf6;vertical-align:middle;padding:.68rem .82rem;text-align:start}
+body main .aiv-live-grid tbody tr:last-child>td{border-bottom:none}
+body main .aiv-live-grid thead th{padding-block:.28rem;white-space:nowrap}
+body main .aiv-live-grid td a{font-weight:550;color:#4c37c4;text-underline-offset:.15em}
+body main .aiv-live-grid td a:hover{text-decoration:underline}
+body main .aiv-live-grid:is([data-grid=archive_],[data-grid=project_]) td:first-child,body main .aiv-live-grid[data-grid=urls_] td.url{min-width:12rem;max-width:31rem;overflow-wrap:anywhere;word-break:normal}
+body main .aiv-live-grid[data-grid=archive_] td:last-child{min-width:9rem}
+body main .aiv-live-grid :is(th,td) small{font-size:.8rem}
+@media(max-width:640px){
+ body main .aiv-live-grid :is(th,td){padding-inline:.6rem}
+ body main .aiv-live-grid .aiv-grid-pager{gap:.5rem}
+ body main .aiv-live-grid [data-grid-count]{font-size:.84rem}
+}
+
+/* Compact project and page rows on touch screens. The header still sorts the whole query. */
+@media(max-width:720px){
+ body main .aiv-live-grid table.aiv-responsive,
+ body main .aiv-live-grid table.aiv-responsive :is(thead,tbody){display:block;min-width:0;width:100%}
+ body main .aiv-live-grid .aiv-responsive thead tr{display:flex;flex-wrap:wrap;gap:.22rem;padding:.5rem;background:#f4f5fe}
+ body main .aiv-live-grid .aiv-responsive thead th{display:block;background:none;padding:0;border:0}
+ body main .aiv-live-grid .aiv-responsive thead th:not(:has(a)){position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ body main .aiv-live-grid .aiv-responsive th a[data-grid-sort]{padding:.2rem .44rem;min-height:38px;font-size:.8rem;gap:.24rem}
+ body main .aiv-live-grid .aiv-responsive th[aria-sort] a[data-grid-sort]{border-radius:.45rem;color:#4531b2;background:#e4e0ff}
+ body main .aiv-live-grid .aiv-responsive tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.7rem .45rem;padding:.95rem .8rem;border-top:1px solid #e0e4f3}
+ body main .aiv-live-grid .aiv-responsive tbody tr>td{display:block;max-width:none;min-width:0!important;text-align:start;border:0;padding:0;font-size:.9rem;overflow-wrap:anywhere;white-space:normal}
+ body main .aiv-live-grid .aiv-responsive td:first-child,body main .aiv-live-grid .aiv-responsive td:last-child{grid-column:1/-1}
+ body main .aiv-live-grid .aiv-responsive td:first-child{font-weight:650}
+ body main .aiv-live-grid .aiv-responsive td:not(:first-child,:last-child):before{content:attr(data-caption);display:block;font-weight:500;font-size:.76rem;color:#565d7d;margin-bottom:.15rem}
+ body main .aiv-live-grid[data-grid=urls_] .aiv-responsive td:first-child{grid-area:1/1/2/3;justify-self:end}
+ body main .aiv-live-grid[data-grid=urls_] .aiv-responsive td.url{grid-area:1/1/2/3;margin-right:2.25rem;font-weight:600}
+ body main .aiv-live-grid[data-grid=urls_] .aiv-responsive td.url:before{display:none}
+ body main .aiv-live-grid .aiv-responsive .url-actions{gap:.45rem;min-width:0}
+ body main .aiv-live-grid .aiv-responsive .url-actions button{padding:.53rem .5rem;font-size:.82rem;min-height:44px;flex:1 0 auto}
+ body main .aiv-live-grid .aiv-responsive td:last-child a{display:inline-flex;min-height:40px;align-items:center}
+ body main .aiv-live-grid[data-grid=archive_] .aiv-responsive td:last-child{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;font-size:0}
+ body main .aiv-live-grid[data-grid=archive_] .aiv-responsive td:last-child a{font-size:.85rem}
+}

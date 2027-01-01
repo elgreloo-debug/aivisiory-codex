@@ -48,7 +48,7 @@ final class LocalReportStore {
   }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
  }
  private static function scope(int $tenant,int $user,int $project,string $kind,string $search,string $state):array {
-  if(min($tenant,$user,$project)<1||!in_array($kind,['urls','reports'],true)||strlen($search)>200||!in_array($state,['all','issues','clear'],true))throw new \InvalidArgumentException('INVALID_FILTER');
+  if(min($tenant,$user,$project)<1||!in_array($kind,['urls','reports'],true)||!mb_check_encoding($search,'UTF-8')||mb_strlen($search,'UTF-8')>200||preg_match('/[[:cntrl:]]/u',$search)||!in_array($state,['all','issues','clear'],true))throw new \InvalidArgumentException('INVALID_FILTER');
   $alias=$kind==='urls'?'pu':'r';
   $from=$kind==='urls'?'FROM project_urls pu':'FROM local_page_reports r JOIN project_urls pu ON pu.id=r.url_id AND pu.tenant_id=r.tenant_id AND pu.project_id=r.project_id';
   $from.=' JOIN project_memberships pm ON pm.tenant_id='.$alias.'.tenant_id AND pm.project_id='.$alias.'.project_id AND pm.user_id=? AND pm.revoked_at IS NULL JOIN tenant_memberships tm ON tm.tenant_id='.$alias.'.tenant_id AND tm.user_id=? AND tm.revoked_at IS NULL WHERE '.$alias.'.tenant_id=? AND '.$alias.'.project_id=?';$params=[$user,$user,$tenant,$project];
@@ -60,9 +60,14 @@ final class LocalReportStore {
  public static function page(\PDO $db,int $tenant,int $user,int $project,string $kind,int $page=1,string $search='',string $state='all',string $sort='newest'):array {
   self::project($db,$tenant,$user,$project);
   [$from,$params]=self::scope($tenant,$user,$project,$kind,$search,$state);
-  if(!in_array($sort,['newest','oldest','most_issues','fewest_issues'],true)||$page<1||$page>100000)throw new \InvalidArgumentException('INVALID_PAGE');
+  if($page<1||$page>100000)throw new \InvalidArgumentException('INVALID_PAGE');
+  $alias=$kind==='urls'?'pu':'r';
+  $orders=['newest'=>$alias.'.created_at DESC,'.$alias.'.id DESC','oldest'=>$alias.'.created_at ASC,'.$alias.'.id ASC',
+   'url'=>'pu.url ASC,'.$alias.'.id DESC','url_desc'=>'pu.url DESC,'.$alias.'.id DESC']+
+   ($kind==='urls'?['checked'=>'has_check DESC,pu.id DESC','unchecked'=>'has_check ASC,pu.id DESC']:
+     ['most_issues'=>'r.issues DESC,r.id DESC','fewest_issues'=>'r.issues ASC,r.id DESC']);
+  $order=$orders[$sort]??throw new \InvalidArgumentException('INVALID_PAGE');
   $q=$db->prepare('SELECT COUNT(*) '.$from);$q->execute($params);$total=(int)$q->fetchColumn();$pages=max(1,(int)ceil($total/20));$page=min($page,$pages);
-  $alias=$kind==='urls'?'pu':'r';$order=match($sort){'oldest'=>$alias.'.id ASC','most_issues'=>$kind==='reports'?'r.issues DESC,r.id DESC':'pu.id DESC','fewest_issues'=>$kind==='reports'?'r.issues ASC,r.id DESC':'pu.id DESC',default=>$alias.'.id DESC'};
   $select=$kind==='urls'?'pu.id,pu.url,pu.created_at,EXISTS(SELECT 1 FROM seo_page_checks sc WHERE sc.tenant_id=pu.tenant_id AND sc.project_id=pu.project_id AND sc.url_id=pu.id) AS has_check':'r.id,r.url_id,pu.url,r.created_at,r.issues,r.source,r.analyzer_version';
   $q=$db->prepare('SELECT '.$select.' '.$from.' ORDER BY '.$order.' LIMIT 20 OFFSET '.(($page-1)*20));$q->execute($params);
   return ['items'=>$q->fetchAll(\PDO::FETCH_ASSOC),'total'=>$total,'page'=>$page,'pages'=>$pages,'per_page'=>20];

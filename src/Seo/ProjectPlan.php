@@ -24,8 +24,10 @@ final class ProjectPlan
     }
 
     /** Keyset batches bound the amount of raw report JSON in memory. */
-    private function pages(bool $latestOnly):\Generator
+    private function pages(bool $latestOnly,string $term):\Generator
     {
+        // Partial list requests do not need project-wide totals. Avoid opening unrelated reports.
+        $where=$term===''?'':' AND LOCATE(?, CONVERT(u.url USING utf8mb4) COLLATE utf8mb4_unicode_ci)>0 ';
         $q=$this->db->prepare('SELECT u.id AS uid,u.url,c.id,c.checked_at,c.report_json,
              b.id AS prior,b.checked_at AS prior_time,b.report_json AS prior_json
           FROM project_urls u
@@ -33,16 +35,16 @@ final class ProjectPlan
              WHERE x.tenant_id=u.tenant_id AND x.project_id=u.project_id AND x.url_id=u.id ORDER BY x.id DESC LIMIT 1)
           LEFT JOIN seo_page_checks b ON b.id=(SELECT y.id FROM seo_page_checks y
              WHERE y.tenant_id=u.tenant_id AND y.project_id=u.project_id AND y.url_id=u.id AND y.id<c.id ORDER BY y.id DESC LIMIT 1)
-          WHERE u.tenant_id=? AND u.project_id=? AND u.id>? '.($latestOnly?'AND u.id=(SELECT z.url_id FROM seo_page_checks z WHERE z.tenant_id=? AND z.project_id=? ORDER BY z.id DESC LIMIT 1) ':'').'ORDER BY u.id LIMIT 10');
+          WHERE u.tenant_id=? AND u.project_id=? AND u.id>? '.$where.($latestOnly?'AND u.id=(SELECT z.url_id FROM seo_page_checks z WHERE z.tenant_id=? AND z.project_id=? ORDER BY z.id DESC LIMIT 1) ':'').'ORDER BY u.id LIMIT 10');
         $progress=$this->db->prepare('SELECT url_id,finding_id,status,fingerprint,updated_at,due_on FROM seo_action_progress
-          WHERE tenant_id=? AND project_id=? AND user_id=? AND url_id>? AND url_id<=?');
+          WHERE tenant_id=? AND project_id=? AND user_id=? AND url_id IN (?,?,?,?,?,?,?,?,?,?)');
         $cursor=0;
         do {
-            $q->execute(array_merge([$this->tenant,$this->project,$cursor],$latestOnly?[$this->tenant,$this->project]:[]));
+            $q->execute(array_merge([$this->tenant,$this->project,$cursor],$term===''?[]:[$term],$latestOnly?[$this->tenant,$this->project]:[]));
             $batch=$q->fetchAll(\PDO::FETCH_ASSOC);
             if (!$batch) break;
             $last=(int)end($batch)['uid'];
-            $progress->execute([$this->tenant,$this->project,$this->user,$latestOnly?$last-1:$cursor,$last]);
+            $progress->execute([$this->tenant,$this->project,$this->user,...array_pad(array_column($batch,'uid'),10,null)]);
             $saved=[];
             while ($r=$progress->fetch(\PDO::FETCH_ASSOC)) $saved[$r['url_id']][$r['finding_id']]=$r;
             foreach ($batch as $row) yield [$row,$saved[$row['uid']]??[]];
@@ -77,6 +79,19 @@ final class ProjectPlan
 
     public function read(string $filter,string $search,string $sort,int $page,int $blocks=1,bool $latestOnly=false):array
     {
+        return $this->query($filter,$search,$sort,$page,$blocks,$latestOnly,false);
+    }
+
+    /** Just one page. Never expose the partial counts as project totals. */
+    public function listPage(string $filter,string $search,string $sort,int $page):array
+    {
+        $data=$this->query($filter,$search,$sort,$page,1,false,true);
+        unset($data['counts']);
+        return $data;
+    }
+
+    private function query(string $filter,string $search,string $sort,int $page,int $blocks,bool $latestOnly,bool $matchingOnly):array
+    {
         $host=$this->access();
         $today=gmdate('Y-m-d');
         $counts=array_fill_keys(['pages','missing','invalid','open','late','IN_PROGRESS','DONE','DISMISSED','fixed','retry','pending'],0);
@@ -88,7 +103,7 @@ final class ProjectPlan
             unset($item['rank']);
             $candidates[]=$item;
         };
-        foreach ($this->pages($latestOnly) as [$row,$saved]) {
+        foreach ($this->pages($latestOnly,$matchingOnly?$search:'') as [$row,$saved]) {
             $counts['pages']++;
             if (!$row['id']) { $counts['missing']++; continue; }
             try {

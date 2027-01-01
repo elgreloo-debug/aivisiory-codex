@@ -1,0 +1,30 @@
+/* Replace the folder icon with a keyboard-accessible search control. */
+body :is(main,header.top) :is(.av-switch,.av-project-field):has(.av-project-find){position:relative}
+body :is(main,header.top) a.av-project-find{
+ position:absolute;left:2px;bottom:2px;z-index:1;width:38px;height:40px;border-radius:8px;
+ display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#5734cf;padding:0;
+}
+body :is(main,header.top) a.av-project-find:is(:hover,:focus-visible){background:#efedff;outline:2px solid #7151ed}
+body :is(main,header.top #projects) :is(.av-switch,.av-project-field):has(.av-project-find) select{padding-left:42px!important}
+.av-project-field{min-width:0}
+.av-project-field>select{box-sizing:border-box;width:100%;min-height:44px;margin:0}
+#av-project-dialog{
+ box-sizing:border-box;width:min(28rem,calc(100% - 24px));max-width:none;max-height:86vh;max-height:86dvh;
+ background:#fff;color:#202343;border:1px solid #dbdeef;border-radius:16px;
+ box-shadow:0 20px 60px #1918352b;padding:16px;font:500 15px/1.45 "Cabinet Inter",sans-serif
+}
+#av-project-dialog[open]{display:flex;flex-direction:column;gap:8px}
+#av-project-dialog::backdrop{background:#15153e57}
+#av-project-dialog .av-project-head{display:flex;justify-content:space-between;align-items:center}
+#av-project-dialog label{margin:0;font:650 18px/1.25 "Cabinet Inter",sans-serif;color:inherit}
+#av-project-dialog :is(input,button){border-radius:8px;padding:10px 12px;margin:0;font:inherit;box-sizing:border-box;min-height:44px;flex:none}
+#av-project-dialog input{border:1px solid #c5c8e3;font-size:16px;width:100%;background:#fff;color:inherit}
+#av-project-dialog button{background:white;border:0;color:inherit;cursor:pointer;box-shadow:none}
+#av-project-dialog .av-project-head button{font-size:24px;line-height:1;width:44px}
+#av-project-dialog .av-project-status{font-size:13px;color:#585e80;min-height:1.45em}
+#av-project-dialog .av-project-hits{overflow:auto;overscroll-behavior:contain}
+#av-project-dialog .av-project-hits button{width:100%;text-align:left;overflow-wrap:anywhere;white-space:normal}
+#av-project-dialog button:is(:hover,[aria-current]),#av-project-dialog .av-project-next{background:#f1efff;color:#5332c9}
+#av-project-dialog .av-project-next{font-weight:650}
+#av-project-dialog .av-project-next[hidden]{display:none}
+#av-project-dialog :focus-visible{outline:2px solid #684ce9;outline-offset:-2px}

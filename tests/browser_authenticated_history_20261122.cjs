@@ -25,7 +25,9 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
   const navigation=await send('Page.navigate',{url:base+'/__history-fixture?project_id='+ids.project+'&lang='+lang});if(navigation.errorText)throw Error('Navigation '+navigation.errorText);
   await until(()=>evaluate("document.readyState==='complete'&&document.querySelectorAll('#service-report-list [data-row] button').length===40"));
   check(await evaluate("document.querySelectorAll('#service-report-list [data-row]').length===20"),'server first page '+lang);
-  await evaluate("document.querySelector('#service-pages button[data-append]').click()");
+  check(await evaluate(`(()=>{const button=document.querySelector('#service-pages button[data-append]');
+   const icon=button.querySelector('[aria-hidden="true"]');if(!icon)return false;
+   icon.click();return button.disabled&&button.getAttribute('aria-busy')==='true';})()`),'append icon and loading state '+lang);
   await until(()=>evaluate("document.querySelectorAll('#service-report-list [data-row]').length===21"));
   const state=await evaluate(`(()=>{const rows=[...document.querySelectorAll('#service-report-list [data-row]')];return rows.map(r=>({id:Number(r.dataset.row),service:r.dataset.service,buttons:r.querySelectorAll('button').length}));})()`);
   check(state.every(r=>r.service==='decline_detection'&&r.buttons===2),'Fetch rows carry ID and bound controls '+lang);
@@ -50,6 +52,30 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
   await evaluate("(()=>{const f=document.getElementById('service-filter');f.elements.namedItem('sort').value='oldest';f.requestSubmit();})()");
   await until(()=>evaluate(`Number(document.querySelector('#service-report-list [data-row]')?.dataset.row)===${ids.ids[0]}&&document.querySelectorAll('#service-report-list [data-row]').length===20`));
   check(await evaluate("document.querySelectorAll('#service-report-list [data-row] button').length===40"),'replacement controls '+lang);
+  // Exercise live search, localized label matching and filter changes without submitting.
+  await evaluate(`(()=>{const q=document.querySelector('#service-filter [name=q]');
+   q.value='not-found';q.dispatchEvent(new Event('input',{bubbles:true}));
+   q.value='#${ids.ids[20]}';q.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+  await until(()=>evaluate(`document.querySelectorAll('#service-report-list [data-row]').length===1&&
+   Number(document.querySelector('#service-report-list [data-row]')?.dataset.row)===${ids.ids[20]}`));
+  check(await evaluate("!document.querySelector('#service-pages [data-append]')"),'single live result '+lang);
+  await evaluate(`(()=>{const q=document.querySelector('#service-filter [name=q]');
+   const cfg=JSON.parse(document.getElementById('workspace-config').textContent);
+   q.value=cfg.service_catalog.decline_detection['title_${lang==='ua'?'uk':lang}'].toUpperCase();
+   q.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+  await until(()=>evaluate("document.querySelectorAll('#service-report-list [data-row]').length===20"));
+  await evaluate("(()=>{const s=document.querySelector('#service-filter [name=sort]');s.value='newest';s.dispatchEvent(new Event('change',{bubbles:true}));})()");
+  await until(()=>evaluate(`Number(document.querySelector('#service-report-list [data-row]')?.dataset.row)===${ids.ids[20]}`));
+  check(await evaluate(`(async()=>{const historyUrl='/aivisiory/api/local-reports?report_kind=service&project_id=${ids.project}&lang=${lang}';
+   for(const sort of ['id_asc','id_desc','service_asc','service_desc','state_asc','state_desc','most_issues','fewest_issues']){
+    const r=await fetch(historyUrl+'&sort='+sort+'&snapshot=${ids.ids[19]}');
+    if(!r.ok)return false;
+    const data=await r.json();
+    if(data.total!==20||data.items.length!==20||data.snapshot!==${ids.ids[19]}||
+      data.items.some(row=>Number(row.id)>${ids.ids[19]}))return false;
+   }
+   return (await fetch(historyUrl+'&snapshot=-1')).status===422;
+  })()`),'bounded sorted history and invalid snapshot '+lang);
   check(await evaluate(`(async()=>{const r=await fetch('/aivisiory/api/local-reports?report_kind=service&project_id=${ids.project}&report_id=${ids.foreign}');return r.status===404||r.status===403;})()`),'other-user report denied '+lang);
  }
  fixture.stdin.write('revoke\n');check(await next()==='REVOKED','membership revoked');

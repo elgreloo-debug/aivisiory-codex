@@ -34,9 +34,10 @@ try{
  $through=$_GET['through']??'0';
  if(!is_string($through)||!preg_match('/^(0|[1-9][0-9]*)$/D',$through)||filter_var($through,FILTER_VALIDATE_INT)===false)throw new InvalidArgumentException('INVALID_CURSOR');
  $columns=['date'=>$t['date'],'type'=>$t['type'],'change'=>$t['change'],'reserve'=>$t['reserve_change']];
- $grid=new Grid($_GET,$lang,20,$columns);
- $sandbox=PayPalSandbox::webEnabled($db);
- $live=!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'
+ $grid=Grid::live($_GET,$lang,20,$columns);
+ if($grid->fragment&&$method!=='GET')throw new InvalidArgumentException('INVALID_FORM');
+ $sandbox=!$grid->fragment&&PayPalSandbox::webEnabled($db);
+ $live=!$grid->fragment&&!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'
     &&strtolower((string)($_SERVER['HTTP_HOST']??''))==='app.aivisiory.com'
     &&PayPalLiveCheckout::enabled($db);
  $actionPrefix=$live?'paypal_live_':'paypal_';
@@ -83,7 +84,10 @@ try{
   http_response_code(503);$message=$t['disabled'];
   }
  }
- $data=WalletReadRepository::read($db,$identity['user_id'],(int)$before,$grid,(int)$through);
+ $data=WalletReadRepository::read($db,$identity['user_id'],(int)$before,$grid,(int)$through,WalletPage::operations($lang));
+ if($data['reset']??false)$grid=Grid::live(['grid_page'=>'1']+$_GET,$lang,20,$columns);
+ $data['history']=WalletPage::transactions($data,$lang,$grid,(int)$before);
+ if($grid->fragment){echo $data['history'];exit;}
  if($sandbox||$live){
   $mode=$_GET['paypal']??'';
   if($notice===''&&($_SESSION['paypal_paid']??null)===$identity['user_id'])$notice='paid';
@@ -108,15 +112,10 @@ try{
   $data[$live?'live':'sandbox']=['events'=>$events->fetchAll(PDO::FETCH_ASSOC),'pending'=>$pending->fetchAll(PDO::FETCH_ASSOC),'selected'=>$selected,'notice'=>$notice];
  }
  if(!$live&&PracticeWallet::enabled())$data['practice']=PracticeWallet::handle($_SESSION,$identity,[]);
- if($data['reset']??false)$grid=new Grid(['grid_page'=>'1']+$_GET,$lang,20,$columns);
- if($data['rows'])$data['tools']=$grid->controls(['lang'=>$lang,'before'=>$before,'through'=>$data['through']],$data['total']);
- if(($data['newer']??false)||$before!=='0'){
-  $label=match($lang){'ru'=>'Показать последние операции','uk'=>'Показати останні операції',default=>'Show latest transactions'};
-  $data['tools']='<p><a href="?lang='.$lang.'#grid_rows">'.$label.'</a></p>'.($data['tools']??'');
- }
 }catch(Throwable $e){
  http_response_code($e->getMessage()==='CSRF_INVALID'?403:($e instanceof InvalidArgumentException?422:503));
  $message=$t[$e->getMessage()==='CSRF_INVALID'?'csrf':($e instanceof InvalidArgumentException?'invalid':'unavailable')];
+ if(isset($_GET['grid_fragment'])){echo htmlspecialchars($t['unavailable'],ENT_QUOTES,'UTF-8');exit;}
  $data=['available_cents'=>0,'reserved_cents'=>0,'rows'=>[],'topups'=>[],'next'=>0];
  // On failed reads do not display fabricated zero balances.
  echo '<!doctype html><html lang="'.$lang.'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.htmlspecialchars($t['title'],ENT_QUOTES,'UTF-8').'</title><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><body class="cabinet-access"><main><header><strong>AIVisiory.com</strong></header><section class="card"><p role="alert">'.htmlspecialchars($message,ENT_QUOTES,'UTF-8').'</p></section></main></body></html>';exit;

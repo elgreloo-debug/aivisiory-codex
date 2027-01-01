@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/../Json.php';
 require_once __DIR__.'/NativeImport.php';
+require_once __DIR__.'/HistoryFilters.php';
 require_once __DIR__.'/Executor.php';require_once __DIR__.'/ReportBudget.php';require_once __DIR__.'/../LocalAnalysis/LocalReportStore.php';require_once __DIR__.'/../LocalAnalysis/WorkspaceText.php';
 use AIVisiory\LocalAnalysis\LocalReportStore;
 use AIVisiory\Security\Security;
@@ -79,11 +80,39 @@ final class Store {
   }catch(\Throwable $e){if(!$join&&$db->inTransaction())$db->rollBack();throw $e;}
  }
  public static function get(\PDO $db,int $tenant,int $user,int $project,int $id):array {LocalReportStore::project($db,$tenant,$user,$project);if($id<1)throw new \InvalidArgumentException('INVALID_REPORT');$q=$db->prepare('SELECT id,service_id,source,state,created_at,url_id,report_json FROM service_runs WHERE id=? AND tenant_id=? AND project_id=? AND user_id=? LIMIT 1');$q->execute([$id,$tenant,$project,$user]);$row=$q->fetch(\PDO::FETCH_ASSOC);if(!$row)throw new \RuntimeException('LOCAL_REPORT_NOT_FOUND');$row['result']=json_decode($row['report_json'],true,64,JSON_THROW_ON_ERROR);unset($row['report_json']);if((int)($row['url_id']??0)>0){$u=$db->prepare('SELECT url FROM project_urls WHERE id=? AND tenant_id=? AND project_id=? LIMIT 1');$u->execute([(int)$row['url_id'],$tenant,$project]);$row['page_url']=$u->fetchColumn()?:null;}else $row['page_url']=null;if(($row['result']['source']??null)!==$row['source']||($row['result']['service']??null)!==$row['service_id'])throw new \RuntimeException('INVALID_SERVICE_REPORT');return $row;}
- public static function page(\PDO $db,int $tenant,int $user,int $project,int $page=1,string $service='all',string $state='all',string $sort='newest',string $q='',?int $urlId=null):array {LocalReportStore::project($db,$tenant,$user,$project);if($page<1||$page>100000||!in_array($state,['all','PARTIAL','NEEDS_DATA','NEEDS_CONNECTION'],true)||!in_array($sort,['newest','oldest','most_issues','fewest_issues'],true)||strlen($q)>200)throw new \InvalidArgumentException('INVALID_FILTER');if($service!=='all')Catalog::get($service);$where=' WHERE tenant_id=? AND project_id=? AND user_id=?';$params=[$tenant,$project,$user];
+ public static function page(\PDO $db,int $tenant,int $user,int $project,int $page=1,string $service='all',
+  string $state='all',string $sort='newest',string $q='',?int $urlId=null,string $lang='en',?int $snapshot=null):array {
+  LocalReportStore::project($db,$tenant,$user,$project);
+  $labels=Text::history($lang);
+  if($page<1||$page>100000||($state!=='all'&&!isset($labels['states'][$state]))
+   ||($snapshot!==null&&$snapshot<1))
+   throw new \InvalidArgumentException('INVALID_FILTER');
+  $catalog=Catalog::all();
+  if($service!=='all'&&!isset($catalog[$service]))throw new \InvalidArgumentException('UNKNOWN_SERVICE');
+  $filter=HistoryFilters::compile($lang,$q,$sort);
+  $where=' WHERE tenant_id=? AND project_id=? AND user_id=?';
+  $params=[$tenant,$project,$user];
   if($urlId!==null){
    if($urlId<1)throw new \InvalidArgumentException('INVALID_URL');
    $where.=' AND url_id=?';
    $params[]=$urlId;
   }
-  if($service!=='all'){$where.=' AND service_id=?';$params[]=$service;}if($state!=='all'){$where.=' AND state=?';$params[]=$state;}if($q!==''){if(!ctype_digit($q)||strlen($q)>18)$where.=' AND 1=0';else{$where.=' AND id=?';$params[]=$q;}}$order=match($sort){'oldest'=>'id ASC','most_issues'=>'issues DESC,id DESC','fewest_issues'=>'issues ASC,id DESC',default=>'id DESC'};$s=$db->prepare('SELECT COUNT(*) FROM service_runs'.$where);$s->execute($params);$total=(int)$s->fetchColumn();$pages=max(1,(int)ceil($total/20));$page=min($page,$pages);$s=$db->prepare('SELECT id,service_id,source,state,created_at,issues FROM service_runs'.$where.' ORDER BY '.$order.' LIMIT 20 OFFSET '.(($page-1)*20));$s->execute($params);return ['items'=>$s->fetchAll(\PDO::FETCH_ASSOC),'total'=>$total,'page'=>$page,'pages'=>$pages,'per_page'=>20];}
+  if($service!=='all'){$where.=' AND service_id=?';$params[]=$service;}
+  if($state!=='all'){$where.=' AND state=?';$params[]=$state;}
+  if($snapshot!==null){$where.=' AND id<=?';$params[]=$snapshot;}
+  $where.=$filter['where'];
+  array_push($params,...$filter['params']);
+  // Freeze the upper ID across page changes, including sorts other than ID.
+  $s=$db->prepare('SELECT COUNT(*) AS total, MAX(id) AS last_id FROM service_runs r'.$where);
+  $s->execute($params);
+  $bounds=$s->fetch(\PDO::FETCH_ASSOC);
+  $total=(int)$bounds['total'];$last=(int)$bounds['last_id'];
+  $pages=max(1,(int)ceil($total/20));$page=min($page,$pages);
+  if($snapshot===null){$where.=' AND id<=?';$params[]=$last;}
+  $order=$filter['order'];
+  array_push($params,...$filter['orderParams']);
+  $s=$db->prepare('SELECT id,service_id,source,state,created_at,issues FROM service_runs r'.$where.' ORDER BY '.$order.' LIMIT 20 OFFSET '.(($page-1)*20));
+  $s->execute($params);
+  return ['items'=>$s->fetchAll(\PDO::FETCH_ASSOC),'total'=>$total,'page'=>$page,'pages'=>$pages,'per_page'=>20,'snapshot'=>$last];
+ }
 }

@@ -78,3 +78,9 @@
 .traffic-watch strong{display:inline-block;padding:.1rem .5rem;background:#fff1e4;color:#923800;border-radius:.5rem}
 .traffic-watch a,.traffic-watch summary{display:inline-flex;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
 .traffic-watch summary{display:list-item;padding-block:.6rem}
+
+#recent-reports [data-recent-results][aria-busy=true] .grid-more{pointer-events:none;opacity:.65}
+#recent-reports .av-report-feedback:not(:empty){padding:.55rem 0;color:#49416e}
+#recent-reports [data-recent-results] th>a{min-height:40px;white-space:nowrap}
+#recent-reports [data-report-more]{display:inline-flex;gap:.45rem;align-items:center}
+#recent-reports [data-report-more] span{font-size:1.1rem}

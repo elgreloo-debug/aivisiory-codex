@@ -64,13 +64,26 @@ try{
     walletCheck($rows($second)===range(1022,1003),'new entry shifted previous transactions');
     walletCheck($rows($get($next($second)))===[1002,1001],'missing final transactions');
     walletCheck(str_contains($second,'id="available-balance">$439.46<'),'current balance');
+    $slice=$get($next($page).'&grid_fragment=1');
+    walletCheck($rows($slice)===range(1022,1003)&&str_starts_with($slice,'<div data-grid-result="grid_"')
+        &&!str_contains($slice,'id="available-balance"')&&!str_contains($slice,'name="csrf"')
+        &&!str_contains($slice,'<script'),'fragment and concurrent insert');
+    walletCheck($rows($get('grid_fragment=1&grid_q=%2410.03'))===[1003],'exact formatted value outside the initial slice');
+    foreach(['%25','_','%24888.88'] as $literal)
+        walletCheck($rows($get('grid_fragment=1&grid_q='.$literal))===[],'literal search and isolation');
+    foreach(['en'=>'Top-up','ru'=>'пополнение','ua'=>'поповнення'] as $lang=>$term){
+        $matched=$get('grid_fragment=1&lang='.$lang.'&grid_sort=change&grid_dir=asc&grid_q='.rawurlencode($term));
+        walletCheck($rows($matched)===range(1001,1020),'visible operation label');
+        walletCheck($rows($get($next($matched).'&grid_fragment=1'))===range(1021,1040),'filtered next slice');
+    }
     foreach(['en','ru','ua'] as $lang){
         $first=$get('lang='.$lang.'&grid_blocks=2');
         walletCheck($rows($first)===range(1043,1004),'show more');
         walletCheck($rows($get('lang='.$lang.'&grid_sort=change&grid_dir=asc'))===range(1001,1020),'amount order');
         walletCheck($rows($get('lang='.$lang.'&grid_page=100'))===range(1043,1024),'expired page recovery');
     }
-    foreach(['through=-1','through[]=1','through=1.0','grid_sort=bad','before=bad'] as $bad)$get($bad,422);
+    foreach(['through=-1','through[]=1','through=1.0','grid_sort=bad','before=bad',
+        'grid_fragment=1&grid_q[]=bad','grid_fragment=1&grid_blocks=2'] as $bad)$get($bad,422);
     echo "PASS authenticated client wallet, concurrent insert, isolation, totals, pagination, sort and cursor validation EN/RU/UA\n";
 }finally{
     if(is_resource($web)){proc_terminate($web);proc_close($web);}

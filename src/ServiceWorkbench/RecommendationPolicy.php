@@ -18,7 +18,9 @@ final class RecommendationPolicy {
   $factors=self::CODES[$code]??self::SERVICES[$service]??['O16'];
   if($code==='BROKEN_LINK_TARGET')$factors=($evidence['internal']??false)===true?['A21','E08']:['A21'];
   if($code==='POOR_CWV')$factors=[match($evidence['metric']??null){'lcp_ms'=>'C01','inp_ms'=>'C02','cls'=>'C03','ttfb_ms'=>'C04','fcp_ms'=>'C05','lighthouse_performance'=>'C06',default=>throw new \InvalidArgumentException('INVALID_PERFORMANCE_METRIC')}];
-  $category=match($factors[0][0]){'A'=>'TECHNICAL_SEO','B'=>'ON_PAGE_SEO','C'=>'PERFORMANCE','E'=>'INTERNAL_LINKING','G'=>'AI_VISIBILITY','H','I'=>'UX_CRO','O'=>'ANALYTICS',default=>'GROWTH_OPPORTUNITY'};
+  // A change in an aggregate series is not a page-level P05 observation.
+  if($service==='decline_detection'&&!isset($evidence['content_context']))$factors=[];
+  $category=match($factors[0][0]??null){'A'=>'TECHNICAL_SEO','B'=>'ON_PAGE_SEO','C'=>'PERFORMANCE','E'=>'INTERNAL_LINKING','G'=>'AI_VISIBILITY','H','I'=>'UX_CRO','O'=>'ANALYTICS',default=>'GROWTH_OPPORTUNITY'};
   return ['code'=>$code,'factors'=>$factors,'category'=>$category,'status'=>'ISSUE','severity'=>$severity,'source'=>$source,'observed_at'=>$at,'evidence'=>$evidence];
  }
  public static function apply(array $rec,array $check,string $lang):array {

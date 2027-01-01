@@ -35,7 +35,7 @@ const html={value:'<h1>A</h1>',addEventListener:(_,fn)=>html.edit=fn};
 ui['service-html']=html;
 ui['selected-url']={textContent:'https://example.org/a'};
 page.value='1';
-fragment(' function servicePageKey()', ' // An in-flight file');
+fragment(' function selectedPageUrl()', ' // An in-flight file');
 const htmlAllowed=new Set(['html']);
 const data={};
 ctx.collectServiceHtml(data,htmlAllowed);

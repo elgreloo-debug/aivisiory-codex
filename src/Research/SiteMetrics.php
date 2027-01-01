@@ -167,7 +167,21 @@ final class SiteMetrics
         ]:['changed'=>'Изменение|Зміна|Changed']);
     }
 
-    public static function report(int $id,array $versions,string $filter='',bool $onlyFlags=false,string $lang='en',string $outcome=''):array
+    /** Search authorized, calculated rows. A query must never split the latest and prior observations. */
+    private static function matches(\PDO $db,array $texts,string $filter):array
+    {
+        $query=$db->prepare("SELECT seq FROM JSON_TABLE(?, '$[*]' COLUMNS(
+            seq FOR ORDINALITY, contents LONGTEXT PATH '$')) AS g
+            WHERE LOCATE(?,CONVERT(g.contents USING utf8mb4) COLLATE utf8mb4_unicode_ci)>0 ORDER BY seq");
+        $selected=[];
+        foreach(array_chunk($texts,128) as $batch=>$chunk){
+            $query->execute([json_encode($chunk,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES),$filter]);
+            foreach($query->fetchAll(\PDO::FETCH_COLUMN) as $n)$selected[]=$batch*128+(int)$n-1;
+        }
+        return $selected;
+    }
+
+    public static function report(int $id,array $versions,string $filter='',bool $onlyFlags=false,string $lang='en',string $outcome='',?\PDO $db=null):array
     {
         $risk=self::guide($id)[2];
         $labels=self::outcomes($risk);
@@ -189,7 +203,7 @@ final class SiteMetrics
                 $series[$k][$day]=$p+['version'=>$index];
             }
         }
-        $rows=[];$improved=$worse=$flags=$measured=0;
+        $rows=$texts=[];$improved=$worse=$flags=$measured=0;
         foreach($series as $points){
             krsort($points,SORT_STRING);
             $days=array_values($points);
@@ -197,7 +211,8 @@ final class SiteMetrics
             $p=$days[$i]; $prior=$days[$i+1]??null;
             $r=$p['raw'];$delta=$prior?round($p['value']-$prior['value'],4):null;
             $needle=implode(' · ',array_filter($p['key'],static fn($value)=>$value!==null&&$value!==''));
-            if($filter!==''&&mb_stripos($needle.' '.$p['url'].' '.$p['note'],$filter)===false)continue;
+            $searchable=$needle.' '.$p['url'].' '.$p['note'];
+            if(!$db&&$filter!==''&&mb_stripos($searchable,$filter)===false)continue;
             if(!match($id){
                 51,65=>$p['flag'],61=>$prior&&$delta!=0,64=>$p['flag'],
                 66=>$r['topic']==='1',67=>$r['code']>=400,
@@ -243,14 +258,25 @@ final class SiteMetrics
             $flag=$p['flag']||$bad;
             if($id===46)$flag=$bad;
             if($onlyFlags&&!$flag)continue;
-            $flags+=(int)$flag;
-            if($prior){
-                $measured++;
-                if($bad)$worse++;elseif($delta*$risk<0)$improved++;
-            }
             $tip=explode('|',self::advice($id,$r,$bad))[['ru'=>0,'uk'=>1,'en'=>2][$lang]];
             $result=explode('|',$labels[$status])[['ru'=>0,'uk'=>1,'en'=>2][$lang]];
-            $rows[]=[(int)$flag,$needle,$p['url'],$p['date'],$p['value'],$prior['date']??null,$prior['value']??null,$delta,$p['note'],$tip,$result];
+            $rows[]=$row=[(int)$flag,$needle,$p['url'],$p['date'],$p['value'],$prior['date']??null,$prior['value']??null,$delta,$p['note'],$tip,$result];
+            if($db&&$filter!==''){
+                $row[0]=($flag?['ru'=>'Да','uk'=>'Так','en'=>'Yes']:['ru'=>'Нет','uk'=>'Ні','en'=>'No'])[$lang];
+                $texts[]=$searchable."\n".implode("\n",array_map(static fn($value)=>$value??'—',$row));
+            }
+        }
+        if($texts){
+            $selected=[];
+            foreach(self::matches($db,$texts,$filter) as $index)$selected[]=$rows[$index];
+            $rows=$selected;
+        }
+        foreach($rows as $row){
+            $flags+=$row[0];
+            if($row[7]!==null){
+                $measured++;
+                if($row[7]*$risk>0)$worse++;elseif($row[7]*$risk<0)$improved++;
+            }
         }
         return compact('rows','flags','measured','improved','worse','skipped');
     }

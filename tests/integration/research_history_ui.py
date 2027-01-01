@@ -4,7 +4,7 @@ import io
 import json
 import os
 import subprocess
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 from local_browser_fixture import fixture
 
 if not __debug__ or os.environ.get('AIVISIORY_ENV')!='test' or os.environ.get('AIVISIORY_DISPOSABLE_DB')!='YES':
@@ -162,6 +162,38 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                         assert 'version=' in page.url,(kind,page.url,page.inner_text('body')[:100])
                         assert '<b>Unsafe</b>' in page.inner_text('#results h2')
                         assert not page.locator('#results h2 b').count()
+                        if kind==21 and lang=='ru':
+                            location=json.loads(page.input_value('[name=rows]'))[0]
+                            branches=[dict(location,branch=f'Store-{i:03}',location=f'locations/{9000+i}') for i in range(58)]
+                            response=page.request.post(route,form={'csrf':token,'label':'Branches',
+                                'owner':'yes','rows':json.dumps(branches)})
+                            assert response.ok and 'version=' in response.url
+                            page.goto(response.url)
+                            expect(page.locator('#study-grid [data-grid-count]')).to_have_text('1–25 / 58')
+                            assert not page.locator('#location').count()
+                            assert page.input_value('[name=rows]')==''
+                            page.click('#study-grid [data-grid-more]')
+                            expect(page.locator('#study-grid [data-grid-count]')).to_have_text('1–50 / 58')
+                            page.fill('#study-grid [name=grid_q]','locations/9057')
+                            expect(page.locator('#study-grid [data-grid-count]')).to_have_text('1–1 / 1')
+                            assert 'Store-057' in page.inner_text('#study-grid tbody')
+                            page.fill('#study-grid [name=grid_q]','')
+                            expect(page.locator('#study-grid [data-grid-count]')).to_have_text('1–25 / 58')
+                            order=page.locator('th[data-key=branch] [data-grid-sort]')
+                            order.click()
+                            page.locator('th[data-key=branch][aria-sort=ascending]').wait_for()
+                            order.click()
+                            page.locator('th[data-key=branch][aria-sort=descending]').wait_for()
+                            assert 'Store-057' in page.locator('#study-grid tbody tr').first.inner_text()
+                            page.click('#import summary')
+                            page.fill('#save [name=rows]','draft')
+                            assert not page.locator('[data-study-source]').is_visible()
+                            page.fill('#save [name=rows]','')
+                            with page.expect_navigation():
+                                page.click('[data-study-source] a')
+                            assert len(json.loads(page.input_value('#save [name=rows]')))==58
+                            assert page.locator('#import[open]').count()==1
+                            print('PASS 58 branches, lazy source, draft, search, ordering and paging')
                         if kind==16 and lang=='ru':
                             from urllib.parse import parse_qs, urlsplit
                             previous=parse_qs(urlsplit(page.url).query)['version'][0]
@@ -185,17 +217,58 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                             page.locator('#save button:not([type])').click()
                             page.locator('#upload-error').wait_for()
                             assert '500 / 501' in page.inner_text('#batch-status')
-                            page.click('#upload-error a')
-                            assert page.locator('tbody tr').count()==25
-                            assert page.inner_text('.grid-tools b')=='1–25 / 500'
-                            page.click('.grid-more')
-                            assert page.locator('tbody tr').count()==50
+                            with page.expect_navigation(wait_until='load') as saved_batch:
+                                page.click('#upload-error a')
+                            listing=saved_batch.value
+                            assert listing and listing.ok,(listing.status if listing else None,page.url,page.inner_text('body')[:120])
+                            assert page.locator('#study-grid tbody tr').count()==25,(
+                                page.url,page.locator('#study-grid tbody tr').count(),page.locator('tbody tr').count(),
+                                page.locator('[data-grid-count]').all_text_contents(),page.locator('#results h2').all_text_contents())
+                            assert page.inner_text('#study-grid [data-grid-count]')=='1–25 / 500'
+                            # This is a saved version. Search every calculated row without sending draft changes.
+                            list_url=page.url
+                            page.evaluate("document.querySelector('#save [name=label]').value='private-draft-marker'")
+                            page.click('.study-columns summary')
+                            page.locator('.study-columns input').first.uncheck()
+                            with page.expect_response(lambda r:'grid_fragment=1' in r.url) as fragment:
+                                page.fill('#study-grid input[name=grid_q]','topic-499')
+                            part=fragment.value
+                            assert part.ok and part.request.method=='GET' and 'private-draft-marker' not in part.url
+                            assert '<html' not in part.text() and 'name="csrf"' not in part.text()
+                            expect(page.locator('#study-grid [data-grid-count]')).to_have_text('1–1 / 1')
+                            assert page.locator('#study-grid tbody tr').count()==1
+                            assert page.inner_text('#study-grid tbody td:first-child')=='topic-499'
+                            assert page.locator('#study-grid th[hidden]').count()==1
+                            page.fill('#study-grid input[name=grid_q]','')
+                            expect(page.locator('#study-grid [data-grid-count]')).to_have_text('1–25 / 500')
+                            page.click('#study-grid [data-grid-sort=c0]')
+                            page.locator('#study-grid th[aria-sort=ascending]').wait_for()
+                            page.click('#study-grid [data-grid-sort=c0]')
+                            page.locator('#study-grid th[aria-sort=descending]').wait_for()
+                            keys=page.locator('#study-grid tbody td:first-child')
+                            assert keys.all_text_contents()==sorted((f'topic-{i}' for i in range(500)),reverse=True)[:25]
+                            page.click('#study-grid button.grid-more')
+                            expect(page.locator('#study-grid tbody tr')).to_have_count(50)
+                            assert keys.all_text_contents()==sorted((f'topic-{i}' for i in range(500)),reverse=True)[:50]
+                            assert page.inner_text('#study-grid [data-grid-count]')=='1–50 / 500'
+                            assert page.locator('#study-grid td[hidden]').count()==50
+                            assert page.url==list_url and page.input_value('#save [name=label]')=='private-draft-marker'
+                            with page.expect_download() as export:
+                                page.click('#csv')
+                            contents=export.value.path().read_text(encoding='utf-8-sig')
+                            saved=list(csv.reader(io.StringIO(contents)))
+                            assert len(saved)==51 and [r[0] for r in saved[1:]]==keys.all_text_contents()
+                            width=page.locator('#study-grid th:not([hidden])').count()
+                            assert all(len(r)==width for r in saved)
+                            assert not any('↓' in value or '↕' in value for value in saved[0])
+                            page.click('#all-columns')
                             page.click('#import summary')
+                            page.fill('[name=label]','Updated topics')
                             page.fill('[name=rows]',json.dumps([dict(row,query='topic-500')]))
                             page.check('[name=append]')
                             with page.expect_navigation():
                                 page.locator('#save button:not([type])').click()
-                            assert page.inner_text('.grid-tools b').endswith(' / 501')
+                            assert page.inner_text('#study-grid [data-grid-count]').endswith(' / 501')
                             for n in (500,501):
                                 from urllib.parse import urlsplit,parse_qsl,urlencode
                                 link=urlsplit(page.url)

@@ -62,7 +62,7 @@ if($error){
         $reason=$tr('Строка |Рядок |Row ').$failure->getCode().' · '.$reason;
 }
 if(!$historyPost)$source=json_encode($rows,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
-$bar=ProjectBar::render(ProjectBar::options($db,$id['tenant_id'],$id['user_id']),$project,$lang,'study',$type);
+$bar=ProjectBar::render(ProjectBar::options($db,$id['tenant_id'],$id['user_id'],$project),$project,$lang,'study',$type);
 ?>
 <!doctype html><html lang="<?=$e($lang)?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?=$e($title)?> · AIVisiory</title>

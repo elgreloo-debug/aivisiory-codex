@@ -1,1 +1,4 @@
 body{font:16px system-ui;background:#f3f8fc;color:#193452;margin:0}main{max-width:960px;margin:35px auto;padding:0 18px}a{color:#006b9f}a:focus-visible{outline:2px solid #006b9f;outline-offset:3px}article{background:white;padding:18px;border:1px solid #dce9f4;border-radius:12px;margin:12px 0;overflow-wrap:anywhere}small{color:#536c82}h1{font-size:clamp(25px,4vw,35px)}
+
+body main:has([data-grid=archive_]){max-width:1260px}
+body main [data-grid=archive_]{background:white;border:1px solid #e2e5f5;border-radius:14px;padding:clamp(.75rem,1.4vw,1.25rem);box-shadow:0 4px 15px #24295408}

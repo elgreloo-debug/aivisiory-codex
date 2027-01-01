@@ -59,7 +59,7 @@ final class Page {
         if(PHP_SAPI!=='cli'){
             require_once __DIR__.'/../Ui/Grid.php';
             require_once __DIR__.'/../Ui/ProjectBar.php';
-            $options=\AIVisiory\Ui\ProjectBar::options($connection,$who['tenant_id'],$who['user_id']);
+            $options=\AIVisiory\Ui\ProjectBar::options($connection,$who['tenant_id'],$who['user_id'],$project);
             $bar=\AIVisiory\Ui\ProjectBar::render($options,$project,$lang,'research',$id);
             $baseParams=['view'=>'demo','lang'=>$lang,'project_id'=>$project,'research'=>$id,'market'=>$s->market,'device'=>$s->device,'term'=>$s->q,'rival'=>$s->rival,'depth'=>$s->depth];
             if(isset($params['version'])&&is_scalar($params['version']))$baseParams['version']=(int)$params['version'];

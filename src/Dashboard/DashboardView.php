@@ -15,7 +15,7 @@ use AIVisiory\Ui\CheckScore;
 require_once __DIR__.'/Today.php';
 require_once __DIR__.'/../Account/CabinetMenu.php';
 final class DashboardView {
- private static function services(array $rows,int $project,string $locale,array $historyData,array $seo):string {
+ public static function services(array $rows,int $project,string $locale,array $historyData,array $seo,bool $fragment=false):string {
   if(!$project)return '';
   $e=static fn($value)=>htmlspecialchars((string)$value,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
   [$heading,$empty,$history]=match($locale){
@@ -34,28 +34,44 @@ final class DashboardView {
   $queryParams=$historyData['query']??[];
   $page=$historyData['page']??1;
   $pages=$historyData['pages']??1;
+  $blocks=(int)($queryParams['service_blocks']??1);
+  $end=min($pages,$page+$blocks-1);
   $total=$historyData['total']??count($rows);
   $link=static fn(array $params)=>'/aivisiory/dashboard?'.$e(http_build_query($base+$params)).'#service-history';
   $html='<section class="panel" tabindex="-1" id="service-history"><h2>'.$heading.'</h2>';
+  $controls=$html;
+  $html='';
   if($rows||$queryParams||!empty($historyData['kinds'])){
+   $labels=Text::history($locale);
+   $sorts=['newest'=>$newest,'oldest'=>$oldest,'issues'=>$issues]+$labels['sorts'];
+   if(($queryParams['service_order']??'')==='most_issues')$queryParams['service_order']='issues';
+   unset($sorts['most_issues']);
+   $sorts['fewest_issues']=$issueLabel.' ↑';
+   $error=match($locale){
+    'ru'=>'Не удалось обновить список отчётов. Проверьте фильтры и повторите попытку.',
+    'uk'=>'Не вдалося оновити список звітів. Перевірте фільтри й повторіть спробу.',
+    default=>'Could not update the report list. Check the filters and try again.'
+   };
+   $controls.='<label>'.$e($labels['search']).'<input type="search" form="service-history-filter" name="service_q" maxlength="200" placeholder="'.$e($labels['hint']).'" value="'.$e($queryParams['service_q']??'').'" aria-controls="service-history-results"></label>';
    $options=[''=>$all];
    foreach($historyData['kinds']??[] as $id=>$count)$options[$id]=Catalog::title((string)$id,$locale,$catalog).' ('.$count.')';
    $selectedKind=$queryParams['service_kind']??'';
    if(!isset($options[$selectedKind]))$options[$selectedKind]=Catalog::title($selectedKind,$locale,$catalog).' (0)';
    $states=[''=>$all];
    foreach(['PARTIAL','NEEDS_DATA','NEEDS_CONNECTION'] as $key)$states[$key]=Text::state($key,$t);
-   $html.='<details'.(array_diff_key($queryParams,['service_page'=>1])?' open':'').'><summary>'.$filters.'</summary><form method="get" action="/aivisiory/dashboard#service-history">';
-   foreach($base as $key=>$value)$html.='<input type="hidden" name="'.$e(isset($seo[$key])?'keep_'.$key:$key).'" value="'.$e($value).'">';
-   foreach(['service_kind'=>[$kind,$options,''],'service_state'=>[$state,$states,''],'service_order'=>[$sort,['newest'=>$newest,'oldest'=>$oldest,'issues'=>$issues],'newest']] as $key=>[$label,$values,$default]){
-    $html.='<label>'.$label.'<select name="'.$key.'">';
-    foreach($values as $value=>$text)$html.='<option value="'.$e($value).'"'.(($queryParams[$key]??$default)===(string)$value?' selected':'').'>'.$e($text).'</option>';
-    $html.='</select></label>';
+   $controls.='<details'.(array_diff_key($queryParams,['service_page'=>1])?' open':'').'><summary>'.$filters.'</summary><form id="service-history-filter" method="get" action="/aivisiory/dashboard#service-history">';
+   foreach($base as $key=>$value)$controls.='<input type="hidden" name="'.$e(isset($seo[$key])?'keep_'.$key:$key).'" value="'.$e($value).'">';
+   foreach(['service_kind'=>[$kind,$options,''],'service_state'=>[$state,$states,''],'service_order'=>[$sort,$sorts,'newest']] as $key=>[$label,$values,$default]){
+    $controls.='<label>'.$label.'<select name="'.$key.'">';
+    foreach($values as $value=>$text)$controls.='<option value="'.$e($value).'"'.(($queryParams[$key]??$default)===(string)$value?' selected':'').'>'.$e($text).'</option>';
+    $controls.='</select></label>';
    }
    foreach(['service_number'=>$number,'service_from'=>$from,'service_to'=>$to] as $key=>$label){
     $attr=$key==='service_number'?'type="search" inputmode="numeric" maxlength="19" pattern="[1-9][0-9]*"':'type="date" min="1000-01-01" max="9999-12-31"';
-    $html.='<label>'.$label.'<input '.$attr.' name="'.$key.'" value="'.$e($queryParams[$key]??'').'"></label>';
+    $controls.='<label>'.$label.'<input '.$attr.' name="'.$key.'" value="'.$e($queryParams[$key]??'').'"></label>';
    }
-   $html.='<button type="submit">'.$apply.'</button></form></details>';
+   $controls.='<button type="submit">'.$apply.'</button></form></details>';
+   $controls.='<div role="status" data-service-status data-loading="'.$e($t['loading']).'" data-failed="'.$e($error).'"></div>';
    if($queryParams)$html.='<a class="service-reset" href="'.$link([]).'">'.$reset.'</a>';
    $html.='<p class="service-count">'.$found.' · '.(int)$total.'</p>';
   }
@@ -66,7 +82,7 @@ final class DashboardView {
     $id=(int)$row['id'];
     $title=$e(Catalog::title($row['service_id'],$locale,$catalog)).' #'.$id;
     $query=['project_id'=>$project,'lang'=>$locale,'report_kind'=>'service','report_id'=>$id];
-    $html.='<li><div><a href="'.$e(Text::link($project,$locale,$id).($seo||$queryParams?'&'.http_build_query($seo+$queryParams):'').'#service-content').'">'.$title.'</a>'
+    $html.='<li data-service-row="'.$id.'"><div><a href="'.$e(Text::link($project,$locale,$id).($seo||$queryParams?'&'.http_build_query($seo+$queryParams):'').'#service-content').'">'.$title.'</a>'
      .'<small>'.$e($row['created_at']).' · '.$e(Text::state($row['state'],$t)).' · '.$issueLabel.' '.(int)($row['issues']??0).'</small></div>';
     foreach(['pdf','csv'] as $type){
      $href='/aivisiory/api/local-reports?'.http_build_query($query+['format'=>$type]);
@@ -78,17 +94,23 @@ final class DashboardView {
    if($pages>1){
     $html.='<nav aria-label="'.$heading.'">';
     if($page>1)$html.='<a rel="prev" href="'.$link(['service_page'=>$page-1,'service_blocks'=>1]+$queryParams).'">'.$prev.'</a> ';
-    $html.='<span aria-current="page">'.$page.' / '.$pages.'</span>';
-    $blocks=(int)($queryParams['service_blocks']??1);
-    if($page+$blocks<=$pages && $blocks<5){
+    $range=$page===$end?(string)$page:$page.'–'.$end;
+    $html.='<span aria-current="page">'.$range.' / '.$pages.'</span>';
+    if($end<$pages){
      $more=['ru'=>'Показать ещё','uk'=>'Показати ще','en'=>'Show more'][$locale];
-     $html.=' <a href="'.$link(['service_blocks'=>$blocks+1]+$queryParams).'">'.$more.'</a>';
+     // Slide the restorable window by one page once the SQL limit of five blocks is reached.
+     $target=$blocks<5?['service_blocks'=>$blocks+1]:['service_page'=>$page+1,'service_blocks'=>5];
+     $html.=' <a data-service-more aria-controls="service-history-results" href="'.$link($target+$queryParams).'"><span aria-hidden="true">↓</span> '.$more.'</a>';
+     $html.=' <a rel="next" href="'.$link(['service_page'=>$end+1,'service_blocks'=>1]+$queryParams).'">'.$next.'</a>';
     }
-    if($page+$blocks<=$pages)$html.=' <a rel="next" href="'.$link(['service_page'=>$page+$blocks,'service_blocks'=>1]+$queryParams).'">'.$next.'</a>';
     $html.='</nav>';
    }
   }
-  return $html.'<a href="'.$e(Text::link($project,$locale)).'#service-workbench">'.$history.'</a></section>';
+  $result='<div id="service-history-results" data-first="'.$page.'" data-last="'.$end.'" data-pages="'.$pages.'" data-total="'.$total.'">'.$html.'</div>';
+  if($fragment)return $result;
+  $version=substr(hash_file('sha256',__DIR__.'/../../public/assets/js/dashboard-service-history.js'),0,12);
+  return $controls.$result.'<a href="'.$e(Text::link($project,$locale)).'#service-workbench">'.$history.'</a></section>'
+   .'<script defer src="/aivisiory/assets/js/dashboard-service-history.js?v='.$version.'"></script>';
  }
  private static function projectSearch(array $search,string $locale,array $context):string {
   [$title,$button,$empty,$clear,$prev,$next]=match($locale){
@@ -155,20 +177,14 @@ final class DashboardView {
   return $html.(count($rows)>1?'</details>':'').'</section>';
  }
 
- public static function render(array $projects,string $email,string $role,string $csrf,string $locale='ru',int $requestedProjectId=0,array $recentReports=[],string $reportUrl="",string $reportStatus="all",int $reportTotal=0,int $reportPage=1,int $reportPages=1,string $reportFrom="",string $reportTo="",string $reportSort="newest",array $scope=[]):string {
+ private static function projectRows(array $projects,string $locale,string $role,string $csrf,array $scope):array {
   $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
-  $locale=DashboardLocalization::locale($locale);
   $dictionary=[
    'ru'=>['no_analysis'=>'Нет подтверждённого анализа','no_projects'=>'Проектов пока нет.','projects'=>'Проекты','added'=>'Добавлен','status'=>'Состояние','open'=>'Открыть отчёты','site'=>'Сайт','add_site'=>'Добавить сайт','domain'=>'Домен сайта','create'=>'Создать проект','projects_count'=>'Проекты','on_page'=>'На этой странице','analyses'=>'SEO-анализы','no_data'=>'Нет подтверждённых данных','after_analysis'=>'После анализа URL','select_project'=>'Выберите проект','logout'=>'Выйти'],
    'uk'=>['no_analysis'=>'Немає підтвердженого аналізу','no_projects'=>'Проєктів поки немає.','projects'=>'Проєкти','added'=>'Додано','status'=>'Стан','open'=>'Відкрити звіти','site'=>'Сайт','add_site'=>'Додати сайт','domain'=>'Домен сайту','create'=>'Створити проєкт','projects_count'=>'Проєкти','on_page'=>'На цій сторінці','analyses'=>'SEO-аналізи','no_data'=>'Немає підтверджених даних','after_analysis'=>'Після аналізу URL','select_project'=>'Виберіть проєкт','logout'=>'Вийти'],
    'en'=>['no_analysis'=>'No verified analysis yet','no_projects'=>'No projects yet.','projects'=>'Projects','added'=>'Added','status'=>'Status','open'=>'Open reports','site'=>'Website','add_site'=>'Add website','domain'=>'Website domain','create'=>'Create project','projects_count'=>'Projects','on_page'=>'On this page','analyses'=>'SEO analyses','no_data'=>'No verified data','after_analysis'=>'After URL analysis','select_project'=>'Select a project','logout'=>'Sign out'],
   ];
   $d=$dictionary[$locale];$archiveLabel=['ru'=>'Архивировать','uk'=>'Архівувати','en'=>'Archive'][$locale];$archiveConfirm=['ru'=>'Архивировать проект? Он исчезнет из рабочих списков, но история будет сохранена.','uk'=>'Архівувати проєкт? Він зникне з робочих списків, але історія буде збережена.','en'=>'Archive this project? It will leave working lists while history is retained.'][$locale];$items='';$options='';$validProjects=[];$seenProjectIds=[];
-  $productText=[
-   'en'=>['spaces'=>'Workspaces','optimizer'=>'AI Page Optimizer','competitors'=>'Competitor intelligence','results'=>'Results & monitoring'],
-   'ru'=>['spaces'=>'Рабочие разделы','optimizer'=>'AI-оптимизатор страниц','competitors'=>'Анализ конкурентов','results'=>'Результаты и мониторинг'],
-   'uk'=>['spaces'=>'Робочі розділи','optimizer'=>'AI-оптимізатор сторінок','competitors'=>'Аналіз конкурентів','results'=>'Результати й моніторинг'],
-  ][$locale];
   foreach($projects as $p){
    if(!is_array($p)||!isset($p['id'],$p['hostname'])||!is_scalar($p['id'])||!preg_match('/^[1-9][0-9]*$/D',(string)$p['id'])||!is_string($p['hostname'])||$p['hostname']==='')continue;
    $id=filter_var((string)$p['id'],FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if($id===false||isset($seenProjectIds[$id]))continue;
@@ -184,9 +200,34 @@ final class DashboardView {
      .'<button type="submit">'.$e($archiveLabel).' '.$e($hostname).'</button></form></details>';
    }
    $statusText=!empty($p['analysis_count'])?$d['analyses'].' · '.(int)$p['analysis_count']:$d['no_analysis'];
-   $items.='<tr><td><a href="/aivisiory/dashboard?lang='.$locale.'&amp;project_id='.$id.'">'.$e($hostname).'</a></td><td>'.$e((string)($p['created_at']??'—')).'</td><td>'.CheckScore::badge($p,$locale,true).'</td><td><span class="status">'.$e($statusText).'</span> <a href="'.$href.'">'.$e($d['open']).'</a>'.$archive.'</td></tr>';
+   $items.='<tr data-row-id="'.$id.'"><td><a href="/aivisiory/dashboard?lang='.$locale.'&amp;project_id='.$id.'">'.$e($hostname).'</a></td><td>'.$e((string)($p['created_at']??'—')).'</td><td>'.(int)($p['url_count']??0).'</td><td>'.CheckScore::badge($p,$locale,true).'</td><td><span class="status">'.$e($statusText).'</span></td><td><a href="'.$href.'">'.$e($d['open']).'</a>'.$archive.'</td></tr>';
   }
-  if($items==='')$items='<tr><td colspan="4">'.$e($d['no_projects']).'</td></tr>';
+  $headings=['site'=>$d['site'],'added'=>$d['added'],'urls'=>'URL','score'=>'HTML / 100','checks'=>$d['analyses'],
+   'action'=>['ru'=>'Действия','uk'=>'Дії','en'=>'Actions'][$locale]];
+  if(isset($scope['grid'])){
+   $hint=['ru'=>'Домен или дата добавления','uk'=>'Домен або дата додавання','en'=>'Domain or date added'][$locale];
+   $table=$scope['grid']->liveTable(['lang'=>$locale],(int)$scope['total'],$d['projects'],$headings,$items,$d['no_projects'],$hint);
+  }else{
+   $table='<div class="table-scroll" tabindex="0" role="region" aria-label="'.$e($d['projects']).'"><table><thead><tr>';
+   foreach($headings as $label)$table.='<th scope="col">'.$e($label).'</th>';
+   $table.='</tr></thead><tbody>'.($items?:'<tr><td colspan="6">'.$e($d['no_projects']).'</td></tr>').'</tbody></table></div>';
+  }
+  return [$d,$validProjects,$options,$table,$seenProjectIds];
+ }
+
+ public static function projectFragment(array $scope,string $locale,string $role,string $csrf):string {
+  return self::projectRows($scope['rows'],$locale,$role,$csrf,$scope)[3];
+ }
+
+ public static function render(array $projects,string $email,string $role,string $csrf,string $locale='ru',int $requestedProjectId=0,array $recentReports=[],string $reportUrl="",string $reportStatus="all",int $reportTotal=0,int $reportPage=1,int $reportPages=1,string $reportFrom="",string $reportTo="",string $reportSort="newest",array $scope=[]):string {
+  $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+  $locale=DashboardLocalization::locale($locale);
+  [$d,$validProjects,$options,$table,$seenProjectIds]=self::projectRows($projects,$locale,$role,$csrf,$scope);
+  $productText=[
+   'en'=>['spaces'=>'Workspaces','optimizer'=>'AI Page Optimizer','competitors'=>'Competitor intelligence','results'=>'Results & monitoring'],
+   'ru'=>['spaces'=>'Рабочие разделы','optimizer'=>'AI-оптимизатор страниц','competitors'=>'Анализ конкурентов','results'=>'Результаты и мониторинг'],
+   'uk'=>['spaces'=>'Робочі розділи','optimizer'=>'AI-оптимізатор сторінок','competitors'=>'Аналіз конкурентів','results'=>'Результати й моніторинг'],
+  ][$locale];
   $reportLinks='';foreach($validProjects as $p){$reportLinks.='<li><a href="/aivisiory/seo-reports?'.$e(http_build_query(['project_id'=>(int)$p['id'],'lang'=>in_array($locale,['en','ru','uk'],true)?$locale:'en'])).'">'.$e($p['hostname']).'</a></li>'; }
   $workflowLabel=['ru'=>'Добавить URL, выполнить локальный анализ и открыть сохранённые рекомендации','uk'=>'Додати URL, виконати локальний аналіз і відкрити збережені рекомендації','en'=>'Add URLs, run local analysis and reopen saved recommendations'][$locale];
   $reportSection='<section class="panel"><h2>'.$e($locale==='ru'?'SEO-отчёты и рекомендации':($locale==='uk'?'SEO-звіти та рекомендації':'SEO reports and recommendations')).'</h2><p>'.$e($locale==='ru'?'Откройте сохранённые отчёты проекта и отслеживайте выполнение рекомендаций.':($locale==='uk'?'Відкрийте збережені звіти проєкту та відстежуйте виконання рекомендацій.':'Open saved project reports and track recommendation progress.')).'</p>'.($reportLinks!==''?'<ul>'.$reportLinks.'</ul>':'<p>—</p>').'</section>';
@@ -210,10 +251,10 @@ final class DashboardView {
   $manualOptions='<option value="" disabled selected>'.$e($d['select_project']).'</option>'.$options;
   if($selectedId>0){$options=str_replace('<option value="'.$selectedId.'">','<option value="'.$selectedId.'" selected>',$options);}
   $options='<option value="" disabled'.($selectedId===0?' selected':'').'>'.$e($d['select_project']).'</option>'.$options;
-  $disabled=$validProjects===[]?' disabled':'';
+  $disabled=($scope['all_options']??$validProjects)===[]?' disabled':'';
   $title=$locale==='en'?'Your projects':($locale==='uk'?'Ваші проєкти':'Ваши проекты');$desc=$locale==='en'?'Select a project to view its saved URLs, analyses and reports.':($locale==='uk'?'Виберіть проєкт, щоб переглянути його URL, аналізи й звіти.':'Выберите проект, чтобы посмотреть его URL, анализы и отчёты.');
   $crumbs=Breadcrumbs::render([Breadcrumbs::home($locale),['label'=>$locale==='en'?'Dashboard':($locale==='uk'?'Панель':'Личный кабинет')]],$locale);
-  $switcher='<form method="get" action="/aivisiory/dashboard" class="project-switcher" id="projects" tabindex="-1" autocomplete="off"><input type="hidden" name="lang" value="'.$e($locale).'"><label for="active-project">'.$e($d['select_project']).'</label><select id="active-project" name="project_id"'.$disabled.'>'.$options.'</select><button type="submit"'.$disabled.'>'.$e($locale==='en'?'Select':($locale==='uk'?'Обрати':'Выбрать')).'</button></form>';
+  $switcher='<form method="get" action="/aivisiory/dashboard" class="project-switcher" id="projects" tabindex="-1" autocomplete="off"><input type="hidden" name="lang" value="'.$e($locale).'"><label for="active-project">'.$e($d['select_project']).'</label><select id="active-project" name="project_id"'.$disabled.' data-project-count="'.(int)($scope['total']??count($validProjects)).'">'.$options.'</select><button type="submit"'.$disabled.'>'.$e($locale==='en'?'Select':($locale==='uk'?'Обрати':'Выбрать')).'</button></form>';
   $publicLang=$locale==='uk'?'ua':$locale;
   $dashboardLabel=['en'=>'Dashboard','ru'=>'Личный кабинет','uk'=>'Особистий кабінет'][$locale];
   $languageLabel=['en'=>'Language','ru'=>'Язык','uk'=>'Мова'][$locale];
@@ -227,9 +268,15 @@ final class DashboardView {
   if($reportSort!=='newest')$seo['report_sort']=$reportSort;
   if($reportPage>1)$seo['report_page']=$reportPage;
   $search=$scope['search']??[];
+  $queueQuery=$scope['overview']['query']??[];
+  if($firstId&&isset($scope['overview'])){
+   $scope['overview']['keep']=$seo+$serviceQuery;
+   if(($scope['report_blocks']??1)>1)$scope['overview']['keep']['report_blocks']=$scope['report_blocks'];
+   if($search)$scope['overview']['keep']+=['project_search'=>$search['term'],'search_page'=>$search['number']];
+  }
   $finder=$selectedId?self::projectSearch($search,$locale,['project_id'=>$selectedId]+$seo+$serviceQuery):'';
   foreach(['ru'=>'RU','uk'=>'UA','en'=>'EN'] as $code=>$label){
-   $query=['lang'=>$code]+$serviceQuery+$seo;
+   $query=['lang'=>$code]+$serviceQuery+$seo+$queueQuery;
    if($search)$query+=['project_search'=>$search['term'],'search_page'=>$search['number']];
    if($selectedId)$query['project_id']=$selectedId;
    $localeNav.='<a href="/aivisiory/dashboard?'.$e(http_build_query($query)).'" lang="'.$code.'"'.($code===$locale?' aria-current="page"':'').'>'.$label.'</a>';
@@ -238,9 +285,7 @@ final class DashboardView {
   $paging='';
   $projectPage=$scope['page']??1;
   $projectPages=$scope['pages']??1;
-  if(isset($scope['grid'])){
-   $paging='<div class="project-pages">'.$scope['grid']->controls(['lang'=>$locale],(int)$scope['total']).'</div>';
-  }elseif($projectPages>1){
+  if(!isset($scope['grid'])&&$projectPages>1){
    $paging='<nav class="project-pages" aria-label="'.$e($d['projects']).'">';
    foreach([-1,0,1] as $offset){
     $target=$projectPage+$offset;
@@ -268,7 +313,9 @@ final class DashboardView {
   }
   $quick=$firstId?'<a class="go-audit" href="'.$e($workflowLink).'#project-audit">'.['ru'=>'Открыть аудит','uk'=>'Відкрити аудит','en'=>'Open audit'][$locale].' <span aria-hidden="true">→</span></a>':'';
   $forms=in_array($role,['owner','admin','member'],true)?'<section id="create-site" tabindex="-1" class="panel"><h2>'.$e($d['add_site']).'</h2><form class="create-project" method="post" action="/aivisiory/project-create"><input type="hidden" name="lang" value="'.$e($locale).'"><input type="hidden" name="csrf" value="'.$e($csrf).'"><label for="hostname">'.$e($d['domain']).'</label><input id="hostname" name="hostname" type="text" maxlength="253" placeholder="example.com" autocomplete="url" required><button type="submit">'.$e($d['create']).'</button>'.\AIVisiory\Google\ProjectReports::createButton($locale).'</form><p>Один сайт — один проект. Создание проекта не списывает средства.</p></section>':'';
-  $html='<!doctype html><html lang="'.$e($locale).'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIVisiory — '.$e($title).'</title><link rel="stylesheet" href="/aivisiory/assets/css/dashboard.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/approved-workspace-v813.css"><link rel="stylesheet" href="/aivisiory/assets/css/cabinet.css"><script src="/aivisiory/assets/js/cabinet.js" defer></script>'.\AIVisiory\Account\SessionTabs::script('',$role).'<link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script><link rel="stylesheet" href="/aivisiory/assets/css/grid.css"></head><body class="client-dashboard"><a class="skip-reports" href="#recent-reports">'.$skip.'</a>'.$rail.'<header class="top"><a class="brand" href="/aivisiory/'.$publicLang.'/">AIVisiory<span>.com</span></a>'.\AIVisiory\Account\CabinetMenu::render($scope['account']??[],$locale,$role,$csrf,$firstId).'</header><main class="shell"><header class="cr-picker">'.$switcher.$finder.'</header><div class="cr-tools">'.$crumbs.$localeNav.'</div>';
+  $pageAssets=$firstId&&isset($scope['overview'])?
+    '<link rel="stylesheet" href="/aivisiory/assets/css/project-pages.css"><script defer src="/aivisiory/assets/js/project-pages.js"></script>':'';
+  $html='<!doctype html><html lang="'.$e($locale).'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIVisiory — '.$e($title).'</title><link rel="stylesheet" href="/aivisiory/assets/css/dashboard.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/approved-workspace-v813.css"><link rel="stylesheet" href="/aivisiory/assets/css/cabinet.css"><script src="/aivisiory/assets/js/cabinet.js" defer></script>'.\AIVisiory\Account\SessionTabs::script('',$role).'<link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script><link rel="stylesheet" href="/aivisiory/assets/css/grid.css">'.$pageAssets.'</head><body class="client-dashboard"><a class="skip-reports" href="#recent-reports">'.$skip.'</a>'.$rail.'<header class="top"><a class="brand" href="/aivisiory/'.$publicLang.'/">AIVisiory<span>.com</span></a>'.\AIVisiory\Account\CabinetMenu::render($scope['account']??[],$locale,$role,$csrf,$firstId).'</header><main class="shell"><header class="cr-picker">'.$switcher.$finder.'</header><div class="cr-tools">'.$crumbs.$localeNav.'</div>';
   if ($welcome) {
    [$hero,$intro,$cta,$features]=match($locale){
     'ru'=>['Что мешает сайту расти в поиске?','AIVisiory помогает проверить страницы, найти потери трафика и составить план исправлений. Выберите сайт сверху или добавьте новый проект.','Добавить проект',['Аудит страниц'=>'Проверьте заголовки, описания, доступность и разметку.','Поиск и ИИ'=>'Изучите поисковые запросы, видимость в ИИ и данные GSC и GA4 после подключения.','План работ'=>'Распределите задачи по приоритету, задайте сроки и проверьте результат.']],
@@ -291,7 +338,7 @@ final class DashboardView {
   $html.=DashboardLocalization::translate($forms,$locale);
   $html.=DashboardLocalization::translate($reportSection.'<section class="panel"><h2>'.$e($locale==='ru'?'Локальный анализ страниц':($locale==='uk'?'Локальний аналіз сторінок':'Local page analysis')).'</h2><p><a href="'.$e($workflowLink).'">'.$e($workflowLabel).'</a></p></section>',$locale);
   }
-  $more='<section class="panel"><h2>'.$e($d['projects']).'</h2>'.$paging.'<div class="table-scroll" tabindex="0" role="region" aria-label="'.$e($d['projects']).'"><table><thead><tr><th scope="col">'.$e($d['site']).'</th><th scope="col">'.$e($d['added']).'</th><th scope="col">HTML / 100</th><th scope="col">'.$e($d['status']).'</th></tr></thead><tbody>'.$items.'</tbody></table></div></section><p class="footnote">Данные проектов поступают из MySQL с проверкой принадлежности пользователю. Демо-показатели не используются.</p></main></body></html>';
+  $more='<section class="panel"><h2>'.$e($d['projects']).'</h2>'.$paging.$table.'</section><p class="footnote">Данные проектов поступают из MySQL с проверкой принадлежности пользователю. Демо-показатели не используются.</p></main></body></html>';
   return $html.DashboardLocalization::translate($more,$locale);
  }
 }

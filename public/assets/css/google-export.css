@@ -65,3 +65,12 @@ th:first-child,td:first-child{white-space:normal;text-align:left;min-width:160px
  #ga4-landing-breakdown td:first-child{background:#fff}
  #ga4-landing-breakdown th:first-child{z-index:1}
 }
+
+.ge-scope{overflow-wrap:anywhere}
+.ge-main .ge-week .item{gap:.7rem;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.ge-main .ge-week .item span:first-child{flex:1 1 auto}
+.ge-main .ge-week .item b{white-space:nowrap}
+@media(min-width:1100px){
+ .ge-main #ge-search:has(#ge-calendar) .ge-plot{grid-column:1/-1}
+ .ge-main #ge-search #ge-calendar{grid-column:1}
+}

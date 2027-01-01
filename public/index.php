@@ -16,6 +16,61 @@ if(($_SERVER['REQUEST_METHOD']??'')==='GET'&&isset($_SERVER['HTTP_X_DASHBOARD_TA
  session_abort();
  http_response_code($status);exit;
 }
+// Refresh only the signed-in user's service reports for the active project.
+if(isset($_GET['service_fragment'])){
+ header('Content-Type: application/json; charset=utf-8');
+ if(($_SERVER['REQUEST_METHOD']??'')!=='GET'){
+  header('Allow: GET');http_response_code(405);echo '{"error":true}';exit;
+ }
+ try{
+  $db=SessionGuard::touchAndConnect();
+  $identity=Security::requireIdentity($_SESSION);
+  session_write_close();
+  $locale=\AIVisiory\Dashboard\DashboardLocalization::locale($_GET['lang']??null);
+  $project=filter_var($_GET['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+  if($_GET['service_fragment']!=='1'||!$project)throw new InvalidArgumentException('INVALID_ID');
+  require_once __DIR__.'/../src/Dashboard/HistoryReturn.php';
+  $seo=array_filter(\AIVisiory\Dashboard\HistoryReturn::filters($_GET),static fn($key)=>str_starts_with($key,'report_'),ARRAY_FILTER_USE_KEY);
+  $db->beginTransaction();
+  Security::lockProjectAccess($db,$identity['tenant_id'],$identity['user_id'],$project,activeOnly:true);
+  $list=ProjectRepository::serviceHistory($db,$identity['tenant_id'],$identity['user_id'],$project,$_GET);
+  $db->commit();
+  echo json_encode(['project'=>(string)$project,'lang'=>$locale,'query'=>$list['query'],
+   'html'=>DashboardView::services($list['rows'],$project,$locale,$list,$seo,true)],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
+ }catch(Throwable $e){
+  if(isset($db)&&$db->inTransaction())$db->rollBack();
+  http_response_code($e instanceof InvalidArgumentException?400:Security::errorCode($e));
+  echo '{"error":true}';
+ }
+ exit;
+}
+// The site-page list has its own small response. Do not load other dashboard panels.
+if(isset($_GET['queue_fragment'])){
+ header('Content-Type: application/json; charset=utf-8');
+ if(($_SERVER['REQUEST_METHOD']??'')!=='GET'){
+  header('Allow: GET');http_response_code(405);echo '{"error":true}';exit;
+ }
+ try{
+  $db=SessionGuard::touchAndConnect();
+  $identity=Security::requireIdentity($_SESSION);
+  session_write_close();
+  $locale=\AIVisiory\Dashboard\DashboardLocalization::locale($_GET['lang']??null);
+  $project=filter_var($_GET['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+  if($_GET['queue_fragment']!=='1'||!$project)throw new InvalidArgumentException('INVALID_ID');
+  require_once __DIR__.'/../src/Dashboard/ProjectOverview.php';
+  $db->beginTransaction();
+  Security::lockProjectAccess($db,$identity['tenant_id'],$identity['user_id'],$project,activeOnly:true);
+  $list=\AIVisiory\Dashboard\ProjectOverview::pageList($db,$identity['tenant_id'],$project,$_GET);
+  $db->commit();
+  echo json_encode(['project'=>(string)$project,'lang'=>$locale,'query'=>$list['query'],
+      'html'=>\AIVisiory\Dashboard\ProjectOverview::listContent($list,$project,$locale)],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
+ }catch(Throwable $e){
+  if(isset($db)&&$db->inTransaction())$db->rollBack();
+  http_response_code($e instanceof InvalidArgumentException?400:Security::errorCode($e));
+  echo '{"error":true}';
+ }
+ exit;
+}
 try {$db=SessionGuard::touchAndConnect();$identity=Security::requireIdentity($_SESSION);}catch(Throwable $e){SessionGuard::pageFailure($e,$_GET['lang']??'ru');}
 $locale=\AIVisiory\Dashboard\DashboardLocalization::locale($_GET['lang']??null);
 function dashboardError(int $status,string $locale,string $message,int $project=0):never {
@@ -32,9 +87,22 @@ try {
  if($role===null)dashboardError(403,$locale,['en'=>'Access denied','ru'=>'Нет доступа','uk'=>'Немає доступу'][$locale]);
  if(($_SERVER['REQUEST_METHOD']??'')==='GET' && ($_GET['project_menu']??'')==='1'){
   require_once __DIR__.'/../src/Ui/ProjectBar.php';
-  $items=\AIVisiory\Ui\ProjectBar::options($db,$identity['tenant_id'],$identity['user_id']);
+  $selected=filter_var($_GET['project_id']??0,FILTER_VALIDATE_INT,['options'=>['min_range'=>0]]);
+  if($selected===false)throw new InvalidArgumentException('INVALID_ID');
+  if(($_GET['projects_only']??'')==='1'){
+   session_write_close();
+   header('Content-Type: application/json; charset=utf-8');
+   try{
+    $batch=\AIVisiory\Ui\ProjectBar::search($db,$identity['tenant_id'],$identity['user_id'],$selected,
+     $_GET['project_search']??'',$_GET['search_page']??1);
+    echo json_encode($batch,JSON_THROW_ON_ERROR);
+   }catch(InvalidArgumentException){
+    http_response_code(400);echo '{"error":true}';
+   }
+   exit;
+  }
+  $items=\AIVisiory\Ui\ProjectBar::options($db,$identity['tenant_id'],$identity['user_id'],$selected);
   $account=CabinetMenu::load($db,$identity['user_id']);
-  $selected=(int)($_GET['project_id']??0);
   if(!in_array($selected,array_map('intval',array_column($items,'id')),true))$selected=0;
   $menu=CabinetMenu::render($account,$locale,$role,Security::csrfToken(),$selected);
   header('Content-Type: application/json; charset=utf-8');
@@ -49,7 +117,7 @@ try {
  require_once __DIR__.'/../src/Ui/ProjectBar.php';
  $input=['lang'=>$locale]+$_GET;
  foreach(['report_url','report_status','report_sort','report_from','report_to','report_page',
-          'service_kind','service_number','service_state','service_order','service_from','service_to','service_page','service_blocks','report_blocks'] as $key){
+          'service_q','service_kind','service_number','service_state','service_order','service_from','service_to','service_page','service_blocks','report_blocks'] as $key){
   if(!isset($input[$key])&&isset($input['keep_'.$key]))$input[$key]=$input['keep_'.$key];
  }
  $integer=static function(string $key,int $default)use($input):int {
@@ -58,12 +126,15 @@ try {
   if($n===false)throw new InvalidArgumentException('INVALID_ID');
   return $n;
  };
- $scope=ProjectRepository::dashboardPage($db,$identity['tenant_id'],$identity['user_id'],$integer('project_id',0),$integer('project_page',1),$input);
- if(!$scope)dashboardError(404,$locale,['en'=>'Project unavailable','ru'=>'Проект недоступен','uk'=>'Проєкт недоступний'][$locale]);
- $scope['explicit_project']=$integer('project_id',0);
- $active=$scope['active'];
- $scope['account']=CabinetMenu::load($db,$identity['user_id']);
- $scope['all_options']=\AIVisiory\Ui\ProjectBar::options($db,$identity['tenant_id'],$identity['user_id']);
+ if(isset($_GET['project_fragment'])){
+  if(($_SERVER['REQUEST_METHOD']??'')!=='GET'){header('Allow: GET');http_response_code(405);exit;}
+  if($_GET['project_fragment']!=='1')throw new InvalidArgumentException('INVALID_FILTER');
+  $csrf=Security::csrfToken();
+  session_write_close();
+  $scope=ProjectRepository::dashboardPage($db,$identity['tenant_id'],$identity['user_id'],0,$integer('project_page',1),$input);
+  echo DashboardView::projectFragment($scope,$locale,$role,$csrf);
+  exit;
+ }
  foreach(['report_url','report_status','report_sort','report_from','report_to'] as $key){
   if(isset($input[$key])&&!is_string($input[$key]))throw new InvalidArgumentException('INVALID_FILTER');
  }
@@ -75,13 +146,31 @@ try {
  $page=$integer('report_page',1);
  $blocks=$integer('report_blocks',1);
  if($blocks>5)throw new InvalidArgumentException('INVALID_FILTER');
+ if(!in_array($sort,['newest','oldest','most_issues','fewest_issues','url','url_desc','score','low_score','passed','fewest_passed','progress','least_progress','done','least_done'],true))throw new InvalidArgumentException('INVALID_SORT');
+ if(isset($_GET['report_fragment'])){
+  if(($_SERVER['REQUEST_METHOD']??'')!=='GET'){header('Allow: GET');http_response_code(405);exit;}
+  $active=$integer('project_id',0);
+  if(!$active||$blocks!==1||$_GET['report_fragment']!=='1')throw new InvalidArgumentException('INVALID_FILTER');
+  session_write_close();
+  if(!ProjectRepository::activeProject($db,$identity['tenant_id'],$identity['user_id'],$active)){http_response_code(404);exit;}
+  require_once __DIR__.'/../src/Dashboard/HistoryReturn.php';
+  $keep=array_filter(\AIVisiory\Dashboard\HistoryReturn::filters($input),static fn($key)=>str_starts_with($key,'service_'),ARRAY_FILTER_USE_KEY);
+  $batch=RecentReports::pageForProject($db,$identity['tenant_id'],$identity['user_id'],$active,$page,20,$reportUrl,$reportStatus,$from,$to,$sort);
+  echo RecentReports::render($batch['rows'],$active,$locale,$reportUrl,$reportStatus,$batch['total'],$batch['page'],$batch['pages'],$from,$to,$sort,$keep);
+  exit;
+ }
+ $scope=ProjectRepository::dashboardPage($db,$identity['tenant_id'],$identity['user_id'],$integer('project_id',0),$integer('project_page',1),$input);
+ if(!$scope)dashboardError(404,$locale,['en'=>'Project unavailable','ru'=>'Проект недоступен','uk'=>'Проєкт недоступний'][$locale]);
+ $scope['explicit_project']=$integer('project_id',0);
+ $active=$scope['active'];
+ $scope['account']=CabinetMenu::load($db,$identity['user_id']);
+ $scope['all_options']=\AIVisiory\Ui\ProjectBar::options($db,$identity['tenant_id'],$identity['user_id'],$active);
  $scope['report_blocks']=$blocks;
- if(!in_array($sort,['newest','oldest','most_issues','fewest_issues','url','url_desc','score','low_score','passed','progress','done'],true))throw new InvalidArgumentException('INVALID_SORT');
  $result=$active?RecentReports::pageForProject($db,$identity['tenant_id'],$identity['user_id'],$active,$page,20,$reportUrl,$reportStatus,$from,$to,$sort,$blocks):['rows'=>[],'total'=>0,'page'=>1,'pages'=>1];
  if ($active && $scope['explicit_project']) {
   require_once __DIR__.'/../src/Dashboard/ProjectSnapshot.php';
   require_once __DIR__.'/../src/Dashboard/ProjectOverview.php';
-  $scope['overview']=\AIVisiory\Dashboard\ProjectOverview::load($db,$identity['tenant_id'],$identity['user_id'],$active,$input['queue']??'all',$integer('queue_page',1));
+  $scope['overview']=\AIVisiory\Dashboard\ProjectOverview::load($db,$identity['tenant_id'],$identity['user_id'],$active,$input['queue']??'all',$integer('queue_page',1),$input);
   $scope['snapshot']=\AIVisiory\Dashboard\ProjectSnapshot::load($db,$identity['tenant_id'],$identity['user_id'],$active);
   require_once __DIR__.'/../src/Seo/ProjectPlan.php';
   require_once __DIR__.'/../src/Dashboard/DailyTask.php';
