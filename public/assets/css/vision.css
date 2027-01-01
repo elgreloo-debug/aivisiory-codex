@@ -1129,6 +1129,7 @@ body .av-mast details.account-links>summary{border-radius:22px}
 #project-overview .av-factor-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.35rem .95rem;justify-self:stretch;font-size:.8rem}
 #project-overview .av-factor-links a:first-child{grid-column:auto;white-space:normal;color:#4b486f}
 #project-overview .av-factor-links a[href$="#factor-review"]{color:#a13e00}
+#project-overview .av-factor-links .page-warning{color:#913600;background:#fff2e5;border-radius:.4rem;padding:.18rem .45rem;overflow-wrap:anywhere;white-space:normal;max-width:100%}
 
 .av-issue-links{display:flex;flex-wrap:wrap;gap:.25rem .9rem;margin:.5rem 0;min-width:0}
 .av-issue-links a{display:inline-flex;align-items:center;color:#5034b9;font-size:.875rem;font-weight:600;min-height:36px;max-width:100%;overflow-wrap:anywhere;text-underline-offset:.2em}

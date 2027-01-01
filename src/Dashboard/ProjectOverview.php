@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace AIVisiory\Dashboard;
 
 use AIVisiory\Ui\CheckScore;
+require_once __DIR__.'/PageLanguage.php';
 use AIVisiory\Seo\StoredFactorCoverage;
 require_once __DIR__.'/../Seo/StoredFactorCoverage.php';
 require_once __DIR__.'/../Ui/CheckScore.php';
@@ -87,6 +88,7 @@ final class ProjectOverview
             }
         }
         $query=['queue'=>$queue,'queue_page'=>$page,'queue_search'=>$search,'queue_sort'=>$sort,'queue_dir'=>$direction];
+        PageLanguage::annotate($db,$tenant,$project,$rows);
         return compact('counts','rows','page','pages','queue','query');
     }
 
@@ -266,15 +268,27 @@ final class ProjectOverview
             $href=$done?$action.'&amp;url_id='.$id.'&amp;check_id='.(int)$row['check_id']:$run;
             $status=!$done?$t('Ожидает анализа','Очікує аналізу','Awaiting analysis'):
                 ($row['issues']?$t('Ошибки','Помилки','Issues').' · '.(int)$row['issues']:$t('Нет ошибок','Без помилок','No issues'));
+            $review=isset($row['duplicate'])||isset($row['text_language']);
+            if($done && !$row['issues'] && $review)$status=$t('Проверить','Перевірити','Review');
             $unrated=$done&&!$row['issues']&&!$row['passed'];
             if($unrated)$status=$t('Нет оценки','Немає оцінки','Not scored');
             $date=$done&&!empty($row['checked_at'])?
                 '<time datetime="'.$e(str_replace(' ','T',$row['checked_at'])).'Z">'.$e($row['checked_at']).' UTC</time>':'';
-            $out.='<div class="av-url" data-page-id="'.$id.'"><a href="'.$href.'">'.$e($row['url']).$date.'</a><a class="'.(!$done?'av-pending':($row['issues']?'av-issues':($unrated?'av-unrated':'av-clear'))).'" href="'.$href.'">'.$status.
+            $out.='<div class="av-url" data-page-id="'.$id.'"><a href="'.$href.'">'.$e($row['url']).$date.'</a><a class="'.(!$done?'av-pending':($row['issues']||$review?'av-issues':($unrated?'av-unrated':'av-clear'))).'" href="'.$href.'">'.$status.
                 ($row['score']===null?'':' · '.round((float)$row['score']).'/100').'</a><a href="'.$run.'">'.
                 ($done?$t('Повторить','Повторити','Recheck'):$t('Проверить','Перевірити','Analyze')).' →</a>';
             $out.='<div class="av-factor-links"><a href="'.$work.'&amp;url_id='.$id.'#page-keywords">'.
                 $t('Ключевые слова','Ключові слова','Keywords').'</a>';
+            if(isset($row['duplicate'])){
+                $peer=$row['duplicate'];
+                $out.='<a class="page-warning" href="'.$action.'&amp;url_id='.$peer['id'].'&amp;check_id='.$peer['check_id'].'">'.
+                    $t('Дубль текста','Дубль тексту','Duplicate text').' · '.$e(parse_url($peer['url'],PHP_URL_PATH)).' →</a>';
+            }
+            if(isset($row['text_language'])){
+                $out.='<span class="page-warning">'.($row['text_language']==='uk'?
+                    $t('Проверьте перевод · в русской версии текст похож на украинский','Перевірте переклад · у російській версії текст схожий на український','Check translation · the Russian page appears to be in Ukrainian'):
+                    $t('Проверьте перевод · в украинской версии текст похож на русский','Перевірте переклад · в українській версії текст схожий на російський','Check translation · the Ukrainian page appears to be in Russian')).'</span>';
+            }
             if(isset($row['coverage'])){
                 $coverage=$row['coverage'];
                 $out.='<a href="'.$href.'#factor-measured">'.
