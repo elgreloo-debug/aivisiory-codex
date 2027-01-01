@@ -10,26 +10,64 @@ session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTP
 if(($_SERVER['REQUEST_METHOD']??'')==='GET'){
  $locale=\AIVisiory\Dashboard\DashboardLocalization::locale($_GET['lang']??null);
  header('Content-Type: text/html; charset=UTF-8');
- try{$db=SessionGuard::touchAndConnect();$identity=Security::requireIdentity($_SESSION);}catch(Throwable $e){SessionGuard::pageFailure($e,$locale);}
+ $fragment=($_GET['comparison_fragment']??null)==='1';
+ try{$db=SessionGuard::touchAndConnect();$identity=Security::requireIdentity($_SESSION);}
+ catch(Throwable $e){
+  if($fragment){http_response_code(Security::errorCode($e)===401?401:503);exit;}
+  SessionGuard::pageFailure($e,$locale);
+ }
  try{
-  if(ProjectRepository::membershipRole($db,$identity['tenant_id'],$identity['user_id'])===null)throw new RuntimeException('FORBIDDEN');
-  $projects=ProjectRepository::listForUser($db,$identity['tenant_id'],$identity['user_id']);
-  $projectId=(int)($projects[0]['id']??0);
-  if(isset($_GET['project_id'])){
-   $projectId=filter_var($_GET['project_id'],FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
-   if(!$projectId){http_response_code(400);exit;}
-   if(!in_array($projectId,array_map('intval',array_column($projects,'id')),true)){
-    $selected=ProjectRepository::activeProject($db,$identity['tenant_id'],$identity['user_id'],$projectId);
-    if(!$selected){http_response_code(404);exit;}
-    $projects[]=$selected;
-   }
+  $tenant=$identity['tenant_id'];$user=$identity['user_id'];
+  if(ProjectRepository::membershipRole($db,$tenant,$user)===null)throw new RuntimeException('FORBIDDEN');
+  $grid=ProjectComparisonView::historyGrid($_GET,$locale);
+  $modes=ProjectComparisonView::modes($locale);
+  $positiveId=static function(string $key):?int {
+   if(!isset($_GET[$key]))return null;
+   $id=filter_var($_GET[$key],FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+   if(!$id)throw new InvalidArgumentException('INVALID_SCOPE');
+   return $id;
+  };
+  $projectId=$positiveId('project_id');
+  $reportId=$positiveId('report_id');
+  $snapshot=$positiveId('comparison_snapshot');
+  if($grid->fragment){
+   if(!$projectId)throw new InvalidArgumentException('MISSING_PROJECT');
+   session_write_close();
+   $history=ProjectComparisonReportStore::history($db,$tenant,$projectId,$user,$grid,$modes,$snapshot);
+   echo ProjectComparisonView::historyTable($history,$grid,$projectId,$reportId,$snapshot);
+   exit;
+  }
+  $projects=ProjectRepository::listForUser($db,$tenant,$user);
+  $projectId??=(int)($projects[0]['id']??0);
+  if($projectId&&!in_array($projectId,array_map('intval',array_column($projects,'id')),true)){
+   $selected=ProjectRepository::activeProject($db,$tenant,$user,$projectId);
+   if(!$selected){http_response_code(404);exit;}
+   $projects[]=$selected;
+  }
+  $history=$projectId?ProjectComparisonReportStore::history($db,$tenant,$projectId,$user,$grid,$modes,$snapshot):[];
+  if(!$history&&$grid->page>1&&$projectId){
+   $grid=ProjectComparisonView::historyGrid(['comparison_page'=>'1']+$_GET,$locale);
+   $history=ProjectComparisonReportStore::history($db,$tenant,$projectId,$user,$grid,$modes,$snapshot);
   }
   $pages=[];
   if($projectId>0){$q=$db->prepare('SELECT pu.id,pu.url,s.captured_at,(SELECT MAX(c.id) FROM seo_page_checks c WHERE c.tenant_id=pu.tenant_id AND c.project_id=pu.project_id AND c.url_id=pu.id) AS check_id FROM project_urls pu INNER JOIN tenant_memberships tm ON tm.tenant_id=pu.tenant_id AND tm.user_id=? AND tm.revoked_at IS NULL INNER JOIN project_memberships pm ON pm.tenant_id=pu.tenant_id AND pm.project_id=pu.project_id AND pm.user_id=? AND pm.revoked_at IS NULL INNER JOIN seo_page_link_snapshots s ON s.tenant_id=pu.tenant_id AND s.project_id=pu.project_id AND s.url_id=pu.id WHERE pu.tenant_id=? AND pu.project_id=? ORDER BY pu.id DESC LIMIT 200');$q->execute([$identity['user_id'],$identity['user_id'],$identity['tenant_id'],$projectId]);foreach($q->fetchAll(PDO::FETCH_ASSOC) as $row)if((int)$row['check_id']>0)$pages[]=['id'=>(int)$row['id'],'url'=>(string)$row['url'],'check_id'=>(int)$row['check_id'],'snapshot_at'=>(string)$row['captured_at']];}
-  $report=null;$previousReport=null;$hasError=($_GET['error']??null)==='1';$history=$projectId>0?ProjectComparisonReportStore::listForUser($db,$identity['tenant_id'],$projectId,$identity['user_id']):[];$reportId=filter_var($_GET['report_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if($reportId&&$projectId>0){try{$report=ProjectComparisonReportStore::get($db,$identity['tenant_id'],$projectId,$identity['user_id'],$reportId);}catch(RuntimeException $e){if($e->getMessage()!=='COMPARISON_REPORT_NOT_FOUND')throw $e;$hasError=true;http_response_code(404);}if($report!==null)foreach($history as $item)if((int)$item['id']<$reportId&&(int)$item['target_url_id']===(int)$report['target_url_id']&&$item['comparison_mode']===$report['comparison_mode']){$previousReport=ProjectComparisonReportStore::get($db,$identity['tenant_id'],$projectId,$identity['user_id'],(int)$item['id']);break;}}
+  $report=null;$previousReport=null;$hasError=($_GET['error']??null)==='1';
+  if($reportId&&$projectId>0){
+   try{
+    $report=ProjectComparisonReportStore::get($db,$tenant,$projectId,$user,$reportId);
+    $previousReport=ProjectComparisonReportStore::previous($db,$tenant,$projectId,$user,$reportId);
+   }catch(RuntimeException $e){
+    if($e->getMessage()!=='COMPARISON_REPORT_NOT_FOUND')throw $e;
+    $hasError=true;http_response_code(404);
+   }
+  }
   if(($_GET['error']??null)==='1'&&http_response_code()===200)http_response_code(422);
-  echo ProjectComparisonView::render($projects,$pages,Security::csrfToken(),$locale,$projectId,$report,$hasError,$history,$previousReport);
- }catch(Throwable $e){if(getenv('AIVISIORY_ENV')==='test')error_log('project comparison GET failure: '.$e->__toString());http_response_code(503);$message=['en'=>'Comparison page temporarily unavailable.','ru'=>'Страница сравнения временно недоступна.','uk'=>'Сторінка порівняння тимчасово недоступна.'][$locale];echo '<!doctype html><html lang="'.$locale.'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIVisiory</title><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><body class="cabinet-access"><main><header><strong>AIVisiory.com</strong></header><section class="card"><p>'.$message.'</p></section></main></body></html>';}
+  echo ProjectComparisonView::render($projects,$pages,Security::csrfToken(),$locale,$projectId,$report,$hasError,$history,$previousReport,$grid,$snapshot);
+ }catch(InvalidArgumentException){http_response_code(400);exit;}
+ catch(Throwable $e){
+  if(Security::errorCode($e)===403){http_response_code(403);exit;}
+  if($fragment){http_response_code(503);exit;}
+  if(getenv('AIVISIORY_ENV')==='test')error_log('project comparison GET failure: '.$e->__toString());http_response_code(503);$message=['en'=>'Comparison page temporarily unavailable.','ru'=>'Страница сравнения временно недоступна.','uk'=>'Сторінка порівняння тимчасово недоступна.'][$locale];echo '<!doctype html><html lang="'.$locale.'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIVisiory</title><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><body class="cabinet-access"><main><header><strong>AIVisiory.com</strong></header><section class="card"><p>'.$message.'</p></section></main></body></html>';}
  exit;
 }
 header('Content-Type: application/json; charset=utf-8');

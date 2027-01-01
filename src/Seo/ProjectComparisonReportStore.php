@@ -6,6 +6,7 @@ require_once __DIR__.'/PageReportContract.php';
 require_once __DIR__.'/../Dashboard/ProjectRepository.php';
 use AIVisiory\Dashboard\ProjectRepository;
 use AIVisiory\Security\Security;
+use AIVisiory\Ui\Grid;
 
 /** Stores bounded, non-billable project comparisons with membership-scoped reads. */
 final class ProjectComparisonReportStore {
@@ -49,9 +50,65 @@ final class ProjectComparisonReportStore {
   if(!ProjectRepository::activeProject($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
   $q=$db->prepare('SELECT id,target_url_id,base_report_id,comparison_mode,source,created_at,report_json FROM project_comparison_reports WHERE id=? AND tenant_id=? AND project_id=? AND user_id=? LIMIT 1');
   $q->execute([$reportId,$tenant,$project,$user]);$row=$q->fetch(\PDO::FETCH_ASSOC);if(!$row)throw new \RuntimeException('COMPARISON_REPORT_NOT_FOUND');
+  return self::decode($row);
+ }
+
+ /** The closest older report for this exact page and mode, regardless of the history search or cursor. */
+ public static function previous(\PDO $db,int $tenant,int $project,int $user,int $reportId):?array {
+  if(min($tenant,$project,$user,$reportId)<1)throw new \InvalidArgumentException('INVALID_COMPARISON_REPORT_ID');
+  if(!ProjectRepository::activeProject($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
+  // Never include report_json in a filesort. One real 349-factor document can
+  // exceed MySQL's sort buffer. Select the predecessor ID, then read one row.
+  $q=$db->prepare('SELECT r.id,r.target_url_id,r.base_report_id,r.comparison_mode,r.source,r.created_at,r.report_json
+    FROM project_comparison_reports r
+    WHERE r.id=(
+      SELECT MAX(prev.id) FROM project_comparison_reports selected
+      JOIN project_comparison_reports prev ON prev.tenant_id=selected.tenant_id AND prev.project_id=selected.project_id
+        AND prev.user_id=selected.user_id AND prev.target_url_id=selected.target_url_id
+        AND prev.comparison_mode=selected.comparison_mode AND prev.id<selected.id
+      WHERE selected.id=? AND selected.tenant_id=? AND selected.project_id=? AND selected.user_id=?
+    )');
+  $q->execute([$reportId,$tenant,$project,$user]);
+  $row=$q->fetch(\PDO::FETCH_ASSOC);
+  return $row?self::decode($row):null;
+ }
+
+ private static function decode(array $row):array {
   $row['id']=(int)$row['id'];$row['target_url_id']=(int)$row['target_url_id'];$row['base_report_id']=(int)$row['base_report_id'];$row['report']=json_decode((string)$row['report_json'],true,128,JSON_THROW_ON_ERROR);unset($row['report_json']);
   if(($row['report']['source']??null)!=='LIVE_HTML'||!is_string($row['report']['url']??null)||$row['report']['url']==='')throw new \RuntimeException('INVALID_STORED_COMPARISON_REPORT');
   return $row;
+ }
+
+ /** Fetch metadata only. Keep additions out of the next slice, even when sorting by URL or date. */
+ public static function history(\PDO $db,int $tenant,int $project,int $user,Grid $grid,array $modes,?int $snapshot=null):array {
+  if(min($tenant,$project,$user)<1||$grid->limit!==20||($snapshot!==null&&$snapshot<1))
+   throw new \InvalidArgumentException('INVALID_COMPARISON_HISTORY_SCOPE');
+  if(!ProjectRepository::activeProject($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
+  $scope=[$tenant,$project,$user];
+  $params=$scope;
+  $cursor='(SELECT MAX(id) FROM project_comparison_reports WHERE tenant_id=? AND project_id=? AND user_id=?)';
+  $bound='';
+  if($snapshot===null) {
+   $params=array_merge($scope,$scope);
+  } else {
+   $cursor=(string)$snapshot;
+   $bound=' AND r.id<=?';
+   $params[]=$snapshot;
+  }
+  $mode=Grid::eventLabels($db,'r.comparison_mode',$modes);
+  $filter=$grid->filter(["CONCAT('#',r.id)",$mode,'pu.url','r.created_at'],$params);
+  $order=$grid->order(['id'=>'r.id','mode'=>$mode,'url'=>'pu.url','date'=>'r.created_at'],'r.id DESC');
+  $q=$db->prepare("SELECT r.id,r.target_url_id,r.comparison_mode,r.created_at,pu.url AS target_url,
+      COUNT(*) OVER() AS total,$cursor AS snapshot
+    FROM project_comparison_reports r
+    JOIN project_urls pu ON pu.id=r.target_url_id AND pu.tenant_id=r.tenant_id AND pu.project_id=r.project_id
+    JOIN projects p ON p.id=r.project_id AND p.tenant_id=r.tenant_id AND p.archived_at IS NULL
+    JOIN project_memberships pm ON pm.tenant_id=r.tenant_id AND pm.project_id=r.project_id AND pm.user_id=r.user_id AND pm.revoked_at IS NULL
+    JOIN tenant_memberships tm ON tm.tenant_id=r.tenant_id AND tm.user_id=r.user_id AND tm.revoked_at IS NULL
+    WHERE r.tenant_id=? AND r.project_id=? AND r.user_id=?$bound$filter
+    ORDER BY $order LIMIT 20 OFFSET $grid->offset");
+  $q->execute($params);
+  return $q->fetchAll(\PDO::FETCH_ASSOC);
  }
 
  /** Returns only this customer's recent saved comparisons within the selected project. */

@@ -1,0 +1,12 @@
+body main .notice-filter{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:0}
+body main .notice-filter a{margin-inline-start:auto}
+body main #notice_rows .notice-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .9rem}
+body main #notice_rows .notice-actions form{background:none;padding:0;border:0;box-shadow:none;margin:0}
+body main #notice_rows .notice-actions button{padding:.45rem .7rem;font-size:.86rem;font-weight:600;color:#4937b8;background:#f5f3ff;border:1px solid #d9d3fa;border-radius:.55rem;white-space:normal;min-height:40px}
+body main #notice_rows .notice-actions button:hover{background:#ebe7ff}
+body main #notice_rows .notice-unread{display:inline-block;font-weight:600;font-size:.85rem;color:#4937b8;background:#f1efff;border-radius:.5rem;padding:.15rem .45rem}
+body main #notice_rows .notice-read{color:#50627a}
+@media(max-width:720px){
+ body main #notice_rows table.aiv-responsive td:nth-child(4){grid-column:1/-1}
+ body main #notice_rows .notice-actions button{min-height:44px}
+}

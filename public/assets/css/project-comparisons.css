@@ -1,0 +1,12 @@
+.comparison-page .panel{min-width:0;margin-block:1rem;scroll-margin-top:5.5rem;overflow-wrap:anywhere}
+.comparison-page .panel h2{margin-top:.1rem}
+.comparison-page main :is(form,fieldset,select,input,button){min-width:0;max-width:100%}
+.comparison-page main button{white-space:normal;overflow-wrap:anywhere}
+.comparison-page main h1{overflow-wrap:anywhere}
+.comparison-page .comparison-delta{padding:1rem;border-radius:.7rem;border:1px solid #cde8dd;background:#f1faf6;color:#155543}
+.comparison-page .comparison-delta h3{margin-top:0}
+.comparison-page .comparison-delta p:last-child{margin-bottom:0}
+@media(max-width:720px){
+ .comparison-page #comparison-report-id{width:100%}
+ .comparison-page :is(.top,.top nav){display:flex;flex-wrap:wrap;gap:.45rem;max-width:100%}
+}
