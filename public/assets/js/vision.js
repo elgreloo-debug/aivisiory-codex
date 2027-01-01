@@ -1766,6 +1766,31 @@ function reportControls(){
   feedback.setAttribute('aria-live','polite');
   results.before(feedback);
   const fields=['report_url','report_from','report_to','report_sort','report_status','report_page'];
+  const filterKey=params=>JSON.stringify(fields.slice(0,-1).map(key=>params.get(key)));
+  let applied=filterKey(new URLSearchParams(new FormData(form)));
+  // Show all appended checks, but restore at most five batches per MySQL request.
+  function reportWindow(grid,params){
+    const rows=all('tbody tr',grid);
+    if(rows.length<=20)return;
+    const first=Number(grid.dataset.reportPage),last=first+Math.ceil(rows.length/20)-1;
+    const start=Math.max(first,last-4),blocks=last-start+1;
+    const range=q('nav [aria-current=page]',grid);
+    if(range)range.textContent=first+'–'+last+' / '+Math.ceil(Number(grid.dataset.total)/20);
+    if(params){
+      params.set('report_page',String(start));
+      params.set('report_blocks',String(blocks));
+    }
+    for(const row of rows.slice((start-first)*20)){
+      for(const anchor of all('a[href]',row)){
+        const target=new URL(anchor.href);
+        if(target.origin!==location.origin||!target.searchParams.has('check_id'))continue;
+        target.searchParams.set('report_page',String(start));
+        target.searchParams.set('report_blocks',String(blocks));
+        anchor.href=target.href;
+      }
+    }
+  }
+  reportWindow(results);
   function remember(params){
     const apply=url=>{
       for(const field of [...fields,'report_blocks']){
@@ -1798,11 +1823,14 @@ function reportControls(){
     results.removeAttribute('aria-busy');
     feedback.textContent='';
   }
-  async function load(append=false,focusColumn=-1){
+  async function load(append=false,focusColumn=-1,restart=false){
     cancel();
     if(!form.checkValidity())return;
     const url=new URL(form.action);
     const params=new URLSearchParams(new FormData(form));
+    const requested=filterKey(params);
+    // Retry a failed filter from the beginning instead of mixing different orders.
+    if(append&&requested!==applied){append=false;restart=true;}
     const existing=q('tbody',results);
     const page=+results.dataset.reportPage;
     if(append)params.set('report_page',String(page+existing.rows.length/20));
@@ -1837,24 +1865,35 @@ function reportControls(){
         const more=q('tbody',next);
         const ids=new Set([...existing.rows].map(row=>row.dataset.checkId));
         if(next.dataset.total!==results.dataset.total||!more||next.dataset.reportPage!==params.get('report_page')||
-           [...more.rows].some(row=>ids.has(row.dataset.checkId)))return load();
+           [...more.rows].some(row=>ids.has(row.dataset.checkId)))return load(false,-1,true);
         added=more.rows[0];
-        // Retain individual return links for the page each check originally belonged to.
+        const previous=q('nav a:not([data-report-more])',next);
+        if(previous){
+          if(page===1)previous.remove();
+          else{
+            const target=new URL(previous.href);
+            target.searchParams.set('report_page',String(page-1));
+            previous.href=target.href;
+          }
+        }
         more.prepend(...existing.rows);
         next.dataset.reportPage=String(page);
-        params.set('report_page',String(page));
+        reportWindow(next,params);
       }
+      const focusMore=document.activeElement===q('[data-report-more]',results);
       results.replaceWith(next);
       results=next;
+      applied=requested;
       columns();
       const scroll=q('.table-scroll',results);
       if(scroll)scroll.scrollLeft=left;
-      if(added){added.tabIndex=-1;added.focus({preventScroll:true});}
+      if(restart)added=q('tbody tr',results);
+      if(added&&focusMore){added.tabIndex=-1;added.focus();}
       if(focusColumn>=0)all('[data-report-sort]',results)[focusColumn]?.focus({preventScroll:true});
       updatePresets();
       remember(params);
       drawReportCharts();
-      feedback.textContent='';
+      feedback.textContent=restart?t('Список обновлён с первой страницы.','Список оновлено з першої сторінки.','List refreshed from the first page.'):'';
     }catch{
       if(revision===id)feedback.textContent=t('Не удалось обновить отчёты. Повторите поиск.',
         'Не вдалося оновити звіти. Повторіть пошук.','Could not refresh reports. Try searching again.');

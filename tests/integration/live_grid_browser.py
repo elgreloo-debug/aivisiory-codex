@@ -9,6 +9,45 @@ from local_browser_fixture import fixture
 if not __debug__ or os.environ.get('AIVISIORY_ENV') != 'test' or os.getenv('AIVISIORY_DISPOSABLE_DB') != 'YES':
     raise RuntimeError('Test environment required')
 base = 'http://127.0.0.1:' + str(int(os.environ['PUBLIC_TEST_PORT']))
+def recent_windows(p,lang):
+    """Keep appended reports across reloads and retry a failed sort from the start."""
+    original=p.url
+    rows=p.locator('#recent-reports tbody tr')
+    more=p.locator('#recent-reports [data-report-more]')
+    current=p.locator('#recent-reports [aria-current=page]')
+    def ids():
+        return rows.evaluate_all('rs=>rs.map(r=>r.dataset.checkId)')
+    loaded=ids()
+    for count,blocks in [(40,2),(57,3)]:
+        with p.expect_response(lambda r:'report_fragment=1' in r.url) as response:
+            more.press('Enter')
+        assert response.value.status==200 and response.value.text().count('data-check-id=')==count-len(loaded)
+        expect(rows).to_have_count(count)
+        expect(rows.nth(len(loaded))).to_be_focused()
+        assert ids()[:len(loaded)]==loaded and len(set(ids()))==count
+        loaded=ids()
+        assert f'report_blocks={blocks}' in p.url
+        expect(current).to_have_text(f'1–{blocks} / 3')
+        p.reload()
+        assert ids()==loaded
+        expect(current).to_have_text(f'1–{blocks} / 3')
+    assert not more.count()
+    for selector in ('#recent-reports tbody tr:first-child a:last-child','main nav a[href*="/dashboard?"]'):
+        with p.expect_navigation(wait_until='domcontentloaded'):
+            p.click(selector)
+    assert ids()==loaded
+    p.goto(original)
+    p.route('**/dashboard?*report_fragment=1*',lambda route:route.fulfill(status=503,body=''),times=1)
+    p.select_option('#recent-reports [name=report_sort]','oldest')
+    feedback=p.locator('#recent-reports .av-report-feedback')
+    expect(feedback).to_contain_text({'en':'Could not refresh','ru':'Не удалось','uk':'Не вдалося'}[lang])
+    with p.expect_response(lambda r:'report_fragment=1' in r.url) as retry:
+        more.press('Enter')
+    assert 'report_page=' not in retry.value.url
+    expect(rows.first).to_be_focused()
+    assert ids()==loaded[::-1][:20] and 'report_blocks=' not in p.url
+    print('PASS',lang,'57 reports, restore, return, failed sort retry',flush=True)
+
 def preview_races(p,root,rows,request):
     """Return delayed GET and POST responses in reverse order without starting a job."""
     first,second=rows.nth(0),rows.nth(1)
@@ -124,6 +163,8 @@ with subprocess.Popen([os.environ['PHP_BIN'], '-r', script], stdin=subprocess.PI
                 ('dashboard','project_',20,25,['site','added','checks','urls','score'])]:
                 path=f'{base}/aivisiory/{route}?lang={lang}&project_id={project}'
                 if route=='dashboard':
+                    assert p.goto(path).status==200
+                    recent_windows(p,lang)
                     assert p.goto(path).status==200
                     assert p.locator('[data-grid="project_"] tbody tr').count()==5
                     queue=p.locator('#av-page-results .av-url[data-page-id]')
