@@ -2,18 +2,22 @@
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/../Json.php';
+require_once __DIR__.'/ReportBudget.php';
 /** Bounded, formula-safe CSV of an authorized stored service report. */
 final class Csv {
  public static function render(array $record):string {
   $json=\AIVisiory\Serialization\Json::encode($record,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);
-  if(strlen($json)>1048576)throw new \InvalidArgumentException('REPORT_TOO_LARGE');
+  $report=$record['result']??[];
+  $search=is_array($report)&&ReportBudget::isLocalSearch((string)($report['service']??''),$report);
+  $maxFields=$search?120000:10000;
+  if(strlen($json)>($search?ReportBudget::SEARCH_BYTES+65536:1048576))throw new \InvalidArgumentException('REPORT_TOO_LARGE');
   $stream=fopen('php://temp/maxmemory:1048576','w+');
   if($stream===false)throw new \RuntimeException('CSV_STREAM_UNAVAILABLE');
   try {
    fputcsv($stream,['field','value'],',','"','');
    $count=0;
-   $walk=static function(mixed $value,string $path,int $depth)use(&$walk,&$count,$stream):void {
-    if($depth>12||$count>10000)throw new \InvalidArgumentException('REPORT_TOO_COMPLEX');
+   $walk=static function(mixed $value,string $path,int $depth)use(&$walk,&$count,$stream,$maxFields):void {
+    if($depth>12||$count>$maxFields)throw new \InvalidArgumentException('REPORT_TOO_COMPLEX');
     if(is_array($value)){
      foreach($value as $key=>$child){
       $segment=(string)$key;

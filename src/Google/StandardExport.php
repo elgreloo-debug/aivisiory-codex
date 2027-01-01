@@ -1,0 +1,170 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\Google;
+
+use AIVisiory\Services\LocalDataProcessors as Processor;
+use AIVisiory\ServiceWorkbench\Input;
+require_once __DIR__.'/../Services/LocalDataProcessors.php';
+
+/** Read independent Google report dimensions. Never infer a URL from a title or query. */
+final class StandardExport
+{
+    private static function check(bool $ok): void
+    {
+        if (!$ok) throw new \InvalidArgumentException('INVALID_GOOGLE_EXPORT');
+    }
+
+    private static function rows(string $text): \Generator
+    {
+        self::check(strlen($text)<=2097152 && !str_contains($text,"\0") && mb_check_encoding($text,'UTF-8'));
+        $fp=fopen('php://temp','w+');
+        try {
+            fwrite($fp,str_starts_with($text,"\xEF\xBB\xBF")?substr($text,3):$text);
+            rewind($fp);
+            while (($row=fgetcsv($fp,null,',','"',''))!==false) {
+                if ($row!==[null]) yield $row;
+            }
+        } finally { fclose($fp); }
+    }
+
+    private static function countValue(string $s): int
+    {
+        self::check((bool)preg_match('/^\d{1,11}$/D',$s));
+        return (int)$s;
+    }
+
+    public static function ga4(string $text,string $host): array
+    {
+        $views=$events=$keys=0;
+        $columns=[];$titles=[];$dates=[];$header=null;$matched=false;
+        foreach (self::rows($text) as $row) {
+            if (!$header) {
+                if (str_starts_with($row[0],'#')) {
+                    if (preg_match('/^# (?:Ресурс|Property|Ресурс GA4):\s*(\S+)/ui',$row[0],$m))
+                        $matched=strtolower($m[1])===strtolower($host);
+                    if (preg_match('/^# (Дата начала|Дата окончания|Дата початку|Дата завершення|Start date|End date): *(\d{4})(\d\d)(\d\d)$/iuD',$row[0],$m))
+                        $dates[preg_match('/начала|початку|Start/i',$m[1])?'start':'end']=Input::date("$m[2]-$m[3]-$m[4]");
+                    continue;
+                }
+                self::check($matched && isset($dates['start'],$dates['end']) && $dates['start']<=$dates['end']);
+                self::check(in_array($row[0],['Заголовок страницы и класс экрана','Назва сторінки й клас екрана','Page title and screen class'],true));
+                $header=$row;
+                foreach ([['Просмотры','Перегляди','Views'],['Количество событий','Кількість подій','Event count'],['Ключевые события','Ключові події','Key events']] as $labels) {
+                    $indexes=array_keys(array_intersect($header,$labels));
+                    self::check(count($indexes)===1);
+                    $columns[]=$indexes[0];
+                }
+                continue;
+            }
+            self::check(count($row)===count($header) && count($titles)<10000 && !isset($titles[$row[0]]) && strlen($row[0])<=4096);
+            $titles[$row[0]]=self::countValue($row[$columns[0]]);
+            $views+=$titles[$row[0]];
+            $events+=self::countValue($row[$columns[1]]);
+            self::check((bool)preg_match('/^\d{1,11}(?:\.\d{1,10})?$/D',$row[$columns[2]]));
+            $keys+=(float)$row[$columns[2]];
+        }
+        self::check((bool)$titles);
+        arsort($titles,SORT_NUMERIC);
+        return $dates+compact('views','events','keys','titles');
+    }
+
+    public static function search(string $path,string $host): array
+    {
+        self::check(filesize($path)<=2097152 && class_exists(\ZipArchive::class));
+        $zip=new \ZipArchive();
+        self::check($zip->open($path,\ZipArchive::RDONLY)===true);
+        $tables=[];
+        $remaining=8388608;
+        try {
+            self::check($zip->numFiles<=20);
+            for ($i=0;$i<$zip->numFiles;$i++) {
+                $name=$zip->getNameIndex($i);
+                if (!str_ends_with(strtolower($name),'.csv')) continue;
+                $info=$zip->statIndex($i);
+                $remaining-=$info['size'];
+                self::check($remaining>=0 && $info['size']<=2097152 && !$info['encryption_method']);
+                $text=$zip->getFromIndex($i,2097153);
+                self::check(is_string($text) && strlen($text)===$info['size'] && crc32($text)===$info['crc']);
+                $rows=self::rows($text);
+                $header=$rows->current();
+                $type=match($header[0]??''){
+                    'Дата','Date'=>'days',
+                    'Популярные запросы','Найпопулярніші запити','Top queries'=>'queries',
+                    'Популярные страницы','Найпопулярніші сторінки','Top pages'=>'pages',
+                    default=>null
+                };
+                if (!$type) continue;
+                self::check(!isset($tables[$type]) && count($header)===5 &&
+                    in_array($header[1],['Kлики','Клики','Clicks','Кліки'],true) &&
+                    in_array($header[2],['Показы','Покази','Impressions'],true) &&
+                    $header[3]==='CTR' && in_array($header[4],['Позиция','Позиція','Position'],true));
+                $table=[];
+                foreach ($rows as $index=>$row) {
+                    if (!$index) continue;
+                    self::check(count($row)===5 && $index<=1000);
+                    [$label,$c,$n,$ctr,$p]=$row;
+                    self::check(trim($label)!=='' && strlen($label)<=4096 && !isset($table[$label]));
+                    if ($type==='days') Input::date($label);
+                    if ($type==='pages') {
+                        $domain=strtolower((string)parse_url($label,PHP_URL_HOST));
+                        self::check(in_array(parse_url($label,PHP_URL_SCHEME),['http','https'],true) &&
+                            ($domain===$host || str_ends_with($domain,'.'.$host)));
+                    }
+                    $clicks=self::countValue($c);
+                    $impressions=self::countValue($n);
+                    $position=(float)$p;
+                    self::check($impressions>0 && $clicks<=$impressions && is_numeric($p) && $position>=1 && $position<=1000 &&
+                        str_ends_with($ctr,'%') && is_numeric(substr($ctr,0,-1)) && abs(100*$clicks/$impressions-(float)$ctr)<=0.00501);
+                    $table[$label]=compact('clicks','impressions','position');
+                }
+                self::check((bool)$table);
+                $tables[$type]=$table;
+            }
+        } finally { $zip->close(); }
+        self::check(isset($tables['days'],$tables['pages'],$tables['queries']));
+        ['days'=>$days,'pages'=>$pages,'queries'=>$queries]=$tables;
+        ksort($days);
+        $start=array_key_first($days);$end=array_key_last($days);
+        $clicks=array_sum(array_column($days,'clicks'));
+        $impressions=array_sum(array_column($days,'impressions'));
+        $position=0;
+        foreach ($days as $date=>$row) {
+            $position+=$row['position']*$row['impressions'];
+            $history[]=['date'=>$date,'value'=>$row['clicks']];
+        }
+        $position/=$impressions;
+        foreach ($queries as $query=>$row) $metrics[]=['query'=>(string)$query]+$row;
+        $result=compact('start','end','clicks','impressions','position','days','pages','queries');
+        foreach (['ctr_opportunities','ranking_opportunities'] as $service) {
+            $run=Processor::run($service,['gsc_metrics'=>$metrics])['result'];
+            $result[$service]=$run['opportunities'];
+        }
+        // The processor accepts up to 365 points. Overlap one day at chunk boundaries.
+        $history=array_values($history);
+        $result['alerts']=[];
+        for ($i=0;$i<count($history)-1;$i+=364) {
+            $batch=array_slice($history,$i,365);
+            $alerts=Processor::run('decline_detection',['history'=>$batch])['result']['alerts'];
+            array_push($result['alerts'],...$alerts);
+        }
+        $length=(new \DateTimeImmutable($start))->diff(new \DateTimeImmutable($end))->days+1;
+        if ($length===count($days) && $length>=14) {
+            $windows=[];
+            foreach ([array_slice($days,0,7,true),array_slice($days,-7,null,true)] as $week) {
+                $windows[]=['start'=>array_key_first($week),'end'=>array_key_last($week),
+                    'clicks'=>array_sum(array_column($week,'clicks')),
+                    'impressions'=>array_sum(array_column($week,'impressions'))];
+            }
+            $result['windows']=$windows;
+            foreach (['clicks','impressions'] as $metric) {
+                $series=[];
+                foreach ($windows as $week) $series[]=['date'=>$week['end'],'value'=>$week[$metric]];
+                // Only compare aggregate totals. No query can be attributed to either week.
+                $result['growth'][$metric]=Processor::run('growth_opportunities',[
+                    'history'=>$series,'keywords'=>[]
+                ])['result']['trend'];
+            }
+        }
+        return $result;
+    }
+}

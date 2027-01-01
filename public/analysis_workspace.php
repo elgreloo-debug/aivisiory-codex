@@ -22,7 +22,9 @@ Security::headers();header('Content-Type: text/html; charset=UTF-8');header('Cac
 $psiPost=($_SERVER['REQUEST_METHOD']??'')==='POST'&&($_GET['psi']??null)==='1'
  &&isset($_GET['project_id'])&&!array_diff(array_keys($_GET),['psi','project_id','lang'])&&!isset($_SERVER['HTTP_X_WORKSPACE_RETURN']);
 $historyPost=($_SERVER['REQUEST_METHOD']??'')==='POST'&&(in_array($_GET['research']??null,['50','73'],true)||isset($_GET['study']))&&isset($_GET['project_id'])&&!isset($_SERVER['HTTP_X_WORKSPACE_RETURN']);
-if(!$psiPost&&!$historyPost&&($_SERVER['REQUEST_METHOD']??'')!=='GET'){http_response_code(405);header('Allow: GET');exit;}
+$exportPost=($_SERVER['REQUEST_METHOD']??'')==='POST'&&($_GET['export_preview']??null)==='1'
+ &&isset($_GET['project_id'])&&!array_diff(array_keys($_GET),['export_preview','project_id','lang'])&&!isset($_SERVER['HTTP_X_WORKSPACE_RETURN']);
+if(!$psiPost&&!$historyPost&&!$exportPost&&($_SERVER['REQUEST_METHOD']??'')!=='GET'){http_response_code(405);header('Allow: GET');exit;}
 session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
 if(isset($_SERVER['HTTP_X_WORKSPACE_RETURN'])){
  // A visibility check must not extend an idle session or return any report data.
@@ -46,6 +48,13 @@ try {
  $projectPage=ProjectRepository::activePage($db,$id['tenant_id'],$id['user_id'],$integer('project_page'));
  $project=isset($_GET['project_id'])?$integer('project_id'):(int)($projectPage['items'][0]['id']??0);$active=$project>0?ProjectRepository::activeProject($db,$id['tenant_id'],$id['user_id'],$project):null;
  if($project&&!$active)throw new RuntimeException('FORBIDDEN');
+ if($exportPost){
+  Security::requireCsrf($_POST['csrf']??null);
+  session_write_close();
+  require_once __DIR__.'/../src/Google/ExportReport.php';
+  \AIVisiory\Google\ExportReport::upload($active['hostname'],$lang);
+  exit;
+ }
  require_once __DIR__.'/../src/Google/PageSpeedPanel.php';
  if($project)$psiClient=new \AIVisiory\Google\ClientPageSpeed($db,$id['tenant_id'],$id['user_id'],$project);
  if($psiPost)\AIVisiory\Google\PageSpeedPanel::post($psiClient,$project,$lang);
@@ -257,7 +266,21 @@ $destinations['google-sources']='GSC · GA4';
  if($selected['id'])$params['url_id']=(int)$selected['id'];?>
 <a data-google-import="<?=$sourceId?>" href="/aivisiory/analysis-workspace?<?=$e(http_build_query($params))?>#service-workbench"><strong><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><?=$sourceName?></strong><span><?=$jump('Импорт CSV','Імпорт CSV','Import CSV')?></span></a>
 <?php endforeach;?>
-</nav></section>
+</nav>
+<details id="standard-google-export">
+<summary><?=$jump('Открыть отчёты Google без шаблона','Відкрити звіти Google без шаблону','Open Google reports without templates')?></summary>
+<p><?=$jump('Выберите один или оба файла для этого домена. До 2 МБ каждый. Отчёт откроется в новой вкладке без сохранения в истории.',
+'Виберіть один або обидва файли для цього домену. До 2 МБ кожен. Звіт відкриється в новій вкладці без збереження в історії.',
+'Choose one or both files for this domain, up to 2 MB each. A new tab opens without saving to history.')?></p>
+<form action="/aivisiory/analysis-workspace?export_preview=1&amp;project_id=<?=(int)$project?>&amp;lang=<?=$e($lang)?>" method="post" enctype="multipart/form-data" target="_blank" rel="noopener">
+<input type="hidden" name="csrf" value="<?=$e($csrf)?>">
+<?php if(class_exists(ZipArchive::class)): ?>
+<label>Search Console · <?=$jump('Результаты поиска','Результати пошуку','Search results')?> (ZIP)<input type="file" name="gsc" accept=".zip"></label>
+<?php endif ?>
+<label>GA4 · <?=$jump('Заголовок страницы и класс экрана','Назва сторінки й клас екрана','Page title and screen class')?> (CSV)<input type="file" name="ga4" accept=".csv"></label>
+<button type="submit"><?=$jump('Посмотреть статистику','Переглянути статистику','View statistics')?></button>
+</form></details></section>
+
 <section class="panel" tabindex="-1" id="page-intake"><h2><?=$e($t['add'])?></h2><p><?=$e($t['preview_note'])?></p><form id="intake-form" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=$e($csrf)?>"><input type="hidden" name="project_id" value="<?=$project?>"><label><?=$e($t['urls'])?><textarea name="urls" rows="4" maxlength="200000" placeholder="https://<?=$e($active['hostname'])?>/"></textarea></label><label><?=$e($t['file'])?><input name="file" type="file" accept=".txt,.csv,.xlsx"></label><div class="line"><button type="submit" data-mode="preview"><?=$e($t['preview'])?></button><button id="save-urls" type="button" disabled><?=$e($t['save_urls'])?></button></div></form><p id="intake-preview" role="status"></p></section>
 <div class="columns"><section class="panel" tabindex="-1" id="project-pages"><h2><?=$e($t['saved_urls'])?></h2><form id="url-filter" class="line"><label><?=$e($t['search'])?><input name="q" type="search" maxlength="200" value="<?=$e($_GET['url_search']??'')?>"></label><button><?=$e($t['apply'])?></button></form><ul id="url-list" class="records"><?=View::rows($urls['items'],'urls',$t,$project,$lang)?></ul><nav id="url-pages" class="pagination" aria-label="<?=$e($t['saved_urls'])?>"><?=View::pagination($urls,'urls',$t)?></nav></section>
 <section class="panel" id="check-page" tabindex="-1"><h2><?=$e($t['selected'])?></h2><p id="selected-url"><?=$e($selected['url'])?></p>

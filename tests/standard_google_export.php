@@ -1,0 +1,79 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/Google/ExportReport.php';
+use AIVisiory\Google\{StandardExport as Export,ExportReport};
+
+function verifyExport(bool $ok): void {
+    if (!$ok) throw new RuntimeException('Unexpected Google export result');
+}
+function rejectedExport(callable $parse): void {
+    try { $parse(); } catch (InvalidArgumentException) { return; }
+    throw new RuntimeException('Accepted invalid export');
+}
+$ga="# Property: large.example – GA4\n# Start date: 20261201\n# End date: 20261214\n".
+    "Page title and screen class,Views,Event count,Key events\n\"<script>,tea\",7,19,1.5\nCoffee,8,23,0\n";
+$data=Export::ga4($ga,'large.example');
+verifyExport($data['views']===15 && $data['events']===42 && $data['keys']===1.5);
+rejectedExport(fn()=>Export::ga4($ga,'other.example'));
+rejectedExport(fn()=>Export::ga4(str_replace('20261201','20261301',$ga),'large.example'));
+rejectedExport(fn()=>Export::ga4($ga."Coffee,5,30,0\n",'large.example'));
+$days="Date,Clicks,Impressions,CTR,Position\n";
+for ($i=1;$i<=14;$i++) {
+    $days.=sprintf('2026-12-%02d,',$i).($i<=7?"10,100,10%,5\n":"5,100,5%,10\n");
+}
+$tables=['chart'=>$days,'pages'=>"Top pages,Clicks,Impressions,CTR,Position\nhttps://large.example/,1,10,10%,1\n",
+    'queries'=>"Top queries,Clicks,Impressions,CTR,Position\ncoffee,1,100,1%,4\n"];
+function parseExport(array $tables): array {
+    $path=tempnam(sys_get_temp_dir(),'gsc');
+    try {
+        $zip=new ZipArchive;
+        verifyExport($zip->open($path,ZipArchive::OVERWRITE)===true);
+        foreach ($tables as $name=>$csv) $zip->addFromString($name.'.csv',$csv);
+        $zip->close();
+        return Export::search($path,'large.example');
+    } finally { unlink($path); }
+}
+$s=parseExport($tables);
+verifyExport($s['clicks']===105 && $s['impressions']===1400 && $s['position']===7.5);
+verifyExport($s['growth']['clicks']['percent_change']===-50.0 && count($s['alerts'])===1);
+verifyExport(count($s['ctr_opportunities'])===1 && count($s['ranking_opportunities'])===1);
+rejectedExport(fn()=>parseExport(['chart'=>$days]));
+rejectedExport(fn()=>parseExport($tables+['copy'=>$days]));
+rejectedExport(fn()=>parseExport(['pages'=>str_replace('large.example','notlarge.example',$tables['pages'])]+$tables));
+rejectedExport(fn()=>parseExport(['chart'=>str_replace('10%','17%',$days)]+$tables));
+rejectedExport(fn()=>parseExport($tables+['oversize'=>str_repeat('x',2097153)]));
+ob_start();
+ExportReport::render(['ga4'=>$data,'gsc'=>$s],'large.example','ru');
+$html=ob_get_clean();
+verifyExport(str_contains($html,'&lt;script&gt;') && !str_contains($html,'<script>'));
+echo "PASS scoped GA4, independent GSC dimensions, growth, drops, invalid archives, escaped titles\n";
+
+require_once __DIR__.'/../src/ServiceWorkbench/Executor.php';
+require_once __DIR__.'/../src/ServiceWorkbench/Csv.php';
+require_once __DIR__.'/../src/ServiceWorkbench/Pdf.php';
+use AIVisiory\ServiceWorkbench\{Executor,Csv,Pdf,ReportBudget,PdfBudget};
+$metrics=[];
+for ($i=0;$i<1000;$i++) {
+    $metrics[]=['query'=>'запрос '.$i,'clicks'=>1,'impressions'=>$i<250?100:2,'position'=>5];
+}
+foreach (['ctr_opportunities','ranking_opportunities'] as $service) {
+    $report=Executor::run($service,['gsc_metrics'=>$metrics],1,'ru');
+    $encoded=json_encode($report,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
+    verifyExport(strlen($encoded)>1048576 && count($report['recommendations'])===250);
+    ReportBudget::assertFits($service,$report,$encoded);
+    verifyExport(ReportBudget::limit($service,$report,true)===ReportBudget::DEFAULT_BYTES);
+    $other=$report;
+    $other['detail']['provider_execution']=['status'=>'test'];
+    verifyExport(ReportBudget::limit($service,$other)===ReportBudget::DEFAULT_BYTES);
+    verifyExport(PdfBudget::limit($other)===PdfBudget::DEFAULT_LINES);
+    $other=$report;
+    $other['detail']['rows_checked']=1001;
+    verifyExport(ReportBudget::limit($service,$other)===ReportBudget::DEFAULT_BYTES);
+    rejectedExport(fn()=>ReportBudget::assertFits($service,$report,str_repeat('x',ReportBudget::SEARCH_BYTES+1)));
+    $record=['id'=>1,'result'=>$report,'created_at'=>'2026-12-31 00:00:00','page_url'=>null,'service_id'=>$service];
+    $csv=Csv::render($record);
+    verifyExport(str_contains($csv,'result.detail.opportunities.249.query'));
+    $pdf=Pdf::render($record,'ru');
+    verifyExport(str_starts_with($pdf,'%PDF-') && str_ends_with(trim($pdf),'%%EOF'));
+}
+echo "PASS bounded storage and exports for 250 matching queries out of 1000\n";

@@ -3,6 +3,36 @@ import sys,secrets,json,os,pathlib,subprocess,socket,tempfile,time
 from playwright.sync_api import sync_playwright,expect
 import re
 
+def standard_export(tab,ctx):
+    import io,zipfile
+    csv=('# Ресурс: large.example – GA4\n# Дата начала: 20261201\n# Дата окончания: 20261202\n'
+         'Заголовок страницы и класс экрана,Просмотры,Количество событий,Ключевые события\n'
+         '"<img src=x>, test",233,700,14\n').encode('utf-8-sig')
+    archive=io.BytesIO()
+    with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as files:
+        for column,rows in [('Дата','2026-12-01,40,100,40%,2\n2026-12-02,20,100,20%,4'),
+                            ('Популярные запросы','tea,2,200,1%,5'),
+                            ('Популярные страницы','https://large.example/page,60,200,30%,3')]:
+            files.writestr(column+'.csv',column+',Kлики,Показы,CTR,Позиция\n'+rows+'\n')
+    panel=tab.locator('#standard-google-export')
+    panel.locator('summary').click()
+    panel.locator('[name=ga4]').set_input_files(dict(name='data.csv',mimeType='text/csv',buffer=csv))
+    panel.locator('[name=gsc]').set_input_files(dict(name='data.zip',mimeType='application/zip',buffer=archive.getvalue()))
+    with ctx.expect_page() as popup:
+        panel.locator('button').click()
+    report=popup.value
+    report.wait_for_load_state()
+    assert report.locator('.cards strong').all_text_contents()[:2]==['60','200']
+    assert report.locator('.cards strong').all_text_contents()[4:]==['233','700','14','1']
+    assert not report.locator('img,script').count()
+    assert report.locator('#decline_detection .item').count()==1
+    for service in ('ctr_opportunities','ranking_opportunities'):
+        assert report.locator('#'+service+' tbody tr').count()==1
+    report.locator('details').evaluate_all('rows=>rows.forEach(row=>row.open=true)')
+    assert report.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    report.close()
+    panel.locator('summary').click()
+
 def google_import(tab,ctx,project,page,locale,errors):
     assert tab.locator('#google-sources').count()==1
     picker=tab.locator('#workspace-page-picker')
@@ -258,6 +288,7 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     res=tab.goto(f'{base}/aivisiory/analysis-workspace?project_id={project}&url_id={page}&lang={locale}')
                     assert tab.locator('#url-list .av-pending').count()==2
                     if '--google-import' in sys.argv:
+                        standard_export(tab,ctx)
                         google_import(tab,ctx,project,page,locale,errors)
                         assert not errors,errors
                         print('PASS GSC and GA4 CSV',locale,flush=True)
