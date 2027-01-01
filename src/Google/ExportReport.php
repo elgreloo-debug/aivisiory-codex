@@ -281,6 +281,12 @@ foreach ($alerts as $row): ?>
 <section id="conversion_opportunities"><h2>GA4 · <?=$t('Целевые страницы','Цільові сторінки','Landing pages')?></h2>
 <p><?=$period($landing)?> · <?=$t('Весь файл','Увесь файл','Entire file')?></p><div class="cards">
 <?php
+$pathText=static function(string $path) use ($t,$e):string {
+    // GA4 labels are untrusted text. Do not render query values, credentials or protocol-relative links.
+    if (str_starts_with($path,'//') || strpbrk($path,'?#@'.chr(92))!==false || preg_match('/[\x00-\x1F\x7F]/',$path))
+        return $t('Путь скрыт','Шлях приховано','Path hidden');
+    return $e($path);
+};
 $sessionsLabel=$t('Сеансы','Сеанси','Sessions');
 $eventsLabel=$t('Ключевые события','Ключові події','Key events');
 $convertedLabel=$t('Сеансы с ключевым событием','Сеанси з ключовою подією','Sessions with a key event');
@@ -307,21 +313,41 @@ $card($convertedLabel,$landing['converted']===null?'—':$n($landing['converted'
 <?php if (isset($landing['assigned'])):
     $assigned=$landing['assigned'];
     $rateLabel=$t('Доля таких сеансов','Частка таких сеансів','Session key event rate');
-    $rate=$assigned['rate'];
-    $rateText=match(true){
+    $rateText=static fn(?float $rate)=>match(true){
         $rate===null=>'—',
         $rate>0 && $rate<0.0001=>'<'.$n(0.01,2).'%',
         $rate>0.9999 && $rate<1=>'>'.$n(99.99,2).'%',
         default=>$n(100*$rate,2).'%',
     };
     $metrics=[$sessionsLabel=>$n($assigned['sessions']),$eventsLabel=>$n($assigned['events']),
-        $convertedLabel=>$n($assigned['converted']),$rateLabel=>$rateText]; ?>
+        $convertedLabel=>$n($assigned['converted']),$rateLabel=>$rateText($assigned['rate'])]; ?>
 <h3 id="ga4-assigned-title"><?=$t('Страницы с известным адресом','Сторінки з відомою адресою','Identified landing pages')?> · <?=$n($assigned['rows'])?></h3>
 <p><?=$t('Здесь учтены только строки с адресом и согласованными показателями. Доля рассчитана по сеансам этих страниц.','Тут враховано лише рядки з адресою та узгодженими показниками. Частку обчислено за сеансами цих сторінок.','Only rows with a page path and consistent metrics are included. The rate uses sessions from these pages only.')?></p>
 <dl id="ga4-assigned" class="cards" aria-labelledby="ga4-assigned-title">
 <?php foreach ($metrics as $label=>$value): ?>
 <div><dt><span class="d-block"><?=$e($label)?></span></dt><dd class="m-0 text-lg"><b><?=$e($value)?></b></dd></div>
 <?php endforeach ?></dl>
+<?php if (isset($landing['factors']['H25'],$landing['factors']['O11']) && $landing['leaders']):
+    $coverage=$landing['factors']['O11']['evidence']; ?>
+<p id="ga4-session-rate"><b>H25 · <?=$rateLabel?></b> · <?=$n($coverage['converted_sessions'])?> / <?=$n($coverage['sessions'])?>.
+<?=$t('Число сеансов с событием восстановлено по доле из GA4 для каждой страницы. Это не количество заказов.',
+'Кількість сеансів із подією відновлено за часткою з GA4 для кожної сторінки. Це не кількість замовлень.',
+'The number of sessions with a key event is derived from each page’s GA4 rate. It does not count orders.')?></p>
+<details id="ga4-landing-breakdown">
+<summary>O11 · <?=$t('Страницы по числу сеансов','Сторінки за кількістю сеансів','Landing pages by sessions')?> · <?=count($landing['leaders'])?> / <?=$n($coverage['groups'])?></summary>
+<p><?=$t('Показано до 25 групп с сеансами из отчёта GA4. Путь не подтверждает точный URL. Пропущено строк',
+'Показано до 25 груп із сеансами зі звіту GA4. Шлях не підтверджує точну URL-адресу. Пропущено рядків',
+'Up to 25 groups with sessions from the GA4 report. A path does not establish an exact URL. Rows skipped')?> · <?=$n($coverage['excluded_rows'])?>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="<?=$t('Целевые страницы','Цільові сторінки','Landing pages')?>">
+<table><thead><tr><th scope="col"><?=$t('Путь','Шлях','Path')?></th>
+<?php foreach ([$sessionsLabel,$eventsLabel,$convertedLabel,$rateLabel] as $l): ?><th scope="col"><?=$e($l)?></th><?php endforeach ?>
+</tr></thead><tbody>
+<?php foreach ($landing['leaders'] as $path=>$r): ?>
+<tr><td><?=$pathText($path)?></td><td><?=$n($r['sessions'])?></td><td><?=$n($r['events'])?></td>
+<td><?=$n($r['converted'])?></td><td><?=$e($rateText($r['converted']/$r['sessions']))?></td></tr>
+<?php endforeach ?></tbody></table></div>
+</details>
+<?php endif ?>
 <?php elseif (array_key_exists('assigned',$landing)): ?>
 <p><?=$t('Нет строк с адресом и согласованными показателями.','Немає рядків з адресою та узгодженими показниками.','No rows contain both a page path and consistent metrics.')?></p>
 <?php endif ?>
@@ -329,7 +355,7 @@ $card($convertedLabel,$landing['converted']===null?'—':$n($landing['converted'
 <h3><?=$t('От 100 сеансов без ключевых событий','Від 100 сеансів без ключових подій','At least 100 sessions with no key events')?> · <?=count($landing['zero'])?></h3>
 <p><?=$t('Проверьте настройку событий и назначение страницы. Сеансы включают все каналы.','Перевірте налаштування подій і призначення сторінки. Сеанси охоплюють усі канали.','Check event settings and the purpose of each page. Sessions cover all channels.')?></p>
 <?php foreach ($landing['zero'] as $path=>$visits): ?>
-<div class="item"><span><?=$e($path)?></span><b><?=$n($visits)?></b></div>
+<div class="item"><span><?=$pathText($path)?></span><b><?=$n($visits)?></b></div>
 <?php endforeach ?>
 <?php endif ?></section>
 <?php endif ?>

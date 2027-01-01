@@ -5,6 +5,7 @@ namespace AIVisiory\Google;
 use AIVisiory\Services\LocalDataProcessors as Processor;
 use AIVisiory\ServiceWorkbench\Input;
 require_once __DIR__.'/../Services/LocalDataProcessors.php';
+require_once __DIR__.'/LandingFactors.php';
 
 /** Read independent Google report dimensions. Never infer a URL from a title or query. */
 final class StandardExport
@@ -91,7 +92,7 @@ final class StandardExport
                 $unknown+=$visits;
             } else {
                 self::check(str_starts_with($path,'/') && strlen($path)<=4096 && !isset($pages[$path]));
-                $pages[$path]=true; // An inconsistent row still reserves its path for duplicate detection.
+                $pages[$path]=false; // An inconsistent row still reserves its path for duplicate detection.
             }
             // Recover a whole session count only within GA4's decimal precision.
             // Never round a positive fraction to zero, or a sub-100% rate to all sessions.
@@ -112,6 +113,7 @@ final class StandardExport
             }
             $converted+=$count;
             if ($unassigned) continue;
+            $pages[$path]=['sessions'=>$visits,'converted'=>$count,'events'=>$keys];
             ++$assigned['rows'];
             $assigned['sessions']+=$visits;
             $assigned['events']+=$keys;
@@ -123,7 +125,8 @@ final class StandardExport
         if (!$assigned['rows']) $assigned=null;
         else $assigned['rate']=$assigned['sessions']?$assigned['converted']/$assigned['sessions']:null;
         arsort($zero,SORT_NUMERIC);
-        return $dates+compact('sessions','events','converted','unknown','zero','assigned','inconsistent');
+        return $dates+compact('sessions','events','converted','unknown','zero','assigned','inconsistent')
+            +LandingFactors::preview($dates,$pages,$rows,$unknown);
     }
 
     public static function ga4(string $text,string $host): array

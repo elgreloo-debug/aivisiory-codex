@@ -107,6 +107,12 @@ def standard_export(tab,ctx):
     assert traffic.locator('#ga4-assigned dd').all_text_contents()[:3]==['240','0','0']
     expect(traffic.locator('#ga4-assigned dd').last).to_have_text(re.compile(r'^0(?:[,.]00)?%$'))
     expect(traffic.locator('[role=alert]')).to_contain_text('(not set)')
+    expect(traffic.locator('#ga4-session-rate')).to_contain_text('H25')
+    performance=traffic.locator('#ga4-landing-breakdown')
+    performance.locator('summary').click()
+    expect(performance.locator('summary')).to_contain_text('O11')
+    assert performance.locator('tbody td').all_text_contents()[:4]==['/site','240','0','0']
+    assert repeat.evaluate('document.documentElement.scrollWidth<=innerWidth')
     expect(traffic.locator('.item')).to_contain_text('/site')
     assert repeat.locator('#search-history a[data-check=conversion_opportunities]').count()==1
     assert repeat.locator('#search-history a[data-check=ga4]').count()==0

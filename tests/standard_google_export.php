@@ -69,6 +69,35 @@ foreach (['1,0.00001'=>'&lt;0.01%','99999,0.99999'=>'&gt;99.99%'] as $input=>$fo
     $edge=Export::landing($header."/edge,100000,$input\n",'large.example');
     verifyExport(str_contains($renderLanding($edge,'en'),'<b>'.$formatted.'</b>'));
 }
+// The preview evaluates two project factors without assigning sessions to inferred URLs or days.
+$observed=$split['factors'];
+verifyExport(array_keys($observed)===['H25','O11']);
+foreach ($observed as $id=>$record) {
+    $evidence=$record['evidence'];
+    verifyExport($record['status']==='OBSERVED' && $record['source']==='USER_IMPORTED_DATA'
+        && $evidence['groups']===2 && $evidence['excluded_rows']===2
+        && $evidence['sessions']===200 && $evidence['converted_sessions']===20
+        && $evidence['session_conversion_rate']===0.1 && $evidence['provider_verified']===false
+        && $evidence['period']['start']==='2026-12-01' && $evidence['period']['end']==='2026-12-14'
+        && !isset($evidence['revenue_cents']) && !str_contains(json_encode($record,JSON_THROW_ON_ERROR),'/home'));
+}
+verifyExport($observed['O11']['evidence']['landing_groups']===[[120,0,0],[80,20,30]]
+    && array_keys($split['leaders'])===['/info','/home'] && !$unassigned['factors'] && !$noVisits['factors']);
+$anonymous=Export::landing($header."/ok,30,30,1\n//foreign.example,102,0,0\n/path?secret=private,101,0,0\n",'large.example');
+foreach (['en','uk','ru'] as $language) {
+    $out=$renderLanding($anonymous,$language);
+    verifyExport(str_contains($out,'H25') && str_contains($out,'O11') && str_contains($out,'/ok')
+        && !str_contains($out,'foreign.example') && !str_contains($out,'private'));
+}
+$largeRows=[];
+for ($i=1;$i<=10000;$i++) $largeRows[]="/item-$i,$i,0,0";
+$many=Export::landing($header.implode("\n",$largeRows)."\n",'large.example');
+verifyExport(count($many['leaders'])===25 && array_key_first($many['leaders'])==='/item-10000'
+    && count($many['factors']['O11']['evidence']['landing_groups'])===10000
+    && $many['factors']['H25']['evidence']['session_conversion_rate']==0
+    && strlen(json_encode($many['factors'],JSON_THROW_ON_ERROR))<500000);
+unset($largeRows,$many);
+echo "PASS scoped H25 and O11, missing data, anonymous groups, leaders, privacy, 10000 rows\n";
 $legacy=array_diff_key($split,['assigned'=>1,'inconsistent'=>1]);
 verifyExport(str_contains($renderLanding($legacy,'en'),'role="alert"')
     && !str_contains($renderLanding($legacy,'en'),'id="ga4-assigned"'));
