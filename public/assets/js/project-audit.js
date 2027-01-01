@@ -592,6 +592,7 @@
       if(rev!==revision)return;
       const data=JSON.parse(text);
       show(data);
+      root.dataset.imported='true';
     }catch{
       if(rev!==revision)return;
       content.replaceChildren();
@@ -601,7 +602,7 @@
       if(rev===revision)stopRead();
     }
   });
-  $('audit-reset').onclick=()=>{stopRead();input.value='';show(sample);};
+  $('audit-reset').onclick=()=>{delete root.dataset.imported;stopRead();input.value='';show(sample);};
   $('audit-example').onclick=()=>{
     const link=document.createElement('a');
     link.href=URL.createObjectURL(new Blob([JSON.stringify(sample,null,2)],{type:'application/json'}));

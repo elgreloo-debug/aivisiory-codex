@@ -37,12 +37,46 @@
   if(picker){
     // The browser may restore the previous form draft over the server's selected project.
     const selected=picker.querySelector('option[selected]')?.value??picker.value;
-    const update=()=>document.body.toggleAttribute('data-picking',picker.value!==selected);
+    const host=picker.querySelector('option[selected]')?.textContent||'';
+    const labels={
+      ru:['Отмена','Открыт проект','Проект ещё не открыт','Нет сети. Повторите переход после подключения.'],
+      uk:['Скасувати','Відкрито проєкт','Проєкт ще не відкрито','Немає мережі. Повторіть перехід після підключення.'],
+      en:['Cancel','Current project','No project open','Offline. Reconnect and try again.']
+    };
+    const [cancelLabel,current,empty,offline]=labels[document.documentElement.lang]||labels.en;
+    const panel=document.createElement('div');
+    panel.className='dashboard-project-choice';
+    const status=document.createElement('span');
+    status.id='dashboard-project-status';
+    status.setAttribute('role','status');
+    const cancel=document.createElement('input');
+    cancel.type='button';
+    cancel.id='dashboard-project-cancel';
+    cancel.value=cancelLabel;
+    panel.append(status,cancel);
+    picker.form.append(panel);
+    const update=()=>{
+      const pending=picker.value!==selected;
+      document.body.toggleAttribute('data-picking',pending);
+      panel.hidden=!pending;
+      status.textContent=pending?(selected?current+' · '+host:empty):'';
+    };
     picker.addEventListener('change',update);
+    picker.form.addEventListener('submit',event=>{
+      if(navigator.onLine!==false||picker.value===selected)return;
+      event.preventDefault();
+      status.textContent=offline;
+    });
+    window.addEventListener('online',update);
+    update();
     const restore=()=>{
       picker.value=selected;
       update();
     };
+    cancel.addEventListener('click',()=>{
+      restore();
+      picker.focus();
+    });
     window.addEventListener('pageshow',restore);
     picker.addEventListener('keydown',event=>{
       if(event.key==='Escape'&&picker.value!==selected){

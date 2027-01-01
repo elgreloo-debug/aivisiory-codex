@@ -36,6 +36,13 @@ export function mountPages(service,t){
   const login=add(panel,'a',t('Войти снова','Увійти знову','Sign in again'));
   login.hidden=true;login.target='_blank';login.rel='noopener noreferrer';
   login.href='/aivisiory/login?'+new URLSearchParams({lang:config.lang});
+  const guide=add(panel,'div');
+  guide.className='av-first-page';
+  guide.hidden=true;
+  const benefit=add(guide,'p');
+  const start=add(guide,'button',t('Добавить страницу','Додати сторінку','Add a page'));
+  start.type='button';
+  start.onclick=()=>input.focus();
   const list=add(panel,'ul');
   list.id='shared-page-results';
   for(const el of [search,sort,retry])el.setAttribute('aria-controls',list.id);
@@ -65,6 +72,7 @@ export function mountPages(service,t){
     if(!['SESSION_EXPIRED','ACCESS_DENIED'].includes(e.message))return false;
     ++generation;controller?.abort();clearTimeout(timer);clearTimeout(refreshTimer);
     refreshPending=false;more.disabled=false;
+    guide.hidden=true;
     list.replaceChildren();next=null;more.hidden=true;applied=null;
     note.textContent='';
     if(e.message==='SESSION_EXPIRED')login.hidden=false;
@@ -133,6 +141,7 @@ export function mountPages(service,t){
     controller?.abort();
     if(!panel.open)return;
     controller=new AbortController();
+    guide.hidden=true;
     displayed=service.value;
     title.textContent=service.selectedOptions[0]?.textContent||'';
     const key=filterKey();
@@ -161,6 +170,13 @@ export function mountPages(service,t){
       next=result.next;
       more.hidden=!next;
       returnFocus(trigger,list.children[offset]?.firstElementChild||search);
+      if(!list.children.length&&!search.value.trim()){
+        benefit.textContent=config.service_page_copy?.[service.value]?.purpose||
+          t('Добавьте страницу, чтобы увидеть результаты проверки и рекомендации.',
+            'Додайте сторінку, щоб побачити результати перевірки й рекомендації.',
+            'Add a page to see check results and recommendations.');
+        guide.hidden=false;
+      }
       state.textContent=list.children.length?'':t('Нет страниц','Немає сторінок','No pages found');
     }catch(e){
       if(token!==generation)return;
@@ -195,9 +211,11 @@ export function mountPages(service,t){
   }catch{/* Restricted browser storage: recheck on focus instead. */}
   const notify=()=>channel?.postMessage('changed');
   panel.addEventListener('toggle',()=>load(0,true));
+  if(!Number(selected.value)&&new URLSearchParams(location.search).has('focus_service'))panel.open=true;
   more.onclick=()=>load(next);
   sort.onchange=()=>load();
   search.oninput=()=>{
+    guide.hidden=true;
     ++generation;controller?.abort();clearTimeout(timer);more.disabled=true;
     timer=setTimeout(()=>load(),250);
   };

@@ -724,6 +724,34 @@ async function projectMenu(){
   const audit=q('#project-selector');
   const preview=q('form.picker select#project_id');
   let picker=dashboard||audit||preview||q('header.project-bar select[name="project_id"]');
+  // Submit only the server's project picker. It contains the locale and route
+  // mode, never the previous project's page, report ID or search filters.
+  if(picker?.form && picker.form.method==='get'){
+    const form=picker.form;
+    const original=picker.querySelector('option[selected]')?.value??picker.value;
+    const edited=new Set();
+    let timer;
+    const stop=()=>clearTimeout(timer);
+    const dirty=()=>q('#audit-content[aria-busy=true],#project-audit[data-imported]')||
+      [...edited].some(field=>field.isConnected && (field.files?.length||
+        (field.type!=='file' && field.value!==field.defaultValue)));
+    document.addEventListener('input',event=>{
+      const field=event.target;
+      if(field.matches('textarea,input[type=text],input[type=url],input[type=file],input:not([type])')&&
+        field.form!==form&&!field.closest('dialog')&&field.form?.method!=='get')edited.add(field);
+    });
+    form.addEventListener('submit',stop);
+    window.addEventListener('pagehide',stop);
+    picker.addEventListener('change',()=>{
+      stop();
+      const next=picker.value;
+      if(!next||next===original||dirty())return;
+      // Allow quick keyboard selection and Escape without navigating through intermediate domains.
+      timer=setTimeout(()=>{
+        if(picker.value===next&&!dirty()&&(navigator.onLine!==false||dashboard||audit))form.requestSubmit();
+      },400);
+    });
+  }
   let create=!!q('#create-site');
   if(!dashboard){
     try{
@@ -961,8 +989,28 @@ projectMenu().then(()=>{languageMenu();accountHeader();});
 // single-file form available when the optional module cannot load.
 const servicePicker=q('#service-select');
 if(servicePicker && q('#intake-form') && document.currentScript?.src){
-  import(new URL('service-pages.js',document.currentScript.src).href)
-    .then(({mountPages})=>mountPages(servicePicker,t));
+  const moduleUrl=new URL('service-pages.js',document.currentScript.src);
+  const retry=node('button','',t('Загрузить страницы проекта повторно','Завантажити сторінки проєкту повторно','Retry loading project pages'));
+  retry.id='retry-project-pages';
+  retry.type='button';
+  let attempt=0;
+  const loadPages=async()=>{
+    retry.disabled=true;
+    try{
+      // Browsers can cache a failed module fetch for the lifetime of the document.
+      if(attempt)moduleUrl.searchParams.set('retry',String(attempt));
+      attempt++;
+      const {mountPages}=await import(moduleUrl.href);
+      mountPages(servicePicker,t);
+      if(document.activeElement===retry)q('#service-pages-shared summary')?.focus();
+      retry.remove();
+    }catch{
+      retry.disabled=false;
+      if(!retry.isConnected)q('#service-form')?.before(retry);
+    }
+  };
+  retry.addEventListener('click',loadPages);
+  loadPages();
 }
 if(servicePicker && q('#service-data-file') && document.currentScript?.src){
   const moduleUrl=new URL('shop-sources.js',document.currentScript.src);

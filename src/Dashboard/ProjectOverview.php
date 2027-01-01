@@ -251,7 +251,14 @@ final class ProjectOverview
             $out.='<a data-queue-nav="sort" data-key="'.$key.'" href="'.$href.'" title="'.$title.'"'.
                 ($active?' aria-current="true"':'').'>'.$label.($active?($asc?' ↓':' ↑'):'').'</a>';
         }
-        $out.='</nav><div class="av-page-rows">';
+        $out.='</nav>';
+        if($data['rows']&&!$stats['checked']&&$params['queue_search']===''&&$page===1){
+            $out.='<div class="av-first-page"><strong>'.$t('Страницы готовы к проверке','Сторінки готові до перевірки','Pages ready to check').'</strong><p>'.
+                $t('Выберите страницу ниже и нажмите «Проверить». Здесь появятся её SEO-оценка и список ошибок.',
+                   'Виберіть сторінку нижче й натисніть «Перевірити». Тут з’являться її SEO-оцінка та список помилок.',
+                   'Choose a page below and select Analyze. Its SEO score and issues will appear here.').'</p></div>';
+        }
+        $out.='<div class="av-page-rows">';
         foreach($data['rows'] as $row){
             $id=(int)$row['id'];
             $run=$work.'&amp;url_id='.$id.'#check-page';
@@ -279,7 +286,13 @@ final class ProjectOverview
             }
             $out.='</div></div>';
         }
-        if(!$data['rows'])$out.='<p>'.$t('Нет страниц для этого фильтра.','Немає сторінок для цього фільтра.','No pages match this filter.').'</p>';
+        if(!$data['rows']&&!$stats['all']&&$params['queue_search']===''){
+            $out.='<div class="av-first-page"><strong>'.$t('С чего начать проверку сайта','Як почати перевірку сайту','Start your site review').'</strong><p>'.
+                $t('Добавьте адрес важной страницы. После проверки вы увидите ошибки в заголовках, описании и ссылках и сможете составить план исправлений.',
+                   'Додайте адресу важливої сторінки. Після перевірки ви побачите помилки в заголовках, описі та посиланнях і зможете скласти план виправлень.',
+                   'Add a page that matters to your business. After a check, review issues in headings, descriptions and links and build a plan to fix them.').
+                '</p><a href="'.$work.'#page-intake">'.$t('Добавить страницу','Додати сторінку','Add a page').' →</a></div>';
+        }elseif(!$data['rows'])$out.='<p>'.$t('Нет страниц для этого фильтра.','Немає сторінок для цього фільтра.','No pages match this filter.').'</p>';
         $out.='</div><div class="av-pages-head av-page-foot"><a href="'.$action.'&amp;plan=1">'.
             $t('План исправлений','План виправлень','Fix plan').' →</a>';
         if($page>1)$out.='<a href="'.$filter(['queue_page'=>$page-1]).'" data-queue-nav="back">← '.$t('Назад','Назад','Back').'</a>';

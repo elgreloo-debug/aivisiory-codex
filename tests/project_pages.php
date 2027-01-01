@@ -82,3 +82,19 @@ foreach(['ru'=>'Показать ещё','uk'=>'Показати ще','en'=>'Sh
 $empty=$list(['queue'=>'unrated','queue_page'=>3]);
 $check($empty['page']===1&&!str_contains(ProjectOverview::listContent($empty,7,'en'),'data-queue-nav="more"'),'last batch');
 echo "PASS RU/UK/EN page-list fragments, escaped URLs, retained filters and quick actions\n";
+
+foreach(['ru','uk','en'] as $lang){
+    $first=$list([]);
+    $first['counts']=array_fill_keys(array_keys($first['counts']),0);
+    $first['rows']=[];
+    $html=ProjectOverview::listContent($first,7,$lang);
+    $check(str_contains($html,'av-first-page')&&str_contains($html,'project_id=7#page-intake'),'empty inventory action');
+    $first['query']['queue_search']='not-found';
+    $check(!str_contains(ProjectOverview::listContent($first,7,$lang),'av-first-page'),'filtered results are not an empty project');
+    $first['query']['queue_search']='';
+    $first['counts']['total']=$first['counts']['all']=$first['counts']['pending']=1;
+    $first['rows']=[$data['rows'][1]];
+    $html=ProjectOverview::listContent($first,7,$lang);
+    $check(str_contains($html,'av-first-page')&&!str_contains($html,'#page-intake')&&str_contains($html,'url_id=12#check-page'),'pending inventory action');
+}
+echo "PASS empty, filtered and pending project guidance in 3 locales\n";
