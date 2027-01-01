@@ -730,15 +730,29 @@ async function projectMenu(){
     const form=picker.form;
     const original=picker.querySelector('option[selected]')?.value??picker.value;
     const edited=new Set();
+    // A tool change reuses the same controls for another in-memory draft.
+    // Track field identities only. Never copy the HTML, input data or filenames.
+    const draftFields=new Set();
+    const trackDraft=field=>{
+      const owner=field.form?.id;
+      if(!audit||!field.id||!['service-form','saved-analysis-form'].includes(owner))return false;
+      const tool=owner==='service-form'?q('#service-select')?.value:'';
+      const key=JSON.stringify([owner,q('#selected-url-id')?.value,tool,field.id]);
+      const changed=field.type==='file'?field.files.length:field.value!==field.defaultValue;
+      if(changed)draftFields.add(key);
+      else draftFields.delete(key);
+      return true;
+    };
     let timer;
     const stop=()=>clearTimeout(timer);
-    const dirty=()=>q('#audit-content[aria-busy=true],#project-audit[data-imported]')||
+    const dirty=()=>draftFields.size>0||q('#audit-content[aria-busy=true],#project-audit[data-imported]')||
       [...edited].some(field=>field.isConnected && (field.files?.length||
         (field.type!=='file' && field.value!==field.defaultValue)));
     document.addEventListener('input',event=>{
       const field=event.target;
-      if(field.matches('textarea,input[type=text],input[type=url],input[type=file],input:not([type])')&&
-        field.form!==form&&!field.closest('dialog')&&field.form?.method!=='get')edited.add(field);
+      if(!field.matches('textarea,input[type=text],input[type=url],input[type=file],input:not([type]),input[type=number]')||
+        field.form===form||field.closest('dialog'))return;
+      if(!trackDraft(field)&&field.form?.method!=='get')edited.add(field);
     });
     if(audit){
       // Keep the selected tool when the client changes domains from a tool page.
