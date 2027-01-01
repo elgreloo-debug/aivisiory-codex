@@ -36,6 +36,23 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     picker=page.locator('.av-switch select').first
                     choice=picker.locator('option',has_text='second.example').get_attribute('value')
                     assert picker.input_value()==str(project) and choice!=str(project)
+                    picker.focus()
+                    picker.select_option(choice)
+                    page.keyboard.press("Escape")
+                    page.wait_for_timeout(600)
+                    assert page.url==url and picker.input_value()==str(project),(url,page.url,picker.input_value())
+                    assert picker.evaluate("e=>document.activeElement===e")
+                    assert not page.locator("main[data-project-pending]").count()
+                    if 'google' in params or section=='seo-preview':
+                        page.context.set_offline(True)
+                        page.wait_for_function('!navigator.onLine')
+                        picker.select_option(choice)
+                        page.wait_for_timeout(600)
+                        assert picker.input_value()==str(project),(url,'stale domain offline')
+                        page.context.set_offline(False)
+                        page.wait_for_function('navigator.onLine')
+                        page.wait_for_timeout(550)
+                        assert page.url==url and picker.input_value()==str(project)
                     with page.expect_navigation() as change:
                         picker.select_option(choice)
                     assert change.value.ok,(url,change.value.status)

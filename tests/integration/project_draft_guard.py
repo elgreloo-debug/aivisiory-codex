@@ -46,7 +46,10 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 picker.select_option(second)
                 page.wait_for_timeout(850)
                 assert picker.input_value()==second and page.url==url,page.url
-                page.locator("#project-switch-cancel").click()
+                picker.focus()
+                page.keyboard.press("Escape")
+                assert picker.input_value()==str(project) and picker.evaluate("e=>document.activeElement===e")
+                assert page.locator("#project-switch-cancel").is_hidden()
                 assert analysis.input_value()==draft
                 analysis.fill("")
                 with page.expect_navigation() as change:

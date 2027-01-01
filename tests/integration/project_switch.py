@@ -74,6 +74,13 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     assert cancel_choice.is_hidden() and picker.evaluate('e=>e===document.activeElement')
                     assert page.input_value('[name=report_sort]')=='oldest'
                 page.set_viewport_size({'width':375,'height':812})
+                picker.focus()
+                picker.select_option(choice)
+                page.keyboard.press("Escape")
+                page.wait_for_timeout(600)
+                assert page.url==dashboard and picker.input_value()==str(first)
+                assert cancel_choice.is_hidden() and picker.evaluate("e=>e===document.activeElement")
+                assert page.input_value("[name=report_sort]")=="oldest"
                 with page.expect_navigation() as switched:
                     picker.select_option(choice)
                 assert switched.value.ok and picker.input_value()==choice

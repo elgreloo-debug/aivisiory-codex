@@ -724,11 +724,47 @@ async function projectMenu(){
   const audit=q('#project-selector');
   const preview=q('form.picker select#project_id');
   let picker=dashboard||audit||preview||q('header.project-bar select[name="project_id"]');
+  function autoSwitch(field,dirty,navigate){
+    const original=Array.from(field.options).find(o=>o.defaultSelected&&!o.disabled)?.value??field.value;
+    let timer;
+    const stop=()=>clearTimeout(timer);
+    const restore=()=>{
+      stop();
+      if(field.value===original)return;
+      field.value=original;
+      field.dispatchEvent(new Event('change',{bubbles:true}));
+    };
+    // Dashboard and audit have their own pending choice and offline notices.
+    const standalone=!dashboard&&!audit;
+    if(standalone){
+      window.addEventListener('offline',restore);
+      window.addEventListener('pageshow',restore);
+    }
+    field.form?.addEventListener('submit',stop);
+    field.addEventListener('keydown',event=>{
+      if(event.key!=='Escape'||field.value===original)return;
+      event.preventDefault();
+      restore();
+    });
+    window.addEventListener('pagehide',stop);
+    field.addEventListener('change',()=>{
+      stop();
+      const next=field.value;
+      if(!next||next===original)return;
+      if(standalone&&navigator.onLine===false)return restore();
+      if(dirty())return;
+      // Allow quick keyboard selection and Escape without navigating through intermediate domains.
+      timer=setTimeout(()=>{
+        if(field.value!==next||dirty())return;
+        if(standalone&&navigator.onLine===false)return restore();
+        navigate(next);
+      },400);
+    });
+  }
   // Submit only the server's project picker. It contains the locale and route
   // mode, never the previous project's page, report ID or search filters.
   if(picker?.form && picker.form.method==='get'){
     const form=picker.form;
-    const original=picker.querySelector('option[selected]')?.value??picker.value;
     const edited=new Set();
     // A tool change reuses the same controls for another in-memory draft.
     // Track field identities only. Never copy the HTML, input data or filenames.
@@ -743,8 +779,6 @@ async function projectMenu(){
       else draftFields.delete(key);
       return true;
     };
-    let timer;
-    const stop=()=>clearTimeout(timer);
     const dirty=()=>draftFields.size>0||q('#audit-content[aria-busy=true],#project-audit[data-imported]')||
       [...edited].some(field=>field.isConnected && (field.files?.length||
         (field.type!=='file' && field.value!==field.defaultValue)));
@@ -764,17 +798,7 @@ async function projectMenu(){
         }
       });
     }
-    form.addEventListener('submit',stop);
-    window.addEventListener('pagehide',stop);
-    picker.addEventListener('change',()=>{
-      stop();
-      const next=picker.value;
-      if(!next||next===original||dirty())return;
-      // Allow quick keyboard selection and Escape without navigating through intermediate domains.
-      timer=setTimeout(()=>{
-        if(picker.value===next&&!dirty()&&(navigator.onLine!==false||dashboard||audit))form.requestSubmit();
-      },400);
-    });
+    autoSwitch(picker,dirty,()=>form.requestSubmit());
   }
   let create=!!q('#create-site');
   if(!dashboard){
@@ -798,9 +822,8 @@ async function projectMenu(){
           picker.add(new Option(item.hostname,item.id,active,active));
         }
         picker.disabled=!data.projects.length;
-        picker.addEventListener('change',()=>{
-          if(!picker.value||picker.value===project)return;
-          const query=new URLSearchParams({lang,project_id:picker.value});
+        autoSwitch(picker,()=>false,next=>{
+          const query=new URLSearchParams({lang,project_id:next});
           if(q('#report-config')&&q('#google-connect')){
             query.set('google','1');
             location.assign(base+'analysis-workspace?'+query+'#google-connect');
