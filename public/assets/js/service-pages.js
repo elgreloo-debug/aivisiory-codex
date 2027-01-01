@@ -37,7 +37,15 @@ export function mountPages(service,t){
   login.hidden=true;login.target='_blank';login.rel='noopener noreferrer';
   login.href='/aivisiory/login?'+new URLSearchParams({lang:config.lang});
   const list=add(panel,'ul');
+  list.id='shared-page-results';
+  for(const el of [search,sort,retry])el.setAttribute('aria-controls',list.id);
+  function returnFocus(trigger,destination){
+    if(!trigger||!panel.open)return;
+    if(document.activeElement===trigger||document.activeElement===document.body)
+      destination?.focus();
+  }
   const more=add(panel,'button',t('↓ Показать ещё','↓ Показати ще','↓ Show more'));
+  more.setAttribute('aria-controls',list.id);
   more.type='button';more.className='secondary';more.hidden=true;
   by('service-form').before(panel);
   const error=t('Не удалось загрузить список.','Не вдалося завантажити список.','Could not load the list.');
@@ -83,10 +91,15 @@ export function mountPages(service,t){
   function report(item,row){
     item.dataset.report=String(row.report_id||'');
     if(row.report_id){
-      const link=add(item,'a',t('Открыть отчёт','Відкрити звіт','View report'));
+      const link=item.querySelector('a')||add(item,'a',t('Открыть отчёт','Відкрити звіт','View report'));
+      link.setAttribute('aria-label',link.textContent+' · '+row.url);
       link.href='/aivisiory/analysis-workspace?'+new URLSearchParams({
-        project_id:config.project,service_report_id:row.report_id,lang:config.lang})+'#service-content';
-    }else add(item,'small',t('Ожидает анализа','Очікує аналізу','Awaiting analysis'));
+        project_id:config.project,service_report_id:row.report_id,lang:config.lang})+'#service-heading';
+    }else{
+      const status=add(item,'small',t('Ожидает анализа','Очікує аналізу','Awaiting analysis'));
+      status.id='shared-awaiting-'+row.id;
+      item.firstElementChild.setAttribute('aria-describedby',status.id);
+    }
   }
   // Re-read the visible window only. Keep the active button and draft when a
   // neighbouring tab inserts a URL or a newer report replaces a waiting label.
@@ -98,7 +111,8 @@ export function mountPages(service,t){
       let item=current.get(key);
       if(!item)item=append(row);
       else if(item.dataset.report!==String(row.report_id||'')){
-        item.lastElementChild.remove();
+        if(!row.report_id||!item.querySelector('a'))item.lastElementChild.remove();
+        item.firstElementChild.removeAttribute('aria-describedby');
         report(item,row);
       }
       current.delete(key);
@@ -125,6 +139,9 @@ export function mountPages(service,t){
     refresh=refresh&&applied===key;
     if(!cursor&&!refresh){list.replaceChildren();next=null;more.hidden=true;}
     const visible=refresh?Math.max(10,Math.ceil(list.children.length/10)*10):10;
+    const trigger=cursor&&document.activeElement===more?more:
+      document.activeElement===retry?retry:null;
+    const offset=cursor?list.children.length:0;
     more.disabled=true;retry.disabled=true;state.textContent=loading;
     try{
       const rows=[];
@@ -143,11 +160,16 @@ export function mountPages(service,t){
       mark();
       next=result.next;
       more.hidden=!next;
+      returnFocus(trigger,list.children[offset]?.firstElementChild||search);
       state.textContent=list.children.length?'':t('Нет страниц','Немає сторінок','No pages found');
     }catch(e){
       if(token!==generation)return;
-      if(denied(e))return;
-      retry.hidden=false;
+      if(denied(e)){
+        returnFocus(trigger,login.hidden?search:login);
+        return;
+      }
+      retry.hidden=false;retry.disabled=false;
+      returnFocus(trigger,retry);
       state.textContent=error;
     }finally{
       if(token===generation){
@@ -197,6 +219,7 @@ export function mountPages(service,t){
     event.preventDefault();
     if(save.disabled)return;
     const url=input.value;
+    const trigger=document.activeElement===save?save:null;
     save.disabled=true;form.setAttribute('aria-busy','true');note.textContent=loading;
     try{
       const data=await request({mode:'save_page',url});
@@ -217,6 +240,9 @@ export function mountPages(service,t){
           'Save not confirmed. Check the list for the URL before trying again.');
         retry.disabled=false;retry.hidden=false;
       }
-    }finally{save.disabled=false;form.removeAttribute('aria-busy');}
+    }finally{
+      save.disabled=false;form.removeAttribute('aria-busy');
+      returnFocus(trigger,login.hidden?input:login);
+    }
   };
 }

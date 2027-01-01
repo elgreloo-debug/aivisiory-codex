@@ -32,16 +32,24 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
             for lang,waiting in [('ru','Ожидает анализа'),('ua','Очікує аналізу'),('en','Awaiting analysis')]:
                 assert page.goto(f'{base}/aivisiory/analysis-workspace?lang={lang}&project_id={project}&focus_service=schema').ok
                 panel=page.locator('#service-pages-shared')
-                panel.locator('summary').click()
+                summary=panel.locator('summary')
+                summary.focus()
+                page.keyboard.press('Enter')
+                page.keyboard.press('Tab')
+                expect(panel.locator('form input')).to_be_focused()
                 item=panel.locator('li').filter(has_text='/shared-product')
                 panel.locator('form input').fill('/shared-product')
                 with page.expect_response(lambda r:r.url.endswith('/url-intake') and 'mode=save_page' in (r.request.post_data or '')) as res:
-                    panel.locator('form button').click()
+                    page.keyboard.press('Tab')
+                    expect(panel.locator('form button')).to_be_focused()
+                    page.keyboard.press('Enter')
                 assert res.value.ok,res.value.status
                 assert res.value.json()['added']==(lang=='ru')
                 expect(item).to_have_count(1)
                 expect(item.locator('small')).to_have_text(waiting)
-                item.locator('button').click()
+                expect(panel.locator('form input')).to_be_focused()
+                item.locator('button').press('Enter')
+                expect(item.locator('button')).to_have_attribute('aria-pressed','true')
                 expect(page.locator('#selected-url')).to_have_text('https://large.example/shared-product')
                 page.select_option('#service-select','metadata')
                 expect(item.locator('small')).to_have_text(waiting)
@@ -65,8 +73,13 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
             search=panel.locator('input[type=search]')
             search.fill('batch-')
             expect(panel.locator('li')).to_have_count(10)
-            panel.get_by_text('Show more',exact=False).click()
+            panel.get_by_text('Show more',exact=False).press('Enter')
             expect(panel.locator('li')).to_have_count(14)
+            first_new=panel.locator('li button').nth(10)
+            expect(first_new).to_be_focused()
+            expect(first_new).to_be_in_viewport()
+            page.keyboard.press('Shift+Tab')
+            expect(panel.locator('li button').nth(9)).to_be_focused()
             panel.locator('select').select_option('old')
             expect(panel.locator('li').first.locator('button')).to_have_text('https://large.example/batch-0')
             assert counts()==before
@@ -105,6 +118,11 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
             page.locator('#service-run').click()
             expect(item.locator('a')).to_have_text('View report')
             ident=parse_qs(urlsplit(item.locator('a').get_attribute('href')).query)['service_report_id'][0]
+            expect(item.locator('a')).to_have_accessible_name('View report · https://large.example/shared-product')
+            other.bring_to_front()
+            watched.locator('a').focus()
+            expect(watched.locator('a')).to_be_focused()
+            page.bring_to_front()
             for service in services:
                 rows=call(mode='service_pages',q='shared-product',service=service).json()['rows']
                 assert len(rows)==1 and (str(rows[0]['report_id'])==ident if service=='metadata' else rows[0]['report_id'] is None)
@@ -121,6 +139,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
             expect(watched.locator('a')).to_have_attribute('href',re.compile('service_report_id='+latest+r'(?:&|#|$)'))
             expect(draft).to_have_value('/still-editing')
             expect(inventory.locator('li')).to_have_count(17)
+            expect(watched.locator('a')).to_be_focused()
             # Revalidate an expanded inventory beyond one MySQL window.
             unchanged=counts()
             assert call(mode='save',urls='\n'.join('/bulk-'+str(i) for i in range(103))).json()['saved_count']==103
@@ -142,6 +161,12 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
             expect(inventory.locator('li')).to_have_count(0)
             expect(inventory.get_by_text('Access to the page list was denied.')).to_be_visible()
             other.close()
+            page.bring_to_front()
+            item.locator('a').press('Enter')
+            page.wait_for_url('**/*#service-heading')
+            expect(page.locator('#service-content h3').first).to_be_focused()
+            assert parse_qs(urlsplit(page.url).query)['service_report_id']==[latest]
+            print('PASS keyboard navigation to latest report heading',flush=True)
             print('PASS duplicate preserves result, repeat links to latest report')
             browser.close()
     finally:
