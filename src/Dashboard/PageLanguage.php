@@ -47,11 +47,11 @@ final class PageLanguage
             IF(pu.id IN ($ids),LEFT(s.visible_text,12000),NULL) sample,
             IF(pu.id IN ($ids),c.report_json->>'$.canonical_factor_report.factors.N11.evidence.html_lang',NULL) declared_lang
             FROM project_urls pu ".CheckScore::LATEST."
-            JOIN seo_page_text_snapshots s ON s.tenant_id=pu.tenant_id AND s.project_id=pu.project_id AND s.url_id=pu.id
+            LEFT JOIN seo_page_text_snapshots s ON s.tenant_id=pu.tenant_id AND s.project_id=pu.project_id AND s.url_id=pu.id
+                AND s.captured_at>=c.checked_at AND CHAR_LENGTH(s.visible_text)>=40
             WHERE pu.tenant_id=? AND pu.project_id=? AND pu.url_hash IN ($marks)
-            AND c.http_status BETWEEN 200 AND 299 AND s.captured_at>=c.checked_at
-            AND c.report_json->>'$.source'='LIVE_HTML' AND BINARY (c.report_json->>'$.url')=BINARY pu.url
-            AND CHAR_LENGTH(s.visible_text)>=40";
+            AND c.http_status BETWEEN 200 AND 299
+            AND c.report_json->>'$.source'='LIVE_HTML' AND BINARY (c.report_json->>'$.url')=BINARY pu.url";
         $q=$db->prepare($sql);
         $q->execute([$tenant,$project,...array_keys($paths)]);
         $found=[];
@@ -63,13 +63,18 @@ final class PageLanguage
             if(!$item || (int)$item['check_id']!==(int)$row['check_id'])continue;
             // A copied page can still carry the old HTML tag. Prefer an explicit locale route.
             $path=parse_url($row['url'],PHP_URL_PATH);
-            $expected=null;
+            $tag=trim((string)$item['declared_lang']);
+            $declared=preg_match('/^(ru|uk|en)(?:-[a-z0-9]{2,8})*$/iD',$tag,$language)?strtolower($language[1]):null;
+            $expected=$declared;
             if(preg_match(self::ROUTE,$path,$match)){
                 $expected=strtolower($match[1]);
                 if($expected==='ua')$expected='uk';
-            }elseif(preg_match('/^(ru|uk)(?:-[a-z0-9]{2,8})*$/iD',trim((string)$item['declared_lang']),$match)){
-                $expected=strtolower($match[1]);
+                if($declared && $declared!==$expected){
+                    $row['language_conflict']=['prefix'=>$match[0].'/','tag'=>$tag];
+                }
             }
+            // The declared language belongs to this check even when the text is short or unavailable.
+            if($item['digest']===null)continue;
             if(in_array($expected,['ru','uk'],true)){
                 $detected=self::language($item['sample']);
                 if($detected && $detected!==$expected)$row['text_language']=$detected;

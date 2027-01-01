@@ -2,6 +2,7 @@
 import json
 import os
 import subprocess
+from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright, expect
 
 assert __debug__ and os.environ['AIVISIORY_ENV']=='test' and os.environ['AIVISIORY_DISPOSABLE_DB']=='YES'
@@ -19,6 +20,17 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
             page.set_default_timeout(7000)
             errors=[]
             page.on('pageerror',lambda error:errors.append(str(error)))
+            saved={}
+            def verify_report(href,lang,path,archived=False):
+                query=parse_qs(urlsplit(href).query)
+                assert query['lang']==[lang] and query['project_id']==[str(project)]
+                assert page.url==href
+                expect(page.locator('#snapshot > strong')).to_have_text('https://large.example'+path)
+                assert page.locator('#snapshot > small').inner_text().endswith('#'+query['check_id'][0])
+                assert page.locator('html').get_attribute('lang')==lang
+                assert page.locator('#latest-report').count()==int(archived)
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                assert not errors,errors
             for lang,label,hint in [('ru','Дубль текста','Проверьте перевод'),('uk','Дубль тексту','Перевірте переклад'),('en','Duplicate text','Check translation')]:
                 url=f'{base}/aivisiory/dashboard?project_id={project}&lang={lang}'
                 assert page.goto(url).ok
@@ -29,8 +41,16 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 declared=page.locator(f'.av-url[data-page-id="{news}"]')
                 assert declared.locator('span.page-warning').count()==1,(lang,declared.inner_text())
                 assert hint in declared.locator('span.page-warning').inner_text()
-                assert page.locator('.av-url .page-warning').count()==4
+                mismatch=page.locator('a.page-language-conflict')
+                expect(mismatch).to_have_count(1)
+                assert '/ru/' in mismatch.inner_text() and 'uk-UA' in mismatch.inner_text()
+                assert {'ru':'Язык','uk':'Мова','en':'Language'}[lang] in mismatch.inner_text()
+                language_href=mismatch.evaluate('a=>a.href')
+                assert language_href.endswith('#factor-N11')
+                assert page.locator('.av-url .page-warning').count()==5
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                saved[lang]=page.locator('a.page-warning',has_text='/ru/contacts/').evaluate('a=>a.href')
+                assert parse_qs(urlsplit(saved[lang]).query)['url_id']==[str(target)]
                 page.locator('#av-page-query').fill('ru/contacts')
                 expect(page.locator('.av-url')).to_have_count(1)
                 with page.expect_response(lambda r:'queue_fragment=1' in r.url) as sorted_rows:
@@ -39,12 +59,33 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 expect(page.locator('#av-page-results')).to_have_attribute('aria-busy','false')
                 assert page.locator('.av-url').count()==1 and row.locator('.page-warning').count()==2
                 assert not errors,errors
+                peer=row.locator('a.page-warning')
+                href=peer.evaluate('a=>a.href')
+                with page.expect_navigation() as jump:
+                    peer.click()
+                assert jump.value.ok
+                verify_report(href,lang,'/contacts/')
+                assert page.goto(language_href).ok
+                verify_report(language_href,lang,'/ru/empty/')
+                page.locator('#factor-N11[open]').wait_for()
+                assert 'uk-UA' in page.locator('#factor-N11').text_content()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
                 print('PASS',engine,lang,'automatic duplicate and language warnings, filtered URL',flush=True)
             proc.stdin.write('partial\n')
             proc.stdin.flush()
             assert proc.stdout.readline().strip()=='ok'
             assert page.goto(url).ok
             assert row.locator('span.page-warning').count()==1 and not page.locator('a.page-warning').count()
+            for locale,href in saved.items():
+                assert page.goto(href).ok
+                verify_report(href,locale,'/ru/contacts/',archived=True)
+                current=page.locator('#latest-report').evaluate('a=>a.href')
+                assert parse_qs(urlsplit(current).query)['check_id']!=parse_qs(urlsplit(href).query)['check_id']
+                with page.expect_navigation() as jump:
+                    page.locator('#latest-report').click()
+                assert jump.value.ok
+                verify_report(current,locale,'/ru/contacts/')
+                print('PASS',engine,locale,'pinned duplicate, archived and current report',flush=True)
             for cmd in ['stale','fixed']:
                 proc.stdin.write(cmd+'\n')
                 proc.stdin.flush()
@@ -56,7 +97,8 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
             assert proc.stdout.readline().strip()=='ok'
             assert page.goto(url+'&queue_search=offers').ok
             assert page.locator('.av-url').count()==2
-            assert page.locator('a.page-warning').count()==2
+            assert page.locator('a.page-warning:not(.page-language-conflict)').count()==2
+            assert page.locator('a.page-language-conflict').count()==1
             assert page.locator('span.page-warning').count()==1
             assert '/ru-UA/offers/' in page.locator('.av-url:has(span.page-warning)').inner_text()
             for term in ['mixed','unknown']:

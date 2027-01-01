@@ -40,7 +40,7 @@ try {
     $analyze('/contacts/','uk',$uk);
     $analyze('/ru/contacts/','ru',$uk);
     $analyze('/news/','uk-UA',$ru.' Новые запчасти уже доступны, выберите подходящие товары.');
-    $analyze('/ru/empty/','ru','Контакти');
+    $analyze('/ru/empty/','uk-UA','Контакти');
     $target=$ids['/ru/contacts/'];
     echo json_encode([$sessions,$p,$target,$ids['/news/']],JSON_THROW_ON_ERROR),"\n";
     while($cmd=fgets(STDIN)){
@@ -52,6 +52,7 @@ try {
                 $analyze('/unknown/','',$uk);
                 break;
             case 'partial':
+                $analyze('/ru/empty/','ru','Контакты');
                 $analyze('/ru/contacts/','ru',$uk.' Інша назва сторінки.');
                 $analyze('/news/','uk-UA',$uk.' Замовляйте запчастини.');
                 break;

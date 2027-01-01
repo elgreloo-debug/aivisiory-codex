@@ -268,7 +268,7 @@ final class ProjectOverview
             $href=$done?$action.'&amp;url_id='.$id.'&amp;check_id='.(int)$row['check_id']:$run;
             $status=!$done?$t('Ожидает анализа','Очікує аналізу','Awaiting analysis'):
                 ($row['issues']?$t('Ошибки','Помилки','Issues').' · '.(int)$row['issues']:$t('Нет ошибок','Без помилок','No issues'));
-            $review=isset($row['duplicate'])||isset($row['text_language']);
+            $review=isset($row['duplicate'])||isset($row['text_language'])||isset($row['language_conflict']);
             if($done && !$row['issues'] && $review)$status=$t('Проверить','Перевірити','Review');
             $unrated=$done&&!$row['issues']&&!$row['passed'];
             if($unrated)$status=$t('Нет оценки','Немає оцінки','Not scored');
@@ -283,6 +283,12 @@ final class ProjectOverview
                 $peer=$row['duplicate'];
                 $out.='<a class="page-warning" href="'.$action.'&amp;url_id='.$peer['id'].'&amp;check_id='.$peer['check_id'].'">'.
                     $t('Дубль текста','Дубль тексту','Duplicate text').' · '.$e(parse_url($peer['url'],PHP_URL_PATH)).' →</a>';
+            }
+            if(isset($row['language_conflict'])){
+                $conflict=$row['language_conflict'];
+                $out.='<a class="page-warning page-language-conflict" href="'.$href.'#factor-N11">'.
+                    $t('Язык HTML не совпадает с адресом','Мова HTML не збігається з адресою','Language mismatch between HTML and URL').
+                    ' · '.$e($conflict['prefix']).' · lang=&quot;'.$e($conflict['tag']).'&quot; →</a>';
             }
             if(isset($row['text_language'])){
                 $out.='<span class="page-warning">'.($row['text_language']==='uk'?
