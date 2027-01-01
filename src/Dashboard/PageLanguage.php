@@ -8,6 +8,8 @@ require_once __DIR__.'/../Ui/CheckScore.php';
 /** Supplemental review hints for the displayed URLs only. No effect on audit scores. */
 final class PageLanguage
 {
+    private const ROUTE='~^/(ru|uk|ua|en)(?:-[a-z]{2})?(?=/|$)~i';
+
     private static function language(string $sample):?string
     {
         // Require distinct words, not repeated letters, names or a short navigation label.
@@ -29,8 +31,8 @@ final class PageLanguage
             if(!$row['check_id'])continue;
             $url=$row['url'];
             if(!preg_match('~^(https?://[^/]+)(/.*)$~D',$url,$parts))continue;
-            $suffix=preg_replace('~^/(ru|uk|ua|en)(?=/|$)~','',$parts[2]);
-            foreach(['','/ru','/uk','/ua','/en'] as $prefix){
+            $suffix=preg_replace(self::ROUTE,'',$parts[2]);
+            foreach(['','/ru','/uk','/ua','/en','/ru-UA','/uk-UA','/ru-RU','/ru-ua','/uk-ua','/ru-ru'] as $prefix){
                 $variant=$parts[1].$prefix.($suffix===''?'/':$suffix);
                 $paths[$variant]=true;
                 if($variant!==$url)$variants[$url][]=$variant;
@@ -42,7 +44,8 @@ final class PageLanguage
         $marks=implode(',',array_fill(0,count($paths),'UNHEX(SHA2(?,256))'));
         $ids=implode(',',array_map('intval',array_column($rows,'id')));
         $sql="SELECT pu.id,pu.url,c.id check_id,SHA2(s.visible_text,256) digest,
-            IF(pu.id IN ($ids),LEFT(s.visible_text,12000),NULL) sample
+            IF(pu.id IN ($ids),LEFT(s.visible_text,12000),NULL) sample,
+            IF(pu.id IN ($ids),c.report_json->>'$.canonical_factor_report.factors.N11.evidence.html_lang',NULL) declared_lang
             FROM project_urls pu ".CheckScore::LATEST."
             JOIN seo_page_text_snapshots s ON s.tenant_id=pu.tenant_id AND s.project_id=pu.project_id AND s.url_id=pu.id
             WHERE pu.tenant_id=? AND pu.project_id=? AND pu.url_hash IN ($marks)
@@ -58,9 +61,18 @@ final class PageLanguage
         foreach($rows as &$row){
             $item=$found[$row['url']]??null;
             if(!$item || (int)$item['check_id']!==(int)$row['check_id'])continue;
-            if(preg_match('~^/(ru|ua|uk)(?:/|$)~',parse_url($row['url'],PHP_URL_PATH),$match)){
+            // A copied page can still carry the old HTML tag. Prefer an explicit locale route.
+            $path=parse_url($row['url'],PHP_URL_PATH);
+            $expected=null;
+            if(preg_match(self::ROUTE,$path,$match)){
+                $expected=strtolower($match[1]);
+                if($expected==='ua')$expected='uk';
+            }elseif(preg_match('/^(ru|uk)(?:-[a-z0-9]{2,8})*$/iD',trim((string)$item['declared_lang']),$match)){
+                $expected=strtolower($match[1]);
+            }
+            if(in_array($expected,['ru','uk'],true)){
                 $detected=self::language($item['sample']);
-                if($detected && $detected!==($match[1]==='ru'?'ru':'uk'))$row['text_language']=$detected;
+                if($detected && $detected!==$expected)$row['text_language']=$detected;
             }
             foreach($variants[$row['url']]??[] as $candidate){
                 $peer=$found[$candidate]??null;

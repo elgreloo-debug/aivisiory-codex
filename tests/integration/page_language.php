@@ -21,22 +21,48 @@ try {
     $uk='Щоб дізнатися більше про співпрацю, зв’яжіться з відділом підтримки клієнтів нашої компанії.';
     $ru='Чтобы получить подробные условия сотрудничества, свяжитесь с отделом поддержки клиентов нашей компании.';
     $urls=$db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)');
-    $check=$db->prepare('INSERT INTO seo_page_checks(tenant_id,project_id,url_id,user_id,http_status,issues,passed,report_json) VALUES(?,?,?,?,200,0,1,?)');
-    $snap=$db->prepare('INSERT INTO seo_page_text_snapshots(tenant_id,project_id,url_id,visible_text) VALUES(?,?,?,?)');
-    foreach(['/contacts/'=>$uk,'/ru/contacts/'=>$uk,'/ru/news/'=>$ru,'/ru/empty/'=>'Контакти'] as $path=>$text){
+    require_once __DIR__.'/../../src/Seo/PageReportPipeline.php';
+    require_once __DIR__.'/../../src/Seo/PageCheckHistory.php';
+    require_once __DIR__.'/../../src/Seo/ProjectTextSnapshotRepository.php';
+    $ids=[];
+    $analyze=function(string $path,string $lang,string $text)use($db,$f,$p,$urls,&$ids){
         $url='https://large.example'.$path;
-        $urls->execute([$f->tenant,$p,$url,hash('sha256',$url,true)]);
-        $id=(int)$db->lastInsertId();
-        if($path==='/ru/contacts/')$target=$id;
-        $check->execute([$f->tenant,$p,$id,$f->user,json_encode(['url'=>$url,'source'=>'LIVE_HTML','passed'=>1,'issues'=>0,'checks'=>[['id'=>'html_lang']]],JSON_THROW_ON_ERROR)]);
-        $snap->execute([$f->tenant,$p,$id,AIVisiory\Seo\TrustedVisibleText::extract('<main>'.$text.'</main>')]);
-    }
-    echo json_encode([$sessions,$p,$target],JSON_THROW_ON_ERROR),"\n";
+        if(!isset($ids[$path])){
+            $urls->execute([$f->tenant,$p,$url,hash('sha256',$url,true)]);
+            $ids[$path]=(int)$db->lastInsertId();
+        }
+        $html='<html lang="'.$lang.'"><head><meta charset="utf-8"></head><body><main>'.$text.'</main></body></html>';
+        $report=AIVisiory\Seo\PageReportPipeline::analyze($html,$url);
+        AIVisiory\Seo\PageCheckHistory::save($db,$f->tenant,$p,$ids[$path],$f->user,$report);
+        AIVisiory\Seo\ProjectTextSnapshotRepository::storeAnalyzedText($db,$f->tenant,$p,$f->user,$ids[$path],$report,
+            AIVisiory\Seo\TrustedVisibleText::extract($html));
+    };
+    $analyze('/contacts/','uk',$uk);
+    $analyze('/ru/contacts/','ru',$uk);
+    $analyze('/news/','uk-UA',$ru.' Новые запчасти уже доступны, выберите подходящие товары.');
+    $analyze('/ru/empty/','ru','Контакти');
+    $target=$ids['/ru/contacts/'];
+    echo json_encode([$sessions,$p,$target,$ids['/news/']],JSON_THROW_ON_ERROR),"\n";
     while($cmd=fgets(STDIN)){
-        if(trim($cmd)==='partial'){$db->prepare('UPDATE seo_page_text_snapshots SET visible_text=? WHERE url_id=?')->execute([$uk.' Інша назва сторінки.',$target]);echo "ok\n";continue;}
-        if(trim($cmd)==='stale')$db->prepare("UPDATE seo_page_text_snapshots SET captured_at='2001-01-01' WHERE url_id=?")->execute([$target]);
-        elseif(trim($cmd)==='fixed')$db->prepare('UPDATE seo_page_text_snapshots SET captured_at=NOW(),visible_text=? WHERE url_id=?')->execute([$ru,$target]);
-        else throw new RuntimeException('Invalid command');
+        switch(trim($cmd)){
+            case 'regional':
+                $analyze('/uk-UA/offers/','uk-UA',$uk);
+                $analyze('/ru-UA/offers/','uk-UA',$uk);
+                $analyze('/ru/mixed/','ru',$uk.' '.$ru);
+                $analyze('/unknown/','',$uk);
+                break;
+            case 'partial':
+                $analyze('/ru/contacts/','ru',$uk.' Інша назва сторінки.');
+                $analyze('/news/','uk-UA',$uk.' Замовляйте запчастини.');
+                break;
+            case 'stale':
+                $db->prepare("UPDATE seo_page_text_snapshots SET captured_at='2001-01-01' WHERE url_id=?")->execute([$target]);
+                break;
+            case 'fixed':
+                $analyze('/ru/contacts/','ru',$ru);
+                break;
+            default: throw new RuntimeException('Invalid command');
+        }
         echo "ok\n";
     }
 }finally{
