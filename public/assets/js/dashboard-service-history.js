@@ -80,8 +80,9 @@
   }
   next.dataset.first=String(first);
   next.querySelector('[aria-current=page]').textContent=first+'–'+last+' / '+next.dataset.pages;
+  return true;
  }
- async function refresh(version,more){
+ async function refresh(version,more,restart){
   // Read the current SEO filters even when the pagination link predates a live SEO change.
   const fields=new URLSearchParams(new FormData(form));
   const params=more?new URL(more.href).searchParams:fields;
@@ -99,8 +100,8 @@
   params.set('service_fragment','1');
   const controller=request=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),15000);
-  const focus=more&&more===document.activeElement;
-  const before=results.querySelectorAll('.service-reports li').length;
+  const trigger=more||restart;
+  const before=more?results.querySelectorAll('.service-reports li').length:0;
   status.textContent=status.dataset.loading;
   results.setAttribute('aria-busy','true');
   more?.setAttribute('aria-busy','true');
@@ -127,14 +128,23 @@
    const doc=new DOMParser().parseFromString(data.html,'text/html');
    const next=doc.body.firstElementChild;
    if(doc.body.childElementCount!==1||next?.id!==results.id||doc.querySelector('script,iframe,object,embed,base'))throw Error();
-   if(more)appendPage(next,data.query);
+   if(more&&!appendPage(next,data.query)){
+    // A concurrent run shifted the offsets. Start again with the active filters.
+    return refresh(++generation,null,more);
+   }
+   const focus=trigger===document.activeElement;
    updateLocation(data.query);
    results.replaceWith(next);
    results=next;
-   if(focus&&document.activeElement===document.body){
+   if(focus){
     (results.querySelectorAll('.service-reports div a')[before]||results.querySelector('a'))?.focus();
    }
    clearBusy();
+   if(restart)status.textContent={
+    ru:'История изменилась. Список обновлён с первой страницы.',
+    uk:'Історія змінилася. Список оновлено з першої сторінки.',
+    en:'History changed. The list has been refreshed from the first page.'
+   }[lang];
   }catch{
    if(version!==generation)return;
    clearBusy();

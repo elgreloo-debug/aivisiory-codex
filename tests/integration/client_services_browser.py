@@ -1,6 +1,7 @@
 """Invoked by client_services_fixture.php on a fresh loopback server."""
 import os
 import re
+import secrets
 from urllib.parse import urlencode
 from playwright.sync_api import sync_playwright, expect
 address=os.environ['DASHBOARD_ADDRESS']
@@ -11,7 +12,7 @@ root=base+'/aivisiory/dashboard?'
 project=os.environ['PROJECT']
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.environ['CHROME_BIN'])
-    p=b.new_page()
+    p=b.new_context().new_page()
     p.set_default_timeout(8000)
     p.context.add_cookies([dict(name='PHPSESSID',value=os.environ['SID'],url=base)])
     p.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
@@ -205,6 +206,39 @@ with sync_playwright() as pw:
     p.fill('#service-history [name=service_q]','')
     expect(p.locator('.service-reports li')).to_have_count(5)
     verify(listed()==long_ids[:5] and p.input_value('[name=report_url]')=='demo','reset after final page preserves SEO')
+    # A repeat in another tab shifts the live MySQL offsets while the dashboard is open.
+    project_id=int(os.environ['LONG_SERVICE_PROJECT'])
+    other=p.context.new_page()
+    other.goto(base+f'/aivisiory/analysis-workspace?project_id={project_id}&lang=ru')
+    csrf=other.locator('#workspace-config').evaluate('el=>JSON.parse(el.textContent).csrf')
+    recent=long_ids[::-1]
+    for lang in ('ru','uk','en'):
+        query=urlencode(dict(lang=lang,project_id=project_id,report_url='demo',service_kind='decline_detection'))
+        verify(visit(query)==200 and listed()==recent[:5],'newest before repeat')
+        resp=other.request.post(base+'/aivisiory/api/local-reports',data=dict(
+            project_id=project_id,csrf=csrf,service='decline_detection',report_kind='service',
+            lang=lang,request_key=secrets.token_hex(16),
+            data=dict(history=[dict(date='2026-01-01',value=100),dict(date='2026-01-02',value=70)])))
+        verify(resp.status==201,'repeat status '+str(resp.status))
+        recent.insert(0,str(resp.json()['report_id']))
+        more=p.locator('#service-history [data-service-more]')
+        more.press('Enter')
+        expect(p.locator('#service-history-results')).to_have_attribute('data-total',str(len(recent)))
+        expect(p.locator('#service-history-results')).to_have_attribute('data-first','1',timeout=3000)
+        verify(listed()==recent[:5],'restart with most recent report')
+        expect(p.locator('.service-reports div a').first).to_be_focused()
+        notice={'ru':'История изменилась','uk':'Історія змінилася','en':'History changed'}[lang]
+        expect(p.locator('[data-service-status]')).to_contain_text(notice)
+        first=p.locator('.service-reports li').first
+        verify('service_report_id='+recent[0] in first.locator('div a').get_attribute('href'),'repeat report link')
+        for fmt in ('pdf','csv'):
+            verify('report_id='+recent[0]+'&' in first.locator(f'a[href*="format={fmt}"]').get_attribute('href'),'repeat '+fmt)
+        verify('report_url=demo' in p.url and 'service_kind=decline_detection' in p.url,'keep both filters')
+        more.press('Enter')
+        expect(p.locator('.service-reports li')).to_have_count(10)
+        verify(listed()==recent[:10],'append after repeat without gaps or duplicates')
+        expect(p.locator('.service-reports div a').nth(5)).to_be_focused()
+    other.close()
     p.context.clear_cookies()
     p.context.add_cookies([dict(name='PHPSESSID',value=os.environ['READER'],url=base)])
     verify(visit(q)==200 and listed()==[ids[12]],'reader sees own')
