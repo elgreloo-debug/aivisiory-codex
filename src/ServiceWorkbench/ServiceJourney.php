@@ -29,13 +29,20 @@ final class ServiceJourney
         return null;
     }
 
-    public static function read(\PDO $db,int $tenant,int $user,int $project,int $id,string $lang):array
+    public static function read(\PDO $db,int $tenant,int $user,int $project,int $id,string $lang,string $view="full"):array
     {
         $saved=Store::get($db,$tenant,$user,$project,$id);
         $r=$saved['result'];
         if(!self::group($r['service']))return $saved;
         $saved['journey']=self::guide($r,$lang);
-        $saved['presentation']=ReportLocale::patch($r,$lang);
+        // The HTML renderer localizes its own copy. Keep comparisons on the full stored report.
+        if($view!=='html'){
+            if($view==='compact'){
+                require_once __DIR__.'/CompactServiceResponse.php';
+                $saved=CompactServiceResponse::prepare($saved,'compact');
+            }
+            $saved['presentation']=ReportLocale::patch($saved['result'],$lang);
+        }
         if($saved['journey']['needs_data'])return $saved;
         $q=$db->prepare('SELECT id FROM service_runs WHERE tenant_id=? AND user_id=? AND project_id=?
             AND service_id=? AND url_id <=> ? AND id<? ORDER BY id DESC LIMIT 1');
@@ -43,9 +50,11 @@ final class ServiceJourney
         $previous=(int)$q->fetchColumn();
         if(!$previous)return $saved;
         $saved['journey']['previous']=$previous;
+        if(!isset(DatasetComparison::DIMENSIONS[$r['service']])
+            &&!in_array($r['service'],SavedMetricComparison::SERVICES,true))return $saved;
         try{
             $before=Store::get($db,$tenant,$user,$project,$previous);
-            $saved['journey']['changes']=self::measure($before,$saved,$project,$lang);
+            $saved['journey']['changes']=self::measure($before,['result'=>$r]+$saved,$project,$lang);
         }catch(\InvalidArgumentException|\JsonException){
             // Old formats or incompatible inputs cannot establish a change.
         }
@@ -129,6 +138,19 @@ final class ServiceJourney
 
     public static function guide(array $r,string $lang):array
     {
+        // Only the leading recommendation appears in the guide. Resolve ties by query priority.
+        if(in_array($r['service']??null,['ctr_opportunities','ranking_opportunities'],true)){
+            require_once __DIR__.'/GrowthPresentation.php';
+            $lead=null;
+            $rank=static fn($v)=>[$v['priority']??'P9',-(float)($v['evidence']['observations']['priority_score']??0),
+                $v['evidence']['observations']['source_index']??PHP_INT_MAX];
+            foreach($r['recommendations']??[] as $rec){
+                if(empty($rec['recommended_fix']))continue;
+                if(!$lead||$rank($rec)<$rank($lead))$lead=$rec;
+            }
+            $r['recommendations']=$lead?[$lead]:[];
+            $r=GrowthPresentation::localize($r,$lang,true);
+        }
         $r=ReportLocale::result($r,$lang);
         $i=match($lang){'ru'=>0,'uk','ua'=>1,default=>2};
         $tips=[

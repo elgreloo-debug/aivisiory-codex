@@ -104,12 +104,12 @@ final class ServicePageCopy
             .self::sources($copy['sources'],$project,$lang);
     }
 
-    public static function conclusion(array $r,string $lang):string
+    public static function conclusion(array $r,string $lang,?int $total=null):string
     {
         $t=self::labels($lang);
         $needs=in_array($r['status']??null,['NEEDS_DATA','NEEDS_CONNECTION'],true)||!empty($r['detail']['data_quality']['recommendations_suppressed']);
         return '<section class="service-conclusion"><h4>'.self::e($t['conclusion']).'</h4><p>'
-            .self::e($needs?$t['needs']:sprintf($t['partial'],count($r['recommendations']??[]))).'</p>'
+            .self::e($needs?$t['needs']:sprintf($t['partial'],$total??count($r['recommendations']??[]))).'</p>'
             .'</section>';
     }
 

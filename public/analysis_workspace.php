@@ -181,7 +181,7 @@ try {
  $setReports=$project?PageSetStore::page($db,$id['tenant_id'],$id['user_id'],$project,$integer('set_page'),$string('set_search'),$string('set_state','all'),$string('set_sort','newest')):$empty;$st=PageSetText::get($lang);
  if(isset($_GET['set_report_id']))$savedLink=static fn(string $locale):string=>PageSetText::link($project,$locale,(int)($setSaved['id']??0));
  require_once __DIR__.'/../src/ServiceWorkbench/ServiceJourney.php';
- $serviceSaved=isset($_GET['service_report_id'])&&$project?\AIVisiory\ServiceWorkbench\ServiceJourney::read($db,$id['tenant_id'],$id['user_id'],$project,$integer('service_report_id'),$lang):null;if($serviceSaved&&(int)($serviceSaved['url_id']??0)>0)$selected=['id'=>(int)$serviceSaved['url_id'],'url'=>(string)($serviceSaved['page_url']??($serviceSaved['result']['url']??''))];
+ $serviceSaved=isset($_GET['service_report_id'])&&$project?\AIVisiory\ServiceWorkbench\ServiceJourney::read($db,$id['tenant_id'],$id['user_id'],$project,$integer('service_report_id'),$lang,'html'):null;if($serviceSaved&&(int)($serviceSaved['url_id']??0)>0)$selected=['id'=>(int)$serviceSaved['url_id'],'url'=>(string)($serviceSaved['page_url']??($serviceSaved['result']['url']??''))];
  $detailGrid=ReportDetailGrid::eligible($serviceSaved)?
   ReportDetailGrid::render($db,$id['tenant_id'],$id['user_id'],$project,(int)$serviceSaved['id'],$lang,$_GET):null;
  $historyFilters=['service'=>$string('service_filter','all'),'state'=>$string('service_state','all'),

@@ -43,11 +43,11 @@
   r.limits=(r.limits||[]).map((value,i)=>patch.limits?.[i]??value);
   return r;
  }
- function renderConclusion(root,r){
+ function renderConclusion(root,r,total=r.recommendations?.length||0){
   const l=pageLabels();if(!l.conclusion)return;
   const box=add(root,'section','','service-conclusion');add(box,'h4',l.conclusion);
   const needs=['NEEDS_DATA','NEEDS_CONNECTION'].includes(r.status)||r.detail?.data_quality?.recommendations_suppressed;
-  add(box,'p',needs?l.needs:l.partial.replace('%d',String(r.recommendations?.length||0)));
+  add(box,'p',needs?l.needs:l.partial.replace('%d',String(total)));
  }
  function renderRelated(root,r,saved){
   const l=pageLabels(),copy=pageCopy(r.service);if(!copy)return;
@@ -409,7 +409,7 @@
   }
  },true);
 
- function renderEvidence(root,r,urlId){const checks=Array.isArray(r.checks)?r.checks:[],section=add(root,'section','','service-evidence');add(section,'h4',t.evidence);if(!checks.length)add(section,'p',t.no_findings,'muted');const flagged=item=>['ISSUE','NEEDS_REVIEW'].includes(item?.status);
+ function renderEvidence(root,r,urlId,total){const checks=Array.isArray(r.checks)?r.checks:[],section=add(root,'section','','service-evidence');add(section,'h4',total?t.evidence+' · '+total:t.evidence);if(!checks.length&&!total)add(section,'p',t.no_findings,'muted');const flagged=item=>['ISSUE','NEEDS_REVIEW'].includes(item?.status);
  for(const rawCheck of [...checks].sort((a,b)=>Number(flagged(b))-Number(flagged(a)))){if(!rawCheck||typeof rawCheck!=='object')continue;const check={...rawCheck},fp=c.factor_presentation;if(check.source==='HTML_ONLY'&&fp?.html_metadata?.limitations?.[check.code]&&fp.states?.[check.status]){const texts=fp.html_metadata;check.limitation=texts.limitations[check.code];check.recommendation=texts.recommendations[check.presentation_key]||texts.recommendations.review;check.display_status=fp.states[check.status];}if(check.source==='HTML_ONLY'&&fp?.html_schema?.limitations?.[check.code]&&fp.states?.[check.status]){const texts=fp.html_schema;check.limitation=texts.limitations[check.code];let key=check.recommendation_type==='REVIEW_APPLICABILITY'?'REVIEW_APPLICABILITY':check.status;
  if(check.code==='M06'&&check.status==='NEEDS_REVIEW'&&check.recommendation_type==='EVIDENCE_BASED_REVIEW')key='M06_MISSING_IMAGE';
  check.recommendation=texts.recommendations[key];check.display_status=fp.states[check.status];}if(check.source==='HTML_ONLY'&&fp?.html_local?.limitations?.[check.code]&&fp.states?.[check.status]){const texts=fp.html_local;check.limitation=texts.limitations[check.code];check.recommendation=texts.recommendations[check.status];check.display_status=fp.states[check.status];}if(check.source==='USER_IMPORTED_DATA'&&check.evidence?.measurement_version==='site-graph-20261105'&&fp?.site_graph?.limitations?.[check.code]&&fp.states?.[check.status]){check.limitation=fp.site_graph.limitations[check.code];check.recommendation=fp.site_graph.advice?.[check.code]?.[check.status]??fp.recommendations[check.status];check.display_status=fp.states[check.status];}if(check.source==='USER_IMPORTED_DATA'&&check.evidence?.measurement_version!=='crawl-factor-evidence-20261218'&&fp?.limitations?.[check.code]&&fp.states?.[check.status]){check.limitation=fp.limitations[check.code];check.recommendation=fp.recommendations[check.status];check.display_status=fp.states[check.status];}if(check.code==='D18'&&check.source==='HTML_ONLY'&&check.evidence?.measurement_version==='modified-dates-20261110'&&fp?.html_modified_dates?.[check.status]&&fp.states?.[check.status]){check.limitation=fp.html_modified_dates.limitation;check.recommendation=fp.html_modified_dates[check.status];check.display_status=fp.states[check.status];}
@@ -641,17 +641,44 @@
  // Larger lists show only the requested page. A failed or interrupted read leaves a
  // permanent link, and a stale read cannot replace the next report.
  const detailKeys={decline_detection:'alerts',revenue_attribution:'allocations',rank_tracking:'observations',
-  gsc:'rows',gsc_queries:'rows',ga4:'rows'};
+  gsc:'rows',gsc_queries:'rows',ga4:'rows',ctr_opportunities:'opportunities',ranking_opportunities:'opportunities'};
+ function suppressedOpportunities(r){
+  return detailKeys[r.service]==='opportunities'&&(r.detail?.data_quality?.recommendations_suppressed??false)!==false;
+ }
  function compactDetails(saved,r){
   const meta=saved.detail_grid;
   return !!meta&&Object.hasOwn(detailKeys,r.service)&&meta.key===detailKeys[r.service]&&
-   Number.isSafeInteger(meta.count)&&meta.count>20&&!Array.isArray(r.detail?.[meta.key]);
+   Number.isSafeInteger(meta.count)&&(meta.count>20||
+    (meta.key==='opportunities'&&meta.count>0&&meta.recommendations_count===meta.count))&&
+   !Array.isArray(r.detail?.[meta.key]);
+ }
+ // Only a verified row-for-row response moves checks and advice into the
+ // server-rendered rows. Legacy reports keep their own lists and counts.
+ function opportunityTotals(saved,r){
+  if(!compactDetails(saved,r)||saved.detail_grid.key!=='opportunities'||suppressedOpportunities(r))return {};
+  const {checks_count:checks,recommendations_count:recommendations}=saved.detail_grid;
+  const totals={};
+  if(Number.isSafeInteger(checks)&&checks>(r.checks?.length||0))totals.checks=checks;
+  if(Number.isSafeInteger(recommendations)&&recommendations>(r.recommendations?.length||0))
+   totals.recommendations=recommendations;
+  return totals;
+ }
+ function renderAdviceHeading(root,saved,r,l,total){
+  if(total){
+   const heading=add(root,'h4','');
+   const anchor=add(heading,'a',t.recommendations+' · '+total+' →','service-opportunity-link');
+   // Until the inline table is available, link to the permanent saved version.
+   anchor.href=url(saved.id)+'#detail_rows';
+   return;
+  }
+  if(l.recommendations||r.recommendations?.length)add(root,'h4',l.recommendations?t.recommendations+' · '+l.recommendations:(c.help_labels?t.recommendations+' · '+c.help_labels[1]:t.recommendations));
+  if(l.no_recs&&!r.recommendations?.length)add(root,'p',l.no_recs);
  }
  function renderReportInput(root,saved,r){
   const details=add(root,'details','');
   add(details,'summary',t.input);
   const compact=compactDetails(saved,r);
-  if(compact){
+  if(compact||(c.live_report_details&&saved.id&&detailKeys[r.service]==='opportunities')){
    const labels={ru:'Скачать полный отчёт (JSON)',uk:'Завантажити повний звіт (JSON)'};
    const link=add(details,'a',labels[c.lang==='ua'?'uk':c.lang]||'Download full report (JSON)');
    link.href=api+'?'+new URLSearchParams({project_id:c.project,report_kind:'service',report_id:saved.id,lang:c.lang});
@@ -662,7 +689,7 @@
  let detailRequest;
  function renderDetailGrid(root,saved,r){
   detailRequest?.abort();
-  if(!c.live_report_details||!saved.id||!Object.hasOwn(detailKeys,r.service))return false;
+  if(!c.live_report_details||!saved.id||!Object.hasOwn(detailKeys,r.service)||suppressedOpportunities(r))return false;
   const rows=r.detail?.[detailKeys[r.service]];
   if(!compactDetails(saved,r)&&(!Array.isArray(rows)||!rows.length))return false;
   const slot=add(root,'div','','service-detail-slot');
@@ -693,6 +720,8 @@
      document.head.append(css);
     }
     slot.replaceWith(section);
+    const advice=root.querySelector('a.service-opportunity-link');
+    if(advice&&section.querySelector('#detail_rows'))advice.href='#detail_rows';
     // The shared initializer skips grids already enhanced, including unrelated panels.
     const script=document.createElement('script');
     script.src='/aivisiory/assets/js/live-grid.js';
@@ -720,7 +749,12 @@
    add(explanation,'summary',c.help_labels[0]);
    add(explanation,'p',c.service_help[r.service]);
   }
-  if(r.billing){const lang=c.lang==='ua'?'uk':c.lang,stateLabel=lang==='ru'?'Состояние оплаты: ':lang==='uk'?'Стан оплати: ':'Billing state: ',message=lang==='ru'?(r.billing.state==='QUOTE_REQUIRED'?'Нужны отдельные котировка и подтверждение; сохранение этого отчёта не резервирует и не списывает средства.':'Цена или настройки оплаты не подтверждены; платный запуск отключён, списаний нет.'):lang==='uk'?(r.billing.state==='QUOTE_REQUIRED'?'Потрібні окрема пропозиція та підтвердження; збереження звіту не резервує й не списує кошти.':'Ціну або налаштування оплати не підтверджено; платний запуск вимкнено, списань немає.'):(r.billing.state==='QUOTE_REQUIRED'?'A separate quote and confirmation are required; saving this report does not reserve or charge funds.':'Price or billing configuration is not verified: paid dispatch is disabled and no funds are charged.');add(root,'p',stateLabel+codeLabel(r.billing.state)+' · '+message,'billing-state').setAttribute('role','status');}if(l.original)add(root,'p',l.original,'muted report-original');if(l.results)add(root,'h4',l.results);add(root,l.results?'h5':'h4',t.metrics);if(l.no_metrics&&!Object.keys(r.metric_provenance||{}).length)add(root,'p',l.no_metrics);const dl=add(root,'dl','','metrics');const summaryValues=saved.presentation?.metric_values;if(summaryValues)dl.dataset.googleMetrics='';for(const [k,v] of Object.entries(r.metric_provenance||{})){const n=add(dl,'div','');const mt=c.metric_text||{},name=k.split('.').map(p=>mt[p]||p).join(' · ');add(n,'dt',name);const valueNode=add(n,'dd',summaryValues?.[k]??(v.value===null?(mt.missing||'Not measured'):(typeof v.value==='boolean'?(mt[String(v.value)]||String(v.value)):(typeof v.value==='object'?JSON.stringify(v.value):String(v.value))))+' '+(mt[v.unit]||v.unit)+(v.currency?' '+v.currency:''));add(valueNode,'small',(v.period.kind==='ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD'?(mt.period_missing||'Source period not supplied'):v.period.start+' - '+v.period.end)+' · '+sourceName(v.source||r.source)+' · '+codeLabel(v.reliability||''));}renderQueryEvidence(root,r.detail?.query_alignment);const liveDetail=renderDetailGrid(root,saved,r);if(!liveDetail&&r.service==='rank_tracking')renderRankEvidence(root,r.detail);renderSupplementalEvidence(root,r);if(!liveDetail)renderAllocations(root,r.detail);renderComparison(root,r.detail?.metric_comparison,saved.presentation?.comparison_lines);renderEvidence(root,r,saved.url_id);renderConclusion(root,r);const recheck=add(root,'p','');const link=add(recheck,'a',t.recheck);link.href=url(saved.id)+'#service-workbench';add(recheck,'small',t.recheck_scope);if(l.recommendations||r.recommendations?.length)add(root,'h4',l.recommendations?t.recommendations+' · '+l.recommendations:(c.help_labels?t.recommendations+' · '+c.help_labels[1]:t.recommendations));if(l.no_recs&&!r.recommendations?.length)add(root,'p',l.no_recs);for(const [index,rec] of (r.recommendations||[]).entries()){const item=add(root,'details','','recommendation');if(verification)item.id='verification-task-'+index;add(item,'summary',(rec.priority||'')+' · '+(rec.problem||''));add(item,'p',rec.recommended_fix||'');renderRecommendationContract(item,rec);add(item,'pre',JSON.stringify(rec.evidence||{},null,2));const ol=add(item,'ol','');for(const step of rec.implementation_steps||[])add(ol,'li',step);if(rec.suggested_code_or_content!=null)add(item,'pre',rec.suggested_code_or_content);if(l.recheck){const button=add(item,'a',l.recheck,'button secondary');button.href=url(saved.id)+'#service-workbench';}}showDailySequence(root,r);if(!liveDetail)renderDeclineObservations(root,r);renderReportInput(root,saved,r);for(const limit of r.limits||[])add(root,'p',limit,'muted');journey(root,saved.journey,saved.id);renderRelated(root,r,saved);}
+  if(r.billing){const lang=c.lang==='ua'?'uk':c.lang,stateLabel=lang==='ru'?'Состояние оплаты: ':lang==='uk'?'Стан оплати: ':'Billing state: ',message=lang==='ru'?(r.billing.state==='QUOTE_REQUIRED'?'Нужны отдельные котировка и подтверждение; сохранение этого отчёта не резервирует и не списывает средства.':'Цена или настройки оплаты не подтверждены; платный запуск отключён, списаний нет.'):lang==='uk'?(r.billing.state==='QUOTE_REQUIRED'?'Потрібні окрема пропозиція та підтвердження; збереження звіту не резервує й не списує кошти.':'Ціну або налаштування оплати не підтверджено; платний запуск вимкнено, списань немає.'):(r.billing.state==='QUOTE_REQUIRED'?'A separate quote and confirmation are required; saving this report does not reserve or charge funds.':'Price or billing configuration is not verified: paid dispatch is disabled and no funds are charged.');add(root,'p',stateLabel+codeLabel(r.billing.state)+' · '+message,'billing-state').setAttribute('role','status');}if(l.original)add(root,'p',l.original,'muted report-original');if(l.results)add(root,'h4',l.results);add(root,l.results?'h5':'h4',t.metrics);if(l.no_metrics&&!Object.keys(r.metric_provenance||{}).length)add(root,'p',l.no_metrics);const dl=add(root,'dl','','metrics');const summaryValues=saved.presentation?.metric_values;if(summaryValues)dl.dataset.googleMetrics='';for(const [k,v] of Object.entries(r.metric_provenance||{})){const n=add(dl,'div','');const mt=c.metric_text||{},name=k.split('.').map(p=>mt[p]||p).join(' · ');add(n,'dt',name);const valueNode=add(n,'dd',summaryValues?.[k]??(v.value===null?(mt.missing||'Not measured'):(typeof v.value==='boolean'?(mt[String(v.value)]||String(v.value)):(typeof v.value==='object'?JSON.stringify(v.value):String(v.value))))+' '+(mt[v.unit]||v.unit)+(v.currency?' '+v.currency:''));add(valueNode,'small',(v.period.kind==='ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD'?(mt.period_missing||'Source period not supplied'):v.period.start+' - '+v.period.end)+' · '+sourceName(v.source||r.source)+' · '+codeLabel(v.reliability||''));}renderQueryEvidence(root,r.detail?.query_alignment);const liveDetail=renderDetailGrid(root,saved,r);if(!liveDetail&&r.service==='rank_tracking')renderRankEvidence(root,r.detail);renderSupplementalEvidence(root,r);if(!liveDetail)renderAllocations(root,r.detail);renderComparison(root,r.detail?.metric_comparison,saved.presentation?.comparison_lines);const totals=opportunityTotals(saved,r);
+  renderEvidence(root,r,saved.url_id,totals.checks);
+  renderConclusion(root,r,totals.recommendations);
+  const recheck=add(root,'p','');const link=add(recheck,'a',t.recheck);link.href=url(saved.id)+'#service-workbench';add(recheck,'small',t.recheck_scope);
+  renderAdviceHeading(root,saved,r,l,totals.recommendations);
+  for(const [index,rec] of (r.recommendations||[]).entries()){const item=add(root,'details','','recommendation');if(verification)item.id='verification-task-'+index;add(item,'summary',(rec.priority||'')+' · '+(rec.problem||''));add(item,'p',rec.recommended_fix||'');renderRecommendationContract(item,rec);add(item,'pre',JSON.stringify(rec.evidence||{},null,2));const ol=add(item,'ol','');for(const step of rec.implementation_steps||[])add(ol,'li',step);if(rec.suggested_code_or_content!=null)add(item,'pre',rec.suggested_code_or_content);if(l.recheck){const button=add(item,'a',l.recheck,'button secondary');button.href=url(saved.id)+'#service-workbench';}}showDailySequence(root,r);if(!liveDetail)renderDeclineObservations(root,r);renderReportInput(root,saved,r);for(const limit of r.limits||[])add(root,'p',limit,'muted');journey(root,saved.journey,saved.id);renderRelated(root,r,saved);}
  const historyForm=by('service-filter'),historyList=by('service-report-list'),historyNav=by('service-pages');
  const historyStatus=document.createElement('p');
  historyStatus.id='service-history-message';

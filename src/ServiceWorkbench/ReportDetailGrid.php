@@ -17,14 +17,19 @@ final class ReportDetailGrid
         'gsc'=>'rows',
         'gsc_queries'=>'rows',
         'ga4'=>'rows',
+        'ctr_opportunities'=>'opportunities',
+        'ranking_opportunities'=>'opportunities',
     ];
-    private const SCOPE=" JOIN projects p ON p.id=r.project_id AND p.tenant_id=r.tenant_id AND p.archived_at IS NULL
+    public const SCOPE=" JOIN projects p ON p.id=r.project_id AND p.tenant_id=r.tenant_id AND p.archived_at IS NULL
         JOIN project_memberships pm ON pm.tenant_id=r.tenant_id AND pm.project_id=r.project_id
             AND pm.user_id=r.user_id AND pm.revoked_at IS NULL
         JOIN tenant_memberships tm ON tm.tenant_id=r.tenant_id AND tm.user_id=r.user_id AND tm.revoked_at IS NULL";
-    private const WHERE=" WHERE r.tenant_id=? AND r.user_id=? AND r.project_id=? AND r.id=?
+    public const WHERE=" WHERE r.tenant_id=? AND r.user_id=? AND r.project_id=? AND r.id=?
         AND BINARY (r.report_json->>'$.service')=BINARY r.service_id
-        AND BINARY (r.report_json->>'$.source')=BINARY r.source";
+        AND BINARY (r.report_json->>'$.source')=BINARY r.source
+        AND (r.service_id NOT IN ('ctr_opportunities','ranking_opportunities')
+            OR (JSON_TYPE(r.report_json->'$.detail.opportunities')='ARRAY'
+                AND COALESCE(CAST(r.report_json->'$.detail.data_quality.recommendations_suppressed' AS CHAR),'false')='false'))";
 
     public static function rowKey(string $service):?string
     {
@@ -34,7 +39,10 @@ final class ReportDetailGrid
     public static function eligible(?array $saved):bool
     {
         $key=self::rowKey($saved['service_id']??'');
-        return $key!==null&&!empty($saved['result']['detail'][$key]);
+        $detail=$saved['result']['detail']??[];
+        if($key==='opportunities'&&(($detail['data_quality']['recommendations_suppressed']??false)!==false
+            ||!is_array($detail[$key]??null)||!array_is_list($detail[$key])))return false;
+        return $key!==null&&!empty($detail[$key]);
     }
 
     private static function escape(mixed $value):string
@@ -49,7 +57,11 @@ final class ReportDetailGrid
         $meta=$db->prepare("SELECT r.service_id,r.report_json->>'$.detail.currency' AS currency,
             r.report_json->>'$.detail.model' AS model,r.report_json->>'$.detail.source_label' AS source_label,
             r.report_json->>'$.detail.dimension' AS dimension_name,
-            JSON_CONTAINS_PATH(r.report_json,'one','$.detail.rows[0].url') AS has_url
+            JSON_CONTAINS_PATH(r.report_json,'one','$.detail.rows[0].url') AS has_url,
+            JSON_CONTAINS_PATH(r.report_json,'one','$.detail.opportunities[*].date') AS segment_date,
+            JSON_CONTAINS_PATH(r.report_json,'one','$.detail.opportunities[*].url') AS segment_url,
+            JSON_CONTAINS_PATH(r.report_json,'one','$.detail.opportunities[*].device') AS segment_device,
+            JSON_CONTAINS_PATH(r.report_json,'one','$.detail.opportunities[*].country') AS segment_country
             FROM service_runs r".self::SCOPE.self::WHERE.' LIMIT 1');
         $meta->execute($scope);
         $record=$meta->fetch(\PDO::FETCH_ASSOC);
@@ -62,7 +74,37 @@ final class ReportDetailGrid
             'tablet'=>$tr('Планшет','Планшет','Tablet'),'all'=>$tr('Все','Усі','All')];
         $decimal=$tr(',',',','.');
         $money=$service==='ga4'&&MetricText::displayCents($record['currency']??null);
-        if($service==='gsc'||$service==='gsc_queries'){
+        $opportunities=self::SETS[$service]==='opportunities';
+        if($opportunities){
+            // Never fall back to suppressed_candidates, checks or unfiltered source metrics.
+            $ctr=$service==='ctr_opportunities';
+            $caption=$ctr?$tr('Запросы с низким CTR','Запити з низьким CTR','Queries with low CTR')
+                :$tr('Запросы на позициях 4–20','Запити на позиціях 4–20','Queries in positions 4–20');
+            $rule=$ctr?$tr(
+                'От 100 показов, средняя позиция до 10 включительно и CTR ниже 3% до округления. Сравните запрос с заголовком и описанием страницы.',
+                'Від 100 показів, середня позиція до 10 включно та CTR нижче 3% до округлення. Порівняйте запит із заголовком і описом сторінки.',
+                'At least 100 impressions, an average position of 10 or better and CTR below 3% before rounding. Compare the query with the page title and description.'
+            ):$tr(
+                'От 50 показов и средняя позиция от 4 до 20 включительно. Проверьте, отвечает ли страница на запрос.',
+                'Від 50 показів і середня позиція від 4 до 20 включно. Перевірте, чи відповідає сторінка на запит.',
+                'At least 50 impressions and an average position from 4 to 20 inclusive. Check whether the page answers the query.'
+            );
+            $guide=$tr('Оценка приоритета помогает выбрать, что проверить первым. Рост кликов не гарантирован.',
+                'Оцінка пріоритету допомагає вибрати, що перевірити спочатку. Зростання кліків не гарантоване.',
+                'Use the priority score to decide what to check first. It does not predict extra clicks.');
+            $class='service-evidence';
+            $before='<h4>'.$e($caption).'</h4><p class="muted">'.$e($rule.' '.$guide).'</p>';
+            $columns=['query'=>$tr('Запрос','Запит','Query')];
+            // Optional dimensions can first appear on any page of a mixed export.
+            foreach(['date'=>$tr('Дата','Дата','Date'),'url'=>'URL','device'=>$tr('Устройство','Пристрій','Device'),
+                     'country'=>$tr('Страна','Країна','Country')] as $key=>$label){
+                if(!empty($record['segment_'.$key]))$columns[$key]=$label;
+            }
+            $columns+=['clicks'=>$tr('Клики','Кліки','Clicks'),'impressions'=>$tr('Показы','Покази','Impressions'),
+                'ctr_percent'=>'CTR','position'=>$tr('Средняя позиция','Середня позиція','Average position'),
+                'priority_score'=>$tr('Оценка приоритета','Оцінка пріоритету','Priority score')];
+            $numeric=['clicks','impressions','ctr_percent','position','priority_score'];
+        }elseif($service==='gsc'||$service==='gsc_queries'){
             $caption=$tr('Данные Search Console','Дані Search Console','Search Console data');
             // Separate exports have only one dimension. Never imply a query/date join.
             $dim=$record['dimension_name']??null;
@@ -121,7 +163,10 @@ final class ReportDetailGrid
             )).'</small>';
         }
         $sorts=['original'=>$tr('Исходный порядок','Початковий порядок','Original order')]+$columns;
-        if(!isset($input['detail_sort'])&&self::SETS[$service]==='rows'){
+        if($opportunities){
+            $input['detail_sort']??='priority_score';
+            if($input['detail_sort']==='priority_score')$input['detail_dir']??='desc';
+        }elseif(!isset($input['detail_sort'])&&self::SETS[$service]==='rows'){
             $input['detail_sort']=isset($columns['date'])?'date':'impressions';
             $input['detail_dir']??='desc';
         }
@@ -153,10 +198,18 @@ final class ReportDetailGrid
                 $expr='d.f'.$index;
             }
             if($key==='device'||$key==='country'){
-                $search[]=$expr;
-                $expr=Grid::eventLabels($db,$expr,$key==='device'?$devices:['all'=>$devices['all']]);
+                if(!$opportunities)$search[]=$expr;
+                $expr=Grid::eventLabels($db,$opportunities?"LOWER($expr)":$expr,$key==='device'?$devices:['all'=>$devices['all']]);
             }
-            if($decimal===','&&in_array($key,['position','conversions'],true))$search[]="REPLACE($expr,'.',',')";
+            if($key==='ctr_percent'){
+                $order[$key]="($expr+0e0)";
+                $clicks='d.f'.$columnIndex['clicks'];
+                $display="IF($expr+0e0<0.005 AND $clicks+0e0>0,'<0.01%',COALESCE(CONCAT(CAST($expr AS DECIMAL(6,2)),'%'),'—'))";
+                $search[]=$display;
+                if($decimal===',')$search[]="REPLACE($display,'.',',')";
+                continue;
+            }
+            if($decimal===','&&in_array($key,['position','conversions','priority_score'],true))$search[]="REPLACE($expr,'.',',')";
             $text=$key==='revenue_cents'?'CONCAT('.$expr.','.$db->quote($unit).')':$expr;
             if($money&&$key==='revenue_cents'){
                 $text='CONCAT(CAST(CAST('.$expr.' AS SIGNED)/100 AS DECIMAL(20,2)),'.$db->quote($unit).')';
@@ -169,30 +222,57 @@ final class ReportDetailGrid
             implode(',',$fields).')) d'.self::WHERE.' AND r.service_id=?';
         $params=[...$scope,$service];
         $from.=$grid->filter($search,$params);
-        $sql="SELECT d.seq,JSON_EXTRACT(r.report_json,$rowPath) AS datum,COUNT(*) OVER() AS total".$from.
-            ' ORDER BY '.(in_array($grid->sort,['ctr','position','converted_sessions'],true)?$order[$grid->sort].' IS NULL, ':'').$grid->order($order,'d.seq ASC').' LIMIT '.$grid->limit.' OFFSET '.$grid->offset;
+        $orderBy=(($opportunities||in_array($grid->sort,['ctr','position','converted_sessions'],true))
+            ?$order[$grid->sort].' IS NULL, ':'').$grid->order($order,'d.seq ASC');
+        $limit=' LIMIT '.$grid->limit.' OFFSET '.$grid->offset;
+        if($opportunities){
+            // Rank only the scoped ordinals. A full report can be 6 MiB. Extract original
+            // observations (including the CTR interval) only for this page, by scoped PK.
+            $sql="WITH visible_rows AS (
+                SELECT r.id AS report_id,d.seq,COUNT(*) OVER() AS total,ROW_NUMBER() OVER(ORDER BY $orderBy) AS display_rank"
+                .$from." ORDER BY display_rank".$limit.")
+                SELECT d.seq,JSON_EXTRACT(r.report_json,$rowPath) AS datum,d.total
+                FROM visible_rows d JOIN service_runs r ON r.id=d.report_id ORDER BY d.display_rank";
+        }else{
+            $sql="SELECT d.seq,JSON_EXTRACT(r.report_json,$rowPath) AS datum,COUNT(*) OVER() AS total".$from.
+                ' ORDER BY '.$orderBy.$limit;
+        }
         $statement=$db->prepare($sql);
         $statement->execute($params);
         $rows='';
         $total=0;
+        $window=$recommendations=[];
         while($entry=$statement->fetch(\PDO::FETCH_ASSOC)){
             $total=(int)$entry['total'];
-            $row=json_decode($entry['datum'],true,32,JSON_THROW_ON_ERROR);
-            $rows.='<tr data-row-id="'.(int)$entry['seq'].'">';
+            $window[(int)$entry['seq']]=json_decode($entry['datum'],true,32,JSON_THROW_ON_ERROR);
+        }
+        if($opportunities&&$window){
+            require_once __DIR__.'/OpportunityRows.php';
+            $recommendations=OpportunityRows::recommendations($db,$tenant,$user,$project,$id,$lang,array_values($window));
+        }
+        foreach($window as $seq=>$row){
+            $rows.='<tr data-row-id="'.$seq.'">';
             foreach($columns as $key=>$label){
                 $value=$row[$key]??'—';
                 if($key==='ctr')$value=empty($row['impressions'])?'—':MetricText::percentage(100*$row['clicks']/$row['impressions'],$decimal);
                 if($money&&$key==='revenue_cents'&&is_int($value))$value=number_format($value/100,2,$decimal,'');
-                if($key==='device')$value=$devices[$value]??$value;
-                if($key==='country')$value=$value==='all'?$devices['all']:strtoupper((string)$value);
-                if($decimal===','&&in_array($key,['position','conversions'],true))$value=str_replace('.',',',(string)$value);
+                if($key==='ctr_percent'&&is_numeric($value)){
+                    $value=(float)$value<0.005&&($row['clicks']??0)>0?'<0'.$decimal.'01%':MetricText::percentage((float)$value,$decimal);
+                }
+                if($key==='device')$value=$devices[strtolower((string)$value)]??$value;
+                if($key==='country')$value=strtolower((string)$value)==='all'?$devices['all']:strtoupper((string)$value);
+                if($decimal===','&&in_array($key,['position','conversions','priority_score'],true))$value=str_replace('.',',',(string)$value);
                 if($key==='features')$value=is_array($value)?implode(', ',$value):'—';
                 if($service==='decline_detection'&&(is_int($value)||is_float($value)))$value=DeclineRecommendations::number($value);
                 $cell=$e($value).($key==='revenue_cents'?$e($unit):'');
                 if($key==='url'&&$service==='rank_tracking'&&preg_match('~^https?://~i',(string)$value))
                     $cell='<a rel="nofollow noreferrer" href="'.$cell.'">'.$cell.'</a>';
                 $attrs='';
-                if(self::SETS[$service]==='rows'){
+                if($opportunities&&$key==='query'){
+                    $attrs=' class="opportunity-query"';
+                    if(is_int($row['source_index']??null))$cell.=$recommendations[$row['source_index']]??'';
+                }
+                if($opportunities||self::SETS[$service]==='rows'){
                     if($key==='url')$attrs=' class="google-metric-url"';
                     if(in_array($key,$numeric,true))$attrs=' class="google-metric-number"';
                 }

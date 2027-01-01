@@ -1,10 +1,14 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/../src/ServiceWorkbench/CompactServiceResponse.php';
-use AIVisiory\ServiceWorkbench\CompactServiceResponse;
+require_once __DIR__.'/../src/ServiceWorkbench/Executor.php';
+require_once __DIR__.'/../src/ServiceWorkbench/ServiceJourney.php';
+require_once __DIR__.'/../src/ServiceWorkbench/View.php';
+use AIVisiory\ServiceWorkbench\{CompactServiceResponse,Executor,ServiceJourney,View};
 
 $keys=['gsc'=>'rows','gsc_queries'=>'rows','ga4'=>'rows','decline_detection'=>'alerts',
-       'revenue_attribution'=>'allocations','rank_tracking'=>'observations'];
+       'revenue_attribution'=>'allocations','rank_tracking'=>'observations',
+       'ctr_opportunities'=>'opportunities','ranking_opportunities'=>'opportunities'];
 foreach($keys as $service=>$key){
     foreach([0,1,20,21,365] as $count){
         $rows=array_fill(0,$count,['url'=>'https://example.test/table-only','amount'=>0]);
@@ -39,4 +43,68 @@ foreach([null,'',[],['rows'=>$rows],array_combine(range(2,366),$rows)] as $value
     $saved=['service_id'=>'ga4','result'=>['service'=>'ga4','detail'=>['rows'=>$value]]];
     if(CompactServiceResponse::prepare($saved,'compact')!==$saved)throw new RuntimeException('Not a table');
 }
-echo "PASS 6 report tables, opt-in only, empty/1/20/21/365 rows, preserved source and unrelated data\n";
+// The executor sorts recommendations independently of their input observations.
+// A compact response may rely on the table only for verified, one-to-one rows.
+$queries=[];
+for($i=0;$i<23;$i++)$queries[]=['query'=>'term '.$i,'clicks'=>1,'impressions'=>1000,'position'=>8.5];
+foreach(['ctr_opportunities'=>'P01','ranking_opportunities'=>'P02'] as $service=>$code){
+    $result=Executor::run($service,['gsc_metrics'=>$queries],1,'ru');
+    $saved=['id'=>17,'service_id'=>$service,'result'=>$result];
+    $original=serialize($saved);
+    $view=CompactServiceResponse::prepare($saved,'compact');
+    $grid=$view['detail_grid']??[];
+    if(($grid['key']??null)!=='opportunities'||($grid['count']??null)!==23||
+       ($grid['recommendations_count']??null)!==23||($grid['checks_count']??null)!==24||
+       !empty($view['result']['recommendations'])||isset($view['result']['detail']['opportunities'])||
+       array_column($view['result']['checks'],'code')!==[$code])
+        throw new RuntimeException($code.' lost report totals or retained duplicate advice');
+    foreach([$view['result']['checks'][0],$view['result']['detail']['dataset_factor_observations'][$code]] as $item){
+        if(($item['evidence']['candidate_count']??null)!==23||isset($item['evidence']['candidates']))
+            throw new RuntimeException($code.' candidate summary');
+    }
+    if(serialize($saved)!==$original||CompactServiceResponse::prepare($saved,null)!==$saved)
+        throw new RuntimeException($code.' changed complete response');
+    $small=$saved;
+    $small['result']=Executor::run($service,['gsc_metrics'=>array_slice($queries,0,20)],1,'uk');
+    $smallView=CompactServiceResponse::prepare($small,'compact');
+    if(($smallView['detail_grid']['recommendations_count']??null)!==20||!empty($smallView['result']['recommendations'])
+       ||count($small['result']['recommendations'])!==20)throw new RuntimeException($code.' small report duplicated or lost advice');
+    $example=$saved['result']['recommendations'][0];
+    $example['suggested_code_or_content']='<em>example</em>';
+    $html=View::recommendationBody($example,'ru');
+    if(substr_count($html,'<li>')!==3||!str_contains($html,'</ol><pre>&lt;em&gt;example&lt;/em&gt;</pre>'))
+        throw new RuntimeException($code.' steps or suggested code missing');
+    $limited=$saved;
+    $limited['result']=Executor::run($service,['gsc_metrics'=>$queries,'_source_context'=>['sampled'=>true]],1,'ru');
+    $trimmed=CompactServiceResponse::prepare($limited,'compact');
+    if(($trimmed['suppressed_count']??null)!==23||isset($trimmed['detail_grid'])||
+       str_contains(json_encode($trimmed),'term 0')||count($limited['result']['detail']['suppressed_candidates'])!==23)
+        throw new RuntimeException($code.' incomplete sample leaked or modified');
+    $tiny=Executor::run($service,['gsc_metrics'=>[array_replace($queries[0],['impressions'=>100000])]],1,'ru');
+    foreach(['ru','uk','en'] as $lang){
+        $first=ServiceJourney::guide($result,$lang)['problem'];
+        $title=ServiceJourney::guide($tiny,$lang)['problem'];
+        if(!str_contains($first,'term 0 · CTR')||!str_contains($title,$lang==='en'?'<0.01% · #8.5':'<0,01% · #8,5'))
+            throw new RuntimeException($code.' ties or localized numbers '.$lang);
+    }
+    $different=$saved;
+    $different['result']['checks'][0]['evidence']['candidates'][0]['query']='independent evidence';
+    $different['result']['detail']['dataset_factor_observations'][$code]['evidence']['candidates'][0]['query']='independent evidence';
+    $kept=CompactServiceResponse::prepare($different,'compact');
+    foreach([$kept['result']['checks'][0],$kept['result']['detail']['dataset_factor_observations'][$code]] as $item){
+        if(($item['evidence']['candidates'][0]['query']??null)!=='independent evidence')
+            throw new RuntimeException($code.' removed independent candidate evidence');
+    }
+    $partial=$saved;
+    $partial['result']['detail']['data_quality']['recommendations_suppressed']=true;
+    $suppressed=CompactServiceResponse::prepare($partial,'compact');
+    if(isset($suppressed['detail_grid']['recommendations_count'])||isset($suppressed['detail_grid']['checks_count']))
+        throw new RuntimeException($code.' suppressed advice was assigned to a table');
+    $saved['result']['recommendations'][0]['evidence']['observations']['source_index']=99;
+    $unmatched=CompactServiceResponse::prepare($saved,'compact');
+    if(isset($unmatched['detail_grid']['recommendations_count'])||isset($unmatched['detail_grid']['checks_count'])||
+       $unmatched['result']['recommendations']!==$saved['result']['recommendations']||
+       $unmatched['result']['checks']!==$saved['result']['checks'])
+        throw new RuntimeException($code.' unmatched observations must keep evidence and advice');
+}
+echo "PASS 8 report tables, opt-in only, empty/1/20/21/365 rows, P01/P02 originals, counts and mismatched evidence\n";

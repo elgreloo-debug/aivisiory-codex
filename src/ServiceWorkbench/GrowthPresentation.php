@@ -4,7 +4,7 @@ namespace AIVisiory\ServiceWorkbench;
 
 /** Translate the two supplied-query heuristics on read. Keep stored measurements and IDs intact. */
 final class GrowthPresentation {
- public static function localize(array $result,string $lang):array {
+ public static function localize(array $result,string $lang,bool $localizedMetrics=false):array {
   $code=match($result['service']??null){'ctr_opportunities'=>'P01','ranking_opportunities'=>'P02',default=>null};
   if(!$code)return $result;
   $locale=match($lang){'ru'=>'ru','ua','uk'=>'uk',default=>'en'};
@@ -38,8 +38,17 @@ final class GrowthPresentation {
    if(($rec['factor']??null)!==[$code]||($rec['evidence']['rule']??null)!=='SERVICE_OPPORTUNITY')continue;
    $e=$rec['evidence']['observations']??[];
    if(!is_string($e['query']??null)||!is_numeric($e['position']??null)||!is_numeric($e['ctr_percent']??null))continue;
+   $ctr=$e['ctr_percent'].'%';
+   $position=$e['position'];
+   if($localizedMetrics){
+    require_once __DIR__.'/MetricText.php';
+    $decimal=$locale==='en'?'.':',';
+    $ctr=MetricText::percentage((float)$e['ctr_percent'],$decimal);
+    $position=str_replace('.',$decimal,(string)$position);
+   }
+   if($e['ctr_percent']<0.005&&($e['clicks']??0)>0)$ctr=$locale==='en'?'<0.01%':'<0,01%';
    $result['recommendations'][$i]=array_replace($rec,[
-    'problem'=>$title.' · '.$e['query'].' · CTR '.$e['ctr_percent'].'% · #'.$e['position'],
+    'problem'=>$title.' · '.$e['query'].' · CTR '.$ctr.' · #'.$position,
     'recommended_fix'=>$fix,'implementation_steps'=>[$baseline,$fix,$verify],'verification_method'=>$verify
    ]);
   }

@@ -1,9 +1,11 @@
 <?php
 declare(strict_types=1);
 use AIVisiory\ServiceWorkbench\ReportDetailGrid;
+use AIVisiory\Services\LocalDataProcessors;
 if(PHP_SAPI!=='cli'||getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES')exit(77);
 require_once __DIR__.'/../support/LargeDatasetFixture.php';
 require_once __DIR__.'/../../src/ServiceWorkbench/ReportDetailGrid.php';
+require_once __DIR__.'/../../src/Services/LocalDataProcessors.php';
 $check=static function(bool $pass,string $name):void{if(!$pass)throw new RuntimeException($name);};
 $f=new LargeDatasetFixture();
 $db=$f->db;
@@ -55,8 +57,102 @@ try{
             catch(RuntimeException $e){$check($e->getMessage()==='LOCAL_REPORT_NOT_FOUND','denied');}
         }
     }
+    $put=static function(string $service,array $detail,array $extra=[])use($insert,$f,$project,$db):int{
+        $report=['service'=>$service,'source'=>'USER_SUPPLIED_DATA','status'=>'PARTIAL','detail'=>$detail]+$extra;
+        $insert->execute([$f->tenant,$project,$f->user,$service,bin2hex(random_bytes(16)),random_bytes(32),
+            json_encode($report,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)]);
+        return (int)$db->lastInsertId();
+    };
+    $ids=static function(string $html):array{
+        preg_match_all('/data-row-id="(\d+)"/',$html,$m);
+        return array_map('intval',$m[1]);
+    };
+    $deny=static function(int $t,int $u,int $p,int $id)use($db,$check):void{
+        try{ReportDetailGrid::render($db,$t,$u,$p,$id,'en',['detail_fragment'=>'1']);throw new LogicException('scope leak');}
+        catch(RuntimeException $e){$check($e->getMessage()==='LOCAL_REPORT_NOT_FOUND','opportunity access');}
+    };
+    $input=[];
+    for($i=1;$i<=43;$i++){
+        $row=['query'=>sprintf('item %02d',$i),'clicks'=>$i,'impressions'=>500+25*$i,'position'=>4+$i/10];
+        if($i===37){
+            $row['query'].=' Київ_%<tag>';
+            $row['position']=7.731;
+            $row+=['url'=>'https://large.example/z','country'=>'ua','device'=>'MOBILE','date'=>'2026-01-11'];
+        }
+        if($i===42)$row+=['url'=>'https://large.example/a','country'=>'de','device'=>'desktop','date'=>'2026-01-17'];
+        $input[]=$row;
+    }
+    foreach(['ctr_opportunities','ranking_opportunities'] as $service){
+        $detail=LocalDataProcessors::run($service,['gsc_metrics'=>$input])['result'];
+        // Remove any dependence on the processor's pre-sorted order.
+        usort($detail['opportunities'],static fn($a,$b)=>$a['source_index']<=>$b['source_index']);
+        $id=$put($service,$detail);
+        $render=static fn($params,$lang='en')=>ReportDetailGrid::render($db,$f->tenant,$f->user,$project,$id,$lang,$params);
+        $check(ReportDetailGrid::rowKey($service)==='opportunities'
+            &&ReportDetailGrid::eligible(['service_id'=>$service,'result'=>['detail'=>$detail]]),'opportunity listing');
+        $order=$service==='ctr_opportunities'?range(1,43):range(43,1);
+        $headings=['query','date','url','device','country','clicks','impressions','ctr_percent','position','priority_score'];
+        foreach(['ru'=>'Оценка приоритета','uk'=>'Оцінка пріоритету','en'=>'Priority score'] as $lang=>$priority){
+            $html=$render([],$lang);
+            preg_match_all('/data-grid-sort="([^"]+)"/',explode('</thead>',$html)[0],$head);
+            $check($head[1]===$headings&&str_contains($html,$priority)
+                &&str_contains($html,'data-sort="priority_score" data-dir="desc"')
+                &&str_contains($html,'class="opportunity-query"')&&str_contains($html,'data-grid-more')
+                &&$ids($html)===array_slice($order,0,20),'mixed dimensions and priority '.$lang);
+        }
+        $pages=[];
+        foreach([1,2,3] as $page){
+            $html=$render(['detail_fragment'=>'1','detail_page'=>$page]);
+            $check(str_starts_with($html,'<div data-grid-result="detail_"')
+                &&str_contains($html,'data-total="43"')&&!str_contains($html,'<tag>'),'safe fragment');
+            array_push($pages,...$ids($html));
+        }
+        $check($pages===$order,'full priority order across appends');
+        foreach($headings as $column){
+            foreach(['asc','desc'] as $dir){
+                $got=$ids($render(['detail_fragment'=>'1','detail_sort'=>$column,'detail_dir'=>$dir]));
+                $edges=match($column){
+                    'priority_score'=>[$order[42],$order[0]],
+                    'url','country','device'=>[42,37],
+                    'date'=>[37,42],
+                    default=>[1,43]
+                };
+                $check(count($got)===20&&$got[0]===$edges[(int)($dir==='desc')],'sort '.$service.' '.$column.' '.$dir);
+            }
+        }
+        $search=static fn($term,$lang='en')=>$render(['detail_fragment'=>'1','detail_q'=>$term],$lang);
+        foreach([['київ_%','uk'],['/z','en'],['2026-01-11','ru'],['Телефон','uk'],['UA','en'],
+                 ['2,60%','ru'],['2.60%','en'],['7,731','uk']] as [$term,$lang]){
+            $html=$search($term,$lang);
+            $check($ids($html)===[37]&&str_contains($html,'&lt;tag&gt;'),'search '.$service.' '.$term);
+        }
+        $check(!$ids($search('WILSON_95'))&&!$ids($search('source_index')),'hidden fields excluded');
+        try{$render(['detail_sort'=>'source_index']);throw new LogicException('hidden sort accepted');}
+        catch(InvalidArgumentException $e){$check($e->getMessage()==='INVALID_SORT','sort allowlist');}
+        foreach([[$f->tenant,$f->other,$project],[$f->tenant,$f->user,$other],[$f->tenant+1,$f->user,$project]] as [$t,$u,$p])
+            $deny($t,$u,$p,$id);
+        $suppressed=LocalDataProcessors::run($service,['gsc_metrics'=>$input,'_source_context'=>['sampled'=>true]])['result'];
+        $check(!empty($suppressed['suppressed_candidates'])&&!ReportDetailGrid::eligible(['service_id'=>$service,
+            'result'=>['detail'=>$suppressed]]),'sampled data hidden');
+        // Even malformed legacy records with both arrays set must not expose withheld candidates.
+        $suppressed['opportunities']=$detail['opportunities'];
+        $check(!ReportDetailGrid::eligible(['service_id'=>$service,'result'=>['detail'=>$suppressed]]),'suppression wins');
+        $deny($f->tenant,$f->user,$project,$put($service,$suppressed));
+    }
+    // A large report can repeat each query in several evidence sections. Keep sorting independent of that payload.
+    $many=[];
+    for($i=1;$i<=1000;$i++)$many[]=['query'=>str_repeat('a',480).sprintf(' row-%04d',$i),
+        'clicks'=>1,'impressions'=>100000,'position'=>8];
+    $detail=LocalDataProcessors::run('ctr_opportunities',['gsc_metrics'=>$many])['result'];
+    $id=$put('ctr_opportunities',$detail,['checks'=>array_fill(0,6,['evidence'=>['candidates'=>$detail['opportunities']]])]);
+    $last=ReportDetailGrid::render($db,$f->tenant,$f->user,$project,$id,'uk',['detail_fragment'=>'1','detail_page'=>50]);
+    $check($ids($last)===range(981,1000)&&str_contains($last,'row-1000')&&str_contains($last,'&lt;0,01%')
+        &&!str_contains($last,'data-grid-sort="url"')&&!str_contains($last,'data-grid-more')&&strlen($last)<50000,
+        'large tied scores, tiny nonzero CTR and bounded final fragment');
+    $db->prepare('UPDATE projects SET archived_at=UTC_TIMESTAMP() WHERE tenant_id=? AND id=?')->execute([$f->tenant,$project]);
+    $deny($f->tenant,$f->user,$project,$id);
 }finally{
     $db->prepare('DELETE FROM service_runs WHERE tenant_id=?')->execute([$f->tenant]);
     $f->cleanup();
 }
-echo "PASS scoped saved report grids, 3 locales, all 14 columns, 20+20+3, numeric ordering and literal search\n";
+echo "PASS scoped saved report grids, 3 locales, 14 existing columns plus both opportunity grids, scope, 1000 rows, suppression, localized search and sort\n";
