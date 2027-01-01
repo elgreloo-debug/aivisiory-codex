@@ -1,46 +1,46 @@
 {
     "object": "factor/O18",
-    "reviewer": "Codex · техническая проверка изменений клиентского кабинета на изолированных данных",
-    "sha": "2f0a99239225620b3fd2e38d6e4fef11448bc3cf",
+    "reviewer": "Codex · повторная техническая проверка на изолированных данных PHP/MySQL и в браузерах",
+    "sha": "14f31de39a756bc2d47308da1fee03bc44168be6",
     "ci": {
-        "sha": "2f0a99239225620b3fd2e38d6e4fef11448bc3cf",
+        "sha": "14f31de39a756bc2d47308da1fee03bc44168be6",
         "status": "PASS",
-        "evidence": "verification/rechecks/2f0a99239225620b3fd2e38d6e4fef11448bc3cf.json"
+        "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json"
     },
     "sources": {
-        "public/analysis_workspace.php": "de8e8ef7b62add274bfda9f959bd5c0313b30cfdcfc62a5a506249b893cc57ca",
-        "public/assets/js/service-workbench.js": "d670459f8995df449b32f018e1229f1f4728f7a6d6bcb471f54949fdd5abdd9a",
-        "src/ServiceWorkbench/Store.php": "59789f85f2a6c35358c700d2a4b4b5b5a1cec5e292ffd71500acbc257c253f1f",
-        "src/Research/Menu.php": "3dee8d3d73a42f1b29bd2b298ff4ef3f883dc2cede06e8f14fa5a935f1718e70",
+        "public/analysis_workspace.php": "5b94551e87fc0bca78c3cec65873625a1a88d761de14e876812f3e19baa3a3ee",
+        "public/assets/js/service-workbench.js": "a6985ce294317a027062713d1cc8d8930c75c271e47a256d711ce00c4e3104c0",
+        "src/ServiceWorkbench/Store.php": "e3275d4cb662356daed7685877b460e97a228fbf01e1f04d93ee1c9bb98a2a7e",
+        "src/Research/Menu.php": "ae9dc6774e349f0c9f3b324723c6ba0f7c74ae5df67ad727f4d268cef641c70b",
+        "src/ServiceWorkbench/View.php": "195d687ba35b2c67cc9d334afd79501ca9fda99acf7594fdc32e1c694e7f4c31",
+        "tests/integration/page_factors.cjs": "399a0907880dc4b1ffea3104a6ec8a8b4e6eff75d4078960f48d83df656e9b67",
+        "tests/integration/page_factors.php": "6881964df5386674b517f1869d506c9f72b37e94888c3f85158b962bd98e3e77",
+        "src/ServiceWorkbench/PageFactorText.php": "1ee91081455f2e4544269a1eb665805554b956c0b03283098532c188e129037b",
+        "src/ServiceWorkbench/Executor.php": "00986f71314089fa2a9fc2f9ccf37f942e14b39cf0ebb01abf764319e8fe71be",
+        "src/ServiceWorkbench/Analytics.php": "93c7e8c78de0efef1e1601329313a3e826c9dfb634ae3a79844265340eef53c0",
+        "src/ServiceWorkbench/Analyses.php": "763b656fea945efff0389a70588da5bfa338214f5fb3c2c8de90b94f6a567b97",
+        "src/ServiceWorkbench/ServiceInputProtocol.php": "4e7303018aab97346019e7e5b853da4c841a15e5d65cd5fcefd485a263ddfba6",
+        "src/ServiceWorkbench/Pdf.php": "d68ece5ae8400feaefbf6ca38e43bbe176e4e518474a12d2baa90f0f82ab794c",
+        "src/Research/Help.php": "0788a2fe6fd01cef3a5747ee6947370cacf3974c9df9a3bfaba8c85ca24a7be8",
+        "src/ServiceWorkbench/ServiceJourney.php": "9d2a1172cbdb0b199b1e78fd208f8f06b6d7299e9726705bcf193726adf09607",
         "src/ServiceWorkbench/NativeImport.php": "ba8f44291358693a6e63cbf80d8cb653816f88d4e763df724608943a0082c77f",
-        "src/ServiceWorkbench/View.php": "2359086228e8df99df1698d255a7cd963ff75cfccb317e7d4aa6c41e617cc5f4",
-        "tests/integration/page_factors.cjs": "11a40380fff73573883d1dee06b05d03f32fbad7bd46f87e86d9210fe4a429f0",
-        "tests/integration/page_factors.php": "b3fed1cd46fd4d8640fbb1f3ed2008193f6a44c47a09ea6bf3c4198140f2633a",
         ".github/workflows/page-factors.yml": "1b3b316c6d5aaf91e4efe9bf0f969c622729decb6e8dd68e2671162af1389d7f",
         "src/ServiceWorkbench/PageFactors.php": "21bd1892d88631556e44fba988397de4194661f3996190d0eb051a5ae431b427",
-        "src/ServiceWorkbench/PageFactorText.php": "d5d9cacaab795eea4ec6492a0f192c14f09de270b8ad6c6346e4244c9503bcf8",
         "docs/factor-specs/O.md": "fe3d1293335dbf2e3e98eb8d5d9a74255821035c126d2ddfff91fed37d324e81",
         "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
         "tests/factor_specifications.php": "875b31dd2e3881d0ae17a3b115ebb8b94fc633f64e0796f08614e690804d52b2",
         "tests/fixtures/local/factor_pairs.tsv": "ebaed839c235e2f421a1d3ead572b2d16e9658c6f9db040824989d9c68a9db1f",
         "tests/fixtures/local/factor_inputs.json": "7e30369f27f53c2b4780304f4c8894717fa853d880f236accdf8fdfd052906ef",
         ".github/workflows/factor-specifications.yml": "48c41023659bc0e551d2bc87a2da329a6f8c87adb31d8f3ea5bd3bd5ceaf2221",
-        "src/ServiceWorkbench/Executor.php": "e8189ab4ac70b7a33b8f8e0e12006e04034b750881d9df95e72e6ffb04c61149",
         "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
-        "src/ServiceWorkbench/Analytics.php": "18440b37325fc61b3aca95f85d9db29e29fc85c7e2b42e161f4920b174832108",
-        "src/ServiceWorkbench/Analyses.php": "68ebd9390a31d5b055f652e426dc489a3c5e36053ea7f0552a1feea828b8bf08",
-        "src/ServiceWorkbench/ServiceInputProtocol.php": "4138338895ee59c42da5ee5e3ec20bad6e4fb590be3293844a49b75133b6b270",
-        "src/ServiceWorkbench/Pdf.php": "7fe70972b44fa6e2559f7c62bd61dfec0fa307777e446daab64bf6f525b37734",
         "tests/page_factors.php": "c369dc53fc09bea7cdf3cf8a76d04a5058ebf0328ecd152f1cc96fd70a4ae9d6",
         "tests/support/PageFactorCases.php": "7c1f2de27745dc956c57142139fe45fbd3177aa750eb10404037bb3549be1326",
         "src/Growth/OpportunityEngine.php": "27e47ab664b9918f6fb26f724253dc6ae11d95e2960835113c0659bc25dfdff3",
         "src/ServiceWorkbench/SourceFactors.php": "af29fd3c44600cd6a39a1f862883a2bbbd03f6862df378be69229e5bdcea2004",
         "tests/source_factors.php": "ab538b88e4f14a82e836c72a875122d600f1acf9e2848960b1bf060f0f0ffd53",
         "tests/support/SourceFactorCases.php": "ea7f71564d44665bf81b5874d375fce24be933028db79ec53c7a6540b29a576f",
-        "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
         "src/ServiceWorkbench/NativeResponseGuard.php": "57ddd8a9659fc1d407dd8bc7da77eb7d17d24125bbb745f2496b1afdeebed268",
         "tests/native_response_guard.php": "1f9d83e66c85e2efbf3a669536f18c8a52289a964a79d01781f88b96b575e18a",
-        "src/ServiceWorkbench/ServiceJourney.php": "9360c2b354556891dd4720ac175ee7409e7e158ddb5359a84ec646eae6cfc5b1",
         "tests/service_outcomes.php": "93efc358aafdc840862fc58d030a22b0ff0ff9e305fb3622429898d63fa3c921"
     },
     "evidence": {
@@ -66,27 +66,28 @@
         "verification/rechecks/16db543a98d218f8ea5e2f414ca1ef28c0a3bc9e.json": "f2b8b82a8141908c81d3804a93fc2545d87a9602a4eebd2cb64f3c765de84ac9",
         "verification/rechecks/ac2aaf8ced0b0e49847f09a124a7913fadd538ae.json": "f944dc3ecd410878fc1ad0ef2df17cbb8a08169dfd6bdaa455c36c2bdad6a67d",
         "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json": "817b05fde3bd61f4d264a269c6a2700d8532184191df591103d80f5cf5c6876e",
-        "verification/rechecks/2f0a99239225620b3fd2e38d6e4fef11448bc3cf.json": "71345afa38ea0e3a7289aa5e851d9f9068691a8a53262cda187ed6f60dca3ee1"
+        "verification/rechecks/2f0a99239225620b3fd2e38d6e4fef11448bc3cf.json": "71345afa38ea0e3a7289aa5e851d9f9068691a8a53262cda187ed6f60dca3ee1",
+        "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json": "774f73f183ef23fb2f430746c47c7c155e74be82bb3e60ec87941ecc15276b79"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2f0a99239225620b3fd2e38d6e4fef11448bc3cf.json",
+            "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json",
             "recheck_group": "verification/specs-c1bc5c3c/README.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2f0a99239225620b3fd2e38d6e4fef11448bc3cf.json",
+            "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json",
             "recheck_group": "verification/page-factors-bb045913/README.md"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2f0a99239225620b3fd2e38d6e4fef11448bc3cf.json",
+            "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json",
             "recheck_group": "verification/page-factors-bb045913/README.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/2f0a99239225620b3fd2e38d6e4fef11448bc3cf.json",
+            "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json",
             "recheck_group": "docs/PAGE_FACTORS_RU.md"
         }
     }

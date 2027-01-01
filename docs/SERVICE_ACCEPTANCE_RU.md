@@ -16,9 +16,9 @@
 | [Анализ конкурентов](../verification/full-acceptance/service/competitor_analysis.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
 | [Контентные пробелы](../verification/full-acceptance/service/content_gaps.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
 | [Поисковое намерение](../verification/full-acceptance/service/search_intent.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
-| [AI-анализ страницы](../verification/full-acceptance/service/ai_page_analysis.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
-| [AI Visibility / GEO](../verification/full-acceptance/service/geo_readiness.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
-| [Мониторинг AI-упоминаний](../verification/full-acceptance/service/ai_mentions.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
+| [Анализ страницы с ИИ](../verification/full-acceptance/service/ai_page_analysis.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
+| [Видимость в ИИ (GEO)](../verification/full-acceptance/service/geo_readiness.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
+| [Упоминания в ИИ](../verification/full-acceptance/service/ai_mentions.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
 | [PageSpeed / CWV](../verification/full-acceptance/service/pagespeed.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
 | [Мобильная оптимизация](../verification/full-acceptance/service/mobile.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
 | [Schema.org](../verification/full-acceptance/service/schema.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
@@ -26,8 +26,8 @@
 | [Внутренние ссылки](../verification/full-acceptance/service/internal_links.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
 | [Битые ссылки и редиректы](../verification/full-acceptance/service/broken_links.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
 | [Индексируемость](../verification/full-acceptance/service/indexability.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
-| [Robots и Sitemap](../verification/full-acceptance/service/robots_sitemap.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
-| [Backlinks](../verification/full-acceptance/service/backlinks.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
+| [Правила обхода и карта сайта](../verification/full-acceptance/service/robots_sitemap.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
+| [Обратные ссылки](../verification/full-acceptance/service/backlinks.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
 | [Google Search Console](../verification/full-acceptance/service/gsc.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
 | [Google Analytics 4](../verification/full-acceptance/service/ga4.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
 | [Возможности CTR](../verification/full-acceptance/service/ctr_opportunities.json) | 8/10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
