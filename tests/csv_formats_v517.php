@@ -12,3 +12,22 @@ foreach([$large."\n2026-10-20,extra,https://example.org/a,1,2,3",$head.$lines[0]
 foreach([['JPY','7',7],['USD','1.25',125],['KWD','1.234',1234]] as [$currency,$money,$expected]){$text="Date,Page,Session default channel group,Sessions,Key events,Total revenue,Currency\n20261020,https://example.org/a,Organic Search,1,0,$money,$currency\n";$r=E::run('ga4',['_csv'=>$text],1);if($r['metrics']['revenue_cents']!==$expected)throw new RuntimeException('exact currency '.$currency);}
 $ctx=['source_context'=>['property'=>'sc-domain:example.org','timezone'=>'Europe/Kyiv','sampled'=>false,'complete'=>true,'filters'=>[]]];$r=E::run('gsc',['_csv'=>$head.$lines[0],'_csv_context'=>$ctx],1);if(C::compare($r,$r)['status']!=='COMPARABLE')throw new RuntimeException('complete CSV context');$ctx['source_context']['timezone']='Invalid/Zone';try{E::run('gsc',['_csv'=>$head.$lines[0],'_csv_context'=>$ctx],1);throw new LogicException('invalid timezone accepted');}catch(InvalidArgumentException $e){}
 echo "PASS1000row boundary/1001reject,duplicates,dates,JPY/USD/KWD and timezone context\n";
+
+$ua="Дата;Запит;Сторінка;КЛІКИ;Покази;Середня позиція\n2026-01-10;фільтр, олива;https://example.org/;1;50;2,4";
+$ru="Дата;Страница;Канал;Сеансы;Ключевые события;Общий доход;Валюта\n20260110;https://example.org/;Organic Search;15;2,25;24,99;UAH";
+$search=E::run('gsc',['_csv'=>$ua],1)['metrics'];
+$traffic=E::run('ga4',['_csv'=>$ru],1)['metrics'];
+if($search['clicks']!==1||$search['position']!=2.4||$traffic['revenue_cents']!==2499||$traffic['conversions']!=2.25)
+ throw new RuntimeException('Localized Google CSV changed metrics');
+foreach([
+ ['ga4',str_replace('24,99','24,999',$ru)],
+ ['ga4',str_replace('2,25','2,250',$ru)],
+ ['ga4',str_replace('Сеансы','Валюта',$ru)],
+ ['gsc',str_replace('КЛІКИ','Показы',$ua)],
+ ['gsc',str_replace('2,4','2,400',$ua)],
+ ['gsc',str_replace(';50;',';5,0;',$ua)],
+] as [$service,$bad]){
+ try{E::run($service,['_csv'=>$bad],1);throw new RuntimeException('Accepted ambiguous localized CSV');}
+ catch(InvalidArgumentException $e){}
+}
+echo "PASS localized GA4 and GSC headers, fractional events, exact money, duplicate aliases and ambiguous grouping\n";

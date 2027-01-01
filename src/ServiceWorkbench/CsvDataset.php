@@ -22,10 +22,31 @@ final class CsvDataset {
   if(!in_array($service,['gsc','gsc_queries','cannibalization','ga4'],true)||strlen($text)>1048576||str_contains($text,"\0")||!preg_match('//u',$text))throw new \InvalidArgumentException('INVALID_CSV_DATASET');$text=preg_replace('/^\xEF\xBB\xBF/','',$text);$first=strtok($text,"\r\n")?:'';$choices=[",",";","\t"];usort($choices,static fn($a,$b)=>substr_count($first,$b)<=>substr_count($first,$a));$delimiter=$context['delimiter']??$choices[0];if(!in_array($delimiter,$choices,true))throw new \InvalidArgumentException('INVALID_CSV_DELIMITER');
   if(str_contains($text,'"'))self::assertQuotes($text,$delimiter);
   $stream=fopen('php://temp','w+');fwrite($stream,$text);rewind($stream);$raw=fgetcsv($stream,0,$delimiter,'"','');if(!is_array($raw))throw new \InvalidArgumentException('CSV_HEADER_REQUIRED');
-  $aliases=['page'=>'url','page location'=>'url','session default channel group'=>'channel','key events'=>'conversions','total revenue'=>'revenue','converted sessions'=>'converted_sessions'];$headers=[];foreach($raw as $h){$h=strtolower(trim((string)$h));$headers[]=$aliases[$h]??$h;}
+  $aliases=['page'=>'url','page location'=>'url','session default channel group'=>'channel','key events'=>'conversions','total revenue'=>'revenue','converted sessions'=>'converted_sessions',
+   'дата'=>'date',
+   'запит'=>'query','запрос'=>'query','пошуковий запит'=>'query','поисковый запрос'=>'query',
+   'сторінка'=>'url','страница'=>'url','адрес страницы'=>'url','адреса сторінки'=>'url','url страницы'=>'url','url сторінки'=>'url',
+   'кліки'=>'clicks','клики'=>'clicks',
+   'покази'=>'impressions','показы'=>'impressions',
+   'позиція'=>'position','позиция'=>'position','середня позиція'=>'position','средняя позиция'=>'position',
+   'країна'=>'country','страна'=>'country',
+   'пристрій'=>'device','устройство'=>'device',
+   'канал'=>'channel','група каналів сеансу за умовчанням'=>'channel','група каналів сеансу за замовчуванням'=>'channel','группа каналов сеанса по умолчанию'=>'channel',
+   'сеанси'=>'sessions','сеансы'=>'sessions',
+   'сеанси з конверсіями'=>'converted_sessions','сеансы с конверсиями'=>'converted_sessions',
+   'ключові події'=>'conversions','ключевые события'=>'conversions','конверсії'=>'conversions','конверсии'=>'conversions',
+   'загальний дохід'=>'revenue','общий доход'=>'revenue',
+   'валюта'=>'currency','код валюти'=>'currency','код валюты'=>'currency',
+  ];
+  $headers=[];foreach($raw as $h){$h=Input::key((string)$h);$headers[]=$aliases[$h]??$h;}
   if(count(array_unique($headers))!==count($headers)||in_array('',$headers,true))throw new \InvalidArgumentException('DUPLICATE_CSV_HEADER');$rows=[];
   $line=1;try{while(($values=fgetcsv($stream,0,$delimiter,'"',''))!==false){$line++;if($values===[null])continue;try{if(count($values)!==count($headers)||count($rows)>=1000)throw new \InvalidArgumentException('INVALID_CSV_ROWS');$r=array_combine($headers,array_map(static fn($v)=>trim((string)$v),$values));unset($r['ctr']);$allowed=$service==='ga4'?['date','url','channel','sessions','converted_sessions','conversions','revenue_cents','revenue','currency']:['date','query','url','device','country','clicks','impressions','position'];if(array_diff(array_keys($r),$allowed))throw new \InvalidArgumentException('UNKNOWN_CSV_COLUMNS');
    if(preg_match('/^[0-9]{8}$/D',$r['date']??''))$r['date']=substr($r['date'],0,4).'-'.substr($r['date'],4,2).'-'.substr($r['date'],6,2);$r['date']=Input::date($r['date']??null);if(isset($r['url']))$r['url']=Input::url($r['url']);
+   // A comma followed by three digits could be a thousands separator.
+   foreach(['position','revenue','conversions'] as $field){
+    if(isset($r[$field])&&preg_match('/^-?[0-9]+,[0-9]{1,2}$/D',$r[$field]))
+     $r[$field]=str_replace(',','.',$r[$field]);
+   }
    if(isset($r['revenue'])){if(isset($r['revenue_cents']))throw new \InvalidArgumentException('AMBIGUOUS_REVENUE_COLUMNS');$digits=match($r['currency']??null){'USD','EUR','UAH','GBP','CAD','AUD','CHF','CNY'=>2,'JPY','KRW'=>0,'KWD','BHD'=>3,default=>throw new \InvalidArgumentException('CSV_CURRENCY_REQUIRED')};if(!preg_match('/^(-?)(0|[1-9][0-9]{0,11})(?:\.([0-9]+))?$/D',$r['revenue'],$m))throw new \InvalidArgumentException('INVALID_CSV_MONEY');$fraction=$m[3]??'';if(strlen($fraction)>$digits&&trim(substr($fraction,$digits),'0')!=='')throw new \InvalidArgumentException('CSV_MONEY_PRECISION_LOSS');$minor=(int)$m[2]*(10**$digits)+(int)str_pad(substr($fraction,0,$digits),$digits,'0');if($minor>1000000000000)throw new \InvalidArgumentException('INVALID_CSV_MONEY');$r['revenue_cents']=(string)($m[1]==='-'?-$minor:$minor);unset($r['revenue']);}
    foreach(['clicks','impressions','sessions','converted_sessions','conversions','revenue_cents'] as $key)if(isset($r[$key])){if($r[$key]===''&&$key==='converted_sessions'){unset($r[$key]);continue;}if($service==='ga4'&&$key==='conversions'){$r[$key]=AttributedCount::normalize($r[$key]);continue;}if($service==='ga4'&&$key==='revenue_cents'){if(!preg_match('/^-?(0|[1-9][0-9]{0,12})$/D',$r[$key]))throw new \InvalidArgumentException('INVALID_CSV_INTEGER');$r[$key]=Input::integer((int)$r[$key],-1000000000000);continue;}if(!preg_match('/^(0|[1-9][0-9]{0,12})$/D',$r[$key]))throw new \InvalidArgumentException('INVALID_CSV_INTEGER');$r[$key]=Input::integer((int)$r[$key]);}
    if(isset($r['position'])){if($r['position']===''&&($r['impressions']??0)===0)$r['position']=null;elseif(!preg_match('/^(0|[1-9][0-9]*)(?:\.[0-9]+)?$/D',$r['position']))throw new \InvalidArgumentException('INVALID_CSV_POSITION');else $r['position']=Input::number((float)$r['position'],1000);}$rows[]=$r;

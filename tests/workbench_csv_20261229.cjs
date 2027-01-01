@@ -75,9 +75,12 @@ test('recommendations reject mixed periods',()=>assert.throws(()=>read(service,c
 test('recommendations only expose CSV on the observations branch',()=>{
  const snippet=js.slice(js.indexOf(' const csvTemplates='),js.indexOf("csvTemplate.addEventListener('click'"));
  for(const branch of branches){
-  const button={};
+  const hint={},button={after:node=>assert.equal(node,hint)};
+  const file={getAttribute:()=>null,removeAttribute(){}};
+  const fields={'service-select':{value:service},'service-csv-template':button,'service-data-file':file};
   const columns=vm.runInNewContext(snippet+';syncCsvTemplate();csvTemplates.keyword_recommendations',
-   {by:id=>id==='service-select'?{value:service}:button,profileSchema:()=>branch});
+   {by:id=>fields[id],profileSchema:()=>branch,document:{createElement:()=>hint},c:{lang:'uk'},googleCsvServices:new Set()});
+  assert.equal(hint.hidden,true);
   assert.equal(button.hidden,!branch.properties.rows);
   assert.deepEqual([...columns],Object.keys(observation));
  }

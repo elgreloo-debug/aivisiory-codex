@@ -21,6 +21,11 @@ def google_import(tab,ctx,project,page,locale,errors):
         assert check.goto(target).status==200
         expect(check.locator('#service-select')).to_have_value(source)
         expect(check.locator('#service-csv-template')).to_be_visible(timeout=5000)
+        hint=check.locator('#service-google-csv-help')
+        expect(hint).to_be_visible()
+        expect(hint).to_contain_text({'en':'headers','ru':'Поддерживаются заголовки','uk':'Підтримуються заголовки'}[locale])
+        expect(hint).to_contain_text('revenue_cents' if source=='ga4' else '2,4')
+        assert 'service-google-csv-help' in check.locator('#service-data-file').get_attribute('aria-describedby').split()
         with check.expect_download() as template:
             check.locator('#service-csv-template').click()
         header=template.value.path().read_text(encoding='utf-8-sig').strip()
@@ -32,6 +37,27 @@ def google_import(tab,ctx,project,page,locale,errors):
         parsed=json.loads(check.locator('#service-data').input_value())
         assert parsed['rows'][0]['url']=='https://large.example/page'
         assert parsed['rows'][0]['sessions' if source=='ga4' else 'clicks']==(101 if source=='ga4' else 10)
+        localized={
+            'ru':('Дата;Страница;Канал;Сеансы;Сеансы с конверсиями;Ключевые события;Общий доход;Валюта',
+                  'Дата;Запрос;Страница;Клики;Показы;Средняя позиция;Устройство;Страна'),
+            'uk':('Дата;Сторінка;Канал;Сеанси;Сеанси з конверсіями;Ключові події;Загальний дохід;Валюта',
+                  'Дата;Запит;Сторінка;Кліки;Покази;Середня позиція;Пристрій;Країна'),
+            'en':('Date;Page;Session default channel group;Sessions;Converted sessions;Key events;Total revenue;Currency',
+                  'Date;Query;Page;Clicks;Impressions;Position;Device;Country'),
+        }
+        translated=localized[locale][int(source=='gsc')]
+        sample=row.replace(',',';').replace(';2050;', ';20,50;').replace('2.4','2,4')
+        def upload(line):
+            check.set_input_files('#service-data-file',dict(name='local.csv',mimeType='text/csv',
+                buffer=(translated+'\n'+line+'\n').encode('utf-8-sig')))
+        upload(sample.replace('20,50','20,500').replace('2,4','2,400'))
+        expect(check.locator('#service-data-file')).to_have_js_property('willValidate',True)
+        check.wait_for_function("!document.querySelector('#service-data-file').validity.valid")
+        upload(sample.replace('2025-01-02','2025-01-03'))
+        expect(check.locator('#service-data')).to_have_value(re.compile('2025-01-03'))
+        upload(sample)
+        expect(check.locator('#service-data')).to_have_value(re.compile('2025-01-02'))
+        assert json.loads(check.locator('#service-data').input_value())==parsed
         def inspect_busy(route):
             trigger=check.locator('button[aria-busy="true"]')
             assert trigger.count()==1 and trigger.is_disabled()
@@ -46,6 +72,14 @@ def google_import(tab,ctx,project,page,locale,errors):
         metrics=saved['result']['metrics']
         assert metrics['sessions' if source=='ga4' else 'clicks']==(101 if source=='ga4' else 10)
         expect(check.locator('#service-permalink')).to_be_visible()
+        expect(check.locator('#service-run')).to_be_enabled()
+        repeat=check.locator('#service-repeat')
+        with check.expect_response(lambda r:r.request.method=='POST' and r.url.endswith('/api/local-reports')) as rerun:
+            repeat.click()
+        assert rerun.value.status==201
+        repeated=rerun.value.json()
+        assert repeated['report_id']!=reply.value.json()['report_id']
+        assert repeated['saved']['result']['metrics']==metrics
         expect(check.locator('#service-run')).to_be_enabled()
         if source=='ga4':
             check.emulate_media(reduced_motion='reduce')
