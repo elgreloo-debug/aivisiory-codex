@@ -44,7 +44,7 @@
     }
   }
 
-  function render(next,append,trigger){
+  function render(next,append,trigger,refreshed){
     const rows=next.querySelector('.av-page-rows');
     const total=Number(next.dataset.total);
     if(!rows||!Number.isSafeInteger(total)||total<0||!next.querySelector('.av-page-range'))throw Error();
@@ -73,16 +73,19 @@
       list.replaceChildren(...next.childNodes);
       list.dataset.first=next.dataset.first;
       // The Issues filter and sort share a key. Restore the same control.
-      if(trigger?.dataset.key)focus=Array.from(list.querySelectorAll('[data-queue-nav]')).find(
+      if(refreshed)focus=list.querySelector('.av-url > a');
+      else if(trigger?.dataset.key)focus=Array.from(list.querySelectorAll('[data-queue-nav]')).find(
         a=>a.dataset.queueNav===trigger.dataset.queueNav&&a.dataset.key===trigger.dataset.key
       );
     }
+    list.dataset.revision=next.dataset.revision;
     list.dataset.page=next.dataset.page;
     list.dataset.total=String(total);
     if(trigger&&(!document.activeElement||document.activeElement===document.body||document.activeElement===trigger)){
-      (focus||search).focus({preventScroll:true});
+      (focus||search).focus({preventScroll:!refreshed});
     }
-    notice.textContent=t('Страницы','Сторінки','Pages')+' · '+list.querySelector('.av-page-range').textContent;
+    const label=refreshed?t('Список изменился. Показываем с начала.','Список змінився. Показуємо з початку.','The list changed. Showing the first page.'):t('Страницы','Сторінки','Pages');
+    notice.textContent=label+' · '+list.querySelector('.av-page-range').textContent;
   }
 
   async function load(trigger=null){
@@ -99,6 +102,7 @@
     const url=new URL(form.action);
     url.hash='';
     url.search=new URLSearchParams({project_id:project,lang,queue_fragment:'1',queue_page:String(page),...Object.fromEntries(request)});
+    if(append&&list.dataset.revision)url.searchParams.set('queue_revision',list.dataset.revision);
     try{
       const response=await fetch(url,{cache:'no-store',credentials:'same-origin',redirect:'error',signal:task.signal});
       if(task!==active)return;
@@ -115,8 +119,10 @@
          keys.some(key=>data.query?.[key]!==request.get(key)))throw Error();
       const next=new DOMParser().parseFromString(data.html,'text/html').getElementById('av-page-results');
       if(!next||Number(next.dataset.page)!==data.query.queue_page)throw Error();
-      if(append&&data.query.queue_page!==page)throw Error();
-      render(next,append,trigger);
+      if(!/^[0-9a-f]{64}$/.test(next.dataset.revision||''))throw Error();
+      const refreshed=append&&list.dataset.revision!==next.dataset.revision;
+      if(append&&data.query.queue_page!==(refreshed?1:page))throw Error();
+      render(next,append&&!refreshed,trigger,refreshed);
       shown=request.toString();
       remember(data.query);
     }catch{

@@ -21,9 +21,14 @@ final class ProjectOverview
     {
         $q=$db->prepare('SELECT COUNT(*) AS total,COUNT(c.id) AS checked,
             COUNT(IF(c.issues>0,1,NULL)) AS issues,COUNT(IF(c.issues=0 AND c.passed>0,1,NULL)) AS clear,
+            SUM(pu.id) AS url_ids,SUM(c.id) AS check_ids,
             SUM(c.issues) AS findings,MAX(c.checked_at) AS latest'.$from);
         $q->execute($args);
         $counts=$q->fetch(\PDO::FETCH_ASSOC);
+        // New checks have increasing IDs even when timestamps and scores are identical.
+        // Reuse the aggregate over the matched URLs, without loading the report bodies.
+        $counts['revision']=hash('sha256',json_encode($counts,JSON_THROW_ON_ERROR));
+        unset($counts['url_ids'],$counts['check_ids']);
         $counts['all']=$counts['total'];
         $counts['unrated']=$counts['checked']-$counts['clear']-$counts['issues'];
         $counts['pending']=$counts['total']-$counts['checked'];
@@ -59,6 +64,12 @@ final class ProjectOverview
             $args[]='%'.strtr($search,['!'=>'!!','%'=>'!%','_'=>'!_']).'%';
         }
         $counts=self::counts($db,$from,$args);
+        if(isset($input['queue_revision'])){
+            $revision=$input['queue_revision'];
+            if(!is_string($revision)||!preg_match('/^[0-9a-f]{64}$/D',$revision))
+                throw new \InvalidArgumentException('INVALID_FILTER');
+            if($revision!==$counts['revision'])$page=1;
+        }
         $pages=max(1,(int)ceil($counts[$queue]/self::SIZE));
         $page=min($page,$pages);
         $offset=($page-1)*self::SIZE;
@@ -234,7 +245,7 @@ final class ProjectOverview
             $base+$overrides+['queue_page'=>1]+$params+($data['keep']??[]))).'#project-overview';
         $total=(int)$stats[$data['queue']];
         $first=$total?($page-1)*self::SIZE+1:0;
-        $out='<div id="av-page-results" data-page="'.$page.'" data-first="'.$first.'" data-total="'.$total.'"><div class="av-filters">';
+        $out='<div id="av-page-results" data-revision="'.$e($stats['revision']??'').'" data-page="'.$page.'" data-first="'.$first.'" data-total="'.$total.'"><div class="av-filters">';
         $labels=['all'=>$t('Все','Усі','All'),'issues'=>$t('Ошибки HTML','Помилки HTML','HTML issues'),
             'pending'=>$t('Без проверки','Без перевірки','Unchecked'),'clear'=>$t('Без ошибок HTML','Без помилок HTML','No HTML issues')];
         if(!empty($stats['unrated'])||$data['queue']==='unrated')$labels['unrated']=$t('Нет оценки','Немає оцінки','Not scored');

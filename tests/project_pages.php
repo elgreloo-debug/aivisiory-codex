@@ -48,7 +48,11 @@ foreach(['url'=>'pu.url','issues'=>'c.issues','date'=>'c.checked_at','score'=>'s
             &&str_ends_with($sql,'c.id DESC,pu.id DESC LIMIT 4 OFFSET 20'),"stable $sort $dir");
     }
 }
-foreach([['queue'=>[]],['queue'=>'other'],['queue_dir'=>'asc, 1'],['queue_sort'=>'url DESC'],
+$revision=$result['counts']['revision'];
+$check($list($input+['queue_revision'=>$revision])['page']===6,'matching list revision retains offset');
+$changed=$list($input+['queue_revision'=>str_repeat('0',64)]);
+$check($changed['page']===1 && $changed['query']['queue_page']===1 && !isset($changed['query']['queue_revision']),'restart stale list without leaking revision into bookmarks');
+foreach([['queue_revision'=>'bad'],['queue_revision'=>[]],['queue'=>[]],['queue'=>'other'],['queue_dir'=>'asc, 1'],['queue_sort'=>'url DESC'],
          ['queue_page'=>0],['queue_page'=>['2']],['queue_search'=>[]],['queue_search'=>"a\nb"],
          ['queue_search'=>str_repeat('ї',2049)],['queue_search'=>"\xff"]] as $bad){
     try{$list($bad);throw new RuntimeException('invalid filter accepted');}

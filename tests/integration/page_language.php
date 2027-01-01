@@ -52,6 +52,12 @@ try {
     echo json_encode([$sessions,$p,$target,$ids['/news/']],JSON_THROW_ON_ERROR),"\n";
     while($cmd=fgets(STDIN)){
         switch(trim($cmd)){
+            case 'batch':
+                for($i=1;$i<=8;$i++)$analyze("/queue-$i/",'uk',"$uk $i");
+                break;
+            case 'recheck':
+                $analyze('/queue-1/','uk',"$uk ".bin2hex(random_bytes(6)));
+                break;
             case 'regional':
                 $analyze('/uk-UA/offers/','uk-UA',$uk);
                 $analyze('/ru-UA/offers/','uk-UA',$uk);
