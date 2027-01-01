@@ -94,7 +94,7 @@ final class ContentReview
         'G24'=>['Check whole brand phrase.','Проверьте полное название бренда.','Перевірте повну назву бренду.'],
         'G25'=>['Check explicit recommendation and negation.','Проверьте рекомендацию и отрицание.','Перевірте рекомендацію й заперечення.'],
         'G26'=>['Check claim against quotation.','Проверьте тезис по цитате.','Перевірте тезу за цитатою.'],
-        'G28'=>['Check substantive share of completed answers (%).','Проверьте долю содержательных ответов среди завершённых (%).','Перевірте частку змістовних відповідей серед завершених (%).'],
+        'G28'=>['Check the non-empty share of completed replies (%).','Проверьте долю непустых ответов среди завершённых (%).','Перевірте частку непорожніх відповідей серед завершених (%).'],
         'P10'=>['Check citation type, date and domain.','Проверьте тип цитаты, дату и домен.','Перевірте тип цитати, дату й домен.'],
         'B24'=>['Check offer terms against the price query.','Сверьте условия предложения с запросом цены.','Звірте умови пропозиції із запитом ціни.'],
         'J06'=>['Review distinct organic hosts.','Проверьте разные хосты в органике.','Перевірте різні хости в органіці.'],
@@ -240,9 +240,18 @@ final class ContentReview
                 $value===null=>['No estimate','Нет оценки','Немає оцінки'][$i],
                 is_bool($value)=>($value?['Yes','Да','Так']:['No','Нет','Ні'])[$i],
                 is_array($value)=>count($value).($value?' · '.implode(', ',array_slice($value,0,3)):''),
-                default=>$value.($id==='P04'?' %':'')
+                default=>$value.(in_array($id,['P04','G22','G23','G28'],true)?' %':'')
             };
             $tip=self::TIPS[$id][$i];
+            if(($proof['scope']??null)==='SUPPLIED_ANSWER_SAMPLE'){
+                $count=match($id){
+                    'G22'=>$proof['tested'].' / '.$proof['planned'],
+                    'G23'=>$proof['mentions'].' / '.$proof['substantive'],
+                    'G24'=>$proof['matching_replies'].' / '.$proof['replies'],
+                    'G28'=>$proof['substantive'].' / '.$proof['completed'],
+                };
+                if($value!==null)$tip.=' '.['In this sample','В этой выборке','У цій вибірці'][$i].' · '.$count.'.';
+            }
             $out[]=['code'=>$id,'status'=>$value===null?'NOT_MEASURED':($issue?'NEEDS_REVIEW':'OBSERVED'),
                 'source'=>'USER_IMPORTED_DATA','severity'=>'low','evidence'=>['value'=>$value,'page'=>$url,'independently_verified'=>false]+$proof+$basis,
                 'recommendation'=>"$id · $label. $tip",'verification_method'=>$tip,

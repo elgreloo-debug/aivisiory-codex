@@ -34,6 +34,8 @@ final class PageObservations
         self::valid(in_array($origin,['demo','user_export','manual_capture'],true));
         $records=$data['records']??null;
         self::valid(is_array($records)&&!array_is_list($records));
+        // A single report cannot silently overwrite another cohort's G22–G24/G28.
+        self::valid(!isset($records['answer_sample'],$records['answers']));
         $emit=static function(string $code,mixed $value,array $facts=[])use($add,$time,$origin){
             $add($code,$value,['observed_at'=>$time,'origin'=>$origin]+$facts,
                 match($code){
@@ -97,6 +99,8 @@ final class PageObservations
                 $emit($id,$text['ambiguous_main']?null:!$missing,['missing_fields'=>$missing]);
             }elseif($id==='visits'){
                 VisitReview::run($row,$url,$emit);
+            }elseif($id==='answer_sample'){
+                AnswerReview::importedSample($row,$url,$time,$emit);
             }elseif($id==='answers'){
                 AnswerReview::run($row,$url,$origin,$emit);
             }else self::valid(false);

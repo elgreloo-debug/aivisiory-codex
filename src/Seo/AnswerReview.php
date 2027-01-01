@@ -64,31 +64,71 @@ final class AnswerReview
         if(isset($r['sample']))self::sample($r['sample'],$url,$emit);
     }
 
-    private static function sample(mixed $r,string $url,callable $emit):void
+    /** A separately supplied cohort never creates citations for a named search surface. */
+    public static function importedSample(array $r,string $url,string $observedAt,callable $emit):void
     {
-        Evidence::valid(is_array($r)&&is_string($r['engine']??null)&&isset(self::ENGINES[$r['engine']]));
+        Evidence::valid(!array_diff(array_keys($r),['engine','model','start','end','brand','aliases','language','competitor','plan','results']));
+        Evidence::valid(Input::date($r['end']??null)<=substr($observedAt,0,10));
+        $language=$r['language']??null;
+        Evidence::valid(in_array($language,['en','ru','uk','ua'],true));
+        $names=[Input::key(Input::text($r['brand']??null,100))];
+        if(array_key_exists('aliases',$r)){
+            $aliases=Evidence::strings($r['aliases'],true);
+            Evidence::valid(count($aliases)<=15);
+            foreach($aliases as $alias)$names[]=Input::key(Input::text($alias,100));
+        }
+        foreach($names as $name)Evidence::valid(preg_match('/[\pL\pN]/u',$name)===1);
+        self::sample($r,$url,$emit,array_unique($names));
+    }
+
+    private static function sample(mixed $r,string $url,callable $emit,array $names=[]):void
+    {
+        Evidence::valid(is_array($r)&&is_string($r['engine']??null)
+            &&(isset(self::ENGINES[$r['engine']])||($names&&$r['engine']==='groq')));
         $proof=Input::period($r)+['engine'=>$r['engine'],'model'=>Input::text($r['model']??null,80)];
-        $rival=self::host(Input::url($r['competitor']??null));
-        Evidence::valid($rival!==self::host($url));
-        $plan=array_unique(Evidence::strings($r['plan']??null,true));
-        $tested=$seen=[];$completed=$substantive=$mentions=0;
+        if($names)$proof+=['language'=>$r['language'],'scope'=>'SUPPLIED_ANSWER_SAMPLE','provider_verified'=>false];
+        $rival=null;
+        if(!$names||array_key_exists('competitor',$r)){
+            $rival=self::host(Input::url($r['competitor']??null));
+            Evidence::valid($rival!==self::host($url));
+        }
+        $plan=Evidence::strings($r['plan']??null,!$names);
+        Evidence::valid(count($plan)===count(array_unique($plan)));
+        $tested=$seen=[];$completed=$substantive=$mentions=$brandMatches=$timeouts=0;
         foreach(Input::rows($r['results']??null,100,true) as $row){
             $id=Input::text($row['id']??null,100);
             $question=Input::text($row['question']??null,200);
             $date=Input::date($row['date']??null);
             Evidence::valid(!isset($seen[$id])&&$date>=$proof['start']&&$date<=$proof['end']&&!array_diff(array_keys($row),['id','question','date','state','answer','links']));
             $seen[$id]=true;
-            if(in_array($question,$plan,true))$tested[$question]=true;
-            if(($row['state']??null)!=='completed')continue;
+            Evidence::valid((!$plan||in_array($question,$plan,true))&&in_array($row['state']??null,['completed','timeout'],true));
+            if($row['state']==='timeout'){
+                if($names)Evidence::valid(($row['answer']??'')===''&&($row['links']??[])===[]);
+                ++$timeouts;
+                continue;
+            }
+            // Only a completed attempt covers a question. Empty replies still count in G28's denominator.
+            if($plan)$tested[$question]=true;
             ++$completed;
-            if(Input::text($row['answer']??null,4096,true)==='')continue;
+            $answer=Input::text($row['answer']??null,4096,true);
+            $links=Evidence::strings($row['links']??null,true);
+            if($answer===''){
+                Evidence::valid(!$links);
+                continue;
+            }
             ++$substantive;
             $found=false;
-            foreach(Evidence::strings($row['links']??null,true) as $link)if(self::host($link)===$rival)$found=true;
+            foreach($links as $link)if(self::host($link)===$rival)$found=true;
             if($found)++$mentions;
+            if($names){
+                $normalized=Input::key($answer);
+                foreach($names as $name)if(QueryReview::contains($normalized,$name)){++$brandMatches;break;}
+            }
         }
+        $proof+=compact('timeouts');
         $emit('G22',$plan?round(100*count($tested)/count($plan),6):null,$proof+['tested'=>count($tested),'planned'=>count($plan)]);
-        $emit('G23',$substantive?round(100*$mentions/$substantive,6):null,$proof+compact('mentions','substantive','rival'));
+        if($rival!==null)$emit('G23',$substantive?round(100*$mentions/$substantive,6):null,$proof+compact('mentions','substantive','rival'));
+        if($names)$emit('G24',$substantive?$brandMatches>0:null,$proof+['variants'=>count($names),'matching_replies'=>$brandMatches,'replies'=>$substantive]);
         $emit('G28',$completed?round(100*$substantive/$completed,6):null,$proof+compact('substantive','completed'));
     }
 }

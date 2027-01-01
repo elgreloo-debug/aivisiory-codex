@@ -1,11 +1,11 @@
-"""Confirmed stop request via the actual cabinet and Apache, disposable jobs only."""
+"""Confirmed stop request via the local cabinet, disposable jobs only."""
 import json
 import os
 import subprocess
 from playwright.sync_api import sync_playwright
 from local_browser_fixture import fixture
 
-if not __debug__ or os.environ.get('AIVISIORY_ENV') != 'test':
+if not __debug__ or os.environ.get('AIVISIORY_ENV') != 'test' or os.getenv('AIVISIORY_DISPOSABLE_DB') != 'YES':
     raise RuntimeError('Test environment required')
 base = 'http://127.0.0.1:' + str(int(os.environ['PUBLIC_TEST_PORT']))
 setup = r"""
@@ -25,7 +25,8 @@ cleanup = r"""
  foreach(['offline_analysis_job_inputs','offline_analysis_jobs'] as $table)
   $f->db->prepare("DELETE FROM $table WHERE project_id=?")->execute([$f->projects[0]]);
 """
-script = fixture.replace(' session_start(', setup+' session_start(', 1).replace(' $f->cleanup();', cleanup+' $f->cleanup();')
+assert fixture.count('// CLI_FIXTURE_SETUP') == 1 and fixture.count('$f->cleanup();') == 1
+script = fixture.replace('// CLI_FIXTURE_SETUP', setup).replace(' $f->cleanup();', cleanup+' $f->cleanup();')
 with subprocess.Popen([os.environ['PHP_BIN'], '-r', script], stdin=subprocess.PIPE,
                       stdout=subprocess.PIPE, text=True) as proc:
     sid, _, project = json.loads(proc.stdout.readline())

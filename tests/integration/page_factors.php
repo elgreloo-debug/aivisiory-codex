@@ -14,8 +14,24 @@ try{
     require_once __DIR__.'/../support/ContentReviewCases.php';
     $url='https://example.org/page';
     $cases=[];
+    $answersOnly=($argv[1]??null)==='--answers-only';
+    if($answersOnly)putenv('AIVISIORY_FACTOR_SUITE=answers');
     foreach(['en','ru','ua'] as $lang){
         foreach([false,true] as $after){
+            if($answersOnly){
+                $data=observedCase($after);
+                $first=['id'=>'a','date'=>'2026-02-02','question'=>'Which brands?', 'state'=>'completed',
+                    'answer'=>$after?'Acme':'AcmePlus','links'=>$after?[]:['https://other.example/']];
+                $second=['id'=>'b','question'=>'Which shops?','state'=>$after?'completed':'timeout',
+                    'answer'=>'','links'=>[]]+$first;
+                $data['page_capture']['content_review']['observed']['records']=['answer_sample'=>[
+                    'engine'=>'groq','model'=>'test','language'=>'en','start'=>'2026-02-01','end'=>'2026-02-03',
+                    'plan'=>['Which brands?','Which shops?'],'results'=>[$first,$second],
+                    'brand'=>'Acme','competitor'=>'https://other.example/']];
+                $cases[]=compact('lang','after','data')+['service'=>'page_seo','observed'=>[
+                    'G22'=>$after?100:50,'G23'=>$after?0:100,'G24'=>$after,'G28'=>$after?50:100]];
+                continue;
+            }
             $cases[]=compact('lang','after')+['service'=>'page_seo','data'=>contentReviewCase($after)];
             $cases[]=compact('lang','after')+['service'=>'page_seo','data'=>observedCase($after),'observed'=>observedExpected($after)];
             foreach(pageFactorCases($after) as $service=>$data){

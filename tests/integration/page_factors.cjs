@@ -98,11 +98,21 @@ const base='http://'+DASHBOARD_ADDRESS;
       const marker=compact(id+' · '+(label?label[['en','ru','ua'].indexOf(lang)]:display));
       assert.ok(visible.includes(marker),stage+' '+marker);
       assert.ok(compact(text).includes(marker),'PDF '+marker);
+      if(process.env.AIVISIORY_FACTOR_SUITE==='answers'){
+       assert.equal(facts.engine,'groq');
+       assert.equal(facts.provider_verified,false);
+       const label=({en:'In this sample',ru:'В этой выборке',ua:'У цій вибірці'})[lang];
+       const ratio=({G22:after?'2/2':'1/2',G23:after?'0/1':'1/1',G24:after?'1/1':'0/1',G28:after?'1/2':'1/1'})[id];
+       const full=compact(marker+(id==='G24'?'':'%'));
+       assert.ok(visible.includes(full)&&compact(text).includes(full),'units '+id);
+       const sample=compact(label+' · '+ratio);
+       assert.ok(visible.includes(sample)&&compact(text).includes(sample),'sample '+id);
+      }
      }
     }
     console.log('PASS',observed?'observed-review':service==='page_seo'?'content-review':source?'source-'+service:service,lang,after?'after':'before',report);
   }
-  assert.equal(seen.size,42);
+  assert.equal(seen.size,process.env.AIVISIORY_FACTOR_SUITE==='answers'?6:42);
   assert.deepEqual([...issues],[]);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

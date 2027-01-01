@@ -6,9 +6,10 @@ use AIVisiory\Security\Security;
 $f=new LargeDatasetFixture();
 try{
  // This CLI fixture sends the ID through a pipe, not a Set-Cookie header.
- // Disable cookies/cache headers only here, before any stdout is emitted.
- $options=array_replace(Security::sessionOptions(false),['use_cookies'=>0,'use_only_cookies'=>0,'cache_limiter'=>'']);
+ // Keep strict cookie-only IDs. PHP 8.4 deprecates disabling use_only_cookies.
+ $options=array_replace(Security::sessionOptions(false),['use_cookies'=>0,'cache_limiter'=>'']);
  if(!session_start($options))throw new RuntimeException('FIXTURE_SESSION_START_FAILED');
+ // CLI_FIXTURE_SETUP
  $sid=session_id();$csrf=bin2hex(random_bytes(32));
  $_SESSION=['tenant_id'=>$f->tenant,'user_id'=>$f->user,'credentials_version'=>1,
  'authenticated_at'=>time(),'last_seen_at'=>time(),'csrf'=>$csrf];session_write_close();

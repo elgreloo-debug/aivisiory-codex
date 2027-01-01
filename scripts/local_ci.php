@@ -16,8 +16,8 @@ if ($batch) {
 $extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 $reportPages=preg_match('/^report-pages-(chromium|firefox|webkit|iphone)$/D',$profile,$reportParts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !$reportPages && !in_array($profile, ['client-launch','page-switch','source-journey','google-import','google-reports','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php client-launch|page-switch|source-journey|google-import|google-reports|client-dashboard|client-restore|client-journey|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !$reportPages && !in_array($profile, ['client-launch','page-switch','source-journey','google-import','google-reports','answer-sample','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php client-launch|page-switch|source-journey|google-import|google-reports|answer-sample|client-dashboard|client-restore|client-journey|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -266,7 +266,7 @@ try {
             putenv("AIVISIORY_AUDIT_DIR=$dir/account");
             $php=['php','-d','zend.assertions=1','-d','assert.exception=1','-d',"session.save_path=$dir/sessions"];
             foreach (['test_systematic_35_349_v402','test_service_pipeline_v422','html_url_binding',
-                       'html_comment_budget','page_metadata_consistency','page_factor_controls','page_contextual_links','import_factor_controls','client_capture_controls','schema_page_destinations','page_broken_link_location','integration/client_provider_scope','integration/selected_page_scope','integration/client_pagespeed','integration/client_store_evidence','integration/client_serp_cache','integration/page_seo_resources',
+                       'html_comment_budget','content_review','answer_sample','page_metadata_consistency','page_factor_controls','page_contextual_links','import_factor_controls','client_capture_controls','schema_page_destinations','page_broken_link_location','integration/client_provider_scope','integration/selected_page_scope','integration/client_pagespeed','integration/client_store_evidence','integration/client_serp_cache','integration/page_seo_resources',
                        'integration/page_seo_http_limits','integration/client_audit'] as $test) {
                 launchLocal([...$php,"tests/$test.php"],$log);
             }
@@ -365,10 +365,15 @@ try {
             localResearchWeb($dir,8183,$web,true);
             launchLocal([getenv('PHP_BIN'),'tests/integration/internal_repeat.php'],$log);
             stopLocal($web);$web=null;
+        } elseif ($profile==='answer-sample') {
+            localResearchBrowser($dir,'chromium');
+            localResearchWeb($dir,18235,$web,true);
+            putenv('DASHBOARD_ADDRESS=127.0.0.1:18235');
+            launchLocal(['timeout','360s',getenv('PHP_BIN'),'tests/integration/page_factors.php','--answers-only'],$log);
         } elseif ($profile==='research-browser') {
             localResearchBrowser($dir,'chromium');
             localResearchWeb($dir,8183,$web,true);
-            foreach(['service_digest_ui','research_history_ui','page_daily_impact','lost_response'] as $test)
+            foreach(['page_daily_impact','stop_browser_20261217','lost_response','service_digest_ui','research_history_ui'] as $test)
                 launchLocal(['timeout','900s','python3','-B',"tests/integration/$test.py"],$log);
         } elseif ($reportPages) {
             $mobile=$reportParts[1]==='iphone';

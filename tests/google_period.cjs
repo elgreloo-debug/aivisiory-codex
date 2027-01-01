@@ -7,14 +7,20 @@ function part(start,end){
  return src.slice(i,j);
 }
 const cfg={host:'example.org'},url='https://example.org/Page/?ref=ABC';
-const {periodQuery,periodValues,query,periodPanel}=new Function('cfg','url','tr',
+const {periodQuery,periodValues,query,sourceDay,shiftDay,pacific,periodPanel}=new Function('cfg','url','tr',
+ part(' const dateLabel=', ' const sources =')+
  part(' const add =',' function tableRegion')+part(' const within=', ' // Validate the entire response')+
  part(' function validPage',' el(\'direct\').onsubmit')+part(' function periodQuery',' // Generative AI contract')+
  part(' function pageMetrics',' function loadPages')+
- 'return {periodQuery,periodValues,query,periodPanel:function(output,send){'+
+ 'return {periodQuery,periodValues,query,sourceDay,shiftDay,pacific,periodPanel:function(output,send){'+
  'const ga=true,sequence=1,token=true,key="properties/123",chooser={},check=async()=>{},targetId=1,loading="loading",failure=()=>"error",metricFormat=new Intl.NumberFormat("en");'+
  part('  function periodPanel','  async function refresh(reloadPages')+
  'periodPanel(1,url,key);}}')(cfg,url,a=>a);
+// One instant can span two years for the two reports. Use each source's calendar.
+const instant=new Date('2027-01-01T05:00:00Z');
+assert.equal(sourceDay(instant,pacific),'2026-12-31');
+assert.equal(sourceDay(instant,'Europe/Kyiv'),'2027-01-01');
+assert.equal(shiftDay('2024-03-01',-1),'2024-02-29');
 const range=['2026-12-01','2026-12-28'],key='properties/123',site='sc-domain:example.org';
 const [path,ga]=periodQuery(true,key,url,...range);
 assert(path.endsWith('/properties/123:runReport'));
