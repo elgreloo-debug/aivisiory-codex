@@ -364,6 +364,20 @@ $destinations['google-sources']='GSC · GA4';
 <p class="muted"><?=$jump('Исходные файлы не сохраняются.','Вихідні файли не зберігаються.','Source files are not saved.')?></p>
 <button type="submit"><?=$jump('Посмотреть статистику','Переглянути статистику','View statistics')?></button>
 </form></details>
+<details id="ga4-table">
+<summary>GA4 · <?=$jump('Таблица с поиском и сортировкой','Таблиця з пошуком і сортуванням','Searchable, sortable table')?></summary>
+<p><?=$jump('Выберите один CSV из отчёта «Заголовок страницы и класс экрана» или «Целевая страница». До 2 МБ и 10 000 строк.',
+'Виберіть один CSV зі звіту «Назва сторінки й клас екрана» або «Цільова сторінка». До 2 МБ і 10 000 рядків.',
+'Choose one Page title and screen class or Landing page CSV. Up to 2 MB and 10,000 rows.')?></p>
+<form action="/aivisiory/analysis-workspace?export_preview=1&amp;project_id=<?=(int)$project?>&amp;lang=<?=$e($lang)?>" method="post" enctype="multipart/form-data" target="_blank" rel="noopener">
+<input type="hidden" name="csrf" value="<?=$e($csrf)?>">
+<input type="hidden" name="export_key" value="<?=bin2hex(random_bytes(16))?>">
+<label>GA4 · CSV<input type="file" name="ga_table" accept=".csv" required aria-describedby="ga4-consent"></label>
+<p id="ga4-consent"><?=$jump('В личной истории проекта сохранятся заголовки или пути со всеми параметрами и показатели таблицы. Удалите персональные данные до загрузки. Исходный файл не сохраняется. Через 180 дней срок хранения отчёта пересматривается.',
+'В особистій історії проєкту збережуться заголовки або шляхи з усіма параметрами та показники таблиці. Видаліть персональні дані перед завантаженням. Початковий файл не зберігається. Через 180 днів строк зберігання звіту переглядають.',
+'Your private project history will include titles or paths with all parameters and the table metrics. Remove personal data before uploading. The original file is discarded. Report retention is reviewed after 180 days.')?></p>
+<button type="submit" name="save_ga_table" value="1"><?=$jump('Сохранить строки и открыть таблицу','Зберегти рядки й відкрити таблицю','Save rows and open table')?> →</button>
+</form></details>
 <details id="gsc-external-links">
 <summary>Search Console · <?=$jump('Внешние ссылки','Зовнішні посилання','External links')?></summary>
 <p><?=$jump('В разделе «Ссылки» экспортируйте последние ссылки и дополнительные примеры. Загрузите один или оба CSV с исходными именами для выбранного домена.',

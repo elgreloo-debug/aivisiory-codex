@@ -37,6 +37,22 @@ final class ReportDetailGrid
     public const WHERE=" WHERE r.tenant_id=? AND r.user_id=? AND r.project_id=? AND r.id=?
         AND BINARY (r.report_json->>'$.service')=BINARY r.service_id
         AND BINARY (r.report_json->>'$.source')=BINARY r.source
+        AND (r.service_id<>'ga4' OR JSON_CONTAINS_PATH(r.report_json,'one','$.detail.ga_table')=0 OR (
+            BINARY r.source='USER_IMPORTED' AND r.state='PARTIAL' AND r.url_id IS NULL
+            AND BINARY (r.report_json->>'$.status')='PARTIAL'
+            AND BINARY (r.report_json->>'$.scope')='SUPPLIED_DATASET'
+            AND BINARY (r.report_json->>'$.billing_status')='NOT_BILLABLE'
+            AND JSON_CONTAINS_PATH(r.report_json,'one','$.detail.provider_execution','$.detail.groq_import_receipt','$.detail.rows')=0
+            AND BINARY (r.report_json->>'$.detail.ga_table.version')='ga4-csv-table-v1'
+            AND JSON_TYPE(r.report_json->'$.detail.ga_table.rows')='ARRAY'
+            AND JSON_LENGTH(r.report_json,'$.detail.ga_table.rows') BETWEEN 1 AND 10000
+            AND ((BINARY (r.report_json->>'$.detail.ga_table.kind')='titles'
+            AND BINARY (r.report_json->>'$.detail.method')='PROJECT_TITLE_TOTALS'
+            AND BINARY (r.report_json->>'$.version')='ga4-title-totals-v1'
+            AND JSON_LENGTH(r.report_json,'$.detail.ga_table.rows')=r.report_json->'$.metrics.title_count')
+            OR (BINARY (r.report_json->>'$.detail.ga_table.kind')='landing'
+            AND BINARY (r.report_json->>'$.detail.method')='PROJECT_LANDING_TOTALS'
+            AND BINARY (r.report_json->>'$.version')='ga4-landing-totals-v1'))))
         AND (r.service_id NOT IN ('keyword_research','keyword_recommendations','backlinks') OR (
             BINARY r.source IN ('USER_IMPORTED','USER_SUPPLIED_DATA') AND r.state='PARTIAL'
             AND BINARY (r.report_json->>'$.status')='PARTIAL'
@@ -145,6 +161,29 @@ final class ReportDetailGrid
     public static function eligible(?array $saved):bool
     {
         $key=self::rowKey($saved['service_id']??'');
+        $grid=$saved['detail_grid']??null;
+        if(in_array($grid['key']??null,['ga_table','source_inventory'],true)){
+            $r=$saved['result']??[];
+            $d=$r['detail']??[];
+            $n=$grid['count']??null;
+            if(!is_int($n)||$n<1||isset($saved['url_id'])||($saved['state']??'')!=='PARTIAL'
+                ||($r['status']??'')!=='PARTIAL'||($r['service']??null)!==($saved['service_id']??'')
+                ||($r['source']??'')!=='USER_IMPORTED'||($r['scope']??'')!=='SUPPLIED_DATASET'
+                ||($r['billing_status']??'')!=='NOT_BILLABLE'||isset($d['provider_execution'])||isset($d['groq_import_receipt']))return false;
+            if($grid['key']==='source_inventory')return $key==='links'&&$n<=20000
+                &&($r['version']??'')==='gsc-link-sources-v1'&&($d['method']??'')==='GSC_LINKING_PAGES'
+                &&($r['metrics']['source_pages']??null)===$n&&($r['metrics']['source_hosts']??null)===($grid['hosts_count']??0);
+            return $r['service']==='ga4'&&$n<=10000&&match([$r['version']??null,$d['method']??null]){
+                ['ga4-title-totals-v1','PROJECT_TITLE_TOTALS']=>($r['metrics']['title_count']??null)===$n,
+                ['ga4-landing-totals-v1','PROJECT_LANDING_TOTALS']=>isset($r['metrics']['sessions']),
+                default=>false
+            };
+        }
+        if(($saved['service_id']??null)==='ga4'&&isset($saved['result']['detail']['ga_table'])){
+            require_once __DIR__.'/../Google/GaTable.php';
+            return ($saved['state']??'PARTIAL')==='PARTIAL'&&!isset($saved['url_id'])
+                &&\AIVisiory\Google\GaTable::eligible($saved['result']);
+        }
         if($key==='links'&&isset($saved['result']['detail']['source_inventory'])){
             require_once __DIR__.'/../Google/LinkInventory.php';
             return ($saved['state']??'PARTIAL')==='PARTIAL'&&!isset($saved['url_id'])
@@ -238,6 +277,7 @@ final class ReportDetailGrid
         $meta=$db->prepare("SELECT r.service_id,r.report_json->>'$.detail.currency' AS currency,
             r.report_json->>'$.detail.scope' AS data_scope,
             r.report_json->>'$.detail.method' AS detail_method,
+            r.report_json->>'$.detail.ga_table.kind' AS ga_kind,
             JSON_TYPE(r.report_json->'$.metrics.equal_hash_groups')='INTEGER' AS hash_coverage,
             IF(r.service_id='decline_detection',JSON_LENGTH(r.report_json,'$.detail.alerts')>20
                 AND r.report_json->>'$.detail.data_quality.recommendations_suppressed'='false'
@@ -271,6 +311,10 @@ final class ReportDetailGrid
             return OverlapGrid::render($db,$scope,$lang,$input,$record);
         }
         if(isset($input['overlap_fragment']))throw new \InvalidArgumentException('INVALID_REQUEST');
+        if($service==='ga4'&&isset($record['ga_kind'])){
+            require_once __DIR__.'/GaTableGrid.php';
+            return GaTableGrid::render($db,$scope,$lang,$input,$record['ga_kind']==='landing');
+        }
         if($service==='technical_seo'){
             if($record['data_scope']==='SUPPLIED_SITE_GRAPH'){
                 require_once __DIR__.'/GraphGrid.php';

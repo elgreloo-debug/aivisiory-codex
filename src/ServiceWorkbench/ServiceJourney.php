@@ -31,10 +31,11 @@ final class ServiceJourney
 
     public static function read(\PDO $db,int $tenant,int $user,int $project,int $id,string $lang,string $view="full"):array
     {
-        $saved=Store::get($db,$tenant,$user,$project,$id);
+        $saved=Store::get($db,$tenant,$user,$project,$id,gridSummary:in_array($view,['compact','html'],true));
         $r=$saved['result'];
         if(!self::group($r['service']))return $saved;
         $saved['journey']=self::guide($r,$lang);
+        if(($saved['detail_grid']['key']??null)==='ga_table'||isset($r['detail']['ga_table']))$saved['journey']['export_ga_table']=true;
         // The HTML renderer localizes its own copy. Keep comparisons on the full stored report.
         if($view!=='html'){
             if($view==='compact'){
@@ -50,6 +51,8 @@ final class ServiceJourney
         $previous=(int)$q->fetchColumn();
         if(!$previous)return $saved;
         $saved['journey']['previous']=$previous;
+        // These grouped CSV files lack the URL/channel or source/target pairs required for comparisons.
+        if(in_array($r['detail']['method']??null,['PROJECT_TITLE_TOTALS','PROJECT_LANDING_TOTALS','GSC_LINKING_PAGES'],true))return $saved;
         if(!isset(DatasetComparison::DIMENSIONS[$r['service']])
             &&!in_array($r['service'],SavedMetricComparison::SERVICES,true))return $saved;
         try{
@@ -116,6 +119,11 @@ final class ServiceJourney
                 'Проверьте запросы с большим числом показов. В этой таблице нет связи между запросом и конкретной страницей.',
                 'Перевірте запити з великою кількістю показів. У цій таблиці немає зв’язку між запитом і конкретною сторінкою.',
                 'Review queries with many impressions. This table does not link queries to individual pages.'
+            ],
+            ['ga4','PROJECT_LANDING_TOTALS']=>[
+                'Сначала проверьте строки с расхождениями. Затем найдите страницы с большим числом сеансов без ключевых событий.',
+                'Спершу перевірте рядки з розбіжностями. Потім знайдіть сторінки з багатьма сеансами без ключових подій.',
+                'Check inconsistent rows first. Then look for pages with many sessions and no key events.'
             ],
             ['ga4','PROJECT_TITLE_TOTALS']=>[
                 'Сверьте просмотры с отчётом GA4 по заголовкам. Для проверки сеансов выберите в GA4 отчёт по целевым страницам.',

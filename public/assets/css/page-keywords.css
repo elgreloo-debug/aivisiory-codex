@@ -1,8 +1,8 @@
 /* Local to the selected page. Keep the report and editor usable in narrow panels. */
-#page-keywords,#gsc-external-links{min-width:0;max-width:100%;margin:14px 0;padding:0 15px;border:1px solid #dfe1f6;border-radius:11px;background:#fafaff;scroll-margin-top:90px;overflow-wrap:anywhere}
-#page-keywords>summary,#gsc-external-links>summary{padding:14px 0;cursor:pointer;line-height:1.4;font-weight:650;color:#453ab2}
+#page-keywords,:is(#gsc-external-links,#ga4-table){min-width:0;max-width:100%;margin:14px 0;padding:0 15px;border:1px solid #dfe1f6;border-radius:11px;background:#fafaff;scroll-margin-top:90px;overflow-wrap:anywhere}
+#page-keywords>summary,:is(#gsc-external-links,#ga4-table)>summary{padding:14px 0;cursor:pointer;line-height:1.4;font-weight:650;color:#453ab2}
 #pk-count:not(:empty){display:inline-block;min-width:26px;background:#edeaff;border-radius:8px;text-align:center;font-size:13px;padding:2px 6px;margin-inline-start:5px}
-#page-keywords p,#page-keywords small,#gsc-external-links p{font-size:14px;color:#50597b;line-height:1.55;margin:0 0 10px}
+#page-keywords p,#page-keywords small,:is(#gsc-external-links,#ga4-table) p{font-size:14px;color:#50597b;line-height:1.55;margin:0 0 10px}
 #page-keywords #pk-url{font-weight:600;color:#222849}
 #pk-status:empty,#pk-review:empty{display:none}
 #page-keywords [data-state=success]{color:#00764e}
@@ -35,10 +35,10 @@
 #pk-review .pk-no{color:#a14912}
 #pk-review .pk-unknown{color:#717994}
 #page-keywords .av-help-note{margin-bottom:14px}
-#page-keywords :focus-visible,#gsc-external-links :focus-visible{outline:3px solid #7565ea;outline-offset:2px}
-#gsc-external-links form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-bottom:15px}
-#gsc-external-links input[type=file]{width:100%;min-width:0;box-sizing:border-box}
-@media(max-width:540px){#page-keywords,#gsc-external-links{padding:0 10px}#pk-form textarea{font-size:16px}#pk-suggestions .pk-chip{min-height:44px}}
+#page-keywords :focus-visible,:is(#gsc-external-links,#ga4-table) :focus-visible{outline:3px solid #7565ea;outline-offset:2px}
+:is(#gsc-external-links,#ga4-table) form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-bottom:15px}
+:is(#gsc-external-links,#ga4-table) input[type=file]{width:100%;min-width:0;box-sizing:border-box}
+@media(max-width:540px){#page-keywords,:is(#gsc-external-links,#ga4-table){padding:0 10px}#pk-form textarea{font-size:16px}#pk-suggestions .pk-chip{min-height:44px}}
 @media(prefers-reduced-motion:reduce){#pk-form #pk-save:before{animation:none}}
 
 #page-keywords #pk-insights{margin-top:6px;padding:13px 15px;border-radius:10px;background:#f3f5ff;color:#384267;font-size:14px;line-height:1.55}

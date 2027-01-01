@@ -152,6 +152,14 @@
       refresh(query());
     });
     root.addEventListener('click', event => {
+      const preset = event.target.closest('a[data-grid-preset]');
+      if (preset && result.contains(preset) && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) {
+        event.preventDefault();
+        input.value = preset.dataset.gridPreset;
+        input.focus({preventScroll:true});
+        refresh(query());
+        return;
+      }
       const host = p === 'hosts_' && event.target.closest('a[data-source-host]');
       if (host && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) {
         const pages = root.closest('[data-report-detail]')?.querySelector('[data-grid="detail_"][data-ready="1"]');

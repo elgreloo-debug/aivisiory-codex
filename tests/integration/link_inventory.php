@@ -107,6 +107,9 @@ try{
     $big=$save($parse($latest,$sample),bin2hex(random_bytes(16)))['id'];
     $large=$load($big);
     $ui=CompactServiceResponse::prepare($large,'compact');
+    $summary=Store::get($db,$f->tenant,$f->user,$project,$big,gridSummary:true);
+    $verify($summary===$ui&&ReportDetailGrid::eligible($summary),'MySQL source projection');
+    $verify($load($big)===$large,'full export after projection');
     $verify($ui['detail_grid']['count']===20000&&$ui['detail_grid']['hosts_count']===20000,'20000 unique');
     foreach(['hosts','detail'] as $prefix){
         $verify(count($ids($show($big,[$prefix.'_fragment'=>'1',$prefix.'_page'=>1000])))===20,'last window');

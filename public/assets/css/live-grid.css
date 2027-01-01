@@ -79,3 +79,9 @@ body main #comparison_rows td a[aria-current=true]{display:inline-block;backgrou
  body main #comparison_rows .aiv-responsive tbody td:nth-child(2){grid-area:1/2/2/3}
  body main #comparison_rows .aiv-responsive tbody td:first-child{grid-column:1/2}
 }
+
+.aiv-live-grid .ga-presets{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.aiv-live-grid .ga-presets a{display:inline-flex;align-items:center;min-height:34px;padding:5px 10px;border-radius:8px;background:#f1f1fc;color:#4335af;text-decoration:none;font-size:14px;line-height:1.35;font-weight:600}
+.aiv-live-grid .ga-presets a[aria-current=true]{background:#604bd8;color:#fff}
+.aiv-live-grid .ga-presets a:hover{text-decoration:underline}
+@media(max-width:540px){.aiv-live-grid .ga-presets a{min-height:44px}}

@@ -31,6 +31,7 @@ final class Executor {
    return LighthouseImport::VERSION;
   }
   if($data!==null&&array_key_exists('linking_pages',$data))return 'gsc-link-sources-v1';
+  if(($data['ga4_export']??null)==='landing_totals')return 'ga4-landing-totals-v1';
   if($data!==null&&array_key_exists('ga4_export',$data))return 'ga4-title-totals-v1';
   if($data!==null&&array_key_exists('gsc_export',$data))
    return in_array($data['gsc_export'],['project_date','project_query'],true)?'gsc-project-export-v2':'gsc-separate-export-20261231';
@@ -58,6 +59,13 @@ final class Executor {
    require_once __DIR__.'/../Google/LinkSummary.php';
    $detail=\AIVisiory\Google\LinkSummary::analyze($service,$data,$context['url']??null);
    $metrics=$detail['metrics'];
+  }elseif($version==='ga4-landing-totals-v1'){
+   $table=$context['ga_table']??null;
+   if($service!=='ga4'||!($table instanceof \AIVisiory\Google\GaTable)||isset($context['url'])
+      ||$inputOrigin!=='USER_IMPORTED'||($data+['_input_origin'=>$inputOrigin])!==$table->summary)
+    throw new \InvalidArgumentException('INVALID_EXPORT_SCOPE');
+   $metrics=['sessions'=>$data['sessions'],'key_events'=>$data['key_events']];
+   $detail=['period'=>Input::period($data),'metrics'=>$metrics,'method'=>'PROJECT_LANDING_TOTALS'];
   }elseif($version==='ga4-title-totals-v1'){
    if($inputOrigin!=='USER_IMPORTED')throw new \InvalidArgumentException('INVALID_INPUT_ORIGIN');
    $detail=Analytics::titleTotals($service,$data,$context['url']??null);

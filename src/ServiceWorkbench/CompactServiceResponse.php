@@ -141,6 +141,12 @@ final class CompactServiceResponse
             require_once __DIR__.'/GraphPages.php';
             return GraphPages::compact($saved);
         }
+        if($service==='ga4'&&isset($saved['result']['detail']['ga_table'])){
+            if(!ReportDetailGrid::eligible($saved))return $saved;
+            $saved['detail_grid']=['key'=>'ga_table','count'=>count($saved['result']['detail']['ga_table']['rows'])];
+            unset($saved['result']['detail']['ga_table']);
+            return $saved;
+        }
         if($service==='backlinks'&&isset($saved['result']['detail']['source_inventory'])){
             require_once __DIR__.'/../Google/LinkInventory.php';
             return \AIVisiory\Google\LinkInventory::compact($saved);

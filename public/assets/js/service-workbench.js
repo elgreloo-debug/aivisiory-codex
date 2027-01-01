@@ -652,7 +652,7 @@
   const nav=add(box,'div','','line');
   const run=add(nav,'a',guide.export_upload||t.recheck);
   run.href=guide.export_upload
-   ?'/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:c.project,lang:c.lang})+(guide.export_links?'#gsc-external-links':'#standard-google-export')
+   ?'/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:c.project,lang:c.lang})+(guide.export_ga_table?'#ga4-table':guide.export_links?'#gsc-external-links':'#standard-google-export')
    :url(report)+'#service-workbench';
   if(!guide.needs_data&&guide.problem){const tasks=add(nav,'a',plan+' →');
   tasks.href='/aivisiory/seo-action-workspace?'+new URLSearchParams({project_id:c.project,lang:c.lang,plan:'1',from_report:report})+'#service-step';}
@@ -731,6 +731,10 @@
  }
  function compactDetails(saved,r){
   const meta=saved.detail_grid;
+  if(meta?.key==='ga_table')return r.service==='ga4'&&r.source==='USER_IMPORTED'&&r.status==='PARTIAL'&&
+   !r.detail?.ga_table&&Number.isSafeInteger(meta.count)&&meta.count>0&&meta.count<=10000&&
+   ((r.version==='ga4-title-totals-v1'&&r.detail?.method==='PROJECT_TITLE_TOTALS'&&meta.count===r.metrics?.title_count)||
+    (r.version==='ga4-landing-totals-v1'&&r.detail?.method==='PROJECT_LANDING_TOTALS'));
   if(meta?.key==='source_inventory')return r.service==='backlinks'&&r.version==='gsc-link-sources-v1'&&
    r.detail?.method==='GSC_LINKING_PAGES'&&r.source==='USER_IMPORTED'&&!r.detail.source_inventory&&
    Number.isSafeInteger(meta.count)&&meta.count>0&&meta.count===r.metrics?.source_pages&&

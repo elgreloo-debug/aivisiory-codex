@@ -61,7 +61,7 @@ final class StandardExport
         }
     }
 
-    public static function landing(string $text,string $host): array
+    public static function landing(string $text,string $host,?callable $onRow=null): array
     {
         $sessions=$events=$converted=$unknown=$rows=0;
         $assigned=['rows'=>0,'sessions'=>0,'events'=>0,'converted'=>0];
@@ -106,6 +106,7 @@ final class StandardExport
                 $count>$keys => 'excess',
                 default => null,
             };
+            if($onRow)$onRow([$path,$visits,$keys,$reason===null?$count:null,$reason??($unassigned?'unknown':'assigned')]);
             if ($reason!==null) {
                 ++$inconsistent[$unassigned?'unassigned':'assigned'];
                 ++$inconsistent[$reason];
@@ -130,7 +131,7 @@ final class StandardExport
             +LandingFactors::preview($dates,$pages,$rows,$unknown);
     }
 
-    public static function ga4(string $text,string $host): array
+    public static function ga4(string $text,string $host,?callable $onRow=null): array
     {
         $views=$events=$keys=0;
         $columns=[];$titles=[];$header=null;
@@ -151,6 +152,7 @@ final class StandardExport
             $events+=self::countValue($row[$columns[1]]);
             self::check((bool)preg_match('/^\d{1,11}(?:\.\d{1,10})?$/D',$row[$columns[2]]));
             $keys+=(float)$row[$columns[2]];
+            if($onRow)$onRow([$row[0],$titles[$row[0]],(int)$row[$columns[1]],$row[$columns[2]]]);
         }
         self::check((bool)$titles);
         arsort($titles,SORT_NUMERIC);

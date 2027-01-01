@@ -8,6 +8,30 @@ final class ExportReport
 {
     public static function upload(string $host,string $lang,\PDO $db,int $tenant,int $user,int $project): void
     {
+        if(array_key_exists('save_ga_table',$_POST)||isset($_FILES['ga_table'])){
+            $status='invalid';
+            $file=$_FILES['ga_table']??[];
+            if(($_POST['save_ga_table']??null)==='1'&&!array_diff(array_keys($_POST),['csrf','export_key','save_ga_table'])
+                &&is_string($_POST['export_key']??null)&&array_keys($_FILES)===['ga_table']
+                &&($file['error']??null)===UPLOAD_ERR_OK&&$file['size']<=2097152&&is_uploaded_file($file['tmp_name'])){
+                require_once __DIR__.'/GaTable.php';
+                try{
+                    $table=GaTable::parse(file_get_contents($file['tmp_name']),$host);
+                    $result=$table->save($db,$tenant,$user,$project,$lang,$_POST['export_key']);
+                    $query=http_build_query(['project_id'=>$project,'lang'=>$lang,'service_report_id'=>$result['report_id']]);
+                    header('Location: /aivisiory/analysis-workspace?'.$query.'#detail_rows',true,303);
+                    return;
+                }catch(\InvalidArgumentException|\DomainException $e){
+                    $status='ga_table';
+                }catch(\RuntimeException $e){
+                    if($e->getMessage()!=='LOCAL_ANALYSIS_RATE_LIMIT')throw $e;
+                    $status='limited';
+                }
+            }
+            http_response_code($status==='limited'?429:422);
+            self::render([],$host,$lang,false,$project,[],$status);
+            return;
+        }
         $reports=[];
         $missingDates=false;
         if (isset($_POST['link_import'])) {
@@ -161,6 +185,9 @@ if (!$offline && $project>0) {
 <a href="/aivisiory/analysis-workspace?project_id=<?=$project?>&amp;lang=<?=$e($lang)?>&amp;focus_service=backlinks#service-workbench"><?=$t('Проверить ссылки на страницу','Перевірити посилання на сторінку','Review links to a page')?> →</a>
 <?php endif ?>
 <?php if ($search): ?><a href="#ge-search">Search Console</a><?php endif ?>
+<?php if(!$offline&&$project&&($ga||$landing)): ?>
+<a href="/aivisiory/analysis-workspace?project_id=<?=$project?>&amp;lang=<?=$e($lang)?>#ga4-table"><?=$t('Поиск по всем строкам GA4','Пошук за всіма рядками GA4','Search all GA4 rows')?> →</a>
+<?php endif ?>
 <?php if ($landing): ?><a href="#conversion_opportunities"><?=$t('Целевые страницы','Цільові сторінки','Landing pages')?></a><?php endif ?>
 <?php if ($ga): ?><a href="#ge-titles">GA4</a><?php endif ?>
 <?php if ($search): ?><a href="#ge-queries"><?=$t('Запросы','Запити','Queries')?></a><a href="#decline_detection"><?=$t('Снижения кликов','Зниження кліків','Click drops')?></a><?php endif ?>
@@ -187,6 +214,9 @@ $href=\AIVisiory\ServiceWorkbench\Text::link($project,$lang,$item['id']).'#servi
 <p><?=$t('Данные из файлов. Отчёт не сохраняется в истории.','Дані з файлів. Звіт не зберігається в історії.','File data. This report is not saved in history.')?></p>
 <?php if ($status): ?>
 <p role="alert"><?=match($status){
+    'ga_table'=>$t('Нужен CSV GA4 с заголовками или страницами входа. Проверьте домен, даты и названия столбцов.',
+        'Потрібен CSV GA4 із заголовками або сторінками входу. Перевірте домен, дати й назви стовпців.',
+        'Choose a GA4 page title or landing page CSV. Check the property domain, dates and column names.'),
     'page_days'=>$t(
         'Для P05 выберите сохранение Search Console. Нужен веб-поиск по одному точному URL без других фильтров и минимум 5 полных дней подряд. Исключите сегодняшний день по тихоокеанскому времени.',
         'Для P05 виберіть збереження Search Console. Потрібен вебпошук за однією точною URL-адресою без інших фільтрів і щонайменше 5 повних днів поспіль. Виключіть сьогоднішній день за тихоокеанським часом.',
@@ -199,7 +229,7 @@ $href=\AIVisiory\ServiceWorkbench\Text::link($project,$lang,$item['id']).'#servi
     default=>$t('Проверки не сохранены. Проверьте файл и повторите.','Перевірки не збережено. Перевірте файл і повторіть.','Checks were not saved. Check the file and retry.')
 }?></p>
 <?php endif; endif ?>
-<?php if (!$reports): ?><p role="alert"><?=$t('Выберите файл до 2 МБ.','Виберіть файл до 2 МБ.','Choose a file up to 2 MB.')?></p><?php endif ?>
+<?php if (!$reports && !$status): ?><p role="alert"><?=$t('Выберите файл до 2 МБ.','Виберіть файл до 2 МБ.','Choose a file up to 2 MB.')?></p><?php endif ?>
 <?php foreach ($reports as $source=>$result) if (!$result): ?>
 <?php if ($source==='links'): ?>
 <p id="ge-error" role="alert"><?=$t('Выберите один или два разных CSV из раздела «Ссылки» Search Console. Сохраните исходные имена файлов с доменом проекта. Размер каждого файла до 2 МБ.',
@@ -424,7 +454,10 @@ $card($convertedLabel,$landing['converted']===null?'—':$n($landing['converted'
 <?php if (!array_key_exists('assigned',$landing) || isset($landing['assigned'])): ?>
 <h3><?=$t('От 100 сеансов без ключевых событий','Від 100 сеансів без ключових подій','At least 100 sessions with no key events')?> · <?=count($landing['zero'])?></h3>
 <p><?=$t('Проверьте настройку событий и назначение страницы. Сеансы включают все каналы.','Перевірте налаштування подій і призначення сторінки. Сеанси охоплюють усі канали.','Check event settings and the purpose of each page. Sessions cover all channels.')?></p>
-<?php foreach ($landing['zero'] as $path=>$visits): ?>
+<?php if(!$offline&&count($landing['zero'])>20): ?>
+<p><?=$t('Показаны первые 20 строк по числу сеансов.','Показано перші 20 рядків за кількістю сеансів.','Showing the first 20 rows by sessions.')?></p>
+<?php endif ?>
+<?php foreach ($offline?$landing['zero']:array_slice($landing['zero'],0,20,true) as $path=>$visits): ?>
 <div class="item"><span><?=$pathText($path)?></span><b><?=$n($visits)?></b></div>
 <?php endforeach ?>
 <?php endif ?></section>
