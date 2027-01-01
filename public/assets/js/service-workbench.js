@@ -865,6 +865,8 @@
  by('service-form').addEventListener('input',event=>{
   const field=event.target;
   if(field===by('service-data-file')||field===by('service-select')||field.id==='service-input-branch')return;
+  // Page options do not replace the source rows or correct an invalid upload.
+  if(pageOptions.contains(field))return;
   if(fileLoading||inputOrigin||by('service-data-file').validity.customError)invalidateFileRead();
  });
  // These measurements are scoped to the saved page, never to the first row of a project.
@@ -945,8 +947,12 @@
   return (saved.url_id===pageId||saved.url_id===String(pageId))&&saved.page_url===pageUrl;
  }
  // An in-flight file belongs to the selection at the time it was picked.
+ let interruptedRead=false;
  by('selected-url-id').addEventListener('change',()=>{
-  if(fileLoading)invalidateFileRead();
+  if(fileLoading){
+   invalidateFileRead();
+   interruptedRead=true;
+  }
  });
  renderPageOptions();
  by('service-data-file').addEventListener('change',async()=>{const field=by('service-data-file'),generation=++fileGeneration,f=field.files[0],service=by('service-select').value;field.setCustomValidity('');fileLoading=false;by('service-run').disabled=busy;if(!f){invalidateFileRead();return;}if(!f.size||f.size>1048576){const code=f.size?'FILE_SIZE':'FILE_EMPTY';field.setCustomValidity(errorMessage(code));fail(code,field);return;}fileLoading=true;by('service-run').disabled=true;try{const bytes=await f.arrayBuffer();if(generation!==fileGeneration||service!==by('service-select').value)return;let text;try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch(_){throw Error('FILE_ENCODING');}if(!text.trim())throw Error('FILE_EMPTY');if(/\.csv$/i.test(f.name)){const data=normalizeCsv(service,parseCsv(text,csvRowLimit(service)));preflightDeclineBranch(service,data);preflightHistory(service,data);preflightDeclineImportDates(service,data);by('service-data').value=JSON.stringify(data,null,2);}else{let data;try{data=JSON.parse(text);}catch(_){throw Error('INVALID_JSON');}checkHistoryJson(service,text);if(!data||Array.isArray(data)||typeof data!=='object')throw Error('INVALID_REQUEST');// Keep original Google wrappers so server checks cannot be bypassed by preview normalization.
@@ -993,12 +999,20 @@ if(['google_gsc','google_ga4'].includes(data.provider)){normalizeProviderJson(se
  }
  by('selected-url-id').addEventListener('change',()=>{
   const next=servicePageKey();
+  const interrupted=interruptedRead;
+  interruptedRead=false;
   if(next===draftPage)return;
+  const file=by('service-data-file');
+  const importError=interrupted?pageLabel(
+   'Import interrupted. Select the file again.',
+   'Импорт прерван. Выберите файл ещё раз.',
+   'Імпорт перервано. Виберіть файл ще раз.'
+  ):file.validity.customError?file.validationMessage:'';
   const select=by('service-select');
   const fields=new Map(draftFields().map(field=>[field.id,{
    value:field.value,checked:field.checked,fromJson:field.dataset.profileFromJson
   }]));
-  serviceDrafts.set(draftPage,{service:select.value,branch:branchSelections[select.value],fields,inputOrigin});
+  serviceDrafts.set(draftPage,{service:select.value,branch:branchSelections[select.value],fields,inputOrigin,importError});
   const restored=serviceDrafts.get(next);
   serviceDrafts.delete(next);
   draftPage=next;
@@ -1027,6 +1041,14 @@ if(['google_gsc','google_ga4'].includes(data.provider)){normalizeProviderJson(se
     else delete field.dataset.profileFromJson;
    }
    by('factor-enabled')?.dispatchEvent(new Event('change'));
+   if(restored.importError){
+    file.setCustomValidity(restored.importError);
+    show(restored.importError,true);
+    file.setAttribute('aria-invalid','true');
+    const ids=new Set((file.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean));
+    ids.add('service-message');
+    file.setAttribute('aria-describedby',[...ids].join(' '));
+   }
   }
   bindServiceHtml();
   by('service-content').replaceChildren();

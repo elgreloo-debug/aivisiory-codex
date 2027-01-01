@@ -57,17 +57,53 @@ def google_import(tab,ctx,project,page,locale,errors):
         expected={'ru':'В записях 1 и 2','uk':'У записах 1 і 2','en':'CSV records 1 and 2'}[locale]
         expect(check.locator('#service-message')).to_contain_text(expected)
         assert not check.locator('#service-data-file').evaluate('field=>field.validity.valid')
+        # An invalid replacement must not silently reactivate the earlier valid CSV.
+        switch=check.locator('#workspace-page-picker')
+        file_field=check.locator('#service-data-file')
+        switch.focus()
+        switch.select_option(value=alternate)
+        assert file_field.evaluate('el=>el.validity.valid')
+        expect(check.locator('#service-message')).to_be_empty()
+        switch.select_option(value=str(page))
+        assert file_field.evaluate('el=>el.validity.customError'),'rejected CSV lost its validation error'
+        expect(check.locator('#service-message')).to_contain_text(expected)
+        expect(file_field).to_have_attribute('aria-invalid','true')
+        assert 'service-message' in file_field.get_attribute('aria-describedby').split()
+        assert json.loads(check.input_value('#service-data'))==parsed
+        assert check.evaluate("document.querySelector('#workspace-page-picker')===document.activeElement")
+        assert not check.locator('#service-form').evaluate('form=>form.checkValidity()')
+        for enabled in (True,False):
+            check.locator('#factor-enabled').set_checked(enabled)
+            assert file_field.evaluate('el=>el.validity.customError')
+            expect(check.locator('#service-message')).to_contain_text(expected)
         if source=='gsc':
             upload(sample+'\n'+sample.replace('mobile;USA',';USA'))
             warning={'ru':'Записи CSV 1 и 2 пересекаются','uk':'Записи CSV 1 і 2 перетинаються','en':'CSV records 1 and 2 overlap'}[locale]
             expect(check.locator('#service-message')).to_contain_text(warning)
             assert not check.locator('#service-data-file').evaluate('field=>field.validity.valid')
+        # A new file is being read when the user switches pages.
+        check.evaluate("""()=>{
+            const read=File.prototype.arrayBuffer;
+            File.prototype.arrayBuffer=function(){
+                File.prototype.arrayBuffer=read;
+                return new Promise(resolve=>{window.finishRead=()=>resolve(read.call(this))});
+            };
+        }""")
+        upload(sample.replace('2025-01-02','2025-01-04'))
+        expect(check.locator('#service-run')).to_be_disabled()
+        switch.select_option(value=alternate)
+        assert file_field.evaluate('el=>el.validity.valid')
+        switch.select_option(value=str(page))
+        check.evaluate('()=>window.finishRead()')
+        interrupted={'ru':'Импорт прерван','uk':'Імпорт перервано','en':'Import interrupted'}[locale]
+        expect(check.locator('#service-message')).to_contain_text(interrupted)
+        assert file_field.evaluate('el=>el.validity.customError')
+        assert json.loads(check.input_value('#service-data'))==parsed
         upload(sample.replace('2025-01-02','2025-01-03'))
         expect(check.locator('#service-data')).to_have_value(re.compile('2025-01-03'))
         upload(sample)
         expect(check.locator('#service-data')).to_have_value(re.compile('2025-01-02'))
         assert json.loads(check.locator('#service-data').input_value())==parsed
-        switch=check.locator('#workspace-page-picker')
         switch.select_option(value=alternate)
         assert check.input_value('#service-data')=='' and check.input_value('#service-data-file')==''
         assert not check.is_checked('#factor-enabled')
