@@ -255,11 +255,13 @@ try {
                 throw new RuntimeException('PHP diagnostics during store import');
         } elseif ($cabinetAccess) {
             putenv('AIVISIORY_LARGE_DATASET_ENABLED=YES');
+            putenv('AIVISIORY_GOOGLE_REPORTS_CLIENT_ID=123-ci.apps.googleusercontent.com');
             localResearchBrowser($dir,$cabinetEngine[1]);
             localResearchWeb($dir,8182,$web,true);
             launchLocal(['timeout','300s','python3','-B','tests/integration/customer_routes.py'],$log);
             launchLocal(['timeout','120s','python3','-B','tests/integration/report_language.py'],$log);
             launchLocal(['timeout','180s','python3','-B','tests/integration/project_switch.py'],$log);
+            launchLocal(['timeout','240s','python3','-B','tests/integration/project_sections.py'],$log);
             launchLocal(['timeout','120s','python3','-B','tests/integration/shared_service_pages.py'],$log);
             launchLocal(['timeout','180s','python3','-B','tests/integration/empty_service_pages.py'],$log);
             launchLocal(['timeout','120s','python3','-B','tests/integration/service_pages_recovery.py'],$log);

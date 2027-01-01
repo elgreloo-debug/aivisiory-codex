@@ -740,6 +740,16 @@ async function projectMenu(){
       if(field.matches('textarea,input[type=text],input[type=url],input[type=file],input:not([type])')&&
         field.form!==form&&!field.closest('dialog')&&field.form?.method!=='get')edited.add(field);
     });
+    if(audit){
+      // Keep the selected tool when the client changes domains from a tool page.
+      // Never replay an archived report or copy an old URL into the new project.
+      form.addEventListener('formdata',event=>{
+        const tool=q('#service-select');
+        if(tool?.selectedOptions.length&&new URLSearchParams(location.search).has('focus_service')){
+          event.formData.set('focus_service',tool.value);
+        }
+      });
+    }
     form.addEventListener('submit',stop);
     window.addEventListener('pagehide',stop);
     picker.addEventListener('change',()=>{
@@ -775,7 +785,12 @@ async function projectMenu(){
         }
         picker.disabled=!data.projects.length;
         picker.addEventListener('change',()=>{
-          if(picker.value)location.assign(dash+'?'+new URLSearchParams({lang,project_id:picker.value}));
+          if(!picker.value||picker.value===project)return;
+          const query=new URLSearchParams({lang,project_id:picker.value});
+          if(q('#report-config')&&q('#google-connect')){
+            query.set('google','1');
+            location.assign(base+'analysis-workspace?'+query+'#google-connect');
+          }else location.assign(dash+'?'+query);
         });
         group.append(picker);
         main.prepend(group);
@@ -2286,4 +2301,27 @@ function cabinetGuides(){
  }
 }
 cabinetGuides();
+const googleTitle=q('#google-connect #google-title');
+if(googleTitle){
+  const help=node('details','av-help-note');
+  help.id='google-access-help';
+  help.append(node('summary','',t('Какой доступ нужен?','Який доступ потрібен?','What access do I need?')));
+  const steps=node('ul');
+  for(const step of [
+    t('Search Console. Выберите аккаунт с доступом к статистике этого сайта.',
+      'Search Console. Виберіть обліковий запис із доступом до статистики цього сайту.',
+      'Search Console. Choose an account that can view performance data for this site.'),
+    t('GA4. Достаточно роли «Читатель». Если ресурсов несколько, выберите тот, чей веб-поток соответствует домену.',
+      'GA4. Достатньо ролі «Читач». Якщо ресурсів кілька, виберіть той, вебпотік якого відповідає домену.',
+      'GA4. Viewer access is enough. If you see several properties, choose the one whose web stream matches your domain.'),
+    t('Можно подключить один источник. Если аккаунты разные, войдите отдельно в каждом разделе ниже.',
+      'Можна підключити одне джерело. Якщо облікові записи різні, увійдіть окремо в кожному розділі нижче.',
+      'You can connect just one source. For different accounts, sign in separately in each section below.')
+  ])steps.append(node('li','',step));
+  help.append(steps,node('p','',t(
+    'Выбор ресурса сохраняется. Доступ к данным действует в этой вкладке до одного часа. После этого войдите снова.',
+    'Вибір ресурсу зберігається. Доступ до даних діє в цій вкладці до однієї години. Після цього увійдіть знову.',
+    'Your property selection is saved. Access lasts up to one hour in this tab. Sign in again after it expires.')));
+  googleTitle.parentElement.append(help);
+}
 })();
