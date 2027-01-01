@@ -12,6 +12,7 @@ final class ReportDetailGrid
 {
     private const SETS=[
         'broken_links'=>'link_responses',
+        'action_plan'=>'actions',
         'decline_detection'=>'alerts',
         'revenue_attribution'=>'allocations',
         'rank_tracking'=>'observations',
@@ -87,6 +88,17 @@ final class ReportDetailGrid
             AND JSON_TYPE(r.report_json->'$.detail.broken_links')='ARRAY'
             AND JSON_TYPE(r.report_json->'$.detail.link_response_analysis.observations')='ARRAY'
             AND JSON_LENGTH(r.report_json,'$.detail.link_response_analysis.observations') BETWEEN 1 AND 200))
+        AND (r.service_id<>'action_plan' OR (
+            BINARY r.source IN ('USER_IMPORTED','USER_SUPPLIED_DATA') AND r.state='PARTIAL'
+            AND BINARY (r.report_json->>'$.status')='PARTIAL'
+            AND BINARY (r.report_json->>'$.scope')='SUPPLIED_DATASET'
+            AND BINARY (r.report_json->>'$.version') IN ('action-plan-priority-v2','service-workbench-20261105-html')
+            AND BINARY (r.report_json->>'$.detail.method_version')='local-data-series-20261104'
+            AND JSON_CONTAINS_PATH(r.report_json,'one','$.detail.provider_execution','$.detail.groq_import_receipt')=0
+            AND JSON_TYPE(r.report_json->'$.detail.actions')='ARRAY'
+            AND JSON_LENGTH(r.report_json,'$.detail.actions') BETWEEN 1 AND 500
+            AND JSON_LENGTH(r.report_json,'$.detail.actions')=JSON_LENGTH(r.report_json,'$.recommendations')
+            AND JSON_LENGTH(r.report_json,'$.detail.actions')=JSON_LENGTH(r.report_json,'$.checks')))
         AND (r.service_id NOT IN ('ctr_opportunities','ranking_opportunities')
             OR (JSON_TYPE(r.report_json->'$.detail.opportunities')='ARRAY'
                 AND COALESCE(CAST(r.report_json->'$.detail.data_quality.recommendations_suppressed' AS CHAR),'false')='false'))";
@@ -99,6 +111,10 @@ final class ReportDetailGrid
     public static function eligible(?array $saved):bool
     {
         $key=self::rowKey($saved['service_id']??'');
+        if($key==='actions'){
+            require_once __DIR__.'/ActionPlanRows.php';
+            return ActionPlanRows::eligible($saved['result']??[]);
+        }
         if($key==='link_responses'){
             require_once __DIR__.'/LinkResponseGrid.php';
             return LinkResponseGrid::eligible($saved);
@@ -210,6 +226,7 @@ final class ReportDetailGrid
         $decimal=$tr(',',',','.');
         $money=$service==='ga4'&&MetricText::displayCents($record['currency']??null);
         $opportunities=self::SETS[$service]==='opportunities';
+        $plan=$service==='action_plan';
         $declines=$service==='decline_detection';
         $datedAdvice=$declines&&!empty($record['decline_advice']);
         $mentions=$service==='ai_mentions';
@@ -218,7 +235,26 @@ final class ReportDetailGrid
         $choices=[];
         $gaps=self::SETS[$service]==='gap_evidence';
         if($mentions||$keywords||$backlinks||$gaps)require_once __DIR__.'/Input.php';
-        if($gaps){
+        if($plan){
+            $class='service-evidence';
+            $caption=$tr('Задачи по приоритету','Завдання за пріоритетом','Tasks by priority');
+            require_once __DIR__.'/RecommendationPolicy.php';
+            $titles=RecommendationPolicy::planLabels($lang);
+            $columns=['finding_code'=>$tr('Замечание','Зауваження','Finding'),
+                'priority'=>$tr('Приоритет','Пріоритет','Priority'),
+                'severity'=>$tr('Важность','Важливість','Severity'),
+                'source_index'=>$tr('Строка данных','Рядок даних','Input row')];
+            $choices['severity']=['critical'=>$tr('Критическая','Критична','Critical'),
+                'high'=>$tr('Высокая','Висока','High'),'medium'=>$tr('Средняя','Середня','Medium'),
+                'low'=>$tr('Низкая','Низька','Low')];
+            $unknown='—';
+            $numeric=['source_index'];
+            $before='<h4>'.$e($caption).'</h4><p>'.$e($tr(
+                'Начните с P0. Номер строки соответствует порядку замечаний при загрузке.',
+                'Почніть із P0. Номер рядка відповідає порядку зауважень під час завантаження.',
+                'Start with P0. Row numbers follow the order of the imported findings.'
+            )).'</p>';
+        }elseif($gaps){
             $class='service-evidence';
             $caption=$tr('Пропущенные фразы','Пропущені фрази','Missing phrases');
             $columns=['keyword'=>$tr('Фраза','Фраза','Phrase'),
@@ -373,7 +409,9 @@ final class ReportDetailGrid
             )).'</small>';
         }
         $sorts=['original'=>$tr('Исходный порядок','Початковий порядок','Original order')]+$columns;
-        if($gaps){
+        if($plan){
+            $input['detail_sort']??='priority';
+        }elseif($gaps){
             $input['detail_sort']??='competitor_pages';
             if($input['detail_sort']==='competitor_pages')$input['detail_dir']??='desc';
         }elseif($keywords){
@@ -437,6 +475,17 @@ final class ReportDetailGrid
                 $fields[]="f$index LONGTEXT PATH '$.$key'";
                 $expr='d.f'.$index;
             }
+            if($plan&&$key==='finding_code'){
+                $search[]=$expr;
+                $expr=Grid::eventLabels($db,$expr,$titles);
+            }
+            if($plan&&$key==='source_index')$expr="(CAST($expr AS UNSIGNED)+1)";
+            if($plan&&$key==='severity'){
+                $order[$key]="FIELD($expr,'critical','high','medium','low')";
+                $search[]=Grid::eventLabels($db,$expr,$choices[$key]);
+                $search[]=$expr;
+                continue;
+            }
             if(isset($choices[$key]))$expr=Grid::eventLabels($db,$expr,$choices[$key]);
             if($key==='anchor')$expr="NULLIF($expr,'')";
             if($key==='entity_text_match'||$key==='nofollow'){
@@ -495,7 +544,7 @@ final class ReportDetailGrid
             ?$order[$grid->sort].' IS NULL, ':'').$grid->order($order,'d.seq ASC');
         $limit=' LIMIT '.$grid->limit.' OFFSET '.$grid->offset;
         if($declines&&$grid->sort==='change_percent')$orderBy=$grid->order($order,'d.seq DESC');
-        if($opportunities||$mentions||$keywords||$backlinks||$gaps||$declines){
+        if($opportunities||$mentions||$keywords||$backlinks||$gaps||$declines||$plan){
             // Rank only the scoped ordinals. A full report can be 6 MiB. Extract original
             // observations (including the CTR interval) only for this page, by scoped PK.
             $sql="WITH visible_rows AS (
@@ -515,6 +564,10 @@ final class ReportDetailGrid
         while($entry=$statement->fetch(\PDO::FETCH_ASSOC)){
             $total=(int)$entry['total'];
             $window[(int)$entry['seq']]=json_decode($entry['datum'],true,32,JSON_THROW_ON_ERROR);
+        }
+        if($plan&&$window){
+            require_once __DIR__.'/ActionPlanRows.php';
+            $recommendations=ActionPlanRows::recommendations($db,$scope,$lang,$window);
         }
         if($datedAdvice&&$window){
             require_once __DIR__.'/DeclineRows.php';
@@ -545,7 +598,8 @@ final class ReportDetailGrid
                     $rows.='<td class="google-metric-url">'.self::importedLink($value).'</td>';
                     continue;
                 }
-                if(($keywords||$backlinks||$gaps)&&!is_scalar($value))$value='—';
+                if($plan&&$key==='source_index')$value=is_int($value)?$value+1:'—';
+                if(($plan||$keywords||$backlinks||$gaps)&&!is_scalar($value))$value='—';
                 if($key==='competitor_coverage_percent'&&is_numeric($value))
                     $value=str_replace('.',$decimal,(string)(float)$value).'%';
                 if(isset($choices[$key]))$value=$choices[$key][$value]??$unknown;
@@ -570,7 +624,14 @@ final class ReportDetailGrid
                     $attrs=' class="opportunity-query"';
                     $cell.=$recommendations[$seq];
                 }
-                if($opportunities&&$key==='query'){
+                if($plan&&$key==='finding_code'){
+                    $title=isset($titles[$value])?$e($titles[$value]).'<br>':'';
+                    $cell=$title.'<span class="plan-row-code">'.$cell.'</span>';
+                }
+                if($plan&&$key==='priority'&&in_array($value,['P0','P1','P2','P3'],true)){
+                    $cell='<span class="plan-row-priority" data-priority="'.$value.'">'.$cell.'</span>';
+                }
+                if(($opportunities&&$key==='query')||($plan&&$key==='finding_code')){
                     $attrs=' class="opportunity-query"';
                     if(is_int($row['source_index']??null))$cell.=$recommendations[$row['source_index']]??'';
                 }

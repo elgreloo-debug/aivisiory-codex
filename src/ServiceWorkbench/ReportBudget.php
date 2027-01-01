@@ -98,6 +98,11 @@ final class ReportBudget {
   return min(6291456,self::DEFAULT_BYTES+strlen($json)*12+count($a['broken_links'])*6144);
  }
  public static function limit(string $service,array $report,bool $providerExecution=false):int{
+  if(!$providerExecution&&$service==='action_plan'){
+   require_once __DIR__.'/ActionPlanRows.php';
+   if(($report['version']??null)===ActionPlanRows::VERSION&&ActionPlanRows::eligible($report))
+    return max(self::DEFAULT_BYTES,65536+count($report['detail']['actions'])*5120);
+  }
   if(!$providerExecution&&$service==='broken_links')return max(self::DEFAULT_BYTES,self::linkResponseBytes($report));
   if(!$providerExecution&&self::isLocalSearch($service,$report))return self::SEARCH_BYTES;
   if(!$providerExecution&&$service==='ai_mentions')return max(self::DEFAULT_BYTES,self::mentionBytes($service,$report));

@@ -11,7 +11,11 @@ $validFactors=array_column(json_decode(file_get_contents(__DIR__.'/../config/fac
 foreach(['en','ru','ua'] as $lang)foreach($inputs as $id=>$input){
  $r=E::run($id,$input,7,$lang,$context);
  foreach($r['metric_provenance'] as $k=>$m){sem278(is_scalar($m['value'])||$m['value']===null,$id.' scalar metric '.$k);sem278(isset($m['period']['kind'],$m['reliability'],$m['analyzed_at']),$id.' provenance');}
- foreach($r['recommendations'] as $rec){sem278($rec['factor']!==[]&&!array_diff($rec['factor'],$validFactors),$id.' valid factor mapping');}
+ foreach($r['recommendations'] as $rec){
+  if($id==='decline_detection'&&!isset($input['content_context'])){
+   sem278($rec['factor']===[],'an aggregate series cannot establish page factor P05');
+  }else sem278($rec['factor']!==[]&&!array_diff($rec['factor'],$validFactors),$id.' valid factor mapping');
+ }
  $pdf=Pdf::render(['id'=>1,'created_at'=>gmdate('c'),'result'=>$r],$lang);sem278(str_starts_with($pdf,'%PDF-1.4')&&str_ends_with($pdf,"%%EOF\n"),$id.' valid PDF envelope');
 }
 $r=E::run('action_plan',['findings'=>[['code'=>'MISSING_TITLE','severity'=>'low'],['code'=>'NOINDEX_META','severity'=>'critical']]],7,'ru');

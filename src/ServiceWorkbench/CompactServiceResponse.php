@@ -139,6 +139,10 @@ final class CompactServiceResponse
         if(!is_string($service)||($saved['result']['service']??null)!==$service)return $saved;
         $key=ReportDetailGrid::rowKey($service);
         if($key===null)return $saved;
+        if($key==='actions'){
+            require_once __DIR__.'/ActionPlanRows.php';
+            return ActionPlanRows::compact($saved);
+        }
         if($key==='link_responses'){
             require_once __DIR__.'/LinkResponseGrid.php';
             return LinkResponseGrid::compact($saved);

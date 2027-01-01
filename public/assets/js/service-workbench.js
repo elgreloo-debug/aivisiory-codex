@@ -646,7 +646,7 @@
   const label=s=>s.slice(0,-1).replace('T',' ');
   return label(start)+(start===end?'':' – '+(start.slice(0,10)===end.slice(0,10)?end.slice(11,-1):label(end)))+' UTC';
  }
- const detailKeys={broken_links:'link_responses',decline_detection:'alerts',revenue_attribution:'allocations',rank_tracking:'observations',ai_mentions:'observations',
+ const detailKeys={action_plan:'actions',broken_links:'link_responses',decline_detection:'alerts',revenue_attribution:'allocations',rank_tracking:'observations',ai_mentions:'observations',
   keyword_research:'keywords',keyword_recommendations:'keywords',backlinks:'links',
   content_gaps:'gap_evidence',competitor_analysis:'gap_evidence',cannibalization:'query_page_summaries',
   gsc:'rows',gsc_queries:'rows',ga4:'rows',ctr_opportunities:'opportunities',ranking_opportunities:'opportunities'};
@@ -691,14 +691,14 @@
   const meta=saved.detail_grid;
   return !!meta&&Object.hasOwn(detailKeys,r.service)&&meta.key===detailKeys[r.service]&&
    Number.isSafeInteger(meta.count)&&(meta.count>20||(meta.key==='link_responses'&&meta.count>0)||(importedList(r.service)&&meta.count>0)||
-    (meta.key==='opportunities'&&meta.count>0&&meta.recommendations_count===meta.count))&&
+    (['actions','opportunities'].includes(meta.key)&&meta.count>0&&meta.recommendations_count===meta.count))&&
    !Array.isArray(r.detail?.[meta.key]);
  }
  // Only the compact response supplies original counts for grouped advice.
  function detailTotals(saved,r){
   if(!compactDetails(saved,r))return {};
   const overlap=r.service==='cannibalization'&&supportsImportedList(saved,r)&&saved.detail_grid.overlap_count>0;
-  if(!overlap&&r.service!=='decline_detection'&&r.service!=='broken_links'&&(saved.detail_grid.key!=='opportunities'||suppressedOpportunities(r)))return {};
+  if(!overlap&&r.service!=='action_plan'&&r.service!=='decline_detection'&&r.service!=='broken_links'&&(saved.detail_grid.key!=='opportunities'||suppressedOpportunities(r)))return {};
   const {checks_count:checks,recommendations_count:recommendations}=saved.detail_grid;
   const totals={};
   if(Number.isSafeInteger(checks)&&checks>(r.checks?.length||0))totals.checks=checks;
@@ -741,6 +741,7 @@
  function renderDetailGrid(root,saved,r){
   detailRequest?.abort();
   if(!c.live_report_details||!saved.id||!Object.hasOwn(detailKeys,r.service)||suppressedOpportunities(r))return false;
+  if(r.service==='action_plan'&&!compactDetails(saved,r))return false;
   if(r.service==='ai_mentions'&&!importedMentions(r))return false;
   if(importedList(r.service)&&!supportsImportedList(saved,r))return false;
   if(r.service==='broken_links'&&(r.source!=='USER_SUPPLIED_HTML'||r.status!=='PARTIAL'||

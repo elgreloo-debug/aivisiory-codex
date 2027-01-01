@@ -70,6 +70,11 @@
  .analysis-client #service-content :is([data-grid=detail_],[data-grid=overlap_]) .google-metric-url{grid-column:1/-1;overflow-wrap:anywhere}
 }
 .analysis-client #service-content .opportunity-query{font-weight:600;min-width:11rem;white-space:normal}
+.analysis-client #service-content .plan-row-code{font-size:.78rem;color:#596185;font-weight:500;overflow-wrap:anywhere}
+.analysis-client #service-content .plan-row-priority{display:inline-block;border-radius:.36rem;background:#eeedff;color:#4c42a9;font-weight:650;padding:.08rem .45rem}
+.analysis-client #service-content .plan-row-priority[data-priority=P0]{color:#ac263c;background:#fff0f2}
+.analysis-client #service-content .plan-row-priority[data-priority=P1]{color:#894500;background:#fff3e4}
+.analysis-client #service-content .plan-row-priority[data-priority=P3]{color:#08664a;background:#e6f7f0}
 .analysis-client #service-content details.query-advice{
  padding:0;margin:.2rem 0 0;background:none;box-shadow:none;border:0;font-weight:400;
  max-width:100%;font-size:.875rem;white-space:normal

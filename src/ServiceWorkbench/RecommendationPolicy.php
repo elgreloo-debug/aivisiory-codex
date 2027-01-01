@@ -11,6 +11,12 @@ final class RecommendationPolicy {
   'ai_page_analysis'=>['B23'],'search_intent'=>['B07'],'growth_opportunities'=>['P20']
  ];
  private const CODES=['NOINDEX_META'=>['A03'],'ROBOTS_ACCESS'=>['A05'],'HTTP_ROBOTS'=>['A04'],'CANONICAL_CONFLICT'=>['A07'],'MISSING_TITLE'=>['B01'],'MISSING_DESCRIPTION'=>['B02'],'H1_COUNT'=>['B03']];
+ public static function planLabels(string $lang):array {
+  require_once __DIR__.'/../Audit/RuleBook.php';
+  $labels=[];
+  foreach(self::CODES as $code=>$factors)$labels[$code]=\AIVisiory\Audit\RuleBook::rule($code,$lang)['title'];
+  return $labels;
+ }
  public static function signal(string $service,string $code,array $evidence,string $source,string $at):array {
   $original=$evidence['finding_code']??$evidence['code']??null;$severity=$evidence['severity']??null;
   if(!in_array($severity,['critical','high','medium','low'],true))$severity=match($evidence['priority']??null){'P0'=>'critical','P1','high'=>'high','P3','low'=>'low',default=>'medium'};
