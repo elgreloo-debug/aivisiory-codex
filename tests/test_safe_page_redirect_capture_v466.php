@@ -39,6 +39,11 @@ $links=TrustedInternalLinks::extract($page['html'],$requested,$page['effective_u
 $graph=SiteInternalLinkGraph::analyze([['url'=>$report['url'],'links'=>$links],['url'=>$child,'links'=>[]]]);
 if($links!==[$child]||$graph['result']['edges']!==[['from'=>$requested,'to'=>$child]])throw new RuntimeException('REDIRECT_GRAPH_BINDING_FAILED');
 foreach([
+ ['<base href="//outside.example/"><a href="contacts/">external</a><a href="/ru/contacts/">external</a>'.
+  '<a href="https://fixture.example:9090/other">port</a><a href="'.$child.'">inside</a>',[$child]],
+ ['<base href="/путь/"><a href="нова сторінка">URL</a><a href="./нова%20сторінка#two">again</a>',
+  ['https://fixture.example/'.rawurlencode('путь').'/'.rawurlencode('нова сторінка')]],
+ ['<noscript><base href="https://other.example/"><a href="/unused">decoy</a></noscript><a href="child">real</a>',[$child]],
  ['<a href="#section">local</a><a href="?sort=a&amp;limit=5#start">query</a>',[$final.'?sort=a&limit=5']],
  ['<base href="../catalog/"><base href="/ignored/"><a href="?k=1">query</a><a href="./a#one">a</a>'.
   '<a href="//FIXTURE.example:443/catalog/a#two">duplicate</a>', ['https://fixture.example/catalog/?k=1','https://fixture.example/catalog/a']],
@@ -49,6 +54,16 @@ foreach([
  ['<template><base href="/ignored/"><a href="/unused">unused</a></template><a href="child">real</a>',[$child]],
 ] as $i=>[$html,$expected]){
  if(TrustedInternalLinks::extract($html,$requested,$final)!==$expected)throw new RuntimeException("PROJECT_GRAPH_CASE_$i");
+ $signals=AIVisiory\Seo\HtmlSignals::inspect($html,$requested,null,$final);
+ $normalized=$signals['normalized_internal_link_evidence'];
+ if($normalized['unique_internal_targets']!==count($expected)
+     ||$signals['links']['internal']!==$signals['internal_linking']['internal_links']
+     ||$signals['links']['internal']!==$normalized['counts']['internal']
+     ||$signals['links']['external']!==$signals['internal_linking']['external_links']
+     ||$signals['links']['external']!==$normalized['counts']['external']
+     ||$signals['broken_links_status']!=='NOT_CHECKED')throw new RuntimeException("PAGE_GRAPH_DISAGREEMENT_$i");
+ if($i===0&&($signals['links']['internal']!==1||$signals['links']['external']!==3))throw new RuntimeException('EXTERNAL_BASE_OR_PORT');
+ if($i===1&&($normalized['repeated_internal_links']!==1||$normalized['most_repeated_targets']!==[$expected[0]=>2]))throw new RuntimeException('UNICODE_LINK_COUNT');
 }
 $port='https://fixture.example:8443/catalog/';
 if(TrustedInternalLinks::extract('<a href="?q=1">same</a><a href="//fixture.example/a">outside</a>',$port)!==[$port.'?q=1'])

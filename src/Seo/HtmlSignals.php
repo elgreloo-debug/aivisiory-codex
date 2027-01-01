@@ -37,44 +37,9 @@ final class HtmlSignals {
   $baseUrl=$effectiveUrl??$url;$base=parse_url($baseUrl);if(!is_array($base)||!isset($base['scheme'],$base['host'])||trim((string)$base['host'])===''||isset($base['user'])||isset($base['pass'])||!in_array(strtolower($base['scheme']),['https','http'],true))throw new \InvalidArgumentException('INVALID_BASE_URL');
   $doc=new \DOMDocument();$old=libxml_use_internal_errors(true);
   try{$doc->loadHTML('<?xml encoding="UTF-8">'.$html,LIBXML_NONET|LIBXML_NOERROR|LIBXML_NOWARNING);}finally{libxml_clear_errors();libxml_use_internal_errors($old);}
-  $xp=\AIVisiory\Seo\OnPageMetadata::analysisDom($doc);$links=['internal'=>0,'external'=>0,'fragment'=>0,'non_http'=>0,'invalid'=>0];$origin=strtolower(rtrim($base['host'],'.'));
-  foreach($xp->query('//a[@href]') as $a){$href=trim($a->getAttribute('href'));
-   if($href===''||preg_match('/[\x00-\x1f\x7f]/',$href)){$links['invalid']++;continue;}
-   if($href[0]==='#'){$links['fragment']++;continue;}
-   if(preg_match('~^(mailto:|tel:|javascript:|data:)~i',$href)){$links['non_http']++;continue;}
-   if(str_starts_with($href,'//'))$href=$base['scheme'].':'.$href;
-   $parts=parse_url($href);if($parts===false){$links['invalid']++;continue;}
-   if(isset($parts['scheme'])&&!in_array(strtolower($parts['scheme']),['http','https'],true)){$links['non_http']++;continue;}
-   if(isset($parts['user'])||isset($parts['pass'])){$links['invalid']++;continue;}
-   if(isset($parts['scheme'])&&!isset($parts['host'])){$links['invalid']++;continue;}
-   if(isset($parts['host'])&&trim((string)$parts['host'])===''){$links['invalid']++;continue;}
-   $host=strtolower(rtrim($parts['host']??$origin,'.'));$links[$host===$origin?'internal':'external']++;
-  }
-  // Page-local internal linking evidence. Raw href counts are not a crawl graph:
-  // relative variants may point to the same URL, and targets are not fetched.
-  $internalLinking=['internal_links'=>0,'unique_raw_internal_hrefs'=>0,'repeated_raw_internal_hrefs'=>0,'internal_nofollow_links'=>0,'internal_empty_text_links'=>0,'internal_image_only_links'=>0,'internal_generic_anchor_links'=>0,'external_links'=>0,'status'=>'HTML_ONLY_TARGETS_NOT_CRAWLED'];
-  $internalHrefs=[];$genericAnchors=['click here','read more','learn more','here','more','подробнее','детальніше','читати далі'];
-  foreach($xp->query('//a[@href]') as $node){
-   $href=trim($node->getAttribute('href'));
-   if($href===''||preg_match('/[\x00-\x1f\x7f]/',$href)||$href[0]==='#'||preg_match('~^(mailto:|tel:|javascript:|data:)~i',$href))continue;
-   $candidate=str_starts_with($href,'//')?$base['scheme'].':'.$href:$href;
-   $parts=parse_url($candidate);
-   if($parts===false||isset($parts['user'],$parts['pass'])||(isset($parts['scheme'])&&!in_array(strtolower($parts['scheme']),['http','https'],true))||(isset($parts['scheme'])&&!isset($parts['host'])))continue;
-   if(isset($parts['host'])&&trim((string)$parts['host'])==='')continue;
-   $host=strtolower(rtrim((string)($parts['host']??$origin),'.'));
-   if($host!==$origin){$internalLinking['external_links']++;continue;}
-   $internalLinking['internal_links']++;$internalHrefs[$href]=true;
-   if(preg_match('/(?:^|\s)nofollow(?:$|\s)/i',$node->getAttribute('rel')))$internalLinking['internal_nofollow_links']++;
-   $label=trim(preg_replace('/\s+/u',' ',$node->textContent)??'');
-   if($label===''){
-    if($xp->query('.//img[@alt]',$node)->length>0)$internalLinking['internal_image_only_links']++;
-    else $internalLinking['internal_empty_text_links']++;
-   }elseif(in_array(function_exists('mb_strtolower')?mb_strtolower($label,'UTF-8'):strtolower($label),$genericAnchors,true))$internalLinking['internal_generic_anchor_links']++;
-  }
-  $internalLinking['unique_raw_internal_hrefs']=count($internalHrefs);
-  $internalLinking['repeated_raw_internal_hrefs']=$internalLinking['internal_links']-count($internalHrefs);
-  $linkEntries=[];foreach($xp->query('//a[@href]') as $node)$linkEntries[]=['href'=>$node->getAttribute('href'),'text'=>ContextualLinks::linkText($node),'rel'=>$node->getAttribute('rel')];
-  $normalizedInternalLinks=InternalLinkEvidence::inspect($baseUrl,$linkEntries);
+  $xp=\AIVisiory\Seo\OnPageMetadata::analysisDom($doc);
+  $origin=strtolower(rtrim($base['host'],'.'));
+  [$links,$internalLinking,$normalizedInternalLinks]=InternalLinkEvidence::fromDom($xp,$baseUrl);
   $scripts=[];
   foreach($xp->query('//script[@type and not(ancestor::template or ancestor::noscript)]') as $node){
    if(preg_match('~^application/ld\+json(?:\s*;|\s*$)~i',trim($node->getAttribute('type'))))$scripts[]=$node;
