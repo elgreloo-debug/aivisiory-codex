@@ -33,21 +33,16 @@ $csrf=$e($history['csrf']);
 </details>
 <?php endif?>
 <?php if($id===73):?>
-<details><summary><?=$t('Расписание и результаты|Розклад і результати|Schedule and results')?></summary>
+<details id="geo-history" <?=($private??false)||isset($params['geo_view'])||isset($params['geo_sort'])?'open':''?>><summary><?=$t('Расписание и результаты|Розклад і результати|Schedule and results')?></summary>
 <p><?=$t('Проверяются новые загрузки и сохранённые AI Overviews. Запросы к платным API не выполняются.|Перевіряються нові завантаження та збережені AI Overviews без платних API.|Checks new uploads and saved AI Overviews without paid requests.')?></p>
 <p><?=$t('Следующая проверка|Наступна перевірка|Next due')?> · <?=$history['next']?$e($history['next']).' UTC':'—'?></p>
 <form method="post" action="<?=$e($historyUrl)?>">
 <input type="hidden" name="csrf" value="<?=$csrf?>">
-<label><?=$t('Интервал в днях|Інтервал у днях|Days between checks')?><select name="interval"><option value="0"><?=$t('Отключить|Вимкнути|Disable')?></option><option>7</option><option>14</option><option>28</option></select></label>
+<label><?=$t('Интервал в днях|Інтервал у днях|Days between checks')?><select name="interval"><option value="0"><?=$t('Отключить|Вимкнути|Disable')?></option><?php foreach([7,14,28] as $days):?><option<?=$history['interval']===$days?' selected':''?>><?=$days?></option><?php endforeach?></select></label>
 <button><?=$t('Применить|Застосувати|Apply')?></button></form>
-<?php foreach($history['checks'] as $check):$run=json_decode($check['payload'],true,16,JSON_THROW_ON_ERROR);?>
-<details><summary><?=$check['created_at']?> UTC · GEO × <?=count($run['metrics'])?> · AI Overviews × <?=count($run['overviews'])?></summary>
-<?php foreach($run['metrics'] as $m):?><p>#<?=$m['version']?> · <?=$e(implode(' · ',$m['slice']))?></p>
-<p><?=$t('Упоминания / цитаты / рекомендации / доля голоса|Згадки / цитати / рекомендації / частка голосу|Mentions / citations / recommendations / voice share')?></p>
-<p><?php foreach(['mentions','citations','recommendations','voice'] as $metric):?> <?=$m[$metric][1]?implode(' / ',$m[$metric]):'—'?> · <?php endforeach?></p>
-<?php endforeach?>
-<?php foreach($run['overviews'] as $o):?><p><?=$e($o['keyword'].' · '.$o['at'].' · '.implode(', ',$o['sources']))?></p><?php endforeach?>
-</details>
-<?php endforeach?>
+<?php if($history['scheduled']!==''):?>
+<p><?=$t('Выберите число в таблице, чтобы открыть проверку. Версия ведёт к исходным ответам. Знак «—» означает, что долю нельзя вычислить.|Виберіть число в таблиці, щоб відкрити перевірку. Версія веде до вихідних відповідей. Знак «—» означає, що частку обчислити неможливо.|Select a count to inspect a check. Version numbers open the original responses. A dash means the ratio is unavailable.')?></p>
+<?=$history['scheduled']?>
+<?php else:?><p><?=$t('Проверок по расписанию пока нет.|Перевірок за розкладом ще немає.|No scheduled checks yet.')?></p><?php endif?>
 </details><?php endif?>
 </section>

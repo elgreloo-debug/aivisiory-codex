@@ -89,6 +89,9 @@ final class SiteScreen
 <script defer src="/aivisiory/assets/js/report-csv.js"></script><script defer src="/aivisiory/assets/js/site-report.js"></script>
 <?php if($id===85):?><script defer src="/aivisiory/assets/js/research.js"></script><?php endif?></head>
 <body class="v-site"><main><header id="report-context"><a class="back" href="<?=$href($base)?>">← AIVisiory</a><b><?=$e($host)?></b>
+<?php if(in_array($id,[50,73],true)):?>
+<a href="<?=$href($base+['research'=>$id,'view'=>'history'])?>"><?=$id===73?$t('История GEO|Історія GEO|GEO history'):$t('Мои запросы|Мої запити|My keywords')?></a>
+<?php endif?>
 <a href="<?=$href($base+['research'=>$id,'view'=>'demo'])?>"><?=$t('Открыть пример|Відкрити приклад|Open sample')?></a></header>
 <?=ProjectBar::render($options,$project,$lang,'research',$id,true)?>
 <div class="report-title"><div><h1><?=$e($title)?></h1><p class="page-purpose"><?=$e(Help::about($lang,$id))?></p></div>

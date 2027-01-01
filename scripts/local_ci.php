@@ -16,8 +16,8 @@ if ($batch) {
 $extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 $reportPages=preg_match('/^report-pages-(chromium|firefox|webkit|iphone)$/D',$profile,$reportParts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !$reportPages && !in_array($profile, ['client-launch','page-switch','source-journey','google-import','google-reports','answer-sample','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','report-grid','opportunity-grid','monitor-grid','search-tabs','ga-grid','source-grid','inventory-grid','action-grid','link-grid','mention-grid','imported-grid','inbox-grid','picker-grid','overlap-grid','page-decline','progress-grid','operator-grid','live-grid','site-browser','research-browser'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php client-launch|page-switch|source-journey|google-import|google-reports|answer-sample|client-dashboard|client-restore|client-journey|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|report-grid|opportunity-grid|monitor-grid|search-tabs|ga-grid|source-grid|inventory-grid|action-grid|link-grid|mention-grid|imported-grid|inbox-grid|picker-grid|overlap-grid|page-decline|progress-grid|operator-grid|live-grid|site-browser|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !$reportPages && !in_array($profile, ['client-launch','page-switch','source-journey','google-import','google-reports','answer-sample','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','report-grid','opportunity-grid','monitor-grid','schedule-grid','search-tabs','ga-grid','source-grid','inventory-grid','action-grid','link-grid','mention-grid','imported-grid','inbox-grid','picker-grid','overlap-grid','page-decline','progress-grid','operator-grid','live-grid','site-browser','research-browser'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php client-launch|page-switch|source-journey|google-import|google-reports|answer-sample|client-dashboard|client-restore|client-journey|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|report-grid|opportunity-grid|monitor-grid|schedule-grid|search-tabs|ga-grid|source-grid|inventory-grid|action-grid|link-grid|mention-grid|imported-grid|inbox-grid|picker-grid|overlap-grid|page-decline|progress-grid|operator-grid|live-grid|site-browser|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -434,6 +434,12 @@ try {
             localResearchBrowser($dir,'chromium');
             localResearchWeb($dir,8183,$web,true);
             launchLocal(['timeout','240s','python3','-B','tests/integration/monitor_lists_browser.py'],$log);
+        } elseif ($profile==='schedule-grid') {
+            runLocalTests(['tests/integration/research_history.php','tests/integration/research_history_grids.php',
+                'tests/integration/schedule_grid.php'],$log);
+            localResearchBrowser($dir,'chromium');
+            localResearchWeb($dir,8189,$web,true);
+            launchLocal(['timeout','240s','python3','-B','tests/integration/schedule_grid.py'],$log);
         } elseif ($profile==='search-tabs') {
             runLocalTests(['tests/standard_google_export.php','tests/compact_service_response.php','tests/report_detail_grid.php',
                 'tests/integration/standard_export_history.php','tests/integration/gsc_tabs.php'],$log);

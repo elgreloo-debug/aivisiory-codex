@@ -9,8 +9,9 @@ require_once __DIR__.'/ResearchImport.php';
 require_once __DIR__.'/Study.php';
 require_once __DIR__.'/DecisionLab.php';
 require_once __DIR__.'/HistoryGrids.php';
+require_once __DIR__.'/ScheduledResults.php';
 final class History {
-    use HistoryGrids;
+    use HistoryGrids,ScheduledResults;
     private const SCOPE='tenant_id=? AND user_id=? AND project_id=? AND hostname=?';
     public function __construct(private \PDO $db,private int $tenant,private int $user,private int $project,private string $host){}
     private function scope():array {return [$this->tenant,$this->user,$this->project,$this->host];}
@@ -154,15 +155,15 @@ final class History {
             return $this->write($type,$payload,hash('sha256',serialize($payload)));
         });
     }
-    public function studyPage(int $type,int $version,int $before,int $planId=0,bool $listVersions=true):array {
+    public function studyPage(int $type,int $version,int $before,int $planId=0,bool $listVersions=true,bool $listAlerts=true):array {
         if(!isset(Study::TYPES[$type]))throw new \InvalidArgumentException();
         if($planId && ($type!==16 || $planId<1 || $planId>=$version))throw new \InvalidArgumentException();
-        return $this->transaction(function()use($type,$version,$before,$planId,$listVersions){
+        return $this->transaction(function()use($type,$version,$before,$planId,$listVersions,$listAlerts){
             $versions=$listVersions?$this->query("SELECT id,created_at,JSON_UNQUOTE(payload->'$.label') label,JSON_LENGTH(payload,'$.rows') size
                 FROM research_history WHERE ".self::SCOPE.' AND kind=? AND (?=0 OR id<?) ORDER BY id DESC LIMIT 21',[$type,$before,$before])->fetchAll(\PDO::FETCH_ASSOC):[];
             $selected=$version?$this->read($version,$type):null;
             $due=$this->query('SELECT due_at FROM research_history WHERE '.self::SCOPE.' AND kind=? AND due_at IS NOT NULL',[$type+20])->fetchColumn();
-            $alerts=$this->query('SELECT created_at,payload FROM research_history WHERE '.self::SCOPE.' AND kind=? ORDER BY id DESC LIMIT 10',[$type+40])->fetchAll(\PDO::FETCH_ASSOC);
+            $alerts=$listAlerts?$this->query('SELECT created_at,payload FROM research_history WHERE '.self::SCOPE.' AND kind=? ORDER BY id DESC LIMIT 10',[$type+40])->fetchAll(\PDO::FETCH_ASSOC):[];
             $page=compact('versions','selected','due','alerts');
             if($planId)$page['plan']=$this->read($planId,16);
             return $page;

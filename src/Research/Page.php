@@ -21,57 +21,68 @@ final class Page {
         };
         $id=$num('research',44);
         if(!isset($catalog[$id]))throw new \InvalidArgumentException('INVALID_REQUEST');
+        $private=($params['view']??null)==='history';
+        if($private&&(!$history||!in_array($id,[50,73],true)||isset($params['site_fragment'])))
+            throw new \InvalidArgumentException('INVALID_REQUEST');
         $liveLink='';
         if(PHP_SAPI!=='cli'){
             require_once __DIR__.'/SiteScreen.php';
             $connection=\AIVisiory\Infrastructure\Db::connect();
             $who=\AIVisiory\Security\Security::requireIdentity($_SESSION);
-            if(SiteScreen::show($connection,$who,$project,$host,$lang,$id,$catalog,$params))return;
+            if(!$private&&SiteScreen::show($connection,$who,$project,$host,$lang,$id,$catalog,$params))return;
             $liveLink='?'.http_build_query(['project_id'=>$project,'lang'=>$lang,'research'=>$id,'view'=>'site']);
         }
-        $s=new Reports($host,$num('market'),$num('device'),$num('term'),$num('rival'),$num('depth',10),$lang);
-        [$headers,$rows,$note]=$s->report($id);
-        $plans=Requests::plan($s,$id,$catalog);
-        $t=$s->t(...);
         $e=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
         $base='/aivisiory/analysis-workspace?project_id='.$project.'&lang='.$lang;
-        $url=fn($n)=>$e($base.'&'.http_build_query(['research'=>$n,'market'=>$s->market,'device'=>$s->device,'term'=>$s->q,'rival'=>$s->rival,'depth'=>$s->depth]));
-        $title=$catalog[$id][$lang];
-        $visible=[];
-        $select=static function($name,$label,$values,$current)use($e,$t,&$visible){
-            $visible[$name]=true;
-            echo '<label>',$e($t($label)),'<select name="',$e($name),'">';
-            foreach($values as $key=>$value)echo '<option value="',$key,'"',$key===$current?' selected':'','>',$e($value),'</option>';
-            echo '</select></label>';
-        };
         $ordered=[];
         foreach(Menu::groups($lang) as [$group,,$ids])foreach($ids as $key)$ordered[$key]=$catalog[$key][$lang];
-        $order=array_keys($ordered);
-        $at=array_search($id,$order,true);
-        [$about,$fixLabel]=Help::labels($lang);
-        $fix=$id===80?$s->reviewAdvice($rows):Help::fix($s,$id,$rows);
-        $reference=static fn(int $dest)=>$url($dest).match($dest){
-            50=>$id===90?'#comparison-row-'.($s->q+1):'#report-results',56=>'#latest-demand',default=>'#report-results'
-        };
-        $term=$s->ideas[$s->q]['keyword'];
-        $source=$id>=81?'Groq · '.$t('локальный расчёт без модели|локальний розрахунок без моделі|local rules without model'):'DataForSEO · '.$t('пример данных|приклад даних|sample data');
-        $tableRows=$rows;
+        if($private){
+            $t=static fn(string $v)=>explode('|',$v)[match($lang){'ru'=>0,'uk','ua'=>1,default=>2}];
+            $url=static fn($n)=>$e($base.'&research='.$n.'&view='.(in_array($n,[50,73],true)?'history':'site'));
+            $title=$id===50?$t('Ключевые слова|Ключові слова|Keywords'):$t('Мониторинг видимости в ИИ|Моніторинг видимості в ШІ|AI visibility monitoring');
+        }else{
+            $s=new Reports($host,$num('market'),$num('device'),$num('term'),$num('rival'),$num('depth',10),$lang);
+            [$headers,$rows,$note]=$s->report($id);
+            $plans=Requests::plan($s,$id,$catalog);
+            $t=$s->t(...);
+            $url=fn($n)=>$e($base.'&'.http_build_query(['research'=>$n,'market'=>$s->market,'device'=>$s->device,'term'=>$s->q,'rival'=>$s->rival,'depth'=>$s->depth]));
+            $title=$catalog[$id][$lang];
+            $visible=[];
+            $select=static function($name,$label,$values,$current)use($e,$t,&$visible){
+                $visible[$name]=true;
+                echo '<label>',$e($t($label)),'<select name="',$e($name),'">';
+                foreach($values as $key=>$value)echo '<option value="',$key,'"',$key===$current?' selected':'','>',$e($value),'</option>';
+                echo '</select></label>';
+            };
+            $order=array_keys($ordered);
+            $at=array_search($id,$order,true);
+            [$about,$fixLabel]=Help::labels($lang);
+            $fix=$id===80?$s->reviewAdvice($rows):Help::fix($s,$id,$rows);
+            $reference=static fn(int $dest)=>$url($dest).match($dest){
+                50=>$id===90?'#comparison-row-'.($s->q+1):'#report-results',56=>'#latest-demand',default=>'#report-results'
+            };
+            $term=$s->ideas[$s->q]['keyword'];
+            $source=$id>=81?'Groq · '.$t('локальный расчёт без модели|локальний розрахунок без моделі|local rules without model'):'DataForSEO · '.$t('пример данных|приклад даних|sample data');
+            $tableRows=$rows;
+        }
         if(PHP_SAPI!=='cli'){
             require_once __DIR__.'/../Ui/Grid.php';
             require_once __DIR__.'/../Ui/ProjectBar.php';
             $options=\AIVisiory\Ui\ProjectBar::options($connection,$who['tenant_id'],$who['user_id'],$project);
-            $bar=\AIVisiory\Ui\ProjectBar::render($options,$project,$lang,'research',$id);
-            $baseParams=['view'=>'demo','lang'=>$lang,'project_id'=>$project,'research'=>$id,'market'=>$s->market,'device'=>$s->device,'term'=>$s->q,'rival'=>$s->rival,'depth'=>$s->depth];
-            if(isset($params['version'])&&is_scalar($params['version']))$baseParams['version']=(int)$params['version'];
-            [$tableRows,$tools]=\AIVisiory\Ui\Grid::computed($connection,$params,$lang,array_map($t,$headers),$rows,$baseParams);
+            $bar=\AIVisiory\Ui\ProjectBar::render($options,$project,$lang,'research',$id,history:$private);
+            if(!$private){
+                $baseParams=['view'=>'demo','lang'=>$lang,'project_id'=>$project,'research'=>$id,'market'=>$s->market,'device'=>$s->device,'term'=>$s->q,'rival'=>$s->rival,'depth'=>$s->depth];
+                if(isset($params['version'])&&is_scalar($params['version']))$baseParams['version']=(int)$params['version'];
+                [$tableRows,$tools]=\AIVisiory\Ui\Grid::computed($connection,$params,$lang,array_map($t,$headers),$rows,$baseParams);
+            }
         }
         ?>
 <!doctype html>
 <html lang="<?=$lang?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?=$e($title)?> · AIVisiory</title>
 <link rel="stylesheet" href="/aivisiory/assets/css/research.css">
-<script defer src="/aivisiory/assets/js/report-csv.js"></script>
-<script defer src="/aivisiory/assets/js/research.js"></script><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script><link rel="stylesheet" href="/aivisiory/assets/css/grid.css"></head>
+<?php if(!$private):?><script defer src="/aivisiory/assets/js/report-csv.js"></script>
+<script defer src="/aivisiory/assets/js/research.js"></script><?php endif?><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script><link rel="stylesheet" href="/aivisiory/assets/css/grid.css"></head>
 <body>
 <a class="skip-report" href="#research-main"><?=$t('К содержанию|До вмісту|Skip to content')?></a>
 <aside><a class="brand" href="<?=$e($base)?>">AIVisiory<span>.</span></a>
@@ -84,6 +95,14 @@ final class Page {
 <a href="<?=$url($n)?>" <?=$id===$n?'aria-current="page"':''?>><small><?=$n?></small> <?=$e($ordered[$n])?></a>
 <?php endforeach?></details><?php endforeach?></nav></details></aside>
 <main id="research-main" tabindex="-1"><?=$bar?>
+<?php if($private):?>
+<header id="report-context"><b><?=$e($host)?></b><a href="<?=$e($liveLink)?>"><?=$t('Отчёт сайта|Звіт сайту|Site report')?> →</a></header>
+<h1><?=$e($title)?></h1>
+<p class="page-purpose"><?=$id===50?$t('Сравните загруженные списки и откройте запросы нужной версии.|Порівняйте завантажені списки й відкрийте запити потрібної версії.|Review uploads and open the keywords in a saved version.'):
+    $t('Проверьте, в каких сохранённых ответах упоминался ваш домен и как часто он служил источником.|Перевірте, у яких збережених відповідях згадували ваш домен і як часто він був джерелом.|Review which saved answers mention your domain and how often they cite it.')?></p>
+<?php require __DIR__.'/HistoryView.php';?>
+</main></body></html>
+<?php return;endif?>
 <header id="report-context" data-date="2026-11-28" data-project="<?=$project?>"><b><?=$e($host)?></b><span><?=$history===null?'DEMO · 28.11.2026':$t('Личные данные и пример DEMO|Приватні дані та приклад DEMO|Private data and DEMO example')?></span></header>
 <h1><?=$e($title)?></h1><div id="report-about" role="note" aria-label="<?=$e($about)?>"><p class="page-purpose"><?=$e(Help::about($lang,$id))?></p>
 <details><summary><?=$t('Как пользоваться примером|Як користуватися прикладом|How to use the sample')?></summary>

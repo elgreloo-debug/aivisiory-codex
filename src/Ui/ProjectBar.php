@@ -47,7 +47,7 @@ final class ProjectBar
         return $q->fetchAll(\PDO::FETCH_ASSOC);
     }
 
-    public static function render(array $projects,int $active,string $lang,string $mode,int $service=0,bool $site=false):string
+    public static function render(array $projects,int $active,string $lang,string $mode,int $service=0,bool $site=false,bool $history=false):string
     {
         if (!$projects) return '';
         [$label,$submit,$overview,$plan,$reports,$actions,$about,$help]=match($lang){
@@ -67,7 +67,8 @@ final class ProjectBar
             $html.='<option value="'.$id.'"'.($id===$active?' selected':'').'>'.htmlspecialchars($p['hostname'],ENT_QUOTES,'UTF-8').'</option>';
         }
         $html.='</select></label><input type="hidden" name="lang" value="'.$lang.'">';
-        if ($site)$html.='<input type="hidden" name="view" value="site">';
+        if ($history)$html.='<input type="hidden" name="view" value="history">';
+        elseif ($site)$html.='<input type="hidden" name="view" value="site">';
         if ($service)$html.='<input type="hidden" name="'.$mode.'" value="'.$service.'">';
         if (in_array($mode,['plan','actions','progress'],true)) $html.='<input type="hidden" name="'.$mode.'" value="1">';
         $tabs['study']=['analysis-workspace',match($lang){'ru'=>'Исследования','uk'=>'Дослідження',default=>'Research'}];

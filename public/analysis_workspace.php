@@ -57,6 +57,16 @@ if(isset($_SERVER['HTTP_X_WORKSPACE_RETURN'])){
 }
 try {
  SessionGuard::touch();$id=Security::requireIdentity($_SESSION);$db=Db::connect();$lang=Text::locale($_GET['lang']??$_SESSION['locale']??'en');$t=Text::get($lang);$actions=Text::actions($lang);$metricLabels=Text::metrics($lang);
+ if(isset($_GET['geo_fragment'])||isset($_GET['alerts_fragment'])){
+  $geo=isset($_GET['geo_fragment']);
+  $fields=$geo?['research','version','before','view','market','device','term','rival','depth','geo_view','geo_run']:['study','version','before','from_tool'];
+  $prefix=$geo?'geo_':'alerts_';
+  foreach(['fragment','q','page','sort','dir','max','blocks'] as $field)$fields[]=$prefix.$field;
+  if($_SERVER['REQUEST_METHOD']!=='GET'||$_GET[$prefix.'fragment']!=='1'||!isset($_GET['project_id'])
+    ||array_diff(array_keys($_GET),['lang','project_id',...$fields])
+    ||($geo?($_GET['research']??'')!=='73':!in_array($_GET['study']??'',['11','13','14'],true)))
+    throw new InvalidArgumentException('INVALID_REQUEST');
+ }
  $integer=static function(string $key,int $default=1):int {$v=filter_var($_GET[$key]??$default,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>1000000000]]);if(!$v)throw new InvalidArgumentException('INVALID_REQUEST');return $v;};
  $projectPage=ProjectRepository::activePage($db,$id['tenant_id'],$id['user_id'],$integer('project_page'));
  $project=isset($_GET['project_id'])?$integer('project_id'):(int)($projectPage['items'][0]['id']??0);$active=$project>0?ProjectRepository::activeProject($db,$id['tenant_id'],$id['user_id'],$project):null;
@@ -125,12 +135,13 @@ try {
    require_once __DIR__.'/../src/Research/History.php';
    $kind=$_GET['research']==='50'?1:2;
    $store=new \AIVisiory\Research\History($db,$id['tenant_id'],$id['user_id'],$project,$active['hostname']);
-   $historyFragment=isset($_GET['saved_fragment'])||isset($_GET['versions_fragment']);
+   $historyFragment=isset($_GET['geo_fragment'])||isset($_GET['saved_fragment'])||isset($_GET['versions_fragment']);
    if($historyFragment&&($_SERVER['REQUEST_METHOD']!=='GET'||isset($_GET['site_fragment'])))throw new InvalidArgumentException('INVALID_REQUEST');
    $invalid=false;
    if($historyPost){
     Security::requireCsrf($_POST['csrf']??null);
     $location='/aivisiory/analysis-workspace?'.http_build_query(['project_id'=>$project,'lang'=>$lang,'research'=>$_GET['research']]);
+    if(($_GET['view']??'')==='history')$location.='&view=history';
     foreach(['market'=>1,'device'=>1,'term'=>8,'rival'=>1,'depth'=>100] as $filter=>$max){
      $value=$_GET[$filter]??null;
      if(is_string($value)&&preg_match('/^(0|[1-9][0-9]{0,2})$/D',$value)&&(int)$value<=$max

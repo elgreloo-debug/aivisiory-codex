@@ -124,7 +124,7 @@ trait HistoryGrids
     public function livePage(int $kind,int $id,int $before,array $query,string $lang):array
     {
         if(!in_array($kind,[1,2],true))throw new \InvalidArgumentException('INVALID_REQUEST');
-        $base=['project_id'=>$this->project,'lang'=>$lang,'research'=>$kind===1?50:73,'view'=>'demo'];
+        $base=['project_id'=>$this->project,'lang'=>$lang,'research'=>$kind===1?50:73,'view'=>($query['view']??'')==='history'?'history':'demo'];
         if($before)$base['before']=$before;
         if($id)$base['version']=$id;
         foreach(['market','device','term','rival','depth'] as $key)
@@ -133,16 +133,23 @@ trait HistoryGrids
         $saved=isset($query['saved_fragment']);
         if(($saved&&(!$id||$versions||$query['saved_fragment']!=='1'))||($versions&&$query['versions_fragment']!=='1'))
             throw new \InvalidArgumentException('INVALID_REQUEST');
+        if(isset($query['geo_fragment'])){
+            if($kind!==2||$saved||$versions||$query['geo_fragment']!=='1')throw new \InvalidArgumentException('INVALID_REQUEST');
+            return ['fragment'=>$this->scheduleTable(2,$query,$lang,$base)];
+        }
         if($saved||$versions){
             return ['fragment'=>$saved?$this->savedRows($kind,$id,$query,$lang,$base)['table']
                 :$this->versionTable($kind,$before,$query,$lang,$base)];
         }
         $result=['selected'=>$id?$this->savedRows($kind,$id,$query,$lang,$base):null,
             'versions'=>$this->versionTable($kind,$before,$query,$lang,$base)];
-        if($kind===2)$result+=$this->transaction(fn()=>[
-            'next'=>$this->query('SELECT due_at FROM research_history WHERE '.self::SCOPE.' AND kind=3 AND due_at IS NOT NULL')->fetchColumn(),
-            'checks'=>$this->query('SELECT created_at,payload FROM research_history WHERE '.self::SCOPE.' AND kind=4 ORDER BY id DESC LIMIT 20')->fetchAll(\PDO::FETCH_ASSOC)
-        ]);
+        if($kind===2){
+            $schedule=$this->transaction(fn()=>$this->query("SELECT due_at, payload->>'$.days' AS days FROM research_history WHERE "
+                .self::SCOPE.' AND kind=3 AND due_at IS NOT NULL')->fetch(\PDO::FETCH_ASSOC));
+            $result['next']=$schedule['due_at']??null;
+            $result['interval']=(int)($schedule['days']??0);
+            $result['scheduled']=$this->scheduleTable(2,$query,$lang,$base);
+        }
         return $result;
     }
 }

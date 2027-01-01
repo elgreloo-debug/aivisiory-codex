@@ -54,7 +54,12 @@ if($versionsFragment){
     echo $store->versionTable($type,$before,$_GET,$lang,$gridBase,$compareForecast);
     return;
 }
-$session=$store->studyPage($type,$version,$before,$planId,false);
+if(isset($_GET['alerts_fragment'])){
+    session_write_close();
+    echo $store->scheduleTable($type,$_GET,$lang,$gridBase);
+    return;
+}
+$session=$store->studyPage($type,$version,$before,$planId,false,false);
 if($type===13&&$version){
     require_once __DIR__.'/DisavowTable.php';
     $disavowBase=['project_id'=>$project,'lang'=>$lang,'study'=>13,'version'=>$version];
@@ -226,13 +231,12 @@ if($deferRows):?>
 <?=$versionTable?>
 </details>
 <?php if(in_array($type,[11,13,14],true)):?>
-<details id="schedule" <?=$session['alerts']?'open':''?>><summary><?=$tr('Уведомления в кабинете|Сповіщення в кабінеті|Inbox')?> · <?=$e($session['due']?:'—')?></summary>
+<?php $schedule=$store->scheduleTable($type,$_GET,$lang,$gridBase);?>
+<details id="schedule" <?=$schedule!==''?'open':''?>><summary><?=$tr('Уведомления в кабинете|Сповіщення в кабінеті|Inbox')?> · <?=$e($session['due']?:'—')?></summary>
 <p><?=$tr('Только новые версии. Без внешних запросов.|Лише нові версії. Без зовнішніх запитів.|New versions only. No external requests.')?></p>
 <form method="post"><?=$csrf?><label><?=$tr('Частота|Частота|Frequency')?> <select name="frequency"><option value="1"><?=$tr('Ежедневно|Щодня|Daily')?></option><option value="7"><?=$tr('Еженедельно|Щотижня|Weekly')?></option><option value="0"><?=$tr('Отключить|Вимкнути|Unsubscribe')?></option></select></label> <button><?=$tr('Применить|Застосувати|Apply')?></button></form>
-<?php foreach($session['alerts'] as $alert)foreach(json_decode($alert['payload'],true)['metrics'] as $m):?>
-<?php if(!empty($m['failed'])):?><p>#<?=$m['version']?> · <?=$tr('Ошибка формата. Нужен новый файл.|Помилка формату. Потрібен новий файл.|Invalid format. Upload a new file.')?></p><?php continue;endif?>
-<p><a href="<?=$e($url)?>&amp;version=<?=$m['version']?>">#<?=$m['version']?></a> · <?=$alert['created_at']?> UTC · <?=$tr('Проверить|Перевірити|Review')?> <?=$m['count']?> · <?=$tr('Повторить|Повторити|Retry')?> <?=$m['retry']?></p>
-<?php endforeach?></details><?php endif?>
+<?=$schedule?>
+</details><?php endif?>
 <?php if($results):?><section id="results"><?php if($fromTool&&$version):?><a href="<?=$e($back.'&research='.$fromTool.'&view=site')?>"><?=$tr('Открыть последний расчёт|Відкрити останній розрахунок|Open latest calculation')?> →</a><?php endif?><h2><?=$e($name)?> · <?=count($results)?></h2>
 <?php if($type===16)require __DIR__.'/TrafficBacktestView.php';?>
 <?php if($type===12&&array_filter(array_column($results,'quality'))):?>
