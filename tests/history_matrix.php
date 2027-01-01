@@ -63,6 +63,8 @@ foreach (['gsc','gsc_queries','ga4'] as $service) {
         $count = 2 ** count(array_diff($dims,$selected));
         checkHistory($r['status']==='COMPARABLE' && $r['dimensions']===$dims && $r['filters']===$filters
             && $r['total_groups']===$count && count($r['groups'])===$count,$case);
+        // Filters retain the original country spelling. Group keys use canonical lower case.
+        if (isset($filters['country'])) $filters['country']=strtolower($filters['country']);
         $seen = [];
         foreach ($r['groups'] as $group) {
             $labels = $group['dimensions'];
@@ -70,7 +72,10 @@ foreach (['gsc','gsc_queries','ga4'] as $service) {
             checkHistory(array_keys($labels)===$dims && !isset($seen[$key]) && !array_diff_assoc(array_intersect_key($labels,$filters),$filters),$case);
             $seen[$key] = true;
             foreach (['baseline','current'] as $side) {
-                $rows = array_filter($data[$side]['rows'],static fn($row)=>!array_diff_assoc($labels+$filters,$row));
+                $rows = array_filter($data[$side]['rows'],static function($row)use($labels,$filters){
+                    if(isset($row['country']))$row['country']=strtolower($row['country']);
+                    return !array_diff_assoc($labels+$filters,$row);
+                });
                 checkHistory((bool)$rows,$case);
                 foreach (expectedMetrics($rows,$ga) as $metric=>$value) {
                     $actual = $group[$side][$metric] ?? null;

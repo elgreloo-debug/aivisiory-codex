@@ -209,6 +209,12 @@ try{
    &&($storedChecks['MISSING_TITLE']['status']??null)===$expected,'Title history '.$expected);
   checkAudit(auditHttp($query.$f->projects[1])[0]===404,'No cross-project read '.$expected);
  }
+ foreach(['','&projects_only=1'] as $suffix){
+  $menuPath='dashboard?project_menu=1&lang=ru&project_id='.$p.$suffix;
+  [$status,$response,$headers]=auditHttp($menuPath,[],false);
+  checkAudit($status===401&&$response==='{"error":true}'&&!preg_grep('/^location:/i',$headers),'anonymous project menu');
+  checkAudit(auditHttp($menuPath)[0]===200,'authorized project menu');
+ }
  $public='https://rival.example/catalog/parts/';
  $postPublic=static fn($value,$csrf)=>auditHttp('project-create',['public_url'=>$value,'csrf'=>$csrf,'lang'=>'uk']);
  checkAudit($postPublic($public,'invalid')[0]===403,'public URL CSRF');

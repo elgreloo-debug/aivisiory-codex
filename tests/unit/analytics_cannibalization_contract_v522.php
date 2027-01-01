@@ -22,5 +22,7 @@ $check(abs($pages['https://example.org/a']['weighted_average_position']-5)<1e-12
 $check($pages['https://example.org/a']['observed_days']===2,'distinct observed days');
 $check(abs($pages['https://example.org/b']['impression_share_percent']-33.33)<1e-12,'impression share');
 $empty=Analytics::cannibalization($base+['rows'=>[]]);
-$check($empty['metrics']['overlap_contexts']===0&&$empty['query_page_summaries']===[],'empty input');
+$check($empty['status']==='NEEDS_DATA'&&$empty['metrics']['overlap_contexts']===null&&$empty['query_page_summaries']===[],'empty input is unknown');
+$single=Analytics::cannibalization($base+['rows'=>[$data['rows'][0]]]);
+$check($single['metrics']['overlap_contexts']===0&&$single['query_page_summaries']===[],'one observed URL has zero overlaps');
 echo 'PASS '.$n." cannibalization contract assertions\n";

@@ -25,7 +25,7 @@ try {
     edgeCheck(!$prior['blocked']&&!$account()['blocked']);
     edgeCheck($db->query('SELECT DATABASE()')->fetchColumn()==='aivisiory_integration_test');
     $probe='extra_'.bin2hex(random_bytes(8));
-    foreach (['projects','service_import_chunks','large_dataset_rows','google_serp_snapshots'] as $table) {
+    foreach (['projects','service_import_chunks','large_dataset_rows','seo_page_link_snapshots','google_serp_snapshots'] as $table) {
         $db->exec("ALTER TABLE `$table` ADD COLUMN `$probe` BIGINT NULL");
         try {
             $changed=$plan();
@@ -62,7 +62,7 @@ try {
         } catch (DomainException $e) { edgeCheck($reason===$e->getMessage()); }
     }
     foreach ($created as $table) edgeCheck($db->query("SELECT snapshot FROM $table")->fetchColumn()===$hash);
-    echo "PASS project, two import children, shared snapshot, indirect cascade and nullification, stale confirmation, both scopes, original data intact\n";
+    echo "PASS project, two import children, link snapshot, shared snapshot, indirect cascade and nullification, stale confirmation, both scopes, original data intact\n";
 } finally {
     if ($db->inTransaction()) $db->rollBack();
     foreach ($created as $table) $db->exec("DROP TABLE $table");

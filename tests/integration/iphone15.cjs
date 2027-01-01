@@ -167,6 +167,10 @@ async function run(){
       await page.tap('#service-run');
       await expect(page.locator('#service-message[role=alert]')).toHaveText(/Сеанс/);
       await expect(page.locator('#workspace-sign-in')).toBeVisible();
+      const menu=await ctx.request.get(origin+'/aivisiory/dashboard?project_menu=1&lang=ru',{maxRedirects:0});
+      assert.equal(menu.status(),401);
+      assert.deepEqual(await menu.json(),{error:true});
+      await menu.dispose();
       const expired=await ctx.request.get(origin+user.path,{maxRedirects:0});
       assert.equal(expired.status(),401);
       const expiredText=await expired.text();

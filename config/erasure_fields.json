@@ -356,6 +356,7 @@
   },
   "seo_page_link_snapshots": {
     "captured_at": "datetime",
+    "check_id": "bigint",
     "links_json": "mediumtext",
     "project_id": "bigint",
     "tenant_id": "bigint",

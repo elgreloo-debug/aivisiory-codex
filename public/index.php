@@ -71,7 +71,16 @@ if(isset($_GET['queue_fragment'])){
  }
  exit;
 }
-try {$db=SessionGuard::touchAndConnect();$identity=Security::requireIdentity($_SESSION);}catch(Throwable $e){SessionGuard::pageFailure($e,$_GET['lang']??'ru');}
+try {$db=SessionGuard::touchAndConnect();$identity=Security::requireIdentity($_SESSION);}catch(Throwable $e){
+ // A background menu request must never follow the login redirect or receive login HTML.
+ if(($_SERVER['REQUEST_METHOD']??'')==='GET'&&($_GET['project_menu']??null)==='1'){
+  http_response_code(Security::errorCode($e)===401?401:503);
+  header('Content-Type: application/json; charset=utf-8');
+  echo '{"error":true}';
+  exit;
+ }
+ SessionGuard::pageFailure($e,$_GET['lang']??'ru');
+}
 $locale=\AIVisiory\Dashboard\DashboardLocalization::locale($_GET['lang']??null);
 function dashboardError(int $status,string $locale,string $message,int $project=0):never {
  http_response_code($status);
