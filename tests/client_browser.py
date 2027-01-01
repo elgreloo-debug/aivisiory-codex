@@ -278,6 +278,30 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                             expect(target).to_have_attribute('open','')
                             expect(target.locator('summary')).to_be_focused()
                             assert tab.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                            # Reopen the saved report without relying on the launching tab or another run.
+                            history_tab=ctx.new_page()
+                            history_tab.on('pageerror',lambda e:errors.append(str(e)[:140]))
+                            saved_url=changes.locator('a[href*=service_report_id]').last.get_attribute('href')
+                            response=history_tab.goto(base+saved_url)
+                            assert response.status==200
+                            saved_summary=history_tab.locator('#saved-verification')
+                            expect(saved_summary).to_be_visible()
+                            expect(saved_summary.locator('.verification-source')).to_have_attribute('href',old)
+                            assert saved_summary.locator('li').all_text_contents()==changes.locator('li').all_text_contents()
+                            assert saved_summary.locator('[data-delta-count]').evaluate_all('(nodes)=>nodes.map(el=>Number(el.dataset.deltaCount))')==counts
+                            expect(saved_summary.locator('[data-delta=resolved_issues] a')).to_have_count(0)
+                            for key in ('new_issues','persistent_issues','first_issues'):
+                                task_link=saved_summary.locator('[data-delta='+key+'] a').first
+                                task=history_tab.locator(task_link.get_attribute('href',timeout=3000))
+                                task_link.click()
+                                expect(task).to_have_attribute('open','')
+                                expect(task.locator('summary')).to_be_focused()
+                                expect(task.locator('summary')).to_contain_text(task_link.inner_text())
+                            history_tab.reload()
+                            expect(task).to_have_attribute('open','')
+                            assert history_tab.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                            history_tab.close()
+                            print('PASS',locale,'saved verification groups, recommendation links and reload',flush=True)
                             tab.fill('#analysis-html','<p>Private draft</p>')
                             rerun.click()
                             expect(tab.locator('#analysis-html')).to_have_value('<p>Private draft</p>')

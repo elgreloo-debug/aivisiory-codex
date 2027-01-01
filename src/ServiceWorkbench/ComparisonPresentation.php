@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/DatasetComparisonText.php';
+require_once __DIR__.'/Text.php';
 /** Translate display text only. Persisted status codes and report evidence stay immutable. */
 final class ComparisonPresentation {
  private static function metric(array $row,string $lang):string{
@@ -27,6 +28,7 @@ final class ComparisonPresentation {
   if($source==='USER_SUPPLIED_DATA'){
    $source=match($lang){'ru'=>'Данные пользователя','uk','ua'=>'Дані користувача',default=>'User-supplied data'};
   }
+  $source=Text::source($source,$lang);
   $value=static fn($v)=>$v===null?($labels['missing']??'—'):json_encode($v,JSON_UNESCAPED_UNICODE);
   return $metric.' · '.$value($row['before']??null).' → '.$value($row['after']??null)
    .' '.$displayUnit.' · '.$source.' · '.self::change((string)($row['change']??''),$lang);

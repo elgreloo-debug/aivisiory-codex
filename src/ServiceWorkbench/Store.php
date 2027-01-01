@@ -52,6 +52,10 @@ final class Store {
     $context['stored_page_scope']=$urlId!==null;
    }
    $result=Executor::run($service,$data,$project,$lang,$context);
+   // Use the authorized report actually compared, never the previous entry in history.
+   if($service==='fix_verification'&&isset($result['detail']['comparison'],$context['report']['id'])){
+    $result['detail']['baseline_report_id']=(int)$context['report']['id'];
+   }
    if($psi!==null){
     if(hash('sha256',$context['url'])!==$psi['target_sha256'])throw new \RuntimeException('PSI_CHANGED');
     $result['url']=$context['url'];

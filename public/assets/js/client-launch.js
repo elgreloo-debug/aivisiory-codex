@@ -430,52 +430,19 @@
  const ruleTitle=code=>c.diagnostic_rules?.[code]?.title||code;
  function verificationPanel(job){
   const verification=job.rows.find(row=>row.service==='fix_verification'&&row.state==='done');
-  const delta=verification?.saved?.result?.detail?.comparison;
-  if(!delta||!['COMPARABLE','NOT_COMPARABLE'].includes(delta.status))return;
-  const groups=[
-   ['new_issues',t('New','Новых','Нових')],
-   ['persistent_issues',t('Still present','Осталось','Залишилося')],
-   ['resolved_issues',t('Resolved','Исправлено','Виправлено')]
-  ];
-  const comparable=delta.status==='COMPARABLE';
-  if(comparable&&!groups.every(([key])=>Array.isArray(delta[key])))return;
-  const box=panel(output,t('Repeat HTML check','Повторная проверка HTML','Повторна перевірка HTML'));
+  const summary=verification?.saved?.presentation?.verification;
+  if(!summary)return;
+  const box=panel(output,summary.title);
   box.id='client-verification';
-  if(!comparable){
+  if(summary.notice){
    box.open=true;
-   add(box,'p',t('These reports cannot be compared. Run a new page analysis to set a baseline.',
-    'Отчёты нельзя сравнить. Запустите анализ страницы заново, чтобы сохранить исходные данные.',
-    'Звіти неможливо порівняти. Запустіть аналіз сторінки знову, щоб зберегти початкові дані.'));
+   add(box,'p',summary.notice);
   }
   const reports=add(box,'div');reports.className='av-issue-links';
   for(const [id,title] of [[verification.data.report_id,t('Before','До','До')],[verification.saved.id,t('After','После','Після')]]){
    link(reports,title+' #'+id,'/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:c.project,lang,service_report_id:id})+'#service-content');
   }
-  if(!comparable)return;
-  // A first observation has no passing baseline, so keep it separate from regressions.
-  const current=new Set((verification.saved.result.detail.diagnostics?.checks||[])
-   .filter(check=>check.status==='ISSUE').map(check=>check.code));
-  const first=(delta.newly_measured||[]).filter(code=>current.has(code));
-  if(first.length)groups.push(['first_issues',t('First measurement','Первый замер','Перший вимір')]);
-  const codesFor=key=>key==='first_issues'?first:delta[key];
-  groups.sort(([a],[b])=>codesFor(b).length-codesFor(a).length);
-  const grid=add(box,'div');grid.className='verification-groups';
-  const targets=new Map();
-  for(const [key,label] of groups){
-   const codes=codesFor(key);
-   const group=add(grid,'section');
-   group.setAttribute('data-delta',key);
-   group.setAttribute('data-delta-count',String(codes.length));
-   add(group,'h4',label+' · '+codes.length);
-   if(key==='first_issues')add(group,'small',t('No previous measurement for these issues.','Для этих ошибок нет прошлого замера.','Для цих помилок немає попереднього виміру.'));
-   if(!codes.length)continue;
-   const list=add(group,'ul');
-   for(const code of codes){
-    const li=add(list,'li',ruleTitle(code));
-    if(key!=='resolved_issues')targets.set(code,li);
-   }
-  }
-  return targets;
+  return batch.verificationGroups(box,summary,add);
  }
  function render(job){
   const targets=verificationPanel(job);

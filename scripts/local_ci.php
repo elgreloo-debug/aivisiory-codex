@@ -176,6 +176,7 @@ try {
         file_put_contents("$dir/ini/sessions.ini","session.save_path=\"$dir/sessions\"\n");
         putenv('PHP_INI_SCAN_DIR='.(getenv('PHP_INI_SCAN_DIR') ?: '').":$dir/ini");
         if (in_array($profile,['google-import','source-journey'],true)) {
+            if ($profile==='source-journey') launchLocal([PHP_BINARY,'tests/fix_history.php'],$log);
             launchLocal(['python3','-B','tests/client_browser.py','--'.$profile],$log);
         } elseif ($profile==='client-dashboard') {
             foreach (['project_lifecycle_v523','dashboard_latest','project_report_scope','google_project_reports','client_dashboard_fixture'] as $test)

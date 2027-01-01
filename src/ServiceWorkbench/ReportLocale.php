@@ -7,6 +7,10 @@ require_once __DIR__.'/RecommendationPolicy.php';
 require_once __DIR__.'/DeclineRecommendations.php';
 require_once __DIR__.'/ServicePageCopy.php';
 
+require_once __DIR__.'/VerificationSummary.php';
+require_once __DIR__.'/ComparisonPresentation.php';
+require_once __DIR__.'/ReportComparison.php';
+require_once __DIR__.'/MetricText.php';
 use AIVisiory\Audit\RuleBook;
 
 /** Translate only known deterministic wording. Never change the stored report, facts or source text. */
@@ -67,6 +71,17 @@ final class ReportLocale
             $checks[$check['code']][$signature]=$check;
         }
         $patch=[];
+        if($summary=VerificationSummary::build($r,$lang)){
+            $patch['verification']=$summary;
+            $comparison=$r['detail']['metric_comparison']??null;
+            if(is_array($comparison)){
+                $lines=['status'=>ComparisonPresentation::state($comparison['status']??'INCOMPARABLE',$lang)];
+                foreach($comparison['changes']??[] as $i=>$row)if(is_array($row))$lines['changes'][$i]=ComparisonPresentation::measurement($row,$lang);
+                foreach($comparison['not_measured']??[] as $i=>$row)if(is_array($row))$lines['missing'][$i]=ComparisonPresentation::missing($row,$lang);
+                foreach($comparison['limitations']??[] as $i=>$limit)$lines['limits'][$i]=ComparisonPresentation::limitation((string)$limit,$lang);
+                $patch['comparison_lines']=$lines;
+            }
+        }
         if(($r['service']??null)==='keyword_recommendations'){
             require_once __DIR__.'/HeadingPhrases.php';
             if(($r['detail']['method']??null)===HeadingPhrases::VERSION)$patch['heading_phrases']=HeadingPhrases::section($r['detail'],$lang);

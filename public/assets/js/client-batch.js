@@ -382,6 +382,26 @@
    rows.map(row=>'<Row>'+row.map(v=>'<Cell><Data ss:Type="String">'+xml(v)+'</Data></Cell>').join('')+'</Row>').join('')+
    '</Table></Worksheet></Workbook>';
  }
- const api={modes,plan,backlinkBundle,lighthouseBundle,preview,matches,create,tasks,linkResponseBundle,headingReading,nextReports,compare,exportTable};
+ function verificationGroups(parent,summary,add,saved=false){
+  const grid=add(parent,'div','');grid.className='verification-groups';
+  const targets=new Map();
+  for(const {key,label,hint,items} of summary.groups){
+   const group=add(grid,'section','');
+   group.setAttribute('data-delta',key);
+   group.setAttribute('data-delta-count',String(items.length));
+   add(group,saved?'h5':'h4',label+' · '+items.length);
+   if(hint)add(group,'small',hint);
+   if(!items.length)continue;
+   const list=add(group,'ul','');
+   for(const {code,name,target} of items){
+    const li=add(list,'li','');
+    if(saved&&Number.isInteger(target))add(li,'a',name).href='#verification-task-'+target;
+    else li.textContent=name;
+    if(!saved&&key!=='resolved_issues')targets.set(code,li);
+   }
+  }
+  return targets;
+ }
+ const api={verificationGroups,modes,plan,backlinkBundle,lighthouseBundle,preview,matches,create,tasks,linkResponseBundle,headingReading,nextReports,compare,exportTable};
  if(typeof module!=='undefined')module.exports=api;else root.AIVClientBatch=api;
 })(globalThis);
