@@ -155,7 +155,8 @@ final class HtmlSignals {
   $markup=['html_bytes'=>strlen($html),'script_external_count'=>0,'script_inline_count'=>0,
    'head_blocking_script_count'=>0,'stylesheet_reference_count'=>0,'head_stylesheet_reference_count'=>0,
    'third_party_script_count'=>0,'resource_reference_count'=>0,'generic_image_filename_count'=>0,
-   'legacy_image_format_count'=>0,'webp_src_count'=>0,'avif_src_count'=>0,'modern_picture_type_count'=>0,'breadcrumb_markup_count'=>0,'navigation_count'=>$xp->query('//nav')->length,
+   'legacy_image_format_count'=>0,'webp_src_count'=>0,'avif_src_count'=>0,'modern_picture_type_count'=>0,'breadcrumb_markup_count'=>0,
+   'navigation_count'=>$xp->query('//*[self::nav or @role="navigation"][not(ancestor-or-self::*[@hidden or @inert or @aria-hidden="true" or self::template or self::noscript])]')->length,
    'contact_link_count'=>0,'privacy_link_count'=>0,'terms_link_count'=>0,
    'form_count'=>$xp->query('//form')->length,'form_control_count'=>0,'required_control_count'=>0,
    'unlabelled_control_count'=>0,'unnamed_interactive_count'=>0,'insecure_form_action_count'=>0,
@@ -261,14 +262,25 @@ final class HtmlSignals {
   $lead=[];$exclude=[];
   $searchPattern='~(?:^|[\s_-])(?:search|find|query|поиск|знайти|пошук)(?:$|[\s_-])~iu';
   $filterPattern='~(?:^|[\s_-])(?:filter|category|price|sort|фильтр|категория|категорія|ціна|цена|сорт)(?:$|[\s_-])~iu';
-  $knownLabels=[];foreach($xp->query('//label[@for]') as $node)if(trim($node->textContent)!=='')$knownLabels[$node->getAttribute('for')]=true;
+  // A label names one target. Its options and current field value are not label text.
+  $knownLabels=new \SplObjectStorage();
+  $labelable='self::input[not(translate(@type,"HIDDEN","hidden")="hidden")] or self::select or self::textarea or self::button or self::meter or self::output or self::progress';
+  foreach($xp->query('//label[not(ancestor::template or ancestor::noscript)]') as $label){
+   $target=$label->hasAttribute('for')?$doc->getElementById($label->getAttribute('for')):$xp->query("(.//*[$labelable])[1]",$label)->item(0);
+   if(!$target)continue;
+   foreach($xp->query(".//text()[normalize-space()] | .//img/@alt",$label) as $part){
+    if(!preg_match('/\S/u',$part->nodeValue)||$xp->evaluate("boolean(ancestor::*[$labelable or self::script or self::style or self::template or self::noscript])",$part))continue;
+    $knownLabels[$target]=true;
+    break;
+   }
+  }
   foreach($xp->query('//input|//textarea|//select') as $node){
    if(!$available($node))continue;
    $type=strtolower(trim($node->getAttribute('type')));if($node->nodeName==='input'&&in_array($type,['hidden','submit','reset','button','image'],true))continue;
-   $wrap=$xp->query('ancestor::label[normalize-space(.)!=""]',$node)->length>0;$id=$node->getAttribute('id');
+   $id=$node->getAttribute('id');
    $labelledBy=trim($node->getAttribute('aria-labelledby'));$ariaReference=false;
-   if($labelledBy!=='')foreach(preg_split('/\s+/',$labelledBy) as $reference){$label=$doc->getElementById($reference);if($label&&trim($label->textContent)!==''){$ariaReference=true;break;}}
-   $missing=!$wrap&&!$ariaReference&&trim($node->getAttribute('aria-label'))===''&&!($id!==''&&isset($knownLabels[$id]));
+   if($labelledBy!=='')foreach(preg_split('/\s+/',$labelledBy) as $reference){$label=$doc->getElementById($reference);if($label&&preg_match('/\S/u',$label->textContent)){$ariaReference=true;break;}}
+   $missing=!$ariaReference&&!preg_match('/\S/u',$node->getAttribute('aria-label'))&&!isset($knownLabels[$node]);
    if($missing)$markup['unlabelled_control_count']++;
    $hint=trim($node->getAttribute('name').' '.$id.' '.$node->getAttribute('placeholder').' '.$node->getAttribute('aria-label'));
    $search=$type==='search'||preg_match($searchPattern,$hint);
@@ -299,7 +311,7 @@ final class HtmlSignals {
   foreach($xp->query('//a[@href]|//button') as $node){
    if(!$available($node))continue;
    $labelledBy=trim($node->getAttribute('aria-labelledby'));$ariaReference=false;
-   if($labelledBy!=='')foreach(preg_split('/\s+/',$labelledBy) as $reference){$label=$doc->getElementById($reference);if($label&&trim($label->textContent)!==''){$ariaReference=true;break;}}
+   if($labelledBy!=='')foreach(preg_split('/\s+/',$labelledBy) as $reference){$label=$doc->getElementById($reference);if($label&&preg_match('/\S/u',$label->textContent)){$ariaReference=true;break;}}
    $name=trim($node->textContent)!==''||trim($node->getAttribute('aria-label'))!==''||$ariaReference||trim($node->getAttribute('title'))!==''||$xp->query('.//img[normalize-space(@alt)!=""]',$node)->length>0;
    if(!$name)$markup['unnamed_interactive_count']++;
    if($node->nodeName==='a'&&$xp->evaluate('boolean(ancestor::nav|ancestor::*[@role="navigation"])',$node)){

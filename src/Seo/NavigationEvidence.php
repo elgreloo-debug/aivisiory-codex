@@ -5,7 +5,7 @@ use AIVisiory\Crawl\UrlReference as Url;
 
 /** Declared navigation in one HTML snapshot. No network or layout assumptions. */
 final class NavigationEvidence {
- private const ACTIVE='not(ancestor-or-self::*[@hidden or self::script or self::style or self::template or self::noscript])';
+ private const ACTIVE='not(ancestor-or-self::*[@hidden or @inert or @aria-hidden="true" or self::script or self::style or self::template or self::noscript])';
  public static function analyze(\DOMXPath $xp,string $url,string $base,callable $label,callable $add):void {
   $active=self::ACTIVE;
   $origin=Url::origin($url);
@@ -18,8 +18,10 @@ final class NavigationEvidence {
    }catch(\InvalidArgumentException){return null;}
   };
   $named=static fn($a)=>preg_match('/[^\s\p{Z}]/u',$a->getAttribute('aria-label').' '.$label($a))===1;
-  $trails=$xp->query("//nav/ol[$active and .//*[@aria-current='page' and $active]]");
-  $menus=$xp->query("//nav/ul[$active]");
+  $landmark="self::nav or @role='navigation'";
+  // Start at the outer list of each landmark. Submenus are traversed by the stack.
+  $trails=$xp->query("//ol[ancestor::*[$landmark or self::ol][1][$landmark] and $active and .//*[@aria-current='page' and $active]]");
+  $menus=$xp->query("//ul[ancestor::*[$landmark or self::ul][1][$landmark] and $active]");
   $pages=['prev'=>[],'next'=>[]];
   foreach($xp->query("//head/link[@rel and $active] | //body//a[@rel and $active]") as $node){
    $tokens=preg_split('/\s+/',strtolower($node->getAttribute('rel')));
@@ -33,7 +35,7 @@ final class NavigationEvidence {
 
   $errors=$levels=null;
   if($trails->length===1){
-   $items=$xp->query('./li[not(@hidden)]',$trails->item(0));
+   $items=$xp->query("./li[$active]",$trails->item(0));
    $levels=$items->length;
    $errors=(int)($levels<2);
    $seen=[];
@@ -57,17 +59,17 @@ final class NavigationEvidence {
    $stack=[[$menu,[]]];
    while($stack){
     [$list,$path]=array_pop($stack);
-    $children=$xp->query('./li[not(@hidden)]',$list);
+    $children=$xp->query("./li[$active]",$list);
     if(!$children->length)$issues++;
     $siblings=[];
     foreach($children as $item){
      $nodes++;
      $depth=max($depth,count($path)+1);
-     $links=$xp->query('./a[not(@hidden)]',$item);
+     $links=$xp->query("./a[$active]",$item);
      $to=$links->length===1?$destination($links->item(0)):null;
      if(!$to||!$named($links->item(0))||isset($siblings[$to])||in_array($to,$path,true))$issues++;
      if($to)$siblings[$to]=true;
-     foreach($xp->query('./ul[not(@hidden)]',$item) as $sub)$stack[]=[$sub,[...$path,$to]];
+     foreach($xp->query("./ul[$active]",$item) as $sub)$stack[]=[$sub,[...$path,$to]];
     }
    }
   }

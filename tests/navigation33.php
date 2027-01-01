@@ -56,3 +56,8 @@ foreach(['<link rel="next" href="/x">','<a rel="next" href="/x"></a>','<a rel="n
 $test('<a rel="prev" href="/a">A</a><a rel="next" href="/b">B</a>','E17','pager_directions',2);
 $test('<nav><ol><li><a href="/a" aria-label="Home"></a></li><li aria-current="page">Tea</li></ol></nav>','E03','trail_issues',0);
 echo "PASS $pages PDF pages and navigation counterexamples\n";
+$test('<div role="navigation"><div><ul><li><a href="/a">A</a><ul><li><a href="/b">B</a></li></ul></li></ul></div></div>','E04','menu_entries',2);
+$test('<nav><div><ul><li><a href="/b">B</a></li><li inert>Skip</li><li aria-hidden="true">Skip</li></ul></div></nav>','E04','menu_issues',0);
+$test('<div role="navigation"><section><ol><li><a href="/">Home</a></li><li aria-current="page">Page</li></ol></section></div>','E03','trail_issues',0);
+$test('<nav><ul><li><a href="/b">B</a></li></ul></nav><nav hidden><ul></ul></nav><div role="navigation" inert><ul></ul></div><nav aria-hidden="true"><ul></ul></nav><ul class="menu"><li>Unrelated</li></ul>','E04','menu_issues',0);
+echo "PASS wrapped navigation landmarks, nesting and inactive branches\n";

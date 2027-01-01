@@ -58,3 +58,23 @@ foreach(['<form><input type="email"><input type="password"></form>','<form role=
 $x=probeForms('<form id="a"></form><label for="b">Phone</label><input form="a" id="b" type="tel" name="phone" required><input type="search"><button disabled>Buy</button><a href="#">Start</a>');
 pdfCheck($x['H18']['status']==='OBSERVED'&&$x['I06']['status']==='OBSERVED'&&$x['I07']['status']==='NEEDS_REVIEW'&&$x['H02']['evidence']['inactive_ctas']===2,'association and disabled controls');
 echo "PASS exclusions, missing inputs and external form owner\n";
+$controls=[
+ ['<label><select name="sort"><option>Price</option></select></label>',1],
+ ['<label><textarea>Draft</textarea></label>',1],
+ ['<label for="other">Phone<input id="phone"></label>',1],
+ ['<label>&nbsp;<input></label>',1],
+ ['<label>First<input><input></label>',1],
+ ['<label for="dup">First</label><input id="dup"><input id="dup">',1],
+ ['<label><img alt="Search"><input type="search"></label>',0],
+ ['<label for="field"><span>Country</span></label><select id="field"><option>Kyiv</option></select>',0],
+ ['<label><span>Comment</span><textarea>Draft</textarea></label>',0],
+];
+foreach($controls as [$markup,$count]){
+ $facts=probeForms('<form>'.$markup.'</form>');
+ pdfCheck($facts['I06']['evidence']['unlabelled_form_controls']===$count,'label target '.$markup);
+}
+$standalone=probeForms('<input type="search" placeholder="Поиск">');
+pdfCheck($standalone['I07']['status']==='NEEDS_REVIEW'&&$standalone['I06']['status']==='NOT_MEASURED','standalone search is not a submission form');
+echo "PASS explicit, implicit, duplicate and standalone control labels\n";
+$landmarks=probeForms('<div role="navigation"><a href="/">Home</a></div><nav hidden></nav><nav inert></nav><nav aria-hidden="true"></nav>');
+pdfCheck($landmarks['E04']['evidence']['navigation_elements']===1,'active navigation landmark count');
