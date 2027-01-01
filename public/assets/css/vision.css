@@ -1223,3 +1223,7 @@ body main #service-intro .av-help-note p strong{display:block;margin-bottom:.2re
 .v-card>svg.av-history-plot{min-width:0;height:160px;cursor:pointer}
 .av-point-report{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.86rem}
 .av-point-report:focus-visible{white-space:normal;overflow-wrap:anywhere}
+
+#project-sources .av-import-summary{display:grid;gap:.2rem;padding:.5rem .7rem;margin:0 0 .75rem;border-radius:.55rem;background:#f5f4ff;color:#4833b6;overflow-wrap:anywhere}
+#project-sources .av-import-summary small{color:#545879}
+#project-sources .av-import-summary:is(:hover,:focus-visible) strong{text-decoration:underline}

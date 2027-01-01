@@ -97,6 +97,16 @@ def google_import(tab,ctx,project,page,locale,errors):
         assert check.goto(check.locator('#service-permalink').evaluate('(a)=>a.href')).status==200
         expect(check.locator('#service-content')).to_contain_text('2025-01-02')
         assert check.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        assert check.goto(f'{base}/aivisiory/dashboard?project_id={project}&lang={locale}').status==200
+        entry=check.locator(f'#project-sources [data-import="{source}"]')
+        expect(entry).to_be_visible(timeout=5000)
+        expect(entry).to_contain_text('2025-01-02')
+        expect(entry).to_contain_text('101' if source=='ga4' else '10 /')
+        expect(entry).to_contain_text({'en':'Imported data','ru':'Данные из файла','uk':'Дані з файлу'}[locale])
+        assert check.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        assert f"service_report_id={repeated['report_id']}" in entry.get_attribute('href')
+        entry.click()
+        expect(check.locator('#service-content')).to_contain_text('2025-01-02')
         check.close()
 
 root=pathlib.Path(__file__).resolve().parents[1]

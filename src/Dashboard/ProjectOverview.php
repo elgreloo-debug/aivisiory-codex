@@ -76,7 +76,40 @@ final class ProjectOverview
           WHERE p.tenant_id=? AND p.id=?");
         $q->execute([$tenant,$project]);
         $home=(int)$q->fetchColumn();
-        return compact('home','stats','rows','reports','page','pages','queue','recent','priority');
+        $imports=$reports?self::imports($db,$tenant,$user,$project):[];
+        return compact('imports','home','stats','rows','reports','page','pages','queue','recent','priority');
+    }
+
+    /** Each link represents one private import, never the sum of different uploads. */
+    private static function imports(\PDO $db,int $tenant,int $user,int $project):array
+    {
+        $q=$db->prepare("SELECT r.id,r.import_period_end AS end_day,
+            r.report_json->>'$.detail.period.start' AS start_day,
+            r.report_json->>'$.metrics.sessions' AS sessions,
+            r.report_json->>'$.metrics.clicks' AS clicks,
+            r.report_json->>'$.metrics.impressions' AS impressions
+            FROM service_runs r
+            JOIN projects p ON p.tenant_id=r.tenant_id AND p.id=r.project_id AND p.archived_at IS NULL
+            JOIN project_memberships pm ON pm.tenant_id=r.tenant_id AND pm.project_id=r.project_id
+              AND pm.user_id=r.user_id AND pm.revoked_at IS NULL
+            JOIN tenant_memberships tm ON tm.tenant_id=r.tenant_id AND tm.user_id=r.user_id AND tm.revoked_at IS NULL
+            WHERE r.tenant_id=? AND r.project_id=? AND r.user_id=? AND r.service_id=?
+              AND r.import_period_end<=UTC_DATE()
+            ORDER BY r.import_period_end DESC,r.id DESC LIMIT 1");
+        $imports=[];
+        foreach(['ga4'=>['sessions'],'gsc'=>['clicks','impressions']] as $key=>$fields){
+            $q->execute([$tenant,$project,$user,$key]);
+            $row=$q->fetch(\PDO::FETCH_ASSOC);
+            if(!$row)continue;
+            foreach(['start_day','end_day'] as $day){
+                if(!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D',(string)$row[$day],$parts)
+                    ||!checkdate((int)$parts[2],(int)$parts[3],(int)$parts[1]))continue 2;
+            }
+            if($row['start_day']>$row['end_day'])continue;
+            foreach($fields as $field)if(!ctype_digit((string)$row[$field]))continue 2;
+            $imports[$key]=$row;
+        }
+        return $imports;
     }
 
     private static function reportUrl(int $project,array $row,string $lang):string
@@ -195,16 +228,28 @@ final class ProjectOverview
             '<div class="av-counts"><a href="#recent-reports">'.$t('Проверки','Перевірки','Checks').' · '.(int)$project['analysis_count'].'</a>'.
             '<a href="#service-history">'.$t('Мои отчёты','Мої звіти','My reports').' · '.$data['reports'].'</a></div>';
         foreach(['ga4'=>'Google Analytics 4','gsc'=>'Search Console','merchant'=>'Merchant Center'] as $key=>$label){
+            $import=$data['imports'][$key]??null;
+            $summary='';
+            if($import){
+                $format=static fn($n)=>number_format((int)$n,0,'.',$lang==='en'?',':"\u{00A0}");
+                $values=$key==='ga4'
+                    ?$t('Сеансы','Сеанси','Sessions').' · '.$format($import['sessions'])
+                    :$t('Клики','Кліки','Clicks').' · '.$format($import['clicks']).' / '.
+                        $t('Показы','Покази','Impressions').' · '.$format($import['impressions']);
+                $period=$import['start_day']===$import['end_day']?$import['end_day']:$import['start_day'].' – '.$import['end_day'];
+                $summary='<a class="av-import-summary" data-import="'.$key.'" href="'.$work.'&amp;service_report_id='.(int)$import['id'].'">'.
+                    '<strong>'.$values.' →</strong><small>'.$t('Данные из файла','Дані з файлу','Imported data').' · '.$e($period).'</small></a>';
+            }
             $enabled=isset($scope['sources']);
             if(!$enabled&&$key!=='merchant'){
-                $out.='<a class="av-source" href="'.$work.'&amp;focus_service='.$key.'#service-workbench">'.$label.'<span>'.$t('Импорт','Імпорт','Import').' →</span></a>';
+                $out.='<a class="av-source" href="'.$work.'&amp;focus_service='.$key.'#service-workbench">'.$label.'<span>'.$t('Импорт','Імпорт','Import').' →</span></a>'.$summary;
                 continue;
             }
             $selected=$enabled&&in_array($key,$scope['sources'],true);
             $state=!$enabled?$t('Недоступно','Недоступно','Unavailable'):
                 ($selected?$t('Выбрано','Вибрано','Selected'):$t('Настроить','Налаштувати','Set up'));
             $tag=$enabled?'a':'div';
-            $out.='<'.$tag.' class="av-source"'.($selected?' data-selected="true"':'').($enabled?' href="'.$work.'&amp;google=1"':'').'>'.$label.'<span>'.$state.'</span></'.$tag.'>';
+            $out.='<'.$tag.' class="av-source"'.($selected?' data-selected="true"':'').($enabled?' href="'.$work.'&amp;google=1"':'').'>'.$label.'<span>'.$state.'</span></'.$tag.'>'.$summary;
         }
         return $out.'<a class="av-source" href="'.$work.'#pagespeed-connect">PageSpeed Insights<span>'.$t('Открыть','Відкрити','Open').' →</span></a></section></div>';
     }

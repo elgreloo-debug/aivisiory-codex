@@ -72,6 +72,23 @@ try {
                 throw new LogicException("Highlight links $lang");
         }
     }
+    require_once __DIR__.'/../../src/ServiceWorkbench/Store.php';
+    $import=static function(int $project,string $day,int $n)use($db,$t,$u){
+        $data=['_input_origin'=>'USER_IMPORTED','start'=>$day,'end'=>$day,'rows'=>[
+            ['date'=>$day,'query'=>'filter','url'=>'https://date-0.example/alpha','clicks'=>$n,'impressions'=>200,'position'=>2.5]
+        ]];
+        return AIVisiory\ServiceWorkbench\Store::saveWithinTransaction($db,$t,$u,$project,'gsc',$data,bin2hex(random_bytes(16)))['report_id'];
+    };
+    $import($active,'2025-12-30',17);
+    $wanted=$import($active,'2025-12-30',0);
+    $import($active,'2025-12-01',10);
+    $import($active,'2099-12-01',19);
+    $selected=ProjectOverview::load($db,$t,$u,$active,'all',1)['imports']['gsc']??[];
+    if((int)($selected['id']??0)!==$wanted||(string)$selected['clicks']!=='0')
+        throw new LogicException('Imported report period, same-period replacement or zero clicks');
+    if(ProjectOverview::load($db,$t,$u,$id,'all',1)['imports']||ProjectOverview::load($db,$t,$f->other,$active,'all',1)['imports'])
+        throw new LogicException('Private import escaped scope');
+    echo "PASS imported report period, ties, zero clicks, future dates and project/user scope\n";
     $passed=\AIVisiory\Dashboard\RecentReports::pageForProject($db,$t,$u,$active,1,20,'','passed');
     if($passed['total']!==2)throw new LogicException('Empty check must not count as passed');
     echo "PASS project-wide current highlights, tie order, rechecks, filters and unrated rows\n";
