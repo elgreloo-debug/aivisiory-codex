@@ -88,19 +88,33 @@ final class ExportReport
         $search=$reports['gsc']??null;
         $landing=$reports['landing']??null;
         $ga=$reports['ga4']??null;
-        $period=static fn($r)=>$e($r['start']).' — '.$e($r['end']);
+        $months=$t(
+            ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
+            ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'],
+            ['January','February','March','April','May','June','July','August','September','October','November','December']
+        );
+        $dateText=static function(string $iso) use ($months,$t):string {
+            if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D',$iso,$m) || !checkdate((int)$m[2],(int)$m[3],(int)$m[1])) return '—';
+            $year=$m[1];$month=$months[(int)$m[2]-1];$day=(int)$m[3];
+            return $t("$day $month $year г.","$day $month $year р.","$month $day, $year");
+        };
+        $date=static fn(string $iso)=>'<time datetime="'.$e($iso).'">'.$e($dateText($iso)).'</time>';
+        $period=static fn($r)=>$date($r['start']).($r['start']===$r['end']?'':' — '.$date($r['end']));
+        $samePeriod=static fn($a,$b)=>$a['start']===$b['start'] && $a['end']===$b['end'];
         $card=static function($name,$value) use ($e) {
             echo '<div><span>'.$e($name).'</span><strong>'.$e($value).'</strong></div>';
         };
         $clickLabel=$t('Клики','Кліки','Clicks');
         $impressionLabel=$t('Показы','Покази','Impressions');
         $positionLabel=$t('Позиция','Позиція','Position');
-        $table=static function($label,$rows) use ($e,$n,$clickLabel,$impressionLabel,$positionLabel) {
+        $table=static function($label,$rows,bool $daily=false) use ($e,$n,$clickLabel,$impressionLabel,$positionLabel,$dateText) {
             echo '<div class="scroll" tabindex="0"><table><thead><tr>';
             foreach ([$label,$impressionLabel,$clickLabel,'CTR',$positionLabel] as $head) echo '<th>'.$e($head).'</th>';
             echo '</tr></thead><tbody>';
             foreach ($rows as $key=>$r) {
-                echo '<tr><td>'.$e($r['query']??$key).'</td><td>'.$n($r['impressions']).'</td><td>'.$n($r['clicks']).'</td><td>'.
+                // Keep raw ISO values copyable in the daily data table.
+                $attributes=$daily?' title="'.$e($dateText($key)).'" aria-label="'.$e($dateText($key)).'"':'';
+                echo '<tr><td'.$attributes.'>'.$e($r['query']??$key).'</td><td>'.$n($r['impressions']).'</td><td>'.$n($r['clicks']).'</td><td>'.
                     ($r['impressions']?$n(100*$r['clicks']/$r['impressions'],2).'%':'—').'</td><td>'.
                     ($r['position']===null?'—':$n($r['position'],2)).'</td></tr>';
             }
@@ -169,9 +183,13 @@ $href=\AIVisiory\ServiceWorkbench\Text::link($project,$lang,$item['id']).'#servi
 <?php if ($links):
 $hostLabel=$t('Хосты','Хости','Hosts');
 $sourceLabel=$t('Страницы со ссылками','Сторінки з посиланнями','Linking pages');
+$crawlDates=array_filter($links['pages'],'is_string');
 ?>
 <section id="ge-links" data-unique="<?=count($links['pages'])?>" data-hosts="<?=count($links['hosts'])?>" data-overlap="<?=$links['overlap']?>" data-dated="<?=$links['dated']?>">
-<h2><?=$linkTitle?></h2><div class="cards">
+<h2><?=$linkTitle?></h2>
+<?php if ($crawlDates): ?>
+<p><?=$t('Даты последнего сканирования','Дати останнього сканування','Last crawl dates')?> · <?=$period(['start'=>min($crawlDates),'end'=>max($crawlDates)])?></p>
+<?php endif ?><div class="cards">
 <?php
 $card($sourceLabel,$n(count($links['pages'])));
 $card($hostLabel,$n(count($links['hosts'])));
@@ -183,12 +201,12 @@ $card($t('С датой обхода','З датою обходу','With crawl d
 <details <?=$key==='hosts'?'open':''?>><summary><?=$label?> · <?=$n(count($links[$key]))?></summary>
 <div class="scroll" tabindex="0"><table><thead><tr><th><?=$label?></th><th><?=$value?></th></tr></thead><tbody>
 <?php foreach ($links[$key] as $source=>$stat): ?>
-<tr><td><?=$e($source)?></td><td><?=$key==='hosts'?$n($stat):$e($stat??'—')?></td></tr>
+<tr><td><?=$e($source)?></td><td><?=$key==='hosts'?$n($stat):($stat===null?'—':$date($stat))?></td></tr>
 <?php endforeach ?>
 </tbody></table></div></details>
 <?php endforeach ?></section>
 <?php endif ?>
-<?php if ($search && $ga && $period($ga)!==$period($search)): ?>
+<?php if ($ga && ($search || $landing) && !$samePeriod($ga,$search?:$landing)): ?>
 <p role="alert"><?=$t('У источников разные периоды.','Джерела мають різні періоди.','The sources cover different periods.')?></p>
 <?php endif ?>
 <?php if ($search): ?>
@@ -215,7 +233,7 @@ $line=implode(' ',$points); ?>
 <polygon points="0,120 <?=$line?> 600,120" fill="url(#ge-fill)"/>
 <polyline points="<?=$line?>" fill="none" stroke="#6552df" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
 </svg>
-<div><span><?=$e($search['start'])?></span><span><?=$e($search['end'])?></span></div>
+<div><span><?=$date($search['start'])?></span><span><?=$date($search['end'])?></span></div>
 </figure>
 <?php endif ?>
 <?php if(isset($search['windows'])): ?>
@@ -232,7 +250,7 @@ krsort($days);
 $pages=$search['pages'];
 uasort($pages,static fn($a,$b)=>$b['impressions']<=>$a['impressions']);
 foreach ([$t('По дням','За днями','Daily totals')=>$days,$t('Страницы','Сторінки','Pages')=>$pages] as $label=>$rows): ?>
-<details><summary><?=$label?> · <?=count($rows)?></summary><?php $table($rows===$days?$t('Дата','Дата','Date'):'URL',$rows);?></details>
+<details><summary><?=$label?> · <?=count($rows)?></summary><?php $table($rows===$days?$t('Дата','Дата','Date'):'URL',$rows,$rows===$days);?></details>
 <?php endforeach ?>
 <?php foreach (['devices'=>$t('Устройства','Пристрої','Devices'),'countries'=>$t('Страны','Країни','Countries')] as $key=>$label):
 if (empty($search[$key])) continue;
@@ -256,29 +274,64 @@ usort($items,static fn($a,$b)=>$b['impressions']<=>$a['impressions']);?>
 <p><?=$t('Сравните те же дни недели. Причина снижения по одному отчёту неизвестна.','Порівняйте ті самі дні тижня. Причина зниження за одним звітом невідома.','Compare the same weekdays. One report cannot establish a cause.')?></p>
 <?php $alerts=$search['alerts'];usort($alerts,static fn($a,$b)=>$a['change_percent']<=>$b['change_percent']);
 foreach ($alerts as $row): ?>
-<div class="item"><span><?=$e($row['previous_date'])?> → <?=$e($row['date'])?></span><span><?=$n($row['previous'])?> → <?=$n($row['current'])?></span><b><?=$n($row['change_percent'],2)?>%</b></div>
+<div class="item"><span><?=$date($row['previous_date'])?> → <?=$date($row['date'])?></span><span><?=$n($row['previous'])?> → <?=$n($row['current'])?></span><b><?=$n($row['change_percent'],2)?>%</b></div>
 <?php endforeach ?></section>
 <?php endif ?>
 <?php if ($landing): ?>
 <section id="conversion_opportunities"><h2>GA4 · <?=$t('Целевые страницы','Цільові сторінки','Landing pages')?></h2>
-<p><?=$period($landing)?></p><div class="cards">
+<p><?=$period($landing)?> · <?=$t('Весь файл','Увесь файл','Entire file')?></p><div class="cards">
 <?php
-$card($t('Сеансы','Сеанси','Sessions'),$n($landing['sessions']));
-$card($t('Ключевые события','Ключові події','Key events'),$n($landing['events']));
+$sessionsLabel=$t('Сеансы','Сеанси','Sessions');
+$eventsLabel=$t('Ключевые события','Ключові події','Key events');
+$convertedLabel=$t('Сеансы с ключевым событием','Сеанси з ключовою подією','Sessions with a key event');
+$card($sessionsLabel,$n($landing['sessions']));
+$card($eventsLabel,$n($landing['events']));
 $card($t('Сеансы без адреса','Сеанси без адреси','Unassigned sessions'),$n($landing['unknown']));
-$card($t('Сеансы с событием','Сеанси з подією','Sessions with a key event'),$landing['converted']===null?'—':$n($landing['converted']));
+$card($convertedLabel,$landing['converted']===null?'—':$n($landing['converted']));
 ?></div>
-<?php if ($landing['converted']===null): ?>
-<p role="alert"><?=$t('Доля сеансов в файле не позволяет надёжно определить число сеансов с ключевым событием. Проверьте исходные строки GA4.','Частка сеансів у файлі не дає змоги надійно визначити кількість сеансів із ключовою подією. Перевірте вихідні рядки GA4.','The reported rates cannot reliably establish how many sessions had a key event. Check the GA4 rows.')?></p>
+<?php if ($landing['converted']===null):
+    $issues=$landing['inconsistent']??null; ?>
+<p role="alert"><?=$t('Нельзя надёжно определить число сеансов с ключевым событием для всего файла.','Неможливо надійно визначити кількість сеансів із ключовою подією для всього файлу.','The number of sessions with a key event is unavailable for the full file.')?>
+<?php if ($issues): ?>
+<?php if ($issues['excess']): ?> <?=$t('В отдельных строках расчётное число сеансов с ключевым событием превышает число самих событий.','В окремих рядках розрахована кількість сеансів із ключовою подією перевищує кількість самих подій.','Some rates imply more sessions with a key event than key events.')?><?php endif ?>
+<?php if ($issues['fractional']): ?> <?=$t('Некоторые доли не дают целого числа сеансов.','Деякі частки не дають цілого числа сеансів.','Some rates do not yield a whole number of sessions.')?><?php endif ?>
+<?php if ($issues['no_sessions']): ?> <?=$t('В отдельных строках указаны события или ненулевая доля при отсутствии сеансов.','В окремих рядках є події або ненульова частка за відсутності сеансів.','Some rows report events or a positive rate with no sessions.')?><?php endif ?>
+<br><?=$t('Расхождения в строках с адресом','Розбіжності в рядках з адресою','Inconsistent rows with a page path')?> · <?=$n($issues['assigned'])?>.
+<?=$t('Без адреса','Без адреси','Without a path')?> (not set) · <?=$n($issues['unassigned'])?>.
+<br><?=$t('Проверьте строки данных, считая от первой строки после заголовка','Перевірте рядки даних, рахуючи з першого рядка після заголовка','Check these data rows, counting from the first row after the header')?> · <?=implode(', ',array_map('intval',$issues['examples']))?><?=$issues['assigned']+$issues['unassigned']>count($issues['examples'])?'…':''?>
+<?php endif ?></p>
 <?php endif ?>
-<?php if ($search && $period($landing)!==$period($search)): ?>
+<?php if ($search && !$samePeriod($landing,$search)): ?>
 <p role="alert"><?=$t('Для сохранения выберите одинаковые даты в GA4 и Search Console.','Для збереження виберіть однакові дати в GA4 і Search Console.','Select matching dates in GA4 and Search Console to save.')?></p>
 <?php endif ?>
+<?php if (isset($landing['assigned'])):
+    $assigned=$landing['assigned'];
+    $rateLabel=$t('Доля таких сеансов','Частка таких сеансів','Session key event rate');
+    $rate=$assigned['rate'];
+    $rateText=match(true){
+        $rate===null=>'—',
+        $rate>0 && $rate<0.0001=>'<'.$n(0.01,2).'%',
+        $rate>0.9999 && $rate<1=>'>'.$n(99.99,2).'%',
+        default=>$n(100*$rate,2).'%',
+    };
+    $metrics=[$sessionsLabel=>$n($assigned['sessions']),$eventsLabel=>$n($assigned['events']),
+        $convertedLabel=>$n($assigned['converted']),$rateLabel=>$rateText]; ?>
+<h3 id="ga4-assigned-title"><?=$t('Страницы с известным адресом','Сторінки з відомою адресою','Identified landing pages')?> · <?=$n($assigned['rows'])?></h3>
+<p><?=$t('Здесь учтены только строки с адресом и согласованными показателями. Доля рассчитана по сеансам этих страниц.','Тут враховано лише рядки з адресою та узгодженими показниками. Частку обчислено за сеансами цих сторінок.','Only rows with a page path and consistent metrics are included. The rate uses sessions from these pages only.')?></p>
+<dl id="ga4-assigned" class="cards" aria-labelledby="ga4-assigned-title">
+<?php foreach ($metrics as $label=>$value): ?>
+<div><dt><span class="d-block"><?=$e($label)?></span></dt><dd class="m-0 text-lg"><b><?=$e($value)?></b></dd></div>
+<?php endforeach ?></dl>
+<?php elseif (array_key_exists('assigned',$landing)): ?>
+<p><?=$t('Нет строк с адресом и согласованными показателями.','Немає рядків з адресою та узгодженими показниками.','No rows contain both a page path and consistent metrics.')?></p>
+<?php endif ?>
+<?php if (!array_key_exists('assigned',$landing) || isset($landing['assigned'])): ?>
 <h3><?=$t('От 100 сеансов без ключевых событий','Від 100 сеансів без ключових подій','At least 100 sessions with no key events')?> · <?=count($landing['zero'])?></h3>
 <p><?=$t('Проверьте настройку событий и назначение страницы. Сеансы включают все каналы.','Перевірте налаштування подій і призначення сторінки. Сеанси охоплюють усі канали.','Check event settings and the purpose of each page. Sessions cover all channels.')?></p>
 <?php foreach ($landing['zero'] as $path=>$visits): ?>
 <div class="item"><span><?=$e($path)?></span><b><?=$n($visits)?></b></div>
-<?php endforeach ?></section>
+<?php endforeach ?>
+<?php endif ?></section>
 <?php endif ?>
 <?php if ($ga): ?>
 <section id="ge-titles"><h2>Google Analytics 4</h2><p><?=$period($ga)?></p><div class="cards">

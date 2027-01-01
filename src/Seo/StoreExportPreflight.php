@@ -12,7 +12,7 @@ final class StoreExportPreflight {
   if(!$ok)throw new InvalidArgumentException($reason);
  }
  private static function instant(mixed $s):int {
-  self::guard(is_string($s),'date');
+  self::guard(is_string($s)&&preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/D',$s)===1,'date');
   $date=DateTimeImmutable::createFromFormat('!Y-m-d\TH:i:s\Z',$s,new DateTimeZone('UTC'));
   self::guard($date&&$date->format('Y-m-d\TH:i:s\Z')===$s,'date');
   return $date->getTimestamp();

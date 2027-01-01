@@ -34,7 +34,7 @@ def _search_export(host):
     return output.getvalue()
 
 
-def _keyword_files(check, ctx, root, endpoint, first, other, switch):
+def _keyword_files(check, ctx, root, endpoint, first, other, switch, exchange):
     field = root.locator('#pk-terms')
     upload = root.locator('#pk-file')
     preview = root.locator('#pk-preview')
@@ -124,6 +124,25 @@ def _keyword_files(check, ctx, root, endpoint, first, other, switch):
     expect(append).to_be_enabled()
     root.locator('#pk-find').fill('cooler')
     field.fill(draft+'\nEdited while selecting')
+    expect(boxes).to_have_count(1)
+    expect(boxes.first).to_be_checked()
+
+    # A page check can finish while the user is still typing and choosing queries.
+    # Edit within the event task so even an immediate fetch cannot hide a lost edit.
+    def recheck_while_typing():
+        state = field.evaluate("""field => {
+          field.focus();
+          document.dispatchEvent(new Event('aiv:page-check-saved'));
+          field.setRangeText(' more', field.value.length, field.value.length, 'end');
+          field.dispatchEvent(new Event('input', {bubbles:true}));
+          return [field === document.activeElement, field.disabled, field.form.getAttribute('aria-busy')];
+        }""")
+        assert state == [True, False, 'true'], state
+
+    exchange('GET', first, recheck_while_typing)
+    expect(field).to_have_value(draft+'\nEdited while selecting more')
+    expect(preview).to_be_visible()
+    expect(root.locator('#pk-find')).to_have_value('cooler')
     expect(boxes).to_have_count(1)
     expect(boxes.first).to_be_checked()
     field.fill(draft)
@@ -263,7 +282,7 @@ def page_keywords(tab, ctx, project, page, locale, errors):
         assert exchange('POST', other, save.click).json()['keywords'] == []
         assert switch(first)['keywords'] == []
         expect(field).to_have_value('')
-        _keyword_files(check, ctx, root, initial.url, first, other, switch)
+        _keyword_files(check, ctx, root, initial.url, first, other, switch, exchange)
         assert not errors, errors
     finally:
         check.close()

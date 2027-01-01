@@ -16,8 +16,8 @@ if ($batch) {
 $extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 $reportPages=preg_match('/^report-pages-(chromium|firefox|webkit|iphone)$/D',$profile,$reportParts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !$reportPages && !in_array($profile, ['client-launch','page-switch','source-journey','google-import','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php client-launch|page-switch|source-journey|google-import|client-dashboard|client-restore|client-journey|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !$reportPages && !in_array($profile, ['client-launch','page-switch','source-journey','google-import','google-reports','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php client-launch|page-switch|source-journey|google-import|google-reports|client-dashboard|client-restore|client-journey|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -161,7 +161,7 @@ try {
         if (preg_match('/(?:Warning|Notice|Fatal error|Deprecated):/',file_get_contents($log)))
             throw new RuntimeException("PHP diagnostics in $log");
         echo "P0 offline checks: ".count($names)." suites; static/mock evidence only where applicable\n";
-    } elseif (in_array($profile,['client-launch','page-switch','source-journey','google-import','client-dashboard'],true)) {
+    } elseif (in_array($profile,['client-launch','page-switch','source-journey','google-import','google-reports','client-dashboard'],true)) {
         putenv('LOCAL_MYSQL_TRANSPORT=loopback');
         disposableMysql($dir,$server);
         foreach (['DSN'=>'DSN','USER'=>'DB_USER','PASSWORD'=>'DB_PASSWORD'] as $alias=>$key)
@@ -175,7 +175,21 @@ try {
         if (strpbrk($dir, "\r\n\"$;:")!==false)throw new RuntimeException('Unsafe session directory');
         file_put_contents("$dir/ini/sessions.ini","session.save_path=\"$dir/sessions\"\n");
         putenv('PHP_INI_SCAN_DIR='.(getenv('PHP_INI_SCAN_DIR') ?: '').":$dir/ini");
-        if (in_array($profile,['google-import','page-switch','source-journey'],true)) {
+        if ($profile==='google-reports') {
+            launchLocal([PHP_BINARY,'tests/google_edit_window.php'],$log);
+            // No provider credentials. Every non-local route is intercepted in the browser fixture.
+            putenv('AIVISIORY_GOOGLE_REPORTS_CLIENT_ID=123-ci.apps.googleusercontent.com');
+            $socket=stream_socket_server('tcp://127.0.0.1:0');
+            if (!$socket) throw new RuntimeException('Cannot allocate report port');
+            $port=(int)explode(':',stream_socket_get_name($socket,false))[1];
+            fclose($socket);
+            putenv("REPORT_TEST_PORT=$port");
+            putenv("REPORT_TEST_SESSIONS=$dir/sessions");
+            localResearchWeb($dir,$port,$web,true);
+            launchLocal(['node','tests/browser_google_project_reports.cjs'],$log);
+            if (preg_match('/(?:Warning|Notice|Fatal error|Deprecated|Parse error):/i',file_get_contents("$dir/http.log")))
+                throw new RuntimeException('PHP diagnostics during Google reports verification');
+        } elseif (in_array($profile,['google-import','page-switch','source-journey'],true)) {
             if ($profile==='page-switch') {
                 runLocalTests(['tests/keyword_text_file.php','tests/keyword_workbook.php','tests/keyword_import.php',
                     'tests/page_keywords.php','tests/integration/page_keywords.php'],$log);

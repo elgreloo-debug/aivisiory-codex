@@ -9,7 +9,7 @@ require_once __DIR__.'/StoreJourney.php';
 require_once __DIR__.'/StoreReferences.php';
 require_once __DIR__.'/SchemaValues.php';
 final class SchemaReview {
- public const VERSION='schema-review-20261230-offers';
+ public const VERSION='schema-review-20270101-offers';
  public const EXTRA=[
   'Service'=>['name','provider'],'WebPage'=>['name','url'],'CollectionPage'=>['name','url'],
   'ItemList'=>['itemListElement'],'ProductGroup'=>['name','hasVariant','variesBy'],
@@ -145,6 +145,17 @@ final class SchemaReview {
  private static function available(mixed $s):bool {
   return is_string($s)&&preg_match('~^(?:https?://schema\.org/)?(?:InStock|OutOfStock|PreOrder|BackOrder|Discontinued|InStoreOnly|LimitedAvailability|OnlineOnly|PreSale|SoldOut|Reserved|MadeToOrder)$~D',$s);
  }
+ private static function individualOffer(mixed $node):bool {
+  if(!is_array($node)||!isset($node['@type']))return false;
+  $offer=false;
+  foreach(self::listOf($node['@type']) as $type){
+   if(!is_string($type))return false;
+   $name=preg_replace('~^https?://schema\.org/~','',$type);
+   if($name==='AggregateOffer')return false;
+   if($name==='Offer')$offer=true;
+  }
+  return $offer;
+ }
  // Match the rendered destination, including query and fragment. Never fetch it.
  private static function destination(string $raw,?string $base=null):?string {
   $ref=trim($raw);
@@ -238,7 +249,7 @@ final class SchemaReview {
    $rows=$skus[$r[$prefix.'_sku']??'']??[];
    $list=self::listOf($rows[0]['offers']??null);
    $o=$list[0]??null;
-   $known=isset($r[$prefix.'_sku'])&&count($rows)===1&&count($list)===1&&is_array($o);
+   $known=isset($r[$prefix.'_sku'])&&count($rows)===1&&count($list)===1&&self::individualOffer($o);
    $details=[];
    if($known){
     $details['offer_sku_conflicts']=(int)(array_key_exists('sku',$o)&&$o['sku']!==$r[$prefix.'_sku']);

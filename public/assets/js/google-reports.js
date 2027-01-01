@@ -11,6 +11,20 @@
  const homepage = () => 'https://'+cfg.host+'/';
  const page = el('target');
  const metricFormat = new Intl.NumberFormat(cfg.lang,{maximumFractionDigits:2});
+ // The source defines a civil day. Never parse an ISO day as local midnight on a customer's device.
+ const dateLabel=new Intl.DateTimeFormat(cfg.lang,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+ const displayDay=iso=>dateLabel.format(new Date(iso+'T00:00:00Z'));
+ const dateSpan=span=>displayDay(span.startDate)+' — '+displayDay(span.endDate);
+ const sourceDay=(at,zone)=>new Intl.DateTimeFormat('sv-SE',{timeZone:zone}).format(at);
+ const shiftDay=(iso,offset)=>new Date(Date.parse(iso+'T00:00:00Z')+offset*86400000).toISOString().slice(0,10);
+ const pacific='America/Los_Angeles';
+ function analyticsSpan(at,zone,days,previous=false){
+  if(!zone)return null;
+  const day=sourceDay(at,zone);
+  if(day!==sourceDay(new Date(),zone))return null;
+  const offset=previous?days:0;
+  return {startDate:days?shiftDay(day,-offset-days):'2015-08-14',endDate:shiftDay(day,-offset-1)};
+ }
  const sources = [];
  let endpoint = '/aivisiory/analysis-workspace?'+new URLSearchParams({google:1,lang:cfg.lang})+(cfg.project?'&project_id='+cfg.project:'');
  let targetId = String(cfg.page), url = cfg.url, current = 1, listVersion = 0;
@@ -64,11 +78,13 @@
    'Некоректна відповідь Google. Завантажте список ресурсів знову.');
   return err.status || err.message===mismatch ? err.message : tr('Request failed. Check your connection.','Ошибка запроса. Проверьте соединение.','Помилка запиту. Перевірте з’єднання.');
  }
- async function check(id,impact=false) {
+ async function check(id,impact=false,edit='') {
   const guards=sources.map(source=>source.guard());
   let data;
   try {
-   data=await request(endpoint+(impact?'&impact=1':'')+'&check=1&url_id='+encodeURIComponent(id==='live'?'0':id),{headers:{'X-Report-Session':cfg.csrf}});
+   const headers={'X-Report-Session':cfg.csrf};
+   if(impact&&edit)headers['X-Report-Edit-Date']=edit;
+   data=await request(endpoint+(impact?'&impact=1':'')+'&check=1&url_id='+encodeURIComponent(id==='live'?'0':id),{headers});
   } catch(err) {
    // Loss of cabinet access invalidates both reports, even with valid Google tokens.
    if(err.status===401||err.status===403) {
@@ -564,7 +580,7 @@
    }];
   }
   if(!covers(key,selected)) throw Error(mismatch);
-  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date());
+  const today=sourceDay(new Date(),pacific);
   const day=n=>new Date(Date.parse(today+'T00:00:00Z')-86400000*n).toISOString().slice(0,10);
   const oldest=new Date(today+'T00:00:00Z');
   // Clamp to the last day of the target month instead of overflowing into March.
@@ -719,7 +735,7 @@
    add(alert,'span',ga?tr('Start with the largest loss. Check traffic sources and tracking.','Начните с самой большой потери. Проверьте каналы трафика и работу счётчика.','Почніть із найбільшої втрати. Перевірте канали трафіку й роботу лічильника.'):
     tr('Start with the largest loss. Compare impressions, position and CTR.','Начните с самой большой потери. Сравните показы, позицию и CTR.','Почніть із найбільшої втрати. Порівняйте покази, позицію та CTR.'));
   }
-  if(filter.value||state.loading) return;
+  if(filter.value||state.loading||!stats.period_end) return;
   const area=add(trendResult,'details','','traffic-history');
   add(area,'summary',tr('Save and view history','Сохранить и открыть историю','Зберегти й переглянути історію'));
   const group=segment.value;
@@ -746,7 +762,7 @@
      data.history.length?tr('Saved on · period ending','Сохранено · конец периода','Збережено · кінець періоду'):tr('No entries yet','Записей пока нет','Записів поки немає');
     for(const item of data.history){
      const row=add(results,'li');
-     add(row,'span',item.saved_day+' · '+item.period_end);
+     add(row,'span',displayDay(item.saved_day)+' · '+displayDay(item.period_end));
      add(row,'strong',metricFormat.format(item.previous_value)+' → '+metricFormat.format(item.current_value));
      add(row,'span',item.matched_pages+' / '+item.total_pages+' URL'+(Number(item.limited)?tr(' · partial',' · неполные',' · неповні'):''));
     }
@@ -1119,12 +1135,11 @@
      renderTrends();
      return;
     }
-    const dates=new Intl.DateTimeFormat(cfg.lang,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
-    const interval=b=>dates.formatRange(new Date(b.startDate),new Date(b.endDate));
-    const range=ga?tr('Previous vs latest','Предыдущие и последние','Попередні та останні')+' '+duration(true,days)+
-      tr(' through yesterday',' по вчера',' до вчора включно'):
-     interval(body)+' → '+interval(baseBody)+' PT';
-    const end=ga?new Date(Date.parse(localDay(started,zone))-86400000).toISOString().slice(0,10):baseBody.endDate;
+    const past=ga?analyticsSpan(started,zone,days,true):body;
+    const recent=ga?analyticsSpan(started,zone,days):baseBody;
+    const range=recent&&past?dateSpan(past)+' → '+dateSpan(recent)+' · '+(ga?zone:pacific):
+     tr('GA4 did not return a time zone.','GA4 не передал часовой пояс.','GA4 не надав часовий пояс.');
+    const end=recent?.endDate;
     state.previous={rows:accepted,signals,more,range,end};
    }catch(err){
     if(!current()) return;
@@ -1401,77 +1416,158 @@
     throw e;
    }
   }
-  function impact(output,version) {
+  function impact(output,version,propertyZone) {
    const page=targetId, address=url, resource=key;
    if(!address||!Number(page))return;
    const current=()=>version===sequence&&page===targetId&&url===address&&resource===key&&!!token&&output.isConnected;
    const box=add(output,'section','','fix-comparison');
-   const run=button(box,tr('Compare after a fix','Сравнить после исправления','Порівняти після виправлення'),async()=>{
+   const original=new URLSearchParams(location.search);
+   const pinned=original.get('url_id')===String(page)&&original.has('fix_check');
+   const today=()=>new Date().toISOString().slice(0,10);
+   const options=add(box,'div','','fix-controls');
+   const label=add(options,'label',tr('Compare periods','Сравнить периоды','Порівняти періоди'));
+   const mode=add(label,'select');
+   add(mode,'option',tr('Verified fix','Подтверждённое исправление','Підтверджене виправлення')).value='verified';
+   add(mode,'option',tr('My edit date','Моя дата правки','Моя дата зміни')).value='manual';
+   label.hidden=pinned;
+   const editor=add(options,'label',tr('Edit date (UTC)','Дата правки (UTC)','Дата зміни (UTC)'));
+   editor.hidden=true;
+   const date=add(editor,'input');
+   date.type='date';
+   date.required=true;
+   date.min='2015-08-22';
+   date.max=today();
+   const hint=add(box,'small','','fix-hint');
+   hint.id=name+'-fix-help';
+   mode.setAttribute('aria-describedby',hint.id);
+   date.setAttribute('aria-describedby',hint.id);
+   const manual=()=>!pinned&&mode.value==='manual';
+   const run=button(box,'',async()=>{
     if(!current()||run.disabled)return;
-    run.disabled=true;
-    result.replaceChildren();
+    date.max=today();
+    const edit=manual()?date.value:'';
+    if(manual()&&(!date.validity.valid||!/^\d{4}-\d{2}-\d{2}$/.test(edit))){
+     result.textContent=tr('Choose a valid date up to today.','Укажите корректную дату не позднее сегодняшней.','Укажіть коректну дату не пізніше сьогоднішньої.');
+     date.focus();
+     return;
+    }
+    mode.disabled=date.disabled=run.disabled=true;
+    result.setAttribute('aria-busy','true');
     result.textContent=loading;
     try{
-     const comparison=await check(page,true);
+     const comparison=await check(page,true,edit);
      if(!current())return;
-     const original=new URLSearchParams(location.search);
-     if(original.get('url_id')===String(page)&&original.has('fix_check')&&original.get('fix_check')!==String(comparison?.check)){
+     if(pinned&&original.get('fix_check')!==String(comparison?.check)){
       result.textContent=tr('The check changed. Reopen the plan.','Проверка изменилась. Откройте план заново.','Перевірка змінилася. Відкрийте план знову.');
       return;
      }
+     if(edit&&(comparison?.change_date!==edit||comparison.check!==undefined))throw Error(mismatch);
      if(!comparison){
       result.textContent=tr('The last two live checks must confirm a fix.','Нужно подтверждённое исправление в двух последних проверках страницы.','Потрібне підтверджене виправлення у двох останніх перевірках сторінки.');
       return;
      }
-     if(comparison.available>new Date().toISOString().slice(0,10)){
-      result.textContent=tr('Wait for complete data until ','Данные можно сравнить с ','Порівняння доступне з ')+comparison.available;
+     const zone=ga?propertyZone:pacific;
+     // Without the GA time zone use the latest day guaranteed closed everywhere.
+     const end=shiftDay(sourceDay(new Date(),zone||'Etc/GMT+12'),-1);
+     const caption=edit?tr('Your edit date','Ваша дата правки','Ваша дата зміни')+' · '+displayDay(edit)+' (UTC)':'';
+     if(!ga&&comparison.periods[0].startDate<query(false,resource,0,address)[1].startDate){
+      result.textContent=tr('The first period is outside the 16 months available in Search Console.','Первый период выходит за 16 месяцев истории Search Console.','Перший період виходить за 16 місяців історії Search Console.');
       return;
      }
-     const values=[];
+     const values=[],ranges=[],warnings=new Set();
      let scope;
-     for(const dates of comparison.periods){
+     for(const period of comparison.periods){
+      if(period.startDate>end){
+       ranges.push(null);
+       values.push(null);
+       continue;
+      }
+      const dates={startDate:period.startDate,endDate:period.endDate>end?end:period.endDate};
+      ranges.push(dates);
       const [path,body]=query(ga,resource,7,address);
       if(ga)body.dateRanges=[dates];
       else Object.assign(body,dates,{dataState:'final'});
       const data=await api(path,body);
       if(!current())return;
-      const latest=await check(page,true);
+      const latest=await check(page,true,edit);
       if(!current())return;
-      if(latest?.check!==comparison.check)throw Error(mismatch);
+      if(!latest||latest.check!==comparison.check||latest.change_date!==comparison.change_date||
+         JSON.stringify(latest.periods)!==JSON.stringify(comparison.periods))throw Error(mismatch);
       const {rows,signals}=readReport(data,ga);
       reportShape(data,ga,body);
       if(ga){
        const currentScope=JSON.stringify([data.metadata?.timeZone,data.metadata?.currencyCode]);
-       if(scope!==undefined&&currentScope!==scope) throw Error();
+       if((zone&&zone!==data.metadata?.timeZone)||(scope!==undefined&&currentScope!==scope))throw Error(mismatch);
        scope=currentScope;
       }
       const metrics=rows.length===1?pageMetrics(ga,rows[0]):null;
+      for(const signal of signals)warnings.add(signal);
       if(!metrics||signals.length||(ga&&(data.rowCount>1||metrics.length!==10))||
-         (!ga&&(!metrics[1]||metrics[3]<1))){
-       result.textContent=tr('Incomplete data. No change calculated.','Недостаточно сопоставимых данных. Изменение не рассчитано.','Недостатньо зіставних даних. Зміну не обчислено.');
-       return;
-      }
-      values.push(metrics.map(Number));
+         (!ga&&(!metrics[1]||metrics[3]<1)))values.push(null);
+      else values.push(metrics.map(Number));
      }
+     const complete=ranges.every((period,i)=>period?.endDate===comparison.periods[i].endDate);
+     const comparable=complete&&values.every(Boolean);
      const labels=ga?gaLabels:gscLabels;
      result.replaceChildren();
-     add(result,'b',comparison.periods.map(d=>d.startDate+' — '+d.endDate).join(' → '));
+     if(caption)add(result,'small',caption);
+     const timeline=add(result,comparable?'b':'div','','fix-ranges');
+     const stage=[tr('Before','До','До'),tr('After','После','Після')];
+     ranges.forEach((range,i)=>{
+      const line=add(timeline,'span');
+      add(line,'span',stage[i]);
+      add(line,'span',dateSpan(range||comparison.periods[i])+(!range?tr(' · planned',' · план',' · план'):''));
+     });
+     if(zone)add(result,'small',tr('Time zone','Часовой пояс','Часовий пояс')+' · '+zone);
+     if(!complete){
+      add(result,'small',tr('The second week is still in progress. Refresh anytime. We compare two full weeks.',
+       'Второй период ещё не завершён. Обновлять можно в любой момент. Для сравнения нужны две полные недели.',
+       'Другий період ще не завершився. Оновлюйте будь-коли. Для порівняння потрібні два повні тижні.'));
+      if(ranges[1])add(result,'small',tr('Scheduled through ','Плановый конец периода — ','Запланований кінець періоду — ')+displayDay(comparison.periods[1].endDate));
+     }
+     if(values.some((value,i)=>!value&&ranges[i]))add(result,'small',tr('Incomplete data. No change calculated.','Недостаточно сопоставимых данных. Изменение не рассчитано.','Недостатньо зіставних даних. Зміну не обчислено.'));
+     showQuality(result,[...warnings]);
      const format=new Intl.NumberFormat(cfg.lang,{maximumFractionDigits:4});
-     for(const i of (ga?[0,1,4,8]:[0,1,2,3])){
+     if(values.some(Boolean))for(const i of (ga?[0,1,4,8]:[0,1,2,3])){
+      const row=add(result,'p',labels[i]+' · ');
+      if(!comparable){
+       row.append(values.map((v,k)=>stage[k]+' '+(v?format.format(v[i]):'—')).join(' · '));
+       continue;
+      }
       const a=values[0][i],b=values[1][i];
       const delta=Number((b-a).toFixed(4));
       const unit=!ga&&i===2?tr(' pp',' п. п.',' в. п.'):'';
-      add(result,'p',labels[i]+' · '+format.format(a)+' → '+format.format(b)+' ('+(delta>0?'+':'')+format.format(delta)+unit+')');
+      row.append(format.format(a)+' → '+format.format(b)+' ('+(delta>0?'+':'')+format.format(delta)+unit+')');
      }
+     run.textContent=tr('Refresh data','Обновить данные','Оновити дані');
      if(!ga)add(result,'small',tr('A lower position number is better. ','Чем меньше номер позиции, тем лучше. ','Менший номер позиції означає кращий результат. '));
      add(result,'small',tr('Two weeks of seven days each, in source time. One buffer day on each side. Changes do not prove causation.',
       'Две недели по календарю источника. По одному дню запаса с каждой стороны. Изменение не доказывает эффект правки.',
       'Два тижні за календарем джерела. По одному дню запасу з кожного боку. Зміна не доводить ефект правки.'));
     } catch(e){if(current())result.textContent=failure(e);}
-    finally{if(current())run.disabled=false;}
+    finally{
+     if(current()){
+      result.removeAttribute('aria-busy');
+      mode.disabled=date.disabled=run.disabled=false;
+     }
+    }
    });
    const result=add(box,'div');
    result.setAttribute('role','status');
+   const refresh=()=>{
+    result.replaceChildren();
+    editor.hidden=!manual();
+    hint.textContent=manual()?tr(
+     'For a translation or content update. We compare seven days before and after. The date is not saved or treated as a verified fix.',
+     'Для перевода или обновления текста. Сравним по семь дней до и после. Дата не сохраняется и не подтверждает исправление.',
+     'Для перекладу або оновлення тексту. Порівняємо по сім днів до та після. Дата не зберігається й не підтверджує виправлення.')
+     :tr('Uses the last two checks of this URL.','По двум последним проверкам этого адреса.','За двома останніми перевірками цієї адреси.');
+    run.textContent=manual()?tr('Compare by date','Сравнить по дате','Порівняти за датою'):
+     tr('Compare after a fix','Сравнить после исправления','Порівняти після виправлення');
+   };
+   mode.onchange=refresh;
+   date.oninput=refresh;
+   refresh();
   }
   async function api(path,body) {
    const active=generation;
@@ -1617,7 +1713,7 @@
      if(!current())return;
      const {signals,values}=periodValues(ga,data,body);
      const zone=ga?data.metadata?.timeZone:'PT';
-     note.textContent=start+' — '+end+(zone?' · '+zone:'');
+     note.textContent=dateSpan({startDate:start,endDate:end})+(zone?' · '+zone:'');
      showQuality(result,signals);
      if(!values){add(result,'p',tr('No data.','Нет данных.','Немає даних.'));return;}
      const labels=ga?[0,3,8,9].map(i=>gaLabels[i]):gscLabels;
@@ -1663,7 +1759,7 @@
        await check(targetId);
        if(!current()) return;
        const values=generativeMetrics(data);
-       aiStatus.textContent=aiBody.startDate+' — '+aiBody.endDate+' PT · '+(values?tr('Report received','Отчёт получен','Звіт отримано'):tr('No AI data returned','Нет данных ИИ','Немає даних ШІ'));
+       aiStatus.textContent=dateSpan(aiBody)+' · '+pacific+' · '+(values?tr('Report received','Отчёт получен','Звіт отримано'):tr('No AI data returned','Нет данных ИИ','Немає даних ШІ'));
        if(!values) return;
        const dl=add(aiResult,'dl');
        gscLabels.slice(0,3).forEach((label,i)=>{const box=add(dl,'div');add(box,'dt',label);add(box,'dd',metricFormat.format(values[i]));});
@@ -1682,7 +1778,7 @@
     reportShape(result,ga,body);
     if(rows.length>1||(ga&&result.rowCount>1)) throw Error();
     showQuality(output,signals);
-    impact(output,version);
+    impact(output,version,result.metadata?.timeZone);
     const row=rows[0];
     if(!row) {
      status.textContent=tr('No data.','Нет данных.','Немає даних.')+(days===28?tr(' Try 90 days.',' Попробуйте 90 дней.',' Спробуйте 90 днів.'):'');
@@ -1692,7 +1788,10 @@
     const labels=ga?gaLabels.slice(0,values?.length):gscLabels;
     if(ga && labels.length===10 && result.metadata?.currencyCode) labels[9]+=' · '+result.metadata.currencyCode;
     if(!values||(ga&&values.length!==body.metrics.length)) throw Error();
-    status.textContent=tr('Report received','Отчёт получен','Звіт отримано')+' · '+(ga?duration(ga,days)+tr(' through yesterday',' по вчера',' до вчора включно'):body.startDate+' — '+body.endDate+' PT');
+    const zone=ga?result.metadata?.timeZone:pacific;
+    const span=ga?analyticsSpan(requestedAt,zone,days):body;
+    status.textContent=tr('Report received','Отчёт получен','Звіт отримано')+' · '+(span?
+     dateSpan(span)+' · '+zone:duration(ga,days)+tr(' · verify the property dates',' · уточните даты в ресурсе GA4',' · уточніть дати в ресурсі GA4'));
     if(ga&&values.length===2) add(output,'small',tr('Only basic metrics available.','Google принял только базовые показатели.','Google прийняв лише базові показники.'));
     const dl=add(output,'dl');
     labels.forEach((label,i)=>{

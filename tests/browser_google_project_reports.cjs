@@ -156,6 +156,7 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
    else json.rows[0].keys=['unexpected'];
   }
   if(mode==='bad-envelope'&&!req.postDataJSON().dimensions)json={error:{code:429}};
+  if(ga&&json.rows)json.metadata={...json.metadata,timeZone:'Europe/Kyiv'};
   await r.fulfill({status,json,headers:{'Access-Control-Allow-Origin':'*'}});
  });
  await p.goto(base+'/aivisiory/dashboard?lang=ru&project_id='+fixture.first);
@@ -256,6 +257,8 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  assert.deepEqual(calls[1].body.dimensionFilter.andGroup.expressions.map(f=>f.filter.stringFilter.value),['one.test','/item?x=21']);
  assert.equal(calls[1].body.dateRanges[0].startDate,'2015-08-14');
  assert.equal(calls[1].body.metrics.length,10);
+ assert.match(await p.locator('#ga4').innerText(),/30 июня 2026.*Europe\/Kyiv/);
+ assert.match(await p.locator('#gsc').innerText(),/29 июня 2026.*America\/Los_Angeles/);
  assert.equal(await p.locator('#ga4 dd').count(),10);
  await combinedBrief();
  await p.getByText('seo query',{exact:true}).waitFor();
@@ -419,7 +422,7 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
   const box=p.locator('#'+name+' .fix-comparison');
   await box.locator('button').click();
   await box.locator('b').waitFor();
-  assert.match(await box.innerText(),/2026-05-02 — 2026-05-08 → 2026-05-17 — 2026-05-23/);
+  assert.match(await box.innerText(),/2 мая 2026.*8 мая 2026[\s\S]*17 мая 2026.*23 мая 2026/);
   const pair=calls.filter(c=>c.ga===(name==='ga4')).slice(-2);
   assert.deepEqual(pair.map(c=>(c.ga?c.body.dateRanges[0]:c.body).startDate),['2026-05-02','2026-05-17']);
   for(const c of pair) {
@@ -427,7 +430,60 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
    else assert.equal(c.body.dimensionFilterGroups[0].filters[0].expression,'https://one.test/item?x=1');
   }
   assert.equal(await box.locator('p').count(),4);
+  const choose=box.locator('select'),date=box.locator('input[type=date]');
+  await choose.selectOption('manual');
+  assert.equal(await box.locator('b').count(),0);
+  const noQuery=calls.length;
+  await box.locator('button').click();
+  await box.getByText(/Укажите корректную дату/).waitFor();
+  await date.fill('2026-07-02');
+  await box.locator('button').click();
+  await box.getByText(/Укажите корректную дату/).waitFor();
+  assert.equal(calls.length,noQuery);
+  await date.fill('2026-07-01');
+  await box.locator('button').click();
+  await box.getByText(/Второй период ещё/).waitFor();
+  assert.match(await box.innerText(),/23 июня 2026.*29 июня 2026[\s\S]*3 июля 2026.*9 июля 2026/);
+  assert.equal(calls.length,noQuery+1);
+  assert.equal((name==='ga4'?calls.at(-1).body.dateRanges[0]:calls.at(-1).body).endDate,'2026-06-29');
+  await box.getByRole('button',{name:'Обновить данные'}).click();
+  await box.getByText(/Второй период ещё/).waitFor();
+  assert.equal(calls.length,noQuery+2);
+  assert.equal(await box.locator('b').count(),0);
+  await date.fill('2026-06-25');
+  await box.locator('button').click();
+  await box.getByText(/Плановый конец/).waitFor();
+  assert.equal(await box.locator('b').count(),0);
+  assert.equal((name==='ga4'?calls.at(-1).body.dateRanges[0]:calls.at(-1).body).endDate,
+    name==='ga4'?'2026-06-30':'2026-06-29');
+  assert.equal(calls.length,noQuery+4);
+  if(name==='gsc'){
+   await date.fill('2024-01-05');
+   await box.locator('button').click();
+   await box.getByText(/16 месяцев/).waitFor();
+  }
+  assert.equal(calls.length,noQuery+4);
+  const fullStart=calls.length;
+  await date.fill('2026-01-01');
+  await box.locator('button').click();
+  await box.locator('b').waitFor();
+  assert.match(await box.innerText(),/Ваша дата правки · 1 января 2026/);
+  assert.match(await box.innerText(),/24 декабря 2025.*30 декабря 2025[\s\S]*3 января 2026.*9 января 2026/);
+  const requests=calls.slice(fullStart);
+  assert.equal(requests.length,2);
+  for(const c of requests){
+   assert.equal(c.ga,name==='ga4');
+   if(c.ga) assert.equal(c.body.dimensionFilter.andGroup.expressions[1].filter.stringFilter.value,'/item?x=1');
+   else {
+    assert.equal(c.body.dimensionFilterGroups[0].filters[0].expression,'https://one.test/item?x=1');
+    assert.equal(c.body.dataState,'final');
+   }
+  }
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await date.fill('2026-05-01');
+  assert.equal(await box.locator('b').count(),0);
  }
+ console.log('PASS user-supplied edits, buffer dates, explicit URL, immediate refresh, partial weeks, time zones, no stale result');
  mode='empty';
  await p.locator('#gsc .fix-comparison button').click();
  await p.locator('#gsc .fix-comparison').getByText(/Недостаточно сопоставимых/).waitFor();

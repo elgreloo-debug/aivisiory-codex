@@ -195,3 +195,12 @@ h1,#scope{overflow-wrap:anywhere}
 #google-options a[data-ready]{color:#006b4f}
 .sources input[type=search]{width:100%;box-sizing:border-box;margin:8px 0}
 .sources input[hidden],#google-connect[hidden]{display:none!important}
+.fix-controls{display:flex;flex-wrap:wrap;gap:.75rem}
+.fix-controls label{flex:1 1 11rem;min-width:0;font-size:.89rem;font-weight:600}
+.fix-controls [hidden]{display:none}
+.fix-controls :is(input,select){box-sizing:border-box;display:block;min-height:44px;width:100%;min-width:0;max-width:100%;margin:.4rem 0 0;padding:.5rem .65rem;border:1px solid #c5c8ef;border-radius:9px;background:#fff;color:#222440;font:inherit}
+.fix-controls :focus-visible{outline:3px solid #6658dc;outline-offset:2px}
+.fix-hint{display:block;margin:.5rem 0 .75rem;color:#505879;line-height:1.5}
+.fix-ranges{display:grid;gap:.5rem;margin-top:.625rem;font-weight:600}
+.fix-ranges>span{display:grid;grid-template-columns:auto 1fr;gap:.6rem;align-items:baseline}
+.fix-ranges>span>span:first-child{color:#5045b9}

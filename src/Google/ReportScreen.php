@@ -116,7 +116,10 @@ try {
             $response=compact('url','host','choices');
             if (($_GET['impact']??'')==='1' && $page) {
                 require_once __DIR__.'/FixWindow.php';
-                $response['window']=\AIVisiory\Google\FixWindow::forPage($db,$tenant,$project,$page,$url);
+                $edit=$_SERVER['HTTP_X_REPORT_EDIT_DATE']??null;
+                $response['window']=$edit===null
+                    ? \AIVisiory\Google\FixWindow::forPage($db,$tenant,$project,$page,$url)
+                    : \AIVisiory\Google\FixWindow::forEdit($edit);
             }
             echo json_encode($response,JSON_THROW_ON_ERROR); exit;
         }

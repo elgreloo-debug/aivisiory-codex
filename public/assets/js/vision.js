@@ -572,12 +572,32 @@ function trend(values,labels,dates,minimum=0,maximum=null,reports=[]){
   head.append(node('h2','',t('Динамика проверок','Динаміка перевірок','Check trends')));
   labels.forEach((txt,i)=>head.append(node('span','v-line'+i,'● '+txt)));
   panel.append(head);
+  // SQL timestamps are already UTC. Keep their day even in a different browser time zone.
+  const calendar=(date,year)=>{
+    const [yyyy,mm,dd]=date.slice(0,10).split('-');
+    return lang==='en'?mm+'/'+dd+(year?'/'+yyyy:''):dd+'.'+mm+(year?'.'+yyyy:'');
+  };
+  const stamp=(date,i)=>{
+    if(!reports.length)return date;
+    const tied=dates[i-1]===date||dates[i+1]===date;
+    const id=reports[i].id.replace(/^0+/,'');
+    return calendar(date,true)+' '+date.slice(11,19)+' UTC'+(tied&&id?' · #'+id:'');
+  };
+  const results=i=>labels.map((label,k)=>label+' '+values[k][i]).join(' · ');
+  const openReport=t('Открыть отчёт','Відкрити звіт','Open report')+' → ';
   if(dates.length<2){
+    if(dates.length&&reports.length){
+      const line=node('div','av-inspect');
+      const time=node('time','',stamp(dates[0],0));
+      time.dateTime=dates[0].replace(' ','T')+'Z';
+      line.append(time,node('output','av-output',results(0)));
+      panel.append(line);
+      if(reports[0].href)panel.append(link(openReport+reports[0].url,reports[0].href,'av-point-report'));
+    }
     panel.append(node('p','v-empty',t('Для сравнения нужны хотя бы два анализа в текущей выборке.','Для порівняння потрібні два аналізи у вибірці.','Select at least two checks to see a trend.')));
     return panel;
   }
-  const stamp=(date,i)=>reports.length?date+' UTC · #'+(i+1):date;
-  const description=dates.map((date,i)=>stamp(date,i)+' — '+labels.map((label,k)=>label+' '+values[k][i]).join(', '));
+  const description=dates.map((date,i)=>stamp(date,i)+' — '+results(i));
   const s=svg('svg',{viewBox:'0 0 620 160',role:'img','aria-label':description.join('. ')});
   const max=maximum??Math.ceil(Math.max(1,...values.flat())/4)*4;
   const y=v=>132-120*(v-minimum)/(max-minimum);
@@ -588,11 +608,10 @@ function trend(values,labels,dates,minimum=0,maximum=null,reports=[]){
   const sameDay=dates.every(d=>d.slice(0,10)===dates[0].slice(0,10));
   const sameYear=dates.every(d=>d.slice(0,4)===dates[0].slice(0,4));
   const seconds=new Set(dates.map(d=>d.slice(0,16))).size<dates.length;
-  const ticks=dates.map((d,i)=>{
+  const ticks=dates.map(d=>{
     if(!reports.length)return d;
-    if(sameDay)return dates.indexOf(d)!==dates.lastIndexOf(d)?'#'+(i+1):d.slice(11,seconds?19:16);
-    const day=lang==='en'?d.slice(5,10):d.slice(8,10)+'.'+d.slice(5,7);
-    return sameYear?day:d.slice(0,10);
+    if(sameDay)return d.slice(11,seconds?19:16);
+    return calendar(d,!sameYear);
   });
   const padding=!sameYear&&reports.length?42:34;
   let selected=dates.length-1;
@@ -646,9 +665,9 @@ function trend(values,labels,dates,minimum=0,maximum=null,reports=[]){
       report.hidden=!reports[i]?.href;
       if(reports[i]?.href){
         report.href=reports[i].href;
-        report.textContent=t('Открыть отчёт','Відкрити звіт','Open report')+' → '+reports[i].url;
+        report.textContent=openReport+reports[i].url;
       }
-      readout.textContent=labels.map((label,k)=>label+' '+values[k][i]).join(' · ');
+      readout.textContent=results(i);
       all('circle',s).forEach((el,n)=>el.setAttribute('r',n%dates.length===i?'5.5':'3.4'));
     };
     show(dates.length-1);

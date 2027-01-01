@@ -115,7 +115,7 @@ if(getenv('REPORT_BROWSER_SESSION')==='1'){
         $db->prepare('UPDATE seo_page_checks SET checked_at=? WHERE id=?')->execute([$day.' 11:00:00',$check]);
     }
     $window=\AIVisiory\Google\FixWindow::forPage($db,$t,$a,$pageId,$address);
-    if (($window['available']??'')!=='2026-05-27' ||
+    if (($window['check']??null)!==$check || ($window['periods'][1]['endDate']??null)!=='2026-05-23' ||
         \AIVisiory\Google\FixWindow::forPage($db,$t,$b,$pageId,$address) ||
         \AIVisiory\Google\FixWindow::forPage($db,$t,$a,$pageId,$address.'0')) throw new RuntimeException('Impact scope');
     session_start(Security::sessionOptions(false));

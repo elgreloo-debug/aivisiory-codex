@@ -104,7 +104,9 @@ def standard_export(tab,ctx):
     repeat.wait_for_load_state()
     traffic=repeat.locator('#conversion_opportunities')
     assert traffic.locator('.cards strong').all_text_contents()==['245','1','5','—']
-    expect(traffic.locator('[role=alert]')).to_be_visible()
+    assert traffic.locator('#ga4-assigned dd').all_text_contents()[:3]==['240','0','0']
+    expect(traffic.locator('#ga4-assigned dd').last).to_have_text(re.compile(r'^0(?:[,.]00)?%$'))
+    expect(traffic.locator('[role=alert]')).to_contain_text('(not set)')
     expect(traffic.locator('.item')).to_contain_text('/site')
     assert repeat.locator('#search-history a[data-check=conversion_opportunities]').count()==1
     assert repeat.locator('#search-history a[data-check=ga4]').count()==0

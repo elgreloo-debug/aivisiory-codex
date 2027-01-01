@@ -29,6 +29,50 @@ ExportReport::render(['landing'=>$preview],'large.example','en',true);
 $landingHtml=ob_get_clean();
 verifyExport(str_contains($landingHtml,'/&lt;script&gt;') && !str_contains($landingHtml,'<script'));
 echo "PASS landing totals, duplicate unassigned buckets, inconsistent rates, escaped paths\n";
+
+$header=substr($landing,0,strpos($landing,'/tea,'));
+$split=Export::landing($header."/home,80,30,0.25\n/info,120,0,0\n(not set),10,3,0.4\n(not set),4,2,0.5\n",'large.example');
+verifyExport($split['sessions']===214 && $split['events']===35 && $split['converted']===null && $split['unknown']===14);
+verifyExport($split['assigned']===['rows'=>2,'sessions'=>200,'events'=>30,'converted'=>20,'rate'=>0.1]
+    && $split['zero']===['/info'=>120] && $split['inconsistent']['examples']===[3]
+    && $split['inconsistent']['unassigned']===1 && $split['inconsistent']['assigned']===0
+    && $split['inconsistent']['excess']===1);
+$renderLanding=static function(array $result,string $lang):string {
+    ob_start();
+    ExportReport::render(['landing'=>$result],'large.example',$lang,true);
+    return ob_get_clean();
+};
+foreach (['en'=>['Identified landing pages','more sessions with a key event','10.00%'],
+          'ru'=>['Страницы с известным адресом','превышает число самих событий','10,00%'],
+          'uk'=>['Сторінки з відомою адресою','перевищує кількість самих подій','10,00%']] as $lang=>[$heading,$warning,$rate]) {
+    $result=$renderLanding($split,$lang);
+    verifyExport(str_contains($result,$heading) && str_contains($result,$warning) && str_contains($result,'(not set) · 1')
+        && substr_count($result,'role="alert"')===1 && str_contains($result,'<strong>—</strong>')
+        && str_contains($result,'<b>20</b>') && str_contains($result,'<b>'.$rate.'</b>'));
+}
+// Invalid rows do not provide false zero-event opportunities, but their file totals remain visible.
+$badRows="/private,120,0,0.25\n/rounding,3,2,0.33\n/missing,0,1,0\n/tiny,1,0,0.0000001\n";
+$mixed=Export::landing($header.$badRows."/ok,3,2,0.3333333333333333\n",'large.example');
+verifyExport($mixed['converted']===null && $mixed['sessions']===127 && $mixed['zero']===[]
+    && $mixed['assigned']['rows']===1 && $mixed['assigned']['converted']===1
+    && $mixed['inconsistent']['assigned']===4 && $mixed['inconsistent']['fractional']===2
+    && $mixed['inconsistent']['no_sessions']===1 && !str_contains($renderLanding($mixed,'ru'),'/private'));
+rejectedExport(fn()=>Export::landing($header.$badRows."/private,10,2,0.1\n",'large.example'));
+rejectedExport(fn()=>Export::landing($header."/bad,1,1,1.000000000000000001\n",'large.example'));
+$unassigned=Export::landing($header.str_repeat("(not set),10,0,0.1\n",7),'large.example');
+verifyExport($unassigned['assigned']===null && $unassigned['converted']===null
+    && $unassigned['inconsistent']['unassigned']===7 && $unassigned['inconsistent']['examples']===[1,2,3,4,5]
+    && !str_contains($renderLanding($unassigned,'en'),'id="ga4-assigned"'));
+$noVisits=Export::landing($header."/empty,0,0,0\n(not set),1,0,0\n",'large.example');
+verifyExport($noVisits['assigned']['rate']===null && !str_contains($renderLanding($noVisits,'uk'),'0,00%'));
+foreach (['1,0.00001'=>'&lt;0.01%','99999,0.99999'=>'&gt;99.99%'] as $input=>$formatted) {
+    $edge=Export::landing($header."/edge,100000,$input\n",'large.example');
+    verifyExport(str_contains($renderLanding($edge,'en'),'<b>'.$formatted.'</b>'));
+}
+$legacy=array_diff_key($split,['assigned'=>1,'inconsistent'=>1]);
+verifyExport(str_contains($renderLanding($legacy,'en'),'role="alert"')
+    && !str_contains($renderLanding($legacy,'en'),'id="ga4-assigned"'));
+echo "PASS separate GA4 landing-page totals, weighted rate, anomaly scope and localized warnings\n";
 verifyExport($data['views']===15 && $data['events']===42 && $data['keys']===1.5);
 rejectedExport(fn()=>Export::ga4($ga,'other.example'));
 rejectedExport(fn()=>Export::ga4(str_replace('20261201','20261301',$ga),'large.example'));
@@ -74,6 +118,38 @@ foreach (['ru'=>'пропущены даты','uk'=>'пропущено дати
     verifyExport(str_contains($warning,$notice) && str_contains($warning,'Coffee'));
 }
 echo "PASS missing days distinguished from zero impressions in RU/UK/EN\n";
+
+// The chart dates define the period even if the source rows are not sorted.
+$yearBoundary="Date,Clicks,Impressions,CTR,Position\n2027-01-01,1,10,10%,2\n2026-12-31,9,10,90%,1\n";
+$newYear=parseExport(['chart'=>$yearBoundary]+$tables);
+verifyExport($newYear['start']==='2026-12-31' && $newYear['end']==='2027-01-01' &&
+    array_keys($newYear['days'])===['2026-12-31','2027-01-01']);
+$oneDay=Export::ga4(str_replace(['20261201','20261214'],'20240229',$ga),'large.example');
+$cross=Export::landing(str_replace(['20261201','20261214'],['20261231','20270101'],$landing),'large.example');
+$renderDates=static function(array $reports,string $lang):string {
+    ob_start();
+    ExportReport::render($reports,'large.example',$lang,true);
+    return ob_get_clean();
+};
+foreach (['ru'=>['31 декабря 2026 г.','1 января 2027 г.','29 февраля 2024 г.','разные периоды'],
+          'uk'=>['31 грудня 2026 р.','1 січня 2027 р.','29 лютого 2024 р.','різні періоди'],
+          'en'=>['December 31, 2026','January 1, 2027','February 29, 2024','different periods']] as $lang=>[$last,$first,$leap,$notice]){
+    $startTag='<time datetime="2026-12-31">'.$last.'</time>';
+    $endTag='<time datetime="2027-01-01">'.$first.'</time>';
+    $html=$renderDates(['gsc'=>$newYear,'landing'=>$cross],$lang);
+    verifyExport(substr_count($html,$startTag.' — '.$endTag)===2 && !str_contains($html,'role="alert"')
+        && str_contains($html,$startTag.' → '.$endTag) && str_contains($html,'title="'.$first.'"')
+        && str_contains($html,'2027-01-01</td>'));
+    $different=$renderDates(['ga4'=>$oneDay,'landing'=>$cross],$lang);
+    verifyExport(str_contains($different,$notice) && substr_count($different,'<time datetime="2024-02-29">'.$leap.'</time>')===1);
+    $links=['pages'=>['https://large.example/a'=>'2027-01-01','https://large.example/b'=>null,
+        'https://large.example/c'=>'2026-12-31'],'hosts'=>['large.example'=>3],'overlap'=>0,'dated'=>2];
+    $out=$renderDates(['links'=>$links],$lang);
+    verifyExport(str_contains($out,$startTag.' — '.$endTag) && str_contains($out,'<td>—</td>'));
+    $weeks=$renderDates(['gsc'=>$s],$lang);
+    verifyExport(str_contains($weeks,'<time datetime="2026-12-07">') && str_contains($weeks,'<time datetime="2026-12-08">'));
+}
+echo "PASS localized report periods, year boundaries, leap day, weekly comparison and crawl dates\n";
 verifyExport($s['clicks']===105 && $s['impressions']===1400 && $s['position']===7.5);
 verifyExport($s['growth']['clicks']['percent_change']===-50.0 && count($s['alerts'])===1);
 verifyExport(count($s['ctr_opportunities'])===1 && count($s['ranking_opportunities'])===1);

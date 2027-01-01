@@ -61,8 +61,10 @@ final class StandardExport
 
     public static function landing(string $text,string $host): array
     {
-        $sessions=$events=$converted=$unknown=$rows=0;$consistent=true;
-        $pages=[];$columns=[];
+        $sessions=$events=$converted=$unknown=$rows=0;
+        $assigned=['rows'=>0,'sessions'=>0,'events'=>0,'converted'=>0];
+        $inconsistent=['assigned'=>0,'unassigned'=>0,'excess'=>0,'fractional'=>0,'no_sessions'=>0,'examples'=>[]];
+        $pages=$columns=$zero=[];
         foreach (self::reportRows($text,$host) as [$dates,$row]) {
             if (!$columns) {
                 self::check(in_array($row[0],['Целевая страница','Цільова сторінка','Landing page'],true));
@@ -80,26 +82,48 @@ final class StandardExport
             $visits=self::countValue($row[$columns[0]]);
             $keys=self::countValue($row[$columns[1]]);
             $rate=$row[$columns[2]];
-            self::check((bool)preg_match('/^(?:0|1)(?:\.\d{1,24})?$/D',$rate) && (float)$rate<=1);
-            $estimate=$visits*(float)$rate;
-            if (abs($estimate-round($estimate))>0.00001 || round($estimate)>$keys || (!$visits && $keys)) $consistent=false;
+            self::check((bool)preg_match('/^(?:0(?:\.\d{1,24})?|1(?:\.0{1,24})?)$/D',$rate));
             $sessions+=$visits;
             $events+=$keys;
-            $converted+=(int)round($estimate);
-            if ($path==='(not set)') {
-                // Multiple unassigned buckets can have the same label. Keep their counts, never infer a URL.
+            $unassigned=$path==='(not set)';
+            if ($unassigned) {
+                // Multiple unassigned buckets can share a label. Never infer a landing page.
                 $unknown+=$visits;
+            } else {
+                self::check(str_starts_with($path,'/') && strlen($path)<=4096 && !isset($pages[$path]));
+                $pages[$path]=true; // An inconsistent row still reserves its path for duplicate detection.
+            }
+            // Recover a whole session count only within GA4's decimal precision.
+            // Never round a positive fraction to zero, or a sub-100% rate to all sessions.
+            $product=$visits*(float)$rate;
+            $count=(int)round($product);
+            $reason=match(true){
+                !$visits && ($keys || (float)$rate>0) => 'no_sessions',
+                abs($product-$count)>0.00001 || (!$count && (float)$rate>0) ||
+                    ($visits>0 && $count===$visits && $rate[0]==='0') => 'fractional',
+                $count>$keys => 'excess',
+                default => null,
+            };
+            if ($reason!==null) {
+                ++$inconsistent[$unassigned?'unassigned':'assigned'];
+                ++$inconsistent[$reason];
+                if (count($inconsistent['examples'])<5) $inconsistent['examples'][]=$rows;
                 continue;
             }
-            self::check(str_starts_with($path,'/') && strlen($path)<=4096 && !isset($pages[$path]));
-            $pages[$path]=[$visits,$keys];
+            $converted+=$count;
+            if ($unassigned) continue;
+            ++$assigned['rows'];
+            $assigned['sessions']+=$visits;
+            $assigned['events']+=$keys;
+            $assigned['converted']+=$count;
+            if ($visits>=100 && !$keys) $zero[$path]=$visits;
         }
         self::check($rows>0 && $sessions>0);
-        if (!$consistent) $converted=null;
-        $zero=[];
-        foreach ($pages as $path=>[$visits,$keys]) if ($visits>=100 && !$keys) $zero[$path]=$visits;
+        if ($inconsistent['assigned'] || $inconsistent['unassigned']) $converted=null;
+        if (!$assigned['rows']) $assigned=null;
+        else $assigned['rate']=$assigned['sessions']?$assigned['converted']/$assigned['sessions']:null;
         arsort($zero,SORT_NUMERIC);
-        return $dates+compact('sessions','events','converted','unknown','zero');
+        return $dates+compact('sessions','events','converted','unknown','zero','assigned','inconsistent');
     }
 
     public static function ga4(string $text,string $host): array
@@ -201,7 +225,9 @@ final class StandardExport
         ['days'=>$days,'pages'=>$pages,'queries'=>$queries]=$tables;
         ksort($days);
         $start=array_key_first($days);$end=array_key_last($days);
-        $length=(new \DateTimeImmutable($start))->diff(new \DateTimeImmutable($end))->days+1;
+        // The input contains calendar dates, independent of the server's local time zone.
+        $utc=new \DateTimeZone('UTC');
+        $length=(new \DateTimeImmutable($start,$utc))->diff(new \DateTimeImmutable($end,$utc))->days+1;
         if ($length!==count($days)) throw new \InvalidArgumentException(self::MISSING_DATES);
         $clicks=array_sum(array_column($days,'clicks'));
         $impressions=array_sum(array_column($days,'impressions'));

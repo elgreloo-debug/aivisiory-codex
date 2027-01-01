@@ -51,6 +51,7 @@ $invalid=static function(string $factor,Closure $mutate)use(&$denied):void {
 require_once __DIR__.'/../src/ServiceWorkbench/Input.php';
 require_once __DIR__.'/../src/Seo/StoreExportPreflight.php';
 foreach(['M11','M18','M22'] as $kind){
+ $invalid($kind,static function(&$m,&$j){$m['captured_at']=$j['captured_at'].="\0";});
  $invalid($kind,static function(&$m,&$j){$j['rows'][0]['customer_email']='example@example.invalid';});
  $invalid($kind,static function(&$m,&$j){$m['operator_name']='unneeded';});
  $invalid($kind,static function(&$m,&$j){$j['phone']='unneeded';});
@@ -63,4 +64,34 @@ foreach(['M11','M18'] as $kind){
 $invalid('M11',static function(&$m,&$j){$j['rows'][]=['price'=>'bad','sku'=>'other']+$j['rows'][0];});
 $invalid('M18',static function(&$m,&$j){$j['rows'][]=['status'=>'unknown','sku'=>'other']+$j['rows'][0];});
 $invalid('M22',static function(&$m,&$j){$j['rows'][0]['order']='premature';});
+$invalid('M22',static function(&$m,&$j){$m['from'].="\0";});
+$invalid('M22',static function(&$m,&$j){$j['rows'][1]['at'].="\0";});
 echo "PASS $denied malformed or overbroad exports rejected after independent digest checks\n";
+
+// Matching numbers on an aggregate or unrelated node cannot verify a single SKU offer.
+require_once __DIR__.'/../src/ServiceWorkbench/Executor.php';
+foreach([
+ ['Offer',true],['https://schema.org/Offer',true],[['Offer','http://schema.org/Offer'],true],
+ [null,false],['Organization',false],['AggregateOffer',false],[['Offer','https://schema.org/AggregateOffer'],false],
+ [['Offer',['Organization']],false],[['Offer',123],false]
+] as [$type,$known]){
+ $data=eight33(7)['reference_after'];
+ $offer=['price'=>'0','priceCurrency'=>'USD','availability'=>'InStock'];
+ if($type!==null)$offer['@type']=$type;
+ $product=['@type'=>'Product','sku'=>'T1','offers'=>$offer];
+ $data['html']='<script type="application/ld+json">'.json_encode($product,JSON_THROW_ON_ERROR).'</script><p>Tea</p>';
+ $result=\AIVisiory\ServiceWorkbench\Executor::run('schema',$data,7,'en',['url'=>'https://example.org/page']);
+ $checks=array_column($result['checks'],null,'code');
+ foreach(['M11','M18','M22'] as $id){
+  $measured=$known||$id==='M22';
+  $row=$checks[$id];
+  if($row['status']!==($measured?'OBSERVED':'NOT_MEASURED')||$row['evidence']['review_errors']!==($measured?0:null)
+   ||$row['evidence']['provider_verified']!==false)throw new RuntimeException($id.' unexpected verdict for '.json_encode($type));
+ }
+}
+// The syntax checker also rejects malformed types. Exercise the offer guard independently.
+$individualOffer=new ReflectionMethod(\AIVisiory\Seo\SchemaReview::class,'individualOffer');
+foreach([null,false,1,['Organization']] as $badType){
+ if($individualOffer->invoke(null,['@type'=>['Offer',$badType]]))throw new RuntimeException('Mixed Offer type accepted');
+}
+echo "PASS single Offer binding for M11 and M18, independent M22 funnel\n";

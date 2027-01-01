@@ -268,8 +268,9 @@
     const busy=!!active?.busy;
     form.setAttribute('aria-busy',String(busy));
     save.setAttribute('aria-busy',String(active?.busy==='save'));
-    field.disabled=busy||!active?.data;
-    save.disabled=field.disabled||active.conflict;
+    // A same-page analysis refresh must not interrupt typing or drop the caret.
+    field.disabled=!active?.data||(busy&&active.busy!=='load');
+    save.disabled=busy||field.disabled||active.conflict;
     file.disabled=save.disabled;
     if(selection)choices();
     reload.disabled=busy||!active;
@@ -277,14 +278,19 @@
     by('pk-count').textContent=String(words.size);
     for(const button of suggestions.querySelectorAll('.pk-chip')){
       const chosen=words.has(canonical(button.textContent));
-      button.disabled=field.disabled||chosen;
+      button.disabled=busy||field.disabled||chosen;
       button.setAttribute('aria-pressed',String(chosen));
     }
   }
   function draw(page){
     if(!current(page))return;
     const data=page.data;
-    field.value=page.edit?.value??data.keywords.map(row=>row.term).join('\n');
+    const value=page.edit?.value??data.keywords.map(row=>row.term).join('\n');
+    if(field.value!==value){
+      field.value=value;
+      // Another tab may have changed the saved list while this preview was open.
+      if(selection)prepareChoices(selection.data);
+    }
     suggestions.replaceChildren();
     for(const item of data.suggestions){
       const button=add(suggestions,'button',item.term);
@@ -320,7 +326,7 @@
     }
     const writing=action==='save';
     if(writing&&(!page.data||page.conflict))return;
-    if(current(page))closePreview();
+    if(action!=='load')closePreview();
     page.busy=action;
     controls();
     message(writing?t('Сохраняем…','Зберігаємо…','Saving…'):t('Загружаем…','Завантажуємо…','Loading…'),'busy');
@@ -343,6 +349,7 @@
           page.data=null;
           page.edit=null;
           if(current(page)){
+            closePreview();
             field.value='';
             suggestions.replaceChildren();
             table([]);
@@ -396,7 +403,7 @@
     if(root.open)request(active);
   }
   field.addEventListener('input',()=>{
-    if(!active?.data||!current(active)||active.busy)return;
+    if(!active?.data||!current(active)||field.disabled)return;
     if(selection)prepareChoices(selection.data);
     const original=active.data.keywords.map(row=>row.term).join('\n');
     active.edit=field.value===original?null:{value:field.value,revision:active.edit?.revision??active.data.revision};
