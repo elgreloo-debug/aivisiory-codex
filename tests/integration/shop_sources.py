@@ -1,0 +1,202 @@
+"""Exercise M11/M18/M22 with a separate temporary store ledger. No live provider."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+from urllib.parse import urlsplit, parse_qs
+from playwright.sync_api import sync_playwright
+
+if not __debug__ or os.getenv('AIVISIORY_ENV') != 'test' or os.getenv('AIVISIORY_DISPOSABLE_DB') != 'YES':
+    raise RuntimeError('An isolated database and enabled assertions are required')
+php = os.environ['PHP_BIN']
+engine = os.environ['UI_ENGINE']
+base = 'http://127.0.0.1:' + str(int(os.environ['PUBLIC_TEST_PORT']))
+url = 'https://large.example/review'
+
+
+def changed(files, factor, update):
+    name = factor + '.manifest.json'
+    manifest = json.loads(files[name])
+    data = json.loads(files[factor + '.json'])
+    update(data, manifest)
+    encoded = json.dumps(data, separators=(',', ':'))
+    manifest['sha256'] = hashlib.sha256(encoded.encode()).hexdigest()
+    return {**files, name: json.dumps(manifest), factor + '.json': encoded}
+
+
+def prepare(files, reason=None):
+    with tempfile.TemporaryDirectory() as folder:
+        for name, raw in files.items():
+            Path(folder, name).write_text(raw)
+        target = Path(folder, 'merged.json')
+        command = [php, 'scripts/check_store_exports.php', folder, '--prepare', str(target)]
+        result = subprocess.run(command, capture_output=True, text=True)
+        assert not result.stderr and all(x not in result.stdout for x in ['AX-108', 'trial-order', url])
+        msg = json.loads(result.stdout)
+        assert not msg['provider_verified'] and msg['reason'] == reason, msg
+        if reason:
+            assert result.returncode == 1 and not target.exists() and not msg['prepared']
+            return
+        assert result.returncode == 0 and msg['prepared'] and msg['page_bound']
+        assert target.stat().st_mode & 0o777 == 0o600
+        raw = target.read_text()
+        again = subprocess.run(command, capture_output=True, text=True)
+        assert again.returncode == 1 and json.loads(again.stdout)['reason'] == 'destination'
+        assert raw == target.read_text()
+        return json.loads(raw)
+
+
+def ledger(project):
+    out = subprocess.check_output([php, 'tests/integration/shop_ledger.php', str(project)], text=True)
+    data = json.loads(out.splitlines()[-1])
+    files = data['files']
+    native = {**files, 'M11.json': data['native']}
+    native.pop('M11.manifest.json')
+    expected = prepare(files)
+    assert prepare(native) == expected
+    wrong = changed(files, 'M18', lambda d, m: m.update(sku='AX-109'))
+    prepare(wrong, 'sku')
+    wrong_page = changed(files, 'M22', lambda d, m: [x.update(page_url=url+'?variant=other') for x in (m, d)])
+    prepare(wrong_page, 'page')
+    other = changed(files, 'M11', lambda d, m: [x.update(project=str(int(project)+1)) for x in (m, d)])
+    prepare(other, 'project')
+    missing = files
+    for factor in ('M11','M18','M22'):
+        missing = changed(missing, factor, lambda d, m: [x.pop('page_url') for x in (d, m)])
+    prepare(missing, 'page_required')
+    bad = [
+        changed(files, 'M11', lambda d, m: m.update(price='1580.51')),
+        changed(files, 'M11', lambda d, m: m.update(variant='uk:XX')),
+        changed(files, 'M11', lambda d, m: m.update(currency='EUR')),
+        changed(files, 'M18', lambda d, m: m.update(status='OutOfStock')),
+        changed(files, 'M18', lambda d, m: m.update(warehouse='lviv')),
+        changed(files, 'M18', lambda d, m: m.update(max_age_seconds=1)),
+        changed(files, 'M22', lambda d, m: m.update(funnel=[18,11,7,5])),
+        changed(files, 'M22', lambda d, m: d['rows'][0].update(cohort='other')),
+        changed(files, 'M22', lambda d, m: d['rows'].pop()),
+        changed(files, 'M22', lambda d, m: d['rows'][0].update(customer_email='x@example.invalid')),
+        changed(files, 'M22', lambda d, m: next(x for x in d['rows'] if x['stage']=='purchase').update(order='trial-order-101')),
+        {**files, 'M11.json': files['M11.json']+' '},
+        {**native, 'M11.json': json.dumps({**json.loads(native['M11.json']), 'feed_sku':'other'})}
+    ]
+    for corrupt in bad:
+        prepare(corrupt, 'invalid_source')
+    print('PASS store CLI two forms, exclusive output, 17 negative controls', flush=True)
+    native['large.example-M11.json']=native.pop('M11.json')
+    assert prepare(native)==expected
+    prepare({**native,'M11.json':data['native']},'invalid_source')
+    print('PASS hostname-prefixed Merchant download, ambiguous duplicate denied',flush=True)
+    return files, native, expected, data['controls'], [wrong,wrong_page,other,bad[5],bad[9],bad[11]]
+
+
+def upload(page, files):
+    panel = page.locator('#shop-sources')
+    panel.locator('input').set_input_files([{'name':name,'mimeType':'application/json','buffer':s.encode()}
+                                             for name,s in reversed(list(files.items()))])
+    panel.locator('button').click()
+    page.wait_for_function("""()=>!document.querySelector('#shop-sources').hasAttribute('aria-busy')
+        && document.querySelector('#shop-sources [role=status]').textContent
+        && !document.querySelector('#service-run').disabled""")
+
+
+def check_report(page, controls, fixed, pdf):
+    result = {}
+    for code, count in [('M11',2),('M18',3),('M22',sum(controls['counts']))]:
+        block = page.locator('#service-content .evidence-item').filter(has=page.locator('h5',has_text=re.compile('^'+code+r'( · |$)')))
+        evidence = json.loads(block.locator('pre').text_content())
+        assert evidence['reference_rows']==count and evidence['page_bound']==1 and evidence['provider_verified'] is False
+        assert evidence['review_errors']==(0 if fixed or code=='M22' else 1)
+        assert code in pdf
+        if code=='M22':
+            assert [evidence['funnel_'+k] for k in ['views','carts','checkouts','purchases']]==controls['counts']
+            assert [evidence[k+'_loss'] for k in ['cart','checkout','order']]==[7,4,3]
+        elif code=='M18':
+            assert controls['units']==3 and evidence['availability_conflicts']==int(not fixed)
+        else:
+            assert evidence['price_conflicts']==int(not fixed)
+        result[code]=evidence
+    assert 'trial-order-' not in page.locator('#service-content').inner_text()
+    return result
+
+
+def run(page, landing, lang, data, seen):
+    files, native, expected, controls, failures = data
+    for fixed in (False, True):
+        page.set_viewport_size({'width':375 if fixed else 320,'height':760})
+        assert page.goto(landing).ok
+        assert page.locator('html').get_attribute('lang')==('uk' if lang=='ua' else lang)
+        assert page.locator('#selected-url').text_content()==url
+        details = page.locator('#service-workbench > details').first
+        if not details.evaluate('e=>e.open'):
+            details.locator('summary').first.press('Enter')
+        page.select_option('#service-select','schema')
+        panel = page.locator('#shop-sources')
+        panel.locator('summary').click()
+        draft = page.locator('#service-data')
+        sample = {'@context':'https://schema.org','@type':'Product','sku':'AX-108','name':'AX',
+                  'offers':{'@type':'Offer','sku':'AX-108','price':'1580.50' if fixed else '1590.50',
+                            'priceCurrency':'UAH','availability':'https://schema.org/'+('InStock' if fixed else 'OutOfStock')}}
+        html = '<html><body><script type="application/ld+json">'+json.dumps(sample)+'</script></body></html>'
+        page.fill('#service-html',html)
+        if not fixed:
+            initial = draft.input_value()
+            for bad in failures:
+                upload(page,bad)
+                assert panel.locator('input').get_attribute('aria-invalid')=='true'
+                assert draft.input_value()==initial and page.input_value('#service-html')==html
+        upload(page,native if fixed else files)
+        assert json.loads(draft.input_value())==expected and page.input_value('#service-html')==html
+        assert not panel.locator('input').get_attribute('aria-invalid')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        violations=panel.evaluate("""async e=>(await axe.run(e,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>v.id)""")
+        assert not violations,violations
+        with page.expect_response(lambda r:r.request.method=='POST' and 'local-reports' in r.url) as saved:
+            page.locator('#service-run').click()
+        assert saved.value.ok,(saved.value.status,saved.value.text()[:115])
+        link = page.locator('#service-permalink')
+        link.wait_for(state='visible')
+        href = link.evaluate('e=>e.href')
+        report = parse_qs(urlsplit(href).query)['service_report_id'][0]
+        assert report not in seen
+        seen.add(report)
+        pdfurl = page.locator('#service-pdf').evaluate('e=>e.href')
+        assert pdfurl.startswith(base+'/') and parse_qs(urlsplit(pdfurl).query)['report_id']==[report]
+        res=page.request.get(pdfurl,max_redirects=0)
+        assert res.status==200
+        pdf=subprocess.check_output(['pdftotext','-','-'],input=res.body()).decode()
+        res.dispose()
+        assert 'trial-order-' not in pdf
+        before=check_report(page,controls,fixed,pdf)
+        page.set_viewport_size({'width':1280,'height':820})
+        assert href.startswith(base+'/') and page.goto(href).ok
+        assert check_report(page,controls,fixed,pdf)==before
+        print('PASS',engine,lang,'corrected' if fixed else 'conflicts','M11 M18 M22 saved, PDF, reopened',flush=True)
+
+
+with subprocess.Popen([php,'-d','display_errors=stderr','tests/integration/customer_routes.php'], stdin=subprocess.PIPE,
+                      stdout=subprocess.PIPE,text=True) as proc:
+    try:
+        (sid,_), project, _, url_id=json.loads(proc.stdout.readline())
+        data=ledger(project)
+        with sync_playwright() as pw:
+            browser=getattr(pw,engine).launch(**({'executable_path':os.environ['CHROME_BIN']} if engine=='chromium' else {}))
+            print('BROWSER',engine,browser.version,flush=True)
+            page=browser.new_page(has_touch=True)
+            page.set_default_timeout(6000)
+            page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
+            page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
+            page.add_init_script(path=os.environ['AXE_SCRIPT'])
+            errors=[]
+            page.on('pageerror',lambda error:errors.append(str(error)))
+            reports=set()
+            for lang in ('ru','ua','en'):
+                run(page,f'{base}/aivisiory/analysis-workspace?lang={lang}&project_id={project}&url_id={url_id}',lang,data,reports)
+            assert len(reports)==6 and not errors,errors
+            browser.close()
+    finally:
+        proc.stdin.close()
+        if proc.wait(timeout=10):
+            raise RuntimeError('Fixture cleanup failed')

@@ -1283,3 +1283,11 @@ body>main.card:has(>.av-mast)>.panel{max-width:50rem;padding:clamp(16px,2vw,24px
 #standard-google-export .av-edit-window summary{cursor:pointer;font-weight:600;padding:.5rem 0}
 #standard-google-export .av-edit-window label{display:block;margin:.65rem 0}
 #standard-google-export .av-edit-window :is(input,select){display:block;width:100%;max-width:20rem;min-width:0;margin-top:.4rem}
+
+#shop-sources{min-width:0;overflow-wrap:anywhere;border:1px solid #dfe1f4;background:#f7f8ff;border-radius:12px;padding:.8rem 1rem}
+#shop-sources[hidden],#shop-sources [role=status]:empty{display:none}
+#shop-sources summary{cursor:pointer;font-weight:600}
+#shop-sources p{font-size:.9rem;line-height:1.55}
+#shop-sources input[type=file]{display:block;width:100%;max-width:100%;box-sizing:border-box;margin:.4rem 0}
+#shop-sources[aria-busy=true] button{cursor:progress}
+#shop-sources:has([aria-invalid=true]) [role=status]{color:#aa2533}

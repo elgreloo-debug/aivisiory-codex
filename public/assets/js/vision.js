@@ -936,6 +936,22 @@ function accountHeader(){
   menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))dismiss();});
 }
 projectMenu().then(()=>{languageMenu();accountHeader();});
+// The shop import is only needed for structured data checks. Keep the standard
+// single-file form available when the optional module cannot load.
+const servicePicker=q('#service-select');
+if(servicePicker && q('#service-data-file') && document.currentScript?.src){
+  const moduleUrl=new URL('shop-sources.js',document.currentScript.src);
+  let loading=false;
+  const loadShop=async()=>{
+    if(loading||servicePicker.value!=='schema')return;
+    loading=true;
+    try{const {mountShopSources}=await import(moduleUrl.href);mountShopSources(servicePicker,t);}
+    catch{loading=false;}
+  };
+  servicePicker.addEventListener('change',loadShop);
+  loadShop();
+}
+
 // Present the same server totals visually. Only draw a ring for disjoint groups.
 // A report may be replaced without reloading the page. Match its own title, never
 // the current form selection, which may already point to a different service.
