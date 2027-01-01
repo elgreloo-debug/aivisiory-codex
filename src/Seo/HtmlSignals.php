@@ -13,7 +13,7 @@ require_once __DIR__.'/TrustProvenanceEvidence.php';
 require_once __DIR__.'/AnswerStructureEvidence.php';
 require_once __DIR__.'/BrandConsistencyEvidence.php';
 require_once __DIR__.'/CaptureSignals.php';
-require_once __DIR__.'/ContextualLinks.php';
+require_once __DIR__.'/ControlNames.php';
 final class HtmlSignals {
  // Run last on the private DOM. No extra parse, copy or network requests.
  private static function pageExtras(\DOMXPath $xp,string $base):array {
@@ -247,31 +247,17 @@ final class HtmlSignals {
     }
    }
   }
-  $available=static function(\DOMElement $node)use($xp):bool{
-   return !$node->hasAttribute('disabled')&&!$xp->query('ancestor-or-self::*[@hidden or @inert or self::template or self::noscript or self::fieldset[@disabled] or translate(@aria-hidden,"TRUE","true")="true" or translate(@aria-disabled,"TRUE","true")="true"]',$node)->length;
-  };
+  $controls=new ControlNames($xp);
+  $available=$controls->available(...);
   $markup+=['form_missing_labels'=>0,'required_unlabelled'=>0,'discovery_unlabelled'=>0,'lead_forms'=>0,'lead_issues'=>0,'inactive_ctas'=>0];
   $lead=[];$exclude=[];
   $searchPattern='~(?:^|[\s_-])(?:search|find|query|поиск|знайти|пошук)(?:$|[\s_-])~iu';
   $filterPattern='~(?:^|[\s_-])(?:filter|category|price|sort|фильтр|категория|категорія|ціна|цена|сорт)(?:$|[\s_-])~iu';
-  // A label names one target. Its options and current field value are not label text.
-  $knownLabels=new \SplObjectStorage();
-  $labelable='self::input[not(translate(@type,"HIDDEN","hidden")="hidden")] or self::select or self::textarea or self::button or self::meter or self::output or self::progress';
-  foreach($xp->query('//label[not(ancestor::template or ancestor::noscript)]') as $label){
-   $target=$label->hasAttribute('for')?$doc->getElementById($label->getAttribute('for')):$xp->query("(.//*[$labelable])[1]",$label)->item(0);
-   if(!$target)continue;
-   foreach($xp->query(".//text()[normalize-space()] | .//img/@alt",$label) as $part){
-    if(!preg_match('/\S/u',$part->nodeValue)||$xp->evaluate("boolean(ancestor::*[$labelable or self::script or self::style or self::template or self::noscript])",$part))continue;
-    $knownLabels[$target]=true;
-    break;
-   }
-  }
   foreach($xp->query('//input|//textarea|//select') as $node){
-   if(!$available($node))continue;
-   $type=strtolower(trim($node->getAttribute('type')));if($node->nodeName==='input'&&in_array($type,['hidden','submit','reset','button','image'],true))continue;
+   if(!$controls->isField($node))continue;
+   $type=strtolower(trim($node->getAttribute('type')));
    $id=$node->getAttribute('id');
-   $ariaReference=ContextualLinks::referencedLabel($node)!=='';
-   $missing=!$ariaReference&&!preg_match('/\S/u',$node->getAttribute('aria-label'))&&!isset($knownLabels[$node]);
+   $missing=!$controls->hasLabel($node);
    if($missing)$markup['unlabelled_control_count']++;
    $hint=trim($node->getAttribute('name').' '.$id.' '.$node->getAttribute('placeholder').' '.$node->getAttribute('aria-label'));
    $search=$type==='search'||preg_match($searchPattern,$hint);
@@ -301,7 +287,7 @@ final class HtmlSignals {
   $markup['nav_targets']=$markup['nav_faults']=0;
   foreach($xp->query('//a[@href]|//button') as $node){
    if(!$available($node))continue;
-   $name=ContextualLinks::navigationName($node)!==''||preg_match('/\S/u',$node->getAttribute('title'));
+   $name=$controls->hasName($node);
    if(!$name)$markup['unnamed_interactive_count']++;
    if($node->nodeName==='a'&&$xp->evaluate('boolean(ancestor::nav|ancestor::*[@role="navigation"])',$node)){
     $markup['nav_targets']++;

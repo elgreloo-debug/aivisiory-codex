@@ -40,6 +40,22 @@ foreach([
 $decorative=$run(str_replace('</body>','<img src="x" alt="" width="10" height="10"></body>',$base));$check($by($decorative,'MISSING_ALT_ATTRIBUTE')['status']==='PASS','decorative empty alt not an error');
 $labelled=$run(str_replace('</body>','<label for="email">Email</label><input id="email"><span id="name">Name</span><input aria-labelledby="name"></body>',$base));$check($by($labelled,'FORM_LABELS')['status']==='PASS','label and aria-labelledby accepted');
 $reference=$run(str_replace('</body>','<input aria-labelledby="absent"></body>',$base));$check($by($reference,'FORM_LABELS')['status']==='ISSUE','unresolved aria reference rejected');
+$old=$reference;
+$old['rule_version']='html-diagnostics-v272';
+$check(Report::compare($old,$clean)['status']==='NOT_COMPARABLE','rule updates cannot close a customer issue');
+$check(Report::compare($old,$reference)['status']==='COMPARABLE','compatible observations remain comparable');
+foreach([
+ ['<button aria-labelledby="action"></button><span hidden id="action">Save</span>','INTERACTIVE_NAMES','PASS'],
+ ['<label for="link">Label</label><a id="link" href="/a"></a>','INTERACTIVE_NAMES','ISSUE'],
+ ['<button><span hidden>Save</span></button>','INTERACTIVE_NAMES','ISSUE'],
+ ['<img id="query" alt="Search"><input aria-labelledby="query">','FORM_LABELS','PASS'],
+ ['<label><select><option>City</option></select></label>','FORM_LABELS','ISSUE'],
+ ['<label for="first">Name</label><input id="first"><input id="first">','FORM_LABELS','ISSUE'],
+ ['<input disabled><input hidden><input inert><input aria-label="Phone">','FORM_LABELS','PASS']
+] as [$snippet,$rule,$status]){
+ $probe=$run(str_replace('</body>',$snippet.'</body>',$base));
+ $check($by($probe,$rule)['status']===$status,$rule.' '.$snippet);
+}
 $validSchema=$run(str_replace('</head>','<script type="application/ld+json">{"@graph":[{"@type":"https://schema.org/Product","name":"Widget","image":"/x.jpg"},{"@type":"AggregateRating","ratingValue":4,"reviewCount":10}]}</script></head>',$base));
 $check($by($validSchema,'SCHEMA_PRODUCT')['status']==='PASS','nested graph local profile');$check($by($validSchema,'SCHEMA_AGGREGATERATING')['status']==='PASS','reviewCount alternative');
 $changed=$run(str_replace('lang="en"','lang=""',$base));$delta=Report::compare($changed,$clean);$check(in_array('HTML_LANGUAGE',$delta['resolved_issues'],true),'resolved actual rule');$check(Report::compare(['version'=>'old'],$clean)['status']==='NOT_COMPARABLE','legacy not compared as same score');

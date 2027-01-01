@@ -80,6 +80,12 @@ final class DiagnosticReport {
   if(!in_array($before['version']??null,[self::VERSION,self::CRAWL_VERSION,self::NETWORK_VERSION,self::CONTROLLED_VERSION,'diagnostic-report-v272','diagnostic-report-v273','network-diagnostics-v274','controlled-diagnostics-v274'],true)||($before['version']??null)!==($after['version']??null))return ['status'=>'NOT_COMPARABLE','reason'=>'DIFFERENT_ANALYSIS_VERSION'];
   if(($before['source']??null)!==($after['source']??null))return ['status'=>'NOT_COMPARABLE','reason'=>'DIFFERENT_SOURCE'];
   $a=array_column($before['checks'],'status','code');$b=array_column($after['checks'],'status','code');
+  // A change in the label algorithm cannot prove that the customer edited the page.
+  if(($before['rule_version']??null)!==($after['rule_version']??null)){
+   foreach(['FORM_LABELS','INTERACTIVE_NAMES'] as $code){
+    if(($a[$code]??null)!==($b[$code]??null))return ['status'=>'NOT_COMPARABLE','reason'=>'DIFFERENT_ANALYSIS_VERSION'];
+   }
+  }
   $delta=['status'=>'COMPARABLE','new_issues'=>[],'resolved_issues'=>[],'persistent_issues'=>[],'newly_measured'=>[],'not_measured_now'=>[],'no_longer_applicable'=>[],'scope'=>'SUPPLIED_EVIDENCE_CHANGE_NOT_LIVE_FIX_VERIFICATION'];
   foreach($b as $code=>$status){$prior=$a[$code]??'NOT_MEASURED';$was=in_array($prior,['PASS','ISSUE'],true);$is=in_array($status,['PASS','ISSUE'],true);
    if(!$was&&$is)$delta['newly_measured'][]=$code;

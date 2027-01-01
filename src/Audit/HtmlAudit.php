@@ -1,11 +1,13 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Audit;
+use AIVisiory\Seo\ControlNames;
+require_once __DIR__.'/../Seo/ControlNames.php';
 require_once __DIR__.'/../Seo/RobotsMetaPolicy.php';require_once __DIR__.'/../Seo/OnPageMetadata.php';
 require_once __DIR__.'/SchemaAudit.php';
 /** Bounded single-page observations. No network, JS rendering, ranking or index verification. */
 final class HtmlAudit {
- public const VERSION='html-diagnostics-v272';
+ public const VERSION='html-diagnostics-20270101-labels';
  public static function run(string $html,string $url):array {
   if(trim($html)===''||strlen($html)>1048576||!preg_match('//u',$html))throw new \InvalidArgumentException('INVALID_HTML');
   if(strlen($url)>2048||!filter_var($url,FILTER_VALIDATE_URL)||!in_array(strtolower((string)parse_url($url,PHP_URL_SCHEME)),['https','http'],true)||parse_url($url,PHP_URL_USER)!==null||parse_url($url,PHP_URL_PASS)!==null||preg_match('/[\x00-\x1f\x7f]/',$url))throw new \InvalidArgumentException('INVALID_URL');
@@ -43,17 +45,22 @@ final class HtmlAudit {
   $add('MISSING_ALT_ATTRIBUTE',['B14'],!$images?'NOT_APPLICABLE':($missingAlt?'ISSUE':'PASS'),['images'=>$images,'missing_attribute'=>$missingAlt,'empty_alt_requires_context'=>$emptyAlt]);
   $add('IMAGE_DIMENSIONS',['C03'],!$images?'NOT_APPLICABLE':($missingDimensions?'ISSUE':'PASS'),['images'=>$images,'missing_dimensions'=>$missingDimensions,'scope'=>'HTML_attributes_only_not_measured_CLS'],'low');
   $add('IMAGE_FORMAT',['C11'],!$images?'NOT_APPLICABLE':($legacy?'ISSUE':'PASS'),['legacy_formats'=>$legacy,'scope'=>'URL_extension_only_no_compression_measurement'],'low');
-  $labels=[];foreach($xp->query('//label[@for]') as $n)if(trim($n->textContent)!=='')$labels[$n->getAttribute('for')]=true;
+  $names=new ControlNames($xp);
   $controls=0;$unlabelled=0;$formCount=$xp->query('//form')->length;$insecureForms=0;$passwordGet=0;
-  foreach($xp->query('//input|//textarea|//select') as $n){$type=strtolower($n->getAttribute('type'));if($n->nodeName==='input'&&in_array($type,['hidden','submit','reset','button','image'],true))continue;$controls++;$wrap=$xp->query('ancestor::label[normalize-space(.)!=""]',$n)->length>0;$labelledBy=trim($n->getAttribute('aria-labelledby'));$hasReference=false;
-   if($labelledBy!=='')foreach(preg_split('/\s+/',$labelledBy) as $ref){$node=$doc->getElementById($ref);if($node&&trim($node->textContent)!=='')$hasReference=true;}
-   if(!$wrap&&!isset($labels[$n->getAttribute('id')])&&trim($n->getAttribute('aria-label'))===''&&!$hasReference)$unlabelled++;
+  foreach($xp->query('//input|//textarea|//select') as $n){
+   if(!$names->isField($n))continue;
+   $controls++;
+   if(!$names->hasLabel($n))$unlabelled++;
   }
   foreach($xp->query('//form') as $n){if($scheme==='https'&&preg_match('~^http://~i',trim($n->getAttribute('action'))))$insecureForms++;if(strtolower($n->getAttribute('method'))!=='post'&&$xp->query('.//input[translate(@type,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="password"]',$n)->length)$passwordGet++;}
   $add('FORM_LABELS',['H05','H16','I05','I06'],!$controls?'NOT_APPLICABLE':($unlabelled?'ISSUE':'PASS'),['controls'=>$controls,'without_detectable_label'=>$unlabelled]);
   $add('FORM_SECURITY',['A29','H05'],!$formCount?'NOT_APPLICABLE':(($insecureForms||$passwordGet)?'ISSUE':'PASS'),['insecure_actions'=>$insecureForms,'password_forms_without_post'=>$passwordGet],'high');
   $buttons=0;$unnamed=0;
-  foreach($xp->query('//button|//a[@href]') as $n){$buttons++;if(trim($n->textContent)===''&&trim($n->getAttribute('aria-label'))===''&&trim($n->getAttribute('title'))===''&&$xp->query('.//img[normalize-space(@alt)!=""]',$n)->length===0)$unnamed++;}
+  foreach($xp->query('//button|//a[@href]') as $n){
+   if(!$names->available($n))continue;
+   $buttons++;
+   if(!$names->hasName($n))$unnamed++;
+  }
   $add('INTERACTIVE_NAMES',['H16','I05'],!$buttons?'NOT_APPLICABLE':($unnamed?'ISSUE':'PASS'),['interactive_elements'=>$buttons,'without_detectable_name'=>$unnamed]);
   $newTargets=0;$unsafe=0;$emptyAnchors=0;
   foreach($xp->query('//a') as $n){$href=trim($n->getAttribute('href'));if($href===''||$href==='#')$emptyAnchors++;if(strtolower($n->getAttribute('target'))==='_blank'){$newTargets++;if(!preg_match('/(?:^|\s)(?:noopener|noreferrer)(?:\s|$)/i',$n->getAttribute('rel')))$unsafe++;}}
