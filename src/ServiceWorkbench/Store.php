@@ -10,13 +10,14 @@ use AIVisiory\Security\Security;
 use AIVisiory\Google\ConfirmedPageDays;
 use AIVisiory\Google\LinkInventory;
 use AIVisiory\Google\GaTable;
+use AIVisiory\Google\GscTable;
 final class Store {
  public static function save(\PDO $db,int $tenant,int $user,int $project,string $service,array $data,string $key,string $lang='en',?int $urlId=null):array {return self::saveInternal($db,$tenant,$user,$project,$service,$data,$key,$lang,$urlId,false,[]);}
- public static function saveWithinTransaction(\PDO $db,int $tenant,int $user,int $project,string $service,array $data,string $key,string $lang='en',array $execution=[],?int $urlId=null,?ConfirmedPageDays $pageDays=null,?LinkInventory $linkInventory=null,?GaTable $gaTable=null):array{return self::saveInternal($db,$tenant,$user,$project,$service,$data,$key,$lang,$urlId,true,$execution,pageDays:$pageDays,linkInventory:$linkInventory,gaTable:$gaTable);}
+ public static function saveWithinTransaction(\PDO $db,int $tenant,int $user,int $project,string $service,array $data,string $key,string $lang='en',array $execution=[],?int $urlId=null,?ConfirmedPageDays $pageDays=null,?LinkInventory $linkInventory=null,GaTable|GscTable|null $importTable=null):array{return self::saveInternal($db,$tenant,$user,$project,$service,$data,$key,$lang,$urlId,true,$execution,pageDays:$pageDays,linkInventory:$linkInventory,importTable:$importTable);}
  public static function savePageSpeedResult(\PDO $db,int $tenant,int $user,int $project,int $page,array $result,string $lang):array {
   return self::saveInternal($db,$tenant,$user,$project,'pagespeed',$result['workbench'],bin2hex(random_bytes(16)),$lang,$page,true,[],$result);
  }
- private static function saveInternal(\PDO $db,int $tenant,int $user,int $project,string $service,array $data,string $key,string $lang,?int $urlId,bool $join,array $execution,?array $psi=null,?ConfirmedPageDays $pageDays=null,?LinkInventory $linkInventory=null,?GaTable $gaTable=null):array {
+ private static function saveInternal(\PDO $db,int $tenant,int $user,int $project,string $service,array $data,string $key,string $lang,?int $urlId,bool $join,array $execution,?array $psi=null,?ConfirmedPageDays $pageDays=null,?LinkInventory $linkInventory=null,GaTable|GscTable|null $importTable=null):array {
   $data=ServiceInputProtocol::normalize($service,$data);Catalog::get($service);Input::clean($data);if(isset($data['html'])&&$urlId===null)throw new \InvalidArgumentException('SAVED_URL_REQUIRED');if(!preg_match('/^[a-f0-9]{32}$/D',$key)||($data!==[]&&array_is_list($data))||strlen(\AIVisiory\Serialization\Json::encode($data,JSON_THROW_ON_ERROR))>1048576)throw new \InvalidArgumentException('INVALID_SERVICE_INPUT');$lang=\AIVisiory\LocalAnalysis\WorkspaceText::locale($lang);if($join&&!$db->inTransaction()||!$join&&$db->inTransaction())throw new \LogicException('TRANSACTION_CONFLICT');if(!$join)$db->beginTransaction();
   try{Security::lockProjectAccess($db,$tenant,$user,$project,activeOnly:true);$context=[];
    // A domain property can include other subdomains. A project comparison cannot.
@@ -46,14 +47,14 @@ final class Store {
        ||$data!==$linkInventory->summary)throw new \InvalidArgumentException('INVALID_LINKING_PAGES');
     $digest=hash('sha256',LinkInventory::VERSION.'/'.$linkInventory->digest.'/'.$digest,true);
    }
-   if($gaTable!==null){
-    if(!$join||$service!=='ga4'||$urlId!==null||$pageDays!==null||$linkInventory!==null||$execution!==[]||$psi!==null
-       ||$data!==$gaTable->summary)throw new \InvalidArgumentException('INVALID_GOOGLE_EXPORT');
+   if($importTable!==null){
+    if(!$join||$service!==$importTable::SERVICE||$urlId!==null||$pageDays!==null||$linkInventory!==null||$execution!==[]||$psi!==null
+       ||$data!==$importTable->summary)throw new \InvalidArgumentException('INVALID_GOOGLE_EXPORT');
     $q=$db->prepare('SELECT hostname FROM projects WHERE tenant_id=? AND id=? FOR UPDATE');
     $q->execute([$tenant,$project]);
-    if($q->fetchColumn()!==$gaTable->host)throw new \RuntimeException('FORBIDDEN');
-    $context['ga_table']=$gaTable;
-    $digest=hash('sha256',GaTable::VERSION.'/'.$gaTable->digest.'/'.$digest,true);
+    if($q->fetchColumn()!==$importTable->host)throw new \RuntimeException('FORBIDDEN');
+    $context[$importTable::KEY]=$importTable;
+    $digest=hash('sha256',$importTable::VERSION.'/'.$importTable->digest.'/'.$digest,true);
    }
    // Membership and project rows already serialize this scope. In a fresh transaction
    // this is the first consistent read. Locking a missing unique key would also lock
@@ -79,7 +80,7 @@ final class Store {
     $context['stored_page_scope']=$urlId!==null;
    }
    $result=Executor::run($service,$data,$project,$lang,$context);
-   if($gaTable!==null)$result['detail']['ga_table']=$gaTable->table;
+   if($importTable!==null)$result['detail'][$importTable::KEY]=$importTable->table;
    if($linkInventory!==null)$result['detail']['source_inventory']=$linkInventory->lists;
    if($pageDays!==null)$result=$pageDays->bind($result,$context['url']??null,$data,$lang);
    // Use the authorized report actually compared, never the previous entry in history.
@@ -102,7 +103,7 @@ final class Store {
     };
     $result['detail']['pagespeed_lab']=['summary'=>$summary,'lab_metrics'=>$lab,'device'=>$psi['device'],'score_percent'=>$psi['score_percent'],'lcp'=>$psi['lcp']];
    }
-   if($execution){$execution['base_analysis_version']=$baseVersion;$result['version']=$methodVersion;foreach($result['recommendations'] as &$rec)$rec['analysis_version']=$methodVersion;unset($rec);$result['detail']['provider_execution']=$execution;if(is_int($execution['client_charge_cents']??null)){$test=($execution['test_only']??true)===true;$result['billing_status']=$test?'TEST_SETTLED':'CHARGED';$result['billing']=['state'=>$result['billing_status'],'charged_cents'=>$execution['client_charge_cents'],'currency'=>'USD','customer_money'=>!$test];}require_once __DIR__.'/GroqExecutionPresentation.php';$result=GroqExecutionPresentation::limits($result,$lang);$result['detail']['method']=($execution['transport']??null)==='INJECTED_TEST'?'Synthetic injected response for disposable acceptance; not a live provider result.':'Server-captured Groq response; supplied input truth not independently verified; human review required.';}$json=\AIVisiory\Serialization\Json::encode($result,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);ReportBudget::assertFits($service,$result,$json,$execution!==[],$linkInventory,$gaTable);$q=$db->prepare('INSERT INTO service_runs(tenant_id,project_id,user_id,url_id,service_id,request_key,input_sha256,analyzer_version,source,state,issues,report_json) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)');$q->execute([$tenant,$project,$user,$urlId,$service,$key,$digest,$methodVersion,$result['source'],$result['status'],count($result['recommendations']),$json]);$id=(int)$db->lastInsertId();
+   if($execution){$execution['base_analysis_version']=$baseVersion;$result['version']=$methodVersion;foreach($result['recommendations'] as &$rec)$rec['analysis_version']=$methodVersion;unset($rec);$result['detail']['provider_execution']=$execution;if(is_int($execution['client_charge_cents']??null)){$test=($execution['test_only']??true)===true;$result['billing_status']=$test?'TEST_SETTLED':'CHARGED';$result['billing']=['state'=>$result['billing_status'],'charged_cents'=>$execution['client_charge_cents'],'currency'=>'USD','customer_money'=>!$test];}require_once __DIR__.'/GroqExecutionPresentation.php';$result=GroqExecutionPresentation::limits($result,$lang);$result['detail']['method']=($execution['transport']??null)==='INJECTED_TEST'?'Synthetic injected response for disposable acceptance; not a live provider result.':'Server-captured Groq response; supplied input truth not independently verified; human review required.';}$json=\AIVisiory\Serialization\Json::encode($result,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);ReportBudget::assertFits($service,$result,$json,$execution!==[],$linkInventory,$importTable);$q=$db->prepare('INSERT INTO service_runs(tenant_id,project_id,user_id,url_id,service_id,request_key,input_sha256,analyzer_version,source,state,issues,report_json) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)');$q->execute([$tenant,$project,$user,$urlId,$service,$key,$digest,$methodVersion,$result['source'],$result['status'],count($result['recommendations']),$json]);$id=(int)$db->lastInsertId();
    if($service==='monitoring')foreach($result['detail']['alerts']??[] as $alert){$hash=hash('sha256',\AIVisiory\Serialization\Json::encode([$result['url'],$alert],JSON_THROW_ON_ERROR),true);$q=$db->prepare('INSERT INTO service_alerts(tenant_id,project_id,run_id,event_sha256,evidence_json) VALUES(?,?,?,?,?) ON DUPLICATE KEY UPDATE id=id');$q->execute([$tenant,$project,$id,$hash,\AIVisiory\Serialization\Json::encode($alert,JSON_THROW_ON_ERROR)]);}
    if(isset($result['detail']['schedule'])){$s=$result['detail']['schedule'];$q=$db->prepare('INSERT INTO service_monitor_rules(tenant_id,project_id,user_id,rule_key,source_service,rules_json,interval_seconds,is_active,next_due_at) VALUES(?,?,?,?,?,?,?,?,UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE source_service=VALUES(source_service),rules_json=VALUES(rules_json),interval_seconds=VALUES(interval_seconds),is_active=VALUES(is_active),next_due_at=UTC_TIMESTAMP(),last_source_run_id=NULL');$q->execute([$tenant,$project,$user,$s['rule_key'],$s['source_service'],\AIVisiory\Serialization\Json::encode($s['rules'],JSON_THROW_ON_ERROR),$s['interval_seconds'],$s['enabled']?1:0]);}
    if(!$join)$db->commit();return ['report_id'=>$id,'replayed'=>false];
@@ -113,18 +114,21 @@ final class Store {
   if($id<1)throw new \InvalidArgumentException('INVALID_REPORT');
   // Only project imports with explicit row consent can be projected here. Downloads always use the full record.
   $fields=$gridSummary?"CASE
+    WHEN service_id='gsc' AND JSON_TYPE(report_json->'$.detail.gsc_table.sets.pages')='ARRAY'
+      THEN JSON_REMOVE(report_json,'$.detail.gsc_table.sets','$.detail.rows')
     WHEN service_id='ga4' AND JSON_TYPE(report_json->'$.detail.ga_table.rows')='ARRAY'
       THEN JSON_REMOVE(report_json,'$.detail.ga_table.rows')
     WHEN service_id='backlinks' AND JSON_TYPE(report_json->'$.detail.source_inventory.pages')='ARRAY'
       THEN JSON_REMOVE(report_json,'$.detail.source_inventory.pages','$.detail.source_inventory.hosts')
     ELSE report_json END AS report_json,
-    CASE WHEN service_id='ga4' THEN JSON_LENGTH(report_json,'$.detail.ga_table.rows')
+    CASE WHEN service_id='gsc' THEN JSON_LENGTH(report_json,'$.detail.gsc_table.sets.pages')
+      WHEN service_id='ga4' THEN JSON_LENGTH(report_json,'$.detail.ga_table.rows')
       WHEN service_id='backlinks' THEN JSON_LENGTH(report_json,'$.detail.source_inventory.pages') END AS grid_count,
     IF(service_id='backlinks',JSON_LENGTH(report_json,'$.detail.source_inventory.hosts'),NULL) AS grid_hosts":"report_json";
   $q=$db->prepare("SELECT id,service_id,source,state,created_at,url_id,$fields FROM service_runs WHERE id=? AND tenant_id=? AND project_id=? AND user_id=? LIMIT 1");
   $q->execute([$id,$tenant,$project,$user]);$row=$q->fetch(\PDO::FETCH_ASSOC);if(!$row)throw new \RuntimeException('LOCAL_REPORT_NOT_FOUND');$row['result']=json_decode($row['report_json'],true,64,JSON_THROW_ON_ERROR);unset($row['report_json']);if((int)($row['url_id']??0)>0){$u=$db->prepare('SELECT url FROM project_urls WHERE id=? AND tenant_id=? AND project_id=? LIMIT 1');$u->execute([(int)$row['url_id'],$tenant,$project]);$row['page_url']=$u->fetchColumn()?:null;}else $row['page_url']=null;if(($row['result']['source']??null)!==$row['source']||($row['result']['service']??null)!==$row['service_id'])throw new \RuntimeException('INVALID_SERVICE_REPORT');
   if(isset($row['grid_count'])){
-   $key=$row['service_id']==='ga4'?'ga_table':'source_inventory';
+   $key=match($row['service_id']){'gsc'=>'gsc_table','ga4'=>'ga_table',default=>'source_inventory'};
    $row['detail_grid']=['key'=>$key,'count'=>(int)$row['grid_count']];
    if(isset($row['grid_hosts']))$row['detail_grid']['hosts_count']=(int)$row['grid_hosts'];
    require_once __DIR__.'/ReportDetailGrid.php';

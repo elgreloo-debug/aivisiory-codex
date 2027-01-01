@@ -66,7 +66,7 @@ try {
   $route=$prefix==='detail_'&&isset($_GET['detail_only'])?'detail_only':$prefix.'fragment';
   if($_SERVER['REQUEST_METHOD']!=='GET'||!$active||!isset($_GET['project_id'],$_GET['service_report_id'])
    ||$_GET[$route]!=='1'||array_diff(array_keys($_GET),['lang','project_id','service_report_id',$route,
-      $prefix.'sort',$prefix.'dir',$prefix.'q',$prefix.'page',$prefix.'blocks'])||($_GET[$prefix.'blocks']??'1')!=='1')
+      'detail_set','detail_mode',$prefix.'sort',$prefix.'dir',$prefix.'q',$prefix.'page',$prefix.'blocks'])||($_GET[$prefix.'blocks']??'1')!=='1')
     throw new InvalidArgumentException('INVALID_REQUEST');
   session_write_close();
   echo ReportDetailGrid::render($db,$id['tenant_id'],$id['user_id'],$project,$integer('service_report_id'),$lang,$_GET);
@@ -339,6 +339,9 @@ $destinations['google-sources']='GSC · GA4';
 <input type="hidden" name="csrf" value="<?=$e($csrf)?>">
 <?php if(class_exists(ZipArchive::class)): ?>
 <label>Search Console · <?=$jump('Результаты поиска','Результати пошуку','Search results')?> (ZIP)<input type="file" name="gsc" accept=".zip"></label>
+<label><input type="checkbox" name="full_gsc_preview" value="1"> <?=$jump('Открыть весь ZIP Search Console в предпросмотре. По умолчанию до 20 строк на таблицу.',
+'Відкрити весь ZIP Search Console у попередньому перегляді. Зазвичай до 20 рядків у таблиці.',
+'Show the entire Search Console ZIP in preview. By default, each table shows up to 20 rows.')?></label>
 <p><?=$jump('Для подсказок по ключевым словам выберите в Search Console точный URL страницы из проекта. Экспортируйте веб-поиск за нужные даты без других фильтров и сохраните отчёт в истории.',
 'Для підказок щодо ключових слів виберіть у Search Console точну URL-адресу сторінки з проєкту. Експортуйте вебпошук за потрібні дати без інших фільтрів і збережіть звіт в історії.',
 'For keyword suggestions, select an exact page URL from this project in Search Console. Export web search for the dates you need without other filters and save the report to history.')?></p>
@@ -364,6 +367,22 @@ $destinations['google-sources']='GSC · GA4';
 <p class="muted"><?=$jump('Исходные файлы не сохраняются.','Вихідні файли не зберігаються.','Source files are not saved.')?></p>
 <button type="submit"><?=$jump('Посмотреть статистику','Переглянути статистику','View statistics')?></button>
 </form></details>
+<?php if(class_exists(ZipArchive::class)): ?>
+<details id="gsc-table">
+<summary>Search Console · <?=$jump('Поиск по вкладкам отчёта','Пошук за вкладками звіту','Search report tabs')?></summary>
+<p><?=$jump('Выберите ZIP с результатами веб-поиска по проекту без дополнительных фильтров. До 2 МБ и 1 000 строк на вкладке.',
+'Виберіть ZIP із результатами вебпошуку за проєктом без додаткових фільтрів. До 2 МБ і 1 000 рядків на вкладці.',
+'Choose the project Web search results ZIP with no extra filters. Up to 2 MB and 1,000 rows per tab.')?></p>
+<form action="/aivisiory/analysis-workspace?export_preview=1&amp;project_id=<?=(int)$project?>&amp;lang=<?=$e($lang)?>" method="post" enctype="multipart/form-data" target="_blank" rel="noopener">
+<input type="hidden" name="csrf" value="<?=$e($csrf)?>">
+<input type="hidden" name="export_key" value="<?=bin2hex(random_bytes(16))?>">
+<label>Search Console · ZIP<input type="file" name="gsc_table" accept=".zip" required aria-describedby="gsc-consent"></label>
+<p id="gsc-consent"><?=$jump('В личной истории проекта сохранятся URL с параметрами, запросы, даты и другие вкладки с показателями. Удалите персональные данные до загрузки. Сам ZIP не сохраняется. Срок хранения отчёта пересматривается через 180 дней.',
+'В особистій історії проєкту збережуться URL з параметрами, запити, дати й інші вкладки з показниками. Видаліть персональні дані перед завантаженням. Сам ZIP не зберігається. Строк зберігання звіту переглядають через 180 днів.',
+'Your private project history will include URLs with parameters, queries, dates and other data tabs. Remove personal data before uploading. The ZIP is discarded. Report retention is reviewed after 180 days.')?></p>
+<button type="submit" name="save_gsc_table" value="1"><?=$jump('Сохранить строки и открыть вкладки','Зберегти рядки й відкрити вкладки','Save rows and open tabs')?> →</button>
+</form></details>
+<?php endif ?>
 <details id="ga4-table">
 <summary>GA4 · <?=$jump('Таблица с поиском и сортировкой','Таблиця з пошуком і сортуванням','Searchable, sortable table')?></summary>
 <p><?=$jump('Выберите один CSV из отчёта «Заголовок страницы и класс экрана» или «Целевая страница». До 2 МБ и 10 000 строк.',

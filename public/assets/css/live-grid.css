@@ -85,3 +85,14 @@ body main #comparison_rows td a[aria-current=true]{display:inline-block;backgrou
 .aiv-live-grid .ga-presets a[aria-current=true]{background:#604bd8;color:#fff}
 .aiv-live-grid .ga-presets a:hover{text-decoration:underline}
 @media(max-width:540px){.aiv-live-grid .ga-presets a{min-height:44px}}
+
+.aiv-live-grid .gsc-tabs,.aiv-live-grid .gsc-filter{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
+.aiv-live-grid .gsc-tabs a,.aiv-live-grid .gsc-filter a{display:inline-flex;align-items:center;gap:6px;border-radius:8px;background:#f1f1fc;color:#4335af;padding:6px 10px;min-height:36px;font-size:14px;font-weight:600;text-decoration:none}
+.aiv-live-grid .gsc-tabs a[aria-current=true]{background:#604bd8;color:white}
+.aiv-live-grid .gsc-tabs span{font-size:12px;font-variant-numeric:tabular-nums}
+.aiv-live-grid .gsc-filter{justify-content:space-between}
+.aiv-live-grid .gsc-filter a,.aiv-live-grid .gsc-address-note{background:#fff2e7;color:#90410b}
+.aiv-live-grid .gsc-filter a[aria-current=true]{background:#91400a;color:white}
+.aiv-live-grid .gsc-address-note{display:inline-block;padding:2px 6px;border-radius:5px}
+.aiv-live-grid .gsc-tabs a:hover,.aiv-live-grid .gsc-filter a:hover{text-decoration:underline}
+@media(max-width:540px){.aiv-live-grid .gsc-tabs a,.aiv-live-grid .gsc-filter a{min-height:44px}}

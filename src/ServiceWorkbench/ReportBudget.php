@@ -126,12 +126,12 @@ final class ReportBudget {
   return self::isCurrentLocalDecline($service,$report,$providerExecution)?self::DECLINE_BYTES:self::DEFAULT_BYTES;
  }
  public static function assertFits(string $service,array $report,string $json,bool $providerExecution=false,
-   ?\AIVisiory\Google\LinkInventory $linkInventory=null,?\AIVisiory\Google\GaTable $gaTable=null):void{
+   ?\AIVisiory\Google\LinkInventory $linkInventory=null,\AIVisiory\Google\GaTable|\AIVisiory\Google\GscTable|null $importTable=null):void{
   $limit=self::limit($service,$report,$providerExecution);
-  if($gaTable!==null){
-   if($service!=='ga4'||$providerExecution||!$gaTable::eligible($report)||$report['detail']['ga_table']!==$gaTable->table)
+  if($importTable!==null){
+   if($service!==$importTable::SERVICE||$providerExecution||!$importTable::eligible($report)||$report['detail'][$importTable::KEY]!==$importTable->table)
     throw new \InvalidArgumentException('INVALID_GOOGLE_EXPORT');
-   $limit=self::DEFAULT_BYTES+$gaTable->bytes;
+   $limit=self::DEFAULT_BYTES+$importTable->bytes;
   }
   if($linkInventory!==null){
    if($service!=='backlinks'||$providerExecution||!$linkInventory::eligible($report)

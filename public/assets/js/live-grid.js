@@ -58,7 +58,7 @@
       url.search = new URLSearchParams(new FormData(form)).toString();
       return url;
     }
-    async function refresh(url, append = false, focusKey = '') {
+    async function refresh(url, append = false, focusKey = '', switchTo = '') {
       if (url.origin !== location.origin || url.pathname !== location.pathname) return;
       if (append && activeQuery !== input.value.trim()) return refresh(query());
       cancel();
@@ -70,7 +70,7 @@
       root.setAttribute('aria-busy', 'true');
       feedback.textContent = root.dataset.busy;
       url.searchParams.set(p + 'fragment', '1');
-      url.searchParams.set(p + 'q', input.value.trim());
+      url.searchParams.set(p + 'q', switchTo ? '' : input.value.trim());
       url.hash = '';
       try {
         const response = await fetch(url, {
@@ -86,6 +86,13 @@
         if (body.childElementCount !== 1 || next?.dataset.gridResult !== p ||
             !next.querySelector('[data-grid-count]') || next.querySelector('script,iframe,object,embed,base')) throw Error();
         const oldScroll = result.querySelector('.table-scroll')?.scrollLeft || 0;
+        const setField = form.elements.namedItem(p + 'set');
+        const activeSet = next.querySelector('[data-active-set]')?.dataset.activeSet;
+        if (setField && activeSet !== (switchTo || setField.value)) throw Error();
+        const modeField = form.elements.namedItem(p + 'mode');
+        const activeMode = next.querySelector('[data-active-mode]')?.dataset.activeMode;
+        if (modeField && (activeMode !== url.searchParams.get(p + 'mode') ||
+            (append && activeMode !== modeField.value))) throw Error();
         let firstAdded;
         if (append) {
           const currentRows = result.querySelector('tbody');
@@ -114,8 +121,15 @@
         form.elements.namedItem(p + 'sort').value = result.dataset.sort;
         form.elements.namedItem(p + 'dir').value = result.dataset.dir;
         const scroll = result.querySelector('.table-scroll');
-        if (scroll) scroll.scrollLeft = oldScroll;
-        if (focusKey) {
+        if (scroll) scroll.scrollLeft = switchTo ? 0 : oldScroll;
+        if (modeField) modeField.value = activeMode;
+        if (switchTo) {
+          input.value = '';
+          setField.value = switchTo;
+          result.querySelector('[data-grid-set][aria-current="true"]')?.focus({preventScroll:true});
+        } else if (focusKey.startsWith('mode:')) {
+          [...result.querySelectorAll('[data-grid-mode]')].find(a => a.dataset.gridMode === focusKey.slice(5))?.focus({preventScroll:true});
+        } else if (focusKey) {
           const focus = [...result.querySelectorAll('[data-grid-sort]')].find(a => a.dataset.gridSort === focusKey);
           focus?.focus({preventScroll:true});
         } else if (firstAdded) {
@@ -152,6 +166,20 @@
       refresh(query());
     });
     root.addEventListener('click', event => {
+      const tab = event.target.closest('a[data-grid-set]');
+      if (tab && result.contains(tab) && form.elements.namedItem(p + 'set') &&
+          event.button === 0 && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) {
+        event.preventDefault();
+        refresh(new URL(tab.href), false, '', tab.dataset.gridSet);
+        return;
+      }
+      const mode = event.target.closest('a[data-grid-mode]');
+      if (mode && result.contains(mode) && form.elements.namedItem(p + 'mode') &&
+          event.button === 0 && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) {
+        event.preventDefault();
+        refresh(new URL(mode.href), false, 'mode:' + mode.dataset.gridMode);
+        return;
+      }
       const preset = event.target.closest('a[data-grid-preset]');
       if (preset && result.contains(preset) && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) {
         event.preventDefault();

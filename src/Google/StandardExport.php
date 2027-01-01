@@ -257,7 +257,7 @@ final class StandardExport
         $result['scope']=SearchExportScope::classify($filters,$pages,$clicks,$impressions,$position);
         $result['calendar_weeks']=SearchExportScope::weeks($days);
         if (isset($tables['appearance'])) $result['appearance']=$tables['appearance'];
-        // Labels are preview-only. A page, country or device table is never joined to dates or queries.
+        // Summary imports exclude these labels. Explicit table imports keep each dimension separate.
         foreach (['page'=>'pages','device'=>'devices','country'=>'countries'] as $dimension=>$key) {
             if (!isset($tables[$key])) continue;
             $result[$key]=$tables[$key];

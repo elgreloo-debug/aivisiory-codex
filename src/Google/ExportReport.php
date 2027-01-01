@@ -8,21 +8,23 @@ final class ExportReport
 {
     public static function upload(string $host,string $lang,\PDO $db,int $tenant,int $user,int $project): void
     {
-        if(array_key_exists('save_ga_table',$_POST)||isset($_FILES['ga_table'])){
+        $gscTable=array_key_exists('save_gsc_table',$_POST)||isset($_FILES['gsc_table']);
+        if($gscTable||array_key_exists('save_ga_table',$_POST)||isset($_FILES['ga_table'])){
             $status='invalid';
-            $file=$_FILES['ga_table']??[];
-            if(($_POST['save_ga_table']??null)==='1'&&!array_diff(array_keys($_POST),['csrf','export_key','save_ga_table'])
-                &&is_string($_POST['export_key']??null)&&array_keys($_FILES)===['ga_table']
+            $field=$gscTable?'gsc_table':'ga_table';
+            $file=$_FILES[$field]??[];
+            if(($_POST['save_'.$field]??null)==='1'&&!array_diff(array_keys($_POST),['csrf','export_key','save_'.$field])
+                &&is_string($_POST['export_key']??null)&&array_keys($_FILES)===[$field]
                 &&($file['error']??null)===UPLOAD_ERR_OK&&$file['size']<=2097152&&is_uploaded_file($file['tmp_name'])){
-                require_once __DIR__.'/GaTable.php';
+                require_once __DIR__.($gscTable?'/GscTable.php':'/GaTable.php');
                 try{
-                    $table=GaTable::parse(file_get_contents($file['tmp_name']),$host);
+                    $table=$gscTable?GscTable::parse($file['tmp_name'],$host):GaTable::parse(file_get_contents($file['tmp_name']),$host);
                     $result=$table->save($db,$tenant,$user,$project,$lang,$_POST['export_key']);
                     $query=http_build_query(['project_id'=>$project,'lang'=>$lang,'service_report_id'=>$result['report_id']]);
                     header('Location: /aivisiory/analysis-workspace?'.$query.'#detail_rows',true,303);
                     return;
                 }catch(\InvalidArgumentException|\DomainException $e){
-                    $status='ga_table';
+                    $status=$field;
                 }catch(\RuntimeException $e){
                     if($e->getMessage()!=='LOCAL_ANALYSIS_RATE_LIMIT')throw $e;
                     $status='limited';
@@ -112,11 +114,11 @@ final class ExportReport
         if ($status==='limited') http_response_code(429);
         elseif ($status || !array_filter($reports)) http_response_code(422);
         self::render($reports,$host,$lang,false,$project,$saved,$status,$missingDates,
-            ($_POST['full_link_preview']??'')==='1');
+            ($_POST['full_link_preview']??'')==='1',($_POST['full_gsc_preview']??'')==='1');
     }
 
     public static function render(array $reports,string $host,string $lang,bool $offline=false,
-        int $project=0,array $saved=[],?string $status=null,bool $missingDates=false,bool $fullLinks=false): void
+        int $project=0,array $saved=[],?string $status=null,bool $missingDates=false,bool $fullLinks=false,bool $fullSearch=false): void
     {
         $t=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk'=>$uk,default=>$en};
         $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
@@ -148,11 +150,12 @@ final class ExportReport
         $clickLabel=$t('Клики','Кліки','Clicks');
         $impressionLabel=$t('Показы','Покази','Impressions');
         $positionLabel=$t('Позиция','Позиція','Position');
-        $table=static function($label,$rows,bool $daily=false) use ($e,$n,$clickLabel,$impressionLabel,$positionLabel,$dateText) {
+        $limitSearch=!$offline&&$project>0&&!$fullSearch;
+        $table=static function($label,$rows,bool $daily=false) use ($e,$n,$clickLabel,$impressionLabel,$positionLabel,$dateText,$limitSearch) {
             echo '<div class="scroll" tabindex="0"><table><thead><tr>';
             foreach ([$label,$impressionLabel,$clickLabel,'CTR',$positionLabel] as $head) echo '<th>'.$e($head).'</th>';
             echo '</tr></thead><tbody>';
-            foreach ($rows as $key=>$r) {
+            foreach ($limitSearch?array_slice($rows,0,20,true):$rows as $key=>$r) {
                 // Keep raw ISO values copyable in the daily data table.
                 $attributes=$daily?' title="'.$e($dateText($key)).'" aria-label="'.$e($dateText($key)).'"':'';
                 echo '<tr><td'.$attributes.'>'.$e($r['query']??$key).'</td><td>'.$n($r['impressions']).'</td><td>'.$n($r['clicks']).'</td><td>'.
@@ -184,6 +187,9 @@ if (!$offline && $project>0) {
 <?php if ($linkMode && !$offline && $project): ?>
 <a href="/aivisiory/analysis-workspace?project_id=<?=$project?>&amp;lang=<?=$e($lang)?>&amp;focus_service=backlinks#service-workbench"><?=$t('Проверить ссылки на страницу','Перевірити посилання на сторінку','Review links to a page')?> →</a>
 <?php endif ?>
+<?php if(!$offline&&$project&&($search['scope']['kind']??null)==='project'): ?>
+<a href="/aivisiory/analysis-workspace?project_id=<?=$project?>&amp;lang=<?=$e($lang)?>#gsc-table"><?=$t('Поиск по вкладкам Search Console','Пошук за вкладками Search Console','Search all Search Console tabs')?> →</a>
+<?php endif ?>
 <?php if ($search): ?><a href="#ge-search">Search Console</a><?php endif ?>
 <?php if(!$offline&&$project&&($ga||$landing)): ?>
 <a href="/aivisiory/analysis-workspace?project_id=<?=$project?>&amp;lang=<?=$e($lang)?>#ga4-table"><?=$t('Поиск по всем строкам GA4','Пошук за всіма рядками GA4','Search all GA4 rows')?> →</a>
@@ -214,6 +220,9 @@ $href=\AIVisiory\ServiceWorkbench\Text::link($project,$lang,$item['id']).'#servi
 <p><?=$t('Данные из файлов. Отчёт не сохраняется в истории.','Дані з файлів. Звіт не зберігається в історії.','File data. This report is not saved in history.')?></p>
 <?php if ($status): ?>
 <p role="alert"><?=match($status){
+    'gsc_table'=>$t('Выберите ZIP Search Console для домена проекта. Нужен веб-поиск без дополнительных фильтров, с вкладками фильтров, дат, страниц и запросов.',
+        'Виберіть ZIP Search Console для домену проєкту. Потрібен вебпошук без додаткових фільтрів із вкладками фільтрів, дат, сторінок і запитів.',
+        'Choose the Search Console ZIP for this project domain. Use Web search without extra filters and include the filters, dates, pages and queries tabs.'),
     'ga_table'=>$t('Нужен CSV GA4 с заголовками или страницами входа. Проверьте домен, даты и названия столбцов.',
         'Потрібен CSV GA4 із заголовками або сторінками входу. Перевірте домен, дати й назви стовпців.',
         'Choose a GA4 page title or landing page CSV. Check the property domain, dates and column names.'),
@@ -280,7 +289,14 @@ $card($t('С датой обхода','З датою обходу','With crawl d
 <?php endif ?>
 <?php if ($search): ?>
 <section id="ge-search"><h2>Search Console</h2><p><?=$period($search)?></p>
-<?php $kind=$search['scope']['kind']??'unspecified'; ?>
+<?php $kind=$search['scope']['kind']??'unspecified';
+if($limitSearch&&max(array_map(fn($k)=>count($search[$k]??[]),['pages','days','countries','devices','appearance','ctr_opportunities','ranking_opportunities','alerts']))>20): ?>
+<p data-gsc-preview-limit="20"><?=$t(
+    'В каждой таблице и списке показано до 20 строк. Итоги и количество строк рассчитаны по всей выгрузке. Полный предпросмотр можно выбрать при загрузке ZIP.',
+    'У кожній таблиці та списку показано до 20 рядків. Підсумки й кількість рядків обчислено за всім експортом. Повний перегляд можна вибрати під час завантаження ZIP.',
+    'Each table and list shows up to 20 rows. Totals and row counts cover the entire export. Select full preview at upload to see every row.'
+)?></p>
+<?php endif ?>
 <p class="ge-scope" data-gsc-scope="<?=$e($kind)?>"><?php
 echo match($kind){
     'page'=>$t('Фильтр по странице. Дни и запросы относятся к этому URL.','Фільтр за сторінкою. Дні та запити належать цій URL-адресі.','Page filter. Days and queries are scoped to this URL.').' <b>'.$e($search['scope']['url']).'</b>',
@@ -373,7 +389,7 @@ usort($items,static fn($a,$b)=>$b['impressions']<=>$a['impressions']);?>
 <section id="decline_detection"><h2><?=$t('Снижения кликов от 20%','Зниження кліків від 20%','Click drops of at least 20%')?> · <?=count($search['alerts'])?></h2>
 <p><?=$t('Сравните те же дни недели. Причина снижения по одному отчёту неизвестна.','Порівняйте ті самі дні тижня. Причина зниження за одним звітом невідома.','Compare the same weekdays. One report cannot establish a cause.')?></p>
 <?php $alerts=$search['alerts'];usort($alerts,static fn($a,$b)=>$a['change_percent']<=>$b['change_percent']);
-foreach ($alerts as $row): ?>
+foreach ($limitSearch?array_slice($alerts,0,20):$alerts as $row): ?>
 <div class="item"><span><?=$date($row['previous_date'])?> → <?=$date($row['date'])?></span><span><?=$n($row['previous'])?> → <?=$n($row['current'])?></span><b><?=$n($row['change_percent'],2)?>%</b></div>
 <?php endforeach ?></section>
 <?php endif ?>

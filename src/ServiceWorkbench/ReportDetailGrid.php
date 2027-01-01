@@ -37,6 +37,22 @@ final class ReportDetailGrid
     public const WHERE=" WHERE r.tenant_id=? AND r.user_id=? AND r.project_id=? AND r.id=?
         AND BINARY (r.report_json->>'$.service')=BINARY r.service_id
         AND BINARY (r.report_json->>'$.source')=BINARY r.source
+        AND (r.service_id<>'gsc' OR JSON_CONTAINS_PATH(r.report_json,'one','$.detail.gsc_table')=0 OR (
+            BINARY r.source='USER_IMPORTED' AND r.state='PARTIAL' AND r.url_id IS NULL
+            AND BINARY (r.report_json->>'$.status')='PARTIAL'
+            AND BINARY (r.report_json->>'$.scope')='SUPPLIED_DATASET'
+            AND BINARY (r.report_json->>'$.billing_status')='NOT_BILLABLE'
+            AND JSON_CONTAINS_PATH(r.report_json,'one','$.detail.provider_execution','$.detail.groq_import_receipt')=0
+            AND BINARY (r.report_json->>'$.version')='gsc-project-export-v2'
+            AND BINARY (r.report_json->>'$.detail.method')='PROJECT_DAILY_TOTALS'
+            AND BINARY (r.report_json->>'$.detail.dimension')='date'
+            AND BINARY (r.report_json->>'$.detail.gsc_table.version')='gsc-project-tables-v1'
+            AND JSON_TYPE(r.report_json->'$.detail.rows')='ARRAY'
+            AND JSON_LENGTH(r.report_json,'$.detail.rows') BETWEEN 1 AND 1000
+            AND JSON_TYPE(r.report_json->'$.detail.gsc_table.sets.pages')='ARRAY'
+            AND JSON_LENGTH(r.report_json,'$.detail.gsc_table.sets.pages')=r.report_json->'$.detail.projections.page.rows'
+            AND JSON_TYPE(r.report_json->'$.detail.gsc_table.sets.queries')='ARRAY'
+            AND JSON_LENGTH(r.report_json,'$.detail.gsc_table.sets.queries') BETWEEN 1 AND 1000))
         AND (r.service_id<>'ga4' OR JSON_CONTAINS_PATH(r.report_json,'one','$.detail.ga_table')=0 OR (
             BINARY r.source='USER_IMPORTED' AND r.state='PARTIAL' AND r.url_id IS NULL
             AND BINARY (r.report_json->>'$.status')='PARTIAL'
@@ -162,7 +178,7 @@ final class ReportDetailGrid
     {
         $key=self::rowKey($saved['service_id']??'');
         $grid=$saved['detail_grid']??null;
-        if(in_array($grid['key']??null,['ga_table','source_inventory'],true)){
+        if(in_array($grid['key']??null,['ga_table','gsc_table','source_inventory'],true)){
             $r=$saved['result']??[];
             $d=$r['detail']??[];
             $n=$grid['count']??null;
@@ -170,6 +186,9 @@ final class ReportDetailGrid
                 ||($r['status']??'')!=='PARTIAL'||($r['service']??null)!==($saved['service_id']??'')
                 ||($r['source']??'')!=='USER_IMPORTED'||($r['scope']??'')!=='SUPPLIED_DATASET'
                 ||($r['billing_status']??'')!=='NOT_BILLABLE'||isset($d['provider_execution'])||isset($d['groq_import_receipt']))return false;
+            if($grid['key']==='gsc_table')return $r['service']==='gsc'&&$n<=1000&&($r['version']??null)==='gsc-project-export-v2'
+                &&($d['method']??null)==='PROJECT_DAILY_TOTALS'&&($d['dimension']??null)==='date'
+                &&($d['projections']['page']['rows']??0)===$n;
             if($grid['key']==='source_inventory')return $key==='links'&&$n<=20000
                 &&($r['version']??'')==='gsc-link-sources-v1'&&($d['method']??'')==='GSC_LINKING_PAGES'
                 &&($r['metrics']['source_pages']??null)===$n&&($r['metrics']['source_hosts']??null)===($grid['hosts_count']??0);
@@ -178,6 +197,11 @@ final class ReportDetailGrid
                 ['ga4-landing-totals-v1','PROJECT_LANDING_TOTALS']=>isset($r['metrics']['sessions']),
                 default=>false
             };
+        }
+        if(($saved['service_id']??null)==='gsc'&&isset($saved['result']['detail']['gsc_table'])){
+            require_once __DIR__.'/../Google/GscTable.php';
+            return ($saved['state']??'PARTIAL')==='PARTIAL'&&!isset($saved['url_id'])
+                &&\AIVisiory\Google\GscTable::eligible($saved['result']);
         }
         if(($saved['service_id']??null)==='ga4'&&isset($saved['result']['detail']['ga_table'])){
             require_once __DIR__.'/../Google/GaTable.php';
@@ -278,6 +302,13 @@ final class ReportDetailGrid
             r.report_json->>'$.detail.scope' AS data_scope,
             r.report_json->>'$.detail.method' AS detail_method,
             r.report_json->>'$.detail.ga_table.kind' AS ga_kind,
+            IF(r.service_id='gsc' AND JSON_CONTAINS_PATH(r.report_json,'one','$.detail.gsc_table'),
+                JSON_OBJECT('days',JSON_LENGTH(r.report_json,'$.detail.rows'),
+                    'pages',JSON_LENGTH(r.report_json,'$.detail.gsc_table.sets.pages'),
+                    'queries',JSON_LENGTH(r.report_json,'$.detail.gsc_table.sets.queries'),
+                    'countries',JSON_LENGTH(r.report_json,'$.detail.gsc_table.sets.countries'),
+                    'devices',JSON_LENGTH(r.report_json,'$.detail.gsc_table.sets.devices'),
+                    'appearance',JSON_LENGTH(r.report_json,'$.detail.gsc_table.sets.appearance')),NULL) AS search_sets,
             JSON_TYPE(r.report_json->'$.metrics.equal_hash_groups')='INTEGER' AS hash_coverage,
             IF(r.service_id='decline_detection',JSON_LENGTH(r.report_json,'$.detail.alerts')>20
                 AND r.report_json->>'$.detail.data_quality.recommendations_suppressed'='false'
@@ -299,6 +330,7 @@ final class ReportDetailGrid
         $record=$meta->fetch(\PDO::FETCH_ASSOC);
         $service=$record['service_id']??'';
         if(!isset(self::SETS[$service]))throw new \RuntimeException('LOCAL_REPORT_NOT_FOUND');
+        if((isset($input['detail_set'])||isset($input['detail_mode']))&&!isset($record['search_sets']))throw new \InvalidArgumentException('INVALID_REQUEST');
         if($service==='backlinks'&&($record['detail_method']??null)==='GSC_LINKING_PAGES'){
             if(isset($input['overlap_fragment'])||isset($input['detail_fragment'],$input['hosts_fragment']))
                 throw new \InvalidArgumentException('INVALID_REQUEST');
@@ -311,6 +343,10 @@ final class ReportDetailGrid
             return OverlapGrid::render($db,$scope,$lang,$input,$record);
         }
         if(isset($input['overlap_fragment']))throw new \InvalidArgumentException('INVALID_REQUEST');
+        if($service==='gsc'&&isset($record['search_sets'])){
+            require_once __DIR__.'/GscTableGrid.php';
+            return GscTableGrid::render($db,$scope,$lang,$input,json_decode($record['search_sets'],true,4,JSON_THROW_ON_ERROR));
+        }
         if($service==='ga4'&&isset($record['ga_kind'])){
             require_once __DIR__.'/GaTableGrid.php';
             return GaTableGrid::render($db,$scope,$lang,$input,$record['ga_kind']==='landing');

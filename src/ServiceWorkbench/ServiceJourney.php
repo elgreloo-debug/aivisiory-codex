@@ -35,6 +35,7 @@ final class ServiceJourney
         $r=$saved['result'];
         if(!self::group($r['service']))return $saved;
         $saved['journey']=self::guide($r,$lang);
+        if(($saved['detail_grid']['key']??null)==='gsc_table'||isset($r['detail']['gsc_table']))$saved['journey']['export_gsc_table']=true;
         if(($saved['detail_grid']['key']??null)==='ga_table'||isset($r['detail']['ga_table']))$saved['journey']['export_ga_table']=true;
         // The HTML renderer localizes its own copy. Keep comparisons on the full stored report.
         if($view!=='html'){
@@ -52,6 +53,7 @@ final class ServiceJourney
         if(!$previous)return $saved;
         $saved['journey']['previous']=$previous;
         // These grouped CSV files lack the URL/channel or source/target pairs required for comparisons.
+        if(!empty($saved['journey']['export_gsc_table']))return $saved;
         if(in_array($r['detail']['method']??null,['PROJECT_TITLE_TOTALS','PROJECT_LANDING_TOTALS','GSC_LINKING_PAGES'],true))return $saved;
         if(!isset(DatasetComparison::DIMENSIONS[$r['service']])
             &&!in_array($r['service'],SavedMetricComparison::SERVICES,true))return $saved;

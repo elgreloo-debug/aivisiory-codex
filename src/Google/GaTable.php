@@ -2,14 +2,13 @@
 declare(strict_types=1);
 namespace AIVisiory\Google;
 
-use AIVisiory\Security\Security;
-use AIVisiory\ServiceWorkbench\Store;
-require_once __DIR__.'/StandardExport.php';
-require_once __DIR__.'/../ServiceWorkbench/Store.php';
+require_once __DIR__.'/SavesProjectTable.php';
 
 /** A separate CSV opt-in. A GA4 label does not establish a checked project URL. */
 final class GaTable
 {
+    use SavesProjectTable;
+    public const SERVICE='ga4',KEY='ga_table';
     public const VERSION='ga4-csv-table-v1';
 
     private function __construct(
@@ -45,22 +44,6 @@ final class GaTable
         $json=json_encode($table,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
         if(!$rows||count($rows)>10000||strlen($json)>12582912)throw new \InvalidArgumentException('INVALID_GOOGLE_EXPORT');
         return new self($host,$data+['_input_origin'=>'USER_IMPORTED'],$table,hash('sha256',$json),strlen($json));
-    }
-
-    public function save(\PDO $db,int $tenant,int $user,int $project,string $lang,string $nonce):array
-    {
-        if(!preg_match('/^[a-f0-9]{32}$/D',$nonce))throw new \InvalidArgumentException('INVALID_EXPORT_KEY');
-        $key=substr(hash('sha256',self::VERSION.'/'.$nonce.'/'.$this->digest.'/'.json_encode($this->summary,JSON_THROW_ON_ERROR)),0,32);
-        $db->beginTransaction();
-        try{
-            Security::lockProjectAccess($db,$tenant,$user,$project,activeOnly:true);
-            $result=Store::saveWithinTransaction($db,$tenant,$user,$project,'ga4',$this->summary,$key,$lang,gaTable:$this);
-            $db->commit();
-            return $result;
-        }catch(\Throwable $e){
-            if($db->inTransaction())$db->rollBack();
-            throw $e;
-        }
     }
 
     public static function eligible(array $r):bool

@@ -21,6 +21,8 @@
  function openPageSpeed(){
   const exports=byId('standard-google-export');
   if(exports&&location.hash==='#standard-google-export')exports.open=true;
+  const tabs=byId('gsc-table');
+  if(tabs&&location.hash==='#gsc-table')tabs.open=true;
   const ga=byId('ga4-table');
   if(ga&&location.hash==='#ga4-table')ga.open=true;
   const links=byId('gsc-external-links');

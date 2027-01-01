@@ -141,6 +141,12 @@ final class CompactServiceResponse
             require_once __DIR__.'/GraphPages.php';
             return GraphPages::compact($saved);
         }
+        if($service==='gsc'&&isset($saved['result']['detail']['gsc_table'])){
+            if(!ReportDetailGrid::eligible($saved))return $saved;
+            $saved['detail_grid']=['key'=>'gsc_table','count'=>count($saved['result']['detail']['gsc_table']['sets']['pages'])];
+            unset($saved['result']['detail']['gsc_table'],$saved['result']['detail']['rows']);
+            return $saved;
+        }
         if($service==='ga4'&&isset($saved['result']['detail']['ga_table'])){
             if(!ReportDetailGrid::eligible($saved))return $saved;
             $saved['detail_grid']=['key'=>'ga_table','count'=>count($saved['result']['detail']['ga_table']['rows'])];
