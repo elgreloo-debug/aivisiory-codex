@@ -208,7 +208,7 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                         labels=json.loads(tab.locator('#factor-index-data').text_content())
                         assert len(labels)==349 and labels['A01']=={'ru':'Коды ответа HTTP','uk':'Коди відповіді HTTP','en':'HTTP status codes'}[locale],labels['A01']
                         panel=tab.locator('#client-launch')
-                        html='<html><head><title>Tea</title></head><body><main><p>Tea is a drink.</p><img src="/image.jpg"></main></body></html>'
+                        html='<html><head><title>Tea</title></head><body><main><p>Tea is a drink.</p><button>Tea</button><img src="/image.jpg"></main></body></html>'
                         if locale=='ru':
                             tab.set_input_files('#client-html-copy',dict(name='text.html',mimeType='text/html',buffer=html.encode()))
                             expect(tab.locator('#analysis-html')).to_have_value(html)
@@ -244,7 +244,7 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                             assert len(counts)==count and counts==sorted(counts,reverse=True) and counts[0]>0
                             seo=panel.locator('#client-result-list li[data-service=page_seo] a')
                             old=seo.get_attribute('href')
-                            html=html.replace('Tea is a drink.', 'Updated page.').replace('<main>','<main><h1>Tea</h1>')
+                            html=html.replace('Tea is a drink.', 'Updated page.').replace('<main>','<main><h1>Tea</h1><button></button><input type="search">')
                             rerun.click()
                             expect(tab.locator('#analysis-html')).to_have_value(html)
                             tab.locator('#client-follow-up').wait_for(timeout=60000)
@@ -261,9 +261,23 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                             panel.locator('ol a[href*=service_report_id]').nth(17).wait_for(timeout=60000)
                             assert requests==[201]*36,requests
                             changes=panel.locator('#client-verification')
-                            expect(changes.locator('a')).to_have_count(2)
-                            assert changes.locator('a').first.get_attribute('href')==old
+                            expect(changes.locator('a[href*=service_report_id]')).to_have_count(2)
+                            assert changes.locator('a[href*=service_report_id]').first.get_attribute('href')==old
                             expect(changes).to_contain_text(re.compile(r'(Resolved|Виправлено) · [1-9]'))
+                            changes.locator('summary').first.click()
+                            groups=changes.locator('[data-delta-count]')
+                            counts=groups.evaluate_all('(nodes)=>nodes.map(el=>Number(el.dataset.deltaCount))')
+                            assert len(counts)>=2 and counts==sorted(counts,reverse=True),counts
+                            expect(changes.locator('[data-delta=resolved_issues]')).to_contain_text('H1')
+                            expect(changes.locator('[data-delta=new_issues] a')).to_have_count(1)
+                            expect(changes.locator('[data-delta=first_issues] a')).to_have_count(1)
+                            assert not re.search(r'\b[A-Z]+_[A-Z_]+\b',changes.inner_text())
+                            jump=changes.locator('[data-delta=persistent_issues] a[href^="#batch-issue-"]').first
+                            target=tab.locator(jump.get_attribute('href',timeout=2500))
+                            jump.click()
+                            expect(target).to_have_attribute('open','')
+                            expect(target.locator('summary')).to_be_focused()
+                            assert tab.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
                             tab.fill('#analysis-html','<p>Private draft</p>')
                             rerun.click()
                             expect(tab.locator('#analysis-html')).to_have_value('<p>Private draft</p>')

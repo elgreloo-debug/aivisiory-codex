@@ -359,8 +359,10 @@
    const base=comparableBaseline(previous,row);
    if(!base)continue;
    const {service,saved}=row,r=saved.result,b=base.result;
+   const changedRules=b.detail?.diagnostics?.rule_version!==r.detail?.diagnostics?.rule_version;
    const old=new Map(b.checks.map(c=>[c.code,c.status]));
    for(const c of r.checks){
+    if(changedRules&&['FORM_LABELS','INTERACTIVE_NAMES'].includes(c.code))continue;
     const before=old.get(c.code);
     if(before==='ISSUE'&&c.status==='PASS'||before==='PASS'&&c.status==='ISSUE')
      changes.push({service,code:c.code,fixed:c.status==='PASS'});

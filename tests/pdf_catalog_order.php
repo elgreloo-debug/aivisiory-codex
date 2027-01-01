@@ -2,6 +2,7 @@
 declare(strict_types=1);
 // Run with a fresh, empty temporary directory. No network or customer records.
 require_once __DIR__.'/../src/PageSet/PageSetPdf.php';
+require_once __DIR__.'/../src/ServiceWorkbench/Executor.php';
 use AIVisiory\ServiceWorkbench\Pdf;
 use AIVisiory\PageSet\{PageSetPdf,PageSetText};
 if(PHP_SAPI!=='cli'||!isset($argv[1])||!is_dir($argv[1])||count(scandir($argv[1]))!==2)exit(77);
@@ -50,13 +51,18 @@ foreach(['en'=>'Upper limit for good results','ru'=>'Верхняя границ
     pdfCheck(!preg_match('/good_max|source_index|invalid_targets|\[0\]/',implode("\n",$lines)),"raw keys $lang");
     $file="$dir/$lang-page_seo.pdf";
     $tree=pdfRead('pdfinfo -struct-text',$file);
-    pdfCheck(substr_count($tree,'H3 (block)')===89,"check headings $lang");
-    foreach(['C11','C12','C19'] as $id){
-        pdfCheck(preg_match_all('~H3 \(block\)\s+"'.$id.' — ~u',$tree)===1,"$id heading $lang");
+    $fixture=json_decode(file_get_contents('tests/fixtures/service_inputs_v276.json'),true,32,JSON_THROW_ON_ERROR);
+    $report=\AIVisiory\ServiceWorkbench\Executor::run('page_seo',$fixture['inputs']['page_seo'],7,$lang,['url'=>$fixture['url']]);
+    $codes=array_column($report['checks'],'code');
+    pdfCheck(count(array_unique($codes))===90&&!array_diff(['C11','C12','C19','E14'],$codes),"SEO checks $lang");
+    pdfCheck(substr_count($tree,'H3 (block)')===count($codes),"check headings $lang");
+    foreach($codes as $id){
+        $name=preg_quote(\AIVisiory\ServiceWorkbench\PdfText::checkTitle($id,$lang),'~');
+        pdfCheck(preg_match_all('~H3 \(block\)\s+"'.$name.' — ~u',$tree)===1,"$id heading $lang");
     }
     pdfCheck(preg_match('/^Pages:\s+(\d+)/m',pdfRead('pdfinfo',$file),$match)&&$match[1]<=12,"compact SEO $lang");
 }
-echo "PASS nested labels, literal search terms, SEO page budget and 89 headings per language\n";
+echo "PASS nested labels, literal search terms, SEO page budget and 90 unique headings per language\n";
 $rec=['service'=>'page_seo','data_source'=>'USER_SUPPLIED_HTML'];
 foreach([0,99] as $amount){
     $cost=['status'=>'UNKNOWN_NOT_ZERO','currency'=>'EUR','amount'=>$amount,'source'=>'supplier'];

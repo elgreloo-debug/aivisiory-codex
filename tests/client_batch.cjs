@@ -48,6 +48,15 @@ assert.equal(headingReading(reading,input.url),null);
   r=>r.data={html:input.html,http_evidence:{}},r=>r.saved.result.checks.push(r.saved.result.checks[0])]){
   const wrong=structuredClone(before);tamper(wrong[0]);assert.deepEqual(compare(wrong,b.rows),[]);assert.equal(verify(wrong),undefined);
  }
+ // The local summary must not claim a fix caused by an updated label algorithm.
+ const older=structuredClone(before),newer=structuredClone(b.rows);
+ for(const row of [older[0],newer[0]])row.saved.result.checks[0].code='FORM_LABELS';
+ newer[0].saved.result.detail={diagnostics:{rule_version:'labels-v2'}};
+ assert.deepEqual(compare(older,newer),[]);
+ older[0].saved.result.detail={diagnostics:{rule_version:'labels-v1'}};
+ assert.deepEqual(compare(older,newer),[]);
+ older[0].saved.result.detail.diagnostics.rule_version='labels-v2';
+ assert.equal(compare(older,newer)[0].fixed,true);
  before[0].saved.result.url+='2';assert.equal(compare(before,b.rows).length,0);
  const stop=create(input);
  await stop.run(async()=>{throw {status:429};},()=>{},()=>true);
