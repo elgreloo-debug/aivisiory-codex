@@ -18,6 +18,8 @@ final class ReportDetailGrid
         'keyword_research'=>'keywords',
         'keyword_recommendations'=>'keywords',
         'backlinks'=>'links',
+        'content_gaps'=>'gap_evidence',
+        'competitor_analysis'=>'gap_evidence',
         'gsc'=>'rows',
         'gsc_queries'=>'rows',
         'ga4'=>'rows',
@@ -48,6 +50,20 @@ final class ReportDetailGrid
                 AND JSON_TYPE(r.report_json->'$.detail.clusters')='ARRAY'
                 AND JSON_TYPE(r.report_json->'$.detail.keywords')='ARRAY'
                 AND JSON_TYPE(r.report_json->'$.detail.keywords[0].keyword')='STRING')))
+        AND (r.service_id NOT IN ('content_gaps','competitor_analysis') OR (
+            BINARY r.source IN ('USER_IMPORTED','USER_SUPPLIED_DATA') AND r.state='PARTIAL'
+            AND BINARY (r.report_json->>'$.status')='PARTIAL'
+            AND COALESCE(JSON_TYPE(r.report_json->'$.detail.provider_execution'),'NULL')='NULL'
+            AND COALESCE(JSON_TYPE(r.report_json->'$.detail.groq_import_receipt'),'NULL')='NULL'
+            AND JSON_TYPE(r.report_json->'$.detail.period.start')='STRING'
+            AND JSON_TYPE(r.report_json->'$.detail.period.end')='STRING'
+            AND JSON_TYPE(r.report_json->'$.detail.gap_evidence')='ARRAY'
+            AND JSON_TYPE(r.report_json->'$.detail.gap_evidence[0].keyword')='STRING'
+            AND JSON_TYPE(r.report_json->'$.detail.pages')='OBJECT'
+            AND JSON_LENGTH(r.report_json,'$.detail.pages') BETWEEN 2 AND 25
+            AND NOT EXISTS (SELECT 1 FROM JSON_TABLE(r.report_json,'$.detail.pages.*'
+                COLUMNS(first_term LONGTEXT PATH '$[0]')) AS lists
+                WHERE lists.first_term IS NULL OR lists.first_term='')))
         AND (r.service_id<>'ai_mentions' OR (BINARY r.source='USER_IMPORTED_AI_OBSERVATIONS'
             AND COALESCE(JSON_TYPE(r.report_json->'$.detail.groq_import_receipt'),'NULL')='NULL'
             AND JSON_TYPE(r.report_json->'$.detail.observations')='ARRAY'))
@@ -64,7 +80,7 @@ final class ReportDetailGrid
     {
         $key=self::rowKey($saved['service_id']??'');
         $detail=$saved['result']['detail']??[];
-        if($key==='keywords'||$key==='links'){
+        if($key==='keywords'||$key==='links'||$key==='gap_evidence'){
             // Other branches (heading phrases, topic suggestions, GSC source inventories)
             // are not observations of imported keywords or source-target pairs.
             $result=$saved['result']??[];
@@ -73,6 +89,15 @@ final class ReportDetailGrid
                 ||!in_array($result['source']??null,['USER_IMPORTED','USER_SUPPLIED_DATA'],true)
                 ||isset($detail['provider_execution'])||isset($detail['groq_import_receipt'])
                 ||!is_array($detail[$key]??null)||!array_is_list($detail[$key]))return false;
+            if($key==='gap_evidence'){
+                if(!is_string($detail['period']['start']??null)||!is_string($detail['period']['end']??null)
+                    ||!is_string($detail[$key][0]['keyword']??null)||!is_array($detail['pages']??null)
+                    ||array_is_list($detail['pages'])||count($detail['pages'])<2||count($detail['pages'])>25)return false;
+                foreach($detail['pages'] as $list){
+                    if(!is_array($list)||!array_is_list($list)||!is_string($list[0]??null)||$list[0]==='')return false;
+                }
+                return true;
+            }
             if($key==='links')return ($result['version']??null)!=='gsc-link-sources-v1'
                 &&($detail['method']??null)!=='GSC_LINKING_PAGES'
                 &&is_string($detail['target_url']??null)&&is_string($detail['observed_at']??null)
@@ -146,8 +171,24 @@ final class ReportDetailGrid
         $keywords=self::SETS[$service]==='keywords';
         $backlinks=$service==='backlinks';
         $choices=[];
-        if($mentions||$keywords||$backlinks)require_once __DIR__.'/Input.php';
-        if($keywords||$backlinks){
+        $gaps=self::SETS[$service]==='gap_evidence';
+        if($mentions||$keywords||$backlinks||$gaps)require_once __DIR__.'/Input.php';
+        if($gaps){
+            $class='service-evidence';
+            $caption=$tr('Пропущенные фразы','Пропущені фрази','Missing phrases');
+            $columns=['keyword'=>$tr('Фраза','Фраза','Phrase'),
+                'competitor_pages'=>$tr('Страниц конкурентов','Сторінок конкурентів','Competitor pages'),
+                'competitor_coverage_percent'=>$tr('Доля страниц','Частка сторінок','Share of pages'),
+                'evidence_urls'=>$tr('Адреса страниц','Адреси сторінок','Page URLs')];
+            $numeric=['competitor_pages','competitor_coverage_percent'];
+            $guide=$tr(
+                'Эти фразы есть в списках конкурентов и отсутствуют в вашем списке. Доля показывает, на скольких страницах конкурентов встречается фраза. Проверьте, подходит ли она вашей странице. Спрос не измерялся.',
+                'Ці фрази є у списках конкурентів і відсутні у вашому списку. Частка показує, на скількох сторінках конкурентів трапляється фраза. Перевірте, чи підходить вона вашій сторінці. Попит не вимірювався.',
+                'These phrases occur in competitors’ lists and are missing from yours. The share shows how many competitor pages include the phrase. Check whether it fits your page. Search demand was not measured.'
+            );
+            $before='<h4>'.$e($caption).'</h4><p>'.$e($record['period_start']).' – '.$e($record['period_end']).'</p>';
+            $after='<small class="muted">'.$e($guide).'</small>';
+        }elseif($keywords||$backlinks){
             $class='service-evidence';
             $unknown=$tr('Неизвестно','Невідомо','Unknown');
             if($keywords){
@@ -287,7 +328,10 @@ final class ReportDetailGrid
             )).'</small>';
         }
         $sorts=['original'=>$tr('Исходный порядок','Початковий порядок','Original order')]+$columns;
-        if($keywords){
+        if($gaps){
+            $input['detail_sort']??='competitor_pages';
+            if($input['detail_sort']==='competitor_pages')$input['detail_dir']??='desc';
+        }elseif($keywords){
             $input['detail_sort']??='volume';
             if($input['detail_sort']==='volume')$input['detail_dir']??='desc';
         }elseif($backlinks){
@@ -323,6 +367,14 @@ final class ReportDetailGrid
                 if($decimal===',')$search[]="REPLACE($display,'.',',')";
                 continue;
             }
+            if($key==='evidence_urls'){
+                // Sort by the first visible URL. A match on any additional URL also selects this phrase.
+                $citationPath="CONCAT($rowPath,'.evidence_urls')";
+                $fields[]="f$index LONGTEXT PATH '$.evidence_urls[0]'";
+                $order[$key]='d.f'.$index;
+                $search[]="CONCAT(d.f".$columnIndex['competitor_pages'].",' URL')";
+                continue;
+            }
             if($key==='citations'){
                 $citationPath="CONCAT($rowPath,'.citations')";
                 $count="JSON_LENGTH(r.report_json,$citationPath)";
@@ -349,6 +401,13 @@ final class ReportDetailGrid
                 if(!$opportunities)$search[]=$expr;
                 $expr=Grid::eventLabels($db,$opportunities?"LOWER($expr)":$expr,$key==='device'?$devices:['all'=>$devices['all']]);
             }
+            if($key==='competitor_coverage_percent'){
+                $order[$key]="($expr+0e0)";
+                $display="CONCAT(TRIM(TRAILING '.' FROM TRIM(TRAILING '0' FROM CAST(CAST($expr AS DECIMAL(6,2)) AS CHAR))),'%')";
+                $search[]=$display;
+                if($decimal===',')$search[]="REPLACE($display,'.',',')";
+                continue;
+            }
             if($key==='ctr_percent'){
                 $order[$key]="($expr+0e0)";
                 $clicks='d.f'.$columnIndex['clicks'];
@@ -370,7 +429,7 @@ final class ReportDetailGrid
             implode(',',$fields).')) d'.self::WHERE.' AND r.service_id=?';
         $params=[...$scope,$service];
         $filter=$grid->filter($search,$params);
-        if($mentions&&$grid->search!==''){
+        if(($mentions||$gaps)&&$grid->search!==''){
             // Match each URL separately. Expanding citations in the outer join would multiply observations.
             $links=$grid->filter(['c.link_url'],$params);
             $filter=" AND ((1=1$filter) OR EXISTS (
@@ -379,10 +438,10 @@ final class ReportDetailGrid
                 WHERE (c.link_url LIKE 'https://%' OR c.link_url LIKE 'http://%')$links))";
         }
         $from.=$filter;
-        $orderBy=(($mentions||$keywords||$backlinks||$opportunities||in_array($grid->sort,['ctr','position','converted_sessions'],true))
+        $orderBy=(($mentions||$gaps||$keywords||$backlinks||$opportunities||in_array($grid->sort,['ctr','position','converted_sessions'],true))
             ?$order[$grid->sort].' IS NULL, ':'').$grid->order($order,'d.seq ASC');
         $limit=' LIMIT '.$grid->limit.' OFFSET '.$grid->offset;
-        if($opportunities||$mentions||$keywords||$backlinks){
+        if($opportunities||$mentions||$keywords||$backlinks||$gaps){
             // Rank only the scoped ordinals. A full report can be 6 MiB. Extract original
             // observations (including the CTR interval) only for this page, by scoped PK.
             $sql="WITH visible_rows AS (
@@ -411,7 +470,7 @@ final class ReportDetailGrid
             $rows.='<tr data-row-id="'.$seq.'">';
             foreach($columns as $key=>$label){
                 $value=$row[$key]??'—';
-                if($key==='citations'){
+                if($key==='citations'||$key==='evidence_urls'){
                     $rows.='<td class="ai-citation-count">'.self::citationList($value).'</td>';
                     continue;
                 }
@@ -428,7 +487,9 @@ final class ReportDetailGrid
                     $rows.='<td class="google-metric-url">'.self::importedLink($value).'</td>';
                     continue;
                 }
-                if(($keywords||$backlinks)&&!is_scalar($value))$value='—';
+                if(($keywords||$backlinks||$gaps)&&!is_scalar($value))$value='—';
+                if($key==='competitor_coverage_percent'&&is_numeric($value))
+                    $value=str_replace('.',$decimal,(string)(float)$value).'%';
                 if(isset($choices[$key]))$value=$choices[$key][$value]??$unknown;
                 if($key==='anchor'&&$value==='')$value='—';
                 if($key==='entity_text_match'||$key==='nofollow')$value=is_bool($value)?$labels[$value?'true':'false']:($backlinks?$unknown:'—');
@@ -451,7 +512,7 @@ final class ReportDetailGrid
                     $attrs=' class="opportunity-query"';
                     if(is_int($row['source_index']??null))$cell.=$recommendations[$row['source_index']]??'';
                 }
-                if($opportunities||$keywords||self::SETS[$service]==='rows'){
+                if($opportunities||$gaps||$keywords||self::SETS[$service]==='rows'){
                     if($key==='url')$attrs=' class="google-metric-url"';
                     if(in_array($key,$numeric,true))$attrs=' class="google-metric-number"';
                 }

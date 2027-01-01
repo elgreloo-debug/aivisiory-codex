@@ -1,4 +1,4 @@
-"""Check local imported keyword and backlink reports without contacting a provider."""
+"""Check local imported keyword, backlink and competitor reports without contacting a provider."""
 import json
 import os
 import subprocess
@@ -64,7 +64,27 @@ def payload(lang, links, count):
     return dict(start='2026-10-01', end='2026-10-31', rows=rows)
 
 
-def submit(p, data, compact=True):
+gap_titles = {'ru': 'Пропущенные фразы', 'uk': 'Пропущені фрази', 'en': 'Missing phrases'}
+
+
+def gap_payload(lang, n):
+    # The last term has two sources. Search must include the second URL too.
+    phrases = [row['keyword'] for row in payload(lang, False, n)['rows']]
+    # The executor breaks ties by normalized term in byte order.
+    if n == 23:
+        phrases[-1] = 'zz-bespoke-mocha-23'
+    common = 'espresso'
+    return dict(start='2026-10-01', end='2026-10-31', pages=[
+        dict(url=target, keywords=[common]),
+        dict(url='https://aroma.example/coffee', keywords=[common, *phrases[:-1]]),
+        dict(url='https://barista.example/coffee', keywords=phrases[:-1]),
+        dict(url='https://cafe.example/coffee', keywords=phrases[:-1][:10]),
+        dict(url='https://roastery.example/coffee', keywords=[common, phrases[-1]]),
+        dict(url='https://single-origin.example/mocha', keywords=[phrases[-1]])
+    ])
+
+
+def submit(p, data, compact=True, large=False):
     if not p.locator('#service-data').is_visible():
         p.locator('#service-data-label').press('Enter')
     p.fill('#service-data', json.dumps(data, ensure_ascii=False))
@@ -78,9 +98,11 @@ def submit(p, data, compact=True):
     saved = body['saved']
     assert saved['result']['status'] == 'PARTIAL' and saved['result']['service'] == service
     assert int(saved['url_id']) == page_id and saved['page_url'] == target
-    if len(data.get('rows', [])) > 20:
+    if large:
         assert saved['detail_grid'] == dict(key=key, count=23)
         assert key not in saved['result']['detail']
+        if key == 'gap_evidence':
+            assert not {'gaps', 'pages'}.intersection(saved['result']['detail'])
         assert all(text not in response.text() for text in markers)
     else:
         assert 'detail_grid' not in saved
@@ -94,7 +116,8 @@ def panel_grid(p, report_id, n):
     grid = section.locator('[data-grid="detail_"]')
     expect(grid).to_have_attribute('data-ready', '1')
     expect(section).to_have_attribute('data-report-detail', str(report_id))
-    expect(section.locator(':scope > h4')).to_have_text(labels[lang][int(links)])
+    title = gap_titles[lang] if key == 'gap_evidence' else labels[lang][int(links)]
+    expect(section.locator(':scope > h4')).to_have_text(title)
     expect(p.locator('#selected-url-id')).to_have_value(str(page_id))
     expect(p.locator('#selected-url')).to_have_text(target)
     expect(p.locator('#service-select')).to_have_value(service)
@@ -107,9 +130,18 @@ def panel_grid(p, report_id, n):
     detail = panel.locator('details:has(a[data-full-report]) > pre').last
     if detail.count():
         assert key not in json.loads(detail.text_content())
-    expected = payload(lang, links, n)['rows'][0]
     first = rows.first.locator('td')
-    if links:
+    if key == 'gap_evidence':
+        expect(first.nth(1)).to_have_text('3')
+        expect(first.nth(2)).to_contain_text('60')
+        citations = first.nth(3).locator('details')
+        citations.locator('summary').click()
+        expect(citations.locator('a').first).to_be_visible()
+        assert citations.locator('a').evaluate_all('items=>items.map(a=>a.href)') == [
+            page['url'] for page in gap_payload(lang, n)['pages'][1:4]]
+        citations.locator('summary').click()
+    elif links:
+        expected = payload(lang, links, n)['rows'][0]
         expect(first.nth(0).locator('a')).to_have_attribute('href', expected['source_url'])
         expect(first.nth(1).locator('a')).to_have_attribute('href', target)
         expect(first.nth(2)).to_have_text(expected['anchor'])
@@ -117,6 +149,7 @@ def panel_grid(p, report_id, n):
             expect(rows.nth(i).locator('td').nth(3)).to_have_text(labels[lang][3+i])
             expect(rows.nth(i).locator('td').nth(4)).to_have_text(labels[lang][(6, 7, 5)[i]])
     else:
+        expected = payload(lang, links, n)['rows'][0]
         expect(first.first).to_have_text(expected['keyword'])
         expect(first.nth(3)).to_have_text(labels[lang][2])
         expect(first.nth(5).locator('a')).to_have_attribute('href', expected['target_url'])
@@ -135,7 +168,17 @@ def report_json(p, report_id, n):
     assert int(report['id']) == report_id and int(report['url_id']) == page_id
     raw = report['result']['detail']
     assert len(raw[key]) == n and 'detail_grid' not in report
-    if not links:
+    if key == 'gap_evidence':
+        pages = {item['url']: [term.lower() for term in item['keywords']] for item in gap_payload(lang, n)['pages']}
+        assert raw['pages'] == pages
+        assert len(raw['gaps']) == n and set(raw['gaps']) == {row['keyword'] for row in raw[key]}
+        for row in raw[key]:
+            term = row['keyword']
+            assert term not in pages[target]
+            urls = [url for url, terms in pages.items() if url != target and term in terms]
+            assert row['evidence_urls'] == urls and row['competitor_pages'] == len(urls)
+            assert row['competitor_coverage_percent'] == 100 * len(urls) / (len(pages) - 1)
+    elif not links:
         assert sum(len(group['keywords']) for group in raw['clusters']) == n
     if n > 20:
         assert all(text in json.dumps(raw[key]) for text in markers)
@@ -146,9 +189,15 @@ def check_controls(p, grid, full):
     rows = grid.locator('tbody tr')
     more = grid.locator('button[data-grid-more]')
     expect(more.locator('span[aria-hidden=true]')).to_have_text('↓')
-    column, direction = ('source_url', 'ascending') if links else ('volume', 'descending')
-    sorter = grid.locator('a[data-grid-sort=' + column + ']')
-    ordered = sorted(range(1, 24), key=lambda k: full[k-1][column], reverse=not links)
+    column = {'links': 'source_url', 'keywords': 'volume', 'gap_evidence': 'competitor_pages'}[key]
+    direction = 'ascending' if links else 'descending'
+    def sorted_ids(field, descending):
+        def sort_key(k):
+            value = full[k-1][field]
+            return value[0] if field == 'evidence_urls' else value
+        # Ties keep the original row number even when the sort direction changes.
+        return sorted(range(1, len(full)+1), key=sort_key, reverse=descending)
+    ordered = sorted_ids(column, direction == 'descending')
     def order(ids):
         expect(rows).to_have_count(len(ids))
         assert rows.evaluate_all('rr=>rr.map(r=>Number(r.dataset.rowId))') == ids
@@ -171,17 +220,23 @@ def check_controls(p, grid, full):
     assert fragment.value.text().count('data-row-id=') == 3
     order(ordered)
     expect(more).to_have_count(0)
-    for reverse in (True, False):
-        sorter.click()
-        next_dir = ('descending' if links else 'ascending') if reverse else direction
-        expect(grid.locator(f'th[aria-sort={next_dir}] a[data-grid-sort={column}]')).to_have_count(1)
-        order((ordered[::-1] if reverse else ordered)[:20])
+    def sort(field, next_dir):
+        grid.locator(f'a[data-grid-sort={field}]').click()
+        expect(grid.locator(f'th[aria-sort={next_dir}] a[data-grid-sort={field}]')).to_have_count(1)
+        order(sorted_ids(field, next_dir == 'descending')[:20])
+    sort(column, 'descending' if links else 'ascending')
+    sort(column, direction)
+    if key == 'gap_evidence':
+        sort('evidence_urls', 'ascending')
+        sort('evidence_urls', 'descending')
+        sort('competitor_coverage_percent', 'ascending')
     expect(p.locator('#selected-url-id')).to_have_value(str(page_id))
 
 
 def capture(p):
     output = os.getenv('AIV_GRID_SCREENSHOTS')
-    name = {('ru', 'keyword_research'): 'ru-keywords.png', ('uk', 'backlinks'): 'uk-backlinks.png'}.get((lang, service))
+    name = {('ru', 'keyword_research'): 'ru-keywords.png', ('uk', 'backlinks'): 'uk-backlinks.png',
+            ('ru', 'competitor_analysis'): 'ru-peers.png', ('uk', 'content_gaps'): 'uk-gaps.png'}.get((lang, service))
     if not (output and name):
         return
     folder = Path(output)
@@ -210,20 +265,28 @@ with subprocess.Popen([os.environ['PHP_BIN'], '-r', setup], stdin=subprocess.PIP
             for lang, width in [('ru', 1440), ('uk', 390), ('en', 320)]:
                 p.set_viewport_size(dict(width=width, height=900))
                 path = f'{base}/aivisiory/analysis-workspace?lang={lang}&project_id={project}'
-                for service in ('keyword_research', 'keyword_recommendations', 'backlinks'):
+                for service in ('keyword_research', 'keyword_recommendations', 'backlinks',
+                                'content_gaps', 'competitor_analysis'):
                     links = service == 'backlinks'
-                    key = 'links' if links else 'keywords'
-                    columns = (['source_url', 'target_url', 'anchor', 'anchor_status', 'nofollow'] if links else
-                               ['keyword', 'volume', 'difficulty', 'intent', 'cluster', 'target_url'])
-                    markers = ('bespoke-mocha-23', 'journal-23.example' if links else 'blend-23')
+                    if service in ('content_gaps', 'competitor_analysis'):
+                        key = 'gap_evidence'
+                        columns = ['keyword', 'competitor_pages', 'competitor_coverage_percent', 'evidence_urls']
+                        markers = ('zz-bespoke-mocha-23', 'single-origin.example/mocha')
+                        samples = [gap_payload(lang, n) for n in (3, 23)]
+                    else:
+                        key = 'links' if links else 'keywords'
+                        columns = (['source_url', 'target_url', 'anchor', 'anchor_status', 'nofollow'] if links else
+                                   ['keyword', 'volume', 'difficulty', 'intent', 'cluster', 'target_url'])
+                        markers = ('bespoke-mocha-23', 'journal-23.example' if links else 'blend-23')
+                        samples = [payload(lang, links, n) for n in (3, 23)]
                     form = path + f'&focus_service={service}&url_id={page_id}'
                     assert p.goto(form).ok
                     if service == 'keyword_recommendations':
                         p.select_option('#service-input-branch', '1')
-                    small = submit(p, payload(lang, links, 3))
+                    small = submit(p, samples[0])
                     panel_grid(p, small, 3)
                     report_json(p, small, 3)
-                    ident = submit(p, payload(lang, links, 23))
+                    ident = submit(p, samples[1], large=True)
                     panel_grid(p, ident, 23)
                     saved_link = urljoin(base, p.locator('#service-permalink').get_attribute('href'))
                     assert saved_link.split('?')[0] == base + '/aivisiory/analysis-workspace'

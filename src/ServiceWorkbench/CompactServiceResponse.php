@@ -69,6 +69,69 @@ final class CompactServiceResponse
         self::trimMap($r,'F05','anchor_counts',$anchors);
     }
 
+    /** Validate the complete projection before removing any data from the UI copy.
+     * MySQL may reorder page keys. The table is ranked, the input terms are not. */
+    private static function trimGaps(array &$saved,array $rows):bool
+    {
+        $r=$saved['result'];
+        $detail=$r['detail'];
+        $pages=$detail['pages']??null;
+        $own=$saved['page_url']??$r['url']??null;
+        $gaps=$detail['gaps']??null;
+        $method=$detail['method']??null;
+        if(!is_string($own)||!is_array($pages)||!isset($pages[$own])||count($pages)<2||count($pages)>25||
+            !is_string($method)||$method===''||!is_array($gaps)||!array_is_list($gaps)||!$rows||
+            count($gaps)!==count($rows))return false;
+        $rivals=count($pages)-1;
+        foreach(['pages'=>count($pages),'competitor_pages'=>$rivals,'missing_terms'=>count($rows)] as $key=>$n){
+            if(($r['metrics'][$key]??null)!==$n||($detail['metrics'][$key]??null)!==$n)return false;
+        }
+        $terms=[];
+        foreach($pages as $url=>$phrases){
+            if(!is_string($url)||!is_array($phrases)||!array_is_list($phrases)||!$phrases||count($phrases)>500)return false;
+            foreach($phrases as $word){
+                if(!is_string($word)||$word===''||isset($terms['q:'.$word][$url]))return false;
+                $terms['q:'.$word][$url]=true;
+            }
+        }
+        foreach($pages[$own] as $word)unset($terms['q:'.$word]);
+        if(count($terms)!==count($gaps))return false;
+        $missing=[];
+        foreach($gaps as $word){
+            if(!is_string($word)||!isset($terms['q:'.$word])||isset($missing['q:'.$word]))return false;
+            $missing['q:'.$word]=true;
+        }
+        foreach($rows as $row){
+            $word=$row['keyword']??null;
+            $urls=$row['evidence_urls']??null;
+            $percent=$row['competitor_coverage_percent']??null;
+            if(!is_array($row)||count($row)!==4||!is_string($word)||!isset($terms['q:'.$word])||
+                !is_array($urls)||!array_is_list($urls)||count($urls)!==count($terms['q:'.$word])||
+                ($row['competitor_pages']??null)!==count($urls)||(!is_int($percent)&&!is_float($percent))||
+                (float)$percent!==round(count($urls)*100/$rivals,2))return false;
+            foreach($urls as $url){
+                if(!is_string($url)||!isset($terms['q:'.$word][$url]))return false;
+                unset($terms['q:'.$word][$url]);
+            }
+            unset($terms['q:'.$word]);
+        }
+        // Preserve annotated evidence as well as any independently supplied list.
+        $matches=static fn($e)=>is_array($e)&&count($e)===2&&($e['method']??null)===$method&&
+            ($e['missing_terms']??null)===$gaps;
+        $summary=['method'=>$method,'missing_terms_count'=>count($gaps)];
+        foreach($r['checks']??[] as $i=>$check){
+            if(($check['code']??null)==='CONTENT_GAP'&&$matches($check['evidence']??null))
+                $r['checks'][$i]['evidence']=$summary;
+        }
+        foreach($r['recommendations']??[] as $i=>$rec){
+            if(($rec['service']??null)===$r['service']&&($rec['evidence']['rule']??null)==='CONTENT_GAP'&&
+                $matches($rec['evidence']['observations']??null))$r['recommendations'][$i]['evidence']['observations']=$summary;
+        }
+        unset($r['detail']['pages'],$r['detail']['gaps']);
+        $saved['result']=$r;
+        return true;
+    }
+
     public static function prepare(array $saved,?string $preference,bool $inlineGrid=false):array
     {
         if($preference!=='compact')return $saved;
@@ -84,6 +147,8 @@ final class CompactServiceResponse
             if((!$inlineGrid&&count($rows)<=20)||!ReportDetailGrid::eligible($saved))return $saved;
             if($key==='keywords')self::trimKeywords($saved['result'],$rows);
             else self::trimLinks($saved['result'],$rows);
+        }elseif($key==='gap_evidence'){
+            if((!$inlineGrid&&count($rows)<=20)||!ReportDetailGrid::eligible($saved)||!self::trimGaps($saved,$rows))return $saved;
         }elseif($key==='opportunities'){
             require_once __DIR__.'/OpportunityRows.php';
             if(!$rows)return OpportunityRows::trimSuppressed($saved);

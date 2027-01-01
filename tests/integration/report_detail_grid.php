@@ -293,6 +293,79 @@ try{
         foreach([[$f->tenant,$f->other,$project],[$f->tenant,$f->user,$other],[$f->tenant+1,$f->user,$project]] as [$t,$u,$p])
             $deny($t,$u,$p,$id);
     }
+    // Twelve rivals put 2, 11 and 12 pages in a different numeric and lexical order.
+    // The first evidence URL is intentionally not the alphabetically first rival.
+    $terms=[];
+    for($i=1;$i<=43;$i++)$terms[$i]=sprintf('gap%02d',$i).($i===42?' Київ_%<b>':'');
+    $own='https://large.example/landing';
+    $comparison=['start'=>'2026-02-01','end'=>'2026-02-28','pages'=>[
+        ['url'=>$own,'keywords'=>['shared phrase']],
+        ['url'=>'https://zeta.example/catalog','keywords'=>[...array_slice($terms,0,20),'shared phrase']],
+        ['url'=>'https://alpha.example/catalog','keywords'=>array_slice($terms,0,40)],
+        ['url'=>'https://mu.example/catalog','keywords'=>[$terms[41],$terms[42],$terms[43],$terms[5],$terms[9]]],
+    ]];
+    for($i=4;$i<=11;$i++)$comparison['pages'][]=['url'=>'https://supplement.example/p'.$i,
+        'keywords'=>[$terms[5],$terms[9]]];
+    $comparison['pages'][]=['url'=>'https://delta.example/needle?term=_%25&lang=uk','keywords'=>[$terms[9],$terms[42]]];
+    foreach(['content_gaps'=>'USER_SUPPLIED_DATA','competitor_analysis'=>'USER_IMPORTED'] as $service=>$source){
+        $compare=static fn($data)=>Analyses::run($service,$data,['url'=>$own]);
+        $detail=$compare($comparison);
+        $eligible=static fn($data)=>ReportDetailGrid::eligible(['service_id'=>$service,'result'=>[
+            'service'=>$service,'source'=>$source,'status'=>'PARTIAL','detail'=>$data]]);
+        $check(ReportDetailGrid::rowKey($service)==='gap_evidence'&&$eligible($detail)
+            &&count($detail['gap_evidence'])===43&&$detail['gap_evidence'][20]['keyword']==='gap42 київ_%<b>',
+            'native comparison rows '.$service);
+        // Historical reports could retain candidate differences when one page was missing.
+        // Neither the main report nor a direct fragment may publish those candidates.
+        foreach([0,12] as $missing){
+            $partial=$comparison;
+            $partial['pages'][$missing]['keywords']=[];
+            $incomplete=$compare($partial);
+            $check($incomplete['gap_evidence']===[]&&!$eligible($incomplete),'incomplete comparison '.$service.' '.$missing);
+            $incomplete['gap_evidence']=$detail['gap_evidence'];
+            $check(!$eligible($incomplete),'historical partial comparison '.$service.' '.$missing);
+            $deny($f->tenant,$f->user,$project,$put($service,$incomplete,['source'=>$source]));
+        }
+        $id=$put($service,$detail,['source'=>$source]);
+        $importIds[]=$id;
+        $render=static fn($params=[],$lang='en')=>ReportDetailGrid::render($db,$f->tenant,$f->user,$project,$id,$lang,$params);
+        $search=static fn($term,$lang='en')=>$render(['detail_fragment'=>'1','detail_q'=>$term],$lang);
+        $columns=['keyword','competitor_pages','competitor_coverage_percent','evidence_urls'];
+        foreach(['ru'=>'Пропущенные фразы','uk'=>'Пропущені фрази','en'=>'Missing phrases'] as $lang=>$caption){
+            $html=$render([],$lang);
+            preg_match_all('/data-grid-sort="([^"]+)"/',explode('</thead>',$html)[0],$head);
+            $check($head[1]===$columns&&str_contains($html,'<h4>'.$caption.'</h4>')
+                &&str_contains($html,'data-sort="competitor_pages" data-dir="desc"')
+                &&$ids($html)===range(1,20)&&!str_contains($html,'gap42'),'gap priority '.$service.' '.$lang);
+            $percent=$lang==='en'?'16.67':'16,67';
+            $found=$search($percent,$lang);
+            $check($ids($found)===range(3,21)&&str_contains($found,$percent),'gap coverage '.$lang);
+        }
+        foreach([1,2,3] as $page){
+            $html=$render(['detail_fragment'=>'1','detail_page'=>$page]);
+            $check(str_starts_with($html,'<div data-grid-result="detail_"')&&str_contains($html,'data-total="43"')
+                &&str_contains($html,'data-grid-more')===($page<3)
+                &&$ids($html)===range(20*($page-1)+1,min(20*$page,43)),'gap page '.$service.' '.$page);
+        }
+        foreach($columns as $column)foreach(['asc','desc'] as $dir){
+            $expected=range(1,43);
+            $values=array_column($detail['gap_evidence'],$column);
+            if($column==='evidence_urls')$values=array_column($values,0);
+            usort($expected,static fn($a,$b)=>(($values[$a-1]<=>$values[$b-1])*($dir==='asc'?1:-1))?:($a<=>$b));
+            $html=$render(['detail_fragment'=>'1','detail_sort'=>$column,'detail_dir'=>$dir]);
+            $check($ids($html)===array_slice($expected,0,20),'comparison order '.$service.' '.$column.' '.$dir);
+        }
+        $found=$search('NEEDLE?term=_%25&lang=uk');
+        $check($ids($found)===[1,21]&&substr_count($found,'<details')===2
+            &&substr_count($found,'href="https://delta.example/needle?term=_%25&amp;lang=uk"')===2
+            &&str_contains($found,'href="https://mu.example/catalog"')
+            &&str_contains($found,'&lt;b&gt;')&&!str_contains($found,'<b>'),'non-first gap URL '.$service);
+        $check($ids($search('Київ_%','uk'))===[21]&&$ids($search('supplement.example'))===[1,2]
+            &&$ids($search('alpha.example'))===range(1,20)
+            &&!$ids($search('shared phrase'))&&!$ids($search($own)),'only visible gap evidence '.$service);
+        foreach([[$f->tenant,$f->other,$project],[$f->tenant,$f->user,$other],[$f->tenant+1,$f->user,$project]] as [$t,$u,$p])
+            $deny($t,$u,$p,$id);
+    }
     // A large report can repeat each query in several evidence sections. Keep sorting independent of that payload.
     $many=[];
     for($i=1;$i<=1000;$i++)$many[]=['query'=>str_repeat('a',480).sprintf(' row-%04d',$i),
@@ -311,4 +384,4 @@ try{
     $db->prepare('DELETE FROM service_runs WHERE tenant_id=?')->execute([$f->tenant]);
     $f->cleanup();
 }
-echo "PASS scoped saved report grids, 3 locales, 14 existing columns plus opportunity grids, AI observations, keywords and backlinks, scope, 1000 rows, suppression, localized search and sort\n";
+echo "PASS scoped saved report grids, 3 locales, 14 existing columns plus opportunity grids, AI observations, keywords, backlinks and comparison grids, scope, 1000 rows, suppression, localized search and sort\n";

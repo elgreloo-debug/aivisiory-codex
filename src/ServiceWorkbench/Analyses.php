@@ -52,7 +52,7 @@ final class Analyses {
    case 'mobile':
     $at=Input::stamp($d['observed_at']??null);$w=Input::number($d['viewport_width']??null,10000);$body=Input::number($d['content_width']??null,100000);if($w<1)throw new \InvalidArgumentException('INVALID_VIEWPORT');return ['observed_at'=>$at,'metrics'=>['viewport_width'=>$w,'content_width'=>$body,'horizontal_overflow'=>$body>$w],'method'=>'Provided rendered width observation only; no browser executed by server'];
    case 'competitor_analysis':case 'content_gaps':
-    $period=Input::period($d);$sets=Input::rows($d['pages']??null,25);$out=[];$seen=[];$own=null;$union=[];
+    $period=Input::period($d);$sets=Input::rows($d['pages']??null,25);$out=[];$seen=[];$own=null;$union=[];$sources=[];
     foreach($sets as $p){$url=Input::url($p['url']??null);if(isset($seen[$url]))throw new \InvalidArgumentException('DUPLICATE_COMPETITOR');$seen[$url]=true;$terms=$p['keywords']??null;if(!is_array($terms)||!array_is_list($terms)||count($terms)>500)throw new \InvalidArgumentException('INVALID_KEYWORDS');
       // Numeric search terms are strings. PHP casts numeric array keys to integers.
       $map=[];
@@ -60,16 +60,29 @@ final class Analyses {
        $term=Input::key(Input::text($q));
        $map["q:".$term]=$term;
       }
-      $out[$url]=array_values($map);if($url===($context['url']??null))$own=$map;else$union+=$map;}
-    if($own===null||count($sets)<2)throw new \InvalidArgumentException('OWN_AND_COMPETITOR_EVIDENCE_REQUIRED');$gaps=array_values(array_diff_key($union,$own));
+      $out[$url]=array_values($map);
+      if($url===($context['url']??null)){
+        $own=$map;
+      }else{
+        // Index each distinct phrase once per page. Preserve the submitted source order.
+        $union+=$map;
+        foreach($map as $key=>$term)$sources[$key][]=$url;
+      }
+    }
+    if($own===null||count($sets)<2)throw new \InvalidArgumentException('OWN_AND_COMPETITOR_EVIDENCE_REQUIRED');
+    // Empty lists mean missing observations, not a page with zero relevant phrases.
+    // Keep the source lists for correction, but do not issue a finding on partial evidence.
+    $complete=!in_array([],$out,true);
+    $gaps=$complete?array_values(array_diff_key($union,$own)):[];
     // Rank only by occurrence across independently supplied competitor pages.
     // This is evidence coverage, not keyword volume, ranking difficulty or demand.
     $evidence=[];$competitorCount=count($out)-1;
-    foreach($gaps as $term){$urls=[];foreach($out as $pageUrl=>$terms){if($pageUrl===($context['url']??null))continue;if(in_array($term,$terms,true))$urls[]=$pageUrl;}
+    foreach($gaps as $term){
+      $urls=$sources['q:'.$term];
       $evidence[]=['keyword'=>$term,'competitor_pages'=>count($urls),'competitor_coverage_percent'=>$competitorCount>0?round(count($urls)*100/$competitorCount,2):0,'evidence_urls'=>$urls];
     }
     usort($evidence,static fn(array $a,array $b):int=>($b['competitor_pages']<=>$a['competitor_pages'])?:strcmp($a['keyword'],$b['keyword']));
-    return ['period'=>$period,'pages'=>$out,'gaps'=>$gaps,'gap_evidence'=>$evidence,'metrics'=>['pages'=>count($out),'competitor_pages'=>$competitorCount,'missing_terms'=>count($gaps)],'method'=>'Set difference of supplied keyword evidence; gap_evidence counts distinct competitor pages only; no inferred demand, relevance or semantic completeness'];
+    return ['period'=>$period,'pages'=>$out,'gaps'=>$gaps,'gap_evidence'=>$evidence,'metrics'=>['pages'=>count($out),'competitor_pages'=>$competitorCount,'missing_terms'=>$complete?count($gaps):null],'method'=>'Set difference of supplied keyword evidence; gap_evidence counts distinct competitor pages only; no inferred demand, relevance or semantic completeness'];
    case 'ai_mentions':
     $entity=Input::text($d['entity']??null,200);$out=[];$mentions=0;$citations=0;$seen=[];
     foreach(Input::rows($d['responses']??null,100,true) as $r){$provider=Input::text($r['provider']??null,80);$model=Input::text($r['model']??null,100);$at=Input::stamp($r['observed_at']??null);$prompt=Input::text($r['prompt']??null,2000);$answer=Input::text($r['answer']??null,20000);$key=hash('sha256',json_encode([$provider,$model,$at,$prompt,$answer]));if(isset($seen[$key]))throw new \InvalidArgumentException('DUPLICATE_AI_OBSERVATION');$seen[$key]=true;$found=self::entityMention($answer,$entity);$urls=$r['citations']??[];if(!is_array($urls)||!array_is_list($urls)||count($urls)>50)throw new \InvalidArgumentException('INVALID_CITATIONS');$normalized=[];foreach($urls as $u)$normalized[]=Input::url($u);$normalized=array_values(array_unique($normalized));$mentions+=(int)$found;$citations+=count($normalized);$out[]=['provider'=>$provider,'model'=>$model,'observed_at'=>$at,'prompt_sha256'=>hash('sha256',$prompt),'answer_sha256'=>hash('sha256',$answer),'entity_text_match'=>$found,'citations'=>$normalized,'citation_hosts'=>array_values(array_unique(array_map(static fn(string $url):string=>strtolower((string)parse_url($url,PHP_URL_HOST)),$normalized)))];}

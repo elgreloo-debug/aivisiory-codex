@@ -642,9 +642,10 @@
  // permanent link, and a stale read cannot replace the next report.
  const detailKeys={decline_detection:'alerts',revenue_attribution:'allocations',rank_tracking:'observations',ai_mentions:'observations',
   keyword_research:'keywords',keyword_recommendations:'keywords',backlinks:'links',
+  content_gaps:'gap_evidence',competitor_analysis:'gap_evidence',
   gsc:'rows',gsc_queries:'rows',ga4:'rows',ctr_opportunities:'opportunities',ranking_opportunities:'opportunities'};
  function importedList(service){
-  return detailKeys[service]==='keywords'||detailKeys[service]==='links';
+  return ['keywords','links','gap_evidence'].includes(detailKeys[service]);
  }
  function supportsImportedList(saved,r){
   // Separate Search Console exports and topic-based recommendations have no
@@ -656,8 +657,16 @@
   const compact=compactDetails(saved,r);
   if(r.service==='backlinks')return r.version!=='gsc-link-sources-v1'&&d.method!=='GSC_LINKING_PAGES'&&
    typeof d.target_url==='string'&&typeof d.observed_at==='string'&&(compact||typeof d.links?.[0]?.source_url==='string');
-  return typeof d.period?.start==='string'&&typeof d.period?.end==='string'&&
-   (compact||(Array.isArray(d.clusters)&&typeof d.keywords?.[0]?.keyword==='string'));
+  if(typeof d.period?.start!=='string'||typeof d.period?.end!=='string')return false;
+  if(detailKeys[r.service]==='gap_evidence'){
+   // Only the compact response omits the original page-to-phrases map.
+   if(compact)return saved.detail_grid.count>20;
+   if(!d.pages||typeof d.pages!=='object'||Array.isArray(d.pages)||typeof d.gap_evidence?.[0]?.keyword!=='string')return false;
+   const lists=Object.values(d.pages);
+   return lists.length>=2&&lists.every(terms=>Array.isArray(terms)&&terms.length&&
+    terms.every(term=>typeof term==='string'&&term.trim()));
+  }
+  return compact||(Array.isArray(d.clusters)&&typeof d.keywords?.[0]?.keyword==='string');
  }
  function importedMentions(r){
   return r.service==='ai_mentions'&&r.source==='USER_IMPORTED_AI_OBSERVATIONS'&&r.detail?.groq_import_receipt==null;
@@ -1253,7 +1262,8 @@ if(['google_gsc','google_ga4'].includes(data.provider)){normalizeProviderJson(se
   }else data=collectProfileData(data);preflightDeclineBranch(by('service-select').value,data);const profile=profileSchema(),allowed=new Set(Object.keys(profile.properties||{}));for(const branch of profile.branches||[])for(const key of Object.keys(branch.properties||{}))if(!allowed.has(key))delete data[key];collectServiceHtml(data,allowed);if(inputOrigin)data._input_origin=inputOrigin;collectPageOptions(data);preflightHistory(by('service-select').value,data);if(profileSchema().properties?.content_context)preflightDeclineImportDates(by('service-select').value,data);}catch(error){fail(error?.message||'INVALID_REQUEST',error.field);return;}const service=by('service-select').value;if(service==='search_intent'&&Number(branchSelections[by('service-select').value]||0)===0){data.query=by('service-query').value.trim();if(typeof data.html!=='string'||!data.html.trim()){fail('REQUIRED_HTML');by('service-html').focus();return;}}const body={csrf:c.csrf,project_id:c.project,report_kind:'service',service,data,lang:c.lang},selected=Number(by('selected-url-id').value);if(selected)body.url_id=selected;const fingerprint=JSON.stringify({...body,csrf:undefined});if(new Blob([JSON.stringify({...body,request_key:'0'.repeat(32)})]).size>1100000){fail('REQUEST_TOO_LARGE');return;}const pageUrl=selectedPageUrl();if(selected&&!pageUrl){fail('INVALID_SOURCE_CONTEXT');return;}const generation=selectionGeneration,isCurrent=()=>generation===selectionGeneration&&selectedPageUrl()===pageUrl&&service===by('service-select').value&&selected===Number(by('selected-url-id').value);if(navigator.onLine===false){fail('OFFLINE');return;}const initiatedHere=event.currentTarget.contains(document.activeElement)||document.activeElement===by('service-repeat');let dispatched=false;const trigger=document.activeElement?.id==='service-repeat'?document.activeElement:by('service-run');
   trigger.setAttribute('aria-busy','true');busy=true;by('service-form').setAttribute('aria-busy','true');by('service-run').disabled=true;if(by('service-repeat'))by('service-repeat').disabled=true;show(t.loading);
   try{if(!retry)throw Error('PENDING_STATE_UNAVAILABLE');body.request_key=await retry.keyFor(fingerprint);if(!isCurrent()){retry.rejected(body.request_key,0);return;}const headers={'Content-Type':'application/json'};
-   const eligible=!importedList(service)||(Array.isArray(data.rows)&&!Object.hasOwn(data,'linking_pages')&&!Object.hasOwn(data,'_groq_import'));
+   const imported=detailKeys[service]==='gap_evidence'?data.pages:data.rows;
+   const eligible=!importedList(service)||(Array.isArray(imported)&&!Object.hasOwn(data,'linking_pages')&&!Object.hasOwn(data,'_groq_import'));
    if(c.live_report_details&&eligible&&Object.hasOwn(detailKeys,service))headers['X-AIV-Report-Details']='compact';
    dispatched=true;const response=await fetch(api,{method:'POST',credentials:'same-origin',headers,body:JSON.stringify(body)});if(!response.ok){throw Error(await globalThis.AIVPendingRequests.refusal(response,retry,body.request_key,'service-message'));}const saved=await response.json();if(!globalThis.AIVPendingRequests.confirmed(response.status,saved)
     ||!matchesService(saved.saved,service,c.project,selected,pageUrl))throw Error('SERVICE_UNAVAILABLE');

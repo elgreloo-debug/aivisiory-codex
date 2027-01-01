@@ -64,9 +64,22 @@ $input['pages']=$pages;
 $input['pages'][]=['url'=>'https://c.example/','keywords'=>['07','C']];
 $row=array_column($run('competitor_analysis',$input)['checks'],null,'code')['J08'];
 pdfCheck($row['evidence']['shared_gaps']===2&&$row['evidence']['universal_gaps']===1,'multi-page coverage');
-$input['pages'][1]['keywords']=[];
+$complete=$input;
 foreach(['content_gaps','competitor_analysis'] as $service){
- foreach($run($service,$input)['checks'] as $c)if(in_array($c['code'],['B27','J07','J08'],true))
-  pdfCheck($c['status']==='NOT_MEASURED'&&$c['evidence']['gap_phrases']===null,'empty keyword list');
+ foreach([0,1,2,3] as $empty){
+  $partial=$complete;
+  $partial['pages'][$empty]['keywords']=[];
+  $result=$run($service,$partial);
+  pdfCheck(array_key_exists('missing_terms',$result['metrics'])&&$result['metrics']['missing_terms']===null
+   &&$result['detail']['metrics']['missing_terms']===null,'no inferred count');
+  pdfCheck($result['recommendations']===[]&&$result['detail']['gaps']===[]&&$result['detail']['gap_evidence']===[],
+   'no advice from partial evidence');
+  $checks=array_column($result['checks'],null,'code');
+  pdfCheck(!isset($checks['CONTENT_GAP']),'no gap signal');
+  foreach($service==='content_gaps'?['B27','J07']:['J08'] as $code)
+   pdfCheck($checks[$code]['status']==='NOT_MEASURED'&&$checks[$code]['evidence']['gap_phrases']===null,'empty keyword list');
+ }
+ $repeated=$run($service,$complete);
+ pdfCheck($repeated['metrics']['missing_terms']===3&&count($repeated['recommendations'])===1,'complete lists restore analysis');
 }
 echo "PASS gaps, partial lists, two samples and unavailable timings\n";

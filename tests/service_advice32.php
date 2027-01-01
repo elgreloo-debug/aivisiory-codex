@@ -28,7 +28,13 @@ function deliver32(array $r,string $lang,string $name):void{
         $id=$rec['recommendation_id'];
         advice32($id!==''&&!isset($seen[$id])&&$matched&&$rec['project_id']===7&&in_array($rec['analysis_version'],[$r['version'],$r['detail']['diagnostics']['version']??''],true),"$name evidence ".$ev['rule']);
         $seen[$id]=true;
-        advice32($rec['factor']!==[]&&$rec['implementation_steps']!==[]&&$rec['expected_outcome']['measured_uplift']===null,"$name scope");
+        // An aggregate alert has no page evidence. Only a scoped daily comparison can claim P05.
+        $scoped=match($name){
+            'decline_detection/base'=>$rec['factor']===[]&&!isset($ev['observations']['content_context'])&&$ev['rule']==='SERVICE_OPPORTUNITY',
+            'decline_detection/content_daily'=>$rec['factor']===['P05']&&isset($ev['observations']['content_context'])&&$ev['rule']==='SERVICE_OPPORTUNITY',
+            default=>$rec['factor']!==[],
+        };
+        advice32($scoped&&$rec['implementation_steps']!==[]&&$rec['expected_outcome']['measured_uplift']===null,"$name scope");
         foreach(['problem','recommended_fix','verification_method'] as $key){
             $token=plain32($rec[$key]);
             advice32($token!==''&&str_contains($html,$token),"$name $lang HTML $key");

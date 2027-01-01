@@ -19,7 +19,7 @@ $db=new class extends PDO{
     public function prepare(string $query,array $options=[]):PDOStatement|false{
         $row=['position'=>1,'url'=>'https://example.test/?a=<b>','features'=>['<b>'],'channel'=>'<b>',
              'previous_date'=>'<b>','previous'=>10,'current'=>7,'revenue_cents'=>-40];
-        return $this->queries[]=new DetailGridQuery($query,[str_contains($query,'JSON_TABLE')?
+        return $this->queries[]=new DetailGridQuery($query,[str_contains($query,' AS datum,')?
             ['datum'=>json_encode($row),'seq'=>121,'total'=>121]:
             ['service_id'=>$this->service,'method'=>null,'source_label'=>null,'model'=>'linear','currency'=>'UAH']]);
     }

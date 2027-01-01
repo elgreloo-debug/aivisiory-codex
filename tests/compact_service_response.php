@@ -207,3 +207,73 @@ foreach(['backlinks'=>$summary,'keyword_recommendations'=>['topic'=>'Original to
         throw new RuntimeException($service.' alternative source must retain the full report');
 }
 echo "PASS 3 additional keyword and backlink tables, exact projections, no-grid fallback, GSC and topic isolation\n";
+
+// Competitor phrases occur five times. The ranked table and input terms have different orders.
+$own='https://site.example/selected';
+$phrases=['01','1','запчастини Київ'];
+for($i=4;$i<=25;$i++)$phrases[]='hidden-term-'.$i;
+foreach(['content_gaps','competitor_analysis'] as $service){
+    foreach([1,20,21,25] as $count){
+        $input=['start'=>'2026-02-01','end'=>'2026-02-28','pages'=>[
+            ['url'=>'https://zeta.example/','keywords'=>array_slice($phrases,0,$count)],
+            ['url'=>$own,'keywords'=>['shared','private-own-term']],
+            ['url'=>'https://alpha.example/','keywords'=>['shared',$phrases[$count-1]]],
+            ['url'=>'https://beta.example/','keywords'=>['shared']],
+        ]];
+        if($service==='competitor_analysis')$input['_input_origin']='USER_IMPORTED';
+        $result=Executor::run($service,$input,4,'en',['url'=>$own]);
+        // JSON round trips may reorder the pages object and normalize numeric coverage.
+        $result=json_decode(json_encode($result,JSON_THROW_ON_ERROR),true,64,JSON_THROW_ON_ERROR);
+        ksort($result['detail']['pages'],SORT_STRING);
+        $saved=['id'=>16,'service_id'=>$service,'page_url'=>$own,'url_id'=>7,'result'=>$result,
+            'journey'=>ServiceJourney::guide($result,'uk'),'presentation'=>AIVisiory\ServiceWorkbench\ReportLocale::patch($result,'uk')];
+        $snapshot=serialize($saved);
+        $compact=CompactServiceResponse::prepare($saved,'compact');
+        if(($count<=20)!==($saved===$compact)||CompactServiceResponse::prepare($saved,null)!==$saved)
+            throw new RuntimeException($service.' invalid compact threshold');
+        $full=View::render($saved,'uk');
+        $inline=View::render($saved,'uk','<div data-gap-grid></div>');
+        if(!str_contains($full,'private-own-term')||str_contains($full,'data-full-report')||
+            !str_contains($inline,'data-gap-grid')||!str_contains($inline,'data-full-report')||
+            str_contains($inline,'private-own-term')||str_contains($inline,'hidden-term-')||
+            str_contains($inline,'zeta.example')||!str_contains($inline,'missing_terms_count')||
+            !str_contains($inline,'class="recommendation"')||serialize($saved)!==$snapshot)
+            throw new RuntimeException($service.' lost full report or repeated phrases');
+        if($count<=20)continue;
+        $expected=$saved;
+        foreach(['gaps','gap_evidence','pages'] as $field)unset($expected['result']['detail'][$field]);
+        $signal=array_search('CONTENT_GAP',array_column($result['checks'],'code'),true);
+        if($signal===false||count($result['recommendations'])!==1)throw new RuntimeException('Expected one comparison task');
+        $summary=['method'=>$result['detail']['method'],'missing_terms_count'=>$count];
+        $expected['result']['checks'][$signal]['evidence']=$summary;
+        $expected['result']['recommendations'][0]['evidence']['observations']=$summary;
+        $expected['detail_grid']=['key'=>'gap_evidence','count'=>$count];
+        if($compact!==$expected||str_contains(json_encode($compact),'hidden-term-'))
+            throw new RuntimeException($service.' changed totals, action, journey, or evidence');
+    }
+    $custom=$saved;
+    $custom['result']['checks'][$signal]['evidence']['missing_terms']=['independent comparison'];
+    $custom['result']['recommendations'][0]['evidence']['observations']['annotation']='different rule';
+    $kept=CompactServiceResponse::prepare($custom,'compact');
+    if(!isset($kept['detail_grid'])||$kept['result']['checks']!==$custom['result']['checks']||
+       $kept['result']['recommendations']!==$custom['result']['recommendations'])
+        throw new RuntimeException($service.' removed independent comparison evidence');
+    foreach(['missing','outside','duplicate','coverage','annotated','count','empty'] as $case){
+        $different=$saved;
+        $detail=&$different['result']['detail'];
+        switch($case){
+            case 'missing':$detail['gaps'][0]='not in table';break;
+            case 'outside':$detail['gap_evidence'][0]['evidence_urls'][0]=$own;break;
+            case 'duplicate':$detail['gap_evidence'][0]['evidence_urls'][1]=$detail['gap_evidence'][0]['evidence_urls'][0];break;
+            case 'coverage':$detail['gap_evidence'][0]['competitor_coverage_percent']=99.99;break;
+            case 'annotated':$detail['gap_evidence'][0]['annotation']='preserve distinct facts';break;
+            case 'count':$detail['metrics']['missing_terms']++;break;
+            case 'empty':$detail['pages'][$own]=[];break;
+        }
+        unset($detail);
+        if(CompactServiceResponse::prepare($different,'compact')!==$different||
+            View::render($different,'ru','<div data-gap-grid></div>')!==View::render($different,'ru'))
+            throw new RuntimeException($service.' lost nonstandard input '.$case);
+    }
+}
+echo "PASS 2 gap tables, ranked and numeric terms, reordered pages, preserved task and evidence, mismatched reports unchanged\n";

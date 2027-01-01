@@ -378,7 +378,8 @@ try {
             foreach(['research_history_ui','decision_lab_ui','study_versions','report_details_browser'] as $test)
                 launchLocal(['timeout','900s','python3','-B',"tests/integration/$test.py"],$log);
         } elseif ($profile==='imported-grid') {
-            runLocalTests(['tests/compact_service_response.php','tests/report_detail_grid.php',
+            runLocalTests(['tests/comparison_checks.php','tests/content_gap_evidence_v292.php',
+                'tests/compact_service_response.php','tests/report_detail_grid.php',
                 'tests/integration/report_detail_grid.php'],$log);
             localResearchBrowser($dir,'chromium');
             localResearchWeb($dir,8183,$web,true);

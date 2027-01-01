@@ -4,7 +4,7 @@ namespace AIVisiory\Seo;
 
 /** Summarize imported observations without extrapolating to the rest of the site. */
 final class ComparisonChecks {
- public const VERSION='comparison-20261220-coverage';
+ public const VERSION='comparison-20270101-completeness';
  private static function check(string $code,string $status,array $evidence,string $lang,array $tips,array $limits):array {
   $i=match($lang){'ru'=>1,'uk','ua'=>2,default=>0};
   return compact('code','status','evidence')+['severity'=>'low','source'=>'USER_IMPORTED_DATA',

@@ -58,6 +58,10 @@
 .analysis-client #service-content [data-google-metrics]>div:nth-child(3){background:#f1f7ff;border-color:#e1ebfb}
 .analysis-client #service-content [data-grid=detail_] .google-metric-number{font-variant-numeric:tabular-nums}
 @media(min-width:721px){
+ .analysis-client #service-content [data-grid=detail_] th:has(>a:is(
+  [data-grid-sort=competitor_pages],[data-grid-sort=competitor_coverage_percent],
+  [data-grid-sort=volume],[data-grid-sort=difficulty],[data-grid-sort=cluster]
+ )){text-align:right}
  .analysis-client #service-content [data-grid=detail_] .google-metric-number{text-align:right;white-space:nowrap}
  .analysis-client #service-content [data-grid=detail_] tbody tr:hover{background:#f8f8ff}
 }
