@@ -27,7 +27,9 @@ function checkDisposableMysqlSocket(string $dir): void {
     if (!unlink($probe)) throw new RuntimeException('Cannot clean up MySQL socket probe');
 }
 
-function disposableMysql(string $dir, &$server, ?string $restoreSchema=null, ?string $throughMigration=null): void {
+function disposableMysql(string $dir, &$server, ?string $restoreSchema=null, ?string $throughMigration=null, bool $emptyForRelease=false): void {
+    if ($emptyForRelease && ($restoreSchema!==null || $throughMigration!==null || getenv('LOCAL_MYSQL_TRANSPORT')!=='loopback'))
+        throw new InvalidArgumentException('Release rehearsal requires a fresh loopback schema');
     if ($throughMigration!==null && !preg_match('/^[0-9]{3}$/D',$throughMigration)) throw new InvalidArgumentException('Invalid fixture schema version');
     if ($restoreSchema!==null && (!preg_match('/^aivisiory_restore_[0-9a-f]{12}$/D',$restoreSchema)
         || getenv('LOCAL_MYSQL_TRANSPORT')!=='loopback')) throw new InvalidArgumentException('Isolated loopback restore required');
@@ -121,6 +123,8 @@ function disposableMysql(string $dir, &$server, ?string $restoreSchema=null, ?st
     putenv("AIVISIORY_DSN=$dsn;dbname=aivisiory_integration_test;charset=utf8mb4");
     putenv("AIVISIORY_DB_USER=$user");
     putenv("AIVISIORY_DB_PASSWORD=$password");
+    // Only the packaged migrator should initialise a fresh release schema.
+    if ($emptyForRelease) return;
     $apply=['php','scripts/migrate.php','--apply'];
     if ($throughMigration!==null) $apply[]="--to=$throughMigration";
     launchLocal($apply, "$dir/migrate.log");

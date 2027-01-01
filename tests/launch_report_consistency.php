@@ -1,6 +1,15 @@
 <?php
 declare(strict_types=1);
 // php tests/launch_report_consistency.php < kpi.json [previous report via argv[1]]
+function verifyArchivePlans(array $plans):void
+{
+    foreach (['tenant'=>'idx_login_tenant_cursor','tickets'=>'idx_ticket_priority_time','ticket_stable'=>'PRIMARY',
+              'decisions'=>'idx_operator_operation','audit'=>'idx_admin_audit_time','refunds_asc'=>'PRIMARY','refunds_desc'=>'PRIMARY'] as $name=>$index) {
+        if (($plans[$name][0][1]??null)!==$index || str_contains(json_encode($plans[$name]),'filesort'))
+            throw new RuntimeException("Missing ordered read $name");
+    }
+}
+
 function auditRows(string $text):array{
     $rows=[];
     foreach(explode("\n",$text) as $line){
@@ -55,11 +64,7 @@ foreach ($general as $id=>[, $score]) {
         foreach (['ru','ua','en'] as $locale) foreach (['support','audit','refunds'] as $section)
             if (!in_array("$locale $section PASS",$nav['screens'],true)) throw new RuntimeException('Missing archive screen');
         $plans=$archive['large']['plans'];
-        foreach (['tenant'=>'idx_login_tenant_cursor','tickets'=>'idx_ticket_priority_time','ticket_stable'=>'PRIMARY',
-                  'decisions'=>'idx_operator_operation','audit'=>'idx_admin_audit_time','refunds_asc'=>'PRIMARY','refunds_desc'=>'PRIMARY'] as $name=>$index) {
-            if (($plans[$name][0][1]??null)!==$index || str_contains(json_encode($plans[$name]),'filesort'))
-                throw new RuntimeException("Missing ordered read $name");
-        }
+        verifyArchivePlans($plans);
         if ($archive['production']!==false || $archive['release_authorized']!==false
             || $archive['large']['rows']!==100000
             || count($archive['finance_checks'])!==4
@@ -98,10 +103,30 @@ foreach ($general as $id=>[, $score]) {
                 if($run['headSha']!==$wallet['revision']||$run['status']!=='completed'||$run['conclusion']!=='success'
                     ||$run['url']!=='https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/'.$run['databaseId'])
                     throw new RuntimeException('Invalid wallet run');
-            foreach (['src/Finance/WalletReadRepository.php','src/Finance/WalletReservationRepository.php',
+            // Bind the new query and archive implementations to the same role and wallet runs.
+            // Retain the original review, require fresh SQL plans and all nine locale checks.
+            if (($wallet['external_payments']??null)!==false || ($wallet['release_authorized']??null)!==false)
+                throw new RuntimeException('Missing isolated wallet scope');
+            verifyArchivePlans($wallet['plans']??[]);
+            foreach (['PASS 49 query integration checks', 'PASS refund snapshot cap', 'PASS two wallet statements',
+                      'PASS 209 tickets', 'PASS wallet navigation', 'PASS: MySQL wallet reserve', 'PASS: manual reconciliation'] as $prefix) {
+                if (!preg_grep('~^'.preg_quote($prefix,'~').'~',$wallet['checks']))
+                    throw new RuntimeException("Missing wallet control $prefix");
+            }
+            foreach (['ru','ua','en'] as $locale) {
+                foreach (['support','audit','refunds'] as $section)
+                    if (!in_array("$locale $section PASS",$wallet['screens']??[],true)) throw new RuntimeException('Missing current archive screen');
+                foreach ([360,1280] as $width)
+                    if (!preg_grep("~^PASS archive $locale $width ~",$wallet['archive_ui']??[])) throw new RuntimeException('Missing archive controls');
+            }
+            $required=array_unique(array_merge(array_keys($proof['sources']),[
+                'tests/integration/operator_scope.php','tests/integration/wallet_refund_snapshot.php','tests/integration/wallet_mysql_v142.php',
+                'src/Finance/WalletReadRepository.php','src/Finance/WalletReservationRepository.php',
                 'src/Finance/SpendingLimit.php','src/Finance/ConfirmedJobReservation.php','src/Finance/CommercialReport.php',
-                'sql/069_wallet_month_limit.sql','tests/integration/operation_budget.php','src/Db.php'] as $file) {
-                if(!isset($wallet['sources'][$file])||!hash_equals($wallet['sources'][$file],hash_file('sha256',"$root/$file")))
+                'sql/069_wallet_month_limit.sql','tests/integration/operation_budget.php','src/Db.php']));
+            foreach ($required as $file) {
+                if(!preg_match('~^(?:src|public/platform-admin|tests|sql)/[a-zA-Z0-9_/-]+\.(?:php|py|sql)$~D',$file)
+                    || !isset($wallet['sources'][$file])||!hash_equals($wallet['sources'][$file],hash_file('sha256',"$root/$file")))
                     throw new RuntimeException("Stale wallet supplement $file");
                 $proof['sources'][$file]=$wallet['sources'][$file];
             }

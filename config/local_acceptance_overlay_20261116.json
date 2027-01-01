@@ -7,14 +7,14 @@
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
       "evidence": "verification/operator-review-623f4ff0/review.json",
-      "wallet_review": "verification/operator-review-4989f55d/wallet.json",
+      "wallet_review": "verification/operator-review-14f31de3/wallet.json",
       "next_action": "На целевом хостинге проверить планы и задержки при рабочем распределении данных."
     },
     "operators:finance": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
       "evidence": "verification/operator-review-623f4ff0/review.json",
-      "wallet_review": "verification/operator-review-4989f55d/wallet.json",
+      "wallet_review": "verification/operator-review-14f31de3/wallet.json",
       "next_action": "До включения платежей отдельно утвердить политику возвратов и сверить реальные операции с поставщиком."
     },
     "data:account": {
@@ -50,7 +50,7 @@
     "backup:local": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/backup-local-202612230530/review.json",
+      "evidence": "verification/backup-local-202701011849/review.json",
       "next_action": "Повторить локальную проверку при изменении зависимостей. Внешняя копия и переключение проверяются отдельно."
     },
     "data:retention-approval": {
@@ -60,16 +60,16 @@
       "next_action": "Решение владельца касается только пересмотра. Удаление не разрешено. Не отключать запреты и защиту аудита."
     },
     "imports:native-cli": {
-      "receipt": "verification/import-5ff88a4a/review.json",
+      "receipt": "verification/import-22a1411f/review.json",
       "proof_check": {
         "state": "VERIFIED_SCOPED",
         "full_acceptance": false,
-        "source_hashes": "verification/import-5ff88a4a/review.json#/general/imports:million-json",
+        "source_hashes": "verification/import-22a1411f/review.json#/general/imports:million-json",
         "validation": "php scripts/verify_launch_report.php"
       },
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/import-5ff88a4a/review.json",
+      "evidence": "verification/import-22a1411f/review.json",
       "next_action": "Повторить локальные профили native и canonical при изменении зависимостей. Облачный запуск на новой ревизии отдельно."
     },
     "service:decline_detection:repeat_cancel_retry": {
@@ -117,7 +117,7 @@
     "resilience:soak": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/worker-0a6eb319/soak.json",
+      "evidence": "verification/worker-22a1411f/soak.json",
       "next_action": "Повторить при изменении профиля или исходников. Рабочий сервер и внешние оповещения проверяются отдельно.",
       "previous_evidence": "verification/market-review-2555dcf1/operations.json"
     },
@@ -227,19 +227,19 @@
     "imports:million-json": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/import-5ff88a4a/review.json",
+      "evidence": "verification/import-22a1411f/review.json",
       "next_action": "Повторить локальные профили native и canonical при изменении зависимостей. Облачный запуск на новой ревизии отдельно."
     },
     "production:local": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL_REVIEW",
-      "evidence": "verification/client-security-1ea8ad50/review.json",
+      "evidence": "verification/client-security-14f31de3/review.json",
       "next_action": "Перед допуском проверить реальный хостинг, ключи, внешние предупреждения и согласовать правила. NO-GO."
     },
     "backup:recovery": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/recovery-0a6eb319/review.json",
+      "evidence": "verification/recovery-14f31de3/review.json",
       "next_action": "На целевом хостинге проверить реальную маршрутизацию, внешний журнал, ключи, восстановление и фактические RPO/RTO."
     },
     "imports:schemas": {

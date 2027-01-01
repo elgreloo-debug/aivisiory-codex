@@ -5,6 +5,7 @@ import subprocess
 from pathlib import Path
 from urllib.parse import parse_qs,urlsplit
 from playwright.sync_api import sync_playwright
+from cabinet_keyboard import check_header
 
 if not __debug__ or os.getenv('AIVISIORY_ENV')!='test' or os.getenv('AIVISIORY_DISPOSABLE_DB')!='YES':
     raise RuntimeError('Disposable environment required')
@@ -121,6 +122,8 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                             assert page.locator('.v-audit .v-p1 .v-num').inner_text()=='5'
                             assert page.locator('.v-audit .v-row progress').count()>0
                         page.set_viewport_size({'width':360,'height':800})
+                    if key in ('dashboard', 'analysis-workspace'):
+                        check_header(page, state[0], key)
                     if key=='seo-action-workspace':
                         assert not page.locator('#verification').is_visible()
                     issues=page.evaluate('''async () => {

@@ -9,9 +9,12 @@ if not __debug__:
     raise RuntimeError('Assertions required')
 fixtures = subprocess.check_output(['php', 'tests/service_render_matrix.php', '--brief-fixtures'])
 engine = os.environ.get('UI_ENGINE', 'chromium')
+if engine not in ('chromium', 'firefox', 'webkit'):
+    raise ValueError('Unsupported report browser')
 with sync_playwright() as pw:
-    browser = (pw.webkit.launch() if engine == 'webkit' else
-               pw.chromium.launch(executable_path=os.environ['CHROME_BIN']))
+    options = {'executable_path': os.environ['CHROME_BIN']} if engine == 'chromium' else {}
+    browser = getattr(pw, engine).launch(**options)
+    print('Browser', browser.browser_type.name, browser.version, flush=True)
     page = browser.new_page(viewport={'width': 360, 'height': 780}, has_touch=True)
     page.set_default_timeout(5000)
     page.route('**/*', lambda r: r.fulfill(content_type='text/html', body='<html></html>'))

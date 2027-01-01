@@ -1,9 +1,9 @@
 {
     "ci": {
         "conclusion": "success",
-        "head_sha": "c66ca9ddb50ced2b9405abe039379403e0df5e1a",
-        "html_url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255/job/156414249663",
-        "run_id": 50689823255,
+        "head_sha": "14f31de39a756bc2d47308da1fee03bc44168be6",
+        "html_url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53182280847/job/164688523216",
+        "run_id": 53182280847,
         "steps": [
             {
                 "name": "Verify history and grouped exports",
@@ -13,16 +13,16 @@
     },
     "local": {
         "ci": {
-            "runtime_revision": "c66ca9ddb50ced2b9405abe039379403e0df5e1a",
-            "output_sha256": "a44fbf05791043a6773a04d7e6f14dcaaa6c277e00a4a1aa65f66a66490674ad"
+            "runtime_revision": "14f31de39a756bc2d47308da1fee03bc44168be6",
+            "output_sha256": "6c3d7f7f5cf6c65937abc1d4956dcca6285a5ee10edb4871aa62ca1fbb72b994"
         },
         "main": {
-            "runtime_revision": "c66ca9ddb50ced2b9405abe039379403e0df5e1a",
-            "output_sha256": "a44fbf05791043a6773a04d7e6f14dcaaa6c277e00a4a1aa65f66a66490674ad"
+            "runtime_revision": "22a1411f87813ff397b3ddca4b360f72c022db69",
+            "output_sha256": "6c3d7f7f5cf6c65937abc1d4956dcca6285a5ee10edb4871aa62ca1fbb72b994"
         }
     },
     "checks": {
-        "tests/dataset_comparison_20261105.php": "PASS 177 dataset comparison assertions",
+        "tests/dataset_comparison_20261105.php": "PASS 179 dataset comparison assertions",
         "tests/comparison_source_context_20261110.php": "{\"status\":\"PASS\",\"assertions\":193,\"scope\":\"Invalid\\/missing source context on either side;no manufactured changes;HTML\\/PDF locale andimmutable evidence\"}",
         "tests/comparison_calendar_20261122.php": "{\"status\":\"PASS\",\"checks\":980,\"zones\":4,\"cases\":3,\"nested_range_controls\":3,\"locales\":4,\"branches\":2,\"origins\":2,\"comparison_version\":\"report-comparison-20261122-utc-date-ranges\",\"scope\":\"Literal date-only comparison invariance, DST\\/leap\\/skipped-host-day, unequal\\/invalid periods and declared source-calendar rejection;no full P05\\/host acceptance\"}",
         "tests/report_comparison_v514.php": "PASS currency/project/period/provenance comparison boundaries",
@@ -31,10 +31,10 @@
         "tests/decline_comparison_semantics_20261117.php": "{\"status\":\"PASS\",\"checks\":108,\"cases\":5,\"locales\":3,\"scope\":\"Literal alert1\\u21920,period duration\\/overlap and metric mismatch;not causal\\/source\\/full acceptance\",\"provider_calls\":0}",
         "tests/decline_content_comparison_20261115.php": "{\"status\":\"PASS\",\"checks\":52,\"scope\":\"Different content,metric,timezone incomparable;missing\\/malformed context fail closed;JSON key order immaterial\"}",
         "tests/integration/dataset_comparison_20261105.php": "PASS 51 MySQL comparison assertions",
-        "tests/history_matrix.php": "PASS history pairs=492 refusals=22 sha256=5eb544f21577dcfa45cbf174ddd0d25278ca0068f5d812e8a9c1abc9e3966a1c"
+        "tests/history_matrix.php": "PASS history pairs=492 refusals=22 sha256=520254cb24e1b8da8439120b2a26f7c93bc7a2acef715998989d5b9c9261aacd"
     },
     "shared": {
-        "tests/dataset_comparison_20261105.php": "06c82f2fa3588b3d544cff4cb1475d4126a5d92170aaedbef7aaf02f73301184",
+        "tests/dataset_comparison_20261105.php": "c027609cca0aec026321f883dd7570b3a035c06412e18ecab2e0c2e25d38e399",
         "tests/comparison_source_context_20261110.php": "93bbb23bbb779764493c9738ab5300cee0f76b889dad2db42ad2c6bef23d9af2",
         "tests/comparison_calendar_20261122.php": "a5f907fd876ca9201c561fa139f33ed95315343ea8ce1200733b4f90ab158a0b",
         "tests/report_comparison_v514.php": "7e20f52385454fb33905df6e89f12fab70f53008cf1da9c5f53eecfa302be04b",
@@ -43,44 +43,44 @@
         "tests/decline_comparison_semantics_20261117.php": "6f1e2c984e21342136a1b145c550d16593bf424710d05c428c0e62db81c82d7f",
         "tests/decline_content_comparison_20261115.php": "072f8842c36e7035b8feca941280d9122e5f2d258f3e8e86cdbb747d7b9edf60",
         "tests/integration/dataset_comparison_20261105.php": "736345c22c5ad2bab927acf5c4edb6682322e8cca81c5480be4344bfcef210b3",
-        "src/ServiceWorkbench/DatasetComparison.php": "8299ce86403fecb3651f7a2f29ac01285203ac44e77d0bd64d5c5a5541c8ca95",
+        "src/ServiceWorkbench/DatasetComparison.php": "590afc5def1885a15bdc4ab9e70673d57d0d038e9770048e50f5a0604384307c",
         "src/ServiceWorkbench/DatasetComparisonStore.php": "92e352b722a7a43d19b0c9505d45bd67f9ca024c06bf13a79b4c0b38c07273e4",
         "src/ServiceWorkbench/DatasetComparisonText.php": "2f40437965465bae61049ebafd3117058ce9a4da8177e4adfd2094f51261f1e0",
         ".github/workflows/decline-pdf.yml": "8ba58d4e3841ba3cfda6f9227c72ab68a465d182cd08a2e88b31bb311a52f7b4",
         "tests/fixtures/dataset_comparison_20261105/cases.json": "ee160bfc27705c1d3d42603f70c8c4f963ca9839924ff026086e0b7ed55e4b25",
         "src/ServiceWorkbench/ReportComparison.php": "fe687da3515e61fcbf7af90943ca6a1820245e2a49032c67c4de70b13249dfd6",
-        "src/ServiceWorkbench/Analytics.php": "18440b37325fc61b3aca95f85d9db29e29fc85c7e2b42e161f4920b174832108",
+        "src/ServiceWorkbench/Analytics.php": "93c7e8c78de0efef1e1601329313a3e826c9dfb634ae3a79844265340eef53c0",
         "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
-        "src/ServiceWorkbench/Store.php": "59789f85f2a6c35358c700d2a4b4b5b5a1cec5e292ffd71500acbc257c253f1f",
+        "src/ServiceWorkbench/Store.php": "e3275d4cb662356daed7685877b460e97a228fbf01e1f04d93ee1c9bb98a2a7e",
         "src/ServiceWorkbench/MetricContract.php": "40be57afda5b10825249a67bbf9e4a46eff398d3a40ceb420afedcf8d5391c34"
     },
     "current": {
-        "tests/history_matrix.php": "153f17640802faca627e8063ddef46b89ca008f3a68d13a3d50ef98d76cf0a11",
-        "src/ServiceWorkbench/Executor.php": "e8189ab4ac70b7a33b8f8e0e12006e04034b750881d9df95e72e6ffb04c61149",
-        "src/ServiceWorkbench/Analyses.php": "68ebd9390a31d5b055f652e426dc489a3c5e36053ea7f0552a1feea828b8bf08",
-        "src/ServiceWorkbench/Pdf.php": "7fe70972b44fa6e2559f7c62bd61dfec0fa307777e446daab64bf6f525b37734",
-        "src/ServiceWorkbench/MetricText.php": "2a864553d5922911886531cb18bc0c265bec560ea6a23aebb6ba48649a8e4c97",
-        "src/ServiceWorkbench/Text.php": "85b9d7bf4f1149a4e76f38b4a61fb95ebb17fecb19943c07e2bd6a4d7f6b9d9f",
+        "tests/history_matrix.php": "47e3559e89f9423bf0ab5ec4b370a82eadbf91378f42d32eae28c085927258f0",
+        "src/ServiceWorkbench/Executor.php": "00986f71314089fa2a9fc2f9ccf37f942e14b39cf0ebb01abf764319e8fe71be",
+        "src/ServiceWorkbench/Analyses.php": "763b656fea945efff0389a70588da5bfa338214f5fb3c2c8de90b94f6a567b97",
+        "src/ServiceWorkbench/Pdf.php": "d68ece5ae8400feaefbf6ca38e43bbe176e4e518474a12d2baa90f0f82ab794c",
+        "src/ServiceWorkbench/MetricText.php": "4f0310ba644d42178c066d829145c93cbbaea8072df6ba6576ed733938643e8f",
+        "src/ServiceWorkbench/Text.php": "9643825572c5c047d3a1db5c50eef2bd5a3a10eaec5521ffeee49d5531b14913",
         "src/ServiceWorkbench/DeclineContentContext.php": "74760d7994cc0646b9f10b4fd5c3a38312a80f6c5b5d0aa6c6ac202c85e04f49",
-        "src/Seo/ComparisonChecks.php": "e4eb27b539fd9c380bed38d0d3d1210fbbaab598b9ff771a8879d202f7a41432",
-        "src/Seo/PageCapture.php": "4b003c9083055d289c86f298be37568658c113dd66bb966190aee6d54be62c34",
+        "src/Seo/ComparisonChecks.php": "991232072b6feb5139fde8e2318dd2e8bb7ba40ab033a615d557706a6c584857",
+        "src/Seo/PageCapture.php": "653a7218ce9b2384e8aeae3d85b0297f1883c351aea1deceeaa821113d2e32a5",
         "src/ServiceWorkbench/PageFactors.php": "21bd1892d88631556e44fba988397de4194661f3996190d0eb051a5ae431b427",
-        "src/ServiceWorkbench/PageFactorText.php": "d5d9cacaab795eea4ec6492a0f192c14f09de270b8ad6c6346e4244c9503bcf8",
-        "src/ServiceWorkbench/ServiceInputProtocol.php": "4138338895ee59c42da5ee5e3ec20bad6e4fb590be3293844a49b75133b6b270",
+        "src/ServiceWorkbench/PageFactorText.php": "1ee91081455f2e4544269a1eb665805554b956c0b03283098532c188e129037b",
+        "src/ServiceWorkbench/ServiceInputProtocol.php": "4e7303018aab97346019e7e5b853da4c841a15e5d65cd5fcefd485a263ddfba6",
         "src/ServiceWorkbench/SourceFactors.php": "af29fd3c44600cd6a39a1f862883a2bbbd03f6862df378be69229e5bdcea2004",
-        "src/Seo/ContentReview.php": "1dbf4530012af39948bcd4fae664d3bf6576e4a31bf3061401f5579fa809042d",
-        "src/Seo/HtmlTextEvidence.php": "76e90136a2812cf62dec57cb7a8c32adf1d833794e4c113afbced44b94cf5491",
+        "src/Seo/ContentReview.php": "cfe80d8a54b76fea6cd1e25ce8d626c9fb2abd60c00b81d222ef5865be053833",
+        "src/Seo/HtmlTextEvidence.php": "a814d7734abccb6d5ad32b1b2e3920020d8f62e9a28f86bfb1f41950493bdd22",
         "src/Seo/QueryReview.php": "28ce98109101627dce772a8a60c3433327f561ee36ba55bc76dd3741b93f26ce",
         "src/Seo/MarketReview.php": "65e4ea305a7951eb31c804a44a0b5286ee6ed958897702298e58c6bc54db0484",
         "src/Seo/EditorialReview.php": "ebe691409bcd637b32c3a80042cf4d6775aeda2536231a5a7eec3504d9e24347",
         "src/Seo/ObservationReview.php": "2e5a949a8c9a8b9d64b28adabe2eb027ba083ba91bc63dd434bdc1e05943f5ae",
-        "src/Seo/PageObservations.php": "0c2e3b333632b30b10d131e8c15564a4cfb4375e7f08c587f5e4fa79a47a54cc",
-        "src/Seo/VisitReview.php": "f0f5dff5c20a8b19fde0d173b64f94dbd2dfb8ea973160f0ddb1324370f9baea",
-        "src/Seo/AnswerReview.php": "fa6455e57e6f68936b02d86362571f71055ed1d1d1d70efbdbe84087d37a7531",
-        "src/ServiceWorkbench/View.php": "2359086228e8df99df1698d255a7cd963ff75cfccb317e7d4aa6c41e617cc5f4",
-        "src/Research/Help.php": "433fcdfe4735b038decea32960829041755aaa2ac420b017ce3e14f9fa76738f",
+        "src/Seo/PageObservations.php": "0bec228f0747b90c66e5b86f92245f2697b8fc0f72f653801a897db3537320ca",
+        "src/Seo/VisitReview.php": "4642cef6a49ee532d770551293cabd1a79a3c02f019687a921fa01f01d77438d",
+        "src/Seo/AnswerReview.php": "9f04b5e3d4ef82c60f40b958ada9ca8161b0eeb7815ef132cb7c2c98769f7c06",
+        "src/ServiceWorkbench/View.php": "195d687ba35b2c67cc9d334afd79501ca9fda99acf7594fdc32e1c694e7f4c31",
+        "src/Research/Help.php": "0788a2fe6fd01cef3a5747ee6947370cacf3974c9df9a3bfaba8c85ca24a7be8",
         "src/ServiceWorkbench/DatasetComparisonView.php": "a1d6d0fc9a4a09ab6e3db1b5caf77ff315c75259f7135be2a72e99818af04156",
-        "src/ServiceWorkbench/ComparisonPresentation.php": "116bbcfdb881f36904e05108718ace5b4f514aa22582c2f0bd955e9a4bf27cc0",
+        "src/ServiceWorkbench/ComparisonPresentation.php": "35c31e22411f72042b8e637198a1f34ed563b3276014759e10a0e055ccf80933",
         "tests/history_group_options.php": "c60c0f0782372eb0ecfffd3ab03464e24d039e64c5d202d73410d6d3d14bd782",
         "tests/comparison_currency_display.php": "21c761f64e0775d4854a9f41e262cee8946ff5624c5388ce42e2d3ba82b6e4aa",
         "tests/integration/history_links.py": "b67e9f204bacdb910746f6c5e3f05a0212dfa82e574e7ff6ec2879ed79f63185",
@@ -93,32 +93,25 @@
         "tests/integration/page_history_ui.py": "8d4cc38e1cacf5c814ef10fe886994d37b08a0ac4df58ef7555f88e8493ebd3f",
         "tests/browser_comparison_binding_20261122.cjs": "6e3758d99c7bf26e74d8a71b8e8a29acfcd1dfa27d3966ead9606caf3f31577b",
         "tests/support/comparison_binding_rows_20261122.php": "93d17e45b2ed57386e9b2addc767600e1838cc15686a521a6fb3c924aed72cdb",
-        "src/ServiceWorkbench/SavedDatasetScope.php": "015b7f50e686417e11a6aae82d7b6fdc97660a14ec0c4e53bfc959968fa476fa",
+        "src/ServiceWorkbench/SavedDatasetScope.php": "9533d546e962d9f877292e187132f60451c38aad96abba3ef514d63b5c9a6ec4",
         "tests/support/SavedScopeCases.php": "8697245ba3919d57a401a31090bf32828ec08ba22c0f86efaa26ce8d4ce78a92"
     },
     "presentation_recheck": {
         "ci": {
-            "conclusion": "success",
-            "databaseId": 50708090696,
-            "headSha": "3c21bdc60a3c546c63d05f3e22cf57ff3a80c7c6",
             "name": "History presentation",
-            "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50708090696"
+            "headSha": "14f31de39a756bc2d47308da1fee03bc44168be6",
+            "databaseId": 53182280847,
+            "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53182280847",
+            "status": "completed",
+            "conclusion": "success"
         },
-        "prior_revision": "c66ca9ddb50ced2b9405abe039379403e0df5e1a",
-        "prior_sha256": "46aedeab0845e9c737937c8cc0cc0738b77519a84e1f278cb4c856825e3e4639",
-        "scope": "DatasetComparisonStore display only. Original ten checks reproduced byte for byte on a disposable database.",
+        "prior_revision": "14f31de39a756bc2d47308da1fee03bc44168be6",
+        "prior_sha256": "17a8c7646836bb52adcd47e195c27d6869b60d1203013f4e726b2cd4d2e16c4d",
+        "scope": "Local output matches the first ten CI cases byte for byte. Grouped and page views checked in CI. No physical device sign-off.",
         "local": {
-            "revision": "da4d92f708df9d446b37096723577f72771eb77c",
-            "php_cases": 29,
             "original_checks": 10,
-            "group_options": 132,
-            "context_display": 240,
-            "currency_displays": 48,
-            "currency_refusals": 12,
-            "legacy_pairs": 6,
             "readable_context": 16,
-            "chromium": "PASS 9 mobile comparisons, 36 PDF requests, 3 locales with duplicate, timeout, offline and retry",
-            "pdf_pages_within_bounds": 11,
+            "revision": "22a1411f87813ff397b3ddca4b360f72c022db69",
             "manual_device": false
         }
     },
@@ -224,6 +217,111 @@
             "status": "completed",
             "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/51006994749",
             "name": "Service acceptance matrix"
+        }
+    },
+    "route_recheck": {
+        "supersedes_digest": "17a8c7646836bb52adcd47e195c27d6869b60d1203013f4e726b2cd4d2e16c4d",
+        "supersedes_ci": {
+            "conclusion": "success",
+            "head_sha": "c66ca9ddb50ced2b9405abe039379403e0df5e1a",
+            "html_url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50689823255/job/156414249663",
+            "run_id": 50689823255,
+            "steps": [
+                {
+                    "name": "Verify history and grouped exports",
+                    "conclusion": "success"
+                }
+            ]
+        },
+        "previous_outputs": {
+            "tests/dataset_comparison_20261105.php": "PASS 177 dataset comparison assertions",
+            "tests/comparison_source_context_20261110.php": "{\"status\":\"PASS\",\"assertions\":193,\"scope\":\"Invalid\\/missing source context on either side;no manufactured changes;HTML\\/PDF locale andimmutable evidence\"}",
+            "tests/comparison_calendar_20261122.php": "{\"status\":\"PASS\",\"checks\":980,\"zones\":4,\"cases\":3,\"nested_range_controls\":3,\"locales\":4,\"branches\":2,\"origins\":2,\"comparison_version\":\"report-comparison-20261122-utc-date-ranges\",\"scope\":\"Literal date-only comparison invariance, DST\\/leap\\/skipped-host-day, unequal\\/invalid periods and declared source-calendar rejection;no full P05\\/host acceptance\"}",
+            "tests/report_comparison_v514.php": "PASS currency/project/period/provenance comparison boundaries",
+            "tests/report_comparison_reason_text_v522.php": "PASS localized comparison reasons",
+            "tests/comparison_display_labels_20261115.php": "{\"status\":\"PASS\",\"checks\":120,\"scope\":\"HTML comparison section and actual PDF localized states\\/change\\/limitations,immutable stored codes EN\\/RU\\/UK\\/UA\"}",
+            "tests/decline_comparison_semantics_20261117.php": "{\"status\":\"PASS\",\"checks\":108,\"cases\":5,\"locales\":3,\"scope\":\"Literal alert1\\u21920,period duration\\/overlap and metric mismatch;not causal\\/source\\/full acceptance\",\"provider_calls\":0}",
+            "tests/decline_content_comparison_20261115.php": "{\"status\":\"PASS\",\"checks\":52,\"scope\":\"Different content,metric,timezone incomparable;missing\\/malformed context fail closed;JSON key order immaterial\"}",
+            "tests/integration/dataset_comparison_20261105.php": "PASS 51 MySQL comparison assertions",
+            "tests/history_matrix.php": "PASS history pairs=492 refusals=22 sha256=5eb544f21577dcfa45cbf174ddd0d25278ca0068f5d812e8a9c1abc9e3966a1c"
+        },
+        "previous_local": {
+            "ci": {
+                "runtime_revision": "c66ca9ddb50ced2b9405abe039379403e0df5e1a",
+                "output_sha256": "a44fbf05791043a6773a04d7e6f14dcaaa6c277e00a4a1aa65f66a66490674ad"
+            },
+            "main": {
+                "runtime_revision": "c66ca9ddb50ced2b9405abe039379403e0df5e1a",
+                "output_sha256": "a44fbf05791043a6773a04d7e6f14dcaaa6c277e00a4a1aa65f66a66490674ad"
+            }
+        },
+        "source_run": {
+            "name": "History presentation",
+            "headSha": "14f31de39a756bc2d47308da1fee03bc44168be6",
+            "databaseId": 53182280847,
+            "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53182280847",
+            "status": "completed",
+            "conclusion": "success"
+        },
+        "local_base": "22a1411f87813ff397b3ddca4b360f72c022db69",
+        "group_results": [
+            "PASS 132 HTML and PDF grouped comparisons, all GSC and GA4 choices in 4 locale codes",
+            "PASS 240 HTML and PDF comparisons, methods, versions and five time zones",
+            "PASS 16 readable HTML and PDF contexts, intact periods, missing data and literal filters",
+            "PASS 11 page services, 13 datasets, 192 HTML/PDF views, 72 identity refusals, 77 scope refusals, exact and empty filters, immutable MySQL reports",
+            "PASS 48 currency displays in HTML and PDF, 12 cross-currency refusals and no data mutation"
+        ],
+        "browser": "PASS 72 comparisons at 375px, 72 PDF exports, 72 empty filters",
+        "customer_ci": {
+            "name": "Customer path from registration to report recovery",
+            "status": "completed",
+            "conclusion": "success",
+            "databaseId": 53182238507,
+            "headSha": "14f31de39a756bc2d47308da1fee03bc44168be6",
+            "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53182238507",
+            "jobs": [
+                {
+                    "id": 164688388252,
+                    "name": "dashboard (firefox)",
+                    "conclusion": "success"
+                },
+                {
+                    "id": 164688388527,
+                    "name": "dashboard (chromium)",
+                    "conclusion": "success"
+                },
+                {
+                    "id": 164688388617,
+                    "name": "dashboard (webkit)",
+                    "conclusion": "success"
+                }
+            ]
+        },
+        "previous_presentation": {
+            "ci": {
+                "conclusion": "success",
+                "databaseId": 50708090696,
+                "headSha": "3c21bdc60a3c546c63d05f3e22cf57ff3a80c7c6",
+                "name": "History presentation",
+                "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50708090696"
+            },
+            "prior_revision": "c66ca9ddb50ced2b9405abe039379403e0df5e1a",
+            "prior_sha256": "46aedeab0845e9c737937c8cc0cc0738b77519a84e1f278cb4c856825e3e4639",
+            "scope": "DatasetComparisonStore display only. Original ten checks reproduced byte for byte on a disposable database.",
+            "local": {
+                "revision": "da4d92f708df9d446b37096723577f72771eb77c",
+                "php_cases": 29,
+                "original_checks": 10,
+                "group_options": 132,
+                "context_display": 240,
+                "currency_displays": 48,
+                "currency_refusals": 12,
+                "legacy_pairs": 6,
+                "readable_context": 16,
+                "chromium": "PASS 9 mobile comparisons, 36 PDF requests, 3 locales with duplicate, timeout, offline and retry",
+                "pdf_pages_within_bounds": 11,
+                "manual_device": false
+            }
         }
     }
 }

@@ -900,7 +900,10 @@ function accountHeader(){
     }
   }
   const summary=q('summary',menu);
-  const items=all('.av-pop nav a',menu);
+  const profileLinks=q('.av-pop nav',menu);
+  // Firefox otherwise inserts a Tab stop for the scroll box ahead of the first link.
+  profileLinks.tabIndex=-1;
+  const items=all('a',profileLinks);
   const symbols=['people','wallet','settings','check','bell','help'];
   for(const [i,key] of symbols.entries())items[i]?.prepend(icon(key));
   const more=node('button','av-more-links',t('Ещё','Ще','More'));
@@ -913,7 +916,18 @@ function accountHeader(){
   }
   expand(false);
   more.onclick=()=>expand(more.getAttribute('aria-expanded')!=='true');
-  menu.addEventListener('toggle',()=>{if(!menu.open)expand(false);});
+  // Tab can leave a partly clipped row in place. Scroll the menu, not the report.
+  profileLinks.addEventListener('focusin',({target})=>{
+    const row=target.getBoundingClientRect();
+    const top=profileLinks.getBoundingClientRect().top+profileLinks.clientTop;
+    const bottom=top+profileLinks.clientHeight;
+    if(row.top<top)profileLinks.scrollTop+=Math.floor(row.top-top);
+    else if(row.bottom>bottom)profileLinks.scrollTop+=Math.ceil(row.bottom-bottom);
+  });
+  menu.addEventListener('toggle',()=>{
+    if(!menu.open)expand(false);
+    else if(!profileLinks.contains(document.activeElement))profileLinks.scrollTop=0;
+  });
   const dismiss=()=>{menu.open=false;};
   menu.addEventListener('keydown',e=>{
     if(e.key==='Escape'){dismiss();summary.focus();}

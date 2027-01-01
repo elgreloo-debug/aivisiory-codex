@@ -14,7 +14,10 @@ bash scripts/prepare_release.sh "$1" "$parent"
 cd "$parent/$1"
 [[ $(cat REVISION) == "$1" ]]
 sha256sum -c --quiet SHA256SUMS
-php scripts/migrate.php --apply
+# A run against an already migrated database cannot prove a fresh install.
+php scripts/migrate.php --apply | tee "$parent/$1.first"
+awk '/^APPLIED / {print $2}' "$parent/$1.first" | diff - <(awk '/^PLAN / {print $2}' migration-plan.txt)
+if grep -Eq '^(PENDING|SKIP) ' "$parent/$1.first"; then exit 1; fi
 php scripts/migrate.php --status > "$parent/$1.status"
 php scripts/migrate.php --apply > "$parent/$1.replay"
 for check in status replay;do

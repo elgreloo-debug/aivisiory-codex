@@ -14,10 +14,11 @@ if ($batch) {
     }
 }
 $extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
+$cabinetAccess=preg_match('/^cabinet-access-(chromium|firefox|webkit)$/D',$profile,$cabinetEngine);
 $reportPages=preg_match('/^report-pages-(chromium|firefox|webkit|iphone)$/D',$profile,$reportParts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !$reportPages && !in_array($profile, ['client-launch','page-switch','source-journey','google-import','google-reports','answer-sample','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','report-grid','opportunity-grid','monitor-grid','schedule-grid','search-tabs','ga-grid','source-grid','inventory-grid','action-grid','link-grid','mention-grid','imported-grid','inbox-grid','picker-grid','overlap-grid','page-decline','progress-grid','operator-grid','live-grid','site-browser','research-browser'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php client-launch|page-switch|source-journey|google-import|google-reports|answer-sample|client-dashboard|client-restore|client-journey|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|report-grid|opportunity-grid|monitor-grid|schedule-grid|search-tabs|ga-grid|source-grid|inventory-grid|action-grid|link-grid|mention-grid|imported-grid|inbox-grid|picker-grid|overlap-grid|page-decline|progress-grid|operator-grid|live-grid|site-browser|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !$reportPages && !$cabinetAccess && !in_array($profile, ['client-package','client-launch','page-switch','source-journey','google-import','google-reports','answer-sample','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','report-grid','opportunity-grid','monitor-grid','schedule-grid','search-tabs','ga-grid','source-grid','inventory-grid','action-grid','link-grid','mention-grid','imported-grid','inbox-grid','picker-grid','overlap-grid','page-decline','progress-grid','operator-grid','live-grid','site-browser','research-browser'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php client-package|client-launch|page-switch|source-journey|google-import|google-reports|answer-sample|client-dashboard|client-restore|client-journey|cabinet-access-ENGINE|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|report-grid|opportunity-grid|monitor-grid|schedule-grid|search-tabs|ga-grid|source-grid|inventory-grid|action-grid|link-grid|mention-grid|imported-grid|inbox-grid|picker-grid|overlap-grid|page-decline|progress-grid|operator-grid|live-grid|site-browser|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -207,6 +208,12 @@ try {
         } else {
             launchLocal([PHP_BINARY,'scripts/launch_gate_v116.php','--client-local'],$log);
         }
+    } elseif ($profile==='client-package') {
+        putenv('LOCAL_MYSQL_TRANSPORT=loopback');
+        disposableMysql($dir,$server,emptyForRelease:true);
+        if (!mkdir("$dir/release",0700)) throw new RuntimeException('Cannot create release directory');
+        $revision=trim(file_get_contents("$dir/revision"));
+        launchLocal(['bash','scripts/rehearse_client_release.sh',$revision,"$dir/release"],$log);
     } elseif ($profile==='client-restore') {
         putenv('LOCAL_MYSQL_TRANSPORT=loopback');
         $schema='aivisiory_restore_'.bin2hex(random_bytes(6));
@@ -235,9 +242,16 @@ try {
         }
     } else {
         // These integration tests require a private, temporary loopback DSN.
-        if (in_array($profile,['page-url','picker-grid'],true)) putenv('LOCAL_MYSQL_TRANSPORT=loopback');
+        if ($cabinetAccess || in_array($profile,['page-url','picker-grid'],true)) putenv('LOCAL_MYSQL_TRANSPORT=loopback');
         disposableMysql($dir,$server,null,$profile==='picker-grid'?'077':null);
-        if (in_array($profile,['client-journey','cabinet-gallery'],true)) {
+        if ($cabinetAccess) {
+            putenv('AIVISIORY_LARGE_DATASET_ENABLED=YES');
+            localResearchBrowser($dir,$cabinetEngine[1]);
+            localResearchWeb($dir,8182,$web,true);
+            launchLocal(['timeout','300s','python3','-B','tests/integration/customer_routes.py'],$log);
+            if (preg_match('/(?:Warning|Notice|Fatal error|Deprecated|Parse error):/i',file_get_contents("$dir/http.log")))
+                throw new RuntimeException('PHP diagnostics during cabinet route checks');
+        } elseif (in_array($profile,['client-journey','cabinet-gallery'],true)) {
             $port=$profile==='cabinet-gallery'?8137:8123;
             if ($profile==='cabinet-gallery') {
                 putenv('AIVISIORY_LARGE_DATASET_ENABLED=YES');
@@ -542,8 +556,7 @@ try {
             localResearchBrowser($dir,$engine,$mobile);
             localResearchWeb($dir,8183,$web,true);
             launchLocal(['timeout','900s','python3','-B','tests/integration/report_layout_matrix.py'],$log);
-            if(in_array($engine,['chromium','webkit'],true))
-                launchLocal(['timeout','900s','python3','-B','tests/integration/report_briefs.py'],$log);
+            launchLocal(['timeout','900s','python3','-B','tests/integration/report_briefs.py'],$log);
         } elseif (in_array($profile,['native','native-http','canonical'],true)) {
             putenv('AIVISIORY_RATE_SECRET='.bin2hex(random_bytes(32)));
             putenv('AIVISIORY_LARGE_DATASET_ENABLED=YES');
