@@ -569,6 +569,7 @@ try {
             localResearchBrowser($dir,$engine,$mobile);
             localResearchWeb($dir,8183,$web,true);
             launchLocal(['timeout','900s','python3','-B','tests/integration/report_layout_matrix.py'],$log);
+            if (!$mobile) launchLocal(['timeout','900s','python3','-B','tests/integration/report_restart.py'],$log);
             launchLocal(['timeout','900s','python3','-B','tests/integration/report_briefs.py'],$log);
         } elseif (in_array($profile,['native','native-http','canonical'],true)) {
             putenv('AIVISIORY_RATE_SECRET='.bin2hex(random_bytes(32)));

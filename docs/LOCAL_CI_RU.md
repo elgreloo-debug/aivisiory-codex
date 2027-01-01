@@ -29,7 +29,7 @@
 | `php scripts/local_ci.php opportunity-grid` | Поиск, сортировка, дозагрузка и рекомендации по CTR и позициям. Одноразовая MySQL, Chromium, Python Playwright. Порт 8183. |
 | `php scripts/local_ci.php answer-sample` | Шесть импортированных выборок для SEO страницы. Chromium на 360 и 1280 px, RU/UK/EN, axe, проверка сохранения, повторного открытия и текста PDF. Порт 18235. Нужны CHROME_BIN, AXE_SCRIPT, модули Node playwright-core и axe-core в NODE_PATH, pdftotext. |
 | `php scripts/local_ci.php research-browser` | Chromium, подтверждение остановки задания и отказ от неё, восстановление после потери ответа, ежедневные показатели, история и сводка. Порт 8183. |
-| `php scripts/local_ci.php report-pages-chromium` / `report-pages-firefox` / `report-pages-webkit` / `report-pages-iphone` | Изолированные 117 отчётов, клавиатура, axe. Последний — эмуляция iPhone в WebKit, не реальный Safari. Порт 8183. |
+| `php scripts/local_ci.php report-pages-chromium` / `report-pages-firefox` / `report-pages-webkit` / `report-pages-iphone` | Изолированные 117 отчётов, клавиатура, axe. В первых трёх профилях дополнительно проверяются 105 переходов из сохранённых отчётов MySQL к форме анализа на ширине 375 px. Каждая попытка записи или внешнего запроса приводит к ошибке теста. Последний — эмуляция iPhone в WebKit, не реальный Safari. Порт 8183. |
 | `php scripts/local_ci.php report` | Изменились реестр, расчёт процентов или доказательства. Требуется предыдущая ревизия из ссылки в отчёте |
 | `php scripts/local_ci.php rules` | Изменились вычисления, схемы или рекомендации. Перечень берётся из service-rules.yml |
 | `php scripts/local_ci.php pdf` | Изменились подписи, шрифты или генерация PDF. Проверяются оба набора и рендер при двух разрешениях |
