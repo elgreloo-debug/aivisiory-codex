@@ -234,9 +234,9 @@ try {
                 launchLocal(['php',"tests/$check.php","$dir/$mode",...$args],$log);
         }
     } else {
-        // The concurrent page writer only accepts a disposable TCP DSN.
-        if ($profile==='page-url') putenv('LOCAL_MYSQL_TRANSPORT=loopback');
-        disposableMysql($dir,$server);
+        // These integration tests require a private, temporary loopback DSN.
+        if (in_array($profile,['page-url','picker-grid'],true)) putenv('LOCAL_MYSQL_TRANSPORT=loopback');
+        disposableMysql($dir,$server,null,$profile==='picker-grid'?'077':null);
         if (in_array($profile,['client-journey','cabinet-gallery'],true)) {
             $port=$profile==='cabinet-gallery'?8137:8123;
             if ($profile==='cabinet-gallery') {
@@ -378,7 +378,12 @@ try {
             foreach(['research_history_ui','decision_lab_ui','study_versions','report_details_browser'] as $test)
                 launchLocal(['timeout','900s','python3','-B',"tests/integration/$test.py"],$log);
         } elseif ($profile==='picker-grid') {
-            runLocalTests(['tests/test_project_comparison_view_v481.php','tests/project_comparison_result.php','tests/integration/comparison_page_picker.php',
+            putenv("AIVISIORY_AUDIT_DIR=$dir/picker");
+            launchLocal(['php','tests/integration/upgrade_link_snapshots.php'],$log);
+            launchLocal(['timeout','120s','python3','-B','tests/integration/project_comparison_store_v481.py'],$log);
+            runLocalTests(['tests/test_offline_adversarial_v446.php','tests/test_safe_page_redirect_capture_v466.php',
+                'tests/seo_batch_v78.php','tests/seo_history_v72.php','tests/test_integrated_crosspage_v400.php',
+                'tests/test_site_graph_diagnostics_v401.php','tests/test_project_comparison_view_v481.php','tests/project_comparison_result.php','tests/integration/comparison_page_picker.php',
                 'tests/integration/comparison_history_grid.php'],$log);
             localResearchBrowser($dir,'chromium');
             localResearchWeb($dir,8183,$web,true);

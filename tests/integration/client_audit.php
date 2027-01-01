@@ -155,7 +155,7 @@ try{
  checkAudit(SeoJobQueue::claim($db,bin2hex(random_bytes(32)))===null,'archive before claim');
  checkAudit(rejectedAudit(fn()=>PageCheckHistory::save($db,$t,$p,$url,$u,$report),'FORBIDDEN'),'archive during analysis');
  checkAudit(rejectedAudit(fn()=>ProjectTextSnapshotRepository::storeAnalyzedText($db,$t,$p,$u,$url,$report,'Test'),'SNAPSHOT_WRITE_FORBIDDEN_OR_UNCHANGED'),'archived text');
- checkAudit(rejectedAudit(fn()=>ProjectLinkSnapshotRepository::store($db,$t,$p,$u,$url,$report,[]),'LINK_SNAPSHOT_WRITE_NOT_CONFIRMED'),'archived links');
+ checkAudit(rejectedAudit(fn()=>ProjectLinkSnapshotRepository::store($db,$t,$p,$u,$url,$report,[],$saved),'LINK_SNAPSHOT_WRITE_NOT_CONFIRMED'),'archived links');
  $db->exec("UPDATE projects SET archived_at=NULL WHERE id=$p");
  checkAudit($history()===$original,'preserve original history');
  $claimed=SeoJobQueue::claim($db,bin2hex(random_bytes(32)));

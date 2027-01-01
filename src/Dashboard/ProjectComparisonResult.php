@@ -63,12 +63,21 @@ final class ProjectComparisonResult
             $html.='<p data-factor="'.$code.'" data-status="'.$status.'">'.$e($label).' · <strong>'.$count
                 .'</strong> · '.$states[$status].'</p>';
             if($hasPrevious){
-                [$oldStatus,$oldCount]=self::observation($previous,$code);
-                if($oldStatus!=='NOT_MEASURED'||$status!=='NOT_MEASURED')
+                [$oldStatus,$oldCount,$oldEvidence]=self::observation($previous,$code);
+                if($code==='A19'&&($evidence['self_links_excluded']??false)!==($oldEvidence['self_links_excluded']??false)){
+                    $delta='<p>'.$t(
+                        'Способ подсчёта изменился. Повторите сравнение тех же страниц, чтобы увидеть динамику.',
+                        'Спосіб підрахунку змінився. Повторіть порівняння тих самих сторінок, щоб побачити динаміку.',
+                        'The counting method changed. Compare the same pages again to see the change.').'</p>';
+                }elseif($oldStatus!=='NOT_MEASURED'||$status!=='NOT_MEASURED')
                     $delta.='<p data-status-change="'.$oldStatus.' → '.$status.'">'.$e($label).' · '.$oldCount.' → '.$count
                         .'<br>'.$states[$oldStatus].' → '.$states[$status].'</p>';
             }
             if($code==='A19'){
+                if(($evidence['self_links_excluded']??false)===true)$html.='<p>'.$t(
+                    'Учитывается по одной ссылке с каждой другой выбранной страницы.',
+                    'Враховано по одному посиланню з кожної іншої вибраної сторінки.',
+                    'Each other selected page can count as a source only once.').'</p>';
                 $pages=$evidence['selected_sample_page_count']??null;
                 $dates=$evidence['link_snapshot_provenance']??[];
                 $range=[];

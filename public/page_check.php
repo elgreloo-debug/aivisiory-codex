@@ -31,11 +31,8 @@ try{
    $snapshotSaved=true;
   }
  } catch(\Throwable $snapshotError){error_log('SEO_SNAPSHOT_WRITE_FAILED: '.get_class($snapshotError));}
- try {
-  $links=\AIVisiory\Seo\TrustedInternalLinks::extract($page['html'],$url,$page['effective_url']);
-  \AIVisiory\Seo\ProjectLinkSnapshotRepository::store($db,$identity['tenant_id'],$project,$identity['user_id'],$urlId,$report,$links);
-  $linkSnapshotSaved=true;
- } catch(\Throwable $linkError){error_log('SEO_LINK_SNAPSHOT_WRITE_FAILED: '.get_class($linkError));}
+ $linkSnapshotSaved=\AIVisiory\Seo\ProjectLinkSnapshotRepository::capture(
+  $db,$identity['tenant_id'],$project,$identity['user_id'],$urlId,$checkId,$report,$page);
  }
  // Only an explicit request for the batch form can receive the public page copy.
  // Never include headers, cookies or error pages. The copy is not stored in the report.

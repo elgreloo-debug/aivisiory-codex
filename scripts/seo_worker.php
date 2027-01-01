@@ -22,7 +22,7 @@ if(\AIVisiory\ServiceWorkbench\PilotLimits::enabled()&&!$child){
  }
  exit(0);
 }
-require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/Seo/SeoJobQueue.php';require_once __DIR__.'/../src/Seo/PageCheckHistory.php';require_once __DIR__.'/../src/Seo/SafePageFetcher.php';require_once __DIR__.'/../src/Seo/PageReportPipeline.php';require_once __DIR__.'/../src/Seo/PageScore.php';
+require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/Seo/SeoJobQueue.php';require_once __DIR__.'/../src/Seo/PageCheckHistory.php';require_once __DIR__.'/../src/Seo/ProjectLinkSnapshotRepository.php';require_once __DIR__.'/../src/Seo/SafePageFetcher.php';require_once __DIR__.'/../src/Seo/PageReportPipeline.php';require_once __DIR__.'/../src/Seo/PageScore.php';
 use AIVisiory\Infrastructure\Db;use AIVisiory\Seo\SeoJobQueue;use AIVisiory\Seo\PageCheckHistory;use AIVisiory\Seo\SafePageFetcher;use AIVisiory\Seo\PageAnalyzer;use AIVisiory\Seo\PageScore;
 $db=Db::connect();if($child)\AIVisiory\Services\ChildConnectionGuard::announce($db);$slot=SeoJobQueue::acquireWorkerSlot($db,3);if($slot===null){echo "Worker capacity reached\n";exit;}register_shutdown_function(static function()use($db,$slot):void{try{SeoJobQueue::releaseWorkerSlot($db,$slot);}catch(Throwable $ignored){}});SeoJobQueue::reapExhausted($db);$token=$child?$argv[2]:bin2hex(random_bytes(32));$job=SeoJobQueue::claim($db,$token);if(!$job){echo "No pending jobs\n";exit;}
 try {
@@ -41,7 +41,11 @@ try {
   $check=PageCheckHistory::save($db,(int)$job['tenant_id'],(int)$job['project_id'],(int)$job['url_id'],(int)$job['user_id'],$report);
   SeoJobQueue::finish($db,(int)$job['id'],$token,$check,null);
   $db->commit();
- } catch(Throwable $inner) {if($db->inTransaction())$db->rollBack();throw $inner;}echo "Completed job ".$job['id']."\n";
+ } catch(Throwable $inner) {if($db->inTransaction())$db->rollBack();throw $inner;}
+ // A lost lease cannot publish links. A late capture cannot replace a newer check.
+ \AIVisiory\Seo\ProjectLinkSnapshotRepository::capture($db,(int)$job['tenant_id'],(int)$job['project_id'],
+  (int)$job['user_id'],(int)$job['url_id'],$check,$report,$page);
+ echo "Completed job ".$job['id']."\n";
 }catch(Throwable $e){error_log('SEO job '.$job['id'].' failed: '.get_class($e));if($db->inTransaction())$db->rollBack();
  try {SeoJobQueue::retryOrFail($db,(int)$job['id'],$token,(int)$job['attempts'],SeoJobQueue::isTemporary($e),SeoJobQueue::isTemporary($e)?'TEMPORARY_FAILURE':'PERMANENT_FAILURE');}
  catch(Throwable $ignored){error_log('SEO job recovery failed: '.get_class($ignored));}echo "Job failed or retry queued\n";exit(1);}

@@ -19,7 +19,7 @@ seed = r"""
  $db=$f->db;
  $add=$db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)');
  $check=$db->prepare('INSERT INTO seo_page_checks(tenant_id,project_id,url_id,user_id,http_status,issues,passed,report_json) VALUES(?,?,?,?,?,0,1,?)');
- $snap=$db->prepare('INSERT INTO seo_page_link_snapshots(tenant_id,project_id,url_id,links_json,captured_at) VALUES(?,?,?,?,?)');
+ $snap=$db->prepare('INSERT INTO seo_page_link_snapshots(tenant_id,project_id,url_id,links_json,captured_at,check_id) VALUES(?,?,?,?,?,?)');
  $project=$f->projects[0];
  $home='https://large.example/';
  $ids=$checks=[];
@@ -37,7 +37,7 @@ seed = r"""
    }
    $check->execute([$f->tenant,$project,$id,$f->user,200,json_encode($report,JSON_THROW_ON_ERROR)]);
    $checks[]=(int)$db->lastInsertId();
-   $snap->execute([$f->tenant,$project,$id,json_encode($i?[$home]:[]),gmdate('Y-m-d H:i:s')]);
+   $snap->execute([$f->tenant,$project,$id,json_encode($i?[$home]:[]),gmdate('Y-m-d H:i:s'),$checks[$i]]);
  }
  $invalidate=static function(int $index)use($check,$ids,$f,$project):void{
    $check->execute([$f->tenant,$project,$ids[$index],$f->user,404,json_encode(['source'=>'HTTP_STATUS_ONLY','http_status'=>404])]);

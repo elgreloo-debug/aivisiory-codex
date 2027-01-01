@@ -27,7 +27,8 @@ function checkDisposableMysqlSocket(string $dir): void {
     if (!unlink($probe)) throw new RuntimeException('Cannot clean up MySQL socket probe');
 }
 
-function disposableMysql(string $dir, &$server, ?string $restoreSchema=null): void {
+function disposableMysql(string $dir, &$server, ?string $restoreSchema=null, ?string $throughMigration=null): void {
+    if ($throughMigration!==null && !preg_match('/^[0-9]{3}$/D',$throughMigration)) throw new InvalidArgumentException('Invalid fixture schema version');
     if ($restoreSchema!==null && (!preg_match('/^aivisiory_restore_[0-9a-f]{12}$/D',$restoreSchema)
         || getenv('LOCAL_MYSQL_TRANSPORT')!=='loopback')) throw new InvalidArgumentException('Isolated loopback restore required');
     if (!extension_loaded('pdo_mysql')) throw new RuntimeException('pdo_mysql required');
@@ -120,7 +121,9 @@ function disposableMysql(string $dir, &$server, ?string $restoreSchema=null): vo
     putenv("AIVISIORY_DSN=$dsn;dbname=aivisiory_integration_test;charset=utf8mb4");
     putenv("AIVISIORY_DB_USER=$user");
     putenv("AIVISIORY_DB_PASSWORD=$password");
-    launchLocal(['php','scripts/migrate.php','--apply'], "$dir/migrate.log");
+    $apply=['php','scripts/migrate.php','--apply'];
+    if ($throughMigration!==null) $apply[]="--to=$throughMigration";
+    launchLocal($apply, "$dir/migrate.log");
 }
 
 // Called only for this process's successful local_ci run, after proc_close.

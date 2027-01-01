@@ -80,4 +80,10 @@ $newSet=$links;
 $newSet['report']['canonical_factor_report']['factors']['A19']['evidence']['link_snapshot_provenance']['captured_at_by_url']=['https://example.org/b'=>2];
 $changed=comparisonPanel($newSet,'en',$oldSet);
 comparisonResultCheck(str_contains($changed,'The page selection changed')&&!str_contains($changed,'2 → 0'),'no misleading delta after scope change');
+$fresh=$links;
+$fresh['report']['canonical_factor_report']['factors']['A19']['evidence']['self_links_excluded']=true;
+foreach(['ru'=>'Способ подсчёта','uk'=>'Спосіб підрахунку','en'=>'The counting method'] as $lang=>$message){
+    $mixed=comparisonPanel($fresh,$lang,$previous+['comparison_mode'=>'links']);
+    comparisonResultCheck(str_contains($mixed,$message)&&!str_contains($mixed,'2 → 0'),'Comparing incompatible methods '.$lang);
+}
 echo "PASS comparison results in RU, UK and EN, distinct evidence, previous report and missing data\n";

@@ -14,8 +14,23 @@ final class ProjectGraphFactorIntegration {
   // E01 is already measured from HTML; append sampled graph evidence without overwriting it.
   $f=&$report['canonical_factor_report']['factors']['E01'];if(!is_array($f))throw new \DomainException('E01_MISSING');
   $targetKey=ComparisonUrl::key($target);$graphKeys=[];foreach(($graph['result']['incoming_links']??[]) as $url=>$count)$graphKeys[ComparisonUrl::key((string)$url)]=true;if(!isset($graphKeys[$targetKey]))throw new \DomainException('TARGET_NOT_IN_GRAPH');
-  $f['site_graph_sample']=['scope'=>'SELECTED_PROJECT_PAGES_ONLY','page_count'=>$graph['result']['page_count'],'edge_count'=>$graph['result']['edge_count'],'zero_incoming_in_sample'=>in_array($targetKey,array_map([ComparisonUrl::class,'key'],$graph['result']['zero_incoming_pages']??[]),true),'zero_outgoing_in_sample'=>in_array($targetKey,array_map([ComparisonUrl::class,'key'],$graph['result']['zero_outgoing_pages']??[]),true),'sitewide_orphan_verified'=>false];
   $r=$graph['result'];
+  // A loop remains useful for cycle diagnostics but is not a path from or to another page.
+  $incomingCount=$in[$targetKey]??null;
+  $outgoingCount=$out[$targetKey]??null;
+  if(!is_int($incomingCount)||!is_int($outgoingCount))throw new \DomainException('INVALID_A19_GRAPH_EVIDENCE');
+  $selfLink=false;
+  foreach($r['edges']??[] as $edge){
+   if($edge['from']===$edge['to']&&ComparisonUrl::key($edge['from'])===$targetKey){
+    $selfLink=true;
+    --$incomingCount;
+    --$outgoingCount;
+    break;
+   }
+  }
+  if($incomingCount<0||$outgoingCount<0)throw new \DomainException('INVALID_A19_GRAPH_EVIDENCE');
+  $f['site_graph_sample']=['scope'=>'SELECTED_PROJECT_PAGES_ONLY','page_count'=>$r['page_count'],'edge_count'=>$r['edge_count'],
+    'zero_incoming_in_sample'=>$incomingCount===0,'zero_outgoing_in_sample'=>$outgoingCount===0,'sitewide_orphan_verified'=>false];
   $depth=$r['depth_from_root'][$targetKey]??null;
   $unreachable=in_array($targetKey,array_map([ComparisonUrl::class,'key'],$r['unreachable_from_root']??[]),true);
   $components=$r['connected_components']??[];
@@ -38,13 +53,12 @@ final class ProjectGraphFactorIntegration {
   // turn a selected-page zero-incoming result into a site-wide orphan claim.
   $orphan=&$report['canonical_factor_report']['factors']['A19'];
   if(!is_array($orphan??null)||($orphan['status']??null)!=='NOT_MEASURED')throw new \DomainException('A19_ALREADY_MEASURED_OR_MISSING');
-  $incomingCount=$r['incoming_links'][$targetKey]??null;
-  if(!is_int($incomingCount)||$incomingCount<0)throw new \DomainException('INVALID_A19_GRAPH_EVIDENCE');
   $orphan['status']=$incomingCount===0?'NEEDS_REVIEW':'OBSERVED';
   $orphan['source']='USER_SUPPLIED_PROJECT_PAGE_LINKS';
   $provenance=$graph['snapshot_provenance']??null;
   if(!is_array($provenance)||!is_array($provenance['captured_at_by_url']??null)||count($provenance['captured_at_by_url'])!==($r['page_count']??null))throw new \DomainException('A19_SNAPSHOT_PROVENANCE_REQUIRED');
-  $orphan['evidence']=['selected_sample_page_count'=>$r['page_count'],'selected_sample_incoming_links'=>$incomingCount,'zero_incoming_in_selected_sample'=>$incomingCount===0,'sitewide_orphan_verified'=>false,'link_snapshot_provenance'=>$provenance];
+  $orphan['evidence']=['selected_sample_page_count'=>$r['page_count'],'selected_sample_incoming_links'=>$incomingCount,
+    'self_links_excluded'=>true,'has_self_link'=>$selfLink,'zero_incoming_in_selected_sample'=>$incomingCount===0,'sitewide_orphan_verified'=>false,'link_snapshot_provenance'=>$provenance];
   $orphan['limitation']='Only explicitly supplied project pages and links were compared. A zero incoming-link count applies to this sample; it does not prove the page is orphaned across the full site.';
   $orphan['recommendation']=$incomingCount===0
    ?['type'=>'EVIDENCE_BASED_REVIEW','text'=>'Review whether this page should be reachable from other selected pages. Add a relevant contextual internal link where appropriate, then recheck the same authorized page sample.','claim'=>'REVIEW_REQUIRED','priority'=>'UNASSESSED','trigger'=>['field'=>'selected_sample_incoming_links','count'=>0]]

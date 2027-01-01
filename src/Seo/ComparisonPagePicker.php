@@ -11,7 +11,7 @@ use AIVisiory\Ui\Grid;
 final class ComparisonPagePicker
 {
     // Pick the latest check first, then test eligibility. Never fall back to a success before a later failure.
-    // The snapshot schema has no check_id. An older timestamp proves that the snapshot is stale.
+    // Unknown legacy captures require a recheck. A matching timestamp alone is ambiguous.
     private const SCOPE = <<<'SQL'
         FROM project_urls pu
         JOIN projects p ON p.tenant_id=pu.tenant_id AND p.id=pu.project_id AND p.archived_at IS NULL
@@ -25,7 +25,7 @@ final class ComparisonPagePicker
             ORDER BY last_check.id DESC LIMIT 1
         )
         WHERE pu.tenant_id=? AND pu.project_id=?
-          AND c.http_status BETWEEN 200 AND 299 AND s.captured_at>=c.checked_at
+          AND s.check_id=c.id AND c.http_status BETWEEN 200 AND 299 AND s.captured_at>=c.checked_at
           AND BINARY JSON_UNQUOTE(JSON_EXTRACT(c.report_json,'$.source'))='LIVE_HTML'
           AND BINARY JSON_UNQUOTE(JSON_EXTRACT(c.report_json,'$.url'))=BINARY pu.url
         SQL;
@@ -55,7 +55,7 @@ final class ComparisonPagePicker
     }
 
     /** Recheck every selected URL, including URLs no longer present in the visible page. */
-    public static function assertCurrent(\PDO $db,int $tenant,int $project,int $user,int $target,int $check,array $others):void
+    public static function assertCurrent(\PDO $db,int $tenant,int $project,int $user,int $target,int $check,array $others,?array $capturedChecks=null):void
     {
         if(min($tenant,$project,$user,$target,$check)<1||!array_is_list($others)||!$others||count($others)>25)
             throw new \InvalidArgumentException('INVALID_SELECTION');
@@ -66,6 +66,10 @@ final class ComparisonPagePicker
         $q=$db->prepare('SELECT pu.id,c.id AS check_id '.self::SCOPE." AND pu.id IN ($marks)");
         $q->execute([$user,$tenant,$project,...$ids]);
         $current=$q->fetchAll(\PDO::FETCH_KEY_PAIR);
+        if($capturedChecks!==null){
+            foreach($ids as $id)if(($capturedChecks[$id]??null)!==(int)($current[$id]??0))
+                throw new \DomainException('COMPARISON_PAGES_CHANGED');
+        }
         if(count($current)!==count($ids)||(int)($current[$target]??0)!==$check)
             throw new \DomainException('COMPARISON_PAGES_CHANGED');
     }

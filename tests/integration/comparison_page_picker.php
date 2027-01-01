@@ -3,10 +3,12 @@ declare(strict_types=1);
 
 use AIVisiory\Dashboard\ProjectComparisonView as View;
 use AIVisiory\Seo\ComparisonPagePicker as Picker;
+use AIVisiory\Seo\ProjectLinkSnapshotRepository as Snapshots;
 
 if(PHP_SAPI!=='cli'||getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES')exit(77);
 require_once __DIR__.'/../support/LargeDatasetFixture.php';
 require_once __DIR__.'/../../src/Seo/ComparisonPagePicker.php';
+require_once __DIR__.'/../../src/Seo/ProjectLinkSnapshotRepository.php';
 require_once __DIR__.'/../../src/Dashboard/ProjectComparisonView.php';
 
 function checkPicker(bool $ok,string $why):void {
@@ -36,7 +38,10 @@ try {
     $record=function(int $p,int $id,string $url,string $source='LIVE_HTML',int $status=200,
                      string $time='2026-01-08 11:00:00')use($db,$t,$u,$checks):int {
         $checks->execute([$t,$p,$id,$u,$status,json_encode(['source'=>$source,'url'=>$url],JSON_THROW_ON_ERROR),$time]);
-        return (int)$db->lastInsertId();
+        $checkId=(int)$db->lastInsertId();
+        $db->prepare('UPDATE seo_page_link_snapshots SET check_id=? WHERE tenant_id=? AND project_id=? AND url_id=? AND check_id IS NULL')
+            ->execute([$checkId,$t,$p,$id]);
+        return $checkId;
     };
     $add=function(int $p,string $url,bool $withSnapshot=true)use($db,$t,$insert,$links):int {
         $insert->execute([$t,$p,$url,hash('sha256',$url,true)]);
@@ -116,6 +121,37 @@ try {
     foreach([...array_values($bad),$foreign] as $id)denyPicker(fn()=>$validate([$id]),'COMPARISON_PAGES_CHANGED');
     denyPicker(fn()=>$validate([$ids[0]]),'DUPLICATE_COMPARISON_ID');
     denyPicker(fn()=>$validate(array_slice($ids,1,26)),'INVALID_SELECTION');
+    // An earlier link snapshot is ambiguous even if its clock matches the latest successful recheck.
+    $repeat=$record($project,$ids[3],$urls[3],'LIVE_HTML',200,'2026-01-08 12:00:00');
+    checkPicker($load(['pick_q'=>'page-003'])===[],'Same-second recheck reused stale links');
+    denyPicker(fn()=>$validate([$ids[3]]),'COMPARISON_PAGES_CHANGED');
+    $readGraph=fn()=>Snapshots::graph($db,$t,$project,$u,[$ids[0],$ids[3]]);
+    denyPicker($readGraph,'LINK_SNAPSHOT_NOT_FOUND_OR_FORBIDDEN');
+    $store=fn(int $check,array $links)=>Snapshots::store($db,$t,$project,$u,$ids[3],
+        ['source'=>'LIVE_HTML','url'=>$urls[3]],$links,$check);
+    denyPicker(fn()=>$store($checkIds[2],[]),'LINK_SNAPSHOT_WRITE_NOT_CONFIRMED');
+    $capture=fn(string $source)=>Snapshots::capture($db,$t,$project,$u,$ids[3],$repeat,
+        ['source'=>$source,'url'=>$urls[3]],['effective_url'=>$urls[3],'html'=>'<a href="/">Home</a><a href="https://elsewhere.example/">External</a>']);
+    checkPicker(!$capture('HTTP_STATUS_ONLY')&&$capture('LIVE_HTML')&&$readGraph()['result']['edge_count']===1,
+        'Capture only a successful check and use same-origin links');
+
+    $captured=$readGraph()['snapshot_provenance']['check_id_by_url_id'];
+    checkPicker($captured===[$ids[0]=>$checkIds[0],$ids[3]=>$repeat],'Exact graph evidence');
+    Picker::assertCurrent($db,$t,$project,$u,$ids[0],$checkIds[0],[$ids[3]],$captured);
+    $nextCapture=$record($project,$ids[3],$urls[3]);
+    $store($nextCapture,[]);
+    denyPicker(fn()=>$store($repeat,[$urls[0]]),'LINK_SNAPSHOT_WRITE_NOT_CONFIRMED');
+    denyPicker(fn()=>Picker::assertCurrent($db,$t,$project,$u,$ids[0],$checkIds[0],[$ids[3]],$captured),'COMPARISON_PAGES_CHANGED');
+    $graph=$readGraph();
+    checkPicker($graph['snapshot_provenance']['check_id_by_url_id'][$ids[3]]===$nextCapture
+        && $graph['result']['edge_count']===0,'Late writer cannot replace new graph');
+    $db->prepare('UPDATE seo_page_link_snapshots SET check_id=NULL WHERE tenant_id=? AND project_id=? AND url_id=?')
+        ->execute([$t,$project,$ids[3]]);
+    checkPicker($load(['pick_q'=>'page-003'])===[],'Legacy snapshots require a recheck');
+    denyPicker($readGraph,'LINK_SNAPSHOT_NOT_FOUND_OR_FORBIDDEN');
+    $store($nextCapture,[]);
+    $validate([$ids[3]]);
+    echo "PASS exact link check IDs, same-second retry, late writer, stale submission and legacy recheck\n";
     $record($project,$ids[1],$urls[1],'HTTP_STATUS_ONLY',404);
     denyPicker(fn()=>$validate([$ids[1]]),'COMPARISON_PAGES_CHANGED');
     $record($project,$ids[0],$urls[0]);

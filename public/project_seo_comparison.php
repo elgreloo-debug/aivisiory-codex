@@ -116,7 +116,7 @@ try{
   $result=\AIVisiory\Seo\ProjectScopedKeywordReport::attach($db,$report,$identity['tenant_id'],$project,$identity['user_id'],$target,$others,$keywords,$competitors);
  }else{
   $graph=\AIVisiory\Seo\ProjectLinkSnapshotRepository::graph($db,$identity['tenant_id'],$project,$identity['user_id'],array_merge([$target],$others));
-  ComparisonPagePicker::assertCurrent($db,$identity['tenant_id'],$project,$identity['user_id'],$target,$check,$others);
+  ComparisonPagePicker::assertCurrent($db,$identity['tenant_id'],$project,$identity['user_id'],$target,$check,$others,$graph['snapshot_provenance']['check_id_by_url_id']);
   $result=\AIVisiory\Seo\ProjectGraphFactorIntegration::attach($report,$graph);
  }
  $stored=\AIVisiory\Seo\ProjectComparisonReportStore::save($db,$identity['tenant_id'],$project,$identity['user_id'],$target,$check,$mode,array_merge([$target],$others),$result);
