@@ -92,7 +92,7 @@ final class ReportDetailGrid
             BINARY r.source IN ('USER_IMPORTED','USER_SUPPLIED_DATA') AND r.state='PARTIAL'
             AND BINARY (r.report_json->>'$.status')='PARTIAL'
             AND BINARY (r.report_json->>'$.scope')='SUPPLIED_DATASET'
-            AND BINARY (r.report_json->>'$.version') IN ('action-plan-priority-v2','service-workbench-20261105-html')
+            AND BINARY (r.report_json->>'$.version') IN ('action-plan-rules-v3','action-plan-priority-v2','service-workbench-20261105-html')
             AND BINARY (r.report_json->>'$.detail.method_version')='local-data-series-20261104'
             AND JSON_CONTAINS_PATH(r.report_json,'one','$.detail.provider_execution','$.detail.groq_import_receipt')=0
             AND JSON_TYPE(r.report_json->'$.detail.actions')='ARRAY'

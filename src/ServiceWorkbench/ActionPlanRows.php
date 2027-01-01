@@ -7,7 +7,7 @@ require_once __DIR__.'/RecommendationPolicy.php';
 /** A finding can occur more than once. Use the input row, not the code or the advice rank. */
 final class ActionPlanRows
 {
-    public const VERSION='action-plan-priority-v2';
+    public const VERSION='action-plan-rules-v3';
     private const LEVELS=['critical'=>'P0','high'=>'P1','medium'=>'P2','low'=>'P3'];
 
     private static function valid(array $row,int $count):bool
@@ -20,9 +20,9 @@ final class ActionPlanRows
             &&($row['priority']??null)===self::LEVELS[$level]&&($row['action_code']??null)==='REVIEW_'.$code;
     }
 
-    private static function matched(array $rec,array $row,string $source,string $at):?array
+    private static function matched(array $rec,array $row,string $source,string $at,string $version):?array
     {
-        $check=RecommendationPolicy::signal('action_plan','SERVICE_OPPORTUNITY',$row,$source,$at);
+        $check=RecommendationPolicy::signal('action_plan','SERVICE_OPPORTUNITY',$row,$source,$at,$version===self::VERSION);
         if(($rec['service']??null)!=='action_plan'||($rec['data_source']??null)!==$source||
             ($rec['severity']??null)!==$row['severity']||($rec['factor']??null)!==$check['factors']||
             ($rec['evidence']['rule']??null)!==$check['code']||($rec['evidence']['observed_at']??null)!==$at||
@@ -38,7 +38,7 @@ final class ActionPlanRows
         $source=$r['source']??null;
         $at=$r['observed_at']??null;
         if(($r['service']??null)!=='action_plan'||($r['status']??null)!=='PARTIAL'||
-            !in_array($r['version']??null,[self::VERSION,'service-workbench-20261105-html'],true)||
+            !in_array($r['version']??null,[self::VERSION,'action-plan-priority-v2','service-workbench-20261105-html'],true)||
             !in_array($source,['USER_SUPPLIED_DATA','USER_IMPORTED'],true)||!is_string($at)||
             ($r['scope']??null)!=='SUPPLIED_DATASET'||($r['billing_status']??null)!=='NOT_BILLABLE'||
             ($r['input_provenance']['fixture_is_demo']??null)!==false||
@@ -54,7 +54,7 @@ final class ActionPlanRows
         $index=[];
         foreach($rows as $i=>$row){
             if(!is_array($row)||!self::valid($row,$n)||isset($index[$row['source_index']]))return false;
-            $signal=RecommendationPolicy::signal('action_plan','SERVICE_OPPORTUNITY',$row,$source,$at);
+            $signal=RecommendationPolicy::signal('action_plan','SERVICE_OPPORTUNITY',$row,$source,$at,$r['version']===self::VERSION);
             $check=$r['checks'][$i];
             if(!is_array($check)||count($signal)!==count($check))return false;
             foreach($signal as $field=>$value)if(($check[$field]??null)!==$value)return false;
@@ -62,7 +62,7 @@ final class ActionPlanRows
         }
         foreach($r['recommendations'] as $rec){
             $key=$rec['evidence']['observations']['source_index']??null;
-            if(!is_int($key)||!isset($index[$key])||!self::matched($rec,$index[$key],$source,$at))return false;
+            if(!is_int($key)||!isset($index[$key])||!self::matched($rec,$index[$key],$source,$at,$r['version']))return false;
             if($r['version']===self::VERSION&&($rec['priority']??null)!==$index[$key]['priority'])return false;
             unset($index[$key]);
         }
@@ -89,7 +89,7 @@ final class ActionPlanRows
         }
         if(!$index||count($index)>20)return [];
         $slots=implode(',',array_fill(0,count($index),'?'));
-        $q=$db->prepare("SELECT r.source,r.report_json->>'$.observed_at' AS measured,
+        $q=$db->prepare("SELECT r.source,r.report_json->>'$.version' AS version,r.report_json->>'$.observed_at' AS measured,
             JSON_EXTRACT(r.report_json,CONCAT('$.recommendations[',j.seq-1,']')) AS advice
             FROM service_runs r".ReportDetailGrid::SCOPE."
             CROSS JOIN JSON_TABLE(r.report_json,'$.recommendations[*]' COLUMNS(
@@ -103,7 +103,7 @@ final class ActionPlanRows
             if(!is_int($k)||!isset($index[$k]))continue;
             if(isset($seen[$k])){unset($out[$k]);continue;}
             $seen[$k]=true;
-            $check=self::matched($rec,$index[$k],$item['source'],(string)$item['measured']);
+            $check=self::matched($rec,$index[$k],$item['source'],(string)$item['measured'],$item['version']);
             if($check)$out[$k]=OpportunityRows::render(ReportLocale::recommendation($rec,$lang,$check),$scope[2],$scope[3],$k,$lang);
         }
         return $out;

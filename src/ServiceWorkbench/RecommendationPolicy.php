@@ -11,17 +11,29 @@ final class RecommendationPolicy {
   'ai_page_analysis'=>['B23'],'search_intent'=>['B07'],'growth_opportunities'=>['P20']
  ];
  private const CODES=['NOINDEX_META'=>['A03'],'ROBOTS_ACCESS'=>['A05'],'HTTP_ROBOTS'=>['A04'],'CANONICAL_CONFLICT'=>['A07'],'MISSING_TITLE'=>['B01'],'MISSING_DESCRIPTION'=>['B02'],'H1_COUNT'=>['B03']];
+ // Imported findings reference rules, but do not measure these factors again.
+ // tests/action_plan_rules.php compares this projection with the actual HTML pipeline.
+ private const PAGE_CODES=[
+  'CANONICAL_CONFLICT'=>['A07','A31'],'CANONICAL_TARGET'=>['A07','A31'],'ROBOTS_CONFLICT'=>['A03','A35'],
+  'DUPLICATE_TITLE'=>['B01'],'DUPLICATE_DESCRIPTION'=>['B02'],'HEADING_STRUCTURE'=>['B04','B18'],
+  'HTML_LANGUAGE'=>['N11'],'MIXED_CONTENT'=>['A11'],'MISSING_ALT_ATTRIBUTE'=>['B14'],
+  'IMAGE_DIMENSIONS'=>['C03'],'IMAGE_FORMAT'=>['C11'],'FORM_LABELS'=>['H05','H16','I05','I06'],
+  'FORM_SECURITY'=>['A29','H05'],'INTERACTIVE_NAMES'=>['H16','I05'],'LINK_TARGET_REL'=>['A29'],
+  'EMPTY_ANCHORS'=>['E08'],'HREFLANG_SYNTAX'=>['A22','N10'],'VIEWPORT_ZOOM'=>['I05','I16'],
+  'DUPLICATE_IDS'=>['I05'],'MISSING_VIEWPORT'=>['I01']
+ ];
  public static function planLabels(string $lang):array {
   require_once __DIR__.'/../Audit/RuleBook.php';
   $labels=[];
-  foreach(self::CODES as $code=>$factors)$labels[$code]=\AIVisiory\Audit\RuleBook::rule($code,$lang)['title'];
+  foreach(self::PAGE_CODES+self::CODES as $code=>$factors)$labels[$code]=\AIVisiory\Audit\RuleBook::rule($code,$lang)['title'];
   return $labels;
  }
- public static function signal(string $service,string $code,array $evidence,string $source,string $at):array {
+ public static function signal(string $service,string $code,array $evidence,string $source,string $at,bool $pageRules=false):array {
   $original=$evidence['finding_code']??$evidence['code']??null;$severity=$evidence['severity']??null;
   if(!in_array($severity,['critical','high','medium','low'],true))$severity=match($evidence['priority']??null){'P0'=>'critical','P1','high'=>'high','P3','low'=>'low',default=>'medium'};
-  if(is_string($original)&&isset(self::CODES[$original]))$code=$original;
-  $factors=self::CODES[$code]??self::SERVICES[$service]??['O16'];
+  $rules=$pageRules&&$service==='action_plan'?self::PAGE_CODES+self::CODES:self::CODES;
+  if(is_string($original)&&isset($rules[$original]))$code=$original;
+  $factors=$rules[$code]??self::SERVICES[$service]??['O16'];
   if($code==='BROKEN_LINK_TARGET')$factors=($evidence['internal']??false)===true?['A21','E08']:['A21'];
   if($code==='POOR_CWV')$factors=[match($evidence['metric']??null){'lcp_ms'=>'C01','inp_ms'=>'C02','cls'=>'C03','ttfb_ms'=>'C04','fcp_ms'=>'C05','lighthouse_performance'=>'C06',default=>throw new \InvalidArgumentException('INVALID_PERFORMANCE_METRIC')}];
   // A change in an aggregate series is not a page-level P05 observation.
@@ -35,7 +47,8 @@ final class RecommendationPolicy {
   elseif($check['category']==='UX_CRO')$rec['group']='CONVERSION_OPPORTUNITIES';
   elseif($check['category']==='AI_VISIBILITY')$rec['group']='AI_VISIBILITY_OPPORTUNITIES';
   $rec['priority_inputs']['severity']=$severity;
-  if($check['category']!=='TECHNICAL_SEO'&&!in_array($check['code'],array_keys(self::CODES),true)){
+  $namedPlan=isset($check['evidence']['finding_code'],self::PAGE_CODES[$check['code']]);
+  if($check['category']!=='TECHNICAL_SEO'&&!$namedPlan&&!isset(self::CODES[$check['code']])){
    [$steps,$verify]=match($lang){
     'ru'=>[['Проверьте указанные наблюдения, источник, единицы и период.','Внесите изменение для указанного фактора на тестовой копии; сохраните исходные наблюдения.','Соберите новые данные того же источника и сопоставимого периода; сравните показатель и ограничения.'],'Повторите эту проверку с новыми данными того же источника и сопоставимого периода. Отсутствие данных не означает исправление.'],
     'uk','ua'=>[['Перевірте наведені спостереження, джерело, одиниці й період.','Внесіть зміну для зазначеного фактора на тестовій копії; збережіть початкові спостереження.','Зберіть нові дані того самого джерела та порівнюваного періоду; порівняйте показник й обмеження.'],'Повторіть перевірку з новими даними того самого джерела та порівнюваного періоду. Відсутність даних не означає виправлення.'],

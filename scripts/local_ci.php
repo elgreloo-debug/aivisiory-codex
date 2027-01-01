@@ -435,7 +435,7 @@ try {
             localResearchWeb($dir,8183,$web,true);
             launchLocal(['timeout','240s','python3','-B','tests/integration/monitor_lists_browser.py'],$log);
         } elseif ($profile==='action-grid') {
-            runLocalTests(['tests/action_plan_rows.php','tests/report_budget_20261113.php',
+            runLocalTests(['tests/action_plan_rows.php','tests/action_plan_rules.php','tests/report_budget_20261113.php',
                 'tests/service_semantics_v278.php','tests/compact_service_response.php','tests/report_detail_grid.php',
                 'tests/integration/action_plan_rows.php','tests/integration/decline_max_report_20261113.php',
                 'tests/integration/decline_content_maximum_20261115.php'],$log);

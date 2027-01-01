@@ -222,7 +222,7 @@ final class Executor {
   }
   // Bind declared source scope once; repeat only its digest in each decline observation.
   $declineScopeDigest=$service==='decline_detection'&&array_key_exists('_source_context',$data)?hash('sha256',\AIVisiory\Serialization\Json::encode($data['_source_context'],JSON_THROW_ON_ERROR)):null;
-  $signals=[];$signal=static function(string $code,array $evidence,string $severity='medium')use(&$signals,$source,$now,$service):void{$signals[]=RecommendationPolicy::signal($service,$code,$evidence,$source,$now);};
+  $signals=[];$signal=static function(string $code,array $evidence,string $severity='medium')use(&$signals,$source,$now,$service):void{$signals[]=RecommendationPolicy::signal($service,$code,$evidence,$source,$now,$service==='action_plan');};
   foreach($detail['broken_links']??[] as $r)$signals[]=RecommendationPolicy::signal($service,'BROKEN_LINK_TARGET',$r,'USER_IMPORTED_DATA',$r['observed_at']);
   if($service==='search_intent'&&!empty($detail['query_alignment']['fields']['body']['missing_terms']))$signal('CONTENT_GAP',['missing_terms'=>$detail['query_alignment']['fields']['body']['missing_terms'],'method'=>'Exact token comparison against supplied visible page text; lexical evidence only.']);
   foreach($detail['overlaps']??[] as $r)$signal('QUERY_OVERLAP',$r);
@@ -238,6 +238,8 @@ final class Executor {
   foreach($signals as $i=>$c){$generated=\AIVisiory\Audit\DiagnosticReport::recommendationsForChecks([$c],$context['url']??'',$project,$lang,$version,hash('sha256',\AIVisiory\Serialization\Json::encode([$service,$i,$c],JSON_THROW_ON_ERROR)),$now);foreach($generated as $rec){$rec=RecommendationPolicy::apply($rec,$c,$lang);
    // For imported plans the customer's severity determines the priority, even for a known HTML rule.
    if($service==='action_plan'&&$version===ActionPlanRows::VERSION){
+    // A code alone supplies neither a target URL nor the HTML needed for a live edit.
+    $rec['suggested_code_or_content']=null;
     $rec['priority']=$c['evidence']['priority'];
     $rec['group']=$rec['priority']==='P0'?'CRITICAL_FIXES':'LONG_TERM_IMPROVEMENTS';
    }
