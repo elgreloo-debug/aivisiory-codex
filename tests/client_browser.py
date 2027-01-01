@@ -72,6 +72,23 @@ def google_import(tab,ctx,project,page,locale,errors):
         assert json.loads(check.input_value('#service-data'))==parsed
         assert check.evaluate("document.querySelector('#workspace-page-picker')===document.activeElement")
         assert not check.locator('#service-form').evaluate('form=>form.checkValidity()')
+        # Switching tools on the same URL must not transfer an earlier import.
+        tool=check.locator('#service-select')
+        alternate_tool='ga4' if source=='gsc' else 'gsc'
+        tool.select_option(alternate_tool)
+        assert check.input_value('#service-data')=='','service inherited unrelated data'
+        assert file_field.evaluate('el=>el.validity.valid')
+        assert 'focus_service='+alternate_tool in check.url
+        expect(check.locator('#service-message')).to_be_empty()
+        check.locator('#factor-enabled').check()
+        tool.select_option(source)
+        assert not check.is_checked('#factor-enabled')
+        assert file_field.evaluate('el=>el.validity.customError')
+        expect(check.locator('#service-message')).to_contain_text(expected)
+        assert json.loads(check.input_value('#service-data'))==parsed
+        tool.select_option(alternate_tool)
+        assert check.is_checked('#factor-enabled')
+        tool.select_option(source)
         for enabled in (True,False):
             check.locator('#factor-enabled').set_checked(enabled)
             assert file_field.evaluate('el=>el.validity.customError')

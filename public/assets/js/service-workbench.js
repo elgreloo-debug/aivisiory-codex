@@ -927,7 +927,6 @@
   }
   data.factor_context=options;
  }
- by('service-select').addEventListener('change',renderPageOptions);
  function servicePageKey(){
   return JSON.stringify([by('selected-url-id').value,by('selected-url').textContent]);
  }
@@ -977,7 +976,7 @@ if(['google_gsc','google_ga4'].includes(data.provider)){normalizeProviderJson(se
   if(csvHelp.hidden)ids.delete(csvHelp.id);else ids.add(csvHelp.id);
   if(ids.size)file.setAttribute('aria-describedby',[...ids].join(' '));else file.removeAttribute('aria-describedby');
   csvTemplate.hidden=!Object.hasOwn(csvTemplates,service)||(service==='keyword_recommendations'&&!profileSchema().properties?.rows);};csvTemplate.addEventListener('click',()=>{const service=by('service-select').value,columns=csvTemplates[service];if(!columns)return;const blob=new Blob(['\uFEFF'+columns.join(',')+'\r\n'],{type:'text/csv;charset=utf-8'}),href=URL.createObjectURL(blob),link=document.createElement('a');link.href=href;link.download=service+'_template.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);});
- by('service-select').addEventListener('change',()=>{invalidateFileRead();syncQueryField();renderServiceProfile();syncCsvTemplate();});by('service-data').addEventListener('input',()=>{
+ by('service-data').addEventListener('input',()=>{
   const before=by('service-html').value;
   syncQueryField();syncProfileFields();
   if(by('service-html').value!==before)bindServiceHtml();
@@ -990,40 +989,44 @@ if(['google_gsc','google_ga4'].includes(data.provider)){normalizeProviderJson(se
    link.href=target.href;
   }
  }
- // Keep unfinished service inputs in this tab only, scoped to the exact page.
- const serviceDrafts=new Map();
- let draftPage=servicePageKey();
+ // Drafts stay in this document. Each page remembers its last tool and each
+ // tool has its own data, import state and controls on that page.
+ const serviceDrafts=new Map(),lastTool=new Map();
+ const serviceDraftKey=(page,service)=>JSON.stringify([page,service]);
+ let draftPage=servicePageKey(),draftService=by('service-select').value;
  function draftFields(){
   return [by('service-data'),by('service-query'),by('service-html'),
    ...document.querySelectorAll(':is(#service-profile-fields,#page-factor-options) :is(input,select,textarea)[id]')];
  }
- by('selected-url-id').addEventListener('change',()=>{
-  const next=servicePageKey();
-  const interrupted=interruptedRead;
+ function switchServiceDraft(){
+  const next=servicePageKey(),select=by('service-select');
+  const interrupted=interruptedRead||fileLoading;
   interruptedRead=false;
-  if(next===draftPage)return;
+  if(next===draftPage&&select.value===draftService)return;
   const file=by('service-data-file');
   const importError=interrupted?pageLabel(
    'Import interrupted. Select the file again.',
    'Импорт прерван. Выберите файл ещё раз.',
    'Імпорт перервано. Виберіть файл ще раз.'
   ):file.validity.customError?file.validationMessage:'';
-  const select=by('service-select');
   const fields=new Map(draftFields().map(field=>[field.id,{
    value:field.value,checked:field.checked,fromJson:field.dataset.profileFromJson
   }]));
-  serviceDrafts.set(draftPage,{service:select.value,branch:branchSelections[select.value],fields,inputOrigin,importError});
-  const restored=serviceDrafts.get(next);
-  serviceDrafts.delete(next);
+  serviceDrafts.set(serviceDraftKey(draftPage,draftService),{
+   branch:branchSelections[draftService],fields,inputOrigin,importError
+  });
+  lastTool.set(draftPage,draftService);
+  if(next!==draftPage&&lastTool.has(next))select.value=lastTool.get(next);
   draftPage=next;
+  draftService=select.value;
+  const key=serviceDraftKey(draftPage,draftService);
+  const restored=serviceDrafts.get(key);
+  serviceDrafts.delete(key);
   invalidateFileRead();
   clearFieldErrors();
   show('');
-  if(restored){
-   select.value=restored.service;
-   branchSelections[select.value]=restored.branch;
-   inputOrigin=restored.inputOrigin;
-  }
+  branchSelections[draftService]=restored?.branch??0;
+  inputOrigin=restored?.inputOrigin??null;
   for(const id of ['service-data','service-query','service-html']){
    by(id).value=restored?.fields.get(id)?.value??'';
    delete by(id).dataset.profileFromJson;
@@ -1057,7 +1060,7 @@ if(['google_gsc','google_ga4'].includes(data.provider)){normalizeProviderJson(se
    by(id).removeAttribute('href');
   }
   const address=new URL(location.href);
-  if(address.searchParams.has('service_report_id')||address.searchParams.has('focus_service')){
+  if(!['report_id','network_report_id','set_report_id'].some(name=>address.searchParams.has(name))){
    address.searchParams.delete('service_report_id');
    address.searchParams.set('focus_service',select.value);
    const id=by('selected-url-id').value;
@@ -1067,7 +1070,9 @@ if(['google_gsc','google_ga4'].includes(data.provider)){normalizeProviderJson(se
    window.history.replaceState(window.history.state,'',address.href);
   }
   syncServiceLanguages();
- });
+ }
+ by('selected-url-id').addEventListener('change',switchServiceDraft);
+ by('service-select').addEventListener('change',switchServiceDraft);
  const clearEditedError=event=>{const field=event.target;if(field?.validity?.customError)return;if(field?.getAttribute('aria-invalid')==='true'){clearFieldError(field);if(!by('service-form').querySelector('[aria-invalid="true"]'))show('');}};by('service-form').addEventListener('input',clearEditedError);by('service-form').addEventListener('change',clearEditedError);
  by('service-form').addEventListener('invalid',event=>{if(event.target===by('service-html')){event.preventDefault();fail('REQUIRED_HTML',event.target);}},true);
   by('service-form').addEventListener('submit',async event=>{event.preventDefault();if(busy||fileLoading)return;if(!by('service-data-file').checkValidity()){by('service-data-file').reportValidity();return;}let data;try{try{data=by('service-data').value.trim()?JSON.parse(by('service-data').value):{};}catch(_){throw Error('INVALID_JSON');}checkHistoryJson(by('service-select').value,by('service-data').value);if(!data||Array.isArray(data)||typeof data!=='object')throw Error('INVALID_REQUEST');data=storeFile(by('service-select').value,data,c.project);if(['google_gsc','google_ga4'].includes(data.provider)){
