@@ -1275,3 +1275,7 @@ body>main.card:has(>.av-mast)>.panel{max-width:50rem;padding:clamp(16px,2vw,24px
  body:has(>main.card>.av-mast){padding-inline-start:0}
  body>main.card:has(>.av-mast){padding-inline:16px}
 }
+#standard-google-export .av-edit-window{padding:.4rem .85rem;margin:.75rem 0;border:1px solid #dddafa;border-radius:10px;background:#f8f8ff}
+#standard-google-export .av-edit-window summary{cursor:pointer;font-weight:600;padding:.5rem 0}
+#standard-google-export .av-edit-window label{display:block;margin:.65rem 0}
+#standard-google-export .av-edit-window :is(input,select){display:block;width:100%;max-width:20rem;min-width:0;margin-top:.4rem}

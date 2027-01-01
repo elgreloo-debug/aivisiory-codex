@@ -50,6 +50,26 @@ const dash=base+'dashboard';
 const account=path=>dash+'/'+path+'?lang='+lang;
 const main=q('main');
 if(!main)return;
+// Optional server calculation on the same upload, independent of saving Google reports.
+const gscFile=q('#standard-google-export input[type=file][name=gsc]');
+if(gscFile){
+  const box=node('details','av-edit-window');
+  box.append(node('summary','',t('Сравнить до и после SEO-правки','Порівняти до та після SEO-зміни','Compare before and after an SEO edit')));
+  box.append(node('p','',t('Для ZIP с фильтром по точному URL. День правки пропускается. Результат доступен только в предпросмотре.',
+    'Для ZIP із фільтром за точною URL-адресою. День зміни пропускається. Результат доступний лише в попередньому перегляді.',
+    'Use a ZIP filtered by exact URL. The edit day is excluded. This comparison is preview only.')));
+  const when=node('label','',t('Дата правки в Search Console (тихоокеанское время)','Дата зміни за часом Search Console (тихоокеанський час)','Edit date in Search Console (Pacific time)'));
+  const date=node('input');date.type='date';date.name='search_edit';date.min='2015-08-22';
+  const period=node('label','',t('Дней с каждой стороны','Днів з кожного боку','Days on each side'));
+  const width=node('select');width.name='search_window';
+  for(const n of [1,7,14,28])width.add(new Option(String(n),String(n),n===7,n===7));
+  when.append(date);period.append(width);box.append(when,period);
+  gscFile.closest('label').after(box);
+  const sync=()=>{date.disabled=width.disabled=!box.open;};
+  box.addEventListener('toggle',sync);sync();
+  let selectedFile=false;
+  gscFile.addEventListener('change',()=>{if(selectedFile)date.value='';selectedFile=true;});
+}
 // Browser connectivity is only a hint. Never replay an operation or assume it failed.
 function connectionNotice(){
   let notice;

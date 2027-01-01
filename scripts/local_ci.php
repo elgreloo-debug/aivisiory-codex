@@ -441,11 +441,12 @@ try {
             localResearchWeb($dir,8189,$web,true);
             launchLocal(['timeout','240s','python3','-B','tests/integration/schedule_grid.py'],$log);
         } elseif ($profile==='search-tabs') {
-            runLocalTests(['tests/standard_google_export.php','tests/compact_service_response.php','tests/report_detail_grid.php',
+            runLocalTests(['tests/standard_google_export.php','tests/search_edit.php','tests/compact_service_response.php','tests/report_detail_grid.php',
                 'tests/integration/standard_export_history.php','tests/integration/gsc_tabs.php'],$log);
             localResearchBrowser($dir,'chromium');
             localResearchWeb($dir,8187,$web,true);
             launchLocal(['timeout','240s','python3','-B','tests/integration/gsc_tabs.py'],$log);
+            launchLocal(['timeout','180s','python3','-B','tests/integration/search_edit_browser.py'],$log);
         } elseif ($profile==='ga-grid') {
             runLocalTests(['tests/standard_google_export.php','tests/compact_service_response.php','tests/report_detail_grid.php',
                 'tests/integration/standard_export_history.php','tests/integration/ga_table.php'],$log);

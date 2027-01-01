@@ -72,6 +72,10 @@ final class ExportReport
                 if ($source==='gsc' && $error->getMessage()===StandardExport::MISSING_DATES) $missingDates=true;
             }
         }
+        if(!empty($reports['gsc'])&&isset($_POST['search_edit'])){
+            require_once __DIR__.'/PageSearchChange.php';
+            $reports['gsc']['change']=PageSearchChange::preview($reports['gsc'],$_POST['search_edit'],$_POST['search_window']??'7');
+        }
         $saved=[];
         $status=null;
         $saveSearch=isset($_POST['save_search']);
@@ -331,6 +335,44 @@ $card('CTR',$n(100*$search['clicks']/$search['impressions'],2).'%');
 $card('≈ '.$positionLabel,$n($search['position'],2));
 ?>
 </div><p><?=$t('Итоги по датам. Средняя позиция взвешена по показам. Страницы и запросы показаны отдельно.','Підсумки за датами. Середня позиція зважена за показами. Сторінки та запити показано окремо.','Totals by date. Position is weighted by impressions. Pages and queries are separate reports.')?></p>
+<?php if (!empty($search['change'])):
+$change=$search['change'];$state=$change['state']; ?>
+<aside class="ge-change" data-search-change="<?=$e($state)?>">
+<h3><?=$t('До и после SEO-правки','До та після SEO-зміни','Before and after the SEO edit')?></h3>
+<?php if($state==='scope'): ?>
+<p role="alert"><?=$t('В Search Console выберите веб-поиск и фильтр «Точный URL» одной страницы без других фильтров.',
+'У Search Console виберіть вебпошук і фільтр точної URL-адреси однієї сторінки без інших фільтрів.',
+'Export web search results for one exact page URL with no other filters.')?></p>
+<?php elseif($state==='invalid'): ?>
+<p role="alert"><?=$t('Проверьте дату правки и длину периода.','Перевірте дату зміни й довжину періоду.','Check the edit date and period length.')?></p>
+<?php else: ?>
+<p><?=$e($change['url'])?><br><?=$t('День правки исключён','День зміни виключено','Edit day excluded')?> · <?=$date($change['day'])?></p>
+<div class="cards"><?php foreach(['before'=>$t('До','До','Before'),'after'=>$t('После','Після','After')] as $side=>$label):
+$part=$change[$side]; ?>
+<div><b><?=$label?></b> · <?=$part['count']?> / <?=$change['width']?><br><?=$period($part)?>
+<?php if($part['missing']): ?><br><?=$t('Нет полных данных','Немає повних даних','Missing or incomplete')?> ·
+<?=$date($part['missing'][0])?><?=$part['missing'][0]===end($part['missing'])?'':' – '.$date(end($part['missing']))?>
+<?php endif ?></div><?php endforeach ?></div>
+<?php if($state==='incomplete'): ?>
+<p role="status"><?=$t('Выгрузите указанные периоды целиком, когда появятся данные. Пропуски не засчитываются как нули.',
+'Експортуйте вказані періоди повністю, коли з’являться дані. Пропуски не зараховуються як нулі.',
+'Export both periods in full when data is available. Missing days are not counted as zero.')?></p>
+<?php else: ?>
+<div class="scroll" tabindex="0"><table><thead><tr><th><?=$t('Показатель','Показник','Metric')?></th>
+<th><?=$t('До','До','Before')?></th><th><?=$t('После','Після','After')?></th><th><?=$t('Изменение','Зміна','Change')?></th></tr></thead><tbody>
+<?php foreach(['clicks'=>$clickLabel,'impressions'=>$impressionLabel,'ctr'=>'CTR','average_position'=>$positionLabel] as $key=>$name): ?>
+<tr><th scope="row"><?=$name?></th>
+<?php foreach(['before','after','delta'] as $field):
+$value=$change['metrics'][$key][$field];
+$precision=in_array($key,['ctr','average_position'],true)?2:0;
+$shown=$value===null?null:round($value*($key==='ctr'?100:1),$precision);
+$suffix=$key!=='ctr'?'':($field==='delta'?$t(' п. п.',' в. п.',' pp'):'%'); ?>
+<td><?=$shown===null?'—':(($field==='delta'&&$shown>0?'+':'').$n($shown,$precision).$suffix)?></td>
+<?php endforeach ?></tr><?php endforeach ?></tbody></table></div>
+<p><?=$t('Это сравнение данных поиска. Оно не доказывает, что изменение вызвано правкой. Без показов CTR и позиция не определены.',
+'Це порівняння даних пошуку. Воно не доводить, що зміна спричинена правкою. Без показів CTR і позиція не визначені.',
+'Search trends do not establish causation. CTR and position are undefined without impressions.')?></p>
+<?php endif; endif ?></aside><?php endif ?>
 <?php if (count($search['days'])>=2):
 $values=array_column($search['days'],'clicks');
 $max=max(1,max($values));$points=[];
