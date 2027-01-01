@@ -14,9 +14,10 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
         (sid,_),project,_,page_id=json.loads(proc.stdout.readline())
         with sync_playwright() as pw:
             browser=getattr(pw,engine).launch(**({'executable_path':os.environ['CHROME_BIN']} if engine=='chromium' else {}))
-            page=browser.new_page(viewport={'width':375,'height':667})
+            context=browser.new_context(viewport={'width':375,'height':667})
+            page=context.new_page()
             page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
-            page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
+            context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
             page.set_default_timeout(7000)
             def check_comparison(locale):
                 result=page.locator('#page-set-content')
@@ -34,6 +35,25 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     assert 'in_sample_outlinks' not in result.text_content()
                     assert 'sample_target_url_ids' not in result.text_content()
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+
+            destination=context.new_page()
+            destination.set_default_timeout(7000)
+
+            def check_sidebar(locale, selected):
+                labels={'ru':('Анализ страниц','SEO-аудит'),'uk':('Аналіз сторінок','SEO-аудит'),
+                        'en':('Page analysis','SEO audit')}
+                for label,fragment in zip(labels[locale],['','project-audit']):
+                    anchor=page.locator('.client-rail').get_by_text(label,exact=True).locator('xpath=ancestor-or-self::a[not(@data-tool)][1]')
+                    href=anchor.evaluate('a=>a.href')
+                    parts=urlsplit(href)
+                    assert parts.path=='/aivisiory/analysis-workspace' and parts.fragment==fragment,href
+                    assert parse_qs(parts.query)=={'lang':[locale],'project_id':[str(project)],'url_id':[str(selected)]},href
+                    destination.goto("about:blank")
+                    assert destination.goto(href,wait_until='domcontentloaded').ok
+                    assert destination.input_value('#selected-url-id')==str(selected),href
+                    assert destination.inner_text('#selected-url')==page.inner_text('#selected-url'),href
+                    if fragment:
+                        assert destination.locator('#'+fragment).count()==1
 
             reports=set()
             for lang,target in [('ru','uk'),('ua','en'),('en','ru')]:
@@ -56,6 +76,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 assert parse_qs(urlsplit(page.url).query)['report_id']==[report]
                 assert page.locator('#selected-url-id').input_value()==str(page_id)
                 assert page.locator('#report-content').inner_text().strip()
+                check_sidebar(target,page_id)
                 print('PASS',engine,lang,target,'fresh report, project and page',flush=True)
 
                 # Switch from a single report to a two-page comparison, then change locale.
@@ -68,6 +89,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 page.wait_for_function("document.querySelector('#selected-url').textContent.endsWith('/compare-tea')")
                 second=int(page.input_value('#selected-url-id'))
                 assert second!=page_id
+                check_sidebar(target,second)
                 page.locator('#page-set-panel > details').evaluate('e=>{for(let p=e;p;p=p.parentElement)if(p.tagName==="DETAILS")p.open=true}')
                 anchor='<a href="/compare-tea">Tea</a>' if lang=='ua' else ''
                 pages=[dict(url_id=int(uid),html=f'<html><head><title>Tea</title></head><body><h1>{name}</h1>{anchor if name=="Review" else ""}</body></html>')

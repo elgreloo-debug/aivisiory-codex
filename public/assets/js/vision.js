@@ -301,6 +301,11 @@ if(!q('body>aside')){
     history.after(menu,factors,inputs);
     const tools=[];
     const updateLinks=()=>{
+      // Carry only the active page, never the saved report or an earlier selection.
+      if(q('#selected-url-id')){
+        pages.href=workspace+pageId();
+        audit.href=pages.href+'#project-audit';
+      }
       for(const a of all('[data-page-target]',rail)){
         const id=a.dataset.pageTarget;
         a.href=(q('#project-audit')&&document.getElementById(id)?'':workspace+pageId())+'#'+id;
