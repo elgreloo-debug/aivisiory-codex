@@ -1,0 +1,66 @@
+"""An expired or revoked dashboard must retire the entire project view."""
+import json
+import os
+import subprocess
+from urllib.parse import parse_qs, urlsplit
+from playwright.sync_api import sync_playwright, expect
+
+assert __debug__ and os.environ['AIVISIORY_ENV']=='test' and os.environ['AIVISIORY_DISPOSABLE_DB']=='YES'
+base='http://127.0.0.1:'+str(int(os.environ['PUBLIC_TEST_PORT']))
+engine=os.environ['UI_ENGINE']
+with sync_playwright() as pw:
+    browser=getattr(pw,engine).launch(**({'executable_path':os.environ['CHROME_BIN']} if engine=='chromium' else {}))
+    for lang in ['ru','uk','en']:
+        for source,command in [('queue','expire'),('service','revoke'),('service','expire'),('queue','revoke'),('queue','expire-revoke')]:
+            with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests/integration/history_links.php'],
+                                  stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as proc:
+                def send(action):
+                    proc.stdin.write(action+'\n')
+                    proc.stdin.flush()
+                    return proc.stdout.readline().strip()
+                try:
+                    (sid,_),project,_=json.loads(proc.stdout.readline())
+                    context=browser.new_context(viewport={'width':375,'height':667})
+                    context.set_default_timeout(6500)
+                    context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
+                    context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
+                    page=context.new_page()
+                    errors=[]
+                    page.on('pageerror',lambda e:errors.append(str(e)))
+                    assert page.goto(f'{base}/aivisiory/dashboard?lang={lang}&project_id={project}').ok
+                    page.locator('.av-language').wait_for(state='attached')
+                    assert page.locator('#service-history [data-service-row]').count()==4
+                    expired=command.startswith('expire')
+                    assert send('expire' if expired else command)=='ok'
+                    with page.expect_response(lambda r:source+'_fragment=1' in r.url) as request:
+                        field=page.locator('#av-page-query' if source=='queue' else 'input[name=service_q]')
+                        field.evaluate("e=>{for(let p=e;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true}")
+                        field.fill('filter')
+                    assert request.value.status==(401 if expired else 403),request.value.status
+                    expect(page.locator('#service-history,#project-overview')).to_have_count(0)
+                    assert 'large.example' not in page.locator('body').inner_text()
+                    if expired:
+                        page.wait_for_url('**/login?*')
+                        query=parse_qs(urlsplit(page.url).query)
+                        assert set(query)=={'resume','lang'} and query['lang']==[lang]
+                        if command=='expire-revoke':
+                            assert send('revoke')=='ok'
+                        email,password,tenant=json.loads(send('test-login'))
+                        page.fill('input[name=email]',email)
+                        page.fill('input[name=password]',password)
+                        page.fill('input[name=tenant_id]',str(tenant))
+                        page.locator('form:has(input[name=password]) button').first.click()
+                    if command=='expire':
+                        page.wait_for_url('**/analysis-workspace?*')
+                        assert parse_qs(urlsplit(page.url).query)=={'lang':[lang],'project_id':[str(project)]}
+                    else:
+                        page.wait_for_url('**/dashboard?lang='+lang)
+                        assert 'large.example' not in page.locator('body').inner_text()
+                        assert 'second.example' in page.locator('body').text_content()
+                    assert not errors,errors
+                    print('PASS',engine,lang,source,command,flush=True)
+                finally:
+                    context.close()
+                    proc.stdin.close()
+                    assert proc.wait(timeout=10)==0
+    browser.close()

@@ -3,6 +3,8 @@ declare(strict_types=1);
 namespace AIVisiory\Dashboard;
 
 use AIVisiory\Ui\CheckScore;
+use AIVisiory\Account\WorkspaceReturn;
+require_once __DIR__.'/../Account/WorkspaceReturn.php';
 require_once __DIR__.'/PageLanguage.php';
 use AIVisiory\Seo\StoredFactorCoverage;
 require_once __DIR__.'/../Seo/StoredFactorCoverage.php';
@@ -361,7 +363,9 @@ final class ProjectOverview
             $out.='<a class="av-latest" href="'.$e($href).'">'.$t('Последняя проверка','Остання перевірка','Latest check').' · '.$e($latest['checked_at']??$stats['latest']).' UTC</a> <span> · '.$t('Ошибок HTML','Помилок HTML','HTML issues').' '.(int)$stats['findings'].'</span>';
         }
         $searchLabel=$t('Поиск по адресу страницы','Пошук за адресою сторінки','Search by page URL');
-        $out.='<form id="av-page-search" role="search" aria-label="'.$searchLabel.'" method="get" action="/aivisiory/dashboard#project-overview">';
+        // The login handler revalidates the original identity and project membership.
+        $resume=session_status()===PHP_SESSION_ACTIVE?WorkspaceReturn::issue($_SESSION,(int)$project['id']):'';
+        $out.='<form id="av-page-search" data-resume="'.$e($resume).'" role="search" aria-label="'.$searchLabel.'" method="get" action="/aivisiory/dashboard#project-overview">';
         $hidden=['lang'=>$lang,'project_id'=>(int)$project['id']]+$params;
         foreach($data['keep']??[] as $name=>$value)$hidden['keep_'.$name]=$value;
         unset($hidden['queue_page'],$hidden['queue_search']);

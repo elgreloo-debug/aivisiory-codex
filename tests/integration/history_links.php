@@ -24,9 +24,24 @@ try {
     foreach (['ga4','gsc'] as $service) {
         foreach (['baseline','current'] as $side) $ids[$service][]=$save($service,$data[$service][$side]);
     }
-    echo json_encode([$sessions,$p,$ids],JSON_THROW_ON_ERROR),"\n";
+    fwrite(STDOUT,json_encode([$sessions,$p,$ids],JSON_THROW_ON_ERROR)."\n");
     while (($line=fgets(STDIN))!==false) {
         switch(trim($line)) {
+            case 'expire':
+                session_id($sessions[0]);
+                session_start(Security::sessionOptions(false));
+                $_SESSION['authenticated_at']=$_SESSION['last_seen_at']=time()-86400;
+                session_write_close();
+                break;
+            case 'test-login':
+                require_once __DIR__.'/../../src/Auth.php';
+                $password=bin2hex(random_bytes(16));
+                $f->db->prepare('UPDATE users SET password_hash=?,email_verified_at=UTC_TIMESTAMP() WHERE id=?')
+                    ->execute([AIVisiory\Auth\Auth::passwordHash($password),$f->user]);
+                $email=$f->db->prepare('SELECT email FROM users WHERE id=?');
+                $email->execute([$f->user]);
+                echo json_encode([$email->fetchColumn(),$password,$f->tenant],JSON_THROW_ON_ERROR),"\n";
+                continue 2;
             case 'add':
                 foreach (['ga4','gsc'] as $service) {
                     $next=$data[$service]['current'];

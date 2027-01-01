@@ -12,6 +12,25 @@
   let shown=params().toString();
   let timer,active;
 
+  let retired=false;
+  function retire(status){
+    if(retired)return;
+    retired=true;
+    cancel();
+    const query=new URLSearchParams({lang});
+    const expired=status===401;
+    if(expired&&/^[a-f0-9]{32}$/.test(form.dataset.resume||''))query.set('resume',form.dataset.resume);
+    // Do not retain the old project in the DOM or the back stack.
+    document.title='AIVisiory';
+    document.body.replaceChildren();
+    location.replace('/aivisiory/'+(expired?'login':'dashboard')+'?'+query);
+  }
+  document.addEventListener('av-project-denied',event=>{
+    if(![401,403].includes(event.detail))return;
+    event.preventDefault();
+    retire(event.detail);
+  });
+
   function cancel(){
     clearTimeout(timer);
     active?.abort();
@@ -106,12 +125,7 @@
     try{
       const response=await fetch(url,{cache:'no-store',credentials:'same-origin',redirect:'error',signal:task.signal});
       if(task!==active)return;
-      if(response.status===401||response.status===403){
-        list.replaceChildren();
-        notice.dataset.error='true';
-        notice.textContent=t('Проверьте доступ к проекту и войдите снова.','Перевірте доступ до проєкту й увійдіть знову.','Check your project access and sign in again.');
-        return;
-      }
+      if(response.status===401||response.status===403)return retire(response.status);
       if(!response.ok)throw Error();
       const data=await response.json();
       if(task!==active)return;

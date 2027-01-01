@@ -265,6 +265,7 @@ try {
             launchLocal(['timeout','120s','python3','-B','tests/integration/project_draft_guard.py'],$log);
             launchLocal(['timeout','120s','python3','-B','tests/integration/page_language.py'],$log);
             launchLocal(['timeout','120s','python3','-B','tests/integration/page_list_refresh.py'],$log);
+            launchLocal(['timeout','180s','python3','-B','tests/integration/dashboard_access.py'],$log);
             launchLocal(['timeout','120s','python3','-B','tests/integration/shared_service_pages.py'],$log);
             launchLocal(['timeout','180s','python3','-B','tests/integration/empty_service_pages.py'],$log);
             launchLocal(['timeout','120s','python3','-B','tests/integration/service_pages_recovery.py'],$log);

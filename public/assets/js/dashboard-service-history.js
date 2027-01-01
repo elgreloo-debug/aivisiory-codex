@@ -109,6 +109,17 @@
    const response=await fetch(form.action.split('#')[0]+'?'+params,{
     credentials:'same-origin',mode:'same-origin',cache:'no-store',redirect:'error',signal:controller.signal
    });
+   if(version!==generation)return;
+   if(response.status===401||response.status===403){
+    const denied=new CustomEvent('av-project-denied',{cancelable:true,detail:response.status});
+    if(document.dispatchEvent(denied)){
+     // The service history can also appear without a project overview.
+     document.title='AIVisiory';
+     document.body.replaceChildren();
+     location.replace('/aivisiory/'+(response.status===401?'login':'dashboard')+'?lang='+encodeURIComponent(lang));
+    }
+    return;
+   }
    if(!response.ok)throw Error();
    const data=await response.json();
    if(version!==generation)return;
