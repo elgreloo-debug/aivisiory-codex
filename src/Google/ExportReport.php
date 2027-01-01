@@ -5,7 +5,7 @@ require_once __DIR__.'/StandardExport.php';
 
 final class ExportReport
 {
-    public static function upload(string $host,string $lang): void
+    public static function upload(string $host,string $lang,\PDO $db,int $tenant,int $user,int $project): void
     {
         $reports=[];
         foreach (['gsc','ga4'] as $source) {
@@ -20,11 +20,30 @@ final class ExportReport
                 $reports[$source]=false;
             }
         }
-        if (!array_filter($reports)) http_response_code(422);
-        self::render($reports,$host,$lang);
+        $saved=[];
+        $status=null;
+        if (isset($_POST['save_search'])) {
+            if ($_POST['save_search']!=='1' || empty($reports['gsc']) || !is_string($_POST['export_key']??null)) {
+                $status='invalid';
+            } else {
+                require_once __DIR__.'/SearchExportHistory.php';
+                try {
+                    $saved=SearchExportHistory::save($db,$tenant,$user,$project,$host,$lang,$reports['gsc'],$_POST['export_key']);
+                } catch (\InvalidArgumentException|\DomainException $e) {
+                    $status='failed';
+                } catch (\RuntimeException $e) {
+                    if ($e->getMessage()!=='LOCAL_ANALYSIS_RATE_LIMIT') throw $e;
+                    $status='limited';
+                }
+            }
+        }
+        if ($status==='limited') http_response_code(429);
+        elseif ($status || !array_filter($reports)) http_response_code(422);
+        self::render($reports,$host,$lang,false,$project,$saved,$status);
     }
 
-    public static function render(array $reports,string $host,string $lang,bool $offline=false): void
+    public static function render(array $reports,string $host,string $lang,bool $offline=false,
+        int $project=0,array $saved=[],?string $status=null): void
     {
         $t=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk'=>$uk,default=>$en};
         $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
@@ -56,7 +75,26 @@ final class ExportReport
 <?php if ($offline): ?><style><?=file_get_contents($css)?></style>
 <?php else: ?><link rel="stylesheet" href="/aivisiory/assets/css/google-export.css?v=<?=substr(hash_file('sha256',$css),0,12)?>"><?php endif ?>
 </head><body><main><header><b>AIVisiory.com</b> / <?=$title?></header><h1><?=$e($host)?></h1>
+<?php if ($saved): ?>
+<section id="search-history">
+<h2><?=$t('Проверки в истории проекта','Перевірки в історії проєкту','Checks in project history')?></h2>
+<p><?=$t('Откройте результат для просмотра, PDF или CSV. Данные GA4 не сохранены.','Відкрийте результат для перегляду, PDF або CSV. Дані GA4 не збережено.','Open a result to view it or export PDF or CSV. GA4 data was not saved.')?></p>
+<?php foreach ($saved as $item):
+$name=\AIVisiory\ServiceWorkbench\Catalog::title($item['service'],$lang);
+$href=\AIVisiory\ServiceWorkbench\Text::link($project,$lang,$item['id']).'#service-content'; ?>
+<a class="item" data-check="<?=$e($item['service'])?>" href="<?=$e($href)?>"><span><?=$e($name)?></span><b>#<?=(int)$item['id']?> →</b></a>
+<?php endforeach ?>
+<a class="item" href="/aivisiory/analysis-workspace?project_id=<?=$project?>&amp;lang=<?=$e($lang)?>#standard-google-export"><?=$t('Начать новую проверку','Почати нову перевірку','Start a new check')?> →</a>
+</section>
+<?php else: ?>
 <p><?=$t('Данные из файлов. Отчёт не сохраняется в истории.','Дані з файлів. Звіт не зберігається в історії.','File data. This report is not saved in history.')?></p>
+<?php if ($status): ?>
+<p role="alert"><?=match($status){
+    'invalid'=>$t('Для сохранения выберите ZIP Search Console.','Для збереження виберіть ZIP Search Console.','Choose a Search Console ZIP to save checks.'),
+    'limited'=>$t('Достигнут лимит запусков. Повторите через 10 минут.','Досягнуто ліміту запусків. Повторіть через 10 хвилин.','Run limit reached. Retry in 10 minutes.'),
+    default=>$t('Проверки не сохранены. Проверьте файл и повторите.','Перевірки не збережено. Перевірте файл і повторіть.','Checks were not saved. Check the file and retry.')
+}?></p>
+<?php endif; endif ?>
 <?php if (!$reports): ?><p role="alert"><?=$t('Выберите файл до 2 МБ.','Виберіть файл до 2 МБ.','Choose a file up to 2 MB.')?></p><?php endif ?>
 <?php foreach ($reports as $source=>$result) if (!$result): ?>
 <p role="alert"><?=$source==='gsc'?'Search Console':'GA4'?> · <?=$t('Проверьте домен, столбцы и размер файла до 2 МБ.','Перевірте домен, стовпці та розмір файлу до 2 МБ.','Check the domain, columns and 2 MB file limit.')?></p>

@@ -5,6 +5,8 @@
  const t=c.text,byId=id=>document.getElementById(id),message=byId('workflow-message');
  const add=(parent,tag,text,className='')=>{const node=document.createElement(tag);node.textContent=String(text);if(className)node.className=className;parent.append(node);return node;};
  function openPageSpeed(){
+  const exports=byId('standard-google-export');
+  if(exports&&location.hash==='#standard-google-export')exports.open=true;
   const panel=byId('pagespeed-connect');
   if(panel&&location.hash==='#pagespeed-connect')panel.querySelector('details').open=true;
  }

@@ -24,6 +24,10 @@ $psiPost=($_SERVER['REQUEST_METHOD']??'')==='POST'&&($_GET['psi']??null)==='1'
 $historyPost=($_SERVER['REQUEST_METHOD']??'')==='POST'&&(in_array($_GET['research']??null,['50','73'],true)||isset($_GET['study']))&&isset($_GET['project_id'])&&!isset($_SERVER['HTTP_X_WORKSPACE_RETURN']);
 $exportPost=($_SERVER['REQUEST_METHOD']??'')==='POST'&&($_GET['export_preview']??null)==='1'
  &&isset($_GET['project_id'])&&!array_diff(array_keys($_GET),['export_preview','project_id','lang'])&&!isset($_SERVER['HTTP_X_WORKSPACE_RETURN']);
+if($exportPost){
+ require_once __DIR__.'/../src/Http/TemporaryStorageGate.php';
+ \AIVisiory\Http\TemporaryStorageGate::check($_GET['lang']??'en');
+}
 if(!$psiPost&&!$historyPost&&!$exportPost&&($_SERVER['REQUEST_METHOD']??'')!=='GET'){http_response_code(405);header('Allow: GET');exit;}
 session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
 if(isset($_SERVER['HTTP_X_WORKSPACE_RETURN'])){
@@ -52,7 +56,13 @@ try {
   Security::requireCsrf($_POST['csrf']??null);
   session_write_close();
   require_once __DIR__.'/../src/Google/ExportReport.php';
-  \AIVisiory\Google\ExportReport::upload($active['hostname'],$lang);
+  require_once __DIR__.'/../src/LocalAnalysis/SynchronousAnalysisGate.php';
+  $admission=\AIVisiory\LocalAnalysis\SynchronousAnalysisGate::acquire($db,$id['tenant_id'],$id['user_id'],$project);
+  try{
+   \AIVisiory\Google\ExportReport::upload($active['hostname'],$lang,$db,$id['tenant_id'],$id['user_id'],$project);
+  }finally{
+   \AIVisiory\LocalAnalysis\SynchronousAnalysisGate::release($db,$admission);
+  }
   exit;
  }
  require_once __DIR__.'/../src/Google/PageSpeedPanel.php';
@@ -269,15 +279,22 @@ $destinations['google-sources']='GSC · GA4';
 </nav>
 <details id="standard-google-export">
 <summary><?=$jump('Открыть отчёты Google без шаблона','Відкрити звіти Google без шаблону','Open Google reports without templates')?></summary>
-<p><?=$jump('Выберите один или оба файла для этого домена. До 2 МБ каждый. Отчёт откроется в новой вкладке без сохранения в истории.',
-'Виберіть один або обидва файли для цього домену. До 2 МБ кожен. Звіт відкриється в новій вкладці без збереження в історії.',
-'Choose one or both files for this domain, up to 2 MB each. A new tab opens without saving to history.')?></p>
+<p><?=$jump('Выберите один или оба файла для этого домена. До 2 МБ каждый. Отчёт откроется в новой вкладке. По умолчанию история не меняется.',
+'Виберіть один або обидва файли для цього домену. До 2 МБ кожен. Звіт відкриється в новій вкладці. За замовчуванням історія не змінюється.',
+'Choose one or both files for this domain, up to 2 MB each. A new tab opens. Saving is optional.')?></p>
 <form action="/aivisiory/analysis-workspace?export_preview=1&amp;project_id=<?=(int)$project?>&amp;lang=<?=$e($lang)?>" method="post" enctype="multipart/form-data" target="_blank" rel="noopener">
 <input type="hidden" name="csrf" value="<?=$e($csrf)?>">
 <?php if(class_exists(ZipArchive::class)): ?>
 <label>Search Console · <?=$jump('Результаты поиска','Результати пошуку','Search results')?> (ZIP)<input type="file" name="gsc" accept=".zip"></label>
 <?php endif ?>
 <label>GA4 · <?=$jump('Заголовок страницы и класс экрана','Назва сторінки й клас екрана','Page title and screen class')?> (CSV)<input type="file" name="ga4" accept=".csv"></label>
+<?php if(class_exists(ZipArchive::class)): ?>
+<input type="hidden" name="export_key" value="<?=bin2hex(random_bytes(16))?>">
+<label><input type="checkbox" name="save_search" value="1"> <?=$jump('Сохранить проверки Search Console в истории проекта','Зберегти перевірки Search Console в історії проєкту','Save Search Console checks to project history')?></label>
+<p class="muted"><?=$jump('Сохранятся результаты по запросам и динамике кликов. Исходные файлы и данные GA4 останутся только в просмотре.',
+'Збережуться результати за запитами й динамікою кліків. Вихідні файли й дані GA4 залишаться лише в перегляді.',
+'Only search query and click trend results are saved. Source files and GA4 data are for preview only.')?></p>
+<?php endif ?>
 <button type="submit"><?=$jump('Посмотреть статистику','Переглянути статистику','View statistics')?></button>
 </form></details></section>
 

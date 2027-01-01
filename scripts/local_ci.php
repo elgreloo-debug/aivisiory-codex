@@ -177,6 +177,7 @@ try {
         putenv('PHP_INI_SCAN_DIR='.(getenv('PHP_INI_SCAN_DIR') ?: '').":$dir/ini");
         if (in_array($profile,['google-import','page-switch','source-journey'],true)) {
             if ($profile==='google-import') launchLocal([PHP_BINARY,'tests/standard_google_export.php'],$log);
+            if ($profile==='google-import') launchLocal([PHP_BINARY,'tests/integration/standard_export_history.php'],$log);
             if ($profile==='source-journey') launchLocal([PHP_BINARY,'tests/fix_history.php'],$log);
             launchLocal(['python3','-B','tests/client_browser.py','--'.$profile],$log);
         } elseif ($profile==='client-dashboard') {

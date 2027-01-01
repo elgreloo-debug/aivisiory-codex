@@ -226,7 +226,8 @@ final class ProjectOverview
         $out.='</div></section><section id="project-sources"><h2>'.$t('Домен и подключения','Домен і підключення','Domain and connections').'</h2>'.
             ($data['home']?'<a href="'.$work.'&amp;url_id='.$data['home'].'#check-page">'.$e($project['hostname']).' →</a>':'<strong>'.$e($project['hostname']).'</strong>').' · '.$t('добавлен','додано','added').' '.$e(substr($project['created_at'],0,10)).
             '<div class="av-counts"><a href="#recent-reports">'.$t('Проверки','Перевірки','Checks').' · '.(int)$project['analysis_count'].'</a>'.
-            '<a href="#service-history">'.$t('Мои отчёты','Мої звіти','My reports').' · '.$data['reports'].'</a></div>';
+            '<a href="#service-history">'.$t('Мои отчёты','Мої звіти','My reports').' · '.$data['reports'].'</a>'.
+            '<a href="'.$work.'#standard-google-export">'.$t('Загрузить отчёты Google','Завантажити звіти Google','Upload Google reports').' →</a></div>';
         foreach(['ga4'=>'Google Analytics 4','gsc'=>'Search Console','merchant'=>'Merchant Center'] as $key=>$label){
             $import=$data['imports'][$key]??null;
             $summary='';

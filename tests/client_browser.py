@@ -30,7 +30,30 @@ def standard_export(tab,ctx):
         assert report.locator('#'+service+' tbody tr').count()==1
     report.locator('details').evaluate_all('rows=>rows.forEach(row=>row.open=true)')
     assert report.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert not report.locator('#search-history').count()
     report.close()
+    panel.locator('[name=save_search]').check()
+    history=[]
+    for _ in range(2):
+        with ctx.expect_page() as save_tab:
+            panel.locator('button').click()
+        saved=save_tab.value
+        saved.wait_for_load_state()
+        links=saved.locator('#search-history a[data-check]')
+        urls=links.evaluate_all('rows=>Object.fromEntries(rows.map(a=>[a.dataset.check,a.href]))')
+        assert set(urls)=={'ctr_opportunities','ranking_opportunities','decline_detection'},saved.locator('body').inner_text()[:150]
+        assert saved.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        history.append(urls)
+        saved.close()
+    assert history[0]==history[1]
+    saved=ctx.new_page()
+    saved.set_default_timeout(15000)
+    for service,url in urls.items():
+        assert saved.goto(url).status==200
+        expect(saved.locator('#service-select')).to_have_value(service)
+        expect(saved.locator('#service-content')).not_to_be_empty()
+        assert 'service_report_id=' in saved.url
+    saved.close()
     panel.locator('summary').click()
 
 def google_import(tab,ctx,project,page,locale,errors):
@@ -284,6 +307,11 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     assert guide.evaluate('n=>n.open')
                     assert tab.locator('#project-overview .av-pending').count()==2
                     assert tab.locator('#project-sources .av-source').count()==4
+                    if '--google-import' in sys.argv:
+                        tab.locator('#project-sources a[href$="#standard-google-export"]').click()
+                        expect(tab.locator('#standard-google-export form')).to_be_visible()
+                        assert not tab.is_checked('#standard-google-export [name=save_search]')
+                        assert tab.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
                     assert tab.evaluate('document.documentElement.scrollWidth<=innerWidth')
                     res=tab.goto(f'{base}/aivisiory/analysis-workspace?project_id={project}&url_id={page}&lang={locale}')
                     assert tab.locator('#url-list .av-pending').count()==2
