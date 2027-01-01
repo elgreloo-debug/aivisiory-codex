@@ -10,6 +10,20 @@ try{
  $project=filter_var($_POST['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if(!$project)throw new InvalidArgumentException('INVALID_PROJECT');
  $db=Db::connect();$q=$db->prepare('SELECT p.hostname FROM projects p JOIN project_memberships pm ON pm.project_id=p.id AND pm.tenant_id=p.tenant_id AND pm.user_id=:u AND pm.revoked_at IS NULL JOIN tenant_memberships tm ON tm.tenant_id=p.tenant_id AND tm.user_id=:u2 AND tm.revoked_at IS NULL WHERE p.id=:p AND p.tenant_id=:t AND p.archived_at IS NULL');
  $q->execute(['u'=>$identity['user_id'],'u2'=>$identity['user_id'],'p'=>$project,'t'=>$identity['tenant_id']]);$host=$q->fetchColumn();if(!is_string($host))throw new RuntimeException('FORBIDDEN');
+ $action=$_POST['mode']??'preview';
+ if($action==='service_pages'){
+  require_once __DIR__.'/../src/Dashboard/ServicePages.php';
+  echo json_encode(\AIVisiory\Dashboard\ServicePages::listing($db,$identity['tenant_id'],$project,$identity['user_id'],$_POST),JSON_THROW_ON_ERROR);
+  exit;
+ }
+ if($action==='save_page'){
+  $raw=$_POST['url']??null;
+  if(!is_string($raw))throw new InvalidArgumentException('INVALID_URL');
+  $url=UrlIntake::normalize($raw,$host);
+  $added=UrlIntake::store($db,$identity['tenant_id'],$identity['user_id'],$project,[$url]);
+  echo json_encode(['url'=>$url,'added'=>$added===1,'charged'=>false],JSON_THROW_ON_ERROR);
+  exit;
+ }
  $text=$_POST['urls']??'';if(!is_string($text)||strlen($text)>200000)throw new InvalidArgumentException('INVALID_INPUT');
  $lines=UrlFileParser::textRows($text);$file=$_FILES['file']??null;
  if(is_array($file)&&($file['error']??UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_NO_FILE){

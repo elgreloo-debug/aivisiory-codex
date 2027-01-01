@@ -955,6 +955,10 @@ projectMenu().then(()=>{languageMenu();accountHeader();});
 // The shop import is only needed for structured data checks. Keep the standard
 // single-file form available when the optional module cannot load.
 const servicePicker=q('#service-select');
+if(servicePicker && q('#intake-form') && document.currentScript?.src){
+  import(new URL('service-pages.js',document.currentScript.src).href)
+    .then(({mountPages})=>mountPages(servicePicker,t));
+}
 if(servicePicker && q('#service-data-file') && document.currentScript?.src){
   const moduleUrl=new URL('shop-sources.js',document.currentScript.src);
   let loading=false;

@@ -1291,3 +1291,15 @@ body>main.card:has(>.av-mast)>.panel{max-width:50rem;padding:clamp(16px,2vw,24px
 #shop-sources input[type=file]{display:block;width:100%;max-width:100%;box-sizing:border-box;margin:.4rem 0}
 #shop-sources[aria-busy=true] button{cursor:progress}
 #shop-sources:has([aria-invalid=true]) [role=status]{color:#aa2533}
+
+#service-pages-shared{margin:1rem 0;border:1px solid #dedff2;border-radius:12px;background:#fafaff;padding:.8rem 1rem;min-width:0}
+#service-pages-shared summary{cursor:pointer;font-weight:600}
+#service-pages-shared :is(form,.shared-filters,li){display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;margin:.55rem 0}
+#service-pages-shared :is(input,.select-url){flex:1 1 14rem;min-width:0}
+#service-pages-shared :is(select,button){width:auto;max-width:100%}
+#service-pages-shared ul{padding:0;list-style:none}
+#service-pages-shared li{border-top:1px solid #e2e4f4;padding-top:.45rem}
+#service-pages-shared .select-url{text-align:left;white-space:normal;overflow-wrap:anywhere}
+#service-pages-shared [aria-pressed=true]{background:#edeaff;color:#3828a4;border-color:#6853e5}
+#service-pages-shared small{color:#535a79}
+#service-pages-shared [hidden]{display:none}

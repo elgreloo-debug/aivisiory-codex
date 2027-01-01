@@ -1,0 +1,95 @@
+"""Shared inventory must never enqueue an analysis or debit a wallet."""
+import json
+import re
+from pathlib import Path
+from playwright.sync_api import expect
+import os
+import subprocess
+from urllib.parse import urlsplit, parse_qs
+from playwright.sync_api import sync_playwright
+
+assert __debug__ and os.environ['AIVISIORY_ENV']=='test' and os.environ['AIVISIORY_DISPOSABLE_DB']=='YES'
+base='http://127.0.0.1:'+str(int(os.environ['PUBLIC_TEST_PORT']))
+engine=os.environ['UI_ENGINE']
+with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests/integration/customer_routes.php'],
+                      stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as proc:
+    try:
+        (sid,_),project,_,page_id=json.loads(proc.stdout.readline())
+        with sync_playwright() as pw:
+            browser=getattr(pw,engine).launch(**({'executable_path':os.environ['CHROME_BIN']} if engine=='chromium' else {}))
+            page=browser.new_page(viewport={'width':375,'height':667})
+            page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
+            page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
+            page.set_default_timeout(7000)
+            services=[x['id'] for x in json.loads(Path('config/services.json').read_text())]
+            assert len(services)==35
+            def counts():
+                code="""require 'src/Db.php';$db=AIVisiory\\Infrastructure\\Db::connect();
+                foreach(['service_runs','seo_jobs','local_page_reports','groq_execution_jobs','page_set_reports','wallet_ledger','seo_page_checks'] as $table)
+                    echo $db->query("SELECT COUNT(*) FROM $table")->fetchColumn().';';"""
+                return subprocess.check_output([os.environ['PHP_BIN'],'-r',code])
+            before=counts()
+            for lang,waiting in [('ru','Ожидает анализа'),('ua','Очікує аналізу'),('en','Awaiting analysis')]:
+                assert page.goto(f'{base}/aivisiory/analysis-workspace?lang={lang}&project_id={project}&focus_service=schema').ok
+                panel=page.locator('#service-pages-shared')
+                panel.locator('summary').click()
+                item=panel.locator('li').filter(has_text='/shared-product')
+                panel.locator('form input').fill('/shared-product')
+                with page.expect_response(lambda r:r.url.endswith('/url-intake') and 'mode=save_page' in (r.request.post_data or '')) as res:
+                    panel.locator('form button').click()
+                assert res.value.ok,res.value.status
+                assert res.value.json()['added']==(lang=='ru')
+                expect(item).to_have_count(1)
+                expect(item.locator('small')).to_have_text(waiting)
+                item.locator('button').click()
+                expect(page.locator('#selected-url')).to_have_text('https://large.example/shared-product')
+                page.select_option('#service-select','metadata')
+                expect(item.locator('small')).to_have_text(waiting)
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                csrf=page.locator('#intake-form [name=csrf]').input_value()
+                print('PASS',engine,lang,'shared selector and duplicate prevention',flush=True)
+            def call(**data):
+                return page.request.post(base+'/aivisiory/url-intake',form={'project_id':project,'csrf':csrf,**data})
+            assert call(mode='save_page',url='https://other.example/').status==422
+            assert call(mode='service_pages',service='schema',project_id=99999999).status==403
+            assert call(mode='service_pages',service='missing').status==422
+            assert call(mode='save_page',url='/denied',csrf='invalid').status==403
+            batch=call(mode='save',urls='\n'.join('/batch-'+str(i) for i in range(14)))
+            assert batch.json()['saved_count']==14
+            for service in services:
+                entries=call(mode='service_pages',q='shared-product',service=service).json()['rows']
+                assert len(entries)==1 and entries[0]['report_id'] is None,service
+                assert call(mode='service_pages',q='batch-',service=service).json()['next']
+            search=panel.locator('input[type=search]')
+            search.fill('batch-')
+            expect(panel.locator('li')).to_have_count(10)
+            panel.get_by_text('Show more',exact=False).click()
+            expect(panel.locator('li')).to_have_count(14)
+            panel.locator('select').select_option('old')
+            expect(panel.locator('li').first.locator('button')).to_have_text('https://large.example/batch-0')
+            assert counts()==before
+            print('PASS 35/35 shared URLs, MySQL search, order, pagination, access, no jobs, reports or debits')
+            # Only an explicit run may replace the waiting label, and only for that service.
+            search.fill('shared-product')
+            expect(item.locator('small')).to_have_text('Awaiting analysis')
+            page.fill('#service-html','<html><head><title>Example</title></head><body>Item</body></html>')
+            page.locator('#service-run').click()
+            expect(item.locator('a')).to_have_text('View report')
+            ident=parse_qs(urlsplit(item.locator('a').get_attribute('href')).query)['service_report_id'][0]
+            for service in services:
+                rows=call(mode='service_pages',q='shared-product',service=service).json()['rows']
+                assert len(rows)==1 and (str(rows[0]['report_id'])==ident if service=='metadata' else rows[0]['report_id'] is None)
+            print('PASS explicit run leaves 34 other services waiting')
+            # Adding the same URL again cannot reset a report. Reanalysis is an explicit action.
+            assert call(mode='save_page',url='/shared-product').json()['added'] is False
+            assert str(call(mode='service_pages',service='metadata',q='shared-product').json()['rows'][0]['report_id'])==ident
+            page.fill('#service-html','<html><head><title>Changed</title></head><body>Updated</body></html>')
+            page.locator('#service-run').click()
+            page.wait_for_url(lambda address: parse_qs(urlsplit(address).query).get('service_report_id',[ident])[0]!=ident)
+            latest=parse_qs(urlsplit(page.url).query)['service_report_id'][0]
+            expect(item.locator('a')).to_have_attribute('href',re.compile('service_report_id='+latest+r'(?:&|#|$)'))
+            print('PASS duplicate preserves result, repeat links to latest report')
+            browser.close()
+    finally:
+        proc.stdin.close()
+        assert proc.wait(timeout=10)==0
