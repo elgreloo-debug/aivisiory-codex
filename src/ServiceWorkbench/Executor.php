@@ -26,7 +26,7 @@ final class Executor {
   }
   if($data!==null&&array_key_exists('ga4_export',$data))return 'ga4-title-totals-v1';
   if($data!==null&&array_key_exists('gsc_export',$data))
-   return in_array($data['gsc_export'],['project_date','project_query'],true)?'gsc-project-export-v1':'gsc-separate-export-20261231';
+   return in_array($data['gsc_export'],['project_date','project_query'],true)?'gsc-project-export-v2':'gsc-separate-export-20261231';
   if($data!==null&&array_key_exists('factor_context',$data)){
    if(!in_array($service,['ga4','gsc','gsc_queries','backlinks'],true)||array_key_exists('_groq_import',$data))
     throw new \InvalidArgumentException('INVALID_SOURCE_CONTEXT');
@@ -51,7 +51,7 @@ final class Executor {
    $detail=Analytics::titleTotals($service,$data,$context['url']??null);
    $metrics=$detail['metrics'];
   }elseif($tab){
-   if($version==='gsc-project-export-v1'&&$inputOrigin!=='USER_IMPORTED')throw new \InvalidArgumentException('INVALID_INPUT_ORIGIN');
+   if($version==='gsc-project-export-v2'&&$inputOrigin!=='USER_IMPORTED')throw new \InvalidArgumentException('INVALID_INPUT_ORIGIN');
    $detail=Analytics::searchExport($service,$data,$context['url']??null);
    $metrics=$detail['metrics'];
   }elseif($data===[]&&$service!=='history'){$status=in_array($service,['gsc','gsc_queries','ga4','rank_tracking','pagespeed','backlinks','ai_mentions','ai_page_analysis','search_intent'],true)?'NEEDS_CONNECTION':'NEEDS_DATA';$detail=['reason'=>'Supply the documented evidence or configure the required source. No analysis was performed.'];}
@@ -201,6 +201,12 @@ final class Executor {
    }
    if(in_array($service,['history','reports','seo_copilot'],true))$source='PROJECT_STORED_REPORTS';
    if(array_key_exists('_groq_import',$data)||in_array($service,['ai_page_analysis','search_intent','ai_mentions'],true))$source='USER_IMPORTED_AI_OBSERVATIONS';
+  }
+  if($version==='gsc-project-export-v2'){
+   require_once __DIR__.'/../Seo/DatasetFactorEvidence.php';
+   $full=\AIVisiory\Seo\DatasetFactorEvidence::build($service,$data);
+   $detail['dataset_factor_observations']=array_filter($full['factors'],static fn($f)=>$f['source']==='USER_IMPORTED_DATA');
+   $detail['dataset_factor_counts']=$full['counts'];
   }
   if(!$tab&&!array_key_exists('_groq_import',$data)&&$status==='PARTIAL'&&!array_key_exists('html',$data)&&in_array($service,['gsc','gsc_queries','cannibalization','pagespeed','ga4','backlinks','keyword_research','keyword_recommendations','ai_mentions','ctr_opportunities','ranking_opportunities','mobile'],true)){require_once __DIR__.'/../Seo/DatasetFactorEvidence.php';$full=\AIVisiory\Seo\DatasetFactorEvidence::build($service,$data,$importedLab!==null?$context['url']:null);$detail['dataset_factor_observations']=array_filter($full['factors'],static fn($f)=>$f['source']==='USER_IMPORTED_DATA');$detail['dataset_factor_counts']=$full['counts'];}
   foreach($detail['dataset_factor_observations']??[] as $factor)$checks[]=['code'=>$factor['factor_id'],'status'=>$factor['status'],'severity'=>'low','source'=>$factor['source'],'evidence'=>$factor['evidence'],'limitation'=>$factor['limitation'],'recommendation'=>$factor['recommendation']['text'],'verification_method'=>$factor['recommendation']['verification_method']];

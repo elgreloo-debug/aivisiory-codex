@@ -44,6 +44,10 @@ try {
         if (in_array($row['service'],['gsc','gsc_queries'],true)) {
             $result=$record['result'];
             $daily=$row['service']==='gsc';
+            $facts=$result['detail']['dataset_factor_observations'];
+            assertSearchHistory(array_keys($facts)===($daily?['K01','K02','K03','K04']:['K05']));
+            foreach ($facts as $fact) assertSearchHistory($fact['status']==='OBSERVED' && $fact['source']==='USER_IMPORTED_DATA');
+            assertSearchHistory($daily?$facts['K01']['evidence']['impressions']===1400:$facts['K05']['evidence']['disclosed_only']===true);
             assertSearchHistory($result['metrics']['clicks']===($daily?105:1)
                 && $result['metrics']['impressions']===($daily?1400:120)
                 && $result['metrics']['position']==5

@@ -604,8 +604,10 @@
    }
   }
   const nav=add(box,'div','','line');
-  const run=add(nav,'a',t.recheck);
-  run.href=url(report)+'#service-workbench';
+  const run=add(nav,'a',guide.export_upload||t.recheck);
+  run.href=guide.export_upload
+   ?'/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:c.project,lang:c.lang})+'#standard-google-export'
+   :url(report)+'#service-workbench';
   if(!guide.needs_data&&guide.problem){const tasks=add(nav,'a',plan+' →');
   tasks.href='/aivisiory/seo-action-workspace?'+new URLSearchParams({project_id:c.project,lang:c.lang,plan:'1',from_report:report})+'#service-step';}
  }

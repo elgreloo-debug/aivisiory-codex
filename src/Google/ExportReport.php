@@ -9,14 +9,15 @@ final class ExportReport
     {
         $reports=[];
         $missingDates=false;
-        foreach (['gsc','ga4'] as $source) {
+        foreach (['gsc','ga4','landing'] as $source) {
             $file=$_FILES[$source]??null;
             if (!$file || $file['error']===UPLOAD_ERR_NO_FILE) continue;
             try {
                 if ($file['error']!==UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name']) ||
                     $file['size']>2097152) throw new \InvalidArgumentException();
                 $reports[$source]=$source==='gsc'?StandardExport::search($file['tmp_name'],$host):
-                    StandardExport::ga4(file_get_contents($file['tmp_name']),$host);
+                    ($source==='landing'?StandardExport::landing(file_get_contents($file['tmp_name']),$host):
+                    StandardExport::ga4(file_get_contents($file['tmp_name']),$host));
             } catch (\InvalidArgumentException $error) {
                 $reports[$source]=false;
                 if ($source==='gsc' && $error->getMessage()===StandardExport::MISSING_DATES) $missingDates=true;
@@ -26,16 +27,20 @@ final class ExportReport
         $status=null;
         $saveSearch=isset($_POST['save_search']);
         $saveGa=isset($_POST['save_ga4']);
-        if ($saveSearch || $saveGa) {
+        $saveConversion=isset($_POST['save_conversion']);
+        if ($saveSearch || $saveGa || $saveConversion) {
+
             if (($saveSearch && ($_POST['save_search']!=='1' || empty($reports['gsc']))) ||
                 ($saveGa && ($_POST['save_ga4']!=='1' || empty($reports['ga4']))) ||
+                ($saveConversion && ($_POST['save_conversion']!=='1' || empty($reports['landing']) || empty($reports['gsc']))) ||
                 !is_string($_POST['export_key']??null)) {
                 $status='invalid';
             } else {
                 require_once __DIR__.'/SearchExportHistory.php';
                 try {
                     $saved=SearchExportHistory::save($db,$tenant,$user,$project,$host,$lang,
-                        $saveSearch?$reports['gsc']:null,$_POST['export_key'],$saveGa?$reports['ga4']:null);
+                        $saveSearch?$reports['gsc']:null,$_POST['export_key'],$saveGa?$reports['ga4']:null,
+                        $saveConversion?['search'=>$reports['gsc'],'landing'=>$reports['landing']]:null);
                 } catch (\InvalidArgumentException|\DomainException $e) {
                     $status='failed';
                 } catch (\RuntimeException $e) {
@@ -58,6 +63,7 @@ final class ExportReport
         $title=$t('Статистика проекта','Статистика проєкту','Project statistics');
         $css=__DIR__.'/../../public/assets/css/google-export.css';
         $search=$reports['gsc']??null;
+        $landing=$reports['landing']??null;
         $ga=$reports['ga4']??null;
         $period=static fn($r)=>$e($r['start']).' — '.$e($r['end']);
         $card=static function($name,$value) use ($e) {
@@ -81,8 +87,26 @@ final class ExportReport
 <!doctype html><html lang="<?=$e($lang)?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?=$title?> · <?=$e($host)?></title>
 <?php if ($offline): ?><style><?=file_get_contents($css)?></style>
-<?php else: ?><link rel="stylesheet" href="/aivisiory/assets/css/google-export.css?v=<?=substr(hash_file('sha256',$css),0,12)?>"><?php endif ?>
-</head><body><main><header><b>AIVisiory.com</b> / <?=$title?></header><h1><?=$e($host)?></h1>
+<?php else: ?>
+<link rel="stylesheet" href="/aivisiory/assets/css/cabinet.css">
+<link rel="stylesheet" href="/aivisiory/assets/css/vision.css">
+<script defer src="/aivisiory/assets/js/vision.js"></script>
+<link rel="stylesheet" href="/aivisiory/assets/css/google-export.css?v=<?=substr(hash_file('sha256',$css),0,12)?>"><?php endif ?>
+</head><body><?php
+if (!$offline && $project>0) {
+    require_once __DIR__.'/../Navigation/ClientRail.php';
+    echo \AIVisiory\Navigation\ClientRail::html('audit',$lang,$project,$host);
+}
+?><main class="ge-main"><header><b>AIVisiory.com</b> / <?=$title?></header><h1><?=$e($host)?></h1>
+<p class="page-purpose"><?=$t('Поисковый трафик и действия посетителей за выбранный период.','Пошуковий трафік і дії відвідувачів за вибраний період.','Search traffic and visitor activity for the selected period.')?></p>
+<details class="av-help-note"><summary><?=$t('Что это и для чего','Що це й навіщо','About this report')?></summary>
+<p><?=$t('Изучите дни снижения кликов и страницы без ключевых событий. Один клик не всегда приводит к одному сеансу.','Перевірте дні зниження кліків і сторінки без ключових подій. Один клік не завжди відповідає одному сеансу.','Review days when clicks fell and pages without key events. A click does not always correspond to one session.')?></p></details>
+<nav class="ge-nav" aria-label="<?=$e($title)?>">
+<?php if ($search): ?><a href="#ge-search">Search Console</a><?php endif ?>
+<?php if ($landing): ?><a href="#conversion_opportunities"><?=$t('Целевые страницы','Цільові сторінки','Landing pages')?></a><?php endif ?>
+<?php if ($ga): ?><a href="#ge-titles">GA4</a><?php endif ?>
+<?php if ($search): ?><a href="#ge-queries"><?=$t('Запросы','Запити','Queries')?></a><a href="#decline_detection"><?=$t('Снижения кликов','Зниження кліків','Click drops')?></a><?php endif ?>
+</nav>
 <?php if ($saved): ?>
 <section id="search-history">
 <h2><?=$t('Проверки в истории проекта','Перевірки в історії проєкту','Checks in project history')?></h2>
@@ -115,7 +139,7 @@ $href=\AIVisiory\ServiceWorkbench\Text::link($project,$lang,$item['id']).'#servi
 <p role="alert"><?=$t('У источников разные периоды.','Джерела мають різні періоди.','The sources cover different periods.')?></p>
 <?php endif ?>
 <?php if ($search): ?>
-<section><h2>Search Console</h2><p><?=$period($search)?></p><div class="cards">
+<section id="ge-search"><h2>Search Console</h2><p><?=$period($search)?></p><div class="cards">
 <?php
 $card($clickLabel,$n($search['clicks']));
 $card($impressionLabel,$n($search['impressions']));
@@ -123,13 +147,32 @@ $card('CTR',$n(100*$search['clicks']/$search['impressions'],2).'%');
 $card('≈ '.$positionLabel,$n($search['position'],2));
 ?>
 </div><p><?=$t('Итоги по датам. Средняя позиция взвешена по показам. Страницы и запросы показаны отдельно.','Підсумки за датами. Середня позиція зважена за показами. Сторінки та запити показано окремо.','Totals by date. Position is weighted by impressions. Pages and queries are separate reports.')?></p>
+<?php if (count($search['days'])>=2):
+$values=array_column($search['days'],'clicks');
+$max=max(1,max($values));$points=[];
+foreach ($values as $i=>$value) {
+    $points[]=round(600*$i/(count($values)-1),2).','.round(120-110*$value/$max,2);
+}
+$line=implode(' ',$points); ?>
+<figure class="ge-plot">
+<figcaption><?=$t('Клики по дням','Кліки за днями','Daily clicks')?> <span><?=$t('Максимум','Максимум','Peak')?> · <?=$n(max($values))?></span></figcaption>
+<svg viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="ge-fill" x2="0" y2="1"><stop stop-color="#6652e1" stop-opacity=".2"/><stop offset="100%" stop-color="#6652e1" stop-opacity=".025"/></linearGradient></defs>
+<path d="M0 10H600M0 65H600M0 120H600" stroke="#e0e3f4" fill="none"/>
+<polygon points="0,120 <?=$line?> 600,120" fill="url(#ge-fill)"/>
+<polyline points="<?=$line?>" fill="none" stroke="#6552df" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg>
+<div><span><?=$e($search['start'])?></span><span><?=$e($search['end'])?></span></div>
+</figure>
+<?php endif ?>
 <?php if(isset($search['windows'])): ?>
+<div class="ge-week">
 <h3><?=$t('Первые и последние 7 дней','Перші й останні 7 днів','First and last 7 days')?></h3>
 <p><?=$period($search['windows'][0])?> → <?=$period($search['windows'][1])?></p>
 <?php foreach (['clicks'=>$clickLabel,'impressions'=>$impressionLabel] as $key=>$label):
 $trend=$search['growth'][$key];?>
-<div class="item"><span><?=$label?></span><span><?=$n($trend['first'])?> → <?=$n($trend['last'])?></span><b><?=$trend['percent_change']===null?'—':$n($trend['percent_change'],2).'%'?></b></div>
-<?php endforeach;endif ?>
+<div class="item"><span><?=$label?></span><span><?=$n($trend['first'])?> → <?=$n($trend['last'])?></span><b class="<?=($trend['percent_change']??0)<0?'ge-fall':''?>"><?=$trend['percent_change']===null?'—':$n($trend['percent_change'],2).'%'?></b></div>
+<?php endforeach ?></div><?php endif ?>
 <?php
 $days=$search['days'];
 krsort($days);
@@ -138,7 +181,7 @@ uasort($pages,static fn($a,$b)=>$b['impressions']<=>$a['impressions']);
 foreach ([$t('По дням','За днями','Daily totals')=>$days,$t('Страницы','Сторінки','Pages')=>$pages] as $label=>$rows): ?>
 <details><summary><?=$label?> · <?=count($rows)?></summary><?php $table($rows===$days?$t('Дата','Дата','Date'):'URL',$rows);?></details>
 <?php endforeach ?></section>
-<section><h2><?=$t('Запросы для проверки','Запити для перевірки','Queries to review')?></h2>
+<section id="ge-queries"><h2><?=$t('Запросы для проверки','Запити для перевірки','Queries to review')?></h2>
 <?php $unique=array_unique(array_column(array_merge($search['ctr_opportunities'],$search['ranking_opportunities']),'query'));?>
 <p><?=count($unique)?> / <?=count($search['queries'])?> · <?=$t('Группы могут пересекаться. Доступна только выборка запросов.','Групи можуть перетинатися. Доступна лише вибірка запитів.','Groups can overlap. Only disclosed queries are included.')?></p>
 <?php foreach ([
@@ -157,8 +200,29 @@ foreach ($alerts as $row): ?>
 <div class="item"><span><?=$e($row['previous_date'])?> → <?=$e($row['date'])?></span><span><?=$n($row['previous'])?> → <?=$n($row['current'])?></span><b><?=$n($row['change_percent'],2)?>%</b></div>
 <?php endforeach ?></section>
 <?php endif ?>
+<?php if ($landing): ?>
+<section id="conversion_opportunities"><h2>GA4 · <?=$t('Целевые страницы','Цільові сторінки','Landing pages')?></h2>
+<p><?=$period($landing)?></p><div class="cards">
+<?php
+$card($t('Сеансы','Сеанси','Sessions'),$n($landing['sessions']));
+$card($t('Ключевые события','Ключові події','Key events'),$n($landing['events']));
+$card($t('Сеансы без адреса','Сеанси без адреси','Unassigned sessions'),$n($landing['unknown']));
+$card($t('Сеансы с событием','Сеанси з подією','Sessions with a key event'),$landing['converted']===null?'—':$n($landing['converted']));
+?></div>
+<?php if ($landing['converted']===null): ?>
+<p role="alert"><?=$t('Доля сеансов в файле не позволяет надёжно определить число сеансов с ключевым событием. Проверьте исходные строки GA4.','Частка сеансів у файлі не дає змоги надійно визначити кількість сеансів із ключовою подією. Перевірте вихідні рядки GA4.','The reported rates cannot reliably establish how many sessions had a key event. Check the GA4 rows.')?></p>
+<?php endif ?>
+<?php if ($search && $period($landing)!==$period($search)): ?>
+<p role="alert"><?=$t('Для сохранения выберите одинаковые даты в GA4 и Search Console.','Для збереження виберіть однакові дати в GA4 і Search Console.','Select matching dates in GA4 and Search Console to save.')?></p>
+<?php endif ?>
+<h3><?=$t('От 100 сеансов без ключевых событий','Від 100 сеансів без ключових подій','At least 100 sessions with no key events')?> · <?=count($landing['zero'])?></h3>
+<p><?=$t('Проверьте настройку событий и назначение страницы. Сеансы включают все каналы.','Перевірте налаштування подій і призначення сторінки. Сеанси охоплюють усі канали.','Check event settings and the purpose of each page. Sessions cover all channels.')?></p>
+<?php foreach ($landing['zero'] as $path=>$visits): ?>
+<div class="item"><span><?=$e($path)?></span><b><?=$n($visits)?></b></div>
+<?php endforeach ?></section>
+<?php endif ?>
 <?php if ($ga): ?>
-<section><h2>Google Analytics 4</h2><p><?=$period($ga)?></p><div class="cards">
+<section id="ge-titles"><h2>Google Analytics 4</h2><p><?=$period($ga)?></p><div class="cards">
 <?php
 $card($t('Просмотры','Перегляди','Views'),$n($ga['views']));
 $card($t('События','Події','Events'),$n($ga['events']));

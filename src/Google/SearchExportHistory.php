@@ -43,9 +43,9 @@ final class SearchExportHistory
     }
 
     public static function save(\PDO $db,int $tenant,int $user,int $project,string $host,
-        string $lang,?array $search,string $nonce,?array $ga=null): array
+        string $lang,?array $search,string $nonce,?array $ga=null,?array $conversion=null): array
     {
-        if (($search===null && $ga===null) || !preg_match('/^[a-f0-9]{32}$/D',$nonce)) throw new \InvalidArgumentException('INVALID_EXPORT_KEY');
+        if (($search===null && $ga===null && $conversion===null) || !preg_match('/^[a-f0-9]{32}$/D',$nonce)) throw new \InvalidArgumentException('INVALID_EXPORT_KEY');
         $saved=[];
         $identity=$search===null?'':hash('sha256',json_encode([$nonce,$search['days'],$search['queries']],JSON_THROW_ON_ERROR));
         $db->beginTransaction();
@@ -67,6 +67,19 @@ final class SearchExportHistory
                 $key=substr(hash('sha256','ga4-export/'.$nonce.'/'.json_encode($data,JSON_THROW_ON_ERROR)),0,32);
                 $result=Store::saveWithinTransaction($db,$tenant,$user,$project,'ga4',$data,$key,$lang);
                 $saved[]=['service'=>'ga4','id'=>$result['report_id'],'replayed'=>$result['replayed']];
+            }
+            if ($conversion!==null) {
+                $g=$conversion['search'];
+                $a=$conversion['landing'];
+                if ($g['start']!==$a['start'] || $g['end']!==$a['end']) throw new \InvalidArgumentException('SOURCE_PERIOD_MISMATCH');
+                $data=['start'=>$a['start'],'end'=>$a['end'],'_input_origin'=>'USER_IMPORTED',
+                    'gsc'=>['clicks'=>$g['clicks'],'impressions'=>$g['impressions']],
+                    'ga4'=>['sessions'=>$a['sessions'],'conversions'=>$a['events']]];
+                if ($a['converted']!==null) $data['ga4']['converted_sessions']=$a['converted'];
+                $key=substr(hash('sha256','conversion-export/'.$nonce.'/'.json_encode($data,JSON_THROW_ON_ERROR)),0,32);
+                $service='conversion_opportunities';
+                $result=Store::saveWithinTransaction($db,$tenant,$user,$project,$service,$data,$key,$lang);
+                $saved[]=['service'=>$service,'id'=>$result['report_id'],'replayed'=>$result['replayed']];
             }
             $db->commit();
             return $saved;

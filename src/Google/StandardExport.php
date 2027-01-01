@@ -35,10 +35,9 @@ final class StandardExport
         return (int)$s;
     }
 
-    public static function ga4(string $text,string $host): array
+    private static function reportRows(string $text,string $host): \Generator
     {
-        $views=$events=$keys=0;
-        $columns=[];$titles=[];$dates=[];$header=null;$matched=false;
+        $dates=[];$header=false;$matched=false;
         foreach (self::rows($text) as $row) {
             if (!$header) {
                 if (str_starts_with($row[0],'#')) {
@@ -54,6 +53,61 @@ final class StandardExport
                     continue;
                 }
                 self::check($matched && isset($dates['start'],$dates['end']) && $dates['start']<=$dates['end']);
+                $header=true;
+            }
+            yield [$dates,$row];
+        }
+    }
+
+    public static function landing(string $text,string $host): array
+    {
+        $sessions=$events=$converted=$unknown=$rows=0;$consistent=true;
+        $pages=[];$columns=[];
+        foreach (self::reportRows($text,$host) as [$dates,$row]) {
+            if (!$columns) {
+                self::check(in_array($row[0],['Целевая страница','Цільова сторінка','Landing page'],true));
+                $width=count($row);
+                foreach ([['Сеансы','Сеанси','Sessions'],['Ключевые события','Ключові події','Key events'],
+                    ['Доля сеансов с ключевыми событиями','Частка сеансів із ключовими подіями','Session key event rate']] as $labels) {
+                    $indexes=array_keys(array_intersect($row,$labels));
+                    self::check(count($indexes)===1);
+                    $columns[]=$indexes[0];
+                }
+                continue;
+            }
+            self::check(count($row)===$width && ++$rows<=10000);
+            $path=$row[0];
+            $visits=self::countValue($row[$columns[0]]);
+            $keys=self::countValue($row[$columns[1]]);
+            $rate=$row[$columns[2]];
+            self::check((bool)preg_match('/^(?:0|1)(?:\.\d{1,24})?$/D',$rate) && (float)$rate<=1);
+            $estimate=$visits*(float)$rate;
+            if (abs($estimate-round($estimate))>0.00001 || round($estimate)>$keys || (!$visits && $keys)) $consistent=false;
+            $sessions+=$visits;
+            $events+=$keys;
+            $converted+=(int)round($estimate);
+            if ($path==='(not set)') {
+                // Multiple unassigned buckets can have the same label. Keep their counts, never infer a URL.
+                $unknown+=$visits;
+                continue;
+            }
+            self::check(str_starts_with($path,'/') && strlen($path)<=4096 && !isset($pages[$path]));
+            $pages[$path]=[$visits,$keys];
+        }
+        self::check($rows>0 && $sessions>0);
+        if (!$consistent) $converted=null;
+        $zero=[];
+        foreach ($pages as $path=>[$visits,$keys]) if ($visits>=100 && !$keys) $zero[$path]=$visits;
+        arsort($zero,SORT_NUMERIC);
+        return $dates+compact('sessions','events','converted','unknown','zero');
+    }
+
+    public static function ga4(string $text,string $host): array
+    {
+        $views=$events=$keys=0;
+        $columns=[];$titles=[];$header=null;
+        foreach (self::reportRows($text,$host) as [$dates,$row]) {
+            if (!$header) {
                 self::check(in_array($row[0],['Заголовок страницы и класс экрана','Назва сторінки й клас екрана','Page title and screen class'],true));
                 $header=$row;
                 foreach ([['Просмотры','Перегляди','Views'],['Количество событий','Кількість подій','Event count'],['Ключевые события','Ключові події','Key events']] as $labels) {

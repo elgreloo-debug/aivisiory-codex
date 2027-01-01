@@ -39,6 +39,19 @@ foreach(['en','ru','uk'] as $lang){
         checkCopy(str_contains(ServicePageCopy::journey($guide,7,$lang,1),$labels['recheck']),"journey $id");
         $count++;
     }
+    foreach(['gsc'=>'PROJECT_DAILY_TOTALS','gsc_queries'=>'PROJECT_DISCLOSED_QUERIES','ga4'=>'PROJECT_TITLE_TOTALS'] as $id=>$method){
+        $result=['service'=>$id,'status'=>'PARTIAL','recommendations'=>[],'detail'=>['method'=>$method]];
+        $guide=ServiceJourney::guide($result,$lang);
+        $guide['previous']=22;
+        $html=ServicePageCopy::journey($guide,7,$lang,23);
+        checkCopy(str_contains($html,"project_id=7&amp;lang=$lang#standard-google-export"),"upload route $lang $id");
+        checkCopy(str_contains($html,'service_report_id=22#service-content')&&!str_contains($html,'service_report_id=23'),"previous report $lang $id");
+        checkCopy(str_contains($html,['ru'=>'Загрузить новый отчёт','uk'=>'Завантажити новий звіт','en'=>'Upload a new report'][$lang]),"upload text $lang $id");
+        checkCopy(str_contains($html,['ru'=>'сравнение по страницам','uk'=>'порівняння за сторінками','en'=>'page comparison'][$lang]),"comparison limits $lang $id");
+        $result['detail']['method']='PAGE_DATA';
+        $regular=ServicePageCopy::journey(ServiceJourney::guide($result,$lang),7,$lang,23);
+        checkCopy(str_contains($regular,'service_report_id=23#service-workbench')&&!str_contains($regular,'#standard-google-export'),"page run $lang $id");
+    }
 }
 $ru=RuleBook::rule('MISSING_TITLE','ru');$en=RuleBook::rule('MISSING_TITLE','en');
 $rec=['evidence'=>['rule'=>'MISSING_TITLE'],'problem'=>$ru['title'],'recommended_fix'=>$ru['fix'],'implementation_steps'=>$ru['steps'],'verification_method'=>$ru['verification'],'suggested_code_or_content'=>'<title>Текст автора</title>'];

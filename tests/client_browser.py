@@ -38,7 +38,9 @@ def standard_export(tab,ctx):
     assert report.locator('.cards strong').all_text_contents()[:2]==['60','200']
     assert report.locator('.cards strong').all_text_contents()[4:]==['233','700','14','1']
     assert report.locator('tr').filter(has_text='2024-11-30').locator('td').all_text_contents()==['2024-11-30','0','0','—','—']
-    assert not report.locator('img,script').count()
+    assert report.locator('script').evaluate_all('els=>els.map(el=>el.getAttribute("src"))')==['/aivisiory/assets/js/vision.js']
+    assert not report.locator('img[src="x"]').count()
+    assert report.locator('.client-rail a[href*="project_id='+str(project)+'"]').count()>=2
     assert report.locator('#decline_detection .item').count()==1
     for service in ('ctr_opportunities','ranking_opportunities'):
         assert report.locator('#'+service+' tbody tr').count()==1
@@ -71,6 +73,9 @@ def standard_export(tab,ctx):
         assert 'service_report_id=' in saved.url
         if service in ('gsc','gsc_queries','ga4'):
             expect(saved.locator('#service-content .supplemental-evidence').first).to_be_visible()
+            upload=saved.locator('.service-next a[href$="#standard-google-export"]')
+            expect(upload).to_contain_text('CSV' if service=='ga4' else 'ZIP')
+            assert upload.get_attribute('href')==f'/aivisiory/analysis-workspace?project_id={project}&lang={locale}#standard-google-export'
             assert saved.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
     assert saved.goto(f'{base}/aivisiory/dashboard?project_id={project}&lang={locale}').status==200
     entry=saved.locator('#project-sources [data-import="gsc"]')
@@ -82,6 +87,35 @@ def standard_export(tab,ctx):
     expect(ga_entry).to_contain_text({'en':'Views','uk':'Перегляди','ru':'Просмотры'}[locale])
     entry.click()
     expect(saved.locator('#service-select')).to_have_value('gsc')
+    saved.locator('.service-next a[href$="#standard-google-export"]').click()
+    fresh=saved.locator('#standard-google-export')
+    expect(fresh.locator('form')).to_be_visible()
+    for consent in ('save_search','save_ga4','save_conversion'):
+        assert not fresh.locator(f'[name={consent}]').is_checked()
+    fresh.locator('[name=gsc]').set_input_files(search_zip('2024-11-30,0,0,0%,0\n'))
+    landing=('# Property: large.example\n# Start date: 20241130\n# End date: 20241202\n'
+             'Landing page,Sessions,Key events,Session key event rate\n/site,240,0,0\n(not set),5,1,0.4\n')
+    fresh.locator('[name=landing]').set_input_files(dict(name='landing.csv',mimeType='text/csv',buffer=landing.encode()))
+    fresh.locator('[name=save_search]').check()
+    fresh.locator('[name=save_conversion]').check()
+    with ctx.expect_page() as next_tab:
+        fresh.locator('button').click()
+    repeat=next_tab.value
+    repeat.wait_for_load_state()
+    traffic=repeat.locator('#conversion_opportunities')
+    assert traffic.locator('.cards strong').all_text_contents()==['245','1','5','—']
+    expect(traffic.locator('[role=alert]')).to_be_visible()
+    expect(traffic.locator('.item')).to_contain_text('/site')
+    assert repeat.locator('#search-history a[data-check=conversion_opportunities]').count()==1
+    assert repeat.locator('#search-history a[data-check=ga4]').count()==0
+    new_url=repeat.locator('#search-history a[data-check=gsc]').evaluate('a=>a.href')
+    assert new_url!=urls['gsc']
+    assert saved.goto(new_url).status==200
+    guide=saved.locator('.service-next')
+    expect(guide).to_contain_text({'ru':'сравнение по страницам','uk':'порівняння за сторінками','en':'page comparison'}[locale])
+    assert guide.locator('a[href$="#service-content"]').evaluate('a=>a.href')==urls['gsc']
+    assert saved.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+    repeat.close()
     saved.close()
     panel.locator('summary').click()
 

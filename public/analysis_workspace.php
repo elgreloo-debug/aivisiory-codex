@@ -279,17 +279,19 @@ $destinations['google-sources']='GSC · GA4';
 </nav>
 <details id="standard-google-export">
 <summary><?=$jump('Открыть отчёты Google без шаблона','Відкрити звіти Google без шаблону','Open Google reports without templates')?></summary>
-<p><?=$jump('Выберите один или оба файла для этого домена. До 2 МБ каждый. Отчёт откроется в новой вкладке. По умолчанию история не меняется.',
-'Виберіть один або обидва файли для цього домену. До 2 МБ кожен. Звіт відкриється в новій вкладці. За замовчуванням історія не змінюється.',
-'Choose one or both files for this domain, up to 2 MB each. A new tab opens. Saving is optional.')?></p>
+<p><?=$jump('Выберите файлы для этого домена. До 2 МБ каждый. Отчёт откроется в новой вкладке. По умолчанию история не меняется.',
+'Виберіть файли для цього домену. До 2 МБ кожен. Звіт відкриється в новій вкладці. За замовчуванням історія не змінюється.',
+'Choose files for this domain, up to 2 MB each. A new tab opens. Saving is optional.')?></p>
 <form action="/aivisiory/analysis-workspace?export_preview=1&amp;project_id=<?=(int)$project?>&amp;lang=<?=$e($lang)?>" method="post" enctype="multipart/form-data" target="_blank" rel="noopener">
 <input type="hidden" name="csrf" value="<?=$e($csrf)?>">
 <?php if(class_exists(ZipArchive::class)): ?>
 <label>Search Console · <?=$jump('Результаты поиска','Результати пошуку','Search results')?> (ZIP)<input type="file" name="gsc" accept=".zip"></label>
 <?php endif ?>
 <label>GA4 · <?=$jump('Заголовок страницы и класс экрана','Назва сторінки й клас екрана','Page title and screen class')?> (CSV)<input type="file" name="ga4" accept=".csv"></label>
+<label>GA4 · <?=$jump('Целевая страница','Цільова сторінка','Landing page')?> (CSV)<input type="file" name="landing" accept=".csv"></label>
 <input type="hidden" name="export_key" value="<?=bin2hex(random_bytes(16))?>">
 <?php if(class_exists(ZipArchive::class)): ?>
+<label><input type="checkbox" name="save_conversion" value="1"> <?=$jump('Сохранить итоги «Трафик без результата» без адресов страниц. Нужны ZIP Search Console и CSV целевых страниц за один период.','Зберегти підсумки «Трафік без результату» без адрес сторінок. Потрібні ZIP Search Console і CSV цільових сторінок за один період.','Save traffic and conversion totals without page paths. Use a Search Console ZIP and a landing page CSV for the same dates.')?></label>
 <label><input type="checkbox" name="save_search" value="1"> <?=$jump('Сохранить итоги по дням, запросы и проверки Search Console','Зберегти підсумки за днями, запити й перевірки Search Console','Save Search Console daily totals, queries and checks')?></label>
 <?php endif ?>
 <label><input type="checkbox" name="save_ga4" value="1"> <?=$jump('Сохранить сводку GA4 без названий страниц','Зберегти підсумки GA4 без назв сторінок','Save GA4 totals without page titles')?></label>

@@ -13,6 +13,22 @@ function rejectedExport(callable $parse): void {
 $ga="# Property: large.example – GA4\n# Start date: 20261201\n# End date: 20261214\n".
     "Page title and screen class,Views,Event count,Key events\n\"<script>,tea\",7,19,1.5\nCoffee,8,23,0\n";
 $data=Export::ga4($ga,'large.example');
+$landing="# Property: large.example\n# Start date: 20261201\n# End date: 20261214\n".
+    "Landing page,Sessions,Key events,Session key event rate\n/tea,100,0,0\n/<script>,200,0,0\n(not set),5,2,0.4\n(not set),3,1,0\n";
+$preview=Export::landing($landing,'large.example');
+verifyExport($preview['unknown']===8 && $preview['sessions']===308 && $preview['converted']===2 &&
+    $preview['zero']===['/<script>'=>200,'/tea'=>100]);
+verifyExport(Export::landing(str_replace('5,2,0.4','5,2,0.8',$landing),'large.example')['converted']===null);
+rejectedExport(fn()=>Export::landing($landing,'other.example'));
+rejectedExport(fn()=>Export::landing($landing."/tea,100,0,0\n",'large.example'));
+rejectedExport(fn()=>Export::landing($landing."/test,100,1,1.4\n",'large.example'));
+rejectedExport(fn()=>Export::landing($ga,'large.example'));
+rejectedExport(fn()=>Export::ga4($landing,'large.example'));
+ob_start();
+ExportReport::render(['landing'=>$preview],'large.example','en',true);
+$landingHtml=ob_get_clean();
+verifyExport(str_contains($landingHtml,'/&lt;script&gt;') && !str_contains($landingHtml,'<script'));
+echo "PASS landing totals, duplicate unassigned buckets, inconsistent rates, escaped paths\n";
 verifyExport($data['views']===15 && $data['events']===42 && $data['keys']===1.5);
 rejectedExport(fn()=>Export::ga4($ga,'other.example'));
 rejectedExport(fn()=>Export::ga4(str_replace('20261201','20261301',$ga),'large.example'));

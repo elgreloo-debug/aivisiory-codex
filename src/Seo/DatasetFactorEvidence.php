@@ -6,7 +6,21 @@ require_once __DIR__.'/ImportedFactorMeasurements.php';require_once __DIR__.'/Ca
 final class DatasetFactorEvidence {
  public static function build(string $service,array $data,?string $selectedUrl=null):array {
   $items=[];$add=static function(string $id,array $evidence,bool $measured=true)use(&$items):void{$items[$id]=['factor_id'=>$id,'status'=>$measured?'OBSERVED':'NOT_MEASURED','source'=>'USER_IMPORTED_DATA','evidence'=>$evidence,'limitation'=>'Supplied dataset only; property, freshness, sampling and provider authenticity are not independently verified. No ranking or causal claim.'];};
-  if(in_array($service,['gsc','gsc_queries','cannibalization'],true)){
+  if(in_array($service,['gsc','gsc_queries'],true) && isset($data['gsc_export'])){
+   $g=\AIVisiory\ServiceWorkbench\Analytics::searchExport($service,$data,$selectedUrl);
+   if($selectedUrl!==null)throw new \InvalidArgumentException('INVALID_EXPORT_SCOPE');
+   $scope=['period'=>$g['period'],'dimension'=>$g['dimension'],'rows'=>count($g['rows'])];
+   if($g['method']==='PROJECT_DAILY_TOTALS'){
+    // Do not promote a partial calendar to period totals.
+    $days=(new \DateTimeImmutable($g['period']['start']))->diff(new \DateTimeImmutable($g['period']['end']))->days+1;
+    if($days!==count($g['rows']))throw new \InvalidArgumentException('MISSING_GSC_DATES');
+    foreach(['K01'=>'impressions','K02'=>'clicks','K03'=>'ctr','K04'=>'position'] as $id=>$metric)
+     $add($id,$scope+[$metric=>$g['metrics'][$metric]],$g['metrics'][$metric]!==null);
+   }elseif($g['method']==='PROJECT_DISCLOSED_QUERIES'){
+    // The query rows already live in the immutable report. Their totals exclude undisclosed queries.
+    $add('K05',$scope+['disclosed_only'=>true,'clicks'=>$g['metrics']['clicks'],'impressions'=>$g['metrics']['impressions']],count($g['rows'])>0);
+   }
+  }elseif(in_array($service,['gsc','gsc_queries','cannibalization'],true)){
    $g=\AIVisiory\ServiceWorkbench\Analytics::gsc($data);$present=count($g['rows'])>0;
    foreach(['K01'=>'impressions','K02'=>'clicks','K03'=>'ctr','K04'=>'position'] as $id=>$metric)$add($id,[$metric=>$g['metrics'][$metric],'period'=>$g['period']],$present&&$g['metrics'][$metric]!==null);
    foreach(['K05'=>'query','K06'=>'url','K07'=>'device','K08'=>'country'] as $id=>$dimension){$groups=[];$complete=$present;

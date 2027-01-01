@@ -84,6 +84,40 @@ final class ServiceJourney
         return $changes;
     }
 
+    /** Standard files contain project aggregates, without URL-level source context. */
+    private static function exportGuide(array $r,int $i):?array
+    {
+        $method=$r['detail']['method']??null;
+        $tip=match([$r['service'],$method]){
+            ['gsc','PROJECT_DAILY_TOTALS']=>[
+                'Сверьте клики и показы по датам с графиком Search Console. Для сравнения недель загрузите минимум 14 дней подряд.',
+                'Звірте кліки й покази за датами з графіком Search Console. Для порівняння тижнів завантажте щонайменше 14 днів поспіль.',
+                'Check daily clicks and impressions against the Search Console chart. Upload at least 14 consecutive days to compare weeks.'
+            ],
+            ['gsc_queries','PROJECT_DISCLOSED_QUERIES']=>[
+                'Проверьте запросы с большим числом показов. В этой таблице нет связи между запросом и конкретной страницей.',
+                'Перевірте запити з великою кількістю показів. У цій таблиці немає зв’язку між запитом і конкретною сторінкою.',
+                'Review queries with many impressions. This table does not link queries to individual pages.'
+            ],
+            ['ga4','PROJECT_TITLE_TOTALS']=>[
+                'Сверьте просмотры с отчётом GA4 по заголовкам. Для проверки сеансов выберите в GA4 отчёт по целевым страницам.',
+                'Звірте перегляди зі звітом GA4 за заголовками. Для перевірки сеансів виберіть у GA4 звіт за цільовими сторінками.',
+                'Check views against the GA4 page title report. To check sessions, use the landing page report in GA4.'
+            ],
+            default=>null
+        };
+        if(!$tip)return null;
+        return [
+            'tip'=>$tip[$i],
+            'upload'=>['Загрузить новый отчёт','Завантажити новий звіт','Upload a new report'][$i].' · '.($r['service']==='ga4'?'GA4 · CSV':'Search Console · ZIP').' →',
+            'missing'=>[
+                'Автоматическое сравнение по страницам недоступно. В файле нет разбивки этих показателей по URL. Сверьте период и фильтры в исходных отчётах.',
+                'Автоматичне порівняння за сторінками недоступне. У файлі немає розподілу цих показників за URL. Звірте період і фільтри у вихідних звітах.',
+                'Automatic page comparison is unavailable. These metrics have no URL breakdown in the file. Check the dates and filters in the original reports.'
+            ][$i]
+        ];
+    }
+
     public static function guide(array $r,string $lang):array
     {
         $r=ReportLocale::result($r,$lang);
@@ -105,17 +139,19 @@ final class ServiceJourney
             if(empty($item['recommended_fix']))continue;
             if(!$rec||($item['priority']??'P9')<($rec['priority']??'P9'))$rec=$item;
         }
+        $export=$needed?null:self::exportGuide($r,$i);
         return [
+            'export_upload'=>$export['upload']??null,
             'needs_data'=>$needed,
             'action'=>$needed?['Проверьте источник и добавьте полные данные для этого отчёта.','Перевірте джерело й додайте повні дані для цього звіту.','Check the source and provide complete data for this report.'][$i]:
               ($rec['recommended_fix']??['Сверьте источник и период перед повторным анализом.','Звірте джерело та період перед повторним аналізом.','Review the source and dates before repeating this analysis.'][$i]),
-            'problem'=>$rec['problem']??'','tip'=>(ServicePageCopy::forService($r['service'],$lang)['next']??$tips[self::group($r['service'])][$i]),
+            'problem'=>$rec['problem']??'','tip'=>$export['tip']??(ServicePageCopy::forService($r['service'],$lang)['next']??$tips[self::group($r['service'])][$i]),
             'changes'=>[],'previous'=>null,
             'labels'=>[
                 ['Следующий шаг','Наступний крок','Next step'][$i],
                 ['План проекта','План проєкту','Project plan'][$i],
                 ['Предыдущий отчёт','Попередній звіт','Previous report'][$i],
-                ['Нет сопоставимых измерений. Результат не подтверждён.','Немає зіставних вимірювань. Результат не підтверджено.','No comparable measurements. Outcome unverified.'][$i],
+                $export['missing']??['Нет сопоставимых измерений. Результат не подтверждён.','Немає зіставних вимірювань. Результат не підтверджено.','No comparable measurements. Outcome unverified.'][$i],
                 ['Примеры изменений. Причина не установлена.','Приклади змін. Причину не встановлено.','Selected measurements. Cause not established.'][$i]
             ]
         ];
