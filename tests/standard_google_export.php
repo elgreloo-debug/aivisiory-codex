@@ -31,6 +31,31 @@ verifyExport(str_contains($landingHtml,'/&lt;script&gt;') && !str_contains($land
 echo "PASS landing totals, duplicate unassigned buckets, inconsistent rates, escaped paths\n";
 
 $header=substr($landing,0,strpos($landing,'/tea,'));
+foreach (['landing'=>$header,'ga4'=>substr($ga,0,strpos($ga,'"<script>'))] as $dimension=>$empty) {
+    try {
+        Export::$dimension($empty,'large.example');
+        throw new LogicException('Empty export accepted');
+    } catch (AIVisiory\Google\EmptyGaExport $e) {
+        verifyExport($e->source===$dimension && $e->period===['start'=>'2026-12-01','end'=>'2026-12-14']);
+        foreach (['ru'=>'нет строк данных','uk'=>'немає рядків даних','en'=>'no data rows'] as $locale=>$message) {
+            ob_start();
+            ExportReport::render([$dimension=>false],'large.example',$locale,true,emptyGa:[$dimension=>$e->period]);
+            $rendered=ob_get_clean();
+            verifyExport(str_contains($rendered,$message) && str_contains($rendered,'datetime="2026-12-14"')
+                && str_contains($rendered,'data-empty-ga="'.$dimension.'"'));
+        }
+    }
+    foreach (['large.example','wrong.example'] as $domain) {
+        try {
+            Export::$dimension($domain==='large.example'?str_replace('Key events','Missing',$empty):$empty,$domain);
+            throw new LogicException('Invalid report accepted');
+        } catch (InvalidArgumentException $error) {
+            verifyExport(!($error instanceof AIVisiory\Google\EmptyGaExport));
+        }
+    }
+}
+verifyExport(Export::landing($header."/no-events,4,0,0\n",'large.example')['events']===0);
+echo "PASS empty GA4 period, both report kinds, three languages, missing columns, wrong host and measured zero\n";
 $split=Export::landing($header."/home,80,30,0.25\n/info,120,0,0\n(not set),10,3,0.4\n(not set),4,2,0.5\n",'large.example');
 verifyExport($split['sessions']===214 && $split['events']===35 && $split['converted']===null && $split['unknown']===14);
 verifyExport($split['assigned']===['rows'=>2,'sessions'=>200,'events'=>30,'converted'=>20,'rate'=>0.1]

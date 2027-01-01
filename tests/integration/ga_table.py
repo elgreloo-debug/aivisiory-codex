@@ -58,6 +58,15 @@ with subprocess.Popen([os.environ['PHP_BIN'], '-r', fixture], stdin=subprocess.P
                 expect(bad.locator('p[role=alert]').first).to_be_visible()
                 assert runs()==n
                 bad.close()
+                for kind, body in [('landing',landing), ('ga4',titles)]:
+                    upload(body.splitlines()[0]+'\n')
+                    empty = popup('button')
+                    alert = empty.locator(f'[data-empty-ga="{kind}"]')
+                    expect(alert).to_be_visible()
+                    expect(alert).to_contain_text({'ru':'нет строк данных','uk':'немає рядків даних','en':'no data rows'}[lang])
+                    assert alert.locator('time').evaluate_all('(xs)=>xs.map(x=>x.dateTime)')==['2026-12-01','2026-12-31']
+                    assert runs()==n
+                    empty.close()
                 for kind, label, body, key in [('titles',title,titles,'title'),('landing',
                         {'ru':'Страницы входа','uk':'Сторінки входу','en':'Landing pages'}[lang],landing,'path')]:
                     upload(body)

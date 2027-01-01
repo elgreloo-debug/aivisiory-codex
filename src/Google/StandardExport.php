@@ -8,6 +8,15 @@ require_once __DIR__.'/../Services/LocalDataProcessors.php';
 require_once __DIR__.'/LandingFactors.php';
 require_once __DIR__.'/SearchExportScope.php';
 
+/** The property, dates and required columns were valid, but GA4 supplied no observations. */
+final class EmptyGaExport extends \InvalidArgumentException
+{
+    public function __construct(public readonly string $source, public readonly array $period)
+    {
+        parent::__construct('EMPTY_GA4_EXPORT');
+    }
+}
+
 /** Read independent Google report dimensions. Never infer a URL from a title or query. */
 final class StandardExport
 {
@@ -122,6 +131,7 @@ final class StandardExport
             $assigned['converted']+=$count;
             if ($visits>=100 && !$keys) $zero[$path]=$visits;
         }
+        if ($columns && !$rows) throw new EmptyGaExport('landing',$dates);
         self::check($rows>0 && $sessions>0);
         if ($inconsistent['assigned'] || $inconsistent['unassigned']) $converted=null;
         if (!$assigned['rows']) $assigned=null;
@@ -154,6 +164,7 @@ final class StandardExport
             $keys+=(float)$row[$columns[2]];
             if($onRow)$onRow([$row[0],$titles[$row[0]],(int)$row[$columns[1]],$row[$columns[2]]]);
         }
+        if ($columns && !$titles) throw new EmptyGaExport('ga4',$dates);
         self::check((bool)$titles);
         arsort($titles,SORT_NUMERIC);
         return $dates+compact('views','events','keys','titles');

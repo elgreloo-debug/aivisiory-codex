@@ -13,6 +13,8 @@ use AIVisiory\Ui\Grid;
 final class FactorCatalogPage
 {
     private const SIZE=25;
+    // These checks require private product, stock or checkout records.
+    private const STORE_INPUTS=['M11','M18','M22'];
     private const PRIMARY=['A01','B01','B02','B03','A07','B14','N11','A16'];
 
     /** Only the references needed by issue links. Omit evidence and the full catalog from the initial page. */
@@ -84,6 +86,9 @@ final class FactorCatalogPage
     {
         $rows=$coverage['factors']??[];
         if (count($rows)!==349) throw new \InvalidArgumentException('NO_CATALOG');
+        $site=$input['factor_site']??'all';
+        if(!in_array($site,['all','non_store'],true))throw new \InvalidArgumentException('INVALID_SITE_FILTER');
+        $excluded=[];
         $state=$input['factor_state']??'all';
         if (!in_array($state,['all','measured','NEEDS_REVIEW','OBSERVED','NOT_MEASURED'],true))
             throw new \InvalidArgumentException('INVALID_STATE');
@@ -102,6 +107,9 @@ final class FactorCatalogPage
         });
         foreach ($rows as $row) {
             $id=$row['factor_id'];
+            // Never mask a recorded finding. Only the list changes, never the saved coverage or score.
+            if($site==='non_store' && in_array($id,self::STORE_INPUTS,true)
+                && in_array($row['status'],['NOT_MEASURED','UNCHECKED'],true))$excluded[]=$id;
             $route=$guide[$id]??null;
             $origin=$sourceNames[$row['source']??'']??$route['input']??'—';
             // Project localized scalar fields only. No evidence, raw HTML or user input enters SQL text.
@@ -114,6 +122,10 @@ final class FactorCatalogPage
             default=>' AND state_name=?'
         };
         if($state!=='all'&&$state!=='measured') $params[]=$state;
+        if($excluded){
+            $where.=' AND code NOT IN ('.implode(',',array_fill(0,count($excluded),'?')).')';
+            array_push($params,...$excluded);
+        }
         if(preg_match('/^[a-p][0-9]{2}$/iD',$grid->search)){
             $where.=' AND code=?';$params[]=strtoupper($grid->search);
         }else $where.=$grid->filter(['code','title','origin_label','service_title','category_label'],$params);
@@ -137,6 +149,6 @@ final class FactorCatalogPage
         }
         if($grid->offset&&!$items)throw new \InvalidArgumentException('INVALID_PAGE');
         if(!$directory)$items=FactorLocale::coverage(['factors'=>$items],$lang)['factors'];
-        return ['total'=>$total,'offset'=>$grid->offset,'items'=>$items,'more'=>$grid->offset+count($items)<$total];
+        return ($site==='non_store'?['excluded_store'=>$excluded]:[])+['total'=>$total,'offset'=>$grid->offset,'items'=>$items,'more'=>$grid->offset+count($items)<$total];
     }
 }

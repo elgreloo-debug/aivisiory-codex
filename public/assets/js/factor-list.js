@@ -21,7 +21,21 @@ window.AivFactorList = function({panel, input, status, list, count, endpoint, ro
     sort.add(new Option(title+' ↓ · '+down,field+'-desc'));
   }
   toolbar.append(label,sort);
-  count.before(toolbar);
+  const [choice,hint,applied]=({
+    ru:['Сайт без интернет-магазина','Для этого списка не применяются','Сохранённые результаты не изменены.'],
+    uk:['Сайт без інтернет-магазину','Для цього списку не застосовуються','Збережені результати не змінено.'],
+    en:['Site without an online store','Not applicable to this list','Saved results are unchanged.']
+  })[lang==='ua'?'uk':lang];
+  const site=document.createElement('input'),option=document.createElement('label'),note=document.createElement('p');
+  site.type='checkbox';site.id=input.id+'-non-store';
+  option.className='av-factor-site';option.htmlFor=site.id;option.append(site,choice);
+  note.className='av-factor-note';note.hidden=true;note.setAttribute('role','status');
+  // Remember the view for this project in this tab only. Private browsing may disable storage.
+  const project=new URL(endpoint(),location.origin).searchParams.get('project_id');
+  const preference='av.factor.non-store.'+project;
+  try{site.checked=!!project&&sessionStorage.getItem(preference)==='1';}catch{}
+  toolbar.append(option);
+  count.before(toolbar,note);
   const more=document.createElement('button');
   more.type='button';more.className='av-factor-more';more.id=input.id+'-more';
   more.setAttribute('aria-controls',list.id);
@@ -40,7 +54,7 @@ window.AivFactorList = function({panel, input, status, list, count, endpoint, ro
     more.disabled=false;
   };
   const clear=()=>{
-    cancel();pinned=null;page=0;repeat=null;
+    note.hidden=true;cancel();pinned=null;page=0;repeat=null;
     seen.clear();list.replaceChildren();more.hidden=true;count.textContent='';
     count.removeAttribute('data-total');
   };
@@ -54,6 +68,10 @@ window.AivFactorList = function({panel, input, status, list, count, endpoint, ro
     const [key,dir]=sort.value.split('-');
     const next=append?page+1:1;
     const params=uri.searchParams;
+    note.hidden=true;
+    // A direct link to a specific factor must always open, even in the narrower view.
+    if(target&&/^factor-M(11|18|22)$/.test(target))site.checked=false;
+    if(site.checked)params.set('factor_site','non_store');
     if(pinned)params.set('check_id',pinned);
     for(const [k,v] of Object.entries({factor_state:status.disabled?'all':status.value,
        factor_page:next,factor_q:input.value.trim(),factor_sort:key,factor_dir:dir}))params.set(k,v);
@@ -95,6 +113,10 @@ window.AivFactorList = function({panel, input, status, list, count, endpoint, ro
       page=next;
       count.textContent=data.total?shown+' '+seen.size+' / '+data.total:empty;
       count.dataset.total=String(data.total);
+      if(site.checked && Array.isArray(data.excluded_store) && data.excluded_store.length){
+        note.textContent=hint+' · '+data.excluded_store.join(', ')+'. '+applied;
+        note.hidden=false;
+      }
       more.hidden=!data.more;more.replaceChildren(icon,moreLabel);
       if(target&&first?.id===target){
         first.open=true;first.querySelector('summary')?.focus({preventScroll:true});first.scrollIntoView({block:'start'});
@@ -122,6 +144,10 @@ window.AivFactorList = function({panel, input, status, list, count, endpoint, ro
   input.addEventListener('input',change);
   input.addEventListener('compositionend',change);
   input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();load();}});
+  site.addEventListener('change',()=>{
+    try{if(project)sessionStorage.setItem(preference,site.checked?'1':'0');}catch{}
+    load();
+  });
   for(const select of [status,sort])select.addEventListener('change',()=>load());
   more.onclick=()=>repeat?repeat():load(true);
   panel.addEventListener('toggle',()=>{

@@ -99,6 +99,72 @@ final class AcceptanceBatch {
             'objects_by_source'=>$bySource,'blocked'=>$this->blocked,'reviewer'=>'','jobs'=>$jobs];
     }
 
+    /** Suggest one review per workflow. Prior runs describe scope, never success on another SHA. */
+    public function workflowPlan(?callable $lookup=null): array {
+        $profiles=[]; $unknown=[]; $receipts=[];
+        foreach ($this->rows as $key=>$row) {
+            $receipt=$row['ci']['evidence'];
+            if (isset($this->blocked[$receipt]) ||
+                $receipt!=='verification/rechecks/'.$row['sha'].'.json') {
+                $unknown[$key]='NO_VERIFIED_RECEIPT';
+                continue;
+            }
+            $review=$receipts[$receipt]??=json_decode($this->read($receipt),true,512,JSON_THROW_ON_ERROR);
+            foreach ($row['gates'] as $gate=>$proof) {
+                $group=$proof['recheck_group']??'';
+                $job=$review['jobs'][$group]??[];
+                if (($review['target']??null)!==$row['sha'] || ($job['status']??null)!=='PASS' ||
+                    !in_array($gate,$job['coverage'][$key]??[],true) || empty($job['runs']) || !is_array($job['runs'])) {
+                    $unknown[$key]='REVIEW_GROUP_REQUIRED';
+                    continue;
+                }
+                foreach ($job['runs'] as $path=>$id) {
+                    if (!is_int($id) || $id<1 || !isset($this->blobs[$path]) ||
+                        !preg_match('~^\.github/workflows/[\w.-]+\.ya?ml$~D',$path)) {
+                        $unknown[$key]='REVIEW_WORKFLOW_REQUIRED';
+                        continue;
+                    }
+                    $profiles[$path][$group]=true;
+                }
+            }
+        }
+        ksort($profiles);
+        $runs=[]; $checked=false;
+        if ($lookup && $profiles && !$this->blocked) {
+            $result=$lookup($this->sha);
+            $rows=$result['workflow_runs']??null;
+            if (!is_array($rows) || !array_is_list($rows) || ($result['total_count']??null)!==count($rows))
+                throw new RuntimeException('Incomplete run inventory');
+            foreach ($rows as $run) {
+                if (($run['head_sha']??null)!==$this->sha ||
+                    ($run['repository']['full_name']??null)!=='elgreloo-debug/aivisiory-codex'
+                    || !is_int($run['id']??null) || $run['id']<1 || !is_string($run['path']??null))
+                    throw new RuntimeException('Unrelated run in inventory');
+                if (!isset($profiles[$run['path']])) continue;
+                $runs[$run['path']][$run['id']]=$run;
+            }
+            $checked=true;
+        }
+        $workflows=[];
+        foreach ($profiles as $path=>$groups) {
+            $found=$runs[$path]??[];
+            $run=reset($found);
+            $status=match(true) {
+                !$checked=>'NOT_CHECKED',
+                !$found=>'NO_RUN',
+                count($found)>1=>'REVIEW_MULTIPLE',
+                ($run['status']??null)!=='completed'=>'WAIT',
+                ($run['conclusion']??null)==='success'=>'REVIEW_RESULT',
+                default=>'INVESTIGATE'
+            };
+            $workflows[$path]=['status'=>$status,'run_ids'=>array_keys($found),'groups'=>array_keys($groups)];
+        }
+        return ['scope'=>'PLANNING_ONLY','target'=>$this->sha,'affected'=>$this->counts,
+            'blocked'=>$this->blocked,'unmapped'=>$unknown,'groups'=>count($this->groups),
+            'references'=>array_sum(array_map('count',$profiles)),'unique_workflows'=>count($profiles),
+            'inventory_checked'=>$checked,'workflows'=>$workflows];
+    }
+
     // A new file or a full-file replacement. Git checks all old lines before applying the patch.
     private static function diff(string $path,?string $old,string $new): string {
         self::path($path);

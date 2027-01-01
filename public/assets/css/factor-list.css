@@ -8,3 +8,6 @@ button.av-factor-more:disabled{opacity:.67;cursor:wait}
 #factor-catalog-list>details,#factor-index-rows li{scroll-margin-top:5.5rem;overflow-wrap:anywhere}
 #factor-catalog .grid>*{min-width:0;max-width:100%}
 @media(max-width:600px){#factor-catalog>.grid{display:flex;flex-direction:column;gap:.2rem}.av-factor-sort{display:grid;grid-template-columns:minmax(0,1fr)}.av-factor-sort select.status{width:100%}}
+.av-factor-sort .av-factor-site{display:flex;align-items:center;gap:.55rem;cursor:pointer;min-height:44px;padding:0 .5rem;line-height:1.4}
+.av-factor-site input[type=checkbox]{width:1.1rem;height:1.1rem;min-width:1.1rem;min-height:0;margin:0;accent-color:#604ede;cursor:pointer}
+.av-factor-note{margin:.3rem 0;font-size:.9rem;line-height:1.5;color:#464e73}

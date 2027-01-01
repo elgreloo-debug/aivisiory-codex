@@ -869,6 +869,15 @@ function accountHeader(){
     mast.append(controls);
     const toggle=q('button.v-toggle');
     if(toggle)mast.prepend(toggle);
+    // Preserve links from older standalone headers once cabinet controls are available.
+    const previous=q('body>header');
+    if(previous && !previous.contains(mast) && (bar || previous.matches('.top:has(.brand)')) &&
+       !q('input,button,select,form,details',previous) && q('a',previous)){
+      const trail=node('div','av-backlinks');
+      trail.append(...previous.childNodes);
+      previous.remove();
+      (bar||mast).after(trail);
+    }
   }
   const summary=q('summary',menu);
   const items=all('.av-pop nav a',menu);

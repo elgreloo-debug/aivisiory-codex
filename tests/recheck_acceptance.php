@@ -62,6 +62,7 @@ try {
     $b=new AcceptanceBatch('HEAD');
     $plan=$b->plan();
     expectBatch(count($plan['jobs'])===1 && $plan['affected']===['factor'=>2,'service'=>0,'gates'=>2],'grouping');
+    expectBatch(count($b->workflowPlan()['unmapped'])===2,'no CI inferred from an unstructured receipt');
     $run=['id'=>9,'path'=>$workflow,'head_sha'=>$b->sha,'status'=>'completed','conclusion'=>'success',
           'repository'=>['full_name'=>'elgreloo-debug/aivisiory-codex']];
     $mock=fn($id)=>$run;
@@ -88,14 +89,31 @@ try {
     checkIndexBatch(true);
     expectBatch(!str_contains(gitBatch('diff','--cached','--name-only'),'A03'),'untouched record');
     commitBatch();
-    expectBatch(!(new AcceptanceBatch('HEAD'))->plan()['jobs'],'valid receipt');
+    $clean=new AcceptanceBatch('HEAD');
+    expectBatch(!$clean->plan()['jobs'],'valid receipt');
+    $noLookup=fn()=>throw new RuntimeException('Unexpected lookup');
+    expectBatch(!$clean->workflowPlan($noLookup)['workflows'],'unchanged dependencies require no runs');
     file_put_contents('added','v3');
     commitBatch();
-    expectBatch((new AcceptanceBatch('HEAD'))->plan()['affected']['factor']===1,'new dependency');
+    $changed=new AcceptanceBatch('HEAD');
+    expectBatch($changed->plan()['affected']['factor']===1,'new dependency');
+    $current=['head_sha'=>$changed->sha,'id'=>10]+$run;
+    $snapshot=static fn(array $runs)=>['total_count'=>count($runs),'workflow_runs'=>$runs];
+    $state=static fn(array $runs)=>$changed->workflowPlan(fn()=>$snapshot($runs))['workflows'][$workflow]['status'];
+    expectBatch($changed->workflowPlan()['workflows'][$workflow]['status']==='NOT_CHECKED','offline status');
+    expectBatch($state([])==='NO_RUN','no prior run');
+    expectBatch($state([$current])==='REVIEW_RESULT','result requires review');
+    expectBatch($state([['status'=>'queued']+$current])==='WAIT','already queued');
+    expectBatch($state([['conclusion'=>'failure']+$current])==='INVESTIGATE','failed run');
+    expectBatch($state([$current,['id'=>11]+$current])==='REVIEW_MULTIPLE','duplicate executions');
+    rejectBatch(fn()=>$state([$run]),'Unrelated run');
+    rejectBatch(fn()=>$state([['repository'=>[]]+$current]),'Unrelated run');
+    rejectBatch(fn()=>$changed->workflowPlan(fn()=>['total_count'=>1]+$snapshot([])),'Incomplete run');
     file_put_contents($prior,'altered');
     commitBatch();
     $tampered=new AcceptanceBatch('HEAD');
     expectBatch(count($tampered->plan()['blocked'][$prior])===3,'prior proof retained');
+    expectBatch(!$tampered->workflowPlan($noLookup)['inventory_checked'],'blocked plan stays offline');
     rejectBatch(fn()=>$tampered->patch($tampered->plan(),$mock),'stale');
     echo "PASS isolated recheck, staged index, CI rejection, patch, scope, provenance and tamper detection\n";
 } finally {

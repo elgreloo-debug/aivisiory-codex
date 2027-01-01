@@ -23,6 +23,10 @@ final class ExportReport
                     $query=http_build_query(['project_id'=>$project,'lang'=>$lang,'service_report_id'=>$result['report_id']]);
                     header('Location: /aivisiory/analysis-workspace?'.$query.'#detail_rows',true,303);
                     return;
+                }catch(EmptyGaExport $e){
+                    http_response_code(422);
+                    self::render([$e->source=>false],$host,$lang,false,$project,emptyGa:[$e->source=>$e->period]);
+                    return;
                 }catch(\InvalidArgumentException|\DomainException $e){
                     $status=$field;
                 }catch(\RuntimeException $e){
@@ -35,6 +39,7 @@ final class ExportReport
             return;
         }
         $reports=[];
+        $emptyGa=[];
         $missingDates=false;
         if (isset($_POST['link_import'])) {
             require_once __DIR__.'/LinkingPages.php';
@@ -63,6 +68,7 @@ final class ExportReport
                     StandardExport::ga4(file_get_contents($file['tmp_name']),$host));
             } catch (\InvalidArgumentException $error) {
                 $reports[$source]=false;
+                if ($error instanceof EmptyGaExport) $emptyGa[$source]=$error->period;
                 if ($source==='gsc' && $error->getMessage()===StandardExport::MISSING_DATES) $missingDates=true;
             }
         }
@@ -114,11 +120,12 @@ final class ExportReport
         if ($status==='limited') http_response_code(429);
         elseif ($status || !array_filter($reports)) http_response_code(422);
         self::render($reports,$host,$lang,false,$project,$saved,$status,$missingDates,
-            ($_POST['full_link_preview']??'')==='1',($_POST['full_gsc_preview']??'')==='1');
+            ($_POST['full_link_preview']??'')==='1',($_POST['full_gsc_preview']??'')==='1',$emptyGa);
     }
 
     public static function render(array $reports,string $host,string $lang,bool $offline=false,
-        int $project=0,array $saved=[],?string $status=null,bool $missingDates=false,bool $fullLinks=false,bool $fullSearch=false): void
+        int $project=0,array $saved=[],?string $status=null,bool $missingDates=false,bool $fullLinks=false,bool $fullSearch=false,
+        array $emptyGa=[]): void
     {
         $t=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk'=>$uk,default=>$en};
         $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
@@ -240,6 +247,19 @@ $href=\AIVisiory\ServiceWorkbench\Text::link($project,$lang,$item['id']).'#servi
 <?php endif; endif ?>
 <?php if (!$reports && !$status): ?><p role="alert"><?=$t('Выберите файл до 2 МБ.','Виберіть файл до 2 МБ.','Choose a file up to 2 MB.')?></p><?php endif ?>
 <?php foreach ($reports as $source=>$result) if (!$result): ?>
+<?php if (isset($emptyGa[$source])): ?>
+<p role="alert" data-empty-ga="<?=$e($source)?>"><strong>GA4 · <?=$source==='landing'
+    ?$t('Целевые страницы','Цільові сторінки','Landing pages')
+    :$t('Заголовки страниц','Заголовки сторінок','Page titles')?></strong> · <?=$period($emptyGa[$source])?><br>
+<?=$t('В CSV есть заголовки, но нет строк данных. Проверьте даты и снимите фильтры в GA4.',
+    'У CSV є заголовки, але немає рядків даних. Перевірте дати й зніміть фільтри в GA4.',
+    'The CSV has headers but no data rows. Check the dates and clear the filters in GA4.')?><br>
+<?php if ($source==='landing'): ?><?=$t('Найдите путь без домена и проверьте, есть ли в конце знак «/».',
+    'Знайдіть шлях без домену й перевірте, чи є в кінці знак «/».',
+    'Find the path without the domain and check whether it ends in a slash (/).')?><br><?php endif ?>
+<?=$t('Повторите экспорт. Пустой файл не сохранён.','Повторіть експорт. Порожній файл не збережено.',
+    'Export again. The empty file was not saved.')?></p>
+<?php continue; endif ?>
 <?php if ($source==='links'): ?>
 <p id="ge-error" role="alert"><?=$t('Выберите один или два разных CSV из раздела «Ссылки» Search Console. Сохраните исходные имена файлов с доменом проекта. Размер каждого файла до 2 МБ.',
 'Виберіть один або два різні CSV з розділу «Посилання» Search Console. Збережіть початкові назви файлів із доменом проєкту. Розмір кожного файлу до 2 МБ.',
