@@ -6,6 +6,8 @@ $dir=realpath($argv[1]);
 $files=glob($dir.'/*.pdf');
 $expected=($argv[2]??"")==="--extra"?36:125;
 pdfCheck(count($files)===$expected && count(scandir($dir))===$expected+2,'expected isolated catalog directory');
+require_once __DIR__.'/support/PdfPacket.php';
+pdfCheckPacket($expected===36?'extra':'catalog',$files);
 $rows=[];
 foreach($files as $file){
     $name=basename($file);
