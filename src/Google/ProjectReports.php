@@ -9,8 +9,16 @@ final class ProjectReports
 {
     public static function client(): string
     {
-        $id = (string)getenv('AIVISIORY_GOOGLE_REPORTS_CLIENT_ID');
-        return preg_match('/^\d+-[a-z0-9-]+\.apps\.googleusercontent\.com$/D', $id) ? $id : '';
+        $id=getenv('AIVISIORY_GOOGLE_REPORTS_CLIENT_ID');
+        if ($id===false && getenv('AIVISIORY_ENV')!=='test') {
+            // A public OAuth web identifier only. The optional local file lives outside public/ and Git.
+            $dir=__DIR__.'/../../.local';
+            $file=$dir.'/google-reports-client-id';
+            if (!is_link($dir) && !is_link($file) && is_file($file) && is_readable($file)) {
+                $id=rtrim((string)file_get_contents($file,false,null,0,257),"\r\n");
+            }
+        }
+        return is_string($id) && strlen($id)<=255 && preg_match('/^\d+-[a-z0-9-]+\.apps\.googleusercontent\.com$/D', $id) ? $id : '';
     }
 
     public static function createButton(string $lang): string

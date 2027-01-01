@@ -22,7 +22,7 @@ final class PageKeywords
         return trim(preg_replace('/[\p{Z}\s]+/u',' ',$text));
     }
 
-    private static function key(string $text):string
+    public static function key(string $text):string
     {
         return mb_convert_case(strtr($text,['’'=>"'",'ʼ'=>"'",'‘'=>"'",'‐'=>'-','‑'=>'-']),MB_CASE_FOLD,'UTF-8');
     }

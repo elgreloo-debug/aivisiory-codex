@@ -91,12 +91,187 @@
     return pages.get(id);
   }
   const canonical=s=>s.normalize('NFC').trim().replace(/\s+/gu,' ').replace(/[’ʼ‘]/gu,"'").replace(/[‐‑]/gu,'-').toLowerCase();
+  // File previews stay separate from typed text until the client explicitly appends them.
+  const file=by('pk-file'),fileStatus=by('pk-file-status'),preview=by('pk-preview');
+  const column=by('pk-column'),header=by('pk-header'),find=by('pk-find');
+  const candidates=by('pk-candidates'),append=by('pk-append'),toggle=by('pk-toggle');
+  const back=by('pk-back'),next=by('pk-next'),position=by('pk-position');
+  const pageSize=24;
+  let upload=null,selection=null;
+  function fileMessage(text='',state='idle'){
+    fileStatus.textContent=text;
+    fileStatus.dataset.state=state;
+  }
+  function closePreview(clearFile=true){
+    if(upload)upload.abort();
+    upload=null;
+    selection=null;
+    preview.hidden=true;
+    candidates.replaceChildren();
+    column.replaceChildren();
+    fileMessage();
+    file.removeAttribute('aria-busy');
+    if(clearFile)file.value='';
+  }
+  function choices(){
+    if(!selection||selection.owner!==active||!current(active))return;
+    const s=selection,room=s.room-s.chosen.size;
+    const rows=s.filtered.slice(s.start,s.start+pageSize);
+    const disabled=!!active.busy||!!active.conflict||!!upload;
+    for(const item of candidates.querySelectorAll('input'))item.disabled=disabled||(!item.checked&&room<=0);
+    append.disabled=disabled||!s.chosen.size;
+    toggle.disabled=disabled||!s.room||!s.items.length||(!s.chosen.size&&!s.filtered.length);
+    toggle.textContent=s.chosen.size?t('Снять выбор','Зняти вибір','Clear selection'):t('Выбрать первые','Вибрати перші','Select first')+' '+Math.min(s.room,s.filtered.length);
+    by('pk-summary').textContent=[
+      t('Выбрано','Вибрано','Selected')+' '+s.chosen.size+' / '+s.room,
+      t('Новых','Нових','New')+' '+s.items.length,
+      t('Повторов','Повторів','Duplicates')+' '+s.repeats,
+      t('Пропущено','Пропущено','Skipped')+' '+s.data.invalid
+    ].join(' · ');
+    back.disabled=s.start===0;
+    next.disabled=s.start+pageSize>=s.filtered.length;
+    position.textContent=rows.length?(s.start+1)+'–'+(s.start+rows.length)+' / '+s.filtered.length:'0';
+    position.parentElement.hidden=s.filtered.length<=pageSize;
+  }
+  function drawChoices(){
+    if(!selection)return;
+    const s=selection;
+    candidates.replaceChildren();
+    for(const term of s.filtered.slice(s.start,s.start+pageSize)){
+      const label=add(candidates,'label','');
+      const box=document.createElement('input');
+      box.type='checkbox';
+      box.checked=s.chosen.has(term);
+      label.append(box,document.createTextNode(term));
+      box.addEventListener('change',()=>{
+        if(box.checked&&s.chosen.size<s.room)s.chosen.add(term);
+        else s.chosen.delete(term);
+        box.checked=s.chosen.has(term);
+        choices();
+      });
+    }
+    if(!s.filtered.length)add(candidates,'p',t('Нет новых фраз. Проверьте столбец и фильтр.','Немає нових фраз. Перевірте стовпець і фільтр.','No new phrases. Check the column and filter.'));
+    choices();
+  }
+  function prepareChoices(data){
+    const existing=new Set(field.value.split('\n').map(canonical).filter(Boolean));
+    const room=Math.max(0,50-existing.size);
+    const items=data.terms.filter(term=>!existing.has(canonical(term)));
+    const previous=selection?.data===data?selection:null;
+    if(!previous)find.value='';
+    const search=canonical(find.value);
+    const filtered=search?items.filter(term=>canonical(term).includes(search)):items;
+    const chosen=previous?items.filter(term=>previous.chosen.has(term)):data.project_queries?[]:items;
+    selection={owner:active,items,filtered,data,room,start:previous&&previous.start<filtered.length?previous.start:0,
+      repeats:data.duplicates+data.terms.length-items.length,chosen:new Set(chosen.slice(0,room))};
+    header.checked=data.header;
+    column.replaceChildren();
+    data.columns.forEach((label,i)=>{
+      const name=String.fromCharCode(65+(i%26));
+      const prefix=(i>=26?'A':'')+name;
+      const option=add(column,'option',prefix+(label?' · '+label:''));
+      option.value=String(i);
+    });
+    column.value=String(data.column);
+    column.closest('.pk-tools').hidden=!!data.project_queries;
+    preview.hidden=false;
+    drawChoices();
+    const note=room===0?t('Лимит в 50 фраз достигнут. Освободите место в списке.','Ліміт у 50 фраз досягнуто. Звільніть місце в списку.','The list already has 50 phrases. Remove some first.'):
+      !previous&&items.length>room?t('Отмечены первые доступные фразы. Выбор можно изменить.','Позначено перші доступні фрази. Вибір можна змінити.','The first available phrases are selected. Adjust the selection below.'):
+      t('Проверьте выбор перед добавлением.','Перевірте вибір перед додаванням.','Review your selection before adding it.');
+    const projectNotice=t('Запросы всего проекта по убыванию показов. Отметьте только подходящие этой странице.',
+      'Запити всього проєкту за спаданням показів. Позначте лише доречні для цієї сторінки.',
+      'Project queries sorted by impressions. Select only those relevant to this page.');
+    fileMessage(file.files[0].name+' · '+(data.project_queries&&room?projectNotice:note));
+  }
+  async function previewFile(reselect=false){
+    const page=active,source=file.files[0];
+    if(!source||!page?.data||page.busy||page.conflict||!current(page))return;
+    const body=new FormData();
+    body.set('csrf',form.elements.namedItem('csrf').value);
+    body.set('preview','1');
+    body.set('keyword_file',source);
+    if(reselect){
+      body.set('column',column.value);
+      body.set('header',header.checked?'1':'0');
+    }
+    closePreview(false);
+    const errors={
+      LIMIT:t('До 2 МБ, 10 000 строк, 32 столбцов и 100 000 ячеек.','До 2 МБ, 10 000 рядків, 32 стовпців і 100 000 клітинок.','Limit 2 MB, 10,000 rows, 32 columns and 100,000 cells.'),
+      FORMAT:t('Выберите TXT, CSV, TSV, XLSX или ZIP Search Console.','Виберіть TXT, CSV, TSV, XLSX або ZIP Search Console.','Choose TXT, CSV, TSV, XLSX or Search Console ZIP.'),
+      ENCODING:t('Сохраните текстовый файл в UTF-8.','Збережіть текстовий файл у UTF-8.','Save the text file as UTF-8.'),
+      INVALID:t('Не удалось разобрать файл. Проверьте формат и строки.','Не вдалося прочитати файл. Перевірте формат і рядки.','Could not read the file. Check the format and rows.')
+    };
+    if(source.size>2000000){
+      file.value='';
+      fileMessage(errors.LIMIT,'error');
+      return;
+    }
+    const task=upload=new AbortController();
+    fileMessage(t('Проверяем файл…','Перевіряємо файл…','Reading file…'),'busy');
+    file.setAttribute('aria-busy','true');
+    const params=new URLSearchParams({project_id:root.dataset.project,url_id:page.id,lang,page_keywords:'1'});
+    try{
+      const response=await fetch('/aivisiory/analysis-workspace?'+params,
+        {method:'POST',body,credentials:'same-origin',cache:'no-store',redirect:'error',signal:task.signal});
+      const data=await response.json();
+      if(task!==upload||!current(page))return;
+      if(!response.ok)throw Error(Object.hasOwn(errors,data.error)?data.error:'REQUEST');
+      if(data.url_id!==Number(page.id)||!Array.isArray(data.terms)||!Array.isArray(data.columns))throw Error('INVALID');
+      upload=null;
+      prepareChoices(data);
+    }catch(error){
+      if(task!==upload||!current(page))return;
+      file.value='';
+      fileMessage(errors[error.message]||failure,'error');
+    }finally{
+      if(task===upload)upload=null;
+      if(!upload)file.removeAttribute('aria-busy');
+    }
+  }
+  file.addEventListener('change',()=>{if(file.files.length)previewFile();else closePreview();});
+  column.addEventListener('change',()=>previewFile(true));
+  header.addEventListener('change',()=>previewFile(true));
+  find.addEventListener('input',()=>{
+    if(!selection)return;
+    selection.filtered=selection.items.filter(term=>canonical(term).includes(canonical(find.value)));
+    selection.start=0;
+    drawChoices();
+  });
+  toggle.addEventListener('click',()=>{
+    if(!selection)return;
+    selection.chosen=selection.chosen.size?new Set():new Set(selection.filtered.slice(0,selection.room));
+    drawChoices();
+  });
+  for(const [button,delta] of [[next,pageSize],[back,-pageSize]])button.addEventListener('click',()=>{
+    if(!selection||button.disabled)return;
+    selection.start+=delta;
+    drawChoices();
+    candidates.scrollTop=0;
+  });
+  by('pk-cancel').addEventListener('click',()=>{closePreview();file.focus();});
+  append.addEventListener('click',()=>{
+    if(!selection||append.disabled||active!==selection.owner||!current(active))return;
+    const terms=selection.items.filter(item=>selection.chosen.has(item));
+    const unique=new Map();
+    for(const line of field.value.split('\n')){
+      const key=canonical(line);
+      if(key&&!unique.has(key))unique.set(key,line);
+    }
+    closePreview();
+    field.value=[...unique.values(),...terms].join('\n');
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+    field.focus();
+    field.setSelectionRange(field.value.length,field.value.length);
+  });
   function controls(){
     const busy=!!active?.busy;
     form.setAttribute('aria-busy',String(busy));
     save.setAttribute('aria-busy',String(active?.busy==='save'));
     field.disabled=busy||!active?.data;
     save.disabled=field.disabled||active.conflict;
+    file.disabled=save.disabled;
+    if(selection)choices();
     reload.disabled=busy||!active;
     const words=new Set(field.value.split('\n').map(canonical).filter(Boolean));
     by('pk-count').textContent=String(words.size);
@@ -145,6 +320,7 @@
     }
     const writing=action==='save';
     if(writing&&(!page.data||page.conflict))return;
+    if(current(page))closePreview();
     page.busy=action;
     controls();
     message(writing?t('Сохраняем…','Зберігаємо…','Saving…'):t('Загружаем…','Завантажуємо…','Loading…'),'busy');
@@ -208,6 +384,7 @@
     }
   }
   function selectPage(){
+    closePreview();
     active=pageForSelection();
     by('pk-url').textContent=url.textContent;
     field.value='';
@@ -220,6 +397,7 @@
   }
   field.addEventListener('input',()=>{
     if(!active?.data||!current(active)||active.busy)return;
+    if(selection)prepareChoices(selection.data);
     const original=active.data.keywords.map(row=>row.term).join('\n');
     active.edit=field.value===original?null:{value:field.value,revision:active.edit?.revision??active.data.revision};
     if(!active.edit)active.conflict=false;

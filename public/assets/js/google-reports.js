@@ -1167,6 +1167,7 @@
  const setupMessage=el('setup-status');
  const pending=new Map();
  function showProject() {
+  el('google-connect').hidden=!cfg.project;
   setup.hidden=!!cfg.project;
   el('saved-pages').hidden=panel.hidden=!cfg.project;
   if(!cfg.project) return;
@@ -1206,18 +1207,33 @@
  };
  function source(name) {
   const ga=name==='ga4', root=el(name);
-  const scope='https://www.googleapis.com/auth/'+(ga?'analytics':'webmasters')+'.readonly';
+  let quick=false, cancelAuth=null;
   let token='', saved=cfg.choices[name]||'', key='', days=0, sequence=0, timer, generation=0;
   const selection=add(root,'p');
   const actions=add(root,'div','','line');
   const connect=button(actions,tr('Connect via Google','Подключить через Google','Підключити через Google'),authorize,'');
-  const switchUser=button(actions,tr('Switch account','Сменить аккаунт','Змінити акаунт'),()=>{clear();authorize();});
+  const switchUser=button(actions,tr('Switch account','Сменить аккаунт','Змінити акаунт'),()=>{if(!quickButton.disabled){clear();authorize();}});
   const forget=button(actions,tr('Disconnect','Отключить','Відключити'),()=>save(''));
   const permissions=add(root,'a',tr('Manage or revoke access in Google','Управление доступом и отзыв разрешений в Google','Керування доступом і відкликання дозволів у Google'));
   permissions.href='https://myaccount.google.com/connections';
   permissions.target='_blank';
   permissions.rel='noopener noreferrer';
+  const finder=add(root,'input');
+  finder.type='search';
+  finder.autocomplete='off';
+  finder.placeholder=ga?tr('Find a property by name or ID','Найти ресурс по имени или номеру','Знайти ресурс за назвою або номером'):tr('Find a site','Найти сайт','Знайти сайт');
+  finder.setAttribute('aria-label',finder.placeholder);
+  finder.id=name+'-search';
   const chooser=add(root,'select');
+  let allOptions=[];
+  const filterOptions=()=>{
+   const term=finder.value.trim().toLowerCase(), selected=chooser.value;
+   const items=allOptions.filter(opt=>!opt.value||opt.value===selected||opt.text.toLowerCase().includes(term));
+   chooser.replaceChildren(...items);
+   chooser.value=selected;
+   if(chooser.options.length)chooser.options[0].text=items.length===1&&term?tr('No matches','Совпадений нет','Збігів немає'):placeholder;
+  };
+  finder.oninput=filterOptions;
   const placeholder=ga?tr('Choose GA4 property','Выбрать ресурс GA4','Вибрати ресурс GA4'):tr('Choose GSC site','Выбрать сайт GSC','Вибрати сайт GSC');
   chooser.setAttribute('aria-label',placeholder);
   const hosts=ga?add(root,'select'):null;
@@ -1302,6 +1318,10 @@
     hosts.value='';hosts.hidden=false;
     hosts.onchange=()=>{if(hosts.value) choose(value,hosts.value);};
     updateSites();
+    if(quick&&cfg.project&&domains.has(cfg.host)){
+     hosts.value=cfg.host;
+     choose(value,cfg.host);
+    }
    } catch(err){if(active===lookup){status.textContent=failure(err);chooser.value='';}}
   };
   const streamNote=add(root,'small');
@@ -1322,6 +1342,8 @@
    connect.hidden=!!token;
    switchUser.hidden=!token;
    chooser.hidden=!token||!chooser.options.length;
+   finder.hidden=chooser.hidden||allOptions.length<=2;
+   finder.disabled=chooser.disabled;
    permissions.hidden=forget.hidden=!token&&!saved;
    periods.hidden=!key;
    for(const [i,b] of [...periods.children].entries()) b.setAttribute('aria-pressed',String(days===periodsAvailable[i]));
@@ -1333,34 +1355,34 @@
    if(ga){hosts.hidden=true;hosts.replaceChildren();}
    delete rowsBySource[name];paint();
    clearTimeout(timer);
+   cancelAuth?.();cancelAuth=null;quick=false;
+   finder.value='';allOptions=[];
    generation++; sequence++; token='';key='';
    output.replaceChildren(); chooser.replaceChildren(); status.textContent='';
    if(ga) hosts.disabled=false;
    switchUser.disabled=forget.disabled=chooser.disabled=connect.disabled=false;
    render();
   }
+  function receive(access,life,combined){
+   quick=combined;
+   token=access;
+   timer=setTimeout(()=>{clear();status.textContent=retry;},life);
+   load(generation);
+  }
   function authorize() {
-   if(!window.google?.accounts?.oauth2) {status.textContent='Google Identity Services · '+retry;return;}
+   if(quickButton.disabled||connect.disabled)return;
    const active=++generation;
    connect.disabled=true;
-   const failed=()=>{
-    if(active!==generation) return;
+   status.textContent=loading;
+   cancelAuth=AivGoogleAccess.request(cfg.client,[name],(_names,access,life)=>{
+    if(active!==generation)return;
+    connect.disabled=false;
+    receive(access,life,false);
+   },reason=>{
+    if(active!==generation)return;
     clear();
-    status.textContent=denied+' '+retry;
-   };
-   try {
-    google.accounts.oauth2.initTokenClient({
-     client_id:cfg.client,scope,include_granted_scopes:false,prompt:'select_account consent',
-     error_callback:failed,
-     callback:r=>{
-      if(active!==generation) return;
-      if(!r.access_token||!google.accounts.oauth2.hasGrantedAllScopes(r,scope)) return failed();
-      token=r.access_token;
-      timer=setTimeout(()=>{clear();status.textContent=retry;},Number(r.expires_in||3600)*1000);
-      load(active);
-     }
-    }).requestAccessToken();
-   } catch {failed();}
+    status.textContent=AivGoogleAccess.message(reason,tr);
+   });
   }
   async function send(path,body) {
    const active=generation;
@@ -1509,10 +1531,23 @@
     const blank=new Option(placeholder,'');blank.disabled=true;
     const previous=items.findIndex(opt=>opt.value===saved);
     if(previous>=0) items.unshift(...items.splice(previous,1));
-    chooser.replaceChildren(blank,...items);chooser.value='';
+    allOptions=[blank,...items];
+    chooser.replaceChildren(...allOptions);chooser.value='';
     render();
     status.textContent=items.length?placeholder:tr('No resources.','Нет доступных ресурсов.','Немає доступних ресурсів.');
     updateSites();
+    if(quick&&cfg.project){
+     const usable=items.filter(opt=>!opt.disabled);
+     const remembered=usable.find(opt=>opt.value===saved);
+     // A resource name alone is never proof of ownership or domain coverage.
+     const exactSite=ga?null:usable.find(opt=>opt.value==='sc-domain:'+cfg.host)||
+      usable.find(opt=>opt.value===homepage());
+     const candidate=remembered||exactSite||(ga&&usable.length===1?usable[0]:null);
+     if(candidate){
+      chooser.value=candidate.value;
+      chooser.onchange();
+     }
+    }
    } catch(e) {if(active===generation){clear();status.textContent=failure(e);}}
   }
   function updateSites() {
@@ -1522,7 +1557,7 @@
     return;
    }
    if(!cfg.project) return;
-   if(!ga) for(const opt of chooser.options) opt.disabled=!opt.value||!covers(opt.value);
+   if(!ga) for(const opt of allOptions) opt.disabled=!opt.value||!covers(opt.value);
    if(!key && chooser.options.length>1) status.textContent=[...chooser.options].some(opt=>!opt.disabled)?placeholder:mismatch;
   }
   async function save(value) {
@@ -1530,7 +1565,7 @@
    const active=generation;
    sequence++; output.replaceChildren();
    if(ga) hosts.disabled=true;
-   switchUser.disabled=forget.disabled=chooser.disabled=connect.disabled=true;
+   finder.disabled=switchUser.disabled=forget.disabled=chooser.disabled=connect.disabled=true;
    periods.hidden=true;
    try {
     await request(endpoint,{method:'POST',body:new URLSearchParams({csrf:cfg.csrf,source:name,key:value})});
@@ -1710,7 +1745,19 @@
      'Ресурс змінено в іншій вкладці. Підключіться знову.');
    };
   }
-  sources.push({refresh,clear,guard,bind(){
+  const link=el('google-options').querySelector('a[href="#'+name+'"]');
+  const label=link.textContent;
+  const updateLink=()=>{
+   const done=!!output.querySelector('dl');
+   link.textContent=label+(done?' · '+tr('Report ready','Отчёт готов','Звіт готовий'):
+    token&&!key&&!chooser.hidden?' · '+placeholder:'');
+   link.toggleAttribute('data-ready',done);
+  };
+  const observer=new MutationObserver(updateLink);
+  observer.observe(output,{childList:true,subtree:true});
+  observer.observe(chooser,{attributes:true,childList:true});
+  observer.observe(status,{childList:true});
+  sources.push({name,refresh,clear,guard,receive,busy:()=>connect.disabled,bind(){
    saved=cfg.choices[name]||'';
    if(!pending.has(name)) chooser.value='';
    render();updateSites();
@@ -2061,8 +2108,43 @@
    }
   };
  }
+ const quickButton=el('connect-google'), quickStatus=el('google-status');
+ let cancelQuick=null;
+ const resetQuick=()=>{
+  cancelQuick?.();cancelQuick=null;
+  quickButton.disabled=false;
+  quickButton.removeAttribute('aria-busy');
+  quickStatus.removeAttribute('data-error');
+  quickStatus.textContent='';
+ };
+ quickButton.onclick=()=>{
+  const pair=sources.filter(s=>s.name==='gsc'||s.name==='ga4');
+  if(!cfg.project||quickButton.disabled)return;
+  if(pair.some(s=>s.busy())){
+   quickStatus.textContent=tr('Finish the current request first.','Сначала завершите текущее подключение.','Спочатку завершіть поточне підключення.');return;
+  }
+  quickButton.disabled=true;
+  quickButton.setAttribute('aria-busy','true');
+  quickStatus.removeAttribute('data-error');
+  quickStatus.textContent=tr('Continue in the Google window.','Подтвердите доступ в окне Google.','Підтвердьте доступ у вікні Google.');
+  cancelQuick=AivGoogleAccess.request(cfg.client,['ga4','gsc'],(granted,access,life)=>{
+   resetQuick();
+   for(const item of pair){
+    item.clear();
+    if(granted.includes(item.name))item.receive(access,life,true);
+   }
+   quickStatus.textContent=granted.length===2?
+    tr('Google sign-in complete. Check the selected resources below.', 'Вход выполнен. Проверьте выбранные ресурсы ниже.', 'Вхід виконано. Перевірте вибрані ресурси нижче.'):
+    tr('Access granted for one service. Connect the other separately.', 'Доступ выдан к одному сервису. Второй можно подключить отдельно.', 'Доступ надано до одного сервісу. Другий можна підключити окремо.');
+  },reason=>{
+   resetQuick();
+   quickStatus.setAttribute('data-error','');
+   quickStatus.textContent=AivGoogleAccess.message(reason,tr);
+  });
+ };
  showEvidence();showProject();source('gsc');source('ga4');merchant();
  const endSession=()=>{
+  resetQuick();
   sources.forEach(s=>s.clear());
   evidenceGeneration++;
   el('traffic-evidence').replaceChildren();

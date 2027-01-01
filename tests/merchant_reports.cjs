@@ -73,13 +73,26 @@ module.exports=async function merchantTest(p,first,second,project) {
  const data=JSON.parse(raw);
  assert.equal(data.feed_sku,'A');
  assert.equal(data.exports.M11.manifest.project,String(project));
+ assert.equal(data.exports.M11.manifest.page_url,product.url);
+ assert.equal(data.exports.M11.manifest.source,'accounts:7');
  execFileSync('php',['-r',String.raw`
  require "src/ServiceWorkbench/Input.php";
  require "src/Seo/StoreReferences.php";
  $row=json_decode(stream_get_contents(STDIN),true,32,JSON_THROW_ON_ERROR);
- $r=AIVisiory\Seo\StoreReferences::exports($row['exports'],$row,(int)$argv[1]);
- if ($r['M11']!==['reference_rows'=>1,'provider_verified'=>false])exit(1);
- `,String(project)],{input:raw});
+ $project=(int)$argv[1];
+ $url=$argv[2];
+ $r=AIVisiory\Seo\StoreReferences::exports($row['exports'],$row,$project,$url);
+ if ($r['M11']!==['reference_rows'=>1,'provider_verified'=>false,
+     'reference_at'=>$row['exports']['M11']['manifest']['captured_at'],'page_bound'=>1])exit(1);
+ foreach ([[$project,null],[$project,'https://one.test/item?x=22'],[$project+1,$url]] as [$scope,$page]) {
+     try { AIVisiory\Seo\StoreReferences::exports($row['exports'],$row,$scope,$page); }
+     catch (InvalidArgumentException $e) {
+         if ($e->getMessage()==='INVALID_SERVICE_INPUT') continue;
+         throw $e;
+     }
+     exit(1);
+ }
+ `,String(project),product.url],{input:raw});
  denied=true;
  await card.locator('button').filter({hasText:/Refresh products|Обновить товары/}).click();
  await select.waitFor({state:'hidden'});

@@ -32,6 +32,11 @@ final class PageKeywordStore
         }
     }
 
+    public static function requirePage(\PDO $db,int $tenant,int $user,int $project,int $urlId):void
+    {
+        self::scoped($db,$tenant,$user,$project,$urlId,static fn()=>null);
+    }
+
     public static function save(\PDO $db,int $tenant,int $user,int $project,int $urlId,int $revision,array $keywords):int
     {
         $keywords=PageKeywords::normalize($keywords);

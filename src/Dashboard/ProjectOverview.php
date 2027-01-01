@@ -233,7 +233,17 @@ final class ProjectOverview
             '<a href="#service-history">'.$t('Мои отчёты','Мої звіти','My reports').' · '.$data['reports'].'</a>'.
             '<a href="'.$work.'#standard-google-export">'.$t('Загрузить отчёты Google','Завантажити звіти Google','Upload Google reports').' →</a>'.
             '<a href="'.$work.'#gsc-external-links">'.$t('Внешние ссылки','Зовнішні посилання','External links').' →</a></div>';
-        foreach(['ga4'=>'Google Analytics 4','gsc'=>'Search Console','merchant'=>'Merchant Center'] as $key=>$label){
+        $services=['ga4'=>'Google Analytics 4','gsc'=>'Search Console','merchant'=>'Merchant Center'];
+        $enabled=isset($scope['sources']);
+        $google=$work.'&amp;google=1#';
+        if($enabled){
+            $cta=array_intersect(array_keys($services),$scope['sources'])
+                ?$t('Настроить Google','Налаштувати Google','Google settings')
+                :$t('Подключить Google','Підключити Google','Connect Google');
+            $out.='<a class="btn btn-subtle w-100 mb-3 gap-2 text-wrap" href="'.$google.'google-connect">'.
+                '<img src="/aivisiory/assets/vendor/simple-icons/google.svg" alt="" width="17" height="17">'.$cta.'</a>';
+        }
+        foreach($services as $key=>$label){
             $import=$data['imports'][$key]??null;
             $summary='';
             if($import){
@@ -248,7 +258,6 @@ final class ProjectOverview
                 $summary='<a class="av-import-summary" data-import="'.$key.'" href="'.$work.'&amp;service_report_id='.(int)$import['id'].'">'.
                     '<strong>'.$values.' →</strong><small>'.$t('Данные из файла','Дані з файлу','Imported data').' · '.$e($period).'</small></a>';
             }
-            $enabled=isset($scope['sources']);
             if(!$enabled&&$key!=='merchant'){
                 $out.='<a class="av-source" href="'.$work.'&amp;focus_service='.$key.'#service-workbench">'.$label.'<span>'.$t('Импорт','Імпорт','Import').' →</span></a>'.$summary;
                 continue;
@@ -257,7 +266,7 @@ final class ProjectOverview
             $state=!$enabled?$t('Недоступно','Недоступно','Unavailable'):
                 ($selected?$t('Выбрано','Вибрано','Selected'):$t('Настроить','Налаштувати','Set up'));
             $tag=$enabled?'a':'div';
-            $out.='<'.$tag.' class="av-source"'.($selected?' data-selected="true"':'').($enabled?' href="'.$work.'&amp;google=1"':'').'>'.$label.'<span>'.$state.'</span></'.$tag.'>'.$summary;
+            $out.='<'.$tag.' class="av-source"'.($selected?' data-selected="true"':'').($enabled?' href="'.$google.$key.'"':'').'>'.$label.'<span>'.$state.'</span></'.$tag.'>'.$summary;
         }
         return $out.'<a class="av-source" href="'.$work.'#pagespeed-connect">PageSpeed Insights<span>'.$t('Открыть','Відкрити','Open').' →</span></a></section></div>';
     }

@@ -24,7 +24,7 @@ foreach(['paypal','google_gsc','google_ga4','groq','anthropic','pagespeed','data
 function preflight72(array $vars,int $expected,string $flag='',bool $restrictPaths=false):array{
     $ini=$restrictPaths?['-d','open_basedir='.dirname(__DIR__)]:[];
     $p=proc_open([PHP_BINARY,...$ini,__DIR__.'/../scripts/api_preflight.php',...($flag===''?[]:[$flag])],
-        [1=>['pipe','w'],2=>['pipe','w']],$pipes,null,$vars+
+        [1=>['pipe','w'],2=>['pipe','w']],$pipes,null,$vars+['AIVISIORY_ENV'=>'test']+
         array_intersect_key(getenv(),array_flip(['PATH','LD_LIBRARY_PATH','PHPRC','PHP_INI_SCAN_DIR'])));
     $out=stream_get_contents($pipes[1]);fclose($pipes[1]);
     $err=stream_get_contents($pipes[2]);fclose($pipes[2]);

@@ -136,6 +136,7 @@ if($project){
 session_write_close();
 header('Content-Type: text/html; charset=utf-8');
 header('Cross-Origin-Opener-Policy: same-origin-allow-popups');
+header('Referrer-Policy: strict-origin-when-cross-origin');
 header("Content-Security-Policy: default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'sha256-RU4sU0AaS8IBGZx8XrGt/pa9A5SLA3dQszGeqT5L3Kw=' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com; connect-src 'self' https://accounts.google.com https://www.googleapis.com https://analyticsadmin.googleapis.com https://analyticsdata.googleapis.com https://merchantapi.googleapis.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
 $e=static fn(string $v):string=>htmlspecialchars($v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
 $t=WorkspaceText::get($lang);
@@ -143,12 +144,25 @@ $t=WorkspaceText::get($lang);
 <!doctype html><html lang="<?=$lang?>"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?=$e($host)?> · Google · AIVisiory</title>
 <link rel="stylesheet" href="/aivisiory/assets/css/analysis-workspace.css">
-<link rel="stylesheet" href="/aivisiory/assets/css/google-reports.css">
+<link rel="stylesheet" href="/aivisiory/assets/css/google-reports.css?v=<?=substr(hash_file('sha256',__DIR__.'/../../public/assets/css/google-reports.css'),0,12)?>">
 <link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script>
 <main>
 <header><a id="workspace" class="brand" href="/aivisiory/analysis-workspace?lang=<?=$lang?><?=$project?'&amp;project_id='.$project:''?>">← AIVisiory · <?=$e($t['title'])?></a>
 <a href="/aivisiory/analysis-workspace?google=1&amp;lang=<?=$lang?>"><?=$e(match($lang){'ru'=>'Сменить проект','uk'=>'Змінити проєкт',default=>'Switch project'})?></a></header>
 <h1 id="heading"><?=$e($host?:match($lang){'ru'=>'Выберите сайт из Google','uk'=>'Виберіть сайт із Google',default=>'Choose a site from Google'})?></h1>
+<section id="google-connect" class="panel" <?=$project?'':'hidden'?> aria-labelledby="google-title">
+<div>
+<h2 id="google-title"><?=$e(match($lang){'ru'=>'Подключить Google','uk'=>'Підключити Google',default=>'Connect Google'})?></h2>
+<p><?=$e(match($lang){
+ 'ru'=>'Войдите один раз для Search Console и Google Analytics 4. Нужен только доступ на чтение. Проверим домен и предложим выбор, если найдём несколько ресурсов.',
+ 'uk'=>'Увійдіть один раз для Search Console і Google Analytics 4. Потрібен лише доступ для читання. Перевіримо домен і запропонуємо вибір, якщо знайдемо кілька ресурсів.',
+ default=>'Sign in once for Search Console and Google Analytics 4. We only request read access. We’ll check the domain and let you choose if multiple properties match.'
+})?></p>
+</div>
+<button id="connect-google" type="button" aria-describedby="google-status"><?=$e(match($lang){'ru'=>'Войти через Google','uk'=>'Увійти через Google',default=>'Sign in with Google'})?></button>
+<div id="google-options"><a href="#gsc">Search Console</a><a href="#ga4">Google Analytics 4</a></div>
+<div id="google-status" role="status" aria-live="polite"></div>
+</section>
 <p id="intro"></p>
 <form class="panel" id="setup" <?=$project?'hidden':''?>>
 <div class="line"><label><?=$e($t['domain'])?>
@@ -177,6 +191,7 @@ $t=WorkspaceText::get($lang);
 <section id="google-pages" class="panel"></section>
 <script type="application/json" id="report-config"><?=json_encode($config,JSON_HEX_TAG|JSON_THROW_ON_ERROR)?></script>
 <script src="/aivisiory/assets/js/traffic-evidence.js?v=<?=substr(hash_file('sha256',__DIR__.'/../../public/assets/js/traffic-evidence.js'),0,12)?>"></script>
+<script src="/aivisiory/assets/js/google-access.js?v=<?=substr(hash_file('sha256',__DIR__.'/../../public/assets/js/google-access.js'),0,12)?>"></script>
 <script src="/aivisiory/assets/js/google-reports.js?v=<?=substr(hash_file('sha256',__DIR__.'/../../public/assets/js/google-reports.js'),0,12)?>"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </main></html>

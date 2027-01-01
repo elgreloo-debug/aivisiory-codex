@@ -57,3 +57,31 @@
  #page-keywords #pk-form .line{display:grid;grid-template-columns:minmax(0,1fr) auto}
  #page-keywords #pk-form .line button{width:auto;padding:9px;font-size:14px}
 }
+
+/* File import previews are never submitted by the save form. */
+#pk-upload{margin-top:16px}
+#page-keywords .pk-browse{display:inline-flex;position:relative;align-items:center;gap:8px;min-height:44px;border:1px dashed #9589e7;background:#f6f5ff;color:#4837a9;border-radius:9px;font-size:14px;font-weight:600;padding:0 13px;cursor:pointer}
+#page-keywords .pk-browse:hover{background:#efedff}
+#page-keywords .pk-browse:focus-within{outline:3px solid #7565ea;outline-offset:3px}
+#page-keywords .pk-browse:has(input:disabled){opacity:.65}
+#page-keywords #pk-file{position:absolute;inset:0;opacity:0;margin:0;padding:0;width:100%;height:100%;cursor:pointer}
+#pk-file-help{display:block;margin-top:6px!important}
+#pk-file-status:empty,#pk-preview [hidden],#pk-preview[hidden]{display:none!important}
+#pk-file-status[data-state=busy]::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:50%;border:2px solid #6551d9;border-top-color:transparent;animation:pk-rotate .8s linear infinite}
+#pk-preview{margin-bottom:15px;background:#f8f9ff;padding:16px;border-radius:12px;border:1px solid #dcdef4}
+#page-keywords #pk-preview :is(button,input,select){margin:0}
+#pk-preview .pk-tools,#pk-preview .pk-pages{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+#pk-preview .pk-pages{justify-content:center;margin:10px 0}
+#page-keywords #pk-preview :is(input[type=search],select){width:min(100%,340px);min-width:0;box-sizing:border-box;min-height:44px;font-size:16px}
+#pk-preview label{font-size:14px;display:flex;gap:8px;align-items:center;max-width:100%;min-width:0;cursor:pointer}
+#pk-preview .pk-tools label{flex-wrap:wrap}
+#page-keywords #pk-preview input[type=checkbox]{width:18px;height:18px;min-width:18px;min-height:18px;flex:none;accent-color:#6350d9}
+#page-keywords #pk-preview button{font-size:14px;min-height:44px;width:auto;white-space:normal}
+#pk-candidates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));max-height:320px;overflow:auto;gap:6px;margin:10px 0 16px}
+#pk-candidates label{padding:8px 12px;border:1px solid #e6e7f4;border-radius:9px;min-height:44px;background:white;box-sizing:border-box;line-height:1.4;color:#20264a;overflow-wrap:anywhere}
+#pk-candidates label:has(:checked){border-color:#cec8fa;background:#f0eeff}
+@media(max-width:600px){
+ #pk-preview{padding:10px}
+ #page-keywords #pk-preview .pk-tools button{flex:auto}
+}
+@media(prefers-reduced-motion:reduce){#pk-file-status[data-state=busy]::before{animation:none}}

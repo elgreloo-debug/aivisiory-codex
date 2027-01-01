@@ -7,7 +7,7 @@ use AIVisiory\Security\Security;
 /** Per-page drafts and coverage. No external requests or ranking promises. */
 final class PageKeywordPanel
 {
-    public static function respond(\PDO $db,int $tenant,int $user,int $project,int $urlId):never
+    public static function respond(\PDO $db,int $tenant,int $user,int $project,int $urlId,string $host):never
     {
         header('Content-Type: application/json; charset=UTF-8');
         try {
@@ -15,6 +15,19 @@ final class PageKeywordPanel
             require_once __DIR__.'/PageKeywords.php';
             if ($_SERVER['REQUEST_METHOD']==='POST') {
                 Security::requireCsrf($_POST['csrf']??null);
+                if (isset($_POST['preview']) || $_FILES) {
+                    PageKeywordStore::requirePage($db,$tenant,$user,$project,$urlId);
+                    require_once __DIR__.'/KeywordImport.php';
+                    try {
+                        $preview=KeywordImport::upload($_POST,$_FILES,$host);
+                        echo json_encode(['url_id'=>$urlId]+$preview,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
+                    } catch (\InvalidArgumentException $e) {
+                        $reason=$e->getMessage();
+                        http_response_code(422);
+                        echo json_encode(['error'=>in_array($reason,['ENCODING','LIMIT','FORMAT'],true)?$reason:'INVALID']);
+                    }
+                    exit;
+                }
                 $revision=filter_var($_POST['revision']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>0]]);
                 $terms=$_POST['terms']??null;
                 if ($revision===false || !is_string($terms) || strlen($terms)>30000 ||
@@ -49,6 +62,15 @@ final class PageKeywordPanel
 <p><?=$t('Выберите подсказки или добавьте свои запросы. Список сохранится только для этой страницы.','Виберіть підказки або додайте свої запити. Список збережеться лише для цієї сторінки.','Choose suggestions or add your own queries. Your list stays with this page.')?></p>
 <p role="status" id="pk-status" aria-live="polite"></p>
 <div id="pk-suggestions"></div>
+<div id="pk-upload">
+<label class="pk-browse">
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+<?=$t('Загрузить из файла','Завантажити з файлу','Import from file')?>
+<input id="pk-file" type="file" accept=".txt,.csv,.tsv,.xlsx,.zip" aria-describedby="pk-file-help" disabled>
+</label>
+<small id="pk-file-help">TXT · CSV · TSV · XLSX · Search Console ZIP · <?=$t('до 2 МБ','до 2 МБ','up to 2 MB')?></small>
+<p id="pk-file-status" role="status" aria-live="polite"></p>
+</div>
 </div>
 <form id="pk-form" method="post">
 <input type="hidden" name="csrf" value="<?=$e($csrf)?>">
@@ -60,6 +82,30 @@ final class PageKeywordPanel
 <button type="button" id="pk-reload" class="secondary"><?=$t('Обновить','Оновити','Reload')?></button>
 </div>
 </form>
+</div>
+<div id="pk-preview" hidden>
+<div class="pk-tools">
+<label><?=$t('Столбец с фразами','Стовпець із фразами','Keyword column')?><select id="pk-column"></select></label>
+<label><input id="pk-header" type="checkbox"> <?=$t('В первой строке заголовки','У першому рядку заголовки','First row contains headers')?></label>
+</div>
+<div class="pk-tools">
+<input id="pk-find" type="search" aria-label="<?=$t('Найти фразу','Знайти фразу','Find a phrase')?>" placeholder="<?=$t('Найти фразу','Знайти фразу','Find a phrase')?>">
+<button type="button" class="secondary" id="pk-toggle"></button>
+</div>
+<p id="pk-summary" role="status"></p>
+<div id="pk-candidates"></div>
+<div class="pk-pages">
+<button type="button" id="pk-back" class="secondary"><?=$t('Назад','Назад','Previous')?></button>
+<span id="pk-position"></span>
+<button type="button" id="pk-next" class="secondary"><?=$t('Далее','Далі','Next')?></button>
+</div>
+<div class="pk-tools">
+<button id="pk-append" type="button"><?=$t('Добавить в список','Додати до списку','Add to list')?></button>
+<button id="pk-cancel" type="button" class="secondary"><?=$t('Отмена','Скасувати','Cancel')?></button>
+</div>
+<small><?=$t('Проверьте список и нажмите «Сохранить и проверить». Файл не сохраняется. В Excel читается первый лист без формул.',
+'Перевірте список і натисніть «Зберегти й перевірити». Файл не зберігається. В Excel читається перший аркуш без формул.',
+'Review the list, then choose “Save and check”. The file is discarded. Excel imports the first worksheet and skips formulas.')?></small>
 </div>
 <div id="pk-insights" hidden></div>
 <div id="pk-review" tabindex="0"></div>

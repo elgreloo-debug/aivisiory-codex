@@ -23,6 +23,13 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  assert.equal((await ctx.request.get(first+'&google=1&url_id='+fixture.foreign)).status(),403);
  assert.equal((await ctx.request.post(first+'&google=1',{form:{source:'gsc',key:''}})).status(),403);
  await p.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+ const resp=await ctx.request.get(first+'&google=1');
+ assert.equal(resp.status(),200);
+ const report=await resp.text();
+ const config=JSON.parse(report.match(/<script type="application\/json" id="report-config">([^<]+)<\/script>/)[1]);
+ if(process.env.AIVISIORY_GOOGLE_REPORTS_CLIENT_ID) assert.equal(config.client===process.env.AIVISIORY_GOOGLE_REPORTS_CLIENT_ID,true);
+ assert.ok(report.includes('id="gsc"')&&report.includes('id="ga4"'));
+ console.log('PASS current OAuth ID on authenticated Google Reports route with GA4 and GSC');
  await p.route('https://accounts.google.com/gsi/client',r=>r.fulfill({contentType:'application/javascript',body:
  "window.google={accounts:{oauth2:{initTokenClient(o){return {requestAccessToken(){window.last=o; o.callback({access_token:'mock',expires_in:3600})}}},hasGrantedAllScopes(){return !window.refuse}}}}"}));
  let mode='ok', repeated=0;
@@ -167,14 +174,21 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }
  await p.goto(base+'/aivisiory/analysis-workspace?lang=ru');
+ const addProject=p.locator('.project-tools .av-switch').getByRole('link',{name:'Добавить проект',exact:true});
+ await addProject.waitFor();
+ assert.equal(await addProject.getAttribute('href'),'#av-create');
  const selector=p.locator('#project-selector');
  assert.equal(await selector.inputValue(),'');
  assert.equal(await selector.locator('option:checked:disabled').count(),1);
  assert.equal(await selector.locator('option:enabled').count(),2);
  assert.equal(await selector.evaluate(e=>e.checkValidity()),false);
- await p.locator('details summary').first().click();
- await p.fill('input[name=hostname]','three.test');
- await p.click('[name=connect_google]');
+ await addProject.click();
+ const createProject=p.locator('#av-create[open] form[action="/aivisiory/project-create"]');
+ await createProject.locator('input[name=hostname]').fill('three.test');
+ await createProject.locator('button[name=connect_google]').click();
+ await p.waitForURL(url=>url.pathname==='/aivisiory/analysis-workspace'&&url.searchParams.get('google')==='1'
+  &&Number(url.searchParams.get('project_id'))>0);
+ assert(![fixture.first,fixture.second].map(String).includes(new URL(p.url()).searchParams.get('project_id')));
  await p.locator('#target').waitFor();
  assert.equal(await p.locator('h1').innerText(),'three.test');
  await p.locator('.sources button:visible').nth(1).waitFor().catch(err=>{
@@ -182,7 +196,8 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  });
  assert.equal(await p.locator('.sources button:visible').count(),2);
  await p.goto(first);
- await p.locator('.select-url').nth(1).click();
+ await p.locator('#workspace-page-picker').selectOption({label:'https://one.test/item?x=21'});
+ assert.equal(await p.locator('#selected-url').textContent(),'https://one.test/item?x=21');
  assert.match(await p.locator('#google-page').getAttribute('href'),/url_id=\d+#traffic$/);
  await p.locator('#google-page').click();
  await p.locator('#target option').nth(20).waitFor({state:'attached'});
@@ -677,10 +692,29 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  await p.goto(base+'/aivisiory/analysis-workspace?lang=ru&google=1');
  await p.fill('#domain','four.test');await p.click('#open-project');
  await p.locator('#heading').getByText('four.test').waitFor();
- await p.locator('#count').getByText(/Сохранённых URL пока нет/).waitFor();
+ // Project creation saves the homepage, but the report starts at project scope.
+ const savedCount=n=>p.locator('#count').filter({hasText:new RegExp('^1 / 1 · Сохранено URL '+n+'$')}).waitFor();
+ await savedCount(1);
+ const fourthProject=new URL(p.url()).searchParams.get('project_id');
+ assert(Number(fourthProject)>0&&![fixture.first,fixture.second].map(String).includes(fourthProject));
+ assert.equal(await p.inputValue('#target'),'0');
+ assert.deepEqual(await p.locator('#target option').allTextContents(),['Проект · four.test','https://four.test/']);
+ const homeId=await p.locator('#target option').nth(1).getAttribute('value');
+ assert.match(homeId,/^[1-9]\d*$/);
+ const findSaved=p.locator('#find input[name=q]');
+ await findSaved.fill('/not-saved');
+ await p.click('#find button');
+ await p.locator('#count').filter({hasText:/^Совпадений нет$/}).waitFor();
+ assert.deepEqual(await p.locator('#target option').allTextContents(),['Проект · four.test']);
+ await findSaved.fill('');
+ await p.click('#find button');
+ await savedCount(1);
  assert.equal(await p.inputValue('#direct-url'),'https://four.test/');
  await p.click('#direct button');
  assert.equal(await p.locator('#scope').innerText(),'https://four.test/');
+ assert.equal(await p.inputValue('#target'),homeId);
+ assert.equal(new URL(p.url()).searchParams.get('url_id'),homeId);
+ assert(await p.getByText(/URL не сохранён/).isHidden());
  await connect('ga4');await p.locator('#ga4 select').first().selectOption('properties/2');
  await p.locator('#ga4-domain').waitFor();
  assert.equal(await p.locator('#ga4-domain option:enabled').count(),0);
@@ -689,13 +723,139 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  await p.fill('#direct-url','https://four.test/check?x=1');
  await p.click('#direct button');
  await p.getByText(/URL не сохранён/).waitFor();
+ assert.equal(await p.inputValue('#target'),'live');
+ assert(!new URL(p.url()).searchParams.has('url_id'));
  await p.getByRole('button',{name:'Сохранить страницу'}).click();
  await p.waitForURL(u=>Number(u.searchParams.get('url_id'))>0);
+ await savedCount(2);
+ const savedId=new URL(p.url()).searchParams.get('url_id');
+ assert.notEqual(savedId,homeId);
+ assert.equal(new URL(p.url()).searchParams.get('project_id'),fourthProject);
  assert(!p.url().includes('check'));
  await p.reload();
+ await savedCount(2);
  assert.equal(await p.inputValue('#direct-url'),'https://four.test/check?x=1');
+ assert.equal(await p.inputValue('#target'),savedId);
+ assert.equal(await p.locator('#target option[value="'+homeId+'"]').textContent(),'https://four.test/');
+ assert.deepEqual(errors,[]);
+ console.log('PASS new project homepage, empty filtered list, exact URL save and reload');
  console.log('PASS Pacific month boundaries, leap year, filtered JSON, access recheck on both exports');
  console.log('PASS 3 pagination cycles, two valid second pages, filtered GSC sites, keyboard tables');
  console.log('PASS 2 projects, scoped pages, OAuth consent, reports, paging, errors, isolation and disconnect',calls.length,'details',detailCalls.length,'pages',pageCalls.length);
+ async function quickGoogleTests(){
+  // Keep this page's Google routes, but start a fresh document with no active tokens.
+  mode='ok';
+  const url=second+'&google=1#google-connect';
+  const auth='https://www.googleapis.com/auth/';
+  const analytics=auth+'analytics.readonly',searchConsole=auth+'webmasters.readonly';
+  const combined=[analytics,searchConsole];
+  const button=p.locator('#connect-google'),message=p.locator('#google-connect [role=status]');
+  const ga=p.locator('#ga4 select').first(),gsc=p.locator('#gsc select').first();
+  const access='quick-google-test-token';
+  const backend=[],googleCalls=[];
+  const record=req=>{
+   const u=new URL(req.url());
+   if(u.origin===base)backend.push(req);
+   if(u.hostname.endsWith('.googleapis.com')&&req.method()!=='OPTIONS')googleCalls.push(u.hostname);
+  };
+  async function start(grant){
+   await p.reload();
+   await button.waitFor();
+   await p.locator('#target option[value="0"]').waitFor({state:'attached'});
+   assert.equal(await p.locator('#ga4 dl,#gsc dl').count(),0);
+   googleCalls.length=0;
+   await p.evaluate(({grant,access})=>{
+    window.quickPrompts=[];
+    if(grant==='missing'){delete window.google;return;}
+    google.accounts.oauth2={
+     initTokenClient(options){
+      return {requestAccessToken(){
+       const scopes=options.scope.trim().split(/\s+/).sort();
+       window.last=options;
+       window.quickPrompts.push({scopes,incremental:options.include_granted_scopes});
+       if(grant==='cancel')return options.error_callback({type:'popup_closed'});
+       const scope=scopes.length>1&&grant?grant:options.scope;
+       options.callback({access_token:access,token_type:'Bearer',expires_in:3600,scope});
+      }};
+     },
+     hasGrantedAllScopes(response,...requested){
+      const allowed=response.scope.split(/\s+/);
+      return requested.every(s=>allowed.includes(s));
+     }
+    };
+   },{grant,access});
+   await button.click();
+  }
+  const prompts=async(...expected)=>{
+   assert.deepEqual(await p.evaluate(()=>window.quickPrompts),
+    expected.map(scopes=>({scopes,incremental:false})));
+  };
+  await p.goto(url);
+  assert.equal(await p.locator('#heading').innerText(),'two.test');
+  // Earlier tests left both resource choices saved. Exercise first-time discovery too.
+  const csrf=await p.evaluate(()=>JSON.parse(document.querySelector('#report-config').textContent).csrf);
+  for(const source of ['ga4','gsc']){
+   const cleared=await ctx.request.post(second+'&google=1',{form:{csrf,source,key:''}});
+   assert.equal(cleared.status(),204);
+  }
+  p.on('request',record);
+  try{
+   await start('');
+   await p.locator('#gsc dl').waitFor();
+   assert.equal(await gsc.inputValue(),'sc-domain:two.test');
+   await ga.locator('option[value="properties/2"]').waitFor({state:'attached'});
+   assert.equal(await ga.inputValue(),'');
+   await p.fill('#ga4-search','properties/2');
+   assert.equal(await ga.locator('option:enabled').count(),1);
+   assert.equal(await ga.inputValue(),'');
+   assert.equal(await p.locator('#ga4 dl').count(),0);
+   await ga.selectOption('properties/2');
+   await p.locator('#ga4 dl').waitFor();
+   assert.equal(await p.inputValue('#ga4-domain'),'two.test');
+   assert.match(calls.findLast(c=>c.ga).path,/properties\/2:runReport/);
+   assert.match(calls.findLast(c=>!c.ga).path,/sc-domain:two\.test\//);
+   await prompts(combined);
+   assert.deepEqual(new Set(googleCalls),new Set(['analyticsadmin.googleapis.com',
+    'analyticsdata.googleapis.com','www.googleapis.com']));
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+
+   // Even with saved resources, a partial grant must never fetch the other service.
+   await start(searchConsole);
+   await p.locator('#gsc dl').waitFor();
+   await prompts(combined);
+   assert.deepEqual(new Set(googleCalls),new Set(['www.googleapis.com']));
+   assert.equal(await p.locator('#ga4 dl').count(),0);
+   await pick('ga4','properties/2');
+   await prompts(combined,[analytics]);
+   assert.equal(await p.locator('#gsc dl').count(),1);
+
+   await start(analytics);
+   await p.locator('#ga4 dl').waitFor();
+   await prompts(combined);
+   assert.deepEqual(new Set(googleCalls),new Set(['analyticsadmin.googleapis.com','analyticsdata.googleapis.com']));
+   assert.equal(await p.locator('#gsc dl').count(),0);
+   await pick('gsc','sc-domain:two.test');
+   await prompts(combined,[searchConsole]);
+   assert.equal(await p.locator('#ga4 dl').count(),1);
+
+   for(const failure of ['cancel','missing']){
+    await start(failure);
+    await message.filter({hasText:failure==='cancel'?/отмен|закры|не предоставил|повторите/i:/модуль Google/i}).waitFor();
+    await prompts(...(failure==='cancel'?[combined]:[]));
+    assert(await button.isEnabled());
+    assert.equal(await p.locator('#ga4 dl,#gsc dl').count(),0);
+    assert.deepEqual(googleCalls,[]);
+   }
+   assert(backend.some(req=>req.method()==='POST'));
+   for(const req of backend){
+    const headers=await req.allHeaders();
+    assert(!headers.authorization&&!JSON.stringify([req.url(),headers,req.postData()]).includes(access),
+     'A Google access token reached the application server');
+   }
+   assert.deepEqual(errors,[]);
+   console.log('PASS one Google consent, scoped discovery, partial grants, fallback and cancellation');
+  }finally{p.off('request',record);}
+ }
+ await quickGoogleTests();
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

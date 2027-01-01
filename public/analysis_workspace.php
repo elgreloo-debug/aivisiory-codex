@@ -29,7 +29,7 @@ $psiPost=($_SERVER['REQUEST_METHOD']??'')==='POST'&&($_GET['psi']??null)==='1'
 $historyPost=($_SERVER['REQUEST_METHOD']??'')==='POST'&&(in_array($_GET['research']??null,['50','73'],true)||isset($_GET['study']))&&isset($_GET['project_id'])&&!isset($_SERVER['HTTP_X_WORKSPACE_RETURN']);
 $exportPost=($_SERVER['REQUEST_METHOD']??'')==='POST'&&($_GET['export_preview']??null)==='1'
  &&isset($_GET['project_id'])&&!array_diff(array_keys($_GET),['export_preview','project_id','lang'])&&!isset($_SERVER['HTTP_X_WORKSPACE_RETURN']);
-if($exportPost){
+if($exportPost||($keywordsRequest&&$_FILES)){
  require_once __DIR__.'/../src/Http/TemporaryStorageGate.php';
  \AIVisiory\Http\TemporaryStorageGate::check($_GET['lang']??'en');
 }
@@ -59,7 +59,7 @@ try {
  if($project&&!$active)throw new RuntimeException('FORBIDDEN');
  if($keywordsRequest){
   require_once __DIR__.'/../src/Seo/PageKeywordPanel.php';
-  \AIVisiory\Seo\PageKeywordPanel::respond($db,$id['tenant_id'],$id['user_id'],$project,$integer('url_id'));
+  \AIVisiory\Seo\PageKeywordPanel::respond($db,$id['tenant_id'],$id['user_id'],$project,$integer('url_id'),$active['hostname']);
  }
  if($exportPost){
   Security::requireCsrf($_POST['csrf']??null);
