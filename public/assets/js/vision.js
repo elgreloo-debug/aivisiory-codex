@@ -1749,7 +1749,18 @@ function reportControls(){
     results.setAttribute('aria-busy','true');
     feedback.textContent=t('Загрузка…','Завантаження…','Loading…');
     try{
-      const res=await fetch(url,{credentials:'same-origin',cache:'no-store',redirect:'error',signal:task.signal});
+      const res=await fetch(url,{credentials:'same-origin',cache:'no-store',redirect:'manual',signal:task.signal});
+      if(id!==revision)return;
+      // The authenticated report endpoint redirects expired sessions and hides revoked projects with 404.
+      const status=res.type==='opaqueredirect'?401:res.status===404?403:res.status;
+      if(status===401||status===403){
+        const denied=new CustomEvent('av-project-denied',{cancelable:true,detail:status});
+        if(!document.dispatchEvent(denied))return;
+        document.title='AIVisiory';
+        document.body.replaceChildren();
+        location.replace('/aivisiory/'+(status===401?'login':'dashboard')+'?lang='+encodeURIComponent(form.elements.lang.value));
+        return;
+      }
       if(!res.ok)throw Error();
       const body=new DOMParser().parseFromString(await res.text(),'text/html').body;
       if(id!==revision)return;

@@ -11,7 +11,7 @@ engine=os.environ['UI_ENGINE']
 with sync_playwright() as pw:
     browser=getattr(pw,engine).launch(**({'executable_path':os.environ['CHROME_BIN']} if engine=='chromium' else {}))
     for lang in ['ru','uk','en']:
-        for source,command in [('queue','expire'),('service','revoke'),('service','expire'),('queue','revoke'),('queue','expire-revoke')]:
+        for source,command in [('report','expire'),('report','revoke'),('queue','expire'),('service','revoke'),('service','expire'),('queue','revoke'),('queue','expire-revoke')]:
             with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests/integration/history_links.php'],
                                   stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as proc:
                 def send(action):
@@ -31,12 +31,25 @@ with sync_playwright() as pw:
                     page.locator('.av-language').wait_for(state='attached')
                     assert page.locator('#service-history [data-service-row]').count()==4
                     expired=command.startswith('expire')
+                    if source=='report' and expired:
+                        page.route('**/*report_fragment=1*',lambda r:r.fulfill(status=503,body=''),times=1)
+                        search=page.locator('#recent-reports input[name=report_url]')
+                        search.evaluate("e=>{for(let p=e;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true}")
+                        search.fill('retry')
+                        expect(page.locator('.av-report-feedback')).to_contain_text(
+                            {'ru':'Повторите поиск','uk':'Повторіть пошук','en':'Try searching again'}[lang])
+                        assert page.locator('#service-history [data-service-row]').count()==4
                     assert send('expire' if expired else command)=='ok'
-                    with page.expect_response(lambda r:source+'_fragment=1' in r.url) as request:
-                        field=page.locator('#av-page-query' if source=='queue' else 'input[name=service_q]')
+                    # Chromium may omit the response event for a manual redirect.
+                    opaque=engine=='chromium' and source=='report' and expired
+                    observe=page.expect_request if opaque else page.expect_response
+                    with observe(lambda r:source+'_fragment=1' in r.url) as request:
+                        field=page.locator({'report':'input[name=report_url]','queue':'#av-page-query','service':'input[name=service_q]'}[source])
                         field.evaluate("e=>{for(let p=e;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true}")
                         field.fill('filter')
-                    assert request.value.status==(401 if expired else 403),request.value.status
+                    expected=(303,404) if source=='report' else (401,403)
+                    if not opaque:
+                        assert request.value.status==expected[0 if expired else 1],request.value.status
                     expect(page.locator('#service-history,#project-overview')).to_have_count(0)
                     assert 'large.example' not in page.locator('body').inner_text()
                     if expired:
