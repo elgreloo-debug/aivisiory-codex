@@ -42,6 +42,8 @@ try {
     $list=$alerts($owner);
     monitorCheck($list['total']===1&&(int)$list['items'][0]['run_id']===$low,'owner alert missing');
     monitorCheck($alerts($peer)['total']===0,'private alert visible to peer');
+    $findAlert=fn(int $u)=>MonitoringStore::page($db,$t,$u,$p,'alerts',1,['q'=>'low-gsc','sort'=>'rule']);
+    monitorCheck($findAlert($owner)['items'][0]['rule_name']==='low-gsc'&&!$findAlert($peer)['total'],'private rule search');
     // Old worker versions could bind a rule to another member's data.
     $db->prepare('UPDATE service_monitor_rules SET last_source_run_id=? WHERE tenant_id=?')->execute([$high,$t]);
     $db->prepare('UPDATE service_alerts SET run_id=? WHERE tenant_id=?')->execute([$high,$t]);
