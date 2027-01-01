@@ -154,36 +154,127 @@
   unsaved.hidden=targetId!=='live';
   history.replaceState(null,'',endpoint+(targetId==='live'?'':'&url_id='+targetId));
  }
+ // The local URL picker is independent of the active Google report and unsaved direct URL.
+ const find=el('find'),savedOrder=el('saved-order'),listCount=el('count');
+ const collapse=el('prev'),moreSaved=el('next'),savedWindow=el('saved-pages').querySelector('.saved-window');
+ let listTimer,listController,listRows=[],listTotal=0,listSnapshot=0,listingKey='',listDenied=false;
  function options(rows) {
-  syncSpeedPanel();
-  page.replaceChildren(new Option(projectLabel(),'0'));
-  if(targetId==='live') {const found=rows.find(item=>item.url===url);if(found){targetId=String(found.id);rememberTarget();}}
-  if(url && !rows.some(item=>String(item.id)===targetId)) page.add(new Option(url,targetId));
-  for(const row of rows) page.add(new Option(row.url,row.id));
+  const choices=document.createDocumentFragment();
+  choices.append(new Option(projectLabel(),'0'));
+  // A filter or collapse must never silently select a different report.
+  if(url&&!rows.some(row=>String(row.id)===targetId))choices.append(new Option(url,targetId));
+  for(const row of rows){
+   if(targetId==='live'&&row.url===url)continue;
+   choices.append(new Option(row.url,String(row.id)));
+  }
+  page.replaceChildren(choices);
   page.value=targetId;
-  el('scope').textContent=url||'';
  }
- async function list(n) {
-  const version=++listVersion;
-  try {
-   const data=await request(endpoint+'&list=1&page='+n+'&q='+encodeURIComponent(el('find').elements.q.value));
-   if(version!==listVersion) return;
-   current=data.page;
-   options(data.items);
-   el('prev').disabled=current===1;
-   el('next').disabled=current===data.pages;
-   el('count').textContent=data.total
-    ? current+' / '+data.pages+' · '+tr('Saved URLs','Сохранено URL','Збережено URL')+' '+data.total
-    : el('find').elements.q.value ? tr('No matches','Совпадений нет','Збігів немає')
-    : tr('No saved URLs yet. Google pages appear below.','Сохранённых URL пока нет. Страницы из Google появятся ниже.','Збережених URL поки немає. Сторінки з Google з’являться нижче.');
-  } catch(e) { if(version===listVersion) el('scope').textContent=failure(e); }
+ function listKey(){
+  return JSON.stringify([cfg.project,find.elements.q.value.trim(),savedOrder.value]);
  }
- el('prev').onclick=()=>list(current-1);
- el('next').onclick=()=>list(current+1);
- el('find').onsubmit=e=>{e.preventDefault();list(1);};
+ function showSavedList(){
+  options(listRows);
+  collapse.hidden=current<=1;
+  moreSaved.hidden=listRows.length>=listTotal;
+  listCount.textContent=listTotal
+   ? tr('Saved URLs','Сохранено URL','Збережено URL')+' · '+listRows.length+' / '+listTotal
+   : find.elements.q.value.trim()?tr('No matches','Совпадений нет','Збігів немає')
+   : tr('No saved URLs yet. Google pages appear below.','Сохранённых URL пока нет. Страницы из Google появятся ниже.','Збережених URL поки немає. Сторінки з Google з’являться нижче.');
+ }
+ function cancelListing(){
+  ++listVersion;
+  clearTimeout(listTimer);
+  listController?.abort();
+  savedWindow.removeAttribute('aria-busy');
+  collapse.disabled=moreSaved.disabled=listDenied||listingKey!==listKey();
+ }
+ function listPending(){
+  cancelListing();
+  collapse.disabled=moreSaved.disabled=true;
+  savedWindow.setAttribute('aria-busy','true');
+  listCount.textContent=loading;
+ }
+ function denyListing(status){
+  listDenied=true;
+  cancelListing();
+  endSession();
+  listRows=[];
+  page.replaceChildren();
+  page.disabled=true;
+  collapse.hidden=moreSaved.hidden=true;
+  savedPages.clear();
+  find.reset();
+  unsaved.hidden=true;
+  el('direct-url').value='';
+  el('scope').textContent='';
+  for(const field of [...find.elements,...el('direct').elements])field.disabled=true;
+  listCount.textContent='HTTP '+status+' · '+tr('Access lost. Reload to sign in again.',
+   'Доступ закрыт. Обновите страницу и войдите снова.','Доступ закрито. Оновіть сторінку та увійдіть знову.');
+ }
+ async function list(n){
+  if(!cfg.project||listDenied)return;
+  const key=listKey(),append=n>1&&key===listingKey;
+  if(!append)n=1;
+  listPending();
+  const version=listVersion;
+  const [sort,dir]=savedOrder.value.split('_');
+  const query=new URLSearchParams({list:'1',page:n,q:find.elements.q.value.trim(),sort,dir});
+  if(append)query.set('snapshot',String(listSnapshot));
+  listController=new AbortController();
+  try{
+   const data=await request(endpoint+'&'+query,{
+    signal:AbortSignal.any([listController.signal,AbortSignal.timeout(15000)]),
+    cache:'no-store',mode:'same-origin',credentials:'same-origin',redirect:'error',referrerPolicy:'no-referrer'
+   });
+   if(version!==listVersion||key!==listKey())return;
+   if(!data||data.sort!==sort||data.dir!==dir||!Number.isSafeInteger(data.total)||data.total<0||
+      !Number.isSafeInteger(data.snapshot)||data.snapshot<0||!Array.isArray(data.items))throw Error();
+   if(append&&(data.snapshot!==listSnapshot||data.total!==listTotal||data.page!==n))return list(1);
+   if(data.page!==n||data.items.length!==Math.min(20,data.total-(n-1)*20))throw Error();
+   const ids=new Set(append?listRows.map(row=>String(row.id)):[]);
+   for(const row of data.items){
+    if(!row||!Number.isSafeInteger(Number(row.id))||Number(row.id)<1||Number(row.id)>data.snapshot||
+       ids.has(String(row.id))||!validPage(row.url))throw Error();
+    ids.add(String(row.id));
+   }
+   listRows=append?listRows.concat(data.items):data.items;
+   listingKey=key;
+   current=n;
+   listSnapshot=data.snapshot;
+   listTotal=data.total;
+   showSavedList();
+  }catch(e){
+   if(version!==listVersion)return;
+   if(e.status===401||e.status===403){denyListing(e.status);return;}
+   listCount.textContent=tr('Unable to load URLs. Try again.','Не удалось загрузить URL. Повторите поиск.','Не вдалося завантажити URL. Повторіть пошук.');
+  }finally{
+   if(version===listVersion){
+    savedWindow.removeAttribute('aria-busy');
+    collapse.disabled=moreSaved.disabled=listingKey!==listKey();
+   }
+  }
+ }
+ collapse.onclick=()=>{
+  if(current<=1||listingKey!==listKey()||listDenied)return;
+  cancelListing();
+  listRows=listRows.slice(0,(--current)*20);
+  showSavedList();
+  if(collapse.hidden)moreSaved.focus();
+ };
+ moreSaved.onclick=()=>list(current+1);
+ find.onsubmit=e=>{e.preventDefault();list(1);};
+ find.elements.q.oninput=()=>{
+  if(listDenied)return;
+  listPending();
+  listTimer=setTimeout(()=>list(1),250);
+ };
+ savedOrder.onchange=()=>list(1);
+ window.addEventListener('pagehide',cancelListing);
  page.onchange=()=>{
   targetId=page.value;
   url=targetId==='0'?'':page.selectedOptions[0].textContent;
+  options(listRows);
   el('scope').textContent=url||'';
   el('direct-url').value=url||homepage();
   rememberTarget();
@@ -1191,6 +1282,8 @@
   document.title=cfg.host+' · Google · AIVisiory';
   el('workspace').href='/aivisiory/analysis-workspace?project_id='+cfg.project+'&lang='+cfg.lang;
   panel.querySelector('h2').textContent=tr('Pages for analysis','Страницы для анализа','Сторінки для аналізу')+' · '+cfg.host;
+  syncSpeedPanel();
+  el('scope').textContent=url||'';
   options([]);list(1);
  }
  function propose(host,origin,apply) {

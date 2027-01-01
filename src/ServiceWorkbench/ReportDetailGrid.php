@@ -14,6 +14,9 @@ final class ReportDetailGrid
         'decline_detection'=>'alerts',
         'revenue_attribution'=>'allocations',
         'rank_tracking'=>'observations',
+        'gsc'=>'rows',
+        'gsc_queries'=>'rows',
+        'ga4'=>'rows',
     ];
     private const SCOPE=" JOIN projects p ON p.id=r.project_id AND p.tenant_id=r.tenant_id AND p.archived_at IS NULL
         JOIN project_memberships pm ON pm.tenant_id=r.tenant_id AND pm.project_id=r.project_id
@@ -23,9 +26,14 @@ final class ReportDetailGrid
         AND BINARY (r.report_json->>'$.service')=BINARY r.service_id
         AND BINARY (r.report_json->>'$.source')=BINARY r.source";
 
+    public static function rowKey(string $service):?string
+    {
+        return self::SETS[$service]??null;
+    }
+
     public static function eligible(?array $saved):bool
     {
-        $key=self::SETS[$saved['service_id']??'']??null;
+        $key=self::rowKey($saved['service_id']??'');
         return $key!==null&&!empty($saved['result']['detail'][$key]);
     }
 
@@ -39,7 +47,9 @@ final class ReportDetailGrid
         if(min($tenant,$user,$project,$id)<1)throw new \InvalidArgumentException('INVALID_REPORT');
         $scope=[$tenant,$user,$project,$id];
         $meta=$db->prepare("SELECT r.service_id,r.report_json->>'$.detail.currency' AS currency,
-            r.report_json->>'$.detail.model' AS model,r.report_json->>'$.detail.source_label' AS source_label
+            r.report_json->>'$.detail.model' AS model,r.report_json->>'$.detail.source_label' AS source_label,
+            r.report_json->>'$.detail.dimension' AS dimension_name,
+            JSON_CONTAINS_PATH(r.report_json,'one','$.detail.rows[0].url') AS has_url
             FROM service_runs r".self::SCOPE.self::WHERE.' LIMIT 1');
         $meta->execute($scope);
         $record=$meta->fetch(\PDO::FETCH_ASSOC);
@@ -48,7 +58,38 @@ final class ReportDetailGrid
         $tr=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk','ua'=>$uk,default=>$en};
         $e=self::escape(...);
         $before=$after=$unit='';
-        if($service==='decline_detection'){
+        $devices=['mobile'=>$tr('Телефон','Телефон','Phone'),'desktop'=>$tr('Компьютер',"Комп’ютер",'Desktop'),
+            'tablet'=>$tr('Планшет','Планшет','Tablet'),'all'=>$tr('Все','Усі','All')];
+        $decimal=$tr(',',',','.');
+        $money=$service==='ga4'&&MetricText::displayCents($record['currency']??null);
+        if($service==='gsc'||$service==='gsc_queries'){
+            $caption=$tr('Данные Search Console','Дані Search Console','Search Console data');
+            // Separate exports have only one dimension. Never imply a query/date join.
+            $dim=$record['dimension_name']??null;
+            $columns=[];
+            if($dim!=='query')$columns['date']=$tr('Дата','Дата','Date');
+            if($dim!=='date')$columns['query']=$tr('Запрос','Запит','Query');
+            if($record['has_url'])$columns['url']='URL';
+            if($dim===null){
+                $columns['device']=$tr('Устройство','Пристрій','Device');
+                $columns['country']=$tr('Страна','Країна','Country');
+            }
+            $columns+=['clicks'=>$tr('Клики','Кліки','Clicks'),'impressions'=>$tr('Показы','Покази','Impressions'),
+                'ctr'=>'CTR','position'=>$tr('Средняя позиция','Середня позиція','Average position')];
+            $numeric=['clicks','impressions','ctr','position'];
+            $class='service-evidence';
+            $before='<h4>'.$e($caption).'</h4>';
+        }elseif($service==='ga4'){
+            $caption=$tr('Данные GA4','Дані GA4','GA4 data');
+            $columns=['date'=>$tr('Дата','Дата','Date'),'url'=>'URL','channel'=>$tr('Канал','Канал','Channel'),
+                'sessions'=>$tr('Сеансы','Сеанси','Sessions'),
+                'converted_sessions'=>$tr('Сеансы с конверсией','Сеанси з конверсією','Converted sessions'),
+                'conversions'=>$tr('Конверсии','Конверсії','Conversions'),'revenue_cents'=>$tr('Доход','Дохід','Revenue')];
+            $numeric=['sessions','converted_sessions','conversions','revenue_cents'];
+            $unit=$money?' '.$record['currency']:' '.MetricText::labels($lang)['minor_currency_units'].' '.($record['currency']??'');
+            $class='service-evidence';
+            $before='<h4>'.$e($caption).'</h4>';
+        }elseif($service==='decline_detection'){
             $columns=DeclineObservations::labels($lang);
             $caption=$columns['caption'];
             unset($columns['caption']);
@@ -80,6 +121,10 @@ final class ReportDetailGrid
             )).'</small>';
         }
         $sorts=['original'=>$tr('Исходный порядок','Початковий порядок','Original order')]+$columns;
+        if(!isset($input['detail_sort'])&&self::SETS[$service]==='rows'){
+            $input['detail_sort']=isset($columns['date'])?'date':'impressions';
+            $input['detail_dir']??='desc';
+        }
         $grid=Grid::live($input,$lang,20,$sorts,'detail','asc');
         // Column and path names come only from the finite sets above. Project, owner, search
         // and report identifiers are always bound parameters. Never deserialize the entire
@@ -89,14 +134,35 @@ final class ReportDetailGrid
         $fields=['seq FOR ORDINALITY'];
         $order=['original'=>'d.seq'];
         $search=[];
-        foreach(array_keys($columns) as $index=>$key){
+        $columnIndex=array_flip(array_keys($columns));
+        foreach($columnIndex as $key=>$index){
+            if($key==='ctr'){
+                $clicks='d.f'.$columnIndex['clicks'];
+                $impressions='d.f'.$columnIndex['impressions'];
+                $expr="(100e0*$clicks/NULLIF($impressions,0))";
+                $order[$key]=$expr;
+                $display="IF($expr>0 AND $expr<0.005,'<0.01%',COALESCE(CONCAT(CAST($expr AS DECIMAL(6,2)),'%'),'—'))";
+                $search[]=$display;
+                if($decimal===',')$search[]="REPLACE($display,'.',',')";
+                continue;
+            }
             if($key==='features'){
                 $expr="JSON_UNQUOTE(JSON_EXTRACT(r.report_json,CONCAT($rowPath,'.features')))";
             }else{
                 $fields[]="f$index LONGTEXT PATH '$.$key'";
                 $expr='d.f'.$index;
             }
-            $search[]=$key==='revenue_cents'?'CONCAT('.$expr.','.$db->quote($unit).')':$expr;
+            if($key==='device'||$key==='country'){
+                $search[]=$expr;
+                $expr=Grid::eventLabels($db,$expr,$key==='device'?$devices:['all'=>$devices['all']]);
+            }
+            if($decimal===','&&in_array($key,['position','conversions'],true))$search[]="REPLACE($expr,'.',',')";
+            $text=$key==='revenue_cents'?'CONCAT('.$expr.','.$db->quote($unit).')':$expr;
+            if($money&&$key==='revenue_cents'){
+                $text='CONCAT(CAST(CAST('.$expr.' AS SIGNED)/100 AS DECIMAL(20,2)),'.$db->quote($unit).')';
+                if($decimal===',')$search[]="REPLACE($text,'.',',')";
+            }
+            $search[]="COALESCE($text,'—')";
             $order[$key]=in_array($key,$numeric,true)?($key==='revenue_cents'?"CAST($expr AS SIGNED)":"($expr+0e0)"):$expr;
         }
         $from=' FROM service_runs r'.self::SCOPE." CROSS JOIN JSON_TABLE(r.report_json,'{$path}[*]' COLUMNS(".
@@ -104,7 +170,7 @@ final class ReportDetailGrid
         $params=[...$scope,$service];
         $from.=$grid->filter($search,$params);
         $sql="SELECT d.seq,JSON_EXTRACT(r.report_json,$rowPath) AS datum,COUNT(*) OVER() AS total".$from.
-            ' ORDER BY '.$grid->order($order,'d.seq ASC').' LIMIT '.$grid->limit.' OFFSET '.$grid->offset;
+            ' ORDER BY '.(in_array($grid->sort,['ctr','position','converted_sessions'],true)?$order[$grid->sort].' IS NULL, ':'').$grid->order($order,'d.seq ASC').' LIMIT '.$grid->limit.' OFFSET '.$grid->offset;
         $statement=$db->prepare($sql);
         $statement->execute($params);
         $rows='';
@@ -115,12 +181,22 @@ final class ReportDetailGrid
             $rows.='<tr data-row-id="'.(int)$entry['seq'].'">';
             foreach($columns as $key=>$label){
                 $value=$row[$key]??'—';
+                if($key==='ctr')$value=empty($row['impressions'])?'—':MetricText::percentage(100*$row['clicks']/$row['impressions'],$decimal);
+                if($money&&$key==='revenue_cents'&&is_int($value))$value=number_format($value/100,2,$decimal,'');
+                if($key==='device')$value=$devices[$value]??$value;
+                if($key==='country')$value=$value==='all'?$devices['all']:strtoupper((string)$value);
+                if($decimal===','&&in_array($key,['position','conversions'],true))$value=str_replace('.',',',(string)$value);
                 if($key==='features')$value=is_array($value)?implode(', ',$value):'—';
                 if($service==='decline_detection'&&(is_int($value)||is_float($value)))$value=DeclineRecommendations::number($value);
                 $cell=$e($value).($key==='revenue_cents'?$e($unit):'');
                 if($key==='url'&&$service==='rank_tracking'&&preg_match('~^https?://~i',(string)$value))
                     $cell='<a rel="nofollow noreferrer" href="'.$cell.'">'.$cell.'</a>';
-                $rows.='<td>'.$cell.'</td>';
+                $attrs='';
+                if(self::SETS[$service]==='rows'){
+                    if($key==='url')$attrs=' class="google-metric-url"';
+                    if(in_array($key,$numeric,true))$attrs=' class="google-metric-number"';
+                }
+                $rows.='<td'.$attrs.'>'.$cell.'</td>';
             }
             $rows.='</tr>';
         }
@@ -129,7 +205,7 @@ final class ReportDetailGrid
         }
         $table=$grid->liveTable(['project_id'=>$project,'service_report_id'=>$id,'lang'=>$lang],$total,
             $caption,$columns,$rows,$tr('Нет строк.','Немає рядків.','No rows.'),
-            $tr('Поиск по всем столбцам','Пошук у всіх стовпцях','Search all columns'));
+            $tr('Поиск по таблице','Пошук у таблиці','Search table'));
         if($grid->fragment)return $table;
         return '<section class="'.$class.'" data-report-detail="'.$id.'">'.$before.$table.$after.'</section>';
     }

@@ -32,3 +32,35 @@
  .analysis-client main form.workspace-filters,.analysis-client main form#url-filter{grid-template-columns:100%}
  .analysis-client main :is(#url-pages,#report-pages,#network-pages) button[data-append]{flex:1 0 100%}
 }
+.analysis-client #confirm-page-days{
+ min-width:0;grid-column:1/-1;border:1px solid #dedaf7;background:#f7f6ff;border-radius:10px;
+ padding:12px 14px;line-height:1.5
+}
+.analysis-client #confirm-page-days[hidden]{display:none}
+.analysis-client #confirm-page-days label{
+ display:flex;align-items:flex-start;gap:10px;color:#33277b;cursor:pointer;margin:0;min-height:44px;font-weight:600
+}
+.analysis-client #confirm-page-days input[type=checkbox]{
+ flex:none;width:18px;height:18px;min-height:0;margin:3px 0 0;accent-color:#634ce2
+}
+.analysis-client #confirm-page-days :is(small,p){
+ display:block;color:#495272;font-size:.875rem;font-weight:400;margin:4px 0 0
+}
+.analysis-client #confirm-page-days p{margin-inline-start:28px}
+.analysis-client #service-content [data-google-metrics] dd{
+ font-size:1.36rem;font-weight:650;line-height:1.35;font-variant-numeric:tabular-nums;color:#242143
+}
+.analysis-client #service-content [data-google-metrics] dd small{
+ font-size:.79rem;font-weight:400;line-height:1.5;color:#4d5e7e;margin-top:.46rem
+}
+.analysis-client #service-content [data-google-metrics]>div{background:#f6f6fe;border:1px solid #e8e8fa}
+.analysis-client #service-content [data-google-metrics]>div:nth-child(2){background:#f0faf6;border-color:#dbeee6}
+.analysis-client #service-content [data-google-metrics]>div:nth-child(3){background:#f1f7ff;border-color:#e1ebfb}
+.analysis-client #service-content [data-grid=detail_] .google-metric-number{font-variant-numeric:tabular-nums}
+@media(min-width:721px){
+ .analysis-client #service-content [data-grid=detail_] .google-metric-number{text-align:right;white-space:nowrap}
+ .analysis-client #service-content [data-grid=detail_] tbody tr:hover{background:#f8f8ff}
+}
+@media(max-width:720px){
+ .analysis-client #service-content [data-grid=detail_] .google-metric-url{grid-column:1/-1;overflow-wrap:anywhere}
+}

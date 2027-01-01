@@ -58,6 +58,39 @@ final class MetricText {
  }
  public static function name(string $key,array $t):string {return implode(' · ',array_map(static fn($p)=>$t[$p]??$p,explode('.',$key)));}
  public static function value(array $m,array $t):string {$v=$m['value'];if(is_float($v)&&($m['unit']??null)==='count')$v=rtrim(rtrim(number_format($v,6,'.',''),'0'),'.');return ($v===null?$t['missing']:(is_bool($v)?$t[$v?'true':'false']:(is_array($v)?json_encode($v,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR):(string)$v))).' '.($t[$m['unit']]??$m['unit']).(!empty($m['currency'])?' '.$m['currency']:'');}
+ /** Only convert known two-decimal currencies. Other ISO codes keep the declared minor unit. */
+ public static function displayCents(?string $currency):bool {
+  return in_array($currency,['UAH','USD','EUR','PLN','GBP','RON','CAD','AUD','RUB','KZT','CHF','CZK'],true);
+ }
+ public static function percentage(float $value,string $decimal):string {
+  if($value>0 && $value<0.005)return '<0'.$decimal.'01%';
+  return number_format($value,2,$decimal,'').'%';
+ }
+ /** Human-readable summaries only. Calculations, evidence and raw JSON retain their precision. */
+ public static function googleSummary(array $r,string $lang):array {
+  if(!in_array($r['service']??null,['gsc','gsc_queries','ga4'],true))return [];
+  $labels=self::labels($lang);
+  $local=in_array($lang,['ru','uk','ua'],true);
+  $decimal=$local?',':'.';
+  $out=[];
+  foreach($r['metric_provenance']??[] as $key=>$m){
+   $v=$m['value']??null;
+   $unit=$m['unit']??'';
+   if($v===null){$out[$key]=$labels['missing'];continue;}
+   if(!is_int($v)&&!is_float($v))continue;
+   if($unit==='ratio'&&in_array($key,['ctr','conversion_rate'],true)){
+    $out[$key]=self::percentage($v*100,$decimal);
+   }elseif($unit==='minor_currency_units'&&is_int($v)&&abs($v)<=9007199254740991&&self::displayCents($m['currency']??null)){
+    $out[$key]=($v<0?'-':'').intdiv(abs($v),100).$decimal.sprintf('%02d',abs($v)%100).' '.$m['currency'];
+   }elseif($unit==='average_position'&&$key==='position'){
+    $out[$key]=number_format($v,2,$decimal,'');
+   }elseif($unit==='count'){
+    $value=number_format($v,6,$decimal,$local?"\u{202F}":',');
+    $out[$key]=rtrim(rtrim($value,'0'),$decimal);
+   }
+  }
+  return $out;
+ }
  public static function reliability(string $value,array $labels,string $lang):string {
   return match($value){
    'NOT_MEASURED'=>$labels['missing'],

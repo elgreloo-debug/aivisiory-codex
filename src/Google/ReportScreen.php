@@ -20,6 +20,10 @@ try {
     $user=$_SESSION['user_id'];
     $project=filter_var($_GET['project_id']??0,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
     $client=ProjectReports::client();
+    if (isset($_GET['list']) && ($_SERVER['REQUEST_METHOD']!=='GET' || $_GET['list']!=='1' || !$project
+        || array_diff(array_keys($_GET),['google','lang','project_id','url_id','list','q','page','snapshot','sort','dir']))) {
+        throw new InvalidArgumentException();
+    }
     if (!isset($_GET['project_id']) && $client) {
         $lang=WorkspaceText::locale($_GET['lang']??'en');
         $csrf=Security::csrfToken();
@@ -96,19 +100,25 @@ try {
         };
         $page=$number('url_id',0);
         $url=ProjectReports::target($db,$tenant,$project,$host,$page);
+        if (isset($_GET['list'])) {
+            foreach (['q','sort','dir','lang'] as $field)
+                if (isset($_GET[$field]) && !is_string($_GET[$field])) throw new InvalidArgumentException();
+            foreach (['page','snapshot','project_id'] as $field)
+                if (isset($_GET[$field]) && (!is_string($_GET[$field]) || !preg_match('/^[1-9][0-9]{0,18}$/D',$_GET[$field])
+                    || (string)(int)$_GET[$field]!==$_GET[$field])) throw new InvalidArgumentException();
+            session_write_close();
+            $rows=ProjectReports::pages($db,$tenant,$project,$host,$number('page',1),$_GET['q']??'',
+                $_GET['sort']??'id',$_GET['dir']??'desc',$number('snapshot',0));
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode($rows,JSON_THROW_ON_ERROR); exit;
+        }
         $choices=ProjectReports::choices($db,$tenant,$project,$user);
         $config=compact('client','host','project','lang','csrf','page','url','choices');
-        if (!isset($_GET['list']) && !isset($_GET['check']) && getenv('AIVISIORY_SERP_REPORTS')==='1') {
+        if (!isset($_GET['check']) && getenv('AIVISIORY_SERP_REPORTS')==='1') {
             require_once __DIR__.'/../Research/GoogleSerp.php';
             $config['searchHistory']=array_map(static fn($row)=>[
                 'keyword'=>$row['keyword'],'at'=>$row['at'],'position'=>$row['position'],'related'=>$row['related']
             ],\AIVisiory\Research\GoogleSerp::history($db,$tenant,$user,$project,$host));
-        }
-        if (isset($_GET['list'])) {
-            if (!is_string($_GET['q']??'')) throw new InvalidArgumentException();
-            $rows=ProjectReports::pages($db,$tenant,$project,$host,$number('page',1),$_GET['q']??'');
-            header('Content-Type: application/json');
-            echo json_encode($rows,JSON_THROW_ON_ERROR); exit;
         }
         if (isset($_GET['check'])) {
             Security::requireCsrf($_SERVER['HTTP_X_REPORT_SESSION']??null);
@@ -173,11 +183,20 @@ $t=WorkspaceText::get($lang);
 <button id="open-project"><?=$e(match($lang){'ru'=>'Открыть или создать проект','uk'=>'Відкрити або створити проєкт',default=>'Open or create project'})?></button></div>
 <p role="status" id="setup-status"><?=$e(match($lang){'ru'=>'Подключите GSC, GA4 или Merchant Center ниже и выберите ресурс. Можно также указать домен вручную.','uk'=>'Підключіть GSC, GA4 або Merchant Center нижче й виберіть ресурс. Також можна вказати домен вручну.',default=>'Connect GSC, GA4 or Merchant Center below and pick a resource, or enter the domain manually.'})?></p></form>
 <section class="panel" id="saved-pages" <?=$project?'':'hidden'?>>
-<form id="find" class="line"><label><?=$e($t['search'])?><input type="search" maxlength="200" name="q"></label>
-<button><?=$e($t['apply'])?></button></form>
-<div class="line"><label><?=$e(match($lang){'ru'=>'Весь проект или отдельная страница','uk'=>'Увесь проєкт або окрема сторінка',default=>'Entire project or one page'})?><select id="target"></select></label>
-<button id="prev" class="secondary"><?=$e($t['previous'])?></button><span id="count"></span>
-<button id="next" class="secondary"><?=$e($t['next'])?></button></div>
+<form id="find" class="line" role="search">
+<label><?=$e($t['search'])?><input type="search" maxlength="200" name="q" autocomplete="off" aria-controls="target"></label>
+<label><?=$e(match($lang){'ru'=>'Сортировка','uk'=>'Сортування',default=>'Sort by'})?>
+<select id="saved-order" name="order" aria-controls="target">
+<option value="id_desc"><?=$e(match($lang){'ru'=>'Сначала новые','uk'=>'Спочатку нові',default=>'Newest first'})?></option>
+<option value="id_asc"><?=$e(match($lang){'ru'=>'Сначала старые','uk'=>'Спочатку старі',default=>'Oldest first'})?></option>
+<option value="url_asc">URL · A → Z</option>
+<option value="url_desc">URL · Z → A</option>
+</select></label>
+<button type="submit"><?=$e($t['apply'])?></button></form>
+<div class="line saved-window"><label><?=$e(match($lang){'ru'=>'Весь проект или отдельная страница','uk'=>'Увесь проєкт або окрема сторінка',default=>'Entire project or one page'})?><select id="target"></select></label>
+<span id="count" role="status" aria-atomic="true"></span>
+<button id="prev" type="button" class="secondary" aria-controls="target" hidden><span aria-hidden="true">↑</span> <?=$e(match($lang){'ru'=>'Свернуть','uk'=>'Згорнути',default=>'Show fewer'})?></button>
+<button id="next" type="button" class="secondary" aria-controls="target" hidden><span aria-hidden="true">↓</span> <?=$e(match($lang){'ru'=>'Показать ещё','uk'=>'Показати ще',default=>'Show more'})?></button></div>
 <form class="line" id="direct"><label><?=$e(match($lang){'ru'=>'URL страницы (пустое поле — главная)','uk'=>'URL сторінки (порожнє поле — головна)',default=>'Page URL (blank for homepage)'})?><input type="url" id="direct-url" maxlength="2048"></label>
 <button><?=$e(match($lang){'ru'=>'Анализировать страницу','uk'=>'Аналізувати сторінку',default=>'Analyze page'})?></button></form>
 <p id="scope" role="status"></p></section>

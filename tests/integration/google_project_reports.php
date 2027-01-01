@@ -28,9 +28,33 @@ foreach(['owner','member'] as $role) {
 [$u,$other]=$users;
 $a=ProjectCreator::create($db,$t,$u,'one.test');
 $b=ProjectCreator::create($db,$t,$u,'two.test');
-UrlIntake::store($db,$t,$u,$a,array_map(fn($i)=>"https://one.test/item?x=$i",range(1,22)));
+$itemUrls=array_map(fn($i)=>"https://one.test/item?x=$i",range(1,22));
+UrlIntake::store($db,$t,$u,$a,array_slice($itemUrls,0,21));
+$old=ProjectReports::pages($db,$t,$a,'one.test',1,'','url','asc');
+UrlIntake::store($db,$t,$u,$a,[$itemUrls[21]]);
+$continued=ProjectReports::pages($db,$t,$a,'one.test',2,'','url','asc',$old['snapshot']);
+$original=['https://one.test/',...array_slice($itemUrls,0,21)];
+sort($original,SORT_STRING);
+if($continued['total']!==22||$continued['snapshot']!==$old['snapshot']
+    ||array_column([...$old['items'],...$continued['items']],'url')!==$original)
+    throw new RuntimeException('New insert shifted the saved URL window');
+foreach(['id','url'] as $sort)foreach(['asc','desc'] as $dir){
+    $first=ProjectReports::pages($db,$t,$a,'one.test',1,'',$sort,$dir);
+    $last=ProjectReports::pages($db,$t,$a,'one.test',2,'',$sort,$dir,$first['snapshot']);
+    $expected=['https://one.test/',...$itemUrls];
+    if($sort==='url')sort($expected,SORT_STRING);
+    if($dir==='desc')$expected=array_reverse($expected);
+    if(count($first['items'])!==20||count($last['items'])!==3
+        ||$first['pages']!==2||$last['snapshot']!==$first['snapshot']
+        ||$first['sort']!==$sort||$first['dir']!==$dir
+        ||array_column([...$first['items'],...$last['items']],'url')!==$expected)
+        throw new RuntimeException('Invalid saved URL order or pagination');
+}
+foreach([[0,''],[100001,''],[1,'','created'],[1,'','id','ASC'],[1,'','url','asc',-1],
+    [1,str_repeat('я',201)],[1,"a\nb"],[1,"\xff"]] as $bad)
+    expectBlocked(fn()=>ProjectReports::pages($db,$t,$a,'one.test',...$bad));
 UrlIntake::store($db,$t,$u,$b,['https://two.test/']);
-foreach([['',2,23,3],['0',1,2,2],['%',1,0,0],['x=22',1,1,1]] as [$term,$page,$total,$count]){
+foreach([['',2,23,3],['0',1,2,2],['%',1,0,0],['_',1,0,0],[' X=22 ',1,1,1],['x=22',1,1,1]] as [$term,$page,$total,$count]){
     $result=ProjectReports::pages($db,$t,$a,'one.test',$page,$term);
     if($result['total']!==$total||count($result['items'])!==$count||$result['page']!==$page)
         throw new RuntimeException('Unexpected project URL filter result');

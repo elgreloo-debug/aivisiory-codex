@@ -578,10 +578,14 @@
  }
  reportNavigation();
  const sourceName=key=>Object.hasOwn(c.service_sources||{},key)?c.service_sources[key]:key;
- function renderReportSource(root,r){
+ function renderReportSource(root,r,lines){
   add(root,'p',t.source+': '+sourceName(r.source)+' · '+(r.observed_at||'—'));
   const context=r.detail?.content_context,labels=c.decline_context_labels;
-  if(r.service==='decline_detection'&&context&&labels){
+  if(r.service!=='decline_detection'||!context)return;
+  if(Array.isArray(lines)&&lines.length===6&&lines.every(line=>typeof line==='string')){
+   lines.forEach((line,i)=>add(root,'p',line,i===lines.length-1?'decline-source-warning':''));
+  }else if(labels){
+   // Older responses still need the user-declared source warning.
    add(root,'p',labels[0]+': '+context.page_url);
    add(root,'p',labels[5],'decline-source-warning');
   }
@@ -636,20 +640,39 @@
  // Keep small, just-saved reports readable while the server prepares their controls.
  // Larger lists show only the requested page. A failed or interrupted read leaves a
  // permanent link, and a stale read cannot replace the next report.
+ const detailKeys={decline_detection:'alerts',revenue_attribution:'allocations',rank_tracking:'observations',
+  gsc:'rows',gsc_queries:'rows',ga4:'rows'};
+ function compactDetails(saved,r){
+  const meta=saved.detail_grid;
+  return !!meta&&Object.hasOwn(detailKeys,r.service)&&meta.key===detailKeys[r.service]&&
+   Number.isSafeInteger(meta.count)&&meta.count>20&&!Array.isArray(r.detail?.[meta.key]);
+ }
+ function renderReportInput(root,saved,r){
+  const details=add(root,'details','');
+  add(details,'summary',t.input);
+  const compact=compactDetails(saved,r);
+  if(compact){
+   const labels={ru:'Скачать полный отчёт (JSON)',uk:'Завантажити повний звіт (JSON)'};
+   const link=add(details,'a',labels[c.lang==='ua'?'uk':c.lang]||'Download full report (JSON)');
+   link.href=api+'?'+new URLSearchParams({project_id:c.project,report_kind:'service',report_id:saved.id,lang:c.lang});
+   link.download='AIVisiory-report-'+saved.id+'.json';
+  }
+  if(!compact||Object.keys(r.detail||{}).length)add(details,'pre',JSON.stringify(r.detail,null,2));
+ }
  let detailRequest;
  function renderDetailGrid(root,saved,r){
   detailRequest?.abort();
-  const keys={decline_detection:'alerts',revenue_attribution:'allocations',rank_tracking:'observations'};
-  const rows=r.detail?.[keys[r.service]];
-  if(!c.live_report_details||!saved.id||!Array.isArray(rows)||!rows.length)return false;
+  if(!c.live_report_details||!saved.id||!Object.hasOwn(detailKeys,r.service))return false;
+  const rows=r.detail?.[detailKeys[r.service]];
+  if(!compactDetails(saved,r)&&(!Array.isArray(rows)||!rows.length))return false;
   const slot=add(root,'div','','service-detail-slot');
-  if(rows.length<=20){
+  if(Array.isArray(rows)&&rows.length<=20){
    if(r.service==='rank_tracking')renderRankEvidence(slot,r.detail);
    if(r.service==='decline_detection')renderDeclineObservations(slot,r);
    if(r.service==='revenue_attribution')renderAllocations(slot,r.detail);
   }
   const target=url(saved.id);
-  const fallback=add(slot,'a',({ru:'Открыть таблицу',uk:'Відкрити таблицю'})[c.lang]||'Open table');
+  const fallback=add(slot,'a',({ru:'Открыть таблицу',uk:'Відкрити таблицю'})[c.lang==='ua'?'uk':c.lang]||'Open table');
   fallback.href=target+'#detail_rows';
   const control=detailRequest=new AbortController();
   const timer=setTimeout(()=>control.abort(),15000);
@@ -679,7 +702,7 @@
    .finally(()=>{clearTimeout(timer);slot.removeAttribute('aria-busy');});
   return true;
  }
- function render(saved){const root=by('service-content'),r=localizedResult(saved),l=pageLabels();root.replaceChildren();add(root,'h3',t.report+' #'+saved.id+' · '+serviceTitle(r.service));add(root,'p',state(r.status));renderReportSource(root,r);
+ function render(saved){const root=by('service-content'),r=localizedResult(saved),l=pageLabels();root.replaceChildren();add(root,'h3',t.report+' #'+saved.id+' · '+serviceTitle(r.service));add(root,'p',state(r.status));renderReportSource(root,r,saved.presentation?.decline_context_lines);
   const verification=saved.presentation?.verification;
   if(verification){
    const section=add(root,'section','');section.id='saved-verification';
@@ -697,7 +720,7 @@
    add(explanation,'summary',c.help_labels[0]);
    add(explanation,'p',c.service_help[r.service]);
   }
-  if(r.billing){const lang=c.lang==='ua'?'uk':c.lang,stateLabel=lang==='ru'?'Состояние оплаты: ':lang==='uk'?'Стан оплати: ':'Billing state: ',message=lang==='ru'?(r.billing.state==='QUOTE_REQUIRED'?'Нужны отдельные котировка и подтверждение; сохранение этого отчёта не резервирует и не списывает средства.':'Цена или настройки оплаты не подтверждены; платный запуск отключён, списаний нет.'):lang==='uk'?(r.billing.state==='QUOTE_REQUIRED'?'Потрібні окрема пропозиція та підтвердження; збереження звіту не резервує й не списує кошти.':'Ціну або налаштування оплати не підтверджено; платний запуск вимкнено, списань немає.'):(r.billing.state==='QUOTE_REQUIRED'?'A separate quote and confirmation are required; saving this report does not reserve or charge funds.':'Price or billing configuration is not verified: paid dispatch is disabled and no funds are charged.');add(root,'p',stateLabel+codeLabel(r.billing.state)+' · '+message,'billing-state').setAttribute('role','status');}if(l.original)add(root,'p',l.original,'muted report-original');if(l.results)add(root,'h4',l.results);add(root,l.results?'h5':'h4',t.metrics);if(l.no_metrics&&!Object.keys(r.metric_provenance||{}).length)add(root,'p',l.no_metrics);const dl=add(root,'dl','','metrics');for(const [k,v] of Object.entries(r.metric_provenance||{})){const n=add(dl,'div','');const mt=c.metric_text||{},name=k.split('.').map(p=>mt[p]||p).join(' · ');add(n,'dt',name);const valueNode=add(n,'dd',(v.value===null?(mt.missing||'Not measured'):(typeof v.value==='boolean'?(mt[String(v.value)]||String(v.value)):(typeof v.value==='object'?JSON.stringify(v.value):String(v.value))))+' '+(mt[v.unit]||v.unit)+(v.currency?' '+v.currency:''));add(valueNode,'small',(v.period.kind==='ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD'?(mt.period_missing||'Source period not supplied'):v.period.start+' - '+v.period.end)+' · '+sourceName(v.source||r.source)+' · '+codeLabel(v.reliability||''));}renderQueryEvidence(root,r.detail?.query_alignment);const liveDetail=renderDetailGrid(root,saved,r);if(!liveDetail&&r.service==='rank_tracking')renderRankEvidence(root,r.detail);renderSupplementalEvidence(root,r);if(!liveDetail)renderAllocations(root,r.detail);renderComparison(root,r.detail?.metric_comparison,saved.presentation?.comparison_lines);renderEvidence(root,r,saved.url_id);renderConclusion(root,r);const recheck=add(root,'p','');const link=add(recheck,'a',t.recheck);link.href=url(saved.id)+'#service-workbench';add(recheck,'small',t.recheck_scope);if(l.recommendations||r.recommendations?.length)add(root,'h4',l.recommendations?t.recommendations+' · '+l.recommendations:(c.help_labels?t.recommendations+' · '+c.help_labels[1]:t.recommendations));if(l.no_recs&&!r.recommendations?.length)add(root,'p',l.no_recs);for(const [index,rec] of (r.recommendations||[]).entries()){const item=add(root,'details','','recommendation');if(verification)item.id='verification-task-'+index;add(item,'summary',(rec.priority||'')+' · '+(rec.problem||''));add(item,'p',rec.recommended_fix||'');renderRecommendationContract(item,rec);add(item,'pre',JSON.stringify(rec.evidence||{},null,2));const ol=add(item,'ol','');for(const step of rec.implementation_steps||[])add(ol,'li',step);if(rec.suggested_code_or_content!=null)add(item,'pre',rec.suggested_code_or_content);if(l.recheck){const button=add(item,'a',l.recheck,'button secondary');button.href=url(saved.id)+'#service-workbench';}}showDailySequence(root,r);if(!liveDetail)renderDeclineObservations(root,r);const details=add(root,'details','');add(details,'summary',t.input);add(details,'pre',JSON.stringify(r.detail,null,2));for(const limit of r.limits||[])add(root,'p',limit,'muted');journey(root,saved.journey,saved.id);renderRelated(root,r,saved);}
+  if(r.billing){const lang=c.lang==='ua'?'uk':c.lang,stateLabel=lang==='ru'?'Состояние оплаты: ':lang==='uk'?'Стан оплати: ':'Billing state: ',message=lang==='ru'?(r.billing.state==='QUOTE_REQUIRED'?'Нужны отдельные котировка и подтверждение; сохранение этого отчёта не резервирует и не списывает средства.':'Цена или настройки оплаты не подтверждены; платный запуск отключён, списаний нет.'):lang==='uk'?(r.billing.state==='QUOTE_REQUIRED'?'Потрібні окрема пропозиція та підтвердження; збереження звіту не резервує й не списує кошти.':'Ціну або налаштування оплати не підтверджено; платний запуск вимкнено, списань немає.'):(r.billing.state==='QUOTE_REQUIRED'?'A separate quote and confirmation are required; saving this report does not reserve or charge funds.':'Price or billing configuration is not verified: paid dispatch is disabled and no funds are charged.');add(root,'p',stateLabel+codeLabel(r.billing.state)+' · '+message,'billing-state').setAttribute('role','status');}if(l.original)add(root,'p',l.original,'muted report-original');if(l.results)add(root,'h4',l.results);add(root,l.results?'h5':'h4',t.metrics);if(l.no_metrics&&!Object.keys(r.metric_provenance||{}).length)add(root,'p',l.no_metrics);const dl=add(root,'dl','','metrics');const summaryValues=saved.presentation?.metric_values;if(summaryValues)dl.dataset.googleMetrics='';for(const [k,v] of Object.entries(r.metric_provenance||{})){const n=add(dl,'div','');const mt=c.metric_text||{},name=k.split('.').map(p=>mt[p]||p).join(' · ');add(n,'dt',name);const valueNode=add(n,'dd',summaryValues?.[k]??(v.value===null?(mt.missing||'Not measured'):(typeof v.value==='boolean'?(mt[String(v.value)]||String(v.value)):(typeof v.value==='object'?JSON.stringify(v.value):String(v.value))))+' '+(mt[v.unit]||v.unit)+(v.currency?' '+v.currency:''));add(valueNode,'small',(v.period.kind==='ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD'?(mt.period_missing||'Source period not supplied'):v.period.start+' - '+v.period.end)+' · '+sourceName(v.source||r.source)+' · '+codeLabel(v.reliability||''));}renderQueryEvidence(root,r.detail?.query_alignment);const liveDetail=renderDetailGrid(root,saved,r);if(!liveDetail&&r.service==='rank_tracking')renderRankEvidence(root,r.detail);renderSupplementalEvidence(root,r);if(!liveDetail)renderAllocations(root,r.detail);renderComparison(root,r.detail?.metric_comparison,saved.presentation?.comparison_lines);renderEvidence(root,r,saved.url_id);renderConclusion(root,r);const recheck=add(root,'p','');const link=add(recheck,'a',t.recheck);link.href=url(saved.id)+'#service-workbench';add(recheck,'small',t.recheck_scope);if(l.recommendations||r.recommendations?.length)add(root,'h4',l.recommendations?t.recommendations+' · '+l.recommendations:(c.help_labels?t.recommendations+' · '+c.help_labels[1]:t.recommendations));if(l.no_recs&&!r.recommendations?.length)add(root,'p',l.no_recs);for(const [index,rec] of (r.recommendations||[]).entries()){const item=add(root,'details','','recommendation');if(verification)item.id='verification-task-'+index;add(item,'summary',(rec.priority||'')+' · '+(rec.problem||''));add(item,'p',rec.recommended_fix||'');renderRecommendationContract(item,rec);add(item,'pre',JSON.stringify(rec.evidence||{},null,2));const ol=add(item,'ol','');for(const step of rec.implementation_steps||[])add(ol,'li',step);if(rec.suggested_code_or_content!=null)add(item,'pre',rec.suggested_code_or_content);if(l.recheck){const button=add(item,'a',l.recheck,'button secondary');button.href=url(saved.id)+'#service-workbench';}}showDailySequence(root,r);if(!liveDetail)renderDeclineObservations(root,r);renderReportInput(root,saved,r);for(const limit of r.limits||[])add(root,'p',limit,'muted');journey(root,saved.journey,saved.id);renderRelated(root,r,saved);}
  const historyForm=by('service-filter'),historyList=by('service-report-list'),historyNav=by('service-pages');
  const historyStatus=document.createElement('p');
  historyStatus.id='service-history-message';
@@ -1169,7 +1192,9 @@ if(['google_gsc','google_ga4'].includes(data.provider)){normalizeProviderJson(se
    normalizeProviderJson(by('service-select').value,data);
   }else data=collectProfileData(data);preflightDeclineBranch(by('service-select').value,data);const profile=profileSchema(),allowed=new Set(Object.keys(profile.properties||{}));for(const branch of profile.branches||[])for(const key of Object.keys(branch.properties||{}))if(!allowed.has(key))delete data[key];collectServiceHtml(data,allowed);if(inputOrigin)data._input_origin=inputOrigin;collectPageOptions(data);preflightHistory(by('service-select').value,data);if(profileSchema().properties?.content_context)preflightDeclineImportDates(by('service-select').value,data);}catch(error){fail(error?.message||'INVALID_REQUEST',error.field);return;}const service=by('service-select').value;if(service==='search_intent'&&Number(branchSelections[by('service-select').value]||0)===0){data.query=by('service-query').value.trim();if(typeof data.html!=='string'||!data.html.trim()){fail('REQUIRED_HTML');by('service-html').focus();return;}}const body={csrf:c.csrf,project_id:c.project,report_kind:'service',service,data,lang:c.lang},selected=Number(by('selected-url-id').value);if(selected)body.url_id=selected;const fingerprint=JSON.stringify({...body,csrf:undefined});if(new Blob([JSON.stringify({...body,request_key:'0'.repeat(32)})]).size>1100000){fail('REQUEST_TOO_LARGE');return;}const pageUrl=selectedPageUrl();if(selected&&!pageUrl){fail('INVALID_SOURCE_CONTEXT');return;}const generation=selectionGeneration,isCurrent=()=>generation===selectionGeneration&&selectedPageUrl()===pageUrl&&service===by('service-select').value&&selected===Number(by('selected-url-id').value);if(navigator.onLine===false){fail('OFFLINE');return;}const initiatedHere=event.currentTarget.contains(document.activeElement)||document.activeElement===by('service-repeat');let dispatched=false;const trigger=document.activeElement?.id==='service-repeat'?document.activeElement:by('service-run');
   trigger.setAttribute('aria-busy','true');busy=true;by('service-form').setAttribute('aria-busy','true');by('service-run').disabled=true;if(by('service-repeat'))by('service-repeat').disabled=true;show(t.loading);
-  try{if(!retry)throw Error('PENDING_STATE_UNAVAILABLE');body.request_key=await retry.keyFor(fingerprint);if(!isCurrent()){retry.rejected(body.request_key,0);return;}dispatched=true;const response=await fetch(api,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!response.ok){throw Error(await globalThis.AIVPendingRequests.refusal(response,retry,body.request_key,'service-message'));}const saved=await response.json();if(!globalThis.AIVPendingRequests.confirmed(response.status,saved)
+  try{if(!retry)throw Error('PENDING_STATE_UNAVAILABLE');body.request_key=await retry.keyFor(fingerprint);if(!isCurrent()){retry.rejected(body.request_key,0);return;}const headers={'Content-Type':'application/json'};
+   if(c.live_report_details&&Object.hasOwn(detailKeys,service))headers['X-AIV-Report-Details']='compact';
+   dispatched=true;const response=await fetch(api,{method:'POST',credentials:'same-origin',headers,body:JSON.stringify(body)});if(!response.ok){throw Error(await globalThis.AIVPendingRequests.refusal(response,retry,body.request_key,'service-message'));}const saved=await response.json();if(!globalThis.AIVPendingRequests.confirmed(response.status,saved)
     ||!matchesService(saved.saved,service,c.project,selected,pageUrl))throw Error('SERVICE_UNAVAILABLE');
    retry.complete(body.request_key);if(!isCurrent()){backgroundStatus.textContent=backgroundText[0];await history(1,false,true);return;}render(saved.saved);reportNavigation(generation);document.dispatchEvent(new CustomEvent('workbench-saved',{detail:{report_id:saved.report_id,data,lang:c.lang}}));by('service-permalink').hidden=false;by('service-permalink').href=url(saved.report_id);by('service-pdf').hidden=false;by('service-pdf').href=api+'?'+new URLSearchParams({project_id:c.project,report_kind:'service',report_id:saved.report_id,format:'pdf',lang:c.lang});by('service-csv').hidden=false;by('service-csv').href=api+'?'+new URLSearchParams({project_id:c.project,report_kind:'service',report_id:saved.report_id,format:'csv'});window.history.replaceState(null,'',url(saved.report_id));syncServiceLanguages();show(t.saved);
   // The disabled submit button loses focus. Respect navigation during the request.

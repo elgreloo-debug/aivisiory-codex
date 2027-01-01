@@ -21,6 +21,12 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  assert.equal((await ctx.request.get(first+'&google=1')).status(),401);
  await ctx.addCookies([{name:'PHPSESSID',value:fixture.session,url:base}]);
  assert.equal((await ctx.request.get(first+'&google=1&url_id='+fixture.foreign)).status(),403);
+ const savedRoute=first+'&google=1&list=1';
+ assert.equal((await ctx.request.get(savedRoute+'&url_id='+fixture.foreign)).status(),403);
+ for(const invalid of ['list=2','sort=date','dir=DESC','snapshot=-1','snapshot=0001','snapshot=99999999999999999999',
+   'page=100001','page=0','q%5B%5D=bad','q=%FF','q=%0A','q='+'x'.repeat(201),'check=1','psi=1'])
+  assert.equal((await ctx.request.get(savedRoute+'&'+invalid)).status(),422,invalid);
+ assert.equal((await ctx.request.post(savedRoute,{form:{source:'gsc'}})).status(),422);
  assert.equal((await ctx.request.post(first+'&google=1',{form:{source:'gsc',key:''}})).status(),403);
  await p.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
  const resp=await ctx.request.get(first+'&google=1');
@@ -171,7 +177,9 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
   await p.goto(first+'&google=1&lang='+lang);
   await p.locator('#target option').nth(1).waitFor({state:'attached'});
   assert.equal(await p.locator('html').getAttribute('lang'),lang);
-  assert.equal(await p.locator('#find label').innerText().then(v=>v.match(/URL/g)?.length),1);
+  assert.equal(await p.locator('#find label').first().innerText().then(v=>v.match(/URL/g)?.length),1);
+  assert.equal(await p.locator('#saved-order option').count(),4);
+  assert.equal(await p.locator('#next').innerText(),{ru:'↓ Показать ещё',uk:'↓ Показати ще',en:'↓ Show more'}[lang]);
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }
  await p.goto(base+'/aivisiory/analysis-workspace?lang=ru');
@@ -203,6 +211,38 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  await p.locator('#google-page').click();
  await p.locator('#target option').nth(20).waitFor({state:'attached'});
  assert.equal(await p.locator('#scope').textContent(),'https://one.test/item?x=21');
+ const savedSearch=p.locator('#find input[name=q]');
+ const savedOptions=()=>p.locator('#target option').allTextContents();
+ const savedStatus=(shown,total=shown)=>p.locator('#count').filter({hasText:'Сохранено URL · '+shown+' / '+total}).waitFor();
+ const chosen=await p.inputValue('#target');
+ const heldUrl=p.url();
+ const savedRequests=[];
+ const watchSaved=req=>{if(new URL(req.url()).searchParams.get('list')==='1')savedRequests.push(req);};
+ p.on('request',watchSaved);
+ // Hold the first response until a later search has completed. Neither request may send the direct input.
+ await p.fill('#direct-url','https://one.test/private-draft');
+ const staleQuery=u=>u.searchParams.get('list')==='1'&&u.searchParams.get('q')==='x=19';
+ let release;
+ const held=new Promise(resolve=>{release=resolve;});
+ await p.route(staleQuery,async route=>{
+  await held;
+  await route.fulfill({status:403}).catch(()=>{});
+ });
+ await Promise.all([p.waitForRequest(req=>staleQuery(new URL(req.url()))),savedSearch.fill('x=19')]);
+ await savedSearch.fill('X=22');
+ await savedStatus(1);
+ release();
+ await p.unroute(staleQuery);
+ const oneItem=i=>'https://one.test/item?x='+i;
+ assert.deepEqual(await savedOptions(),['Проект · one.test',oneItem(21),oneItem(22)]);
+ assert.equal(await p.inputValue('#target'),chosen);
+ assert.equal(await p.inputValue('#direct-url'),'https://one.test/private-draft');
+ assert.equal(await p.locator('#scope').innerText(),oneItem(21));
+ assert.equal(p.url(),heldUrl);
+ await p.fill('#direct-url',oneItem(21));
+ await savedSearch.fill('');
+ await savedStatus(20,23);
+ assert.equal((await savedOptions()).length,21);
  const connect=s=>p.locator('#'+s+' button').first().click();
  const pick=async(s,key)=>{
   await connect(s);
@@ -414,8 +454,44 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  mode='ok';
  console.log('PASS traffic sources, exact landing URL, domain and page separation');
- await p.click('#next'); await p.getByText(/2 \/ 2/).waitFor();
- await p.selectOption('#target',{index:2});
+ // Local ordering, search, append and collapse are independent of OAuth and the selected report.
+ const googleBefore=calls.length;
+ const oldest=['https://one.test/',...Array.from({length:22},(_,i)=>oneItem(i+1))];
+ const alphabetical=[...oldest].sort();
+ for(const [sort,expected] of [['id_asc',oldest],['url_asc',alphabetical],['url_desc',[...alphabetical].reverse()],['id_desc',[...oldest].reverse()]]){
+  await p.selectOption('#saved-order',sort);
+  await savedStatus(20,23);
+  assert.deepEqual((await savedOptions()).slice(1),expected.slice(0,20));
+  assert.equal(await p.inputValue('#target'),'0');
+ }
+ const appendRequest=p.waitForRequest(req=>{
+  const u=new URL(req.url());
+  return u.searchParams.get('list')==='1'&&u.searchParams.get('page')==='2';
+ });
+ await p.click('#next');
+ await savedStatus(23);
+ const appended=new URL((await appendRequest).url());
+ assert.match(appended.searchParams.get('snapshot'),/^[1-9]\d*$/);
+ assert.deepEqual((await savedOptions()).slice(1),[...oldest].reverse());
+ assert(await p.locator('#next').isHidden());
+ await p.click('#prev');
+ await savedStatus(20,23);
+ assert.equal((await savedOptions()).length,21);
+ await p.click('#next');
+ await savedStatus(23);
+ assert.equal(calls.length,googleBefore);
+ assert(savedRequests.length>=9);
+ for(const req of savedRequests){
+  assert.equal(req.method(),'GET');
+  assert.equal(req.postData(),null);
+  assert.equal(req.headers().authorization,undefined);
+  assert.equal(req.headers()['x-report-session'],undefined);
+  assert(!req.url().includes('private-draft'));
+  for(const key of new URL(req.url()).searchParams.keys())
+   assert(['google','lang','project_id','list','page','q','sort','dir','snapshot'].includes(key));
+ }
+ p.off('request',watchSaved);
+ await p.selectOption('#target',{label:oneItem(1)});
  await p.locator('#gsc dl').waitFor();await p.locator('#ga4 dl').waitFor();
  assert.equal(calls.findLast(c=>!c.ga).body.dimensionFilterGroups[0].filters[0].expression,'https://one.test/item?x=1');
  for(const name of ['gsc','ga4']){
@@ -494,18 +570,22 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  assert.equal(await p.locator('#ga4 .fix-comparison b').count(),0);
  mode='ok';
  console.log('PASS fix comparison, exact URL, periods, missing rows');
- for(const n of [2,1]) {
-  const opts=await p.locator('#target option').evaluateAll(list=>list.slice(1).map(opt=>({id:opt.value,url:opt.text})));
-  for(const opt of opts) {
-   if(opt.id!==await p.inputValue('#target')) {
-    await p.selectOption('#target',opt.id);
-    await p.locator('#gsc dl').waitFor();await p.locator('#ga4 dl').waitFor();
-   }
-   assert.equal(calls.findLast(c=>!c.ga).body.dimensionFilterGroups[0].filters[0].expression,opt.url);
-   assert.equal(calls.findLast(c=>c.ga).body.dimensionFilter.andGroup.expressions[1].filter.stringFilter.value,opt.url.slice('https://one.test'.length));
+ const allSaved=await p.locator('#target option').evaluateAll(list=>list.slice(1).map(opt=>({id:opt.value,url:opt.text})));
+ assert.equal(new Set(allSaved.map(o=>o.id)).size,23);
+ assert.deepEqual(allSaved.map(o=>o.url),[...oldest].reverse());
+ for(const opt of allSaved){
+  if(opt.id!==await p.inputValue('#target')){
+   await p.selectOption('#target',opt.id);
+   await p.locator('#gsc dl').waitFor();await p.locator('#ga4 dl').waitFor();
   }
-  if(n===2){await p.click('#prev');await p.getByText(/1 \/ 2/).waitFor();}
+  assert.equal(calls.findLast(c=>!c.ga).body.dimensionFilterGroups[0].filters[0].expression,opt.url);
+  assert.equal(calls.findLast(c=>c.ga).body.dimensionFilter.andGroup.expressions[1].filter.stringFilter.value,opt.url.slice('https://one.test'.length));
  }
+ await p.click('#prev');
+ await savedStatus(20,23);
+ assert.equal(await p.locator('#target option:checked').innerText(),'https://one.test/');
+ assert.equal(await p.locator('#scope').innerText(),'https://one.test/');
+ console.log('PASS saved URLs, all four orders, 23 exact GSC/GA4 targets, stable selected URL after collapse');
  mode='basic';await period('ga4',365);
  await p.getByText(/только базовые показатели/).waitFor();
  assert.equal(await p.locator('#ga4 dd').count(),2);
@@ -749,7 +829,7 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  await p.fill('#domain','four.test');await p.click('#open-project');
  await p.locator('#heading').getByText('four.test').waitFor();
  // Project creation saves the homepage, but the report starts at project scope.
- const savedCount=n=>p.locator('#count').filter({hasText:new RegExp('^1 / 1 · Сохранено URL '+n+'$')}).waitFor();
+ const savedCount=n=>savedStatus(n);
  await savedCount(1);
  const fourthProject=new URL(p.url()).searchParams.get('project_id');
  assert(Number(fourthProject)>0&&![fixture.first,fixture.second].map(String).includes(fourthProject));
@@ -759,7 +839,6 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  assert.match(homeId,/^[1-9]\d*$/);
  const findSaved=p.locator('#find input[name=q]');
  await findSaved.fill('/not-saved');
- await p.click('#find button');
  await p.locator('#count').filter({hasText:/^Совпадений нет$/}).waitFor();
  assert.deepEqual(await p.locator('#target option').allTextContents(),['Проект · four.test']);
  await findSaved.fill('');
@@ -781,6 +860,12 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  await p.getByText(/URL не сохранён/).waitFor();
  assert.equal(await p.inputValue('#target'),'live');
  assert(!new URL(p.url()).searchParams.has('url_id'));
+ await findSaved.fill('missing-url');
+ await p.locator('#count').filter({hasText:/^Совпадений нет$/}).waitFor();
+ assert.equal(await p.inputValue('#target'),'live');
+ assert.equal(await p.inputValue('#direct-url'),'https://four.test/check?x=1');
+ await findSaved.fill('');
+ await savedCount(1);
  await p.getByRole('button',{name:'Сохранить страницу'}).click();
  await p.waitForURL(u=>Number(u.searchParams.get('url_id'))>0);
  await savedCount(2);
@@ -795,6 +880,18 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  assert.equal(await p.locator('#target option[value="'+homeId+'"]').textContent(),'https://four.test/');
  assert.deepEqual(errors,[]);
  console.log('PASS new project homepage, empty filtered list, exact URL save and reload');
+ const listRoute=u=>u.origin===base&&u.searchParams.get('list')==='1';
+ for(const status of [401,403]){
+  await p.route(listRoute,route=>route.fulfill({status}));
+  await findSaved.fill('check');
+  await p.locator('#count').filter({hasText:'HTTP '+status}).waitFor();
+  assert.equal(await p.locator('#target option').count(),0);
+  assert(await findSaved.isDisabled());
+  assert.equal(await p.locator('#ga4 dl,#gsc dl,#google-pages tbody tr').count(),0);
+  await p.unroute(listRoute);
+  await p.reload();
+  await savedCount(2);
+ }
  console.log('PASS Pacific month boundaries, leap year, filtered JSON, access recheck on both exports');
  console.log('PASS 3 pagination cycles, two valid second pages, filtered GSC sites, keyboard tables');
  console.log('PASS 2 projects, scoped pages, OAuth consent, reports, paging, errors, isolation and disconnect',calls.length,'details',detailCalls.length,'pages',pageCalls.length);

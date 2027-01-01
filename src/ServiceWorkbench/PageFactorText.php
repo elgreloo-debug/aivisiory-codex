@@ -5,6 +5,9 @@ namespace AIVisiory\ServiceWorkbench;
 final class PageFactorText
 {
     private const TIPS=[
+        'P05'=>['Check whether clicks fell at least 20% over five days, with declines on at least three of four transitions.',
+            'Проверьте, упали ли клики за пять дней минимум на 20% со снижением хотя бы в трёх из четырёх переходов.',
+            'Перевірте, чи впали кліки за п’ять днів щонайменше на 20% зі зниженням хоча б у трьох із чотирьох переходів.'],
         'O01'=>['Check the property, query and date.','Проверьте ресурс, запрос и дату.','Перевірте ресурс, запит і дату.'],
         'O02'=>['Check property sessions and time zone.','Сверьте сеансы и часовой пояс ресурса.','Звірте сеанси й часовий пояс ресурсу.'],
         'O14'=>['Check closed periods, filters and metrics.','Сверьте завершённые интервалы, фильтры и метрики.','Звірте завершені періоди, фільтри й метрики.'],

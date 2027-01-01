@@ -43,12 +43,15 @@ final class ExportReport
         $saved=[];
         $status=null;
         $saveSearch=isset($_POST['save_search']);
+        $confirmPageDays=array_key_exists('confirm_page_days',$_POST);
         $saveGa=isset($_POST['save_ga4']);
         $saveConversion=isset($_POST['save_conversion']);
         $saveLinks=isset($_POST['save_links']);
-        if ($saveSearch || $saveGa || $saveConversion || $saveLinks) {
+        if ($saveSearch || $saveGa || $saveConversion || $saveLinks || $confirmPageDays) {
 
-            if (($saveLinks && ($_POST['save_links']!=='1' || empty($reports['links']))) ||
+            if ($confirmPageDays && (!$saveSearch || $_POST['confirm_page_days']!=='1')) {
+                $status='page_days';
+            } elseif (($saveLinks && ($_POST['save_links']!=='1' || empty($reports['links']))) ||
                 ($saveSearch && ($_POST['save_search']!=='1' || empty($reports['gsc']))) ||
                 ($saveGa && ($_POST['save_ga4']!=='1' || empty($reports['ga4']))) ||
                 ($saveConversion && ($_POST['save_conversion']!=='1' || empty($reports['landing']) || empty($reports['gsc']))) ||
@@ -60,12 +63,13 @@ final class ExportReport
                     $saved=SearchExportHistory::save($db,$tenant,$user,$project,$host,$lang,
                         $saveSearch?$reports['gsc']:null,$_POST['export_key'],$saveGa?$reports['ga4']:null,
                         $saveConversion?['search'=>$reports['gsc'],'landing'=>$reports['landing']]:null,
-                        $saveLinks?$reports['links']:null);
+                        $saveLinks?$reports['links']:null,$confirmPageDays);
                 } catch (\InvalidArgumentException|\DomainException $e) {
                     $status=match($e->getMessage()){
                         SearchExportScope::FILTERED=>'filtered',
                         SearchExportScope::UNREGISTERED=>'unregistered',
                         SearchExportScope::MIXED=>'mixed',
+                        ConfirmedPageDays::INVALID=>'page_days',
                         default=>'failed'
                     };
                 } catch (\RuntimeException $e) {
@@ -157,6 +161,13 @@ if (!$offline && $project>0) {
 <section id="search-history">
 <h2><?=$t('Проверки в истории проекта','Перевірки в історії проєкту','Checks in project history')?></h2>
 <p><?=$t('Откройте результат для просмотра, PDF или CSV. Исходные файлы не сохранены.','Відкрийте результат для перегляду, PDF або CSV. Вихідні файли не збережено.','Open a result to view it or export PDF or CSV. Source files were not saved.')?></p>
+<?php if (($search['scope']['kind']??null)==='page' && in_array('decline_detection',array_column($saved,'service'),true)): ?>
+<p data-confirmed-page-days="5"><?=$t(
+    'P05 · Проверены клики за последние 5 дней выгрузки. Полноту данных и отсутствие семплирования подтвердил пользователь.',
+    'P05 · Перевірено кліки за останні 5 днів експорту. Повноту даних і відсутність семплювання підтвердив користувач.',
+    'P05 · Checked clicks for the last 5 days of the export. The user declared the data complete and unsampled.'
+)?></p>
+<?php endif ?>
 <?php foreach ($saved as $item):
 $name=\AIVisiory\ServiceWorkbench\Catalog::title($item['service'],$lang);
 $href=\AIVisiory\ServiceWorkbench\Text::link($project,$lang,$item['id']).'#service-content'; ?>
@@ -168,6 +179,10 @@ $href=\AIVisiory\ServiceWorkbench\Text::link($project,$lang,$item['id']).'#servi
 <p><?=$t('Данные из файлов. Отчёт не сохраняется в истории.','Дані з файлів. Звіт не зберігається в історії.','File data. This report is not saved in history.')?></p>
 <?php if ($status): ?>
 <p role="alert"><?=match($status){
+    'page_days'=>$t(
+        'Для P05 выберите сохранение Search Console. Нужен веб-поиск по одному точному URL без других фильтров и минимум 5 полных дней подряд. Исключите сегодняшний день по тихоокеанскому времени.',
+        'Для P05 виберіть збереження Search Console. Потрібен вебпошук за однією точною URL-адресою без інших фільтрів і щонайменше 5 повних днів поспіль. Виключіть сьогоднішній день за тихоокеанським часом.',
+        'To check P05, select Save Search Console. Use Web search for one exact URL with no extra filters and at least 5 consecutive complete days. Exclude today in Pacific time.'),
     'filtered'=>$t('Фильтры ограничивают выборку. Для сохранения выберите веб-поиск без дополнительных фильтров или укажите один точный URL.','Фільтри обмежують вибірку. Для збереження виберіть веб-пошук без додаткових фільтрів або вкажіть одну точну URL-адресу.','This export is filtered. To save it, use Web search with no extra filters or one exact URL.'),
     'mixed'=>$t('Для сравнения с GA4 нужен отчёт Search Console по всему проекту. Снимите отметку «Трафик без результата», чтобы сохранить отчёт страницы отдельно.','Для порівняння з GA4 потрібен звіт Search Console за всім проєктом. Зніміть позначку «Трафік без результату», щоб зберегти звіт сторінки окремо.','The GA4 comparison requires a project-wide Search Console report. Deselect the conversion comparison to save the page separately.'),
     'unregistered'=>$t('Сначала добавьте точный адрес из отчёта в проект, затем повторите импорт.','Спочатку додайте точну адресу зі звіту до проєкту, потім повторіть імпорт.','Add the exact URL from this report to the project, then retry the import.'),

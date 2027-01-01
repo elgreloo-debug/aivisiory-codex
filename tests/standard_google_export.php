@@ -310,3 +310,67 @@ $decline=Executor::run('decline_detection',['history'=>[['date'=>'2026-12-01','v
 verifyExport(count($decline['recommendations'])===1 && $decline['recommendations'][0]['factor']===[]
     && $decline['checks'][0]['factors']===[]);
 echo "PASS GSC filters, separate page and project totals, adjacent calendar weeks, scoped decline alerts\n";
+
+require_once __DIR__.'/../src/Google/ConfirmedPageDays.php';
+use AIVisiory\Google\ConfirmedPageDays;
+use AIVisiory\ServiceWorkbench\ServiceInputProtocol;
+$pageUrl='https://large.example/Tea';
+$pageFilter="Filter,Value\nSearch type,Web\nPage,$pageUrl\n";
+$pageZip=static function(array $counts,string $start='2020-03-06')use($tables,$pageFilter,$pageUrl):array {
+    $chart="Date,Clicks,Impressions,CTR,Position\n";
+    $date=new DateTimeImmutable($start,new DateTimeZone('UTC'));
+    foreach($counts as $count){
+        $chart.=$date->format('Y-m-d').",$count,100,$count%,5\n";
+        $date=$date->modify('+1 day');
+    }
+    $sum=array_sum($counts);
+    $total=100*count($counts);
+    $ctr=round(100*$sum/$total,2);
+    return ['chart'=>$chart,'filters'=>$pageFilter,
+        'pages'=>"Top pages,Clicks,Impressions,CTR,Position\n$pageUrl,$sum,$total,$ctr%,5\n"]+$tables;
+};
+$confirmed=static fn(array $search)=>ConfirmedPageDays::fromExport($search,'large.example');
+$counts=[3,100,95,90,85,80];
+$archive=$pageZip($counts);
+$exact=parseExport($archive);
+foreach(['en','ru','uk'] as $language){
+    foreach([[80,'NEEDS_REVIEW'],[81,'OBSERVED'],[0,'NOT_MEASURED']] as [$end,$status]){
+        $days=$counts;
+        if(!$end)$days[1]=0;
+        else $days[5]=$end;
+        $bound=$confirmed(parseExport($pageZip($days)));
+        $input=ServiceInputProtocol::normalize('decline_detection',$bound->input);
+        $report=Executor::run('decline_detection',$input,7,$language,['url'=>$pageUrl]);
+        verifyExport($report['url']===null && $report['scope']==='SUPPLIED_DATASET');
+        $result=$bound->bind($report,$pageUrl,$input,$language);
+        $factor=array_column($result['checks'],null,'code')['P05'];
+        verifyExport($result['scope']==='SELECTED_SUPPLIED_PAGE' && $result['url']===$pageUrl
+            && $result['source']==='USER_IMPORTED' && $result['billing_status']==='NOT_BILLABLE'
+            && $factor['status']===$status && $factor['evidence']['source']==='USER_DECLARED'
+            && $factor['evidence']['values']===array_slice($days,-5)
+            && $factor['evidence']['period']['start']==='2020-03-07' && $factor['evidence']['period']['end']==='2020-03-11'
+            && $factor['evidence']['timezone']==='America/Los_Angeles' && !$factor['evidence']['independently_verified']
+            && $result['recommendations']===[] && $result['detail']['alerts']===[]
+            && isset($result['detail']['sustained_decline'])===($end===80));
+        rejectedExport(fn()=>$bound->bind($report,strtolower($pageUrl),$input,$language));
+        $unknown=$report;
+        unset($unknown['detail']['data_quality']['declared_contexts']['dataset']['sampled']);
+        rejectedExport(fn()=>$bound->bind($unknown,$pageUrl,$input,$language));
+    }
+}
+foreach(["Filter,Value\nSearch type,Web\n",$pageFilter."Device,Mobile\n",$pageFilter."Page,$pageUrl\n"] as $bad)
+    rejectedExport(fn()=>$confirmed(parseExport(['filters'=>$bad]+$archive)));
+rejectedExport(fn()=>$confirmed($s));
+rejectedExport(fn()=>$confirmed(parseExport($pageZip([90,80,70,60]))));
+rejectedExport(fn()=>ConfirmedPageDays::fromExport($exact,'arge.example'));
+rejectedExport(fn()=>parseExport(['chart'=>$archive['chart']."2020-03-08,95,100,95%,5\n"]+$archive));
+$gap=$exact;
+unset($gap['days']['2020-03-07']);
+rejectedExport(fn()=>$confirmed($gap));
+foreach(['-5 days','-4 days','-3 days'] as $delta){
+    $start=(new DateTimeImmutable('today',new DateTimeZone('America/Los_Angeles')))->modify($delta);
+    $recent=parseExport($pageZip([100,95,90,85,80],$start->format('Y-m-d')));
+    if($delta==='-5 days')$confirmed($recent);
+    else rejectedExport(fn()=>$confirmed($recent));
+}
+echo "PASS P05 exact URL, latest five closed Pacific days, DST, mixed filters, duplicates, unknown quality and zero baseline\n";

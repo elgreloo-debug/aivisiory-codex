@@ -7,13 +7,14 @@ require_once __DIR__.'/HistoryFilters.php';
 require_once __DIR__.'/Executor.php';require_once __DIR__.'/ReportBudget.php';require_once __DIR__.'/../LocalAnalysis/LocalReportStore.php';require_once __DIR__.'/../LocalAnalysis/WorkspaceText.php';
 use AIVisiory\LocalAnalysis\LocalReportStore;
 use AIVisiory\Security\Security;
+use AIVisiory\Google\ConfirmedPageDays;
 final class Store {
  public static function save(\PDO $db,int $tenant,int $user,int $project,string $service,array $data,string $key,string $lang='en',?int $urlId=null):array {return self::saveInternal($db,$tenant,$user,$project,$service,$data,$key,$lang,$urlId,false,[]);}
- public static function saveWithinTransaction(\PDO $db,int $tenant,int $user,int $project,string $service,array $data,string $key,string $lang='en',array $execution=[],?int $urlId=null):array{return self::saveInternal($db,$tenant,$user,$project,$service,$data,$key,$lang,$urlId,true,$execution);}
+ public static function saveWithinTransaction(\PDO $db,int $tenant,int $user,int $project,string $service,array $data,string $key,string $lang='en',array $execution=[],?int $urlId=null,?ConfirmedPageDays $pageDays=null):array{return self::saveInternal($db,$tenant,$user,$project,$service,$data,$key,$lang,$urlId,true,$execution,pageDays:$pageDays);}
  public static function savePageSpeedResult(\PDO $db,int $tenant,int $user,int $project,int $page,array $result,string $lang):array {
   return self::saveInternal($db,$tenant,$user,$project,'pagespeed',$result['workbench'],bin2hex(random_bytes(16)),$lang,$page,true,[],$result);
  }
- private static function saveInternal(\PDO $db,int $tenant,int $user,int $project,string $service,array $data,string $key,string $lang,?int $urlId,bool $join,array $execution,?array $psi=null):array {
+ private static function saveInternal(\PDO $db,int $tenant,int $user,int $project,string $service,array $data,string $key,string $lang,?int $urlId,bool $join,array $execution,?array $psi=null,?ConfirmedPageDays $pageDays=null):array {
   $data=ServiceInputProtocol::normalize($service,$data);Catalog::get($service);Input::clean($data);if(isset($data['html'])&&$urlId===null)throw new \InvalidArgumentException('SAVED_URL_REQUIRED');if(!preg_match('/^[a-f0-9]{32}$/D',$key)||($data!==[]&&array_is_list($data))||strlen(\AIVisiory\Serialization\Json::encode($data,JSON_THROW_ON_ERROR))>1048576)throw new \InvalidArgumentException('INVALID_SERVICE_INPUT');$lang=\AIVisiory\LocalAnalysis\WorkspaceText::locale($lang);if($join&&!$db->inTransaction()||!$join&&$db->inTransaction())throw new \LogicException('TRANSACTION_CONFLICT');if(!$join)$db->beginTransaction();
   try{Security::lockProjectAccess($db,$tenant,$user,$project,activeOnly:true);$context=[];
    if($urlId!==null){if($urlId<1)throw new \InvalidArgumentException('INVALID_URL');$q=$db->prepare('SELECT pu.url FROM project_urls pu JOIN projects p ON p.id=pu.project_id AND p.tenant_id=pu.tenant_id WHERE pu.id=? AND pu.tenant_id=? AND pu.project_id=? FOR UPDATE');$q->execute([$urlId,$tenant,$project]);$url=$q->fetchColumn();if(!is_string($url))throw new \RuntimeException('FORBIDDEN');$context['url']=$url;}
@@ -29,6 +30,8 @@ final class Store {
     $context['stored_page_scope']=$urlId!==null && ($reference['result']['url']??null)===$context['url'];
    }
    $baseVersion=Executor::version($service,$data);$methodVersion=$execution?'groq-worker-'.substr(hash('sha256',$baseVersion.'|'.($execution['task_contract_version']??'legacy-generic')),0,24):$baseVersion;$digest=hash('sha256',\AIVisiory\Serialization\Json::encode([$service,$urlId,$context['url']??null,$data,$lang,$methodVersion],JSON_THROW_ON_ERROR),true);
+   // Keep generic imported histories separate from confirmed GSC page checks, including replays.
+   if($pageDays!==null)$digest=hash('sha256','gsc-page-days-v1/'.$digest,true);
    // Membership and project rows already serialize this scope. In a fresh transaction
    // this is the first consistent read. Locking a missing unique key would also lock
    // the gap shared by unrelated tenants. A caller-owned transaction may have an
@@ -53,6 +56,7 @@ final class Store {
     $context['stored_page_scope']=$urlId!==null;
    }
    $result=Executor::run($service,$data,$project,$lang,$context);
+   if($pageDays!==null)$result=$pageDays->bind($result,$context['url']??null,$data,$lang);
    // Use the authorized report actually compared, never the previous entry in history.
    if($service==='fix_verification'&&isset($result['detail']['comparison'],$context['report']['id'])){
     $result['detail']['baseline_report_id']=(int)$context['report']['id'];

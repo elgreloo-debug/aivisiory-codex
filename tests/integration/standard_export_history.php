@@ -133,10 +133,62 @@ try {
     $overview=\AIVisiory\Dashboard\ProjectOverview::load($db,$f->tenant,$f->user,$project,'all',1);
     assertSearchHistory((int)$overview['imports']['gsc']['id']!==$pageRuns[0]['id']);
     echo "PASS Exact GSC URL, same-page keyword suggestions, independent imports and safe replay\n";
+    $closed=['scope'=>$pageInput['scope'],'start'=>'2020-03-06','end'=>'2020-03-11','queries'=>$input['queries'],
+        'pages'=>[$url=>['clicks'=>453,'impressions'=>600,'position'=>5]]];
+    foreach([3,100,95,90,85,80] as $i=>$clicks){
+        $closed['days'][sprintf('2020-03-%02d',6+$i)]=['clicks'=>$clicks,'impressions'=>100,'position'=>5];
+    }
+    $confirmedKey=bin2hex(random_bytes(16));
+    $saveConfirmed=static fn($report,$nonce,$comparison=null)=>SearchExportHistory::save(
+        $db,$f->tenant,$f->user,$project,'large.example','ru',$report,$nonce,
+        conversion:$comparison,confirmPageDays:true
+    );
+    foreach(['https://large.example/tea','https://other.example/Tea'] as $badUrl){
+        $badPage=['scope'=>['kind'=>'page','url'=>$badUrl],'pages'=>[$badUrl=>$closed['pages'][$url]]]+$closed;
+        try{
+            $saveConfirmed($badPage,$confirmedKey);
+            throw new LogicException('Accepted a mismatched page for P05');
+        }catch(InvalidArgumentException $error){
+            assertSearchHistory($error->getMessage()===($badUrl===strtolower($url)?'GSC_PAGE_NOT_REGISTERED':'GSC_PAGE_DAYS_REQUIRED'));
+        }
+    }
+    try{
+        $saveConfirmed($closed,$confirmedKey,['search'=>$input,'landing'=>[]]);
+        throw new LogicException('Mixed project and confirmed page input');
+    }catch(InvalidArgumentException $error){
+        assertSearchHistory($error->getMessage()==='GSC_MIXED_SCOPE');
+    }
+    assertSearchHistory(!$db->inTransaction() && $count()===15);
+    $normal=$save($closed,$confirmedKey);
+    assertSearchHistory(array_column($normal,'service')===['gsc','gsc_queries'] && $count()===17);
+    $confirmed=$saveConfirmed($closed,$confirmedKey);
+    assertSearchHistory($count()===18 && array_column($confirmed,'service')===['gsc','gsc_queries','decline_detection']
+        && array_column($confirmed,'replayed')===[true,true,false]);
+    $private=Store::get($db,$f->tenant,$f->user,$project,$confirmed[2]['id']);
+    $result=$private['result'];
+    $factor=array_column($result['checks'],null,'code')['P05'];
+    assertSearchHistory((int)$private['url_id']===$id && $result['url']===$url && $result['scope']==='SELECTED_SUPPLIED_PAGE'
+        && $result['billing_status']==='NOT_BILLABLE' && $private['source']==='USER_IMPORTED'
+        && $result['detail']['sustained_decline']['values']===[100,95,90,85,80] && $result['detail']['alerts']===[]
+        && $factor['status']==='NEEDS_REVIEW' && $factor['evidence']['source']==='USER_DECLARED'
+        && $factor['evidence']['independently_verified']===false && $factor['evidence']['sampled']===false);
+    $again=$saveConfirmed($closed,$confirmedKey);
+    assertSearchHistory(array_column($again,'id')===array_column($confirmed,'id') && array_column($again,'replayed')===[true,true,true]);
+    assertSearchHistory(array_column($normal,'id')===array_column($save($closed,$confirmedKey),'id') && $count()===18);
+    $new=$saveConfirmed($closed,bin2hex(random_bytes(16)));
+    assertSearchHistory(array_column($new,'replayed')===[false,false,false] && $count()===21);
+    echo "PASS GSC page P05 opt-in, exact registration, mixed scopes, declaration, retries and fresh runs\n";
     foreach (['second.example','large.example'] as $host) {
         if ($host==='large.example') {
             $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE project_id=? AND user_id=?')
                ->execute([$project,$f->user]);
+            try {
+                $saveConfirmed($closed,$confirmedKey);
+                throw new LogicException('Allowed revoked page replay');
+            } catch (RuntimeException $error) {
+                assertSearchHistory($error->getMessage()==='FORBIDDEN');
+            }
+            assertSearchHistory(!$db->inTransaction() && $count()===21);
         }
         try {
             $save($input,$key,$host);
@@ -144,7 +196,7 @@ try {
         } catch (RuntimeException $error) {
             assertSearchHistory($error->getMessage()==='FORBIDDEN');
         }
-        assertSearchHistory(!$db->inTransaction() && $count()===15);
+        assertSearchHistory(!$db->inTransaction() && $count()===21);
     }
     echo "PASS Search Console transaction, rollback, duplicate, new run, origin, access and billing\n";
 } finally {

@@ -348,6 +348,16 @@ $destinations['google-sources']='GSC · GA4';
 <?php if(class_exists(ZipArchive::class)): ?>
 <label><input type="checkbox" name="save_conversion" value="1"> <?=$jump('Сохранить итоги «Трафик без результата» без адресов страниц. Нужны ZIP Search Console и CSV целевых страниц за один период.','Зберегти підсумки «Трафік без результату» без адрес сторінок. Потрібні ZIP Search Console і CSV цільових сторінок за один період.','Save traffic and conversion totals without page paths. Use a Search Console ZIP and a landing page CSV for the same dates.')?></label>
 <label><input type="checkbox" name="save_search" value="1"> <?=$jump('Сохранить итоги по дням, запросы и проверки Search Console','Зберегти підсумки за днями, запити й перевірки Search Console','Save Search Console daily totals, queries and checks')?></label>
+<div class="page-days" id="confirm-page-days">
+<label><input type="checkbox" name="confirm_page_days" value="1" autocomplete="off" aria-describedby="page-days-hint">
+<span><?=$jump('Проверить снижение кликов на одной странице','Перевірити спад кліків на одній сторінці','Check one page for a decline in clicks')?>
+<small><?=$jump('Подтверждаю, что выгрузка содержит полные данные без выборки за все указанные дни.',
+'Підтверджую, що експорт містить повні дані без вибірки за всі вказані дні.',
+'I confirm the export contains complete, unsampled data for every day in the range.')?></small></span></label>
+<p id="page-days-hint"><?=$jump('Сохраните итоги Search Console для точного URL. Сравним последние 5 дней выгрузки. Нужны дни подряд, завершившиеся по тихоокеанскому времени США.',
+'Збережіть підсумки Search Console для точної URL-адреси. Порівняємо останні 5 днів експорту. Потрібні дні поспіль, які завершилися за тихоокеанським часом США.',
+'Save Search Console results for an exact page URL. We compare the last 5 days in the export. Days must be consecutive and complete in US Pacific time.')?></p>
+</div>
 <?php endif ?>
 <label><input type="checkbox" name="save_ga4" value="1"> <?=$jump('Сохранить сводку GA4 без названий страниц','Зберегти підсумки GA4 без назв сторінок','Save GA4 totals without page titles')?></label>
 <p class="muted"><?=$jump('Исходные файлы не сохраняются.','Вихідні файли не зберігаються.','Source files are not saved.')?></p>

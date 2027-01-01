@@ -4,6 +4,20 @@
  const c=JSON.parse(configNode.textContent);if(!c.project)return;
  const t=c.text,byId=id=>document.getElementById(id),message=byId('workflow-message');
  const add=(parent,tag,text,className='')=>{const node=document.createElement(tag);node.textContent=String(text);if(className)node.className=className;parent.append(node);return node;};
+ const confirmPanel=byId('confirm-page-days');
+ if(confirmPanel){
+  const form=confirmPanel.closest('form'),save=form.elements.save_search,consent=form.elements.confirm_page_days;
+  const syncConsent=()=>{
+   confirmPanel.hidden=!save.checked;
+   consent.disabled=!save.checked;
+   consent.checked=false;
+  };
+  save.addEventListener('change',syncConsent);
+  form.elements.gsc.addEventListener('change',syncConsent);
+  form.addEventListener('reset',()=>queueMicrotask(syncConsent));
+  window.addEventListener('pageshow',syncConsent);
+  syncConsent();
+ }
  function openPageSpeed(){
   const exports=byId('standard-google-export');
   if(exports&&location.hash==='#standard-google-export')exports.open=true;

@@ -37,24 +37,41 @@ final class ProjectReports
         return str_starts_with($url,'https://'.$host.'/') && UrlIntake::normalize($url,$host)===$url;
     }
 
-    public static function pages(\PDO $db, int $tenant, int $project, string $host, int $page, string $term): array
+    /** Keep the first page's upper ID bound across appends, even when sorting by URL. */
+    public static function pages(\PDO $db, int $tenant, int $project, string $host, int $page, string $term,
+                                 string $sort='id', string $dir='desc', int $snapshot=0): array
     {
-        if ($page<1 || $page>100000 || strlen($term)>800) throw new \InvalidArgumentException();
+        if ($page<1 || $page>100000 || $snapshot<0 || !in_array($sort,['id','url'],true)
+            || !in_array($dir,['asc','desc'],true) || strlen($term)>800 || !mb_check_encoding($term,'UTF-8')
+            || mb_strlen($term,'UTF-8')>200 || preg_match('/\p{Cc}/u',$term)) throw new \InvalidArgumentException();
         $where=' FROM project_urls WHERE tenant_id=? AND project_id=? AND url LIKE ?';
         $args=[$tenant,$project,'https://'.$host.'/%'];
+        $term=trim($term);
         if ($term!=='') {
-            $where.=' AND LOCATE(?,url)>0';
+            $where.=' AND LOCATE(?,url COLLATE utf8mb4_unicode_ci)>0';
             $args[]=$term;
         }
-        $count=$db->prepare('SELECT COUNT(*)'.$where);
+        if ($snapshot) {
+            $where.=' AND id<=?';
+            $args[]=$snapshot;
+        }
+        $count=$db->prepare('SELECT COUNT(*),COALESCE(MAX(id),0)'.$where);
         $count->execute($args);
-        $total=(int)$count->fetchColumn();
+        [$total,$max]=$count->fetch(\PDO::FETCH_NUM);
+        $total=(int)$total;
+        if (!$snapshot) {
+            $snapshot=(int)$max;
+            $where.=' AND id<=?';
+            $args[]=$snapshot;
+        }
         $pages=max(1,(int)ceil($total/20));
         $page=min($page,$pages);
-        $q=$db->prepare('SELECT id,url'.$where.' ORDER BY id DESC LIMIT 20 OFFSET '.(($page-1)*20));
+        $order=$dir==='asc'?'ASC':'DESC';
+        $order=($sort==='url'?"url COLLATE utf8mb4_unicode_ci $order, ":'')."id $order";
+        $q=$db->prepare('SELECT id,url'.$where.' ORDER BY '.$order.' LIMIT 20 OFFSET '.(($page-1)*20));
         $q->execute($args);
         $items=array_values(array_filter($q->fetchAll(\PDO::FETCH_ASSOC),static fn($row)=>self::matches($row['url'],$host)));
-        return compact('items','page','pages','total');
+        return compact('items','page','pages','total','snapshot','sort','dir');
     }
 
     public static function target(\PDO $db, int $tenant, int $project, string $host, int $page): string

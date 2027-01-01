@@ -71,6 +71,16 @@ final class ReportLocale
             $checks[$check['code']][$signature]=$check;
         }
         $patch=[];
+        if($values=MetricText::googleSummary($r,$lang))$patch['metric_values']=$values;
+        // The freshly saved report must identify the series even when there are
+        // no individual alerts or recommendations. Match the permanent HTML.
+        if(($r['service']??null)==='decline_detection'&&is_array($r['detail']['content_context']??null)){
+            try{
+                $patch['decline_context_lines']=DeclineContentContext::lines($r['detail']['content_context'],$lang);
+            }catch(\InvalidArgumentException){
+                // Do not invent context for a historical, incomplete series.
+            }
+        }
         if($summary=VerificationSummary::build($r,$lang)){
             $patch['verification']=$summary;
             $comparison=$r['detail']['metric_comparison']??null;
