@@ -56,6 +56,25 @@ foreach(['ga4','gsc'] as $service){
         $args=[$db,$f->tenant,$f->user];
         $scope=[...$args,$f->projects[0]];
         try{
+            if(!$ga){
+                $sample=[$rows[0]];
+                for($i=1;$i<501;$i++)$sample[]=array_replace($rows[0],['query'=>'term '.$i]);
+                $sample[]=array_replace($rows[0],['country'=>'all']);
+                $bad=json_encode($sample,JSON_THROW_ON_ERROR);
+                $key=bin2hex(random_bytes(16));
+                $header=['service'=>'gsc','project_id'=>$f->projects[0],'request_key'=>$key,
+                    'format'=>'json','metadata'=>$metadata,'sha256'=>hash('sha256',$bad)];
+                try{
+                    importDocument($args,$kind,$header,$bad);
+                    throw new LogicException('Overlapping GSC file accepted');
+                }catch(InvalidArgumentException $e){
+                    checkResult($e->getMessage()==='OVERLAPPING_GSC_ROWS','expected subtotal conflict, got '.$e->getMessage());
+                }
+                $table=$kind==='batch'?'service_import_sessions':'large_datasets';
+                $q=$db->prepare("SELECT COUNT(*) FROM $table WHERE project_id=? AND request_key=?");
+                $q->execute([$f->projects[0],$key]);
+                checkResult((int)$q->fetchColumn()===0,'no state after a rejected file');
+            }
             foreach($formats as $name=>$bytes){
                 if($kind==='batch'&&in_array($name,['ndjson','jsonl'],true))continue;
                 $format=str_starts_with($name,'csv')?'csv':$name;
@@ -95,6 +114,44 @@ foreach(['ga4','gsc'] as $service){
                 }
                 if($kind==="large")LargeDataset::erase(...[...$scope,$id]);
                 ++$files;
+            }
+            if(!$ga){
+                // A separate query for each prior segment keeps the pairs independent.
+                $segments=[];
+                foreach(['all','desktop','mobile'] as $device)foreach(['all','pol','ukr'] as $country)
+                    $segments[]=compact('device','country');
+                $seed=[];
+                foreach($segments as $i=>$part)$seed[]=array_replace($rows[0],$part,['query'=>'item '.$i]);
+                $large=$kind==='large';
+                $batch=\AIVisiory\ServiceWorkbench\BatchImport::class;
+                $request=bin2hex(random_bytes(16));
+                $start=$large?LargeDataset::create(...[...$scope,'gsc',$metadata,hash('sha256',json_encode($seed)),$request])
+                    :$batch::create(...[...$scope,'gsc',$metadata,$request]);
+                $id=$start['id'];
+                if($large)LargeDataset::append(...[...$scope,$id,0,$seed]);
+                else $batch::append(...[...$scope,$id,0,['rows'=>$seed]]);
+                foreach($segments as $i=>$before)foreach($segments as $after){
+                    $cross=$before!==$after;
+                    foreach($before as $field=>$value)
+                        if($value!=='all'&&$after[$field]!=='all'&&$value!==$after[$field])$cross=false;
+                    try{
+                        \AIVisiory\ServiceWorkbench\SearchScope::checkChunk($db,$id,[array_replace($seed[$i],$after)],$large);
+                        checkResult(!$cross,'missed SQL segment overlap');
+                    }catch(InvalidArgumentException $e){
+                        checkResult($cross&&$e->getMessage()==='OVERLAPPING_GSC_ROWS','unrelated SQL segment blocked');
+                    }
+                }
+                $table=$large?'large_dataset_rows':'service_import_row_keys';
+                $column=$large?'dataset_id':'session_id';
+                $db->prepare("UPDATE $table SET gsc_scope=NULL WHERE $column=?")->execute([$id]);
+                try{
+                    \AIVisiory\ServiceWorkbench\SearchScope::checkChunk($db,$id,[$seed[0]],$large);
+                    throw new LogicException('Unverifiable pre-migration segment accepted');
+                }catch(DomainException $e){
+                    checkResult($e->getMessage()==='GSC_REIMPORT_REQUIRED','legacy session guard');
+                }
+                if($large)LargeDataset::erase(...[...$scope,$id]);
+                else $batch::cancel(...[...$scope,$id]);
             }
             checkResult(glob(getenv('AIVISIORY_RAW_SOURCE_DIR').'/source-*')===[],'staging cleanup');
         }finally{

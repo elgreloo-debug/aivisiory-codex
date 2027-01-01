@@ -105,3 +105,16 @@ for(const service of ['gsc','gsc_queries','cannibalization']){
    assert.equal(read(service,csv(row,{...upper,...change})).rows.length,2);
  });
 }
+
+for(const service of ['gsc','gsc_queries','cannibalization']){
+ test(service+' prevents overlapping totals without blocking distinct segments',()=>{
+  const row={...google,device:'mobile',country:'ukr'};
+  for(const change of [{device:'all'},{country:''},{device:'',country:'ALL'}]){
+   const aggregate={...row,...change};
+   assert.throws(()=>read(service,csv(aggregate,row)),/OVERLAPPING_GSC_ROWS_1_2/);
+   assert.throws(()=>read(service,csv(row,aggregate)),/OVERLAPPING_GSC_ROWS_1_2/);
+  }
+  assert.throws(()=>read(service,csv({...row,device:''},{...row,country:''})),/OVERLAPPING_GSC_ROWS_1_2/);
+  assert.equal(read(service,csv({...row,device:''},{...row,country:'pol'})).rows.length,2);
+ });
+}

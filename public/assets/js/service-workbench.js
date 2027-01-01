@@ -289,12 +289,23 @@
    const {start,end}=rows[0];
    if(start>end||rows.some(row=>row.start!==start||row.end!==end))throw Error('CSV_PERIOD');
   }
-  const seen=new Map();
+  const seen=new Map(),segments=new Map();
   for(const [index,row] of rows.entries()){
    const key=signature(row);
    if(seen.has(key)){
     const positions=google?'_'+seen.get(key)+'_'+(index+1):'';
     throw Error('CSV_DUPLICATE'+positions);
+   }
+   if(google&&service!=='ga4'){
+    const base=JSON.stringify([row.date,termKey(row.query),row.url]);
+    const device=termKey(row.device||'all'),country=termKey(row.country||'all');
+    const group=segments.get(base)||[];
+    const overlap=group.find(part=>
+     (part.device==='all'||device==='all'||part.device===device)&&
+     (part.country==='all'||country==='all'||part.country===country));
+    if(overlap)throw Error('OVERLAPPING_GSC_ROWS_'+overlap.number+'_'+(index+1));
+    group.push({device,country,number:index+1});
+    segments.set(base,group);
    }
    seen.set(key,index+1);
   }
@@ -342,6 +353,15 @@
  window.addEventListener('pagehide',()=>{selectionGeneration++;});window.addEventListener('pageshow',e=>{if(e.persisted)selectionGeneration++;});
  function fieldErrorText(code){
   const language=c.lang==='ua'?'uk':c.lang;
+  const overlap=/^OVERLAPPING_GSC_ROWS(?:_(\d+)_(\d+))?$/.exec(code);
+  if(overlap){
+   const [,first,second]=overlap;
+   return pageLabel(
+    (first?`CSV records ${first} and ${second} overlap. `:'The data overlaps. ')+'Keep either totals or the country and device breakdown for the same date, page and query.',
+    (first?`Записи CSV ${first} и ${second} пересекаются. `:'Данные пересекаются. ')+'Для одной даты, страницы и запроса оставьте либо итог, либо разбивку по странам и устройствам.',
+    (first?`Записи CSV ${first} і ${second} перетинаються. `:'Дані перетинаються. ')+'Для однієї дати, сторінки й запиту залиште або підсумок, або розподіл за країнами та пристроями.'
+   );
+  }
   const duplicate=/^CSV_DUPLICATE_(\d+)_(\d+)$/.exec(code);
   if(duplicate){
    const [,first,second]=duplicate;

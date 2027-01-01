@@ -49,6 +49,14 @@ foreach (['gsc','ga4'] as $service) {
             foreach ($chunks as $i=>$chunk) {
                 $state=D::append(...[...$scope,$i,$chunk]);
                 if(!$ga&&$i===0){
+                    foreach([['country'=>'all'],['device'=>'all'],['device'=>'all','country'=>'all']] as $dims){
+                        try{
+                            D::append(...[...$scope,1,[array_replace($chunk[0],$dims)]]);
+                            throw new LogicException('Overlapping subtotal in a later chunk accepted');
+                        }catch(InvalidArgumentException $e){
+                            parity($e->getMessage()==='OVERLAPPING_GSC_ROWS','cross-chunk subtotal');
+                        }
+                    }
                     $dup=array_replace($chunk[0],['device'=>strtoupper($chunk[0]['device']),'country'=>strtoupper($chunk[0]['country'])]);
                     try{
                         D::append(...[...$scope,1,[$dup]]);

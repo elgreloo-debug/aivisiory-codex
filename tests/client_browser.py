@@ -57,6 +57,11 @@ def google_import(tab,ctx,project,page,locale,errors):
         expected={'ru':'В записях 1 и 2','uk':'У записах 1 і 2','en':'CSV records 1 and 2'}[locale]
         expect(check.locator('#service-message')).to_contain_text(expected)
         assert not check.locator('#service-data-file').evaluate('field=>field.validity.valid')
+        if source=='gsc':
+            upload(sample+'\n'+sample.replace('mobile;USA',';USA'))
+            warning={'ru':'Записи CSV 1 и 2 пересекаются','uk':'Записи CSV 1 і 2 перетинаються','en':'CSV records 1 and 2 overlap'}[locale]
+            expect(check.locator('#service-message')).to_contain_text(warning)
+            assert not check.locator('#service-data-file').evaluate('field=>field.validity.valid')
         upload(sample.replace('2025-01-02','2025-01-03'))
         expect(check.locator('#service-data')).to_have_value(re.compile('2025-01-03'))
         upload(sample)

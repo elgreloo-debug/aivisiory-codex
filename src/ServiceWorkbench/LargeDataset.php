@@ -60,17 +60,18 @@ final class LargeDataset {
    if($s['state']!=='OPEN')throw new \DomainException('LARGE_NOT_OPEN');if($sequence!==(int)$s['next_sequence'])throw new \DomainException('LARGE_SEQUENCE_CONFLICT');
    $count=(int)$s['row_count']+count($rows);PilotLimits::rows($count);if(isset($m['_native'])&&$count>$m['_native']['expected_rows'])throw new \DomainException('NATIVE_ROW_COUNT_MISMATCH');$bytes=(int)$s['byte_count']+strlen($canonical);if(isset($m['_native'])&&($count>BatchImport::MAX_ROWS||$bytes>BatchImport::MAX_BYTES))throw new \InvalidArgumentException('IMPORT_TOTAL_LIMIT');if($count>self::MAX_ROWS||$bytes>self::MAX_BYTES)throw new \InvalidArgumentException('LARGE_TOTAL_LIMIT');
    $agg=json_decode($s['aggregate_json'],true,32,JSON_THROW_ON_ERROR);$values=[];$params=[];
+   $scopes=$s['service_id']==='gsc'?SearchScope::checkChunk($db,$id,$rows,true):[];
    foreach($rows as $i=>$row){
     // Keep completeness across chunks. A replay returns before this loop.
     if(isset($agg['dimension_complete'])){
      foreach(['device','country'] as $field)if($row[$field]==='all')$agg['dimension_complete'][$field]=false;
     }
     $identity=$s['service_id']==='gsc'?[$row['date'],Input::key($row['query']),$row['url'],$row['device'],$row['country']]:[$row['date'],$row['url'],$row['channel']];
-    $values[]='(?,?,?,?)';array_push($params,$id,(int)$s['row_count']+$i+1,hash('sha256',self::json($identity),true),self::json($row));
+    $values[]='(?,?,?,?,UNHEX(?),UNHEX(?),UNHEX(?))';array_push($params,$id,(int)$s['row_count']+$i+1,hash('sha256',self::json($identity),true),self::json($row),...($scopes[$i]??[null,null,null]));
     foreach(($s['service_id']==='gsc'?['clicks','impressions']:['sessions','conversions','revenue_cents']) as $k)$agg['totals'][$k]=$k==='conversions'?AttributedCount::add($agg['totals'][$k]??0,$row[$k]):self::add($agg['totals'][$k]??0,$row[$k]);
     if($s['service_id']==='gsc')$agg['weighted_position']+=($row['position']??0)*$row['impressions'];elseif($row['converted_sessions']===null)$agg['converted_complete']=false;else $agg['totals']['converted_sessions']=self::add($agg['totals']['converted_sessions']??0,$row['converted_sessions']);
    }
-   try{$db->prepare('INSERT INTO large_dataset_rows(dataset_id,row_no,identity_sha256,row_json) VALUES'.implode(',',$values))->execute($params);}catch(\PDOException $e){if(($e->errorInfo[1]??0)===1062)throw new \DomainException('DUPLICATE_LARGE_ROW');throw $e;}
+   try{$db->prepare('INSERT INTO large_dataset_rows(dataset_id,row_no,identity_sha256,row_json,gsc_scope,gsc_device,gsc_country) VALUES'.implode(',',$values))->execute($params);}catch(\PDOException $e){if(($e->errorInfo[1]??0)===1062)throw new \DomainException('DUPLICATE_LARGE_ROW');throw $e;}
    $db->prepare('INSERT INTO large_dataset_chunks(dataset_id,sequence_no,payload_sha256) VALUES(?,?,?)')->execute([$id,$sequence,$digest]);
    $db->prepare('UPDATE large_datasets SET row_count=?,byte_count=?,next_sequence=next_sequence+1,aggregate_json=? WHERE id=?')->execute([$count,$bytes,self::json($agg),$id]);$r=self::read($db,$t,$u,$p,$id);$db->commit();return self::state($r);
   }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}

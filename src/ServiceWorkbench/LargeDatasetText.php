@@ -13,6 +13,16 @@ final class LargeDatasetText {
   return match(self::locale($lang)){'ru'=>"В файле больше {$limit} строк. Уменьшите набор данных перед импортом.",'uk'=>"У файлі більше {$limit} рядків. Зменште набір даних перед імпортом.",default=>"The file contains more than {$limit} rows. Reduce the dataset before importing."};
  }
  public static function message(string $code,string $lang):string{
+  if($code==='OVERLAPPING_GSC_ROWS')return match(self::locale($lang)){
+   'ru'=>'Итоги и разбивка по странам или устройствам пересекаются. Оставьте один уровень детализации для каждой даты, страницы и запроса.',
+   'uk'=>'Підсумки та розподіл за країнами або пристроями перетинаються. Залиште один рівень деталізації для кожної дати, сторінки та запиту.',
+   default=>'Country or device totals overlap with a breakdown. Keep one level of detail per date, page and query.',
+  };
+  if($code==='GSC_REIMPORT_REQUIRED')return match(self::locale($lang)){
+   'ru'=>'Этот импорт начат в предыдущей версии. Отмените его и загрузите файл заново.',
+   'uk'=>'Цей імпорт розпочато в попередній версії. Скасуйте його й завантажте файл ще раз.',
+   default=>'This import started in an older version. Cancel it and upload the file again.',
+  };
   if($code==='INVALID_NATIVE_RESPONSE')return match(self::locale($lang)){
    'ru'=>'В ответе Google есть ошибка или неверные поля. Сохраните новую выгрузку с данными и повторите импорт.',
    'uk'=>'Відповідь Google містить помилку або некоректні поля. Збережіть нову вибірку з даними й повторіть імпорт.',

@@ -38,6 +38,25 @@ foreach([
  [['date'=>'2026-11-31'],'INVALID_DATE'],[['query'=>' '],'INVALID_TEXT'],[['impressions'=>1000000000001],'INVALID_INTEGER']
 ] as [$change,$why])$reject([array_replace($row,$change)],$why);
 $reject([$row,$row],'DUPLICATE_GSC_ROW');
+// Compare every ordered pair of subtotal/detail rows to a set-intersection oracle.
+foreach(['all','mobile','desktop'] as $device)foreach(['all','ua','pl'] as $country){
+ $one=array_replace($row,compact('device','country'));
+ foreach(['all','mobile','desktop'] as $secondDevice)foreach(['all','ua','pl'] as $secondCountry){
+  $two=array_replace($row,['device'=>$secondDevice,'country'=>$secondCountry]);
+  $expand=static function($r){
+   $members=[];
+   foreach(['mobile','desktop'] as $d)foreach(['ua','pl'] as $c)
+    if(in_array($r['device'],['all',$d],true)&&in_array($r['country'],['all',$c],true))$members[]="$d-$c";
+   return $members;
+  };
+  if($one===$two)$reject([$one,$two],'DUPLICATE_GSC_ROW');
+  elseif(array_intersect($expand($one),$expand($two)))$reject([$one,$two],'OVERLAPPING_GSC_ROWS');
+  else gscAssert(Analytics::gsc($period+['rows'=>[$one,$two]])['metrics']['clicks']===2,'disjoint segments');
+ }
+}
+$total=array_replace($row,['device'=>'all','country'=>'all']);
+foreach([['date'=>$period['end']],['query'=>'another'],['url'=>'https://large.example/A']] as $change)
+ gscAssert(Analytics::gsc($period+['rows'=>[$total,array_replace($row,$change)]])['metrics']['clicks']===2,'independent contexts');
 $upper=array_replace($row,['device'=>'MOBILE','country'=>'UA']);
 $reject([$upper,$row],'DUPLICATE_GSC_ROW');
 $reject([$row,$upper],'DUPLICATE_GSC_ROW');

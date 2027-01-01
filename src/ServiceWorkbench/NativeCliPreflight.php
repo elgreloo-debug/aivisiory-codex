@@ -11,7 +11,7 @@ final class NativeCliPreflight {
         $meta=BatchImport::metadata($service,$inspection['metadata_input']);
         unset($meta['lang'],$meta['_reader']);
         $stream=NativeLargeImportFile::chunks($file,$inspection);
-        $seen=[];
+        $scope=new SearchScope();$seen=[];
         $bytes=$count=0;
         foreach ($stream as $payload) {
             Input::clean($payload);
@@ -21,6 +21,7 @@ final class NativeCliPreflight {
             $bytes+=strlen(\AIVisiory\Serialization\Json::encode($rows,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_PRESERVE_ZERO_FRACTION));
             if ($bytes>BatchImport::MAX_BYTES) throw new \InvalidArgumentException('IMPORT_TOTAL_LIMIT');
             foreach ($rows as $row) {
+                if($service==='gsc')$scope->add($row['date'],$row['query'],$row['url'],$row['device'],$row['country']);
                 $identity=$service==='gsc'
                     ? [$row['date'],Input::key($row['query']),$row['url'],$row['device'],$row['country']]
                     : [$row['date'],$row['url'],$row['channel']];
