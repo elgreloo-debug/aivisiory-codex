@@ -4,6 +4,7 @@ namespace AIVisiory\Seo;
 use AIVisiory\Crawl\{RobotsPolicy,UrlReference};
 require_once __DIR__.'/ModifiedDateEvidence.php';
 require_once __DIR__.'/PageFocus.php';
+require_once __DIR__.'/ContextualLinks.php';
 
 /** Local checks on a single supplied page and its optional HTTP observations. */
 final class CaptureSignals {
@@ -144,11 +145,9 @@ final class CaptureSignals {
 
  public static function navigation(\DOMXPath $xp,string $base):array{
   $count=$vague=$ambiguous=$empty=0;$names=[];
-  foreach($xp->query('//nav//a[@href]|//*[@role="navigation"]//a[@href]') as $node){
+  foreach($xp->query('//a[@href and ancestor::*[self::nav or @role="navigation"] and not(ancestor-or-self::*[@hidden or @inert or @aria-hidden="true" or self::noscript or self::template or self::script or self::style])]') as $node){
    $count++;
-   $label=trim($node->getAttribute('aria-label'))?:trim($node->textContent);
-   if($label==='')$label=trim($xp->evaluate('string(.//img[@alt]/@alt)',$node));
-   $key=mb_strtolower(preg_replace('/\s+/u',' ',$label),'UTF-8');
+   $key=mb_strtolower(ContextualLinks::navigationName($node),'UTF-8');
    if($key===''){$empty++;continue;}
    if(in_array($key,['click here','here','more','learn more','read more','здесь','тут','подробнее','далее','детальніше','далі'],true))$vague++;
    $href=trim($node->getAttribute('href'));

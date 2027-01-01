@@ -61,3 +61,10 @@ $test('<nav><div><ul><li><a href="/b">B</a></li><li inert>Skip</li><li aria-hidd
 $test('<div role="navigation"><section><ol><li><a href="/">Home</a></li><li aria-current="page">Page</li></ol></section></div>','E03','trail_issues',0);
 $test('<nav><ul><li><a href="/b">B</a></li></ul></nav><nav hidden><ul></ul></nav><div role="navigation" inert><ul></ul></div><nav aria-hidden="true"><ul></ul></nav><ul class="menu"><li>Unrelated</li></ul>','E04','menu_issues',0);
 echo "PASS wrapped navigation landmarks, nesting and inactive branches\n";
+$refs='<span hidden id="start">Home</span><img id="end" alt="Next"><span id="gap">&nbsp;</span>';
+$test($refs.'<nav><ul><li><a href="/" aria-labelledby="absent start"></a></li></ul></nav>','E04','menu_issues',0);
+$test($refs.'<nav><ol><li><a href="/" aria-labelledby="start"></a></li><li aria-current="page" aria-labelledby="end"></li></ol></nav>','E03','trail_issues',0);
+$test($refs.'<a rel="next" href="/2" aria-labelledby="end"></a>','E17','pager_issues',0);
+foreach(['missing','gap','loop','code'] as $ref)
+ $test($refs.'<script id="code">var x=1</script><nav><ul><li><a href="/" id="loop" aria-labelledby="'.$ref.'"></a></li></ul></nav>','E04','menu_issues',1);
+echo "PASS navigation label references, empty, invalid and circular targets\n";

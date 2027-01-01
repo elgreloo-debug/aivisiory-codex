@@ -25,10 +25,11 @@ final class HtmlSignals {
   $ref=trim($xp->evaluate('string(//base[@href]/@href)'));
   if($ref!=='')try{$base=\AIVisiory\Crawl\UrlReference::resolve($base,$ref);}
   catch(\InvalidArgumentException){return [];}
+  $navigation=CaptureSignals::navigation($xp,$base);
   $fonts=CaptureSignals::fonts($xp,$base);
   $remove('//script|//style|//*[@hidden or @aria-hidden="true" or @inert]');
   return ['E14'=>ContextualLinks::inspect($xp,$url,$base),'C15'=>$fonts[1],'D12'=>CaptureSignals::citations($xp,$base)[1],
-          'H11'=>CaptureSignals::navigation($xp,$base)[1]];
+          'H11'=>$navigation[1]];
  }
  public static function inspect(string $html,string $url,?string $verifiedBrand=null,?string $effectiveUrl=null,bool $inspectModificationDates=false,bool $allowUnavailableDates=false):array {
   if(strlen($html)>2097152)throw new \InvalidArgumentException('HTML_TOO_LARGE');
@@ -213,16 +214,7 @@ final class HtmlSignals {
   $recordContact=static function(\DOMElement $node)use(&$markup,$xp):void{
    $markup['contact_link_count']++;
    $blocked=$xp->evaluate('boolean(ancestor-or-self::*[@hidden or @inert or @aria-hidden="true" or self::template or self::noscript])',$node);
-   $name=trim($node->getAttribute('aria-label'));
-   foreach(preg_split('/\s+/',trim($node->getAttribute('aria-labelledby')),-1,PREG_SPLIT_NO_EMPTY) as $id){
-    if(preg_match('/\S/u',$node->ownerDocument->getElementById($id)?->textContent??'')){$name='label';break;}
-   }
-   if($name===''){
-    foreach($xp->query('.//text() | .//img/@alt',$node) as $part){
-     if(!$xp->evaluate('boolean(ancestor::*[@hidden or @inert or @aria-hidden="true" or self::script or self::style])',$part)
-      &&preg_match('/\S/u',$part->textContent)){$name='content';break;}
-    }
-   }
+   $name=ContextualLinks::navigationName($node);
    if($blocked||preg_match('/^-\d+$/D',trim($node->getAttribute('tabindex')))||!preg_match('/\S/u',$name))$markup['contact_barriers']++;
   };
   foreach($xp->query('//a[@href]') as $node){
@@ -278,8 +270,7 @@ final class HtmlSignals {
    if(!$available($node))continue;
    $type=strtolower(trim($node->getAttribute('type')));if($node->nodeName==='input'&&in_array($type,['hidden','submit','reset','button','image'],true))continue;
    $id=$node->getAttribute('id');
-   $labelledBy=trim($node->getAttribute('aria-labelledby'));$ariaReference=false;
-   if($labelledBy!=='')foreach(preg_split('/\s+/',$labelledBy) as $reference){$label=$doc->getElementById($reference);if($label&&preg_match('/\S/u',$label->textContent)){$ariaReference=true;break;}}
+   $ariaReference=ContextualLinks::referencedLabel($node)!=='';
    $missing=!$ariaReference&&!preg_match('/\S/u',$node->getAttribute('aria-label'))&&!isset($knownLabels[$node]);
    if($missing)$markup['unlabelled_control_count']++;
    $hint=trim($node->getAttribute('name').' '.$id.' '.$node->getAttribute('placeholder').' '.$node->getAttribute('aria-label'));
@@ -310,9 +301,7 @@ final class HtmlSignals {
   $markup['nav_targets']=$markup['nav_faults']=0;
   foreach($xp->query('//a[@href]|//button') as $node){
    if(!$available($node))continue;
-   $labelledBy=trim($node->getAttribute('aria-labelledby'));$ariaReference=false;
-   if($labelledBy!=='')foreach(preg_split('/\s+/',$labelledBy) as $reference){$label=$doc->getElementById($reference);if($label&&preg_match('/\S/u',$label->textContent)){$ariaReference=true;break;}}
-   $name=trim($node->textContent)!==''||trim($node->getAttribute('aria-label'))!==''||$ariaReference||trim($node->getAttribute('title'))!==''||$xp->query('.//img[normalize-space(@alt)!=""]',$node)->length>0;
+   $name=ContextualLinks::navigationName($node)!==''||preg_match('/\S/u',$node->getAttribute('title'));
    if(!$name)$markup['unnamed_interactive_count']++;
    if($node->nodeName==='a'&&$xp->evaluate('boolean(ancestor::nav|ancestor::*[@role="navigation"])',$node)){
     $markup['nav_targets']++;

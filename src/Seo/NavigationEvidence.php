@@ -17,7 +17,7 @@ final class NavigationEvidence {
     return Url::origin($to)===$origin?$to:null;
    }catch(\InvalidArgumentException){return null;}
   };
-  $named=static fn($a)=>preg_match('/[^\s\p{Z}]/u',$a->getAttribute('aria-label').' '.$label($a))===1;
+  $named=static fn($a)=>$label($a)!=='';
   $landmark="self::nav or @role='navigation'";
   // Start at the outer list of each landmark. Submenus are traversed by the stack.
   $trails=$xp->query("//ol[ancestor::*[$landmark or self::ol][1][$landmark] and $active and .//*[@aria-current='page' and $active]]");

@@ -59,6 +59,9 @@ $x=probeForms('<form id="a"></form><label for="b">Phone</label><input form="a" i
 pdfCheck($x['H18']['status']==='OBSERVED'&&$x['I06']['status']==='OBSERVED'&&$x['I07']['status']==='NEEDS_REVIEW'&&$x['H02']['evidence']['inactive_ctas']===2,'association and disabled controls');
 echo "PASS exclusions, missing inputs and external form owner\n";
 $controls=[
+ ['<img alt="City" id="city"><input aria-labelledby="missing city">',0],
+ ['<template><span id="city">City</span></template><input aria-labelledby="city">',1],
+ ['<select id="self" aria-labelledby="self"><option>Price</option></select>',1],
  ['<label><select name="sort"><option>Price</option></select></label>',1],
  ['<label><textarea>Draft</textarea></label>',1],
  ['<label for="other">Phone<input id="phone"></label>',1],

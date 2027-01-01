@@ -61,6 +61,7 @@ final class PageCapture {
    if(strtolower(trim($el->getAttribute('name')))==='viewport'&&preg_match('/(?:^|[,;\s])width\s*=\s*device-width(?:[,;\s]|$)/i',$el->getAttribute('content')))$viewport=true;
   $assets=$focus===null?[]:PageFocus::assets($xp,$base);
   if($focus!==null){
+   $assets['H11']=CaptureSignals::navigation($xp,$base);
    $assets['C15']=CaptureSignals::fonts($xp,$base);
    if(array_key_exists('review_days',$focus)){
     self::check(is_int($focus['review_days']));
@@ -74,7 +75,6 @@ final class PageCapture {
   if($focus!==null){
    $assets+=CaptureSignals::phrases($xp,$focus);
    $assets['D12']=CaptureSignals::citations($xp,$base);
-   $assets['H11']=CaptureSignals::navigation($xp,$base);
   }
   $review=isset($focus['content_review'])?HtmlTextEvidence::fromDocument($doc):null;
   if(isset($focus['content_review']['structure'])){

@@ -130,3 +130,14 @@ pdfCheck(count(array_filter($rows,fn($row)=>$row['code']==='G02'))===1,'G02 expl
 $c=array_column($rows,null,'code');
 pdfCheck($c['G02']['status']==='NEEDS_REVIEW'&&$c['P11']['status']==='OBSERVED','G02 manual agent scope');
 echo "PASS G02 URL policy, missing evidence, overrides and bot scopes\n";
+$d=$good;
+$d['html']='<html><body><span hidden id="label">Help</span><span id="suffix">centre</span><nav>
+ <a href="/a" aria-labelledby="label suffix label"></a><a href="/b">Help centre</a>
+ <a href="/c" aria-labelledby="missing" aria-label="About"></a><a href="/d" aria-labelledby="label"></a>
+ <a hidden href="/e"></a><a inert href="/f"></a><a href="/g"><span hidden>Ignore</span></a>
+ </nav></body></html>';
+$direct=AIVisiory\Seo\HtmlSignals::inspect($d['html'],'https://example.org/page')['page_extras']['H11'];
+$c=array_column(signalsRun($d)['checks'],null,'code');
+foreach(['menu_links_checked'=>5,'menu_missing_names'=>1,'menu_conflicts'=>1,'menu_vague'=>0] as $field=>$expected)
+ pdfCheck($direct[$field]===$expected&&$c['H11']['evidence'][$field]===$expected,"H11 both paths $field");
+echo "PASS H11 referenced labels before DOM cleanup and visible link counts\n";

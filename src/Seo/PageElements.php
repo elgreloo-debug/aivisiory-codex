@@ -107,7 +107,7 @@ final class PageElements {
   $add('E16',$limit===null||($invalid&&$inside<=$limit)?null:$inside>$limit,$common+['declared_link_limit'=>$limit,'unique_link_count'=>count($seen)]);
   if(array_key_exists('page_review',$data))PageBrief::analyze($xp,$url,$data["page_review"],$visible,$invalid,$add);
   if(array_key_exists("locale_cluster",$data["page_review"]??[]))LocaleCluster::check($url,$data["html"],$data["page_review"]["locale_cluster"],$add);
-  NavigationEvidence::analyze($xp,$url,$base,ContextualLinks::linkText(...),$add);
+  NavigationEvidence::analyze($xp,$url,$base,ContextualLinks::navigationName(...),$add);
   return $out;
  }
  public static function labels(string $lang):array {
