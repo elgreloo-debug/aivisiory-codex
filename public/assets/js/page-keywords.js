@@ -16,6 +16,7 @@
     path:t('Адрес страницы','Адреса сторінки','Page URL')
   };
   const failure=t('Не удалось обновить список. Повторите попытку.','Не вдалося оновити список. Спробуйте ще раз.','Could not refresh the list. Try again.');
+  const auth=t('Проверьте доступ к проекту и войдите снова.','Перевірте доступ до проєкту й увійдіть знову.','Check your project access and sign in again.');
   const conflict=t('Список изменился. Сравните версии перед сохранением.','Список змінився. Порівняйте версії перед збереженням.','The list changed. Compare versions before saving.');
   const draft=t('Есть изменения. Сохраните список для проверки.','Є зміни. Збережіть список для перевірки.','Save your edits to check the phrases.');
   const caption=t('Точное совпадение фразы. Прочерк означает, что нет данных.','Точний збіг фрази. Риска означає, що даних немає.','Exact phrase matches. A dash means no data.');
@@ -226,6 +227,7 @@
     if(upload)upload.abort();
     upload=null;
     selection=null;
+    find.value='';
     preview.hidden=true;
     candidates.replaceChildren();
     column.replaceChildren();
@@ -332,12 +334,20 @@
       return;
     }
     const task=upload=new AbortController();
+    const timeout=setTimeout(()=>task.abort(),15000);
     fileMessage(t('Проверяем файл…','Перевіряємо файл…','Reading file…'),'busy');
     file.setAttribute('aria-busy','true');
     const params=new URLSearchParams({project_id:root.dataset.project,url_id:page.id,lang,page_keywords:'1'});
     try{
       const response=await fetch('/aivisiory/analysis-workspace?'+params,
         {method:'POST',body,credentials:'same-origin',cache:'no-store',redirect:'error',signal:task.signal});
+      if(task!==upload||!current(page))return;
+      if([401,403].includes(response.status)){
+        clearDenied(page);
+        controls();
+        message(auth,'error');
+        return;
+      }
       const data=await response.json();
       if(task!==upload||!current(page))return;
       if(!response.ok)throw Error(Object.hasOwn(errors,data.error)?data.error:'REQUEST');
@@ -349,6 +359,7 @@
       file.value='';
       fileMessage(errors[error.message]||failure,'error');
     }finally{
+      clearTimeout(timeout);
       if(task===upload)upload=null;
       if(!upload)file.removeAttribute('aria-busy');
     }
@@ -524,6 +535,8 @@
     if(data.deferred!==(partial&&!data.editor))throw Error();
   }
   function clearDenied(page){
+    // Ignore any list refresh started before this denial.
+    page.epoch=(page.epoch||0)+1;
     page.data=null;
     page.edit=null;
     page.compared=false;
@@ -543,6 +556,17 @@
     }
     const writing=action==='save';
     if(writing&&(!page.data||page.conflict))return;
+    if(writing&&(upload||selection)){
+      if(upload)file.focus();
+      else{
+        fileMessage(t('Сначала добавьте выбранные фразы в список или отмените импорт.',
+          'Спочатку додайте вибрані фрази до списку або скасуйте імпорт.',
+          'Add the selected phrases to the list or cancel the import before saving.'),'error');
+        (append.disabled?by('pk-cancel'):append).focus();
+      }
+      return;
+    }
+    const epoch=page.epoch;
     if(writing||action==='reload')closePreview();
     cancelRead();
     page.busy=action;
@@ -563,6 +587,7 @@
     let ok=false;
     try{
       const response=await fetch('/aivisiory/analysis-workspace?'+params,config);
+      if(epoch!==page.epoch)return;
       if(!response.ok){
         const denied=[401,403].includes(response.status);
         if(denied)clearDenied(page);
@@ -572,12 +597,12 @@
             409:conflict,
             422:t('Проверьте фразы. До 50 строк по 120 символов без HTML.','Перевірте фрази. До 50 рядків по 120 символів без HTML.','Check your phrases. Use up to 50 lines of 120 characters each without HTML.')
           };
-          const auth=t('Проверьте доступ к проекту и войдите снова.','Перевірте доступ до проєкту й увійдіть знову.','Check your project access and sign in again.');
           message(denied?auth:errors[response.status]||failure,'error');
         }
         return;
       }
       const data=await response.json();
+      if(epoch!==page.epoch)return;
       validate(data,page);
       page.data=data;
       if(writing||action==='reload')page.edit=null;
@@ -591,7 +616,7 @@
       else if(writing)message(t('Список сохранён.','Список збережено.','List saved.'),'success');
       else message();
     }catch{
-      if(current(page))message(failure,'error');
+      if(epoch===page.epoch&&current(page))message(failure,'error');
     }finally{
       page.busy=false;
       const refresh=page.refresh;

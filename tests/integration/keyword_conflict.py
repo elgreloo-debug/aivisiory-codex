@@ -32,6 +32,62 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 return res.value
             for lang,caption in [('ru','Сравнить версии'),('ua','Порівняти версії'),('en','Compare versions')]:
                 opened(a,lang)
+                terms=a.locator('#pk-terms')
+                upload=a.locator('#pk-file')
+                terms.fill('Fuel filter')
+                sample=dict(name='parts.txt',mimeType='text/plain',buffer=b'Brake pads\nAir filter')
+                a.route('**/analysis-workspace?*page_keywords=1*',lambda route:route.fulfill(status=503,body=''),times=1)
+                upload.set_input_files(sample)
+                expect(a.locator('#pk-file-status')).to_have_attribute('data-state','error')
+                expect(terms).to_have_value('Fuel filter')
+                expect(terms).to_be_enabled()
+                for status in (401,403):
+                    if status==403 and lang=='ru':
+                        # Delay a successful refresh until the upload has denied access.
+                        a.evaluate("""() => {
+                          const original = window.fetch;
+                          window.fetch = async (url, options) => {
+                            if (!String(url).includes('page_keywords=1')) return original(url, options);
+                            if (options.method === 'POST') return new Promise(resolve => {
+                              window.denyPreview = () => resolve(new Response(null, {status:403}));
+                            });
+                            window.fetch = original;
+                            const response = await original(url, options);
+                            return new Promise(resolve => {window.finishRefresh = () => resolve(response); window.denyPreview()});
+                          };
+                        }""")
+                        upload.set_input_files(sample)
+                        expect(upload).to_have_attribute('aria-busy','true')
+                        a.locator('#pk-save').click()
+                        expect(upload).to_be_focused()
+                        a.evaluate("document.dispatchEvent(new Event('aiv:page-check-saved'))")
+                        expect(terms).to_have_value('')
+                        a.evaluate('window.finishRefresh()')
+                        expect(a.locator('#pk-form')).to_have_attribute('aria-busy','false')
+                    else:
+                        a.route('**/analysis-workspace?*page_keywords=1*',lambda route:route.fulfill(status=status,body=''),times=1)
+                        upload.set_input_files(sample)
+                    expect(terms).to_have_value('')
+                    expect(terms).to_be_disabled()
+                    expect(a.locator('#pk-preview')).to_be_hidden()
+                    expect(upload).to_have_value('')
+                    a.locator('#pk-reload').click()
+                    expect(terms).to_be_enabled()
+                    terms.fill('Fuel filter')
+                upload.set_input_files(sample)
+                expect(a.locator('#pk-append')).to_be_enabled()
+                writes=[]
+                def watch(req):
+                    if req.method=='POST' and 'page_keywords=1' in req.url:
+                        writes.append(req.method)
+                a.on('request',watch)
+                a.locator('#pk-save').click()
+                expect(a.locator('#pk-append')).to_be_focused()
+                expect(terms).to_have_value('Fuel filter')
+                a.locator('#pk-cancel').click()
+                a.remove_listener('request',watch)
+                assert not writes,writes
+                print('PASS',engine,lang,'preview access denied and explicit choice before save',flush=True)
                 save(a,'Oil filter\nBrake pads')
                 opened(b,lang)
                 saved=save(a,'Oil filter\nAir filter')
