@@ -173,6 +173,9 @@ final class ReportDetailGrid
         if(min($tenant,$user,$project,$id)<1)throw new \InvalidArgumentException('INVALID_REPORT');
         $scope=[$tenant,$user,$project,$id];
         $meta=$db->prepare("SELECT r.service_id,r.report_json->>'$.detail.currency' AS currency,
+            IF(r.service_id='decline_detection',JSON_LENGTH(r.report_json,'$.detail.alerts')>20
+                AND r.report_json->>'$.detail.data_quality.recommendations_suppressed'='false'
+                AND JSON_LENGTH(r.report_json,'$.detail.alerts')=JSON_LENGTH(r.report_json,'$.recommendations'),0) AS decline_advice,
             r.report_json->>'$.detail.model' AS model,r.report_json->>'$.detail.source_label' AS source_label,
             r.report_json->>'$.detail.dimension' AS dimension_name,
             r.report_json->>'$.detail.entity' AS entity_name,
@@ -207,6 +210,8 @@ final class ReportDetailGrid
         $decimal=$tr(',',',','.');
         $money=$service==='ga4'&&MetricText::displayCents($record['currency']??null);
         $opportunities=self::SETS[$service]==='opportunities';
+        $declines=$service==='decline_detection';
+        $datedAdvice=$declines&&!empty($record['decline_advice']);
         $mentions=$service==='ai_mentions';
         $keywords=self::SETS[$service]==='keywords';
         $backlinks=$service==='backlinks';
@@ -338,7 +343,7 @@ final class ReportDetailGrid
             $before='<h4>'.$e($caption).'</h4>';
         }elseif($service==='decline_detection'){
             $columns=DeclineObservations::labels($lang);
-            $caption=$columns['caption'];
+            $caption=$datedAdvice?$tr('Снижения по датам','Зниження за датами','Declines by date'):$columns['caption'];
             unset($columns['caption']);
             $class='decline-observations';
             $before='<h4>'.$e($caption).'</h4>';
@@ -379,6 +384,10 @@ final class ReportDetailGrid
         }elseif($mentions){
             $input['detail_sort']??='observed_at';
             if($input['detail_sort']==='observed_at')$input['detail_dir']??='desc';
+        }elseif($declines&&!isset($input['detail_sort'])){
+            // Percentage changes are negative. The largest loss is the smallest number.
+            $input['detail_sort']='change_percent';
+            $input['detail_dir']??='asc';
         }elseif($opportunities){
             $input['detail_sort']??='priority_score';
             if($input['detail_sort']==='priority_score')$input['detail_dir']??='desc';
@@ -457,6 +466,10 @@ final class ReportDetailGrid
                 continue;
             }
             if($decimal===','&&in_array($key,['position','conversions','priority_score','difficulty'],true))$search[]="REPLACE($expr,'.',',')";
+            if($declines&&$key==='change_percent'){
+                $search[]="CONCAT($expr,'%')";
+                if($decimal===',')$search[]="REPLACE(CONCAT($expr,'%'),'.',',')";
+            }
             $text=$key==='revenue_cents'?'CONCAT('.$expr.','.$db->quote($unit).')':$expr;
             if($money&&$key==='revenue_cents'){
                 $text='CONCAT(CAST(CAST('.$expr.' AS SIGNED)/100 AS DECIMAL(20,2)),'.$db->quote($unit).')';
@@ -481,7 +494,8 @@ final class ReportDetailGrid
         $orderBy=(($mentions||$gaps||$keywords||$backlinks||$opportunities||in_array($grid->sort,['ctr','position','converted_sessions'],true))
             ?$order[$grid->sort].' IS NULL, ':'').$grid->order($order,'d.seq ASC');
         $limit=' LIMIT '.$grid->limit.' OFFSET '.$grid->offset;
-        if($opportunities||$mentions||$keywords||$backlinks||$gaps){
+        if($declines&&$grid->sort==='change_percent')$orderBy=$grid->order($order,'d.seq DESC');
+        if($opportunities||$mentions||$keywords||$backlinks||$gaps||$declines){
             // Rank only the scoped ordinals. A full report can be 6 MiB. Extract original
             // observations (including the CTR interval) only for this page, by scoped PK.
             $sql="WITH visible_rows AS (
@@ -501,6 +515,10 @@ final class ReportDetailGrid
         while($entry=$statement->fetch(\PDO::FETCH_ASSOC)){
             $total=(int)$entry['total'];
             $window[(int)$entry['seq']]=json_decode($entry['datum'],true,32,JSON_THROW_ON_ERROR);
+        }
+        if($datedAdvice&&$window){
+            require_once __DIR__.'/DeclineRows.php';
+            $recommendations=DeclineRows::recommendations($db,$scope,$lang,$window);
         }
         if($opportunities&&$window){
             require_once __DIR__.'/OpportunityRows.php';
@@ -548,6 +566,10 @@ final class ReportDetailGrid
                 if($key==='url'&&$service==='rank_tracking'&&preg_match('~^https?://~i',(string)$value))
                     $cell='<a rel="nofollow noreferrer" href="'.$cell.'">'.$cell.'</a>';
                 $attrs='';
+                if($datedAdvice&&$key==='date'&&isset($recommendations[$seq])){
+                    $attrs=' class="opportunity-query"';
+                    $cell.=$recommendations[$seq];
+                }
                 if($opportunities&&$key==='query'){
                     $attrs=' class="opportunity-query"';
                     if(is_int($row['source_index']??null))$cell.=$recommendations[$row['source_index']]??'';
@@ -567,6 +589,6 @@ final class ReportDetailGrid
             $caption,$columns,$rows,$tr('Нет строк.','Немає рядків.','No rows.'),
             $tr('Поиск по таблице','Пошук у таблиці','Search table'));
         if($grid->fragment)return $table;
-        return '<section class="'.$class.'" data-report-detail="'.$id.'">'.$before.$table.$after.'</section>';
+        return '<section class="'.$class.'" data-report-detail="'.$id.'"'.($datedAdvice?' data-decline-advice="1"':'').'>'.$before.$table.$after.'</section>';
     }
 }

@@ -448,13 +448,14 @@ try {
             localResearchWeb($dir,8183,$web,true);
             launchLocal(['timeout','360s','python3','-B','tests/integration/opportunity_tables.py'],$log);
         } elseif ($profile==='page-decline') {
-            runLocalTests(['tests/compact_service_response.php','tests/decline_context_presentation.php','tests/decline_daily_decrease.php',
+            runLocalTests(['tests/compact_service_response.php','tests/decline_advice_grid.php','tests/decline_context_presentation.php','tests/decline_daily_decrease.php',
                 'tests/decline_form_examples.php','tests/decline_visible_observations_20261117.php'],$log);
             localResearchBrowser($dir,'chromium');
             localResearchWeb($dir,8183,$web,true);
             launchLocal(['timeout','360s','python3','-B','tests/integration/google_metric_tables.py'],$log);
             launchLocal(['timeout','360s','python3','-B','tests/integration/page_decline_import.py'],$log);
             launchLocal(['timeout','360s','python3','-B','tests/integration/decline_context_browser.py'],$log);
+            launchLocal(['timeout','360s','python3','-B','tests/integration/decline_max_table.py'],$log);
         } elseif ($profile==='progress-grid') {
             runLocalTests(['tests/project_effectiveness_contract_v221.php','tests/project_effectiveness_v217.php',
                 'tests/test_stored_factor_coverage_v326.php','tests/test_stored_factor_detail_payload_v462.php',

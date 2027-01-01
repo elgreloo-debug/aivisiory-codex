@@ -2,10 +2,48 @@
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/DeclineContentContext.php';
+require_once __DIR__.'/DeclineMethods.php';
 /** Review supplied observations; never infer a cause, metric identity or a repair. */
 final class DeclineRecommendations {
  public static function number(int|float $value):string{
   $old=ini_get('serialize_precision');try{ini_set('serialize_precision','-1');return json_encode($value,JSON_THROW_ON_ERROR);}finally{if($old!==false)ini_set('serialize_precision',$old);}
+ }
+ /**
+  * A MySQL JSON number can round-trip to the adjacent double. The original generated
+  * sentence is stored as text, so its decimal spelling survives exactly. Recreate
+  * that sentence before translating it. Never change any measure or custom copy.
+  */
+ public static function localizedProblem(array $rec,array $check,string $lang):?string{
+  $problem=$rec['problem']??null;
+  $e=$check['evidence']??null;
+  if(!is_string($problem)||!is_array($e)||PHP_INT_SIZE!==8
+     ||($rec['service']??null)!=='decline_detection'||($check['code']??null)!=='SERVICE_OPPORTUNITY'
+     ||!in_array($rec['analysis_version']??null,[DeclineMethods::GENERIC,DeclineMethods::CONTENT],true)
+     ||!in_array($check['source']??null,['USER_SUPPLIED_DATA','USER_IMPORTED'],true)
+     ||($rec['evidence']['observations']??null)!==$e
+     ||!preg_match('~: ([0-9.e+-]{1,32}) → ([0-9.e+-]{1,32}) \(-[0-9.]{1,16}%\)\.$~D',$problem,$m))return null;
+  $drift=false;
+  foreach(['previous'=>1,'current'=>2] as $key=>$slot){
+   $value=$e[$key]??null;
+   if(!is_float($value)&&!is_int($value))return null;
+   if(self::number($value)===$m[$slot])continue;
+   if(!is_float($value)||!is_numeric($m[$slot]))return null;
+   $original=(float)$m[$slot];
+   if(!is_finite($original)||$original<=0||$value<=0||floor($value)===$value||floor($original)===$original
+      ||self::number($original)!==$m[$slot])return null;
+   // Positive binary64 values have successive integer encodings. Accept just one step.
+   $bits=static fn(float $n):int=>unpack('J',pack('E',$n))[1];
+   if(abs($bits($original)-$bits($value))!==1)return null;
+   $e[$key]=$original;
+   $drift=true;
+  }
+  if(!$drift)return null;
+  try{
+   foreach(['en','ru','uk'] as $from){
+    if(self::apply([],$e,$from)['problem']===$problem)return self::apply([],$e,$lang)['problem'];
+   }
+  }catch(\InvalidArgumentException|\TypeError){}
+  return null;
  }
  public static function apply(array $rec,array $e,string $lang):array{
   $a=$e['previous_date']??null;$b=$e['date']??null;$days=$e['comparison_days']??null;

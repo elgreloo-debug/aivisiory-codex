@@ -44,6 +44,7 @@ final class ReportLocale
                 }
             }catch(\InvalidArgumentException|\TypeError){continue;}
         }
+        $originalProblem=$rec['problem']??null;
         // Per-field exact equality protects original suggestions and historical method variants.
         foreach([$adapted,$standard] as $variants){
             if(!isset($variants[$lang]))continue;
@@ -58,6 +59,11 @@ final class ReportLocale
                     $rec[$field]=$variants[$lang][$field];break;
                 }
             }
+        }
+        if($check!==null&&($rec['service']??null)==='decline_detection'&&$code==='SERVICE_OPPORTUNITY'
+            &&($rec['problem']??null)===$originalProblem&&($adapted[$lang]['problem']??null)!==$originalProblem){
+            $translated=DeclineRecommendations::localizedProblem($rec,$check,$lang);
+            if($translated!==null)$rec['problem']=$translated;
         }
         return $rec;
     }

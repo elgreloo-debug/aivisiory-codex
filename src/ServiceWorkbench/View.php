@@ -81,6 +81,12 @@ final class View {
    }
    if(!$group)$detailGrid=null;
   }
+  if($detailGrid!==null&&($saved['service_id']??null)==='decline_detection'
+     &&str_contains($detailGrid,'data-decline-advice="1"')){
+   require_once __DIR__.'/CompactServiceResponse.php';
+   $saved=CompactServiceResponse::prepare($saved,'compact');
+   $group=$saved['detail_grid']??null;
+  }
   if($detailGrid!==null&&($saved['service_id']??null)==='ai_mentions'){
    // The grid replaces the five-observation preview. The original JSON remains available.
    unset($saved['result']['detail']['observations']);

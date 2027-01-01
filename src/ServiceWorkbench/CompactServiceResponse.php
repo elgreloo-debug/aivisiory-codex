@@ -165,6 +165,10 @@ final class CompactServiceResponse
         $original=$saved;
         $saved['detail_grid']=['key'=>$key,'count'=>count($rows)];
         unset($saved['result']['detail'][$key]);
+        if($key==='alerts'){
+            require_once __DIR__.'/DeclineRows.php';
+            return DeclineRows::collapse($saved,$rows);
+        }
         if($key==='opportunities'){
             $saved=OpportunityRows::collapse($saved,$rows);
             if(count($rows)<=20&&!isset($saved['detail_grid']['recommendations_count']))return $original;

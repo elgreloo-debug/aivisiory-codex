@@ -5,6 +5,7 @@ from datetime import date, timedelta
 import json, os, secrets, subprocess, sys, time, urllib.request
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
+from decline_advice_windows import read_windows
 
 if not __debug__:
     raise RuntimeError('ASSERTIONS_REQUIRED')
@@ -96,21 +97,21 @@ $ids=[];foreach(['en','ru','uk','ua'] as $lang)$ids[$lang]=AIVisiory\\ServiceWor
                 check('all advice has endpoint evidence ' + lang, all(r['evidence']['observations']['previous_date'] < r['evidence']['observations']['date'] and r['evidence']['observations']['comparison_days'] == 1 for r in report['recommendations']))
             response = page.goto(base + '/analysis-workspace?project_id=' + str(project) + '&service_report_id=' + str(report_id) + '&lang=' + lang)
             check('saved UI HTTP200 ' + lang, response.status == 200)
-            check('all UI recommendations ' + lang, page.locator('details.recommendation').count() == 364)
+            advice=read_windows(page, expected_dates)
+            check('all UI recommendations '+lang,advice.count()==364)
+            findings=advice.evaluate_all('''items=>items.map(el=>[
+                el.dataset.declineDate,JSON.parse(el.querySelector('pre').textContent).observations,el.textContent])''')
+            originals={r['evidence']['observations']['date']:r['evidence']['observations'] for r in report['recommendations']}
+            check('each UI finding matches saved evidence '+lang,all(originals[d]==e for d,e,_ in findings))
             if specific:
-                cards = page.locator('details.recommendation').all_text_contents()
-                check('each UI advice has its own endpoints ' + lang, all(r['evidence']['observations']['date'] in text and r['evidence']['observations']['previous_date'] in text for r, text in zip(report['recommendations'], cards)))
-            evidence = page.locator('.service-evidence .evidence-item')
-            check('all UI findings ' + lang, evidence.count() == 364)
-            texts = evidence.all_text_contents()
-            check('each UI finding retains its date ' + lang, all(d in text for d, text in zip(expected_dates, texts)))
+                check('each UI advice has its own endpoints '+lang,all(e['date'] in text and e['previous_date'] in text for d,e,text in findings))
             expected_cost = {'en': 'Cost is unknown; this does not mean zero cost.', 'ru': 'Стоимость неизвестна; это не означает нулевую стоимость.', 'uk': 'Вартість невідома; це не означає нульову вартість.', 'ua': 'Вартість невідома; це не означає нульову вартість.'}[lang]
             if readable:
-                contract = page.locator('details.recommendation .recommendation-contract').first.text_content()
+                contract = advice.locator('.recommendation-contract').first.text_content()
                 check('localized contract cost ' + lang, expected_cost in contract)
                 check('known contract avoids technical JSON ' + lang, all(code not in contract for code in ['{', 'UNKNOWN_NOT_ZERO', 'NOT_ASSESSED', 'USER_SUPPLIED_DATA', 'CAPTURE_OBSERVATION_ONLY']))
             for index in [0, 363]:
-                summary = page.locator('details.recommendation > summary').nth(index)
+                summary = advice.nth(index).locator('summary').first
                 summary.focus()
                 page.keyboard.press('Enter')
                 check('keyboard opens recommendation ' + lang + ' ' + str(index), summary.evaluate('(e)=>e.parentElement.open'))
@@ -118,7 +119,7 @@ $ids=[];foreach(['en','ru','uk','ua'] as $lang)$ids[$lang]=AIVisiory\\ServiceWor
                 page.set_viewport_size({'width': width, 'height': 900})
                 check('no horizontal page overflow ' + lang + ' ' + str(width), page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
             if lang in ['en', 'ru']:
-                page.locator('details.recommendation').last.scroll_into_view_if_needed()
+                advice.last.scroll_into_view_if_needed()
                 page.screenshot(path=str(OUT / ('ui-last-' + lang + '.png')))
             response = context.request.get(api + '&format=pdf', timeout=60000)
             check('PDF HTTP200 ' + lang, response.status == 200 and 'application/pdf' in response.headers.get('content-type', ''))

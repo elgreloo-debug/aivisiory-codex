@@ -698,7 +698,7 @@
  function detailTotals(saved,r){
   if(!compactDetails(saved,r))return {};
   const overlap=r.service==='cannibalization'&&supportsImportedList(saved,r)&&saved.detail_grid.overlap_count>0;
-  if(!overlap&&r.service!=='broken_links'&&(saved.detail_grid.key!=='opportunities'||suppressedOpportunities(r)))return {};
+  if(!overlap&&r.service!=='decline_detection'&&r.service!=='broken_links'&&(saved.detail_grid.key!=='opportunities'||suppressedOpportunities(r)))return {};
   const {checks_count:checks,recommendations_count:recommendations}=saved.detail_grid;
   const totals={};
   if(Number.isSafeInteger(checks)&&checks>(r.checks?.length||0))totals.checks=checks;
