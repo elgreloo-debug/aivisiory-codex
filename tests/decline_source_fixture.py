@@ -13,7 +13,7 @@ INIT = """([schema,lang,functions,collector])=>{
     const i=branchSelections.decline_detection||0;
     return {...schema.branches[i],branches:schema.branches,branchIndex:i};
   };
-  window.syncQueryField=()=>{};
+  window.syncCsvTemplate=()=>{};window.syncQueryField=()=>{};
   window.syncProfileFields=()=>{};
   window.clearFieldError=()=>{};
   window.invalidateFileRead=()=>{};
@@ -22,7 +22,9 @@ INIT = """([schema,lang,functions,collector])=>{
 }"""
 schema = json.loads(subprocess.check_output(['php', '-r', r'require "src/ServiceWorkbench/FormSchemas.php";echo json_encode(AIVisiory\ServiceWorkbench\FormSchemas::all()["decline_detection"],JSON_THROW_ON_ERROR);'], cwd=ROOT))
 source = (ROOT/'public/assets/js/service-workbench.js').read_text()
-functions = source[source.index(' function sourceScopeBuilder('):source.index(' function attributedCountValue(')]
+# Load the real introduction helper and the complete multiline field renderer.
+intro = source[source.index(' function pageCopy('):source.index(' function localizedResult(')]
+functions = intro + source[source.index(' function sourceScopeBuilder('):source.index(' function attributedCountValue(')]
 functions += source[source.index(' function historyDecimal('):source.index(' function preflightHistory(')]
 # Include the whole multiline collector, with no unrelated renderers.
 start = source.index(' function collectProfileData(')

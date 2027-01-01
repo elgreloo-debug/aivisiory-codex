@@ -14,10 +14,10 @@ $api=file_get_contents(__DIR__.'/../public/api/job-billing.php');
 foreach(['requireCsrf','ProjectRepository::activeProject','Pricing::commercial','QuoteConfirmation::issue','ConfirmedJobReservation::execute','FixedJobQuoteRegistry'] as $required)if(!str_contains($api,$required))throw new RuntimeException('MISSING_API_GUARD_'.$required);
 echo "PASS v363 fixed-price fail-closed registry and API contract\n";
 $entry=['verified'=>true,'currency'=>'USD','billing_model'=>'FIXED_PRICE','client_price_cents'=>10,
- 'max_variable_cost_micro_usd'=>30000,'valid_until_utc'=>gmdate('Y-m-d')];
+ 'cost_reference'=>'QA-local-v363','max_variable_cost_micro_usd'=>30000,'valid_until_utc'=>gmdate('Y-m-d')];
 $path=tempnam(sys_get_temp_dir(),'commercial');
 try{
- foreach([[[],30000,null],[[],30001,'COST_NOT_VERIFIED'],[['valid_until_utc'=>'2001-01-01'],1,'STALE_PRICE'],
+ foreach([[[],30000,null],[['cost_reference'=>null],0,'COST_REFERENCE_REQUIRED'],[['cost_reference'=>'demo'],0,'COST_REFERENCE_REQUIRED'],[[],30001,'COST_NOT_VERIFIED'],[['valid_until_utc'=>'2001-01-01'],1,'STALE_PRICE'],
           [['max_variable_cost_micro_usd'=>30001],1,'MARGIN_BELOW_TARGET'],[['max_variable_cost_micro_usd'=>0],0,'COST_NOT_VERIFIED']] as [$patch,$floor,$error]){
   file_put_contents($path,json_encode(['services'=>['page_seo'=>array_replace($entry,$patch)]]));
   try{

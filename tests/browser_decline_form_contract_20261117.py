@@ -14,7 +14,9 @@ if (out / 'browser.json').exists():
     raise RuntimeError('NEW_PROOF_REQUIRED')
 schema = json.loads((out / 'schema.json').read_text())
 source = (root / 'public/assets/js/service-workbench.js').read_text()
-functions = source[source.index(' function sourceScopeBuilder('):source.index(' function attributedCountValue(')]
+# Load the real introduction helper and the complete multiline field renderer.
+intro = source[source.index(' function pageCopy('):source.index(' function localizedResult(')]
+functions = intro + source[source.index(' function sourceScopeBuilder('):source.index(' function attributedCountValue(')]
 preflight = source[source.index(' function preflightHistory('):source.index(' function profileValue(')]
 checks = 0
 with sync_playwright() as p:
@@ -25,7 +27,7 @@ with sync_playwright() as p:
         page_errors = []
         page.on('pageerror', lambda error: page_errors.append(str(error)))
         page.set_content('<form><select id="service-select"><option>decline_detection</option></select><input id="selected-url-id" value="0"><div id="service-html-field"><textarea id="service-html"></textarea></div><div id="service-profile-fields"></div></form>')
-        page.evaluate('''([schema,lang,functions])=>{window.c={lang};window.by=id=>document.getElementById(id);window.branchSelections={};window.profileSchema=()=>{const i=branchSelections.decline_detection||0;return {...schema.branches[i],branches:schema.branches,branchIndex:i}};window.syncQueryField=()=>{};window.syncProfileFields=()=>{};window.clearFieldError=()=>{};window.invalidateFileRead=()=>{};window.eval(functions);renderServiceProfile();}''', [schema, lang, functions])
+        page.evaluate('''([schema,lang,functions])=>{window.c={lang};window.by=id=>document.getElementById(id);window.branchSelections={};window.profileSchema=()=>{const i=branchSelections.decline_detection||0;return {...schema.branches[i],branches:schema.branches,branchIndex:i}};window.syncCsvTemplate=()=>{};window.syncQueryField=()=>{};window.syncProfileFields=()=>{};window.clearFieldError=()=>{};window.invalidateFileRead=()=>{};window.eval(functions);renderServiceProfile();}''', [schema, lang, functions])
         for branch in [0, 1]:
             page.select_option('#service-input-branch', str(branch))
             for size, expected in [(None, None), (0, 'INVALID_HISTORY'), (1, 'INVALID_HISTORY'),

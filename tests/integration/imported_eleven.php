@@ -81,16 +81,15 @@ try{
   [$service,$phase]=explode('-',$name);
   $row=Store::get($db,$f->tenant,$f->user,$p,$id);
   $checks=array_column($row['result']['checks'],null,'code');
-  if($phase==="empty"&&$service!=="cannibalization"){
+  if($phase==="empty"){
    requireImported($row["result"]["status"]==="NEEDS_DATA"&&!$checks&&!$row["result"]["recommendations"],$name." empty");
    $results[$name]=[];continue;
   }
   foreach(($phase==='before'?$expected:$updated)[$service] as $code=>$values){
    $check=$checks[$code]??[];
-   $status=$phase==='empty'||($phase==='after'&&$code==='F05')?'NOT_MEASURED':
+   $status=($phase==='after'&&$code==='F05')?'NOT_MEASURED':
     ($phase==='before'&&in_array($service,['mobile','cannibalization'],true)?'NEEDS_REVIEW':'OBSERVED');
    requireImported(($check['source']??null)==='USER_IMPORTED_DATA'&&$check['status']===$status,$name.' '.$code);
-   if($phase==='empty')$values=['overlap_contexts'=>0,'queries_with_multiple_pages'=>0];
    foreach($values as $field=>$value){$actual=$check["evidence"][$field]??null;if(is_array($actual)&&is_array($value)){ksort($actual);ksort($value);}requireImported($actual===$value,$name.' '.$field.' '.json_encode($check["evidence"]));}
    $results[$name][$code]=[$status,$values];
   }

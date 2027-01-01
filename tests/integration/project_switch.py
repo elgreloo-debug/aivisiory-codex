@@ -54,7 +54,10 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 second=selector.locator('option',has_text='second.example').get_attribute('value')
                 assert second and second!=str(first) and selector.input_value()==str(first)
                 verify_links(page,first)
-                page.locator('details:has(#audit-file) summary').click()
+                upload_panel=page.locator("details:has(> label > #audit-file)")
+                if not upload_panel.evaluate("e => e.open"):
+                    upload_panel.locator(":scope > summary").click()
+                assert page.locator('#audit-file').is_visible()
                 body=dict(project=str(first),domain='large.example',date='2026-10-01',days=7,
                           market='Imported A',demo=False,sessions=9)
                 page.set_input_files('#audit-file',dict(name='project.json',mimeType='application/json',

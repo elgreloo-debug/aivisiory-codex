@@ -31,6 +31,43 @@ async function run(){
     await page.fill('[name=tenant_id]',String(user.tenant));
     await page.locator('form:has(input[name=password]) button').first().click();
     await page.waitForURL('**/dashboard?*');
+    // WebKit viewport emulation, not an iOS device or a native keyboard.
+    const layouts=[];
+    const measure=async(name,width,height)=>{
+      await page.setViewportSize({width,height});
+      await page.evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
+      const sample=await page.evaluate(()=>({
+        viewport:document.querySelector('meta[name="viewport"]')?.content||'',
+        width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,
+        scale:visualViewport.scale,heading:!!document.querySelector('main h1')?.textContent?.trim()
+      }));
+      assert.ok(sample.viewport.includes('width=device-width')&&sample.heading,name);
+      assert.equal(sample.width,width,name);
+      assert.equal(sample.scrollWidth,width,name);
+      assert.equal(sample.scale,1,name);
+      layouts.push({name,width,height});
+    };
+    for(const [name,path] of [['dashboard',user.path.replace('analysis-workspace','dashboard')],['analysis-workspace',user.path]]){
+      const response=await page.goto(origin+path,{waitUntil:'networkidle'});
+      assert.ok(response.ok()&&new URL(page.url()).pathname==='/aivisiory/'+name);
+      for(const [width,height] of [[375,667],[390,844],[430,932]]){
+        await measure(name,width,height);
+        await measure(name,height,width);
+      }
+    }
+    await page.setViewportSize({width:375,height:667});
+    await page.tap('#public-page > summary');
+    const address=page.locator('#public-page input[name=public_url]');
+    await address.tap();
+    await expect(address).toBeFocused();
+    await address.fill('https://competitor.example/catalog/');
+    await page.setViewportSize({width:375,height:370});
+    await expect(address).toBeFocused();
+    await page.setViewportSize({width:667,height:375});
+    await expect(address).toHaveValue('https://competitor.example/catalog/');
+    assert.ok(await address.evaluate(n=>n.checkValidity()));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.setViewportSize(profile.viewport);
     for(const lang of ['ru','en','ua']){
       const before=await count();
       await page.goto(origin+user.path.replace('lang=ru','lang='+lang),{waitUntil:'networkidle'});
@@ -236,7 +273,7 @@ async function run(){
       }
     }
     assert.deepEqual(errors,[]);
-    return {ok:true,engine:'WebKit',device:'iPhone 15 emulation',viewport:profile.viewport,screen:profile.screen,checks,reauth:true,isolatedFormats:4,addressReports,historyIsolation:true,expiredPage:true,revoked:true,languageReturn:true,crawlReports:addressReports,twoTabs:true,redirectReports:addressReports};
+    return {ok:true,engine:'WebKit',version:browser.version(),layouts,device:'iPhone 15 emulation',viewport:profile.viewport,screen:profile.screen,checks,reauth:true,isolatedFormats:4,addressReports,historyIsolation:true,expiredPage:true,revoked:true,languageReturn:true,crawlReports:addressReports,twoTabs:true,redirectReports:addressReports};
   }finally{
     fixture.stdin.end('stop\n');
     if(browser)await browser.close();

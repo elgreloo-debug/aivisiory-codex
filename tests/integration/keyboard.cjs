@@ -33,23 +33,31 @@ const base='http://'+DASHBOARD_ADDRESS;
      if(modes>1)await selector.selectOption(String(k));
      if(!await p.locator('#service-data').isVisible())await p.locator('#service-data-label').press('Enter');
      await summary.focus();
-     const fields=await p.locator('#service-form').evaluate(form=>Array.from(form.querySelectorAll('select,input,button,textarea,summary'))
-      .filter(n=>n.getClientRects().length&&!n.disabled&&n.tabIndex>=0).map(n=>n.id));
-     assert.ok(fields.includes('service-data')&&fields.at(-1)==='service-run');
-     for(const field of fields){
+     // Hints contain links and nested summaries, including controls without IDs.
+     // Keep DOM identity so two anonymous controls cannot satisfy the same step.
+     const order=await panel.evaluateHandle(root=>Array.from(root.querySelectorAll('select,input,button,textarea,summary,a[href]'))
+      .filter(n=>n.getClientRects().length&&!n.disabled&&n.tabIndex>=0).slice(1));
+     const fields=await order.evaluate(elements=>elements.map(n=>n.id||n.tagName));
+     assert.ok(fields.includes('service-select')&&fields.includes('service-data')&&fields.includes('service-run'));
+     const last=fields.indexOf('service-run');
+     assert.equal(fields[last-1],'service-data');
+     for(const [index,field] of fields.slice(0,last+1).entries()){
       // Native date controls expose multiple segments under one DOM focus target.
       const previous=await p.evaluate(()=>[document.activeElement.id,document.activeElement.type]);
       await p.keyboard.press(tab);
       if(["date","datetime-local","time"].includes(previous[1])){
        for(let step=0;step<8&&await active()===previous[0];step++)await p.keyboard.press(tab);
       }
-      assert.equal(await active(),field,lang+'/'+id+'/'+k+' expected '+field);
+      const reached=await p.evaluate(([elements,i])=>document.activeElement===elements[i]?'OK':
+       document.activeElement.tagName+'#'+document.activeElement.id,[order,index]);
+      assert.equal(reached,'OK',lang+'/'+id+'/'+k+' step '+index+' expected '+field);
       const visible=await p.evaluate(()=>{
        const n=document.activeElement,s=getComputedStyle(n);
        return n.matches(':focus-visible')&&((s.outlineStyle!=='none'&&parseFloat(s.outlineWidth)>0)||s.boxShadow!=='none');
       });
       if(!visible)issues.add(id+'/'+field);
      }
+     await order.dispose();
      await p.keyboard.press('Shift+'+tab);
      assert.equal(await active(),'service-data');
      console.log('KEYS',lang,id,k,fields.length);
@@ -97,7 +105,28 @@ const base='http://'+DASHBOARD_ADDRESS;
       assert.ok(compact(extracted).includes(compact(advice[status])),id+' PDF');
       const data=JSON.parse(await row.locator('pre').textContent());
       assert.equal(data.observed_at,graph.observed_at);
-      if(id==='E07'&&name!=='empty')assert.equal(data.shortest_depth_by_url[graph.root+'b'],name==='fixed'?1:2);
+      if(id==='E07'&&name!=='empty'){
+       // Compact responses put the URL list in the MySQL grid and full download.
+       const expected=name==='fixed'?1:2;
+       const target=graph.root+'b';
+       if(Object.hasOwn(data,'shortest_depth_by_url')){
+        assert.equal(data.shortest_depth_by_url[target],expected);
+       }else{
+        const grid=p.locator('#service-content [data-grid="detail_"][data-ready="1"]');
+        const link=grid.locator('tbody a[href="'+target+'"]');
+        await link.waitFor({state:'attached'});
+        assert.equal(await link.count(),1);
+        const full=await p.locator('#service-content a[download$=".json"]').evaluate(n=>n.href);
+        assert.equal(new URL(full).origin,base);
+        const download=await p.request.get(full,{maxRedirects:0});
+        assert.equal(download.status(),200);
+        const detail=(await download.json()).result.detail;
+        await download.dispose();
+        const observation=detail.site_graph_factor_observations.E07.evidence;
+        assert.equal(observation.observed_at,graph.observed_at);
+        assert.equal(observation.shortest_depth_by_url[target],expected);
+       }
+      }
      }
     }
     console.log('GRAPH',lang,name,'PASS');

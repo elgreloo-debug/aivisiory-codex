@@ -9,6 +9,13 @@ use AIVisiory\ServiceWorkbench\{RawSourceImport as R,PilotLimits as P,BatchImpor
 if(getenv('AIVISIORY_DISPOSABLE_DB')!=='YES')exit(77);
 $n=0;
 function checkRaw(bool $condition,string $name):void{global $n;if(!$condition)throw new RuntimeException($name);$n++;}
+function checkAccessHeading(DOMXPath $xp,string $lang,string $code):bool {
+ // The cabinet can wrap its heading in a card. Require one visible, localized main heading.
+ $path='/html[@lang="'.$lang.'"]/body/main//h1';
+ $nodes=$xp->query($path);
+ return $nodes->length===1 && trim($nodes->item(0)->textContent)===T::message($code,$lang)
+    && !$xp->evaluate('boolean(ancestor-or-self::*[@hidden or @inert or @aria-hidden="true" or self::template])',$nodes->item(0));
+}
 foreach(range(0,R::MAX_STAGED_SOURCES-1) as $active){
  $needed=R::MIN_FREE_BYTES+($active+1)*P::MAX_SOURCE_FILE_BYTES;
  checkRaw(!R::hasStagingCapacity($needed-1,$active),'reserve rejects one byte below '.$active);
@@ -44,9 +51,9 @@ try{
    checkRaw($status===401&&$j['error']==='UNAUTHENTICATED'&&$j['language']===$lang&&$j['message']===T::message('UNAUTHENTICATED',$lang),'anonymous localized raw import '.$route.' '.$locale);
    checkRaw(in_array('Cache-Control: no-store',$headers,true)||str_contains(implode("\n",$headers),'no-store'),'no-store on raw error');
    [$status,$raw]=$request($route.$query,'GET','',false,null);$dom=new DOMDocument();@$dom->loadHTML($raw);$xp=new DOMXPath($dom);
-   checkRaw($status===401&&$xp->query('/html[@lang="'.$lang.'"]/body/main/h1')->length===1,'localized accessible unauthorized page '.$route.' '.$locale);
+   checkRaw($status===401&&checkAccessHeading($xp,$lang,'UNAUTHENTICATED'),'localized accessible unauthorized page '.$route.' '.$locale);
    [$status,$raw]=$request($route.$query,'POST','',false,null);$dom=new DOMDocument();@$dom->loadHTML($raw);$xp=new DOMXPath($dom);
-   checkRaw($status===405&&$xp->query('/html[@lang="'.$lang.'"]/body/main/h1')->length===1,'localized accessible method rejection '.$route.' '.$locale);
+   checkRaw($status===405&&checkAccessHeading($xp,$lang,'METHOD_NOT_ALLOWED'),'localized accessible method rejection '.$route.' '.$locale);
   }
   foreach([
    [array_replace($header,['csrf'=>str_repeat($csrf[0]==='a'?'b':'a',64)]),403,'CSRF_INVALID'],

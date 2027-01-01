@@ -47,7 +47,10 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 assert ['Domain Authority','2025-11','24'] in demo
                 assert ['Domain Authority','2026-11','30'] in demo
                 assert any('P2 · LCP' in row[1] for row in demo)
-                page.locator('details:has(#audit-file) summary').click()
+                upload_panel=page.locator("details:has(> label > #audit-file)")
+                if not upload_panel.evaluate("e => e.open"):
+                    upload_panel.locator(":scope > summary").click()
+                assert page.locator('#audit-file').is_visible()
                 def upload(domain):
                     body=dict(project=str(p),domain=domain,demo=False,date='2026-10-01',days=7,
                               keyEvents='12.345678',sessions=8,convertedSessions=2,
@@ -152,7 +155,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                     if n==90:
                         assert 'PRIVATE_QUESTION' in page.locator('#dialog').inner_text()
                     if n==44:
-                        page.select_option('[name=market]','0')
+                        page.select_option('select[name=market]','0')
                         page.evaluate('''document.querySelector('#report-results td').textContent=' =1+2';''')
                     data=page.evaluate("""() => ({
                         help:document.querySelector('#report-about p').textContent,
@@ -405,8 +408,8 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                 cells=page.locator('#comparison-row-6 td').all_inner_texts()
                 assert query==cells[0] and '#'+cells[2]+' ' in answer
                 assert page.locator('th').nth(1).inner_text()=='pedal.example'
-                assert page.locator('[name=market]').input_value()=='1'
-                assert page.locator('[name=device]').input_value()=='1'
+                assert page.locator('select[name=market]').input_value()=='1'
+                assert page.locator('select[name=device]').input_value()=='1'
                 print('PASS selected query and evidence navigation',lang,flush=True)
                 assert keyboard_tables>0
                 print('PASS 49 keyboard tables',lang,'horizontal scroll',keyboard_tables,flush=True)
