@@ -14,6 +14,12 @@ foreach(['gsc','ga4'] as $service){$f=$fixtures[$service];$a=resultFor($service,
  foreach($f['expected'] as $key=>$expected){$group=$groups[$key];if(is_string($expected)){dc($group['status']===$expected,$key.' missing-side status');dc($group['baseline']===null||$group['current']===null,$key.' no invented zero');dc($group['changes']===[],$key.' no invented changes');continue;}
   foreach(['before'=>'baseline','after'=>'current'] as $side=>$field)foreach($expected[$side] as $metric=>$value)dc($group[$field][$metric]===$value||is_numeric($value)&&is_numeric($group[$field][$metric])&&abs($group[$field][$metric]-$value)<1e-12,$service.' '.$key.' '.$side.' '.$metric);
  }
+ if($service==='gsc'){
+  $upper=C::compare($a,$b,['query'],['country'=>'UA','device'=>'MOBILE']);
+  $lower=C::compare($a,$b,['query'],['country'=>'ua','device'=>'mobile']);
+  dc($upper['total_groups']>0&&$upper['groups']===$lower['groups'],'case insensitive country and device filters');
+  dc(C::compare($a,$b,['query'],['url'=>'https://example.org/A'])['total_groups']===0,'case sensitive path filter');
+ }
  $cases[$service]=$r;
  $ordered=$b;foreach($ordered['metric_provenance'] as &$prov)$prov['period']=array_reverse($prov['period'],true);unset($prov);dc(C::compare($a,$ordered,[$dimension])['status']===$r['status'],'MySQL JSON object ordering '.$service);
 

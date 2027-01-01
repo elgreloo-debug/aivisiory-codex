@@ -38,6 +38,29 @@ foreach([
  [['date'=>'2026-11-31'],'INVALID_DATE'],[['query'=>' '],'INVALID_TEXT'],[['impressions'=>1000000000001],'INVALID_INTEGER']
 ] as [$change,$why])$reject([array_replace($row,$change)],$why);
 $reject([$row,$row],'DUPLICATE_GSC_ROW');
+$upper=array_replace($row,['device'=>'MOBILE','country'=>'UA']);
+$reject([$upper,$row],'DUPLICATE_GSC_ROW');
+$reject([$row,$upper],'DUPLICATE_GSC_ROW');
+$mobile=$run([$upper,$other]);
+gscAssert($mobile['K07']['evidence']['groups']['mobile']['impressions']===4,'device case groups');
+gscAssert($mobile['K08']['evidence']['groups']['ua']['impressions']===4,'country case groups');
+foreach(['country'=>'K08','device'=>'K07'] as $key=>$factor){
+ $incomplete=$run([array_replace($row,[$key=>'ALL']),$other]);
+ gscAssert($incomplete[$factor]['status']==='NOT_MEASURED','mixed-case missing dimension');
+}
+$different=array_replace($row,['url'=>'https://large.example/A']);
+foreach(['gsc','gsc_queries','cannibalization'] as $service){
+ $report=Executor::run($service,$period+['rows'=>[$upper,$different]],1);
+ $scope=current($report['metric_provenance'])['sample_scope'];
+ gscAssert($scope['country']===['ua']&&$scope['device']===['mobile'],'canonical provenance '.$service);
+ gscAssert(count($scope['url'])===2,'case-sensitive URLs '.$service);
+ if($service==='cannibalization')gscAssert($report['metrics']['overlap_contexts']===1,'same search context');
+ else gscAssert($report['metrics']['clicks']===2,'separate URLs counted');
+}
+$csv="Дата;Запит;Сторінка;Кліки;Покази;Позиція;Пристрій;Країна\n20261101;q;https://large.example/a;0;1;2,4;;";
+$blank=Executor::run('gsc',['_csv'=>$csv],1);
+gscAssert($blank['metrics']['clicks']===0&&$blank['metrics']['position']==2.4,'blank optional CSV fields');
+foreach(['device','country'] as $field)gscAssert($blank['detail']['rows'][0][$field]==='all','no invented dimension');
 $many=[];for($i=0;$i<1000;$i++)$many[]=array_replace($row,['query'=>'item'.$i,'position'=>1000]);
 gscAssert(Analytics::gsc($period+['rows'=>$many])['metrics']['position']===1000,'maximum position and rows');
 $reject([...$many,$row],'INVALID_ROWS');

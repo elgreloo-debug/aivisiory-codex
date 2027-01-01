@@ -41,6 +41,8 @@ final class CsvDataset {
   $headers=[];foreach($raw as $h){$h=Input::key((string)$h);$headers[]=$aliases[$h]??$h;}
   if(count(array_unique($headers))!==count($headers)||in_array('',$headers,true))throw new \InvalidArgumentException('DUPLICATE_CSV_HEADER');$rows=[];
   $line=1;try{while(($values=fgetcsv($stream,0,$delimiter,'"',''))!==false){$line++;if($values===[null])continue;try{if(count($values)!==count($headers)||count($rows)>=1000)throw new \InvalidArgumentException('INVALID_CSV_ROWS');$r=array_combine($headers,array_map(static fn($v)=>trim((string)$v),$values));unset($r['ctr']);$allowed=$service==='ga4'?['date','url','channel','sessions','converted_sessions','conversions','revenue_cents','revenue','currency']:['date','query','url','device','country','clicks','impressions','position'];if(array_diff(array_keys($r),$allowed))throw new \InvalidArgumentException('UNKNOWN_CSV_COLUMNS');
+   // Match the workbench's treatment of blank optional dimensions.
+   foreach(['device','country'] as $field)if(($r[$field]??null)==='')unset($r[$field]);
    if(preg_match('/^[0-9]{8}$/D',$r['date']??''))$r['date']=substr($r['date'],0,4).'-'.substr($r['date'],4,2).'-'.substr($r['date'],6,2);$r['date']=Input::date($r['date']??null);if(isset($r['url']))$r['url']=Input::url($r['url']);
    // A comma followed by three digits could be a thousands separator.
    foreach(['position','revenue','conversions'] as $field){

@@ -174,6 +174,15 @@ final class Executor {
   }elseif($service==='monitoring'&&array_key_exists('schedule',$data)){
    $config=$data['schedule'];if(!is_array($config)||array_is_list($config))throw new \InvalidArgumentException('INVALID_SCHEDULE');$key=Input::text($config['rule_key']??null,64);if(!preg_match('/^[a-zA-Z0-9_-]{1,64}$/D',$key))throw new \InvalidArgumentException('INVALID_RULE_KEY');$sourceService=Input::text($config['source_service']??null,64);Catalog::get($sourceService);if(in_array($sourceService,['monitoring','reports','history','seo_copilot'],true))throw new \InvalidArgumentException('INVALID_MONITOR_SOURCE');$interval=Input::integer($config['interval_seconds']??null,60,86400);$enabled=$config['enabled']??true;if(!is_bool($enabled))throw new \InvalidArgumentException('INVALID_ENABLED');$validated=\AIVisiory\Services\LocalOperationalProcessors::run('monitoring',['rules'=>$data['rules']??null]);$detail=['schedule'=>['rule_key'=>$key,'source_service'=>$sourceService,'interval_seconds'=>$interval,'enabled'=>$enabled,'rules'=>$validated['result']['validated_rules']],'method'=>'Persisted local report monitoring; requires operator worker/cron, remote source refresh and notification delivery not provided'];$metrics=['configured_rules'=>count($detail['schedule']['rules'])];
   }else{
+   // Keep metric provenance and source checks aligned with the grouped rows.
+   if(in_array($service,['gsc','gsc_queries','cannibalization'],true)&&is_array($data['rows']??null)){
+    foreach($data['rows'] as $i=>$row){
+     if(!is_array($row))continue;
+     foreach(['device','country'] as $field){
+      if(isset($row[$field]))$data['rows'][$i][$field]=Analytics::searchDimension($row[$field]);
+     }
+    }
+   }
    $detail=Analyses::run($service,$data,$context);$metrics=$detail['metrics']??[];if($service==='conversion_opportunities'&&isset($metrics['converted_session_rate_interval'])){unset($metrics['converted_session_rate_interval']);/* Structured interval with a method label belongs in detail, not numeric metric provenance. */}if(isset($detail['observed_at']))$now=$detail['observed_at'];if(isset($detail['status']))$status=$detail['status'];
    if((isset($detail['links'])&&$detail['links']===[]&&!($service==='backlinks'&&(array_key_exists('link_history',$data)||array_key_exists('publications',$data))))||(isset($detail['metrics']['orders'])&&$detail['metrics']['orders']===0)||(isset($detail['rows'])&&$detail['rows']===[])||(isset($detail['observations'])&&$detail['observations']===[])||(isset($detail['keywords'])&&$detail['keywords']===[])){$status='NEEDS_DATA';foreach($metrics as $k=>$v)$metrics[$k]=null;$detail['reason']='No source observations were provided; global zero metrics are not established.';}
    if($service==='backlinks'){

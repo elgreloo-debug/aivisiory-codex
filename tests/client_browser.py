@@ -53,6 +53,10 @@ def google_import(tab,ctx,project,page,locale,errors):
         upload(sample.replace('20,50','20,500').replace('2,4','2,400'))
         expect(check.locator('#service-data-file')).to_have_js_property('willValidate',True)
         check.wait_for_function("!document.querySelector('#service-data-file').validity.valid")
+        upload(sample+'\n'+sample.replace('mobile;USA','MOBILE;usa'))
+        expected={'ru':'В записях 1 и 2','uk':'У записах 1 і 2','en':'CSV records 1 and 2'}[locale]
+        expect(check.locator('#service-message')).to_contain_text(expected)
+        assert not check.locator('#service-data-file').evaluate('field=>field.validity.valid')
         upload(sample.replace('2025-01-02','2025-01-03'))
         expect(check.locator('#service-data')).to_have_value(re.compile('2025-01-03'))
         upload(sample)

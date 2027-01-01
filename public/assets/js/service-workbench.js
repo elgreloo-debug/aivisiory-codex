@@ -279,7 +279,7 @@
   // Tuple boundaries matter when submitted text itself contains a pipe.
   const signature=r=>{
    if(service==='rank_tracking')return JSON.stringify([r.url]);
-   if(service==='cannibalization'||service.startsWith('gsc'))return JSON.stringify([r.date,termKey(r.query),r.url,r.device||'all',r.country||'all']);
+   if(service==='cannibalization'||service.startsWith('gsc'))return JSON.stringify([r.date,termKey(r.query),r.url,termKey(r.device||'all'),termKey(r.country||'all')]);
    if(service==='ga4')return JSON.stringify([r.date,r.url,r.channel]);
    if(service==='keyword_research'||service==='keyword_recommendations')return termKey(r.keyword);
    if(service==='backlinks')return JSON.stringify([r.source_url,r.target_url]);
@@ -289,7 +289,15 @@
    const {start,end}=rows[0];
    if(start>end||rows.some(row=>row.start!==start||row.end!==end))throw Error('CSV_PERIOD');
   }
-  const seen=new Set();for(const row of rows){const key=signature(row);if(seen.has(key))throw Error('CSV_DUPLICATE');seen.add(key);}
+  const seen=new Map();
+  for(const [index,row] of rows.entries()){
+   const key=signature(row);
+   if(seen.has(key)){
+    const positions=google?'_'+seen.get(key)+'_'+(index+1):'';
+    throw Error('CSV_DUPLICATE'+positions);
+   }
+   seen.set(key,index+1);
+  }
   if(service==='rank_tracking'){const contexts=new Set(rows.map(r=>JSON.stringify([r.observed_at,r.keyword.trim(),r.location.trim(),(r.source_label||'').trim()])));if(contexts.size!==1)throw Error('CSV_PERIOD');const [observed_at,keyword,location,source_label]=[rows[0].observed_at,rows[0].keyword.trim(),rows[0].location.trim(),(rows[0].source_label||'').trim()];if(!keyword||!location)throw Error('CSV_REQUIRED');const normalized=rows.map(r=>{const item={url:r.url,position:r.position};if(r.title!==undefined){if(r.title.length>1000)throw Error('CSV_VALUE');item.title=r.title;}if(r.snippet!==undefined){if(r.snippet.length>3000)throw Error('CSV_VALUE');item.snippet=r.snippet;}if(r.features!==undefined){try{item.features=JSON.parse(r.features);}catch(_){throw Error('INVALID_JSON_features');}if(!Array.isArray(item.features)||item.features.length>50||item.features.some(v=>typeof v!=='string'||v.length>100))throw Error('CSV_VALUE');}return item;});return {observed_at,keyword,location,source_label,rows:normalized};}if(service==='competitor_analysis'||service==='content_gaps'){const periods=new Set(rows.map(r=>[r.start,r.end].join('|')));if(periods.size!==1)throw Error('CSV_PERIOD');const [start,end]=[rows[0].start,rows[0].end];if(start>end)throw Error('CSV_PERIOD');const pages=new Map();for(const row of rows){if(!pages.has(row.url))pages.set(row.url,{url:row.url,keywords:[]});const page=pages.get(row.url);const term=row.keyword.toLocaleLowerCase();if(page.keywords.some(v=>v.toLocaleLowerCase()===term))throw Error('CSV_DUPLICATE');page.keywords.push(row.keyword);}return {start,end,pages:[...pages.values()]};}if(service==='decline_detection'||service==='growth_opportunities'){rows.sort((a,b)=>a.date.localeCompare(b.date));for(let i=1;i<rows.length;i++)if(rows[i-1].date===rows[i].date)throw Error('CSV_DUPLICATE');return {history:rows};}if(service==='action_plan'){for(const row of rows)row.severity=row.severity.toLowerCase();return {findings:rows};}if(service==='post_fix_impact'){const r=rows[0],n=k=>Number(r[k]);return {baseline:{gsc:{clicks:n('baseline_gsc_clicks'),impressions:n('baseline_gsc_impressions')},ga4:{sessions:n('baseline_ga4_sessions'),conversions:n('baseline_ga4_conversions')}},gsc:{clicks:n('current_gsc_clicks'),impressions:n('current_gsc_impressions')},ga4:{sessions:n('current_ga4_sessions'),conversions:n('current_ga4_conversions')}};}if(service==='keyword_recommendations'){
    const {start,end}=rows[0];
    return {start,end,rows:rows.map(({start,end,...observation})=>observation)};
@@ -334,6 +342,15 @@
  window.addEventListener('pagehide',()=>{selectionGeneration++;});window.addEventListener('pageshow',e=>{if(e.persisted)selectionGeneration++;});
  function fieldErrorText(code){
   const language=c.lang==='ua'?'uk':c.lang;
+  const duplicate=/^CSV_DUPLICATE_(\d+)_(\d+)$/.exec(code);
+  if(duplicate){
+   const [,first,second]=duplicate;
+   return pageLabel(
+    `CSV records ${first} and ${second} have the same dimensions. Count from the first record after the header. Keep one record or correct the values and upload again.`,
+    `В записях ${first} и ${second} совпадают параметры. Нумерация начинается после заголовка CSV. Оставьте одну запись или исправьте параметры и загрузите файл снова.`,
+    `У записах ${first} і ${second} збігаються параметри. Нумерація починається після заголовка CSV. Залиште один запис або виправте параметри й завантажте файл знову.`
+   );
+  }
   if(code==='STALE_PAGE_HTML')return pageLabel(
    'The HTML belongs to another page. Paste this page’s HTML or select the original URL.',
    'HTML относится к другой странице. Вставьте HTML выбранной страницы или вернитесь к исходному URL.',

@@ -68,6 +68,8 @@ final class DatasetComparison {
  }
  private static function group(string $service,array $rows,array $detail,array $dimensions,array $filters):array {
   $groups=[];
+  // Match normalized GSC rows without changing the user's displayed filter or URL case.
+  foreach(['device','country'] as $field)if(isset($filters[$field]))$filters[$field]=Input::key($filters[$field]);
   foreach($rows as $row){foreach($filters as $key=>$value)if(($row[$key]??null)!==$value)continue 2;
    $labels=[];foreach($dimensions as $dimension)$labels[$dimension]=$row[$dimension];
    $key=json_encode($labels,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);

@@ -48,6 +48,15 @@ foreach (['gsc','ga4'] as $service) {
             $chunks=array_chunk($rows,$size);
             foreach ($chunks as $i=>$chunk) {
                 $state=D::append(...[...$scope,$i,$chunk]);
+                if(!$ga&&$i===0){
+                    $dup=array_replace($chunk[0],['device'=>strtoupper($chunk[0]['device']),'country'=>strtoupper($chunk[0]['country'])]);
+                    try{
+                        D::append(...[...$scope,1,[$dup]]);
+                        throw new LogicException('Duplicate in a later chunk accepted');
+                    }catch(DomainException $e){
+                        parity($e->getMessage()==='DUPLICATE_LARGE_ROW','cross-chunk dimension identity');
+                    }
+                }
                 $retry=D::append(...[...$scope,$i,$chunk]);
                 parity($retry['replayed']&&$retry['rows']===$state['rows'],'duplicate chunk');
             }

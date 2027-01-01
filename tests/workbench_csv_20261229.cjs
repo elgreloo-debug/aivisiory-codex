@@ -94,3 +94,14 @@ test('keyword branch switches cannot silently discard submitted observations or 
   assert.throws(()=>guard(service,{...topic,...imported}),/INPUT_BRANCH_MISMATCH/);
  }
 });
+
+for(const service of ['gsc','gsc_queries','cannibalization']){
+ test(service+' identifies country and device case variants without folding URL paths',()=>{
+  const row={...google,device:'mobile',country:'ukr'};
+  const upper={...row,device:'MOBILE',country:'UKR'};
+  assert.throws(()=>read(service,csv(row,upper)),/CSV_DUPLICATE/);
+  assert.throws(()=>read(service,csv({...row,country:''},{...upper,country:'ALL'})),/CSV_DUPLICATE/);
+  for(const change of [{device:'desktop'},{country:'fra'},{url:url+'Product'}])
+   assert.equal(read(service,csv(row,{...upper,...change})).rows.length,2);
+ });
+}
