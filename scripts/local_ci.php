@@ -16,8 +16,8 @@ if ($batch) {
 $extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 $reportPages=preg_match('/^report-pages-(chromium|firefox|webkit|iphone)$/D',$profile,$reportParts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !$reportPages && !in_array($profile, ['client-launch','page-switch','source-journey','google-import','google-reports','answer-sample','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','report-grid','opportunity-grid','mention-grid','imported-grid','inbox-grid','overlap-grid','page-decline','progress-grid','operator-grid','live-grid','site-browser','research-browser'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php client-launch|page-switch|source-journey|google-import|google-reports|answer-sample|client-dashboard|client-restore|client-journey|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|report-grid|opportunity-grid|mention-grid|imported-grid|inbox-grid|overlap-grid|page-decline|progress-grid|operator-grid|live-grid|site-browser|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !$reportPages && !in_array($profile, ['client-launch','page-switch','source-journey','google-import','google-reports','answer-sample','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','report-grid','opportunity-grid','mention-grid','imported-grid','inbox-grid','picker-grid','overlap-grid','page-decline','progress-grid','operator-grid','live-grid','site-browser','research-browser'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php client-launch|page-switch|source-journey|google-import|google-reports|answer-sample|client-dashboard|client-restore|client-journey|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|report-grid|opportunity-grid|mention-grid|imported-grid|inbox-grid|picker-grid|overlap-grid|page-decline|progress-grid|operator-grid|live-grid|site-browser|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -377,6 +377,13 @@ try {
             localResearchWeb($dir,8183,$web,true);
             foreach(['research_history_ui','decision_lab_ui','study_versions','report_details_browser'] as $test)
                 launchLocal(['timeout','900s','python3','-B',"tests/integration/$test.py"],$log);
+        } elseif ($profile==='picker-grid') {
+            runLocalTests(['tests/test_project_comparison_view_v481.php','tests/project_comparison_result.php','tests/integration/comparison_page_picker.php',
+                'tests/integration/comparison_history_grid.php'],$log);
+            localResearchBrowser($dir,'chromium');
+            localResearchWeb($dir,8183,$web,true);
+            foreach(['comparison_picker_browser','comparison_history_browser'] as $test)
+                launchLocal(['timeout','240s','python3','-B',"tests/integration/$test.py"],$log);
         } elseif ($profile==='inbox-grid') {
             runLocalTests(['tests/test_project_comparison_view_v481.php','tests/integration/archive_reports.php',
                 'tests/integration/comparison_history_grid.php'],$log);

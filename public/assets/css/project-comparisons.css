@@ -10,3 +10,32 @@
  .comparison-page #comparison-report-id{width:100%}
  .comparison-page :is(.top,.top nav){display:flex;flex-wrap:wrap;gap:.45rem;max-width:100%}
 }
+#comparison-picker #project-comparison-form{display:block;background:none;padding:0;border:none;margin:.75rem 0 1.15rem;box-shadow:none}
+#comparison-selection{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.4rem 1rem;padding:1rem;border-radius:.8rem;border:1px solid #dedefc;background:#f6f6ff;scroll-margin-top:6rem}
+#comparison-selection>*{grid-column:1;margin:0}
+#comparison-selection p{font-size:.91rem;color:#424d6a}
+#comparison-selection #comparison-issue{color:#a53622}
+#comparison-selection p strong{color:#252847}
+#comparison-selection #comparison-count{font-weight:650;color:#5138bd}
+#comparison-selection button[type=submit]{background:#634ae1;min-height:44px;grid-area:1/2/3/3;font-weight:600;color:#fff}
+#comparison-selection button[type=submit]:disabled{background:#e2defc;color:#554979;cursor:default}
+#comparison-pages{list-style:none;padding:0;max-height:12rem;overflow:auto}
+#comparison-pages li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.9rem;padding:.2rem .45rem .2rem .65rem;background:white;border:1px solid #e3e4f6;border-radius:.55rem;margin-block:.2rem}
+#comparison-pages button[data-pick-remove]{flex:0 0 40px;min-height:40px;color:#463c84;background:#f3f1ff;padding:0;font-size:1.35rem;border:0;box-shadow:none}
+#pick_rows .comparison-choice input{width:1.25rem;height:1.25rem;margin:.1rem;accent-color:#6247de;cursor:pointer}
+#pick_rows .comparison-choice input:disabled{cursor:default}
+#pick_rows tr:has([data-pick-target]:checked){background:#f0eeff}
+#pick_rows tr:has([data-pick-page]:checked){background:#edf9f5}
+#pick_rows td.comparison-url{overflow-wrap:anywhere;font-weight:550}
+#comparison-picker>a{display:inline-flex;align-items:center;color:#4e35bc;min-height:44px}
+@media(min-width:721px){
+ #pick_rows th:not(:first-child),#pick_rows td:not(:first-child){text-align:center;white-space:nowrap;width:1%}
+ #pick_rows td.comparison-choice input{box-shadow:0 0 0 .55rem transparent}
+}
+@media(max-width:720px){
+ #comparison-selection{grid-template-columns:minmax(0,1fr);padding:.8rem}
+ #comparison-selection button[type=submit]{grid-area:auto;margin-top:.4rem;width:100%}
+ #pick_rows .comparison-choice{display:flex;flex-direction:column;align-items:center;justify-content:center}
+ #pick_rows .comparison-choice input{margin:.65rem;scale:1.08}
+ #pick_rows .comparison-date{font-size:.85rem}
+}

@@ -5,12 +5,14 @@ require_once __DIR__.'/../src/Seo/PageCheckHistory.php';require_once __DIR__.'/.
 require_once __DIR__.'/../src/Seo/ProjectLinkSnapshotRepository.php';require_once __DIR__.'/../src/Seo/ProjectGraphFactorIntegration.php';
 require_once __DIR__.'/../src/Dashboard/DashboardLocalization.php';require_once __DIR__.'/../src/Dashboard/ProjectRepository.php';require_once __DIR__.'/../src/Dashboard/ProjectComparisonView.php';
 use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Infrastructure\Db;use AIVisiory\Dashboard\ProjectRepository;use AIVisiory\Dashboard\ProjectComparisonView;use AIVisiory\Seo\ProjectComparisonReportStore;
+require_once __DIR__.'/../src/Seo/ComparisonPagePicker.php';
+use AIVisiory\Seo\ComparisonPagePicker;
 Security::headers();header('Cache-Control: no-store');
 session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
 if(($_SERVER['REQUEST_METHOD']??'')==='GET'){
  $locale=\AIVisiory\Dashboard\DashboardLocalization::locale($_GET['lang']??null);
  header('Content-Type: text/html; charset=UTF-8');
- $fragment=($_GET['comparison_fragment']??null)==='1';
+ $fragment=($_GET['comparison_fragment']??null)==='1'||($_GET['pick_fragment']??null)==='1';
  try{$db=SessionGuard::touchAndConnect();$identity=Security::requireIdentity($_SESSION);}
  catch(Throwable $e){
   if($fragment){http_response_code(Security::errorCode($e)===401?401:503);exit;}
@@ -21,6 +23,8 @@ if(($_SERVER['REQUEST_METHOD']??'')==='GET'){
   if(ProjectRepository::membershipRole($db,$tenant,$user)===null)throw new RuntimeException('FORBIDDEN');
   $grid=ProjectComparisonView::historyGrid($_GET,$locale);
   $modes=ProjectComparisonView::modes($locale);
+  $pickGrid=ProjectComparisonView::pickerGrid($_GET,$locale);
+  if($grid->fragment&&$pickGrid->fragment)throw new InvalidArgumentException('AMBIGUOUS_FRAGMENT');
   $positiveId=static function(string $key):?int {
    if(!isset($_GET[$key]))return null;
    $id=filter_var($_GET[$key],FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
@@ -30,6 +34,14 @@ if(($_SERVER['REQUEST_METHOD']??'')==='GET'){
   $projectId=$positiveId('project_id');
   $reportId=$positiveId('report_id');
   $snapshot=$positiveId('comparison_snapshot');
+  $pickSnapshot=$positiveId('pick_snapshot');
+  if($pickGrid->fragment){
+   if(!$projectId)throw new InvalidArgumentException('MISSING_PROJECT');
+   session_write_close();
+   $pages=ComparisonPagePicker::rows($db,$tenant,$projectId,$user,$pickGrid,$pickSnapshot);
+   echo ProjectComparisonView::pickerTable($pages,$pickGrid,$projectId,$reportId,$pickSnapshot);
+   exit;
+  }
   if($grid->fragment){
    if(!$projectId)throw new InvalidArgumentException('MISSING_PROJECT');
    session_write_close();
@@ -49,8 +61,18 @@ if(($_SERVER['REQUEST_METHOD']??'')==='GET'){
    $grid=ProjectComparisonView::historyGrid(['comparison_page'=>'1']+$_GET,$locale);
    $history=ProjectComparisonReportStore::history($db,$tenant,$projectId,$user,$grid,$modes,$snapshot);
   }
-  $pages=[];
-  if($projectId>0){$q=$db->prepare('SELECT pu.id,pu.url,s.captured_at,(SELECT MAX(c.id) FROM seo_page_checks c WHERE c.tenant_id=pu.tenant_id AND c.project_id=pu.project_id AND c.url_id=pu.id) AS check_id FROM project_urls pu INNER JOIN tenant_memberships tm ON tm.tenant_id=pu.tenant_id AND tm.user_id=? AND tm.revoked_at IS NULL INNER JOIN project_memberships pm ON pm.tenant_id=pu.tenant_id AND pm.project_id=pu.project_id AND pm.user_id=? AND pm.revoked_at IS NULL INNER JOIN seo_page_link_snapshots s ON s.tenant_id=pu.tenant_id AND s.project_id=pu.project_id AND s.url_id=pu.id WHERE pu.tenant_id=? AND pu.project_id=? ORDER BY pu.id DESC LIMIT 200');$q->execute([$identity['user_id'],$identity['user_id'],$identity['tenant_id'],$projectId]);foreach($q->fetchAll(PDO::FETCH_ASSOC) as $row)if((int)$row['check_id']>0)$pages[]=['id'=>(int)$row['id'],'url'=>(string)$row['url'],'check_id'=>(int)$row['check_id'],'snapshot_at'=>(string)$row['captured_at']];}
+  $pages=$projectId?ComparisonPagePicker::rows($db,$tenant,$projectId,$user,$pickGrid,$pickSnapshot):[];
+  if(!$pages&&$pickGrid->page>1&&$projectId){
+   $pickGrid=ProjectComparisonView::pickerGrid(['pick_page'=>'1']+$_GET,$locale);
+   $pages=ComparisonPagePicker::rows($db,$tenant,$projectId,$user,$pickGrid,$pickSnapshot);
+  }
+  // A direct filtered link may only match one row even though the project has a valid pair.
+  $canCompare=(int)($pages[0]['total']??0)>=2;
+  if(!$canCompare&&$pickGrid->search!==''&&$projectId){
+   $all=ComparisonPagePicker::rows($db,$tenant,$projectId,$user,ProjectComparisonView::pickerGrid([],$locale),$pickSnapshot);
+   $canCompare=count($all)>=2;
+   $pickSnapshot??=(int)($all[0]['snapshot']??0);
+  }
   $report=null;$previousReport=null;$hasError=($_GET['error']??null)==='1';
   if($reportId&&$projectId>0){
    try{
@@ -62,7 +84,7 @@ if(($_SERVER['REQUEST_METHOD']??'')==='GET'){
    }
   }
   if(($_GET['error']??null)==='1'&&http_response_code()===200)http_response_code(422);
-  echo ProjectComparisonView::render($projects,$pages,Security::csrfToken(),$locale,$projectId,$report,$hasError,$history,$previousReport,$grid,$snapshot);
+  echo ProjectComparisonView::render($projects,$pages,Security::csrfToken(),$locale,$projectId,$report,$hasError,$history,$previousReport,$grid,$snapshot,$pickGrid,$pickSnapshot,$canCompare);
  }catch(InvalidArgumentException){http_response_code(400);exit;}
  catch(Throwable $e){
   if(Security::errorCode($e)===403){http_response_code(403);exit;}
@@ -94,6 +116,7 @@ try{
   $result=\AIVisiory\Seo\ProjectScopedKeywordReport::attach($db,$report,$identity['tenant_id'],$project,$identity['user_id'],$target,$others,$keywords,$competitors);
  }else{
   $graph=\AIVisiory\Seo\ProjectLinkSnapshotRepository::graph($db,$identity['tenant_id'],$project,$identity['user_id'],array_merge([$target],$others));
+  ComparisonPagePicker::assertCurrent($db,$identity['tenant_id'],$project,$identity['user_id'],$target,$check,$others);
   $result=\AIVisiory\Seo\ProjectGraphFactorIntegration::attach($report,$graph);
  }
  $stored=\AIVisiory\Seo\ProjectComparisonReportStore::save($db,$identity['tenant_id'],$project,$identity['user_id'],$target,$check,$mode,array_merge([$target],$others),$result);

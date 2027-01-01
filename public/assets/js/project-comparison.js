@@ -1,34 +1,111 @@
 (() => {
   'use strict';
   const form = document.getElementById('project-comparison-form');
+  const grid = document.getElementById('pick_rows');
+  if (!form || !grid) return;
   const target = document.getElementById('comparison-target');
-  const pages = document.getElementById('comparison-pages');
   const check = document.getElementById('comparison-check-id');
   const ids = document.getElementById('comparison-ids');
-  if (!form || !target || !pages || !check || !ids) return;
-  const sync = () => {
-    const selected = target.selectedOptions[0];
-    check.value = selected ? (selected.dataset.checkId || '') : '';
-    for (const option of pages.options) {
-      if (option.value === target.value) option.selected = false;
+  const current = document.getElementById('comparison-current');
+  const count = document.getElementById('comparison-count');
+  const selected = document.getElementById('comparison-pages');
+  const issue = document.getElementById('comparison-issue');
+  const submit = form.querySelector('button[type="submit"]');
+  const pages = new Map();
+  let goal = null;
+  let changed = false;
+
+  function read(row) {
+    const {rowId: id, checkId} = row.dataset;
+    const url = row.querySelector('.comparison-url')?.textContent;
+    if (!/^[1-9]\d{0,18}$/.test(id) || !/^[1-9]\d{0,18}$/.test(checkId) || !url) return null;
+    return {id, checkId, url};
+  }
+
+  function warn(message = '') {
+    issue.textContent = message;
+    issue.hidden = !message;
+  }
+
+  function sync(message = '') {
+    for (const row of grid.querySelectorAll('tbody tr[data-row-id]')) {
+      const page = read(row);
+      if (!page) continue;
+      if (!goal) goal = page;
+      const radio = row.querySelector('[data-pick-target]');
+      const box = row.querySelector('[data-pick-page]');
+      radio.checked = goal.id === page.id;
+      radio.disabled = false;
+      box.checked = pages.has(page.id);
+      box.disabled = radio.checked;
+      const pinned = radio.checked ? goal : pages.get(page.id);
+      if (pinned && (pinned.checkId !== page.checkId || pinned.url !== page.url)) changed = true;
     }
-    ids.value = JSON.stringify(Array.from(pages.selectedOptions)
-      .map(option => Number(option.value))
-      .filter(id => Number.isSafeInteger(id) && id > 0 && id !== Number(target.value)));
-  };
-  target.addEventListener('change', sync);
-  pages.addEventListener('change', sync);
-  form.addEventListener('submit', event => {
+    target.value = goal?.id || '';
+    check.value = goal?.checkId || '';
+    current.textContent = goal?.url || '—';
+    // The endpoint expects a JSON array of integers. Keep decimal IDs exact, even above 2^53.
+    const ordered = [...pages.keys()].sort((a,b) => b.length - a.length || (a === b ? 0 : a < b ? 1 : -1));
+    ids.value = '[' + ordered.join(',') + ']';
+    count.textContent = pages.size + ' / 25';
+    const list = document.createDocumentFragment();
+    for (const page of pages.values()) {
+      const li = document.createElement('li');
+      li.dataset.pageId = page.id;
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.dataset.pickRemove = page.id;
+      remove.setAttribute('aria-label',form.dataset.remove + ' · ' + page.url);
+      remove.textContent = '×';
+      li.append(page.url + ' ',remove);
+      list.append(li);
+    }
+    selected.replaceChildren(list);
+    selected.hidden = pages.size === 0;
+    submit.disabled = changed || !goal || !pages.size;
+    warn(changed ? form.dataset.changed : message);
+  }
+
+  grid.addEventListener('change',event => {
+    const control = event.target;
+    const row = control.closest('tbody tr[data-row-id]');
+    if (!row) return;
+    const page = read(row);
+    if (!page) return;
+    if (control.matches('[data-pick-target]') && control.checked) {
+      goal = page;
+      pages.delete(page.id);
+    } else if (control.matches('[data-pick-page]')) {
+      if (!control.checked) pages.delete(page.id);
+      else if (goal?.id !== page.id) {
+        if (!pages.has(page.id) && pages.size >= 25) return sync(form.dataset.maxMessage);
+        pages.set(page.id,page);
+      }
+    } else return;
     sync();
-    let selection;
-    try { selection = JSON.parse(ids.value); } catch (_) { selection = []; }
-    if (!check.value || selection.length < 1 || selection.length > 25) {
+  });
+  selected.addEventListener('click',event => {
+    const button = event.target.closest('button[data-pick-remove]');
+    if (!button) return;
+    const index = [...selected.children].indexOf(button.parentElement);
+    pages.delete(button.dataset.pickRemove);
+    sync();
+    const next = selected.children[Math.min(index,pages.size-1)]?.querySelector('button');
+    (next || grid.querySelector('input[type="search"]'))?.focus({preventScroll:true});
+  });
+  grid.addEventListener('aiv-grid-updated',() => sync());
+  // On 401/403 the shared grid clears its result without emitting an update.
+  new MutationObserver(() => {
+    if (grid.querySelector('[data-grid-count]')) return;
+    pages.clear();
+    goal = null;
+    sync();
+  }).observe(grid,{childList:true,subtree:true});
+  form.addEventListener('submit',event => {
+    if (changed || !goal || !pages.size || pages.size > 25 || pages.has(goal.id)) {
       event.preventDefault();
-      pages.setCustomValidity(selection.length > 25 ? (pages.dataset.maxMessage || '') : (pages.dataset.minMessage || ''));
-      pages.reportValidity();
-      return;
+      warn(changed ? form.dataset.changed : form.dataset.minMessage);
     }
-    pages.setCustomValidity('');
   });
   sync();
 })();
