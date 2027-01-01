@@ -1,0 +1,52 @@
+{
+  "scope": "Synthetic canonical reports only, no live provider or external device verification.",
+  "comparisons": 8022,
+  "format_checks": 587,
+  "pilot_rows_per_source": 10000,
+  "mobile": [
+    "ru",
+    "ua",
+    "en"
+  ],
+  "O11": "NOT_MEASURED",
+  "ci": {
+    "conclusion": "success",
+    "databaseId": 53182303194,
+    "headSha": "14f31de39a756bc2d47308da1fee03bc44168be6",
+    "name": "Imported report factor parity",
+    "status": "completed",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53182303194"
+  },
+  "sources": {
+    "src/ServiceWorkbench/LargeDataset.php": "a07df56d0ab8a475333e993d76b86268b91e75750122b7ab6d1f0816c8f7f034",
+    "src/Seo/DatasetFactorEvidence.php": "5c283a7005eaa2f498b8a8a96aafd51872f5c5e0a8e4cb3f7aa1bd2c43303262",
+    "public/api/large_datasets.php": "ea66cbed05c2da7cb992db9a6cf1f5603177849a1670b37377b28f47c57589bc",
+    "public/assets/js/large-datasets.js": "a096f49087045b20a1a9bbf4655d3ae3f85b53c0533b2f8e0f02345ae319a93e",
+    "config/large_dataset_text_20261106.json": "7f821d481280874902230814381b63f91758af86c900899d2a94d24a393de5e8",
+    "tests/integration/import_equivalence.php": "e834a90253e7e0f6d483f1030dd731e6d36ac6878abd27daca57f12e24547c00",
+    "tests/integration/large_factor_limit.php": "dd5b951c254ca88f986a564738e60cfe1c80cfb706adc97160521dabc5d963c5",
+    "tests/integration/large_factor_parity.php": "be175346644ce575bda7efc2dafa1a03e8968656d0a7578109eafbf4333d066d",
+    "tests/integration/large_factor_ui.py": "6dc9f65a1aeb7d815d767a4f074ee01bfb5c941b547686a4854112a971402d8f",
+    ".github/workflows/import-factors.yml": "f46278cb110381168abd6ce9d99428ebefebbcfbc2d53acd7eaee3a4db7d1021",
+    "docs/IMPORT_FACTORS_RU.md": "821d6cb8ab7942959435fa0ffd0b205791bfc8f8f081a75c83d0ed21f89157c0",
+    "tests/integration/batch_archive.php": "47f63ca901e6db8902ec094194d03c29fe056fe9b15bf7f3c2f7ba4712a93d96",
+    "src/ServiceWorkbench/BatchImport.php": "d8f10d2d0f0c0c9e8259079401f8c8a35482cb4d6b2fd6ee8184f299be89727d",
+    "src/Dashboard/ProjectRepository.php": "835ccfdb2a00453b26aa4ac928ce1d72770226e3e9bb1d02234b71a9f4f115e6"
+  },
+  "archive": "PASS batch status and listing before, during and after archive",
+  "revision": "14f31de39a756bc2d47308da1fee03bc44168be6",
+  "previous_evidence": "verification/import-factors-711264a0/review.json",
+  "verified_checks": [
+    "PASS 497 import checks, 12 currencies, 5 time zones, GA4 refunds, GSC revisions, no provider calls",
+    "PASS 587 checks, 20 imports and replays, both Google services, BOM CSV/semicolon/tab, JSON, JSONL, NDJSON",
+    "PASS 8022 comparisons, 751 rows, two chunk sizes, complete and partial GSC and GA4, replay, legacy, isolation, archive and restoration",
+    "PASS gsc at 10000 rows, resumed chunk, factors, unique recommendations, no billing",
+    "PASS ga4 at 10000 rows, resumed chunk, factors, unique recommendations, no billing",
+    "PASS batch status and listing before, during and after archive",
+    "PASS gsc preflight (INVALID_NATIVE_INTEGER), resume, replay, conflict, 1101 unique rows, 4 factors, zero denominators, quotas and revocation",
+    "PASS ga4 preflight (MONEY_PRECISION_LOSS), resume, replay, conflict, 1101 unique rows, 4 factors, zero denominators, quotas and revocation",
+    "PASS ru 375px factors, missing country, safe text, paging and dimension change",
+    "PASS ua 375px factors, missing country, safe text, paging and dimension change",
+    "PASS en 375px factors, missing country, safe text, paging and dimension change"
+  ]
+}

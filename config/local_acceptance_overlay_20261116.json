@@ -20,13 +20,13 @@
     "data:account": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/account-c07e5820/review.json",
+      "evidence": "verification/account-14f31de3/review.json",
       "next_action": "На хостинге отдельно проверить видимость триггеров, внешние хранилища, отзыв разрешений и резервные копии."
     },
     "data:cleanup": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/retention-16db543a/review.json",
+      "evidence": "verification/retention-14f31de3/review.json",
       "next_action": "Повторять на изолированной MySQL при изменениях. Планировщик только для пересмотра. Отдельно проверить хостинг и внешнюю копию."
     },
     "history:dimensions": {
@@ -245,13 +245,13 @@
     "imports:schemas": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/import-schemas-0a6eb319/review.json",
+      "evidence": "verification/import-schemas-14f31de3/review.json",
       "next_action": "Повторить матрицу при изменении форматов и правил. Реальные выгрузки проверяются отдельно по imports:real-examples."
     },
     "imports:factor-chain": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/import-factors-711264a0/review.json",
+      "evidence": "verification/import-factors-14f31de3/review.json",
       "next_action": "Для новых измерений повторить сверку обычного и большого отчётов. Проверку дополнительных схем вести отдельно."
     }
   },

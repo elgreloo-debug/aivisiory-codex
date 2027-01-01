@@ -176,7 +176,7 @@ foreach ($general as $id=>[, $score]) {
             || !str_starts_with($lines[1],'PASS GSC 1566 combinations')
             || !preg_match('/^PASS ([0-9]+) canonical timezones/',$lines[2],$zones) || (int)$zones[1]<350
             || !str_starts_with($lines[13],'PASS 97 checks, 16 MySQL imports and replays')
-            || !str_starts_with($lines[14],'PASS 395 checks, 20 imports and replays'))
+            || !str_starts_with($lines[14],'PASS 587 checks, 20 imports and replays'))
             throw new RuntimeException('Incomplete import matrix');
         foreach ($lines as $line) {
             if (!str_starts_with($line,'PASS ') && (json_decode($line,true)['status']??null)!=='PASS')
@@ -200,12 +200,22 @@ foreach ($general as $id=>[, $score]) {
         $proof=json_decode(file_get_contents("$root/$path"),true,32,JSON_THROW_ON_ERROR);
         $run=$proof['ci'];
         if ($run['conclusion']!=='success' || $run['name']!=='Imported report factor parity'
+            || $run['headSha']!==($proof['revision']??null)
+            || $run['url']!=='https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/'.$run['databaseId']
             || !str_starts_with($run['headSha'],$parts[1])
             || !preg_match('~^https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/[0-9]+$~D',$run['url']))
             throw new RuntimeException('Unconfirmed import test run');
-        foreach (['comparisons'=>8014,'format_checks'=>395,'pilot_rows_per_source'=>10000,
+        foreach (['comparisons'=>8022,'format_checks'=>587,'pilot_rows_per_source'=>10000,
             'mobile'=>['ru','ua','en'],'O11'=>'NOT_MEASURED'] as $control=>$value)
             if (($proof[$control]??null)!==$value) throw new RuntimeException("Missing import control $control");
+        $checks=$proof['verified_checks']??[];
+        if (count($checks)!==11
+            || !str_starts_with($checks[1]??'', 'PASS '.$proof['format_checks'].' checks, 20 imports and replays')
+            || !str_starts_with($checks[2]??'', 'PASS '.$proof['comparisons'].' comparisons, 751 rows'))
+            throw new RuntimeException('Inconsistent import check totals');
+        foreach ($checks as $line) {
+            if (!str_starts_with($line,'PASS ')) throw new RuntimeException('Unsuccessful import check');
+        }
         foreach (['src/ServiceWorkbench/LargeDataset.php','src/Seo/DatasetFactorEvidence.php',
             'public/api/large_datasets.php','public/assets/js/large-datasets.js','config/large_dataset_text_20261106.json',
             'tests/integration/batch_archive.php','src/ServiceWorkbench/BatchImport.php','src/Dashboard/ProjectRepository.php',
