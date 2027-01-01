@@ -11,9 +11,11 @@ final class ServicePages {
         $service=$query['service']??null;
         $term=$query['q']??'';
         $sort=$query['sort']??'new';
+        // Normal requests load ten rows. Refreshes can batch already visible pages.
+        $limit=filter_var($query['limit']??10,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>100]]);
         $cursor=filter_var($query['cursor']??0,FILTER_VALIDATE_INT,['options'=>['min_range'=>0]]);
         if(!is_string($service)||!isset(Catalog::all()[$service])||!is_string($term)||strlen($term)>2048||
-           !preg_match('//u',$term)||!in_array($sort,['new','old'],true)||$cursor===false)
+           !preg_match('//u',$term)||!in_array($sort,['new','old'],true)||$cursor===false||$limit===false)
             throw new \InvalidArgumentException('INVALID_FILTER');
         $order=$sort==='new'?'DESC':'ASC';
         $args=[$user,$service,$tenant,$project];
@@ -29,11 +31,11 @@ final class ServicePages {
         $sql="SELECT u.id,u.url,(SELECT r.id FROM service_runs r
                 WHERE r.url_id=u.id AND r.tenant_id=u.tenant_id AND r.project_id=u.project_id
                   AND r.user_id=? AND r.service_id=? ORDER BY r.id DESC LIMIT 1) AS report_id
-              FROM project_urls u WHERE $where ORDER BY u.id $order LIMIT 11";
+              FROM project_urls u WHERE $where ORDER BY u.id $order LIMIT ".($limit+1);
         $stmt=$db->prepare($sql);
         $stmt->execute($args);
         $rows=$stmt->fetchAll(\PDO::FETCH_ASSOC);
-        $more=count($rows)>10;
+        $more=count($rows)>$limit;
         if($more)array_pop($rows);
         return ['rows'=>$rows,'next'=>$more?end($rows)['id']:null];
     }

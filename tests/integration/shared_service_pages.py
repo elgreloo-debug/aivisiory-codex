@@ -17,7 +17,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
         (sid,_),project,_,page_id=json.loads(proc.stdout.readline())
         with sync_playwright() as pw:
             browser=getattr(pw,engine).launch(**({'executable_path':os.environ['CHROME_BIN']} if engine=='chromium' else {}))
-            page=browser.new_page(viewport={'width':375,'height':667})
+            page=browser.new_context(viewport={'width':375,'height':667}).new_page()
             page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
             page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
             page.set_default_timeout(7000)
@@ -56,6 +56,8 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
             assert call(mode='save_page',url='/denied',csrf='invalid').status==403
             batch=call(mode='save',urls='\n'.join('/batch-'+str(i) for i in range(14)))
             assert batch.json()['saved_count']==14
+            for invalid in (0,-1,101,'1.5','invalid'):
+                assert call(mode='service_pages',service='schema',limit=invalid).status==422
             for service in services:
                 entries=call(mode='service_pages',q='shared-product',service=service).json()['rows']
                 assert len(entries)==1 and entries[0]['report_id'] is None,service
@@ -70,6 +72,33 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
             assert counts()==before
             print('PASS 35/35 shared URLs, MySQL search, order, pagination, access, no jobs, reports or debits')
             # Only an explicit run may replace the waiting label, and only for that service.
+            # The other tab has an expanded result set and an unsaved draft.
+            other=page.context.new_page()
+            other.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
+            other.set_default_timeout(7000)
+            assert other.goto(f'{base}/aivisiory/analysis-workspace?lang=en&project_id={project}&focus_service=metadata').ok
+            inventory=other.locator('#service-pages-shared')
+            inventory.locator('summary').click()
+            expect(inventory.locator('li')).to_have_count(10)
+            inventory.get_by_text('Show more',exact=False).click()
+            expect(inventory.locator('li')).to_have_count(16)
+            draft=inventory.locator('form input')
+            draft.fill('/still-editing')
+            watched=inventory.locator('li').filter(has_text='/shared-product')
+            watched.locator('button').click()
+            expect(watched.locator('button')).to_have_attribute('aria-pressed','true')
+            page.bring_to_front()
+            panel.locator('form input').fill('/new-in-tab')
+            panel.locator('form button').click()
+            expect(panel.locator('li').first).to_contain_text('/new-in-tab')
+            other.bring_to_front()
+            expect(inventory.locator('li').first).to_contain_text('/new-in-tab')
+            expect(inventory.locator('li')).to_have_count(17)
+            expect(watched.locator('button')).to_have_attribute('aria-pressed','true')
+            expect(draft).to_have_value('/still-editing')
+            assert counts()==before
+            print('PASS cross-tab add keeps expanded pages, selection and draft',flush=True)
+            page.bring_to_front()
             search.fill('shared-product')
             expect(item.locator('small')).to_have_text('Awaiting analysis')
             page.fill('#service-html','<html><head><title>Example</title></head><body>Item</body></html>')
@@ -88,6 +117,31 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
             page.wait_for_url(lambda address: parse_qs(urlsplit(address).query).get('service_report_id',[ident])[0]!=ident)
             latest=parse_qs(urlsplit(page.url).query)['service_report_id'][0]
             expect(item.locator('a')).to_have_attribute('href',re.compile('service_report_id='+latest+r'(?:&|#|$)'))
+            other.bring_to_front()
+            expect(watched.locator('a')).to_have_attribute('href',re.compile('service_report_id='+latest+r'(?:&|#|$)'))
+            expect(draft).to_have_value('/still-editing')
+            expect(inventory.locator('li')).to_have_count(17)
+            # Revalidate an expanded inventory beyond one MySQL window.
+            unchanged=counts()
+            assert call(mode='save',urls='\n'.join('/bulk-'+str(i) for i in range(103))).json()['saved_count']==103
+            inventory.locator('input[type=search]').fill('bulk-')
+            expect(inventory.locator('li')).to_have_count(10)
+            for size in range(20,111,10):
+                inventory.get_by_text('Show more',exact=False).click()
+                expect(inventory.locator('li')).to_have_count(min(size,103))
+            assert call(mode='save_page',url='/bulk-103').json()['added']
+            other.evaluate("window.dispatchEvent(new Event('focus'))")
+            expect(inventory.locator('li')).to_have_count(104)
+            assert len(set(inventory.locator('li button').all_text_contents()))==104
+            expect(draft).to_have_value('/still-editing')
+            assert counts()==unchanged
+            print('PASS 104 filtered pages refreshed without duplicates or charges',flush=True)
+            # A denial after access has changed must not leave the old links on screen.
+            other.route('**/url-intake',lambda route:route.fulfill(status=403,body='{}'))
+            other.evaluate("window.dispatchEvent(new Event('focus'))")
+            expect(inventory.locator('li')).to_have_count(0)
+            expect(inventory.get_by_text('Could not load the list.')).to_be_visible()
+            other.close()
             print('PASS duplicate preserves result, repeat links to latest report')
             browser.close()
     finally:

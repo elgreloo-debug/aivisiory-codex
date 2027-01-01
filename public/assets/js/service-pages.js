@@ -41,6 +41,7 @@ export function mountPages(service,t){
   async function request(data,signal){
     const body=new URLSearchParams({...data,project_id:config.project,csrf:by('intake-form').elements.csrf.value});
     const response=await fetch('/aivisiory/url-intake',{method:'POST',credentials:'same-origin',body,signal});
+    if([401,403].includes(response.status))throw Error('ACCESS_DENIED');
     const result=await response.json();
     if(!response.ok)throw Error(result.error||'failed');
     return result;
@@ -54,13 +55,43 @@ export function mountPages(service,t){
     const pick=add(item,'button',row.url);
     pick.type='button';pick.className='select-url secondary';
     pick.dataset.urlId=row.id;pick.dataset.url=row.url;
+    report(item,row);
+    return item;
+  }
+  function report(item,row){
+    item.dataset.report=String(row.report_id||'');
     if(row.report_id){
       const link=add(item,'a',t('Открыть отчёт','Відкрити звіт','View report'));
       link.href='/aivisiory/analysis-workspace?'+new URLSearchParams({
         project_id:config.project,service_report_id:row.report_id,lang:config.lang})+'#service-content';
     }else add(item,'small',t('Ожидает анализа','Очікує аналізу','Awaiting analysis'));
   }
-  async function load(cursor=0){
+  // Re-read the visible window only. Keep the active button and draft when a
+  // neighbouring tab inserts a URL or a newer report replaces a waiting label.
+  function reconcile(rows){
+    const current=new Map(Array.from(list.children,item=>[item.firstElementChild.dataset.urlId,item]));
+    let at=list.firstElementChild;
+    for(const row of rows){
+      const key=String(row.id);
+      let item=current.get(key);
+      if(!item)item=append(row);
+      else if(item.dataset.report!==String(row.report_id||'')){
+        item.lastElementChild.remove();
+        report(item,row);
+      }
+      current.delete(key);
+      if(item!==at)list.insertBefore(item,at);
+      at=item.nextElementSibling;
+    }
+    for(const stale of current.values())stale.remove();
+  }
+  const filterKey=()=>JSON.stringify([service.value,search.value,sort.value]);
+  let applied,refreshTimer,refreshPending=false;
+  async function load(cursor=0,refresh=false){
+    if(!cursor){
+      clearTimeout(refreshTimer);
+      refreshPending=false;
+    }
     clearTimeout(timer);
     const token=++generation;
     controller?.abort();
@@ -68,21 +99,58 @@ export function mountPages(service,t){
     controller=new AbortController();
     displayed=service.value;
     title.textContent=service.selectedOptions[0]?.textContent||'';
-    if(!cursor){list.replaceChildren();next=null;more.hidden=true;}
+    const key=filterKey();
+    refresh=refresh&&applied===key;
+    if(!cursor&&!refresh){list.replaceChildren();next=null;more.hidden=true;}
+    const visible=refresh?Math.max(10,Math.ceil(list.children.length/10)*10):10;
     more.disabled=true;state.textContent=loading;
     try{
-      const result=await request({mode:'service_pages',service:service.value,q:search.value,sort:sort.value,cursor},controller.signal);
-      if(token!==generation)return;
-      result.rows.forEach(append);
+      const rows=[];
+      let result;
+      do{
+        const limit=Math.min(100,visible-rows.length);
+        result=await request({mode:'service_pages',service:service.value,q:search.value,sort:sort.value,
+          cursor:result?result.next:cursor,limit},controller.signal);
+        if(token!==generation)return;
+        rows.push(...result.rows);
+      }while(result.next&&rows.length<visible);
+      if(refresh)reconcile(rows);
+      else rows.forEach(append);
+      applied=key;
       mark();
       next=result.next;
       more.hidden=!next;
       state.textContent=list.children.length?'':t('Нет страниц','Немає сторінок','No pages found');
-    }catch{
-      if(token===generation)state.textContent=error;
-    }finally{if(token===generation)more.disabled=false;}
+    }catch(e){
+      if(token!==generation)return;
+      if(e.message==='ACCESS_DENIED'){
+        list.replaceChildren();next=null;more.hidden=true;applied=null;
+      }
+      state.textContent=error;
+    }finally{
+      if(token===generation){
+        more.disabled=false;
+        if(refreshPending)refresh();
+      }
+    }
   }
-  panel.addEventListener('toggle',()=>load());
+  function refresh(){
+    if(!panel.open)return;
+    clearTimeout(refreshTimer);
+    refreshTimer=setTimeout(()=>{
+      // A notification must not cancel a search or a user-initiated next page.
+      if(more.disabled)refreshPending=true;
+      else load(0,true);
+    },100);
+  }
+  // Exchange only invalidations. The server checks access on every read.
+  let channel;
+  try{
+    channel=new BroadcastChannel('aivisiory-project-pages-'+config.project);
+    channel.onmessage=refresh;
+  }catch{/* Restricted browser storage: recheck on focus instead. */}
+  const notify=()=>channel?.postMessage('changed');
+  panel.addEventListener('toggle',()=>load(0,true));
   more.onclick=()=>load(next);
   sort.onchange=()=>load();
   search.oninput=()=>{
@@ -97,9 +165,12 @@ export function mountPages(service,t){
   });
   // Existing single and bulk intake update the same project inventory.
   const preview=by('intake-preview');
-  if(preview)new MutationObserver(()=>{if(panel.open)load();}).observe(preview,{childList:true});
-  document.addEventListener('workbench-saved',()=>load());
-  window.addEventListener('focus',()=>{if(panel.open)load();});
+  if(preview)new MutationObserver(()=>{
+    if(by('save-urls')?.getAttribute('aria-busy')==='true'){notify();refresh();}
+  }).observe(preview,{childList:true});
+  document.addEventListener('workbench-saved',()=>{notify();refresh();});
+  window.addEventListener('focus',refresh);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
   form.onsubmit=async event=>{
     event.preventDefault();
     if(save.disabled)return;
@@ -107,6 +178,7 @@ export function mountPages(service,t){
     save.disabled=true;form.setAttribute('aria-busy','true');note.textContent=loading;
     try{
       const data=await request({mode:'save_page',url});
+      if(data.added)notify();
       if(input.value===url)input.value='';
       note.textContent=data.added?t('Добавлено во все сервисы.','Додано до всіх сервісів.','Added to all services.'):
         t('Страница уже есть в проекте.','Сторінка вже є в проєкті.','Page already saved.');
