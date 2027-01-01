@@ -140,7 +140,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
             other.route('**/url-intake',lambda route:route.fulfill(status=403,body='{}'))
             other.evaluate("window.dispatchEvent(new Event('focus'))")
             expect(inventory.locator('li')).to_have_count(0)
-            expect(inventory.get_by_text('Could not load the list.')).to_be_visible()
+            expect(inventory.get_by_text('Access to the page list was denied.')).to_be_visible()
             other.close()
             print('PASS duplicate preserves result, repeat links to latest report')
             browser.close()

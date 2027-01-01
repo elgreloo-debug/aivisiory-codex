@@ -30,6 +30,12 @@ export function mountPages(service,t){
   add(sort,'option',t('Сначала старые','Спочатку старі','Oldest first')).value='old';
   const title=add(panel,'strong');
   const state=add(panel,'div');state.setAttribute('role','status');
+  const retry=add(panel,'button',t('Обновить список','Оновити список','Refresh list'));
+  retry.type='button';retry.hidden=true;retry.className='secondary';
+  retry.onclick=()=>load(0,true);
+  const login=add(panel,'a',t('Войти снова','Увійти знову','Sign in again'));
+  login.hidden=true;login.target='_blank';login.rel='noopener noreferrer';
+  login.href='/aivisiory/login?'+new URLSearchParams({lang:config.lang});
   const list=add(panel,'ul');
   const more=add(panel,'button',t('↓ Показать ещё','↓ Показати ще','↓ Show more'));
   more.type='button';more.className='secondary';more.hidden=true;
@@ -41,10 +47,26 @@ export function mountPages(service,t){
   async function request(data,signal){
     const body=new URLSearchParams({...data,project_id:config.project,csrf:by('intake-form').elements.csrf.value});
     const response=await fetch('/aivisiory/url-intake',{method:'POST',credentials:'same-origin',body,signal});
-    if([401,403].includes(response.status))throw Error('ACCESS_DENIED');
+    if(response.status===401)throw Error('SESSION_EXPIRED');
+    if(response.status===403)throw Error('ACCESS_DENIED');
     const result=await response.json();
     if(!response.ok)throw Error(result.error||'failed');
     return result;
+  }
+  function denied(e){
+    if(!['SESSION_EXPIRED','ACCESS_DENIED'].includes(e.message))return false;
+    ++generation;controller?.abort();clearTimeout(timer);clearTimeout(refreshTimer);
+    refreshPending=false;more.disabled=false;
+    list.replaceChildren();next=null;more.hidden=true;applied=null;
+    note.textContent='';
+    if(e.message==='SESSION_EXPIRED')login.hidden=false;
+    retry.hidden=true;
+    state.textContent=!login.hidden?t(
+      'Сессия истекла. Скопируйте черновик и войдите в новой вкладке.',
+      'Сеанс завершено. Скопіюйте чернетку й увійдіть у новій вкладці.',
+      'Your session expired. Copy your draft and sign in in a new tab.'):
+      t('Нет доступа к списку страниц.','Немає доступу до списку сторінок.','Access to the page list was denied.');
+    return true;
   }
   function mark(){
     for(const button of list.querySelectorAll('button'))
@@ -103,7 +125,7 @@ export function mountPages(service,t){
     refresh=refresh&&applied===key;
     if(!cursor&&!refresh){list.replaceChildren();next=null;more.hidden=true;}
     const visible=refresh?Math.max(10,Math.ceil(list.children.length/10)*10):10;
-    more.disabled=true;state.textContent=loading;
+    more.disabled=true;retry.disabled=true;state.textContent=loading;
     try{
       const rows=[];
       let result;
@@ -114,6 +136,7 @@ export function mountPages(service,t){
         if(token!==generation)return;
         rows.push(...result.rows);
       }while(result.next&&rows.length<visible);
+      login.hidden=true;retry.hidden=true;
       if(refresh)reconcile(rows);
       else rows.forEach(append);
       applied=key;
@@ -123,13 +146,12 @@ export function mountPages(service,t){
       state.textContent=list.children.length?'':t('Нет страниц','Немає сторінок','No pages found');
     }catch(e){
       if(token!==generation)return;
-      if(e.message==='ACCESS_DENIED'){
-        list.replaceChildren();next=null;more.hidden=true;applied=null;
-      }
+      if(denied(e))return;
+      retry.hidden=false;
       state.textContent=error;
     }finally{
       if(token===generation){
-        more.disabled=false;
+        more.disabled=false;retry.disabled=false;
         if(refreshPending)refresh();
       }
     }
@@ -186,9 +208,15 @@ export function mountPages(service,t){
       by('url-filter')?.requestSubmit();
       load();
     }catch(e){
-      note.textContent=['WRONG_DOMAIN','INVALID_URL'].includes(e.message)
-        ?t('Укажите URL этого проекта.','Укажіть URL цього проєкту.','Enter a URL for this project.')
-        :t('Не удалось сохранить URL.','Не вдалося зберегти URL.','Could not save the URL.');
+      if(denied(e))return;
+      if(['WRONG_DOMAIN','INVALID_URL'].includes(e.message)){
+        note.textContent=t('Укажите URL этого проекта.','Укажіть URL цього проєкту.','Enter a URL for this project.');
+      }else{
+        note.textContent=t('Нет подтверждения сохранения. Проверьте адрес в списке перед повтором.',
+          'Немає підтвердження збереження. Перевірте адресу в списку перед повтором.',
+          'Save not confirmed. Check the list for the URL before trying again.');
+        retry.disabled=false;retry.hidden=false;
+      }
     }finally{save.disabled=false;form.removeAttribute('aria-busy');}
   };
 }
