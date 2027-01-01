@@ -440,7 +440,12 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     projection.locator('input').fill('5')
                     projection.locator('button').click()
                     assert projection.locator('[role=status]').inner_text().endswith('· 3')
-                    assert 'MISSING_TITLE' in panel.locator('#client-brief').inner_text()
+                    summary=panel.locator('#client-brief > ul')
+                    title_change={'ru':'Отсутствует title · Исправлено в HTML',
+                                  'uk':'Відсутній title · Виправлено в HTML',
+                                  'en':'Missing title · Fixed in HTML'}[locale]
+                    expect(summary).to_contain_text(title_change)
+                    assert 'MISSING_TITLE' not in summary.inner_text()
                     assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth+2'), 'Horizontal overflow'
                     for w in (360,768,1440):
                         tab.set_viewport_size({'width':w,'height':900})
