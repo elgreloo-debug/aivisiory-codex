@@ -107,7 +107,7 @@ foreach($packages as $p=>[$title,$ids]){
 $gateOrder=['source_contract','algorithm_and_counterexamples','recommendation_ui_pdf_reanalysis','browser_all_locales','accessibility_and_pdfua'];
 $header=fgetcsv(STDIN,0,';','"','');
 if(($header[4]??null)!=='ID критерия')throw new RuntimeException('Expected open criteria CSV');
-$groups=$seen=[];
+$groups=$seen=$shared=[];
 while(($row=fgetcsv(STDIN,0,';','"',''))!==false){
     if(count($row)!==8)throw new RuntimeException('Invalid criterion');
     [$priority,,$type,,$id,$label,$task,$done]=$row;
@@ -124,6 +124,15 @@ while(($row=fgetcsv(STDIN,0,';','"',''))!==false){
     [$rule,$limit]=$specs[$code]??[$cases[$code]??$task,''];
     if($parts[0]==='factor'&&!isset($specs[$code])&&$p!=21)throw new RuntimeException("Missing definition $code");
     $groups[$p][$i][$gate]=[$p,$track,$priority,$type,$id,$label,$task,$done,$rule,$limit];
+    if ($parts[0]==='service' && in_array($parts[2]??'', ['browser_all_locales','accessibility_and_pdfua'],true)) {
+        // Share the procedure only. Each service keeps its own test case and verdict.
+        $key=$parts[2];
+        $procedure=[$track,$priority,$type,$task,$done];
+        if (isset($shared[$key]) && $shared[$key]['procedure']!==$procedure)
+            throw new RuntimeException("Different acceptance requirements for $id");
+        $shared[$key]['procedure']=$procedure;
+        $shared[$key]['services'][$code]=true;
+    }
 }
 if(!$groups)throw new RuntimeException('Empty input');
 ksort($groups,SORT_NUMERIC);
@@ -133,7 +142,20 @@ if($csv){
     fputcsv(STDOUT,['Пакет','Этап','Приоритет общего реестра','Тип','ID критерия','Объект','Проверка','Критерий приёмки','Правило','Ограничение'],';','"','');
 }else{
     echo "# Очередь клиентского кабинета\n\n[Как работать с очередью](CLIENT_RELEASE_RU.md) · [Скачать таблицу](CLIENT_QUEUE_RU.csv) · [Общий реестр](OPEN_CRITERIA_RU.md)\n\n";
-    echo "Открытых критериев во всех этапах — ".count($seen).". Каждая строка ниже объединяет проверки одного объекта. Для факторов порядок такой — источник данных, расчёт и контрпример, рекомендация в интерфейсе и PDF с повторным анализом. Для сервисов — сначала браузеры и языки, затем доступность и PDF/UA. В таблице CSV у каждого критерия отдельная строка.\n";
+    $other=count($seen)-array_sum(array_map(static fn($g)=>count($g['services']),$shared));
+    echo 'Открытых критериев во всех этапах — '.count($seen).'. Групп работы — '.($other+count($shared)).". В CSV сохранён каждый критерий.\n";
+    if ($shared) {
+        echo "\n## Общие проверки сервисов\n\n";
+        echo "Подготовьте стенд и данные один раз. На каждом сервисе пройдите его сценарий из таблиц ниже и запишите отдельный результат для каждого условия. Число сервисов меняется по мере приёмки.\n\n";
+        echo "| Проверка | Осталось сервисов | Что подтвердить |\n|---|---:|---|\n";
+        foreach (['browser_all_locales'=>'Браузеры и языки','accessibility_and_pdfua'=>'Доступность и PDF/UA'] as $key=>$name) {
+            if (!isset($shared[$key])) continue;
+            $g=$shared[$key];
+            $expected=str_replace(["\n","\r","|"],[' ',' ','\\|'],$g['procedure'][4]);
+            echo '| '.$name.' | '.count($g['services']).' | '.$expected." |\n";
+        }
+        echo "\nОстальные критерии рассматриваются отдельно. Их количество — ".$other.".\n";
+    }
 }
 foreach($groups as $p=>$items){
     ksort($items);
