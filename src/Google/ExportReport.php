@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace AIVisiory\Google;
 require_once __DIR__.'/StandardExport.php';
+require_once __DIR__.'/LinkSummary.php';
 
 final class ExportReport
 {
@@ -9,7 +10,23 @@ final class ExportReport
     {
         $reports=[];
         $missingDates=false;
-        foreach (['gsc','ga4','landing'] as $source) {
+        if (isset($_POST['link_import'])) {
+            require_once __DIR__.'/LinkingPages.php';
+            try {
+                if ($_POST['link_import']!=='1' || array_diff(array_keys($_FILES),['latest','sample']))
+                    throw new \InvalidArgumentException();
+                $files=[];
+                foreach ($_FILES as $file) {
+                    if ($file['error']===UPLOAD_ERR_NO_FILE) continue;
+                    if ($file['error']!==UPLOAD_ERR_OK || $file['size']>2097152 || !is_uploaded_file($file['tmp_name']))
+                        throw new \InvalidArgumentException();
+                    $files[]=['name'=>$file['name'],'text'=>file_get_contents($file['tmp_name'])];
+                }
+                $reports['links']=LinkingPages::parse($files,$host);
+            } catch (\InvalidArgumentException $error) {
+                $reports['links']=false;
+            }
+        } else foreach (['gsc','ga4','landing'] as $source) {
             $file=$_FILES[$source]??null;
             if (!$file || $file['error']===UPLOAD_ERR_NO_FILE) continue;
             try {
@@ -28,9 +45,11 @@ final class ExportReport
         $saveSearch=isset($_POST['save_search']);
         $saveGa=isset($_POST['save_ga4']);
         $saveConversion=isset($_POST['save_conversion']);
-        if ($saveSearch || $saveGa || $saveConversion) {
+        $saveLinks=isset($_POST['save_links']);
+        if ($saveSearch || $saveGa || $saveConversion || $saveLinks) {
 
-            if (($saveSearch && ($_POST['save_search']!=='1' || empty($reports['gsc']))) ||
+            if (($saveLinks && ($_POST['save_links']!=='1' || empty($reports['links']))) ||
+                ($saveSearch && ($_POST['save_search']!=='1' || empty($reports['gsc']))) ||
                 ($saveGa && ($_POST['save_ga4']!=='1' || empty($reports['ga4']))) ||
                 ($saveConversion && ($_POST['save_conversion']!=='1' || empty($reports['landing']) || empty($reports['gsc']))) ||
                 !is_string($_POST['export_key']??null)) {
@@ -40,7 +59,8 @@ final class ExportReport
                 try {
                     $saved=SearchExportHistory::save($db,$tenant,$user,$project,$host,$lang,
                         $saveSearch?$reports['gsc']:null,$_POST['export_key'],$saveGa?$reports['ga4']:null,
-                        $saveConversion?['search'=>$reports['gsc'],'landing'=>$reports['landing']]:null);
+                        $saveConversion?['search'=>$reports['gsc'],'landing'=>$reports['landing']]:null,
+                        $saveLinks?$reports['links']:null);
                 } catch (\InvalidArgumentException|\DomainException $e) {
                     $status='failed';
                 } catch (\RuntimeException $e) {
@@ -60,7 +80,10 @@ final class ExportReport
         $t=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk'=>$uk,default=>$en};
         $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
         $n=static fn($v,$digits=0)=>number_format($v,$digits,$lang==='en'?'.':','," ");
-        $title=$t('Статистика проекта','Статистика проєкту','Project statistics');
+        $links=$reports['links']??null;
+        $linkMode=array_key_exists('links',$reports);
+        $linkTitle=$t('Внешние ссылки','Зовнішні посилання','External links');
+        $title=$linkMode?$linkTitle:$t('Статистика проекта','Статистика проєкту','Project statistics');
         $css=__DIR__.'/../../public/assets/css/google-export.css';
         $search=$reports['gsc']??null;
         $landing=$reports['landing']??null;
@@ -98,10 +121,14 @@ if (!$offline && $project>0) {
     echo \AIVisiory\Navigation\ClientRail::html('audit',$lang,$project,$host);
 }
 ?><main class="ge-main"><header><b>AIVisiory.com</b> / <?=$title?></header><h1><?=$e($host)?></h1>
-<p class="page-purpose"><?=$t('Поисковый трафик и действия посетителей за выбранный период.','Пошуковий трафік і дії відвідувачів за вибраний період.','Search traffic and visitor activity for the selected period.')?></p>
+<p class="page-purpose"><?=$linkMode?$t('Какие сайты ссылаются на проект по данным Search Console.','Які сайти посилаються на проєкт за даними Search Console.','Sites linking to the project according to Search Console.'):$t('Поисковый трафик и действия посетителей за выбранный период.','Пошуковий трафік і дії відвідувачів за вибраний період.','Search traffic and visitor activity for the selected period.')?></p>
 <details class="av-help-note"><summary><?=$t('Что это и для чего','Що це й навіщо','About this report')?></summary>
-<p><?=$t('Изучите дни снижения кликов и страницы без ключевых событий. Один клик не всегда приводит к одному сеансу.','Перевірте дні зниження кліків і сторінки без ключових подій. Один клік не завжди відповідає одному сеансу.','Review days when clicks fell and pages without key events. A click does not always correspond to one session.')?></p></details>
+<p><?=$linkMode?$e(LinkSummary::note($lang)):$t('Изучите дни снижения кликов и страницы без ключевых событий. Один клик не всегда приводит к одному сеансу.','Перевірте дні зниження кліків і сторінки без ключових подій. Один клік не завжди відповідає одному сеансу.','Review days when clicks fell and pages without key events. A click does not always correspond to one session.')?></p></details>
 <nav class="ge-nav" aria-label="<?=$e($title)?>">
+<?php if ($links): ?><a href="#ge-links"><?=$linkTitle?></a><?php endif ?>
+<?php if ($linkMode && !$offline && $project): ?>
+<a href="/aivisiory/analysis-workspace?project_id=<?=$project?>&amp;lang=<?=$e($lang)?>&amp;focus_service=backlinks#service-workbench"><?=$t('Проверить ссылки на страницу','Перевірити посилання на сторінку','Review links to a page')?> →</a>
+<?php endif ?>
 <?php if ($search): ?><a href="#ge-search">Search Console</a><?php endif ?>
 <?php if ($landing): ?><a href="#conversion_opportunities"><?=$t('Целевые страницы','Цільові сторінки','Landing pages')?></a><?php endif ?>
 <?php if ($ga): ?><a href="#ge-titles">GA4</a><?php endif ?>
@@ -116,7 +143,7 @@ $name=\AIVisiory\ServiceWorkbench\Catalog::title($item['service'],$lang);
 $href=\AIVisiory\ServiceWorkbench\Text::link($project,$lang,$item['id']).'#service-content'; ?>
 <a class="item" data-check="<?=$e($item['service'])?>" href="<?=$e($href)?>"><span><?=$e($name)?></span><b>#<?=(int)$item['id']?> →</b></a>
 <?php endforeach ?>
-<a class="item" href="/aivisiory/analysis-workspace?project_id=<?=$project?>&amp;lang=<?=$e($lang)?>#standard-google-export"><?=$t('Начать новую проверку','Почати нову перевірку','Start a new check')?> →</a>
+<a class="item" href="/aivisiory/analysis-workspace?project_id=<?=$project?>&amp;lang=<?=$e($lang)?>#<?=$linkMode?'gsc-external-links':'standard-google-export'?>"><?=$t('Начать новую проверку','Почати нову перевірку','Start a new check')?> →</a>
 </section>
 <?php else: ?>
 <p><?=$t('Данные из файлов. Отчёт не сохраняется в истории.','Дані з файлів. Звіт не зберігається в історії.','File data. This report is not saved in history.')?></p>
@@ -129,11 +156,37 @@ $href=\AIVisiory\ServiceWorkbench\Text::link($project,$lang,$item['id']).'#servi
 <?php endif; endif ?>
 <?php if (!$reports): ?><p role="alert"><?=$t('Выберите файл до 2 МБ.','Виберіть файл до 2 МБ.','Choose a file up to 2 MB.')?></p><?php endif ?>
 <?php foreach ($reports as $source=>$result) if (!$result): ?>
-<?php if ($source==='gsc' && $missingDates): ?>
+<?php if ($source==='links'): ?>
+<p id="ge-error" role="alert"><?=$t('Выберите один или два разных CSV из раздела «Ссылки» Search Console. Сохраните исходные имена файлов с доменом проекта. Размер каждого файла до 2 МБ.',
+'Виберіть один або два різні CSV з розділу «Посилання» Search Console. Збережіть початкові назви файлів із доменом проєкту. Розмір кожного файлу до 2 МБ.',
+'Choose one or two different CSVs from Links in Search Console. Keep the original filenames with the project domain. Limit each file to 2 MB.')?></p>
+<?php elseif ($source==='gsc' && $missingDates): ?>
 <p role="alert">Search Console · <?=$t('В таблице пропущены даты. Загрузите отчёт со всеми днями периода, включая дни без показов.','У таблиці пропущено дати. Завантажте звіт за всі дні періоду, включно з днями без показів.','Dates are missing. Upload a report covering every day in the period, including days without impressions.')?></p>
 <?php else: ?>
 <p role="alert"><?=$source==='gsc'?'Search Console':'GA4'?> · <?=$t('Проверьте домен, столбцы и размер файла до 2 МБ.','Перевірте домен, стовпці та розмір файлу до 2 МБ.','Check the domain, columns and 2 MB file limit.')?></p>
 <?php endif ?>
+<?php endif ?>
+<?php if ($links):
+$hostLabel=$t('Хосты','Хости','Hosts');
+$sourceLabel=$t('Страницы со ссылками','Сторінки з посиланнями','Linking pages');
+?>
+<section id="ge-links" data-unique="<?=count($links['pages'])?>" data-hosts="<?=count($links['hosts'])?>" data-overlap="<?=$links['overlap']?>" data-dated="<?=$links['dated']?>">
+<h2><?=$linkTitle?></h2><div class="cards">
+<?php
+$card($sourceLabel,$n(count($links['pages'])));
+$card($hostLabel,$n(count($links['hosts'])));
+$card($t('В обоих файлах','В обох файлах','In both files'),$n($links['overlap']));
+$card($t('С датой обхода','З датою обходу','With crawl date'),$n($links['dated']));
+?></div>
+<p><?=$e(LinkSummary::note($lang))?></p>
+<?php foreach (['hosts'=>[$hostLabel,$sourceLabel],'pages'=>[$sourceLabel,$t('Последнее сканирование','Останнє сканування','Last crawled')]] as $key=>[$label,$value]): ?>
+<details <?=$key==='hosts'?'open':''?>><summary><?=$label?> · <?=$n(count($links[$key]))?></summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th><?=$label?></th><th><?=$value?></th></tr></thead><tbody>
+<?php foreach ($links[$key] as $source=>$stat): ?>
+<tr><td><?=$e($source)?></td><td><?=$key==='hosts'?$n($stat):$e($stat??'—')?></td></tr>
+<?php endforeach ?>
+</tbody></table></div></details>
+<?php endforeach ?></section>
 <?php endif ?>
 <?php if ($search && $ga && $period($ga)!==$period($search)): ?>
 <p role="alert"><?=$t('У источников разные периоды.','Джерела мають різні періоди.','The sources cover different periods.')?></p>
@@ -180,6 +233,12 @@ $pages=$search['pages'];
 uasort($pages,static fn($a,$b)=>$b['impressions']<=>$a['impressions']);
 foreach ([$t('По дням','За днями','Daily totals')=>$days,$t('Страницы','Сторінки','Pages')=>$pages] as $label=>$rows): ?>
 <details><summary><?=$label?> · <?=count($rows)?></summary><?php $table($rows===$days?$t('Дата','Дата','Date'):'URL',$rows);?></details>
+<?php endforeach ?>
+<?php foreach (['devices'=>$t('Устройства','Пристрої','Devices'),'countries'=>$t('Страны','Країни','Countries')] as $key=>$label):
+if (empty($search[$key])) continue;
+$rows=$search[$key];
+uasort($rows,static fn($a,$b)=>$b['impressions']<=>$a['impressions']); ?>
+<details><summary><?=$label?> · <?=count($rows)?></summary><?php $table($label,$rows);?></details>
 <?php endforeach ?></section>
 <section id="ge-queries"><h2><?=$t('Запросы для проверки','Запити для перевірки','Queries to review')?></h2>
 <?php $unique=array_unique(array_column(array_merge($search['ctr_opportunities'],$search['ranking_opportunities']),'query'));?>

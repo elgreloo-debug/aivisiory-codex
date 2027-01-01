@@ -88,6 +88,15 @@ final class ServiceJourney
     private static function exportGuide(array $r,int $i):?array
     {
         $method=$r['detail']['method']??null;
+        if ($r['service']==='backlinks' && $method==='GSC_LINKING_PAGES') {
+            require_once __DIR__.'/../Google/LinkSummary.php';
+            return [
+                'tip'=>\AIVisiory\Google\LinkSummary::note(['ru','uk','en'][$i]),
+                'upload'=>['Загрузить новые ссылки','Завантажити нові посилання','Upload new links'][$i].' · Search Console · CSV →',
+                'missing'=>['Для сравнения нужны одинаковые выборки.','Для порівняння потрібні однакові вибірки.','Use matching samples for comparison.'][$i],
+                'links'=>true
+            ];
+        }
         $tip=match([$r['service'],$method]){
             ['gsc','PROJECT_DAILY_TOTALS']=>[
                 'Сверьте клики и показы по датам с графиком Search Console. Для сравнения недель загрузите минимум 14 дней подряд.',
@@ -141,6 +150,7 @@ final class ServiceJourney
         }
         $export=$needed?null:self::exportGuide($r,$i);
         return [
+            'export_links'=>$export['links']??false,
             'export_upload'=>$export['upload']??null,
             'needs_data'=>$needed,
             'action'=>$needed?['Проверьте источник и добавьте полные данные для этого отчёта.','Перевірте джерело й додайте повні дані для цього звіту.','Check the source and provide complete data for this report.'][$i]:

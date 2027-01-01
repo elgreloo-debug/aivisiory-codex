@@ -28,6 +28,8 @@
     "offline_analysis_jobs",
     "service_runs",
     "operator_project_access",
+    "client_pagespeed_keys",
+    "page_keywords",
     "project_report_choices",
     "research_history",
     "google_serp_snapshots",

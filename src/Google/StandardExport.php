@@ -16,7 +16,7 @@ final class StandardExport
         if (!$ok) throw new \InvalidArgumentException('INVALID_GOOGLE_EXPORT');
     }
 
-    private static function rows(string $text): \Generator
+    public static function rows(string $text): \Generator
     {
         self::check(strlen($text)<=2097152 && !str_contains($text,"\0") && mb_check_encoding($text,'UTF-8'));
         $fp=fopen('php://temp','w+');
@@ -152,6 +152,8 @@ final class StandardExport
                     'Дата','Date'=>'days',
                     'Популярные запросы','Найпопулярніші запити','Top queries'=>'queries',
                     'Популярные страницы','Найпопулярніші сторінки','Top pages'=>'pages',
+                    'Страна','Країна','Country'=>'countries',
+                    'Устройство','Пристрій','Device'=>'devices',
                     default=>null
                 };
                 if (!$type) continue;
@@ -159,13 +161,18 @@ final class StandardExport
                     in_array($header[1],['Kлики','Клики','Clicks','Кліки'],true) &&
                     in_array($header[2],['Показы','Покази','Impressions'],true) &&
                     $header[3]==='CTR' && in_array($header[4],['Позиция','Позиція','Position'],true));
-                $table=[];
+                $table=[];$labels=[];
                 foreach ($rows as $index=>$row) {
                     if (!$index) continue;
                     self::check(count($row)===5 && $index<=1000);
                     [$label,$c,$n,$ctr,$p]=$row;
                     self::check(trim($label)!=='' && strlen($label)<=4096 && !isset($table[$label]));
                     if ($type==='days') Input::date($label);
+                    if ($type==='devices' || $type==='countries') {
+                        $key=Input::key(Input::text($label,128));
+                        self::check(!isset($labels[$key]) && !in_array($key,['all','все','усі','всі'],true));
+                        $labels[$key]=true;
+                    }
                     if ($type==='pages') {
                         $domain=strtolower((string)parse_url($label,PHP_URL_HOST));
                         self::check(in_array(parse_url($label,PHP_URL_SCHEME),['http','https'],true) &&
@@ -207,6 +214,12 @@ final class StandardExport
         $position/=$impressions;
         foreach ($queries as $query=>$row) $metrics[]=['query'=>(string)$query]+$row;
         $result=compact('start','end','clicks','impressions','position','days','pages','queries');
+        // Labels are preview-only. A page, country or device table is never joined to dates or queries.
+        foreach (['page'=>'pages','device'=>'devices','country'=>'countries'] as $dimension=>$key) {
+            if (!isset($tables[$key])) continue;
+            $result[$key]=$tables[$key];
+            $result['projections'][$dimension]=array_values($tables[$key]);
+        }
         foreach (['ctr_opportunities','ranking_opportunities'] as $service) {
             $run=Processor::run($service,['gsc_metrics'=>$metrics])['result'];
             $result[$service]=$run['opportunities'];

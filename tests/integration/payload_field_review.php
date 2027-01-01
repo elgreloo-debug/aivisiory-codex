@@ -14,8 +14,13 @@ $canary='DEMO_'.bin2hex(random_bytes(10));
 $created=false;
 try {
     $before=Review::inspect($db);
-    expectField(!$before['schema_review_required']&&$before['tables']===81&&$before['fields']===187,'schema baseline');
-    expectField(array_sum($before['matched_by_group'])===187&&$before['matched_by_group']['restricted']===10,'review labels');
+    expectField(!$before['schema_review_required']&&$before['tables']===83&&$before['fields']===198,'schema baseline');
+    expectField(array_sum($before['matched_by_group'])===198&&$before['matched_by_group']['restricted']===11,'review labels');
+    $catalog=json_decode(file_get_contents(__DIR__.'/../../config/retention_payload_fields.json'),true,8,JSON_THROW_ON_ERROR);
+    expectField($catalog['client_pagespeed_keys.sealed_key']===['varbinary','restricted']
+        && $catalog['page_keywords.keywords_json']===['json','document']
+        && $catalog['user_preferences.first_name']===['varchar','identity']
+        && $catalog['user_preferences.last_name']===['varchar','identity'],'personal fields');
     $db->exec("CREATE TABLE `$table` (note VARCHAR(100), nested JSON, content BLOB) ENGINE=InnoDB");
     $created=true;
     $db->prepare("INSERT INTO `$table` VALUES(?, JSON_OBJECT('private',?), ?)")->execute([$canary,$canary,$canary]);
@@ -39,7 +44,7 @@ try {
     $db->exec("DROP TABLE `$table`");
     $created=false;
     expectField(Review::inspect($db)===$before,'recovery');
-    echo "PASS 81 tables, 187 fields, unscoped JSON, text, binary, type change, removal and recovery\n";
+    echo "PASS 83 tables, 198 fields, unscoped JSON, text, binary, type change, removal and recovery\n";
 } finally {
     if($created)$db->exec("DROP TABLE `$table`");
     $f->cleanup();

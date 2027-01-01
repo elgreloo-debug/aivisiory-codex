@@ -119,6 +119,41 @@ foreach (['ctr_opportunities','ranking_opportunities'] as $service) {
 echo "PASS bounded storage and exports for 250 matching queries out of 1000\n";
 
 $base=['_input_origin'=>'USER_IMPORTED','start'=>'2026-12-01','end'=>'2026-12-14'];
+$projectionRows=[];
+foreach ($s['days'] as $date=>$row) $projectionRows[]=['date'=>$date]+$row;
+$projectDate=$base+['gsc_export'=>'project_date','rows'=>$projectionRows];
+verifyExport(array_keys($s['projections'])===['page']);
+$pagesOnly=Executor::run('gsc',$projectDate+['projections'=>$s['projections']],1);
+verifyExport(array_keys($pagesOnly['detail']['dataset_factor_observations'])===['K01','K02','K03','K04','K06']);
+foreach ([['Country','Device'],['Страна','Устройство'],['Країна','Пристрій']] as [$country,$device]) {
+    $deviceCsv="$device,Clicks,Impressions,CTR,Position\nMobile,2,20,10%,5\nDesktop,0,80,0%,10\n";
+    $tabs=['pages'=>"Top pages,Clicks,Impressions,CTR,Position\nhttps://large.example/private?key=confidential,1,2000,0.05%,1\n",
+        'countries'=>"$country,Clicks,Impressions,CTR,Position\nPrivate Country,4,10,40%,12\n",
+        'devices'=>$deviceCsv]+$tables;
+    $report=parseExport($tabs);
+    verifyExport($report['devices']['Mobile']['clicks']===2 && $report['countries']['Private Country']['clicks']===4);
+    $input=$projectDate+['projections'=>$report['projections']];
+    $output=Executor::run('gsc',$input,1);
+    $facts=$output['detail']['dataset_factor_observations'];
+    verifyExport($output['metrics']['clicks']===105 && $output['metrics']['impressions']===1400
+        && $facts['K06']['evidence']['impressions']===2000 && $facts['K07']['evidence']['rows']===2
+        && $facts['K07']['evidence']['position']==9 && $facts['K07']['evidence']['groups_without_clicks']===1
+        && $facts['K08']['evidence']['clicks']===4 && $facts['K08']['evidence']['labels_retained']===false
+        && !isset($facts['K05']));
+    foreach (['Private Country','confidential','Mobile'] as $private)
+        verifyExport(!str_contains(json_encode([$input,$output],JSON_THROW_ON_ERROR),$private));
+    rejectedExport(fn()=>parseExport($tabs+['device-copy'=>$deviceCsv]));
+    rejectedExport(fn()=>parseExport(['devices'=>$deviceCsv." MOBILE ,1,10,10%,4\n"]+$tabs));
+    rejectedExport(fn()=>parseExport(['devices'=>str_replace('Mobile','all',$deviceCsv)]+$tabs));
+}
+$group=['clicks'=>1,'impressions'=>10,'position'=>4];
+foreach ([null,[],['date'=>[$group]],['page'=>[]],['page'=>[['url'=>'https://large.example/']+$group]],
+    ['country'=>[['country'=>'all']+$group]],['device'=>[['clicks'=>11]+$group]],
+    ['device'=>[['position'=>0]+$group]],['page'=>array_fill(0,1001,$group)]] as $invalid)
+    rejectedExport(fn()=>Executor::run('gsc',$projectDate+['projections'=>$invalid],1));
+rejectedExport(fn()=>Executor::run('gsc_queries',$base+['gsc_export'=>'project_query',
+    'rows'=>[['query'=>'tea']+$group],'projections'=>$s['projections']],1));
+echo "PASS independent and anonymous Search Console page, device and country projections\n";
 $daily=$base+['gsc_export'=>'project_date','rows'=>[['date'=>'2026-12-01','clicks'=>1,'impressions'=>10,'position'=>4]]];
 $totals=$base+['ga4_export'=>'title_totals','views'=>12,'event_count'=>8,'key_events'=>1.25,'title_count'=>3];
 foreach (['gsc'=>$daily,'ga4'=>$totals] as $service=>$payload) {

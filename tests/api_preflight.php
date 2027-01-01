@@ -21,16 +21,28 @@ foreach(['paypal','google_gsc','google_ga4','groq','anthropic','pagespeed','data
         verifyApi(!$error['ok']&&!$error['retryable']);
     }
 }
-function preflight72(array $vars,int $expected):array{
-    $p=proc_open([PHP_BINARY,__DIR__.'/../scripts/api_preflight.php'],[1=>['pipe','w']],$pipes,null,$vars+
+function preflight72(array $vars,int $expected,string $flag='',bool $restrictPaths=false):array{
+    $ini=$restrictPaths?['-d','open_basedir='.dirname(__DIR__)]:[];
+    $p=proc_open([PHP_BINARY,...$ini,__DIR__.'/../scripts/api_preflight.php',...($flag===''?[]:[$flag])],
+        [1=>['pipe','w'],2=>['pipe','w']],$pipes,null,$vars+
         array_intersect_key(getenv(),array_flip(['PATH','LD_LIBRARY_PATH','PHPRC','PHP_INI_SCAN_DIR'])));
     $out=stream_get_contents($pipes[1]);fclose($pipes[1]);
-    verifyApi(proc_close($p)===$expected&&!str_contains($out,'FakeOnly'));
+    $err=stream_get_contents($pipes[2]);fclose($pipes[2]);
+    verifyApi(proc_close($p)===$expected&&$err===''&&!preg_match('/FakeOnly|test@example|123-fake|api-check-|gsk_/',$out));
     $result=json_decode($out,true,32,JSON_THROW_ON_ERROR);
-    verifyApi(!$result['network_called']&&!$result['authentication_verified']&&!$result['paypal']['live_enabled']);
+    verifyApi($result['scope']==='offline_config_only'&&!$result['network_called']&&!$result['authentication_verified']);
+    if($flag==='')verifyApi(!$result['paypal']['live_enabled']);
+    foreach($result['configuration_reasons'] as $check=>$code){
+        verifyApi($result['configuration'][$check]===($code==='CONFIGURED_FORMAT_VALID'));
+    }
     return $result;
 }
-verifyApi(!array_filter(preflight72([],2)['configuration']));
+$missing=preflight72([],2);
+verifyApi(!array_filter($missing['configuration']));
+verifyApi($missing['configuration_reasons']===['google_reports_client_id'=>'GOOGLE_REPORTS_CLIENT_ID_MISSING',
+    'groq_format'=>'GROQ_SECRET_NOT_CONFIGURED','dataforseo_file'=>'DATAFORSEO_NOT_CONFIGURED']);
+verifyApi(preflight72([],2,'--commercial')['configuration_reasons']===$missing['configuration_reasons']);
+verifyApi(preflight72([],2,'--live')['configuration_reasons']===['google_reports_client_id'=>'GOOGLE_REPORTS_CLIENT_ID_MISSING']);
 $file=tempnam(sys_get_temp_dir(),'api-check-');
 try{
     file_put_contents($file,"test@example.invalid\nFakeOnly\n");
@@ -41,8 +53,27 @@ try{
         'GROQ_API_KEY'=>'gsk_'.str_repeat('FakeOnly',5),'DATAFORSEO_CREDENTIALS_FILE'=>$file,
         'PAYPAL_SANDBOX_CLIENT_ID'=>'FakeOnly','PAYPAL_SANDBOX_CLIENT_SECRET'=>'FakeOnly',
         'PAYPAL_SANDBOX_MERCHANT_ID'=>'FakeOnly','PAYPAL_SANDBOX_WEBHOOK_ID'=>'FakeOnly'];
-    verifyApi(!in_array(false,preflight72($env,0)['configuration'],true));
+    $valid=preflight72($env,0);
+    verifyApi(!in_array(false,$valid['configuration'],true));
+    verifyApi($valid['configuration_reasons']===array_fill_keys(array_keys($missing['configuration_reasons']),'CONFIGURED_FORMAT_VALID'));
+    $pair=['AIVISIORY_DISPOSABLE_DB'=>'YES','DATAFORSEO_LOGIN'=>'test@example.invalid','DATAFORSEO_PASSWORD'=>'FakeOnly'];
+    $ambiguous=preflight72(['GROQ_API_KEY_FILE'=>$file]+$pair+$env,2)['configuration_reasons'];
+    verifyApi($ambiguous['dataforseo_file']==='DATAFORSEO_AMBIGUOUS'&&$ambiguous['groq_format']==='GROQ_SECRET_AMBIGUOUS');
+    verifyApi(preflight72(['DATAFORSEO_CREDENTIALS_FILE'=>'']+$pair+$env,0)['configuration_reasons']===$valid['configuration_reasons']);
+    verifyApi(preflight72(['DATAFORSEO_CREDENTIALS_FILE'=>'','DATAFORSEO_LOGIN'=>'FakeOnly']+$pair+$env,2)
+        ['configuration_reasons']['dataforseo_file']==='DATAFORSEO_INVALID_FORMAT');
+    file_put_contents($file,"FakeOnly\n");
+    $malformed=preflight72(['GROQ_API_KEY'=>'FakeOnly','AIVISIORY_GOOGLE_REPORTS_CLIENT_ID'=>'FakeOnly']+$env,2);
+    verifyApi($malformed['configuration_reasons']===['google_reports_client_id'=>'GOOGLE_REPORTS_CLIENT_ID_INVALID_FORMAT',
+        'groq_format'=>'GROQ_SECRET_INVALID_FORMAT','dataforseo_file'=>'DATAFORSEO_INVALID_FORMAT']);
     chmod($file,0644);
-    verifyApi(!preflight72($env,2)['configuration']['dataforseo_file']);
+    $unsafe=preflight72(['GROQ_API_KEY'=>'','GROQ_API_KEY_FILE'=>$file]+$env,2)['configuration_reasons'];
+    verifyApi($unsafe['dataforseo_file']==='DATAFORSEO_FILE_UNSAFE'&&$unsafe['groq_format']==='GROQ_SECRET_FILE_UNSAFE');
+    $relative=preflight72(['GROQ_API_KEY'=>'','GROQ_API_KEY_FILE'=>'FakeOnly','DATAFORSEO_CREDENTIALS_FILE'=>'FakeOnly']+$env,2);
+    verifyApi($relative['configuration_reasons']===$unsafe);
+    // Trigger actual open_basedir warnings and require both streams to stay free of paths.
+    $denied=preflight72(['GROQ_API_KEY'=>'','GROQ_API_KEY_FILE'=>'/FakeOnly','DATAFORSEO_CREDENTIALS_FILE'=>'/FakeOnly']+$env,2,'',true);
+    verifyApi($denied['configuration_reasons']['groq_format']==='GROQ_SECRET_CHECK_FAILED'
+        &&$denied['configuration_reasons']['dataforseo_file']==='DATAFORSEO_CHECK_FAILED');
 }finally{unlink($file);}
-echo "PASS offline providers, missing and dummy settings, redaction, PayPal amounts and 28 HTTP failures\n";
+echo "PASS offline providers, missing, malformed, ambiguous and unsafe settings, redaction, PayPal amounts and 28 HTTP failures\n";

@@ -329,7 +329,7 @@ try{
   foreach(['wallet_ledger','wallet_topups','billable_operations'] as $table)$db->prepare("DELETE FROM $table WHERE wallet_id=?")->execute([$wid]);
   $db->prepare('DELETE FROM wallet_accounts WHERE id=?')->execute([$wid]);
  }
- foreach(['service_alerts','service_monitor_rules','service_runs','project_urls'] as $table)$db->prepare("DELETE FROM $table WHERE project_id=?")->execute([$p]);
+ foreach(['service_alerts','service_monitor_rules','service_runs','page_keywords','project_urls'] as $table)$db->prepare("DELETE FROM $table WHERE project_id=?")->execute([$p]);
  $f->cleanup();
 }"""
 with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
@@ -380,6 +380,8 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     assert tab.locator('#url-list .av-pending').count()==2
                     if '--google-import' in sys.argv:
                         standard_export(tab,ctx)
+                        from linking_pages_browser import linking_pages
+                        linking_pages(tab,ctx,project,locale)
                         google_import(tab,ctx,project,page,locale,errors)
                         assert not errors,errors
                         print('PASS GSC and GA4 CSV',locale,flush=True)
@@ -387,6 +389,8 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                     assert res.status==200,res.status
                     tab.locator('#advanced-copy').evaluate('(n)=>n.open=true')
                     if '--page-switch' in sys.argv:
+                        from page_keywords_browser import page_keywords
+                        page_keywords(tab,ctx,project,page,locale,errors)
                         picker=tab.locator('#workspace-page-picker')
                         other=picker.locator('option').evaluate_all('(rows)=>rows.find(r=>r.textContent.includes("variant=2")).value')
                         def open_service():

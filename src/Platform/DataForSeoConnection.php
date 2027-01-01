@@ -38,8 +38,24 @@ final class DataForSeoConnection
 
     public static function credentialsConfigured(): bool
     {
-        try{self::credentials();return true;}
-        catch(\RuntimeException){return false;}
+        return self::configurationStatus()==='CONFIGURED_FORMAT_VALID';
+    }
+
+    /** Validate the same inputs as exchange(), without sending a request or returning credentials. */
+    public static function configurationStatus(): string
+    {
+        try {
+            self::credentials();
+            return 'CONFIGURED_FORMAT_VALID';
+        } catch (\RuntimeException $e) {
+            $hasFile=(string)getenv('DATAFORSEO_CREDENTIALS_FILE')!=='';
+            return match ($e->getMessage()) {
+                'INVALID_CREDENTIALS_CONFIG' => $hasFile ? 'DATAFORSEO_AMBIGUOUS' : 'DATAFORSEO_INVALID_FORMAT',
+                'INVALID_CREDENTIALS_FILE' => 'DATAFORSEO_INVALID_FORMAT',
+                'PRIVATE_CREDENTIALS_REQUIRED' => $hasFile ? 'DATAFORSEO_FILE_UNSAFE' : 'DATAFORSEO_NOT_CONFIGURED',
+                default => 'DATAFORSEO_CHECK_FAILED',
+            };
+        }
     }
 
     private static function credentials():array

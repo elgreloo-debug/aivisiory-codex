@@ -70,7 +70,8 @@
     "073_client_pagespeed.sql",
     "074_profile_names.sql",
     "075_import_period.sql",
-    "076_search_import_scope.sql"
+    "076_search_import_scope.sql",
+    "077_page_keywords.sql"
   ],
   "missing_versions_033_038": {
     "state": "ABSENT_NOT_FABRICATED",

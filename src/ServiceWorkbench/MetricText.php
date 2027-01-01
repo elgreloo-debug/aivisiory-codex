@@ -12,6 +12,10 @@ final class MetricText {
    'ru'=>['Просмотры','События','Ключевые события','Заголовки страниц'],
    'uk','ua'=>['Перегляди','Події','Ключові події','Заголовки сторінок'],
    default=>['Views','Events','Key events','Page titles']});
+  $labels+=array_combine(['source_pages','source_hosts','shared_sources','dated_sources','source_rows'],match($lang){
+   'ru'=>['Страницы-источники','Хосты источников','В обоих файлах','С датой сканирования','Строк до объединения'],
+   'uk','ua'=>['Сторінки-джерела','Хости джерел','В обох файлах','З датою сканування','Рядків до об’єднання'],
+   default=>['Linking pages','Source hosts','In both files','With crawl dates','Rows before merging']});
   $conversionKeys=['gsc_clicks','gsc_impressions','ga4_sessions','ga4_conversions','converted_session_rate_percent','converted_session_rate_interval'];
   $labels+=array_combine($conversionKeys,match($lang){
    'ru'=>['Клики GSC','Показы GSC','Сеансы GA4','События конверсии GA4','Доля сеансов с конверсией','Интервал доли сеансов с конверсией'],

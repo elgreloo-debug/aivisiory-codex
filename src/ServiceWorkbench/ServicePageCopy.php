@@ -142,7 +142,8 @@ final class ServicePageCopy
             }
         }
         $upload=$guide['export_upload']??null;
-        $target=$upload?Text::link($project,$lang).'#standard-google-export':Text::link($project,$lang,$report).'#service-workbench';
+        $anchor=empty($guide['export_links'])?'#standard-google-export':'#gsc-external-links';
+        $target=$upload?Text::link($project,$lang).$anchor:Text::link($project,$lang,$report).'#service-workbench';
         $out.='<div class="line"><a href="'.self::e($target).'">'.self::e($upload??$t['recheck']).'</a>';
         if(empty($guide['needs_data'])&&!empty($guide['problem']))$out.='<a href="'.self::e(self::planUrl($project,$lang,$report)).'">'.self::e($plan).' →</a>';
         return $out.'</div></section>';

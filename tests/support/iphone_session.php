@@ -69,6 +69,9 @@ try{
     if(getenv("JOB_FIXTURE")==="1")JobHistoryFixture::cleanup($f);
     if(getenv("ARCHIVE_FIXTURE")==="1")NetworkArchiveFixture::cleanup($f);
     $f->db->prepare('DELETE FROM service_runs WHERE tenant_id=?')->execute([$f->tenant]);
-    if(isset($ids))$f->db->prepare("DELETE FROM project_urls WHERE tenant_id=?")->execute([$f->tenant]);
+    if(isset($ids)){
+        $f->db->prepare('DELETE FROM page_keywords WHERE tenant_id=?')->execute([$f->tenant]);
+        $f->db->prepare('DELETE FROM project_urls WHERE tenant_id=?')->execute([$f->tenant]);
+    }
     $f->cleanup();
 }

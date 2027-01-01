@@ -27,6 +27,14 @@
     "updated_at": "datetime",
     "user_id": "bigint"
   },
+  "client_pagespeed_keys": {
+    "checked_at": "datetime",
+    "next_run": "datetime",
+    "project_id": "bigint",
+    "sealed_key": "varbinary",
+    "tenant_id": "bigint",
+    "user_id": "bigint"
+  },
   "google_login_identities": {
     "created_at": "datetime",
     "google_sub": "varchar",
@@ -120,6 +128,9 @@
     "sequence_no": "int"
   },
   "large_dataset_rows": {
+    "gsc_country": "binary",
+    "gsc_device": "binary",
+    "gsc_scope": "binary",
     "dataset_id": "char",
     "identity_sha256": "binary",
     "row_json": "json",
@@ -245,6 +256,15 @@
     "tenant_id": "bigint",
     "user_id": "bigint"
   },
+  "page_keywords": {
+    "keywords_json": "json",
+    "project_id": "bigint",
+    "revision": "bigint",
+    "tenant_id": "bigint",
+    "updated_at": "timestamp",
+    "url_id": "bigint",
+    "user_id": "bigint"
+  },
   "project_report_choices": {
     "project_id": "bigint",
     "resource_key": "varchar",
@@ -364,6 +384,9 @@
     "session_id": "char"
   },
   "service_import_row_keys": {
+    "gsc_country": "binary",
+    "gsc_device": "binary",
+    "gsc_scope": "binary",
     "row_sha256": "binary",
     "session_id": "char"
   },
@@ -401,6 +424,7 @@
     "user_id": "bigint"
   },
   "service_runs": {
+    "import_period_end": "varchar",
     "analyzer_version": "varchar",
     "created_at": "datetime",
     "id": "bigint",
@@ -433,6 +457,8 @@
     "user_id": "bigint"
   },
   "user_preferences": {
+    "first_name": "varchar",
+    "last_name": "varchar",
     "locale": "enum",
     "updated_at": "datetime",
     "user_id": "bigint"

@@ -24,6 +24,7 @@ final class Executor {
    if($service!=='pagespeed')throw new \InvalidArgumentException('INVALID_LAB_RECORD');
    return LighthouseImport::VERSION;
   }
+  if($data!==null&&array_key_exists('linking_pages',$data))return 'gsc-link-sources-v1';
   if($data!==null&&array_key_exists('ga4_export',$data))return 'ga4-title-totals-v1';
   if($data!==null&&array_key_exists('gsc_export',$data))
    return in_array($data['gsc_export'],['project_date','project_query'],true)?'gsc-project-export-v2':'gsc-separate-export-20261231';
@@ -41,11 +42,16 @@ final class Executor {
   if($service==='decline_detection'&&array_key_exists('_input_origin',$data)&&$data['_input_origin']!=='USER_IMPORTED')throw new \InvalidArgumentException('INVALID_INPUT_ORIGIN');
   $inputOrigin=$data['_input_origin']??null;if($inputOrigin!==null&&!in_array($inputOrigin,['USER_IMPORTED'],true))throw new \InvalidArgumentException('INVALID_INPUT_ORIGIN');unset($data['_input_origin']);$analyzedAt=gmdate('Y-m-d\TH:i:s\Z');$now=$analyzedAt;$source=$inputOrigin==='USER_IMPORTED'?'USER_IMPORTED':'USER_SUPPLIED_DATA';$metrics=[];$recommendations=[];$checks=[];$status='PARTIAL';$detail=[];
   $importedLab=$version===LighthouseImport::VERSION?LighthouseImport::read($data,$context['url']??null,$lang):null;
-  $tab=array_key_exists('gsc_export',$data)||array_key_exists('ga4_export',$data);
+  $tab=$version==='gsc-link-sources-v1'||array_key_exists('gsc_export',$data)||array_key_exists('ga4_export',$data);
   if($version===HeadingPhrases::VERSION){
    $url=Input::url($context['url']??$data['url']??null);
    $detail=HeadingPhrases::analyze($data,$url);
    $metrics=$detail['metrics'];$source='USER_SUPPLIED_HTML';
+  }elseif($version==='gsc-link-sources-v1'){
+   if($inputOrigin!=='USER_IMPORTED')throw new \InvalidArgumentException('INVALID_INPUT_ORIGIN');
+   require_once __DIR__.'/../Google/LinkSummary.php';
+   $detail=\AIVisiory\Google\LinkSummary::analyze($service,$data,$context['url']??null);
+   $metrics=$detail['metrics'];
   }elseif($version==='ga4-title-totals-v1'){
    if($inputOrigin!=='USER_IMPORTED')throw new \InvalidArgumentException('INVALID_INPUT_ORIGIN');
    $detail=Analytics::titleTotals($service,$data,$context['url']??null);

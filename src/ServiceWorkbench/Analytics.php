@@ -21,14 +21,48 @@ final class Analytics {
   ];
   return ['period'=>Input::period($data),'metrics'=>$metrics,'method'=>'PROJECT_TITLE_TOTALS'];
  }
+ /** Each anonymous group represents one label from one tab. Its totals describe only that tab. */
+ private static function projectionTotals(mixed $input):array {
+  if(!is_array($input)||!$input||array_diff(array_keys($input),['page','device','country']))
+   throw new \InvalidArgumentException('INVALID_EXPORT_SCOPE');
+  $totals=[];
+  foreach($input as $dimension=>$groups){
+   $clicks=$impressions=$withoutClicks=$peakImpressions=0;
+   $weighted=0.0;
+   foreach(Input::rows($groups,1000) as $row){
+    if(array_diff(array_keys($row),['clicks','impressions','position']))
+     throw new \InvalidArgumentException('INVALID_EXPORT_ROW');
+    $c=Input::integer($row['clicks']??null);
+    $i=Input::integer($row['impressions']??null,1);
+    $p=Input::number($row['position']??null,1000);
+    if($c>$i||$p<1)throw new \InvalidArgumentException('INCONSISTENT_GSC');
+    if(!$c)$withoutClicks++;
+    $peakImpressions=max($peakImpressions,$i);
+    $clicks=self::sum($clicks,$c);
+    $impressions=self::sum($impressions,$i);
+    $weighted+=$p*$i;
+    if(!is_finite($weighted)||$weighted>9007199254740991)throw new \InvalidArgumentException('METRIC_TOTAL_TOO_LARGE');
+   }
+   $totals[$dimension]=['rows'=>count($groups),'clicks'=>$clicks,'impressions'=>$impressions,
+    'ctr'=>$clicks/$impressions,'position'=>$weighted/$impressions,
+    'groups_without_clicks'=>$withoutClicks,'maximum_group_impressions'=>$peakImpressions];
+  }
+  return $totals;
+ }
  /** Search Console spreadsheet tabs are independent projections. Never join queries to dates. */
  public static function searchExport(string $service,array $data,?string $selected):array {
   $dimension=match($service){
    'gsc'=>'date','gsc_queries'=>'query',default=>throw new \InvalidArgumentException('INVALID_EXPORT_SERVICE')
   };
   $project=($data['gsc_export']??null)==='project_'.$dimension;
+  $extra=[];
   if($project){
-   if($selected!==null||array_diff(array_keys($data),['start','end','rows','gsc_export']))
+   $allowed=['start','end','rows','gsc_export'];
+   if($dimension==='date'&&array_key_exists('projections',$data)){
+    $allowed[]='projections';
+    $extra['projections']=self::projectionTotals($data['projections']);
+   }
+   if($selected!==null||array_diff(array_keys($data),$allowed))
     throw new \InvalidArgumentException('INVALID_EXPORT_SCOPE');
   }elseif(!$selected||($data['gsc_export']??null)!==$dimension||($data['factor_context']??null)!==[]||
     array_diff(array_keys($data),['start','end','rows','gsc_export','factor_context']))
@@ -60,7 +94,7 @@ final class Analytics {
   }
   $metrics=['clicks'=>$clicks,'impressions'=>$impressions,'ctr'=>$impressions?$clicks/$impressions:null,
     'position'=>$impressions?$weighted/$impressions:null];
-  return ['period'=>$period,'rows'=>$rows,'metrics'=>$metrics,'dimension'=>$dimension,
+  return $extra+['period'=>$period,'rows'=>$rows,'metrics'=>$metrics,'dimension'=>$dimension,
    'method'=>$project?($dimension==='date'?'PROJECT_DAILY_TOTALS':'PROJECT_DISCLOSED_QUERIES'):
       ($dimension==='date'?'DAILY_PAGE_TOTALS_WEIGHTED_ROUNDED_POSITIONS':'DISCLOSED_QUERY_TOTALS_ONLY')];
  }

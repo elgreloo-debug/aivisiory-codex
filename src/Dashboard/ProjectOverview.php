@@ -206,17 +206,18 @@ final class ProjectOverview
             $out.='<div class="av-url"><a href="'.$href.'">'.$e($row['url']).$date.'</a><a class="'.(!$done?'av-pending':($row['issues']?'av-issues':($unrated?'av-unrated':'av-clear'))).'" href="'.$href.'">'.$status.
                 ($row['score']===null?'':' · '.round((float)$row['score']).'/100').'</a><a href="'.$run.'">'.
                 ($done?$t('Повторить','Повторити','Recheck'):$t('Проверить','Перевірити','Analyze')).' →</a>';
+            $out.='<div class="av-factor-links"><a href="'.$work.'&amp;url_id='.$id.'#page-keywords">'.
+                $t('Ключевые слова','Ключові слова','Keywords').'</a>';
             if(isset($row['coverage'])){
                 $coverage=$row['coverage'];
-                $out.='<div class="av-factor-links"><a href="'.$href.'#factor-measured">'.
+                $out.='<a href="'.$href.'#factor-measured">'.
                     $t('Измерено факторов','Виміряно факторів','Factors measured').' · '.$coverage['measured'].'/349</a>';
                 foreach(['needs_review'=>['review',$t('Требуют внимания','Потребують уваги','To review')],
                          'not_measured'=>['missing',$t('Нужны данные','Потрібні дані','Data needed')]] as $key=>[$hash,$label]){
                     if($coverage[$key])$out.='<a href="'.$href.'#factor-'.$hash.'">'.$label.' · '.$coverage[$key].'</a>';
                 }
-                $out.='</div>';
             }
-            $out.='</div>';
+            $out.='</div></div>';
         }
         if(!$data['rows'])$out.='<p>'.$t('Нет страниц для этого фильтра.','Немає сторінок для цього фільтра.','No pages match this filter.').'</p>';
         $out.='<div class="av-pages-head"><a href="'.$action.'&amp;plan=1">'.$t('План исправлений','План виправлень','Fix plan') .' →</a>';
@@ -230,7 +231,8 @@ final class ProjectOverview
             ($data['home']?'<a href="'.$work.'&amp;url_id='.$data['home'].'#check-page">'.$e($project['hostname']).' →</a>':'<strong>'.$e($project['hostname']).'</strong>').' · '.$t('добавлен','додано','added').' '.$e(substr($project['created_at'],0,10)).
             '<div class="av-counts"><a href="#recent-reports">'.$t('Проверки','Перевірки','Checks').' · '.(int)$project['analysis_count'].'</a>'.
             '<a href="#service-history">'.$t('Мои отчёты','Мої звіти','My reports').' · '.$data['reports'].'</a>'.
-            '<a href="'.$work.'#standard-google-export">'.$t('Загрузить отчёты Google','Завантажити звіти Google','Upload Google reports').' →</a></div>';
+            '<a href="'.$work.'#standard-google-export">'.$t('Загрузить отчёты Google','Завантажити звіти Google','Upload Google reports').' →</a>'.
+            '<a href="'.$work.'#gsc-external-links">'.$t('Внешние ссылки','Зовнішні посилання','External links').' →</a></div>';
         foreach(['ga4'=>'Google Analytics 4','gsc'=>'Search Console','merchant'=>'Merchant Center'] as $key=>$label){
             $import=$data['imports'][$key]??null;
             $summary='';

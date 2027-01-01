@@ -60,10 +60,21 @@ try {
     $zero=$input;
     $zero['days']['2026-12-08']=['clicks'=>0,'impressions'=>0,'position'=>null];
     $zero['windows'][1]['clicks']=30;
-    $second=$save($zero,bin2hex(random_bytes(16)));
+    $zero['pages']=['https://large.example/private'=>['clicks'=>130,'impressions'=>2000,'position'=>3]];
+    $zero['devices']=['Sensitive Device'=>['clicks'=>100,'impressions'=>1300,'position'=>5]];
+    $zero['countries']=['Sensitive Country'=>['clicks'=>90,'impressions'=>1100,'position'=>4]];
+    $zero['projections']=['page'=>array_values($zero['pages']),'device'=>array_values($zero['devices']),
+        'country'=>array_values($zero['countries'])];
+    $secondKey=bin2hex(random_bytes(16));
+    $second=$save($zero,$secondKey);
+    assertSearchHistory(array_column($second,'id')===array_column($save($zero,$secondKey),'id'));
     $dailyId=array_column($second,'id','service')['gsc'];
     $saved=Store::get($db,$f->tenant,$f->user,$project,$dailyId)['result'];
     $day=$saved['detail']['rows'][7];
+    $facts=$saved['detail']['dataset_factor_observations'];
+    assertSearchHistory($facts['K06']['evidence']['impressions']===2000
+        && $facts['K07']['evidence']['clicks']===100 && $facts['K08']['evidence']['clicks']===90
+        && !str_contains(json_encode($saved),'Sensitive') && !str_contains(json_encode($saved),'large.example/private'));
     assertSearchHistory($day['date']==='2026-12-08' && array_key_exists('position',$day) && $day['position']===null
         && $saved['metrics']['impressions']===1300 && $saved['metrics']['clicks']===100
         && abs($saved['metrics']['position']-6400/1300)<1e-10);

@@ -11,6 +11,22 @@ final class SupplementalEvidence {
  public const MAX_CITATIONS=10;
  public static function sections(string $service,array $detail,string $lang):array {
   $t=MetricText::labels($lang);$sections=ImportedNextChecks::sections($service,$detail['dataset_factor_observations']??[],$lang);$execution=GroqExecutionPresentation::section($detail,$lang);if($execution!==null)$sections[]=$execution;
+  if($service==='backlinks'&&($detail['method']??null)==='GSC_LINKING_PAGES'){
+   require_once __DIR__.'/../Google/LinkSummary.php';
+   $lines=[\AIVisiory\Google\LinkSummary::note($lang)];
+   foreach($detail['top_hosts'] as $row)$lines[]=$row['host'].' · '.$row['pages'];
+   $sections[]=['title'=>'Search Console · '.$t['source_hosts'],'lines'=>$lines];
+  }
+  if($service==='gsc'&&!empty($detail['projections'])){
+   $labels=match($lang){
+    'ru'=>['page'=>'Страницы','country'=>'Страны','device'=>'Устройства','zero'=>'Без кликов','note'=>'Группы посчитаны отдельно по каждой таблице. Их итоги нельзя складывать.'],
+    'uk','ua'=>['page'=>'Сторінки','country'=>'Країни','device'=>'Пристрої','zero'=>'Без кліків','note'=>'Групи пораховано окремо за кожною таблицею. Їхні підсумки не можна додавати.'],
+    default=>['page'=>'Pages','country'=>'Countries','device'=>'Devices','zero'=>'Without clicks','note'=>'Each table is grouped independently. Do not add their totals.']
+   };
+   $lines=[$labels['note']];
+   foreach($detail['projections'] as $key=>$group)$lines[]=$labels[$key].' · '.$group['rows'].' · '.$labels['zero'].' · '.$group['groups_without_clicks'];
+   $sections[]=['title'=>'Search Console','lines'=>$lines];
+  }
   if($service==='ga4'&&($detail['method']??null)==='PROJECT_TITLE_TOTALS'){
    $note=match($lang){
     'ru'=>'Итоги по заголовкам страниц. Один заголовок может объединять несколько URL. Число сеансов неизвестно.',

@@ -7,6 +7,8 @@
  function openPageSpeed(){
   const exports=byId('standard-google-export');
   if(exports&&location.hash==='#standard-google-export')exports.open=true;
+  const links=byId('gsc-external-links');
+  if(links&&location.hash==='#gsc-external-links')links.open=true;
   const panel=byId('pagespeed-connect');
   if(panel&&location.hash==='#pagespeed-connect')panel.querySelector('details').open=true;
  }

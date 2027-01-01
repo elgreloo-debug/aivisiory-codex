@@ -16,6 +16,12 @@ final class DatasetFactorEvidence {
     if($days!==count($g['rows']))throw new \InvalidArgumentException('MISSING_GSC_DATES');
     foreach(['K01'=>'impressions','K02'=>'clicks','K03'=>'ctr','K04'=>'position'] as $id=>$metric)
      $add($id,$scope+[$metric=>$g['metrics'][$metric]],$g['metrics'][$metric]!==null);
+    // Coverage is restricted to the groups shown by Search Console, not all traffic.
+    foreach(['K06'=>'page','K07'=>'device','K08'=>'country'] as $id=>$dimension){
+     if(!isset($g['projections'][$dimension]))continue;
+     $add($id,['dimension'=>$dimension==='page'?'url':$dimension,'period'=>$g['period'],
+      'disclosed_only'=>true,'labels_retained'=>false]+$g['projections'][$dimension]);
+    }
    }elseif($g['method']==='PROJECT_DISCLOSED_QUERIES'){
     // The query rows already live in the immutable report. Their totals exclude undisclosed queries.
     $add('K05',$scope+['disclosed_only'=>true,'clicks'=>$g['metrics']['clicks'],'impressions'=>$g['metrics']['impressions']],count($g['rows'])>0);

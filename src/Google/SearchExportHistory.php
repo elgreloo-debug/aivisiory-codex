@@ -38,14 +38,16 @@ final class SearchExportHistory
         $period=['start'=>$search['start'],'end'=>$search['end']];
         $daily=[];
         foreach ($search['days'] as $date=>$row) $daily[]=['date'=>$date]+$row;
-        yield ['gsc',$period+['gsc_export'=>'project_date','rows'=>$daily]];
+        $dailyData=$period+['gsc_export'=>'project_date','rows'=>$daily];
+        if (!empty($search['projections'])) $dailyData['projections']=$search['projections'];
+        yield ['gsc',$dailyData];
         yield ['gsc_queries',$period+['gsc_export'=>'project_query','rows'=>$metrics]];
     }
 
     public static function save(\PDO $db,int $tenant,int $user,int $project,string $host,
-        string $lang,?array $search,string $nonce,?array $ga=null,?array $conversion=null): array
+        string $lang,?array $search,string $nonce,?array $ga=null,?array $conversion=null,?array $links=null): array
     {
-        if (($search===null && $ga===null && $conversion===null) || !preg_match('/^[a-f0-9]{32}$/D',$nonce)) throw new \InvalidArgumentException('INVALID_EXPORT_KEY');
+        if (($search===null && $ga===null && $conversion===null && $links===null) || !preg_match('/^[a-f0-9]{32}$/D',$nonce)) throw new \InvalidArgumentException('INVALID_EXPORT_KEY');
         $saved=[];
         $identity=$search===null?'':hash('sha256',json_encode([$nonce,$search['days'],$search['queries']],JSON_THROW_ON_ERROR));
         $db->beginTransaction();
@@ -55,7 +57,8 @@ final class SearchExportHistory
             $query->execute([$tenant,$project]);
             if ($query->fetchColumn()!==$host) throw new \RuntimeException('FORBIDDEN');
             foreach (($search===null?[]:self::inputs($search)) as $index=>[$service,$data]) {
-                $key=substr(hash('sha256',"gsc-export/$identity/$index/$service"),0,32);
+                $suffix=isset($data['projections'])?'/'.hash('sha256',json_encode($data['projections'],JSON_THROW_ON_ERROR)):'';
+                $key=substr(hash('sha256',"gsc-export/$identity/$index/$service".$suffix),0,32);
                 $data['_input_origin']='USER_IMPORTED';
                 $result=Store::saveWithinTransaction($db,$tenant,$user,$project,$service,$data,$key,$lang);
                 $saved[]=['service'=>$service,'id'=>$result['report_id'],'replayed'=>$result['replayed']];
@@ -80,6 +83,13 @@ final class SearchExportHistory
                 $service='conversion_opportunities';
                 $result=Store::saveWithinTransaction($db,$tenant,$user,$project,$service,$data,$key,$lang);
                 $saved[]=['service'=>$service,'id'=>$result['report_id'],'replayed'=>$result['replayed']];
+            }
+            if ($links!==null) {
+                require_once __DIR__.'/LinkSummary.php';
+                $data=LinkSummary::input($links);
+                $key=substr(hash('sha256','gsc-links/'.$nonce.'/'.json_encode($data,JSON_THROW_ON_ERROR)),0,32);
+                $result=Store::saveWithinTransaction($db,$tenant,$user,$project,'backlinks',$data,$key,$lang);
+                $saved[]=['service'=>'backlinks','id'=>$result['report_id'],'replayed'=>$result['replayed']];
             }
             $db->commit();
             return $saved;

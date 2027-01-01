@@ -24,9 +24,9 @@ final class ReviewInventory
     private const OUTSIDE_COUNTS = [
         'PARENT_IMPORT'=>['large_dataset_chunks','large_dataset_rows','service_import_chunks','service_import_row_keys'],
         'ACCESS_AND_ACCOUNT'=>['account_action_limits','account_mail_outbox','account_tokens','google_login_identities',
-            'project_memberships','project_report_choices','tenant_memberships','user_preferences','users',
+            'client_pagespeed_keys','project_memberships','project_report_choices','tenant_memberships','user_preferences','users',
             'operator_project_access','ai_registry_admin_permissions','platform_administrators','seo_check_limits'],
-        'WORKSPACE_STATE'=>['projects','project_urls','tenants','growth_actions','recommendations','seo_action_progress',
+        'WORKSPACE_STATE'=>['projects','project_urls','page_keywords','tenants','growth_actions','recommendations','seo_action_progress',
             'service_monitor_rules','groq_execution_jobs','offline_analysis_jobs','seo_jobs'],
         'SUPPORT_CASE'=>['support_tickets','support_ticket_messages'],
         'BALANCE_AND_PRICING'=>['wallet_accounts','demo_service_prices','platform_service_price_drafts','service_price_versions'],
