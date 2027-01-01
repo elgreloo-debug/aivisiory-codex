@@ -1218,3 +1218,8 @@ body main #service-intro .av-help-note p strong{display:block;margin-bottom:.2re
  #project-highlights .v-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start}
  #project-highlights .v-row b{grid-column:2;justify-self:start}
 }
+
+/* Keep all time ticks visible without horizontal scrolling on narrow screens. */
+.v-card>svg.av-history-plot{min-width:0;height:160px;cursor:pointer}
+.av-point-report{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.86rem}
+.av-point-report:focus-visible{white-space:normal;overflow-wrap:anywhere}

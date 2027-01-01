@@ -540,12 +540,20 @@ function distribution(title,labels,values,colors){
   const panel=node('section','v-card');
   const wrap=node('div','v-split');
   const total=values.reduce((a,b)=>a+b,0);
+  // Allocate whole tenths by largest remainder so the displayed shares total exactly 100%.
+  const shares=values.map(v=>total?Math.floor(v*1000/total):0);
+  if(total){
+    const order=values.map((v,i)=>({i,remainder:(v*1000)%total})).sort((a,b)=>b.remainder-a.remainder);
+    const missing=1000-shares.reduce((a,b)=>a+b,0);
+    order.slice(0,missing).forEach(({i})=>shares[i]++);
+  }
+  const number=new Intl.NumberFormat(lang,{maximumFractionDigits:1});
   const list=node('div','v-key');
   labels.forEach((l,i)=>{
     const row=node('div','v-row');
     const dot=svg('svg',{width:13,height:13,'aria-hidden':true});
     dot.append(svg('circle',{cx:6.5,cy:6.5,r:6,fill:colors[i]}));
-    row.append(dot,node('span','',l),node('b','',values[i]),node('small','',total?Math.round(values[i]*1000/total)/10+'%':'—'));
+    row.append(dot,node('span','',l),node('b','',values[i]),node('small','',total?number.format(shares[i]/10)+'%':'—'));
     list.append(row);
   });
   wrap.append(ring(values,colors,total),list);
@@ -558,7 +566,7 @@ function reportLabel(field,id){
   label.hidden=true;
   return label;
 }
-function trend(values,labels,dates,minimum=0,maximum=null){
+function trend(values,labels,dates,minimum=0,maximum=null,reports=[]){
   const panel=node('section','v-card');
   const head=node('div','v-head');
   head.append(node('h2','',t('Динамика проверок','Динаміка перевірок','Check trends')));
@@ -568,51 +576,93 @@ function trend(values,labels,dates,minimum=0,maximum=null){
     panel.append(node('p','v-empty',t('Для сравнения нужны хотя бы два анализа в текущей выборке.','Для порівняння потрібні два аналізи у вибірці.','Select at least two checks to see a trend.')));
     return panel;
   }
-  const description=dates.map((date,i)=>date+' — '+labels.map((label,k)=>label+' '+values[k][i]).join(', '));
+  const stamp=(date,i)=>reports.length?date+' UTC · #'+(i+1):date;
+  const description=dates.map((date,i)=>stamp(date,i)+' — '+labels.map((label,k)=>label+' '+values[k][i]).join(', '));
   const s=svg('svg',{viewBox:'0 0 620 160',role:'img','aria-label':description.join('. ')});
   const max=maximum??Math.ceil(Math.max(1,...values.flat())/4)*4;
-  const x=i=>34+i*560/(dates.length-1);
   const y=v=>132-120*(v-minimum)/(max-minimum);
   const text=(a,b,v)=>{
     const el=svg('text',{x:a,y:b,'text-anchor':'middle',fill:'#414365','font-size':12});
     el.textContent=v;s.append(el);
   };
-  for(let i=0;i<=4;i++){
-    s.append(svg('path',{d:'M32 '+(12+i*30)+'h564',stroke:'#e5e7f2'}));
-    text(15,16+i*30,minimum+(max-minimum)*(4-i)/4);
-  }
-  values.forEach((series,k)=>{
-    const pts=series.map((v,i)=>x(i)+','+y(v)).join(' ');
-    s.append(svg('polygon',{points:'34,132 '+pts+' 594,132',fill:palette[k],opacity:.11}),
-      svg('polyline',{points:pts,fill:'none',stroke:palette[k],'stroke-width':2.3}));
-    series.forEach((v,i)=>{
-      const dot=svg('circle',{cx:x(i),cy:y(v),r:3.4,fill:'white',stroke:palette[k],'stroke-width':2});
-      const title=svg('title',{});title.textContent=dates[i]+' · '+labels[k]+' '+v;
-      dot.append(title);s.append(dot);
-    });
+  const sameDay=dates.every(d=>d.slice(0,10)===dates[0].slice(0,10));
+  const sameYear=dates.every(d=>d.slice(0,4)===dates[0].slice(0,4));
+  const seconds=new Set(dates.map(d=>d.slice(0,16))).size<dates.length;
+  const ticks=dates.map((d,i)=>{
+    if(!reports.length)return d;
+    if(sameDay)return dates.indexOf(d)!==dates.lastIndexOf(d)?'#'+(i+1):d.slice(11,seconds?19:16);
+    const day=lang==='en'?d.slice(5,10):d.slice(8,10)+'.'+d.slice(5,7);
+    return sameYear?day:d.slice(0,10);
   });
-  dates.forEach((d,i)=>{if(maximum!==null)text(x(i),154,d);else if(i%Math.ceil(dates.length/8)===0||i===dates.length-1&&dates.length%2===0)text(x(i),154,d.slice(5,10));});
+  const padding=!sameYear&&reports.length?42:34;
+  let selected=dates.length-1;
+  const draw=width=>{
+    s.setAttribute('viewBox','0 0 '+width+' 160');
+    s.replaceChildren();
+    const x=i=>padding+i*(width-2*padding)/(dates.length-1);
+    for(let i=0;i<=4;i++){
+      s.append(svg('path',{d:'M32 '+(12+i*30)+'H'+(width-24),stroke:'#e5e7f2'}));
+      text(15,16+i*30,minimum+(max-minimum)*(4-i)/4);
+    }
+    values.forEach((series,k)=>{
+      const pts=series.map((v,i)=>x(i)+','+y(v)).join(' ');
+      s.append(svg('polygon',{points:x(0)+',132 '+pts+' '+x(series.length-1)+',132',fill:palette[k],opacity:.11}),
+        svg('polyline',{points:pts,fill:'none',stroke:palette[k],'stroke-width':2.3}));
+      series.forEach((v,i)=>{
+        const dot=svg('circle',{cx:x(i),cy:y(v),r:reports.length&&selected===i?5.5:3.4,fill:'white',stroke:palette[k],'stroke-width':2});
+        const title=svg('title',{});title.textContent=description[i];
+        dot.append(title);s.append(dot);
+      });
+    });
+    const gap=Math.max(...ticks.map(t=>t.length))*7+10;
+    const last=ticks.length-1;
+    let prev=-Infinity,previousTick;
+    ticks.forEach((tick,i)=>{
+      if(reports.length&&i!==last&&(tick===previousTick||tick===ticks[last]||x(i)-prev<gap||x(last)-x(i)<gap))return;
+      text(x(i),154,tick);
+      prev=x(i);
+      previousTick=tick;
+    });
+  };
+  draw(620);
+  if(reports.length){
+    s.classList.add('av-history-plot');
+    if(typeof ResizeObserver!=='undefined')new ResizeObserver(([entry])=>{
+      const width=Math.round(entry.contentRect.width);
+      if(width>100&&width!==s.viewBox.baseVal.width)draw(width);
+    }).observe(s);
+  }
   panel.tabIndex=0;
   panel.append(s);
   if(!document.body.classList.contains('design-demo')){
     const picker=node('select','av-query');
     picker.setAttribute('aria-label',t('Результат по дате','Результат за датою','Result by date'));
     const readout=node('output','av-output');
-    dates.forEach((date,i)=>picker.add(new Option(date+' · #'+(i+1),i)));
+    dates.forEach((date,i)=>picker.add(new Option(stamp(date,i),i)));
+    const report=node('a','av-point-report');
     const show=i=>{
+      selected=i;
       picker.selectedIndex=i;
+      report.hidden=!reports[i]?.href;
+      if(reports[i]?.href){
+        report.href=reports[i].href;
+        report.textContent=t('Открыть отчёт','Відкрити звіт','Open report')+' → '+reports[i].url;
+      }
       readout.textContent=labels.map((label,k)=>label+' '+values[k][i]).join(' · ');
       all('circle',s).forEach((el,n)=>el.setAttribute('r',n%dates.length===i?'5.5':'3.4'));
     };
     show(dates.length-1);
     picker.onchange=()=>show(picker.selectedIndex);
     s.onclick=e=>{
-      const rect=s.getBoundingClientRect();
-      const x=(e.clientX-rect.left)/rect.width*620;
-      show(Math.max(0,Math.min(dates.length-1,Math.round((x-34)*(dates.length-1)/560))));
+      const matrix=s.getScreenCTM();
+      if(!matrix)return;
+      const x=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse()).x;
+      const index=Math.round((x-padding)*(dates.length-1)/(s.viewBox.baseVal.width-2*padding));
+      show(Math.max(0,Math.min(dates.length-1,index)));
     };
     const line=node('div','av-inspect');
     line.append(reportLabel(picker,"av-report-date"),picker,readout);panel.append(line);
+    if(reports.length)panel.append(report);
   }
   return panel;
 }
@@ -1028,6 +1078,7 @@ if(wordmark&&!q('.v-logo',wordmark))wordmark.prepend(node('span','v-logo'));
 const summary=q('.client-dashboard .summary');
 if(summary){
   const rows=all('#recent-reports tbody tr').filter(r=>r.cells.length>=6).map(r=>({
+    href:q('a[href*="seo-preview?"]',r)?.href,
     id:(r.dataset.checkId||'').padStart(20,'0'),url:r.cells[0].textContent,date:r.cells[1].textContent,issues:Number(r.cells[2].textContent),passed:Number(r.cells[3].textContent)
   })).filter(r=>Number.isFinite(r.issues+r.passed));
   const ordered=rows.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
@@ -1057,7 +1108,7 @@ if(summary){
       }
     }
     const pair=node('div','v-pair');
-    pair.append(trend([ordered.map(r=>r.passed),ordered.map(r=>r.issues)],names,ordered.map(r=>r.date)),
+    pair.append(trend([ordered.map(r=>r.passed),ordered.map(r=>r.issues)],names,ordered.map(r=>r.date),0,null,ordered),
       distribution(t('Результаты проверок','Результати перевірок','Check results'),names,[passed,issues],[palette[0],palette[3]]));
     const scope=link(t('По текущей странице истории · Изменить фильтры →','За сторінкою історії · Змінити фільтри →','Current history page · Edit filters →'),'#recent-reports','v-scope');
     summary.after(scope,pair);

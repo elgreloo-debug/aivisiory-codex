@@ -53,6 +53,17 @@ with sync_playwright() as pw:
         verify(current_lists()==highlights,'highlights stable with empty history')
         visit(q)
         verify(p.locator('#recent-reports tbody tr').count()==20,'page size')
+        history=sorted(p.locator('#recent-reports tbody tr').evaluate_all(
+            'rows=>rows.map(r=>[r.cells[1].textContent,+r.dataset.checkId,r.querySelector("a").href])'))
+        plot=p.locator('.av-history-plot')
+        ticks=plot.locator('text[y="154"]').all_text_contents()
+        verify(len(set(ticks))==len(ticks)>=2,'distinct chart ticks')
+        verify(plot.evaluate('s=>s.parentElement.scrollWidth<=s.parentElement.clientWidth+1'),'chart width')
+        for index in (0,len(history)//2,len(history)-1):
+            p.select_option('#av-report-date',str(index))
+            verify(p.locator('.av-point-report').evaluate('a=>a.href')==history[index][2],'selected report URL')
+        shares=p.locator('.v-key small').all_text_contents()
+        verify(sum(round(float(v.replace(',','.').strip('%'))*10) for v in shares)==1000,'result percentages')
         verify(p.locator('.service-reports li').count()==1,'private results')
         verify(p.locator('.archive-project form').first.evaluate('f=>!f.checkValidity()'),'archive confirmation')
         verify(p.locator('[onsubmit]').count()==0,'no inline scripts')
