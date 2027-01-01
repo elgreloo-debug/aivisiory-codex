@@ -53,7 +53,16 @@ try {
         assertSearchHistory($record['source']==='USER_IMPORTED' && $record['url_id']===null
             && $record['result']['billing_status']==='NOT_BILLABLE');
     }
-    $save($input,bin2hex(random_bytes(16)));
+    $zero=$input;
+    $zero['days']['2026-12-08']=['clicks'=>0,'impressions'=>0,'position'=>null];
+    $zero['windows'][1]['clicks']=30;
+    $second=$save($zero,bin2hex(random_bytes(16)));
+    $dailyId=array_column($second,'id','service')['gsc'];
+    $saved=Store::get($db,$f->tenant,$f->user,$project,$dailyId)['result'];
+    $day=$saved['detail']['rows'][7];
+    assertSearchHistory($day['date']==='2026-12-08' && array_key_exists('position',$day) && $day['position']===null
+        && $saved['metrics']['impressions']===1300 && $saved['metrics']['clicks']===100
+        && abs($saved['metrics']['position']-6400/1300)<1e-10);
     assertSearchHistory($count()===12);
     $ga=['start'=>'2026-12-01','end'=>'2026-12-14','views'=>81,'events'=>104,'keys'=>2.5,
         'titles'=>['Private title'=>81]];

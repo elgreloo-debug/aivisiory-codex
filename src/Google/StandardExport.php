@@ -9,6 +9,8 @@ require_once __DIR__.'/../Services/LocalDataProcessors.php';
 /** Read independent Google report dimensions. Never infer a URL from a title or query. */
 final class StandardExport
 {
+    public const MISSING_DATES = 'MISSING_GSC_DATES';
+
     private static function check(bool $ok): void
     {
         if (!$ok) throw new \InvalidArgumentException('INVALID_GOOGLE_EXPORT');
@@ -40,10 +42,15 @@ final class StandardExport
         foreach (self::rows($text) as $row) {
             if (!$header) {
                 if (str_starts_with($row[0],'#')) {
-                    if (preg_match('/^# (?:Ресурс|Property|Ресурс GA4):\s*(\S+)/ui',$row[0],$m))
-                        $matched=strtolower($m[1])===strtolower($host);
-                    if (preg_match('/^# (Дата начала|Дата окончания|Дата початку|Дата завершення|Start date|End date): *(\d{4})(\d\d)(\d\d)$/iuD',$row[0],$m))
-                        $dates[preg_match('/начала|початку|Start/i',$m[1])?'start':'end']=Input::date("$m[2]-$m[3]-$m[4]");
+                    if (preg_match('/^# (?:Ресурс|Property|Ресурс GA4):\s*(\S*)/ui',$row[0],$m)) {
+                        self::check(!$matched && strtolower($m[1])===strtolower($host));
+                        $matched=true;
+                    }
+                    if (preg_match('/^# (Дата начала|Дата окончания|Дата початку|Дата завершення|Start date|End date):(.*)$/iuD',$row[0],$m)) {
+                        $boundary=preg_match('/начала|початку|Start/iu',$m[1])?'start':'end';
+                        self::check(!isset($dates[$boundary]) && preg_match('/^(\d{4})(\d\d)(\d\d)$/D',trim($m[2]),$date));
+                        $dates[$boundary]=Input::date("$date[1]-$date[2]-$date[3]");
+                    }
                     continue;
                 }
                 self::check($matched && isset($dates['start'],$dates['end']) && $dates['start']<=$dates['end']);
@@ -112,9 +119,17 @@ final class StandardExport
                     }
                     $clicks=self::countValue($c);
                     $impressions=self::countValue($n);
-                    $position=(float)$p;
-                    self::check($impressions>0 && $clicks<=$impressions && is_numeric($p) && $position>=1 && $position<=1000 &&
-                        str_ends_with($ctr,'%') && is_numeric(substr($ctr,0,-1)) && abs(100*$clicks/$impressions-(float)$ctr)<=0.00501);
+                    if ($impressions===0) {
+                        // A measured day without exposure has no CTR or average position.
+                        self::check($type==='days' && $clicks===0 &&
+                            preg_match('/^(?:0(?:\.0+)?%?|—|-)?$/D',$ctr) &&
+                            preg_match('/^(?:0(?:\.0+)?|—|-)?$/D',$p));
+                        $position=null;
+                    } else {
+                        $position=(float)$p;
+                        self::check($clicks<=$impressions && is_numeric($p) && $position>=1 && $position<=1000 &&
+                            str_ends_with($ctr,'%') && is_numeric(substr($ctr,0,-1)) && abs(100*$clicks/$impressions-(float)$ctr)<=0.00501);
+                    }
                     $table[$label]=compact('clicks','impressions','position');
                 }
                 self::check((bool)$table);
@@ -125,11 +140,14 @@ final class StandardExport
         ['days'=>$days,'pages'=>$pages,'queries'=>$queries]=$tables;
         ksort($days);
         $start=array_key_first($days);$end=array_key_last($days);
+        $length=(new \DateTimeImmutable($start))->diff(new \DateTimeImmutable($end))->days+1;
+        if ($length!==count($days)) throw new \InvalidArgumentException(self::MISSING_DATES);
         $clicks=array_sum(array_column($days,'clicks'));
         $impressions=array_sum(array_column($days,'impressions'));
+        self::check($impressions>0);
         $position=0;
         foreach ($days as $date=>$row) {
-            $position+=$row['position']*$row['impressions'];
+            $position+=($row['position']??0)*$row['impressions'];
             $history[]=['date'=>$date,'value'=>$row['clicks']];
         }
         $position/=$impressions;
@@ -147,8 +165,7 @@ final class StandardExport
             $alerts=Processor::run('decline_detection',['history'=>$batch])['result']['alerts'];
             array_push($result['alerts'],...$alerts);
         }
-        $length=(new \DateTimeImmutable($start))->diff(new \DateTimeImmutable($end))->days+1;
-        if ($length===count($days) && $length>=14) {
+        if ($length>=14) {
             $windows=[];
             foreach ([array_slice($days,0,7,true),array_slice($days,-7,null,true)] as $week) {
                 $windows[]=['start'=>array_key_first($week),'end'=>array_key_last($week),

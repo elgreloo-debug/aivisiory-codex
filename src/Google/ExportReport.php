@@ -8,6 +8,7 @@ final class ExportReport
     public static function upload(string $host,string $lang,\PDO $db,int $tenant,int $user,int $project): void
     {
         $reports=[];
+        $missingDates=false;
         foreach (['gsc','ga4'] as $source) {
             $file=$_FILES[$source]??null;
             if (!$file || $file['error']===UPLOAD_ERR_NO_FILE) continue;
@@ -18,6 +19,7 @@ final class ExportReport
                     StandardExport::ga4(file_get_contents($file['tmp_name']),$host);
             } catch (\InvalidArgumentException $error) {
                 $reports[$source]=false;
+                if ($source==='gsc' && $error->getMessage()===StandardExport::MISSING_DATES) $missingDates=true;
             }
         }
         $saved=[];
@@ -44,11 +46,11 @@ final class ExportReport
         }
         if ($status==='limited') http_response_code(429);
         elseif ($status || !array_filter($reports)) http_response_code(422);
-        self::render($reports,$host,$lang,false,$project,$saved,$status);
+        self::render($reports,$host,$lang,false,$project,$saved,$status,$missingDates);
     }
 
     public static function render(array $reports,string $host,string $lang,bool $offline=false,
-        int $project=0,array $saved=[],?string $status=null): void
+        int $project=0,array $saved=[],?string $status=null,bool $missingDates=false): void
     {
         $t=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk'=>$uk,default=>$en};
         $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
@@ -70,7 +72,8 @@ final class ExportReport
             echo '</tr></thead><tbody>';
             foreach ($rows as $key=>$r) {
                 echo '<tr><td>'.$e($r['query']??$key).'</td><td>'.$n($r['impressions']).'</td><td>'.$n($r['clicks']).'</td><td>'.
-                    $n(100*$r['clicks']/$r['impressions'],2).'%</td><td>'.$n($r['position'],2).'</td></tr>';
+                    ($r['impressions']?$n(100*$r['clicks']/$r['impressions'],2).'%':'—').'</td><td>'.
+                    ($r['position']===null?'—':$n($r['position'],2)).'</td></tr>';
             }
             echo '</tbody></table></div>';
         };
@@ -102,7 +105,11 @@ $href=\AIVisiory\ServiceWorkbench\Text::link($project,$lang,$item['id']).'#servi
 <?php endif; endif ?>
 <?php if (!$reports): ?><p role="alert"><?=$t('Выберите файл до 2 МБ.','Виберіть файл до 2 МБ.','Choose a file up to 2 MB.')?></p><?php endif ?>
 <?php foreach ($reports as $source=>$result) if (!$result): ?>
+<?php if ($source==='gsc' && $missingDates): ?>
+<p role="alert">Search Console · <?=$t('В таблице пропущены даты. Загрузите отчёт со всеми днями периода, включая дни без показов.','У таблиці пропущено дати. Завантажте звіт за всі дні періоду, включно з днями без показів.','Dates are missing. Upload a report covering every day in the period, including days without impressions.')?></p>
+<?php else: ?>
 <p role="alert"><?=$source==='gsc'?'Search Console':'GA4'?> · <?=$t('Проверьте домен, столбцы и размер файла до 2 МБ.','Перевірте домен, стовпці та розмір файлу до 2 МБ.','Check the domain, columns and 2 MB file limit.')?></p>
+<?php endif ?>
 <?php endif ?>
 <?php if ($search && $ga && $period($ga)!==$period($search)): ?>
 <p role="alert"><?=$t('У источников разные периоды.','Джерела мають різні періоди.','The sources cover different periods.')?></p>

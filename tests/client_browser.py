@@ -5,25 +5,39 @@ import re
 
 def standard_export(tab,ctx):
     import io,zipfile
-    csv=('# Ресурс: large.example – GA4\n# Дата начала: 20241201\n# Дата окончания: 20241202\n'
+    csv=('# Ресурс: large.example – GA4\n# Дата начала: 20241130\n# Дата окончания: 20241202\n'
          'Заголовок страницы и класс экрана,Просмотры,Количество событий,Ключевые события\n'
          '"<img src=x>, test",233,700,14\n').encode('utf-8-sig')
-    archive=io.BytesIO()
-    with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as files:
-        for column,rows in [('Дата','2024-12-01,40,100,40%,2\n2024-12-02,20,100,20%,4'),
-                            ('Популярные запросы','tea,2,200,1%,5'),
-                            ('Популярные страницы','https://large.example/page,60,200,30%,3')]:
-            files.writestr(column+'.csv',column+',Kлики,Показы,CTR,Позиция\n'+rows+'\n')
+    def search_zip(first):
+        archive=io.BytesIO()
+        with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as files:
+            for column,rows in [('Дата',first+'2024-12-01,40,100,40%,2\n2024-12-02,20,100,20%,4'),
+                                ('Популярные запросы','tea,2,200,1%,5'),
+                                ('Популярные страницы','https://large.example/page,60,200,30%,3')]:
+                files.writestr(column+'.csv',column+',Kлики,Показы,CTR,Позиция\n'+rows+'\n')
+        return dict(name='data.zip',mimeType='application/zip',buffer=archive.getvalue())
     panel=tab.locator('#standard-google-export')
     panel.locator('summary').click()
     panel.locator('[name=ga4]').set_input_files(dict(name='data.csv',mimeType='text/csv',buffer=csv))
-    panel.locator('[name=gsc]').set_input_files(dict(name='data.zip',mimeType='application/zip',buffer=archive.getvalue()))
+    search=panel.locator('[name=gsc]')
+    search.set_input_files(search_zip('2024-11-29,0,0,0%,0\n'))
+    with ctx.expect_page() as gap:
+        panel.locator('button').click()
+    warning=gap.value
+    warning.wait_for_load_state()
+    expect(warning.locator('[role=alert]')).to_contain_text(
+        {'ru':'пропущены даты','uk':'пропущено дати','en':'Dates are missing'}[locale])
+    assert not warning.locator('#decline_detection,#search-history').count()
+    assert warning.locator('.cards strong').all_text_contents()==['233','700','14','1']
+    warning.close()
+    search.set_input_files(search_zip('2024-11-30,0,0,0%,0\n'))
     with ctx.expect_page() as popup:
         panel.locator('button').click()
     report=popup.value
     report.wait_for_load_state()
     assert report.locator('.cards strong').all_text_contents()[:2]==['60','200']
     assert report.locator('.cards strong').all_text_contents()[4:]==['233','700','14','1']
+    assert report.locator('tr').filter(has_text='2024-11-30').locator('td').all_text_contents()==['2024-11-30','0','0','—','—']
     assert not report.locator('img,script').count()
     assert report.locator('#decline_detection .item').count()==1
     for service in ('ctr_opportunities','ranking_opportunities'):

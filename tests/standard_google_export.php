@@ -17,6 +17,8 @@ verifyExport($data['views']===15 && $data['events']===42 && $data['keys']===1.5)
 rejectedExport(fn()=>Export::ga4($ga,'other.example'));
 rejectedExport(fn()=>Export::ga4(str_replace('20261201','20261301',$ga),'large.example'));
 rejectedExport(fn()=>Export::ga4($ga."Coffee,5,30,0\n",'large.example'));
+foreach (['# Property: other.example','# Ресурс: large.example','# Дата початку: 20260101','# End date: broken'] as $conflict)
+    rejectedExport(fn()=>Export::ga4($conflict."\n".$ga,'large.example'));
 $days="Date,Clicks,Impressions,CTR,Position\n";
 for ($i=1;$i<=14;$i++) {
     $days.=sprintf('2026-12-%02d,',$i).($i<=7?"10,100,10%,5\n":"5,100,5%,10\n");
@@ -34,6 +36,28 @@ function parseExport(array $tables): array {
     } finally { unlink($path); }
 }
 $s=parseExport($tables);
+$zeroDay=str_replace('2026-12-08,5,100,5%,10','2026-12-08,0,0,0%,0',$days);
+$zero=parseExport(['chart'=>$zeroDay]+$tables);
+verifyExport($zero['days']['2026-12-08']['position']===null && $zero['impressions']===1300
+    && $zero['clicks']===100 && $zero['position']===9500/1300 && $zero['windows'][1]['clicks']===30);
+foreach (['1,0,0%,0','0,0,0%,2','0,0,3%,0'] as $invalid)
+    rejectedExport(fn()=>parseExport(['chart'=>str_replace('0,0,0%,0',$invalid,$zeroDay)]+$tables));
+try {
+    parseExport(['chart'=>str_replace("2026-12-08,0,0,0%,0\n",'',$zeroDay)]+$tables);
+    throw new RuntimeException('Missing observation included in daily changes');
+} catch (InvalidArgumentException $e) {
+    verifyExport($e->getMessage()===Export::MISSING_DATES);
+}
+foreach (['ru'=>'пропущены даты','uk'=>'пропущено дати','en'=>'Dates are missing'] as $lang=>$notice) {
+    ob_start();
+    ExportReport::render(['gsc'=>$zero],'large.example',$lang);
+    verifyExport(str_contains(ob_get_clean(),'2026-12-08</td><td>0</td><td>0</td><td>—</td><td>—</td>'));
+    ob_start();
+    ExportReport::render(['gsc'=>false,'ga4'=>$data],'large.example',$lang,missingDates:true);
+    $warning=ob_get_clean();
+    verifyExport(str_contains($warning,$notice) && str_contains($warning,'Coffee'));
+}
+echo "PASS missing days distinguished from zero impressions in RU/UK/EN\n";
 verifyExport($s['clicks']===105 && $s['impressions']===1400 && $s['position']===7.5);
 verifyExport($s['growth']['clicks']['percent_change']===-50.0 && count($s['alerts'])===1);
 verifyExport(count($s['ctr_opportunities'])===1 && count($s['ranking_opportunities'])===1);
