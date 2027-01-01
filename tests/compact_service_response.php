@@ -107,4 +107,28 @@ foreach(['ctr_opportunities'=>'P01','ranking_opportunities'=>'P02'] as $service=
        $unmatched['result']['checks']!==$saved['result']['checks'])
         throw new RuntimeException($code.' unmatched observations must keep evidence and advice');
 }
-echo "PASS 8 report tables, opt-in only, empty/1/20/21/365 rows, P01/P02 originals, counts and mismatched evidence\n";
+$responses=[];
+for($i=1;$i<=100;$i++){
+    $responses[]=['provider'=>'test data','model'=>'sample '.$i, 'observed_at'=>'2026-12-22T08:15:00Z',
+        'answer'=>'Private response '.($i%2?'ACME':'Example'),'prompt'=>'Private prompt '.$i,
+        'citations'=>['https://example.test/citation-'.$i]];
+}
+foreach([1,20,21,100] as $count){
+    $r=Executor::run('ai_mentions',['entity'=>'ACME','responses'=>array_slice($responses,0,$count)],1,'ru');
+    $saved=['service_id'=>'ai_mentions','result'=>$r,'id'=>27];
+    $small=CompactServiceResponse::prepare($saved,'compact');
+    if(($count<=20)!==($small===$saved)||CompactServiceResponse::prepare($saved,null)!==$saved)
+        throw new RuntimeException('AI full or compact threshold');
+    if($count>20&&(($small['detail_grid']??null)!==['key'=>'observations','count'=>$count]||
+        str_contains(json_encode($small),'/citation-')||count($r['detail']['observations'])!==$count))
+        throw new RuntimeException('AI citations on wrong page or missing totals');
+    $raw=json_encode($saved);
+    if(str_contains($raw,'Private response')||str_contains($raw,'Private prompt'))
+        throw new RuntimeException('AI source text leaked');
+    $html=View::render($saved,'ru','<div data-test-table></div>');
+    if(!str_contains($html,'data-test-table')||!str_contains($html,'data-full-report')||str_contains($html,'/citation-'))
+        throw new RuntimeException('AI saved detail with grid');
+    $legacy=View::render($saved,'ru');
+    if(!str_contains($legacy,'/citation-1')||str_contains($legacy,'data-full-report'))throw new RuntimeException('AI preview');
+}
+echo "PASS 9 report tables, opt-in only, empty/1/20/21/365 rows, P01/P02 originals, counts and mismatched evidence\n";

@@ -1,10 +1,12 @@
 <?php
 declare(strict_types=1);
+use AIVisiory\ServiceWorkbench\Analyses;
 use AIVisiory\ServiceWorkbench\ReportDetailGrid;
 use AIVisiory\Services\LocalDataProcessors;
 if(PHP_SAPI!=='cli'||getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES')exit(77);
 require_once __DIR__.'/../support/LargeDatasetFixture.php';
 require_once __DIR__.'/../../src/ServiceWorkbench/ReportDetailGrid.php';
+require_once __DIR__.'/../../src/ServiceWorkbench/Analyses.php';
 require_once __DIR__.'/../../src/Services/LocalDataProcessors.php';
 $check=static function(bool $pass,string $name):void{if(!$pass)throw new RuntimeException($name);};
 $f=new LargeDatasetFixture();
@@ -12,7 +14,7 @@ $db=$f->db;
 [$project,$other]=$f->projects;
 try{
     $insert=$db->prepare("INSERT INTO service_runs(tenant_id,project_id,user_id,service_id,request_key,input_sha256,analyzer_version,source,state,issues,report_json)
-        VALUES(?,?,?,?,?,?,'fixture','USER_SUPPLIED_DATA','PARTIAL',0,?)");
+        VALUES(?,?,?,?,?,?,'fixture',?,'PARTIAL',0,?)");
     foreach(['decline_detection'=>['alerts','previous',6],'revenue_attribution'=>['allocations','revenue_cents',3],
              'rank_tracking'=>['observations','position',5]] as $service=>[$key,$numeric,$columns]){
         $rows=[];
@@ -27,7 +29,7 @@ try{
             };
         }
         $report=['service'=>$service,'source'=>'USER_SUPPLIED_DATA','detail'=>[$key=>$rows,'model'=>'linear','currency'=>'UAH']];
-        $insert->execute([$f->tenant,$project,$f->user,$service,bin2hex(random_bytes(16)),random_bytes(32),
+        $insert->execute([$f->tenant,$project,$f->user,$service,bin2hex(random_bytes(16)),random_bytes(32),$report['source'],
             json_encode($report,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE)]);
         $id=(int)$db->lastInsertId();
         $render=static fn($params,$lang='en')=>ReportDetailGrid::render($db,$f->tenant,$f->user,$project,$id,$lang,$params);
@@ -58,8 +60,9 @@ try{
         }
     }
     $put=static function(string $service,array $detail,array $extra=[])use($insert,$f,$project,$db):int{
-        $report=['service'=>$service,'source'=>'USER_SUPPLIED_DATA','status'=>'PARTIAL','detail'=>$detail]+$extra;
-        $insert->execute([$f->tenant,$project,$f->user,$service,bin2hex(random_bytes(16)),random_bytes(32),
+        $source=$service==='ai_mentions'?'USER_IMPORTED_AI_OBSERVATIONS':'USER_SUPPLIED_DATA';
+        $report=['service'=>$service,'source'=>$source,'status'=>'PARTIAL','detail'=>$detail]+$extra;
+        $insert->execute([$f->tenant,$project,$f->user,$service,bin2hex(random_bytes(16)),random_bytes(32),$report['source'],
             json_encode($report,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)]);
         return (int)$db->lastInsertId();
     };
@@ -69,7 +72,7 @@ try{
     };
     $deny=static function(int $t,int $u,int $p,int $id)use($db,$check):void{
         try{ReportDetailGrid::render($db,$t,$u,$p,$id,'en',['detail_fragment'=>'1']);throw new LogicException('scope leak');}
-        catch(RuntimeException $e){$check($e->getMessage()==='LOCAL_REPORT_NOT_FOUND','opportunity access');}
+        catch(RuntimeException $e){$check($e->getMessage()==='LOCAL_REPORT_NOT_FOUND','report access');}
     };
     $input=[];
     for($i=1;$i<=43;$i++){
@@ -139,6 +142,80 @@ try{
         $check(!ReportDetailGrid::eligible(['service_id'=>$service,'result'=>['detail'=>$suppressed]]),'suppression wins');
         $deny($f->tenant,$f->user,$project,$put($service,$suppressed));
     }
+    $responses=[];
+    for($i=1;$i<=43;$i++){
+        $citations=match($i){
+            2=>['https://ref.example/needle?term=_%25&lang=uk','http://ref.example/b','http://ref.example/b'],
+            3=>array_map(static fn($j)=>'https://many.example/citation-'.$j,range(0,49)),
+            default=>[]
+        };
+        $responses[]=['provider'=>sprintf('Vendor %02d',$i).($i===2?'<img>':''),'model'=>sprintf('Test %02d',44-$i),
+            'observed_at'=>sprintf('2026-04-05T12:%02d:00Z',$i),'prompt'=>'hidden-prompt-'.$i,
+            'answer'=>$i%2?'Acme & Co <b>.':'A different name.','citations'=>$citations];
+    }
+    $mentions=Analyses::run('ai_mentions',['entity'=>'Acme & Co <b>','responses'=>$responses]);
+    $aiId=$put('ai_mentions',$mentions);
+    $render=static fn($params,$lang='en')=>ReportDetailGrid::render($db,$f->tenant,$f->user,$project,$aiId,$lang,$params);
+    $eligible=static fn($detail,$source='USER_IMPORTED_AI_OBSERVATIONS')=>ReportDetailGrid::eligible([
+        'service_id'=>'ai_mentions','result'=>['source'=>$source,'detail'=>$detail]]);
+    $check(ReportDetailGrid::rowKey('ai_mentions')==='observations'&&$eligible($mentions)
+        &&!$eligible(['observations'=>[]])&&!$eligible($mentions,'USER_SUPPLIED_DATA')
+        &&!$eligible($mentions+['groq_import_receipt'=>[]]),'AI observations listing');
+    $deny($f->tenant,$f->user,$project,$put('ai_mentions',$mentions+['groq_import_receipt'=>[]]));
+    $headers=['provider','model','observed_at','entity_text_match','citations'];
+    $search=static fn($term,$lang='en')=>$render(['detail_fragment'=>'1','detail_q'=>$term],$lang);
+    foreach(['ru'=>['Упоминания в ответах ИИ','Да','Нет'],'uk'=>['Згадки у відповідях ШІ','Так','Ні'],
+        'en'=>['Mentions in AI responses','Yes','No']] as $lang=>[$caption,$yes,$no]){
+        $html=$render([],$lang);
+        preg_match_all('/data-grid-sort="([^"]+)"/',explode('</thead>',$html)[0],$m);
+        $check($m[1]===$headers&&str_contains($html,'<h4>'.$caption.'</h4>')&&str_contains($html,'Acme &amp; Co &lt;b&gt;')
+            &&str_contains($html,'data-sort="observed_at" data-dir="desc"')
+            &&str_contains($html,'<time datetime="2026-04-05T12:43:00Z">2026-04-05 12:43:00 UTC</time>')
+            &&str_contains($html,'<td class="ai-citation-count">0</td>')&&!str_contains($html,'ref.example')
+            &&str_contains($html,'<td>'.$yes.'</td>')&&str_contains($html,'<td>'.$no.'</td>')
+            &&$ids($html)===range(43,24),'localized AI observations '.$lang);
+        $check($ids($search($yes,$lang))===range(43,5,2)&&$ids($search($no,$lang))===range(42,4,2),
+            'localized mention search '.$lang);
+    }
+    $pages=[];
+    foreach([1,2,3] as $page){
+        $html=$render(['detail_fragment'=>'1','detail_page'=>$page]);
+        $check(str_starts_with($html,'<div data-grid-result="detail_"')&&str_contains($html,'data-total="43"')
+            &&!str_contains($html,'hidden-prompt')&&!str_contains($html,'<img>'),'scoped AI fragment');
+        array_push($pages,...$ids($html));
+    }
+    $check($pages===range(43,1)&&!str_contains($html,'data-grid-more'),'all AI observations exactly once');
+    foreach(['provider'=>[1,43],'model'=>[43,1],'observed_at'=>[1,43],'entity_text_match'=>[2,1],
+        'citations'=>[1,3]] as $key=>[$asc,$desc]){
+        foreach(['asc'=>$asc,'desc'=>$desc] as $dir=>$edge){
+            $result=$ids($render(['detail_fragment'=>'1','detail_sort'=>$key,'detail_dir'=>$dir]));
+            $check(count($result)===20&&$result[0]===$edge,'AI sort '.$key.' '.$dir);
+        }
+    }
+    $links=$search('NEEDLE?term=_%25&lang=uk');
+    $check($ids($links)===[2]&&str_contains($links,'&lt;img&gt;')&&str_contains($links,'<summary>2 URL</summary>')
+        &&substr_count($links,'<li><a ')===2&&str_contains($links,'href="http://ref.example/b"')
+        &&str_contains($links,'href="https://ref.example/needle?term=_%25&amp;lang=uk"'),'escaped unique AI citations');
+    $check($ids($search('50'))===[3]&&$ids($search('50 URL'))===[3]&&$ids($search('many.example'))===[3]
+        &&str_contains($search('citation-49'),'href="https://many.example/citation-49"')
+        &&$ids($search('2026-04-05 12:03:00 UTC'))===[3]&&$ids($search('Vendor 02'))===[2]
+        &&$ids($search('Test 42'))===[2],'AI count and one row per response even with many matching links');
+    foreach(['prompt_sha256','answer_sha256'] as $field){
+        $hash=$mentions['observations'][42][$field];
+        $check(!$ids($search($hash))&&!str_contains($render([]),$hash),'AI excludes '.$field);
+    }
+    foreach([[$f->tenant,$f->other,$project],[$f->tenant,$f->user,$other],[$f->tenant+1,$f->user,$project]] as [$t,$u,$p])
+        $deny($t,$u,$p,$aiId);
+    $legacy=$mentions['observations'][0];
+    $legacy['citations']=['javascript:alert(1)','data:text/html,x','https://user:pw@ref.example/','https://safe.example/'];
+    $legacy['observed_at']='2026-02-30T12:00:00Z';
+    unset($legacy['entity_text_match']);
+    $bad=$put('ai_mentions',['observations'=>[$legacy]]);
+    $html=ReportDetailGrid::render($db,$f->tenant,$f->user,$project,$bad,'en',[]);
+    $check(!str_contains($html,'javascript:')&&!str_contains($html,'data:text')&&!str_contains($html,'user:pw')
+        &&!str_contains($html,'2026-02-30')&&!str_contains($html,'<td>No</td>')&&str_contains($html,'href="https://safe.example/"'),
+        'reject unsafe legacy links, invalid dates and unknown mention status');
+    $deny($f->tenant,$f->user,$project,$put('ai_mentions',['observations'=>['provider'=>'bogus']]));
     // A large report can repeat each query in several evidence sections. Keep sorting independent of that payload.
     $many=[];
     for($i=1;$i<=1000;$i++)$many[]=['query'=>str_repeat('a',480).sprintf(' row-%04d',$i),
@@ -151,8 +228,9 @@ try{
         'large tied scores, tiny nonzero CTR and bounded final fragment');
     $db->prepare('UPDATE projects SET archived_at=UTC_TIMESTAMP() WHERE tenant_id=? AND id=?')->execute([$f->tenant,$project]);
     $deny($f->tenant,$f->user,$project,$id);
+    $deny($f->tenant,$f->user,$project,$aiId);
 }finally{
     $db->prepare('DELETE FROM service_runs WHERE tenant_id=?')->execute([$f->tenant]);
     $f->cleanup();
 }
-echo "PASS scoped saved report grids, 3 locales, 14 existing columns plus both opportunity grids, scope, 1000 rows, suppression, localized search and sort\n";
+echo "PASS scoped saved report grids, 3 locales, 14 existing columns plus both opportunity grids and AI observations, scope, 1000 rows, suppression, localized search and sort\n";

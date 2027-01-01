@@ -87,3 +87,22 @@
  .analysis-client #service-content details.query-advice>div{min-width:0}
  .analysis-client #service-content details.query-advice>summary{min-height:40px;line-height:40px}
 }
+.analysis-client #service-content details.ai-citations{
+ margin:0;padding:0;border:0;background:none;box-shadow:none;min-width:0
+}
+.analysis-client #service-content details.ai-citations>summary{
+ cursor:pointer;color:#5139b9;font-weight:600;background:transparent;
+ border:0;padding:.4rem 0;min-height:2.5rem;white-space:nowrap
+}
+.analysis-client #service-content details.ai-citations>ul{
+ margin:.4rem 0;padding:.55rem .8rem;max-height:18rem;overflow:auto;
+ border:1px solid #e1e2f7;border-radius:.7rem;background:#f7f8ff;list-style:none;
+ min-width:min(16rem,24vw);max-width:26rem
+}
+.analysis-client #service-content details.ai-citations li{overflow-wrap:anywhere;white-space:normal;padding:.4rem 0}
+.analysis-client #service-content details.ai-citations li+li{border-top:1px solid #e2e6f5}
+.analysis-client #service-content details.ai-citations a{font-size:.9rem;white-space:normal}
+@media(max-width:720px){
+ .analysis-client #service-content [data-grid=detail_] .ai-citation-count{grid-column:1/-1;min-width:0}
+ .analysis-client #service-content details.ai-citations>ul{min-width:0}
+}

@@ -14,6 +14,7 @@ final class ReportDetailGrid
         'decline_detection'=>'alerts',
         'revenue_attribution'=>'allocations',
         'rank_tracking'=>'observations',
+        'ai_mentions'=>'observations',
         'gsc'=>'rows',
         'gsc_queries'=>'rows',
         'ga4'=>'rows',
@@ -27,6 +28,9 @@ final class ReportDetailGrid
     public const WHERE=" WHERE r.tenant_id=? AND r.user_id=? AND r.project_id=? AND r.id=?
         AND BINARY (r.report_json->>'$.service')=BINARY r.service_id
         AND BINARY (r.report_json->>'$.source')=BINARY r.source
+        AND (r.service_id<>'ai_mentions' OR (BINARY r.source='USER_IMPORTED_AI_OBSERVATIONS'
+            AND COALESCE(JSON_TYPE(r.report_json->'$.detail.groq_import_receipt'),'NULL')='NULL'
+            AND JSON_TYPE(r.report_json->'$.detail.observations')='ARRAY'))
         AND (r.service_id NOT IN ('ctr_opportunities','ranking_opportunities')
             OR (JSON_TYPE(r.report_json->'$.detail.opportunities')='ARRAY'
                 AND COALESCE(CAST(r.report_json->'$.detail.data_quality.recommendations_suppressed' AS CHAR),'false')='false'))";
@@ -40,6 +44,8 @@ final class ReportDetailGrid
     {
         $key=self::rowKey($saved['service_id']??'');
         $detail=$saved['result']['detail']??[];
+        if(($saved['service_id']??null)==='ai_mentions'&&(($saved['result']['source']??null)!=='USER_IMPORTED_AI_OBSERVATIONS'
+            ||isset($detail['groq_import_receipt'])||!is_array($detail[$key]??null)||!array_is_list($detail[$key])))return false;
         if($key==='opportunities'&&(($detail['data_quality']['recommendations_suppressed']??false)!==false
             ||!is_array($detail[$key]??null)||!array_is_list($detail[$key])))return false;
         return $key!==null&&!empty($detail[$key]);
@@ -50,6 +56,25 @@ final class ReportDetailGrid
         return htmlspecialchars((string)$value,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
     }
 
+    private static function citationList(mixed $urls):string
+    {
+        if(!is_array($urls)||!array_is_list($urls))return '—';
+        if(!$urls)return '0';
+        $items='';
+        foreach($urls as $value){
+            // Imported URLs are normalized before saving. Recheck older records before linking.
+            try{
+                // Normalization can introduce a slash before the query of a 2048-byte URL.
+                if(is_string($value)&&strlen($value)===2049)$value=preg_replace('~^(https?://[^/?]+)/(?=\?|$)~','$1',$value);
+                $url=self::escape(Input::url($value));
+                $items.='<li><a rel="nofollow noopener noreferrer" href="'.$url.'">'.$url.'</a></li>';
+            }catch(\InvalidArgumentException){
+                $items.='<li>—</li>';
+            }
+        }
+        return '<details class="ai-citations"><summary>'.count($urls).' URL</summary><ul>'.$items.'</ul></details>';
+    }
+
     public static function render(\PDO $db,int $tenant,int $user,int $project,int $id,string $lang,array $input):string
     {
         if(min($tenant,$user,$project,$id)<1)throw new \InvalidArgumentException('INVALID_REPORT');
@@ -57,6 +82,7 @@ final class ReportDetailGrid
         $meta=$db->prepare("SELECT r.service_id,r.report_json->>'$.detail.currency' AS currency,
             r.report_json->>'$.detail.model' AS model,r.report_json->>'$.detail.source_label' AS source_label,
             r.report_json->>'$.detail.dimension' AS dimension_name,
+            r.report_json->>'$.detail.entity' AS entity_name,
             JSON_CONTAINS_PATH(r.report_json,'one','$.detail.rows[0].url') AS has_url,
             JSON_CONTAINS_PATH(r.report_json,'one','$.detail.opportunities[*].date') AS segment_date,
             JSON_CONTAINS_PATH(r.report_json,'one','$.detail.opportunities[*].url') AS segment_url,
@@ -75,7 +101,23 @@ final class ReportDetailGrid
         $decimal=$tr(',',',','.');
         $money=$service==='ga4'&&MetricText::displayCents($record['currency']??null);
         $opportunities=self::SETS[$service]==='opportunities';
-        if($opportunities){
+        $mentions=$service==='ai_mentions';
+        if($mentions){
+            require_once __DIR__.'/Input.php';
+            $labels=MetricText::labels($lang);
+            $caption=$tr('Упоминания в ответах ИИ','Згадки у відповідях ШІ','Mentions in AI responses');
+            $guide=$tr(
+                'Название ищем в тексте каждого ответа. Нажмите на число ссылок, чтобы увидеть адреса. Содержимое сайтов не проверялось.',
+                'Шукаємо назву в тексті кожної відповіді. Натисніть на кількість посилань, щоб побачити адреси. Вміст сайтів не перевірено.',
+                'Each imported response is checked for the exact name. Expand the link count to see the supplied URLs. Their content has not been verified.'
+            );
+            $class='service-evidence';
+            $before='<h4>'.$e($caption).'</h4><p class="muted"><strong>'.$e($record['entity_name']??'—').'</strong> · '.$e($guide).'</p>';
+            $columns=['provider'=>$tr('Провайдер','Провайдер','Provider'),'model'=>$tr('Модель','Модель','Model'),
+                'observed_at'=>$labels['observed_at'],'entity_text_match'=>$tr('Название найдено','Назву знайдено','Name found'),
+                'citations'=>$tr('Ссылки','Посилання','Links')];
+            $numeric=[];
+        }elseif($opportunities){
             // Never fall back to suppressed_candidates, checks or unfiltered source metrics.
             $ctr=$service==='ctr_opportunities';
             $caption=$ctr?$tr('Запросы с низким CTR','Запити з низьким CTR','Queries with low CTR')
@@ -163,7 +205,10 @@ final class ReportDetailGrid
             )).'</small>';
         }
         $sorts=['original'=>$tr('Исходный порядок','Початковий порядок','Original order')]+$columns;
-        if($opportunities){
+        if($mentions){
+            $input['detail_sort']??='observed_at';
+            if($input['detail_sort']==='observed_at')$input['detail_dir']??='desc';
+        }elseif($opportunities){
             $input['detail_sort']??='priority_score';
             if($input['detail_sort']==='priority_score')$input['detail_dir']??='desc';
         }elseif(!isset($input['detail_sort'])&&self::SETS[$service]==='rows'){
@@ -191,12 +236,26 @@ final class ReportDetailGrid
                 if($decimal===',')$search[]="REPLACE($display,'.',',')";
                 continue;
             }
+            if($key==='citations'){
+                $citationPath="CONCAT($rowPath,'.citations')";
+                $count="JSON_LENGTH(r.report_json,$citationPath)";
+                $order[$key]=$count;
+                $search[]="COALESCE(IF($count>0,CONCAT($count,' URL'),CAST($count AS CHAR)),'—')";
+                continue;
+            }
             if($key==='features'){
                 $expr="JSON_UNQUOTE(JSON_EXTRACT(r.report_json,CONCAT($rowPath,'.features')))";
             }else{
                 $fields[]="f$index LONGTEXT PATH '$.$key'";
                 $expr='d.f'.$index;
             }
+            if($key==='entity_text_match'){
+                $order[$key]="CASE WHEN $expr IN ('true','1') THEN 1 WHEN $expr IN ('false','0') THEN 0 END";
+                $search[]='CASE '.$order[$key].' WHEN 1 THEN '.$db->quote($labels['true']).
+                    ' WHEN 0 THEN '.$db->quote($labels['false'])." ELSE '—' END";
+                continue;
+            }
+            if($key==='observed_at')$search[]="REPLACE(REPLACE($expr,'T',' '),'Z',' UTC')";
             if($key==='device'||$key==='country'){
                 if(!$opportunities)$search[]=$expr;
                 $expr=Grid::eventLabels($db,$opportunities?"LOWER($expr)":$expr,$key==='device'?$devices:['all'=>$devices['all']]);
@@ -221,11 +280,20 @@ final class ReportDetailGrid
         $from=' FROM service_runs r'.self::SCOPE." CROSS JOIN JSON_TABLE(r.report_json,'{$path}[*]' COLUMNS(".
             implode(',',$fields).')) d'.self::WHERE.' AND r.service_id=?';
         $params=[...$scope,$service];
-        $from.=$grid->filter($search,$params);
-        $orderBy=(($opportunities||in_array($grid->sort,['ctr','position','converted_sessions'],true))
+        $filter=$grid->filter($search,$params);
+        if($mentions&&$grid->search!==''){
+            // Match each URL separately. Expanding citations in the outer join would multiply observations.
+            $links=$grid->filter(['c.link_url'],$params);
+            $filter=" AND ((1=1$filter) OR EXISTS (
+                SELECT 1 FROM JSON_TABLE(JSON_EXTRACT(r.report_json,$citationPath),'$[*]'
+                    COLUMNS(link_url LONGTEXT PATH '$')) c
+                WHERE (c.link_url LIKE 'https://%' OR c.link_url LIKE 'http://%')$links))";
+        }
+        $from.=$filter;
+        $orderBy=(($mentions||$opportunities||in_array($grid->sort,['ctr','position','converted_sessions'],true))
             ?$order[$grid->sort].' IS NULL, ':'').$grid->order($order,'d.seq ASC');
         $limit=' LIMIT '.$grid->limit.' OFFSET '.$grid->offset;
-        if($opportunities){
+        if($opportunities||$mentions){
             // Rank only the scoped ordinals. A full report can be 6 MiB. Extract original
             // observations (including the CTR interval) only for this page, by scoped PK.
             $sql="WITH visible_rows AS (
@@ -254,6 +322,21 @@ final class ReportDetailGrid
             $rows.='<tr data-row-id="'.$seq.'">';
             foreach($columns as $key=>$label){
                 $value=$row[$key]??'—';
+                if($key==='citations'){
+                    $rows.='<td class="ai-citation-count">'.self::citationList($value).'</td>';
+                    continue;
+                }
+                if($key==='observed_at'){
+                    try{
+                        $time=Input::stamp($value);
+                        $rows.='<td><time datetime="'.$e($time).'">'.$e(str_replace(['T','Z'],[' ',' UTC'],$time)).'</time></td>';
+                    }catch(\InvalidArgumentException){
+                        $rows.='<td>—</td>';
+                    }
+                    continue;
+                }
+                if($key==='entity_text_match')$value=is_bool($value)?$labels[$value?'true':'false']:'—';
+                if($mentions&&!is_string($value))$value='—';
                 if($key==='ctr')$value=empty($row['impressions'])?'—':MetricText::percentage(100*$row['clicks']/$row['impressions'],$decimal);
                 if($money&&$key==='revenue_cents'&&is_int($value))$value=number_format($value/100,2,$decimal,'');
                 if($key==='ctr_percent'&&is_numeric($value)){

@@ -9,8 +9,11 @@ final class Csv {
   $json=\AIVisiory\Serialization\Json::encode($record,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);
   $report=$record['result']??[];
   $search=is_array($report)&&ReportBudget::isLocalSearch((string)($report['service']??''),$report);
-  $maxFields=$search?120000:10000;
-  if(strlen($json)>($search?ReportBudget::SEARCH_BYTES+65536:1048576))throw new \InvalidArgumentException('REPORT_TOO_LARGE');
+  $mentions=is_array($report)&&($record['source']??'USER_IMPORTED_AI_OBSERVATIONS')==='USER_IMPORTED_AI_OBSERVATIONS'
+   ?ReportBudget::mentionBytes((string)($record['service_id']??$report['service']??''),$report):0;
+  // Up to 100 × (50 citation URLs + 50 distinct hosts + 6 scalar fields), plus metadata.
+  $maxFields=$search?120000:($mentions?max(10000,2000+2*$report['metrics']['listed_citations']):10000);
+  if(strlen($json)>($search?ReportBudget::SEARCH_BYTES+65536:max(1048576,$mentions+65536)))throw new \InvalidArgumentException('REPORT_TOO_LARGE');
   $stream=fopen('php://temp/maxmemory:1048576','w+');
   if($stream===false)throw new \RuntimeException('CSV_STREAM_UNAVAILABLE');
   try {

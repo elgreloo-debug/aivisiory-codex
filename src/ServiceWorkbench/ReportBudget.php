@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/BacklinkScope.php';
+require_once __DIR__.'/Input.php';
 require_once __DIR__.'/../Services/LocalDataProcessors.php';
 /** Storage bytes, distinct from input/file limits. No truncation of accepted reports. */
 final class ReportBudget {
@@ -27,8 +28,55 @@ final class ReportBudget {
    &&is_int($rows)&&$rows>=1&&$rows<=1000
    &&is_array($detail['opportunities']??null)&&count($detail['opportunities'])<=$rows;
  }
+ /** Only native answer samples repeat each supplied URL as a citation and a host.
+  * Budget the actual rows plus bounded metadata. The input gate remains 1 MiB. */
+ public static function mentionBytes(string $service,array $report):int{
+  if($service!=='ai_mentions'||($report['service']??null)!==$service||
+    ($report['version']??null)!=='service-workbench-20261105-html'||
+    ($report['source']??null)!=='USER_IMPORTED_AI_OBSERVATIONS'||($report['status']??null)!=='PARTIAL'||
+    ($report['scope']??null)!=='SUPPLIED_DATASET'||($report['billing_status']??null)!=='NOT_BILLABLE'||
+    ($report['recommendations']??null)!==[]||($report['input_provenance']['fixture_is_demo']??null)!==false)return 0;
+  $d=$report['detail']??null;
+  if(!is_array($d)||array_diff(array_keys($d),['entity','observations','metrics','method','dataset_factor_observations','dataset_factor_counts'])||
+    ($d['method']??null)!=='Literal Unicode-boundary entity matching in supplied answers; rate describes only supplied response sample; citation list is supplied, not independently fetched or semantic endorsement')return 0;
+  $rows=$d['observations']??null;
+  if(!is_array($rows)||!array_is_list($rows)||!$rows||count($rows)>100||($report['metrics']['observations']??null)!==count($rows))return 0;
+  $count=0;
+  try{
+   // Minimum serialized input after replacing discarded prompt/answer text with one byte.
+   $bytes=strlen(json_encode(['entity'=>Input::text($d['entity']??null,200),'responses'=>[]],JSON_THROW_ON_ERROR))-1;
+   foreach($rows as $r){
+    if(!is_array($r)||count($r)!==8||!is_bool($r['entity_text_match']??null)||
+      !is_string($r['prompt_sha256']??null)||!preg_match('/^[a-f0-9]{64}$/D',$r['prompt_sha256'])||
+      !is_string($r['answer_sha256']??null)||!preg_match('/^[a-f0-9]{64}$/D',$r['answer_sha256']))return 0;
+    Input::text($r['provider']??null,80);
+    Input::text($r['model']??null,100);
+    Input::stamp($r['observed_at']??null);
+    $urls=$r['citations']??null;
+    if(!is_array($urls)||!array_is_list($urls)||count($urls)>50)return 0;
+    $hosts=[];
+    $minimal=[];
+    foreach($urls as $url){
+     if(!is_string($url)||strlen($url)>2049)return 0;
+     // Normalization can add a missing slash between the authority and query.
+     $short=preg_replace('~^(https?://[^/?]+)/(?=\\?|$)~','$1',$url);
+     if(Input::url($short)!==$url)return 0;
+     $hosts[]=(string)parse_url($url,PHP_URL_HOST);
+     $minimal[]=$short;
+    }
+    if(($r['citation_hosts']??null)!==array_values(array_unique($hosts))||count(array_unique($urls))!==count($urls))return 0;
+    $count+=count($urls);
+    $bytes+=1+strlen(json_encode(['provider'=>$r['provider'],'model'=>$r['model'],'observed_at'=>$r['observed_at'],
+     'prompt'=>'x','answer'=>'x']+($minimal?['citations'=>$minimal]:[]),JSON_THROW_ON_ERROR));
+    if($bytes>1048576)return 0;
+   }
+   if(($report['metrics']['listed_citations']??null)!==$count)return 0;
+   return strlen(json_encode($rows,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE))+65536;
+  }catch(\InvalidArgumentException|\JsonException){return 0;}
+ }
  public static function limit(string $service,array $report,bool $providerExecution=false):int{
   if(!$providerExecution&&self::isLocalSearch($service,$report))return self::SEARCH_BYTES;
+  if(!$providerExecution&&$service==='ai_mentions')return max(self::DEFAULT_BYTES,self::mentionBytes($service,$report));
   // A bounded 1 MiB input can repeat anchors in detail, checks and observations.
   if(!$providerExecution&&$service==='backlinks'&&($report['service']??null)===$service
    &&($report['version']??null)===BacklinkScope::VERSION

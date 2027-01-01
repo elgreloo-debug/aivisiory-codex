@@ -16,6 +16,8 @@ final class CompactServiceResponse
         if($key===null)return $saved;
         $rows=$saved['result']['detail'][$key]??null;
         if(!is_array($rows)||!array_is_list($rows))return $saved;
+        if($service==='ai_mentions'&&(($saved['result']['source']??null)!=='USER_IMPORTED_AI_OBSERVATIONS'
+            ||isset($saved['result']['detail']['groq_import_receipt'])))return $saved;
         if($key==='opportunities'){
             require_once __DIR__.'/OpportunityRows.php';
             if(!$rows)return OpportunityRows::trimSuppressed($saved);
