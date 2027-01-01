@@ -92,15 +92,23 @@ final class ReportDetailGrid
         AND (r.service_id<>'technical_seo' OR (
             BINARY r.source='USER_IMPORTED' AND r.state='PARTIAL'
             AND BINARY (r.report_json->>'$.status')='PARTIAL'
-            AND BINARY (r.report_json->>'$.version')='technical-inventory-rows-v1'
             AND BINARY (r.report_json->>'$.scope')='SUPPLIED_DATASET'
+            AND BINARY (r.report_json->>'$.billing_status')='NOT_BILLABLE'
+            AND JSON_CONTAINS_PATH(r.report_json,'one','$.detail.provider_execution','$.detail.groq_import_receipt')=0
+            AND ((BINARY (r.report_json->>'$.version')='technical-inventory-rows-v1'
             AND BINARY (r.report_json->>'$.detail.scope')='SUPPLIED_URL_INVENTORY_ONLY'
             AND BINARY (r.report_json->>'$.detail.method')='url-inventory-20261106'
             AND BINARY (r.report_json->>'$.checks[0].code')='A14'
-            AND JSON_CONTAINS_PATH(r.report_json,'one','$.detail.provider_execution','$.detail.groq_import_receipt')=0
             AND JSON_TYPE(r.report_json->'$.detail.duplicate_addresses')='ARRAY'
             AND JSON_LENGTH(r.report_json,'$.detail.duplicate_addresses') BETWEEN 1 AND 2500
-            AND JSON_LENGTH(r.report_json,'$.detail.duplicate_addresses')=r.report_json->'$.metrics.observed_duplicate_url_groups'))
+            AND JSON_LENGTH(r.report_json,'$.detail.duplicate_addresses')=r.report_json->'$.metrics.observed_duplicate_url_groups')
+            OR (BINARY (r.report_json->>'$.version')='technical-graph-pages-v1'
+            AND BINARY (r.report_json->>'$.detail.scope')='SUPPLIED_SITE_GRAPH'
+            AND BINARY (r.report_json->>'$.detail.method')='site-graph-20261105'
+            AND JSON_TYPE(r.report_json->'$.detail.graph_pages')='ARRAY'
+            AND JSON_LENGTH(r.report_json,'$.detail.graph_pages') BETWEEN 1 AND 5000
+            AND JSON_LENGTH(r.report_json,'$.detail.graph_pages')=r.report_json->'$.metrics.provided_pages'
+            AND JSON_LENGTH(r.report_json,'$.detail.site_graph_factor_observations.E10.evidence.link_distribution')=r.report_json->'$.metrics.provided_pages'))))
         AND (r.service_id<>'action_plan' OR (
             BINARY r.source IN ('USER_IMPORTED','USER_SUPPLIED_DATA') AND r.state='PARTIAL'
             AND BINARY (r.report_json->>'$.status')='PARTIAL'
@@ -125,6 +133,10 @@ final class ReportDetailGrid
     {
         $key=self::rowKey($saved['service_id']??'');
         if($key==='duplicate_addresses'){
+            if(isset($saved['result']['detail']['graph_pages'])){
+                require_once __DIR__.'/GraphPages.php';
+                return GraphPages::eligible($saved['result']);
+            }
             require_once __DIR__.'/InventoryGrid.php';
             return InventoryGrid::eligible($saved['result']??[]);
         }
@@ -206,6 +218,8 @@ final class ReportDetailGrid
         if(min($tenant,$user,$project,$id)<1)throw new \InvalidArgumentException('INVALID_REPORT');
         $scope=[$tenant,$user,$project,$id];
         $meta=$db->prepare("SELECT r.service_id,r.report_json->>'$.detail.currency' AS currency,
+            r.report_json->>'$.detail.scope' AS data_scope,
+            JSON_TYPE(r.report_json->'$.metrics.equal_hash_groups')='INTEGER' AS hash_coverage,
             IF(r.service_id='decline_detection',JSON_LENGTH(r.report_json,'$.detail.alerts')>20
                 AND r.report_json->>'$.detail.data_quality.recommendations_suppressed'='false'
                 AND JSON_LENGTH(r.report_json,'$.detail.alerts')=JSON_LENGTH(r.report_json,'$.recommendations'),0) AS decline_advice,
@@ -232,6 +246,10 @@ final class ReportDetailGrid
         }
         if(isset($input['overlap_fragment']))throw new \InvalidArgumentException('INVALID_REQUEST');
         if($service==='technical_seo'){
+            if($record['data_scope']==='SUPPLIED_SITE_GRAPH'){
+                require_once __DIR__.'/GraphGrid.php';
+                return GraphGrid::render($db,$scope,$lang,$input,(bool)$record['hash_coverage']);
+            }
             require_once __DIR__.'/InventoryGrid.php';
             return InventoryGrid::render($db,$scope,$lang,$input);
         }

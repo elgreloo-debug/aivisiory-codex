@@ -98,6 +98,10 @@ final class ReportBudget {
   return min(6291456,self::DEFAULT_BYTES+strlen($json)*12+count($a['broken_links'])*6144);
  }
  public static function limit(string $service,array $report,bool $providerExecution=false):int{
+  if(!$providerExecution&&$service==='technical_seo'&&isset($report['detail']['graph_pages'])){
+   require_once __DIR__.'/GraphPages.php';
+   return GraphPages::storageLimit($report);
+  }
   if(!$providerExecution&&$service==='technical_seo'&&isset($report['detail']['duplicate_addresses'])){
    require_once __DIR__.'/InventoryGrid.php';
    if(InventoryGrid::eligible($report)){

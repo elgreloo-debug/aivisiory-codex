@@ -137,6 +137,10 @@ final class CompactServiceResponse
         if($preference!=='compact')return $saved;
         $service=$saved['service_id']??null;
         if(!is_string($service)||($saved['result']['service']??null)!==$service)return $saved;
+        if($service==='technical_seo'&&isset($saved['result']['detail']['graph_pages'])){
+            require_once __DIR__.'/GraphPages.php';
+            return GraphPages::compact($saved);
+        }
         $key=ReportDetailGrid::rowKey($service);
         if($key===null)return $saved;
         if($key==='duplicate_addresses'){

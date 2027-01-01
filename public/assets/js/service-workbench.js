@@ -82,7 +82,7 @@
  const syncQueryField=()=>{const active=by('service-select').value==='search_intent'&&Number(branchSelections[by('service-select').value]||0)===0,field=by('service-query-field'),input=by('service-query');field.hidden=!active;input.required=active;if(active&&!input.value.trim()){try{const data=by('service-data').value.trim()?JSON.parse(by('service-data').value):{};if(typeof data.query==='string')input.value=data.query;}catch(_){}}};
  function profileSchema(){const schema=(c.service_form_schemas||{})[by('service-select').value]||{branches:[{properties:{},required:[]}]};const branches=schema.branches||[{properties:schema.properties||{},required:schema.required||[]}];const service=by('service-select').value,index=Math.max(0,Math.min(Number(branchSelections[service]||0),branches.length-1));return {...schema,...branches[index],branches,branchIndex:index};}
  function preflightDeclineBranch(service,data){
-  if(service==='technical_seo'&&Object.hasOwn(data,'url_inventory')&&!profileSchema().properties?.url_inventory)
+  if(service==='technical_seo'&&['url_inventory','site_graph'].some(key=>Object.hasOwn(data,key)&&!profileSchema().properties?.[key]))
    throw Error('INPUT_BRANCH_MISMATCH');
   if(service==='keyword_recommendations'){
    const incompatible=profileSchema().properties?.rows?['url','topic']:['rows','start','end'];
@@ -731,6 +731,9 @@
  }
  function compactDetails(saved,r){
   const meta=saved.detail_grid;
+  if(meta?.key==='graph_pages')return r.service==='technical_seo'&&r.version==='technical-graph-pages-v1'&&
+   r.detail?.scope==='SUPPLIED_SITE_GRAPH'&&Number.isSafeInteger(meta.count)&&meta.count>0&&
+   meta.count===r.metrics?.provided_pages&&!Array.isArray(r.detail.graph_pages);
   return !!meta&&Object.hasOwn(detailKeys,r.service)&&meta.key===detailKeys[r.service]&&
    Number.isSafeInteger(meta.count)&&(meta.count>20||(['link_responses','duplicate_addresses'].includes(meta.key)&&meta.count>0)||(importedList(r.service)&&meta.count>0)||
     (['actions','opportunities'].includes(meta.key)&&meta.count>0&&meta.recommendations_count===meta.count))&&

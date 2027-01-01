@@ -437,11 +437,13 @@ try {
         } elseif ($profile==='inventory-grid') {
             launchLocal(['node','--test','tests/workbench_csv_20261229.cjs','tests/client_file_selection.cjs',
                 'tests/decline_import_identity_20261216.cjs','tests/provider_metrics_20261229.cjs'],$log);
-            runLocalTests(['tests/inventory_grid.php','tests/url_inventory_chain_20261106.php','tests/p0_services_20261106.php',
-                'tests/report_detail_grid.php','tests/compact_service_response.php','tests/integration/inventory_grid.php'],$log);
+            runLocalTests(['tests/inventory_grid.php','tests/graph_grid.php','tests/url_inventory_chain_20261106.php','tests/p0_services_20261106.php',
+                'tests/report_detail_grid.php','tests/compact_service_response.php','tests/integration/inventory_grid.php',
+                'tests/integration/graph_grid.php'],$log);
             localResearchBrowser($dir,'chromium');
             localResearchWeb($dir,8183,$web,true);
             launchLocal(['timeout','240s','python3','-B','tests/integration/inventory_grid.py'],$log);
+            launchLocal(['timeout','240s','python3','-B','tests/integration/graph_grid.py'],$log);
         } elseif ($profile==='action-grid') {
             runLocalTests(['tests/action_plan_rows.php','tests/action_plan_rules.php','tests/report_budget_20261113.php',
                 'tests/service_semantics_v278.php','tests/compact_service_response.php','tests/report_detail_grid.php',

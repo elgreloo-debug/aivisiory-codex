@@ -14,11 +14,14 @@ require_once __DIR__.'/ActionPlanRows.php';require_once __DIR__.'/../Seo/LinkRes
 require_once __DIR__.'/Catalog.php';require_once __DIR__.'/MetricContract.php';require_once __DIR__.'/RecommendationPolicy.php';require_once __DIR__.'/ReportComparison.php';require_once __DIR__.'/BillingPolicy.php';require_once __DIR__.'/../Services/LocalOperationalProcessors.php';require_once __DIR__.'/Analyses.php';require_once __DIR__.'/../Services/LocalPageBundle.php';require_once __DIR__.'/../PageSet/PageSetReport.php';
 /** Full registry dispatch of bounded supplied-data processing. Capability gaps never become fabricated success. */
 require_once __DIR__.'/../Seo/PageCapture.php';
+require_once __DIR__.'/GraphPages.php';
 final class Executor {
  public const VERSION='service-workbench-20261105-html';
  public static function version(string $service,?array $data=null):string {
   if($service==='technical_seo'&&$data!==null&&array_key_exists('url_inventory',$data)&&!array_key_exists('_groq_import',$data))
    return \AIVisiory\Seo\UrlInventoryEvidence::REPORT_VERSION;
+  if($service==='technical_seo'&&$data!==null&&array_key_exists('site_graph',$data)&&!array_key_exists('_groq_import',$data))
+   return GraphPages::VERSION;
   if($data!==null&&array_key_exists('heading_phrases',$data)){
    if($service!=='keyword_recommendations')throw new \InvalidArgumentException('KEYWORD_BRANCH_CONFLICT');
    return HeadingPhrases::VERSION;
@@ -186,6 +189,7 @@ final class Executor {
   }elseif($service==='technical_seo'&&array_key_exists('site_graph',$data)){
    if(!is_array($data['site_graph'])||array_is_list($data['site_graph']))throw new \InvalidArgumentException('INVALID_SITE_GRAPH');
    $detail=\AIVisiory\Seo\SiteGraphEvidence::analyze($data['site_graph']);$metrics=$detail['metrics'];$source='USER_IMPORTED';$now=$data['site_graph']['observed_at'];
+   if(!isset($data['_groq_import']))$detail['graph_pages']=GraphPages::rows($detail);
    foreach($detail['site_graph_factor_observations'] as $factor)$checks[]=['code'=>$factor['factor_id'],'status'=>$factor['status'],'severity'=>'low','source'=>$factor['source'],'evidence'=>$factor['evidence'],'limitation'=>$factor['limitation'],'recommendation'=>$factor['recommendation']['text'],'verification_method'=>$factor['recommendation']['verification_method']];
   }elseif($service==='monitoring'&&array_key_exists('schedule',$data)){
    $config=$data['schedule'];if(!is_array($config)||array_is_list($config))throw new \InvalidArgumentException('INVALID_SCHEDULE');$key=Input::text($config['rule_key']??null,64);if(!preg_match('/^[a-zA-Z0-9_-]{1,64}$/D',$key))throw new \InvalidArgumentException('INVALID_RULE_KEY');$sourceService=Input::text($config['source_service']??null,64);Catalog::get($sourceService);if(in_array($sourceService,['monitoring','reports','history','seo_copilot'],true))throw new \InvalidArgumentException('INVALID_MONITOR_SOURCE');$interval=Input::integer($config['interval_seconds']??null,60,86400);$enabled=$config['enabled']??true;if(!is_bool($enabled))throw new \InvalidArgumentException('INVALID_ENABLED');$validated=\AIVisiory\Services\LocalOperationalProcessors::run('monitoring',['rules'=>$data['rules']??null]);$detail=['schedule'=>['rule_key'=>$key,'source_service'=>$sourceService,'interval_seconds'=>$interval,'enabled'=>$enabled,'rules'=>$validated['result']['validated_rules']],'method'=>'Persisted local report monitoring; requires operator worker/cron, remote source refresh and notification delivery not provided'];$metrics=['configured_rules'=>count($detail['schedule']['rules'])];
