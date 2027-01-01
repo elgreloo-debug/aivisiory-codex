@@ -97,7 +97,21 @@ foreach($services as $s){
     $pageLabels=\AIVisiory\ServiceWorkbench\ServicePageCopy::labels($lang);
     $headingHtml='<h4>'.$escape($labels['recommendations'].' · '.$pageLabels['recommendations']).'</h4>';
     $emptyHtml='<p>'.$escape($pageLabels['no_recs']).'</p>';
-    if(substr_count($rendered,'<details class="recommendation">')!==$expectedCount
+    // Navigation attaches IDs to the recommendation elements. Count nodes, not an exact opening tag.
+    $document=new DOMDocument();
+    if(!@$document->loadHTML('<?xml encoding="UTF-8">'.$rendered,LIBXML_NONET))throw new RuntimeException('REPORT_DOM_'.$lang);
+    $xpath=new DOMXPath($document);
+    $recommendations=$xpath->query('//details[contains(concat(" ", normalize-space(@class), " "), " recommendation ")]');
+    if($id==='fix_verification'){
+     foreach($recommendations as $index=>$node)
+      if($node->getAttribute('id')!=='verification-task-'.$index)throw new RuntimeException('RECOMMENDATION_TARGET_'.$lang);
+     foreach($xpath->query('//*[@id="saved-verification"]//a[starts-with(@href,"#verification-task-")]') as $link){
+      $target=$document->getElementById(substr($link->getAttribute('href'),1));
+      if(!$target||$target->nodeName!=='details'||$target->getAttribute('class')!=='recommendation')
+       throw new RuntimeException('BROKEN_RECOMMENDATION_LINK_'.$lang);
+     }
+    }
+    if($recommendations->length!==$expectedCount
        ||substr_count($rendered,$headingHtml)!==1
        ||substr_count($rendered,$emptyHtml)!==($expectedCount===0?1:0))
      throw new RuntimeException('CLIENT_RECOMMENDATION_COUNT_'.$lang);
