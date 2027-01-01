@@ -16,8 +16,8 @@ if ($batch) {
 $extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 $reportPages=preg_match('/^report-pages-(chromium|firefox|webkit|iphone)$/D',$profile,$reportParts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !$reportPages && !in_array($profile, ['client-launch','page-switch','source-journey','google-import','google-reports','answer-sample','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','live-grid','site-browser','research-browser'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php client-launch|page-switch|source-journey|google-import|google-reports|answer-sample|client-dashboard|client-restore|client-journey|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|live-grid|site-browser|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !$reportPages && !in_array($profile, ['client-launch','page-switch','source-journey','google-import','google-reports','answer-sample','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','progress-grid','operator-grid','live-grid','site-browser','research-browser'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php client-launch|page-switch|source-journey|google-import|google-reports|answer-sample|client-dashboard|client-restore|client-journey|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|progress-grid|operator-grid|live-grid|site-browser|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -370,8 +370,27 @@ try {
             localResearchWeb($dir,18235,$web,true);
             putenv('DASHBOARD_ADDRESS=127.0.0.1:18235');
             launchLocal(['timeout','360s',getenv('PHP_BIN'),'tests/integration/page_factors.php','--answers-only'],$log);
+        } elseif ($profile==='progress-grid') {
+            runLocalTests(['tests/project_effectiveness_contract_v221.php','tests/project_effectiveness_v217.php',
+                'tests/test_stored_factor_coverage_v326.php','tests/test_stored_factor_detail_payload_v462.php',
+                'tests/test_integrated_crosspage_v400.php'],$log);
+            localResearchBrowser($dir,'chromium');
+            localResearchWeb($dir,8183,$web,true);
+            launchLocal(['timeout','240s','python3','-B','tests/integration/project_changes.py'],$log);
+        } elseif ($profile==='operator-grid') {
+            runLocalTests(['tests/platform_operations_grid.php','tests/integration/platform_operations_grid.php',
+                'tests/operator_lists.php','tests/operator_query_filters_v518.php','tests/admin_locale_v490.php',
+                'tests/integration/wallet_navigation.php','tests/integration/ticket_navigation.php'],$log);
+            launchLocal(['php','tests/integration/login_history_http.php','--100k'],$log);
+            launchLocal(['php','tests/integration/operator_query_v518.php','115','--no-write'],$log);
+            localResearchBrowser($dir,'chromium');
+            localResearchWeb($dir,8183,$web,true);
+            foreach(['platform_operations_browser','login_grid_browser'] as $suite)
+                launchLocal(['timeout','360s','python3','-B',"tests/integration/$suite.py"],$log);
+            launchLocal(['timeout','180s','python3','-B','tests/integration/archive_import_ui_20261217.py','--archives-only'],$log);
         } elseif ($profile==='live-grid') {
-            runLocalTests(['tests/workspace_filters.php','tests/project_pages.php','tests/project_picker.php','tests/live_study_grid.php','tests/live_grid.php','tests/seo_reports_navigation_v186.php','tests/seo_preview_v71.php',
+            runLocalTests(['tests/seo_outcome_report_v187.php','tests/seo_outcome_view_v187.php','tests/impact_integrity.php',
+                'tests/workspace_filters.php','tests/project_pages.php','tests/project_picker.php','tests/live_study_grid.php','tests/live_grid.php','tests/seo_reports_navigation_v186.php','tests/seo_preview_v71.php',
                 'tests/integration/live_project_grids.php'],$log);
             localResearchBrowser($dir,'chromium');
             localResearchWeb($dir,8183,$web,true);

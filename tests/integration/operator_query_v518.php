@@ -36,7 +36,25 @@ try{
  usort($index,static fn(array $a,array $b):int=>(int)$a['Seq_in_index']<=>(int)$b['Seq_in_index']);
  query518(array_column($index,'Column_name')===['operation_id','id'],'audit index supports operation scope and id order');
  query518(Q::audit($db,$admin,$first,['audit_q'=>'Odd reason'])['total']===intdiv($rows,2),'reason filtering');query518(Q::audit($db,$admin,$ops[1],[])['total']===0,'audit isolated to selected operation');
+ // Synthetic read-only rows, no wallet actions or charges.
+ $db->prepare('UPDATE billable_operations SET charged_cents=1 WHERE id=?')->execute([$ops[17]]);
+ $db->prepare('UPDATE operator_wallet_actions SET amount_cents=17 WHERE id=?')->execute([$auditIds[3]]);
+ foreach(['asc','desc'] as $dir){
+  foreach(['id','state','customer','charged','refunded','remaining'] as $sort){
+   $page1=Q::operations($db,$admin,$f+['sort'=>$sort,'order'=>$dir]);
+   $page2=Q::operations($db,$admin,$f+['sort'=>$sort,'order'=>$dir,'page'=>2,'through'=>$page1['through']]);
+   query518(count(array_unique(array_column([...$page1['items'],...$page2['items']],'id')))===40,'operation pages '.$sort.$dir);
+   if($dir==='asc'&&in_array($sort,['charged','remaining'],true))query518((int)$page1['items'][0]['id']===$ops[17],'ascending cents '.$sort);
+  }
+  foreach(['id','date','actor','reason','action','amount'] as $sort){
+   $page1=Q::audit($db,$admin,$first,['audit_sort'=>$sort,'audit_order'=>$dir,'order'=>$dir==='asc'?'desc':'asc']);
+   query518(count($page1['items'])===20&&$page1['total']===$rows,'bounded audit '.$sort.$dir);
+   if($dir==='desc'&&$sort==='amount')query518((int)$page1['items'][0]['id']===$auditIds[3],'descending amount');
+  }
+ }
+ query518(Q::audit($db,$admin,$first,['audit_q'=>'0,17'])['total']===1,'exact decimal comma amount');
+ query518(in_array($ops[17],array_map('intval',array_column(Q::operations($db,$admin,['state'=>'all','q'=>'0.01','order'=>'desc'])['items'],'id')),true),'exact charged amount');
  foreach(['operator','owner','auditor'] as $role){$db->prepare('UPDATE platform_administrators SET role=? WHERE id=?')->execute([$role,$admin]);query518(Q::operations($db,$admin,$f)['total']===$rows,$role.' can read');}
  $db->prepare('UPDATE platform_administrators SET enabled=0 WHERE id=?')->execute([$admin]);try{Q::operations($db,$admin,$f);throw new LogicException('disabled admin allowed');}catch(RuntimeException $e){query518($e->getMessage()==='FORBIDDEN','disabled admin denied');}
- file_put_contents(getenv('GITHUB_ACTIONS')==='true'?getenv('RUNNER_TEMP').'/operator-query.json':__DIR__.'/../../verification/v518/operator-query.json',json_encode(['scope'=>'Isolated read-model fixtures; no real money','operation_rows'=>$rows,'audit_rows'=>$rows,'checks'=>$checks],JSON_PRETTY_PRINT));echo 'PASS '.count($checks)." query integration checks\n";
+ if(!in_array('--no-write',$argv,true))file_put_contents(getenv('GITHUB_ACTIONS')==='true'?getenv('RUNNER_TEMP').'/operator-query.json':__DIR__.'/../../verification/v518/operator-query.json',json_encode(['scope'=>'Isolated read-model fixtures; no real money','operation_rows'=>$rows,'audit_rows'=>$rows,'checks'=>$checks],JSON_PRETTY_PRINT));echo 'PASS '.count($checks)." query integration checks\n";
 }finally{if($admin)$db->prepare('DELETE FROM operator_wallet_actions WHERE admin_id=?')->execute([$admin]);if($w){$db->prepare('DELETE FROM billable_operations WHERE wallet_id=?')->execute([$w]);$db->prepare('DELETE FROM wallet_accounts WHERE id=?')->execute([$w]);}if($u)$db->prepare('DELETE FROM users WHERE id=?')->execute([$u]);if($admin)$db->prepare('DELETE FROM platform_administrators WHERE id=?')->execute([$admin]);}

@@ -57,6 +57,9 @@ final class ProjectBar
         };
         $tabs=['dashboard'=>['dashboard',$overview],'plan'=>['seo-action-workspace',$plan],
                'reports'=>['seo-reports',$reports],'actions'=>['seo-reports',$actions]];
+        if(in_array($mode,['plan','progress'],true))$tabs['progress']=['seo-action-workspace',match($lang){
+            'ru'=>'Изменения по страницам','uk'=>'Зміни за сторінками',default=>'Changes by page'
+        }];
         $path=($service?'analysis-workspace':$tabs[$mode][0]);
         $html='<header class="project-bar"><form method="get" action="/aivisiory/'.$path.'"><label>'.$label.' <select name="project_id">';
         foreach ($projects as $p) {
@@ -66,12 +69,12 @@ final class ProjectBar
         $html.='</select></label><input type="hidden" name="lang" value="'.$lang.'">';
         if ($site)$html.='<input type="hidden" name="view" value="site">';
         if ($service)$html.='<input type="hidden" name="'.$mode.'" value="'.$service.'">';
-        if (in_array($mode,['plan','actions'],true)) $html.='<input type="hidden" name="'.$mode.'" value="1">';
+        if (in_array($mode,['plan','actions','progress'],true)) $html.='<input type="hidden" name="'.$mode.'" value="1">';
         $tabs['study']=['analysis-workspace',match($lang){'ru'=>'Исследования','uk'=>'Дослідження',default=>'Research'}];
         $tabs['research']=['analysis-workspace',match($lang){'ru'=>'Инструменты','uk'=>'Інструменти',default=>'Tools'}];
         $html.='<button>'.$submit.'</button></form><nav aria-label="'.$label.'">';
         foreach ($tabs as $key=>[$path,$text]) {
-            $extra=in_array($key,['plan','actions'],true)?'&amp;'.$key.'=1':'';
+            $extra=in_array($key,['plan','actions','progress'],true)?'&amp;'.$key.'=1':'';
             if ($key==='study')$extra='&amp;study=10';
             if ($key==='research')$extra='&amp;research=44&amp;view=site';
             $html.='<a '.($key===$mode?'aria-current="page" ':'').'href="/aivisiory/'.$path.'?project_id='.$active.'&amp;lang='.$lang.$extra.'">'.$text.'</a>';

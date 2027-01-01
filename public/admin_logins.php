@@ -2,21 +2,29 @@
 declare(strict_types=1);
 require_once __DIR__.'/../src/Navigation/Breadcrumbs.php';require_once __DIR__.'/../src/Security.php';require_once __DIR__.'/../src/SessionGuard.php';require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/Dashboard/ProjectRepository.php';
 use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Dashboard\ProjectRepository;
-Security::headers();header('Content-Type: text/html; charset=UTF-8');header('Cache-Control: no-store');session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
+require_once __DIR__.'/../src/Ui/Grid.php';
+use AIVisiory\Ui\Grid;
+Security::headers();
+header('Content-Type: text/html; charset=UTF-8');
+header('Cache-Control: private, no-store');
+header('Referrer-Policy: no-referrer');
+if(($_SERVER['REQUEST_METHOD']??'')!=='GET'){header('Allow: GET');http_response_code(405);exit;}
+session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
 require_once __DIR__.'/../src/Dashboard/DashboardLocalization.php';
 use AIVisiory\Dashboard\DashboardLocalization;
 use AIVisiory\Navigation\Breadcrumbs;
 
 $lang = DashboardLocalization::locale($_GET['lang'] ?? null);
 $copy = match ($lang) {
-    'en' => ['Sign-in history','Dashboard','Account operations','Email','Method','Event','Date','Password','Registration','Sign-in','Account linked','Account unlinked','No events found.','Older events','Latest events','Access denied.','Invalid page.','Sign-in history is unavailable.'],
-    'uk' => ['Історія входів','Особистий кабінет','Керування акаунтом','Електронна пошта','Спосіб','Подія','Дата','Пароль','Реєстрація','Вхід','Акаунт прив’язано','Акаунт від’єднано','Подій не знайдено.','Старіші події','Останні події','Доступ заборонено.','Некоректна сторінка.','Історія входів недоступна.'],
-    default => ['История входов','Личный кабинет','Управление аккаунтом','Электронная почта','Способ','Событие','Дата','Пароль','Регистрация','Вход','Аккаунт привязан','Аккаунт отвязан','Событий не найдено.','Более ранние события','Последние события','Доступ запрещён.','Некорректная страница.','История входов недоступна.'],
+    'en' => ['Sign-in history','Dashboard','Account operations','Email','Method','Event','Date','Password','Registration','Sign-in','Account linked','Account unlinked','No events found.','Latest events','Access denied.','Invalid page.','Sign-in history is unavailable.'],
+    'uk' => ['Історія входів','Особистий кабінет','Керування акаунтом','Електронна пошта','Спосіб','Подія','Дата','Пароль','Реєстрація','Вхід','Акаунт прив’язано','Акаунт від’єднано','Подій не знайдено.','Останні події','Доступ заборонено.','Некоректна сторінка.','Історія входів недоступна.'],
+    default => ['История входов','Личный кабинет','Управление аккаунтом','Электронная почта','Способ','Событие','Дата','Пароль','Регистрация','Вход','Аккаунт привязан','Аккаунт отвязан','Событий не найдено.','Последние события','Доступ запрещён.','Некорректная страница.','История входов недоступна.'],
 };
-[$title,$dashboard,$admin,$email,$method,$event,$date,$password,$registered,$login,$linked,$unlinked,$empty,$older,$latest,$denied,$invalid,$unavailable] = $copy;
+[$title,$dashboard,$admin,$email,$method,$event,$date,$password,$registered,$login,$linked,$unlinked,$empty,$latest,$denied,$invalid,$unavailable] = $copy;
 try {
     $db = SessionGuard::touchAndConnect();
     $id = Security::requireIdentity($_SESSION);
+    session_write_close();
 } catch (Throwable $error) {
     http_response_code(403);
     exit($denied);
@@ -32,68 +40,94 @@ try {
         http_response_code(400);
         exit($invalid);
     }
-    $search=$_GET['q']??'';
+    $e=static fn(string $value):string=>htmlspecialchars($value,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+    $methods=['password'=>$password,'google'=>'Google'];
+    $events=compact('registered','login','linked','unlinked');
+    $headings=compact('email','method','event','date');
+    $find=match($lang){
+        'ru'=>'Почта, способ, событие или дата',
+        'uk'=>'Пошта, спосіб, подія або дата',
+        default=>'Email, method, event or date'
+    };
+
+    // Links from the original history used q, order and an exclusive event ID cursor.
+    $legacy=$_GET['q']??'';
     $order=$_GET['order']??'desc';
-    if(!is_string($search)||!preg_match('//u',$search)||mb_strlen($search)>200||
-       preg_match('/[\x00-\x1f]/',$search)||!in_array($order,['asc','desc'],true)){
-        http_response_code(400);exit($invalid);
+    if(!is_string($legacy)||!mb_check_encoding($legacy,'UTF-8')||mb_strlen($legacy,'UTF-8')>200||
+        preg_match('/\p{Cc}/u',$legacy)||!in_array($order,['asc','desc'],true)){
+        throw new InvalidArgumentException('INVALID_FILTER');
     }
-    $search=trim($search);
-    $direction=$order==='asc'?'ASC':'DESC';
-    // login_events.user_id is a required FK. Page before joining so only 51 events need emails.
-    $sql = 'SELECT id,user_id,method,event_type,created_at FROM login_events FORCE INDEX (idx_login_tenant_cursor) WHERE tenant_id=?';
-    $args = [$id['tenant_id']];
-    if ($search!=='') {
-        $sql.=' AND (method=? OR event_type=? OR user_id IN (SELECT id FROM users WHERE LOCATE(?,email)>0))';
-        array_push($args,$search,$search,$search);
+    $legacy=trim($legacy);
+    $base=['lang'=>$lang];
+    if($before!==null)$base+=['before'=>$before,'order'=>$order];
+    // The original GET accepted longer email addresses than the shared live search.
+    $longLegacy=!isset($_GET['login_q'])&&mb_strlen($legacy,'UTF-8')>100;
+    if($longLegacy)$base['q']=$legacy;
+    $query=$_GET+['login_q'=>$longLegacy?'':$legacy,'login_dir'=>$order];
+    $columns=['date'=>$date]+$headings;
+    $grid=Grid::live($query,$lang,50,$columns,'login');
+    $methodLabel=Grid::eventLabels($db,'e.method',$methods);
+    $eventLabel=Grid::eventLabels($db,'e.event_type',$events);
+    $fields=['email'=>'u.email','method'=>$methodLabel,'event'=>$eventLabel,'date'=>'e.created_at'];
+    $where=' WHERE e.tenant_id=?';
+    $args=[$id['tenant_id']];
+    if($before!==null){
+        $where.=$order==='asc'?' AND e.id>CAST(? AS UNSIGNED)':' AND e.id<CAST(? AS UNSIGNED)';
+        $args[]=$before;
     }
-    if ($before !== null) {
-        $sql .= $order==='asc'?' AND id > CAST(? AS UNSIGNED)':' AND id < CAST(? AS UNSIGNED)';
-        $args[] = $before;
+    if($longLegacy){
+        $where.=' AND LOCATE(?,u.email)>0';
+        $args[]=$legacy;
+    }else{
+        // Localized names are searchable, as are the event codes in existing links.
+        $where.=$grid->filter([...array_values($fields),'e.method','e.event_type'],$args);
     }
-    $q = $db->prepare('SELECT e.id,u.email,e.method,e.event_type,e.created_at FROM ('
-        .$sql." ORDER BY id $direction LIMIT 51) e JOIN users u ON u.id=e.user_id ORDER BY e.id $direction" );
-    $q->execute($args);
-    $rows = $q->fetchAll(PDO::FETCH_ASSOC);
-    $more = count($rows)>50;
-    if ($more) array_pop($rows);
+    $searching=$longLegacy||$grid->search!=='';
+    $eventsFrom=' FROM login_events e';
+    $join=' JOIN users u ON u.id=e.user_id';
+    $count=$db->prepare('SELECT COUNT(*)'.$eventsFrom.($searching?$join:'').$where);
+    $count->execute($args);
+    $total=(int)$count->fetchColumn();
+    if(!$grid->fragment&&$grid->page>1&&$grid->offset>=$total){
+        $grid=Grid::live(['login_page'=>1]+$query,$lang,50,$columns,'login');
+    }
+    $sort=$grid->order($fields,'e.id '.$grid->direction);
+    $window=' ORDER BY '.$sort.' LIMIT '.$grid->limit.' OFFSET '.$grid->offset;
+    $select='SELECT e.id,u.email,e.method,e.event_type,e.created_at';
+    if(!$searching&&$grid->sort!=='email'){
+        // Resolve email addresses only after paging the scoped events.
+        $sql=$select.' FROM (SELECT e.id,e.user_id,e.method,e.event_type,e.created_at'
+            .$eventsFrom.$where.$window.') e'.$join.' ORDER BY '.$sort;
+    }else{
+        $sql=$select.$eventsFrom.$join.$where.$window;
+    }
+    $statement=$db->prepare($sql);
+    $statement->execute($args);
+    $rows='';
+    while($row=$statement->fetch(PDO::FETCH_ASSOC)){
+        $rows.='<tr data-row-id="'.$e((string)$row['id']).'"><td>'.$e($row['email']).'</td><td>'
+            .$e($methods[$row['method']]??'—').'</td><td>'.$e($events[$row['event_type']]??'—')
+            .'</td><td>'.$e($row['created_at']).'</td></tr>';
+    }
+    $notice='';
+    if($before!==null||$longLegacy){
+        $notice='<p>'.($longLegacy?$e($legacy).' · ':'').'<a href="?lang='.$lang.'">'.$latest.'</a></p>';
+    }
+    $table=$grid->liveTable($base,$total,$title,$headings,$rows,$empty,$find,$notice);
+    if($grid->fragment){echo $table;exit;}
+} catch (InvalidArgumentException) {
+    http_response_code(400);
+    exit($invalid);
 } catch (Throwable $error) {
     error_log('Login audit: '.get_class($error));
     http_response_code(503);
     exit($unavailable);
 }
-$e = static fn(string $value):string => htmlspecialchars($value,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
-$methods = ['password'=>$password,'google'=>'Google'];
-$events = compact('registered','login','linked','unlinked');
-$url = '/aivisiory/admin-logins?'.$e(http_build_query(['lang'=>$lang,'order'=>$order,'q'=>$search]));
-[$find,$sort,$asc,$desc,$next,$reset]=match($lang){
- 'ru'=>['Поиск по почте, способу или событию','Сортировка','Сначала старые','Сначала новые','Далее','В начало'],
- 'uk'=>['Пошук за поштою, способом або подією','Сортування','Спочатку старі','Спочатку нові','Далі','На початок'],
- default=>['Search email, method or event','Sort','Oldest first','Newest first','Next','First page']
-};
-if($order==='asc'){$older=$next;$latest=$reset;}
 ?>
 <!doctype html><html lang="<?=$lang?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?=$title?></title><link rel="stylesheet" href="/aivisiory/assets/css/dashboard.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"></head>
 <body><main class="shell">
 <?=Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$dashboard,'url'=>'/aivisiory/dashboard?lang='.$lang],['label'=>$admin,'url'=>'/aivisiory/account/admin?lang='.$lang],['label'=>$title]],$lang)?>
 <h1 id="history"><?=$title?></h1>
-<form method="get">
-<input type="hidden" name="lang" value="<?=$lang?>">
-<label><?=$find?> <input type="search" name="q" maxlength="200" value="<?=$e($search)?>"></label>
-<label><?=$sort?> <select name="order"><option value="desc"><?=$desc?></option><option value="asc" <?=$order==='asc'?'selected':''?>><?=$asc?></option></select></label>
-<button type="submit"><?=$find?></button>
-</form>
-<?php if (!$rows): ?><p><?=$empty?></p><?php else: ?>
-<div class="table-scroll" tabindex="0" role="region" aria-labelledby="history">
-<table aria-labelledby="history"><thead><tr>
-<?php foreach ([$email,$method,$event,$date] as $heading): ?><th scope="col"><?=$heading?></th><?php endforeach ?>
-</tr></thead><tbody>
-<?php foreach ($rows as $row): ?>
-<tr><td><?=$e($row['email'])?></td><td><?=$methods[$row['method']] ?? '—'?></td><td><?=$events[$row['event_type']] ?? '—'?></td><td><?=$e($row['created_at'])?></td></tr>
-<?php endforeach ?>
-</tbody></table></div>
-<?php endif ?>
-<?php if ($before !== null): ?><p><a href="<?=$url?>"><?=$latest?></a></p><?php endif ?>
-<?php if ($more): ?><p><a href="<?=$url?>&amp;before=<?=$e((string)$rows[49]['id'])?>"><?=$older?></a></p><?php endif ?>
+<?=$table?>
 </main></body></html>

@@ -59,6 +59,10 @@ with tempfile.TemporaryDirectory() as work:
                         expect(page.get_by_role('cell',name=method)).to_be_visible()
                         page.get_by_role('navigation').get_by_role('link').last.focus()
                         page.keyboard.press('Tab')
+                        expect(page.get_by_role('searchbox')).to_be_focused()
+                        page.keyboard.press('Tab')
+                        expect(page.get_by_role('search').get_by_role('button')).to_be_focused()
+                        page.keyboard.press('Tab')
                         expect(page.get_by_role('region',name=title)).to_be_focused()
                         page.goto(base+'/aivisiory/seo-preview?lang='+lang)
                         expected={'en':'SEO preview','ru':'Предварительная SEO-проверка','ua':'Попередня SEO-перевірка'}

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__.'/../src/Dashboard/HistoryReturn.php';
 require_once __DIR__.'/../src/Seo/IssueLinks.php';
-require_once __DIR__.'/../src/Seo/FactorGuide.php';
+require_once __DIR__.'/../src/ServiceWorkbench/Catalog.php';
 use AIVisiory\Dashboard\HistoryReturn;
 require_once __DIR__.'/../src/Security.php';
 require_once __DIR__.'/../src/SessionGuard.php';
@@ -25,6 +25,10 @@ try {
 $lang=$_GET['lang']??($_SESSION['locale']??'en');
 if($lang==='ua')$lang='uk';
 if(!in_array($lang,['en','ru','uk'],true))$lang='en';
+if (($_GET['progress']??'')==='1') {
+ require __DIR__.'/../src/Seo/ProjectProgressScreen.php';
+ exit;
+}
 if (($_GET['plan']??'')==='1') {
  require __DIR__.'/../src/Seo/ProjectPlanScreen.php';
  exit;
@@ -49,7 +53,7 @@ main{overflow-wrap:anywhere}button,.status{font:inherit;min-height:44px}button{b
 .plan-counts{display:flex;gap:.5rem;flex-wrap:wrap}
 .plan-counts span{padding:.25rem .7rem;border-radius:.65rem;font-size:.92rem;background:#eef2f8;color:#344567}
 .plan-counts span:first-child{background:#eeeaff;color:#49319a}
-</style><script src="/aivisiory/assets/js/seo-check-text.js"></script><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script><link rel="stylesheet" href="/aivisiory/assets/css/grid.css"></head><body><main><nav aria-label="Language"><a href="?<?=htmlspecialchars(http_build_query(array_merge($_GET,['lang'=>'en'])),ENT_QUOTES,'UTF-8')?>">EN</a> · <a href="?<?=htmlspecialchars(http_build_query(array_merge($_GET,['lang'=>'ru'])),ENT_QUOTES,'UTF-8')?>">RU</a> · <a href="?<?=htmlspecialchars(http_build_query(array_merge($_GET,['lang'=>'uk'])),ENT_QUOTES,'UTF-8')?>">UA</a></nav><?=\AIVisiory\Ui\ProjectBar::render($projectOptions,(int)($_GET['project_id']??0),$lang,'reports')?><h1><?=htmlspecialchars($dict['title'],ENT_QUOTES,'UTF-8')?></h1><p><?=htmlspecialchars($dict['subtitle'],ENT_QUOTES,'UTF-8')?></p><div id="message" role="status" aria-live="polite"><?=htmlspecialchars($dict['loading'],ENT_QUOTES,'UTF-8')?></div><section class="panel" id="snapshot" hidden></section><section class="panel" id="overview" hidden><h2><?=htmlspecialchars($dict['progress'],ENT_QUOTES,'UTF-8')?></h2><div class="grid" id="metrics"></div></section><section class="panel" id="a01" hidden></section><section class="panel" id="factor-coverage" hidden><h2 id="factor-coverage-heading"></h2><p id="factor-coverage-description" class="meta"></p><div class="grid" id="factor-coverage-metrics"></div><div id="factor-coverage-categories"></div><details id="factor-catalog" hidden><summary id="factor-catalog-summary"></summary><div class="grid"><label id="factor-search-label" for="factor-search"></label><input class="status" id="factor-search" type="search"><label id="factor-status-label" for="factor-status"></label><select class="status" id="factor-status"><option value="all"></option><option value="measured"></option><option value="OBSERVED">OBSERVED</option><option value="NEEDS_REVIEW">NEEDS_REVIEW</option><option value="NOT_MEASURED">NOT_MEASURED</option></select></div><p id="factor-filter-count" class="meta" role="status" aria-live="polite"></p><div id="factor-catalog-list"></div></details></section><section class="panel" id="findings" hidden><h2><?=htmlspecialchars($dict['findings'],ENT_QUOTES,'UTF-8')?></h2><div class="action-filters" id="action-filters"><label id="priority-filter-label" for="priority-filter"></label> <select id="priority-filter" class="status"><option value="all"></option><option value="critical"></option><option value="high"></option><option value="medium"></option><option value="low"></option></select> <label id="status-filter-label" for="status-filter"></label> <select id="status-filter" class="status"><option value="all"></option><option value="NOT_STARTED"></option><option value="IN_PROGRESS"></option><option value="DONE"></option><option value="DISMISSED"></option></select> <label id="verification-filter-label" for="verification-filter"></label> <select id="verification-filter" class="status"><option value="all"></option><option value="verified"></option><option value="unverified"></option></select><p id="filtered-count" class="meta" role="status" aria-live="polite"></p></div><button id="filters-reset" type="button"></button><div id="actions"></div></section><section class="panel" id="verification" hidden><h2 id="verification-heading"></h2><p id="verification-description" class="meta"></p><button type="button" id="recheck-run"></button> <button type="button" id="verification-load"></button><p id="verification-message" role="status" aria-live="polite"></p><div id="verification-summary" class="grid"></div><div id="verification-details"></div></section><section class="panel"><h2><?=htmlspecialchars($dict['limitations'],ENT_QUOTES,'UTF-8')?></h2><p class="notice"><?=htmlspecialchars($dict['limitations_text'],ENT_QUOTES,'UTF-8')?></p></section><section class="panel" id="project-progress" hidden><h2 id="project-progress-title"></h2><button type="button" id="project-progress-load"></button><p id="project-progress-message" role="status" aria-live="polite"></p><div id="project-progress-metrics" class="grid"></div><p id="project-progress-limit" class="meta"></p></section></main>
+</style><script src="/aivisiory/assets/js/seo-check-text.js"></script><script src="/aivisiory/assets/js/factor-list.js"></script><link rel="stylesheet" href="/aivisiory/assets/css/factor-list.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script><link rel="stylesheet" href="/aivisiory/assets/css/grid.css"></head><body><main><nav aria-label="Language"><a href="?<?=htmlspecialchars(http_build_query(array_merge($_GET,['lang'=>'en'])),ENT_QUOTES,'UTF-8')?>">EN</a> · <a href="?<?=htmlspecialchars(http_build_query(array_merge($_GET,['lang'=>'ru'])),ENT_QUOTES,'UTF-8')?>">RU</a> · <a href="?<?=htmlspecialchars(http_build_query(array_merge($_GET,['lang'=>'uk'])),ENT_QUOTES,'UTF-8')?>">UA</a></nav><?=\AIVisiory\Ui\ProjectBar::render($projectOptions,(int)($_GET['project_id']??0),$lang,'reports')?><h1><?=htmlspecialchars($dict['title'],ENT_QUOTES,'UTF-8')?></h1><p><?=htmlspecialchars($dict['subtitle'],ENT_QUOTES,'UTF-8')?></p><div id="message" role="status" aria-live="polite"><?=htmlspecialchars($dict['loading'],ENT_QUOTES,'UTF-8')?></div><section class="panel" id="snapshot" hidden></section><section class="panel" id="overview" hidden><h2><?=htmlspecialchars($dict['progress'],ENT_QUOTES,'UTF-8')?></h2><div class="grid" id="metrics"></div></section><section class="panel" id="a01" hidden></section><section class="panel" id="factor-coverage" hidden><h2 id="factor-coverage-heading"></h2><p id="factor-coverage-description" class="meta"></p><div class="grid" id="factor-coverage-metrics"></div><div id="factor-coverage-categories"></div><details id="factor-catalog" hidden><summary id="factor-catalog-summary"></summary><div class="grid"><label id="factor-search-label" for="factor-search"></label><input class="status" id="factor-search" type="search" autocomplete="off" maxlength="100"><label id="factor-status-label" for="factor-status"></label><select class="status" id="factor-status"><option value="all"></option><option value="measured"></option><option value="OBSERVED">OBSERVED</option><option value="NEEDS_REVIEW">NEEDS_REVIEW</option><option value="NOT_MEASURED">NOT_MEASURED</option></select></div><p id="factor-filter-count" class="meta" role="status" aria-live="polite"></p><div id="factor-catalog-list"></div></details></section><section class="panel" id="findings" hidden><h2><?=htmlspecialchars($dict['findings'],ENT_QUOTES,'UTF-8')?></h2><div class="action-filters" id="action-filters"><label id="priority-filter-label" for="priority-filter"></label> <select id="priority-filter" class="status"><option value="all"></option><option value="critical"></option><option value="high"></option><option value="medium"></option><option value="low"></option></select> <label id="status-filter-label" for="status-filter"></label> <select id="status-filter" class="status"><option value="all"></option><option value="NOT_STARTED"></option><option value="IN_PROGRESS"></option><option value="DONE"></option><option value="DISMISSED"></option></select> <label id="verification-filter-label" for="verification-filter"></label> <select id="verification-filter" class="status"><option value="all"></option><option value="verified"></option><option value="unverified"></option></select><p id="filtered-count" class="meta" role="status" aria-live="polite"></p></div><button id="filters-reset" type="button"></button><div id="actions"></div></section><section class="panel" id="verification" hidden><h2 id="verification-heading"></h2><p id="verification-description" class="meta"></p><button type="button" id="recheck-run"></button> <button type="button" id="verification-load"></button><p id="verification-message" role="status" aria-live="polite"></p><div id="verification-summary" class="grid"></div><div id="verification-details"></div></section><section class="panel"><h2><?=htmlspecialchars($dict['limitations'],ENT_QUOTES,'UTF-8')?></h2><p class="notice"><?=htmlspecialchars($dict['limitations_text'],ENT_QUOTES,'UTF-8')?></p></section><section class="panel" id="project-progress" hidden><h2 id="project-progress-title"></h2><button type="button" id="project-progress-load"></button><p id="project-progress-message" role="status" aria-live="polite"></p><div id="project-progress-metrics" class="grid"></div><p id="project-progress-limit" class="meta"></p></section></main>
 <script nonce="<?=htmlspecialchars($cspNonce,ENT_QUOTES,'UTF-8')?>">
 (()=>{'use strict';
 const t=<?=json_encode($dict,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE)?>;
@@ -144,14 +148,14 @@ recheckButton.addEventListener('click',async()=>{
 });
 
 const endpoint='/aivisiory/action-progress?lang='+encodeURIComponent(document.documentElement.lang);
-async function request(body){const url=endpoint+(body?'':'&'+scope);const opts={credentials:'same-origin',headers:{Accept:'application/json'}};
+async function request(body){const url=endpoint+'&factor_view=summary'+(body?'':'&'+scope);const opts={credentials:'same-origin',headers:{Accept:'application/json'}};
 if(body){opts.method='POST';opts.body=body;}
 const res=await fetch(url,opts);let data;try{data=await res.json();}catch{throw Error(t.bad_response);}
 if(data.error==='STALE_REPORT')throw Error(vt.outdated);
 if(data.error==='ACTION_PLAN_NOT_AVAILABLE')throw Error(planMissing);
 if(!res.ok||data.status!=='OK')throw Error(t.api_error+(data.error||res.status));return data;}
 const factorLabels={ru:{heading:'Покрытие 349 SEO/GEO-факторов',description:'Измерения — не подтверждение полного SEO-соответствия. Отсутствие данных не означает, что ошибок нет.',measured:'Измерено',missing:'Нет измерений',review:'Требуют проверки',categories:'Категории',catalog:'Все 349 факторов: доказательства и рекомендации',search:'Поиск факторов',status:'Статус фактора',showing:'Показано',source:'Источник',evidence:'Доказательства',recommendation:'Рекомендация',limitation:'Ограничение',none:'Измените поиск или фильтр.'},uk:{heading:'Покриття 349 SEO/GEO-факторів',description:'Вимірювання не доводять повної SEO-відповідності. Відсутність даних не означає відсутність проблем.',measured:'Виміряно',missing:'Без вимірювань',review:'Потребують перевірки',categories:'Категорії',catalog:'Усі 349 факторів: докази та рекомендації',search:'Пошук факторів',status:'Статус фактора',showing:'Показано',source:'Джерело',evidence:'Докази',recommendation:'Рекомендація',limitation:'Обмеження',none:'Змініть пошук або фільтр.'},en:{heading:'Coverage of 349 SEO/GEO factors',description:'Measurements do not prove complete SEO compliance. Missing data does not mean a factor passed.',measured:'Measured',missing:'Not measured',review:'Needs review',categories:'Categories',catalog:'All 349 factors: evidence and recommendations',search:'Search factors',status:'Factor status',showing:'Showing',source:'Source',evidence:'Evidence',recommendation:'Recommendation',limitation:'Limitation',none:'Change the search or filter.'}}[<?=json_encode($lang)?>];
-const factorGuide=<?=json_encode(\AIVisiory\Seo\FactorGuide::routes($lang),JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE)?>;
+let factorList=null,issueReferences=[];
 const issueServices=<?=json_encode(\AIVisiory\Seo\IssueLinks::routes(),JSON_THROW_ON_ERROR)?>;
 const serviceNames=<?=json_encode(array_map(static fn($s)=>\AIVisiory\ServiceWorkbench\Catalog::title($s['id'],$lang,[$s['id']=>$s]),\AIVisiory\ServiceWorkbench\Catalog::all()),JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE)?>;
 function issueLinks(card,key,rows,guide=null){
@@ -167,7 +171,7 @@ function issueLinks(card,key,rows,guide=null){
  }
  const primary={http_status:'A01',title:'B01',meta_description:'B02',h1:'B03',canonical:'A07',image_alt:'B14',html_lang:'N11',viewport:'A16'}[key];
  const peers=rows.filter(row=>row.factor_id!==key&&row.status==='NEEDS_REVIEW'&&
-  (services.length?issueServices[row.factor_id]?.[0]===services[0]:guide&&factorGuide[row.factor_id]?.service===guide.service));
+  (services.length?issueServices[row.factor_id]?.[0]===services[0]:guide&&row.service===guide.service));
  const target=rows.find(row=>row.factor_id===primary);
  for(const row of (target?[target,...peers.filter(peer=>peer!==target)]:peers).slice(0,2)){
   const id='factor-'+row.factor_id,a=el('a',row.factor_id+' · '+row.name+' →');a.href='#'+id;
@@ -185,7 +189,7 @@ function renderFactorCoverage(data){const section=document.getElementById('facto
  section.hidden=false;document.getElementById('factor-coverage-heading').textContent=factorLabels.heading;
  document.getElementById('factor-coverage-description').textContent=factorLabels.description;
  const metrics=document.getElementById('factor-coverage-metrics');metrics.replaceChildren();
- const complete=coverage.factors?.length===349;
+ const complete=coverage.has_catalog===true;issueReferences=coverage.links||[];
  for(const [suffix,label,value] of [['measured',factorLabels.measured,coverage.measured],['missing',factorLabels.missing,coverage.not_measured],['review',factorLabels.review,coverage.needs_review]]){
   const node=el(complete?'a':'div','','metric');
   if(complete){
@@ -197,20 +201,20 @@ function renderFactorCoverage(data){const section=document.getElementById('facto
  const categories=document.getElementById('factor-coverage-categories');categories.replaceChildren();
  categories.append(el('h3',factorLabels.categories));
  for(const [name,entry] of Object.entries(coverage.by_category||{})){categories.append(el('p',name+': '+String(entry.measured)+' / '+String(entry.total),'meta'));}
- const catalog=document.getElementById('factor-catalog'),rows=Array.isArray(coverage.factors)?coverage.factors:[];
- catalog.hidden=rows.length!==349;if(rows.length!==349)return;
+ const catalog=document.getElementById('factor-catalog');
+ catalog.hidden=!complete;
+ if(!complete||factorList)return;
  document.getElementById('factor-catalog-summary').textContent=factorLabels.catalog;
  const search=document.getElementById('factor-search'),status=document.getElementById('factor-status'),list=document.getElementById('factor-catalog-list');
  document.getElementById('factor-search-label').textContent=factorLabels.search;document.getElementById('factor-status-label').textContent=factorLabels.status;
  for(const option of status.options){if(option.value==='all')option.textContent=<?=json_encode(['en'=>'All','ru'=>'Все','uk'=>'Усі'][$lang])?>;else option.textContent=option.value==='measured'?factorLabels.measured:option.value==='OBSERVED'?({ru:'Наблюдения',uk:'Спостереження',en:'Observations'})[lang]:option.value==='NEEDS_REVIEW'?factorLabels.review:factorLabels.missing;}
- const order={NEEDS_REVIEW:0,OBSERVED:1,NOT_MEASURED:2};
- const ordered=[...rows].sort((a,b)=>order[a.status]-order[b.status]);
- const draw=()=>{const term=search.value.trim().toLocaleLowerCase();const filtered=ordered.filter(row=>(status.value==='all'||row.status===status.value||(status.value==='measured'&&['OBSERVED','NEEDS_REVIEW'].includes(row.status)))&&(!term||(String(row.factor_id)+' '+String(row.name)+' '+String(row.category)).toLocaleLowerCase().includes(term)));list.replaceChildren();document.getElementById('factor-filter-count').textContent=factorLabels.showing+': '+filtered.length+' / 349';
-  if(!filtered.length){list.append(el('p',factorLabels.none,'meta'));return;}
-  for(const row of filtered){const card=el('details','','item');card.id='factor-'+row.factor_id;
+ factorList=window.AivFactorList({
+  panel:catalog,input:search,status,list,count:document.getElementById('factor-filter-count'),
+  endpoint:()=>endpoint+'&factor_view=page&'+scope,
+  row(row){const card=el('details','','item');card.id='factor-'+row.factor_id;
    const statusText=[...status.options].find(opt=>opt.value===row.status)?.textContent||row.status;
    card.append(el('summary',String(row.factor_id)+' · '+String(row.name)+' — '+statusText));
-   const guide=factorGuide[row.factor_id];
+   const guide=row.guide;
    if(row.status==='NOT_MEASURED'&&guide){
     const params=new URLSearchParams({project_id:query.get('project_id'),lang,focus_service:guide.service});
     if(guide.page&&query.get('url_id'))params.set('url_id',query.get('url_id'));
@@ -220,16 +224,14 @@ function renderFactorCoverage(data){const section=document.getElementById('facto
     link.href='/aivisiory/analysis-workspace?'+params+'#service-workbench';
     tip.append(' · ',link);card.append(tip);
    }
-   issueLinks(card,row.factor_id,rows,guide);
-   const sources={HTML_ONLY:'HTML',HTTP_CAPTURE:({ru:'Ответ сервера',uk:'Відповідь сервера',en:'HTTP response'})[lang]};
-   card.append(el('p',factorLabels.source+': '+(sources[row.source]||guide?.input||'—'),'meta'));
+   issueLinks(card,row.factor_id,[row,...issueReferences.filter(item=>item.factor_id!==row.factor_id)],guide);
+   card.append(el('p',factorLabels.source+': '+(row.source_label||guide?.input||'—'),'meta'));
    if(Object.keys(row.evidence||{}).length){
     const facts=el('details','');facts.append(el('summary',factorLabels.evidence+' (JSON)'),el('p',JSON.stringify(row.evidence)));card.append(facts);
    }
    card.append(el('p',factorLabels.recommendation+': '+String(row.recommendation||'—')));
-   card.append(el('p',factorLabels.limitation+': '+String(row.limitation||'—'),'meta'));list.append(card);}
- };
- search.oninput=draw;status.onchange=draw;draw();
+   card.append(el('p',factorLabels.limitation+': '+String(row.limitation||'—'),'meta'));return card;}});
+ if(catalog.open)factorList.load();
 }
 function renderSnapshot(data){
  const section=document.getElementById('snapshot'),snapshot=data.snapshot;
@@ -339,7 +341,7 @@ if(verificationLoaded&&filterNodes.verification.value==='verified'&&filterNodes.
 }
 if(!plan.length){list.append(el('p',data.action_plan.length?empty:t.no_findings));return;}
 for(const raw of plan){const step=localStep(raw);const card=el('article','','item');card.id='action-'+step.finding_id;card.tabIndex=-1;card.append(el('div',(priority[step.priority]||step.priority)+' · '+step.finding_id,'priority'),el('h3',step.finding_id==='http_status'&&data.a01?data.a01.action:step.action),el('p',t.evidence+step.evidence),el('p',t.verify+step.verification,'meta'));
-issueLinks(card,step.finding_id,data.factor_coverage?.factors||[]);
+issueLinks(card,step.finding_id,issueReferences);
 if(step.status==='DONE'&&step.status_updated_at){card.append(el('p',({en:'Marked complete: ',ru:'Отмечено выполненным: ',uk:'Позначено виконаним: '})[<?=json_encode($lang)?>]+step.status_updated_at+' · '+({en:'Not independently verified',ru:'Не подтверждено повторной проверкой',uk:'Не підтверджено повторною перевіркою'})[<?=json_encode($lang)?>],'meta'));}
 const select=el('select','','status');select.setAttribute('aria-label',t.status+step.finding_id);
 for(const [value,label] of Object.entries(labels)){const option=el('option',label);option.value=value;select.append(option);}select.value=labels[step.status]?step.status:'NOT_STARTED';
@@ -379,17 +381,21 @@ function openFactorTarget(){
  const modes={'#factor-catalog':'all','#factor-review':'NEEDS_REVIEW','#factor-missing':'NOT_MEASURED','#factor-measured':'measured'};
  const mode=modes[location.hash];
  if(!mode&&!/^#factor-[A-P][0-9]{2}$/.test(location.hash))return;
+ if(!factorList)return;
  const filter=document.getElementById('factor-status');
  const targetId=location.hash.slice(1);
- if(mode||!document.getElementById(targetId)){
-  document.getElementById('factor-search').value='';
-  filter.value=mode||'all';filter.dispatchEvent(new Event('change'));
+ const existing=mode?null:document.getElementById(targetId);
+ catalog.open=true;
+ if(existing&&catalog.contains(existing)){
+  existing.open=true;existing.querySelector('summary').focus({preventScroll:true});existing.scrollIntoView({block:'start'});return;
  }
- const item=mode?catalog:document.getElementById(targetId);
- if(!item||!catalog.contains(item))return;
- catalog.open=true;item.open=true;
- (mode&&mode!=='all'?filter:item.querySelector('summary')).focus({preventScroll:true});
- item.scrollIntoView({block:'start'});
+ document.getElementById('factor-search').value=mode?'':targetId.slice(7);
+ filter.value=mode||'all';
+ factorList.load(false,mode?null:targetId);
+ if(mode){
+  (mode==='all'?catalog.querySelector('summary'):filter).focus({preventScroll:true});
+  catalog.scrollIntoView({block:'start'});
+ }
 }
 request(null).then(data=>{
  render(data);
@@ -416,6 +422,10 @@ const i18n={
 };const t=i18n[lang]||i18n.en;
 const section=document.getElementById('project-progress'),button=document.getElementById('project-progress-load'),msg=document.getElementById('project-progress-message'),metrics=document.getElementById('project-progress-metrics');
 if(!section||!button||!msg||!metrics)return;
+const compareAll=document.createElement('a');
+compareAll.href='/aivisiory/seo-action-workspace?'+new URLSearchParams({lang,project_id:project,progress:'1'});
+compareAll.textContent=({ru:'Сравнить все страницы',uk:'Порівняти всі сторінки',en:'Compare all pages'})[lang]+' →';
+button.before(compareAll,document.createElement('br'));
 section.hidden=false;document.getElementById('project-progress-title').textContent=t[0];button.textContent=t[1];document.getElementById('project-progress-limit').textContent=t[6];
 button.addEventListener('click',async function(){button.disabled=true;msg.textContent='…';metrics.replaceChildren();
 try{const response=await fetch('/aivisiory/project-effectiveness?'+new URLSearchParams({project_id:project}),{credentials:'same-origin',headers:{'Accept':'application/json'}});

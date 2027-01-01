@@ -41,7 +41,8 @@ with sync_playwright() as pw:
         total = int(link.inner_text().split('·')[-1].split('/')[0])
         link.click()
         expect(p.locator('#factor-catalog[open] #factor-status')).to_have_value(mode, timeout=12000)
-        expect(p.locator('#factor-catalog-list > details')).to_have_count(total)
+        expect(p.locator('#factor-filter-count')).to_have_attribute('data-total',str(total))
+        expect(p.locator('#factor-catalog-list > details')).to_have_count(min(25,total))
         for target, expected in [('measured','measured'), ('missing','NOT_MEASURED'), ('review','NEEDS_REVIEW')]:
             p.locator('#factor-search').fill('A01')
             tile = p.locator(f'#factor-coverage-metrics a[href="#factor-{target}"]')
@@ -49,7 +50,41 @@ with sync_playwright() as pw:
             tile.click()
             expect(p.locator('#factor-status')).to_have_value(expected)
             expect(p.locator('#factor-search')).to_have_value('')
-            expect(p.locator('#factor-catalog-list > details')).to_have_count(amount)
+            expect(p.locator('#factor-filter-count')).to_have_attribute('data-total',str(amount))
+            expect(p.locator('#factor-catalog-list > details')).to_have_count(min(25,amount))
+        if lang=='ru':
+            p.select_option('#factor-status','all')
+            expect(p.locator('#factor-filter-count')).to_have_attribute('data-total','349')
+            p.select_option('#factor-search-sort','id-desc')
+            expect(p.locator('#factor-catalog-list > details').first).to_have_id(re.compile('factor-P[0-9]+'))
+            for n in range(2,15):
+                p.click('#factor-search-more')
+                expect(p.locator('#factor-catalog-list > details')).to_have_count(min(25*n,349))
+            expect(p.locator('#factor-search-more')).to_be_hidden()
+            ids=p.locator('#factor-catalog-list > details').evaluate_all('(nodes)=>nodes.map(n=>n.id)')
+            assert ids==sorted(set(ids),reverse=True) and len(ids)==349
+            # Closing within the debounce window must not leave 349 stale rows on reopening.
+            p.locator('#factor-catalog').evaluate("""panel=>{
+                const input=panel.querySelector('#factor-search');
+                input.value="A01";
+                input.dispatchEvent(new Event('input',{bubbles:true}));
+                panel.open=false;
+            }""")
+            p.wait_for_timeout(310)
+            p.locator('#factor-catalog > summary').first.click()
+            expect(p.locator('#factor-catalog-list > details')).to_have_count(1)
+            expect(p.locator('#factor-catalog-list > details')).to_have_id('factor-A01')
+            p.fill('#factor-search','%_')
+            expect(p.locator('#factor-filter-count')).to_have_attribute('data-total','0')
+            p.fill('#factor-search','a01')
+            expect(p.locator('#factor-filter-count')).to_have_attribute('data-total','1')
+            expect(p.locator('#factor-catalog-list > details')).to_have_id('factor-A01')
+            api=base+'/aivisiory/action-progress?'+urlsplit(p.url).query
+            small=p.request.get(api+'&factor_view=summary').json()['factor_coverage']
+            assert small['has_catalog'] and 'factors' not in small and 'evidence' not in str(small['links'])
+            for invalid in ['factor_sort=sql','factor_state=none','factor_blocks=2','factor_page=15','factor_q[]=bad']:
+                assert p.request.get(api+'&factor_view=page&'+invalid).status==422
+            print('PASS 349 distinct factors, 14 pages, deep link, filtered counts and invalid input')
         task = p.locator('#action-h1 .av-issue-links')
         related = task.locator('a[href*="focus_service=content"]')
         expect(related).to_have_count(1)

@@ -52,7 +52,7 @@ async function check(engine) {
         assert.equal(union.length,88);
         assert.equal(new Set(union).size,88);
         await page.locator('#menu-steps button[data-tier="0"]').click();
-        assert.equal(await page.evaluate(()=>Object.keys(JSON.parse(document.getElementById('factor-index-data').textContent)).length),349);
+        assert.equal((await page.locator('#page-factor-index .menu-total').textContent()).trim(),'349');
         const input = page.locator('#service-search');
         assert(await input.isVisible());
         for (const {id} of catalog) {

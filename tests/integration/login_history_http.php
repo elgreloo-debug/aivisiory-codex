@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/../support/LargeDatasetFixture.php';
+require_once __DIR__.'/../../src/Security.php';
 use AIVisiory\Security\Security;
 if(getenv('AIVISIORY_DISPOSABLE_DB')!=='YES')exit(77);
 $f=new LargeDatasetFixture();$dir=sys_get_temp_dir().'/login-history-'.bin2hex(random_bytes(8));mkdir($dir,0700);$process=null;$n=0;
@@ -25,20 +26,47 @@ try{
     $locale=$lang==='ua'?'uk':$lang;
     [$code,$html]=readHistory($url.$lang,$cookie);
     verifyHistory($code===200 && str_contains($html,'lang="'.$locale.'"') && str_contains($html,$title),'locale '.$lang);
-    verifyHistory(substr_count($html,'<th scope="col">')===4 && str_contains($html,'aria-labelledby="history"'),'headers');
+    verifyHistory(substr_count($html,'<th scope="col"')===4 && substr_count($html,'data-grid-sort=')===4 &&
+        str_contains($html,'<caption>'.$title.'</caption>')&&str_contains($html,'aria-sort="descending"'),'headers');
     verifyHistory(substr_count($html,'<td>'.$method.'</td>')===50 && !str_contains($html,'Google'),'tenant isolation');
     verifyHistory(str_contains(readHistory("$base/account/admin?lang=$lang",$cookie)[1],'/admin-logins?lang='.$locale),'account link');
  }
- foreach([50,1] as $count){
-    verifyHistory(preg_match('/&amp;before=(\d+)/',$html,$matches)===1,'older link');
-    [$status,$html]=readHistory($url.'en&before='.$matches[1],$cookie);
-    verifyHistory($status===200 && substr_count($html,'<td>Password</td>')===$count,'page size');
+ foreach([2=>50,3=>1] as $number=>$count){
+    verifyHistory(str_contains($html,'data-grid-more')&&str_contains($html,'login_page='.$number),'next page');
+    [$status,$html]=readHistory($url.'en&login_page='.$number,$cookie);
+    verifyHistory($status===200&&substr_count($html,'<td>Password</td>')===$count,'page size');
  }
- verifyHistory(!str_contains($html,'&amp;before=') && str_contains($html,'Registration'),'oldest row');
+ verifyHistory(!str_contains($html,'data-grid-more')&&str_contains($html,'Registration'),'oldest row');
+ $cursor=$f->db->prepare('SELECT id FROM login_events WHERE tenant_id=? ORDER BY id LIMIT 1 OFFSET 50');
+ $cursor->execute([$f->tenant]);
+ $before=$cursor->fetchColumn();
+ foreach(['asc','desc'] as $direction){
+    [$status,$html]=readHistory($url.'en&order='.$direction.'&before='.$before,$cookie);
+    verifyHistory($status===200&&substr_count($html,'<td>Password</td>')===50&&
+        str_contains($html,'Registration')===($direction==='desc'),'old ID cursor '.$direction);
+ }
+ foreach(['email','method','event','date'] as $column){
+    foreach(['asc','desc'] as $direction){
+        [$code,$body]=readHistory($url.'en&login_fragment=1&login_sort='.$column.'&login_dir='.$direction.'&login_page=2',$cookie);
+        verifyHistory($code===200&&str_starts_with($body,'<div data-grid-result="login_" data-offset="50" data-total="101"')&&
+            substr_count($body,'data-row-id=')===50&&str_contains($body,'data-sort="'.$column.'" data-dir="'.$direction.'"')&&
+            !str_contains($body,'<script')&&!str_contains($body,'Google'),'isolated sorted fragment '.$column.' '.$direction);
+    }
+ }
+ foreach(['login_q[]=x','login_sort=unknown','login_dir=bad','login_fragment=1&login_blocks=2','login_page=0'] as $bad){
+    verifyHistory(readHistory($url.'en&'.$bad,$cookie)[0]===400,'invalid live request');
+ }
+ foreach(['ru'=>'Регистрация','ua'=>'Реєстрація','en'=>'Registration'] as $locale=>$label){
+    $html=readHistory($url.$locale.'&login_fragment=1&login_q='.rawurlencode($label),$cookie)[1];
+    verifyHistory(substr_count($html,'data-row-id=')===1&&str_contains($html,'<td>'.$label.'</td>'),'localized event '.$locale);
+ }
+ verifyHistory(!str_contains(readHistory($url.'en&login_q='.rawurlencode('%_'),$cookie)[1],'data-row-id='),'literal wildcards');
+ verifyHistory(readHistory($url.'en&q='.str_repeat('a',200),$cookie)[0]===200,'long legacy search');
+ verifyHistory(readHistory($url.'en&login_fragment=1','')[0]===403,'guest fragment denied');
  foreach(['0','-1','18446744073709551616','1.2'] as $bad) verifyHistory(readHistory($url.'en&before='.$bad,$cookie)[0]===400,'invalid cursor');
  verifyHistory(str_contains(readHistory($url.'en&order=asc',$cookie)[1],'Registration'),'oldest first');
  verifyHistory(substr_count(readHistory($url.'en&q=registered',$cookie)[1],'<td>Password</td>')===1,'event search');
- verifyHistory(str_contains(readHistory($url.'en&q=google',$cookie)[1],'No events found.'),'tenant scoped search');
+ verifyHistory(str_contains(readHistory($url.'en&q=google',$cookie)[1],'No matches. Try another search.'),'tenant scoped search');
  verifyHistory(readHistory($url.'en&q[]=x',$cookie)[0]===400,'invalid search');
  verifyHistory(readHistory($url.'en&order=bad',$cookie)[0]===400,'invalid order');
  if(($argv[1]??'')==='--100k'){
@@ -53,12 +81,13 @@ try{
   $stmt->execute([$f->tenant]);
   $end=$stmt->fetchColumn();
   $html=readHistory($url.'en&before='.$end,$cookie)[1];
-  verifyHistory(substr_count($html,'<td>Password</td>')===50 && str_contains($html,'Registration')&&!str_contains($html,'&amp;before='),'100k last page');
+  verifyHistory(substr_count($html,'<td>Password</td>')===50 && str_contains($html,'Registration')&&!str_contains($html,'data-grid-more'),'100k last page');
   verifyHistory(substr_count(readHistory($url.'en&q=registered',$cookie)[1],'<td>Password</td>')===1,'100k oldest by search');
   verifyHistory(str_contains(readHistory($url.'en&order=asc',$cookie)[1],'Registration'),'100k reverse');
  }
  $f->db->prepare("UPDATE tenant_memberships SET role='member' WHERE tenant_id=? AND user_id=?")->execute([$f->tenant,$f->user]);
  verifyHistory(readHistory($url.'en',$cookie)[0]===403,'revoked admin denied');
+ verifyHistory(readHistory($url.'en&login_fragment=1',$cookie)[0]===403,'revoked admin fragment denied');
 }finally{
  if(is_resource($process)){proc_terminate($process);proc_close($process);}
  foreach([$other??null,$f] as $fixture)if($fixture){

@@ -473,8 +473,12 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                         print('PASS page switch',locale,flush=True)
                         continue
                     if '--source-journey' in sys.argv:
-                        labels=json.loads(tab.locator('#factor-index-data').text_content())
-                        assert len(labels)==349 and labels['A01']=={'ru':'Коды ответа HTTP','uk':'Коди відповіді HTTP','en':'HTTP status codes'}[locale],labels['A01']
+                        tab.locator('#page-factor-index').evaluate('(d)=>d.open=true')
+                        expect(tab.locator('#factor-matches')).to_have_attribute('data-total','349')
+                        tab.locator('#factor-lookup').fill('A01')
+                        expect(tab.locator('#factor-matches')).to_have_attribute('data-total','1')
+                        expect(tab.locator('#factor-index-rows li')).to_contain_text({'ru':'Коды ответа HTTP','uk':'Коди відповіді HTTP','en':'HTTP status codes'}[locale])
+                        tab.locator('#page-factor-index').evaluate('(d)=>d.open=false')
                         panel=tab.locator('#client-launch')
                         html='<html><head><title>Tea</title></head><body><main><p>Tea is a drink.</p><button>Tea</button><img src="/image.jpg"></main></body></html>'
                         if locale=='ru':

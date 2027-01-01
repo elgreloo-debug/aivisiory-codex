@@ -17,6 +17,7 @@ final class SeoOutcomeReport {
    $comparison=$r['comparison']??null;
    if(!is_array($comparison)||!in_array($comparison['status']??null,['OBSERVED_CHANGE','INSUFFICIENT_DATA','NOT_COMPARABLE'],true))throw new \InvalidArgumentException('INVALID_COMPARISON');
    $item=['source'=>strtoupper($source),'metric'=>$metric,'status'=>$comparison['status'],'before_period'=>$r['before_period']??null,'after_period'=>$r['after_period']??null];
+   if($metric==='revenue'&&is_string($r['currency']??null)&&preg_match('/^[A-Z]{3}$/D',$r['currency']))$item['currency']=$r['currency'];
    if($comparison['status']==='OBSERVED_CHANGE'){
     $change=ImpactCalculator::change($comparison['before']??null,$comparison['after']??null,$metric);
     foreach(['before','after','delta','relative_pct','direction','percentage_points'] as $field)$item[$field]=$change[$field];

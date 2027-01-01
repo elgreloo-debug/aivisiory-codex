@@ -1,0 +1,14 @@
+main .operator-search{display:flex;flex-wrap:wrap;align-items:end;gap:.8rem;margin-block:.8rem 1.2rem}
+main .operator-search label{display:grid;gap:.35rem;min-width:0;max-width:100%}
+main .operator-search label:first-of-type{flex:1 1 18rem}
+main .operator-search :is(input,select,button){box-sizing:border-box;min-height:44px;padding:.55rem .75rem;font:inherit;max-width:100%;min-width:0}
+main .operator-search :is(input,select){width:100%;border:1px solid #c9cee6;border-radius:.55rem;background:white;color:#222844}
+main .operator-search button{border:1px solid #5543d1;background:#5543d1;color:white;border-radius:.55rem}
+main [data-operator-list] .table-scroll :is(th,td){padding:.7rem;text-align:start;vertical-align:top}
+main [data-operator-list] td{overflow-wrap:anywhere;min-width:7rem}
+main [data-operator-list] td:last-child{min-width:10rem}
+main [data-operator-list] .grid-more{text-decoration:none}
+main [data-operator-list] [aria-disabled=true]{opacity:.7;cursor:progress}
+main [data-operator-list][aria-busy] .operator-search button:before{content:"";width:.85em;height:.85em;border:2px solid currentColor;border-right-color:transparent;display:inline-block;border-radius:50%;margin-inline-end:.5em;animation:aiv-grid-spin .7s linear infinite}
+@media (prefers-reduced-motion:reduce){main [data-operator-list][aria-busy] .operator-search button:before{animation:none}}
+@media(max-width:640px){main .operator-search :is(label,button){flex:1 1 100%}body.operator-refunds main{padding:12px}body.operator-refunds .panel{padding:14px}}

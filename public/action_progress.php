@@ -17,6 +17,8 @@ use AIVisiory\Seo\ActionProgress;
 use AIVisiory\Seo\ActionProgressRepository;
 use AIVisiory\Seo\ActionReportFreshness;
 use AIVisiory\Seo\StoredFactorCoverage;
+use AIVisiory\Seo\FactorCatalogPage;
+require_once __DIR__.'/../src/Seo/FactorCatalogPage.php';
 Security::headers();
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -38,6 +40,10 @@ try {
   if($id===false)throw new InvalidArgumentException('INVALID_SELECTION');
   $ids[$key]=$id;
  }
+ if($method==='GET')session_write_close();
+ $factorView=$_GET['factor_view']??'full';
+ if(!in_array($factorView,['summary','page','full'],true)||($factorView==='page'&&$method!=='GET'))
+  throw new InvalidArgumentException('INVALID_FACTOR_VIEW');
  $db=Db::connect();
  $tenant=$identity['tenant_id'];$user=$identity['user_id'];$project=$ids['project_id'];$url=$ids['url_id'];
  if(!Security::projectAccess($db,$tenant,$user,$project)||!Security::urlAccess($db,$tenant,$project,$url))throw new RuntimeException('FORBIDDEN');
@@ -62,6 +68,14 @@ try {
  }
  if(!is_array($report['action_plan']??null)){
   http_response_code(409);echo json_encode(['error'=>'ACTION_PLAN_NOT_AVAILABLE']);exit;
+ }
+ if($factorView==='page'){
+  $coverage=StoredFactorCoverage::read($report);
+  if(!$coverage)throw new InvalidArgumentException('NO_CATALOG');
+  $page=FactorCatalogPage::read($db,$coverage,$input,$lang);
+  echo json_encode(['status'=>'OK','check_id'=>$ids['check_id'],'url_id'=>$url,'project_id'=>$project]+$page,
+      JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
+  exit;
  }
  $repo=new ActionProgressRepository($db);
  if($method==='POST'){
@@ -91,9 +105,11 @@ try {
   if(!is_array($check)||!is_string($check['id']??null)||!is_string($check['evidence']??null))continue;
   $checks[]=array_intersect_key($check,array_flip(['id','status','evidence','recommendation']));
  }
+ $coverage=StoredFactorCoverage::read($report);
+ $coverage=$factorView==='summary'?FactorCatalogPage::summary($coverage,$lang):\AIVisiory\Seo\FactorLocale::coverage($coverage,$lang);
  echo json_encode(['status'=>'OK','check_id'=>$ids['check_id'],'latest_check_id'=>$latest,
   'snapshot'=>['url'=>$report['url']??'','checked_at'=>$stored['checked_at'],'checks'=>$checks],
-  'action_plan'=>$report['action_plan'],'completion'=>$report['completion'],'a01'=>$a01,'factor_coverage'=>\AIVisiory\Seo\FactorLocale::coverage(StoredFactorCoverage::read($report),$lang)],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
+  'action_plan'=>$report['action_plan'],'completion'=>$report['completion'],'a01'=>$a01,'factor_coverage'=>$coverage],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
 }catch(\DomainException $e){http_response_code(409);echo json_encode(['error'=>'STALE_REPORT']);}
 catch(InvalidArgumentException $e){http_response_code(422);echo json_encode(['error'=>'INVALID_REQUEST']);}
 catch(Throwable $e){

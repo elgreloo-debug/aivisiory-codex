@@ -44,6 +44,8 @@ final class ArchivePage {
   return $params;
  }
 
+ public function cursor(string $rel):array { return $this->links[$rel]??[]; }
+
  // Only server-defined expressions enter SQL. The cursor is a position, never a scope.
  private function seek(\PDO $db,string $query,array $params,array $fields):array {
   $reverse=$this->move==='prev';

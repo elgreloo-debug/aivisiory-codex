@@ -21,3 +21,22 @@ $can=['service'=>'cannibalization','source'=>'USER_SUPPLIED_KEYWORD_TARGETS','re
 $gap=['service'=>'content_gaps','source'=>'USER_SUPPLIED_DATA','result'=>['target_url'=>'https://example.org/deep','gap_count'=>2,'lexical_clusters'=>['brake pads'=>['brake pads front','brake pads rear']]]];
 $r=X::attach($r,$can,$gap);ok400($r['canonical_factor_report']['factors']['B26']['evidence']['declared_intent_breakdown']['DIFFERENT_DECLARED_INTENTS']===1,'intent evidence');ok400($r['canonical_factor_report']['factors']['B27']['evidence']['lexical_cluster_count']===1,'cluster evidence');ok400(count($r['actionable_summary']['findings'])===3,'three actionable findings');
 echo "PASS v400 integrated graph, intent and content gap report\n";
+
+require_once __DIR__.'/../src/Seo/StoredFactorCoverage.php';
+$coverage=\AIVisiory\Seo\StoredFactorCoverage::read($r);
+ok400(is_array($coverage)&&count($coverage['factors'])===349,'preserve stored cross-page coverage');
+ok400($coverage['measured']===$r['factor_coverage_summary']['measured_total'],'actual measured total');
+foreach(['source','summary','category','status','id'] as $change){
+ $changed=$r;
+ $entry=&$changed['canonical_factor_report']['factors']['A19'];
+ match($change){
+  'source'=>$entry['source']='OTHER',
+  'summary'=>$changed['factor_coverage_summary']['by_source']=['HTML_ONLY'=>$coverage['measured']],
+  'category'=>$entry['category']='B On-Page SEO',
+  'status'=>$entry['status']='NOT_MEASURED',
+  'id'=>$entry['factor_id']='P99',
+ };
+ unset($entry);
+ ok400(\AIVisiory\Seo\StoredFactorCoverage::read($changed)===null,'reject inconsistent '.$change);
+}
+echo "PASS project factor sources and mismatching totals, IDs and categories\n";

@@ -55,7 +55,7 @@ with sync_playwright() as pw:
  p.locator('#client-services>summary').click()
  p.locator('.client-rail [data-page-target=page-factor-index]').click()
  p.wait_for_selector('#factor-index-rows a',timeout=10000)
- assert p.locator('#factor-index-rows a').count()==349
+ assert p.locator('#factor-index-rows a').count()==25 and p.locator('#factor-matches').get_attribute('data-total')=='349'
  print('factors',p.locator('#factor-index-rows a').count())
  go(url+'dashboard?lang=ru&project_id='+e['PROJECT'])
  p.locator('#client-services>summary').click()

@@ -59,15 +59,21 @@ with sync_playwright() as pw:
     assert links_keep(env['URLID'])
     p.locator('#page-factor-index > summary').click()
     p.wait_for_selector('#factor-open:visible')
-    assert p.locator('#factor-index-rows a').count()==349
+    assert p.locator('#factor-index-rows a').count()==25
+    assert p.locator('#factor-matches').get_attribute('data-total')=='349'
+    p.click('#factor-lookup-more')
+    p.wait_for_selector('#factor-index-rows li:nth-child(50) a')
+    assert p.locator('#factor-index-rows a').count()==50
     factor=p.locator('#factor-lookup')
     factor.fill('A01')
+    p.locator('#factor-matches[data-total="1"]').wait_for()
     assert p.locator('#factor-index-rows a').count()==1
     path=p.locator('#factor-index-rows a').first.get_attribute('href')
     assert path.endswith('#factor-A01') and 'url_id='+env['URLID'] in path
-    assert p.goto(path).status==200
+    p.locator('#factor-index-rows a').first.click()
     p.wait_for_selector('#factor-catalog[open] #factor-A01[open]')
-    assert p.locator('#factor-catalog-list > details').count()==349
+    assert p.url.endswith(path)
+    assert p.locator('#factor-catalog-list > details').count()==1
     assert p.goto(selected).status==200
     assert p.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
     print('PASS page menu, 349 factors, evidence link and page identity')

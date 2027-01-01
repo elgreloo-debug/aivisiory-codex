@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Seo;
+require_once __DIR__.'/FactorCoverageSummary.php';
+require_once __DIR__.'/FactorLocale.php';
 /** Read-only, bounded view of the coverage already persisted with a page check. */
 final class StoredFactorCoverage {
  public static function read(array $report): ?array {
@@ -40,7 +42,7 @@ final class StoredFactorCoverage {
   if(!is_array($sources))return null;
   $sourceTotal=0;
   foreach($sources as $source=>$amount){
-   if(!in_array($source,['HTML_ONLY','HTTP_CAPTURE'],true)||!is_int($amount)||$amount<1)return null;
+   if(!in_array($source,FactorCoverageSummary::MEASURED_SOURCES,true)||!is_int($amount)||$amount<1)return null;
    $sourceTotal+=$amount;
   }
   if($sourceTotal!==$measured)return null;
@@ -49,9 +51,23 @@ final class StoredFactorCoverage {
   if(!is_int($reviewCount)||$reviewCount!==$counts['NEEDS_REVIEW']||!is_array($reviewItems)||count($reviewItems)!==$reviewCount)return null;
   ksort($categories);
   $factors=[];$rows=$report['canonical_factor_report']['factors']??null;
-  if(is_array($rows)&&count($rows)===349){
+  // Summary-only queries in the dashboard do not fetch full reports. When a catalog is
+  // present it must support the same totals, categories, sources and review links.
+  if(isset($report['canonical_factor_report'])){
+   if(!is_array($rows)||count($rows)!==349)return null;
+   try{$actual=FactorCoverageSummary::build($report['canonical_factor_report']);}
+   catch(\InvalidArgumentException|\TypeError){return null;}
+   foreach(['by_source','by_category','status_counts'] as $field){
+    if($actual[$field]!=$summary[$field])return null;
+   }
+   $ids=array_column($reviewItems,'factor_id');
+   $expected=array_column($actual['review_items'],'factor_id');
+   sort($ids);sort($expected);
+   if($ids!==$expected)return null;
+   $canonical=FactorLocale::names('en');
+   if(array_diff_key($canonical,$rows)||array_diff_key($rows,$canonical))return null;
    foreach($rows as $id=>$row){
-    if(!is_string($id)||!preg_match('/^[A-P][0-9]{2}$/D',$id)||!is_array($row)||($row['factor_id']??null)!==$id||!in_array($row['status']??null,['OBSERVED','NEEDS_REVIEW','NOT_MEASURED'],true))return null;
+    if(!is_string($id)||($row['category'][0]??null)!==$id[0]||!preg_match('/^[A-P][0-9]{2}$/D',$id)||!is_array($row)||($row['factor_id']??null)!==$id||!in_array($row['status']??null,['OBSERVED','NEEDS_REVIEW','NOT_MEASURED'],true))return null;
     $recommendation=$row['recommendation']??null;
     $factors[]=['factor_id'=>$id,'category'=>$row['category']??'', 'name'=>$row['name']??$id,'status'=>$row['status'],
      'source'=>$row['source']??null,'evidence'=>is_array($row['evidence']??null)?$row['evidence']:[],

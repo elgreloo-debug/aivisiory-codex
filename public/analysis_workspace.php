@@ -59,6 +59,17 @@ try {
  $projectPage=ProjectRepository::activePage($db,$id['tenant_id'],$id['user_id'],$integer('project_page'));
  $project=isset($_GET['project_id'])?$integer('project_id'):(int)($projectPage['items'][0]['id']??0);$active=$project>0?ProjectRepository::activeProject($db,$id['tenant_id'],$id['user_id'],$project):null;
  if($project&&!$active)throw new RuntimeException('FORBIDDEN');
+ if(isset($_GET['factor_index'])){
+  if($_SERVER['REQUEST_METHOD']!=='GET'||$_GET['factor_index']!=='1'||!isset($_GET['project_id'])||!$project)
+   throw new InvalidArgumentException('INVALID_SELECTION');
+  session_write_close();
+  require_once __DIR__.'/../src/Seo/FactorCatalogPage.php';
+  $directory=\AIVisiory\Seo\FactorCatalogPage::directory($db,$id['tenant_id'],$project,
+   isset($_GET['url_id'])?$integer('url_id'):0,$_GET,$lang);
+  header('Content-Type: application/json; charset=utf-8');
+  echo json_encode($directory,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
+  exit;
+ }
  if($keywordsRequest){
   require_once __DIR__.'/../src/Seo/PageKeywordPanel.php';
   \AIVisiory\Seo\PageKeywordPanel::respond($db,$id['tenant_id'],$id['user_id'],$project,$integer('url_id'),$active['hostname']);

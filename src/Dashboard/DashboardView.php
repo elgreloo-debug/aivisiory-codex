@@ -242,6 +242,8 @@ final class DashboardView {
   if ($selectedId) {
    $planLabel=['ru'=>'SEO-план проекта','en'=>'Project SEO plan','uk'=>'SEO-план проєкту'][$locale];
    $workspaceNav.='<a id="project-plan" href="/aivisiory/seo-action-workspace'.$e($projectQuery).'&amp;plan=1">'.$planLabel.'</a>';
+   $compareLabel=['ru'=>'Изменения по страницам','uk'=>'Зміни за сторінками','en'=>'Changes by page'][$locale];
+   $workspaceNav.='<a id="project-progress-link" href="/aivisiory/seo-action-workspace'.$e($projectQuery).'&amp;progress=1">'.$compareLabel.'</a>';
   }
   $workspaceNav.='</nav>';
   if(isset($scope['all_options'])){

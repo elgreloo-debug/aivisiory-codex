@@ -129,10 +129,10 @@ final class Menu {
 </div>
 <p id="factor-matches" role="status"></p>
 <p id="factor-input-guide" hidden></p>
-<script type="application/json" id="factor-input-data"><?=json_encode(\AIVisiory\Seo\FactorGuide::routes($lang),JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE)?></script>
 <ol id="factor-index-rows"></ol>
-<script type="application/json" id="factor-index-data"><?=json_encode($factors,JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE)?></script>
-<noscript><ol><?php foreach($factors as $id=>$name):?><li><?=$e($id.' · '.$name)?></li><?php endforeach?></ol></noscript>
+<link rel="stylesheet" href="/aivisiory/assets/css/factor-list.css">
+<script src="/aivisiory/assets/js/factor-list.js"></script>
+<noscript><p><?=$t('Включите JavaScript для поиска по факторам.','Увімкніть JavaScript для пошуку за факторами.','Enable JavaScript to search factors.')?></p></noscript>
 </details>
 <?php
     }

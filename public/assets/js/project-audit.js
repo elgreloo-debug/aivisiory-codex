@@ -107,34 +107,47 @@
     }).observe(feedback,{childList:true});
   }
   const index=$('page-factor-index');
-  if(index && selected){
-    const names=JSON.parse($('factor-index-data').textContent);
-    const guide=$('factor-input-guide'),routes=JSON.parse($('factor-input-data')?.textContent||'{}');
-    const ids=Object.keys(names),lookup=$('factor-lookup'),state=$('factor-state');
-    const note=$('factor-page-note'),open=$('factor-open'),list=$('factor-index-rows');
+  if(index&&selected){
+    const guide=$('factor-input-guide'),lookup=$('factor-lookup'),state=$('factor-state');
+    const note=$('factor-page-note'),open=$('factor-open'),rows=$('factor-index-rows');
     const labels=Object.fromEntries([...state.options].map(o=>[o.value,o.textContent]));
-    const rank={NEEDS_REVIEW:0,OBSERVED:1,NOT_MEASURED:2};
-    let results=null,request=null;
-    const draw=()=>{
-      const query=lookup.value.trim().toLowerCase();
-      const matches=ids.filter(id=>(state.value==='all'||results?.[id]?.status===state.value)
-        &&(id+' '+names[id]).toLowerCase().includes(query));
-      if(results)matches.sort((a,b)=>rank[results[a].status]-rank[results[b].status]);
-      const items=document.createDocumentFragment();
-      for(const id of matches){
-        const item=document.createElement('li'),title=document.createElement(results?'a':'span');
-        if(results)title.href=open.href.split('#')[0]+'#factor-'+id;
-        const code=document.createElement('b');code.textContent=id;
-        title.append(code,' ',names[id]);item.append(title);
-        if(results){
+    const report=check=>'/aivisiory/seo-action-workspace?'+new URLSearchParams({
+      project_id:root.dataset.project,url_id:selected.value,lang,check_id:check
+    });
+    const results=window.AivFactorList({
+      panel:index,input:lookup,status:state,list:rows,count:$('factor-matches'),directory:true,
+      endpoint(){
+        const params=new URLSearchParams({factor_index:'1',lang,project_id:root.dataset.project});
+        if(Number(selected.value)>0)params.set('url_id',selected.value);
+        return '/aivisiory/analysis-workspace?'+params;
+      },
+      row(row,data){
+        const li=document.createElement('li'),title=document.createElement(data.check_id?'a':'span');
+        if(data.check_id)title.href=report(data.check_id)+'#factor-'+row.factor_id;
+        const code=document.createElement('b');code.textContent=row.factor_id;
+        title.append(code,' ',row.name);li.append(title);
+        if(data.check_id){
           const pill=document.createElement('small');
-          pill.dataset.result=results[id].status;pill.textContent=labels[pill.dataset.result];item.append(pill);
+          pill.dataset.result=row.status;pill.textContent=labels[row.status];li.append(pill);
         }
-        items.append(item);
-      }
-      if(guide){
-        const route=matches.length===1?routes[matches[0]]:null;
-        guide.hidden=!route;guide.replaceChildren();
+        return li;
+      },
+      describe(data){
+        guide.replaceChildren();guide.hidden=true;
+        state.disabled=!data?.check_id;
+        open.hidden=!data?.check_id;
+        if(data?.check_id){
+          open.href=report(data.check_id)+'#factor-catalog';
+          const counts=data.counts;
+          note.textContent=[data.checked_at+' UTC',labels.NEEDS_REVIEW+' '+counts.needs_review,
+            labels.OBSERVED+' '+counts.observed,labels.NOT_MEASURED+' '+counts.not_measured].join(' · ');
+        }else{
+          open.removeAttribute('href');
+          note.textContent=!data||data.unavailable?t('Результаты недоступны.','Результати недоступні.','Results unavailable.'):
+            Number(selected.value)>0?t('Для этой страницы пока нет проверки.','Ця сторінка ще не перевірена.','No saved check for this page.'):
+            t('Выберите страницу для проверки.','Виберіть сторінку для перевірки.','Choose a page to check.');
+        }
+        const route=data?.total===1&&data.items[0]?.guide;
         if(route){
           const link=document.createElement('a');
           const params=new URLSearchParams({project_id:root.dataset.project,lang,focus_service:route.service});
@@ -142,68 +155,24 @@
           link.href='/aivisiory/analysis-workspace?'+params+'#service-workbench';
           link.textContent=route.title+' →';
           guide.append(route.input+' · ',link);
+          guide.hidden=false;
         }
       }
-      list.replaceChildren(items);
-      $('factor-matches').textContent=t('Показано','Показано','Showing')+' '+matches.length+' / '+ids.length;
-    };
-    const reset=()=>{
-      request?.abort();request=null;results=null;state.disabled=true;state.value='all';
-      open.hidden=true;open.removeAttribute('href');list.replaceChildren();
+    });
+    function reset(){
+      results.clear();state.disabled=true;state.value='all';
+      open.hidden=true;open.removeAttribute('href');
+      guide.hidden=true;guide.replaceChildren();
       $('factor-page-name').textContent=$('selected-url')?.textContent||'';
       $('factor-run').href=Number(selected.value)>0?'#check-page':'#page-intake';
-      note.textContent=t('Выберите страницу для проверки.','Виберіть сторінку для перевірки.','Choose a page to check.');
-      if(index.open)draw();
-    };
-    const load=async()=>{
-      reset();
-      const id=selected.value,url=$('factor-page-name').textContent;
-      if(!index.open||!/^[1-9][0-9]*$/.test(id))return;
-      const current=request=new AbortController();
-      const params=new URLSearchParams({project_id:root.dataset.project,url_id:id});
-      const get=async()=>{
-        const response=await fetch('/aivisiory/page-check-history?'+params,{signal:current.signal,credentials:'same-origin',cache:'no-store'});
-        if(!response.ok)throw Error();
-        return response.json();
-      };
-      note.textContent=t('Загружаем последнюю проверку…','Завантажуємо останню перевірку…','Loading the latest check…');
-      try{
-        const {history}=await get();
-        if(current!==request)return;
-        if(!Array.isArray(history))throw Error();
-        if(!history.length){
-          note.textContent=t('Для этого URL ещё нет сохранённой проверки. Показаны все факторы без оценок.',
-            'Для цієї сторінки ще немає збереженої перевірки. Показано всі фактори без оцінок.',
-            'No saved check for this URL. All factors are listed without scores.');
-          return;
-        }
-        const check=String(history[0].id);
-        if(!/^[1-9][0-9]*$/.test(check))throw Error();
-        params.set('check_id',check);
-        const data=await get();
-        if(current!==request)return;
-        if(String(data.id)!==check||data.report?.url!==url)throw Error();
-        const factors=data.report.canonical_factor_report?.factors;
-        if(!factors||Object.keys(factors).length!==ids.length||
-          !ids.every(key=>factors[key]?.factor_id===key&&Object.hasOwn(rank,factors[key].status)))throw Error();
-        results=factors;state.disabled=false;
-        params.set('lang',lang);
-        open.href='/aivisiory/seo-action-workspace?'+params+'#factor-catalog';open.hidden=false;
-        note.textContent=[data.checked_at,...Object.keys(rank).map(k=>labels[k]+' '+ids.filter(key=>results[key].status===k).length)].join(' · ');
-        draw();
-      }catch{
-        if(current!==request)return;
-        reset();
-        note.textContent=t('Результаты недоступны. Список показан без оценок.','Результати недоступні. Список показано без оцінок.',
-          'Results unavailable. The catalog is shown without scores.');
-      }
-    };
+      note.textContent='';
+      if(index.open)results.load();
+    }
     index.querySelector('.factor-tools').hidden=false;
-    lookup.addEventListener('input',draw);state.addEventListener('change',draw);
-    selected.addEventListener('change',load);
-    index.addEventListener('toggle',load);
-    document.addEventListener('aiv:page-check-saved',()=>{if(index.open)load();});
+    selected.addEventListener('change',reset);
+    document.addEventListener('aiv:page-check-saved',reset);
     if(location.hash==='#page-factor-index')index.open=true;
+    reset();
   }
   const search=$('service-search');
   if(search){

@@ -9,6 +9,79 @@ from local_browser_fixture import fixture
 if not __debug__ or os.environ.get('AIVISIORY_ENV') != 'test' or os.getenv('AIVISIORY_DISPOSABLE_DB') != 'YES':
     raise RuntimeError('Test environment required')
 base = 'http://127.0.0.1:' + str(int(os.environ['PUBLIC_TEST_PORT']))
+def preview_races(p,root,rows,request):
+    """Return delayed GET and POST responses in reverse order without starting a job."""
+    first,second=rows.nth(0),rows.nth(1)
+    address=second.locator('td.url').text_content()
+    result=p.locator('#result')
+    p.evaluate(r"""
+      () => {
+        const original=window.fetch;
+        const state=window.previewRace={original,delay:true};
+        const ok=data=>new Response(JSON.stringify(data),{status:200});
+        window.fetch=(path,options={})=>{
+          const url=new URL(path,location.href);
+          if(url.pathname.endsWith('/page-check-enqueue')){
+            state.write=options.signal;
+            return new Promise(resolve=>{state.finishWrite=()=>resolve(ok({job_id:911}));});
+          }
+          if(url.pathname.endsWith('/page-check-job')){
+            state.poll=true;
+            return Promise.resolve(ok({job:{id:911,status:'failed'}}));
+          }
+          if(url.pathname.endsWith('/page-check-history')){
+            const id=url.searchParams.get('url_id');
+            if(state.delay){
+              state.delay=false;
+              state.read=options.signal;
+              // Ignore abort deliberately. The response may already have been decoded.
+              return new Promise(resolve=>{state.finishRead=()=>resolve(ok({history:[]}));});
+            }
+            if(url.searchParams.has('check_id')){
+              const url=document.getElementById('url-'+id).textContent;
+              return Promise.resolve(ok({id:48,checked_at:'2026-02-01 11:00:00',
+                report:{url,checks:[],passed:1,issues:0}}));
+            }
+            return Promise.resolve(ok({history:[{id:48,checked_at:'2026-02-01 11:00:00',http_status:200,passed:1,issues:0}]}));
+          }
+          if(url.pathname.endsWith('/page-check-diff')){
+            return Promise.resolve(ok({status:'OK',comparison:{},
+              older:{checked_at:'2026-02-01 09:00:00'},newer:{checked_at:'2026-02-01T14:00:00+03:00'}}));
+          }
+          return original(path,options);
+        };
+      }
+    """)
+    try:
+        history=first.locator('button.history')
+        history.click()
+        second.locator('button.diff').click()
+        expect(result).to_contain_text('2026-02-01 09:00:00 UTC')
+        expect(result).to_contain_text('2026-02-01 11:00:00 UTC')
+        assert p.evaluate('()=>{previewRace.finishRead();return previewRace.read.aborted;}')
+        expect(history).to_be_enabled()
+        expect(result.locator('.result-url')).to_have_text(address)
+        expect(result).to_contain_text('2026-02-01 09:00:00 UTC')
+        check=first.locator('button.url-check')
+        check.click()
+        second.locator('button.history').click()
+        expect(result.locator('.history-open')).to_contain_text('2026-02-01 11:00:00 UTC')
+        assert p.evaluate('()=>{previewRace.finishWrite();return !previewRace.write?.aborted;}')
+        expect(check).to_be_enabled()
+        result.locator('.history-open').first.click()
+        expect(result.locator('#manage-actions')).to_be_visible()
+        expect(result.locator('.result-url')).to_have_text(address)
+        expect(result).to_contain_text('2026-02-01 11:00:00 UTC')
+        search=root.locator('input[type=search]')
+        request(lambda:search.fill('no-selected-page.invalid'))
+        expect(rows).to_have_count(0)
+        expect(result.locator('.result-url,#manage-actions')).to_have_count(0)
+        request(lambda:search.fill(''))
+        expect(rows).to_have_count(20)
+        assert not p.evaluate('Boolean(previewRace.poll)')
+    finally:
+        p.evaluate('()=>{window.fetch=previewRace.original;delete window.previewRace;}')
+
 setup = r"""
  $p=$f->projects[0];
  $db=$f->db;
@@ -126,6 +199,9 @@ with subprocess.Popen([os.environ['PHP_BIN'], '-r', script], stdin=subprocess.PI
                     with p.expect_response(lambda r:'page-check-history' in r.url) as resp:
                         action.click()
                     assert resp.value.status==200 and not writes
+                    expect(p.locator('#result .history-open').first).to_contain_text('UTC')
+                    preview_races(p,root,rows,request)
+                    assert not writes
                 for key in sorters:
                     sort=root.locator(f'[data-grid-sort="{key}"]')
                     for direction in ('asc','desc'):

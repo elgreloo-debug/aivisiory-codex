@@ -4,6 +4,7 @@ namespace AIVisiory\Seo;
 
 /** Honest, deterministic breakdown of measured vs unavailable SEO factor evidence. */
 final class FactorCoverageSummary {
+ public const MEASURED_SOURCES=['HTML_ONLY','HTTP_CAPTURE','PROJECT_SCOPED_TEXT_SNAPSHOTS','USER_SUPPLIED_KEYWORD_TARGETS','USER_SUPPLIED_DATA','USER_SUPPLIED_PROJECT_PAGE_LINKS'];
  public static function build(array $report): array {
   if (($report['canonical_total'] ?? null) !== 349 || !is_array($report['factors'] ?? null) || count($report['factors']) !== 349) {
    throw new \InvalidArgumentException('INVALID_FACTOR_REPORT');
@@ -18,7 +19,7 @@ final class FactorCoverageSummary {
    $categories[$category]['total']++;$categories[$category][$status]++;$total[$status]++;
    if ($status!=='NOT_MEASURED') {
     $source=$factor['source']??null;
-    if (!in_array($source,['HTML_ONLY','HTTP_CAPTURE','PROJECT_SCOPED_TEXT_SNAPSHOTS','USER_SUPPLIED_KEYWORD_TARGETS','USER_SUPPLIED_DATA','USER_SUPPLIED_PROJECT_PAGE_LINKS'],true))throw new \InvalidArgumentException('INVALID_MEASURED_SOURCE');
+    if (!in_array($source,self::MEASURED_SOURCES,true))throw new \InvalidArgumentException('INVALID_MEASURED_SOURCE');
     $sources[$source]=($sources[$source]??0)+1;
    }
    if ($status==='NEEDS_REVIEW') {
