@@ -443,7 +443,9 @@ if(!q('body>aside')){
   }
   if(!q('[aria-current]',rail)&&!project)sites.setAttribute('aria-current','true');
   // Same-document navigation must also follow Back and Forward.
-  const initial=q('[aria-current=page]',rail)||q('[aria-current]',rail);
+  // Study links and decisions share a pathname. Focus the specific report section first.
+  const initial=(q('#decisions')&&q('a[href$="#project-decisions"]',rail))||
+    q('[aria-current=page]',rail)||q('[aria-current]',rail);
   const syncNavigation=()=>{
     const local=location.hash&&document.getElementById(location.hash.slice(1))&&
       all('a',rail).find(a=>a.pathname===location.pathname&&a.hash===location.hash);

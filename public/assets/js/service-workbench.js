@@ -633,6 +633,52 @@
   openVerificationTask();
  });
  if(location.hash?.startsWith('#verification-task-'))openVerificationTask();
+ // Keep small, just-saved reports readable while the server prepares their controls.
+ // Larger lists show only the requested page. A failed or interrupted read leaves a
+ // permanent link, and a stale read cannot replace the next report.
+ let detailRequest;
+ function renderDetailGrid(root,saved,r){
+  detailRequest?.abort();
+  const keys={decline_detection:'alerts',revenue_attribution:'allocations',rank_tracking:'observations'};
+  const rows=r.detail?.[keys[r.service]];
+  if(!c.live_report_details||!saved.id||!Array.isArray(rows)||!rows.length)return false;
+  const slot=add(root,'div','','service-detail-slot');
+  if(rows.length<=20){
+   if(r.service==='rank_tracking')renderRankEvidence(slot,r.detail);
+   if(r.service==='decline_detection')renderDeclineObservations(slot,r);
+   if(r.service==='revenue_attribution')renderAllocations(slot,r.detail);
+  }
+  const target=url(saved.id);
+  const fallback=add(slot,'a',({ru:'Открыть таблицу',uk:'Відкрити таблицю'})[c.lang]||'Open table');
+  fallback.href=target+'#detail_rows';
+  const control=detailRequest=new AbortController();
+  const timer=setTimeout(()=>control.abort(),15000);
+  slot.setAttribute('aria-busy','true');
+  fetch(target+'&detail_only=1',{cache:'no-store',credentials:'same-origin',redirect:'error',signal:control.signal})
+   .then(async response=>{
+    if(control.signal.aborted||!slot.isConnected)return;
+    if(response.status===401||response.status===403){slot.replaceChildren(fallback);return;}
+    if(!response.ok)return;
+    const html=await response.text();
+    if(control.signal.aborted||!slot.isConnected)return;
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    const section=doc.querySelector('section[data-report-detail]');
+    if(!section||section.dataset.reportDetail!==String(saved.id)||!section.querySelector('[data-grid="detail_"]'))return;
+    for(const item of section.querySelectorAll('script,link'))item.remove();
+    if(!document.querySelector('link[href="/aivisiory/assets/css/live-grid.css"]')){
+     const css=document.createElement('link');css.rel='stylesheet';css.href='/aivisiory/assets/css/live-grid.css';
+     document.head.append(css);
+    }
+    slot.replaceWith(section);
+    // The shared initializer skips grids already enhanced, including unrelated panels.
+    const script=document.createElement('script');
+    script.src='/aivisiory/assets/js/live-grid.js';
+    script.addEventListener('load',()=>script.remove(),{once:true});
+    document.head.append(script);
+   }).catch(()=>{ /* Native saved-report link remains usable. */ })
+   .finally(()=>{clearTimeout(timer);slot.removeAttribute('aria-busy');});
+  return true;
+ }
  function render(saved){const root=by('service-content'),r=localizedResult(saved),l=pageLabels();root.replaceChildren();add(root,'h3',t.report+' #'+saved.id+' · '+serviceTitle(r.service));add(root,'p',state(r.status));renderReportSource(root,r);
   const verification=saved.presentation?.verification;
   if(verification){
@@ -651,7 +697,7 @@
    add(explanation,'summary',c.help_labels[0]);
    add(explanation,'p',c.service_help[r.service]);
   }
-  if(r.billing){const lang=c.lang==='ua'?'uk':c.lang,stateLabel=lang==='ru'?'Состояние оплаты: ':lang==='uk'?'Стан оплати: ':'Billing state: ',message=lang==='ru'?(r.billing.state==='QUOTE_REQUIRED'?'Нужны отдельные котировка и подтверждение; сохранение этого отчёта не резервирует и не списывает средства.':'Цена или настройки оплаты не подтверждены; платный запуск отключён, списаний нет.'):lang==='uk'?(r.billing.state==='QUOTE_REQUIRED'?'Потрібні окрема пропозиція та підтвердження; збереження звіту не резервує й не списує кошти.':'Ціну або налаштування оплати не підтверджено; платний запуск вимкнено, списань немає.'):(r.billing.state==='QUOTE_REQUIRED'?'A separate quote and confirmation are required; saving this report does not reserve or charge funds.':'Price or billing configuration is not verified: paid dispatch is disabled and no funds are charged.');add(root,'p',stateLabel+codeLabel(r.billing.state)+' · '+message,'billing-state').setAttribute('role','status');}if(l.original)add(root,'p',l.original,'muted report-original');if(l.results)add(root,'h4',l.results);add(root,l.results?'h5':'h4',t.metrics);if(l.no_metrics&&!Object.keys(r.metric_provenance||{}).length)add(root,'p',l.no_metrics);const dl=add(root,'dl','','metrics');for(const [k,v] of Object.entries(r.metric_provenance||{})){const n=add(dl,'div','');const mt=c.metric_text||{},name=k.split('.').map(p=>mt[p]||p).join(' · ');add(n,'dt',name);const valueNode=add(n,'dd',(v.value===null?(mt.missing||'Not measured'):(typeof v.value==='boolean'?(mt[String(v.value)]||String(v.value)):(typeof v.value==='object'?JSON.stringify(v.value):String(v.value))))+' '+(mt[v.unit]||v.unit)+(v.currency?' '+v.currency:''));add(valueNode,'small',(v.period.kind==='ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD'?(mt.period_missing||'Source period not supplied'):v.period.start+' - '+v.period.end)+' · '+sourceName(v.source||r.source)+' · '+codeLabel(v.reliability||''));}renderQueryEvidence(root,r.detail?.query_alignment);if(r.service==='rank_tracking')renderRankEvidence(root,r.detail);renderSupplementalEvidence(root,r);renderAllocations(root,r.detail);renderComparison(root,r.detail?.metric_comparison,saved.presentation?.comparison_lines);renderEvidence(root,r,saved.url_id);renderConclusion(root,r);const recheck=add(root,'p','');const link=add(recheck,'a',t.recheck);link.href=url(saved.id)+'#service-workbench';add(recheck,'small',t.recheck_scope);if(l.recommendations||r.recommendations?.length)add(root,'h4',l.recommendations?t.recommendations+' · '+l.recommendations:(c.help_labels?t.recommendations+' · '+c.help_labels[1]:t.recommendations));if(l.no_recs&&!r.recommendations?.length)add(root,'p',l.no_recs);for(const [index,rec] of (r.recommendations||[]).entries()){const item=add(root,'details','','recommendation');if(verification)item.id='verification-task-'+index;add(item,'summary',(rec.priority||'')+' · '+(rec.problem||''));add(item,'p',rec.recommended_fix||'');renderRecommendationContract(item,rec);add(item,'pre',JSON.stringify(rec.evidence||{},null,2));const ol=add(item,'ol','');for(const step of rec.implementation_steps||[])add(ol,'li',step);if(rec.suggested_code_or_content!=null)add(item,'pre',rec.suggested_code_or_content);if(l.recheck){const button=add(item,'a',l.recheck,'button secondary');button.href=url(saved.id)+'#service-workbench';}}showDailySequence(root,r);renderDeclineObservations(root,r);const details=add(root,'details','');add(details,'summary',t.input);add(details,'pre',JSON.stringify(r.detail,null,2));for(const limit of r.limits||[])add(root,'p',limit,'muted');journey(root,saved.journey,saved.id);renderRelated(root,r,saved);}
+  if(r.billing){const lang=c.lang==='ua'?'uk':c.lang,stateLabel=lang==='ru'?'Состояние оплаты: ':lang==='uk'?'Стан оплати: ':'Billing state: ',message=lang==='ru'?(r.billing.state==='QUOTE_REQUIRED'?'Нужны отдельные котировка и подтверждение; сохранение этого отчёта не резервирует и не списывает средства.':'Цена или настройки оплаты не подтверждены; платный запуск отключён, списаний нет.'):lang==='uk'?(r.billing.state==='QUOTE_REQUIRED'?'Потрібні окрема пропозиція та підтвердження; збереження звіту не резервує й не списує кошти.':'Ціну або налаштування оплати не підтверджено; платний запуск вимкнено, списань немає.'):(r.billing.state==='QUOTE_REQUIRED'?'A separate quote and confirmation are required; saving this report does not reserve or charge funds.':'Price or billing configuration is not verified: paid dispatch is disabled and no funds are charged.');add(root,'p',stateLabel+codeLabel(r.billing.state)+' · '+message,'billing-state').setAttribute('role','status');}if(l.original)add(root,'p',l.original,'muted report-original');if(l.results)add(root,'h4',l.results);add(root,l.results?'h5':'h4',t.metrics);if(l.no_metrics&&!Object.keys(r.metric_provenance||{}).length)add(root,'p',l.no_metrics);const dl=add(root,'dl','','metrics');for(const [k,v] of Object.entries(r.metric_provenance||{})){const n=add(dl,'div','');const mt=c.metric_text||{},name=k.split('.').map(p=>mt[p]||p).join(' · ');add(n,'dt',name);const valueNode=add(n,'dd',(v.value===null?(mt.missing||'Not measured'):(typeof v.value==='boolean'?(mt[String(v.value)]||String(v.value)):(typeof v.value==='object'?JSON.stringify(v.value):String(v.value))))+' '+(mt[v.unit]||v.unit)+(v.currency?' '+v.currency:''));add(valueNode,'small',(v.period.kind==='ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD'?(mt.period_missing||'Source period not supplied'):v.period.start+' - '+v.period.end)+' · '+sourceName(v.source||r.source)+' · '+codeLabel(v.reliability||''));}renderQueryEvidence(root,r.detail?.query_alignment);const liveDetail=renderDetailGrid(root,saved,r);if(!liveDetail&&r.service==='rank_tracking')renderRankEvidence(root,r.detail);renderSupplementalEvidence(root,r);if(!liveDetail)renderAllocations(root,r.detail);renderComparison(root,r.detail?.metric_comparison,saved.presentation?.comparison_lines);renderEvidence(root,r,saved.url_id);renderConclusion(root,r);const recheck=add(root,'p','');const link=add(recheck,'a',t.recheck);link.href=url(saved.id)+'#service-workbench';add(recheck,'small',t.recheck_scope);if(l.recommendations||r.recommendations?.length)add(root,'h4',l.recommendations?t.recommendations+' · '+l.recommendations:(c.help_labels?t.recommendations+' · '+c.help_labels[1]:t.recommendations));if(l.no_recs&&!r.recommendations?.length)add(root,'p',l.no_recs);for(const [index,rec] of (r.recommendations||[]).entries()){const item=add(root,'details','','recommendation');if(verification)item.id='verification-task-'+index;add(item,'summary',(rec.priority||'')+' · '+(rec.problem||''));add(item,'p',rec.recommended_fix||'');renderRecommendationContract(item,rec);add(item,'pre',JSON.stringify(rec.evidence||{},null,2));const ol=add(item,'ol','');for(const step of rec.implementation_steps||[])add(ol,'li',step);if(rec.suggested_code_or_content!=null)add(item,'pre',rec.suggested_code_or_content);if(l.recheck){const button=add(item,'a',l.recheck,'button secondary');button.href=url(saved.id)+'#service-workbench';}}showDailySequence(root,r);if(!liveDetail)renderDeclineObservations(root,r);const details=add(root,'details','');add(details,'summary',t.input);add(details,'pre',JSON.stringify(r.detail,null,2));for(const limit of r.limits||[])add(root,'p',limit,'muted');journey(root,saved.journey,saved.id);renderRelated(root,r,saved);}
  const historyForm=by('service-filter'),historyList=by('service-report-list'),historyNav=by('service-pages');
  const historyStatus=document.createElement('p');
  historyStatus.id='service-history-message';

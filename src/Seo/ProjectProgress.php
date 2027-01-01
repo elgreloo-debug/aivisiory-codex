@@ -31,34 +31,34 @@ final class ProjectProgress
         $args=[$cutoff,$tenant,$project];
         $search=$grid->filter(['u.url'],$args);
         // Keep JSON out of windows and sort buffers. Only two indexed IDs per URL can enter
-        // the second step. Missing, malformed or out-of-order snapshots are never compared.
+        // the second step. Validate the header once per snapshot before expanding its checks.
         $sql=<<<SQL
 WITH recent AS (
-    SELECT u.id url_id, s.id run_id, s.checked_at, s.issues, s.passed,
+    SELECT u.id url_id, s.id run_id, s.checked_at, s.issues, s.valid_header,
            ROW_NUMBER() OVER(PARTITION BY u.id ORDER BY s.id DESC) AS n
     FROM project_urls u
     JOIN LATERAL (
-        SELECT id,checked_at,issues,passed FROM seo_page_checks FORCE INDEX (idx_seo_history_scope)
-        WHERE tenant_id=u.tenant_id AND project_id=u.project_id AND url_id=u.id AND id<=?
-        ORDER BY id DESC LIMIT 2
-    ) s ON TRUE
-    WHERE u.tenant_id=? AND u.project_id=? $search
-), entries AS (
-    SELECT r.url_id,r.run_id,r.checked_at,r.issues,r.passed,r.n,
-        IF(c.report_json->>'$.source'='LIVE_HTML' AND BINARY (c.report_json->>'$.url')=BINARY u.url
-           AND JSON_TYPE(c.report_json->'$.checks')='ARRAY' AND r.issues+r.passed BETWEEN 1 AND 100
+        SELECT c.id,c.checked_at,c.issues,
+           IF(c.report_json->>'$.source'='LIVE_HTML' AND BINARY (c.report_json->>'$.url')=BINARY u.url
+           AND JSON_TYPE(c.report_json->'$.checks')='ARRAY' AND c.issues+c.passed BETWEEN 1 AND 100
            AND JSON_TYPE(c.report_json->'$.http_status')='INTEGER'
            AND c.http_status BETWEEN 100 AND 599 AND c.report_json->>'$.http_status'=c.http_status
            AND JSON_TYPE(c.report_json->'$.checks_total')='INTEGER'
            AND JSON_TYPE(c.report_json->'$.issues')='INTEGER' AND JSON_TYPE(c.report_json->'$.passed')='INTEGER'
-           AND c.report_json->>'$.checks_total'=r.issues+r.passed
-           AND JSON_TYPE(j.proof)='STRING' AND JSON_TYPE(j.raw_id)='STRING'
-           AND r.issues+r.passed=JSON_LENGTH(c.report_json,'$.checks')
-           AND c.report_json->>'$.issues'=r.issues AND c.report_json->>'$.passed'=r.passed
+           AND c.report_json->>'$.checks_total'=c.issues+c.passed
+           AND c.issues+c.passed=JSON_LENGTH(c.report_json,'$.checks')
+           AND c.report_json->>'$.issues'=c.issues AND c.report_json->>'$.passed'=c.passed,1,0) valid_header
+        FROM seo_page_checks c FORCE INDEX (idx_seo_history_scope)
+        WHERE c.tenant_id=u.tenant_id AND c.project_id=u.project_id AND c.url_id=u.id AND c.id<=?
+        ORDER BY c.id DESC LIMIT 2
+    ) s ON TRUE
+    WHERE u.tenant_id=? AND u.project_id=? $search
+), entries AS (
+    SELECT r.url_id,r.run_id,r.checked_at,r.issues,r.n,
+        IF(r.valid_header AND JSON_TYPE(j.proof)='STRING' AND JSON_TYPE(j.raw_id)='STRING'
            AND REGEXP_LIKE(j.code,'^[a-z][a-z0-9_]{0,63}$','c') AND BINARY j.state_name IN ('ISSUE','PASS'),1,0) valid_entry,
         j.code,j.state_name
     FROM recent r JOIN seo_page_checks c ON c.id=r.run_id
-    JOIN project_urls u ON u.id=r.url_id AND c.url_id=u.id AND u.tenant_id=c.tenant_id AND u.project_id=c.project_id
     LEFT JOIN JSON_TABLE(c.report_json,'$.checks[*]' COLUMNS(
         code VARCHAR(65) PATH '$.id',state_name VARCHAR(8) PATH '$.status',
         proof JSON PATH '$.evidence',raw_id JSON PATH '$.id'

@@ -22,24 +22,14 @@ $csrf=$e($history['csrf']);
 <label><?=$t('Файл|Файл|File')?><input type="file" name="snapshot" required></label>
 <button><?=$t('Импортировать|Імпортувати|Import')?></button>
 </form></details>
-<?php if($history['items']):?>
-<details><summary><?=$t('История версий|Історія версій|Version history')?> · <?=$e($history['items'][0]['label'])?></summary>
-<?php foreach(array_slice($history['items'],0,20) as $entry):?>
-<p><a href="<?=$e($historyUrl.'&version='.$entry['id'])?>#private-history">#<?=$entry['id']?> · <?=$e($entry['label'])?></a> · <?=$entry['created_at']?> UTC · × <?=$entry['size']?></p>
-<?php endforeach?>
-<?php if(count($history['items'])>20):?><a href="<?=$e($historyUrl.'&before='.$history['items'][19]['id'])?>#private-history"><?=$t('Ранее|Раніше|Older')?></a><?php endif?>
-</details><?php endif?>
+<details<?=isset($params['versions_sort'])||isset($params['before'])?' open':''?>>
+<summary><?=$t('История версий|Історія версій|Version history')?></summary>
+<?=$history['versions']?>
+</details>
 <?php if($snapshot=$history['selected']):?>
 <h3><?=$e($snapshot['label'])?></h3>
 <details open><summary><?=$t('Сохранённые строки|Збережені рядки|Saved rows')?></summary>
-<ol class="history-lines" tabindex="0"><?php foreach($snapshot['rows'] as $item):?><li>
-<?php if($id===50):?><strong><?=$e($item['keyword'])?></strong> → <?=$e($item['target'])?>
-<?php foreach(['volume'=>'Спрос|Попит|Volume','clicks'=>'Клики|Кліки|Clicks','impressions'=>'Показы|Покази|Impressions'] as $key=>$titleMetric)if(isset($item[$key])):?>
- · <?=$t($titleMetric)?> <?=$item[$key]?>
-<?php endif?>
-<?php else:?><strong><?=$e($item['prompt'])?></strong> · <?=$e($item['system'].' · '.$item['model'].' · '.$item['date'])?>
-<p><?=$e($item['text'])?></p><?=$e($item['links']===null?'?':implode(', ',$item['links']))?>
-<?php endif?></li><?php endforeach?></ol>
+<div class="history-lines" tabindex="0"><?=$snapshot['table']?></div>
 </details>
 <?php endif?>
 <?php if($id===73):?>

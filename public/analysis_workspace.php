@@ -20,6 +20,8 @@ use AIVisiory\LocalAnalysis\WorkspaceFilters;
 require_once __DIR__.'/../src/Account/WorkspaceReturn.php';
 require_once __DIR__.'/../src/Account/SessionTabs.php';
 use AIVisiory\Account\WorkspaceReturn;
+require_once __DIR__.'/../src/ServiceWorkbench/ReportDetailGrid.php';
+use AIVisiory\ServiceWorkbench\ReportDetailGrid;
 Security::headers();header('Content-Type: text/html; charset=UTF-8');header('Cache-Control: no-store');
 $keywordsRequest=isset($_GET['page_keywords']);
 if($keywordsRequest&&($_GET['page_keywords']!=='1'||!isset($_GET['project_id'],$_GET['url_id'])
@@ -59,6 +61,16 @@ try {
  $projectPage=ProjectRepository::activePage($db,$id['tenant_id'],$id['user_id'],$integer('project_page'));
  $project=isset($_GET['project_id'])?$integer('project_id'):(int)($projectPage['items'][0]['id']??0);$active=$project>0?ProjectRepository::activeProject($db,$id['tenant_id'],$id['user_id'],$project):null;
  if($project&&!$active)throw new RuntimeException('FORBIDDEN');
+ if(isset($_GET['detail_fragment'])||isset($_GET['detail_only'])){
+  if($_SERVER['REQUEST_METHOD']!=='GET'||!$active||!isset($_GET['project_id'],$_GET['service_report_id'])
+   ||isset($_GET['detail_fragment'],$_GET['detail_only'])||($_GET['detail_fragment']??$_GET['detail_only'])!=='1'
+   ||array_diff(array_keys($_GET),['lang','project_id','service_report_id','detail_only','detail_fragment',
+      'detail_sort','detail_dir','detail_q','detail_page','detail_blocks'])||($_GET['detail_blocks']??'1')!=='1')
+    throw new InvalidArgumentException('INVALID_REQUEST');
+  session_write_close();
+  echo ReportDetailGrid::render($db,$id['tenant_id'],$id['user_id'],$project,$integer('service_report_id'),$lang,$_GET);
+  exit;
+ }
  if(isset($_GET['factor_index'])){
   if($_SERVER['REQUEST_METHOD']!=='GET'||$_GET['factor_index']!=='1'||!isset($_GET['project_id'])||!$project)
    throw new InvalidArgumentException('INVALID_SELECTION');
@@ -112,6 +124,8 @@ try {
    require_once __DIR__.'/../src/Research/History.php';
    $kind=$_GET['research']==='50'?1:2;
    $store=new \AIVisiory\Research\History($db,$id['tenant_id'],$id['user_id'],$project,$active['hostname']);
+   $historyFragment=isset($_GET['saved_fragment'])||isset($_GET['versions_fragment']);
+   if($historyFragment&&($_SERVER['REQUEST_METHOD']!=='GET'||isset($_GET['site_fragment'])))throw new InvalidArgumentException('INVALID_REQUEST');
    $invalid=false;
    if($historyPost){
     Security::requireCsrf($_POST['csrf']??null);
@@ -142,7 +156,9 @@ try {
      header('Location: '.$location.'#private-history',true,303);exit;
     }catch(InvalidArgumentException|JsonException|TypeError){$invalid=true;http_response_code(422);}
    }
-   $history=$store->page($kind,isset($_GET['version'])?$integer('version'):0,isset($_GET['before'])?$integer('before'):0);
+   if($historyFragment)session_write_close();
+   $history=$store->livePage($kind,isset($_GET['version'])?$integer('version'):0,isset($_GET['before'])?$integer('before'):0,$_GET,$lang);
+   if($historyFragment){echo $history['fragment'];exit;}
    $history['csrf']=Security::csrfToken();
    $history['invalid']=$invalid;
   }
@@ -166,6 +182,8 @@ try {
  if(isset($_GET['set_report_id']))$savedLink=static fn(string $locale):string=>PageSetText::link($project,$locale,(int)($setSaved['id']??0));
  require_once __DIR__.'/../src/ServiceWorkbench/ServiceJourney.php';
  $serviceSaved=isset($_GET['service_report_id'])&&$project?\AIVisiory\ServiceWorkbench\ServiceJourney::read($db,$id['tenant_id'],$id['user_id'],$project,$integer('service_report_id'),$lang):null;if($serviceSaved&&(int)($serviceSaved['url_id']??0)>0)$selected=['id'=>(int)$serviceSaved['url_id'],'url'=>(string)($serviceSaved['page_url']??($serviceSaved['result']['url']??''))];
+ $detailGrid=ReportDetailGrid::eligible($serviceSaved)?
+  ReportDetailGrid::render($db,$id['tenant_id'],$id['user_id'],$project,(int)$serviceSaved['id'],$lang,$_GET):null;
  $historyFilters=['service'=>$string('service_filter','all'),'state'=>$string('service_state','all'),
   'sort'=>$string('service_sort','newest'),'q'=>$string('service_search')];
  $serviceReports=$project?ServiceStore::page($db,$id['tenant_id'],$id['user_id'],$project,$integer('service_page'),
@@ -188,6 +206,7 @@ try {
  require_once __DIR__.'/../src/Research/Menu.php';
  require_once __DIR__.'/../src/Seo/IssueLinks.php';
  $config['issue_links']=\AIVisiory\Seo\IssueLinks::routes();
+ $config['live_report_details']=true;
  $config['journey_report']=$serviceSaved['id']??null;
  $config['service_journey']=$serviceSaved['journey']??null;
  $config['service_page_copy']=\AIVisiory\ServiceWorkbench\ServicePageCopy::all($lang);
@@ -369,7 +388,7 @@ $destinations['google-sources']='GSC · GA4';
 <?php require_once __DIR__.'/../src/ServiceWorkbench/JobIdField.php'; ?>
 <section class="panel" id="offline-job-lookup"><h2><?= $e(['en'=>'Offline job status','ru'=>'Статус автономного задания','uk'=>'Статус автономного завдання'][$lang]) ?></h2><form id="offline-job-form"><?= \AIVisiory\ServiceWorkbench\JobIdField::render('offline-job-id',$lang) ?><button type="submit"><?= $e(['en'=>'Check status','ru'=>'Проверить статус','uk'=>'Перевірити статус'][$lang]) ?></button></form><pre id="offline-job-result" role="status" aria-live="polite"></pre></section>
 <section class="panel" id="offline-billing-panel"><h2><?= $e(['en'=>'Confirm analysis price','ru'=>'Подтверждение стоимости анализа','uk'=>'Підтвердження вартості аналізу'][$lang]) ?></h2><p><?= $e(['en'=>'Only a server-verified price can be reserved. No charge is made at confirmation.','ru'=>'Резервируется только проверенная сервером цена. При подтверждении деньги не списываются.','uk'=>'Резервується лише перевірена сервером ціна. Під час підтвердження кошти не списуються.'][$lang]) ?></p><form id="offline-billing-form"><?= \AIVisiory\ServiceWorkbench\JobIdField::render('billing-job-id',$lang) ?><button type="submit" id="billing-quote-button"><?= $e(['en'=>'Get price','ru'=>'Узнать стоимость','uk'=>'Дізнатися вартість'][$lang]) ?></button></form><div id="billing-quote-details" hidden><p id="billing-price" aria-live="polite"></p><label><input id="billing-consent" type="checkbox"> <?= $e(['en'=>'I confirm the displayed price and authorize reservation of this amount.','ru'=>'Подтверждаю указанную стоимость и разрешаю резервирование этой суммы.','uk'=>'Підтверджую вказану вартість і дозволяю резервування цієї суми.'][$lang]) ?></label><button type="button" id="billing-confirm-button" disabled><?= $e(['en'=>'Confirm and reserve','ru'=>'Подтвердить и зарезервировать','uk'=>'Підтвердити та зарезервувати'][$lang]) ?></button></div><p id="billing-status" role="status" aria-live="polite"></p></section>
-<?php if($project){require_once __DIR__.'/../src/AI/GroqImportView.php';echo \AIVisiory\AI\GroqImportView::render($lang);require_once __DIR__.'/../src/AI/GroqJobView.php';echo \AIVisiory\AI\GroqJobView::render($lang);}?><script src="/aivisiory/assets/js/groq-job.js?v=<?=substr(hash_file('sha256',__DIR__.'/assets/js/groq-job.js'),0,12)?>" defer></script><script src="/aivisiory/assets/js/groq-import.js?v=<?=substr(hash_file('sha256',__DIR__.'/assets/js/groq-import.js'),0,12)?>" defer></script><?php if($project):?><p><a href="/aivisiory/batch-imports?<?=$e(http_build_query(['project_id'=>$project,'lang'=>$lang]))?>"><?=$e(match($lang){'ru'=>'Пакетный импорт больших CSV/JSON','uk'=>'Пакетний імпорт великих CSV/JSON',default=>'Batch import large CSV/JSON'})?></a></p><?php endif;?><section class="panel" id="service-workbench"><details<?=(isset($_GET['service_report_id'])||isset($_GET['focus_service']))?' open':''?>><summary><?=$e($wt['title'])?></summary><p><?=$e($wt['intro'])?></p><form id="service-form"><label><?=$e($wt['service'])?><select id="service-select"><?php foreach(\AIVisiory\Research\Menu::groups($lang) as [$group,$keys]): if(!$keys)continue;?><optgroup label="<?=$e($group)?>"><?php foreach($keys as $key):$entry=$catalog[$key];?><option value="<?=$e($key)?>"<?=$focus===$key?' selected':''?>><?=$e($entry['title_'.$lang]??$entry['title_ru'])?></option><?php endforeach;?></optgroup><?php endforeach;?></select></label><section id="service-intro" aria-live="polite"><?=\AIVisiory\ServiceWorkbench\ServicePageCopy::intro($focus,$project,$lang)?></section><label id="service-query-field" hidden><?=$e($wt['query'])?><input id="service-query" type="text" maxlength="500" autocomplete="off"><small><?=$e($wt['query_help'])?></small></label><label id="service-html-field" hidden><?=$e($wt['html'])?><textarea id="service-html" rows="5" maxlength="1048576" spellcheck="false"></textarea></label><div id="service-profile-fields"></div><label><?=$e($wt['file'])?><input id="service-data-file" type="file" accept="application/json,.json,text/csv,.csv"></label><button type="button" id="service-csv-template" class="secondary" hidden><?=$e($csvTemplateText)?></button><details><summary id="service-data-label"><?=$e($wt['input'])?></summary><textarea aria-labelledby="service-data-label" id="service-data" rows="6" maxlength="1048576" spellcheck="false"></textarea></details><button id="service-run"><?=$e($wt['run'])?></button></form><p id="service-message" role="status" aria-live="polite"></p><div id="service-content"><?=ServiceView::render($serviceSaved,$lang)?></div><a id="service-permalink"<?=$serviceSaved?'':' hidden'?> href="<?=$serviceSaved?$e(ServiceText::link($project,$lang,(int)$serviceSaved['id'])):'#'?>"><?=$e($wt['open'])?></a> <a id="service-pdf"<?=$serviceSaved?'':' hidden'?> href="<?=$serviceSaved?$e('/aivisiory/api/local-reports?'.http_build_query(['project_id'=>$project,'report_kind'=>'service','report_id'=>$serviceSaved['id'],'format'=>'pdf','lang'=>$lang])):'#'?>"><?=$e($wt['pdf'])?></a> <a id="service-csv"<?=$serviceSaved?'':' hidden'?> href="<?=$serviceSaved?$e('/aivisiory/api/local-reports?'.http_build_query(['project_id'=>$project,'report_kind'=>'service','report_id'=>$serviceSaved['id'],'format'=>'csv'])):'#'?>">CSV</a><?=\AIVisiory\ServiceWorkbench\DatasetComparisonView::render($lang)?><h3><?=$e($wt['history'])?></h3>
+<?php if($project){require_once __DIR__.'/../src/AI/GroqImportView.php';echo \AIVisiory\AI\GroqImportView::render($lang);require_once __DIR__.'/../src/AI/GroqJobView.php';echo \AIVisiory\AI\GroqJobView::render($lang);}?><script src="/aivisiory/assets/js/groq-job.js?v=<?=substr(hash_file('sha256',__DIR__.'/assets/js/groq-job.js'),0,12)?>" defer></script><script src="/aivisiory/assets/js/groq-import.js?v=<?=substr(hash_file('sha256',__DIR__.'/assets/js/groq-import.js'),0,12)?>" defer></script><?php if($project):?><p><a href="/aivisiory/batch-imports?<?=$e(http_build_query(['project_id'=>$project,'lang'=>$lang]))?>"><?=$e(match($lang){'ru'=>'Пакетный импорт больших CSV/JSON','uk'=>'Пакетний імпорт великих CSV/JSON',default=>'Batch import large CSV/JSON'})?></a></p><?php endif;?><section class="panel" id="service-workbench"><details<?=(isset($_GET['service_report_id'])||isset($_GET['focus_service']))?' open':''?>><summary><?=$e($wt['title'])?></summary><p><?=$e($wt['intro'])?></p><form id="service-form"><label><?=$e($wt['service'])?><select id="service-select"><?php foreach(\AIVisiory\Research\Menu::groups($lang) as [$group,$keys]): if(!$keys)continue;?><optgroup label="<?=$e($group)?>"><?php foreach($keys as $key):$entry=$catalog[$key];?><option value="<?=$e($key)?>"<?=$focus===$key?' selected':''?>><?=$e($entry['title_'.$lang]??$entry['title_ru'])?></option><?php endforeach;?></optgroup><?php endforeach;?></select></label><section id="service-intro" aria-live="polite"><?=\AIVisiory\ServiceWorkbench\ServicePageCopy::intro($focus,$project,$lang)?></section><label id="service-query-field" hidden><?=$e($wt['query'])?><input id="service-query" type="text" maxlength="500" autocomplete="off"><small><?=$e($wt['query_help'])?></small></label><label id="service-html-field" hidden><?=$e($wt['html'])?><textarea id="service-html" rows="5" maxlength="1048576" spellcheck="false"></textarea></label><div id="service-profile-fields"></div><label><?=$e($wt['file'])?><input id="service-data-file" type="file" accept="application/json,.json,text/csv,.csv"></label><button type="button" id="service-csv-template" class="secondary" hidden><?=$e($csvTemplateText)?></button><details><summary id="service-data-label"><?=$e($wt['input'])?></summary><textarea aria-labelledby="service-data-label" id="service-data" rows="6" maxlength="1048576" spellcheck="false"></textarea></details><button id="service-run"><?=$e($wt['run'])?></button></form><p id="service-message" role="status" aria-live="polite"></p><div id="service-content"><?=ServiceView::render($serviceSaved,$lang,$detailGrid)?></div><a id="service-permalink"<?=$serviceSaved?'':' hidden'?> href="<?=$serviceSaved?$e(ServiceText::link($project,$lang,(int)$serviceSaved['id'])):'#'?>"><?=$e($wt['open'])?></a> <a id="service-pdf"<?=$serviceSaved?'':' hidden'?> href="<?=$serviceSaved?$e('/aivisiory/api/local-reports?'.http_build_query(['project_id'=>$project,'report_kind'=>'service','report_id'=>$serviceSaved['id'],'format'=>'pdf','lang'=>$lang])):'#'?>"><?=$e($wt['pdf'])?></a> <a id="service-csv"<?=$serviceSaved?'':' hidden'?> href="<?=$serviceSaved?$e('/aivisiory/api/local-reports?'.http_build_query(['project_id'=>$project,'report_kind'=>'service','report_id'=>$serviceSaved['id'],'format'=>'csv'])):'#'?>">CSV</a><?=\AIVisiory\ServiceWorkbench\DatasetComparisonView::render($lang)?><h3><?=$e($wt['history'])?></h3>
 <form id="service-filter" class="filters" role="search" aria-label="<?=$e($wt['history'])?>">
  <label><?=$e($historyText['search'])?><input name="q" type="search" autocomplete="off" maxlength="200" value="<?=$e($historyFilters['q'])?>" placeholder="<?=$e($historyText['hint'])?>" aria-controls="service-report-list"></label>
  <label><?=$e($wt['service'])?><select name="service"><option value="all"><?=$e($wt['all'])?></option>

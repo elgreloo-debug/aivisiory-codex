@@ -110,16 +110,16 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                         assert page.locator('.study-focus').count()==1
                         with page.expect_navigation(wait_until='load'):
                             page.click('.study-focus a')
-                        assert 'focus=review' in page.url and page.locator('tbody tr').count()==1
+                        assert 'focus=review' in page.url and page.locator('#results tbody tr').count()==1
                         with page.expect_navigation(wait_until='load'):
                             page.click('.study-focus a')
-                        assert 'focus=review' not in page.url and page.locator('tbody tr').count()==2
+                        assert 'focus=review' not in page.url and page.locator('#results tbody tr').count()==2
                     if kind==21:
                         page.select_option('#location','1')
-                        assert 'Manchester' in page.inner_text('tbody tr:visible')
+                        assert 'Manchester' in page.inner_text('#results tbody tr:visible')
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                     page.fill('#filter','nothing-never-here')
-                    assert not page.locator('tbody tr:visible').count(), (lang,kind,page.input_value('#filter'),page.inner_text('#count'))
+                    assert not page.locator('#results tbody tr:visible').count(), (lang,kind,page.input_value('#filter'),page.inner_text('#count'))
                     assert page.inner_text('#count').startswith('0 / ')
                     if kind==11:
                         page.evaluate('''()=>{document.querySelector('#filter').value='';
@@ -204,9 +204,11 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                             assert response.ok and 'version=' in response.url
                             page.goto(response.url)
                             page.locator('#versions').evaluate('(el)=>el.open=true')
-                            page.locator(f'#versions a[href*="forecast_version={previous}#"]').click()
-                            panel=page.locator('#traffic-check')
-                            assert panel.locator('dd').all_text_contents()==['200','200','25%','0 / 1']
+                            with page.expect_navigation(wait_until='domcontentloaded') as nav:
+                                page.locator(f'#versions a[href*="forecast_version={previous}#"]').click()
+                            assert nav.value.ok and parse_qs(urlsplit(page.url).query)['forecast_version']==[previous]
+                            panel=page.locator('#traffic-check[open]')
+                            expect(panel.locator('dd')).to_have_text(['200','200','25%','0 / 1'])
                             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                         if kind==10 and lang=='ru':
                             page.click('#import summary')
@@ -222,7 +224,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                             listing=saved_batch.value
                             assert listing and listing.ok,(listing.status if listing else None,page.url,page.inner_text('body')[:120])
                             assert page.locator('#study-grid tbody tr').count()==25,(
-                                page.url,page.locator('#study-grid tbody tr').count(),page.locator('tbody tr').count(),
+                                page.url,page.locator('#study-grid tbody tr').count(),page.locator('#results tbody tr').count(),
                                 page.locator('[data-grid-count]').all_text_contents(),page.locator('#results h2').all_text_contents())
                             assert page.inner_text('#study-grid [data-grid-count]')=='1–25 / 500'
                             # This is a saved version. Search every calculated row without sending draft changes.
@@ -274,15 +276,61 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                                 link=urlsplit(page.url)
                                 params=dict(parse_qsl(link.query),grid_page=str((n-1)//25+1),grid_blocks='1')
                                 assert page.goto(link._replace(query=urlencode(params)).geturl()).ok
-                                assert page.locator('tbody tr').count()==(25 if n==500 else 1)
+                                assert page.locator('#results tbody tr').count()==(25 if n==500 else 1)
                             page.goto(route)
                         if kind==13:
-                            page.locator('details:last-child summary').last.click()
+                            page.locator('#disavow-review > summary').click()
                             page.check('[name="disavow[]"]')
                             page.check('[name=confirm]')
                             with page.expect_download() as dl:
                                 page.locator('button:has-text("TXT")').click()
                             assert dl.value.path().read_text()=='domain:review.example\n'
+                            original=page.url
+                            row=json.loads(page.input_value('#save [name=rows]'))[0]
+                            token=page.input_value('#save [name=csrf]')
+                            hosts=[dict(row,source=f'https://out-{i:03}.example/one') for i in reversed(range(53))]
+                            hosts.extend([dict(row,source='https://OUT-000.example/two'),dict(row,source=row['target'])])
+                            saved=page.request.post(route,form={'csrf':token,'label':'Domain list','rows':json.dumps(hosts)})
+                            assert saved.ok and 'version=' in saved.url
+                            assert page.goto(saved.url).ok
+                            review=page.locator('#disavow-review')
+                            review.locator('summary').first.click()
+                            boxes=review.locator('[name="disavow[]"]')
+                            expect(boxes).to_have_count(25)
+                            expect(review.locator('[data-grid-count]')).to_have_text('1–25 / 53')
+                            assert boxes.first.input_value()=='out-000.example'
+                            boxes.first.check()
+                            with page.expect_response(lambda r:'disavow_fragment=1' in r.url) as fragment:
+                                review.locator('[data-grid-more]').click()
+                            body=fragment.value.text()
+                            assert fragment.value.ok and body.count('name="disavow[]"')==25
+                            assert '<html' not in body and 'name="csrf"' not in body and 'out-052.example' not in body
+                            expect(boxes).to_have_count(50)
+                            expect(boxes.first).to_be_checked()
+                            search=review.locator('input[name=disavow_q]')
+                            search.fill('out-052')
+                            expect(boxes).to_have_count(1)
+                            boxes.first.check()
+                            search.fill('')
+                            expect(boxes).to_have_count(25)
+                            expect(boxes.first).to_be_checked()
+                            review.locator('[data-grid-sort=domain]').click()
+                            expect(review.locator('[aria-sort=descending]')).to_have_count(1)
+                            expect(boxes.first).to_have_value('out-052.example')
+                            expect(boxes.first).to_be_checked()
+                            expect(review.locator('output')).to_have_text('2')
+                            review.locator('[name=confirm]').check()
+                            with page.expect_download() as exported:
+                                review.locator('button:has-text("TXT")').click()
+                            assert exported.value.path().read_text()=='domain:out-000.example\ndomain:out-052.example\n'
+                            review.locator('[data-clear]').click()
+                            expect(review.locator('output')).to_have_text('0')
+                            expect(review.locator('[name=confirm]')).not_to_be_checked()
+                            assert page.request.post(saved.url,form={'csrf':token,'confirm':'yes','disavow_json':'["other.test"]'}).status==422
+                            assert page.request.post(saved.url,form={'confirm':'yes','disavow_json':'["out-000.example"]'}).status==403
+                            assert page.request.get(route+'&disavow_fragment=1').status==422
+                            assert page.request.get(saved.url.split('#')[0]+'&disavow_fragment=1&grid_fragment=1').status==422
+                            assert page.goto(original).ok
                         if kind==14:
                             page.locator('#schedule summary').click()
                             with page.expect_navigation():

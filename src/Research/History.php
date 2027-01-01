@@ -8,7 +8,9 @@ require_once __DIR__.'/ResearchImport.php';
 
 require_once __DIR__.'/Study.php';
 require_once __DIR__.'/DecisionLab.php';
+require_once __DIR__.'/HistoryGrids.php';
 final class History {
+    use HistoryGrids;
     private const SCOPE='tenant_id=? AND user_id=? AND project_id=? AND hostname=?';
     public function __construct(private \PDO $db,private int $tenant,private int $user,private int $project,private string $host){}
     private function scope():array {return [$this->tenant,$this->user,$this->project,$this->host];}
@@ -131,11 +133,11 @@ final class History {
         $payload=['label'=>$analysis['date'],'rows'=>$rows,'algorithm'=>1];
         return $this->transaction(fn()=>$this->write($type,$payload,hash('sha256',serialize($payload))));
     }
-    public function decisions(int $type,int $version,int $before):array {
+    public function decisions(int $type,int $version,int $before,bool $listVersions=true):array {
         if(!isset(DecisionLab::NAMES[$type]))throw new \InvalidArgumentException();
-        return $this->transaction(function()use($type,$version,$before){
-            $versions=$this->query("SELECT id,created_at,JSON_UNQUOTE(payload->'$.label') label,JSON_LENGTH(payload,'$.rows') size
-                FROM research_history WHERE ".self::SCOPE.' AND kind=? AND (?=0 OR id<?) ORDER BY id DESC LIMIT 11',[$type,$before,$before])->fetchAll(\PDO::FETCH_ASSOC);
+        return $this->transaction(function()use($type,$version,$before,$listVersions){
+            $versions=$listVersions?$this->query("SELECT id,created_at,JSON_UNQUOTE(payload->'$.label') label,JSON_LENGTH(payload,'$.rows') size
+                FROM research_history WHERE ".self::SCOPE.' AND kind=? AND (?=0 OR id<?) ORDER BY id DESC LIMIT 11',[$type,$before,$before])->fetchAll(\PDO::FETCH_ASSOC):[];
             return [$versions,$version?$this->read($version,$type):null];
         });
     }
@@ -152,12 +154,12 @@ final class History {
             return $this->write($type,$payload,hash('sha256',serialize($payload)));
         });
     }
-    public function studyPage(int $type,int $version,int $before,int $planId=0):array {
+    public function studyPage(int $type,int $version,int $before,int $planId=0,bool $listVersions=true):array {
         if(!isset(Study::TYPES[$type]))throw new \InvalidArgumentException();
         if($planId && ($type!==16 || $planId<1 || $planId>=$version))throw new \InvalidArgumentException();
-        return $this->transaction(function()use($type,$version,$before,$planId){
-            $versions=$this->query("SELECT id,created_at,JSON_UNQUOTE(payload->'$.label') label,JSON_LENGTH(payload,'$.rows') size
-                FROM research_history WHERE ".self::SCOPE.' AND kind=? AND (?=0 OR id<?) ORDER BY id DESC LIMIT 21',[$type,$before,$before])->fetchAll(\PDO::FETCH_ASSOC);
+        return $this->transaction(function()use($type,$version,$before,$planId,$listVersions){
+            $versions=$listVersions?$this->query("SELECT id,created_at,JSON_UNQUOTE(payload->'$.label') label,JSON_LENGTH(payload,'$.rows') size
+                FROM research_history WHERE ".self::SCOPE.' AND kind=? AND (?=0 OR id<?) ORDER BY id DESC LIMIT 21',[$type,$before,$before])->fetchAll(\PDO::FETCH_ASSOC):[];
             $selected=$version?$this->read($version,$type):null;
             $due=$this->query('SELECT due_at FROM research_history WHERE '.self::SCOPE.' AND kind=? AND due_at IS NOT NULL',[$type+20])->fetchColumn();
             $alerts=$this->query('SELECT created_at,payload FROM research_history WHERE '.self::SCOPE.' AND kind=? ORDER BY id DESC LIMIT 10',[$type+40])->fetchAll(\PDO::FETCH_ASSOC);

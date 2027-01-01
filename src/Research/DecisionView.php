@@ -15,7 +15,15 @@ $link=$base.'&study='.$type;
 $test=getenv('AIVISIORY_ENV')==='test'&&getenv('AIVISIORY_DISPOSABLE_DB')==='YES';
 $version=isset($_GET['version'])?$integer('version'):0;
 $before=isset($_GET['before'])?$integer('before'):0;
-[$versions,$saved]=$store->decisions($type,$version,$before);
+if(isset($_GET['versions_fragment'])&&($_SERVER['REQUEST_METHOD']!=='GET'||$_GET['versions_fragment']!=='1'))
+    throw new InvalidArgumentException('INVALID_REQUEST');
+$versionsBase=['project_id'=>$project,'lang'=>$lang,'study'=>$type]+($version?['version'=>$version]:[])+($before?['before'=>$before]:[]);
+if(isset($_GET['versions_fragment'])){
+    session_write_close();
+    echo $store->versionTable($type,$before,$_GET,$lang,$versionsBase);
+    return;
+}
+[, $saved]=$store->decisions($type,$version,$before,false);
 $error=false;
 $failure=null;
 $source='';
@@ -63,6 +71,7 @@ if($error){
 }
 if(!$historyPost)$source=json_encode($rows,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
 $bar=ProjectBar::render(ProjectBar::options($db,$id['tenant_id'],$id['user_id'],$project),$project,$lang,'study',$type);
+$versionTable=$store->versionTable($type,$before,$_GET,$lang,$versionsBase);
 ?>
 <!doctype html><html lang="<?=$e($lang)?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?=$e($title)?> · AIVisiory</title>
@@ -102,8 +111,6 @@ $bar=ProjectBar::render(ProjectBar::options($db,$id['tenant_id'],$id['user_id'],
 <?php if(count($rows)>10):?><button type="button" id="decision-more" hidden><?=$tr('Показать ещё|Показати ще|Show more')?></button><?php endif?>
 <?php endif?>
 <section class="panel"><h2><?=$tr('История расчётов|Історія розрахунків|Calculation history')?></h2>
-<?php if(!$versions):?><p><?=$tr('Здесь появятся сохранённые расчёты проекта.|Тут з’являться збережені розрахунки проєкту.|Saved project runs appear here.')?></p><?php endif?>
-<?php foreach(array_slice($versions,0,10) as $v):?><p><a href="<?=$e($link.'&version='.$v['id'])?>">#<?=(int)$v['id']?> · <?=$e($v['created_at'])?> UTC · <?=$e($v['label'])?> (<?=(int)$v['size']?>)</a></p><?php endforeach?>
-<?php if(count($versions)>10):?><a href="<?=$e($link.'&before='.$versions[9]['id'])?>"><?=$tr('Показать ещё|Показати ще|Show more')?></a><?php endif?>
+<?=$versionTable?>
 <?php if($before||$version):?><a href="<?=$e($link)?>"><?=$tr('К началу|До початку|Back to start')?></a><?php endif?></section>
 </main></body></html>

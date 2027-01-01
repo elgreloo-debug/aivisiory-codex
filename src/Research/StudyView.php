@@ -7,6 +7,10 @@ require_once __DIR__.'/ReportOverview.php';
 require_once __DIR__.'/GrowthBrief.php';
 require_once __DIR__.'/PageProfit.php';
 $type=$integer('study');
+$disavowFragment=isset($_GET['disavow_fragment']);
+if($disavowFragment&&($type!==13||$historyPost||$_GET['disavow_fragment']!=='1'
+    ||!isset($_GET['version'])||isset($_GET['signal'])||isset($_GET['grid_fragment'])))
+    throw new InvalidArgumentException('INVALID_REQUEST');
 if(isset(\AIVisiory\Research\DecisionLab::NAMES[$type])){require __DIR__.'/DecisionView.php';return;}
 if(isset($_GET["signal"])){require __DIR__."/SignalForm.php";exit;}
 $version=isset($_GET['version'])?$integer('version'):0;
@@ -26,22 +30,50 @@ if($fromTool){
 }
 $error=false;
 $planId=$type===16 && $version && isset($_GET['forecast_version'])?$integer('forecast_version'):0;
-$session=$store->studyPage($type,$version,$before,$planId);
+$gridBase=['project_id'=>$project,'lang'=>$lang,'study'=>$type]+($version?['version'=>$version]:[]);
+if($planId)$gridBase['forecast_version']=$planId;
+if($before)$gridBase['before']=$before;
+if($fromTool)$gridBase['from_tool']=$fromTool;
+$e=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+$tr=static fn($s)=>explode('|',$s)[['ru'=>0,'uk'=>1,'en'=>2][$lang]];
+$versionsFragment=isset($_GET['versions_fragment']);
+if($versionsFragment&&($_SERVER['REQUEST_METHOD']!=='GET'||$_GET['versions_fragment']!=='1'||isset($_GET['grid_fragment'])||isset($_GET['disavow_fragment'])))
+    throw new InvalidArgumentException('INVALID_REQUEST');
+$compareForecast=null;
+if($type===16&&$version){
+    $compareForecast=static function(array $v)use($version,$tr,$url,$e):string{
+        $prior=(int)$v['id'];
+        if($version<=$prior)return '—';
+        return '<a href="'.$e($url.'&version='.$version.'&forecast_version='.$prior.'#traffic-check').'">'.
+            $tr('Сверить с прогнозом|Звірити з прогнозом|Compare with forecast').' #'.$prior.'</a>';
+    };
+}
+if($versionsFragment){
+    if($planId && $planId>=$version)throw new InvalidArgumentException('INVALID_REQUEST');
+    session_write_close();
+    echo $store->versionTable($type,$before,$_GET,$lang,$gridBase,$compareForecast);
+    return;
+}
+$session=$store->studyPage($type,$version,$before,$planId,false);
+if($type===13&&$version){
+    require_once __DIR__.'/DisavowTable.php';
+    $disavowBase=['project_id'=>$project,'lang'=>$lang,'study'=>13,'version'=>$version];
+    if($fromTool)$disavowBase['from_tool']=$fromTool;
+    if($disavowFragment){
+        session_write_close();
+        echo \AIVisiory\Research\DisavowTable::render($db,$_GET,$lang,$disavowBase,$session['selected']['rows'],$active['hostname']);
+        return;
+    }
+}
 if($historyPost){
     Security::requireCsrf($_POST['csrf']??null);
     try{
-        if(isset($_POST['disavow'])){
-            if($type!==13||!$version||!is_array($_POST['disavow'])||($_POST['confirm']??'')!=='yes')throw new InvalidArgumentException();
-            $domains=[];
-            foreach($session['selected']['rows'] as $r){
-                $domain=strtolower(parse_url($r['source'],PHP_URL_HOST));
-                if($domain!==$active['hostname']&&filter_var($domain,FILTER_VALIDATE_DOMAIN,FILTER_FLAG_HOSTNAME)
-                   &&in_array($domain,$_POST['disavow'],true))$domains[$domain]='domain:'.$domain;
-            }
-            if(!$domains)throw new InvalidArgumentException();
+        if(isset($_POST['disavow'])||isset($_POST['disavow_json'])||isset($_POST['disavow_review'])){
+            if($type!==13||!$version)throw new InvalidArgumentException();
+            $txt=\AIVisiory\Research\DisavowTable::download($_POST,$session['selected']['rows'],$active['hostname']);
             header('Content-Type: text/plain; charset=utf-8');
             header('Content-Disposition: attachment; filename="disavow-review.txt"');
-            echo implode("\n",$domains),"\n";exit;
+            echo $txt;exit;
         }
         if(isset($_POST['frequency'])){
             if(!in_array($_POST['frequency'],['0','1','7'],true))throw new InvalidArgumentException();
@@ -67,8 +99,6 @@ if($historyPost){
         header('Location: '.$dest,true,303);exit;
     }catch(InvalidArgumentException|JsonException|TypeError){$error=true;http_response_code(422);}
 }
-$e=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
-$tr=static fn($s)=>explode('|',$s)[['ru'=>0,'uk'=>1,'en'=>2][$lang]];
 $csrf='<input type="hidden" name="csrf" value="'.$e(Security::csrfToken()).'">';
 $selected=$session['selected'];
 $rows=$selected['rows']??$sample;
@@ -92,10 +122,6 @@ require_once __DIR__.'/StudyFocus.php';
 [$priority,$focusTip]=StudyFocus::select($type,$results);
 $focus=($_GET['focus']??'')==='review'&&$priority;
 $shown=$focus?$priority:$results;
-$gridBase=['project_id'=>$project,'lang'=>$lang,'study'=>$type]+($version?['version'=>$version]:[]);
-if($planId)$gridBase['forecast_version']=$planId;
-if($before)$gridBase['before']=$before;
-if($fromTool)$gridBase['from_tool']=$fromTool;
 if(!$results&&isset($_GET['grid_fragment']))throw new InvalidArgumentException('INVALID_REQUEST');
 if($results){
     $titles=array_map(static fn($k)=>isset($labels[$k])?$tr($labels[$k]):$k,array_keys($results[0]));
@@ -111,6 +137,7 @@ if($results){
         $shown=array_values($shown);
     }
 }
+$versionTable=$store->versionTable($type,$before,$_GET,$lang,$gridBase,$compareForecast);
 require_once __DIR__.'/../Ui/ProjectBar.php';
 $pick=\AIVisiory\Ui\ProjectBar::options($db,$id['tenant_id'],$id['user_id'],$project);
 $bar=\AIVisiory\Ui\ProjectBar::render($pick,$project,$lang,'study',$type);
@@ -194,14 +221,9 @@ if($deferRows):?>
 <button><?=$tr('Сохранить новую версию|Зберегти нову версію|Save new version')?></button>
 <p role="alert" id="upload-error" hidden><?=$tr('Пакет отклонён. Проверьте формат, затем откройте последнюю сохранённую версию для продолжения.|Пакет відхилено. Перевірте формат та відкрийте останню збережену версію.|Batch failed. Check the format and reopen the latest saved version to continue.')?> <a href="<?=$e($url)?>#versions"><?=$tr('Версии|Версії|Versions')?></a></p>
 <output id="batch-status" aria-live="polite"></output><progress hidden aria-label="<?=$tr('Сохранение|Збереження|Saving')?>"></progress></form></details>
-<details id="versions" <?=$before?'open':''?>><summary><?=$tr('Мои версии|Мої версії|My versions')?></summary>
+<details id="versions" <?=$before||isset($_GET['versions_sort'])||isset($_GET['versions_q'])?'open':''?>><summary><?=$tr('Мои версии|Мої версії|My versions')?></summary>
 <a href="<?=$e($url)?>">DEMO</a>
-<?php foreach(array_slice($session['versions'],0,20) as $v):?>
-<p><a href="<?=$e($url)?>&amp;version=<?=$v['id']?>">#<?=$v['id']?> · <?=$e($v['label'])?> · <?=$v['size']?> · <?=$v['created_at']?> UTC</a></p>
-<?php if($type===16 && $version>(int)$v['id']):?>
-<a href="<?=$e($url)?>&amp;version=<?=$version?>&amp;forecast_version=<?=(int)$v['id']?>#traffic-check"><?=$tr('Сверить с прогнозом|Звірити з прогнозом|Compare with forecast')?> #<?=(int)$v['id']?></a>
-<?php endif?>
-<?php endforeach;if(count($session['versions'])>20):?><a href="<?=$e($url)?>&amp;before=<?=$session['versions'][19]['id']?>">← <?=$tr('Ранее|Раніше|Earlier')?></a><?php endif?>
+<?=$versionTable?>
 </details>
 <?php if(in_array($type,[11,13,14],true)):?>
 <details id="schedule" <?=$session['alerts']?'open':''?>><summary><?=$tr('Уведомления в кабинете|Сповіщення в кабінеті|Inbox')?> · <?=$e($session['due']?:'—')?></summary>
@@ -235,9 +257,15 @@ if($deferRows):?>
 <table><caption><?=$title?></caption><thead><tr><?php foreach(array_keys($results[0]) as $k):?><th scope="col" data-key="<?=$e($k)?>"><?=$e(isset($labels[$k])?$tr($labels[$k]):$k)?></th><?php endforeach?></tr></thead>
 <tbody><?php foreach($shown as $r):?><tr><?php foreach($r as $v):?><td><?=$v===null?'—':(is_bool($v)?($v?$tr('Да|Так|Yes'):$tr('Нет|Ні|No')):$e($v))?></td><?php endforeach?></tr><?php endforeach?></tbody></table></div><?php endif?>
 </section><?php endif?>
-<?php if($results&&$version&&$type===13):?><details><summary>Disavow</summary><form id="disavow" method="post"><p role="alert" hidden><?=$tr("Проверьте выбор и доступ|Перевірте вибір і доступ|Check selection and access")?></p><?=$csrf?>
-<?php foreach(array_unique(array_column($results,'domain')) as $d):if($d===$active['hostname'])continue;?>
-<label><input type="checkbox" name="disavow[]" value="<?=$e($d)?>"> <?=$e($d)?></label><?php endforeach?>
+<?php if($results&&$version&&$type===13):?>
+<details id="disavow-review"<?=isset($_GET['disavow_page'])||isset($_GET['disavow_q'])?' open':''?>><summary>Disavow</summary>
+<?=\AIVisiory\Research\DisavowTable::render($db,$_GET,$lang,$disavowBase,$selected['rows'],$active['hostname'])?>
+<form id="disavow" method="post"><p role="alert" hidden><?=$tr("Проверьте выбор и доступ|Перевірте вибір і доступ|Check selection and access")?></p><?=$csrf?>
+<input type="hidden" name="disavow_review" value="1">
+<p data-selection hidden><?=$tr('Выбрано доменов|Вибрано доменів|Selected domains')?> · <output>0</output>
+<button type="button" data-clear><?=$tr('Снять все отметки|Зняти всі позначки|Clear selection')?></button></p>
 <label><input type="checkbox" name="confirm" value="yes" required> <?=$tr('Я проверил выбор. Только файл.|Я перевірив вибір. Лише файл.|Reviewed. File only.')?></label>
-<button><?=$tr('Скачать|Завантажити|Download')?> TXT</button></form></details><?php endif?>
+<button><?=$tr('Скачать|Завантажити|Download')?> TXT</button></form>
+<script defer src="/aivisiory/assets/js/disavow.js?v=<?=substr(hash_file('sha256',__DIR__.'/../../public/assets/js/disavow.js'),0,12)?>"></script>
+</details><?php endif?>
 </main></body></html>

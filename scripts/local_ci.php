@@ -16,8 +16,8 @@ if ($batch) {
 $extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 $reportPages=preg_match('/^report-pages-(chromium|firefox|webkit|iphone)$/D',$profile,$reportParts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !$reportPages && !in_array($profile, ['client-launch','page-switch','source-journey','google-import','google-reports','answer-sample','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','progress-grid','operator-grid','live-grid','site-browser','research-browser'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php client-launch|page-switch|source-journey|google-import|google-reports|answer-sample|client-dashboard|client-restore|client-journey|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|progress-grid|operator-grid|live-grid|site-browser|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !$reportPages && !in_array($profile, ['client-launch','page-switch','source-journey','google-import','google-reports','answer-sample','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','report-grid','progress-grid','operator-grid','live-grid','site-browser','research-browser'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php client-launch|page-switch|source-journey|google-import|google-reports|answer-sample|client-dashboard|client-restore|client-journey|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|report-grid|progress-grid|operator-grid|live-grid|site-browser|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -370,6 +370,13 @@ try {
             localResearchWeb($dir,18235,$web,true);
             putenv('DASHBOARD_ADDRESS=127.0.0.1:18235');
             launchLocal(['timeout','360s',getenv('PHP_BIN'),'tests/integration/page_factors.php','--answers-only'],$log);
+        } elseif ($profile==='report-grid') {
+            runLocalTests(['tests/disavow_table.php','tests/report_detail_grid.php','tests/integration/report_detail_grid.php',
+                'tests/integration/research_history_grids.php'],$log);
+            localResearchBrowser($dir,'chromium');
+            localResearchWeb($dir,8183,$web,true);
+            foreach(['research_history_ui','decision_lab_ui','study_versions','report_details_browser'] as $test)
+                launchLocal(['timeout','900s','python3','-B',"tests/integration/$test.py"],$log);
         } elseif ($profile==='progress-grid') {
             runLocalTests(['tests/project_effectiveness_contract_v221.php','tests/project_effectiveness_v217.php',
                 'tests/test_stored_factor_coverage_v326.php','tests/test_stored_factor_detail_payload_v462.php',
@@ -377,6 +384,7 @@ try {
             localResearchBrowser($dir,'chromium');
             localResearchWeb($dir,8183,$web,true);
             launchLocal(['timeout','240s','python3','-B','tests/integration/project_changes.py'],$log);
+            launchLocal(['timeout','240s','python3','-B','tests/integration/project_progress_timing.py'],$log);
         } elseif ($profile==='operator-grid') {
             runLocalTests(['tests/platform_operations_grid.php','tests/integration/platform_operations_grid.php',
                 'tests/operator_lists.php','tests/operator_query_filters_v518.php','tests/admin_locale_v490.php',
