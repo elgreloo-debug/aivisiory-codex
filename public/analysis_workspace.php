@@ -285,6 +285,22 @@ echo \AIVisiory\Navigation\ClientRail::html('audit',$lang,$project,$active['host
 <p class="page-purpose"><?=$saved||$serviceSaved||$setSaved?(match($lang){'ru'=>'Здесь собраны результаты проверки и рекомендации. Начните с критических ошибок, затем переходите к задачам высокого приоритета.','uk'=>'Тут зібрано результати перевірки та рекомендації. Почніть із критичних помилок, потім перейдіть до завдань високого пріоритету.',default=>'Review the findings and recommendations. Start with critical issues, then tackle high-priority tasks.'}):(match($lang){'ru'=>'Проверьте страницу и узнайте, какие ошибки мешают поисковым системам понять её содержание. В рекомендациях вы найдёте порядок исправлений.','uk'=>'Перевірте сторінку й дізнайтеся, що заважає пошуковим системам зрозуміти її зміст. Рекомендації підкажуть порядок виправлень.',default=>'Check a page for issues that make it harder for search engines to understand. Use the recommendations to prioritize fixes.'})?></p>
 <?php if($project):?><details class="workspace-help"><summary><?=match($lang){'ru'=>'Как начать анализ','uk'=>'Як почати аналіз',default=>'How to start an analysis'}?></summary><?php endif?>
 <p class="lead"><?=$e($t['intro'])?></p><?php if($project):?></details><?php endif?>
+<?php if(!$saved&&!$serviceSaved&&!$setSaved):
+ $publicText=match($lang){
+  'ru'=>['Проверить страницу конкурента','Укажите публичный HTTPS-адрес без параметров. Для нового домена создадим отдельный проект. Выберите «Проверить URL и запустить 12 анализов». Доступ к Google не нужен. Продажи, трафик и закрытые данные конкурента останутся неизвестны.','Адрес страницы','Открыть для проверки'],
+  'uk'=>['Перевірити сторінку конкурента','Вкажіть публічну HTTPS-адресу без параметрів. Для нового домену створимо окремий проєкт. Виберіть перевірку URL із запуском 12 аналізів. Доступ до Google не потрібен. Продажі, трафік і закриті дані конкурента залишаться невідомими.','Адреса сторінки','Відкрити для перевірки'],
+  default=>['Check a competitor page','Enter a public HTTPS URL without query parameters. A new domain gets its own project. Choose the URL check with 12 analyses. No Google access is needed. Sales, traffic and private competitor data remain unknown.','Page URL','Open for analysis']
+ };
+?>
+<details class="panel" id="public-page"<?=in_array($focus,['competitor_analysis','content_gaps'],true)?' open':''?>>
+<summary><?=$e($publicText[0])?></summary>
+<p><?=$e($publicText[1])?></p>
+<form method="post" action="/aivisiory/project-create" class="line">
+<input type="hidden" name="csrf" value="<?=$e($csrf)?>"><input type="hidden" name="lang" value="<?=$e($lang)?>">
+<label><?=$e($publicText[2])?><input name="public_url" type="url" required maxlength="2048" autocomplete="off" placeholder="https://example.com/catalog/"></label>
+<button type="submit"><?=$e($publicText[3])?></button>
+</form></details>
+<?php endif?>
 <p id="workflow-message" role="status" aria-live="polite"><?=$project?'':$e($t['no_projects'])?></p>
 <?php if($project):?>
 <?php require_once __DIR__.'/../src/Research/ProjectAudit.php';

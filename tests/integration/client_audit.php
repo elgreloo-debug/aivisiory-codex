@@ -51,7 +51,7 @@ function auditHttp(string $path,array $post=[],bool $auth=true,bool $panel=false
  }
  $body=file_get_contents($base.$path,false,stream_context_create(['http'=>$opts]));
  if($body===false)throw new RuntimeException('LOCAL_REQUEST_FAILED');
- return [(int)explode(' ',$http_response_header[0])[1],$body];
+ return [(int)explode(' ',$http_response_header[0])[1],$body,$http_response_header];
 }
 $f=new LargeDatasetFixture();$db=$f->db;$u=$f->user;$t=$f->tenant;
 $p=$f->projects[0];$server=null;$sid=null;$file=tempnam(sys_get_temp_dir(),'urls');
@@ -208,6 +208,29 @@ try{
   checkAudit($status===200&&$record['page_url']===$target&&$record['result']===$report['result']
    &&($storedChecks['MISSING_TITLE']['status']??null)===$expected,'Title history '.$expected);
   checkAudit(auditHttp($query.$f->projects[1])[0]===404,'No cross-project read '.$expected);
+ }
+ $public='https://rival.example/catalog/parts/';
+ $postPublic=static fn($value,$csrf)=>auditHttp('project-create',['public_url'=>$value,'csrf'=>$csrf,'lang'=>'uk']);
+ checkAudit($postPublic($public,'invalid')[0]===403,'public URL CSRF');
+ foreach(['http://bad.example/','https://127.0.0.1/','https://test.internal/','https://u:p@bad.example/','https://bad.example/?key=private','https://bad.example/#private','https://bad.example:8443/',['bad']] as $bad)
+  checkAudit($postPublic($bad,$token)[0]===422,'invalid public URL');
+ foreach(['site21.test','site22.test'] as $blocked)
+  checkAudit($postPublic("https://$blocked/new/",$token)[0]===403,'public URL cannot revive '.$blocked);
+ [$status,,$headers]=$postPublic($public,$token);
+ $location=implode("\n",$headers);
+ checkAudit($status===303&&preg_match('~Location: /aivisiory/(analysis-workspace\?project_id=(\d+)&url_id=(\d+)&lang=uk&focus_service=page_seo)#check-page~i',$location,$m)===1,'public page redirect');
+ if(isset($m[1])){
+  $peer=(int)$m[2];$f->projects[]=$peer;
+  checkAudit($peer!==$p&&$peer>0,'isolated competitor');
+  foreach(['ru'=>'Проверить страницу конкурента','uk'=>'Перевірити сторінку конкурента','en'=>'Check a competitor page'] as $locale=>$text){
+   [$status,$screen]=auditHttp(str_replace('lang=uk','lang='.$locale,$m[1]));
+   checkAudit($status===200&&str_contains($screen,$text)&&str_contains($screen,'id="selected-url">'.$public.'</p>')&&str_contains($screen,'id="check-with-batch"'),'public URL selected '.$locale);
+  }
+  checkAudit(in_array('Location: /aivisiory/'.$m[1].'#check-page',$postPublic($public,$token)[2],true),'public page replay');
+  checkAudit($postPublic('https://rival.example/',$token)[0]===303,'public homepage');
+  $q=$db->prepare('SELECT url FROM project_urls WHERE tenant_id=? AND project_id=? ORDER BY id');
+  $q->execute([$t,$peer]);checkAudit($q->fetchAll(PDO::FETCH_COLUMN)===['https://rival.example/',$public],'only two pages');
+  checkAudit(auditHttp('analysis-workspace?project_id='.$p.'&url_id='.$m[3])[0]!==200,'cross-project binding');
  }
  proc_terminate($server);proc_close($server);
  [$server,$base]=startAuditServer(true);

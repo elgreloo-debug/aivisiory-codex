@@ -111,16 +111,20 @@ final class MarkupFactorEvidence {
 
   $formCount=$markupAvailable?$n($markup,'form_count'):null;$controlCount=$markupAvailable?$n($markup,'form_control_count'):null;$required=$markupAvailable?$n($markup,'required_control_count'):null;
   $missingRequired=$markupAvailable?$n($markup,'required_unlabelled'):null;
-  $add('H05',!$formCount||!$controlCount||$required===null||$missingRequired===null||$missingRequired>$required||$required>$controlCount?'NOT_MEASURED':($missingRequired?'NEEDS_REVIEW':'OBSERVED'),
-   ['form_count'=>$formCount,'visible_control_count'=>$controlCount,'required_control_count'=>$required,'required_unlabelled'=>$missingRequired],
+  $outside=array_key_exists('required_outside_forms',$markup)?$n($markup,'required_outside_forms'):0;
+  $scope=$outside?['required_outside_forms'=>$outside]:[];
+  $known=$formCount!==null&&$controlCount&&$outside!==null&&$outside<=$controlCount
+   &&($formCount>0||$outside===$controlCount)&&(!$outside||($required!==null&&$outside<=$required&&$required<=$controlCount));
+  $add('H05',!$known||$required===null||$missingRequired===null||$missingRequired>$required||$required>$controlCount?'NOT_MEASURED':($missingRequired?'NEEDS_REVIEW':'OBSERVED'),
+   $scope+['form_count'=>$formCount,'visible_control_count'=>$controlCount,'required_control_count'=>$required,'required_unlabelled'=>$missingRequired],
    'Form field counts only; completion friction, validation behavior, abandonment and conversion were not measured.');
   $barriers=$markupAvailable?$n($markup,'contact_barriers'):null;
   $add('H10',!$contact||$barriers===null||$barriers>$contact?'NOT_MEASURED':($barriers?'NEEDS_REVIEW':'OBSERVED'),
    ['contact_link_candidates'=>$contact,'contact_barriers'=>$barriers],
    'Contact links only; availability, accessibility in rendered layouts and response time are not verified.');
   $unlabelled=$markupAvailable?$n($markup,'form_missing_labels'):null;
-  $add('I06',!$formCount||!$controlCount||$unlabelled===null||$unlabelled>$controlCount?'NOT_MEASURED':($unlabelled?'NEEDS_REVIEW':'OBSERVED'),
-   ['form_count'=>$formCount,'form_control_count'=>$controlCount,'unlabelled_form_controls'=>$unlabelled],
+  $add('I06',!$known||$unlabelled===null||$unlabelled>$controlCount?'NOT_MEASURED':($unlabelled?'NEEDS_REVIEW':'OBSERVED'),
+   $scope+['form_count'=>$formCount,'form_control_count'=>$controlCount,'unlabelled_form_controls'=>$unlabelled],
    'Static label association check only; form behavior, error handling, keyboard flow and task completion were not tested.');
   $viewportCount=$markupAvailable?$n($markup,'viewport_meta_count'):null;
   $add('I01',$viewportCount===null?'NOT_MEASURED':($viewportCount>0?'OBSERVED':'NEEDS_REVIEW'),

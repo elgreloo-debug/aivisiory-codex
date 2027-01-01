@@ -231,13 +231,20 @@ final class HtmlSignals {
    if($filter)$markup['filter_control_count']++;
    if(($search||$filter)&&$missing)$markup['discovery_unlabelled']++;
    $form=$node->hasAttribute('form')?$doc->getElementById($node->getAttribute('form')):$xp->query('ancestor::form[1]',$node)->item(0);
-   if(!$form||$form->nodeName!=='form'||!$available($form))continue;
+   $required=$node->hasAttribute('required')||strtolower(trim($node->getAttribute('aria-required')))==='true';
+   // Script-driven pages may declare required controls without a native form.
+   // Measure labels only. Never use these fields to infer a lead or a submission.
+   if(!$form&&!$node->hasAttribute('form')&&$required&&!$search&&!$filter
+      &&!$xp->evaluate('boolean(ancestor::search|ancestor::*[@role="search"])',$node)){
+    $markup['required_outside_forms']=($markup['required_outside_forms']??0)+1;
+   }elseif(!$form||$form->nodeName!=='form'||!$available($form))continue;
    $markup['form_control_count']++;
    if($missing)$markup['form_missing_labels']++;
-   if($node->hasAttribute('required')||strtolower($node->getAttribute('aria-required'))==='true'){
+   if($required){
     $markup['required_control_count']++;
     if($missing)$markup['required_unlabelled']++;
    }
+   if(!$form)continue;
    $path=$form->getNodePath();
    if($type==='password'||$search||strtolower($form->getAttribute('role'))==='search')$exclude[$path]=true;
    if(in_array($type,['email','tel'],true))$lead[$path]=($lead[$path]??false)||$missing||trim($node->getAttribute('name'))==='';

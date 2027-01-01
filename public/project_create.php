@@ -24,6 +24,17 @@ header('Content-Type: text/html; charset=UTF-8');
 try {
  SessionGuard::touch();$identity=Security::requireIdentity($_SESSION);
  Security::requireCsrf($_POST['csrf']??null);
+ if(array_key_exists('public_url',$_POST)){
+  $t['invalid']=match($lang){
+   'en'=>'Enter a public HTTPS page URL without credentials, parameters or a fragment.',
+   'uk'=>'Вкажіть публічну HTTPS-адресу сторінки без даних входу, параметрів і фрагмента.',
+   default=>'Укажите публичный HTTPS-адрес страницы без данных входа, параметров и фрагмента.'
+  };
+  if(!is_string($_POST['public_url'])||isset($_POST['hostname'])||isset($_POST['connect_google']))throw new InvalidArgumentException('INVALID_URL');
+  $target=ProjectCreator::publicPage(Db::connect(),$identity['tenant_id'],$identity['user_id'],$_POST['public_url']);
+  header('Location: /aivisiory/analysis-workspace?'.http_build_query($target+['lang'=>$lang,'focus_service'=>'page_seo']).'#check-page',true,303);
+  exit;
+ }
  if(!is_string($_POST['hostname']??null))throw new InvalidArgumentException('INVALID_HOST');
  $db=Db::connect();$newProject=ProjectCreator::create($db,$identity['tenant_id'],$identity['user_id'],$_POST['hostname']);
  $destination=['project_id'=>$newProject,'lang'=>$lang];

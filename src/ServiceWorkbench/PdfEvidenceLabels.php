@@ -40,6 +40,7 @@ final class PdfEvidenceLabels {
    'longest_sentence_words'=>["Longest sentence in words","Слов в самом длинном предложении","Слів у найдовшому реченні"],
    'nav_targets'=>["Menu links","Ссылки меню","Посилання меню"],
    'nav_faults'=>["Menu links to review","Проверить ссылки меню","Перевірити посилання меню"],
+   'required_outside_forms'=>["Required fields outside forms","Обязательные поля вне форм","Обов’язкові поля поза формами"],
    'required_unlabelled'=>["Required without label","Обязательные без подписи","Обов’язкові без підпису"],
    'discovery_unlabelled'=>["Unlabelled search or filters","Поиск и фильтры без подписи","Пошук і фільтри без підпису"],
    'lead_forms'=>["Contact forms","Формы с контактными полями","Форми з контактними полями"],

@@ -14,8 +14,21 @@ final class ProjectCreator {
   return $host;
  }
  public static function create(\PDO $db,int $tenant,int $user,string $raw):int {
+  return self::save($db,$tenant,$user,self::normalizeHost($raw),null)['project_id'];
+ }
+
+ /** A public URL never grants access to an existing workspace or imports credentials. */
+ public static function publicPage(\PDO $db,int $tenant,int $user,string $raw):array {
+  require_once __DIR__.'/../SafeUrlPolicy.php';
+  require_once __DIR__.'/UrlIntake.php';
+  $raw=trim($raw);
+  $parsed=\AIVisiory\Security\SafeUrlPolicy::parse($raw);
+  if($parsed['scheme']!=='https'||str_contains($raw,'?'))throw new \InvalidArgumentException('INVALID_URL');
+  return self::save($db,$tenant,$user,$parsed['host'],UrlIntake::normalize($raw,$parsed['host']));
+ }
+
+ private static function save(\PDO $db,int $tenant,int $user,string $host,?string $page):array {
   if($tenant<1||$user<1)throw new \RuntimeException('FORBIDDEN');
-  $host=self::normalizeHost($raw);
   $ownTransaction=!$db->inTransaction();
   if(!$ownTransaction)throw new \RuntimeException('TRANSACTION_CONFLICT');
   $db->beginTransaction();
@@ -23,14 +36,39 @@ final class ProjectCreator {
    $q=$db->prepare('SELECT role FROM tenant_memberships WHERE tenant_id=:t AND user_id=:u AND revoked_at IS NULL FOR UPDATE');
    $q->execute(['t'=>$tenant,'u'=>$user]);
    if(!in_array($q->fetchColumn(),['owner','admin','member'],true))throw new \RuntimeException('FORBIDDEN');
-   $q=$db->prepare('INSERT INTO projects (tenant_id,hostname) VALUES (:t,:h)');$q->execute(['t'=>$tenant,'h'=>$host]);
-   $id=(int)$db->lastInsertId();
-   $q=$db->prepare('INSERT INTO project_memberships (tenant_id,project_id,user_id) VALUES (:t,:p,:u)');$q->execute(['t'=>$tenant,'p'=>$id,'u'=>$user]);
-   require_once __DIR__.'/UrlIntake.php';
-   $url=UrlIntake::normalize('/',$host);
-   $db->prepare('INSERT INTO project_urls (tenant_id,project_id,url,url_hash) VALUES (?,?,?,?)')
-      ->execute([$tenant,$id,$url,hash('sha256',$url,true)]);
-   $db->commit();return $id;
+   $id=0;
+   if($page!==null){
+    $q=$db->prepare('SELECT id FROM projects WHERE tenant_id=? AND hostname=? FOR UPDATE');
+    $q->execute([$tenant,$host]);
+    $id=(int)$q->fetchColumn();
+    if($id){
+     require_once __DIR__.'/../Security.php';
+     \AIVisiory\Security\Security::lockProjectAccess($db,$tenant,$user,$id,activeOnly:true);
+    }
+   }
+   if(!$id){
+    $q=$db->prepare('INSERT INTO projects (tenant_id,hostname) VALUES (:t,:h)');$q->execute(['t'=>$tenant,'h'=>$host]);
+    $id=(int)$db->lastInsertId();
+    $q=$db->prepare('INSERT INTO project_memberships (tenant_id,project_id,user_id) VALUES (:t,:p,:u)');$q->execute(['t'=>$tenant,'p'=>$id,'u'=>$user]);
+    require_once __DIR__.'/UrlIntake.php';
+    $url=UrlIntake::normalize('/',$host);
+    $db->prepare('INSERT INTO project_urls (tenant_id,project_id,url,url_hash) VALUES (?,?,?,?)')
+       ->execute([$tenant,$id,$url,hash('sha256',$url,true)]);
+   }
+   $result=['project_id'=>$id];
+   if($page!==null){
+    $hash=hash('sha256',$page,true);
+    $q=$db->prepare('SELECT id FROM project_urls WHERE tenant_id=? AND project_id=? AND url_hash=? FOR UPDATE');
+    $q->execute([$tenant,$id,$hash]);
+    $urlId=(int)$q->fetchColumn();
+    if(!$urlId){
+     $db->prepare('INSERT INTO project_urls (tenant_id,project_id,url,url_hash) VALUES (?,?,?,?)')
+        ->execute([$tenant,$id,$page,$hash]);
+     $urlId=(int)$db->lastInsertId();
+    }
+    $result['url_id']=$urlId;
+   }
+   $db->commit();return $result;
   }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
  }
 }

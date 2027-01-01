@@ -58,6 +58,7 @@ final class FactorPresentation {
    $d=self::dictionary($lang);
    $check['recommendation']=$d['elements'][$check['code']];
    $check['limitation']=$d['elements'][isset($check['evidence']['review_version'])&&str_starts_with($check['code'],'M')?'store_limit':(str_starts_with($check['code'],'L')||$check['code']==='A24'?'schema_limit':'limit')];
+   if(!empty($check['evidence']['required_outside_forms']))$check['limitation']=$d['elements']['outside_limit'];
    if(isset($check['evidence']['capture_sha256']))$check['limitation']=$d['elements']['capture_limit'];
    $check['display_status']=$d['states'][$check['status']];
    return $check;

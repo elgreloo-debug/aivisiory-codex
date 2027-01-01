@@ -81,3 +81,24 @@ pdfCheck($standalone['I07']['status']==='NEEDS_REVIEW'&&$standalone['I06']['stat
 echo "PASS explicit, implicit, duplicate and standalone control labels\n";
 $landmarks=probeForms('<div role="navigation"><a href="/">Home</a></div><nav hidden></nav><nav inert></nav><nav aria-hidden="true"></nav>');
 pdfCheck($landmarks['E04']['evidence']['navigation_elements']===1,'active navigation landmark count');
+
+// Required fields on public registration pages can be managed by JavaScript.
+$outside='<input type="search" required><input disabled required><template><input required></template>'
+ .'<div role="search"><input required></div><input form="absent" required><input type="hidden" required>'
+ .'<input placeholder="Name" required><input type="password" aria-required="TRUE" aria-label="Password">'
+ .'<input type="email"><label>Consent<input required type="checkbox"></label>';
+foreach(['en'=>'outside HTML forms','ru'=>'вне HTML-форм','uk'=>'поза HTML-формами'] as $locale=>$label){
+ $r=formsRun(['url'=>'https://example.org/page','html'=>'<html><body>'.$outside.'</body></html>'],$locale);
+ $facts=array_column($r['checks'],null,'code');
+ foreach(['H05'=>'required_unlabelled','I06'=>'unlabelled_form_controls'] as $id=>$counter){
+  $c=FactorPresentation::check($facts[$id],$locale);
+  pdfCheck($c['status']==='NEEDS_REVIEW'&&$c['evidence']['form_count']===0&&$c['evidence'][$counter]===1
+    &&$c['evidence']['required_outside_forms']===3&&str_contains($c['limitation'],$label),"unowned required $locale $id");
+ }
+ pdfCheck($facts['H18']['status']==='NOT_MEASURED','no inferred leads');
+}
+$fixed=probeForms(str_replace('placeholder="Name"','aria-label="Name"',$outside));
+pdfCheck($fixed['I06']['status']==='OBSERVED'&&$fixed['H05']['status']==='OBSERVED','rechecked labels');
+$mixed=probeForms('<form id="a"><input required></form><input form="a" required><input required>');
+pdfCheck($mixed['I06']['evidence']['form_control_count']===3&&$mixed['H05']['evidence']['required_outside_forms']===1,'no double count');
+echo "PASS public required controls, mixed ownership, corrections and scope in three locales\n";
