@@ -127,7 +127,7 @@ final class OpportunityRows
         return $out;
     }
 
-    private static function render(array $rec,int $project,int $id,int $key,string $lang):string
+    public static function render(array $rec,int $project,int $id,int $key,string $lang):string
     {
         require_once __DIR__.'/View.php';
         $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');

@@ -11,6 +11,7 @@ require_once __DIR__.'/MetricText.php';
 final class ReportDetailGrid
 {
     private const SETS=[
+        'broken_links'=>'link_responses',
         'decline_detection'=>'alerts',
         'revenue_attribution'=>'allocations',
         'rank_tracking'=>'observations',
@@ -78,6 +79,14 @@ final class ReportDetailGrid
         AND (r.service_id<>'ai_mentions' OR (BINARY r.source='USER_IMPORTED_AI_OBSERVATIONS'
             AND COALESCE(JSON_TYPE(r.report_json->'$.detail.groq_import_receipt'),'NULL')='NULL'
             AND JSON_TYPE(r.report_json->'$.detail.observations')='ARRAY'))
+        AND (r.service_id<>'broken_links' OR (BINARY r.source='USER_SUPPLIED_HTML' AND r.state='PARTIAL'
+            AND BINARY (r.report_json->>'$.status')='PARTIAL'
+            AND BINARY (r.report_json->>'$.detail.link_response_analysis.source')='USER_IMPORTED_DATA'
+            AND COALESCE(JSON_TYPE(r.report_json->'$.detail.provider_execution'),'NULL')='NULL'
+            AND COALESCE(JSON_TYPE(r.report_json->'$.detail.groq_import_receipt'),'NULL')='NULL'
+            AND JSON_TYPE(r.report_json->'$.detail.broken_links')='ARRAY'
+            AND JSON_TYPE(r.report_json->'$.detail.link_response_analysis.observations')='ARRAY'
+            AND JSON_LENGTH(r.report_json,'$.detail.link_response_analysis.observations') BETWEEN 1 AND 200))
         AND (r.service_id NOT IN ('ctr_opportunities','ranking_opportunities')
             OR (JSON_TYPE(r.report_json->'$.detail.opportunities')='ARRAY'
                 AND COALESCE(CAST(r.report_json->'$.detail.data_quality.recommendations_suppressed' AS CHAR),'false')='false'))";
@@ -90,6 +99,10 @@ final class ReportDetailGrid
     public static function eligible(?array $saved):bool
     {
         $key=self::rowKey($saved['service_id']??'');
+        if($key==='link_responses'){
+            require_once __DIR__.'/LinkResponseGrid.php';
+            return LinkResponseGrid::eligible($saved);
+        }
         $detail=$saved['result']['detail']??[];
         if(in_array($key,['keywords','links','gap_evidence','query_page_summaries'],true)){
             // Other branches (heading phrases, topic suggestions, GSC source inventories)
@@ -182,6 +195,10 @@ final class ReportDetailGrid
             return OverlapGrid::render($db,$scope,$lang,$input,$record);
         }
         if(isset($input['overlap_fragment']))throw new \InvalidArgumentException('INVALID_REQUEST');
+        if($service==='broken_links'){
+            require_once __DIR__.'/LinkResponseGrid.php';
+            return LinkResponseGrid::render($db,$scope,$lang,$input);
+        }
         $tr=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk','ua'=>$uk,default=>$en};
         $e=self::escape(...);
         $before=$after=$unit='';

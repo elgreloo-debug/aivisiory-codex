@@ -48,9 +48,9 @@ final class MetricText {
   });
   $labels["elements_to_review"]=match($lang){"ru"=>"Факторы для ручной проверки","uk","ua"=>"Фактори для ручної перевірки",default=>"Factors for manual review"};
   return $labels+match($lang){
-   'ru'=>['linked_targets'=>'Уникальные HTTP-цели ссылок','provided_link_responses'=>'Предоставленные HTTP-ответы','available_link_observations'=>'Наблюдения доступных целей','broken_observations'=>'Наблюдения отсутствующих целей404/410','unresolved_link_responses'=>'Неподтверждённые HTTP-ответы','unmeasured_links'=>'Цели без HTTP-наблюдений'],
-   'uk','ua'=>['linked_targets'=>'Унікальні HTTP-цілі посилань','provided_link_responses'=>'Надані HTTP-відповіді','available_link_observations'=>'Спостереження доступних цілей','broken_observations'=>'Спостереження відсутніх цілей404/410','unresolved_link_responses'=>'Непідтверджені HTTP-відповіді','unmeasured_links'=>'Цілі без HTTP-спостережень'],
-   default=>['linked_targets'=>'Unique HTTP link targets','provided_link_responses'=>'Supplied HTTP responses','available_link_observations'=>'Available target observations','broken_observations'=>'Missing target observations404/410','unresolved_link_responses'=>'Unresolved HTTP responses','unmeasured_links'=>'Targets without HTTP observations']} + match($lang){
+   'ru'=>['linked_targets'=>'Уникальные адреса','provided_link_responses'=>'Загружено ответов HTTP','available_link_observations'=>'Доступные адреса','broken_observations'=>'Не найдено (404 и 410)','unresolved_link_responses'=>'Неподтверждённые HTTP-ответы','unmeasured_links'=>'Адреса без ответа HTTP'],
+   'uk','ua'=>['linked_targets'=>'Унікальні адреси','provided_link_responses'=>'Завантажено відповідей HTTP','available_link_observations'=>'Доступні адреси','broken_observations'=>'Не знайдено (404 і 410)','unresolved_link_responses'=>'Непідтверджені HTTP-відповіді','unmeasured_links'=>'Адреси без відповіді HTTP'],
+   default=>['linked_targets'=>'Unique URLs','provided_link_responses'=>'Imported HTTP responses','available_link_observations'=>'Available URLs','broken_observations'=>'Not found (404 and 410)','unresolved_link_responses'=>'Unresolved HTTP responses','unmeasured_links'=>'URLs without HTTP responses']} + match($lang){
    'ru'=>['provided_pages'=>'Предоставленные страницы','unique_edges'=>'Уникальные направленные ссылки','reachable_pages'=>'Достижимые страницы','unreachable_pages'=>'Недостижимые страницы','zero_inlink_pages'=>'Страницы без входящих ссылок','equal_hash_groups'=>'Группы одинаковых хешей'],
    'uk','ua'=>['provided_pages'=>'Надані сторінки','unique_edges'=>'Унікальні спрямовані посилання','reachable_pages'=>'Досяжні сторінки','unreachable_pages'=>'Недосяжні сторінки','zero_inlink_pages'=>'Сторінки без вхідних посилань','equal_hash_groups'=>'Групи однакових хешів'],
    default=>['provided_pages'=>'Supplied pages','unique_edges'=>'Unique directed links','reachable_pages'=>'Reachable pages','unreachable_pages'=>'Unreachable pages','zero_inlink_pages'=>'Pages without incoming links','equal_hash_groups'=>'Equal hash groups']};
@@ -107,6 +107,14 @@ final class MetricText {
    },
    default=>$value,
   };
+ }
+ public static function linkPeriod(array $m,array $t):string {
+  $plain=self::period($m,$t);
+  $stamp='(\\d{4}-\\d{2}-\\d{2})T(\\d{2}:\\d{2}:\\d{2})Z';
+  if(!preg_match('/^'.$stamp.' - '.$stamp.'$/D',$plain,$parts))return $plain;
+  [, $date,$time,$endDay,$endTime]=$parts;
+  $end=$date===$endDay?($time===$endTime?'':' – '.$endTime):' – '.$endDay.' '.$endTime;
+  return $date.' '.$time.$end.' UTC';
  }
  public static function period(array $m,array $t):string {return ($m['period']['kind']??null)==='ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD'?$t['period_missing']:$m['period']['start'].' - '.$m['period']['end'];}
 }

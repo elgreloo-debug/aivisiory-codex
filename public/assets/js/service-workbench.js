@@ -640,7 +640,13 @@
  // Keep small, just-saved reports readable while the server prepares their controls.
  // Larger lists show only the requested page. A failed or interrupted read leaves a
  // permanent link, and a stale read cannot replace the next report.
- const detailKeys={decline_detection:'alerts',revenue_attribution:'allocations',rank_tracking:'observations',ai_mentions:'observations',
+ function linkPeriod(start,end){
+  const stamp=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
+  if(!stamp.test(start)||!stamp.test(end))return start+' - '+end;
+  const label=s=>s.slice(0,-1).replace('T',' ');
+  return label(start)+(start===end?'':' – '+(start.slice(0,10)===end.slice(0,10)?end.slice(11,-1):label(end)))+' UTC';
+ }
+ const detailKeys={broken_links:'link_responses',decline_detection:'alerts',revenue_attribution:'allocations',rank_tracking:'observations',ai_mentions:'observations',
   keyword_research:'keywords',keyword_recommendations:'keywords',backlinks:'links',
   content_gaps:'gap_evidence',competitor_analysis:'gap_evidence',cannibalization:'query_page_summaries',
   gsc:'rows',gsc_queries:'rows',ga4:'rows',ctr_opportunities:'opportunities',ranking_opportunities:'opportunities'};
@@ -684,7 +690,7 @@
  function compactDetails(saved,r){
   const meta=saved.detail_grid;
   return !!meta&&Object.hasOwn(detailKeys,r.service)&&meta.key===detailKeys[r.service]&&
-   Number.isSafeInteger(meta.count)&&(meta.count>20||(importedList(r.service)&&meta.count>0)||
+   Number.isSafeInteger(meta.count)&&(meta.count>20||(meta.key==='link_responses'&&meta.count>0)||(importedList(r.service)&&meta.count>0)||
     (meta.key==='opportunities'&&meta.count>0&&meta.recommendations_count===meta.count))&&
    !Array.isArray(r.detail?.[meta.key]);
  }
@@ -692,7 +698,7 @@
  function detailTotals(saved,r){
   if(!compactDetails(saved,r))return {};
   const overlap=r.service==='cannibalization'&&supportsImportedList(saved,r)&&saved.detail_grid.overlap_count>0;
-  if(!overlap&&(saved.detail_grid.key!=='opportunities'||suppressedOpportunities(r)))return {};
+  if(!overlap&&r.service!=='broken_links'&&(saved.detail_grid.key!=='opportunities'||suppressedOpportunities(r)))return {};
   const {checks_count:checks,recommendations_count:recommendations}=saved.detail_grid;
   const totals={};
   if(Number.isSafeInteger(checks)&&checks>(r.checks?.length||0))totals.checks=checks;
@@ -737,7 +743,9 @@
   if(!c.live_report_details||!saved.id||!Object.hasOwn(detailKeys,r.service)||suppressedOpportunities(r))return false;
   if(r.service==='ai_mentions'&&!importedMentions(r))return false;
   if(importedList(r.service)&&!supportsImportedList(saved,r))return false;
-  const rows=r.detail?.[detailKeys[r.service]];
+  if(r.service==='broken_links'&&(r.source!=='USER_SUPPLIED_HTML'||r.status!=='PARTIAL'||
+     r.detail?.provider_execution!=null||r.detail?.groq_import_receipt!=null))return false;
+  const rows=r.service==='broken_links'?r.detail?.link_response_analysis?.observations:r.detail?.[detailKeys[r.service]];
   if(!compactDetails(saved,r)&&(!Array.isArray(rows)||!rows.length))return false;
   const slot=add(root,'div','','service-detail-slot');
   if(Array.isArray(rows)&&rows.length<=20){
@@ -797,7 +805,7 @@
    add(explanation,'summary',c.help_labels[0]);
    add(explanation,'p',c.service_help[r.service]);
   }
-  if(r.billing){const lang=c.lang==='ua'?'uk':c.lang,stateLabel=lang==='ru'?'Состояние оплаты: ':lang==='uk'?'Стан оплати: ':'Billing state: ',message=lang==='ru'?(r.billing.state==='QUOTE_REQUIRED'?'Нужны отдельные котировка и подтверждение; сохранение этого отчёта не резервирует и не списывает средства.':'Цена или настройки оплаты не подтверждены; платный запуск отключён, списаний нет.'):lang==='uk'?(r.billing.state==='QUOTE_REQUIRED'?'Потрібні окрема пропозиція та підтвердження; збереження звіту не резервує й не списує кошти.':'Ціну або налаштування оплати не підтверджено; платний запуск вимкнено, списань немає.'):(r.billing.state==='QUOTE_REQUIRED'?'A separate quote and confirmation are required; saving this report does not reserve or charge funds.':'Price or billing configuration is not verified: paid dispatch is disabled and no funds are charged.');add(root,'p',stateLabel+codeLabel(r.billing.state)+' · '+message,'billing-state').setAttribute('role','status');}if(l.original)add(root,'p',l.original,'muted report-original');if(l.results)add(root,'h4',l.results);add(root,l.results?'h5':'h4',t.metrics);if(l.no_metrics&&!Object.keys(r.metric_provenance||{}).length)add(root,'p',l.no_metrics);const dl=add(root,'dl','','metrics');const summaryValues=saved.presentation?.metric_values;if(summaryValues)dl.dataset.googleMetrics='';for(const [k,v] of Object.entries(r.metric_provenance||{})){const n=add(dl,'div','');const mt=c.metric_text||{},name=k.split('.').map(p=>mt[p]||p).join(' · ');add(n,'dt',name);const valueNode=add(n,'dd',summaryValues?.[k]??(v.value===null?(mt.missing||'Not measured'):(typeof v.value==='boolean'?(mt[String(v.value)]||String(v.value)):(typeof v.value==='object'?JSON.stringify(v.value):String(v.value))))+' '+(mt[v.unit]||v.unit)+(v.currency?' '+v.currency:''));add(valueNode,'small',(v.period.kind==='ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD'?(mt.period_missing||'Source period not supplied'):v.period.start+' - '+v.period.end)+' · '+sourceName(v.source||r.source)+' · '+codeLabel(v.reliability||''));}renderQueryEvidence(root,r.detail?.query_alignment);const liveDetail=renderDetailGrid(root,saved,r);if(!liveDetail&&r.service==='rank_tracking')renderRankEvidence(root,r.detail);renderSupplementalEvidence(root,r,liveDetail);if(!liveDetail)renderAllocations(root,r.detail);renderComparison(root,r.detail?.metric_comparison,saved.presentation?.comparison_lines);const totals=detailTotals(saved,r);
+  if(r.billing){const lang=c.lang==='ua'?'uk':c.lang,stateLabel=lang==='ru'?'Состояние оплаты: ':lang==='uk'?'Стан оплати: ':'Billing state: ',message=lang==='ru'?(r.billing.state==='QUOTE_REQUIRED'?'Нужны отдельные котировка и подтверждение; сохранение этого отчёта не резервирует и не списывает средства.':'Цена или настройки оплаты не подтверждены; платный запуск отключён, списаний нет.'):lang==='uk'?(r.billing.state==='QUOTE_REQUIRED'?'Потрібні окрема пропозиція та підтвердження; збереження звіту не резервує й не списує кошти.':'Ціну або налаштування оплати не підтверджено; платний запуск вимкнено, списань немає.'):(r.billing.state==='QUOTE_REQUIRED'?'A separate quote and confirmation are required; saving this report does not reserve or charge funds.':'Price or billing configuration is not verified: paid dispatch is disabled and no funds are charged.');add(root,'p',stateLabel+codeLabel(r.billing.state)+' · '+message,'billing-state').setAttribute('role','status');}if(l.original)add(root,'p',l.original,'muted report-original');if(l.results)add(root,'h4',l.results);add(root,l.results?'h5':'h4',t.metrics);if(l.no_metrics&&!Object.keys(r.metric_provenance||{}).length)add(root,'p',l.no_metrics);const dl=add(root,'dl','','metrics');const summaryValues=saved.presentation?.metric_values;if(summaryValues)dl.dataset.googleMetrics='';for(const [k,v] of Object.entries(r.metric_provenance||{})){const n=add(dl,'div','');const mt=c.metric_text||{},name=k.split('.').map(p=>mt[p]||p).join(' · ');add(n,'dt',name);const valueNode=add(n,'dd',summaryValues?.[k]??(v.value===null?(mt.missing||'Not measured'):(typeof v.value==='boolean'?(mt[String(v.value)]||String(v.value)):(typeof v.value==='object'?JSON.stringify(v.value):String(v.value))))+' '+(mt[v.unit]||v.unit)+(v.currency?' '+v.currency:''));add(valueNode,'small',(v.period.kind==='ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD'?(mt.period_missing||'Source period not supplied'):r.service==='broken_links'?linkPeriod(v.period.start,v.period.end):v.period.start+' - '+v.period.end)+' · '+sourceName(v.source||r.source)+' · '+codeLabel(v.reliability||''));}renderQueryEvidence(root,r.detail?.query_alignment);const liveDetail=renderDetailGrid(root,saved,r);if(!liveDetail&&r.service==='rank_tracking')renderRankEvidence(root,r.detail);renderSupplementalEvidence(root,r,liveDetail);if(!liveDetail)renderAllocations(root,r.detail);renderComparison(root,r.detail?.metric_comparison,saved.presentation?.comparison_lines);const totals=detailTotals(saved,r);
   renderEvidence(root,r,saved.url_id,totals.checks);
   renderConclusion(root,r,totals.recommendations);
   const recheck=add(root,'p','');const link=add(recheck,'a',t.recheck);link.href=url(saved.id)+'#service-workbench';add(recheck,'small',t.recheck_scope);

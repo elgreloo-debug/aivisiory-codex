@@ -22,6 +22,7 @@
 | `php scripts/local_ci.php overlap-grid` | Проверка 1 000 строк GSC, повторного сохранения, экспорта, поиска и сортировки в двух независимых таблицах сравнения URL, RU/UK/EN |
 | `php scripts/local_ci.php imported-grid` | Поиск, сортировка и догрузка ключевых слов, пар ссылок и фраз конкурентов в пяти сервисах на MySQL и в Chromium |
 | `php scripts/local_ci.php mention-grid` | Сохранённые наблюдения ИИ, фильтры, все пять столбцов и догрузка. Одноразовая MySQL, Chromium, Python Playwright. Порт 8183. |
+| `php scripts/local_ci.php link-grid` | MySQL и Chromium. Ответы HTTP для 200 адресов, 194 ошибки, поиск, семь столбцов, рекомендации по конкретным ссылкам, раздельный доступ, 43 строки в браузере на RU, UK и EN, выгрузка JSON |
 | `php scripts/local_ci.php opportunity-grid` | Поиск, сортировка, дозагрузка и рекомендации по CTR и позициям. Одноразовая MySQL, Chromium, Python Playwright. Порт 8183. |
 | `php scripts/local_ci.php answer-sample` | Шесть импортированных выборок для SEO страницы. Chromium на 360 и 1280 px, RU/UK/EN, axe, проверка сохранения, повторного открытия и текста PDF. Порт 18235. Нужны CHROME_BIN, AXE_SCRIPT, модули Node playwright-core и axe-core в NODE_PATH, pdftotext. |
 | `php scripts/local_ci.php research-browser` | Chromium, подтверждение остановки задания и отказ от неё, восстановление после потери ответа, ежедневные показатели, история и сводка. Порт 8183. |

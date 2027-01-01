@@ -78,7 +78,27 @@ final class ReportBudget {
    return strlen(json_encode($rows,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE))+65536;
   }catch(\InvalidArgumentException|\JsonException){return 0;}
  }
+ // A matched response can occur in both factor samples and in a localized repair instruction.
+ // Preserve the original request limits. Only a bounded local HTML analysis gets this allowance.
+ private static function linkResponseBytes(array $report):int{
+  require_once __DIR__.'/LinkResponses.php';
+  $d=$report['detail']??[];
+  $a=$d['link_response_analysis']??[];
+  $rows=$a['observations']??null;
+  if(($report['service']??null)!=='broken_links'||($report['status']??null)!=='PARTIAL'
+     ||($report['version']??null)!==LinkResponses::VERSION||($a['version']??null)!==LinkResponses::VERSION
+     ||($report['source']??null)!=='USER_SUPPLIED_HTML'||($a['source']??null)!=='USER_IMPORTED_DATA'
+     ||($report['scope']??null)!=='SELECTED_SUPPLIED_PAGE'||($report['billing_status']??null)!=='NOT_BILLABLE'
+     ||isset($d['provider_execution'])||isset($d['groq_import_receipt'])||($report['input_provenance']['fixture_is_demo']??null)!==false
+     ||!is_array($rows)||!array_is_list($rows)||!$rows||count($rows)>200||($a['provided_link_responses']??null)!==count($rows)
+     ||!is_array($a['broken_links']??null)||($d['broken_links']??null)!==$a['broken_links']
+     ||($a['broken_observations']??null)!==count($a['broken_links'])||count($a['broken_links'])>count($rows))return 0;
+  $json=json_encode($rows,JSON_UNESCAPED_SLASHES);
+  if($json===false||strlen($json)>1048576||($a['observations_sha256']??null)!==hash('sha256',$json))return 0;
+  return min(6291456,self::DEFAULT_BYTES+strlen($json)*12+count($a['broken_links'])*6144);
+ }
  public static function limit(string $service,array $report,bool $providerExecution=false):int{
+  if(!$providerExecution&&$service==='broken_links')return max(self::DEFAULT_BYTES,self::linkResponseBytes($report));
   if(!$providerExecution&&self::isLocalSearch($service,$report))return self::SEARCH_BYTES;
   if(!$providerExecution&&$service==='ai_mentions')return max(self::DEFAULT_BYTES,self::mentionBytes($service,$report));
   // A bounded 1 MiB input can repeat anchors in detail, checks and observations.

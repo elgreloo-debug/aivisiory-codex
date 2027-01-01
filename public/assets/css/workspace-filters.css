@@ -124,3 +124,12 @@
  .analysis-client #service-content .query-overlap th,.analysis-client #service-content .query-overlap th a[data-grid-sort]{white-space:normal;text-wrap:balance;overflow-wrap:normal;word-break:normal;hyphens:none;min-width:min-content}
  .analysis-client #service-content .query-overlap tbody td:first-child{min-width:8rem;max-width:19rem}
 }
+
+/* Imported HTTP responses */
+.analysis-client #service-content .link-origin{min-width:7.4rem;word-break:normal}
+.analysis-client #service-content .link-status{
+ display:inline-block;padding:.15rem .48rem;border-radius:.4rem;font-weight:600;font-variant-numeric:tabular-nums
+}
+.analysis-client #service-content .link-status.missing{color:#a21830;background:#ffedf0}
+.analysis-client #service-content .link-status.available{color:#086248;background:#e3f8ee}
+.analysis-client #service-content .link-status.uncertain{color:#794309;background:#fff3da}
