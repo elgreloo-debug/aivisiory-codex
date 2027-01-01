@@ -258,6 +258,7 @@ try {
             localResearchBrowser($dir,$cabinetEngine[1]);
             localResearchWeb($dir,8182,$web,true);
             launchLocal(['timeout','300s','python3','-B','tests/integration/customer_routes.py'],$log);
+            launchLocal(['timeout','120s','python3','-B','tests/integration/report_language.py'],$log);
             if (preg_match('/(?:Warning|Notice|Fatal error|Deprecated|Parse error):/i',file_get_contents("$dir/http.log")))
                 throw new RuntimeException('PHP diagnostics during cabinet route checks');
         } elseif (in_array($profile,['client-journey','cabinet-gallery'],true)) {

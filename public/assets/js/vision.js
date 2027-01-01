@@ -842,6 +842,22 @@ function languageMenu(){
   }
   existing?.remove();
   menu.append(current,list);
+  // Page and page-set saves use replaceState without reloading the header.
+  // Read the active report again before keyboard, touch or new-tab navigation.
+  if(location.pathname===base+'analysis-workspace'&&(q('#workspace-config')||q('#report-config'))){
+    const refreshLanguages=()=>{
+      const address=new URL(location.href);
+      if(address.searchParams.has('code')||address.searchParams.has('access_token'))return;
+      for(const anchor of all('a[lang]',list)){
+        address.searchParams.set('lang',anchor.lang);
+        if(anchor.href!==address.href)anchor.href=address.href;
+      }
+    };
+    menu.addEventListener('toggle',()=>{if(menu.open)refreshLanguages();});
+    menu.addEventListener('click',refreshLanguages,true);
+    list.addEventListener('focusin',refreshLanguages);
+    list.addEventListener('contextmenu',refreshLanguages);
+  }
   const top=q('.client-dashboard header.top');
   if(top)top.append(menu);
   else if(audit)audit.append(menu);
