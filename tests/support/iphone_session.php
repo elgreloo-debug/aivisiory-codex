@@ -5,6 +5,10 @@ if(PHP_SAPI!=='cli'||getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_DISPOSA
     ||!preg_match('/^mysql:host=127\.0\.0\.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4$/D',(string)getenv('AIVISIORY_DSN')))exit(77);
 require_once __DIR__.'/LargeDatasetFixture.php';
 require_once __DIR__.'/../../src/Auth.php';
+// Node passes a socket as stdin. PHP's 60 s read timeout must not tear down the
+// test account between commands during slow WebKit runs. EOF still ends it.
+if ((stream_get_meta_data(STDIN)['stream_type']??'')==='tcp_socket'
+    && !stream_set_timeout(STDIN,600)) throw new RuntimeException('FIXTURE_READ_TIMEOUT');
 $f=new LargeDatasetFixture();
 try{
     if(getenv("JOB_FIXTURE")==="1"){

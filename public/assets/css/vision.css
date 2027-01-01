@@ -202,7 +202,7 @@ body main :is(h1+p:not([role]),.page-purpose):not(:empty){
  .analysis-client main>header>nav{flex:none}
 }
 @media screen and (min-height:650px){
- .analysis-client main>header:has(>.project-tools):not(:has(details[open],.pagination,#project-switch-status:not(:empty))),
+ .analysis-client main>header:has(>.project-tools,>.av-mast>.project-tools):not(:has(details[open],.pagination,#project-switch-status:not(:empty))),
  .client-dashboard main>header.cr-picker:not(:has(details[open])){
   position:sticky;top:0;z-index:5;background:#f5f5ff
  }

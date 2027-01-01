@@ -43,7 +43,14 @@ try{
  $db->prepare("INSERT INTO wallet_topups(wallet_id,provider_order_id,provider_capture_id,amount_cents,currency,state,idempotency_key) VALUES(?,?,?,5000,'USD','COMPLETED',?)")->execute([$wallet,'DEMO-order-'.$tag,'DEMO-capture-'.$tag,$tag]);$topup=(int)$db->lastInsertId();
  $db->prepare("INSERT INTO wallet_ledger(wallet_id,event_key,event_type,available_delta_cents,reserved_delta_cents,external_reference) VALUES(?,?,'TOPUP',5000,0,?)")->execute([$wallet,'topup:'.$topup,'DEMO-capture-'.$tag]);
  file_put_contents($pricing,json_encode(['DEMO'=>true,'services'=>['keyword_research'=>['verified'=>true,'currency'=>'USD','billing_model'=>'FIXED_PRICE','client_price_cents'=>125]]]));
- $quote=FixedJobQuoteRegistry::resolve('keyword_research',$pricing);$secret=random_bytes(32);$now=time();
+ // The worker has synthetic data. Only the dedicated test wallet may charge this result.
+ require_once __DIR__.'/../../src/Finance/MockWorkflow.php';
+ $registered=FixedJobQuoteRegistry::resolve('keyword_research',$pricing);
+ $quote=\AIVisiory\Finance\MockWorkflow::quote('keyword_research');
+ expect516('demo contract matches fixed quote',fn()=>$quote===($registered+['mock'=>true]));
+ putenv('AIVISIORY_ENABLE_MOCK_WORKFLOW=YES');
+ \AIVisiory\Finance\MockWorkflow::guard($db);
+ $secret=random_bytes(32);$now=time();
  $data=json_decode(file_get_contents(__DIR__.'/../fixtures/service_inputs_v276.json'),true)['inputs']['keyword_research']??null;
  if(!is_array($data))throw new RuntimeException('fixture missing');
  $prepare=function()use($db,$tenant,$user,$project,$data){$saved=Store::save($db,$tenant,$user,$project,'keyword_research',$data,bin2hex(random_bytes(16)));return [$saved['report_id'],JobBridge::prepare($db,$tenant,$user,$project,$saved['report_id'],$data)];};

@@ -85,10 +85,18 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                         assert picker.is_visible() and 0 <= picker.bounding_box()['y'] < 220
                         page.evaluate('window.scrollTo(0, 0)')
                     if key=='dashboard':
-                        assert page.locator('#vision-menu a[href*="research=47"]').count()==1
-                        assert page.locator('#vision-menu a[href*="actions=1"]').count()==1
+                        # The organic competitors report is also listed in the nested services menu.
+                        # Verify each top-level shortcut once and keep it scoped to this project.
+                        for key_name,value in [('research','47'),('actions','1')]:
+                            item=page.locator(f'#vision-menu > a[href*="{key_name}={value}"]')
+                            assert item.count()==1,(lang,key_name)
+                            target=parse_qs(urlsplit(item.get_attribute('href')).query)
+                            assert target[key_name]==[value] and target['project_id']==[str(project)],(lang,key_name)
                         graph=page.locator('.v-pair svg[role=img]').first.get_attribute('aria-label')
-                        assert '2026-11-01' in graph and ' 4,' in graph and ' 6.' in graph,graph
+                        first_date='11/01/2026' if lang=='en' else '01.11.2026'
+                        first_point=graph.split('UTC — ',1)[1].split('. ',1)[0]
+                        assert graph.startswith(first_date+' 12:00:00 UTC — '),graph
+                        assert ' 4 · ' in first_point and first_point.endswith(' 6'),graph
                     if key=='large-datasets':
                         page.set_viewport_size({'width':320,'height':750})
                         field=page.locator('#upload-file')
