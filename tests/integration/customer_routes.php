@@ -80,7 +80,7 @@ try {
     fgets(STDIN);
 } finally {
     if(isset($showcase))$showcase->cleanup();
-    foreach (['support_ticket_messages','support_tickets','user_notifications','page_set_reports','local_page_reports','seo_page_checks','service_runs','project_urls'] as $table)
+    foreach (['support_ticket_messages','support_tickets','user_notifications','page_keywords','page_set_reports','local_page_reports','seo_page_checks','service_runs','project_urls'] as $table)
         $f->db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$f->tenant]);
     if($gallery??false){
         $f->db->prepare('DELETE FROM user_preferences WHERE user_id=?')->execute([$f->user]);

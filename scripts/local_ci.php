@@ -261,6 +261,7 @@ try {
             launchLocal(['timeout','120s','python3','-B','tests/integration/report_language.py'],$log);
             launchLocal(['timeout','120s','python3','-B','tests/integration/shared_service_pages.py'],$log);
             launchLocal(['timeout','120s','python3','-B','tests/integration/service_pages_recovery.py'],$log);
+            launchLocal(['timeout','120s','python3','-B','tests/integration/keyword_conflict.py'],$log);
             if (preg_match('/(?:Warning|Notice|Fatal error|Deprecated|Parse error):/i',file_get_contents("$dir/http.log")))
                 throw new RuntimeException('PHP diagnostics during cabinet route checks');
         } elseif (in_array($profile,['client-journey','cabinet-gallery'],true)) {

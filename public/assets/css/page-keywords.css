@@ -130,3 +130,8 @@
  #pk-review .pk-table thead th:first-child button[data-pk-sort]{justify-content:center;padding-inline-start:5px}
  #page-keywords #pk-form .line button#pk-edit{min-width:0;width:100%}
 }
+#pk-comparison{display:grid;gap:10px;min-width:0;padding:12px;background:#f7f6ff;border:1px solid #dedbf9;border-radius:10px}
+#pk-comparison textarea{background:#fff;color:#262943}
+#pk-comparison :is(p,ul){margin:0}
+#pk-additions{max-height:11rem;overflow:auto;padding-inline-start:1.3rem;color:#086347}
+#pk-comparison button{justify-self:start;max-width:100%}

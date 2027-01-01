@@ -16,7 +16,7 @@
     path:t('Адрес страницы','Адреса сторінки','Page URL')
   };
   const failure=t('Не удалось обновить список. Повторите попытку.','Не вдалося оновити список. Спробуйте ще раз.','Could not refresh the list. Try again.');
-  const conflict=t('Список изменился. Скопируйте свои фразы и обновите список.','Список змінився. Скопіюйте свої фрази й оновіть список.','The list changed. Copy your edits and reload the list.');
+  const conflict=t('Список изменился. Сравните версии перед сохранением.','Список змінився. Порівняйте версії перед збереженням.','The list changed. Compare versions before saving.');
   const draft=t('Есть изменения. Сохраните список для проверки.','Є зміни. Збережіть список для перевірки.','Save your edits to check the phrases.');
   const caption=t('Точное совпадение фразы. Прочерк означает, что нет данных.','Точний збіг фрази. Риска означає, що даних немає.','Exact phrase matches. A dash means no data.');
   const message=(text='',state='idle')=>{
@@ -388,6 +388,69 @@
     field.focus();
     field.setSelectionRange(field.value.length,field.value.length);
   });
+  // The comparison is read-only. A merge rebases only the draft, never a write.
+  const compare=add(reload.parentElement,'button',t('Сравнить версии','Порівняти версії','Compare versions'));
+  compare.type='button';compare.id='pk-compare';compare.hidden=true;
+  const comparison=add(form,'div','');
+  comparison.id='pk-comparison';comparison.hidden=true;
+  compare.setAttribute('aria-controls',comparison.id);
+  const savedLabel=add(comparison,'label',t('Сохранённая версия','Збережена версія','Saved version'));
+  const savedCopy=add(comparison,'textarea','');
+  savedCopy.id=savedLabel.htmlFor='pk-saved-copy';
+  savedCopy.readOnly=true;savedCopy.rows=4;
+  const detail=add(comparison,'p','');
+  detail.id='pk-merge-note';detail.setAttribute('role','status');
+  const extra=add(comparison,'ul','');
+  extra.id='pk-additions';
+  const merge=add(comparison,'button',t('Перенести новые фразы','Перенести нові фрази','Add new phrases to saved version'));
+  merge.type='button';merge.id='pk-merge';merge.setAttribute('aria-describedby',detail.id);
+  function combined(page){
+    const saved=originalTerms(page.data).split('\n').filter(Boolean);
+    const known=new Set([...saved,...page.edit.base.split('\n')].map(canonical));
+    const additions=[];
+    for(const term of page.edit.value.split('\n')){
+      const key=canonical(term);
+      if(key&&!known.has(key)){
+        known.add(key);
+        additions.push(term.trim());
+      }
+    }
+    return {additions,terms:[...saved,...additions]};
+  }
+  function showComparison(busy){
+    compare.hidden=!active?.conflict||!active?.edit;
+    compare.disabled=busy;
+    comparison.hidden=compare.hidden||!active.compared||active.data.deferred;
+    compare.setAttribute('aria-expanded',String(!comparison.hidden));
+    extra.replaceChildren();
+    if(comparison.hidden){savedCopy.value='';detail.textContent='';merge.disabled=true;return;}
+    savedCopy.value=originalTerms(active.data);
+    const {terms,additions}=combined(active);
+    const overflow=terms.length>50;
+    if(!overflow)for(const term of additions)add(extra,'li',term);
+    extra.hidden=!extra.childElementCount;
+    merge.disabled=busy||overflow||!additions.length;
+    detail.textContent=overflow?t('Больше 50 фраз. Сократите черновик.','Понад 50 фраз. Скоротіть чернетку.','Over 50 phrases. Shorten your draft.'):
+      !additions.length?t('Новых фраз нет.','Нових фраз немає.','No new phrases.'):
+      t('В черновик войдут все сохранённые фразы и новые из вашего списка. Удаления не переносятся. Проверьте перед сохранением.',
+        'У чернетку увійдуть усі збережені фрази та нові з вашого списку. Видалення не переносяться. Перевірте перед збереженням.',
+        'The draft will include all saved phrases plus your additions. Deletions are skipped. Review before saving.')+' +'+additions.length+' · '+terms.length+'/50';
+  }
+  compare.addEventListener('click',async()=>{
+    const page=active;
+    if(!page?.conflict||page.busy)return;
+    await request(page,'compare');
+    if(current(page)&&!comparison.hidden)savedCopy.focus();
+  });
+  merge.addEventListener('click',()=>{
+    if(!active?.edit||!current(active)||active.busy||merge.disabled||comparison.hidden)return;
+    const {terms}=combined(active);
+    if(terms.length>50)return;
+    field.value=terms.join('\n');
+    active.edit=null;active.conflict=false;active.compared=false;
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+    field.focus();
+  });
   function controls(){
     const busy=!!active?.busy;
     form.setAttribute('aria-busy',String(busy));
@@ -402,6 +465,7 @@
     file.disabled=busy||!active?.data||active.conflict;
     if(selection)choices();
     reload.disabled=busy||!active;
+    showComparison(busy);
     const words=new Set(field.value.split('\n').map(canonical).filter(Boolean));
     by('pk-count').textContent=String(deferred?active.data.review.total:words.size);
     for(const button of suggestions.querySelectorAll('.pk-chip')){
@@ -462,6 +526,8 @@
   function clearDenied(page){
     page.data=null;
     page.edit=null;
+    page.compared=false;
+    page.conflict=false;
     if(current(page)){
       closePreview();
       field.value='';
@@ -483,7 +549,7 @@
     controls();
     message(writing?t('Сохраняем…','Зберігаємо…','Saving…'):t('Загружаем…','Завантажуємо…','Loading…'),'busy');
     const params=new URLSearchParams({project_id:root.dataset.project,url_id:page.id,lang,page_keywords:'1'});
-    const editing=action==='edit'||(action==='load'&&(page.edit||page.data?.editor));
+    const editing=action==='edit'||action==='compare'||(action==='load'&&(page.edit||page.data?.editor));
     const config={credentials:'same-origin',cache:'no-store',redirect:'error',
       headers:{'X-AIV-Keyword-View':editing?'edit':'compact'}};
     if(writing){
@@ -500,7 +566,7 @@
       if(!response.ok){
         const denied=[401,403].includes(response.status);
         if(denied)clearDenied(page);
-        if(response.status===409)page.conflict=true;
+        if(response.status===409){page.conflict=true;page.compared=false;}
         if(current(page)){
           const errors={
             409:conflict,
@@ -516,6 +582,7 @@
       page.data=data;
       if(writing||action==='reload')page.edit=null;
       page.conflict=!!page.edit&&data.revision!==page.edit.revision;
+      page.compared=page.conflict&&action==='compare';
       ok=true;
       if(!current(page))return;
       draw(page);
@@ -551,7 +618,7 @@
     if(!active?.data||!current(active)||field.disabled)return;
     if(selection)prepareChoices(selection.data);
     const original=originalTerms(active.data);
-    active.edit=field.value===original?null:{value:field.value,revision:active.edit?.revision??active.data.revision};
+    active.edit=field.value===original?null:{value:field.value,base:active.edit?.base??original,revision:active.edit?.revision??active.data.revision};
     if(!active.edit)active.conflict=false;
     if(active.conflict)message(conflict,'error');
     else if(active.edit)message(draft,'draft');
