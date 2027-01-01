@@ -18,6 +18,10 @@ final class ReportBudget {
  // A single disclosed query can appear in detail, signals and localized recommendations.
  public const SEARCH_BYTES=6291456;
  public static function isLocalSearch(string $service,array $report):bool{
+  if($service==='cannibalization'){
+   require_once __DIR__.'/OverlapReportBudget.php';
+   return OverlapReportBudget::accepts($report);
+  }
   $detail=$report['detail']??[];
   $rows=$detail['rows_checked']??null;
   return in_array($service,['ctr_opportunities','ranking_opportunities'],true)

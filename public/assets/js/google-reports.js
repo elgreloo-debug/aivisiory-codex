@@ -1820,6 +1820,100 @@
    });
    for(const input of dates)input.oninput=()=>{serial++;run.disabled=false;note.textContent='';result.replaceChildren();};
   }
+  function overlapPanel(version,path,base) {
+   const property=key,active=generation;
+   const panel=add(output,'section','','v-guide');
+   const current=()=>version===sequence&&active===generation&&!!token&&property===key&&!chooser.disabled&&targetId==='0'&&!url&&panel.isConnected;
+   add(panel,'h3',tr('Pages for the same query','Страницы по одному запросу','Сторінки за одним запитом'));
+   add(panel,'p',dateSpan(base)+' · '+pacific);
+   add(panel,'p',tr(
+    'Save up to 1,000 final rows from Search Console in this project, including queries, URLs, dates, countries, devices and search metrics. Google may omit rows. A match alone does not prove traffic loss.',
+    'Сохраните в проекте до 1 000 строк из итоговых данных Search Console. В отчёт войдут запросы, адреса, даты, страны, устройства и показатели поиска. Google может вернуть часть строк. Само совпадение не доказывает потерю трафика.',
+    'Збережіть у проєкті до 1 000 рядків із підсумкових даних Search Console. До звіту увійдуть запити, адреси, дати, країни, пристрої та показники пошуку. Google може повернути частину рядків. Сам збіг не доводить втрату трафіку.'));
+   const shortPeriod=tr('Too much data. Select a shorter period.','Слишком много данных. Выберите более короткий период.','Забагато даних. Виберіть коротший період.');
+   const invalid=tr('Check the dates and the site. No rows were saved.','Проверьте даты и домен. Данные не сохранены.','Перевірте дати й домен. Дані не збережено.');
+   const label=tr('Save page comparison','Сохранить сравнение страниц','Зберегти порівняння сторінок');
+   // Retain only the allowlisted payload and idempotency key on an ambiguous write.
+   let pending=null;
+   const action=button(panel,label,async()=>{
+    if(action.disabled||!current())return;
+    action.disabled=true;action.setAttribute('aria-busy','true');
+    note.textContent=loading;links.replaceChildren();
+    try{
+     await check('0');
+     if(!current())return;
+     if(!pending){
+      const dimensions=['date','query','page','device','country'];
+      const body={...base,dimensions,dataState:'final',startRow:0,rowLimit:1000};
+      const data=await api(path,body);
+      if(!current())return;
+      await check('0');
+      if(!current())return;
+      const {rows,signals}=readReport(data,false,0,body.rowLimit);
+      reportShape(data,false,body);
+      if(signals.length){
+       note.textContent=tr('Google is still processing the data. Try later.','Google ещё обрабатывает данные. Повторите позже.','Google ще обробляє дані. Повторіть пізніше.');return;
+      }
+      if(!rows.length){note.textContent=tr('No data for this period.','Нет данных за этот период.','Немає даних за цей період.');return;}
+      for(const row of rows){
+       const [date,term,address,device,country]=row.keys;
+       if(!/^\d{4}-\d\d-\d\d$/.test(date)||date<body.startDate||date>body.endDate||shiftDay(date,0)!==date||
+          !term.trim()||!device.trim()||!country.trim()||!validPage(address)||!pageMetrics(false,row)){
+        note.textContent=invalid;return;
+       }
+      }
+      const raw=JSON.stringify({
+       project_id:cfg.project,lang:cfg.lang,csrf:cfg.csrf,report_kind:'service',service:'cannibalization',
+       request_key:Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''),
+       data:{provider:'google_gsc',period:{start:body.startDate,end:body.endDate},
+        request_context:{dimensions,property,timezone:pacific,filters:body.dimensionFilterGroups,search_type:body.type,
+         startRow:0,rowLimit:body.rowLimit,complete:false},
+        response:{rows:rows.map(({keys,clicks,impressions,position})=>({keys,clicks,impressions,position}))}}
+      });
+      if(new Blob([raw]).size>1048576){note.textContent=shortPeriod;return;}
+      pending=raw;
+     }
+     const response=await fetch('/aivisiory/api/local-reports',{method:'POST',credentials:'same-origin',mode:'same-origin',
+      cache:'no-store',redirect:'error',headers:{'Content-Type':'application/json','X-AIV-Report-Details':'compact'},
+      body:pending,signal:AbortSignal.timeout(30000)});
+     if(!current())return;
+     if([401,403].includes(response.status)){
+      endSession();el('scope').textContent=tr('Sign in again.','Войдите в кабинет заново.','Увійдіть у кабінет знову.');return;
+     }
+     const receipt=await response.json();
+     if(!current())return;
+     if(!response.ok){
+      if([409,413,422].includes(response.status)){
+       pending=null;
+       note.textContent=response.status===413||['REPORT_TOO_LARGE','INPUT_TOO_LARGE'].includes(receipt.error)?shortPeriod:invalid;
+      }else note.textContent=tr('Unable to save. Retry later.','Не удалось сохранить. Повторите позже.','Не вдалося зберегти. Повторіть пізніше.');
+      return;
+     }
+     const id=receipt.report_id,result=receipt.saved?.result;
+     if(!Number.isSafeInteger(id)||id<1||Number(receipt.saved?.id)!==id||result?.service!=='cannibalization'||
+        Number(result.project_id)!==Number(cfg.project)||receipt.billing_status!=='NOT_BILLABLE'||receipt.charged_cents!==0)throw Error();
+     pending=null;
+     const matches=result.metrics.queries_with_multiple_pages>0;
+     note.textContent=matches?tr('Comparison saved.','Сравнение сохранено.','Порівняння збережено.'):
+      tr('Report saved. No query matched multiple pages in this sample.','Отчёт сохранён. В этой выборке нет запросов с несколькими страницами.','Звіт збережено. У цій вибірці немає запитів з кількома сторінками.');
+     const link=add(links,'a',tr('Open report','Открыть отчёт','Відкрити звіт')+' →');
+     link.id='gsc-overlap-open';link.target='_blank';link.rel='noopener';
+     link.href='/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:cfg.project,lang:cfg.lang,service_report_id:id})+
+      (matches?'#detail_rows':'#service-content');
+    }catch(e){
+     if(current())note.textContent=pending?
+      tr('Save unconfirmed. Retry to check this report.','Сохранение не подтверждено. Повторите для проверки отчёта.','Збереження не підтверджено. Повторіть для перевірки звіту.'):failure(e);
+    }finally{
+     if(current()){
+      action.disabled=false;action.removeAttribute('aria-busy');
+      action.textContent=pending?tr('Retry saving','Повторить сохранение','Повторити збереження'):label;
+     }
+    }
+   });
+   action.id='gsc-overlap-save';
+   const note=add(panel,'p');note.id='gsc-overlap-status';note.setAttribute('role','status');
+   const links=add(panel,'div');
+  }
   async function refresh(reloadPages=false) {
    const version=++sequence;
    output.replaceChildren();
@@ -1916,6 +2010,7 @@
       metrics:Object.fromEntries((ga?body.metrics.map(m=>m.name):['clicks','impressions','ctrPercent','position']).map((k,i)=>[k,Number(values[i])])),
       quality:signals,currency:result.metadata?.currencyCode||null});
     }
+    if(!ga&&cfg.project&&targetId==='0'&&!url)overlapPanel(version,path,body);
     details(output,ga,path,body,api,()=>version===sequence,values,result.metadata,signals,requestedAt);
    } catch(e) {
     if(version!==sequence) return;

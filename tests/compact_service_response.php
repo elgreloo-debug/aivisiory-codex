@@ -277,3 +277,74 @@ foreach(['content_gaps','competitor_analysis'] as $service){
     }
 }
 echo "PASS 2 gap tables, ranked and numeric terms, reordered pages, preserved task and evidence, mismatched reports unchanged\n";
+
+// The two cannibalization tables count URLs, separately from queries and context-level advice.
+$observation=static fn(string $query,int $day,string $slug)=>[
+    'query'=>'private-query-'.$query,'date'=>sprintf('2026-01-%02d',$day),'device'=>'desktop','country'=>'ua',
+    'url'=>'https://test.example/private-path-'.$slug,'impressions'=>30,'clicks'=>1,'position'=>5.5];
+$split=[$observation('split',1,'one'),$observation('split',2,'two')];
+$pair=[$observation('same',1,'one'),$observation('same',1,'two')];
+$many=[...$pair,$observation('same',2,'one'),$observation('same',2,'three'),...$split];
+for($i=1;$i<=12;$i++){
+    $many[]=$observation('term'.$i,1,'a'.$i);
+    $many[]=$observation('term'.$i,1,'b'.$i);
+}
+foreach([[$split,2,0,0],[$pair,2,2,1],[$many,29,28,14]] as [$rows,$urlCount,$contextRows,$tasks]){
+    $data=['start'=>'2026-01-01','end'=>'2026-01-31','rows'=>$rows];
+    if($tasks>1)$data['_input_origin']='USER_IMPORTED';
+    $r=Executor::run('cannibalization',$data,7,'en');
+    $r=json_decode(json_encode($r,JSON_THROW_ON_ERROR),true,64,JSON_THROW_ON_ERROR);
+    $saved=['id'=>18,'service_id'=>'cannibalization','result'=>$r,'journey'=>ServiceJourney::guide($r,'ru'),
+        'presentation'=>AIVisiory\ServiceWorkbench\ReportLocale::patch($r,'ru')];
+    $snapshot=serialize($saved);
+    $compact=CompactServiceResponse::prepare($saved,'compact');
+    $copy=$compact['result'];
+    if(($compact['detail_grid']??null)!==['key'=>'query_page_summaries','count'=>$urlCount,
+        'overlap_count'=>$contextRows,'checks_count'=>count($r['checks']),'recommendations_count'=>$tasks]||
+        $copy['metrics']!==$r['metrics']||$compact['journey']!==$saved['journey']||
+        count($copy['recommendations'])!==min(1,$tasks)||count($copy['checks'])!==count($r['checks'])-$tasks+min(1,$tasks)||
+        isset($copy['detail']['query_page_summaries'])||isset($copy['detail']['overlaps']))
+        throw new RuntimeException('Overlap table totals or summary');
+    if($tasks&&(($copy['recommendations'][0]['evidence']['observations']['overlap_contexts']??null)!==$tasks||
+        $copy['recommendations'][0]['recommended_fix']!==$r['recommendations'][0]['recommended_fix']||
+        count($compact['presentation']['recommendations'])!==1))
+        throw new RuntimeException('Grouped advice or translated fields missing');
+    $json=json_encode($compact,JSON_THROW_ON_ERROR);
+    if(str_contains($json,'private-path-')||str_contains($json,'private-query-')||str_contains($json,'same_context_overlaps'))
+        throw new RuntimeException('Overlap duplicate projection in compact POST');
+    foreach(['ru','uk','en'] as $lang){
+        $html=View::render($saved,$lang,'<div data-both-grids></div>');
+        if(!str_contains($html,'data-both-grids')||!str_contains($html,'data-full-report')||
+            str_contains($html,'private-path-')||str_contains($html,'private-query-')||
+            substr_count($html,'class="recommendation"')!==min(1,$tasks)||
+            str_contains($html,'href="#overlap_rows"')!==($tasks>0))
+            throw new RuntimeException('Overlap grid fallback or displayed recommendation '.$lang);
+    }
+    if(!str_contains(View::render($saved,'ru'),'private-path-')||CompactServiceResponse::prepare($saved,null)!==$saved||
+       serialize($saved)!==$snapshot)throw new RuntimeException('Original overlap report changed');
+}
+foreach(['advice','signal','observation','translation','id'] as $case){
+    $different=$saved;
+    $i=array_search('QUERY_OVERLAP',array_column($r['checks'],'code'),true);
+    switch($case){
+        case 'advice':$different['result']['recommendations'][1]['problem']='Distinct advice';break;
+        case 'signal':$different['result']['checks'][$i]['evidence']['note']='Keep';break;
+        case 'observation':$different['result']['recommendations'][0]['evidence']['observations']['date']='2026-01-30';break;
+        case 'translation':$different['presentation']['recommendations'][1]['problem']='Distinct translation';break;
+        case 'id':$different['result']['recommendations'][1]['recommendation_id']=$r['recommendations'][0]['recommendation_id'];break;
+    }
+    $kept=CompactServiceResponse::prepare($different,'compact');
+    if($kept['result']['recommendations']!==$different['result']['recommendations']||
+        $kept['result']['checks'][$i]!==$different['result']['checks'][$i]||
+        $kept['presentation']!==$different['presentation'])throw new RuntimeException('Lost independent overlap advice '.$case);
+}
+$different=$saved;
+$different['result']['checks'][0]['evidence']['same_context_overlaps'][0]['note']='separate evidence';
+$different['result']['detail']['dataset_factor_observations']['K06']['evidence']['groups']['extra.url']=[];
+$different['result']['metric_provenance']['overlap_contexts']['sample_scope']['url'][]='https://different.example/';
+$kept=CompactServiceResponse::prepare($different,'compact')['result'];
+if($kept['checks'][0]!==$different['result']['checks'][0]||
+    $kept['metric_provenance']!==$different['result']['metric_provenance']||
+    $kept['detail']['dataset_factor_observations']['K06']!==$different['result']['detail']['dataset_factor_observations']['K06'])
+    throw new RuntimeException('Changed independent comparison projections');
+echo "PASS overlap tables, separate page and context counts, original API, advice, localizations and mismatch protection\n";

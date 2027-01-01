@@ -61,11 +61,12 @@ try {
  $projectPage=ProjectRepository::activePage($db,$id['tenant_id'],$id['user_id'],$integer('project_page'));
  $project=isset($_GET['project_id'])?$integer('project_id'):(int)($projectPage['items'][0]['id']??0);$active=$project>0?ProjectRepository::activeProject($db,$id['tenant_id'],$id['user_id'],$project):null;
  if($project&&!$active)throw new RuntimeException('FORBIDDEN');
- if(isset($_GET['detail_fragment'])||isset($_GET['detail_only'])){
+ if(isset($_GET['detail_fragment'])||isset($_GET['detail_only'])||isset($_GET['overlap_fragment'])){
+  $prefix=isset($_GET['overlap_fragment'])?'overlap_':'detail_';
+  $route=$prefix==='overlap_'?'overlap_fragment':(isset($_GET['detail_only'])?'detail_only':'detail_fragment');
   if($_SERVER['REQUEST_METHOD']!=='GET'||!$active||!isset($_GET['project_id'],$_GET['service_report_id'])
-   ||isset($_GET['detail_fragment'],$_GET['detail_only'])||($_GET['detail_fragment']??$_GET['detail_only'])!=='1'
-   ||array_diff(array_keys($_GET),['lang','project_id','service_report_id','detail_only','detail_fragment',
-      'detail_sort','detail_dir','detail_q','detail_page','detail_blocks'])||($_GET['detail_blocks']??'1')!=='1')
+   ||$_GET[$route]!=='1'||array_diff(array_keys($_GET),['lang','project_id','service_report_id',$route,
+      $prefix.'sort',$prefix.'dir',$prefix.'q',$prefix.'page',$prefix.'blocks'])||($_GET[$prefix.'blocks']??'1')!=='1')
     throw new InvalidArgumentException('INVALID_REQUEST');
   session_write_close();
   echo ReportDetailGrid::render($db,$id['tenant_id'],$id['user_id'],$project,$integer('service_report_id'),$lang,$_GET);

@@ -59,10 +59,10 @@ body main .aiv-live-grid :is(th,td) small{font-size:.8rem}
  body main .aiv-live-grid[data-grid=archive_] .aiv-responsive td:last-child{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;font-size:0}
  body main .aiv-live-grid[data-grid=archive_] .aiv-responsive td:last-child a{font-size:.85rem}
 }
-body main .aiv-live-grid:is([data-grid=versions_],[data-grid=saved_],[data-grid=detail_],[data-grid=disavow_]) .table-scroll{border:1px solid #e0e4f1;border-radius:.75rem;background:#fff}
-body main .aiv-live-grid:is([data-grid=versions_],[data-grid=saved_],[data-grid=detail_],[data-grid=disavow_]) table{border-spacing:0;text-align:start;font-size:.91rem}
-body main .aiv-live-grid:is([data-grid=versions_],[data-grid=saved_],[data-grid=detail_],[data-grid=disavow_]) :is(td,th){padding:.62rem .7rem;overflow-wrap:anywhere;text-align:start}
+body main .aiv-live-grid:is([data-grid=versions_],[data-grid=saved_],[data-grid=detail_],[data-grid=overlap_],[data-grid=disavow_]) .table-scroll{border:1px solid #e0e4f1;border-radius:.75rem;background:#fff}
+body main .aiv-live-grid:is([data-grid=versions_],[data-grid=saved_],[data-grid=detail_],[data-grid=overlap_],[data-grid=disavow_]) table{border-spacing:0;text-align:start;font-size:.91rem}
+body main .aiv-live-grid:is([data-grid=versions_],[data-grid=saved_],[data-grid=detail_],[data-grid=overlap_],[data-grid=disavow_]) :is(td,th){padding:.62rem .7rem;overflow-wrap:anywhere;text-align:start}
 @media(max-width:720px){
- body main .aiv-live-grid:is([data-grid=versions_],[data-grid=saved_],[data-grid=detail_]) .aiv-responsive td:last-child:before{content:attr(data-caption);display:block;font-weight:500;font-size:.76rem;color:#565d7d;margin-bottom:.15rem}
+ body main .aiv-live-grid:is([data-grid=versions_],[data-grid=saved_],[data-grid=detail_],[data-grid=overlap_]) .aiv-responsive td:last-child:before{content:attr(data-caption);display:block;font-weight:500;font-size:.76rem;color:#565d7d;margin-bottom:.15rem}
  body main .aiv-live-grid[data-grid=saved_] .aiv-responsive td:nth-child(2){grid-column:1/-1}
 }

@@ -642,10 +642,10 @@
  // permanent link, and a stale read cannot replace the next report.
  const detailKeys={decline_detection:'alerts',revenue_attribution:'allocations',rank_tracking:'observations',ai_mentions:'observations',
   keyword_research:'keywords',keyword_recommendations:'keywords',backlinks:'links',
-  content_gaps:'gap_evidence',competitor_analysis:'gap_evidence',
+  content_gaps:'gap_evidence',competitor_analysis:'gap_evidence',cannibalization:'query_page_summaries',
   gsc:'rows',gsc_queries:'rows',ga4:'rows',ctr_opportunities:'opportunities',ranking_opportunities:'opportunities'};
  function importedList(service){
-  return ['keywords','links','gap_evidence'].includes(detailKeys[service]);
+  return ['keywords','links','gap_evidence','query_page_summaries'].includes(detailKeys[service]);
  }
  function supportsImportedList(saved,r){
   // Separate Search Console exports and topic-based recommendations have no
@@ -658,6 +658,13 @@
   if(r.service==='backlinks')return r.version!=='gsc-link-sources-v1'&&d.method!=='GSC_LINKING_PAGES'&&
    typeof d.target_url==='string'&&typeof d.observed_at==='string'&&(compact||typeof d.links?.[0]?.source_url==='string');
   if(typeof d.period?.start!=='string'||typeof d.period?.end!=='string')return false;
+  if(r.service==='cannibalization'){
+   if(compact)return Number.isSafeInteger(saved.detail_grid.overlap_count)&&saved.detail_grid.overlap_count>=0;
+   const groups=d.query_page_summaries;
+   return Array.isArray(groups)&&groups.length>0&&Array.isArray(d.overlaps)&&
+    [...groups,...d.overlaps].every(group=>typeof group?.query==='string'&&
+     Array.isArray(group.pages)&&group.pages.length>=2);
+  }
   if(detailKeys[r.service]==='gap_evidence'){
    // Only the compact response omits the original page-to-phrases map.
    if(compact)return saved.detail_grid.count>20;
@@ -681,14 +688,16 @@
     (meta.key==='opportunities'&&meta.count>0&&meta.recommendations_count===meta.count))&&
    !Array.isArray(r.detail?.[meta.key]);
  }
- // Only a verified row-for-row response moves checks and advice into the
- // server-rendered rows. Legacy reports keep their own lists and counts.
- function opportunityTotals(saved,r){
-  if(!compactDetails(saved,r)||saved.detail_grid.key!=='opportunities'||suppressedOpportunities(r))return {};
+ // Only the compact response supplies original counts for grouped advice.
+ function detailTotals(saved,r){
+  if(!compactDetails(saved,r))return {};
+  const overlap=r.service==='cannibalization'&&supportsImportedList(saved,r)&&saved.detail_grid.overlap_count>0;
+  if(!overlap&&(saved.detail_grid.key!=='opportunities'||suppressedOpportunities(r)))return {};
   const {checks_count:checks,recommendations_count:recommendations}=saved.detail_grid;
   const totals={};
   if(Number.isSafeInteger(checks)&&checks>(r.checks?.length||0))totals.checks=checks;
-  if(Number.isSafeInteger(recommendations)&&recommendations>(r.recommendations?.length||0))
+  if(Number.isSafeInteger(recommendations)&&recommendations>0&&
+     (recommendations>(r.recommendations?.length||0)||(overlap&&recommendations===r.recommendations?.length)))
    totals.recommendations=recommendations;
   return totals;
  }
@@ -697,7 +706,7 @@
    const heading=add(root,'h4','');
    const anchor=add(heading,'a',t.recommendations+' · '+total+' →','service-opportunity-link');
    // Until the inline table is available, link to the permanent saved version.
-   anchor.href=url(saved.id)+'#detail_rows';
+   anchor.href=url(saved.id)+(r.service==='cannibalization'?'#overlap_rows':'#detail_rows');
    return;
   }
   if(l.recommendations||r.recommendations?.length)add(root,'h4',l.recommendations?t.recommendations+' · '+l.recommendations:(c.help_labels?t.recommendations+' · '+c.help_labels[1]:t.recommendations));
@@ -716,7 +725,10 @@
    if(inline||r.service==='ai_mentions')link.dataset.fullReport='';
   }
   const displayed=inline?{...r.detail}:r.detail;
-  if(inline)delete displayed[detailKeys[r.service]];
+  if(inline){
+   delete displayed[detailKeys[r.service]];
+   if(r.service==='cannibalization')delete displayed.overlaps;
+  }
   if(!compact||Object.keys(displayed||{}).length)add(details,'pre',JSON.stringify(displayed,null,2));
  }
  let detailRequest;
@@ -756,7 +768,8 @@
     }
     slot.replaceWith(section);
     const advice=root.querySelector('a.service-opportunity-link');
-    if(advice&&section.querySelector('#detail_rows'))advice.href='#detail_rows';
+    if(advice&&['#detail_rows','#overlap_rows'].includes(advice.hash)&&section.querySelector(advice.hash))
+     advice.href=advice.hash;
     // The shared initializer skips grids already enhanced, including unrelated panels.
     const script=document.createElement('script');
     script.src='/aivisiory/assets/js/live-grid.js';
@@ -784,7 +797,7 @@
    add(explanation,'summary',c.help_labels[0]);
    add(explanation,'p',c.service_help[r.service]);
   }
-  if(r.billing){const lang=c.lang==='ua'?'uk':c.lang,stateLabel=lang==='ru'?'Состояние оплаты: ':lang==='uk'?'Стан оплати: ':'Billing state: ',message=lang==='ru'?(r.billing.state==='QUOTE_REQUIRED'?'Нужны отдельные котировка и подтверждение; сохранение этого отчёта не резервирует и не списывает средства.':'Цена или настройки оплаты не подтверждены; платный запуск отключён, списаний нет.'):lang==='uk'?(r.billing.state==='QUOTE_REQUIRED'?'Потрібні окрема пропозиція та підтвердження; збереження звіту не резервує й не списує кошти.':'Ціну або налаштування оплати не підтверджено; платний запуск вимкнено, списань немає.'):(r.billing.state==='QUOTE_REQUIRED'?'A separate quote and confirmation are required; saving this report does not reserve or charge funds.':'Price or billing configuration is not verified: paid dispatch is disabled and no funds are charged.');add(root,'p',stateLabel+codeLabel(r.billing.state)+' · '+message,'billing-state').setAttribute('role','status');}if(l.original)add(root,'p',l.original,'muted report-original');if(l.results)add(root,'h4',l.results);add(root,l.results?'h5':'h4',t.metrics);if(l.no_metrics&&!Object.keys(r.metric_provenance||{}).length)add(root,'p',l.no_metrics);const dl=add(root,'dl','','metrics');const summaryValues=saved.presentation?.metric_values;if(summaryValues)dl.dataset.googleMetrics='';for(const [k,v] of Object.entries(r.metric_provenance||{})){const n=add(dl,'div','');const mt=c.metric_text||{},name=k.split('.').map(p=>mt[p]||p).join(' · ');add(n,'dt',name);const valueNode=add(n,'dd',summaryValues?.[k]??(v.value===null?(mt.missing||'Not measured'):(typeof v.value==='boolean'?(mt[String(v.value)]||String(v.value)):(typeof v.value==='object'?JSON.stringify(v.value):String(v.value))))+' '+(mt[v.unit]||v.unit)+(v.currency?' '+v.currency:''));add(valueNode,'small',(v.period.kind==='ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD'?(mt.period_missing||'Source period not supplied'):v.period.start+' - '+v.period.end)+' · '+sourceName(v.source||r.source)+' · '+codeLabel(v.reliability||''));}renderQueryEvidence(root,r.detail?.query_alignment);const liveDetail=renderDetailGrid(root,saved,r);if(!liveDetail&&r.service==='rank_tracking')renderRankEvidence(root,r.detail);renderSupplementalEvidence(root,r,liveDetail);if(!liveDetail)renderAllocations(root,r.detail);renderComparison(root,r.detail?.metric_comparison,saved.presentation?.comparison_lines);const totals=opportunityTotals(saved,r);
+  if(r.billing){const lang=c.lang==='ua'?'uk':c.lang,stateLabel=lang==='ru'?'Состояние оплаты: ':lang==='uk'?'Стан оплати: ':'Billing state: ',message=lang==='ru'?(r.billing.state==='QUOTE_REQUIRED'?'Нужны отдельные котировка и подтверждение; сохранение этого отчёта не резервирует и не списывает средства.':'Цена или настройки оплаты не подтверждены; платный запуск отключён, списаний нет.'):lang==='uk'?(r.billing.state==='QUOTE_REQUIRED'?'Потрібні окрема пропозиція та підтвердження; збереження звіту не резервує й не списує кошти.':'Ціну або налаштування оплати не підтверджено; платний запуск вимкнено, списань немає.'):(r.billing.state==='QUOTE_REQUIRED'?'A separate quote and confirmation are required; saving this report does not reserve or charge funds.':'Price or billing configuration is not verified: paid dispatch is disabled and no funds are charged.');add(root,'p',stateLabel+codeLabel(r.billing.state)+' · '+message,'billing-state').setAttribute('role','status');}if(l.original)add(root,'p',l.original,'muted report-original');if(l.results)add(root,'h4',l.results);add(root,l.results?'h5':'h4',t.metrics);if(l.no_metrics&&!Object.keys(r.metric_provenance||{}).length)add(root,'p',l.no_metrics);const dl=add(root,'dl','','metrics');const summaryValues=saved.presentation?.metric_values;if(summaryValues)dl.dataset.googleMetrics='';for(const [k,v] of Object.entries(r.metric_provenance||{})){const n=add(dl,'div','');const mt=c.metric_text||{},name=k.split('.').map(p=>mt[p]||p).join(' · ');add(n,'dt',name);const valueNode=add(n,'dd',summaryValues?.[k]??(v.value===null?(mt.missing||'Not measured'):(typeof v.value==='boolean'?(mt[String(v.value)]||String(v.value)):(typeof v.value==='object'?JSON.stringify(v.value):String(v.value))))+' '+(mt[v.unit]||v.unit)+(v.currency?' '+v.currency:''));add(valueNode,'small',(v.period.kind==='ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD'?(mt.period_missing||'Source period not supplied'):v.period.start+' - '+v.period.end)+' · '+sourceName(v.source||r.source)+' · '+codeLabel(v.reliability||''));}renderQueryEvidence(root,r.detail?.query_alignment);const liveDetail=renderDetailGrid(root,saved,r);if(!liveDetail&&r.service==='rank_tracking')renderRankEvidence(root,r.detail);renderSupplementalEvidence(root,r,liveDetail);if(!liveDetail)renderAllocations(root,r.detail);renderComparison(root,r.detail?.metric_comparison,saved.presentation?.comparison_lines);const totals=detailTotals(saved,r);
   renderEvidence(root,r,saved.url_id,totals.checks);
   renderConclusion(root,r,totals.recommendations);
   const recheck=add(root,'p','');const link=add(recheck,'a',t.recheck);link.href=url(saved.id)+'#service-workbench';add(recheck,'small',t.recheck_scope);

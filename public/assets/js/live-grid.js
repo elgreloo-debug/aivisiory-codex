@@ -16,7 +16,7 @@
     function enhanceMore() {
       // Reflow long rows without hiding any data or creating a second copy of the list.
       const table=result.querySelector('table');
-      if (table && ['project_', 'archive_', 'urls_', 'changes_', 'saved_', 'versions_', 'detail_'].includes(p)) {
+      if (table && ['project_', 'archive_', 'urls_', 'changes_', 'saved_', 'versions_', 'detail_', 'overlap_'].includes(p)) {
         table.classList.add('aiv-responsive');
         table.setAttribute('role','table');
         const labels=[...table.tHead.rows[0].cells].map(th=>{

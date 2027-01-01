@@ -18,6 +18,7 @@ final class ReportDetailGrid
         'keyword_research'=>'keywords',
         'keyword_recommendations'=>'keywords',
         'backlinks'=>'links',
+        'cannibalization'=>'query_page_summaries',
         'content_gaps'=>'gap_evidence',
         'competitor_analysis'=>'gap_evidence',
         'gsc'=>'rows',
@@ -50,6 +51,16 @@ final class ReportDetailGrid
                 AND JSON_TYPE(r.report_json->'$.detail.clusters')='ARRAY'
                 AND JSON_TYPE(r.report_json->'$.detail.keywords')='ARRAY'
                 AND JSON_TYPE(r.report_json->'$.detail.keywords[0].keyword')='STRING')))
+        AND (r.service_id<>'cannibalization' OR (
+            BINARY r.source IN ('USER_IMPORTED','USER_SUPPLIED_DATA') AND r.state='PARTIAL'
+            AND BINARY (r.report_json->>'$.status')='PARTIAL'
+            AND COALESCE(JSON_TYPE(r.report_json->'$.detail.provider_execution'),'NULL')='NULL'
+            AND COALESCE(JSON_TYPE(r.report_json->'$.detail.groq_import_receipt'),'NULL')='NULL'
+            AND JSON_TYPE(r.report_json->'$.detail.period.start')='STRING'
+            AND JSON_TYPE(r.report_json->'$.detail.period.end')='STRING'
+            AND JSON_TYPE(r.report_json->'$.detail.query_page_summaries')='ARRAY'
+            AND JSON_TYPE(r.report_json->'$.detail.query_page_summaries[0].pages[1].url')='STRING'
+            AND JSON_TYPE(r.report_json->'$.detail.overlaps')='ARRAY'))
         AND (r.service_id NOT IN ('content_gaps','competitor_analysis') OR (
             BINARY r.source IN ('USER_IMPORTED','USER_SUPPLIED_DATA') AND r.state='PARTIAL'
             AND BINARY (r.report_json->>'$.status')='PARTIAL'
@@ -80,7 +91,7 @@ final class ReportDetailGrid
     {
         $key=self::rowKey($saved['service_id']??'');
         $detail=$saved['result']['detail']??[];
-        if($key==='keywords'||$key==='links'||$key==='gap_evidence'){
+        if(in_array($key,['keywords','links','gap_evidence','query_page_summaries'],true)){
             // Other branches (heading phrases, topic suggestions, GSC source inventories)
             // are not observations of imported keywords or source-target pairs.
             $result=$saved['result']??[];
@@ -89,6 +100,11 @@ final class ReportDetailGrid
                 ||!in_array($result['source']??null,['USER_IMPORTED','USER_SUPPLIED_DATA'],true)
                 ||isset($detail['provider_execution'])||isset($detail['groq_import_receipt'])
                 ||!is_array($detail[$key]??null)||!array_is_list($detail[$key]))return false;
+            if($key==='query_page_summaries'){
+                return is_string($detail['period']['start']??null)&&is_string($detail['period']['end']??null)
+                    &&is_string($detail[$key][0]['pages'][1]['url']??null)
+                    &&is_array($detail['overlaps']??null)&&array_is_list($detail['overlaps']);
+            }
             if($key==='gap_evidence'){
                 if(!is_string($detail['period']['start']??null)||!is_string($detail['period']['end']??null)
                     ||!is_string($detail[$key][0]['keyword']??null)||!is_array($detail['pages']??null)
@@ -118,7 +134,7 @@ final class ReportDetailGrid
         return htmlspecialchars((string)$value,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
     }
 
-    private static function importedLink(mixed $value):string
+    public static function importedLink(mixed $value):string
     {
         // Recheck older records. Normalization can add a slash before a 2048-byte URL's query.
         try{
@@ -149,6 +165,8 @@ final class ReportDetailGrid
             r.report_json->>'$.detail.entity' AS entity_name,
             r.report_json->>'$.detail.period.start' AS period_start,r.report_json->>'$.detail.period.end' AS period_end,
             r.report_json->>'$.detail.observed_at' AS observed_at,
+            IF(r.service_id='cannibalization',JSON_LENGTH(r.report_json,'$.detail.overlaps'),0) AS overlap_groups,
+            IF(r.service_id='cannibalization',r.report_json->>'$.metric_provenance.overlap_contexts.sample_scope.source_context.complete',NULL) AS overlap_complete,
             JSON_CONTAINS_PATH(r.report_json,'one','$.detail.rows[0].url') AS has_url,
             JSON_CONTAINS_PATH(r.report_json,'one','$.detail.opportunities[*].date') AS segment_date,
             JSON_CONTAINS_PATH(r.report_json,'one','$.detail.opportunities[*].url') AS segment_url,
@@ -159,6 +177,11 @@ final class ReportDetailGrid
         $record=$meta->fetch(\PDO::FETCH_ASSOC);
         $service=$record['service_id']??'';
         if(!isset(self::SETS[$service]))throw new \RuntimeException('LOCAL_REPORT_NOT_FOUND');
+        if($service==='cannibalization'){
+            require_once __DIR__.'/OverlapGrid.php';
+            return OverlapGrid::render($db,$scope,$lang,$input,$record);
+        }
+        if(isset($input['overlap_fragment']))throw new \InvalidArgumentException('INVALID_REQUEST');
         $tr=static fn($ru,$uk,$en)=>match($lang){'ru'=>$ru,'uk','ua'=>$uk,default=>$en};
         $e=self::escape(...);
         $before=$after=$unit='';

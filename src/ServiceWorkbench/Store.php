@@ -17,6 +17,13 @@ final class Store {
  private static function saveInternal(\PDO $db,int $tenant,int $user,int $project,string $service,array $data,string $key,string $lang,?int $urlId,bool $join,array $execution,?array $psi=null,?ConfirmedPageDays $pageDays=null):array {
   $data=ServiceInputProtocol::normalize($service,$data);Catalog::get($service);Input::clean($data);if(isset($data['html'])&&$urlId===null)throw new \InvalidArgumentException('SAVED_URL_REQUIRED');if(!preg_match('/^[a-f0-9]{32}$/D',$key)||($data!==[]&&array_is_list($data))||strlen(\AIVisiory\Serialization\Json::encode($data,JSON_THROW_ON_ERROR))>1048576)throw new \InvalidArgumentException('INVALID_SERVICE_INPUT');$lang=\AIVisiory\LocalAnalysis\WorkspaceText::locale($lang);if($join&&!$db->inTransaction()||!$join&&$db->inTransaction())throw new \LogicException('TRANSACTION_CONFLICT');if(!$join)$db->beginTransaction();
   try{Security::lockProjectAccess($db,$tenant,$user,$project,activeOnly:true);$context=[];
+   // A domain property can include other subdomains. A project comparison cannot.
+   if($service==='cannibalization'&&($data['_source_context']['provider']??null)==='google_gsc'){
+    $host=LocalReportStore::project($db,$tenant,$user,$project)['hostname'];
+    foreach($data['rows'] as $row){
+     if(!str_starts_with($row['url'],'https://'.$host.'/'))throw new \InvalidArgumentException('INVALID_SOURCE_CONTEXT');
+    }
+   }
    if($urlId!==null){if($urlId<1)throw new \InvalidArgumentException('INVALID_URL');$q=$db->prepare('SELECT pu.url FROM project_urls pu JOIN projects p ON p.id=pu.project_id AND p.tenant_id=pu.tenant_id WHERE pu.id=? AND pu.tenant_id=? AND pu.project_id=? FOR UPDATE');$q->execute([$urlId,$tenant,$project]);$url=$q->fetchColumn();if(!is_string($url))throw new \RuntimeException('FORBIDDEN');$context['url']=$url;}
    if(isset($context["url"]))HtmlServiceInput::bindUrl($service,$data,$context["url"]);
    if(in_array($service,['reports','seo_copilot'],true)&&$data!==[]){

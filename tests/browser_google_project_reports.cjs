@@ -39,7 +39,9 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
  await p.route('https://accounts.google.com/gsi/client',r=>r.fulfill({contentType:'application/javascript',body:
  "window.google={accounts:{oauth2:{initTokenClient(o){return {requestAccessToken(){window.last=o; o.callback({access_token:'mock',expires_in:3600})}}},hasGrantedAllScopes(){return !window.refuse}}}}"}));
  let mode='ok', repeated=0;
- const pageCalls=[],detailCalls=[];
+ const pageCalls=[],detailCalls=[],overlapCalls=[];
+ const overlapDimensions=['date','query','page','device','country'];
+ const overlapUrls=['https://two.test/coffee','https://two.test/guides/coffee'];
  const metrics=[51,23,18,29,89,40,160,275,12,4.5].map(v=>({value:String(v)}));
  await p.route('https://*.googleapis.com/**',async r=>{
   const req=r.request(), path=new URL(req.url()), ga=path.host.startsWith('analytics');
@@ -68,7 +70,17 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
    json={accountSummaries:[{displayName:'Account',propertySummaries:[{displayName:'Web',property:'properties/'+n}]}],nextPageToken:n===1?'p':''};
   } else {
    const body=req.postDataJSON();
-   if(body.dimensions?.length===1&&ga&&body.dimensions[0].name==='hostName'){
+   if(!ga&&body.dimensions?.length===5){
+    overlapCalls.push(req);
+    json={rows:overlapUrls.map((url,i)=>({
+     keys:[body.startDate,'кофе в зёрнах',mode==='overlap-wrong-host'&&i?'https://two.test.evil.test/other':url,'mobile','ukr'],
+     clicks:i?2:7,impressions:i?40:100,ctr:i ? .05 : .07,position:i?8:4
+    }))};
+    if(mode==='overlap-empty')json={rows:[]};
+    if(mode==='overlap-provisional')json.metadata={firstIncompleteDate:body.startDate};
+    if(mode==='overlap-invalid')json.rows[1].clicks=-1;
+    if(mode==='overlap-denied'){status=403;json={error:{status:'PERMISSION_DENIED'}};}
+   } else if(body.dimensions?.length===1&&ga&&body.dimensions[0].name==='hostName'){
     if(mode==='loop-hosts'){
      repeated++;
      json={rowCount:4,rows:[{dimensionValues:[{value:'one.test'}]}]};
@@ -943,6 +955,111 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
    assert.deepEqual(await p.evaluate(()=>window.quickPrompts),
     expected.map(scopes=>({scopes,incremental:false})));
   };
+  async function manualOverlap(){
+   const local=base+'/aivisiory/api/local-reports';
+   const writes=()=>backend.filter(req=>req.method()==='POST'&&req.url()===local);
+   const save=p.locator('#gsc #gsc-overlap-save'),status=p.locator('#gsc-overlap-status');
+   const open=p.locator('#gsc-overlap-open');
+   await start(searchConsole);
+   await p.locator('#gsc dl').waitFor();
+   await save.waitFor();
+   assert.equal(await p.inputValue('#target'),'0');
+   assert.match(await save.innerText(),/Сохранить сравнение страниц/);
+   assert.equal(overlapCalls.length,0,'The comparison must be explicitly requested');
+   assert.equal(writes().length,0);
+   // An out-of-scope page must reject the whole response, even alongside a valid page.
+   for(const failure of ['overlap-empty','overlap-provisional','overlap-invalid','overlap-wrong-host','overlap-denied']){
+    mode=failure;
+    const [answer]=await Promise.all([p.waitForResponse(r=>overlapCalls.includes(r.request())),save.click()]);
+    await answer.finished();
+    await p.locator('#gsc-overlap-save:enabled').waitFor();
+    await status.filter({hasText:/\S/}).waitFor();
+    assert(await open.isHidden());
+    assert.equal(writes().length,0,failure);
+   }
+   mode='ok';
+   // The first write reaches MySQL, but the client loses the receipt.
+   let firstId;
+   await p.route(local,async r=>{
+    const first=await r.fetch();
+    assert.equal(first.status(),201);
+    firstId=(await first.json()).report_id;
+    await r.fulfill({status:503,json:{error:'SERVICE_UNAVAILABLE'}});
+   },{times:1});
+   await save.click();
+   await save.filter({hasText:'Повторить сохранение'}).waitFor();
+   assert(await open.isHidden());
+   const [saved]=await Promise.all([
+    p.waitForResponse(r=>r.request().method()==='POST'&&r.url()===local),save.click()
+   ]);
+   assert.equal(saved.status(),200);
+   const report=await saved.json();
+   assert.equal(report.report_id,firstId);
+   assert.equal(report.replayed,true);
+   assert.equal(writes()[0].postData(),writes()[1].postData());
+   assert.equal(report.charged_cents,0);
+   assert.equal(report.billing_status,'NOT_BILLABLE');
+   assert.equal(writes().length,2);
+   assert.equal(overlapCalls.length,6);
+   const google=overlapCalls.at(-1),body=google.postDataJSON();
+   assert.equal(google.method(),'POST');
+   assert.match(decodeURIComponent(new URL(google.url()).pathname),/\/sites\/sc-domain:two\.test\/searchAnalytics\/query$/);
+   assert.equal((await google.allHeaders()).authorization,'Bearer '+access);
+   assert.deepEqual(body.dimensions,overlapDimensions);
+   assert.equal(body.dataState,'final');
+   assert.equal(body.rowLimit,1000);
+   assert.deepEqual(body.dimensionFilterGroups,[{filters:[{dimension:'page',operator:'includingRegex',expression:'^https://two\\.test/'}]}]);
+   const posted=saved.request().postDataJSON();
+   assert.equal(Number(posted.project_id),Number(fixture.second));
+   assert(!posted.url_id);
+   assert.equal(posted.service,'cannibalization');
+   assert.equal(posted.data.provider,'google_gsc');
+   assert.deepEqual(posted.data.request_context.dimensions,overlapDimensions);
+   assert.equal(posted.data.request_context.property,'sc-domain:two.test');
+   assert.deepEqual(posted.data.response.rows.map(row=>row.keys[2]),overlapUrls);
+   await open.waitFor();
+   await p.locator('#gsc-overlap-save:enabled').waitFor();
+   const href=new URL(await open.getAttribute('href'),base);
+   assert.equal(href.origin+href.pathname,base+'/aivisiory/analysis-workspace');
+   assert.equal(href.hash,'#detail_rows');
+   assert.deepEqual(Object.fromEntries(href.searchParams),{project_id:String(fixture.second),lang:'ru',service_report_id:String(report.report_id)});
+   // Read back immutable rows from the test session instead of relying on the POST summary.
+   const read=await ctx.request.get(local+'?'+new URLSearchParams({
+    project_id:fixture.second,report_id:report.report_id,report_kind:'service',lang:'ru'
+   }),{maxRedirects:0});
+   assert.equal(read.status(),200);
+   const persisted=await read.json();
+   assert.equal(Number(persisted.id),report.report_id);
+   assert.equal(persisted.result.service,'cannibalization');
+   assert.equal(persisted.result.metrics.overlap_contexts,1);
+   const detail=persisted.result.detail;
+   assert.equal(detail.query_page_summaries[0].same_context_overlap,true);
+   assert.equal(detail.overlaps[0].date,body.startDate);
+   assert.deepEqual(detail.overlaps[0].pages.map(row=>row.url),overlapUrls);
+   assert(!JSON.stringify(persisted).includes(access));
+   const view=await ctx.newPage();
+   try{
+    view.setDefaultTimeout(5000);
+    await view.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+    assert.equal((await view.goto(href.href)).status(),200);
+    const section=view.locator('section[data-report-detail="'+report.report_id+'"]');
+    await section.locator('#detail_rows:target').waitFor();
+    assert.match(await section.innerText(),/Выборка неполная/);
+    for(const prefix of ['detail_','overlap_']){
+     const grid=section.locator('[data-grid="'+prefix+'"][data-ready="1"]');
+     await grid.waitFor();
+     assert.deepEqual(await grid.locator('tbody tr td a[href]').evaluateAll(items=>items.map(a=>a.href)),overlapUrls);
+    }
+   }finally{await view.close();}
+   await p.selectOption('#target',String(fixture.foreign));
+   await p.locator('#gsc dl').waitFor();
+   assert(await save.isHidden());
+   assert(await open.isHidden());
+   assert.equal(writes().length,2);
+   assert.equal(overlapCalls.length,6);
+   await p.goto(url);
+   console.log('PASS explicit project GSC comparison, rejected data, scoped MySQL report and both link targets');
+  }
   await p.goto(url);
   assert.equal(await p.locator('#heading').innerText(),'two.test');
   // Earlier tests left both resource choices saved. Exercise first-time discovery too.
@@ -991,6 +1108,7 @@ const first=workspace+fixture.first, second=workspace+fixture.second;
    await prompts(combined,[searchConsole]);
    assert.equal(await p.locator('#ga4 dl').count(),1);
 
+   await manualOverlap();
    for(const failure of ['cancel','missing']){
     await start(failure);
     await message.filter({hasText:failure==='cancel'?/отмен|закры|не предоставил|повторите/i:/модуль Google/i}).waitFor();

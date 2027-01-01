@@ -141,6 +141,11 @@ final class CompactServiceResponse
         if($key===null)return $saved;
         $rows=$saved['result']['detail'][$key]??null;
         if(!is_array($rows)||!array_is_list($rows))return $saved;
+        if($service==='cannibalization'&&$key==='query_page_summaries'){
+            if(!ReportDetailGrid::eligible($saved))return $saved;
+            require_once __DIR__.'/OverlapRows.php';
+            return OverlapRows::compact($saved);
+        }
         if($service==='ai_mentions'&&(($saved['result']['source']??null)!=='USER_IMPORTED_AI_OBSERVATIONS'
             ||isset($saved['result']['detail']['groq_import_receipt'])))return $saved;
         if($key==='keywords'||$key==='links'){
