@@ -947,7 +947,6 @@
  // An in-flight file belongs to the selection at the time it was picked.
  by('selected-url-id').addEventListener('change',()=>{
   if(fileLoading)invalidateFileRead();
-  renderPageOptions();
  });
  renderPageOptions();
  by('service-data-file').addEventListener('change',async()=>{const field=by('service-data-file'),generation=++fileGeneration,f=field.files[0],service=by('service-select').value;field.setCustomValidity('');fileLoading=false;by('service-run').disabled=busy;if(!f){invalidateFileRead();return;}if(!f.size||f.size>1048576){const code=f.size?'FILE_SIZE':'FILE_EMPTY';field.setCustomValidity(errorMessage(code));fail(code,field);return;}fileLoading=true;by('service-run').disabled=true;try{const bytes=await f.arrayBuffer();if(generation!==fileGeneration||service!==by('service-select').value)return;let text;try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch(_){throw Error('FILE_ENCODING');}if(!text.trim())throw Error('FILE_EMPTY');if(/\.csv$/i.test(f.name)){const data=normalizeCsv(service,parseCsv(text,csvRowLimit(service)));preflightDeclineBranch(service,data);preflightHistory(service,data);preflightDeclineImportDates(service,data);by('service-data').value=JSON.stringify(data,null,2);}else{let data;try{data=JSON.parse(text);}catch(_){throw Error('INVALID_JSON');}checkHistoryJson(service,text);if(!data||Array.isArray(data)||typeof data!=='object')throw Error('INVALID_REQUEST');// Keep original Google wrappers so server checks cannot be bypassed by preview normalization.
@@ -977,6 +976,76 @@ if(['google_gsc','google_ga4'].includes(data.provider)){normalizeProviderJson(se
   syncQueryField();syncProfileFields();
   if(by('service-html').value!==before)bindServiceHtml();
  });renderServiceProfile();syncQueryField();syncCsvTemplate();
+ function syncServiceLanguages(){
+  for(const link of document.querySelectorAll('.locale-switch a[lang]')){
+   if(link.pathname!==location.pathname||!['ru','uk','en'].includes(link.lang))continue;
+   const target=new URL(location.href);
+   target.searchParams.set('lang',link.lang);
+   link.href=target.href;
+  }
+ }
+ // Keep unfinished service inputs in this tab only, scoped to the exact page.
+ const serviceDrafts=new Map();
+ let draftPage=servicePageKey();
+ function draftFields(){
+  return [by('service-data'),by('service-query'),by('service-html'),
+   ...document.querySelectorAll(':is(#service-profile-fields,#page-factor-options) :is(input,select,textarea)[id]')];
+ }
+ by('selected-url-id').addEventListener('change',()=>{
+  const next=servicePageKey();
+  if(next===draftPage)return;
+  const select=by('service-select');
+  const fields=new Map(draftFields().map(field=>[field.id,{
+   value:field.value,checked:field.checked,fromJson:field.dataset.profileFromJson
+  }]));
+  serviceDrafts.set(draftPage,{service:select.value,branch:branchSelections[select.value],fields,inputOrigin});
+  const restored=serviceDrafts.get(next);
+  serviceDrafts.delete(next);
+  draftPage=next;
+  invalidateFileRead();
+  clearFieldErrors();
+  show('');
+  if(restored){
+   select.value=restored.service;
+   branchSelections[select.value]=restored.branch;
+   inputOrigin=restored.inputOrigin;
+  }
+  for(const id of ['service-data','service-query','service-html']){
+   by(id).value=restored?.fields.get(id)?.value??'';
+   delete by(id).dataset.profileFromJson;
+  }
+  renderPageOptions();
+  renderServiceProfile();
+  syncCsvTemplate();
+  if(restored){
+   for(const field of draftFields()){
+    const state=restored.fields.get(field.id);
+    if(!state)continue;
+    field.value=state.value;
+    if(state.checked!==undefined)field.checked=state.checked;
+    if(state.fromJson)field.dataset.profileFromJson=state.fromJson;
+    else delete field.dataset.profileFromJson;
+   }
+   by('factor-enabled')?.dispatchEvent(new Event('change'));
+  }
+  bindServiceHtml();
+  by('service-content').replaceChildren();
+  for(const id of ['service-permalink','service-pdf','service-csv']){
+   by(id).hidden=true;
+   by(id).removeAttribute('href');
+  }
+  const address=new URL(location.href);
+  if(address.searchParams.has('service_report_id')||address.searchParams.has('focus_service')){
+   address.searchParams.delete('service_report_id');
+   address.searchParams.set('focus_service',select.value);
+   const id=by('selected-url-id').value;
+   if(Number(id)>0)address.searchParams.set('url_id',id);
+   else address.searchParams.delete('url_id');
+   if(/^#(service-content|verification-task-)/.test(address.hash))address.hash='service-workbench';
+   window.history.replaceState(window.history.state,'',address.href);
+  }
+  syncServiceLanguages();
+ });
  const clearEditedError=event=>{const field=event.target;if(field?.validity?.customError)return;if(field?.getAttribute('aria-invalid')==='true'){clearFieldError(field);if(!by('service-form').querySelector('[aria-invalid="true"]'))show('');}};by('service-form').addEventListener('input',clearEditedError);by('service-form').addEventListener('change',clearEditedError);
  by('service-form').addEventListener('invalid',event=>{if(event.target===by('service-html')){event.preventDefault();fail('REQUIRED_HTML',event.target);}},true);
   by('service-form').addEventListener('submit',async event=>{event.preventDefault();if(busy||fileLoading)return;if(!by('service-data-file').checkValidity()){by('service-data-file').reportValidity();return;}let data;try{try{data=by('service-data').value.trim()?JSON.parse(by('service-data').value):{};}catch(_){throw Error('INVALID_JSON');}checkHistoryJson(by('service-select').value,by('service-data').value);if(!data||Array.isArray(data)||typeof data!=='object')throw Error('INVALID_REQUEST');data=storeFile(by('service-select').value,data,c.project);if(['google_gsc','google_ga4'].includes(data.provider)){
@@ -985,7 +1054,7 @@ if(['google_gsc','google_ga4'].includes(data.provider)){normalizeProviderJson(se
   trigger.setAttribute('aria-busy','true');busy=true;by('service-form').setAttribute('aria-busy','true');by('service-run').disabled=true;if(by('service-repeat'))by('service-repeat').disabled=true;show(t.loading);
   try{if(!retry)throw Error('PENDING_STATE_UNAVAILABLE');body.request_key=await retry.keyFor(fingerprint);if(!isCurrent()){retry.rejected(body.request_key,0);return;}dispatched=true;const response=await fetch(api,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!response.ok){throw Error(await globalThis.AIVPendingRequests.refusal(response,retry,body.request_key,'service-message'));}const saved=await response.json();if(!globalThis.AIVPendingRequests.confirmed(response.status,saved)
     ||!matchesService(saved.saved,service,c.project,selected,pageUrl))throw Error('SERVICE_UNAVAILABLE');
-   retry.complete(body.request_key);if(!isCurrent()){backgroundStatus.textContent=backgroundText[0];await history(1,false,true);return;}render(saved.saved);reportNavigation(generation);document.dispatchEvent(new CustomEvent('workbench-saved',{detail:{report_id:saved.report_id,data,lang:c.lang}}));by('service-permalink').hidden=false;by('service-permalink').href=url(saved.report_id);by('service-pdf').hidden=false;by('service-pdf').href=api+'?'+new URLSearchParams({project_id:c.project,report_kind:'service',report_id:saved.report_id,format:'pdf',lang:c.lang});by('service-csv').hidden=false;by('service-csv').href=api+'?'+new URLSearchParams({project_id:c.project,report_kind:'service',report_id:saved.report_id,format:'csv'});window.history.replaceState(null,'',url(saved.report_id));show(t.saved);
+   retry.complete(body.request_key);if(!isCurrent()){backgroundStatus.textContent=backgroundText[0];await history(1,false,true);return;}render(saved.saved);reportNavigation(generation);document.dispatchEvent(new CustomEvent('workbench-saved',{detail:{report_id:saved.report_id,data,lang:c.lang}}));by('service-permalink').hidden=false;by('service-permalink').href=url(saved.report_id);by('service-pdf').hidden=false;by('service-pdf').href=api+'?'+new URLSearchParams({project_id:c.project,report_kind:'service',report_id:saved.report_id,format:'pdf',lang:c.lang});by('service-csv').hidden=false;by('service-csv').href=api+'?'+new URLSearchParams({project_id:c.project,report_kind:'service',report_id:saved.report_id,format:'csv'});window.history.replaceState(null,'',url(saved.report_id));syncServiceLanguages();show(t.saved);
   // The disabled submit button loses focus. Respect navigation during the request.
   if(initiatedHere&&[document.body,by('service-run')].includes(document.activeElement)){
    const heading=by('service-content').querySelector('h3');

@@ -67,6 +67,13 @@ def google_import(tab,ctx,project,page,locale,errors):
         upload(sample)
         expect(check.locator('#service-data')).to_have_value(re.compile('2025-01-02'))
         assert json.loads(check.locator('#service-data').input_value())==parsed
+        switch=check.locator('#workspace-page-picker')
+        switch.select_option(value=alternate)
+        assert check.input_value('#service-data')=='' and check.input_value('#service-data-file')==''
+        assert not check.is_checked('#factor-enabled')
+        switch.select_option(value=str(page))
+        assert json.loads(check.input_value('#service-data'))==parsed
+        assert check.input_value('#service-data-file')==''
         def inspect_busy(route):
             trigger=check.locator('button[aria-busy="true"]')
             assert trigger.count()==1 and trigger.is_disabled()
@@ -204,6 +211,78 @@ with tempfile.TemporaryDirectory() as tmp,socket.socket() as sock:
                         continue
                     assert res.status==200,res.status
                     tab.locator('#advanced-copy').evaluate('(n)=>n.open=true')
+                    if '--page-switch' in sys.argv:
+                        picker=tab.locator('#workspace-page-picker')
+                        other=picker.locator('option').evaluate_all('(rows)=>rows.find(r=>r.textContent.includes("variant=2")).value')
+                        def open_service():
+                            tab.locator('#service-form').evaluate("(el)=>{for(let d=el.closest('details');d;d=d.parentElement?.closest('details'))d.open=true}")
+                            tab.select_option('#service-select','page_seo')
+                        def check_languages():
+                            links=tab.locator('.locale-switch a[lang]')
+                            assert links.count()==3
+                            assert links.evaluate_all('''links=>links.every(a=>{
+                                const url=new URL(location.href);
+                                url.searchParams.set("lang",a.lang);
+                                return a.href===url.href;
+                            })''')
+                        def save_for(target):
+                            with tab.expect_response(lambda r:r.request.method=='POST' and r.url.endswith('/api/local-reports')) as req:
+                                tab.click('#service-run')
+                            response=req.value
+                            assert response.ok,response.status
+                            saved=response.json()['saved']
+                            assert str(saved['url_id'])==str(target)
+                            expect(tab.locator('#service-repeat')).to_be_visible()
+                            check_languages()
+                        open_service()
+                        first='<html><head><title>Tea</title></head><body><main>Tea</main></body></html>'
+                        tab.fill('#service-html',first)
+                        save_for(page)
+                        tab.goto(tab.locator('#service-permalink').evaluate('(el)=>el.href'))
+                        tab.click('#service-repeat')
+                        assert len(requests)==1
+                        tab.fill('#service-html',first)
+                        tab.locator('#service-data').evaluate("(el)=>{el.value='{}';el.dispatchEvent(new Event('input',{bubbles:true}))}")
+                        picker.select_option(other)
+                        assert tab.input_value('#service-html')=='','HTML leaked'
+                        assert tab.input_value('#service-data')=='','JSON leaked'
+                        assert not tab.locator('#service-repeat').count()
+                        for link in ['permalink','pdf','csv']:
+                            expect(tab.locator('#service-'+link)).to_be_hidden()
+                        assert 'service_report_id=' not in tab.url
+                        check_languages()
+                        second=first.replace('Tea','Coffee')
+                        tab.fill('#service-html',second)
+                        save_for(other)
+                        picker.select_option(str(page))
+                        assert tab.input_value('#service-html')==first and tab.input_value('#service-data')=='{}'
+                        picker.select_option(other)
+                        assert tab.input_value('#service-html')==second
+                        tab.reload()
+                        expect(tab.locator('#selected-url-id')).to_have_value(other)
+                        assert not errors and len(requests)==2,(errors,requests)
+                        # Deliver a real saved result only after the user moves away.
+                        open_service()
+                        tab.fill('#service-html',second)
+                        def switch_before_reply(route):
+                            if route.request.method!='POST':
+                                route.continue_()
+                                return
+                            result=route.fetch()
+                            assert result.ok and str(result.json()['saved']['url_id'])==other
+                            picker.select_option(str(page))
+                            tab.fill('#service-html',first)
+                            route.fulfill(response=result)
+                        tab.route('**/api/local-reports',switch_before_reply)
+                        tab.click('#service-run')
+                        expect(tab.locator('#service-background-status')).not_to_be_empty()
+                        expect(tab.locator('#service-run')).to_be_enabled()
+                        assert tab.input_value('#service-html')==first
+                        assert not tab.locator('#service-repeat').count()
+                        assert 'service_report_id=' not in tab.url and len(requests)==3
+                        assert not errors,errors
+                        print('PASS page switch',locale,flush=True)
+                        continue
                     if '--source-journey' in sys.argv:
                         labels=json.loads(tab.locator('#factor-index-data').text_content())
                         assert len(labels)==349 and labels['A01']=={'ru':'Коды ответа HTTP','uk':'Коди відповіді HTTP','en':'HTTP status codes'}[locale],labels['A01']

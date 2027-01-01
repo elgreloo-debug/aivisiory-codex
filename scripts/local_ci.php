@@ -16,8 +16,8 @@ if ($batch) {
 $extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 $reportPages=preg_match('/^report-pages-(chromium|firefox|webkit|iphone)$/D',$profile,$reportParts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$batch && !$extended && !$reportPages && !in_array($profile, ['client-launch','source-journey','google-import','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php client-launch|source-journey|google-import|client-dashboard|client-restore|client-journey|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
+if (!$batch && !$extended && !$reportPages && !in_array($profile, ['client-launch','page-switch','source-journey','google-import','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','research-browser'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php client-launch|page-switch|source-journey|google-import|client-dashboard|client-restore|client-journey|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -161,7 +161,7 @@ try {
         if (preg_match('/(?:Warning|Notice|Fatal error|Deprecated):/',file_get_contents($log)))
             throw new RuntimeException("PHP diagnostics in $log");
         echo "P0 offline checks: ".count($names)." suites; static/mock evidence only where applicable\n";
-    } elseif (in_array($profile,['client-launch','source-journey','google-import','client-dashboard'],true)) {
+    } elseif (in_array($profile,['client-launch','page-switch','source-journey','google-import','client-dashboard'],true)) {
         putenv('LOCAL_MYSQL_TRANSPORT=loopback');
         disposableMysql($dir,$server);
         foreach (['DSN'=>'DSN','USER'=>'DB_USER','PASSWORD'=>'DB_PASSWORD'] as $alias=>$key)
@@ -175,7 +175,7 @@ try {
         if (strpbrk($dir, "\r\n\"$;:")!==false)throw new RuntimeException('Unsafe session directory');
         file_put_contents("$dir/ini/sessions.ini","session.save_path=\"$dir/sessions\"\n");
         putenv('PHP_INI_SCAN_DIR='.(getenv('PHP_INI_SCAN_DIR') ?: '').":$dir/ini");
-        if (in_array($profile,['google-import','source-journey'],true)) {
+        if (in_array($profile,['google-import','page-switch','source-journey'],true)) {
             if ($profile==='source-journey') launchLocal([PHP_BINARY,'tests/fix_history.php'],$log);
             launchLocal(['python3','-B','tests/client_browser.py','--'.$profile],$log);
         } elseif ($profile==='client-dashboard') {
