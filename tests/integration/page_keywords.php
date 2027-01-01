@@ -81,10 +81,58 @@ try {
     ] as [$table,$where,$date]) {
         $db->exec("UPDATE $table SET $date=UTC_TIMESTAMP() WHERE $where");
         keywordReject($load,'FORBIDDEN');
+        keywordReject(fn()=>PageKeywordStore::panel($db,$tenant,$user,$project,$a,'ru','compact'),'FORBIDDEN');
         keywordReject(fn()=>$save(2,[]),'FORBIDDEN');
         $db->exec("UPDATE $table SET $date=NULL WHERE $where");
         keywordCheck($load()['revision']===2,'lost access state');
     }
+    $terms=['Чай','Green tea','Tea from Japan'];
+    for($n=1;$n<=46;++$n)$terms[]=sprintf('Beverage %02d',$n);
+    $terms[]='Sencha 50%_off';
+    keywordCheck($save(2,$terms)===3,'full list');
+    $panel=static fn(string $mode='compact',array $params=[],string $lang='ru')=>
+        PageKeywordStore::panel($db,$tenant,$user,$project,$a,$lang,$mode,$params);
+    $initial=$panel();
+    $stamp=['pk_snapshot'=>$initial['review']['snapshot']];
+    $window=static fn($params,$lang='ru')=>$panel('review',$params+$stamp,$lang);
+    keywordCheck($initial['deferred']&&$initial['review']['total']===50&&$initial['review']['unmatched']===47
+        &&count($initial['keywords'])===20&&$initial['groups']===[]&&!isset($initial['editor'])
+        &&!str_contains(json_encode($initial),'50%_off'),'compact response');
+    keywordCheck($panel('edit')['editor']===$terms,'edit complete list only');
+    $merged=$initial['keywords'];
+    foreach ([2,3] as $page){
+        $result=$window(['pk_page'=>(string)$page]);
+        keywordCheck(!isset($result['suggestions'],$result['groups'])&&$result['review']['matched']===50,'review only');
+        array_push($merged,...$result['keywords']);
+    }
+    keywordCheck(array_column($merged,'term')===$terms,'all 50, stable order');
+    foreach (['ru'=>'Да','uk'=>'Так','en'=>'Yes'] as $lang=>$yes) {
+        $hits=$window(['pk_q'=>$yes],$lang);
+        keywordCheck(array_column($hits['keywords'],'term')===array_slice($terms,0,3),'search translated match '.$lang);
+        foreach(['term','title','h1','description'] as $col)foreach(['asc','desc'] as $dir){
+            $test=$window(['pk_sort'=>$col,'pk_dir'=>$dir],$lang);
+            $out=$test['keywords'];
+            keywordCheck($test['review']['matched']===50&&count($out)===20,'sort count');
+            if($col==='term'){
+                $sequence=$window(['pk_sort'=>$col,'pk_dir'=>$dir,'pk_q'=>'Beverage'],$lang);
+                keywordCheck($sequence['keywords'][0]['term']===($dir==='asc'?'Beverage 01':'Beverage 46'),'text order');
+            }else keywordCheck($out[0][$col]===($dir==='desc'),'field order');
+        }
+    }
+    keywordCheck(array_column($window(['pk_q'=>'%_'])['keywords'],'term')===['Sencha 50%_off'],'literal search');
+    keywordCheck($window(['pk_q'=>'absent'])['review']['matched']===0,'no matches');
+    foreach([['pk_dir'=>'up'],['pk_sort'=>'invalid'],['pk_page'=>'4'],['pk_q'=>['x']],['pk_q'=>str_repeat('X',101)]] as $bad){
+        try{$window($bad);throw new RuntimeException('accepted invalid filter');}catch(InvalidArgumentException){}
+    }
+    keywordCheck(PageKeywordStore::panel($db,$tenant,$other,$project,$a,'en','compact')['review']['total']===0,'member isolation');
+    keywordReject(fn()=>PageKeywordStore::panel($db,$tenant,$user,$second,$a,'en','compact'),'FORBIDDEN');
+    keywordReject(fn()=>$window(['pk_snapshot'=>str_repeat('0',64)]),'KEYWORDS_CONFLICT');
+    PageCheckHistory::save($db,$tenant,$project,$a,$user,PageReportPipeline::analyze(str_replace('Green tea','Beverage 03',$html),$url));
+    keywordReject(fn()=>$window(['pk_page'=>'2']),'KEYWORDS_CONFLICT');
+    $fresh=$panel()['review']['snapshot'];
+    keywordCheck($save(3,['replacement'])===4,'update before more');
+    keywordReject(fn()=>$panel('review',['pk_snapshot'=>$fresh,'pk_page'=>'2']),'KEYWORDS_CONFLICT');
+    echo "PASS keyword review MySQL 20+20+10, RU UK EN, 4 columns both directions, literal search, draft isolation and snapshot conflicts\n";
     echo "PASS page keyword isolation, stale writes, removal, latest SEO and GSC evidence, membership and archive\n";
 } finally {
     if ($db->inTransaction()) $db->rollBack();

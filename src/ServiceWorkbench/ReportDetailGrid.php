@@ -15,6 +15,9 @@ final class ReportDetailGrid
         'revenue_attribution'=>'allocations',
         'rank_tracking'=>'observations',
         'ai_mentions'=>'observations',
+        'keyword_research'=>'keywords',
+        'keyword_recommendations'=>'keywords',
+        'backlinks'=>'links',
         'gsc'=>'rows',
         'gsc_queries'=>'rows',
         'ga4'=>'rows',
@@ -28,6 +31,23 @@ final class ReportDetailGrid
     public const WHERE=" WHERE r.tenant_id=? AND r.user_id=? AND r.project_id=? AND r.id=?
         AND BINARY (r.report_json->>'$.service')=BINARY r.service_id
         AND BINARY (r.report_json->>'$.source')=BINARY r.source
+        AND (r.service_id NOT IN ('keyword_research','keyword_recommendations','backlinks') OR (
+            BINARY r.source IN ('USER_IMPORTED','USER_SUPPLIED_DATA') AND r.state='PARTIAL'
+            AND BINARY (r.report_json->>'$.status')='PARTIAL'
+            AND COALESCE(JSON_TYPE(r.report_json->'$.detail.provider_execution'),'NULL')='NULL'
+            AND COALESCE(JSON_TYPE(r.report_json->'$.detail.groq_import_receipt'),'NULL')='NULL'
+            AND IF(r.service_id='backlinks',
+                COALESCE(r.report_json->>'$.version','')<>'gsc-link-sources-v1'
+                AND COALESCE(r.report_json->>'$.detail.method','')<>'GSC_LINKING_PAGES'
+                AND JSON_TYPE(r.report_json->'$.detail.target_url')='STRING'
+                AND JSON_TYPE(r.report_json->'$.detail.observed_at')='STRING'
+                AND JSON_TYPE(r.report_json->'$.detail.links')='ARRAY'
+                AND JSON_TYPE(r.report_json->'$.detail.links[0].source_url')='STRING',
+                JSON_TYPE(r.report_json->'$.detail.period.start')='STRING'
+                AND JSON_TYPE(r.report_json->'$.detail.period.end')='STRING'
+                AND JSON_TYPE(r.report_json->'$.detail.clusters')='ARRAY'
+                AND JSON_TYPE(r.report_json->'$.detail.keywords')='ARRAY'
+                AND JSON_TYPE(r.report_json->'$.detail.keywords[0].keyword')='STRING')))
         AND (r.service_id<>'ai_mentions' OR (BINARY r.source='USER_IMPORTED_AI_OBSERVATIONS'
             AND COALESCE(JSON_TYPE(r.report_json->'$.detail.groq_import_receipt'),'NULL')='NULL'
             AND JSON_TYPE(r.report_json->'$.detail.observations')='ARRAY'))
@@ -44,6 +64,23 @@ final class ReportDetailGrid
     {
         $key=self::rowKey($saved['service_id']??'');
         $detail=$saved['result']['detail']??[];
+        if($key==='keywords'||$key==='links'){
+            // Other branches (heading phrases, topic suggestions, GSC source inventories)
+            // are not observations of imported keywords or source-target pairs.
+            $result=$saved['result']??[];
+            if(($result['service']??null)!==$saved['service_id']||($result['status']??null)!=='PARTIAL'
+                ||($saved['state']??'PARTIAL')!=='PARTIAL'
+                ||!in_array($result['source']??null,['USER_IMPORTED','USER_SUPPLIED_DATA'],true)
+                ||isset($detail['provider_execution'])||isset($detail['groq_import_receipt'])
+                ||!is_array($detail[$key]??null)||!array_is_list($detail[$key]))return false;
+            if($key==='links')return ($result['version']??null)!=='gsc-link-sources-v1'
+                &&($detail['method']??null)!=='GSC_LINKING_PAGES'
+                &&is_string($detail['target_url']??null)&&is_string($detail['observed_at']??null)
+                &&is_string($detail['links'][0]['source_url']??null);
+            return is_string($detail['period']['start']??null)&&is_string($detail['period']['end']??null)
+                &&is_array($detail['clusters']??null)&&array_is_list($detail['clusters'])
+                &&is_string($detail['keywords'][0]['keyword']??null);
+        }
         if(($saved['service_id']??null)==='ai_mentions'&&(($saved['result']['source']??null)!=='USER_IMPORTED_AI_OBSERVATIONS'
             ||isset($detail['groq_import_receipt'])||!is_array($detail[$key]??null)||!array_is_list($detail[$key])))return false;
         if($key==='opportunities'&&(($detail['data_quality']['recommendations_suppressed']??false)!==false
@@ -56,22 +93,24 @@ final class ReportDetailGrid
         return htmlspecialchars((string)$value,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
     }
 
+    private static function importedLink(mixed $value):string
+    {
+        // Recheck older records. Normalization can add a slash before a 2048-byte URL's query.
+        try{
+            if(is_string($value)&&strlen($value)===2049)$value=preg_replace('~^(https?://[^/?]+)/(?=\?|$)~','$1',$value);
+            $url=self::escape(Input::url($value));
+            return '<a rel="nofollow noopener noreferrer" href="'.$url.'">'.$url.'</a>';
+        }catch(\InvalidArgumentException){
+            return '—';
+        }
+    }
+
     private static function citationList(mixed $urls):string
     {
         if(!is_array($urls)||!array_is_list($urls))return '—';
         if(!$urls)return '0';
         $items='';
-        foreach($urls as $value){
-            // Imported URLs are normalized before saving. Recheck older records before linking.
-            try{
-                // Normalization can introduce a slash before the query of a 2048-byte URL.
-                if(is_string($value)&&strlen($value)===2049)$value=preg_replace('~^(https?://[^/?]+)/(?=\?|$)~','$1',$value);
-                $url=self::escape(Input::url($value));
-                $items.='<li><a rel="nofollow noopener noreferrer" href="'.$url.'">'.$url.'</a></li>';
-            }catch(\InvalidArgumentException){
-                $items.='<li>—</li>';
-            }
-        }
+        foreach($urls as $value)$items.='<li>'.self::importedLink($value).'</li>';
         return '<details class="ai-citations"><summary>'.count($urls).' URL</summary><ul>'.$items.'</ul></details>';
     }
 
@@ -83,6 +122,8 @@ final class ReportDetailGrid
             r.report_json->>'$.detail.model' AS model,r.report_json->>'$.detail.source_label' AS source_label,
             r.report_json->>'$.detail.dimension' AS dimension_name,
             r.report_json->>'$.detail.entity' AS entity_name,
+            r.report_json->>'$.detail.period.start' AS period_start,r.report_json->>'$.detail.period.end' AS period_end,
+            r.report_json->>'$.detail.observed_at' AS observed_at,
             JSON_CONTAINS_PATH(r.report_json,'one','$.detail.rows[0].url') AS has_url,
             JSON_CONTAINS_PATH(r.report_json,'one','$.detail.opportunities[*].date') AS segment_date,
             JSON_CONTAINS_PATH(r.report_json,'one','$.detail.opportunities[*].url') AS segment_url,
@@ -102,8 +143,49 @@ final class ReportDetailGrid
         $money=$service==='ga4'&&MetricText::displayCents($record['currency']??null);
         $opportunities=self::SETS[$service]==='opportunities';
         $mentions=$service==='ai_mentions';
-        if($mentions){
-            require_once __DIR__.'/Input.php';
+        $keywords=self::SETS[$service]==='keywords';
+        $backlinks=$service==='backlinks';
+        $choices=[];
+        if($mentions||$keywords||$backlinks)require_once __DIR__.'/Input.php';
+        if($keywords||$backlinks){
+            $class='service-evidence';
+            $unknown=$tr('Неизвестно','Невідомо','Unknown');
+            if($keywords){
+                $caption=$tr('Ключевые фразы','Ключові фрази','Keywords');
+                $columns=['keyword'=>$tr('Фраза','Фраза','Keyword'),'volume'=>$tr('Частотность','Частотність','Search volume'),
+                    'difficulty'=>$tr('Сложность','Складність','Difficulty'),'intent'=>$tr('Цель поиска','Мета пошуку','Search intent'),
+                    'cluster'=>$tr('Кластер','Кластер','Cluster'),'target_url'=>$tr('Целевая страница','Цільова сторінка','Target page')];
+                $numeric=['volume','difficulty','cluster'];
+                $choices['intent']=['informational'=>$tr('Информационный','Інформаційний','Informational'),
+                    'commercial'=>$tr('Коммерческий','Комерційний','Commercial'),
+                    'transactional'=>$tr('Транзакционный','Транзакційний','Transactional'),
+                    'navigational'=>$tr('Навигационный','Навігаційний','Navigational'),
+                    'local'=>$tr('Локальный','Локальний','Local'),'unknown'=>$unknown];
+                $guide=$tr('Частотность, сложность и цель поиска взяты из ваших данных. Фразы сгруппированы по общим словам. Прочерк означает, что данных нет.',
+                    'Частотність, складність і мету пошуку взято з ваших даних. Фрази згруповано за спільними словами. Риска означає, що даних немає.',
+                    'Search volume, difficulty and intent come from your data. Clusters group phrases by shared words. A dash means the value was not supplied.');
+                $period=$e($record['period_start']).' – '.$e($record['period_end']);
+            }else{
+                $caption=$tr('Обратные ссылки','Зворотні посилання','Backlinks');
+                $columns=['source_url'=>$tr('Источник','Джерело','Source page'),
+                    'target_url'=>$tr('Целевая страница','Цільова сторінка','Target page'),
+                    'anchor'=>$tr('Текст ссылки','Текст посилання','Anchor text'),
+                    'anchor_status'=>$tr('Статус текста','Статус тексту','Anchor status'),'nofollow'=>'nofollow'];
+                $numeric=[];
+                $choices['anchor_status']=['PROVIDED'=>$tr('С текстом','З текстом','With text'),
+                    'EMPTY'=>$tr('Пустой','Порожній','Empty'),'unknown'=>$unknown];
+                $labels=MetricText::labels($lang);
+                $guide=$tr('Каждая строка связывает страницу-источник с целевой страницей. Если в выгрузке нет текста или признака nofollow, их статус неизвестен. Ссылки не перепроверялись.',
+                    'Кожен рядок пов’язує сторінку-джерело з цільовою сторінкою. Якщо у файлі немає тексту чи ознаки nofollow, їхній статус невідомий. Посилання не перевіряли повторно.',
+                    'Each row pairs a source page with a target page. Missing anchor text or nofollow data is marked unknown. Links have not been checked independently.');
+                try{
+                    $period=$e(str_replace(['T','Z'],[' ',' UTC'],Input::stamp($record['observed_at'])));
+                }catch(\InvalidArgumentException){
+                    $period='—';
+                }
+            }
+            $before='<h4>'.$e($caption).'</h4><p class="muted"><strong>'.$period.'</strong> · '.$e($guide).'</p>';
+        }elseif($mentions){
             $labels=MetricText::labels($lang);
             $caption=$tr('Упоминания в ответах ИИ','Згадки у відповідях ШІ','Mentions in AI responses');
             $guide=$tr(
@@ -205,7 +287,12 @@ final class ReportDetailGrid
             )).'</small>';
         }
         $sorts=['original'=>$tr('Исходный порядок','Початковий порядок','Original order')]+$columns;
-        if($mentions){
+        if($keywords){
+            $input['detail_sort']??='volume';
+            if($input['detail_sort']==='volume')$input['detail_dir']??='desc';
+        }elseif($backlinks){
+            $input['detail_sort']??='source_url';
+        }elseif($mentions){
             $input['detail_sort']??='observed_at';
             if($input['detail_sort']==='observed_at')$input['detail_dir']??='desc';
         }elseif($opportunities){
@@ -249,10 +336,12 @@ final class ReportDetailGrid
                 $fields[]="f$index LONGTEXT PATH '$.$key'";
                 $expr='d.f'.$index;
             }
-            if($key==='entity_text_match'){
+            if(isset($choices[$key]))$expr=Grid::eventLabels($db,$expr,$choices[$key]);
+            if($key==='anchor')$expr="NULLIF($expr,'')";
+            if($key==='entity_text_match'||$key==='nofollow'){
                 $order[$key]="CASE WHEN $expr IN ('true','1') THEN 1 WHEN $expr IN ('false','0') THEN 0 END";
                 $search[]='CASE '.$order[$key].' WHEN 1 THEN '.$db->quote($labels['true']).
-                    ' WHEN 0 THEN '.$db->quote($labels['false'])." ELSE '—' END";
+                    ' WHEN 0 THEN '.$db->quote($labels['false']).' ELSE '.$db->quote($backlinks?$unknown:'—').' END';
                 continue;
             }
             if($key==='observed_at')$search[]="REPLACE(REPLACE($expr,'T',' '),'Z',' UTC')";
@@ -268,7 +357,7 @@ final class ReportDetailGrid
                 if($decimal===',')$search[]="REPLACE($display,'.',',')";
                 continue;
             }
-            if($decimal===','&&in_array($key,['position','conversions','priority_score'],true))$search[]="REPLACE($expr,'.',',')";
+            if($decimal===','&&in_array($key,['position','conversions','priority_score','difficulty'],true))$search[]="REPLACE($expr,'.',',')";
             $text=$key==='revenue_cents'?'CONCAT('.$expr.','.$db->quote($unit).')':$expr;
             if($money&&$key==='revenue_cents'){
                 $text='CONCAT(CAST(CAST('.$expr.' AS SIGNED)/100 AS DECIMAL(20,2)),'.$db->quote($unit).')';
@@ -290,10 +379,10 @@ final class ReportDetailGrid
                 WHERE (c.link_url LIKE 'https://%' OR c.link_url LIKE 'http://%')$links))";
         }
         $from.=$filter;
-        $orderBy=(($mentions||$opportunities||in_array($grid->sort,['ctr','position','converted_sessions'],true))
+        $orderBy=(($mentions||$keywords||$backlinks||$opportunities||in_array($grid->sort,['ctr','position','converted_sessions'],true))
             ?$order[$grid->sort].' IS NULL, ':'').$grid->order($order,'d.seq ASC');
         $limit=' LIMIT '.$grid->limit.' OFFSET '.$grid->offset;
-        if($opportunities||$mentions){
+        if($opportunities||$mentions||$keywords||$backlinks){
             // Rank only the scoped ordinals. A full report can be 6 MiB. Extract original
             // observations (including the CTR interval) only for this page, by scoped PK.
             $sql="WITH visible_rows AS (
@@ -335,7 +424,14 @@ final class ReportDetailGrid
                     }
                     continue;
                 }
-                if($key==='entity_text_match')$value=is_bool($value)?$labels[$value?'true':'false']:'—';
+                if($key==='source_url'||$key==='target_url'){
+                    $rows.='<td class="google-metric-url">'.self::importedLink($value).'</td>';
+                    continue;
+                }
+                if(($keywords||$backlinks)&&!is_scalar($value))$value='—';
+                if(isset($choices[$key]))$value=$choices[$key][$value]??$unknown;
+                if($key==='anchor'&&$value==='')$value='—';
+                if($key==='entity_text_match'||$key==='nofollow')$value=is_bool($value)?$labels[$value?'true':'false']:($backlinks?$unknown:'—');
                 if($mentions&&!is_string($value))$value='—';
                 if($key==='ctr')$value=empty($row['impressions'])?'—':MetricText::percentage(100*$row['clicks']/$row['impressions'],$decimal);
                 if($money&&$key==='revenue_cents'&&is_int($value))$value=number_format($value/100,2,$decimal,'');
@@ -344,7 +440,7 @@ final class ReportDetailGrid
                 }
                 if($key==='device')$value=$devices[strtolower((string)$value)]??$value;
                 if($key==='country')$value=strtolower((string)$value)==='all'?$devices['all']:strtoupper((string)$value);
-                if($decimal===','&&in_array($key,['position','conversions','priority_score'],true))$value=str_replace('.',',',(string)$value);
+                if($decimal===','&&in_array($key,['position','conversions','priority_score','difficulty'],true))$value=str_replace('.',',',(string)$value);
                 if($key==='features')$value=is_array($value)?implode(', ',$value):'—';
                 if($service==='decline_detection'&&(is_int($value)||is_float($value)))$value=DeclineRecommendations::number($value);
                 $cell=$e($value).($key==='revenue_cents'?$e($unit):'');
@@ -355,7 +451,7 @@ final class ReportDetailGrid
                     $attrs=' class="opportunity-query"';
                     if(is_int($row['source_index']??null))$cell.=$recommendations[$row['source_index']]??'';
                 }
-                if($opportunities||self::SETS[$service]==='rows'){
+                if($opportunities||$keywords||self::SETS[$service]==='rows'){
                     if($key==='url')$attrs=' class="google-metric-url"';
                     if(in_array($key,$numeric,true))$attrs=' class="google-metric-number"';
                 }

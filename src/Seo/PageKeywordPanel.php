@@ -7,12 +7,19 @@ use AIVisiory\Security\Security;
 /** Per-page drafts and coverage. No external requests or ranking promises. */
 final class PageKeywordPanel
 {
-    public static function respond(\PDO $db,int $tenant,int $user,int $project,int $urlId,string $host):never
+    public static function respond(\PDO $db,int $tenant,int $user,int $project,int $urlId,string $host,string $lang):never
     {
         header('Content-Type: application/json; charset=UTF-8');
         try {
             require_once __DIR__.'/PageKeywordStore.php';
             require_once __DIR__.'/PageKeywords.php';
+            $mode=$_SERVER['HTTP_X_AIV_KEYWORD_VIEW']??'';
+            $params=array_diff_key($_GET,array_flip(['project_id','url_id','lang','page_keywords']));
+            if (!in_array($mode,['','compact','review','edit'],true)||($params&&$mode!=='review')||
+                ($_SERVER['REQUEST_METHOD']==='POST'&&!in_array($mode,['','compact'],true))) {
+                throw new \InvalidArgumentException('INVALID_FILTER');
+            }
+            if ($_SERVER['REQUEST_METHOD']==='GET'&&session_status()===PHP_SESSION_ACTIVE) session_write_close();
             if ($_SERVER['REQUEST_METHOD']==='POST') {
                 Security::requireCsrf($_POST['csrf']??null);
                 if (isset($_POST['preview']) || $_FILES) {
@@ -36,6 +43,11 @@ final class PageKeywordPanel
                 }
                 $lines=preg_split('/\r\n?|\n/',trim($terms),-1,PREG_SPLIT_NO_EMPTY);
                 $saved=PageKeywordStore::save($db,$tenant,$user,$project,$urlId,$revision,$lines);
+            }
+            if ($mode!=='') {
+                $body=PageKeywordStore::panel($db,$tenant,$user,$project,$urlId,$lang,$mode,$params,$saved??null);
+                echo json_encode($body,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
+                exit;
             }
             $state=PageKeywordStore::read($db,$tenant,$user,$project,$urlId);
             if (isset($saved) && $state['revision']!==$saved) throw new \RuntimeException('KEYWORDS_CONFLICT');
@@ -74,10 +86,19 @@ final class PageKeywordPanel
 </div>
 <form id="pk-form" method="post">
 <input type="hidden" name="csrf" value="<?=$e($csrf)?>">
+<div id="pk-collapsed" hidden>
+<p><?=$t('Для правок откройте весь список. Поиск ниже работает по сохранённым фразам.',
+'Для змін відкрийте весь список. Пошук нижче працює за збереженими фразами.',
+'Open the full list to edit it. Search below covers your saved phrases.')?></p>
+
+</div>
 <label for="pk-terms"><?=$t('Мои ключевые слова','Мої ключові слова','My keywords')?></label>
 <small id="pk-limit"><?=$t('До 50 фраз по 120 символов. Каждая с новой строки.','Одна фраза в рядку. До 50 фраз по 120 символів кожна.','One phrase per line. Up to 50 phrases of 120 characters each.')?></small>
 <textarea id="pk-terms" rows="4" autocomplete="off" aria-describedby="pk-limit" disabled></textarea>
 <div class="line">
+<button id="pk-edit" type="button" hidden aria-controls="pk-terms">
+<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 20h8M16 4l4 4M3 21l5-1L21 7a2.8 2.8 0 0 0-4-4L4 16z"/></svg>
+<?=$t('Изменить список','Змінити список','Edit full list')?></button>
 <button type="submit" id="pk-save" disabled><?=$t('Сохранить и проверить','Зберегти й перевірити','Save and check')?></button>
 <button type="button" id="pk-reload" class="secondary"><?=$t('Обновить','Оновити','Reload')?></button>
 </div>
@@ -108,7 +129,19 @@ final class PageKeywordPanel
 'Review the list, then choose “Save and check”. The file is discarded. Excel imports the first worksheet and skips formulas.')?></small>
 </div>
 <div id="pk-insights" hidden></div>
+<div id="pk-results" hidden>
+<div class="pk-review-tools">
+<label for="pk-search"><?=$t('Проверка сохранённых фраз','Перевірка збережених фраз','Saved phrase checks')?></label>
+<input type="search" id="pk-search" autocomplete="off" maxlength="100" aria-controls="pk-review"
+ placeholder="<?=$t('Фраза или результат','Фраза або результат','Phrase or result')?>">
+<span id="pk-matched" role="status" aria-live="polite"></span>
+</div>
 <div id="pk-review" tabindex="0"></div>
+<div id="pk-review-note" role="status" aria-live="polite"></div>
+<button type="button" id="pk-more" class="secondary" aria-controls="pk-review" hidden>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+<?=$t('Показать ещё','Показати ще','Show more')?></button>
+</div>
 <details class="av-help-note">
 <summary><?=$t('Как проверяются фразы','Як перевіряються фрази','How phrases are checked')?></summary>
 <p><?=$t('После анализа мы ищем фразы в заголовке вкладки, H1 и описании страницы. Если данных нет, повторите анализ. Наличие фразы само по себе не определяет позицию в поиске.',

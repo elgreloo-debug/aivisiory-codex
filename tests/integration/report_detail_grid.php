@@ -61,7 +61,7 @@ try{
     }
     $put=static function(string $service,array $detail,array $extra=[])use($insert,$f,$project,$db):int{
         $source=$service==='ai_mentions'?'USER_IMPORTED_AI_OBSERVATIONS':'USER_SUPPLIED_DATA';
-        $report=['service'=>$service,'source'=>$source,'status'=>'PARTIAL','detail'=>$detail]+$extra;
+        $report=$extra+['service'=>$service,'source'=>$source,'status'=>'PARTIAL','detail'=>$detail];
         $insert->execute([$f->tenant,$project,$f->user,$service,bin2hex(random_bytes(16)),random_bytes(32),$report['source'],
             json_encode($report,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)]);
         return (int)$db->lastInsertId();
@@ -216,6 +216,83 @@ try{
         &&!str_contains($html,'2026-02-30')&&!str_contains($html,'<td>No</td>')&&str_contains($html,'href="https://safe.example/"'),
         'reject unsafe legacy links, invalid dates and unknown mention status');
     $deny($f->tenant,$f->user,$project,$put('ai_mentions',['observations'=>['provider'=>'bogus']]));
+    $phrases=$pairs=[];
+    $target='https://large.example/landing?a=x&b=y';
+    for($i=1;$i<=43;$i++){
+        $phrases[]=['keyword'=>sprintf('phrase%02d',$i).($i===3?' Київ_%<b>':''),
+            'volume'=>$i===43?null:$i-1,'difficulty'=>$i===1?null:44.25-$i,
+            'intent'=>$i===3?'commercial':'unknown',
+            'target_url'=>$i===1?null:sprintf('https://large.example/page%02d?a=x&b=y',$i)];
+        $pairs[]=['source_url'=>sprintf('https://source.example/item%02d',44-$i),'target_url'=>$target,
+            'anchor'=>match($i){1=>null,2=>' ',3=>'Anchor 03 Київ_%<b>',default=>sprintf('Anchor %02d',$i)},
+            'nofollow'=>match($i){1=>null,2=>true,default=>false}];
+    }
+    $importIds=[];
+    foreach(['keyword_research','keyword_recommendations','backlinks'] as $service){
+        $links=$service==='backlinks';
+        $key=$links?'links':'keywords';
+        $detail=Analyses::run($service,$links?['target_url'=>$target,'observed_at'=>'2026-01-31T15:55:23Z','rows'=>$pairs]:
+            ['start'=>'2026-01-01','end'=>'2026-01-31','rows'=>$phrases]);
+        $eligible=static fn($data,$overrides=[])=>ReportDetailGrid::eligible(['service_id'=>$service,'result'=>$overrides+
+            ['service'=>$service,'source'=>'USER_IMPORTED','status'=>'PARTIAL','detail'=>$data]]);
+        $check(ReportDetailGrid::rowKey($service)===$key&&$eligible($detail)
+            &&!$eligible([$key=>[]]+$detail)&&!$eligible($detail,['source'=>'DEMO'])&&!$eligible($detail,['status'=>'NEEDS_DATA']),
+            'native imported rows '.$service);
+        $invalid=$links?[['method'=>'GSC_LINKING_PAGES']+$detail,['top_hosts'=>[]],['links'=>['url'=>'wrong']]+$detail]:
+            [['period'=>null]+$detail,['topic'=>'coffee'],['keywords'=>['suggestion']]+$detail];
+        $invalid[]=['provider_execution'=>['transport'=>'test']]+$detail;
+        foreach($invalid as $bad){
+            $check(!$eligible($bad),'alternate branch '.$service);
+            $deny($f->tenant,$f->user,$project,$put($service,$bad));
+        }
+        if($links)$deny($f->tenant,$f->user,$project,$put($service,$detail,['version'=>'gsc-link-sources-v1']));
+        $id=$put($service,$detail,['source'=>$service==='keyword_research'?'USER_SUPPLIED_DATA':'USER_IMPORTED']);
+        $importIds[]=$id;
+        $render=static fn($params=[],$lang='en')=>ReportDetailGrid::render($db,$f->tenant,$f->user,$project,$id,$lang,$params);
+        $search=static fn($term,$lang='en')=>$render(['detail_fragment'=>'1','detail_q'=>$term],$lang);
+        $edges=$links?['source_url'=>[43,1],'target_url'=>[1,1],'anchor'=>[3,43],'anchor_status'=>[2,3],'nofollow'=>[3,2]]:
+            ['keyword'=>[1,43],'volume'=>[1,42],'difficulty'=>[43,2],'intent'=>[3,1],'cluster'=>[1,43],'target_url'=>[2,43]];
+        $order=$links?range(43,1):[...range(42,1),43];
+        foreach(['en'=>['Keywords','Backlinks','Commercial','Empty','Yes','Unknown'],
+                 'uk'=>['Ключові фрази','Зворотні посилання','Комерційний','Порожній','Так','Невідомо'],
+                 'ru'=>['Ключевые фразы','Обратные ссылки','Коммерческий','Пустой','Да','Неизвестно']]
+                 as $lang=>[$keywordTitle,$linkTitle,$intent,$empty,$yes,$unknown]){
+            $html=$render([],$lang);
+            preg_match_all('/data-grid-sort="([^"]+)"/',explode('</thead>',$html)[0],$head);
+            $check($head[1]===array_keys($edges)&&str_contains($html,'<h4>'.($links?$linkTitle:$keywordTitle).'</h4>')
+                &&str_contains($html,$links?'2026-01-31 15:55:23 UTC':'2026-01-01 – 2026-01-31')
+                &&str_contains($html,$links?'data-sort="source_url" data-dir="asc"':'data-sort="volume" data-dir="desc"')
+                &&$ids($html)===array_slice($order,0,20),'default imported grid '.$service.' '.$lang);
+            if($links){
+                $check($ids($search($empty,$lang))===[2]&&$ids($search($yes,$lang))===[2]
+                    &&$ids($search($unknown,$lang))===[1]&&str_contains($search($empty,$lang),'<td>'.$empty.'</td>'),
+                    'distinguish empty, unknown, nofollow '.$lang);
+            }else{
+                $check($ids($search($intent,$lang))===[3]&&$ids($search($lang==='en'?'41.25':'41,25',$lang))===[3]
+                    &&str_contains($search($intent,$lang),'<td>'.$intent.'</td>'),'intent and decimal search '.$lang);
+            }
+        }
+        $pages=[];
+        foreach([1,2,3] as $page){
+            $html=$render(['detail_fragment'=>'1','detail_page'=>$page]);
+            $check(str_contains($html,'data-total="43"')&&str_contains($html,'data-grid-more')===($page<3),
+                'import page '.$service.' '.$page);
+            array_push($pages,...$ids($html));
+        }
+        $check($pages===$order,'ordered complete import '.$service);
+        foreach($edges as $column=>[$first,$last])foreach(['asc'=>$first,'desc'=>$last] as $dir=>$edge){
+            $result=$ids($render(['detail_fragment'=>'1','detail_sort'=>$column,'detail_dir'=>$dir]));
+            $check(count($result)===20&&$result[0]===$edge,'sort '.$service.' '.$column.' '.$dir);
+        }
+        $found=$search('київ_%','uk');
+        $check($ids($found)===[3]&&str_contains($found,'&lt;b&gt;')&&!str_contains($found,'<b>')
+            &&str_contains($found,'?a=x&amp;b=y"')&&$ids($search($links?'item41':'page03'))===[3],
+            'safe imported text and URLs '.$service);
+        if(!$links)$check(str_contains($search('phrase01'),'>0</td>')&&str_contains($search('phrase43'),'>—</td>'),
+            'distinguish missing from zero volume');
+        foreach([[$f->tenant,$f->other,$project],[$f->tenant,$f->user,$other],[$f->tenant+1,$f->user,$project]] as [$t,$u,$p])
+            $deny($t,$u,$p,$id);
+    }
     // A large report can repeat each query in several evidence sections. Keep sorting independent of that payload.
     $many=[];
     for($i=1;$i<=1000;$i++)$many[]=['query'=>str_repeat('a',480).sprintf(' row-%04d',$i),
@@ -229,8 +306,9 @@ try{
     $db->prepare('UPDATE projects SET archived_at=UTC_TIMESTAMP() WHERE tenant_id=? AND id=?')->execute([$f->tenant,$project]);
     $deny($f->tenant,$f->user,$project,$id);
     $deny($f->tenant,$f->user,$project,$aiId);
+    foreach($importIds as $id)$deny($f->tenant,$f->user,$project,$id);
 }finally{
     $db->prepare('DELETE FROM service_runs WHERE tenant_id=?')->execute([$f->tenant]);
     $f->cleanup();
 }
-echo "PASS scoped saved report grids, 3 locales, 14 existing columns plus both opportunity grids and AI observations, scope, 1000 rows, suppression, localized search and sort\n";
+echo "PASS scoped saved report grids, 3 locales, 14 existing columns plus opportunity grids, AI observations, keywords and backlinks, scope, 1000 rows, suppression, localized search and sort\n";

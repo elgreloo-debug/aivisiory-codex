@@ -641,7 +641,24 @@
  // Larger lists show only the requested page. A failed or interrupted read leaves a
  // permanent link, and a stale read cannot replace the next report.
  const detailKeys={decline_detection:'alerts',revenue_attribution:'allocations',rank_tracking:'observations',ai_mentions:'observations',
+  keyword_research:'keywords',keyword_recommendations:'keywords',backlinks:'links',
   gsc:'rows',gsc_queries:'rows',ga4:'rows',ctr_opportunities:'opportunities',ranking_opportunities:'opportunities'};
+ function importedList(service){
+  return detailKeys[service]==='keywords'||detailKeys[service]==='links';
+ }
+ function supportsImportedList(saved,r){
+  // Separate Search Console exports and topic-based recommendations have no
+  // row-level links or imported keyword measurements to display.
+  const d=r.detail;
+  if(!d||r.status!=='PARTIAL'||(saved.state??'PARTIAL')!=='PARTIAL'||
+     (saved.service_id??r.service)!==r.service||!['USER_IMPORTED','USER_SUPPLIED_DATA'].includes(r.source)||
+     d.provider_execution!=null||d.groq_import_receipt!=null)return false;
+  const compact=compactDetails(saved,r);
+  if(r.service==='backlinks')return r.version!=='gsc-link-sources-v1'&&d.method!=='GSC_LINKING_PAGES'&&
+   typeof d.target_url==='string'&&typeof d.observed_at==='string'&&(compact||typeof d.links?.[0]?.source_url==='string');
+  return typeof d.period?.start==='string'&&typeof d.period?.end==='string'&&
+   (compact||(Array.isArray(d.clusters)&&typeof d.keywords?.[0]?.keyword==='string'));
+ }
  function importedMentions(r){
   return r.service==='ai_mentions'&&r.source==='USER_IMPORTED_AI_OBSERVATIONS'&&r.detail?.groq_import_receipt==null;
  }
@@ -651,7 +668,7 @@
  function compactDetails(saved,r){
   const meta=saved.detail_grid;
   return !!meta&&Object.hasOwn(detailKeys,r.service)&&meta.key===detailKeys[r.service]&&
-   Number.isSafeInteger(meta.count)&&(meta.count>20||
+   Number.isSafeInteger(meta.count)&&(meta.count>20||(importedList(r.service)&&meta.count>0)||
     (meta.key==='opportunities'&&meta.count>0&&meta.recommendations_count===meta.count))&&
    !Array.isArray(r.detail?.[meta.key]);
  }
@@ -677,24 +694,28 @@
   if(l.recommendations||r.recommendations?.length)add(root,'h4',l.recommendations?t.recommendations+' · '+l.recommendations:(c.help_labels?t.recommendations+' · '+c.help_labels[1]:t.recommendations));
   if(l.no_recs&&!r.recommendations?.length)add(root,'p',l.no_recs);
  }
- function renderReportInput(root,saved,r){
+ function renderReportInput(root,saved,r,liveDetail){
   const details=add(root,'details','');
   add(details,'summary',t.input);
-  const compact=compactDetails(saved,r);
-  if(compact||(c.live_report_details&&saved.id&&(importedMentions(r)||detailKeys[r.service]==='opportunities'))){
+  const inline=liveDetail&&importedList(r.service);
+  const compact=(!importedList(r.service)||inline)&&compactDetails(saved,r);
+  if(compact||inline||(c.live_report_details&&saved.id&&(importedMentions(r)||detailKeys[r.service]==='opportunities'))){
    const labels={ru:'Скачать полный отчёт (JSON)',uk:'Завантажити повний звіт (JSON)'};
    const link=add(details,'a',labels[c.lang==='ua'?'uk':c.lang]||'Download full report (JSON)');
    link.href=api+'?'+new URLSearchParams({project_id:c.project,report_kind:'service',report_id:saved.id,lang:c.lang});
    link.download='AIVisiory-report-'+saved.id+'.json';
-   if(r.service==='ai_mentions')link.dataset.fullReport='';
+   if(inline||r.service==='ai_mentions')link.dataset.fullReport='';
   }
-  if(!compact||Object.keys(r.detail||{}).length)add(details,'pre',JSON.stringify(r.detail,null,2));
+  const displayed=inline?{...r.detail}:r.detail;
+  if(inline)delete displayed[detailKeys[r.service]];
+  if(!compact||Object.keys(displayed||{}).length)add(details,'pre',JSON.stringify(displayed,null,2));
  }
  let detailRequest;
  function renderDetailGrid(root,saved,r){
   detailRequest?.abort();
   if(!c.live_report_details||!saved.id||!Object.hasOwn(detailKeys,r.service)||suppressedOpportunities(r))return false;
   if(r.service==='ai_mentions'&&!importedMentions(r))return false;
+  if(importedList(r.service)&&!supportsImportedList(saved,r))return false;
   const rows=r.detail?.[detailKeys[r.service]];
   if(!compactDetails(saved,r)&&(!Array.isArray(rows)||!rows.length))return false;
   const slot=add(root,'div','','service-detail-slot');
@@ -759,7 +780,7 @@
   renderConclusion(root,r,totals.recommendations);
   const recheck=add(root,'p','');const link=add(recheck,'a',t.recheck);link.href=url(saved.id)+'#service-workbench';add(recheck,'small',t.recheck_scope);
   renderAdviceHeading(root,saved,r,l,totals.recommendations);
-  for(const [index,rec] of (r.recommendations||[]).entries()){const item=add(root,'details','','recommendation');if(verification)item.id='verification-task-'+index;add(item,'summary',(rec.priority||'')+' · '+(rec.problem||''));add(item,'p',rec.recommended_fix||'');renderRecommendationContract(item,rec);add(item,'pre',JSON.stringify(rec.evidence||{},null,2));const ol=add(item,'ol','');for(const step of rec.implementation_steps||[])add(ol,'li',step);if(rec.suggested_code_or_content!=null)add(item,'pre',rec.suggested_code_or_content);if(l.recheck){const button=add(item,'a',l.recheck,'button secondary');button.href=url(saved.id)+'#service-workbench';}}showDailySequence(root,r);if(!liveDetail)renderDeclineObservations(root,r);renderReportInput(root,saved,r);for(const limit of r.limits||[])add(root,'p',limit,'muted');journey(root,saved.journey,saved.id);renderRelated(root,r,saved);}
+  for(const [index,rec] of (r.recommendations||[]).entries()){const item=add(root,'details','','recommendation');if(verification)item.id='verification-task-'+index;add(item,'summary',(rec.priority||'')+' · '+(rec.problem||''));add(item,'p',rec.recommended_fix||'');renderRecommendationContract(item,rec);add(item,'pre',JSON.stringify(rec.evidence||{},null,2));const ol=add(item,'ol','');for(const step of rec.implementation_steps||[])add(ol,'li',step);if(rec.suggested_code_or_content!=null)add(item,'pre',rec.suggested_code_or_content);if(l.recheck){const button=add(item,'a',l.recheck,'button secondary');button.href=url(saved.id)+'#service-workbench';}}showDailySequence(root,r);if(!liveDetail)renderDeclineObservations(root,r);renderReportInput(root,saved,r,liveDetail);for(const limit of r.limits||[])add(root,'p',limit,'muted');journey(root,saved.journey,saved.id);renderRelated(root,r,saved);}
  const historyForm=by('service-filter'),historyList=by('service-report-list'),historyNav=by('service-pages');
  const historyStatus=document.createElement('p');
  historyStatus.id='service-history-message';
@@ -1232,7 +1253,8 @@ if(['google_gsc','google_ga4'].includes(data.provider)){normalizeProviderJson(se
   }else data=collectProfileData(data);preflightDeclineBranch(by('service-select').value,data);const profile=profileSchema(),allowed=new Set(Object.keys(profile.properties||{}));for(const branch of profile.branches||[])for(const key of Object.keys(branch.properties||{}))if(!allowed.has(key))delete data[key];collectServiceHtml(data,allowed);if(inputOrigin)data._input_origin=inputOrigin;collectPageOptions(data);preflightHistory(by('service-select').value,data);if(profileSchema().properties?.content_context)preflightDeclineImportDates(by('service-select').value,data);}catch(error){fail(error?.message||'INVALID_REQUEST',error.field);return;}const service=by('service-select').value;if(service==='search_intent'&&Number(branchSelections[by('service-select').value]||0)===0){data.query=by('service-query').value.trim();if(typeof data.html!=='string'||!data.html.trim()){fail('REQUIRED_HTML');by('service-html').focus();return;}}const body={csrf:c.csrf,project_id:c.project,report_kind:'service',service,data,lang:c.lang},selected=Number(by('selected-url-id').value);if(selected)body.url_id=selected;const fingerprint=JSON.stringify({...body,csrf:undefined});if(new Blob([JSON.stringify({...body,request_key:'0'.repeat(32)})]).size>1100000){fail('REQUEST_TOO_LARGE');return;}const pageUrl=selectedPageUrl();if(selected&&!pageUrl){fail('INVALID_SOURCE_CONTEXT');return;}const generation=selectionGeneration,isCurrent=()=>generation===selectionGeneration&&selectedPageUrl()===pageUrl&&service===by('service-select').value&&selected===Number(by('selected-url-id').value);if(navigator.onLine===false){fail('OFFLINE');return;}const initiatedHere=event.currentTarget.contains(document.activeElement)||document.activeElement===by('service-repeat');let dispatched=false;const trigger=document.activeElement?.id==='service-repeat'?document.activeElement:by('service-run');
   trigger.setAttribute('aria-busy','true');busy=true;by('service-form').setAttribute('aria-busy','true');by('service-run').disabled=true;if(by('service-repeat'))by('service-repeat').disabled=true;show(t.loading);
   try{if(!retry)throw Error('PENDING_STATE_UNAVAILABLE');body.request_key=await retry.keyFor(fingerprint);if(!isCurrent()){retry.rejected(body.request_key,0);return;}const headers={'Content-Type':'application/json'};
-   if(c.live_report_details&&Object.hasOwn(detailKeys,service))headers['X-AIV-Report-Details']='compact';
+   const eligible=!importedList(service)||(Array.isArray(data.rows)&&!Object.hasOwn(data,'linking_pages')&&!Object.hasOwn(data,'_groq_import'));
+   if(c.live_report_details&&eligible&&Object.hasOwn(detailKeys,service))headers['X-AIV-Report-Details']='compact';
    dispatched=true;const response=await fetch(api,{method:'POST',credentials:'same-origin',headers,body:JSON.stringify(body)});if(!response.ok){throw Error(await globalThis.AIVPendingRequests.refusal(response,retry,body.request_key,'service-message'));}const saved=await response.json();if(!globalThis.AIVPendingRequests.confirmed(response.status,saved)
     ||!matchesService(saved.saved,service,c.project,selected,pageUrl))throw Error('SERVICE_UNAVAILABLE');
    retry.complete(body.request_key);if(!isCurrent()){backgroundStatus.textContent=backgroundText[0];await history(1,false,true);return;}render(saved.saved);reportNavigation(generation);document.dispatchEvent(new CustomEvent('workbench-saved',{detail:{report_id:saved.report_id,data,lang:c.lang}}));by('service-permalink').hidden=false;by('service-permalink').href=url(saved.report_id);by('service-pdf').hidden=false;by('service-pdf').href=api+'?'+new URLSearchParams({project_id:c.project,report_kind:'service',report_id:saved.report_id,format:'pdf',lang:c.lang});by('service-csv').hidden=false;by('service-csv').href=api+'?'+new URLSearchParams({project_id:c.project,report_kind:'service',report_id:saved.report_id,format:'csv'});window.history.replaceState(null,'',url(saved.report_id));syncServiceLanguages();show(t.saved);

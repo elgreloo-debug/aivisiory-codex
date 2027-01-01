@@ -132,3 +132,78 @@ foreach([1,20,21,100] as $count){
     if(!str_contains($legacy,'/citation-1')||str_contains($legacy,'data-full-report'))throw new RuntimeException('AI preview');
 }
 echo "PASS 9 report tables, opt-in only, empty/1/20/21/365 rows, P01/P02 originals, counts and mismatched evidence\n";
+
+// The input projection, factor checks and cluster membership can contain the same rows.
+// Only the UI copy backed by a SQL table may omit the duplicate projections.
+$terms=$links=[];
+$target='https://website.example/path';
+for($i=0;$i<25;$i++){
+    $terms[]=['keyword'=>"семантика спільна hidden$i",'intent'=>'local','volume'=>$i?:null,
+        'difficulty'=>$i===1?null:0,'target_url'=>"https://website.example/hidden$i"];
+    $links[]=['source_url'=>"https://hidden$i.example/",'target_url'=>$target,
+        'anchor'=>match($i){1=>null,2=>'',3,4=>'Shared label',default=>"Hidden$i"},
+        'nofollow'=>[null,true,false][$i%3]];
+}
+$codes=['keywords'=>['J15'=>'keyword_volumes','J18'=>'keyword_difficulties'],
+    'links'=>['F02'=>'referring_hosts','F05'=>'anchor_counts']];
+foreach(['keyword_research'=>'keywords','keyword_recommendations'=>'keywords','backlinks'=>'links'] as $service=>$key){
+    foreach([1,20,21,25] as $n){
+        $input=$key==='links'?
+            ['observed_at'=>'2025-02-01T00:00:00Z','target_url'=>$target,'rows'=>array_slice($links,0,$n)]:
+            ['start'=>'2025-02-01','end'=>'2025-02-28','rows'=>array_slice($terms,0,$n)];
+        if($n===25)$input['_input_origin']='USER_IMPORTED';
+        $r=Executor::run($service,$input,4,'en');
+        $saved=['id'=>12,'service_id'=>$service,'result'=>$r,'journey'=>ServiceJourney::guide($r,'uk')];
+        $raw=serialize($saved);
+        $small=CompactServiceResponse::prepare($saved,'compact');
+        if(($n<=20)!==($small===$saved)||CompactServiceResponse::prepare($saved,null)!==$saved)
+            throw new RuntimeException($service.' compact threshold');
+        $html=View::render($saved,'uk','<div data-grid-placeholder></div>');
+        if(!str_contains($html,'data-grid-placeholder')||!str_contains($html,'data-full-report')||
+            str_contains(strtolower($html),'hidden0'))throw new RuntimeException($service.' duplicate grid evidence');
+        if(!str_contains(strtolower(View::render($saved,'en')),'hidden0')||
+           !str_contains(strtolower(View::render($saved,'en','')),'hidden0')||serialize($saved)!==$raw)
+            throw new RuntimeException($service.' lost original rows or changed source');
+        if($n<=20)continue;
+        if(($small['detail_grid']??null)!==['key'=>$key,'count'=>$n]||isset($small['result']['detail'][$key])||
+            str_contains(strtolower(json_encode($small,JSON_THROW_ON_ERROR)),'hidden0')||
+            $small['result']['metrics']!==$r['metrics']||$small['journey']!==$saved['journey'])
+            throw new RuntimeException($service.' compact metadata');
+        $expected=$saved;
+        unset($expected['result']['detail'][$key],$expected['result']['detail']['clusters']);
+        $expected['detail_grid']=['key'=>$key,'count'=>$n];
+        foreach($codes[$key] as $code=>$field){
+            $i=array_search($code,array_column($r['checks'],'code'),true);
+            if($i===false)throw new RuntimeException($service.' missing check '.$code);
+            unset($expected['result']['checks'][$i]['evidence'][$field],
+                $expected['result']['detail']['dataset_factor_observations'][$code]['evidence'][$field]);
+        }
+        if($expected!==$small)throw new RuntimeException($service.' missing independent findings');
+    }
+    $custom=$saved;
+    $custom['result']['checks'][$i]['evidence'][$field]=['other snapshot'=>47];
+    $custom['result']['detail']['dataset_factor_observations'][$code]['evidence'][$field]=['original'=>0];
+    if($key==='keywords')$custom['result']['detail']['clusters'][0]['tokens'][]='review annotation';
+    $custom['result']['recommendations'][]=['suggested_code_or_content'=>'retain this note'];
+    $kept=CompactServiceResponse::prepare($custom,'compact')['result'];
+    if($kept['checks'][$i]!==$custom['result']['checks'][$i]||
+        $kept['detail']['dataset_factor_observations'][$code]!==$custom['result']['detail']['dataset_factor_observations'][$code]||
+        ($kept['detail']['clusters']??null)!==($custom['result']['detail']['clusters']??null)||
+        $kept['recommendations']!==$custom['result']['recommendations'])
+        throw new RuntimeException($service.' independent data removed');
+    foreach(['provider_execution','groq_import_receipt'] as $field){
+        $provider=$saved;
+        $provider['result']['detail'][$field]=[];
+        if(CompactServiceResponse::prepare($provider,'compact')!==$provider)throw new RuntimeException('Provider branch');
+    }
+}
+require_once __DIR__.'/../src/Google/LinkSummary.php';
+$summary=AIVisiory\Google\LinkSummary::input(['hosts'=>['sample.example'=>1],
+    'pages'=>['https://sample.example/path'=>null],'overlap'=>0,'dated'=>0,'rows'=>1]);
+foreach(['backlinks'=>$summary,'keyword_recommendations'=>['topic'=>'Original topic','url'=>$target]] as $service=>$data){
+    $saved=['id'=>12,'service_id'=>$service,'result'=>Executor::run($service,$data,4,'en')];
+    if(CompactServiceResponse::prepare($saved,'compact')!==$saved||
+        View::render($saved,'en','<div data-grid-placeholder></div>')!==View::render($saved,'en'))
+        throw new RuntimeException($service.' alternative source must retain the full report');
+}
+echo "PASS 3 additional keyword and backlink tables, exact projections, no-grid fallback, GSC and topic isolation\n";

@@ -69,6 +69,29 @@ final class PageKeywordStore
             });
     }
 
+    public static function panel(\PDO $db,int $tenant,int $user,int $project,int $urlId,
+        string $lang,string $mode,array $params=[],?int $saved=null):array
+    {
+        require_once __DIR__.'/PageKeywordGrid.php';
+        return self::scoped($db,$tenant,$user,$project,$urlId,
+            static function(array $scope,string $url,int $revision,array $keywords) use ($db,$lang,$mode,$params,$saved):array {
+                if ($saved!==null&&$revision!==$saved) throw new \DomainException('KEYWORDS_CONFLICT');
+                if (!in_array($mode,['compact','review','edit'],true)||($mode==='review')!==isset($params['pk_snapshot'])
+                    ||($mode!=='review'&&$params)) throw new \InvalidArgumentException('INVALID_FILTER');
+                $fields=self::fields($db,$scope,$url);
+                $result=$mode==='review'
+                    ?['keywords'=>PageKeywords::coverage($keywords,$fields)]
+                    :PageKeywords::analyze($url,$fields,$keywords,self::queries($db,$scope,$url));
+                $body=['url_id'=>$scope[3],'revision'=>$revision]+PageKeywordGrid::window(
+                    $db,$scope,$revision,$result['keywords'],$lang,$params);
+                if ($mode==='review') return $body;
+                $defer=$mode!=='edit'&&count($keywords)>count($body['keywords']);
+                $body+=['suggestions'=>$result['suggestions'],'groups'=>$defer?[]:$result['groups'],'deferred'=>$defer];
+                if ($mode==='edit') $body['editor']=$keywords;
+                return $body;
+            });
+    }
+
     private static function fields(\PDO $db,array $scope,string $url):array
     {
         // Pick one snapshot. Never borrow a heading from another version of the page.

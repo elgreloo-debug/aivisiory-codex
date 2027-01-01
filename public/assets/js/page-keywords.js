@@ -29,20 +29,141 @@
     parent.append(el);
     return el;
   }
-  function table(rows,groups=[]){
+  // Only the editor can replace a list. Filters update a separate, read-only window.
+  const results=by('pk-results'),search=by('pk-search'),more=by('pk-more'),note=by('pk-review-note');
+  const edit=by('pk-edit'),collapsed=by('pk-collapsed'),matched=by('pk-matched');
+  const columns={term:t('Фраза','Фраза','Phrase'),title:sources.title,h1:'H1',description:t('Описание','Опис','Description')};
+  const labels={...columns,title:t('Заголовок','Заголовок','Title')};
+  const yes=t('Да','Так','Yes'),no=t('Нет','Ні','No');
+  const empty=t('Совпадений нет. Измените запрос.','Збігів немає. Змініть запит.','No matches. Try another search.');
+  const changed=t('Данные изменились. Обновите список.','Дані змінилися. Оновіть список.','The data changed. Reload the list.');
+  let listing=null,delayed,reading;
+  function cancelRead(){
+    clearTimeout(delayed);
+    if(reading)reading.abort();
+    reading=null;
+    results.setAttribute('aria-busy','false');
+    more.disabled=false;
+  }
+  function validRows(rows){
+    return Array.isArray(rows)&&rows.every(row=>typeof row?.term==='string'&&
+      ['title','h1','description'].every(k=>row[k]===null||typeof row[k]==='boolean'));
+  }
+  function validateReview(data,page){
+    const r=data?.review;
+    if(data?.url_id!==Number(page.id)||!Number.isSafeInteger(data.revision)||data.revision<0||
+      !r||!Number.isInteger(r.page)||r.page<1||r.page>3||r.size!==20||
+      !Number.isInteger(r.total)||r.total<0||r.total>50||!Number.isInteger(r.matched)||r.matched<0||r.matched>r.total||
+      !['asc','desc'].includes(r.dir)||!['original',...Object.keys(columns)].includes(r.sort)||
+      typeof r.q!=='string'||!/^[a-f0-9]{64}$/.test(r.snapshot)||!validRows(data.keywords)||
+      data.keywords.length!==Math.min(r.size,r.matched-(r.page-1)*r.size))throw Error();
+  }
+  function drawWindow(rows,state,appendRows){
+    if(!appendRows){
+      review.querySelector('tbody').replaceChildren();
+      review.scrollTop=0;
+    }
+    const body=review.querySelector('tbody');
+    for(const row of rows){
+      const line=body.insertRow();
+      add(line,'th',row.term).scope='row';
+      for(const key of ['title','h1','description']){
+        const value=row[key];
+        const cell=add(line,'td',value===true?yes:value===false?no:'—');
+        cell.dataset.field=labels[key];
+        cell.className=value===true?'pk-yes':value===false?'pk-no':'pk-unknown';
+      }
+    }
+    for(const btn of review.querySelectorAll('[data-pk-sort]')){
+      const selected=btn.dataset.pkSort===state.sort;
+      btn.lastChild.textContent=selected?(state.dir==='desc'?'↓':'↑'):'↕';
+      if(selected)btn.parentElement.setAttribute('aria-sort',state.dir==='asc'?'ascending':'descending');
+      else btn.parentElement.removeAttribute('aria-sort');
+    }
+    matched.textContent=body.rows.length+' / '+state.matched;
+    note.textContent=state.matched?'':empty;
+    more.hidden=body.rows.length>=state.matched;
+    if(appendRows){
+      const next=body.rows[(state.page-1)*state.size];
+      const head=review.querySelector('thead');
+      if(next)review.scrollTop+=next.getBoundingClientRect().top-review.getBoundingClientRect().top-head.offsetHeight-2;
+      if(more.hidden)review.focus({preventScroll:true});
+    }
+    listing=state;
+  }
+  function readWindow(sort,dir,appendRows=false,delay=0){
+    const page=active,state=listing;
+    if(!page?.data||!current(page)||!state)return;
+    cancelRead();
+    const q=search.value.trim();
+    const number=appendRows?state.page+1:1;
+    more.disabled=true;
+    results.setAttribute('aria-busy','true');
+    const controller=reading=new AbortController();
+    delayed=setTimeout(async()=>{
+      const query=new URLSearchParams({project_id:root.dataset.project,url_id:page.id,lang,page_keywords:'1',
+        pk_q:q,pk_sort:sort,pk_dir:dir,pk_page:String(number),pk_snapshot:state.snapshot});
+      const stale=()=>reading!==controller||!current(page)||listing!==state;
+      const timeout=setTimeout(()=>controller.abort(),15000);
+      try{
+        const response=await fetch('/aivisiory/analysis-workspace?'+query,{
+          headers:{'X-AIV-Keyword-View':'review'},cache:'no-store',credentials:'same-origin',redirect:'error',signal:controller.signal});
+        if(stale())return;
+        if(response.status===403||response.status===401){
+          clearDenied(page);
+          controls();
+          message(t('Проверьте доступ к проекту.','Перевірте доступ до проєкту.','Check your project access.'),'error');
+          return;
+        }
+        if(response.status===409){
+          more.hidden=true;
+          note.textContent=changed;
+          return;
+        }
+        if(!response.ok)throw Error();
+        const data=await response.json();
+        if(stale())return;
+        validateReview(data,page);
+        const next=data.review;
+        if(data.revision!==page.data.revision||next.snapshot!==state.snapshot||next.page!==number||
+           next.sort!==sort||next.dir!==dir||next.q!==q||next.total!==state.total||
+           (appendRows&&(next.matched!==state.matched||state.q!==q)))throw Error();
+        drawWindow(data.keywords,next,appendRows);
+      }catch{
+        if(!stale()){
+          note.textContent=failure;
+          more.hidden=state.q!==q||state.page*state.size>=state.matched;
+        }
+      }finally{
+        clearTimeout(timeout);
+        if(reading===controller)cancelRead();
+      }
+    },delay);
+  }
+  search.addEventListener('input',()=>{if(listing)readWindow(listing.sort,listing.dir,false,240);});
+  search.addEventListener('keydown',event=>{
+    if(event.key==='Enter'&&listing){event.preventDefault();readWindow(listing.sort,listing.dir);}
+  });
+  more.addEventListener('click',()=>{
+    if(listing&&!more.disabled&&!more.hidden)readWindow(listing.sort,listing.dir,true);
+  });
+  function table(rows,groups=[],state=null){
+    cancelRead();
+    listing=null;
+    search.value='';
+    results.hidden=!rows.length;
     const insights=by('pk-insights');
     insights.replaceChildren();
     insights.hidden=!rows.length;
     review.replaceChildren();
     review.hidden=!rows.length;
     if(!rows.length)return;
-    const unseen=rows.filter(row=>[row.title,row.h1,row.description].includes(false)&&![row.title,row.h1,row.description].includes(true));
-    if(rows.every(row=>row.title===null&&row.h1===null&&row.description===null)){
+    if(!state.has_fields){
       add(insights,'span',t('Нет заголовков или описания для сравнения. ','Немає заголовків або опису для порівняння. ','No titles, headings or descriptions to compare. '));
       add(insights,'a',t('Проверить страницу','Перевірити сторінку','Check page')+' →').href='#check-page';
-    }else if(unseen.length){
-      add(insights,'strong',t('Без совпадений в доступных полях','Без збігів у доступних полях','No match in available fields')+' · '+unseen.length);
-      add(insights,'div',unseen.slice(0,3).map(r=>r.term).join(' · ')+(unseen.length>3?' …':''));
+    }else if(state.unmatched){
+      add(insights,'strong',t('Без совпадений в доступных полях','Без збігів у доступних полях','No match in available fields')+' · '+state.unmatched);
+      add(insights,'div',state.examples.join(' · ')+(state.unmatched>3?' …':''));
       add(insights,'span',t('Проверьте, соответствует ли страница этим запросам. Если да, уточните заголовок без лишних повторов.',
         'Перевірте, чи відповідає сторінка цим запитам. Якщо так, уточніть заголовок без зайвих повторів.',
         'Check whether this page answers these queries. If it does, clarify the title without repeating keywords.'));
@@ -63,20 +184,19 @@
     table.className='pk-table';
     table.createCaption().textContent=caption;
     const head=table.createTHead().insertRow();
-    for(const label of [t('Фраза','Фраза','Phrase'),sources.title,'H1',t('Описание','Опис','Description')])
-      add(head,'th',label).scope='col';
-    const labels={title:t('Заголовок','Заголовок','Title'),h1:'H1',description:t('Описание','Опис','Description')};
-    const body=table.createTBody();
-    for(const row of rows){
-      const line=body.insertRow();
-      add(line,'th',row.term).scope='row';
-      for(const key of ['title','h1','description']){
-        const value=row[key];
-        const cell=add(line,'td',value===true?t('Да','Так','Yes'):value===false?t('Нет','Ні','No'):'—');
-        cell.dataset.field=labels[key];
-        cell.className=value===true?'pk-yes':value===false?'pk-no':'pk-unknown';
-      }
+    for(const [key,label] of Object.entries(columns)){
+      const th=add(head,'th','');
+      th.scope='col';
+      const btn=add(th,'button',label);
+      btn.type='button';
+      btn.dataset.pkSort=key;
+      add(btn,'span','↕').setAttribute('aria-hidden','true');
+      btn.addEventListener('click',()=>{
+        if(listing)readWindow(key,listing.sort===key&&listing.dir==='asc'?'desc':'asc');
+      });
     }
+    table.createTBody();
+    drawWindow(rows,state,false);
   }
 
   // Hold drafts only in the current tab. Each draft keeps its original revision.
@@ -187,6 +307,10 @@
   async function previewFile(reselect=false){
     const page=active,source=file.files[0];
     if(!source||!page?.data||page.busy||page.conflict||!current(page))return;
+    if(page.data.deferred){
+      await request(page,'edit');
+      if(!current(page)||page.data?.deferred!==false||file.files[0]!==source)return;
+    }
     const body=new FormData();
     body.set('csrf',form.elements.namedItem('csrf').value);
     body.set('preview','1');
@@ -269,23 +393,32 @@
     form.setAttribute('aria-busy',String(busy));
     save.setAttribute('aria-busy',String(active?.busy==='save'));
     // A same-page analysis refresh must not interrupt typing or drop the caret.
-    field.disabled=!active?.data||(busy&&active.busy!=='load');
+    const deferred=!!active?.data?.deferred&&!active.edit;
+    collapsed.hidden=edit.hidden=!deferred;
+    for(const el of [field,save,by('pk-limit'),form.querySelector('label')])el.hidden=deferred;
+    field.disabled=deferred||!active?.data||(busy&&active.busy!=='load');
+    edit.disabled=busy||!deferred;
     save.disabled=busy||field.disabled||active.conflict;
-    file.disabled=save.disabled;
+    file.disabled=busy||!active?.data||active.conflict;
     if(selection)choices();
     reload.disabled=busy||!active;
     const words=new Set(field.value.split('\n').map(canonical).filter(Boolean));
-    by('pk-count').textContent=String(words.size);
+    by('pk-count').textContent=String(deferred?active.data.review.total:words.size);
     for(const button of suggestions.querySelectorAll('.pk-chip')){
       const chosen=words.has(canonical(button.textContent));
-      button.disabled=busy||field.disabled||chosen;
+      button.disabled=busy||!active?.data||active.conflict||chosen;
       button.setAttribute('aria-pressed',String(chosen));
     }
+  }
+  // A partial or sorted review is never used to populate the editor.
+  function originalTerms(data){
+    if(data.deferred)return '';
+    return (data.editor??data.keywords.map(row=>row.term)).join('\n');
   }
   function draw(page){
     if(!current(page))return;
     const data=page.data;
-    const value=page.edit?.value??data.keywords.map(row=>row.term).join('\n');
+    const value=page.edit?.value??originalTerms(data);
     if(field.value!==value){
       field.value=value;
       // Another tab may have changed the saved list while this preview was open.
@@ -299,9 +432,12 @@
       button.dataset.source=item.source;
       button.title=sources[item.source];
       button.setAttribute('aria-label',t('Добавить','Додати','Add')+' '+item.term+' · '+button.title);
-      button.addEventListener('click',()=>{
+      button.addEventListener('click',async()=>{
         if(!current(page)||page.busy||button.disabled)return;
+        if(page.data.deferred)await request(page,'edit');
+        if(!current(page)||field.disabled||page.conflict||!page.data)return;
         const value=field.value.trimEnd();
+        if(value.split('\n').some(term=>canonical(term)===canonical(item.term)))return;
         field.value=(value?value+'\n':'')+item.term;
         field.dispatchEvent(new Event('input',{bubbles:true}));
         field.focus({preventScroll:true});
@@ -309,14 +445,29 @@
       });
     }
     if(!data.suggestions.length)add(suggestions,'p',t('Новых подсказок пока нет. Можно добавить свои фразы.','Нових підказок поки немає. Можна додати власні фрази.','No new suggestions yet. You can add your own phrases.'));
-    table(data.keywords,data.groups);
+    table(data.keywords,data.groups,data.review);
   }
   function validate(data,page){
-    if(data?.url_id!==Number(page.id)||!Number.isSafeInteger(data.revision)||data.revision<0||
+    validateReview(data,page);
+    if(data.review.page!==1||data.review.sort!=='original'||data.review.q!==''||
+        data.review.matched!==data.review.total||!Array.isArray(data.review.examples)||
         !Array.isArray(data.groups)||!data.groups.every(g=>Array.isArray(g)&&g.every(term=>typeof term==='string'))||
-        !Array.isArray(data.keywords)||!Array.isArray(data.suggestions)||
-        !data.keywords.every(row=>typeof row?.term==='string'&&['title','h1','description'].every(k=>row[k]===null||typeof row[k]==='boolean'))||
+        !Array.isArray(data.suggestions)||
         !data.suggestions.every(row=>typeof row?.term==='string'&&Object.hasOwn(sources,row.source)))throw Error();
+    const partial=data.review.total!==data.keywords.length;
+    if(data.editor!==undefined&&(!Array.isArray(data.editor)||data.editor.length!==data.review.total||
+        !data.editor.every(term=>typeof term==='string')))throw Error();
+    if(data.deferred!==(partial&&!data.editor))throw Error();
+  }
+  function clearDenied(page){
+    page.data=null;
+    page.edit=null;
+    if(current(page)){
+      closePreview();
+      field.value='';
+      suggestions.replaceChildren();
+      table([]);
+    }
   }
   async function request(page,action='load'){
     if(!page||!current(page))return;
@@ -326,12 +477,15 @@
     }
     const writing=action==='save';
     if(writing&&(!page.data||page.conflict))return;
-    if(action!=='load')closePreview();
+    if(writing||action==='reload')closePreview();
+    cancelRead();
     page.busy=action;
     controls();
     message(writing?t('Сохраняем…','Зберігаємо…','Saving…'):t('Загружаем…','Завантажуємо…','Loading…'),'busy');
     const params=new URLSearchParams({project_id:root.dataset.project,url_id:page.id,lang,page_keywords:'1'});
-    const config={credentials:'same-origin',cache:'no-store',redirect:'error'};
+    const editing=action==='edit'||(action==='load'&&(page.edit||page.data?.editor));
+    const config={credentials:'same-origin',cache:'no-store',redirect:'error',
+      headers:{'X-AIV-Keyword-View':editing?'edit':'compact'}};
     if(writing){
       config.method='POST';
       config.body=new URLSearchParams({
@@ -345,16 +499,7 @@
       const response=await fetch('/aivisiory/analysis-workspace?'+params,config);
       if(!response.ok){
         const denied=[401,403].includes(response.status);
-        if(denied){
-          page.data=null;
-          page.edit=null;
-          if(current(page)){
-            closePreview();
-            field.value='';
-            suggestions.replaceChildren();
-            table([]);
-          }
-        }
+        if(denied)clearDenied(page);
         if(response.status===409)page.conflict=true;
         if(current(page)){
           const errors={
@@ -405,7 +550,7 @@
   field.addEventListener('input',()=>{
     if(!active?.data||!current(active)||field.disabled)return;
     if(selection)prepareChoices(selection.data);
-    const original=active.data.keywords.map(row=>row.term).join('\n');
+    const original=originalTerms(active.data);
     active.edit=field.value===original?null:{value:field.value,revision:active.edit?.revision??active.data.revision};
     if(!active.edit)active.conflict=false;
     if(active.conflict)message(conflict,'error');
@@ -416,6 +561,12 @@
   form.addEventListener('submit',event=>{
     event.preventDefault();
     if(active&&!save.disabled)request(active,'save');
+  });
+  edit.addEventListener('click',async()=>{
+    const page=active;
+    if(!page||edit.disabled)return;
+    await request(page,'edit');
+    if(current(page)&&!field.disabled)field.focus({preventScroll:true});
   });
   reload.addEventListener('click',()=>{
     if(active?.edit&&!window.confirm(t('Заменить изменения сохранённым списком?','Замінити зміни збереженим списком?','Replace your edits with the saved list?')))return;

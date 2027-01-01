@@ -1,5 +1,7 @@
 """Page-scoped keyword editing in the disposable client_browser.py fixture."""
+import os
 from io import BytesIO
+from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -283,8 +285,149 @@ def page_keywords(tab, ctx, project, page, locale, errors):
         assert switch(first)['keywords'] == []
         expect(field).to_have_value('')
         _keyword_files(check, ctx, root, initial.url, first, other, switch, exchange)
+
+        # Rotate the sequence so the imported, ascending and descending orders are distinct.
+        ordered = [f'{first_term} {i:02d}' for i in range(1, 44)]
+        terms = ordered[6:] + ordered[:6]
+        full = '\n'.join(terms)
+        address = check.locator('#selected-url').inner_text()
+        edit = root.locator('#pk-edit')
+        search = root.locator('#pk-search')
+        more = root.locator('button#pk-more')
+        rows = review.locator('tbody th')
+        field.fill(full)
+        response = exchange('POST', first, save.click)
+        assert response.request.headers['x-aiv-keyword-view'] == 'compact'
+        saved = response.json()
+        meta = saved['review']
+        snapshot = meta['snapshot']
+        assert snapshot and saved['revision'] == 4
+        assert saved['deferred'] is True and not saved['groups'] and 'editor' not in saved
+        assert [r['term'] for r in saved['keywords']] == terms[:20]
+        assert (meta['total'], meta['matched'], meta['page'], meta['sort'], meta['dir']) == (
+            43, 43, 1, 'original', 'asc')
+        expect(rows).to_have_text(terms[:20])
+        expect(field).to_be_hidden()
+        expect(save).to_be_hidden()
+        expect(edit).to_be_visible()
+        expect(more.locator('svg')).to_be_visible()
+        expect(more).to_have_text({'ru': 'Показать ещё', 'uk': 'Показати ще', 'en': 'Show more'}[locale])
+        expect(search).to_be_visible()
+        assert check.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+        folder = os.getenv('AIV_GRID_SCREENSHOTS')
+        if folder and locale in ('ru', 'uk'):
+            target = Path(folder)
+            target.mkdir(parents=True, exist_ok=True, mode=0o700)
+            check.evaluate("""() => {
+                document.activeElement.blur();
+                const top = document.querySelector('#page-keywords').getBoundingClientRect().top;
+                window.scrollTo({top: top + scrollY - (innerWidth < 640 ? 70 : 50), behavior: 'instant'});
+            }""")
+            check.mouse.move(1, 1)
+            check.screenshot(path=str(target / f'{locale}-page-keywords.png'), animations='disabled')
+
+        # Reopening a large list only fetches its first window. Opening an import must
+        # fetch the complete revision before appending to avoid dropping hidden phrases.
+        reopened = exchange('GET', first, reload_list.click).json()
+        assert reopened['deferred'] and len(reopened['keywords']) == 20 and 'editor' not in reopened
+        expect(edit).to_be_visible()
+        if locale == 'ru':
+            upload = root.locator('#pk-file')
+            upload.set_input_files(dict(name='terms.txt', mimeType='text/plain', buffer=b'Additional phrase'))
+            expect(root.locator('#pk-append')).to_be_enabled()
+            root.locator('#pk-append').click()
+            expect(field).to_have_value(full+'\nAdditional phrase')
+            check.once('dialog', lambda dialog: dialog.accept())
+            exchange('GET', first, reload_list.click)
+            expect(edit).to_be_visible()
+
+        # Only an explicit edit request may supply the complete revision for replacement.
+        opened = exchange('GET', first, edit.click)
+        assert opened.request.headers['x-aiv-keyword-view'] == 'edit'
+        editor = opened.json()
+        assert editor['editor'] == terms and editor['revision'] == saved['revision']
+        expect(field).to_have_value(full)
+        expect(save).to_be_enabled()
+        draft = full + '\nTemporary unsaved phrase'
+        field.fill(draft)
+        expect(root.locator('#pk-count')).to_have_text('44')
+
+        def window(action, expected, sort='original', direction='asc', number=1, term=''):
+            response = exchange('GET', first, action)
+            assert response.request.headers['x-aiv-keyword-view'] == 'review'
+            params = parse_qs(urlsplit(response.url).query, keep_blank_values=True)
+            assert params['pk_snapshot'] == [snapshot] and params.get('pk_q', ['']) == [term]
+            assert params.get('pk_sort', ['original']) == [sort] and params.get('pk_dir', ['asc']) == [direction]
+            assert params.get('pk_page', ['1']) == [str(number)] and 'terms' not in params and 'csrf' not in params
+            payload = response.json()
+            assert set(payload) == {'url_id', 'revision', 'review', 'keywords'}
+            assert payload['revision'] == saved['revision']
+            result = payload['review']
+            assert (result['snapshot'], result['total'], result['matched'], result['page']) == (
+                snapshot, 43, len(expected), number)
+            assert (result['sort'], result['dir'], result['q']) == (sort, direction, term)
+            assert [r['term'] for r in payload['keywords']] == expected[(number-1)*20:number*20]
+            expect(root.locator('#pk-results')).to_have_attribute('aria-busy', 'false')
+            expect(root.locator('#pk-matched')).to_have_text(f'{min(number*20, len(expected))} / {len(expected)}')
+            if expected:
+                expect(rows).to_have_text(expected[:number*20])
+            else:
+                expect(rows).to_have_count(0)
+            if sort != 'original':
+                order = 'ascending' if direction == 'asc' else 'descending'
+                expect(review.locator(f'th[aria-sort="{order}"] button[data-pk-sort="{sort}"]')).to_be_visible()
+            if len(expected) > number*20:
+                expect(more).to_be_enabled()
+                expect(more).to_be_visible()
+            else:
+                expect(more).to_be_hidden()
+            expect(field).to_have_value(draft)
+            expect(save).to_be_enabled()
+            expect(picker).to_have_value(first)
+            expect(check.locator('#selected-url-id')).to_have_value(first)
+            expect(check.locator('#selected-url')).to_have_text(address)
+            expect(root.locator('#pk-url')).to_have_text(address)
+            return response.url
+
+        # Several keystrokes in a single tick must not produce a chain of requests.
+        traffic = []
+        def query_sent(req):
+            if 'pk_snapshot=' in req.url:
+                traffic.append(req.url)
+        check.on('request', query_sent)
+        window(lambda: search.evaluate('''(node,query)=>{
+            for(let i=1;i<=query.length;i++){
+                node.value=query.slice(0,i);
+                node.dispatchEvent(new Event('input',{bubbles:true}));
+            }
+        }''',terms[-1]), terms[-1:], term=terms[-1])
+        check.remove_listener('request', query_sent)
+        assert len(traffic)==1, len(traffic)
+        window(lambda: search.fill('Temporary'), [], term='Temporary')
+        window(lambda: search.fill(''), terms)
+        for column in ('title', 'h1', 'description', 'term'):
+            button = review.locator(f'button[data-pk-sort="{column}"]')
+            # No HTML has been measured for this URL. Equal statuses retain the original order.
+            window(button.click, ordered if column == 'term' else terms, column)
+        descending = ordered[::-1]
+        window(review.locator('button[data-pk-sort="term"]').click, descending, 'term', 'desc')
+        previous = window(more.click, descending, 'term', 'desc', 2)
+        window(more.click, descending, 'term', 'desc', 3)
+        expect(review.locator('td.pk-unknown')).to_have_count(43*3)
+        expect(review).not_to_contain_text('Temporary')
+        assert check.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+        assert [r['term'] for r in ctx.request.get(initial.url).json()['keywords']] == terms
+
+        field.fill('')
+        cleared = exchange('POST', first, save.click).json()
+        assert cleared['keywords'] == [] and cleared['revision'] == saved['revision']+1
+        expect(review).to_be_hidden()
+        expect(more).to_be_hidden()
+        # A request from the previous revision cannot be appended to a newer review.
+        stale = ctx.request.get(previous, headers={'X-Aiv-Keyword-View': 'review'})
+        assert stale.status == 409 and 'keywords' not in stale.json()
         assert not errors, errors
     finally:
         check.close()
     assert tab.url == original and tab.input_value('#selected-url-id') == str(page)
-    print('PASS page keywords, drafts, revisions, access, clear and file imports', locale, flush=True)
+    print('PASS page keywords, drafts, revisions, access, clear, file imports and 43 saved phrases with live review', locale, flush=True)

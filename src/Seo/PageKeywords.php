@@ -56,6 +56,12 @@ final class PageKeywords
         return $text===''?null:$text;
     }
 
+    /** Refresh the checks without rebuilding suggestions and lexical clusters on every keystroke. */
+    public static function coverage(array $keywords,array $fields):array
+    {
+        return self::review(self::normalize($keywords),$fields);
+    }
+
     /** Match contiguous phrases at word boundaries, so e.g. "car" does not match "carpet". */
     private static function review(array $terms,array $fields):array
     {

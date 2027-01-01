@@ -25,7 +25,7 @@ use AIVisiory\ServiceWorkbench\ReportDetailGrid;
 Security::headers();header('Content-Type: text/html; charset=UTF-8');header('Cache-Control: no-store');
 $keywordsRequest=isset($_GET['page_keywords']);
 if($keywordsRequest&&($_GET['page_keywords']!=='1'||!isset($_GET['project_id'],$_GET['url_id'])
- ||array_diff(array_keys($_GET),['page_keywords','project_id','lang','url_id'])||isset($_SERVER['HTTP_X_WORKSPACE_RETURN']))){
+ ||array_diff(array_keys($_GET),['page_keywords','project_id','lang','url_id','pk_snapshot','pk_q','pk_sort','pk_dir','pk_page'])||isset($_SERVER['HTTP_X_WORKSPACE_RETURN']))){
  http_response_code(400);exit;
 }
 $psiPost=($_SERVER['REQUEST_METHOD']??'')==='POST'&&($_GET['psi']??null)==='1'
@@ -84,7 +84,7 @@ try {
  }
  if($keywordsRequest){
   require_once __DIR__.'/../src/Seo/PageKeywordPanel.php';
-  \AIVisiory\Seo\PageKeywordPanel::respond($db,$id['tenant_id'],$id['user_id'],$project,$integer('url_id'),$active['hostname']);
+  \AIVisiory\Seo\PageKeywordPanel::respond($db,$id['tenant_id'],$id['user_id'],$project,$integer('url_id'),$active['hostname'],$lang);
  }
  if($exportPost){
   Security::requireCsrf($_POST['csrf']??null);
