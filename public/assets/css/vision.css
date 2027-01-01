@@ -1327,3 +1327,12 @@ body.client-dashboard #dashboard-project-cancel{
  display:inline-flex;align-items:center;min-height:44px;margin-top:.45rem;padding:.5rem .9rem;
  font-weight:600;color:white;background:#5941ce;border:0;border-radius:8px;cursor:pointer
 }
+
+/* Retain the visible state label at narrow widths and in forced colors. */
+#service-content .evidence-item p[data-factor-state]{
+  width:fit-content;max-width:100%;box-sizing:border-box;padding:.25rem .6rem;
+  border-radius:.5rem;font-size:.9rem;font-weight:600;line-height:1.5;
+  overflow-wrap:anywhere;color:#45526c;background:#edf1f7;
+}
+#service-content .evidence-item p[data-factor-state="OBSERVED"]{color:#473695;background:#f0edff}
+#service-content .evidence-item p[data-factor-state="NEEDS_REVIEW"]{color:#873900;background:#fff1de}

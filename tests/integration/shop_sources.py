@@ -102,6 +102,15 @@ def upload(page, files):
         && !document.querySelector('#service-run').disabled""")
 
 
+def check_label(status,expected):
+    assert status.get_attribute('data-factor-state')==expected,status.inner_text()
+    assert (' · ' in status.inner_text())==(expected=='NEEDS_REVIEW')
+    status.evaluate("e=>{for(let p=e;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true}")
+    assert status.evaluate('e=>e.clientWidth>0 && e.scrollWidth<=e.clientWidth+1')
+    problems=status.evaluate("async e=>(await axe.run(e,{runOnly:['color-contrast']})).violations.map(v=>v.id)")
+    assert not problems,problems
+
+
 def check_report(page, controls, fixed, pdf):
     result = {}
     for code, count in [('M11',2),('M18',3),('M22',sum(controls['counts']))]:
@@ -109,6 +118,9 @@ def check_report(page, controls, fixed, pdf):
         evidence = json.loads(block.locator('pre').text_content())
         assert evidence['reference_rows']==count and evidence['page_bound']==1 and evidence['provider_verified'] is False
         assert evidence['review_errors']==(0 if fixed or code=='M22' else 1)
+        status=block.locator('h5 + p')
+        expected='NEEDS_REVIEW' if not fixed and code!='M22' else 'OBSERVED'
+        check_label(status,expected)
         assert code in pdf
         if code=='M22':
             assert [evidence['funnel_'+k] for k in ['views','carts','checkouts','purchases']]==controls['counts']
@@ -139,6 +151,9 @@ def check_public(page,missing,pdf):
         evidence=json.loads(item.locator('pre').text_content())
         assert evidence['review_errors'] is None and 'reference_rows' not in evidence
         assert missing in item.inner_text()
+        status=item.locator('h5 + p')
+        check_label(status,'NOT_MEASURED')
+        assert status.inner_text().endswith(missing)
         assert re.search(r'\b'+code+r'\s+—\s+[^:]{1,40}:\s*'+re.escape(missing),' '.join(pdf.split())),code
 
 

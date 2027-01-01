@@ -1213,8 +1213,34 @@ function reviewServiceReport(root){
 // Let keyboard users scroll expanded evidence without adding stops to short snippets.
 const serviceContent=q('#service-content');
 if(serviceContent){
-  reviewServiceReport(serviceContent);
-  new MutationObserver(()=>reviewServiceReport(serviceContent)).observe(serviceContent,{childList:true});
+  // Both saved and newly rendered checks use the workspace's translated
+  // status line. Only decorate exact known labels, leaving other rows intact.
+  const config=q('#workspace-config');
+  const prefixes=new Map();
+  if(config){
+    const {factor_presentation:fp,service_text:labels}=JSON.parse(config.textContent);
+    for(const state of ['NOT_MEASURED','OBSERVED','NEEDS_REVIEW']){
+      if(fp?.states?.[state]&&labels?.status_label&&labels?.severity){
+        const label=labels.status_label+': '+fp.states[state];
+        prefixes.set(label+' · '+labels.severity+': ',{state,label});
+      }
+    }
+  }
+  const renderReview=()=>{
+    reviewServiceReport(serviceContent);
+    if(!prefixes.size)return;
+    for(const line of all('.service-evidence .evidence-item > h5 + p:not([data-factor-state])',serviceContent)){
+      const text=line.textContent;
+      for(const [prefix,{state,label}] of prefixes){
+        if(!text.startsWith(prefix))continue;
+        line.dataset.factorState=state;
+        if(state!=='NEEDS_REVIEW')line.textContent=label;
+        break;
+      }
+    }
+  };
+  renderReview();
+  new MutationObserver(renderReview).observe(serviceContent,{childList:true});
   let pending=0;
   const refreshEvidence=()=>{
     if(pending)return;
