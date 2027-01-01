@@ -31,6 +31,35 @@
     retire(event.detail);
   });
 
+  // The directory is already rendered. Check only the project grant, without
+  // refreshing the session lifetime or downloading a second copy of the links.
+  const token=form.dataset.resume;
+  if(/^[a-f0-9]{32}$/.test(token||'')){
+    let pending=false;
+    async function checkGrant(){
+      if(pending||retired)return;
+      pending=true;
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),8000);
+      try{
+        const result=await fetch('/aivisiory/analysis-workspace',{
+          headers:{'X-Workspace-Return':token},cache:'no-store',redirect:'error',
+          credentials:'same-origin',signal:controller.signal
+        });
+        if(result.status===401||result.status===403)retire(result.status);
+      }catch{
+        // Offline is not a denial. Every destination checks access again.
+      }finally{
+        clearTimeout(timer);
+        pending=false;
+      }
+    }
+    document.addEventListener('toggle',event=>{
+      if(event.target.id==='client-services'&&event.target.open)checkGrant();
+    },true);
+    window.addEventListener('pageshow',event=>{if(event.persisted)checkGrant();});
+  }
+
   function cancel(){
     clearTimeout(timer);
     active?.abort();
