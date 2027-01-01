@@ -86,6 +86,8 @@ final class ProjectOverview
         $q=$db->prepare("SELECT r.id,r.import_period_end AS end_day,
             r.report_json->>'$.detail.period.start' AS start_day,
             r.report_json->>'$.metrics.sessions' AS sessions,
+            r.report_json->>'$.metrics.views' AS views,
+            r.report_json->>'$.detail.method' AS method,
             r.report_json->>'$.metrics.clicks' AS clicks,
             r.report_json->>'$.metrics.impressions' AS impressions
             FROM service_runs r
@@ -106,6 +108,7 @@ final class ProjectOverview
                     ||!checkdate((int)$parts[2],(int)$parts[3],(int)$parts[1]))continue 2;
             }
             if($row['start_day']>$row['end_day'])continue;
+            if($key==='ga4' && $row['method']==='PROJECT_TITLE_TOTALS')$fields=['views'];
             foreach($fields as $field)if(!ctype_digit((string)$row[$field]))continue 2;
             $imports[$key]=$row;
         }
@@ -234,7 +237,9 @@ final class ProjectOverview
             if($import){
                 $format=static fn($n)=>number_format((int)$n,0,'.',$lang==='en'?',':"\u{00A0}");
                 $values=$key==='ga4'
-                    ?$t('Сеансы','Сеанси','Sessions').' · '.$format($import['sessions'])
+                    ?(($import['method']??null)==='PROJECT_TITLE_TOTALS'
+                        ?$t('Просмотры','Перегляди','Views').' · '.$format($import['views'])
+                        :$t('Сеансы','Сеанси','Sessions').' · '.$format($import['sessions']))
                     :$t('Клики','Кліки','Clicks').' · '.$format($import['clicks']).' / '.
                         $t('Показы','Покази','Impressions').' · '.$format($import['impressions']);
                 $period=$import['start_day']===$import['end_day']?$import['end_day']:$import['start_day'].' – '.$import['end_day'];

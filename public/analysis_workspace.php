@@ -288,13 +288,12 @@ $destinations['google-sources']='GSC · GA4';
 <label>Search Console · <?=$jump('Результаты поиска','Результати пошуку','Search results')?> (ZIP)<input type="file" name="gsc" accept=".zip"></label>
 <?php endif ?>
 <label>GA4 · <?=$jump('Заголовок страницы и класс экрана','Назва сторінки й клас екрана','Page title and screen class')?> (CSV)<input type="file" name="ga4" accept=".csv"></label>
-<?php if(class_exists(ZipArchive::class)): ?>
 <input type="hidden" name="export_key" value="<?=bin2hex(random_bytes(16))?>">
-<label><input type="checkbox" name="save_search" value="1"> <?=$jump('Сохранить проверки Search Console в истории проекта','Зберегти перевірки Search Console в історії проєкту','Save Search Console checks to project history')?></label>
-<p class="muted"><?=$jump('Сохранятся результаты по запросам и динамике кликов. Исходные файлы и данные GA4 останутся только в просмотре.',
-'Збережуться результати за запитами й динамікою кліків. Вихідні файли й дані GA4 залишаться лише в перегляді.',
-'Only search query and click trend results are saved. Source files and GA4 data are for preview only.')?></p>
+<?php if(class_exists(ZipArchive::class)): ?>
+<label><input type="checkbox" name="save_search" value="1"> <?=$jump('Сохранить итоги по дням, запросы и проверки Search Console','Зберегти підсумки за днями, запити й перевірки Search Console','Save Search Console daily totals, queries and checks')?></label>
 <?php endif ?>
+<label><input type="checkbox" name="save_ga4" value="1"> <?=$jump('Сохранить сводку GA4 без названий страниц','Зберегти підсумки GA4 без назв сторінок','Save GA4 totals without page titles')?></label>
+<p class="muted"><?=$jump('Исходные файлы не сохраняются.','Вихідні файли не зберігаються.','Source files are not saved.')?></p>
 <button type="submit"><?=$jump('Посмотреть статистику','Переглянути статистику','View statistics')?></button>
 </form></details></section>
 

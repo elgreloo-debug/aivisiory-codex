@@ -77,3 +77,17 @@ foreach (['ctr_opportunities','ranking_opportunities'] as $service) {
     verifyExport(str_starts_with($pdf,'%PDF-') && str_ends_with(trim($pdf),'%%EOF'));
 }
 echo "PASS bounded storage and exports for 250 matching queries out of 1000\n";
+
+$base=['_input_origin'=>'USER_IMPORTED','start'=>'2026-12-01','end'=>'2026-12-14'];
+$daily=$base+['gsc_export'=>'project_date','rows'=>[['date'=>'2026-12-01','clicks'=>1,'impressions'=>10,'position'=>4]]];
+$totals=$base+['ga4_export'=>'title_totals','views'=>12,'event_count'=>8,'key_events'=>1.25,'title_count'=>3];
+foreach (['gsc'=>$daily,'ga4'=>$totals] as $service=>$payload) {
+    rejectedExport(fn()=>Executor::run($service,$payload,1,'en',['url'=>'https://large.example/']));
+    rejectedExport(fn()=>Executor::run($service,$payload+['factor_context'=>[]],1));
+    rejectedExport(fn()=>Executor::run($service,array_diff_key($payload,['_input_origin'=>true]),1));
+    rejectedExport(fn()=>Executor::run('gsc_queries',$payload,1));
+}
+rejectedExport(fn()=>Executor::run('ga4',$totals+['sessions'=>8],1));
+rejectedExport(fn()=>Executor::run('gsc',['rows'=>[['url'=>'https://large.example/']+$daily['rows'][0]]]+$daily,1));
+rejectedExport(fn()=>Executor::run('gsc',['rows'=>[['query'=>'tea']+$daily['rows'][0]]]+$daily,1));
+echo "PASS project totals reject page association, mixed dimensions and missing import origin\n";

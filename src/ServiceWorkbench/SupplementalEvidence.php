@@ -11,6 +11,34 @@ final class SupplementalEvidence {
  public const MAX_CITATIONS=10;
  public static function sections(string $service,array $detail,string $lang):array {
   $t=MetricText::labels($lang);$sections=ImportedNextChecks::sections($service,$detail['dataset_factor_observations']??[],$lang);$execution=GroqExecutionPresentation::section($detail,$lang);if($execution!==null)$sections[]=$execution;
+  if($service==='ga4'&&($detail['method']??null)==='PROJECT_TITLE_TOTALS'){
+   $note=match($lang){
+    'ru'=>'Итоги по заголовкам страниц. Один заголовок может объединять несколько URL. Число сеансов неизвестно.',
+    'uk','ua'=>'Підсумки за заголовками сторінок. Один заголовок може об’єднувати кілька URL. Кількість сеансів невідома.',
+    default=>'Totals by page title. One title can cover multiple URLs. Session counts are unavailable.'
+   };
+   $sections[]=['title'=>'Google Analytics 4','lines'=>[$note]];
+  }
+  $daily=$service==='gsc'&&($detail['method']??null)==='PROJECT_DAILY_TOTALS';
+  $queries=$service==='gsc_queries'&&($detail['method']??null)==='PROJECT_DISCLOSED_QUERIES';
+  if($daily||$queries){
+   [$title,$note]=match($lang){
+    'ru'=>$daily?['Итоги проекта по датам','Показаны последние дни. Средняя позиция за период взвешена по числу показов.']:
+     ['Запросы с наибольшим числом показов','Итоги относятся только к раскрытым запросам. Связь с отдельными URL неизвестна.'],
+    'uk','ua'=>$daily?['Підсумки проєкту за датами','Показано останні дні. Середня позиція за період зважена за кількістю показів.']:
+     ['Запити з найбільшою кількістю показів','Підсумки стосуються лише розкритих запитів. Зв’язок з окремими URL невідомий.'],
+    default=>$daily?['Daily project totals','Latest days shown. Average position for the period is weighted by impressions.']:
+     ['Queries with the most impressions','Totals cover only disclosed queries. There is no mapping to individual URLs.']
+   };
+   $rows=$detail['rows'];
+   usort($rows,static fn($a,$b)=>$daily?strcmp($b['date'],$a['date']):$b['impressions']<=>$a['impressions']);
+   $lines=[$note];
+   foreach(array_slice($rows,0,10) as $row){
+    $ctr=$row['impressions']?number_format(100*$row['clicks']/$row['impressions'],2,$lang==='en'?'.':',','').'%':'—';
+    $lines[]=($daily?$row['date']:$row['query']).' · '.$t['impressions'].' '.$row['impressions'].' · '.$t['clicks'].' '.$row['clicks'].' · CTR '.$ctr;
+   }
+   $sections[]=['title'=>$title.' · '.min(10,count($rows)).' / '.count($rows),'lines'=>$lines];
+  }
   if($service==='keyword_recommendations'){
    require_once __DIR__.'/HeadingPhrases.php';
    if(($detail['method']??null)===HeadingPhrases::VERSION)$sections[]=HeadingPhrases::section($detail,$lang);

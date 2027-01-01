@@ -18,7 +18,7 @@ try {
         'queries'=>['tea'=>['clicks'=>1,'impressions'=>120,'position'=>5]],
         'windows'=>[['end'=>'2026-12-07','clicks'=>70],['end'=>'2026-12-14','clicks'=>35]]
     ];
-    for ($day=1;$day<=14;$day++) $input['days'][sprintf('2026-12-%02d',$day)]=['clicks'=>$day<=7?10:5];
+    for ($day=1;$day<=14;$day++) $input['days'][sprintf('2026-12-%02d',$day)]=['clicks'=>$day<=7?10:5,'impressions'=>100,'position'=>$day<=7?4:6];
     $count=static function() use ($db,$project):int {
         $q=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE project_id=?');
         $q->execute([$project]);
@@ -37,15 +37,43 @@ try {
     assertSearchHistory(!$db->inTransaction() && $count()===0);
     $first=$save($input,$key);
     $again=$save($input,$key);
-    assertSearchHistory($count()===4 && count(array_filter(array_column($again,'replayed')))===4);
+    assertSearchHistory($count()===6 && count(array_filter(array_column($again,'replayed')))===6);
     assertSearchHistory(array_column($first,'id')===array_column($again,'id'));
     foreach ($first as $row) {
         $record=Store::get($db,$f->tenant,$f->user,$project,$row['id']);
+        if (in_array($row['service'],['gsc','gsc_queries'],true)) {
+            $result=$record['result'];
+            $daily=$row['service']==='gsc';
+            assertSearchHistory($result['metrics']['clicks']===($daily?105:1)
+                && $result['metrics']['impressions']===($daily?1400:120)
+                && $result['metrics']['position']==5
+                && !array_key_exists('url',$result['detail']['rows'][0])
+                && !array_key_exists($daily?'query':'date',$result['detail']['rows'][0]));
+        }
         assertSearchHistory($record['source']==='USER_IMPORTED' && $record['url_id']===null
             && $record['result']['billing_status']==='NOT_BILLABLE');
     }
     $save($input,bin2hex(random_bytes(16)));
-    assertSearchHistory($count()===8);
+    assertSearchHistory($count()===12);
+    $ga=['start'=>'2026-12-01','end'=>'2026-12-14','views'=>81,'events'=>104,'keys'=>2.5,
+        'titles'=>['Private title'=>81]];
+    $saveGa=static fn($search,$ga,$nonce)=>SearchExportHistory::save(
+        $db,$f->tenant,$f->user,$project,'large.example','ru',$search,$nonce,$ga
+    );
+    try {
+        $saveGa($input,['views'=>-1]+$ga,bin2hex(random_bytes(16)));
+        throw new LogicException('Accepted invalid GA4 totals');
+    } catch (InvalidArgumentException) {}
+    assertSearchHistory(!$db->inTransaction() && $count()===12);
+    $gaReport=$saveGa(null,$ga,$key);
+    assertSearchHistory(count($gaReport)===1 && $gaReport[0]['service']==='ga4');
+    $row=Store::get($db,$f->tenant,$f->user,$project,$gaReport[0]['id']);
+    assertSearchHistory($row['source']==='USER_IMPORTED' && $row['url_id']===null &&
+        $row['result']['billing_status']==='NOT_BILLABLE' && !str_contains(json_encode($row),'Private title')
+        && $row['result']['metrics']['views']===81 && $row['result']['metrics']['key_events']===2.5
+        && !isset($row['result']['metrics']['sessions']));
+    $both=$saveGa($input,$ga,$key);
+    assertSearchHistory($count()===13 && count(array_filter(array_column($both,'replayed')))===7);
     foreach (['second.example','large.example'] as $host) {
         if ($host==='large.example') {
             $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE project_id=? AND user_id=?')
@@ -57,7 +85,7 @@ try {
         } catch (RuntimeException $error) {
             assertSearchHistory($error->getMessage()==='FORBIDDEN');
         }
-        assertSearchHistory(!$db->inTransaction() && $count()===8);
+        assertSearchHistory(!$db->inTransaction() && $count()===13);
     }
     echo "PASS Search Console transaction, rollback, duplicate, new run, origin, access and billing\n";
 } finally {

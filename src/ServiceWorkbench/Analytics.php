@@ -8,20 +8,39 @@ require_once __DIR__.'/SearchScope.php';
 final class Analytics {
  public const ATTRIBUTION_VERSION='revenue-attribution-20261109-signed';
  private static function sum(int $a,int $b):int {if($a<0||$b<0||$a>9007199254740991-$b)throw new \InvalidArgumentException('METRIC_TOTAL_TOO_LARGE');return $a+$b;}
+ /** GA4 Pages and screens totals are not session or URL measurements. */
+ public static function titleTotals(string $service,array $data,?string $selected):array {
+  if($service!=='ga4'||$selected!==null||($data['ga4_export']??null)!=='title_totals'
+    ||array_diff(array_keys($data),['ga4_export','start','end','views','event_count','key_events','title_count']))
+   throw new \InvalidArgumentException('INVALID_EXPORT_SCOPE');
+  $metrics=[
+   'views'=>Input::integer($data['views']??null,0,1000000000000000),
+   'event_count'=>Input::integer($data['event_count']??null,0,1000000000000000),
+   'key_events'=>Input::number($data['key_events']??null,1000000000000000),
+   'title_count'=>Input::integer($data['title_count']??null,1,10000)
+  ];
+  return ['period'=>Input::period($data),'metrics'=>$metrics,'method'=>'PROJECT_TITLE_TOTALS'];
+ }
  /** Search Console spreadsheet tabs are independent projections. Never join queries to dates. */
  public static function searchExport(string $service,array $data,?string $selected):array {
   $dimension=match($service){
    'gsc'=>'date','gsc_queries'=>'query',default=>throw new \InvalidArgumentException('INVALID_EXPORT_SERVICE')
   };
-  if(!$selected||($data['gsc_export']??null)!==$dimension||($data['factor_context']??null)!==[]||
+  $project=($data['gsc_export']??null)==='project_'.$dimension;
+  if($project){
+   if($selected!==null||array_diff(array_keys($data),['start','end','rows','gsc_export']))
+    throw new \InvalidArgumentException('INVALID_EXPORT_SCOPE');
+  }elseif(!$selected||($data['gsc_export']??null)!==$dimension||($data['factor_context']??null)!==[]||
     array_diff(array_keys($data),['start','end','rows','gsc_export','factor_context']))
    throw new \InvalidArgumentException('INVALID_EXPORT_SCOPE');
   $period=Input::period($data);
-  $url=Input::url($selected);
+  $url=$project?null:Input::url($selected);
+  $columns=[$dimension,'clicks','impressions','position'];
+  if(!$project)$columns[]='url';
   $rows=[];$keys=[];$clicks=$impressions=0;$weighted=0.0;
   foreach(Input::rows($data['rows']??null,1000) as $row){
-   if(!is_array($row)||array_diff(array_keys($row),[$dimension,'url','clicks','impressions','position'])||
-      Input::url($row['url']??null)!==$url)throw new \InvalidArgumentException('INVALID_EXPORT_ROW');
+   if(!is_array($row)||array_diff(array_keys($row),$columns)||
+      (!$project&&Input::url($row['url']??null)!==$url))throw new \InvalidArgumentException('INVALID_EXPORT_ROW');
    if($dimension==='date'){
     $value=Input::date($row['date']??null);
     if($value<$period['start']||$value>$period['end'])throw new \InvalidArgumentException('ROW_OUTSIDE_PERIOD');
@@ -37,12 +56,13 @@ final class Analytics {
    $clicks=self::sum($clicks,$c);$impressions=self::sum($impressions,$i);
    $weighted+=($position??0)*$i;
    if(!is_finite($weighted)||$weighted>9007199254740991)throw new \InvalidArgumentException('METRIC_TOTAL_TOO_LARGE');
-   $rows[]=['url'=>$url,$dimension=>$value,'clicks'=>$c,'impressions'=>$i,'position'=>$position];
+   $rows[]=($project?[]:['url'=>$url])+[$dimension=>$value,'clicks'=>$c,'impressions'=>$i,'position'=>$position];
   }
   $metrics=['clicks'=>$clicks,'impressions'=>$impressions,'ctr'=>$impressions?$clicks/$impressions:null,
     'position'=>$impressions?$weighted/$impressions:null];
   return ['period'=>$period,'rows'=>$rows,'metrics'=>$metrics,'dimension'=>$dimension,
-   'method'=>$dimension==='date'?'DAILY_PAGE_TOTALS_WEIGHTED_ROUNDED_POSITIONS':'DISCLOSED_QUERY_TOTALS_ONLY'];
+   'method'=>$project?($dimension==='date'?'PROJECT_DAILY_TOTALS':'PROJECT_DISCLOSED_QUERIES'):
+      ($dimension==='date'?'DAILY_PAGE_TOTALS_WEIGHTED_ROUNDED_POSITIONS':'DISCLOSED_QUERY_TOTALS_ONLY')];
  }
  /** GSC country and device labels are case-insensitive. URLs remain case-sensitive. */
  public static function searchDimension(mixed $value):string {

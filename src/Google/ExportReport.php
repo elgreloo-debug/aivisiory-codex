@@ -22,13 +22,18 @@ final class ExportReport
         }
         $saved=[];
         $status=null;
-        if (isset($_POST['save_search'])) {
-            if ($_POST['save_search']!=='1' || empty($reports['gsc']) || !is_string($_POST['export_key']??null)) {
+        $saveSearch=isset($_POST['save_search']);
+        $saveGa=isset($_POST['save_ga4']);
+        if ($saveSearch || $saveGa) {
+            if (($saveSearch && ($_POST['save_search']!=='1' || empty($reports['gsc']))) ||
+                ($saveGa && ($_POST['save_ga4']!=='1' || empty($reports['ga4']))) ||
+                !is_string($_POST['export_key']??null)) {
                 $status='invalid';
             } else {
                 require_once __DIR__.'/SearchExportHistory.php';
                 try {
-                    $saved=SearchExportHistory::save($db,$tenant,$user,$project,$host,$lang,$reports['gsc'],$_POST['export_key']);
+                    $saved=SearchExportHistory::save($db,$tenant,$user,$project,$host,$lang,
+                        $saveSearch?$reports['gsc']:null,$_POST['export_key'],$saveGa?$reports['ga4']:null);
                 } catch (\InvalidArgumentException|\DomainException $e) {
                     $status='failed';
                 } catch (\RuntimeException $e) {
@@ -78,7 +83,7 @@ final class ExportReport
 <?php if ($saved): ?>
 <section id="search-history">
 <h2><?=$t('Проверки в истории проекта','Перевірки в історії проєкту','Checks in project history')?></h2>
-<p><?=$t('Откройте результат для просмотра, PDF или CSV. Данные GA4 не сохранены.','Відкрийте результат для перегляду, PDF або CSV. Дані GA4 не збережено.','Open a result to view it or export PDF or CSV. GA4 data was not saved.')?></p>
+<p><?=$t('Откройте результат для просмотра, PDF или CSV. Исходные файлы не сохранены.','Відкрийте результат для перегляду, PDF або CSV. Вихідні файли не збережено.','Open a result to view it or export PDF or CSV. Source files were not saved.')?></p>
 <?php foreach ($saved as $item):
 $name=\AIVisiory\ServiceWorkbench\Catalog::title($item['service'],$lang);
 $href=\AIVisiory\ServiceWorkbench\Text::link($project,$lang,$item['id']).'#service-content'; ?>
@@ -90,7 +95,7 @@ $href=\AIVisiory\ServiceWorkbench\Text::link($project,$lang,$item['id']).'#servi
 <p><?=$t('Данные из файлов. Отчёт не сохраняется в истории.','Дані з файлів. Звіт не зберігається в історії.','File data. This report is not saved in history.')?></p>
 <?php if ($status): ?>
 <p role="alert"><?=match($status){
-    'invalid'=>$t('Для сохранения выберите ZIP Search Console.','Для збереження виберіть ZIP Search Console.','Choose a Search Console ZIP to save checks.'),
+    'invalid'=>$t('Проверьте файлы для выбранных источников.','Перевірте файли для вибраних джерел.','Check the files for the selected sources.'),
     'limited'=>$t('Достигнут лимит запусков. Повторите через 10 минут.','Досягнуто ліміту запусків. Повторіть через 10 хвилин.','Run limit reached. Retry in 10 minutes.'),
     default=>$t('Проверки не сохранены. Проверьте файл и повторите.','Перевірки не збережено. Перевірте файл і повторіть.','Checks were not saved. Check the file and retry.')
 }?></p>

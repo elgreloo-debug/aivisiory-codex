@@ -24,7 +24,9 @@ final class Executor {
    if($service!=='pagespeed')throw new \InvalidArgumentException('INVALID_LAB_RECORD');
    return LighthouseImport::VERSION;
   }
-  if($data!==null&&array_key_exists('gsc_export',$data))return 'gsc-separate-export-20261231';
+  if($data!==null&&array_key_exists('ga4_export',$data))return 'ga4-title-totals-v1';
+  if($data!==null&&array_key_exists('gsc_export',$data))
+   return in_array($data['gsc_export'],['project_date','project_query'],true)?'gsc-project-export-v1':'gsc-separate-export-20261231';
   if($data!==null&&array_key_exists('factor_context',$data)){
    if(!in_array($service,['ga4','gsc','gsc_queries','backlinks'],true)||array_key_exists('_groq_import',$data))
     throw new \InvalidArgumentException('INVALID_SOURCE_CONTEXT');
@@ -39,12 +41,17 @@ final class Executor {
   if($service==='decline_detection'&&array_key_exists('_input_origin',$data)&&$data['_input_origin']!=='USER_IMPORTED')throw new \InvalidArgumentException('INVALID_INPUT_ORIGIN');
   $inputOrigin=$data['_input_origin']??null;if($inputOrigin!==null&&!in_array($inputOrigin,['USER_IMPORTED'],true))throw new \InvalidArgumentException('INVALID_INPUT_ORIGIN');unset($data['_input_origin']);$analyzedAt=gmdate('Y-m-d\TH:i:s\Z');$now=$analyzedAt;$source=$inputOrigin==='USER_IMPORTED'?'USER_IMPORTED':'USER_SUPPLIED_DATA';$metrics=[];$recommendations=[];$checks=[];$status='PARTIAL';$detail=[];
   $importedLab=$version===LighthouseImport::VERSION?LighthouseImport::read($data,$context['url']??null,$lang):null;
-  $tab=array_key_exists('gsc_export',$data);
+  $tab=array_key_exists('gsc_export',$data)||array_key_exists('ga4_export',$data);
   if($version===HeadingPhrases::VERSION){
    $url=Input::url($context['url']??$data['url']??null);
    $detail=HeadingPhrases::analyze($data,$url);
    $metrics=$detail['metrics'];$source='USER_SUPPLIED_HTML';
+  }elseif($version==='ga4-title-totals-v1'){
+   if($inputOrigin!=='USER_IMPORTED')throw new \InvalidArgumentException('INVALID_INPUT_ORIGIN');
+   $detail=Analytics::titleTotals($service,$data,$context['url']??null);
+   $metrics=$detail['metrics'];
   }elseif($tab){
+   if($version==='gsc-project-export-v1'&&$inputOrigin!=='USER_IMPORTED')throw new \InvalidArgumentException('INVALID_INPUT_ORIGIN');
    $detail=Analytics::searchExport($service,$data,$context['url']??null);
    $metrics=$detail['metrics'];
   }elseif($data===[]&&$service!=='history'){$status=in_array($service,['gsc','gsc_queries','ga4','rank_tracking','pagespeed','backlinks','ai_mentions','ai_page_analysis','search_intent'],true)?'NEEDS_CONNECTION':'NEEDS_DATA';$detail=['reason'=>'Supply the documented evidence or configure the required source. No analysis was performed.'];}

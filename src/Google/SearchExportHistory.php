@@ -34,25 +34,39 @@ final class SearchExportHistory
             }
             yield ['growth_opportunities',['history'=>$series,'keywords'=>[]]];
         }
+        // Append both projections after the existing checks to keep prior replay keys stable.
+        $period=['start'=>$search['start'],'end'=>$search['end']];
+        $daily=[];
+        foreach ($search['days'] as $date=>$row) $daily[]=['date'=>$date]+$row;
+        yield ['gsc',$period+['gsc_export'=>'project_date','rows'=>$daily]];
+        yield ['gsc_queries',$period+['gsc_export'=>'project_query','rows'=>$metrics]];
     }
 
     public static function save(\PDO $db,int $tenant,int $user,int $project,string $host,
-        string $lang,array $search,string $nonce): array
+        string $lang,?array $search,string $nonce,?array $ga=null): array
     {
-        if (!preg_match('/^[a-f0-9]{32}$/D',$nonce)) throw new \InvalidArgumentException('INVALID_EXPORT_KEY');
+        if (($search===null && $ga===null) || !preg_match('/^[a-f0-9]{32}$/D',$nonce)) throw new \InvalidArgumentException('INVALID_EXPORT_KEY');
         $saved=[];
-        $identity=hash('sha256',json_encode([$nonce,$search['days'],$search['queries']],JSON_THROW_ON_ERROR));
+        $identity=$search===null?'':hash('sha256',json_encode([$nonce,$search['days'],$search['queries']],JSON_THROW_ON_ERROR));
         $db->beginTransaction();
         try {
             Security::lockProjectAccess($db,$tenant,$user,$project,activeOnly:true);
             $query=$db->prepare('SELECT hostname FROM projects WHERE tenant_id=? AND id=? FOR UPDATE');
             $query->execute([$tenant,$project]);
             if ($query->fetchColumn()!==$host) throw new \RuntimeException('FORBIDDEN');
-            foreach (self::inputs($search) as $index=>[$service,$data]) {
+            foreach (($search===null?[]:self::inputs($search)) as $index=>[$service,$data]) {
                 $key=substr(hash('sha256',"gsc-export/$identity/$index/$service"),0,32);
                 $data['_input_origin']='USER_IMPORTED';
                 $result=Store::saveWithinTransaction($db,$tenant,$user,$project,$service,$data,$key,$lang);
                 $saved[]=['service'=>$service,'id'=>$result['report_id'],'replayed'=>$result['replayed']];
+            }
+            if ($ga!==null) {
+                $data=['ga4_export'=>'title_totals','start'=>$ga['start'],'end'=>$ga['end'],
+                    'views'=>$ga['views'],'event_count'=>$ga['events'],'key_events'=>$ga['keys'],
+                    'title_count'=>count($ga['titles']),'_input_origin'=>'USER_IMPORTED'];
+                $key=substr(hash('sha256','ga4-export/'.$nonce.'/'.json_encode($data,JSON_THROW_ON_ERROR)),0,32);
+                $result=Store::saveWithinTransaction($db,$tenant,$user,$project,'ga4',$data,$key,$lang);
+                $saved[]=['service'=>'ga4','id'=>$result['report_id'],'replayed'=>$result['replayed']];
             }
             $db->commit();
             return $saved;

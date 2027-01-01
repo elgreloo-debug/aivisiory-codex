@@ -5,12 +5,12 @@ import re
 
 def standard_export(tab,ctx):
     import io,zipfile
-    csv=('# Ресурс: large.example – GA4\n# Дата начала: 20261201\n# Дата окончания: 20261202\n'
+    csv=('# Ресурс: large.example – GA4\n# Дата начала: 20241201\n# Дата окончания: 20241202\n'
          'Заголовок страницы и класс экрана,Просмотры,Количество событий,Ключевые события\n'
          '"<img src=x>, test",233,700,14\n').encode('utf-8-sig')
     archive=io.BytesIO()
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as files:
-        for column,rows in [('Дата','2026-12-01,40,100,40%,2\n2026-12-02,20,100,20%,4'),
+        for column,rows in [('Дата','2024-12-01,40,100,40%,2\n2024-12-02,20,100,20%,4'),
                             ('Популярные запросы','tea,2,200,1%,5'),
                             ('Популярные страницы','https://large.example/page,60,200,30%,3')]:
             files.writestr(column+'.csv',column+',Kлики,Показы,CTR,Позиция\n'+rows+'\n')
@@ -32,7 +32,9 @@ def standard_export(tab,ctx):
     assert report.evaluate('document.documentElement.scrollWidth<=innerWidth')
     assert not report.locator('#search-history').count()
     report.close()
+    assert not panel.locator('[name=save_ga4]').is_checked()
     panel.locator('[name=save_search]').check()
+    panel.locator('[name=save_ga4]').check()
     history=[]
     for _ in range(2):
         with ctx.expect_page() as save_tab:
@@ -41,7 +43,7 @@ def standard_export(tab,ctx):
         saved.wait_for_load_state()
         links=saved.locator('#search-history a[data-check]')
         urls=links.evaluate_all('rows=>Object.fromEntries(rows.map(a=>[a.dataset.check,a.href]))')
-        assert set(urls)=={'ctr_opportunities','ranking_opportunities','decline_detection'},saved.locator('body').inner_text()[:150]
+        assert set(urls)=={'ga4','gsc','gsc_queries','ctr_opportunities','ranking_opportunities','decline_detection'},saved.locator('body').inner_text()[:150]
         assert saved.evaluate('document.documentElement.scrollWidth<=innerWidth')
         history.append(urls)
         saved.close()
@@ -53,6 +55,19 @@ def standard_export(tab,ctx):
         expect(saved.locator('#service-select')).to_have_value(service)
         expect(saved.locator('#service-content')).not_to_be_empty()
         assert 'service_report_id=' in saved.url
+        if service in ('gsc','gsc_queries','ga4'):
+            expect(saved.locator('#service-content .supplemental-evidence').first).to_be_visible()
+            assert saved.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+    assert saved.goto(f'{base}/aivisiory/dashboard?project_id={project}&lang={locale}').status==200
+    entry=saved.locator('#project-sources [data-import="gsc"]')
+    expect(entry).to_contain_text('60 /')
+    expect(entry).to_contain_text('200')
+    assert 'service_report_id='+urls['gsc'].split('service_report_id=')[1].split('#')[0] in entry.get_attribute('href')
+    ga_entry=saved.locator('#project-sources [data-import="ga4"]')
+    expect(ga_entry).to_contain_text('233')
+    expect(ga_entry).to_contain_text({'en':'Views','uk':'Перегляди','ru':'Просмотры'}[locale])
+    entry.click()
+    expect(saved.locator('#service-select')).to_have_value('gsc')
     saved.close()
     panel.locator('summary').click()
 
