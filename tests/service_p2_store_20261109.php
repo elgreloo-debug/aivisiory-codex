@@ -26,7 +26,19 @@ try{
    if(!is_file($root.'/'.$mode['fixture']))throw new RuntimeException('MISSING_FIXTURE '.$mode['fixture']);
    $cache[$mode['fixture']]??=json_decode(file_get_contents($root.'/'.$mode['fixture']),true,64,JSON_THROW_ON_ERROR);if(!isset($cache[$mode['fixture']]['cases'][$mode['case']]))throw new RuntimeException('MISSING_CASE '.$mode['case']);
    $case=$cache[$mode['fixture']]['cases'][$mode['case']];$f=new P2ServiceFixture($row,$mode,$case);$db=$f->db;$t=$f->tenant;$u=$f->user;$p=$f->projects[0];$data=$f->input($case['input']);if(isset($case['saved_producer']))p2oracle(Store::get($db,$t,$u,$p,$f->baselineId)['result'],$case['saved_producer']['expected_paths'],$id.' saved producer');
+   // The saved GSC sample is a domain property with two example.org URLs.
+   // Bind only its disposable project, keeping the second host as a denial control.
+   if($id==='cannibalization/native_envelope'){
+      $db->prepare("UPDATE projects SET hostname='example.org' WHERE tenant_id=? AND id=?")
+         ->execute([$t,$p]);
+   }
    foreach(['en','ru','uk'] as $lang){
+    if($id==='cannibalization/native_envelope'){
+        p2denied(fn()=>Store::save($db,$t,$u,$f->projects[1],$f->service,$data,bin2hex(random_bytes(16)),$lang,null),'INVALID_SOURCE_CONTEXT');
+        $mixed=$data;
+        $mixed['response']['rows'][1]['keys'][1]='https://shop.example.org/b';
+        p2denied(fn()=>Store::save($db,$t,$u,$p,$f->service,$mixed,bin2hex(random_bytes(16)),$lang,null),'INVALID_SOURCE_CONTEXT');
+    }
     $f->resetReports();
     if(isset($data['html'])){
         $wrong=$data;
