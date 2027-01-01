@@ -122,6 +122,26 @@ def check_report(page, controls, fixed, pdf):
     return result
 
 
+def report_pdf(page,report):
+    pdfurl = page.locator('#service-pdf').evaluate('e=>e.href')
+    assert pdfurl.startswith(base+'/') and parse_qs(urlsplit(pdfurl).query)['report_id']==[report]
+    res=page.request.get(pdfurl,max_redirects=0)
+    assert res.status==200
+    pdf=subprocess.check_output(['pdftotext','-','-'],input=res.body()).decode()
+    res.dispose()
+    assert 'trial-order-' not in pdf
+    return pdf
+
+
+def check_public(page,missing,pdf):
+    for code in ('M11','M18','M22'):
+        item=page.locator('#service-content .evidence-item').filter(has=page.locator('h5',has_text=re.compile('^'+code+r'( · |$)')))
+        evidence=json.loads(item.locator('pre').text_content())
+        assert evidence['review_errors'] is None and 'reference_rows' not in evidence
+        assert missing in item.inner_text()
+        assert re.search(r'\b'+code+r'\s+—\s+[^:]{1,40}:\s*'+re.escape(missing),' '.join(pdf.split())),code
+
+
 def run(page, landing, lang, data, seen):
     files, native, expected, controls, failures = data
     for fixed in (False, True):
@@ -134,7 +154,40 @@ def run(page, landing, lang, data, seen):
             details.locator('summary').first.press('Enter')
         page.select_option('#service-select','schema')
         panel = page.locator('#shop-sources')
+        scope=page.locator('#shop-scope')
+        scope.wait_for(state='visible')
+        missing={'ru':'Не измерено','ua':'Не виміряно','en':'Not measured'}[lang]
+        assert missing in scope.inner_text() and 'shop-scope' in page.locator('#service-html').get_attribute('aria-describedby').split()
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        if not fixed:
+            page.select_option('#service-select','technical_seo')
+            assert scope.is_hidden()
+            assert 'shop-scope' not in (page.locator('#service-html').get_attribute('aria-describedby') or '').split()
+            page.select_option('#service-select','schema')
+            assert scope.is_visible()
+            page.fill('#service-html','<html><body><script type="application/ld+json">'+json.dumps({
+                '@context':'https://schema.org','@type':'Product','sku':'AX-108','name':'Public',
+                'offers':{'@type':'Offer','price':'1590.50','priceCurrency':'UAH','availability':'https://schema.org/InStock'}
+            })+'</script></body></html>')
+            with page.expect_response(lambda r:r.request.method=='POST' and 'local-reports' in r.url) as public:
+                page.locator('#service-run').click()
+            assert public.value.ok,public.value.status
+            page.locator('#service-permalink').wait_for(state='visible')
+            reports_url=page.locator('#service-permalink').evaluate('a=>a.href')
+            report_id=parse_qs(urlsplit(reports_url).query)['service_report_id'][0]
+            assert report_id not in seen
+            seen.add(report_id)
+            pdf=report_pdf(page,report_id)
+            check_public(page,missing,pdf)
+            assert reports_url.startswith(base+'/') and page.goto(reports_url).ok
+            check_public(page,missing,pdf)
+            print('PASS',engine,lang,'public HTML without private store data',flush=True)
+            assert page.goto(landing).ok
+            if not details.evaluate('e=>e.open'):
+                details.locator('summary').first.press('Enter')
+            page.select_option('#service-select','schema')
         panel.locator('summary').click()
+        assert [line[:3] for line in panel.locator('li').all_inner_texts()]==['M11','M18','M22']
         draft = page.locator('#service-data')
         sample = {'@context':'https://schema.org','@type':'Product','sku':'AX-108','name':'AX',
                   'offers':{'@type':'Offer','sku':'AX-108','price':'1580.50' if fixed else '1590.50',
@@ -162,13 +215,7 @@ def run(page, landing, lang, data, seen):
         report = parse_qs(urlsplit(href).query)['service_report_id'][0]
         assert report not in seen
         seen.add(report)
-        pdfurl = page.locator('#service-pdf').evaluate('e=>e.href')
-        assert pdfurl.startswith(base+'/') and parse_qs(urlsplit(pdfurl).query)['report_id']==[report]
-        res=page.request.get(pdfurl,max_redirects=0)
-        assert res.status==200
-        pdf=subprocess.check_output(['pdftotext','-','-'],input=res.body()).decode()
-        res.dispose()
-        assert 'trial-order-' not in pdf
+        pdf=report_pdf(page,report)
         before=check_report(page,controls,fixed,pdf)
         page.set_viewport_size({'width':1280,'height':820})
         assert href.startswith(base+'/') and page.goto(href).ok
@@ -194,7 +241,7 @@ with subprocess.Popen([php,'-d','display_errors=stderr','tests/integration/custo
             reports=set()
             for lang in ('ru','ua','en'):
                 run(page,f'{base}/aivisiory/analysis-workspace?lang={lang}&project_id={project}&url_id={url_id}',lang,data,reports)
-            assert len(reports)==6 and not errors,errors
+            assert len(reports)==9 and not errors,errors
             browser.close()
     finally:
         proc.stdin.close()

@@ -80,7 +80,28 @@ export function mountShopSources(service,t){
   const original=by('service-data-file'),draft=by('service-data'),run=by('service-run');
   const project=String(JSON.parse(by('workspace-config').textContent).project);
   const url=()=>by('selected-url')?.textContent;
-  if(by('shop-sources')||!original||!draft||!run||!globalThis.DataTransfer)return;
+  if(by('shop-sources')||by('shop-scope')||!original||!draft||!run)return;
+  const html=by('service-html');
+  if(html){
+    const scope=document.createElement('p');
+    scope.id='shop-scope';
+    scope.className='av-help-subtitle';
+    scope.textContent=t(
+      'Для проверки разметки достаточно HTML страницы, в том числе страницы конкурента. Если у вас нет данных магазина, пропустите импорт. В отчёте у M11, M18 и M22 будет отметка «Не измерено». Это не ошибка страницы.',
+      'Для перевірки розмітки достатньо HTML сторінки, зокрема сторінки конкурента. Якщо у вас немає даних магазину, пропустіть імпорт. У звіті біля M11, M18 і M22 буде позначка «Не виміряно». Це не помилка сторінки.',
+      'Page HTML is enough to check markup, including on a competitor’s page. If you have no store data, skip the import. The report marks M11, M18 and M22 as “Not measured”. This is not a page error.');
+    by('service-html-field').before(scope);
+    const sync=()=>{
+      scope.hidden=service.value!=='schema';
+      const ids=(html.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!==scope.id);
+      if(!scope.hidden)ids.push(scope.id);
+      if(ids.length)html.setAttribute('aria-describedby',ids.join(' '));
+      else html.removeAttribute('aria-describedby');
+    };
+    service.addEventListener('change',sync);
+    sync();
+  }
+  if(!globalThis.DataTransfer)return;
   const panel=document.createElement('details');
   panel.id='shop-sources';
   const add=(tag,text)=>{
@@ -96,6 +117,16 @@ export function mountShopSources(service,t){
   add('p',t('Файл «домен-M11.json» из кабинета уже содержит M11.manifest.json.',
     'Файл «домен-M11.json» з кабінету вже містить M11.manifest.json.',
     'The domain-M11.json download already includes M11.manifest.json.'));
+  const sources=add('ul','');
+  for(const line of [
+    t('M11 — цена и валюта варианта товара в фиде.','M11 — ціна й валюта варіанта товару у фіді.','M11 — product variant price and currency in the feed.'),
+    t('M18 — наличие этого артикула на складе на дату выгрузки.','M18 — наявність цього артикулу на складі на дату експорту.','M18 — stock for the same SKU on the export date.'),
+    t('M22 — просмотры, добавления в корзину, оформления и покупки одной группы посетителей.','M22 — перегляди, додавання в кошик, оформлення та покупки однієї групи відвідувачів.','M22 — views, cart additions, checkouts and purchases for the same visitor group.')
+  ]){
+    const item=document.createElement('li');
+    item.textContent=line;
+    sources.append(item);
+  }
   const label=add('label',t('Файлы магазина','Файли магазину','Store files'));
   const input=document.createElement('input');
   input.type='file';input.multiple=true;input.accept='.json,application/json';
