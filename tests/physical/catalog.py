@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-OUT = Path('evidence')
+OUT = Path(os.environ.get('AV_EVIDENCE','evidence'))
 def record(name, data):
     OUT.mkdir(exist_ok=True)
     (OUT / (name+'.json')).write_text(json.dumps(data, indent=2, ensure_ascii=False)+'\n')
@@ -49,6 +49,7 @@ def main():
     if not matches:
         stop('No compatible physical iPhone in catalog')
     device,ios=matches[0]
+    if ("iPhone 15","26") in matches: device,ios="iPhone 15","26"
     print('Physical iPhone combinations:',len(pairs),'selected',device,ios)
     if os.getenv('ONLY')=='true':
         return
