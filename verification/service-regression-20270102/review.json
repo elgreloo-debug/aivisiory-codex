@@ -1,0 +1,60 @@
+{
+  "id": "service-regression-20270102-pdfua",
+  "status": "PASS_CURRENT_AUTOMATED_GATES",
+  "head_sha": "584960154512cb7b31689a60f81ee1837faed0d9",
+  "scope": {
+    "services": 35,
+    "service_gate_total": 350,
+    "previously_passed_gates": 9,
+    "accepted_services": 0
+  },
+  "source_delta": {
+    "src/ServiceWorkbench/Pdf.php": {
+      "before": "d68ece5ae8400feaefbf6ca38e43bbe176e4e518474a12d2baa90f0f82ab794c",
+      "after": "4c09a0b05bbe44b75e7d8bed5813f591a2f80860e8fffd9d44a7e0275a57483b"
+    },
+    "tests/support/PdfOrder.php": {
+      "before": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
+      "after": "00d30742eb77fff2a695146bf91e148c6b572dca42bf0ca5fbd7feadd4cad6d4"
+    }
+  },
+  "browser": {
+    "run_id": 53337929662,
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53337929662",
+    "conclusion": "success",
+    "engines": [
+      "Chromium",
+      "Firefox",
+      "WebKit"
+    ],
+    "locales": [
+      "en",
+      "ru",
+      "uk"
+    ],
+    "viewports": [
+      "390x800",
+      "1280x800"
+    ],
+    "routes_per_case": 35,
+    "links_per_case": 88,
+    "axe_violations_per_engine": 0
+  },
+  "pdf": {
+    "run_id": 53337929616,
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53337929616",
+    "conclusion": "success",
+    "verapdf": "1.30.4 PDF/UA-1",
+    "client_files": 161,
+    "control_files": 161,
+    "all_machine_validations_pass": true
+  },
+  "reused_unchanged_evidence": {
+    "previous_service_review": "efb0c45523579575b39840cf695fb775fb971e16",
+    "all_other_service_dependencies_unchanged": true
+  },
+  "remaining": {
+    "service_gate": "accessibility_and_pdfua",
+    "reason": "Automated browser axe and PDF/UA pass; manual screen-reader review remains NOT VERIFIED."
+  }
+}

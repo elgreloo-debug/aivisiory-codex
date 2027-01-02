@@ -18,6 +18,6 @@
 
 ## Повтор
 
-Запусти вручную workflow [PDF visual review by input mode](../.github/workflows/pdf-visual.yml). Он создаёт все PDF варианты, проверяет структуру, содержание, видимость, затем валидирует каждый файл veraPDF по PDF/UA-1 и сохраняет результаты как GitHub Actions artifact.
+Повторный запуск workflow [PDF visual review by input mode](../.github/workflows/pdf-visual.yml) успешно завершён на commit `58496015`: [GitHub Actions #53337929616](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53337929616). Workflow создаёт все PDF варианты, проверяет структуру, содержание, видимость, затем валидирует каждый файл veraPDF по PDF/UA-1 и сохраняет результаты как GitHub Actions artifact.
 
 Для отдельной приёмки ручного чтения заполни `review.csv`, который workflow добавляет в artifact. В каждой строке проверь внешний вид и экранный диктор независимо; оставь `PENDING`, если проверка не проводилась. Полный release checker [scripts/pdf_release_check.php](../scripts/pdf_release_check.php) намеренно оставит ручную приёмку открытой, пока по всем файлам нет проверенных записей.

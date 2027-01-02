@@ -1,0 +1,42 @@
+{
+  "id": "service-browser-current-20270102",
+  "status": "PASS",
+  "reviewer": "Codex · текущая проверка локализации и доступности",
+  "head_sha": "584960154512cb7b31689a60f81ee1837faed0d9",
+  "workflow_run": {
+    "id": 53337929662,
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53337929662",
+    "conclusion": "success",
+    "jobs": {
+      "firefox": 165183421044,
+      "chromium": 165183421492,
+      "webkit": 165183421505
+    }
+  },
+  "coverage": {
+    "services": 35,
+    "locales": [
+      "en",
+      "ru",
+      "uk"
+    ],
+    "engines": [
+      "Chromium",
+      "Firefox",
+      "WebKit"
+    ],
+    "viewports": [
+      "390x800",
+      "1280x800"
+    ],
+    "service_routes_per_case": 35,
+    "links_per_case": 88,
+    "axe_violations_per_engine": 0,
+    "pdf_export_snapshots_per_engine": 6
+  },
+  "limitations": [
+    "Synthetic fixtures only.",
+    "No physical iPhone session.",
+    "No manual VoiceOver/Orca session."
+  ]
+}
