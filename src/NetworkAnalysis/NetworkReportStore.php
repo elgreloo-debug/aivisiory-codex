@@ -57,8 +57,10 @@ final class NetworkReportStore {
   $diag=$result['diagnostics']??null;
   if(!is_array($diag)||!is_array($diag['checks']??null)||!is_array($diag['dimensions']??null)){
    $row['incomplete_capture']=true;
-   $result['diagnostics']=is_array($diag)?array_intersect_key($diag,['comparison'=>true]):[];
-   $result['recommendations']=[];
+   // Preserve the owner's diagnostic fields in the authorized JSON export.
+   // Only the HTML view needs a fallback for the missing plan.
+   if(!is_array($diag))$result['diagnostics']=[];
+   $result['recommendations']??=[];
   }
   unset($row['report_json']);$row['result']=$result;return $row;
  }
