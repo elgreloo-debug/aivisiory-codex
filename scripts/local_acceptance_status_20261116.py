@@ -24,7 +24,7 @@ def resolve():
  scope=json.loads((ROOT/'config/local_completion_six_tasks_20261116.json').read_text())
  completed=sum(t['state']=='COMPLETE_LOCAL' for t in scope['tasks'])
  if scope['completed']!=completed or scope['total']!=len(scope['tasks']):raise ValueError('LOCAL_SCOPE_COUNTER_MISMATCH')
- return merged,{'criteria':len(merged),'criteria_without_evidence':sum(r['evidence_state']=='ABSENT' for r in merged),'status_counts':dict(Counter(r['status'] for r in merged)),'overall_launch_percentage':None,'local_six_tasks':{'completed':completed,'total':len(scope['tasks']),'percent':round(100*completed/len(scope['tasks']),1)},'full_services':'0/35','full_factors':'0/349','release':'NO_GO','scope':'Indexed baseline plus explicit updates;1779 criteria overlap and are not weighted project progress.'}
+ return merged,{'criteria':len(merged),'criteria_without_evidence':sum(r['evidence_state']=='ABSENT' for r in merged),'status_counts':dict(Counter(r['status'] for r in merged)),'overall_launch_percentage':None,'local_six_tasks':{'completed':completed,'total':len(scope['tasks']),'percent':round(100*completed/len(scope['tasks']),1)},'full_acceptance_source':'scripts/acceptance_kpi.py','release':'NO_GO','scope':'Indexed baseline plus explicit updates;1779 criteria overlap and are not weighted project progress. Full service/factor counts are not stored in this local snapshot.'}
 
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--criterion');args=parser.parse_args();rows,summary=resolve()

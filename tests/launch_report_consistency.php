@@ -28,7 +28,24 @@ function auditRows(string $text):array{
 }
 $kpi=json_decode(stream_get_contents(STDIN),true,512,JSON_THROW_ON_ERROR);
 if(($kpi['errors']??null)!==[])throw new RuntimeException('Stale or missing KPI proof');
-$current=auditRows(file_get_contents(__DIR__.'/../docs/LAUNCH_REPORT_RU.md'));
+$reportText=file_get_contents(__DIR__.'/../docs/LAUNCH_REPORT_RU.md');
+$current=auditRows($reportText);
+foreach ([
+    1 => ['service', 'сервис'],
+    2 => ['factor', 'фактор'],
+] as $priority => [$kind, $label]) {
+    $lines=array_values(array_filter(explode("\n",$reportText),static fn($line)=>
+        preg_match('/^\|\s*'.$priority.'\s*\|\s*№\d+\s+—\s*/u',$line)===1));
+    if(count($lines)!==1)throw new RuntimeException("Missing current $label acceptance summary");
+    $line=$lines[0];
+    $bucket=$kpi[$kind];
+    foreach ([
+        $bucket['accepted'].'/'.$bucket['total'],
+        $bucket['verified_gates'].'/'.$bucket['total_gates'],
+    ] as $value) {
+        if(!str_contains($line,$value))throw new RuntimeException("Stale current $label acceptance summary: expected $value");
+    }
+}
 // A local backup pass must stay tied to the exact scheduler and restore drill.
 $root=dirname(__DIR__);
 $overlay=json_decode(file_get_contents($root.'/config/local_acceptance_overlay_20261116.json'),true,512,JSON_THROW_ON_ERROR);

@@ -1,11 +1,14 @@
 import hashlib
 import json
+import re
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
 
 from scripts.acceptance_kpi import ROOT, REVIEWS, binding_drift, report, source_impact, sources_impact
+from scripts.launch_progress_20261116 import counter_summary
+from scripts.local_acceptance_status_20261116 import resolve as local_status
 
 
 class AcceptanceKPI(unittest.TestCase):
@@ -73,15 +76,43 @@ class AcceptanceKPI(unittest.TestCase):
 
     def test_full_and_partial(self):
         self.assertEqual(len(self.base['missing']), 384)
+        counts = counter_summary(self.base, 'factor')
+        self.assertEqual((counts['completed'], counts['total']), (0, 349))
+        self.assertEqual((counts['verified_gates'], counts['total_gates']), (0, 1396))
         for key in ('factor/A01', 'service/page_seo'):
             kind = key.split('/')[0]
             path, data = self.record(key)
-            self.assertEqual(report(self.root)[kind]['accepted'], 1)
+            current = report(self.root)
+            self.assertEqual(current[kind]['accepted'], 1)
+            counts = counter_summary(current, kind)
+            self.assertEqual(counts['completed'], 1)
+            self.assertEqual(counts['verified_gates'], len(data['gates']))
             data['gates'].popitem()
             path.write_text(json.dumps(data))
             result = report(self.root)
             self.assertEqual(result[kind]['accepted'], 0)
             self.assertEqual(len(result['missing'][key]), 1)
+            counts = counter_summary(result, kind)
+            self.assertEqual(counts['completed'], 0)
+            self.assertEqual(counts['verified_gates'], len(data['gates']))
+
+    def test_legacy_local_status_does_not_emit_frozen_zero_counters(self):
+        _, summary = local_status()
+        self.assertNotIn('full_services', summary)
+        self.assertNotIn('full_factors', summary)
+        self.assertEqual(summary['full_acceptance_source'], 'scripts/acceptance_kpi.py')
+
+    def test_current_report_summary_matches_live_proofs(self):
+        current = report(ROOT)
+        text = (ROOT / 'docs/LAUNCH_REPORT_RU.md').read_text(encoding='utf-8')
+        for row_number, kind in ((1, 'service'), (2, 'factor')):
+            rows = [line for line in text.splitlines()
+                    if re.match(rf'^\|\s*{row_number}\s*\|\s*№\d+\s+—\s*', line)]
+            self.assertEqual(len(rows), 1)
+            bucket = current[kind]
+            self.assertIn(f"{bucket['accepted']}/{bucket['total']}", rows[0])
+            self.assertIn(f"{bucket['verified_gates']}/{bucket['total_gates']}", rows[0])
+        self.assertNotIn('0 % текущих записей', text)
 
     def test_reject_incomplete_proof(self):
         for field, value in [('sha', 'b'*40), ('reviewer', ''), ('object', 'factor/A02'),

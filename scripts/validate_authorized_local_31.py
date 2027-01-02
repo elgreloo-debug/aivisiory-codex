@@ -73,8 +73,9 @@ def validate(path: Path, project_root: Path | None = None) -> dict:
         raise ValueError('TOTAL_MISMATCH')
     if data.get('completed') != counts['COMPLETE_LOCAL']:
         raise ValueError('COMPLETED_MISMATCH')
-    if data.get('full_services') != '0/35' or data.get('full_factors') != '0/349':
-        raise ValueError('FULL_ACCEPTANCE_REQUIRES_SEPARATE_REVIEW')
+    if (data.get('full_acceptance_source') != 'scripts/acceptance_kpi.py'
+            or 'full_services' in data or 'full_factors' in data):
+        raise ValueError('FULL_ACCEPTANCE_MUST_BE_DERIVED_FROM_KPI')
     result = {'total': len(tasks), 'completed': counts['COMPLETE_LOCAL'], 'partial': counts['PARTIAL'], 'open': counts['OPEN'], 'registry_only': True}
     if project_root is not None:
         for reference in sorted(references):

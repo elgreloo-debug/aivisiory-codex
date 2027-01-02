@@ -33,5 +33,5 @@ def inspect():
         artifacts=[f for f in drift if f.startswith(('verification/','tests/fixtures/'))]
         row.update(state='REVIEW_RUNTIME_DRIFT' if runtime else 'REVIEW_EVIDENCE_DRIFT' if artifacts else 'BOUNDED_PROOF_CURRENT_RUNTIME',artifact_drift=artifacts,runtime_drift=runtime,other_drift=[f for f in drift if f not in runtime],receipt_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),hashed_files=len(hashes))
         out.append(row)
-    return {'scope':config['scope'],'criteria':out,'full_services':'0/35','full_factors':'0/349','release':'NO_GO','note':'Current indexed hash set is bounded evidence,not proof of unlisted dependencies or complete acceptance'}
+    return {'scope':config['scope'],'criteria':out,'full_acceptance_source':'scripts/acceptance_kpi.py','release':'NO_GO','note':'This bounded evidence index does not calculate service/factor acceptance; use scripts/acceptance_kpi.py for current counts.'}
 if __name__=='__main__':print(json.dumps(inspect(),ensure_ascii=False,indent=2))

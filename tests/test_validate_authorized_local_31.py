@@ -12,7 +12,7 @@ def sample():
     tasks[0]['status'] = 'COMPLETE_LOCAL'
     tasks[0]['evidence'] = ['verification/example/receipt.json']
     tasks[1]['status'] = 'PARTIAL'
-    return {'tasks': tasks, 'completed': 1, 'total': 31, 'full_services': '0/35', 'full_factors': '0/349'}
+    return {'tasks': tasks, 'completed': 1, 'total': 31, 'full_acceptance_source': 'scripts/acceptance_kpi.py'}
 
 
 class RegistryContractTests(unittest.TestCase):
@@ -108,8 +108,15 @@ class RegistryContractTests(unittest.TestCase):
             self.assertEqual(validate(registry, root)['completed'], 1)
 
     def test_no_full_gate_promotion(self):
-        data = sample(); data['full_services'] = '1/35'
-        self.check(data, 'FULL_ACCEPTANCE_REQUIRES_SEPARATE_REVIEW')
+        for field, value in [('full_services', '0/35'), ('full_factors', '0/349'),
+                             ('full_services', '1/35'), ('full_factors', '1/349')]:
+            with self.subTest(field=field, value=value):
+                data = sample(); data[field] = value
+                self.check(data, 'FULL_ACCEPTANCE_MUST_BE_DERIVED_FROM_KPI')
+
+    def test_dynamic_kpi_is_the_only_current_acceptance_source(self):
+        data = sample(); data['full_acceptance_source'] = 'local_acceptance_status_20261116.py'
+        self.check(data, 'FULL_ACCEPTANCE_MUST_BE_DERIVED_FROM_KPI')
 
 
 class BacklogContractTests(unittest.TestCase):

@@ -409,7 +409,6 @@
   "completed": 26,
   "total": 31,
   "count_policy": "Считать только весь completion_condition,не проверки или scoped подпакеты. Не является процентом проекта.",
-  "full_services": "0/35",
-  "full_factors": "0/349",
+  "full_acceptance_source": "scripts/acceptance_kpi.py",
   "constraints": "No production,real/paid API,live finance,publishing or user-data deletion. External/manual gates recorded separately."
 }
