@@ -55,17 +55,18 @@
     cancel.value=cancelLabel;
     panel.append(status,cancel);
     picker.form.append(panel);
+    const currentProject=selected?current+' · '+host:empty;
     const update=()=>{
       const pending=picker.value!==selected;
       document.body.toggleAttribute('data-picking',pending);
       panel.hidden=!pending;
-      status.textContent=pending?(selected?current+' · '+host:empty):'';
+      status.textContent=pending?currentProject:'';
     };
     picker.addEventListener('change',update);
     picker.form.addEventListener('submit',event=>{
       if(navigator.onLine!==false||picker.value===selected)return;
       event.preventDefault();
-      status.textContent=offline;
+      status.textContent=currentProject+'. '+offline;
     });
     window.addEventListener('online',update);
     update();

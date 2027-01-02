@@ -66,6 +66,12 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     assert cancel_choice.bounding_box()['height']>=44
                     notice={'ru':'Нет сети','ua':'Немає мережі','en':'Offline'}[lang]
                     status.filter(has_text=notice).wait_for()
+                    # Offline submit fires after the picker debounce. Keep the current
+                    # project explicit while the selected option shows another site.
+                    assert 'large.example' in status.inner_text() and 'second.example' not in status.inner_text()
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,width,'offline')
+                    assert cancel_choice.is_visible() and cancel_choice.bounding_box()['height']>=44
+                    assert cancel_choice.bounding_box()['x']+cancel_choice.bounding_box()['width']<=width
                     assert picker.input_value()==choice
                     page.context.set_offline(False)
                     page.wait_for_function('navigator.onLine')

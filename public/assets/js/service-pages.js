@@ -14,7 +14,8 @@ export function mountPages(service,t){
     'Add a URL once for all services. Start each analysis manually.'));
   const form=add(panel,'form');
   const input=add(form,'input');
-  input.placeholder='https://'+(config.host||'example.com')+'/';
+  const host=config.host||by('project-selector')?.querySelector('option[value="'+config.project+'"]')?.textContent.trim()||'';
+  input.placeholder=host?'https://'+host+'/':'/';
   input.required=true;input.maxLength=2048;input.setAttribute('aria-label',t('Адрес страницы','Адреса сторінки','Page URL'));
   const save=add(form,'button',t('+ Добавить URL','+ Додати URL','+ Add URL'));
   save.type='submit';
@@ -24,6 +25,14 @@ export function mountPages(service,t){
     if(input.value.trim()||save.disabled)event.preventDefault();
   });
   const note=add(panel,'div');note.setAttribute('role','status');
+  note.id='shared-url-status';
+  function clearInvalid(){
+    if(!input.hasAttribute('aria-invalid'))return;
+    input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
+    note.textContent='';
+  }
+  input.addEventListener('input',clearInvalid);
   const controls=add(panel,'div');controls.className='shared-filters';
   const search=add(controls,'input');
   search.type='search';search.maxLength=2048;
@@ -89,12 +98,26 @@ export function mountPages(service,t){
     if(!response.ok)throw Error(result.error||'failed');
     return result;
   }
+  // SQL pages use strict keyset ordering, including across refresh batches.
+  function validateBatch(data,after,limit){
+    if(!Array.isArray(data?.rows)||data.rows.length>limit)throw Error();
+    let last=Number(after);
+    for(const row of data.rows){
+      const id=row?.id;
+      if(!Number.isSafeInteger(id)||id<1||typeof row.url!=='string'||!row.url||
+         (row.report_id!==null&&(!Number.isSafeInteger(row.report_id)||row.report_id<1))||
+         (last&&(sort.value==='new'?id>=last:id<=last)))throw Error();
+      last=id;
+    }
+    if(data.next!==null&&(data.rows.length!==limit||data.next!==last))throw Error();
+  }
   function denied(e){
     if(!['SESSION_EXPIRED','ACCESS_DENIED'].includes(e.message))return false;
     ++generation;controller?.abort();clearTimeout(timer);clearTimeout(refreshTimer);
     refreshPending=false;more.disabled=false;
     guide.hidden=true;
     list.replaceChildren();next=null;more.hidden=true;applied=null;
+    clearInvalid();
     note.textContent='';
     if(e.message==='SESSION_EXPIRED')login.hidden=false;
     retry.hidden=true;
@@ -163,7 +186,9 @@ export function mountPages(service,t){
     const token=++generation;
     controller?.abort();
     if(!panel.open)return;
-    controller=new AbortController();
+    const task=new AbortController();
+    controller=task;
+    const deadline=setTimeout(()=>task.abort(),15000);
     guide.hidden=true;
     displayed=service.value;
     title.textContent=service.selectedOptions[0]?.textContent||'';
@@ -180,9 +205,11 @@ export function mountPages(service,t){
       let result;
       do{
         const limit=Math.min(100,visible-rows.length);
+        const after=result?result.next:cursor;
         result=await request({mode:'service_pages',service:service.value,q:search.value,sort:sort.value,exact:exact?'1':'0',
-          cursor:result?result.next:cursor,limit},controller.signal);
+          cursor:after,limit},task.signal);
         if(token!==generation)return;
+        validateBatch(result,after,limit);
         rows.push(...result.rows);
       }while(result.next&&rows.length<visible);
       login.hidden=true;retry.hidden=true;
@@ -211,6 +238,7 @@ export function mountPages(service,t){
       returnFocus(trigger,retry);
       state.textContent=error;
     }finally{
+      clearTimeout(deadline);
       if(token===generation){
         more.disabled=false;retry.disabled=false;
         if(refreshPending)refresh();
@@ -261,11 +289,19 @@ export function mountPages(service,t){
   form.onsubmit=async event=>{
     event.preventDefault();
     if(save.disabled)return;
+    clearInvalid();
     const url=input.value,submitted=filterKey();
     const trigger=document.activeElement===save?save:null;
+    const task=new AbortController();
+    const deadline=setTimeout(()=>task.abort(),15000);
     save.disabled=true;form.setAttribute('aria-busy','true');note.textContent=loading;
     try{
-      const data=await request({mode:'save_page',url});
+      const data=await request({mode:'save_page',url},task.signal);
+      // A successful HTTP status alone cannot confirm that the page was saved.
+      if(typeof data?.added!=='boolean'||data.charged!==false||typeof data.url!=='string')throw Error();
+      const saved=new URL(data.url);
+      if(saved.protocol!=='https:'||saved.username||saved.password||saved.port||saved.hash||
+         (host&&saved.hostname!==host&&!saved.hostname.endsWith('.'+host)))throw Error();
       if(data.added)notify();
       if(input.value===url)input.value='';
       note.textContent=data.added?t('Добавлено во все сервисы.','Додано до всіх сервісів.','Added to all services.'):
@@ -281,7 +317,18 @@ export function mountPages(service,t){
     }catch(e){
       if(denied(e))return;
       if(['WRONG_DOMAIN','INVALID_URL'].includes(e.message)){
-        note.textContent=t('Укажите URL этого проекта.','Укажіть URL цього проєкту.','Enter a URL for this project.');
+        // A late refusal belongs to the submitted URL, not a newer draft.
+        if(input.value!==url){note.textContent='';return;}
+        input.setAttribute('aria-invalid','true');
+        input.setAttribute('aria-describedby',note.id);
+        const example=input.placeholder;
+        note.textContent=e.message==='WRONG_DOMAIN'
+          ?t('Укажите адрес страницы на сайте '+host+'.',
+             'Укажіть адресу сторінки на сайті '+host+'.',
+             'Enter the URL of a page on '+host+'.')
+          :t('Проверьте адрес. Удалите пробелы и фрагмент, который начинается с #. Пример — '+example,
+             'Перевірте адресу. Видаліть пробіли та фрагмент, що починається з #. Приклад — '+example,
+             'Check the URL. Remove spaces and any fragment starting with #. Example — '+example);
       }else{
         note.textContent=t('Нет подтверждения сохранения. Проверьте адрес в списке перед повтором.',
           'Немає підтвердження збереження. Перевірте адресу в списку перед повтором.',
@@ -289,6 +336,7 @@ export function mountPages(service,t){
         offerRetry();
       }
     }finally{
+      clearTimeout(deadline);
       save.disabled=false;form.removeAttribute('aria-busy');
       returnFocus(trigger,login.hidden?input:login);
     }

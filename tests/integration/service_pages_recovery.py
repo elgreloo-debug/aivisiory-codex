@@ -37,6 +37,25 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 search.fill('')
                 expect(panel.locator('li').first).to_be_visible()
                 draft.fill(path)
+                if lang=='ru':
+                    # Leave the HTTP request unanswered. The UI must recover by itself.
+                    pending=[]
+                    def stall(route):
+                        if 'mode=save_page' in (route.request.post_data or ''):
+                            pending.append(route)
+                            return
+                        route.continue_()
+                    page.route('**/url-intake',stall)
+                    submit.press('Enter')
+                    expect(submit).to_be_disabled()
+                    expect(submit).to_be_enabled(timeout=22000)
+                    expect(draft).to_be_focused()
+                    expect(draft).to_have_value(path)
+                    expect(panel.locator('form + [role=status]')).to_contain_text('Нет подтверждения')
+                    assert len(pending)==1
+                    pending[0].abort()
+                    page.unroute('**/url-intake',stall)
+                    print('PASS',engine,lang,'save timeout with no replay, focus and URL preserved',flush=True)
                 # Simulate the response disappearing after the transaction committed.
                 saved=[]
                 def disconnect(route):
@@ -73,6 +92,29 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 expect(rows).to_have_count(10)
                 more=panel.get_by_role('button',name={'ru':'Показать ещё','ua':'Показати ще','en':'Show more'}[lang])
                 resume=panel.get_by_role('button',name={'ru':'Повторить загрузку','ua':'Повторити завантаження','en':'Retry loading'}[lang])
+                # A bad row or cursor must leave the old page and retry position intact.
+                for fault in ('duplicate','cursor','missing'):
+                    def damage(route):
+                        params=parse_qs(route.request.post_data or '')
+                        if params.get('mode')!=['service_pages'] or params.get('cursor')==['0']:
+                            return route.continue_()
+                        reply=route.fetch()
+                        data=reply.json()
+                        assert reply.ok and len(data['rows'])==10 and data['next']
+                        if fault=='duplicate':
+                            data['rows'][1]=data['rows'][0]
+                        elif fault=='cursor':
+                            data['next']=data['rows'][1]['id']
+                        else:
+                            del data['rows'][3]['url']
+                        route.fulfill(response=reply,json=data)
+                    page.route('**/url-intake',damage)
+                    old=rows.all_text_contents()
+                    more.press('Enter')
+                    expect(resume).to_be_focused()
+                    assert rows.all_text_contents()==old and draft.input_value()==path
+                    page.unroute('**/url-intake',damage)
+                print('PASS',engine,lang,'invalid rows and cursor rejected before append',flush=True)
                 def interrupt_more(route):
                     params=parse_qs(route.request.post_data or '')
                     if params.get('mode')==['service_pages'] and params.get('cursor')!=['0']:

@@ -1312,7 +1312,7 @@ body.client-dashboard[data-picking] header.top #projects .av-switch{flex-basis:0
  display:flex;flex:1 0 100%;align-items:center;justify-content:space-between;gap:8px;
  min-width:0;max-width:100%;font-size:.875rem
 }
-#dashboard-project-status{overflow-wrap:anywhere;min-width:0}
+#dashboard-project-status{flex:1 1 0;overflow-wrap:anywhere;min-width:0}
 body.client-dashboard #dashboard-project-cancel{
  width:auto;min-height:44px;padding:0 12px;cursor:pointer;font:inherit;font-weight:600;
  color:#5037bd;background:#f4f2ff;border:1px solid #d6d0fc;border-radius:9px
