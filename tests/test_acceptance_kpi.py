@@ -160,3 +160,53 @@ class AcceptanceKPI(unittest.TestCase):
         for paths in ([], ['source', 'source'], ['source', '../another'], ['missing']):
             with self.assertRaises(ValueError):
                 sources_impact(self.root, paths)
+
+    def scoped_factor(self, stale_override=False):
+        path, data = self.record('factor/A01')
+        (self.root / 'source').write_text('new source')
+        current = hashlib.sha256(b'new source').hexdigest()
+        review = {
+            'schema': 'gate-source-scope/v1', 'status': 'PASS',
+            'target_sha': 'b' * 40, 'reviewer': 'test reviewer',
+            'source_changes': {
+                'source': {'current_sha256': current,
+                           'affected_gates': ['recommendation_ui_pdf_reanalysis'],
+                           'unaffected_gates': ['specification', 'source_contract',
+                                                'algorithm_and_counterexamples']},
+            },
+            'workflow_run': {'id': 2, 'head_sha': 'b' * 40, 'status': 'completed',
+                             'conclusion': 'success', 'workflow': '.github/workflows/pdf.yml'},
+            'gates': {
+                'specification': {'exclude': ['source'], 'override': [], 'evidence_mode': 'preserve'},
+                'source_contract': {'exclude': ['source'], 'override': [], 'evidence_mode': 'preserve'},
+                'algorithm_and_counterexamples': {'exclude': ['source'], 'override': [],
+                                                  'evidence_mode': 'preserve'},
+                'recommendation_ui_pdf_reanalysis': {
+                    'exclude': [], 'override': ['source'], 'evidence_mode': 'receipt'},
+            },
+        }
+        review_path = self.root / 'review'
+        review_path.write_text(json.dumps(review))
+        data['evidence']['review'] = hashlib.sha256(review_path.read_bytes()).hexdigest()
+        for name, gate in data['gates'].items():
+            gate['source_scope'] = {'review_evidence': 'review', 'exclude': [], 'overrides': {}}
+            if name != 'recommendation_ui_pdf_reanalysis':
+                gate['source_scope']['exclude'] = ['source']
+            else:
+                gate['evidence'] = 'review'
+                gate['source_scope']['overrides'] = {'source': '0' * 64 if stale_override else current}
+        path.write_text(json.dumps(data))
+        return path
+
+    def test_gate_scoped_review_preserves_unaffected_gates(self):
+        self.scoped_factor()
+        result = report(self.root)
+        self.assertEqual(result['factor']['accepted'], 1)
+        self.assertEqual(result['factor']['verified_gates'], 4)
+
+    def test_stale_scoped_gate_does_not_erase_independent_gates(self):
+        self.scoped_factor(stale_override=True)
+        result = report(self.root)
+        self.assertEqual(result['factor']['accepted'], 0)
+        self.assertEqual(result['factor']['verified_gates'], 3)
+        self.assertEqual(result['missing']['factor/A01'], ['recommendation_ui_pdf_reanalysis'])

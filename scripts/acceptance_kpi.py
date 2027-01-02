@@ -41,22 +41,95 @@ def check(root, record, expected):
         raise ValueError('missing revision or reviewer')
     if ci['sha'] != sha or ci['status'] != 'PASS':
         raise ValueError('CI pending, failed or wrong revision')
-    for group in ('sources', 'evidence'):
-        files = record[group]
-        if not isinstance(files, dict) or not files:
-            raise ValueError(f'missing {group}')
-        for path, digest in files.items():
-            if hashlib.sha256(artifact(root, path).read_bytes()).hexdigest() != digest:
-                raise ValueError(f'changed file {path}')
+    sources = record['sources']
+    evidence = record['evidence']
+    if not isinstance(sources, dict) or not sources or not isinstance(evidence, dict) or not evidence:
+        raise ValueError('missing sources or evidence')
+    for path, digest in sources.items():
+        if not isinstance(path, str) or not re.fullmatch(r'[a-zA-Z0-9_./-]+', path) or '..' in path:
+            raise ValueError(f'invalid source path {path}')
+        if not isinstance(digest, str) or not re.fullmatch('[0-9a-f]{64}', digest):
+            raise ValueError(f'invalid source digest {path}')
+        artifact(root, path)
+    for path, digest in evidence.items():
+        if not isinstance(path, str) or not re.fullmatch(r'[a-zA-Z0-9_./-]+', path) or '..' in path:
+            raise ValueError(f'invalid evidence path {path}')
+        if not isinstance(digest, str) or not re.fullmatch('[0-9a-f]{64}', digest):
+            raise ValueError(f'invalid evidence digest {path}')
+        if hashlib.sha256(artifact(root, path).read_bytes()).hexdigest() != digest:
+            raise ValueError(f'changed file {path}')
     if ci['evidence'] not in record['evidence']:
         raise ValueError('missing CI proof')
     gates = record['gates']
     if not isinstance(gates, dict) or not gates.keys() <= expected:
         raise ValueError('invalid gate set')
+    passed = set()
     for name, gate in gates.items():
-        if gate['status'] != 'PASS' or gate['evidence'] not in record['evidence']:
-            raise ValueError(f'unverified gate {name}')
-    return set(gates)
+        try:
+            if gate['status'] != 'PASS' or gate['evidence'] not in evidence:
+                continue
+            scope = gate.get('source_scope')
+            if scope is None:
+                bindings = sources
+            else:
+                if not isinstance(scope, dict):
+                    continue
+                review_path = scope.get('review_evidence')
+                if review_path not in evidence:
+                    continue
+                review = json.loads(artifact(root, review_path).read_bytes(), object_pairs_hook=unique)
+                if (review.get('schema') != 'gate-source-scope/v1' or review.get('status') != 'PASS'
+                        or not isinstance(review.get('target_sha'), str)
+                        or not re.fullmatch('[0-9a-f]{40}', review['target_sha'])
+                        or not isinstance(review.get('reviewer'), str) or not review['reviewer'].strip()
+                        or not isinstance(review.get('source_changes'), dict)
+                        or not isinstance(review.get('workflow_run'), dict)
+                        or not isinstance(review.get('gates'), dict) or name not in review['gates']):
+                    continue
+                run = review['workflow_run']
+                if (run.get('head_sha') != review['target_sha'] or run.get('status') != 'completed'
+                        or run.get('conclusion') != 'success' or not isinstance(run.get('id'), int)
+                        or run['id'] < 1 or not isinstance(run.get('workflow'), str)):
+                    continue
+                policy = review['gates'][name]
+                excluded = scope.get('exclude', [])
+                overrides = scope.get('overrides', {})
+                if (not isinstance(excluded, list) or len(excluded) != len(set(excluded))
+                        or not isinstance(overrides, dict) or set(excluded) & set(overrides)
+                        or any(path not in policy.get('exclude', []) for path in excluded)
+                        or any(path not in policy.get('override', []) for path in overrides)):
+                    continue
+                if set(excluded) != set(policy.get('exclude', [])) or set(overrides) != set(policy.get('override', [])):
+                    continue
+                impact_is_valid = True
+                for path in excluded:
+                    change = review['source_changes'].get(path, {})
+                    if name not in change.get('unaffected_gates', []):
+                        impact_is_valid = False
+                for path, digest in overrides.items():
+                    change = review['source_changes'].get(path, {})
+                    if (name not in change.get('affected_gates', []) or digest != change.get('current_sha256')):
+                        impact_is_valid = False
+                if not impact_is_valid:
+                    continue
+                bindings = {path: digest for path, digest in sources.items() if path not in excluded}
+                bindings.update(overrides)
+                expected_evidence = review_path if policy.get('evidence_mode') == 'receipt' else gate['evidence']
+                if policy.get('evidence_mode') not in ('receipt', 'preserve') or gate['evidence'] != expected_evidence:
+                    continue
+            current = True
+            for path, digest in bindings.items():
+                if not isinstance(digest, str) or not re.fullmatch('[0-9a-f]{64}', digest):
+                    current = False
+                    break
+                if hashlib.sha256(artifact(root, path).read_bytes()).hexdigest() != digest:
+                    current = False
+                    break
+            if current:
+                passed.add(name)
+        except (KeyError, TypeError, ValueError, OSError, RuntimeError):
+            continue
+    return passed
 
 
 def expected_objects(root):
@@ -137,6 +210,8 @@ def report(root):
             if data['object'] != key:
                 raise ValueError('wrong object')
             passed[key] = check(root, data, objects[key])
+            if data['gates'] and not passed[key]:
+                errors[key] = 'no gate has current source and evidence bindings'
         except (KeyError, ValueError, TypeError, AttributeError, OSError) as exc:
             errors[key] = str(exc)
     result = {}
