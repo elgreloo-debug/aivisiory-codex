@@ -361,11 +361,13 @@
   const current=()=>revision===selectionRevision&&Number(selectedId.value)===urlId&&selectedUrl.textContent===pageUrl
    &&byId('analysis-html').value===html&&(byId('http-evidence')?.value||'')===httpRaw&&(byId('crawl-evidence')?.value||'')===crawlRaw;
   const urlId=Number(byId('selected-url-id').value),html=byId('analysis-html').value,httpRaw=byId('http-evidence')?.value||'',crawlRaw=byId('crawl-evidence')?.value||'';
+  let deadline;
   try{
    const payload={project_id:c.project,url_id:urlId,html,lang:c.lang,http_evidence:httpRaw.trim()?JSON.parse(httpRaw):[],crawl_evidence:crawlRaw.trim()?JSON.parse(crawlRaw):[]};
    const key=await retry.keyFor(JSON.stringify(payload));
    if(!current()){retry.rejected(key,0);return;}
-   const response=await fetch('/aivisiory/api/local-reports',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,csrf:c.csrf,request_key:key})});
+   deadline=globalThis.AIVPendingRequests.deadline();
+   const response=await fetch('/aivisiory/api/local-reports',{method:'POST',signal:deadline.signal,redirect:'error',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,csrf:c.csrf,request_key:key})});
    if(!response.ok){
     const pending=globalThis.AIVPendingRequests;
     const code=await pending.refusal(response,retry,key,'workflow-message');
@@ -378,7 +380,7 @@
    retry.complete(key);
    if(current()){renderReport(data.saved);show(t.saved);}
    await load('reports');
-  }catch(_){if(current())show(t.save_failed,true,origin);}finally{savingPage=false;button.setAttribute('aria-busy','false');button.disabled=!Number(selectedId.value);if(!current()&&message.textContent===t.loading)show('');}
+  }catch(_){if(current())show(deadline?.signal.aborted?globalThis.AIVPendingRequests.timeoutText(c.lang):t.save_failed,true,origin);}finally{deadline?.clear();savingPage=false;button.setAttribute('aria-busy','false');button.disabled=!Number(selectedId.value);if(!current()&&message.textContent===t.loading)show('');}
  });
  byId('copy-saved-plan').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(plan);show(t.copied);}catch(_){show(t.copy_error,true);}});
 })();

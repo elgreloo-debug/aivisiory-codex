@@ -33,7 +33,7 @@
   }
   const comparison=add(root,'details','');add(comparison,'summary',t.comparison);add(comparison,'p',c.diagnostic_labels[r.comparison.status]||r.comparison.status);for(const key of ['new_issues','resolved_issues','persistent_issues','newly_measured','not_measured_now'])if(r.comparison[key]){add(comparison,'p',c.diagnostic_labels[key]+': '+r.comparison[key].length);for(const item of r.comparison[key])add(comparison,'p',item.url+' · '+c.diagnostic_rules[item.code].title);}const gc=r.comparison.internal_link_graph;if(gc){add(comparison,'h4',(g.graph_comparison||'Sample graph changes')+' · '+gc.status);for(const row of gc.changes||[])for(const change of row.changes||[])add(comparison,'p',row.url+' · '+(g.changed||'Changed')+': '+change.metric+' '+JSON.stringify(change.before)+' → '+JSON.stringify(change.after));for(const row of gc.not_measured||[])add(comparison,'p',(g.not_measured||'Not measured')+': '+(row.url||row.url_id||'')+' · '+row.reason);}const pdf=add(root,'a',t.pdf,'button secondary');pdf.href=api+'?'+new URLSearchParams({project_id:c.project,report_kind:'page_set',report_id:saved.id,format:'pdf',lang:c.lang});
  }
- async function history(page=1,append=false,filters=appliedFilters){if(historyBusy)return;historyBusy=true;list.setAttribute('aria-busy','true');try{const params=new URLSearchParams(filters);params.set('project_id',c.project);params.set('report_kind','page_set');params.set('page',page);const response=await fetch(api+'?'+params,{credentials:'same-origin'});if(!response.ok)throw Error('FAILED');const data=await response.json();if(queuedFilter)return;if(!Array.isArray(data.items))throw Error('INVALID_HISTORY');appliedFilters=filters;historyMessage.textContent='';if(!append)list.replaceChildren();for(const n of list.querySelectorAll('.empty'))n.remove();const seen=new Set([...list.querySelectorAll('[data-row]')].map(n=>n.dataset.row));
+ async function history(page=1,append=false,filters=appliedFilters){if(historyBusy)return;historyBusy=true;list.setAttribute('aria-busy','true');try{const params=new URLSearchParams(filters);params.set('project_id',c.project);params.set('report_kind','page_set');params.set('page',page);const response=await fetch(api+'?'+params,{credentials:'same-origin',signal:globalThis.AbortSignal?.timeout?.(15000)});if(!response.ok)throw Error('FAILED');const data=await response.json();if(queuedFilter)return;if(!Array.isArray(data.items))throw Error('INVALID_HISTORY');appliedFilters=filters;historyMessage.textContent='';if(!append)list.replaceChildren();for(const n of list.querySelectorAll('.empty'))n.remove();const seen=new Set([...list.querySelectorAll('[data-row]')].map(n=>n.dataset.row));
    for(const row of data.items){if(seen.has(String(row.id)))continue;const item=add(list,'li','');item.dataset.row=String(row.id);add(item,'strong','#'+row.id);add(item,'small',row.created_at+' · '+t.issues+': '+row.issues);add(item,'a',t.open).href=link(row.id);}if(!list.children.length)add(list,'li',t.empty,'empty');nav.replaceChildren();add(nav,'span',c.text.total+': '+data.total);
    for(const p of [...new Set([1,data.page-1,data.page,data.page+1,data.pages].filter(p=>p>0&&p<=data.pages))].sort((a,b)=>a-b)){const b=add(nav,'button',p,'secondary');b.type='button';b.dataset.page=String(p);if(p===data.page)b.setAttribute('aria-current','page');}
    if(data.page<data.pages){const b=add(nav,'button',t.more,'secondary');b.type='button';b.dataset.page=String(data.page+1);b.dataset.append='1';}
@@ -41,10 +41,12 @@
  form.addEventListener('submit',async event=>{event.preventDefault();if(busy)return;const pages=[...inputs.children].map(row=>({url_id:Number(row.dataset.urlId),html:row.querySelector('textarea').value})).sort((a,b)=>a.url_id-b.url_id);if(pages.length<2||pages.some(p=>!p.html.trim())){show(t.empty,true);return;}
   const payload={project_id:c.project,report_kind:'page_set',pages,lang:c.lang};
   if(new Blob([JSON.stringify({...payload,csrf:c.csrf,request_key:'0'.repeat(32)})]).size>1100000){show(t.error,true);return;}
-  busy=true;run.disabled=true;
+  let deadline;
+  busy=true;run.disabled=true;run.setAttribute('aria-busy','true');
   try{
    const key=await retry.keyFor(JSON.stringify(payload));
-   const response=await fetch(api,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,csrf:c.csrf,request_key:key})});
+   deadline=globalThis.AIVPendingRequests.deadline();
+   const response=await fetch(api,{method:'POST',signal:deadline.signal,redirect:'error',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,csrf:c.csrf,request_key:key})});
    if(!response.ok){
     const pending=globalThis.AIVPendingRequests;
     const code=await pending.refusal(response,retry,key,'set-message');
@@ -55,7 +57,7 @@
    if(!globalThis.AIVPendingRequests.confirmed(response.status,data))throw Error('SAVE_FAILED');
    retry.complete(key);
    render(data.saved);const permalink=by('set-permalink');permalink.href=link(data.report_id);permalink.hidden=false;window.history.replaceState(null,'',permalink.href);show(t.saved);await history();}
-  catch(_){show(t.retry,true);}finally{busy=false;run.disabled=inputs.children.length<2;}
+  catch(_){show(deadline?.signal.aborted?globalThis.AIVPendingRequests.timeoutText(c.lang):t.retry,true);}finally{deadline?.clear();run.setAttribute('aria-busy','false');busy=false;run.disabled=inputs.children.length<2;}
  });
  filter.addEventListener('submit',event=>{event.preventDefault();requestedFilters=new URLSearchParams(new FormData(filter));if(historyBusy)queuedFilter=true;else history(1,false,requestedFilters);});nav.addEventListener('click',event=>{const b=event.target.closest('button[data-page]');if(b)history(Number(b.dataset.page),!!b.dataset.append);});
 })();

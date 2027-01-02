@@ -64,7 +64,7 @@ console.log('PASS page drafts isolated by ID and URL, previous report and copy a
  ui['selected-url-id']=field;
  ui['analysis-html'].value='<p>Draft B</p>';
  let replyId='1';
- const ctx={...state,message:{textContent:'loading'},selectionRevision:1,savingPage:false,c:{project:1},t:{loading:'loading'},AIVPendingRequests:{confirmed:()=>true},
+ const ctx={...state,message:{textContent:'loading'},selectionRevision:1,savingPage:false,c:{project:1},t:{loading:'loading'},AIVPendingRequests:{confirmed:()=>true,deadline:()=>({signal:{aborted:false},clear(){}})},
   retry:{async keyFor(){return 'test';},rejected(){abandoned++;},complete(){completed++;}},
   async fetch(){sent++;return {ok:true,status:201,json:async()=>({saved:{url_id:replyId,url:page.textContent,result:{source:'USER_SUPPLIED_HTML'}}})};},
   renderReport(){rendered++;},async load(){}};

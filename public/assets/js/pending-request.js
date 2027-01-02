@@ -3,6 +3,17 @@
 ((root)=>{
  const prefix='aivisiory:recovery:v1:',ttl=24*60*60*1000;
  const hex=bytes=>[...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join('');
+ // Keep the deadline through body decoding. Aborting a read cannot undo a commit.
+ function deadline(){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),65000);
+  return {signal:controller.signal,clear:()=>clearTimeout(timer)};
+ }
+ function timeoutText(lang){
+  if(lang==='ru')return 'Ответ не получен. Проверьте историю или повторите с теми же данными. Сохранённый отчёт откроется без дублирования.';
+  if(lang==='ua'||lang==='uk')return 'Відповідь не надійшла. Перевірте історію або повторіть із тими самими даними. Збережений звіт відкриється без дублювання.';
+  return 'No response received. Check history or retry with the same input. An existing report will reopen without a duplicate.';
+ }
  function create({name,crypto,storage,confirmReset,recovery}){
   const persistent=Boolean(crypto?.subtle&&typeof TextEncoder!=='undefined');
   const memory=new Map(),limit=16;
@@ -226,5 +237,5 @@
   root.addEventListener('pagehide',event=>{if(event.persisted)root.document.body.hidden=true;});
   root.addEventListener('pageshow',event=>{if(event.persisted)root.location.reload();});
  }
- const exported=Object.freeze({create,forWorkspace,confirmed,refusal,refusalText});if(typeof module!=='undefined'&&module.exports)module.exports=exported;else root.AIVPendingRequests=exported;
+ const exported=Object.freeze({create,forWorkspace,confirmed,refusal,refusalText,deadline,timeoutText});if(typeof module!=='undefined'&&module.exports)module.exports=exported;else root.AIVPendingRequests=exported;
 })(globalThis);

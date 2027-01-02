@@ -278,6 +278,7 @@ try {
             localResearchWeb($dir,8182,$web,true);
             launchLocal(['timeout','300s','python3','-B','tests/integration/customer_routes.py'],$log);
             launchLocal(['timeout','120s','python3','-B','tests/integration/report_language.py'],$log);
+            launchLocal(['timeout','180s','python3','-B','tests/integration/report_timeout.py'],$log);
             launchLocal(['timeout','180s','python3','-B','tests/integration/project_switch.py'],$log);
             launchLocal(['timeout','240s','python3','-B','tests/integration/project_sections.py'],$log);
             launchLocal(['timeout','120s','python3','-B','tests/integration/project_draft_guard.py'],$log);
