@@ -1,0 +1,55 @@
+name: Upload recovery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: local_only_test
+          MYSQL_DATABASE: aivisiory_integration_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -plocal_only_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, mbstring, dom, curl
+      - name: Verify bounded uploads and recovery
+        env:
+          AIVISIORY_ENV: test
+          AIVISIORY_DISPOSABLE_DB: 'YES'
+          AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
+          AIVISIORY_DB_USER: root
+          AIVISIORY_DB_PASSWORD: local_only_test
+        run: |
+          set -eu
+          php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
+          php tests/integration/raw_import_http_20261217.php
+          python3 -m venv "$RUNNER_TEMP/browser"
+          "$RUNNER_TEMP/browser/bin/pip" install -q playwright==1.56.0
+          export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
+          export CHROME_BIN="$(command -v google-chrome)" PUBLIC_TEST_PORT=8193 UI_ENGINE=chromium
+          export AIVISIORY_PILOT_LIMITS=YES AIVISIORY_LARGE_DATASET_ENABLED=YES
+          export AIVISIORY_RAW_SOURCE_DIR="$(mktemp -d)"
+          export AIVISIORY_PUBLIC_URL=http://127.0.0.1:8193/aivisiory
+          export PHP_BIN="$RUNNER_TEMP/php-import"
+          sessions=$(mktemp -d)
+          printf '#!/bin/bash\nexec php -d session.save_path="%s" "$@"\n' "$sessions" > "$PHP_BIN"
+          chmod 700 "$PHP_BIN"
+          "$PHP_BIN" -d post_max_size=17M -S "127.0.0.1:$PUBLIC_TEST_PORT" -t public scripts/dev_router.php > "$RUNNER_TEMP/upload.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          timeout 240s "$RUNNER_TEMP/browser/bin/python" -B tests/integration/upload_recovery.py
+          if grep -Ei '(Warning|Notice|Fatal error|Deprecated|Parse error):' "$RUNNER_TEMP/upload.log" >/dev/null; then exit 1; fi

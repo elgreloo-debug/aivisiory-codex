@@ -2,6 +2,21 @@
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
 final class DatasetComparisonText {
+ public static function mismatch(array $fields,string $lang):string {
+  if($fields===['version'])return match($lang){
+   'ru'=>'Версии расчёта различаются. Выберите два отчёта с одной версией методики.',
+   'uk','ua'=>'Версії розрахунку різняться. Виберіть два звіти з однаковою версією методики.',
+   default=>'Calculation versions differ. Choose two reports that use the same method version.',
+  };
+  $keys=['service','url','scope','source','version','project_id','backlink_scope','content_context','metrics','target_url'];
+  [$prefix,$values]=match($lang){
+   'ru'=>['Проверьте параметры отчётов', ['сервис','URL','охват','источник','версия методики','проект','выборка обратных ссылок','контекст страницы','показатели','целевой URL']],
+   'uk','ua'=>['Перевірте параметри звітів',['сервіс','URL','охоплення','джерело','версія методики','проєкт','вибірка зворотних посилань','контекст сторінки','показники','цільовий URL']],
+   default=>['Check these report settings',['service','URL','scope','source','method version','project','backlink sample','page context','metrics','target URL']],
+  };
+  $labels=array_combine($keys,$values);
+  return $prefix.': '.implode(', ',array_map(static fn($key)=>$labels[$key]??$key,$fields));
+ }
  public static function get(string $lang):array {
   return match($lang){
    'ru'=>[

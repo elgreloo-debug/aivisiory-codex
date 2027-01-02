@@ -47,6 +47,7 @@ jobs:
           php -d zend.assertions=1 -d assert.exception=1 tests/decline_content_comparison_20261115.php
           php -d zend.assertions=1 -d assert.exception=1 tests/integration/dataset_comparison_20261105.php
           php -d zend.assertions=1 -d assert.exception=1 tests/history_matrix.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/history_mismatch_copy.php
           php -d zend.assertions=1 -d assert.exception=1 tests/history_group_options.php
           php -d zend.assertions=1 -d assert.exception=1 tests/history_context_display.php
           php -d zend.assertions=1 -d assert.exception=1 tests/history_readable_context.php

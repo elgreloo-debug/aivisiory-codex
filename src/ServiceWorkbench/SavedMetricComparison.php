@@ -65,7 +65,8 @@ final class SavedMetricComparison {
    $note=SavedDatasetScope::note($c['current']['service'],$lang);
    if($note!==null)$flat['limitations'][]=$note;
   }
-  if($c['mismatched_fields'])$flat['limitations'][]=implode(', ',$c['mismatched_fields']);
+  if($c['reason']==='IDENTITY_MISMATCH'&&$c['mismatched_fields']===['version'])$flat['reason']=DatasetComparisonText::mismatch(['version'],$lang);
+  elseif($c['mismatched_fields'])$flat['limitations'][]=DatasetComparisonText::mismatch($c['mismatched_fields'],$lang);
   $flat['limitations'][]=$t['scalar_filter'].': '.($c['filters']['metric']??'—');$flat['limitations'][]=$t['page'].': '.$c['page'].' · '.$t['scalar_items'].': '.$c['total_groups'];foreach(['scalar_scope','scalar_page_limit','unverified','no_charge'] as $key)$flat['limitations'][]=$t[$key];
   return ['id'=>$c['current']['id']??0,'created_at'=>gmdate('Y-m-d H:i:s'),'result'=>['service'=>'history','status'=>'PARTIAL','project_id'=>$project,'source'=>'PROJECT_STORED_REPORTS','observed_at'=>$c['current']['analyzed_at'],'url'=>null,'metric_provenance'=>[],'metrics'=>[],'detail'=>['metric_comparison'=>$flat],'checks'=>[],'recommendations'=>[],'limits'=>[$t['scalar_title']]]];
  }

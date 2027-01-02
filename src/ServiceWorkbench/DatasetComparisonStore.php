@@ -18,8 +18,23 @@ final class DatasetComparisonStore {
   $text=DatasetComparisonText::get($lang);$metricText=MetricText::labels($lang);$flat=['status'=>$text['states'][$comparison['status']],'status_code'=>$comparison['status'],'reason'=>$comparison['reason']===null?null:DatasetComparisonText::reason($comparison['reason'],$lang),'changes'=>[],'not_measured'=>[],'limitations'=>[]];
   $context=new ComparisonContextText($lang);
   $aggregate=$comparison['aggregate_comparison'];
+  if($aggregate['reason']==='IDENTITY_MISMATCH'&&$aggregate['mismatched_fields']===['version']){
+   $flat['reason']=DatasetComparisonText::mismatch(['version'],$lang);
+  }else{
   if($aggregate['reason']!==null)$flat['limitations'][]=ReportComparison::reasonText($aggregate['reason'],$lang);
-  if(!empty($aggregate['mismatched_fields']))$flat['limitations'][]=implode(', ',$aggregate['mismatched_fields']);
+  if(!empty($aggregate['mismatched_fields']))$flat['limitations'][]=DatasetComparisonText::mismatch($aggregate['mismatched_fields'],$lang);
+  }
+  $leftCurrency=$comparison['baseline']['currency']??null;
+  $rightCurrency=$comparison['current']['currency']??null;
+  if(in_array('CURRENCY_MISMATCH_OR_UNKNOWN',array_column($aggregate['not_measured'],'reason'),true)
+   &&is_string($leftCurrency)&&is_string($rightCurrency)&&$leftCurrency!==$rightCurrency
+   &&preg_match('/^[A-Z]{3}$/D',$leftCurrency)&&preg_match('/^[A-Z]{3}$/D',$rightCurrency)){
+   $flat['reason']=match($lang){
+    'ru'=>'Валюты отчётов различаются. Выберите два отчёта в одной валюте.',
+    'uk','ua'=>'Валюти звітів різняться. Виберіть два звіти в одній валюті.',
+    default=>'Report currencies differ. Choose two reports in the same currency.',
+   };
+  }
   foreach($aggregate['not_measured'] as $missing){$reason=$missing['reason'];if($comparison['reason']!=='REPORT_CONTEXT_NOT_COMPARABLE'&&$reason==='SOURCE_UNIT_OR_MEASUREMENT_MISMATCH')$reason='NOT_MEASURED';$flat['limitations'][]=($metricText[$missing['metric']]??$missing['metric']).': '.ReportComparison::reasonText($reason,$lang);}
   foreach(['timezone','property','filters','currency'] as $key){$left=$key==='currency'?$comparison['baseline']['currency']:($comparison['baseline']['source_context'][$key]??null);$right=$key==='currency'?$comparison['current']['currency']:($comparison['current']['source_context'][$key]??null);if($left!==$right)$flat['limitations'][]=$text['context_labels'][$key].': '.$context->value($left).' → '.$context->value($right);}
 
