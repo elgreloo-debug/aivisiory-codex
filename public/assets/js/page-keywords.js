@@ -202,6 +202,14 @@
 
   // Hold drafts only in the current tab. Each draft keeps its original revision.
   const pages=new Map();
+  // A single textarea serves every page. Consult the drafts at switch time,
+  // including an empty edit that would remove all saved phrases.
+  document.addEventListener('aiv:before-project-switch',event=>{
+    if(file.files.length){event.preventDefault();return;}
+    for(const page of pages.values()){
+      if(page.edit||page.busy==='save'){event.preventDefault();return;}
+    }
+  });
   const key=()=>JSON.stringify([selected.value,url.textContent]);
   const current=page=>pages.get(key())===page;
   let active=null;

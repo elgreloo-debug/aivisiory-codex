@@ -64,7 +64,7 @@ try {
         fgets(STDIN);
     }
 } finally {
-    foreach(['service_alerts','service_monitor_rules','user_notifications','service_runs','project_urls'] as $table)
+    foreach(['service_alerts','service_monitor_rules','user_notifications','page_keywords','service_runs','project_urls'] as $table)
         $f->db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$f->tenant]);
     $f->cleanup();
 }

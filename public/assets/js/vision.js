@@ -809,13 +809,17 @@ async function projectMenu(){
       else draftFields.delete(key);
       return true;
     };
-    const dirty=()=>draftFields.size>0||q('#audit-content[aria-busy=true],#project-audit[data-imported]')||
+    const dirty=()=>draftFields.size>0||
+      !document.dispatchEvent(new Event('aiv:before-project-switch',{cancelable:true}))||
+      q('#audit-content[aria-busy=true],#project-audit[data-imported]')||
       [...edited].some(field=>field.isConnected && (field.files?.length||
         (field.type!=='file' && field.value!==field.defaultValue)));
     document.addEventListener('input',event=>{
       const field=event.target;
       if(!field.matches('textarea,input[type=text],input[type=url],input[type=file],input:not([type]),input[type=number]')||
         field.form===form||field.closest('dialog'))return;
+      // The keyword editor tracks changes against each URL's saved revision.
+      if(field.id==='pk-terms'||field.id==='pk-file')return;
       if(!trackDraft(field)&&field.form?.method!=='get')edited.add(field);
     });
     if(audit){
