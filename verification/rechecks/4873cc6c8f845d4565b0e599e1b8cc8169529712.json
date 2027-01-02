@@ -1,0 +1,490 @@
+{
+    "target": "4873cc6c8f845d4565b0e599e1b8cc8169529712",
+    "affected": {
+        "factor": 27,
+        "service": 1,
+        "gates": 113
+    },
+    "changed_sources": {
+        "src/Seo/StoreExportPreflight.php": 28
+    },
+    "objects_by_source": {
+        "src/Seo/StoreExportPreflight.php": [
+            "factor/A24",
+            "factor/E02",
+            "factor/E05",
+            "factor/E09",
+            "factor/L15",
+            "factor/M01",
+            "factor/M02",
+            "factor/M03",
+            "factor/M04",
+            "factor/M05",
+            "factor/M06",
+            "factor/M07",
+            "factor/M08",
+            "factor/M09",
+            "factor/M10",
+            "factor/M11",
+            "factor/M12",
+            "factor/M13",
+            "factor/M14",
+            "factor/M15",
+            "factor/M16",
+            "factor/M17",
+            "factor/M18",
+            "factor/M19",
+            "factor/M20",
+            "factor/M21",
+            "factor/M22",
+            "service/schema"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex · проверка импорта магазина, повторного анализа и зависимых профилей GitHub Actions",
+    "jobs": {
+        "verification/brief-20261218/acceptance.md": {
+            "coverage": {
+                "factor/E09": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53237220742,
+                ".github/workflows/journey32.yml": 53237225766,
+                ".github/workflows/services32.yml": 53237237722,
+                ".github/workflows/seven33.yml": 53237239898
+            },
+            "results": {
+                "positive": "Содержание и структура. Повторно проверены условия для 1 объектов в пределах coverage. На версии 4873cc6c прошли профили customer-path, journey32, services32, seven33.",
+                "negative": "Для общей проверки выгрузок корректные записи M11, M18 и M22 приняты, повторные поля при верной контрольной сумме отклонены в трёх локалях. Ошибочный импорт сохранил черновик.",
+                "integration": "Проверены условия source_contract, specification. В локальной MySQL на тестовых данных магазина проверены сохранение конфликта, исправление, PDF и повторное открытие в Chromium, WebKit и Firefox. Внешние данные поставщика и физический iPhone остаются за рамками проверки."
+            },
+            "sources": []
+        },
+        "verification/eight-20261219/acceptance.md": {
+            "coverage": {
+                "factor/E02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/E05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/E09": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M17": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M19": [
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53237220742,
+                ".github/workflows/journey32.yml": 53237225766,
+                ".github/workflows/services32.yml": 53237237722,
+                ".github/workflows/shop33.yml": 53237242120
+            },
+            "results": {
+                "positive": "Связи и магазин. Повторно проверены условия для 5 объектов в пределах coverage. На версии 4873cc6c прошли профили customer-path, journey32, services32, shop33.",
+                "negative": "Для общей проверки выгрузок корректные записи M11, M18 и M22 приняты, повторные поля при верной контрольной сумме отклонены в трёх локалях. Ошибочный импорт сохранил черновик.",
+                "integration": "Проверены условия algorithm_and_counterexamples, source_contract, specification. В локальной MySQL на тестовых данных магазина проверены сохранение конфликта, исправление, PDF и повторное открытие в Chromium, WebKit и Firefox. Внешние данные поставщика и физический iPhone остаются за рамками проверки."
+            },
+            "sources": []
+        },
+        "verification/eight-20261219/review.json": {
+            "coverage": {
+                "factor/E02": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E05": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E09": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M11": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M17": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M18": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M19": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M22": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53237220742,
+                ".github/workflows/journey32.yml": 53237225766,
+                ".github/workflows/services32.yml": 53237237722,
+                ".github/workflows/shop33.yml": 53237242120
+            },
+            "results": {
+                "positive": "Связи и магазин. Повторно проверены условия для 8 объектов в пределах coverage. На версии 4873cc6c прошли профили customer-path, journey32, services32, shop33.",
+                "negative": "Для общей проверки выгрузок корректные записи M11, M18 и M22 приняты, повторные поля при верной контрольной сумме отклонены в трёх локалях. Ошибочный импорт сохранил черновик.",
+                "integration": "Проверены условия recommendation_ui_pdf_reanalysis. В локальной MySQL на тестовых данных магазина проверены сохранение конфликта, исправление, PDF и повторное открытие в Chromium, WebKit и Firefox. Внешние данные поставщика и физический iPhone остаются за рамками проверки."
+            },
+            "sources": []
+        },
+        "verification/flows-20261219/acceptance.md": {
+            "coverage": {
+                "factor/M12": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M13": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M14": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M20": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M21": [
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53237220742,
+                ".github/workflows/journey32.yml": 53237225766,
+                ".github/workflows/services32.yml": 53237237722,
+                ".github/workflows/shop33.yml": 53237242120
+            },
+            "results": {
+                "positive": "Коммерческие показатели. Повторно проверены условия для 5 объектов в пределах coverage. На версии 4873cc6c прошли профили customer-path, journey32, services32, shop33.",
+                "negative": "Для общей проверки выгрузок корректные записи M11, M18 и M22 приняты, повторные поля при верной контрольной сумме отклонены в трёх локалях. Ошибочный импорт сохранил черновик.",
+                "integration": "Проверены условия algorithm_and_counterexamples. В локальной MySQL на тестовых данных магазина проверены сохранение конфликта, исправление, PDF и повторное открытие в Chromium, WebKit и Firefox. Внешние данные поставщика и физический iPhone остаются за рамками проверки."
+            },
+            "sources": []
+        },
+        "verification/flows-20261219/review.json": {
+            "coverage": {
+                "factor/M12": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M13": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M14": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M20": [
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M21": [
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53237220742,
+                ".github/workflows/journey32.yml": 53237225766,
+                ".github/workflows/services32.yml": 53237237722,
+                ".github/workflows/shop33.yml": 53237242120
+            },
+            "results": {
+                "positive": "Коммерческие показатели. Повторно проверены условия для 5 объектов в пределах coverage. На версии 4873cc6c прошли профили customer-path, journey32, services32, shop33.",
+                "negative": "Для общей проверки выгрузок корректные записи M11, M18 и M22 приняты, повторные поля при верной контрольной сумме отклонены в трёх локалях. Ошибочный импорт сохранил черновик.",
+                "integration": "Проверены условия recommendation_ui_pdf_reanalysis. В локальной MySQL на тестовых данных магазина проверены сохранение конфликта, исправление, PDF и повторное открытие в Chromium, WebKit и Firefox. Внешние данные поставщика и физический iPhone остаются за рамками проверки."
+            },
+            "sources": []
+        },
+        "verification/resilience-20261218/review.json": {
+            "coverage": {
+                "service/schema": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53237220742,
+                ".github/workflows/customer-recovery.yml": 53237223260,
+                ".github/workflows/journey32.yml": 53237225766,
+                ".github/workflows/queue-alerts.yml": 53237230589,
+                ".github/workflows/retention-access.yml": 53237232943,
+                ".github/workflows/services32.yml": 53237237722,
+                ".github/workflows/wallet-recovery.yml": 53237244762
+            },
+            "results": {
+                "positive": "Надёжность сервисов. Повторно проверены условия для 1 объектов в пределах coverage. На версии 4873cc6c прошли профили customer-path, customer-recovery, journey32, queue-alerts, retention-access, services32, wallet-recovery.",
+                "negative": "Для общей проверки выгрузок корректные записи M11, M18 и M22 приняты, повторные поля при верной контрольной сумме отклонены в трёх локалях. Ошибочный импорт сохранил черновик.",
+                "integration": "Проверены условия repeat_cancel_retry, row_size_time_limits. В локальной MySQL на тестовых данных магазина проверены сохранение конфликта, исправление, PDF и повторное открытие в Chromium, WebKit и Firefox. Внешние данные поставщика и физический iPhone остаются за рамками проверки."
+            },
+            "sources": []
+        },
+        "verification/rules-20261218/review.json": {
+            "coverage": {
+                "service/schema": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53237220742,
+                ".github/workflows/journey32.yml": 53237225766,
+                ".github/workflows/service-rules.yml": 53237235312,
+                ".github/workflows/services32.yml": 53237237722
+            },
+            "results": {
+                "positive": "Правила 33 сервисов. Повторно проверены условия для 1 объектов в пределах coverage. На версии 4873cc6c прошли профили customer-path, journey32, service-rules, services32.",
+                "negative": "Для общей проверки выгрузок корректные записи M11, M18 и M22 приняты, повторные поля при верной контрольной сумме отклонены в трёх локалях. Ошибочный импорт сохранил черновик.",
+                "integration": "Проверены условия all_branch_oracles, complete_specification, recommendation_chain. В локальной MySQL на тестовых данных магазина проверены сохранение конфликта, исправление, PDF и повторное открытие в Chromium, WebKit и Firefox. Внешние данные поставщика и физический iPhone остаются за рамками проверки."
+            },
+            "sources": []
+        },
+        "verification/services32-20261218/review.json": {
+            "coverage": {
+                "service/schema": [
+                    "persistence_and_access",
+                    "invalid_empty_boundary"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53237220742,
+                ".github/workflows/customer-recovery.yml": 53237223260,
+                ".github/workflows/journey32.yml": 53237225766,
+                ".github/workflows/retention-access.yml": 53237232943,
+                ".github/workflows/services32.yml": 53237237722,
+                ".github/workflows/wallet-recovery.yml": 53237244762
+            },
+            "results": {
+                "positive": "Правила 33 сервисов. Повторно проверены условия для 1 объектов в пределах coverage. На версии 4873cc6c прошли профили customer-path, customer-recovery, journey32, retention-access, services32, wallet-recovery.",
+                "negative": "Для общей проверки выгрузок корректные записи M11, M18 и M22 приняты, повторные поля при верной контрольной сумме отклонены в трёх локалях. Ошибочный импорт сохранил черновик.",
+                "integration": "Проверены условия invalid_empty_boundary, persistence_and_access. В локальной MySQL на тестовых данных магазина проверены сохранение конфликта, исправление, PDF и повторное открытие в Chromium, WebKit и Firefox. Внешние данные поставщика и физический iPhone остаются за рамками проверки."
+            },
+            "sources": []
+        },
+        "verification/shop-20261219/acceptance.md": {
+            "coverage": {
+                "factor/A24": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/L15": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M06": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M07": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M08": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M09": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M10": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M11": [
+                    "specification"
+                ],
+                "factor/M12": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M13": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M14": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M15": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M16": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M17": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M18": [
+                    "specification"
+                ],
+                "factor/M19": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M20": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M21": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/M22": [
+                    "specification"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53237220742,
+                ".github/workflows/journey32.yml": 53237225766,
+                ".github/workflows/services32.yml": 53237237722,
+                ".github/workflows/shop33.yml": 53237242120
+            },
+            "results": {
+                "positive": "Магазин и разметка. Повторно проверены условия для 24 объектов в пределах coverage. На версии 4873cc6c прошли профили customer-path, journey32, services32, shop33.",
+                "negative": "Для общей проверки выгрузок корректные записи M11, M18 и M22 приняты, повторные поля при верной контрольной сумме отклонены в трёх локалях. Ошибочный импорт сохранил черновик.",
+                "integration": "Проверены условия source_contract, specification. В локальной MySQL на тестовых данных магазина проверены сохранение конфликта, исправление, PDF и повторное открытие в Chromium, WebKit и Firefox. Внешние данные поставщика и физический iPhone остаются за рамками проверки."
+            },
+            "sources": []
+        },
+        "verification/shop-20261219/review.json": {
+            "coverage": {
+                "factor/A24": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/L15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M07": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M11": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M15": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M16": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/M18": [
+                    "algorithm_and_counterexamples"
+                ],
+                "factor/M22": [
+                    "algorithm_and_counterexamples"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53237220742,
+                ".github/workflows/journey32.yml": 53237225766,
+                ".github/workflows/services32.yml": 53237237722,
+                ".github/workflows/shop33.yml": 53237242120
+            },
+            "results": {
+                "positive": "Магазин и разметка. Повторно проверены условия для 17 объектов в пределах coverage. На версии 4873cc6c прошли профили customer-path, journey32, services32, shop33.",
+                "negative": "Для общей проверки выгрузок корректные записи M11, M18 и M22 приняты, повторные поля при верной контрольной сумме отклонены в трёх локалях. Ошибочный импорт сохранил черновик.",
+                "integration": "Проверены условия algorithm_and_counterexamples, recommendation_ui_pdf_reanalysis. В локальной MySQL на тестовых данных магазина проверены сохранение конфликта, исправление, PDF и повторное открытие в Chromium, WebKit и Firefox. Внешние данные поставщика и физический iPhone остаются за рамками проверки."
+            },
+            "sources": []
+        },
+        "verification/tri-20261218/acceptance.md": {
+            "coverage": {
+                "service/schema": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53237220742,
+                ".github/workflows/journey32.yml": 53237225766,
+                ".github/workflows/pdf-visual.yml": 53237228199,
+                ".github/workflows/services32.yml": 53237237722
+            },
+            "results": {
+                "positive": "PDF по 27 сервисам. Повторно проверены условия для 1 объектов в пределах coverage. На версии 4873cc6c прошли профили customer-path, journey32, pdf-visual, services32.",
+                "negative": "Для общей проверки выгрузок корректные записи M11, M18 и M22 приняты, повторные поля при верной контрольной сумме отклонены в трёх локалях. Ошибочный импорт сохранил черновик.",
+                "integration": "Проверены условия visual_pdf_and_reading_order. В локальной MySQL на тестовых данных магазина проверены сохранение конфликта, исправление, PDF и повторное открытие в Chromium, WebKit и Firefox. Внешние данные поставщика и физический iPhone остаются за рамками проверки."
+            },
+            "sources": []
+        }
+    }
+}

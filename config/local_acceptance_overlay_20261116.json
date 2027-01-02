@@ -117,7 +117,7 @@
     "resilience:soak": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/worker-22a1411f/soak.json",
+      "evidence": "verification/worker-4873cc6c/soak.json",
       "next_action": "Повторить при изменении профиля или исходников. Рабочий сервер и внешние оповещения проверяются отдельно.",
       "previous_evidence": "verification/market-review-2555dcf1/operations.json"
     },
@@ -245,7 +245,7 @@
     "imports:schemas": {
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "verification/import-schemas-14f31de3/review.json",
+      "evidence": "verification/import-schemas-4873cc6c/review.json",
       "next_action": "Повторить матрицу при изменении форматов и правил. Реальные выгрузки проверяются отдельно по imports:real-examples."
     },
     "imports:factor-chain": {
