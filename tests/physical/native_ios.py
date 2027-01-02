@@ -1,5 +1,6 @@
 """Нативные действия в изолированной сессии Safari. Не читаем содержимое буфера."""
 import base64
+import json
 import re
 import time
 from selenium.webdriver.common.actions.action_builder import ActionBuilder
@@ -31,9 +32,9 @@ def audit(driver,lang,base,shot,record,save):
     def snap(name):
         time.sleep(.8)
         shot(driver,name)
-        note(name,metrics=js("""const v=visualViewport,e=document.activeElement,r=e.getBoundingClientRect();
-           return {height:v.height,scale:v.scale,offset:v.offsetTop,innerHeight,scrollY,
-             field:e.name||e.id, length:e.value?.length,top:r.top,bottom:r.bottom,lang:document.documentElement.lang}"""))
+        note(name,metrics=json.loads(js("""const v=visualViewport,e=document.activeElement,r=e.getBoundingClientRect();
+           return JSON.stringify({height:v.height,scale:v.scale,offset:v.offsetTop,innerHeight,scrollY,
+             field:e.name||e.id, length:e.value?.length,top:r.top,bottom:r.bottom,lang:document.documentElement.lang})""")))
     driver.get(base+'/login?lang='+lang)
     note('Сессия',capabilities={k:v for k,v in driver.capabilities.items() if k in (
         'browserName','platformName','platformVersion','automationName','appium:automationName','appium:platformVersion')})
@@ -45,17 +46,23 @@ def audit(driver,lang,base,shot,record,save):
     mobile('getAccessibilitySettings')
     mobile('isKeyboardShown')
     snap('01-до')
-    driver.find_element(By.NAME,'email').click()
+    def touch_email():
+        field=driver.find_element(By.NAME,'email')
+        pos=js("const r=arguments[0].getBoundingClientRect();return [Math.round(r.x+r.width/2),Math.round(r.y+r.height/2)]",field)
+        actions=ActionBuilder(driver,mouse=PointerInput('touch','email'))
+        actions.pointer_action.move_to_location(*pos).click()
+        actions.perform()
+    touch_email()
     snap('02-поле')
     def keyboard():
         return js('return screen.width===390 && screen.height===844 && visualViewport.scale===1 && visualViewport.height>420 && visualViewport.height<455')
     if keyboard():
         mobile('tap',x=20,y=580)
         snap('03-клавиша')
-        mobile('tap',x=90,y=200)
+        mobile('tap',x=24,y=239)
         snap('04-фон')
     if not keyboard():
-        driver.find_element(By.NAME,'email').click()
+        touch_email()
         time.sleep(.7)
     mobile('isKeyboardShown')
     attempt('GET is_keyboard_shown',lambda:extension('GET','appium/device/is_keyboard_shown'))
@@ -63,24 +70,54 @@ def audit(driver,lang,base,shot,record,save):
         try:
             extension('POST','context',{'name':'NATIVE_APP'})
             for key in ['XCUIElementTypeKeyboard','XCUIElementTypeKey','XCUIElementTypeButton']:
-                attempt('Найти '+key,lambda:len(driver.find_elements('class name',key)))
-            for name in ['Next','Go','Done','Search','Next keyboard','Paste']:
+                attempt('Найти '+key,lambda:len(extension('POST','elements',{'using':'class name','value':key})))
+            for name in ['Next','Go','go','Done','Search','Next keyboard','Paste','VoiceOver','Switch to next keyboard']:
                 attempt('Элемент '+name,lambda:len(driver.find_elements('accessibility id',name)))
         finally:
             extension('POST','context',{'name':original})
     text='Проверка' if lang=='ru' else 'Перевірка'
     encoded=base64.b64encode(text.encode()).decode()
     attempt('POST set_clipboard',lambda:extension('POST','appium/device/set_clipboard',{'content':encoded,'contentType':'plaintext'}))
+    clipboard_set=log[-1].get('accepted')
     mobile('setPasteboard',content=text,encoding='utf-8')
+    if clipboard_set and keyboard() and original and 'NATIVE_APP' in (contexts or []):
+        mobile('touchAndHold',x=83,y=268,duration=1.2)
+        try:
+            extension('POST','context',{'name':'NATIVE_APP'})
+            def paste():
+                entries=driver.find_elements('accessibility id','Paste')
+                if entries:
+                    entries[0].click()
+                return len(entries)
+            attempt('Системная вставка',paste)
+        finally:
+            extension('POST','context',{'name':original})
+        note('Контроль вставки',matches=js('return document.activeElement.value?.includes(arguments[0])===true',text))
+        snap('04b-вставка')
     if keyboard():
-        mobile('tap',x=41,y=530)
+        mobile('tap',x=44,y=805)
+        snap('04c-раскладка')
+        mobile('tap',x=44,y=805)
+        snap('04d-раскладка')
+
+    if keyboard():
+        mobile('tap',x=68,y=530)
         snap('05-следующее')
         mobile('tap',x=340,y=744)
         snap('06-переход')
     mobile('hideKeyboard')
     driver.get(base+'/login?lang='+lang)
-    mobile('backgroundApp',seconds=2)
+    touch_email()
+    time.sleep(.8)
+    if keyboard():
+        mobile('tap',x=20,y=580)
+    snap('06b-до-ухода')
+    draft=js('return document.querySelector("input[name=email]").value')
+    mobile('backgroundApp',seconds=3)
+    note('Черновик',preserved=bool(draft) and js('return document.querySelector("input[name=email]").value===arguments[0]',draft))
     attempt('07-возврат',lambda:snap('07-возврат'))
+    mobile("hideKeyboard")
+    time.sleep(.8)
     def pinch():
         first=PointerInput('touch','left')
         second=PointerInput('touch','right')
