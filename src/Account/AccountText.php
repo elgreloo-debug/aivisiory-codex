@@ -6,6 +6,7 @@ final class AccountText {
  public static function get(string $locale):array {
   return match(self::locale($locale)) {
    'ru'=>[
+    'language'=>'Язык',
     'login'=>'Вход в AIVisiory','register'=>'Создать аккаунт','forgot'=>'Восстановить пароль','verify'=>'Подтвердить email','reset'=>'Задать новый пароль','resend'=>'Повторить письмо подтверждения',
     'intro_login'=>'Войдите, чтобы управлять проектами и анализами.','intro_register'=>'Создайте личный кабинет и подтвердите email. Кошелёк создаётся с нулевым балансом.',
     'intro_forgot'=>'Укажите email аккаунта. Если восстановление доступно, мы подготовим письмо со ссылкой на один час.',
@@ -24,6 +25,7 @@ final class AccountText {
     'mail_reset_text'=>'Для изменения пароля откройте ссылку. Ссылка действует один час. Если вы не запрашивали изменение, не используйте её.',
    ],
    'uk'=>[
+    'language'=>'Мова',
     'login'=>'Вхід до AIVisiory','register'=>'Створити обліковий запис','forgot'=>'Відновити пароль','verify'=>'Підтвердити email','reset'=>'Установити новий пароль','resend'=>'Повторити лист підтвердження',
     'intro_login'=>'Увійдіть, щоб керувати проєктами й аналізами.','intro_register'=>'Створіть особистий кабінет і підтвердьте email. Гаманець створюється з нульовим балансом.',
     'intro_forgot'=>'Укажіть email облікового запису. Якщо відновлення доступне, ми підготуємо лист із посиланням на одну годину.',
@@ -42,6 +44,7 @@ final class AccountText {
     'mail_reset_text'=>'Щоб змінити пароль, відкрийте посилання. Воно діє одну годину. Якщо ви не запитували зміну, не використовуйте його.',
    ],
    default=>[
+    'language'=>'Language',
     'login'=>'Sign in to AIVisiory','register'=>'Create an account','forgot'=>'Recover your password','verify'=>'Verify your email','reset'=>'Set a new password','resend'=>'Resend verification email',
     'intro_login'=>'Sign in to manage your projects and analyses.','intro_register'=>'Create your account and verify your email. Your wallet starts with a zero balance.',
     'intro_forgot'=>'Enter your account email. If recovery is available, we will queue an email with a link valid for one hour.',

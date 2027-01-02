@@ -8,6 +8,7 @@ try{
  foreach(['en','ru','uk'] as $locale){
   foreach(['login','register','forgot','verify','reset','resend'] as $mode){
    $normal=AccountPage::render($mode,$locale,str_repeat('a',64));$dom=new DOMDocument();$dom->loadHTML($normal);$xp=new DOMXPath($dom);
+   av($xp->evaluate('string(//header/nav/@aria-label)')===['en'=>'Language','ru'=>'Язык','uk'=>'Мова'][$locale]);
    av($dom->getElementsByTagName('form')->length===1&&!str_contains($normal,'/google-login-start'));
    av($xp->evaluate('string(//input[@name="csrf"]/@value)')===str_repeat('a',64));
   }
