@@ -62,6 +62,10 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
             assert call(mode='service_pages',service='schema',project_id=99999999).status==403
             assert call(mode='service_pages',service='missing').status==422
             assert call(mode='save_page',url='/denied',csrf='invalid').status==403
+            for invalid in ('2','invalid',''):
+                assert call(mode='service_pages',service='schema',exact=invalid,q='/shared-product').status==422
+            assert call(mode='service_pages',service='schema',exact='1',q='').status==422
+            assert not call(mode='service_pages',service='schema',exact='1',q='https://large.example/SHARED-product').json()['rows']
             batch=call(mode='save',urls='\n'.join('/batch-'+str(i) for i in range(14)))
             assert batch.json()['saved_count']==14
             for invalid in (0,-1,101,'1.5','invalid'):
@@ -162,6 +166,28 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
             expect(inventory.get_by_text('Access to the page list was denied.')).to_be_visible()
             other.close()
             page.bring_to_front()
+            # The exact URL may be older than every subpage matching its prefix.
+            assert call(mode='save',urls='\n'.join('/shared-product/'+str(i) for i in range(12))).json()['saved_count']==12
+            search.fill('batch-')
+            expect(panel.locator('li')).to_have_count(10)
+            unchanged=counts()
+            panel.locator('form input').fill('/shared-product')
+            panel.locator('form button').click()
+            expect(search).to_have_value('https://large.example/shared-product')
+            expect(panel.locator('li')).to_have_count(1)
+            expect(item.locator('a')).to_have_attribute('href',re.compile('service_report_id='+latest+r'(?:&|#|$)'))
+            expect(item.locator('button')).to_have_attribute('aria-pressed','true')
+            assert counts()==unchanged
+            print('PASS existing URL and its exact report stay visible among 12 similar paths',flush=True)
+            panel.get_by_role('button',name='All pages',exact=True).press('Enter')
+            expect(search).to_be_focused()
+            expect(search).to_have_value('')
+            expect(panel.locator('li')).to_have_count(10)
+            search.fill('shared-product')
+            expect(panel.locator('li').first).to_contain_text('/shared-product/11')
+            panel.get_by_text('Show more',exact=False).click()
+            expect(panel.locator('li')).to_have_count(13)
+            item=panel.locator('li').filter(has=page.get_by_role('button',name='https://large.example/shared-product',exact=True))
             item.locator('a').press('Enter')
             page.wait_for_url('**/*#service-heading')
             expect(page.locator('#service-content h3').first).to_be_focused()

@@ -49,6 +49,56 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 expect(guide).to_be_hidden()
                 assert counts()==before
                 print('PASS',engine,lang,'35 empty service hints, input focus, no automatic jobs or charges',flush=True)
+            # A new owner starts without accessible projects. Submit the real dashboard form.
+            from local_browser_fixture import fixture
+            setup="""$f->db->prepare('UPDATE projects SET archived_at=NOW() WHERE tenant_id=?')->execute([$f->tenant]);"""
+            cleanup="""
+                $f->db->prepare('DELETE FROM project_urls WHERE tenant_id=?')->execute([$f->tenant]);
+                $all=$f->db->prepare('SELECT id FROM projects WHERE tenant_id=?');
+                $all->execute([$f->tenant]);
+                $f->projects=$all->fetchAll(PDO::FETCH_COLUMN);
+            """
+            script=fixture.replace('// CLI_FIXTURE_SETUP',setup).replace('$f->cleanup();',cleanup+'$f->cleanup();')
+            for lang in ('ru','uk','en'):
+                with subprocess.Popen([os.environ['PHP_BIN'],'-r',script],stdin=subprocess.PIPE,
+                                      stdout=subprocess.PIPE,text=True) as owner:
+                    try:
+                        sid,csrf,_=json.loads(owner.stdout.readline())
+                        page.context.clear_cookies()
+                        page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
+                        assert page.goto(f'{base}/aivisiory/dashboard?lang={lang}').ok
+                        host=f'first-{lang}.example'
+                        form=page.locator('#create-site .create-project')
+                        form.locator('#hostname').fill(host)
+                        with page.expect_navigation(wait_until='domcontentloaded') as result:
+                            form.locator('button[type=submit]').first.click()
+                        assert result.value.ok
+                        created=parse_qs(urlsplit(page.url).query)['project_id'][0]
+                        home='https://'+host+'/'
+                        expect(page.locator('#selected-url')).to_have_text(home)
+                        inventory=page.locator('#service-pages-shared')
+                        details=page.locator('#service-workbench > details').first
+                        if not details.evaluate('e=>e.open'):
+                            details.locator(':scope > summary').click()
+                        inventory.locator('summary').click()
+                        expect(inventory.locator('li button')).to_have_text(home)
+                        inventory.locator('form input').fill('/catalog')
+                        inventory.locator('form button').click()
+                        expect(inventory.locator('li button')).to_have_text([home+'catalog',home])
+                        expect(page.locator('#selected-url')).to_have_text(home)
+                        for service in services:
+                            response=page.request.post(base+'/aivisiory/url-intake',form=dict(
+                                project_id=created,csrf=csrf,service=service,mode='service_pages'))
+                            assert response.ok
+                            items=response.json()['rows']
+                            assert [row['url'] for row in items]==[home+'catalog',home]
+                            assert all(row['report_id'] is None for row in items)
+                        assert counts()==before
+                        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                        print('PASS',engine,lang,'new project, home and catalog pending in all 35 services, no charges',flush=True)
+                    finally:
+                        owner.stdin.close()
+                        assert owner.wait(timeout=10)==0
             browser.close()
     finally:
         proc.stdin.close()

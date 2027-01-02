@@ -11,6 +11,8 @@ final class ServicePages {
         $service=$query['service']??null;
         $term=$query['q']??'';
         $sort=$query['sort']??'new';
+        $exact=$query['exact']??'0';
+        if(!in_array($exact,['0','1'],true)||($exact==='1'&&$term===''))throw new \InvalidArgumentException('INVALID_FILTER');
         // Normal requests load ten rows. Refreshes can batch already visible pages.
         $limit=filter_var($query['limit']??10,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>100]]);
         $cursor=filter_var($query['cursor']??0,FILTER_VALIDATE_INT,['options'=>['min_range'=>0]]);
@@ -24,7 +26,11 @@ final class ServicePages {
             $where.=$sort==='new'?' AND u.id < ?':' AND u.id > ?';
             $args[]=$cursor;
         }
-        if(trim($term)!==''){
+        if($exact==='1'){
+            $where.=' AND u.url_hash=UNHEX(SHA2(?,256)) AND BINARY u.url=BINARY ?';
+            $args[]=$term;
+            $args[]=$term;
+        }elseif(trim($term)!==''){
             $where.=' AND LOCATE(?,u.url)>0';
             $args[]=trim($term);
         }

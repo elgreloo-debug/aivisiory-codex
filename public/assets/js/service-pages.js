@@ -28,6 +28,8 @@ export function mountPages(service,t){
   sort.setAttribute('aria-label',t('Порядок добавления','Порядок додавання','Date added'));
   add(sort,'option',t('Сначала новые','Спочатку нові','Newest first')).value='new';
   add(sort,'option',t('Сначала старые','Спочатку старі','Oldest first')).value='old';
+  const reset=add(controls,'button',t('Все страницы','Усі сторінки','All pages'));
+  reset.type='button';reset.className='secondary';reset.hidden=true;
   const title=add(panel,'strong');
   const state=add(panel,'div');state.setAttribute('role','status');
   const retry=add(panel,'button',t('Обновить список','Оновити список','Refresh list'));
@@ -45,7 +47,7 @@ export function mountPages(service,t){
   start.onclick=()=>input.focus();
   const list=add(panel,'ul');
   list.id='shared-page-results';
-  for(const el of [search,sort,retry])el.setAttribute('aria-controls',list.id);
+  for(const el of [search,sort,retry,reset])el.setAttribute('aria-controls',list.id);
   function returnFocus(trigger,destination){
     if(!trigger||!panel.open)return;
     if(document.activeElement===trigger||document.activeElement===document.body)
@@ -129,7 +131,8 @@ export function mountPages(service,t){
     }
     for(const stale of current.values())stale.remove();
   }
-  const filterKey=()=>JSON.stringify([service.value,search.value,sort.value]);
+  let exact=false;
+  const filterKey=()=>JSON.stringify([service.value,search.value,sort.value,exact]);
   let applied,refreshTimer,refreshPending=false;
   async function load(cursor=0,refresh=false){
     if(!cursor){
@@ -157,7 +160,7 @@ export function mountPages(service,t){
       let result;
       do{
         const limit=Math.min(100,visible-rows.length);
-        result=await request({mode:'service_pages',service:service.value,q:search.value,sort:sort.value,
+        result=await request({mode:'service_pages',service:service.value,q:search.value,sort:sort.value,exact:exact?'1':'0',
           cursor:result?result.next:cursor,limit},controller.signal);
         if(token!==generation)return;
         rows.push(...result.rows);
@@ -214,7 +217,12 @@ export function mountPages(service,t){
   if(!Number(selected.value)&&new URLSearchParams(location.search).has('focus_service'))panel.open=true;
   more.onclick=()=>load(next);
   sort.onchange=()=>load();
+  reset.onclick=()=>{
+    exact=false;reset.hidden=true;search.value='';search.focus();load();
+  };
   search.oninput=()=>{
+    retry.hidden=true;
+    exact=false;reset.hidden=true;
     guide.hidden=true;
     ++generation;controller?.abort();clearTimeout(timer);more.disabled=true;
     timer=setTimeout(()=>load(),250);
@@ -236,7 +244,7 @@ export function mountPages(service,t){
   form.onsubmit=async event=>{
     event.preventDefault();
     if(save.disabled)return;
-    const url=input.value;
+    const url=input.value,submitted=filterKey();
     const trigger=document.activeElement===save?save:null;
     save.disabled=true;form.setAttribute('aria-busy','true');note.textContent=loading;
     try{
@@ -245,8 +253,13 @@ export function mountPages(service,t){
       if(input.value===url)input.value='';
       note.textContent=data.added?t('Добавлено во все сервисы.','Додано до всіх сервісів.','Added to all services.'):
         t('Страница уже есть в проекте.','Сторінка вже є в проєкті.','Page already saved.');
-      search.value='';sort.value='new';
       by('url-filter')?.requestSubmit();
+      if(filterKey()!==submitted){refresh();return;}
+      // A duplicate may be far below the first batch or share its prefix with many child URLs.
+      exact=!data.added;
+      reset.hidden=!exact;
+      search.value=exact?data.url:'';
+      if(!exact)sort.value='new';
       load();
     }catch(e){
       if(denied(e))return;
