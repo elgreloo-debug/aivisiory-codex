@@ -107,6 +107,25 @@ def ledger(project):
     failures.append(('M11',changed(files,'M11',duplicate_item)))
     failures.append(('M11',changed(files,'M11',rounded_price)))
     failures.append(('M22',changed(files,'M22',lambda d,m:d['rows'][0].update(at=d['rows'][0]['at'][:-1]+'.123Z'))))
+    # Correct checksums do not resolve contradictory values. Include an escaped
+    # spelling of the same field, a manifest and a native Merchant wrapper.
+    conflicts=[]
+    for factor, key, alias in [('M11','price','price'), ('M18','status',r'stat\u0075s'),
+                               ('M22','event','event')]:
+        name = factor + '.json'
+        manifest = factor + '.manifest.json'
+        raw = files[name].replace(f'"{key}":', f'"{alias}":"other","{key}":', 1)
+        assert raw != files[name]
+        meta = json.loads(files[manifest])
+        meta['sha256'] = hashlib.sha256(raw.encode()).hexdigest()
+        conflicts.append((factor, {**files, name:raw, manifest:json.dumps(meta)}))
+    for factor, original, name, field in [('M18',files,'M18.manifest.json','status'),
+                                  ('M11',native,'large.example-M11.json','feed_price')]:
+        conflicts.append((factor,
+                          {**original, name:'{"'+field+'":"other",'+original[name][1:]}))
+    for factor, invalid in conflicts:
+        prepare(invalid, 'invalid_source')
+    failures.extend((factor, invalid, True) for factor, invalid in conflicts)
     return files, native, expected, data['controls'], failures
 
 
@@ -229,11 +248,14 @@ def run(page, landing, lang, data, seen):
         page.fill('#service-html',html)
         if not fixed:
             initial = draft.input_value()
-            for factor,bad in failures:
+            for factor,bad,*duplicate in failures:
                 upload(page,bad)
                 message=panel.locator('[role=status]').inner_text()
                 assert panel.locator('input').get_attribute('aria-invalid')=='true',factor
                 assert factor in message,(factor,message)
+                if duplicate:
+                    assert {'ru':'повторяется поле','ua':'повторюється поле',
+                            'en':'field appears twice'}[lang] in message, message
                 assert all(s not in message for s in ('AX-108','trial-order','example.invalid',url))
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
                 assert draft.input_value()==initial and page.input_value('#service-html')==html

@@ -95,3 +95,15 @@ foreach([null,false,1,['Organization']] as $badType){
  if($individualOffer->invoke(null,['@type'=>['Offer',$badType]]))throw new RuntimeException('Mixed Offer type accepted');
 }
 echo "PASS single Offer binding for M11 and M18, independent M22 funnel\n";
+
+// Colons and escaped quotes inside a string are not JSON field separators.
+$escaped=['url'=>'https://example.org:8443/a:b','note'=>'"status":"first"\\','items'=>[['sku'=>'a:b'],['sku'=>'c:d']]];
+$decode=[\AIVisiory\Seo\StoreExportPreflight::class,'decode'];
+if($decode(json_encode($escaped,JSON_THROW_ON_ERROR))!==$escaped)throw new RuntimeException('Escaped values rejected');
+foreach(['{"rows":[{"status":"A","stat\u0075s":"B"}]}','{"rows":{"0":{"sku":"a"}}}',
+         '{"rows":[{"event":"a","event":"a"}]}','{"price":"1","price":"2"}'] as $raw){
+ try{$decode($raw);}
+ catch(InvalidArgumentException $e){if($e->getMessage()==='ambiguous_fields')continue;throw $e;}
+ throw new RuntimeException('Ambiguous shop JSON accepted');
+}
+echo "PASS escaped values, repeated and escaped field names, numeric object instead of rows\n";

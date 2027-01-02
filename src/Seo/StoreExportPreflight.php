@@ -43,9 +43,33 @@ final class StoreExportPreflight {
   [$whole,$fraction]=explode('.',(string)$value,2)+[1=>''];
   return (ltrim($whole,'0')?:'0').'.'.rtrim($fraction,'0');
  }
+ // Each object member has one colon outside strings. A decoded duplicate loses
+ // at least one member, even if the names used different Unicode escapes.
+ public static function decode(string $json,int $depth=12):mixed {
+  $data=json_decode($json,true,$depth,JSON_THROW_ON_ERROR);
+  $members=0;
+  for($i=0,$n=strlen($json);$i<$n;$i++){
+   if($json[$i]===':')$members++;
+   elseif($json[$i]==='"'){
+    while(++$i<$n){
+     if($json[$i]==='"')break;
+     if($json[$i]==='\\')$i++;
+    }
+   }
+  }
+  self::guard($members===self::members($data),'ambiguous_fields');
+  return $data;
+ }
+ private static function members(mixed $value):int {
+  if(!is_array($value))return 0;
+  // A numeric-keyed object must not substitute for a list of rows.
+  $count=array_is_list($value)?0:count($value);
+  foreach($value as $child)if(is_array($child))$count+=self::members($child);
+  return $count;
+ }
  public static function check(array $m,string $bytes,int $now):array {
   self::guard(strlen($bytes)<=1048576&&($m['sha256']??null)===hash('sha256',$bytes),'digest');
-  $export=json_decode($bytes,true,12,JSON_THROW_ON_ERROR);
+  $export=self::decode($bytes);
   self::guard(is_array($export)&&isset($export['rows'])&&is_array($export['rows'])&&array_is_list($export['rows'])&&$export['rows']!==[],'rows');
   \AIVisiory\ServiceWorkbench\Input::clean($export);
   $kind=$m['factor']??null;

@@ -27,7 +27,7 @@ function loadStorePair(string $dir,string $id):array {
     $path="$dir/$id.manifest.json";
     if($id==='M11'&&!file_exists($path)&&!is_link($path)){
         // Native "M11 · JSON" download. Keep the exact original string covered by the digest.
-        $d=json_decode($json,true,16,JSON_THROW_ON_ERROR);
+        $d=StoreExportPreflight::decode($json,16);
         $pair=$d['exports']['M11']??null;
         $m=$pair['manifest']??null;
         if(!is_array($m)||!is_string($pair['json']??null)||count($pair)!==2||
@@ -36,7 +36,7 @@ function loadStorePair(string $dir,string $id):array {
            ($d['feed_currency']??null)!==($m['currency']??null))throw new InvalidArgumentException('merchant');
         return $pair;
     }
-    $manifest=json_decode(storeBytes($path,65536),true,12,JSON_THROW_ON_ERROR);
+    $manifest=StoreExportPreflight::decode(storeBytes($path,65536));
     return compact('manifest','json');
 }
 

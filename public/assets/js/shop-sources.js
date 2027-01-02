@@ -3,6 +3,31 @@ const limit=1048576;
 const encoder=new TextEncoder();
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const check=(ok,code='format')=>{if(!ok)throw new Error(code);};
+// Compare structural colons with retained keys. JSON.parse alone silently
+// overwrites repeated fields, including keys spelled with Unicode escapes.
+function parseSource(raw){
+  check(typeof raw==='string');
+  const value=JSON.parse(raw);
+  let members=0;
+  for(let i=0;i<raw.length;i++){
+    if(raw[i]===':')members++;
+    else if(raw[i]==='"'){
+      while(++i<raw.length){
+        if(raw[i]==='"')break;
+        if(raw[i]==='\\')i++;
+      }
+    }
+  }
+  function count(item,depth){
+    if(!item||typeof item!=='object')return;
+    check(depth<15);
+    if(!Array.isArray(item))members-=Object.keys(item).length;
+    for(const child of Object.values(item))count(child,depth+1);
+  }
+  count(value,0);
+  check(members===0,'ambiguous');
+  return value;
+}
 function fields(record,allowed){
   check(object(record)&&Object.keys(record).every(key=>allowed.includes(key)));
 }
@@ -63,7 +88,7 @@ function verifyFunnel(m,rows){
 async function pair(files,id,project,url){
   const raw=files.get(id+'.json');
   check(raw,'files');
-  const exportData=JSON.parse(raw);
+  const exportData=parseSource(raw);
   let manifest,json;
   if(id==='M11' && !files.has('M11.manifest.json')){
     if(object(exportData)&&Array.isArray(exportData.rows))throw Object.assign(new Error('missing'),{source:'M11.manifest.json'});
@@ -76,10 +101,10 @@ async function pair(files,id,project,url){
       exportData.feed_currency===manifest.currency&&exportData.feed_sku===manifest.sku);
   }else{
     check(files.has(id+'.manifest.json'),'files');
-    manifest=JSON.parse(files.get(id+'.manifest.json'));
+    manifest=parseSource(files.get(id+'.manifest.json'));
     json=raw;
   }
-  const data=JSON.parse(json);
+  const data=json===raw?exportData:parseSource(json);
   const common=['factor','project','page_url','captured_at','source'];
   const extra={M11:['sku','variant','price','currency'],M18:['sku','warehouse','status'],
     M22:['from','to','cohort','funnel']}[id];
@@ -216,6 +241,7 @@ export function mountShopSources(service,t){
     stock:t('Сверьте наличие товара с файлом описания.','Звірте наявність товару з файлом опису.','Check stock availability against the manifest.'),
     period:t('Проверьте период и группу посетителей.','Перевірте період і групу відвідувачів.','Check the date range and visitor group.'),
     sequence:t('Проверьте порядок этапов покупки для каждого визита.','Перевірте послідовність етапів купівлі для кожного візиту.','Check the order of purchase stages for each visit.'),
+    ambiguous:t('В записи JSON повторяется поле. Сохраните каждое поле один раз и повторите импорт.','У записі JSON повторюється поле. Збережіть кожне поле один раз і повторіть імпорт.','A JSON field appears twice. Keep one value per field and import again.'),
     duplicate:t('Событие или заказ учтены дважды.','Подію або замовлення враховано двічі.','An event or order was counted twice.'),
     totals:t('Количество событий по этапам расходится с итогами.','Кількість подій за етапами не збігається з підсумками.','Stage counts differ from the totals.'),
     files:t('Проверьте список и имена файлов.','Перевірте список і назви файлів.','Check the list and file names.'),
