@@ -12,7 +12,7 @@ function pdfCompact(string $text):string{return preg_replace('/\s+/u','',$text);
 function inspectCatalog(string $file,string $lang,array $fields):int{
     $bytes=file_get_contents($file);
     $locale=$lang==='ua'?'uk':$lang;
-    pdfCheck(str_contains($bytes,"/Lang ($locale)")&&!str_contains($bytes,'pdfuaid:'),"$file metadata");
+    pdfCheck(str_contains($bytes,"/Lang ($locale)")&&str_contains($bytes,'<pdfuaid:part xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/">1</pdfuaid:part>'),"$file PDF/UA metadata");
     $xml=new DOMDocument();
     pdfCheck($xml->loadXML(pdfRead('pdftotext -bbox-layout -enc UTF-8',$file).' ',LIBXML_NONET),"$file bbox");
     $pages=$xml->getElementsByTagName('page');

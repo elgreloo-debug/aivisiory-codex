@@ -175,10 +175,9 @@ if(!empty($r['detail']['allocations'])&&is_array($r['detail']['allocations'])){$
    '<dc:title><rdf:Alt><rdf:li xml:lang="x-default">'.$xml($documentTitle).'</rdf:li></rdf:Alt></dc:title>' .
    '<dc:language><rdf:Bag><rdf:li>'.$pdfLanguage.'</rdf:li></rdf:Bag></dc:language>' .
    '</rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>';
-  // Allow conformance checks on isolated CLI specimens only. No claim on customer files.
-  if(PHP_SAPI==='cli'&&defined('AIVISIORY_PDF_UA_TEST_SPECIMEN')&&AIVISIORY_PDF_UA_TEST_SPECIMEN===true){
-   $xmp=str_replace('</rdf:Description>','<pdfuaid:part xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/">1</pdfuaid:part></rdf:Description>',$xmp);
-  }
+  // Tagged output is identical in test and customer contexts. Identify its
+  // conformance level in XMP so readers and validators can discover PDF/UA-1.
+  $xmp=str_replace('</rdf:Description>','<pdfuaid:part xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/">1</pdfuaid:part></rdf:Description>',$xmp);
   $metadata=$put($stream($xmp,'/Type /Metadata /Subtype /XML'));
   $info=$put('<< /Title <FEFF'.$unicodeHex($labels[0].' #'.$saved['id'].' — '.$name).'> /Creator (AIVisiory) >>');
   $objs[$catalog-1]='<< /Type /Catalog /Pages '.$pageTree.' 0 R /StructTreeRoot '.$structRoot.' 0 R /MarkInfo << /Marked true >> /Lang ('.$pdfLanguage.') /Metadata '.$metadata.' 0 R /ViewerPreferences << /DisplayDocTitle true >> >>';$objs[$pageTree-1]='<< /Type /Pages /Kids ['.implode(' ',array_map(static fn($id)=>$id.' 0 R',$kids)).'] /Count '.count($kids).' >>';$pdf="%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";$offsets=[0];foreach($objs as $i=>$obj){$offsets[]=strlen($pdf);$pdf.=($i+1)." 0 obj\n".$obj."\nendobj\n";}$start=strlen($pdf);$pdf.="xref\n0 ".(count($objs)+1)."\n0000000000 65535 f \n";foreach(array_slice($offsets,1) as $off)$pdf.=sprintf('%010d 00000 n ',$off)."\n";$pdf.='trailer << /Size '.(count($objs)+1).' /Root '.$catalog.' 0 R /Info '.$info." 0 R >>\nstartxref\n".$start."\n%%EOF\n";return $pdf;

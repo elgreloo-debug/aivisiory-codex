@@ -37,7 +37,7 @@ foreach(['catalog'=>125,'extra'=>36] as $dir=>$count){
         $test=$target.'/'.basename($original);
         pdfCheck(!isset($seen[$test])&&is_file($test),$test);
         $seen[$test]=true;
-        pdfCheck(!str_contains(file_get_contents($original),'pdfuaid:'),'unexpected declaration');
+        pdfCheck(str_contains(file_get_contents($original),'pdfuaid:part'),'missing customer PDF/UA declaration');
         pdfCheck(str_contains(file_get_contents($test),'pdfuaid:part'),'missing specimen marker');
         $text=pdfRead('pdftotext',$original);
         $actual=pdfRead('pdftotext',$test);
