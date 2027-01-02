@@ -21,7 +21,7 @@ from selenium.webdriver.common.actions.action_builder import ActionBuilder
 from selenium.webdriver.common.actions.pointer_input import PointerInput
 from catalog import api, devices, OUT, record
 
-PORT={'RU':8123,'UA':8124}[os.getenv('AV_MODE','RU')]
+PORT={'RU':8123,'UA':8124}[os.getenv('AV_MODE','RU')]+(10 if os.getenv('AV_KEYBOARD')=='yes' else 0)
 BASE=f'http://bs-local.com:{PORT}/aivisiory'
 HUB='https://hub-cloud.browserstack.com/wd/hub'
 EXTRA=['account-security','analysis-workspace','project-effectiveness','project-seo-comparison',

@@ -30,11 +30,25 @@ def check(driver,login,paths,lang,base,shot,record,save):
           button:box(e.closest('form')?.querySelector('button[type=submit]')),lang:document.documentElement.lang,
           locale:navigator.language,agent:navigator.userAgent,length:e.value.length})""",selector))
         values['viewport']=js("return document.querySelector('meta[name=viewport]').content")
+        values['frames']=json.loads(js('return JSON.stringify(window.avFrames||[])'))
+        js('window.avFrames=[]')
         events.append(dict(name=name,**values))
         record('viewport',events)
         shot(driver,name)
+    def watch(css):
+        js("""const e=document.querySelector(arguments[0]); window.avFrames=[];
+          const start=performance.now();
+          function sample(now){
+            const v=visualViewport,b=e.getBoundingClientRect();
+            window.avFrames.push([Math.round(now-start),v.scale,v.height,v.offsetTop,innerHeight,scrollY,
+                b.x+scrollX,b.y+scrollY,b.width,b.height,e===document.activeElement]);
+            if(now-start<1800)requestAnimationFrame(sample);
+          }
+          requestAnimationFrame(sample)""",css)
     def tap(css):
-        x,y=js("""const n=document.querySelector(arguments[0]);n.scrollIntoView({block:'center',behavior:'instant'});
+        watch(css)
+        x,y=js("""const n=document.querySelector(arguments[0]);const r=n.getBoundingClientRect();
+            if(r.bottom<0||r.top>=innerHeight)n.scrollIntoView({block:'center',behavior:'instant'});
             const b=n.getBoundingClientRect();return [Math.round(b.x+b.width/2),Math.round(b.y+b.height/2)]""",css)
         actions=ActionBuilder(driver,mouse=PointerInput('touch','finger'))
         actions.pointer_action.move_to_location(x,y).click()
@@ -63,8 +77,10 @@ def check(driver,login,paths,lang,base,shot,record,save):
         measure(prefix+'-касание',email)
         whitespace()
         measure(prefix+'-свободное-место',email)
-        tap(email)
+        if not js("return document.activeElement===arguments[0]",find(email)):
+            tap(email)
         measure(prefix+'-снова',email)
+        watch(email)
         find('main h1').click()
         measure(prefix+'-заголовок',email)
         time.sleep(.7)
@@ -84,6 +100,18 @@ def check(driver,login,paths,lang,base,shot,record,save):
         measure('06-перед-отправкой',pwd)
     driver.get(base+'/login?lang='+lang)
     track('Портретная форма входа',lambda:close_cases('вход-портрет'))
+    def done():
+        driver.get(base+'/login?lang='+lang)
+        tap(email)
+        measure('done-до',email)
+        size=js('return [screen.width,screen.height,visualViewport.height]')
+        # Position of the iOS 18 Done button verified on the 390 x 844 test device.
+        if size[:2]!=[390,844] or not 435<size[2]<445:
+            raise ValueError('Нет подтверждённых координат')
+        watch(email)
+        js('mobile: tap',{'x':361,'y':534})
+        measure('done-после',email)
+    track('Кнопка Done',done)
     def horizontal():
         driver.orientation='LANDSCAPE'
         wait.until(lambda d:js('return innerWidth>innerHeight'))
@@ -103,11 +131,13 @@ def check(driver,login,paths,lang,base,shot,record,save):
     driver.get(dict(paths)['dashboard']+'&lang='+lang)
     def modal():
         wait.until(lambda d:d.find_element(By.CSS_SELECTOR,'.av-project-find'))
-        tap('.av-project-find')
+        find('.av-project-find').click()
+        wait.until(lambda d:js("return !!document.querySelector('#av-project-dialog[open] .av-project-hits button')"))
         term='#av-project-term'
         measure('07-окно',term)
-        if not js('return document.activeElement.id==="av-project-term"'):
-            tap(term)
+        tap(term)
+        measure('07b-касание-поиска',term)
+        watch(term)
         find(term).send_keys('Поиск' if lang=='ru' else 'Пошук')
         measure('08-поиск',term)
         find('.av-project-head button').click()
@@ -129,6 +159,7 @@ def check(driver,login,paths,lang,base,shot,record,save):
         measure('11-правка',message)
         js('window.scrollBy(0,-95)')
         measure('12-прокрутка',message)
+        watch(message)
         find('main h1').click()
         measure('13-закрытие',message)
     track('Кириллица и правка',input_text)

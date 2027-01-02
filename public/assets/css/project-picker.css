@@ -28,3 +28,12 @@ body :is(main,header.top #projects) :is(.av-switch,.av-project-field):has(.av-pr
 #av-project-dialog .av-project-next{font-weight:650}
 #av-project-dialog .av-project-next[hidden]{display:none}
 #av-project-dialog :focus-visible{outline:2px solid #684ce9;outline-offset:-2px}
+/* Keep the search field stationary when filtering replaces a long list with
+   one result. Centering this variable-height dialog moved the cursor in iOS. */
+@media screen and (max-width:1024px) {
+ #av-project-dialog[open]{
+   margin-block-start:max(12px,env(safe-area-inset-top));
+   margin-block-end:auto;
+   max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)));
+ }
+}
