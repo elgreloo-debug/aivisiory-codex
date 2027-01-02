@@ -29,6 +29,42 @@ def check_visible(field):
     }""")
 
 
+def placeholder_contrast(page, lang, name):
+    # Canvas resolves both rgba() and Firefox's color(srgb ... / alpha).
+    values=page.locator('#service-workbench').evaluate("""root=>{
+        const canvas=document.createElement('canvas');
+        canvas.width=canvas.height=1;
+        const ctx=canvas.getContext('2d',{willReadFrequently:true});
+        const luminance=()=>{
+            const rgb=Array.from(ctx.getImageData(0,0,1,1).data).slice(0,3);
+            return rgb.reduce((sum,c,i)=>{
+                const s=c/255;
+                const linear=s<=0.04045?s/12.92:((s+0.055)/1.055)**2.4;
+                return sum+linear*[0.2126,0.7152,0.0722][i];
+            },0);
+        };
+        return Array.from(root.querySelectorAll('input[placeholder],textarea[placeholder]'))
+          .filter(el=>el.placeholder && !el.disabled && el.checkVisibility())
+          .map(el=>{
+              const field=getComputedStyle(el),hint=getComputedStyle(el,'::placeholder');
+              // These controls are on solid white. Reject unknown backgrounds.
+              if(field.backgroundColor!=='rgb(255, 255, 255)' || field.backgroundImage!=='none'
+                  || field.opacity!=='1')return [el.id,'unknown background',0];
+              ctx.globalAlpha=1;
+              ctx.fillStyle=field.backgroundColor;
+              ctx.fillRect(0,0,1,1);
+              ctx.globalAlpha=Number(hint.opacity);
+              ctx.fillStyle=hint.color;
+              ctx.fillRect(0,0,1,1);
+              return [el.id,hint.color,1.05/(luminance()+0.05)];
+          });
+    }""")
+    assert values,(engine,lang,name,'no visible hints')
+    for key,color,ratio in values:
+        assert ratio>=4.5,(engine,lang,name,key,color,ratio)
+    return len(values),min(v[2] for v in values)
+
+
 def examine(p,sid,project):
     p.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
     writes=[]
@@ -51,6 +87,7 @@ def examine(p,sid,project):
         expected={'en':'Could not parse JSON. Check quotes, commas and brackets.',
                   'ru':'Не удалось разобрать JSON. Проверьте кавычки, запятые и скобки.',
                   'uk':'Не вдалося розібрати JSON. Перевірте лапки, коми та дужки.'}[lang]
+        hints=[]
         for service in services:
             name=service['id']
             p.select_option('#service-select',name)
@@ -58,6 +95,7 @@ def examine(p,sid,project):
                 p.locator('#service-query').fill('brake pads')
             field=p.locator('#service-data')
             field.evaluate("e=>{for(let n=e;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;}")
+            hints.append(placeholder_contrast(p,lang,name))
             field.fill('{broken')
             p.locator('#service-run').press('Enter')
             msg=p.locator('#service-message').inner_text()
@@ -79,6 +117,7 @@ def examine(p,sid,project):
             field.fill('')
             expect(field).not_to_have_attribute('aria-invalid','true')
             expect(p.locator('#service-message')).to_be_empty()
+        print('HINTS',engine,lang,p.viewport_size['width'],sum(n for n,_ in hints),min(ratio for _,ratio in hints),flush=True)
         print('PASS',engine,lang,p.viewport_size['width'],len(services),'invalid JSON, focus, descriptions, mobile width',flush=True)
     assert not writes,set(writes)
 

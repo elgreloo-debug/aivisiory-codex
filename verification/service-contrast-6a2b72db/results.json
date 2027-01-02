@@ -1,0 +1,151 @@
+{
+  "base": "6a2b72db541898b277d93f138176be32286a2afc",
+  "sources": {
+    "public/assets/css/cabinet.css": "d87de238472c750d68380d6c78943fdbb981134a1b6dac3cc8506244d2f1a16f",
+    "public/analysis_workspace.php": "c0fb210555f99247b0659a6266ac234157aed49fa87a8c7174712e914f6e1baa",
+    "public/assets/js/vision.js": "d5350b088e1e4711f700c431a5038def2ad6916ac47150ef2616337b566e12be",
+    "public/assets/js/service-pages.js": "7ab422095b85eac13e240c8847a45f77d0e3f6fbe378f5799e770ff180354d28",
+    "public/assets/js/service-workbench.js": "ecf1db8ac2ddf2a8865ef0dc5cd613a1b8c2200ab3f3adcae94e1bdace565e01",
+    "config/services.json": "3756da9b18addefbe78fe184ef6efc7f9031cc5ea3f342fdd9a91367e873338a",
+    "tests/integration/cabinet_language.py": "ce13f8050fd4be4b9c7af4fd3ad7aa363b02688a0da9617532e1011ed1df04a0"
+  },
+  "scope": "Тестовая копия с изменёнными cabinet.css и cabinet_language.py. Отдельная MySQL, Chromium, Firefox и WebKit под Linux. Контраст текста подсказок на белом фоне в видимых полях. Наблюдения включают повторяющиеся поля. Не проверялись физический iPhone и чтение диктором.",
+  "before": [
+    "AssertionError: ('firefox', 'ru', 'page_seo', '', 'color(srgb 0.0901961 0.0941177 0.223529 / 0.54)', 3.7809894175025645)",
+    "AssertionError: ('webkit', 'ru', 'page_seo', '', 'rgb(169, 169, 169)', 2.3502802603890585)"
+  ],
+  "runs": {
+    "chromium": [
+      {
+        "language": "ru",
+        "width": 320,
+        "forms": 35,
+        "hints": 165,
+        "minimum_contrast": 6.1872955903940925
+      },
+      {
+        "language": "uk",
+        "width": 320,
+        "forms": 35,
+        "hints": 165,
+        "minimum_contrast": 6.1872955903940925
+      },
+      {
+        "language": "en",
+        "width": 320,
+        "forms": 35,
+        "hints": 165,
+        "minimum_contrast": 6.1872955903940925
+      },
+      {
+        "language": "ru",
+        "width": 375,
+        "forms": 35,
+        "hints": 165,
+        "minimum_contrast": 6.1872955903940925
+      },
+      {
+        "language": "uk",
+        "width": 375,
+        "forms": 35,
+        "hints": 165,
+        "minimum_contrast": 6.1872955903940925
+      },
+      {
+        "language": "en",
+        "width": 375,
+        "forms": 35,
+        "hints": 165,
+        "minimum_contrast": 6.1872955903940925
+      }
+    ],
+    "firefox": [
+      {
+        "language": "ru",
+        "width": 320,
+        "forms": 35,
+        "hints": 165,
+        "minimum_contrast": 6.1872955903940925
+      },
+      {
+        "language": "uk",
+        "width": 320,
+        "forms": 35,
+        "hints": 165,
+        "minimum_contrast": 6.1872955903940925
+      },
+      {
+        "language": "en",
+        "width": 320,
+        "forms": 35,
+        "hints": 165,
+        "minimum_contrast": 6.1872955903940925
+      },
+      {
+        "language": "ru",
+        "width": 375,
+        "forms": 35,
+        "hints": 165,
+        "minimum_contrast": 6.1872955903940925
+      },
+      {
+        "language": "uk",
+        "width": 375,
+        "forms": 35,
+        "hints": 165,
+        "minimum_contrast": 6.1872955903940925
+      },
+      {
+        "language": "en",
+        "width": 375,
+        "forms": 35,
+        "hints": 165,
+        "minimum_contrast": 6.1872955903940925
+      }
+    ],
+    "webkit": [
+      {
+        "language": "ru",
+        "width": 320,
+        "forms": 35,
+        "hints": 165,
+        "minimum_contrast": 6.1872955903940925
+      },
+      {
+        "language": "uk",
+        "width": 320,
+        "forms": 35,
+        "hints": 165,
+        "minimum_contrast": 6.1872955903940925
+      },
+      {
+        "language": "en",
+        "width": 320,
+        "forms": 35,
+        "hints": 165,
+        "minimum_contrast": 6.1872955903940925
+      },
+      {
+        "language": "ru",
+        "width": 375,
+        "forms": 35,
+        "hints": 165,
+        "minimum_contrast": 6.1872955903940925
+      },
+      {
+        "language": "uk",
+        "width": 375,
+        "forms": 35,
+        "hints": 165,
+        "minimum_contrast": 6.1872955903940925
+      },
+      {
+        "language": "en",
+        "width": 375,
+        "forms": 35,
+        "hints": 165,
+        "minimum_contrast": 6.1872955903940925
+      }
+    ]
+  }
+}

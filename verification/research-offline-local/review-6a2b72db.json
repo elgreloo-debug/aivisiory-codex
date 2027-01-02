@@ -1,0 +1,493 @@
+{
+  "scope": "Local MySQL, synthetic accounts. Project switching rechecked on 67e5b92a plus the listed changes. Other browser results retained from review-be727a7d.json. No iPhone or provider calls.",
+  "external_calls": 0,
+  "production_verified": false,
+  "tests": [
+    "client_research",
+    "research_scope",
+    "research_sandbox",
+    "dataforseo_connection",
+    "serp_fixture_scope",
+    "advice_evidence",
+    "groq_contract_v134",
+    "groq_contract_hardening_v146",
+    "research_insights",
+    "research_discovery"
+  ],
+  "php_flags": "-d display_errors=stderr -d allow_url_fopen=0 -d disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client -d zend.assertions=1 -d assert.exception=1",
+  "results": [
+    "PASS 22690 checks, 49 demo services, 39 existing operations, 3 languages, zero live requests",
+    "PASS 216 query contexts and 147 filter forms, no transport",
+    "PASS city volume, country CPC, reviews, reorder and missing data guards",
+    "PASS city and point isolation, 500 m grid orientation, rating coverage and 9 invalid inputs in local reports",
+    "PASS 37 services, 10 sandbox plans and response shapes, status, cost and envelope guards",
+    "PASS 10 invalid metric types, 37 service summaries and malformed snapshot isolation",
+    "PASS monthly calendar, gaps, null, zero and 22 invalid Ads/Labs rows",
+    "PASS 10 sandbox routes, 11 offline exchanges, review identity and 6 invalid jobs",
+    "PASS foreign row schemas rejected on all 10 routes",
+    "PASS Ads and Labs coverage, four three-state link flags, localized display, legacy and malformed summaries",
+    "PASS DataForSEO routes, billing isolation and response checks",
+    "PASS scoped SERP, 14 invalid fixtures, empty and pending",
+    "PASS 36 localized advice contracts, evidence links and 504 rejected selections and envelopes, no model calls",
+    "Groq contract v134 passed",
+    "v146 contract hardening: 9 unsafe mutations rejected",
+    "PASS 69 requirements, 72 localized demo panels, clusters, URL mapping, citations, turnover, donors, cities and ROI",
+    "PASS discovery scope, trends, seasonality, aliases, sample sizes and comparison guards"
+  ],
+  "sources": {
+    "src/Research/HistoryGrids.php": "69892ffb173755eb0fdd7d0bda43dcc00e307e311ffdae54081ab6a028237c1c",
+    "config/services.json": "3756da9b18addefbe78fe184ef6efc7f9031cc5ea3f342fdd9a91367e873338a",
+    "scripts/disposable_mysql.php": "4f1f57781ffcb8c91673d3323e9c62335d6569c40ffe123c0294344859af1bd2",
+    "src/Research/SiteMetrics.php": "2ab7f4fdf2b51bafde2496cf091ac9df02a3cb6b4a04daa96d7f844bb047eeb8",
+    "src/Research/SandboxFeed.php": "c1842e9d96964a451909cef72df3247852345be6b70f6934c3d045d057fd5e8f",
+    "src/ServiceWorkbench/View.php": "195d687ba35b2c67cc9d334afd79501ca9fda99acf7594fdc32e1c694e7f4c31",
+    "src/Dashboard/ProjectArchiveView.php": "b438e303ea11fb04b7a0b97a27b8c09e3c6a44d544e83aa8d8e37d04283b61a9",
+    "tests/integration/catalog_saved.php": "bc490bd0e687a1cfbb9290508567cbe886ba2468436104601f11bc927eadb0bc",
+    "public/large_datasets.php": "a89a0adc2568f4257cac792388b129b389676ca661e849d4e2abf0a894520cc5",
+    "sql/066_research_history.sql": "a5b201b01844a6e84a03afd57191979260c1909f2466ce4eb1c74205b449cd1b",
+    "src/Research/SignalForm.php": "a5ac82ed5b86fa4899cf14f07ac6e6aa095822269dc6d9fbde4809f545d26838",
+    "src/ServiceWorkbench/Store.php": "e3275d4cb662356daed7685877b460e97a228fbf01e1f04d93ee1c9bb98a2a7e",
+    "public/assets/js/research.js": "587340882b8bf61b6efd0cef5e4e931ecf0b0ebea20637aecc262614003b8c60",
+    "config/routes.json": "23de519ce0040c374ea9a273772cbb00f3547acd3d610c8172bed1e3f87de64c",
+    "tests/integration/customer_path.cjs": "367c7ee69f38ab38f7d610912d66d914042548b53d7b16932d5dc17d2f4640fa",
+    "src/Research/StudyView.php": "cc6f23228317429e1c258420f969767adfb9f1d921fdae737113e432193bf66d",
+    "public/assets/js/vision.js": "d5350b088e1e4711f700c431a5038def2ad6916ac47150ef2616337b566e12be",
+    "src/ServiceWorkbench/Csv.php": "cee6ea37743a8f289c934cb02e26f1e6c942a1e8cbdb249c0b6d93cb15d59923",
+    "public/api/local_reports.php": "825c961270ca2d9e83642b4fbe16bebc1a7ad079d28eae99ac7121ccdee86764",
+    "src/DataLifecycle/View.php": "35a3397d0e0c1c1cd29bbe40a2504e5e85581e1941ce18b8ac9c2b56f5be6080",
+    "src/Research/SerpPanel.php": "1fd8ffc1542281502964fe44dc310ac9fd09fa24fb78a68dbdb4e2b89520d919",
+    "src/Research/PageProfit.php": "ecd4dc2ad386e29571717110de88896c1b5bdb97f3c1f1da0333ece76a05de20",
+    "tests/integration/catalog_saved.py": "9223571c107fb1c928e06aa5db12b35ea1908ac14fb5f2c50a5ccb238216a133",
+    "src/Research/Insights.php": "a750cfbe562497b441b7eeceb4eb0fabe7641700e2c03cba5de9359c031d2bb5",
+    "tests/serp_fixture_scope.php": "6223b7e146bf0104237704cd8e4bc2295a2b05cc9412cb66c46b5b70efe101aa",
+    "src/Dashboard/ProjectHistoryView.php": "87f2cc6d5f5cc90750823e0f8953da71eb6d44c372bc90875c60fd9347fdd2cb",
+    "public/assets/css/approved-workspace-v813.css": "e77b0c0eeec651a75bd5faff0b92489d0f35a1dc7fa2f94ea3a63f607b95917a",
+    "tests/integration/customer_routes.py": "0535a7f9871478fc7472f043b702ccb333e50587ed44ee8f412f51f20157a4dc",
+    "scripts/local_ci.php": "42b84140fc6411e06e57c2d504ccabc15e54c4a85fd14cf4472926e798c56954",
+    "src/Research/SerpFeatures.php": "c3d3dc643dc14261b858ce3b2aa2409c6b630c9f0a3783051480fc65483bc05c",
+    "src/Research/TrafficBacktest.php": "8076162fa85b306092810b9d6e4982c5efb3b262114f1398fb8acdafce003938",
+    "verification/research-offline-local/saved-00133dfc.json": "4f57a89414776d4992860d69732fc29c370ee923be784b87b46acba2c804a238",
+    "tests/integration/customer_routes.php": "48ce548834ceea6440fc122194f55c9ebfce93a6b68d90330340468ddf00db9d",
+    "src/Research/Study.php": "e5164d028290ec452d54f57d3a814ce042633b14ff901ba6d65a0a4ee7d354ef",
+    "public/assets/css/vision.css": "1a87861cc9b746ff62d462da15eaa68b9c8c9153e8bddae7e2d7ffcb14138321",
+    "public/assets/css/research.css": "63f05e80059ff7fcf8c7992d373dbaf617bb7b38030816130cc5f8c252d61884",
+    "src/ServiceWorkbench/Pdf.php": "d68ece5ae8400feaefbf6ca38e43bbe176e4e518474a12d2baa90f0f82ab794c",
+    "src/Security.php": "6796cfb1d24f05f6bd34e036902d75b6a4f3c0a4f6968a7cd6fb8080fadc87b5",
+    "tests/research_offline_gate.py": "d3e4f1c71458b52e946ccd101cbef13c58c5fb9e1f56438187788eca8bd05af9",
+    "tests/research_scope.php": "3a33668d36f7ec7af177d6952d471c459d8aec0f9e9259086829e5020e95a2e2",
+    "public/settings.php": "8d08e140da71c69a26bb05d58d27b84dafe00696841e9d74cff7786dd4b2c947",
+    "src/Research/GoogleSerp.php": "2e26c0841955079ae341d5e6faa7d24ef50b51fb564429efb093669a98077024",
+    "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5",
+    "src/Research/Requests.php": "263b931ec3232a253a3d2a5cea732588732831b880a270ec39d2f9ede7082d66",
+    "src/Research/ContentSample.php": "0af6c59e1367fabd1c99b0bc58ea4073e5e77aea6e3dfba646fcb8c3ca288afa",
+    "tests/integration/cabinet_keyboard.py": "5aab49698fef8213f7f10755fc3e71fc24bfd0968f9ed0f896a269539af6cb06",
+    "src/Research/ResearchImport.php": "dfa53297d245f809e2905898e2b92258318e50a10b5dea219e1530cbaeea65d0",
+    "tests/catalog_locale_integrity.php": "c250aa5d71a751c60e3ec8e6f204cc37535bfefe0966b1ec89a1bb3bb21bea56",
+    "tests/catalog_pdf_matrix.py": "aaf980aced1fa6a2515aa2cb37400dedd17b7a005975d81f73c254fc374c5f42",
+    "tests/advice_evidence.php": "a49bcba5f45c509d69b54ba3d1f80be24554af40895801fce900053b253b54a0",
+    "src/Google/ReportScreen.php": "1ad94fdc222bec0a026d8d44c5f39aefcb069415edf6c7a763a9fd8a67068571",
+    "tests/client_research.php": "2f43acc49d176ff21213f69eed39110f881b99b6ca79d7344f02ca56aee0dd56",
+    "src/Research/CompletedReviews.php": "d3d9ce3787cb907d35369d4e1ae2303f5899f13562f4ce25e7fa0b8016b74b77",
+    "src/Research/Help.php": "0788a2fe6fd01cef3a5747ee6947370cacf3974c9df9a3bfaba8c85ca24a7be8",
+    "src/Research/Advice.php": "2de276eb4e595c95e1995d74ebae5e2f6656d04976e81041f51428ed81ccddda",
+    "src/Research/Sample.php": "70e0fa4837bf58282a2778da0b767d4479d462103f658a7b08625cc6a300407c",
+    "src/Research/StudyLabels.php": "3336588c9908e8597feef2c312c8d6122380a2ccdef14ca77aaf04134fe30236",
+    "src/Account/AccountPage.php": "853228a6954d4d056d0ccb22c8ef8a81bf645399a41e4578c897a8f8057cef12",
+    "public/assets/css/project-audit.css": "7a17b3f01f19dd9cbfe56b53c54483aa7a183a0f49f4e2853aa6a0672ab3b6f4",
+    "public/project_route.php": "7389eddefbb868a0b2f11da311b0484936627a3e97adea1ada8285be340dfdd2",
+    "tests/integration/history_links.php": "242e23a068757286c1f8d86ec8c3f6c977913047a02c39c0073e6fe7f138996b",
+    "tests/groq_contract_hardening_v146.php": "297c9e994b672de2a44da19c1a64aef370b364851dc77b1b27989cff2b275f6e",
+    "public/notifications.php": "7e54fb5fe75234e718823d530a8363366705c66e8435fff81e5f127c8fd23af8",
+    "src/Research/ProjectSignals.php": "89195bb3b536921a3ba7dda36406c824f0810ac24f6ae41ca28311c83c6a9c92",
+    "public/assets/js/study.js": "80b88368a9f5bcf5cf0f6a1d5feab5e116d61d3ede7811521b5f11e3d5660777",
+    "public/ai_demo.php": "9447123ab74b9d27e9f61c0b5e37c54b04bc212c9ab38d60512e33a5e821b75f",
+    "public/assets/css/grid.css": "a88a3ad80f37c2e17271deb97fc37034b73115c358389e8ab26e70442157fb0a",
+    "tests/groq_contract_v134.php": "a18d7f55bad5aacb2ff06df2cfd25d5c215a48d9a2d4150e1c0fd29088a85290",
+    "src/Research/DisavowTable.php": "c0d5d6c92cf0defa1ac475606b9e7d2b0bc420e55f6c74b2a63bbfa986893404",
+    "tests/support/catalog_pdf_matrix.php": "900b569bfa13405742a2c40c079d93889f0672bc29e60ecf198376c985639f17",
+    "src/Research/DecisionLab.php": "ecb5257b093b215c80e4b47200728d54c007c4193b73a442c6ede4de19a7ca97",
+    "public/assets/css/analysis-workspace.css": "32d8c43c34f27a0391c2629564755e6f8a56321fdb5ef7b114fd865cd82af094",
+    "src/Research/SiteScreen.php": "15ca125ca642a06815245af911577379ca24f0f41331dd50b0d6b283455b8d71",
+    "tests/dataforseo_connection.php": "047b0baacdb3c636cd3a3884f183954d06c5c375008ad525a3f1f50b08ed753a",
+    "src/Research/Discovery.php": "a4212d587f17cdba79ef489fd0cccf8a10648448642f1914d2dbef4756250051",
+    "public/assets/js/service-workbench.js": "ecf1db8ac2ddf2a8865ef0dc5cd613a1b8c2200ab3f3adcae94e1bdace565e01",
+    "src/Research/StudyMarkets.php": "84b68c4e52af734cdc42e5139cc0c6d96b826ae08ad33559f9906794d03191e8",
+    "tests/integration/research_history_ui.py": "c504816541bdc2db4c923536a976d114de0fe93be0b15fc7c771a550c96ba9a2",
+    "tests/integration/replay_research.py": "382a1652d037ba0a8fdbd3db99a15d2f589e7f381df71b1ab1f43f793b9e3dcc",
+    "public/assets/js/project-audit.js": "659931270b19604ee5a162d0776cd28e9ae4938c981d4fa5fcd2ace9a29d5e34",
+    "public/assets/css/cabinet.css": "d87de238472c750d68380d6c78943fdbb981134a1b6dac3cc8506244d2f1a16f",
+    "tests/research_insights.php": "a0a1724e354a4fe3eb863b88e6beb5c12bd50298e687cd188f3350eda49ca832",
+    "tests/browser_project_audit.cjs": "4144303b570105656fd4830d5a817d9a525b28678eab9cb64b898d7bd4568792",
+    "public/assets/css/study.css": "2ae045e22227bfa9ba0b24bdb05400b3822fc4d4997b45ffdbcef8626f16fb29",
+    "tests/browser_audit_quality.cjs": "b22f9c4f98b273be4a2b1bd5a3425c912632cd008d10ea522e49784afcb7c88c",
+    "src/Research/StudyResultTable.php": "890585feec1ec970bd4b0df313d1e880efe84bcc4ad3f0ade4a68f19b8c92424",
+    "src/Research/StudySources.php": "68f27c73a43f1239337b181295eb35af3d10fce1eea2d7c59ef563873dfece3c",
+    "src/Platform/DataForSeoAdapter.php": "7f5b134251f9d7ee270b991c74cffebda3c53d7727999ca5fc92094c4872402a",
+    "public/account_security.php": "21343fb358bbd99d50dccc74ebddb0b526f65bec3b4f418c38ff3789c25237be",
+    "config/research_services.json": "8f6a7bc59648a6a4a7016e2911f5ee69166623c65205a5394ac321963e82c131",
+    "src/Research/HistoryView.php": "e0e186d292a81ddeee2efc47d9d20530c1eeca43c9ff980b7b1ebb73a44bb36b",
+    "public/assets/css/large-datasets.css": "3fa8832d59a5c1d80da45c6de083944d6a97873c75ffb3a41835ccf66faecac2",
+    "src/Research/Page.php": "30edd88851635e53906ef289f5e195387b46c5d042afc27a18709a009b693430",
+    "src/Research/KeywordsView.php": "358ea2e2a42e80b4e8df8de45ac39eaf2b2ebc61ac9e44965575cf4988f7a158",
+    "scripts/research_geo.php": "aa9c2364a7dc4ce4ab036389795439d829f11ef1a9c6dc716195d17f047c0738",
+    "src/Research/GrowthBrief.php": "2b53acc0bafd9a0af8d64be1b147a567e14ea29a47fd3a5bd4fc02a8771cf152",
+    "src/Platform/DataForSeoConnection.php": "4869fc6346356fbe07b59ff4588df5d2f85967dd936ee5deab593704cc4d47e4",
+    "public/analysis_workspace.php": "c0fb210555f99247b0659a6266ac234157aed49fa87a8c7174712e914f6e1baa",
+    "src/Research/StudyFocus.php": "ed72a1af11c32833de4a22120f0d69d4e4b3da7019eb348bf0c69d4834fcbb27",
+    "tests/browser_discovery.cjs": "d68d9bae762ccd5912098854087c624b309b5f0e43b99346e7584363f0d06048",
+    "src/ServiceWorkbench/Text.php": "9643825572c5c047d3a1db5c50eef2bd5a3a10eaec5521ffeee49d5531b14913",
+    "tests/integration/catalog_language.py": "21453c7ce74441628bc9853c44bc1a761710819d506d4a980c26547f0a193ed6",
+    "src/Research/MonthlyDemand.php": "2f45d73af02f771e195dd6d9d0f1fb145ea4c7eba48f5ada42840ef406228fca",
+    "tests/research_sandbox.php": "3a60a3d67dcc85b0fd98271b73ce14bddbbbf6d86cab6aa8ae97eba9998e49d5",
+    "tests/research_discovery.php": "d234944d45053ae4e4ca8d0504884fb18d4a57ec9cd2e4f285e956980657c4a5",
+    "src/ServiceWorkbench/AttributedCount.php": "8d541caea5609675d09ed77fff7e55fb68b3f9f8130eacd05c2655d0076f6bd4",
+    "tests/integration/research_history.php": "9e9c1dcdad7fb99e672c2d544b8fef587f3f9f31ef03284ac1532f99d7e39b48",
+    "tests/integration/local_browser_fixture.py": "8e57d6a20c155cbdc83027d33f1abce375e93786947d2565dde15e434a257534",
+    "src/Research/ProjectAudit.php": "8767b9e3535f62159e3582d624dd3de4bebde8444453ed51590e7929742f389d",
+    "tests/integration/catalog_revocation.py": "c862abac323f9aa921393a7089e5fd09b12695f67bb27aaa31a779719c4d7692",
+    "src/Research/Reports.php": "9a431eee3bd512835a62811a4a6dcce681f88ee1b61bbd3d8d1a01394d2eefef",
+    "tests/catalog_saved_evidence.py": "b58d0f91ec6a62aa19f537e3917bacb7d39ff1d34a4fd999adbdfc3af9d966d6",
+    "src/Research/History.php": "a223751528a8277c1a58736bc72ba49a98670a6ad212bfd5f401f79a002d1511",
+    "src/Finance/WalletPage.php": "bfd515f96bcd145794d63be9d95b729bb60a9e920179ee22dff4ae3f5ae0975b",
+    "src/Research/TrafficBacktestView.php": "82842cdc9b8254a611a64078791110873ef1228dc7e2bf812995792fa08ffe42",
+    "public/local_page_workspace.php": "11659b28b410ec1eff18006f7e9d1145a94102e7e097eeae72d5261aefd95234",
+    "public/assets/js/cabinet.js": "526b08610c52315337314b4563ffb11b31c062bd7fcdc83087d625095fbce3c9",
+    "public/assets/js/report-csv.js": "0264923a2e6d6572a0fc4817ba99d5e80b2a7a5fa2c664743b9976277854434e",
+    "src/AI/GroqIntegrationContract.php": "8a560a278bd0df8f37e8292ca266cb121bdf2e8582a492432b9fd777a5a0ab00",
+    "src/Db.php": "4cc4f1e27eede2ab99a1acb6b66da5dc5b9de733f19a42da52ac60f867d0f228",
+    "tests/integration/project_switch.py": "1ce67b828685ffa6a6cbcf6facfdb07137236e22008f129d92be1fccf7c7c2e0",
+    "tests/fixtures/service_inputs_v276.json": "93f20a2ca5f47ced161174527d5eb30cb75db9c2262bbe2bc6660b4a7ba15352",
+    "src/Research/ScheduledResults.php": "a4553f6f99621efc8258a8fc23134133f958e3b2c3e2125ab38853f1d3b58393",
+    "scripts/dev_router.php": "9623b8852dce16d768170f6c52d69516b6a1b3487718b1df102ea294de4a5683",
+    "src/Research/DecisionView.php": "f477cf4c9fe1bff0e4bf45cfe3b139ec4092f83162ed358a5462f0038848bc18",
+    "src/Research/ReportOverview.php": "c66b34a41e769309cc7e1667c59d5cef8354560531ba3fa65089bd95f5601a30",
+    "tests/study.php": "77b0f7d9798a641d799f9c1e08c8c3c09f319ecd8192896fdc61b01feb94adc9",
+    "src/Research/AdviceEvidence.php": "71ee062586daadd68d922a9fcc78641b43f410e29be2a28d169530f83038817f",
+    "src/Research/ServiceDigest.php": "e5ddd8a6486f767598c665755a78da9c01c78d672bdb1a1821614de4eaf9568b",
+    "src/Research/GeoView.php": "fdaba1ef4bddb410aa1e1b9ee775ba614dadfc7b2388d9f6e2ab7dcebf58bdc0",
+    "public/seo_action_workspace.php": "1408cde81b9def313e2a98a7da16df5af536264eda303489c05352d2ea8db293",
+    "public/seo_reports.php": "e717c7e2fa3f7c64c42c1848af9e24d8c1a481c7ab14551d80b088a2777159e5",
+    "tests/integration/research_csv.py": "9d45cd5e3e3a56bba5ee235ead807eab2b7c790d147b58170ce6675179e9c1be",
+    "scripts/assert_disposable_mysql_v228.php": "b1a8ec3e706e6f16fb04901331ea73e4b1bb887fa987a90c240da8509a83e2ca",
+    "src/Research/Menu.php": "ae9dc6774e349f0c9f3b324723c6ba0f7c74ae5df67ad727f4d268cef641c70b",
+    "src/Dashboard/DashboardView.php": "fd1c9657439d808942f4d6b2e92879f51d5b68b3df499dac07ff9fea60a0b5ff",
+    "src/Dashboard/ProjectComparisonView.php": "26e0a78f8ac65888b4dc6e1e1e14bdb5df9cd33b76cc63b3c1c52947a015d3db",
+    "src/Research/StudyRevenue.php": "d45575b4d67eb1d20bdd902fa3e12a3e40145afc2dce2d82c28d731a8453fd20",
+    "tests/research_evidence_mutations.py": "e2509a1d1b0c0dda25e01fc1ac528e62eea08f5e645fecabb7452a73fe2734b3",
+    "src/Navigation/ClientRail.php": "e0ee35d1676c1a662f10fe5a699a85c5da85f0fb6ed8393212cdc7cfc3b2ed8c",
+    "public/support.php": "c5e47718f13c0c7dc83cb5bdbfbeb7e19af98c966b7ca9f6ec217673fbbd379f",
+    "tests/browser_local_research.cjs": "a8eb0c1ef2909f6f6b997946a45cdd7682d936c02ea3525b68c804057082e1b9",
+    "public/batch_imports.php": "9e339ae870027ce1cde431e1af3587cb17c7af3b5b7b742890439e8b5296d278",
+    "src/ServiceWorkbench/Catalog.php": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6"
+  },
+  "saved_catalog": {
+    "chromium": [
+      "PASS chromium demo en 360x800 35 stored reports, project, title, links, axe and width",
+      "PASS chromium demo ru 360x800 35 stored reports, project, title, links, axe and width",
+      "PASS chromium demo ua 360x800 35 stored reports, project, title, links, axe and width",
+      "PASS chromium empty en 360x800 35 stored reports, project, title, links, axe and width",
+      "PASS chromium empty ru 360x800 35 stored reports, project, title, links, axe and width",
+      "PASS chromium empty ua 360x800 35 stored reports, project, title, links, axe and width"
+    ],
+    "firefox": [
+      "PASS firefox demo en 360x800 35 stored reports, project, title, links, axe and width",
+      "PASS firefox demo ru 360x800 35 stored reports, project, title, links, axe and width",
+      "PASS firefox demo ua 360x800 35 stored reports, project, title, links, axe and width",
+      "PASS firefox empty en 360x800 35 stored reports, project, title, links, axe and width",
+      "PASS firefox empty ru 360x800 35 stored reports, project, title, links, axe and width",
+      "PASS firefox empty ua 360x800 35 stored reports, project, title, links, axe and width"
+    ],
+    "webkit": [
+      "PASS webkit demo en 360x800 35 stored reports, project, title, links, axe and width",
+      "PASS webkit demo ru 360x800 35 stored reports, project, title, links, axe and width",
+      "PASS webkit demo ua 360x800 35 stored reports, project, title, links, axe and width",
+      "PASS webkit empty en 360x800 35 stored reports, project, title, links, axe and width",
+      "PASS webkit empty ru 360x800 35 stored reports, project, title, links, axe and width",
+      "PASS webkit empty ua 360x800 35 stored reports, project, title, links, axe and width"
+    ]
+  },
+  "offline_forms": {
+    "engines": [
+      "chromium",
+      "webkit",
+      "firefox"
+    ],
+    "locales": [
+      "ru",
+      "uk",
+      "en"
+    ],
+    "filter_submissions": 18,
+    "project_submissions": 9
+  },
+  "local_search": {
+    "services": [
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92
+    ],
+    "browser_chromium": [
+      "PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA ru",
+      "PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA uk",
+      "PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA en"
+    ],
+    "browser_webkit": [
+      "PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA ru",
+      "PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA uk",
+      "PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA en"
+    ],
+    "browser_firefox": [
+      "PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA ru",
+      "PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA uk",
+      "PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA en"
+    ]
+  },
+  "browser": {
+    "Chromium": [
+      "PASS project audit GA4 attribution, guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV chromium ru",
+      "PASS project audit GA4 attribution, guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV chromium uk",
+      "PASS project audit GA4 attribution, guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV chromium en"
+    ],
+    "WebKit": [
+      "PASS project audit GA4 attribution, guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV webkit ru",
+      "PASS project audit GA4 attribution, guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV webkit uk",
+      "PASS project audit GA4 attribution, guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV webkit en"
+    ],
+    "Firefox": [
+      "PASS project audit GA4 attribution, guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV firefox ru",
+      "PASS project audit GA4 attribution, guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV firefox uk",
+      "PASS project audit GA4 attribution, guidance, coverage, zero, missing, invalid, reset, delayed reads, timeout and CSV firefox en"
+    ]
+  },
+  "audit_template": {
+    "Chromium": [
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA chromium ru MySQL",
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA chromium uk MySQL",
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA chromium en MySQL"
+    ],
+    "WebKit": [
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA webkit ru MySQL",
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA webkit uk MySQL",
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA webkit en MySQL"
+    ],
+    "Firefox": [
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA firefox ru MySQL",
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA firefox uk MySQL",
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA firefox en MySQL"
+    ]
+  },
+  "audit_guest": {
+    "Chromium": [
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA chromium ru offline",
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA chromium uk offline",
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA chromium en offline"
+    ],
+    "WebKit": [
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA webkit ru offline",
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA webkit uk offline",
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA webkit en offline"
+    ],
+    "Firefox": [
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA firefox ru offline",
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA firefox uk offline",
+      "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA firefox en offline"
+    ]
+  },
+  "discovery": {
+    "chromium": [
+      "PASS chromium ru 50",
+      "PASS chromium ru 73",
+      "PASS chromium uk 50",
+      "PASS chromium uk 73",
+      "PASS chromium en 50",
+      "PASS chromium en 73"
+    ],
+    "webkit": [
+      "PASS webkit ru 50",
+      "PASS webkit ru 73",
+      "PASS webkit uk 50",
+      "PASS webkit uk 73",
+      "PASS webkit en 50",
+      "PASS webkit en 73"
+    ],
+    "firefox": [
+      "PASS firefox ru 50",
+      "PASS firefox ru 73",
+      "PASS firefox uk 50",
+      "PASS firefox uk 73",
+      "PASS firefox en 50",
+      "PASS firefox en 73"
+    ]
+  },
+  "customer_routes": {
+    "chromium": {
+      "NO": [
+        "PASS chromium NO en 29 customer routes, guest denial, accessibility and private report links",
+        "PASS chromium NO ru 29 customer routes, guest denial, accessibility and private report links",
+        "PASS chromium NO ua 29 customer routes, guest denial, accessibility and private report links"
+      ],
+      "YES": [
+        "PASS chromium YES en 29 customer routes, guest denial, accessibility and private report links",
+        "PASS chromium YES ru 29 customer routes, guest denial, accessibility and private report links",
+        "PASS chromium YES ua 29 customer routes, guest denial, accessibility and private report links"
+      ]
+    },
+    "webkit": {
+      "NO": [
+        "PASS webkit NO en 29 customer routes, guest denial, accessibility and private report links",
+        "PASS webkit NO ru 29 customer routes, guest denial, accessibility and private report links",
+        "PASS webkit NO ua 29 customer routes, guest denial, accessibility and private report links"
+      ],
+      "YES": [
+        "PASS webkit YES en 29 customer routes, guest denial, accessibility and private report links",
+        "PASS webkit YES ru 29 customer routes, guest denial, accessibility and private report links",
+        "PASS webkit YES ua 29 customer routes, guest denial, accessibility and private report links"
+      ]
+    },
+    "firefox": {
+      "NO": [
+        "PASS firefox NO en 29 customer routes, guest denial, accessibility and private report links",
+        "PASS firefox NO ru 29 customer routes, guest denial, accessibility and private report links",
+        "PASS firefox NO ua 29 customer routes, guest denial, accessibility and private report links"
+      ],
+      "YES": [
+        "PASS firefox YES en 29 customer routes, guest denial, accessibility and private report links",
+        "PASS firefox YES ru 29 customer routes, guest denial, accessibility and private report links",
+        "PASS firefox YES ua 29 customer routes, guest denial, accessibility and private report links"
+      ]
+    }
+  },
+  "project_switch": {
+    "chromium": [
+      "PASS dashboard cancel, selected domain, offline, filters, focus chromium ru",
+      "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal chromium ru",
+      "PASS dashboard cancel, selected domain, offline, filters, focus chromium ua",
+      "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal chromium ua",
+      "PASS dashboard cancel, selected domain, offline, filters, focus chromium en",
+      "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal chromium en",
+      "PASS revoked project blocked, second project available chromium"
+    ],
+    "webkit": [
+      "PASS dashboard cancel, selected domain, offline, filters, focus webkit ru",
+      "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal webkit ru",
+      "PASS dashboard cancel, selected domain, offline, filters, focus webkit ua",
+      "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal webkit ua",
+      "PASS dashboard cancel, selected domain, offline, filters, focus webkit en",
+      "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal webkit en",
+      "PASS revoked project blocked, second project available webkit"
+    ],
+    "firefox": [
+      "PASS dashboard cancel, selected domain, offline, filters, focus firefox ru",
+      "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal firefox ru",
+      "PASS dashboard cancel, selected domain, offline, filters, focus firefox ua",
+      "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal firefox ua",
+      "PASS dashboard cancel, selected domain, offline, filters, focus firefox en",
+      "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal firefox en",
+      "PASS revoked project blocked, second project available firefox"
+    ]
+  },
+  "catalog_revocation": [
+    "PASS 35 services RU UK EN, 420 private links, 840 peer or project refusals, 420 revoked links, second project preserved",
+    "PASS 12 project URL reads before and after revocation, search and remaining member preserved",
+    "PASS audit and 49 demo routes before and after revocation, second project and remaining member preserved",
+    "PASS 420 unauthenticated requests without data, localized sign-in and authorized reopening"
+  ],
+  "csv": [
+    "PASS audit CSV, JSON isolation, domain refusal and reset ru",
+    "PASS 4 scoped answers, 8 refusals and 5 unsaved filters ru",
+    "PASS selected query and evidence navigation ru",
+    "PASS 49 keyboard tables ru horizontal scroll 28",
+    "PASS 49 CSV exports ru",
+    "PASS 49 pending notices, undo and keyboard focus ru",
+    "PASS audit CSV, JSON isolation, domain refusal and reset ua",
+    "PASS 4 scoped answers, 8 refusals and 5 unsaved filters ua",
+    "PASS selected query and evidence navigation ua",
+    "PASS 49 keyboard tables ua horizontal scroll 28",
+    "PASS 49 CSV exports ua",
+    "PASS 49 pending notices, undo and keyboard focus ua",
+    "PASS audit CSV, JSON isolation, domain refusal and reset en",
+    "PASS 4 scoped answers, 8 refusals and 5 unsaved filters en",
+    "PASS selected query and evidence navigation en",
+    "PASS 49 keyboard tables en horizontal scroll 28",
+    "PASS 49 CSV exports en",
+    "PASS 49 pending notices, undo and keyboard focus en"
+  ],
+  "project_switch_recheck": {
+    "previous": "review-be727a7d.json",
+    "tested": [
+      "tests/integration/project_switch.py"
+    ],
+    "changes": [
+      "public/assets/css/vision.css",
+      "public/assets/js/cabinet.js",
+      "tests/integration/project_switch.py",
+      "tests/research_offline_gate.py"
+    ],
+    "widths": [
+      320,
+      390,
+      1280
+    ],
+    "locales": [
+      "ru",
+      "uk",
+      "en"
+    ],
+    "failure_before": "WebKit status could lose the host after 400ms. Confirmed separately after offline submit in Chromium at 320px. First change exposed 324px content on WebKit at 320px. The status now uses the remaining flex width."
+  },
+  "placeholder_recheck": {
+    "base": "6a2b72db541898b277d93f138176be32286a2afc",
+    "previous": "verification/research-offline-local/review-67e5b92a.json",
+    "changed": [
+      "public/assets/css/cabinet.css",
+      "tests/research_offline_gate.py"
+    ],
+    "scope": "Проверено заново на временной MySQL с изменёнными стилями. customer_routes и project_switch в трёх браузерах. Остальные сценарии из предыдущего протокола без обновления результатов."
+  }
+}

@@ -47,6 +47,7 @@ meta={'ui:pages': ('Маршруты кабинета',
                'переключиться в другое приложение и вернуться. Убедиться, что не потерялись '
                'проект, URL и черновик, повтор не создаёт второй отчёт.'),
  'ui:accessibility': ('Доступность кабинета',
+               '2 января 2027 · На ширине 320 и 375 пикселей проверен контраст подсказок в полях, минимум 6,19 к 1 на белом фоне. '
                '35 сервисов, три языка и три движка. В 630 случаях проверены видимость поля и сообщения об ошибке JSON, контур фокуса и очистка ошибки после редактирования. '
                'После сбоя загрузки отчётов повтор доступен по Enter. При переходе в поиск запоздалая ошибка не забирает фокус. Число результатов проверено в дереве доступности для 9 сочетаний языка и браузера. '
                'Ошибочная фраза выделяется, номер строки и причина связаны с полем ввода. Проверены строки 4 и 51 на трёх языках в Chromium, WebKit и Firefox. '
@@ -167,6 +168,29 @@ for service, title in services.items():
 if len(initial)!=88:
     raise ValueError('Initial checklist inventory changed')
 remaining={x[4] for x in rows}
+# Personal marks never change the reviewed evidence. A stale queue must not
+# turn a missing gate into an accepted one.
+import acceptance_kpi
+audit = acceptance_kpi.report(acceptance_kpi.ROOT)
+inventory = acceptance_kpi.expected_objects(acceptance_kpi.ROOT)
+pending = {f"{obj.replace('/', ':')}:{gate}"
+           for obj, gates in audit['missing'].items() if obj.startswith('service/')
+           for gate in gates}
+if pending != {k for k in remaining if k.startswith('service:')} or audit['errors']:
+    raise ValueError('Сверьте очередь кабинета с протоколами приёмки перед публикацией')
+totals = audit['service']
+score = (f"Критерии приёмки сервисов · {totals['verified_gates']} из {totals['total_gates']}. "
+         f"Полностью принятые сервисы · {totals['accepted']} из {totals['total']}. "
+         "Личные отметки на эти показатели не влияют.")
+
+
+def service_progress(key):
+    obj = 'service/' + key.split(':')[1]
+    total = len(inventory[obj])
+    count = len(audit['missing'].get(obj, []))
+    return f'Принято критериев · {total-count} из {total}.'
+
+
 closed=[k for k in initial if k not in remaining]
 history=[]
 for k in closed:
@@ -189,6 +213,8 @@ import catalog_saved_evidence
 def evidence_line(module, text):
     try:
         module.validate(json.loads(module.PROOF.read_text(encoding='utf-8')))
+    except catalog_repeat_evidence.ChangedSources:
+        return 'Повтор анализа · изменились файлы проекта. Нужно повторить проверку в трёх браузерах.'
     except (OSError, ValueError, TypeError, KeyError):
         return 'Нужна повторная сверка · ' + text.split(' — ')[0]
     return 'Подтверждено · ' + text
@@ -198,7 +224,7 @@ browser_lines = [
     evidence_line(catalog_repeat_evidence, 'Повтор анализа — 630 сценариев. В каждом проверены новый номер, сохранность первого отчёта и отсутствие списания.'),
     evidence_line(catalog_saved_evidence, 'Сохранённые отчёты — 1 260 открытий с данными и без них, 315 переключений языка.'),
 ]
-browser_caption = '35 сервисов на тестовых данных. Chromium, Firefox и WebKit на русском, украинском и английском. Отдельно от ручной приёмки и Safari на iPhone.'
+browser_caption = score+' 35 сервисов на тестовых данных. Chromium, Firefox и WebKit на русском, украинском и английском. Отдельно от ручной приёмки и Safari на iPhone.'
 browser_title = 'Автоматические проверки сервисов'
 browser_html = '<h2>'+browser_title+'</h2><p>'+browser_caption+'</p><ul>'+''.join('<li>'+h(line)+'</li>' for line in browser_lines)+'</ul>'
 
@@ -211,7 +237,7 @@ for g,name in titles.items():
   k=x[4];service=k.startswith('service:')
   if service:
    title=x[5]
-   note=x[8]
+   note=service_progress(k)+' '+x[8]
    label='Интерфейс' if k.endswith('browser_all_locales') else 'Доступность и PDF'
    if title not in seen:seen.add(title);items.append('<h3>'+h(title)+'</h3><p>'+h(note)+'</p>')
    line=label+' · '+('RU, UK, EN, мобильный и настольный режимы' if label=='Интерфейс' else 'фокус, диктор, контраст и экспорт')

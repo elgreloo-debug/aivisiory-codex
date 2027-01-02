@@ -7,7 +7,7 @@ import subprocess
 import catalog_saved_evidence as catalog
 
 ROOT = Path(__file__).resolve().parents[1]
-PROOF = ROOT / "verification/research-offline-local/review-67e5b92a.json"
+PROOF = ROOT / "verification/research-offline-local/review-6a2b72db.json"
 TESTS = """client_research research_scope research_sandbox dataforseo_connection
 serp_fixture_scope advice_evidence groq_contract_v134 groq_contract_hardening_v146 research_insights research_discovery""".split()
 FLAGS = ("-d display_errors=stderr -d allow_url_fopen=0 "

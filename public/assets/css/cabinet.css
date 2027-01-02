@@ -7,6 +7,7 @@ body main h1{color:var(--ink);font-size:clamp(1.62rem,2.6vw,2.15rem);letter-spac
 body main h2{font-size:1.24rem;line-height:1.35;letter-spacing:-.016em}
 body main :is(.panel,.metric),body.study-client main> :is(section,details){border:1px solid var(--border);border-radius:1rem;background:#fff;box-shadow:0 3px 8px #243b6105}
 body main :is(select,input:not([type=radio],[type=checkbox],[type=hidden]),textarea){color:var(--ink);background-color:white;border-color:#8698b1;font-size:1rem}
+body main :is(input,textarea)::placeholder{color:#59607d;opacity:1}
 body main button:not(.secondary,.danger,[disabled]){font-weight:600}
 body :focus-visible{outline:3px solid #155bc8;outline-offset:3px}
 .client-dashboard .top,.analysis-client main>header,.study-client>header{background:#fff;color:var(--ink);padding:.6rem clamp(1rem,3vw,2.75rem);border-bottom:1px solid var(--border);align-items:center;gap:.75rem;min-height:4rem}
