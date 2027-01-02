@@ -58,6 +58,28 @@ final class PdfPagination {
     }
    }
   }
+  // Work backwards so moving a short finding never adds a page. A heading
+  // stays with the values below it when the next page has enough free space.
+  for($next=$last;$next>0;$next--){
+   $prev=$next-1;
+   $ids=$pageGroups[$prev];
+   $first=$pageGroups[$next][0];
+   if(($keep[$first]??0)>0||end($ids)===$first)continue;
+   $cut=null;
+   $context=0;
+   foreach($ids as $i=>$id){
+    if(($keep[$id]??0)>0&&($ids[$i-1]??null)!==$id){
+     // Do not detach the first finding from its parent section title.
+     if($context===0)$cut=$i>=max(1,intdiv($capacity,3))?$i:null;
+    }
+    if(trim($pages[$prev][$i])!=='')$context=max(0,$context-1);
+    if(($ids[$i+1]??null)!==$id)$context=max($context,$keep[$id]??0);
+   }
+   if($cut===null||count($ids)-$cut+count($pages[$next])>$capacity)continue;
+   $pages[$next]=array_merge(array_splice($pages[$prev],$cut),$pages[$next]);
+   $pageGroups[$next]=array_merge(array_splice($pageGroups[$prev],$cut),$pageGroups[$next]);
+   while(trim(end($pages[$prev]))===''){array_pop($pages[$prev]);array_pop($pageGroups[$prev]);}
+  }
   return [$pages,$pageGroups];
  }
 }

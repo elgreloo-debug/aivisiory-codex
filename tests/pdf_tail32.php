@@ -24,3 +24,33 @@ verifyTail([47,1],[],false);
 verifyTail([95],[],false);
 verifyTail([47,27,8,1,8,5],[3=>2]);
 echo "PASS final pages, unsplittable paragraphs, headings and group order\n";
+
+// The following page used to begin with currency and revenue, separated
+// from the check that explained which observations they referred to.
+function verifySection(int $tail,int $expected):void {
+ $lines=$groups=$keep=[];
+ for($i=0;$i<47+$tail;$i++){
+  $lines[]="line-$i";
+  $groups[]=$i;
+  $keep[$i]=in_array($i,[44,50],true)?2:0;
+ }
+ [$pages,$parts]=PdfPagination::split($lines,$groups,$keep);
+ if(count($pages)!==2||array_merge(...$parts)!==$groups||array_merge(...$pages)!==$lines||
+    count($pages[0])!==$expected||count($pages[1])>47)
+  throw new RuntimeException("Finding detached from its values at tail $tail");
+}
+verifySection(37,44);
+verifySection(44,44);
+verifySection(45,47);
+echo "PASS complete findings when space permits, fixed page count and capacity\n";
+// A long recommendations section fits on page two but must never leave
+// its parent heading behind as the last line of the previous page.
+$ids=range(0,54);
+$lines=array_map(static fn($i)=>"row-$i",$ids);
+foreach([[20=>1],[19=>1,20=>1]] as $keep){
+ [$pages,$parts]=PdfPagination::split($lines,$ids,$keep);
+ $expected=isset($keep[19])?19:20;
+ if(count($pages)!==2||count($pages[0])!==$expected||array_merge(...$parts)!==$ids)
+  throw new RuntimeException('Recommendations or parent heading split');
+}
+echo "PASS long recommendations and parent context\n";
