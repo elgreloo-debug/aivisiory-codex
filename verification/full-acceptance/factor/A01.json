@@ -1,13 +1,14 @@
 {
     "object": "factor/A01",
-    "reviewer": "Codex · повторная проверка A01 после исправления языка формы входа в Safari",
-    "sha": "a86297a2c4f7b8a2c7fbc51c467e181fd21218c7",
+    "reviewer": "Codex · проверка зависимостей после локализации навигации аккаунта и исправления поиска на iPhone",
+    "sha": "95d9cdde168955a6c9659e66db563bc897e500eb",
     "ci": {
-        "sha": "a86297a2c4f7b8a2c7fbc51c467e181fd21218c7",
+        "sha": "95d9cdde168955a6c9659e66db563bc897e500eb",
         "status": "PASS",
-        "evidence": "verification/rechecks/a86297a2c4f7b8a2c7fbc51c467e181fd21218c7.json"
+        "evidence": "verification/rechecks/95d9cdde168955a6c9659e66db563bc897e500eb.json"
     },
     "sources": {
+        "tests/integration/client_dashboard_browser.py": "33925a91e053d70fa200f7a66e1b66bd90d08d60bf3039a8bdcffc727e0b8479",
         "src/SessionGuard.php": "a71ee5ac5dbd70385dbec842f4c81f9bc00c9f7b4c6fd80421b634646d50d530",
         "src/Google/ReportScreen.php": "1ad94fdc222bec0a026d8d44c5f39aefcb069415edf6c7a763a9fd8a67068571",
         "public/assets/js/google-reports.js": "de73f5f0d15b5651e74f00ae79229aeaa2cce9ca2a22bb693f526c0686a05fe1",
@@ -15,7 +16,6 @@
         "tests/browser_google_project_reports.cjs": "c950471319459054496b6f11846b4376c26e634c3bb5c225810415bbf528a40c",
         "src/Seo/ProjectPlanScreen.php": "f0d7615dd302ed127a1e16c15f28c2b649e5801ebf9c73e31020a82d9247e097",
         "src/Seo/ProjectPlan.php": "b89dcda0f9255cd22fed993fb1ef680071963b1eb3ddf9d0a49c7d2c43423f0a",
-        "tests/integration/client_dashboard_browser.py": "3c2d028785d93d2ced024082a6b9c78b82ffaf85b847cc2260cfdbcead57652a",
         "public/assets/js/project-plan.js": "db97f81ea7f58ca792a771c3b3d29d11d95a9bee328034c973640abfe0df607d",
         "public/seo_action_workspace.php": "1408cde81b9def313e2a98a7da16df5af536264eda303489c05352d2ea8db293",
         "public/seo_preview.php": "7d489190928da8eaf06a93d89f53ae49f43a9960280d9ff7200bcdca00aadcd9",
@@ -202,27 +202,28 @@
         "verification/rechecks/a9c93e1f66f1d9ed7c75934af0064778fc2de5d6.json": "cda3cec62a983c336414d533ecbc614f100762f4dcd14c06ebee1d4a7d742a99",
         "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json": "774f73f183ef23fb2f430746c47c7c155e74be82bb3e60ec87941ecc15276b79",
         "verification/rechecks/91cd22ffc3874c9b7e5f0d87cf250fa1edfe52bf.json": "a4934e108d398d4401d9452d9817a828a554b635eec5203aebf581c3d5adb8e3",
-        "verification/rechecks/a86297a2c4f7b8a2c7fbc51c467e181fd21218c7.json": "83207798ed83187740813a5e6eb5f08281161491e8b58f3da487b3df976f8962"
+        "verification/rechecks/a86297a2c4f7b8a2c7fbc51c467e181fd21218c7.json": "83207798ed83187740813a5e6eb5f08281161491e8b58f3da487b3df976f8962",
+        "verification/rechecks/95d9cdde168955a6c9659e66db563bc897e500eb.json": "b117caa2aa85784bb0b0726d6c83aeb0cab5276c57a02e8bdef3f7e45c959f8c"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/a86297a2c4f7b8a2c7fbc51c467e181fd21218c7.json",
+            "evidence": "verification/rechecks/95d9cdde168955a6c9659e66db563bc897e500eb.json",
             "recheck_group": "verification/html9-20261217/acceptance.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/a86297a2c4f7b8a2c7fbc51c467e181fd21218c7.json",
+            "evidence": "verification/rechecks/95d9cdde168955a6c9659e66db563bc897e500eb.json",
             "recheck_group": "verification/html9-20261217/acceptance.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/a86297a2c4f7b8a2c7fbc51c467e181fd21218c7.json",
+            "evidence": "verification/rechecks/95d9cdde168955a6c9659e66db563bc897e500eb.json",
             "recheck_group": "verification/growth-20261217/acceptance.json"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/a86297a2c4f7b8a2c7fbc51c467e181fd21218c7.json",
+            "evidence": "verification/rechecks/95d9cdde168955a6c9659e66db563bc897e500eb.json",
             "recheck_group": "verification/growth-20261217/acceptance.json"
         }
     }

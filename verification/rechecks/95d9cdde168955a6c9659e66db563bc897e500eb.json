@@ -1,0 +1,272 @@
+{
+    "target": "95d9cdde168955a6c9659e66db563bc897e500eb",
+    "affected": {
+        "factor": 6,
+        "service": 0,
+        "gates": 24
+    },
+    "changed_sources": {
+        "src/Account/AccountPage.php": 5,
+        "tests/integration/client_dashboard_browser.py": 1
+    },
+    "objects_by_source": {
+        "src/Account/AccountPage.php": [
+            "factor/A04",
+            "factor/A10",
+            "factor/A12",
+            "factor/A13",
+            "factor/A35"
+        ],
+        "tests/integration/client_dashboard_browser.py": [
+            "factor/A01"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex · проверка зависимостей после локализации навигации аккаунта и исправления поиска на iPhone",
+    "jobs": {
+        "verification/address-return-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A10": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A12": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A13": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53255117321,
+                ".github/workflows/decline-pdf.yml": 53255119364,
+                ".github/workflows/journey32.yml": 53255115211,
+                ".github/workflows/mobile-webkit.yml": 53255115059,
+                ".github/workflows/services32.yml": 53255115132
+            },
+            "results": {
+                "positive": "A10, A12, A13. Проверены девять адресов в тесте адресных факторов.",
+                "negative": "Проверены 11 неверных входов, неверный источник и несовпадающий URL.",
+                "integration": "Сверены шесть HTML- и PDF-отчётов на трёх языках. Проверены защита возврата в кабинет и локализованные подписи двух областей навигации."
+            },
+            "sources": {
+                "factor/A10": [
+                    "src/Account/AccountPage.php",
+                    "src/Account/AccountText.php",
+                    "tests/account_unavailable_view_20261116.php",
+                    "tests/address_factors.php"
+                ],
+                "factor/A12": [
+                    "src/Account/AccountPage.php",
+                    "src/Account/AccountText.php",
+                    "tests/account_unavailable_view_20261116.php",
+                    "tests/address_factors.php"
+                ],
+                "factor/A13": [
+                    "src/Account/AccountPage.php",
+                    "src/Account/AccountText.php",
+                    "tests/account_unavailable_view_20261116.php",
+                    "tests/address_factors.php"
+                ]
+            }
+        },
+        "verification/address-return-20261218/review.json": {
+            "coverage": {
+                "factor/A10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A12": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53255117321,
+                ".github/workflows/decline-pdf.yml": 53255119364,
+                ".github/workflows/journey32.yml": 53255115211,
+                ".github/workflows/mobile-webkit.yml": 53255115059,
+                ".github/workflows/services32.yml": 53255115132
+            },
+            "results": {
+                "positive": "A10, A12, A13. Проверены девять адресов в тесте адресных факторов.",
+                "negative": "Проверены 11 неверных входов, неверный источник и несовпадающий URL.",
+                "integration": "Сверены шесть HTML- и PDF-отчётов на трёх языках. Проверены защита возврата в кабинет и локализованные подписи двух областей навигации."
+            },
+            "sources": {
+                "factor/A10": [
+                    "src/Account/AccountPage.php",
+                    "src/Account/AccountText.php",
+                    "tests/account_unavailable_view_20261116.php",
+                    "tests/address_factors.php"
+                ],
+                "factor/A12": [
+                    "src/Account/AccountPage.php",
+                    "src/Account/AccountText.php",
+                    "tests/account_unavailable_view_20261116.php",
+                    "tests/address_factors.php"
+                ],
+                "factor/A13": [
+                    "src/Account/AccountPage.php",
+                    "src/Account/AccountText.php",
+                    "tests/account_unavailable_view_20261116.php",
+                    "tests/address_factors.php"
+                ]
+            }
+        },
+        "verification/growth-20261217/acceptance.json": {
+            "coverage": {
+                "factor/A01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/cabinet-checks.yml": 53255117240,
+                ".github/workflows/customer-path.yml": 53255117321,
+                ".github/workflows/dashboard-metrics.yml": 53255117243,
+                ".github/workflows/import-factors.yml": 53255119357,
+                ".github/workflows/journey32.yml": 53255115211,
+                ".github/workflows/mobile-webkit.yml": 53255115059,
+                ".github/workflows/retention-access.yml": 53255121440,
+                ".github/workflows/service-rules.yml": 53255121401,
+                ".github/workflows/services32.yml": 53255115132
+            },
+            "results": {
+                "positive": "A01. Проверены 500 статусов и 16 прямых ответов и перенаправлений.",
+                "negative": "Проверены отсутствие захвата страницы, противоречивые данные и тайм-аут.",
+                "integration": "Данные страницы и отчёт сверены по границам измерения. В локальной MySQL проверены продолжение выдачи проектов, фильтры, ограничения доступа, повторный запуск и 349 отдельных факторов."
+            },
+            "sources": {
+                "factor/A01": [
+                    "tests/integration/client_dashboard_browser.py",
+                    "tests/a01_transport.php",
+                    "tests/a01_page_report.php"
+                ]
+            }
+        },
+        "verification/html9-20261217/acceptance.md": {
+            "coverage": {
+                "factor/A01": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/cabinet-checks.yml": 53255117240,
+                ".github/workflows/customer-path.yml": 53255117321,
+                ".github/workflows/dashboard-metrics.yml": 53255117243,
+                ".github/workflows/import-factors.yml": 53255119357,
+                ".github/workflows/journey32.yml": 53255115211,
+                ".github/workflows/mobile-webkit.yml": 53255115059,
+                ".github/workflows/retention-access.yml": 53255121440,
+                ".github/workflows/service-rules.yml": 53255121401,
+                ".github/workflows/services32.yml": 53255115132
+            },
+            "results": {
+                "positive": "A01. Проверены 500 статусов и 16 прямых ответов и перенаправлений.",
+                "negative": "Проверены отсутствие захвата страницы, противоречивые данные и тайм-аут.",
+                "integration": "Данные страницы и отчёт сверены по границам измерения. В локальной MySQL проверены продолжение выдачи проектов, фильтры, ограничения доступа, повторный запуск и 349 отдельных факторов."
+            },
+            "sources": {
+                "factor/A01": [
+                    "tests/integration/client_dashboard_browser.py",
+                    "tests/a01_transport.php",
+                    "tests/a01_page_report.php"
+                ]
+            }
+        },
+        "verification/robots-return-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A35": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53255117321,
+                ".github/workflows/decline-pdf.yml": 53255119364,
+                ".github/workflows/journey32.yml": 53255115211,
+                ".github/workflows/mobile-webkit.yml": 53255115059,
+                ".github/workflows/reauth.yml": 53255119465,
+                ".github/workflows/service-rules.yml": 53255121401,
+                ".github/workflows/services32.yml": 53255115132
+            },
+            "results": {
+                "positive": "A04 и A35. Проверены 14 сценариев для правил robots и переанализа.",
+                "negative": "Учитываются конфликты правил и область действия заголовков HTTP. Для пустых заголовков проверено NOT_MEASURED.",
+                "integration": "Сверены шесть HTML- и PDF-отчётов на русском, украинском и английском, возврат в кабинет и подписи навигации шести форм аккаунта."
+            },
+            "sources": {
+                "factor/A04": [
+                    "src/Account/AccountPage.php",
+                    "src/Account/AccountText.php",
+                    "tests/account_unavailable_view_20261116.php",
+                    "tests/robots_capture.php"
+                ],
+                "factor/A35": [
+                    "src/Account/AccountPage.php",
+                    "src/Account/AccountText.php",
+                    "tests/account_unavailable_view_20261116.php",
+                    "tests/robots_capture.php"
+                ]
+            }
+        },
+        "verification/robots-return-20261218/review.json": {
+            "coverage": {
+                "factor/A04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A35": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53255117321,
+                ".github/workflows/decline-pdf.yml": 53255119364,
+                ".github/workflows/journey32.yml": 53255115211,
+                ".github/workflows/mobile-webkit.yml": 53255115059,
+                ".github/workflows/reauth.yml": 53255119465,
+                ".github/workflows/service-rules.yml": 53255121401,
+                ".github/workflows/services32.yml": 53255115132
+            },
+            "results": {
+                "positive": "A04 и A35. Проверены 14 сценариев для правил robots и переанализа.",
+                "negative": "Учитываются конфликты правил и область действия заголовков HTTP. Для пустых заголовков проверено NOT_MEASURED.",
+                "integration": "Сверены шесть HTML- и PDF-отчётов на русском, украинском и английском, возврат в кабинет и подписи навигации шести форм аккаунта."
+            },
+            "sources": {
+                "factor/A04": [
+                    "src/Account/AccountPage.php",
+                    "src/Account/AccountText.php",
+                    "tests/account_unavailable_view_20261116.php",
+                    "tests/robots_capture.php"
+                ],
+                "factor/A35": [
+                    "src/Account/AccountPage.php",
+                    "src/Account/AccountText.php",
+                    "tests/account_unavailable_view_20261116.php",
+                    "tests/robots_capture.php"
+                ]
+            }
+        }
+    }
+}
