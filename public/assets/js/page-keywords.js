@@ -24,6 +24,8 @@
   const draft=t('Есть изменения. Сохраните список для проверки.','Є зміни. Збережіть список для перевірки.','Save your edits to check the phrases.');
   const caption=t('Точное совпадение фразы. Прочерк означает, что нет данных.','Точний збіг фрази. Риска означає, що даних немає.','Exact phrase matches. A dash means no data.');
   const message=(text='',state='idle')=>{
+    field.removeAttribute('aria-invalid');
+    field.setAttribute('aria-describedby','pk-limit');
     status.textContent=text;
     status.dataset.state=state;
   };
@@ -63,6 +65,7 @@
       data.keywords.length!==Math.min(r.size,r.matched-(r.page-1)*r.size))throw Error();
   }
   function drawWindow(rows,state,appendRows){
+    const focusAfterAppend=appendRows&&[more,document.body].includes(document.activeElement);
     if(!appendRows){
       review.querySelector('tbody').replaceChildren();
       review.scrollTop=0;
@@ -91,7 +94,7 @@
       const next=body.rows[(state.page-1)*state.size];
       const head=review.querySelector('thead');
       if(next)review.scrollTop+=next.getBoundingClientRect().top-review.getBoundingClientRect().top-head.offsetHeight-2;
-      if(more.hidden)review.focus({preventScroll:true});
+      if(more.hidden&&focusAfterAppend)review.focus({preventScroll:true});
     }
     listing=state;
   }
@@ -132,6 +135,17 @@
         if(data.revision!==page.data.revision||next.snapshot!==state.snapshot||next.page!==number||
            next.sort!==sort||next.dir!==dir||next.q!==q||next.total!==state.total||
            (appendRows&&(next.matched!==state.matched||state.q!==q)))throw Error();
+        // Check the entire SQL window before modifying the table or its retry cursor.
+        const known=new Set();
+        if(appendRows){
+          const previous=review.querySelectorAll('tbody th');
+          if(previous.length!==(number-1)*state.size)throw Error();
+          for(const term of previous)known.add(term.textContent);
+        }
+        for(const row of data.keywords){
+          if(!row.term.trim()||known.has(row.term))throw Error();
+          known.add(row.term);
+        }
         drawWindow(data.keywords,next,appendRows);
       }catch{
         if(!stale()){
@@ -608,6 +622,9 @@
     const config={credentials:'same-origin',cache:'no-store',redirect:'error',
       headers:{'X-AIV-Keyword-View':editing?'edit':'compact'}};
     if(writing){
+      // A cached read or receipt from another save cannot acknowledge this edit.
+      config.headers['X-AIV-Keyword-Save']=Array.from(crypto.getRandomValues(new Uint8Array(16)),
+        n=>n.toString(16).padStart(2,'0')).join('');
       config.method='POST';
       config.body=new URLSearchParams({
         csrf:form.elements.namedItem('csrf').value,
@@ -618,12 +635,16 @@
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),15000);
     config.signal=controller.signal;
-    let ok=false,verify=false;
+    let ok=false,verify=false,rejected=null;
     try{
       const response=await fetch('/aivisiory/analysis-workspace?'+params,config);
       if(epoch!==page.epoch)return;
       if(writing&&response.status>=500)throw Error('SAVE_UNCONFIRMED');
       if(!response.ok){
+        if(writing&&response.status===422){
+          rejected=await response.json().catch(()=>({}));
+          if(epoch!==page.epoch)return;
+        }
         const denied=[401,403].includes(response.status);
         if(denied)clearDenied(page);
         if(response.status===409){page.conflict=true;page.compared=false;}
@@ -632,13 +653,26 @@
             409:conflict,
             422:t('Проверьте фразы. До 50 строк по 120 символов без HTML.','Перевірте фрази. До 50 рядків по 120 символів без HTML.','Check your phrases. Use up to 50 lines of 120 characters each without HTML.')
           };
-          message(denied?auth:errors[response.status]||failure,'error');
+          if(rejected){
+            const n=rejected.line;
+            const prefix=Number.isInteger(n)&&n>0&&n<=field.value.split('\n').length?
+              t('Строка ','Рядок ','Line ')+n+'. ':'';
+            const hint=rejected.reason==='limit'?
+              t('Оставьте до 50 фраз.','Залиште до 50 фраз.','Keep up to 50 phrases.'):
+              t('Введите фразу до 120 символов с буквами или цифрами, без ссылок и HTML.',
+                'Введіть фразу до 120 символів із літерами або цифрами, без посилань і HTML.',
+                'Use up to 120 characters, including letters or numbers. Remove links and HTML.');
+            message(prefix+(prefix?hint:errors[422]),'error');
+            field.setAttribute('aria-invalid','true');
+            field.setAttribute('aria-describedby','pk-limit pk-status');
+          }else message(denied?auth:errors[response.status]||failure,'error');
         }
         return;
       }
       const data=await response.json();
       if(epoch!==page.epoch)return;
       validate(data,page);
+      if(writing&&data.save_id!==config.headers['X-AIV-Keyword-Save'])throw Error('SAVE_UNCONFIRMED');
       // Restoring the pre-save text is an edit if a newer revision arrives.
       if(page.restored&&page.data&&!page.edit&&page.data.revision!==data.revision){
         const value=originalTerms(page.data);
@@ -676,6 +710,15 @@
       page.refresh=false;
       if(current(page)){
         controls();
+        if(rejected&&root.open&&!field.disabled&&[document.body,save,field].includes(document.activeElement)){
+          field.focus();
+          const lines=field.value.split('\n');
+          const n=rejected.line;
+          if(Number.isInteger(n)&&n>0&&n<=lines.length){
+            const start=lines.slice(0,n-1).join('\n').length+(n>1?1:0);
+            field.setSelectionRange(start,start+lines[n-1].length);
+          }
+        }
         if((verify||(ok&&refresh))&&root.open)request(page);
       }
     }

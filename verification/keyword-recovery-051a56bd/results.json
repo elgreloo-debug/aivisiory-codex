@@ -1,0 +1,115 @@
+{
+  "base": "051a56bd7d944e30808d55b87db9278d06d3bb14",
+  "scope": "Disposable MySQL on loopback, synthetic accounts, Playwright desktop engines, controlled HTTP response errors. No external API, no physical device or screen reader.",
+  "cost_usd": 0,
+  "sources": {
+    "public/assets/js/page-keywords.js": "597629b3fc13ced1a57f9fd33b822b61afa6a907f76463e83c1ec71df6572515",
+    "src/Seo/PageKeywordPanel.php": "07833da0c1f7d7e10d94f4bfc7cf10d28e557f864766101ef6e43e6da3618d22",
+    "src/Seo/PageKeywordStore.php": "874d6809c0a4c0613152c0abc247659ddafb81e20797cb4737b5d33a76961e39",
+    "tests/integration/keyword_conflict.py": "aa03e3bd914b093a865edbf5304ef040acdf61f11588a289a27584635f52cd71",
+    "tests/integration/keyword_project_draft.py": "961a219db3aa216edcdfaa090141a67e64fd33ceabff5911cec4c930ba82cfb1",
+    "tests/page_keywords_browser.py": "ea9c5f10011c581c677f4c20959b0a210b7856f7e5290a7ba1d87f2f191adcdc"
+  },
+  "before": [
+    "Chromium RU. Replaying a compact GET instead of a POST receipt replaced a draft. A rejected phrase did not mark or focus the field.",
+    "chromium RU. A duplicate injected into a 20-row batch was appended, yielding 40 rows instead of retaining 20 for retry.",
+    "firefox RU. A duplicate injected into a 20-row batch was appended, yielding 40 rows instead of retaining 20 for retry.",
+    "webkit RU. A duplicate injected into a 20-row batch was appended, yielding 40 rows instead of retaining 20 for retry."
+  ],
+  "runs": [
+    {
+      "command": "php scripts/local_ci.php keyword-ui-chromium",
+      "passed": [
+        "PASS chromium ru filtered keyword choices preserved, no-match action disabled",
+        "PASS chromium ru late preview discarded after URL switch",
+        "PASS chromium ru hidden keyword draft, cancel and automatic switch after save",
+        "PASS chromium uk filtered keyword choices preserved, no-match action disabled",
+        "PASS chromium uk late preview discarded after URL switch",
+        "PASS chromium uk hidden keyword draft, cancel and automatic switch after save",
+        "PASS chromium en filtered keyword choices preserved, no-match action disabled",
+        "PASS chromium en late preview discarded after URL switch",
+        "PASS chromium en hidden keyword draft, cancel and automatic switch after save",
+        "PASS chromium ru stale save rejected, accessible keyword errors at lines 4 and 51",
+        "PASS chromium ru preview access denied and explicit choice before save",
+        "PASS chromium ru 40 distinct phrases after retry, search focus retained",
+        "PASS chromium ru lost save response, one read, no extra revision, unsent draft",
+        "PASS chromium ru merge without rollback, duplicates or automatic writes",
+        "PASS chromium ua stale save rejected, accessible keyword errors at lines 4 and 51",
+        "PASS chromium ua preview access denied and explicit choice before save",
+        "PASS chromium ua 40 distinct phrases after retry, search focus retained",
+        "PASS chromium ua lost save response, one read, no extra revision, unsent draft",
+        "PASS chromium ua merge without rollback, duplicates or automatic writes",
+        "PASS chromium en stale save rejected, accessible keyword errors at lines 4 and 51",
+        "PASS chromium en preview access denied and explicit choice before save",
+        "PASS chromium en 40 distinct phrases after retry, search focus retained",
+        "PASS chromium en lost save response, one read, no extra revision, unsent draft",
+        "PASS chromium en merge without rollback, duplicates or automatic writes",
+        "PASS 50-phrase cap, full editor and draft preserved"
+      ]
+    },
+    {
+      "command": "php scripts/local_ci.php keyword-ui-firefox",
+      "passed": [
+        "PASS firefox ru filtered keyword choices preserved, no-match action disabled",
+        "PASS firefox ru late preview discarded after URL switch",
+        "PASS firefox ru hidden keyword draft, cancel and automatic switch after save",
+        "PASS firefox uk filtered keyword choices preserved, no-match action disabled",
+        "PASS firefox uk late preview discarded after URL switch",
+        "PASS firefox uk hidden keyword draft, cancel and automatic switch after save",
+        "PASS firefox en filtered keyword choices preserved, no-match action disabled",
+        "PASS firefox en late preview discarded after URL switch",
+        "PASS firefox en hidden keyword draft, cancel and automatic switch after save",
+        "PASS firefox ru stale save rejected, accessible keyword errors at lines 4 and 51",
+        "PASS firefox ru preview access denied and explicit choice before save",
+        "PASS firefox ru 40 distinct phrases after retry, search focus retained",
+        "PASS firefox ru lost save response, one read, no extra revision, unsent draft",
+        "PASS firefox ru merge without rollback, duplicates or automatic writes",
+        "PASS firefox ua stale save rejected, accessible keyword errors at lines 4 and 51",
+        "PASS firefox ua preview access denied and explicit choice before save",
+        "PASS firefox ua 40 distinct phrases after retry, search focus retained",
+        "PASS firefox ua lost save response, one read, no extra revision, unsent draft",
+        "PASS firefox ua merge without rollback, duplicates or automatic writes",
+        "PASS firefox en stale save rejected, accessible keyword errors at lines 4 and 51",
+        "PASS firefox en preview access denied and explicit choice before save",
+        "PASS firefox en 40 distinct phrases after retry, search focus retained",
+        "PASS firefox en lost save response, one read, no extra revision, unsent draft",
+        "PASS firefox en merge without rollback, duplicates or automatic writes",
+        "PASS 50-phrase cap, full editor and draft preserved"
+      ]
+    },
+    {
+      "command": "php scripts/local_ci.php keyword-ui-webkit",
+      "passed": [
+        "PASS webkit ru filtered keyword choices preserved, no-match action disabled",
+        "PASS webkit ru late preview discarded after URL switch",
+        "PASS webkit ru hidden keyword draft, cancel and automatic switch after save",
+        "PASS webkit uk filtered keyword choices preserved, no-match action disabled",
+        "PASS webkit uk late preview discarded after URL switch",
+        "PASS webkit uk hidden keyword draft, cancel and automatic switch after save",
+        "PASS webkit en filtered keyword choices preserved, no-match action disabled",
+        "PASS webkit en late preview discarded after URL switch",
+        "PASS webkit en hidden keyword draft, cancel and automatic switch after save",
+        "PASS webkit ru stale save rejected, accessible keyword errors at lines 4 and 51",
+        "PASS webkit ru preview access denied and explicit choice before save",
+        "PASS webkit ru 40 distinct phrases after retry, search focus retained",
+        "PASS webkit ru lost save response, one read, no extra revision, unsent draft",
+        "PASS webkit ru merge without rollback, duplicates or automatic writes",
+        "PASS webkit ua stale save rejected, accessible keyword errors at lines 4 and 51",
+        "PASS webkit ua preview access denied and explicit choice before save",
+        "PASS webkit ua 40 distinct phrases after retry, search focus retained",
+        "PASS webkit ua lost save response, one read, no extra revision, unsent draft",
+        "PASS webkit ua merge without rollback, duplicates or automatic writes",
+        "PASS webkit en stale save rejected, accessible keyword errors at lines 4 and 51",
+        "PASS webkit en preview access denied and explicit choice before save",
+        "PASS webkit en 40 distinct phrases after retry, search focus retained",
+        "PASS webkit en lost save response, one read, no extra revision, unsent draft",
+        "PASS webkit en merge without rollback, duplicates or automatic writes",
+        "PASS 50-phrase cap, full editor and draft preserved"
+      ]
+    },
+    {
+      "command": "php scripts/local_ci.php page-switch",
+      "status": "PASS LOCAL"
+    }
+  ]
+}

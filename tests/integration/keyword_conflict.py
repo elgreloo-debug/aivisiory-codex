@@ -1,5 +1,6 @@
 """Compare concurrent keyword edits against the real MySQL revision before saving."""
 import json
+import re
 from playwright.sync_api import expect
 import os
 import subprocess
@@ -34,6 +35,35 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 opened(a,lang)
                 terms=a.locator('#pk-terms')
                 upload=a.locator('#pk-file')
+                # Return an earlier valid compact view for this same URL instead of a save receipt.
+                pattern='**/analysis-workspace?*page_keywords=1*'
+                def old_view(route):
+                    assert route.request.method=='POST'
+                    reply=a.request.get(route.request.url,headers={'X-AIV-Keyword-View':'compact'})
+                    assert reply.ok
+                    route.fulfill(response=reply)
+                a.route(pattern,old_view,times=1)
+                unsent='Filter '+lang
+                save(a,unsent)
+                retained=terms.input_value()==unsent
+                invalid='\nFuel filter\n\n<bad>\nBrake pads'
+                save(a,invalid,422)
+                marked=terms.get_attribute('aria-invalid')=='true'
+                focused=terms.evaluate('e=>e===document.activeElement')
+                assert retained and marked and focused,(engine,lang,retained,marked,focused)
+                for text,number in [(invalid,4),('\n'.join('part '+str(i) for i in range(51)),51)]:
+                    if text!=invalid:
+                        save(a,text,422)
+                    label={'ru':'Строка','ua':'Рядок','en':'Line'}[lang]+' '+str(number)
+                    expect(a.locator('#pk-status')).to_contain_text(label)
+                    expect(terms).to_have_accessible_description(re.compile(label))
+                    expect(terms).to_have_value(text)
+                    expect(terms).to_be_focused()
+                    assert terms.evaluate('e=>e.value.slice(e.selectionStart,e.selectionEnd)')==text.splitlines()[number-1]
+                    terms.press('Backspace')
+                    expect(terms).not_to_have_attribute('aria-invalid','true')
+                    expect(terms).to_have_attribute('aria-describedby','pk-limit')
+                print('PASS',engine,lang,'stale save rejected, accessible keyword errors at lines 4 and 51',flush=True)
                 terms.fill('Fuel filter')
                 sample=dict(name='parts.txt',mimeType='text/plain',buffer=b'Brake pads\nAir filter')
                 a.route('**/analysis-workspace?*page_keywords=1*',lambda route:route.fulfill(status=503,body=''),times=1)
@@ -115,6 +145,34 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 expect(a.locator('#pk-status')).to_have_attribute('data-state','success',timeout=3500)
                 assert a.evaluate("keywordCalls.join(',')==='POST,GET' && committed===confirmed && confirmed>0")
                 expect(terms).to_have_value(pending)
+                # Reject a repeated phrase in the second SQL window before appending.
+                rows=a.locator('#pk-review tbody th')
+                more=a.locator('#pk-more')
+                search=a.locator('#pk-search')
+                expect(rows).to_have_count(20)
+                first=rows.all_text_contents()
+                def repeat(route):
+                    reply=route.fetch()
+                    batch=reply.json()
+                    assert batch['review']['page']==2
+                    batch['keywords'][1]['term']=first[0]
+                    route.fulfill(response=reply,json=batch)
+                a.route(pattern,repeat,times=1)
+                more.press('Enter')
+                expect(a.locator('#pk-results')).to_have_attribute('aria-busy','false')
+                assert rows.all_text_contents()==first,(engine,lang,rows.count())
+                expect(more).to_be_visible()
+                expect(a.locator('#pk-review-note')).not_to_be_empty()
+                def moved(route):
+                    reply=route.fetch()
+                    search.focus()
+                    route.fulfill(response=reply)
+                a.route(pattern,moved,times=1)
+                more.press('Enter')
+                expect(rows).to_have_count(40)
+                expect(search).to_be_focused()
+                assert rows.all_text_contents()==pending.splitlines()
+                print('PASS',engine,lang,'40 distinct phrases after retry, search focus retained',flush=True)
                 # A request that never reached the server leaves an editable draft.
                 a.evaluate("""() => {
                   const original=window.fetch;

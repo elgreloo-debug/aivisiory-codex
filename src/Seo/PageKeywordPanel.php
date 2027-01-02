@@ -42,10 +42,15 @@ final class PageKeywordPanel
                     throw new \InvalidArgumentException('INVALID_LIST');
                 }
                 $lines=preg_split('/\r\n?|\n/',trim($terms),-1,PREG_SPLIT_NO_EMPTY);
+                $receipt=$_SERVER['HTTP_X_AIV_KEYWORD_SAVE']??null;
+                if ($receipt!==null&&!preg_match('/^[a-f0-9]{32}$/D',$receipt)) {
+                    throw new \InvalidArgumentException('INVALID_REQUEST');
+                }
                 $saved=PageKeywordStore::save($db,$tenant,$user,$project,$urlId,$revision,$lines);
             }
             if ($mode!=='') {
                 $body=PageKeywordStore::panel($db,$tenant,$user,$project,$urlId,$lang,$mode,$params,$saved??null);
+                if (isset($saved,$receipt)) $body['save_id']=$receipt;
                 echo json_encode($body,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
                 exit;
             }
@@ -56,7 +61,26 @@ final class PageKeywordPanel
         } catch (\Throwable $error) {
             $code=$error->getMessage()==='KEYWORDS_CONFLICT'?409:($error instanceof \InvalidArgumentException?422:Security::errorCode($error));
             http_response_code($code);
-            echo '{"error":true}';
+            $failure=['error'=>true];
+            // Locate only rejected lines. Never return private keywords in an error.
+            if ($code===422&&isset($lines)&&in_array($error->getMessage(),['INVALID_KEYWORD','INVALID_KEYWORD_LIST'],true)) {
+                $count=0;
+                $prefix=substr($terms,0,strlen($terms)-strlen(ltrim($terms)));
+                $offset=preg_match_all('/\r\n?|\n/',$prefix);
+                foreach (preg_split('/\r\n?|\n/',trim($terms)) as $index=>$text) {
+                    if ($text==='') continue;
+                    if (++$count>PageKeywords::MAX_TERMS) {
+                        $failure+=['line'=>$offset+$index+1,'reason'=>'limit'];
+                        break;
+                    }
+                    try { PageKeywords::normalize([$text]); }
+                    catch (\InvalidArgumentException) {
+                        $failure+=['line'=>$offset+$index+1,'reason'=>'phrase'];
+                        break;
+                    }
+                }
+            }
+            echo json_encode($failure,JSON_THROW_ON_ERROR);
         }
         exit;
     }
