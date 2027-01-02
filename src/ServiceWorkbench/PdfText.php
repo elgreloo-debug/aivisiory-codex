@@ -11,6 +11,11 @@ final class PdfText {
  public static function field(string $key,string $value,string $lang):string {
   if($key==="severity"&&in_array($value,["low","medium","high","critical"],true))return self::state($value,$lang);
   $i=match($lang){'ru'=>1,'ua','uk'=>2,default=>0};
+  if($key==='priority'){
+   $levels=['low'=>['low','низкий','низький'],'medium'=>['medium','средний','середній'],
+            'high'=>['high','высокий','високий'],'critical'=>['critical','критический','критичний']];
+   return $levels[$value][$i]??$value;
+  }
   $labels=match($key){
    'classification'=>match($value){
     'AVAILABLE'=>['Available','Доступно','Доступно'],
