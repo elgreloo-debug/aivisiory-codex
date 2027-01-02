@@ -283,6 +283,7 @@ def run():
     options.set_capability('platformName','iOS')
     options.set_capability('bstack:options',{
         'deviceName':device,'osVersion':ios,'realMobile':'true',
+        **({'appiumVersion':'3.9.0'} if os.getenv('AV_APPIUM_39')=='yes' else {}),
         'local':'true','localIdentifier':identifier,'video':'true',
         'networkLogs':'false','debug':'true','projectName':'AIVisiory',
         'buildName':os.environ['GITHUB_SHA'],'sessionName':'Кабинет '+LOCALE})
