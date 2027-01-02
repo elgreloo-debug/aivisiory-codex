@@ -1,0 +1,95 @@
+{
+  "base": "37f7ae0c668c9ac3d69384afbf014f512c9195df",
+  "synthetic": true,
+  "production": false,
+  "php": "8.4.29",
+  "mysql": "8.4.13",
+  "viewport": [
+    360,
+    800
+  ],
+  "saved_catalog": {
+    "chromium": [
+      "PASS chromium demo en 35 stored reports, project, title, links, axe and width",
+      "PASS chromium demo ru 35 stored reports, project, title, links, axe and width",
+      "PASS chromium demo ua 35 stored reports, project, title, links, axe and width",
+      "PASS chromium empty en 35 stored reports, project, title, links, axe and width",
+      "PASS chromium empty ru 35 stored reports, project, title, links, axe and width",
+      "PASS chromium empty ua 35 stored reports, project, title, links, axe and width"
+    ],
+    "firefox": [
+      "PASS firefox demo en 35 stored reports, project, title, links, axe and width",
+      "PASS firefox demo ru 35 stored reports, project, title, links, axe and width",
+      "PASS firefox demo ua 35 stored reports, project, title, links, axe and width",
+      "PASS firefox empty en 35 stored reports, project, title, links, axe and width",
+      "PASS firefox empty ru 35 stored reports, project, title, links, axe and width",
+      "PASS firefox empty ua 35 stored reports, project, title, links, axe and width"
+    ],
+    "webkit": [
+      "PASS webkit demo en 35 stored reports, project, title, links, axe and width",
+      "PASS webkit demo ru 35 stored reports, project, title, links, axe and width",
+      "PASS webkit demo ua 35 stored reports, project, title, links, axe and width",
+      "PASS webkit empty en 35 stored reports, project, title, links, axe and width",
+      "PASS webkit empty ru 35 stored reports, project, title, links, axe and width",
+      "PASS webkit empty ua 35 stored reports, project, title, links, axe and width"
+    ]
+  },
+  "keyboard_language": {
+    "chromium": [
+      "PASS chromium 5 reports EN → RU → UK → EN",
+      "PASS chromium 10 reports EN → RU → UK → EN",
+      "PASS chromium 15 reports EN → RU → UK → EN",
+      "PASS chromium 20 reports EN → RU → UK → EN",
+      "PASS chromium 25 reports EN → RU → UK → EN",
+      "PASS chromium 30 reports EN → RU → UK → EN",
+      "PASS chromium 35 reports EN → RU → UK → EN"
+    ],
+    "firefox": [
+      "PASS firefox 5 reports EN → RU → UK → EN",
+      "PASS firefox 10 reports EN → RU → UK → EN",
+      "PASS firefox 15 reports EN → RU → UK → EN",
+      "PASS firefox 20 reports EN → RU → UK → EN",
+      "PASS firefox 25 reports EN → RU → UK → EN",
+      "PASS firefox 30 reports EN → RU → UK → EN",
+      "PASS firefox 35 reports EN → RU → UK → EN"
+    ],
+    "webkit": [
+      "PASS webkit 5 reports EN → RU → UK → EN",
+      "PASS webkit 10 reports EN → RU → UK → EN",
+      "PASS webkit 15 reports EN → RU → UK → EN",
+      "PASS webkit 20 reports EN → RU → UK → EN",
+      "PASS webkit 25 reports EN → RU → UK → EN",
+      "PASS webkit 30 reports EN → RU → UK → EN",
+      "PASS webkit 35 reports EN → RU → UK → EN"
+    ]
+  },
+  "pdf_matrix": "PASS 117 reports 324 pages 1164 fields",
+  "registry": "PASS 35 main services, 39 tools, 117 titles, fixture parity and core dictionaries",
+  "sources": {
+    "tests/integration/catalog_saved.php": "b5f386052b2b44f9fe329c37c3d6036f50f6ef2032da8b60276c7468c4c7dd61",
+    "tests/integration/catalog_saved.py": "e61c429e95680c3e96a6d3240e240c89bbf976e01900ce8893d05ee1e9246385",
+    "tests/integration/catalog_language.py": "21453c7ce74441628bc9853c44bc1a761710819d506d4a980c26547f0a193ed6",
+    "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5",
+    "tests/fixtures/service_inputs_v276.json": "93f20a2ca5f47ced161174527d5eb30cb75db9c2262bbe2bc6660b4a7ba15352",
+    "config/services.json": "3756da9b18addefbe78fe184ef6efc7f9031cc5ea3f342fdd9a91367e873338a",
+    "src/ServiceWorkbench/Catalog.php": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
+    "src/ServiceWorkbench/Text.php": "9643825572c5c047d3a1db5c50eef2bd5a3a10eaec5521ffeee49d5531b14913",
+    "src/ServiceWorkbench/Store.php": "e3275d4cb662356daed7685877b460e97a228fbf01e1f04d93ee1c9bb98a2a7e",
+    "src/ServiceWorkbench/View.php": "195d687ba35b2c67cc9d334afd79501ca9fda99acf7594fdc32e1c694e7f4c31",
+    "src/ServiceWorkbench/Csv.php": "cee6ea37743a8f289c934cb02e26f1e6c942a1e8cbdb249c0b6d93cb15d59923",
+    "src/ServiceWorkbench/Pdf.php": "d68ece5ae8400feaefbf6ca38e43bbe176e4e518474a12d2baa90f0f82ab794c",
+    "public/api/local_reports.php": "825c961270ca2d9e83642b4fbe16bebc1a7ad079d28eae99ac7121ccdee86764",
+    "public/analysis_workspace.php": "c0fb210555f99247b0659a6266ac234157aed49fa87a8c7174712e914f6e1baa",
+    "public/assets/js/vision.js": "d5350b088e1e4711f700c431a5038def2ad6916ac47150ef2616337b566e12be",
+    "public/assets/js/service-workbench.js": "ecf1db8ac2ddf2a8865ef0dc5cd613a1b8c2200ab3f3adcae94e1bdace565e01",
+    "tests/catalog_pdf_matrix.py": "aaf980aced1fa6a2515aa2cb37400dedd17b7a005975d81f73c254fc374c5f42",
+    "tests/support/catalog_pdf_matrix.php": "900b569bfa13405742a2c40c079d93889f0672bc29e60ecf198376c985639f17",
+    "tests/catalog_locale_integrity.php": "c250aa5d71a751c60e3ec8e6f204cc37535bfefe0966b1ec89a1bb3bb21bea56"
+  },
+  "scope": [
+    "Linux, Playwright. Firefox с отключённой песочницей контента только на стенде. WebKit с локальными библиотеками и пропуском проверки системных зависимостей.",
+    "catalog_saved.py выполнялся отдельно через временные локальные профили на базе client-journey. catalog_language.py запускался через catalog-language-ENGINE. Совместная команда для повторения — php scripts/local_ci.php catalog-saved-ENGINE.",
+    "axe ограничен блоком результата. Выгрузки получены в Chromium. Проверка текста PDF выполнялась отдельно на локальных примерах.",
+    "Нет проверки физического Safari, диктора, соответствия PDF/UA или измерений внешних поставщиков."
+  ]
+}
