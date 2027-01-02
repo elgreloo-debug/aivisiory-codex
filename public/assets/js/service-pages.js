@@ -416,6 +416,24 @@ function mountCheckWait(selected,by,t,request){
   }
   document.addEventListener('aiv:report-resume-ready',refresh,{once:true});
   selected.addEventListener('change',refresh);
+  // A report can be closed during the debounce or while the estimate is in flight.
+  // Only cancel this optional read. Never interrupt a save or a published check.
+  function cancelEstimate(){
+    ++version;
+    clearTimeout(timer);
+    pending?.abort();
+  }
+  window.addEventListener('pagehide',cancelEstimate);
+  // WebKit can tear down fetches before pagehide on a same-tab return.
+  window.addEventListener('click',event=>{
+    const link=event.target.closest?.('a[href]');
+    if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||
+       event.shiftKey||event.altKey||link.hasAttribute('download')||
+       (link.target&&link.target!=='_self'))return;
+    const target=new URL(link.href,location.href);
+    if(target.origin===location.origin&&target.pathname==='/aivisiory/dashboard'&&!deadline)
+      cancelEstimate();
+  });
   window.addEventListener('pageshow',event=>{if(event.persisted)refresh();});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden && deadline)tick();});
   refresh();

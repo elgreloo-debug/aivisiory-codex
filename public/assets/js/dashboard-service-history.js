@@ -104,6 +104,7 @@
   more?.removeAttribute('aria-disabled');
   more?.removeAttribute('aria-busy');
   results.removeAttribute('aria-busy');
+  root.querySelector('[data-service-recovery]')?.remove();
   status.textContent='';
  }
  // Fetch a single new page. The address and regular links keep a bounded
@@ -163,6 +164,7 @@
   const timeout=setTimeout(()=>controller.abort(),15000);
   const trigger=more||restart;
   const before=more?results.querySelectorAll('.service-reports li').length:0;
+  root.querySelector('[data-service-recovery]')?.remove();
   status.textContent=status.dataset.loading;
   results.setAttribute('aria-busy','true');
   more?.setAttribute('aria-busy','true');
@@ -203,6 +205,15 @@
     (results.querySelectorAll('.service-reports div a')[before]||results.querySelector('a'))?.focus();
    }
    clearBusy();
+   if(!trigger){
+    const count=results.querySelector('.service-count');
+    if(count){
+     const announcement=document.createElement('span');
+     announcement.className='av-service-announcement';
+     announcement.textContent=count.textContent;
+     status.append(announcement);
+    }
+   }
    if(restart)status.textContent={
     ru:'История изменилась. Список обновлён с первой страницы.',
     uk:'Історія змінилася. Список оновлено з першої сторінки.',
@@ -211,18 +222,34 @@
   }catch{
    if(version!==generation)return;
    clearBusy();
-   status.textContent=status.dataset.failed;
+   // Keep recovery beside the failed action, even after many pages.
+   const message=document.createElement('span');
+   message.id='service-load-error';
+   message.textContent=status.dataset.failed;
+   const recovery=document.createElement('div');
+   recovery.dataset.serviceRecovery='';
+   const returnFocus=trigger&&document.activeElement===trigger;
+   if(trigger){
+    trigger.after(recovery);
+    if(!returnFocus)message.setAttribute('role','alert');
+    recovery.append(message,' ');
+   }else{
+    status.append(message);
+    status.after(recovery);
+   }
    const retry=document.createElement('button');
    retry.type='button';
    retry.className='av-history-retry';
    retry.textContent={ru:'Повторить',uk:'Повторити',en:'Retry'}[lang];
    retry.setAttribute('aria-controls',results.id);
+   retry.setAttribute('aria-describedby',message.id);
    retry.addEventListener('click',()=>{
     if(!form.reportValidity())return;
     (trigger||form.elements.namedItem('service_q')).focus({preventScroll:true});
     refresh(++generation,more,restart);
    });
-   status.append(' ',retry);
+   recovery.append(retry);
+   if(returnFocus)retry.focus();
   }finally{
    clearTimeout(timeout);
    if(version===generation)request=null;
