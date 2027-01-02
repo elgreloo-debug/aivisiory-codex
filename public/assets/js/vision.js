@@ -1865,7 +1865,9 @@ function reportControls(){
       const body=new DOMParser().parseFromString(await res.text(),'text/html').body;
       if(id!==revision)return;
       const next=q('#recent-reports [data-recent-results]',body);
-      if(!next||q('script,iframe,object,embed',next)||q('[name=project_id]',body)?.value!==form.elements.project_id.value)throw Error();
+      if(!next||q('script,iframe,object,embed',next)||
+         q('#recent-reports [name=project_id]',body)?.value!==form.elements.project_id.value||
+         q('#recent-reports [name=lang]',body)?.value!==form.elements.lang.value)throw Error();
       let added;
       const left=q('.table-scroll',results)?.scrollLeft||0;
       if(append){
@@ -1902,8 +1904,16 @@ function reportControls(){
       drawReportCharts();
       feedback.textContent=restart?t('Список обновлён с первой страницы.','Список оновлено з першої сторінки.','List refreshed from the first page.'):'';
     }catch{
-      if(revision===id)feedback.textContent=t('Не удалось обновить отчёты. Повторите поиск.',
-        'Не вдалося оновити звіти. Повторіть пошук.','Could not refresh reports. Try searching again.');
+      if(revision!==id)return;
+      feedback.textContent=t('Не удалось обновить отчёты.','Не вдалося оновити звіти.','Could not refresh reports.');
+      const retry=node('button','av-history-retry',t('Повторить','Повторити','Retry'));
+      retry.type='button';
+      retry.addEventListener('click',()=>{
+        const target=append||restart?q('[data-report-more]',results):all('[data-report-sort]',results)[focusColumn];
+        (target||form.elements.report_url).focus({preventScroll:true});
+        load(append,focusColumn,restart);
+      },{once:true});
+      feedback.append(' ',retry);
     }finally{
       clearTimeout(timeout);
       if(revision===id)results.removeAttribute('aria-busy');

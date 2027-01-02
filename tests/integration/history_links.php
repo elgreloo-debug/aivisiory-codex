@@ -42,6 +42,18 @@ try {
                 $email->execute([$f->user]);
                 echo json_encode([$email->fetchColumn(),$password,$f->tenant],JSON_THROW_ON_ERROR),"\n";
                 continue 2;
+            case 'seed-reports':
+                $add=$f->db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)');
+                $check=$f->db->prepare('INSERT INTO seo_page_checks(tenant_id,project_id,url_id,user_id,checked_at,http_status,issues,passed,report_json) VALUES(?,?,?,?,?,200,?,?,?)');
+                for($i=1;$i<=23;$i++){
+                    $url=sprintf('https://large.example/parts/%02d/',$i);
+                    $add->execute([$f->tenant,$p,$url,hash('sha256',$url,true)]);
+                    $issues=$i%5;
+                    $report=['source'=>'LIVE_HTML','url'=>$url,'checks'=>array_fill(0,8,[]),'issues'=>$issues,'passed'=>8-$issues];
+                    $check->execute([$f->tenant,$p,$f->db->lastInsertId(),$f->user,sprintf('2026-02-01 14:%02d:00',$i),
+                        $issues,8-$issues,json_encode($report,JSON_THROW_ON_ERROR)]);
+                }
+                break;
             case 'add':
                 foreach (['ga4','gsc'] as $service) {
                     $next=$data[$service]['current'];
@@ -58,7 +70,7 @@ try {
         echo "ok\n";
     }
 } finally {
-    foreach (['user_notifications','service_runs'] as $table)
+    foreach (['user_notifications','service_runs','seo_page_checks','project_urls'] as $table)
         $f->db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$f->tenant]);
     $f->cleanup();
 }

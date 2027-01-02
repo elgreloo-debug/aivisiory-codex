@@ -84,3 +84,10 @@
 #recent-reports [data-recent-results] th>a{min-height:40px;white-space:nowrap}
 #recent-reports [data-report-more]{display:inline-flex;gap:.45rem;align-items:center}
 #recent-reports [data-report-more] span{font-size:1.1rem}
+#recent-reports .av-history-retry,#service-history .av-history-retry{
+  background:#f5f4ff;color:#4931ad;border:1px solid #cdc6f7;border-radius:.55rem;
+  padding:.4rem .8rem;min-height:42px;cursor:pointer;font:inherit;font-weight:600;
+}
+#recent-reports .av-history-retry:focus-visible,#service-history .av-history-retry:focus-visible{
+  outline:2px solid #5238b8;outline-offset:2px
+}

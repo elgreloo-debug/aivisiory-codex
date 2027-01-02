@@ -44,8 +44,8 @@ with sync_playwright() as pw:
                         search=page.locator('#recent-reports input[name=report_url]')
                         search.evaluate("e=>{for(let p=e;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true}")
                         search.fill('retry')
-                        expect(page.locator('.av-report-feedback')).to_contain_text(
-                            {'ru':'Повторите поиск','uk':'Повторіть пошук','en':'Try searching again'}[lang])
+                        expect(page.locator('.av-report-feedback button')).to_have_text(
+                            {'ru':'Повторить','uk':'Повторити','en':'Retry'}[lang])
                         assert page.locator('#service-history [data-service-row]').count()==4
                     def grant_check(response):
                         return 'x-workspace-return' in response.request.headers

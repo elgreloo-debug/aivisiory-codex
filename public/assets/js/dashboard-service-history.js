@@ -149,6 +149,17 @@
    if(version!==generation)return;
    clearBusy();
    status.textContent=status.dataset.failed;
+   const retry=document.createElement('button');
+   retry.type='button';
+   retry.className='av-history-retry';
+   retry.textContent={ru:'Повторить',uk:'Повторити',en:'Retry'}[lang];
+   retry.setAttribute('aria-controls',results.id);
+   retry.addEventListener('click',()=>{
+    if(!form.reportValidity())return;
+    (trigger||form.elements.namedItem('service_q')).focus({preventScroll:true});
+    refresh(++generation,more,restart);
+   });
+   status.append(' ',retry);
   }finally{
    clearTimeout(timeout);
    if(version===generation)request=null;
