@@ -287,7 +287,7 @@ path.with_suffix('.html').write_text('''<!doctype html><html lang="ru"><meta cha
 const boxes=Array.from(document.querySelectorAll('input')),groups=Array.from(document.querySelectorAll('details')),key='av-todo-88-e8b4677b';
 function refresh(){
  const active=boxes.filter(b=>b.checked).map(b=>b.dataset.id);
- document.querySelector('#count').textContent='Личный список · осталось '+(boxes.length-active.length)+' из '+boxes.length;
+ document.querySelector('#count').textContent='Ваши отметки в этом браузере · '+active.length+' из '+boxes.length+' открытых пунктов';
  document.querySelector('progress').value=active.length;
  groups.forEach(d=>d.querySelector('b').textContent=d.querySelectorAll('input:checked').length+' / '+d.querySelectorAll('input').length);
  try{const shown=new Set(boxes.map(b=>b.dataset.id));const prior=JSON.parse(localStorage.getItem(key)||'[]');localStorage.setItem(key,JSON.stringify([...prior.filter(id=>!shown.has(id)),...active]))}catch{document.querySelector('#save').textContent='Браузер не разрешил сохранение. Отметки действуют до перезагрузки.'}
