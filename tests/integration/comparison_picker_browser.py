@@ -60,6 +60,11 @@ setup = setup.replace("foreach(['service_import_sessions','service_runs']",
 setup = setup.replace('while(fgets(STDIN)!==false)', 'while(($command=fgets(STDIN))!==false)')
 setup = setup.replace('  $counts=[];', '''  if(trim($command)==="invalidate")$invalidate(203);
   if(trim($command)==="renew")$renew();
+  if(trim($command)==="lose-target")$invalidate(0);
+  if(in_array(trim($command),["revoke","restore"],true)){
+   $db->prepare("UPDATE project_memberships SET revoked_at=IF(?=1,UTC_TIMESTAMP(),NULL) WHERE tenant_id=? AND project_id=? AND user_id=?")
+      ->execute([(int)(trim($command)==="revoke"),$f->tenant,$project,$f->user]);
+  }
   $counts=[];''')
 
 
@@ -197,6 +202,49 @@ def visit(lang, width):
     else:
         assert int(query['report_id'][0])>0
         expect(p.locator('#comparison-result')).to_be_visible()
+    if lang == 'en':
+        proc.stdin.write('lose-target\n')
+        proc.stdin.flush()
+        json.loads(proc.stdout.readline())
+        with p.expect_navigation():
+            p.locator('#project-comparison-form button[type=submit]').click()
+        expect(notice).to_contain_text('Choose a new target page.')
+        expect(target).to_have_value('')
+        expect(pages).to_have_value(f'[{ids[1]}]')
+        expect(p.locator('#project-comparison-form button[type=submit]')).to_be_disabled()
+        rows.nth(2).locator('[data-pick-target]').check()
+        expect(target).to_have_value(rows.nth(2).get_attribute('data-row-id'))
+        expect(pages).to_have_value(f'[{ids[1]}]')
+        print('PASS lost target',engine,lang,width,flush=True)
+    def check_denial(status):
+        alert = p.locator('#comparison-access')
+        expect(alert).to_be_focused()
+        expect(alert).to_contain_text('Сеанс завершён' if status == 401 else {
+            'ru':'Доступ к проекту закрыт','uk':'Доступ до проєкту закрито','en':'Access to this project has ended'
+        }[lang])
+        expect(p.locator('main form, main input, [data-grid], #comparison-result, #comparison-review')).to_have_count(0)
+        expect(p.locator('main a')).to_have_attribute('href', '/aivisiory/dashboard?lang='+lang)
+        assert 'large.example' not in p.locator('main').inner_text()
+
+    # Revoke membership in the isolated database while the report is still open.
+    history = p.locator('[data-grid="comparison_"]')
+    expect(history.locator('tbody tr').first).to_be_visible()
+    rows.nth(3).locator('[data-pick-page]').check()
+    proc.stdin.write('revoke\n')
+    proc.stdin.flush()
+    json.loads(proc.stdout.readline())
+    try:
+        prefix = 'pick' if lang == 'uk' else 'comparison'
+        with p.expect_response(lambda r: r.url.startswith(path+'?') and prefix+'_fragment=1' in r.url) as access:
+            (grid if prefix=='pick' else history).locator('input[type=search]').fill('filters')
+        assert access.value.status == 403, (engine,lang,'revoked membership',access.value.status)
+        expect(p.locator('[data-grid] tbody tr, #comparison-result, #comparison-review')).to_have_count(0)
+        check_denial(403)
+        print('PASS revoked',engine,lang,prefix,403,flush=True)
+    finally:
+        proc.stdin.write('restore\n')
+        proc.stdin.flush()
+        json.loads(proc.stdout.readline())
     # In contrast to transient 503s, a lost session or revoked access
     # must clear the target, snapshot and additional selections.
     assert p.goto(location).status == 200
@@ -207,13 +255,7 @@ def visit(lang, width):
     p.route(picker_request, lambda r: r.fulfill(status=denied, body=''), times=1)
     with p.expect_response(lambda r: picker_request(r.url) and r.status==denied):
         search.fill('filters-10')
-    expect(rows).to_have_count(0)
-    expect(target).to_have_value('')
-    expect(p.locator('#comparison-check-id')).to_have_value('')
-    expect(pages).to_have_value('[]')
-    expect(p.locator('#comparison-pages button')).to_have_count(0)
-    expect(p.locator('#comparison-current')).to_have_text('—')
-    expect(p.locator('#project-comparison-form button[type=submit]')).to_be_disabled()
+    check_denial(denied)
     print('PASS removal and clearance',engine,lang,denied,flush=True)
     print('PASS comparison picker',lang,width,'204 URLs, target, stable selection, submit',flush=True)
 

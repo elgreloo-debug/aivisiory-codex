@@ -96,6 +96,20 @@ def check_grid(lang, width):
     assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'), p.evaluate(
         '''() => [...document.querySelectorAll('body *')].filter(x=>x.getBoundingClientRect().right>innerWidth+1)
               .map(x=>[x.tagName,x.className,x.id,x.getBoundingClientRect().right]).slice(0,8)''')
+    # Previously saved reports remain accessible when there are no eligible pages.
+    # A lost session must still clear the report without the selection form installed.
+    expect(p.locator('#project-comparison-form')).to_have_count(0)
+    expect(p.locator('#comparison-result')).to_be_visible()
+    denied = lambda url: url.startswith(history+'?') and 'comparison_fragment=1' in url
+    p.route(denied, lambda r: r.fulfill(status=401,body=''), times=1)
+    with p.expect_response(lambda r: denied(r.url) and r.status == 401):
+        search.fill('wheels')
+    expect(p.locator('#comparison-access')).to_be_focused()
+    expect(p.locator('#comparison-access')).to_contain_text({
+        'ru':'Сеанс завершён','uk':'Сеанс завершено','en':'Your session has expired'
+    }[lang])
+    expect(p.locator('main form, #comparison-result, [data-grid]')).to_have_count(0)
+    print('PASS expired history',lang,width,flush=True)
     print('PASS comparison history',lang,width,'20+20+3, filter, persisted link, independent baseline',flush=True)
 
 

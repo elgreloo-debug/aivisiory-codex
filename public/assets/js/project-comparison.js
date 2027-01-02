@@ -1,5 +1,28 @@
 (() => {
   'use strict';
+  // History and picker share one access scope, even when only the history is available.
+  const main = document.querySelector('.comparison-page main');
+  main?.addEventListener('aiv-grid-denied', event => {
+    const lang = document.documentElement.lang;
+    const [expired, revoked, back] = {
+      ru: ['Сеанс завершён. Войдите снова.', 'Доступ к проекту закрыт. Выберите другой проект.', 'Вернуться в кабинет'],
+      uk: ['Сеанс завершено. Увійдіть знову.', 'Доступ до проєкту закрито. Виберіть інший проєкт.', 'Повернутися до кабінету'],
+      en: ['Your session has expired. Sign in again.', 'Access to this project has ended. Choose another project.', 'Back to dashboard']
+    }[lang];
+    const message = document.createElement('p');
+    message.id = 'comparison-access';
+    message.className = 'notice';
+    message.tabIndex = -1;
+    message.setAttribute('role','alert');
+    message.textContent = event.detail.status === 401 ? expired : revoked;
+    const link = document.createElement('a');
+    link.href = '/aivisiory/dashboard?lang=' + lang;
+    link.textContent = back;
+    // Detach both grids, including any pending requests, and all saved report links.
+    main.replaceChildren(main.querySelector('h1'), message, link);
+    message.focus();
+  }, {once:true});
+
   const form = document.getElementById('project-comparison-form');
   const grid = document.getElementById('pick_rows');
   if (!form || !grid) return;
@@ -12,7 +35,7 @@
   const issue = document.getElementById('comparison-issue');
   const submit = form.querySelector('button[type="submit"]');
   const pages = new Map();
-  let review = JSON.parse(form.dataset.review || 'null');
+  const review = JSON.parse(form.dataset.review || 'null');
   delete form.dataset.review;
   let goal = review?.[0] || null;
   for (const page of review?.slice(1) || []) {
@@ -107,15 +130,6 @@
     (next || grid.querySelector('input[type="search"]'))?.focus({preventScroll:true});
   });
   grid.addEventListener('aiv-grid-updated',() => sync('',false));
-  // On 401/403 the shared grid clears its result without emitting an update.
-  new MutationObserver(() => {
-    if (grid.querySelector('[data-grid-count]')) return;
-    document.getElementById('comparison-review')?.remove();
-    review = null;
-    pages.clear();
-    goal = null;
-    sync();
-  }).observe(grid,{childList:true,subtree:true});
   form.addEventListener('submit',event => {
     if (changed || !goal || !pages.size || pages.size > 25 || pages.has(goal.id)) {
       event.preventDefault();

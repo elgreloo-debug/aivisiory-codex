@@ -78,7 +78,10 @@
           headers: {Accept:'text/html'}, signal:controller.signal
         });
         if (revision !== id) return;
-        if (response.status === 401 || response.status === 403) result.replaceChildren();
+        if (response.status === 401 || response.status === 403) {
+          result.replaceChildren();
+          root.dispatchEvent(new CustomEvent('aiv-grid-denied', {bubbles:true, detail:{status:response.status}}));
+        }
         if (!response.ok || !/^text\/html\b/i.test(response.headers.get('content-type') || '')) throw Error();
         const body = new DOMParser().parseFromString(await response.text(), 'text/html').body;
         if (revision !== id) return;

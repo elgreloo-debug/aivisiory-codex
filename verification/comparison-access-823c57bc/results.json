@@ -1,0 +1,89 @@
+{
+  "base": "823c57bc1c196b8647ab05e25eb4aee05fa87fc2",
+  "scope": "Временная MySQL. Отзыв членства в проекте и серверный HTTP 403 при поиске в истории или таблице страниц. Дополнительные ответы 401, 403 и 503 заданы в браузере. Проверка утраты основной страницы выполнена на EN. История без формы проверена отдельно в Chromium на трёх языках.",
+  "sources": {
+    "src/Dashboard/ProjectComparisonView.php": "884ecffa39b003d2e896620af4add7e2b52e931660415d75c53783b69c610c46",
+    "public/assets/js/live-grid.js": "a7cfb13dd8a65d55daf34620d1b1c14ea1ffe227b5b65875d1cbc7d82eec72ea",
+    "public/assets/js/project-comparison.js": "68e559e0b9e043aee15cca85c938019e6ee945e44a88db3fd0458874b15cd8cc",
+    "tests/integration/comparison_history_browser.py": "b35d96348deba084010cf5f043962387caad2648f3165a62a807ffd2016f86a7",
+    "tests/integration/comparison_picker_browser.py": "b00904d1fcee1cc4407d0c01cf437492997dc9deaa04d5aad14d1a564ea0a740"
+  },
+  "before": [
+    {
+      "engine": "chromium",
+      "lang": "ru",
+      "after_history_403": "20 строк и отчёт остались в документе"
+    },
+    {
+      "engine": "firefox",
+      "lang": "ru",
+      "after_history_403": "20 строк и отчёт остались в документе"
+    },
+    {
+      "engine": "webkit",
+      "lang": "ru",
+      "after_history_403": "20 строк и отчёт остались в документе"
+    }
+  ],
+  "after": {
+    "chromium": [
+      "PASS retry chromium ru 1440 503, selection, focus",
+      "PASS recheck chromium ru 1440",
+      "PASS revoked chromium ru comparison 403",
+      "PASS removal and clearance chromium ru 401",
+      "PASS comparison picker ru 1440 204 URLs, target, stable selection, submit",
+      "PASS retry chromium uk 390 503, selection, focus",
+      "PASS recheck chromium uk 390",
+      "PASS revoked chromium uk pick 403",
+      "PASS removal and clearance chromium uk 403",
+      "PASS comparison picker uk 390 204 URLs, target, stable selection, submit",
+      "PASS retry chromium en 320 503, selection, focus",
+      "PASS recheck chromium en 320",
+      "PASS lost target chromium en 320",
+      "PASS revoked chromium en comparison 403",
+      "PASS removal and clearance chromium en 403",
+      "PASS comparison picker en 320 204 URLs, target, stable selection, submit"
+    ],
+    "firefox": [
+      "PASS retry firefox ru 1440 503, selection, focus",
+      "PASS recheck firefox ru 1440",
+      "PASS revoked firefox ru comparison 403",
+      "PASS removal and clearance firefox ru 401",
+      "PASS comparison picker ru 1440 204 URLs, target, stable selection, submit",
+      "PASS retry firefox uk 390 503, selection, focus",
+      "PASS recheck firefox uk 390",
+      "PASS revoked firefox uk pick 403",
+      "PASS removal and clearance firefox uk 403",
+      "PASS comparison picker uk 390 204 URLs, target, stable selection, submit",
+      "PASS retry firefox en 320 503, selection, focus",
+      "PASS recheck firefox en 320",
+      "PASS lost target firefox en 320",
+      "PASS revoked firefox en comparison 403",
+      "PASS removal and clearance firefox en 403",
+      "PASS comparison picker en 320 204 URLs, target, stable selection, submit"
+    ],
+    "webkit": [
+      "PASS retry webkit ru 1440 503, selection, focus",
+      "PASS recheck webkit ru 1440",
+      "PASS revoked webkit ru comparison 403",
+      "PASS removal and clearance webkit ru 401",
+      "PASS comparison picker ru 1440 204 URLs, target, stable selection, submit",
+      "PASS retry webkit uk 390 503, selection, focus",
+      "PASS recheck webkit uk 390",
+      "PASS revoked webkit uk pick 403",
+      "PASS removal and clearance webkit uk 403",
+      "PASS comparison picker uk 390 204 URLs, target, stable selection, submit",
+      "PASS retry webkit en 320 503, selection, focus",
+      "PASS recheck webkit en 320",
+      "PASS lost target webkit en 320",
+      "PASS revoked webkit en comparison 403",
+      "PASS removal and clearance webkit en 403",
+      "PASS comparison picker en 320 204 URLs, target, stable selection, submit"
+    ]
+  },
+  "history": [
+    "PASS expired history ru 1440",
+    "PASS expired history uk 390",
+    "PASS expired history en 320"
+  ]
+}
