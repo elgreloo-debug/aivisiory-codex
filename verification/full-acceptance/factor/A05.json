@@ -1,13 +1,14 @@
 {
     "object": "factor/A05",
-    "reviewer": "Codex · проверка зависимостей и результатов GitHub Actions с контрольным повтором сохранения на MySQL",
-    "sha": "158494c26ab0ed709eac7e9e3ed25f317a54f496",
+    "reviewer": "Codex · повторная проверка после восстановления отчёта и фильтров при входе",
+    "sha": "b15e177746ebb36005f00971848798d927147942",
     "ci": {
-        "sha": "158494c26ab0ed709eac7e9e3ed25f317a54f496",
+        "sha": "b15e177746ebb36005f00971848798d927147942",
         "status": "PASS",
-        "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json"
+        "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json"
     },
     "sources": {
+        "public/assets/js/session-tabs.js": "a3964b9a1dc3c65a4985c3dfaad7edd9e0187bdfb6056e0063455249343b662c",
         "public/assets/js/service-workbench.js": "ecf1db8ac2ddf2a8865ef0dc5cd613a1b8c2200ab3f3adcae94e1bdace565e01",
         "public/api/local_reports.php": "825c961270ca2d9e83642b4fbe16bebc1a7ad079d28eae99ac7121ccdee86764",
         "src/ServiceWorkbench/Store.php": "e3275d4cb662356daed7685877b460e97a228fbf01e1f04d93ee1c9bb98a2a7e",
@@ -60,7 +61,6 @@
         "tests/integration/running_job_access_stop_20261117.php": "3ce5791c4d5042de52b17f8cdbc88d116a5dd4498cae1a130ff1a382c23bbe96",
         "src/Seo/ResponseChain.php": "4360f42f491e282e8b9866e5751fc9457f05b8f3d89b39a9245ad461504fe32e",
         "src/Account/SessionTabs.php": "259e2c8c26d260415ff46d2ebd56223dab68fa5fd0b48ad858e3b59fb7610829",
-        "public/assets/js/session-tabs.js": "7e9091924f77dc1467e6c99a0721b43cbfa6bacd13915610ab4fd9d6f1bcb6c5",
         "tests/queue_report_metric32.php": "c241ec98564427f0fdfc7674583b9d105526a9f74091d88cc45d308811d8fd0f",
         "tests/comparison_currency_display.php": "21c761f64e0775d4854a9f41e262cee8946ff5624c5388ce42e2d3ba82b6e4aa",
         "tests/history_group_options.php": "c60c0f0782372eb0ecfffd3ab03464e24d039e64c5d202d73410d6d3d14bd782",
@@ -105,27 +105,28 @@
         "verification/rechecks/ac2aaf8ced0b0e49847f09a124a7913fadd538ae.json": "f944dc3ecd410878fc1ad0ef2df17cbb8a08169dfd6bdaa455c36c2bdad6a67d",
         "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json": "817b05fde3bd61f4d264a269c6a2700d8532184191df591103d80f5cf5c6876e",
         "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json": "774f73f183ef23fb2f430746c47c7c155e74be82bb3e60ec87941ecc15276b79",
-        "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json": "92fc6209f1a1c9031f0190f6bef7c50753861d9810e93f75e7abeefc1779f1b0"
+        "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json": "92fc6209f1a1c9031f0190f6bef7c50753861d9810e93f75e7abeefc1779f1b0",
+        "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json": "f8a1e5142d6cd10702426353a745f2c8f5bc4f623d195ee1f98c72c99fa889a3"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
+            "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json",
             "recheck_group": "verification/crawl-access-20261218/acceptance.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
+            "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json",
             "recheck_group": "verification/crawl-access-20261218/acceptance.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
+            "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json",
             "recheck_group": "verification/crawl-access-20261218/review.json"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
+            "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json",
             "recheck_group": "verification/crawl-access-20261218/review.json"
         }
     }

@@ -1,13 +1,14 @@
 {
     "object": "service/decline_detection",
-    "sha": "158494c26ab0ed709eac7e9e3ed25f317a54f496",
-    "reviewer": "Codex · проверка зависимостей и результатов GitHub Actions с контрольным повтором сохранения на MySQL",
+    "sha": "b15e177746ebb36005f00971848798d927147942",
+    "reviewer": "Codex · повторная проверка после восстановления отчёта и фильтров при входе",
     "ci": {
-        "sha": "158494c26ab0ed709eac7e9e3ed25f317a54f496",
+        "sha": "b15e177746ebb36005f00971848798d927147942",
         "status": "PASS",
-        "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json"
+        "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json"
     },
     "sources": {
+        "public/assets/js/session-tabs.js": "a3964b9a1dc3c65a4985c3dfaad7edd9e0187bdfb6056e0063455249343b662c",
         "public/assets/js/service-workbench.js": "ecf1db8ac2ddf2a8865ef0dc5cd613a1b8c2200ab3f3adcae94e1bdace565e01",
         "public/assets/js/pending-request.js": "6f5b6667c960d2effecdd5a8806cb8dce298959a371e6e96cd3708ffb71ca47a",
         "public/analysis_workspace.php": "c0fb210555f99247b0659a6266ac234157aed49fa87a8c7174712e914f6e1baa",
@@ -55,7 +56,6 @@
         "config/service_input_modes_20261106.json": "f8646eca18d14b43b8e78dfe455e56067d75077b2c02e286102272aa99d7b1d1",
         "docs/DECLINE_CANONICAL_CONTRACT_RU.md": "9abfa32d750d54450d4624331484ade8f9912a50b12e41a6742b12c7b3ed5289",
         "public/api/local_analyze.php": "f962f99bd69ba7e47cdfaa908f163ec00a76c20cf1f666a24f722b6bb9e522f0",
-        "public/assets/js/session-tabs.js": "7e9091924f77dc1467e6c99a0721b43cbfa6bacd13915610ab4fd9d6f1bcb6c5",
         "scripts/probe_mysql_connection.php": "abae52a3870b36f972c3d43bc637e6ae68621a07fbcd6030634abec328d1ffb4",
         "scripts/run_claimed_job.php": "40db6324758c6390064a7fce3bbff046506513ec78d9d84fad333f38c8b6bddc",
         "src/Account/SessionTabs.php": "259e2c8c26d260415ff46d2ebd56223dab68fa5fd0b48ad858e3b59fb7610829",
@@ -243,47 +243,48 @@
         "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json": "9a8762615dfca9fe5eb0e6a67b6edc3077c8d31564c9a9b90eed72159327dddc",
         "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json": "774f73f183ef23fb2f430746c47c7c155e74be82bb3e60ec87941ecc15276b79",
         "verification/rechecks/ca24a5b881861501b556c7cad5d266b632bdbc62.json": "1a3a48bae7128e47a90f20157c5f785e1ad14aa266eded473f2bb193df6a6a76",
-        "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json": "92fc6209f1a1c9031f0190f6bef7c50753861d9810e93f75e7abeefc1779f1b0"
+        "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json": "92fc6209f1a1c9031f0190f6bef7c50753861d9810e93f75e7abeefc1779f1b0",
+        "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json": "f8a1e5142d6cd10702426353a745f2c8f5bc4f623d195ee1f98c72c99fa889a3"
     },
     "gates": {
         "all_branch_oracles": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
+            "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json",
             "recheck_group": "verification/decline-inputs-20261217/review.json"
         },
         "invalid_empty_boundary": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
+            "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json",
             "recheck_group": "verification/decline-inputs-20261217/review.json"
         },
         "complete_specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
+            "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json",
             "recheck_group": "verification/decline-contract-20261217/review.json"
         },
         "persistence_and_access": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
+            "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json",
             "recheck_group": "verification/decline-contract-20261217/review.json"
         },
         "row_size_time_limits": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
+            "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json",
             "recheck_group": "verification/decline-recovery-20261217/review.json"
         },
         "repeat_cancel_retry": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
+            "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json",
             "recheck_group": "verification/decline-recovery-20261217/review.json"
         },
         "recommendation_chain": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
+            "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json",
             "recheck_group": "verification/decline-recovery-20261217/review.json"
         },
         "visual_pdf_and_reading_order": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
+            "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json",
             "recheck_group": "verification/decline-pdf-20261218/review.json"
         }
     }

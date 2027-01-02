@@ -1,0 +1,691 @@
+{
+    "target": "b15e177746ebb36005f00971848798d927147942",
+    "affected": {
+        "factor": 35,
+        "service": 2,
+        "gates": 156
+    },
+    "changed_sources": {
+        "public/assets/js/session-tabs.js": 37
+    },
+    "objects_by_source": {
+        "public/assets/js/session-tabs.js": [
+            "factor/A04",
+            "factor/A05",
+            "factor/A06",
+            "factor/A08",
+            "factor/A09",
+            "factor/A10",
+            "factor/A12",
+            "factor/A13",
+            "factor/A26",
+            "factor/A32",
+            "factor/A35",
+            "factor/B26",
+            "factor/E12",
+            "factor/F01",
+            "factor/F02",
+            "factor/F03",
+            "factor/F04",
+            "factor/F05",
+            "factor/F06",
+            "factor/F07",
+            "factor/F08",
+            "factor/F09",
+            "factor/F10",
+            "factor/F11",
+            "factor/F12",
+            "factor/F13",
+            "factor/F14",
+            "factor/F15",
+            "factor/G20",
+            "factor/G21",
+            "factor/I01",
+            "factor/J15",
+            "factor/J18",
+            "factor/P05",
+            "factor/P07",
+            "service/backlinks",
+            "service/decline_detection"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex · повторная проверка после восстановления отчёта и фильтров при входе",
+    "jobs": {
+        "verification/address-return-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A10": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A12": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A13": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53270351556,
+                ".github/workflows/decline-pdf.yml": 53270371171,
+                ".github/workflows/journey32.yml": 53270353676,
+                ".github/workflows/mobile-webkit.yml": 53270361560,
+                ".github/workflows/services32.yml": 53270356126
+            },
+            "results": {
+                "positive": "Девять примеров адресов в address_factors.php. Проверены схема, путь и строка запроса.",
+                "negative": "Одиннадцать недопустимых значений, неверный источник и несовпадение URL не дают ложного измерения.",
+                "integration": "Сверены шесть вариантов HTML и PDF на трёх языках для соответствующих HTTP-проверок. На b15e1777 повторно проверена группа source_contract, specification. Дополнительно пройдены 36 сценариев возврата в кабинет при истечении сессии в Chromium, Firefox и WebKit. Физический iPhone не проверялся."
+            },
+            "sources": []
+        },
+        "verification/address-return-20261218/review.json": {
+            "coverage": {
+                "factor/A10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A12": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53270351556,
+                ".github/workflows/decline-pdf.yml": 53270371171,
+                ".github/workflows/journey32.yml": 53270353676,
+                ".github/workflows/mobile-webkit.yml": 53270361560,
+                ".github/workflows/services32.yml": 53270356126
+            },
+            "results": {
+                "positive": "Девять примеров адресов в address_factors.php. Проверены схема, путь и строка запроса.",
+                "negative": "Одиннадцать недопустимых значений, неверный источник и несовпадение URL не дают ложного измерения.",
+                "integration": "Сверены шесть вариантов HTML и PDF на трёх языках для соответствующих HTTP-проверок. На b15e1777 повторно проверена группа algorithm_and_counterexamples, recommendation_ui_pdf_reanalysis. Дополнительно пройдены 36 сценариев возврата в кабинет при истечении сессии в Chromium, Firefox и WebKit. Физический iPhone не проверялся."
+            },
+            "sources": []
+        },
+        "verification/backlink-history-20261218/review.json": {
+            "coverage": {
+                "factor/F04": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F06": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F08": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 53270364034,
+                ".github/workflows/customer-path.yml": 53270351556,
+                ".github/workflows/journey32.yml": 53270353676,
+                ".github/workflows/service-rules.yml": 53270382016,
+                ".github/workflows/services32.yml": 53270356126
+            },
+            "results": {
+                "positive": "В backlink_history_sets.php сверены 512 историй с независимым расчётом множеств. F04 проверен на пересечении причин.",
+                "negative": "Проверены частичная и пустая выборки, повторные запросы и тысяча непроверенных ссылок без выдуманной оценки.",
+                "integration": "Проверены 75 PDF обратных ссылок, 323 страницы, а также сохранение и просмотр отчётов в тестовом кабинете. На b15e1777 повторно проверена группа algorithm_and_counterexamples, recommendation_ui_pdf_reanalysis, source_contract, specification. Дополнительно пройдены 36 сценариев возврата в кабинет при истечении сессии в Chromium, Firefox и WebKit. Физический iPhone не проверялся."
+            },
+            "sources": []
+        },
+        "verification/backlink-patterns-20261218/review.json": {
+            "coverage": {
+                "factor/F09": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 53270364034,
+                ".github/workflows/customer-path.yml": 53270351556,
+                ".github/workflows/journey32.yml": 53270353676,
+                ".github/workflows/service-rules.yml": 53270382016,
+                ".github/workflows/services32.yml": 53270356126
+            },
+            "results": {
+                "positive": "F09 и F15 проверены на пересекающихся и исправленных случаях. Принята выборка из 1000 хостов.",
+                "negative": "Проверены недостаточные данные и отказ на 1001 хосте в backlink_patterns.php.",
+                "integration": "Проверены 75 PDF обратных ссылок, 323 страницы, а также сохранение и просмотр отчётов в тестовом кабинете. На b15e1777 повторно проверена группа algorithm_and_counterexamples, recommendation_ui_pdf_reanalysis, source_contract, specification. Дополнительно пройдены 36 сценариев возврата в кабинет при истечении сессии в Chromium, Firefox и WebKit. Физический iPhone не проверялся."
+            },
+            "sources": []
+        },
+        "verification/backlink-topics-20261218/review.json": {
+            "coverage": {
+                "factor/F03": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 53270364034,
+                ".github/workflows/customer-path.yml": 53270351556,
+                ".github/workflows/journey32.yml": 53270353676,
+                ".github/workflows/service-rules.yml": 53270382016,
+                ".github/workflows/services32.yml": 53270356126
+            },
+            "results": {
+                "positive": "Для F03 в backlink_topics.php выполнено пять сценариев, включая обработку тысячи строк.",
+                "negative": "Восемь отказов и пустой ввод. Устаревшие данные для F01, F02, F05 не создают значения F03.",
+                "integration": "Проверены 75 PDF обратных ссылок, 323 страницы, а также сохранение и просмотр отчётов в тестовом кабинете. На b15e1777 повторно проверена группа algorithm_and_counterexamples, recommendation_ui_pdf_reanalysis, source_contract, specification. Дополнительно пройдены 36 сценариев возврата в кабинет при истечении сессии в Chromium, Firefox и WebKit. Физический iPhone не проверялся."
+            },
+            "sources": []
+        },
+        "verification/backlinks-chain-20261218/review.json": {
+            "coverage": {
+                "service/backlinks": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 53270364034,
+                ".github/workflows/customer-path.yml": 53270351556,
+                ".github/workflows/journey32.yml": 53270353676,
+                ".github/workflows/service-rules.yml": 53270382016,
+                ".github/workflows/services32.yml": 53270356126
+            },
+            "results": {
+                "positive": "Для F01–F15 сверены 64 комбинации на двух типах источников, включая изменение и устранение замечаний.",
+                "negative": "Выборочные рекомендации и разные периоды не приравнены к полным сопоставимым данным.",
+                "integration": "Проверены 75 PDF обратных ссылок, 323 страницы, а также сохранение и просмотр отчётов в тестовом кабинете. На b15e1777 повторно проверена группа all_branch_oracles, complete_specification, recommendation_chain. Дополнительно пройдены 36 сценариев возврата в кабинет при истечении сессии в Chromium, Firefox и WebKit. Физический iPhone не проверялся."
+            },
+            "sources": []
+        },
+        "verification/backlinks-service-20261218/review.json": {
+            "coverage": {
+                "service/backlinks": [
+                    "invalid_empty_boundary",
+                    "persistence_and_access",
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 53270364034,
+                ".github/workflows/customer-path.yml": 53270351556,
+                ".github/workflows/journey32.yml": 53270353676,
+                ".github/workflows/service-rules.yml": 53270382016,
+                ".github/workflows/services32.yml": 53270356126
+            },
+            "results": {
+                "positive": "В backlink_contract.php пройдены 23 варианта на двух источниках, включая вложенные поля и хранение.",
+                "negative": "Проверены пустой ввод, неверная область и граница 1048576 байт с превышением на один байт.",
+                "integration": "Проверены 75 PDF обратных ссылок, 323 страницы, а также сохранение и просмотр отчётов в тестовом кабинете. На b15e1777 повторно проверена группа invalid_empty_boundary, persistence_and_access, repeat_cancel_retry, row_size_time_limits. Дополнительно пройдены 36 сценариев возврата в кабинет при истечении сессии в Chromium, Firefox и WebKit. Физический iPhone не проверялся."
+            },
+            "sources": []
+        },
+        "verification/crawl-access-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A06": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A32": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53270351556,
+                ".github/workflows/decline-pdf.yml": 53270371171,
+                ".github/workflows/decline-workspace.yml": 53270377630,
+                ".github/workflows/journey32.yml": 53270353676,
+                ".github/workflows/mobile-webkit.yml": 53270361560,
+                ".github/workflows/service-rules.yml": 53270382016,
+                ".github/workflows/services32.yml": 53270356126
+            },
+            "results": {
+                "positive": "Для A05, A06 и A32 в crawl_capture.php сверены 17 случаев и повторный анализ.",
+                "negative": "Проверены два некорректных набора данных и 40 утверждений для политик обхода без обращения к внешнему сайту.",
+                "integration": "Сверены шесть вариантов HTML и PDF на трёх языках для соответствующих HTTP-проверок. На b15e1777 повторно проверена группа source_contract, specification. Дополнительно пройдены 36 сценариев возврата в кабинет при истечении сессии в Chromium, Firefox и WebKit. Физический iPhone не проверялся."
+            },
+            "sources": []
+        },
+        "verification/crawl-access-20261218/review.json": {
+            "coverage": {
+                "factor/A05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A32": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53270351556,
+                ".github/workflows/decline-pdf.yml": 53270371171,
+                ".github/workflows/decline-workspace.yml": 53270377630,
+                ".github/workflows/journey32.yml": 53270353676,
+                ".github/workflows/mobile-webkit.yml": 53270361560,
+                ".github/workflows/service-rules.yml": 53270382016,
+                ".github/workflows/services32.yml": 53270356126
+            },
+            "results": {
+                "positive": "Для A05, A06 и A32 в crawl_capture.php сверены 17 случаев и повторный анализ.",
+                "negative": "Проверены два некорректных набора данных и 40 утверждений для политик обхода без обращения к внешнему сайту.",
+                "integration": "Сверены шесть вариантов HTML и PDF на трёх языках для соответствующих HTTP-проверок. На b15e1777 повторно проверена группа algorithm_and_counterexamples, recommendation_ui_pdf_reanalysis. Дополнительно пройдены 36 сценариев возврата в кабинет при истечении сессии в Chromium, Firefox и WebKit. Физический iPhone не проверялся."
+            },
+            "sources": []
+        },
+        "verification/decline-contract-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "complete_specification",
+                    "persistence_and_access"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53270351556,
+                ".github/workflows/decline-acceptance.yml": 53270368494,
+                ".github/workflows/decline-pdf.yml": 53270371171,
+                ".github/workflows/decline-recovery.yml": 53270373471,
+                ".github/workflows/decline-source-ui.yml": 53270375459,
+                ".github/workflows/decline-workspace.yml": 53270377630,
+                ".github/workflows/journey32.yml": 53270353676,
+                ".github/workflows/services32.yml": 53270356126
+            },
+            "results": {
+                "positive": "В decline_form_examples.php прошли 1569 проверок форм и обоих режимов. Повторный вход проверен на отдельной тестовой базе.",
+                "negative": "Несовпадения метрики, часового пояса и содержания не допускают сравнения. Вход под другим аккаунтом не возвращает сохранённый отчёт.",
+                "integration": "Сверены сценарии обнаружения падений, сохранения и формирования отчётов на тестовых данных без внешних API. На b15e1777 повторно проверена группа complete_specification, persistence_and_access. Дополнительно пройдены 36 сценариев возврата в кабинет при истечении сессии в Chromium, Firefox и WebKit. Физический iPhone не проверялся."
+            },
+            "sources": []
+        },
+        "verification/decline-inputs-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "all_branch_oracles",
+                    "invalid_empty_boundary"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53270351556,
+                ".github/workflows/decline-acceptance.yml": 53270368494,
+                ".github/workflows/decline-pdf.yml": 53270371171,
+                ".github/workflows/decline-recovery.yml": 53270373471,
+                ".github/workflows/decline-source-ui.yml": 53270375459,
+                ".github/workflows/decline-workspace.yml": 53270377630,
+                ".github/workflows/journey32.yml": 53270353676,
+                ".github/workflows/services32.yml": 53270356126
+            },
+            "results": {
+                "positive": "В decline_content_semantics_20261115.php проверены 40 сценариев и 1376 условий по переданным данным.",
+                "negative": "В decline_gateway_validation_20261117.php проверены ограничения размера, глубины и недопустимых полей.",
+                "integration": "Сверены сценарии обнаружения падений, сохранения и формирования отчётов на тестовых данных без внешних API. На b15e1777 повторно проверена группа all_branch_oracles, invalid_empty_boundary. Дополнительно пройдены 36 сценариев возврата в кабинет при истечении сессии в Chromium, Firefox и WebKit. Физический iPhone не проверялся."
+            },
+            "sources": []
+        },
+        "verification/decline-pdf-20261218/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53270351556,
+                ".github/workflows/decline-acceptance.yml": 53270368494,
+                ".github/workflows/decline-pdf.yml": 53270371171,
+                ".github/workflows/decline-recovery.yml": 53270373471,
+                ".github/workflows/decline-source-ui.yml": 53270375459,
+                ".github/workflows/decline-workspace.yml": 53270377630,
+                ".github/workflows/journey32.yml": 53270353676,
+                ".github/workflows/services32.yml": 53270356126
+            },
+            "results": {
+                "positive": "В decline_compact_pdf_20261113.php прошли 43888 проверок компактных и контрольных PDF.",
+                "negative": "Проверены граничные объёмы рекомендаций и 45 примеров локализации десятичных чисел. Ручная проверка экранным диктором сюда не входит.",
+                "integration": "Сверены сценарии обнаружения падений, сохранения и формирования отчётов на тестовых данных без внешних API. На b15e1777 повторно проверена группа visual_pdf_and_reading_order. Дополнительно пройдены 36 сценариев возврата в кабинет при истечении сессии в Chromium, Firefox и WebKit. Физический iPhone не проверялся."
+            },
+            "sources": []
+        },
+        "verification/decline-recovery-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53270351556,
+                ".github/workflows/decline-acceptance.yml": 53270368494,
+                ".github/workflows/decline-pdf.yml": 53270371171,
+                ".github/workflows/decline-recovery.yml": 53270373471,
+                ".github/workflows/decline-source-ui.yml": 53270375459,
+                ".github/workflows/decline-workspace.yml": 53270377630,
+                ".github/workflows/journey32.yml": 53270353676,
+                ".github/workflows/services32.yml": 53270356126
+            },
+            "results": {
+                "positive": "В decline_advice_grid.php сверены рекомендации для выборок от нуля до 182 записей и неизменность исходного результата.",
+                "negative": "Проверены пустые данные, переход с 20 на 21 рекомендацию, защита от несовпадения контекста.",
+                "integration": "Сверены сценарии обнаружения падений, сохранения и формирования отчётов на тестовых данных без внешних API. На b15e1777 повторно проверена группа recommendation_chain, repeat_cancel_retry, row_size_time_limits. Дополнительно пройдены 36 сценариев возврата в кабинет при истечении сессии в Chromium, Firefox и WebKit. Физический iPhone не проверялся."
+            },
+            "sources": []
+        },
+        "verification/p0-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A08": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A09": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A26": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53270351556,
+                ".github/workflows/dashboard-metrics.yml": 53270366229,
+                ".github/workflows/decline-pdf.yml": 53270371171,
+                ".github/workflows/decline-workspace.yml": 53270377630,
+                ".github/workflows/journey32.yml": 53270353676,
+                ".github/workflows/mobile-webkit.yml": 53270361560,
+                ".github/workflows/retention-access.yml": 53270379901,
+                ".github/workflows/service-rules.yml": 53270382016,
+                ".github/workflows/services32.yml": 53270356126
+            },
+            "results": {
+                "positive": "В response_chain.php для A08, A09 и A26 прошли 12 цепочек и четыре одиночных ответа.",
+                "negative": "Шесть некорректных наборов проверены отдельно. Проверены 404, 500, даты и привязка заголовков к ответу.",
+                "integration": "Сверены шесть вариантов HTML и PDF на трёх языках для соответствующих HTTP-проверок. На b15e1777 повторно проверена группа source_contract, specification. Дополнительно пройдены 36 сценариев возврата в кабинет при истечении сессии в Chromium, Firefox и WebKit. Физический iPhone не проверялся."
+            },
+            "sources": []
+        },
+        "verification/p0-20261218/review.json": {
+            "coverage": {
+                "factor/A08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A26": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "service/backlinks": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53270351556,
+                ".github/workflows/dashboard-metrics.yml": 53270366229,
+                ".github/workflows/decline-pdf.yml": 53270371171,
+                ".github/workflows/decline-workspace.yml": 53270377630,
+                ".github/workflows/journey32.yml": 53270353676,
+                ".github/workflows/mobile-webkit.yml": 53270361560,
+                ".github/workflows/retention-access.yml": 53270379901,
+                ".github/workflows/service-rules.yml": 53270382016,
+                ".github/workflows/services32.yml": 53270356126
+            },
+            "results": {
+                "positive": "В response_chain.php для A08, A09 и A26 прошли 12 цепочек и четыре одиночных ответа.",
+                "negative": "Шесть некорректных наборов проверены отдельно. Проверены 404, 500, даты и привязка заголовков к ответу.",
+                "integration": "Сверены шесть вариантов HTML и PDF на трёх языках для соответствующих HTTP-проверок. На b15e1777 повторно проверена группа algorithm_and_counterexamples, recommendation_ui_pdf_reanalysis, visual_pdf_and_reading_order. Дополнительно пройдены 36 сценариев возврата в кабинет при истечении сессии в Chromium, Firefox и WebKit. Физический iPhone не проверялся."
+            },
+            "sources": []
+        },
+        "verification/p05-20261217/acceptance.json": {
+            "coverage": {
+                "factor/B26": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G20": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G21": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/I01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J18": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53270351556,
+                ".github/workflows/decline-acceptance.yml": 53270368494,
+                ".github/workflows/decline-pdf.yml": 53270371171,
+                ".github/workflows/decline-recovery.yml": 53270373471,
+                ".github/workflows/decline-source-ui.yml": 53270375459,
+                ".github/workflows/decline-workspace.yml": 53270377630,
+                ".github/workflows/journey32.yml": 53270353676,
+                ".github/workflows/services32.yml": 53270356126
+            },
+            "results": {
+                "positive": "Проверены примеры падения по странице P05 и одиннадцать импортируемых факторов в imported_eleven.php на тестовых данных.",
+                "negative": "В decline_comparison_semantics_20261117.php проверены длительность и пересечения периодов, несовместимые метрики. Для обратных ссылок учтены неизвестные типы отношений.",
+                "integration": "Сверены сценарии обнаружения падений, сохранения и формирования отчётов на тестовых данных без внешних API. На b15e1777 повторно проверена группа algorithm_and_counterexamples, recommendation_ui_pdf_reanalysis, source_contract, specification. Дополнительно пройдены 36 сценариев возврата в кабинет при истечении сессии в Chromium, Firefox и WebKit. Физический iPhone не проверялся."
+            },
+            "sources": []
+        },
+        "verification/publications-20261218/review.json": {
+            "coverage": {
+                "factor/F10": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F11": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F13": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F14": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 53270364034,
+                ".github/workflows/customer-path.yml": 53270351556,
+                ".github/workflows/journey32.yml": 53270353676,
+                ".github/workflows/service-rules.yml": 53270382016,
+                ".github/workflows/services32.yml": 53270356126
+            },
+            "results": {
+                "positive": "В backlink_publications.php сверены независимые подсчёты F10–F14, изменения, Unicode и выборка из 100 страниц.",
+                "negative": "Отдельно проверены частичный ввод и семь случаев отклонения данных.",
+                "integration": "Проверены 75 PDF обратных ссылок, 323 страницы, а также сохранение и просмотр отчётов в тестовом кабинете. На b15e1777 повторно проверена группа algorithm_and_counterexamples, recommendation_ui_pdf_reanalysis, source_contract, specification. Дополнительно пройдены 36 сценариев возврата в кабинет при истечении сессии в Chromium, Firefox и WebKit. Физический iPhone не проверялся."
+            },
+            "sources": []
+        },
+        "verification/robots-return-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A35": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53270351556,
+                ".github/workflows/decline-pdf.yml": 53270371171,
+                ".github/workflows/journey32.yml": 53270353676,
+                ".github/workflows/mobile-webkit.yml": 53270361560,
+                ".github/workflows/reauth.yml": 53270359393,
+                ".github/workflows/service-rules.yml": 53270382016,
+                ".github/workflows/services32.yml": 53270356126
+            },
+            "results": {
+                "positive": "В robots_capture.php разобраны 14 случаев A04 и A35 с повторным анализом.",
+                "negative": "Обработаны конфликты правил и область действия директив. Отдельно прошли 11 проверок robots_meta_policy_v165.php.",
+                "integration": "Сверены шесть вариантов HTML и PDF на трёх языках для соответствующих HTTP-проверок. На b15e1777 повторно проверена группа source_contract, specification. Дополнительно пройдены 36 сценариев возврата в кабинет при истечении сессии в Chromium, Firefox и WebKit. Физический iPhone не проверялся."
+            },
+            "sources": []
+        },
+        "verification/robots-return-20261218/review.json": {
+            "coverage": {
+                "factor/A04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A35": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53270351556,
+                ".github/workflows/decline-pdf.yml": 53270371171,
+                ".github/workflows/journey32.yml": 53270353676,
+                ".github/workflows/mobile-webkit.yml": 53270361560,
+                ".github/workflows/reauth.yml": 53270359393,
+                ".github/workflows/service-rules.yml": 53270382016,
+                ".github/workflows/services32.yml": 53270356126
+            },
+            "results": {
+                "positive": "В robots_capture.php разобраны 14 случаев A04 и A35 с повторным анализом.",
+                "negative": "Обработаны конфликты правил и область действия директив. Отдельно прошли 11 проверок robots_meta_policy_v165.php.",
+                "integration": "Сверены шесть вариантов HTML и PDF на трёх языках для соответствующих HTTP-проверок. На b15e1777 повторно проверена группа algorithm_and_counterexamples, recommendation_ui_pdf_reanalysis. Дополнительно пройдены 36 сценариев возврата в кабинет при истечении сессии в Chromium, Firefox и WebKit. Физический iPhone не проверялся."
+            },
+            "sources": []
+        }
+    }
+}
