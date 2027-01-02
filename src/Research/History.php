@@ -41,7 +41,7 @@ final class History {
     }
     public function save(int $kind,string $label,string $body,string $nonce):int {
         if(!in_array($kind,[1,2],true)||!preg_match('/^[a-f0-9]{32}$/D',$nonce))throw new \InvalidArgumentException();
-        $label=ResearchImport::text($label,100);
+        $label=ResearchImport::label($label);
         $raw=ResearchImport::decode($body);
         $rows=$kind===1?ResearchImport::keywords($raw,$this->host):ResearchImport::geo($raw,$this->host);
         $payload=compact('label','rows');
@@ -93,7 +93,7 @@ final class History {
     }
     public function saveSignals(int $kind,string $label,string $body):int {
         require_once __DIR__.'/ProjectSignals.php';
-        $label=ResearchImport::text($label,100);
+        $label=ResearchImport::label($label);
         $rows=ProjectSignals::validate($kind,$this->host,ResearchImport::decode($body));
         $payload=compact('label','rows');
         return $this->transaction(fn()=>$this->write($kind,$payload,hash('sha256',serialize($payload))));
@@ -144,7 +144,7 @@ final class History {
     }
     public function saveStudy(int $type,string $label,array $rows,int $append=0):int {
         $study=new Study($this->host);
-        $label=ResearchImport::text($label,100);
+        $label=ResearchImport::label($label);
         return $this->transaction(function()use($type,$label,$rows,$append,$study){
             if($append){
                 $old=$this->read($append,$type);

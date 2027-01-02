@@ -9,6 +9,12 @@ final class ResearchImport {
             throw new \InvalidArgumentException('INVALID_TEXT');
         return trim($v);
     }
+    /** Version names are limited in Unicode characters. Keep byte limits for URLs and payloads. */
+    public static function label(string $value):string {
+        $value=self::text($value,400);
+        if(mb_strlen($value,'UTF-8')>100)throw new \InvalidArgumentException('INVALID_TEXT');
+        return $value;
+    }
     public static function url(mixed $v,?string $host=null):string {
         $url=self::text($v,2048);
         $p=parse_url($url);

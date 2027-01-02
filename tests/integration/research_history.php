@@ -25,6 +25,12 @@ try{
     $h->save(1,'jsonl',"$line\n$line",$nonce);
     $h->save(1,'gsc',json_encode(['rows'=>[['keys'=>['test',$url],'clicks'=>2]]]),$nonce);
     verifyHistory(count($h->page(1)['items'])===5);
+    foreach(['я','ї','x'] as $letter){
+        $label=str_repeat($letter,100);
+        $version=$h->save(1,$label,$line,$nonce);
+        verifyHistory($h->page(1,$version)['selected']['label']===$label);
+        refuseHistory(fn()=>$h->save(1,$label.$letter,$line,$nonce));
+    }
     foreach(['https://large.example.evil.com','https://large.example@evil.com','javascript:alert(1)'] as $bad)
         refuseHistory(fn()=>$h->save(1,'bad',json_encode(['keyword'=>'test','target'=>$bad]),$nonce));
     refuseHistory(fn()=>$h->save(1,'bad',"keyword,target\nTest,$url\nTest,$url/b",$nonce));

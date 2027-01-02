@@ -3,11 +3,14 @@ declare(strict_types=1);
 namespace AIVisiory\Research;
 $historyUrl=html_entity_decode($url($id),ENT_QUOTES,'UTF-8');
 $csrf=$e($history['csrf']);
+$retryUpload=$history['invalid']&&isset($_FILES['snapshot']);
+$draft=$retryUpload&&is_string($_POST['label']??null)?$_POST['label']:'';
+if(strlen($draft)>320||preg_match('/[\x00-\x1f]/u',$draft)!==0)$draft='';
 ?>
 <section class="discovery" id="private-history">
 <h2><?=$id===50?$t('Мои списки запросов|Мої списки запитів|My keyword lists'):$t('Мои проверки GEO|Мої перевірки GEO|My GEO checks')?></h2>
 <?php if($history['invalid']):?><p role="alert"><?=$t('Неверный формат, домен, размер или конфликт строк. Ничего не сохранено.|Неправильний формат, домен, розмір або конфлікт рядків. Нічого не збережено.|Invalid format, domain, size or conflicting rows. Nothing saved.')?></p><?php endif?>
-<details><summary><?=$t('Добавить версию|Додати версію|Add version')?> · 1 MiB</summary>
+<details<?=$retryUpload?' open':''?>><summary><?=$t('Добавить версию|Додати версію|Add version')?> · 1 MiB</summary>
 <p><?=$t('Личные версии. Загрузка без обращения к API. Загруженные данные не проверены поставщиком.|Приватні версії. Завантаження без запитів до API. Дані не перевірені постачальником.|Private versions. No API calls. Uploaded data is not verified by the provider.')?></p>
 <?php if($id===50):?>
 <p>CSV / TSV / JSON / NDJSON · ≤ 5000 · GSC keys = [query, page]</p>
@@ -18,7 +21,7 @@ $csrf=$e($history['csrf']);
 <?php endif?>
 <form method="post" enctype="multipart/form-data" action="<?=$e($historyUrl)?>#private-history">
 <input type="hidden" name="csrf" value="<?=$csrf?>"><input type="hidden" name="nonce" value="<?=bin2hex(random_bytes(16))?>">
-<label><?=$t('Название|Назва|Name')?><input name="label" required maxlength="80"></label>
+<label><?=$t('Название|Назва|Name')?><input name="label" required maxlength="80" value="<?=$e($draft)?>"></label>
 <label><?=$t('Файл|Файл|File')?><input type="file" name="snapshot" required></label>
 <button><?=$t('Импортировать|Імпортувати|Import')?></button>
 </form></details>
