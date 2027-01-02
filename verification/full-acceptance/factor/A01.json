@@ -1,16 +1,16 @@
 {
     "object": "factor/A01",
-    "reviewer": "Codex · повторная техническая проверка на изолированных данных PHP/MySQL и в браузерах",
-    "sha": "14f31de39a756bc2d47308da1fee03bc44168be6",
+    "reviewer": "Codex · повторная проверка A01 после переноса сохранённой выдачи в MySQL",
+    "sha": "91cd22ffc3874c9b7e5f0d87cf250fa1edfe52bf",
     "ci": {
-        "sha": "14f31de39a756bc2d47308da1fee03bc44168be6",
+        "sha": "91cd22ffc3874c9b7e5f0d87cf250fa1edfe52bf",
         "status": "PASS",
-        "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json"
+        "evidence": "verification/rechecks/91cd22ffc3874c9b7e5f0d87cf250fa1edfe52bf.json"
     },
     "sources": {
+        "src/Google/ReportScreen.php": "1ad94fdc222bec0a026d8d44c5f39aefcb069415edf6c7a763a9fd8a67068571",
+        "public/assets/js/google-reports.js": "de73f5f0d15b5651e74f00ae79229aeaa2cce9ca2a22bb693f526c0686a05fe1",
         "tests/integration/project_plan_browser.py": "ac33d105397eb422b9c0444b11db4489861102eb592ec98d59efde61b1077533",
-        "src/Google/ReportScreen.php": "d5f09872019e9b8db4f13fefc04c260cb18ee558199fee2ec3ee622e6d53d8a7",
-        "public/assets/js/google-reports.js": "1b4854a47b4de01a0f4c122c318728a960ba8a9c006247f3509fbc47cf8136ca",
         "tests/browser_google_project_reports.cjs": "c950471319459054496b6f11846b4376c26e634c3bb5c225810415bbf528a40c",
         "src/Seo/ProjectPlanScreen.php": "f0d7615dd302ed127a1e16c15f28c2b649e5801ebf9c73e31020a82d9247e097",
         "src/Seo/ProjectPlan.php": "b89dcda0f9255cd22fed993fb1ef680071963b1eb3ddf9d0a49c7d2c43423f0a",
@@ -130,7 +130,9 @@
         "tests/action_workspace_verification_v194.php": "fa881f554d925490f967271912721bd2ba5b6f2b68e93fec40c260ed6299c2fd",
         "tests/action_workspace_recheck_v195.php": "ede40a972eb8b2c76476d7135da51aa3464e95fdac8b0d4e044657c97652122b",
         "src/Seo/StoredActionPlan.php": "949255ac502acff84f7de9b6959ef155a029684fba46045ec4b649e76d5ab1d4",
-        "sql/068_seo_action_due.sql": "ec66469deb7607635a3c349436c1f74491f393542bd9d8a9ff9923f75854bb44"
+        "sql/068_seo_action_due.sql": "ec66469deb7607635a3c349436c1f74491f393542bd9d8a9ff9923f75854bb44",
+        "src/Google/SavedSearchTable.php": "d6b893e5c7be95f05782f1a6b990feec7f290ee9fb3bf4a89d01bfb2932986b5",
+        "tests/integration/cabinet_mutation.py": "c41bfa3b867c747dc8f44118487467b7d061e12a086decf7a6db3afc9c660ce2"
     },
     "evidence": {
         "verification/a01-20261217/acceptance.md": "211aef84ebedfe75b7c8832a4735541d659d5bd0146a0b6704ba1b21cef766ce",
@@ -198,27 +200,28 @@
         "verification/rechecks/1e005d7070ca8a8b1dcd83e894c16f12881bbfb3.json": "5b965f9c4ec2bd8e1c1c306ba826a55fa129238379919c36bdf5b9c19071c7c3",
         "verification/rechecks/05a268089f3139f67fe4695bb4ecf81b4b4a9032.json": "825333be69855b193827cdcd7d87e35526f9e26c2dd49a7ef48055642114d517",
         "verification/rechecks/a9c93e1f66f1d9ed7c75934af0064778fc2de5d6.json": "cda3cec62a983c336414d533ecbc614f100762f4dcd14c06ebee1d4a7d742a99",
-        "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json": "774f73f183ef23fb2f430746c47c7c155e74be82bb3e60ec87941ecc15276b79"
+        "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json": "774f73f183ef23fb2f430746c47c7c155e74be82bb3e60ec87941ecc15276b79",
+        "verification/rechecks/91cd22ffc3874c9b7e5f0d87cf250fa1edfe52bf.json": "a4934e108d398d4401d9452d9817a828a554b635eec5203aebf581c3d5adb8e3"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json",
+            "evidence": "verification/rechecks/91cd22ffc3874c9b7e5f0d87cf250fa1edfe52bf.json",
             "recheck_group": "verification/html9-20261217/acceptance.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json",
+            "evidence": "verification/rechecks/91cd22ffc3874c9b7e5f0d87cf250fa1edfe52bf.json",
             "recheck_group": "verification/html9-20261217/acceptance.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json",
+            "evidence": "verification/rechecks/91cd22ffc3874c9b7e5f0d87cf250fa1edfe52bf.json",
             "recheck_group": "verification/growth-20261217/acceptance.json"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json",
+            "evidence": "verification/rechecks/91cd22ffc3874c9b7e5f0d87cf250fa1edfe52bf.json",
             "recheck_group": "verification/growth-20261217/acceptance.json"
         }
     }

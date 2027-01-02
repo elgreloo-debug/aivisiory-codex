@@ -1,0 +1,86 @@
+{
+    "target": "91cd22ffc3874c9b7e5f0d87cf250fa1edfe52bf",
+    "affected": {
+        "factor": 1,
+        "service": 0,
+        "gates": 4
+    },
+    "changed_sources": {
+        "public/assets/js/google-reports.js": 1,
+        "src/Google/ReportScreen.php": 1
+    },
+    "objects_by_source": {
+        "public/assets/js/google-reports.js": [
+            "factor/A01"
+        ],
+        "src/Google/ReportScreen.php": [
+            "factor/A01"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex · повторная проверка A01 после переноса сохранённой выдачи в MySQL",
+    "jobs": {
+        "verification/growth-20261217/acceptance.json": {
+            "coverage": {
+                "factor/A01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/services32.yml": 53243752051,
+                ".github/workflows/service-rules.yml": 53243749656,
+                ".github/workflows/retention-access.yml": 53243747467,
+                ".github/workflows/mobile-webkit.yml": 53243745191,
+                ".github/workflows/journey32.yml": 53243742891,
+                ".github/workflows/import-factors.yml": 53243740433,
+                ".github/workflows/dashboard-metrics.yml": 53243738066,
+                ".github/workflows/customer-path.yml": 53243735916,
+                ".github/workflows/cabinet-checks.yml": 53243733611
+            },
+            "results": {
+                "positive": "A01 page report tests passed for captured status and redirects. Saved Google results retrieved all 47 own rows in deterministic MySQL order.",
+                "negative": "Missing capture and inconsistent boundaries tested in A01. Empty filters and foreign project isolation checked in the saved search regression.",
+                "integration": "cabinet-checks verified both sort directions on four saved search columns in Chromium, WebKit and Firefox. Customer path and service reports passed on the same commit."
+            },
+            "sources": {
+                "factor/A01": [
+                    "src/Google/SavedSearchTable.php",
+                    "tests/integration/cabinet_mutation.py"
+                ]
+            }
+        },
+        "verification/html9-20261217/acceptance.md": {
+            "coverage": {
+                "factor/A01": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/services32.yml": 53243752051,
+                ".github/workflows/service-rules.yml": 53243749656,
+                ".github/workflows/retention-access.yml": 53243747467,
+                ".github/workflows/mobile-webkit.yml": 53243745191,
+                ".github/workflows/journey32.yml": 53243742891,
+                ".github/workflows/import-factors.yml": 53243740433,
+                ".github/workflows/dashboard-metrics.yml": 53243738066,
+                ".github/workflows/customer-path.yml": 53243735916,
+                ".github/workflows/cabinet-checks.yml": 53243733611
+            },
+            "results": {
+                "positive": "A01 transport matrix verified 500 status codes and 16 direct or redirect cases. The saved history uses measured_at and persisted report data only.",
+                "negative": "A01 timeout and import guards passed. No HTTP status inferred from absent capture or saved keyword position.",
+                "integration": "A01 transport and page report suites passed locally. Service rules, imports and project access checks passed for this revision."
+            },
+            "sources": {
+                "factor/A01": [
+                    "src/Google/SavedSearchTable.php",
+                    "tests/integration/cabinet_mutation.py"
+                ]
+            }
+        }
+    }
+}
