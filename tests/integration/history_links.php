@@ -28,9 +28,10 @@ try {
     while (($line=fgets(STDIN))!==false) {
         switch(trim($line)) {
             case 'expire':
+            case 'renew':
                 session_id($sessions[0]);
-                session_start(Security::sessionOptions(false));
-                $_SESSION['authenticated_at']=$_SESSION['last_seen_at']=time()-86400;
+                if(!session_start(Security::sessionOptions(false))||session_id()!==$sessions[0])throw new RuntimeException("Session unavailable");
+                $_SESSION['authenticated_at']=$_SESSION['last_seen_at']=(trim($line)==='renew'?time():time()-86400);
                 session_write_close();
                 break;
             case 'test-login':
@@ -67,7 +68,7 @@ try {
                 break;
             default: throw new RuntimeException('Invalid command');
         }
-        echo "ok\n";
+        fwrite(STDOUT,"ok\n");
     }
 } finally {
     foreach (['user_notifications','service_runs','seo_page_checks','project_urls'] as $table)

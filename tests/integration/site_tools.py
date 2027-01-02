@@ -145,7 +145,15 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
             options=result.locator('.av-table-options')
             options.locator('summary').click()
             options.locator('input[type=checkbox]').first.uncheck()
-            q=update(result.locator('button.grid-more').click,50)
+            # A transient failure keeps the draft, page window and hidden columns.
+            page.route('**/*site_fragment=1*',lambda route:route.fulfill(status=503,body=''),times=1)
+            result.locator('button.grid-more').press('Enter')
+            retry=page.locator('#site-status button')
+            expect(retry).to_have_text('Повторить')
+            assert records.count()==25 and result.locator('tbody td[hidden]').count()==25
+            assert page.input_value('#import-signals textarea')=='private-draft-marker'
+            q=update(lambda:retry.press('Enter'),50)
+            expect(records.nth(25)).to_be_focused()
             assert q['site_page']==['2'] and 'site_blocks' not in q and q['site_dir']==['desc']
             assert result.locator('tbody td[hidden]').count()==50
             assert result.locator('#site-table.cards').count()==0

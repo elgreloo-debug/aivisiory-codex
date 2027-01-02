@@ -100,6 +100,14 @@
   try{
    const response=await fetch(url,{credentials:'same-origin',mode:'same-origin',cache:'no-store',redirect:'error',signal:controller.signal});
    if(id!==generation)return;
+   if(response.status===401||response.status===403){
+    const destination=response.status===401?'login':'dashboard';
+    const lang=encodeURIComponent(result.dataset.language);
+    document.title='AIVisiory';
+    document.body.replaceChildren();
+    location.replace('/aivisiory/'+destination+'?lang='+lang);
+    return;
+   }
    if(response.status===409){
     status.textContent=tr('Измерения изменились. Обновите страницу.','Вимірювання змінилися. Оновіть сторінку.','Measurements changed. Reload the page.');
     return;
@@ -146,8 +154,17 @@
    }
    status.textContent=tr('Найдено','Знайдено','Matches')+' · '+result.dataset.total;
   }catch{
-   if(id===generation)status.textContent=tr('Не удалось обновить отчёт. Повторите попытку.',
-    'Не вдалося оновити звіт. Спробуйте ще раз.','Could not update the report. Please try again.');
+   if(id!==generation)return;
+   status.textContent=tr('Не удалось обновить отчёт.','Не вдалося оновити звіт.','Could not update the report.');
+   const retry=document.createElement('button');
+   retry.type='button';
+   retry.textContent=tr('Повторить','Повторити','Retry');
+   retry.setAttribute('aria-controls',result.id);
+   retry.addEventListener('click',()=>{
+    field('find').focus({preventScroll:true});
+    refresh(0,append,focus);
+   },{once:true});
+   status.append(' ',retry);
   }finally{
    clearTimeout(timeout);
    if(id===generation){busy(false);request=null;}
@@ -158,6 +175,7 @@
   request?.abort();
   clearTimeout(timer);
   busy(false);
+  status.textContent='';
   if(delay)timer=setTimeout(()=>load(id,false,''),delay);
   else load(id,append&&active===params().toString(),focus);
  }
