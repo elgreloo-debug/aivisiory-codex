@@ -28,7 +28,7 @@ def scan(driver,login,paths,lang,base,shot,record,save):
           focused:document.activeElement===e,active:document.activeElement.name||document.activeElement.tagName,
           scale:v.scale,height:v.height,offsetTop:v.offsetTop,innerHeight,innerWidth,scrollY,insets})""",el))
     mode=os.getenv('AV_FIELD_SCOPE','all')
-    for orientation in (('LANDSCAPE',) if mode=='wide' else ('PORTRAIT','LANDSCAPE')):
+    for orientation in (('LANDSCAPE',) if mode=='wide' else ('PORTRAIT',) if mode=='retry' else ('PORTRAIT','LANDSCAPE')):
         if orientation=='LANDSCAPE':
             driver.orientation=orientation
             wait.until(lambda d:js('return innerWidth>innerHeight'))
@@ -38,6 +38,14 @@ def scan(driver,login,paths,lang,base,shot,record,save):
             # Optional repeat of shared form controls using the native screen coordinate system.
             if mode=='wide' and key in ('projects','pages','page_report','recommendations','competitors',
                                         'monitoring','reports','history','transactions','analysis-workspace'):
+                continue
+            targets={'dashboard':('queue_search','project_q'),'wallet':('grid_q',),'support':('tickets_q',),
+                     'notifications':('notice_q',),'project-seo-comparison':('report_id',),'seo-reports':('archive_q',),
+                     'project-archives':('grid_q',),'project-history':('grid_q',),'account-delete':('password',),
+                     'large-datasets':('upload-currency',)}
+            if mode=='secure' and key!='account-delete':
+                continue
+            if mode=='retry' and key not in targets:
                 continue
             try:
                 driver.get(url+'&lang='+lang)
@@ -55,6 +63,10 @@ def scan(driver,login,paths,lang,base,shot,record,save):
                 continue
             entries={}
             for item in fields:
+                if mode=='secure' and item['type']!='password':
+                    continue
+                if mode=='retry' and item['name'] not in targets[key]:
+                    continue
                 el=item.pop('el')
                 identity=(orientation,route,item['form'],item['name'],item['type'])
                 entries[identity]=entries.get(identity,0)+1
@@ -77,7 +89,9 @@ def scan(driver,login,paths,lang,base,shot,record,save):
                     if not js('return document.elementFromPoint(arguments[1],arguments[2])===arguments[0]',el,x,y):
                         row['skip']='точка касания перекрыта'
                         continue
-                    if mode=='wide' and b['innerWidth']==750 and b['scale']==1 and b['innerHeight'] in (340,390):
+                    if mode in ('secure','retry') and b['innerWidth']==390 and b['innerHeight']==663 and b['scale']==1:
+                        js('mobile: tap',{'x':x,'y':y+47})
+                    elif mode in ('secure','wide') and b['innerWidth']==750 and b['scale']==1 and b['innerHeight'] in (340,390):
                         js('mobile: tap',{'x':x+47,'y':y+390-b['innerHeight']})
                     else:
                         actions=ActionBuilder(driver,mouse=PointerInput('touch','field'))
@@ -99,6 +113,10 @@ def scan(driver,login,paths,lang,base,shot,record,save):
                             web=driver.execute('currentFieldContext')['value']
                             try:
                                 driver.execute('selectFieldContext',{'name':'NATIVE_APP'})
+                                if mode=='secure':
+                                    row['nativeKeyboard']=any(k.is_displayed() for k in driver.find_elements(
+                                        'class name','XCUIElementTypeKeyboard'))
+                                    shot(driver,name+'-нативная')
                                 driver.find_element('accessibility id','Done').click()
                             finally:
                                 driver.execute('selectFieldContext',{'name':web})

@@ -15,7 +15,7 @@ on:
         description: Отдельная проверка iOS (вместо основного прогона)
         type: choice
         default: default
-        options: [default, picker, fields, native, search, voiceover]
+        options: [default, picker, fields, fields-wide, fields-retry, secure-field, native, blank-tap, search, layouts, voiceover]
       device:
         description: Модель iPhone из каталога или auto
         type: string
@@ -111,9 +111,12 @@ jobs:
           AV_KEYBOARD: ${{ (inputs.keyboard || inputs.scenario != 'default') && 'yes' || 'no' }}
           AV_PICKER_ONLY: ${{ inputs.scenario == 'picker' && 'yes' || 'no' }}
           AV_PICKER_ROTATE: ${{ inputs.scenario == 'picker' && 'yes' || 'no' }}
-          AV_FIELDS: ${{ inputs.scenario == 'fields' && 'yes' || 'no' }}
-          AV_NATIVE_IOS: ${{ inputs.scenario == 'native' && 'yes' || 'no' }}
-          AV_SEARCH_IOS: ${{ inputs.scenario == 'search' && 'yes' || 'no' }}
+          AV_FIELDS: ${{ contains(fromJSON('["fields","fields-wide","fields-retry","secure-field"]'), inputs.scenario) && 'yes' || 'no' }}
+          AV_FIELD_SCOPE: ${{ inputs.scenario == 'fields-wide' && 'wide' || inputs.scenario == 'fields-retry' && 'retry' || inputs.scenario == 'secure-field' && 'secure' || 'all' }}
+          AV_BLANK_TAPS: ${{ inputs.scenario == 'blank-tap' && 'yes' || 'no' }}
+          AV_LAYOUTS_ONLY: ${{ inputs.scenario == 'layouts' && 'yes' || 'no' }}
+          AV_NATIVE_IOS: ${{ (inputs.scenario == 'native' || inputs.scenario == 'blank-tap') && 'yes' || 'no' }}
+          AV_SEARCH_IOS: ${{ (inputs.scenario == 'search' || inputs.scenario == 'layouts') && 'yes' || 'no' }}
           AV_VOICE_IOS: ${{ inputs.scenario == 'voiceover' && 'yes' || 'no' }}
           AV_APPIUM_39: ${{ inputs.scenario == 'voiceover' && 'yes' || 'no' }}
           AV_MODE: ${{ matrix.mode }}

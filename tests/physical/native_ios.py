@@ -1,5 +1,6 @@
 """Нативные действия в изолированной сессии Safari. Не читаем содержимое буфера."""
 import base64
+import os
 import json
 import re
 import time
@@ -61,6 +62,26 @@ def audit(driver,lang,base,shot,record,save):
         snap('03-клавиша')
         mobile('tap',x=24,y=239)
         snap('04-фон')
+    if os.getenv('AV_BLANK_TAPS')=='yes':
+        if not keyboard():
+            save('Касания отступов',status='NOT VERIFIED',note='Проверить исходный размер клавиатуры')
+            return
+        # Unoccupied padding beside the heading, card and form, excluding text and controls.
+        for x,y in [(355,98),(190,222),(10,340),(365,340)]:
+            if not keyboard():
+                break
+            tag=js("""const x=arguments[0],y=arguments[1]-47+visualViewport.offsetTop;
+                const e=document.elementFromPoint(x,y);
+                if(!e || e.closest('label,input,textarea,button,a,select,[role=button]'))return '';
+                const r=document.createRange();r.selectNodeContents(e);
+                return [...r.getClientRects()].some(b=>b.x<=x && b.right>=x && b.top<=y && b.bottom>=y && b.height<30)?'':e.tagName""",x,y)
+            note('Пустое место',x=x,y=y,tag=tag)
+            if tag:
+                mobile('tap',x=x,y=y)
+                snap('отступ-%s'%x)
+        snap('после-касания')
+        save('Касания отступов',status='NOT VERIFIED',note='Проверить снимки')
+        return
     if not keyboard():
         touch_email()
         time.sleep(.7)

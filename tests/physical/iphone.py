@@ -364,7 +364,8 @@ if __name__=='__main__':
         run()
     except Exception as exc:
         # Third-party errors can include signed video URLs and HTTP credentials.
-        save('Итог',status='INCOMPLETE',error=type(exc).__name__,line=__import__('traceback').extract_tb(exc.__traceback__)[-1].lineno,
+        signals=re.findall(r'\b(?:BROWSERSTACK_[A-Z_]+|free|trial|account|plan|automate|time|access|exhausted|limit|expired|parallel|unauthorized|quota|unavailable|timeout|capacity|minutes|queue|invalid|local|tunnel|device)\b',str(exc),re.I)
+        save('Итог',status='INCOMPLETE',signals=signals[:12],error=type(exc).__name__,line=__import__('traceback').extract_tb(exc.__traceback__)[-1].lineno,
              reason=str(exc) if type(exc) is ValueError and str(exc) in ('session device','session iOS','session Safari','keyboard not confirmed','failed routes','email focus') else 'see step log')
         sys.exit(1)
     save('Итог',status='NOT VERIFIED' if any(c['status'] in ('NOT VERIFIED','MANUAL_REQUIRED') for c in checks) else 'PASS')

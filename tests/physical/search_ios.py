@@ -62,6 +62,31 @@ def check(driver,login,paths,lang,base,shot,record,save):
     driver.find_element(By.NAME,'password').send_keys(login[1])
     driver.find_element(By.CSS_SELECTOR,'form:has(input[name=password]) button[type=submit]').click()
     WebDriverWait(driver,15).until(lambda d:d.find_elements(By.ID,'vision-menu'))
+    if os.getenv('AV_LAYOUTS_ONLY')=='yes':
+        field=open_search()
+        snap('до-раскладок')
+        if js('return document.activeElement===arguments[0] && screen.width===390 && screen.height===844 && visualViewport.height<500',field):
+            for label,names,letters in [('RU',('Russian','Русская','Русский'),('Ы','ы')),
+                                        ('UA',('Ukrainian','Українська','Украинская'),('Ї','ї'))]:
+                js('mobile: touchAndHold',dict(x=42,y=807,duration=2))
+                snap('меню-'+label)
+                for name in names:
+                    key(name)
+                    if log[-1].get('count'):
+                        break
+                else:
+                    note('Нет доступного пункта '+label)
+                    break
+                snap('раскладка-'+label)
+                before=field.get_property('value')
+                for letter in letters:
+                    key(letter)
+                    if field.get_property('value')!=before:
+                        break
+                note('Системная клавиша '+label,confirmed=field.get_property('value') in [before+x for x in letters])
+                snap('буква-'+label)
+        save('Системные раскладки',status='NOT VERIFIED',note='Сверить меню, клавиши и результат ввода')
+        return
     for orientation in ([] if os.getenv('AV_CLIP_ONLY')=='yes' else ['PORTRAIT','LANDSCAPE']):
         if orientation=='LANDSCAPE':
             driver.orientation=orientation
