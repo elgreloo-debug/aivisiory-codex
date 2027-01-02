@@ -135,11 +135,21 @@ def check(driver,login,paths,lang,base,shot,record,save):
         wait.until(lambda d:js("return !!document.querySelector('#av-project-dialog[open] .av-project-hits button')"))
         term='#av-project-term'
         measure('07-окно',term)
-        tap(term)
+        # On iPhone 14 the native origin includes Safari's top status bar.
+        if js("return innerWidth===390 && innerHeight===663 && visualViewport.scale===1"):
+            watch(term)
+            point=js("""const b=document.querySelector(arguments[0]).getBoundingClientRect();
+                return {x:Math.round(b.x+b.width/2),y:47+Math.round(b.y+b.height/2)}""",term)
+            js('mobile: tap',point)
+        else:
+            tap(term)
         measure('07b-касание-поиска',term)
         watch(term)
         find(term).send_keys('Поиск' if lang=='ru' else 'Пошук')
         measure('08-поиск',term)
+        y=lambda e:e['field']['y']+e['scrollY']
+        if abs(y(events[-1])-y(events[-3]))>1:
+            raise AssertionError('Скачок поля поиска при фильтрации')
         find('.av-project-head button').click()
     track('Поиск в диалоге',modal)
     message='textarea[name=message]'
