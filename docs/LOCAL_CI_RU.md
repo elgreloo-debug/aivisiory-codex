@@ -6,6 +6,7 @@
 
 | Команда | Когда запускать |
 |---|---|
+| `php scripts/local_ci.php comparison-history-chromium` | История сравнений и старые ссылки PDF на тестовой MySQL. Для других движков используйте `comparison-history-firefox` и `comparison-history-webkit`. Нужны Python Playwright с соответствующим браузером, pdftotext и свободный порт 8123. Для Chromium можно указать CHROME_BIN. |
 | `php scripts/local_ci.php cabinet-checks-chromium` | Также доступны `cabinet-checks-webkit` и `cabinet-checks-firefox`. Проверяет поиск, сортировку, обновление между порциями MySQL, доступность графика, фокус и переводы. Используйте установленный Playwright и свободный порт 8193. Тестовые ответы ИИ хранятся в репозитории. |
 | `php scripts/local_ci.php upload-recovery-chromium` | Также доступны `upload-recovery-webkit` и `upload-recovery-firefox`. Нужны Playwright и соответствующий браузер, для Chromium укажите `CHROME_BIN`. Проверяются импорт 16 МиБ, обрыв на половине, потеря ответа, повтор без дублей и превышение лимита на байт. Нужны свободный порт 8193 и запас места в /tmp более 10% при запущенной MySQL. |
 | `php scripts/local_ci.php source-journey` | Chromium и временная MySQL. Проверяет пакет анализов, повторную проверку, порядок групп, переход к задаче и сохранность черновика. Снимок опубликованной страницы подменён локальным примером. |

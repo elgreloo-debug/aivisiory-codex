@@ -1,4 +1,4 @@
-"""Chromium, production workspace, test MySQL and two synthetic sessions."""
+"""Desktop browser, production workspace, test MySQL and two synthetic sessions."""
 import json
 import os
 import re
@@ -39,7 +39,12 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
     try:
         (sid,other),project,ids=json.loads(proc.stdout.readline())
         with sync_playwright() as pw:
-            browser=pw.chromium.launch(executable_path=os.environ['CHROME_BIN'])
+            engine=os.environ.get('HISTORY_BROWSER','chromium')
+            if engine not in ('chromium','firefox','webkit'):
+                raise ValueError('Unsupported history browser')
+            options={'executable_path':os.environ['CHROME_BIN']} if engine=='chromium' else {}
+            browser=getattr(pw,engine).launch(**options)
+            print('BROWSER',engine,browser.version,flush=True)
             page=browser.new_page(viewport={'width':375,'height':812})
             peer=browser.new_context()
             for context,key in [(page.context,sid),(peer,other)]:

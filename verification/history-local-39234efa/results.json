@@ -1,0 +1,71 @@
+{
+  "base": "39234efa307360e9d4e55c3c8963448971bbbf34",
+  "sources": {
+    "tests/integration/history_links.py": "97e808de5683bf60ae82c8596d3aa59fcf292ec924e26714fdab5b9507872918",
+    "tests/integration/history_links.php": "242e23a068757286c1f8d86ec8c3f6c977913047a02c39c0073e6fe7f138996b",
+    "tests/integration/page_history_ui.py": "4ea12d5a434ad2199d4402d3b406284fc44d167d87f5443852a49b1abb651f8b",
+    "tests/integration/page_history.php": "2c9b4c5b7ea4f63e53e1658312eea6a545f1ebefec01ee3b5a7c3be6e4256c4d",
+    "scripts/local_ci.php": "12d3082c7ec638eb9e61f1b7e528cee80e94fc9150cd1b67f61b5c1325888595"
+  },
+  "locales": [
+    "ru",
+    "ua",
+    "en"
+  ],
+  "viewport": [
+    375,
+    812
+  ],
+  "mysql": "8.4.13",
+  "runs": [
+    {
+      "browser": "chromium 156.0.8078.79",
+      "checks": [
+        {
+          "suite": "history_links",
+          "result": "PASS 9 mobile comparisons, 36 PDF requests, 3 locales with duplicate, timeout, offline and retry",
+          "temporary_browser_selector": false
+        },
+        {
+          "suite": "page_history_ui",
+          "result": "PASS 72 comparisons at 375px, 72 PDF exports, 72 empty filters",
+          "temporary_browser_selector": false
+        }
+      ]
+    },
+    {
+      "browser": "webkit 26.5",
+      "checks": [
+        {
+          "suite": "history_links",
+          "result": "PASS 9 mobile comparisons, 36 PDF requests, 3 locales with duplicate, timeout, offline and retry",
+          "temporary_browser_selector": true
+        },
+        {
+          "suite": "page_history_ui",
+          "result": "PASS 72 comparisons at 375px, 72 PDF exports, 72 empty filters",
+          "temporary_browser_selector": false
+        }
+      ]
+    },
+    {
+      "browser": "firefox 153.0",
+      "checks": [
+        {
+          "suite": "history_links",
+          "result": "PASS 9 mobile comparisons, 36 PDF requests, 3 locales with duplicate, timeout, offline and retry",
+          "temporary_browser_selector": true
+        },
+        {
+          "suite": "page_history_ui",
+          "result": "PASS 72 comparisons at 375px, 72 PDF exports, 72 empty filters",
+          "temporary_browser_selector": false
+        }
+      ]
+    }
+  ],
+  "previous": {
+    "tests/integration/history_links.py": "b67e9f204bacdb910746f6c5e3f05a0212dfa82e574e7ff6ec2879ed79f63185",
+    "tests/integration/page_history_ui.py": "8d4cc38e1cacf5c814ef10fe886994d37b08a0ac4df58ef7555f88e8493ebd3f"
+  }
+}
