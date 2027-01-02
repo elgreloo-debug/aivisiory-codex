@@ -84,6 +84,7 @@ export function mountPages(service,t){
   more.setAttribute('aria-controls',list.id);
   more.type='button';more.className='secondary';more.hidden=true;
   by('service-form').before(panel);
+  revealFieldError(by('service-form'),by('service-message'));
   const error=t('Не удалось загрузить список.','Не вдалося завантажити список.','Could not load the list.');
   const loading=t('Загрузка…','Завантаження…','Loading…');
   const selected=by('selected-url-id');
@@ -437,4 +438,27 @@ function mountCheckWait(selected,by,t,request){
   window.addEventListener('pageshow',event=>{if(event.persisted)refresh();});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden && deadline)tick();});
   refresh();
+}
+
+// Native focus scrolling only accounts for the input. Include the associated
+// service error if both fit, without moving focus or reacting to later typing.
+function revealFieldError(form,message){
+  if(!form||!message)return;
+  let frame;
+  function schedule(){
+    cancelAnimationFrame(frame);
+    const field=document.activeElement;
+    if(!form.contains(field)||!field.matches('[aria-invalid="true"][aria-describedby~="service-message"]'))return;
+    frame=requestAnimationFrame(()=>{
+      if(field!==document.activeElement||!message.textContent||!field.matches('[aria-invalid="true"]'))return;
+      const view=window.visualViewport;
+      const top=(view?.offsetTop??0)+8;
+      const bottom=top+(view?.height??innerHeight)-16;
+      const input=field.getBoundingClientRect(),error=message.getBoundingClientRect();
+      if(!input.height||!error.height||error.bottom-input.top>bottom-top)return;
+      if(error.bottom>bottom)window.scrollBy({top:Math.ceil(error.bottom-bottom),behavior:'instant'});
+    });
+  }
+  form.addEventListener('focusin',schedule);
+  new MutationObserver(schedule).observe(message,{childList:true,subtree:true,characterData:true});
 }

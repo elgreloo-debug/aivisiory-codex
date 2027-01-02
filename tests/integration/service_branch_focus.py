@@ -66,6 +66,28 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     expect(main).to_be_focused()
                     assert choices>=2 and branch.input_value()==str(before)
                 assert {'technical_seo','search_intent','keyword_recommendations','mobile','decline_detection','monitoring'}<=changed
+                # Moving back to the service picker before the next paint
+                # must cancel scrolling scheduled by the previous form error.
+                page.set_viewport_size({'width':375,'height':667})
+                main.select_option('page_seo')
+                page.locator('#service-html').fill('<html><title>Test</title></html>')
+                field=page.locator('#service-data')
+                field.evaluate("el=>el.closest('details').open=true")
+                field.fill('{broken')
+                expect(field).to_have_value('{broken')
+                stable=main.evaluate("""async picker=>{
+                    const field=document.getElementById('service-data');
+                    document.getElementById('service-run').click();
+                    if(document.activeElement!==field || field.getAttribute('aria-invalid')!=='true')return ['validation',document.activeElement.id,document.getElementById('service-message').textContent];
+                    picker.focus();
+                    picker.scrollIntoView({block:'center',behavior:'instant'});
+                    const before=scrollY;
+                    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+                    return document.activeElement===picker && Math.abs(scrollY-before)<=1 || [document.activeElement.id,before,scrollY];
+                }""")
+                assert stable is True,(engine,lang,'stale error scroll',stable)
+                expect(main).to_be_in_viewport()
+                print('STABLE',engine,lang,'service picker after validation error',flush=True)
                 assert not errors, (engine,lang,errors)
                 print('PASS',engine,lang,len(services),'services',len(changed),'branch pickers',flush=True)
                 ctx.close()

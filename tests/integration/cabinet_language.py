@@ -14,6 +14,21 @@ engine=os.environ['UI_ENGINE']
 services=json.loads(Path('config/services.json').read_text())
 assert len(services)==35
 
+def check_visible(field):
+    return field.evaluate("""async el=>{
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        const msg=document.getElementById('service-message');
+        const visible=node=>{
+            const r=node.getBoundingClientRect();
+            return r.left>=0 && r.right<=innerWidth+1 && r.top>=0 && r.bottom<=innerHeight+1 &&
+                [r.top+3,r.bottom-3].every(y=>node.contains(document.elementFromPoint(r.left+r.width/2,y)));
+        };
+        const css=getComputedStyle(el);
+        return [visible(el),visible(msg),el.matches(':focus-visible') &&
+            css.outlineStyle!=='none' && parseFloat(css.outlineWidth)>=2];
+    }""")
+
+
 def examine(p,sid,project):
     p.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
     writes=[]
@@ -51,11 +66,20 @@ def examine(p,sid,project):
             expect(field).to_have_attribute('aria-invalid','true')
             assert 'service-message' in field.get_attribute('aria-describedby').split()
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(lang,name)
+            visible=check_visible(field)
+            if not all(visible):
+                bounds=p.locator('#service-data,#service-message').evaluate_all('''nodes=>nodes.map(el=>{
+                    const r=el.getBoundingClientRect(),at=y=>document.elementFromPoint(r.left+r.width/2,y)?.tagName;
+                    return [r.top,r.bottom,at(r.top+3),at(r.bottom-3)];
+                })''')
+                raise AssertionError((engine,lang,name,p.viewport_size,visible,bounds))
             expect(guide).to_be_visible()
             t={'ru':'Добавить страницу','uk':'Додати сторінку','en':'Add a page'}[lang]
             expect(guide).to_contain_text(t)
             field.fill('')
-        print('PASS',engine,lang,len(services),'invalid JSON, focus, descriptions, mobile width',flush=True)
+            expect(field).not_to_have_attribute('aria-invalid','true')
+            expect(p.locator('#service-message')).to_be_empty()
+        print('PASS',engine,lang,p.viewport_size['width'],len(services),'invalid JSON, focus, descriptions, mobile width',flush=True)
     assert not writes,set(writes)
 
 with subprocess.Popen([os.environ['PHP_BIN'],'-r',fixture],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as proc:
@@ -63,7 +87,10 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-r',fixture],stdin=subprocess.PIPE
         sid,_,project=json.loads(proc.stdout.readline())
         with sync_playwright() as pw:
             b=getattr(pw,engine).launch(**({'executable_path':os.environ['CHROME_BIN']} if engine=='chromium' else {}))
-            examine(b.new_page(viewport={'width':320,'height':690}),sid,project)
+            for width,height in [(320,690),(375,667)]:
+                page=b.new_page(viewport={'width':width,'height':height})
+                examine(page,sid,project)
+                page.context.close()
             b.close()
     finally:
         proc.stdin.close()

@@ -1,0 +1,88 @@
+{
+  "base": "bb7575b8f525aa34f2315ab5baf0dd579b5d7c10",
+  "sources": {
+    "public/assets/js/service-pages.js": "7ab422095b85eac13e240c8847a45f77d0e3f6fbe378f5799e770ff180354d28",
+    "tests/integration/cabinet_language.py": "1a318c38a194f8148855b616c19f9569562ddc1ec77f230e528e083767ecaca5",
+    "tests/integration/service_branch_focus.py": "b2b249928afa7acb651fdcecaa22adbba027197492cd79c6f9fa06764e59048c",
+    "config/services.json": "3756da9b18addefbe78fe184ef6efc7f9031cc5ea3f342fdd9a91367e873338a"
+  },
+  "scope": "Отдельные сценарии на Linux, Playwright, синтетические проекты, временная MySQL. Без оплаты, внешнего API, диктора и физического телефона.",
+  "before": [
+    "AssertionError: ('chromium', 'ru', 'page_seo', {'width': 375, 'height': 667}, [True, False, True])",
+    "AssertionError: ('firefox', 'ru', 'page_seo', {'width': 320, 'height': 690}, [False, False, True])"
+  ],
+  "runs": [
+    {
+      "test": "tests/integration/cabinet_language.py",
+      "engine": "chromium",
+      "rows": [
+        "PASS chromium ru 320 35 invalid JSON, focus, descriptions, mobile width",
+        "PASS chromium uk 320 35 invalid JSON, focus, descriptions, mobile width",
+        "PASS chromium en 320 35 invalid JSON, focus, descriptions, mobile width",
+        "PASS chromium ru 375 35 invalid JSON, focus, descriptions, mobile width",
+        "PASS chromium uk 375 35 invalid JSON, focus, descriptions, mobile width",
+        "PASS chromium en 375 35 invalid JSON, focus, descriptions, mobile width"
+      ]
+    },
+    {
+      "test": "tests/integration/service_branch_focus.py",
+      "engine": "chromium",
+      "rows": [
+        "PASS chromium ru 35 services 6 branch pickers",
+        "PASS chromium ua 35 services 6 branch pickers",
+        "PASS chromium en 35 services 6 branch pickers",
+        "STABLE chromium ru service picker after validation error",
+        "STABLE chromium ua service picker after validation error",
+        "STABLE chromium en service picker after validation error"
+      ]
+    },
+    {
+      "test": "tests/integration/cabinet_language.py",
+      "engine": "firefox",
+      "rows": [
+        "PASS firefox ru 320 35 invalid JSON, focus, descriptions, mobile width",
+        "PASS firefox uk 320 35 invalid JSON, focus, descriptions, mobile width",
+        "PASS firefox en 320 35 invalid JSON, focus, descriptions, mobile width",
+        "PASS firefox ru 375 35 invalid JSON, focus, descriptions, mobile width",
+        "PASS firefox uk 375 35 invalid JSON, focus, descriptions, mobile width",
+        "PASS firefox en 375 35 invalid JSON, focus, descriptions, mobile width"
+      ]
+    },
+    {
+      "test": "tests/integration/service_branch_focus.py",
+      "engine": "firefox",
+      "rows": [
+        "PASS firefox ru 35 services 6 branch pickers",
+        "PASS firefox ua 35 services 6 branch pickers",
+        "PASS firefox en 35 services 6 branch pickers",
+        "STABLE firefox ru service picker after validation error",
+        "STABLE firefox ua service picker after validation error",
+        "STABLE firefox en service picker after validation error"
+      ]
+    },
+    {
+      "test": "tests/integration/cabinet_language.py",
+      "engine": "webkit",
+      "rows": [
+        "PASS webkit ru 320 35 invalid JSON, focus, descriptions, mobile width",
+        "PASS webkit uk 320 35 invalid JSON, focus, descriptions, mobile width",
+        "PASS webkit en 320 35 invalid JSON, focus, descriptions, mobile width",
+        "PASS webkit ru 375 35 invalid JSON, focus, descriptions, mobile width",
+        "PASS webkit uk 375 35 invalid JSON, focus, descriptions, mobile width",
+        "PASS webkit en 375 35 invalid JSON, focus, descriptions, mobile width"
+      ]
+    },
+    {
+      "test": "tests/integration/service_branch_focus.py",
+      "engine": "webkit",
+      "rows": [
+        "PASS webkit ru 35 services 6 branch pickers",
+        "PASS webkit ua 35 services 6 branch pickers",
+        "PASS webkit en 35 services 6 branch pickers",
+        "STABLE webkit ru service picker after validation error",
+        "STABLE webkit ua service picker after validation error",
+        "STABLE webkit en service picker after validation error"
+      ]
+    }
+  ]
+}
