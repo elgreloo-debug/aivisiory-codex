@@ -1,0 +1,82 @@
+{
+    "target": "90dc77b72066a80bae6abe94a288ceeb38b30a3e",
+    "affected": {
+        "factor": 3,
+        "service": 0,
+        "gates": 12
+    },
+    "changed_sources": {
+        "public/assets/js/page-set.js": 3
+    },
+    "objects_by_source": {
+        "public/assets/js/page-set.js": [
+            "factor/A10",
+            "factor/A12",
+            "factor/A13"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex · повторная проверка A10, A12 и A13 после защиты сравнения страниц от устаревших файлов",
+    "jobs": {
+        "verification/address-return-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A10": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A12": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A13": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53275066490,
+                ".github/workflows/decline-pdf.yml": 53275075261,
+                ".github/workflows/journey32.yml": 53275068526,
+                ".github/workflows/mobile-webkit.yml": 53275072947,
+                ".github/workflows/services32.yml": 53275070772
+            },
+            "results": {
+                "positive": "Повторены девять сценариев разбора адресов из tests/address_factors.php. Проверены схема, длина пути и запроса, повторяющиеся параметры и фрагменты.",
+                "negative": "Подтверждены 11 недопустимых значений адресов, несовпадение URL и неверный источник. Для группы страниц поздние CSV и JSON не подменяют новый файл или изменения формы.",
+                "integration": "Сверены шесть пар HTML и PDF на трёх языках. Дополнительно в Chromium, Firefox и WebKit выполнено 45 проверок формы сравнения страниц, включая обрыв перед отправкой. Реальные сторонние сайты и физический iPhone не проверялись."
+            },
+            "sources": []
+        },
+        "verification/address-return-20261218/review.json": {
+            "coverage": {
+                "factor/A10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A12": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53275066490,
+                ".github/workflows/decline-pdf.yml": 53275075261,
+                ".github/workflows/journey32.yml": 53275068526,
+                ".github/workflows/mobile-webkit.yml": 53275072947,
+                ".github/workflows/services32.yml": 53275070772
+            },
+            "results": {
+                "positive": "Повторены девять сценариев разбора адресов из tests/address_factors.php. Проверены схема, длина пути и запроса, повторяющиеся параметры и фрагменты.",
+                "negative": "Подтверждены 11 недопустимых значений адресов, несовпадение URL и неверный источник. Для группы страниц поздние CSV и JSON не подменяют новый файл или изменения формы.",
+                "integration": "Сверены шесть пар HTML и PDF на трёх языках. Дополнительно в Chromium, Firefox и WebKit выполнено 45 проверок формы сравнения страниц, включая обрыв перед отправкой. Реальные сторонние сайты и физический iPhone не проверялись."
+            },
+            "sources": []
+        }
+    }
+}
