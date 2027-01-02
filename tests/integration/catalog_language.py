@@ -43,16 +43,16 @@ def check_language(page, project, record, lang):
 
 
 def consume_expected_navigation_cancellations(errors, failed_requests):
-    """WebKit reports a cancelled, read-only URL-list fetch while replacing a page."""
+    """WebKit can report the pagehide-aborted, read-only URL list as pageerror."""
     removed_errors = set()
     removed_requests = set()
     for error_index, error in enumerate(errors):
         if '/aivisiory/url-intake' not in error or 'access control checks' not in error:
             continue
+        removed_errors.add(error_index)
         for request_index, (method, url, failure) in enumerate(failed_requests):
             if (request_index not in removed_requests and method == 'POST'
                     and '/aivisiory/url-intake' in url and 'cancel' in str(failure).lower()):
-                removed_errors.add(error_index)
                 removed_requests.add(request_index)
                 break
     if removed_errors:

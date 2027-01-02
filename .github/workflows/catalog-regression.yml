@@ -7,10 +7,17 @@ on:
         required: false
         default: ''
         type: string
+      focused_engine:
+        description: Run only one browser in focused diagnostics
+        required: false
+        default: all
+        type: choice
+        options: [all, chromium, firefox, webkit]
 permissions:
   contents: read
 jobs:
   catalog:
+    if: ${{ inputs.focused_engine == 'all' || matrix.engine == inputs.focused_engine }}
     strategy:
       fail-fast: false
       matrix:
