@@ -84,7 +84,15 @@ def scan(driver,login,paths,lang,base,shot,record,save):
                 finally:
                     try:
                         if row.get('during',{}).get('focused'):
-                            js('mobile: hideKeyboard',{})
+                            context=driver.command_executor
+                            context._commands['currentFieldContext']=('GET','/session/$sessionId/context')
+                            context._commands['selectFieldContext']=('POST','/session/$sessionId/context')
+                            web=driver.execute('currentFieldContext')['value']
+                            try:
+                                driver.execute('selectFieldContext',{'name':'NATIVE_APP'})
+                                driver.find_element('accessibility id','Done').click()
+                            finally:
+                                driver.execute('selectFieldContext',{'name':web})
                             time.sleep(.45)
                         row['after']=measure(el)
                     except Exception as exc:
