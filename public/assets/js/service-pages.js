@@ -135,7 +135,7 @@ export function mountPages(service,t){
   let exact=false;
   const filterKey=()=>JSON.stringify([service.value,search.value,sort.value,exact]);
   let applied,refreshTimer,refreshPending=false;
-  async function load(cursor=0,refresh=false){
+  async function load(cursor=0,reconcileExisting=false){
     if(!cursor){
       clearTimeout(refreshTimer);
       refreshPending=false;
@@ -149,9 +149,9 @@ export function mountPages(service,t){
     displayed=service.value;
     title.textContent=service.selectedOptions[0]?.textContent||'';
     const key=filterKey();
-    refresh=refresh&&applied===key;
-    if(!cursor&&!refresh){list.replaceChildren();next=null;more.hidden=true;}
-    const visible=refresh?Math.max(10,Math.ceil(list.children.length/10)*10):10;
+    reconcileExisting=reconcileExisting&&applied===key;
+    if(!cursor&&!reconcileExisting){list.replaceChildren();next=null;more.hidden=true;}
+    const visible=reconcileExisting?Math.max(10,Math.ceil(list.children.length/10)*10):10;
     const trigger=cursor&&document.activeElement===more?more:
       document.activeElement===retry?retry:null;
     const offset=cursor?list.children.length:0;
@@ -167,7 +167,7 @@ export function mountPages(service,t){
         rows.push(...result.rows);
       }while(result.next&&rows.length<visible);
       login.hidden=true;retry.hidden=true;
-      if(refresh)reconcile(rows);
+      if(reconcileExisting)reconcile(rows);
       else rows.forEach(append);
       applied=key;
       mark();

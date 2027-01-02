@@ -75,11 +75,15 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                         purpose=page.locator('main h1 + p')
                         assert purpose.is_visible() and purpose.inner_text().strip(),(lang,key)
                         assert picker.bounding_box()['y'] < purpose.bounding_box()['y'],(lang,key)
-                    if key in ('analysis-workspace','page_report'):
-                        for width in (320,768,820):
-                            page.set_viewport_size({'width':width,'height':800})
-                            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,key,width)
-                        page.set_viewport_size({'width':360,'height':800})
+                    page.evaluate('document.fonts.ready.then(() => true)')
+                    for width in (320,375,768,820,1024,1440):
+                        page.set_viewport_size({'width':width,'height':800})
+                        layout=page.evaluate('''() => {
+                            const title=document.querySelector('main h1').getBoundingClientRect();
+                            return [document.documentElement.scrollWidth,title.left,title.right,title.height];
+                        }''')
+                        assert layout[0]<=width and 0<=layout[1]<layout[2]<=width and layout[3]>0,(lang,key,width,layout)
+                    page.set_viewport_size({'width':360,'height':800})
                     if key=='page_report':
                         page.evaluate('window.scrollTo(0, 700)')
                         page.wait_for_function('window.scrollY > 500')
