@@ -67,6 +67,8 @@ with subprocess.Popen([os.environ['PHP_BIN'], '-d', 'display_errors=stderr', 'te
         (sid, _), project, reports = json.loads(fixture.stdout.readline())
         assert len(reports) == 35
         selected = os.environ.get('CATALOG_LANGUAGE_SERVICES', '').strip()
+        if selected.lower() == 'all':
+            selected = ''
         if selected:
             names = [name.strip() for name in selected.split(',') if name.strip()]
             assert names and len(names) == len(set(names)) and set(names) <= set(reports)
