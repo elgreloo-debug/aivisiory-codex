@@ -41,7 +41,7 @@
   input.setAttribute('aria-label',input.parentElement.parentElement.firstChild.textContent);
  }
  const lab=add(add(extra,'label',t('Import Lighthouse JSON for this page','Импорт Lighthouse JSON для этой страницы','Імпорт Lighthouse JSON для цієї сторінки')),'input');
- lab.type='file';lab.id='client-lighthouse';lab.accept='.json,application/json';lab.setAttribute('style','max-width:100%');
+ lab.type='file';lab.id='client-lighthouse';lab.accept='.json,application/json';
  fileCaption(lab);
  const labStatus=status(extra);
  let fileRevision=0;
@@ -75,7 +75,7 @@
   }
  });
  const backlinks=add(add(extra,'label',t('DataForSEO backlinks JSON · file date','Обратные ссылки DataForSEO JSON · дата файла','Зворотні посилання DataForSEO JSON · дата файлу')),'input');
- backlinks.type='file';backlinks.id='client-backlinks';backlinks.accept=lab.accept;backlinks.setAttribute('style','max-width:100%');
+ backlinks.type='file';backlinks.id='client-backlinks';backlinks.accept=lab.accept;
  const linkStatus=status(extra);
  fileCaption(backlinks);
  backlinks.addEventListener('change',async()=>{

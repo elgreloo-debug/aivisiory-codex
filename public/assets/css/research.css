@@ -7,7 +7,7 @@ summary{cursor:pointer;font-weight:650}
 summary:after{content:'+';float:right}
 details[open] > summary:after{content:'−'}
 nav a{font-size:.9rem;display:flex;gap:12px;color:#e1e2f7}
-small{font:13px/1.7 monospace;color:#c0baff}
+aside small{font:13px/1.7 monospace;color:#c0baff}
 aside a:hover,aside summary:hover{background:#2c2f50}
 main summary:hover{background:#eae4ff;color:#321a77}
 a[aria-current=page],button{background:#6038ce;color:white}

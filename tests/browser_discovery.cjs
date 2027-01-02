@@ -9,17 +9,31 @@ const engine=process.env.UI_ENGINE||'chromium';
     const page=await browser.newPage({viewport:{width:320,height:820}});
     page.setDefaultTimeout(4500);
     const errors=[];
+    let html,locale,checkingStyles=false;
+    const assets=new Set(['css/research.css','js/research.js','js/report-csv.js',
+      'css/vision.css','css/grid.css','js/vision.js','vendor/bootstrap/bootstrap.min.css',
+      'fonts/inter/inter-cyrillic-wght-normal.woff2','fonts/inter/inter-latin-wght-normal.woff2',
+      'project-folder.svg','project-dropdown.svg'].map(path=>'/aivisiory/assets/'+path));
     page.on('pageerror',e=>errors.push(e.message));
     await page.route('**/*',route=>{
       const url=new URL(route.request().url());
-      if(url.origin==='https://store.example'&&['css/research.css','js/research.js','js/report-csv.js'].some(s=>url.pathname==='/aivisiory/assets/'+s))
+      if(url.href==='https://store.example/' && route.request().isNavigationRequest())
+        return route.fulfill({contentType:'text/html; charset=utf-8',body:html});
+      if(url.href==='https://store.example/aivisiory/dashboard?project_menu=1&lang='+locale)
+        return route.fulfill({json:{projects:[{id:1,hostname:'store.example'}],menu:'',create:false}});
+      // During its contrast check axe copies @import rules into the document.
+      if(checkingStyles && url.href==='https://store.example/vendor/bootstrap/bootstrap.min.css')
+        return route.fulfill({path:'public/assets/vendor/bootstrap/bootstrap.min.css'});
+      if(url.origin==='https://store.example' && assets.has(url.pathname))
         return route.fulfill({path:'public'+url.pathname.slice('/aivisiory'.length)});
       errors.push(url.href);
       return route.abort();
     });
     for(const lang of ['ru','uk','en'])for(const id of ['50','73']){
-      const html=execFileSync('php',['-r',String.raw`require "src/Research/Page.php"; AIVisiory\Research\Page::render(1,"store.example",$argv[1],["research"=>$argv[2]]);`,lang,id],{encoding:'utf8'});
-      await page.setContent(html.replace('<head>','<head><base href="https://store.example/">'));
+      locale=lang;
+      html=execFileSync('php',['-r',String.raw`require "src/Research/Page.php"; AIVisiory\Research\Page::render(1,"store.example",$argv[1],["research"=>$argv[2]]);`,lang,id],{encoding:'utf8'});
+      await page.goto('https://store.example/');
+      await page.evaluate(()=>document.fonts.ready);
       if(id==='50'){
         await page.fill('#batch','Buy city bike\nBUY  CITY BIKE\nbuy bike helmet\nunknown');
         assert.equal(await page.locator('[data-key]:not([hidden])').count(),2);
@@ -42,6 +56,7 @@ const engine=process.env.UI_ENGINE||'chromium';
         await page.locator(".review-claim").first().check();
         assert.match(await page.innerText("#geo-plan"),/2026-12-12 UTC .* 1$/);
       }
+      checkingStyles=true;
       await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
       for(const width of [320,1280]){
         await page.setViewportSize({width,height:820});
@@ -49,6 +64,7 @@ const engine=process.env.UI_ENGINE||'chromium';
         const issues=await page.evaluate(async()=> (await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>[v.id,v.nodes.map(n=>n.target)]));
         assert.deepEqual(issues,[]);
       }
+      checkingStyles=false;
       assert.deepEqual(errors,[]);
       console.log('PASS',engine,lang,id);
     }
