@@ -659,7 +659,12 @@ try {
             try { runLocalTests(['tests/modified_date_factor_20261110.php'],$log); }
             finally {
                 putenv('AIVISIORY_MODIFIED_DATE_OUT');
-                if (is_dir($proof) && !rename($proof,"$dir/dates")) throw new RuntimeException("Check $proof");
+                if (is_dir($proof)) {
+                    // PHP rename cannot move directories across mounts (including some overlays).
+                    launchLocal(['mv','-T','--no-clobber','--',$proof,"$dir/dates"],$log);
+                    clearstatcache();
+                    if (file_exists($proof) || !is_dir("$dir/dates")) throw new RuntimeException("Check $proof");
+                }
             }
             runLocalTests(['tests/snapshot_batch.php --mysql','tests/decline_display_precision_20261117.php',
                 'tests/decline_content_daily_oracles.php','tests/locale_inventory.php',
