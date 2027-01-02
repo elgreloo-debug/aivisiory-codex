@@ -31,6 +31,28 @@
 (() => {
   const input=document.querySelector('#private-history input[name=snapshot]');
   if(!input)return;
+  const form=input.form;
+  const submit=form.querySelector('button[data-loading]');
+  if(submit){
+    const original=submit.textContent;
+    let timer;
+    const restore=()=>{
+      clearTimeout(timer);
+      submit.disabled=false;
+      submit.textContent=original;
+      form.removeAttribute('aria-busy');
+    };
+    form.addEventListener('submit',event=>{
+      if(event.defaultPrevented)return;
+      if(submit.disabled){event.preventDefault();return;}
+      submit.disabled=true;
+      submit.textContent=submit.dataset.loading;
+      form.setAttribute('aria-busy','true');
+      // A cancelled navigation can leave the original document active.
+      timer=setTimeout(restore,15000);
+    });
+    window.addEventListener('pageshow',restore);
+  }
   const caption=document.createElement('span');
   caption.id='history-file-label';
   caption.dir='auto';

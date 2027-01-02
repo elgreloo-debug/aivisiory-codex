@@ -2,10 +2,14 @@
 import json
 import os
 import subprocess
+from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright, expect
 from local_browser_fixture import fixture
 
 assert __debug__ and os.environ['AIVISIORY_ENV']=='test' and os.environ['AIVISIORY_DISPOSABLE_DB']=='YES'
+def version(url):
+    return int(parse_qs(urlsplit(url).query)["version"][0])
+
 base='http://127.0.0.1:'+str(int(os.environ['PUBLIC_TEST_PORT']))
 engine=os.environ['UI_ENGINE']
 with subprocess.Popen([os.environ['PHP_BIN'],'-r',fixture],stdin=subprocess.PIPE,
@@ -46,12 +50,37 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-r',fixture],stdin=subprocess.PIPE
                           json.dumps([dict(system='Manual',mode='search',market='US',language='en',model='test',
                               date='2026-01-01',prompt='Bike?',version=1,text='Sample',commercial=True,
                               recommended=False,entities=[],links=None)]).encode())
-                    upload.set_input_files(dict(name='data.txt',mimeType='text/plain',buffer=body))
-                    with page.expect_navigation() as sent:
+                    body=body.replace(b'bike',b'bike-'+lang.encode()).replace(b'Sample',b'Sample-'+lang.encode())
+                    file=dict(name='data.txt',mimeType='text/plain',buffer=body)
+                    fields={key:form.locator(f'[name={key}]').input_value() for key in ('csrf','nonce')}
+                    upload.set_input_files(file)
+                    form.evaluate('''f=>f.addEventListener('submit',()=>{
+                        window.busy=f.getAttribute('aria-busy')==='true' && f.querySelector('button').disabled;
+                        console.log('history-busy-'+window.busy);
+                    },{once:true})''')
+                    with page.expect_console_message(predicate=lambda m:m.text=='history-busy-true'), page.expect_navigation() as sent:
                         submit.click()
                     assert sent.value.ok and 'view=history' in page.url and 'version=' in page.url
                     expect(panel.locator('h3').first).to_have_text(label)
                     expect(panel.locator('.history-lines')).to_contain_text('bike' if number==50 else 'Sample')
+                    first=version(page.url)
+                    previous=panel.locator('.history-match a')
+                    expect(previous).to_have_count(0)
+                    retry=page.request.post(url,multipart=dict(**fields,label=label,snapshot=file),max_redirects=0)
+                    assert retry.status==303 and version(retry.headers['location'])==first
+                    panel.locator('summary').first.click()
+                    name.fill('Second')
+                    upload.set_input_files(file)
+                    with page.expect_navigation():
+                        submit.click()
+                    assert version(page.url)>first
+                    expect(previous).to_be_visible(timeout=2000)
+                    assert version(previous.get_attribute('href'))==first
+                    with page.expect_navigation():
+                        previous.click()
+                    assert version(page.url)==first and f'lang={lang}' in page.url and 'view=history' in page.url
+                    expect(panel.locator('h3').first).to_have_text(label)
+                    expect(previous).to_have_count(0)
                     picker=page.locator('header.project-bar select[name=project_id]')
                     other=picker.locator('option',has_text='second.example').get_attribute('value')
                     with page.expect_navigation() as switched:

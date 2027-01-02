@@ -26,7 +26,7 @@ if(strlen($draft)>320||preg_match('/[\x00-\x1f]/u',$draft)!==0)$draft='';
 <input type="hidden" name="csrf" value="<?=$csrf?>"><input type="hidden" name="nonce" value="<?=bin2hex(random_bytes(16))?>">
 <label><?=$t('Название|Назва|Name')?><input name="label" required maxlength="80" value="<?=$e($draft)?>"></label>
 <label><?=$t('Файл|Файл|File')?><input type="file" name="snapshot" required></label>
-<button><?=$t('Импортировать|Імпортувати|Import')?></button>
+<button data-loading="<?=$t('Сохраняем…|Зберігаємо…|Saving…')?>"><?=$t('Импортировать|Імпортувати|Import')?></button>
 </form></details>
 <details<?=isset($params['versions_sort'])||isset($params['before'])?' open':''?>>
 <summary><?=$t('История версий|Історія версій|Version history')?></summary>
@@ -34,6 +34,10 @@ if(strlen($draft)>320||preg_match('/[\x00-\x1f]/u',$draft)!==0)$draft='';
 </details>
 <?php if($snapshot=$history['selected']):?>
 <h3><?=$e($snapshot['label'])?></h3>
+<?php if(!empty($snapshot['previous_id'])):?>
+<p class="history-match"><?=$t('Строки совпадают с предыдущей версией.|Рядки збігаються з попередньою версією.|Rows match the previous version.')?>
+<a href="<?=$e($historyUrl.'&version='.(int)$snapshot['previous_id'])?>#private-history"><?=$t('Открыть предыдущую версию|Відкрити попередню версію|Open previous version')?> →</a></p>
+<?php endif?>
 <details open><summary><?=$t('Сохранённые строки|Збережені рядки|Saved rows')?></summary>
 <div class="history-lines" tabindex="0"><?=$snapshot['table']?></div>
 </details>

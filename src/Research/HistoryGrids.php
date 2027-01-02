@@ -89,11 +89,19 @@ trait HistoryGrids
             $fields[$key]="r.`$key`";
         }
         if($kind===2)$fields['links']="JSON_EXTRACT(h.payload,CONCAT('$.rows[',r.seq-1,'].links'))";
-        [$label,$rows,$total]=$this->transaction(function()use($kind,$id,$grid,$cols,$fields){
+        [$meta,$rows,$total]=$this->transaction(function()use($kind,$id,$grid,$cols,$fields,$query){
             $scope=self::SCOPE.' AND kind=? AND id=?';
             $args=[$kind,$id];
-            $label=$this->query("SELECT JSON_UNQUOTE(payload->'$.label') FROM research_history WHERE ".$scope,$args)->fetchColumn();
-            if($label===false)throw new \RuntimeException('FORBIDDEN');
+            // Compare the complete normalized rows only on full views. Limit before comparing
+            // so a match further back cannot hide changes in the preceding version.
+            $previous=isset($query['saved_fragment'])?'NULL':"(
+                SELECT IF(p.payload->'$.rows'=h.payload->'$.rows',p.id,NULL)
+                FROM research_history p WHERE p.tenant_id=h.tenant_id AND p.user_id=h.user_id
+                  AND p.project_id=h.project_id AND p.hostname=h.hostname AND p.kind=h.kind AND p.id<h.id
+                ORDER BY p.id DESC LIMIT 1)";
+            $meta=$this->query("SELECT h.payload->>'$.label' AS label,$previous AS previous_id
+                FROM research_history h WHERE ".$scope,$args)->fetch(\PDO::FETCH_ASSOC);
+            if(!$meta)throw new \RuntimeException('FORBIDDEN');
             $where=" FROM research_history h CROSS JOIN JSON_TABLE(h.payload,'$.rows[*]' COLUMNS("
                 .implode(',',$cols).')) AS r WHERE '.$scope.$grid->filter($fields,$args);
             $order=$grid->order($fields,'r.seq ASC');
@@ -102,7 +110,7 @@ trait HistoryGrids
             $rows=$this->query("SELECT r.*$links,COUNT(*) OVER() AS total".$where
                 ." ORDER BY $order LIMIT $grid->limit OFFSET $grid->offset",$args)->fetchAll(\PDO::FETCH_ASSOC);
             $total=(int)($rows[0]['total']??($grid->offset?$this->query('SELECT COUNT(*)'.$where,$args)->fetchColumn():0));
-            return [$label,$rows,$total];
+            return [$meta,$rows,$total];
         });
         $html='';
         foreach($rows as $row){
@@ -117,7 +125,7 @@ trait HistoryGrids
             }
             $html.='</tr>';
         }
-        return ['label'=>$label,'table'=>$grid->liveTable($base,$total,$t('Сохранённые строки|Збережені рядки|Saved rows'),
+        return $meta+['table'=>$grid->liveTable($base,$total,$t('Сохранённые строки|Збережені рядки|Saved rows'),
             $labels,$html,$t('Нет строк.|Немає рядків.|No rows.'))];
     }
 
