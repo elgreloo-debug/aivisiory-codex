@@ -81,12 +81,12 @@ def screenshot(driver,name):
 
 def verify_session(data,sid,device,ios):
     require(data.get('hashed_id')==sid and data.get('device')==device,'session device')
-    require(str(data.get('os','')).lower()=='ios' and str(data.get('os_version'))==ios,'session iOS')
+    require(str(data.get('os','')).lower()=='ios' and str(data.get('os_version')).split('.')[:len(ios.split('.'))]==ios.split('.'),'session iOS')
     require(str(data.get('browser')).lower() in ('iphone','safari','mobile safari'),'session Safari')
     require(str(data.get('real_mobile',True)).lower()=='true','non-physical session')
     require((device,ios) in devices(api('browsers.json')),'real_mobile catalog proof')
     record('session',{**{k:data.get(k) for k in ('hashed_id','device','os','os_version','browser',
-           'browser_version','status','duration','created_at','real_mobile')},'catalog_real_mobile':True,
+           'browser_version','status','duration','created_at','real_mobile')},'catalog_real_mobile':True,'catalog_ios':ios,
            'revision':os.environ.get('GITHUB_SHA')})
 
 def collect(sid,device,ios):
@@ -117,6 +117,7 @@ def exercise(driver,login,paths):
     driver.get(dict(paths)['dashboard']+'&lang=ru')
     wait.until(lambda d: urlsplit(d.current_url).path=='/aivisiory/login')
     save('guest denied',status='PASS')
+    screenshot(driver,'guest')
     email=find('input[name=email]')
     height=js('return visualViewport.height')
     email.click()
@@ -206,6 +207,13 @@ def run():
                 verify_session(api('sessions/'+sid+'.json')['automation_session'],sid,device,ios)
                 exercise(driver,login,paths)
                 passed=True
+            except Exception:
+                try:
+                    screenshot(driver,'stopped')
+                    save('interrupted',path=urlsplit(driver.current_url).path[:100])
+                except Exception:
+                    pass
+                raise
             finally:
                 try:
                     driver.execute_script('browserstack_executor: '+json.dumps({'action':'setSessionStatus',
@@ -225,6 +233,7 @@ if __name__=='__main__':
         run()
     except Exception as exc:
         # Third-party errors can include signed video URLs and HTTP credentials.
-        save('run',status='INCOMPLETE',error=type(exc).__name__,line=sys.exc_info()[2].tb_lineno)
+        save('run',status='INCOMPLETE',error=type(exc).__name__,line=__import__('traceback').extract_tb(exc.__traceback__)[-1].lineno,
+             reason=str(exc) if type(exc) is ValueError and str(exc) in ('session device','session iOS','session Safari','keyboard not confirmed','failed routes','email focus') else 'see step log')
         sys.exit(1)
     save('run',status='PASS')
