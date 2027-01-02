@@ -300,7 +300,10 @@ def run():
                 verify_session(api('sessions/'+sid+'.json')['automation_session'],sid,device,ios)
                 if os.getenv('AV_KEYBOARD') in ('yes','both'):
                     import keyboard
-                    if os.getenv('AV_NATIVE_IOS')=='yes':
+                    if os.getenv('AV_FIELDS')=='yes':
+                        import fields_ios
+                        fields_ios.scan(driver,login,paths,LANG,BASE,screenshot,record,save)
+                    elif os.getenv('AV_NATIVE_IOS')=='yes':
                         import native_ios
                         native_ios.audit(driver,LANG,BASE,screenshot,record,save)
                     else:
