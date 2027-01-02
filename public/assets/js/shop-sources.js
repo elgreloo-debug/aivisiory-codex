@@ -42,11 +42,19 @@ function instant(value){
   check(value.length===20&&Number.isFinite(time)&&new Date(time).toISOString().replace('.000Z','Z')===value,'age');
   return time;
 }
+// Match StoreExportPreflight::id before a replacement reaches the draft.
+function identifier(value){
+  check(typeof value==='string'&&/^[a-zA-Z0-9._:-]{1,80}$/.test(value),'identifier');
+}
 function verifyProduct(m,rows){
   const feed=m.factor==='M11',dimension=feed?'variant':'warehouse';
+  identifier(m.sku);
+  identifier(m[dimension]);
   const keys=new Set();
   let matched=false;
   for(const row of rows){
+    identifier(row.sku);
+    identifier(row[dimension]);
     const key=JSON.stringify([row.sku,row[dimension]]);
     check(!keys.has(key),'item');
     keys.add(key);
@@ -62,11 +70,15 @@ function verifyProduct(m,rows){
   check(matched,'item');
 }
 function verifyFunnel(m,rows){
+  identifier(m.cohort);
   const from=instant(m.from),to=instant(m.to);
   check(from<to&&to<=instant(m.captured_at),'period');
   const events=new Set(),orders=new Set(),next=new Map(),counts=[0,0,0,0];
   // Sort a copy, keeping the original order for events in the same second.
   const timeline=rows.map(row=>{
+    identifier(row.event);
+    identifier(row.visit);
+    if(row.stage==='purchase')identifier(row.order);
     const time=instant(row.at);
     check(time>=from&&time<to&&row.cohort===m.cohort,'period');
     check(!events.has(row.event),'duplicate');
@@ -111,6 +123,7 @@ async function pair(files,id,project,url){
   fields(manifest,[...common,...extra,'row_count','max_age_seconds','sha256']);
   fields(data,[...common,'rows']);
   check(typeof json==='string'&&common.every(key=>typeof manifest[key]==='string'&&manifest[key]===data[key]));
+  identifier(manifest.source);
   check(id===manifest.factor&&project===manifest.project&&url===manifest.page_url,'scope');
   check(extra.every(key=>key==='funnel'
     ? Array.isArray(manifest[key])&&manifest[key].length===4&&manifest[key].every(v=>Number.isSafeInteger(v)&&v>=0)
@@ -247,6 +260,9 @@ export function mountShopSources(service,t){
     'Підставте вибрані файли у форму або скасуйте заміну.',
     'Apply the selected files or cancel the replacement.');
   const errors={
+    identifier:t('Проверьте идентификаторы в описании и строках выгрузки. Допускается от 1 до 80 символов из набора A–Z, a–z, 0–9, точка, дефис, подчёркивание и двоеточие.',
+      'Перевірте ідентифікатори в описі та рядках вивантаження. Дозволено від 1 до 80 символів із набору A–Z, a–z, 0–9, крапка, дефіс, підкреслення й двокрапка.',
+      'Check identifiers in the manifest and export rows. Use 1 to 80 characters from A–Z, a–z, 0–9, period, hyphen, underscore and colon.'),
     missing:t('Добавьте недостающий файл.','Додайте відсутній файл.','Add the missing file.'),
     item:t('Проверьте артикул и вариант или склад. Нужна одна совпадающая строка.','Перевірте артикул і варіант або склад. Потрібен один відповідний рядок.','Check the SKU and variant or warehouse. Exactly one row must match.'),
     price:t('Сверьте цену и валюту с файлом описания.','Звірте ціну й валюту з файлом опису.','Check the price and currency against the manifest.'),

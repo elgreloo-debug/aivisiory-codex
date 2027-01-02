@@ -1,0 +1,100 @@
+{
+  "base": "e89fa7560ca1ba96c02dbb875eae57519f4b6bd3",
+  "production": false,
+  "provider_verified": false,
+  "synthetic": true,
+  "before": {
+    "sha256": "e5ea460b714c039788f1349b67fabdfcd29f045c8e6d8b9ddac11d74a2b77269",
+    "engine": "chromium",
+    "observation": "При импорте M11 с недопустимым кодом источника форма не показала ошибку. Серверная проверка отклонила набор.",
+    "error": "AssertionError: M11"
+  },
+  "sources": {
+    "public/assets/js/shop-sources.js": "265370eb5e83e3339513b5dcebf35bbcdd25a6dec74aa37736fff051304e92a9",
+    "tests/integration/shop_sources.py": "190e67bc40c5db7a5677cfed3703540a36c0505c882b4cee0f15402cfd741ba5",
+    "tests/integration/shop_ledger.php": "93257bbdd354dce97ba72abcba0bf049e3e18f2bb986d9818ff5f606a70b0a8e",
+    "tests/integration/client_store_evidence.php": "1178595f5f479cfa0b5543df84722d115137f0368487010a495d279d1a6747fc",
+    "tests/store_exports_local.php": "073e9f5ed12582a77518b2a909fe6e89bcb48a574a4b05ac6c54ab2765789114",
+    "src/Seo/StoreExportPreflight.php": "cecc422c76623c46fb0b8e34e6f9d3190f96f69d86f2bc5e5fd915afd9817421",
+    "src/Seo/StoreReferences.php": "95ce9cf2d6af8b4016ca34ae167c785588b637aae79fa381f1e5e971682794da",
+    "src/Seo/SchemaReview.php": "1a64cb11b060adce693094e55d06f0fdbbae3044ae762c8c4063e60a96e1dc2d"
+  },
+  "mysql": "8.4.13",
+  "php": "8.4.29",
+  "commands": [
+    "php scripts/local_ci.php shop-sources-chromium",
+    "php scripts/local_ci.php shop-sources-firefox",
+    "php scripts/local_ci.php shop-sources-webkit"
+  ],
+  "results": {
+    "chromium": [
+      "BROWSER chromium 156.0.8078.79",
+      "PASS chromium ru public HTML without private store data",
+      "PASS chromium ru 37 invalid batches identified locally",
+      "PASS chromium ru conflicts M11 M18 M22 saved, PDF, reopened",
+      "PASS chromium ru invalid replacement blocked, draft preserved",
+      "PASS chromium ru corrected M11 M18 M22 saved, PDF, reopened",
+      "PASS chromium ua public HTML without private store data",
+      "PASS chromium ua 37 invalid batches identified locally",
+      "PASS chromium ua conflicts M11 M18 M22 saved, PDF, reopened",
+      "PASS chromium ua invalid replacement blocked, draft preserved",
+      "PASS chromium ua corrected M11 M18 M22 saved, PDF, reopened",
+      "PASS chromium en public HTML without private store data",
+      "PASS chromium en 37 invalid batches identified locally",
+      "PASS chromium en conflicts M11 M18 M22 saved, PDF, reopened",
+      "PASS chromium en invalid replacement blocked, draft preserved",
+      "PASS chromium en corrected M11 M18 M22 saved, PDF, reopened"
+    ],
+    "firefox": [
+      "BROWSER firefox 153.0",
+      "PASS firefox ru public HTML without private store data",
+      "PASS firefox ru 37 invalid batches identified locally",
+      "PASS firefox ru conflicts M11 M18 M22 saved, PDF, reopened",
+      "PASS firefox ru invalid replacement blocked, draft preserved",
+      "PASS firefox ru corrected M11 M18 M22 saved, PDF, reopened",
+      "PASS firefox ua public HTML without private store data",
+      "PASS firefox ua 37 invalid batches identified locally",
+      "PASS firefox ua conflicts M11 M18 M22 saved, PDF, reopened",
+      "PASS firefox ua invalid replacement blocked, draft preserved",
+      "PASS firefox ua corrected M11 M18 M22 saved, PDF, reopened",
+      "PASS firefox en public HTML without private store data",
+      "PASS firefox en 37 invalid batches identified locally",
+      "PASS firefox en conflicts M11 M18 M22 saved, PDF, reopened",
+      "PASS firefox en invalid replacement blocked, draft preserved",
+      "PASS firefox en corrected M11 M18 M22 saved, PDF, reopened"
+    ],
+    "webkit": [
+      "BROWSER webkit 26.5",
+      "PASS webkit ru public HTML without private store data",
+      "PASS webkit ru 37 invalid batches identified locally",
+      "PASS webkit ru conflicts M11 M18 M22 saved, PDF, reopened",
+      "PASS webkit ru invalid replacement blocked, draft preserved",
+      "PASS webkit ru corrected M11 M18 M22 saved, PDF, reopened",
+      "PASS webkit ua public HTML without private store data",
+      "PASS webkit ua 37 invalid batches identified locally",
+      "PASS webkit ua conflicts M11 M18 M22 saved, PDF, reopened",
+      "PASS webkit ua invalid replacement blocked, draft preserved",
+      "PASS webkit ua corrected M11 M18 M22 saved, PDF, reopened",
+      "PASS webkit en public HTML without private store data",
+      "PASS webkit en 37 invalid batches identified locally",
+      "PASS webkit en conflicts M11 M18 M22 saved, PDF, reopened",
+      "PASS webkit en invalid replacement blocked, draft preserved",
+      "PASS webkit en corrected M11 M18 M22 saved, PDF, reopened"
+    ]
+  },
+  "offline": [
+    "PASS M11 M18 M22 synthetic exports, missing, integrity, project separation, no provider attestation",
+    "PASS 24 malformed or overbroad exports rejected after independent digest checks",
+    "PASS single Offer binding for M11 and M18, independent M22 funnel",
+    "PASS escaped values, repeated and escaped field names, numeric object instead of rows",
+    "PASS M11 search landing, distinct MPN and exact offer in three languages",
+    "PASS disposable MySQL database verified (read-only)",
+    "PASS store evidence M11 M18 M22, 3 persisted reports, replay, cross-page conflict, 10 rejected exports",
+    "PASS store CLI two forms, exclusive output, 17 negative controls",
+    "PASS hostname-prefixed Merchant download, ambiguous duplicate denied"
+  ],
+  "notes": [
+    "Linux. Chromium повторно проверен на порту 8197 с двумя сценариями отмены замены. Firefox с отключённой песочницей контента на локальном стенде. WebKit с локальными библиотеками и пропуском проверки системных зависимостей.",
+    "Проверялось объединение трёх источников, обработка открытого HTML и восстановление сохранённых отчётов. Нет подтверждения внешнего магазина, физического iPhone и PDF/UA."
+  ]
+}
