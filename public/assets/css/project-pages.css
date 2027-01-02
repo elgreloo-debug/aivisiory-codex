@@ -47,3 +47,8 @@
   #av-page-results .av-url{grid-template-columns:minmax(0,1fr) auto}
   #av-page-results .av-url>a:first-child{white-space:normal;overflow-wrap:anywhere}
 }
+#av-page-notice button{
+  background:#f5f4ff;color:#4931ad;border:1px solid #cdc6f7;border-radius:.55rem;
+  padding:.4rem .8rem;min-height:42px;cursor:pointer;font:inherit;font-weight:600;
+}
+#av-page-notice button:focus-visible{outline:2px solid #5238b8;outline-offset:2px}

@@ -139,6 +139,12 @@
   async function load(trigger=null){
     cancel();
     const request=params();
+    // Only commit hidden parameters after MySQL has returned the matching rows.
+    if(trigger?.dataset.queueNav==='filter')request.set('queue',trigger.dataset.key);
+    if(trigger?.dataset.queueNav==='sort'){
+      request.set('queue_sort',trigger.dataset.key);
+      request.set('queue_dir',new URL(trigger.href).searchParams.get('queue_dir'));
+    }
     const append=trigger?.dataset.queueNav==='more'&&shown===request.toString();
     const page=append?Number(list.dataset.page)+1:trigger?.dataset.queueNav==='back'&&shown===request.toString()?
       Number(new URL(trigger.href).searchParams.get('queue_page')):1;
@@ -166,12 +172,24 @@
       const refreshed=append&&list.dataset.revision!==next.dataset.revision;
       if(append&&data.query.queue_page!==(refreshed?1:page))throw Error();
       render(next,append&&!refreshed,trigger,refreshed);
+      for(const key of ['queue','queue_sort','queue_dir'])field(key).value=request.get(key);
       shown=request.toString();
       remember(data.query);
     }catch{
       if(task!==active)return;
       notice.dataset.error='true';
-      notice.textContent=t('Не удалось обновить список. Повторите поиск.','Не вдалося оновити список. Повторіть пошук.','Could not refresh the list. Search again.');
+      notice.textContent=t('Не удалось обновить страницы. Список остался прежним.',
+        'Не вдалося оновити сторінки. Список залишився без змін.',
+        'Could not refresh pages. The previous list is still shown.');
+      const retry=document.createElement('button');
+      retry.type='button';
+      retry.textContent=t('Повторить','Повторити','Retry');
+      retry.setAttribute('aria-controls',list.id);
+      retry.addEventListener('click',()=>{
+        (trigger||search).focus({preventScroll:true});
+        load(trigger);
+      },{once:true});
+      notice.append(' ',retry);
     }finally{
       clearTimeout(timeout);
       if(task===active){
@@ -193,11 +211,6 @@
     if(!a||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
     event.preventDefault();
     const action=a.dataset.queueNav;
-    if(action==='filter')field('queue').value=a.dataset.key;
-    if(action==='sort'){
-      field('queue_sort').value=a.dataset.key;
-      field('queue_dir').value=new URL(a.href).searchParams.get('queue_dir');
-    }
     if(active&&(action==='more'||action==='back'))return;
     load(a);
   });

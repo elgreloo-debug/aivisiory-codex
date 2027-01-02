@@ -28,6 +28,15 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     page.locator('.av-page-more').press('Enter')
                 assert response.value.ok
                 expect(page.locator('#av-page-results')).to_have_attribute('aria-busy','false')
+            def fail_next():
+                page.evaluate("""() => {
+                    const original=window.fetch;
+                    window.fetch=(url,options)=>{
+                        if(!String(url).includes('queue_fragment=1'))return original(url,options);
+                        window.fetch=original;
+                        return Promise.resolve(new Response(null,{status:503}));
+                    };
+                }""")
             rows=page.locator('#av-page-results .av-url')
             update('batch')
             for lang,notice in [('ru','Список изменился'),('uk','Список змінився'),('en','The list changed')]:
@@ -49,6 +58,46 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 assert len(set(rows.evaluate_all('nodes=>nodes.map(n=>n.dataset.pageId)')))==8
                 assert page.locator('.av-page-more').count()==0
                 assert not errors,errors
+                retry=page.locator('#av-page-notice button')
+                for selector,query,count in [
+                    ('[data-queue-nav="sort"][data-key="url"]','queue_sort=url',4),
+                    ('.av-page-more','queue_page=2',8),
+                    ('[data-queue-nav="filter"][data-key="pending"]','queue=pending',0),
+                ]:
+                    previous=page.url
+                    old=rows.all_inner_texts()
+                    fail_next()
+                    page.locator(selector).press('Enter')
+                    expect(page.locator('#av-page-notice')).to_have_attribute('data-error','true')
+                    assert page.url==previous and rows.all_inner_texts()==old
+                    for key in ['queue_sort','queue','queue_dir']:
+                        value=page.locator(f'#av-page-search [name="{key}"]').input_value()
+                        assert page.evaluate("key=>new URL(location.href).searchParams.get(key)",key)==value,key
+                    expect(retry).to_be_visible()
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                    with page.expect_response(lambda r:'queue_fragment=1' in r.url) as retried:
+                        retry.press('Enter')
+                    assert retried.value.ok and query in retried.value.url
+                    expect(rows).to_have_count(count)
+                    expect(retry).to_have_count(0)
+                    if count:
+                        assert len(set(rows.evaluate_all('nodes=>nodes.map(n=>n.dataset.pageId)')))==count
+                    else:
+                        expect(page.locator(selector)).to_be_focused()
+                page.locator('[data-queue-nav="filter"][data-key="all"]').press('Enter')
+                expect(rows).to_have_count(4)
+                fail_next()
+                search=page.locator('#av-page-query')
+                search.fill('queue-2/')
+                expect(retry).to_have_text({'ru':'Повторить','uk':'Повторити','en':'Retry'}[lang])
+                expect(rows).to_have_count(4)
+                retry.press('Enter')
+                expect(rows).to_have_count(1)
+                expect(rows.first).to_contain_text('/queue-2/')
+                expect(search).to_be_focused()
+                expect(retry).to_have_count(0)
+                assert not errors,errors
+                print('PASS',engine,lang,'retry sort, append, empty filter and search',flush=True)
                 print('PASS',engine,lang,'recheck, fresh first four, append, keyboard focus',flush=True)
             browser.close()
     finally:
