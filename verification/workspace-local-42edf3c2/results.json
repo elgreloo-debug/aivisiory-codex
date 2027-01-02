@@ -1,0 +1,78 @@
+{
+  "base": "42edf3c24dfd5e92e08099455dd33e44a70bfe72",
+  "synthetic": true,
+  "production": false,
+  "sources": {
+    "public/assets/js/analysis-workspace.js": "a6fc5638fd9660db7d22468b53bdf5fdd65d7421b05b72b304347b677c1d1f84",
+    "tests/integration/workspace_recovery.py": "27cade0ec9bacd4de1124f54773eeb520d3d315c5a3e4a3fc8d7e3a90247c2c6",
+    "public/url_intake.php": "2d8c7235ffff2215760d1e3faebf18ce08508c3b6a2960d6bf71e269d70a1a04",
+    "scripts/local_ci.php": "a7278f3a66d5fc8d704d10e406584f638a263f53804acffc457ea0dcde8453eb"
+  },
+  "notes": [
+    "До исправления после истечения сессии при записи клиенту показывалось общее сообщение без ссылки на вход на всех трёх языках. Для проверки удалены cookies тестового профиля. Сервер вернул 401 при сохранении и предпросмотре, поле ввода не очищалось. На кнопку проверки сайта ответы 401 и 429 подставлены локально.",
+    "Промежуточные запуски. В WebKit при потере фокуса исчезала подсказка и не происходило нажатия. Повторный сброс формы при уходе из текстового поля исключён. При раннем переходе WebKit зарегистрировал ошибку доступа к url-intake. Прямой вызов finished() давал предупреждение Target closed, ожидание requestfinished в Chromium не завершилось. Тест дожидается HTTP-ответа проверки доступности, затем окончания сетевой активности. Проверка ошибок страницы сохранена.",
+    "Linux, изолированная MySQL, Firefox с отключённой песочницей контента, WebKit с локальными библиотеками. Физический iPhone отложен. В 54 проверках учтено 45 повторных и девять новых."
+  ],
+  "checks": {
+    "php scripts/local_ci.php workspace-ui-chromium": [
+      "PASS chromium ru edited input invalidates completed and pending previews",
+      "PASS chromium ru timeouts release both forms without automatic retries",
+      "PASS chromium ru save preserves next draft and wrong project preview is rejected",
+      "PASS chromium ru lost save response, explicit retry adds zero duplicates",
+      "PASS chromium ru expired session returns HTTP 401, keeps URL and refuses save",
+      "PASS chromium ru preview recovers and explicit retry shows rate limit",
+      "PASS chromium uk edited input invalidates completed and pending previews",
+      "PASS chromium uk timeouts release both forms without automatic retries",
+      "PASS chromium uk save preserves next draft and wrong project preview is rejected",
+      "PASS chromium uk lost save response, explicit retry adds zero duplicates",
+      "PASS chromium uk expired session returns HTTP 401, keeps URL and refuses save",
+      "PASS chromium uk preview recovers and explicit retry shows rate limit",
+      "PASS chromium en edited input invalidates completed and pending previews",
+      "PASS chromium en timeouts release both forms without automatic retries",
+      "PASS chromium en save preserves next draft and wrong project preview is rejected",
+      "PASS chromium en lost save response, explicit retry adds zero duplicates",
+      "PASS chromium en expired session returns HTTP 401, keeps URL and refuses save",
+      "PASS chromium en preview recovers and explicit retry shows rate limit"
+    ],
+    "php scripts/local_ci.php workspace-ui-firefox": [
+      "PASS firefox ru edited input invalidates completed and pending previews",
+      "PASS firefox ru timeouts release both forms without automatic retries",
+      "PASS firefox ru save preserves next draft and wrong project preview is rejected",
+      "PASS firefox ru lost save response, explicit retry adds zero duplicates",
+      "PASS firefox ru expired session returns HTTP 401, keeps URL and refuses save",
+      "PASS firefox ru preview recovers and explicit retry shows rate limit",
+      "PASS firefox uk edited input invalidates completed and pending previews",
+      "PASS firefox uk timeouts release both forms without automatic retries",
+      "PASS firefox uk save preserves next draft and wrong project preview is rejected",
+      "PASS firefox uk lost save response, explicit retry adds zero duplicates",
+      "PASS firefox uk expired session returns HTTP 401, keeps URL and refuses save",
+      "PASS firefox uk preview recovers and explicit retry shows rate limit",
+      "PASS firefox en edited input invalidates completed and pending previews",
+      "PASS firefox en timeouts release both forms without automatic retries",
+      "PASS firefox en save preserves next draft and wrong project preview is rejected",
+      "PASS firefox en lost save response, explicit retry adds zero duplicates",
+      "PASS firefox en expired session returns HTTP 401, keeps URL and refuses save",
+      "PASS firefox en preview recovers and explicit retry shows rate limit"
+    ],
+    "php scripts/local_ci.php workspace-ui-webkit": [
+      "PASS webkit ru edited input invalidates completed and pending previews",
+      "PASS webkit ru timeouts release both forms without automatic retries",
+      "PASS webkit ru save preserves next draft and wrong project preview is rejected",
+      "PASS webkit ru lost save response, explicit retry adds zero duplicates",
+      "PASS webkit ru expired session returns HTTP 401, keeps URL and refuses save",
+      "PASS webkit ru preview recovers and explicit retry shows rate limit",
+      "PASS webkit uk edited input invalidates completed and pending previews",
+      "PASS webkit uk timeouts release both forms without automatic retries",
+      "PASS webkit uk save preserves next draft and wrong project preview is rejected",
+      "PASS webkit uk lost save response, explicit retry adds zero duplicates",
+      "PASS webkit uk expired session returns HTTP 401, keeps URL and refuses save",
+      "PASS webkit uk preview recovers and explicit retry shows rate limit",
+      "PASS webkit en edited input invalidates completed and pending previews",
+      "PASS webkit en timeouts release both forms without automatic retries",
+      "PASS webkit en save preserves next draft and wrong project preview is rejected",
+      "PASS webkit en lost save response, explicit retry adds zero duplicates",
+      "PASS webkit en expired session returns HTTP 401, keeps URL and refuses save",
+      "PASS webkit en preview recovers and explicit retry shows rate limit"
+    ]
+  }
+}

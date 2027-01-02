@@ -25,7 +25,12 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
             save=page.locator('#save-urls')
             live=page.locator('#check-published')
             feedback=page.locator('#check-feedback')
-            page.route('**/page-check',lambda r:r.abort())
+            check_status=[]
+            def page_check(route):
+                assert check_status,'unexpected page scan'
+                status=check_status.pop()
+                route.fulfill(status=status,json={'error':'UNAUTHENTICATED' if status==401 else 'RATE_LIMIT'})
+            page.route('**/page-check',page_check)
             for lang in ('ru','uk','en'):
                 assert page.goto(f'{base}/aivisiory/analysis-workspace?project_id={project}&lang={lang}#page-intake').ok
                 first=f'https://example.org/{lang}/old'
@@ -100,8 +105,10 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 preview.click()
                 expect(output).to_contain_text(first)
                 expect(save).to_be_enabled()
-                page.route('**/page-check',lambda r:r.fulfill(status=429,body=''),times=1)
-                live.click()
+                check_status.append(429)
+                with page.expect_response('**/page-check') as answer:
+                    live.click()
+                assert answer.value.status==429
                 expect(feedback).to_contain_text('15')
                 expect(live).to_be_enabled()
                 page.locator('#service-pages-shared').evaluate('''el=>{
@@ -151,6 +158,62 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 expect(page.locator(f'#url-list .select-url[data-url="{second}"]')).to_have_count(1)
                 page.unroute('**/url-intake',lose_response)
                 print('PASS',engine,lang,'lost save response, explicit retry adds zero duplicates',flush=True)
+                # Expire the isolated session while the old preview is open.
+                expired=f'https://example.org/{lang}/session-expired'
+                text.fill(expired)
+                preview.click()
+                expect(save).to_be_enabled()
+                page.context.clear_cookies()
+                with page.expect_response(lambda r:r.url.endswith('/url-intake') and
+                        'multipart/form-data' in r.request.headers.get('content-type','')) as blocked:
+                    save.click()
+                assert blocked.value.status==401,blocked.value.status
+                expect(preview).to_be_enabled()
+                expect(save).to_be_disabled()
+                expect(text).to_have_value(expired)
+                expect(output).not_to_contain_text(expired)
+                label={'ru':'Войти снова','uk':'Увійти знову','en':'Sign in again'}[lang]
+                link=output.get_by_role('link',name=label)
+                expect(link).to_have_attribute('target','_blank')
+                expect(link).to_have_attribute('rel','noopener noreferrer')
+                expect(link).to_have_attribute('href','/aivisiory/login?lang='+lang)
+                pending=[]
+                page.route('**/url-intake',lambda route:pending.append(route),times=1)
+                with page.expect_request('**/url-intake'):
+                    preview.click()
+                expect(preview).to_be_disabled()
+                draft=expired+'-next'
+                text.fill(draft)
+                held,=pending
+                denied=held.fetch()
+                assert denied.status==401
+                held.fulfill(response=denied)
+                expect(preview).to_be_enabled()
+                expect(text).to_be_focused()
+                expect(text).to_have_value(draft)
+                expect(link).to_be_visible()
+                # Intercept just this request. Never allow a real network scan.
+                check_status.append(401)
+                # The page schedules a separate rate-limit read after every
+                # check. Let that response finish before changing sessions.
+                with page.expect_response(lambda r:r.url.endswith('/url-intake') and
+                        'mode=check_availability' in (r.request.post_data or '')) as availability:
+                    with page.expect_response('**/page-check') as answer:
+                        live.click()
+                assert answer.value.status==401
+                assert availability.value.status==401
+                expect(feedback.get_by_role('link',name=label)).to_be_visible()
+                expect(live).to_be_enabled()
+                expect(text).to_have_value(draft)
+                # Wait for the delayed authentication response and any open
+                # inventory refresh before navigating away in WebKit.
+                page.wait_for_load_state('networkidle')
+                assert not errors,errors
+                page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
+                page.reload()
+                page.wait_for_load_state('networkidle')
+                expect(page.locator(f'#url-list .select-url[data-url="{expired}"]')).to_have_count(0)
+                print('PASS',engine,lang,'expired session returns HTTP 401, keeps URL and refuses save',flush=True)
                 assert not errors,errors
                 print('PASS',engine,lang,'preview recovers and explicit retry shows rate limit',flush=True)
             browser.close()

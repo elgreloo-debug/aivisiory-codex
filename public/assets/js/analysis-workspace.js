@@ -225,6 +225,20 @@
    show('');
   }
  });
+ // A separate login tab keeps the URL draft (including its File object) in
+ // this document. Never put the draft into the login URL or resubmit on focus.
+ function sessionExpired(target){
+  const [note,label]=({
+   ru:['Сессия истекла. Войдите в новой вкладке. Перед обновлением страницы скопируйте введённые данные.','Войти снова'],
+   uk:['Сеанс завершено. Увійдіть у новій вкладці. Перед оновленням сторінки скопіюйте введені дані.','Увійти знову'],
+   en:['Your session expired. Sign in in a new tab. Copy your input before reloading this page.','Sign in again']
+  })[c.lang==='ua'?'uk':c.lang];
+  target.textContent=note+' ';
+  const link=add(target,'a',label);
+  link.href='/aivisiory/login?'+new URLSearchParams({lang:c.lang});
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+ }
  const live=byId('check-published');
  if(live){
   const note=byId('check-feedback'),batch=byId('check-with-batch');
@@ -267,6 +281,7 @@
     if(withBatch)body.set('batch_copy','1');
     const res=await fetch('/aivisiory/page-check',{method:'POST',credentials:'same-origin',redirect:'error',signal:deadline.signal,body});
     if(!current())return;
+    if(res.status===401){sessionExpired(note);return;}
     if(!res.ok){note.textContent=words[res.status===429?3:res.status===403?4:5];return;}
     const data=await res.json();
     if(!current())return;
@@ -305,7 +320,9 @@
   intakeOutput.textContent='';
  }
  intake.addEventListener('input',resetIntake);
- intake.addEventListener('change',resetIntake);
+ // A textarea fires change again on blur. Clearing the error then would move
+ // the link or button between pointerdown and click. File selection needs both events.
+ intake.addEventListener('change',event=>{if(event.target.type==='file')resetIntake();});
  async function importUrls(mode){
   if(intakeBusy||mode==='save'&&!previewReady)return;intakeBusy=true;show(t.loading);saveUrls.disabled=true;
   const preview=intake.querySelector('[data-mode=preview]'),trigger=mode==='save'?saveUrls:preview;
@@ -316,6 +333,14 @@
   intakeOutput.textContent='';
   try{
    const response=await fetch('/aivisiory/url-intake',{method:'POST',credentials:'same-origin',redirect:'error',signal:deadline.signal,body:fd});
+   if(response.status===401){
+    previewReady=false;
+    if(message.textContent===t.loading)show('');
+    sessionExpired(intakeOutput);
+    if(current()&&(document.activeElement===document.body||document.activeElement===trigger))
+     intakeOutput.querySelector('a').focus();
+    return;
+   }
    const data=await response.json();
    if(!response.ok||String(data.project_id)!==String(c.project)||!Array.isArray(data.valid)||
       ![data.valid_count,data.duplicate_count,data.invalid_count,...(mode==='save'?[data.saved_count]:[])].every(n=>Number.isSafeInteger(n)&&n>=0))throw Error('REQUEST_FAILED');
