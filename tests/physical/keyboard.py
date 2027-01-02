@@ -23,10 +23,13 @@ def check(driver,login,paths,lang,base,shot,record,save):
         const safe=document.createElement('div');safe.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
         document.body.append(safe);const inset=getComputedStyle(safe).padding;safe.remove();
         return JSON.stringify({at:Date.now(),innerHeight,innerWidth,scrollY,scrollX,offsetTop:v.offsetTop,
-          height:v.height,width:v.width,scale:v.scale,field:box(e),focus:e===document.activeElement,
+          height:v.height,width:v.width,scale:v.scale,
+          documentActiveElement:[document.activeElement.tagName,document.activeElement.id,document.activeElement.name||''],
+          documentWidth:document.documentElement.scrollWidth,documentHeight:document.documentElement.scrollHeight,field:box(e),focus:e===document.activeElement,
           active:box(document.activeElement),font:getComputedStyle(e).fontSize,safePadding:inset,
           button:box(e.closest('form')?.querySelector('button[type=submit]')),lang:document.documentElement.lang,
           locale:navigator.language,agent:navigator.userAgent,length:e.value.length})""",selector))
+        values['viewport']=js("return document.querySelector('meta[name=viewport]').content")
         events.append(dict(name=name,**values))
         record('viewport',events)
         shot(driver,name)
@@ -45,19 +48,50 @@ def check(driver,login,paths,lang,base,shot,record,save):
             shot(driver,label+'-проверить')
     email='input[name=email]'
     pwd='input[name=password]'
+    def whitespace():
+        x,y=js('''const r=document.querySelector('main section').getBoundingClientRect();
+            const x=Math.round(Math.max(3,r.left+5)),y=Math.round(visualViewport.height/2);
+            const hit=document.elementFromPoint(x,y+visualViewport.offsetTop);
+            return hit && !hit.closest('button,a,input,label,select,textarea')?[x,y]:[-1,-1]''')
+        if x<0:raise ValueError('Касание может попасть на элемент управления')
+        action=ActionBuilder(driver,mouse=PointerInput('touch','outside'))
+        action.pointer_action.move_to_location(x,y).click()
+        action.perform()
+    def close_cases(prefix):
+        measure(prefix+'-до',email)
+        tap(email)
+        measure(prefix+'-касание',email)
+        whitespace()
+        measure(prefix+'-свободное-место',email)
+        tap(email)
+        measure(prefix+'-снова',email)
+        find('main h1').click()
+        measure(prefix+'-заголовок',email)
+        time.sleep(.7)
+        measure(prefix+'-стабилизация',email)
     def entry():
         measure('01-до',email)
         tap(email)
         measure('02-касание',email)
         tap(pwd)
         measure('03-пароль',pwd)
-        tap('h1')
+        find('main h1').click()
         measure('04-после',pwd)
         tap(email)
         measure('05-повтор',email)
         find(email).send_keys(login[0])
         find(pwd).send_keys(login[1])
         measure('06-перед-отправкой',pwd)
+    driver.get(base+'/login?lang='+lang)
+    track('Портретная форма входа',lambda:close_cases('вход-портрет'))
+    def horizontal():
+        driver.orientation='LANDSCAPE'
+        wait.until(lambda d:js('return innerWidth>innerHeight'))
+        driver.get(base+'/login?lang='+lang)
+        close_cases('вход-альбом')
+    track('Альбомная форма входа',horizontal)
+    driver.orientation='PORTRAIT'
+    wait.until(lambda d:js('return innerWidth<innerHeight'))
     driver.get(base+'/login?lang='+lang)
     track('Форма входа',entry)
     if not find(pwd).get_property('value'):
@@ -68,10 +102,12 @@ def check(driver,login,paths,lang,base,shot,record,save):
     wait.until(lambda d:d.find_elements(By.ID,'vision-menu'))
     driver.get(dict(paths)['dashboard']+'&lang='+lang)
     def modal():
-        wait.until(lambda d:d.find_element(By.CSS_SELECTOR,'.av-project-find')).click()
+        wait.until(lambda d:d.find_element(By.CSS_SELECTOR,'.av-project-find'))
+        tap('.av-project-find')
         term='#av-project-term'
         measure('07-окно',term)
-        tap(term)
+        if not js('return document.activeElement.id==="av-project-term"'):
+            tap(term)
         find(term).send_keys('Поиск' if lang=='ru' else 'Пошук')
         measure('08-поиск',term)
         find('.av-project-head button').click()

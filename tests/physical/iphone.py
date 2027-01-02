@@ -21,7 +21,8 @@ from selenium.webdriver.common.actions.action_builder import ActionBuilder
 from selenium.webdriver.common.actions.pointer_input import PointerInput
 from catalog import api, devices, OUT, record
 
-BASE='http://bs-local.com:8123/aivisiory'
+PORT={'RU':8123,'UA':8124}[os.getenv('AV_MODE','RU')]
+BASE=f'http://bs-local.com:{PORT}/aivisiory'
 HUB='https://hub-cloud.browserstack.com/wd/hub'
 EXTRA=['account-security','analysis-workspace','project-effectiveness','project-seo-comparison',
        'seo-action-workspace','seo-reports','project-archives','project-history','project-delete',
@@ -49,7 +50,7 @@ def fixture():
     env['AV_TEST_DIRECTORY']='YES'
     env['AIVISIORY_RATE_SECRET']=secrets.token_hex(32)
     env['AIVISIORY_MAIL_ENCRYPTION_KEY']=secrets.token_hex(32)
-    env['AIVISIORY_PUBLIC_URL']='http://127.0.0.1:8123/aivisiory'
+    env['AIVISIORY_PUBLIC_URL']=f'http://127.0.0.1:{PORT}/aivisiory'
     with tempfile.TemporaryDirectory() as private:
         php=['php','-d','display_errors=stderr','-d','session.save_path='+private]
         with subprocess.Popen(php+['tests/integration/customer_routes.php'],stdin=subprocess.PIPE,
@@ -57,13 +58,13 @@ def fixture():
             try:
                 _,project,report,page=json.loads(seed.stdout.readline())
                 login=json.loads(subprocess.check_output(php+['tests/physical/account.php',str(project)],env=env))
-                with subprocess.Popen(php+['-S','127.0.0.1:8123','-t','public','scripts/dev_router.php'],
+                with subprocess.Popen(php+['-S',f'127.0.0.1:{PORT}','-t','public','scripts/dev_router.php'],
                                       stderr=subprocess.DEVNULL,env=env) as web:
                     try:
                         for _ in range(50):
                             require(web.poll() is None,'server exited')
                             try:
-                                with urlopen('http://127.0.0.1:8123/aivisiory/login',timeout=2) as r:
+                                with urlopen(f'http://127.0.0.1:{PORT}/aivisiory/login',timeout=2) as r:
                                     require(b'name="email"' in r.read(),'login page')
                                 break
                             except OSError:
@@ -202,6 +203,11 @@ def exercise(driver,login,paths):
                     details=languages.audit(driver,LANG)
                     details['fields']=languages.fonts(driver)
                     screenshot(driver,name)
+                    fields=details['fields']
+                    require(all(f[3]>=16 for f in fields['items']),'small text')
+                    require(abs(fields['scale']-1)<0.01,'unexpected zoom')
+                    require('width=device-width' in fields['viewport'] and 'initial-scale=1' in fields['viewport']
+                            and not re.search(r'user-scalable\s*=\s*(no|0)|maximum-scale\s*=\s*1(?:\.0+)?(?:,|$)',fields['viewport'],re.I),'viewport')
                     require(locale==('uk' if lang=='ua' else lang) and 0<width<=500 and scroll<=width+1
                             and 0<=left<right<=width+1 and h>0 and viewport and menu and safari,'layout or locale')
                     if key=='dashboard':
@@ -238,6 +244,26 @@ def exercise(driver,login,paths):
                 failed.append(name)
                 save(label,status='FAIL',route=key,**details,error=type(exc).__name__,line=exc.__traceback__.tb_lineno)
                 screenshot(driver,name+'-failed')
+    if os.getenv('AV_LANDSCAPE')=='yes':
+        driver.orientation='LANDSCAPE'
+        wait.until(lambda d:js('return innerWidth>innerHeight'))
+        for key,url in paths:
+            if key in ('project-effectiveness','page-check-history'):
+                continue
+            label=languages.NAMES[key]+' · альбомная'
+            try:
+                driver.get(url+'&lang='+LANG)
+                wait.until(lambda d:d.find_elements(By.CSS_SELECTOR,'main h1'))
+                fields=languages.fonts(driver)
+                screenshot(driver,'landscape-'+LANG+'-'+key)
+                ok=js('return innerWidth>innerHeight && document.documentElement.scrollWidth<=innerWidth+1 && document.documentElement.lang===arguments[0]',LANG)
+                if not (ok and all(f[3]>=16 for f in fields['items']) and abs(fields['scale']-1)<.01):
+                    failed.append(label)
+                save(label,status='FAIL' if label in failed else 'PASS',route=key,orientation='landscape',fields=fields)
+            except Exception as exc:
+                failed.append(label)
+                save(label,status='FAIL',error=type(exc).__name__)
+        driver.orientation='PORTRAIT'
     require(not failed,'failed routes')
     if not reduced:
         save('Проверить клавиатуру вручную',status='MANUAL_REQUIRED')
@@ -261,7 +287,7 @@ def run():
     tunnel=Local()
     with fixture() as (login,paths):
         try:
-            tunnel.start(localIdentifier=identifier,only='bs-local.com,8123,0',logfile=os.environ['RUNNER_TEMP']+'/local.log')
+            tunnel.start(localIdentifier=identifier,only=f'bs-local.com,{PORT},0',logfile=os.environ['RUNNER_TEMP']+'/'+MODE+'-local.log')
             require(tunnel.isRunning(),'local connection')
             driver=webdriver.Remote(command_executor=HUB,options=options,client_config=config)
             sid=driver.session_id
@@ -270,10 +296,12 @@ def run():
                 require(re.fullmatch('[a-zA-Z0-9_-]{12,128}',sid),'session id')
                 save('Session ID '+sid,status='CREATED')
                 verify_session(api('sessions/'+sid+'.json')['automation_session'],sid,device,ios)
-                if os.getenv('AV_KEYBOARD')=='yes':
+                if os.getenv('AV_KEYBOARD') in ('yes','both'):
                     import keyboard
                     keyboard.check(driver,login,paths,LANG,BASE,screenshot,record,save)
-                else:
+                if os.getenv('AV_KEYBOARD')=='both':
+                    driver.delete_all_cookies()
+                if os.getenv('AV_KEYBOARD')!='yes':
                     exercise(driver,login,paths)
                 passed=not any(c['status'] in ('NOT VERIFIED','MANUAL_REQUIRED') for c in checks)
             except Exception:

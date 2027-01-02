@@ -1340,3 +1340,13 @@ body.client-dashboard #dashboard-project-cancel{
 #live-check-wait:not([hidden]){padding:.75rem 1rem;background:#f3f1ff;border:1px solid #dbd6ff;color:#342775;border-radius:.75rem}
 #live-check-wait strong{display:inline-block;font-variant-numeric:tabular-nums}
 #check-page :is(#check-published,#check-with-batch)[aria-disabled="true"]{cursor:not-allowed;background:#eff0f7;color:#51546a;border:1px solid #d4d7e6;box-shadow:none}
+
+/* iPhone Safari zooms small editing controls on focus. The report date and
+   dynamically loaded filters can sit outside a form and inherit a smaller font.
+   Keep the accessible root size and leave pinch zoom unrestricted. */
+@media screen and (max-width:1024px) {
+  body :is(input:not([type=hidden],[type=radio],[type=checkbox],[type=button],[type=submit],[type=reset],[type=image],[type=range],[type=color]),
+           select,textarea,[contenteditable="true"],[contenteditable=""],[contenteditable="plaintext-only"]) {
+    font-size:max(16px,1rem) !important;
+  }
+}

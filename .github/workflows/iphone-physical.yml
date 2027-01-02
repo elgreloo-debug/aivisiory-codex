@@ -102,6 +102,7 @@ jobs:
       - name: Проверка кабинета через BrowserStack Local
         timeout-minutes: 18
         env:
+          AV_LANDSCAPE: 'yes'
           AV_KEYBOARD: ${{ inputs.keyboard && 'yes' || 'no' }}
           AV_MODE: ${{ matrix.mode }}
           DEVICE: ${{ needs.inventory.outputs.device }}
