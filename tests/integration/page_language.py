@@ -116,12 +116,13 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 assert jump.value.ok
                 verify_report(current,locale,'/ru/contacts/')
                 print('PASS',engine,locale,'pinned duplicate, archived and current report',flush=True)
-            for cmd in ['stale','fixed']:
+            for cmd in ['stale','fixed','delayed-text','fixed']:
                 proc.stdin.write(cmd+'\n')
                 proc.stdin.flush()
                 assert proc.stdout.readline().strip()=='ok'
                 assert page.goto(url).ok
-                assert page.locator('.av-url').count()==4 and not page.locator('.page-warning').count()
+                assert page.locator('.av-url').count()==4
+                assert not page.locator('.page-warning').count(),(cmd,page.locator('.page-warning').all_text_contents())
             proc.stdin.write('regional\n')
             proc.stdin.flush()
             assert proc.stdout.readline().strip()=='ok'

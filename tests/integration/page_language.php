@@ -99,6 +99,13 @@ try {
             case 'stale':
                 $db->prepare("UPDATE seo_page_text_snapshots SET captured_at='2001-01-01' WHERE url_id=?")->execute([$target]);
                 break;
+            case 'delayed-text':
+                // A late write from the old check shares the new report's timestamp.
+                $db->prepare('UPDATE seo_page_text_snapshots SET visible_text=?,captured_at=(
+                    SELECT checked_at FROM seo_page_checks WHERE tenant_id=? AND project_id=? AND url_id=?
+                    ORDER BY id DESC LIMIT 1) WHERE tenant_id=? AND project_id=? AND url_id=?')
+                    ->execute([$uk,$f->tenant,$p,$target,$f->tenant,$p,$target]);
+                break;
             case 'fixed':
                 $analyze('/ru/contacts/','ru',$ru);
                 break;

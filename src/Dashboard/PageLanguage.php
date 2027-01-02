@@ -66,7 +66,10 @@ final class PageLanguage
         // Indexed lookups include counterparts outside the current search, filter or page.
         $marks=implode(',',array_fill(0,count($paths),'UNHEX(SHA2(?,256))'));
         $ids=implode(',',array_map('intval',array_column($rows,'id')));
-        $sql="SELECT pu.id,pu.url,c.id check_id,SHA2(s.visible_text,256) digest,
+        // Snapshot writes can complete after a newer check or share its timestamp.
+        // Only use matching text, including for peers outside the displayed page.
+        $sql="SELECT pu.id,pu.url,c.id check_id,
+            IF(s.url_id IS NULL,NULL,c.report_json->>'$.html_signals.content.text_sha256') digest,
             IF(pu.id IN ($ids),LEFT(s.visible_text,12000),NULL) sample,
             IF(pu.id IN ($ids),c.report_json->>'$.canonical_factor_report.factors.N11.evidence.html_lang',NULL) declared_lang
             FROM project_urls pu JOIN seo_page_checks c ON c.tenant_id=pu.tenant_id
@@ -76,6 +79,7 @@ final class PageLanguage
                     ORDER BY last_check.id DESC LIMIT 1)
             LEFT JOIN seo_page_text_snapshots s ON s.tenant_id=pu.tenant_id AND s.project_id=pu.project_id AND s.url_id=pu.id
                 AND s.captured_at>=c.checked_at AND CHAR_LENGTH(s.visible_text)>=40
+                AND BINARY SHA2(s.visible_text,256)=BINARY (c.report_json->>'$.html_signals.content.text_sha256')
             WHERE pu.tenant_id=? AND pu.project_id=? AND pu.url_hash IN ($marks)
             AND c.http_status BETWEEN 200 AND 299
             AND c.report_json->>'$.source'='LIVE_HTML' AND BINARY (c.report_json->>'$.url')=BINARY pu.url";
