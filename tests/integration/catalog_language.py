@@ -42,6 +42,25 @@ def check_language(page, project, record, lang):
             assert params['lang'] in ([locale], [lang]), (kind, lang)
 
 
+def consume_expected_navigation_cancellations(errors, failed_requests):
+    """WebKit reports a cancelled, read-only URL-list fetch while replacing a page."""
+    removed_errors = set()
+    removed_requests = set()
+    for error_index, error in enumerate(errors):
+        if '/aivisiory/url-intake' not in error or 'access control checks' not in error:
+            continue
+        for request_index, (method, url, failure) in enumerate(failed_requests):
+            if (request_index not in removed_requests and method == 'POST'
+                    and '/aivisiory/url-intake' in url and 'cancel' in str(failure).lower()):
+                removed_errors.add(error_index)
+                removed_requests.add(request_index)
+                break
+    if removed_errors:
+        errors[:] = [error for i, error in enumerate(errors) if i not in removed_errors]
+        failed_requests[:] = [request for i, request in enumerate(failed_requests) if i not in removed_requests]
+        print('EXPECTED_NAVIGATION_CANCEL', len(removed_errors), flush=True)
+
+
 with subprocess.Popen([os.environ['PHP_BIN'], '-d', 'display_errors=stderr', 'tests/integration/catalog_saved.php', 'demo'],
                       stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as fixture:
     try:
@@ -69,6 +88,8 @@ with subprocess.Popen([os.environ['PHP_BIN'], '-d', 'display_errors=stderr', 'te
                 assert page.goto(url + '#service-content').ok
                 for language in ('ru', 'uk', 'en'):
                     check_language(page, project, record, language)
+                    page.wait_for_timeout(100)
+                    consume_expected_navigation_cancellations(errors, failed_requests)
                     if errors:
                         print('PAGE_ERRORS', service, language, page.url, errors, flush=True)
                         print('FAILED_REQUESTS', failed_requests, flush=True)
