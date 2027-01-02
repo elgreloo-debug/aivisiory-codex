@@ -7,14 +7,18 @@ on:
         type: choice
         default: ALL
         options: [RU, UA, ALL]
+      keyboard:
+        description: Только системная клавиатура и геометрия экрана
+        type: boolean
+        default: false
       device:
         description: Модель iPhone из каталога или auto
         type: string
-        default: auto
+        default: iPhone 14
       ios:
         description: Версия iOS из каталога или auto
         type: string
-        default: auto
+        default: '18'
       inventory_only:
         description: Проверить доступ и каталог без запуска Safari
         type: boolean
@@ -98,6 +102,7 @@ jobs:
       - name: Проверка кабинета через BrowserStack Local
         timeout-minutes: 18
         env:
+          AV_KEYBOARD: ${{ inputs.keyboard && 'yes' || 'no' }}
           AV_MODE: ${{ matrix.mode }}
           DEVICE: ${{ needs.inventory.outputs.device }}
           IOS: ${{ needs.inventory.outputs.ios }}

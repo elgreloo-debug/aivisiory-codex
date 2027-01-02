@@ -269,8 +269,12 @@ def run():
                 require(re.fullmatch('[a-zA-Z0-9_-]{12,128}',sid),'session id')
                 save('Session ID '+sid,status='CREATED')
                 verify_session(api('sessions/'+sid+'.json')['automation_session'],sid,device,ios)
-                exercise(driver,login,paths)
-                passed=not any(c['status']=='MANUAL_REQUIRED' for c in checks)
+                if os.getenv('AV_KEYBOARD')=='yes':
+                    import keyboard
+                    keyboard.check(driver,login,paths,LANG,BASE,screenshot,record,save)
+                else:
+                    exercise(driver,login,paths)
+                passed=not any(c['status'] in ('NOT VERIFIED','MANUAL_REQUIRED') for c in checks)
             except Exception:
                 try:
                     screenshot(driver,'stopped')
@@ -300,6 +304,6 @@ if __name__=='__main__':
         save('Итог',status='INCOMPLETE',error=type(exc).__name__,line=__import__('traceback').extract_tb(exc.__traceback__)[-1].lineno,
              reason=str(exc) if type(exc) is ValueError and str(exc) in ('session device','session iOS','session Safari','keyboard not confirmed','failed routes','email focus') else 'see step log')
         sys.exit(1)
-    save('Итог',status='MANUAL_REQUIRED' if any(c['status']=='MANUAL_REQUIRED' for c in checks) else 'PASS')
+    save('Итог',status='NOT VERIFIED' if any(c['status'] in ('NOT VERIFIED','MANUAL_REQUIRED') for c in checks) else 'PASS')
     if checks[-1]['status']!='PASS':
         sys.exit(2)
