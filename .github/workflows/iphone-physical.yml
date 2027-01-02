@@ -11,6 +11,11 @@ on:
         description: Только системная клавиатура и геометрия экрана
         type: boolean
         default: false
+      scenario:
+        description: Отдельная проверка iOS (вместо основного прогона)
+        type: choice
+        default: default
+        options: [default, picker, fields, native, search, voiceover]
       device:
         description: Модель iPhone из каталога или auto
         type: string
@@ -46,8 +51,8 @@ jobs:
         env:
           BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
           BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
-          DEVICE: ${{ inputs.device }}
-          IOS: ${{ inputs.ios }}
+          DEVICE: ${{ inputs.scenario == 'voiceover' && 'iPhone 16' || inputs.device }}
+          IOS: ${{ inputs.scenario == 'voiceover' && '27' || inputs.ios }}
           MODE: ${{ inputs.mode }}
           ONLY: ${{ inputs.inventory_only }}
         run: python3 -B tests/physical/catalog.py
@@ -67,7 +72,7 @@ jobs:
       max-parallel: 1
       matrix:
         mode: ${{ fromJSON(needs.inventory.outputs.languages || '["RU","UA"]') }}
-    timeout-minutes: 25
+    timeout-minutes: 43
     services:
       mysql:
         image: mysql:8.4
@@ -100,10 +105,17 @@ jobs:
           "$RUNNER_TEMP/automate/bin/python" -B tests/physical/test_catalog.py
           "$RUNNER_TEMP/automate/bin/python" -B tests/physical/check_fixture.py
       - name: Проверка кабинета через BrowserStack Local
-        timeout-minutes: 18
+        timeout-minutes: 36
         env:
           AV_LANDSCAPE: 'yes'
-          AV_KEYBOARD: ${{ inputs.keyboard && 'yes' || 'no' }}
+          AV_KEYBOARD: ${{ (inputs.keyboard || inputs.scenario != 'default') && 'yes' || 'no' }}
+          AV_PICKER_ONLY: ${{ inputs.scenario == 'picker' && 'yes' || 'no' }}
+          AV_PICKER_ROTATE: ${{ inputs.scenario == 'picker' && 'yes' || 'no' }}
+          AV_FIELDS: ${{ inputs.scenario == 'fields' && 'yes' || 'no' }}
+          AV_NATIVE_IOS: ${{ inputs.scenario == 'native' && 'yes' || 'no' }}
+          AV_SEARCH_IOS: ${{ inputs.scenario == 'search' && 'yes' || 'no' }}
+          AV_VOICE_IOS: ${{ inputs.scenario == 'voiceover' && 'yes' || 'no' }}
+          AV_APPIUM_39: ${{ inputs.scenario == 'voiceover' && 'yes' || 'no' }}
           AV_MODE: ${{ matrix.mode }}
           DEVICE: ${{ needs.inventory.outputs.device }}
           IOS: ${{ needs.inventory.outputs.ios }}

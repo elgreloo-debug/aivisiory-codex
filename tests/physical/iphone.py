@@ -102,23 +102,40 @@ def verify_session(data,sid,device,ios):
            'revision':os.environ.get('GITHUB_SHA')})
 
 def collect(sid,device,ios):
-    for _ in range(12):
-        data=api('sessions/'+sid+'.json')['automation_session']
-        verify_session(data,sid,device,ios)
-        if data.get('video_url') and data.get('status') not in ('running','queued'):
-            break
-        time.sleep(5)
-    # No signed links, session cookies or raw network payloads in public artifacts.
-    url=data.get('video_url','')
-    if url and urlsplit(url).scheme=='https' and (urlsplit(url).hostname or '').endswith('.browserstack.com'):
-        with urlopen(url,timeout=60) as src:
-            header=src.read(32)
-            if b'ftyp' in header:
-                with (OUT/'safari.mp4').open('wb') as out:
-                    out.write(header)
-                    while chunk:=src.read(1024*256):
-                        out.write(chunk)
-                return
+    # The signed URL can point to a processing page until encoding is complete.
+    for attempt in range(15):
+        if attempt:
+            time.sleep(5)
+        try:
+            data=api('sessions/'+sid+'.json')['automation_session']
+            verify_session(data,sid,device,ios)
+            url=data.get('video_url') or ''
+            parts=urlsplit(url)
+            if data.get('status') in ('running','queued') or parts.scheme!='https':
+                continue
+            if not (parts.hostname or '').endswith(('.browserstack.com','.amazonaws.com')):
+                continue
+            with urlopen(url,timeout=60) as src:
+                header=src.read(32)
+                if b'ftyp' not in header:
+                    continue
+                with tempfile.NamedTemporaryFile(dir=OUT,delete=False) as out:
+                    temporary=Path(out.name)
+                    try:
+                        out.write(header)
+                        while chunk:=src.read(1024*256):
+                            out.write(chunk)
+                        if out.tell()<=32 or (src.headers.get('Content-Length') and
+                                int(src.headers['Content-Length'])!=out.tell()):
+                            continue
+                        out.close()
+                        temporary.replace(OUT/'safari.mp4')
+                        return
+                    finally:
+                        temporary.unlink(missing_ok=True)
+        except OSError:
+            # No URLs or credentials in the report, even on network failure.
+            continue
     save('Видеозапись',status='UNAVAILABLE')
 
 def exercise(driver,login,paths):
