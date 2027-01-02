@@ -12,6 +12,7 @@ function trustedScripts(string $source):bool {
 TAG;
     $assets = [
         '<script src="/aivisiory/assets/js/seo-check-text.js"></script>',
+        '<script src="/aivisiory/assets/js/factor-list.js"></script>',
         '<script defer src="/aivisiory/assets/js/vision.js"></script>',
     ];
     foreach ($assets as $tag) {
@@ -26,6 +27,6 @@ foreach (['<script>', '<SCRIPT defer>', '<script src="/unexpected.js">', '<scrip
     ensure(!trustedScripts($src.$bad.'</script>'),'reject untrusted script');
 }
 ensure(substr_count($src,'<style nonce=')===substr_count($src,'<style'),'all inline styles nonce-tagged');
-ensure(!preg_match('/\\bon(?:click|change|load|error)\\s*=/i',$src),'no inline event attributes');
+ensure(!preg_match('~<[^>]*\\bon(?:click|change|load|error)\\s*=~is',$src),'no inline event attributes');
 ensure(str_contains($src,"header('Cache-Control: no-store')"),'private page no-store');
 echo "PASS seo_workspace_csp_v223\\n";

@@ -38,9 +38,9 @@ jobs:
           echo '04415ef3f149526a3048b9889723e81320ddf013bd891bcc7f0f297f3eadcc23  '"$RUNNER_TEMP"'/verapdf-installer.zip' | sha256sum --check
           unzip -q "$RUNNER_TEMP/verapdf-installer.zip" -d "$RUNNER_TEMP/verapdf-source"
           printf '1\n%s\nO\n1\nN\nY\nN\nN\n1\nN\n' "$RUNNER_TEMP/verapdf" | java -jar "$RUNNER_TEMP/verapdf-source/verapdf-greenfield-1.30.4/verapdf-izpack-installer-1.30.4.jar" -console
-          "$RUNNER_TEMP/verapdf/bin/verapdf" --flavour ua1 --format xml "$root/catalog"/*.pdf > "$root/verapdf-catalog.xml"
-          "$RUNNER_TEMP/verapdf/bin/verapdf" --flavour ua1 --format xml "$root/extra"/*.pdf > "$root/verapdf-extra.xml"
-          "$RUNNER_TEMP/verapdf/bin/verapdf" --flavour ua1 --format xml "$root/specimens"/*.pdf > "$root/verapdf-specimens.xml"
+          "$RUNNER_TEMP/verapdf/verapdf" --flavour ua1 --format xml "$root/catalog"/*.pdf > "$root/verapdf-catalog.xml"
+          "$RUNNER_TEMP/verapdf/verapdf" --flavour ua1 --format xml "$root/extra"/*.pdf > "$root/verapdf-extra.xml"
+          "$RUNNER_TEMP/verapdf/verapdf" --flavour ua1 --format xml "$root/specimens"/*.pdf > "$root/verapdf-specimens.xml"
           php scripts/pdf_ua_machine_check.php "$root"
       - name: Keep synthetic reports and manual review form
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
