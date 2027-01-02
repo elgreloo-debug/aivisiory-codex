@@ -254,10 +254,7 @@ export function mountPages(service,t){
     queueMicrotask(()=>{if(service.value!==displayed)load();});
   });
   // Existing single and bulk intake update the same project inventory.
-  const preview=by('intake-preview');
-  if(preview)new MutationObserver(()=>{
-    if(by('save-urls')?.getAttribute('aria-busy')==='true'){notify();refresh();}
-  }).observe(preview,{childList:true});
+  document.addEventListener('aiv:urls-saved',()=>{notify();refresh();});
   document.addEventListener('workbench-saved',()=>{notify();refresh();});
   window.addEventListener('focus',refresh);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});

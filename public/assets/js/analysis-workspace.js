@@ -260,15 +260,17 @@
    const current=()=>revision===selectionRevision&&selectedId.value===url_id&&selectedUrl.textContent===url;
    const trigger=withBatch?batch:live;
    trigger.setAttribute('aria-busy','true');
+   const deadline=globalThis.AIVPendingRequests.deadline();
    busy=true;sync();
    try{
     const body=new URLSearchParams({project_id,url_id,csrf:byId('intake-form').elements.csrf.value});
     if(withBatch)body.set('batch_copy','1');
-    const res=await fetch('/aivisiory/page-check',{method:'POST',credentials:'same-origin',body});
+    const res=await fetch('/aivisiory/page-check',{method:'POST',credentials:'same-origin',redirect:'error',signal:deadline.signal,body});
     if(!current())return;
     if(!res.ok){note.textContent=words[res.status===429?3:res.status===403?4:5];return;}
     const data=await res.json();
     if(!current())return;
+    deadline.clear();
     if(data.status!=='SAVED_CHECK'||data.report?.url!==url||!Number.isSafeInteger(data.check_id)||data.check_id<1)throw Error();
     const params=new URLSearchParams({project_id,url_id,lang:c.lang,check_id:String(data.check_id)});
     const href='/aivisiory/seo-action-workspace?'+params;
@@ -283,23 +285,74 @@
      else if(!data.batch_html)note.append(' '+copyLabel[1]);
      else if(!await batch.runCopy(data.batch_html,data.report)&&current())note.append(' '+copyLabel[0]);
     }
-   }catch{if(current())note.textContent=words[5];}
-   finally{trigger.setAttribute('aria-busy','false');busy=false;live.disabled=!Number(selectedId.value);if(batch)batch.disabled=live.disabled||!batch.runCopy;}
+   }catch{
+    if(current())note.textContent=deadline.signal.aborted?({
+     ru:'Ответ не получен. Перед повторной проверкой откройте историю анализов.',
+     uk:'Відповідь не надійшла. Перед повторною перевіркою відкрийте історію аналізів.',
+     en:'No response received. Check analysis history before trying again.'
+    }[c.lang==='ua'?'uk':c.lang]):words[5];
+   }
+   finally{deadline.clear();trigger.setAttribute('aria-busy','false');busy=false;live.disabled=!Number(selectedId.value);if(batch)batch.disabled=live.disabled||!batch.runCopy;}
   }
  }
  const intake=byId('intake-form'),saveUrls=byId('save-urls');
- intake.addEventListener('input',()=>{previewReady=false;saveUrls.disabled=true;});intake.addEventListener('change',()=>{previewReady=false;saveUrls.disabled=true;});
+ const intakeOutput=byId('intake-preview');
+ let intakeRevision=0;
+ function resetIntake(){
+  intakeRevision++;
+  previewReady=false;
+  saveUrls.disabled=true;
+  intakeOutput.textContent='';
+ }
+ intake.addEventListener('input',resetIntake);
+ intake.addEventListener('change',resetIntake);
  async function importUrls(mode){
   if(intakeBusy||mode==='save'&&!previewReady)return;intakeBusy=true;show(t.loading);saveUrls.disabled=true;
   const preview=intake.querySelector('[data-mode=preview]'),trigger=mode==='save'?saveUrls:preview;
   preview.disabled=true;trigger.setAttribute('aria-busy','true');
   const fd=new FormData(intake);fd.set('mode',mode);const fingerprint=()=>JSON.stringify([...new FormData(intake)].map(([key,value])=>[key,typeof value==='string'?value:(value.size?[value.name,value.size,value.lastModified]:null)]));const submitted=fingerprint();
-  try{const response=await fetch('/aivisiory/url-intake',{method:'POST',credentials:'same-origin',body:fd});const data=await response.json();if(!response.ok||typeof data.valid_count!=='number')throw Error('REQUEST_FAILED');
+  const revision=intakeRevision,deadline=globalThis.AIVPendingRequests.deadline();
+  const current=()=>revision===intakeRevision&&submitted===fingerprint();
+  intakeOutput.textContent='';
+  try{
+   const response=await fetch('/aivisiory/url-intake',{method:'POST',credentials:'same-origin',redirect:'error',signal:deadline.signal,body:fd});
+   const data=await response.json();
+   if(!response.ok||String(data.project_id)!==String(c.project)||!Array.isArray(data.valid)||
+      ![data.valid_count,data.duplicate_count,data.invalid_count,...(mode==='save'?[data.saved_count]:[])].every(n=>Number.isSafeInteger(n)&&n>=0))throw Error('REQUEST_FAILED');
+   deadline.clear();
+   if(mode==='save'){
+    previewReady=false;
+    document.dispatchEvent(new Event('aiv:urls-saved'));
+    show(t.save_urls+': '+data.saved_count);
+    await load('urls');
+    return;
+   }
+   if(!current()){
+    if(message.textContent===t.loading)show('');
+    return;
+   }
    const counts=t.valid+': '+data.valid_count+' · '+t.duplicate+': '+data.duplicate_count+' · '+t.invalid+': '+data.invalid_count;
-   const sample=(data.valid||[]).slice(0,10).join('\n');byId('intake-preview').textContent=counts+(sample?'\n'+sample:'');
-   previewReady=mode==='preview'&&data.valid_count>0&&submitted===fingerprint();saveUrls.disabled=!previewReady;show(t.ready);
-   if(mode==='save'){previewReady=false;saveUrls.disabled=true;show(t.save_urls+': '+data.saved_count);await load('urls');}
-  }catch(_){previewReady=false;saveUrls.disabled=true;show(t.error,true);}finally{intakeBusy=false;preview.disabled=false;trigger.setAttribute('aria-busy','false');}
+   const sample=(data.valid||[]).slice(0,10).join('\n');intakeOutput.textContent=counts+(sample?'\n'+sample:'');
+   previewReady=data.valid_count>0;
+   saveUrls.disabled=!previewReady;
+   show(t.ready);
+  }catch(_){
+   previewReady=false;
+   saveUrls.disabled=true;
+   if(mode==='save'&&deadline.signal.aborted){
+    show(({
+     ru:'Ответ не получен. Проверьте список страниц перед повторным сохранением.',
+     uk:'Відповідь не надійшла. Перевірте список сторінок перед повторним збереженням.',
+     en:'No response received. Check the page list before saving again.'
+    })[c.lang==='ua'?'uk':c.lang],true);
+   }else if(mode==='save'||current())show(t.error,true);
+   else if(message.textContent===t.loading)show('');
+  }finally{
+   deadline.clear();
+   intakeBusy=false;
+   preview.disabled=false;
+   trigger.setAttribute('aria-busy','false');
+  }
  }
  intake.addEventListener('submit',event=>{event.preventDefault();importUrls('preview');});saveUrls.addEventListener('click',()=>importUrls('save'));
  function renderDiagnostics(report,container,urlId){

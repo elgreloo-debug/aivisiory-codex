@@ -20,10 +20,11 @@ const submit=id=>d.getElementById(id).dispatchEvent(new w.Event('submit',{bubble
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function until(fn,label){for(let i=0;i<250;i++){if(fn())return;await delay(20);}throw Error('Timeout '+label);}
 (async()=>{
+ w.eval(fs.readFileSync(require('node:path').join(require('node:path').dirname(input.source),'pending-request.js'),'utf8'));
  w.eval(fs.readFileSync(input.source,'utf8'));
  const urls=d.querySelector('#intake-form textarea[name=urls]'),save=d.getElementById('save-urls');
  urls.value='/before-edit';submit('intake-form');urls.value='/after-edit';urls.dispatchEvent(new w.Event('input',{bubbles:true}));
- await until(()=>d.getElementById('intake-preview').textContent.includes('1'),'first preview');check('editing during preview cannot enable stale confirmation',save.disabled);
+ await until(()=>!d.querySelector('#intake-form [data-mode=preview]').disabled,'first preview');check('stale preview cleared',!d.getElementById('intake-preview').textContent);check('editing during preview cannot enable stale confirmation',save.disabled);
  urls.value=Array.from({length:22},(_,i)=>'/node-'+i).join('\n');urls.dispatchEvent(new w.Event('input',{bubbles:true}));submit('intake-form');await until(()=>!save.disabled,'valid preview');check('preview allows explicit confirmation',!save.disabled);
  save.click();await until(()=>d.querySelectorAll('#url-list [data-row]').length===20,'URL save refresh');check('confirmed import renders only first server slice',d.querySelectorAll('#url-list [data-row]').length===20);
  const first=[...d.querySelectorAll('#url-list [data-row]')].map(x=>x.dataset.row);

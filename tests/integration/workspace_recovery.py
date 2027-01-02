@@ -1,0 +1,130 @@
+"""Exercise stale URL previews and stalled checks without any public site requests."""
+import json
+import os
+import subprocess
+from playwright.sync_api import expect, sync_playwright
+
+assert __debug__ and os.environ['AIVISIORY_ENV']=='test' and os.environ['AIVISIORY_DISPOSABLE_DB']=='YES'
+base='http://127.0.0.1:'+str(int(os.environ['PUBLIC_TEST_PORT']))
+engine=os.environ['UI_ENGINE']
+with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests/integration/catalog_saved.php','switch'],
+                      stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as proc:
+    try:
+        (sid,_),project,reports=json.loads(proc.stdout.readline())
+        with sync_playwright() as pw:
+            browser=getattr(pw,engine).launch(**({'executable_path':os.environ['CHROME_BIN']} if engine=='chromium' else {}))
+            page=browser.new_page(viewport={'width':375,'height':667})
+            page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
+            page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
+            page.set_default_timeout(7000)
+            errors=[]
+            page.on('pageerror',lambda e:errors.append(str(e)))
+            preview=page.locator('#intake-form [data-mode=preview]')
+            text=page.locator('#intake-form textarea')
+            output=page.locator('#intake-preview')
+            save=page.locator('#save-urls')
+            live=page.locator('#check-published')
+            feedback=page.locator('#check-feedback')
+            page.route('**/page-check',lambda r:r.abort())
+            for lang in ('ru','uk','en'):
+                assert page.goto(f'{base}/aivisiory/analysis-workspace?project_id={project}&lang={lang}#page-intake').ok
+                first=f'https://example.org/{lang}/old'
+                second=f'https://example.org/{lang}/new'
+                text.fill(first)
+                preview.click()
+                expect(output).to_contain_text(first)
+                expect(save).to_be_enabled()
+                text.fill(second)
+                expect(save).to_be_disabled()
+                expect(output).to_be_empty()
+                calls=[]
+                def handle_intake(route):
+                    if 'multipart/form-data' not in route.request.headers.get('content-type',''):
+                        return route.continue_()
+                    if wrong_project:
+                        return route.fulfill(json=dict(project_id=0,valid_count=1,duplicate_count=0,invalid_count=0,valid=[first]))
+                    if delaying:
+                        return calls.append(route)
+                    route.continue_()
+                wrong_project=delaying=False
+                page.route('**/url-intake',handle_intake)
+                def delayed(action,replacement):
+                    global delaying
+                    delaying=True
+                    with page.expect_request('**/url-intake'):
+                        action.click()
+                    expect(preview).to_be_disabled()
+                    text.fill(replacement)
+                    assert len(calls)==1
+                    delaying=False
+                    route=calls.pop()
+                    resp=route.fetch()
+                    assert resp.ok
+                    route.fulfill(response=resp)
+                    expect(preview).to_be_enabled()
+                    expect(text).to_have_value(replacement)
+                    expect(output).to_be_empty()
+                    expect(save).to_be_disabled()
+                delayed(preview,first)
+                print('PASS',engine,lang,'edited input invalidates completed and pending previews',flush=True)
+                # Accelerate only the network deadline. Never send a live check to a website.
+                page.evaluate("""() => {
+                    const original=window.setTimeout;
+                    window.setTimeout=(fn,ms,...args)=>original(fn,ms===65000?120:ms,...args);
+                    const request=window.fetch;
+                    window.stalls=[];
+                    window.fetch=(url,opts)=>{
+                        if(url==='/aivisiory/page-check'||(url==='/aivisiory/url-intake'&&opts.body instanceof FormData)){
+                            window.stalls.push(url);
+                            return new Promise((_,reject)=>opts.signal?.addEventListener('abort',()=>reject(new Error('timeout'))));
+                        }
+                        return request(url,opts);
+                    };
+                    window.restoreFetch=()=>{window.fetch=request;window.setTimeout=original;};
+                }""")
+                preview.click()
+                expect(preview).to_have_attribute('aria-busy','false')
+                expect(preview).to_be_enabled()
+                expect(text).to_have_value(first)
+                expect(save).to_be_disabled()
+                expect(page.locator('#workflow-message')).to_have_attribute('role','alert')
+                if live.is_disabled():
+                    page.locator('#url-list .select-url').first.click()
+                live.click()
+                expect(live).to_have_attribute('aria-busy','false')
+                expect(live).to_be_enabled()
+                expect(feedback).to_contain_text({'ru':'историю','uk':'історію','en':'history'}[lang])
+                assert page.evaluate('window.stalls')==['/aivisiory/url-intake','/aivisiory/page-check']
+                page.evaluate('window.restoreFetch()')
+                print('PASS',engine,lang,'timeouts release both forms without automatic retries',flush=True)
+                preview.click()
+                expect(output).to_contain_text(first)
+                expect(save).to_be_enabled()
+                page.route('**/page-check',lambda r:r.fulfill(status=429,body=''),times=1)
+                live.click()
+                expect(feedback).to_contain_text('15')
+                expect(live).to_be_enabled()
+                page.locator('#service-pages-shared').evaluate('''el=>{
+                    for(let p=el;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
+                }''')
+                shared=page.locator('#shared-page-results')
+                expect(shared.locator('button[data-url-id]').first).to_be_visible()
+                expect(shared.locator(f'button[data-url="{first}"]')).to_have_count(0)
+                delayed(save,second)
+                expect(shared.locator(f'button[data-url="{first}"]')).to_have_count(1)
+                expect(page.locator(f'#url-list .select-url[data-url="{first}"]')).to_have_count(1)
+                expect(page.locator(f'#url-list .select-url[data-url="{second}"]')).to_have_count(0)
+                wrong_project=True
+                preview.click()
+                expect(preview).to_be_enabled()
+                expect(output).to_be_empty()
+                expect(save).to_be_disabled()
+                expect(page.locator('#workflow-message')).to_have_attribute('role','alert')
+                page.unroute('**/url-intake',handle_intake)
+                print('PASS',engine,lang,'save preserves next draft and wrong project preview is rejected',flush=True)
+                assert not errors,errors
+                print('PASS',engine,lang,'preview recovers and explicit retry shows rate limit',flush=True)
+            browser.close()
+    finally:
+        proc.stdin.close()
+        assert proc.wait(timeout=10)==0

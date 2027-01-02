@@ -1,0 +1,63 @@
+{
+  "base": "b643a4b4cb7c13216f94fc44fbcbceeb5b1df599",
+  "production": false,
+  "synthetic": true,
+  "checks": {
+    "php scripts/local_ci.php workspace-ui-chromium": [
+      "PASS chromium ru edited input invalidates completed and pending previews",
+      "PASS chromium ru timeouts release both forms without automatic retries",
+      "PASS chromium ru save preserves next draft and wrong project preview is rejected",
+      "PASS chromium ru preview recovers and explicit retry shows rate limit",
+      "PASS chromium uk edited input invalidates completed and pending previews",
+      "PASS chromium uk timeouts release both forms without automatic retries",
+      "PASS chromium uk save preserves next draft and wrong project preview is rejected",
+      "PASS chromium uk preview recovers and explicit retry shows rate limit",
+      "PASS chromium en edited input invalidates completed and pending previews",
+      "PASS chromium en timeouts release both forms without automatic retries",
+      "PASS chromium en save preserves next draft and wrong project preview is rejected",
+      "PASS chromium en preview recovers and explicit retry shows rate limit"
+    ],
+    "php scripts/local_ci.php workspace-ui-firefox": [
+      "PASS firefox ru edited input invalidates completed and pending previews",
+      "PASS firefox ru timeouts release both forms without automatic retries",
+      "PASS firefox ru save preserves next draft and wrong project preview is rejected",
+      "PASS firefox ru preview recovers and explicit retry shows rate limit",
+      "PASS firefox uk edited input invalidates completed and pending previews",
+      "PASS firefox uk timeouts release both forms without automatic retries",
+      "PASS firefox uk save preserves next draft and wrong project preview is rejected",
+      "PASS firefox uk preview recovers and explicit retry shows rate limit",
+      "PASS firefox en edited input invalidates completed and pending previews",
+      "PASS firefox en timeouts release both forms without automatic retries",
+      "PASS firefox en save preserves next draft and wrong project preview is rejected",
+      "PASS firefox en preview recovers and explicit retry shows rate limit"
+    ],
+    "php scripts/local_ci.php workspace-ui-webkit": [
+      "PASS webkit ru edited input invalidates completed and pending previews",
+      "PASS webkit ru timeouts release both forms without automatic retries",
+      "PASS webkit ru save preserves next draft and wrong project preview is rejected",
+      "PASS webkit ru preview recovers and explicit retry shows rate limit",
+      "PASS webkit uk edited input invalidates completed and pending previews",
+      "PASS webkit uk timeouts release both forms without automatic retries",
+      "PASS webkit uk save preserves next draft and wrong project preview is rejected",
+      "PASS webkit uk preview recovers and explicit retry shows rate limit",
+      "PASS webkit en edited input invalidates completed and pending previews",
+      "PASS webkit en timeouts release both forms without automatic retries",
+      "PASS webkit en save preserves next draft and wrong project preview is rejected",
+      "PASS webkit en preview recovers and explicit retry shows rate limit"
+    ]
+  },
+  "sources": {
+    "public/assets/js/analysis-workspace.js": "3847ad2c791b33a15c2063ed2a4056b5558408fa88556c740c9ca55f8215af7f",
+    "public/assets/js/service-pages.js": "6881e156113c36245879f07bcee03ce0c6854d752d33c7b20c7cf6535081944b",
+    "public/assets/js/pending-request.js": "6f5b6667c960d2effecdd5a8806cb8dce298959a371e6e96cd3708ffb71ca47a",
+    "tests/integration/workspace_recovery.py": "8bbf7ecfacaef19d8f819adf7b04ed03226d424138d3a4b00c4873e540886ac9",
+    "scripts/local_ci.php": "a7278f3a66d5fc8d704d10e406584f638a263f53804acffc457ea0dcde8453eb",
+    "public/url_intake.php": "2d8c7235ffff2215760d1e3faebf18ce08508c3b6a2960d6bf71e269d70a1a04"
+  },
+  "notes": [
+    "До исправления в Chromium при изменении текста оставался https://example.org/ru/old. При зависшем запросе проверки кнопка оставалась отключённой, aria-busy=true, обработчик не задавал срок ожидания.",
+    "Формы и список страниц проверялись в изолированной MySQL. Зависание и HTTP 429 смоделированы. Таймер 65 секунд в тесте ускорен до 120 мс. Запросов проверки на внешние сайты не было.",
+    "Первый временный диагностический скрипт был неполным. При повторе подтверждена блокировка. В промежуточных прогонах ускорение таймера мешало работе обычных запросов. Восстановлен штатный таймер. Перехват ограничен массовой формой, чтобы не перехватывать фоновое чтение списка. Раскрываются родительские разделы формы.",
+    "Linux, PHP 8.4.29, MySQL 8.4.13. В локальном Firefox отключена песочница контента. WebKit с локальными библиотеками без проверки зависимостей. Safari на iPhone отложен. Исторические сценарии DOM проверены только синтаксически."
+  ]
+}
